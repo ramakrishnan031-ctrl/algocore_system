@@ -56,7 +56,7 @@ R:R, sizing, risk and capital allocation).
 
 ### 1.2 `DEFAULT_TICK`
 
-- **P01-S004** | FACT | `DEFAULT_TICK = 0.05` (L27). HISTORICAL: the comment L23-26 says most equities trade in 0.05
+- **P01-S004** | FACT, HISTORICAL | `DEFAULT_TICK = 0.05` (L27). HISTORICAL: the comment L23-26 says most equities trade in 0.05
   increments, a handful of instruments use 0.01, 0.10, 0.50, 1.0 or 5.0, and "Always prefer the instrument's real tick
   from InstrumentCache; this is only the fallback when a caller has no cache wired (recovery paths, tests)".
   Evidence: L23-27.
@@ -132,9 +132,10 @@ R:R, sizing, risk and capital allocation).
 
 ### 1.6 `calc_sl_price`
 
-- **P01-S020** | FACT | FIXED_PCT stop: a long direction gives `entry_price * (1.0 - sl_pct)`, any other gives
+- **P01-S020** | FACT, INTERPRETATION | FIXED_PCT stop: a long direction gives `entry_price * (1.0 - sl_pct)`, any other gives
   `entry_price * (1.0 + sl_pct)`; `sl_pct` is a decimal fraction (docstring "entry * (1 - sl_pct)"); there is no
-  validation, no rounding and no minimum or maximum stop distance. Evidence: L84-97.
+  validation, no rounding and no minimum or maximum stop distance. Evidence: L84-97. INTERPRETATION: an `sl_pct` of 0
+  returns a stop equal to the entry, and a negative one puts a LONG's stop above the entry.
 - **P01-S021** | FACT | One non-test caller: `orders/shadow_tracker.py` L830 (`_derive_sl_tgt_from_strategy`, A11).
   The signal processor's `_derive_prices` does not call it; it writes the same formula inline (P01-S058). Evidence:
   grep; `signals/signal_processor.py` L1836-1839.
@@ -144,7 +145,9 @@ R:R, sizing, risk and capital allocation).
 - **P01-S022** | FACT, INTERPRETATION | FACT: RISK_REWARD target: `risk = abs(entry_price - sl_price)`; a long direction
   gives `entry_price + risk * rr_ratio`, any other gives `entry_price - risk * rr_ratio`; no validation (for example of
   `rr_ratio <= 0`), no rounding and no minimum-distance guard. Evidence: L100-116. INTERPRETATION: because of `abs()`,
-  for a positive ratio the target lies on the profit side of `entry_price` whichever side of it the stop lies.
+  for a positive ratio the target lies on the profit side of `entry_price` whichever side of it the stop lies; a stop
+  equal to the entry, or a ratio of 0, returns a target equal to the entry; a negative ratio puts the target on the
+  loss side.
 - **P01-S023** | FACT | Non-test callers: `orders/order_placer.py` L2715 (`retry_tgt_for_trade`), L2872
   (`_place_limit_triple_exits`), L3166 (`_place_co_tgt_exit`), L3565 (`_retry_limit_triple_exits`, local import at
   L3564) and L4389 (`_compute_tgt`), owner A10; `orders/shadow_tracker.py` L330 (`_on_position_closed`) and L855
@@ -207,7 +210,8 @@ R:R, sizing, risk and capital allocation).
   the stop after the clamp; the constructor's offset; no tick argument; A10); `orders/order_reconciler.py` L3297 and
   L3314 (`_g5b_crash_recovery_sl`, L3159; the constant offset; no tick argument; A12);
   `orders/structure_exit_manager.py` L565-567 (`_trail_sl`, L514; stop rounded to nearest at L529; instrument tick;
-  A11). FACT: no non-test file constructs `BreakevenManager` (grep), and its own comment says "main.py never constructs
+  A11). FACT: no non-test file constructs `BreakevenManager` (grep; the only other match, L65, is the class docstring's
+  usage example), and its own comment says "main.py never constructs
   a BreakevenManager" (L394-396); reachability is A11's. Evidence: grep and the lines named.
 
 ### 1.10 `calc_gtt_limit_price`
@@ -353,7 +357,7 @@ R:R, sizing, risk and capital allocation).
   exactly, and any other value takes the SHORT formulas (L1781-1784, L1836-1839, L1858-1861, L1868-1871, L1885-1888).
   The strategy schema admits only "LONG" and "SHORT" (`strategies/schema.py` L24, L143-150). Evidence: the lines
   named.
-- **P01-S057** | FACT, INTERPRETATION | FACT: entry: `entry_price = trigger_price` (L1778); only when
+- **P01-S057** | FACT, HISTORICAL, INTERPRETATION | FACT: entry: `entry_price = trigger_price` (L1778); only when
   `strategy.entry_method == "LIMIT"` is `offset = float(strategy.entry_offset_pct)` applied, LONG `trigger_price * (1.0
   - offset)`, otherwise `trigger_price * (1.0 + offset)` (L1779-1784); MARKET, and any other text, keeps the trigger.
   The offset is a decimal fraction; the schema requires 0 <= `entry_offset_pct` < 1 and `entry_method` MARKET or LIMIT
@@ -928,7 +932,8 @@ Committed values are the file text at the baseline; production values are UNKNOW
   `config/system_config.yaml` L219, L229.
 - **P01-S136** | UNKNOWN / NOT ESTABLISHED | The production-effective values of every key in this section (strategy
   fields, `atr_fallback_mode`, `tgt_min_pct`, `sr_detector.sl_buffer_pct`, `trading_hours.entry_start` and the capital
-  keys): no runtime configuration snapshot is examined in this part.
+  keys): no runtime configuration snapshot is examined in this part. Evidence: the committed and code values of
+  P01-S129 to P01-S135 are file text only.
 
 ## 10. Inherited items (A09 side only)
 
@@ -973,7 +978,9 @@ A09-side facts only and reclassifies nothing.
 - **P01-S141** | INTERPRETATION | A06 WA-07: no A09-side function refuses a non-finite price: `_derive_prices` returns
   (NaN, NaN) or (inf, inf) (P01-S070); `_derive_target` returns NaN (P01-S079); the re-anchor keeps the stale basis for
   a NaN live price and re-derives an infinite one (P01-S089); `round_to_tick` returns NaN for NaN and raises
-  `decimal.InvalidOperation` for infinity (P01-S011), and so do the helpers built on it (P01-S026);
+  `decimal.InvalidOperation` for infinity (P01-S011), and so does `marketable_limit_price` (P01-S026), while
+  `calc_sl_limit_price` and `calc_gtt_limit_price`, whose `<= 0` checks a NaN also passes, reach `round_to_tick` in the
+  same way (P01-S014);
   `tier_slippage_tolerance_rs` returns its default for NaN (P01-S017); `clamp_exit_into_band` returns a NaN price as
   placeable (P01-S049). Whether such a price reaches these functions depends on A07's screening and on A10 (WA-07: "How
   later stages treat such a price is A07's to A10's"). Evidence: the statements named.

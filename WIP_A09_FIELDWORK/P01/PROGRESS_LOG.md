@@ -11,4 +11,5 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:35 IST | DRAFT | Section 8 (tick rounding, two target formulas; P01-S118 to P01-S128) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 9 (configuration keys)
 01-Dec-2026 12:36 IST | DRAFT | Section 9 (configuration keys; P01-S129 to P01-S136) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 10 (inherited items)
 01-Dec-2026 12:38 IST | DRAFT | Section 10 (inherited items; P01-S137 to P01-S149) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 11 (UNKNOWNs and points for the AUDIT)
+01-Dec-2026 12:41 IST | DRAFT | Section 11 (P01-S150 to P01-S157; 20 AUDIT points), section 12 status, final self-check (157 statements, no gaps, labels and references verified, line refs re-checked) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | DRAFT complete; hand-back to the lead; next: CHECK helper writes A09_P01_CHECK.md
 

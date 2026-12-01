@@ -750,3 +750,75 @@ sector (A03 P-14). How many traded symbols fall into UNKNOWN depends on the sect
 L222, L248, L258, L422, L470, L506, L805, L819.
 
 <!-- END OF SECTION 4 -->
+
+---
+
+## 5. Failure and exception behaviour
+
+**P03-S078** — FACT. The engine's only exception handlers are in `_effective_sector_margin` (L455 to L468) and
+`_resolve_sector` (L824 to L839). Everything else raised during an approval propagates out of `approve`, without the
+verdict increment and without the INFO line: an exception from `get_snapshot()` (which reads the day's realized P&L from
+the database), from any of the store reads (for example a database error), from `_require_delivery` (`ValueError`),
+from `count_live_reservations()` or `get_unrealized_mtm_status()` (the latter is called directly, with no `getattr`
+guard), or a `TypeError` from comparing a `None` or non-numeric limit (the constructor does not check the limits; the
+loader does, section 9). Evidence: `capital/risk_engine.py` L248 to L256, L293 to L416, L455 to L468, L506 to L803,
+L824 to L839.
+
+**P03-S079** — FACT (the callers' routing; A06's). Each of the three call sites wraps `approve` in `try ... except
+BrokerError` only: on a `BrokerError` it calls `self._ks.record_api_failure(be)` (when a kill switch is set) and raises
+`_PipelineReject("RISK_BROKER_ERROR", str(be))`. Any other exception leaves the path's `try` and is caught by its outer
+`except Exception`, which logs at ERROR with the traceback, writes the signal status `PLACEMENT_FAILED` with the
+exception text, releases a reservation if one exists (none exists at approval, which precedes `reserve`) and, in
+`finally`, decrements the processor's in-flight counter; `admit_prepared` does the same. INTERPRETATION: an exception in
+the engine refuses the entry (no reservation, no order) but is recorded as a placement failure, not as a risk
+rejection. Evidence: `signals/signal_processor.py` L1233 to L1258, L1314 to L1322, L1681 to L1698, L2144 to L2152,
+L2340 to L2362, L2480 to L2487, L2616 to L2634.
+
+**P03-S080** — INTERPRETATION. `RISK_BROKER_ERROR` cannot be produced by the engine's code at the baseline: the engine
+makes no broker call (no adapter is passed to it), and none of its dependencies raises `BrokerError` (text search:
+no occurrence in `capital/risk_engine.py`, `capital/fund_manager.py`, `core/state_store.py` or
+`core/instrument_cache.py`; the two occurrences in `capital/kill_switch.py`, L813 and L836, are comments in another
+method). So the `record_api_failure` call tied to the risk approval is not reached (as P02-S111 records for the
+sizing call). Evidence: the text searches named; `capital/risk_engine.py` L145 to L191.
+
+**P03-S081** — INTERPRETATION. Direction of each failure or absence in the engine (processor rules: section 6):
+
+| Element | Behaviour on failure or absence | Direction | In the `main.py` build |
+|---|---|---|---|
+| a store read, the snapshot, the reservation count or the MTM status raises | exception; entry recorded `PLACEMENT_FAILED` | closed (no trade) | possible (database errors); occurrence UNKNOWN |
+| a delivery limit is `None` | CRITICAL log, `ValueError`; `PLACEMENT_FAILED` | closed | not reached (schema requires the keys) |
+| `kill_switch` is `None` | check 1 skipped; one WARNING at construction | open | not reached (switch built; live boot refuses without it) |
+| `count_live_reservations` missing | 0, silently; checks 4 and 5 fall back to the pre-FIX-185 and pre-Bug B counts | open (less strict), no log | not reached (method exists) |
+| `get_live_reservations` missing, or the hardened read raises | the DB-truth sector figure; WARNING each time | open (less strict), logged | missing: not reached; a raise (for example from the OPEN/PARTIAL read) is possible |
+| sector lookup raises or returns a non-string or empty value | "UNKNOWN", WARNING; entry continues | open (pooled bucket) | reached only without a cache (P03-S075) |
+| a symbol missing from the cache or with a blank sector | "UNKNOWN", no WARNING | open (pooled bucket) | depends on `config/instruments.csv` (A05 IR-06) |
+| MTM stale with the unrealized switch on | realized-only, WARNING ("never block-all") | open for the unrealized term | not reached at the committed `false` |
+| `sector_cap_mode` not "observe" or "enforce" at the constructor | "observe", no log | open | not reached (loader rejects other values) |
+
+Evidence: P03-S017, P03-S019, P03-S027, P03-S069, P03-S074, P03-S075; `capital/risk_engine.py` L202, L605 to L606,
+L660 to L661, L690 to L691, L704 to L709; `core/config_loader.py` L869 to L874.
+
+**P03-S082** — FACT. What reaches the kill switch from this part: the engine only reads `is_active()`; it calls no
+kill-switch method that changes state. Checks 6 and 7 refuse entries; they do not trip the kill switch (RE7: "risk_engine
+is a gate, not a monitor"). The only kill-switch write tied to the risk call is the processor's `record_api_failure` on
+`RISK_BROKER_ERROR` (P03-S079), which is not reached (P03-S080). The fund manager's post-close daily-loss breach, with
+its `on_daily_loss_breach` callback built with the kill switch in `main.py`, is parts P04 and P05's, and the kill
+switch's implementation is A13's. Evidence: `capital/risk_engine.py` L25 to L26, L366 to L369; `main.py` L2727 to
+L2735; `capital/kill_switch.py` L510 to L526, L791 to L803.
+
+**P03-S083** — FACT. Log events of the engine (logger `get_logger("risk_engine")`, `main.py` L2912; %-style messages,
+no `extra` fields): CRITICAL `risk_engine.delivery_limit_missing`; WARNING at construction for a missing kill switch;
+WARNING `risk_engine.sector_toctou_degraded` (two forms); WARNING `RiskEngine: sector_lookup_fn(...)` (two forms);
+WARNING `risk_engine.daily_loss.mtm_unavailable`; WARNING `risk_engine.sector_cap_would_reject`; WARNING
+`CONTRARY_POSITION wash trade blocked`; INFO `risk_engine.daily_loss.would_reject_with_unrealized`; INFO
+`risk_engine.approve` on every verdict. None is rate-limited: the per-call WARNINGs repeat on every approval while their
+condition holds (the sector would-reject line, for instance, on every call above the threshold in observe mode).
+Evidence: `capital/risk_engine.py` L217 to L220, L233 to L236, L449 to L453, L463 to L467, L705 to L709, L715 to
+L720, L754 to L763, L777 to L781, L408 to L414, L828 to L838.
+
+**P03-S084** — FACT. Apart from check 9's WARNING, the engine logs a rejection only in the INFO verdict line
+(`approved=False failed_check=<name>`); the rejection itself is logged at INFO by the processor ("Signal ... rejected at
+{check}: {reason}") and stored as the signal status (A06's). Evidence: `capital/risk_engine.py` L408 to L414, L777
+to L781; `signals/signal_processor.py` L1193 to L1201.
+
+<!-- END OF SECTION 5 -->

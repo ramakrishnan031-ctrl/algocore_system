@@ -495,25 +495,25 @@ R:R, sizing, risk and capital allocation).
   0.005` is not passed, A02 K-08) it computes `additional = fm.required_margin(qty, ltp, intent) -
   fm.required_margin(qty, entry, intent)` (L1224-1226) and, only when positive, calls `top_up_reservation(...,
   reason=f"price drift {pct:.2f}% → ₹{ltp:.2f}")` (L1228-1234). A failed top-up raises `OrderRejectedError` after
-  `_handle_placement_failure(..., final_status="REJECTED_PRICE_DRIFT")` (L1236-1259), which releases the reservation
-  (L4452); a successful one sets `entry_price = ltp` (L1262). The PENDING_FILL trade row, with `margin_reserved` from
+  `_handle_placement_failure(..., final_status="REJECTED_PRICE_DRIFT")` (L1236-1258), which releases the reservation
+  (L4452); a successful one sets `entry_price = ltp` (L1261). The PENDING_FILL trade row, with `margin_reserved` from
   the unbuffered `required_margin` at the pre-drift entry, is written before this check (L971-1010). Evidence: the
   lines named.
 - **P04-S059** | FACT, INTERPRETATION | FACT (interface): the top-up call sits in a `try` whose handlers re-raise only
   `OrderRejectedError` and log every other exception as `order_placer.price_drift_check_failed` with the note
-  "proceeding with original price" (`orders/order_placer.py` L1276-1290). INTERPRETATION: a `ValueError` (unknown
+  "proceeding with original price" (`orders/order_placer.py` L1274-1290). INTERPRETATION: a `ValueError` (unknown
   reservation) or a `CapitalInvariantViolation` raised by `top_up_reservation`, the latter after the kill switch's
   `hard_kill` has run (P04-S026), is treated by the placer as a failed quote and placement continues; what the kill
   switch then allows is A13's, the routing A10's. Evidence: the lines named.
 - **P04-S060** | INTERPRETATION | The fund manager's margin is direction-blind (FM4: price × quantity ÷ leverage), so a
   price rise needs more margin for a BUY and for a SELL alike; the placer's comment on the no-top-up branch, "drift
-  increased price but less margin needed (e.g., SHORT position)" (`orders/order_placer.py` L1273), does not match that
+  increased price but less margin needed (e.g., SHORT position)" (`orders/order_placer.py` L1272), does not match that
   formula (the branch is reached when the LTP is below the entry, for either side). The comment is A10's; the formula
-  is P04-S013. Evidence: L267-268; `orders/order_placer.py` L1224-1273.
+  is P04-S013. Evidence: L267-268; `orders/order_placer.py` L1224-1272.
 - **P04-S061** | FACT, INTERPRETATION | FACT: the rebuilt record has `strategy=None` (L858-869), so after a top-up
   `count_live_reservations_for_strategy` no longer counts it (L1588-1589). INTERPRETATION (A06's cap, interface): the
   per-strategy cap computes `max(open_partial + reserved, active_incl_pending) + 1` (`signals/signal_processor.py`
-  L758-771); the topped-up trade is PENDING_FILL, so the database term still sees it, but with a second reservation of
+  L760-772); the topped-up trade is PENDING_FILL, so the database term still sees it, but with a second reservation of
   the same strategy still reserved-not-placed the two are no longer added: arithmetic, one topped-up PENDING_FILL
   trade, one tagged reservation without a trade row, none open: `max(0 + 1, 1) + 1 = 2` instead of 3, so a cap of 2
   would admit a third entry in that window. The cap logic is A06's; the tag loss is the fund manager's. Evidence: the

@@ -1011,4 +1011,63 @@ A09-side facts only and reclassifies nothing.
   structure stop; and the MARKET entry type passed to the placer (P01-S094 to P01-S102); the processor's parameter name
   against the loader key of the same name (P01-S133). A08-29 is not answered. Evidence: the statements named.
 
+## 11. UNKNOWNs and points for the AUDIT (no classification)
+
+### 11.1 UNKNOWNs
+
+- **P01-S150** | UNKNOWN / NOT ESTABLISHED | The production-effective values of every key and strategy field in section 9
+  (P01-S136). Evidence: no runtime configuration snapshot was examined in this part.
+- **P01-S151** | UNKNOWN / NOT ESTABLISHED | Whether any signal at runtime reached an ATR branch, a ZERO_SL,
+  INVALID_DERIVED_PRICE, TGT_DISTANCE_TOO_SMALL or RETEST_BAD_STRUCTURE reject, a bounds adjustment or the gap buffer.
+  Evidence: code only; no runtime log or database row was examined (the WARNING and INFO lines that would show them are
+  L1808-1810, L1853-1856, L1863-1866, L1889-1893, L1919-1921).
+- **P01-S152** | UNKNOWN / NOT ESTABLISHED | How often the re-anchor took the live price and how often it fell back to
+  the stale basis, and the size of the differences between live and trigger prices (the INFO and WARNING lines
+  L1093-1097, L1089-1091, L1103-1106 would show them). Evidence: code only.
+- **P01-S153** | UNKNOWN / NOT ESTABLISHED | Whether the allocator ran in shadow or enforce mode in production, and the
+  delay between prepare and admission on enforce (A18's). Evidence: P01-S104; no runtime evidence examined.
+- **P01-S154** | UNKNOWN / NOT ESTABLISHED | Whether a non-finite price ever reached `_derive_prices` (A06 WA-07 leaves
+  the arrival of such values not established). Evidence: A06 AUDIT, WA-07; P01-S070.
+- **P01-S155** | UNKNOWN / NOT ESTABLISHED | Whether rehydrated `gate_state` rows existed at boot in production, and so
+  whether the gate path ever placed stored prices (the processor's comment calls the path dormant, L2236-2238; A07's
+  records). Evidence: L2236-2238; P01-S105.
+- **P01-S156** | UNKNOWN / NOT ESTABLISHED | The instrument ticks met in production and how often the 0.05 fallback
+  applied; A04 keeps the fallback's runtime frequency UNKNOWN, with a HISTORICAL claim that its warning "fired 8×" up to
+  01-Aug-2026 (A04 OA-36). Evidence: A04 AUDIT, OA-36 and P02-S321's row.
+- **P01-S157** | UNKNOWN / NOT ESTABLISHED | Whether the clamp's crossed-edge case (P01-S044) or its half-tick
+  `was_clamped` case (P01-S046) ever occurred; the band data are A10's and A05's. Evidence: code only.
+
+### 11.2 Points for the AUDIT
+
+Pointers only: each names what the AUDIT may examine and the statements that hold the facts; no point is classified
+here, and points in other topics' files are listed for their owners.
+
+| Point | What the AUDIT may examine | Statements | Owner of the code |
+|---|---|---|---|
+| 1 | The module's "single source of truth" claim against the inline copies of the stop, target and marketable-exit formulas | P01-S003, P01-S021, P01-S023, P01-S028, P01-S127, P01-S128 | A09; A06 (file); A11; A13 |
+| 2 | `DEFAULT_TICK`'s comment ("only the fallback ... recovery paths, tests") against its explicit and default use on live exit paths | P01-S004, P01-S006 | A09; A10, A12 (calls); related A04 CS-10, CG-12, A05 XC-04 |
+| 3 | `round_to_tick`: the unvalidated, case-sensitive mode; non-finite inputs; no documented exception | P01-S010, P01-S011 | A09 |
+| 4 | `calc_sl_limit_price`'s "Always > 0" against sub-tick triggers; no upper bound on the offset or the buffer inside the helpers | P01-S026, P01-S032 | A09 |
+| 5 | `marketable_limit_price`'s docstring, which omits the negative-buffer error, and the unchecked result | P01-S026 | A09 |
+| 6 | `clamp_exit_into_band`: crossed edges in a narrow band; an unclamped price returned unsnapped against the "tick-snapped" note; the half-tick `was_clamped` threshold; the polarity test without band data against the fail-open sentence; a NaN price returned placeable; no validation of margin or tick | P01-S044 to P01-S050 | A09 (function); A10 (use, D-44 P4) |
+| 7 | `ClampResult`'s "cannot be silently ignored" claim against what freezing does | P01-S039 | A09 |
+| 8 | `_derive_prices`: the docstring omits three rejects; the gap buffer after the bounds and unbounded; the buffer on the price, not the distance; its percent unit; its inaction at the committed windows; the float edge at the bounds; the fixed window | P01-S055, P01-S062, P01-S064 to P01-S066, P01-S110, P01-S111 | A09 decision content (D-44 P1); A02 T-07 |
+| 9 | `_derive_target`: the guard tests size, not side; `tgt_pct` has no upper bound; on FCFS and enforce a target reject arises after the reservation, on the retest path before it | P01-S077, P01-S080 | A09; the sequencing A06's |
+| 10 | The two target formulas: the 2.0 ratio fallback, a FIXED_PCT strategy's fill-time ratio, the guard at signal time only, the ATR fallback mismatch | P01-S123 to P01-S126 | A09 (A); A10 (B) |
+| 11 | The re-anchor: no deviation bound, no quote age, no re-check; the pullback strategies placed on the trigger basis; the diverter on the trigger basis | P01-S088, P01-S090, P01-S091 | A09 and A06; related A07 RP-09, EG-01 |
+| 12 | Retest pricing: no strategy stop bounds; the silent band-edge fallback; the estimate against the MARKET fill; the buffer as a percent; the parameter name against the loader key | P01-S095, P01-S097, P01-S100, P01-S101, P01-S133 | A09 use; A08 values (A08-29 not answered) |
+| 13 | The gate path: stored prices sized, reserved and placed without A09-side checks | P01-S105, P01-S148 | A09 interface; A07 |
+| 14 | Unrounded prices for sizing, reservation and target against the snapped order price | P01-S118 to P01-S122 | A09; A04 (snap); A10 |
+| 15 | Non-finite inputs through every A09-side function | P01-S070, P01-S079, P01-S089, P01-S141 | A09; related A06 WA-07 |
+| 16 | The alert's fixed "(LIMIT)" label on the retest path's MARKET entry | P01-S107 | A06 (alert content); A14 |
+| 17 | `screening/secondary_screener.py` imports the margin constant without another reference | P01-S037 | A07 |
+| 18 | Helper calls inside classes that no non-test code constructs | P01-S033, P01-S053 | A11 |
+| 19 | The double-prefixed status REJECTED_REJECTED_NO_ATR_DATA | P01-S068, P01-S113 | A06 (status write); related A06 EV-07 |
+| 20 | The shadow tracker's third derivation, not reached under the committed wiring | P01-S127 | A11; related A02 T-14 |
+
+## 12. Draft status
+
+- Statements P01-S001 to P01-S157; sections 1 to 11 complete. Prepared by the DRAFT helper for the checker and the
+  lead; nothing here is a project record or a decision.
+
 <!-- DRAFT-END -->

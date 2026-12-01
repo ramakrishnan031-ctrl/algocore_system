@@ -89,7 +89,7 @@ of P02-S006.
 
 **P02-S010** — FACT. `breakdown` by return: `{}` on `INVALID_SL_DISTANCE` (L453); only `{"qty_by_risk": ...}` on the
 input `QTY_EXPLOSION_GUARD` (L486); the five-key dict built at L515 to L521 on the `raw_qty <= 0` exit (L538); that
-dict plus the mode keys on every later return (L566 to L573, L614 to L620, L629 to L636); and, on success only,
+dict plus the mode keys on every later return (L566 to L574, L614 to L620, L629 to L636); and, on success only,
 `binding_constraint` and `actual_position_value_rs` (L784 to L785). The key list per route is in section 2.10.
 INTERPRETATION: `frozen=True` prevents re-binding the eight attributes but does not make the `breakdown` dict
 immutable (standard dataclass behaviour). Evidence: `capital/position_sizer.py` lines cited.
@@ -855,7 +855,7 @@ to L2863; `capital/position_sizer.py` L164 to L166; `core/config_loader.py` L466
 `config/system_config.yaml` L229 to L230.
 
 **P02-S126** — FACT. The adapter object exists before the sizer is built: `broker_adapter = ZerodhaAdapter(...)` at
-L2383, passed to the startup checks at L2455 and used at L2833; the order placer receives it at L3081 with the
+L2383, passed to the startup checks at L2455 and used at L2833 (paper mode); the order placer receives it at L3081 with the
 comment "FIX-072: margin cache invalidation on 16388". INTERPRETATION: the sizer's omission of the adapter is not
 caused by the adapter being unavailable at that point; the placer's half of FIX-072 is wired and the sizer's half is
 not (as A04 CS-07 records from the broker side). Evidence: `main.py` L2383, L2455, L2833, L2840 to L2863, L3081.
@@ -1323,8 +1323,8 @@ reader (P02-S144); in OFF mode the `BELOW_MIN` reason always names the flat valu
 **P02-S183** — INTERPRETATION (point). Silent or unlabelled paths: the cache miss keeps lot size 1 with no log
 (A05 IN-09; P02-S030); the zero exits, `REJECTED_LOT_SKEW` and `BELOW_MIN` log nothing in the sizer (P02-S099); a
 sizer `ValueError` (or a Python `ValueError`/`OverflowError` from a NaN or infinite input, P02-S100 to P02-S102) is
-recorded by the caller as `PLACEMENT_FAILED`, while the M-4 comment in `_derive_prices` states that an invalid
-derived input should be a rejection, not a placement failure (A06's exception routing; P02-S088, P02-S089). OPEN
+recorded by the caller as `PLACEMENT_FAILED`, while the M-4 comment in `_derive_prices` states "invalid derived
+input is a rejection, not a placement failure" (A06's exception routing; P02-S088, P02-S089). OPEN
 QUESTION (for the lead): whether the sizer-side part of this belongs to A09's AUDIT or stays with A06 under D-44.
 Evidence: as cited.
 

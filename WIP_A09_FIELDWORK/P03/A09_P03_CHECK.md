@@ -342,3 +342,111 @@ exception); `core/instrument_cache.py` L20 (IC8), L257 to L267 ("UNKNOWN" on a m
 from RE L826 to L838.
 
 <!-- END OF BLOCK 3 -->
+
+---
+
+## Block 4 — P03-S076 to P03-S100
+
+**P03-S076** — CONFIRMED. SS L926 to L931 (`sector = ?`); RE L456 to L459; `orders/order_placer.py` L710 to L728
+("UNKNOWN" on a miss, a blank, no cache or a lookup error; docstring quote L714 to L715 exact), L1001; `main.py` L3086
+(`sector_unknown_alert_pct=risk_cfg.sector_unknown_alert_pct`); YAML L323 (0.20). The alert also needs at least ten
+inserts (`_SECTOR_DQ_MIN_SAMPLE = 10`, `orders/order_placer.py` L708; A10's).
+
+**P03-S077** — CONFIRMED. Definitions at L145, L222, L248, L258, L422, L470, L805, L819 and the closure at L506; no
+store, fund-manager or kill-switch write exists in RE (its store calls are the reads of P03-S024).
+
+**P03-S078** — CONFIRMED. The only `except` clauses in RE are L462 (in `_effective_sector_margin`, `try` at L455) and
+L834 (in `_resolve_sector`, `try` at L824) (grep). The propagation cases follow from L248 to L256 and L293 to L416.
+
+**P03-S079** — CORRECTED (minor). The routing holds: `try ... except BrokerError` around each `approve` (SP L1314 to
+L1322, L2144 to L2152, L2480 to L2487); other exceptions reach the outer `except Exception` (L1233 to L1246, L2340 to
+L2355, L2616 to L2628), which writes `PLACEMENT_FAILED` (L1238, L2345, L2620) and releases a reservation only when
+one is set; each `finally` decrements only when incremented (L1248 to L1258, L2357 to L2364, L2630 to L2636). But
+"admit_prepared does the same" is not exact for the log: its ERROR line carries no traceback (L1682, `f"allocator
+admit exception for ...: {exc}"`), while the three paths append `traceback.format_exc()` (L1236, L2343, L2619). The
+status write, the release (L1684 to L1688) and the decrement (L1693 to L1698) match.
+
+**P03-S080** — CONFIRMED. `grep BrokerError` gives nothing in RE, FM, SS or `core/instrument_cache.py`; in
+`capital/kill_switch.py` only L813 and L836, both inside `record_api_failure`'s docstring and comments (L791 onward).
+The constructor takes no adapter (L145 to L191).
+
+**P03-S081** — CONFIRMED. Each row matches the cited statements and lines (L202; L605 to L606, L660 to L661; L690 to
+L691 "never block-all"; L704 to L709; CL L869 to L874).
+
+**P03-S082** — CONFIRMED. RE reads `is_active()` only (L368 to L369) and calls no state-changing kill-switch method
+(grep `self._ks`: L208 assignment, L368 and L516 `is not None` tests, and the one call, `is_active()` at L369); RE7 L25 to L26; `main.py` L2729 to L2734 builds `on_daily_loss_breach` with the kill
+switch; `capital/kill_switch.py` L510 to L526, L791 onward.
+
+**P03-S083** — CORRECTED (minor). The list of eleven log calls is complete (`grep "self._log\."` in RE: L217, L233,
+L408, L449, L463, L705, L715, L754, L777, L828, L835), the logger is `get_logger("risk_engine")` (`main.py` L2912), and
+no call is rate-limited. "The per-call WARNINGs repeat on every approval while their condition holds" is not exact:
+each repeats on every call that reaches its logging point while the condition holds, whatever the final verdict (the
+sector would-reject WARNING is also logged on calls that checks 9 or 10 then reject, and not on calls rejected at
+checks 1 to 7; the MTM WARNING is reached only by calls that pass checks 1 to 6).
+
+**P03-S084** — CORRECTED (minor). The engine side holds (check 9's WARNING L777 to L781 is its only rejection-specific
+log; the INFO verdict line L408 to L414). The processor side is stated for one path only: the FCFS path logs "Signal
+... rejected at {check}: {reason}" (SP L1194 to L1196); the gate path logs "Gate signal ... rejected at ..." (L2310 to
+L2312); the retest path "Retest signal ... rejected at ..." (L2595); `admit_prepared` writes the status (L1662) with
+no INFO line.
+
+**P03-S085** — CONFIRMED. SP L745 to L759; the quotes are exact.
+
+**P03-S086** — CONFIRMED. SP L760 (`getattr(..., 2)`), L761 to L767 (SQL exact, through `fetch_one`, SS L564 to
+L574), L768 to L769 (NULL to 0), L770 (direct call), L772 (`effective`), L773 to L779 (raise; reason exact); FM L1578
+to L1589 (`r.strategy == strategy` under `self._lock`).
+
+**P03-S087** — CONFIRMED (arithmetic re-derived). Cap 2: one active entry gives `max(1, 1) + 1 = 2`, admitted; two give
+3, rejected. No date term in L761 to L767; the tag `strategy=strategy_name` at L1330, L2160, L2493.
+
+**P03-S088** — CORRECTED (count). Schema default `max_concurrent_positions: int = 2` (`strategies/schema.py` L127, with
+the FIX-135 comment); `load_all_strategies` returns `StrategyConfig` objects (`strategies/loader.py` L102 to L110);
+no validator names the field (grep: L127 only; the validators run from L143 to L286, with a `model_validator` at
+L300, so the cited range L143 to L272 is short but the conclusion holds). The file count is wrong: there are sixteen
+strategy files; the value 2 is committed in twelve (eleven enabled and `pb01_breakout_retest`, `enabled: false`, L30,
+`max_concurrent_positions: 2`, L65) and 3 in four (`gap_fade_long`, `gap_fade_short`, `gap_go_long`, `gap_go_short`,
+all enabled, INTRADAY). Over the fifteen enabled strategies the stated sums hold: 28 for the twelve INTRADAY ones
+(eight at 2, four at 3) and 6 for the three DELIVERY ones. The interpretation holds.
+
+**P03-S089** — CONFIRMED. FM L689 to L760, rebuild L744 to L756 without `strategy` (so the dataclass default `None`
+applies, `_Reservation.strategy` L241); non-test `git grep release_slm_buffer` finds only FM (L561 comment, L689,
+L708, L715, L760).
+
+**P03-S090** — CONFIRMED. Literal sets at SP L763 to L764; the cap (L1311) precedes `approve` (L1315).
+
+**P03-S091** — CONFIRMED. SP L781 to L800 (`@staticmethod` L781; import in `try` L791 to L793; returns L794 to L800;
+docstring L783 to L790 quoted exactly); FM L100 to L101.
+
+**P03-S092** — CONFIRMED. `strategies/schema.py` L152 to L158 (intent must be INTRADAY or DELIVERY); SP L792 to L800.
+
+**P03-S093** — CONFIRMED. SP L804 to L807 ("DEFAULT OFF ... byte-identical"), L834 to L835; RE L203; YAML L302 (`true`).
+
+**P03-S094** — CONFIRMED. SP L839 (`direction`), L840 (`today`), L849 to L854 (class-qualified call and its comment),
+L855 to L856 (store call), L857 to L864 (raise; reason exact, `book` L858); the three call sites L1312 to L1313, L2142
+to L2143, L2478 to L2479 pass `intent=getattr(strategy_obj, "intent", None)`.
+
+**P03-S095** — CONFIRMED. SS L734 to L736 (executed set), L758 to L822 (SQL, scopes L807 to L811, docstring quotes
+L790 to L791, L798 to L800, L802 to L804).
+
+**P03-S096** — CORRECTED (attribution). The behaviour described holds (SS L816 to L818; executed set; TICK 2 scope; the
+opposite direction unaffected, SP L817 to L819; check 10 account-wide). The wording "one COMPLETED trade" is not the
+processor docstring's: SP L804 says "at most ONE executed trade per symbol+DIRECTION per trading day". The "COMPLETED"
+wording is in the engine's parameter comment (RE L175), the YAML comment (L285) and the loader comment (CL L778), and
+lower case in the rejection reason ("one completed trade per symbol+direction per day, per pipeline", SP L862 to
+L863) and the TICK 2 comment ("DAY-scoped completed-trade rule", SP L844). The point (the label against the code,
+which counts executed entries, filled or not) stands with that attribution; it carries into P03-S139.
+
+**P03-S097** — CONFIRMED. SP L804 to L833 and L841 to L853 (quotes exact; the draft leaves the symbol unnamed); YAML
+L290 ("27-Jul EVENING: TURNED ON by Rama. Earliest LIVE = MON 3-Aug 08:15"), L299 ("a JUDGEMENT, not a measured
+optimum"); the attributions are the legacy's.
+
+**P03-S098** — CONFIRMED. SS L817 (`SUBSTR(t.created_at, 1, 10) = ?`); RE L788 to L794.
+
+**P03-S099** — CONFIRMED. SP L855 to L856; `_in_flight_release` is called at L456 to L458, L1267 to L1269, L1699 to
+L1701 and L1733 to L1735 (grep), none of them in `continue_from_gate` (L2010 onward) or `continue_from_retest` (L2375
+onward); RE L361 to L364, L621 to L627.
+
+**P03-S100** — CONFIRMED. No `try` in SP L744 to L780; in L802 to L865 only the import `try` inside
+`_pipeline_for_intent` (L791 to L799); L770 calls `count_live_reservations_for_strategy` directly.
+
+<!-- END OF BLOCK 4 -->

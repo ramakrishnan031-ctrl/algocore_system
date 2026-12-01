@@ -742,3 +742,129 @@ production contents, and whether any deployed variant ever built the engine (A05
 no production database was examined. Evidence: the cited legacy lines; A05 AUDIT XC-06.
 
 <!-- END OF SECTION 4 -->
+
+---
+
+## 5. The capital-metrics populations compared (facts only; groundwork for A07-06)
+
+`scripts/compute_strategy_metrics.py` is A07's script (A07 SL-08, SL-12; A07-33 cited only); it is read here only to
+compare populations. Nothing in this section is a finding, a defect or a classification.
+
+**P06-S085** — FACT (scope). The Open Issues entry A07-06 records Rama's note of 24-Nov-2026, "Capital metrics may
+have a bug, but it should consider that too (later we will discuss deeply)", as an OPEN QUESTION handed to A09, with
+the resolution "nothing establishes a defect in A09's capital metrics, and its nature is not inferred". The note does
+not define "capital metrics", and no meaning is inferred here. This section compares, as facts, how the governor,
+the allocator and the metrics script choose trades and which money field each reads. Evidence: Open Issues Register
+A07-06; A07 AUDIT SL-12; A07 STUDY P07-S047.
+
+**P06-S086** — FACT. The six queries side by side (G = governor, A = allocator, M = metrics script):
+
+| Aspect | G `_get_today_pnl` | G `_get_avg_daily_loss` | A `_fetch_stats` | M `compute_sharpe` | M `compute_win_rate` | M `_get_active_strategies` |
+|---|---|---|---|---|---|---|
+| Status set | CLOSED, CLOSED_MANUAL | CLOSED, CLOSED_MANUAL | CLOSED, CLOSED_MANUAL | CLOSED | CLOSED | CLOSED |
+| Money field | `SUM(gross_pnl)` | `SUM(gross_pnl)` per date, losing dates only, then `AVG` | wins `net_pnl > 0`; `COUNT(*)` | `SUM(net_pnl)` per date | each `net_pnl` | none |
+| NULL money | ignored by `SUM` | ignored; NULL-total dates dropped | rows excluded (`net_pnl IS NOT NULL`) | rows excluded | rows excluded | no condition |
+| Day key | `updated_at LIKE 'today%'` | `SUBSTR(updated_at,1,10)` | window `DATE(created_at)`; days `DATE(exit_time)` | `SUBSTR(updated_at,1,10)` | `SUBSTR(updated_at,1,10)` | `SUBSTR(updated_at,1,10)` |
+| Window | today | the 10 calendar dates before today | `DATE(created_at) >= today − 10`, no upper bound | run date − 30 to run date (31 dates) | as `compute_sharpe` | `>= run date − 30`, no upper bound |
+| Clock | `today_ist()` | `today_ist()` | `date.today()` | `--date` or `today_ist()` | as `compute_sharpe` | as `compute_sharpe` |
+| `mode` filter | none | none | none | none | none | none |
+| Result | rupees | rupees (negative, or 0.0) | win rate, trading days | Sharpe or None (0.0 at zero spread) | win rate, average P&L, count | strategy names |
+
+Evidence: `capital/strategy_governor.py` L91 to L127; `capital/performance_allocator.py` L56 to L74, L130 to L174;
+`scripts/compute_strategy_metrics.py` L35, L60, L70 to L173, L315.
+
+**P06-S087** — FACT. Status sets: the governor and the allocator count CLOSED and CLOSED_MANUAL; the script's three
+queries count CLOSED only (A07 SL-12, unchanged). CLOSED_MANUAL is set by the reconciler's check when the broker
+position is gone while the local trade is open, partial or exiting ("a manual broker close, an SL-hit not relayed to
+the system, or ... a trade left in EXITING by a HARD_KILL / emergency flatten"), with `exit_reason = 'MANUAL'`; the
+money fields follow in a second write. Evidence: `capital/strategy_governor.py` L98, L117;
+`capital/performance_allocator.py` L144; `scripts/compute_strategy_metrics.py` L95, L140, L168;
+`core/state_store.py` L1794 to L1822, L1824 to L1872.
+
+**P06-S088** — FACT. Money fields: the governor sums `gross_pnl`; the allocator and the script read `net_pnl`; on a
+row closed by the central close, `net_pnl = gross_pnl − charges` (P06-S024). INTERPRETATION: the governor's figures
+leave out charges and the other two include them; a trade with a small gross gain and a net loss adds to a positive
+day for the governor and counts as a loss (not a win) for the allocator and the script. Evidence:
+`capital/strategy_governor.py` L95, L114, L121; `capital/performance_allocator.py` L141, L145;
+`scripts/compute_strategy_metrics.py` L92, L96, L137, L141; `orders/order_manager.py` L613.
+
+**P06-S089** — FACT. NULL money values: the governor's `SUM` ignores a NULL `gross_pnl` (the row adds nothing, and a
+date whose total is NULL is left out of the average); the allocator and the script's two metric queries leave out rows
+with a NULL `net_pnl`; the script's strategy-set query has no money condition. Between the two writes of a manual or
+GTT close, a closed row has NULL money fields unless they were set before (P06-S024). Evidence:
+`capital/strategy_governor.py` L95, L121; `capital/performance_allocator.py` L145;
+`scripts/compute_strategy_metrics.py` L96, L141, L165 to L172.
+
+**P06-S090** — FACT. Day keys: the governor and the script date a trade by `updated_at`; the allocator windows on
+`DATE(created_at)` and counts days on `DATE(exit_time)`. HISTORICAL (another reader in A03's store):
+`get_today_closed_pnl` keys on `substr(COALESCE(exit_time, updated_at), 1, 10)`, its docstring (M-K1, "date-key fix
+14-Jul") stating that "exit_time is the immutable moment of exit; updated_at is mutable, so a later touch of a closed
+row (e.g. a reconciler action days later) must NOT re-attribute its P&L to another day -> prefer exit_time" and that
+SQLite `DATE()` "would FIRST normalise a '+05:30'-offset timestamp to UTC". The risk engine's consecutive-loss read
+keys on `SUBSTR(exit_time, 1, 10)` (P03-S053). INTERPRETATION: one closed trade can fall on different dates for these
+readers when a later write moved its `updated_at` (A03 R-13; A07 SL-13) or when a time falls before 05:30 IST (A03
+R-12, the allocator's `DATE()`). Evidence: `capital/strategy_governor.py` L99, L113, L118 to L119;
+`capital/performance_allocator.py` L142, L146; `scripts/compute_strategy_metrics.py` L91, L97 to L98, L142 to L143,
+L169; `core/state_store.py` L3194 to L3230; A03 AUDIT R-12, R-13; A07 AUDIT SL-13.
+
+**P06-S091** — FACT. Windows: the governor uses today and, for the average, the `lookback_days` (10) calendar dates
+before today, losing dates only; the allocator uses entries created since `date.today() − lookback_days` (10 by
+default, no configuration key) with no upper bound; the script uses the run date minus `--lookback` (30 by default) up
+to the run date inclusive, and a fixed 30-day lower bound without upper bound for its strategy set (A07 P07-S017,
+P07-S019). INTERPRETATION: "lookback" names three different spans in the three components. Evidence:
+`capital/strategy_governor.py` L109, L118 to L119; `capital/performance_allocator.py` L59, L73 to L74, L146;
+`scripts/compute_strategy_metrics.py` L60, L85 to L87, L97 to L98, L131 to L133, L162 to L164, L169.
+
+**P06-S092** — FACT. Clocks: the governor calls `today_ist()`; the script uses `--date` or `today_ist()`; the allocator
+uses `date.today()` (P06-S052). Evidence: `capital/strategy_governor.py` L92 to L93, L106 to L108;
+`scripts/compute_strategy_metrics.py` L35, L315; `capital/performance_allocator.py` L73.
+
+**P06-S093** — FACT. None of the three filters on `trades.mode`, and all three match `trades.strategy` exactly. The
+governor's key is the processor's `strategy_name`, which is also the `strategy` the processor passes to the placer
+for the trade row on each path. INTERPRETATION: the three readers see the same strategy's rows only as far as every
+writer of `trades.strategy` uses the same names (A10's writer, at the interface). Evidence:
+`capital/strategy_governor.py` L97, L116; `capital/performance_allocator.py` L147;
+`scripts/compute_strategy_metrics.py` L94, L139, L167; `signals/signal_processor.py` L1455, L2260, L2557;
+`orders/order_placer.py` L996 to L1000.
+
+**P06-S094** — FACT. Outputs and consumers: the governor's two figures are used at once inside `check()` and stored
+nowhere (P06-S028); the allocator's figures become weights that nothing consumes (P06-S061); the script writes Sharpe,
+win rate, average P&L and trade count to `strategy_metrics` (rounded to 4, 4 and 2 places), read by its own demotion
+check, which only logs (A07 SL-08). No file under `capital/` refers to `strategy_metrics` (text search; as A07
+P07-S047 records). INTERPRETATION: the three components share only the `trades` table, and none consumes another's
+result. Evidence: `capital/strategy_governor.py` L67 to L87; `capital/performance_allocator.py` L56 to L126;
+`scripts/compute_strategy_metrics.py` L176 to L291; `git grep strategy_metrics -- 'capital/*'` (no match).
+
+**P06-S095** — FACT. When they run: the governor at each check before the cutoff (in practice the FCFS path,
+P06-S044); the allocator never in the `main.py` build; the script as a separate process, its docstring saying "Run
+by cron at 16:15 IST -- after EOD report and reconciliation", through `_cron_main` with a non-trading-day skip. The
+script opens `--db` or `_ROOT / "data_store" / "trading_system.db"`, while `main.py` opens
+`Path("data_store/trading_system.db")` relative to its working directory. INTERPRETATION: the two name the same file
+when the trading process runs from the repository root, which is A01's and A16's and is not established here.
+Evidence: `scripts/compute_strategy_metrics.py` L11, L52 to L54, L308, L335 to L352; `main.py` L2233 to L2237.
+
+**P06-S096** — INTERPRETATION (arithmetic; an illustration of the differences above, no defect inferred). One
+strategy, one day, three closed trades with their money fields written: T1 CLOSED, gross −100, charges 20, net −120;
+T2 CLOSED_MANUAL, gross −50, charges 10, net −60; T3 CLOSED, gross +15, charges 20, net −5. The governor's day total is
+−100 − 50 + 15 = −135 (gross, T2 included). The script's daily total for that date is −120 − 5 = −125 (net, CLOSED
+only), with a win rate of 0 of 2. The allocator counts 3 closed trades and 0 wins. Evidence: the queries of P06-S086;
+arithmetic.
+
+**P06-S097** — FACT (A07's records, cited unchanged). A07 SL-12 is an ISSUE with the owners "A07 (the script's status
+set); A09 (the governor and the allocator); A03 (the status values); A15 (the readers)"; A07-05 (OPEN QUESTION:
+whether CLOSED_MANUAL was meant to count in the metrics) and A07-06 (OPEN QUESTION: Rama's suspicion) stay as
+recorded; whether CLOSED_MANUAL trades existed in production is UNKNOWN / NOT ESTABLISHED (A07-SU-38). This section
+adds A09-side facts only and changes no A07 record. Evidence: A07 AUDIT SL-12; Open Issues Register A07-05, A07-06;
+A07 STUDY A07-SU-38.
+
+**P06-S098** — FACT (pointers to other readers of closed-trade results, for the AUDIT's context only). The risk
+engine's DAILY_LOSS check reads the fund manager's `daily_realized_pnl`, the sum of `fm_ledger.pnl_delta` for the
+date, net of costs (P03-S056); its CONSECUTIVE_LOSSES check reads `recent_trade_pnls` (CLOSED and CLOSED_MANUAL,
+`net_pnl IS NOT NULL`, `SUBSTR(exit_time, 1, 10)` equal to today; P03-S053). `get_today_closed_pnl` (net, CLOSED and
+CLOSED_MANUAL, `COALESCE(exit_time, updated_at)`) is read by `reports/daily_trade_review.py` L1055,
+`scripts/eod_broker_reconcile.py` L268 and `scripts/reconcile_pnl.py` L151 (A15's and A12's files). Other readers of
+`strategy_metrics` exist outside `capital/` (`scripts/system_manager.py` L563 to L572,
+`scripts/gemini_premarket_brief.py` L113 to L114; not A09's). Evidence: P03-S053, P03-S056; `core/state_store.py`
+L972 to L1009, L3194 to L3230; the cited callers.
+
+<!-- END OF SECTION 5 -->

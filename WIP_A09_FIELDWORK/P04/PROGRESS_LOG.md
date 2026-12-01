@@ -20,3 +20,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:02 IST | CHECK | Block 3 (P04-S051 to P04-S075: 25 CONFIRMED; S062 traced line by line and CONFIRMED with precision notes) | A09_P04_CHECK.md | block 4 (P04-S076 to P04-S100)
 01-Dec-2026 14:03 IST | CHECK | Block 4 (P04-S076 to P04-S100: 23 CONFIRMED, 2 CORRECTED: S093 lines, S096 one clause) | A09_P04_CHECK.md | block 5 (P04-S101 to P04-S125)
 01-Dec-2026 14:04 IST | CHECK | Block 5 (P04-S101 to P04-S125: 18 CONFIRMED, 7 CORRECTED: S104 interpretation, S108 fact, S111 clause, S114 lines, S116 lines, S117 citation, S124 case) | A09_P04_CHECK.md | block 6 (P04-S126 to P04-S136), omissions, totals
+01-Dec-2026 14:06 IST | CHECK | Block 6 (P04-S126 to P04-S136: 11 CONFIRMED), omissions O-01 to O-07, totals (124 CONFIRMED, 12 CORRECTED, 0 NOT SUPPORTED) | A09_P04_CHECK.md | CHECK complete; hand-back to the lead

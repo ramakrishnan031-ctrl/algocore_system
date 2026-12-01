@@ -607,3 +607,115 @@ fund-manager docstrings L1730-1731, L1995, L2216-2217; L2221-2223; `orders/eod_s
 describes the FIX-069 re-queue and a later reprocessing of the same signal; A03 P-28 row as cited.
 
 <!-- END OF BLOCK 5 (P04-S101 to P04-S125) -->
+
+## 6. Statements P04-S126 to P04-S136
+
+**P04-S126** — CONFIRMED. C.1 routes: L615-634 and the other captures (P04-S026), L932-933 with L986-988 (P04-S074),
+L1129-1132 and L1201 (P04-S023); the callback at L1356-1361 runs inside the lock (opened L1261) and `main.py` L756-817
+runs the notifier, `fire_now` and `soft_kill`. Note: the held sequence also includes the EOD module's fixed 2-second
+sleep (`orders/eod_squareoff.py` L424; omission O-02).
+
+**P04-S127** — CONFIRMED. `signals/signal_processor.py` L1403, L2220, L2526 (reasons as quoted); one lock acquisition
+and one `_write_ledger` transaction per `reserve` and `release` call (L540, L584-595; L648, L658-669).
+
+**P04-S128** — CONFIRMED. Order on the fused path: `reserve` L1328, alert L1370-1371, late checks L1384-1405,
+throttle L1407-1418 (`release(..., "entry_throttled")` L1413; gate L2228, retest L2533); A06 ET-03 Owner names "A09
+(the reservation and what other signals see while it is held)"; counts L1562-1589 and the sector sum
+`capital/risk_engine.py` L447-458.
+
+**P04-S129** — CONFIRMED (UNKNOWN / NOT ESTABLISHED correctly labelled; no runtime configuration was examined).
+
+**P04-S130** — CONFIRMED (UNKNOWN correctly labelled). Note: a HISTORICAL claim bears on its last part, see omission
+O-05.
+
+**P04-S131** — CONFIRMED (UNKNOWN). Note: O-05 is a HISTORICAL claim about RESERVE rows without a closing row, not
+about records held in a running process; the UNKNOWN stands.
+
+**P04-S132** — CONFIRMED (UNKNOWN). The INFO key `order_placer.price_drift_top_up_success` is at
+`orders/order_placer.py` L1263.
+
+**P04-S133** — CONFIRMED (UNKNOWN). CRITICAL key `commit_to_used_failed_hard_kill` at L1011.
+
+**P04-S134** — CONFIRMED (UNKNOWN). CRITICAL key `fund_manager.daily_loss_breach` at L1350.
+
+**P04-S135** — CONFIRMED (UNKNOWN).
+
+**P04-S136** — CONFIRMED (UNKNOWN). WARNING key `fund_manager.release_used_commit_unresolved` at L1403.
+
+Points for the AUDIT (draft section 12.2; pointers, not statements): their statement references resolve. Three points
+should carry this check's corrections when assembled: point 3 (P04-S104: replayed records cause no gap; the restore
+gap concerns crash-case records whose trades are UNKNOWN_IN_FLIGHT or PENDING), point 10 (P04-S096, P04-S111: the
+day's sum restarts at 0.0 and then carries post-reset closes) and point 14 (P04-S108: L3653 is a fresh stamp). Point 1
+is supported by P04-S062 as CONFIRMED.
+
+<!-- END OF BLOCK 6 (P04-S126 to P04-S136) -->
+
+## 7. Omissions within the P04 brief's scope
+
+**O-01** — FACT, INTERPRETATION (`release_used` failure routes; adds to P04-S097). The daily-loss callback is called
+without a `try` (L1356-1361), after the RELEASE_USED row and the in-memory change (L1300-1326). In the wired callback
+the notifier and `fire_now` are wrapped (`main.py` L780-792, L794-809) but the final `kill_switch.soft_kill(...)` is
+not (L811-814). INTERPRETATION: an exception there would leave `release_used` after the mutation, with no
+`ReleaseResult`, and reach the callers' broad `except` (P04-S097), where the reconciler's CHECK4 handler would log
+"margin NOT freed" although it was freed (`orders/order_reconciler.py` L2490-2495). Whether `soft_kill` can raise is
+A13's.
+
+**O-02** — FACT, INTERPRETATION (precision to P04-S096 and P04-S126). The EOD sequence that the callback runs under the
+fund-manager lock contains a fixed `time.sleep(2)` (`orders/eod_squareoff.py` L417-424) whose stated purpose is to let
+phantom fills "Arrive via order_monitor poll ... Update the state_machine and DB" on other threads; any fund-manager
+call those threads make in that window (for example `commit_to_used` for a phantom entry fill, which takes the lock at
+L933) waits until the callback returns. The EOD module's own lock is held only around its flag updates
+(`orders/eod_squareoff.py` L270-271, L221-227), so no lock-order cycle was found there. The sequencing is A12's.
+
+**O-03** — FACT, INTERPRETATION (restore path; adds to P04-S079 and P04-S082). `_restore_reserve_from_ledger` re-applies
+the RESERVE amount through `_apply_reserve` (L2288-2298) without the availability test that `reserve` makes (L565-577),
+so a restore can take the bucket's availability below zero. `restore_adopted_reservation` checks the invariant at once
+(L1161-1162): availability below −1.0 trips the per-bucket guard (L2427-2454) and the hard kill runs after the lock
+(L1167-1169). `commit_adopted_entry` and `release_adopted_reservation` check only at the end of the commit or release
+(L978; L677).
+
+**O-04** — FACT, INTERPRETATION (pointer to part P05; bears on P04-S079 and P04-S084). A restored record's margin is the
+RESERVE amount, while BL-3 check 7 compares each live record's margin with the signed sum of its chain's
+`margin_delta` (`orders/order_reconciler.py` L4026-4039) and publishes a `CapitalDriftDetected` with source
+`fund_manager_self_check` beyond its tolerance (L4047-4053). A chain with a TOP_UP row (+top-up) or an earlier RELEASE
+row (−R, P04-S084) differs from the restored margin by that amount. The check and its tolerance are P05's.
+
+**O-05** — HISTORICAL (bears on P04-S130 and P04-S131). The `main.py` comment at L2793-2800 (A01's file; truth not
+assumed) states that 10 reservations dated 15 to 18 Jun 2026, totalling Rs1,628.13, "carry NO terminating row and never
+will", all on CANCELLED or CLOSED_MANUAL trades, deliberately left unreconciled; its rule is said to live in
+`docs/04_db_schema_reference.md`. So a legacy record claims that RESERVE chains without a closing row existed; the
+runtime UNKNOWN of P04-S130 stands.
+
+**O-06** — INTERPRETATION with arithmetic (adds to P04-S039 and P04-S092). `release_used` adds the released margin plus
+the net P&L to the bucket's availability (L1324) and the P&L to `_total` (L1326). A net loss larger than the released
+margin plus the bucket's free availability drives the availability below −1.0; the global sum still balances, but the
+per-bucket guard (L2427-2454) raises, so the close ends in a violation and a hard kill after the lock (L1371-1373).
+Arithmetic: INTRADAY bucket with availability 0.00, a SHORT of 10 at 100 (committed 200.00) closed at 120 with costs
+30.00: gross −200.00, net −230.00, availability 0.00 + 200.00 − 230.00 = −30.00 < −1.0. Whether such a close occurred:
+UNKNOWN / NOT ESTABLISHED.
+
+**O-07** — FACT (configuration; adds to P04-S116 and P04-S117; A02's file). The configuration auditor's stale-default
+guard (group F) imports `capital.fund_manager` and reads `FundManager.__init__`'s default for `daily_loss_limit_pct`
+by `inspect.signature`, warning when it differs from `risk.daily_loss_limit_pct` (`core/config_auditor.py` L171-180,
+L617-644); the guard does not cover `slm_margin_buffer_pct`, the one fund-manager key that relies on the constructor
+default (A02 K-08). The auditor's G2 also warns when `leverage_map.INTRADAY` or `COVER_ORDER` exceeds 10 (L696-702),
+which the loader's committed `max_allowed: 10.0` already prevents.
+
+<!-- END OF SECTION 7 -->
+
+## 8. Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 124 | all others |
+| CORRECTED | 12 | substantive (fact, clause or interpretation): P04-S041, S096, S104, S108, S111, S124; lines or citation only: P04-S027, S030, S093, S114, S116, S117 |
+| NOT SUPPORTED | 0 | — |
+| Total | 136 | P04-S001 to P04-S136, no gaps |
+
+Omissions: 7 (O-01 to O-07). Statements relying on executing legacy code: none. Call-site map (section 9): complete
+for every method in the brief's scope and interface-only. P04-S062: CONFIRMED by a line-by-line trace (offset +40.00 in
+the example; `CapitalStateInconsistent`; boot exit 3 through `main.py` L2822-2825).
+
+Finished: see the progress log.
+
+<!-- CHECK-END -->

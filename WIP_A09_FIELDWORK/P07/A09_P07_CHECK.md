@@ -153,3 +153,93 @@ F-20 the substring test); P05 CHECK note on P05-S080; P01 CHECK O-02 and O-09; P
 L696-702).
 
 <!-- END OF SECTION 1 -->
+
+## 2. Section 2 of the draft: remaining inherited items (P07-S017 to P07-S031)
+
+### 2.0 Task item (c): the six items covered only by P07, against the code
+
+A06 WA-06 (P07-S017 to P07-S019), A07 SL-29 (P07-S020, P07-S022), A07 SL-30 (P07-S021, P07-S022), A07 XS-08 (P07-S026,
+P07-S027), Open Issues A05-48 (P07-S030) and A07-21 (P07-S031) were each re-read in `signals/signal_processor.py`,
+`capital/`, `screening/`, `docs/` and the records. The record descriptions in the section prefaces hold: A06 AUDIT WA-06
+(heading L1974; "ISSUE, with MATCH parts and an UNKNOWN part", L2009; Owner L2018) and its hand-off row L2271; A07 AUDIT
+SL-29 and SL-30 (L1175-1176, both MATCH, Owner A07 for the logic, A06 for the call site or orchestration) and the hand-off
+row L1209, whose last clause is the quoted sentence; EG-01 (L3172-3184; Owner as quoted; "the skipped re-anchor is A09's
+decision, handed off"); XS-08 (L4202-4216; ISSUE (minor), with MATCH parts; Owner as quoted). Results: one clause of
+P07-S017 corrected and two line references of P07-S026 corrected; everything else holds (verdicts below).
+
+### 2.1 Verdicts
+
+**P07-S017** — CORRECTED (one clause). The cited lines hold: `now = now_ist()` L910; the age test L915-921 (reject only
+when `age_sec > self._signal_expiry_sec`); governor L985-988; `_derive_prices` L1028-1030 and L1098-1100; sizer L1112-1121;
+cap and rule L1311-1313 inside `portfolio_lock` (L1307, in `_admit_and_place`, L1277); `approve` L1315-1318; `reserve`
+L1328-1331; `_derive_target` L1368; `triggered_at` at L999, L1141, L1157, L1167, L1629 (`triggered_epoch`, L1644), L1187,
+L1429 and L1515; no A09 function receives `triggered_at`. Wrong: "Every A09 step after it uses that `now` or no time at
+all". Correct: four A09 steps take their own clock reading: the governor's day and lookback queries (`today_ist()`,
+`capital/strategy_governor.py` L92-93, L106-109), the symbol-direction rule (`today = now_ist().date().isoformat()`,
+`signals/signal_processor.py` L840), the risk engine's `_approve` ("Read date once", `capital/risk_engine.py` L293) and
+`reserve`'s ledger timestamp (`capital/fund_manager.py` L582); none of them uses `triggered_at`, so P07-S019's conclusion
+stands. Note: the enumeration of `triggered_at` uses within the FCFS run omits the `P2_REJECT` evidence record of
+`_process_one`'s reject handler (L1208; the wrapper `_process_one_safe` has another at L451); neither is an A09 function.
+
+**P07-S018** — CONFIRMED. `continue_from_gate` (L2010): kill switch L2038-2039, `now = now_ist()` L2042, window L2043, shadow
+guard L2048, lookup L2051-2057, strategy control L2062-2075, per-strategy window L2078-2083, governor L2088-2093, then the
+stored prices L2095-2099; `continue_from_retest` (L2375): `now` L2399, governor L2428, comment L2396 ("Last-mile gates (NO
+60s expiry — park-and-resume)"), docstring L2377-2379. Neither function has a `triggered_at` reference.
+
+**P07-S019** — CONFIRMED (INTERPRETATION sound). The processor's test lets a negative age pass (`age_sec > expiry` is false);
+the re-anchor has no quote-age or deviation test (L1092: `if live_ltp and live_ltp > 0`). Note: of the ten strategies
+without pullback wait, `pb01_breakout_retest` is disabled (`enabled: false`, `config/strategies/pb01_breakout_retest.yaml`
+L30), so strategy control refuses it before the re-anchor; nine enabled strategies can reach it.
+
+**P07-S020** — CONFIRMED. L959-972, L977-982, L985-990, L998-1020, L1028-1030, L1042-1056, L1081-1106, L1112-1128,
+L1307, L1311, L1312-1313, L1315-1325, L1328-1338. Before L959 only non-A09 steps run (kill switch, windows, age, shadow
+guard L928, scanner mapping and strategy lookup L939-953).
+
+**P07-S021** — CONFIRMED. Gate: L2062-2075, L2078-2083, L2088-2093, L2095-2099, L2107-2124, L2133-2136, L2138, L2141,
+L2142-2143, L2145-2155, L2158-2168. Retest: L2411-2418, L2420-2425, L2427-2430, L2435-2442, L2443, L2447-2452,
+L2454-2465, L2467, L2469-2472, L2474, L2477, L2478-2479, L2480-2489, L2490-2499.
+
+**P07-S022** — CONFIRMED. The governor sites L986-988, L2089-2091, L2428; SL-30's fixed reachability wording and its SL-06
+pointer are as quoted (A07 AUDIT L1176).
+
+**P07-S023** — CONFIRMED. `git grep pullback_wait_enabled` over non-test `.py` files: the reader L1082, a comment L1060 and
+the schema field `strategies/schema.py` L111. The six files set it true (each `enabled: true`, intent INTRADAY); comment
+L1074-1075 and L2236-2238 as quoted; `EntryGate.add` occurs only in a docstring (`screening/entry_gate.py` L103) and a log
+text (L320).
+
+**P07-S024** — CONFIRMED. L2095-2097, L2099; `continue_from_gate` (L2010-2374) calls neither `_derive_prices` nor
+`_derive_target` (their only call sites are L1028, L1098, L1368, L1588, L2467); sizer L2107-2117; reserve L2158-2161;
+`release_ltp` L2262; `screening/entry_gate.py` L209-216 (the `WatchEntry` built from the `gate_state` row) and L66.
+
+**P07-S025** — CONFIRMED (INTERPRETATION sound; A07-SU-01 and A07-Q13 as recorded, A07 AUDIT L319, L389).
+
+**P07-S026** — CORRECTED (lines only). In `docs/01_system_architecture.md` the step-executor sentence is at L99-100 and the
+secondary-screener sentence at L101 (L97 is the heading "### Screening Layer" and L98 the quality-scorer line); A07 XS-08
+cites the span "L97 to L102". The processor sentence L66-68, the dating (2026-06-03, `37e6698670504652a73c05d39b98bf0c56cc0737`,
+IS-565) and the A09-side facts hold: the risk engine's checks 4, 6 and 8 are OPEN_POSITIONS, CONSECUTIVE_LOSSES and
+SECTOR_EXPOSURE (`capital/risk_engine.py` L543, L673, L733).
+
+**P07-S027** — CONFIRMED. Tier note L3 (date), L4 ("MEASUREMENT ONLY"), L5 (deployed SHA `0197923`), L8 ("true for 111 of 483
+trades"), §1 table L58-68 (L62 thresholds "from config" at `config/system_config.yaml:508-509`; L64 "passed positionally,
+arg 6" at `:963`, `:1901`, `:2222`; L65 `:467`; L66 `:470`; L67 `:527`; L68 `:530`); baseline: tier sixth positional argument
+at L1118, L2114, L2457; `capital/position_sizer.py` L542, L545, L602, L605.
+
+**P07-S028** — CONFIRMED. A06 AUDIT L3539 (PQ-02 heading) and L4011 (hand-off row, quoted text present); `signals/signal_processor.py`
+L1403, L2220, L2526; P04 CHECK on P04-S127 CONFIRMED.
+
+**P07-S029** — CONFIRMED. Open Issues Register A03-12 (L901; U-01's Owner text as quoted), A03-17 (L976; "A09 or A18 (item 3)"),
+A06-09 (L3135; Decision OPEN QUESTION); P04 CHECK on P04-S124 ("fits P-11 point (4) and U-01 only") and on P04-S030 (lines
+only); P06-S106 (CONFIRMED in the P06 CHECK); the P01 draft's section 7 preface (L693) and the P01 CHECK point (c) (L501)
+with its wording note on P01-S110 (L510).
+
+**P07-S030** — CONFIRMED. `git grep -n -i` for `fno`, `f&o`, `is_fno` over `capital/` and `orders/price_math.py`: only the three
+comments named (`capital/position_sizer.py` L294, `orders/price_math.py` L24, `capital/kill_switch.py` L832); no hit in the
+processor's A09 ranges; `main.py` L2908. Open Issues A05-48 (L2839) Owner text as quoted; A05 AUDIT IR-06 (L2239) records
+"`is_fno` has no Live reader (IN-06)".
+
+**P07-S031** — CONFIRMED. `capital/position_sizer.py` L261 (`score_tier: str`), L542; `config/system_config.yaml` L238-240;
+A07 AUDIT QS-04 (L2360; impact L2369), Open Issues A07-21 (L4062, Impact field), Audit Findings Register L1372; the score is
+rounded by `int(round(final_score))` (`screening/quality_scorer.py` L108), and Python's `round` rounds half to even
+(language rule, INTERPRETATION). Arithmetic: 0.70 / 0.50 = 1.4.
+
+<!-- END OF SECTION 2 -->

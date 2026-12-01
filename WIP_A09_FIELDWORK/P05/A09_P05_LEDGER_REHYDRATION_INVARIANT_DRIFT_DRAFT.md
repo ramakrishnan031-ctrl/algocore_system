@@ -47,8 +47,8 @@ R:R, sizing, risk and capital allocation).
   reason `initialize with broker_balance=<b>` (the float's default text), no signal or reservation ID, and
   `margin_delta` and `pnl_delta` 0.0 (L466-476). INTERPRETATION: the row records the seed. The in-memory `_total`
   equals the seed only until `rehydrate_from_open_trades` adds the positional carry and today's realized P&L, which
-  it does without writing any row (P05-S034, P05-S036), so after every boot with a carry or a realized P&L the INIT
-  row's `balance_after` is not the total the process trades on. Evidence: the lines named; L1767-1893 contain no
+  it does without writing any row (P05-S028, P05-S043, P05-S045), so after every boot with a carry or a realized
+  P&L the INIT row's `balance_after` is not the total the process trades on. Evidence: the lines named; L1767-1893 contain no
   `_write_ledger` call.
 - **P05-S002** | FACT, INTERPRETATION | FACT: `initialize` accepts any number: zero, negative or non-finite (no test of
   the value in L456-488). At boot `rehydrate_from_open_trades` always follows (`main.py` L2815) and always ends with
@@ -56,7 +56,7 @@ R:R, sizing, risk and capital allocation).
   (every partition 0.0) and every later `reserve` fails as insufficient capital (P04-S036 step 8) without any kill; a
   negative seed makes both availabilities negative (0.70 and 0.30 of it), and once one is below −1.0 (a seed below
   about −1.43, through the intraday share) the per-bucket guard fails at the end of the replay: hard kill, then
-  `CapitalStateInconsistent` and exit 3 (P05-S040, P05-S052). A non-finite seed reaches `_write_ledger` unchanged;
+  `CapitalStateInconsistent` and exit 3 (P05-S047, P05-S058). A non-finite seed reaches `_write_ledger` unchanged;
   how SQLite stores it in the `REAL NOT NULL` `balance_after` column is A03's and not examined here. Evidence:
   L456-488, L1878-1893; `main.py` L2761, L2815-2825.
 - **P05-S003** | FACT | Call site (A01's wiring; A01 B-22 is a MATCH as wiring): `main.py` derives
@@ -78,7 +78,7 @@ R:R, sizing, risk and capital allocation).
   (L2055-2073). Evidence: the lines named.
 - **P05-S005** | FACT | The broker read behind the live seed (A04's adapter; A04 RD-06 at the interface):
   `ZerodhaAdapter.get_margins()` (`broker/zerodha_adapter.py` L1485-1531) returns the frozen `MarginInfo(net,
-  available, used, ts)` (L201-206). In paper mode it returns the paper capital (L1493-1506). In live mode it calls
+  available, used, ts)` (L200-205). In paper mode it returns the paper capital (L1493-1506). In live mode it calls
   `kite.margins(segment="equity")` and raises a translated error if the call fails (L1510-1513); otherwise `equity =
   raw if isinstance(raw, dict) else {}` and `net = float(equity.get("net", 0.0))` (L1518-1520). A valid zero, a
   response that is not a dictionary and a dictionary without `net` all give `net == 0.0`, with no marker; only the
@@ -87,7 +87,7 @@ R:R, sizing, risk and capital allocation).
   adapter defaulted: `compute_live_seed` passes either on, minus Σ, and `initialize` accepts it (P05-S002). With no
   open trade the result is a zero-capital session in which every reservation fails, with no kill; with open trades
   the outcome depends on the bucket: positional trades are offset by the carry and pass the end-of-replay check,
-  intraday trades put the intraday availability below zero and stop the boot (P05-S040). An exception from the broker
+  intraday trades put the intraday availability below zero and stop the boot (P05-S044). An exception from the broker
   call is not caught at the call site (A01 S-27: "the live seed is a broker call outside any try"), so it leaves
   `_main_locked` by A01's generic route. A04-20's history stays OPEN; this statement records code only. Evidence:
   P05-S002 to P05-S005.
@@ -156,8 +156,8 @@ R:R, sizing, risk and capital allocation).
   two bases sum to `_total` when the percentages sum to 1.0 (FM12's 1e-9 check, P04-S017), so after a sync available +
   reserved + used over both buckets equals `_total` by construction (within float rounding, compared at paise with a
   1.0 tolerance): the sync cannot fail the global equality and fails only through the non-negativity guards (a
-  bucket's availability, or a pre-existing negative reserved or used, below −1.0, or a total below −1.0; P05-S058).
-  The re-split also discards any earlier per-bucket attribution of realized P&L (P05-S008). If the cash already
+  bucket's availability, or a pre-existing negative reserved or used, below −1.0, or a total below −1.0; P05-S058,
+  P05-S059). The re-split also discards any earlier per-bucket attribution of realized P&L (P05-S008). If the cash already
   excludes the margin the broker blocks for an intraday position (G3's 20-Aug text, P05-S009), an intraday position
   open at the sync is deducted twice, once from the cash and once as `intraday_used`; at the baseline the only call is
   the 09:15 one-shot after a pre-market start (P05-S020), when intraday positions are not normally open. Evidence:
@@ -178,7 +178,7 @@ R:R, sizing, risk and capital allocation).
   the same condition makes `_check_invariant`'s per-bucket guard raise (L2427-2454; `capital/invariant.py`
   L155-160, L232-233), so every overflow event comes with a captured violation in the same call. INTERPRETATION: the
   violation route then calls `hard_kill` whatever tier the drift handler gives the overflow event (P05-S016,
-  P05-S067); the event adds a CRITICAL log line, the handler's "~zero expected" warning (P05-S072) and, for a gap from
+  P05-S069); the event adds a CRITICAL log line, the handler's "~zero expected" warning (P05-S072) and, for a gap from
   1,000 to under 2,500, a `soft_kill` before the hard kill (from 2,500, a `hard_kill` from the handler first).
   HISTORICAL: the telemetry comment "a bucket overflow detected (H-1; IA-P6-06 — 0 ever, by design)" (L1504-1505), a
   runtime claim not examined here. Evidence: the lines named.
@@ -292,9 +292,10 @@ R:R, sizing, risk and capital allocation).
   `_write_ledger`'s docstring: "If this INSERT succeeds and the mutation crashes before completing, rehydrate (B.2)
   replays fm_ledger rows to rebuild in-memory state" (L2541-2546); the schema banner says the same
   (`core/schema.sql` L509-512). FACT: the replay applies only the RESERVE and COMMIT rows of the chains of trades that
-  are OPEN or PARTIAL at the restart, and the day's RELEASE_USED P&L; INIT, SYNC, RESET_PNL, TOP_UP and RELEASE rows,
-  and the chains of trades in any other status, are never applied, and the in-memory state is rebuilt on a new seed
-  read from the broker (section 4). INTERPRETATION: the write-ahead order guarantees a replay after a crash between
+  are OPEN or PARTIAL at the restart, and the `pnl_delta` of the day's RELEASE_USED rows; INIT, SYNC, RESET_PNL,
+  TOP_UP and RELEASE rows, the margin of RELEASE_USED rows, earlier days' RELEASE_USED rows and the chains of trades
+  in any other status are never applied, and the in-memory state is rebuilt on a new seed read from the broker
+  (section 4). INTERPRETATION: the write-ahead order guarantees a replay after a crash between
   the INSERT and the in-memory change only for a RESERVE or COMMIT of a trade that is OPEN or PARTIAL at the restart
   (and for a RELEASE_USED P&L of the same day); for every other row it is the re-seed, not the row, that decides the
   state after a restart (P04-S102, P04-S124 for reservations of trades that are not open). Evidence: the lines named;
@@ -378,7 +379,7 @@ R:R, sizing, risk and capital allocation).
   (L1896-1897), INFO `fund_manager.rehydrate_complete` is written (L1899-1908), one WARNING
   `fund_manager.rehydrate_anomaly` per anomaly (L1909-1910), and the dict of `replayed_trades`, `replayed_pnl_rows`
   and `anomalies` is returned (L1912-1916). The only caller is `main.py` L2815 (P04-S113). Evidence: the lines named.
-- **P05-S035** | FACT | The A03 read used (interface): `get_all_open_trades()` (`core/state_store.py` L1432-1467)
+- **P05-S035** | FACT | The A03 read used (interface): `get_all_open_trades()` (`core/state_store.py` L1432-1466)
   selects the trades with status OPEN or PARTIAL, with `trade_id`, `signal_id`, `symbol`, `direction`,
   `qty_planned`, `qty_filled`, `status`, `sl_initial`, `entry_target_price`, `entry_actual_price`, `reservation_id`,
   and `o.product` and `o.order_id` from `LEFT JOIN orders o ON o.trade_id = t.trade_id AND o.leg = 'ENTRY'`, ordered
@@ -423,7 +424,7 @@ R:R, sizing, risk and capital allocation).
   RELEASE_USED rows in the chain would imply the trade should not be open; they're noted as anomalies but not applied"
   (L1978-1981), which names an entry type that cannot be in a chain and does not mention TOP_UP, a normal step before
   a fill (P04-S057, P04-S058). INTERPRETATION (arithmetic): a skipped RELEASE row gives the live buckets back in the
-  two chains the recovery path can write (P04-S084): RESERVE 5,250, RELEASE, then restore and COMMIT 5,000 (excess 250)
+  two chains that the recovery helpers can leave (P04-S084; whether they occur is A12's): RESERVE 5,250, RELEASE, then restore and COMMIT 5,000 (excess 250)
   left the live run at availability −5,000 and used +5,000, and the replay of RESERVE and COMMIT gives the same;
   RESERVE, COMMIT, then restore and RELEASE net to zero live after the commit, and the replay again gives the same.
   A skipped TOP_UP row does not (P05-S040). Evidence: the lines named.
@@ -441,10 +442,10 @@ R:R, sizing, risk and capital allocation).
   pops it, L2206). For such a record the reconciler's check 7 compares the record's margin, the RESERVE amount, with
   the signed `margin_delta` sum of the whole chain (`orders/order_reconciler.py` L4024-4039; `core/state_store.py`
   L1252-1278) and publishes `CapitalDriftDetected(source_module="fund_manager_self_check")` when the difference
-  exceeds `capital_drift_tolerance` (L4048-4053; committed 50.0, P05-S086). INTERPRETATION (arithmetic): RESERVE
+  exceeds `capital_drift_tolerance` (L4048-4053; committed 50.0, P05-S080). INTERPRETATION (arithmetic): RESERVE
   +5,250 with a TOP_UP of +40 gives a record of 5,250 against a sum of 5,290, delta −40, inside the tolerance; with a
   top-up of 300 the delta of −300 is LOG_ONLY at every 15-second cycle and the third consecutive LOG_ONLY event
-  soft-kills (P05-S069); RESERVE +5,250 then RELEASE −5,250 (a released reservation whose trade was later adopted as
+  soft-kills (P05-S071); RESERVE +5,250 then RELEASE −5,250 (a released reservation whose trade was later adopted as
   OPEN and not yet committed: P04-S123, A06 EV-04) gives 5,250 against 0.0, delta +5,250, the HARD tier on the first
   cycle. Whether a chain of either shape exists for an OPEN or PARTIAL trade depends on A12's recovery gates
   (P04-S084): UNKNOWN / NOT ESTABLISHED. Such a record also counts as a live reservation and no commit consumes it
@@ -466,7 +467,7 @@ R:R, sizing, risk and capital allocation).
   reserved plus used after Phase 1 minus the same before it, that is everything Phase 1 applied to the positional
   bucket (RESERVE-only chains and the SL-M buffer inside a RESERVE amount included); `positional_avail += carry`;
   `_total += carry`; INFO `fund_manager.rehydrate_carry` when the carry is non-zero. The carry fields are set nowhere
-  else except `initialize` (0.0, L485-486) and are read by `sync_from_broker` (L1430), `get_snapshot` (L1611-1612)
+  else except the constructor and `initialize` (0.0; L397-398, L485-486) and are read by `sync_from_broker` (L1430), `get_snapshot` (L1611-1612)
   and `_bucket_base` (L2331-2335); `release_used` does not change them, so after a carried position closes its carry
   stays in the fields for the rest of the process (grep for `_carry` in the file). HISTORICAL: the comment (L1793-1830;
   10-Aug): the broker had "ALREADY removed that margin from the cash we split"; "MEASURED (10-Aug, live): broker `net`
@@ -724,7 +725,7 @@ R:R, sizing, risk and capital allocation).
   process, can reach a count of 1 at most. Events reach the handler on the publisher's thread (the 09:15 thread, the
   reconciler's thread; P05-S016), so the unlocked counter can be touched from two threads; any effect of that is not
   established. The config's docstring speaks of "consecutive fund_manager events" (`core/config_loader.py`
-  L1879-1881), DH4 of "Consecutive-cycle escalation" (L34-40). Evidence: the lines named.
+  L1878-1881), DH4 of "Consecutive-cycle escalation" (L34-40). Evidence: the lines named.
 - **P05-S072** | FACT, INTERPRETATION | A01 M-11's handed-off part, the zero-expected warning: FACT: the overflow event
   is built with `expected=0.0` (`capital/fund_manager.py` L1514), so the warning "escalating drift event with ~zero
   expected; possible publisher bug" (L166-175) is written for every overflow event, as A01 recorded. INTERPRETATION:
@@ -742,8 +743,9 @@ R:R, sizing, risk and capital allocation).
   three sources (L181-182). Evidence: the lines named.
 - **P05-S074** | FACT, INTERPRETATION, HISTORICAL | FACT and INTERPRETATION, per source at the committed thresholds:
   FM9: at most one event per process, tiered on |new − old| (P05-S017 to P05-S019); overflow: always with an invariant
-  violation and so a hard kill (P05-S015); check 7: tolerance 50.0, every cycle, LOG_ONLY from 250 with escalation
-  after three LOG_ONLY events (P05-S071), SOFT from 1,000, HARD from 2,500 (P05-S041 for the replay-side cases);
+  violation and so a hard kill (P05-S015); check 7: published beyond 50.0 at every cycle, NOISE below 250 (DEBUG
+  only, and it resets the shared counter), LOG_ONLY from 250 with escalation after three LOG_ONLY events (P05-S071),
+  SOFT from 1,000, HARD from 2,500 (P05-S041 for the replay-side cases);
   CHECK5 and G3: tiered and logged at INFO only, never a kill from the handler. HISTORICAL: decision record 11: "A
   single ≥₹1,000 sample soft-kills; a single ≥₹2,500 sample hard-kills" (L87-90), and two G3 events of 06-Jul with
   `expected=0.0`, `actual=10000.0` and `delta=10000.0`, logged at INFO, which the record calls "a seeding/startup

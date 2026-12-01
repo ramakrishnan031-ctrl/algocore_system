@@ -1056,3 +1056,68 @@ the trade-row counts, while the engine's verdict counter has already counted the
 `signals/signal_processor.py` L1384 to L1418, L1461, L1464 to L1483, L2206 to L2232, L2267, L2519 to L2536, L2563.
 
 <!-- END OF SECTION 7 -->
+
+---
+
+## 8. The construction in `main.py` (A01's file; interface only)
+
+**P03-S109** — FACT. `main.py` imports `RiskEngine` (L55) and builds it once, after the Q4(b) kill-switch check
+(L2881 to L2889): `risk_cfg = app_config.system.risk` (L2891), then `risk_engine = RiskEngine(...)` with every
+argument by keyword (L2896 to L2925):
+
+| Parameter | Value passed | Source | `main.py` line |
+|---|---|---|---|
+| `fund_manager` | the `FundManager` built at L2718 | wiring | L2897 |
+| `state_store` | the `StateStore` built at L2233 | wiring | L2898 |
+| `max_open_positions` | `risk_cfg.max_open_positions` | `risk.max_open_positions` | L2899 |
+| `max_daily_trades` | `risk_cfg.max_daily_trades` | `risk.max_daily_trades` | L2900 |
+| `one_trade_per_symbol_direction_per_day` | `risk_cfg.one_trade_per_symbol_direction_per_day` | `risk.one_trade_per_symbol_direction_per_day` | L2901 |
+| `max_sector_exposure_pct` | `risk_cfg.max_sector_exposure_pct` | `risk.max_sector_exposure_pct` | L2902 |
+| `max_consecutive_losses` | `risk_cfg.max_consecutive_losses` | `risk.max_consecutive_losses` | L2903 |
+| `daily_loss_limit_pct` | `risk_cfg.daily_loss_limit_pct` | `risk.daily_loss_limit_pct` | L2904 |
+| `daily_loss_include_unrealized` | `risk_cfg.daily_loss_include_unrealized` | `risk.daily_loss_include_unrealized` | L2906 |
+| `sector_lookup_fn` | `lambda sym: instrument_cache.sector(sym)` | the pre-loaded cache (file `config/instruments.csv`, not a key) | L2908 |
+| `sector_cap_mode` | `risk_cfg.sector_cap_mode` | `risk.sector_cap_mode` | L2911 |
+| `logger` | `get_logger("risk_engine")` | wiring | L2912 |
+| `kill_switch` | the `KillSwitch` built at L2243 | wiring | L2913 |
+| `max_open_delivery_positions` | `risk_cfg.max_open_delivery_positions` | `risk.max_open_delivery_positions` | L2918 |
+| `max_daily_delivery_trades` | `risk_cfg.max_daily_delivery_trades` | `risk.max_daily_delivery_trades` | L2919 |
+| `delivery_max_sector_exposure_pct` | `risk_cfg.delivery_max_sector_exposure_pct` | `risk.delivery_max_sector_exposure_pct` | L2923 |
+| `delivery_daily_loss_limit_pct` | `risk_cfg.delivery_daily_loss_limit_pct` | `risk.delivery_daily_loss_limit_pct` | L2924 |
+
+Evidence: `main.py` L55, L2233, L2243, L2718, L2881 to L2925.
+
+**P03-S110** — FACT. All seventeen constructor parameters are passed; no constructor default is left in place. The
+comment at L2892 to L2895 records that the FIX-190 `live_test_mode` swap was removed in BUILD 1 (#3, 24-Jun) and that
+"The base caps below are now the sole authority in both paper and live". No `try` surrounds the construction; the
+constructor raises nothing itself. Evidence: `main.py` L2891 to L2925; `capital/risk_engine.py` L145 to L220.
+
+**P03-S111** — HISTORICAL / FACT. The NI-12 comment (23-Aug-2026) at the delivery count caps says "force_intraday_only
+is FALSE (:89), CNC entries DO reach the positional branch, and these caps are LIVE"; the YAML comment above the
+delivery caps cites the master switches as ":89", ":102" and ":96". FACT: at the baseline `force_intraday_only: false`
+is at `config/system_config.yaml` L142, `trade_type: BOTH` at L149 and `delivery_enabled: true` at L155.
+INTERPRETATION: the values stated in the comments match the committed file; their line references are stale.
+Evidence: `main.py` L2914 to L2917; `config/system_config.yaml` L142, L149, L155, L276 to L277.
+
+**P03-S112** — FACT. The same key `risk.daily_loss_limit_pct` is also passed to the fund manager for its post-close
+daily-loss breach (L2727; parts P04 and P05), and `risk.sector_unknown_alert_pct` to the order placer (L3086; A10's).
+No other `risk.*` key is read by `main.py`. Evidence: `main.py` L2727, L2891 to L2925, L3086 (text search for
+`risk_cfg.` and `system.risk.`).
+
+**P03-S113** — FACT. Hand-offs of the engine: `risk_engine=risk_engine` to the `SignalProcessor` (L3581), stored as
+`self._risk` (`signals/signal_processor.py` L204); and, when `portfolio_allocator.allocator_mode` is not "off"
+(committed "shadow", P02 CHECK at P02-S150), `max_open=int(getattr(risk_engine, "_max_open", 5))` to the
+`PortfolioAllocator` (L3639, A01 C36d), which computes free slots as `max(0, max_open - active_count_fn())` with
+`active_count_fn=store.count_active_positions` (A18's). No other non-test code receives the engine (text search for
+`risk_engine` in `main.py`). INTERPRETATION: the allocator's free-slot figure uses the global cap against the database
+active count of both books, without the reservations or the processor's in-flight count that check 4 adds (A18's
+logic; interface only). Evidence: `main.py` L3575 to L3581, L3631 to L3651; `allocation/portfolio_allocator.py` L41,
+L52, L162 to L172.
+
+**P03-S114** — FACT. The engine is built after the fund manager (L2718) and its rehydration (L2815 to L2825,
+P02-S127), and after the sizer (L2839 to L2863), before the signal processor (L3575). The lambda reads `main`'s local
+`instrument_cache`, bound at L2439 (`None`) and L2441 (the load) and not rebound later (text search). INTERPRETATION:
+the engine's sector lookup uses the cache loaded at boot for the whole session (P03-S072). Evidence: `main.py` L2439
+to L2441, L2718, L2815 to L2825, L2839 to L2863, L2896 to L2925, L3575.
+
+<!-- END OF SECTION 8 -->

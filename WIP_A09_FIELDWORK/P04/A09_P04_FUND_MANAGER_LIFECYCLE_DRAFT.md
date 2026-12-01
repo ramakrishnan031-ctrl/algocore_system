@@ -772,7 +772,7 @@ R:R, sizing, risk and capital allocation).
   P03's. The check runs at every close, so the callback can fire again later in the day if the realized sum again
   crosses the limit (after a reset, P04-S096). Evidence: L1345-1361.
 - **P04-S096** | FACT, INTERPRETATION | FACT (interface): the wired callback (`main.py` `_make_daily_loss_cb`,
-  L756-822) logs CRITICAL, sends a notifier message, calls the late-bound `EodSquareoff.fire_now(reason=
+  L756-817) logs CRITICAL, sends a notifier message, calls the late-bound `EodSquareoff.fire_now(reason=
   "daily_loss_limit_breached", triggered_by="fund_manager")` and then `kill_switch.soft_kill(...)`; `fire_now` runs
   `_fire`, whose step 7 calls `self._fm.reset_daily_pnl()` (`orders/eod_squareoff.py` L238-288, L529-534).
   INTERPRETATION: all of this runs on the thread that called `release_used` while it holds the fund manager's RLock

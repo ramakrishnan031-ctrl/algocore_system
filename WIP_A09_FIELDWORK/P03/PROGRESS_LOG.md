@@ -9,3 +9,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:28 IST | DRAFT | section 5 (failure and exception behaviour; P03-S078 to S084) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 6 (processor cap and direction rules)
 01-Dec-2026 13:30 IST | DRAFT | section 6 (processor cap and direction rules; P03-S085 to S101) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 7 (admission order under portfolio_lock)
 01-Dec-2026 13:31 IST | DRAFT | section 7 (admission order under portfolio_lock; P03-S102 to S108) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 8 (main.py construction)
+01-Dec-2026 13:32 IST | DRAFT | section 8 (main.py construction; P03-S109 to S114) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 9 (configuration keys)

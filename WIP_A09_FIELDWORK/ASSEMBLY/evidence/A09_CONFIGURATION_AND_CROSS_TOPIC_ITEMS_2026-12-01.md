@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
 **Date:** 2026-12-01
-**Revision history:** First version, 2026-12-01: assembled from part P07 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline, the records and the other six checked parts by a second read-only helper; where the check corrects or adds, the check governs. 47 statements are carried as written; 10 are carried with the check's correction applied, each marked "(corrected at check)" (P07-S017, S026, S032, S034, S035, S039, S041, S042, S046, S056); within them, the 11 mentions that the check found missing from the last column of Table 3.1, the line reference of Table 3.3's row A03 H-36, three date cells of Table 4.1 and the Lines column of Table 4.2 (each of its 90 rows one less) are corrected in place; the check's 3 omissions are added as P07-S058 to P07-S060, each marked "(added at check)" with the check's omission number (section 6); no statement was dropped (the check found none NOT SUPPORTED). Cross-references to the parts' check omissions are written as the statements added for them in the parts' evidence files (P01-S158 to P01-S166, P02-S189 to P02-S195, P03-S149 to P03-S155, P04-S137 to P04-S143, P05-S093 to P05-S095, P06-S129 to P06-S132). Wording only: the headings of section 5 name the AUDIT and the assembly instead of "the lead"; the section 3 preface no longer says the P07 check is still to come; the Table 3.3 preface names Claude's addendum to the P07 brief; P07-S056 says where the related records go "is not decided here"; P07-S057 no longer names its readers. The helpers' header table is not carried. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude.
+**Revision history:** First version, 2026-12-01: assembled from part P07 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline, the records and the other six checked parts by a second read-only helper; where the check corrects or adds, the check governs. 47 statements are carried as written; 10 are carried with the check's correction applied, each marked "(corrected at check)" (P07-S017, S026, S032, S034, S035, S039, S041, S042, S046, S056); within them, the 11 mentions that the check found missing from the last column of Table 3.1, the line reference of Table 3.3's row A03 H-36, three date cells of Table 4.1 and the Lines column of Table 4.2 (each of its 90 rows one less) are corrected in place; the check's 3 omissions are added as P07-S058 to P07-S060, each marked "(added at check)" with the check's omission number (section 6); no statement was dropped (the check found none NOT SUPPORTED). Cross-references to the parts' check omissions are written as the statements added for them in the parts' evidence files (P01-S158 to P01-S166, P02-S189 to P02-S195, P03-S149 to P03-S155, P04-S137 to P04-S143, P05-S093 to P05-S095, P06-S129 to P06-S132). Wording only: the headings of section 5 name the AUDIT and the assembly instead of "the lead"; the section 3 preface no longer says the P07 check is still to come; the Table 3.3 preface names Claude's addendum to the P07 brief; P07-S056 says where the related records go "is not decided here"; P07-S057 no longer names its readers. The helpers' header table is not carried. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:43 (IST): the references to the parts' check notes and verdicts are written as the statements and lines that hold their content (P07-S003 with Table 1.1, P07-S006 with Table 1.4, P07-S008 with Table 1.7, P07-S011, P07-S016, P07-S028, P07-S029, P07-S034, P07-S036, P07-S038, P07-S041 with Table 4.1, and P07-S056); P07-S047 names `tests/unit/test_sr_v2_continue.py` L109 and the fixture `ops_dashboard/tests/conftest.py` L204 (`tests/conftest.py` holds no such line; re-read at the baseline); in Tables 3.1 to 3.3 the Check cells of A01 C36d, A03 R-05, A06-09 and A02 F-20 name statements instead of check notes (P01-S110 being reworded in the P01 evidence file); the section 0 convention on omission markers, P07-S032's provenance note and the section 6 preface no longer name the check file; one fact that the part's check noted on a confirmed statement, found in no evidence statement, is added as P07-S061, marked "(added at check)". The file holds 61 statements.
 **Purpose and scope:** Part P07 of the A09 STUDY fieldwork: (1) every configuration key and environment variable that A09 code reads: committed value, code default, loader rule and code-effective value at the committed files, with the production-effective value UNKNOWN / NOT ESTABLISHED; (2) the inherited items not traced by parts P01 to P06, traced from the A09 side (A06 WA-06; A07 SL-29, SL-30, EG-01 and XS-08; A06 PQ-02; the A09 side of the Open Issues entries that no part statement names); (3) the coverage matrix of the 76 owner-row items, the 22 Open Issues Register entries naming A09 and the related records (IDs, owners, classifications, treatments and statuses unchanged; A06-09 OPEN; nothing re-owned or reclassified); (4) the intent sources for the AUDIT, collected and not compared: code docstrings and comments, legacy documents (the legacy `AGENTS.md` read as a legacy document only), the approved records' A09 statements and the tests (stated expectations only; nothing run); and (5) the UNKNOWNs and the points for the AUDIT. It classifies nothing and contains no design for the new system.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; Source Inventory, SRC-10), read on 01-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: the algocore_system repository, branch `main`, commit `a4a2c12`, read only (the Decision Register, D-44; the Master System Investigation Index, entry A09; the Topic Completion Register, entry A09; the Open Issues Register; the Audit Findings Register; the approved A01 to A08 RECONCILED TOPIC RECORDS, AUDITs and intent-sources files, cited by ID).
 **Related documents:** the A09 STUDY (`A09_STUDY_2026-12-01.md`); the A09 prior-topic handoffs evidence (`A09_PRIOR_TOPIC_HANDOFFS_2026-12-01.md`, built from section 3 of this file); the Decision Register, D-17, D-21, D-25 and D-44; the Master System Investigation Index, entry A09; the Topic Completion Register, entry A09; the Open Issues Register; the Audit Findings Register; Documents 04, 07 and 08; the approved A01 to A08 RECONCILED TOPIC RECORDS, AUDITs and intent-sources files (cited by ID); the other A09 evidence files (listed in the STUDY, section 17.2).
@@ -14,7 +14,7 @@
   KNOWN DEFECT); earlier topics' IDs, owners, classifications, treatments and statuses are cited unchanged.
 - Evidence: repository-relative path and line numbers at the baseline (Lx or Lx-Ly). "grep" means `git grep -n` over
   non-test files with the mandatory exclusions of the common brief. "Pnn-Sxxx" is a statement of a checked part;
-  "Pnn CHECK O-xx" is an omission recorded by that part's checker.
+  "(added at check, O-xx)" marks a statement added from omission O-xx of that part's check; "(added at check)" alone marks a statement added in the independent check (section 6).
 - Values: committed value (the text of a configuration file at the baseline); schema default (A02's loader
   `core/config_loader.py` or the strategy schema `strategies/schema.py`; interface only); constructor default (the
   default of an A09 constructor parameter); code fallback (a `getattr` or `.get` default at the reader);
@@ -68,11 +68,11 @@ the baseline. Committed values are file text; production-effective values are UN
 | Field | A09 reader | Schema default; validation (`strategies/schema.py`) | Code fallback at the reader | Committed (16 files) | Part statements |
 |---|---|---|---|---|---|
 | `direction` | `_derive_prices` L1775; `_derive_target` L1910; FCFS side mapping L1034-1035; gate side from the stored entry L2098, L2104; retest side from the parked candidate L2435 | none (required, L58); LONG or SHORT (L24, L143-150) | none | LONG 10, SHORT 6 | P01-S129, P01-S130; P01-S163 (added at the P01 check) |
-| `entry_method` | L1779 (texts also L1794-1795) | none (required, L81); MARKET or LIMIT (L34, L188-195) | none | LIMIT 16 | P01-S129 (CHECK note) |
+| `entry_method` | L1779 (texts also L1794-1795) | none (required, L81); MARKET or LIMIT (L34, L188-195) | none | LIMIT 16 | P01-S129 |
 | `entry_offset_pct` | L1780 (`float()`; texts L1794-1795) | 0.0 (L82); 0 <= x < 1 (L244-249) | none | 0.001 in 13; 0.002 in the 3 positional files | P01-S129 |
 | `sl_method` | L1801 | none (required, L85); FIXED_PCT or ATR (L35, L197-204) | none | FIXED_PCT 16 | P01-S129 |
 | `sl_pct` | L1814 (`float()`) | 0.0 (L86); above 0 for FIXED_PCT and within the bounds (L303-312) | none | 0.008 in 2, 0.01 in 7, 0.012 in 2, 0.015 in 2, 0.02 in 3 | P01-S129, P01-S130 |
-| `sl_min_pct` | L1852, L1857 (text L1854) | 0.003 (L88); 0 < x < 1 (L215-220); at most `sl_max_pct` (L315-319) | none | 0.003 in 13; 0.005 in 3 | P01-S129 (CHECK note) |
+| `sl_min_pct` | L1852, L1857 (text L1854) | 0.003 (L88); 0 < x < 1 (L215-220); at most `sl_max_pct` (L315-319) | none | 0.003 in 13; 0.005 in 3 | P01-S129 |
 | `sl_max_pct` | L1862, L1867 (text L1864) | 0.05 (L89); as `sl_min_pct` | none | 0.05 in 13; 0.08 in 3 | P01-S129 |
 | `sl_gap_buffer_pct` | L1877 (`getattr(..., 0.0)`, `float()`) | 0.0 (L90); no validator | 0.0 | 0.3 in 4 (`gap_fade_*`, `gap_go_*`); omitted in 12 | P01-S129, P01-S130 |
 | `tgt_method` | L1911 | none (required, L93); FIXED_PCT, RISK_REWARD or ATR (L36, L206-213) | none | RISK_REWARD 16 | P01-S129 |
@@ -87,7 +87,7 @@ the baseline. Committed values are file text; production-effective values are UN
 
   Not read by A09 code (context, their readers' topics keep them): `enabled` (strategy control, A07); `entry_start_time`
   and `entry_end_time` (A01's `is_entry_allowed_for_strategy`, `core/market_windows.py` L169-175; committed "09:25" in
-  all 16 files, "15:00" in 15 and "11:00" in `pb01_breakout_retest`; P01-S166 (added at the P01 check); P06-S101 CHECK note);
+  all 16 files, "15:00" in 15 and "11:00" in `pb01_breakout_retest`; P01-S166 (added at the P01 check); P06-S101; P06-S134 (added at check));
   `pullback_wait_tolerance_pct` (0.005 in 16) and `pullback_wait_timeout_sec` (180 in 16), read by nothing (A02 T-14;
   A07 EG-01). Evidence: the lines named; the 16 files.
 
@@ -141,7 +141,7 @@ the baseline. Committed values are file text; production-effective values are UN
 | `position_sizing.max_position_value_pct` (L236) | 0.40 | required; 0 < x <= 1 (L474, L543-549) | L2854 | none (required, L154; the NI-5 comment L139-146) | 0.40 | P02-S151, P02-S164 |
 | `position_sizing.tier_multipliers.HIGH`, `.MEDIUM`, `.LOW` (L238-240) | 1.0, 0.70, 0.50 | required bare floats, no bounds (L453-457) | L2846-2850 | None → 1.0, 0.7, 0.5 (L160; module defaults L58-62) | 1.0, 0.70, 0.50; read at L542 | P02-S061, P02-S151; P02-S189 (added at the P02 check) |
 | `position_sizing.dynamic_by_winrate` (L241) | true | bool, default True (L476) | no: the boot log only (`main.py` L2871) | — | no sizing effect | P02-S151; P06-S099; A02 K-09 |
-| `position_sizing.min_multiplier` (L242) | 0.5 | float, default 0.5 (L477) | no: no runtime reader (the A15 dashboard reads the raw file) | — | no sizing effect | P02-S151 (CHECK note); P06-S099 |
+| `position_sizing.min_multiplier` (L242) | 0.5 | float, default 0.5 (L477) | no: no runtime reader (the A15 dashboard reads the raw file) | — | no sizing effect | P02-S161, corrected at check; P06-S099 |
 | `position_sizing.max_multiplier` (L243) | 2.0 | float, default 2.0 (L478) | no: read only by A02's auditor (`core/config_auditor.py` L412) | — | no sizing effect | P02-S151, P02-S158; P06-S099 |
 | `position_sizing.delivery_risk_per_trade_pct` (L253) | 0.01 | `Optional[float]`, no default; `None` rejected; 0 < x <= 1 (L497, L501-513) | L2860 | None (L178) | 0.01 | P02-S151 |
 | `position_sizing.delivery_max_concentration_pct` (L254) | 0.10 | as above (L498) | L2861 | None (L179) | 0.10 | P02-S151 |
@@ -184,7 +184,7 @@ the baseline. Committed values are file text; production-effective values are UN
 | `strategy_circuit_breaker.cutoff_time` (L735) | "12:00" | default "12:00" (L1843); no format check | L37 with `_parse_hhmm` L191-196 | "12:00"; 12:00 on any parse failure | 12:00 | P06-S099 |
 | `strategy_circuit_breaker.lookback_days` (L736) | 10 | default 10 (L1844); no bound | L38 | 10 | 10 (calendar days) | P06-S099 |
 
-  Not A09 code's keys, though they shape what A09 code receives (P05-S080, CHECK note):
+  Not A09 code's keys, though they shape what A09 code receives (P05-S080; `orders/order_reconciler.py` L4024 for check 7, L3871-3880 for G3):
   `order_reconciler.capital_drift_tolerance` (L470, 50.0, required, at least 0.0, L1009, L1068-1073) and
   `order_reconciler.poll_interval_sec` (L469, 15, L1008) are read by A12's reconciler, whose check 7 publishes the
   `fund_manager_self_check` drift events that the A09 handler escalates; `capital_drift_tolerance_pct` (L471) and
@@ -236,7 +236,7 @@ the baseline. Committed values are file text; production-effective values are UN
   (a) the strategy fields `sl_atr_multiplier` and `tgt_atr_multiplier` (validated at `strategies/schema.py` L222-227;
   no other non-test reader, grep); (b) `position_sizing.dynamic_by_winrate` (a boot log line only, `main.py` L2871),
   `position_sizing.min_multiplier` (no runtime reader) and `position_sizing.max_multiplier` (A02's auditor only), the
-  three of A02 K-09 (the A15 dashboard displays all three from the raw file, P02-S151 CHECK note); (c) the strategy
+  three of A02 K-09 (the A15 dashboard displays all three from the raw file, P02-S161, corrected at check); (c) the strategy
   fields `pullback_wait_tolerance_pct` and `pullback_wait_timeout_sec` (A02 T-14; A07 EG-01); (d) the loader field
   `sr_detector.retest_sl_buffer_pct` is absent from the file and read by A08's V1 proposal, not by A09 code
   (P01-S133). Evidence: grep; the lines named.
@@ -277,16 +277,7 @@ the baseline. Committed values are file text; production-effective values are UN
   configuration tree and strategy files, and whether any production file differed from the committed text (A17's
   deployment facts; A02's effective-settings records). Evidence: no runtime configuration snapshot, production file or
   log is in scope (P01-S136, P02-S174, P03 section 11.1, P04-S116 heading, P05-S087, P06-S116).
-- **P07-S016** | FACT | CHECK results carried into this section (the CHECK governs): P04-S116's line for
-  `conditional_allocation_enabled` is L340 (P04 CHECK); P04-S117: A02 K-07 covers `emergency_exit_buffer_pct` and
-  `sl_limit_offset_pct`, not `gtt_sl_limit_offset_pct`, and `product_map` spans L157-162 (P04 CHECK); P02-S161: the
-  readers of `position_sizing` also include `reports/daily_trade_review.py` L1209 and further dashboard files (P02
-  CHECK; none changes what the sizer receives); P03-S120: the "production" 0.05 for `risk.daily_loss_limit_pct` in
-  `scripts/revert_temp_config.py` is A02 F-22 with Open Issues A02-01 (b), F-20 being the "TEMP" substring test (P03
-  CHECK); P02-S151: the three performance keys are also displayed by the dashboard (P02 CHECK note); P05-S080: check 7
-  uses `capital_drift_tolerance` alone (P05 CHECK note); P01-S159 (added at the P01 check) (no validator on `sr_detector.sl_buffer_pct`)
-  and P01-S166 (added at the P01 check) (the strategy entry-window fields); P04-S143 (added at the P04 check) (the auditor's reads of the fund-manager default and its
-  G2 leverage warning). Evidence: the CHECK files named.
+- **P07-S016** | FACT | Corrections and additions from the parts' checks that this section carries: P04-S116's line for `conditional_allocation_enabled` is L340 (P04-S116, corrected at check); P04-S117: A02 K-07 covers `emergency_exit_buffer_pct` and `sl_limit_offset_pct`, not `gtt_sl_limit_offset_pct`, and `product_map` spans L157-162 (P04-S117, corrected at check); P02-S161: the readers of `position_sizing` also include `reports/daily_trade_review.py` L1209 and further dashboard files (P02-S161, corrected at check; none changes what the sizer receives); P03-S120: the "production" 0.05 for `risk.daily_loss_limit_pct` in `scripts/revert_temp_config.py` is A02 F-22 with Open Issues A02-01 (b), F-20 being the "TEMP" substring test (P03-S120, corrected at check); the three performance keys are also displayed by the dashboard (`ops_dashboard/backend/services/capacity.py` L272-274, `config_view.py` L822-831; P02-S161, corrected at check); check 7 uses `capital_drift_tolerance` alone, while `capital_drift_tolerance_pct` and `human_order_margin_tolerance` widen only G3's tolerance (`orders/order_reconciler.py` L4024, L3871-3880); P01-S159 (added at the P01 check) (no validator on `sr_detector.sl_buffer_pct`) and P01-S166 (added at the P01 check) (the strategy entry-window fields); P04-S143 (added at the P04 check) (the auditor's reads of the fund-manager default and its G2 leverage warning). Evidence: the statements and lines named.
 
 ## 2. Remaining inherited items, traced from the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)
 
@@ -435,10 +426,10 @@ processor's part of the architecture document); A09 (the sizing note's subject, 
 
 - **P07-S028** | FACT | A06 PQ-02 (A06 AUDIT L3539 onward; hand-off row L4011: "drained signals at shutdown reach risk
   approval and reservation before the `SHUTDOWN` reject releases it") is covered on the A09 side by P04-S127
-  (CONFIRMED in the P04 CHECK: a RESERVE row and then a RELEASE row with the reasons "shutdown_before_placement",
+  (a RESERVE row and then a RELEASE row with the reasons "shutdown_before_placement",
   "shutdown_before_gate_placement" or "shutdown_before_retest_placement", L1403, L2220, L2526; one lock acquisition and
   one transaction per call, durations UNKNOWN / NOT ESTABLISHED) and by the P04-S120 row. Nothing is added here.
-  Evidence: P04-S120, P04-S127 and their CHECK verdicts.
+  Evidence: P04-S120, P04-S127; `signals/signal_processor.py` L1403, L2220, L2526.
 
 ### 2.6 The A09 side of the Open Issues entries that no part statement names
 
@@ -448,14 +439,11 @@ an A09-side fact recorded here (P07-S030, P07-S031). No entry's status, answer o
 asked or answered.
 
 - **P07-S029** | FACT | Coverage through the underlying records: A03-12 (U-01; Owner field "A12 and A09 (meaning of the
-  cancel and the capital release)") is covered by P04-S120 (U-01 row), P04-S102 and P04-S124 (as CORRECTED in the P04
-  CHECK, the shared description fits U-01); A03-17 (H-06, H-07, H-08, H-10; Owner field "A09 or A18 (item 3)") is
+  cancel and the capital release)") is covered by P04-S120 (U-01 row), P04-S102 and P04-S124 (as corrected at check: the shared description fits U-01); A03-17 (H-06, H-07, H-08, H-10; Owner field "A09 or A18 (item 3)") is
   covered for item 3 by P06-S106 with P06-S071, P06-S079 and P06-S080, and P04-S120's H-10 row (no fund-manager content;
-  the fund manager's own column-comment differences are P04-S030, lines as corrected in the P04 CHECK); A06-09 (who
+  the fund manager's own column-comment differences are P04-S030, lines as corrected at check); A06-09 (who
   confirms A02's effect readings for T-07, T-12 and A02-03; Decision OPEN) is covered by P01 section 7, P01-S109 to
-  P01-S117, recorded "as A09-side code facts beside A02's readings, not as a confirmation of them" (P01 draft section 7
-  preface; P01 CHECK point (c), with its wording note on P01-S110), and stays OPEN (D-44 P2). Evidence: the statements
-  and CHECK files named; Open Issues Register A03-12 (L901), A03-17 (L976), A06-09 (L3135).
+  P01-S117, recorded "as A09-side code facts beside A02's readings, not as a confirmation of them" (the P01 evidence file, section 7 preface; P01-S110), and stays OPEN (D-44 P2). Evidence: the statements named; Open Issues Register A03-12 (L901), A03-17 (L976), A06-09 (L3135).
 - **P07-S030** | FACT | A05-48 (IR-06 part b: a missing `fno_symbols.csv`; Owner field "A09, A18 (consumers of the
   sector)"): no A09 code reads the F&O list or the instrument cache's `is_fno` flag. A `git grep -i` for `fno`, `f&o`
   and `is_fno` over `capital/` and `orders/price_math.py` finds only comments (`capital/position_sizer.py` L294, a
@@ -497,7 +485,7 @@ IDs, owners, classifications, treatments and statuses of every item stay as thei
   to P03-S135; P04-S120 to P04-S128; P05-S083 to P05-S086; P06-S104 to P06-S115) and this part's section 2; the script
   resolved every cited ID: 347 distinct statements, none missing; 25 of them CORRECTED in their CHECK (shown in the
   rows). (5) A raw search for each item ID over every statement, verdict and omission text listed the other mentions; it
-  missed 11 mentions written without their topic prefix (found at check, P07 check of P07-S032), which are added to
+  missed 11 mentions written without their topic prefix (found at the P07 check), which are added to
   the last column of Table 3.1, each marked "(added at check)"; coverage is unaffected, and Table 3.2's last column
   matches the raw search.
   Evidence: the records and files named; the scripts' output (working material, D-17).
@@ -512,7 +500,7 @@ IDs, owners, classifications, treatments and statuses of every item stay as thei
   field (A07 AUDIT L908). The other eleven name neither A09 nor a range that includes it: A02 V-27 ("A02", L865), A04
   OA-36 ("A04", L2463), A04 RL-16 ("A04.", L3575), A06 WA-06 (L2018), A06 XA-01 (L6350-6351), A07 HG-06 (L2742), HG-07
   (L2756), QS-01 (L2318), SL-29 (L1175), SL-30 (L1176) and A08 RT-11 (L2372) (for example RL-16's Owner field names A04
-  only, as the P04 check of P04-S120 notes; WA-06's names A06 only, A08 AUDIT XW-07, L3237). A06 PQ-02's Owner field
+  only, A04 AUDIT L3575; WA-06's names A06 only, A08 AUDIT XW-07, L3237). A06 PQ-02's Owner field
   names A09: "A07, A09, A04 (the durations of the calls made by drained signals)" (A06 AUDIT L3595-3596, the field
   continuing on its second line), so it is not among the thirteen. Their owners are not changed. Evidence: the records
   named.
@@ -524,7 +512,7 @@ IDs, owners, classifications, treatments and statuses of every item stay as thei
 | A01 C22 | A01 RTR L305 | P05-S083 | P05-S008 to P05-S021, P05-S069 to P05-S071, P05-S075 | P05-S008 CORRECTED, P05-S015 CORRECTED | — |
 | A01 C27 | A01 RTR L305 | P05-S083, P05-S085 | P04-S096, P04-S126 | P04-S096 CORRECTED; P04-S137, P04-S138 (added at the P04 check) | — |
 | A01 C29 | A01 RTR L305 | P05-S083 | P05-S016, P05-S047, P05-S068 to P05-S069, P05-S076 | none CORRECTED | — |
-| A01 C36d | A01 RTR L305 | P01-S137, P03-S121 | P01-S035, P03-S013, P03-S093, P03-S101, P03-S113, P03-S115 | none CORRECTED; P01 CHECK note on S137 | P03-S135 |
+| A01 C36d | A01 RTR L305 | P01-S137, P03-S121 | P01-S035, P03-S013, P03-S093, P03-S101, P03-S113, P03-S115 | none CORRECTED; P01-S035 (`_safe_tick` falls back to `DEFAULT_TICK`) | P03-S135 |
 | A01 B-22 | A01 RTR L305 | P05-S083 | P05-S003 to P05-S009, P05-S046 | P05-S006 CORRECTED, P05-S008 CORRECTED | — |
 | A01 M-11 | A01 RTR L305 | P05-S083 | P05-S065 to P05-S067, P05-S072 to P05-S073 | none CORRECTED | — |
 | A01 M-28 | A01 RTR L305 | P02-S162, P04-S120 | P02-S003, P02-S018, P02-S034, P02-S086, P02-S129, P04-S013 to P04-S014, P04-S041, P04-S079 to P04-S080, P04-S093, P04-S097, P05-S037 | P04-S041 CORRECTED, P04-S093 CORRECTED | P02-S173 |
@@ -548,7 +536,7 @@ IDs, owners, classifications, treatments and statuses of every item stay as thei
 | A03 Q-19 | A03 RTR L406 | P05-S083, P05-S086 | P05-S001, P05-S029 | P05-S029 CORRECTED | P05-S079 |
 | A03 Q-42 | A03 RTR L406 | P03-S126 | P03-S023, P03-S054, P03-S056, P03-S058 | none CORRECTED | P03-S135 |
 | A03 Q-43 | A03 RTR L406 | P04-S120 | P04-S068 | none CORRECTED | — |
-| A03 R-05 | A03 RTR L406 | P04-S120, P04-S124 | P04-S102 | P04-S124 CORRECTED; P04 CHECK on S124 (R-05 case (i)) | — |
+| A03 R-05 | A03 RTR L406 | P04-S120, P04-S124 | P04-S102 | P04-S124 CORRECTED (R-05 case (i)) | — |
 | A03 R-07 | A03 RTR L406 | P04-S120 | P04-S049 to P04-S050, P04-S075 | none CORRECTED | — |
 | A03 R-13 | A03 RTR L406 | P06-S104 | P06-S011, P06-S017 to P06-S024, P06-S090 | none CORRECTED | P06-S117, P06-S120, P06-S128 |
 | A03 U-01 | A03 RTR L406 | P04-S120, P04-S124 | P04-S102 | P04-S124 CORRECTED | — |
@@ -619,7 +607,7 @@ Statuses, answers and Phase 2 inputs unchanged; no question is asked or answered
 | A05-55 | OIR L2944 (Owner) | P06-S114 | P06-S070, P06-S080, P06-S082, P06-S084 | none CORRECTED | — |
 | A06-02 | OIR L3030 (Owner) | P03-S133 | P03-S102 to P03-S103, P03-S106 | none CORRECTED; P03-S152 (added at the P03 check) | P03-S135, P03-S141 |
 | A06-08 | OIR L3120 (Owner) | P06-S115 | P06-S045 | none CORRECTED | — |
-| A06-09 | OIR L3135 (Owner) | P07-S029 | P01-S109 to P01-S117 | none CORRECTED; P01 CHECK point (c) | — |
+| A06-09 | OIR L3135 (Owner) | P07-S029 | P01-S109 to P01-S117 | none CORRECTED | — |
 | A07-03 | OIR L3792 (Owner) | P06-S114 | P06-S028, P06-S094, P06-S111 | none CORRECTED | — |
 | A07-05 | OIR L3822 (Owner) | P06-S114 | P06-S087, P06-S113 | none CORRECTED | P06-S097 |
 | A07-06 | OIR L3837 (Owner) | P06-S114, P06-S126 | P06-S085 to P06-S098 | none CORRECTED; P06-S131 (added at the P06 check) | — |
@@ -648,7 +636,7 @@ the earlier topic's own STUDY statement, not an A09 part statement.
 | A02 K-72 | "A09" (MATCH (4); A02 AUDIT L2339; the display default handed to A15, L2383) | the governor's four keys (`capital/strategy_governor.py` L35-38) | P06-S099, P06-S102, P07-S008 | P06 draft |
 | A02 L-12 (items 3 and 4) | "A02." (ISSUE; A02 AUDIT L366-387) | `cutoff_time`'s HH:MM format (`capital/strategy_governor.py` L37, L191-196); the positivity and order of `min_multiplier` and `max_multiplier` (no runtime reader) | P06-S102, P06-S007 to P06-S008 | P06 draft |
 | A02 L-42 | "A02" (MATCH; A02 AUDIT L524) | the schema default False of `risk.one_trade_per_symbol_direction_per_day` (`core/config_loader.py` L784) against the committed true | P03-S118, P03-S134, P07-S014 | P03 draft |
-| A02 F-20 | "A02." (A02 AUDIT L1630) | `scripts/revert_temp_config.py`, whose table also holds a 0.05 "production" value for `risk.daily_loss_limit_pct` (that value is A02 F-22, Open Issues A02-01 (b)) | P03-S120, P03-S134 | P03 draft and CHECK (S120 CORRECTED) |
+| A02 F-20 | "A02." (A02 AUDIT L1630) | `scripts/revert_temp_config.py`, whose table also holds a 0.05 "production" value for `risk.daily_loss_limit_pct` (that value is A02 F-22, Open Issues A02-01 (b)) | P03-S120, P03-S134 | P03-S120 (corrected at check) |
 | A02 F-41 | "A20; A02 (values)" (MATCH; A02 AUDIT L1740) | the pre-flight's literal caps 5 and 10 (`scripts/preflight/checks/config_integrity.py` L71-72) beside `risk.max_open_positions` and `risk.max_daily_trades` | P03-S119, P03-S134 | P03 draft |
 | A07 SL-13 | "A07 (the script); A03 and the writers' owners (the updates)." (A07 AUDIT L958) | the governor's day key `trades.updated_at` (`capital/strategy_governor.py` L95-99, L111-122) | P06-S090, P06-S104, P06-S115 | P06 draft |
 | A07 IC-011 and XS-17 | IC-011: OPEN QUESTION on the owner cells of A01 W-23, A01 S-53 and A04 CS-31 (A07 intent-sources file L720); XS-17: records observation (A07 AUDIT L4290) | the governor builder (`main.py` L846-862, A01's); D-44 P3 keeps the three owner cells and does not close IC-011 | P06-S115 | P06 draft; D-44 P3 |
@@ -721,7 +709,7 @@ the earlier topic's own STUDY statement, not an A09 part statement.
 - **P07-S036** | FACT | Records observation (no change to A03): A03 H-10 item 3 names the shadow engine's method
   `record_signal` (A03 AUDIT L861); the method is `record_shadow_trade` (`capital/shadow_engine.py` L91), no
   `record_signal` exists in the repository's Python files (`git grep record_signal -- '*.py'`, no match), and the
-  record's line L103 is right (P06-S127 (a), CONFIRMED in the P06 CHECK). Evidence: the lines named.
+  record's line L103 is right (P06-S127 (a)). Evidence: the lines named.
 
 ## 4. Intent sources for the AUDIT (collected; not compared)
 
@@ -748,7 +736,7 @@ expectations only: they were read as text, never run.
 - **P07-S038** | FACT, HISTORICAL | The module docstrings that state requirements (HISTORICAL; lines at the baseline):
   `capital/position_sizer.py` L1-33 (PS1 to PS13, L10-25, and five "does NOT do" bullets, L28-32; P02-S001);
   `capital/risk_engine.py` L1-56 (RE1 to RE12, RE14, RE16 to RE18, L10-48; RE13 labels the `risk:` block of the YAML and
-  RE15 the store's risk helpers; five "does NOT do" bullets, L51-55; P03-S001 and its CHECK); `capital/fund_manager.py`
+  RE15 the store's risk helpers; five "does NOT do" bullets, L51-55; P03-S001; RE13 at `config/system_config.yaml` L261, RE15 at `core/state_store.py` L614); `capital/fund_manager.py`
   L1-75 (FM1 to FM20; P04 section 1.1); `capital/invariant.py` L1-44 (INV1 to INV10, with FM11; P05 section 5.1);
   `capital/drift_handler.py` L1-51 (DH1 to DH6, with FM9 and FM19; P05 section 6.2); `capital/strategy_governor.py`
   L1-10 (no requirement IDs; P06 section 1.1); `capital/performance_allocator.py` L1-19 (PA1 to PA10; P06 section 3.1);
@@ -814,7 +802,7 @@ expectations only: they were read as text, never run.
 | `docs/design/f6_delivery_exit_predicate_design_06aug2026.md` | A09 hits L114-744 | 06-Aug-2026 | the delivery book's capital references | — |
 | `docs/v3/V3_STEP5_RISK_SIZING_GAPMAP.md`, `V3_STEP6_PORTFOLIO_ALLOCATOR_PLAN.md`, `V3_PHASE0_INVESTIGATION_GAP_ANALYSIS.md` | L5-69; L7-170; L12-110 | headers 12-Jul-2026, 12-Jul-2026, 11-Jul-2026 | the V3 risk and sizing gap map (the sizer's `sl_price` as an input); the allocator plan (A18's) | A05 IS-57; A08 IS-595 |
 | `docs/pending_skipped_items.txt` | L30-35, L42 | no date | `_INVARIANT_TOLERANCE` to be made configurable and its value changed | P04-S118 |
-| `docs/audit/rulings_1_2_verification_07aug2026.md` | L23-27, L127, L394, L705-744, L822 | 07-Aug-2026 | Ruling 2 and its OPEN-1 on `risk.one_trade_per_symbol_direction_per_day` | P03-S128 (and its CHECK note); A06 RS-12 |
+| `docs/audit/rulings_1_2_verification_07aug2026.md` | L23-27, L127, L394, L705-744, L822 | 07-Aug-2026 | Ruling 2 and its OPEN-1 on `risk.one_trade_per_symbol_direction_per_day` | P03-S128; A06 RS-12 |
 | `docs/MASTER_PENDING_01-Aug-2026.md` | A09 hits L38-2111; item H4 L1660 | 01-Aug-2026 | pending A09 items, among them the governor's reach to the delivery strategies | P06-S129 (added at the P06 check) |
 | `docs/audit/integrity_audit_2026.md` | A09 hits L51-3929; IA-XDUP-03 L3640-3652; the pass-through family L3736-3739 | session window "Fri 31-Jul-2026 23:36 IST → Sat 01-Aug" (L23); A02 IS-128 dates its lines 2026-08-01 (corrected at check: "04july2026" names a cited earlier audit, L6) | integrity findings on A09 code (the tick helpers, constructor pass-through gaps, the allocator) | A02 IS-128; A04 IS-113; A02 K-08 |
 | `docs/audit/q9_*_18jul2026.md` (four files), `consecutive_losses_gate_wired_19jul2026.md`, `candle_retention_and_perfallocator_feasibility_19jul2026.md`, `mc1_live_seed_rederivation_20jul2026.md`, `capital_figure_sweep_28jul2026.md` | A09 hits as in Table 4.1 | 18-Jul-2026 to 28-Jul-2026 | the daily-loss limit, the sizing floors and caps, post-restart capital, the money-path coverage, the consecutive-loss gate (RE10), the allocator's feasibility, the live seed, the capital bases | — |
@@ -1207,7 +1195,7 @@ expectations only: they were read as text, never run.
   expectation; nothing was run). The parts cite tests in only eight places (`tests/unit/test_position_sizer.py`,
   P02-S026; `tests/unit/test_phase19_batch2.py`, P04-S051; `tests/unit/test_fix130_strategy_governor.py`, P06-S028 and
   P06-S033; `tests/unit/test_fix135_shadow_engine.py`, P06-S078 to P06-S081; `tests/integration/test_q9_sizing_floors_caps_wired.py`,
-  P06-S061 to P06-S065; `tests/unit/test_sr_v2_continue.py`, P06-S062 CHECK; `tests/conftest.py`, P06-S063 CHECK;
+  P06-S061 to P06-S065; `tests/unit/test_sr_v2_continue.py` L109 (writes `_perf_weights`); `ops_dashboard/tests/conftest.py` L204 (a fixture holding the three performance keys);
   `tests/crash_test/ct_day3_isolated_batch2.py`, P06-S130 (added at the P06 check)).
 
   - `tests/unit/test_price_math.py` (21): `test_calc_sl_price_long` L24, `test_calc_sl_price_short` L30, `test_calc_sl_price_accepts_buy_sell_side` L36, `test_calc_tgt_price_long_rr2` L51, `test_calc_tgt_price_short_rr2` L58, `test_calc_tgt_price_matches_order_placer_formula` L65, `test_calc_tgt_price_matches_shadow_tracker_formula` L77, `test_calc_tgt_price_sl_equals_entry_gives_entry` L89, `test_gate_tgt_long_clamped_below_fill_unplaceable` L148, `test_gate_tgt_long_clamped_above_fill_placeable` L161, `test_gate_tgt_short_clamped_above_fill_unplaceable` L173, `test_gate_tgt_short_clamped_below_fill_placeable` L185, `test_gate_sl_long_clamped_below_fill_is_benign_placeable` L196, `test_gate_sl_long_clamped_at_or_above_fill_unplaceable` L209, `test_gate_sl_short_clamped_above_fill_is_benign_placeable` L220, `test_gate_sl_short_clamped_at_or_below_fill_unplaceable` L231, `test_gate_inside_band_unchanged_placeable` L241, `test_gate_no_band_data_passthrough_placeable` L252, `test_gate_nonpositive_price_unplaceable` L261, `test_gate_zero_entry_fill_fails_open_placeable` L270, `test_gate_invalid_leg_raises` L280.
@@ -1293,9 +1281,8 @@ expectations only: they were read as text, never run.
 ### 5.2 Points for the AUDIT and the assembly (raised, not classified)
 
 - **P07-S056** | INTERPRETATION | (corrected at check: one example and one count) Points that the assembly and the AUDIT may need, each with the statements that hold
-  the facts: (1) twenty-five statements cited in the matrix are CORRECTED in their CHECK (P07-S032; rows of Tables 3.1
-  and 3.2), so the assembled STUDY should carry the CHECK's text for them (for example P04-S124's R-05 case and P01-S103's
-  shadow row; P03-S088's file count, also CORRECTED in its CHECK, is cited in section 1, Table 1.1, not in the
+  the facts: (1) twenty-five statements cited in the matrix are corrected at check (P07-S032; rows of Tables 3.1 and 3.2), and the STUDY carries their corrected text (for example P04-S124's R-05 case and P01-S103's
+  shadow row; P03-S088's file count, also corrected at check, is cited in section 1, Table 1.1, not in the
   matrix); (2) six items are covered only by this part (WA-06, SL-29, SL-30, XS-08; the
   entries A05-48 and A07-21; P07-S033) and had no second-helper check when this part was
   drafted (the P07 check has since checked them against the code, correcting one clause of P07-S017 and two line
@@ -1305,7 +1292,7 @@ expectations only: they were read as text, never run.
   Register rows A03 R-02 and A07 QS-04 that no list held (P07-S035); where they go is not decided here, and none is
   treated as handed off; (4) the A03 H-10 item 3 method-name observation (P07-S036; no change to A03); (5) A03 H-49's
   index question, whether the shadow engine and `shadow_trades` are recorded under A09 or A18, stays an OPEN QUESTION
-  (P06-S125); (6) A06-09 stays OPEN (D-44 P2), with the P01 CHECK's wording note on P01-S110's "agrees with" (P07-S029);
+  (P06-S125); (6) A06-09 stays OPEN (D-44 P2) (P07-S029; P01-S110);
   (7) the schema defaults that differ from committed values (P07-S014) and the values passed nowhere (P07-S012) bear on
   A02 K-08, K-09 and L-42 without changing them; (8) the legacy capital invariant attributed to Rama
   (`docs/foundation_engineering_rules.md` L101) and the other legacy attributions of P07-S045 are intent sources only;
@@ -1322,7 +1309,7 @@ expectations only: they were read as text, never run.
 
 ## 6. Statements added at check
 
-The checker's omissions (CHECK section 6, O-01 to O-03), each added as a new statement numbered after the last.
+The checker's omissions (O-01 to O-03), each added as a new statement numbered after the last.
 
 - **P07-S058** | FACT | (added at check, O-01) (related records; context only) The scripted check of P07-S035 misses four A07 AUDIT rows that name A09 outside
   an owner field and are in neither list nor Table 3.3: in section 2.6 "By focused question (Q1 to Q26)" (L467), Q15
@@ -1343,3 +1330,11 @@ The checker's omissions (CHECK section 6, O-01 to O-03), each added as a new sta
 - **P07-S060** | FACT | (added at check, O-03) (configuration; adds to P07-S004) Table 1.2's `quote_fn` row lists the re-anchor's reads (L1082, L1085) only;
   `_retest_entry_estimate` (L2642) also uses it (L2645, L2650) for the retest path's entry estimate (P07-S021, L2443).
   Evidence: `signals/signal_processor.py` L2642-2650.
+
+Added in the independent check (Claude, 01-Dec-2026): facts that the part's check noted on confirmed statements and that
+no evidence statement held, each added as a new statement numbered after the last, marked "(added at check)" and naming
+the statement it adds to.
+
+- **P07-S061** | FACT | (added at check) (configuration; adds to P07-S019) Of the ten strategies without pullback wait,
+  `pb01_breakout_retest` is disabled (`enabled: false`, `config/strategies/pb01_breakout_retest.yaml` L30), so strategy
+  control refuses it before the re-anchor; nine enabled strategies can reach it. Evidence: the lines named.

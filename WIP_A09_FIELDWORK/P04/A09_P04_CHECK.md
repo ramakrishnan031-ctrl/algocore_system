@@ -462,3 +462,148 @@ callback after the mutation.
 `capital/risk_engine.py` L447-458.
 
 <!-- END OF BLOCK 4 (P04-S076 to P04-S100) -->
+
+## 5. Statements P04-S101 to P04-S125
+
+**P04-S101** — CONFIRMED. L1562-1576; docstring L1563-1574 as quoted; `capital/risk_engine.py` L605-607 and L660-663
+(through `getattr`, inside `_run_checks` L470); `signals/signal_processor.py` L727-728.
+
+**P04-S102** — CONFIRMED. L404, L2193, L2206 (the only pops; `_apply_release` is called only from `release`, L673, and
+`_apply_commit` only from `commit_to_used`, L972, and the replay, L2128). Note: for A03 P-11 point (4) the record stays
+held in the running process only when the step between the CANCELLED commit and the release fails by an exception
+(for example in the lookup at `orders/eod_squareoff.py` L908, caught at L937-940); after a process stop the restart
+rebuilds memory at once, as the last sentence says.
+
+**P04-S103** — CONFIRMED. L1578-1589; docstring L1579-1587; `signals/signal_processor.py` L770 inside the
+`portfolio_lock` blocks opened at L1307, L2138, L2474, before `reserve`.
+
+**P04-S104** — CORRECTED (interpretation; substantive for the AUDIT pointer). The FACT part holds: records with
+`strategy` `None` are not counted (L1589): topped-up (L858-869), restored (L2288-2298), replayed (L2105-2115) and
+buffer-released (L744-755, dead code). The conclusion about A06's cap must be split by kind (cap:
+`signals/signal_processor.py` L760-772, floor statuses OPEN, PARTIAL, PENDING_FILL at L763-764):
+(a) a topped-up record belongs to a PENDING_FILL trade, which the floor counts; the cap undercounts only while at least
+one reservation of the same strategy without a trade row (reserved-not-placed) is held at the same time, by min(number
+of untagged records, number of reserved-not-placed reservations) (P04-S061's example: 1);
+(b) a replayed record belongs to an OPEN or PARTIAL trade (the replay walks only those, `core/state_store.py`
+L1432-1434), which the `open_partial` term already counts, so its missing tag causes no gap (a tag would count it
+twice);
+(c) a restored record (crash case of the recovery path; in the timeout case the original tagged record is kept, L2256-2257)
+belongs to a trade in UNKNOWN_IN_FLIGHT, PENDING or PENDING_FILL (`core/state_store.py` L1577, L1609, L1628); for
+UNKNOWN_IN_FLIGHT and PENDING neither term counts it, so the cap undercounts by one per such record even with no other
+reservation in flight; for PENDING_FILL case (a) applies.
+So the docstring's "no gap" fails after a top-up (with a reserved-not-placed reservation of the strategy in flight) and
+after a crash-case recovery restore whose trade is UNKNOWN_IN_FLIGHT or PENDING; replayed records cause no gap.
+
+**P04-S105** — CONFIRMED. L1591-1613 (no `_assert_initialized`; L1598-1599; L1601-1613). Callers:
+`allocation/portfolio_allocator.py` L164 (`_capacity_snapshot`), L305 (`_run_enforce_batch`);
+`capital/position_sizer.py` L357 (`_calculate`); `capital/risk_engine.py` L296 (`_approve`); `main.py` L1015 (`_run`
+inside `_start_market_open_margin_sync_thread`, before L1016), L2832 (`_main_locked`); `orders/order_reconciler.py`
+L3801 (`_g3_capital_drift`); `utils/startup_checks.py` L994 (`check_paper_capital_consistency`). No other non-test
+caller (grep).
+
+**P04-S106** — CONFIRMED. L1596-1613 (one lock hold; the store read at L1599 inside it).
+
+**P04-S107** — CONFIRMED. L420-422; L1615-1625, L1627-1635, L1637-1646, L1652-1658, L1660-1672, L1674-1685;
+`_MTM_STALE_AFTER_SEC` L1649-1650; comment L414-419. None writes the ledger, checks the invariant or tests
+initialization.
+
+**P04-S108** — CORRECTED (one fact). Correct: `_refresh_unrealized_mtm` (`orders/order_reconciler.py` L3621-3690)
+stamps the map **fresh** (`available=True`) at L3653 when no trade is open ("Nothing open → MTM is trivially 0 and
+fresh", L3652) and at L3686 when at least one trade was updated; it stamps it **unavailable** at L3640 (the open-trade
+read failed), L3663 (the quote call failed) and L3682 (open trades but no usable quote), and `_reconcile` does so at
+L1062 after an unhandled refresh error. The draft lists L3653 among the "unavailable" stamps. The rest holds: L3676,
+L3673-3674, L3647; `capital/risk_engine.py` L695; `remove_unrealized_mtm` and `get_total_unrealized_mtm` have no
+non-test caller (grep: a design document only); the INTERPRETATION stands.
+
+**P04-S109** — CONFIRMED. L1687-1716 (L1695-1697, L1699-1711, L1713-1716); no in-memory change; docstring L1688-1691.
+
+**P04-S110** — CONFIRMED. `orders/eod_squareoff.py` L529-534 (only caller, L531); `_fire` called from L230
+(`check_and_fire`), L274 (`fire_now`), L1788 and L1887 (restart recovery); `fire_now` L238-288 (docstring L252-256 as
+quoted); `orders/mis_autosquareoff.py` L10 (docstring).
+
+**P04-S111** — CORRECTED (one clause). The first and last sentences hold (`core/state_store.py` L2676-2680; L1918-1936
+selects RELEASE_USED rows with non-zero `pnl_delta` only). Wrong clause: a mid-session reset sets the realized figure
+"to 0.0 for the rest of the day". Correct fact: the reset brings the day's sum to 0.0 at that moment (L1702-1711); from
+then on the figure that `get_snapshot` gives the pre-trade gate and that the post-trade check reads is the net P&L of
+the closes booked after the reset, so the pre-reset losses drop out of it for the rest of the day.
+
+**P04-S112** — CONFIRMED. Every row was re-derived by grep (`self._fm.<method>`, `fund_manager.<method>`, `getattr(self._fm,
+...)`, and the bare forms `fm.reserve(`/`fm.release(`, which occur only in docstrings) over non-test Python files, and
+every enclosing function was checked by the nearest preceding `def` (the risk engine's L605, L660, L695 lie in
+`_run_checks` L470, after its nested helper `reject` L506; `main.py` L3643 lies in `_main_locked` after the nested
+`_tick_dispatcher`). All 21 processor `release` sites, the placer's L1991 and L4452, the EOD L910 and the reconciler
+L2660 are listed; no non-test call site is missing for any method in the brief's scope. The table stays interface-only
+(file, line, function, owner, with short argument notes), as D-44 P5 requires. The two `.release()` lock calls named
+(`orders/order_reconciler.py` L656, `orders/tgt_retry_manager.py` L267) are the only other `.release()` hits.
+
+**P04-S113** — CONFIRMED. `main.py` L1016, L2815, L2075-2078 (`compute_live_seed`, L2074). No `FundManager(`
+construction exists outside `main.py` L2718 (grep), so no script or dashboard module can call a fund-manager method;
+`scripts/eod_broker_reconcile.py` L441-457 and `scripts/preflight/checks/engine.py` L140 onwards read `fm_ledger`
+directly.
+
+**P04-S114** — CORRECTED (lines). The FACT holds for `reserve` (`signals/signal_processor.py` L1328-1331, L2158-2161,
+L2491-2493), `commit_to_used` (`orders/order_placer.py` L1849-1853, L2040-2044, L2118-2122) and `release_used`. Correct
+lines for `commit_adopted_entry`'s arguments: `filled_qty` at `orders/order_reconciler.py` L4414 (`filled_quantity`,
+falling back to `quantity` when the former is missing or zero) and `avg_price` at L4415 (`average_price`); L4416 (cited)
+is the broker order ID. The INTERPRETATION holds.
+
+**P04-S115** — CONFIRMED. Index entry A11, Paths (`orders/cnc_gtt.py`; `orders/cnc_gtt_monitor.py`); A03 AUDIT Q-06
+Owner "A11 (sequence and alert); A09 (capital release); A03 (...)". D-44 P5 also names A11 among the callers' topics.
+The lead's correction to the brief agrees.
+
+**P04-S116** — CORRECTED (lines only, one cell). Correct: `conditional_allocation_enabled: bool = False` is at
+`core/config_loader.py` L340 (L339 is a comment line). Every other cell holds: `config/system_config.yaml` L197-199,
+L203, L207-211, L213-214, L316, L325; loader L332-333, L382-387, L345, L307-315, L389-409, L317-327 (pin), L232, L229,
+L787, L848-853, L807; fund-manager defaults L299, L300, L304, L309, L314-317; `main.py` L2677-2683, L2702-2708,
+L2722-2723, L2727; `orders/order_placer.py` L585. See omission O-07 for the auditor's reads.
+
+**P04-S117** — CORRECTED (citation, minor). The FACT holds: the fund manager reads no file; the three offset keys are
+consumed elsewhere (`sl_limit_offset_pct` `main.py` L3021, L3030, L3829-3830; `gtt_sl_limit_offset_pct` `main.py`
+L3029 → `orders/cnc_gtt.py` L62-74; `emergency_exit_buffer_pct` `main.py` L2250, L3084). Correct citation: A02 K-07
+covers `emergency_exit_buffer_pct` and `sl_limit_offset_pct` only (its "Area and flow"), not `gtt_sl_limit_offset_pct`;
+`product_map` spans `config/system_config.yaml` L157-162 (`BRACKET_ORDER: ""` at L162), not L157-161.
+
+**P04-S118** — CONFIRMED. L157, L324, L581, L358, L1649, L267; `docs/pending_skipped_items.txt` L35 ("100.0 -> 0.01")
+and L42.
+
+**P04-S119** — CONFIRMED. `config/system_config.yaml` L197-198 comments; A02 K-06 ("`capital.leverage_map.BRACKET_ORDER`
+is 5.0 (L211) for a product whose code is empty").
+
+**P04-S120** — CONFIRMED. 26 rows, one per item of the brief's list (A01 1, A02 1, A03 12, A04 4, A06 7, A08 1). Each
+"hands to A09" cell matches the record's text or Owner field: M-28 (fallback None at L2066 then the RESERVE row's
+bucket; sites' owners include A09); K-08 (four keys incl. `slm_margin_buffer_pct` and `risk.price_drift_threshold`;
+Owner A09 for `FundManager`); H-04 ("`fm_ledger` replay (A09) over a window longer than retention"); H-10 (item 3
+`shadow_trades.live_status`, "A09 or A18"); P-11 ("the capital consequences of (1), (2) and (4) are A09's"); P-12 (A09
+lock scope); P-28 ("the question is A09's"); Q-06 (A09 capital release); Q-18 (A09 caller); Q-43 (A09; A03); R-05,
+R-07 (A09 release; capital semantics); U-01, U-08; CG-07 (A09 NET-contract readers); CG-15 (A09 and A13); RL-16 ("the
+fund manager's C.1 fix keeps its lock outside such waits ... A09's", in the record's text; Owner field A04 only);
+OA-10 ("A09 for a quantity ceiling"); PQ-02 (durations of drained signals' calls); EV-03 ("the reservation's fate");
+EV-04; EV-05 ("what a second release does is A09's"); ET-03 ("the reservation and what other signals see while it is
+held"); ET-13 (match row, release as `"entry_throttled"`); XA-01 (A09's check 10); RT-05 ("the sizing and reservation
+of a second entry, interface"). The A09-side facts cited in each row hold at the statements named. IDs, owners,
+classifications and statuses are not altered.
+
+**P04-S121** — CONFIRMED. L2555 (only INSERT; no UPDATE or DELETE of `fm_ledger` in the file); `scripts/db_retention.py`
+L59, L69 (365 days); L2230-2234, L2259-2266; `core/state_store.py` L2705-2709, L1287-1297, L2674-2679.
+
+**P04-S122** — CONFIRMED. INTERPRETATION sound: no RELEASE_USED row means no `pnl_delta` for the day's sum
+(L2674-2679); after a restart the replay walks only OPEN/PARTIAL trades and the live seed subtracts only today's
+RELEASE_USED P&L (`main.py` L2075-2078; L1918-1936), so the P&L reaches neither the day's sum nor the seed's
+subtraction. A03 P-11 cites `orders/order_reconciler.py` L1230 and L1365 (the `release_used` call itself is L1366).
+
+**P04-S123** — CONFIRMED. INTERPRETATION sound: the replay applies a RESERVE with no COMMIT (L2102-2117) and the record
+stays in `_reservations`; `release_used` then falls back (L1409, no COMMIT row) and deducts from `used` (L1323). Note:
+the record also counts in `count_live_reservations` beside the OPEN trade (part P03's reading).
+
+**P04-S124** — CORRECTED (one case). Correct for R-05: in A03 R-05 case (i) the database failure after the accepted
+broker cancel rolls back both rows, so the trade stays PENDING_FILL (it has not "left PENDING_FILL"); its record stays
+live until the reconciler's check 6 releases it (a PENDING_FILL trade whose broker order is absent from the open-order
+list for three consecutive cycles, `orders/order_reconciler.py` L2616-2665, release L2657-2663) or until a restart. The
+shared description "whose trade has left PENDING_FILL" fits P-11 point (4) and U-01 only, as the statement's own last
+sentence implies. The rest holds (L404, L2191-2195).
+
+**P04-S125** — CONFIRMED. `core/state_store.py` L1281-1298 (`ORDER BY ledger_id DESC LIMIT 1`; docstring L1283-1285);
+fund-manager docstrings L1730-1731, L1995, L2216-2217; L2221-2223; `orders/eod_squareoff.py` L908-910; A06 EV-05 (c)
+describes the FIX-069 re-queue and a later reprocessing of the same signal; A03 P-28 row as cited.
+
+<!-- END OF BLOCK 5 (P04-S101 to P04-S125) -->

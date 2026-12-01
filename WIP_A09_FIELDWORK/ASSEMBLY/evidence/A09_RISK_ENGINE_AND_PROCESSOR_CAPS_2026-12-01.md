@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
 **Date:** 2026-12-01
-**Revision history:** First version, 2026-12-01: assembled from part P03 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 135 statements are carried as written; 13 are carried with the check's correction applied, each marked "(corrected at check)" (P03-S010, S011, S016, S021, S024, S063, S079, S083, S084, S088, S096, S120, S125); the check's 7 omissions are added as P03-S149 to P03-S155, each marked "(added at check)" with the check's omission number (section 11.4); no statement was dropped (the check found none NOT SUPPORTED). The draft's header bullets are carried as section 0 without its working-status and timing bullets; the words "for the lead" are removed from the heading of section 11.2, from P03-S134 and from three OPEN QUESTIONs in section 11.2, wording only. Cross-references to the P02 check's omissions O-02 and O-04 are written as P02-S190 and P02-S192, the statements added for them in the P02 evidence file. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude.
+**Revision history:** First version, 2026-12-01: assembled from part P03 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 135 statements are carried as written; 13 are carried with the check's correction applied, each marked "(corrected at check)" (P03-S010, S011, S016, S021, S024, S063, S079, S083, S084, S088, S096, S120, S125); the check's 7 omissions are added as P03-S149 to P03-S155, each marked "(added at check)" with the check's omission number (section 11.4); no statement was dropped (the check found none NOT SUPPORTED). The draft's header bullets are carried as section 0 without its working-status and timing bullets; the words "for the lead" are removed from the heading of section 11.2, from P03-S134 and from three OPEN QUESTIONs in section 11.2, wording only. Cross-references to the P02 check's omissions O-02, O-03 and O-04 are written as P02-S190, P02-S191 and P02-S192, the statements added for them in the P02 evidence file. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:42 (IST): P03-S035 and P03-S113 name the corrected statements P02-S144 and P02-S150 instead of the P02 check; the section 0 note on the context parts and the section 11.4 preface name the parts' evidence files instead of the check files; the mapping of the P02 check's omission O-03 is added above. The file holds 155 statements; none is added.
 **Purpose and scope:** Part P03 of the A09 STUDY fieldwork: `capital/risk_engine.py` in full (`ApprovalResult`, the constructor and `_require_delivery`, `approve` and `_approve` with their reads, the ten checks of `_run_checks` in execution order, the hardened sector figure, the trailing-loss count, the sector lookup, failure and exception behaviour); the decision content of the signal processor's per-strategy position cap, `_pipeline_for_intent` and the one-trade-per-symbol-direction rule (A06's file; A09 decision content, D-44 P1); the order cap, direction rule, approval and reservation under `portfolio_lock` on the three admission paths as the A09 contract (A06 keeps the sequencing, the in-flight counter, the statuses and the exception routing); the construction in `main.py` (A01's file, interface only); the configuration keys read, with code defaults; the A09 side of the inherited items; the UNKNOWNs; and the points the AUDIT may examine. It classifies nothing and contains no design for the new system.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; Source Inventory, SRC-10), read on 01-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Worked numbers are arithmetic from the code's formulas: INTERPRETATION, never runtime evidence. Project records: the algocore_system repository, branch `main`, commit `a4a2c12`, read only (the Decision Register, D-44; the Master System Investigation Index, entry A09; the approved A01 to A08 records, cited by ID).
 **Related documents:** the A09 STUDY (`A09_STUDY_2026-12-01.md`); the Decision Register, D-21, D-25 and D-44; the Master System Investigation Index, entry A09; the Topic Completion Register, entry A09; Documents 04, 07 and 08; the approved A01 to A08 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the other A09 evidence files (listed in the STUDY, section 17.2).
@@ -14,8 +14,7 @@
   earlier topics' records and are marked as such).
 - **Governing:** Decision Register D-44 (P1, P5 and the working method); Master System Investigation Index, entry A09;
   the approved A01 to A08 RECONCILED TOPIC RECORDS and AUDITs for the inherited items; Document 08 (method); the P03
-  brief. Context only (not repeated): part P01 (price derivation) and part P02 (the position sizer), with their CHECK
-  files, which govern where they correct a draft statement; statement IDs P01-Sxxx and P02-Sxxx are cited where useful.
+  brief. Context only (not repeated): part P01 (price derivation) and part P02 (the position sizer), as checked (their evidence files `A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md` and `A09_POSITION_SIZER_2026-12-01.md`); statement IDs P01-Sxxx and P02-Sxxx are cited where useful.
 - **Scope (P03):** `capital/risk_engine.py` in full (A09's file); in `signals/signal_processor.py` (A06's file) the
   decision content of `_enforce_strategy_position_cap`, `_pipeline_for_intent` and
   `_enforce_one_trade_per_symbol_direction`, and the order cap, direction rule, approval and reservation inside
@@ -358,7 +357,7 @@ Evidence: `capital/risk_engine.py` L33, L407 to L414.
 
 **P03-S035** — FACT. The engine reads four `SizingResult` fields: `success` (check 2, L523), `reason` (check 2's reject
 text, L526), `bucket` (five code reads: L316, L533, L539, L564, L652) and `margin_required` (four reads: L413, L536,
-L540, L737). It does not read `qty`, `risk_amount`, `constraint` or `breakdown` (as P02-S144, corrected by its CHECK,
+L540, L737). It does not read `qty`, `risk_amount`, `constraint` or `breakdown` (as P02-S144, corrected at check,
 records). RE2 says the engine "Uses SizingResult.margin_required and SizingResult.risk_amount directly", and the
 `_approve` docstring says the result "Contains the margin_required and risk_amount that will be used".
 INTERPRETATION: no check uses the trade's rupee risk; the RE2 statement about `risk_amount` does not describe the code.
@@ -1119,7 +1118,7 @@ No other `risk.*` key is read by `main.py`. Evidence: `main.py` L2727, L2891 to 
 
 **P03-S113** — FACT. Hand-offs of the engine: `risk_engine=risk_engine` to the `SignalProcessor` (L3581), stored as
 `self._risk` (`signals/signal_processor.py` L204); and, when `portfolio_allocator.allocator_mode` is not "off"
-(committed "shadow", P02 CHECK at P02-S150), `max_open=int(getattr(risk_engine, "_max_open", 5))` to the
+(committed "shadow", P02-S150, corrected at check), `max_open=int(getattr(risk_engine, "_max_open", 5))` to the
 `PortfolioAllocator` (L3639, A01 C36d), which computes free slots as `max(0, max_open - active_count_fn())` with
 `active_count_fn=store.count_active_positions` (A18's). No other non-test code receives the engine (text search for
 `risk_engine` in `main.py`). INTERPRETATION: the allocator's free-slot figure uses the global cap against the database
@@ -1473,7 +1472,7 @@ section 10, 15 (S121 to S135); section 11, 13 (S136 to S148).
 
 ### 11.4 Statements added at check
 
-The checker's omissions (CHECK, O-01 to O-07), each added as a new statement numbered after the last (P03-S148 above
+The checker's omissions (O-01 to O-07), each added as a new statement numbered after the last (P03-S148 above
 counts the draft's 148 statements; with these seven, this file holds 155).
 
 **P03-S149** — FACT. (added at check, O-01) (code-carried descriptions not in P03-S139's list) (1) Check 4's header comment, L543: "OPEN_POSITIONS — active

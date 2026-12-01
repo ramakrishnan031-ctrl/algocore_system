@@ -837,4 +837,97 @@ effect readings) stays OPEN; T-07, T-12 and A02-03 keep their IDs, owners, class
   `calc_sl_price`'s single caller, not for the signal-time prices that size, reserve and place the trade. Evidence:
   the lines named.
 
+## 9. Configuration keys read by this part
+
+Committed values are the file text at the baseline; production values are UNKNOWN / NOT ESTABLISHED throughout.
+
+### 9.1 Strategy fields (A02's schema `strategies/schema.py`; files `config/strategies/*.yaml`)
+
+- **P01-S129** | FACT | The strategy fields read by the A09-side derivation:
+
+| Field | Where read (`signals/signal_processor.py`) | Schema default | Schema validation | Committed values (16 files) |
+|---|---|---|---|---|
+| `direction` | L1775, L1910; FCFS side L1034-1035; gate L2098 (stored); retest L2435 (parked) | none (required, L58) | LONG or SHORT (L24, L143-150) | LONG 10, SHORT 6 |
+| `entry_method` | L1779 | none (required, L81) | MARKET or LIMIT (L34, L188-195) | LIMIT 16 |
+| `entry_offset_pct` | L1780 (`float()`) | 0.0 (L82) | 0 <= x < 1 (L244-249) | 0.001 in 13; 0.002 in the 3 positional |
+| `sl_method` | L1801 | none (required, L85) | FIXED_PCT or ATR (L35, L197-204) | FIXED_PCT 16 |
+| `sl_pct` | L1814 (`float()`) | 0.0 (L86) | for FIXED_PCT: above 0 and within the bounds (L303-312) | 0.008 in 2, 0.01 in 7, 0.012 in 2, 0.015 in 2, 0.02 in 3 |
+| `sl_min_pct` | L1852, L1857 | 0.003 (L88) | 0 < x < 1 (L215-220); at most `sl_max_pct` (L315-319) | 0.003 in 13; 0.005 in 3 |
+| `sl_max_pct` | L1862, L1867 | 0.05 (L89) | as `sl_min_pct` | 0.05 in 13; 0.08 in 3 |
+| `sl_gap_buffer_pct` | L1877 (`getattr(..., 0.0)`, `float()`) | 0.0 (L90) | none | 0.3 in 4 (gap_fade and gap_go); omitted in 12 |
+| `tgt_method` | L1911 | none (required, L93) | FIXED_PCT, RISK_REWARD or ATR (L36, L206-213) | RISK_REWARD 16 |
+| `tgt_pct` | L1925 (`float()`) | 0.0 (L94) | above 0 only for FIXED_PCT (L322-326); no upper bound | 0.0 in 16 |
+| `tgt_risk_reward` | L1932 (`float()`); passed to the placer L1459, L2265, L2560 (`getattr(..., None)`) | 2.0 (L95) | above 0 (L229-234) | 1.5 in 16 |
+| `pullback_wait_enabled` | L1082 | none (required, L111) | boolean type | true in 6; false in 10 |
+| `sl_atr_multiplier`, `tgt_atr_multiplier` | not read (grep) | 1.5 and 2.5 (L87, L96) | above 0 (L222-227) | 1.5 and 2.5 in 13; 2.0 and 3.0 in the 3 positional |
+| `name` | L1830, L1890 (message text only) | none (required, L53) | none here | one per file |
+
+- **P01-S130** | FACT | Committed values per file (lines from the `direction` line to the `pullback_wait_enabled` line):
+
+| File | Lines | Direction | Enabled | Offset | `sl_pct` | Bounds | Gap buffer | Pullback wait |
+|---|---|---|---|---|---|---|---|---|
+| first_pullback_long | L8-L35 | LONG | true | 0.001 | 0.015 | 0.003-0.05 | omitted | true |
+| first_pullback_short | L8-L35 | SHORT | true | 0.001 | 0.015 | 0.003-0.05 | omitted | true |
+| gap_fade_long | L9-L37 | LONG | true | 0.001 | 0.01 | 0.003-0.05 | 0.3 (L26) | false |
+| gap_fade_short | L8-L36 | SHORT | true | 0.001 | 0.01 | 0.003-0.05 | 0.3 (L25) | false |
+| gap_go_long | L9-L37 | LONG | true | 0.001 | 0.012 | 0.003-0.05 | 0.3 (L26) | false |
+| gap_go_short | L9-L37 | SHORT | true | 0.001 | 0.012 | 0.003-0.05 | 0.3 (L26) | false |
+| open_high_breakdown_short | L9-L36 | SHORT | true | 0.001 | 0.01 | 0.003-0.05 | omitted | true |
+| open_low_breakout_long | L8-L35 | LONG | true | 0.001 | 0.01 | 0.003-0.05 | omitted | true |
+| pb01_breakout_retest | L28-L55 | LONG | false | 0.001 | 0.01 | 0.003-0.05 | omitted | false |
+| positional_momentum_long | L9-L36 | LONG | true | 0.002 | 0.02 | 0.005-0.08 | omitted | false |
+| positional_sector_rotation | L9-L36 | LONG | true | 0.002 | 0.02 | 0.005-0.08 | omitted | false |
+| positional_swing_long | L9-L36 | LONG | true | 0.002 | 0.02 | 0.005-0.08 | omitted | false |
+| range_breakout_long | L9-L36 | LONG | true | 0.001 | 0.01 | 0.003-0.05 | omitted | false |
+| range_breakout_short | L8-L35 | SHORT | true | 0.001 | 0.01 | 0.003-0.05 | omitted | false |
+| vwap_bounce_long | L8-L35 | LONG | true | 0.001 | 0.008 | 0.003-0.05 | omitted | true |
+| vwap_rejection_short | L8-L35 | SHORT | true | 0.001 | 0.008 | 0.003-0.05 | omitted | true |
+
+  Every file commits `entry_method: "LIMIT"`, `sl_method: "FIXED_PCT"`, `tgt_method: "RISK_REWARD"`, `tgt_pct: 0.0` and
+  `tgt_risk_reward: 1.5`; the three positional files commit `intent: "DELIVERY"`, the others `"INTRADAY"`. Evidence:
+  the files at the lines named.
+- **P01-S131** | INTERPRETATION | At the committed files: every entry is a LIMIT offset of 0.1 % or 0.2 % from its
+  basis; no strategy reaches an ATR branch; every `sl_pct` lies strictly inside its bounds, so the bounds do not act
+  (P01-S062); `tgt_pct` is unused because every target is RISK_REWARD; the gap buffer is set in four files but cannot
+  act at the committed entry windows (P01-S110). Evidence: P01-S129, P01-S130.
+
+### 9.2 System keys and fixed values
+
+- **P01-S132** | FACT | The system keys and fixed values used by this part:
+
+| Key or value | Read at | Loader default and validation (`core/config_loader.py`) | Constructor default | Committed value (`config/system_config.yaml`) |
+|---|---|---|---|---|
+| `signal_processor.atr_fallback_mode` | `main.py` L3593; stored L224; read L1803, L1914 | "WARN"; `Literal["WARN", "HALT"]` (L568-572) | "WARN" (L177) | absent (block L344-353), so the loader default applies |
+| `signal_processor.tgt_min_pct` | `main.py` L3594; stored L225; read L1945 | 0.003; 0 < x < 1 (L573-575, L609-614) | 0.003 (L178) | 0.003 (L348) |
+| `sr_detector.sl_buffer_pct`, passed as `retest_sl_buffer_pct` | `main.py` L3610; stored L232; read L2438, L2441 | 0.2 (L1211, class `SRDetectorConfig` L1153) | 0.2 (L188) | 0.2 (L540) |
+| `trading_hours.entry_start` (interface for T-07) | `main.py` L2321 into `MarketWindows` | (A01's and A02's) | 09:30 in `core/market_windows.py` L23, L52 | "10:00" (L28) |
+| gap window 09:15 to 09:30 | L1745-1746, L1881 | none: fixed in the code | — | — |
+| re-anchor switch | `pullback_wait_enabled` (L1082) and the `quote_fn` wiring (`main.py` L3616) | none | `quote_fn=None` (L190) | — |
+
+- **P01-S133** | FACT | Naming: the loader class `SRDetectorConfig` also has a field `retest_sl_buffer_pct` (default 0.3,
+  `core/config_loader.py` L1182; absent from `config/system_config.yaml`, grep), which feeds the V1 proposal
+  (`sr_detector/zone_builder.py` L74, `sr_detector/flags.py` L42, L180, L185), while the processor's parameter of the
+  same name receives `sl_buffer_pct` (`main.py` L3610). A08 RT-32 and A02 K-22 record this overlap and A08-AP-44 the
+  three buffer keys; A08-29 (one shared stop buffer) stays OPEN and is not answered here (A08's and A02's records,
+  unchanged). Evidence: the lines named; grep.
+
+### 9.3 Keys and constants around `orders/price_math.py` (the helpers read no configuration; interface)
+
+- **P01-S134** | FACT | Keys whose values reach the helpers through callers, and the constants used instead:
+
+| Key | Loader default and validation | Committed | Wired into a helper's caller | Constant used instead |
+|---|---|---|---|---|
+| `capital.sl_limit_offset_pct` | 0.005; 0 <= x < 0.10 (L346, L357-363) | 0.005 (L204) | `main.py` L3021 (limit protocol), L3030 (GTT target leg), L3829-3830 (structure exit; `getattr` default 0.005) | `DEFAULT_SL_LIMIT_OFFSET_PCT` at `orders/order_reconciler.py` L3297, L3314; the default of `orders/breakeven_manager.py` L80 (class not constructed) |
+| `capital.gtt_sl_limit_offset_pct` | 0.03; 0 < x < 0.20 (L350, L365-372) | 0.03 (L205) | `main.py` L3029 (GTT stop leg) | none |
+| `capital.emergency_exit_buffer_pct` | 0.01; 0 <= x < 0.10 (L351, L374-380) | 0.01 (L206) | `main.py` L3084 (order placer); L2250 (kill switch, which uses its own formula, P01-S028) | `EMERGENCY_EXIT_BUFFER_PCT` at `orders/eod_squareoff.py` L1543, `orders/order_reconciler.py` L2324, `orders/structure_exit_manager.py` L438 and `scripts/t2_cnc_gtt_realtest.py` L275; the default of `orders/sl_breach_monitor.py` L51 (class not constructed) |
+
+  Evidence: `core/config_loader.py`, `config/system_config.yaml` and `main.py` at the lines named.
+- **P01-S135** | FACT | No configuration key exists for `DEFAULT_TICK`, `DEFAULT_CIRCUIT_MARGIN_PCT`, the gap window
+  or the re-anchor (grep). `position_sizing.min_tick_size: 0.05` (`config/system_config.yaml` L229, block
+  `position_sizing` L219) belongs to the sizer (part P02) and has a different purpose (A04 CG-12). Evidence: grep;
+  `config/system_config.yaml` L219, L229.
+- **P01-S136** | UNKNOWN / NOT ESTABLISHED | The production-effective values of every key in this section (strategy
+  fields, `atr_fallback_mode`, `tgt_min_pct`, `sr_detector.sl_buffer_pct`, `trading_hours.entry_start` and the capital
+  keys): no runtime configuration snapshot is examined in this part.
+
 <!-- DRAFT-END -->

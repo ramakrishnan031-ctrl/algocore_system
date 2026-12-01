@@ -1150,3 +1150,101 @@ dashboard readers that A02 K-08 lists (A15). None of them changes what the sizer
 `position_sizing` with the mandatory exclusions; A02 AUDIT, K-08 and K-48.
 
 <!-- END OF SECTION 7 -->
+
+---
+
+## 8. Inherited items: the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+Each item keeps its record in the earlier topic (D-44: "A09 records its own side only"). The statements named are
+this part's facts on the sizer's side.
+
+**P02-S162** — FACT. A01 M-28 (different fallbacks for an unknown product; A01 AUDIT M-28, ISSUE, owners A01 and the
+site owners A09 to A13). Sizer side: `capital/position_sizer.py` does not read `PRODUCT_TO_INTENT` or any broker
+product code (text search: "CNC" and "MIS" occur only in comments and one log text); it receives an intent, rejects
+an unknown intent with `ValueError` (L328 to L331), and its only intent default is the leverage lookup's 1.0 for a
+valid intent missing from the map (L388), which the `main.py` map never lacks (P02-S018, P02-S129). The A09 site that
+M-28 names, `capital/fund_manager.py` L2066, belongs to parts P04 and P05. Statements: P02-S003, P02-S018, P02-S034,
+P02-S086, P02-S129.
+
+**P02-S163** — FACT. A02 V-27 (the auditor's C2 check: the position cap against the routine ceiling; A02 AUDIT
+V-27, MATCH with a recorded conflict; "the sizer's clamp itself is A09's, mirrored as a constant"). Sizer side: the
+clamp is the literal `max(1, min(tiered_qty, raw_qty * 2))` (L605), applied only in ON mode after the multiplier;
+the auditor's `_SIZER_TIERED_QTY_HARD_CAP = 2.0` mirrors it; at the committed values the value cap cannot bind in
+either book, with or without the clamp. Statements: P02-S063, P02-S066, P02-S109, P02-S157, P02-S158, P02-S159.
+
+**P02-S164** — FACT. A02 V-33 (the auditor's stale-default guard; A02 AUDIT V-33, MATCH, owners A02 and A09 for the
+constructors). Sizer side: `max_position_value_pct` has no constructor default (L154; NI-5 comment L139 to L146),
+so the guard reports it as "required"; the guard does not cover the sizer's defaulted parameters; every default in
+effect equals the committed value. Statements: P02-S013, P02-S014, P02-S155, P02-S156.
+
+**P02-S165** — FACT. A02 K-06 (broker product codes compared as literals beside `product_map`; "the BRACKET_ORDER
+leverage value"; A02 AUDIT K-06, ISSUE, owner A09 for the leverage map). Sizer side: the sizer receives the full
+four-intent map and accepts BRACKET_ORDER and COVER_ORDER as valid intents (L49 to L51), but no call site can pass
+either, because a strategy's intent is INTRADAY or DELIVERY; the committed BRACKET_ORDER value 5.0 (and COVER_ORDER
+6.0) is therefore never used by the sizer. Statements: P02-S003, P02-S041, P02-S047, P02-S138, P02-S151.
+
+**P02-S166** — FACT. A02 K-08 (four keys validated or configured but not passed; the constructor default applies;
+A02 AUDIT K-08, ISSUE, owner A09 for `FundManager` and `PositionSizer`). Sizer side: `position_sizing.min_tick_size`
+and `position_sizing.max_single_order_qty` are not passed by `main.py`; the constructor defaults 0.05 and 10000 apply
+and equal the committed values; the schema requires both keys without range checks. (The fund manager's
+`slm_margin_buffer_pct` is parts P04 and P05's.) Statements: P02-S125, P02-S151, P02-S153, P02-S155.
+
+**P02-S167** — FACT. A02 K-09 (`dynamic_by_winrate`, `min_multiplier` and `max_multiplier` have no behavioural
+effect; A02 AUDIT K-09, ISSUE, owner A09 for the sizer and allocator). Sizer side: the sizer applies `perf_weight`
+through `max(0.0, perf_weight)` with no floor or cap of its own other than the 2× clamp on the quantity; the
+processor always passes 1.0 because `perf_weights` is never supplied; the three keys never reach the sizer; the boot
+print "x perf_weights" describes a weighting that does not occur. (The performance allocator is part P06's.)
+Statements: P02-S061, P02-S063, P02-S066, P02-S131, P02-S136, P02-S151, P02-S158.
+
+**P02-S168** — FACT. A04 RD-10 (`get_live_margin_pct`: a missing or zero `total` is returned, and cached for 300 s,
+as a valid margin of 0.0; not reached in the `main.py` build; A04 AUDIT RD-10, ISSUE, "A09 for the sizer's conversion
+and the sizing decision"). Sizer side: the conversion is `1.0 / margin_pct if margin_pct > 0 else 1.0`, so a 0.0
+margin gives a leverage of 1.0, not the static value, with no fallback log; only an exception keeps the static value;
+the live leverage has no bound; the branch is unreachable because `main.py` passes no adapter. Statements:
+P02-S042, P02-S043, P02-S044, P02-S045, P02-S046.
+
+**P02-S169** — FACT. A04 CS-07 (the live margin read has no wired caller, and the placer's 16388 invalidation always
+clears an empty cache; A04 AUDIT CS-07, ISSUE, owners A09 for the sizer and A01 for the wiring). Sizer side: the
+constructor's `broker_adapter` defaults to `None` and `main.py` does not pass it, while the adapter exists at that
+point and is passed to the order placer "for margin cache invalidation"; the registry declares `sizer.live_margin`
+expected-dormant; the static map decides every size. Statements: P02-S029, P02-S046, P02-S125, P02-S126.
+
+**P02-S170** — FACT. A05 IN-09 (UNKNOWN: whether one rule was intended for a symbol missing from the cache; A05 AUDIT
+IN-09; Open Issues Register A05-02 and A05-03, statuses unchanged). Sizer side: on a cache miss the sizer silently
+keeps the passed lot size 1 (`except Exception: pass`, no log); the lookup runs on every call because every
+strategy passes 1, which the sizer cannot tell from its default. Statements: P02-S030, P02-S031, P02-S032, P02-S099,
+P02-S137.
+
+**P02-S171** — FACT. A07 QS-01 (the 65-point ceiling holds only when no step times out: 78 on the default route and 72
+on the V3 enforce route with timed-out steps; A07 AUDIT QS-01, ISSUE with a MATCH part; "the tier's sizing use is
+A09's"). Sizer side: the tier is a validated string mapped to a weight; the sizer does not see the score. On the
+default route a total of 65 to 78 is tiered MEDIUM by the screener and sized at 0.70, a total below 65 is LOW at
+0.50, and no total reaches HIGH; on the V3 enforce route the re-scaled total is tiered with the V3 thresholds
+(MEDIUM from 56; HIGH 75 not reached, A07 QS-01 and QS-05). Statements: P02-S003, P02-S034, P02-S061, P02-S139.
+
+**P02-S172** — FACT. A07 QS-05 (the configured tier ladders cannot work as three tiers on the live route; A07 AUDIT
+QS-05, ISSUE, owner A09 for "the tier's use in sizing"). Sizer side: at the committed weights the effective multiplier
+is 0.5 for nearly every pass and 0.7 at MEDIUM; the HIGH weight 1.0 is not used; with the multiplier at most 1.0 the
+2× clamp and the `MULTIPLIER` code cannot occur, the one-share floor matters only at a raw quantity of 1, and the
+reported constraint names the rung, not the multiplier that lowered the size. Statements: P02-S066, P02-S067,
+P02-S084, P02-S139, P02-S146.
+
+**P02-S173** — FACT. Summary map:
+
+| Inherited item | Earlier record (unchanged) | Statements in this part |
+|---|---|---|
+| A01 M-28 | A01 AUDIT M-28 | S003, S018, S034, S086, S129, S162 |
+| A02 V-27 | A02 AUDIT V-27 | S063, S066, S109, S157, S158, S159, S163 |
+| A02 V-33 | A02 AUDIT V-33 | S013, S014, S155, S156, S164 |
+| A02 K-06 | A02 AUDIT K-06 | S003, S041, S047, S138, S151, S165 |
+| A02 K-08 | A02 AUDIT K-08 | S125, S151, S153, S155, S166 |
+| A02 K-09 | A02 AUDIT K-09 | S061, S063, S066, S131, S136, S151, S158, S167 |
+| A04 RD-10 | A04 AUDIT RD-10 | S042 to S046, S168 |
+| A04 CS-07 | A04 AUDIT CS-07 | S029, S046, S125, S126, S169 |
+| A05 IN-09 | A05 AUDIT IN-09; OIR A05-02, A05-03 | S030 to S032, S099, S137, S170 |
+| A07 QS-01 | A07 AUDIT QS-01 | S003, S034, S061, S139, S171 |
+| A07 QS-05 | A07 AUDIT QS-05 | S066, S067, S084, S139, S146, S172 |
+
+(Statement numbers abbreviated: S003 means P02-S003.) Evidence: the earlier records named; this part's statements.
+
+<!-- END OF SECTION 8 -->

@@ -133,6 +133,127 @@ CONFIRMED, with these corrections:
 - **2-5 (minor, pointer).** Under "Records".
   - Old: "(sections 13 and 14; P07-S032 to P07-S036; P02-S183, P03-S145)". New: "(sections 13 and 14; P07-S032 to P07-S036; P06-S125; P02-S183, P03-S145)".
 
+### STUDY 3 (price derivation and price math)
+
+CONFIRMED for 3.2 to 3.9 and for every other unit of 3.1. Each unit was read against P01-S001 to P01-S166 as corrected.
+- **The corrected statements are used in their corrected form:**
+  - P01-S012: the 100.175 example;
+  - P01-S014: no `raise`, but its calls raise;
+  - P01-S017 and P01-S018: L361;
+  - P01-S027: five callers fall back to MARKET, the A19 script raises;
+  - P01-S087, P01-S092 and P01-S103: the shadow copy holds only `margin_required`;
+  - P01-S100: "any well-formed band with positive edges";
+  - P01-S120: `place_order` and symbol-carrying `modify_order`, and `slippage_engine` L147-186;
+  - P01-S122: the gate-path qualifier.
+- **3.7 uses the neutral wording** that the P01 check suggested for P01-S110: "A02 T-07's own INTERPRETATION, unchanged, says ...". Labels follow D-44 P2. See section 5 on P01-S110's own wording.
+- **The arithmetic was re-traced:**
+  - 3.7: 0.998, 0.98 and 1.03 for A02-03;
+  - 3.8: 2.5 times the entry difference (P01-S126);
+  - 3.1: 0.05 and 0.04 give 0.0 (P01-S032), and 100.175 gives 100.2.
+
+Corrections:
+- **3-1 (minor, overstated scope).** In 3.1, second bullet. P01-S120, as corrected, limits the snap to `place_order` and to `modify_order` calls that carry a symbol, with the 0.05 fallback; 3.8 states it correctly.
+  - Old: "the adapter re-snaps every submitted price with the instrument tick (P01-S006; P01-S120)".
+  - New: "the adapter re-snaps the price of every `place_order` and of every `modify_order` that carries a symbol, with the instrument tick or the 0.05 fallback (P01-S006; P01-S120, corrected at check)".
+- **3-2 (minor, label).** In 3.1, fourth bullet. P01-S017 labels the NaN and malformed-tier behaviours INTERPRETATION; the STUDY puts them under FACT.
+  - Old: "FACT: `tier_slippage_tolerance_rs` returns the slippage allowance of the first price tier above the price, or a default; it validates nothing (a NaN price returns the default; a malformed tier raises in the sort key or on unpacking); its one non-test caller is A10's `_compute_slippage_tolerance`, which caps the result at `hard_max_slippage_rs` (P01-S015 to P01-S017, corrected at check; P01-S018, corrected at check)."
+  - New: "FACT: `tier_slippage_tolerance_rs` returns the slippage allowance of the first price tier above the price, or a default, and validates nothing; INTERPRETATION: a NaN price returns the default, and a malformed tier raises in the sort key or on unpacking; FACT: its one non-test caller is A10's `_compute_slippage_tolerance`, which caps the result at `hard_max_slippage_rs` (P01-S015 to P01-S017, P01-S017 corrected at check; P01-S018, corrected at check)."
+
+### STUDY 4 (the position sizer)
+
+CONFIRMED. Every unit was read against P02-S001 to P02-S195 as corrected.
+- **Corrected statements used in their corrected form:**
+  - P02-S009: `success`, `qty` or the reason tell the outcomes apart;
+  - P02-S015: the only construction in code;
+  - P02-S031: the whole load fails;
+  - P02-S067: the reduction visible in `raw_qty` and `tiered_qty`;
+  - P02-S089: two cases remain;
+  - P02-S115: the bucket helpers;
+  - P02-S120: any binding rung within about 5 %;
+  - P02-S144: five code reads of `bucket`;
+  - P02-S150: the committed "shadow" mode and the disabled V3 playbook strategy;
+  - P02-S161: the dashboard and report readers.
+- **The seven additions are cited where their facts are used.**
+- **The arithmetic was re-traced:**
+  - 500.00 with a 1 % stop gives 20, 70 and 2 shares, sized to 1 at LOW;
+  - the 10 % stop and the 2 % and 10 % availability thresholds;
+  - a 1 % stop below Rs5.00.
+- **Labels:** the label script's flags in this section are ranges holding INTERPRETATION statements that the FACT clause does not rest on. 4.4's INTERPRETATION on P02-S120 matches that statement's corrected content.
+
+### STUDY 5 (the risk engine and the processor's cap and direction rules)
+
+CONFIRMED. Every unit was read against P03-S001 to P03-S155 as corrected.
+- **Corrected statements used in their corrected form:**
+  - P03-S010: RE18 and the usage example;
+  - P03-S011: `daily_loss_include_unrealized=False` not uniformly permissive;
+  - P03-S016: a raising call neither counts nor logs INFO;
+  - P03-S021, P03-S024, P03-S079, P03-S083 and P03-S084;
+  - P03-S063: the premise of weights at most 1.0;
+  - P03-S088: 2 in twelve of sixteen files, 3 in four; 28 and 6;
+  - P03-S096: "completed" against "executed";
+  - P03-S120 and P03-S125.
+- **The table of the ten checks** matches P03-S068 and P03-S033.
+- **On HISTORICAL for P03-S008** (the docstring's "Thread-safe: stateless after construction"), labelled FACT in the part: this follows STUDY 1.7's definition of HISTORICAL for what a docstring states and changes no fact. It is accepted, and it is not a change to any earlier record's classification.
+
+### STUDY 6 (the fund manager's reservation, commit and release)
+
+CONFIRMED, with one correction. Every unit was read against P04-S001 to P04-S143 as corrected.
+- **Corrected statements used in their corrected form:**
+  - P04-S027: eight entry types, schema lines;
+  - P04-S030: the column comments; the A12 script;
+  - P04-S041: no non-test release before the restart;
+  - P04-S093: the reconciler lines;
+  - P04-S096: the RESET_PNL restart of the day's sum, the 2-second sleep, the unwrapped `soft_kill`;
+  - P04-S104: the three-way split;
+  - P04-S108: fresh and unavailable stamps;
+  - P04-S111: the sum after a reset;
+  - P04-S114, P04-S116 and P04-S117.
+- **The arithmetic was re-traced:**
+  - 5,250.00 and 26,250.00;
+  - a full fill returns 250.00, a partial fill of 6 returns 2,250.00;
+  - 170.00 and −230.00;
+  - 291.27: the smallest loss in paise at or past 300 ÷ 1.03 = 291.2621, so "291.27, not 300.00" holds.
+- **6-1 (minor, garbled wording).** In 6.2, second bullet. P04-S038 reads "the same order as DELIVERY reserves 26,250.00".
+  - Old: "10 shares at 2,500 INTRADAY reserve 5,250.00, the same as DELIVERY 26,250.00".
+  - New: "10 shares at 2,500 INTRADAY reserve 5,250.00, and the same order as DELIVERY reserves 26,250.00".
+
+### STUDY 7 (ledger, rehydration, invariant, drift and broker sync)
+
+CONFIRMED, with one correction. Every unit was read against P05-S001 to P05-S095 as corrected.
+- **Corrected statements used in their corrected form:**
+  - P05-S002: any seed below −1.0; the paper branch named only;
+  - P05-S006: the mid-day zero read;
+  - P05-S008: the minus sign of ΔT;
+  - P05-S015: the tier-dependent effect of the overflow event; the converse;
+  - P05-S029: the reader list;
+  - P05-S036: two ENTRY writers.
+- **The arithmetic was re-traced:** the 41 % threshold in P05-S044: (0.70 × 10,000 + 1.0) ÷ 1.70 = 4,118.24.
+- **7-1 (minor, a condition dropped).** In 7.1, second bullet. P05-S006, as corrected, says a zero read gives a zero-capital session only when Σ is zero or split about 70/30, and no intraday trade is open.
+  - Old: "the boot fails unless that P&L is zero or split about 70/30 between the buckets (P05-S006, corrected at check)".
+  - New: "the boot fails unless that P&L is zero or split about 70/30 between the buckets and no intraday trade is open (P05-S006, corrected at check)".
+
+### STUDY 8 (the governor, the performance allocator and the shadow engine)
+
+CONFIRMED, with two corrections. Every unit was read against P06-S001 to P06-S132 as corrected (P06-S054 and P06-S123:
+0.667 and 1.333; "only when it has at least one win or no fallback strategy is present").
+- **8-1 (minor, label and pointer).** In 8.3, second bullet. The returned `{}` is FACT in P06-S057; the "no_sufficient_history" reading is P06-S059, an INTERPRETATION.
+  - Old: "a read failure returns no weights, logged as "no_sufficient_history" (P06-S059)".
+  - New: "a read failure returns no weights (P06-S057); INTERPRETATION: the INFO line then gives the reason "no_sufficient_history" for what was a read failure (P06-S059); FACT:".
+
+  The sentence then continues "its docstrings name CLOSED only ..." unchanged.
+- **8-2 (minor, completeness against the direction, section 3, A07, and focused question 10).** In 8.5, after the sentence ending "(P06-S094); when each runs is recorded at P06-S095.", insert:
+  > FACT: no file under `capital/` refers to `strategy_metrics`, and nothing passes from the metrics script to the governor or to any `capital/` module; the governor's inputs are the `trades` rows of its two queries and its configuration (P06-S094, P06-S112). No reading of the index sentence on the script's "capital and governor handoff" is adopted; A07-33 stays A07's OPEN records question and A07 SL-09 is unchanged (P06-S112, P06-S114).
+
+### STUDY 9 (configuration)
+
+CONFIRMED. Every cell of the summary table was read against P07-S003 to P07-S009 and its cited part statements:
+- `sl_pct` 0.008 to 0.02, the bounds, `max_concurrent_positions`;
+- intent 12 and 3 of the enabled files (P07 Table 1.1 gives 13 and 3 over sixteen files with the disabled one);
+- the leverage map, the risk keys, the drift thresholds and the breaker keys.
+
+The "256 line assertions and two absence checks" are P07-S001's. The P07 check independently asserted 271 entries, and
+all hold (P07 CHECK L37-42). P07-S010 to P07-S014 and P07-S059 hold as cited.
+
 ## 2. The evidence files
 
 All results in this section come from scripts that parse every statement of the seven DRAFT, seven CHECK and seven

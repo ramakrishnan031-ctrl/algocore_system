@@ -17,3 +17,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:54 IST | CHECK | Block 4 (P02-S076 to P02-S100) | P02/A09_P02_CHECK.md | Block 5 (P02-S101 to P02-S125)
 01-Dec-2026 12:58 IST | CHECK | Block 5 (P02-S101 to P02-S125) | P02/A09_P02_CHECK.md | Block 6 (P02-S126 to P02-S150)
 01-Dec-2026 13:01 IST | CHECK | Block 6 (P02-S126 to P02-S150) | P02/A09_P02_CHECK.md | Block 7 (P02-S151 to P02-S175)
+01-Dec-2026 13:04 IST | CHECK | Block 7 (P02-S151 to P02-S175) | P02/A09_P02_CHECK.md | Block 8 (P02-S176 to P02-S188), then omissions and totals

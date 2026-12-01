@@ -562,3 +562,96 @@ strategy with `v3_playbook: true`; the only one, `pb01_breakout_retest` (L67 of 
 mode UNKNOWN / NOT ESTABLISHED.
 
 <!-- END OF BLOCK 6 -->
+
+---
+
+## Block 7 — P02-S151 to P02-S175
+
+**P02-S151** — CONFIRMED. Every row re-checked: `config/system_config.yaml` L196 to L259 (values, and L223 commented
+out); `core/config_loader.py` L229, L235 to L247, L250 to L289, L292 to L327, L389 to L409, L453 to L480, L497 to L561
+(types, validators and defaults as stated); `SystemConfig.capital` L1998 and `.position_sizing` L1999; `main.py`
+L2678 to L2683, L2839 to L2863; sizer L135 to L180, L58 to L62. Note: besides the boot log and the auditor, the
+three performance-weight keys are also displayed by the dashboard (`ops_dashboard/backend/services/capacity.py` L272
+to L274; `config_view.py` L825 to L831; A15's, no sizing effect), so "no runtime reader" and "read only by the
+auditor" are true of the trading process only.
+
+**P02-S152** — CONFIRMED. `config/system_config.yaml` L142, L149, L155, L197 to L199; `strategies/schema.py` L121 to
+L126 (quote from L122 to L124).
+
+**P02-S153** — CONFIRMED. `core/config_loader.py` L235 to L247, L307 to L327, L389 to L409, L453 to L467 (no validator
+on the tier fields, `min_tick_size` or `max_single_order_qty`); sizer comment L556 to L557. Note (omission O-01): a
+tier weight between 1.0 and 2.0 is also accepted and lifts `tiered_qty` above the binding rung (reported as
+`MULTIPLIER`), up to 2x `raw_qty`.
+
+**P02-S154** — CONFIRMED. L374 to L384, L542 (no bucket in the tier lookup); `core/config_auditor.py` L475 to L478
+quoted exactly.
+
+**P02-S155** — CONFIRMED. Table re-checked against sizer L135 to L180, `main.py` L2840 to L2863 and
+`config/system_config.yaml` L220 to L259.
+
+**P02-S156** — CONFIRMED. `core/config_auditor.py` L175 to L180 (one `PositionSizer` row, one `FundManager` row);
+L593 to L669 (`required` outcome at `Severity.PASS`, L622, L633 to L634, L645 to L651). A02 AUDIT V-33 agrees.
+
+**P02-S157** — CONFIRMED. `core/config_auditor.py` L392 to L398 (constant and the quoted M3 comment, L397), L401 to
+L413, L434 to L466, L449 to L452 (quote), L468 to L494 (C2d). Arithmetic re-derived: max tier weight 1.0 x
+`max_multiplier` 2.0 = 2.0, min(2.0, 2.0) = 2.0; 0.10 x 2.0 = 0.20 < 0.40 in both books, so neither check warns.
+
+**P02-S158** — CONFIRMED. L605; `config/system_config.yaml` L243; `core/config_auditor.py` L412 (the auditor caps the
+performance weight at `max_multiplier`, a bound the sizer does not apply, L545).
+
+**P02-S159** — CONFIRMED. `config/system_config.yaml` L245, L251 to L252, L255 to L258 quoted correctly.
+
+**P02-S160** — CONFIRMED. `config/scoring_weights.yaml` L24 to L27 quoted correctly; sizer L187, L542.
+
+**P02-S161** — CORRECTED (incomplete list). The four named readers are right (`core/config_auditor.py`;
+`scripts/preflight/checks/config_integrity.py` L225; `scripts/cron_officer.py` L508; `scripts/system_manager.py`
+L221), and none changes what the sizer receives. But the list misses `reports/daily_trade_review.py` L1209 (reads
+the `position_sizing` block; L1207 the leverage map), and the dashboard readers go beyond those A02 K-08 lists:
+`ops_dashboard/backend/services/capacity.py` L115 and L272 to L274, `config_view.py` L559, L637, L727 and L822 to
+L831, `controls.py` L165 and L219, `operations.py` L30, `audit.py` L77 (`git grep position_sizing` with the
+mandatory exclusions; display and report readers, other topics' files).
+
+**P02-S162** — CONFIRMED. Sizer: no `PRODUCT_TO_INTENT`; "CNC" only at L235 (log detail text), L362 and L372
+(comments), "MIS" only at L363 (comment); L328 to L331, L388. A01 AUDIT M-28 (heading "Different fallbacks for an
+unknown product"; ISSUE; Owner A01 and the sites' owners A09 to A13; the A09 site `capital/fund_manager.py` L2066,
+confirmed at the baseline).
+
+**P02-S163** — CONFIRMED. A02 AUDIT V-27 row: "MATCH with a recorded conflict"; "the sizer's clamp itself is A09's,
+mirrored as a constant"; sizer L605.
+
+**P02-S164** — CONFIRMED. A02 AUDIT V-33 row (MATCH; owners "A02; A09 (the constructors)"); sizer L154, L139 to L146.
+
+**P02-S165** — CONFIRMED. A02 AUDIT K-06 (ISSUE; owner includes "A09 (leverage map)"); sizer L49 to L51. Note: K-06's
+own reason that the BRACKET_ORDER value "can never apply" is the empty broker code (unsupported, PR3); the draft's
+sizer-side reason (no strategy intent can be BRACKET_ORDER) is a second, consistent reason.
+
+**P02-S166** — CONFIRMED. A02 AUDIT K-08 (ISSUE; owner includes "A09 (`FundManager`, `PositionSizer`)").
+
+**P02-S167** — CONFIRMED. A02 AUDIT K-09 (ISSUE; owner includes "A09 (sizer, allocator)"); sizer L545, L605.
+
+**P02-S168** — CONFIRMED. A04 AUDIT RD-10 (ISSUE; Owner "A04 (part RD); A09 for the sizer's conversion and the sizing
+decision; part CS for the unwired consumer"); sizer L399, L412 to L423.
+
+**P02-S169** — CONFIRMED. A04 AUDIT CS-07 (ISSUE). Note: its Owner field also names A10 (the invalidation before the
+retry) and A04 (the read and its cache), besides A09 and A01.
+
+**P02-S170** — CONFIRMED. A05 AUDIT IN-09 (UNKNOWN / NOT ESTABLISHED) names the sizer's silent fallback explicitly
+("the position sizer keeps the passed lot size, `capital/position_sizer.py` L309 to L313"); Open Issues Register
+A05-02 and A05-03 (IN-09 parts a and b) exist as cited.
+
+**P02-S171** — CONFIRMED. A07 AUDIT QS-01 (ISSUE, with a MATCH part; "the tier's sizing use is A09's" in its severity
+field; 65 / 78 on the default route, 56 / 72 on enforce, v3 HIGH 75 unreachable).
+
+**P02-S172** — CONFIRMED. A07 AUDIT QS-05 (ISSUE; Owner includes "A09 (the tier's use in sizing)").
+
+**P02-S173** — CONFIRMED. Every row matches the "Statements" lists of P02-S162 to P02-S172; the eleven items are those
+the P02 brief names.
+
+**P02-S174** — CONFIRMED (a statement of unknowns; nothing in scope establishes these values).
+
+**P02-S175** — CONFIRMED. A04 RD-10 and RD-11 record the UNKNOWN as stated. Note: "three ... round trips" is the
+loader's comment (`core/config_loader.py` L484 to L485), "three real CNC entries" the sizer's (L372); the YAML comment
+says only "IS live and HAS traded" (`config/system_config.yaml` L245). For the allocator, the committed mode is
+"shadow" (P02-S150).
+
+<!-- END OF BLOCK 7 -->

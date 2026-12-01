@@ -156,7 +156,47 @@ CONFIRMED.
 
 ## 3. Completeness scripts
 
-(pending)
+The scripts expanded every citation in the STUDY, including ranges ("P01-S054 to P01-S108", "P01-S015 to S017"), and
+recorded the STUDY section of each one.
+
+### 3.1 Every part statement cited in the STUDY or deliberately left to the evidence files
+
+CONFIRMED. All 946 statements are cited in the STUDY's body, outside the section 1.9 table and the section 17.2 index:
+- **897** are cited individually or as the endpoint of a range.
+- **49** are cited only inside a body range of 3 to 11 statements: P01 8, P02 22, P03 6, P04 1, P05 1, P06 11. Examples:
+  - P02-S090 to P02-S098, the failed results in section 4.3;
+  - P06-S071 to P06-S077, the shadow engine's methods in section 8.4;
+  - P03-S024 to P03-S029, the engine's reads in section 5.2.
+
+  Each such range sits in a sentence that summarises the run or says where it is tabulated, so their detail is left to the evidence files on purpose, with a pointer.
+- **No statement** is cited only in the 1.9 table.
+- **Three statements** are cited only in sections 1.5 and 17.2: P02-S188 and P03-S148 (the drafts' counts by section) and P06-S128 (P06's method). This is the assembler's deliberate choice (doubt 9) and fits their content.
+
+### 3.2 CORRECTED wording, IDs, counts
+
+- **Corrected wording:** carried into the evidence files for all 64 statements (section 2.2). Each STUDY sentence that cites a corrected statement was read against the corrected text, not the draft's; the results are in section 1.
+- **IDs:** all resolve, except P01-S156's "P02-S321" (section 2.5).
+- **Counts:** the STUDY's section 1.5 table and section 17.2 table match the script's counts (section 2.1). One exception: the P05 file's line count in 17.2 (section 1, STUDY 17).
+
+### 3.3 The 92 points for the AUDIT
+
+CONFIRMED. 92 = 20 (P01's table) + 11 (P02-S177 to P02-S187) + 9 (P03-S139 to P03-S147) + 21 (P04's table, points 1 to
+21) + 22 (P05's table) + 8 (P06-S119 to P06-S124, P06-S126, P06-S127) + 1 (P07-S056). The script compared the three
+table-based blocks with the parts' tables cell for cell: A09-AP-01 to AP-20, AP-41 to AP-61 and AP-62 to AP-83 are
+identical to P01 section 11.2, P04 section 12.2 and P05 section 9.2. Section 1 (STUDY 15) checks the statement-based rows
+and the list of "facts added at the parts' checks".
+
+### 3.4 The UNKNOWN items
+
+All 41 statements whose first label is UNKNOWN / NOT ESTABLISHED are cited in section 15.2. Six statements carry an
+UNKNOWN clause beside other labels and are not cited there: P01-S104, P05-S019, P05-S036, P05-S041, P05-S044 and P05-S084.
+Their subjects are covered by U-04, U-23, U-15, U-25, U-22 and U-19, which cite other statements. CORRECTED (minor, for
+traceability), in the "Statements" column of section 15.2:
+- U-04: "P01-S153; P02-S175" → "P01-S153, P01-S104; P02-S175"
+- U-15: "P04-S130; P05-S091" → "P04-S130; P05-S091, P05-S036, P05-S041"
+- U-19: "P04-S134" → "P04-S134; P05-S084"
+- U-22: "P05-S088; P05-S009" → "P05-S088; P05-S009, P05-S044"
+- U-23: "P05-S089" → "P05-S089, P05-S019"
 
 ## 4. The assembler's doubts 1 to 7 (ASSEMBLY_NOTES, section 5)
 

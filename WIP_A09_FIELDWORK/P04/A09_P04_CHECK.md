@@ -362,3 +362,103 @@ support the two reachability examples.
 **P04-S075** — CONFIRMED. L935-939, L986-1040; the recovery guards L1105, L1122-1128.
 
 <!-- END OF BLOCK 3 (P04-S051 to P04-S075) -->
+
+## 4. Statements P04-S076 to P04-S100
+
+**P04-S076** — CONFIRMED. `orders/order_placer.py` L1848-1863, L2039-2054, L2117-2135; `orders/order_reconciler.py`
+L4446-4451, L4500-4503; docstring L910. Note: the first placer handler carries a similar comment ("commit_to_used has
+already fired hard_kill (BL-4)", L1863), and so does the reconciler at L4449-4450; "the last with the comment" is true
+but not exclusive.
+
+**P04-S077** — CONFIRMED. Block comment L1042-1050 as quoted.
+
+**P04-S078** — CONFIRMED. L1052-1142: L1100, L1101 with L2214-2224, L1105 with L2226-2235 (guarded by `if rid and`),
+L1106-1110, L1112, L1113-1118, L1122-1127, L1128, L1133-1134, L1135-1142; docstring gates L1070-1092.
+
+**P04-S079** — CONFIRMED. L2237-2307: L2253-2257, L2259-2268, L2270-2275, L2278-2286, L2288-2298 (no `slm_buffer`,
+no `strategy`), L2299-2306. Note: the symbol falls back to "" (L2278), the quantity to 0 and the price to 0.0; the
+record's `signal_id` and `ts` come from the ledger row (L2296-2297). See omission O-03 (no availability test before the
+re-application).
+
+**P04-S080** — CONFIRMED. L2275, L941-943. Arithmetic: 10 x 600 / 5 = 1,200.00 against 10 x 600 / 6 = 1,000.00. Note:
+with the buffer the original COVER_ORDER RESERVE row holds 1,050.00, so the restored commit at the same price has an
+excess of 1,050.00 − 1,200.00 = −150.00, which reaches the per-bucket guard if the bucket has less than about 149.00 of
+slack (P04-S072's mechanism).
+
+**P04-S081** — CONFIRMED. L2253-2268 (memory and the first RESERVE row only); L1105 before L1112; L1193-1200 has no
+COMMIT or RELEASE test.
+
+**P04-S082** — CONFIRMED. L1144-1170.
+
+**P04-S083** — CONFIRMED. L1172-1202; docstring L1183-1187.
+
+**P04-S084** — CONFIRMED. Arithmetic on `margin_delta`: RESERVE +R, RELEASE −R, second RELEASE −R → −R. After a COMMIT
+the record is absent (L2206), the restore re-applies the RESERVE and `release()` returns it, writing a RELEASE row after
+the COMMIT while `used` keeps the committed margin. Gates: `orders/order_reconciler.py` L4329-4332 and L4436-4442 (also
+L4358 in `_recovery_fail_dead` and L4493-4499 in `_recovery_flatten_under_kill`; `_recovery_defer_resting` has none,
+its restore being idempotent). See omission O-04 for how BL-3 check 7 would see such a restored record.
+
+**P04-S085** — CONFIRMED. L1191-1202: no claim between L1200 and the lock taken again inside `release()` (L648).
+
+**P04-S086** — CONFIRMED. L1204-1214; docstring L1215-1255 as quoted.
+
+**P04-S087** — CONFIRMED. L1256-1260, L1261-1263, L1275-1277, L1281-1285, L1287-1288, L1299-1320, L1323-1326,
+L1330-1334, L1335-1361, L1363-1368, L1370-1373.
+
+**P04-S088** — CONFIRMED. L1275-1326. Arithmetic: LONG (2,520 − 2,500) x 10 = 200.00, net 170.00; used −5,000.00,
+availability +5,170.00, total +170.00; SHORT −200.00, net −230.00.
+
+**P04-S089** — CONFIRMED. L1376-1409 (WARNING when the store returns `None` or a non-positive quantity, L1402-1408;
+fallback L1409, silent with `trade_id=None`); comments L1264-1274; docstring L1383-1395.
+
+**P04-S090** — CONFIRMED. `core/state_store.py` L2682-2722 (L2699-2703, L2705-2711, L2714-2719, L2720-2721, no `try`);
+`orders/order_placer.py` L996-1010 (`reservation_id=reservation_id`, L1009). A03 Q-18 Owner: "A09 (caller); A03
+(method contract)".
+
+**P04-S091** — CONFIRMED. L1285; `orders/order_placer.py` L2449-2458 (charges from the cost calculator, 0.0 on failure,
+L2343-2360); `orders/order_reconciler.py` L1366-1375 and L2470-2479 (`round_trip_costs_or_zero`, L1356-1364,
+L2460-2468); `orders/cnc_gtt_monitor.py` L582-587 (L572-580). L73, L38.
+
+**P04-S092** — CONFIRMED. L1396-1401, L1323; docstring L1386-1388.
+
+**P04-S093** — CORRECTED (lines only). The facts and the INTERPRETATION hold: L1263; comment L2417-2418;
+`orders/order_placer.py` L425-428, L2326-2338, L2947-2953; `orders/cnc_gtt_monitor.py` L584. Correct reconciler lines:
+the skip on an empty intent is the condition at `orders/order_reconciler.py` L1345 (CHECK1) and L2449 (CHECK4), with
+CHECK4's warning at L2496-2498; L2450 (cited) is the exit-price line.
+
+**P04-S094** — CONFIRMED. L1335-1361; `core/state_store.py` L2647-2680 (sum of `pnl_delta` for the date; docstring
+L2664-2666 names RELEASE_USED and RESET_PNL); L1347 uses `_total` after L1326.
+
+**P04-S095** — CONFIRMED. L1340, L1345-1361; comment L1341-1344. Arithmetic checked: breach when L ≥ 0.03 x (10,000 −
+L), so L ≥ 300 / 1.03 = 291.2621…; at paisa granularity 291.26 does not fire (limit 291.2622) and 291.27 does (limit
+291.2619); 2.9126 % of the opening (assuming `_total` moves only by the day's net P&L). Note: the test is a level test
+(L1348): whenever no reset follows a breach (for example `fire_now` raising before its step 7, the EOD instance not
+wired, or the reset failing: `main.py` L794-809; `orders/eod_squareoff.py` L529-534), every later close of the day
+fires the callback again while the sum stays at or below the limit.
+
+**P04-S096** — CORRECTED (one clause; precision added). The FACT part holds: `main.py` L756-817 (CRITICAL L775-778,
+notifier L780-792, `fire_now` L794-809, `soft_kill` L811-814); `orders/eod_squareoff.py` L238-288, step 7 L529-534.
+The INTERPRETATION about the lock holds (the call at L1361 is inside the `with` block opened at L1261). Wrong clause:
+"After step 7 the day's realized sum ... is 0.0 for the rest of the day". Correct fact: step 7 writes a RESET_PNL row of
+minus the day's sum (L1702-1711), so the sum restarts at 0.0 and from then on equals the net P&L of the closes booked
+after the reset (including the exits of the EOD sequence itself); the losses booked before the reset no longer count
+in that figure for the rest of the day. Precision added: (i) the EOD sequence run under the fund-manager lock includes
+a fixed 2-second sleep (`orders/eod_squareoff.py` L417-424) meant to let phantom fills arrive and be processed by other
+threads, whose fund-manager calls then wait on the lock (omission O-02); (ii) the callback's final `kill_switch.soft_kill`
+is not wrapped in a `try` (`main.py` L811-814; omission O-01).
+
+**P04-S097** — CONFIRMED. L1256-1260, L1263, L1397, L1300-1320, L1330-1334, L1370-1373; `orders/order_placer.py`
+L2459-2469 (comment L2468); `orders/order_reconciler.py` L1380-1384, L2485-2495 (comment L2486-2489);
+`orders/cnc_gtt_monitor.py` L594-596; docstring L914-916. Omission O-01: a fourth route, an exception from the daily-loss
+callback after the mutation.
+
+**P04-S098** — CONFIRMED. `orders/order_reconciler.py` L1376-1379, L2480-2483; `orders/cnc_gtt_monitor.py` L588-593;
+`margin_released` is read by no non-test caller (text search).
+
+**P04-S099** — CONFIRMED. L1204-1374 has no reservation key or guard; A03 Q-06 (Owner A11, A09, A03) and A03 P-11
+(CHECK1 claim) as cited.
+
+**P04-S100** — CONFIRMED. L1543-1560; docstring L1551-1554; `orders/order_reconciler.py` L4016;
+`capital/risk_engine.py` L447-458.
+
+<!-- END OF BLOCK 4 (P04-S076 to P04-S100) -->

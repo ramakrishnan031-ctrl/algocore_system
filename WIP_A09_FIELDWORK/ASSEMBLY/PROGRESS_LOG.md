@@ -44,3 +44,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 18:08 IST | CHECK | section 5 (labels and records: no MATCH/ISSUE; four label corrections; production UNKNOWN; D-44 P1-P5 respected, P01-S110 rewording recommended; no earlier record changed, H-49 wording clarified) | A09_ASSEMBLY_CHECK.md | section 6 (identifier scan)
 01-Dec-2026 18:09 IST | CHECK | sections 6 (identifier scan: 13 files, 0 findings) and 7 (residual doubts); assembly check complete | A09_ASSEMBLY_CHECK.md | hand-back
 01-Dec-2026 18:10 IST | CHECK | final: every quoted old text verified by script (34 STUDY strings verbatim; 45 evidence strings with line breaks normalised); note added to the verdict key | A09_ASSEMBLY_CHECK.md | hand-back
+01-Dec-2026 18:16 IST | CORRECTIONS | pre_correction/ copies of the eleven files taken unchanged (SHA-256 identical); CORRECTIONS_LOG.md started | pre_correction/ (11 files), CORRECTIONS_LOG.md | STUDY corrections

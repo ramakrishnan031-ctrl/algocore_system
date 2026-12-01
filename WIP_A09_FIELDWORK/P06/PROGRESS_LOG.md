@@ -13,3 +13,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:40 IST | DRAFT | Final self-check: line-reference and wording corrections (P06-S030, S044, S064, S078, S098, S101, S120, S127, S128), re-wrap; statements P06-S001 to P06-S128 | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Hand-back to the lead; P06 checker next
 01-Dec-2026 14:53 IST | CHECK | Sections 0-1 (method; P06-S001 to P06-S025: 25 CONFIRMED, 0 CORRECTED, 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 2 (P06-S026 to P06-S050)
 01-Dec-2026 14:57 IST | CHECK | Section 2 (P06-S026 to P06-S050: 25 CONFIRMED, 0 CORRECTED, 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 3 (P06-S051 to P06-S075)
+01-Dec-2026 15:01 IST | CHECK | Section 3 (P06-S051 to P06-S075: 24 CONFIRMED, 1 CORRECTED (S054), 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 4 (P06-S076 to P06-S100)

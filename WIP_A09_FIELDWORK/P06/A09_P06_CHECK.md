@@ -244,3 +244,105 @@ L998, sizing and the reservations L1328, L2158, L2491 on each path).
 least once (L90-93, or L118-125; on a read failure L153-156 and then L90-93).
 
 <!-- END OF SECTION 2 -->
+
+## 3. Statements P06-S051 to P06-S075
+
+**P06-S051** — CONFIRMED. L70-71, L73-74, L76, L81-86 (comment L84), L88-94 (`extra` keys `reason`, `strategies`),
+L97-99, L101-102, L104-110, L112-116, L118-126.
+
+**P06-S052** — CONFIRMED. L73-74; `core/time_authority.py` L94-99 (quotation L96-97), L107-109; governor L92-93.
+
+**P06-S053** — CONFIRMED (re-derived by arithmetic). A 0.9 and B 0.1: `avg_win_rate` 0.5 (L97); raw A
+min(2.0, 1.8) = 1.8, B max(0.5, 0.2) = 0.5, C 1.0 (L84, L102); `mean_w` (1.8 + 0.5 + 1.0) / 3 = 1.1 (L105-106);
+normalised 1.636, 0.455, 0.909 (L108); re-clamp of B to 0.5 (L113-116); final mean (1.636 + 0.5 + 0.909) / 3 =
+1.015. Note: a fallback strategy ends at 1 / `mean_w`, which is 1.0 when the raw weights already average 1.0 (for
+example one sufficient strategy with at least one win, P06-S054); "not at 1.0" holds whenever `mean_w` differs from
+1.0.
+
+**P06-S054** — CORRECTED (substantive; edge case). The second and third sentences re-derive correctly (two zero-win
+strategies and one fallback: raw 0.5, 0.5, 1.0; `mean_w` 2/3; 0.75, 0.75, 1.5; without a fallback 0.5 / 0.5 = 1.0).
+The first and last sentences fail when the single sufficient strategy has no win: a win rate of 0.0 makes
+`avg_win_rate` 0.0, which L98-99 replace by 0.5, so its raw weight is max(0.5, min(2.0, 0.0 / 0.5)) = 0.5, not 1.0
+(L102). Correct fact: with exactly one sufficient strategy its raw weight is 1.0 when its win rate is above zero
+(`avg_win_rate` is its own rate, L97) and the floor 0.5 when the rate is zero; at zero wins beside one fallback
+strategy, `mean_w` = (0.5 + 1.0) / 2 = 0.75 and the final weights are 0.5 / 0.75 = 0.667 and 1.0 / 0.75 = 1.333
+(L105-116, inside the clamp), so a single sufficient strategy without a win is weighted apart from the fallback
+strategies; "separates strategies only among two or more with sufficient history" holds only for win rates above
+zero. Baseline lines: L83-86, L97-99, L101-102, L104-116 (unreachable at the baseline, P06-S061).
+
+**P06-S055** — CONFIRMED. No check (L56-63). Minimum 1.5 and maximum 1.2: L102 and L114 give max(1.5, min(1.2, w)) =
+1.5 for every w, and the all-fallback return (L94) is 1.0 unclamped. `min_history_days` at 0 or below: L83's
+`trading_days < min_history_days` is never true, so any strategy with a row and `closed_trades > 0` is sufficient.
+Negative `lookback_days`: L74 gives a future `since`, L146 then matches no row created up to today, and every name
+falls back (L88-94).
+
+**P06-S056** — CONFIRMED. No INSERT, UPDATE or DELETE in the file and no cache (instance state L52-54 only);
+`git grep` finds neither `performance_allocator` nor `PerformanceAllocator` in `main.py`.
+
+**P06-S057** — CONFIRMED. L134 (placeholders), L136-151 (SQL L138-148; parameters L150), L152-157, L159-174
+(L163-166).
+
+**P06-S058** — CONFIRMED (re-derived by reading). Population L144-147 (no upper bound); win L141; days L142. SQLite's
+date functions read a "+05:30" suffix and subtract it to compute UTC, and accept the six-digit fractions that
+`isoformat()` writes, so a stamp before 05:30 IST dates to the previous day (A03 R-12, A03 AUDIT L2560-2572: ISSUE
+(latent), "none at the documented hours"); `COUNT(DISTINCT ...)` skips the NULL of `DATE(NULL)` while `COUNT(*)` counts
+the row. `core/schema.sql` L140, L142.
+
+**P06-S059** — CONFIRMED. L152-157, then L83-94 (every name falls back; the INFO line says "no_sufficient_history").
+
+**P06-S060** — CONFIRMED. L10 and L18 against L144; L17, with `git grep CapitalAllocationConfig` (mandatory
+exclusions) giving the single hit L17; L15 against the database read (L76, L136) and the log lines (L90-93,
+L118-125).
+
+**P06-S061** — CONFIRMED. `git grep` (mandatory exclusions): `compute_weights` occurs only in the module (three
+hits); outside the module the non-document hits are `capital/position_sizer.py` L561 (comment L561-564),
+`config/system_config.yaml` L241, `core/evidence_artefact_manifest.txt` L30 and
+`ops_dashboard/backend/services/capacity.py` L275; tests name the class only in docstrings, comments and the regex
+search at `tests/integration/test_q9_sizing_floors_caps_wired.py` L899. `capital/__init__.py` is 0 bytes;
+`core/config_auditor.py` L175-180, L620-628. Note: one more legacy document outside `docs/` names the class,
+`ops_dashboard/docs/G2a_capacity_inventory.md` (immaterial).
+
+**P06-S062** — CONFIRMED. `signals/signal_processor.py` L192, L236, L1120, L2116, L2458; `main.py` L3575-3623 (no
+`perf_weights`). `git grep _perf_weights` (mandatory exclusions): the only non-test write is L236; tests write it at
+`tests/integration/test_q9_sizing_floors_caps_wired.py` L527, L569 and `tests/unit/test_sr_v2_continue.py` L109.
+
+**P06-S063** — CONFIRMED. `config/system_config.yaml` L241-243; `core/config_loader.py` L476-478 (the class's
+validators, L501-561, cover other fields); `main.py` L2867-2873; `core/config_auditor.py` L401-413 (L412), L448-452
+(L449); `capital/position_sizer.py` L545, L561-564; `ops_dashboard/backend/services/capacity.py` L272-275;
+`ops_dashboard/backend/services/config_view.py` L825-831. The one other non-document hit is a test fixture
+(`ops_dashboard/tests/conftest.py` L204).
+
+**P06-S064** — CONFIRMED. L113-116, L126; `signals/signal_processor.py` L1120; `capital/position_sizer.py` L545
+(`max(0.0, perf_weight)`), L602-605 (`max(1, min(tiered_qty, raw_qty * 2))`). Stated as a contract only.
+
+**P06-S065** — CONFIRMED. `tests/integration/test_q9_sizing_floors_caps_wired.py` L64-70 (module docstring;
+quotation L67-68), L874-912 ((a) L884; (b) L889-906, excluded folders L894; (c) L908-912);
+`docs/decisions/06_performance_allocator.md` L1-3; `docs/decisions/00_INDEX.md` L16.
+
+**P06-S066** — CONFIRMED. `wc -l` gives 271; L2, L5-8, L10, L11, L14-19. A05 AUDIT XC-06 (L3187; intent source
+"(31-May-2026, `25c4a77`; A09's file)") and A06 AUDIT EV-10 (L4675; "`25c4a77`, 2026-05-31").
+
+**P06-S067** — CONFIRMED. L21-29; `math` occurs only at L24.
+
+**P06-S068** — CONFIRMED. L33-39 (17 names), L41-48, L49-50, L61-65.
+
+**P06-S069** — CONFIRMED. L71-82, L84-85, L87-89.
+
+**P06-S070** — CONFIRMED. The only switch is `_enabled` (L79), tested at L109, L144, L169; no `mode` in the class.
+Note: `get_daily_summary` has no `enabled` test (L182-189).
+
+**P06-S071** — CONFIRMED. L91-140 (L109-110, L112-123, L125-126, L128, L130-139, L140); defaults L103 and L46;
+`core/schema.sql` L969; A03 H-10 item 3 (A03 AUDIT L861).
+
+**P06-S072** — CONFIRMED (re-derived). L142-165 (L144-145, L146-147, L148-149, L151-153, L155-165). `dict.get`
+returns None when the key is present with None, and `None <= 0` raises `TypeError` in Python 3; the method has no
+handler. L81, L84-85.
+
+**P06-S073** — CONFIRMED. L191-202; `core/schema.sql` L963.
+
+**P06-S074** — CONFIRMED. L167-180 (price L177, close L178); (entry − entry) × qty = 0; `config/system_config.yaml`
+L492-503 (quoted text L497-501).
+
+**P06-S075** — CONFIRMED. L182-189.
+
+<!-- END OF SECTION 3 -->

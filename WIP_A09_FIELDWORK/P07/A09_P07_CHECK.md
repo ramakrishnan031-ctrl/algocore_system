@@ -243,3 +243,88 @@ rounded by `int(round(final_score))` (`screening/quality_scorer.py` L108), and P
 (language rule, INTERPRETATION). Arithmetic: 0.70 / 0.50 = 1.4.
 
 <!-- END OF SECTION 2 -->
+
+## 3. Section 3 of the draft: coverage matrix and related records (P07-S032 to P07-S036)
+
+### 3.0 Task item (b): independent rebuild of the coverage matrix
+
+Read-only scripts rebuilt the matrix from the approved records and the part files, without using the draft's tables:
+- the 76 items read from the `| A09 |` rows of the eight RECONCILED TOPIC RECORDS (A01 section 15 L305, which has no 15.2
+  subsection; A02 to A08 section 15.2 at L342, L406, L415, L467, L532, L544, L508): A01 7, A02 5, A03 21, A04 9, A05 4,
+  A06 11, A07 16, A08 3;
+- the 297 entries of the Open Issues Register: 19 name A09 in their Owner field and 3 (A07-02, A07-21, A07-33) only in other
+  fields: 22 (a first pass found a 23rd, A06-47, only because the parser carried rows of the following "## A07" section
+  into the last A06 entry; corrected, the count is 22);
+- the six parts: 849 statements (P01 157, P02 188, P03 148, P04 136, P05 92, P06 128), every one with a verdict: 795
+  CONFIRMED, 54 CORRECTED, 0 NOT SUPPORTED (the P05 collective line for S087 to S092 included); 37 omissions (9, 7, 7, 7, 3, 4).
+
+Against Tables 3.1 and 3.2: the item set of Table 3.1 equals the 76 items (no duplicate, none missing or extra) and each
+"Owner row" cell names the right line; the entry set of Table 3.2 equals the 22 entries and each register line (the entry's
+heading) and field type is right; every cited statement exists (ranges expanded); the Primary and Supporting columns hold
+347 distinct statements (328 part statements and 19 of this part's); 25 of the 328 are CORRECTED in their CHECK, and the
+CHECK column flags exactly those 25 in every row (no unflagged CORRECTED citation, no flag on a CONFIRMED statement, no
+"none CORRECTED" row with a CORRECTED citation). The tables state no owner, classification, treatment or status of their own,
+and every item and entry keeps its ID. Primary statements that do not repeat the item's ID cover it through their section
+(P07-S017, S018, S020, S021 under the headings of sections 2.1 and 2.2) or through the underlying record, as the parts' own
+maps state (P05-S083 maps A03-16 to P05-S032, A03-44 to P05-S084, A03-47 to P05-S032 and S048, A04-20 to P05-S005 and S006;
+P06-S106 is H-10 item 3 for A03-17). The five entries that no part statement names by entry ID are exactly A03-12, A03-17,
+A05-48, A06-09 and A07-21 (A06-09 is named in the P01 CHECK only). Result: every item and entry maps to existing statements;
+no item lacks coverage. Two flags the matrix cannot yet carry: this CHECK corrects P07-S017 (one clause) and P07-S026
+(lines only), cited as Primary in the rows A06 WA-06 and A07 XS-08.
+
+### 3.1 Task item (d): the related-records table (Table 3.3)
+
+Table 3.3 has 63 rows: the 16 candidates of the lead's addendum (rows at draft L631-646, all present) and 47 script-found rows
+holding 50 records (L662 holds four). A script compared every quoted owner cell with the approved AUDIT text: each quotation
+is verbatim at the cited line or inside the headed record that starts there (the Owner line follows the heading), and the
+notation "X || Y" reproduces the classification cell and the owner cell of the cited table row (K-40 to K-42, K-47, K-48,
+K-71, H-30, H-36, P-16, P-17, P-19, P-24, R-32, R-42, RD-27, IN-15). The A06 PQ-08 quotation wraps across A06 AUDIT
+L3921-3922 (cited L3922). Rows without a quotation hold: A03 R-15 (withdrawn, L2599), A07 IC-011 (A07 intent-sources file
+L720, which leaves the boundary question to A07-SP-181) and XS-17 (L4290), A06-08 (Owner names "A09 (the strategy
+governor)"; D-38 reading (b)), A08 XW-07 (L3237); D-44 P3 keeps the three owner cells and does not close IC-011. The word
+"hand" occurs in the table only inside quoted record text (A02 K-72's display default handed to A15, L2383; A01 R16); no
+row treats a record as handed off to A09, and no owner is changed. Code cells sampled hold (`capital/performance_allocator.py`
+L142, L146; `core/schema.sql` L518-542, L521-524; `capital/fund_manager.py` L2520; `capital/risk_engine.py` L819;
+`capital/strategy_governor.py` L95-99; `scripts/preflight/checks/config_integrity.py` L71-72; `signals/signal_processor.py`
+L1344, L2171, L2501; `main.py` L3846-3866), except one line reference (P07-S035 below).
+
+### 3.2 Verdicts
+
+**P07-S032** — CORRECTED (minor; one table column). Steps (1) to (4) and every count reproduce exactly (section 3.0). Step
+(5)'s output, the last column of Table 3.1 ("Other part statements naming it"), misses 11 mentions in 10 rows, apparently
+because the search matched only IDs written with their topic prefix: add P03-S134 to A02 K-08 ("(K-08)"); P06-S082 to A03
+H-04 and to A03 H-10; P06-S108 to A03 H-49; P01-S006 to A04 CG-12; P03-S132 to A05 IR-06; P03-S117 to A06 ET-05; P03-S135 to
+A06 XA-01; P02-S171 to A07 QS-05; P01-S038 to A07 RP-09 and to A07 RP-16. Coverage is unaffected (each item already has its
+Primary statements); Table 3.2's last column matches the raw search.
+
+**P07-S033** — CONFIRMED (section 3.0). No statement of P01 to P06 names WA-06, SL-29, SL-30 or XS-08; EG-01 is named by
+P01-S091, P06-S044 and P06-S115. Note: two of the P07 statements cited as Primary are corrected in this CHECK (P07-S017,
+P07-S026).
+
+**P07-S034** — CORRECTED. A06 PQ-02's Owner field names A09: "A07, A09, A04 (the durations of the calls made by drained
+signals)" (A06 AUDIT L3595-3596; the field continues on its second line). Correct: thirteen of the 76 items have an Owner
+field or owner cell that does not name A09. Of these, A06 WA-07's Owner field gives "later use of the price" to "A07 to A10"
+(A06 AUDIT L2068-2069), a range that includes A09, and A07 SL-09 is a records observation with no Owner field (A07 AUDIT
+L908). The other eleven name neither A09 nor a range that includes it: A02 V-27 ("A02", L865), A04 OA-36 ("A04", L2463), A04
+RL-16 ("A04.", L3575), A06 WA-06 (L2018), A06 XA-01 (L6350-6351), A07 HG-06 (L2742), HG-07 (L2756), QS-01 (L2318), SL-29
+(L1175), SL-30 (L1176) and A08 RT-11 (L2372). The two examples cited hold (P04 CHECK on P04-S120 for RL-16; A08 XW-07,
+L3237, for WA-06). No owner is changed.
+
+**P07-S035** — CORRECTED (counts inside groups (1) and (2); one line reference). An independent scan of every headed record's
+Owner field (continuation lines included) and every ID-led table row's owner cell (or "Owner ..." text in a result cell)
+finds 109 records naming A09, after excluding six hand-off rows whose first cell is "A09". Correct split: 63 owner-row
+items (PQ-02 among them, see P07-S034), the 8 addendum candidates, and 38 others in Table 3.3. A01 R16 does not name A09 in
+an owner cell: it is a row of A01's table of the STUDY's questions (A01 AUDIT section 9, L2242; columns "R | Code facts |
+Intent sources | Disposition | Needed now?"; row L2263), with A09 in the "Needed now?" column, so it belongs to group (2),
+which then has 12 records (the total of 109 is unchanged because the two errors offset). (3) CONFIRMED: the Audit Findings
+Register has 19 rows naming A09 (L136, L386, L433, L441, L452, L462, L467, L801, L815, L1033, L1067, L1200, L1316, L1319,
+L1369, L1372, L1373, L1428, L1570): 16 owner-row items, A03 R-02, A07 QS-04 and A08 RT-19. (4) CONFIRMED: none of the eight
+candidates names A09 in an owner field or cell. Line reference in Table 3.3 (row A03 H-36): `trades.reservation_id` is read
+by `_resolve_reservation_id` at `capital/fund_manager.py` L2218-2220 (the function is L2214-2224); L2221-2223 is its
+fallback by signal ID. See omission O-01 for records the scan finds outside every list.
+
+**P07-S036** — CONFIRMED. A03 AUDIT L861 names `record_signal`; `capital/shadow_engine.py` L91 (`def record_shadow_trade(`) and
+L103 (`live_status: str = "TRADED"`); `git grep -n record_signal -- '*.py'` with the mandatory exclusions exits 1; P06 CHECK on
+P06-S127 (a) CONFIRMED.
+
+<!-- END OF SECTION 3 -->

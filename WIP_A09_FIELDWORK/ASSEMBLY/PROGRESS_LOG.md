@@ -19,3 +19,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 17:06 IST | ASSEMBLY | STUDY section 7 (ledger, rehydration, invariant, drift, sync; 7.1 to 7.7) | A09_STUDY_2026-12-01.md | STUDY section 8
 01-Dec-2026 17:08 IST | ASSEMBLY | STUDY section 8 (governor, allocator, shadow engine, populations; 8.1 to 8.6) | A09_STUDY_2026-12-01.md | STUDY section 9
 01-Dec-2026 17:09 IST | ASSEMBLY | STUDY section 9 (configuration) | A09_STUDY_2026-12-01.md | STUDY section 10
+01-Dec-2026 17:10 IST | ASSEMBLY | STUDY section 10 (wiring, threads, locks, clocks, failure, data, restart) | A09_STUDY_2026-12-01.md | STUDY section 11

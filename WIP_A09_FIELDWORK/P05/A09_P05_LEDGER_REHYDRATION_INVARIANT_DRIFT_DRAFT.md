@@ -563,4 +563,99 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 4 -->
 
+## 5. The capital invariant (`capital/invariant.py` in full; `_check_invariant` L2391-2471, `_handle_invariant_violation` L2473-2516)
+
+### 5.1 `capital/invariant.py`
+
+- **P05-S053** | FACT, HISTORICAL | FACT: the module has 251 lines, imports only `CapitalInvariantViolation` from
+  `core.exceptions` (L45-47) and sets `_DEFAULT_TOLERANCE = 0.01` (L49); its only non-test importer is the fund
+  manager (`capital/fund_manager.py` L85; grep). HISTORICAL: its docstring: INV2 "margin_available + margin_reserved +
+  margin_used == cash_floor + min(0, realized_pnl_today). Tolerance: 0.01 (1 paise). Profits ignored until T+1
+  settlement" (L12-15); INV4 a context of "exactly 12 fields" (L17-20); INV6 guards on available, reserved, used and
+  cash_floor, each `>= -tolerance` (L23-24); INV7 both sides rounded to 2 dp before the comparison, and
+  "Negative-balance guards round the field value too, so a -1e-15 spurious negative is treated as 0" (L25-33); INV8
+  imports stdlib and `core.exceptions` only (L34), which holds; INV9 pure, no shared state, no I/O (L35-36), which
+  holds. Evidence: the lines named; `wc -l`.
+- **P05-S054** | FACT | The helpers: `compute_lhs(a, r, u)` returns `a + r + u` (L56-72); `compute_rhs(cash_floor,
+  realized)` returns `cash_floor + min(0.0, realized)` (L75-89); `compute_tradable_balance` returns `compute_rhs`
+  (L92-106) and has no non-test caller (grep). None rounds; units are rupees. Evidence: the lines named.
+- **P05-S055** | FACT | `assert_capital_invariant(margin_available, margin_reserved, margin_used, cash_floor,
+  realized_pnl_today, bucket="global", mutation_type="", reservation_id="", tolerance=0.01)` (L113-123) runs four
+  guards in the order available, reserved, used, cash_floor (L154-178); then `lhs = round(compute_lhs(...), 2)`,
+  `rhs = round(compute_rhs(...), 2)`, `delta = lhs − rhs`, and raises `CapitalInvariantViolation` when `abs(delta) >
+  tolerance`, with the message "Capital invariant violated after <mutation_type!r>: lhs=... rhs=... delta=..." and the
+  twelve INV4 fields as context (L185-205); it returns `None` otherwise. INV4 holds. Evidence: the lines named.
+- **P05-S056** | FACT | `_guard_non_negative` (L212-251) returns when `value >= -tolerance` (L232-233); otherwise it
+  raises `CapitalInvariantViolation` with the message "Capital balance violation: NEGATIVE_<FIELD>: <value>",
+  `mutation_type` set to "NEGATIVE_<FIELD>", the unrounded lhs and rhs and their difference, and the other fields
+  (L234-251). Its parameter `original_mutation_type` is not used in the body, so the caller's mutation type is not in
+  the exception, while the bucket and the `reservation_id` argument (the fund manager's context ID) are. The value is
+  not rounded. A NaN value fails the `>=` test and raises (the P04 CHECK's note to P04-S066). Evidence: the lines
+  named.
+- **P05-S057** | HISTORICAL, FACT | HISTORICAL: two texts of the module disagree on rounding in the guards: INV7 says
+  the guards "round the field value too" (L32-33); `_guard_non_negative`'s docstring says "Do NOT round value before
+  comparing: round(-0.014, 2) == -0.01 and -0.01 >= -0.01 would incorrectly pass a genuinely-negative value (FIX-005).
+  Arithmetic noise (-1e-15) is handled by tolerance, not rounding" (L227-230). FACT: the code follows the function's
+  docstring (L232). INV2's tolerance of 0.01 is only the default: every fund-manager call passes
+  `_INVARIANT_TOLERANCE = 1.0` (P04-S005; L2439, L2453, L2464). Evidence: the lines named.
+
+### 5.2 `_check_invariant` and what a violation does
+
+- **P05-S058** | FACT | `_check_invariant(mutation_type, context_id)` (L2391-2471): (1) for each bucket, only when its
+  availability, used or reserved is below −1.0, `assert_capital_invariant` with that bucket's three partitions,
+  `cash_floor = _bucket_base(bucket)`, `realized_pnl_today = 0.0`, the bucket's name, the mutation type,
+  `reservation_id = context_id` and tolerance 1.0 (L2427-2454); (2) always, the global call with the sums of the two
+  buckets' partitions, `cash_floor = self._total`, `realized_pnl_today = 0.0`, bucket "global" and tolerance 1.0
+  (L2455-2465). A `CapitalInvariantViolation` is logged by `log_exception` at CRITICAL (the class's severity) with the
+  twelve fields as structured context (`core/exceptions.py` L101-116; `core/logger.py` L316-338) and re-raised
+  (L2466-2471). Evidence: the lines named.
+- **P05-S059** | FACT, INTERPRETATION | FACT (control flow): a per-bucket call is made only when one of its partitions is
+  below −1.0, and its guards run before its equality, with the same tolerance, so the guard of that partition always
+  raises first and the per-bucket equality against `_bucket_base` is never reached (the comment says so,
+  L2421-2426). The global equality compares `round(Σ partitions, 2)` with `round(_total, 2)` within 1.0.
+  INTERPRETATION: what the fund manager checks is (a) no partition of either bucket below −1.0, (b) no summed
+  partition and no total below −1.0, and (c) available + reserved + used over both buckets within 1.0 of `_total`.
+  With `realized_pnl_today = 0.0`, INV2's `min(0, P&L)` term is inert, so the module's P7a rule ("Losses count
+  immediately; profits are ignored until T+1 settlement", L79) has no effect in this use: `_total` takes every net
+  P&L, profit or loss, at once (P04-S087). Evidence: the lines named.
+- **P05-S060** | INTERPRETATION | Consequences (arithmetic): the global guards sum the buckets, so intraday availability
+  −0.80 and positional availability −0.80, each inside its bucket's −1.0 threshold, sum to −1.60 and fail as a global
+  `NEGATIVE_MARGIN_AVAILABLE`; a `_total` below −1.0 always fails (`NEGATIVE_CASH_FLOOR`), whatever the partitions; a
+  misplaced amount under 1.0 rupee (for example a wrong-bucket release that makes positional used −0.90) passes every
+  test (the M-C3 comment's case, L2414-2421, below its threshold); and equal and opposite offsets between partitions
+  that keep each partition at or above −1.0 are not seen. Evidence: L2427-2465; `capital/invariant.py` L154-205,
+  L232-233.
+- **P05-S061** | FACT | The call sites, with their mutation types and context IDs: "reserve" (rid, L616), "release"
+  (rid, L677), "release_slm_buffer" (rid, L760), "TOP_UP" (rid, L873), "commit_to_used" (rid, L978),
+  "restore_adopted_reservation" (rid, L1162), "release_used" (the symbol, L1331), "sync_from_broker" (the session ID,
+  L1523) and "rehydrate" ("BL-1", L1879); `initialize` and `reset_daily_pnl` make no call (P04-S025). Evidence: grep
+  for `_check_invariant(`.
+- **P05-S062** | FACT, HISTORICAL | FACT: what a violation leads to, by caller: the lifecycle mutators capture it, call
+  `_handle_invariant_violation` after the lock and re-raise (P04-S026); `commit_to_used` handles it in its BL-4
+  handler (P04-S073); `sync_from_broker` publishes its events first (P05-S016); `rehydrate_from_open_trades` raises
+  `CapitalStateInconsistent` (P05-S047). `_handle_invariant_violation` (L2473-2516) increments the telemetry counter of
+  `fm.invariant_violation` (L2492); with a kill switch it calls `hard_kill(reason=f"capital_invariant_violated:
+  {exc}", triggered_by="fund_manager._check_invariant")` in a `try` whose failure is logged CRITICAL (L2493-2503),
+  without one it logs CRITICAL (L2504-2508); then it calls the critical callback in a `try` (L2509-2516), which
+  `main.py` does not wire (P04-S020). Nothing is rolled back (P04-S026). HISTORICAL: the telemetry comment "a 3-balance
+  invariant violation handled/escalated (IA-P6-06 — 0 ever, by design)" (L2490-2491), a runtime claim not examined
+  here. Evidence: the lines named.
+- **P05-S063** | INTERPRETATION | The kill reason carries only the exception's message (L2496): for a guard failure
+  "Capital balance violation: NEGATIVE_<FIELD>: <value>", with no mutation type and no bucket; for an equality failure
+  the mutation type and the two sides, with no bucket. The bucket and the context ID reach only the CRITICAL log's
+  structured context (P05-S058), where a guard failure's mutation type has been replaced (P05-S056). Evidence: L2496;
+  `capital/invariant.py` L190-192, L237-238.
+- **P05-S064** | HISTORICAL, FACT | Legacy texts against the code: (a) FM19: "_check_invariant calls
+  kill_switch.hard_kill BEFORE the existing on_critical_failure callback and BEFORE re-raising" (L51-59): FACT: since
+  C.1 `_check_invariant` only logs and re-raises, and the kill runs in `_handle_invariant_violation` after the lock, as
+  its own docstring says (L2401-2408, L2466-2471); (b) `CapitalInvariantViolation`'s docstring: "Caller must roll back
+  the transaction and halt trading", with context kwargs "expected", "actual", "delta" and "operation"
+  (`core/exceptions.py` L101-115): FACT: no caller rolls back (P04-S026) and the raised context is INV4's twelve fields
+  (P05-S055); (c) `CapitalStateInconsistent`'s docstring lists "expected", "actual", "delta" and "anomalies"
+  (`core/exceptions.py` L119-135): FACT: it is raised with `anomalies`, `replayed_trades` and `replayed_pnl_rows`
+  (L1888-1893); (d) FM2's "Checked inside EVERY mutation before commit" (L12-13): checked after the ledger commit and
+  the in-memory change (P04-S026). Evidence: the lines named.
+
+<!-- END OF SECTION 5 -->
+
 <!-- DRAFT-END -->

@@ -293,3 +293,184 @@ the baseline. Committed values are file text; production-effective values are UN
   G2 leverage warning). Evidence: the CHECK files named.
 
 <!-- END OF SECTION 1 -->
+
+## 2. Remaining inherited items, traced from the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+The items of the brief that no part P01 to P06 traces: A06 WA-06, A07 SL-29 and SL-30, A07 EG-01 (beyond the
+pointers at P01-S091 and P06-S044) and A07 XS-08; A06 PQ-02 is checked for P04's coverage. Section 2.6 adds the A09 side
+of the Open Issues entries that no part statement names (found by the script of section 3). Each record keeps its
+own text; this part records A09-side code facts and reclassifies nothing. Lines are in `signals/signal_processor.py`
+unless named.
+
+### 2.1 A06 WA-06: the signal's age before the A09 steps
+
+The record (A06 AUDIT WA-06; ISSUE, with MATCH parts and an UNKNOWN part; Owner "A06 (receiver); part PQ for the
+processor's age check and the expiry order"; handed to "A07 to A10": "a NaN or infinite trigger price, and a
+`triggered_at` later than receipt, can be queued with an accepted signal", A06 AUDIT L2271; A09 owner row, A06 RECONCILED
+TOPIC RECORD section 15.2).
+
+- **P07-S017** | FACT | The time base of the A09 steps on the FCFS path. `_process_one` takes `now = now_ist()` at
+  L910, before the processor's age test (L915-921: `age_sec = (now - triggered_aware).total_seconds()`; reject
+  `EXPIRED` only when `age_sec > self._signal_expiry_sec`), with `self._signal_expiry_sec` = `signal_queue.expiry_sec`,
+  committed 600 (`config/system_config.yaml` L127; `main.py` L3614; constructor default 60, L175). Every A09 step after
+  it uses that `now` or no time at all: the governor receives `now.time()` (L986-988); `_derive_prices` receives
+  `now_time=now.time()` for the gap-window test (L1028-1030 and, on a re-anchor, L1098-1100); the sizer (L1112-1121),
+  the per-strategy cap and the symbol-direction rule (L1311-1313), `approve` (L1315-1318), `reserve` (L1328-1331) and
+  `_derive_target` (L1368) receive no time argument. No A09 function receives `triggered_at`: within the FCFS run it
+  goes to the screener (L999, A07's), the V3 build (L1141, A18's), the allocator candidate (L1157, L1167, used there as
+  `triggered_epoch`, L1628-1631, A18's) and `_admit_and_place` (L1187), which uses it only in the P1 evidence record
+  (L1429) and in the FIX-069 re-queue dictionary (L1515). Evidence: the lines named; `grep -n triggered_at`
+  over the file.
+- **P07-S018** | FACT, HISTORICAL | On the two resume paths no age test precedes the A09 steps. `continue_from_gate`
+  runs the kill switch, the global window (`now = now_ist()`, L2042), the shadow guard, the strategy lookup, strategy
+  control, the per-strategy window and the governor (`now.time()`, L2089-2091) and then the A09 steps (L2095-2161);
+  `continue_from_retest` does the same with `now` from L2399 (governor L2428), its comment "Last-mile gates (NO 60s
+  expiry — park-and-resume)" (L2396) and its docstring "NOT the :607 60s expiry" (L2377-2379) (HISTORICAL; A06 PQ-08
+  records these texts against the code, A06's). Neither path passes `triggered_at` to an A09 function. Evidence: the
+  lines named.
+- **P07-S019** | INTERPRETATION | A09 side of WA-06: the signal's age enters no A09 decision. On FCFS the price basis of
+  `_derive_prices` is the trigger price (L1028), a scan-time price that the age test lets through at any age up to
+  600 s at the committed value, or with a `triggered_at` later than the moment of receipt (a negative age passes, as
+  WA-06 records); the only A09-side replacement of that basis is the live-price re-anchor for the ten strategies without
+  pullback wait when a quote arrives (L1081-1106), which itself has no quote-age or deviation test (P01-S088). The six
+  pullback strategies are sized, reserved and placed on the trigger basis whatever its age (P01-S091). The gap-window
+  test reads the processing time, not the scan time (P01-S086), and cannot act at the committed entry windows
+  (P01-S110). WA-06's results (its ISSUE, MATCH and UNKNOWN parts) and STUDY question 10 stay A06's. Evidence: P07-S017,
+  P07-S018; P01-S086, P01-S088, P01-S091, P01-S110.
+
+### 2.2 A07 SL-29 and SL-30: strategy control before sizing on the three paths
+
+The records (A07 AUDIT L1175-1176; both MATCH; owner A07 for the logic, A06 for the call sites; the SL hand-off row to
+A09, L1209: "on all three processor paths the governor check runs after strategy control and the per-strategy window
+(SL-29, SL-30)").
+
+- **P07-S020** | FACT | FCFS order (`_process_one` and `_admit_and_place`): strategy control L959-972 (A07's logic;
+  a refusal raises `_PipelineReject` with `TRADE_TYPE` or `STRATEGY_CONTROL`); the per-strategy window L977-982 (A01's);
+  the governor L985-990 (A09); screening L998-1020 (A07's); `_derive_prices` L1028-1030; the retest diverter L1042-1056
+  (A08's); the re-anchor L1081-1106; the sizer L1112-1128; then, inside `portfolio_lock` (L1307), the per-strategy cap
+  L1311, the symbol-direction rule L1312-1313, `approve` L1315-1325 and `reserve` L1328-1338. Evidence: the lines named.
+- **P07-S021** | FACT | Gate path (`continue_from_gate`): strategy control L2062-2075; the per-strategy window
+  L2078-2083; the governor L2088-2093; the stored entry, stop, target, direction and tier L2095-2099; the sizer
+  L2107-2124; the in-flight increment L2133-2136; inside `portfolio_lock` (L2138) the cap L2141, the symbol-direction
+  rule L2142-2143, `approve` L2145-2155 and `reserve` L2158-2168. Retest path (`continue_from_retest`): strategy control
+  L2411-2418; the per-strategy window L2420-2425; the governor L2427-2430; the structure stop L2435-2442, the entry
+  estimate L2443 and the bad-structure reject L2447-2452; the sizer L2454-2465; the target L2467; the in-flight
+  increment L2469-2472; inside `portfolio_lock` (L2474) the cap L2477, the rule L2478-2479, `approve` L2480-2489 and
+  `reserve` L2490-2499. Evidence: the lines named.
+- **P07-S022** | FACT, INTERPRETATION | A09 side of SL-29 and SL-30. FACT: on all three paths every A09 step (the
+  governor, the price derivation or structure pricing, the sizer, the per-strategy cap, the symbol-direction rule, the
+  risk engine and the reservation) runs only after strategy control has let the strategy trade, and a strategy-control
+  refusal leaves no reservation behind (there is none at that point; A07 SL-29). The governor receives `strategy_name`
+  and `now.time()` at all three sites (L986-988, L2089-2091, L2428; P06 section 2.2). INTERPRETATION: strategy control
+  bounds which strategies' signals ever reach the A09 decisions, and A09's governor never sees a signal that strategy
+  control refuses. The reachability of the two resume paths stays as A07 SL-30 states it in the fixed wording
+  (`EntryGate.add()` has no non-test caller; `EntryGate.start()` can rehydrate `gate_state` rows; the retest path's
+  reachability is A08's and A18's); whether L2062 or L2411 ever ran is A07 SL-06's UNKNOWN. SL-29 and SL-30 stay A07's
+  MATCH records. Evidence: P07-S020, P07-S021; A07 AUDIT L1175-1176, L1209.
+
+### 2.3 A07 EG-01: the gate is never fed; the gate-path prices
+
+The record (A07 AUDIT L3172-3184; ISSUE; Owner "A07 (the gate and its entry contract); A06 (the processor's routing
+and the comment L1074 to L1075, interface); A09 (the re-anchor); A02 (the strategy files and the fields, A02 T-14)";
+its result: "the skipped re-anchor is A09's decision, handed off").
+
+- **P07-S023** | FACT, HISTORICAL | The re-anchor's switch is the strategy's `pullback_wait_enabled` (L1082, the only
+  non-test reader of the field): for the six strategies whose files set it true (`first_pullback_long`,
+  `first_pullback_short`, `open_high_breakdown_short`, `open_low_breakout_long`, `vwap_bounce_long`,
+  `vwap_rejection_short`; all enabled, all INTRADAY) the re-anchor does not run, on the premise that the comment states:
+  "Pullback strategies skip this (EntryGate already waits for current price)" (L1074-1075, HISTORICAL). No non-test
+  code calls `EntryGate.add()` and no line routes a pullback strategy's signal to the gate (P01-S091; A07 EG-01), and the
+  processor's own comment says "nothing calls EntryGate.add(), so only gate_state rows rehydrated at boot can reach it"
+  (L2236-2238). Evidence: the lines named; `config/strategies/*.yaml` (grep for `pullback_wait_enabled: true`).
+- **P07-S024** | FACT | The gate-path prices on the A09 side: `continue_from_gate` reads the stored entry, stop and
+  target (L2095-2097) and the stored tier (L2099), and calls neither `_derive_prices` nor `_derive_target`, so no offset,
+  bound, ATR rule or `tgt_min_pct` guard applies to them (P01-S105, P01-S148; A07 EG-24); the sizer receives the stored
+  entry, stop and tier (L2107-2117), the reservation is made at the stored entry (L2158-2161), and the placer receives
+  `release_ltp` (L2262), with which it can move the entry by up to the rupee buffer (`entry_gate.slippage_buffer`,
+  committed 2.0; P02 CHECK O-02). The rows that can reach this path are those `EntryGate.start()` rehydrates from
+  `gate_state` (`screening/entry_gate.py` L209-216); whether such rows existed in production is UNKNOWN / NOT
+  ESTABLISHED (A07 EG-01, fixed wording). HISTORICAL: the `WatchEntry` field comment says the entry is the "derived entry
+  from _derive_prices" (`screening/entry_gate.py` L66; A07 IS-622). Evidence: the lines named.
+- **P07-S025** | INTERPRETATION | A09 side of EG-01: a passed signal of any of the six pullback strategies is admitted
+  through FCFS on the trigger-derived basis, without the gate's wait (A07's) and without the re-anchor (A09's decision
+  content at L1082), as P01-S091 and EG-01 record; for those strategies the A09 entry, stop, target, quantity and
+  reservation all rest on the scan-time price (P07-S019). Whether any of the six traded this way, under which commit and
+  configuration, is UNKNOWN / NOT ESTABLISHED (A07-SU-01); A07-Q13 (OPEN FOR RAMA, treatment) and EG-01's result stay
+  A07's. Evidence: P07-S023; P01-S091, P01-S092.
+
+### 2.4 A07 XS-08: documents against the code where A09 parts are described
+
+The record (A07 AUDIT L4202-4216; ISSUE (minor), with MATCH parts; Owner "A07 (the components described); A06 (the
+processor's part of the architecture document); A09 (the sizing note's subject, interface)").
+
+- **P07-S026** | HISTORICAL, FACT | The architecture document (`docs/01_system_architecture.md`; dated 2026-06-03 at
+  `37e6698670504652a73c05d39b98bf0c56cc0737` by A07 XS-08, IS-565) describes A09 checks as screening: the processor
+  "runs screening pipeline (quality scorer → step executor → secondary screener → entry gate), sizes positions, places
+  orders" (L66-68); the step executor is a "10-step screening pipeline (symbol validation, market hours, sector
+  exposure, consecutive losses, position limits, etc.)" (L97-98); the secondary screener is "Post-sizing validation (lot
+  size, minimum qty)" (L99). FACT (A09 side at the baseline): sector exposure, consecutive losses and open positions are
+  checks 8, 6 and 4 of the risk engine, which runs after sizing inside `portfolio_lock` (P03-S033, P03-S041 to
+  P03-S047, P03-S052, P03-S053, P03-S060 to P03-S063; P07-S020); the lot size and the minimum quantity are applied by the
+  sizer (lot rounding, lot skew and `BELOW_MIN`, P02-S071 to P02-S077), and the screener runs before sizing and makes
+  no lot-size or minimum-quantity check (A07 XS-08, FACT (1)). Evidence: the lines named.
+- **P07-S027** | HISTORICAL, FACT, INTERPRETATION | The tier measurement note
+  (`docs/design/sizing/tier_multiplier_measurement_06aug2026.md`; 06-Aug-2026; "Citations at the deployed SHA
+  `0197923`", L3-5; "MEASUREMENT ONLY", L4) describes the sizer's tier chain in its §1 table (L58-70): the thresholds
+  "from config" at `config/system_config.yaml:508-509` (XS-08's ISSUE part (2), A07's); the tier "passed
+  **positionally, arg 6** into the sizer" at `signals/signal_processor.py:963`, `:1901`, `:2222`; "looked up in the
+  multiplier table" at `capital/position_sizer.py:467`; "multiplied by the per-strategy performance weight" at `:470`;
+  "applied: `tiered_qty = floor(raw_qty × effective_mult)`" at `:527`; "floored at 1, capped at 2× (FIX-133)" at
+  `:530`. FACT at the baseline: the tier is the sixth positional argument of the three sizer calls (L1118, L2114,
+  L2457); the lookup is `capital/position_sizer.py` L542, the multiplication by `max(0.0, perf_weight)` L545, the floor
+  L602 and the clamp `max(1, min(tiered_qty, raw_qty * 2))` L605 (P02-S061, P02-S063). INTERPRETATION: the note's line
+  numbers belong to another commit than the baseline, while the steps it names for the sizer correspond to the baseline
+  lines above; its headline counts (for example "true for 111 of 483 trades", L7-8) are HISTORICAL runtime claims on a
+  production corpus that is not examined here (UNKNOWN / NOT ESTABLISHED). XS-08's results stay A07's. Evidence: the
+  lines named.
+
+### 2.5 A06 PQ-02: covered by part P04
+
+- **P07-S028** | FACT | A06 PQ-02 (A06 AUDIT L3539 onward; hand-off row L4011: "drained signals at shutdown reach risk
+  approval and reservation before the `SHUTDOWN` reject releases it") is covered on the A09 side by P04-S127
+  (CONFIRMED in the P04 CHECK: a RESERVE row and then a RELEASE row with the reasons "shutdown_before_placement",
+  "shutdown_before_gate_placement" or "shutdown_before_retest_placement", L1403, L2220, L2526; one lock acquisition and
+  one transaction per call, durations UNKNOWN / NOT ESTABLISHED) and by the P04-S120 row. Nothing is added here.
+  Evidence: P04-S120, P04-S127 and their CHECK verdicts.
+
+### 2.6 The A09 side of the Open Issues entries that no part statement names
+
+The script of section 3 found five of the 22 Open Issues entries naming A09 that no part statement cites by its entry
+ID: A03-12, A03-17, A05-48, A06-09 and A07-21. Three are covered through their underlying records (P07-S029); two need
+an A09-side fact recorded here (P07-S030, P07-S031). No entry's status, answer or input is changed and no question is
+asked or answered.
+
+- **P07-S029** | FACT | Coverage through the underlying records: A03-12 (U-01; Owner field "A12 and A09 (meaning of the
+  cancel and the capital release)") is covered by P04-S120 (U-01 row), P04-S102 and P04-S124 (as CORRECTED in the P04
+  CHECK, the shared description fits U-01); A03-17 (H-06, H-07, H-08, H-10; Owner field "A09 or A18 (item 3)") is
+  covered for item 3 by P06-S106 with P06-S071, P06-S079 and P06-S080, and P04-S120's H-10 row (no fund-manager content;
+  the fund manager's own column-comment differences are P04-S030, lines as corrected in the P04 CHECK); A06-09 (who
+  confirms A02's effect readings for T-07, T-12 and A02-03; Decision OPEN) is covered by P01 section 7, P01-S109 to
+  P01-S117, recorded "as A09-side code facts beside A02's readings, not as a confirmation of them" (P01 draft section 7
+  preface; P01 CHECK point (c), with its wording note on P01-S110), and stays OPEN (D-44 P2). Evidence: the statements
+  and CHECK files named; Open Issues Register A03-12 (L901), A03-17 (L976), A06-09 (L3135).
+- **P07-S030** | FACT | A05-48 (IR-06 part b: a missing `fno_symbols.csv`; Owner field "A09, A18 (consumers of the
+  sector)"): no A09 code reads the F&O list or the instrument cache's `is_fno` flag. A `git grep -i` for `fno`, `f&o`
+  and `is_fno` over `capital/` and `orders/price_math.py` finds only comments (`capital/position_sizer.py` L294, a
+  docstring on F&O lot sizes; `orders/price_math.py` L24, a comment on tick sizes; and `capital/kill_switch.py` L832,
+  A13's file), and none in the processor's A09 functions (L744-865, L1748-1953, L2432-2467, L2642-2661). A09's
+  consumer of the refresh output that IR-06 names is the sector, read by the risk engine through `sector_lookup_fn`
+  (`main.py` L2908, `instrument_cache.sector`; check 8, P03-S127). A05 IR-06 records that `is_fno` has no Live reader
+  (A05 IN-06). Evidence: grep; the lines named; A05 AUDIT IR-06 (L2239 onward).
+- **P07-S031** | FACT, INTERPRETATION | A07-21 (QS-04, the rounding rule for the screening score; Impact field: "the
+  tier's sizing effect is A09's"): FACT: the sizer receives the tier as a string and maps it to a weight with
+  `self._tier_multipliers.get(score_tier, 1.0)` (`capital/position_sizer.py` L542), committed HIGH 1.0, MEDIUM 0.70,
+  LOW 0.50 (`config/system_config.yaml` L238-240; P02-S061, P02-S139); it never sees the score. A07 QS-04 records that
+  the total is rounded half to even before the tier marks are compared, so a value of 64.5 becomes 64 (LOW) where
+  half-up rounding gives 65 (MEDIUM) (A07 AUDIT L2360 onward; Open Issues Register A07-21, L4062). INTERPRETATION
+  (arithmetic on the A09 side): at that boundary the rounding rule decides between the multipliers 0.50 and 0.70, a
+  ratio of 1.4 in `tiered_qty` before the floor, the 2x clamp, lot rounding and the guards (P02-S063, P02-S071 to
+  P02-S077), with the performance weight at 1.0 (P02-S136). Whether any signal's total fell on such a boundary is
+  UNKNOWN / NOT ESTABLISHED (A07 QS-11). Evidence: the lines named; A07 AUDIT QS-04; the Audit Findings Register row
+  (L1372).
+
+<!-- END OF SECTION 2 -->

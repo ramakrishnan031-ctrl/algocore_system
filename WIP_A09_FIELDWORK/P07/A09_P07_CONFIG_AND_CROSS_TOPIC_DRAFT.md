@@ -623,6 +623,8 @@ Statuses, answers and Phase 2 inputs unchanged; no question is asked or answered
 Records that name A09 or touch A09 code without being in an A09 owner row: first the candidates flagged by the checked
 parts (lead's addendum, 01-Dec-2026), then the records found by the scripted check of P07-S035. Their owners are not
 changed and nothing here treats them as handed off. "Context only" means no A09-side statement is needed or claimed.
+Owner cells are quoted as written; a statement ID inside a quoted cell (for example "P04-S212" in A03 P-09's cell) is
+the earlier topic's own STUDY statement, not an A09 part statement.
 
 | Record | Owner cell as written (or the A09 mention) | A09 code it touches | A09-side statements | Flagged by |
 |---|---|---|---|---|
@@ -1229,3 +1231,67 @@ expectations only: they were read as text, never run.
   Evidence: the test files at the lines named (text only).
 
 <!-- END OF SECTION 4 -->
+
+## 5. UNKNOWNs, and points for the lead (no classification)
+
+### 5.1 UNKNOWN / NOT ESTABLISHED
+
+- **P07-S048** | UNKNOWN / NOT ESTABLISHED | The production-effective value of every key of section 1, the deployed
+  configuration tree and strategy files, the command-line `--mode` the production process ran with, and whether any
+  production file differed from the committed text. Would settle it: the deployed configuration files and the boot
+  logs' configuration lines (A02's and A17's records). Evidence: P07-S015.
+- **P07-S049** | UNKNOWN / NOT ESTABLISHED | A06 WA-06, A09 side: whether any signal with a `triggered_at` later than
+  its receipt, or close to the 600-second limit, reached the A09 steps; how old the trigger prices that `_derive_prices`
+  used were in practice; on which signals the re-anchor actually ran (the `_reanchored` evidence field exists,
+  L1081-1101, but no runtime record is examined). Evidence: P07-S017 to P07-S019.
+- **P07-S050** | UNKNOWN / NOT ESTABLISHED | A07 EG-01, A09 side: whether any of the six pullback strategies traded
+  on the trigger basis, under which commit and configuration (A07-SU-01), and whether `gate_state` rows ever existed for
+  `EntryGate.start()` to rehydrate (EG-01, fixed wording). Evidence: P07-S023 to P07-S025.
+- **P07-S051** | UNKNOWN / NOT ESTABLISHED | A07 SL-29 and SL-30, A09 side: whether the strategy-control and governor
+  calls on the resume paths (L2062, L2088; L2411, L2427) ever ran (A07 SL-06; P06-S118), and the retest path's
+  reachability (A08's and A18's). Evidence: P07-S021, P07-S022.
+- **P07-S052** | UNKNOWN / NOT ESTABLISHED | The runtime figures that legacy documents give for A09 behaviour (for
+  example the tier note's "111 of 483 trades", the governor's pauses and rejections that P06-S034 cites, the drift
+  events of decision 11): none is verified here, and the production corpus they rest on is not in scope. Evidence:
+  P07-S027; P06-S116.
+- **P07-S053** | UNKNOWN / NOT ESTABLISHED | A07-21, A09 side: whether any signal's total fell on a rounding boundary
+  that changed its tier and so its multiplier (A07 QS-11). Evidence: P07-S031.
+- **P07-S054** | UNKNOWN / NOT ESTABLISHED | Completeness of the intent-source collection: the 233 documents of Table
+  4.1 were found by name matches and only the primary sources of P07-S041 were read at the lines cited, so a document
+  that states A09 intent in other words may be missing (the limit A07 XS-09 records for A07); the dates of the
+  module-instruction files rest on the approved records, because the clone is shallow (one commit; P06-S118). Evidence:
+  P07-S037, P07-S041, P07-S042.
+- **P07-S055** | UNKNOWN / NOT ESTABLISHED | Completeness of the related-records check: records that concern A09 code
+  without naming A09 in any field are not found by the scripted check (P07-S035); the parts' own flags (Table 3.3, first
+  block) are the other source. Evidence: P07-S035.
+
+### 5.2 Points for the lead (raised, not classified)
+
+- **P07-S056** | INTERPRETATION | Points that the assembly and the AUDIT may need, each with the statements that hold
+  the facts: (1) twenty-five statements cited in the matrix are CORRECTED in their CHECK (P07-S032; rows of Tables 3.1
+  and 3.2), so the assembled STUDY should carry the CHECK's text for them (for example P04-S124's R-05 case, P03-S088's
+  file count, P01-S103's shadow row); (2) six items are covered only by this part (WA-06, SL-29, SL-30, XS-08; the
+  entries A05-48 and A07-21; P07-S033) and have no second-helper check yet; (3) Table 3.3 holds 63 related records, 50
+  of them found by script (39 with A09 in an owner cell, 11 naming A09 elsewhere), among them the two Audit Findings
+  Register rows A03 R-02 and A07 QS-04 that no list held (P07-S035); where they go is the lead's choice, and none is
+  treated as handed off; (4) the A03 H-10 item 3 method-name observation (P07-S036; no change to A03); (5) A03 H-49's
+  index question, whether the shadow engine and `shadow_trades` are recorded under A09 or A18, stays an OPEN QUESTION
+  (P06-S125); (6) A06-09 stays OPEN (D-44 P2), with the P01 CHECK's wording note on P01-S110's "agrees with" (P07-S029);
+  (7) the schema defaults that differ from committed values (P07-S014) and the values passed nowhere (P07-S012) bear on
+  A02 K-08, K-09 and L-42 without changing them; (8) the legacy capital invariant attributed to Rama
+  (`docs/foundation_engineering_rules.md` L101) and the other legacy attributions of P07-S045 are intent sources only;
+  Rama's answers in the Open Issues Register govern, and for the batch-6 history questions Rama's instruction recorded at
+  A01-12 is not to infer history from code, current behaviour or conflicting documents; (9) A07-06 (Rama's
+  capital-metrics note) has its groundwork in P06 section 5 and is for the AUDIT's discussion with Rama. Evidence: the
+  statements named.
+
+### 5.3 Draft status
+
+- **P07-S057** | FACT | Statements P07-S001 to P07-S057; sections 1 to 5 complete; prepared by the DRAFT helper for the
+  checker and the lead; nothing here is a project record or a decision. No legacy file was run, imported, tested or
+  installed, no endpoint was contacted, and no file was written outside `P07/` except temporary scripts and their
+  outputs under `/tmp`. Evidence: the progress log; the saved backups.
+
+<!-- END OF SECTION 5 -->
+
+<!-- END OF DRAFT: statements P07-S001 to P07-S057 -->

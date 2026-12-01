@@ -151,7 +151,8 @@ def new_edits(key):
                      chk=body[1:], verify='**%s**' % sid, gone=None, ci=True,
                      note='the checker\'s proposed text as a new statement marked "(added at check)", numbered after '
                           'the last; its prefix "Note carried from the P0n check:" replaced by the marker and the '
-                          'subject "(%s)"; label %s' % (subject, label)))
+                          'subject "(%s)", its first letter capitalised where the checker\'s text began lower case; '
+                          'label %s' % (subject, label)))
     return out
 
 # ---------------------------------------------------------------- evidence edits
@@ -355,7 +356,8 @@ EDITS['P07'] = [
    note='decision 2: the column and its preface are check provenance, kept as in A07 and A08 (STUDY 13.2 and 13.3 already head it "Check")'),
  E('4 doubt 1, 1C: P07 L498 ("25 of them CORRECTED in their CHECK")', 'none', result='not applied', chk=None,
    verify=None, gone=None, note='decision 2: generic check provenance, same meaning as "corrected at check"; kept'),
-] + new_edits('P07') + [
+] + [E('4 doubt 2, item 19: P07-S059\'s dropped pointer "P02 CHECK on P02-S007"', 'none', result='not applied', chk=None,
+        verify=None, gone=None, note='the checker: none needed (the note is P02-S149 and P07-S059 itself)')] + new_edits('P07') + [
  E('decision 6: revision history', 'line_append', prefix='**Revision history:**',
    new=RH + ': the references to the parts\' check notes and verdicts are written as the statements and lines that hold their content (P07-S003 with Table 1.1, P07-S006 with Table 1.4, P07-S008 with Table 1.7, P07-S011, P07-S016, P07-S028, P07-S029, P07-S034, P07-S036, P07-S038, P07-S041 with Table 4.1, and P07-S056); P07-S047 names `tests/unit/test_sr_v2_continue.py` L109 and the fixture `ops_dashboard/tests/conftest.py` L204 (`tests/conftest.py` holds no such line; re-read at the baseline); in Tables 3.1 to 3.3 the Check cells of A01 C36d, A03 R-05, A06-09 and A02 F-20 name statements instead of check notes (P01-S110 being reworded in the P01 evidence file); the section 0 convention on omission markers, P07-S032\'s provenance note and the section 6 preface no longer name the check file; one fact that the part\'s check noted on a confirmed statement, found in no evidence statement, is added as P07-S061, marked "(added at check)". The file holds 61 statements.',
    chk=None, gone=None, result='implemented'),
@@ -462,7 +464,7 @@ def study_edits(counts=None, lines=None):
     add(E('4 doubt 2, item 5: STUDY 3.4', 'exact',
           old='FACT: 10 of the 16 committed strategy files have `pullback_wait_enabled: false` (P01-S093).',
           new='FACT: 10 of the 16 committed strategy files have `pullback_wait_enabled: false` (P01-S093); one of the ten, `pb01_breakout_retest`, is disabled, so nine enabled strategies can reach the re-anchor (P07-S019; P07-S061, added at check).',
-          chk='(P01-S093); one of the ten, `pb01_breakout_retest`, is disabled, so nine enabled strategies can reach the re-anchor (P07-S019',
+          chk='; one of the ten, `pb01_breakout_retest`, is disabled, so nine enabled strategies can reach the re-anchor (P07-S019',
           note='the checker\'s text; the new P07-S061 (FACT) cited beside P07-S019, an INTERPRETATION, so the FACT clause rests on a FACT statement'))
     # section 4
     add(E('4 doubt 2, item 17: STUDY 4.2 citation', 'exact',
@@ -483,7 +485,7 @@ def study_edits(counts=None, lines=None):
           new='the boot fails unless that P&L is zero or split about 70/30 between the buckets and no intraday trade is open (P05-S006, corrected at check)'))
     add(E('4 doubt 2, item 2: STUDY 7.4', 'exact', old='if it does not, the boot passes (P05-S044).',
           new='if it does not, the boot passes (the exact threshold is UNKNOWN / NOT ESTABLISHED: the broker\'s margin is per instrument and marked to market) (P05-S044; P05-S097, added at check).',
-          chk='if it does not, the boot passes (the exact threshold is UNKNOWN / NOT ESTABLISHED: the broker\'s margin is per instrument and marked to market)',
+          chk='(the exact threshold is UNKNOWN / NOT ESTABLISHED: the broker\'s margin is per instrument and marked to market)',
           note='the checker\'s insertion; the new P05-S097 cited beside P05-S044'))
     add(E('4 doubt 2, item 11: STUDY 7.4 citation', 'exact',
           old='FACT: exceptions other than the invariant\'s take A01\'s generic boot route (P05-S049).',
@@ -699,6 +701,7 @@ def line_of(text, needle, ci=False):
 
 def verify():
     check = open(CHECKFILE, encoding='utf-8').read()
+    check = re.sub(r'(?m)^> ?', '', check)
     ncheck = norm(check).lower()
     rows, fails = [], []
     n = 0
@@ -708,7 +711,7 @@ def verify():
         for e in edits_for(key):
             n += 1
             new = checker_19_block() if e['new'] == '@19' else e['new']
-            ver = new if e['verify'] == 'new' else e['verify']
+            ver = new if e['verify'] in ('new', '@19') else e['verify']
             chk = (new if e['chk'] == 'new' else (checker_19_block() if e['chk'] == '@19' else e['chk']))
             gone = e['old'] if e['gone'] == 'old' else e['gone']
             if gone and e['old'] and gone == e['old'] and norm(e['old']) in norm(new or ''):
@@ -717,12 +720,13 @@ def verify():
             if e['result'] != 'not applied':
                 if e['mode'] == 'line_cell':
                     L = text.split('\n'); idx = [i for i, l in enumerate(L) if l.startswith(e['prefix'])]
-                    ok = len(idx) == 1 and new in L[idx[0]] and (e['old'] in new or e['old'] not in L[idx[0]])
+                    ok = len(idx) == 1 and new.strip(' |') in L[idx[0]] and (e['old'] in new or e['old'] not in L[idx[0]])
                     if not ok: fails.append(('cell', key, e['item']))
                     line = idx[0] + 1 if idx else '?'
                 elif e['mode'] == 'line_append':
                     L = text.split('\n'); idx = [i for i, l in enumerate(L) if l.startswith(e['prefix'])]
-                    if not (len(idx) == 1 and L[idx[0]].endswith(new)): fails.append(('append', key, e['item']))
+                    rx = re.escape(new).replace(re.escape(TIME), r'\d{2}:\d{2}') + r'$'
+                    if not (len(idx) == 1 and re.search(rx, L[idx[0]])): fails.append(('append', key, e['item']))
                     line = idx[0] + 1 if idx else '?'
                 else:
                     if new is not None and new != '':

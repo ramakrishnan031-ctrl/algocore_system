@@ -9,4 +9,5 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:32 IST | DRAFT | Section 6 (per-path value table; P01-S103 to P01-S108) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 7 (T-07, T-12, A02-03 code facts)
 01-Dec-2026 12:33 IST | DRAFT | Section 7 (T-07, T-12, A02-03 code facts; P01-S109 to P01-S117) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 8 (tick rounding and the two target formulas)
 01-Dec-2026 12:35 IST | DRAFT | Section 8 (tick rounding, two target formulas; P01-S118 to P01-S128) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 9 (configuration keys)
+01-Dec-2026 12:36 IST | DRAFT | Section 9 (configuration keys; P01-S129 to P01-S136) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 10 (inherited items)
 

@@ -189,3 +189,87 @@ interpretation rests on `strategies/schema.py` L25 and L152 to L158 (intent INTR
 **P02-S050** — CONFIRMED. L456 to L457.
 
 <!-- END OF BLOCK 2 -->
+
+---
+
+## Block 3 — P02-S051 to P02-S075
+
+**P02-S051** — CONFIRMED. L459 to L487; the test (L461) uses `qty_by_risk` only, before `min()` at L503.
+
+**P02-S052** — CONFIRMED. L489 to L496; comment L489 to L491 quoted exactly.
+
+**P02-S053** — CONFIRMED. L498 to L500 divides by `entry_price`.
+
+**P02-S054** — CONFIRMED. `git grep entry_offset_pct -- 'orders/*'` (mandatory exclusions) finds nothing; non-test
+`.py` hits are only the sizer, `signals/signal_processor.py` L1759 to L1796 and `strategies/schema.py` L82, L244 to
+L248; `_derive_prices` L1777 to L1784 applies the offset to the entry itself. Note (see omission O-02): the literal
+premise (`entry_price * (1 + entry_offset_pct)`) is performed nowhere, but the order placer does place the gate
+path's entry at a price other than the sized one (FIX-025, `orders/order_placer.py` L905 to L914; A10's file,
+interface only).
+
+**P02-S055** — CONFIRMED. L493 to L496 (`margin_per_share > 0` guard; a float division by an exact 0 raises
+`ZeroDivisionError` before the guard); `core/config_loader.py` L270 to L289 (`min_allowed` at least 1.0) and L389 to
+L409. The live branch cannot give 0 or a negative leverage either (L399 gives a positive value or 1.0).
+
+**P02-S056** — CONFIRMED. L502 to L512.
+
+**P02-S057** — CONFIRMED. With `qty_by_risk == qty_by_concentration < qty_by_capital` the first test fails and the
+`elif` (L506) is true; a three-way tie meets the first test (L504).
+
+**P02-S058** — CONFIRMED. L514 to L521.
+
+**P02-S059** — CONFIRMED. L523 to L539; no log call.
+
+**P02-S060** — CONFIRMED. L506 to L510 precede L523 to L539; `config/expected_managers.yaml` L231. Note: the same
+increment also counts calls that then fail at `ZERO_MULTIPLIER`, `REJECTED_LOT_SKEW`, `POSITION_VALUE_CAP` or
+`BELOW_MIN` (all after L510).
+
+**P02-S061** — CONFIRMED. L541 to L545.
+
+**P02-S062** — CONFIRMED. L546 to L601; quotes match (the "bare floats" quote spans L556 to L557, the "NOT reachable"
+quote L561 to L563). Note: the comment's premise (the allocator's 0.5 floor) is moot in the `main.py` build, where
+no performance weights reach the sizer (P02-S136); the WARNING needs a logger (L581).
+
+**P02-S063** — CONFIRMED. L602 to L605.
+
+**P02-S064** — CONFIRMED. L606 to L620; BUG-NI18 quote at L612.
+
+**P02-S065** — CONFIRMED. Re-derived by plain arithmetic: floor(100 x 0.3) = 30 (the float product is exactly 30.0);
+max(1, min(30, 200)) = 30; (30 // 50) x 50 = 0 (L639); 0 passes L656, skips L688 (`final_qty > 0` false), passes
+L723, and fails L754 (0 < 50): `BELOW_MIN`. Comment L549 to L551.
+
+**P02-S066** — CONFIRMED. `config/system_config.yaml` L238 to L240; with a multiplier m <= 1 and `raw_qty` >= 1,
+max(1, min(floor(raw x m), 2 raw)) <= raw, so L613 is never true; at raw 1, floor(0.5) = floor(0.7) = 0 is lifted to
+1, and at raw >= 2 the floored LOW or MEDIUM value is already >= 1. (The performance weight of 1.0 is checked at
+P02-S136.)
+
+**P02-S067** — CORRECTED. The first part holds: when the multiplier lowers the size, `constraint` keeps the rung
+from L504 to L512 (only L613 to L615 re-points it, and only upwards), and `effective_mult` is recorded only on the
+`ZERO_MULTIPLIER` route (L574). But "the reduction can be read only from `tier_weight_applied` and
+`perf_weight_applied`" is wrong for the sizer's breakdown: it also records `raw_qty` (L519) and `tiered_qty` (L634),
+whose difference shows the reduction directly, and the tier weight again under `tier_multiplier` (L520) and
+`tier_mult` (L635); the success reason also shows the tier and its weight (L789). On the `trades` row (P02-S145)
+`raw_qty` and `tiered_qty` are not stored, so there the reduction is visible only through the stored weights (and
+`qty` against the stored `qty_by_*` columns).
+
+**P02-S068** — CONFIRMED. L621 to L633; the comment quote is from L622 to L624.
+
+**P02-S069** — CONFIRMED. L634 to L636.
+
+**P02-S070** — CONFIRMED. `config/system_config.yaml` L220 (`enabled: true`) and L223 (`# flat_value_rs: 5000`,
+commented out); `main.py` L2855 to L2856.
+
+**P02-S071** — CONFIRMED. L638 to L639.
+
+**P02-S072** — CONFIRMED. L641 to L684; quotes from L648 to L649 and L652 to L655.
+
+**P02-S073** — CONFIRMED. Re-derived: 10,587 x 0.01 = 105.87; / 0.05 = 2,117.4; floor 2,117; 2 x 2,117 = 4,234;
+2 x 2,117.4 = 4,234.8, which the comment rounds to 4,235. With m <= 1, `final_qty` <= `tiered_qty` <= `raw_qty` <=
+`qty_by_risk` <= `max_single_order_qty` (L461), so L656 cannot be true. (With a 2x multiplier, 2 x floor(R x 0.01 /
+0.05) first exceeds 10,000 at R = 25,005, consistent with the comment's "about Rs25,000".)
+
+**P02-S074** — CONFIRMED. L686 to L705; no log call.
+
+**P02-S075** — CONFIRMED. L707 to L752; quotes from L710 to L711 and L715 to L720.
+
+<!-- END OF BLOCK 3 -->

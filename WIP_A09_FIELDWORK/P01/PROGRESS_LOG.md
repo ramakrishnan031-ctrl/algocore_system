@@ -18,3 +18,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:03 IST | CHECK | Block 3 (P01-S051 to P01-S075): 25 CONFIRMED | A09_P01_CHECK.md | Block 4 (P01-S076 to P01-S100)
 01-Dec-2026 13:03 IST | CHECK | Block 4 (P01-S076 to P01-S100): 22 CONFIRMED, 3 CORRECTED (S087, S092, S100) | A09_P01_CHECK.md | Block 5 (P01-S101 to P01-S125)
 01-Dec-2026 13:04 IST | CHECK | Block 5 (P01-S101 to P01-S125): 22 CONFIRMED, 3 CORRECTED (S103, S120, S122) | A09_P01_CHECK.md | Block 6 (P01-S126 to P01-S150)
+01-Dec-2026 13:05 IST | CHECK | Block 6 (P01-S126 to P01-S150): 25 CONFIRMED; section 10 table checked against the records | A09_P01_CHECK.md | Block 7 (P01-S151 to P01-S157), drafter points (a)-(c), omissions, totals

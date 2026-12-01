@@ -375,4 +375,76 @@ Helper working file under the D-44 working method; not a project record. The che
   L3061-3087 passes no `rr_ratio`; comments L2870-2871, L3164-3165 quoted correctly.
 - **P01-S125** | CONFIRMED | `orders/order_placer.py` L4387-4389, L933-935; processor targets at L1456, L2261, L2558.
 
+### Block 6: P01-S126 to P01-S150 (sections 8 to 11.1)
+
+- **P01-S126** | CONFIRMED | (a) schema L95, L229-234 and formula B (`orders/price_math.py` L113-116); (b) algebra: with
+  A = e + (e - s) r and B = f + (f - s) r for a LONG with e, f above s, B - A = (f - e)(1 + r), 2.5 (f - e) at r = 1.5;
+  (c) the guard exists only in `_derive_target` (L1945); (d) formula B has no method switch. Logging of the difference:
+  `orders/order_placer.py` L2880-2881 and the INFO log L2883-2894.
+- **P01-S127** | CONFIRMED | `orders/shadow_tracker.py` L813-861 (ATR mapped at L826-827 and L845-846, `sl = entry_price`
+  at L832, twice the distance at L857-859, no ZERO_SL, buffer or guard); docstring L821-822; L666-668 and L327;
+  constructor parameter `strategies` default `None` (L128, stored L144); `main.py` L2946-2958 passes no `strategies` and no
+  other non-test line sets it (grep); A02 T-14's A11 row records the same.
+- **P01-S128** | CONFIRMED | `signals/signal_processor.py` L1836-1839, L1924-1936; `orders/shadow_tracker.py` L848-853;
+  `capital/kill_switch.py` L1381-1383.
+- **P01-S129** | CONFIRMED | Read locations, schema defaults, validators and committed counts verified against
+  `signals/signal_processor.py`, `strategies/schema.py` and all 16 files (direction LONG 10 and SHORT 6; LIMIT 16; offsets
+  0.001 in 13 and 0.002 in 3; `sl_pct` 0.008 in 2, 0.01 in 7, 0.012 in 2, 0.015 in 2, 0.02 in 3; bounds 0.003 and 0.05 in
+  13, 0.005 and 0.08 in 3; gap buffer 0.3 in 4; RISK_REWARD 16; `tgt_pct` 0.0 in 16; ratio 1.5 in 16; pullback true 6 and
+  false 10; multipliers 1.5 and 2.5 in 13, 2.0 and 3.0 in 3). Note: the reject and warning texts also read
+  `entry_offset_pct` and `entry_method` (L1794-1795), `sl_min_pct` (L1854) and `sl_max_pct` (L1864); not material.
+- **P01-S130** | CONFIRMED | Every cell re-read in the 16 files (line spans, direction, `enabled`, offset, `sl_pct`,
+  bounds, gap-buffer lines, pullback flag); the closing sentence (LIMIT, FIXED_PCT, RISK_REWARD, 0.0, 1.5 everywhere;
+  DELIVERY for the three positional files) holds.
+- **P01-S131** | CONFIRMED | Follows from P01-S129, S130, S062 and S110 as checked.
+- **P01-S132** | CONFIRMED | `main.py` L3593, L3594, L3610, L2321, L3616; `core/config_loader.py` L572, L575, L609-614,
+  L1153, L1211; constructor L177, L178, L188, L190; `core/market_windows.py` L23, L52; `config/system_config.yaml` L344-353
+  (no `atr_fallback_mode`), L348, L540, L28; L1745-1746, L1881.
+- **P01-S133** | CONFIRMED | `core/config_loader.py` L1182 (`retest_sl_buffer_pct: float = 0.3`), absent from
+  `config/system_config.yaml` (grep); `sr_detector/zone_builder.py` L74, `sr_detector/flags.py` L42, L180, L185; `main.py`
+  L3610. A02 K-22 (ISSUE), A08 RT-32 (MATCH) and A08-AP-44 ("three stop-buffer keys for one formula") as cited; A08-29 is
+  "A08-Q-23: one stop buffer shared by the entry and the exit", OPEN / not established (A08 RECONCILED TOPIC RECORD).
+- **P01-S134** | CONFIRMED | Loader L346, L357-363; L350, L365-372; L351, L374-380; committed L204, L205, L206; `main.py`
+  L3021, L3029, L3030, L3829-3830, L3084, L2250; constants used at `orders/order_reconciler.py` L3297, L3314,
+  `orders/eod_squareoff.py` L1543, `orders/order_reconciler.py` L2324, `orders/structure_exit_manager.py` L438,
+  `scripts/t2_cnc_gtt_realtest.py` L275; defaults of unconstructed classes `orders/breakeven_manager.py` L80 and
+  `orders/sl_breach_monitor.py` L51.
+- **P01-S135** | CONFIRMED | Grep for `gap_window`, `default_tick`, `reanchor`, `re_anchor`, `circuit_margin` over the loader
+  and `config/system_config.yaml`: none; `position_sizing` L219, `min_tick_size: 0.05` L229; A04 CG-12 calls it "a
+  different purpose".
+- **P01-S136** | CONFIRMED | No runtime configuration snapshot is cited or needed; correctly UNKNOWN / NOT ESTABLISHED.
+- **P01-S137** | CONFIRMED | A01 C36d names four private members (`main.py` L3034, L3346, L3389, L3639); L3034 and
+  L3639 as stated; `capital/risk_engine.py` L194. Note: the conclusion about the GTT legs holds independently of
+  `_resolve_tick`, because `_safe_tick` itself returns `DEFAULT_TICK` unless the tick is above 0 (`orders/cnc_gtt.py`
+  L231-232).
+- **P01-S138** | CONFIRMED | `broker/zerodha_adapter.py` L121, L1397-1406; A04 OA-36 (MATCH) as cited.
+- **P01-S139** | CONFIRMED | As P01-S009 to S014 and S120 (with the corrections recorded there); CG-12's INTERPRETATION is
+  left as A04's.
+- **P01-S140** | CONFIRMED | A05 XC-04's owner cell names "A09 (`DEFAULT_TICK`)"; its code path cites the two constant
+  calls at `orders/eod_squareoff.py` L1542-1544 and `orders/order_reconciler.py` L2323-2325.
+- **P01-S141** | CONFIRMED | Each listed behaviour as checked in P01-S011, S017, S026, S049, S070, S079, S089. Note: the
+  retest path's structure stop and estimate are not covered (section 3, O-03).
+- **P01-S142** | CONFIRMED | Grep: none of `v3_sl`, `v3_tgt`, `v3_rr`, `gate_rr` in `signals/signal_processor.py`; A07 HG-06
+  point (e) reads "The module has two side parsers: `_is_long` strips spaces, the proximity rule's test (L88) does not".
+  Note: further private side parsers exist outside A09's files (section 3, O-08).
+- **P01-S143** | CONFIRMED | L1932-1936; L1459, L2265, L2560; `orders/order_placer.py` L1014
+  (`tgt_risk_reward_applied=tgt_risk_reward`); the alert prints prices and a stop-distance percentage, no ratio
+  (L537-542).
+- **P01-S144** | CONFIRMED | As P01-S036 to S038 and S044; A07 HG-28 (MATCH; owner A07, A09 for the margin).
+- **P01-S145** | CONFIRMED | As P01-S057, S083 to S093; A07 RP-09's result, owners and A07-SP-167 are left as A07's.
+- **P01-S146** | CONFIRMED | As P01-S051 and S037; A07 RP-16 (MATCH; owners A07, A09, A10).
+- **P01-S147** | CONFIRMED | Tier to the sizer (L1118), score to the alert (L1374); `_derive_prices` takes neither.
+- **P01-S148** | CONFIRMED | As P01-S103 (gate row) and S105.
+- **P01-S149** | CONFIRMED | As P01-S094 to S102 and S133; A08-29 is not answered.
+- **P01-S150** | CONFIRMED | Correctly UNKNOWN / NOT ESTABLISHED.
+
+Section 10 table (not a numbered statement): every "Its record, as written" cell was compared with the record and is
+accurate: A01 C36d (AUDIT, "ISSUE (minor; a design coupling)"; owner "A01 wiring; A04, A14 and A09 for the attributes");
+A04 OA-36 (MATCH; A04); A04 CG-12 (ISSUE (minor); A04, A09, A10, A11, A12); A05 XC-04 (ISSUE (minor), with a MATCH part;
+A05, A04, A06, A09, A10 to A13, A19); A06 WA-07 (ISSUE, with MATCH parts; A06, A03, A07 to A10, A05); A07 HG-06 (ISSUE
+(minor, latent), with MATCH parts; A07, A02, A18); A07 HG-07 (ISSUE (minor), with a MATCH part; A07, A18); A07 HG-28
+(MATCH; A07, A09); A07 RP-09 (ISSUE, two ISSUE parts; A07, A09, A06 and A09, A10); A07 RP-16 (MATCH; A07, A09, A10); A07
+RP-18 (MATCH; A07, A09); A07 EG-24 (MATCH at the interface; A06, A07, A09, A10); A08 RT-32 (MATCH, A08's side; A08 with A06,
+A09, A10 at the interface). No ID, owner, classification, treatment or status is changed by the draft.
+
 <!-- CHECK-CONTINUES -->

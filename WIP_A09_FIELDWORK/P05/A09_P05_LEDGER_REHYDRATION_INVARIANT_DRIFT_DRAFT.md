@@ -252,4 +252,106 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 2 -->
 
+## 3. Ledger writes (`_write_ledger`, L2520-2574): entry types, fields, ordering, failure handling
+
+- **P05-S024** | FACT | `_write_ledger` is recorded at P04-S027 (fifteen columns, one INSERT inside
+  `self._store.transaction()`, the telemetry count after the commit, log and re-raise on any exception; the P04 CHECK
+  corrects its line references). This part adds: the fund manager is the only writer of `fm_ledger` (grep: the one
+  non-test `INSERT INTO fm_ledger` is L2555) and it never updates or deletes a row (P04-S121); the store's
+  `transaction()` opens `BEGIN IMMEDIATE`, commits on success, and on any exception rolls back and re-raises
+  (`core/state_store.py` L505-543). Evidence: the lines named; grep for `fm_ledger` in non-test Python files.
+- **P05-S025** | FACT, INTERPRETATION | FACT (ordering and stamps): `ledger_id` is `INTEGER PRIMARY KEY AUTOINCREMENT`
+  (`core/schema.sql` L519); every writer calls `_write_ledger` while holding `self._lock` (P04-S022), with `ts =
+  now_ist().isoformat()` (for example L466, L1437), an aware IST time with the fixed offset +05:30
+  (`core/time_authority.py` L59, L94-99); every row carries the instance's `session_id`, `"fm_"` plus 12 hex
+  characters set once in the constructor (L356-358, L2566); the stored `date` column is `substr(ts, 1, 10)`
+  (`core/schema.sql` L541). INTERPRETATION: within one process, `ledger_id` order is the order in which the fund
+  manager made its mutations, and `session_id` separates processes; ordering across processes rests on
+  `ledger_id` too, since each process starts after the previous one ends (A01's single-instance lock, not examined
+  here). Evidence: the lines named.
+- **P05-S026** | FACT | The nine writer sites and the identifiers each row carries (checked at each call):
+
+| Entry type (method, lines) | `reservation_id` | `signal_id` | `trade_id`, `direction` |
+|---|---|---|---|
+| INIT (`initialize`, L468-476) | — | — | — |
+| RESERVE (`reserve`, L584-595) | new ID (L592) | caller's (L591) | — |
+| RELEASE (`release`, L658-669) | the ID (L666) | the record's (L665) | — |
+| RELEASE (`release_slm_buffer`, L727-737; no caller, P04-S051) | the ID (L734) | — | — |
+| TOP_UP (`top_up_reservation`, L838-849) | the ID (L846) | the record's (L845) | — |
+| COMMIT (`commit_to_used`, L954-968) | the ID (L962) | the record's (L961) | — |
+| RELEASE_USED (`release_used`, L1300-1320) | — | — | both (L1311, L1316) |
+| SYNC (`sync_from_broker`, L1438-1446) | — | — | — |
+| RESET_PNL (`reset_daily_pnl`, L1702-1711) | — | — | — |
+
+  So a reservation's chain, read by `reservation_id`, can hold only RESERVE, TOP_UP, RELEASE and COMMIT rows;
+  RELEASE_USED rows never join a chain and reach a reservation only through `trade_id` and
+  `trades.reservation_id` (the store's route for COMMIT margins, P04-S090). The other columns of each row are at
+  P04-S029 (SYNC at P05-S012, INIT at P05-S001). Evidence: the lines named.
+- **P05-S027** | HISTORICAL, FACT, INTERPRETATION | HISTORICAL: the write-ahead promise: FM10: "If the app crashes
+  between the INSERT and the bucket update, rehydrate replays fm_ledger to rebuild in-memory state" (L25-30);
+  `_write_ledger`'s docstring: "If this INSERT succeeds and the mutation crashes before completing, rehydrate (B.2)
+  replays fm_ledger rows to rebuild in-memory state" (L2541-2546); the schema banner says the same
+  (`core/schema.sql` L509-512). FACT: the replay applies only the RESERVE and COMMIT rows of the chains of trades that
+  are OPEN or PARTIAL at the restart, and the day's RELEASE_USED P&L; INIT, SYNC, RESET_PNL, TOP_UP and RELEASE rows,
+  and the chains of trades in any other status, are never applied, and the in-memory state is rebuilt on a new seed
+  read from the broker (section 4). INTERPRETATION: the write-ahead order guarantees a replay after a crash between
+  the INSERT and the in-memory change only for a RESERVE or COMMIT of a trade that is OPEN or PARTIAL at the restart
+  (and for a RELEASE_USED P&L of the same day); for every other row it is the re-seed, not the row, that decides the
+  state after a restart (P04-S102, P04-S124 for reservations of trades that are not open). Evidence: the lines named;
+  L1767-1893, L1967-2146.
+- **P05-S028** | FACT, INTERPRETATION | FACT: no ledger row is written for the rehydrate's carry lift, for Phase 2's
+  re-addition of the day's P&L, for a replayed reservation or commit, or for a restored reservation (L1767-1893 and
+  L1967-2146 contain no `_write_ledger` call; P04-S028 for the restore). INTERPRETATION (arithmetic): after a boot
+  with seed 10,000 and a positional carry of 907.02, `_total` is 10,907.02 while the ledger's last total-bearing row is
+  the INIT row with 10,000; the carry first appears in the ledger as part of the next SYNC row's `balance_before`
+  (P05-S012), and never on a day without a SYNC row (a start at or after 09:15, P05-S020). A reader rebuilding the
+  total from the ledger alone therefore misses the carry. Evidence: the lines named.
+- **P05-S029** | FACT, INTERPRETATION | FACT (interface; the readers are other topics'): the non-test readers of
+  `fm_ledger` outside the fund manager, by what they take from the rows the fund manager writes:
+
+| Reader (file, line) | What it reads | Owner |
+|---|---|---|
+| `core/state_store.py` L1252-1278 `sum_fm_ledger_margin_delta` | signed sum of a chain's `margin_delta` (reconciler check 7) | A03 (method); A12 (caller) |
+| `core/state_store.py` L1281-1298 `get_reservation_id_for_signal` | latest RESERVE row's ID for a signal | A03 |
+| `core/state_store.py` L2612-2645 `get_fm_ledger_for_date` | every row of a date, by `ts` then `ledger_id` (`reports/daily_report.py` L125; `reports/daily_trade_review.py` L2417) | A03; A15 |
+| `core/state_store.py` L2647-2680 `get_daily_realized_net_pnl` | sum of a date's `pnl_delta` (RELEASE_USED and RESET_PNL) | A03 |
+| `core/state_store.py` L2682-2722 `get_entry_commit_margin` | COMMIT rows of a trade's reservation (P04-S090) | A03 |
+| `core/state_store.py` L2724-2746 `get_day_opening_capital` | first INIT row's `balance_after` by `ts` (`scripts/healthcheck_server.py` L215; `scripts/system_manager.py` L156) | A03; script owners |
+| `ops_dashboard/backend/readers/db_reader.py` L373; L454; L472-479 | first INIT `balance_after` (opening capital); latest INIT or SYNC `balance_after` (live total); the day's SYNC count | A15 |
+| `reports/daily_trade_review.py` L1042, L2169; L1045, L2172; L2179 | first INIT `balance_after`; sum of RELEASE_USED `pnl_delta`; `MAX(balance_after)` of the day as "peak" | A15 |
+| `scripts/preflight/checks/engine.py` L120 | first INIT `balance_after` | script owner |
+| `scripts/eod_broker_reconcile.py` L450 | latest row's `balance_after` as the total (P04-S030) | script owner |
+
+  INTERPRETATION: the INIT row's `balance_after` is the seed, that is broker net minus Σ in live mode (P05-S001,
+  P05-S003): on a day with a positional carry the "opening capital" these readers take is lower than the fund
+  manager's total by the carry, and the dashboard's "latest INIT or SYNC" figure rises by the carry at the 09:15 SYNC
+  row even when broker net has not changed (a SYNC row's balances include the carry, P05-S012); `MAX(balance_after)`
+  over a day mixes totals, bucket availabilities and the RESET_PNL row's P&L figure (P04-S030). The meanings are this
+  part's; the readings are their owners' (pointers; A03 Q-19 for the INIT ordering). Evidence: the lines named; grep
+  for `fm_ledger` in non-test Python files.
+- **P05-S030** | FACT, INTERPRETATION, HISTORICAL | FACT: `_today_release_used_pnl_rows` selects with `ts >= ?` on
+  the text column (L1931), with the floor built as `now_ist()` at midnight, `.isoformat()` (L1772-1774, L1958-1961;
+  `main.py` L2750-2752). INTERPRETATION: with every row written by `now_ist().isoformat()` in the one fixed offset
+  (P05-S025), the text order follows the time order, including rows whose microseconds are zero and whose text is
+  therefore shorter (the "+" that follows the seconds sorts before the "."); a row written with another format would
+  break this, and no other writer exists (P05-S024). HISTORICAL: the dashboard's docstring states that `fm_ledger.ts`
+  "is a uniform ISO-8601 IST string (single +05:30 offset, fixed width) ... verified across all 58 production INIT
+  rows" (`ops_dashboard/backend/readers/db_reader.py` L355-358), a runtime claim; "fixed width" does not hold for a
+  time whose microseconds are zero. Evidence: the lines named.
+- **P05-S031** | FACT | Failure handling at each writer: the INSERT's exception is logged by `log_exception` (an
+  `sqlite3` error, not a `TradingSystemError`, at ERROR with its traceback; `core/logger.py` L316-338) and re-raised
+  (L2572-2574); the store has rolled the transaction back (P05-S024); each caller then skips its in-memory change
+  (P04-S028). At the INIT row this leaves `_initialized` False and the exception leaves `main.py` L2761, which has
+  no local `try` (A01's route); at the SYNC row see P05-S022; at the lifecycle rows see P04-S028, P04-S041, P04-S097.
+  Evidence: the lines named.
+- **P05-S032** | FACT, INTERPRETATION | FACT (A03 H-04 and Z-01, ledger side): the fund manager only appends; the
+  retention script deletes rows older than 365 days (`scripts/db_retention.py` L59, L69; P04-S121; A03's), and no
+  trigger prevents it (A03 H-04). The fund manager's own reads that need old rows are the replay's chain and
+  reservation lookups (L2002, L2011-2022), the restore's RESERVE read (L2259-2266), the commit-row test (L2230-2234)
+  and, through the store, the committed-margin and signal lookups. INTERPRETATION: any trade whose chain is older than
+  365 days and still open loses its replay (P05-S048); the lifecycle effects are at P04-S121. Evidence: the lines
+  named; A03 AUDIT H-04, Z-01.
+
+<!-- END OF SECTION 3 -->
+
 <!-- DRAFT-END -->

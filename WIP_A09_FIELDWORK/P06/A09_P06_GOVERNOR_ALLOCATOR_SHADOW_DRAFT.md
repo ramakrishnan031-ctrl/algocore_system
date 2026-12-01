@@ -692,7 +692,7 @@ simulated columns are filled only by its UPDATE. Evidence: `core/schema.sql` L95
 `set_shadow_engine` method or call exists anywhere: the docstring line L14 is the only occurrence of that name in the
 repository, tests and documents included. `main.py` never mentions the module; its tick dispatcher calls
 `candle_store.on_tick` and `shadow_tracker.on_tick` only; `SignalProcessor` has no shadow-engine parameter or
-attribute. The other non-test references to `shadow_trades` are `scripts/eod_cleanup.py` L190 to L202 and L255 to L262
+attribute. The other non-test references to `shadow_trades` are `scripts/eod_cleanup.py` L192 to L204 and L255 to L266
 (rows deleted as children of pruned `signals` rows), `scripts/backup_restore_drill.py` L66 (a table list),
 `core/migrations.py` L40 and L117 to L118 (the v26 table-rebuild list), the schema itself and legacy documents; the
 module file is also listed in `core/evidence_artefact_manifest.txt` L33 (a file list). No report reads the table.

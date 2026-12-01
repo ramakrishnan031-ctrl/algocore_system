@@ -254,6 +254,127 @@ CONFIRMED. Every cell of the summary table was read against P07-S003 to P07-S009
 The "256 line assertions and two absence checks" are P07-S001's. The P07 check independently asserted 271 entries, and
 all hold (P07 CHECK L37-42). P07-S010 to P07-S014 and P07-S059 hold as cited.
 
+### STUDY 10 (wiring, threads, locks, clocks, failure, missing or invalid data, restart)
+
+CONFIRMED, with three corrections:
+- **Threads:** five workers, the gate-release pool of two (P06-S030), the retest thread, A10's and A12's threads, the 09:15 thread and the bus.
+- **Locks:** P04-S021, P04-S022 and P04-S024; C.1 with the daily-loss exception (P04-S096 as corrected, P04-S138); P03-S152.
+- **Failure routes:** with P04-S041 as corrected and P05-S095.
+- **Restart:** P05-S094.
+
+Corrections:
+- **10-1 (minor, wrong recipient).** Under "Wiring". `perf_weights` is a parameter of the signal processor, not of the sizer (P06-S062: "`main.py` passes no `perf_weights` (L3575 to L3623)" to the processor).
+  - Old: "and passes no `perf_weights` and no broker adapter to the sizer".
+  - New: "and passes no `perf_weights` to the processor and no broker adapter to the sizer".
+- **10-2 (minor, label).** Under "Clocks". P07-S019 is an INTERPRETATION.
+  - Old: "the signal's age enters no A09 decision, and on the resume paths no age test precedes the A09 steps (P07-S018, P07-S019)."
+  - New: "INTERPRETATION: the signal's age enters no A09 decision (P07-S019); FACT: on the resume paths no age test precedes the A09 steps (P07-S018)."
+- **10-3 (minor, label).** Under "Missing or invalid data". That the two zeros cannot be told apart is an INTERPRETATION in P05-S006 and P05-S093; only the raise for malformed data is FACT.
+  - Old: "FACT: a zero or absent broker funds value is not told apart from a valid zero, and a malformed one raises (P05-S006, corrected at check; P05-S093, added at check); a cache miss keeps lot size 1 silently (P02-S030);"
+  - New: "INTERPRETATION: a zero or absent broker funds value cannot be told apart from a valid zero (P05-S006, corrected at check; P05-S093, added at check). FACT: a present but malformed funds value raises (P05-S093, added at check); a cache miss keeps lot size 1 silently (P02-S030);"
+
+### STUDY 11 (values handed to A10, A11, A12, A13, A18)
+
+CONFIRMED in substance, with three minor pointer corrections. Three rows name `orders/price_math.py` helpers whose callers
+are recorded in statements the rows do not cite. The facts hold: P01-S014, P01-S018, P01-S021, P01-S023, P01-S027 and
+P01-S033 name those callers. P01-S052 refers to the importer table above it (P01 section 1.14) without naming the
+helpers.
+- **11-1.** A10 row.
+  - Old: "P01-S103, P01-S119, P01-S122, P01-S124, P01-S051, P01-S052; P02-S144".
+  - New: "P01-S103, P01-S119, P01-S122, P01-S124, P01-S051, P01-S052, P01-S018, P01-S027, P01-S033; P02-S144".
+- **11-2.** A11 row.
+  - Old: "P01-S033, P01-S035, P01-S052, P01-S053; P04-S112".
+  - New: "P01-S014, P01-S021, P01-S023, P01-S027, P01-S033, P01-S035, P01-S052, P01-S053; P04-S112".
+- **11-3.** A12 row.
+  - Old: "P01-S006, P01-S027; P04-S030".
+  - New: "P01-S006, P01-S027, P01-S033; P04-S030".
+
+The closing FACT and INTERPRETATION sentences are CONFIRMED.
+
+### STUDY 12 (documents, legacy records, tests; intent sources and conflicts)
+
+CONFIRMED. Each bullet of 12.1 matches its part statements and points: P01-S003, S004, S006, S031, S032, S039, S045,
+S102, S107; P02-S177, S187, S189, S191; P03-S139, S149, S096; P04-S030, S051, S052, S101, S102, S104; P05-S010, S023,
+S033, S039, S064, S073; P06-S026, S060, S063, S070, S119, S123, S124, S129; P07-S026, S027.
+- **12.2:** matches P07-S037 to P07-S047:
+  - 474 files and six root documents;
+  - 60 names;
+  - 233 documents and 3,092 hit lines;
+  - 90 test files, 44 of them dedicated.
+- **12.3:** each conflict is stated side by side and none is resolved. The labels hold: HISTORICAL for the intent sources; INTERPRETATION for the 2026-04-17 date, as P07-S041's corrected text labels it.
+
+### STUDY 13 (inherited items)
+
+CONFIRMED, with corrections of wording:
+- **Tables:** the script found the 13.2 and 13.3 tables identical, cell for cell (Primary and Check columns), to P07's Tables 3.1 and 3.2.
+- **13.1 and 13.4:** match P07-S032 to P07-S035 as corrected (13 of 76; 109 = 63 + 8 + 38; 12; 19 register rows; 63 rows = 16 + 47 holding 50 records) and P07-S058.
+- **13.5:** matches P06-S036, P06-S122, P06-S127, P07-S036, D-44 P3 and P4.
+
+Corrections:
+- **13-1 (minor, D-17).** Three cells cite CHECK notes, which will not be kept: 13.2, A01 C36d and A03 R-05; 13.3, A06-09. Replacement text is in section 4, doubt 1.
+- **13-2 (minor, D-17).** In 13.3, first paragraph.
+  - Old: "P01-S110's wording ("agrees with A02 T-07's own INTERPRETATION") was flagged at the P01 check as readable as a confirmation, and this STUDY states the point neutrally (section 3.7)."
+  - New: "the A09-side reading of T-07 is set beside A02 T-07's own INTERPRETATION, unchanged, without confirming it (section 3.7; P01-S110)."
+  - If Claude adopts the rewording of P01-S110 proposed in section 5, no other change is needed.
+- **13-3 (minor, completeness against the direction, section 3, A07).** In 13.5, the D-44 P3 bullet.
+  - Old: "A07 IC-011 is not closed by D-44 (D-44; P06-S115)."
+  - New: "A07 IC-011 is not closed by D-44, and A07 XS-17, the records observation on the same owner cells, is unchanged (D-44; P06-S115; P07 Table 3.3)."
+
+### STUDY 14 (cross-topic boundaries and handoffs)
+
+CONFIRMED, with one correction:
+- **The PLACEMENT_FAILED point** is stated once, as an OPEN QUESTION between A06 and A09 under D-44 P1 and P5, not decided. It matches P02-S183, P03-S145 and both checks, and it is put as A09-Q-04.
+- **The other bullets** match their statements. The A06 bullet's private reads: P03-S101, P03-S121, P03-S134; the doubled prefixes: P01-S068, P01-S113; P02-S110.
+- **14-1 (minor, code path).** In the PLACEMENT_FAILED bullet. Re-read in the code: the per-strategy cap and the direction rule are called inside `portfolio_lock` but before the `try ... except BrokerError` that wraps `approve` (`signals/signal_processor.py` L1311-1313 against L1314-1322; L2141-2143 against L2144; L2477-2479 against L2480). P03-S100 says the same ("a store or fund-manager exception inside `portfolio_lock` propagates to the path's outer handler"). The outcome, PLACEMENT_FAILED, is unchanged.
+  - Old: "FACT: a `ValueError` raised by the sizer (for example for an empty retest tier) and any exception raised inside the risk engine or the processor's two A09 rules leave the call sites' `try`, which catches only `BrokerError`, and each path's outer handler records the signal `PLACEMENT_FAILED`, not as a rejection"
+  - New: "FACT: a `ValueError` raised by the sizer (for example for an empty retest tier) and any exception raised inside the risk engine pass through the call sites' `try`, which catches only `BrokerError`; the processor's two A09 rules are called outside that `try` and catch nothing, so their exceptions propagate too; each path's outer handler records the signal `PLACEMENT_FAILED`, not as a rejection"
+  - The citations that follow stay as written.
+
+### STUDY 15 (points for the AUDIT; what cannot be established)
+
+CONFIRMED, with these corrections:
+- **15.1:**
+  - The three table-based blocks are identical to the parts' tables (section 3.3).
+  - The statement-based rows were read against P02-S177 to S187, P03-S139 to S147, P06-S119 to S124, S126, S127 and P07-S056 (points 7 and 8), and each row summarises its statement faithfully. Examples: AP-25 keeps P02-S181's OPEN FOR RAMA candidate; AP-33 and AP-37 keep the OPEN QUESTIONs of P03-S140 and P03-S144.
+  - Each mapping in the list of facts added at check was checked and fits its point.
+- **15.2:** every UNKNOWN row cites the statements whose UNKNOWN it states, and its "evidence that would settle it" column is evidence, not a recommendation.
+- **15-1 (minor, an inaccurate note).** P01-S164 to P01-S166 are not named in any row, and P03-S151 and P07-S058 bear on no point.
+  - Old: "Facts added at the parts' checks that bear on these points (the P01 and P05 additions are already named in their rows):"
+  - New: "Facts added at the parts' checks that bear on these points (the P01 additions P01-S158 to P01-S163 and the P05 additions are already named in their rows; P01-S164 to P01-S166, P03-S151 and P07-S058 are context or records only and bear on no point):"
+- **15-2 (minor, traceability).** The pointers to add to U-04, U-15, U-19, U-22 and U-23 are in section 3.4.
+
+### STUDY 16 (draft questions for Rama)
+
+CONFIRMED in substance:
+- **A09-Q-01 to Q-14** each state the facts they rest on, with no answer preselected, and each is OPEN FOR RAMA.
+- **Not re-asked:** A01-12 (P05-S083; the instruction at P07-S056 point 8) and A08-29.
+- **A06-09 is kept OPEN without a question,** as D-44 P2 decides.
+- **RP-09** is not asked (D-44 P4).
+- **A05-55's OPEN answer of 17-Nov-2026** matches the register (L2944 onward) and P06-S114.
+- **Q-03** puts the `shadow_trades` question with paths and evidence and assigns nothing.
+- **Q-04** is the PLACEMENT_FAILED boundary.
+
+Corrections against the direction's section 6:
+- **16-1 (minor, D-17 and completeness).** In the preface.
+  - Old: "(assembly brief; P05-S083; P01-S149)". New: "(the direction's section 6, points 5 and 6; P05-S083; P01-S149)".
+  - After "RP-09 is settled by D-44 P4 and is not asked (section 13.5)." add: "The direction's focused questions 8 and 9 were decided at the first checkpoint (D-44 P1 and P3; A07 IC-011 is not closed), and its question 10, A07-33, is A07's records question, cited only (section 13.3)."
+- **16-2 (minor, the direction's point 1 asks what behaviour or incident Rama had in mind, if he remembers).** In A09-Q-01.
+  - Old: "Which capital metric did the note have in mind, and which measure of a strategy's daily result was the governor meant to use?"
+  - New: "If you remember, which capital metric, behaviour or incident did the note have in mind (if not, the history stays OPEN)? Separately: which measure of a strategy's daily result was the governor meant to use?"
+- **16-3 (minor, the direction's point 2: ask only if still material; evidence-based).** A03 P-28 (MATCH; A03 AUDIT L1784) records the lookup as matching the EOD11 intent source, which P07-S041's table also lists. Replace A09-Q-02's question cell with:
+  > Active reservations (focused question; A03 P-28): the ledger lookup by signal returns the latest RESERVE row's ID whether or not a RELEASE or COMMIT row followed it, which A03 P-28 records as matching the EOD11 intent source ("the most recent RESERVE row with matching signal_id"), while the store docstring's word "active" is not a release check; the live-reservation counts include every record held in memory, among them records that no caller can release. If the AUDIT finds the intended meaning still material and not settled by these sources: what was an "active" reservation meant to include?
+
+  Add to its facts cell: "; P07-S041 (EOD11); A03 P-28".
+- **16-4 (minor; the finding is section 4, doubt 8 context).** In A09-Q-14.
+  - Old: "(A02 K-09's record should be checked first, so that the question is not put twice.)"
+  - New: "(A02 K-09 records the unwired keys as an ISSUE without a question to Rama ("Rama: not needed"), and its treatment is A02's batch T5, group G1; this question is about intent and changes nothing in K-09.)"
+
+### STUDY 17 (evidence index)
+
+CONFIRMED, with one correction. The 17.1 line counts match the code (section 2.7). The 17.2 statement ranges and counts
+match section 2.1. The line counts match the files except one:
+- **17-1 (minor).** P05 row, "Lines". Old: "990". New: "991" (`wc -l`; ASSEMBLY_NOTES gives 991).
+
 ## 2. The evidence files
 
 All results in this section come from scripts that parse every statement of the seven DRAFT, seven CHECK and seven

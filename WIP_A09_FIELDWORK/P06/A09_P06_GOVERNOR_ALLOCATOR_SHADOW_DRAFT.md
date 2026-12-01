@@ -403,3 +403,166 @@ fixed reason (P06-S015). A paused strategy's signals never reach screening, sizi
 paths. Evidence: P06-S010, P06-S012, P06-S018, P06-S039; `signals/signal_processor.py` L985 to L998.
 
 <!-- END OF SECTION 2 -->
+
+---
+
+## 3. The performance allocator (`capital/performance_allocator.py`) and the `perf_weights` wiring
+
+Part P02 records the sizer's side (P02-S061 to P02-S066, P02-S131, P02-S136, P02-S158, P02-S167; all confirmed in
+the P02 CHECK): the sizer applies `max(0.0, perf_weight)` and the processor always passes 1.0. This section adds the
+allocator itself and the allocator side of the wiring.
+
+### 3.1 Module, data class and constructor
+
+**P06-S047** — FACT. `capital/performance_allocator.py` has 174 lines. Its docstring names "FIX-132 Item 9", states
+the purpose "Compute per-strategy position-size multipliers from recent win rates, so outperforming strategies
+receive more capital than underperformers", and lists ten "Locked Design Decisions": PA1 "Standalone read-only module;
+no state mutations."; PA2 "win_rate = (CLOSED trades with net_pnl > 0) / (total CLOSED trades)."; PA3 "raw_weight =
+max(min_weight, min(max_weight, win_rate / avg_win_rate))."; PA4 "Normalized so weights average 1.0 (neutral: same as
+equal-weight baseline)."; PA5 "Fallback: < min_history_days days of CLOSED trades for a strategy → weight = 1.0."; PA6
+"Global avg_win_rate uses all strategies with sufficient history."; PA7 "Thread-safe: compute_weights() is pure;
+cached at session start in main.py."; PA8 "Weights never exceed max_weight, never go below min_weight (after
+normaliz.)."; PA9 "ConfigModel: CapitalAllocationConfig in config_loader.py."; PA10 "No DB writes; queries trades
+table (CLOSED status, net_pnl column)." Evidence: `capital/performance_allocator.py` L1 to L19.
+
+**P06-S048** — FACT. Imports: `annotations`, `dataclass`, `date` and `timedelta`, and `Any`, `Dict`, `List`,
+`Optional`, `Sequence` from `typing`; `Optional` is not used in the file (text search). Evidence:
+`capital/performance_allocator.py` L20 to L24.
+
+**P06-S049** — FACT. `_StrategyStats` is a frozen data class with `strategy: str`, `closed_trades: int`, `wins: int`,
+`trading_days: int` and `win_rate: float`. Evidence: `capital/performance_allocator.py` L27 to L33.
+
+**P06-S050** — FACT. `PerformanceAllocator.__init__(self, state_store, logger)` takes both arguments without
+defaults and keeps them as `_store` and `_log`. The class docstring's usage example builds
+`PerformanceAllocator(state_store, logger)`, calls `compute_weights` with lookback 10, history 5, weights 0.5 and 2.0,
+and shows `weights == {"momentum_long": 1.3, "mean_reversion_short": 0.7}`, "called once at session start".
+INTERPRETATION: the logger must accept `info(..., extra=...)` and `error(..., extra=...)`; a `None` logger would
+raise `AttributeError` at the first log call. Evidence: `capital/performance_allocator.py` L36 to L54, L90 to L93,
+L118 to L125, L153 to L156.
+
+### 3.2 `compute_weights`
+
+**P06-S051** — FACT. `compute_weights(strategy_names, lookback_days=10, min_history_days=5, min_weight=0.5,
+max_weight=2.0) -> Dict[str, float]`: (1) no names: `{}`; (2) `today = date.today()`,
+`since = (today − timedelta(days=lookback_days)).isoformat()`; (3) `stats = self._fetch_stats(list(strategy_names),
+since)`; (4) for each name, no stats, or `trading_days < min_history_days`, or `closed_trades == 0`: raw weight 1.0
+(comment "PA5 fallback"); otherwise the stats go to `sufficient`; (5) if `sufficient` is empty: INFO
+"performance_allocator.equal_weights" with `extra` `reason` "no_sufficient_history" and the names, and return 1.0 for
+every name; (6) `avg_win_rate` = the mean win rate of `sufficient`, replaced by 0.5 when `<= 0.0` (comment "avoid
+division by zero; fallback to 50%"); (7) each sufficient strategy's raw weight `max(min_weight, min(max_weight,
+win_rate / avg_win_rate))`; (8) `mean_w` = the mean of all raw weights, fallbacks included; normalised weight
+`w / mean_w`, or 1.0 each if `mean_w <= 0`; (9) re-clamp to `[min_weight, max_weight]` (comment "PA8"); (10) INFO
+"performance_allocator.weights_computed" with `lookback_days`, `avg_win_rate` (3 places) and the weights (3 places);
+return the re-clamped dict, keyed by every name passed. Evidence: `capital/performance_allocator.py` L56 to L126.
+
+**P06-S052** — FACT. The date comes from `datetime.date.today()`, the process's local calendar date, while the time
+authority's docstring says `now_ist()` "is the ONLY function any module should call to get the current time. No
+datetime.now() elsewhere." and the governor uses `today_ist()`. INTERPRETATION: if the process's local time zone is
+not IST, `since` can be one day off the IST date around midnight; the production host's time zone is UNKNOWN / NOT
+ESTABLISHED. Evidence: `capital/performance_allocator.py` L73 to L74; `core/time_authority.py` L94 to L99, L107 to
+L109; `capital/strategy_governor.py` L92 to L93.
+
+**P06-S053** — INTERPRETATION (arithmetic). The PA5 fallback weight 1.0 enters the normalisation, so whenever at least
+one strategy has sufficient history a fallback strategy ends at `1 / mean_w` (then clamped), not at 1.0, and after
+the re-clamp the mean is not always 1.0. Example: A with 9 wins of 10 and B with 1 of 10 (both with enough trading
+days), C without enough history: `avg_win_rate` 0.5; raw A 1.8, B 0.2 raised to 0.5, C 1.0; `mean_w` 1.1; normalised
+A 1.636, B 0.455 raised again to 0.5, C 0.909; final mean 1.015. PA4 ("average 1.0") and PA5 ("weight = 1.0") do not
+hold as stated in such a case. Evidence: `capital/performance_allocator.py` L12 to L13, L84, L104 to L116;
+arithmetic.
+
+**P06-S054** — INTERPRETATION (arithmetic). With exactly one strategy with sufficient history, `avg_win_rate` is its
+own win rate and its raw weight is 1.0 whatever that rate is. When every sufficient strategy has zero wins,
+`avg_win_rate` becomes 0.5 and each raw weight is the floor 0.5; normalisation then turns them back to 1.0 if no
+fallback strategy is present, or, with one fallback strategy beside two such strategies, to 0.75, 0.75 and 1.5 for
+the fallback. The weighting separates strategies only among two or more with sufficient history. Evidence:
+`capital/performance_allocator.py` L96 to L116; arithmetic.
+
+**P06-S055** — INTERPRETATION. No parameter is checked: with `min_weight` above `max_weight` every re-clamped weight
+equals `min_weight` (1.5 and 1.2 give 1.5 for all, except the all-fallback return of 1.0); a `min_history_days` of 0
+or below makes every strategy with a closed trade sufficient; a negative `lookback_days` puts `since` in the future, so
+no row is read and every strategy falls back. Evidence: `capital/performance_allocator.py` L56 to L63, L83, L102,
+L113 to L116; arithmetic.
+
+**P06-S056** — FACT. The module writes nothing (no INSERT, UPDATE or DELETE), keeps no state between calls other than
+the store and the logger, and has no cache; PA7's "cached at session start in main.py" has no counterpart in
+`main.py`, which never mentions the module. Evidence: `capital/performance_allocator.py` (whole file); `git grep
+performance_allocator main.py`.
+
+### 3.3 `_fetch_stats`
+
+**P06-S057** — FACT. The query: `SELECT strategy, COUNT(*) AS closed_trades, SUM(CASE WHEN net_pnl > 0 THEN 1 ELSE 0
+END) AS wins, COUNT(DISTINCT DATE(exit_time)) AS trading_days FROM trades WHERE status IN ('CLOSED', 'CLOSED_MANUAL')
+AND net_pnl IS NOT NULL AND DATE(created_at) >= ? AND strategy IN (<one ? per name>) GROUP BY strategy`, with the
+parameters `(since, *strategy_names)`. Any exception: ERROR "performance_allocator.fetch_failed" with `extra`
+`error`, and `{}` is returned. Each row is turned into a dict; the three counts become `int` (None as 0) and
+`win_rate = wins / closed` (0.0 when `closed` is 0). Evidence: `capital/performance_allocator.py` L130 to L174.
+
+**P06-S058** — INTERPRETATION (SQLite behaviour checked). The population is the strategy's trades in a closed status
+with a non-NULL `net_pnl` whose row was created on or after `since`, with no upper bound (trades created on the day of
+the call count too). A win is `net_pnl > 0` (zero is not a win). Trading days are distinct dates of `exit_time`.
+`DATE()` turns the "+05:30" text into the UTC date, so an `exit_time` or `created_at` before 05:30 IST falls on the
+previous date (A03 R-12, latent at the documented hours); a NULL `exit_time` adds no day although its trade is
+counted in `closed_trades`. The window is keyed on the entry row's creation, the history test on exit dates.
+Evidence: `capital/performance_allocator.py` L139 to L148; `core/schema.sql` L140, L142; A03 AUDIT R-12.
+
+**P06-S059** — INTERPRETATION. On a read failure the method logs the ERROR line and returns `{}`; every strategy then
+falls back and `compute_weights` also logs "performance_allocator.equal_weights" with the reason
+"no_sufficient_history", so that INFO line names a lack of history for what was a read failure. Evidence:
+`capital/performance_allocator.py` L83 to L94, L152 to L157.
+
+**P06-S060** — FACT (docstring against code). PA2 and PA10 name CLOSED only, while the query also counts
+CLOSED_MANUAL; PA9 names a `CapitalAllocationConfig` in `config_loader.py`, which does not exist (the docstring is its
+only occurrence in the repository); PA7 calls `compute_weights()` "pure", while it reads the database and writes log
+lines. Evidence: `capital/performance_allocator.py` L10, L15, L17, L18, L144; `git grep CapitalAllocationConfig`
+(mandatory exclusions).
+
+### 3.4 Wiring: never constructed; the weight is always 1.0
+
+**P06-S061** — FACT. No non-test code constructs `PerformanceAllocator`, imports `capital.performance_allocator` or
+calls `compute_weights`. `git grep` for `PerformanceAllocator`, `performance_allocator` and `compute_weights`
+(mandatory exclusions) finds, outside the module itself (the class at L36, the docstring example at L41 to L42, its
+log names): a comment in `capital/position_sizer.py` L561 to L564 (P02-S062); the YAML comment
+`config/system_config.yaml` L241; a file list, `core/evidence_artefact_manifest.txt` L30 (A15's evidence contract);
+an A15 dashboard note `ops_dashboard/backend/services/capacity.py` L275 ("applied per-trade at sizing
+(PerformanceAllocator in-process)"); legacy documents under `docs/`; and tests. `capital/__init__.py` is empty (0
+bytes), and the auditor's `importlib` registry imports only `capital.position_sizer` and `capital.fund_manager`.
+No test constructs the class or calls `compute_weights` either; the allocator has no unit test. Evidence: the `git
+grep` searches; `capital/__init__.py`; `core/config_auditor.py` L175 to L180, L620 to L626.
+
+**P06-S062** — FACT (P02-S136, confirmed in the P02 CHECK; restated from the allocator side). `perf_weights` reaches
+the processor as an empty dict: the parameter `perf_weights: Optional[Dict[str, float]] = None` (L192) is stored as
+`dict(perf_weights or {})` (L236); `main.py` passes no `perf_weights` (L3575 to L3623); the three sizing calls pass
+`perf_weight=self._perf_weights.get(strategy_obj.name, 1.0)` (L1120, L2116, L2458), which is 1.0 on every call; no
+other non-test code writes `_perf_weights`. Added here: no non-test code produces a weight dict that could be passed
+(P06-S061). Evidence: `signals/signal_processor.py` L192, L236, L1120, L2116, L2458; `main.py` L3575 to L3623.
+
+**P06-S063** — FACT. Every non-test reference to the performance weighting, by file: `config/system_config.yaml` L241
+to L243 (`dynamic_by_winrate: true  # FIX-133 Item 21: PerformanceAllocator weights applied to sizing`;
+`min_multiplier: 0.5`; `max_multiplier: 2.0`); `core/config_loader.py` L476 to L478 (defaults True, 0.5, 2.0; no
+validator); `main.py` L2871 (`dynamic_by_winrate` in the INFO line "position_sizing.mode") and L2873 (print "Tier
+multiplier: ON (tier weights: ... x perf_weights)"); `core/config_auditor.py` L401 to L413 (`max_multiplier` read
+as the performance-weight ceiling) and L448 to L452 (comment "perf_weight is still unwired"); `capital/position_sizer.py`
+L545 and L561 to L564 (P02-S061, P02-S062); `signals/signal_processor.py` as in P06-S062; and the dashboard readers
+`ops_dashboard/backend/services/capacity.py` L272 to L275 and `ops_dashboard/backend/services/config_view.py` L825 to
+L831 (A15's). The allocator's `min_weight` and `max_weight` parameters are fed from nowhere (not from
+`min_multiplier` or `max_multiplier`), and its `lookback_days` and `min_history_days` have no configuration key.
+Evidence: the cited lines; `git grep` for `dynamic_by_winrate`, `min_multiplier`, `max_multiplier`, `perf_weights`
+(mandatory exclusions).
+
+**P06-S064** — INTERPRETATION. If the allocator were wired as its docstring describes, its output would be keyed by
+strategy name and the processor looks weights up by `strategy_obj.name`; the sizer clamps nothing below 0 and caps
+the quantity at twice the base (P02-S061, P02-S063), and the allocator's own clamp would bound the weight to
+`[min_weight, max_weight]`. None of this runs at the baseline (P06-S061, P06-S062); it is recorded only to show the
+contract the two sides would share. Evidence: `capital/performance_allocator.py` L113 to L116, L126;
+`signals/signal_processor.py` L1120; `capital/position_sizer.py` L545, L605.
+
+**P06-S065** — FACT (A19's test as a stated expectation; not run) and HISTORICAL. `test_perf_weight_is_never_wired_in_production`
+asserts that the wired processor's `_perf_weights` is `{}`, that no non-test `*.py` file (tests, `ops_dashboard` and
+the module itself excluded) contains `PerformanceAllocator(`, and that `main.py` contains no `perf_weights=`; its
+module docstring states "empirically: perf_weight_applied = 1.0 on 298 of 298 sized production trades" (HISTORICAL;
+not verified). The legacy decision file `docs/decisions/06_performance_allocator.md` lists "wire it, or leave
+`perf_weight ≡ 1.0`" as "OPEN — Rama's call" (HISTORICAL; a legacy record, not a project decision). Evidence:
+`tests/integration/test_q9_sizing_floors_caps_wired.py` L60 to L70, L874 to L912;
+`docs/decisions/06_performance_allocator.md` L1 to L3; `docs/decisions/00_INDEX.md` L16.
+
+<!-- END OF SECTION 3 -->

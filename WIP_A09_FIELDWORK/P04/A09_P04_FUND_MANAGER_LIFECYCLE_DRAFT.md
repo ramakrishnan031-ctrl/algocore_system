@@ -666,7 +666,7 @@ R:R, sizing, risk and capital allocation).
   RELEASE row follows the COMMIT while the committed margin stays in `used`. Likewise `commit_adopted_entry` after an
   earlier RELEASE re-reserves from the RESERVE row and commits, leaving the chain RESERVE, RELEASE, COMMIT. Whether the
   recovery path can reach these cases is A12's: it gates each call on its own trade-state transition
-  (`fail_recovery_trade`, `adopt_recovery_trade_to_open`; `orders/order_reconciler.py` L4329-4332, L4437-4444).
+  (`fail_recovery_trade`, `adopt_recovery_trade_to_open`; `orders/order_reconciler.py` L4329-4332, L4436-4442).
   Evidence: the lines named.
 - **P04-S085** | FACT | Between the end of `release_adopted_reservation`'s locked block (L1201) and `release()` taking
   the lock again there is no claim: another thread may release or commit the same ID first, after which `release()`

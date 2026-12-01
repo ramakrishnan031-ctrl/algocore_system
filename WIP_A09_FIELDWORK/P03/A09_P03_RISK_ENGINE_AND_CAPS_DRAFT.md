@@ -822,3 +822,154 @@ L720, L754 to L763, L777 to L781, L408 to L414, L828 to L838.
 to L781; `signals/signal_processor.py` L1193 to L1201.
 
 <!-- END OF SECTION 5 -->
+
+---
+
+## 6. The processor's cap and direction rules (`signals/signal_processor.py`, A06's file; A09 decision content, D-44 P1)
+
+### 6.1 `_enforce_strategy_position_cap` (L744 to L780)
+
+**P03-S085** — HISTORICAL. The docstring (H-7, Wave-5) states that the method "MUST be called while holding
+self._fm.portfolio_lock, immediately before reserve(), so the count reflects every reservation already committed under
+the lock — closing the TOCTOU where a Chartink burst (one webhook -> N symbols -> up to `worker_count` workers on the
+SAME strategy) each read the same stale outside-lock count and all passed, blowing a cap of N"; that the count
+"mirrors risk_engine's global FIX-185 OPEN_POSITIONS": the strategy's OPEN and PARTIAL trades plus its live
+reservations, floored by the database active count including PENDING_FILL, "+1 for THIS candidate"; and that it
+"De-duplicates the three former outside-lock copies". Evidence: `signals/signal_processor.py` L745 to L759.
+
+**P03-S086** — FACT. `max_strat_pos = getattr(strategy_obj, "max_concurrent_positions", 2)`. One raw SQL read through
+`self._store.fetch_one`: `SELECT SUM(CASE WHEN status IN ('OPEN','PARTIAL') THEN 1 ELSE 0 END) AS open_partial,
+SUM(CASE WHEN status IN ('OPEN','PARTIAL','PENDING_FILL') THEN 1 ELSE 0 END) AS active FROM trades WHERE strategy = ?`
+(the strategy name); a NULL sum (no rows) is taken as 0. `reserved = self._fm.count_live_reservations_for_strategy(
+strategy_name)` (live reservations whose `strategy` tag equals the name, counted under the fund manager's lock).
+`effective = max(open_partial + reserved, active_incl_pending) + 1`; when `effective > max_strat_pos` it raises
+`_PipelineReject("STRATEGY_POSITION_LIMIT", f"{strategy_name} at cap: {effective - 1}/{max_strat_pos} open+in-flight
+(open_partial=..., reserved=..., active_incl_pending=...)")`. Evidence: `signals/signal_processor.py` L760 to L779;
+`capital/fund_manager.py` L1578 to L1589; `core/state_store.py` L564 to L574.
+
+**P03-S087** — INTERPRETATION (arithmetic). At a cap of 2: one open, pending or reserved entry of the strategy gives
+`effective` 2 and the candidate passes as the second; two give 3 and it is rejected. The rule therefore holds at most
+`max_concurrent_positions` such entries per strategy, with no date filter (active statuses only), counted by the
+strategy name stored on the trade row and by the reservation tag that each path passes to `reserve`
+(`strategy=strategy_name`). Unlike the engine's intraday cap it has no processor in-flight term; it relies on the
+reservations made under the same lock. A strategy has one intent, so each count stays within one book. Evidence:
+`signals/signal_processor.py` L768 to L773, L1328 to L1331, L2158 to L2161, L2491 to L2493.
+
+**P03-S088** — FACT. The `getattr` default 2 equals the schema default (`max_concurrent_positions: int = 2`, "FIX-135
+Item 42: per-strategy position cap"); the processor's strategy objects are the loader's `StrategyConfig` instances,
+which always carry the field, so the `getattr` default is not reached in the `main.py` build. No validator in
+`strategies/schema.py` names the field: a value of 0 or below would reject every signal of that strategy (the
+effective count is at least 1). Committed values: 2 in eleven strategy files and 3 in four (`gap_fade_long`,
+`gap_fade_short`, `gap_go_long`, `gap_go_short`); over the 15 enabled strategies the caps sum to 28 for the 12 intraday
+strategies and 6 for the 3 delivery strategies (arithmetic). INTERPRETATION: the global caps (5 open positions; 3
+delivery positions) bind before the per-strategy caps in aggregate; a per-strategy cap binds for a burst from one
+strategy. Evidence: `strategies/schema.py` L127, L143 to L272 (validators); `strategies/loader.py` L102 to L110;
+`config/strategies/*.yaml` (`max_concurrent_positions:`, `enabled:`, `intent:`); `config/system_config.yaml` L267
+to L271.
+
+**P03-S089** — FACT (cross-part pointer, part P04). `FundManager.release_slm_buffer` rebuilds the reservation without
+passing `strategy`, so the rebuilt reservation's tag is `None` and it would drop out of the per-strategy count; the
+method has no non-test caller at the baseline (text search), so this is not reached in the `main.py` build. Evidence:
+`capital/fund_manager.py` L689 to L760 (rebuild L744 to L756), L230 to L241; `git grep release_slm_buffer` outside
+tests and documents: only `capital/fund_manager.py`.
+
+**P03-S090** — FACT. The cap's status sets are literals in the processor (OPEN, PARTIAL; OPEN, PARTIAL,
+PENDING_FILL), the same three-value "active" set as the store's methods (A03 P-07), so EXITING, PENDING and
+UNKNOWN_IN_FLIGHT trades of the strategy are not counted. The cap runs before `approve`, so a signal it rejects is not
+counted by the engine's verdict counter and leaves no engine log line. Evidence: `signals/signal_processor.py` L762 to
+L765, L1311, L1315.
+
+### 6.2 `_pipeline_for_intent` (L781 to L800)
+
+**P03-S091** — FACT. A `@staticmethod` that imports `_INTRADAY_INTENTS` and `_POSITIONAL_INTENTS` from
+`capital.fund_manager` inside a `try` and returns "delivery" for an intent in the positional set (DELIVERY),
+"intraday" for one in the intraday set (INTRADAY, COVER_ORDER, BRACKET_ORDER), and `None` for any other intent or on
+any exception ("never break admission"). Its docstring: "Imported from `capital.fund_manager`, NOT re-declared: those
+sets are what `reserve()` itself branches on ... An UNKNOWN intent returns None, which scopes the gate ACCOUNT-WIDE --
+i.e. it falls back to the stricter pre-Tick-2 behaviour. Fail-closed." Evidence: `signals/signal_processor.py` L781
+to L800; `capital/fund_manager.py` L100 to L101.
+
+**P03-S092** — INTERPRETATION. A strategy's intent can only be INTRADAY or DELIVERY (P02-S138), so `None` can arise in
+the `main.py` build only from a failed import. The book named here, the sizer's `bucket` and the fund manager's
+reservation bucket agree at the baseline (P03-S036). Evidence: `strategies/schema.py` L152 to L158;
+`signals/signal_processor.py` L792 to L800.
+
+### 6.3 `_enforce_one_trade_per_symbol_direction` (L802 to L865)
+
+**P03-S093** — FACT. The rule first evaluates `bool(getattr(self._risk, "_one_trade_per_symbol_direction", False))`
+and returns at once, before any store read, when it is false ("DEFAULT OFF ... byte-identical"). The flag is the risk
+engine's private attribute (P03-S013), set from `risk.one_trade_per_symbol_direction_per_day`, committed `true`
+(section 9). INTERPRETATION: at the committed files the rule is on; a renamed attribute would turn it off without
+notice (A06 EV-10 records this private read; section 10). Evidence: `signals/signal_processor.py` L804 to L807, L834
+to L835; `capital/risk_engine.py` L203; `config/system_config.yaml` L302.
+
+**P03-S094** — FACT. When on: `direction = "LONG" if str(side).upper() == "BUY" else "SHORT"`; `today =
+now_ist().date().isoformat()`; `pipeline = SignalProcessor._pipeline_for_intent(intent)` (class-qualified, with the
+comment that an instance lookup on the tests' minimal stub raised `AttributeError`); `n =
+self._store.count_executed_trades_today_for_symbol_direction(symbol, direction, today, pipeline=pipeline)`; when `n >=
+1` it raises `_PipelineReject("SYMBOL_DIRECTION_DAILY_LIMIT", f"{symbol} {direction} already traded today in the
+{book} book ({n} executed trade(s)); one completed trade per symbol+direction per day, per pipeline")`, with `book =
+pipeline or "account-wide"`. The three paths pass `intent=getattr(strategy_obj, "intent", None)`. Evidence:
+`signals/signal_processor.py` L836 to L864, L1312 to L1313, L2142 to L2143, L2478 to L2479.
+
+**P03-S095** — FACT (the store's query; A03's, interface only). `SELECT COUNT(DISTINCT t.trade_id) FROM trades t LEFT
+JOIN orders o ON o.trade_id = t.trade_id AND o.leg = 'ENTRY' WHERE t.symbol = ? AND t.direction = ? AND
+SUBSTR(t.created_at, 1, 10) = ? AND t.status IN (<executed set>)`, plus, for `pipeline="delivery"`, `AND (o.product IS
+NULL OR o.product = 'CNC')` and, for `pipeline="intraday"`, `AND (o.product IS NULL OR o.product <> 'CNC')`; no scope
+for `None`. The executed set is `_EXECUTED_TRADE_STATUSES` (PENDING_FILL, OPEN, PARTIAL, EXITING, CLOSED,
+CLOSED_MANUAL), reused "deliberately". The docstring explains the fail-closed NULL handling ("a trade whose product
+cannot be resolved (no ENTRY order row) matches BOTH pipelines"), the delivery closed set with intraday as its
+complement, and `COUNT(DISTINCT ...)` against several ENTRY legs. Evidence: `core/state_store.py` L734 to L736, L758
+to L822.
+
+**P03-S096** — INTERPRETATION. Effect at the committed files: once a symbol has one entry in the executed set (a placed
+PENDING_FILL entry counts, as do OPEN, PARTIAL, EXITING, CLOSED and CLOSED_MANUAL) in one direction, created on the
+IST date and in the same book, every further entry on that symbol, direction and book is refused for the rest of the
+date; an entry that ends CANCELLED, FAILED or REJECTED leaves the set and frees the slot; the opposite direction is
+not affected ("a REVERSAL ... a different bet"); a delivery trade does not spend the intraday slot or the reverse
+(TICK 2), while the account-wide DUPLICATE_SYMBOL check still refuses any entry while either trade is active
+(P03-S066). The docstring's "one COMPLETED trade" is looser than the code, which counts executed entries, filled or
+not; since an active entry is already refused by check 10, the difference concerns only the label under which a
+second attempt is refused. Evidence: `signals/signal_processor.py` L804 to L823, L841 to L848, L857 to L864;
+`core/state_store.py` L775 to L800.
+
+**P03-S097** — HISTORICAL. The docstring's rationale: on 27-Jul a symbol "entered 10:02:17 @418.75, exited TGT 10:13:31
+@425.05, and re-entered 80 SECONDS later ... then stopped out", because "the open-position guard is a QUEUE, not a
+filter"; "SCOPE IS symbol + DIRECTION, not symbol alone"; it is called inside `portfolio_lock` beside the H-7 cap "so
+the rejection is recorded the same way ... under its OWN code". The TICK 2 comment (09-Aug-2026) says "Ruling 2's
+account-wide simultaneous-OPEN rule is gate 3 and is UNCHANGED" and that the day-scoped change implements "Ruling 2's
+own second clause ('eligible again the instant it is flat')". The YAML comment says "27-Jul EVENING: TURNED ON by Rama.
+Earliest LIVE = MON 3-Aug 08:15" and calls the rule "a JUDGEMENT, not a measured optimum". These are the legacy's
+statements and attributions; the incident and the dates were not examined. Evidence: `signals/signal_processor.py`
+L804 to L833, L841 to L853; `config/system_config.yaml` L285 to L302.
+
+**P03-S098** — INTERPRETATION. The day key is the trade row's `created_at` date, not its exit date: a delivery
+position entered on an earlier day and still held does not count for today under this rule (check 10 still refuses
+the symbol while it is active), and a trade created today keeps counting after it closes. Evidence:
+`core/state_store.py` L816 to L818; `capital/risk_engine.py` L788 to L794.
+
+**P03-S099** — INTERPRETATION. The rule, like checks 9 and 10, reads trade rows only. A concurrent entry on the same
+symbol that has reserved but not yet written its trade row (written by the placer after the lock is released) is
+invisible to all three; the live reservations, which checks 4, 5 and 8 add for this window, are not consulted here.
+Whether the receiver's per-symbol in-flight claim (A06) covers that window on every path is A06's to establish
+(pointer: the gate and retest paths do not call `_in_flight_release`; the FCFS path and `admit_prepared` do).
+Evidence: `signals/signal_processor.py` L855 to L856, L1267 to L1269, L1699 to L1701; `capital/risk_engine.py`
+L361 to L364, L621 to L627.
+
+**P03-S100** — FACT. Neither rule catches an exception (apart from the import in `_pipeline_for_intent`): a store or
+fund-manager exception inside `portfolio_lock` propagates to the path's outer handler and is recorded as
+`PLACEMENT_FAILED` (A06's routing, P03-S079); `count_live_reservations_for_strategy` is called directly, with no
+`getattr` guard, unlike the engine's FIX-185 reads. Evidence: `signals/signal_processor.py` L744 to L780, L802 to
+L865.
+
+### 6.4 Other reads of the engine's private attributes in the processor
+
+**P03-S101** — FACT. The processor's metrics gauges read `int(getattr(self._risk, "_max_daily", 0) or 0)` and recompute
+the intraday daily usage as `max(daily_count, settled_today + in_flight)` with `in_flight =
+count_live_reservations()`, mirroring check 5's intraday branch ("identical to risk_engine's effective_daily"); the
+comment calls the maximum "the configured daily cap (live_test override aware)", while the live-test overrides were
+deleted in BUILD 1 (24-Jun). INTERPRETATION: a renamed attribute would show a maximum of 0 (display only; the block is
+guarded by `except Exception: pass`); the "live_test" wording is stale. Evidence: `signals/signal_processor.py` L711
+to L737; `core/config_loader.py` L818 to L822.
+
+<!-- END OF SECTION 6 -->

@@ -746,11 +746,14 @@ def verify():
     return rows, fails
 
 def write_log(rows):
-    head = open(LOGFILE, encoding='utf-8').read().split('| # | Checker item |')[0]
+    old = open(LOGFILE, encoding='utf-8').read()
+    head = old.split('| # | Checker item |')[0]
+    marker = '\n## Results of the verification scripts'
+    foot = old[old.index(marker):] if marker in old else ''
     out = [head.rstrip('\n'), '', '| # | Checker item | File | Line after edit | Result | Note |', '|---|---|---|---|---|---|']
     for n, item, f, line, res, note in rows:
         out.append('| %d | %s | %s | %s | %s | %s |' % (n, item.replace('|', '/'), f, line, res, note.replace('|', '/')))
-    open(LOGFILE, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    open(LOGFILE, 'w', encoding='utf-8').write('\n'.join(out) + '\n' + foot)
 
 if __name__ == '__main__':
     args = sys.argv[1:]

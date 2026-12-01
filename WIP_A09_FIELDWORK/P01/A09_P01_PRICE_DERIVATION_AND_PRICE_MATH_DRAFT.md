@@ -684,4 +684,76 @@ routing and releases are A06's; the sizer is part P02's; the placer is A10's; th
   observer receives the entry, stop and target after placement (L1550-1561, L2296-2307, L2588-2592). Both are
   observers (interface only). Evidence: the lines named.
 
+## 7. The code effects behind A02's T-07, T-12 and A02-03 (D-44 P2)
+
+Recorded as A09-side code facts beside A02's readings, not as a confirmation of them. A06-09 (who confirms A02's
+effect readings) stays OPEN; T-07, T-12 and A02-03 keep their IDs, owners, classifications and treatments.
+
+### 7.1 T-07 (the `*_pct` unit convention; `sl_gap_buffer_pct`)
+
+- **P01-S109** | FACT | On FCFS one instant, `now = now_ist()` (L910), feeds the global window test
+  `self._mw.is_entry_allowed(now)` (L911), the per-strategy window test (L977) and, as `now.time()`, the gap-window
+  test of both derivations (L1029, L1099). `is_entry_allowed` returns `entry_start <= t < entry_end` on a trading day
+  (`core/market_windows.py` L143-150), with `entry_start` built from `trading_hours.entry_start` (`main.py`
+  L2320-2322); `is_entry_allowed_for_strategy` also requires the strategy's `entry_start_time` to `entry_end_time`
+  window (`core/market_windows.py` L152-175). So the buffer can act only at an instant inside both windows and between
+  09:15 and 09:30 inclusive. (A01's functions; interface.) Evidence: the lines named.
+- **P01-S110** | INTERPRETATION | Committed values: `trading_hours.entry_start: "10:00"` (`config/system_config.yaml`
+  L28) and every strategy's `entry_start_time` "09:25" (A02 T-11). No instant is both at or after 10:00 and at or
+  before 09:30, so at the committed values the buffer cannot act on FCFS; production values: UNKNOWN / NOT
+  ESTABLISHED. This agrees with A02 T-07's own INTERPRETATION that "at the baseline file values it may never act", and
+  is recorded as an A09-side code reading only (D-44 P2). Evidence: P01-S109; `config/system_config.yaml` L28.
+- **P01-S111** | FACT, INTERPRETATION | FACT: the field is used as a percent number (`/ 100.0`, L1883), multiplied onto
+  the stop price (L1885-1888), applied after the bounds and not bounded again (P01-S063 to P01-S065). Committed
+  `sl_gap_buffer_pct: 0.3` in gap_fade_long (L26), gap_fade_short (L25), gap_go_long (L26) and gap_go_short (L26); the
+  other 12 files omit it and the schema default 0.0 applies (`strategies/schema.py` L90); no schema validator covers
+  the field (the field validators L143-296 do not name it). INTERPRETATION: at 0.3 the code applies 0.3 %, as the
+  files' own comments say (A02 T-07); a value written as a decimal fraction (0.003) would apply 0.003 % without an
+  error; a negative value acts as 0 (`gap_buffer > 0.0` is false). Evidence: the lines named.
+- **P01-S112** | FACT | No other A09-side derivation applies the buffer: the gate path derives nothing (P01-S105), the
+  retest path's structure stop does not use it (P01-S097), the V3 build reuses the derived stop (P01-S082), and the
+  shadow tracker's own derivation (A11's) has no buffer step (`orders/shadow_tracker.py` L813-861). Evidence: the
+  lines named.
+
+### 7.2 T-12 (ATR methods accepted by the schema)
+
+- **P01-S113** | FACT, INTERPRETATION | FACT: stop ATR: HALT rejects with REJECTED_NO_ATR_DATA (L1802-1807); any other
+  mode falls back to FIXED_PCT (L1808-1811), after which `sl_pct <= 0` rejects with ZERO_SL (L1825-1835). Target ATR:
+  HALT rejects (L1913-1918); any other mode falls back to FIXED_PCT (L1919-1922), after which `tgt_pct` 0.0 makes the
+  target equal the entry and the guard rejects with TGT_DISTANCE_TOO_SMALL (L1945-1951; committed `tgt_min_pct`
+  0.003). The HALT reject's status is written "REJECTED_" plus "REJECTED_NO_ATR_DATA", that is
+  REJECTED_REJECTED_NO_ATR_DATA (L1201, L1662, L2598). INTERPRETATION: the `signals.status` CHECK accepts any status
+  matching `GLOB 'REJECTED*'` (`core/schema.sql` L60-66; A03's), so the CHECK does not refuse that write. A06 EV-07
+  records the double prefix (A06's record, unchanged). Evidence: the lines named.
+- **P01-S114** | FACT | `atr_fallback_mode`: the loader field is `Literal["WARN", "HALT"]` with default "WARN"
+  (`core/config_loader.py` L568-572); `main.py` L3593 passes `sp_cfg.atr_fallback_mode`; the constructor default is
+  "WARN" (L177) and the value is stored as given (L224); it is read at L1803 and L1914. Committed: the key is absent
+  from `config/system_config.yaml` (grep: no match; the `signal_processor` block is L344-353), so the code-effective
+  value with the committed file is the loader default "WARN"; production value: UNKNOWN / NOT ESTABLISHED. Evidence:
+  the lines named; grep.
+- **P01-S115** | FACT | `sl_atr_multiplier` and `tgt_atr_multiplier` are not read by the A09-side derivation (grep: no
+  `atr_multiplier` in `signals/signal_processor.py`); schema defaults 1.5 and 2.5, each required above 0
+  (`strategies/schema.py` L87, L96, L222-227); committed 2.0 and 3.0 in the three positional files (L23 and L30 of
+  each). Evidence: grep; the lines named.
+- **P01-S116** | INTERPRETATION | Code effect with WARN: an ATR-stop strategy with `sl_pct` 0.0 is always rejected
+  ZERO_SL before any sizing or target; one with a positive `sl_pct` gets a bounded fixed-percentage stop; an
+  ATR-target strategy with `tgt_pct` 0.0 is rejected TGT_DISTANCE_TOO_SMALL, on FCFS and enforce after the reservation
+  (P01-S080) and on the retest path before it; in `_build_v3_signal` any such reject becomes a `None` target
+  (L1587-1590). No committed file uses ATR (all FIXED_PCT and RISK_REWARD, section 9), so these routes are latent at
+  the committed files. Evidence: P01-S058, P01-S059, P01-S073 to P01-S080.
+
+### 7.3 A02-03 (S6's ATR methods for the three positional strategies; OPEN for Rama)
+
+- **P01-S117** | FACT, INTERPRETATION | FACT: the three positional files commit `intent: "DELIVERY"`, `entry_method:
+  "LIMIT"` with `entry_offset_pct: 0.002`, `sl_method: "FIXED_PCT"` with `sl_pct: 0.02` and bounds 0.005 to 0.08,
+  `tgt_method: "RISK_REWARD"` with `tgt_risk_reward: 1.5` and `tgt_pct: 0.0`, `pullback_wait_enabled: false`, ATR
+  multipliers 2.0 and 3.0, and no `sl_gap_buffer_pct` (section 9). INTERPRETATION (code effect at those values): a LONG
+  entry is the trigger times 0.998, or the live price times 0.998 after the re-anchor; the stop is the entry times
+  0.98 (2 % lies inside 0.5 % to 8 %, so no adjustment); the target is the entry plus 1.5 times 0.02 times the entry,
+  that is the entry times 1.03; the ATR multipliers are unused; at the fill A10 recomputes the target with
+  `calc_tgt_price` and ratio 1.5 (P01-S124). Whether ATR remains intended is A02-03's question, OPEN for Rama; this
+  part records the code effect only, and A02-03's new-system input stays A02's record (A02 RECONCILED TOPIC RECORD,
+  section 18.1). Evidence: `config/strategies/positional_momentum_long.yaml`, `positional_sector_rotation.yaml`,
+  `positional_swing_long.yaml` L9-L36; `signals/signal_processor.py` L1778-1871, L1930-1936.
+
 <!-- DRAFT-END -->

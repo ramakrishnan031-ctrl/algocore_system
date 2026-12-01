@@ -7,4 +7,5 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:30 IST | DRAFT | Section 4 (re-anchor; P01-S083 to P01-S093) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 5 (retest pricing)
 01-Dec-2026 12:31 IST | DRAFT | Section 5 (retest pricing; P01-S094 to P01-S102) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 6 (per-path value table)
 01-Dec-2026 12:32 IST | DRAFT | Section 6 (per-path value table; P01-S103 to P01-S108) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 7 (T-07, T-12, A02-03 code facts)
+01-Dec-2026 12:33 IST | DRAFT | Section 7 (T-07, T-12, A02-03 code facts; P01-S109 to P01-S117) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 8 (tick rounding and the two target formulas)
 

@@ -290,13 +290,14 @@ Its seeding helper writes status CLOSED with `gross_pnl` and an `updated_at` equ
 `tests/unit/test_fix130_strategy_governor.py` L59 to L85; test definitions at L90, L100, L110, L128, L145, L161, L180,
 L201, L222.
 
-**P06-S034** — HISTORICAL (legacy documents; runtime claims not verified). `docs/audit/ledger_3a_9_5_step1_03aug2026.md`
-records that the pause alert "Fired live" on 03-Aug-2026 for two strategies (11:09 and 11:56), that
-"`_pause_strategy` writes NO DB row" and that the pauses "exist only in logs", and sets out the restart table that the
-interim alert text now states (L350 to L360, L443 to L460, L524 to L527). `docs/audit/rulings_1_2_verification_07aug2026.md`
-L277 and `ops_dashboard/docs/G2a_capacity_inventory.md` L143 state 4,433 all-time `REJECTED_STRATEGY_CIRCUIT_BREAKER`
-rejections as of 07-Aug-2026. UNKNOWN / NOT ESTABLISHED: whether and how often the governor paused or rejected in
-production; no production log or database was examined. Evidence: the cited legacy lines.
+**P06-S034** — HISTORICAL (legacy documents; runtime claims not verified).
+`docs/audit/ledger_3a_9_5_step1_03aug2026.md` records that the pause alert "Fired live" on 03-Aug-2026 for two
+strategies (11:09 and 11:56), that "`_pause_strategy` writes NO DB row" and that the pauses "exist only in logs", and
+sets out the restart table that the interim alert text now states (L350 to L360, L443 to L460, L524 to L527).
+`docs/audit/rulings_1_2_verification_07aug2026.md` L277 and `ops_dashboard/docs/G2a_capacity_inventory.md` L143 state
+4,433 all-time `REJECTED_STRATEGY_CIRCUIT_BREAKER` rejections as of 07-Aug-2026. UNKNOWN / NOT ESTABLISHED: whether
+and how often the governor paused or rejected in production; no production log or database was examined. Evidence: the
+cited legacy lines.
 
 <!-- END OF SECTION 1 -->
 
@@ -383,14 +384,14 @@ PLACEMENT_FAILED). Evidence: `capital/strategy_governor.py` L57 to L87, L131 to 
 L1233 to L1238, L2340 to L2345, L2616 to L2620.
 
 **P06-S044** — FACT (owners' records, cited unchanged). The FCFS call is on the path of every dispatched signal that
-passes the earlier checks (P06-S039) in the `main.py` build. The gate path is reached only by entries already in the gate: no route adds a new entry
-(A07 EG-01; A03 H-50: only rows rehydrated from `gate_state`). The retest path is built only with the V2 switch; at
-the committed values nothing is built, and with the switch on `continue_from_retest` is not reached through the
-monitor at the baseline wiring (A08 AUDIT L352, the row for A07 SL-06; RT-01). The processor's own comment calls the
-two resume dispatch sites "production-unreachable" (A06 PQ-13: a runtime claim, UNKNOWN as a fact). INTERPRETATION:
-at the baseline wiring the governor is consulted through the FCFS call; whether the other two calls ever ran in
-production is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L212 to L216; A07 AUDIT EG-01; A03
-AUDIT H-50; A08 AUDIT L352, RT-01; A06 AUDIT PQ-13.
+passes the earlier checks (P06-S039) in the `main.py` build. The gate path is reached only by entries already in the
+gate: no route adds a new entry (A07 EG-01; A03 H-50: only rows rehydrated from `gate_state`). The retest path is
+built only with the V2 switch; at the committed values nothing is built, and with the switch on `continue_from_retest`
+is not reached through the monitor at the baseline wiring (A08 AUDIT L352, the row for A07 SL-06; RT-01). The
+processor's own comment calls the two resume dispatch sites "production-unreachable" (A06 PQ-13: a runtime claim,
+UNKNOWN as a fact). INTERPRETATION: at the baseline wiring the governor is consulted through the FCFS call; whether
+the other two calls ever ran in production is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L212
+to L216; A07 AUDIT EG-01; A03 AUDIT H-50; A08 AUDIT L352, RT-01; A06 AUDIT PQ-13.
 
 **P06-S045** — FACT (D-38). The governor is called before the screening call (L998), on A06's side of the hand-over
 line that D-38 fixed (reading (b)); the Open Issues entry A06-08 names "A09 (the strategy governor)" among the calls
@@ -541,28 +542,29 @@ other non-test code writes `_perf_weights`. Added here: no non-test code produce
 to L243 (`dynamic_by_winrate: true  # FIX-133 Item 21: PerformanceAllocator weights applied to sizing`;
 `min_multiplier: 0.5`; `max_multiplier: 2.0`); `core/config_loader.py` L476 to L478 (defaults True, 0.5, 2.0; no
 validator); `main.py` L2871 (`dynamic_by_winrate` in the INFO line "position_sizing.mode") and L2873 (print "Tier
-multiplier: ON (tier weights: ... x perf_weights)"); `core/config_auditor.py` L401 to L413 (`max_multiplier` read
-as the performance-weight ceiling) and L448 to L452 (comment "perf_weight is still unwired"); `capital/position_sizer.py`
+multiplier: ON (tier weights: ... x perf_weights)"); `core/config_auditor.py` L401 to L413 (`max_multiplier` read as
+the performance-weight ceiling) and L448 to L452 (comment "perf_weight is still unwired"); `capital/position_sizer.py`
 L545 and L561 to L564 (P02-S061, P02-S062); `signals/signal_processor.py` as in P06-S062; and the dashboard readers
 `ops_dashboard/backend/services/capacity.py` L272 to L275 and `ops_dashboard/backend/services/config_view.py` L825 to
-L831 (A15's). The allocator's `min_weight` and `max_weight` parameters are fed from nowhere (not from
-`min_multiplier` or `max_multiplier`), and its `lookback_days` and `min_history_days` have no configuration key.
-Evidence: the cited lines; `git grep` for `dynamic_by_winrate`, `min_multiplier`, `max_multiplier`, `perf_weights`
-(mandatory exclusions).
+L831 (A15's). The allocator's `min_weight` and `max_weight` parameters are fed from nowhere (not from `min_multiplier`
+or `max_multiplier`), and its `lookback_days` and `min_history_days` have no configuration key. Evidence: the cited
+lines; `git grep` for `dynamic_by_winrate`, `min_multiplier`, `max_multiplier`, `perf_weights` (mandatory exclusions).
 
 **P06-S064** — INTERPRETATION. If the allocator were wired as its docstring describes, its output would be keyed by
 strategy name and the processor looks weights up by `strategy_obj.name`; the sizer raises a negative weight to 0
 (`max(0.0, perf_weight)`) and caps the tiered quantity at twice the base quantity (P02-S061, P02-S063), and the
 allocator's own clamp would bound the weight to `[min_weight, max_weight]`. None of this runs at the baseline
-(P06-S061, P06-S062); it is recorded only to show the contract the two sides would share. Evidence: `capital/performance_allocator.py` L113 to L116, L126;
-`signals/signal_processor.py` L1120; `capital/position_sizer.py` L545, L605.
+(P06-S061, P06-S062); it is recorded only to show the contract the two sides would share. Evidence:
+`capital/performance_allocator.py` L113 to L116, L126; `signals/signal_processor.py` L1120;
+`capital/position_sizer.py` L545, L605.
 
-**P06-S065** — FACT (A19's test as a stated expectation; not run) and HISTORICAL. `test_perf_weight_is_never_wired_in_production`
-asserts that the wired processor's `_perf_weights` is `{}`, that no non-test `*.py` file (tests, `ops_dashboard` and
-the module itself excluded) contains `PerformanceAllocator(`, and that `main.py` contains no `perf_weights=`; its
-module docstring states "empirically: perf_weight_applied = 1.0 on 298 of 298 sized production trades" (HISTORICAL;
-not verified). The legacy decision file `docs/decisions/06_performance_allocator.md` lists "wire it, or leave
-`perf_weight ≡ 1.0`" as "OPEN — Rama's call" (HISTORICAL; a legacy record, not a project decision). Evidence:
+**P06-S065** — FACT (A19's test as a stated expectation; not run) and HISTORICAL.
+`test_perf_weight_is_never_wired_in_production` asserts that the wired processor's `_perf_weights` is `{}`, that no
+non-test `*.py` file (tests, `ops_dashboard` and the module itself excluded) contains `PerformanceAllocator(`, and
+that `main.py` contains no `perf_weights=`; its module docstring states "empirically: perf_weight_applied = 1.0 on 298
+of 298 sized production trades" (HISTORICAL; not verified). The legacy decision file
+`docs/decisions/06_performance_allocator.md` lists "wire it, or leave `perf_weight ≡ 1.0`" as "OPEN — Rama's call"
+(HISTORICAL; a legacy record, not a project decision). Evidence:
 `tests/integration/test_q9_sizing_floors_caps_wired.py` L60 to L70, L874 to L912;
 `docs/decisions/06_performance_allocator.md` L1 to L3; `docs/decisions/00_INDEX.md` L16.
 
@@ -621,10 +623,10 @@ nothing in the class derives them from a trigger price or a strategy's configura
 fills at the signal trigger price" and "SL/TGT from strategy config" would be the caller's choices. Evidence:
 `capital/shadow_engine.py` L5 to L8, L16, L46, L91 to L140; `core/schema.sql` L969.
 
-**P06-S072** — FACT. `on_tick(tick)` returns when disabled; reads `token = tick.get("instrument_token")` and
-`ltp = tick.get("last_price", 0.0)`; returns when `token is None or ltp <= 0`; maps `symbol = self._token_map.get(token)`
-and returns when there is none; then, under the lock, tests every active trade that is not closed and has that symbol
-with `_check_sl_tgt(st, ltp)`, and closes each hit with `_close_shadow_trade(sid, ltp, reason)`, still under the lock.
+**P06-S072** — FACT. `on_tick(tick)` returns when disabled; reads `token = tick.get("instrument_token")` and `ltp =
+tick.get("last_price", 0.0)`; returns when `token is None or ltp <= 0`; maps `symbol = self._token_map.get(token)` and
+returns when there is none; then, under the lock, tests every active trade that is not closed and has that symbol with
+`_check_sl_tgt(st, ltp)`, and closes each hit with `_close_shadow_trade(sid, ltp, reason)`, still under the lock.
 INTERPRETATION (Python behaviour): a tick whose `last_price` is present but None raises `TypeError` at `ltp <= 0`,
 which nothing in the method catches; with the default empty token map every tick returns at the lookup, so
 `set_token_map` must be called before any tick can act. Evidence: `capital/shadow_engine.py` L81, L84 to L85, L142 to
@@ -868,8 +870,8 @@ date, net of costs (P03-S056); its CONSECUTIVE_LOSSES check reads `recent_trade_
 CLOSED_MANUAL, `COALESCE(exit_time, updated_at)`) is read by `reports/daily_trade_review.py` L1055,
 `scripts/eod_broker_reconcile.py` L268 and `scripts/reconcile_pnl.py` L151 (A15's and A12's files). Other readers of
 `strategy_metrics` exist outside `capital/` (`scripts/system_manager.py` L563 to L572,
-`scripts/gemini_premarket_brief.py` L113 to L114; A15's scripts by the index's Appendix A). Evidence: P03-S053, P03-S056; `core/state_store.py`
-L972 to L1009, L3194 to L3230; the cited callers.
+`scripts/gemini_premarket_brief.py` L113 to L114; A15's scripts by the index's Appendix A). Evidence: P03-S053,
+P03-S056; `core/state_store.py` L972 to L1009, L3194 to L3230; the cited callers.
 
 <!-- END OF SECTION 5 -->
 
@@ -1058,8 +1060,10 @@ text "INTERIM WORDING ONLY" (an intent source; HISTORICAL). Statements: P06-S001
 reader in the same store keys on `exit_time` and explains why (P06-S090); gross P&L while the risk engine's daily loss,
 the allocator and the script use net results (P06-S024, P06-S088, P06-S098); realised results only, so open losses do
 not count (P06-S018, P06-S046); the "average daily loss" taken over losing dates only (P06-S013, P06-S021); a lookback
-in calendar dates, which a value of 0 or below turns off (P06-S020); no `mode` filter (P06-S018). The docstring's
-"cumulative daily P&L" does not say which of these was meant; no other intent source was found in the files read.
+in calendar dates, which a value of 0 or below turns off (P06-S020); no `mode` filter (P06-S018). Neither the
+docstring's "cumulative daily P&L" nor the configuration guide's "daily loss > `loss_multiplier`(2×) the avg daily
+loss" (P06-S103) says which of these was meant, and no source read for this part states it (the intent-source search
+is part P07's).
 
 **P06-S121** — INTERPRETATION (point). The governor's failure and edge handling: any exception in the two queries
 fails open, wider than the docstring's "any DB error" (P06-S011); a malformed cutoff becomes 12:00 silently (P06-S008;
@@ -1078,8 +1082,9 @@ does not exist) (P06-S056, P06-S060); `date.today()` against the time authority'
 logged as "no_sufficient_history" (P06-S059); a single sufficient strategy always weighted 1.0 (P06-S054); no
 parameter checks (P06-S055); an unused import (P06-S048). All of it is unreachable at the baseline: the class is never
 built and the weight is always 1.0, while `dynamic_by_winrate: true`, the boot print "x perf_weights", the dashboard
-note "applied per-trade at sizing (PerformanceAllocator in-process)" and the sizer's M-C6 comment ("performance_allocator
-clamps min_weight=0.5") describe it as working (A02 K-09; P06-S061 to P06-S063; P02-S062 with its CHECK note).
+note "applied per-trade at sizing (PerformanceAllocator in-process)" and the sizer's M-C6 comment
+("performance_allocator clamps min_weight=0.5") describe it as working (A02 K-09; P06-S061 to P06-S063; P02-S062 with
+its CHECK note).
 
 **P06-S124** — INTERPRETATION (point). The shadow engine's text against its code and wiring: "Only active when
 mode=LIVE" with no mode test (P06-S070); "Injected into signal_processor via set_shadow_engine()" and "Called after
@@ -1106,19 +1111,20 @@ differences is what Rama's note refers to, and whether any is a defect, is for t
 `record_signal`; the method is `record_shadow_trade` (`capital/shadow_engine.py` L91), and no `record_signal` exists in
 the repository's Python files; the record's line L103 is right. (b) The effect registry's constructor reference for the
 governor is "main.py:835 (helper)", against L846 at the baseline (the registry is frozen at 2026-08-01; A06 WI-19
-records the registry's line references as A15's). Evidence: A03 AUDIT L861; `git grep record_signal -- '*.py'` (no
+records the same kind of older line reference for the receiver's entry, with the owners A01, A02 for the registry
+file, A15 for its consumer and A06). Evidence: A03 AUDIT L861; `git grep record_signal -- '*.py'` (no
 match); `config/expected_managers.yaml` L380; `main.py` L846.
 
 ### 8.3 Notes on this draft (for the checker)
 
-**P06-S128** — FACT (method). All three files were read in full (196, 174 and 271 lines). Every `git grep` carried
-the mandatory exclusions. No legacy file was run, imported, tested or installed; the governor and allocator tests were
-read as stated expectations only. Worked numbers (P06-S008, S014, S020, S021, S053 to S055, S096) and the SQLite and
-Python behaviours (P06-S018, S020, S058, S072) were checked with plain Python and an in-memory SQLite database in a
-scratch directory outside the legacy clone, re-stating the formulas without importing legacy code; no file was kept.
-Not done here, by scope: the writers that can move `updated_at` on a closed row (A03 R-13 and A07 SL-13 own that
-question); the full intent-source list (part P07); the processor's routing beyond the contract (A06); the builder's
-lifecycle (A01). Evidence: `wc -l` of the three files; the method notes in the header.
+**P06-S128** — FACT (method). All three files were read in full (196, 174 and 271 lines). Every `git grep` carried the
+mandatory exclusions. No legacy file was run, imported, tested or installed; the governor, allocator-guard and
+shadow-engine tests were read as stated expectations only. Worked numbers (P06-S008, S014, S020, S021, S053 to S055,
+S096) and the SQLite and Python behaviours (P06-S018, S020, S058, S072, S078) were checked with plain Python and an
+in-memory SQLite database in a scratch directory outside the legacy clone, re-stating the formulas without importing
+legacy code; no file was kept. Not done here, by scope: the writers that can move `updated_at` on a closed row (A03
+R-13 and A07 SL-13 own that question); the full intent-source list (part P07); the processor's routing beyond the
+contract (A06); the builder's lifecycle (A01). Evidence: `wc -l` of the three files; the method notes in the header.
 
 <!-- END OF SECTION 8 -->
 

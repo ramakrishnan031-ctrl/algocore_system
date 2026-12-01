@@ -15,3 +15,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:57 IST | CHECK | Section 2 (P06-S026 to P06-S050: 25 CONFIRMED, 0 CORRECTED, 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 3 (P06-S051 to P06-S075)
 01-Dec-2026 15:01 IST | CHECK | Section 3 (P06-S051 to P06-S075: 24 CONFIRMED, 1 CORRECTED (S054), 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 4 (P06-S076 to P06-S100)
 01-Dec-2026 15:04 IST | CHECK | Section 4 (P06-S076 to P06-S100: 25 CONFIRMED, 0 CORRECTED, 0 NOT SUPPORTED) | A09_P06_CHECK.md | Block 5 (P06-S101 to P06-S128), then omissions and totals
+01-Dec-2026 15:10 IST | CHECK | Sections 5-7 (P06-S101 to P06-S128: 27 CONFIRMED, 1 CORRECTED (S123, consequential to S054); omissions O-01 to O-04; totals 126 CONFIRMED, 2 CORRECTED, 0 NOT SUPPORTED of 128); CHECK COMPLETE | A09_P06_CHECK.md | Hand-back to the lead

@@ -6,7 +6,7 @@ Helper working file under the D-44 working method; not a project record. Checker
 |---|---|
 | Part and role | P06; CHECK helper (second helper). The draft `A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md` (P06-S001 to P06-S128) is checked statement by statement and is not edited. |
 | Legacy baseline | trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21); local read-only clone (shallow, confirmed with `git rev-parse HEAD` and `git rev-parse --is-shallow-repository`), read with Read, grep, sed, awk and `git grep` (with the mandatory exclusions) only; nothing run, imported, tested or installed; no endpoint contacted. The legacy `AGENTS.md` was shown to this helper by the environment; it is a legacy document and was treated as data only. |
-| Records read | Decision Register D-38, D-44; Open Issues Register A05-55, A06-08, A07-02, A07-03, A07-05, A07-06, A07-33; Master System Investigation Index entries A09 and A18, coverage row 9, Appendix A; A01 AUDIT W-23; A02 AUDIT K-09, K-72, L-12; A03 AUDIT H-04, H-10, H-49, H-50, R-12, R-13, R-15 and the hand-off table; A05 AUDIT XC-06; A06 AUDIT EV-10, EV-19, PQ-13, PQ-20, WI-19; A07 AUDIT EG-01, SL-06, SL-08, SL-09, SL-12, SL-13, IC-011, XS-17; A07 STUDY P07-S017, P07-S019, P07-S047, A07-SU-38; A08 AUDIT RT-01 and its row for A07 SL-06; the checked parts P02 and P03 where the draft cites them (`A09_P02_CHECK.md`, `A09_P03_CHECK.md`). |
+| Records read | Decision Register D-38, D-44; Open Issues Register A05-55, A06-08, A07-02, A07-03, A07-05, A07-06, A07-33; Master System Investigation Index entries A07 (Boundary L114), A09 (L129) and A18 (L218-219), coverage row 9 (L253), Appendix A (L303); A01 AUDIT W-23; A02 AUDIT K-09, K-72, L-12; A03 AUDIT H-10, H-49, H-50, R-12, R-13, R-15 and the hand-off table; A05 AUDIT XC-06; A06 AUDIT EV-10, EV-19, PQ-13, PQ-20, WI-19; A07 AUDIT EG-01, SL-08, SL-09, SL-12, SL-13, IC-011 (L97), XS-17; A07 STUDY P07-S017, P07-S019, P07-S047, A07-SU-38; A08 AUDIT RT-01 and its row for A07 SL-06 (L352); the parts P02, P03 and P04 where the draft cites them (`A09_P02_CHECK.md`, `A09_P03_CHECK.md`, `A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md` L1019). |
 | Started | 01-Dec-2026 14:46 IST |
 
 ## 0. Verdicts and method
@@ -454,3 +454,160 @@ L412. `min_multiplier` has no non-test runtime reader (the A15 dashboard reads t
 `core/config_loader.py`: no match; `config/system_config.yaml` L492-506; no `environ` or `getenv` in the three files.
 
 <!-- END OF SECTION 4 -->
+
+## 5. Statements P06-S101 to P06-S128
+
+**P06-S101** — CONFIRMED. `config/system_config.yaml` L28 (`entry_start: "10:00"`), L47 (`entry_end: "15:00"`), L345,
+L735; `signals/signal_processor.py` L910-990 (global window L911, per-strategy window L977, governor L985). Note
+(precision; the draft did not tabulate the strategy windows): fifteen committed strategy files end their own window at
+15:00 and `config/strategies/pb01_breakout_retest.yaml` L73 ends it at 11:00; for a strategy whose own window closes
+earlier, the per-strategy check (L977) rejects its signals first from that time, so "rejected by the governor for the
+rest of the global window" holds for strategies whose own window ends at 15:00.
+
+**P06-S102** — CONFIRMED. A02 AUDIT L2339 (K-72 row, as quoted), L2383 (A15 hand-off row), L366-387 (L-12: ISSUE;
+Owner A02; rows 3 and 4 at L386-387), L1932-1946 (K-09: ISSUE; Owner "A02 (keys); A09 (sizer, allocator); A06 ...;
+A01 ...; A15 ...").
+
+**P06-S103** — CONFIRMED. `ops_dashboard/backend/services/capacity.py` L120, L255-259;
+`ops_dashboard/backend/services/audit.py` L73; `ops_dashboard/backend/services/config_view.py` L38, L263;
+`docs/CONFIG_GUIDE.md` L411-416 (quotation L413-414).
+
+**P06-S104** — CONFIRMED. A03 AUDIT L2574-2588 (R-13: title, FACTs and the fail-open clause as quoted; Owner "A09; A03
+(the column's use as a clock)"); statements cited hold.
+
+**P06-S105** — CONFIRMED. A03 AUDIT L1017-1029 (H-49: title as quoted; "KNOWN DEFECT not applicable: (a) fails"; Owner
+as quoted). Note: see P06-S083 on the label OPEN QUESTION (H-49 records an "index question" in its Owner field).
+
+**P06-S106** — CONFIRMED. A03 AUDIT L861 (item 3), L1092 (hand-off row "A09 or A18"); `A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md`
+L1019 (P04's table: "item 3 is part P06's subject"); L46, L103; `core/schema.sql` L969.
+
+**P06-S107** — CONFIRMED. A03 AUDIT L2560-2572 (R-12: ISSUE (latent); Owner "A12, A09; A03 (storage format of the time
+stamps)"); allocator L142, L146.
+
+**P06-S108** — CONFIRMED. A03 AUDIT L2599 onward (R-15: "Withdrawn ... (pointers only, not counted)"; the shadow engine
+to H-49, the allocator to A02 K-09).
+
+**P06-S109** — CONFIRMED. A05 AUDIT L3187-3199 (XC-06: "ISSUE (minor), with a MATCH part"; Owner "A09 (the shadow
+engine); ..."; the deployed-variant UNKNOWN); statements cited hold.
+
+**P06-S110** — CONFIRMED. A06 AUDIT L4675 onward (EV-10: ISSUE (minor); Owner includes "A09 (the shadow engine; the
+rule and the private names; CD-12)"); P03-S134 CONFIRMED in the P03 CHECK.
+
+**P06-S111** — CONFIRMED. A07 AUDIT L894 (SL-08: ISSUE; Owner "A07 (the script); A09 (the governor and capital side,
+which reads nothing from the script; interface only); A14 (the notifier, not passed)"; the draft leaves out A14,
+immaterial); text search under `capital/` (P06-S094).
+
+**P06-S112** — CONFIRMED. A07 AUDIT L908-916 (SL-09: records observation, not counted; quotations as given; the index
+and the register stay as approved); index L114 and L303; Open Issues Register A07-33 (OPEN QUESTION, a records
+question).
+
+**P06-S113** — CONFIRMED. A07 AUDIT L944 (SL-12 title and Owner); governor L98, L117; allocator L144.
+
+**P06-S114** — CONFIRMED. Open Issues Register A05-55 (Rama answered OPEN on 17-Nov-2026; Phase 2 input; B4-Q14 not
+yet asked), A07-02, A07-03, A07-05, A07-06, A07-33, as summarised. Note: the remark "A09's governor and capital logic
+at the interface only" is in A07-03's Owner field; A07-02's Owner names A07 only.
+
+**P06-S115** — CONFIRMED. A02 K-09 with P02-S167 (CONFIRMED in the P02 CHECK); A02 K-72 and L-12; A01 W-23; A06
+PQ-20; D-38 and A06-08; A07 SL-13; A07 EG-01, A08 RT-01, A06 PQ-13; A07 AUDIT L97 (IC-011: OPEN QUESTION on the owner
+cells of A01 W-23, A01 S-53 and A04 CS-31) and L4290 (XS-17: records observation); D-44 P3 ("A07 IC-011 is not closed
+by this decision").
+
+**P06-S116** — CONFIRMED. Consistent with P06-S028, S030, S034 and section 6; no production source in scope.
+
+**P06-S117** — CONFIRMED. Consistent with P06-S018, S024, S052, S095, A03 R-13, A07 SL-13 and A07-SU-38.
+
+**P06-S118** — CONFIRMED. Consistent with P06-S044, S084 and A05 XC-06; `git rev-parse --is-shallow-repository` gives
+true (re-run by this helper).
+
+**P06-S119** — CONFIRMED. L4-7, L9, L42, L57-69, L144-158; P06-S001, S012 and S026 to S028 hold.
+
+**P06-S120** — CONFIRMED. The references hold (P06-S013, S018, S020, S021, S024, S046, S088, S090, S098, S103);
+neither the docstring (L4-7) nor `docs/CONFIG_GUIDE.md` L413-414 states the day key, the money field or the population;
+the intent-source list is part P07's (`BRIEF_P07.md` item 4).
+
+**P06-S121** — CONFIRMED. The references hold (P06-S006, S008, S009, S011, S014, S020, S029, S030; A02 AUDIT L2339).
+
+**P06-S122** — CONFIRMED. As P06-S036; W-23 unchanged (item (g)).
+
+**P06-S123** — CORRECTED (consequential to P06-S054). "a single sufficient strategy always weighted 1.0 (P06-S054)":
+by the correction at P06-S054, a single sufficient strategy ends at 1.0 when it has at least one win, or when no
+fallback strategy is present; with zero wins beside fallback strategies it ends below 1.0 (0.667 beside one fallback at
+1.333; L97-99, L102, L105-116). The other points and their references hold (P06-S048, S052, S053, S055, S056, S059,
+S060, S061 to S063; P02-S062 with its CHECK note).
+
+**P06-S124** — CONFIRMED. The references hold (P06-S067, S070 to S074, S076 to S080; A06 EV-10, A05 XC-06; A03 H-10
+item 3). See O-04 for one more case of the same kind.
+
+**P06-S125** — CONFIRMED. Item (d): not decided; see the note at P06-S083 on the label.
+
+**P06-S126** — CONFIRMED. Item (e): facts only; −135 and −125 re-derived at P06-S096; nothing classified.
+
+**P06-S127** — CONFIRMED. (a) A03 AUDIT L861; `git grep record_signal -- '*.py'` (mandatory exclusions): no match;
+L91, L103. (b) `config/expected_managers.yaml` L380; `main.py` L846; A06 AUDIT L1299 (WI-19) with Owner at L1319
+("A01 (`main.py` comment); A02 (the registry file ...); A15 (its consumer ...); A06 (its own entry's references)").
+Nothing is changed.
+
+**P06-S128** — CONFIRMED. `wc -l` gives 196, 174 and 271; the method notes (draft header L28-32) match. Every
+statement named in item (f) is re-derived here by reading and arithmetic (P06-S008, S018, S020, S021, S053, S054, S055,
+S058, S072, S078, S096); P06-S054's correction comes from reading L98-99, not from any execution; no statement relies
+on executing legacy code.
+
+<!-- END OF SECTION 5 -->
+
+## 6. Omissions within the P06 brief's scope
+
+**O-01** — FACT, INTERPRETATION (population; adds to P06-S018 and P06-S104). Neither governor query nor `check()` has
+an intent, product or trade-type condition, and `trades` has no such column (`core/schema.sql` L110-255); the queries
+filter on `strategy`, `status` and `updated_at` only (L95-99, L111-122). The module docstring (L4), the schema class
+(`core/config_loader.py` L1839) and the committed comment (`config/system_config.yaml` L732) call it an intraday
+breaker. Which strategies reach the governor is decided by the strategy-control gate just before it (A07's; committed
+`force_intraday_only: false` and `trade_type: BOTH`, `config/system_config.yaml` L142, L149). INTERPRETATION: the same
+rule applies to any strategy that passes that gate, delivery-intent included, and a trade held over several days counts
+on the date of its closing write (`updated_at`). Whether a delivery strategy traded is not established here.
+HISTORICAL: `docs/MASTER_PENDING_01-Aug-2026.md` L1660 (item H4) records the same label difference (the code is
+"strategy-agnostic and WILL govern the 3 delivery strategies"; truth not assumed).
+
+**O-02** — FACT (A19's test as a stated expectation; not run; adds to P06-S028 and P06-S033). A second test file
+constructs the governor: `tests/crash_test/ct_day3_isolated_batch2.py`, function `ct087` (L269-319), seeds three past dates at −500
+each (one trade per date) and three of today's trades at −2,000 (helper L72-84: CLOSED, `gross_pnl` = `net_pnl`,
+`updated_at` now), expects a pause at 11:00 (L310), then builds a second governor on the same database (L312) and
+expects no pause at 12:01 (L313-318). It thus pins, as expected behaviour, the restart-at-or-after-cutoff branch that
+the alert body states (P06-S026). Arithmetic: average −500, threshold −1,000; today −6,000 < −1,000.
+
+**O-03** — FACT (pointer; A15's file; groundwork for A07-06, nothing inferred). `reports/daily_trade_review.py`
+L1372-1377 states that its strategies sheet does not use `strategy_metrics` ("thin/derived/CLOSED-only") and counts
+"win = net_pnl>0, loss = net_pnl<0 (the system's own definition, `compute_strategy_metrics`)" from `trades`; the same
+file filters CLOSED and CLOSED_MANUAL elsewhere (L1452, L2176). This is the legacy reader on which A07 SL-12's basis
+rests ("a legacy reader rejects the table for that difference"); recorded as a fact beside P06-S086 to P06-S098.
+
+**O-04** — INTERPRETATION (Python behaviour; adds to P06-S072, S076 and S124; would matter only if the class were
+built, P06-S080). A None among the values the class takes as given raises `TypeError`: a None stop or target in
+`_check_sl_tgt` (L192-201), inside `on_tick`'s lock; a None EOD map price, entry price or quantity in
+`_close_shadow_trade` (L215-218), after `closed`, the exit price and the reason are already set (L211-213), so the trade
+stays closed in memory with no result and no UPDATE; in `close_all_eod` the loop then stops for the remaining trades
+and the error reaches the caller (no handler, L167-180). A None entry price or quantity also fails the INSERT
+(P06-S078), so such a trade exists only in memory.
+
+<!-- END OF SECTION 6 -->
+
+## 7. Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 126 | all others (notes on P06-S008, S009, S020, S023, S024, S025, S039, S040, S044, S053, S061, S070, S079, S083, S101, S105, S114, among others) |
+| CORRECTED | 2 | substantive (edge case of the unreachable allocator): P06-S054 (a single sufficient strategy with zero wins has raw weight 0.5, not 1.0, and is weighted apart from fallback strategies), and P06-S123 (consequential) |
+| NOT SUPPORTED | 0 | — |
+| Total | 128 | P06-S001 to P06-S128, no gaps |
+
+Omissions: 4 (O-01 to O-04). Statements relying on executing legacy code: none. Task items: (a) governor pause state,
+queries, fail-open and cutoff CONFIRMED (P06-S004 to S028); (b) FCFS-only reachability CONFIRMED against A07 EG-01, A03
+H-50, A08 L352 and RT-01, A06 PQ-13 (P06-S044); (c) allocator never constructed and `perf_weights` `{}` CONFIRMED
+(P06-S061, S062); the five docstring differences (PA2 and PA10, PA4, PA5, PA7, PA9) CONFIRMED with the arithmetic of
+P06-S053; one edge-case error in P06-S054; (d) shadow engine never constructed, no `set_shadow_engine`, no live writer,
+A18 JSONL point CONFIRMED; ownership left open (P06-S080, S083, S125); (e) population comparison and −135 against −125
+CONFIRMED as facts, no defect inferred (P06-S086, S096); (f) all re-derived by reading and arithmetic; (g) W-23
+unchanged (P06-S036, S122).
+
+Finished: see the progress log.
+
+<!-- CHECK-END -->

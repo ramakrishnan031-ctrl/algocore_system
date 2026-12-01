@@ -192,3 +192,148 @@ L466, L582, L657, L724, L837, L953, L1299, L1437, and L1699 with `ts_now = now_i
 `core/time_authority.py` L58-59, L94-99; L356-358, L2566; `core/schema.sql` L541.
 
 <!-- END OF BLOCK 1 (P05-S001 to P05-S025) -->
+
+## 2. Statements P05-S026 to P05-S050
+
+**P05-S026** — CONFIRMED. Each writer re-read: INIT L468-476 (no ID); RESERVE `signal_id` L591, `reservation_id` L592;
+RELEASE L665, L666; buffer RELEASE L734 (no `signal_id`); TOP_UP L845, L846; COMMIT L961, L962; RELEASE_USED
+`direction` L1311, `trade_id` L1316 (no `signal_id` or `reservation_id`); SYNC L1438-1446 and RESET_PNL L1702-1711 (no
+ID). The chain conclusion follows; the store's route is `core/state_store.py` L2699-2711 (`trades.reservation_id`, then
+the COMMIT rows of that ID).
+
+**P05-S027** — CONFIRMED. L25-30, L2541-2546, `core/schema.sql` L509-512 (quotations faithful); the replay re-applies
+only the first RESERVE and the COMMIT rows of each OPEN or PARTIAL trade's chain (L1789-1791, L2096-2146) and the
+`pnl_delta` of the day's RELEASE_USED rows (L1864-1872, L1918-1936); the INTERPRETATION is sound.
+
+**P05-S028** — CONFIRMED. No `_write_ledger` call in L1767-1893 or L1967-2146 (text search); the restore L2237-2307
+writes none (P04-S028). Arithmetic: 10,000 + 907.02 = 10,907.02; the next SYNC row's `balance_before` is `old_total`
+(L1443), which includes the carry.
+
+**P05-S029** — CORRECTED (the reader list is incomplete; the rows given and the INTERPRETATION hold). Every listed row
+was re-read: `core/state_store.py` L1252-1278, L1281-1298, L2612-2645 (`ORDER BY ts ASC, ledger_id ASC`, L2642; callers
+`reports/daily_report.py` L125, `reports/daily_trade_review.py` L2417), L2647-2680, L2682-2722, L2724-2746 (callers
+`scripts/healthcheck_server.py` L215, `scripts/system_manager.py` L156); `ops_dashboard/backend/readers/db_reader.py`
+L372-375 (in `opening_capital`), L452-457 (in `current_total_capital`), L471-481 (in `last_capital_sync`);
+`reports/daily_trade_review.py` L1042-1043, L1045-1046, L2169-2173, L2179; `scripts/preflight/checks/engine.py`
+L119-122; `scripts/eod_broker_reconcile.py` L450. Missing non-test readers (text search for `fm_ledger` in non-test
+Python files): `ops_dashboard/backend/readers/db_reader.py` L331-340 (`realized_loss_today`: the day's negative
+RELEASE_USED `pnl_delta`), L416-419 (in `capital_usage`: the day's RELEASE_USED `pnl_delta` sum), L1105-1113
+(`ledger_entries`: the day's rows newest first, with `balance_before` and `balance_after`) and L1117-1129
+(`equity_curve_points`: cumulative RELEASE_USED `pnl_delta`); `reports/daily_trade_review.py` L1007 (`MAX(ts)` of the
+day). None of these takes `balance_after` as a capital figure; `ledger_entries` displays the balance columns as written
+(totals on INIT and SYNC rows, bucket availabilities on the others, the P&L figure on RESET_PNL; P04-S030), which the
+INTERPRETATION's point about mixed meanings covers. Owner precision (from the P04 CHECK's note to P04-S030): the index
+assigns `scripts/eod_broker_reconcile.py` to A12, so its "script owner" is A12.
+
+**P05-S030** — CONFIRMED. L1931; L1772-1774, L1958-1961; `main.py` L2750-2752; `ops_dashboard/backend/readers/db_reader.py`
+L355-358 (quoted faithfully). The INTERPRETATION is sound: a zero-microsecond stamp omits the fraction (a Python
+language fact), its "+" (0x2B) sorts before "." (0x2E), and that stamp is also the earlier instant, so text order and
+time order agree for one fixed offset.
+
+**P05-S031** — CONFIRMED. L2572-2574; `core/logger.py` L316-338 (a non-`TradingSystemError` is logged at ERROR with an
+empty context and the traceback); P04-S028; `main.py` L2761. Note: being outside any `try`, an INIT-row exception
+leaves by the module handler (exit 2 for an `sqlite3` error, `main.py` L4291-4293).
+
+**P05-S032** — CONFIRMED. `scripts/db_retention.py` L59, L69; A03 AUDIT H-04 ("no trigger or constraint enforces
+either statement") and Z-01 (Owner: "A03 (retention); A09 (capital ledger meaning and replay)"); L2002, L2011-2022,
+L2259-2266, L2230-2234; `core/state_store.py` L2705-2709, L1287-1297.
+
+**P05-S033** — CONFIRMED. L1724-1766 (quotations faithful), L39-50 (the helper names at L41-42); (a) L1993-2002 with
+`core/state_store.py` L1287-1297 (`ORDER BY ledger_id DESC LIMIT 1`); (b) L1866-1869 and the inline comment L1852-1858
+("bucket avail += pnl, _total += pnl", L1855); (c) the replay calls `_apply_reserve` (L2105) and `_apply_commit`
+(L2128) only; `_apply_release`'s only caller is L673.
+
+**P05-S034** — CONFIRMED. L1767, L1768, L1770-1774, L1785-1787, L1788, L1789-1791, L1831-1850, L1864-1872, L1878-1883,
+L1886-1893, L1896-1897, L1899-1908, L1909-1910, L1912-1916; `main.py` L2815 is the only non-test caller (P04-S113,
+CONFIRMED).
+
+**P05-S035** — CONFIRMED. `core/state_store.py` L1432-1466 (columns L1446-1458, `reservation_id` at L1456; `LEFT JOIN
+orders o ON o.trade_id = t.trade_id AND o.leg = 'ENTRY'` L1460-1462; `ORDER BY t.symbol` L1464); the docstring's
+column list L1436-1438 omits `reservation_id`; `core/schema.sql` L119, L128, L130; the orders table L315-367 (`order_id`
+the primary key, L316) and its indexes L370-383; no UNIQUE constraint or index on (`trade_id`, `leg`) in `core/schema.sql`
+or in any non-test Python file (text search).
+
+**P05-S036** — CORRECTED (one fact; the UNKNOWN stands, with a second owner). The arithmetic was re-traced and holds:
+two replays of RESERVE 5,250 and COMMIT 5,000 with excess 250 give availability −10,000 and used +10,000; a RESERVE-only
+chain replayed twice adds 2R to reserved while `_apply_reserve` overwrites the one record without a test (L2175-2189).
+`orders/order_placer.py` L4637-4706 builds one ENTRY spec (L4666-4677). Missing fact: a second non-test writer of ENTRY
+rows exists, the reconciler's recovery `_backfill_entry_order_row` (`orders/order_reconciler.py` L4566-4598, called at
+L4454 and L4504; A12's). It returns when an ENTRY row already exists, but its existence read sits in `except Exception:
+pass` (L4575-4580), so a failed read is followed by the insert (L4583-4596; it can only succeed with an `order_id`
+different from any existing row's, the column being the primary key). So whether one trade can hold two ENTRY rows is
+A10's and A12's question: UNKNOWN / NOT ESTABLISHED.
+
+**P05-S037** — CONFIRMED. L1986-1991; L1993-2002 (`if not rid`, so an empty string also falls back); L2003-2009;
+L2011-2022; L2023-2030; L2033; L2035-2048; L2050-2063; L2065-2094; A01 AUDIT M-28 names L2066; `core/schema.sql` L119.
+
+**P05-S038** — CONFIRMED. L2096-2146 at each line named (L2103-2104, L2105-2115, L2119-2125, L2126-2132, L2134-2144,
+L2146); `_apply_commit` books into the record's bucket (L2206-2210), which is the RESERVE row's (L2107); the live
+commit writes `projected_after = avail_before + excess` as `balance_after` (L951-952, L959-960). The INTERPRETATION is
+sound.
+
+**P05-S039** — CONFIRMED. Chain membership as at P05-S026; docstring L1976-1981; P04-S057, P04-S058 (the top-up comes
+before the fill). Arithmetic re-traced for the two P04-S084 chains: (1) RESERVE (availability −5,250, reserved
++5,250), RELEASE (back to 0), restore (reserved +5,250), COMMIT (reserved −5,250, used +5,000, availability +250):
+−5,000 and +5,000; replay of RESERVE and COMMIT with the RELEASE skipped: the same. (2) RESERVE and COMMIT (−5,000,
++5,000), restore and RELEASE (net 0): −5,000 and +5,000; replay: the same.
+
+**P05-S040** — CONFIRMED. P04-S062 and the P04 CHECK's precisions (i), (iii) and (iv) as cited; L2134-2144;
+L1888-1893 with `core/exceptions.py` L47-49; L1909-1910 run only on the success path. Note: `main.py` L2823 logs
+`exc_info=True` without the exception's context, so on this route the anomaly list is not logged at all.
+
+**P05-S041** — CONFIRMED (arithmetic re-traced). L2206; `orders/order_reconciler.py` L4016, L4024-4039, L4047-4053
+(`expected=fm_margin`, `actual=ledger_sum`, `delta=fm_margin − ledger_sum`); `core/state_store.py` L1252-1278 (no
+entry-type filter); `margin_delta` is `+additional_margin` on TOP_UP rows (L848), 0.0 on COMMIT rows (L967) and
+`−res.margin` on RELEASE rows (L668); committed tolerance 50.0 (`config/system_config.yaml` L470). (i) Record 5,250
+against 5,250 + 40 = 5,290: delta −40, |−40| ≤ 50, no event (L4038-4039). (ii) Top-up 300: delta −300, LOG_ONLY
+(250 ≤ 300 < 1,000); with no NOISE, SOFT or HARD event from an escalating source in between, the third such event is
+SOFT_ESCALATED and soft-kills. (iii) RESERVE +5,250 and RELEASE −5,250: sum 0.0, delta +5,250 ≥ 2,500, HARD at the
+first check-7 run, which is already the synchronous startup reconcile (`main.py` L3880; check 7 at
+`orders/order_reconciler.py` L1023-1030). Only replayed records (and restored ones, P04 CHECK O-04) can show these
+deltas: a live topped-up record carries the topped-up margin (L857-869) and matches its chain. The UNKNOWN is right.
+
+**P05-S042** — CONFIRMED. P05-S026; L2126-2132; `orders/order_reconciler.py` L2350-2387 (CHECK4's docstring:
+`release_used(exit_qty=closed_qty)`; "The trade STAYS OPEN/PARTIAL"); L1396-1401 (committed margin × exit_qty /
+committed_qty). Arithmetic: 10 × 100 / 5 = 200.00; 4/10 × 200.00 = 80.00; the replay puts 200.00 back; 6/10 × 200.00 =
+120.00; 80.00 remains in intraday `used`.
+
+**P05-S043** — CONFIRMED. L1831-1850; L397-398, L485-486; the readers L1430, L1611-1612, L2331-2335 (text search for
+`_intraday_carry` and `_positional_carry`); no write in `release_used` (L1204-1374); comments L1793-1830 (L1797-1798,
+L1811-1812, L1815-1817, L1822-1824) and L377-396 (L389). Arithmetic: 0.30 × 209.80 − 907.02 = 62.94 − 907.02 = −844.08.
+Note: for a committed positional trade the carry is the committed margin A (reserved −R, used +A), for a RESERVE-only
+chain the RESERVE amount R.
+
+**P05-S044** — CONFIRMED (arithmetic re-traced). The replay of an intraday chain changes intraday availability by −A
+(RESERVE −R, COMMIT +(R − A); L2105-2132); per-bucket trigger L2427-2429. Example: 0.70 × 4,000 = 2,800; 2,800 − 6,300
++ 300 = −3,200 < −1.0 → violation → hard kill (L1886-1887) → `CapitalStateInconsistent` → exit 3 (`main.py`
+L2822-2825). Threshold: 0.70 (M − A) − A < −1.0 ⟺ A > (0.70 M + 1.0) / 1.70 = 7,001 / 1.70 = 4,118.24, 41.2 % of
+M = 10,000. Other case: 7,000 − 6,000 = 1,000. HISTORICAL texts: L1815-1820; `orders/order_reconciler.py` L3709-3710,
+L3744-3747. The UNKNOWN is right. Note: the example assumes that the broker blocks exactly the fund manager's margin A;
+the G3 docstring itself records broker MIS margin as per instrument and marked to market (L3739-3741, residual (a)), so
+the exact threshold is UNKNOWN as well.
+
+**P05-S045** — CONFIRMED. L1864-1872 (L1867, L1869, L1871); `_bucket_add_avail` L2359-2363; the rows as at P05-S004.
+Arithmetic: 0.70 × 9,700 + 300 = 7,090; 0.30 × 9,700 = 2,910; sum 10,000. Under M-C1's reading the pre-restart process
+had seeded 9,700 (6,790 and 2,910) and the close added its margin and +300 to the intraday availability and +300 to
+`_total` (L1324-1326): the same state. Docstring L1740-1744.
+
+**P05-S046** — CONFIRMED. `main.py` L2750-2752, L2758-2761, L2768-2778 (no ledger write; a no-op in live mode), L2815;
+P05-S024.
+
+**P05-S047** — CONFIRMED. L1878-1893; L2473-2516; P04-S020 (no `on_critical_failure` argument); `main.py` L2822-2825,
+L3847, L3858; A01 AUDIT C29 (a) ("a rehydrate invariant failure at L2815 calls `_handle_invariant_violation` ... and so
+`hard_kill` ... before L3847, then exit 3"); L1909-1910; `main.py` L2818-2821.
+
+**P05-S048** — CONFIRMED. P04-S089, P04-S090, P04-S092, P04-S121, P04-S123 as cited (all CONFIRMED in the P04 CHECK);
+L1997-2030; `core/state_store.py` L2699-2711 (no `reservation_id` or no COMMIT row → `None` → the recompute with a
+WARNING, L1402-1409).
+
+**P05-S049** — CONFIRMED. No `try` in L1767-1877 (the only one is L1878); `main.py` L2814-2825 catches only
+`CapitalStateInconsistent`; comment L2784-2786; L2206; L935-939; P04-S078. Note: the comment's exit code 2 is the
+module handler for exceptions other than `TradingSystemError` (`main.py` L4291-4293), which covers `sqlite3` errors and
+`KeyError`; a `TradingSystemError` raised in Phase 1 or 2 would exit 1 (L4288-4290).
+
+**P05-S050** — CONFIRMED. L2214-2224 (docstring L2215-2217), L1995; L2259-2266; L2103-2104; the margin from the row's
+`amount` (L2271; L2108); L2275; L2066-2085; `_commit_exists` L2226-2235, used only at L1105 (text search).
+
+<!-- END OF BLOCK 2 (P05-S026 to P05-S050) -->

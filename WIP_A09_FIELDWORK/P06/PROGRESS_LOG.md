@@ -9,3 +9,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:33 IST | DRAFT | Section 5 (capital-metrics populations compared: P06-S085 to P06-S098; P06-S080 line fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 6 (configuration keys)
 01-Dec-2026 14:34 IST | DRAFT | Section 6 (configuration keys: P06-S099 to P06-S103) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 7 (inherited items)
 01-Dec-2026 14:35 IST | DRAFT | Section 7 (inherited items: P06-S104 to P06-S115; section 6 schema line fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 8 (UNKNOWNs and points for the AUDIT)
+01-Dec-2026 14:36 IST | DRAFT | Section 8 (UNKNOWNs and points for the AUDIT: P06-S116 to P06-S128); DRAFT COMPLETE (P06-S001 to P06-S128) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Final self-check, then hand-back; checker next

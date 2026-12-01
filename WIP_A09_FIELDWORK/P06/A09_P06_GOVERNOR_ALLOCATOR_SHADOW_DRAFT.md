@@ -1014,3 +1014,106 @@ owner cells of A01 W-23, A01 S-53 and A04 CS-31; D-44 P3 states that IC-011 is n
 here changes them).
 
 <!-- END OF SECTION 7 -->
+
+---
+
+## 8. UNKNOWNs and points for the AUDIT (no classification)
+
+### 8.1 UNKNOWN / NOT ESTABLISHED
+
+**P06-S116** — UNKNOWN / NOT ESTABLISHED. The production-effective values of the keys in section 6; whether, when
+and for which strategies the governor paused or rejected in production, and whether its alerts were delivered (the
+legacy figures of P06-S034, two pauses on 03-Aug-2026 and 4,433 rejections to 07-Aug-2026, are HISTORICAL and
+unverified); whether two checks ever made the same pause twice (P06-S030); whether the trading process ever ran from
+one trading day into the next without a restart, which decides whether a pause outlived its day (P06-S028).
+Evidence: none examined (no production configuration, log or database in scope).
+
+**P06-S117** — UNKNOWN / NOT ESTABLISHED. Whether closed `trades` rows had their `updated_at` moved on a later day
+(A03 R-13; A07 SL-13); whether CLOSED_MANUAL rows existed (A07-SU-38); whether closed rows kept NULL money fields;
+whether PAPER and LIVE rows shared the production database; the production host's time zone (the allocator's
+`date.today()`, P06-S052); whether the metrics script and the trading process opened the same database file
+(P06-S095). Evidence: none examined.
+
+**P06-S118** — UNKNOWN / NOT ESTABLISHED. Whether any deployed variant built `ShadowEngine` or `PerformanceAllocator`
+(A05 XC-06 records the former as UNKNOWN); whether `shadow_trades` ever held rows in production (legacy documents say
+empty at their dates, P06-S084); whether the gate and retest governor calls ever ran (P06-S044); the change history
+of the three files (the clone is shallow; dates come from comments and earlier records). Evidence: as cited;
+`git rev-parse --is-shallow-repository` (true).
+
+### 8.2 Points for the AUDIT (raised for the lead; not classified)
+
+**P06-S119** — INTERPRETATION (point). The governor's stated lifetime against the code: the docstring's "pauses a
+strategy for the rest of the trading day" and "resets on process restart / new day" against a set that is never
+cleared and a cutoff that decides both whether a pause may be made and whether a check can still find one after a
+restart; the code's own comment records a ruling (D3, 04-Aug-2026) that "the pause should PERSIST" and calls the alert
+text "INTERIM WORDING ONLY" (an intent source; HISTORICAL). Statements: P06-S001, P06-S012, P06-S026 to P06-S028.
+
+**P06-S120** — INTERPRETATION (point). The governor's measures: a day keyed on `updated_at` (A03 R-13) while another
+reader in the same store keys on `exit_time` and explains why (P06-S090); gross P&L while the risk engine's daily loss,
+the allocator and the script use net results (P06-S024, P06-S088, P06-S098); realised results only, so open losses do
+not count (P06-S018, P06-S046); the "average daily loss" taken over losing dates only (P06-S013, P06-S021); a lookback
+in calendar dates, which a value of 0 or below turns off (P06-S020); no `mode` filter (P06-S018). The docstring's
+"cumulative daily P&L" does not say which of these was meant; no other intent source was found in the files read.
+
+**P06-S121** — INTERPRETATION (point). The governor's failure and edge handling: any exception in the two queries
+fails open, wider than the docstring's "any DB error" (P06-S011); a malformed cutoff becomes 12:00 silently (P06-S008;
+A02 K-72 records the same); no bound on the multiplier or the lookback (P06-S006, P06-S014, P06-S020); no lock, so two
+simultaneous checks can each make the pause and send an alert (P06-S030); the notifier's result is ignored
+(P06-S029); `is_paused()` has no caller (P06-S009).
+
+**P06-S122** — INTERPRETATION (point; A01's to judge). Through `load_all` the builder always receives a configuration
+object, so its None branch is not reached, while A01 W-23 records a None return "when `strategy_circuit_breaker` is
+absent" (P06-S036). Recorded for A01's reading; W-23 is not changed here.
+
+**P06-S123** — INTERPRETATION (point). The allocator's text against its code: PA2 and PA10 (CLOSED only) against the
+query's two statuses; PA4 ("average 1.0") and PA5 ("weight = 1.0") against the normalisation of fallback weights and
+the re-clamp (P06-S053); PA7 ("pure", "cached at session start in main.py") and PA9 (a `CapitalAllocationConfig` that
+does not exist) (P06-S056, P06-S060); `date.today()` against the time authority's rule (P06-S052); a read failure
+logged as "no_sufficient_history" (P06-S059); a single sufficient strategy always weighted 1.0 (P06-S054); no
+parameter checks (P06-S055); an unused import (P06-S048). All of it is unreachable at the baseline: the class is never
+built and the weight is always 1.0, while `dynamic_by_winrate: true`, the boot print "x perf_weights", the dashboard
+note "applied per-trade at sizing (PerformanceAllocator in-process)" and the sizer's M-C6 comment ("performance_allocator
+clamps min_weight=0.5") describe it as working (A02 K-09; P06-S061 to P06-S063; P02-S062 with its CHECK note).
+
+**P06-S124** — INTERPRETATION (point). The shadow engine's text against its code and wiring: "Only active when
+mode=LIVE" with no mode test (P06-S070); "Injected into signal_processor via set_shadow_engine()" and "Called after
+live pipeline completes" with no such method, call or construction (P06-S080; A06 EV-10, A05 XC-06); "simulates fills
+at the signal trigger price" and "SL/TGT from strategy config" with the caller supplying all four values (P06-S071);
+"for daily report comparison" with no report reading the table (P06-S080); the three `live_status` defaults (A03 H-10
+item 3; P06-S071). Behaviour that would matter only if it were built: the EOD close at the entry price when no price
+is given (P06-S074); every direction other than "LONG" simulated as a short (P06-S073); a `TypeError` on a None price
+(P06-S072); write errors and foreign-key failures only logged, with the trade kept in memory (P06-S077, P06-S078); the
+database write under the lock and an in-memory dict that is never pruned (P06-S076); a gross simulated result
+(P06-S076); an unused import (P06-S067).
+
+**P06-S125** — OPEN QUESTION (A03 H-49, unchanged; for the lead and Rama). Whether the shadow engine and
+`shadow_trades` are recorded under A09 or A18. Evidence for both readings is at P06-S082 and P06-S083; this part
+adopts neither.
+
+**P06-S126** — INTERPRETATION (point; groundwork for A07-06, not a finding). The status sets, money fields, day keys,
+windows and clocks of the governor, the allocator and the metrics script differ (P06-S086 to P06-S096); the worked
+example shows one day valued at −135 by the governor and −125 by the script (P06-S096). Whether any of these
+differences is what Rama's note refers to, and whether any is a defect, is for the AUDIT and Rama's discussion
+(A07-06, "later we will discuss deeply"); nothing is classified here.
+
+**P06-S127** — FACT (records points, for the lead; nothing is changed). (a) A03 H-10 item 3 names the method
+`record_signal`; the method is `record_shadow_trade` (`capital/shadow_engine.py` L91), and no `record_signal` exists in
+the repository's Python files; the record's line L103 is right. (b) The effect registry's constructor reference for the
+governor is "main.py:835 (helper)", against L846 at the baseline (the registry is frozen at 2026-08-01; A06 WI-19
+records the registry's line references as A15's). Evidence: A03 AUDIT L861; `git grep record_signal -- '*.py'` (no
+match); `config/expected_managers.yaml` L380; `main.py` L846.
+
+### 8.3 Notes on this draft (for the checker)
+
+**P06-S128** — FACT (method). All three files were read in full (196, 174 and 271 lines). Every `git grep` carried
+the mandatory exclusions. No legacy file was run, imported, tested or installed; the governor and allocator tests were
+read as stated expectations only. Worked numbers (P06-S008, S014, S020, S021, S053 to S055, S096) and the SQLite and
+Python behaviours (P06-S018, S020, S058, S072) were checked with plain Python and an in-memory SQLite database in a
+scratch directory outside the legacy clone, re-stating the formulas without importing legacy code; no file was kept.
+Not done here, by scope: the writers that can move `updated_at` on a closed row (A03 R-13 and A07 SL-13 own that
+question); the full intent-source list (part P07); the processor's routing beyond the contract (A06); the builder's
+lifecycle (A01). Evidence: `wc -l` of the three files; the method notes in the header.
+
+<!-- END OF SECTION 8 -->
+
+<!-- END OF DRAFT: statements P06-S001 to P06-S128 -->

@@ -802,3 +802,101 @@ R:R, sizing, risk and capital allocation).
   (for example the GTT monitor's gate, A03 Q-06; CHECK1's claim, A03 P-11). Evidence: L1204-1374.
 
 <!-- END OF SECTION 7 -->
+
+## 8. Live-reservation reads, the snapshot, the unrealized MTM and the daily reset (L1543-1716)
+
+### 8.1 `get_live_reservations` and the two counts
+
+- **P04-S100** | FACT, HISTORICAL, INTERPRETATION | FACT: `get_live_reservations()` (L1543-1560) returns
+  `dict(self._reservations)` under the lock: a shallow copy whose values are the live record objects. HISTORICAL: its
+  docstring says the records "are treated as immutable in this codebase" (L1551-1554); the methods do replace records
+  rather than change them in place (P04-S012). Callers (interface): the reconciler's BL-3 check 7
+  (`orders/order_reconciler.py` L4016; part P05) and the risk engine's sector check, which sums `r.margin` of the live
+  records whose symbol maps to the sector (`capital/risk_engine.py` L447-458; part P03). INTERPRETATION: that margin
+  includes the SL-M buffer and any top-up, while the store's sector exposure sums the trade rows' unbuffered
+  `margin_reserved` (part P03's comparison). Evidence: the lines named.
+- **P04-S101** | FACT, HISTORICAL | FACT: `count_live_reservations()` (L1562-1576) returns `len(self._reservations)`
+  under the lock. HISTORICAL: its docstring: "Every accepted entry holds exactly one reservation from reserve() until
+  the entry FILLS (commit pops it as the trade flips to OPEN) or fails (release pops it). So this count is the
+  authoritative number of in-flight positions that have reserved capital but are NOT yet OPEN/PARTIAL ... The
+  risk_engine OPEN_POSITIONS check uses it as a TOCTOU-proof hard-cap input" (L1563-1574). Callers: the risk engine's
+  OPEN_POSITIONS and DAILY_TRADES checks through `getattr` (`capital/risk_engine.py` L605, L660; part P03) and the
+  processor's runtime gauges (`signals/signal_processor.py` L727). Evidence: the lines named.
+- **P04-S102** | INTERPRETATION | The "authoritative" claim holds only while every reservation is popped at its fill
+  or failure. Reservations can stay held with no holder: after a violation in `reserve` (P04-S041), after a failing
+  status write in the processor (A06 EV-03), after a stop between the EOD cancel's commit and its release (A03 P-11
+  point (4)), or after a manual database cleanup (A03 U-01). They stay counted, and hold availability, until a release
+  or a restart; the fund manager has no expiry or sweep of stale records (no code path other than release and commit
+  pops one; grep for `_reservations`). At a restart every record not belonging to an OPEN or PARTIAL trade leaves
+  memory (initialize plus the replay of open trades, part P05). Evidence: L404, L2193, L2206; grep.
+- **P04-S103** | FACT, HISTORICAL | FACT: `count_live_reservations_for_strategy(strategy)` (L1578-1589) counts the
+  records whose `strategy` equals the argument, under the lock. HISTORICAL: its docstring (H-7): OPEN/PARTIAL trades
+  and live reservations "partition the strategy's positions with no overlap and no gap ... so the signal_processor
+  per-strategy cap check + reserve() is ONE atomic critical section (the H-7 TOCTOU fix)" (L1579-1587). Caller:
+  `signals/signal_processor.py` `_enforce_strategy_position_cap` L770, inside `portfolio_lock` before `reserve`
+  (A06's). Evidence: the lines named.
+- **P04-S104** | INTERPRETATION | Records whose `strategy` is `None` are not counted: a topped-up record (P04-S061), a
+  restored or replayed one (P04-S044), and a buffer-released one (dead code, P04-S054). So the "no gap" of the
+  docstring does not hold after a top-up or a restart; A06's database floor covers such a record only while its trade
+  row exists and no other untracked reservation of the strategy is in flight (P04-S061). Evidence: L1589.
+
+### 8.2 `get_snapshot`
+
+- **P04-S105** | FACT | `get_snapshot()` (L1591-1613), under the lock and without `_assert_initialized`, reads the
+  day's realized net P&L from the store for today's IST date (L1598-1599) and returns the frozen `CapitalSnapshot`
+  with the in-memory total, the six bucket values, that P&L, `ts=now_ist().isoformat()` and both carries (L1601-1613).
+  Callers (interface): `allocation/portfolio_allocator.py` L164 (`_capacity_snapshot`) and L305 (`_run_enforce_batch`;
+  A18's); `capital/position_sizer.py` L357 (P02-S112 to P02-S114); `capital/risk_engine.py` L296 (`_approve`; RE7
+  reads `daily_realized_pnl`; part P03); `main.py` L1015 (in `_run`, before `sync_from_broker`; part P05) and L2832
+  (boot; A01's); `orders/order_reconciler.py` L3801 (`_g3_capital_drift`; part P05); `utils/startup_checks.py` L994
+  (`check_paper_capital_consistency`; A01's). Evidence: the lines named; grep for `get_snapshot`.
+- **P04-S106** | INTERPRETATION | The in-memory fields of one snapshot come from one lock hold and are mutually
+  consistent; the P&L field is the day's ledger sum, RESET_PNL rows included, read in the same hold. Each call costs
+  one database read under the lock (P02-S122). Evidence: L1596-1613.
+
+### 8.3 The unrealized MTM (advisory)
+
+- **P04-S107** | FACT, HISTORICAL | FACT: three fields (`_unrealized_mtm` per trade ID, `_mtm_refreshed_at`
+  monotonic time, `_mtm_available`; L420-422) and six methods, each under the lock, none writing the ledger, checking
+  the invariant or testing initialization: `update_unrealized_mtm` sets one entry (L1615-1625); `remove_unrealized_mtm`
+  pops one (L1627-1635); `get_total_unrealized_mtm` sums (L1637-1646); `mark_unrealized_mtm_refreshed(available)`
+  stamps the time and the flag (L1652-1658); `get_unrealized_mtm_status()` returns `(sum, fresh)` with `fresh` true only
+  if the flag is set, a stamp exists and its age is at most `_MTM_STALE_AFTER_SEC = 45.0` (a class constant, no
+  key; L1649-1650, L1660-1672); `prune_unrealized_mtm(keep)` drops entries whose trade ID is not in `keep` and returns
+  the count (L1674-1685). HISTORICAL: "ADVISORY ONLY — this dict is NOT part of the 3-balance invariant ... read by the
+  pre-trade daily-loss gate ... Freshness is stamped so the gate can fall back to realized-only when the MTM is
+  stale/unavailable (never silently)" (L414-419). Evidence: the lines named.
+- **P04-S108** | FACT, INTERPRETATION | FACT (interface): the reconciler's `_refresh_unrealized_mtm`
+  (`orders/order_reconciler.py` L3621-3690) writes `(ltp - avg) * qty * sign` per open trade (L3676), skipping a trade
+  without a usable quote "(leave last-known)" (L3673-3674), prunes with the open set (L3647) and stamps the map fresh
+  when at least one trade was updated (L3685-3686), unavailable otherwise (L3640, L3653, L3663, L3682; also L1062 in
+  `_reconcile` after an error); the risk engine reads `get_unrealized_mtm_status()` (`capital/risk_engine.py` L695;
+  part P03). `remove_unrealized_mtm` and `get_total_unrealized_mtm` have no non-test caller (grep). INTERPRETATION: the
+  freshness stamp covers the whole map, not each entry, so a map stamped fresh can hold entries left from earlier
+  refreshes; the MTM figures are gross of costs while the realized figure is net (P04-S086); how the gate combines
+  them is part P03's. Evidence: the lines named.
+
+### 8.4 `reset_daily_pnl` (FM14)
+
+- **P04-S109** | FACT, HISTORICAL | FACT: `reset_daily_pnl()` (L1687-1716), under the lock and without
+  `_assert_initialized`, reads the day's sum (`old_pnl`, L1695-1697), writes a RESET_PNL row (amount 0.0, bucket
+  "both", balances `old_pnl` → 0.0, `pnl_delta=-old_pnl`, reason "EOD reset: previous pnl=<n:.2f>"; L1699-1711) and
+  logs INFO (L1713-1716). It changes no in-memory field: reserved, used, availability and `_total` (which keeps the
+  realized P&L) are untouched. HISTORICAL: "Reset daily realized PnL to 0 at EOD. reserved/used NOT reset (FM14) ...
+  The RESET_PNL ledger entry with negative pnl_delta brings the SQL sum back to 0" (L1688-1691). Evidence: the lines
+  named.
+- **P04-S110** | FACT, HISTORICAL | FACT: its only non-test caller is `EodSquareoff._fire`, step 7
+  (`orders/eod_squareoff.py` L529-534, errors logged), which runs from the scheduled check, the restart recovery fires
+  (L1785-1788, L1885-1887) and `fire_now` (L238-288), the last also from the daily-loss callback (P04-S096);
+  `orders/mis_autosquareoff.py` L10 names it in a docstring only. HISTORICAL: `fire_now`'s docstring: a partial-failure
+  retry "re-runs reset_daily_pnl(), producing a SECOND RESET_PNL ledger row for the day (its pnl_delta is
+  -current_net, NOT zero) — so any RESET_PNL verification must SUM pnl_delta, never read a single row" (L252-256).
+  Evidence: the lines named; grep for `reset_daily_pnl`.
+- **P04-S111** | INTERPRETATION | Each reset writes minus the current sum, so after any number of resets the day's sum
+  is the P&L booked since the last one; nothing is counted twice. A reset in mid-session through the daily-loss
+  callback sets the realized figure that `get_snapshot` gives the pre-trade gate, and that the post-trade check reads,
+  to 0.0 for the rest of the day; what the gate then allows under the soft kill is part P03's and A13's. RESET_PNL rows
+  affect only this sum: the replay's carry-over selects RELEASE_USED rows only (L1918-1936), so a reset does not change
+  what the replay re-applies (part P05). Evidence: L1697-1711; `core/state_store.py` L2676-2680.
+
+<!-- END OF SECTION 8 -->

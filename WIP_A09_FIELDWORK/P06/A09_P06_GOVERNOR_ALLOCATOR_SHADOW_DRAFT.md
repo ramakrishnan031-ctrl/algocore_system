@@ -265,7 +265,8 @@ busy timeout). INTERPRETATION: two checks of the same strategy running at the sa
 both compute the loss and both call `_pause_strategy`, giving two WARNING lines and two alerts; the set stays
 consistent (a repeated `add` changes nothing). Whether this happened is UNKNOWN / NOT ESTABLISHED. A lock wait that
 ends in an error is caught and fails open (P06-S011). Evidence: `capital/strategy_governor.py` L42, L57 to L72, L132;
-`config/system_config.yaml` L345; `core/state_store.py` L107 to L113, L215 to L249; `main.py` L864 to L865.
+`config/system_config.yaml` L345; `core/state_store.py` L107 to L113, L215 to L249; `main.py` L865 to L866, L870
+to L887, L3786; `signals/signal_processor.py` L2381 to L2382.
 
 **P06-S031** — FACT. The governor's log lines are ERROR "strategy_governor.check_db_error: %s", WARNING
 "strategy_governor.circuit_breaker_fired" (with `extra`) and ERROR "strategy_governor.notifier_failed: %s". In the
@@ -381,8 +382,8 @@ exception that did leave `check()` would reach each path's outer `except Excepti
 PLACEMENT_FAILED). Evidence: `capital/strategy_governor.py` L57 to L87, L131 to L188; `signals/signal_processor.py`
 L1233 to L1238, L2340 to L2345, L2616 to L2620.
 
-**P06-S044** — FACT (owners' records, cited unchanged). The FCFS call is on the path that every dispatched signal
-takes in the `main.py` build. The gate path is reached only by entries already in the gate: no route adds a new entry
+**P06-S044** — FACT (owners' records, cited unchanged). The FCFS call is on the path of every dispatched signal that
+passes the earlier checks (P06-S039) in the `main.py` build. The gate path is reached only by entries already in the gate: no route adds a new entry
 (A07 EG-01; A03 H-50: only rows rehydrated from `gate_state`). The retest path is built only with the V2 switch; at
 the committed values nothing is built, and with the switch on `continue_from_retest` is not reached through the
 monitor at the baseline wiring (A08 AUDIT L352, the row for A07 SL-06; RT-01). The processor's own comment calls the
@@ -552,8 +553,8 @@ Evidence: the cited lines; `git grep` for `dynamic_by_winrate`, `min_multiplier`
 **P06-S064** — INTERPRETATION. If the allocator were wired as its docstring describes, its output would be keyed by
 strategy name and the processor looks weights up by `strategy_obj.name`; the sizer raises a negative weight to 0
 (`max(0.0, perf_weight)`) and caps the tiered quantity at twice the base quantity (P02-S061, P02-S063), and the
-allocator's own clamp would bound the weight to `[min_weight, max_weight]`. None of this runs at the baseline (P06-S061, P06-S062); it is recorded only to show the
-contract the two sides would share. Evidence: `capital/performance_allocator.py` L113 to L116, L126;
+allocator's own clamp would bound the weight to `[min_weight, max_weight]`. None of this runs at the baseline
+(P06-S061, P06-S062); it is recorded only to show the contract the two sides would share. Evidence: `capital/performance_allocator.py` L113 to L116, L126;
 `signals/signal_processor.py` L1120; `capital/position_sizer.py` L545, L605.
 
 **P06-S065** — FACT (A19's test as a stated expectation; not run) and HISTORICAL. `test_perf_weight_is_never_wired_in_production`
@@ -669,9 +670,12 @@ of rows changed is not checked. Evidence: `capital/shadow_engine.py` L231 to L27
 **P06-S078** — INTERPRETATION (store and SQLite behaviour). Every store connection runs `PRAGMA foreign_keys = ON`,
 and `shadow_trades` declares foreign keys to `signals(signal_id)` and `trades(trade_id)`. An INSERT whose `signal_id`
 has no `signals` row, or whose non-NULL `live_trade_id` has no `trades` row, therefore fails and is only logged, while
-the trade stays in `_active`; its later exit UPDATE then changes no row, silently. The NOT NULL columns
-(`signal_id`, `symbol`, `strategy`, `direction`, `entry_price`, `sys_sl`, `sys_tgt`, `date`, `created_at`) reject a
-None in the same way. The test fixture seeds parent rows for this reason (P06-S081). Evidence:
+the trade stays in `_active`; its later exit UPDATE then changes no row, silently. A NULL `live_trade_id` is
+accepted. The NOT NULL columns that a caller fills (`signal_id`, `symbol`, `strategy`, `direction`, `entry_price`,
+`qty`, `sys_sl`, `sys_tgt`) reject a None in the same way (an explicit NULL is refused even for `qty`, whose DEFAULT 0
+applies only when the column is left out); `date` and `created_at` are always set by the class. Checked in an
+in-memory SQLite database opened as the store opens its connections. The test fixture seeds parent rows for this
+reason (P06-S081). Evidence:
 `core/state_store.py` L107 to L113; `core/schema.sql` L957 to L979; `capital/shadow_engine.py` L125 to L128, L249 to
 L250, L270 to L271.
 
@@ -864,7 +868,7 @@ date, net of costs (P03-S056); its CONSECUTIVE_LOSSES check reads `recent_trade_
 CLOSED_MANUAL, `COALESCE(exit_time, updated_at)`) is read by `reports/daily_trade_review.py` L1055,
 `scripts/eod_broker_reconcile.py` L268 and `scripts/reconcile_pnl.py` L151 (A15's and A12's files). Other readers of
 `strategy_metrics` exist outside `capital/` (`scripts/system_manager.py` L563 to L572,
-`scripts/gemini_premarket_brief.py` L113 to L114; not A09's). Evidence: P03-S053, P03-S056; `core/state_store.py`
+`scripts/gemini_premarket_brief.py` L113 to L114; A15's scripts by the index's Appendix A). Evidence: P03-S053, P03-S056; `core/state_store.py`
 L972 to L1009, L3194 to L3230; the cited callers.
 
 <!-- END OF SECTION 5 -->
@@ -903,9 +907,11 @@ Evidence: `capital/performance_allocator.py` L56 to L63; `capital/shadow_engine.
 **P06-S101** — INTERPRETATION. Committed values of other topics' keys that bear on the governor's effect (context
 only; their owners keep them): with the global entry window `trading_hours.entry_start: "10:00"` to
 `entry_end: "15:00"` (A01's `MarketWindows`) and the cutoff "12:00", the governor can create a pause only for checks
-from 10:00 to just before 12:00, which is where the per-strategy windows also allow entry; it keeps rejecting a paused
-strategy until 15:00. `signal_processor.worker_count: 5` sets how many FCFS checks can run at once (P06-S030).
-Evidence: `config/system_config.yaml` L28, L47, L345, L735; `signals/signal_processor.py` L910 to L990.
+from 10:00 to just before 12:00, and only for signals inside the strategy's own entry window (checked just before the
+governor; A01's); a paused strategy's signals are rejected by the governor for the rest of the global window, after
+which the window check rejects them first. `signal_processor.worker_count: 5` sets how many FCFS checks can run at
+once (P06-S030). The per-strategy windows' committed values were not tabulated here. Evidence:
+`config/system_config.yaml` L28, L47, L345, L735; `signals/signal_processor.py` L910 to L990.
 
 **P06-S102** — FACT (A02's records, cited unchanged). A02 K-72: the `strategy_circuit_breaker` block (four keys) "all
 reach; an invalid time silently becomes 12:00 (no loader validator: part L)", MATCH (4), FACT, owner A09, with the

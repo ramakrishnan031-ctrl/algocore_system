@@ -658,4 +658,120 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 5 -->
 
+## 6. The drift handler (`capital/drift_handler.py` in full) and the `CapitalDriftDetected` event
+
+### 6.1 The event and its publishers
+
+- **P05-S065** | FACT, HISTORICAL | FACT: `CapitalDriftDetected` (`core/events.py` L164-169) is a dataclass adding
+  `expected`, `actual` and `delta` (floats, default 0.0) to `Event`'s `source_module` (required), `event_id`, `ts` and
+  `payload` (L65-74). HISTORICAL: its docstring: "Broker capital deviates beyond reconciliation tolerance" (L166). The
+  type is A01's (A01 M-11). Evidence: the lines named.
+- **P05-S066** | FACT | Every non-test publisher (grep for `CapitalDriftDetected(`), at the interface:
+
+| Publisher (file, lines) | `source_module` | `expected` | `actual` | `delta` | Unit, sign | When | Owner |
+|---|---|---|---|---|---|---|---|
+| `sync_from_broker`, FM9 (`capital/fund_manager.py` L1489-1494) | `fund_manager` | old total | new total | new − old | rupees, signed | at most once per process (09:15) | A09 |
+| `sync_from_broker`, overflow (L1512-1517) | `fund_manager_bucket_overflow` | 0.0 | most negative availability | abs(gap) | rupees, not negative | with that sync | A09 |
+| CHECK5 `POSITION_GREW` (`orders/order_reconciler.py` L2568-2573) | `order_reconciler` | local quantity | broker quantity | broker − local | shares, signed | at each detection that its alert backoff lets through (L2560-2562) | A12 |
+| G3 (`orders/order_reconciler.py` L3914-3919) | `order_reconciler` | expected broker net | broker net | abs(actual − expected) | rupees, not negative | beyond its tolerance, when its alert throttle lets it through (L3898-3900) | A12 |
+| check 7 (`orders/order_reconciler.py` L4048-4053) | `fund_manager_self_check` | record margin | chain `margin_delta` sum | margin − sum | rupees, signed | every cycle, one event per drifting reservation | A12 (meaning: this part) |
+
+  Evidence: the lines named; grep (no other non-test construction of the event).
+- **P05-S067** | FACT | A01 M-11's four meanings, as the code gives them (A01 keeps the type's record; this is the A09
+  side): broker money against the local figure (FM9 compares totals; G3 compares an expected broker net), a most
+  negative bucket availability against an expected 0.0 (overflow), share quantities (CHECK5), and a reservation's
+  margin against its ledger chain (check 7). The sign conventions differ too: FM9, CHECK5 and check 7 publish a signed
+  delta, the overflow event and G3 a non-negative one. The handler tells them apart only by `source_module`
+  (P05-S069). Evidence: P05-S066.
+
+### 6.2 The handler
+
+- **P05-S068** | FACT | `CapitalDriftHandler(config, kill_switch=None, logger=None)` (`capital/drift_handler.py`
+  L79-99) keeps the config, the kill switch and a logger, resolves three telemetry handles (`drift_handler`,
+  `drift.soft_rung`, `drift.hard_rung`; L93-95) and sets `_consecutive_log_only_cycles = 0` (L99).
+  `_ESCALATING_SOURCES` is {"fund_manager", "fund_manager_self_check", "fund_manager_bucket_overflow"} (L66-70); the
+  tier names are NOISE, LOG_ONLY, SOFT, HARD and SOFT_ESCALATED (L72-76). `get_consecutive_cycles` (L103-109) has no
+  non-test caller (grep). Wiring (A01's; interface): `main.py` builds it with `app_config.system.drift_handler`, the
+  kill switch and a logger and subscribes `on_drift` without `async_dispatch` (L3853-3858). Evidence: the lines named.
+- **P05-S069** | FACT | `on_drift(event)` (L111-128) calls `_handle` in a `try`; any exception is logged
+  (`log_exception`, then ERROR `drift_handler.on_drift_failed` with the source and the delta) and not re-raised (DH6).
+  `_compute_tier(drift_rs)` (L132-139): HARD if `drift_rs >= hard_kill_threshold_rs`, else SOFT if `>=
+  soft_kill_threshold_rs`, else LOG_ONLY if `>= log_only_threshold_rs`, else NOISE: absolute rupee thresholds with
+  inclusive lower bounds, relative to nothing. `_handle` (L141-193): telemetry (L144); `drift_rs = abs(event.delta)`
+  (L145), so the sign is discarded; the tier (L146); a source outside the escalating set gets INFO "drift event from
+  non-escalating source" with the tier and the fields, and the method returns with the counter untouched (L147-162);
+  for an escalating source, a WARNING "escalating drift event with ~zero expected; possible publisher bug" when
+  `abs(event.expected) < 1.0` (L166-175); then the counter: LOG_ONLY adds 1 and, once the count reaches
+  `consecutive_cycles_before_escalate`, a WARNING and the tier SOFT_ESCALATED (L178-187); SOFT or HARD resets it to 0
+  (L188-189); NOISE resets it to 0 (L190-191); then `_dispatch` (L193). Evidence: the lines named.
+- **P05-S070** | FACT | `_dispatch(tier, event, drift_rs)` (L195-260): NOISE → DEBUG and return (L201-206); any other
+  tier → CRITICAL "capital drift detected" with the tier, source, delta, expected, actual and counter (L208-219);
+  LOG_ONLY → return (L221-222); no kill switch → CRITICAL "escalation not possible, operator intervention required"
+  and return (L224-231); the reason text "capital drift <tier>: delta=Rs<drift_rs> (expected=..., actual=...,
+  source=...)" (L233-237); HARD → telemetry and `kill_switch.hard_kill(reason, triggered_by="drift_handler")`
+  (L239-246); SOFT or SOFT_ESCALATED → telemetry and `kill_switch.soft_kill(reason, triggered_by="drift_handler")`
+  (L247-254); an exception from either is logged CRITICAL "drift_handler: kill_switch invocation failed" (L255-260).
+  What the kill switch then does is A13's (`capital/kill_switch.py` L563 `soft_kill`, L690 `hard_kill`; interface).
+  Evidence: the lines named.
+- **P05-S071** | FACT, INTERPRETATION | FACT (the counter): it counts LOG_ONLY events, not cycles; the three escalating
+  sources share it; a NOISE, SOFT or HARD event from any of them resets it; after an escalation it is not reset, so
+  every further LOG_ONLY event from an escalating source is again SOFT_ESCALATED until a reset (L178-191); it is an
+  instance field with no lock (L99). INTERPRETATION (arithmetic; committed 250, 1,000, 2,500 and 3): check 7 publishes
+  one event per drifting reservation per cycle (P05-S066), so three reservations each 300 off escalate to a soft kill
+  within one 15-second cycle, and one reservation 300 off escalates at its third cycle, about 45 s (the legacy
+  decision record 11 gives the same figure, `docs/decisions/11_absolute_kill_ladder.md` L93); two reservations, one
+  300 off and one 100 off, alternate LOG_ONLY and NOISE within each cycle and never escalate; FM9 alone, one event per
+  process, can reach a count of 1 at most. Events reach the handler on the publisher's thread (the 09:15 thread, the
+  reconciler's thread; P05-S016), so the unlocked counter can be touched from two threads; any effect of that is not
+  established. The config's docstring speaks of "consecutive fund_manager events" (`core/config_loader.py`
+  L1879-1881), DH4 of "Consecutive-cycle escalation" (L34-40). Evidence: the lines named.
+- **P05-S072** | FACT, INTERPRETATION | A01 M-11's handed-off part, the zero-expected warning: FACT: the overflow event
+  is built with `expected=0.0` (`capital/fund_manager.py` L1514), so the warning "escalating drift event with ~zero
+  expected; possible publisher bug" (L166-175) is written for every overflow event, as A01 recorded. INTERPRETATION:
+  it is also written for an FM9 event whose `expected`, the old total, is under 1.0 rupee in size, as after a boot
+  seeded at 0.0 with no carry (P05-S019); for check 7, a record margin under 1.0 rupee would do the same. Evidence: the
+  lines named; A01 AUDIT M-11.
+- **P05-S073** | HISTORICAL, FACT | Legacy texts against the code (A01 M-11's handed-off part; A01 IC-52): DH1:
+  "Today that's {"fund_manager"} -- the FM9 sync_from_broker publisher. Events from order_reconciler (G3
+  CAPITAL_DRIFT, CHECK2 ORPHAN_ADOPTION, CHECK5 POSITION_GREW) are logged at INFO" (L15-24): FACT: the escalating set
+  has three sources (L66-70), and no CHECK2 or ORPHAN_ADOPTION publisher of the event exists (the five sites of
+  P05-S066); DH4: "Both escalating sources (fund_manager FM9 and fund_manager_self_check BL-3) share the same counter"
+  (L37-40), two of the three; DH2 and the config's docstring (a) say the delta is emitted in rupees "by the escalating
+  publisher" FM9 (L25-28; `core/config_loader.py` L1870-1872), one of three; `main.py`'s comment "Only
+  fund_manager-sourced events trigger kill_switch escalation" (L3849-3852). The legacy decision record 11 lists the
+  three sources (L181-182). Evidence: the lines named.
+- **P05-S074** | FACT, INTERPRETATION, HISTORICAL | FACT and INTERPRETATION, per source at the committed thresholds:
+  FM9: at most one event per process, tiered on |new − old| (P05-S017 to P05-S019); overflow: always with an invariant
+  violation and so a hard kill (P05-S015); check 7: tolerance 50.0, every cycle, LOG_ONLY from 250 with escalation
+  after three LOG_ONLY events (P05-S071), SOFT from 1,000, HARD from 2,500 (P05-S041 for the replay-side cases);
+  CHECK5 and G3: tiered and logged at INFO only, never a kill from the handler. HISTORICAL: decision record 11: "A
+  single ≥₹1,000 sample soft-kills; a single ≥₹2,500 sample hard-kills" (L87-90), and two G3 events of 06-Jul with
+  `expected=0.0`, `actual=10000.0` and `delta=10000.0`, logged at INFO, which the record calls "a seeding/startup
+  artefact ... unresolved" (L119-130); runtime claims, not examined here. Evidence: the lines named.
+
+### 6.3 Configuration, wiring and what the event leaves out
+
+- **P05-S075** | FACT, HISTORICAL | FACT (A02's loader; committed values only): `DriftHandlerConfig`
+  (`core/config_loader.py` L1865-1918; `extra="forbid"`, L1883) has `log_only_threshold_rs` 250.0,
+  `soft_kill_threshold_rs` 1,000.0, `hard_kill_threshold_rs` 2,500.0 and `consecutive_cycles_before_escalate` 3 as
+  defaults (L1884-1887); its validators require each threshold > 0 (L1889-1895), the cycle count ≥ 1 (L1897-1904)
+  and log_only < soft_kill < hard_kill (L1906-1918); `SystemConfig.drift_handler` has no default, so the section is
+  required (L2021). Committed: `config/system_config.yaml` L726-730, 250.0, 1000.0, 2500.0 and 3, equal to the
+  defaults. `main.py` passes the whole object (L3853-3857), so the code-effective values are the committed ones;
+  production-effective values: UNKNOWN / NOT ESTABLISHED. HISTORICAL: decision record 11 records that Rama kept the
+  values on 28-Jul-2026 ("Option A, LEAVE AS-IS", L3, L21-25), as A01 C22 cites. Evidence: the lines named.
+- **P05-S076** | FACT | Subscription order (A01's): the handler is built and subscribed at `main.py` L3853-3858, after
+  `rehydrate_from_open_trades` (L2815) and before the startup reconcile (L3880) and the 09:15 thread (L4113); every
+  publisher of the event runs after that point (the sync, P05-S020; the reconciler's checks from `reconcile_once()` at
+  L3880 on), so no drift event of the running process is published before the handler is subscribed (A01 C29: no
+  other event type is published before its subscription). The bus has no lock and dispatches on the exact type (A01
+  C29 (d), (e)). Evidence: the lines named.
+- **P05-S077** | FACT, INTERPRETATION | FACT: the event carries no reservation or trade ID, no bucket, no unit and no
+  cause; check 7's reservation ID goes only to its ERROR log and its `ReconciliationAction` (`orders/order_reconciler.py`
+  L4041-4045, L4060-4075); the handler's reason text names the tier, |delta|, expected, actual and source (P05-S070).
+  INTERPRETATION: a kill triggered by the handler names a source and an amount; the reservation, trade or bucket behind
+  it has to be found in the publishers' own logs. Evidence: the lines named.
+
+<!-- END OF SECTION 6 -->
+
 <!-- DRAFT-END -->

@@ -273,3 +273,95 @@ commented out); `main.py` L2855 to L2856.
 **P02-S075** — CONFIRMED. L707 to L752; quotes from L710 to L711 and L715 to L720.
 
 <!-- END OF BLOCK 3 -->
+
+---
+
+## Block 4 — P02-S076 to P02-S100
+
+**P02-S076** — CONFIRMED. L754 to L779; no log call.
+
+**P02-S077** — CONFIRMED. L656, L688, L723, L754 in that order; comment L686 to L687.
+
+**P02-S078** — CONFIRMED. L781 to L809; both reason formats as quoted; no log call.
+
+**P02-S079** — CONFIRMED. L424, L781 to L782 (no rounding).
+
+**P02-S080** — CONFIRMED. Each row re-checked against L453, L486, L515 to L521, L566 to L574, L614 to L620, L629
+to L636, L784 to L785; the same dict object is passed to every return after L515.
+
+**P02-S081** — CONFIRMED. L520, L617 and L635 (tier value, all `.get(score_tier, 1.0)` or `tier_mult` from L542);
+L618 and L636 (performance weight); no `effective_mult` key outside L574.
+
+**P02-S082** — CONFIRMED. Floors at L457, L495, L499, L602, L625; L639; no tick rounding in the file; outputs L781
+to L782 unrounded; `round(perf_weight, 4)` at L568, L573, L618, L636 (keys `perf_weight_applied` and `perf_weight`)
+and `round(..., 2)` at L785. (The reason strings format some values, for example `:.4f` at L449, which is not
+rounding of a returned value.)
+
+**P02-S083** — CONFIRMED (point (a): re-derived by plain arithmetic, no legacy code): 10.0 x (1 - 0.005) =
+9.949999999999999 in floats; 10.0 - that = 0.05000000000000071; 100.0 / 0.05000000000000071 = 1999.9999999999716;
+floor 1,999. The `_derive_prices` FIXED_PCT form `entry * (1 - sl_pct)` is its docstring (`signals/signal_processor.py`
+L1763); its exact code is P01's subject, as the draft says.
+
+**P02-S084** — CONFIRMED (point (a): re-derived). Intraday: risk floor(100 / 5) = 20; capital floor(7,000 / 100) = 70;
+concentration floor(1,000 / 500) = 2; L504 false (70 > 20), L506 false (20 > 2), so `CONCENTRATION`; tiered
+max(1, min(floor(2 x 0.5), 4)) = 1; final 1; value 500 <= 4,000; `margin_required` 100.0, `risk_amount` 5.0.
+Positional: risk floor(100 / 10) = 10, capital floor(3,000 / 500) = 6, concentration 2, final 1, `margin_required`
+500.0. All as stated.
+
+**P02-S085** — CONFIRMED. Continuous algebra: risk qty <= concentration qty iff 0.01 T / d <= 0.10 T / E iff
+d >= 0.10 E; capital qty <= concentration qty iff A x L / E <= 0.10 T / E iff A <= 0.10 T / L (2 % of T at L = 5.0,
+10 % at L = 1.0). Note: ties go to `CAPITAL` (L504), so "at or below" rather than "below"; with flooring the
+boundaries are approximate, as the draft says.
+
+**P02-S086** — CONFIRMED. L315 to L339; the six messages are exact; no log call.
+
+**P02-S087** — CONFIRMED. L226 to L242 (CRITICAL only when a logger is set, L227); L210 to L214.
+
+**P02-S088** — CONFIRMED (point (b)). Code path re-traced: FCFS outer `try` L895, sizing `try` L1111 catches only
+`BrokerError` (L1122), so a `ValueError` reaches `except Exception` L1233 and `update_signal_status(...,
+"PLACEMENT_FAILED", str(exc))` L1238; gate: outer `try` L2033, sizing `try` L2107 (`except BrokerError` L2118), generic
+handler L2340, status L2345; retest: outer `try` L2392, sizing `try` L2454 (`except BrokerError` L2460), generic
+handler L2616, status L2620. No intermediate `except Exception` lies between the sizing `try` and the outer handler
+on any path. `admit_prepared`'s generic handler (L1681 to L1683) is real but cannot receive a sizer exception: the
+enforce path does not call the sizer (see point (c) at P02-S121). Ownership of the routing stays an open point
+(D-44 P1: A06 keeps exception routing); not decided here.
+
+**P02-S089** — CORRECTED (minor completeness). The listed facts hold: `side` conversion (L1035, L2104, L2436);
+intent literal (`strategies/schema.py` L25, L152 to L158); screener tiers (`screening/quality_scorer.py` L122 to
+L132; `screening/hard_gate.py` L197 to L203); `INVALID_DERIVED_PRICE` with the M-4 comment
+(`signals/signal_processor.py` L1786 to L1798, comment L1787). But a non-positive price is not the only remaining
+case: on the retest path the tier passes through the retest monitor, which rebuilds a parked candidate with
+`tier=row.get("tier") or ""` (`screening/retest_monitor.py` L248) and builds it with `tier=tier or ""` (L363), and
+the `retest_state.tier` column is nullable (`core/schema.sql` L1324); an empty tier given to the sizer
+(`signals/signal_processor.py` L2444, L2457) raises `ValueError` at L332 to L335, routed to `PLACEMENT_FAILED`
+(P02-S088). (The gate path's `gate_state.tier` is `NOT NULL`, `core/schema.sql` L791; `screening/entry_gate.py` L220.)
+Whether a stored retest row can lack a tier is UNKNOWN / NOT ESTABLISHED (A08's and A03's files; interface only).
+
+**P02-S090** — CONFIRMED. L429 to L454.
+
+**P02-S091** — CONFIRMED. L461 to L487.
+
+**P02-S092** — CONFIRMED. L523 to L539.
+
+**P02-S093** — CONFIRMED. L565 to L601 (reason L575 to L580; WARNING L581 to L591 when a logger is set).
+
+**P02-S094** — CONFIRMED. L656 to L684; same code string at L480 and L675.
+
+**P02-S095** — CONFIRMED. L688 to L705.
+
+**P02-S096** — CONFIRMED. L721 to L752.
+
+**P02-S097** — CONFIRMED. L754 to L779; both reason texts as quoted.
+
+**P02-S098** — CONFIRMED. L626 (`tiered_qty = min(raw_qty, qty_by_flat)`), L754 and L763 to L769: the OFF reason is
+fixed text whatever the cause.
+
+**P02-S099** — CONFIRMED. CRITICAL L231, L431, L463, L658, L725; WARNING L582, L415 and the PS10 `_warn` (L343,
+L349, L822); INFO L402; no log at L524 to L539, L688 to L705, L754 to L779, L316 to L339, L312 to L313, L800 to L809.
+Every log call is conditional on a logger being set.
+
+**P02-S100** — CONFIRMED (Python semantics checked with plain numbers: `nan <= 0`, `nan < 0.05` are false;
+`math.floor(nan)` raises `ValueError: cannot convert float NaN to integer`). L320 to L327, L342, L348, L424, L429,
+L457. Note: the fund manager's snapshot is read (L357) before the raise.
+
+<!-- END OF BLOCK 4 -->

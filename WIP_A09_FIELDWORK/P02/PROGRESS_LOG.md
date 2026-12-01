@@ -12,3 +12,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:36 IST | DRAFT | Section 8 (inherited items, ID to statements; P02-S162 to P02-S173) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 9 (UNKNOWNs and points for the AUDIT)
 01-Dec-2026 12:39 IST | DRAFT | Section 9 (UNKNOWNs and points for the AUDIT; P02-S174 to P02-S188); draft complete, 188 statements, sections 1-9 | P02/A09_P02_POSITION_SIZER_DRAFT.md | Hand-back to the lead; P02 checker may start
 01-Dec-2026 12:47 IST | CHECK | Block 1 (P02-S001 to P02-S025) | P02/A09_P02_CHECK.md | Block 2 (P02-S026 to P02-S050)
+01-Dec-2026 12:49 IST | CHECK | Block 2 (P02-S026 to P02-S050) | P02/A09_P02_CHECK.md | Block 3 (P02-S051 to P02-S075)

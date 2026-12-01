@@ -106,3 +106,86 @@ L530, L592, L669, L696, L738, L770, L800.
 entry_price" but not an invalid `sl_price`, which also raises (L324 to L327).
 
 <!-- END OF BLOCK 1 -->
+
+---
+
+## Block 2 — P02-S026 to P02-S050
+
+**P02-S026** — CONFIRMED. `_warn` L813 to L822; `grep "_warn("` gives only L343 and L349 besides the definition;
+NI-1 comment L814 to L820; the pinning test exists at `tests/unit/test_position_sizer.py` L565 (located by grep, not
+run).
+
+**P02-S027** — CONFIRMED. `core/logger.py` L266 to L274 returns `logging.getLogger(name)`; `core/logger.py` contains
+no `setLoggerClass`, `setLogRecordFactory` or `makeRecord` (grep). The 29 extra names re-counted from L233 to L236,
+L345 to L352, L405 to L409, L418 to L421, L434 to L438, L466 to L471, L585 to L589, L661 to L666, L728 to L735; none
+is a standard LogRecord attribute. Note: `msg` also occurs as `_warn`'s parameter name (L813, L822), which is not an
+extra key; the quoted string "msg" occurs only in the comments L228, L815 and L818.
+
+**P02-S028** — CONFIRMED. `core/effect_telemetry.py` L102 to L114 (lock only in `handle`), L84 to L87 (`inc` is
+`self.n += 1`, no lock); sizer L251, L510, L396.
+
+**P02-S029** — CONFIRMED. `config/expected_managers.yaml` L4, L45 to L50, L226 to L232, L233 to L239 as quoted. A04
+AUDIT CS-07 ("Intended behaviour and source") records that the registry's references "main.py:2428" and
+"position_sizer.py:298-307" are to `297b587`.
+
+**P02-S030** — CONFIRMED. L307 to L313; no log call in the `except`.
+
+**P02-S031** — CORRECTED (minor precision). `lot_size(symbol)` returns `self.get_by_symbol(symbol).lot_size`
+(`core/instrument_cache.py` L276), and `get_by_symbol` raises `InstrumentNotFoundError` on a miss (L230 to L235). But
+the loader does not reject a single row: a row with a lot size below 1 raises `ConfigSchemaError` inside the row loop
+(L164 to L170, loop L140 to L178; the per-row `try` at L141 to L156 wraps only the parsing), so the whole load fails.
+The interpretation holds (a lot size from a loaded cache is an integer, L146, of at least 1). In `main.py` a failed
+load leaves `instrument_cache` as `None` (P02-S128), and the sizer then keeps the passed lot size.
+
+**P02-S032** — CONFIRMED. `git grep lot_size config/strategies/` gives `lot_size: 1` in all 16 files;
+`strategies/schema.py` L126 (default 1) and L279 to L284 (validator, at least 1); sizer L309.
+
+**P02-S033** — CONFIRMED. L309 to L313 precede L315 to L339.
+
+**P02-S034** — CONFIRMED. L316, L320, L324, L328, L332, L336, in that order.
+
+**P02-S035** — CONFIRMED (Python float semantics: `nan <= 0` and `inf <= 0` are false; a negative infinity fails
+the `<= 0` checks and raises). `perf_weight` and `entry_offset_pct` are not checked anywhere in L307 to L339.
+
+**P02-S036** — CONFIRMED. L341 to L353; PS10 at L21. Note: the WARNING is emitted only when a logger is set (L821).
+
+**P02-S037** — CONFIRMED. L342, L348 (strict comparisons), L424, L429. Note (interface, P01's subject): on the
+retest path the bad-structure reject runs before sizing (`signals/signal_processor.py` L2446 to L2452), so a
+wrong-side stop cannot reach the sizer there.
+
+**P02-S038** — CONFIRMED. L52 to L54, L356 to L359.
+
+**P02-S039** — CONFIRMED. L456, L498 to L500, L722 use `total_capital`; L494 to L496 uses `avail`.
+
+**P02-S040** — CONFIRMED. L374 to L384.
+
+**P02-S041** — CONFIRMED. L52 to L54, L356, L381 to L384.
+
+**P02-S042** — CONFIRMED. L386 to L423, each step and both quotes (L387, L413) as stated. Note: both log calls
+also carry `symbol` and `intent`, and run only when a logger is set (L401, L414).
+
+**P02-S043** — CONFIRMED. L399 (`margin_pct > 0` is false for 0, a negative value and NaN) to L400; no exception,
+so no fallback log, but the INFO "position_sizer.live_margin_used" is still written with `live_leverage` 1.0
+(L401 to L411). A04 AUDIT RD-10 records the cached 0.0 (300 s) as stated.
+
+**P02-S044** — CONFIRMED. No bound on `live_leverage` in L389 to L423; `core/config_loader.py` L389 to L409 bounds
+only the four configured map values (and L270 to L289 the bounds themselves).
+
+**P02-S045** — CONFIRMED. L391, L396 (count before conversion), L399 (`None > 0` raises `TypeError` in Python 3),
+L412 to L423 (the except path logs `fallback_leverage: leverage` without resetting it; only the INFO log call, L401
+to L411, follows L400).
+
+**P02-S046** — CONFIRMED. `main.py` L2840 to L2863 (no `broker_adapter`); sizer L166, L194, L389. A04 CS-07 and RD-10
+record the same.
+
+**P02-S047** — CONFIRMED. `main.py` L2678 to L2683; `config/system_config.yaml` L208 to L211 (5.0, 6.0, 1.0, 5.0). The
+interpretation rests on `strategies/schema.py` L25 and L152 to L158 (intent INTRADAY or DELIVERY only).
+
+**P02-S048** — CONFIRMED. L424.
+
+**P02-S049** — CONFIRMED. L426 to L454; comment L427 to L428 quoted exactly. Note: the CRITICAL log needs a logger
+(L430).
+
+**P02-S050** — CONFIRMED. L456 to L457.
+
+<!-- END OF BLOCK 2 -->

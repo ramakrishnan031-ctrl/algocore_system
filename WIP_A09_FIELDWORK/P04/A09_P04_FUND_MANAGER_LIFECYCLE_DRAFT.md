@@ -62,9 +62,9 @@ R:R, sizing, risk and capital allocation).
   FM17 "NOT in scope: position sizing, risk per trade, cost deduction"; FM20 (BL-4) the hard-kill wrapper of
   `commit_to_used`, "Scope: commit_to_used only; reserve() and release_used() keep their existing (recoverable /
   reconciler-backstopped) error policies". "What This Module Does NOT Do" (L70-74) includes "Does not deduct broker
-  costs (caller passes net values)". Whether each claim holds is tested in the statements cited: FM2 (P04-S022,
-  P04-S106), FM3 (P04-S028), FM4 (P04-S013), FM5 (P04-S024), FM6 (P04-S036), FM7 (P04-S095), FM10 (P04-S026), FM12
-  (P04-S017), FM14 (P04-S117), FM20 (P04-S077); the cost wording (P04-S091). Evidence: L1-75.
+  costs (caller passes net values)". Whether each claim holds is tested in the statements cited: FM2 (P04-S025,
+  P04-S026), FM3 (P04-S039), FM4 (P04-S013), FM5 (P04-S024), FM6 (P04-S037), FM7 (P04-S095), FM10 (P04-S028), FM12
+  (P04-S017), FM14 (P04-S109), FM20 (P04-S073); the cost wording (P04-S091). Evidence: L1-75.
 
 ### 1.2 Constants and the intent sets
 
@@ -132,7 +132,7 @@ R:R, sizing, risk and capital allocation).
   `symbol`, `qty`, `price`, `intent`, `margin`, `bucket`, `signal_id`, `ts`, `slm_buffer` (default 0.0, FIX-090) and
   `strategy` (default `None`, H-7, "tag for the per-strategy cap count"). It is built in three places: `_apply_reserve`
   (L2177-2189, all eleven fields), `release_slm_buffer` (L744-755) and `top_up_reservation` (L858-869); the last two
-  pass no `strategy`, so the rebuilt record's `strategy` is `None` (P04-S046, P04-S053). HISTORICAL:
+  pass no `strategy`, so the rebuilt record's `strategy` is `None` (P04-S053, P04-S061). HISTORICAL:
   `top_up_reservation`'s comment says "dataclass is frozen, so create a new instance" (L856) and
   `get_live_reservations`' docstring says the records "are treated as immutable in this codebase" (L1552-1553);
   `release_slm_buffer`'s comment says "Update the reservation in-place" (L743) while it builds a new record. Evidence:
@@ -223,7 +223,7 @@ R:R, sizing, risk and capital allocation).
   `release_used` (L1275 through `_committed_release_margin`, L1397; L1346), `commit_adopted_entry` (L1105 `_commit_exists`,
   L1112 `_restore_reserve_from_ledger`), `restore_adopted_reservation` (L1156), `release_adopted_reservation`
   (L1193-1199) and `reset_daily_pnl` (L1697, then its write); and `release_used` calls the `on_daily_loss_breach`
-  callback inside the lock (L1356-1361; P04-S097). INTERPRETATION: FM5 (P04-S002) holds in the sense that one RLock
+  callback inside the lock (L1356-1361; P04-S096). INTERPRETATION: FM5 (P04-S002) holds in the sense that one RLock
   guards every capital mutation; the lock's hold time includes these database waits (A03 P-12, UNKNOWN, A03's record
   unchanged) and, on a breach, the whole callback. Evidence: the lines named.
 
@@ -282,7 +282,7 @@ R:R, sizing, risk and capital allocation).
   while `release` writes a negative one (L661); `balance_before`/`balance_after` "available before/after mutation
   (bucket-scoped)" (L526-527), but INIT and SYNC write totals and RESET_PNL writes the day's P&L and 0.0 (L1706-1707);
   `trade_id` "set on COMMIT/RELEASE_USED when known" (L533), but `commit_to_used` passes no `trade_id` (L954-968), so
-  every COMMIT row has a NULL `trade_id` and the store reaches it through `trades.reservation_id` (P04-S092);
+  every COMMIT row has a NULL `trade_id` and the store reaches it through `trades.reservation_id` (P04-S090);
   `pnl_delta` "nonzero on RELEASE_USED only" (L535), but RESET_PNL writes `-old_pnl` (L1710; the store's own
   docstring names both, `core/state_store.py` L2663-2665). INTERPRETATION: a reader that takes the latest row's
   `balance_after` as a capital figure gets an availability, a total or a P&L figure depending on the entry type; one
@@ -370,7 +370,7 @@ R:R, sizing, risk and capital allocation).
   `CapitalInvariantViolation` the reservation is in `_reservations` and in the ledger, the kill switch's `hard_kill`
   has been called and the caller receives the exception, not the ID (P04-S026). INTERPRETATION: such a reservation
   holds availability and counts in both reservation counts until a release by its ID, which the processor cannot make
-  (it never received the ID); the ledger lookup by signal (`get_reservation_id_for_signal`, P04-S126) is the only
+  (it never received the ID); the ledger lookup by signal (`get_reservation_id_for_signal`, P04-S125) is the only
   route back to it. Evidence: the lines named.
 - **P04-S042** | FACT, INTERPRETATION | FACT (interface): the three call sites wrap `reserve` in `try ... except
   BrokerError` and map an unsuccessful result to `_PipelineReject("RESERVE_FAILED", reservation.reason_if_failed)`
@@ -385,7 +385,7 @@ R:R, sizing, risk and capital allocation).
 - **P04-S044** | FACT, INTERPRETATION | FACT: the strategy tag is kept in memory only (`_Reservation.strategy`,
   L611, L2188); the RESERVE row has no strategy column (P04-S027). The restore path and the replay re-create
   reservations without `strategy` or `slm_buffer` (L2288-2298; L2105-2115, part P05). INTERPRETATION: after a restart
-  a restored or replayed reservation is invisible to `count_live_reservations_for_strategy` (P04-S112), and a
+  a restored or replayed reservation is invisible to `count_live_reservations_for_strategy` (P04-S103), and a
   restored reservation shows no separate buffer (its margin, read from the RESERVE row, still includes it). Evidence:
   the lines named.
 - **P04-S045** | FACT, HISTORICAL | FACT: the SL-M buffer is computed on every reservation, whatever the intent and
@@ -393,7 +393,7 @@ R:R, sizing, risk and capital allocation).
   HISTORICAL: its comment: "FIX-090: Add SL-M margin buffer (5% for unknown fill price risk) / Buffer is held until
   SL-M is accepted, then released via release_slm_buffer()" (L560-561); the committed key's comment: "5% buffer for
   SL-M margin (unknown fill price risk)" (`config/system_config.yaml` L203), beside the `sl_limit_offset_pct` comment
-  "SL legs are SL (stop-limit) ... (Zerodha rejects SL-M via API)" (L204). Where the buffer goes afterwards: P04-S048
+  "SL legs are SL (stop-limit) ... (Zerodha rejects SL-M via API)" (L204). Where the buffer goes afterwards: P04-S051
   (the named release has no caller) and P04-S070 (it returns at the commit as part of the excess). Evidence: the
   lines named.
 - **P04-S046** | INTERPRETATION | The sizer's capital rung uses the unbuffered margin while `reserve` tests the
@@ -419,7 +419,7 @@ R:R, sizing, risk and capital allocation).
   (FM5) ... False -- reservation_id not found (already released or unknown). Idempotent" (L638-647). Evidence: the
   lines named.
 - **P04-S048** | FACT | What is released is the record's current `margin`: the reserved total including the SL-M
-  buffer and any top-up (P04-S036, P04-S056); `qty`, `price` and `intent` are not used. `release` writes no log line
+  buffer and any top-up (P04-S036, P04-S057); `qty`, `price` and `intent` are not used. `release` writes no log line
   (no `self._log` call in L637-687); the RELEASE row is the record. Evidence: the lines named.
 - **P04-S049** | FACT | Idempotence: an unknown or already released ID returns `False` with no log line, no ledger row
   and no state change (L651-653). So a second release of one reservation (A06 EV-05) is a no-op that returns `False`.
@@ -428,9 +428,9 @@ R:R, sizing, risk and capital allocation).
   (section 9). Evidence: the lines named; grep for `= self._fm.release(`.
 - **P04-S050** | FACT, INTERPRETATION | FACT: `release` checks only that the record is present: it does not know whether
   an order for the reservation is live at the broker. After a release the record is gone, so a later
-  `commit_to_used` for the same ID raises `ValueError` and trips the hard kill (P04-S077), while the recovery path's
+  `commit_to_used` for the same ID raises `ValueError` and trips the hard kill (P04-S075), while the recovery path's
   `commit_adopted_entry` first re-creates the record from the RESERVE row, testing only for an existing COMMIT row,
-  not for a RELEASE row (L1105-1112, L2237-2307; P04-S083). INTERPRETATION: a release followed by a fill (A06 EV-04's
+  not for a RELEASE row (L1105-1112, L2237-2307; P04-S081). INTERPRETATION: a release followed by a fill (A06 EV-04's
   "second capital owner" case) therefore ends in a hard kill on the normal fill path and in a re-reservation plus
   commit on the recovery path; which path a late fill takes is A10's and A12's. Evidence: the lines named.
 
@@ -460,7 +460,7 @@ R:R, sizing, risk and capital allocation).
   strategy tag (P04-S012), so the per-strategy count would stop counting it; the buffer row shares the entry type
   RELEASE with full releases, and the replay treats any RELEASE row in an open trade's chain as an anomaly that is
   not applied (L2134-2144, part P05), so a replayed commit computed after a buffer release would leave the buckets
-  short by the buffer (arithmetic, as in P04-S060 with the opposite sign). Not reachable at the baseline (no caller).
+  short by the buffer (arithmetic, as in P04-S062 with the opposite sign). Not reachable at the baseline (no caller).
   Evidence: the lines named.
 - **P04-S055** | INTERPRETATION | Where the buffer goes in practice: it stays in `reserved` from the reservation until
   the record is committed or released. At the commit the full margin (buffer included) leaves `reserved` and the
@@ -695,7 +695,7 @@ R:R, sizing, risk and capital allocation).
   `costs`, `direction`, `trade_id`, reason `<symbol> exit: qty=<q> price=<p> pnl=<n:.2f> costs=<c:.2f>`, no
   `signal_id` or `reservation_id`; L1299-1320); used minus `margin`, availability plus `margin + pnl`, `_total` plus
   `pnl` (L1323-1326); the invariant check, captured (L1330-1334); when it passed, the post-trade daily-loss check
-  (L1337-1361; P04-S095) and the result `ReleaseResult(reservation_id="", margin_released=margin, bucket=bucket,
+  (L1337-1361; P04-S094) and the result `ReleaseResult(reservation_id="", margin_released=margin, bucket=bucket,
   pnl_delta=pnl)` (L1363-1368); after the lock a captured violation is handled and re-raised (L1370-1373). Evidence:
   the lines named.
 - **P04-S088** | FACT, INTERPRETATION | FACT (formula and units): released margin = committed margin × `exit_qty` ÷
@@ -780,7 +780,7 @@ R:R, sizing, risk and capital allocation).
   the lock (reservations, commits, other closes, snapshot reads) wait until the callback returns, broker cancels and
   exits and the notifier's send included. C.1's rule of acting only after the lock is released (P04-S026) is applied
   to invariant violations, not to this callback. After step 7 the day's realized sum read by `get_snapshot` and by
-  this check is 0.0 for the rest of the day (P04-S116). The callback's content is A01's (wiring), A12's (EOD) and
+  this check is 0.0 for the rest of the day (P04-S111). The callback's content is A01's (wiring), A12's (EOD) and
   A13's (kill switch); whether a breach ever fired: UNKNOWN / NOT ESTABLISHED. Evidence: the lines named; L1356-1361.
 
 ### 7.5 Failure routes, callers' handling, exactly-once
@@ -1098,3 +1098,70 @@ R:R, sizing, risk and capital allocation).
   Evidence: L1562-1589; P04-S100 to P04-S103.
 
 <!-- END OF SECTION 11 -->
+
+## 12. UNKNOWNs and points for the AUDIT (no classification)
+
+### 12.1 UNKNOWNs
+
+- **P04-S129** | UNKNOWN / NOT ESTABLISHED | The production-effective values of the keys in section 10 (bucket split,
+  leverage map, daily-loss percentage, drift threshold) and whether production ran the conditional split. Evidence:
+  no runtime configuration snapshot was examined in this part.
+- **P04-S130** | UNKNOWN / NOT ESTABLISHED | The runtime contents of `fm_ledger`: how many rows of each entry type
+  exist, whether any TOP_UP row exists, and whether any reservation chain is RESERVE without a closing row. Evidence:
+  no database was examined; the rows a run would leave are described at P04-S029.
+- **P04-S131** | UNKNOWN / NOT ESTABLISHED | Whether any reservation was ever left held with no holder (after a
+  violation in `reserve`, a failing status write, an EOD stop or a manual cleanup) and for how long. Evidence:
+  P04-S041, P04-S102, P04-S124; code only.
+- **P04-S132** | UNKNOWN / NOT ESTABLISHED | Whether a top-up ever occurred and was followed by a restart while its
+  trade was OPEN or PARTIAL (the replay offset of P04-S062). The INFO line `order_placer.price_drift_top_up_success`
+  and the TOP_UP rows would show the first part. Evidence: code only.
+- **P04-S133** | UNKNOWN / NOT ESTABLISHED | Whether a commit ever had a negative excess larger than its bucket's slack
+  (P04-S072), and whether any `commit_to_used` ever failed and fired BL-4 (the CRITICAL line
+  `commit_to_used_failed_hard_kill` would show it). Evidence: code only.
+- **P04-S134** | UNKNOWN / NOT ESTABLISHED | Whether the post-trade daily-loss callback ever fired, and how long the
+  fund manager's lock was then held (P04-S096); the CRITICAL line `fund_manager.daily_loss_breach` would show the
+  first. Evidence: code only.
+- **P04-S135** | UNKNOWN / NOT ESTABLISHED | Whether two commit paths ever ran for one reservation (A10's, P04-S069),
+  whether the adopted-entry path ever re-created a released or committed reservation (A12's gates, P04-S084), and
+  whether any `release_used` ran with an intent of the other bucket or an exit quantity above the committed one
+  (P04-S092, P04-S093). Evidence: code only.
+- **P04-S136** | UNKNOWN / NOT ESTABLISHED | Whether the recompute fallback of `_committed_release_margin` was ever
+  taken (the WARNING `fund_manager.release_used_commit_unresolved` would show it) and, if so, with what difference from
+  the committed margin. Evidence: code only.
+
+### 12.2 Points for the AUDIT
+
+Pointers only: each names what the AUDIT may examine and the statements that hold the facts; no point is classified
+here, and points in other topics' files are listed for their owners.
+
+| Point | What the AUDIT may examine | Statements | Owner of the code |
+|---|---|---|---|
+| 1 | A topped-up reservation's chain (RESERVE, TOP_UP, COMMIT) replayed without the TOP_UP row while the COMMIT excess includes it: an offset equal to the top-up and a failed end-of-replay check | P04-S062, P04-S132 | A09 (P04 writer, P05 replay) |
+| 2 | The SL-M buffer: levied on every reservation; its named release has no caller; the key is not passed; the buffer returns only through the commit's excess or a release | P04-S045, P04-S051 to P04-S055, P04-S070, P04-S116 | A09; A02 K-08 |
+| 3 | The strategy tag lost on a top-up, a restore and a replay, against H-7's "no overlap and no gap" | P04-S044, P04-S061, P04-S103, P04-S104 | A09; the cap A06's |
+| 4 | `reserve`'s validation: no positivity or upper bound, negative inputs ending in a hard kill, undocumented exceptions, the unreachable `except TypeError`; a violation leaving a reservation no caller can release; the unreachable `RESERVE_BROKER_ERROR` branch | P04-S040, P04-S041, P04-S042 | A09; A06 (branch) |
+| 5 | The result dataclasses' field comments against the failure returns; `ReleaseResult.reservation_id` always empty | P04-S010, P04-S011 | A09 |
+| 6 | `commit_to_used` single-shot per reservation: a commit for an absent record is treated as corruption (hard kill); partial fills; a fill after a release | P04-S050, P04-S069, P04-S075 | A09; the commit paths A10's |
+| 7 | A negative commit excess beyond the bucket's slack ending in a per-bucket violation and a hard kill | P04-S072, P04-S133 | A09 |
+| 8 | The restored record's intent derived from the bucket (COVER_ORDER or BRACKET_ORDER committed at INTRADAY leverage); the restore not testing for RELEASE or COMMIT rows; "the ledger balances once"; the unclaimed window in `release_adopted_reservation` | P04-S079 to P04-S081, P04-S084, P04-S085 | A09; the gates A12's |
+| 9 | `release_used`: the bucket from the caller's intent, unchecked against the commit; exit quantity above the committed one; no exactly-once guard; the recompute fallback; a database error against "must never raise" | P04-S089, P04-S090, P04-S092, P04-S093, P04-S099; A03 Q-18 | A09; callers A10, A11, A12 |
+| 10 | The post-trade daily-loss limit taken on the current total; the callback (full EOD sequence and `reset_daily_pnl`) run inside the fund manager's lock; the day's realized sum zeroed mid-session | P04-S094 to P04-S096, P04-S111, P04-S126 | A09; A01 (wiring), A12 (EOD), A13 (kill switch); the gate P03 |
+| 11 | Stated design against code: FM2 "before commit"; FM17 and "does not deduct broker costs"; "first RESERVE row" against the latest; "frozen" and "in-place" comments; the schema's column comments against the rows written; the placer's "SHORT position" comment against the direction-blind margin | P04-S012, P04-S026, P04-S030, P04-S060, P04-S091, P04-S125 | A09; A03 (schema comments); A10 (placer comment) |
+| 12 | Reservations held with no holder and no sweep, against the counts' "authoritative" claim | P04-S101, P04-S102, P04-S124, P04-S131 | A09 |
+| 13 | The placer treating a `ValueError` or `CapitalInvariantViolation` from the top-up as a failed quote and placing anyway | P04-S059 | A10 (routing); A09 (exceptions) |
+| 14 | The unrealized MTM: one freshness stamp for the whole map; gross MTM beside a net realized figure; two methods with no caller | P04-S107, P04-S108 | A09; A12 (refresh); P03 (gate) |
+| 15 | Dead code: `release_slm_buffer`, `_bucket_reserved`, `_bucket_used`, `remove_unrealized_mtm`, `get_total_unrealized_mtm` | P04-S032, P04-S051, P04-S108 | A09 |
+| 16 | `resolve_bucket_allocation` ignoring `intraday_pct` on the enabled two-book branch; the sum checked only on the disabled branch (dormant at the committed files) | P04-S007, P04-S008 | A09; A01 (call) |
+| 17 | Database I/O and the breach callback inside the capital lock | P04-S024, P04-S096; A03 P-12 | A09 |
+| 18 | The standalone EOD script reading the latest `balance_after` as the total | P04-S030 | the script's owner; P05 (ledger meaning) |
+| 19 | A03 P-11 points (1) and (2): realized P&L missing from the day's sum after a CHECK1 stop; a replayed RESERVE without COMMIT for an adopted OPEN trade | P04-S122, P04-S123 | A09 (with P05); A12 |
+| 20 | The intent sets held in two files and imported privately by a third | P04-S004 | A09; A06 |
+| 21 | `reset_daily_pnl` and `get_snapshot` without the initialization guard | P04-S034 | A09 |
+| 22 | Brief alignment: `orders/cnc_gtt_monitor.py` is A11's in the index, A12's in the brief | P04-S115 | the lead |
+
+### 12.3 Draft status
+
+- Statements P04-S001 to P04-S136; sections 1 to 12 complete; 22 points for the AUDIT. Prepared by the DRAFT helper
+  for the checker and the lead; nothing here is a project record or a decision. Finished: see the progress log.
+
+<!-- DRAFT-END -->

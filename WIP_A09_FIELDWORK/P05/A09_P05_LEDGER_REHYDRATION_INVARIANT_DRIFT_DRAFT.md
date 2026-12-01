@@ -121,4 +121,135 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 1 -->
 
+## 2. `sync_from_broker` (L1411-1541) and its 09:15 caller
+
+### 2.1 Contract, steps and formulas
+
+- **P05-S010** | FACT, HISTORICAL | FACT: `sync_from_broker(broker_balance)` returns `None` (L1411). HISTORICAL: its
+  docstring: "Update total capital from broker truth (FM9). Available = total - reserved - used (per bucket). NEVER
+  subtracts used from broker_balance (audit double-deduction fix). Args: broker_balance: net equity from broker
+  (already the total; NOT net of positions)" (L1412-1419); FM9 in the module docstring: "sync_from_broker(balance):
+  sets total, recomputes available. NEVER subtracts used from broker balance" (L23-24). The FIX 1 comment in the body
+  says the opposite of "NOT net of positions": "`broker_balance` is CASH. Any position carried into this session had
+  its margin taken out of that cash by the broker already, so the account is cash + carry" (L1424-1429). Evidence:
+  the lines named.
+- **P05-S011** | FACT | The steps, in order, under the lock (L1420) up to the invariant check: (1)
+  `_assert_initialized` (L1421); (2) `old_total = self._total` (L1422); (3) `carry_total = intraday_carry +
+  positional_carry`, `new_total = broker_balance + carry_total` (L1430-1431); (4) the SYNC row (L1437-1446;
+  P05-S012); (5) `_total = new_total` (L1449); (6) each bucket's availability recomputed as `_bucket_base(bucket) −
+  reserved − used` (L1454-1467); (7) INFO `fund_manager.sync_from_broker` with the old and new totals, the cash and
+  the carry (L1468-1472); (8) the FM9 event collected when `abs(new_total − old_total) > 1.0` (L1487-1494;
+  P05-S014); (9) the bucket-overflow event collected when either availability is below −1.0 (L1499-1517; P05-S015);
+  (10) `_check_invariant("sync_from_broker", self._session_id)`, a violation captured (L1522-1527). After the lock
+  every collected event is published, each in its own `try` (L1530-1537), then a captured violation is handled and
+  re-raised (L1539-1541). Reserved, used, the reservation records and both carries are not changed. Evidence: the
+  lines named.
+- **P05-S012** | FACT | The SYNC row: `amount = new_total − old_total`, `bucket = "both"`, `balance_before =
+  old_total`, `balance_after = new_total`, reason `broker sync: <old:.2f> -> <new:.2f>`, no signal, reservation or
+  trade ID, and `margin_delta`, `pnl_delta` and `costs` 0.0 (L1438-1446). Both balances are totals that include the
+  carry, not the bucket-scoped availabilities that the schema's column comments describe (`core/schema.sql` L527-528;
+  P04-S030 as corrected by the P04 CHECK). Evidence: the lines named.
+- **P05-S013** | FACT, INTERPRETATION | FACT (formulas): `_bucket_base(bucket)` (L2311-2335) returns `(_total −
+  carry_total) × pct + that bucket's own carry`. With the intraday carry always 0.0 (L1831), after the sync the
+  intraday base is 0.70 × `broker_balance` and the positional base 0.30 × `broker_balance` + positional carry, and
+  each availability is that base minus the bucket's reserved and used (L1462-1467). INTERPRETATION (arithmetic): the
+  two bases sum to `_total` when the percentages sum to 1.0 (FM12's 1e-9 check, P04-S017), so after a sync available +
+  reserved + used over both buckets equals `_total` by construction (within float rounding, compared at paise with a
+  1.0 tolerance): the sync cannot fail the global equality and fails only through the non-negativity guards (a
+  bucket's availability, or a pre-existing negative reserved or used, below −1.0, or a total below −1.0; P05-S058).
+  The re-split also discards any earlier per-bucket attribution of realized P&L (P05-S008). If the cash already
+  excludes the margin the broker blocks for an intraday position (G3's 20-Aug text, P05-S009), an intraday position
+  open at the sync is deducted twice, once from the cash and once as `intraday_used`; at the baseline the only call is
+  the 09:15 one-shot after a pre-market start (P05-S020), when intraday positions are not normally open. Evidence:
+  the lines named.
+
+### 2.2 The two events and the order of effects
+
+- **P05-S014** | FACT, HISTORICAL | FACT: the FM9 event: when `abs(delta) > 1.0` with `delta = new_total − old_total`
+  (L1487-1488; a literal 1.0, not the `_INVARIANT_TOLERANCE` constant of the same value),
+  `CapitalDriftDetected(source_module="fund_manager", expected=old_total, actual=new_total, delta=delta)`
+  (L1489-1494): rupees, signed, positive when the broker figure rose. HISTORICAL: the FIX 1 comment: "compare like
+  with like. `old_total` already includes the carry, so differencing it against raw broker CASH would report a
+  phantom drift of exactly the carry on the first sync after a rehydrate" (L1482-1486). Evidence: the lines named.
+- **P05-S015** | FACT, INTERPRETATION, HISTORICAL | FACT: the overflow event: when `intraday_avail < −1.0` or
+  `positional_avail < −1.0` after the re-split (L1499-1502), the telemetry counter of `fm.bucket_overflow` is
+  incremented (L1506) and `CapitalDriftDetected(source_module="fund_manager_bucket_overflow", expected=0.0,
+  actual=gap, delta=abs(gap))` is collected, with `gap = min(intraday_avail, positional_avail)` (L1511-1517). FACT:
+  the same condition makes `_check_invariant`'s per-bucket guard raise (L2427-2454; `capital/invariant.py`
+  L155-160, L232-233), so every overflow event comes with a captured violation in the same call. INTERPRETATION: the
+  violation route then calls `hard_kill` whatever tier the drift handler gives the overflow event (P05-S016,
+  P05-S067); the event adds a CRITICAL log line, the handler's "~zero expected" warning (P05-S072) and, for a gap from
+  1,000 to under 2,500, a `soft_kill` before the hard kill (from 2,500, a `hard_kill` from the handler first).
+  HISTORICAL: the telemetry comment "a bucket overflow detected (H-1; IA-P6-06 — 0 ever, by design)" (L1504-1505), a
+  runtime claim not examined here. Evidence: the lines named.
+- **P05-S016** | FACT | After the lock: the events are published first, each `self._bus.publish(evt)` in its own
+  `try` whose exception is logged at ERROR `fund_manager.publish_drift_failed` (L1530-1537); then
+  `_handle_invariant_violation` runs (telemetry, `hard_kill`, then the critical callback, each in its own `try`;
+  L2473-2516) and the violation is re-raised (L1539-1541). The C.1 comment gives the reason for acting outside the
+  lock (L1474-1478). The drift handler is subscribed without `async_dispatch` (`main.py` L3858), so the bus runs
+  `on_drift` on the publishing thread, the 09:15 thread, before `publish` returns (`core/events.py` L300-345);
+  `on_drift` swallows its own exceptions (`capital/drift_handler.py` L117-128), so no `EventDispatchError` reaches the
+  fund manager from it. Evidence: the lines named.
+
+### 2.3 What the sync does with a change of broker money
+
+- **P05-S017** | FACT, INTERPRETATION | FACT: the code makes no distinction between a deposit, a withdrawal, broker
+  charges, a credited or debited P&L, an adapter default and any other difference: every change of broker net between
+  the boot read and the 09:15 read enters `delta` alike (L1431, L1487); the SYNC row has no field for a cause
+  (L1438-1446); the drift handler tiers `abs(delta)` (`capital/drift_handler.py` L145), so a rise and a fall of the
+  same size get the same tier. INTERPRETATION (arithmetic; committed thresholds 250, 1,000 and 2,500, P05-S075): a
+  change of 1,000 or more between the two reads, in either direction, soft-kills at 09:15; 2,500 or more hard-kills;
+  250 to under 1,000 is logged CRITICAL and counted once. A01 C22 records this consequence as handed to A09 and A13;
+  its history question (A01-12) stays OPEN and is not answered here. Evidence: the lines named; A01 AUDIT C22.
+- **P05-S018** | FACT, INTERPRETATION | FACT: `sync_from_broker` has no guard for a zero or otherwise implausible
+  `broker_balance`; the reconciler's G3 skips a broker net of exactly 0.0 only outside 09:00 to 15:45
+  (`orders/order_reconciler.py` L117-118, L3849-3863; A12's), a window that contains 09:15. INTERPRETATION
+  (arithmetic): a 09:15 read of 0.0, reported or defaulted (P05-S005), gives `new_total` = C, the positional carry,
+  and `delta` = −net_boot: 10,000 at boot and 0.0 at 09:15 give −10,000, the HARD tier, so the drift handler
+  hard-kills; if any intraday reservation or position is held, the intraday availability also goes negative and the
+  overflow event and the violation follow (P05-S015). Evidence: the lines named.
+- **P05-S019** | HISTORICAL, INTERPRETATION, UNKNOWN / NOT ESTABLISHED | HISTORICAL: the thread's docstring (FIX-164)
+  names its case: "the system starts pre-market with stale Rs 0 margins and the user deposits funds after startup but
+  before 09:15" (`main.py` L984-985); FIX-189's comment says the funds endpoint returns net 0.0 outside the session
+  (`orders/order_reconciler.py` L3841-3848; cited by A04 RD-06). INTERPRETATION (arithmetic): if a pre-market boot read
+  0.0 and 09:15 read a cash of 10,000, the seed is 0.0 (P05-S002, P05-S006) and the FM9 delta is +10,000, the HARD
+  tier: the drift handler hard-kills at 09:15 while `main.py` announces the same change as the INFO message "Capital
+  Updated at Market Open" (P05-S021); the event's `expected` is then about 0.0, so the handler's "~zero expected"
+  warning fires too (P05-S072). Whether any boot read 0.0, or any 09:15 sync produced a drift event: UNKNOWN / NOT
+  ESTABLISHED; the legacy decision record 11 says that no event from an escalating source appeared in about 22 trading
+  days of logs (`docs/decisions/11_absolute_kill_ladder.md` L101-117; HISTORICAL, a runtime claim). The intent behind
+  this path is A01-12's question, which stays OPEN. Evidence: the lines named.
+
+### 2.4 The caller, its own figure and the failure routes
+
+- **P05-S020** | FACT | Caller (A01's sequencing; interface): the only non-test call is `main.py` L1016, inside
+  `_start_market_open_margin_sync_thread` (L973-1039). The thread returns at once on a trading holiday (L998-999) or
+  when it starts at or after 09:15 (L1004-1007); otherwise it sleeps in steps of at most 30 s until 09:15
+  (L1008-1010), returns on shutdown (L1011-1012), then reads `get_margins().net` (L1014) and `get_snapshot().total`
+  (L1015) and calls `sync_from_broker(new_capital)` (L1016), all in one `try` whose `except Exception` logs ERROR
+  `market_open_margin_sync: failed` (L1035-1036). The thread is started at `main.py` L4113-4121, after the drift
+  handler's subscription (L3858) and after `signal_processor.start()` (L3974). So `sync_from_broker` runs at most once
+  per process, and only in a process started before 09:15. Evidence: the lines named; grep for `sync_from_broker(`.
+- **P05-S021** | FACT, INTERPRETATION | FACT: `main.py`'s own figure is `delta = new_capital − old_capital` (L1017),
+  the raw broker net minus the snapshot total read just before the sync (L1014-1015); it is logged at INFO and, when
+  `abs(delta) > 1.0`, sent as the INFO message "Capital Updated at Market Open" (L1018-1034). INTERPRETATION
+  (arithmetic): the snapshot total includes the positional carry (P05-S008) and the raw net does not, so `main.py`'s
+  delta differs from the fund manager's FM9 delta by the carry: with a carry of 907.02 and no change of broker net,
+  the fund manager publishes no event (delta 0.0) while `main.py` announces −907.02; with a rise of 2,600 and the same
+  carry, the fund manager's delta is +2,600 (HARD tier) while `main.py` announces +1,692.98. The message is A01's; the
+  carry is this part's. Evidence: the lines named.
+- **P05-S022** | FACT | Failure routes: an exception from the SYNC row's INSERT leaves the method before any in-memory
+  change, with no event and no invariant check (L1438-1449; `_write_ledger` L2572-2574); a captured violation is
+  handled after the events and re-raised (L1539-1541); a `get_margins` or `get_snapshot` failure ends the thread
+  before the sync (L1014-1015). In each case `main.py` logs ERROR and sends no message (L1035-1036), and the one-shot
+  thread ends: there is no retry. Evidence: the lines named.
+- **P05-S023** | HISTORICAL, FACT | Legacy texts against the code: (a) the SYNC row "records the total-level delta so
+  rehydrate can distinguish a sync event from a reservation / release" (L1433-1436): FACT: the replay never reads SYNC
+  rows; it reads reservation chains, which a SYNC row cannot join for lack of a reservation ID, and Phase 2 selects
+  RELEASE_USED rows only (L2011-2022, L1918-1936); (b) H-1: "sync_from_broker was the only mutator skipping
+  _check_invariant" (L1457-1461): FACT: it now calls it (L1522-1527); (c) FM9's "sets total" (L23): FACT: since
+  FIX 1 the total is the cash plus the carry (L1430-1431, L1449). Evidence: the lines named.
+
+<!-- END OF SECTION 2 -->
+
 <!-- DRAFT-END -->

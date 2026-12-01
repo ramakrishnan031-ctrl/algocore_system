@@ -3,3 +3,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <helper role: DRAFT or CHECK> | <section done>
 Rule: append after every section; a resumed helper reads this log and the WIP branch first and continues from the last saved section.
 
 01-Dec-2026 14:25 IST | DRAFT | Section 1 (governor: P06-S001 to P06-S034) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 2 (governor call contract)
+01-Dec-2026 14:26 IST | DRAFT | Section 2 (governor call contract: P06-S035 to P06-S046) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 3 (performance allocator and perf_weights)

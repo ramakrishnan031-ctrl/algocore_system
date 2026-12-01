@@ -298,3 +298,108 @@ rejections as of 07-Aug-2026. UNKNOWN / NOT ESTABLISHED: whether and how often t
 production; no production log or database was examined. Evidence: the cited legacy lines.
 
 <!-- END OF SECTION 1 -->
+
+---
+
+## 2. The governor's call contract (interface only)
+
+The builder and its call site are A01's (W-23; D-44 P3: the owner cells of W-23 stay as written); the three call
+sites and what follows a verdict are A06's routing (D-38). This section records only what the governor receives and
+returns there, and what a pause causes at the interface.
+
+### 2.1 The builder (`main.py`, A01's)
+
+**P06-S035** — FACT (interface). `_build_strategy_governor(store, app_config, notifier, mode)` imports
+`StrategyGovernor`, reads `cfg = getattr(app_config.system, "strategy_circuit_breaker", None)`, returns None when
+`cfg is None`, and otherwise calls `effect_telemetry.register_constructed("strategy_governor")` and returns
+`StrategyGovernor(store=store, config=cfg, notifier=notifier, logger=get_logger("strategy_governor"), mode=mode)`.
+Its only call is the `strategy_governor=` argument of the `SignalProcessor` construction. Evidence: `main.py` L846
+to L862, L3618.
+
+**P06-S036** — INTERPRETATION (interface; a point for the AUDIT; A01 W-23 unchanged). `SystemConfig` declares
+`strategy_circuit_breaker: StrategyCircuitBreakerConfig = StrategyCircuitBreakerConfig()`, and `load_all` validates
+`system_config.yaml` against `SystemConfig`; through the loader the attribute is therefore always an object: the
+committed block when present, the schema defaults (enabled true, 2.0, "12:00", 10) when the block is absent, while an
+explicit null would fail validation (the field is not optional). The builder's None branch is not reached through
+`load_all`. A01 W-23 records that the builder "returns None when `strategy_circuit_breaker` is absent" (MATCH).
+Which reading that record carries is A01's; it is noted here only. Evidence: `core/config_loader.py` L1987 to
+L1988, L2023, L2420 to L2426, L2442 to L2451, L2457; `main.py` L849 to L851; A01 AUDIT W-23 (table row L532; detail
+row L2006).
+
+**P06-S037** — FACT (interface). In the `main.py` build the governor receives: the process's `StateStore` (A03); the
+validated `app_config.system.strategy_circuit_breaker`; the `TelegramNotifier` built in `_main_locked` (A14's
+class); the logger `get_logger("strategy_governor")`; and `mode_label` = `str(args.mode or "live").upper()`, which
+the governor uses only in the alert title. Evidence: `main.py` L2193, L2628, L2645, L846 to L862, L3618;
+`capital/strategy_governor.py` L41, L183.
+
+### 2.2 The three call sites (`signals/signal_processor.py`, A06's file)
+
+**P06-S038** — FACT. `SignalProcessor.__init__` takes `strategy_governor=None` (comment "FIX-130 Item 6: intraday
+strategy circuit breaker") and keeps it as `_strategy_governor`. There are three calls, each guarded by
+`if self._strategy_governor is not None:` and each passing `(strategy_name, now.time())`: L985 to L990 in
+`_process_one` (the FCFS path); L2085 to L2093 in `continue_from_gate` (comment "FIX-166 F06: strategy governor check
+(mirrors _process_one). Gate-released entries must respect cooldowns and circuit breakers just like direct webhook
+entries do."); L2427 to L2430 in `continue_from_retest` (docstring: "Re-checks kill-switch / market-window /
+strategy-control / governor"). No other non-test code calls the governor. Evidence: `signals/signal_processor.py`
+L191, L235, L985 to L990, L2085 to L2093, L2376 to L2378, L2427 to L2430; `git grep _strategy_governor` (mandatory
+exclusions).
+
+**P06-S039** — FACT (contract; the order is A06's). FCFS: the governor is called after the kill switch, the global
+window, the signal-age check, the shadow-inning guard, the strategy lookup, strategy control and the per-strategy
+window, and before screening (L998). Gate and retest: after the kill switch, the global window, the shadow-inning
+guard, the strategy lookup, strategy control and the per-strategy window (no age check), and before the stored or
+structure prices are taken. On none of the three paths does a reservation exist when the governor is called:
+`reservation_id` starts as None and the reservation calls (L1328, L2158, L2491) come later. Evidence:
+`signals/signal_processor.py` L890, L904 to L998, L2029, L2035 to L2094, L2388, L2394 to L2431, L1328, L2158, L2491;
+A06 AUDIT EV-19.
+
+**P06-S040** — FACT (A06's routing at the interface). On `(True, reason)` each path raises
+`_PipelineReject("STRATEGY_CIRCUIT_BREAKER", pause_reason)`. A06's handler then logs at INFO "... rejected at
+STRATEGY_CIRCUIT_BREAKER: <reason>", adds one to `entries_rejected`, writes the signal status
+`REJECTED_STRATEGY_CIRCUIT_BREAKER` with the governor's reason as the rejection reason, captures a P2_REJECT evidence
+record, releases nothing (no reservation exists yet) and adds one to the per-check tally
+`rejected["STRATEGY_CIRCUIT_BREAKER"]`. The status passes the `signals.status` CHECK through its `REJECTED*` pattern.
+On `(False, "")` the path continues. Evidence: `signals/signal_processor.py` L94 to L100, L1193 to L1220, L2309 to
+L2338, L2594 to L2614; `core/schema.sql` L60 to L70.
+
+**P06-S041** — FACT. A governor verdict leaves no other durable record: no trade row exists yet, no ledger row is
+written and no governor table exists; the signal's status and reason (A03's `signals` table) and the evidence record
+(A15's recorder) are the only stored traces besides the logs. HISTORICAL: the effect registry lists the governor as
+`state: infra` with the note "verdicts persisted as signals.status (covered-existing)" and the constructor reference
+"main.py:835 (helper)" (the registry is frozen at 2026-08-01 against `297b587`; at the baseline the builder starts at
+L846). Evidence: `signals/signal_processor.py` L1201 to L1211; `config/expected_managers.yaml` L25 to L27, L380.
+
+**P06-S042** — FACT. The processor reads nothing from the governor except the `check()` result; `is_paused()` has no
+caller (P06-S009). One A15 reader lists the status `REJECTED_STRATEGY_CIRCUIT_BREAKER`
+(`ops_dashboard/backend/readers/db_reader.py` L50; pointer only). Evidence: `git grep` for `_strategy_governor`,
+`is_paused(` and `STRATEGY_CIRCUIT_BREAKER` (mandatory exclusions).
+
+**P06-S043** — INTERPRETATION. `check()` absorbs errors of its two queries (P06-S011); its other steps (the
+comparisons, the formatting of the reason, the WARNING log, whose `extra` keys do not collide with the standard log
+record's attributes, and the notifier call, which is inside its own `try`) raise nothing in normal operation. An
+exception that did leave `check()` would reach each path's outer `except Exception` (A06's routing: status
+PLACEMENT_FAILED). Evidence: `capital/strategy_governor.py` L57 to L87, L131 to L188; `signals/signal_processor.py`
+L1233 to L1238, L2340 to L2345, L2616 to L2620.
+
+**P06-S044** — FACT (owners' records, cited unchanged). The FCFS call is on the path that every dispatched signal
+takes in the `main.py` build. The gate path is reached only by entries already in the gate: no route adds a new entry
+(A07 EG-01; A03 H-50: only rows rehydrated from `gate_state`). The retest path is built only with the V2 switch; at
+the committed values nothing is built, and with the switch on `continue_from_retest` is not reached through the
+monitor at the baseline wiring (A08 AUDIT L352, the row for A07 SL-06; RT-01). The processor's own comment calls the
+two resume dispatch sites "production-unreachable" (A06 PQ-13: a runtime claim, UNKNOWN as a fact). INTERPRETATION:
+at the baseline wiring the governor is consulted through the FCFS call; whether the other two calls ever ran in
+production is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L211 to L216; A07 AUDIT EG-01; A03
+AUDIT H-50; A08 AUDIT L352, RT-01; A06 AUDIT PQ-13.
+
+**P06-S045** — FACT (D-38). The governor is called before the screening call (L998), on A06's side of the hand-over
+line that D-38 fixed (reading (b)); the Open Issues entry A06-08 names "A09 (the strategy governor)" among the calls
+made before that line whose logic stays with its owner and is studied by it. Evidence: Decision Register D-38; Open
+Issues Register A06-08 (Owner and Next action fields); `signals/signal_processor.py` L985 to L998.
+
+**P06-S046** — INTERPRETATION. The verdict rests on the realised P&L at the moment of the check: a strategy whose
+open trades would meet the threshold if closed is not paused until they close (P06-S018), and the first check before
+the cutoff after the threshold is met makes the pause; later signals of that strategy are then rejected with the
+fixed reason (P06-S015). A paused strategy's signals never reach screening, sizing or reservation on any of the three
+paths. Evidence: P06-S010, P06-S012, P06-S018, P06-S039; `signals/signal_processor.py` L985 to L998.
+
+<!-- END OF SECTION 2 -->

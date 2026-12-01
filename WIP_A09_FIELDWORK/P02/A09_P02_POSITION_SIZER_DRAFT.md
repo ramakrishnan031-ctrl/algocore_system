@@ -1030,3 +1030,123 @@ allocator's production mode is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/sig
 L1643; `allocation/portfolio_allocator.py` L186, L219, L229 to L230; `main.py` L3625 to L3631 (interface only).
 
 <!-- END OF SECTION 6 -->
+
+---
+
+## 7. Configuration keys read by this part, with code defaults
+
+Committed values are from `config/system_config.yaml` at the baseline; the loader is `core/config_loader.py`
+(`SystemConfig.capital` L1998, `SystemConfig.position_sizing` L1999). Production values are UNKNOWN / NOT
+ESTABLISHED for every key (no production file examined).
+
+**P02-S151** — FACT. Keys that reach the sizer, or that bound a value that does:
+
+| Key (YAML line) | Committed value | Schema (loader lines): type, validation, schema default | Reaches the sizer | Constructor default | Code-effective value (`main.py` build, committed files) |
+|---|---|---|---|---|---|
+| `capital.leverage_map.INTRADAY` (L208) | 5.0 | required; finite; within `leverage_safety` (L307 to L315, L389 to L409) | `main.py` L2679, L2842 | none (map required; `.get(intent, 1.0)` for a missing intent) | 5.0 |
+| `capital.leverage_map.COVER_ORDER` (L209) | 6.0 | as above | L2680 | as above | 6.0 (not reachable through the call sites, P02-S138) |
+| `capital.leverage_map.DELIVERY` (L210) | 1.0 | as above, and pinned to exactly 1.0 (L317 to L327) | L2681 | as above | 1.0 |
+| `capital.leverage_map.BRACKET_ORDER` (L211) | 5.0 | as above | L2682 | as above | 5.0 (not reachable through the call sites) |
+| `capital.leverage_safety.min_allowed` (L213) | 1.0 | required; finite; at least 1.0 (L250 to L289) | no: bounds the map at load | n/a | load-time bound only |
+| `capital.leverage_safety.max_allowed` (L214) | 10.0 | required; at least `min_allowed`; at most `ABSOLUTE_MAX_LEVERAGE` 20.0 (L229, L283 to L288) | no: bounds the map at load | n/a | load-time bound only |
+| `position_sizing.enabled` (L220) | true | bool, default True (L479) | L2855 | True | true (ON) |
+| `position_sizing.flat_value_rs` (L223, commented out) | absent | optional, default None (L480); required above 0 when `enabled` is false (L551 to L561) | L2856 | None | None |
+| `position_sizing.risk_per_trade_pct` (L225) | 0.01 | required; 0 < x < 1 (L462, L515 to L520) | L2843 | none (required) | 0.01 |
+| `position_sizing.max_concentration_pct` (L226) | 0.10 | required; 0 < x ≤ 1 (L463, L522 to L527) | L2844 | none (required) | 0.10 |
+| `position_sizing.min_qty_threshold` (L227) | 1 | required; at least 1 (L464, L529 to L534) | L2845 | 1 | 1 |
+| `position_sizing.lot_skew_rejection_threshold` (L228) | 0.25 | required; 0 < x ≤ 1 (L465, L536 to L541) | L2853 | 0.25 | 0.25 |
+| `position_sizing.min_tick_size` (L229) | 0.05 | required; no range validator (L466) | **not passed** | 0.05 | 0.05 (the constructor default) |
+| `position_sizing.max_single_order_qty` (L230) | 10000 | required; no range validator (L467) | **not passed** | 10000 | 10000 (the constructor default) |
+| `position_sizing.max_position_value_pct` (L236) | 0.40 | required; 0 < x ≤ 1 (L474, L543 to L549) | L2854 | none (required, NI-5) | 0.40 |
+| `position_sizing.tier_multipliers.HIGH`, `.MEDIUM`, `.LOW` (L238 to L240) | 1.0, 0.70, 0.50 | required bare floats, no bounds (L453 to L457) | L2846 to L2850 | None → 1.0, 0.7, 0.5 (L58 to L62) | 1.0, 0.70, 0.50 |
+| `position_sizing.dynamic_by_winrate` (L241) | true | bool, default True (L476) | no (boot log only, `main.py` L2871) | n/a | no sizing effect |
+| `position_sizing.min_multiplier` (L242) | 0.5 | float, default 0.5 (L477) | no (no runtime reader) | n/a | no sizing effect |
+| `position_sizing.max_multiplier` (L243) | 2.0 | float, default 2.0 (L478) | no (read only by the auditor) | n/a | no sizing effect |
+| `position_sizing.delivery_risk_per_trade_pct` (L253) | 0.01 | `Optional[float]`, no default; `None` rejected; 0 < x ≤ 1 (L497, L501 to L513) | L2860 | None | 0.01 |
+| `position_sizing.delivery_max_concentration_pct` (L254) | 0.10 | as above (L498) | L2861 | None | 0.10 |
+| `position_sizing.delivery_max_position_value_pct` (L259) | 0.40 | as above (L499) | L2862 | None | 0.40 |
+
+Evidence: `config/system_config.yaml` L196 to L259; `core/config_loader.py` lines cited; `main.py` L2678 to L2683,
+L2839 to L2863; `capital/position_sizer.py` L135 to L180.
+
+**P02-S152** — FACT. Keys that shape the sizer's inputs without being sizer keys: `capital.intraday_bucket_pct`,
+`capital.positional_bucket_pct` and `capital.conditional_allocation_enabled` (committed 0.70, 0.30, `false`; the
+fund manager's buckets, section 4); per strategy, `intent` and `lot_size` (strategy files; A07 and A02); the master
+switches `trade_type`, `delivery_enabled` and `force_intraday_only` (which intents trade, P02-S138). No per-strategy
+sizing key exists: the strategy schema's comment records that the per-strategy `max_risk_pct` was deleted because
+"the sizer always uses the global position_sizing .risk_per_trade_pct". Evidence: `config/system_config.yaml` L142,
+L149, L155, L197 to L199; `strategies/schema.py` L121 to L126.
+
+**P02-S153** — INTERPRETATION. Validation gaps at load for the sizer's inputs: `min_tick_size` and
+`max_single_order_qty` have no range check (they do not reach the sizer anyway); the tier weights have no bound (the
+sizer's own comment says the same, `capital/position_sizer.py` L556 to L557), so a negative weight would produce
+`ZERO_MULTIPLIER`, a weight above 2 would be cut by the 2× clamp, and no validator rejects a non-finite weight
+(P02-S102). The leverage map is fully validated (finite, within the safety bounds, DELIVERY pinned at 1.0).
+Evidence: `core/config_loader.py` L235 to L247, L307 to L327, L389 to L409, L453 to L467.
+
+**P02-S154** — FACT. One tier map serves both books: the sizer applies `self._tier_multipliers` to intraday and
+positional entries alike, and only the three delivery percentages are per book; the leverage map is per intent; the
+other thresholds (`min_qty_threshold`, `lot_skew_rejection_threshold`, `min_tick_size`, `max_single_order_qty`,
+`flat_value_rs`) are shared. The auditor's comment states the same for the tier weights ("`tier_multipliers` is global
+for both books (NI-19), so a delivery order is sized on delivery percentages but scaled by the intraday multiplier
+ladder"). Evidence: `capital/position_sizer.py` L374 to L384, L542; `core/config_auditor.py` L475 to L478.
+
+### 7.1 Constructor defaults against configured values (A02 K-08, V-33)
+
+**P02-S155** — FACT. Comparison at the committed files:
+
+| Parameter | Constructor default | Committed value | Passed by `main.py` | Value in effect |
+|---|---|---|---|---|
+| `risk_per_trade_pct`, `max_concentration_pct`, `max_position_value_pct` | none (required) | 0.01, 0.10, 0.40 | yes | configured |
+| `min_qty_threshold` | 1 | 1 | yes | configured (equal) |
+| `lot_skew_rejection_threshold` | 0.25 | 0.25 | yes | configured (equal) |
+| `min_tick_size` | 0.05 | 0.05 | no | default (equal) |
+| `max_single_order_qty` | 10000 | 10000 | no | default (equal) |
+| `tier_multipliers` | None → 1.0, 0.7, 0.5 | 1.0, 0.70, 0.50 | yes | configured (equal) |
+| `enabled` | True | true | yes | configured (equal) |
+| `flat_value_rs` | None | absent (schema None) | yes | configured (equal) |
+| `delivery_*` (three) | None | 0.01, 0.10, 0.40 | yes | configured |
+| `broker_adapter` | None | no key | no | default (None) |
+
+INTERPRETATION: every constructor default in effect equals the committed value; an edit of `min_tick_size` or
+`max_single_order_qty` in the file would not reach the sizer (A02 K-08 records this). Evidence:
+`capital/position_sizer.py` L135 to L180; `main.py` L2840 to L2863; `config/system_config.yaml` L220 to L259.
+
+**P02-S156** — FACT. The auditor's stale-default guard (group F) has one sizer row,
+`PositionSizer.max_position_value_pct`, which has no constructor default and is therefore reported as "required" at
+PASS; the sizer's defaulted parameters (`min_qty_threshold`, `lot_skew_rejection_threshold`, `min_tick_size`,
+`max_single_order_qty`, `enabled`, `flat_value_rs`, `tier_multipliers`) are not in the guard's registry (A02 V-33
+records the guard's behaviour). Evidence: `core/config_auditor.py` L175 to L180, L593 to L669.
+
+**P02-S157** — FACT. The auditor's C2 check mirrors the sizer's 2× clamp as `_SIZER_TIERED_QTY_HARD_CAP = 2.0` ("it
+mirrors a literal in another file; if that clamp ever changes, this changes") and warns when
+`max_position_value_pct <= max_concentration_pct × min(largest tier weight × max_multiplier, 2.0)`; C2d applies the
+same test to the delivery pair. At the committed values: 0.10 × min(1.0 × 2.0, 2.0) = 0.20, below 0.40, so neither
+warns (A02 V-27). Its comment adds that "perf_weight is still unwired ... which is why the effective ceiling is 1.0
+in practice today". Evidence: `core/config_auditor.py` L392 to L413, L434 to L466, L468 to L494, L449 to L452.
+
+**P02-S158** — INTERPRETATION. The 2× clamp in the sizer is a literal (`raw_qty * 2`), not a key; the key with the
+same number, `position_sizing.max_multiplier` (2.0), has no sizing consumer, and the auditor uses it as a
+performance-weight bound that the sizer never applies (A02 K-09). Evidence: `capital/position_sizer.py` L605;
+`config/system_config.yaml` L243; `core/config_auditor.py` L410 to L413.
+
+**P02-S159** — HISTORICAL. YAML comments on the delivery keys: "NOT a scaffold and NOT inert: the delivery (CNC) path
+IS live and HAS traded"; "The values below are TODAY'S EFFECTIVE VALUES -- the same numbers delivery was already
+inheriting -- so this change is behaviour-neutral by construction"; for the value cap, "MEASURED UNREACHABLE ... it
+cannot bind on a delivery entry while the 70/30 split holds. It is set because the no-fallback contract admits no
+absent key." INTERPRETATION: the arithmetic of P02-S109 agrees that the cap cannot bind (concentration keeps the
+position value at 10 % of total capital or less); whether delivery entries traded is UNKNOWN / NOT ESTABLISHED
+here. Evidence: `config/system_config.yaml` L244 to L259.
+
+**P02-S160** — HISTORICAL. `config/scoring_weights.yaml` records that the scoring-side `tier_multipliers` block was
+deleted (BUILD 1 #4): "Position-size tier weights are owned by system_config.position_sizing .tier_multipliers
+(0.70/0.50); the sizer never read these (0.75/0.5)". FACT: at the baseline the sizer reads tier weights only from its
+constructor argument. Evidence: `config/scoring_weights.yaml` L24 to L27; `capital/position_sizer.py` L187, L542.
+
+**P02-S161** — FACT (pointers only; other topics' readers). Other non-test readers of `position_sizing` keys:
+`core/config_auditor.py` (A02), `scripts/preflight/checks/config_integrity.py` L225 and `scripts/cron_officer.py`
+L508 (raw reads of the file; A02 K-48 records their `enabled` reads), `scripts/system_manager.py` L221, and the
+dashboard readers that A02 K-08 lists (A15). None of them changes what the sizer receives. Evidence: `git grep` for
+`position_sizing` with the mandatory exclusions; A02 AUDIT, K-08 and K-48.
+
+<!-- END OF SECTION 7 -->

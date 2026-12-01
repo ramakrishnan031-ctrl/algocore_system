@@ -14,3 +14,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 16:58 IST | ASSEMBLY | STUDY header and section 1 (1.1 to 1.10) | A09_STUDY_2026-12-01.md | STUDY section 3 (section 2 to be written after sections 3-17, then inserted)
 01-Dec-2026 17:00 IST | ASSEMBLY | STUDY section 3 (price derivation and price math; 3.1 to 3.9) | A09_STUDY_2026-12-01.md | STUDY section 4
 01-Dec-2026 17:02 IST | ASSEMBLY | STUDY section 4 (the position sizer; 4.1 to 4.6) | A09_STUDY_2026-12-01.md | STUDY section 5
+01-Dec-2026 17:03 IST | ASSEMBLY | STUDY section 5 (risk engine, cap and direction rules; 5.1 to 5.8) | A09_STUDY_2026-12-01.md | STUDY section 6

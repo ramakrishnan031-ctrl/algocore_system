@@ -319,3 +319,88 @@ R:R, sizing, risk and capital allocation).
   (A01's sequencing, not examined further). Evidence: the lines named.
 
 <!-- END OF SECTION 2 -->
+
+## 3. `reserve` (L521-635), including the SL-M buffer at reservation
+
+- **P04-S035** | FACT, HISTORICAL | FACT: `reserve(symbol, qty, price, intent, signal_id=None, strategy=None)` returns
+  a `ReservationResult` (L521-529). HISTORICAL: its docstring: "Atomically compute margin and reserve it from the
+  appropriate bucket (FM5) ... Does NOT raise on insufficient capital -- returns failure gracefully. Raises:
+  CapitalInvariantViolation ... RuntimeError: if not initialized" (L530-539). Evidence: the lines named.
+- **P04-S036** | FACT | The steps, in order, all under the lock (L540): (1) `_assert_initialized` (L541); (2) if
+  `qty` or `price` is not an `int` or `float`, return a failure "Invalid numeric input: qty=..., price=..." (L543-547);
+  (3) if either is NaN or infinite, the same failure (L548-553), inside `try ... except TypeError: pass` (L554-555);
+  (4) `bucket = self._bucket_for_intent(intent)` (L557); (5) `base_margin = required_margin(qty, price, intent,
+  self._leverage_map)` (L558); (6) `slm_buffer = base_margin * self._slm_buffer_pct`, `total_margin = base_margin +
+  slm_buffer` (L562-563); (7) `avail_before = self._bucket_avail(bucket)` (L565); (8) if `total_margin > avail_before`,
+  return a failure "Insufficient <bucket> capital: need <total:.2f>, have <avail:.2f>" with `margin=total_margin` and
+  the bucket (L567-577); (9) `rid = uuid.uuid4().hex[:16]`, `ts = now_ist().isoformat()` (L581-582); (10) the
+  RESERVE ledger row (L584-595; P04-S029); (11) `_apply_reserve` (L600-612): availability minus the total, reserved
+  plus the total, and the `_Reservation` record with `slm_buffer` and `strategy` (L2175-2189); (12) the invariant
+  call (L615-620; P04-S025); (13) success with `margin=total_margin` ("FIX-090: includes buffer", L626) (L622-629);
+  after the lock, a captured violation is handled and re-raised (L631-634). Evidence: the lines named.
+- **P04-S037** | FACT, INTERPRETATION | FACT: FM6 (P04-S002) holds: the ID is the first 16 hex characters of a random
+  UUID (L581); `_apply_reserve` stores it without testing whether the ID is already present (L2177).
+  INTERPRETATION: with 64 random bits a clash is negligible. Evidence: the lines named.
+- **P04-S038** | FACT, INTERPRETATION | FACT (formula and units): total reserved = qty × price ÷ leverage(intent) ×
+  (1 + `slm_margin_buffer_pct`), rupees, unrounded; the stored `margin` and the ledger `amount` are this total; the
+  base and the buffer appear separately only in the reason text (`base=<m:.2f> buffer=<b:.2f>`, L593) and in
+  `_Reservation.slm_buffer`. Code-effective factors: leverage 5.0 (INTRADAY), 6.0 (COVER_ORDER), 1.0 (DELIVERY), 5.0
+  (BRACKET_ORDER) (`config/system_config.yaml` L207-211, passed by `main.py`); buffer 0.05 (constructor default,
+  P04-S020). INTERPRETATION (arithmetic): 10 shares at 2,500 INTRADAY reserve 5,000.00 + 250.00 = 5,250.00, that is
+  21 % of the notional; the same order as DELIVERY reserves 26,250.00. Evidence: L558-563, L593.
+- **P04-S039** | FACT, HISTORICAL | FACT: FM3 (P04-S002) holds for the reservation: `reserve` reads only the intent's
+  bucket availability (L557, L565) and fails against it alone; the other bucket is never consulted. HISTORICAL:
+  `resolve_bucket_allocation`'s docstring states the same ("the no-borrow guarantee is already in reserve(): it
+  consults ONLY the intent's bucket", L134-136). A bucket's availability can still become negative later through a
+  commit with a negative excess (P04-S072), which no other bucket absorbs. Evidence: the lines named.
+- **P04-S040** | FACT, INTERPRETATION | FACT: not validated: the sign or zero of `qty` and `price`; whether `qty` is a
+  whole number (a float passes the type test); `bool` values (they are `int`s); an upper bound on quantity or margin;
+  the symbol (any string, including empty). The `except TypeError` (L554-555) cannot be reached by `int` or `float`
+  inputs, which are the only ones past step (2); an `int` too large for a float raises `OverflowError` from
+  `math.isnan`, which is not caught. INTERPRETATION: a zero quantity or price gives a zero-margin reservation that
+  succeeds, writes a RESERVE row and counts as a live reservation; a negative quantity or price gives a negative
+  margin that passes the availability test, raises the availability and makes `reserved` negative, which the
+  per-bucket guard (part P05) turns into a violation and a hard kill once below −1.0. Through the three call sites the
+  quantity is the sizer's (at least 1 on success, part P02) and the price is the path's entry or estimate (P01-S103),
+  so these inputs are not produced at the committed files. A04 OA-10 gives the quantity ceiling to A09's sizing
+  (part P02; `reserve` adds none). Evidence: L543-558.
+- **P04-S041** | FACT, INTERPRETATION | FACT: exceptions not named in the docstring: `ValueError` from
+  `_bucket_for_intent` for an unknown intent (L557, before any state change); any exception from `_write_ledger`
+  (L584-595, before the state change); `ZeroDivisionError` for a zero leverage (not reachable, P04-S018). After a
+  `CapitalInvariantViolation` the reservation is in `_reservations` and in the ledger, the kill switch's `hard_kill`
+  has been called and the caller receives the exception, not the ID (P04-S026). INTERPRETATION: such a reservation
+  holds availability and counts in both reservation counts until a release by its ID, which the processor cannot make
+  (it never received the ID); the ledger lookup by signal (`get_reservation_id_for_signal`, P04-S126) is the only
+  route back to it. Evidence: the lines named.
+- **P04-S042** | FACT, INTERPRETATION | FACT (interface): the three call sites wrap `reserve` in `try ... except
+  BrokerError` and map an unsuccessful result to `_PipelineReject("RESERVE_FAILED", reservation.reason_if_failed)`
+  (`signals/signal_processor.py` L1327-1338, L2157-2168, L2490-2499), which the processor stores as
+  `REJECTED_RESERVE_FAILED` (its `f"REJECTED_{rej.check}"`, L1201; A06's); the ops dashboard counts that status among
+  capital rejects (`ops_dashboard/backend/readers/db_reader.py` L53-57; A15's). INTERPRETATION: `reserve` makes no
+  broker call and raises no `BrokerError`, so the `RESERVE_BROKER_ERROR` branch cannot be reached at the baseline; the
+  exceptions of P04-S041 leave the `try` and follow A06's routing. Evidence: the lines named.
+- **P04-S043** | FACT | `reserve` writes no log line, on success or on failure (no `self._log` call in L521-635): a
+  success is recorded by the RESERVE row; an insufficient-capital or invalid-input failure leaves no fund-manager
+  record (the caller's status and reason carry it, P04-S042). Evidence: L521-635.
+- **P04-S044** | FACT, INTERPRETATION | FACT: the strategy tag is kept in memory only (`_Reservation.strategy`,
+  L611, L2188); the RESERVE row has no strategy column (P04-S027). The restore path and the replay re-create
+  reservations without `strategy` or `slm_buffer` (L2288-2298; L2105-2115, part P05). INTERPRETATION: after a restart
+  a restored or replayed reservation is invisible to `count_live_reservations_for_strategy` (P04-S112), and a
+  restored reservation shows no separate buffer (its margin, read from the RESERVE row, still includes it). Evidence:
+  the lines named.
+- **P04-S045** | FACT, HISTORICAL | FACT: the SL-M buffer is computed on every reservation, whatever the intent and
+  whatever the protection the trade will use (L562), and stored in `_Reservation.slm_buffer` (L610, L2187).
+  HISTORICAL: its comment: "FIX-090: Add SL-M margin buffer (5% for unknown fill price risk) / Buffer is held until
+  SL-M is accepted, then released via release_slm_buffer()" (L560-561); the committed key's comment: "5% buffer for
+  SL-M margin (unknown fill price risk)" (`config/system_config.yaml` L203), beside the `sl_limit_offset_pct` comment
+  "SL legs are SL (stop-limit) ... (Zerodha rejects SL-M via API)" (L204). Where the buffer goes afterwards: P04-S048
+  (the named release has no caller) and P04-S070 (it returns at the commit as part of the excess). Evidence: the
+  lines named.
+- **P04-S046** | INTERPRETATION | The sizer's capital rung uses the unbuffered margin while `reserve` tests the
+  buffered total against the same bucket availability, so a size at or just under the capital rung can fail here with
+  `RESERVE_FAILED` instead of being reduced (P02-S120 as CORRECTED: the case is not limited to a binding capital
+  rung; with a weight of 1.0 any binding rung within about 5 % of the capital rung gives it). The risk engine's
+  comparison of the availability with the sizer's unbuffered `margin_required` is part P03's. Evidence: L562-567;
+  P02-S120 (CHECK correction).
+
+<!-- END OF SECTION 3 -->

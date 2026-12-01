@@ -13,3 +13,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:38 IST | DRAFT | Section 10 (inherited items; P01-S137 to P01-S149) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 11 (UNKNOWNs and points for the AUDIT)
 01-Dec-2026 12:41 IST | DRAFT | Section 11 (P01-S150 to P01-S157; 20 AUDIT points), section 12 status, final self-check (157 statements, no gaps, labels and references verified, line refs re-checked) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | DRAFT complete; hand-back to the lead; next: CHECK helper writes A09_P01_CHECK.md
 
+01-Dec-2026 13:01 IST | CHECK | Block 1 (P01-S001 to P01-S025): 21 CONFIRMED, 4 CORRECTED (S012, S014, S017, S018) | A09_P01_CHECK.md | Block 2 (P01-S026 to P01-S050)

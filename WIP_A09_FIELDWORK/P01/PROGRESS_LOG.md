@@ -5,4 +5,5 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:28 IST | DRAFT | Section 2 (_derive_prices; P01-S054 to P01-S071) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 3 (_derive_target)
 01-Dec-2026 12:29 IST | DRAFT | Section 3 (_derive_target; P01-S072 to P01-S082) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 4 (live-quote re-anchor)
 01-Dec-2026 12:30 IST | DRAFT | Section 4 (re-anchor; P01-S083 to P01-S093) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 5 (retest pricing)
+01-Dec-2026 12:31 IST | DRAFT | Section 5 (retest pricing; P01-S094 to P01-S102) | A09_P01_PRICE_DERIVATION_AND_PRICE_MATH_DRAFT.md | section 6 (per-path value table)
 

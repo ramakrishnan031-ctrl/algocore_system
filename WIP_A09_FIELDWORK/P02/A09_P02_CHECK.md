@@ -494,7 +494,7 @@ docstring L130; other hits are documentation files under `docs/`, not code.
 
 **P02-S134** — CONFIRMED. Every cell re-checked at L1028 to L1035, L1081 to L1106, L1112 to L1121, L2095 to L2104,
 L2108 to L2117, L2435 to L2444, L2455 to L2459. Note: the FCFS re-anchor also needs `self._quote_fn` set and a
-positive live price (L1082, L1095).
+positive live price (L1082, L1092).
 
 **P02-S135** — CONFIRMED. L1035, L2104, L2435 to L2436.
 

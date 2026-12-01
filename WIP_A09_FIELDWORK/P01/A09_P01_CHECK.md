@@ -96,4 +96,78 @@ Helper working file under the D-44 working method; not a project record. The che
 - **P01-S025** | CONFIRMED | L127-153: `(exit_side or "").upper()` at L144; checks in the order LTP (L145), buffer (L147),
   side (L149-153); directional modes as stated.
 
+### Block 2: P01-S026 to P01-S050 (sections 1.8 to 1.13)
+
+- **P01-S026** | CONFIRMED | No upper bound or result check (L141-153); the "Raises" text (L141-142) names the side and
+  the LTP only, while L147-148 also refuses a negative buffer. Loader cap for `capital.emergency_exit_buffer_pct`:
+  `core/config_loader.py` L374-380 (`v < 0 or v >= 0.10` refused). Arithmetic: SELL with buffer 1 gives
+  `round_to_tick(0, ...)` = 0.0; NaN LTP passes `ltp <= 0` (false) and returns NaN; an infinite LTP reaches `quantize` and
+  raises `decimal.InvalidOperation`. Note: a further sub-tick case is not recorded (section 3, O-01).
+- **P01-S027** | CORRECTED (minor: one caller's fallback misstated) | The six callers, their enclosing functions and buffer
+  and tick sources are CONFIRMED: `orders/eod_squareoff.py` L1542-1544 (`_place_marketable_limit_exit`, L1516);
+  `orders/order_placer.py` L3904-3906 (`_emergency_market_exit`, L3860; `self._emergency_exit_buffer_pct`, `_tick_for`
+  L3902); `orders/order_reconciler.py` L2323-2325 (`_flatten_broker_position`, L2243); `orders/sl_breach_monitor.py`
+  L214-216 (`_fire_emergency_exit`, L161); `orders/structure_exit_manager.py` L438 (`_flatten_one`, L412);
+  `scripts/t2_cnc_gtt_realtest.py` L265, L274-275. Correct fact: "Each caller uses MARKET when it has no positive LTP" is
+  wrong for the A19 script, which raises `RuntimeError` ("NO MARKET fallback") on a quote failure or a non-positive LTP
+  (L266-273; docstring L41-42 and L263-264). The other five use MARKET with price 0.0: `orders/eod_squareoff.py`
+  L1546-1548, `orders/order_placer.py` L3908-3910, `orders/order_reconciler.py` L2327-2329, `orders/sl_breach_monitor.py`
+  L218-220, `orders/structure_exit_manager.py` L440-442.
+- **P01-S028** | CONFIRMED | `capital/kill_switch.py` L1366-1383: MARKET with price 0.0 without an LTP (L1378-1379);
+  `ltp * (1.0 - buf)` for exact "SELL" (L1381-1382), `ltp * (1.0 + buf)` otherwise (L1383); no rounding; docstring
+  L1370-1372 says the adapter snaps; no import of `orders.price_math` in `capital/` (grep). A04 CS-10 records the same two
+  builders (A04's record).
+- **P01-S029** | CONFIRMED | L159 and comment L156-158 quoted correctly.
+- **P01-S030** | CONFIRMED | L162-217 as stated; the trigger is not rounded by the function.
+- **P01-S031** | CONFIRMED | Docstring L168-199: the two P0 notes (2026-06-15 and 2026-06-16), the offset rationale and
+  "Always > 0 for a positive trigger" (L188-189) quoted correctly.
+- **P01-S032** | CONFIRMED | Arithmetic (L208-210): trigger 0.05 gives 0.05 x 0.995 = 0.04975, / 0.05 = 0.995, floor 0,
+  so 0.0; 0.04 gives 0.0398, floor 0, so 0.0; 0.10 gives 0.0995, / 0.05 = 1.99, floor 1, so 0.05. The threshold for a
+  positive SELL result is a trigger of at least 0.05 / 0.995 = 0.05025 ("about one tick" is fair). Loader cap for
+  `capital.sl_limit_offset_pct`: `core/config_loader.py` L357-363 (`v < 0 or v >= 0.10` refused).
+- **P01-S033** | CONFIRMED | `orders/breakeven_manager.py` L279-283 (`_advance_sl`, L254; `_tick_for` L104-112;
+  `round_to_tick(..., mode="nearest")` L280); `orders/order_protocol_limit.py` L375-379 (`place_exits`, L270; trigger
+  `sl_price`, replaced by `sl_res.price` at L350 when the band applies; offset from the constructor, L157, L167; no tick);
+  `orders/order_reconciler.py` L3297, L3314 (`_g5b_crash_recovery_sl`, L3159; constant offset; no tick);
+  `orders/structure_exit_manager.py` L565-567 (`_trail_sl`, L514; L529 nearest; `_tick_for` L647-656). Grep for
+  `BreakevenManager` in non-test files: the class (L60), the docstring example (L65), the comment (L395) and three
+  comments in `orders/order_placer.py` (L577, L2173, L2517; a parameter, not a construction); comment L394-396 quoted
+  correctly.
+- **P01-S034** | CONFIRMED | L220-252 as stated; docstring L226-241 (SLICE2.5-P1) quoted correctly.
+- **P01-S035** | CONFIRMED | `orders/cnc_gtt.py` L114-118 (`place_for_fill`, L98), `_safe_tick` L229-234, default
+  `tick_fn` L79; `main.py` L3027-3036: `gtt_sl_limit_offset_pct` (L3029), `sl_limit_offset_pct` reused as
+  `gtt_tgt_limit_offset_pct` (L3030), `tick_fn=broker_adapter._resolve_tick` (L3034). Owner A11 (index entry A11).
+- **P01-S036** | CONFIRMED | L255-256 and L293; `git grep -i circuit_margin` over `core/config_loader.py` and
+  `config/system_config.yaml`: no match.
+- **P01-S037** | CONFIRMED | `screening/hard_gate.py` L29 import, L85 use in `circuit_proximity_reason` (def L53);
+  `screening/secondary_screener.py` L24 import with comment L21-23 and no other reference in the file (grep).
+- **P01-S038** | CONFIRMED | `screening/hard_gate.py` L85-87 (`upper * (1.0 - margin)`, `lower * (1.0 + margin)`, no
+  rounding); the clamp snaps its edges (L343-351). Interface wording respects D-44 P4.
+- **P01-S039** | CONFIRMED | L259-281 (frozen dataclass, four fields, `reason` default "ok"); L264-265 quoted correctly;
+  the three call sites branch on `placeable` at `orders/order_protocol_limit.py` L328, L352 (then L353), L564.
+- **P01-S040** | CONFIRMED | Attribute notes L267-276 quoted correctly.
+- **P01-S041** | CONFIRMED | L284-294; every argument after `price` keyword-only (`*` at L286). Note: annotations
+  omitted in the quotation (for example `upper_circuit: float | None`); names, order and defaults exact.
+- **P01-S042** | CONFIRMED | L330-332 (`(leg or "").upper()`), L333, L335-339 as stated.
+- **P01-S043** | CONFIRMED | L341-353 as stated; the upper edge first.
+- **P01-S044** | CONFIRMED | Arithmetic: 102 x 0.98 = 99.96 (float 99.96), / 0.05 = 1999.2, floor 1999, so
+  `upper_safe` 99.95; 98 x 1.02 = 99.96000000000001, ceiling 2000, so `lower_safe` 100.0; LONG TGT 105: lowered to 99.95
+  (L346-347), raised to 100.0 (L352-353); `abs(100.0 - 105)` = 5 > 0.025, so `was_clamped` True; polarity
+  `100.0 <= 99` false, so `placeable` True. Docstring band L306-307 quoted correctly; A07 HG-28's ratio 1.0408
+  (1.02 / 0.98) matches.
+- **P01-S045** | CONFIRMED | `clamped = price` (L341); only the edges are snapped (L343-351).
+- **P01-S046** | CONFIRMED | L354. Arithmetic: 99.97 is lowered to 99.95; `abs(99.95 - 99.97)` = 0.01999999999999602,
+  not above 0.025, so `was_clamped` False while the price changed.
+- **P01-S047** | CONFIRMED | Comment L356-357, condition L358; L359-364 polarity with equality wrong-side; reason text
+  L365-373; L375-377.
+- **P01-S048** | CONFIRMED | Polarity block L356-373 sits after and outside the two band `if` blocks (L342-353). Reading:
+  LONG SL 101, fill 100, no band: `clamped` 101, `101 >= 100` true, so `placeable` False, against docstring L317-318.
+  `orders/order_protocol_limit.py` L323 and L559 guard the calls with `if upper_c or lower_c:`.
+- **P01-S049** | CONFIRMED | L318-319 and L356-358. Reading with IEEE semantics: a NaN price fails `price <= 0` (false),
+  every comparison with NaN is false, so it is neither clamped nor wrong-side: `placeable` True; a NaN fill is truthy but
+  `nan > 0` is false, so the polarity test is skipped.
+- **P01-S050** | CONFIRMED | No validation of `tick` or `margin_pct` (L284-377); L322 quoted correctly; an infinite circuit
+  passes `upper_circuit > 0` and reaches `quantize` (raises `decimal.InvalidOperation`); a negative margin moves the safe
+  edges outside the band (arithmetic).
+
 <!-- CHECK-CONTINUES -->

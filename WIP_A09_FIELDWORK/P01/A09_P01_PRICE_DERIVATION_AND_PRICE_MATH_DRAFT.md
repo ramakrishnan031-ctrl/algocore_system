@@ -517,4 +517,66 @@ R:R, sizing, risk and capital allocation).
   derived when the candidate is prepared and the admitted target when the worker admits it, from the same payload
   values. The V3 chain is A18's (interface only). Evidence: the lines named.
 
+## 4. The live-quote re-anchor (`signals/signal_processor.py` L1081-1106; price basis only, A04 keeps `get_quote`)
+
+- **P01-S083** | FACT | The block sits in `_process_one` after `_derive_prices` on the trigger (L1028-1030), the side
+  mapping (L1034-1035) and the retest diverter (L1042-1056), and before sizing (L1111-1121). It runs only when `not
+  strategy_obj.pullback_wait_enabled and self._quote_fn is not None` (L1082). `quote_fn` is a constructor argument
+  (L190, stored at L234) that `main.py` L3616 sets to `broker_adapter.get_quote` (A01's wiring; A04's quote).
+  Evidence: the lines named.
+- **P01-S084** | FACT, HISTORICAL | FACT: `quotes = self._quote_fn([symbol])`, `q = quotes.get(symbol) if quotes else
+  None`, `live_ltp = float(q.last_price) if q is not None else None`; any exception is caught and logged as a WARNING
+  ("FIX-067 momentum fresh quote fetch error ..."), leaving `live_ltp` at `None` (L1083-1091). The retrieval and its
+  contract are A04's (D-44 P1). HISTORICAL: the comment (D1) says `get_quote` takes a list and returns a dict of frozen
+  `Quote` objects keyed by bare symbol, and that the earlier `_quote_fn(symbol)` call "was inert" and "silently fell
+  back to stale in BOTH modes" (L1066-1070). Evidence: the lines named.
+- **P01-S085** | FACT | When `live_ltp and live_ltp > 0`: an INFO log gives the stale and live prices and their
+  difference to 2 decimals and says "re-anchoring entry/SL/TGT/sizing/reservation" (L1093-1097); then `entry_price,
+  sl_price = self._derive_prices(live_ltp, strategy_obj, now_time=now.time())` (L1098-1100) and `_reanchored = True`
+  (L1101). Otherwise a WARNING "FIX-067 momentum fresh quote unavailable for ... using stale webhook price" is logged and
+  the trigger-derived entry and stop stay (L1102-1106). `_reanchored` is evidence only (comment L1078-1080; the field
+  `_AdmitCtx.reanchored`, L117-120; copied at L1180). Evidence: the lines named.
+- **P01-S086** | INTERPRETATION | The re-derivation applies every `_derive_prices` rule (offset, stop method, bounds, gap
+  buffer) to the live price instead of the trigger. Its gap-window test uses the same `now` (taken at L910) as the
+  first derivation, so the buffer decision is the same in both. Any reject that the second call could raise would
+  already have been raised by the first for the same strategy, except INVALID_DERIVED_PRICE, which a positive live
+  price and a schema-valid offset cannot reach. Evidence: L910, L1028-1030, L1098-1100, L1748-1895.
+- **P01-S087** | FACT, HISTORICAL | FACT: `trigger_price` is not changed: it still goes to the placer as
+  `signal_trigger_price` (L1457), to the evidence record (L1435), to the V3 build (L1141, used at L1596) and to the
+  allocator candidate (L1157, L1167; payload field at L1637). HISTORICAL: the comment says the trigger "is preserved for
+  FIX-128's slippage guard, which now sizes its tolerance off the fresh SL" (L1075-1077; the guard is A10's).
+  Evidence: the lines named.
+- **P01-S088** | FACT | The block has no bound on the difference between the live price and the trigger, no quote-age
+  or timestamp test, and no repeat of any screening, hard-gate or circuit test (L1081-1106). Interface: A07 RP-09
+  records that the circuit-proximity check is not repeated on the re-anchor quote, and Rama's statement of 24-Nov-2026
+  (RS-25) that it was meant to be repeated on the fresh price (A07's record, unchanged). Evidence: L1081-1106; A07
+  AUDIT, RP-09.
+- **P01-S089** | INTERPRETATION | Re-computation of the test at L1092: a NaN live price is truthy but not above 0, so the
+  stale basis is kept with the "unavailable" WARNING; an infinite live price passes and is re-derived (result as in
+  P01-S070); a live price of 0 or less keeps the stale basis. Evidence: L1092-1106.
+- **P01-S090** | FACT, HISTORICAL | FACT: the retest diverter receives the trigger-derived entry and stop
+  (`entry_price=entry_price, sl_price=sl_price`, L1045-1046) before the re-anchor, and a diverted candidate returns at
+  L1056 without reaching it. HISTORICAL: the comment says the diverter's "routing zone-check keeps its trigger-derived
+  basis — unchanged" (L1071-1072). The diverter is A08's (interface). Evidence: L1042-1056, L1071-1072.
+- **P01-S091** | FACT, HISTORICAL, INTERPRETATION | FACT: strategies with `pullback_wait_enabled` true skip the re-anchor
+  (L1082). HISTORICAL: the comment: "Pullback strategies skip this (EntryGate already waits for current price)"
+  (L1074-1075). FACT: no non-test code calls `EntryGate.add()` (grep finds only the docstring example
+  `screening/entry_gate.py` L103), and the processor's own comment says "nothing calls EntryGate.add(), so only
+  gate_state rows rehydrated at boot can reach it" (L2236-2238). INTERPRETATION: a passed signal of a pullback strategy
+  is admitted through FCFS on the trigger-derived basis, with neither the gate's wait nor the re-anchor, as A07 EG-01
+  records (A07's record, unchanged). Evidence: the lines named; grep.
+- **P01-S092** | FACT, HISTORICAL, INTERPRETATION | FACT: on FCFS the possibly re-anchored entry and stop go to the sizer
+  (L1112-1121), the V3 build (L1138-1141), the allocator candidate (L1154-1158 enforce, L1164-1168 shadow) and
+  `_admit_and_place` (L1182-1187), which uses them for the reservation (L1328-1331), the target (L1368), the alert
+  (L1371-1380), the evidence record (L1436-1441), the placer (L1446-1460) and the S&R observer (L1550-1561).
+  HISTORICAL: the comment: "RE-ANCHOR the ENTIRE placement basis onto it — entry + SL here, and (downstream, because
+  they all derive from these) target, sizing.qty, and reserved capital — so sized risk == actual risk and reserved
+  capital == order value" (L1061-1065). INTERPRETATION: the code passes the same values to each consumer, as the comment
+  says; whether sized risk equals the actual risk depends on the fill price (A10's). Evidence: the lines named.
+- **P01-S093** | FACT | Committed values only: 10 of the 16 committed strategy files have `pullback_wait_enabled: false`
+  (gap_fade_long, gap_fade_short, gap_go_long, gap_go_short, pb01_breakout_retest, positional_momentum_long,
+  positional_sector_rotation, positional_swing_long, range_breakout_long, range_breakout_short), and of these
+  pb01_breakout_retest has `enabled: false`; they take the re-anchor when a quote function is wired, the other six
+  skip it. Production values: UNKNOWN / NOT ESTABLISHED. Evidence: `config/strategies/*.yaml` (lines in section 9).
+
 <!-- DRAFT-END -->

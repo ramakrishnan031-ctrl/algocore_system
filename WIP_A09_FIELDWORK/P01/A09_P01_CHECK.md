@@ -293,4 +293,86 @@ Helper working file under the D-44 working method; not a project record. The che
   for a band whose high lies up to 0.2 % below its low (for example low 100, high 99.9: LONG stop 99.8, estimate 99.9,
   passes). So, on the fallback, the reject cannot fire for any well-formed band with positive edges.
 
+### Block 5: P01-S101 to P01-S125 (sections 5 to 8)
+
+- **P01-S101** | CONFIRMED | L2553-2562 (`entry_order_type="MARKET"` at L2561); A08 RT-32 records the limit-triple
+  protocol's price 0.0 and type MARKET (`orders/order_protocol_limit.py` L210, L216, re-read) and the CO protocol's
+  ignoring of the type. Note: "the only non-test call that passes it" means the only call of `place()`; A10's own
+  forwarding of the parameter (`orders/order_placer.py` L1355, `orders/full_entry_engine.py` L118) is internal (RT-32 uses
+  the same wording).
+- **P01-S102** | CONFIRMED | Comment L2539-2542 and docstring L2381-2382 quoted correctly; `config/system_config.yaml`
+  L529 `wait_for_retest_enabled: false`.
+- **P01-S103** | CORRECTED (substantive, one table row; low impact, observe-only path) | The FCFS, enforce, gate and
+  retest rows are CONFIRMED cell by cell at the lines given (FCFS L1028-1030, L1098-1100, L1368, L1112-1121, L1328-1331,
+  L1371-1380, L1446-1460, L1138-1141, L1588-1596; enforce L1154-1158, L1634-1638, L1654-1660, L1136-1143, L1147-1160; gate
+  L2095-2097, L2107-2117, L2158-2161, L2192-2201, L2251-2266; retest L2437-2443, L2454-2459, L2467, L2491-2493,
+  L2514-2517, L2553-2562, L2642-2657). Correct fact for the "Shadow allocator copy" row (it cites no lines): the copy
+  holds no entry, stop or trigger and no sizing result; `_build_candidate(..., with_payload=False)` (L1164-1168) returns a
+  `ScoredCandidate` with `signal_id`, `symbol`, `strategy_name`, `side`, `intent`, `score`, `tier`, `margin_required` (from
+  the sizing, L1643), `sector` and `triggered_epoch`, and `payload` None (L1632-1644; `allocation/models.py` L45-55). The
+  cells "Entry: as FCFS", "Stop: as FCFS" and "the FCFS sizing result is copied" should read: entry and stop are passed to
+  the builder but not held; only `margin_required` is copied. The cells "Target: not computed", reservation, alert and
+  placer "none" and "V3 build: as FCFS" hold (the V3 hook L1136-1143 runs before the allocator hook).
+- **P01-S104** | CONFIRMED | `allocation/models.py` L14-33 (`AdmitPayload`; L33 comment "now_ist() captured at PREPARE
+  time"); built L1634-1638; passed unchanged at L1654-1660; `_derive_target` depends only on its arguments and the two
+  settings (P01-S072 note).
+- **P01-S105** | CONFIRMED | L2095-2097; no derivation call in `continue_from_gate`; `screening/entry_gate.py` L209-216
+  (rehydration) and L66 (field comment); A07 EG-24 (MATCH at the interface: "re-derives no price").
+- **P01-S106** | CONFIRMED | Grep: `_build_v3_signal(` called only at L1138, inside L1136-1143; constructor default
+  `v3_chain=None` (L196); late binding `set_v3_chain` (L1573-1576).
+- **P01-S107** | CONFIRMED | L522-528 and the fixed "(LIMIT)" label at L537; `_emit_signal_alert` L486-555.
+- **P01-S108** | CONFIRMED | P1_ACCEPT records L1427-1445, L2241-2250, L2543-2552; `reanchored` copied at L1180 (False or
+  True, L1081/L1101), default `None` (L120) on enforce, `None` at L2245 and L2547; observer calls L1550-1561, L2296-2307,
+  L2588-2592.
+- **P01-S109** | CONFIRMED | L910, L911, L977, L1029, L1099; `core/market_windows.py` L143-150 and L152-175; `main.py`
+  L2320-2322.
+- **P01-S110** | CONFIRMED | `config/system_config.yaml` L28 `entry_start: "10:00"`; all 16 files `entry_start_time:
+  "09:25"` (read; A02 T-11 records the same). A02 T-07's text reads "INTERPRETATION, for A06 to confirm: ... so at the
+  baseline file values it may never act." Note on D-44 P2 wording: see section 2, point (c).
+- **P01-S111** | CONFIRMED | L1883, L1885-1888; `sl_gap_buffer_pct: 0.3` at gap_fade_long L26, gap_fade_short L25,
+  gap_go_long L26, gap_go_short L26, with the comment "widen SL 0.3% during 09:15-09:30 gap-risk window"; schema default
+  L90; no field or model validator names the field (grep of `strategies/schema.py`: L90 only).
+- **P01-S112** | CONFIRMED | P01-S105, P01-S097, P01-S082 as checked; `orders/shadow_tracker.py` L813-861 has no buffer
+  step.
+- **P01-S113** | CONFIRMED | L1802-1811, L1825-1835, L1913-1922, L1945-1951; committed `tgt_min_pct: 0.003`
+  (`config/system_config.yaml` L348); `core/schema.sql` L60-66 (`OR status GLOB 'REJECTED*'` at L66); A06 EV-07 (ISSUE)
+  records the double prefix.
+- **P01-S114** | CONFIRMED | `core/config_loader.py` L569-572 (`atr_fallback_mode: Literal["WARN", "HALT"] = "WARN"` at
+  L572; L568 is `pipeline_timeout_sec`, inside the cited range); `main.py` L3593; L177; L224; L1803, L1914; key absent from
+  `config/system_config.yaml` (grep), block L344-353.
+- **P01-S115** | CONFIRMED | No `atr_multiplier` in the processor (grep); schema L87, L96, L222-227; positional files
+  L23 (2.0) and L30 (3.0).
+- **P01-S116** | CONFIRMED | Follows from P01-S058, S059, S073 to S080 as checked; no committed file uses ATR (16 of 16
+  read).
+- **P01-S117** | CONFIRMED | Positional files L9-L36: DELIVERY, LIMIT 0.002, FIXED_PCT 0.02, bounds 0.005 and 0.08,
+  RISK_REWARD 1.5, `tgt_pct` 0.0, pullback false, multipliers 2.0 and 3.0, no gap buffer. Arithmetic: entry x 0.998; stop
+  entry x 0.98 (ratio 0.02 within 0.005 to 0.08); target entry + 1.5 x 0.02 x entry = entry x 1.03. A02-03 is OPEN in the
+  Open Issues Register; its new-system input is in the A02 RECONCILED TOPIC RECORD section 18.1 (row A02-03).
+- **P01-S118** | CONFIRMED | No rounding (P01-S067; L2437-2443, L2642-2657). Arithmetic, exact: LONG 99.9,
+  98.90100000000001, 101.3985; SHORT 100.1, 101.101, 98.59849999999999; 99.9 / 0.05 = 1998 exactly; the stop and target are
+  not multiples of 0.05.
+- **P01-S119** | CONFIRMED | Section 6 lines; alert formatting `:,.2f` at L537-539.
+- **P01-S120** | CORRECTED (minor: a line range attributed to the wrong file) | The placer comment
+  (`orders/order_placer.py` L928-931), the adapter's snap in `place_order` (`broker/zerodha_adapter.py` L564-569 calling
+  `_snap_order_to_tick` L1409-1463: "SL" limit down for SELL and up for any other side, trigger nearest; other order types
+  nearest), the `modify_order` snap (L1105-1114, only when a symbol is given) and `_resolve_tick` (L1383-1407, one WARNING
+  per symbol) are CONFIRMED. Correct reference: "L115-120" are the adapter's import lines (`broker/zerodha_adapter.py`
+  L115-120, importing `_round_down_to_tick`, `_round_nearest_to_tick`, `_round_up_to_tick`); the helpers themselves are
+  `broker/slippage_engine.py` L147-186 (as A04 CG-12 cites them), not that file's L115-120.
+- **P01-S121** | CONFIRMED | Directions at `orders/price_math.py` L150, L152, L210, L213, L249, L251, L343-351; nearest
+  pre-rounding at `orders/breakeven_manager.py` L280, `orders/structure_exit_manager.py` L529, `orders/cnc_gtt.py`
+  L115-116; no pre-rounding at `orders/order_protocol_limit.py` L375-379 and `orders/order_reconciler.py` L3297, L3314.
+- **P01-S122** | CORRECTED (minor: a missing qualifier for the gate path) | On FCFS and enforce the LIMIT entry is submitted
+  at the derived entry and snapped to nearest by the adapter, so it can differ from the sized, reserved and target-basis
+  entry by up to half a tick: CONFIRMED (`orders/order_protocol_limit.py` L210, L215-216; adapter L1448-1450). Correct
+  addition: on the gate path the placer first moves the stored entry towards `release_ltp` (FIX-025:
+  `min(entry + buffer, release_ltp)` for BUY, `max(entry - buffer, release_ltp)` for SELL, `orders/order_placer.py`
+  L905-926; `release_ltp` passed only at `signals/signal_processor.py` L2262, default `None` at `orders/order_placer.py`
+  L884), so there the order price can differ from the reserved entry by more than half a tick (A10's code; interface).
+- **P01-S123** | CONFIRMED | P01-S072 to S078 as checked; L1368, L2467, L1588, L2097.
+- **P01-S124** | CONFIRMED | `orders/order_placer.py` L2872-2879, L3166-3173, L3565-3572, L2706-2724, L1601-1606
+  (`tgt_risk_reward=(tgt_risk_reward or 0.0)` at L1606), L4153-4178, L571, L616; processor L1459, L2265, L2560; `main.py`
+  L3061-3087 passes no `rr_ratio`; comments L2870-2871, L3164-3165 quoted correctly.
+- **P01-S125** | CONFIRMED | `orders/order_placer.py` L4387-4389, L933-935; processor targets at L1456, L2261, L2558.
+
 <!-- CHECK-CONTINUES -->

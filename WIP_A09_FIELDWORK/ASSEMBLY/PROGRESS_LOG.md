@@ -13,3 +13,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 16:55 IST | ASSEMBLY | evidence PRIOR_TOPIC_HANDOFFS (76 items by topic 7/5/21/9/4/11/16/3; 22 OIR entries; 63 related rows + 4 context-only rows of P07-S058) | evidence/A09_PRIOR_TOPIC_HANDOFFS_2026-12-01.md | STUDY header and section 1
 01-Dec-2026 16:58 IST | ASSEMBLY | STUDY header and section 1 (1.1 to 1.10) | A09_STUDY_2026-12-01.md | STUDY section 3 (section 2 to be written after sections 3-17, then inserted)
 01-Dec-2026 17:00 IST | ASSEMBLY | STUDY section 3 (price derivation and price math; 3.1 to 3.9) | A09_STUDY_2026-12-01.md | STUDY section 4
+01-Dec-2026 17:02 IST | ASSEMBLY | STUDY section 4 (the position sizer; 4.1 to 4.6) | A09_STUDY_2026-12-01.md | STUDY section 5

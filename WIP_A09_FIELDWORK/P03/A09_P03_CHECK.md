@@ -130,3 +130,107 @@ of `recent_trade_pnls` (L349) is incomplete: its result `consec` also fills the 
 (snapshot), L394 (passed) and L478 (the parameter, never read again; grep).
 
 <!-- END OF BLOCK 1 -->
+
+---
+
+## Block 2 — P03-S026 to P03-S050
+
+**P03-S026** — CONFIRMED. L316 (`is_delivery_entry`); the comment L312 to L315 is quoted exactly; the per-book limits
+are resolved at L327 to L343, before `_run_checks` (L392). (The comment's "ALWAYS while force_intraday_only coerces"
+clause is conditional; the committed `force_intraday_only: false` is P03-S111.)
+
+**P03-S027** — CONFIRMED. `count_live_reservations` through `getattr` at L605 to L606 and L660 to L661 (0 when absent);
+`get_unrealized_mtm_status()` called directly at L695. Docstring L270 to L271 and RE11 (L31) quoted exactly. FM:
+`portfolio_lock` returns `self._lock` (L426 to L443); `count_live_reservations` (L1575), `get_unrealized_mtm_status`
+(L1665), `update_unrealized_mtm` (L1624) take `with self._lock:`. Checked further for the interpretation: every write
+to `self._reservations` (L756, L858, L2177, L2193, L2206, through `release_slm_buffer`, `top_up_reservation`,
+`_apply_reserve`, `_apply_release`, `_apply_commit`, and the restore helper called at L1112, L1156, L1199) runs under
+`with self._lock:`.
+
+**P03-S028** — CONFIRMED. L352 to L358; both quotes exact.
+
+**P03-S029** — CONFIRMED. L366 to L369; `capital/kill_switch.py` L510 to L526: "entry" and "any" give `True` for
+SOFT_KILL or HARD_KILL; `ValueError` only for another scope string; the engine calls `is_active()` with the default.
+
+**P03-S030** — CONFIRMED. L371 to L375 (DB-truth `existing_sector_margin`), snapshot L385, observe-mode log L759 (`*
+100.0`).
+
+**P03-S031** — CONFIRMED. L377 to L388; `open_count` from `count_open_positions` (OPEN, PARTIAL; SS L618 to L626),
+`in_flight_count` from `count_in_flight_orders` (PENDING_FILL; SS L628 to L637).
+
+**P03-S032** — CONFIRMED. Call L392 to L405 (nineteen positional arguments, then `sector=` and the four `eff_*`
+keywords); signature L470 to L503 with `*` at L496; comment L492 to L495 quoted exactly; defaults L489 to L491.
+
+**P03-S033** — CONFIRMED. Code order L515 to L803 (1 at L516 only with a kill switch); RE5 L20 to L23 lists the same
+order; no other `checks_run.append` exists in RE.
+
+**P03-S034** — CONFIRMED. L407 to L414 (format string, `or "none"`, `len(checks_run)`, `margin_required`); RE12 L33.
+The line follows `_run_checks`, so a raise inside `_approve` skips it.
+
+**P03-S035** — CONFIRMED. `grep "sizing_result\."` gives code reads only of `success` (L523), `reason` (L526),
+`bucket` (L316, L533, L539, L564, L652) and `margin_required` (L413, L536, L540, L737); the two other `bucket` hits
+(L182, L313) are comments. RE2 L12 to L13 and the docstring L278 to L281 are quoted exactly. Point (a): only these
+four fields are read.
+
+**P03-S036** — CONFIRMED. L316 and L564, L652 (`== "positional"`); L531 to L535 (`== "intraday"`, else positional);
+the sizer's `bucket = "intraday" if intent in _INTRADAY_INTENTS else "positional"` (`capital/position_sizer.py` L356;
+sets L49 to L54); FM `_bucket_for_intent` L2337 to L2342 from `_INTRADAY_INTENTS` / `_POSITIONAL_INTENTS` (L100 to
+L101), which SP `_pipeline_for_intent` imports (L792 to L793).
+
+**P03-S037** — CONFIRMED. L515 to L519; reason text exact.
+
+**P03-S038** — CONFIRMED. L521 to L527. SP: `SIZING_{constraint}` raised at L1127 to L1128, L2123 to L2124, L2464 to
+L2465, each before the in-flight increment and the lock; the enforce hand-off (L1147 to L1160) is reached only after
+L1127; `_build_candidate` puts the same `sizing` into the payload (L1633 to L1638); `admit_prepared` passes `p.sizing`
+unchanged (L1654 to L1660).
+
+**P03-S039** — CONFIRMED. L529 to L541; strict `<` at L536; reason text exact.
+
+**P03-S040** — CONFIRMED. FM `reserve`: `base_margin = required_margin(...)`, `slm_buffer = base_margin *
+self._slm_buffer_pct`, refusal when `total_margin > avail_before` (L557 to L576); constructor default 0.05 at L309,
+stored at L341; YAML L203 0.05; `main.py` L2718 to L2735 passes no `slm_margin_buffer_pct` (A02 K-08 lists it). Note:
+the equality of the engine's `margin_required` and the reservation's base margin rests on the same price on each path
+(P02-S147), the same leverage map (P02-S119) and the sizer's entry offset never being passed (P02-S149); with those,
+the arithmetic of the interpretation holds.
+
+**P03-S041** — CONFIRMED. L543 to L570; reason text exact; SS L867 to L877 (OPEN, PARTIAL, PENDING_FILL; inner join on
+CNC ENTRY); no in-flight, reservation or "+1" term. Note: the code writes "A5 — INTENTIONAL asymmetric coupling" with
+an em dash (L549); the draft's "--" is a transliteration. NI-3 quote L562 to L563 exact.
+
+**P03-S042** — CONFIRMED. L571 to L618: `legacy_total` L585; `_count_res` L605 to L606; `authoritative_total` L607;
+`effective_total` L609; condition L610; reason L613 to L617 exact.
+
+**P03-S043** — CONFIRMED. L572 to L604; the quotes are exact apart from inner double quotes rendered as single.
+
+**P03-S044** — CONFIRMED (arithmetic re-derived). Cap 5 (YAML L271), processor count 1: four OPEN rows give
+`active_count` 4, `open_count` 4, reservations 0, so `authoritative_total = max(4, 4) + 1 = 5` and `legacy_total = 4
++ 1 = 5`; `5 > 5` is false, admitted. Five give 6, rejected.
+
+**P03-S045** — CONFIRMED. SP increment L1302 to L1305 before the lock (L1307); decrement only in `_process_one`'s
+`finally` (L1248 to L1258), after `_admit_and_place` (which calls `place()` at L1446) returns; RE comment L621 to
+L627 states the row is inserted by `place()` outside the lock. The over-count reasoning follows from L585, L607,
+L609.
+
+**P03-S046** — CONFIRMED (arithmetic re-derived). No product filter in SS L639 to L656 or L618 to L626, nor in FM
+`count_live_reservations` (`len(self._reservations)`, L1575 to L1576). Delivery first: three CNC entries pass (counts
+0, 1, 2 < 3); then intraday totals 4 and 5 pass and 6 is refused: 5 in all. Intraday first: five pass; then three CNC
+entries pass (CNC counts 0, 1, 2): 8 in all. Mixed orders fall between. YAML quotes L267 ("PORTFOLIO-wide cap") and
+L271 exact. Point (b): the per-book counting and the "5 to 8" range hold for the count rules (capital and the other
+checks aside, as the draft says).
+
+**P03-S047** — CONFIRMED. L564 to L570 read only `open_delivery_count` (SS L871 to L876, inner `JOIN`); RE L623 to
+L625; A03 P-09 records the ENTRY rows at `orders/order_placer.py` L1617 and L4669 (A03 AUDIT, P-09).
+
+**P03-S048** — CONFIRMED. L652 to L658; reason exact; SS L879 to L893 (executed set, `SUBSTR(t.created_at,1,10)`,
+inner join on CNC ENTRY).
+
+**P03-S049** — CONFIRMED. L659 to L671; reason exact; Bug B comment L621 to L642 (date L621, "18-Jun 8-vs-5" L626,
+"Rama's requirement" L641).
+
+**P03-S050** — CONFIRMED. (a) comment L633; FM L1575 to L1576 has no filter. (b) SS L738 to L756 and L835 to L853 have
+no product filter. (c) SS L752 and L849 (`SUBSTR(created_at, 1, 10)`); executed set SS L734 to L736. (d) arithmetic:
+`effective_daily >= 10` rejects (L664). Note: a trade that moves from PENDING_FILL to UNKNOWN_IN_FLIGHT on a placement
+timeout also leaves both database terms, but its kept reservation (SP L1464 to L1483) keeps it in the intraday
+authoritative term (P03-S122 (b)).
+
+<!-- END OF BLOCK 2 -->

@@ -553,7 +553,176 @@ traceability), in the "Statements" column of section 15.2:
 
 ## 4. The assembler's doubts 1 to 7 (ASSEMBLY_NOTES, section 5)
 
-(pending)
+### Doubt 1 — references to CHECK notes (D-17: the CHECK files are not kept)
+
+**Finding:**
+- **The assembler's list is incomplete.** A full scan of the STUDY and the nine evidence files found 4 references in the STUDY and about 60 in the evidence files. The scan excluded schema CHECK constraints, the reconciler's CHECK1 to CHECK5 and "CHECK 2", `TYPE_CHECKING`, the "(corrected at check ...)" and "(added at check ...)" markers, and the "(added at the P0n check)" cross-references to added statements.
+- **The approved A08 and A07 records are the model.** They keep process provenance: A08 writes "(corrected in the check: ...)", "(added in the check)" and `<workspace>/parts/`; A07 writes "Checked on 2026-11-21 (IST) by the P06 checker".
+- **Recommendation:**
+  - keep the markers and cross-references named above;
+  - change every reference whose content lives only in a CHECK note (group 1A and 1B below);
+  - optionally make the wording of the process references (group 1C) uniform.
+
+**1A. STUDY (change):**
+
+| STUDY line | Text now | Proposed replacement |
+|---|---|---|
+| 545 (13.2, A01 C36d, Check) | none CORRECTED; P01 CHECK note on S137 | none CORRECTED; P01-S035 (`_safe_tick` falls back to `DEFAULT_TICK`) |
+| 569 (13.2, A03 R-05, Check) | P04-S124 CORRECTED; P04 CHECK on S124 (R-05 case (i)) | P04-S124 CORRECTED (R-05 case (i)) |
+| 640 (13.3, A06-09, Check) | none CORRECTED; P01 CHECK point (c) | none CORRECTED (if P01-S110 is reworded as section 5 proposes); otherwise "none CORRECTED; P01-S110 (wording; section 3.7)" |
+| 621 (13.3, first paragraph) | P01-S110's wording ("agrees with ...") was flagged at the P01 check ... | as section 1, correction 13-2 |
+
+**1B. Evidence files (change; the content is in a CHECK note or is already in an evidence statement):**
+
+| File and line | Text now | Proposed replacement |
+|---|---|---|
+| P07 L527; handoffs L26 (A01 C36d) | none CORRECTED; P01 CHECK note on S137 | none CORRECTED; P01-S035 (`_safe_tick` falls back to `DEFAULT_TICK`) |
+| P07 L551; handoffs L64 (A03 R-05) | P04-S124 CORRECTED; P04 CHECK on S124 (R-05 case (i)) | P04-S124 CORRECTED (R-05 case (i)) |
+| P07 L622; handoffs L170 (A06-09) | none CORRECTED; P01 CHECK point (c) | as STUDY line 640 |
+| handoffs L151 (last sentence) | The "P01 CHECK point (c)" in the A06-09 row refers to the P01 check's note ... (a working note of the part's check, not an evidence statement). | delete it once the A06-09 row is changed; otherwise: P01-S110's words "agrees with" A02 T-07 are not a confirmation of T-07 (D-44 P2; STUDY 3.7). |
+| P07 L71, L75 (Table 1.1, `entry_method`, `sl_min_pct`) | P01-S129 (CHECK note) | P01-S129 (the note's reject and warning texts are already in the read-location cells: "texts also L1794-1795", "text L1854") |
+| P07 L90 (P07-S003) | P01-S166 (added at the P01 check); P06-S101 CHECK note) | P01-S166 (added at the P01 check); P06-S101) (carry the note into P06-S101: doubt 2, item 4) |
+| P07 L144 (Table 1.4, `min_multiplier`) | P02-S151 (CHECK note); P06-S099 | P02-S161, corrected at check; P06-S099 |
+| P07 L239 | (the A15 dashboard displays all three from the raw file, P02-S151 CHECK note) | (the A15 dashboard displays all three from the raw file, P02-S161, corrected at check) |
+| P07 L187 | (P05-S080, CHECK note): | (P05-S080; `orders/order_reconciler.py` L4024 for check 7, L3871-3880 for G3): |
+| P07 L280-289 (P07-S016, body after the label) | CHECK results carried into this section (the CHECK governs): ... Evidence: the CHECK files named. | Corrections and additions from the parts' checks that this section carries: P04-S116's line for `conditional_allocation_enabled` is L340 (P04-S116, corrected at check); P04-S117: A02 K-07 covers `emergency_exit_buffer_pct` and `sl_limit_offset_pct`, not `gtt_sl_limit_offset_pct`, and `product_map` spans L157-162 (P04-S117, corrected at check); P02-S161: the readers of `position_sizing` also include `reports/daily_trade_review.py` L1209 and further dashboard files (P02-S161, corrected at check; none changes what the sizer receives); P03-S120: the "production" 0.05 for `risk.daily_loss_limit_pct` in `scripts/revert_temp_config.py` is A02 F-22 with Open Issues A02-01 (b), F-20 being the "TEMP" substring test (P03-S120, corrected at check); the three performance keys are also displayed by the dashboard (`ops_dashboard/backend/services/capacity.py` L272-274, `config_view.py` L822-831; P02-S161, corrected at check); check 7 uses `capital_drift_tolerance` alone, while `capital_drift_tolerance_pct` and `human_order_margin_tolerance` widen only G3's tolerance (`orders/order_reconciler.py` L4024, L3871-3880); P01-S159 (added at the P01 check) (no validator on `sr_detector.sl_buffer_pct`) and P01-S166 (added at the P01 check) (the strategy entry-window fields); P04-S143 (added at the P04 check) (the auditor's reads of the fund-manager default and its G2 leverage warning). Evidence: the statements and lines named. |
+| P07 L438 (P07-S028) | (CONFIRMED in the P04 CHECK: a RESERVE row and then a RELEASE row with the reasons | (a RESERVE row and then a RELEASE row with the reasons |
+| P07 L441 (P07-S028) | Evidence: P04-S120, P04-S127 and their CHECK verdicts. | Evidence: P04-S120, P04-S127; `signals/signal_processor.py` L1403, L2220, L2526. |
+| P07 L452 (P07-S029) | (as CORRECTED in the P04 CHECK, the shared description fits U-01) | (as corrected at check: the shared description fits U-01) |
+| P07 L454 (P07-S029) | lines as corrected in the P04 CHECK | lines as corrected at check |
+| P07 L457-458 (P07-S029) | (P01 draft section 7 preface; P01 CHECK point (c), with its wording note on P01-S110), ... Evidence: the statements and CHECK files named; | (the P01 evidence file, section 7 preface; P01-S110), ... Evidence: the statements named; |
+| P07 L515 (P07-S034) | as the P04 check of P04-S120 notes | A04 AUDIT L3575 |
+| P07 L651; handoffs L197 (A02 F-20 row, last cell) | P03 draft and CHECK (S120 CORRECTED) | P03-S120 (corrected at check) |
+| P07 L724 (P07-S036) | (P06-S127 (a), CONFIRMED in the P06 CHECK) | (P06-S127 (a)) |
+| P07 L751 (P07-S038) | P03-S001 and its CHECK | P03-S001; RE13 at `config/system_config.yaml` L261, RE15 at `core/state_store.py` L614 |
+| P07 L817 (Table 4.1, rulings verification row) | P03-S128 (and its CHECK note); A06 RS-12 | P03-S128; A06 RS-12 (the row already lists L705-744 and L822, which the note adds) |
+| P07 L1210 (P07-S047) | `tests/unit/test_sr_v2_continue.py`, P06-S062 CHECK; `tests/conftest.py`, P06-S063 CHECK; | `tests/unit/test_sr_v2_continue.py` L109 (writes `_perf_weights`); `ops_dashboard/tests/conftest.py` L204 (a fixture holding the three performance keys); — this also corrects a wrong path: `tests/conftest.py` holds no such line; the fixture is `ops_dashboard/tests/conftest.py` L204 (re-read with `git grep` at the baseline). |
+| P07 L1296-1298 (P07-S056, point 1) | twenty-five statements cited in the matrix are CORRECTED in their CHECK (...), so the assembled STUDY should carry the CHECK's text for them (...; P03-S088's file count, also CORRECTED in its CHECK, ...) | twenty-five statements cited in the matrix are corrected at check (...), and the STUDY carries their corrected text (...; P03-S088's file count, also corrected at check, ...) |
+| P07 L1308 (P07-S056, point 6) | (6) A06-09 stays OPEN (D-44 P2), with the P01 CHECK's wording note on P01-S110's "agrees with" (P07-S029); | (6) A06-09 stays OPEN (D-44 P2) (P07-S029; P01-S110); |
+| P05 L166 | P04-S030 as corrected by the P04 CHECK | P04-S030, corrected at check |
+| P05 L277 (P05-S024) | the P04 CHECK corrects its line references | its schema line references are corrected at check |
+| P05 L458 (P05-S040) | (P04-S062, CONFIRMED by the P04 CHECK's line-by-line trace; not re-proved here) | (P04-S062; not re-proved here) |
+| P05 L461-462 (P05-S040) | (P04 CHECK precisions (iii) and (iv)) ... (P04 CHECK precision (i)) | (for example a DELIVERY entry of 10 at 2,500, topped up by 200.00 on a drift to 2,520 and filled there, leaves the replayed buckets 200.00 above `_total` once the carry is added, `capital/fund_manager.py` L1832-1837) ... (`main.py` L2814-2825 logs CRITICAL `capital_state_inconsistent`, closes the store and returns 3) |
+| P05 L479 (P05-S041) | (P04-S123 and its CHECK note) | (P04-S123; P04-S101) |
+| P05 L580 | (P04-S044; by the P04 CHECK's correction of P04-S104 (b), replayed records cause no per-strategy cap gap) | (P04-S044; replayed records cause no per-strategy cap gap, P04-S104, corrected at check, case (b)) |
+| P05 L619 | (the P04 CHECK's note to P04-S066) | (`capital/invariant.py` L155-160, L232-233; for NaN the per-bucket guards, L2427-2443, do not fire) |
+| P04 L408 (P04-S046) | P02-S120 (CHECK correction). | P02-S120 (corrected at check). |
+| P06 L409 (section 3 preface) | (...; all confirmed in the P02 CHECK) | (P02-S061 to P02-S066, P02-S131, P02-S136, P02-S158, P02-S167) |
+| P06 L534 (P06-S062) | FACT (P02-S136, confirmed in the P02 CHECK; restated from the allocator side) | FACT (P02-S136; restated from the allocator side) |
+| P06 L968 | (P03-S134, confirmed in the P03 CHECK) | (P03-S134) |
+| P06 L1068 (P06-S123) | P02-S062 with its CHECK note | P02-S062; P02-S136 (no performance weight reaches the sizer) |
+| P03 L361 (P03-S035) | (as P02-S144, corrected by its CHECK, | (as P02-S144, corrected at check, |
+| P03 L1122 (P03-S113) | (committed "shadow", P02 CHECK at P02-S150) | (committed "shadow", P02-S150, corrected at check) |
+
+**1C. Process references (keep, as the A07 and A08 models do, or make uniform as proposed):**
+- **Section intros** of the added statements: P01 L1107 "(CHECK section 3, O-01 to O-09)", P02 L1372, P03 L1476, P04 L1179, P05 L951, P06 L1112, P07 L1325. Proposed: "(O-01 to O-0n)".
+- **Context-part notes:** P03 L17, P04 L36-37, P05 L35, P06 L26-27. Proposed for P04, and alike for the others: "Parts used for context: P01 and P02 as checked (their evidence files `A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md` and `A09_POSITION_SIZER_2026-12-01.md`). Cross-references name their statement IDs."
+- **P07 L17 convention, now stale** (no "Pnn CHECK O-xx" reference remains). Proposed: '"(added at check, O-xx)" marks a statement added from omission O-xx of that part's check.'
+- **P07 L39.** "with their CHECK verdicts, notes and omissions applied" → "with the checks' corrections and additions applied".
+- **P07 L483-485** (the Table 3.1 preface) and the "CHECK" column heading (P07 L522, L605; handoffs L21, L35, L47, L75, L91, L102, L120, L143, L153):
+  - Preface: '"CHECK" names any cited statement that its CHECK corrected (the CHECK governs) and any CHECK omission that adds to the item ("none CORRECTED": every cited part statement is CONFIRMED in its CHECK; ...' → '"Check" names any cited statement corrected at its part's check and any statement added at a check that adds to the item ("none CORRECTED": no cited part statement was corrected at check; ...'.
+  - Heading: "CHECK" → "Check", as STUDY 13.2 and 13.3 already write it.
+- **P07 L498 and L500 (P07-S032).** "25 of them CORRECTED in their CHECK" → "25 of them corrected at check"; "(found at check, P07 check of P07-S032)" → "(found at the P07 check)".
+
+### Doubt 2 — CHECK confirming notes that hold supporting facts found nowhere else
+
+**Finding.**
+- **The script.** It extracted the file paths, line references and code names of all 124 notes attached to CONFIRMED verdicts and looked for them in the nine evidence files. Each note whose tokens were absent was then read.
+- **Notes already carried elsewhere** (no action):
+  - P01-S137, in P01-S035 (`_safe_tick`);
+  - P02-S151, in P02-S161 as corrected;
+  - P05-S005 and P05-S066, in P05-S093;
+  - P05-S080, in P07's Table 1.7 text, L190;
+  - P03-S107, in P03-S152;
+  - P07-S003, in P02-S030.
+- **Notes not worth carrying:** they are cosmetic (annotations omitted from quoted signatures; a `from __future__` import omitted from import lists; log-key and comment wording), or they point to the check's own omissions, which are added statements now.
+- **The notes below hold supporting facts found nowhere else.** Proposed statement text follows. Claude decides whether to carry them, for example as a sentence beginning "Note carried from the P0n check:" in the statement named, in the A08 style of marking.
+
+| # | CHECK note on | Proposed statement text (add to the statement named) | Bears on |
+|---|---|---|---|
+| 1 | P05-S020 | Note carried from the P05 check: the 09:15 test runs when the thread starts (`main.py` L997, L1004-1007), late in the boot (L4113), so a process that began before 09:15 but reaches L4113 after it skips the sync ("started after 09:15, skipping re-sync"). | STUDY 2 and 7.2 ("only after a start before 09:15"); A01 C22 facts. STUDY 7.2: replace "which returns at once on a holiday or when started at or after 09:15, so the sync runs only after a start before 09:15 (P05-S020)" with "which returns at once on a holiday or when the thread itself starts at or after 09:15 (it starts late in the boot), so the sync runs only when the boot reaches that thread before 09:15 (P05-S020)"; in STUDY 2, "only after a start before 09:15" with "only when the boot reaches the 09:15 thread before 09:15" |
+| 2 | P05-S044 | Note carried from the P05 check: the 41 % example assumes that the broker blocks exactly the fund manager's margin; the G3 docstring itself records the broker's MIS margin as per instrument and marked to market (`orders/order_reconciler.py` L3739-3741), so the exact threshold is UNKNOWN / NOT ESTABLISHED as well. | STUDY 7.4, third bullet: after "if it does not, the boot passes" add "(the exact threshold is UNKNOWN / NOT ESTABLISHED: the broker's margin is per instrument and marked to market)" |
+| 3 | P06-S008 | Note carried from the P06 check: through `load_all` a non-string never reaches `_parse_hhmm`: PyYAML resolves an unquoted `12:00` as the YAML 1.1 base-60 integer 720 (`requirements.txt` L6), and Pydantic does not convert an integer into a `str` field by default (`requirements.txt` L7; the class sets no `coerce_numbers_to_str`), so such a file fails the load (`ConfigSchemaError`, `core/config_loader.py` L2506-2514) instead of becoming 12:00. | STUDY 8.1: "a malformed cutoff silently becomes 12:00" → "a malformed cutoff string silently becomes 12:00, while an unquoted time fails the load"; AP-86 |
+| 4 | P06-S101 | Note carried from the P06 check: fifteen committed strategy files end their own window at 15:00 and `config/strategies/pb01_breakout_retest.yaml` L73 ends it at 11:00; for a strategy whose own window closes earlier, the per-strategy check (`signals/signal_processor.py` L977) rejects its signals first from that time, so "rejected by the governor for the rest of the global window" holds for strategies whose own window ends at 15:00. | STUDY 8.6: "and a paused strategy's signals are rejected by it for the rest of the global window (P06-S101)" → "and a paused strategy's signals are rejected by it for the rest of the global window, or until its own window closes first (11:00 in `pb01_breakout_retest`) (P06-S101; P01-S166)" |
+| 5 | P07-S019 | Note carried from the P07 check: of the ten strategies without pullback wait, `pb01_breakout_retest` is disabled (`enabled: false`, `config/strategies/pb01_breakout_retest.yaml` L30), so strategy control refuses it before the re-anchor; nine enabled strategies can reach it. | STUDY 3.4, last bullet: after "(P01-S093)" add "; one of the ten, `pb01_breakout_retest`, is disabled, so nine enabled strategies can reach the re-anchor (P07-S019)" |
+| 6 | P06-S083, P06-S105 | Note carried from the P06 check: A03 H-49 records the ownership in its Owner field as "A09 or A18 (index question)" under the classification ISSUE; OPEN QUESTION is this part's label for that open point only. | STUDY 8.4, 13.5 and 14 (section 5 below) |
+| 7 | P06-S039 | (line correction, not a note to carry) In P06-S039's evidence list, "L2029" → "L2030" and "L2388" → "L2389": `reservation_id = None` is at L890, L2030 and L2389; L2029 and L2388 are the `start_mono` lines (re-read at the baseline). | evidence accuracy |
+| 8 | P05-S040 | Note carried from the P05 check: `main.py` L2823 logs `exc_info=True` without the exception's context, so on this route the anomaly list is not logged at all. | P05-S040's "This part adds"; AP-67 |
+| 9 | P05-S067 | Note carried from the P05 check: CHECK5 and G3 both publish `source_module="order_reconciler"` (`orders/order_reconciler.py` L2569, L3915), so the handler cannot tell those two apart even by source; among the three escalating sources it applies one rule. | AP-77 |
+| 10 | P05-S017 | Note carried from the P05 check: "counted once" assumes that the shared counter is not already at 2 from check-7 LOG_ONLY events, which would make a LOG_ONLY 09:15 event SOFT_ESCALATED (P05-S071). | AP-64, AP-76; A01 C22 facts |
+| 11 | P05-S003, P05-S049 | Note carried from the P05 check: an uncaught exception leaves `_main_locked` through `main()`'s `finally` (`main.py` L2187-2190) to the module handlers: a `TradingSystemError` exits 1 (L4288-4290), any other exception 2 (L4291-4293). | STUDY 7.4, last bullet; AP-78 |
+| 12 | P06-S024 | Note carried from the P06 check: both financial close writers set `gross_pnl` to `net_pnl` when no gross is passed ("a zero-cost close", `core/state_store.py` L1846-1850, L1857, L2454-2457); the reconciler's manual-close call passes `gross_pnl = pnl_delta + charges` (`orders/order_reconciler.py` L1396). | A07-06 groundwork (8.5: gross against net); AP-85, AP-90 |
+| 13 | P04-S102 | Note carried from the P04 check: for A03 P-11 point (4), the record stays held in the running process only when the step between the CANCELLED commit and the release fails by an exception (for example in the lookup at `orders/eod_squareoff.py` L908, caught at L937-940); after a process stop the restart rebuilds memory at once. | AP-52; A03 P-11 |
+| 14 | P04-S034 | Note carried from the P04 check: `get_live_reservations` (L1543-1560) and `today_realized_pnl_carryover` (L1938-1965; by design, docstring L1953-1954) also skip the initialisation guard. | AP-61 |
+| 15 | P04-S009 | Note carried from the P04 check: the `main.py` comment at L2692 ("While force_intraday_only=true (current state)") is stale against the committed file (HISTORICAL; A01's file). | 12.3 (an intent source against the committed value) |
+| 16 | P04-S080 | Note carried from the P04 check: with the buffer, the original COVER_ORDER RESERVE row holds 1,050.00, so the restored commit at the same price has an excess of 1,050.00 − 1,200.00 = −150.00, which reaches the per-bucket guard if the bucket has less than about 149.00 of slack (P04-S072's mechanism). | AP-48 |
+| 17 | P02-S037 | Note carried from the P02 check: on the retest path the bad-structure reject runs before sizing (`signals/signal_processor.py` L2446-2452), so a wrong-side stop cannot reach the sizer there. | STUDY 4.2, second bullet |
+| 18 | P02-S139 (optional) | Note carried from the P02 check: the default tier route is the one in force at the committed files, since `v3_hardgate_mode` is "shadow" (`config/scoring_weights.yaml` L39; `screening/secondary_screener.py` L96, L202, L310: only "enforce" changes the live tier). | STUDY 4.5 (the tier from the screener) |
+| 19 | P07-S059's dropped pointer "P02 CHECK on P02-S007" | none needed: the P02 check's note on P02-S007 (the three call sites pass seven positional arguments and `perf_weight`, so `entry_offset_pct` keeps 0.0) is P02-S149 and P07-S059 itself | — |
+
+### Doubt 3 — changes after the deployment rest on one record
+
+**Finding: CONFIRMED that STUDY 1.4, 1.8 and INV-S10 rest on the approved A06 RECONCILED TOPIC RECORD, lines 23 to 27.**
+Their wording matches that record. They are correctly labelled HISTORICAL (record) for the deployment and the processor
+changes, and UNKNOWN for the A09 files (A09-U-34).
+
+A second approved record narrows the UNKNOWN, and the STUDY does not cite it. The Source Inventory, row "Changes after
+the last recorded deployment", states: "FACT: the 33 commits after `686df1c` (32 after `7d4970a`) ... change 52 files ...
+`signals/`, `orders/` and `config/` 2 each, and ... `capital/` ... 1 each". The approved A04 STUDY (L56) names
+`orders/mis_autosquareoff.py` (commit `1955ae1`, 10-Sep-2026) as changed after `7d4970a`. So at most one of the eight
+`capital/` A09 files changed, possibly none if the one `capital/` file is `capital/kill_switch.py`. Likewise at most one
+other `orders/` file changed, which may or may not be `orders/price_math.py`. No record names which.
+
+CORRECTED (minor, completeness). In STUDY 1.8, after the first HISTORICAL sentence, insert:
+> FACT (record; Source Inventory, row "Changes after the last recorded deployment"): the 32 commits after `7d4970a`
+> change 52 files, one of them under `capital/` and two under `orders/`; the approved A04 STUDY names
+> `orders/mis_autosquareoff.py` (commit `1955ae1`, 10-Sep-2026) as changed after `7d4970a`. Which `capital/` file changed
+> (an A09 file or `capital/kill_switch.py`) and which the second `orders/` file is are not named in the records.
+
+Then replace "UNKNOWN / NOT ESTABLISHED: whether any of the nine A09 files changed after `7d4970a`" with "UNKNOWN / NOT
+ESTABLISHED: whether any of the nine A09 files changed after `7d4970a` (at most one `capital/` file and one `orders/`
+file besides `orders/mis_autosquareoff.py` can have)". Add "Source Inventory (changes after the last recorded
+deployment); A04 STUDY L56" to INV-S10's sources and to A09-U-34's "Statements" cell. Settling it still needs a clone with
+the history; no endpoint was contacted.
+
+### Doubt 4 — the direction was not available to the assembly
+
+**Finding.** The direction (Revision 3) is now in `tools/` and was checked. STUDY 1.9 must be replaced: section 1, the
+1.9 correction, gives the full table.
+- **Answered:** every requirement of the direction's sections 3, 5 and 6 is answered or pointed to in the STUDY.
+- **Not named:** XS-17 (with IC-011), A08-14, A06 TG10, the EOD11 source behind A03 P-28, and the fact that nothing passes from the metrics script to A09 code. Additions are proposed at 8.5 (8-2), 13.5 (13-3) and 16 (16-1 to 16-3), and doubt 3 adds the record on changes after the deployment.
+- **Conflicts:** the direction's section 4 rule on post-baseline changes is met (1.4, 1.8). No requirement of the direction conflicts with D-44. Where D-44 decided a focused question (P1, P2, P3, P4), the STUDY follows D-44.
+
+### Doubt 5 — the times and wording of section 1.5
+
+**Finding: CONFIRMED** (section 1, STUDY 1.5). Every pair time is supported by the parts' headers or progress logs. In
+particular P06's draft header gives 14:23, P04's header 13:08, and P07's draft header 15:30, with its check ending at
+16:25. Each check started only after both drafts of its pair were complete. The models-and-effort sentence repeats
+D-44's wording, and the parts do not record the models.
+
+### Doubt 6 — omission references missed by the first mapping
+
+**Finding: CONFIRMED.**
+- **Re-scan:** a full-text re-scan of the STUDY and all nine evidence files finds no remaining "Pnn CHECK O-0k" reference. The "O-0" strings that remain are in the section intros and revision histories (provenance) and in P07's now stale convention line, L17 (doubt 1, 1C). Both fixes the assembler made are correct by content: P03-S040 points to P02-S192, and P07-S016 to P01-S166.
+- **Mapping:** every rewritten reference follows the rule "last written + k", and its target was checked by content (section 2.4).
+- **One omission in a revision history:** the P03 file's revision history does not list the O-03 mapping (P03-S016 to P02-S191). The correction is in section 2.6.
+
+### Doubt 7 — two mistakes in the assembly progress log
+
+**Finding: CONFIRMED.** The log's line for section 15 says U-01 to U-33; the STUDY holds A09-U-01 to U-34, and the next
+line corrects it. The line for the doubt-6 fix names P03-S112; the fix is in P03-S040, and the line of 17:31 corrects it.
+The log is a working file, not kept (D-17), and needs nothing more.
+
+### Doubts 8 to 10 (outside the brief's 1 to 7; findings for Claude)
+
+- **Doubt 8 (A09-Q-14 against A02 K-09).** A02 K-09 is an ISSUE recorded with "Rama: not needed". Its treatment is A02's batch T5, group G1, "settings that govern nothing", in the Audit Findings Register, decided. No A02 or Open Issues entry put the intent of performance weighting to Rama, so Q-14 repeats no question. Its parenthesis should state this (section 1, correction 16-4).
+- **Doubt 9 (editorial choices):**
+  - the IDs A09-AP, A09-U and A09-Q are unique and complete;
+  - the mapping in section 15 of the facts added at check fits, with correction 15-1;
+  - the question set is neutral, with corrections 16-2 and 16-3;
+  - section 2 is faithful, with corrections 2-1 to 2-5;
+  - citing the method and count statements only in 1.5 is sound (section 3.1).
+- **Doubt 10 (Rama's assembly decision).** The Decision Register at `a4a2c12` ends at D-44 and does not record it. STUDY 1.5's "to be recorded at the next register commit" is accurate as of now. Claude should confirm that it is recorded before the STUDY is committed, and then cite the decision ID in 1.5.
 
 ## 5. Labels and records
 

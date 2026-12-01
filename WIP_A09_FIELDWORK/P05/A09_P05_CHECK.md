@@ -435,3 +435,147 @@ record 11 L87-90 and L119-130 quoted faithfully (HISTORICAL).
 L2021; `config/system_config.yaml` L726-730; `main.py` L3853-3857; decision record 11 L3, L21-25.
 
 <!-- END OF BLOCK 3 (P05-S051 to P05-S075) -->
+
+## 4. Statements P05-S076 to P05-S092
+
+**P05-S076** — CONFIRMED. `main.py` L3853-3858; L2815; L3880; L3961 (`order_reconciler.start()`); L4113; the five
+publishers run only inside `sync_from_broker` (the 09:15 thread) and the reconciler's cycle (P05-S066); A01 AUDIT C29
+(a), (d) and (e) as cited ("no other event type can be published before its subscriptions").
+
+**P05-S077** — CONFIRMED. `core/events.py` L64-74, L164-169; none of the five constructions passes `payload` (re-read);
+`orders/order_reconciler.py` L4041-4045, L4060-4075; `capital/drift_handler.py` L233-237.
+
+**P05-S078** — CONFIRMED. P05-S024; `core/state_store.py` L564-586; L1927-1936, L2012-2022, L2230-2234, L2259-2266;
+L1281-1298; L1896-1897; L1252-1278; `orders/order_reconciler.py` L4027-4034. Notes: (i) `fetch_one` and `fetch_all`
+have a `try`/`finally` that closes the cursor and no `except` ("no try" reads as "no exception handling"); (ii) the
+INSERT's `transaction()` sits inside `_write_ledger`'s `try`, which logs and re-raises (L2551-2574), so the conclusion
+(a database error reaches the caller) holds; (iii) "for rehydrate's log line only" holds for this part's code, the
+lifecycle also calling `get_daily_realized_net_pnl` (L1346, L1598-1599; P04's); a failure at L1897 would fail the boot
+by the generic route after a successful replay.
+
+**P05-S079** — CONFIRMED. `core/schema.sql` L518-542, L521-524, L541, L544-554; the chain filter L2018; Phase 2's filters
+L1930-1932; A03 AUDIT Q-19 as cited.
+
+**P05-S080** — CONFIRMED. Every cell re-read: `config/system_config.yaml` L727-730, L469-470, L197-198;
+`core/config_loader.py` L1884-1887, L1889-1895, L1897-1904, L1906-1918, L1008, L1009, L1068-1073; `main.py`
+L3853-3857, L3123, L3132; `orders/order_reconciler.py` L4024; L478, L481, L2334-2335; P04-S116 (its correction in the P04
+CHECK concerns another key's line only). Note: check 7 uses `capital_drift_tolerance` alone; `capital_drift_tolerance_pct`
+(0.10, `config/system_config.yaml` L471) and `human_order_margin_tolerance` widen only G3's tolerance
+(`orders/order_reconciler.py` L3871-3880), A12's.
+
+**P05-S081** — CONFIRMED. L157, L1500-1501, L1488; `capital/invariant.py` L185-186, L49; `capital/drift_handler.py`
+L166, L66-70; `main.py` L994, L1010, L1022; `orders/order_reconciler.py` L117-118; `docs/pending_skipped_items.txt` L35,
+L42 (P04-S118).
+
+**P05-S082** — CONFIRMED. The INTERPRETATION follows from P05-S080 and P05-S081; A01 AUDIT IC-49 as cited and not
+reopened.
+
+**P05-S083** — CONFIRMED. Each row was checked against the record: A01 AUDIT C22 (block Owner field: "A09 (the ladder
+and the sync semantics; the seed-against-re-sync adjustment difference in STUDY C22 is A09's)"); C27 (block Owner: "A13
+(the callbacks) and A09 (the lock), handed off"; section 8 row: "the fund manager's lock scope against the C.1 rule
+(A09)"); C29 (Owner: "A09 (drift handler)"); B-22 (section 8 row: "the seed arithmetic and the re-sync (C22)"); M-11
+(block and section 8 row); A03 AUDIT D-14 (Owner: "A09 (the lock scope of the breach callback)"); Q-19 (Owner: "A03;
+A09, A15 (meaning)", the draft quoting its A09 part); Z-01 (Owner); the P-28 row ("the question is A09's"); H-04
+(Owner: "A09 (`fm_ledger` replay)"); A04 AUDIT RD-06 (Owner: "A01, A09 and A12 for the consumers' decisions"); A08 AUDIT
+RT-11 and the A09 handoff row (quoted word for word). All twelve items of the brief are present. Open Issues Register:
+A01-12 (C22), A03-16 (H-04), A03-44 (D-14), A03-47 (Z-01) and A04-20 (RD-05, RD-06) as named; no status, owner,
+classification or treatment is changed and no question is asked or answered.
+
+**P05-S084** — CONFIRMED. `orders/eod_squareoff.py` L499-510; A03 AUDIT D-14 (FACT: the guard never runs; INTERPRETATION:
+up to the 30-second busy timeout; "on the daily-loss route, keeps the fund manager's lock for that time"); P04 CHECK
+O-02; P04-S134.
+
+**P05-S085** — CONFIRMED. P05-S016, P05-S047, P05-S058; P04-S026, P04-S074; P04-S096 as corrected, P04-S126, P04 CHECK
+O-01 and O-02; A01 AUDIT C27 ("the daily-loss callback runs inside the fund manager's lock and performs `eod.fire_now`
+(broker calls) and `soft_kill` there").
+
+**P05-S086** — CONFIRMED. `main.py` L2761; P04-S031; P05-S025; A03 AUDIT Q-19 ("improbable").
+
+**P05-S087**, **P05-S088**, **P05-S089**, **P05-S090**, **P05-S091**, **P05-S092** — CONFIRMED (six statements;
+UNKNOWN / NOT ESTABLISHED correctly labelled; no runtime record was examined). The keys and texts they name exist:
+`capital_state_inconsistent` (`main.py` L2823); `BL-3 CAPITAL_ACCOUNTING_DRIFT` (`orders/order_reconciler.py` L4042);
+`triggered_by="drift_handler"` (`capital/drift_handler.py` L245, L253); the telemetry comments L1504-1505 and
+L2490-2491. P05-S088 keeps both legacy readings open and prefers neither. Note to P05-S089: the zero-read cases now
+include the mid-day restart with realized P&L (P05-S006 as corrected).
+
+Points for the AUDIT (draft section 9.2; pointers, not statements): every statement reference resolves. Six points
+should carry this check's results when assembled: point 1 (P05-S008: the FM9 delta is net_0915 − net_boot minus any
+change to `_total` between the reads); point 2 (P05-S006: a zero read at a mid-day restart with realized P&L fails the
+boot; P05-S002: any seed below −1.0 fails; omission O-01: malformed funds data raises instead of defaulting); point 9
+(P05-S036: a second ENTRY-row writer, A12's); point 10 (omission O-02: trades in EXITING at a restart are not replayed
+and their later close deducts margin that `used` does not hold); point 11 (P05-S029: the reader list completed); point
+14 (P05-S015: the handler's CRITICAL line only from LOG_ONLY; a NOISE overflow event resets the shared counter; global
+violations come without an overflow event).
+
+<!-- END OF BLOCK 4 (P05-S076 to P05-S092) -->
+
+## 5. The caller's focus items
+
+| Item | Result |
+|---|---|
+| P05-S008 (seed and 09:15 sync leave the same total) | Re-traced: `_total` = net_boot + C after every completed live boot (Σ cancels) and net_0915 + C after the sync; agreement in `_total`, difference per bucket: CONFIRMED. One clause CORRECTED: the delta is net_0915 − net_boot **minus** the intervening change to `_total`. |
+| P05-S009 and P05-S088 (broker net and today's realized P&L) | Both legacy texts verified at L1944-1949 and `orders/order_reconciler.py` L3709-3711, L3720; neither names the other; the arithmetic (restart moves `_total` by Σ under G3's reading, not under M-C1's) holds; UNKNOWN kept, no preference: CONFIRMED. |
+| P05-S021 (`main.py`'s 09:15 message delta) | Re-traced: differs from the fund manager's delta by the carry (−907.02 against 0.0; +1,692.98 against +2,600): CONFIRMED; note on the message's rounding to the rupee. |
+| P05-S041 (replayed record against the chain sum, check 7) | Re-traced with the `margin_delta` of each entry type (TOP_UP +, COMMIT 0.0, RELEASE −): −40 inside the 50.0 tolerance; −300 LOG_ONLY, the third event soft-kills; +5,250 HARD at the first run, which is the startup reconcile: CONFIRMED. |
+| P05-S044 (intraday carry forced to zero at a mid-day restart) | Re-traced: −3,200 → violation → exit 3; threshold A > 4,118.24 (41.2 % of 10,000); 1,000 when net does not exclude the margin: CONFIRMED; the exact threshold also depends on the broker's own MIS margin (G3 residual (a)). |
+| P05-S059 to P05-S063 (tolerances; per-bucket equality) | Fund manager 1.0 against the module's 0.01 default; the per-bucket call is reached only through a partition below −1.0 and its guards (same bound, same tolerance) always raise before the equality, so that equality is unreachable; the global guards sum the buckets; the kill reason carries the message only: all CONFIRMED (one note on the cash-floor label). |
+| P05-S071, P05-S072 (drift escalation counter) | Counts LOG_ONLY events, shared by three sources, reset by any escalating NOISE, SOFT or HARD event, not reset after an escalation, no lock; the arithmetic holds; the zero-expected WARNING fires on every overflow event: CONFIRMED (notes: timing of "about 45 s"; the main thread at boot). |
+| A01-12 | Recorded as facts only; history OPEN; not asked or answered (P05-S017, P05-S019, P05-S083, conventions). |
+| A04-20 | Unchanged: code only, history OPEN (P05-S005, P05-S006, P05-S083). |
+| Execution of legacy code | None relied on (section 0). |
+
+## 6. Omissions within BRIEF_P05's scope
+
+**O-01** — FACT, INTERPRETATION (brief item 4: malformed funds data; adds to P05-S005, P05-S006, P05-S018). The adapter
+defaults only absent data: data that is present but malformed raises. `float(equity.get("net", 0.0))` raises
+`TypeError` for `None` and `ValueError` for a non-numeric string (`broker/zerodha_adapter.py` L1520), and `.get("cash",
+...)` or `.get("debits", ...)` on an `available` or `utilised` value that is not a dictionary raises `AttributeError`
+(L1521-1522; A04 RD-06 records the `None` case as RD-04). These lines are outside the translating `try` (L1510-1513), so
+the exception is a plain Python error. As the code treats it: at the seed, `compute_live_seed` (`main.py` L2074-2078) and
+its call (L2758-2760) have no `try`, so the boot ends before `initialize`, with no INIT row, by the module handler
+(CRITICAL `unexpected_error`, exit 2; `main.py` L4291-4293); at 09:15 the thread logs ERROR and ends with no sync and
+no retry (L1013-1016, L1035-1036); in the reconciler, G3's read catches only `BrokerTimeoutError` and `BrokerAuthError`
+(`orders/order_reconciler.py` L3790-3799) and G3 is called without a `try` (L1019), so the cycle ends before check 7
+(L652-654; A12's). So the code yields three outcomes: a valid zero (0.0), an absent field or a non-dictionary response
+(0.0, indistinguishable from the valid zero), and a present but malformed value (an exception). Whether any occurred:
+UNKNOWN / NOT ESTABLISHED (A04 RD-06; A04-20's history stays OPEN and is not asked).
+
+**O-02** — FACT, INTERPRETATION (rehydration: trades in EXITING; adds to P05-S027 and P05-S048). `get_all_open_trades`
+selects OPEN and PARTIAL only (`core/state_store.py` L1463), so a trade in EXITING at the restart is not replayed:
+after the restart its committed margin is in neither `used` nor, for a positional trade, the carry and `_total`.
+EXITING is written by the kill switch's flatten while a MARKET exit is in flight (`core/schema.sql` L152-157;
+`capital/kill_switch.py` L1521-1543, from OPEN, PARTIAL or PENDING_FILL, L93), by the recovery path
+(`core/state_store.py` L1583 onwards, `mark_recovery_trade_exiting`) and by the placer (`orders/order_placer.py` L3824);
+A13's, A12's and A10's. The reconciler resolves a trade EXITING longer than `stuck_exiting_timeout_minutes` (committed 30,
+`config/system_config.yaml` L474; `orders/order_reconciler.py` L1500-1550): flat at the broker → CHECK1
+(`_check1_manual_close`, `release_used` at L1366), which deducts the committed margin from a `used` that does not hold
+it after a restart (P05-S048's mechanism: below −1.0 the per-bucket guard and a hard kill, or a silent take from other
+trades' margin in the bucket); still held → EXITING → OPEN with "Capital is left as-is: a live position legitimately
+holds its margin" (L1553-1559), which after a restart holds none, so its later close takes the same route.
+HISTORICAL: the docstrings name a 19-Jun incident of a process death mid-exit (`orders/order_reconciler.py` L1506-1508;
+`core/state_store.py` L1476-1479; runtime claims, not examined). Whether a restart with an EXITING trade occurred:
+UNKNOWN / NOT ESTABLISHED. The routes are A12's (resolution) and A13's (the status write); the capital effect is A09's.
+
+**O-03** — FACT (pointer, A13's; adds to P05-S047 and P05-S090). The hard kill that a failed replay calls is persisted
+(`capital/kill_switch.py` L727, `_persist_state(KillState.HARD_KILL, ...)`), and the boot clears only kills of a
+previous calendar day (`clear_stale_state`, L315-323; called at `main.py` L2260). So a boot that ends with
+`CapitalStateInconsistent` leaves a HARD_KILL in place for the rest of that day; what a later same-day boot does with
+it is A13's. HISTORICAL: decision record 11 L80-83 ("Same-day kills deliberately persist within the day").
+
+<!-- END OF SECTION 6 -->
+
+## 7. Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 86 | all others (several with notes) |
+| CORRECTED | 6 | interpretation: P05-S002 (any seed below −1.0 fails; assumptions), P05-S006 (a zero read at a mid-day restart with realized P&L fails the boot); one clause: P05-S008 (sign of the intervening change), P05-S015 (the handler's CRITICAL line only from LOG_ONLY; NOISE resets the counter); completeness: P05-S029 (five readers missing), P05-S036 (a second ENTRY-row writer, A12's) |
+| NOT SUPPORTED | 0 | — |
+| Total | 92 | P05-S001 to P05-S092, no gaps or duplicates |
+
+Omissions: 3 (O-01 to O-03). Statements relying on executing legacy code: none. A01-12: facts only, history OPEN.
+A04-20: unchanged. Points for the AUDIT: references resolve; six points to carry this check's results (section 4).
+
+Finished: see the progress log.
+
+<!-- CHECK-END -->

@@ -18,6 +18,11 @@ carry); **CORRECTED** (exact replacement text given; Claude applies it); **NOT S
 support it). "Minor" marks a correction of wording, pointer or count that leaves the substance; "substantive" marks a
 wrong fact, label or boundary.
 
+On applying corrections:
+- Every "Old" text quoted from the STUDY occurs in it verbatim; this was checked by script, 34 strings.
+- Every "Text now" or "Old" quoted from an evidence file occurs in it once line breaks are read as spaces, because the evidence files wrap their lines; this was checked by script, 45 strings, among them P01-S110's sentence.
+- "only after a start before 09:15" occurs twice in the STUDY (section 2 and section 7.2); each correction names its place.
+
 ## 1. The STUDY, section by section
 
 **How the sentences were checked.**

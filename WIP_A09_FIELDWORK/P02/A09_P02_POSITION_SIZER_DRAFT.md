@@ -1248,3 +1248,111 @@ P02-S084, P02-S139, P02-S146.
 (Statement numbers abbreviated: S003 means P02-S003.) Evidence: the earlier records named; this part's statements.
 
 <!-- END OF SECTION 8 -->
+
+---
+
+## 9. UNKNOWNs and points for the AUDIT (no classification)
+
+### 9.1 UNKNOWN / NOT ESTABLISHED
+
+**P02-S174** — UNKNOWN / NOT ESTABLISHED. The production-effective value of every key in section 7, the production
+capital level (which decides whether the input quantity guard is reachable, P02-S107), the instrument cache's lot
+sizes for the traded symbols (which decide whether `REJECTED_LOT_SKEW` and `BELOW_MIN` are reachable, P02-S109), and
+the production distribution of tiers, binding constraints and sizing rejects (the `trades` sizing columns and the
+signal statuses would show it; not examined). Evidence: none examined (no production configuration, database or log
+in scope).
+
+**P02-S175** — UNKNOWN / NOT ESTABLISHED. Whether the live-margin branch ran in any deployed build (A04 RD-10 and
+RD-11 record the same UNKNOWN); whether delivery entries were sized and traded (code and YAML comments say three CNC
+entries or round trips, HISTORICAL, P02-S021, P02-S159); whether a sizer exception ever reached the `PLACEMENT_FAILED`
+route (P02-S088); whether the allocator ran in shadow or enforce mode (P02-S150); how often the cache-miss fallback
+was taken (A05 IN-09). Evidence: as cited.
+
+**P02-S176** — UNKNOWN / NOT ESTABLISHED. The change history of the sizer's lines (when FIX-066, FIX-072, FIX-133,
+M-C6, NI-5, BUG-NI17, BUG-NI18 and fix item 1 entered the code): the local clone is shallow, so only the dates
+written in comments are available here (A04 CS-07 cites commit `23e47d7`, 16-May-2026, for FIX-072). Evidence:
+`git rev-parse --is-shallow-repository` (true); `git log` (one commit).
+
+### 9.2 Points for the AUDIT (raised for the lead; not classified)
+
+**P02-S177** — INTERPRETATION (point). Code-carried descriptions that the code does not match: the `constraint` list
+in `SizingResult` (five of eleven values, P02-S008); `_calculate`'s "Raises" text for `sl_price == entry_price`
+(P02-S025); "eight return sites" against nine (P02-S023); the docstring formula without the multiplier clamp, the
+performance weight, the flat mode and the guards (P02-S024); the module's "no I/O" against the snapshot's database
+read (P02-S122); PS1's "no broker calls" against the FIX-072 branch when an adapter is wired (P02-S042); the FIX-066
+premise about the placer (P02-S054); the M-C6 comment's "2 lots" example of the floor (P02-S065); the BUG-NI17
+comment's reachability figure (P02-S073); the risk engine's RE2 docstring on `risk_amount` (P02-S144, part P03's
+file).
+
+**P02-S178** — INTERPRETATION (point). The registry's `sizer.risk_bind` entry says the risk term "cannot bind for any
+legal config (ratio >=2 structurally); acted>0 = the algebra changed". Arithmetic at the committed limits (plain
+numbers, outside the legacy code): (a) when both the concentration and risk quantities floor to 0 (entry above 10 %
+of total capital and stop distance above 1 % of it) the rung is reported `RISK` and the counter increments, on a
+zero-size failure: capital 10,000, intraday availability 7,000, entry 7,000.00, 1.5 % stop (a committed `sl_pct`):
+risk 0, capital 5, concentration 0, reported `RISK`; (b) at the delivery strategies' committed upper stop bound
+(`sl_max_pct` 0.08) the continuous ratio is 1.25, not 2, and integer flooring can tie: capital 10,000, positional
+availability 3,000, entry 800.00, stop 736.00: risk 1, capital 3, concentration 1, reported `RISK`, size 1;
+(c) stops wider than the strategy bounds (gap buffer, retest structure stop, gate's stored prices) are part P01's
+subject. Whether such signals reach the sizer in production is UNKNOWN. Evidence: `capital/position_sizer.py` L456
+to L512; `config/expected_managers.yaml` L226 to L232; `config/strategies/*.yaml` (`sl_pct`, `sl_max_pct`).
+
+**P02-S179** — INTERPRETATION (point). The tick guard is a strict float comparison with no tolerance: of 99,998 entry
+prices on the 0.05 grid from 0.10 to 4,999.95, a stop exactly one tick (0.05) away computed as two two-decimal floats
+gave a distance below 0.05 in 46,214 cases (arithmetic, plain Python), which the guard would reject as
+`INVALID_SL_DISTANCE` although the distance is one tick. Whether the prices reaching the sizer lie on the tick grid,
+and how far apart they can be, is part P01's subject (tick rounding). The floors have the same no-tolerance
+character (P02-S083). Evidence: `capital/position_sizer.py` L424, L429, L457.
+
+**P02-S180** — INTERPRETATION (point). The input quantity guard tests the risk rung alone, before the minimum, so it
+can reject a signal whose order the concentration rung would have kept far below the cap (P02-S107); the output guard
+cannot fire at the committed tier weights and a performance weight of 1.0 (P02-S073). Evidence:
+`capital/position_sizer.py` L459 to L487, L641 to L684.
+
+**P02-S181** — INTERPRETATION (point). The live-margin branch: unwired in the `main.py` build (A04 CS-07); a 0.0
+margin becomes a leverage of 1.0 (A04 RD-10); the live leverage has no bound; the counter increments before the
+value is checked; the except path does not restore the static value (P02-S042 to P02-S046). OPEN QUESTION (for the
+lead): A04 CS-07's "Rama" field says STUDY question 14 bears on the treatment, "which margin source sizing should
+use; A09's"; the A09 AUDIT may need to put it to Rama (OPEN FOR RAMA candidate). Evidence: A04 AUDIT, CS-07 and
+RD-10; `capital/position_sizer.py` L386 to L423.
+
+**P02-S182** — INTERPRETATION (point). Size reporting: the reported and stored binding constraint names the rung
+even when the tier multiplier lowered the size (P02-S067, P02-S146); `rung_before_multiplier` and `effective_mult`
+(on success) are not stored; three keys carry the same tier weight (P02-S081); the sizer's `risk_amount` has no
+reader (P02-S144); in OFF mode the `BELOW_MIN` reason always names the flat value (P02-S098). Evidence: as cited.
+
+**P02-S183** — INTERPRETATION (point). Silent or unlabelled paths: the cache miss keeps lot size 1 with no log
+(A05 IN-09; P02-S030); the zero exits, `REJECTED_LOT_SKEW` and `BELOW_MIN` log nothing in the sizer (P02-S099); a
+sizer `ValueError` (or a Python `ValueError`/`OverflowError` from a NaN or infinite input, P02-S100 to P02-S102) is
+recorded by the caller as `PLACEMENT_FAILED`, while the M-4 comment in `_derive_prices` states that an invalid
+derived input should be a rejection, not a placement failure (A06's exception routing; P02-S088, P02-S089). OPEN
+QUESTION (for the lead): whether the sizer-side part of this belongs to A09's AUDIT or stays with A06 under D-44.
+Evidence: as cited.
+
+**P02-S184** — INTERPRETATION (point). Cross-part interfaces for parts P03 and P04: the capital rung uses the
+unbuffered margin while `FundManager.reserve` adds the SL-M buffer (P02-S120); the snapshot is read outside
+`portfolio_lock` and, in enforce mode, admitted later (P02-S121, P02-S148); the sizer and the fund manager hold
+the same intent sets separately (P02-S118); the risk engine reads the sizer's `bucket` and `margin_required`
+(P02-S144). Evidence: as cited.
+
+**P02-S185** — INTERPRETATION (point). Inputs not guarded by the sizer or the loader: the constructor validates only
+the flat-mode pair (P02-S017); the tier weights have no bound at load (P02-S153); `min_tick_size` and
+`max_single_order_qty` have no range check (not passed anyway); `perf_weight` and `entry_offset_pct` are not checked
+(P02-S035). In the `main.py` build these are reached only through configuration values. Evidence: as cited.
+
+**P02-S186** — INTERPRETATION (point). Inert or unused elements: the FIX-066 parameter (never passed, P02-S149); the
+COVER_ORDER and BRACKET_ORDER routes and leverage values (P02-S138); the performance weight (always 1.0, A02 K-09,
+P02-S136); the flat mode (off at the committed files, P02-S070); the unused `field` import (P02-S002). Evidence: as
+cited.
+
+**P02-S187** — HISTORICAL (point). Comment claims recorded but not verified at runtime: "20 of 20" construction sites
+(P02-S015); "three real CNC entries" (P02-S021); "Rs10,587" capital (P02-S073); the registry's line references to
+code `297b587` (P02-S029); "the delivery (CNC) path IS live and HAS traded" (P02-S159). Evidence: as cited.
+
+### 9.3 Statement count
+
+**P02-S188** — FACT. This draft holds 188 numbered statements, P02-S001 to P02-S188: section 1, 29 (S001 to S029);
+section 2, 56 (S030 to S085); section 3, 26 (S086 to S111); section 4, 11 (S112 to S122); section 5, 10 (S123 to
+S132); section 6, 18 (S133 to S150); section 7, 11 (S151 to S161); section 8, 12 (S162 to S173); section 9, 15 (S174
+to S188).
+
+<!-- END OF SECTION 9 -->

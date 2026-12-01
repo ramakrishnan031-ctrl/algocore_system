@@ -930,4 +930,85 @@ Committed values are the file text at the baseline; production values are UNKNOW
   fields, `atr_fallback_mode`, `tgt_min_pct`, `sr_detector.sl_buffer_pct`, `trading_hours.entry_start` and the capital
   keys): no runtime configuration snapshot is examined in this part.
 
+## 10. Inherited items (A09 side only)
+
+Each item keeps its ID, owners, classification, treatment and status as its own record states them; this part records
+A09-side facts only and reclassifies nothing.
+
+| Inherited item | Its record, as written (unchanged) | A09-side statements |
+|---|---|---|
+| A01 C36d | ISSUE (minor; a design coupling); owner A01 wiring, with A04, A14 and A09 for the attributes | P01-S035, P01-S137 |
+| A04 OA-36 | MATCH; owner A04 | P01-S004, P01-S005, P01-S120, P01-S138 |
+| A04 CG-12 | ISSUE (minor); owners A04, A09 (`orders/price_math.py`), A10, A11, A12 | P01-S009 to P01-S014, P01-S120, P01-S121, P01-S139 |
+| A05 XC-04 | ISSUE (minor), with a MATCH part; owners A05, A04, A06, A09 (`DEFAULT_TICK`), A10 to A13, A19 | P01-S004 to P01-S006, P01-S140 |
+| A06 WA-07 | ISSUE, with MATCH parts; owners A06, A03, A07 to A10 (later use of the price), A05 | P01-S011, P01-S017, P01-S026, P01-S049, P01-S057, P01-S070, P01-S079, P01-S089, P01-S141 |
+| A07 HG-06 | ISSUE (minor, latent), with MATCH parts; owner A07, with A02 and A18 | P01-S019, P01-S142 |
+| A07 HG-07 | ISSUE (minor), with a MATCH part; owner A07, with A18 | P01-S074, P01-S124, P01-S143 |
+| A07 HG-28 | MATCH; owner A07, with A09 for the margin | P01-S036, P01-S038, P01-S044, P01-S144 |
+| A07 RP-09 | ISSUE (two ISSUE parts); owners A07; A09 (`_derive_prices`, the margin); A06 and A09 (the re-anchor); A10 | P01-S057, P01-S083 to P01-S093, P01-S145 |
+| A07 RP-16 | MATCH; owners A07, A09 (the constant), A10 | P01-S036, P01-S037, P01-S051, P01-S146 |
+| A07 RP-18 | MATCH; owners A07, A09 | P01-S054, P01-S147 |
+| A07 EG-24 | MATCH at the interface; owners A06, A07, A09, A10 | P01-S103, P01-S105, P01-S148 |
+| A08 RT-32 | MATCH (A08's side); owner A08, with A06, A09 and A10 at the interface | P01-S094 to P01-S102, P01-S133, P01-S149 |
+
+- **P01-S137** | FACT, INTERPRETATION | A01 C36d: of the four private members it names, two touch this part's
+  interface. `broker_adapter._resolve_tick`, passed by `main.py` L3034 as `tick_fn` to `CncGttPlacer`, supplies through
+  `_safe_tick` (`orders/cnc_gtt.py` L229-234) the tick for `round_to_tick` and `calc_gtt_limit_price` (L114-118;
+  P01-S035). `getattr(risk_engine, "_max_open", 5)` (`main.py` L3639) reads `capital/risk_engine.py` L194
+  (`self._max_open = max_open_positions`); the risk engine is part P03's, so this part records only the pointer.
+  INTERPRETATION: `_resolve_tick` always returns a positive tick (`broker/zerodha_adapter.py` L1391-1407; A04 OA-36),
+  so the GTT legs' rounding never takes `round_to_tick`'s `tick <= 0` branch. Evidence: the lines named.
+- **P01-S138** | FACT, INTERPRETATION | A04 OA-36: `DEFAULT_TICK` (0.05, `orders/price_math.py` L27) is the value that
+  `_resolve_tick` returns as its fallback (`broker/zerodha_adapter.py` L121, L1397-1406), and the default tick of five
+  helpers here (P01-S005). INTERPRETATION: the constant's comment and the adapter agree that it is a fallback, while
+  some callers use it without a cache lookup (P01-S006). Evidence: the lines named.
+- **P01-S139** | FACT | A04 CG-12: this part's side is `round_to_tick` (P01-S009 to P01-S014): the `tick <= 0`
+  branch, the three modes with nearest as the catch-all, the Decimal arithmetic, and its callers inside this file and in
+  `orders/breakeven_manager.py`, `orders/cnc_gtt.py` and `orders/structure_exit_manager.py`; and the 0.05 constant
+  (P01-S004). The adapter's snap uses the slippage module's helpers, not `round_to_tick` (P01-S120). CG-12's
+  interpretation that no difference between the two families is reachable at the baseline stays A04's. Evidence: the
+  statements named.
+- **P01-S140** | FACT | A05 XC-04: `DEFAULT_TICK` (L27) is the shared constant XC-04 assigns to A09; this part lists its
+  importers (section 1.14) and the calls that use 0.05 without a lookup (P01-S006). Evidence: the statements named.
+- **P01-S141** | INTERPRETATION | A06 WA-07: no A09-side function refuses a non-finite price: `_derive_prices` returns
+  (NaN, NaN) or (inf, inf) (P01-S070); `_derive_target` returns NaN (P01-S079); the re-anchor keeps the stale basis for
+  a NaN live price and re-derives an infinite one (P01-S089); `round_to_tick` returns NaN for NaN and raises
+  `decimal.InvalidOperation` for infinity (P01-S011), and so do the helpers built on it (P01-S026);
+  `tier_slippage_tolerance_rs` returns its default for NaN (P01-S017); `clamp_exit_into_band` returns a NaN price as
+  placeable (P01-S049). Whether such a price reaches these functions depends on A07's screening and on A10 (WA-07: "How
+  later stages treat such a price is A07's to A10's"). Evidence: the statements named.
+- **P01-S142** | FACT | A07 HG-06: `gate_rr`'s stop, target and ratio are A07's shadow figures; the live stop and target
+  come from `_derive_prices` and `_derive_target` (P01-S057 to P01-S076), which read no `gate_rr` output (grep: no
+  `v3_sl`, `v3_tgt`, `v3_rr` or `gate_rr` in `signals/signal_processor.py`). On HG-06's point (e), two side parsers in
+  `screening/hard_gate.py`: `orders/price_math.py` has a third, `_is_long`, which does not strip spaces (P01-S019), and
+  the processor itself tests `== "LONG"` (P01-S056) or `in ("LONG", "BUY")` (P01-S094). Evidence: grep; the statements
+  named.
+- **P01-S143** | FACT | A07 HG-07: the A09-side derivation computes no R:R ratio from prices and stores none:
+  `_derive_target` uses the strategy's `tgt_risk_reward` as an unrounded multiplier (L1932-1936); the processor passes
+  that field to the placer as `tgt_risk_reward` (L1459, L2265, L2560), which A10 stores as `tgt_risk_reward_applied`
+  (`orders/order_placer.py` L1014) and reuses at the fill (P01-S124); the alert prints prices to 2 decimals and no ratio
+  (L537-542). Evidence: the lines named.
+- **P01-S144** | FACT, INTERPRETATION | A07 HG-28: the 0.02 margin is `DEFAULT_CIRCUIT_MARGIN_PCT` (P01-S036), shared by
+  the pre-fill rule and the clamp's default (P01-S037). INTERPRETATION: in a band of ratio at most 1.0408, where the
+  pre-fill rule refuses every entry (A07's finding), the clamp's two safe edges cross and its result can lie above the
+  upper safe edge (P01-S044); the two rules round the edges differently (P01-S038). Evidence: the statements named.
+- **P01-S145** | FACT | A07 RP-09: the A09-side facts: a LIMIT entry is the trigger moved by the offset (P01-S057; the
+  committed offsets are 0.001 and 0.002, P01-S130); for the ten strategies without pullback wait, entry and stop are
+  re-derived from a second quote (P01-S083 to P01-S086, P01-S093) with no circuit or screening re-check, no deviation
+  bound and no quote-age test (P01-S088); the six pullback strategies are placed on the trigger basis (P01-S091).
+  Rama's RS-25 statement, RP-09's result and owners and the boundary point A07-SP-167 stay A07's. Evidence: the
+  statements named.
+- **P01-S146** | FACT | A07 RP-16: `DEFAULT_CIRCUIT_MARGIN_PCT` is the default margin of `clamp_exit_into_band`, whose
+  only non-test caller, A10's limit protocol, passes no margin (P01-S051); the pre-fill rule reads the same constant
+  (P01-S037). Evidence: the statements named.
+- **P01-S147** | FACT | A07 RP-18: `_derive_prices` takes the trigger, the strategy and the time (P01-S054); the tier and
+  the score that A07 hands over reach the sizer and the alert (L1112-1121, L1371-1380), not the price derivation.
+  Evidence: the lines named.
+- **P01-S148** | FACT | A07 EG-24: on the gate path the stored entry, stop and target (L2095-2097) are sized, reserved
+  and placed without any A09-side re-derivation or guard (P01-S103, P01-S105). Evidence: the statements named.
+- **P01-S149** | FACT | A08 RT-32: A09's use of A08's values: the structure stop from the band edge and the buffer, used
+  as a percent; the band edge as the fallback of the entry estimate; the bad-structure reject; the target from the
+  structure stop; and the MARKET entry type passed to the placer (P01-S094 to P01-S102); the processor's parameter name
+  against the loader key of the same name (P01-S133). A08-29 is not answered. Evidence: the statements named.
+
 <!-- DRAFT-END -->

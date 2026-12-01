@@ -816,3 +816,80 @@ call causes a database read in the fund manager. Evidence: `capital/position_siz
 `capital/fund_manager.py` L1599.
 
 <!-- END OF SECTION 4 -->
+
+---
+
+## 5. The construction in `main.py` (A01's file; interface only)
+
+**P02-S123** — FACT. `main.py` imports `PositionSizer` and constructs it once: `ps_cfg =
+app_config.system.position_sizing`, then `position_sizer = PositionSizer(...)` with every argument passed by
+keyword. Evidence: `main.py` L54, L2839 to L2863.
+
+**P02-S124** — FACT. Arguments passed and their sources:
+
+| Parameter | Value passed | Source | `main.py` line |
+|---|---|---|---|
+| `fund_manager` | the `FundManager` built at L2718 | wiring | L2841 |
+| `leverage_map` | dict of the four intents | `capital.leverage_map.INTRADAY`, `.COVER_ORDER`, `.DELIVERY`, `.BRACKET_ORDER` (dict built at L2678 to L2683) | L2842 |
+| `risk_per_trade_pct` | `ps_cfg.risk_per_trade_pct` | `position_sizing.risk_per_trade_pct` | L2843 |
+| `max_concentration_pct` | `ps_cfg.max_concentration_pct` | `position_sizing.max_concentration_pct` | L2844 |
+| `min_qty_threshold` | `ps_cfg.min_qty_threshold` | `position_sizing.min_qty_threshold` | L2845 |
+| `tier_multipliers` | `{"HIGH": ..., "MEDIUM": ..., "LOW": ...}` | `position_sizing.tier_multipliers.HIGH`, `.MEDIUM`, `.LOW` | L2846 to L2850 |
+| `logger` | `get_logger("position_sizer")` | wiring | L2851 |
+| `instrument_cache` | the cache pre-loaded at L2439 to L2449 (`None` if the load failed) | the file `config/instruments.csv` (not a key) | L2852 |
+| `lot_skew_rejection_threshold` | `ps_cfg.lot_skew_rejection_threshold` | `position_sizing.lot_skew_rejection_threshold` | L2853 |
+| `max_position_value_pct` | `ps_cfg.max_position_value_pct` | `position_sizing.max_position_value_pct` | L2854 |
+| `enabled` | `ps_cfg.enabled` | `position_sizing.enabled` | L2855 |
+| `flat_value_rs` | `ps_cfg.flat_value_rs` | `position_sizing.flat_value_rs` | L2856 |
+| `delivery_risk_per_trade_pct` | `ps_cfg.delivery_risk_per_trade_pct` | `position_sizing.delivery_risk_per_trade_pct` | L2860 |
+| `delivery_max_concentration_pct` | `ps_cfg.delivery_max_concentration_pct` | `position_sizing.delivery_max_concentration_pct` | L2861 |
+| `delivery_max_position_value_pct` | `ps_cfg.delivery_max_position_value_pct` | `position_sizing.delivery_max_position_value_pct` | L2862 |
+
+Evidence: `main.py` L2678 to L2683, L2839 to L2863.
+
+**P02-S125** — FACT. Three constructor parameters are not passed and take their defaults: `min_tick_size` (0.05),
+`max_single_order_qty` (10000) and `broker_adapter` (`None`). The keys `position_sizing.min_tick_size` and
+`position_sizing.max_single_order_qty` exist in the schema (required, no default) and in the committed file, but no
+code passes them to the sizer (A02 K-08); `broker_adapter` is left out (A04 RD-10, CS-07). Evidence: `main.py` L2840
+to L2863; `capital/position_sizer.py` L164 to L166; `core/config_loader.py` L466 to L467;
+`config/system_config.yaml` L229 to L230.
+
+**P02-S126** — FACT. The adapter object exists before the sizer is built: `broker_adapter = ZerodhaAdapter(...)` at
+L2383, passed to the startup checks at L2455 and used at L2833; the order placer receives it at L3081 with the
+comment "FIX-072: margin cache invalidation on 16388". INTERPRETATION: the sizer's omission of the adapter is not
+caused by the adapter being unavailable at that point; the placer's half of FIX-072 is wired and the sizer's half is
+not (as A04 CS-07 records from the broker side). Evidence: `main.py` L2383, L2455, L2833, L2840 to L2863, L3081.
+
+**P02-S127** — FACT. The sizer is built after the fund manager's rehydration (L2815 to L2825) and the paper-mode
+capital re-sync (L2831 to L2837); it reads the fund manager at call time, not at construction (section 4). Evidence:
+`main.py` L2815 to L2863; `capital/position_sizer.py` L357.
+
+**P02-S128** — FACT. The instrument cache passed is the one pre-loaded at L2439 to L2449; on a load exception the
+variable stays `None` with an ERROR log, and the comment says the startup checks then block ("missing_config_files"
+or "instrument_cache_too_small"; A01's subject). INTERPRETATION: in a build that ran with `instrument_cache=None`
+the sizer would keep the passed lot size (P02-S030); whether the startup checks always prevent that is A01's to
+establish. Evidence: `main.py` L2432 to L2449, L2852.
+
+**P02-S129** — FACT. The same `leverage_map` dict object is passed to the fund manager (L2728) and to the sizer
+(L2842); the sizer copies it at construction (`capital/position_sizer.py` L183). The four map fields and the three
+tier fields are required by the schema, so both maps passed always carry all their keys. Evidence: `main.py` L2678 to
+L2683, L2728, L2842, L2846 to L2850; `core/config_loader.py` L292 to L327, L453 to L457.
+
+**P02-S130** — FACT. No `try` surrounds the construction. A constructor `ValueError` (flat mode without a positive
+flat value) would propagate; the schema's `_validate_flat_value` rejects that configuration at load. INTERPRETATION:
+not reachable in the `main.py` build at a configuration that loads. Evidence: `main.py` L2839 to L2863;
+`core/config_loader.py` L551 to L561; `capital/position_sizer.py` L210 to L214.
+
+**P02-S131** — FACT. After construction `main.py` logs the sizing mode: with `ps_cfg.enabled` true, INFO
+"position_sizing.mode" with mode "ON", the three tier weights and `dynamic_by_winrate`, and the console print
+"Tier multiplier: ON (tier weights: {HIGH}/{MEDIUM}/{LOW} x perf_weights)"; otherwise INFO mode "OFF_FLAT" with
+`flat_value_rs` and a print of the flat amount. INTERPRETATION (with A02 K-09): the "x perf_weights" text and the
+logged `dynamic_by_winrate` describe a weighting that does not occur in this build, because no performance weights
+reach the signal processor (section 6). Evidence: `main.py` L2864 to L2879.
+
+**P02-S132** — FACT. `main.py` hands the sizer to the signal processor (`position_sizer=position_sizer`, L3580),
+which stores it as `self._sizer`; no other non-test module receives it (the processor's docstring example at L138
+is text). Evidence: `main.py` L3580; `signals/signal_processor.py` L138, L161, L203; text search for
+`position_sizer` in `main.py` (L54, L2840, L2851, L3580).
+
+<!-- END OF SECTION 5 -->

@@ -640,4 +640,48 @@ not answered.
   `wait_for_retest_enabled: false` (`config/system_config.yaml` L529); production value: UNKNOWN / NOT ESTABLISHED.
   Evidence: the lines named.
 
+## 6. Entry, stop and target on each admission path
+
+Which values each path computes, re-computes or reads, and where they go. The paths' order, statuses, exception
+routing and releases are A06's; the sizer is part P02's; the placer is A10's; the V3 build is A18's (interface only).
+
+- **P01-S103** | FACT | The table below; every cell is a FACT at the lines given.
+
+| Path | Entry | Stop | Target | Sizer receives | Reservation price | Alert receives | Placer (A10) receives | V3 build (A18) |
+|---|---|---|---|---|---|---|---|---|
+| FCFS: `_process_one` then `_admit_and_place` (allocator off, shadow, or enforce out of scope) | computed from the trigger by `_derive_prices` (L1028-1030); re-computed from the live price for strategies without pullback wait when a quote arrives (L1098-1100) | as entry (L1028-1030; L1098-1100) | computed by `_derive_target` from the possibly re-anchored entry and stop (L1368) | entry, stop, intent, tier, lot size (L1112-1121) | entry (L1328-1331) | entry, stop, target, quantity, direction, score (L1371-1380) | entry, stop, target, quantity, `signal_trigger_price`=trigger, `tgt_risk_reward`, sizing breakdown (L1446-1460) | entry, stop, own `_derive_target` result, trigger (L1138-1141, L1588-1596) |
+| Shadow allocator copy (inside FCFS) | as FCFS, before admission | as FCFS | not computed for the copy | (the FCFS sizing result is copied) | none (observe only) | none | none | as FCFS |
+| Enforce: `_process_one` prepares, `admit_prepared` admits | computed and possibly re-anchored at prepare time, carried in the payload (L1154-1158, L1634-1638); not re-computed at admission (L1654-1660) | as entry | computed at admission by `_derive_target` from the payload values (L1368) | not called again: the prepare-time sizing is carried in the payload (L1112-1121, L1635) | payload entry (L1328-1331) | payload values (L1371-1380) | payload values; `signal_trigger_price`=payload trigger (L1446-1460) | built at prepare time, before the hand-off (L1136-1143, L1147-1160) |
+| Gate: `continue_from_gate` | read from the stored entry (L2095) | read (L2096) | read (L2097) | stored entry and stop, the entry's tier (L2107-2117) | stored entry (L2158-2161) | stored values, score `None` (L2192-2201) | stored entry, stop, target, `release_ltp`, `signal_trigger_price`=stored trigger, `tgt_risk_reward` (L2251-2266) | none |
+| Retest: `continue_from_retest` | live price, else the band edge (L2443, L2642-2657) | structure stop from the band and the buffer (L2437-2442) | `_derive_target(entry_est, structure_sl)` (L2467) | estimate and structure stop (L2454-2459) | estimate (L2491-2493) | estimate, structure stop, target, score `None` (L2514-2517) | estimate, structure stop, target, `signal_trigger_price`=parked trigger, `tgt_risk_reward`, `entry_order_type="MARKET"` (L2553-2562) | none |
+
+- **P01-S104** | FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED | FACT: on enforce the candidate carries the entry, the
+  stop, the sizing, the trigger and `now` from prepare time (`allocation/models.py` `AdmitPayload`, whose field comment
+  says `now` is "now_ist() captured at PREPARE time"; built at L1634-1638), and `admit_prepared` passes them unchanged
+  to `_admit_and_place` (L1654-1660). INTERPRETATION: the price basis and the quantity used at admission are those of
+  prepare time; the target derived at admission equals the prepare-time value, since `_derive_target` reads only its
+  arguments and two construction-time settings (P01-S072). UNKNOWN / NOT ESTABLISHED: how long a candidate waits
+  between prepare and admission at runtime (A18's batch timing). Evidence: the lines named.
+- **P01-S105** | FACT, HISTORICAL, INTERPRETATION | FACT: the gate path reads the three stored prices (L2095-2097) and
+  calls neither `_derive_prices` nor `_derive_target`, so no offset, bound, ATR rule or `tgt_min_pct` guard is applied
+  to them on this path; the stored rows are rehydrated from `gate_state` at boot (`screening/entry_gate.py` L209-216)
+  and no code adds new ones (P01-S091). HISTORICAL: the `WatchEntry` field comment says "derived entry from
+  _derive_prices" (`screening/entry_gate.py` L66). INTERPRETATION: whatever prices a rehydrated row holds are sized,
+  reserved and placed as stored. A07 EG-24 (MATCH at the interface) records that the resume path re-derives no price
+  (A07's record, unchanged); the stored prices are A07's interface (D-44 P1). Evidence: the lines named.
+- **P01-S106** | FACT | `_build_v3_signal` is called only at L1138, inside `if self._v3_chain is not None` and a `try`
+  that logs and ignores any error (L1136-1143); the constructor default is `v3_chain=None` (L196). So the V3 build sees
+  only FCFS signals and enforce candidates at prepare time, never the gate or retest paths; its activation is A18's.
+  Evidence: grep for `_build_v3_signal(`; L196, L1136-1143.
+- **P01-S107** | FACT, INTERPRETATION | FACT: `_emit_signal_alert` computes display figures from the prices and
+  quantity it receives: account risk `abs(entry - SL) * qty`, notional `entry * qty`, the stop distance in percent and
+  the estimated target profit `abs(TGT - entry) * qty` (L522-528); it prints the entry with the fixed label "(LIMIT)"
+  (L537). INTERPRETATION: the retest path's MARKET entry is also labelled "(LIMIT)". The alert content is A06's, and its
+  delivery A14's (interface only). Evidence: L486-555.
+- **P01-S108** | FACT | The P1_ACCEPT evidence record carries `trigger_price`, `entry_price_final`, `sl_price`,
+  `tgt_price` and `reanchored` (L1427-1445, L2241-2250, L2543-2552); `reanchored` is True or False only on FCFS (copied
+  at L1180) and `None` on enforce (default, L120), on the gate path (L2245) and on the retest path (L2547). The S&R
+  observer receives the entry, stop and target after placement (L1550-1561, L2296-2307, L2588-2592). Both are
+  observers (interface only). Evidence: the lines named.
+
 <!-- DRAFT-END -->

@@ -312,7 +312,8 @@ L3237, for WA-06). No owner is changed.
 
 **P07-S035** — CORRECTED (counts inside groups (1) and (2); one line reference). An independent scan of every headed record's
 Owner field (continuation lines included) and every ID-led table row's owner cell (or "Owner ..." text in a result cell)
-finds 109 records naming A09, after excluding six hand-off rows whose first cell is "A09". Correct split: 63 owner-row
+finds 109 records naming A09, after excluding the hand-off rows whose first cell is "A09" (20 rows in the A02 to A07
+AUDITs; hand-off rows, not records). Correct split: 63 owner-row
 items (PQ-02 among them, see P07-S034), the 8 addendum candidates, and 38 others in Table 3.3. A01 R16 does not name A09 in
 an owner cell: it is a row of A01's table of the STUDY's questions (A01 AUDIT section 9, L2242; columns "R | Code facts |
 Intent sources | Disposition | Needed now?"; row L2263), with A09 in the "Needed now?" column, so it belongs to group (2),

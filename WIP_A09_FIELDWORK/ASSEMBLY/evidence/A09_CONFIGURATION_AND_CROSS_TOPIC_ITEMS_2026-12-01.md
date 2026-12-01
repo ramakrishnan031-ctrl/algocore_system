@@ -285,7 +285,7 @@ the baseline. Committed values are file text; production-effective values are UN
   `scripts/revert_temp_config.py` is A02 F-22 with Open Issues A02-01 (b), F-20 being the "TEMP" substring test (P03
   CHECK); P02-S151: the three performance keys are also displayed by the dashboard (P02 CHECK note); P05-S080: check 7
   uses `capital_drift_tolerance` alone (P05 CHECK note); P01-S159 (added at the P01 check) (no validator on `sr_detector.sl_buffer_pct`)
-  and O-09 (the strategy entry-window fields); P04-S143 (added at the P04 check) (the auditor's reads of the fund-manager default and its
+  and P01-S166 (added at the P01 check) (the strategy entry-window fields); P04-S143 (added at the P04 check) (the auditor's reads of the fund-manager default and its
   G2 leverage warning). Evidence: the CHECK files named.
 
 ## 2. Remaining inherited items, traced from the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)

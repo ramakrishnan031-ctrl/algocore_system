@@ -821,4 +821,52 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 7 -->
 
+## 8. Inherited items: the A09 side in this part (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+- **P05-S083** | FACT | Item by item, what the record hands to A09 and where this part records the A09-side facts:
+
+| Item (record) | What the record hands to A09 | A09-side facts in this part |
+|---|---|---|
+| A01 C22 | the drift ladder and the sync semantics; the seed-against-re-sync adjustment difference (Owner field) | the sync's formulas and its events (P05-S010 to P05-S016); no distinction between a deposit, a withdrawal or any other difference, direction ignored (P05-S017); a zero read (P05-S018) and the FIX-164 premise case (P05-S019); the caller (P05-S020) and `main.py`'s own figure (P05-S021); the adjustments agree in `_total` and differ per bucket (P05-S008); the opposite legacy readings of broker net (P05-S009); the ladder (P05-S069 to P05-S071, P05-S075). The history question (R16, A01-12) stays OPEN |
+| A01 C27 | the fund manager's lock scope against the C.1 rule (Owner field: "A09 (the lock)") | the daily-loss callback inside `release_used`'s lock is recorded at P04-S096 (as corrected), P04-S126 and P04 CHECK O-01, O-02; this part: P05-S085 |
+| A01 C29 | the drift handler (Owner field) | synchronous subscriber that swallows its own errors (P05-S016, P05-S068, P05-S069); subscribed before any drift publish (P05-S076); the only fund-manager publish before the subscriptions is the kill of a failed rehydrate (P05-S047) |
+| A01 B-22 | the seed arithmetic and the re-sync (handoff row) | `compute_live_seed` and the call into `initialize` (P05-S003, P05-S004); the funds read (P05-S005, P05-S006); `_total` after boot (P05-S008); the readings of broker net (P05-S009); the identity of the seed's rows with Phase 2's (P05-S046) |
+| A01 M-11 | the handler's zero-expected warning and DH1's text (handed-off part) | the event and its five publishers (P05-S065, P05-S066); the four meanings and two sign conventions (P05-S067); the warning on every overflow event, and on an FM9 event after a zero seed (P05-S072); DH1, DH2 and DH4 against the code (P05-S073) |
+| A03 D-14 | the lock scope of the breach callback (Owner field) | P05-S084 |
+| A03 Q-19 | the meaning of the INIT row (Owner field: "A09, A15 (meaning)") | the INIT row's fields and meaning (P05-S001, P05-S029); one INIT row per process start (P05-S086) |
+| A03 Z-01 | the capital ledger's meaning and the replay (Owner field) | the reads that need old rows (P05-S032); a chain older than 365 days on an open trade: skipped with an anomaly, its close falls back (P05-S048) |
+| A03 P-28 (replay side) | whether "active" reservations exclude released ones (the question is A09's) | the replay's fallback lookup is the latest RESERVE row for the signal, with no release test (P05-S037, P05-S050; P04-S125); the question is not answered here |
+| A03 H-04 (ledger side) | the `fm_ledger` replay (Owner field) | the fund manager only appends (P05-S024, P05-S032); the write-ahead promise against what the replay re-applies (P05-S027) |
+| A04 RD-06 | the consumers' decisions on a zero funds read (Owner field) | the seed (P05-S005, P05-S006); the sync (P05-S018, P05-S019); the history (A04-20) stays OPEN |
+| A08 RT-11 | "a resumption on the monitor's thread before the startup reconcile would reserve capital" (A08 AUDIT, A09 handoff row) | the fund manager is initialized and rehydrated before the A08 threads start; replayed phantoms still hold margin then (P05-S052) |
+
+  Open Issues context (statuses unchanged; no question asked or answered): A01-12 (C22; history OPEN) at P05-S017,
+  P05-S019; A03-16 (H-04) at P05-S032; A03-44 (D-14) at P05-S084; A03-47 (Z-01) at P05-S032, P05-S048; A04-20 (RD-05,
+  RD-06) at P05-S005, P05-S006. Evidence: A01 AUDIT C22, C27, C29, B-22, M-11 and its section 8; A03 AUDIT D-14, Q-19,
+  Z-01, P-28 row, H-04; A04 AUDIT RD-06; A08 AUDIT RT-11 and its A09 handoff row; Open Issues Register entries named.
+- **P05-S084** | FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED | A03 D-14, A09 side: FACT: the EOD sequence that the
+  daily-loss callback runs inside `release_used`'s lock (P04-S096, P04-S126) includes step 5c,
+  `self._store.checkpoint()` with no argument, its failure logged and the sequence continued
+  (`orders/eod_squareoff.py` L499-510); A03 records that with no argument the FIX-088 guard never applies, and, as an
+  INTERPRETATION of SQLite, that a TRUNCATE checkpoint can wait up to the 30-second busy timeout (A03 D-14).
+  INTERPRETATION: on that route the fund manager's lock is held for the checkpoint's wait too, so other threads'
+  reservations, commits, closes and snapshot reads wait with it (P04 CHECK O-02 for the EOD sequence's 2-second
+  sleep). Whether a breach or a blocked checkpoint ever happened: UNKNOWN / NOT ESTABLISHED (P04-S134; A03 D-14).
+  Evidence: the lines named; A03 AUDIT D-14.
+- **P05-S085** | FACT | A01 C27, A09 side: the C.1 rule (act on a kill or publish only after the capital lock is
+  released) is applied in this part by `sync_from_broker` (events and kill after the lock, P05-S016),
+  `rehydrate_from_open_trades` (kill after the lock, P05-S047) and `_check_invariant` (raise only, P05-S058), and in
+  P04 by every mutator's violation route and the BL-4 handler (P04-S026, P04-S074); the one fund-manager path where a
+  kill-switch call and broker work run under the capital lock is the daily-loss callback inside `release_used`
+  (P04-S096 as corrected, P04-S126, P04 CHECK O-01, O-02), which A01 C27 hands to A09. Evidence: the statements named;
+  A01 AUDIT C27.
+- **P05-S086** | FACT, INTERPRETATION | A03 Q-19, A09 side: FACT: each process writes one INIT row when `main.py` calls
+  `initialize` (`main.py` L2761); the H-4 guard stops a second call within a process (P04-S031); its `ts` is IST to the
+  microsecond (P05-S025). INTERPRETATION: two INIT rows on one date are the normal result of a restart, and the first
+  by `ts` is the earliest process's seed (in live mode, broker net minus that process's Σ, without the carry;
+  P05-S029); two INIT rows with the same `ts` text would need two processes writing in the same microsecond. The
+  tie-break question is A03's. Evidence: the lines named; A03 AUDIT Q-19.
+
+<!-- END OF SECTION 8 -->
+
 <!-- DRAFT-END -->

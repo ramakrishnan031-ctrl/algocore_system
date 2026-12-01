@@ -532,3 +532,144 @@ R:R, sizing, risk and capital allocation).
   confirm. Evidence: the lines named.
 
 <!-- END OF SECTION 5 -->
+
+## 6. Commit: `commit_to_used` (L894-1040) and the adopted-entry methods (L1042-1202)
+
+### 6.1 `commit_to_used`
+
+- **P04-S063** | FACT, HISTORICAL | FACT: `commit_to_used(reservation_id, actual_fill_price, actual_qty)` returns a
+  `CommitResult` (L894-899). HISTORICAL: its docstring: "Move margin from reserved to used on order fill (FM5). Handles
+  partial fills: excess margin returns to available. BL-4 (Phase C.1): ANY exception raised inside this method ...
+  implies the broker has confirmed the fill but capital accounting is inconsistent -- an unrecoverable state. Before
+  re-raising, the method fires kill_switch.hard_kill() so callers cannot accidentally swallow the corruption by
+  catching Exception broadly (OrderPlacer._handle_entry_fill does exactly that today)"; the scoping note keeps
+  `reserve()` failures "recoverable via signal rejection" and `release_used()` failures with "the existing
+  swallow+reconciler backstop" (L900-931). Evidence: the lines named.
+- **P04-S064** | FACT | The steps, inside `try:` and the lock (L932-934): `_assert_initialized` (L934); an unknown ID
+  raises `ValueError("reservation_id ... not found in active reservations")` (L935-939); `actual_margin =
+  required_margin(actual_qty, actual_fill_price, res.intent, self._leverage_map)` (L941-943); `excess = res.margin -
+  actual_margin`, negative allowed (comment L944-946; L947); the COMMIT row (`amount=actual_margin`, `margin_delta=0.0`
+  "COMMIT is a bucket-internal reshape", reason `fill: qty=<actual_qty> price=<actual_fill_price>
+  excess_returned=<excess:.2f>`, the reservation's `signal_id`, no `trade_id`; L949-968); `_apply_commit` (pop the
+  record, reserved minus the record's margin, used plus `actual_margin`, availability plus `excess` when non-zero;
+  L972-976, L2197-2210); `_check_invariant` called directly, not captured (L978); return `CommitResult(reservation_id,
+  actual_margin, excess, res.bucket)` (L980-985). Evidence: the lines named.
+- **P04-S065** | FACT, INTERPRETATION | FACT (formula and units): used grows by `actual_qty × actual_fill_price ÷
+  leverage(res.intent)`, rupees, unrounded, with no buffer; the excess is the record's whole margin (buffer and any
+  top-up included) minus that amount. INTERPRETATION (arithmetic): 10 shares at 2,500 INTRADAY reserved 5,250.00; a
+  full fill at 2,500 moves 5,000.00 to used and returns 250.00 (the buffer); a partial fill of 6 at 2,500 moves
+  3,000.00 and returns 2,250.00. Evidence: L941-947, L2206-2210.
+- **P04-S066** | FACT, INTERPRETATION | FACT: not validated: `actual_qty` against the reserved quantity (more, less,
+  zero or negative), `actual_fill_price` (zero, negative, non-finite), and the types of both. INTERPRETATION: a zero
+  quantity pops the record, returns the whole margin and adds nothing to used; a non-finite price makes used
+  non-finite, which the invariant's guards would reject (part P05) and BL-4 would turn into a hard kill. The callers
+  pass the broker's filled quantity and average price (section 9; A10's and A12's). Evidence: L932-985.
+- **P04-S067** | FACT | The commit prices the fill with the leverage map current at the commit and the record's
+  intent, not with the reservation-time figures; the resulting `actual_margin` is the COMMIT row's `amount`, which
+  `release_used` later reverses (M-C7; P04-S089). Evidence: L941-943, L957; L1264-1277.
+- **P04-S068** | FACT, INTERPRETATION | FACT: the COMMIT reason begins `fill: qty=<actual_qty> ` (L963-966); the store
+  parses `qty=(\d+)` from it (`core/state_store.py` L2715-2718), and its docstring asks to "keep that token
+  parse-stable" (L2691-2693); A03 Q-43 records this text contract as a MATCH (A03's record, unchanged).
+  INTERPRETATION: the contract rests on Python's formatting of `actual_qty`: an `int` gives `qty=10`; a float `10.0`
+  gives `qty=10.0`, parsed as 10; a negative number does not match `\d+`, so the store returns `None` and the release
+  falls back to the recompute (P04-S090). Evidence: the lines named.
+- **P04-S069** | FACT, OPEN QUESTION | FACT: one commit consumes the record (L2206): after a partial fill the unfilled
+  part's margin has returned as excess and any later commit for the same ID finds no record and trips the hard kill
+  (P04-S075). The normal fill path commits from three handlers (`orders/order_placer.py` `_on_order_partially_terminated`
+  L1849, `_on_order_status_changed` L2040 "FIX-028: fallback path (normally OrderPartiallyTerminated)",
+  `_handle_entry_fill` L2118). OPEN QUESTION (A10's): whether two of these can run for one reservation, or a commit
+  run while the order is still working at the broker. Evidence: the lines named.
+- **P04-S070** | INTERPRETATION | Because the record's margin includes the SL-M buffer, a fill at the reserved price
+  returns exactly the buffer as excess (250.00 of 5,250.00 in the example of P04-S065); with `release_slm_buffer`
+  never called (P04-S051) this is the only route by which the buffer of a filled trade returns to availability.
+  Evidence: L562-563, L947, L2209-2210.
+- **P04-S071** | FACT | The non-test callers do not use the `CommitResult`: the three placer handlers call
+  `commit_to_used` as a statement (`orders/order_placer.py` L1849, L2040, L2118); `commit_adopted_entry` returns it to
+  the reconciler, which does not assign it (`orders/order_reconciler.py` L4447, L4501). Evidence: the lines named.
+- **P04-S072** | INTERPRETATION | A negative excess lowers the bucket's availability by the deficit (comment L944-946).
+  If the bucket has less slack than the deficit, availability falls below −1.0 and the per-bucket guard raises (part
+  P05), which BL-9 and BL-4 turn into a hard kill. Arithmetic: 10 shares at 100 INTRADAY reserve 210.00 from a bucket
+  with exactly 210.00 available; a full fill at 106 needs 212.00, excess −2.00, availability −2.00. A fill above the
+  reserved price is reachable: on the retest path the reservation price is an estimate and the entry a MARKET order
+  (P01-S103), and on the gate path the placer may move a BUY limit up to 2.00 rupees above the reserved price
+  (P02-CHECK O-02). Whether a fill ever exceeded the buffer in a bucket without slack: UNKNOWN / NOT ESTABLISHED.
+  Evidence: L941-947, L2427-2454.
+
+### 6.2 The BL-4 hard-kill wrapper (FM20)
+
+- **P04-S073** | FACT | The whole body sits in `try ... except Exception` (L932, L986-1040). On any exception (unknown
+  ID, ledger failure, apply failure, invariant violation) the handler: for a `CapitalInvariantViolation`, calls
+  `_handle_invariant_violation` (BL-9: `hard_kill` with `triggered_by="fund_manager._check_invariant"`, then the
+  critical callback; L994-995); logs CRITICAL `commit_to_used_failed_hard_kill` with the ID, error, error type, price
+  and quantity (L1006-1019); with a kill switch wired, increments the telemetry counter and calls
+  `hard_kill(reason="commit_to_used failed for reservation_id=<rid>: <exc>", triggered_by="fund_manager.commit_to_used")`,
+  logging CRITICAL if that fails (L1020-1034); without one, logs CRITICAL "escalation not possible" (L1035-1039); then
+  re-raises (L1040). FM20 (P04-S002) holds: the policy is specific to this method (no other method has such a
+  handler; P04-S026). On an invariant violation `hard_kill` is called twice; the docstring relies on it being
+  idempotent (L926-928), which is A13's. Evidence: the lines named.
+- **P04-S074** | FACT | The `with self._lock` block is inside the `try`, so the lock is released before the handler
+  runs (L932-933; comment L987-988), as C.1 requires. Evidence: the lines named.
+- **P04-S075** | INTERPRETATION | Under BL-4 a commit for a record that is absent, because it was already committed or
+  released, counts as corruption: `ValueError`, then the hard kill. The recovery path guards against this with the
+  COMMIT-row test and the claim (P04-S078); the normal fill path has no such guard in the fund manager (its
+  exactly-once rule is A10's). Evidence: L935-939, L986-1040.
+- **P04-S076** | FACT | Interface: every caller catches `Exception` around the call and logs it: the placer at
+  `orders/order_placer.py` L1848-1863, L2039-2054 and L2117-2135 (the last with the comment that the hard kill "has
+  already fired", so the rest is a wind-down), the reconciler at `orders/order_reconciler.py` L4446-4451 and L4500-4503.
+  The docstring's "OrderPlacer._handle_entry_fill does exactly that today" (L910) holds. Evidence: the lines named.
+
+### 6.3 The adopted-entry methods (A-1/E-1 recovery)
+
+- **P04-S077** | HISTORICAL | The block comment (L1042-1050): an entry "that reached the broker but whose local orders
+  row never persisted (timeout / crash) is recovered by the reconciler's tag-correlation pass. These three methods are
+  the ONLY capital touch-points for that recovery ... All three are crash-aware: rehydrate_from_open_trades replays
+  only OPEN/PARTIAL trades, so a crashed PENDING/UNKNOWN_IN_FLIGHT entry's reservation is NOT in memory at startup — it
+  must be reconstructed from the durable fm_ledger RESERVE row". The replay's selection is part P05's. Evidence: the
+  lines named.
+- **P04-S078** | FACT | `commit_adopted_entry(trade_row, actual_fill_price, actual_qty)` returns
+  `Optional[CommitResult]` (L1052-1142). Under the lock: `_assert_initialized` (L1100); `rid =
+  _resolve_reservation_id(trade_row)` (the row's `reservation_id`, else the latest RESERVE row for its `signal_id`;
+  L1101, L2214-2224); if a COMMIT row exists for `rid` (L1105, `_commit_exists`, L2226-2235) it logs INFO and returns
+  `None`; `rid = _restore_reserve_from_ledger(trade_row)` (L1112); `None` gives a CRITICAL log and `None`
+  (L1113-1118); an ID already in `_commit_claims` gives INFO and `None` (L1122-1127); otherwise the ID is claimed
+  (L1128). Outside the lock it returns `commit_to_used(rid, actual_fill_price, actual_qty)` and discards the claim
+  under the lock in a `finally` (L1133-1142). The docstring names three exactly-once gates: the caller's atomic
+  trade-state transition, the durable COMMIT-row test and the M-C5 claim (L1070-1092); the fund manager implements the
+  last two. Evidence: the lines named.
+- **P04-S079** | FACT | `_restore_reserve_from_ledger(trade_row)` (L2237-2307) returns the ID unchanged if the record
+  is in memory (L2256-2257); otherwise it reads the first RESERVE row for the ID (L2259-2266; `None` if absent) and
+  re-applies it through `_apply_reserve` without writing a row: margin = the row's `amount`, bucket = the row's
+  bucket, intent = "INTRADAY" for the intraday bucket else "DELIVERY" (L2275), symbol, `qty_planned` and
+  `entry_target_price` from the trade row with 0 or 0.0 on a bad value (L2278-2286), no `slm_buffer`, no `strategy`;
+  it logs WARNING `fund_manager.reserve_restored_for_recovery` (L2299-2306). Evidence: the lines named.
+- **P04-S080** | INTERPRETATION | The restored record's margin is the RESERVE amount (buffer included, any top-up
+  excluded), and its intent is derived from the bucket, so an original COVER_ORDER or BRACKET_ORDER reservation is
+  committed as INTRADAY: arithmetic, 10 shares at 600 commit 1,200.00 at INTRADAY's 5.0 against 1,000.00 at
+  COVER_ORDER's 6.0. Whether any strategy used those intents at the baseline is not examined here (A07's and
+  A02's). Evidence: L2271-2298, L941-943.
+- **P04-S081** | FACT | `_restore_reserve_from_ledger` tests only memory and the RESERVE row: it does not test
+  whether a RELEASE or a COMMIT row already closed the reservation. `commit_adopted_entry` adds the COMMIT-row test
+  before it (L1105); `release_adopted_reservation` adds none (L1193-1200). Evidence: L2253-2268, L1101-1112,
+  L1193-1200.
+- **P04-S082** | FACT | `restore_adopted_reservation(trade_row)` (L1144-1170): under the lock, `_assert_initialized`,
+  then `_restore_reserve_from_ledger`; `None` returns `False`; otherwise the invariant check (captured, handled after
+  the lock) and `True`. It is idempotent while the record is present. Evidence: the lines named.
+- **P04-S083** | FACT, HISTORICAL | FACT: `release_adopted_reservation(trade_row, reason="")` (L1172-1202): under the
+  lock, `_assert_initialized`, resolve the ID (`None` or empty returns `False`); if the record is absent, restore it
+  (`None` returns `False`); then, outside the lock, `return self.release(rid, reason=reason)`. HISTORICAL: its
+  docstring: "Restore the reserve, THEN release() — net in-memory change is ZERO and a balancing RELEASE row is written
+  so the ledger chain (RESERVE -> RELEASE) is consistent. No double-release (memory nets to zero; the ledger balances
+  once)" (L1183-1187). Evidence: the lines named.
+- **P04-S084** | INTERPRETATION | "The ledger balances once" holds only while no RELEASE or COMMIT row exists for the
+  reservation. Arithmetic: if a RELEASE row already exists (RESERVE +R, RELEASE −R), restore and release write a
+  second RELEASE −R: memory nets to zero but the signed margin sum of the chain is −R; if a COMMIT row exists, a
+  RELEASE row follows the COMMIT while the committed margin stays in `used`. Likewise `commit_adopted_entry` after an
+  earlier RELEASE re-reserves from the RESERVE row and commits, leaving the chain RESERVE, RELEASE, COMMIT. Whether the
+  recovery path can reach these cases is A12's: it gates each call on its own trade-state transition
+  (`fail_recovery_trade`, `adopt_recovery_trade_to_open`; `orders/order_reconciler.py` L4329-4332, L4437-4444).
+  Evidence: the lines named.
+- **P04-S085** | FACT | Between the end of `release_adopted_reservation`'s locked block (L1201) and `release()` taking
+  the lock again there is no claim: another thread may release or commit the same ID first, after which `release()`
+  returns `False` (P04-S049). Evidence: L1191-1202.
+
+<!-- END OF SECTION 6 -->

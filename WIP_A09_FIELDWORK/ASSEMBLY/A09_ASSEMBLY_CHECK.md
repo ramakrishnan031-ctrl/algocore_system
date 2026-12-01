@@ -726,7 +726,65 @@ The log is a working file, not kept (D-17), and needs nothing more.
 
 ## 5. Labels and records
 
-(pending)
+### 5.1 No MATCH or ISSUE classification in the STUDY
+
+CONFIRMED. "MATCH" and "ISSUE" occur 0 times in the STUDY, and "KNOWN DEFECT" occurs once, in 1.7's statement that it is
+not used. In the evidence files these words occur only:
+- in the label lists and conventions ("no ISSUE, MATCH or KNOWN DEFECT");
+- in quotations of earlier records' own classifications, each cited unchanged. Examples: A03 P-22 "MATCH" in P03-S151; A03 R-12 "ISSUE (latent)" in P06-S107.
+
+No A09 finding is classified.
+
+### 5.2 FACT, INTERPRETATION, HISTORICAL, UNKNOWN and OPEN QUESTION kept
+
+CONFIRMED, with four label corrections (section 1: 3-2, 8-1, 10-2, 10-3).
+- **The four corrections.** In each, a STUDY clause labelled FACT rests on a part statement or clause labelled INTERPRETATION: P01-S017, P06-S059, P07-S019 and P05-S006/P05-S093. The corrections restore STUDY 1.7's own rule.
+- **Other flags of the label script:**
+  - FACT clauses that cite a range containing an INTERPRETATION statement they do not rest on;
+  - HISTORICAL used for a docstring that a part labels FACT ("the docstring says ...": P03-S008, P06-S063), which follows 1.7's definition;
+  - INTERPRETATION used where the part's corrected text itself carries an INTERPRETATION clause (P02-S120, P03-S011, P03-S016).
+
+  None of these changes a fact.
+- **Evidence-side labels.** Five labels differ from the drafts only by the removal of "for the lead (to place)" (section 2.4).
+
+### 5.3 Production values UNKNOWN / NOT ESTABLISHED
+
+CONFIRMED. Every committed value is stated as FACT about the file. Every production value, every runtime occurrence and
+the production commit are UNKNOWN / NOT ESTABLISHED:
+- the general statements: 1.6, 9, 15.2;
+- the per-section closing sentences: 3.9, 4.6, 5.8, 6.8, 7.7, 8.6.
+
+A scan for "production", "fired", "occurred", "happened" and "traded" finds no runtime claim outside an UNKNOWN row, a
+"whether" clause or a HISTORICAL quotation. Legacy runtime claims are HISTORICAL (1.6; 12.1): "20 of 20", "three real
+CNC entries", "0 ever", "Fired live".
+
+### 5.4 D-44 P1 to P5 respected
+
+CONFIRMED, with one recommendation on the evidence side:
+- **P1.** The STUDY studies the A09 decision content in A06's processor and leaves A06 the orchestration, routing, statuses, in-flight counter, throttle, kill-switch and shutdown checks and which branch calls `release()` (marked "A06's routing" throughout: 3.3, 4.3, 5.5, 5.7, 14). The PLACEMENT_FAILED point is stated once, left open between A06 and A09, and put as a neutral question (Q-04).
+- **P2.** STUDY 3.7, 13.3 and 14 record the effects behind T-07, T-12 and A02-03 as A09-side facts, never as a confirmation, and A06-09 stays OPEN.
+  - **Recommendation (minor, evidence wording; the P01 check's point (c) proposed it as "a neutral pointer").** P01-S110 in the P01 evidence file still says "This agrees with A02 T-07's own INTERPRETATION". In P01-S110 replace "This agrees with A02 T-07's own INTERPRETATION that "at the baseline file values it may never act", and is recorded as an A09-side code reading only (D-44 P2)." with "A02 T-07's own INTERPRETATION, unchanged, says that "at the baseline file values it may never act"; this statement is an A09-side code reading only, not a confirmation of T-07 (D-44 P2)."
+  - The change is wording only, with no change of fact or label. It also lets the CHECK references of doubt 1 (A06-09 rows; handoffs L151) be dropped.
+- **P3.** The governor class is studied (8.1). The builder and its call site are A01's (8.2, 14). The owner cells of A01 W-23, A01 S-53 and A04 CS-31 stay as written, and IC-011 is not closed (13.5). Correction 13-3 adds XS-17.
+- **P4.** The STUDY covers A09's side only: the shared margin and `clamp_exit_into_band` (3.1). A07's pre-fill rule and A10's post-fill use are interfaces. RP-09 and A07-SP-167 keep their A07 records (13.5), and RP-09 is not asked (16).
+- **P5.** Every A09-owned function is studied fully, including the `FundManager` methods called only from other topics' files (6.3 to 6.7). The callers' sequencing is marked as the callers' topic's ("A10's sequencing", "A12's", "A01's sequencing").
+
+### 5.5 No earlier record's ID, owner, classification, treatment or status changed
+
+CONFIRMED, with one wording clarification.
+- **The inherited tables.** The 76 owner-row items and the 22 entries are copied unchanged from P07's checked matrix (13.2 and 13.3 identical to Tables 3.1 and 3.2).
+- **The statuses keep their records' wording:**
+  - A06-08 decided by Rama (D-38);
+  - A06-09, A01-12, A04-20 and A05-55 OPEN;
+  - A07-06 an OPEN QUESTION, not a defect;
+  - A08-29 not answered;
+  - A07-33 cited only;
+  - A07 SL-09 a records observation;
+  - IC-011 not closed.
+- **The section 13.5 records observation on A03 H-10** is labelled "no change to A03".
+- **Clarification (minor).** A03 H-49 is classified ISSUE with the Owner field "A09 or A18 (index question)" (A03 AUDIT L1017 onward; "Result and classification: ISSUE"). The STUDY's "OPEN QUESTION (A03 H-49, unchanged; ...)" labels the open ownership point, as the direction's section 3 does, but it can be read as a classification of H-49. The P06 check made the same observation (doubt 2, item 6).
+  - 8.4. Old: "OPEN QUESTION (A03 H-49, unchanged; for Rama, not decided here):". New: "OPEN QUESTION (the ownership point of A03 H-49, which stays an ISSUE with the Owner field "A09 or A18 (index question)", unchanged; for Rama, not decided here):".
+  - 13.5, last bullet. Old: "OPEN QUESTION (A03 H-49, unchanged):". New: "OPEN QUESTION (the ownership point of A03 H-49, whose ISSUE classification and Owner field are unchanged):".
 
 ## 6. Identifiers
 

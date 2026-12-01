@@ -3,3 +3,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <helper role: DRAFT or CHECK> | <section done>
 Rule: append after every section; a resumed helper reads this log and the WIP branch first and continues from the last saved section.
 
 01-Dec-2026 13:21 IST | DRAFT | section 1 (ApprovalResult and constructor; P03-S001 to S019) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 2 (approve/_approve inputs and reads)
+01-Dec-2026 13:24 IST | DRAFT | section 2 (approve/_approve inputs and reads; P03-S020 to S036) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 3 (the checks one by one)

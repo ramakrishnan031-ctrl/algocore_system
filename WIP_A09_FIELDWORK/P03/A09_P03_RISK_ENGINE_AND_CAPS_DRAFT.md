@@ -248,7 +248,7 @@ Evidence: `capital/risk_engine.py` L283 to L286, L298 to L303, L564 to L585.
 **P03-S023** — FACT. `today = now_ist().date().isoformat()` is read once at the start (RE16: "Date read once per
 approve() call"); every date-scoped store read of the engine uses it. `get_snapshot()` reads the clock again inside the
 fund manager for `daily_realized_pnl` (`capital/fund_manager.py` L1598), and the processor's direction rule reads its
-own date (P03-S069). INTERPRETATION: within one admission, three clock reads in three places decide the day key; they
+own date (section 6). INTERPRETATION: within one admission, three clock reads in three places decide the day key; they
 can differ only across a midnight boundary. Evidence: `capital/risk_engine.py` L37 to L38, L292 to L293, L306, L310,
 L320, L349; `capital/fund_manager.py` L1596 to L1599; `signals/signal_processor.py` L840.
 
@@ -360,7 +360,7 @@ The sizer produces only "intraday" (intents INTRADAY, COVER_ORDER, BRACKET_ORDER
 (P02-S005, P02-S118). INTERPRETATION: with the sizer's two values the tests agree; a third value would be gated as
 positional by check 3 and as intraday by the others, which the sizer cannot produce. The fund manager decides the
 reservation's bucket from its own intent sets (`_bucket_for_intent`), and the processor's direction rule from the
-fund manager's sets (P03-S066); the three agree at the baseline. Evidence: `capital/risk_engine.py` L316, L531 to
+fund manager's sets (section 6); the three agree at the baseline. Evidence: `capital/risk_engine.py` L316, L531 to
 L535, L564, L652; `capital/fund_manager.py` L100 to L101, L2337 to L2342; `capital/position_sizer.py` L52 to L54,
 L356.
 

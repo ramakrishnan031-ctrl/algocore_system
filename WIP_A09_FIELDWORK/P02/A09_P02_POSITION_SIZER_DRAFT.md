@@ -569,3 +569,170 @@ quantities (section 9 gives an example). Evidence: `capital/position_sizer.py` L
 `config/system_config.yaml` L208 to L211, L225 to L226, L253 to L254.
 
 <!-- END OF SECTION 2 -->
+
+---
+
+## 3. Constraints and failure codes
+
+### 3.1 Exceptions the sizer raises on purpose (`ValueError`)
+
+**P02-S086** — FACT. Input validation raises `ValueError` with these messages, without any log line: "side must be
+'BUY' or 'SELL', got {side!r}" (L316 to L319); "entry_price must be > 0, got {entry_price}" (L320 to L323);
+"sl_price must be > 0, got {sl_price}" (L324 to L327); "intent {intent!r} not in valid set {sorted(_VALID_INTENTS)}"
+(L328 to L331); "score_tier {score_tier!r} not in {sorted(_VALID_TIERS)}" (L332 to L335); "lot_size must be > 0, got
+{lot_size}" (L336 to L339). Evidence: `capital/position_sizer.py` L315 to L339.
+
+**P02-S087** — FACT. Two further `ValueError` raises: `_require_delivery` for a missing delivery value on a
+positional entry, which logs at CRITICAL first (P02-S019; L226 to L242), and the constructor for `enabled=False`
+without a positive `flat_value_rs` (P02-S017; L210 to L214). Evidence: `capital/position_sizer.py` lines cited.
+
+**P02-S088** — FACT. None of these exceptions is turned into a `SizingResult`; `calculate` lets them propagate
+without counting a verdict (P02-S022). At the three call sites only `BrokerError` is caught around `calculate`, so a
+`ValueError` leaves the sizing block and reaches the paths' generic `except Exception` handlers, which record the
+signal status `PLACEMENT_FAILED` with the exception text (A06's exception routing, interface only). Evidence:
+`capital/position_sizer.py` L245 to L252; `signals/signal_processor.py` L1111 to L1125 and L1233 to L1238 (FCFS),
+L2107 to L2121 and L2345 (gate), L2454 to L2463 and L2616 to L2620 (retest), L1683 (`admit_prepared`).
+
+**P02-S089** — INTERPRETATION. In the `main.py` build most of these raises cannot be triggered by the callers' inputs:
+`side` is always converted to "BUY" or "SELL" (`signals/signal_processor.py` L1032 to L1035, L2101 to L2104, L2435
+to L2436); a strategy's intent can only be INTRADAY or DELIVERY (`strategies/schema.py` L25, L152 to L158); the tier
+values the screener produces are HIGH, MEDIUM or LOW (`screening/quality_scorer.py` L122 to L132;
+`screening/hard_gate.py` L197 to L203); the lot size is at least 1 (P02-S031, P02-S032); the delivery values are
+required by the schema (section 7). A non-positive entry or stop price is the remaining case; whether any admission
+path can deliver one to the sizer is part P01's subject (for the FCFS path `_derive_prices` rejects a non-positive
+entry as `INVALID_DERIVED_PRICE`, L1786 to L1797, with the comment "M-4: invalid derived input is a rejection, not a
+placement failure").
+
+### 3.2 Failed `SizingResult` returns: condition, code, reason text, log
+
+**P02-S090** — FACT. `INVALID_SL_DISTANCE` — condition `sl_distance < min_tick_size`; reason
+"sl_distance={sl_distance:.4f} < min_tick_size={min_tick_size} for {symbol} (entry={entry_price}, sl={sl_price});
+cannot size position (ZeroDivisionError guard)"; CRITICAL log "position_sizer.invalid_sl_distance" (symbol,
+sl_distance, min_tick_size, entry_price, sl_price); breakdown empty. Evidence: `capital/position_sizer.py` L429 to
+L454.
+
+**P02-S091** — FACT. `QTY_EXPLOSION_GUARD` (input) — condition `qty_by_risk > max_single_order_qty`; reason
+"qty_by_risk={qty_by_risk} > max_single_order_qty={max_single_order_qty} for {symbol} (sl_distance=...); rejecting
+to prevent broker account suspension"; CRITICAL log "position_sizer.qty_explosion_guard" (symbol, qty_by_risk,
+max_single_order_qty, sl_distance, entry_price, sl_price); breakdown `{"qty_by_risk": ...}`. Evidence:
+`capital/position_sizer.py` L461 to L487.
+
+**P02-S092** — FACT. `CAPITAL`, `RISK` or `CONCENTRATION` (zero exit) — condition `raw_qty <= 0`; reason "qty=0:
+{constraint} exhausted for {symbol} (risk_qty=... capital_qty=... conc_qty=...)"; no log; five-key breakdown.
+Evidence: `capital/position_sizer.py` L523 to L539.
+
+**P02-S093** — FACT. `ZERO_MULTIPLIER` (ON mode only) — condition `tier_mult * max(0.0, perf_weight) <= 0`; reason
+"qty=0: ZERO_MULTIPLIER for {symbol} — effective_mult=... (tier_mult=... × perf_weight=...) sizes this trade to
+nothing; skipping rather than flooring to 1 lot"; WARNING log "position_sizer.zero_multiplier_skip" (symbol,
+tier_mult, perf_weight, effective_mult, raw_qty). Evidence: `capital/position_sizer.py` L565 to L601.
+
+**P02-S094** — FACT. `QTY_EXPLOSION_GUARD` (output) — condition `final_qty > max_single_order_qty`; reason
+"final_qty=... > max_single_order_qty=... for {symbol} (raw_qty=..., tiered_qty=...); the input guard did not see
+this because it tests qty_by_risk only; rejecting to prevent broker account suspension"; CRITICAL log
+"position_sizer.qty_explosion_guard_output" (symbol, final_qty, raw_qty, tiered_qty, max_single_order_qty,
+entry_price). The same code as the input guard is used, so the code alone does not say which guard fired; the
+reason text and the log event do. Evidence: `capital/position_sizer.py` L656 to L684, L480.
+
+**P02-S095** — FACT. `REJECTED_LOT_SKEW` — condition `lot_size != 1`, `tiered_qty > 0`, `final_qty > 0` and
+`(tiered_qty - final_qty) / tiered_qty > lot_skew_rejection_threshold`; reason "REJECTED_LOT_SKEW for {symbol}:
+skew={skew:.1%} exceeds threshold {threshold:.1%} (tiered_qty=..., final_qty=..., lot_size=...)"; no log. Evidence:
+`capital/position_sizer.py` L688 to L705.
+
+**P02-S096** — FACT. `POSITION_VALUE_CAP` — condition `final_qty * entry_price > eff_max_position_value_pct *
+total_capital`; reason "position_value={:.2f} > max={:.2f} ({eff_max_position_value_pct:.0%} of capital {:.2f}) for
+{symbol} (qty=..., price=...); rejecting to prevent catastrophic loss"; CRITICAL log
+"position_sizer.position_value_cap_exceeded" (symbol, final_qty, entry_price, position_value, max_position_value,
+max_position_value_pct, bucket, capital). Evidence: `capital/position_sizer.py` L721 to L752.
+
+**P02-S097** — FACT. `BELOW_MIN` — condition `final_qty < lot_size` or `final_qty < min_qty_threshold`; reason in ON
+mode "qty={final_qty} below minimum for {symbol}: tier={score_tier}({tier_mult}) lot_size=... min_threshold=...
+(risk_qty=... capital_qty=... conc_qty=... tiered=...)"; in OFF mode "flat_value_rs Rs{flat:.0f} below 1 lot at
+entry Rs{entry:.2f} for {symbol} (qty=... lot_size=...); signal skipped (risk_qty=... capital_qty=... conc_qty=...
+flat_qty=...)"; no log. Evidence: `capital/position_sizer.py` L754 to L779.
+
+**P02-S098** — INTERPRETATION. In OFF mode the `BELOW_MIN` reason always names the flat value ("below 1 lot"), also
+when the cause is a rung quantity below one lot (with `qty_by_flat` larger) or `min_qty_threshold` above 1; the
+quantities in the reason show the actual cause. Evidence: `capital/position_sizer.py` L626, L754, L763 to L769.
+
+**P02-S099** — FACT. Of the failed returns, four log nothing in the sizer: the zero exit, `REJECTED_LOT_SKEW`,
+`BELOW_MIN` and (by design of the path) none of the `ValueError` raises except `_require_delivery`; the success
+return logs nothing either. The tick guard, both quantity guards and the value cap log at CRITICAL; the zero
+multiplier at WARNING. Evidence: `capital/position_sizer.py` L431, L463, L524 to L539, L582, L658, L688 to L705,
+L725, L754 to L779, L800 to L809.
+
+### 3.3 Exceptions from invalid or extreme inputs that the code does not intercept
+
+**P02-S100** — INTERPRETATION (code reading and Python float semantics). A NaN entry or stop price passes validation
+and the direction check, gives a NaN `sl_distance` that passes the tick guard (`nan < 0.05` is false), and then
+`int(math.floor(nan))` at L457 raises `ValueError` ("cannot convert float NaN to integer"), not a `SizingResult`.
+Evidence: `capital/position_sizer.py` L320 to L327, L342, L348, L424, L429, L457.
+
+**P02-S101** — INTERPRETATION. An infinite entry price (finite stop) gives `qty_by_risk` 0, `qty_by_capital` 0 and
+`qty_by_concentration` 0, classified `CAPITAL`, and a zero-exit failure "CAPITAL exhausted"; an infinite stop price
+(finite entry) gives `qty_by_risk` 0 and, with positive capital and concentration quantities, a `RISK` zero exit (the
+risk-bind counter increments). Evidence: `capital/position_sizer.py` L424, L457, L492 to L512, L523 to L539.
+
+**P02-S102** — INTERPRETATION. A NaN `perf_weight` becomes 0.0 through `max(0.0, nan)` and gives `ZERO_MULTIPLIER`
+(with `perf_weight_applied` recorded as NaN); a negative one gives `ZERO_MULTIPLIER`; an infinite one raises
+`OverflowError` at L602 (`math.floor` of infinity). A NaN tier weight passes `effective_mult <= 0` and raises
+`ValueError` at L602. Neither is possible with a performance weight of 1.0 and the committed tier weights. Evidence:
+`capital/position_sizer.py` L545, L565, L568, L602.
+
+**P02-S103** — INTERPRETATION. With `min_tick_size` at 0 or below (possible only by direct construction; `main.py`
+leaves it at 0.05), a zero stop distance passes the tick guard and `risk_rs / sl_distance` raises
+`ZeroDivisionError` at L457; the comment at L427 says the guard exists to prevent this. Evidence:
+`capital/position_sizer.py` L164, L427 to L429, L457.
+
+**P02-S104** — FACT. Exceptions raised inside `self._fm.get_snapshot()` (which takes the fund manager's lock and runs
+a database read of the day's realised PnL) are not caught by the sizer and propagate to the caller. Evidence:
+`capital/position_sizer.py` L357; `capital/fund_manager.py` L1591 to L1609 (read only; part P05's subject).
+
+**P02-S105** — INTERPRETATION. A total capital or bucket availability of 0 or below gives zero or negative rung
+quantities and a zero-exit failure; a non-numeric price (for example `None`) raises `TypeError` at the first
+comparison (L320). Evidence: `capital/position_sizer.py` L320, L456 to L539.
+
+### 3.4 Reachability of each failure at the committed files (INTERPRETATION, arithmetic)
+
+**P02-S106** — INTERPRETATION. `INVALID_SL_DISTANCE` is reachable whenever the stop distance reaching the sizer is
+below 0.05: for example a 1 % stop on an entry below Rs5.00, or a 0.3 % stop on an entry below about Rs16.67; the
+float effect on one-tick distances is in section 9. Evidence: `capital/position_sizer.py` L429;
+`config/system_config.yaml` L229; strategy bounds in `config/strategies/*.yaml` (`sl_min_pct` 0.003 to 0.005).
+
+**P02-S107** — INTERPRETATION. The input `QTY_EXPLOSION_GUARD` needs `qty_by_risk > 10,000`, that is a stop distance
+below total capital / 1,000,000 at the 1 % risk; since the tick guard keeps the distance at 0.05 or more, it needs a
+total capital above Rs50,000 (0.01 × 50,000 / 0.05 = 10,000). When it fires it rejects on the risk rung alone, even
+if the concentration rung would have bounded the order far below 10,000 shares (for example capital 100,000, entry
+10.00, distance 0.05: risk quantity 20,000 rejected, concentration quantity 1,000). The production capital is
+UNKNOWN / NOT ESTABLISHED (the code comment's "Rs10,587" is HISTORICAL). Evidence: `capital/position_sizer.py` L456
+to L487, L498 to L500, L652 to L655; `config/system_config.yaml` L225, L229 to L230.
+
+**P02-S108** — INTERPRETATION. The zero exits are reachable: `CONCENTRATION` 0 when the entry price exceeds 10 % of
+total capital (for example above Rs1,000 at a capital of Rs10,000); `CAPITAL` 0 when the bucket's availability is
+below one share's margin; `RISK` 0 when the stop distance exceeds 1 % of total capital. Evidence:
+`capital/position_sizer.py` L456 to L539.
+
+**P02-S109** — INTERPRETATION. Not reachable at the committed files with a performance weight of 1.0:
+`ZERO_MULTIPLIER` (tier weights positive), the output `QTY_EXPLOSION_GUARD` (P02-S073), `POSITION_VALUE_CAP` (the
+position value is at most the concentration value, 10 % of total capital, against a 40 % cap, in both books; even at
+the 2× clamp it would be 20 %), and, in ON mode with lot size 1 and `min_qty_threshold` 1, `BELOW_MIN` (the floor
+keeps `final_qty` at 1 or more); the success codes `MULTIPLIER` and `FLAT` are not reachable either. `REJECTED_LOT_SKEW`
+and `BELOW_MIN` become reachable if the instrument cache supplies a lot size above 1 for a traded symbol (UNKNOWN /
+NOT ESTABLISHED). Evidence: `capital/position_sizer.py` L565, L605, L656, L688, L723, L754;
+`config/system_config.yaml` L226 to L227, L236 to L240, L254, L259.
+
+### 3.5 How the callers turn a failure into a reject code (interface only)
+
+**P02-S110** — FACT. On each of the three call sites, `if not sizing.success: raise
+_PipelineReject(f"SIZING_{sizing.constraint}", sizing.reason)`; the paths record a `_PipelineReject` as signal
+status `REJECTED_{check}`. So the statuses are `REJECTED_SIZING_<constraint>`, for example
+`REJECTED_SIZING_CONCENTRATION`, and for lot skew `REJECTED_SIZING_REJECTED_LOT_SKEW` (the constraint already starts
+with "REJECTED_"). The recording is A06's. Evidence: `signals/signal_processor.py` L1127 to L1128, L1201 (FCFS);
+L2123 to L2124, L2317 (gate); L2464 to L2465, L2598 (retest).
+
+**P02-S111** — INTERPRETATION. The `SIZING_BROKER_ERROR` route at the three call sites (`except BrokerError` around
+`calculate`, which also records an API failure on the kill switch) cannot be reached from the sizer's code at the
+baseline: the sizer's only broker call is inside a block that catches every exception (L389 to L423), and its other
+external read is the fund manager's database snapshot. Evidence: `capital/position_sizer.py` L389 to L423, L357;
+`signals/signal_processor.py` L1122 to L1125, L2118 to L2121, L2460 to L2463.
+
+<!-- END OF SECTION 3 -->

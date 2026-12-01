@@ -447,4 +447,74 @@ R:R, sizing, risk and capital allocation).
 | `sl_max_pct` bound | distance ratio > `sl_max_pct` | L1862-1871 | WARNING; stop moved to the bound |
 | gap buffer | buffer > 0, time given, 09:15 <= time <= 09:30 | L1877-1893 | INFO; stop widened by buffer/100 of its price |
 
+## 3. `_derive_target` (`signals/signal_processor.py` L1901-1953)
+
+- **P01-S072** | FACT, HISTORICAL | FACT: signature `_derive_target(self, entry: float, sl: float, strategy) -> float`
+  (L1901); besides its arguments it reads only `self._atr_fallback_mode` and `self._tgt_min_pct`, set at construction
+  (L224-225). HISTORICAL: the docstring: FIXED_PCT LONG `entry * (1 + tgt_pct)`, SHORT `entry * (1 - tgt_pct)`;
+  "RISK_REWARD: sl_distance * ratio from entry"; "ATR: falls back to FIXED_PCT with WARNING" (L1902-1909); the module
+  header lists "SPW5 -- _derive_target(): FIXED_PCT / RISK_REWARD / ATR fallback" and "SPW6 -- order_placer.place()
+  receives tgt_price" (L33-34). FACT: the docstring does not mention the HALT mode, the unknown-method reject or the
+  BL-16 guard. Evidence: the lines named.
+- **P01-S073** | FACT | `direction = strategy.direction` and `tgt_method = strategy.tgt_method` (L1910-1911). For
+  "ATR", `self._atr_fallback_mode == "HALT"` raises `_PipelineReject("REJECTED_NO_ATR_DATA", "tgt_method=ATR not
+  implemented and atr_fallback_mode=HALT")` (L1913-1918); otherwise a WARNING "tgt_method=ATR not yet implemented;
+  falling back to FIXED_PCT" is logged and the FIXED_PCT branch runs (L1919-1922). The formulas test `direction ==
+  "LONG"` exactly; any other value takes the SHORT formula (L1926, L1933). Evidence: L1910-1936.
+- **P01-S074** | FACT | FIXED_PCT: `tgt_pct = float(strategy.tgt_pct)`; LONG `entry * (1.0 + tgt_pct)`, otherwise
+  `entry * (1.0 - tgt_pct)` (L1924-1929). RISK_REWARD: `sl_distance = abs(entry - sl)`, `ratio =
+  float(strategy.tgt_risk_reward)`; LONG `entry + sl_distance * ratio`, otherwise `entry - sl_distance * ratio`
+  (L1930-1936), the formula of `calc_tgt_price` (`orders/price_math.py` L113-116) written inline. `tgt_pct` is a
+  decimal fraction and the ratio a plain multiple. The schema: `tgt_method` FIXED_PCT, RISK_REWARD or ATR
+  (`strategies/schema.py` L36, L206-213); `tgt_pct` default 0.0, required above 0 only for FIXED_PCT, with no upper
+  bound (L94, L322-326); `tgt_risk_reward` default 2.0, required above 0 (L95, L229-234). Evidence: the lines named.
+- **P01-S075** | FACT, INTERPRETATION | FACT: any other method raises `_PipelineReject("UNKNOWN_TGT_METHOD", "Unknown
+  tgt_method: ...")` (L1937-1941). INTERPRETATION: unreachable for a schema-valid strategy (`strategies/schema.py`
+  L206-213).
+- **P01-S076** | FACT, HISTORICAL | FACT: the BL-16 guard: `if entry > 0 and abs(tgt_price - entry) / entry <
+  self._tgt_min_pct` raises `_PipelineReject("TGT_DISTANCE_TOO_SMALL", ...)`, whose reason gives the distance and the
+  minimum to 5 decimals, the method, the entry and the target (L1945-1951). `self._tgt_min_pct = float(tgt_min_pct)`
+  (L225), constructor default 0.003 (L178). The comparison is strict, so a distance exactly equal to the minimum passes.
+  HISTORICAL: the comment: "guard against degenerate target (e.g. FIXED_PCT with tgt_pct=0.0 or RISK_REWARD with zero
+  sl_distance) that would make tgt == entry" (L1943-1944). Evidence: the lines named.
+- **P01-S077** | INTERPRETATION | The guard tests the size of the target distance only, not its side (L1945). For
+  FIXED_PCT the schema keeps `tgt_pct` above 0, and for RISK_REWARD `abs()` and a positive ratio keep the target on the
+  profit side; but an ATR strategy that falls back to FIXED_PCT with a negative `tgt_pct` (no field validator on
+  `tgt_pct`; the cross-field rule covers FIXED_PCT only) would give a target on the loss side that passes the guard
+  when its distance reaches `tgt_min_pct`, and a FIXED_PCT SHORT with `tgt_pct` of 1 or more would give a target of 0
+  or less that passes (no upper bound on `tgt_pct`). At the committed files every strategy is RISK_REWARD with
+  `tgt_pct` 0.0 (section 9), so these cases are latent. Evidence: L1924-1951; `strategies/schema.py` L94, L322-326.
+- **P01-S078** | FACT | The function returns `tgt_price` (L1953) as an unrounded float. It raises only `_PipelineReject`,
+  with check "REJECTED_NO_ATR_DATA" (L1915-1916), "UNKNOWN_TGT_METHOD" (L1938-1939) or "TGT_DISTANCE_TOO_SMALL"
+  (L1946-1947); the handlers write REJECTED_REJECTED_NO_ATR_DATA, REJECTED_UNKNOWN_TGT_METHOD and
+  REJECTED_TGT_DISTANCE_TOO_SMALL (L1201, L1662, L2598; A06's). Evidence: the lines named.
+- **P01-S079** | INTERPRETATION | Re-computation of the code as read: for a NaN entry `entry > 0` is false, the guard is
+  skipped and a NaN target is returned; for an infinite entry and stop the RISK_REWARD target is NaN (infinity minus
+  infinity), the guard's comparison is false, and NaN is returned. Evidence: L1930-1953.
+- **P01-S080** | FACT, INTERPRETATION | FACT: callers: `_admit_and_place` L1368, after the per-strategy cap, the
+  direction rule, the risk approval and the reservation inside the portfolio lock (L1307-1344) and after the
+  no-order-placer return (L1351-1363), before the alert (L1371-1380) and the placement (L1446-1460);
+  `continue_from_retest` L2467, after sizing (L2454-2465) and before the in-flight increment (L2469-2472) and the
+  reservation (L2474-2501); `_build_v3_signal` L1588, inside `try/except Exception`, which turns any exception into a
+  `None` target (L1587-1590). `continue_from_gate` does not call it; it reads the stored target (L2097).
+  INTERPRETATION: on the FCFS and enforce paths a target reject arises after a reservation exists, and the reject
+  handlers release it (`_process_one` L1213-1217, with the reservation id synced at L1188-1191; `admit_prepared`
+  L1673-1677), a routing that is A06's (D-44 P1); on the retest path the same reject arises before any reservation;
+  on FCFS without an order placer no target is derived, because L1351-1363 return before L1368. Evidence: the lines
+  named.
+- **P01-S081** | HISTORICAL, INTERPRETATION | HISTORICAL: the retest docstring promises "a STRUCTURE SL below the
+  reclaimed zone + an R:R-preserving TGT" (L2380-2381). INTERPRETATION: `_derive_target` receives the entry estimate
+  and the structure stop (L2467), so a RISK_REWARD target is measured from the structure stop; for a FIXED_PCT strategy
+  the retest target would be `entry_est * (1 + tgt_pct)` for a LONG, independent of the structure stop, so "R:R
+  preserving" holds only for RISK_REWARD strategies (all committed files are RISK_REWARD, section 9). Evidence:
+  L2380-2381, L2467, L1924-1936.
+- **P01-S082** | FACT, HISTORICAL, INTERPRETATION | FACT: `_build_v3_signal` (L1578-1603) derives `live_tgt` with
+  `_derive_target(entry_price, sl_price, strategy_obj)` on the entry and stop it is given (L1588) and passes
+  `entry_price`, `live_sl_price`, `live_tgt_price` and `trigger_price` to `V3Signal` (L1594-1596). HISTORICAL: its
+  docstring says it "Computes the LIVE target with the SAME derivation the admit path uses (a pure O(1) call — no
+  divergence)" (L1584-1585). INTERPRETATION: on FCFS the V3 copy is derived at L1138 (after sizing) and the admitted
+  target at L1368, from the same entry and stop, so they agree unless one derivation raises; on enforce the V3 copy is
+  derived when the candidate is prepared and the admitted target when the worker admits it, from the same payload
+  values. The V3 chain is A18's (interface only). Evidence: the lines named.
+
 <!-- DRAFT-END -->

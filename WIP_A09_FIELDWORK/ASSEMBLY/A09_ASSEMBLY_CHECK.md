@@ -20,7 +20,118 @@ wrong fact, label or boundary.
 
 ## 1. The STUDY, section by section
 
-(pending)
+**How the sentences were checked.**
+- **Reading.** Each STUDY unit (bullet, paragraph or table row) was read against the full text of the statements it cites, the corrected text where a check corrected one.
+- **Two scripts flagged units for re-reading by hand:**
+  - a token script: every backticked name, number and quotation of a unit must occur in the statements it cites;
+  - a label script: each FACT, INTERPRETATION or HISTORICAL clause against the labels of the statements it cites.
+
+  Neither script found a unit in which a cited statement says something different from the sentence. The flags were notation (× for `*`), section numbers, register line numbers, or a range that holds an INTERPRETATION statement the FACT clause does not rest on. The real points are listed below.
+- **Records re-read:** the records named in a sentence. **Code re-read:** where a sentence re-reads the code (INV-S01 to INV-S11, section 2.7).
+- **Not repeated here:** a unit not listed is CONFIRMED.
+
+### STUDY header (Status, Date, Revision history, Purpose and scope, Source, Related documents)
+
+CONFIRMED. The fields follow the A08 model. The Source line agrees with INV-S02 (one commit, shallow) and with the
+read-only method of all seven parts. The Related documents agree with D-44's evidence field.
+
+### STUDY 1.1 to 1.8 and 1.10
+
+**CONFIRMED:**
+- **1.1:** index entry A09; Document 08 coverage items 8 and 9; Topic Completion Register Scope.
+- **1.2:** P1 to P5 follow D-44 closely. The STUDY's P3 leaves out D-44's parenthesis "(S-53 and CS-31 involve no A09 component)", and its P4 leaves out "in `orders/price_math.py`"; both are summaries with no change of meaning. The index boundary, `capital/kill_switch.py` A13's and INV-S04 also hold.
+- **1.3:** Document 08, section 2: "Paper-mode workflows are excluded".
+- **1.4 and 1.8:** the approved A06 RECONCILED TOPIC RECORD, lines 23 to 27, gives exactly the deployment commits, the 32 commits, the six processor commits with 216 lines added and 1 removed, and `main.py` L3622. INV-S02 holds (shallow, one commit).
+- **1.5:**
+  - The pair times are supported by the parts' headers and progress logs: P01 draft started 12:22, P02 and P01 checks ended 13:07; P04 draft started 13:08, P03 check ended 14:08; P06 draft started 14:23 (P06 draft header line 4), P05 check ended 15:15; P07 15:30 to 16:25.
+  - Each pair's checks started only after both its drafts were complete:
+    - P01/P02: drafts 12:41 and 12:39; checks 13:00 and 12:47;
+    - P03/P04: drafts 13:38 and 13:40; check 13:59;
+    - P05/P06: drafts 14:45 and 14:40; checks 14:46;
+    - P07: draft 15:50; check 15:53.
+  - All seven checks state that no statement relies on executing legacy code (P01 CHECK L475; P02 CHECK L13; P03 CHECK L749; P04 CHECK L21; P05 CHECK L21; P06 CHECK L25; P07 CHECK L27).
+  - The table's counts match section 2.1.
+  - The assembly decision is worded as BRIEF_ASSEMBLY words it. The Decision Register at `a4a2c12` ends at D-44 and does not yet record it (section 4, doubt 7 context).
+- **1.6:** Document 06, section 4.2, verbatim in substance ("reported by Rama on 05-Oct-2026").
+- **1.7:** "KNOWN DEFECT" occurs only in the parts' label lists (P02 L22, P03 L27, P06 L28), in the P07 convention "no ISSUE, MATCH or KNOWN DEFECT" (L14), and in a quotation of an A03 record (P06 L936). The STUDY never uses it as a label.
+- **1.10:** on the A08 model, which quotes the briefs' rules the same way. The quotations match the project instructions (rule 7) and BRIEF_COMMON verbatim. P07-S002, P05-S003 to P05-S006, P05-S093 and P07-S041 hold.
+
+### STUDY 1.9 (against ChatGPT's direction, Revision 3) — CORRECTED (substantive, records)
+
+**Finding.** The direction is now available (`tools/CHATGPT_A09_DIRECTION_REV3.txt`), so the sentence "was not available to
+the assembly" no longer holds. The current table maps the index entry's scope and four of the ten focused questions; it
+does not map the direction's section 3, its section 5 items A to H, or focused questions 4 to 10 item by item.
+
+Checked against the direction, every requirement of its sections 3, 5 and 6 is answered somewhere in the STUDY, except
+these, which the STUDY does not name:
+- **A07 XS-17**, which the direction pairs with IC-011 (the evidence has it at P06-S115 and in P07's Table 3.3);
+- **A08-14** (Rama's Phase 2 input), which the direction says does not change A09's scope;
+- **A06 TG10** by name, though its substance, a second release, is at 6.3;
+- **the EOD11 intent source** behind A03 P-28 (P07-S041's table has it);
+- **the fact that nothing passes from the metrics script to A09 code** (P06-S094, P06-S112), the A09 side of focused question 10.
+
+Small additions are proposed at 8.5, 13.5 and 16 below. Replace the intro paragraph of 1.9 (from "ChatGPT's A09
+investigation direction (Revision 3, 01-Dec-2026) is not kept as a file" to "even where its code side is answered.") and
+its whole table with:
+
+> The table maps each requirement of ChatGPT's A09 investigation direction (Revision 3, 01-Dec-2026; not kept as a file,
+> D-17) to the STUDY sections and the evidence statements that answer it: its section 3 (the inherited findings and
+> handoffs, by source topic, and the Open Issues Register), its section 5 (the trace and items A to H) and its section 6
+> (focused questions 1 to 10), with the index entry's paths and the checks for the AUDIT. Rama's boundary decisions P1 to
+> P5 (D-44) apply as section 1.2 states. No runtime evidence survives (section 1.6), so each requirement's production side
+> is UNKNOWN / NOT ESTABLISHED even where its code side is answered.
+>
+> | Direction item | Requirement (in brief) | STUDY section(s) | Evidence statements |
+> |---|---|---|---|
+> | Index entry A09 | the A09 paths, call sites, wiring and tests | 17.1, 1.2, 10 | INV-S01 to INV-S13; P07-S046, P07-S047 |
+> | 3 | every ID of the eight section 15.2 owner rows (76) and every Open Issues Register entry naming A09 (22), each recorded at A09's side with its ID, owner, classification, treatment and status unchanged | 13 | P07-S032 to P07-S036, P07-S058; each part's inherited-items section; the prior-topic handoffs file |
+> | 3, A01 (7) | C22 and A01-12 (the 09:15 re-sync, a deposit after a pre-market start, the absolute drift ladder; history OPEN; the Phase 2 input is not a design decision); M-11 (the drift handler and its effects; A13 owns the kill switch); C27, C29, C36d, B-22, M-28 | 7.1, 7.2, 7.4, 7.6, 13.2, 13.3 | P05-S008, P05-S011 to P05-S021, P05-S065 to P05-S077, P05-S083 to P05-S085; P01-S137, P03-S121; P02-S162, P04-S120 |
+> | 3, A02 (5) | V-27, V-33, K-06, K-08, K-09: the configuration A09 consumes (A02 keeps sources, schema, loading, validation and precedence); A06-09 OPEN on T-07, T-12 and A02-03 | 3.7, 4.6, 9, 13.2 | P02-S162 to P02-S167; P06-S102; P07-S010 to P07-S014, P07-S029; P01-S109 to P01-S117 |
+> | 3, A03 (21) | the `fm_ledger` write-ahead and replay; the risk engine's and the fund manager's reads; the reservation lifecycle and the meaning of "active" reservations; the A09 side of `shadow_trades` (ownership OPEN); the SQL and storage interfaces of the unconstructed classes | 5.2, 6, 7.3, 7.4, 7.7, 8.3, 8.4, 13.2, 16 | P03-S024 to P03-S029, P03-S122 to P03-S126; P04-S027 to P04-S030, P04-S100 to P04-S104, P04-S120 to P04-S125; P05-S024 to P05-S052, P05-S078, P05-S079; P06-S057, P06-S078 to P06-S084, P06-S104 to P06-S106 |
+> | 3, A04 (9) | the funds read behind the seed and the sync (absent data defaults to 0.0 and cannot be told from a valid zero; malformed data raises); the live-margin path, not reached in the `main.py` wiring; all nine IDs; A04-20's history OPEN and not asked | 4.2, 7.1, 7.2, 13.2, 13.3 | P02-S042 to P02-S047, P02-S168, P02-S169; P05-S005, P05-S006, P05-S018, P05-S093; P01-S120, P01-S138, P01-S139; P04-S120, P04-S126 |
+> | 3, A05 (4) | lot size, sector, instrument data and tick size at the interface; `DEFAULT_TICK` the shared fallback | 3.1, 4.2, 5.4, 14 | P01-S004 to P01-S006, P01-S140; P02-S030, P02-S031, P02-S170; P03-S074 to P03-S076, P03-S127; P06-S109; P07-S030 |
+> | 3, A06 (11) | the release around placement failures and a second release of the same reservation (A06 TG10); A06-09 OPEN; the A09 decision content at A06's call sites (D-44 P1) | 1.2, 3, 5.6, 5.7, 6.3, 8.2, 13.2, 14 | P04-S047 to P04-S050, P04-S127, P04-S128; P01-S054 to P01-S108; P03-S085 to P03-S108, P03-S128, P03-S133, P03-S134; P06-S038 to P06-S046, P06-S110; P07-S017 to P07-S019, P07-S028, P07-S029 |
+> | 3, A07 (16) | A07-06 (the capital metrics; not pre-judged); RP-09 and A07-SP-167 (D-44 P4); IC-011 and XS-17 (D-44 P3; IC-011 not closed); the `score_tier` and score handoff; A07-33 cited only; no handoff from the metrics script to A09 code | 3.1, 4.5, 8.1, 8.5, 13.2, 13.5, 16 | P06-S085 to P06-S098, P06-S111 to P06-S115, P06-S126, P06-S131; P01-S036 to P01-S051, P01-S142 to P01-S148; P02-S139, P02-S171, P02-S172; P07-S020 to P07-S027 |
+> | 3, A08 (3) | the retest values A09 receives and uses (the band, the buffer, the MARKET entry; D-41 P1); A08-29 not reopened; A08-14 changes nothing in A09's scope | 3.5, 13.2, 13.5 | P01-S094 to P01-S102, P01-S133, P01-S149, P01-S159 to P01-S163; P04-S120; P05-S052 |
+> | 3, Open Issues Register | every entry naming A09, with its ID, wording, owner, status and treatment preserved; A06-09, RP-09 and IC-011, A07-33, A08-29 and the `shadow_trades` question kept OPEN | 13.3, 13.5 | P07-S029 to P07-S031; P06-S112, P06-S114, P06-S125; the prior-topic handoffs file, section 3 |
+> | 5 | the trace SOURCE / CONFIGURATION to NEXT CONSUMER for every component and flow | 3 to 11 | each part's statements; section 9 (sources) and section 11 (consumers) |
+> | 5.A | entry-price derivation and price math: every caller and route; inputs, units, rounding, ticks, buffers, defaults, fallbacks and hard-coded values; derivation, validation, adjustment and rejection; the circuit margin and the price band (D-44 P4); the values handed to A10 and A11 | 3, 11 | P01-S001 to P01-S108, P01-S118 to P01-S128, P01-S158 to P01-S166; INV-S06, INV-S09 |
+> | 5.B | stop, target and R:R: each formula and its inputs; direction handling; zero, negative, invalid and missing values; rounding; calculated, stored, displayed and submitted values; every entry pathway, direct, retest and resume | 3.2 to 3.8, 4.2, 4.5 | P01-S054 to P01-S082, P01-S094 to P01-S108, P01-S118 to P01-S127, P01-S160 to P01-S163; P02-S036, P02-S037, P02-S144, P02-S145, P02-S190, P02-S195 |
+> | 5.C | quantity and risk: every sizing route and formula; the risk budget, stop distance, caps, floors, available capital, score and tier, overrides; units and rounding; invalid, missing, zero-distance and extreme values; the per-trade, daily, portfolio, strategy and concentration limits; approval outputs and the handoff to A10 | 4, 5 | P02-S001 to P02-S161, P02-S189 to P02-S195; P03-S001 to P03-S120, P03-S149 to P03-S155 |
+> | 5.D | the capital and reservation lifecycle: broker cash and margin inputs; fund-manager state and calculation paths; creation, persistence, commit, release, rollback, replay and restart; the `fm_ledger` write-ahead and replay (A03 boundary); active-reservation selection, the implemented query against documented intent; invariants, drift, reconciliation, deposits and withdrawals; the quantities kept apart; the error, partial-failure and concurrency routes | 6, 7, 10 | P04-S001 to P04-S119, P04-S137 to P04-S143; P05-S001 to P05-S082, P05-S093 to P05-S095 |
+> | 5.E | the risk engine and the governor: every decision, guard, threshold and fallback; how identity, direction, tier, history and P&L reach the governor; the data sources, windows, status filters and methods of the capital metrics and the performance allocation; how allocations change, what is written, which consumer reads it; the governor and the allocator separately and together; A18 at the interface only | 5, 8, 11 | P03-S001 to P03-S120; P06-S001 to P06-S098, P06-S129 to P06-S132 |
+> | 5.F | capital drift and control interactions: event production and consumption, A01 wiring; thresholds, signs, comparisons, units, repeated readings and escalation; the A13 interface; deposits and withdrawals against unexplained differences; start-up, the 09:15 resync, live updates, failure and restart | 7.1, 7.2, 7.4, 7.6, 10, 11 | P05-S001 to P05-S023, P05-S033 to P05-S052, P05-S065 to P05-S077, P05-S093 to P05-S095 |
+> | 5.G | state, persistence, concurrency and recovery: every state transition and its persistence; locks, threads, races, idempotency, retries, transactions and ordering; every route to partial completion; whether failures are returned, logged, alerted, swallowed or defaulted; code apart from runtime | 10 (with 4.3, 5.5, 5.7, 6, 7.4) | P02-S086 to P02-S111, P02-S121; P03-S078 to P03-S084, P03-S102 to P03-S108, P03-S152, P03-S153; P04-S021 to P04-S026, P04-S047 to P04-S050, P04-S073 to P04-S076, P04-S097, P04-S099, P04-S137, P04-S138; P05-S033 to P05-S052; P06-S011, P06-S028, P06-S030 |
+> | 5.H | configuration and intent sources: every key and environment variable (names only); reads, overrides, defaults, fallbacks and hard-coded counterparts; committed, schema and code-effective values kept apart; production values UNKNOWN; every admitted intent source; conflicts side by side | 9, 12, 15.2 | P07-S001 to P07-S016, P07-S037 to P07-S047, P07-S059, P07-S060; each part's configuration section |
+> | 6.1 | A07-06, the capital metrics: the facts traced; the question put without pre-judging a defect | 8.5, 16 (A09-Q-01) | P06-S085 to P06-S098, P06-S126, P06-S131 |
+> | 6.2 | active reservations: asked only if the intended meaning stays material after the AUDIT | 6.7, 7.4, 16 (A09-Q-02) | P04-S100 to P04-S104, P04-S125; P05-S037, P05-S050; P07-S041 (EOD11) |
+> | 6.3 | the `shadow_trades` ownership: the paths and the evidence; nothing assigned | 8.4, 13.5, 16 (A09-Q-03) | P06-S079 to P06-S084, P06-S125 |
+> | 6.4 | RP-09: settled by D-44 P4; not asked | 3.1, 13.5 | P01-S036 to P01-S051, P01-S145 |
+> | 6.5 | A01-12 and C22: the A09 facts only; not asked again; status unchanged | 7.2, 13.3 | P05-S017, P05-S019, P05-S083 |
+> | 6.6 | A08-29: the entry-side facts; not asked again | 3.5, 13.5 | P01-S133, P01-S149 |
+> | 6.7 | A06-09: OPEN; not asked (D-44 P2) | 3.7, 13.3 | P01-S109 to P01-S117; P07-S029 |
+> | 6.8 | the boundary in A06's processor: decided by D-44 P1 | 1.2, 14 | INV-S06 |
+> | 6.9 | IC-011 and XS-17: D-44 P3; the earlier owner cells unchanged; IC-011 not closed | 1.2, 8.2, 13.5 | P06-S035 to P06-S037, P06-S115, P06-S122 |
+> | 6.10 | A07-33: cited only; A09's own governor and capital-metrics reads traced | 8.1, 8.5, 13.3 | P06-S017, P06-S019, P06-S094, P06-S112, P06-S114 |
+> | 6 (closing) | any further intent question from the AUDIT: evidence-based, grouped, without a preselected answer, reviewed by ChatGPT first | 16 | section 16's preface |
+> | The checks the AUDIT is to make | the points for the AUDIT and what cannot be established | 15 | every part's points for the AUDIT (P01 section 11.2, P02-S177 to P02-S187, P03-S139 to P03-S147, P04 section 12.2, P05 section 9.2, P06-S119 to P06-S127, P07-S056) |
+
+### STUDY 2 (A09 in brief)
+
+CONFIRMED, with these corrections:
+- **2-1 (minor, completeness of a FACT).** Under "The capital lifecycle", second bullet. The sentence omits Phase 2, so a reader could take the total to be broker net minus the day's P&L.
+  - Old: "FACT: at boot the fund manager is seeded with broker net minus the day's realized P&L, replays only the OPEN and PARTIAL trades' RESERVE and COMMIT rows, adds the positional carry and checks the invariant once; a failure exits with code 3 and leaves a hard kill for the rest of the day (P05-S002 to P05-S004, P05-S034, P05-S047; P05-S095, added at check)."
+  - New: "FACT: at boot the fund manager is seeded with broker net minus the day's realized P&L, replays only the OPEN and PARTIAL trades' RESERVE and COMMIT rows, adds the positional carry, adds the day's realized P&L back and checks the invariant once, so that after every live boot the total is broker net plus the positional carry; a failure exits with code 3 and leaves a hard kill for the rest of the day (P05-S002 to P05-S004, P05-S008, corrected at check, P05-S034, P05-S045, P05-S047; P05-S095, added at check)."
+- **2-2 (minor).** Under "Strategy allocation". The tier weight is not 1.0, and "the governor is built" cites no wiring statement.
+  - Old: "(P06-S010, P06-S011, P06-S017, P06-S019, P06-S028)". New: "(P06-S010, P06-S011, P06-S017, P06-S019, P06-S028, P06-S035, P06-S037)".
+  - Old: "so every sizing weight is 1.0". New: "so every performance weight passed to the sizer is 1.0".
+- **2-3 (minor; P06-S044 and P07-S024 say that no route adds a new gate entry and that the rows rehydrated from `gate_state` can still reach the path).** Under "What is built".
+  - Old: "the gate path fed by nothing". New: "the gate path fed only by rows rehydrated from `gate_state` (no route adds a new entry)".
+  - Old: "P06-S044, P06-S061, P06-S080;". New: "P06-S044, P06-S061, P06-S080; P07-S024;".
+- **2-4 (minor, pointers).** Under "Risk".
+  - Old: "(P03-S033, P03-S068, P03-S086, P03-S093 to P03-S096)". New: "(P03-S033, P03-S068, P03-S086, P03-S088, corrected at check, P03-S093 to P03-S096, P03-S102)". These add the caps 2 and 3 and `portfolio_lock`.
+- **2-5 (minor, pointer).** Under "Records".
+  - Old: "(sections 13 and 14; P07-S032 to P07-S036; P02-S183, P03-S145)". New: "(sections 13 and 14; P07-S032 to P07-S036; P06-S125; P02-S183, P03-S145)".
 
 ## 2. The evidence files
 

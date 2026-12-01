@@ -1,6 +1,6 @@
 # A09 evidence: the 76 inherited owner-row items, the 22 Open Issues Register entries naming A09, and the related records
 
-**Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
+**Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); checked by the assembly checker and independently by Claude, 01-Dec-2026; for ChatGPT's review (Document 04, section 4, step 5); not approved by Rama
 **Date:** 2026-12-01
 **Revision history:** First version, 2026-12-01: built by the read-only assembly helper, by script, from section 3 of the P07 evidence file (`A09_CONFIGURATION_AND_CROSS_TOPIC_ITEMS_2026-12-01.md`, statements P07-S032 to P07-S036 and Tables 3.1 to 3.3, with the P07 check's corrections applied there) and from P07-S058 (added at the P07 check); the rows are regrouped by source topic and copied cell for cell; nothing here adds a fact. Assembled on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:43 (IST): the Check cells of A01 C36d, A03 R-05, A06-09 and A02 F-20 are changed as in the P07 evidence file's Tables 3.1 to 3.3, with which the rows stay identical, and the last sentence of the section 3 preface, which explained the A06-09 row's reference to a check note, is removed.
 **Purpose and scope:** Lists, for the A09 STUDY's section 13, (A) the 76 items that the approved A01 to A08 RECONCILED TOPIC RECORDS hand to A09 in their A09 owner rows (A01 7, A02 5, A03 21, A04 9, A05 4, A06 11, A07 16, A08 3; Topic Completion Register, entry A09, Scope; D-44), (B) the 22 Open Issues Register entries that name A09 (19 in their Owner field, 3 in other fields; Topic Completion Register, entry A09, Open issues), and (C) the related records that name or touch A09 code without being in an A09 owner row. For each it gives the source location and the A09 part statements that record A09's side ("Primary"), the statements those cite ("Supporting"), the cited statements corrected at their part's check and the statements added at a check that bear on the item ("CHECK"), and other part statements naming it. Every ID, owner, classification, treatment and status stays as its record states it (D-44); nothing is re-owned, reclassified, re-treated or answered; A06-09 stays OPEN (D-44 P2); A08-29 is not answered; A01-12 is recorded as facts only; whether the shadow engine and `shadow_trades` are recorded under A09 or A18 stays an OPEN QUESTION (A03 H-49).
@@ -20,7 +20,7 @@ Items: C22, C27, C29, C36d, B-22, M-11, M-28.
 
 | Item | Owner row | Primary (A09 side) | Supporting | CHECK | Other part statements naming it |
 |---|---|---|---|---|---|
-| A01 C22 | A01 RTR L305 | P05-S083 | P05-S008 to P05-S021, P05-S069 to P05-S071, P05-S075 | P05-S008 CORRECTED, P05-S015 CORRECTED | — |
+| A01 C22 | A01 RTR L305 | P05-S083 | P05-S008 to P05-S021, P05-S069 to P05-S071, P05-S075 | P05-S008 CORRECTED, P05-S015 CORRECTED | P05-S096, P05-S100 (added at check) |
 | A01 C27 | A01 RTR L305 | P05-S083, P05-S085 | P04-S096, P04-S126 | P04-S096 CORRECTED; P04-S137, P04-S138 (added at the P04 check) | — |
 | A01 C29 | A01 RTR L305 | P05-S083 | P05-S016, P05-S047, P05-S068 to P05-S069, P05-S076 | none CORRECTED | — |
 | A01 C36d | A01 RTR L305 | P01-S137, P03-S121 | P01-S035, P03-S013, P03-S093, P03-S101, P03-S113, P03-S115 | none CORRECTED; P01-S035 (`_safe_tick` falls back to `DEFAULT_TICK`) | P03-S135 |
@@ -49,9 +49,9 @@ Items: D-14, H-04, H-10, H-49, P-07, P-11, P-12, P-13, P-14, P-28, Q-06, Q-18, Q
 | A03 D-14 | A03 RTR L406 | P05-S084 | P04-S096, P04-S126 | P04-S096 CORRECTED; P04-S138 (added at the P04 check) | P05-S083 |
 | A03 H-04 | A03 RTR L406 | P04-S121, P05-S083 | P04-S120, P05-S024, P05-S027, P05-S032 | none CORRECTED | P05-S048, P06-S082 (added at check) |
 | A03 H-10 | A03 RTR L406 | P06-S106 | P04-S120, P06-S068, P06-S071, P06-S079 to P06-S080, P06-S127 | none CORRECTED | P06-S124, P06-S082 (added at check) |
-| A03 H-49 | A03 RTR L406 | P06-S105 | P06-S066, P06-S071, P06-S075 to P06-S084, P06-S125 | none CORRECTED | P06-S108 (added at check) |
+| A03 H-49 | A03 RTR L406 | P06-S105 | P06-S066, P06-S071, P06-S075 to P06-S084, P06-S125 | none CORRECTED | P06-S108, P06-S135 (added at check) |
 | A03 P-07 | A03 RTR L406 | P03-S122, P03-S130 | P03-S024, P03-S041 to P03-S042, P03-S049, P03-S066, P03-S090, P03-S095, P03-S108 | P03-S024 CORRECTED | P03-S135 |
-| A03 P-11 | A03 RTR L406 | P04-S122 to P04-S124 | P04-S120, P04-S028 | P04-S124 CORRECTED | P04-S099, P04-S102 |
+| A03 P-11 | A03 RTR L406 | P04-S122 to P04-S124 | P04-S120, P04-S028 | P04-S124 CORRECTED | P04-S099, P04-S102; P04-S144 (added at check) |
 | A03 P-12 | A03 RTR L406 | P03-S123, P04-S120 | P03-S027, P03-S103, P03-S105, P04-S024, P04-S096 | P04-S096 CORRECTED | P03-S135, P03-S141 |
 | A03 P-13 | A03 RTR L406 | P03-S124 | P03-S024, P03-S027, P03-S042, P03-S049, P03-S069, P03-S104 | P03-S024 CORRECTED | P03-S135, P03-S141 |
 | A03 P-14 | A03 RTR L406 | P03-S125 | P03-S007, P03-S028, P03-S060, P03-S074 to P03-S076 | P03-S125 CORRECTED | P03-S135 |

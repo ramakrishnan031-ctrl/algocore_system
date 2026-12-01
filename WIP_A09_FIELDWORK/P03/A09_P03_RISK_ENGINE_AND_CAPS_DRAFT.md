@@ -215,3 +215,153 @@ when check 1 (KILL_SWITCH) would have rejected it, because the limits are resolv
 reached, is in section 5. Evidence: `capital/risk_engine.py` L222 to L231, L316 to L343.
 
 <!-- END OF SECTION 1 -->
+
+---
+
+## 2. `approve` and `_approve`: inputs and reads
+
+### 2.1 The entry point and the arguments
+
+**P03-S020** — FACT. `approve(self, *args, **kwargs)` passes its arguments unchanged to `_approve`, increments
+`_fx_verdict` after `_approve` returns, and returns the result; an exception raised inside `_approve` propagates
+without the increment. Its docstring says "`_approve` returns via the reject() closure at five sites plus the final
+approval; all funnel here". INTERPRETATION: the count is stale (twelve `return reject(` sites in `_run_checks`,
+P03-S006); no behavioural effect, since every verdict passes through `approve`. Evidence: `capital/risk_engine.py`
+L248 to L256, L506 to L803.
+
+**P03-S021** — FACT. `_approve(self, symbol, side, intent, sizing_result, signal_id, processor_in_flight_count=0)`.
+Use of each argument: `symbol` for the sector lookup, the duplicate and direction reads and the observe-mode log;
+`side` only in check 9 (and the INFO log); `intent` and `signal_id` only in the INFO log (L409 to L411); `sizing_result`
+as in P03-S035; `processor_in_flight_count` only in check 4's intraday branch (L585, L616). INTERPRETATION: the
+engine decides the book from `sizing_result.bucket`, not from `intent` (P03-S036). Evidence: `capital/risk_engine.py`
+L258 to L266, L293 to L416 (text search for `intent`: L262, L277, L409, L411 and comments).
+
+**P03-S022** — FACT. The docstring of `processor_in_flight_count` says: "FIX-018 TOCTOU fix. Number of signals currently
+in the signal_processor pipeline (between approve() and DB insert). Added to DB in_flight_count when checking
+max_open_positions to prevent race." The code adds it to `active_count` (OPEN, PARTIAL and PENDING_FILL), not to the
+PENDING_FILL count, and only on the intraday branch of check 4; the delivery branch does not use it. INTERPRETATION:
+the docstring predates Bug E (the single `active_count` query, 2026-06-15 per its comment) and the delivery branch.
+Evidence: `capital/risk_engine.py` L283 to L286, L298 to L303, L564 to L585.
+
+### 2.2 The reads made before the checks
+
+**P03-S023** — FACT. `today = now_ist().date().isoformat()` is read once at the start (RE16: "Date read once per
+approve() call"); every date-scoped store read of the engine uses it. `get_snapshot()` reads the clock again inside the
+fund manager for `daily_realized_pnl` (`capital/fund_manager.py` L1598), and the processor's direction rule reads its
+own date (P03-S069). INTERPRETATION: within one admission, three clock reads in three places decide the day key; they
+can differ only across a midnight boundary. Evidence: `capital/risk_engine.py` L37 to L38, L292 to L293, L306, L310,
+L320, L349; `capital/fund_manager.py` L1596 to L1599; `signals/signal_processor.py` L840.
+
+**P03-S024** — FACT. The reads in `_approve`, in order (store methods are A03's; interface only):
+
+| Line | Call | What it returns (SQL at the baseline) | Statuses counted | Day key | Used by |
+|---|---|---|---|---|---|
+| L296 | `self._fm.get_snapshot()` | frozen `CapitalSnapshot`; the engine reads `total`, `intraday_avail`, `positional_avail`, `daily_realized_pnl` | n/a | `daily_realized_pnl` for the fund manager's own date | checks 3, 7, 8; snapshot |
+| L303 | `count_active_positions()` | `COUNT(*) FROM trades` | OPEN, PARTIAL, PENDING_FILL | none | check 4 (intraday) |
+| L304 | `count_open_positions()` | `COUNT(*) FROM trades` | OPEN, PARTIAL | none | check 4 (intraday); snapshot |
+| L305 | `count_in_flight_orders()` | `COUNT(*) FROM trades` | PENDING_FILL | none | snapshot only |
+| L306 | `count_trades_today(today)` | `COUNT(*) FROM trades` | `_EXECUTED_TRADE_STATUSES`: PENDING_FILL, OPEN, PARTIAL, EXITING, CLOSED, CLOSED_MANUAL | `SUBSTR(created_at,1,10) = today` | check 5 (intraday); snapshot |
+| L310 | `count_settled_trades_today(today)` | `COUNT(*) FROM trades` | `_SETTLED_TRADE_STATUSES`: OPEN, PARTIAL, EXITING, CLOSED, CLOSED_MANUAL | `SUBSTR(created_at,1,10) = today` | check 5 (intraday) |
+| L317 to L318 | `count_open_delivery_positions()` (delivery entry only; else 0) | `COUNT(DISTINCT t.trade_id)` over `trades` JOIN `orders` on `leg='ENTRY' AND product='CNC'` | OPEN, PARTIAL, PENDING_FILL | none | check 4 (delivery) |
+| L319 to L320 | `count_daily_delivery_trades(today)` (delivery entry only; else 0) | as above | executed set | `SUBSTR(t.created_at,1,10) = today` | check 5 (delivery) |
+| L349 | `recent_trade_pnls(max_consecutive_losses + 1, today=today)` | `net_pnl` of the most recently closed trades, newest first, `net_pnl IS NOT NULL` | CLOSED, CLOSED_MANUAL | `SUBSTR(exit_time,1,10) = today` | check 6 |
+| L354 | `sector_exposure(sector)` | `COALESCE(SUM(margin_reserved),0.0) FROM trades WHERE sector = ?` | PENDING_FILL, OPEN, PARTIAL (default) | none | check 8 (floor); snapshot |
+| L358 (L460) | `_effective_sector_margin(...)` -> `get_live_reservations()` and `sector_exposure(sector, statuses=("OPEN","PARTIAL"))` | in-memory reservations plus trade rows | OPEN, PARTIAL | none | check 8 |
+| L361 | `has_active_position(symbol)` | `COUNT(*) FROM trades WHERE symbol = ?` | PENDING_FILL, OPEN, PARTIAL | none | check 10 |
+| L364 | `get_active_position_direction(symbol)` | `direction FROM trades WHERE symbol = ? ... LIMIT 1` (no ORDER BY) | PENDING_FILL, OPEN, PARTIAL | none | check 9 |
+| L368 to L369 | `self._ks.is_active()` (when injected) | `True` in SOFT_KILL or HARD_KILL (default scope "entry") | n/a | n/a | check 1; snapshot |
+
+Evidence: `capital/risk_engine.py` L296 to L369; `core/state_store.py` L618 to L656, L734 to L756, L831 to L853, L867
+to L893, L909 to L1009; `capital/fund_manager.py` L1591 to L1613; `capital/kill_switch.py` L510 to L526.
+
+**P03-S025** — FACT. The Bug E comment says the two separate reads (`count_open_positions`,
+`count_in_flight_orders`) "are kept only for the observability snapshot below". `open_count` is also an input to
+check 4's authoritative total and its reject text (FIX-185, L607, L615); `in_flight_count` is used only in the
+snapshot (it is passed to `_run_checks`, whose `in_flight_count` parameter is never read). INTERPRETATION: the comment
+holds for `in_flight_count` and no longer for `open_count`. Evidence: `capital/risk_engine.py` L298 to L305, L381 to
+L382, L394, L478, L607, L615 (text search inside L470 to L803: `in_flight_count` only at L478).
+
+**P03-S026** — FACT. `is_delivery_entry = sizing_result.bucket == "positional"`. Its comment says that for an
+intraday entry "and ALWAYS while force_intraday_only coerces every strategy to INTRADAY — this guard is False, so ZERO
+extra DB queries hit the hot intraday path". The four per-book limits are resolved once, before the checks
+(P03-S019). Evidence: `capital/risk_engine.py` L312 to L343.
+
+**P03-S027** — FACT. Three fund-manager reads happen inside `_run_checks`, after the snapshot and only when the
+earlier checks have passed: `count_live_reservations()` in check 4's intraday branch (L605 to L606) and again in check
+5's intraday branch (L660 to L661), both through `getattr(..., None)` with 0 when absent; and
+`get_unrealized_mtm_status()` in check 7 (L695), called directly. The `_approve` docstring says it "Reads fund_manager
+snapshot and state_store queries once at the start for consistency (RE11, RE16)"; RE11 says "all reads happen in
+approve() body". INTERPRETATION: the statement holds for the snapshot and the store queries; the reservation count
+and the MTM status are read later, but each takes the fund manager's `_lock`, which is the `portfolio_lock` the
+callers hold around `approve` (section 7), so another thread cannot change the reservations or the MTM dict between
+these reads. The trade rows can still change between the separate store reads, because the store writes of the
+placer and the order monitor do not take that lock (A03 P-13's subject, section 10). Evidence:
+`capital/risk_engine.py` L31 to L32, L268 to L272, L605 to L606, L660 to L661, L695; `capital/fund_manager.py` L427
+to L443, L1562 to L1576, L1615 to L1625, L1660 to L1672.
+
+**P03-S028** — FACT. Sector inputs: `sector = self._resolve_sector(symbol)` (section 4); `existing_sector_margin =
+self._store.sector_exposure(sector)` ("DB truth (trade rows only)"); `effective_sector_margin =
+self._effective_sector_margin(sector, existing_sector_margin)` (section 4), with the comment "The snapshot's sector_pct
+below intentionally keeps DB truth (reporting unchanged); ONLY the gate consumes the effective (hardened) value."
+Evidence: `capital/risk_engine.py` L352 to L358.
+
+**P03-S029** — FACT. `kill_active` is `False` unless a kill switch is injected, then `bool(self._ks.is_active())`;
+`is_active(intent="entry")` returns `True` for SOFT_KILL or HARD_KILL and raises `ValueError` only for an unknown
+scope string, which the engine never passes. The kill switch's states and transitions are A13's. Evidence:
+`capital/risk_engine.py` L366 to L369; `capital/kill_switch.py` L510 to L526.
+
+**P03-S030** — FACT. `sector_pct = existing_sector_margin / snap.total if snap.total > 0 else 0.0`: a fraction of total
+capital computed from the DB-truth figure, not from the hardened one; it goes into the snapshot and into the
+observe-mode log (multiplied by 100). Evidence: `capital/risk_engine.py` L371 to L375, L385, L759.
+
+**P03-S031** — FACT. The snapshot dict: `available_intraday` = `snap.intraday_avail`; `available_positional` =
+`snap.positional_avail`; `open_count` = OPEN and PARTIAL rows; `in_flight_count` = PENDING_FILL rows; `daily_trades_count`
+= `count_trades_today`; `daily_realized_pnl` = `snap.daily_realized_pnl`; `sector_exposure_pct` = `sector_pct`;
+`consecutive_losses` = the streak; `kill_switch_active` = `kill_active`. INTERPRETATION: the snapshot does not hold the
+values that checks 4, 5 and 8 decide on (`active_count`, the processor's in-flight count, the live reservations,
+`settled_today`, the delivery counts, the effective sector margin); its `in_flight_count` is the database PENDING_FILL
+count, not the processor's counter; since no caller reads the snapshot (P03-S007), this affects only a reader of a
+returned result. Evidence: `capital/risk_engine.py` L377 to L388.
+
+**P03-S032** — FACT. `_run_checks` receives, positionally, `checks_run`, `snapshot`, `snap`, `sizing_result`,
+`active_count`, `open_count`, `in_flight_count`, `daily_count`, `settled_today`, `consec`, `effective_sector_margin`,
+`has_dup`, `kill_active`, `processor_in_flight_count`, `symbol`, `side`, `active_direction`, `open_delivery_count`,
+`daily_delivery_count`, then `sector` by keyword and four keyword-only limits without defaults (`eff_daily_loss_pct`,
+`eff_max_sector_pct`, `eff_max_open_delivery`, `eff_max_daily_delivery`), whose comment says they are "deliberately
+not defaulted to the global values, because a default here would quietly reinstate the inheritance this build exists
+to remove". `open_delivery_count`, `daily_delivery_count` and `sector` have defaults (0, 0, "UNKNOWN") that the only
+caller always overrides. Evidence: `capital/risk_engine.py` L391 to L405, L470 to L503.
+
+**P03-S033** — FACT. The check order in the code is: 1 KILL_SWITCH (only with a kill switch), 2 SIZING_VALID, 3
+CAPITAL, 4 OPEN_POSITIONS, 5 DAILY_TRADES, 6 CONSECUTIVE_LOSSES, 7 DAILY_LOSS, 8 SECTOR_EXPOSURE, 9 CONTRARY_POSITION,
+10 DUPLICATE_SYMBOL, short-circuiting on the first failure. This is the order RE5 lists ("10 checks, short-circuit on
+first fail"); the brief lists the same ten names in another order, and no other check exists in the engine.
+Evidence: `capital/risk_engine.py` L20 to L23, L515 to L803.
+
+**P03-S034** — FACT. After `_run_checks` returns, every call logs at INFO "risk_engine.approve signal_id=%s symbol=%s
+side=%s intent=%s approved=%s failed_check=%s checks_run=%d margin=%.2f" with `failed_check or "none"`,
+`len(checks_run)` and `sizing_result.margin_required` (RE12). Nothing is logged at this point when `_approve` raises.
+Evidence: `capital/risk_engine.py` L33, L407 to L414.
+
+### 2.3 What the engine reads from the sizer's result
+
+**P03-S035** — FACT. The engine reads four `SizingResult` fields: `success` (check 2, L523), `reason` (check 2's reject
+text, L526), `bucket` (five code reads: L316, L533, L539, L564, L652) and `margin_required` (four reads: L413, L536,
+L540, L737). It does not read `qty`, `risk_amount`, `constraint` or `breakdown` (as P02-S144, corrected by its CHECK,
+records). RE2 says the engine "Uses SizingResult.margin_required and SizingResult.risk_amount directly", and the
+`_approve` docstring says the result "Contains the margin_required and risk_amount that will be used".
+INTERPRETATION: no check uses the trade's rupee risk; the RE2 statement about `risk_amount` does not describe the code.
+Evidence: `capital/risk_engine.py` L12 to L13, L278 to L281, lines cited (text search for `sizing_result.`).
+
+**P03-S036** — FACT. The sizer's `bucket` decides the book in three slightly different tests: `is_delivery_entry`
+(and so the per-book limits, checks 7 and 8) and the delivery branches of checks 4 and 5 are taken only for exactly
+"positional"; check 3 uses `intraday_avail` only for exactly "intraday" and `positional_avail` for any other value.
+The sizer produces only "intraday" (intents INTRADAY, COVER_ORDER, BRACKET_ORDER) or "positional" (DELIVERY)
+(P02-S005, P02-S118). INTERPRETATION: with the sizer's two values the tests agree; a third value would be gated as
+positional by check 3 and as intraday by the others, which the sizer cannot produce. The fund manager decides the
+reservation's bucket from its own intent sets (`_bucket_for_intent`), and the processor's direction rule from the
+fund manager's sets (P03-S066); the three agree at the baseline. Evidence: `capital/risk_engine.py` L316, L531 to
+L535, L564, L652; `capital/fund_manager.py` L100 to L101, L2337 to L2342; `capital/position_sizer.py` L52 to L54,
+L356.
+
+<!-- END OF SECTION 2 -->

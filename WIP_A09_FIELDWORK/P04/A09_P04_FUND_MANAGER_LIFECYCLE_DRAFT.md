@@ -155,3 +155,167 @@ R:R, sizing, risk and capital allocation).
   unknown intents. Evidence: the lines named.
 
 <!-- END OF SECTION 1 -->
+
+## 2. The constructor, the lock, the ledger write and the buckets
+
+### 2.1 Constructor parameters, defaults and validation
+
+- **P04-S015** | FACT | `FundManager.__init__` (L294-310) takes `state_store`, `bus`, `logger` and the keyword
+  defaults `intraday_bucket_pct=0.70`, `positional_bucket_pct=0.30`, `daily_loss_limit_pct=0.03`,
+  `leverage_map=None`, `on_daily_loss_breach=None`, `on_critical_failure=None`, `kill_switch=None`,
+  `slm_margin_buffer_pct=0.05` (FIX-090). Evidence: L294-310.
+- **P04-S016** | FACT | A `None` leverage map becomes `{"INTRADAY": 5.0, "COVER_ORDER": 6.0, "DELIVERY": 1.0,
+  "BRACKET_ORDER": 5.0}` (L312-318). The map is stored as a shallow copy, `dict(leverage_map)` (L340), so a later
+  change to the caller's dict does not reach the fund manager; `main.py` passes the same dict object to the fund
+  manager and the sizer, which copies it too (P02-S119). Evidence: the lines named.
+- **P04-S017** | FACT | Validation (FM12): a map missing any of the four intents raises `ValueError` (L319-323); a
+  bucket pair whose sum differs from 1.0 by more than 1e-9 raises `ValueError` (L324-328); a
+  `daily_loss_limit_pct` outside `(0, 1]` raises `ValueError` (L329-332). FM12 (P04-S002) holds as stated.
+  Evidence: the lines named.
+- **P04-S018** | FACT, INTERPRETATION | FACT: not validated by the constructor: the leverage values (zero, negative or
+  non-finite values are accepted here; the loader bounds them, section 10), extra keys in the map, the sign or range
+  of each bucket percentage (only their sum is tested), and `slm_margin_buffer_pct` (any number, including a negative
+  one). INTERPRETATION: a leverage of 0 would make `required_margin` raise `ZeroDivisionError` inside `reserve`, and a
+  negative buffer would reserve less than the margin; neither is reachable through `main.py` at the committed files
+  (the loader's bounds; the buffer not passed, P04-S020). Evidence: L311-341; `core/config_loader.py` L292-322,
+  L382-409.
+- **P04-S019** | FACT | The constructor stores its arguments (L334-344), resolves five telemetry counters
+  (`fund_manager`, `fm.daily_loss_post_trade`, `fm.invariant_violation`, `fm.bucket_overflow`, `fm.commit_hard_kill`;
+  L348-352), creates `self._lock = threading.RLock()` (L354), sets a per-instance session id `"fm_" +
+  uuid4().hex[:12]` that is logged (L358-362) and stamped on every ledger row (L2566), zeroes the total and the six
+  bucket fields (L365-375) and the two carry fields (L397-398, part P05), sets `_initialized = False` (L401), an empty
+  `_reservations` dict (L404), an empty `_commit_claims` set (L412) and the three MTM fields (L420-422). `self._bus` is
+  used only by `sync_from_broker` (L1532, part P05): no lifecycle method publishes an event. Evidence: the lines
+  named; text search for `self._bus`.
+- **P04-S020** | FACT | Interface (A01's wiring): `main.py` L2718-2736 passes `state_store`, `bus`, `logger`, the
+  effective bucket pair (P04-S007), `daily_loss_limit_pct=app_config.system.risk.daily_loss_limit_pct`, the
+  `leverage_map` built from `capital.leverage_map` (L2677-2683), `on_daily_loss_breach=_make_daily_loss_cb(...)` and
+  `kill_switch`; it passes neither `on_critical_failure` (so `self._on_critical` is `None`; the two other
+  `on_critical_failure=` arguments in `main.py`, L2930 and L3006, belong to other constructors) nor
+  `slm_margin_buffer_pct` (the default 0.05 applies; A02 K-08). Evidence: the lines named.
+
+### 2.2 The lock
+
+- **P04-S021** | FACT, HISTORICAL | FACT: one re-entrant lock, `self._lock` (L354); the property `portfolio_lock`
+  returns that same object (L426-443). HISTORICAL: its docstring says `signal_processor` wraps `RiskEngine.approve` and
+  `FundManager.reserve` in `with fm.portfolio_lock:` so that two concurrent signals cannot both pass approval and both
+  reserve, and that, being an RLock, `reserve()`/`release()` "can be called by code holding portfolio_lock without
+  deadlock" (L428-442). The callers' use of it is A06's and A18's sequencing (P02-S121; section 9). Evidence: the
+  lines named.
+- **P04-S022** | FACT | Every public method except the method `required_margin` (L497-519) and
+  `today_realized_pnl_carryover` (L1938-1965, part P05) takes `self._lock` for its body: `initialize` L456, `reserve`
+  L540, `release` L648, `release_slm_buffer` L703, `top_up_reservation` L810 (after its `additional_margin <= 0` test
+  outside the lock, L807-808), `commit_to_used` L933, `commit_adopted_entry` L1099 and L1141, `restore_adopted_reservation`
+  L1154, `release_adopted_reservation` L1191, `release_used` L1261 (after its direction test outside the lock,
+  L1256-1260), `sync_from_broker` L1420, `get_live_reservations` L1559, `count_live_reservations` L1575,
+  `count_live_reservations_for_strategy` L1588, `get_snapshot` L1596, the six MTM methods L1624, L1634, L1645, L1656,
+  L1665, L1681, `reset_daily_pnl` L1693, `rehydrate_from_open_trades` L1767. The private helpers `_write_ledger`,
+  `_check_invariant`, `_apply_*`, `_restore_reserve_from_ledger` and the bucket helpers are reached only with the lock
+  held. Evidence: the lines named.
+- **P04-S023** | FACT | Two methods release the lock on purpose between a guard step and the mutation:
+  `commit_adopted_entry` (guard, restore and claim under the lock, L1099-1128; `commit_to_used` outside it, L1133-1134;
+  the claim released under the lock in a `finally`, L1135-1142) and `release_adopted_reservation` (resolve and restore
+  under the lock, L1191-1200; `release()` outside it, L1201-1202, with no claim). Their comments give the reason: the
+  hard-kill path that `commit_to_used` may take must not run under the capital lock (C.1, L1129-1132, L1201).
+  Evidence: the lines named.
+- **P04-S024** | FACT, INTERPRETATION | FACT: inside the lock the methods also perform database I/O: every mutator's
+  `_write_ledger` transaction (`BEGIN IMMEDIATE`, `core/state_store.py` L531); the reads in `get_snapshot` (L1599),
+  `release_used` (L1275 through `_committed_release_margin`, L1397; L1346), `commit_adopted_entry` (L1105 `_commit_exists`,
+  L1112 `_restore_reserve_from_ledger`), `restore_adopted_reservation` (L1156), `release_adopted_reservation`
+  (L1193-1199) and `reset_daily_pnl` (L1697, then its write); and `release_used` calls the `on_daily_loss_breach`
+  callback inside the lock (L1356-1361; P04-S097). INTERPRETATION: FM5 (P04-S002) holds in the sense that one RLock
+  guards every capital mutation; the lock's hold time includes these database waits (A03 P-12, UNKNOWN, A03's record
+  unchanged) and, on a breach, the whole callback. Evidence: the lines named.
+
+### 2.3 The invariant call and the violation route (contract only; the invariant itself is part P05's)
+
+- **P04-S025** | FACT | Each bucket-changing public method calls `_check_invariant(mutation_type, context_id)` after
+  its ledger write and its in-memory mutation, still under the lock: `reserve` L616 ("reserve", rid),
+  `release` L677, `release_slm_buffer` L760, `top_up_reservation` L873 ("TOP_UP"), `commit_to_used` L978,
+  `restore_adopted_reservation` L1162, `release_used` L1331 ("release_used", symbol); `commit_adopted_entry` and
+  `release_adopted_reservation` reach it through `commit_to_used` and `release()`. `initialize` (L456-495) and
+  `reset_daily_pnl` (L1693-1716) make no call; neither changes a reservation or a used amount. Evidence: the lines
+  named.
+- **P04-S026** | FACT, INTERPRETATION | FACT (C.1): a `CapitalInvariantViolation` is captured inside the lock and
+  `_handle_invariant_violation` (kill switch `hard_kill`, then the `on_critical_failure` callback, each in its own
+  `try`; L2473-2516) runs after the lock is released, then the exception is re-raised: `reserve` L615-634, `release`
+  L676-686, `release_slm_buffer` L759-769, `top_up_reservation` L872-891, `restore_adopted_reservation` L1161-1169,
+  `release_used` L1330-1373; `commit_to_used` does the same in its outer `except` (L994-995). Nothing is rolled back:
+  the ledger row stays committed and the in-memory mutation stays applied. INTERPRETATION: FM2's "Checked inside
+  EVERY mutation before commit" (P04-S002) holds for the in-memory state only after the ledger transaction has
+  committed, not before it; after a violation in `reserve` the new reservation stays in `_reservations` while the
+  caller receives the exception instead of its ID (P04-S041). With `main.py`'s wiring the kill switch is set and the
+  critical callback is `None` (P04-S020). Evidence: the lines named.
+
+### 2.4 The ledger write (FM10, BL-5)
+
+- **P04-S027** | FACT | `_write_ledger` (L2520-2574) inserts one `fm_ledger` row of fifteen columns (`ts`,
+  `entry_type`, `amount`, `bucket`, `balance_before`, `balance_after`, `signal_id`, `reservation_id`, `reason`,
+  `session_id`, `direction`, `trade_id`, `margin_delta`, `pnl_delta`, `costs`) inside `self._store.transaction()`;
+  the telemetry count follows the commit (L2571); any exception is logged and re-raised (L2572-2574). The schema's
+  CHECK admits eight entry types: INIT, RESERVE, RELEASE, COMMIT, RELEASE_USED, SYNC, RESET_PNL, TOP_UP
+  (`core/schema.sql` L518-541, CHECK L521-523), and all eight are written by the fund manager (L470, L586, L660,
+  L729, L840, L956, L1302, L1440, L1704). Evidence: the lines named.
+- **P04-S028** | FACT | FM10 (P04-S002) holds for every public mutator: the ledger row is written before the
+  in-memory change (INIT L468 then L477; RESERVE L584 then L600; RELEASE L658 then L673; buffer RELEASE L727 then
+  L740; TOP_UP L838 then L852; COMMIT L954 then L972; RELEASE_USED L1300 then L1323; SYNC L1438 then L1449; RESET_PNL
+  L1702, no in-memory change), and an exception from the INSERT leaves memory unchanged. The two restore paths
+  (`_restore_reserve_from_ledger`, L2237-2307, and the replay, part P05) re-apply an existing RESERVE row and write
+  none, by design (L2246-2248). Evidence: the lines named.
+- **P04-S029** | FACT | The rows the lifecycle methods write (amount, bucket and balances as computed in each
+  method; "—" = not passed, so NULL or the 0.0 default):
+
+| Entry type (method, lines) | `amount` | `bucket` | `balance_before` → `balance_after` | `signal_id` | `reservation_id` | `reason` | `direction`, `trade_id` | `margin_delta` | `pnl_delta` | `costs` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| INIT (`initialize`, L468-476) | +balance | both | 0.0 → balance | — | — | `initialize with broker_balance=<b>` | — | 0.0 | 0.0 | 0.0 |
+| RESERVE (`reserve`, L584-595) | +total margin | intent's bucket | availability → availability − total | caller's | new rid | `<symbol> qty=<q> @ <price> intent=<i> (base=<m> buffer=<b>)` | — | +total margin | 0.0 | 0.0 |
+| RELEASE (`release`, L658-669) | −reservation margin | reservation's | availability → + margin | reservation's | rid | caller's reason, else `released` | — | −margin | 0.0 | 0.0 |
+| RELEASE (`release_slm_buffer`, L727-737) | +buffer | reservation's | availability → + buffer | — | rid | caller's reason, else `SL-M buffer released` | — | −buffer | 0.0 | 0.0 |
+| TOP_UP (`top_up_reservation`, L838-849) | +additional | reservation's | availability → − additional | reservation's | rid | caller's reason, else `price drift top-up` | — | +additional | 0.0 | 0.0 |
+| COMMIT (`commit_to_used`, L954-968) | +actual margin | reservation's | availability → + excess | reservation's | rid | `fill: qty=<q> price=<p> excess_returned=<x>` | — | 0.0 | 0.0 | 0.0 |
+| RELEASE_USED (`release_used`, L1300-1320) | −released margin | caller's intent's bucket | availability → + margin + net P&L | — | — | `<symbol> exit: qty=<q> price=<p> pnl=<n> costs=<c>` | direction, trade_id | −margin | net P&L | costs |
+| RESET_PNL (`reset_daily_pnl`, L1702-1711) | 0.0 | both | day's net P&L → 0.0 | — | — | `EOD reset: previous pnl=<n>` | — | 0.0 | −day's net P&L | 0.0 |
+
+  (SYNC, L1438-1446, is part P05's.) Evidence: the lines named.
+- **P04-S030** | FACT, INTERPRETATION | FACT: against the schema's column comments: `amount` "positive = into
+  reserved/used; negative = release" (`core/schema.sql` L524), but the buffer release writes a positive amount (L730)
+  while `release` writes a negative one (L661); `balance_before`/`balance_after` "available before/after mutation
+  (bucket-scoped)" (L526-527), but INIT and SYNC write totals and RESET_PNL writes the day's P&L and 0.0 (L1706-1707);
+  `trade_id` "set on COMMIT/RELEASE_USED when known" (L533), but `commit_to_used` passes no `trade_id` (L954-968), so
+  every COMMIT row has a NULL `trade_id` and the store reaches it through `trades.reservation_id` (P04-S092);
+  `pnl_delta` "nonzero on RELEASE_USED only" (L535), but RESET_PNL writes `-old_pnl` (L1710; the store's own
+  docstring names both, `core/state_store.py` L2663-2665). INTERPRETATION: a reader that takes the latest row's
+  `balance_after` as a capital figure gets an availability, a total or a P&L figure depending on the entry type; one
+  standalone script does so (`scripts/eod_broker_reconcile.py` L441-457, "total" = the latest row's `balance_after`),
+  and after a RESET_PNL row that figure is 0.0 (the reading is P05's and the script owner's; pointer only).
+  Evidence: the lines named.
+
+### 2.5 `initialize`, the bucket helpers and the guard
+
+- **P04-S031** | FACT | `initialize(broker_balance)` (L445-495): under the lock, a second call logs a WARNING and
+  returns (H-4, L457-465); otherwise it writes the INIT row (P04-S029), then sets `_total = broker_balance`, each
+  bucket's availability to `broker_balance × pct` (L478, L481), reserved and used to 0.0, both carries to 0.0
+  (L484-486; rehydrate may set them later, part P05) and `_initialized = True` (L488), and logs the split. It does not
+  validate `broker_balance` and calls no invariant check. Its only non-test caller is `main.py` L2761 (the seed is the
+  account's paper capital or `compute_live_seed`, L2754-2760; A01's and part P05's). Evidence: the lines named; grep
+  for `.initialize(`.
+- **P04-S032** | FACT | `_bucket_for_intent` (L2337-2342) maps the three intraday intents to "intraday", DELIVERY to
+  "positional", and raises `ValueError(f"Unknown intent: {intent!r}")` otherwise. `_bucket_avail` (L2344-2345) and the
+  six add/deduct helpers (L2353-2387) test only `bucket == "intraday"` and apply any other string to the positional
+  fields. `_bucket_reserved` (L2347-2348) and `_bucket_used` (L2350-2351) are never called (text search: definitions
+  only). `_bucket_base` (L2311-2335) is used by `sync_from_broker` and `_check_invariant` only (part P05). FM3's "no
+  cross-bucket borrowing" is tested at P04-S039. Evidence: the lines named.
+- **P04-S033** | INTERPRETATION | In the lifecycle the bucket string comes from `_bucket_for_intent` (`reserve`,
+  `release_used`) or from a stored reservation, and RESERVE rows are written only with "intraday" or "positional"
+  (L587-588); so the "any other string is positional" rule is reached only if a ledger row read by the restore path
+  (L2270) held another value, which no writer produces. Evidence: the lines named.
+- **P04-S034** | FACT, INTERPRETATION | FACT: `_assert_initialized` (L2578-2583) raises `RuntimeError` until
+  `initialize` has run. It is called by `reserve` L541, `release` L649, `release_slm_buffer` L704,
+  `top_up_reservation` L811, `commit_to_used` L934, `commit_adopted_entry` L1100, `restore_adopted_reservation`
+  L1155, `release_adopted_reservation` L1192, `release_used` L1262, `sync_from_broker` L1421 and
+  `rehydrate_from_open_trades` L1768; not by the counts, `get_snapshot`, the MTM methods or `reset_daily_pnl`.
+  INTERPRETATION: before `initialize`, `get_snapshot` returns zero balances and `reset_daily_pnl` would write a
+  RESET_PNL row; `main.py` initializes the fund manager at boot before the components that call these are started
+  (A01's sequencing, not examined further). Evidence: the lines named.
+
+<!-- END OF SECTION 2 -->

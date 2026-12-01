@@ -337,3 +337,101 @@ module handler for exceptions other than `TradingSystemError` (`main.py` L4291-4
 `amount` (L2271; L2108); L2275; L2066-2085; `_commit_exists` L2226-2235, used only at L1105 (text search).
 
 <!-- END OF BLOCK 2 (P05-S026 to P05-S050) -->
+
+## 3. Statements P05-S051 to P05-S075
+
+**P05-S051** — CONFIRMED. L2149-2151 (the quotation holds: L2153-2210 write no ledger row and call no invariant
+check); L2177; L2193, L2206; L673 (the only caller of `_apply_release`); the replay's calls L2105-2115 and L2128-2132;
+the P04 CHECK's correction of P04-S104 (b) as cited; no `_commit_claims` or MTM reference in L1767-2146 (text search).
+
+**P05-S052** — CONFIRMED. `main.py` L2761, L2815, L3504, L3796-3797, L3816, L3858, L3880, L3974, L4113; L3795
+(`retest_monitor.rehydrate()`); the BUILD 1 comment L3869-3879. A08 AUDIT RT-11 ("At the baseline wiring the evaluation
+raises before any callback (RT-01), so no resumption runs on this route") and its A09 handoff row as cited.
+
+**P05-S053** — CONFIRMED. `wc -l` gives 251; L45-47, L49; the only non-test importer is `capital/fund_manager.py` L85
+(text search); L12-15, L17-20, L23-24, L25-33, L34, L35-36 (INV8 and INV9 hold).
+
+**P05-S054** — CONFIRMED. L56-72, L75-89, L92-106; `compute_tradable_balance` has no non-test reference outside its
+module (text search); none of the three rounds.
+
+**P05-S055** — CONFIRMED. L113-123, L154-178, L185-189, L190-205 (twelve context fields, INV4).
+
+**P05-S056** — CONFIRMED. L212-251 (the unused parameter at L216; L232-233; L234-251, `mutation_type=violation` at
+L240).
+
+**P05-S057** — CONFIRMED. L32-33, L227-230, L232; L2439, L2453, L2464 pass `_INVARIANT_TOLERANCE` (L157).
+
+**P05-S058** — CONFIRMED. L2391-2471 (L2427-2440, L2441-2454, L2455-2465, L2466-2471); `core/exceptions.py` L92-98
+(`StateError`, CRITICAL) and L101-116; `core/logger.py` L316-338.
+
+**P05-S059** — CONFIRMED. The per-bucket trigger (L2427-2429, L2441-2443) and the INV6 guard (`value >= -tolerance`,
+`capital/invariant.py` L232) test the same bound with the same tolerance (1.0), so one of that call's three partition
+guards always raises before the equality (L185-189); comment L2421-2426; the global call L2455-2465. INTERPRETATION
+(a) to (c) is sound; the P7a text is L79; P04-S087 as cited.
+
+**P05-S060** — CONFIRMED. Arithmetic: −0.80 + (−0.80) = −1.60 < −1.0. Note: a `_total` below −1.0 always fails, but the
+guard named is `NEGATIVE_CASH_FLOOR` only when the summed available, reserved and used each pass their guards, which
+run first in that order (`capital/invariant.py` L155-178); otherwise an earlier guard's name appears.
+
+**P05-S061** — CONFIRMED. Text search for `self._check_invariant(`: L616, L677, L760, L873, L978, L1162, L1331, L1523 and
+L1879, with the mutation types and context IDs named; none in `initialize` (L445-495) or `reset_daily_pnl`
+(L1687-1716).
+
+**P05-S062** — CONFIRMED. P04-S026 and P04-S073 (both CONFIRMED in the P04 CHECK); L2473-2516 (L2492, the handle
+`fm.invariant_violation` resolved at L350; L2493-2503; L2504-2508; L2509-2516); comment L2490-2491.
+
+**P05-S063** — CONFIRMED. L2496; `str(exc)` is the message alone (`core/exceptions.py` L47-49: `super().__init__(message)`,
+the context kept in `self.context`); `capital/invariant.py` L190-192, L237-238.
+
+**P05-S064** — CONFIRMED. (a) L51-59, L2401-2408, L2466-2471; (b) `core/exceptions.py` L101-116 (L108; L110-114),
+P04-S026, P05-S055; (c) L119-136 (docstring L120-135), L1888-1893; (d) L12-13, P04-S026.
+
+**P05-S065** — CONFIRMED. `core/events.py` L64-74, L164-169 (docstring L166); A01 AUDIT M-11 (Owner: "A01 (the event
+type)").
+
+**P05-S066** — CONFIRMED. Text search for `CapitalDriftDetected(` in non-test files gives exactly the five constructions
+(`capital/fund_manager.py` L1489, L1512; `orders/order_reconciler.py` L2568, L3914, L4048), besides the class at
+`core/events.py` L165 and legacy documents. CHECK5 L2559-2573 (backoff `_should_alert_for_discrepancy`, L2560); G3
+`expected = real_capital − held − daily_realized_pnl`, `actual = margins.net`, `delta = abs(actual − expected)`
+(L3817-3819), throttle L3898-3900, publish L3914-3919; check 7 L4026-4053. Note (A12's sequencing, interface): G3 is
+called without a `try` at L1019, before check 7 (L1023-1030), and its funds read catches only `BrokerTimeoutError` and
+`BrokerAuthError` (L3790-3799); any other exception there ends the cycle at `reconcile_once`'s `except` (L652-654), so
+that cycle runs no check 7: "every cycle" means every cycle that reaches L1023.
+
+**P05-S067** — CONFIRMED. P05-S066; A01 AUDIT M-11 (four meanings, docstring covering two) as cited. Note: CHECK5 and G3
+both publish `source_module="order_reconciler"` (L2569, L3915), so the handler cannot tell those two apart even by
+source; among the three escalating sources it applies one rule.
+
+**P05-S068** — CONFIRMED. `capital/drift_handler.py` L79-99 (L93-95, L99), L66-70, L72-76, L103-109 (no non-test caller;
+text search); `main.py` L3853-3858.
+
+**P05-S069** — CONFIRMED. L111-128, L132-139, L141-193 at each line named (L144, L145, L146, L147-162, L166-175,
+L178-187, L188-189, L190-191, L193).
+
+**P05-S070** — CONFIRMED. L195-260 at each line named; `capital/kill_switch.py` L563 (`soft_kill`), L690 (`hard_kill`).
+
+**P05-S071** — CONFIRMED (arithmetic re-traced). L99; non-escalating sources return at L162, before the counter
+(L177-191); decision record 11 L92-97; `core/config_loader.py` L1878-1881; L34-40. Three reservations each 300 off: three
+LOG_ONLY events in one cycle, the third reaches 3 (≥ `consecutive_cycles_before_escalate`) → SOFT_ESCALATED →
+`soft_kill`; one reservation: counts 1, 2, 3 at three successive cycles; 300 off and 100 off (100 > 50 is published,
+NOISE) → the count alternates between 0 and 1 whatever the order; FM9 contributes at most 1. Notes: (i) the third LOG_ONLY
+event of one reservation comes two poll intervals after the first (about 30 s after the first detection, plus cycle
+time); "about 45 s" counts three 15-second cycles, as decision record 11 L93 does; (ii) the startup `reconcile_once()`
+runs check 7 on the main thread (`main.py` L3880), so the unlocked counter is reached from three threads over a
+process's life, the main thread only during the boot.
+
+**P05-S072** — CONFIRMED. `capital/fund_manager.py` L1514; `capital/drift_handler.py` L166-175 (before the tier logic);
+A01 AUDIT M-11 (the handed-off part). FM9's `expected` is `old_total` (L1491); check 7's is the record margin
+(`orders/order_reconciler.py` L4050).
+
+**P05-S073** — CONFIRMED. L15-24 (L17; CHECK2 ORPHAN_ADOPTION at L18-19), L66-70, L37-40, L25-28;
+`core/config_loader.py` L1870-1872; `main.py` L3849-3852; decision record 11 L181-182; the five publishers
+(P05-S066) include no CHECK2 publisher. A01 AUDIT IC-52 as cited.
+
+**P05-S074** — CONFIRMED. Per source as stated (P05-S066, P05-S069 to P05-S071, P05-S015 as corrected here); decision
+record 11 L87-90 and L119-130 quoted faithfully (HISTORICAL).
+
+**P05-S075** — CONFIRMED. `core/config_loader.py` L1865-1918 (L1883, L1884-1887, L1889-1895, L1897-1904, L1906-1918),
+L2021; `config/system_config.yaml` L726-730; `main.py` L3853-3857; decision record 11 L3, L21-25.
+
+<!-- END OF BLOCK 3 (P05-S051 to P05-S075) -->

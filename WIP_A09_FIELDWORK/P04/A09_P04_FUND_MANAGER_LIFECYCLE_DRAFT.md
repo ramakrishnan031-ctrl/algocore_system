@@ -127,7 +127,7 @@ R:R, sizing, risk and capital allocation).
   `release_used`, always with `reservation_id=""` (L1363-1368); `release()` returns a `bool`. INTERPRETATION: a
   caller that read `margin` on a failed reservation would get the margin that did not fit, not zero; the three
   `reserve` call sites read only `success`, `reason_if_failed` and `reservation_id` (`signals/signal_processor.py`
-  L1337-1340, L2167-2169, L2498-2500). Evidence: the lines named.
+  L1337-1340, L2167-2170, L2498-2500). Evidence: the lines named.
 - **P04-S012** | FACT, HISTORICAL | `_Reservation` (L229-241) is a plain (not frozen) dataclass: `reservation_id`,
   `symbol`, `qty`, `price`, `intent`, `margin`, `bucket`, `signal_id`, `ts`, `slm_buffer` (default 0.0, FIX-090) and
   `strategy` (default `None`, H-7, "tag for the per-strategy cap count"). It is built in three places: `_apply_reserve`
@@ -140,13 +140,17 @@ R:R, sizing, risk and capital allocation).
 
 ### 1.5 The module-level `required_margin`
 
-- **P04-S013** | FACT | `required_margin(qty, price, intent, leverage_map)` (L248-268) returns `(qty * price) /
+- **P04-S013** | FACT, HISTORICAL | `required_margin(qty, price, intent, leverage_map)` (L248-268) returns `(qty * price) /
   leverage` with `leverage = leverage_map.get(intent, 1.0)`: no validation, no rounding, no buffer; an intent absent
   from the map is priced at 1.0x leverage without a log or an error. Units: rupees, from shares and rupees per share.
   It is called by `reserve` (L558), `commit_to_used` (L941-943), `_committed_release_margin`'s fallback (L1409) and
-  the method `required_margin` (L519). No non-test module imports the function (grep: `main.py` imports only
-  `FundManager` and `resolve_bucket_allocation`, L52). FM4 (P04-S002) holds: the formula divides the notional by the
-  leverage. Evidence: the lines named; grep for `required_margin(`.
+  the method `required_margin` (L519). No non-test module imports the function (grep for `from capital.fund_manager import`: the importers take
+  `FundManager`, `CapitalSnapshot`, `resolve_bucket_allocation` or the two intent sets; `main.py` L52). FM4 (P04-S002) holds: the formula divides the notional by the
+  leverage. The method `required_margin(qty, price, intent)` (L497-519) is a thin wrapper over the function with the
+  constructor's copy of the map; it takes no lock and checks nothing. HISTORICAL: its docstring (H-3): "Thin wrapper
+  over the module-level required_margin() free function so callers (e.g. order_placer for trades.margin_reserved
+  metadata) do not reach into self._leverage_map ... Intents absent from _leverage_map fall back to 1.0x via
+  required_margin()'s .get() default (FM4)" (L503-518). Evidence: the lines named; grep for `required_margin(`.
 - **P04-S014** | INTERPRETATION | The silent 1.0x default contrasts with `_bucket_for_intent`, which raises `ValueError`
   for an intent outside the two sets (L2337-2342): `reserve` and `release_used` call `_bucket_for_intent` before any
   margin is used (L557, L1263), so an unknown intent stops them, while the method `required_margin` (used by A10 for

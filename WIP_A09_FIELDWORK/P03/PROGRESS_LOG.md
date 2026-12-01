@@ -18,3 +18,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:04 IST | CHECK | Block 3 (P03-S051 to P03-S075) | P03/A09_P03_CHECK.md | Block 4 (P03-S076 to P03-S100)
 01-Dec-2026 14:05 IST | CHECK | Block 4 (P03-S076 to P03-S100) | P03/A09_P03_CHECK.md | Block 5 (P03-S101 to P03-S125)
 01-Dec-2026 14:06 IST | CHECK | Block 5 (P03-S101 to P03-S125) | P03/A09_P03_CHECK.md | Block 6 (P03-S126 to P03-S148), then omissions and totals
+01-Dec-2026 14:08 IST | CHECK | Block 6 (P03-S126 to P03-S148), omissions O-01 to O-07, notes (a)-(f), totals; check complete | P03/A09_P03_CHECK.md | Hand-back to the lead

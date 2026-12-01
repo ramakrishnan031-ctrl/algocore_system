@@ -581,3 +581,192 @@ evidence ("acted>0 = the soak finally has evidence", `config/expected_managers.y
 rows can therefore also keep that counter at zero.
 
 <!-- END OF BLOCK 5 -->
+
+---
+
+## Block 6 — P03-S126 to P03-S148
+
+**P03-S126** — CONFIRMED. A03 AUDIT Q-42 (table row L2269): MATCH; owner "A09; A03"; "the effect of the EOD RESET_PNL
+counter-entry on this sum is A09's meaning". FM L1596 to L1599 (`get_daily_realized_net_pnl(today)` under the lock);
+the reset behaviour as P03-S058.
+
+**P03-S127** — CONFIRMED. A05 AUDIT IR-06: ISSUE (latent); owner "A05 (the refresh); A02 (the files; F-35 unchanged);
+A09, A18 (consumers of the sector)"; Open Issues A05-47. The accessor and pooling facts as P03-S075 and P03-S076. Note:
+the arithmetic carries P03-S063's premise (tier weights at most 1.0, performance weight 1.0).
+
+**P03-S128** — CONFIRMED. A06 AUDIT ET-05: title, "ISSUE, with MATCH part", owner "A06 (the cooldown); A09 (the
+symbol-direction rule and the ruling it concerns)" and "the intended rule is OPEN FOR RAMA (STUDY question 42; the
+legacy's OPEN-2)" as quoted; `signals/entry_throttle.py` L97 to L113 (keyed on the symbol text, recorded at the admit);
+YAML L302, L353; `docs/audit/rulings_1_2_verification_07aug2026.md` L127 and L394 quoted exactly; SP L841 to L846 for
+TICK 2. Note: the same document's §8.8 (L705 to L744) frames OPEN-1 further (the rule was switched on in response to
+the 27-Jul re-entry and is measured there as the only control that blocks that re-entry shape) and states that it
+takes no decision (L822: "No recommendation on OPEN-1 or OPEN-2"). HISTORICAL; it does not change the statement.
+
+**P03-S129** — CONFIRMED. A07 AUDIT RP-18 (table row L3738): MATCH; owner "A07; A09". The engine's inputs as P03-S021
+and P03-S035; no tier or score reaches `approve` (SP L1315 to L1318).
+
+**P03-S130** — CONFIRMED. Open Issues Register A03-32 (summary row L715; entry L1201 onward): the Evidence field holds
+"whether the capital side covers it through its reservations is A09's"; status as quoted.
+
+**P03-S131** — CONFIRMED. Open Issues A03-33 (L716; entry L1216 onward): P-17, P-19, P-16, P-24, P-36, all MATCH;
+history OPEN for (b), (c) and (d). The uses listed match SS L734 to L756, L831 to L853, L618 to L626; RE L306, L310,
+L320, L460; SP L725 to L729, L855 to L856.
+
+**P03-S132** — CONFIRMED. Open Issues A05-47 (L2154; entry L2824 onward): IR-06 part a; history OPEN QUESTION;
+treatment AGREED in part.
+
+**P03-S133** — CONFIRMED. Open Issues A06-02 (L2968; entry L3030 onward); A06 AUDIT ET-06 owner field quoted exactly;
+FM L354 (`threading.RLock()`); the in-flight value is read at L1305, L2135, L2471, before the lock.
+
+**P03-S134** — CONFIRMED. A06 AUDIT EV-10: ISSUE (minor); owner includes "A09 (the shadow engine; the rule and the
+private names; CD-12)"; code path names SP L834 and L730. A06 AUDIT XA-01 (two A15 readers match `DUPLICATE` by
+substring). `allocation/portfolio_allocator.py` L182 to L183. A02 AUDIT K-49 (row L2316: `risk` block, 14 keys, "MATCH
+(13)", K-08 for `price_drift_threshold`); L-42 (L524); F-20 (L1630); F-41 (L1740). See omission O-03 for related
+records the section does not name.
+
+**P03-S135** — CONFIRMED. Each row lists the statements that cite the item in sections 1 to 11.
+
+**P03-S136** — CONFIRMED. No production configuration, database or log was examined by the draft or this check; the
+runtime counts quoted are documents' claims (P03-S015, P03-S066).
+
+**P03-S137** — CONFIRMED. Each item points to a statement that marks it UNKNOWN / NOT ESTABLISHED.
+
+**P03-S138** — CONFIRMED. `git rev-parse --is-shallow-repository` gives `true`; `git log --oneline` gives one commit.
+
+**P03-S139** — CONFIRMED. Each item is supported at the statement it cites. Note: per the P03-S096 correction, the
+"one COMPLETED trade" wording is the engine, YAML and loader comments' and the rejection reason's, not the processor
+docstring's; omission O-01 lists further code-carried descriptions not in this list.
+
+**P03-S140** — CONFIRMED. As P03-S046, P03-S050, P03-S057, P03-S062, P03-S119; RE L549 to L556 (em dash in the code,
+as at P03-S041); A02 AUDIT L-13 detail table row 4 ("Q1 (LOCKED-YAML L187 to L193): `max_open_positions` "Default
+value: 10" | required (L749); file 5"); `docs/locked_decisions.yaml` L187 to L193. The OPEN FOR RAMA candidate is left
+to the lead.
+
+**P03-S141** — CONFIRMED. Each item is supported at the statement it cites.
+
+**P03-S142** — CONFIRMED. Each item is supported at the statement it cites. Note: "appears unreachable at the committed
+sizing" carries P03-S063's corrected premise (tier weights at most 1.0 and no performance weights reaching the
+processor).
+
+**P03-S143** — CONFIRMED. As P03-S012, P03-S081, P03-S088, P03-S093, P03-S101, P03-S113, P03-S118, P03-S075 and
+P03-S076.
+
+**P03-S144** — CONFIRMED. YAML L318 to L321 (the quote is the YAML's, L320 to L321); the loader's comment says the same
+in its own words ("Flip observe->enforce ONLY after an observe soak (>=1 session) + Rama's explicit approval", CL L811
+to L812) and `main.py` more briefly ("flip to enforce only after an observe soak + Rama's approval", L2909 to L2910);
+`allocation/portfolio_allocator.py` L181 ("per-sector 0.40 is enforced there, independently") against the committed
+`observe` (YAML L322). The OPEN FOR RAMA candidate is left to the lead.
+
+**P03-S145** — CONFIRMED. The facts (P03-S079 as corrected, P03-S080, P03-S083 as corrected, P03-S100) hold. Point (f):
+the ownership question is raised as an OPEN QUESTION for the lead and is not decided; it parallels P02-S183, which the
+P02 CHECK also kept open (D-44 P1 gives A06 "exception routing"; D-44 P5 has A09 study each A09-owned function's
+"failure routes and return or exception contract").
+
+**P03-S146** — CONFIRMED. As P03-S096 (as corrected) and P03-S128 (with its note on §8.8).
+
+**P03-S147** — CONFIRMED. P04 and P05 pointers as cited; SP `_sector_for` L1605 to L1617 looks up `sector_for` and
+`get_sector`; `core/instrument_cache.py` defines `has`, `get_by_symbol`, `get_by_token`, `all_rows`, `sector`,
+`lot_size`, `tick_size`, `token_map`, `count` (L219 to L295) and neither looked-up name, so the allocator candidate's
+sector (SP L1601, L1644) is "UNKNOWN" for every symbol.
+
+**P03-S148** — CONFIRMED. 148 unique `**P03-Sxxx**` IDs (grep); section counts 19, 17, 32, 9, 7, 17, 7, 6, 6, 15, 13
+(total 148).
+
+<!-- END OF BLOCK 6 -->
+
+---
+
+## Omissions within BRIEF_P03's scope
+
+**O-01** — FACT (code-carried descriptions not in P03-S139's list). (1) Check 4's header comment, L543: "OPEN_POSITIONS
+— active (OPEN+PARTIAL+PENDING_FILL) + processor_in_flight < cap", the pre-FIX-181 strict rule; the code admits at
+equality and adds the authoritative term (`effective_total > self._max_open` rejects, L585 to L610). (2) Check 7's
+header, L684: "abs(realized + unrealized_mtm) >= limit_pct * total"; at the committed `false` the unrealized term is
+shadow only (L699 to L702). (3) RE4, L18 to L19: `approve(symbol, side, intent, sizing_result, signal_id)` without the
+`processor_in_flight_count` keyword (L265) that every caller passes. (4) The class docstring's "(RE1-RE17)", L114,
+while RE18 exists (L41). Bears on P03-S022, S042, S054, S139.
+
+**O-02** — FACT (the observe-mode WARNING mixes bases). Its `current_pct` is the DB-truth `sector_exposure_pct` (L759;
+no reservations, P03-S030), while `projected_pct` is the hardened figure plus the candidate (L737, L760; reservations
+with the SL-M buffer, P03-S071). When live reservations exist in the sector, `projected_pct - current_pct` exceeds the
+candidate's share, so the logged pair cannot be read as "before" and "after" the candidate. Bears on P03-S028,
+S030, S060.
+
+**O-03** — FACT (related records naming A09, not listed in section 10; for the lead to place; unchanged). A03 AUDIT
+P-22 "Delivery counts" (L1778), P-23 "Duplicate and contrary checks" (L1779) and P-25 "Consecutive-loss streak
+(FIX-183)" (L1781), each MATCH with owner "A03; A09" (they concern P03-S041, S048; S065, S066; S052, S053); A06 AUDIT
+EV-20 "The `RESERVED` write and `portfolio_lock`" (L4919), MATCH, owner "A06; A09 (the lock); A03" (it concerns
+P03-S102, S105, S123). Bears on P03-S134, S135.
+
+**O-04** — FACT (interface; A18's and A06's subject). In allocator enforce mode (not at the committed "shadow", YAML
+L565) `PortfolioAllocator` holds `portfolio_lock` for its whole batch (`allocation/portfolio_allocator.py` L302) and
+calls `admit_prepared` inside it (L318). The re-entrant lock is then not released when `_admit_and_place` leaves its
+own `with` block (SP L1307 to L1344): the refusal status writes (P03-S107), the post-lock re-checks and throttle, and
+the placement (P03-S108) run with the lock still held, after the 13 or 15 reads of P03-S105. Section 7 describes the
+committed mode only, without this qualification. Bears on P03-S104, S105, S107, S108, S133.
+
+**O-05** — FACT (cost of an early rejection). All the store reads and sector lookups of `_approve` (P03-S105: 13 or 15
+reads; one `_resolve_sector` call per live reservation, L456 to L459) run before `_run_checks` (L392), so an entry
+that check 1 (KILL_SWITCH) or check 2 rejects still makes the full set inside `portfolio_lock`. Implicit in P03-S019
+(b) and P03-S105, not stated. Bears on P03-S105, S123.
+
+**O-06** — HISTORICAL (pointer; A15's subject). The dashboard document cited at P03-S056 also defines the
+consecutive-loss streak differently from check 6: row 5 (`ops_dashboard/docs/G2a_capacity_inventory.md` L55) counts
+trailing `net_pnl<0` over all closed trades with no day term (the engine's streak is today-only since FIX-183, SS
+L993) and a zero threshold (the engine's is -1e-6, RE L76), and its headroom formula reads "max(0, 5 − streak)"
+against the committed 4 (YAML L315), though the same row records the 4. Whether the dashboard code follows the
+document was not examined. Bears on P03-S053, S056, S147.
+
+**O-07** — FACT (interface; A13's implementation). `KillSwitch.record_api_failure` counts only `BrokerTimeoutError`
+and `BrokerRateLimitError`; any other exception is logged as "NOT counted toward auto-trip" and the method returns
+(`capital/kill_switch.py` L842 to L850). So even if `RISK_BROKER_ERROR` were raised with a generic `BrokerError`, the
+call would not move the auto-trip counter. Strengthens P03-S080 and P03-S082.
+
+(Recorded as corrections rather than omissions: the premise of the 10 % bound, P03-S063; the strategy file count,
+P03-S088; the A02 F-22 citation, P03-S120; the `risk.sector_cap_bound` counter, P03-S125.)
+
+---
+
+## Notes on the caller's points (a) to (f)
+
+- **(a) Check order, pass/fail conditions, sizer fields.** The order (1 KILL_SWITCH, only with a kill switch; 2
+  SIZING_VALID; 3 CAPITAL; 4 OPEN_POSITIONS; 5 DAILY_TRADES; 6 CONSECUTIVE_LOSSES; 7 DAILY_LOSS; 8 SECTOR_EXPOSURE; 9
+  CONTRARY_POSITION; 10 DUPLICATE_SYMBOL) and every condition were re-read: 1 `kill_active` (L518); 2 `not success`
+  (L523); 3 `bucket_avail < margin_required` (L536); 4 delivery `open_delivery_count >= cap` (L565), intraday
+  `effective_total > max_open` (L610); 5 delivery `daily_delivery_count >= cap` (L653), intraday `effective_daily >=
+  max_daily` (L664); 6 `consec >= max_consec` (L677); 7 `enforced_pnl < 0 and total > 0 and abs(enforced_pnl) >=
+  limit` (L722); 8 `total > 0` and `projected > pct × total`, rejecting only in "enforce" (L736 to L753); 9 opposite
+  direction (L769 to L776); 10 `has_dup` (L790). Only four `SizingResult` fields are read (P03-S035).
+- **(b) Per-book counting and "5 to 8".** Re-derived from the SQL and the branch code (P03-S046): intraday entries see
+  every position and reservation of both books; delivery entries see only CNC rows; 5 (delivery first) to 8
+  (intraday first). The delivery branches have no reservation term (P03-S047, S051).
+- **(c) Per-strategy cap and "13 / 15".** Formula `max(open_partial + reserved, active_incl_pending) + 1 > cap`
+  confirmed (P03-S086, S087). The read counts confirmed (P03-S105), with `reserve` adding no read; see O-04 and O-05.
+- **(d) Observe and shadow at the committed files.** `sector_cap_mode: observe` (YAML L322) and
+  `daily_loss_include_unrealized: false` (YAML L324) are committed values; the draft states them as committed and
+  code-effective under the `main.py` wiring, with production values UNKNOWN / NOT ESTABLISHED (P03-S060, S054, S055,
+  S068, S136).
+- **(e) Executing legacy code.** No statement relies on running, importing or testing legacy code. The worked numbers
+  (P03-S044, S046, S050 (d), S056, S061, S063, S087, S088, S119) are plain arithmetic from the code's formulas and the
+  committed values, re-derived by hand here; P03-S120's file list and other "text search" evidence are `git grep`
+  results.
+- **(f) P03-S145.** The `PLACEMENT_FAILED` ownership point stays an OPEN QUESTION for the lead; nothing in the draft or
+  this check decides it (D-44 P1 and P5 quoted at P03-S145).
+
+---
+
+## Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 135 | all statements not listed below (several with notes) |
+| CORRECTED | 13 | P03-S010, S011, S016, S021, S024, S063, S079, S083, S084, S088, S096, S120, S125 |
+| NOT SUPPORTED | 0 | none |
+| **Total checked** | **148** | P03-S001 to P03-S148 |
+
+Omissions: 7 (O-01 to O-07). Substantive corrections: P03-S063 (the 10 % position-value bound, and with it the
+sector cap's unreachability, rests on tier weights at most 1.0 and a performance weight of 1.0; the code allows twice
+the rung), P03-S088 (sixteen strategy files, value 2 in twelve including the disabled `pb01_breakout_retest`; the sums
+hold), P03-S096 (the "one COMPLETED trade" wording belongs to the engine, YAML and loader comments and the rejection
+reason; the processor docstring says "executed"), P03-S011 (`daily_loss_include_unrealized: false` is not uniformly
+the less restrictive setting). The others are minor (an incomplete list, a citation, a log detail).

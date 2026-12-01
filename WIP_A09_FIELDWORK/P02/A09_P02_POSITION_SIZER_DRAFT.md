@@ -654,11 +654,12 @@ flat_qty=...)"; no log. Evidence: `capital/position_sizer.py` L754 to L779.
 when the cause is a rung quantity below one lot (with `qty_by_flat` larger) or `min_qty_threshold` above 1; the
 quantities in the reason show the actual cause. Evidence: `capital/position_sizer.py` L626, L754, L763 to L769.
 
-**P02-S099** — FACT. Of the failed returns, four log nothing in the sizer: the zero exit, `REJECTED_LOT_SKEW`,
-`BELOW_MIN` and (by design of the path) none of the `ValueError` raises except `_require_delivery`; the success
-return logs nothing either. The tick guard, both quantity guards and the value cap log at CRITICAL; the zero
-multiplier at WARNING. Evidence: `capital/position_sizer.py` L431, L463, L524 to L539, L582, L658, L688 to L705,
-L725, L754 to L779, L800 to L809.
+**P02-S099** — FACT. Logging by outcome. CRITICAL: the tick guard, the input and output quantity guards, the value
+cap and `_require_delivery`. WARNING: the zero multiplier and the live-margin fallback (and the PS10 direction
+warning, which is not a failure). INFO: the live-margin read when it succeeds. No log line in the sizer: the zero
+exit, `REJECTED_LOT_SKEW`, `BELOW_MIN`, the six validation `ValueError`s, the silent cache miss and the success
+return. Evidence: `capital/position_sizer.py` L231, L312 to L313, L316 to L339, L343, L349, L402, L415, L431, L463,
+L524 to L539, L582, L658, L688 to L705, L725, L754 to L779, L800 to L809.
 
 ### 3.3 Exceptions from invalid or extreme inputs that the code does not intercept
 
@@ -685,7 +686,8 @@ leaves it at 0.05), a zero stop distance passes the tick guard and `risk_rs / sl
 
 **P02-S104** — FACT. Exceptions raised inside `self._fm.get_snapshot()` (which takes the fund manager's lock and runs
 a database read of the day's realised PnL) are not caught by the sizer and propagate to the caller. Evidence:
-`capital/position_sizer.py` L357; `capital/fund_manager.py` L1591 to L1609 (read only; part P05's subject).
+`capital/position_sizer.py` L357; `capital/fund_manager.py` L1591 to L1613 (the lock L1596, the database read
+L1599; read only; part P05's subject).
 
 **P02-S105** — INTERPRETATION. A total capital or bucket availability of 0 or below gives zero or negative rung
 quantities and a zero-exit failure; a non-numeric price (for example `None`) raises `TypeError` at the first

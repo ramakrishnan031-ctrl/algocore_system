@@ -655,3 +655,153 @@ says only "IS live and HAS traded" (`config/system_config.yaml` L245). For the a
 "shadow" (P02-S150).
 
 <!-- END OF BLOCK 7 -->
+
+---
+
+## Block 8 — P02-S176 to P02-S188
+
+**P02-S176** — CONFIRMED. `git rev-parse --is-shallow-repository` gives `true` and `git log --oneline` one commit;
+A04 AUDIT CS-07 and RD-10 cite `23e47d7` (2026-05-16) for FIX-072.
+
+**P02-S177** — CONFIRMED. Each item matches the statement it cites (P02-S008, S025, S023, S024, S122, S042, S054,
+S065, S073, S144); PS1's "no broker calls" is at L7 and L10. Note: the list can take two more items from the
+omissions below: the constructor's "None of these can ENLARGE a position" (O-01) and the "No state mutations, no
+side effects" / "stateless" texts against the telemetry increments (O-03).
+
+**P02-S178** — CONFIRMED (point (a): re-derived by reading and plain arithmetic, no legacy code). (a) entry 7,000.00,
+1.5 % stop: distance 105.0; risk floor(100 / 105) = 0, capital floor(7,000 / 1,400) = 5, concentration
+floor(1,000 / 7,000) = 0; L504 false, L506 true (0 <= 0): `RISK`, L510 increments, zero exit at L524. (b) entry
+800.00, stop 736.00 (800 x 0.92 = 736.0 exactly in floats): distance 64.0; risk floor(1.5625) = 1, capital
+floor(3,000 / 800) = 3, concentration floor(1.25) = 1; `RISK` by the tie at L506, L510 increments; LOW: max(1,
+min(floor(0.5), 2)) = 1, final 1, success. Continuous ratio (0.01 / 0.10) x (800 / 64) = 1.25. The committed
+`sl_pct` 0.015 (`first_pullback_*`) and `sl_max_pct` 0.08 (the three positional files) are as stated;
+`config/expected_managers.yaml` L226 to L232.
+
+**P02-S179** — CONFIRMED (point (a): re-derived by plain arithmetic, no legacy code): entries c / 100 for c = 10 to
+499,995 in steps of 5 give 99,998 prices; with the stop at (c - 5) / 100 the float distance is below 0.05 in 46,214
+cases (the same count with the stop at (c + 5) / 100). L424, L429, L457.
+
+**P02-S180** — CONFIRMED. As P02-S107 and P02-S073.
+
+**P02-S181** — CONFIRMED. As P02-S042 to P02-S046. A04 AUDIT CS-07's "Rama" field reads: "STUDY question 14 bears on
+the treatment (which margin source sizing should use; A09's), not on this classification". The OPEN QUESTION is left
+to the lead. See also O-04 (the basis split that a wired adapter would create).
+
+**P02-S182** — CONFIRMED. As P02-S067 (with its correction: inside the breakdown `raw_qty` and `tiered_qty` show the
+reduction; on the `trades` row they are not stored), P02-S146, P02-S081, P02-S144, P02-S098. See also O-07.
+
+**P02-S183** — CONFIRMED (point (b)). The code path is confirmed at P02-S088 (no intermediate handler; `except
+Exception` at `signals/signal_processor.py` L1233, L2340, L2616 writes `PLACEMENT_FAILED`); the M-4 comment is at
+L1787. The OPEN QUESTION stays open and is not decided here: D-44 P1 gives A06 "exception routing", while D-44 P5 has
+A09 study each A09-owned function's "failure routes and return or exception contract"; which of the two this point
+falls under is for the lead (and, if needed, Rama). A further route to the same status is the empty retest tier
+(P02-S089 correction; O-06).
+
+**P02-S184** — CONFIRMED. As P02-S120 (with its scope correction), P02-S121, P02-S148, P02-S118, P02-S144.
+
+**P02-S185** — CONFIRMED. As P02-S017, P02-S153, P02-S035. See also O-05 (the silent `score_tier` default).
+
+**P02-S186** — CONFIRMED. As P02-S149, P02-S138, P02-S136, P02-S070, P02-S002.
+
+**P02-S187** — CONFIRMED. As P02-S015, P02-S021, P02-S073, P02-S029, P02-S159.
+
+**P02-S188** — CONFIRMED. `grep -c` finds 188 statement headers, none duplicated; the section counts (29, 56, 26, 11,
+10, 18, 11, 12, 15) add up to 188.
+
+<!-- END OF BLOCK 8 -->
+
+---
+
+## Omissions (in the P02 brief's scope, not in the draft)
+
+**O-01** — INTERPRETATION (code reading). The constructor comment "None of these can ENLARGE a position ... a wrong
+value rejects or shrinks, it never sizes bigger than the three policy limits above allow" (`capital/position_sizer.py`
+L155 to L158) does not hold for `tier_multipliers`: a weight above 1.0 (accepted at load, `core/config_loader.py`
+L453 to L457) lifts `tiered_qty` above `raw_qty`, that is above the risk and concentration rungs, up to 2x `raw_qty`
+(L602 to L605); the code's own BUG-NI18 comment says the multiplier can lift the size "ABOVE the tightest rung"
+(L606 to L607). Only the value cap (40 % of total capital at the committed files, a rejection) still applies. Not
+reachable at the committed weights (at most 1.0). Bears on P02-S014, S153, S177, S185.
+
+**O-02** — FACT (interface; A10's and A06's files). The price sized is not always the price placed. On the gate path
+`continue_from_gate` passes `release_ltp` to the placer (`signals/signal_processor.py` L2262), and the placer then
+moves the entry (FIX-025, `orders/order_placer.py` L905 to L914): a BUY limit becomes `min(entry + buffer,
+release_ltp)`, a SELL `max(entry - buffer, release_ltp)`, with the buffer in rupees (committed
+`entry_gate.slippage_buffer: 2.0`, `config/system_config.yaml` L649; `main.py` L3074; constructor default 2.0,
+`orders/order_placer.py` L579). The sizer and the reservation used the stored entry; the placer's trade-row
+`risk_amount` and `margin_reserved` use the moved price (L965 to L973). The FCFS call passes no `release_ltp`
+(L1446 to L1460). On the retest path the sizer sizes on the estimate `entry_est` and the order is a MARKET entry
+(L2561). INTERPRETATION: on the gate path a BUY can be placed up to Rs2.00 above the price whose margin was
+reserved, the kind of gap that FIX-066's comment describes (P02-S054), which the parameter never covers because no
+call passes it. Bears on P02-S054, S120, S144, S147.
+
+**O-03** — INTERPRETATION (minor). Every `calculate` call mutates process-wide telemetry counters (L251, L396, L510),
+while the module and class docstrings say "No state mutations, no side effects" (L7, L10) and "stateless beyond
+constructor arguments" (L113). `EffectCounter.inc` takes no lock (P02-S028) and the processor runs up to five
+workers (`signal_processor.worker_count: 5`, `config/system_config.yaml` L345), so concurrent increments rely on the
+interpreter; whether any count is ever lost is UNKNOWN / NOT ESTABLISHED (telemetry accuracy only; sizing results
+unaffected). Bears on P02-S028, S177.
+
+**O-04** — INTERPRETATION (conditional; not reachable in the `main.py` build). With an adapter wired, the sizer would
+compute `margin_per_share`, the capital rung and `margin_required` from the live leverage (L399 to L400, L493, L781),
+while `FundManager.reserve` keeps the static map (`capital/fund_manager.py` L558, `required_margin` L267 to L268) and
+the risk engine compares the bucket's availability with the sizer's `margin_required` (`capital/risk_engine.py`
+L536). P02-S119's equality of formula and values holds only while the branch is unwired. Bears on P02-S119, S181,
+S184 (parts P03 and P04).
+
+**O-05** — FACT (minor). `_calculate` defaults `score_tier` to "MEDIUM" (L261) with no log, so a caller that omitted
+the tier would be sized at the MEDIUM weight silently. All three call sites pass a tier (`signals/signal_processor.py`
+L1118, L2114, L2457), so the default is not used in the `main.py` build. Bears on P02-S024, S185.
+
+**O-06** — FACT (interface; A08's file). An empty tier can reach the sizer on the retest path (`screening/retest_monitor.py`
+L248, L363; nullable `retest_state.tier`, `core/schema.sql` L1324), and the sizer then raises `ValueError` routed to
+`PLACEMENT_FAILED`. Whether a stored row can lack a tier is UNKNOWN / NOT ESTABLISHED. Recorded as the P02-S089
+correction; bears on P02-S183.
+
+**O-07** — FACT (minor). The P1 evidence record stores `binding_constraint` as `sizing.constraint`, upper case, on all
+three paths (`signals/signal_processor.py` L1444, L2249, L2551), while the `trades` column `binding_constraint` holds
+the breakdown's lower-case value (`capital/position_sizer.py` L784; `orders/order_manager.py` L258). The same name
+carries two spellings in two stores. Bears on P02-S142, S145, S182.
+
+(Also recorded as corrections rather than omissions: the committed allocator mode "shadow", P02-S150; the further
+readers of `position_sizing`, P02-S161.)
+
+---
+
+## Notes on the drafter's points (a) to (d)
+
+- **(a) Worked numbers.** Re-derived by reading and plain arithmetic (by hand, or plain Python numbers in a scratch
+  directory outside the legacy clone): P02-S065, S073, S083, S084, S085, S101, S106, S107, S157, S178 (both
+  examples) and S179 (46,214 of 99,998, exactly). All hold. One extra example was added at P02-S120. No draft
+  statement depends on running legacy code: the one test mentioned (P02-S026) is cited by location and was not run,
+  and the Python behaviours cited (NaN, infinity, `None` comparisons, `max(0.0, nan)`) are language behaviour, checked
+  with plain numbers.
+- **(b) P02-S183.** Code path confirmed (P02-S088): a sizer `ValueError` leaves the sizing `try` (which catches only
+  `BrokerError`) and is written `PLACEMENT_FAILED` by each path's outer `except Exception`. The ownership question is
+  kept open and not decided (D-44 P1 and P5 quoted at P02-S183).
+- **(c) Enforce path.** Confirmed from the sizer side (P02-S121): `self._sizer.calculate` is called only at L1112, L2108
+  and L2455; `admit_prepared` passes the payload's `sizing` to `_admit_and_place` and sizes nothing. At the committed
+  files the enforce hand-off is not taken (allocator "shadow"; scope "v3_only" with its only playbook strategy
+  disabled; P02-S150).
+- **(d) Interface only.** P02-S123 to P02-S150 describe what is passed, from which key, and how the result is read. They
+  classify nothing in A01's or A06's files: ordering, exception routing, allocator logic and statuses are marked as the
+  owners' (P02-S088, S110, S141, S148, S150). The one judgement on `main.py` wiring (P02-S126, INTERPRETATION) states
+  only that the adapter existed when the sizer was built, and follows A04 CS-07.
+
+---
+
+## Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 178 | all statements not listed below (several with notes) |
+| CORRECTED | 10 | P02-S009, S015, S031, S067, S089, S115, S120, S144, S150, S161 |
+| NOT SUPPORTED | 0 | none |
+| **Total checked** | **188** | P02-S001 to P02-S188 |
+
+Omissions: 7 (O-01 to O-07). Substantive corrections: P02-S150 (committed allocator mode "shadow" left out), P02-S089
+(an empty retest tier is a further route to a sizer `ValueError`), P02-S120 (the buffered-reservation failure is not
+limited to a binding capital rung), P02-S067 (the reduction can be read in the breakdown from `raw_qty` and
+`tiered_qty`), P02-S161 (incomplete list of readers). Minor ones: P02-S009 (wording), S015 (three `docs/` matches),
+S031 (a bad row fails the whole load), S115 (citation), S144 (two of the seven `bucket` hits are comments).
+
+<!-- END OF CHECK -->

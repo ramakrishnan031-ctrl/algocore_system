@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
 **Date:** 2026-12-01
-**Revision history:** First version, 2026-12-01: assembled from part P04 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 124 statements are carried as written; 12 are carried with the check's correction applied, each marked "(corrected at check)" (P04-S027, S030, S041, S093, S096, S104, S108, S111, S114, S116, S117, S124); the check's 7 omissions are added as P04-S137 to P04-S143, each marked "(added at check)" with the check's omission number (section 13); no statement was dropped (the check found none NOT SUPPORTED). Not carried: the helpers' header table and draft status, and point 22 of the section 12.2 table (a note on the helper brief's file grouping addressed to the lead; the fact stays in P04-S115). Point 18's owner cell names A12 as the script's owner, from the check's note on P04-S030. A cross-reference to the P02 check's omission O-02 is written as P02-S190, the statement added for it in the P02 evidence file. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude.
+**Revision history:** First version, 2026-12-01: assembled from part P04 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 124 statements are carried as written; 12 are carried with the check's correction applied, each marked "(corrected at check)" (P04-S027, S030, S041, S093, S096, S104, S108, S111, S114, S116, S117, S124); the check's 7 omissions are added as P04-S137 to P04-S143, each marked "(added at check)" with the check's omission number (section 13); no statement was dropped (the check found none NOT SUPPORTED). Not carried: the helpers' header table and draft status, and point 22 of the section 12.2 table (a note on the helper brief's file grouping addressed to the lead; the fact stays in P04-S115). Point 18's owner cell names A12 as the script's owner, from the check's note on P04-S030. A cross-reference to the P02 check's omission O-02 is written as P02-S190, the statement added for it in the P02 evidence file. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:42 (IST): P04-S046 names P02-S120 as corrected at check; the section 0 note on the context parts and the section 13 preface name the parts' evidence files instead of the check files; four facts that the part's check noted on confirmed statements, found in no evidence statement, are added as P04-S144 to P04-S147, each marked "(added at check)". The file holds 147 statements.
 **Purpose and scope:** Part P04 of the A09 STUDY fieldwork: the capital lifecycle of a trade in `capital/fund_manager.py` (D-44 P5: every A09 function studied fully, including the methods called only from other topics' files): the module level (imports, constants, intent sets, `resolve_bucket_allocation`, the result dataclasses, the reservation record, `required_margin`); the constructor, the lock, the invariant call and the violation route (the invariant itself is part P05's), the ledger write and the buckets; `reserve` with the SL-M buffer; `release` and `release_slm_buffer`; `top_up_reservation`; `commit_to_used`, the BL-4 hard-kill wrapper and the adopted-entry methods; `release_used` and the committed-release margin, its bucket and the post-trade daily-loss check with its callback; the live-reservation reads, the snapshot, the unrealized MTM and the daily reset; the call-site map (interface only; the callers' sequencing stays with their topics); the configuration keys read; the A09 side of the inherited items; the UNKNOWNs; and the points the AUDIT may examine. It classifies nothing and contains no design for the new system.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; Source Inventory, SRC-10), read on 01-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Worked numbers are arithmetic from the code's formulas: INTERPRETATION, never runtime evidence. Project records: the algocore_system repository, branch `main`, commit `a4a2c12`, read only (the Decision Register, D-44; the Master System Investigation Index, entry A09; the approved A01 to A08 records, cited by ID).
 **Related documents:** the A09 STUDY (`A09_STUDY_2026-12-01.md`); the Decision Register, D-21, D-25 and D-44; the Master System Investigation Index, entries A09, A11 and A12 and Appendix A; the Topic Completion Register, entry A09; Documents 04, 07 and 08; the approved A01 to A08 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the other A09 evidence files (listed in the STUDY, section 17.2).
@@ -33,8 +33,7 @@
   A06 keeps orchestration, statuses, exception routing and which branch calls `release()`; earlier topics' IDs,
   owners, classifications, treatments and statuses are unchanged; A06-09 stays OPEN (P2). No V2 design, no
   recommendation.
-- Checked parts used for context (the CHECK governs where it corrects): P01 (`A09_P01_CHECK.md`) and P02
-  (`A09_P02_CHECK.md`). Cross-references name their statement IDs.
+- Parts used for context: P01 and P02 as checked (their evidence files `A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md` and `A09_POSITION_SIZER_2026-12-01.md`). Cross-references name their statement IDs.
 
 ## 1. Module level (`capital/fund_manager.py` L1-269)
 
@@ -405,7 +404,7 @@
   `RESERVE_FAILED` instead of being reduced (P02-S120 as CORRECTED: the case is not limited to a binding capital
   rung; with a weight of 1.0 any binding rung within about 5 % of the capital rung gives it). The risk engine's
   comparison of the availability with the sizer's unbuffered `margin_required` is part P03's. Evidence: L562-567;
-  P02-S120 (CHECK correction).
+  P02-S120 (corrected at check).
 
 ## 4. `release` (L637-687) and the SL-M buffer release (`release_slm_buffer`, L689-779)
 
@@ -1176,7 +1175,7 @@ here, and points in other topics' files are listed for their owners.
 
 ## 13. Statements added at check
 
-The checker's omissions (CHECK section 7, O-01 to O-07), each added as a new statement numbered after the last.
+The checker's omissions (O-01 to O-07), each added as a new statement numbered after the last.
 
 - **P04-S137** | FACT, INTERPRETATION | (added at check, O-01) (`release_used` failure routes; adds to P04-S097) FACT: the daily-loss callback is called without a `try`
   (L1356-1361), after the RELEASE_USED row and the in-memory change (L1300-1326). In the wired callback the notifier
@@ -1222,3 +1221,22 @@ The checker's omissions (CHECK section 7, O-01 to O-07), each added as a new sta
   L617-644); the guard does not cover `slm_margin_buffer_pct`, the one fund-manager key that relies on the constructor
   default (A02 K-08). The auditor's G2 also warns when `leverage_map.INTRADAY` or `COVER_ORDER` exceeds 10 (L696-702),
   which the loader's committed `max_allowed: 10.0` already prevents. Evidence: the lines named.
+
+Added in the independent check (Claude, 01-Dec-2026): facts that the part's check noted on confirmed statements and that
+no evidence statement held, each added as a new statement numbered after the last, marked "(added at check)" and naming
+the statement it adds to.
+
+- **P04-S144** | INTERPRETATION | (added at check) (A03 P-11 point (4); adds to P04-S102) For A03 P-11 point (4), the
+  record stays held in the running process only when the step between the CANCELLED commit and the release fails by an
+  exception (for example in the lookup at `orders/eod_squareoff.py` L908, caught at L937-940); after a process stop the
+  restart rebuilds memory at once. Evidence: the lines named.
+- **P04-S145** | FACT, HISTORICAL | (added at check) (the initialisation guard; adds to P04-S034)
+  `get_live_reservations` (L1543-1560) and `today_realized_pnl_carryover` (L1938-1965; by design, docstring L1953-1954)
+  also skip the initialisation guard. Evidence: the lines named.
+- **P04-S146** | FACT, HISTORICAL | (added at check) (a comment in A01's file; adds to P04-S009) The `main.py` comment
+  at L2692 ("While force_intraday_only=true (current state)") is stale against the committed file (HISTORICAL; A01's
+  file). Evidence: `main.py` L2692; the committed value at P04-S009.
+- **P04-S147** | INTERPRETATION | (added at check) (arithmetic; adds to P04-S080) With the buffer, the original
+  COVER_ORDER RESERVE row holds 1,050.00, so the restored commit at the same price has an excess of 1,050.00 − 1,200.00
+  = −150.00, which reaches the per-bucket guard if the bucket has less than about 149.00 of slack (P04-S072's
+  mechanism). Evidence: P04-S080 and P04-S072.

@@ -774,4 +774,51 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 6 -->
 
+## 7. The A03 storage contract used, and the configuration keys (committed values only)
+
+- **P05-S078** | FACT | The store methods this part's code calls (A03's contract; interface), with their error
+  behaviour: `transaction()` for the INSERT (P05-S024); `fetch_all` (Phase 2's rows, L1927-1936; the chain,
+  L2012-2022) and `fetch_one` (`_commit_exists`, L2230-2234; the restore, L2259-2266), thin wrappers with no `try`
+  that return rows, or `None` for no row (`core/state_store.py` L564-586); `get_all_open_trades` (P05-S035);
+  `get_reservation_id_for_signal`, the latest RESERVE row by `ORDER BY ledger_id DESC LIMIT 1` (L1281-1298); and
+  `get_daily_realized_net_pnl`, for rehydrate's log line only (L1896-1897). None of these calls is wrapped in a `try`
+  in the fund manager: a database error propagates to the caller (the seed and rehydrate: `main.py`'s generic route,
+  P05-S003, P05-S049; the sync: `main.py`'s `except`, P05-S022). The reconciler's check 7 calls
+  `sum_fm_ledger_margin_delta` (no entry-type filter, 0.0 for a chain with no rows; `core/state_store.py`
+  L1252-1278) and catches its error per reservation (`orders/order_reconciler.py` L4027-4034). Evidence: the lines
+  named.
+- **P05-S079** | FACT | The A03 schema used (interface): `fm_ledger` (`core/schema.sql` L518-542), with the
+  eight-type CHECK (L521-524), the generated `date` (L541) and indexes on `ts`, `date`, `reservation_id` and
+  `session_id` (L544-554); the replay's chain read filters on `reservation_id`, Phase 2 on `entry_type`, `ts` and
+  `pnl_delta`; the trades and orders tables as at P05-S035. A03 Q-19 concerns the order of `get_day_opening_capital`'s
+  INIT read (P05-S029, P05-S086). Evidence: the lines named.
+- **P05-S080** | FACT | The configuration keys that reach this part (committed values; production-effective values
+  UNKNOWN / NOT ESTABLISHED):
+
+| Key (`config/system_config.yaml` line) | Committed | Loader rule (`core/config_loader.py`) | Reaches | Code-effective |
+|---|---|---|---|---|
+| `drift_handler.log_only_threshold_rs` (L727) | 250.0 | default 250.0; > 0; ordered (L1884, L1889-1895, L1906-1918) | the handler, through `main.py` L3853-3857 | 250.0 |
+| `drift_handler.soft_kill_threshold_rs` (L728) | 1000.0 | default 1,000.0; as above (L1885) | as above | 1,000.0 |
+| `drift_handler.hard_kill_threshold_rs` (L729) | 2500.0 | default 2,500.0; as above (L1886) | as above | 2,500.0 |
+| `drift_handler.consecutive_cycles_before_escalate` (L730) | 3 | default 3; ≥ 1 (L1887, L1897-1904) | as above | 3 |
+| `order_reconciler.capital_drift_tolerance` (L470) | 50.0 | required; ≥ 0.0 (L1009, L1068-1073) | the reconciler's config (`main.py` L3123, L3132; A12's); check 7's tolerance (`orders/order_reconciler.py` L4024) | 50.0 |
+| `order_reconciler.poll_interval_sec` (L469) | 15 | required int (L1008) | the reconciler's config (A12's); the cadence of check 7 | 15 s |
+| `capital.intraday_bucket_pct`, `capital.positional_bucket_pct` (L197-198) | 0.70, 0.30 | P04-S116 | the constructor (P04-S116) | 0.70 and 0.30: the INIT split (L478, L481) and `_bucket_base` (L2334-2335) |
+
+  The fund manager reads no file itself (P04-S117); the drift handler reads only its config object. Evidence: the
+  lines named.
+- **P05-S081** | FACT, HISTORICAL | Constants with no key, used by this part: `_INVARIANT_TOLERANCE = 1.0` (L157; the
+  overflow test, L1500-1501, and every `_check_invariant` call); the FM9 trigger, a literal 1.0 (L1488); the rounding
+  to 2 dp of the equality (`capital/invariant.py` L185-186) and its default tolerance 0.01 (L49, never used by the
+  fund manager); the zero-expected threshold 1.0 (`capital/drift_handler.py` L166); the escalating set (L66-70); and,
+  in `main.py` (A01's), the 09:15 time (L994), the 30 s sleep step (L1010) and the notification threshold 1.0
+  (L1022); the reconciler's 09:00 to 15:45 window is A12's (`orders/order_reconciler.py` L117-118). HISTORICAL: the
+  legacy pending list asks for `_INVARIANT_TOLERANCE` to be made configurable (P04-S118). Evidence: the lines named.
+- **P05-S082** | INTERPRETATION | Of the drift ladder, only the three thresholds and the count are configurable: which
+  publishers can trigger a kill, the sync's trigger, the time of the sync and the invariant's tolerance are fixed in
+  code (P05-S081); A01 IC-49 ("no fixed times" against the 09:15 time) is A01's and is not reopened. Evidence:
+  P05-S080, P05-S081.
+
+<!-- END OF SECTION 7 -->
+
 <!-- DRAFT-END -->

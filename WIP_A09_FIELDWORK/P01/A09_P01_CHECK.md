@@ -170,4 +170,59 @@ Helper working file under the D-44 working method; not a project record. The che
   passes `upper_circuit > 0` and reaches `quantize` (raises `decimal.InvalidOperation`); a negative margin moves the safe
   edges outside the band (arithmetic).
 
+### Block 3: P01-S051 to P01-S075 (sections 1.13 to 3)
+
+- **P01-S051** | CONFIRMED | `orders/order_protocol_limit.py`: `place_exits` (L270) SL leg L324-327, TGT leg L346-349;
+  `place_tgt_only` (L527) L560-563; `direction=entry_side`, `entry_fill`, band from `self._circuit_limits(symbol)` (L319,
+  L557); no tick or margin argument. Owner A10 (index entry A10).
+- **P01-S052** | CONFIRMED | Grep of every name of the module over non-test `*.py` gives exactly the importers of the
+  section 1.14 table (13 files, line ranges checked row by row), plus `core/exceptions.py` L184 (docstring of
+  `SLUnplaceableError`) and comment-only mentions (for example `orders/order_placer.py` L140, L930, L2728;
+  `orders/cnc_gtt.py` L52); no import in `capital/` or `signals/`.
+- **P01-S053** | CONFIRMED | `SlBreachMonitor` (L39) appears in no other non-test line (grep).
+- **P01-S054** | CONFIRMED | Header L1740-1742, constants L1744-1746, function L1748-1895, next header L1897-1899;
+  signature L1748-1753 exact. A07 RP-18 (MATCH): "none of `_derive_prices`'s inputs is an A07 output".
+- **P01-S055** | CONFIRMED | Docstring L1754-1774 and module header L21, L32 quoted correctly; the docstring names no HALT
+  mode, no ZERO_SL reject and neither INVALID_DERIVED_PRICE reject.
+- **P01-S056** | CONFIRMED | L1775; exact `== "LONG"` at L1781, L1836, L1859, L1869, L1885; `strategies/schema.py` L24,
+  L143-150.
+- **P01-S057** | CONFIRMED | L1778-1798 as stated (reason text and "Check strategy.entry_offset_pct < 1.0."); comment
+  L1787-1788; schema L81-82, L188-195, L244-249. The receiver's refusal of a price at or below 0 is A06 WA-07's MATCH part;
+  the re-anchor's `live_ltp > 0` test is L1092; `nan <= 0` is false.
+- **P01-S058** | CONFIRMED | L1813-1839 as stated; comment L1815-1824 (E.1, 2026-04-25) quoted correctly.
+- **P01-S059** | CONFIRMED | L1801-1811 as stated; `atr_multiplier` absent from `signals/signal_processor.py` (grep).
+- **P01-S060** | CONFIRMED | L1840-1846; schema L35, L197-204.
+- **P01-S061** | CONFIRMED | L1849-1871 as stated; bounds read without `float()`; schema L88-89, L215-220, L308-312,
+  L315-319. Note: the `else 0.0` branch of L1850 cannot be reached after the reject at L1786 (section 3, O-07).
+- **P01-S062** | CONFIRMED | Arithmetic: LONG entry 100 x 0.999 = 99.9, stop 98.90100000000001, ratio
+  0.009999999999999952; SHORT entry 100.1, stop 101.101, ratio 0.010000000000000049 (exactly the draft's values). The
+  cross-field rule L303-312 covers FIXED_PCT only. Committed `sl_pct` values (0.008, 0.01, 0.012, 0.015, 0.02) equal no
+  bound (0.003, 0.05, 0.005, 0.08).
+- **P01-S063** | CONFIRMED | L1873-1893 as stated; L1745-1746.
+- **P01-S064** | CONFIRMED | Comment L1873-1876 quoted correctly; no re-check after L1893. Arithmetic: entry 250.09965;
+  bounded stop 247.0984542; buffered stop 246.3571588374; ratio 0.014964 (= 1 - 0.988 x 0.997); 0.012 outside the window;
+  at `sl_pct` = `sl_max_pct` the ratio exceeds the maximum by `factor` x (1 - `sl_max_pct`), about the buffer.
+- **P01-S065** | CONFIRMED | L1886, L1888.
+- **P01-S066** | CONFIRMED | L1744-1746, L1881; `now = now_ist()` at L910; `now.time()` at L1029 and L1099;
+  `core/time_authority.py` is A01's (index entry A01).
+- **P01-S067** | CONFIRMED | L1895; grep for `round(`, `round_to_tick`, `quantize` in `signals/signal_processor.py`:
+  none.
+- **P01-S068** | CONFIRMED | Checks at L1789-1790, L1843-1844, L1804-1805, L1826-1827; handlers L1201, L1662, L2598
+  (the gate path's L2316 has the same form but no derivation runs on that path); A06 EV-07 records the double prefix
+  (code path cites L1803-1806 and L1913-1918); generic handler L1233-1246 writes PLACEMENT_FAILED.
+- **P01-S069** | CONFIRMED | Grep: calls only at L1028 and L1098; mentions in `screening/entry_gate.py` L66 and
+  `orders/shadow_tracker.py` L821 (comments) and the module header L32.
+- **P01-S070** | CONFIRMED | Reading with IEEE semantics, checked by calculator: NaN trigger gives NaN entry (`nan <= 0`
+  false), NaN stop, NaN ratio, no bound comparison true: (NaN, NaN); infinite trigger gives infinite entry and stop,
+  `abs(inf - inf)` = NaN, NaN ratio, no adjustment: (inf, inf). A06 WA-07: "How later stages treat such a price is A07's
+  to A10's."
+- **P01-S071** | CONFIRMED | Each row matches the lines and statuses above.
+- **P01-S072** | CONFIRMED | Signature L1901; `_atr_fallback_mode` and `_tgt_min_pct` set at L224-225; docstring
+  L1902-1909 and header L33-34 quoted correctly. Note: the function also uses the logger `self._log` (L1919-1921) for
+  the ATR WARNING; no other value input, so the conclusion drawn in P01-S104 holds.
+- **P01-S073** | CONFIRMED | L1910-1922 as stated; exact `== "LONG"` at L1926, L1933.
+- **P01-S074** | CONFIRMED | L1924-1936; `orders/price_math.py` L113-116; schema L36, L206-213, L94, L322-326, L95,
+  L229-234; `tgt_pct` has no field validator (grep).
+- **P01-S075** | CONFIRMED | L1937-1941; schema L206-213.
+
 <!-- CHECK-CONTINUES -->

@@ -4,3 +4,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 
 01-Dec-2026 15:36 IST | DRAFT | section 1 (configuration table; P07-S001 to P07-S016; 256 line assertions re-verified) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 2 (remaining inherited items)
 01-Dec-2026 15:39 IST | DRAFT | section 2 (remaining inherited items WA-06, SL-29, SL-30, EG-01, XS-08, PQ-02; OI A03-12, A03-17, A05-48, A06-09, A07-21; P07-S017 to P07-S031) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 3 (coverage matrix by script)
+01-Dec-2026 15:44 IST | DRAFT | section 3 (coverage matrix by script: 76 items, 22 OI entries, 63 related records; P07-S032 to P07-S036; no item without coverage) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 4 (intent sources)

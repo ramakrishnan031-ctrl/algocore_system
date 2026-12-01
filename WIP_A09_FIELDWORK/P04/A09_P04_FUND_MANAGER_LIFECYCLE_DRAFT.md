@@ -9,7 +9,7 @@ R:R, sizing, risk and capital allocation).
 | Legacy baseline | trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21); local read-only clone; nothing run, imported, tested or installed; no endpoint contacted. |
 | Governing | D-44 (P1, P2, P4, P5 and the working method); Master System Investigation Index, entry A09; the approved A01 to A08 records, cited by ID; the P04 brief. |
 | Scope boundary | Part P05 covers the ledger replay (`rehydrate_from_open_trades`, `_replay_open_trade`, `today_realized_pnl_carryover`), the carry fields, the invariant (`_check_invariant`, `capital/invariant.py`), drift (`sync_from_broker`, BL-3 check 7) and the broker sync. This part points to P05 for those and describes only how the lifecycle methods call them. |
-| Started | 01-Dec-2026 13:31 IST |
+| Started | 01-Dec-2026 13:08 IST |
 
 ## 0. Conventions
 

@@ -137,3 +137,110 @@ L2454-2457); the reconciler's manual-close call passes `gross_pnl = pnl_delta + 
 L175-186; handler L187-188). Note: the `try` (L143) also covers the body formatting (L159-174).
 
 <!-- END OF SECTION 1 -->
+
+## 2. Statements P06-S026 to P06-S050
+
+**P06-S026** — CONFIRMED. L159 (`strftime("%H:%M")`), L160-174 (the five parts as quoted; the two restart lines begin
+with "  - ").
+
+**P06-S027** — CONFIRMED. L144-150 (the quotation; the draft's single quotes stand for the code's double quotes, and
+"..." leaves out ", so it states the conditional. ⛔"), L152-158 (rest of the comment), L176-181 (severity comment).
+The FACT clause rests on P06-S028 and P06-S012, both confirmed.
+
+**P06-S028** — CONFIRMED. L131-188 hold no SQL, no bus publish and no file write. `git grep _paused_today` (mandatory
+exclusions): code hits only L42, L47, L60, L132 and the comment L153; the one test hit is a docstring
+(`tests/unit/test_fix130_strategy_governor.py` L226); the rest are legacy documents. `main.py` L846-862, L3618, inside
+`_main_locked` (def L2193; `app_config = load_all(config_dir)` at L2198). INTERPRETATION sound and hedged (A01's and
+A16's lifecycle).
+
+**P06-S029** — CONFIRMED. `alerts/telegram_notifier.py` L348-356 (signature), L375-382 (disabled: INFO log, audit,
+`SendResult(success=True, ..., delivered_to=[])`), L384-396 (routing; comment L392 "INFO or WARN: attempt, drop on
+failure (TG4)"; docstring L360-363). The governor discards the return value (L175-186).
+
+**P06-S030** — CONFIRMED. No lock (no `threading` import, L11-15). `config/system_config.yaml` L344-345
+(`worker_count: 5`); `main.py` L865-867 (`max_workers=2`, prefix "gate-release"), L870-887 (the worker calls
+`continue_from_gate`; submitted at L887), L3786 (`on_confirm=signal_processor.continue_from_retest`);
+`signals/signal_processor.py` L2381-2382; `core/state_store.py` L107-113 (`busy_timeout = 30000`), L215-249 (one
+connection per thread, `timeout=30`). INTERPRETATION sound: two threads can both pass L60 before either reaches L132.
+
+**P06-S031** — CONFIRMED. L40, L71, L133-141, L188; `main.py` L860. `core/logger.py` L266-275: `get_logger` returns a
+plain cached `logging.Logger` (handlers attached elsewhere).
+
+**P06-S032** — CONFIRMED. `core/schema.sql` L257-268 are the only index definitions on `trades` (text search of
+`*.py` and `*.sql`, tests excluded); governor L97-99, L116-119.
+
+**P06-S033** — CONFIRMED. `wc -l` gives 274; one class (L88) with nine tests at L90, L100, L110, L128, L145, L161,
+L180, L201, L222, as described; helper L59-85 (status 'CLOSED', `gross_pnl`, `created_at` and `updated_at` both `ts`).
+No test passes `lookback_days` (the fake's default is 10, L32-38), and none writes `net_pnl`, `exit_time`,
+CLOSED_MANUAL or a separate `updated_at` (text search).
+
+**P06-S034** — CONFIRMED. `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L350-360 (header "×2 on 03-Aug"; "Fired live
+today", 11:09 and 11:56), L443-460 (restart table: [10:00, 12:00) re-pauses, [12:00, 15:00) resumes), L524-527
+("writes NO DB row"; "exist only in logs"); `docs/audit/rulings_1_2_verification_07aug2026.md` L272 (columns "value
+@07-Aug" and "(P) rejections all-time") and L277 (4,433); `ops_dashboard/docs/G2a_capacity_inventory.md` L143 ("4,433
+rejections", `REJECTED_STRATEGY_CIRCUIT_BREAKER`; values re-read on 07-Aug-2026, L111). The UNKNOWN is kept.
+
+**P06-S035** — CONFIRMED. `main.py` L846-862 (import L848; `getattr` L849; None L850-851; telemetry L855; construction
+L856-862). `_build_strategy_governor` occurs in non-test code only at `main.py` L846 and L3618.
+
+**P06-S036** — CONFIRMED. `core/config_loader.py` L1987-1988, L2023, L2420-2426, L2441-2450 (system file L2442),
+L2457-2516 (`model_validate` L2507; an empty file becomes `{}`, L2503-2504); `main.py` L2198 (`load_all`), L849-851;
+A01 AUDIT L532 (table row: MATCH; FACT; owners "A01 (call site); A09, A07") and L2006 (detail row: "returns None when
+`strategy_circuit_breaker` is absent ..."). Item (g): W-23 is cited unchanged and the reading is left to A01
+(P06-S122); no statement of the draft alters W-23's owner cells (D-44 P3).
+
+**P06-S037** — CONFIRMED. `main.py` L2233-2237 (`StateStore`), L2628-2642 (`TelegramNotifier` in `_main_locked`, def
+L2193), L2645 (`mode_label`), L860, L3618; governor L41, L183.
+
+**P06-S038** — CONFIRMED. `signals/signal_processor.py` L191, L235; calls L985-990, L2085-2093 (comment L2085-2087),
+L2427-2430; docstring L2377-2378. `git grep _strategy_governor` (mandatory exclusions, tests excluded): the seven
+processor hits (L235, L985-986, L2088-2089, L2427-2428) and the builder's name in `main.py` (L846, L3618).
+
+**P06-S039** — CONFIRMED. FCFS: L906-907, L910-912, L915-921, L928, L933-953, L959-972, L977-982, governor L985-990,
+screening L998. Gate: L2038-2039, L2042-2044, L2048, L2051-2057, L2062-2075, L2078-2083, governor L2088-2093, stored
+prices from L2095. Retest: L2397-2398, L2399-2401, L2405, L2407-2409, L2411-2418, L2420-2425, governor L2427-2430,
+structure prices from L2432. Reservations L1328, L2158, L2491. Note (lines): `reservation_id = None` is at L890, L2030
+and L2389 (the draft's L2029 and L2388 are the `start_mono` lines just above). A06 EV-19 (A06 AUDIT L4918) records the
+FCFS order with the governor between the lookup and the screener.
+
+**P06-S040** — CONFIRMED. `_PipelineReject` L94-100; FCFS handler L1193-1220 (INFO L1194-1196; `entries_rejected`
+L1199-1200; status and reason L1201; P2_REJECT L1202-1211; release only `if reservation_id`, L1213-1217; tally
+L1218-1220); gate L2309-2338; retest L2594-2614; `core/schema.sql` L60-70 (`OR status GLOB 'REJECTED*'`, L66). Note:
+the gate and retest INFO lines begin "Gate signal ..." and "Retest signal ..." (L2311, L2595).
+
+**P06-S041** — CONFIRMED. `config/expected_managers.yaml` L4, L25-27 (frozen 2026-08-01 against `297b587`), L380 (as
+quoted); builder at `main.py` L846. Stored traces: status and reason (L1201), P2_REJECT capture (L1202-1211).
+
+**P06-S042** — CONFIRMED. `git grep STRATEGY_CIRCUIT_BREAKER` (mandatory exclusions): in code only
+`signals/signal_processor.py` L990, L2093, L2430 and `ops_dashboard/backend/readers/db_reader.py` L50; the rest are
+legacy documents.
+
+**P06-S043** — CONFIRMED. L57-87, L131-188; the `extra` keys (`strategy`, `today_pnl`, `avg_daily_loss`,
+`loss_multiplier`) are not attributes of a standard log record and `get_logger` returns a standard `logging.Logger`
+(`core/logger.py` L266-275), so the WARNING call raises nothing for them. Outer handlers `signals/signal_processor.py`
+L1233-1238, L2340-2345, L2616-2620 (status PLACEMENT_FAILED).
+
+**P06-S044** — CONFIRMED. `signals/signal_processor.py` L213-216 (the comment; the draft's L212 is the line before);
+A07 AUDIT EG-01 (L3172: "no route sends a screened signal to `add()`"); A03 AUDIT H-50 (L1031: only rehydrated
+`gate_state` rows can reach the path); A08 AUDIT L352 (the row for A07 SL-06: "at the committed values nothing is
+built; with the switch on, `continue_from_retest` ... is not reached through the monitor at the baseline wiring") and
+RT-01 (L2232); A06 AUDIT PQ-13 (L3990: "a runtime claim, UNKNOWN as a fact"). Item (b): the INTERPRETATION that at the
+baseline wiring only the FCFS call is reachable follows from these owners' records, and the draft keeps production use
+of the other two calls UNKNOWN.
+
+**P06-S045** — CONFIRMED. Decision Register D-38 (reading (b)); Open Issues Register A06-08, Owner ("A09 (the strategy
+governor)") and Next action; `signals/signal_processor.py` L985-998.
+
+**P06-S046** — CONFIRMED. INTERPRETATION sound from P06-S010, S012, S018 and S039 (the governor precedes screening
+L998, sizing and the reservations L1328, L2158, L2491 on each path).
+
+**P06-S047** — CONFIRMED. `wc -l` gives 174; L2, L5-6, L9-18; all ten quotations match.
+
+**P06-S048** — CONFIRMED. L20-24; `Optional` occurs only at L24 (text search).
+
+**P06-S049** — CONFIRMED. L27-33.
+
+**P06-S050** — CONFIRMED. L52-54; docstring L37-50 (L40, L41-49). INTERPRETATION sound: every call with names logs at
+least once (L90-93, or L118-125; on a read failure L153-156 and then L90-93).
+
+<!-- END OF SECTION 2 -->

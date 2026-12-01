@@ -234,3 +234,111 @@ timeout also leaves both database terms, but its kept reservation (SP L1464 to L
 authoritative term (P03-S122 (b)).
 
 <!-- END OF BLOCK 2 -->
+
+---
+
+## Block 3 — P03-S051 to P03-S075
+
+**P03-S051** — CONFIRMED. The delivery daily branch L652 to L658 has no reservation term; the Bug B window is stated at
+L621 to L627.
+
+**P03-S052** — CONFIRMED. L673 to L682 (reason exact); comment L674 to L675 exact; FIX-183 L346 to L348 ("A
+cross-day streak was a deadlock" L346 to L347); YAML L315 (4). The interpretation follows from L349 (today-scoped
+read) and L812 to L816 (the newest closed trade decides).
+
+**P03-S053** — CONFIRMED. SS L988 to L998 (CLOSED, CLOSED_MANUAL; `net_pnl IS NOT NULL`; `SUBSTR(exit_time, 1, 10) =
+?`; `ORDER BY exit_time DESC` only; no strategy or product filter); RE L349 asks for `self._max_consec + 1` rows.
+
+**P03-S054** — CONFIRMED. L684 to L731: `limit` L693, `daily_pnl` L694, the MTM read L695, `use_unrealized` L699,
+`enforced_pnl` L700, `shadow_pnl` L702, condition L722, counter L725, `u_note` L726, reason L727 to L731 exact.
+
+**P03-S055** — CONFIRMED. WARNING L704 to L709 and INFO L711 to L720 (texts exact; the INFO needs `snap.total > 0`, a
+fresh MTM and `not use_unrealized`); FM `_MTM_STALE_AFTER_SEC: float = 45.0` (L1649), `mark_unrealized_mtm_refreshed`
+L1652 to L1658, `get_unrealized_mtm_status` L1660 to L1672 (`<=` 45 s), `update_unrealized_mtm` L1615 to L1625; FM
+L1648 names the order reconciler as the populator (A12's).
+
+**P03-S056** — CONFIRMED. SS L2647 to L2680 (`COALESCE(SUM(pnl_delta), 0.0) ... FROM fm_ledger WHERE date = ?`; docstring
+L2663 to L2665 names RESET_PNL); FM L1596 to L1599; YAML L316 (0.03); arithmetic 0.03 × 10,000 = 300. The dashboard
+document `ops_dashboard/docs/G2a_capacity_inventory.md` L53 (row 3) and L278 ("D2") say what the draft says. Note: "D2"
+is that legacy document's own label for one of its ambiguity decisions, not a project decision.
+
+**P03-S057** — CONFIRMED. RE18 L41 to L48 (scope note L45 to L48); L327 to L339; L693 to L695; YAML L309 to L317 (the
+SCOPE comment L309 to L312; both percentages 0.03 at L316 and L317).
+
+**P03-S058** — CONFIRMED. FM `reset_daily_pnl` L1687 to L1715 (RESET_PNL row L1704, `pnl_delta=-old_pnl` L1710); YAML
+L49 to L53 (15:17; "It also does the WAL checkpoint and fund_manager.reset_daily_pnl", L50 to L51), L47 (15:00), L48
+(15:15); `orders/eod_squareoff.py` L253 to L255 (second RESET_PNL row on a partial-failure retry); SS L2663 to L2665.
+
+**P03-S059** — CONFIRMED. L722 (`snap.total > 0` in the rejection test), L736 (check 8 skipped), L531 to L541 (check 3
+first). The interpretation follows.
+
+**P03-S060** — CONFIRMED. L733 to L763: `projected` L737, strict `>` L738, counter L742, enforce rejection L746 to
+L753, observe WARNING L754 to L763 (texts exact), then fall-through to check 9. YAML L313 to L314 (0.40, 0.40), L322
+(`observe`). Point (d): observe-only holds at the committed value. Note: the WARNING and the counter are reached only
+by calls that pass checks 1 to 7, so "on every call above the threshold" means every call that reaches check 8 with
+`projected` above the threshold.
+
+**P03-S061** — CONFIRMED. `orders/order_placer.py` L971 to L973 (`margin_reserved = self._fm.required_margin(qty=...,
+price=entry_price, intent=...)`, no buffer), L1001 (sector), L1007 (`margin_reserved=`); FM reservation margin =
+`total_margin` including the buffer (L603, L626 comment "includes buffer"); leverage YAML L208 to L210; arithmetic
+0.40 × 5.0 = 2.0 times total capital in value; YAML L313 and CL L785 quotes exact.
+
+**P03-S062** — CONFIRMED. SS L926 to L931 (no product filter); `reserved` sums all live reservations whose symbol
+resolves to the sector (RE L456 to L459); both thresholds 0.40 (YAML L313 to L314).
+
+**P03-S063** — CORRECTED (incomplete premise; the conclusion holds in the `main.py` build). The arithmetic is right
+(YAML L226 and L254: 10 % concentration of total capital; leverage 5.0 and 1.0; 5 × 2 + 3 × 10 = 40 %), but the
+statement omits why a position's value stays at the 10 % rung: the sizer applies the tier × performance multiplier
+after `min(risk, capital, concentration)` and allows up to twice the rung (`capital/position_sizer.py` L602 to L605,
+`tiered_qty = max(1, min(tiered_qty, raw_qty * 2))`; BUG-NI17 comment L644 to L645, "can reach 2x the tightest rung"),
+and the YAML sets `dynamic_by_winrate: true`, `max_multiplier: 2.0` (L241 to L243). The 10 % bound holds only because
+the committed tier weights are at most 1.0 (L238 to L240) and no performance weights reach the processor, so the
+weight is 1.0 on every call (P02-S066, P02-S136: SP L236, L1120; `main.py` L3575 to L3623 passes no `perf_weights`).
+With a weight above 1.0 a HIGH-tier position could reach 20 % of total capital in value (4 % intraday margin, 20 %
+delivery margin), and the registry's "cap unapproachable at current sizing" would no longer follow from the counts.
+The same premise carries into P03-S127 and P03-S142.
+
+**P03-S064** — CONFIRMED. L765 to L786 (mapping L771; test L772 to L775; WARNING L777 to L781; reason L782 to L786,
+exact).
+
+**P03-S065** — CONFIRMED. L788 to L794 (an f-string with no placeholder); SS L934 to L948 (no product, no date term).
+
+**P03-S066** — CONFIRMED. SS L940 to L948 and L961 to L970 use the same three statuses; `trades.direction` is `TEXT NOT
+NULL` (`core/schema.sql` L123), so `active_direction is not None` exactly when `has_dup` (barring a row change between
+the two reads). `docs/audit/rulings_1_2_verification_07aug2026.md` L84 to L85 (the zero-in-109,254 sentence) and L397
+(OPEN-4) quoted correctly. Note: the same document says at L83 to L84 that gate 2 (CONTRARY_POSITION) "runs first;
+gate 3 catches the remainder", which supports the draft's point that the code order does not make check 9
+unreachable; its own gate numbering (gate 1 the symbol-direction rule, gate 2 check 9, gate 3 check 10) is at L69 to
+L71.
+
+**P03-S067** — CONFIRMED. SP `_PipelineReject` L94 to L100 (`self.check` "used as REJECTED_<check> suffix"); status
+writes L1201, L2316 to L2318, L2598, L1662; raises L1324 to L1325, L2154 to L2155, L2488 to L2489. Note: the
+`signals.status` CHECK admits every `REJECTED*` value by GLOB (`core/schema.sql` L60 to L70, L66), so all ten names
+can be stored.
+
+**P03-S068** — CONFIRMED. Every row agrees with sections 3.1 to 3.10 and YAML L271 to L272, L283 to L284, L313 to L317,
+L322, L324; `main.py` L2896 to L2925. Note: row 7's test also requires `snap.total > 0` (L722).
+
+**P03-S069** — CONFIRMED. L422 to L468: `getattr` L447; degrade WARNING L449 to L454; `reserved` L456 to L459;
+`open_partial` L460; `max` L461; exception WARNING L462 to L468.
+
+**P03-S070** — CONFIRMED. Docstring L425 to L446; the quotes are exact.
+
+**P03-S071** — CONFIRMED. Buffered reservation margin (FM L557 to L612, L603); unbuffered trade-row margin
+(`orders/order_placer.py` L971 to L973); RE L456 to L461. The gate-path price point is P02 CHECK O-02's.
+
+**P03-S072** — CONFIRMED. RE L447 to L459; `orders/order_placer.py` L709 to L728 (sector frozen at insert from
+`ic.sector`); `core/instrument_cache.py` L188 (`reload` returns a new instance); no non-test `.reload(` call exists
+(`git grep`, tests excluded); `main.py` binds `instrument_cache` only at L2439 and L2441. Note: the placer receives the
+same object at `main.py` L3088 (`order_placer.set_instrument_cache(instrument_cache)`), which completes the
+"same cache" point.
+
+**P03-S073** — CONFIRMED. L805 to L817; docstring quotes exact; SS L994 (`ORDER BY exit_time DESC`).
+
+**P03-S074** — CONFIRMED. L819 to L839 (both WARNING texts exact); RE9 L29; "do not reject" L352.
+
+**P03-S075** — CONFIRMED. `main.py` L2907 to L2908 (comment and lambda exact), L2432 to L2449 (`None` on a load
+exception); `core/instrument_cache.py` L20 (IC8), L257 to L267 ("UNKNOWN" on a miss or a blank). (a) and (b) follow
+from RE L826 to L838.
+
+<!-- END OF BLOCK 3 -->

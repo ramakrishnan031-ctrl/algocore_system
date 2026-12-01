@@ -1199,3 +1199,156 @@ K-49; Open Issues A02-01 (b)). None of them is in the engine's construction path
 key names with the mandatory exclusions (tests excluded); `scripts/revert_temp_config.py` L36 to L52, L118 to L166.
 
 <!-- END OF SECTION 9 -->
+
+---
+
+## 10. Inherited items: the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+Each item keeps its record in the earlier topic (D-44: "A09 records its own side only"). The statements named are this
+part's facts on the A09 side.
+
+**P03-S121** — FACT. A01 C36d (private members across owners; A01 AUDIT C36d, "ISSUE (minor; a design coupling)";
+owners "A01 wiring; A04, A14 and A09 for the attributes"; Rama not needed). The record names one engine attribute:
+`getattr(risk_engine, "_max_open", 5)` (`main.py` L3639). Engine side: `_max_open` exists (`capital/risk_engine.py`
+L194) and holds `risk.max_open_positions`, so the allocator receives the configured value; the fallback 5 equals the
+committed value, so a renamed attribute would not show at the committed files and would diverge only if the key
+changed (INTERPRETATION). The brief's second private read, `_one_trade_per_symbol_direction`, is in the processor
+(`signals/signal_processor.py` L834, default `False`), as is a third, `_max_daily` (L730, default 0); both are recorded
+by A06 EV-10, not by C36d (P03-S134). The engine offers no public accessor for any of the three; it holds the direction
+flag expressly for the processor (P03-S013). Statements: P03-S013, P03-S093, P03-S101, P03-S113, P03-S115.
+
+**P03-S122** — FACT. A03 P-07 (the "active" trade set excludes EXITING, PENDING and UNKNOWN_IN_FLIGHT, although its
+docstring claims all live exposure; A03 AUDIT P-07, ISSUE (documentation against code); owners "A03 (the SQL sets); A09
+(risk engine, capital); A01 (EOD self-exit gate); A18 (allocator)"; Rama needed for treatment, question 16; Open Issues
+A03-32). Engine and processor side: the three-value set (PENDING_FILL, OPEN, PARTIAL) feeds check 4 (both branches),
+the check 8 floor, checks 9 and 10, and the processor's cap (literal sets); the executed set, which includes EXITING,
+feeds check 5 and the symbol-direction rule. On the capital side (the engine's reservation terms): the fund manager's
+docstring says a reservation lives from `reserve` until the entry fills (commit) or fails (release); on a placement
+timeout the processor keeps the reservation for the reconciler's recovery while the trade is UNKNOWN_IN_FLIGHT.
+INTERPRETATION: (a) an EXITING trade has passed its fill, so it is in neither the active set nor the live reservations:
+it holds no slot in check 4 or the cap, no share in check 8, and does not block checks 9 and 10, but it counts in check 5
+and the symbol-direction rule; (b) an UNKNOWN_IN_FLIGHT trade after a timeout stays in the live reservations, so check 4
+and check 5 on the intraday branch, the check 8 reserved term and the cap's reserved count include it, while check 4 on
+the delivery branch, checks 9 and 10, check 5 on the delivery branch and the symbol-direction rule do not; (c) whether a
+PENDING trade holds a live reservation depends on the route that left it (parts P04 and P05; A10 and A12), UNKNOWN /
+NOT ESTABLISHED here. Statements: P03-S024, P03-S041, P03-S042, P03-S049, P03-S066, P03-S090, P03-S095, P03-S108;
+`capital/fund_manager.py` L1562 to L1589; `signals/signal_processor.py` L1464 to L1483.
+
+**P03-S123** — FACT. A03 P-12 (UNKNOWN: store waits of up to 30 seconds while the fund manager's re-entrant lock is
+held; A03 AUDIT P-12, UNKNOWN / NOT ESTABLISHED; owners "A03 (lock wait); A06, A09 (lock scope)"). Engine and processor
+side: per admission, 13 database reads (intraday) or 15 (delivery) run inside `portfolio_lock` before `reserve` writes
+its ledger row and the processor writes `RESERVED` (P03-S105); the engine bounds none of them in time; the fund-manager
+reads in the engine re-enter the same lock. Whether the reads wait in practice is UNKNOWN / NOT ESTABLISHED, as P-12
+records for the writes. Statements: P03-S027, P03-S103, P03-S105.
+
+**P03-S124** — FACT. A03 P-13 (UNKNOWN: the risk engine's composite reads are not one snapshot; A03 AUDIT P-13, UNKNOWN /
+NOT ESTABLISHED; owners "A09; A03 (snapshot semantics only)"; it leaves to A09 "whether the fund-manager lock and the
+order of the status write and the reservation pop prevent it"). Engine side: (1) the reservation set cannot change
+during an approval, because every fund-manager mutation takes the lock that the approving thread holds (P03-S027,
+P03-S103); (2) trade rows can change between the separate store reads, which do not take that lock; (3) each composite
+takes the maximum with a database floor read earlier in the same call, `active_count` (check 4), `daily_count` (check
+5) and `existing_sector_margin` (check 8), each of which counts PENDING_FILL. INTERPRETATION: an entry whose reservation
+was popped before its row left PENDING_FILL is still counted by the floor, and an entry counted in both terms makes the
+figure stricter; a miss remains possible only if the row changed status between the floor read and the composite read
+in the direction that leaves both. The order of the status write and the reservation pop at a fill belongs to parts P04
+and P05 and to the fill handlers (A10, A11): not established here. Statements: P03-S024, P03-S027, P03-S042, P03-S049,
+P03-S069, P03-S104.
+
+**P03-S125** — FACT. A03 P-14 (UNKNOWN: `sector_exposure` cannot see rows whose `sector` is NULL; A03 AUDIT P-14, UNKNOWN /
+NOT ESTABLISHED; owners "A09; A03 (SQL)"). Engine side: the engine always passes a non-empty sector string (the
+resolved sector or "UNKNOWN"), so its `sector = ?` reads never match a NULL row; at the committed observe mode, NULL rows
+change only the logged would-reject figure and the snapshot's `sector_exposure_pct`, which no caller reads. Statements:
+P03-S007, P03-S028, P03-S060, P03-S074, P03-S075, P03-S076.
+
+**P03-S126** — FACT. A03 Q-42 (daily realized P&L; A03 AUDIT Q-42, MATCH; owners "A09; A03"; "the effect of the EOD
+RESET_PNL counter-entry on this sum is A09's meaning"). Engine side: `get_snapshot()` reads
+`get_daily_realized_net_pnl(today)` under the fund manager's lock on every approval, and check 7 uses it as the realized
+term: net of costs, wins and losses together, and every RESET_PNL row of the date included, so after the EOD reset at
+15:17 the gate sees only the P&L booked after the reset (P03-S058). Statements: P03-S023, P03-S054, P03-S056,
+P03-S058.
+
+**P03-S127** — FACT. A05 IR-06 (missing sector files, a missing F&O list or a missing `index_members/` directory are
+skipped with no message; A05 AUDIT IR-06, ISSUE (latent); owners "A05 (the refresh); A02 (the files; F-35 unchanged);
+A09, A18 (consumers of the sector)"; Open Issues A05-47). Engine side: a blank sector becomes "UNKNOWN" in the cache
+accessor and is pooled by check 8 into one "UNKNOWN" sector with no engine warning; at the committed observe mode this
+only logs. INTERPRETATION (arithmetic, P03-S063): if every sector were blank, the whole book would form one sector, and
+in enforce mode the 0.40 threshold would apply to the margin of all open, pending and reserved entries together; at the
+committed sizing it would bind only with nearly all slots used. The placer's UNKNOWN-share alert (0.20) is A10's.
+Statements: P03-S063, P03-S075, P03-S076.
+
+**P03-S128** — FACT. A06 ET-05 (the same-symbol cooldown runs from entry to entry and has no exit input; the later
+07-Aug ruling, as the legacy documents attribute it, says a flat symbol "immediately becomes eligible again"; A06 AUDIT
+ET-05, ISSUE with MATCH part; owners "A06 (the cooldown); A09 (the symbol-direction rule and the ruling it concerns)";
+"the intended rule is OPEN FOR RAMA (STUDY question 42; the legacy's OPEN-2)"). A09 side: the symbol-direction rule is
+on at the committed files and refuses a second entry on the same symbol, direction and book for the rest of the IST
+date (P03-S096); check 10 refuses any entry while a position on the symbol is active, account-wide; the cooldown (300 s,
+symbol text only) is applied after approval and reservation, the rule before approval inside the lock. INTERPRETATION:
+at the committed values a symbol that has just gone flat is refused again for the rest of the day in the same direction
+and book, and in either direction until 300 s after its last entry; a reversal after 300 s is allowed. HISTORICAL: the
+legacy ruling document (07-Aug-2026) says "The loosening half of Ruling 2 is `risk.one_trade_per_symbol_direction_per_day:
+false`" and, as its OPEN-1, that this flip is "NOT authorised"; the TICK 2 comment (09-Aug-2026) relates only the
+per-book scope to "Ruling 2's own second clause". These are the legacy's attributions; this part decides nothing
+(OPEN FOR RAMA as ET-05 records). Statements: P03-S093 to P03-S098, P03-S108; `signals/entry_throttle.py` L97 to L113
+(A06's); `config/system_config.yaml` L302, L353; `docs/audit/rulings_1_2_verification_07aug2026.md` L127, L394.
+
+**P03-S129** — FACT. A07 RP-18 (the decision handed to A09 and what A07 does not decide; A07 AUDIT RP-18, MATCH; owners
+"A07; A09"). P03 side: the engine receives no tier or score; its inputs are the symbol, the side, the intent (logged
+only), four fields of the sizing result, the signal id (logged only) and the in-flight count; the portfolio checks, the
+per-strategy cap and the symbol-direction rule are A09 decisions taken after A07's pass, and none reads an A07 output
+except through the sizer's quantity and margin, which used the tier (P02's subject). Statements: P03-S021, P03-S035,
+P03-S102.
+
+**P03-S130** — FACT. Open Issues A03-32 (P-07; history OPEN QUESTION; treatment AGREED in part, OPEN QUESTION in part).
+The risk-engine point in it is the record's "whether the capital side covers it through its reservations is A09's";
+the engine-side facts are P03-S122 (EXITING not covered; UNKNOWN_IN_FLIGHT after a timeout covered by the reservation
+terms only; PENDING not established). No answer, status or input is changed. Statements: P03-S122.
+
+**P03-S131** — FACT. Open Issues A03-33 (P-17, P-19, P-16, P-24, P-36; all MATCH; history OPEN QUESTION for (b), (c) and
+(d)). Engine and processor use of the three sets: (b) the executed set feeds check 5 (`count_trades_today`,
+`count_daily_delivery_trades`), the symbol-direction rule and the processor's metrics; (c) the settled set feeds check
+5's intraday branch and the metrics; (d) the open set (OPEN, PARTIAL) feeds check 4's authoritative total and the check 8
+partition, and the snapshot's `open_count`. No answer, status or input is changed. Statements: P03-S024, P03-S025,
+P03-S042, P03-S049, P03-S069, P03-S095, P03-S101.
+
+**P03-S132** — FACT. Open Issues A05-47 (IR-06, part a; history OPEN QUESTION; treatment AGREED in part). The engine
+side is P03-S127. No answer, status or input is changed. Statements: P03-S075, P03-S076, P03-S127.
+
+**P03-S133** — FACT. Open Issues A06-02 (ET-06, part a: which simultaneous signal the entry throttle admits; history OPEN
+QUESTION; owner field "A06 (the throttle's admission order); A07 and A09 (the admission decisions before it, decision
+B); A18 (the allocator's ranked admission, interface only)"). A09 side: the cap, the symbol-direction rule, the engine
+and the reservation decide inside `portfolio_lock`, a `threading.RLock`, in the order in which threads acquire it; no
+receipt time, trigger time or score enters any of these decisions, and the in-flight value passed to the engine is
+taken at the increment, before the lock. INTERPRETATION: when several signals compete for the last slot of a cap, the
+A09 decisions admit whichever acquires the lock first, as the throttle does after them; in allocator enforce mode
+(not at the committed "shadow") the allocator's ranking would order its batch (A18's). Statements: P03-S102,
+P03-S103, P03-S106; `capital/fund_manager.py` L354.
+
+**P03-S134** — FACT (related records, not in the P03 brief's list; for the lead to place; unchanged). A06 EV-10 records
+the processor's reads of `_one_trade_per_symbol_direction` and `_max_daily` as a latent weakness at the interface
+(ISSUE (minor); owner A09 for "the rule and the private names"). A06 XA-01 records that the status
+`REJECTED_DUPLICATE_SYMBOL` (check 10's label) is read as a duplicate by two A15 readers; the allocator's within-batch
+pre-check emits the same label `DUPLICATE_SYMBOL` in enforce mode (`allocation/portfolio_allocator.py` L182 to L183;
+A18's). A02 K-49 records the `risk` block as MATCH (13 keys) with the two private reads and `price_drift_threshold`
+(K-08). A02 L-42 records the direction flag's differing schema default. A02 F-20 and F-41 concern the revert script and
+the pre-flight's literal caps (P03-S119, P03-S120). Statements: P03-S093, P03-S101, P03-S115, P03-S118 to P03-S120.
+
+**P03-S135** — FACT. Summary map:
+
+| Inherited item | Earlier record (unchanged) | Statements in this part |
+|---|---|---|
+| A01 C36d | A01 AUDIT C36d | S013, S093, S101, S113, S115, S121 |
+| A03 P-07 | A03 AUDIT P-07; OIR A03-32 | S024, S041, S042, S049, S066, S090, S095, S108, S122, S130 |
+| A03 P-12 | A03 AUDIT P-12 | S027, S103, S105, S123 |
+| A03 P-13 | A03 AUDIT P-13 | S024, S027, S042, S049, S069, S104, S124 |
+| A03 P-14 | A03 AUDIT P-14 | S007, S028, S060, S074 to S076, S125 |
+| A03 Q-42 | A03 AUDIT Q-42 | S023, S054, S056, S058, S126 |
+| A05 IR-06 | A05 AUDIT IR-06; OIR A05-47 | S063, S075, S076, S127, S132 |
+| A06 ET-05 | A06 AUDIT ET-05 | S093 to S098, S108, S128 |
+| A07 RP-18 | A07 AUDIT RP-18 | S021, S035, S102, S129 |
+| OIR A03-33 | A03 AUDIT P-16, P-17, P-19, P-24, P-36 | S024, S025, S042, S049, S069, S095, S101, S131 |
+| OIR A06-02 | A06 AUDIT ET-06 | S102, S103, S106, S133 |
+| related: A06 EV-10, XA-01; A02 K-49, L-42, F-20, F-41 | as named | S093, S101, S115, S118 to S120, S134 |
+
+(Statement numbers abbreviated: S013 means P03-S013.) Evidence: the earlier records named; this part's statements.
+
+<!-- END OF SECTION 10 -->

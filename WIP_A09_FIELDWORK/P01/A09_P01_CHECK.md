@@ -447,4 +447,125 @@ A05, A04, A06, A09, A10 to A13, A19); A06 WA-07 (ISSUE, with MATCH parts; A06, A
 RP-18 (MATCH; A07, A09); A07 EG-24 (MATCH at the interface; A06, A07, A09, A10); A08 RT-32 (MATCH, A08's side; A08 with A06,
 A09, A10 at the interface). No ID, owner, classification, treatment or status is changed by the draft.
 
-<!-- CHECK-CONTINUES -->
+### Block 7: P01-S151 to P01-S157 (section 11.1)
+
+- **P01-S151** | CONFIRMED | Correctly UNKNOWN; the log lines cited exist at L1808-1810, L1853-1856, L1863-1866,
+  L1889-1893, L1919-1921.
+- **P01-S152** | CONFIRMED | Correctly UNKNOWN; log lines L1093-1097, L1089-1091, L1103-1106.
+- **P01-S153** | CONFIRMED | Correctly UNKNOWN (A18's runtime).
+- **P01-S154** | CONFIRMED | A06 WA-07's severity cell: "whether such a value ever arrived ... not established".
+- **P01-S155** | CONFIRMED | Comment L2236-2238; correctly UNKNOWN.
+- **P01-S156** | CONFIRMED | A04 OA-36's row ("HISTORICAL: the warning "fired 8×" up to 01-Aug-2026") and the A04 AUDIT
+  row for P02-S321 ("stays UNKNOWN").
+- **P01-S157** | CONFIRMED | Correctly UNKNOWN.
+
+Section 11.2 (pointers, not statements): each point cites statements that hold the facts named; no point classifies.
+Pointers the lead may add from this check: point 4 or 5, O-01; point 12, O-02, O-04, O-05, O-06; point 14, the gate-path
+qualifier of P01-S122; point 15, O-03.
+
+## 2. The drafter's three points
+
+### (a) INTERPRETATION examples resting on the drafter's re-computation
+
+- The examples so labelled or computed are in P01-S010, S011, S012, S016, S017, S026, S032, S044, S046, S048, S049, S062,
+  S064, S070, S079, S089 and S118, with plain arithmetic in S100, S117 and S126 (b). Each was confirmed from the cited
+  lines by reading and arithmetic (block entries above). All results hold; one explanation does not: P01-S012's cause
+  (decimal text against binary value) is not shown by 100.025, whose binary value lies above the midpoint (CORRECTED,
+  with 100.175 as a value that shows it).
+- No statement depends on executing legacy code. Every example is reproducible by arithmetic from the lines read; the
+  draft's convention (section 0) describes an independent re-implementation run outside the clone, which runs no legacy
+  file. Approved records used the same kind of working recomputation (A04 AUDIT CG-12, "T7, re-implementation of both as
+  read"; A07 AUDIT, "the recomputation by script of section 1"). Flagged statements: none.
+
+### (b) Interface-only statements about A04, A07, A10 to A13 and A18 files (D-44 P5)
+
+- A04: P01-S006, S120, S137, S138 state the adapter's tick contract and snap rules by citing A04's records (OA-36, OA-37,
+  CG-12); no sequencing.
+- A07: P01-S037, S038, S091, S105, S142, S144 to S148 leave the pre-fill decision, the gate and the stored prices to A07
+  (D-44 P4 wording in S038); no sequencing.
+- A10: P01-S023, S039, S048, S051, S101, S124, S125, S143 state what A10 passes to or does with A09's helpers; where order
+  appears it is attributed to A10 ("A10 owns the post-fill use and the caller sequence", S051; "A10 owns these calls and
+  their sequence (D-44 P5)", S124). P01-S018 and S027 describe A10's or the callers' handling of a helper's result (a cap;
+  a MARKET fallback), which is content at the interface, not sequencing; S027's content is CORRECTED.
+- A11: P01-S021, S023, S033, S035, S053, S112 stay at the interface, with reachability left to A11. P01-S127 goes further
+  into the content of A11's `_derive_sl_tgt_from_strategy` (its method mapping and fallbacks), for the single-source
+  comparison of scope item 4; it does not sequence A11's callers and leaves reachability to A11. Acceptable; the lead may
+  shorten it to a pointer.
+- A12 and A13: P01-S006, S027, S028, S033, S134 state calls and formulas; S028 states A13's formula for the same
+  single-source comparison ("owner A13; interface").
+- A18: P01-S082, S104, S106, S153 leave activation and batch timing to A18.
+- A06 (not in the list asked, noted for completeness): P01-S080 and S083 place the derivations relative to A06's
+  reservation and re-anchor block; both attribute the routing to A06 (D-44 P1).
+- Result: no statement takes a caller's ordering, orchestration or lifecycle into A09; no breach of D-44 P5 found.
+
+### (c) T-07, T-12 and A02-03 as A09-side code facts; A06-09 OPEN; A08-29 not answered (D-44 P2)
+
+- Section 7 (P01-S109 to S117) records code facts and INTERPRETATIONs at the baseline lines; its preface says "not as a
+  confirmation of them" and keeps the three items' IDs, owners, classifications and treatments; A06-09 is OPEN in the Open
+  Issues Register ("Decision: OPEN QUESTION (Rama answered OPEN on 19-Nov-2026)") and the draft keeps it OPEN; P01-S117
+  leaves A02-03 OPEN for Rama and its new-system input in A02's record. A grep of the draft finds no "confirm" applied to
+  T-07, T-12 or A02-03.
+- A08-29 ("one stop buffer shared by the entry and the exit", OPEN / not established) is stated as not answered in the
+  section 5 preface, P01-S133 and S149; no statement answers it.
+- One wording point for the lead (not a factual error): P01-S110 says the A09-side reading "agrees with A02 T-07's own
+  INTERPRETATION". T-07's text is "INTERPRETATION, for A06 to confirm", and D-44 P2 has A09 record its code facts "without
+  calling them a confirmation"; "agrees with" can be read as a confirmation. A neutral pointer (for example "A02 T-07's
+  INTERPRETATION, unchanged, says ...") avoids that reading.
+
+## 3. Omissions (in BRIEF_P01's scope, not recorded by the draft)
+
+- **O-01** (scope 1, edge cases) | `marketable_limit_price` and `calc_gtt_limit_price` also return 0.0, without an error,
+  for a SELL at about one tick: LTP 0.05 at the default 1 % buffer gives 0.0495, floored to 0.0 (`orders/price_math.py`
+  L149-150); trigger 0.05 at the committed 3 % GTT offset gives 0.0485, floored to 0.0 (L248-249). A positive SELL result
+  needs an LTP of at least 0.05 / 0.99 (about 0.0505) or a trigger of at least 0.05 / 0.97 (about 0.0515). The draft
+  records the zero result only for `calc_sl_limit_price` (P01-S032) and for a buffer of 1 or more (P01-S026).
+- **O-02** (scope 2 and 5, retest buffer) | No validator on `sr_detector.sl_buffer_pct` in the loader (`SRDetectorConfig`,
+  `core/config_loader.py` L1153 onward, validates only `anchor_intraday_interval`, `require_confidence` and `timeframes`,
+  L1225, L1236, L1243), in addition to the processor's unvalidated `float()` (L232). Code effect: a value of 100 or more
+  gives a LONG structure stop at or below 0 (L2438), which the bad-structure test then passes (L2447); a negative value
+  moves a LONG stop above `band_low`, into the band. Committed value 0.2 (L540). (A02's loader, A08's value, A09's use.)
+- **O-03** (scope 2, non-finite values on the retest path) | A NaN band edge gives a NaN structure stop; both comparisons
+  at L2447 are false, so no RETEST_BAD_STRUCTURE reject; the NaN stop reaches the sizer (L2455-2456) and `_derive_target`
+  (L2467), whose RISK_REWARD target is then NaN with the guard comparison false. `_retest_entry_estimate` keeps a NaN live
+  price out (`ltp and ltp > 0`, L2653) and falls back to the band edge. P01-S141's A06 WA-07 summary omits this path.
+- **O-04** (scope 2, helper contract) | In `_retest_entry_estimate`, `return float(fallback)` (L2657) lies outside the
+  `try` (L2644-2656): a non-numeric fallback raises out of the helper into `continue_from_retest`'s generic handler
+  (PLACEMENT_FAILED, L2616-2628).
+- **O-05** (scope 2, retest estimate) | The live estimate has no quote-age test and no bound against the trigger or the
+  band other than the bad-structure test (L2443-2452, L2642-2657): the retest counterpart of P01-S088.
+- **O-06** (scope 2, retest sides) | On the retest path the stop side follows `parked.direction` (L2435, "LONG" or "BUY")
+  while the target side follows `strategy.direction` (L1910, exact "LONG"). The diverter parks with
+  `direction=strategy_obj.direction` (L1045), so the two agree unless a parked candidate's direction differs from its
+  strategy's (A08's production of the parked values).
+- **O-07** (scope 2, bounds) | The `else 0.0` branch of `sl_distance_pct` (L1850) cannot be reached after the entry <= 0
+  reject (L1786).
+- **O-08** (scope 1, direction strings; context for P01-S019 and S142) | Other private side parsers outside A09's files:
+  `orders/slippage_recorder.py` L40-41 (A11; `(side or "").upper()`, no strip, `None` gives False),
+  `sr_detector/retest_confirm.py` L50-51 (A08; strips), and the processor's side mapping L1035 and display mapping L532
+  (A06).
+- **O-09** (scope 5, optional) | The strategy fields that bound T-07's effect, `entry_start_time` and `entry_end_time`, are
+  not in P01-S129's table: committed "09:25" in all 16 files, "15:00" in 15 and "11:00" in `pb01_breakout_retest` (L72-73);
+  read by A01's `is_entry_allowed_for_strategy` (`core/market_windows.py` L169-175). P01-S110 cites A02 T-11 for them.
+
+No omission was found in the price_math caller list (P01-S052), the inherited items (all 13 named in BRIEF_P01 are
+covered), the configuration keys named in BRIEF_P01, or the per-path table's four admission paths.
+
+## 4. Totals by verdict
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 146 | all statements not listed below (13 with a Note: S015, S019, S026, S041, S061, S072, S095, S101, S110, S129, S137, S141, S142) |
+| CORRECTED (substantive) | 1 | P01-S103 (the shadow allocator row of the per-path table) |
+| CORRECTED (minor) | 10 | P01-S012, S014, S017, S018, S027, S087, S092, S100, S120, S122 |
+| NOT SUPPORTED | 0 | none |
+| Total | 157 | P01-S001 to P01-S157, no gap, no duplicate |
+
+Omissions: 9 (O-01 to O-09). Drafter's points: (a) no statement depends on executing legacy code, every example confirmed,
+one explanation corrected (S012); (b) no D-44 P5 breach, S127 the furthest into another topic's content; (c) P2 respected,
+A06-09 OPEN, A08-29 not answered, one wording point (S110).
+
+## 5. Check status
+
+- Blocks 1 to 7, sections 2 to 4 complete; the draft was not edited; nothing here is a project record or a decision.
+
+<!-- CHECK-END -->

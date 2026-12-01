@@ -17,3 +17,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 17:03 IST | ASSEMBLY | STUDY section 5 (risk engine, cap and direction rules; 5.1 to 5.8) | A09_STUDY_2026-12-01.md | STUDY section 6
 01-Dec-2026 17:05 IST | ASSEMBLY | STUDY section 6 (fund manager reservation, commit, release; 6.1 to 6.8) | A09_STUDY_2026-12-01.md | STUDY section 7
 01-Dec-2026 17:06 IST | ASSEMBLY | STUDY section 7 (ledger, rehydration, invariant, drift, sync; 7.1 to 7.7) | A09_STUDY_2026-12-01.md | STUDY section 8
+01-Dec-2026 17:08 IST | ASSEMBLY | STUDY section 8 (governor, allocator, shadow engine, populations; 8.1 to 8.6) | A09_STUDY_2026-12-01.md | STUDY section 9

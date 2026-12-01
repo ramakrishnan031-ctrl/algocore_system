@@ -232,3 +232,133 @@ returns (L4334, L4362).
 heading and text use the phrase "a second capital owner".
 
 <!-- END OF BLOCK 2 (P04-S026 to P04-S050) -->
+
+## 3. Statements P04-S051 to P04-S075
+
+**P04-S051** — CONFIRMED. `git grep -c release_slm_buffer` (whole repository, mandatory exclusions): fund manager 5
+hits, `docs/audit/integrity_audit_2026.md` 1, `docs/audit/q9_money_path_coverage_map_18jul2026.md` 1,
+`docs/audit/system_security_audit_02jul2026.md` 1, `tests/unit/test_phase19_batch2.py` 3 (L83, L177, L181). Note: the
+five fund-manager hits are the comment in `reserve` (L561), the definition (L689), two log keys (L708, L715) and the
+invariant label (L760); "definition, docstring and log keys" is loose wording, without effect.
+
+**P04-S052** — CONFIRMED. `docs/audit/system_security_audit_02jul2026.md` L152 and `docs/audit/integrity_audit_2026.md`
+L2049-2052 as quoted (the source uses an em dash where the draft writes "--");
+`ops_dashboard/backend/readers/db_reader.py` L501-503; A04 OA-10's "Actual behaviour" field: "No non-test caller is
+shown to pass ... "SL-M"".
+
+**P04-S053** — CONFIRMED. L705-718, L727-737, L740-741, L744-756, L759-764; after the lock the violation is handled
+first (L767-769), then the INFO line and `True` (L771-779).
+
+**P04-S054** — CONFIRMED. L744-755 (no `strategy`); replay L2134-2144. Arithmetic checked: reserve 5,250.00 (buffer
+250.00); buffer release → record 5,000.00; fill at 2,500 → actual 5,000.00, excess 0.00. Live: availability −5,000.00,
+used +5,000.00 (balanced). Replay: RESERVE −5,250.00, buffer RELEASE not applied, COMMIT pops 5,250.00 from reserved,
+used +5,000.00, excess 0.00 → the three balances are 250.00 short of the total → end-of-replay violation. Not reachable
+(no caller).
+
+**P04-S055** — CONFIRMED. L562-563, L941-947, L2197-2210; at a fill price p' the excess is non-negative exactly while
+p' ≤ 1.05 × the reserved price (same quantity and intent).
+
+**P04-S056** — CONFIRMED. L781-786; docstring L787-806.
+
+**P04-S057** — CONFIRMED. L807-808, L810-817, L819-833 (no state change, no log), L835-849, L851-853, L855-869,
+L871-877, L879-886, L888-891.
+
+**P04-S058** — CONFIRMED. `orders/order_placer.py` L1194-1290 (only non-test caller, L1230); `main.py` L3081
+(`broker_adapter`); `_fetch_ltp` L4036-4058 returns `None` unless the LTP is positive (L4058); L1203-1209; L585, L668
+(default 0.005; `main.py` L3061-3087 passes no `price_drift_threshold`); L1224-1226; L1228-1234 (reason
+`f"price drift {drift_pct*100:.2f}% → ₹{current_ltp:.2f}"`); L1236-1258; release L4452; L1261; trade row L971-973 and
+L993-1010 before the check.
+
+**P04-S059** — CONFIRMED. `orders/order_placer.py` L1274-1276 (re-raise `OrderRejectedError`), L1277-1289 (log with
+"proceeding with original price"). Note: after a `CapitalInvariantViolation` the TOP_UP row and the record's raised
+margin stay applied (P04-S026), while the placer keeps the pre-drift `entry_price` (L1261 is not reached).
+
+**P04-S060** — CONFIRMED. L267-268; `orders/order_placer.py` L1224-1228 and the comment at L1272. With a positive
+quantity and leverage, `additional_margin > 0` exactly when the LTP exceeds the entry, for either side.
+
+**P04-S061** — CONFIRMED. L858-869 (no `strategy`), L1588-1589; `signals/signal_processor.py` L760-772 (effective
+L772). Arithmetic checked: `open_partial` 0, `active_incl_pending` 1 (the topped-up PENDING_FILL trade), tagged
+reservations 1 → `max(0 + 1, 1) + 1 = 2`; with the tag kept, `max(0 + 2, 1) + 1 = 3`; a cap of 2 rejects only when
+effective > 2 (L773), so the third entry is admitted in that window.
+
+**P04-S062** — CONFIRMED (traced line by line; exact arithmetic below). The statement's facts, arithmetic and
+conclusion hold.
+
+- Live path. `reserve(…, 10, 2500.0, "INTRADAY", …)`: base 10 x 2,500 / 5 = 5,000.00 (L558), buffer 250.00 (L562),
+  total 5,250.00 (L563); RESERVE row `amount` 5,250.00 (L584-595); `_apply_reserve`: availability −5,250.00, reserved
+  +5,250.00, record margin 5,250.00 (L2175-2189). The placer's top-up: 10 x 2,520 / 5 − 10 x 2,500 / 5 = 5,040.00 −
+  5,000.00 = 40.00 (`orders/order_placer.py` L1224-1226); `top_up_reservation`: TOP_UP row +40.00 (L838-849),
+  availability −40.00, reserved +40.00 (L852-853), record margin 5,290.00 (L857-869). `commit_to_used(rid, 2520.0,
+  10)`: actual 5,040.00 (L941-943); excess 5,290.00 − 5,040.00 = 250.00 (L947); COMMIT row `amount` 5,040.00 with
+  `balance_after − balance_before` = 250.00 (L951-968); `_apply_commit`: reserved −5,290.00, used +5,040.00,
+  availability +250.00 (L2206-2210). Net: availability −5,040.00, reserved 0.00, used +5,040.00: balanced.
+- Replay after a restart with the trade OPEN or PARTIAL. `initialize` re-seeds (L477-488). `_replay_open_trade` reads
+  the chain by `ledger_id` (L2012-2022): RESERVE → `_apply_reserve(margin=5,250.00)` (L2102-2117); TOP_UP → the `else`
+  branch records the anomaly "unexpected entry_type='TOP_UP' … not applied" (L2134-2144) and applies nothing; COMMIT →
+  `actual_margin` 5,040.00 (L2126), `excess` = `balance_after − balance_before` = 250.00 (L2127), `_apply_commit` pops
+  the record of margin 5,250.00 (reserved −5,250.00), used +5,040.00, availability +250.00 (L2128-2132, L2206-2210).
+  Net: availability −5,000.00, reserved 0.00, used +5,040.00, so availability + reserved + used rises by 40.00 while
+  `_total` does not move (the carry block L1831-1837 touches the positional bucket only; Phase 2, L1864-1872, adds each
+  P&L to both an availability and `_total`, so it keeps the offset).
+- The check. `_check_invariant("rehydrate", "BL-1")` (L1878-1883): the per-bucket guards run only when a partition is
+  below −1.0 (L2427-2454); the global `assert_capital_invariant` (L2455-2465) rounds both sides to 2 dp and raises when
+  `abs(lhs − rhs) > tolerance` (`capital/invariant.py` L185-189): delta 40.00 > 1.0 → `CapitalInvariantViolation`,
+  captured (L1880-1881); after the lock `_handle_invariant_violation` runs (L1886-1887: telemetry, then `hard_kill`
+  through the wired kill switch, `on_critical` None), then `CapitalStateInconsistent` is raised (L1888-1893).
+- Crash route: the restore re-applies the RESERVE amount 5,250.00 (L2259-2298), the commit's excess is 5,250.00 −
+  5,040.00 = 210.00, live availability −5,040.00 and used +5,040.00, and a later replay gives −5,250.00 + 210.00 =
+  −5,040.00: no offset, as the draft says.
+
+Precision added (none changes the verdict): (i) interface, A01's: `main.py` L2814-2825 catches
+`CapitalStateInconsistent`, logs CRITICAL `capital_state_inconsistent`, closes the store and returns 3, so the boot
+stops at every restart while such a trade stays OPEN or PARTIAL, after `hard_kill` has been called; (ii) the timeout
+route of `commit_adopted_entry` (record still in memory at 5,290.00) commits with excess 250.00 like the normal path and
+has the same offset; only the crash route lacks it; (iii) offsets of several topped-up trades add, so trades each
+topped up by 1.0 rupee or less can still fail together; (iv) the positional bucket keeps the offset too: DELIVERY 10 at
+2,500 reserves 26,250.00, a drift to 2,520 tops up 200.00 (26,450.00), the fill commits 25,200.00 with excess 1,250.00;
+replay: availability −26,250.00 + 1,250.00 = −25,000.00, used +25,200.00, and the carry 25,200.00 is added to both the
+positional availability and `_total` (L1832-1837): lhs − rhs = +200.00 → failure (whether a DELIVERY entry reaches the
+placer's drift check is A10's).
+
+**P04-S063** — CONFIRMED. L894-899; docstring L900-931 as quoted (L910, L912-917).
+
+**P04-S064** — CONFIRMED. L932-934, L935-939, L941-943, L944-947, L949-968, L972-976 with L2197-2210 (availability
+changed only `if excess != 0.0`, L2209-2210), L978 (not captured), L980-985.
+
+**P04-S065** — CONFIRMED. L941-947, L2206-2210. Arithmetic: full fill 5,000.00 to used, 250.00 returned; partial 6 x
+2,500 / 5 = 3,000.00 to used, 2,250.00 returned.
+
+**P04-S066** — CONFIRMED. No validation in L932-985. Note: for a NaN price the per-bucket guards do not fire (NaN
+comparisons are false, L2427-2443), but the global call's INV6 guard raises because `value >= -tolerance` is false for
+NaN (`capital/invariant.py` L155-160, L232-233); an infinite price trips the per-bucket guard. Either way BL-4 follows.
+
+**P04-S067** — CONFIRMED. L941-943, L957; L1264-1277. Note: within one process `self._leverage_map` is assigned only
+at L340 and never changed, so the commit's leverage equals the reservation's for the same intent; the two differ only for
+a record restored after a restart under a changed map or a bucket-derived intent (P04-S079, P04-S080), which is the
+restart case M-C7 addresses.
+
+**P04-S068** — CONFIRMED. L963-966; `core/state_store.py` L2714-2719 (regex at L2716), docstring L2691-2692; A03 Q-43
+row (MATCH; A09; A03). The formatting cases are language facts.
+
+**P04-S069** — CONFIRMED. L2206 (pop); `orders/order_placer.py` L1849 (`_on_order_partially_terminated`), L2040
+(`_on_order_status_changed`, note text at L2034), L2118 (`_handle_entry_fill`). OPEN QUESTION correctly left to A10.
+
+**P04-S070** — CONFIRMED. L562-563, L947, L2209-2210; with no caller of `release_slm_buffer`, the excess (or a full
+release) is the only return route of the buffer.
+
+**P04-S071** — CONFIRMED. `orders/order_placer.py` L1849, L2040, L2118 (statements); `orders/order_reconciler.py`
+L4447, L4501 (statements).
+
+**P04-S072** — CONFIRMED. Comment L944-946; L947, L2209-2210; L2427-2440; `capital/invariant.py` L232-233. Arithmetic
+checked: 10 x 100 / 5 = 200.00 + 10.00 = 210.00 reserved, availability 0.00; fill at 106: 212.00, excess −2.00,
+availability −2.00 < −1.0 → violation at L978 → L994-995 (BL-9) and L1020-1028 (BL-4). P01-S103 and P02-CHECK O-02
+support the two reachability examples.
+
+**P04-S073** — CONFIRMED. L932, L986-1040 as described (L994-995; L1006-1019; L1020-1034; L1035-1039; L1040);
+`_handle_invariant_violation`'s `triggered_by` L2497; docstring L926-928.
+
+**P04-S074** — CONFIRMED. L932-933; comment L987-988.
+
+**P04-S075** — CONFIRMED. L935-939, L986-1040; the recovery guards L1105, L1122-1128.
+
+<!-- END OF BLOCK 3 (P04-S051 to P04-S075) -->

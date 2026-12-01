@@ -323,7 +323,7 @@ committed block when present, the schema defaults (enabled true, 2.0, "12:00", 1
 explicit null would fail validation (the field is not optional). The builder's None branch is not reached through
 `load_all`. A01 W-23 records that the builder "returns None when `strategy_circuit_breaker` is absent" (MATCH).
 Which reading that record carries is A01's; it is noted here only. Evidence: `core/config_loader.py` L1987 to
-L1988, L2023, L2420 to L2426, L2442 to L2451, L2457; `main.py` L849 to L851; A01 AUDIT W-23 (table row L532; detail
+L1988, L2023, L2420 to L2426, L2441 to L2450, L2457; `main.py` L849 to L851; A01 AUDIT W-23 (table row L532; detail
 row L2006).
 
 **P06-S037** — FACT (interface). In the `main.py` build the governor receives: the process's `StateStore` (A03); the
@@ -388,7 +388,7 @@ the committed values nothing is built, and with the switch on `continue_from_ret
 monitor at the baseline wiring (A08 AUDIT L352, the row for A07 SL-06; RT-01). The processor's own comment calls the
 two resume dispatch sites "production-unreachable" (A06 PQ-13: a runtime claim, UNKNOWN as a fact). INTERPRETATION:
 at the baseline wiring the governor is consulted through the FCFS call; whether the other two calls ever ran in
-production is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L211 to L216; A07 AUDIT EG-01; A03
+production is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L212 to L216; A07 AUDIT EG-01; A03
 AUDIT H-50; A08 AUDIT L352, RT-01; A06 AUDIT PQ-13.
 
 **P06-S045** — FACT (D-38). The governor is called before the screening call (L998), on A06's side of the hand-over

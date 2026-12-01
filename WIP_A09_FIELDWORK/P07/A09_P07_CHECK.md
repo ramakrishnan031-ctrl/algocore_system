@@ -328,3 +328,88 @@ L103 (`live_status: str = "TRADED"`); `git grep -n record_signal -- '*.py'` with
 P06-S127 (a) CONFIRMED.
 
 <!-- END OF SECTION 3 -->
+
+## 4. Section 4 of the draft: intent sources (P07-S037 to P07-S047)
+
+### 4.0 Task item (e): sample of the intent-source citations
+
+Entries re-read at the cited file and line (well over the 30 required): 12 code-docstring entries of P07-S038 (the nine
+module-docstring spans and their ID sets by script; `capital/position_sizer.py` L10-25 and L28-32; `capital/risk_engine.py`
+L10 (RE1), L41 (RE18), L51-55; `orders/price_math.py` L4 and L8; `signals/signal_processor.py` L32, L745-759, L804-833); 31
+legacy-document entries of P07-S041 (`module_16_position_sizer.txt` 166 lines, L46, L61-64; `module_30_...txt` L113, L136;
+`docs/locked_decisions.yaml` L22-26, Q1 L187 with "Default value: 10" at L189, P4 L270, P5 L278, P11a L317, P10 L404, EOD11
+L1542, INV block L1573, RC8 L2278, S7 L2690 with "inverted in position_sizer (PS10)" at L2695, QS5 L2829;
+`docs/CONFIG_GUIDE.md` "Created 2026-06-19" L6 and L56, L60, L79, L86, L95, L126, L149, L233, L402, L411-416;
+`docs/foundation_engineering_rules.md` L100-105; the six decision records' status lines and dates; the sizing chain L134-136;
+`docs/v2_design_spec.md` L9; `docs/04_db_schema_reference.md` L5; `docs/pending_skipped_items.txt` L30-35, L42; the rulings
+document L23-27; `docs/MASTER_PENDING_01-Aug-2026.md` L1660 (item H4 inside a long row); the integrity audit L3640-3652,
+L3736-3739; `AGENTS.md` L18, L41, L47-48, L97; four header dates); 13 approved intent-source entries of P07-S043 (A01 L285,
+L337, L1043; A02 L219, L232, L319; A03 L405; A04 L265; A05 L159; A06 L452; A07 L431, L473; A08 L464); P07-S044's ten
+record lines; and, by script, all 90 rows of Table 4.2 and all 602 test-function names and lines of P07-S047. Results: three
+wrong citations among the legacy-document entries (two dates, one line range: P07-S041, P07-S042), an incomplete tag
+inventory (P07-S039) and an off-by-one column (P07-S046); every other entry holds. Tests are treated as stated expectations
+only (read as text; names and assertion counts; nothing run), and `AGENTS.md` as a legacy document only: the draft quotes
+one check phrase from it ("Capital tracking correct?") and copies no personal detail (the identifier scan of the draft
+reports no finding).
+
+### 4.1 Verdicts
+
+**P07-S037** — CONFIRMED. `git ls-files docs | wc -l` gives 474; the six root `.md` files are as listed. The searches are
+described, not reproducible in full (the 60 names are given by category); see P07-S039 and P07-S042 for the results checked.
+
+**P07-S038** — CONFIRMED. Module docstrings end at L33, L56, L75, L44, L51, L10, L19, L20 and L15; their ID sets are PS1 to
+PS13; RE1 to RE12, RE14, RE16 to RE18 (RE13 is the YAML's `risk:` label, `config/system_config.yaml` L261); FM1 to FM20;
+INV1 to INV10 with FM11; DH1 to DH6 with FM9 and FM19; none; PA1 to PA10; none; none. Note: the docstring of
+`_enforce_one_trade_per_symbol_direction` opens at L804 (L803 ends the signature).
+
+**P07-S039** — CORRECTED (minor; inventory). The per-file counts cannot be reproduced from the stated rule, and at least one
+tag list is incomplete: `orders/price_math.py` carries tagged comment or docstring lines outside its module docstring at
+L35 (FIX-014), L119 (FIX-181), L171 ("P0 (2026-06-15)"), L190 ("P0 (2026-06-16, ...)"), L226 (SLICE2.5), L255 (FIX-190),
+L274 and L299 (22-Jun) and L302 (FIX-190): nine lines, not five, and the tags 2026-06-15 and 2026-06-16 (both on
+`calc_sl_limit_price`'s docstring, the stop-limit rule) are missing. `capital/drift_handler.py` has three such lines
+outside its module docstring (L68, L69, L80) or six with it (adding L2, L38, L41, the last carrying BL-9), not four. The
+example tags quoted hold (`capital/position_sizer.py` L546, L606; `capital/fund_manager.py` L1474; the governor's L144
+reads "D3 04-Aug-2026"). The counts are indicative only; the AUDIT should re-search a file before relying on its list.
+
+**P07-S040** — CONFIRMED. The six lists expand to 43, 40, 46, 38, 24 and 36 statements (227, no duplicates); sampled
+statements (P01-S128, P02-S187, P03-S144, P04-S125, P05-S092, P06-S123) each quote a docstring or comment.
+
+**P07-S041** — CORRECTED (two dates, one line range). (1) `docs/decisions/02_d1_concentration_sizing.md`: the file gives no
+"18-Jul-2026"; its status line reads "Evidence package updated 19-Jul" (L3), and "18jul2026" occurs only inside a cited file
+name (`q9_batch4_sizing_floors_caps_18jul2026.md`, L12); A02 IS-147 dates the decision records' status lines 2026-07-19 to
+2026-07-28 (A02 intent-sources file L238). (2) `docs/audit/integrity_audit_2026.md`: "04july2026" is the name of a cited
+earlier audit (L6); the register's own session window is "Fri 31-Jul-2026 23:36 IST → Sat 01-Aug" (L23), and A02 IS-128
+dates its lines 2026-08-01 (A02 intent-sources file L219). (3) `docs/01_system_architecture.md`: the A09-relevant lines are
+L66-68, L82-88 and L99-101 (step executor L99-100, secondary screener L101; A07 XS-08 cites the span L97 to L102), not
+"L97-99" (see P07-S026). Every other row sampled holds. Note: no approved record dates `module_15`, `module_17` or
+`module_23` individually; their "2026-04-17 (`bcf03b5`)" is the set's date carried over (INTERPRETATION), whereas the A07
+intent-sources file L134 dates modules 20 and 27 to 31 and 34 explicitly, and A07 IS-642 (L473) module 16.
+
+**P07-S042** — CORRECTED (two date cells). 233 rows and 3,092 hit lines (row count and sum re-computed). Date column:
+`docs/audit/integrity_audit_2026.md` and `docs/decisions/02_d1_concentration_sizing.md` as in P07-S041; and `README.md`'s
+"header 11-May-2026" is the go-live date the header states ("live since 11-May-2026", L9), not a date of the document.
+Every other "header" date was matched by script to a date in the file's first lines (36 rows; `DEPLOYMENT.md` at L15, the
+deploy calendar "Written 27-Jul-2026" at L5). The per-row hit lines depend on the drafter's 60-name pattern and were not
+re-derived; as the statement says, a hit is a name match, not an intent statement.
+
+**P07-S043** — CONFIRMED (13 entries sampled at the cited lines; each names an A09 file, function or A09).
+
+**P07-S044** — CONFIRMED. RTR lines A01 L317, A03 L419, A04 L428, A05 L480, A06 L548, A07 L560, A08 L520 are the hand-off
+summaries; A06 AUDIT L4952, L5215, L6551 and A07 AUDIT L1209 are A09 hand-off rows.
+
+**P07-S045** — CONFIRMED (HISTORICAL). `docs/foundation_engineering_rules.md` L101; the rulings document L23-27; A02 IS-144
+(L235) with RS-03 (L346) and RS-04 (L347); A02 IS-137 (L228), IS-147 (L238); decision 11 L3 ("CLOSED 28-Jul-2026 — Option A,
+LEAVE AS-IS"); A04 IS-110 (L265). All are listed as legacy attributions, not project decisions.
+
+**P07-S046** — CORRECTED (one column). The "Lines" column is one more than the file's line count in all 90 rows (it counts the
+empty piece after the final newline): for example `tests/unit/test_fix130_strategy_governor.py` has 274 lines, not 275,
+`tests/unit/test_fund_manager.py` 2,512, not 2,513. The test-function and assertion-line counts match in all 90 rows. Note:
+the selection is broader than "import or construct an A09 class": some rows reach A09 code only through mocks or indirect
+paths (for example `_MockRiskEngine` in `tests/unit/test_evidence_contract.py` L1355-1356, `_MockFundManager` in
+`tests/unit/test_order_placer.py` L171-172); a scan for imports of the eight `capital/` modules and `orders/price_math.py`,
+constructions of the A09 classes and calls of the processor's A09 functions finds no test file outside the 90.
+
+**P07-S047** — CONFIRMED. All 602 names and lines in the 44 files are function definitions at the stated lines; the counts
+in brackets match; the parts cite exactly the eight test files named (a search of the twelve part files).
+
+<!-- END OF SECTION 4 -->

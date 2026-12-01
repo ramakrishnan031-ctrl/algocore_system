@@ -5,3 +5,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:23 IST | DRAFT | Section 1 (SizingResult and constructor; P02-S001 to P02-S029) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 2 (formula walk-through route by route)
 01-Dec-2026 12:27 IST | DRAFT | Section 2 (formula walk-through route by route; P02-S030 to P02-S085) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 3 (constraints and failure codes)
 01-Dec-2026 12:29 IST | DRAFT | Section 3 (constraints and failure codes; P02-S086 to P02-S111) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 4 (fund-manager reads)
+01-Dec-2026 12:31 IST | DRAFT | Section 4 (fund-manager reads; P02-S112 to P02-S122) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 5 (main.py construction, interface)

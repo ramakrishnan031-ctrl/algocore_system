@@ -579,4 +579,65 @@ R:R, sizing, risk and capital allocation).
   pb01_breakout_retest has `enabled: false`; they take the re-anchor when a quote function is wired, the other six
   skip it. Production values: UNKNOWN / NOT ESTABLISHED. Evidence: `config/strategies/*.yaml` (lines in section 9).
 
+## 5. Retest pricing (`signals/signal_processor.py` L2436-2467 and `_retest_entry_estimate` L2642-2661)
+
+A09's use of A08's band and `retest_sl_buffer_pct` only; A08 keeps their meaning and production (D-41 P1); A08-29 is
+not answered.
+
+- **P01-S094** | FACT, HISTORICAL | HISTORICAL: the comment: "Structure SL on the far side of the confirmed zone; entry
+  est = LTP. LONG : SL below band_low, break (reclaim) level = band_high. SHORT: SL above band_high, break (rejection)
+  level = band_low." (L2432-2434). FACT: `is_long = parked.direction in ("LONG", "BUY")` (L2435; both words accepted,
+  unlike the exact `== "LONG"` of `_derive_prices`); side "BUY" or "SELL" (L2436); LONG `structure_sl =
+  parked.zone_band_low * (1.0 - self._retest_sl_buffer_pct / 100.0)` and `break_level = parked.zone_band_high`
+  (L2437-2439); SHORT `structure_sl = parked.zone_band_high * (1.0 + self._retest_sl_buffer_pct / 100.0)` and
+  `break_level = parked.zone_band_low` (L2440-2442); `entry_est = self._retest_entry_estimate(symbol, break_level)`
+  (L2443); `tier = parked.tier` (L2444). The band values come from the parked candidate (A08's values). Evidence:
+  L2432-2444.
+- **P01-S095** | FACT | Unit and source of the buffer: it is divided by 100 (L2438, L2441), so it is used as a percent
+  number (0.2 means 0.2 %), unlike the strategy fields, which are decimal fractions. Constructor default 0.2 (L188,
+  comment "structure SL = band_low − this% (continue_from_retest)"), stored as a float without validation (L232);
+  `main.py` L3610 passes `_sr_cfg.sl_buffer_pct` (A01's wiring), committed value 0.2 (`config/system_config.yaml`
+  L540, comment "structure SL beyond the broken level by this % (LONG below band_low / SHORT above band_high)"). A08
+  RT-32 records the band, the buffer and the MARKET type reaching this function (MATCH on A08's side, unchanged).
+  Evidence: the lines named; A08 AUDIT, RT-32.
+- **P01-S096** | FACT, HISTORICAL | FACT: a LONG is rejected when `entry_est <= structure_sl` and a SHORT when
+  `entry_est >= structure_sl`, with `_PipelineReject("RETEST_BAD_STRUCTURE", "entry estimate ... vs structure SL ...
+  (direction=...)")`, both prices to 2 decimals (L2447-2452); the handler writes REJECTED_RETEST_BAD_STRUCTURE (L2598;
+  A06's). HISTORICAL: the comment: "Entry must sit on the profitable side of the structure SL." (L2446). Evidence:
+  L2446-2452, L2598.
+- **P01-S097** | FACT, INTERPRETATION | FACT: this path does not call `_derive_prices` (P01-S069) and reads neither
+  `entry_method` nor `entry_offset_pct`; so no entry offset, no ZERO_SL test, no `sl_min_pct` or `sl_max_pct` bound, no
+  gap buffer and no stop ATR rule applies (L2432-2467). INTERPRETATION: the stop distance is set by the band edge, the
+  buffer and the live price alone; no minimum or maximum stop distance from the strategy applies (the sizer's own
+  checks are part P02's). Evidence: L2432-2467; grep.
+- **P01-S098** | FACT | Values on this path: the sizer receives `(entry_est, structure_sl)` (L2454-2459); the target is
+  `_derive_target(entry_est, structure_sl, strategy_obj)` (L2467), before the in-flight increment (L2469-2472) and the
+  reservation; the reservation price is `entry_est` (L2491-2493); the alert gets `entry_est`, `structure_sl` and the
+  target (L2514-2517); the evidence record gets them as `entry_price_final`, `sl_price` and `tgt_price` (L2547-2548);
+  the placer gets `entry_price=entry_est`, `sl_price=structure_sl`, `tgt_price`, `signal_trigger_price=
+  parked.trigger_price`, `tgt_risk_reward` and `entry_order_type="MARKET"` (L2553-2562); the S&R observer gets the same
+  three prices (L2588-2592). Evidence: the lines named.
+- **P01-S099** | FACT, HISTORICAL | FACT: `_retest_entry_estimate(symbol, fallback)`: when a quote function is wired,
+  `quotes = self._quote_fn([symbol])`, `q = quotes.get(symbol) if quotes else None`, `ltp = float(q.last_price) if q is
+  not None else None`, and `if ltp and ltp > 0` it returns `float(ltp)` (L2644-2654); an exception is logged as a
+  WARNING "retest entry estimate quote failed ..." (L2655-2656); otherwise it returns `float(fallback)` (L2657).
+  HISTORICAL: the docstring: "Current LTP for MARKET-entry sizing/risk; fall back to the reclaim level." (L2643); the
+  comment (D1) records that the earlier call "was inert (silently fell to the reclaim-level fallback, never the live
+  LTP)" (L2646-2649). The lines L2659-2661 are the next section header. Evidence: L2642-2661.
+- **P01-S100** | FACT, INTERPRETATION | FACT: the fallback to the band edge is silent when the quote returns nothing; only
+  an exception is logged (L2650-2657). INTERPRETATION: with the band edge as the estimate and the committed buffer of
+  0.2, a LONG passes the bad-structure test whenever `band_high > band_low * 0.998`, and a SHORT whenever `band_low <
+  band_high * 1.002`, that is for any band whose high is not below its low; sizing, risk approval, reservation and
+  target then use the band edge rather than a market price. Evidence: L2437-2452, L2650-2657.
+- **P01-S101** | FACT, INTERPRETATION | FACT: the estimate is not the order price: the placer receives
+  `entry_order_type="MARKET"` (L2561), the only non-test call that passes it; A08 RT-32 records that the limit-triple
+  protocol then sends price 0.0 and type MARKET and that the CO protocol ignores the type (A10's; interface).
+  INTERPRETATION: on this path the estimate drives sizing, risk approval, the reservation and the target, while the
+  fill price is set by the market. Evidence: L2553-2562; A08 AUDIT, RT-32.
+- **P01-S102** | FACT, HISTORICAL | HISTORICAL: the evidence comment says this path is "DORMANT today
+  (wait_for_retest_enabled: false)" (L2539-2542), and the docstring says it is "Called from RetestMonitor's poll thread
+  on CONFIRMED" (L2381-2382; the caller and sequencing are A08's and A06's). FACT: committed value
+  `wait_for_retest_enabled: false` (`config/system_config.yaml` L529); production value: UNKNOWN / NOT ESTABLISHED.
+  Evidence: the lines named.
+
 <!-- DRAFT-END -->

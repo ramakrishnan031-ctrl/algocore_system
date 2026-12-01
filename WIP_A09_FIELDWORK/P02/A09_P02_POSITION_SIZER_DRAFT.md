@@ -738,3 +738,81 @@ external read is the fund manager's database snapshot. Evidence: `capital/positi
 `signals/signal_processor.py` L1122 to L1125, L2118 to L2121, L2460 to L2463.
 
 <!-- END OF SECTION 3 -->
+
+---
+
+## 4. What the sizer reads from the fund manager (reads only; the fund manager is parts P04 and P05)
+
+**P02-S112** — FACT. The sizer's only access to the fund manager is one call to `self._fm.get_snapshot()` per
+`_calculate` call, after validation and the direction check and before any rung is computed; the reference is
+stored at construction. No other fund-manager method or attribute is used. Evidence: `capital/position_sizer.py`
+L182, L357 (text search for `_fm`: these two lines only).
+
+**P02-S113** — FACT. `get_snapshot()` returns a frozen `CapitalSnapshot` with eleven fields (`total`,
+`intraday_avail`, `intraday_reserved`, `intraday_used`, `positional_avail`, `positional_reserved`, `positional_used`,
+`daily_realized_pnl`, `ts`, `intraday_carry`, `positional_carry`), built under the fund manager's `_lock` from its
+instance fields, with `daily_realized_pnl` read from the database on every call
+(`self._store.get_daily_realized_net_pnl(today)`). Evidence: `capital/fund_manager.py` L207 to L222, L1591 to L1613.
+
+**P02-S114** — FACT. The sizer reads three of the eleven fields: `total` (as `total_capital`) and either
+`intraday_avail` or `positional_avail` (as `avail`), by its own bucket decision; it does not read the reserved, used,
+carry, daily-PnL or timestamp fields. Evidence: `capital/position_sizer.py` L356 to L359.
+
+**P02-S115** — FACT (interface pointers; the meaning and maintenance of these fields are part P05's subject).
+`total` is the fund manager's `self._total`, set to the broker balance at initialisation (L477); each bucket's
+availability starts at the balance times the bucket percentage (L478, L481) and is recomputed at a broker sync as
+the bucket's base minus its reserved and used amounts (L1462 to L1467), where the base is the bucket's share of cash
+plus its own carry (`_bucket_base`, L2311 to L2335); reservations and releases move it (for example L558 to L567). Evidence:
+`capital/fund_manager.py` lines cited.
+
+**P02-S116** — FACT. The bucket percentages come from `main.py`, which resolves them with
+`resolve_bucket_allocation(...)` from `capital.intraday_bucket_pct`, `capital.positional_bucket_pct` and
+`capital.conditional_allocation_enabled` (committed 0.70, 0.30 and `false`) and passes them to `FundManager` (A01's
+wiring, interface only). Evidence: `main.py` L2702 to L2708, L2718 to L2723; `config/system_config.yaml` L197 to
+L199.
+
+**P02-S117** — INTERPRETATION. The risk budget, the concentration quantity and the value cap are fractions of the
+account total (both buckets), while the capital quantity uses the bucket's availability: an intraday entry's
+concentration limit is 10 % of the whole account, not 10 % of the 70 % intraday bucket. Evidence:
+`capital/position_sizer.py` L358 to L359, L456, L494 to L500, L722.
+
+**P02-S118** — FACT. The sizer holds its own copies of the intent sets: its `_INTRADAY_INTENTS` (INTRADAY,
+COVER_ORDER, BRACKET_ORDER) and bucket names ("intraday", "positional") match the fund manager's
+`_INTRADAY_INTENTS`, `_POSITIONAL_INTENTS` (DELIVERY) and bucket constants at the baseline. INTERPRETATION: the
+same membership is held in two files; the risk engine uses the sizer's `bucket` field (section 6), and the fund
+manager decides the reservation's bucket from its own sets. Evidence: `capital/position_sizer.py` L52 to L54, L356;
+`capital/fund_manager.py` L100 to L101, L108 to L109, L2337 to L2342.
+
+**P02-S119** — FACT. The sizer does not call `FundManager.required_margin`; it computes the margin per share itself
+from its own copy of the leverage map. `main.py` passes the same `leverage_map` dict to the fund manager and to the
+sizer. INTERPRETATION: with the live branch unwired, the sizer's `margin_required` (qty × entry / leverage) and the
+fund manager's helper `required_margin` (`(qty * price) / leverage`, map default 1.0) use the same formula and the
+same values. Evidence: `capital/position_sizer.py` L183, L388, L492 to L493, L781; `capital/fund_manager.py` L248 to
+L268, L497 to L519; `main.py` L2728, L2842.
+
+**P02-S120** — FACT. `FundManager.reserve` (part P04's subject) computes `base_margin = required_margin(qty, price,
+intent, self._leverage_map)`, adds an SL-M buffer `base_margin * self._slm_buffer_pct` (FIX-090) and fails when the
+total exceeds the bucket's availability; the sizer's capital rung divides the availability by the unbuffered margin
+per share. INTERPRETATION: when the capital rung binds and the sized quantity stays at it (the one-share floor, or a
+multiplier of 1.0 such as the HIGH tier), the buffered reservation can exceed the availability the sizer sized
+against, and the reservation fails instead of the size being reduced; at the LOW and MEDIUM weights (0.5 and 0.7)
+the sized quantity is at most 70 % of the capital rung, which leaves room for a 5 % buffer except at a quantity of 1.
+Evidence: `capital/fund_manager.py` L558 to L567; `capital/position_sizer.py` L493 to L495, L602 to L605.
+
+**P02-S121** — FACT. The sizer takes no lock of its own; `get_snapshot()` holds the fund manager's lock only while
+it builds the snapshot; the callers take `portfolio_lock` (the fund manager's RLock) after sizing, around the risk
+approval and the reservation (A06's sequencing). For the allocator's enforce mode the sized result travels in the
+candidate's payload and is admitted later by `admit_prepared`. INTERPRETATION: the availability the sizer read can
+change before the reservation; the risk engine's and the reservation's checks inside the lock then decide (parts P03
+and P04). Evidence: `capital/fund_manager.py` L427 to L443, L1596; `signals/signal_processor.py` L1112, L1307,
+L2108, L2138, L2455, L2474, L1154 to L1158, L1646 to L1659.
+
+**P02-S122** — FACT. The sizer reserves, commits and releases nothing, writes no ledger row and changes no
+fund-manager state (PS12; the module docstring's "Does not reserve capital"). Each call still causes one database
+read through `get_snapshot()`, whose value the sizer does not use, and the snapshot is read before the tick guard, so
+calls that fail at that guard also cause it. INTERPRETATION: against the docstring's "Does not introduce randomness
+or I/O" (L32), the sizer's own code performs no I/O beyond logging (and the broker read when wired), but each sizing
+call causes a database read in the fund manager. Evidence: `capital/position_sizer.py` L23 to L32, L357, L429;
+`capital/fund_manager.py` L1599.
+
+<!-- END OF SECTION 4 -->

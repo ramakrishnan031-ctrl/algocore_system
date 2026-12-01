@@ -463,3 +463,102 @@ required fields, no validator); `config/system_config.yaml` L229 to L230; A02 AU
 configured but not passed") and A04 AUDIT RD-10 and CS-07 as cited.
 
 <!-- END OF BLOCK 5 -->
+
+---
+
+## Block 6 — P02-S126 to P02-S150
+
+**P02-S126** — CONFIRMED. `main.py` L2383 (the only construction of the adapter), L2455, L2833, L3081 (comment as
+quoted). Note: the adapter is also passed at L2771 (paper-capital consistency check) and L4114 (market-open margin
+sync).
+
+**P02-S127** — CONFIRMED. `main.py` L2815 to L2825, L2831 to L2837, then L2839 to L2863; sizer L357.
+
+**P02-S128** — CONFIRMED. `main.py` L2432 to L2449 (comment L2434 to L2438 names both blocking checks), L2852.
+
+**P02-S129** — CONFIRMED. `main.py` L2678 to L2683, L2728, L2842, L2846 to L2850; sizer L183;
+`core/config_loader.py` L292 to L327 (four required map fields), L453 to L457 (three required tier fields).
+
+**P02-S130** — CONFIRMED. The construction sits at function-body level of `_main_locked` (`main.py` L2193), not
+inside any `try`; `core/config_loader.py` L551 to L561; sizer L210 to L214. Note: the caller wraps
+`_main_locked` in `try/finally` without `except` (`main.py` L2187 to L2190), so such an error would end the process
+after releasing the instance lock.
+
+**P02-S131** — CONFIRMED. `main.py` L2864 to L2879; A02 AUDIT K-09 records the "x perf_weights" print and the log.
+
+**P02-S132** — CONFIRMED. `main.py` L3580; `signals/signal_processor.py` L138 (docstring), L161, L203; `git grep` for
+`._sizer` and `position_sizer=` in non-test Python finds no other holder.
+
+**P02-S133** — CONFIRMED. `git grep "sizer\.calculate("` (mandatory exclusions): the three sites plus the sizer's
+docstring L130; other hits are documentation files under `docs/`, not code.
+
+**P02-S134** — CONFIRMED. Every cell re-checked at L1028 to L1035, L1081 to L1106, L1112 to L1121, L2095 to L2104,
+L2108 to L2117, L2435 to L2444, L2455 to L2459. Note: the FCFS re-anchor also needs `self._quote_fn` set and a
+positive live price (L1082, L1095).
+
+**P02-S135** — CONFIRMED. L1035, L2104, L2435 to L2436.
+
+**P02-S136** — CONFIRMED. L192, L236, L1120, L2116, L2458; `main.py` L3575 to L3623 has no `perf_weights`; no other
+non-test writer (git grep).
+
+**P02-S137** — CONFIRMED. As P02-S032.
+
+**P02-S138** — CONFIRMED. Re-counted from the 16 files: 15 enabled (12 INTRADAY, 3 DELIVERY), `pb01_breakout_retest`
+(INTRADAY) disabled; `config/system_config.yaml` L142, L149, L155; `strategies/control.py` L67 to L110 (with these
+switches both intents pass).
+
+**P02-S139** — CONFIRMED. Scorer and hard-gate lines as cited; A07 AUDIT QS-05 and QS-01 say what the draft says
+(QS-05: "MEDIUM only at 65 ... with timeouts up to 78, MEDIUM from 65 to 78, HIGH never"; QS-01: 65, 78 and 72).
+Note: the default route is the one in force at the committed files, since `v3_hardgate_mode` is "shadow"
+(`config/scoring_weights.yaml` L39; `screening/secondary_screener.py` L96, L202, L310: only "enforce" changes the
+live tier).
+
+**P02-S140** — CONFIRMED. L1122 to L1128, L2118 to L2124, L2460 to L2465.
+
+**P02-S141** — CONFIRMED. L1136 to L1143 (`_build_v3_signal` takes no sizing), L1147 to L1160, L1161 to L1168, L1643,
+L1179 to L1187, L1646 to L1659. Note: "otherwise" includes shadow mode, which falls through to the same fused
+admission after `observe` (comment L1174: "OFF / shadow / enforce-out-of-scope"); at the committed files the
+allocator runs in shadow mode (P02-S150).
+
+**P02-S142** — CONFIRMED. L1307 to L1331, L1378, L1442 to L1444, L1446 to L1460 (qty L1449, breakdown L1458), L1557.
+Note: the P1 record's `binding_constraint` is `sizing.constraint` as returned (upper case, for example
+"CONCENTRATION", L1444), while the `trades` column `binding_constraint` is the breakdown's lower-case value (sizer
+L784; `orders/order_manager.py` L258).
+
+**P02-S143** — CONFIRMED. L2145 to L2148, L2481 to L2483; L2158 to L2161, L2491 to L2493; L2199, L2514 to L2517; L2247
+to L2249, L2549 to L2551; L2251 to L2266, L2553 to L2562; L2303, L2591. Note: the gate placement also passes
+`release_ltp` (L2262, FIX-025) and the retest placement is a MARKET entry (L2561); see omission O-02.
+
+**P02-S144** — CORRECTED (minor count). `sizing_result.bucket` occurs seven times in `capital/risk_engine.py`, but two
+are comments (L182, L313); the code reads are five (L316, L533, L539, L564, L652). The other counts hold:
+`margin_required` 4 (L413, L536, L540, L737), `reason` 1 (L526), `success` 1 (L523). The rest holds: the placer's
+recomputation (`orders/order_placer.py` L965 to L973); the RE2 docstring (`capital/risk_engine.py` L12 to L13); no
+non-test code reads the sizer's `risk_amount` (the `t.risk_amount` hits in `ops_dashboard/backend/readers/db_reader.py`
+are the `trades` column). Note: on the gate path the placer's `entry_price` at L965 and L971 is the FIX-025-adjusted
+price (L905 to L914), not the sized one.
+
+**P02-S145** — CONFIRMED. `orders/order_manager.py` L194, L210, L214 to L227, L256 to L259; `orders/order_placer.py`
+L886, L1013; `core/migrations.py` L64 to L69; `core/evidence_contract.py` L117, L151 to L157; the P1 record write is
+`signals/signal_processor.py` L1443 (and L2248, L2550).
+
+**P02-S146** — CONFIRMED. L614, L784; `orders/order_manager.py` L256 to L259.
+
+**P02-S147** — CONFIRMED. L1112 to L1116 with L1329; L2108 to L2112 with L2159; L2455 to L2456 with L2492. Note: the
+reservation price equals the sized price, but the placed price can differ (gate FIX-025 adjustment; retest MARKET
+entry); see omission O-02.
+
+**P02-S148** — CONFIRMED. L1112 / L1302 / L1307; L2108 / L2133 / L2138; L2455 / L2469 / L2474.
+
+**P02-S149** — CONFIRMED. As P02-S007 and P02-S054.
+
+**P02-S150** — CORRECTED (incomplete). The cited facts hold (L1145 to L1146, L1643; `allocation/portfolio_allocator.py`
+L186, L219, L229 to L230; `main.py` L3625 to L3631). But the committed mode is left out: `portfolio_allocator.
+allocator_mode: "shadow"` and `enforce_scope: "v3_only"` (`config/system_config.yaml` L565 to L566; loader default
+"off", `core/config_loader.py` L1325). At the committed files `main.py` constructs the allocator (L3633 to L3651),
+the FCFS path sends a payload-free copy of each sized candidate to `observe` (`signals/signal_processor.py` L1161 to
+L1168), and its `margin_required` feeds the shadow regret simulation (`_simulate`, `allocation/portfolio_allocator.py`
+L203 to L230) and the deployment rule (L186). The enforce hand-off needs mode "enforce" and, under "v3_only", a
+strategy with `v3_playbook: true`; the only one, `pb01_breakout_retest` (L67 of its file), is disabled. Production
+mode UNKNOWN / NOT ESTABLISHED.
+
+<!-- END OF BLOCK 6 -->

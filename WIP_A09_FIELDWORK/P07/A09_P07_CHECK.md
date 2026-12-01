@@ -388,8 +388,9 @@ intent-sources file L134 dates modules 20 and 27 to 31 and 34 explicitly, and A0
 **P07-S042** — CORRECTED (two date cells). 233 rows and 3,092 hit lines (row count and sum re-computed). Date column:
 `docs/audit/integrity_audit_2026.md` and `docs/decisions/02_d1_concentration_sizing.md` as in P07-S041; and `README.md`'s
 "header 11-May-2026" is the go-live date the header states ("live since 11-May-2026", L9), not a date of the document.
-Every other "header" date was matched by script to a date in the file's first lines (36 rows; `DEPLOYMENT.md` at L15, the
-deploy calendar "Written 27-Jul-2026" at L5). The per-row hit lines depend on the drafter's 60-name pattern and were not
+Of the 40 "header" dates, the other 37 hold: 34 match the first date in the file's first lines (by script), and three were
+read: `docs/decisions/01_e4_w10_pnl_contract.md` ("UPDATE 19-Jul-2026", L7), `DEPLOYMENT.md` (L15) and the deploy
+calendar ("Written 27-Jul-2026", L5). The per-row hit lines depend on the drafter's 60-name pattern and were not
 re-derived; as the statement says, a hit is a name match, not an intent statement.
 
 **P07-S043** — CONFIRMED (13 entries sampled at the cited lines; each names an A09 file, function or A09).
@@ -413,3 +414,88 @@ constructions of the A09 classes and calls of the processor's A09 functions find
 in brackets match; the parts cite exactly the eight test files named (a search of the twelve part files).
 
 <!-- END OF SECTION 4 -->
+
+## 5. Section 5 of the draft: UNKNOWNs, points for the lead, draft status (P07-S048 to P07-S057)
+
+**P07-S048** — CONFIRMED (UNKNOWN / NOT ESTABLISHED; correct label).
+
+**P07-S049** — CONFIRMED (UNKNOWN / NOT ESTABLISHED). The `_reanchored` evidence field: `signals/signal_processor.py` L1081
+(`False`), L1101 (`True`), L1180 (copied to the admission context).
+
+**P07-S050** — CONFIRMED (UNKNOWN / NOT ESTABLISHED; A07-SU-01 and EG-01's fixed wording as recorded).
+
+**P07-S051** — CONFIRMED (UNKNOWN / NOT ESTABLISHED). L2062, L2088, L2411, L2427; P06-S118 records the gate and retest
+governor calls as UNKNOWN.
+
+**P07-S052** — CONFIRMED (UNKNOWN / NOT ESTABLISHED). Tier note L8; P06-S034 (HISTORICAL pauses "Fired live" on 03-Aug-2026,
+not verified); decision 11 (L87-97).
+
+**P07-S053** — CONFIRMED (UNKNOWN / NOT ESTABLISHED; A07 QS-11 as cited in A07-21's Impact field).
+
+**P07-S054** — CONFIRMED (UNKNOWN / NOT ESTABLISHED). The clone is shallow (`git rev-parse --is-shallow-repository` true).
+The limit is real: see P07-S041's note on the module dates and P07-S039.
+
+**P07-S055** — CONFIRMED (UNKNOWN / NOT ESTABLISHED). Note: the independent scan of this CHECK finds two question rows and
+two study-point rows of the A07 AUDIT that name A09 and are in no list (omission O-01); every record they point to is
+already covered.
+
+**P07-S056** — CORRECTED (minor; one example and one count). (1) P03-S088 is not one of the 25 CORRECTED statements cited in
+the matrix: it is cited only in section 1 (Table 1.1, `max_concurrent_positions` row), although it is CORRECTED in the P03
+CHECK, so the advice holds for it as a section 1 citation; P04-S124 and P01-S103 are matrix citations as stated. (3) Table
+3.3 has 63 rows, not 63 records: 16 candidate rows and 47 script rows holding 50 records; and the split of the 50 is 38
+with A09 in an owner cell and 12 naming A09 elsewhere (A01 R16 belongs to the second group; P07-S035). Points (2) and (4)
+to (9) hold: Open Issues A01-12's Resolution records Rama's instruction "Do not infer history from code, current behaviour or
+conflicting documents" (register L219 onward), and A07-06's Owner field names A09 for "the capital metrics".
+
+**P07-S057** — CONFIRMED. The `P07/` folder holds only the draft and the log besides this CHECK; nothing in the draft relies
+on executing legacy code (task item (f)).
+
+<!-- END OF SECTION 5 -->
+
+## 6. Omissions within the P07 brief's scope
+
+**O-01** — FACT (lead's addendum; related records; context only). The scripted check of P07-S035 misses four A07 AUDIT rows
+that name A09 outside an owner field and are in neither list nor Table 3.3: in section 2.6 "By focused question (Q1 to Q26)"
+(L467), Q15 (L487: "The exact decision handed to A09; what A07 does not decide", pointing to SX-30, RP-18 and RP-09) and Q18
+(L490: "... the handoff to A09", pointing to SL-08 to SL-14 and SL-43 to SL-45); and the study-point rows A07-SP-162 (L288,
+repeated L3534: "the multiplier is A09's", pointing to QS-05, QS-01 and RP-18) and A07-SP-167 (L293, repeated L3539: "a
+placement constraint A09 or A10 owns", counted in RP-09). Table 3.3 already lists the comparable A01 question row R16. Every
+record they point to is covered (SX-30 in Table 3.3; RP-18, RP-09, QS-05, QS-01, SL-08, SL-09 and SL-12 in the owner rows;
+SL-13 a candidate). Their owners and statuses are unchanged; listing them as "context only" would complete the table.
+
+**O-02** — FACT (configuration; adds to P07-S003, P07-S010 and P07-S012). The sizer's `calculate` parameter
+`entry_offset_pct` (FIX-066, default 0.0, `capital/position_sizer.py` L263) is passed by none of the three calls (seven
+positional arguments and `perf_weight` by keyword: `signals/signal_processor.py` L1112-1121, L2108-2117, L2455-2459), so the
+FIX-066 margin buffer is 0.0 in the `main.py` build (P02-S134, P02-S149; P02 CHECK on P02-S007). The strategy field of the
+same name reaches only `_derive_prices` (L1780), which applies the offset to the entry price itself (P02-S054). The draft's
+lists of values passed nowhere (P07-S012) and of method defaults in effect (Table 1.8, which lists `compute_weights`) do not
+name it.
+
+**O-03** — FACT (configuration; adds to P07-S004). Table 1.2's `quote_fn` row lists the re-anchor's reads (L1082, L1085)
+only; `_retest_entry_estimate` (L2642) also uses it (L2645, L2650) for the retest path's entry estimate (P07-S021, L2443).
+
+<!-- END OF SECTION 6 -->
+
+## 7. Totals
+
+| Verdict | Count | Statements |
+|---|---|---|
+| CONFIRMED | 47 | all others (notes on P07-S003, S009, S011, S017, S019, S033, S038, S041, S046, S055, among others) |
+| CORRECTED | 10 | substantive: P07-S017 (four A09 steps read the clock themselves), P07-S034 (PQ-02's Owner field names A09: 13 items, WA-07's range spans A09), P07-S035 (63 / 8 / 38 split; A01 R16 not an owner cell; one Table 3.3 line), P07-S041 and P07-S042 (two dates taken from cited file names: decision 02, the integrity audit), P07-S032 (last column of Table 3.1 misses 11 mentions in 10 rows); minor: P07-S026 (lines only), P07-S039 (tag inventory), P07-S046 (Lines column +1 in all 90 rows), P07-S056 (one example, one count) |
+| NOT SUPPORTED | 0 | — |
+| Total | 57 | P07-S001 to P07-S057, no gaps |
+
+Omissions: 3 (O-01 to O-03). Statements relying on executing legacy code: none. Task items: (a) 271 configuration
+assertions over all eight tables, every "read nowhere", "passed nowhere" and "schema default differs" entry and every
+Table 1.8 row: all hold (O-02 and O-03 add one passed-nowhere parameter and two reader lines); (b) coverage rebuilt
+independently: 76 items and 22 entries, all mapped to existing statements, 347 distinct citations (328 part, 19 P07), the 25
+CORRECTED part statements all flagged, no ID, owner, classification or status changed; the P07 corrections of this CHECK
+touch the matrix rows A06 WA-06 (P07-S017) and A07 XS-08 (P07-S026); (c) the six P07-only items hold against the code,
+with one clause of P07-S017 and two line references of P07-S026 corrected; (d) Table 3.3: 63 rows, owner cells verbatim,
+none treated as handed off, one line reference corrected; (e) more than 50 intent-source entries sampled, plus all 90 test
+rows and 602 test names by script: three citation errors and one off-by-one column; tests read as stated expectations
+only; `AGENTS.md` read as a legacy document only, no personal detail copied; (f) none.
+
+Finished: see the progress log.
+
+<!-- CHECK-END -->

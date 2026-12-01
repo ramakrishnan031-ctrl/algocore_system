@@ -550,9 +550,9 @@ Evidence: the cited lines; `git grep` for `dynamic_by_winrate`, `min_multiplier`
 (mandatory exclusions).
 
 **P06-S064** — INTERPRETATION. If the allocator were wired as its docstring describes, its output would be keyed by
-strategy name and the processor looks weights up by `strategy_obj.name`; the sizer clamps nothing below 0 and caps
-the quantity at twice the base (P02-S061, P02-S063), and the allocator's own clamp would bound the weight to
-`[min_weight, max_weight]`. None of this runs at the baseline (P06-S061, P06-S062); it is recorded only to show the
+strategy name and the processor looks weights up by `strategy_obj.name`; the sizer raises a negative weight to 0
+(`max(0.0, perf_weight)`) and caps the tiered quantity at twice the base quantity (P02-S061, P02-S063), and the
+allocator's own clamp would bound the weight to `[min_weight, max_weight]`. None of this runs at the baseline (P06-S061, P06-S062); it is recorded only to show the
 contract the two sides would share. Evidence: `capital/performance_allocator.py` L113 to L116, L126;
 `signals/signal_processor.py` L1120; `capital/position_sizer.py` L545, L605.
 
@@ -566,3 +566,179 @@ not verified). The legacy decision file `docs/decisions/06_performance_allocator
 `docs/decisions/06_performance_allocator.md` L1 to L3; `docs/decisions/00_INDEX.md` L16.
 
 <!-- END OF SECTION 3 -->
+
+---
+
+## 4. The shadow engine (`capital/shadow_engine.py`) and `shadow_trades`
+
+### 4.1 Module and docstring
+
+**P06-S066** — FACT and HISTORICAL. `capital/shadow_engine.py` has 271 lines. Its docstring names "FIX-135 Item 41"
+and states: Purpose: "Shadow paper engine that runs in parallel with live trading. Receives same signals as the live
+engine, simulates fills at the signal trigger price, and stores shadow trades in DB for regret analysis (live vs
+shadow comparison at EOD). Does NOT place real orders. Does NOT affect capital allocation. Only active when mode=LIVE
+(no shadow in paper mode)." Design: "Injected into signal_processor via set_shadow_engine()."; "Called after live
+pipeline completes (success or reject)."; "Simulates: entry at trigger_price, SL/TGT from strategy config."; "Exit
+simulated at EOD or when SL/TGT would have been hit (checked via on_tick from live feed)."; "Results stored in
+shadow_trades table for daily report comparison." HISTORICAL: dated 31-May-2026 by the earlier records (A05 XC-06 and
+A06 EV-10 cite commit `25c4a77`). Evidence: `capital/shadow_engine.py` L1 to L20; A05 AUDIT XC-06; A06 AUDIT EV-10.
+
+**P06-S067** — FACT. Imports: `annotations`, `logging`, `math`, `threading`, `uuid`, `Dict`, `Optional`, and `now_ist`
+from `core.time_authority`; `math` is not used in the file (text search). Evidence: `capital/shadow_engine.py` L21 to
+L29.
+
+### 4.2 `ShadowTrade`
+
+**P06-S068** — FACT. `ShadowTrade` declares 17 `__slots__`: `shadow_trade_id`, `date`, `signal_id`, `symbol`,
+`strategy`, `direction`, `entry_price`, `qty`, `sys_sl`, `sys_tgt`, `live_trade_id`, `live_status`, `created_at`,
+`simulated_exit_price`, `simulated_exit_reason`, `simulated_pnl`, `closed`. Its keyword-only constructor takes
+`signal_id`, `symbol`, `strategy`, `direction`, `entry_price`, `qty`, `sys_sl`, `sys_tgt`, `live_trade_id=None`,
+`live_status="UNKNOWN"` and `date=None`, and sets `shadow_trade_id = str(uuid.uuid4())`,
+`date = date or now_ist().strftime("%Y-%m-%d")` (the IST date), `created_at = now_ist().isoformat()`, the three
+simulated fields None and `closed = False`. No value is checked. Evidence: `capital/shadow_engine.py` L32 to L65.
+
+### 4.3 `ShadowEngine`
+
+**P06-S069** — FACT. `ShadowEngine.__init__(self, state_store, logger=None, enabled=True)` keeps `_store`,
+`_log = logger or logging.getLogger("shadow_engine")`, `_enabled`, `_active: Dict[str, ShadowTrade] = {}`,
+`_token_map: Dict[int, str] = {}` and `_lock = threading.Lock()`. `set_token_map(token_map)` replaces the map without
+the lock; `active_count` returns `len(self._active)` without the lock, closed trades included. Evidence:
+`capital/shadow_engine.py` L68 to L89.
+
+**P06-S070** — FACT. The class has no mode parameter and no mode test; its only switch is `enabled` (default True).
+INTERPRETATION: the docstring's "Only active when mode=LIVE (no shadow in paper mode)" would have to be enforced by
+the code that builds it, and no such code exists (P06-S080). Evidence: `capital/shadow_engine.py` L11, L71 to L79,
+L109, L144, L169.
+
+**P06-S071** — FACT. `record_shadow_trade(*, signal_id, symbol, strategy, direction, entry_price, qty, sys_sl,
+sys_tgt, live_trade_id=None, live_status="TRADED") -> Optional[str]` returns None when disabled; otherwise builds a
+`ShadowTrade`, adds it to `_active` under the lock, calls `_persist_shadow_trade` outside the lock, logs INFO
+"shadow_engine.trade_recorded" with `extra` `shadow_trade_id`, `symbol`, `direction`, `entry_price` and
+`live_trade_id`, and returns the id. Its `live_status` default is "TRADED", while `ShadowTrade`'s default and the
+table's default are "UNKNOWN" (A03 H-10 item 3). The entry price, quantity, stop and target are taken as given:
+nothing in the class derives them from a trigger price or a strategy's configuration, so the docstring's "simulates
+fills at the signal trigger price" and "SL/TGT from strategy config" would be the caller's choices. Evidence:
+`capital/shadow_engine.py` L5 to L8, L16, L46, L91 to L140; `core/schema.sql` L969.
+
+**P06-S072** — FACT. `on_tick(tick)` returns when disabled; reads `token = tick.get("instrument_token")` and
+`ltp = tick.get("last_price", 0.0)`; returns when `token is None or ltp <= 0`; maps `symbol = self._token_map.get(token)`
+and returns when there is none; then, under the lock, tests every active trade that is not closed and has that symbol
+with `_check_sl_tgt(st, ltp)`, and closes each hit with `_close_shadow_trade(sid, ltp, reason)`, still under the lock.
+INTERPRETATION (Python behaviour): a tick whose `last_price` is present but None raises `TypeError` at `ltp <= 0`,
+which nothing in the method catches; with the default empty token map every tick returns at the lookup, so
+`set_token_map` must be called before any tick can act. Evidence: `capital/shadow_engine.py` L81, L84 to L85, L142 to
+L165.
+
+**P06-S073** — FACT. `_check_sl_tgt(st, ltp)`: for direction "LONG", `ltp <= sys_sl` gives "SL_HIT", otherwise
+`ltp >= sys_tgt` gives "TGT_HIT"; every other direction is treated as short: `ltp >= sys_sl` gives "SL_HIT",
+otherwise `ltp <= sys_tgt` gives "TGT_HIT"; otherwise None. INTERPRETATION: a direction written "BUY" instead of
+"LONG" would be simulated as a short; the stop is tested before the target; one last-traded price per tick is used,
+with no high or low. Evidence: `capital/shadow_engine.py` L191 to L202; `core/schema.sql` L963 (`direction` comment
+"LONG | SHORT").
+
+**P06-S074** — FACT. `close_all_eod(eod_price_map=None)` returns 0 when disabled; otherwise, under the lock, closes
+every active trade that is not closed at `(eod_price_map or {}).get(st.symbol, st.entry_price)` with reason "EOD",
+and returns the count. INTERPRETATION: a symbol absent from the map closes at its own entry price, so its simulated
+result is exactly zero. HISTORICAL (another component, cited for comparison only): the `shadow_tracker` block's
+comment (A11's component) records that its EOD close "falls back to entry_price when _last_price was never
+tick-populated" and gave `exit_price == entry_price` on 130 of 130 EOD innings; nothing comparable is recorded for
+the shadow engine, which wrote no row (P06-S080, P06-S084). Evidence: `capital/shadow_engine.py` L167 to L180;
+`config/system_config.yaml` L492 to L503.
+
+**P06-S075** — FACT. `get_daily_summary(date=None)` uses `date or now_ist().strftime("%Y-%m-%d")`, runs
+`SELECT * FROM shadow_trades WHERE date = ? ORDER BY created_at` and returns the rows as dicts; it has no `try`, so a
+read error goes to its caller. Evidence: `capital/shadow_engine.py` L182 to L189.
+
+**P06-S076** — FACT. `_close_shadow_trade(shadow_trade_id, exit_price, reason)` returns when the id is unknown or
+already closed; otherwise sets `closed`, the exit price and reason, and `simulated_pnl = (exit_price − entry_price) ×
+qty` for "LONG" or `(entry_price − exit_price) × qty` for any other direction; then calls `_update_shadow_trade_exit`
+and logs INFO "shadow_engine.trade_closed" with `shadow_trade_id`, `symbol`, `reason` and `pnl`. INTERPRETATION: the
+simulated result is gross (no charges, no slippage); both callers hold `_lock`, so the database write runs under the
+lock; nothing ever removes an entry from `_active`, so the dict grows for the life of the object. Evidence:
+`capital/shadow_engine.py` L155 to L165, L172 to L179, L204 to L229.
+
+**P06-S077** — FACT. `_persist_shadow_trade(st)` runs, inside `self._store.transaction()`, `INSERT INTO shadow_trades
+(shadow_trade_id, date, signal_id, symbol, strategy, direction, entry_price, qty, sys_sl, sys_tgt, live_trade_id,
+live_status, created_at) VALUES (` thirteen placeholders `)`; any exception is logged as ERROR
+"shadow_engine.persist_failed: %s" and dropped. `_update_shadow_trade_exit(st)` runs, inside a transaction,
+`UPDATE shadow_trades SET simulated_exit_price = ?, simulated_exit_reason = ?, simulated_pnl = ? WHERE
+shadow_trade_id = ?`; any exception is logged as ERROR "shadow_engine.update_exit_failed: %s" and dropped; the number
+of rows changed is not checked. Evidence: `capital/shadow_engine.py` L231 to L271; `core/state_store.py` L505 to L544
+(`transaction`: BEGIN IMMEDIATE, COMMIT, ROLLBACK on error).
+
+**P06-S078** — INTERPRETATION (store and SQLite behaviour). Every store connection runs `PRAGMA foreign_keys = ON`,
+and `shadow_trades` declares foreign keys to `signals(signal_id)` and `trades(trade_id)`. An INSERT whose `signal_id`
+has no `signals` row, or whose non-NULL `live_trade_id` has no `trades` row, therefore fails and is only logged, while
+the trade stays in `_active`; its later exit UPDATE then changes no row, silently. The NOT NULL columns
+(`signal_id`, `symbol`, `strategy`, `direction`, `entry_price`, `sys_sl`, `sys_tgt`, `date`, `created_at`) reject a
+None in the same way. The test fixture seeds parent rows for this reason (P06-S081). Evidence:
+`core/state_store.py` L107 to L113; `core/schema.sql` L957 to L979; `capital/shadow_engine.py` L125 to L128, L249 to
+L250, L270 to L271.
+
+### 4.4 The table, the missing wiring and the tests
+
+**P06-S079** — FACT (A03's schema, read at the interface). `shadow_trades` ("TABLE 25: shadow_trades (v21 / FIX-135
+Item 41)"; "Shadow paper engine: simulated trades run in parallel with live. Entry at signal trigger price; exit at
+SL/TGT/EOD simulation. Used for regret analysis in daily report.") has 16 columns: `shadow_trade_id TEXT PRIMARY KEY`,
+`date TEXT NOT NULL`, `signal_id TEXT NOT NULL`, `symbol`, `strategy` and `direction` (`TEXT NOT NULL`),
+`entry_price REAL NOT NULL`, `qty INTEGER NOT NULL DEFAULT 0`, `sys_sl` and `sys_tgt` (`REAL NOT NULL`),
+`live_trade_id TEXT` ("FK to trades.trade_id (nullable if live rejected)"), `live_status TEXT DEFAULT 'UNKNOWN'`
+("TRADED | REJECTED | CANCELLED"), `simulated_exit_price REAL`, `simulated_exit_reason TEXT` ("SL_HIT | TGT_HIT |
+EOD"), `simulated_pnl REAL`, `created_at TEXT NOT NULL`; foreign keys on `signal_id` and `live_trade_id` (added at
+v26, "O1"); indexes on `date` and `signal_id`; no CHECK on any column. The engine's INSERT fills 13 columns; the three
+simulated columns are filled only by its UPDATE. Evidence: `core/schema.sql` L951 to L985, L1638, L1645 to L1649.
+
+**P06-S080** — FACT. No non-test code constructs `ShadowEngine` or imports `capital.shadow_engine`, and no
+`set_shadow_engine` method or call exists anywhere: the docstring line L14 is the only occurrence of that name in the
+repository, tests and documents included. `main.py` never mentions the module; its tick dispatcher calls
+`candle_store.on_tick` and `shadow_tracker.on_tick` only; `SignalProcessor` has no shadow-engine parameter or
+attribute. The other non-test references to `shadow_trades` are `scripts/eod_cleanup.py` L190 to L202 and L255 to L262
+(rows deleted as children of pruned `signals` rows), `scripts/backup_restore_drill.py` L66 (a table list),
+`core/migrations.py` L40 and L117 to L118 (the v26 table-rebuild list), the schema itself and legacy documents; the
+module file is also listed in `core/evidence_artefact_manifest.txt` L33 (a file list). No report reads the table.
+INTERPRETATION: in the `main.py` build nothing can write a row to `shadow_trades`; the only code that removes rows is
+the cleanup's child delete. Evidence: `git grep` for `ShadowEngine`, `shadow_engine`, `set_shadow_engine`,
+`shadow_trades` (mandatory exclusions); `main.py` L2963 to L2971, L3575 to L3623; A03 AUDIT H-49; A06 AUDIT EV-10;
+A05 AUDIT XC-06.
+
+**P06-S081** — FACT (A19's tests as stated expectations only; not run). `tests/unit/test_fix135_shadow_engine.py`
+(279 lines) builds the engine directly (the only constructions of the class in the repository) and holds 17 tests in
+four classes: recording (4), tick simulation (7), EOD close (4) and daily summary (2). They expect, among other
+things, the row's `date` to equal `today_ist()`, a "REJECTED" `live_status` when passed, stop and target hits for LONG
+and SHORT with the gross result `(exit − entry) × qty` for LONG and `(entry − exit) × qty` for SHORT, an unknown token
+to be ignored, EOD closes with and without a price map, no second close, and the summary by date. Its fixture seeds
+`signals` and `trades` parent rows because of the v26 foreign keys, with the comment "in production the signal/trade
+always exist". Evidence: `tests/unit/test_fix135_shadow_engine.py` L11, L14 to L50, L54 to L279.
+
+### 4.5 The A09 / A18 question on `shadow_trades` (evidence only; not decided)
+
+**P06-S082** — FACT (records, cited unchanged). The index gives `capital/shadow_engine.py` to A09 (entry A09, Paths)
+and gives A18 "the S&R shadow and the portfolio allocation extensions", with the paths `regime/`, `v3_chain/` and
+`allocation/` and the integration points in `capital/` ("the owners of those integration call sites remain A01, A06,
+A07 and A09"); its coverage table row 9, "Risk and capital allocation", names "A09, A18". A03 H-49's owner field is
+"A09 or A18 (index question); part R (point 62, unconstructed classes); A03 (table)", and A03's hand-off table lists
+under "A09 or A18" the never-constructed `shadow_trades` writer and reader class (H-49), its default 'UNKNOWN' (H-10
+item 3) and the `fm_ledger` retention point (H-04). A05 XC-06, A06 EV-10 and the Open Issues entry A05-55 name A09
+for the shadow engine. Evidence: Master System Investigation Index L129, L218 to L219, L253; A03 AUDIT L1017 to L1029
+(H-49), L1092; A05 AUDIT XC-06 (Owner); A06 AUDIT EV-10 (Owner); Open Issues Register A05-55 (Owner).
+
+**P06-S083** — FACT (code evidence bearing on the question; no reading adopted). The only writer and reader of
+`shadow_trades` is the class in `capital/shadow_engine.py`. None of the A18 paths (`regime/`, `v3_chain/`,
+`allocation/`) refers to `shadow_trades` or the shadow engine (`git grep`: no match). The A18 portfolio allocator's
+"shadow" mode persists its regret summary "as a JSONL row" to `regret_log_path`, not to `shadow_trades`. HISTORICAL:
+the regime work's legacy investigation names `shadow_trades` only as a "precedent" if a database table were later
+preferred, and chose JSONL. The shadow engine's docstring ties its rows to "regret analysis (live vs shadow comparison
+at EOD)" in "the daily report", which reads nothing from the table (P06-S080). OPEN QUESTION (A03 H-49, unchanged; for
+the lead and Rama, not decided here): whether the shadow engine and `shadow_trades` are recorded under A09 or A18.
+Evidence: `allocation/models.py` L68 to L70; `allocation/portfolio_allocator.py` L276 to L283;
+`docs/audit/regime_phase1_investigation_18jul2026.md` L260 to L269; `git grep` for `shadow_trades`, `shadow_engine`
+and `ShadowEngine` in `allocation/`, `regime/` and `v3_chain/`.
+
+**P06-S084** — HISTORICAL (legacy documents; not verified). Legacy documents report the table empty:
+`docs/audit/mk3_fk_enforcement_25jul2026.md` L105 ("shadow_trades rows=0", read on 25-Jul-2026 "against a
+byte-identical copy of the live VM databases", L7 to L12), `docs/audit/fixes_15jul2026.md` L56 (0 before and after a
+prune) and `docs/decisions/DESIGN_09_prune_retention.md` L103 ("empty"). UNKNOWN / NOT ESTABLISHED: the table's
+production contents, and whether any deployed variant ever built the engine (A05 XC-06 records the latter as UNKNOWN);
+no production database was examined. Evidence: the cited legacy lines; A05 AUDIT XC-06.
+
+<!-- END OF SECTION 4 -->

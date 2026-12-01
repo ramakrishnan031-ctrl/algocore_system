@@ -5,3 +5,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:25 IST | DRAFT | Section 1 (governor: P06-S001 to P06-S034) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 2 (governor call contract)
 01-Dec-2026 14:26 IST | DRAFT | Section 2 (governor call contract: P06-S035 to P06-S046) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 3 (performance allocator and perf_weights)
 01-Dec-2026 14:28 IST | DRAFT | Section 3 (performance allocator and perf_weights: P06-S047 to P06-S065; plus two line fixes in section 2) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 4 (shadow engine and shadow_trades)
+01-Dec-2026 14:31 IST | DRAFT | Section 4 (shadow engine and shadow_trades: P06-S066 to P06-S084; P06-S064 wording fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 5 (capital-metrics populations compared)

@@ -24,3 +24,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 17:12 IST | ASSEMBLY | STUDY section 12 (documents, legacy records, tests; intent sources and conflicts) | A09_STUDY_2026-12-01.md | STUDY section 13
 01-Dec-2026 17:12 IST | ASSEMBLY | STUDY section 13 (inherited items: 76 items and 22 entries tables by script; related records; notes) | A09_STUDY_2026-12-01.md | STUDY section 14
 01-Dec-2026 17:13 IST | ASSEMBLY | STUDY section 14 (cross-topic boundaries; PLACEMENT_FAILED point left open) | A09_STUDY_2026-12-01.md | STUDY section 15
+01-Dec-2026 17:16 IST | ASSEMBLY | STUDY section 15 (points A09-AP-01 to AP-92 by script; UNKNOWNs A09-U-01 to U-33) | A09_STUDY_2026-12-01.md | STUDY section 16

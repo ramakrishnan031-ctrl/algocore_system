@@ -10,3 +10,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:29 IST | DRAFT | Section 6 (commit_to_used, BL-4 wrapper, adopted-entry methods; P04-S063 to P04-S085) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 7 (release_used and committed-release margin)
 01-Dec-2026 13:31 IST | DRAFT | Section 7 (release_used, committed-release margin, release bucket, post-trade daily-loss check and callback, failure routes; P04-S086 to P04-S099) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 8 (counts, snapshot, MTM, daily reset)
 01-Dec-2026 13:33 IST | DRAFT | Section 8 (live reservations, counts, snapshot, MTM, daily reset; P04-S100 to P04-S111) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 9 (call-site map)
+01-Dec-2026 13:34 IST | DRAFT | Section 9 (call-site map, interface; P04-S112 to P04-S115) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 10 (configuration keys)

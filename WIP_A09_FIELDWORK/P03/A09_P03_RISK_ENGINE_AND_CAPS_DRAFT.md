@@ -1121,3 +1121,81 @@ the engine's sector lookup uses the cache loaded at boot for the whole session (
 to L2441, L2718, L2815 to L2825, L2839 to L2863, L2896 to L2925, L3575.
 
 <!-- END OF SECTION 8 -->
+
+---
+
+## 9. Configuration keys read by this part, with code defaults
+
+Committed values are from `config/system_config.yaml` and `config/strategies/*.yaml` at the baseline; the loader is
+`core/config_loader.py` (`RiskConfig` L747 to L881, `model_config = ConfigDict(extra="forbid")` L748;
+`SystemConfig.risk` L2000). Production values are UNKNOWN / NOT ESTABLISHED for every key (no production file
+examined).
+
+**P03-S115** — FACT. The `risk:` keys:
+
+| Key (YAML line) | Committed value | Schema (loader lines): type, validation, schema default | Reaches | Constructor default | Code-effective value (`main.py` build) |
+|---|---|---|---|---|---|
+| `risk.max_open_positions` (L271) | 5 | `int`, required; at least 1 (L749, L824 to L829) | engine `_max_open` (`main.py` L2899); allocator via `_max_open` (L3639) | none | 5 |
+| `risk.max_daily_trades` (L272) | 10 | `int`, required; at least 1 (L750, L824 to L829) | engine `_max_daily` (L2900); processor metrics via `_max_daily` | none | 10 |
+| `risk.max_open_delivery_positions` (L283) | 3 | `Optional[int]`, no default; `null` rejected; at least 1 (L776, L831 to L846) | engine (L2918) | `None` (refuses on use) | 3 |
+| `risk.max_daily_delivery_trades` (L284) | 5 | as above (L777, L831 to L846) | engine (L2919) | `None` (refuses on use) | 5 |
+| `risk.one_trade_per_symbol_direction_per_day` (L302) | true | `bool`, default `False` (L784) | engine attribute (L2901), read by the processor's rule | `False` | true (rule on) |
+| `risk.max_sector_exposure_pct` (L313) | 0.40 | `float`, required; 0 < x ≤ 1 (L785, L848 to L853) | engine (L2902) | none | 0.40 (observe mode) |
+| `risk.delivery_max_sector_exposure_pct` (L314) | 0.40 | `Optional[float]`, no default; `null` rejected; 0 < x ≤ 1 (L799, L855 to L867) | engine (L2923) | `None` (refuses on use) | 0.40 (observe mode) |
+| `risk.max_consecutive_losses` (L315) | 4 | `int`, required; at least 1 (L786, L824 to L829) | engine (L2903) | none | 4 |
+| `risk.daily_loss_limit_pct` (L316) | 0.03 | `float`, required; 0 < x ≤ 1 (L787, L848 to L853) | engine (L2904); fund manager (L2727) | none | 0.03 |
+| `risk.delivery_daily_loss_limit_pct` (L317) | 0.03 | `Optional[float]`, no default; `null` rejected; 0 < x ≤ 1 (L800, L855 to L867) | engine (L2924) | `None` (refuses on use) | 0.03 |
+| `risk.sector_cap_mode` (L322) | observe | `str`, default "observe"; "observe" or "enforce" (L815, L869 to L874) | engine (L2911) | "observe" (and coercion) | observe |
+| `risk.sector_unknown_alert_pct` (L323) | 0.20 | `float`, default 0.20; 0 to 1 (L816, L876 to L881) | order placer (L3086), not the engine | n/a | 0.20 (A10's) |
+| `risk.daily_loss_include_unrealized` (L324) | false | `bool`, default `False` (L806) | engine (L2906) | `False` | false (shadow) |
+| `risk.price_drift_threshold` (L325) | 0.005 | `float`, default 0.005 (L807) | not passed by `main.py` (A02 K-08, K-49); the placer's own default 0.005 applies (A10's) | n/a | not used by the engine |
+
+Evidence: `config/system_config.yaml` L261 to L325; `core/config_loader.py` lines cited; `main.py` L2727, L2891 to
+L2925, L3086, L3639; `signals/signal_processor.py` L730, L834.
+
+**P03-S116** — FACT. Strategy and master keys used in this part: per strategy, `max_concurrent_positions` (schema
+default 2, no validator; committed 2 or 3, P03-S088), `intent` (INTRADAY or DELIVERY; the book) and `name` (the cap's
+SQL key and the reservation tag); the master switches `force_intraday_only: false` (L142), `trade_type: BOTH` (L149)
+and `delivery_enabled: true` (L155), under which delivery entries reach the delivery branches (P02-S138). The YAML
+comment at `max_open_positions` says it "binds alongside each strategy's own max_concurrent_positions (default 2, in
+the strategy YAMLs) — different scopes (global vs per-strategy), both apply." Evidence: `strategies/schema.py` L127,
+L152 to L158; `config/strategies/*.yaml`; `config/system_config.yaml` L142, L149, L155, L267 to L270.
+
+**P03-S117** — FACT. Keys of other blocks that shape the engine's inputs without being risk keys: the bucket split
+`capital.intraday_bucket_pct` 0.70 and `capital.positional_bucket_pct` 0.30 (check 3's availability; P02-S116); the
+`capital.leverage_map` (the margins of checks 3 and 8; P02-S151); `capital.slm_margin_buffer_pct` 0.05, not passed by
+`main.py` (the reservation margins in check 8 and the `reserve` after check 3; A02 K-08); the `position_sizing.*` keys
+(the sizer's `margin_required`; P02 section 7); `trading_hours.eod_squareoff_time` 15:17 (the RESET_PNL behind check
+7) with `entry_end` 15:00 and `eod_entry_cutoff` 15:15; `signal_processor.worker_count` 5 (how many admissions can
+contend for the lock); `signal_processor.per_symbol_cooldown_sec` 300 (A06's throttle; ET-05, section 10). Evidence:
+`config/system_config.yaml` L47 to L49, L197 to L211, L203, L345, L353.
+
+**P03-S118** — INTERPRETATION. Defaults against the committed values: every constructor parameter is passed (P03-S110),
+so no constructor default is in effect. At the loader, the caps and the four delivery limits are required (a missing
+key stops the boot, as the NI-4 and fix item 1 comments intend), while the three switches and the two other risk keys
+have schema defaults: a key deleted from the YAML would load silently as `one_trade_per_symbol_direction_per_day:
+false` (rule off, against the committed true), `sector_cap_mode: observe`, `daily_loss_include_unrealized: false`,
+`sector_unknown_alert_pct: 0.20` or `price_drift_threshold: 0.005`. A02 L-42 records the differing schema default of
+the direction flag. Evidence: `core/config_loader.py` L762 to L784, L788 to L816; A02 AUDIT, L-42.
+
+**P03-S119** — FACT. Validation limits at load: no upper bound on any count cap; no cross-field check that a delivery
+cap stays below or equal to its global twin (the YAML calls the delivery caps "Deliberately TIGHTER", L281 to L282, and
+the loader's comment says the same, without a check); the percentage validators accept 1.0. The auditor (A02's): its
+stale-default guard has no `RiskEngine` row (its rows are `PositionSizer.max_position_value_pct` and
+`FundManager.daily_loss_limit_pct`); check C5 warns when `max_open_positions × risk_per_trade_pct > 2 ×
+daily_loss_limit_pct`, which at the committed values is 0.05 against 0.06, so no warning (arithmetic). The pre-flight's
+literal caps 5 and 10 duplicate `max_open_positions` and `max_daily_trades` (A02 F-41). Evidence:
+`core/config_loader.py` L772 to L777, L824 to L881; `core/config_auditor.py` L175 to L180, L513 to L523;
+`config/system_config.yaml` L281 to L284.
+
+**P03-S120** — FACT (pointers; other topics' readers, not studied). Other non-test files that read the risk keys or the
+engine's figures: `core/config_auditor.py` (A02); `scripts/preflight/checks/config_integrity.py` (A02 F-41);
+`scripts/system_manager.py`; `reports/daily_trade_review.py`; the dashboard (`ops_dashboard/backend/api/risk_capital.py`,
+`api/trading.py`, `services/capacity.py`, `services/config_view.py`, `services/controls.py`, `services/operations.py`,
+`services/strategy_tower.py`; A15); `allocation/portfolio_allocator.py` (the `max_open` hand-off, A18); and
+`scripts/revert_temp_config.py`, which holds "prod_value" 4 for `risk.max_consecutive_losses` and 0.05 for
+`risk.daily_loss_limit_pct` (against the committed 0.03) and whose "TEMP" test matches the word "ATTEMPT" (A02 F-20,
+K-49; Open Issues A02-01 (b)). None of them is in the engine's construction path. Evidence: `git grep -l` for the risk
+key names with the mandatory exclusions (tests excluded); `scripts/revert_temp_config.py` L36 to L52, L118 to L166.
+
+<!-- END OF SECTION 9 -->

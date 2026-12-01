@@ -900,3 +900,65 @@ R:R, sizing, risk and capital allocation).
   what the replay re-applies (part P05). Evidence: L1697-1711; `core/state_store.py` L2676-2680.
 
 <!-- END OF SECTION 8 -->
+
+## 9. Call-site map (interface only; sequencing stays with each caller's topic, D-44 P5)
+
+- **P04-S112** | FACT | Every non-test call site of the lifecycle methods (grep over non-test Python files, the
+  fund manager itself excluded; enclosing function from the nearest preceding `def`). Owners from the Master System
+  Investigation Index (A06 the processor; A10 the placer; A11 `orders/cnc_gtt_monitor.py`; A12 the reconciler and
+  the EOD module; A18 the allocator; A01 `main.py` and `utils/startup_checks.py`).
+
+| Method | Call sites (file Lline, function) | Owner of the call |
+|---|---|---|
+| `reserve` | `signals/signal_processor.py` L1328 `_admit_and_place` (FCFS, and enforce through `admit_prepared`); L2158 `continue_from_gate`; L2491 `continue_from_retest` | A06 |
+| `release` | `signals/signal_processor.py` L1215, L1241 `_process_one`; L1356, L1394, L1403, L1413, L1523 `_admit_and_place`; L1675, L1686 `admit_prepared`; L2180, L2211, L2220, L2228, L2331, L2348 `continue_from_gate`; L2505, L2521, L2526, L2533, L2609, L2623 `continue_from_retest` | A06 |
+| `release` | `orders/order_placer.py` L1991 `_on_order_status_changed` (zero fill); L4452 `_handle_placement_failure` | A10 |
+| `release` | `orders/eod_squareoff.py` L910 `_cancel_pending_entries` (ID from `get_reservation_id_for_signal`, L908); `orders/order_reconciler.py` L2660 `_check6_orphan_orders` (ID from the trade row) | A12 |
+| `release_slm_buffer` | none (test only, P04-S051) | — |
+| `top_up_reservation` | `orders/order_placer.py` L1230 `place` | A10 |
+| `commit_to_used` | `orders/order_placer.py` L1849 `_on_order_partially_terminated`; L2040 `_on_order_status_changed`; L2118 `_handle_entry_fill`; and internally from `commit_adopted_entry` (L1134) | A10 |
+| `commit_adopted_entry` | `orders/order_reconciler.py` L4447 `_recovery_adopt_filled`; L4501 `_recovery_flatten_under_kill` | A12 |
+| `restore_adopted_reservation` | `orders/order_reconciler.py` L4390 `_recovery_defer_resting` | A12 |
+| `release_adopted_reservation` | `orders/order_reconciler.py` L4334 `_recovery_absent`; L4362 `_recovery_fail_dead` | A12 |
+| `release_used` | `orders/order_placer.py` L2449 `_handle_exit_fill` | A10 |
+| `release_used` | `orders/order_reconciler.py` L1366 `_check1_manual_close`; L2470 `_check4_partial_close` | A12 |
+| `release_used` | `orders/cnc_gtt_monitor.py` L582 `_finalize_gtt_exit` | A11 |
+| `required_margin` (method) | `orders/order_placer.py` L971 `place` (the trade row's `margin_reserved`); L1224-1225 `place` (the drift top-up) | A10 |
+| `get_live_reservations` | `capital/risk_engine.py` L447 `_effective_sector_margin` (through `getattr`); `orders/order_reconciler.py` L4016 `_check7_capital_accounting_drift` | A09 (P03); A12 (meaning P05) |
+| `count_live_reservations` | `capital/risk_engine.py` L605, L660 `_run_checks` (through `getattr`); `signals/signal_processor.py` L727 `get_runtime_metrics` | A09 (P03); A06 |
+| `count_live_reservations_for_strategy` | `signals/signal_processor.py` L770 `_enforce_strategy_position_cap` | A06 |
+| `get_snapshot` | `allocation/portfolio_allocator.py` L164 `_capacity_snapshot`, L305 `_run_enforce_batch`; `capital/position_sizer.py` L357; `capital/risk_engine.py` L296 `_approve`; `main.py` L1015 `_run`, L2832 `_main_locked`; `orders/order_reconciler.py` L3801 `_g3_capital_drift`; `utils/startup_checks.py` L994 `check_paper_capital_consistency` | A18; A09 (P02, P03); A01; A12 (meaning P05); A01 |
+| `update_unrealized_mtm` | `orders/order_reconciler.py` L3676 `_refresh_unrealized_mtm` | A12 |
+| `mark_unrealized_mtm_refreshed` | `orders/order_reconciler.py` L1062 `_reconcile`; L3640, L3653, L3663, L3682, L3686 `_refresh_unrealized_mtm` | A12 |
+| `prune_unrealized_mtm` | `orders/order_reconciler.py` L3647 `_refresh_unrealized_mtm` | A12 |
+| `get_unrealized_mtm_status` | `capital/risk_engine.py` L695 `_run_checks` | A09 (P03) |
+| `remove_unrealized_mtm`, `get_total_unrealized_mtm` | none | — |
+| `reset_daily_pnl` | `orders/eod_squareoff.py` L531 `_fire` (step 7) | A12 |
+| `portfolio_lock` | `signals/signal_processor.py` L1307 `_admit_and_place`, L2138 `continue_from_gate`, L2474 `continue_from_retest`; `main.py` L3643 passes it to the allocator, which takes it at `allocation/portfolio_allocator.py` L302 `_run_enforce_batch` | A06; A01; A18 |
+| `initialize` | `main.py` L2761 `_main_locked` | A01 |
+
+  Evidence: the lines named; grep for each method name (the reconciler's L656 and the retry manager's L267
+  `.release()` calls are lock releases, not fund-manager calls).
+- **P04-S113** | FACT | Part P05's methods, for reference only: `sync_from_broker` (`main.py` L1016),
+  `rehydrate_from_open_trades` (`main.py` L2815), `today_realized_pnl_carryover` (named in `main.py`'s
+  `compute_live_seed` docstring, L2077). No script under `scripts/` and no dashboard module calls a fund-manager
+  method; the readers outside the running process read `fm_ledger` directly (for example
+  `scripts/eod_broker_reconcile.py` L441-457, `scripts/preflight/checks/engine.py` L140 onwards), which is part P05's
+  ledger subject. Evidence: grep over `scripts/`, `ops/`, `ops_dashboard/`, `gui/`, `utils/` (one hit, `utils/startup_checks.py`
+  L994, listed above).
+- **P04-S114** | FACT, INTERPRETATION | FACT: arguments passed (interface): `reserve` receives the sizer's quantity,
+  the path's entry price or estimate (P01-S103), the strategy's intent, the signal ID and `strategy=strategy_name`
+  (`signals/signal_processor.py` L1328-1331, L2158-2161, L2491-2493); `commit_to_used` receives the event's average
+  fill price and filled quantity (`orders/order_placer.py` L1849-1853, L2040-2044, L2118-2122); `commit_adopted_entry`
+  the broker order's `average_price` and `filled_quantity` (`orders/order_reconciler.py` L4415-4416); `release_used`
+  the exit price, exit quantity, intent, entry price, direction, charges and trade ID (P04-S091, P04-S093).
+  INTERPRETATION: on the gate path the placer may place a BUY limit above the price that was reserved (P02-CHECK
+  O-02), and on the retest path the reservation price is an estimate for a MARKET entry (P01-S103), so the commit's
+  price can differ from the reservation's; P04-S072 gives the effect. Evidence: the lines named.
+- **P04-S115** | FACT | Brief alignment: the P04 brief groups `orders/cnc_gtt_monitor.py` with A12; the approved
+  Master System Investigation Index lists it under A11 ("Paths: ... `orders/cnc_gtt.py`; `orders/cnc_gtt_monitor.py`",
+  entry A11), and A03 Q-06 names A11 for the GTT exit sequence. This draft follows the index. Evidence:
+  `doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md` (A11 entry,
+  Paths); A03 AUDIT Q-06 (Owner).
+
+<!-- END OF SECTION 9 -->

@@ -5,3 +5,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:21 IST | DRAFT | Header, section 0 and section 1 (module level; P04-S001 to P04-S014) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 2 (constructor, locks, buckets)
 01-Dec-2026 13:24 IST | DRAFT | Section 2 (constructor, lock, invariant call contract, ledger write, initialize, bucket helpers, guard; P04-S015 to P04-S034) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 3 (reserve)
 01-Dec-2026 13:25 IST | DRAFT | Section 3 (reserve incl. SL-M buffer at reservation; P04-S035 to P04-S046) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 4 (release and SL-M buffer)
+01-Dec-2026 13:26 IST | DRAFT | Section 4 (release; release_slm_buffer and the buffer's path; P04-S047 to P04-S055) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 5 (top-up)

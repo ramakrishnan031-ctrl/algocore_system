@@ -404,3 +404,69 @@ R:R, sizing, risk and capital allocation).
   P02-S120 (CHECK correction).
 
 <!-- END OF SECTION 3 -->
+
+## 4. `release` (L637-687) and the SL-M buffer release (`release_slm_buffer`, L689-779)
+
+### 4.1 `release`
+
+- **P04-S047** | FACT, HISTORICAL | FACT: `release(reservation_id, reason="")` returns a `bool` (L637). Under the lock
+  and after `_assert_initialized` (L648-649) it peeks the reservation (`self._reservations.get`, L651; "Peek (not pop)
+  — BL-5 write-ahead commits before in-memory change", L650); for an unknown ID it returns `False` (L652-653);
+  otherwise it writes the RELEASE row (amount and `margin_delta` = −margin, reason as given or "released"; L655-669),
+  calls `_apply_release` (pop the record, availability plus its margin, reserved minus its margin; L673,
+  L2191-2195), calls the invariant check (L676-681) and returns `True` (L687), handling a captured violation after the
+  lock (L683-686). HISTORICAL: the docstring: "Return reserved margin to available. Used on cancellation / rejection
+  (FM5) ... False -- reservation_id not found (already released or unknown). Idempotent" (L638-647). Evidence: the
+  lines named.
+- **P04-S048** | FACT | What is released is the record's current `margin`: the reserved total including the SL-M
+  buffer and any top-up (P04-S036, P04-S056); `qty`, `price` and `intent` are not used. `release` writes no log line
+  (no `self._log` call in L637-687); the RELEASE row is the record. Evidence: the lines named.
+- **P04-S049** | FACT | Idempotence: an unknown or already released ID returns `False` with no log line, no ledger row
+  and no state change (L651-653). So a second release of one reservation (A06 EV-05) is a no-op that returns `False`.
+  Of the non-test callers only the EOD cancel reads the result (it logs a WARNING on `False`,
+  `orders/eod_squareoff.py` L910-916); the processor's, the placer's and the reconciler's calls ignore it
+  (section 9). Evidence: the lines named; grep for `= self._fm.release(`.
+- **P04-S050** | FACT, INTERPRETATION | FACT: `release` checks only that the record is present: it does not know whether
+  an order for the reservation is live at the broker. After a release the record is gone, so a later
+  `commit_to_used` for the same ID raises `ValueError` and trips the hard kill (P04-S077), while the recovery path's
+  `commit_adopted_entry` first re-creates the record from the RESERVE row, testing only for an existing COMMIT row,
+  not for a RELEASE row (L1105-1112, L2237-2307; P04-S083). INTERPRETATION: a release followed by a fill (A06 EV-04's
+  "second capital owner" case) therefore ends in a hard kill on the normal fill path and in a re-reservation plus
+  commit on the recovery path; which path a late fill takes is A10's and A12's. Evidence: the lines named.
+
+### 4.2 `release_slm_buffer` and where the buffer goes
+
+- **P04-S051** | FACT | `release_slm_buffer` has no non-test caller. A repository-wide search finds the name in
+  `capital/fund_manager.py` (definition, docstring and log keys), three legacy documents and one test file
+  (`tests/unit/test_phase19_batch2.py`, L83, L177, L181). Evidence: `git grep -c release_slm_buffer` (whole
+  repository, mandatory exclusions).
+- **P04-S052** | HISTORICAL | The legacy records describe the method as dead: the 02-Jul-2026 security audit:
+  "`release_slm_buffer()` is dead code ... no caller; the 5% SL-M buffer is reclaimed only implicitly at
+  `commit_to_used`. Harmless but over-reserves during PENDING_FILL" (`docs/audit/system_security_audit_02jul2026.md`
+  L152); the integrity audit's IA-P6-07b: "`slm_margin_buffer_pct` is HALF-dead -- the 5% buffer is still levied on
+  every reservation ... while its named release path (`release_slm_buffer`, fired on SL-M accept) is unreachable since
+  P0 removed SL-M -- the buffer silently rides into commit-excess or release instead" (`docs/audit/integrity_audit_2026.md`
+  L2049-2052). Against them, the ops dashboard's docstring says the buffer "is held in fm_ledger's BUCKET availability
+  and released once the SL-M is accepted" (`ops_dashboard/backend/readers/db_reader.py` L501-503; A15's). A04 OA-10
+  records that no non-test caller sends an "SL-M" order (A04's record, unchanged). Evidence: the lines named.
+- **P04-S053** | FACT | Its logic, were it called (L689-779): under the lock, an unknown ID or a record whose
+  `slm_buffer <= 0.0` returns `False` with a DEBUG line (L705-718); otherwise it writes a RELEASE row with
+  `amount=+buffer`, `margin_delta=-buffer`, reason as given or "SL-M buffer released" and no `signal_id` (L727-737),
+  adds the buffer to availability and deducts it from reserved (L740-741), replaces the record with one whose margin
+  is reduced by the buffer and whose `slm_buffer` is 0.0, passing no `strategy` (L744-756), calls the invariant check
+  (L759-764), and after the lock logs INFO `fund_manager.slm_buffer_released` and returns `True` (L766-779).
+  Evidence: the lines named.
+- **P04-S054** | INTERPRETATION | Latent effects of that logic if the method were wired: the rebuilt record loses its
+  strategy tag (P04-S012), so the per-strategy count would stop counting it; the buffer row shares the entry type
+  RELEASE with full releases, and the replay treats any RELEASE row in an open trade's chain as an anomaly that is
+  not applied (L2134-2144, part P05), so a replayed commit computed after a buffer release would leave the buckets
+  short by the buffer (arithmetic, as in P04-S060 with the opposite sign). Not reachable at the baseline (no caller).
+  Evidence: the lines named.
+- **P04-S055** | INTERPRETATION | Where the buffer goes in practice: it stays in `reserved` from the reservation until
+  the record is committed or released. At the commit the full margin (buffer included) leaves `reserved` and the
+  excess (margin minus the fill's margin) returns to availability, so at a fill at the reserved price the buffer comes
+  back at the fill (P04-S070); at a release the whole margin returns (P04-S048). So the buffer is held during
+  placement and the wait for the fill, as the 02-Jul audit says, and it also absorbs a fill up to 5 % above the
+  reserved price before the excess turns negative (P04-S072). Evidence: L562-563, L941-947, L2197-2210.
+
+<!-- END OF SECTION 4 -->

@@ -1001,3 +1001,99 @@ R:R, sizing, risk and capital allocation).
   BRACKET_ORDER is intraday in the set but has no product code (A02 K-06). Evidence: the lines named.
 
 <!-- END OF SECTION 10 -->
+
+## 11. Inherited items: the A09 side in this part (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+- **P04-S120** | FACT | Item by item, the A09-side facts this part records and where; "P05" marks an item whose A09
+  side lies mainly in the ledger replay, the invariant or the drift checks.
+
+| Item (record) | What the record hands to A09 | A09-side facts in this part | P05? |
+|---|---|---|---|
+| A01 M-28 | the fund manager's fallback for an unknown product (`capital/fund_manager.py` L2066, None then the RESERVE row's bucket) | L2066 is in `_replay_open_trade` (P05). In the lifecycle: `reserve` and `release_used` raise `ValueError` for an unknown intent (P04-S014, S041, S097); the method `required_margin` prices it at 1.0x silently (P04-S013, S014); the restore path derives the intent from the bucket (P04-S079, S080); the release callers' fallbacks: placer "MIS"/INTRADAY, reconciler "" and skip, GTT monitor CNC (P04-S093) | mainly P05 |
+| A02 K-08 | `capital.slm_margin_buffer_pct` validated and configured, not passed | not passed; the constructor default 0.05 equals the file value; a file edit changes nothing (P04-S020, S116); the top-up trigger `risk.price_drift_threshold` likewise (A10's side, P04-S058) | no |
+| A03 H-04 | `fm_ledger` replay over a window longer than retention | the fund manager only INSERTs into `fm_ledger` (L2555); its lifecycle reads of the ledger and their retention effect: P04-S121 | replay: P05 |
+| A03 H-10 | item 3 (`shadow_trades.live_status`, `capital/shadow_engine.py`), "A09 or A18" | no fund-manager content: item 3 is part P06's subject. The fund manager's own column-comment differences are recorded as facts at P04-S030 | no (P06) |
+| A03 P-11 | the capital consequences of points (1), (2) and (4); the reservation's two transactions (3) | P04-S122 (point 1), P04-S123 (point 2), P04-S124 (point 4); point (3): the RESERVE row commits before the processor's RESERVED write (P04-S028; the status is A06's) | point 2: P05 |
+| A03 P-12 | the fund-manager lock's scope during store waits | the database I/O under the lock, method by method (P04-S024), and the daily-loss callback under the lock (P04-S096); hold times UNKNOWN (A03's) | no |
+| A03 P-28 | whether "active" reservations exclude released ones | P04-S125 | no |
+| A03 Q-06 | capital release in the GTT exit | `release_used`'s failure routes and state after a failure (P04-S097); no exactly-once guard of its own (P04-S099); the caller is A11's (P04-S115) | no |
+| A03 Q-18 | the caller of `get_entry_commit_margin`, which raises on a database error | no `try` in `_committed_release_margin` or `release_used`; the error leaves before any state change; the docstring's "must never raise" holds for the data cases only (P04-S089, S090, S097) | no |
+| A03 Q-43 | the committed-margin text contract (MATCH) | the writer's `qty=` token and its formatting behaviour (P04-S068) | no |
+| A03 R-05 | the release after an EOD cancel whose database write failed | the record stays live (counted, holding availability) until a later release or a restart (P04-S102, S124) | no |
+| A03 R-07 | check 6 releases whether or not the FAILED mark was written | `release` removes the record whatever the trade's status; a repeat is a no-op; a later fill then meets no record: `ValueError` and a hard kill on the normal path (P04-S049, S050, S075) | no |
+| A03 U-01 | the manual cleanup's effect on capital | the running process's records stay live until a restart, with no ledger row written (P04-S102, S124) | restart: P05 |
+| A03 U-08 | dangling `fm_ledger.signal_id` after the prune | the lifecycle's lookups by signal read `fm_ledger.signal_id` itself (`core/state_store.py` L1281-1298), not the `signals` table, so the prune does not reach them (INTERPRETATION; A03 records "no established functional effect") | no |
+| A04 CG-07 | the NET contract's readers under the fail-open zero cost | with `costs` 0.0 the stored `pnl_delta` is gross; the fund manager has no mark for it (P04-S086, S091) | no |
+| A04 CG-15 | the use of estimated charges in capital and the daily-loss limit | the charge enters `pnl_delta`, the bucket availability, `_total` and the post-trade check (P04-S088, S094) | no |
+| A04 RL-16 | the fund manager's C.1 fix keeps its lock outside the limiter's waits | holds for invariant violations and the adopted-entry commits (P04-S023, S026, S074); not for the daily-loss callback (P04-S126) | no |
+| A04 OA-10 | a quantity ceiling (A09's sizing) | `reserve` adds no upper bound and no positivity check (P04-S040); the sizer's ceiling is part P02's | no |
+| A06 PQ-02 | durations of the calls made by drained signals; their reservations | P04-S127 | restart: P05 |
+| A06 EV-03 | the fate of a reservation left held after a failing status write | stays live and counted until a release or a restart; no sweep (P04-S102) | no |
+| A06 EV-04 | a reservation released on a timeout's failure path | a later fill: hard kill on the normal path, re-reservation and commit on the recovery path (P04-S050, S081, S084) | no |
+| A06 EV-05 | what a second release of one reservation does | returns `False`, writes nothing, changes nothing (P04-S049) | no |
+| A06 ET-03 | the throttled signal's reservation and what other signals see while it is held | P04-S128 | no |
+| A06 ET-13 | the release on a refusal | `release(reservation_id, "entry_throttled")`: a RELEASE row with that reason; idempotent (P04-S047, S049) | no |
+| A06 XA-01 | the risk engine's check-10 label | part P03's subject; the fund manager's analogue: a failed reservation is stored by A06 as `REJECTED_RESERVE_FAILED` with the fund manager's reason, and `RESERVE_BROKER_ERROR` cannot arise (P04-S042) | no (P03) |
+| A08 RT-05 | the sizing and reservation of a second entry for one symbol | `reserve` has no per-symbol guard: any number of records per symbol; the symbol is informational (P04-S040); the per-symbol rules are A06's and part P03's | no |
+
+  Evidence: the records named (A01 AUDIT M-28; A02 AUDIT K-08; A03 AUDIT H-04, H-10, P-11, P-12, P-28 row, Q-06,
+  Q-18, Q-43 row, R-05, R-07, U-01, U-08; A04 AUDIT CG-07, CG-15, RL-16, OA-10; A06 AUDIT PQ-02, EV-03, EV-04, EV-05,
+  ET-03, ET-13 row, XA-01; A08 AUDIT RT-05) and the statements cited.
+- **P04-S121** | FACT, INTERPRETATION | FACT (A03 H-04, A09 side): the fund manager only INSERTs into `fm_ledger`
+  (L2555; no UPDATE or DELETE in the file); retention deletes rows older than 365 days (`scripts/db_retention.py` L59,
+  L69; A03's). The lifecycle reads the ledger in `_commit_exists` (L2230-2234), `_restore_reserve_from_ledger`
+  (L2259-2266), the store's `get_entry_commit_margin` (COMMIT rows) and `get_reservation_id_for_signal` (RESERVE rows),
+  and the day's sum. INTERPRETATION: for a position held longer than the window (delivery) the COMMIT row is gone, so
+  `release_used` falls back to the recompute with a WARNING (P04-S089, S090); an adopted entry older than the window
+  would have no RESERVE row to restore (`None`, CRITICAL log, P04-S078). The replay over the window is part P05's.
+  Evidence: the lines named.
+- **P04-S122** | INTERPRETATION | A03 P-11 point (1), the CHECK1 stop after the claim and before `release_used`: no
+  RELEASE_USED row is written, so within the session the trade's committed margin stays in `used` and the day's
+  realized sum misses its P&L. After a restart the trade is not OPEN or PARTIAL, so the replay does not re-apply its
+  commit (part P05) and the seed comes from the broker (`compute_live_seed`, part P05 and A01): the margin leaves the
+  fund manager's books, but the day's realized sum, which the daily-loss checks read (P04-S094; part P03), never
+  receives that P&L. Evidence: L1204-1374; `orders/order_reconciler.py` L1230, L1365 (A03's citation).
+- **P04-S123** | INTERPRETATION | A03 P-11 point (2), the recovery stop after the adopt and before
+  `commit_adopted_entry`: the trade is OPEN with no COMMIT row, and the recovery feed no longer selects it (it is not
+  in a recovery state). After a restart the replay would apply its RESERVE row only (L2096-2133; part P05 to confirm),
+  leaving a live record in `reserved` for an OPEN trade that no commit will consume; at the close `release_used` finds
+  no COMMIT row and falls back to the recompute, deducting from `used` a margin that was never added there (P04-S089,
+  P04-S092), which can drive the bucket's `used` below zero (violation, hard kill) or take it from other trades' `used`.
+  Evidence: the lines named.
+- **P04-S124** | INTERPRETATION | A03 P-11 point (4), A03 R-05 and A03 U-01 share one A09 consequence: a reservation
+  whose trade has left PENDING_FILL without a release stays live in memory, counted by both counts and holding
+  availability, until a release or a restart; after a restart it is gone from memory (initialize and the replay of
+  OPEN/PARTIAL trades only, part P05) and its RESERVE row has no RELEASE row. For R-05 a later release can come from
+  the reconciler's check 6, which releases reservations of PENDING_FILL trades after three cycles
+  (`orders/order_reconciler.py` L2650-2662; A12's); for the EOD and U-01 cases the trade is CANCELLED, which check 6
+  does not select. Evidence: L404, L2191-2195; the lines named.
+- **P04-S125** | FACT, INTERPRETATION | FACT (A03 P-28, A09 side): `get_reservation_id_for_signal` returns the latest
+  RESERVE row's ID for a signal (`ORDER BY ledger_id DESC LIMIT 1`), whether or not a RELEASE or COMMIT row followed
+  (`core/state_store.py` L1281-1298); its docstring's "most recent active reservation_id" (L1283-1284) is not a
+  release check. The fund manager's docstrings call the same lookup "first RESERVE row" (L1730-1731, L1995,
+  L2216-2217). The lifecycle uses it in `_resolve_reservation_id` when the trade row has no `reservation_id`
+  (L2221-2223), and the EOD cancel uses it before `release` (`orders/eod_squareoff.py` L908-910). INTERPRETATION:
+  "first" and "latest" differ only when a signal has several RESERVE rows, for example after a FIX-069 re-queue, which
+  releases and later reserves again for the same signal (A06 EV-05 (c)); then the latest is the live one. A released
+  ID makes the EOD cancel's `release` return `False` (its WARNING), while the adopted-entry path re-creates the
+  released reservation from its RESERVE row (P04-S081, S084). Whether "active" was meant to exclude released ones is
+  A03's question handed to A09 (P-28 row); this part does not answer it. Evidence: the lines named.
+- **P04-S126** | INTERPRETATION | A04 RL-16, A09 side: C.1 keeps the kill path outside the capital lock for invariant
+  violations (P04-S026), for the commit failure (P04-S074) and for the adopted-entry commit and release
+  (P04-S023); the daily-loss callback is the exception: it runs inside `release_used`'s lock and includes the EOD
+  module's broker cancels and exits and the notifier's send (P04-S096), so any limiter or broker wait in that sequence
+  holds the fund manager's lock. Evidence: L1356-1361; `main.py` L756-817.
+- **P04-S127** | FACT, INTERPRETATION | FACT (A06 PQ-02, A09 side): a drained signal that reaches `reserve` and then
+  the processor's shutdown reject writes a RESERVE row and then a RELEASE row with the reason
+  "shutdown_before_placement" (`signals/signal_processor.py` L1403, L2220, L2526). INTERPRETATION: the fund manager's
+  share of each such run is a lock acquisition and one database transaction per call, whose durations are UNKNOWN /
+  NOT ESTABLISHED; if the process stops between the two rows, the RESERVE row stays without a RELEASE row and the record
+  leaves memory at the restart (part P05). Evidence: the lines named; L584-595, L658-669.
+- **P04-S128** | INTERPRETATION | A06 ET-03, A09 side: from `reserve` to the throttle's `release(...,
+  "entry_throttled")` (A06's order: reservation, alert, late checks, throttle) the record lowers its bucket's
+  availability and counts in `count_live_reservations` (the risk engine's OPEN_POSITIONS and DAILY_TRADES checks), in
+  `count_live_reservations_for_strategy` (A06's per-strategy cap) and in the sector sum of `get_live_reservations`
+  (part P03), so other signals' checks inside `portfolio_lock` see it as an in-flight position until the release.
+  Evidence: L1562-1589; P04-S100 to P04-S103.
+
+<!-- END OF SECTION 11 -->

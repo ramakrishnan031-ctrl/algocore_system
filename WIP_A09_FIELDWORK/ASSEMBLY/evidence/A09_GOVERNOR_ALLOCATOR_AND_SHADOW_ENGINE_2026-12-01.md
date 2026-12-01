@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
 **Date:** 2026-12-01
-**Revision history:** First version, 2026-12-01: assembled from part P06 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 126 statements are carried as written; 2 are carried with the check's correction applied, each marked "(corrected at check)" (P06-S054, P06-S123); the check's 4 omissions are added as P06-S129 to P06-S132, each marked "(added at check)" with the check's omission number (section 8.4); no statement was dropped (the check found none NOT SUPPORTED). The draft's header bullets are carried as section 0 without its working-status bullet; the heading of section 8.3 ("Notes on this draft (for the checker)") is renamed "Method", its statement P06-S128 kept; the words "for the lead" are removed from the heading of section 8.2 and from P06-S083, P06-S107, P06-S115, P06-S125 and P06-S127 (in the two OPEN QUESTIONs on `shadow_trades`, "for the lead and Rama" becomes "for Rama"), wording only. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude.
+**Revision history:** First version, 2026-12-01: assembled from part P06 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 126 statements are carried as written; 2 are carried with the check's correction applied, each marked "(corrected at check)" (P06-S054, P06-S123); the check's 4 omissions are added as P06-S129 to P06-S132, each marked "(added at check)" with the check's omission number (section 8.4); no statement was dropped (the check found none NOT SUPPORTED). The draft's header bullets are carried as section 0 without its working-status bullet; the heading of section 8.3 ("Notes on this draft (for the checker)") is renamed "Method", its statement P06-S128 kept; the words "for the lead" are removed from the heading of section 8.2 and from P06-S083, P06-S107, P06-S115, P06-S125 and P06-S127 (in the two OPEN QUESTIONs on `shadow_trades`, "for the lead and Rama" becomes "for Rama"), wording only. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:43 (IST): P06-S039's evidence lines for `reservation_id = None` are corrected to L2030 and L2389 (L2029 and L2388 are the `start_mono` lines; re-read at the baseline); the references to the P02 and P03 checks in the section 3 preface, P06-S062, P06-S110 and P06-S123 are written as the statements that hold their content; the section 0 note on the context parts and the section 8.4 preface name the parts' evidence files instead of the check files; four facts that the part's check noted on confirmed statements, found in no evidence statement, are added as P06-S133 to P06-S136, each marked "(added at check)". The file holds 136 statements.
 **Purpose and scope:** Part P06 of the A09 STUDY fieldwork: `capital/strategy_governor.py` in full (D-44 P3: its configuration, inputs, queries, calculations, decisions and effects; A01 keeps the builder `_build_strategy_governor` and its call site, A01 W-23 unchanged); the governor's call contract on the three admission paths (A06's file, contract only); `capital/performance_allocator.py` in full and the `perf_weights` wiring (never constructed; the weight is always 1.0); `capital/shadow_engine.py` in full and the `shadow_trades` table (A03's schema), with the A09 / A18 question on `shadow_trades` recorded as evidence only and not decided; a fact-only comparison of the governor's, the allocator's and the metrics script's trade populations (groundwork for Open Issue A07-06; nothing inferred); the configuration keys read, with code defaults; the A09 side of the inherited items; the UNKNOWNs; and the points the AUDIT may examine. It classifies nothing and contains no design for the new system.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; Source Inventory, SRC-10), read on 01-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Worked numbers and the Python and SQLite behaviours were re-stated with plain numbers or an in-memory database outside the clone: INTERPRETATION, never runtime evidence. Project records: the algocore_system repository, branch `main`, commit `a4a2c12`, read only (the Decision Register, D-44; the Master System Investigation Index, entries A09 and A18; the approved A01 to A08 records, cited by ID).
 **Related documents:** the A09 STUDY (`A09_STUDY_2026-12-01.md`); the Decision Register, D-21, D-25, D-38 and D-44; the Master System Investigation Index, entries A09 and A18; the Topic Completion Register, entry A09; Documents 04, 07 and 08; the approved A01 to A08 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the Open Issues Register (A07-06); the other A09 evidence files (listed in the STUDY, section 17.2).
@@ -23,8 +23,7 @@
   `shadow_trades` table (A03's schema) and the A09/A18 question on it (evidence only, not decided); a fact-only
   comparison of the governor's and allocator's trade populations with `scripts/compute_strategy_metrics.py` (A07's
   script, read only to compare) as groundwork for Open Issue A07-06; configuration keys; inherited items.
-- **Context parts:** P01 to P04 (DRAFT and CHECK files; where a CHECK corrects a draft statement, the CHECK governs).
-  Cross-references are by statement ID (for example P02-S136, confirmed in the P02 CHECK).
+- **Context parts:** P01 to P04 as checked (their evidence files `A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md`, `A09_POSITION_SIZER_2026-12-01.md`, `A09_RISK_ENGINE_AND_PROCESSOR_CAPS_2026-12-01.md` and `A09_FUND_MANAGER_LIFECYCLE_2026-12-01.md`). Cross-references are by statement ID (for example P02-S136).
 - **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
   Line references are to the baseline. "Committed value" = the value in the committed configuration file;
   "code-effective value" = the value the code uses under the `main.py` wiring at the committed files;
@@ -351,7 +350,7 @@ window, and before screening (L998). Gate and retest: after the kill switch, the
 guard, the strategy lookup, strategy control and the per-strategy window (no age check), and before the stored or
 structure prices are taken. On none of the three paths does a reservation exist when the governor is called:
 `reservation_id` starts as None and the reservation calls (L1328, L2158, L2491) come later. Evidence:
-`signals/signal_processor.py` L890, L904 to L998, L2029, L2035 to L2094, L2388, L2394 to L2431, L1328, L2158, L2491;
+`signals/signal_processor.py` L890, L904 to L998, L2030, L2035 to L2094, L2389, L2394 to L2431, L1328, L2158, L2491;
 A06 AUDIT EV-19.
 
 **P06-S040** — FACT (A06's routing at the interface). On `(True, reason)` each path raises
@@ -405,8 +404,7 @@ paths. Evidence: P06-S010, P06-S012, P06-S018, P06-S039; `signals/signal_process
 
 ## 3. The performance allocator (`capital/performance_allocator.py`) and the `perf_weights` wiring
 
-Part P02 records the sizer's side (P02-S061 to P02-S066, P02-S131, P02-S136, P02-S158, P02-S167; all confirmed in
-the P02 CHECK): the sizer applies `max(0.0, perf_weight)` and the processor always passes 1.0. This section adds the
+Part P02 records the sizer's side (P02-S061 to P02-S066, P02-S131, P02-S136, P02-S158, P02-S167): the sizer applies `max(0.0, perf_weight)` and the processor always passes 1.0. This section adds the
 allocator itself and the allocator side of the wiring.
 
 ### 3.1 Module, data class and constructor
@@ -531,7 +529,7 @@ bytes), and the auditor's `importlib` registry imports only `capital.position_si
 No test constructs the class or calls `compute_weights` either; the allocator has no unit test. Evidence: the `git
 grep` searches; `capital/__init__.py`; `core/config_auditor.py` L175 to L180, L620 to L626.
 
-**P06-S062** — FACT (P02-S136, confirmed in the P02 CHECK; restated from the allocator side). `perf_weights` reaches
+**P06-S062** — FACT (P02-S136; restated from the allocator side). `perf_weights` reaches
 the processor as an empty dict: the parameter `perf_weights: Optional[Dict[str, float]] = None` (L192) is stored as
 `dict(perf_weights or {})` (L236); `main.py` passes no `perf_weights` (L3575 to L3623); the three sizing calls pass
 `perf_weight=self._perf_weights.get(strategy_obj.name, 1.0)` (L1120, L2116, L2458), which is 1.0 on every call; no
@@ -965,7 +963,7 @@ P06-S080, P06-S084.
 shadow engine; the rule and the private names; CD-12)"). A09 side, shadow-engine part: the docstring's injection
 through `set_shadow_engine()` and its "Called after live pipeline completes (success or reject)" have no counterpart
 in the code (no such method, no call, no construction, no processor attribute). The rule and the private names are
-part P03's (P03-S134, confirmed in the P03 CHECK). Statements: P06-S066, P06-S070, P06-S071, P06-S080.
+part P03's (P03-S134). Statements: P06-S066, P06-S070, P06-S071, P06-S080.
 
 **P06-S111** — FACT. A07 SL-08 (ISSUE: the metrics script's "demotion" to PAPER_ONLY changes no strategy state and
 hands nothing to A09; owners A07, and A09 for "the governor and capital side, which reads nothing from the script;
@@ -1065,7 +1063,7 @@ strategy it ends at 0.667 and the fallback at 1.333; L97-99, L102, L105-116; P06
 (P06-S055); an unused import (P06-S048). All of it is unreachable at the baseline: the class is never built and the
 weight is always 1.0, while `dynamic_by_winrate: true`, the boot print "x perf_weights", the dashboard note "applied
 per-trade at sizing (PerformanceAllocator in-process)" and the sizer's M-C6 comment ("performance_allocator clamps
-min_weight=0.5") describe it as working (A02 K-09; P06-S061 to P06-S063; P02-S062 with its CHECK note).
+min_weight=0.5") describe it as working (A02 K-09; P06-S061 to P06-S063; P02-S062; P02-S136 (no performance weight reaches the sizer)).
 
 **P06-S124** — INTERPRETATION (point). The shadow engine's text against its code and wiring: "Only active when
 mode=LIVE" with no mode test (P06-S070); "Injected into signal_processor via set_shadow_engine()" and "Called after
@@ -1109,7 +1107,7 @@ contract (A06); the builder's lifecycle (A01). Evidence: `wc -l` of the three fi
 
 ### 8.4 Statements added at check
 
-The checker's omissions (CHECK, O-01 to O-04), each added as a new statement numbered after the last.
+The checker's omissions (O-01 to O-04), each added as a new statement numbered after the last.
 
 **P06-S129** — FACT, INTERPRETATION, HISTORICAL. (added at check, O-01) (population; adds to P06-S018 and P06-S104) FACT: neither governor query nor `check()` has an intent,
 product or trade-type condition, and `trades` has no such column (`core/schema.sql` L110-255); the queries filter on
@@ -1142,3 +1140,28 @@ quantity in `_close_shadow_trade` (L215-218), after `closed`, the exit price and
 (L211-213), so the trade stays closed in memory with no result and no UPDATE; in `close_all_eod` the loop then stops
 for the remaining trades and the error reaches the caller (no handler, L167-180). A None entry price or quantity also
 fails the INSERT (P06-S078), so such a trade exists only in memory.
+
+Added in the independent check (Claude, 01-Dec-2026): facts that the part's check noted on confirmed statements and that
+no evidence statement held, each added as a new statement numbered after the last, marked "(added at check)" and naming
+the statement it adds to.
+
+**P06-S133** — INTERPRETATION. (added at check) (the loader side of the cutoff; library behaviour as documented, nothing
+run; adds to P06-S008) Through `load_all` a non-string never reaches `_parse_hhmm`: PyYAML resolves an unquoted `12:00`
+as the YAML 1.1 base-60 integer 720 (`requirements.txt` L6), and Pydantic does not convert an integer into a `str` field
+by default (`requirements.txt` L7; the class sets no `coerce_numbers_to_str`), so such a file fails the load
+(`ConfigSchemaError`, `core/config_loader.py` L2506-2514) instead of becoming 12:00.
+
+**P06-S134** — FACT, INTERPRETATION. (added at check) (the strategies' own windows; adds to P06-S101) Fifteen committed
+strategy files end their own window at 15:00 and `config/strategies/pb01_breakout_retest.yaml` L73 ends it at 11:00; for
+a strategy whose own window closes earlier, the per-strategy check (`signals/signal_processor.py` L977) rejects its
+signals first from that time, so "rejected by the governor for the rest of the global window" holds for strategies whose
+own window ends at 15:00.
+
+**P06-S135** — FACT. (added at check) (records; A03 AUDIT L1017-1029; adds to P06-S083 and P06-S105) A03 H-49 records
+the ownership in its Owner field as "A09 or A18 (index question)" under the classification ISSUE; OPEN QUESTION is this
+part's label for that open point only.
+
+**P06-S136** — FACT. (added at check) (the close writers' gross P&L; adds to P06-S024) Both financial close writers set
+`gross_pnl` to `net_pnl` when no gross is passed ("a zero-cost close", `core/state_store.py` L1846-1850, L1857,
+L2454-2457); the reconciler's manual-close call passes `gross_pnl = pnl_delta + charges` (`orders/order_reconciler.py`
+L1396).

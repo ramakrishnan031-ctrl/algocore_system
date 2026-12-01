@@ -450,3 +450,134 @@ onward); RE L361 to L364, L621 to L627.
 `_pipeline_for_intent` (L791 to L799); L770 calls `count_live_reservations_for_strategy` directly.
 
 <!-- END OF BLOCK 4 -->
+
+---
+
+## Block 5 — P03-S101 to P03-S125
+
+**P03-S101** — CONFIRMED. SP L711 to L737 (comment L711 to L722, "identical to risk_engine's effective_daily" L719,
+"live_test override aware" L720; `_max_daily` L730; `except Exception: pass` L736 to L737); CL L818 to L822 (the
+live_test fields deleted in BUILD 1, 24-Jun-2026).
+
+**P03-S102** — CONFIRMED. Every cell of the table re-read: FCFS L1302 to L1305, L1307, L1311, L1312 to L1313, L1314 to
+L1322, L1324 to L1325, L1327 to L1335 (`entry_price`), L1337 to L1338, L1340, L1344; gate L2133 to L2136, L2138,
+L2141, L2142 to L2143, L2144 to L2152, L2154 to L2155, L2157 to L2165 (`entry_price`), L2167 to L2168, L2170, L2171;
+retest L2469 to L2472, L2474, L2477, L2478 to L2479, L2480 to L2487, L2488 to L2489, L2490 to L2497 (`entry_est`),
+L2498 to L2499, L2500, L2501. The `processor_in_flight` value is read after this admission's own increment (L1305,
+L2135, L2471).
+
+**P03-S103** — CONFIRMED. FM L426 to L443 (docstring quoted exactly; returns `self._lock`, an `RLock` created at L354);
+`with self._lock:` in `get_live_reservations` (L1559), `count_live_reservations` (L1575),
+`count_live_reservations_for_strategy` (L1588), `get_snapshot` (L1596), `get_unrealized_mtm_status` (L1665); SP L1291
+to L1292 ("Audit 1.2 / Portfolio Lock: approve + reserve must be a single critical section.").
+
+**P03-S104** — CONFIRMED. Interpretation consistent with P03-S027 (all reservation writes under the lock, block 2) and
+RE L621 to L627; the classification of the trade-row-only decisions matches P03-S047, P03-S051, P03-S099.
+
+**P03-S105** — CONFIRMED (count re-derived). Inside the lock, for an admission that reaches the engine: the cap's
+`fetch_one` (SP L761 to L767), the rule's count (L855 to L856, the rule being on at YAML L302), `get_snapshot`'s one
+read (FM L1599), the five counts (RE L303 to L306, L310), the streak (L349), the two sector reads (L354, L460), the
+duplicate and direction reads (L361, L364): 13; plus the two delivery counts (L317 to L320) for a delivery entry: 15.
+The other calls inside the lock are memory reads (`count_live_reservations`, `get_live_reservations`,
+`get_unrealized_mtm_status`, `count_live_reservations_for_strategy`, `KillSwitch.is_active`, the cache lookup).
+`reserve` adds no store read: `_apply_reserve` (FM L2153 onward) and `_check_invariant` (L2391 to L2519) contain no
+`_store` reference, and `_write_ledger` writes through `self._store.transaction()` (L2520 onward); then the `RESERVED`
+write (SP L1344). All 13 or 15 reads also run when check 1 or 2 rejects, because they precede `_run_checks`. Point
+(c): the counts hold.
+
+**P03-S106** — CONFIRMED. SP L1302 to L1305, L2133 to L2136, L2469 to L2472 (read under `_in_flight_lock`, before the
+lock); decrements L1248 to L1258 (FIX-165c comment L1249 to L1252), L2357 to L2364, L2630 to L2636, each guarded by
+the incremented flag; RE L578 to L585.
+
+**P03-S107** — CONFIRMED (at the committed files). SP handlers L1193 to L1217, L2309 to L2338, L2594 to L2614; the
+reservation id is set only at L1340, L2170, L2500. Note: in allocator enforce mode (not at the committed "shadow",
+YAML L565) the allocator calls `admit_prepared` inside its own `with self._portfolio_lock:`
+(`allocation/portfolio_allocator.py` L302, call at L318), so leaving `_admit_and_place`'s `with` block does not
+release the re-entrant lock for that thread; the refusal's status write (SP L1662) then happens with the lock still
+held (A18's and A06's subject; see omission O-04).
+
+**P03-S108** — CONFIRMED. FCFS L1384 to L1418 (FIX-070 re-check L1389 to L1396; shutdown L1398 to L1405; throttle
+L1407 to L1418), L1461 ("placer owns it now"), L1464 to L1483 (timeout: reservation kept for the recovery); gate L2206
+to L2232 (its re-check is labelled FIX-165e, "Mirrors FIX-070", L2203 to L2205), L2267; retest L2519 to L2536, L2563.
+
+**P03-S109** — CONFIRMED. `main.py` L55 (import), L2233 (`StateStore`), L2243 (`KillSwitch`), L2718 (`FundManager`),
+L2881 to L2889 (Q4(b)), L2891 (`risk_cfg`), L2896 to L2925; every row of the table matches its line.
+
+**P03-S110** — CONFIRMED. Seventeen keyword arguments at L2897 to L2924; comment L2892 to L2895 quoted exactly; the
+`try` of the Q4(b) check ends at L2889, before L2891; the constructor has no `raise` (L145 to L220), and
+`core/effect_telemetry.py` `handle` (L102 to L114) does not raise.
+
+**P03-S111** — CONFIRMED. `main.py` L2914 to L2917 (NI-12 quote exact); YAML L276 to L277 (":89", ":102", ":96"),
+L142 (`force_intraday_only: false`), L149 (`trade_type: BOTH`), L155 (`delivery_enabled: true`).
+
+**P03-S112** — CONFIRMED. `grep` of `risk_cfg.` and `system.risk` in `main.py`: L2727 (fund manager), L2891, L2899 to
+L2924 (engine), L3086 (placer); nothing else.
+
+**P03-S113** — CONFIRMED. `main.py` L3575 to L3581 (`risk_engine=risk_engine`), SP L204 (`self._risk`); `main.py`
+L3633 (mode not "off"), L3639 (`max_open=int(getattr(risk_engine, "_max_open", 5))`), L3640
+(`active_count_fn=store.count_active_positions`); YAML L565 ("shadow"); `allocation/portfolio_allocator.py` L41, L52,
+L162 to L172 (free slots L169; on an exception the full `max_open`, L171). `grep risk_engine` in `main.py`: L55, L1108
+(comment), L2896, L2912, L3581, L3639 only.
+
+**P03-S114** — CONFIRMED. `main.py` L2718, L2815 to L2825, L2840 (`PositionSizer(`), L2896, L3575; `instrument_cache`
+bound only at L2439 and L2441 (grep; the other hits pass it as an argument).
+
+**P03-S115** — CONFIRMED. Every row re-read: YAML L271, L272, L283, L284, L302, L313 to L317, L322 to L325 (values as
+stated); CL L749, L750, L776, L777, L784, L785, L786, L787, L799, L800, L806, L807, L815, L816 (types and defaults as
+stated), validators L824 to L829, L831 to L846, L848 to L853, L855 to L867, L869 to L874, L876 to L881;
+`model_config` L748; `main.py` lines as stated; placer default `price_drift_threshold: float = 0.005`
+(`orders/order_placer.py` L585); A02 K-08 lists `risk.price_drift_threshold` among its four keys.
+
+**P03-S116** — CONFIRMED. `strategies/schema.py` L127, L152 to L158; the strategy files' `name:`, `intent:` and
+`max_concurrent_positions:` keys (lines in block 4, P03-S088); YAML L142, L149, L155; YAML L267 to L270 quoted
+exactly.
+
+**P03-S117** — CONFIRMED. YAML L197 to L198 (0.70, 0.30), L203 (0.05), L207 to L211 (`leverage_map`), L47 to L49
+(15:00, 15:15, 15:17), L345 (`worker_count: 5`), L353 (`per_symbol_cooldown_sec: 300`, under `signal_processor:`
+from L344).
+
+**P03-S118** — CONFIRMED. CL: the five caps without defaults (L749, L750, L785 to L787), the four delivery limits
+`Optional[...]` without defaults (L776 to L777, L799 to L800); schema defaults for the three switches (L784, L806,
+L815) and the two other keys (L807, L816); NI-4 comment L762 to L775, fix item 1 comment L788 to L798. A02 L-42 (A02
+AUDIT L524) records the direction flag's differing default as intended (MATCH).
+
+**P03-S119** — CONFIRMED. CL L824 to L881 (no upper bound on a count; no cross-field check; `0 < v <= 1` accepts 1.0);
+YAML L281 to L282 and CL L772 to L774 ("deliberately TIGHTER"); `core/config_auditor.py` L175 to L180 (two rows, no
+`RiskEngine` row), C5 at L513 to L523 (arithmetic: 5 × 0.01 = 0.05, not above 2 × 0.03 = 0.06; no warning); the
+pre-flight literals `CAPS_EXPECTED_MAX_OPEN = 5`, `CAPS_EXPECTED_MAX_DAILY = 10`
+(`scripts/preflight/checks/config_integrity.py` L71 to L72; A02 F-41, MATCH).
+
+**P03-S120** — CORRECTED (minor, citation). The file list matches a non-test `git grep -l` for the risk key names
+(the remaining hits are the construction path, FM, the placer, and SS comments at L733 and L2731), and
+`scripts/revert_temp_config.py` holds `"prod_value": "4"` (L41) and `"0.05"` (L50) with the substring test at L125.
+The citation is incomplete: the record for the table's "production" values against the committed 0.03 is A02 F-22
+(ISSUE; its Rama question is Open Issues A02-01 (b)); F-20 is the "TEMP" substring test, and K-49's row refers the
+0.05 to "13.2 item 16 (other part)". Correct citation: A02 F-20 (the "ATTEMPT" match), A02 F-22 and Open Issues A02-01
+(b) (the 0.05), A02 K-49 (the `risk` block).
+
+**P03-S121** — CONFIRMED. A01 AUDIT C36d (section L1090 to L1101; table row L416): ISSUE (minor; a design coupling);
+owner "A01 wiring; A04, A14 and A09 for the attributes"; Rama not needed; names `getattr(risk_engine, "_max_open", 5)`
+(L3639). RE L194; SP L834 and L730; A06 EV-10 names both (A06 AUDIT, EV-10 code path).
+
+**P03-S122** — CONFIRMED. A03 AUDIT P-07 (classification, owner field and "Rama: needed for treatment (question 16)"
+as stated); Open Issues A03-32. FM L1562 to L1589 (docstrings: a reservation lives until fill or failure); SP L1464 to
+L1483 (timeout keeps the reservation). Interpretations (a) and (b) re-derived from the status sets (SS L734 to L736,
+L831 to L833, L909, L940 to L948, L961 to L970, L871 to L876, L884 to L891; SP L763 to L764) and from
+`count_live_reservations` (FM L1575 to L1576).
+
+**P03-S123** — CONFIRMED. A03 AUDIT P-12: UNKNOWN / NOT ESTABLISHED; owner "A03 (lock wait); A06, A09 (lock scope)";
+the engine side follows P03-S105 and P03-S103.
+
+**P03-S124** — CONFIRMED. A03 AUDIT P-13: UNKNOWN / NOT ESTABLISHED; owner "A09; A03 (snapshot semantics only)"; the
+quoted question is P-13's text. (1) holds: every write to `self._reservations` is under `with self._lock:` (block 2,
+P03-S027). (3) holds: the floors `active_count` (SS L652 to L655), `daily_count` (SS L750 to L755) and
+`existing_sector_margin` (default statuses SS L909) include PENDING_FILL.
+
+**P03-S125** — CORRECTED (minor). A03 AUDIT P-14: UNKNOWN / NOT ESTABLISHED; owner "A09; A03 (SQL)"; the engine side
+(a non-empty sector string, so `sector = ?` never matches NULL) holds. "NULL rows change only the logged would-reject
+figure and the snapshot's `sector_exposure_pct`" omits one effect: in observe mode the same branch increments the
+`risk.sector_cap_bound` counter (RE L742, before the mode test at L746), which the registry treats as the soak's
+evidence ("acted>0 = the soak finally has evidence", `config/expected_managers.yaml` L246). Exposure hidden by NULL
+rows can therefore also keep that counter at zero.
+
+<!-- END OF BLOCK 5 -->

@@ -333,4 +333,118 @@ R:R, sizing, risk and capital allocation).
   (grep), so its call at L214-216 depends on a construction that the baseline's non-test code does not make;
   reachability is A11's. Evidence: grep for `SlBreachMonitor`.
 
+## 2. `_derive_prices` (`signals/signal_processor.py` L1748-1899; A09 decision content in A06's file, D-44 P1)
+
+- **P01-S054** | FACT | Location: the section header "Price derivation (SPW4)" L1740-1742; the gap-window class
+  constants L1744-1746; the function L1748-1895; the next section header "Target price derivation (SPW5)" L1897-1899
+  (so D-44's range L1748-1899 is the function plus that header). Signature `_derive_prices(self, trigger_price: float,
+  strategy, now_time: Optional[object] = None) -> Tuple[float, float]`. The inputs are the trigger price, the strategy
+  object and an optional time of day; none of them is an A07 output (A07 RP-18 records the same from A07's side).
+  Evidence: L1740-1753.
+- **P01-S055** | HISTORICAL, FACT | HISTORICAL: the docstring: MARKET entry = trigger; LIMIT LONG `trigger * (1 -
+  entry_offset_pct)`, SHORT `trigger * (1 + entry_offset_pct)`; SL FIXED_PCT LONG `entry * (1 - sl_pct)`, SHORT `entry
+  * (1 + sl_pct)`; "ATR: falls back to FIXED_PCT with WARNING"; "If sl_distance_pct < sl_min_pct: adjust sl + WARNING"
+  and the same for `sl_max_pct`; FIX-130 (Item 4): within 09:15-09:30 "widen SL by sl_gap_buffer_pct after bounds
+  enforcement" (L1754-1774). The module header lists "SP8 -- sl_price via FIXED_PCT; ATR = WARNING + fallback" (L21)
+  and "SPW4 -- _derive_prices(): entry offset + SL + bounds enforcement" (L32). FACT: the docstring does not mention the
+  HALT mode (L1803-1807), the ZERO_SL reject (L1825-1835) or the two INVALID_DERIVED_PRICE rejects (L1786-1798,
+  L1840-1846).
+- **P01-S056** | FACT | Direction: `direction = strategy.direction` (L1775); every branch tests `direction == "LONG"`
+  exactly, and any other value takes the SHORT formulas (L1781-1784, L1836-1839, L1858-1861, L1868-1871, L1885-1888).
+  The strategy schema admits only "LONG" and "SHORT" (`strategies/schema.py` L24, L143-150). Evidence: the lines
+  named.
+- **P01-S057** | FACT, INTERPRETATION | FACT: entry: `entry_price = trigger_price` (L1778); only when
+  `strategy.entry_method == "LIMIT"` is `offset = float(strategy.entry_offset_pct)` applied, LONG `trigger_price * (1.0
+  - offset)`, otherwise `trigger_price * (1.0 + offset)` (L1779-1784); MARKET, and any other text, keeps the trigger.
+  The offset is a decimal fraction; the schema requires 0 <= `entry_offset_pct` < 1 and `entry_method` MARKET or LIMIT
+  (`strategies/schema.py` L81-82, L188-195, L244-249). FACT: a derived entry of 0 or less raises
+  `_PipelineReject("INVALID_DERIVED_PRICE", ...)`, whose reason gives the entry to 4 decimals, the trigger, the offset
+  and the method and ends "Check strategy.entry_offset_pct < 1.0." (L1786-1798); HISTORICAL: the comment (M-4) says an
+  invalid derived input "is a rejection, not a placement failure" and "Emits REJECTED_INVALID_DERIVED_PRICE rather than
+  PLACEMENT_FAILED" (L1787-1788). INTERPRETATION: a LONG LIMIT entry sits below the trigger and a SHORT one above it, by
+  the offset (A07 RP-09 records that the pre-fill rule tests the trigger); with a schema-valid offset the reject is
+  reachable only for a trigger of 0 or less, which the receiver refuses (A06 WA-07) and the re-anchor excludes (L1092);
+  a NaN entry passes the test because `nan <= 0` is false.
+- **P01-S058** | FACT, HISTORICAL | FACT: FIXED_PCT stop: `sl_pct = float(strategy.sl_pct)` (L1814); `sl_pct <= 0.0`
+  raises `_PipelineReject("ZERO_SL", ...)`, whose reason names `sl_pct`, the strategy and the direction and says
+  "Likely cause: sl_method=ATR with sl_pct=0.0 fell back to FIXED_PCT and has no usable SL distance. Set a positive
+  sl_pct fallback in the strategy YAML." (L1825-1835); otherwise LONG `entry_price * (1.0 - sl_pct)`, SHORT
+  `entry_price * (1.0 + sl_pct)` (L1836-1839), the formula of `calc_sl_price` written inline. HISTORICAL: the comment
+  (E.1, 2026-04-25) says the schema validates `sl_pct > 0` only for FIXED_PCT, ATR strategies declare 0.0, and without
+  the reject the bounds step "would silently widen sl_distance to sl_min_pct, masking the missing ATR input"
+  (L1815-1824).
+- **P01-S059** | FACT | ATR stop: `sl_method = strategy.sl_method` (L1801); for "ATR", `self._atr_fallback_mode ==
+  "HALT"` raises `_PipelineReject("REJECTED_NO_ATR_DATA", "sl_method=ATR not implemented and atr_fallback_mode=HALT")`
+  (L1802-1807); otherwise a WARNING "sl_method=ATR not yet implemented; falling back to FIXED_PCT" is logged and the
+  FIXED_PCT branch runs (L1808-1811). Any value of `_atr_fallback_mode` other than exactly "HALT" acts as WARN (L1803).
+  No ATR value or ATR multiplier is read: grep finds no `atr_multiplier` in the file. Evidence: L1801-1811; grep.
+- **P01-S060** | FACT, INTERPRETATION | FACT: any other `sl_method` raises `_PipelineReject("INVALID_DERIVED_PRICE",
+  "Unknown sl_method: ...")`; the comment (M-4) calls it a configuration error, not a broker failure (L1840-1846).
+  INTERPRETATION: unreachable for a schema-valid strategy, whose `sl_method` is FIXED_PCT or ATR
+  (`strategies/schema.py` L35, L197-204).
+- **P01-S061** | FACT | Bounds: `sl_distance = abs(entry_price - sl_price)` and `sl_distance_pct = sl_distance /
+  entry_price if entry_price != 0 else 0.0` (L1849-1850); below `strategy.sl_min_pct` a WARNING (both values to 4
+  decimals, and the direction) is logged and the stop becomes `entry_price - entry_price * sl_min_pct` for a LONG or
+  `entry_price + ...` otherwise (L1852-1861); above `strategy.sl_max_pct` the same with `sl_max_pct` (L1862-1871). The
+  bounds are fractions of the entry and are read without `float()`. The schema requires each bound in (0, 1), the
+  minimum at most the maximum and, for FIXED_PCT only, `sl_min_pct <= sl_pct <= sl_max_pct` (`strategies/schema.py`
+  L88-89, L215-220, L308-319). Evidence: the lines named.
+- **P01-S062** | INTERPRETATION | For a schema-valid FIXED_PCT strategy the bounds act only (a) through float rounding at
+  an exact edge, or (b) for an ATR strategy that falls back with a positive `sl_pct` outside the bounds (the cross-field
+  rule covers FIXED_PCT only). Re-computation: LONG trigger 100, offset 0.001, `sl_pct` 0.01 gives a distance ratio of
+  0.009999999999999952, SHORT 0.010000000000000049; so a LONG whose `sl_pct` equals `sl_min_pct`, or a SHORT whose
+  `sl_pct` equals `sl_max_pct`, could take the adjust branch and log its WARNING with a practically unchanged stop. No
+  committed file has an `sl_pct` equal to a bound (section 9). Evidence: L1849-1871.
+- **P01-S063** | FACT | Gap buffer: `gap_buffer = float(getattr(strategy, "sl_gap_buffer_pct", 0.0))` (L1877); it
+  acts only when `gap_buffer > 0.0`, `now_time is not None` and `_GAP_WINDOW_START <= now_time <= _GAP_WINDOW_END`
+  (L1878-1882; 09:15 and 09:30, L1745-1746); then `factor = gap_buffer / 100.0` (L1883) and the stop becomes `sl_price *
+  (1.0 - factor)` for a LONG or `sl_price * (1.0 + factor)` otherwise (L1885-1888), with an INFO log of the strategy,
+  direction, buffer and the stop before and after (L1889-1893). Evidence: L1873-1893.
+- **P01-S064** | FACT, INTERPRETATION | FACT: the buffer is applied after the bounds and the result is not checked against
+  `sl_max_pct` again; the comment says it is applied "AFTER bounds enforcement so the base SL is already within
+  sl_min/sl_max before widening" (L1873-1876; order L1848-1893). INTERPRETATION (re-computation): LONG trigger 250.35,
+  offset 0.001, `sl_pct` 0.012, buffer 0.3 inside the window: entry 250.09965, stop 246.3571588374, distance ratio
+  0.014964, against 0.012 outside the window; a strategy whose `sl_pct` equals `sl_max_pct` would end above
+  `sl_max_pct` by about the buffer.
+- **P01-S065** | INTERPRETATION | The buffer multiplies the stop price, not the stop distance (L1886, L1888): the added
+  distance is `factor` times the bounded stop price (about `factor` times the entry), not `factor` times the stop
+  distance.
+- **P01-S066** | FACT | The window constants are class attributes built with `__import__("datetime").time(9, 15)` and
+  `(9, 30)` (L1744-1746); they are fixed in the code, not configuration. The test is inclusive at both ends (`<=`,
+  L1881) and takes a bare time of day with no date or zone. `_process_one` passes `now.time()` from `now = now_ist()`
+  taken once at L910 (L1029, L1099); `now_ist` is A01's time authority (interface). Evidence: the lines named.
+- **P01-S067** | FACT | The function returns `(entry_price, sl_price)` (L1895) as unrounded floats; no rounding call
+  exists anywhere in `signals/signal_processor.py` (grep for `round(`, `round_to_tick` and `quantize`: none).
+  Evidence: L1895; grep.
+- **P01-S068** | FACT, INTERPRETATION | FACT: the function raises only `_PipelineReject`, with check
+  "INVALID_DERIVED_PRICE" (L1789-1790, L1843-1844), "REJECTED_NO_ATR_DATA" (L1804-1805) or "ZERO_SL" (L1826-1827). The
+  handlers write `f"REJECTED_{rej.check}"` (`_process_one` L1201; the same form at L1662 and L2598), giving
+  REJECTED_INVALID_DERIVED_PRICE, REJECTED_REJECTED_NO_ATR_DATA and REJECTED_ZERO_SL; status writing and exception
+  routing are A06's (D-44 P1), and A06 EV-07 records the double prefix. INTERPRETATION: a non-numeric strategy field
+  would make `float()` raise `ValueError` or `TypeError` (L1780, L1814, L1877), which `_process_one` routes to its
+  generic handler (L1233-1246, A06's); the schema types these fields as floats.
+- **P01-S069** | FACT, HISTORICAL | FACT: the only callers are `_process_one` at L1028-1030 (the trigger, with
+  `now_time=now.time()`) and L1098-1100 (the live LTP, same `now_time`); grep finds no other non-test caller;
+  `continue_from_gate`, `continue_from_retest`, `admit_prepared` and `_build_v3_signal` do not call it. HISTORICAL: two
+  comments elsewhere name it: `screening/entry_gate.py` L66 ("derived entry from _derive_prices", A07's) and
+  `orders/shadow_tracker.py` L821 ("Mirrors signal_processor._derive_prices and _derive_target logic", A11's).
+  Evidence: grep.
+- **P01-S070** | INTERPRETATION | Non-finite trigger (A06 WA-07: "nan" and "inf" pass the receiver's price check):
+  re-computation of the code as read: a NaN trigger gives a NaN entry that passes the `<= 0` test, no bounds comparison
+  is true, and the function returns (NaN, NaN); an infinite trigger gives an infinite entry and stop, a NaN distance
+  ratio, no bounds adjustment, and returns (inf, inf). Whether an earlier stage stops such a price is A07's to A10's
+  (WA-07). Evidence: L1778-1895.
+- **P01-S071** | FACT | Rejects and adjustments of `_derive_prices`:
+
+| Check or event | Condition | Lines | Result |
+|---|---|---|---|
+| INVALID_DERIVED_PRICE | derived entry <= 0 | L1786-1798 | reject; status REJECTED_INVALID_DERIVED_PRICE |
+| REJECTED_NO_ATR_DATA | `sl_method` ATR and `atr_fallback_mode` exactly "HALT" | L1802-1807 | reject; status REJECTED_REJECTED_NO_ATR_DATA |
+| ATR fallback | `sl_method` ATR, any other mode | L1808-1811 | WARNING; FIXED_PCT |
+| ZERO_SL | FIXED_PCT branch (direct or by fallback) with `sl_pct` <= 0 | L1825-1835 | reject; status REJECTED_ZERO_SL |
+| INVALID_DERIVED_PRICE | `sl_method` neither FIXED_PCT nor ATR | L1840-1846 | reject; status REJECTED_INVALID_DERIVED_PRICE |
+| `sl_min_pct` bound | distance ratio < `sl_min_pct` | L1852-1861 | WARNING; stop moved to the bound |
+| `sl_max_pct` bound | distance ratio > `sl_max_pct` | L1862-1871 | WARNING; stop moved to the bound |
+| gap buffer | buffer > 0, time given, 09:15 <= time <= 09:30 | L1877-1893 | INFO; stop widened by buffer/100 of its price |
+
 <!-- DRAFT-END -->

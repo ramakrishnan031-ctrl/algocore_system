@@ -973,3 +973,86 @@ guarded by `except Exception: pass`); the "live_test" wording is stale. Evidence
 to L737; `core/config_loader.py` L818 to L822.
 
 <!-- END OF SECTION 6 -->
+
+---
+
+## 7. The admission order under `portfolio_lock` (the A09 contract; A06 keeps the sequencing, counter, statuses and routing)
+
+**P03-S102** — FACT. On each path the admission steps after a successful sizing are, in order: the in-flight increment
+under `_in_flight_lock`, keeping `processor_in_flight = self._in_flight_count` (the value after this admission's own
+increment); `with self._fm.portfolio_lock:`; the per-strategy cap; the symbol-direction rule; `self._risk.approve(symbol,
+side, strategy_obj.intent, sizing, signal_id, processor_in_flight_count=processor_in_flight)` inside `try ... except
+BrokerError` (`RISK_BROKER_ERROR`); `if not approval.approved: raise _PipelineReject(approval.failed_check,
+approval.reason)`; `self._fm.reserve(symbol, sizing.qty, <price>, strategy_obj.intent, signal_id,
+strategy=strategy_name)` inside `try ... except BrokerError` (`RESERVE_BROKER_ERROR`); `if not reservation.success:
+raise _PipelineReject("RESERVE_FAILED", reservation.reason_if_failed)`; keeping the reservation id; and the status
+`RESERVED`, written inside the lock.
+
+| Step | FCFS and enforce (`_admit_and_place`) | Gate (`continue_from_gate`) | Retest (`continue_from_retest`) |
+|---|---|---|---|
+| in-flight increment | L1302 to L1305 | L2133 to L2136 | L2469 to L2472 |
+| `portfolio_lock` | L1307 | L2138 | L2474 |
+| per-strategy cap | L1311 | L2141 | L2477 |
+| symbol-direction rule | L1312 to L1313 | L2142 to L2143 | L2478 to L2479 |
+| `approve` (+ `BrokerError`) | L1314 to L1322 | L2144 to L2152 | L2480 to L2487 |
+| rejection raised | L1324 to L1325 | L2154 to L2155 | L2488 to L2489 |
+| `reserve` (+ `BrokerError`) | L1327 to L1335 (price `entry_price`) | L2157 to L2165 (stored `entry_price`) | L2490 to L2497 (`entry_est`) |
+| reservation failure raised | L1337 to L1338 | L2167 to L2168 | L2498 to L2499 |
+| reservation id kept | L1340 | L2170 | L2500 |
+| status `RESERVED` | L1344 | L2171 | L2501 |
+
+The three paths are the same at every step except the price passed to `reserve` (P02-S147). Evidence:
+`signals/signal_processor.py` lines in the table.
+
+**P03-S103** — FACT. `portfolio_lock` is the fund manager's internal `RLock` (`self._lock`). Its docstring: the
+processor "wraps RiskEngine.approve + FundManager.reserve in `with fm.portfolio_lock:` so two concurrent signals
+targeting the same sector/bucket cannot both pass approve and then both reserve ... It is an RLock, so
+reserve()/release() (which take the same lock internally) can be called by code holding portfolio_lock without
+deadlock." The fund-manager methods read by the engine (`get_snapshot`, `count_live_reservations`,
+`get_live_reservations`, `get_unrealized_mtm_status`) and by the cap (`count_live_reservations_for_strategy`) take the
+same lock re-entrantly. The FCFS comment: "Audit 1.2 / Portfolio Lock: approve + reserve must be a single critical
+section." Evidence: `capital/fund_manager.py` L426 to L443, L1543 to L1560, L1562 to L1591, L1596, L1665;
+`signals/signal_processor.py` L1290 to L1301.
+
+**P03-S104** — INTERPRETATION. Within one admission, under the lock, the capital buckets and the live reservations
+read by the cap, the engine and `reserve` cannot be changed by another admission or by any fund-manager mutation, all
+of which take the same lock. Trade rows are written by the placer, the order monitor and other components without
+that lock, so each store read sees the rows that exist at that moment (A03 P-13). The decisions that add the live
+reservations (checks 4 and 5 on the intraday branch, the check 8 hardening, the per-strategy cap) are therefore
+consistent with the reservation step; the decisions that read trade rows only (checks 4 and 5 on the delivery branch,
+checks 9 and 10, the symbol-direction rule) can miss an entry that has reserved but not yet written its row
+(P03-S047, P03-S051, P03-S099). Evidence: as cited; `capital/risk_engine.py` L621 to L627.
+
+**P03-S105** — FACT (count from the code). Database reads made while `portfolio_lock` is held, per admission at the
+committed files (symbol-direction rule on): the cap's SQL (1); the rule's query (1); in the engine the snapshot's
+realized-P&L read (1), the five unconditional counts (5), the streak read (1), the two sector reads (2) and the
+duplicate and direction reads (2); for a delivery entry the two delivery counts (2). That is 13 reads for an intraday
+entry and 15 for a delivery entry, followed by `reserve`'s ledger write and the `RESERVED` status write. A03 P-12
+records that store waits can occur while this lock is held; contention at run time is UNKNOWN / NOT ESTABLISHED.
+Evidence: `signals/signal_processor.py` L761 to L767, L855 to L856; `capital/risk_engine.py` L296 to L364, L460;
+`capital/fund_manager.py` L1599; `core/state_store.py` L564 to L586.
+
+**P03-S106** — FACT. The `processor_in_flight_count` contract: the value is the processor's counter immediately after
+this admission's own increment, read under `_in_flight_lock` before `portfolio_lock` is taken, so it includes the
+candidate (FIX-181's premise, P03-S043); each path decrements the counter in its `finally` only if it incremented it
+(FIX-165c). The counter and its maintenance are A06's; the engine uses the value only in check 4's intraday branch
+(P03-S021). Evidence: `signals/signal_processor.py` L1248 to L1258, L1302 to L1305, L2133 to L2136, L2357 to L2364,
+L2469 to L2472, L2630 to L2636; `capital/risk_engine.py` L578 to L585.
+
+**P03-S107** — FACT. A refusal inside the lock (cap, symbol-direction rule, engine, reservation failure) raises
+`_PipelineReject`, which leaves the `with` block (the lock is released) and reaches the path's handler, which writes
+`REJECTED_<check>` and releases a reservation only if the reservation id is set; the id is set only after a successful
+`reserve` (L1340, L2170, L2500). INTERPRETATION: a refused admission holds no capital, and its status is written after
+the lock is released. Evidence: `signals/signal_processor.py` L1193 to L1217, L1307 to L1344, L2138 to L2171, L2309
+to L2333, L2474 to L2501, L2594 to L2615.
+
+**P03-S108** — FACT (A06's sequencing, listed only as the points where an approved and reserved entry can still be
+refused). After the lock: the FIX-070 kill-switch re-check (`is_active("entry")`, `KILL_SWITCH_LATE`) and the shutdown
+check (`SHUTDOWN`), each releasing the reservation; the entry throttle (`ENTRY_THROTTLED`, releasing it; A06 ET-06);
+then placement, after which the reservation belongs to the placer ("placer owns it now"), or, on a placement timeout,
+stays with the reconciler's recovery. INTERPRETATION: an approval is not a guarantee of an order; a refused approved
+entry's reservation is released, so it drops out of the live-reservation terms of checks 4, 5 and 8 and never reaches
+the trade-row counts, while the engine's verdict counter has already counted the approval. Evidence:
+`signals/signal_processor.py` L1384 to L1418, L1461, L1464 to L1483, L2206 to L2232, L2267, L2519 to L2536, L2563.
+
+<!-- END OF SECTION 7 -->

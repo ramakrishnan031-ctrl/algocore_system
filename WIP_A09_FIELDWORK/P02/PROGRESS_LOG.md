@@ -3,3 +3,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <helper role: DRAFT or CHECK> | <section done>
 Rule: append after every section; a resumed helper reads this log and the WIP branch first and continues from the last saved section.
 
 01-Dec-2026 12:23 IST | DRAFT | Section 1 (SizingResult and constructor; P02-S001 to P02-S029) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 2 (formula walk-through route by route)
+01-Dec-2026 12:27 IST | DRAFT | Section 2 (formula walk-through route by route; P02-S030 to P02-S085) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 3 (constraints and failure codes)

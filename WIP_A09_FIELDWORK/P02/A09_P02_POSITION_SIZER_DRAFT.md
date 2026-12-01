@@ -223,3 +223,349 @@ broker_adapter never passed by main.py; unreachable until wired" (L233 to L239).
 `sizer.live_margin`). The `sizer.risk_bind` claim is taken up in section 9.
 
 <!-- END OF SECTION 1 -->
+
+---
+
+## 2. Formula walk-through, route by route (`_calculate`, in execution order)
+
+### 2.1 Lot size from the instrument cache (IC7)
+
+**P02-S030** — FACT. The first step of `_calculate`: when `lot_size == 1` and an instrument cache is set,
+`lot_size = self._instrument_cache.lot_size(symbol)`; any exception is swallowed (`except Exception: pass`, comment
+"InstrumentNotFoundError or missing cache -> keep default") and the passed value 1 is kept, with no log line. A value
+other than 1 is used as passed ("Explicit non-1 values from caller take precedence"). Evidence:
+`capital/position_sizer.py` L307 to L313.
+
+**P02-S031** — FACT. The cache's `lot_size(symbol)` returns the record's lot size and raises
+`InstrumentNotFoundError` on a miss; the cache loader rejects a row whose lot size is below 1. INTERPRETATION: a lot
+size taken from a loaded cache is therefore at least 1. Evidence: `core/instrument_cache.py` L269 to L276, L164 to
+L167 (A05's file, interface only).
+
+**P02-S032** — INTERPRETATION. The sizer cannot tell an explicit 1 from the default 1, so a caller that passes 1
+deliberately receives the cache's value. FACT: every committed strategy file sets `lot_size: 1` (16 files under
+`config/strategies/`), and the strategy schema defaults `lot_size` to 1 and requires at least 1
+(`strategies/schema.py` L126, L279 to L284). So on all three call sites (section 6) the cache's value replaces the
+strategy's 1 whenever the cache holds the symbol. The cache's runtime values for the traded symbols are UNKNOWN /
+NOT ESTABLISHED (A05's data; no production file examined). Evidence: `git grep` for `lot_size:` in
+`config/strategies/*.yaml`; `capital/position_sizer.py` L309.
+
+**P02-S033** — FACT. The cache step runs before input validation (L309 to L313 precede L315 to L339), so it also
+runs for a call that then raises `ValueError`. INTERPRETATION: no effect beyond an unneeded lookup. Evidence:
+`capital/position_sizer.py` L307 to L339.
+
+### 2.2 Input validation (PS8): order of the checks
+
+**P02-S034** — FACT. After the cache step, `_calculate` checks, in this order: `side` in {BUY, SELL};
+`entry_price > 0`; `sl_price > 0`; `intent` in `_VALID_INTENTS`; `score_tier` in `_VALID_TIERS`; `lot_size > 0`.
+Each failed check raises `ValueError` (messages in section 3.1). Evidence: `capital/position_sizer.py` L315 to L339.
+
+**P02-S035** — INTERPRETATION. The checks are plain comparisons: a NaN price passes them (`nan <= 0` is false), and
+so does an infinite price; `perf_weight` and `entry_offset_pct` are not checked at all. The effects of such inputs
+are in section 3.3. Evidence: `capital/position_sizer.py` L320 to L327; arithmetic (Python float comparison).
+
+### 2.3 Stop-loss direction sanity (PS10)
+
+**P02-S036** — FACT. A BUY with `sl_price > entry_price`, or a SELL with `sl_price < entry_price`, produces
+`_warn("position_sizer.sl_direction_warning", {side, entry, sl, detail})`, and the calculation continues, as PS10
+states ("log WARNING only, calculation proceeds regardless"). Evidence: `capital/position_sizer.py` L21, L341 to
+L353.
+
+**P02-S037** — INTERPRETATION. Because `sl_distance = abs(entry_price - sl_price)` (L424), a stop on the wrong side is
+sized exactly as a stop on the correct side at the same distance; the WARNING is the only trace in the sizer. A stop
+equal to the entry is not warned (the comparisons are strict) and fails at the tick guard (section 3.2). Evidence:
+`capital/position_sizer.py` L342, L348, L424, L429.
+
+### 2.4 Bucket and capital snapshot (PS7)
+
+**P02-S038** — FACT. `bucket = "intraday"` when the intent is INTRADAY, COVER_ORDER or BRACKET_ORDER, otherwise
+"positional" (that is, DELIVERY); `snap = self._fm.get_snapshot()`; `total_capital = snap.total`;
+`avail = snap.intraday_avail` for the intraday bucket and `snap.positional_avail` for the positional one. Evidence:
+`capital/position_sizer.py` L52 to L54, L355 to L359.
+
+**P02-S039** — FACT. `total_capital` (the whole account, not the bucket) is the base of the risk budget (L456), the
+concentration quantity (L498 to L500) and the position-value cap (L722); only the capital quantity uses the bucket's
+availability (L494 to L496). (What the snapshot fields hold: section 4.) Evidence: `capital/position_sizer.py` lines
+cited.
+
+### 2.5 Per-book limits (fix item 1)
+
+**P02-S040** — FACT. For the positional bucket, `eff_risk_pct`, `eff_conc_pct` and `eff_max_position_value_pct` come
+from `_require_delivery(...)` on the three delivery values; for the intraday bucket they are the three global
+values. The two sets are never combined. Evidence: `capital/position_sizer.py` L374 to L384.
+
+**P02-S041** — FACT. COVER_ORDER and BRACKET_ORDER entries use the intraday bucket's availability and the global
+limits, like INTRADAY. Evidence: `capital/position_sizer.py` L52 to L54, L356, L381 to L384.
+
+### 2.6 Leverage: the static map and the optional live-margin branch (FIX-072)
+
+**P02-S042** — FACT. `leverage = self._leverage_map.get(intent, 1.0)` ("static fallback"). Then, only when
+`self._broker_adapter is not None`: `margin_pct = self._broker_adapter.get_live_margin_pct(symbol, intent)`;
+`self._fx_live_margin.inc()`; `live_leverage = 1.0 / margin_pct if margin_pct > 0 else 1.0`;
+`leverage = live_leverage`; an INFO log "position_sizer.live_margin_used" with `margin_pct`, `live_leverage` and
+`static_leverage`. Any exception in that block gives a WARNING "position_sizer.live_margin_fallback" with `error`
+and `fallback_leverage`, and the static value remains. Comments: "FIX-072: Try live margin from broker API first,
+fallback to static on error"; "API failed or paper mode: fallback to static leverage". Evidence:
+`capital/position_sizer.py` L386 to L423.
+
+**P02-S043** — INTERPRETATION. A returned margin of 0, a negative one or NaN (`nan > 0` is false) gives a leverage
+of 1.0, not the static map's value, and no fallback log (L399). A04 RD-10 records that the adapter can return, and
+cache for 300 s, a margin of 0.0 when the broker's `total` is missing or zero. Evidence: `capital/position_sizer.py`
+L399 to L400; A04 AUDIT, RD-10.
+
+**P02-S044** — INTERPRETATION. A small positive `margin_pct` gives a large leverage, and the live leverage is not
+compared with `capital.leverage_safety` or any other bound; those bounds are applied only to the configured map, at
+configuration load (section 7). Evidence: `capital/position_sizer.py` L399 to L400; `core/config_loader.py` L389 to
+L409.
+
+**P02-S045** — INTERPRETATION. `_fx_live_margin.inc()` runs as soon as the read returns, before the conversion, so a
+non-numeric return (for example `None`) would be counted and then raise at `margin_pct > 0`, ending in the fallback
+path that the comment says is "deliberately NOT counted". The except path also does not restore the static value:
+an exception after L400 (only the INFO log call lies there) would keep the live leverage while the WARNING reports
+it as `fallback_leverage`. Both cases need a wired adapter (P02-S046). Evidence: `capital/position_sizer.py` L391 to
+L423.
+
+**P02-S046** — FACT. `main.py` constructs the sizer without `broker_adapter`, so in the `main.py` build the live
+branch never runs and the static map decides every leverage (as A04 CS-07 and RD-10 record from the broker side).
+Evidence: `main.py` L2840 to L2863; `capital/position_sizer.py` L166, L194, L389.
+
+**P02-S047** — FACT. In the `main.py` build the static map is built from `capital.leverage_map` (`main.py` L2678 to
+L2683); committed values INTRADAY 5.0, COVER_ORDER 6.0, DELIVERY 1.0, BRACKET_ORDER 5.0 (`config/system_config.yaml`
+L208 to L211). INTERPRETATION: since a strategy's intent can only be INTRADAY or DELIVERY (section 6), only 5.0 and
+1.0 are used by the sizer at the committed files.
+
+### 2.7 Stop distance, tick guard and the risk quantity
+
+**P02-S048** — FACT. `sl_distance = abs(entry_price - sl_price)`, in rupees per share, not rounded. Evidence:
+`capital/position_sizer.py` L424.
+
+**P02-S049** — FACT. Tick guard (FIX-041 Guard 1): when `sl_distance < self._min_tick_size` the call logs at CRITICAL
+and returns a failed result with constraint `INVALID_SL_DISTANCE` (details in section 3.2). Comment: "Prevents
+ZeroDivisionError and micro-fraction qty explosion. MED #8 enhanced: was sl_distance == 0.0, now sl_distance <
+min_tick_size." Evidence: `capital/position_sizer.py` L426 to L454.
+
+**P02-S050** — FACT. Risk budget and risk quantity: `risk_rs = total_capital * eff_risk_pct` (rupees);
+`qty_by_risk = int(math.floor(risk_rs / sl_distance))` (whole shares, rounded down). Evidence:
+`capital/position_sizer.py` L456 to L457.
+
+**P02-S051** — FACT. Input quantity guard (FIX-041 Guard 2): when `qty_by_risk > self._max_single_order_qty` the call
+logs at CRITICAL and returns `QTY_EXPLOSION_GUARD` (section 3.2). The test is on `qty_by_risk` alone, before the
+minimum of the three quantities is taken. Evidence: `capital/position_sizer.py` L459 to L487.
+
+### 2.8 Capital and concentration quantities (FIX-066)
+
+**P02-S052** — FACT. `effective_entry_price = entry_price * (1.0 + entry_offset_pct)`;
+`margin_per_share = effective_entry_price / leverage`;
+`qty_by_capital = int(math.floor(avail / margin_per_share)) if margin_per_share > 0 else 0`. Comment (FIX-066):
+"order_placer places at entry_price * (1 + entry_offset_pct), so broker charges margin on that higher price. Reserve
+must cover the actual margin." Evidence: `capital/position_sizer.py` L489 to L496.
+
+**P02-S053** — FACT. `qty_by_concentration = int(math.floor((total_capital * eff_conc_pct) / entry_price))`; it uses
+`entry_price`, not the effective entry price. Evidence: `capital/position_sizer.py` L498 to L500.
+
+**P02-S054** — FACT. `entry_offset_pct` occurs in no file under `orders/`; the strategy's entry offset is applied in
+`_derive_prices` to the entry price itself (LIMIT LONG: trigger × (1 − offset); SHORT: trigger × (1 + offset)),
+before the sizer is called. INTERPRETATION: the FIX-066 premise ("order_placer places at entry_price * (1 +
+entry_offset_pct)") describes a placement step that no non-test code at the baseline performs, and no call site
+passes the parameter (section 6), so `effective_entry_price` always equals `entry_price` in the `main.py` build; if
+an offset were passed, the capital and concentration quantities would use different price bases. The derivation
+itself is part P01's subject. Evidence: `capital/position_sizer.py` L263, L295 to L298, L489 to L492;
+`signals/signal_processor.py` L1777 to L1784 (interface); `git grep` for `entry_offset_pct` (non-test files).
+
+**P02-S055** — INTERPRETATION. `margin_per_share <= 0` (only with `entry_offset_pct <= -1` or a negative leverage)
+gives `qty_by_capital = 0`; a leverage of exactly 0 is not guarded and would raise `ZeroDivisionError` at L493. Both
+need a direct construction or a call outside the `main.py` wiring, whose map values are bounded at load to at least
+1.0 (section 7). Evidence: `capital/position_sizer.py` L493 to L496; `core/config_loader.py` L270 to L289 (the
+safety bounds, `min_allowed` at least 1.0), L389 to L409 (each map value within the bounds).
+
+### 2.9 The minimum, the binding rung, the first breakdown and the zero exit
+
+**P02-S056** — FACT. `raw_qty = min(qty_by_risk, qty_by_capital, qty_by_concentration)`. The binding rung is
+`CAPITAL` when `qty_by_capital <= qty_by_risk` and `qty_by_capital <= qty_by_concentration`; otherwise `RISK` when
+`qty_by_risk <= qty_by_concentration` (and `_fx_risk_bind.inc()` runs); otherwise `CONCENTRATION`. Comment:
+"Binding constraint: CAPITAL wins on tie (most conservative), then RISK". Evidence: `capital/position_sizer.py` L502
+to L512.
+
+**P02-S057** — INTERPRETATION. On a tie between the risk and concentration quantities (both below the capital
+quantity) the rung is reported as `RISK` and the risk-bind counter increments; a three-way tie is `CAPITAL`.
+Evidence: `capital/position_sizer.py` L504 to L512.
+
+**P02-S058** — FACT. The breakdown starts with five keys: `qty_by_risk`, `qty_by_capital`, `qty_by_concentration`,
+`raw_qty` and `tier_multiplier` (the tier map's value for `score_tier`, or 1.0). Evidence:
+`capital/position_sizer.py` L514 to L521.
+
+**P02-S059** — FACT. When `raw_qty <= 0` the call returns a failed result whose constraint is the rung just
+classified, with reason "qty=0: {constraint} exhausted for {symbol} (risk_qty=... capital_qty=... conc_qty=...)"
+and no log line. Evidence: `capital/position_sizer.py` L523 to L539.
+
+**P02-S060** — INTERPRETATION. `_fx_risk_bind.inc()` (L510) runs before the zero exit (L524), so the counter also
+counts a call whose risk quantity was 0 and which then failed; the registry's acted meaning is "the risk-per-trade
+term actually bound a size" (`config/expected_managers.yaml` L231). Evidence: `capital/position_sizer.py` L506 to
+L510, L523 to L539.
+
+### 2.10 Sizing mode ON (tier multiplier × performance weight)
+
+**P02-S061** — FACT. `tier_mult = self._tier_multipliers.get(score_tier, 1.0)`. When `self._enabled` is true:
+`effective_mult = tier_mult * max(0.0, perf_weight)` (comment "perf_weight >= 0 guard"). Evidence:
+`capital/position_sizer.py` L541 to L545.
+
+**P02-S062** — FACT. When `effective_mult <= 0` the call returns `ZERO_MULTIPLIER` (section 3.2) with a WARNING
+"position_sizer.zero_multiplier_skip". The M-C6 comment (16-Jul-2026) says a zero or negative multiplier means
+"size this to nothing" and is skipped rather than floored to one lot, that a negative value can only come from a
+negative tier weight ("PositionSizingTierConfig types HIGH/MEDIUM/LOW as bare floats with no ge=0 bound"), and that
+the branch is "NOT reachable today: performance_allocator clamps min_weight=0.5 (PA3/PA8) and signal_processor
+defaults an unknown strategy to 1.0, so effective_mult >= 0.25 in production". Evidence:
+`capital/position_sizer.py` L546 to L601.
+
+**P02-S063** — FACT. Otherwise `tiered_qty = int(math.floor(raw_qty * effective_mult))`, then
+`tiered_qty = max(1, min(tiered_qty, raw_qty * 2))` (comment "FIX-133 Item 21: cap at 2x base_qty, floor at 1 — for
+a POSITIVE multiplier only"). Evidence: `capital/position_sizer.py` L602 to L605.
+
+**P02-S064** — FACT. When `tiered_qty > raw_qty`, `breakdown["rung_before_multiplier"] = constraint.lower()` and
+`constraint = "MULTIPLIER"` (BUG-NI18, 23-Aug-2026: "The QUANTITY is deliberately unchanged — this fixes what is
+REPORTED"). The ON branch then records `tier_multiplier_mode` "ON", `tier_weight_applied` (= `tier_mult`),
+`perf_weight_applied` (= `round(perf_weight, 4)`), `flat_value_rs_used` None and `qty_by_flat` None. Evidence:
+`capital/position_sizer.py` L606 to L620.
+
+**P02-S065** — INTERPRETATION. The floor of 1 is in shares and comes before lot rounding: with a lot size above 1, a
+quantity floored to 1 share rounds to 0 at L639 and ends in `BELOW_MIN`. The M-C6 comment's example of the floor's
+purpose ("0.3 × 2 lots rounding to 0 should not silently kill a wanted trade", L549 to L551) is not met for lot
+sizes above 1 (arithmetic: raw 100 shares = 2 lots of 50; × 0.3 = 30 shares; the floor leaves 30; 30 // 50 = 0 lots;
+`BELOW_MIN`). With lot size 1, as in every committed strategy, shares and lots coincide. Evidence:
+`capital/position_sizer.py` L549 to L551, L605, L639, L754.
+
+**P02-S066** — INTERPRETATION. With the committed tier weights (HIGH 1.0, MEDIUM 0.70, LOW 0.50, all at most 1.0)
+and a performance weight of 1.0 on every call (section 6), `effective_mult` is at most 1.0, so `tiered_qty` never
+exceeds `raw_qty`: the 2× cap never binds and `MULTIPLIER` is never reported at the committed files. The floor lifts
+the result only when `raw_qty` is 1 and the tier is LOW or MEDIUM (arithmetic: 1 × 0.5 and 1 × 0.7 floor to 0, raised
+to 1). Evidence: `config/system_config.yaml` L238 to L240; `capital/position_sizer.py` L602 to L615.
+
+**P02-S067** — INTERPRETATION. When the multiplier lowers the quantity, the reported constraint remains the rung that
+bound `raw_qty` (for example `CONCENTRATION`) although the order is smaller than that rung allows; the reduction can
+be read only from `tier_weight_applied` and `perf_weight_applied` in the breakdown (`effective_mult` itself is
+recorded only on the `ZERO_MULTIPLIER` route, L574). Evidence: `capital/position_sizer.py` L503 to L512, L602 to
+L620, L784.
+
+### 2.11 Sizing mode OFF (flat rupees per order, "Option δ")
+
+**P02-S068** — FACT. When `self._enabled` is false: `qty_by_flat = int(math.floor(self._flat_value_rs /
+entry_price))`; `tiered_qty = min(raw_qty, qty_by_flat)`; `constraint = "FLAT"` when `qty_by_flat < raw_qty`; the
+breakdown records `tier_multiplier_mode` "OFF_FLAT", `tier_weight_applied` None, `perf_weight_applied` None,
+`flat_value_rs_used` and `qty_by_flat`. Comment: the tier and performance weight are "NOT applied, so the size is
+score-neutral. NO floor-at-1: a flat below 1 lot -> BELOW_MIN skip." Evidence: `capital/position_sizer.py` L621 to
+L633.
+
+**P02-S069** — FACT. In both modes the breakdown then records `tiered_qty`, `tier_mult` and
+`perf_weight` (= `round(perf_weight, 4)`). INTERPRETATION: in OFF mode `tier_mult` and `perf_weight` are recorded
+although neither is applied. Evidence: `capital/position_sizer.py` L634 to L636.
+
+**P02-S070** — FACT. In the `main.py` build `enabled` is the configured `position_sizing.enabled`, committed `true`,
+so the ON branch runs at the committed files; the OFF branch needs `position_sizing.flat_value_rs`, which is
+commented out in the committed file. Evidence: `config/system_config.yaml` L220, L223; `main.py` L2855 to L2856.
+
+### 2.12 Lot rounding and the guards after it
+
+**P02-S071** — FACT. `final_qty = (tiered_qty // lot_size) * lot_size` (PS6). Evidence: `capital/position_sizer.py`
+L638 to L639.
+
+**P02-S072** — FACT. Output quantity guard (BUG-NI17): when `final_qty > self._max_single_order_qty` the call logs
+at CRITICAL and returns `QTY_EXPLOSION_GUARD` (section 3.2). The comment keeps the input check ("it fails fast, and
+removing it could only ever REMOVE a rejection") and states "LATENT AT TODAY'S CAPITAL, measured: min_tick_size 0.05
+caps qty_by_risk at R*risk_pct/0.05 = 2,117 at R=Rs10,587, and the 2x ceiling caps the output at 4,235 ... The output
+guard first becomes reachable at about Rs25,000 of capital". Evidence: `capital/position_sizer.py` L641 to L684.
+
+**P02-S073** — INTERPRETATION. The comment's reachability figure assumes the 2× multiplier. With `effective_mult` at
+most 1.0 (P02-S066), `final_qty <= raw_qty <= qty_by_risk`, and the input guard already rejects any `qty_by_risk`
+above `max_single_order_qty`; so at the committed tier weights and a performance weight of 1.0 the output guard
+cannot fire at any capital. Arithmetic: at the comment's capital the code's cap would be 2 × 2,117 = 4,234 shares
+(the comment's 4,235 doubles the unrounded 2,117.4). The capital figure "Rs10,587" is HISTORICAL (a comment).
+Evidence: `capital/position_sizer.py` L461, L605, L652 to L656.
+
+**P02-S074** — FACT. Lot-skew check (FIX-021): only when `lot_size != 1`, `tiered_qty > 0` and `final_qty > 0`,
+`skew = (tiered_qty - final_qty) / tiered_qty`; when `skew > self._lot_skew_rejection_threshold` the call returns
+`REJECTED_LOT_SKEW`, with no log line. Evidence: `capital/position_sizer.py` L686 to L705.
+
+**P02-S075** — FACT. Position-value cap (FIX-144 / BUILD 1): `position_value = final_qty * entry_price`;
+`max_position_value = eff_max_position_value_pct * total_capital`; when `position_value > max_position_value` the
+call logs at CRITICAL and returns `POSITION_VALUE_CAP`. Comments: "REJECT (not clamp) — this fires on an ANOMALY,
+not routine sizing"; the 22-Aug-2026 note that the log field and reason used to report the global percentage while
+the effective one was enforced, and now report the enforced one. Evidence: `capital/position_sizer.py` L707 to L752.
+
+**P02-S076** — FACT. `BELOW_MIN`: when `final_qty < lot_size` or `final_qty < self._min_qty_threshold` the call
+returns `BELOW_MIN` with a mode-specific reason (section 3.2), with no log line. Evidence:
+`capital/position_sizer.py` L754 to L779.
+
+**P02-S077** — FACT. After lot rounding the checks run in this order: output quantity guard (L656), lot skew (L688),
+position-value cap (L723), `BELOW_MIN` (L754). INTERPRETATION: a zero final quantity passes the first three (0 is not
+above the quantity cap; the skew check is skipped when `final_qty` is 0; a value of 0 is not above the value cap) and
+is reported `BELOW_MIN`, as the comment at L687 intends. Evidence: `capital/position_sizer.py` lines cited.
+
+### 2.13 The success return
+
+**P02-S078** — FACT. On success: `margin_required = final_qty * margin_per_share`; `risk_amount = final_qty *
+sl_distance`; `breakdown["binding_constraint"] = constraint.lower()`; `breakdown["actual_position_value_rs"] =
+round(final_qty * entry_price, 2)`; reason (ON) "{symbol} qty={final_qty} [{constraint}-bound
+tier={score_tier}({tier_mult})]: risk_qty=... capital_qty=... conc_qty=... lot_size=..." or (OFF) "{symbol}
+qty={final_qty} [{constraint}-bound FLAT Rs{flat_value_rs:.0f}]: ... flat_qty=... lot_size=..."; no log line.
+Evidence: `capital/position_sizer.py` L781 to L809.
+
+**P02-S079** — INTERPRETATION. `margin_required` and `risk_amount` are unrounded floats; `risk_amount` uses the
+unrounded stop distance and, for a stop on the wrong side, the absolute distance (P02-S037). Evidence:
+`capital/position_sizer.py` L424, L781 to L782.
+
+### 2.14 Breakdown keys per route
+
+**P02-S080** — FACT. Keys of `breakdown` on each route (the dict object returned is the one built during the call):
+
+| Route | Keys |
+|---|---|
+| `INVALID_SL_DISTANCE` (L441) | none (empty dict) |
+| `QTY_EXPLOSION_GUARD`, input (L474) | `qty_by_risk` |
+| `raw_qty <= 0` exit (L530) | `qty_by_risk`, `qty_by_capital`, `qty_by_concentration`, `raw_qty`, `tier_multiplier` |
+| `ZERO_MULTIPLIER` (L592) | the five above + `tier_multiplier_mode` ("ON"), `tier_weight_applied`, `perf_weight_applied`, `flat_value_rs_used` (None), `qty_by_flat` (None), `tiered_qty` (0), `tier_mult`, `perf_weight`, `effective_mult` |
+| ON mode, every later return (L669, L696, L738, L770, L800) | the five + `rung_before_multiplier` (only when the constraint became `MULTIPLIER`) + `tier_multiplier_mode` ("ON"), `tier_weight_applied`, `perf_weight_applied`, `flat_value_rs_used` (None), `qty_by_flat` (None), `tiered_qty`, `tier_mult`, `perf_weight` |
+| OFF mode, every later return (L669, L696, L738, L770, L800) | the five + `tier_multiplier_mode` ("OFF_FLAT"), `tier_weight_applied` (None), `perf_weight_applied` (None), `flat_value_rs_used`, `qty_by_flat`, `tiered_qty`, `tier_mult`, `perf_weight` |
+| Success only (L800) | adds `binding_constraint` (lower case) and `actual_position_value_rs` (2 dp) |
+
+Evidence: `capital/position_sizer.py` L453, L486, L515 to L521, L566 to L574, L614 to L620, L629 to L636, L784 to
+L785.
+
+**P02-S081** — INTERPRETATION. In ON mode the same tier value is recorded under three keys (`tier_multiplier`,
+`tier_weight_applied`, `tier_mult`) and the performance weight under two (`perf_weight_applied`, `perf_weight`); a
+successful ON result does not record `effective_mult`. Evidence: `capital/position_sizer.py` L520, L542, L567 to
+L574, L617 to L618, L635 to L636.
+
+### 2.15 Units, rounding and worked examples
+
+**P02-S082** — FACT. Units: `total_capital`, `avail`, `risk_rs`, `position_value`, `max_position_value`,
+`margin_required`, `risk_amount` in rupees; the percentages are fractions (0.01 = 1 %); prices and `sl_distance` in
+rupees per share; quantities whole shares. Rounding: `math.floor` at the risk (L457), capital (L495), concentration
+(L499), tiered (L602) and flat (L625) quantities; lot rounding by integer division (L639); no price is rounded to
+the tick inside the sizer; the margin and risk outputs are not rounded; the breakdown rounds only `perf_weight`
+(4 dp) and `actual_position_value_rs` (2 dp). Evidence: `capital/position_sizer.py` lines cited, L568, L573, L618,
+L636, L785.
+
+**P02-S083** — INTERPRETATION. The floors have no tolerance, so a float quotient that falls just below a whole
+number loses one share. Arithmetic (plain Python floats, outside the legacy code): capital 10,000, risk 0.01, entry
+10.00, a stop computed as entry × (1 − 0.005) gives a distance of 0.05000000000000071 and `qty_by_risk` 1,999 where
+the exact value is 2,000. Whether the derivation that feeds the sizer produces such values is part P01's subject.
+Evidence: `capital/position_sizer.py` L457.
+
+**P02-S084** — INTERPRETATION. Worked example at the committed values (arithmetic; capital and availability
+illustrative): intraday entry, total 10,000, intraday availability 7,000, entry 500.00, stop 495.00 (1 %), tier LOW,
+performance weight 1.0, lot size 1: `qty_by_risk` = floor(100 / 5) = 20; margin per share 500 / 5.0 = 100,
+`qty_by_capital` = 70; `qty_by_concentration` = floor(1,000 / 500) = 2; `raw_qty` 2, rung `CONCENTRATION`; tiered
+floor(2 × 0.5) = 1; final 1; position value 500 against a cap of 4,000; success with `margin_required` 100.0,
+`risk_amount` 5.0 and constraint `CONCENTRATION`, although the multiplier halved the quantity. The same inputs as a
+positional (DELIVERY) entry with availability 3,000, leverage 1.0 and a 2 % stop (490.00): risk 10, capital 6,
+concentration 2, final 1, `margin_required` 500.0. Evidence: `capital/position_sizer.py` L456 to L512, L602 to L605,
+L639, L721 to L723, L781 to L782.
+
+**P02-S085** — INTERPRETATION. Leaving the floors aside, at the committed limits (risk 0.01 and concentration 0.10
+in both books): `RISK` can bind only when the stop distance is at least 10 % of the entry price (risk quantity at or
+below concentration quantity); `CAPITAL` binds only when the bucket's availability falls below the concentration
+value divided by the leverage, about 2 % of total capital for an intraday entry (leverage 5.0) and about 10 % for a
+positional one (leverage 1.0). Otherwise the rung is `CONCENTRATION`. Integer flooring can produce ties at small
+quantities (section 9 gives an example). Evidence: `capital/position_sizer.py` L456 to L512;
+`config/system_config.yaml` L208 to L211, L225 to L226, L253 to L254.
+
+<!-- END OF SECTION 2 -->

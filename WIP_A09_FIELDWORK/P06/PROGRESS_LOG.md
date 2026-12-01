@@ -8,3 +8,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 14:31 IST | DRAFT | Section 4 (shadow engine and shadow_trades: P06-S066 to P06-S084; P06-S064 wording fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 5 (capital-metrics populations compared)
 01-Dec-2026 14:33 IST | DRAFT | Section 5 (capital-metrics populations compared: P06-S085 to P06-S098; P06-S080 line fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 6 (configuration keys)
 01-Dec-2026 14:34 IST | DRAFT | Section 6 (configuration keys: P06-S099 to P06-S103) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 7 (inherited items)
+01-Dec-2026 14:35 IST | DRAFT | Section 7 (inherited items: P06-S104 to P06-S115; section 6 schema line fix) | A09_P06_GOVERNOR_ALLOCATOR_SHADOW_DRAFT.md | Section 8 (UNKNOWNs and points for the AUDIT)

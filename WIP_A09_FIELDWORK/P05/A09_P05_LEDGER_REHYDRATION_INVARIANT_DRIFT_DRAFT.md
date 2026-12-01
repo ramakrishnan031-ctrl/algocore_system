@@ -354,4 +354,213 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 3 -->
 
+## 4. Rehydration and replay (`rehydrate_from_open_trades` L1720-1916 and its helpers)
+
+### 4.1 Contract, steps and the open-trade read
+
+- **P05-S033** | HISTORICAL, FACT | HISTORICAL: the docstring: "Reconstruct in-memory capital state from the
+  persistence triangle ... Called once at startup, AFTER initialize(). Walks every OPEN/PARTIAL trade, looks up its
+  reservation_id via signal_id -> first RESERVE row in fm_ledger, then replays the ordered RESERVE/COMMIT chain ...
+  WITHOUT writing the ledger back ... today's RELEASE_USED rows are walked to rebuild daily_realized_pnl + total.
+  That step ONLY adjusts PnL/total; it does NOT touch buckets ... The bin-card invariant is checked ONCE at the end
+  ... raises CapitalStateInconsistent" (L1724-1766); FM18 names "_apply_reserve / _apply_release / _apply_commit" as
+  the helpers the replay shares (L39-50). FACT against them: (a) the trade row's `reservation_id` is tried first
+  (L1993-2001) and the signal lookup returns the latest RESERVE row, not the first (P04-S125); (b) Phase 2 does touch
+  the buckets: each row's P&L is added to that row's bucket availability (L1869; the inline comment says so,
+  L1852-1858); (c) the replay calls `_apply_reserve` and `_apply_commit` only. Evidence: the lines named.
+- **P05-S034** | FACT | The steps, all under the lock (L1767) except the last block: `_assert_initialized` (L1768); a
+  `None` floor becomes today's IST midnight (L1770-1774); Phase 1: the positional reserved plus used is noted
+  (L1785-1787), `open_trades = self._store.get_all_open_trades()` (L1788) and `_replay_open_trade` is called for each,
+  counting a `True` result (L1789-1791); the carry block (L1831-1850; P05-S043); Phase 2 (L1864-1872; P05-S045);
+  Phase 3, `_check_invariant("rehydrate", "BL-1")` with a violation captured (L1878-1883). After the lock: a violation
+  goes to `_handle_invariant_violation` and `CapitalStateInconsistent(message, anomalies=..., replayed_trades=...,
+  replayed_pnl_rows=...)` is raised from it (L1886-1893); otherwise the day's realized sum is read for the log
+  (L1896-1897), INFO `fund_manager.rehydrate_complete` is written (L1899-1908), one WARNING
+  `fund_manager.rehydrate_anomaly` per anomaly (L1909-1910), and the dict of `replayed_trades`, `replayed_pnl_rows`
+  and `anomalies` is returned (L1912-1916). The only caller is `main.py` L2815 (P04-S113). Evidence: the lines named.
+- **P05-S035** | FACT | The A03 read used (interface): `get_all_open_trades()` (`core/state_store.py` L1432-1467)
+  selects the trades with status OPEN or PARTIAL, with `trade_id`, `signal_id`, `symbol`, `direction`,
+  `qty_planned`, `qty_filled`, `status`, `sl_initial`, `entry_target_price`, `entry_actual_price`, `reservation_id`,
+  and `o.product` and `o.order_id` from `LEFT JOIN orders o ON o.trade_id = t.trade_id AND o.leg = 'ENTRY'`, ordered
+  by symbol; its docstring's column list omits `reservation_id` (L1436-1438). In the trades table `signal_id`,
+  `qty_planned` and `entry_target_price` are NOT NULL (`core/schema.sql` L119, L128, L130); the orders table has
+  indexes but no uniqueness on (`trade_id`, `leg`) (`core/schema.sql` L315-383). Evidence: the lines named.
+- **P05-S036** | INTERPRETATION, UNKNOWN / NOT ESTABLISHED | With no uniqueness on (`trade_id`, `leg`), a trade with
+  two ENTRY order rows would be returned twice and replayed twice. Arithmetic: an INTRADAY chain RESERVE 5,250 and
+  COMMIT 5,000 (excess 250) replayed twice leaves intraday availability −10,000 and used +10,000 instead of −5,000
+  and +5,000; a RESERVE-only chain replayed twice adds 2 × R to reserved while one record of margin R exists, so a
+  later release or commit removes R and leaves R in reserved. The writer `_persist_entry_orders` builds one ENTRY
+  spec per call (`orders/order_placer.py` L4637-4706); whether one trade can hold two ENTRY rows is A10's: UNKNOWN /
+  NOT ESTABLISHED. Evidence: the lines named.
+
+### 4.2 The per-trade replay (`_replay_open_trade`, L1967-2146)
+
+- **P05-S037** | FACT | Identity and inputs: a NULL `signal_id` gives the anomaly "trade.signal_id is NULL" and a skip
+  (L1986-1991; the column is NOT NULL, P05-S035); `rid` is the row's `reservation_id`, else
+  `get_reservation_id_for_signal(signal_id)` (L1993-2002), the latest RESERVE row for the signal (P04-S125; A03 P-28,
+  replay side); no ID gives "no RESERVE row in fm_ledger for this signal_id" and a skip (L2003-2009); the chain is
+  every row with that `reservation_id` in `ledger_id` order (L2011-2022), and an empty chain gives "reservation_id
+  present in lookup but no ledger rows found" and a skip (L2023-2030); `symbol` from the trade (L2033); `qty` is
+  `qty_filled` when positive, else `qty_planned` with WARNING `fund_manager.rehydrate_qty_fallback` (L2035-2048);
+  `price` is `entry_actual_price` when set and non-zero, else `entry_target_price` with WARNING
+  `fund_manager.rehydrate_price_fallback` (L2050-2063); `intent` is `PRODUCT_TO_INTENT[product]` when the product maps,
+  else INTRADAY or DELIVERY from the first RESERVE row's bucket with WARNING `fund_manager.rehydrate_intent_fallback`,
+  or, with no RESERVE row, an anomaly and a skip (L2065-2094; A01 M-28's site L2066). Evidence: the lines named.
+- **P05-S038** | FACT, INTERPRETATION | The loop (L2096-2146): the first RESERVE row only (a second is skipped,
+  L2103-2104) → `_apply_reserve(reservation_id=rid, bucket=row bucket, margin=row amount, symbol, qty, price, intent,
+  signal_id, ts=row ts)` with no `slm_buffer` and no `strategy` (L2105-2115); a COMMIT row before any RESERVE → the
+  anomaly "COMMIT ledger row precedes RESERVE", not applied (L2119-2125); otherwise `_apply_commit(reservation_id=rid,
+  actual_margin=row amount, excess=row balance_after − row balance_before)` (L2126-2132); any other entry type → the
+  anomaly "unexpected entry_type=... in chain for OPEN/PARTIAL trade; not applied" (L2134-2144); the result is whether
+  anything was applied (L2146). INTERPRETATION: the bucket, the reserved margin, the committed margin and the excess
+  come from the ledger rows; `symbol`, `qty`, `price` and `intent` only fill the record and matter only while a
+  replayed record stays live (P05-S041), so the replay does not depend on the leverage map or on the trade's prices.
+  The live commit writes `balance_after = balance_before + excess` (L951-960), so the replayed excess equals the live
+  one up to float rounding, and a replayed commit reproduces the live one whenever the record's margin was the RESERVE
+  amount. Evidence: the lines named.
+- **P05-S039** | FACT, HISTORICAL, INTERPRETATION | FACT: the loop's `else` branch can be reached only by TOP_UP and
+  RELEASE rows, because RELEASE_USED rows carry no reservation ID (P05-S026). HISTORICAL: the docstring: "RELEASE /
+  RELEASE_USED rows in the chain would imply the trade should not be open; they're noted as anomalies but not applied"
+  (L1978-1981), which names an entry type that cannot be in a chain and does not mention TOP_UP, a normal step before
+  a fill (P04-S057, P04-S058). INTERPRETATION (arithmetic): a skipped RELEASE row gives the live buckets back in the
+  two chains the recovery path can write (P04-S084): RESERVE 5,250, RELEASE, then restore and COMMIT 5,000 (excess 250)
+  left the live run at availability −5,000 and used +5,000, and the replay of RESERVE and COMMIT gives the same;
+  RESERVE, COMMIT, then restore and RELEASE net to zero live after the commit, and the replay again gives the same.
+  A skipped TOP_UP row does not (P05-S040). Evidence: the lines named.
+- **P05-S040** | FACT, INTERPRETATION | TOP_UP, replay side (P04-S062, CONFIRMED by the P04 CHECK's line-by-line
+  trace; not re-proved here): the TOP_UP row is skipped as an anomaly (L2134-2144) while the COMMIT row's excess was
+  computed from the topped-up margin, so the replayed buckets exceed `_total` by the top-up and Phase 3 fails above
+  1.0 rupee; offsets of several trades add and the positional bucket keeps its offset too (P04 CHECK precisions (iii)
+  and (iv)); `_handle_invariant_violation` hard-kills and `main.py` exits 3 (P04 CHECK precision (i)), at every boot
+  while the trade stays OPEN or PARTIAL; the crash route (record restored from the RESERVE row, then committed) has no
+  offset (P04-S062). This part adds: on that failure the anomaly naming the TOP_UP row travels only in the exception's
+  context (L1888-1893; `core/exceptions.py` L47-49), because the per-anomaly WARNING lines are written only on success
+  (L1909-1910). Evidence: the lines named.
+- **P05-S041** | FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED | O-04, replay side (P04 CHECK O-04 covers the
+  restore path): a replayed record stays live only when its chain has a RESERVE row and no applied COMMIT (a COMMIT
+  pops it, L2206). For such a record the reconciler's check 7 compares the record's margin, the RESERVE amount, with
+  the signed `margin_delta` sum of the whole chain (`orders/order_reconciler.py` L4024-4039; `core/state_store.py`
+  L1252-1278) and publishes `CapitalDriftDetected(source_module="fund_manager_self_check")` when the difference
+  exceeds `capital_drift_tolerance` (L4048-4053; committed 50.0, P05-S086). INTERPRETATION (arithmetic): RESERVE
+  +5,250 with a TOP_UP of +40 gives a record of 5,250 against a sum of 5,290, delta −40, inside the tolerance; with a
+  top-up of 300 the delta of −300 is LOG_ONLY at every 15-second cycle and the third consecutive LOG_ONLY event
+  soft-kills (P05-S069); RESERVE +5,250 then RELEASE −5,250 (a released reservation whose trade was later adopted as
+  OPEN and not yet committed: P04-S123, A06 EV-04) gives 5,250 against 0.0, delta +5,250, the HARD tier on the first
+  cycle. Whether a chain of either shape exists for an OPEN or PARTIAL trade depends on A12's recovery gates
+  (P04-S084): UNKNOWN / NOT ESTABLISHED. Such a record also counts as a live reservation and no commit consumes it
+  (P04-S123 and its CHECK note). Evidence: the lines named.
+- **P05-S042** | FACT, INTERPRETATION | Partial closes: FACT: RELEASE_USED rows carry no reservation ID
+  (P05-S026), so an OPEN or PARTIAL trade's chain never shows its earlier partial closes, and the replay puts the
+  COMMIT row's full `amount` into `used` (L2126-2132); the reconciler's CHECK4 releases a slice with
+  `release_used(exit_qty=closed_qty)` and leaves the trade OPEN or PARTIAL (`orders/order_reconciler.py` L2351-2387,
+  docstring). INTERPRETATION (arithmetic): an INTRADAY trade of 10 at 100 commits 200.00; a partial close of 4
+  releases 4/10 × 200.00 = 80.00 (P04-S088, P04-S089); after a restart the replay puts 200.00 back into `used`, and
+  the final close of the remaining 6 releases 6/10 × 200.00 = 120.00, the original committed quantity being the
+  denominator (P04-S092), so 80.00 stays in intraday `used` until the process ends and intraday availability is
+  80.00 lower for the rest of the session; Phase 2 re-adds only the partial close's P&L (P05-S045). For a positional
+  trade the replayed slice also enters the carry and `_total` (P05-S043). Evidence: the lines named.
+
+### 4.3 The carry and the intraday bucket
+
+- **P05-S043** | FACT, HISTORICAL | FACT (L1831-1850): `_intraday_carry = 0.0`; `_positional_carry` = positional
+  reserved plus used after Phase 1 minus the same before it, that is everything Phase 1 applied to the positional
+  bucket (RESERVE-only chains and the SL-M buffer inside a RESERVE amount included); `positional_avail += carry`;
+  `_total += carry`; INFO `fund_manager.rehydrate_carry` when the carry is non-zero. The carry fields are set nowhere
+  else except `initialize` (0.0, L485-486) and are read by `sync_from_broker` (L1430), `get_snapshot` (L1611-1612)
+  and `_bucket_base` (L2331-2335); `release_used` does not change them, so after a carried position closes its carry
+  stays in the fields for the rest of the process (grep for `_carry` in the file). HISTORICAL: the comment (L1793-1830;
+  10-Aug): the broker had "ALREADY removed that margin from the cash we split"; "MEASURED (10-Aug, live): broker `net`
+  was 209.80 while 907.02 of CNC stock was held"; "NOT MEASURED: whether a blocked INTRADAY margin is likewise out of
+  `net`. It almost certainly is, but the margins() capture that would prove it ... never ran"; "Leaving intraday alone
+  is fail-safe in the only direction that matters: today it UNDER-states intraday availability, so the system trades
+  smaller, never larger". The constructor's comment gives the incident: "`0.30 * 209.80 - 907.02 = -844.08` and INV6
+  hard-killed BOTH books" (L377-396). Evidence: the lines named.
+- **P05-S044** | INTERPRETATION, HISTORICAL, UNKNOWN / NOT ESTABLISHED | INTERPRETATION (arithmetic): at a mid-day
+  restart with an INTRADAY position open, the replay deducts its committed margin A from 0.70 × seed, and the
+  per-bucket guard fails Phase 3 when 0.70 × seed − A < −1.0 (Phase 2's intraday P&L aside). If broker net excludes
+  the margin the broker blocks (morning cash 10,000, A = 6,000 committed from a 6,300 reservation, net 4,000), the seed
+  is 4,000 and intraday availability ends at 2,800 − 6,300 + 300 = −3,200: hard kill, `CapitalStateInconsistent` and
+  exit 3, the failure that the 10-Aug comment describes for the positional bucket; under that assumption the boot
+  fails whenever A exceeds about 41 % of the morning cash ((0.70 × 10,000 + 1.0) / 1.70 = 4,118.24). If net does not
+  exclude it (net 10,000), availability ends at 7,000 − 6,000 = 1,000 and the boot passes. So the comment's
+  "fail-safe" covers sizing only. HISTORICAL: the 10-Aug comment says the intraday property is "NOT MEASURED"
+  (L1815-1820); the G3 docstring of 20-Aug says broker net "DOES fall by the margin the broker blocks" and that after
+  a mid-session restart "an open intraday position leaves a residual" (`orders/order_reconciler.py` L3710-3712,
+  L3744-3747). Which describes the broker, and whether such a restart happened: UNKNOWN / NOT ESTABLISHED (A04 RD-06).
+  Evidence: the lines named.
+
+### 4.4 Phase 2, Phase 3 and the failure routes
+
+- **P05-S045** | FACT, INTERPRETATION | Phase 2: FACT: for each row of `_today_release_used_pnl_rows(floor)`
+  (P05-S004), `pnl = float(row["pnl_delta"])`, that row's bucket availability += pnl and `_total += pnl`
+  (L1864-1872); reserved and used are not touched. The rows include every RELEASE_USED row of the day with a non-zero
+  `pnl_delta`: closes of trades opened earlier and partial closes of trades still OPEN or PARTIAL (P05-S042).
+  INTERPRETATION (arithmetic): in `_total`, Σ cancels the seed's subtraction (P05-S008); per bucket, each bucket ends at
+  its share of (net − Σ) plus its own rows' P&L: net 10,000 and Σ = +300 all in the intraday bucket give intraday
+  availability 0.70 × 9,700 + 300 = 7,090 and positional 0.30 × 9,700 = 2,910 (sum 10,000), which is what the process
+  had before the restart if M-C1's reading of broker net holds (P05-S009). The docstring's "their bucket movements
+  already cancel out" (L1742-1744) holds for closed trades, not for a partial close of an open trade (P05-S042).
+  Evidence: the lines named.
+- **P05-S046** | FACT, INTERPRETATION | FACT: `main.py` passes one floor to the seed and to the replay (P05-S003); the
+  fund manager is the only writer of `fm_ledger` (P05-S024) and between `compute_live_seed` (`main.py` L2758-2760)
+  and `rehydrate_from_open_trades` (L2815) it writes only the INIT row (L2761). INTERPRETATION: at boot the seed's Σ
+  and Phase 2's rows are the same set of rows, as the M-C1 docstring requires; that `today_realized_pnl_carryover`
+  takes no lock would matter only for a caller running while other threads write, and none does at that point of the
+  boot. Evidence: the lines named.
+- **P05-S047** | FACT, INTERPRETATION | Phase 3 (L1878-1893): `_check_invariant("rehydrate", "BL-1")` runs once
+  (per-bucket guards, then the global equality, tolerance 1.0; P05-S058, P05-S059). On a violation,
+  `_handle_invariant_violation` runs after the lock (telemetry; `hard_kill(reason="capital_invariant_violated: <message>",
+  triggered_by="fund_manager._check_invariant")`; the critical callback, `None` in `main.py`) and
+  `CapitalStateInconsistent` is raised from the violation. `main.py` catches it, logs CRITICAL
+  `capital_state_inconsistent` with the traceback, closes the store and returns 3 (L2822-2825; A01's); the kill is
+  called before the bus subscriptions (L3847, L3858), so its event reaches no handler (A01 C29 (a)). Anomalies alone
+  never stop the boot: the skipped trades are logged at WARNING after the success log and the boot goes on (L1909-1910;
+  `main.py` L2818-2821 logs the summary at INFO). INTERPRETATION: the boot stops when the replayed figures break the
+  invariant, not when a trade cannot be replayed. Evidence: the lines named.
+- **P05-S048** | INTERPRETATION | A skipped trade's margin is absent from reserved and used and, for a positional trade,
+  from the carry and `_total`. Its later close calls `release_used`, which finds its COMMIT row through
+  `trades.reservation_id` while that row exists and deducts the committed margin, or without it a recomputed margin
+  (P04-S089, P04-S090), from a `used` that does not hold it: below −1.0 the per-bucket guard and a hard kill, or a
+  silent take from other trades' margin in the same bucket (P04-S092, P04-S123). Retention (A03 H-04 and Z-01, replay
+  side; P05-S032): a trade still open whose chain is older than 365 days is skipped with "no RESERVE row in fm_ledger
+  for this signal_id" (no `reservation_id` on the trade row) or "reservation_id present in lookup but no ledger rows
+  found" (with one), and its close takes the recompute with a WARNING (P04-S121). Evidence: P05-S037; L1997-2030.
+- **P05-S049** | FACT, INTERPRETATION | FACT: an exception other than the invariant's (a database error in
+  `get_all_open_trades` or a chain read, or any other error in Phase 1 or 2) leaves `rehydrate_from_open_trades`
+  unchanged, not as `CapitalStateInconsistent`, so `main.py`'s `except CapitalStateInconsistent` lets it pass and it
+  leaves `_main_locked` by A01's generic route (the comment names exit code 2 for "the generic unexpected-exception
+  path", `main.py` L2784-2786). `_apply_commit` pops without a default (L2206), so a second COMMIT row in one chain
+  would raise `KeyError`. INTERPRETATION: no writer path was found that writes two COMMIT rows for one reservation
+  (`commit_to_used` checks the record before writing, L935-939; `commit_adopted_entry` tests for a COMMIT row first,
+  P04-S078). Evidence: the lines named.
+
+### 4.5 The recovery helpers, the `_apply_*` helpers and the boot order
+
+- **P05-S050** | FACT | The restart-recovery helpers next to the replay (recorded at P04-S078, P04-S079, P04-S081 and
+  P04-S083; P04 CHECK O-03): `_resolve_reservation_id` (L2214-2224) and the replay use the same lookup (the row's
+  `reservation_id`, else the latest RESERVE row for the signal), while their docstrings say "first RESERVE row"
+  (L2216-2217, L1995; P04-S125); `_restore_reserve_from_ledger` reads the first RESERVE row of the ID by `ledger_id`
+  (L2259-2266), as the replay applies only the first RESERVE of a chain (L2103-2104); both take the margin from that
+  row's `amount` (SL-M buffer included, any top-up excluded) and write no row; the restore always derives the intent
+  from the bucket (L2275), the replay only when the product does not map (L2066-2085); `_commit_exists` (L2226-2235)
+  is used by `commit_adopted_entry` only, not by the replay. Evidence: the lines named.
+- **P05-S051** | FACT, HISTORICAL | HISTORICAL: "Pure mutation helpers shared by public methods (after ledger write)
+  and rehydrate replay (without ledger write). NEITHER writes the ledger NOR checks the invariant" (L2149-2151), which
+  holds. FACT: `_apply_reserve` stores the record without testing for an existing ID (L2177; P04-S037); `_apply_release`
+  and `_apply_commit` pop without a default (L2193, L2206); the replay uses `_apply_reserve` and `_apply_commit`, and
+  `_apply_release` has one caller, `release` (L673). Replayed records carry `strategy=None` and `slm_buffer=0.0`
+  (P04-S044; by the P04 CHECK's correction of P04-S104 (b), replayed records cause no per-strategy cap gap), and the
+  replay touches neither `_commit_claims` nor the MTM fields. Evidence: the lines named.
+- **P05-S052** | FACT, INTERPRETATION | A08 RT-11, the fund manager's side of the boot order (A01's sequencing;
+  interface): `initialize` (`main.py` L2761) and `rehydrate_from_open_trades` (L2815) run before the A08 threads start
+  (L3504, L3796-3797, L3816), before the drift handler's subscription (L3858), the startup reconcile (L3880),
+  `signal_processor.start()` (L3974) and the 09:15 thread (L4113); `retest_monitor.rehydrate()` at L3795 is the
+  monitor's own restore, not the fund manager's. INTERPRETATION: a reservation made on the monitor's thread before
+  L3880 would meet an initialized and rehydrated fund manager whose replayed trades that are flat at the broker (the
+  "phantoms" the startup reconcile releases, `main.py` L3869-3879) still hold margin: intraday ones lower the intraday
+  availability, positional ones are offset by the carry. At the baseline wiring the evaluation raises before any
+  callback, so no such reservation is made on that route (A08 RT-11, RT-01). Evidence: the lines named.
+
+<!-- END OF SECTION 4 -->
+
 <!-- DRAFT-END -->

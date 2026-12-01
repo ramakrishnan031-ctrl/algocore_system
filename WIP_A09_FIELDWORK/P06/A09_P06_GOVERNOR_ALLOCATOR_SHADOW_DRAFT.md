@@ -881,10 +881,10 @@ examined).
 
 | Key | Reader (file:line) | Code fallback | Schema default | Committed value | Notes |
 |---|---|---|---|---|---|
-| `strategy_circuit_breaker.enabled` | `capital/strategy_governor.py` L35 (through `main.py` L849, L856 to L862) | True | True (L1840) | true (L733) | read once at construction |
-| `strategy_circuit_breaker.loss_multiplier` | `capital/strategy_governor.py` L36 | 2.0 | 2.0 (L1841) | 2.0 (L734) | no bound (P06-S006, P06-S014) |
-| `strategy_circuit_breaker.cutoff_time` | `capital/strategy_governor.py` L37 with `_parse_hhmm` L191 to L196 | "12:00"; 12:00 on any parse failure | "12:00" (L1842) | "12:00" (L735) | no format check (P06-S007, P06-S008) |
-| `strategy_circuit_breaker.lookback_days` | `capital/strategy_governor.py` L38 | 10 | 10 (L1843) | 10 (L736) | calendar days; no bound (P06-S020) |
+| `strategy_circuit_breaker.enabled` | `capital/strategy_governor.py` L35 (through `main.py` L849, L856 to L862) | True | True (L1841) | true (L733) | read once at construction |
+| `strategy_circuit_breaker.loss_multiplier` | `capital/strategy_governor.py` L36 | 2.0 | 2.0 (L1842) | 2.0 (L734) | no bound (P06-S006, P06-S014) |
+| `strategy_circuit_breaker.cutoff_time` | `capital/strategy_governor.py` L37 with `_parse_hhmm` L191 to L196 | "12:00"; 12:00 on any parse failure | "12:00" (L1843) | "12:00" (L735) | no format check (P06-S007, P06-S008) |
+| `strategy_circuit_breaker.lookback_days` | `capital/strategy_governor.py` L38 | 10 | 10 (L1844) | 10 (L736) | calendar days; no bound (P06-S020) |
 | `position_sizing.dynamic_by_winrate` | no A09 reader; `main.py` L2871 (boot log only) | — | True (L476) | true (L241) | A02 K-09 |
 | `position_sizing.min_multiplier` | no runtime reader | — | 0.5 (L477) | 0.5 (L242) | A02 K-09; not fed to the allocator's `min_weight` |
 | `position_sizing.max_multiplier` | `core/config_auditor.py` L412 (A02's auditor) | — | 2.0 (L478) | 2.0 (L243) | A02 K-09; not fed to the allocator's `max_weight` |
@@ -923,3 +923,94 @@ of these changes what the governor receives. Evidence: the cited lines; `git gre
 (mandatory exclusions).
 
 <!-- END OF SECTION 6 -->
+
+---
+
+## 7. Inherited items: the A09 side (facts only; IDs, owners, classifications, treatments and statuses unchanged)
+
+Each item keeps its record in the earlier topic (D-44: "A09 records its own side only"). The statements named are
+this part's facts on the A09 side.
+
+**P06-S104** — FACT. A03 R-13 (UNKNOWN / NOT ESTABLISHED: "the strategy governor's day key is `trades.updated_at`,
+which later writes can move"; owners A09, and A03 for the column's use as a clock). A09 side: both governor queries
+date a trade by `updated_at` (a `LIKE` prefix for today, `SUBSTR(updated_at, 1, 10)` for the past dates), count
+CLOSED and CLOSED_MANUAL and sum `gross_pnl`; the average uses only the losing dates among the 10 calendar dates
+before today; a database error fails open, as R-13 states. The schema trigger guards status changes only, so other
+columns of a closed row, `updated_at` included, can still be written; which writers do so on a later day is R-13's
+and A07 SL-13's open point and is not re-examined here. Another reader in A03's store keys the same kind of total on
+`exit_time` and gives its reason in a comment (P06-S090). Statements: P06-S011, P06-S017 to P06-S024, P06-S090.
+
+**P06-S105** — FACT. A03 H-49 (ISSUE: "`shadow_trades` is written and read only by a class never constructed"; owner
+"A09 or A18 (index question); part R (point 62, unconstructed classes); A03 (table)"; KNOWN DEFECT not applicable).
+A09 side: no non-test construction or import of the class and no `set_shadow_engine` anywhere; the class's INSERT,
+UPDATE and SELECT; the table's columns, defaults and foreign keys; the cleanup's child delete; the evidence on the A18
+side (no A18 path refers to the table; the portfolio allocator's shadow mode writes JSONL). The ownership question
+stays as H-49 records it (OPEN QUESTION; not decided here). Statements: P06-S066, P06-S071, P06-S075 to P06-S084.
+
+**P06-S106** — FACT. A03 H-10 item 3 (`shadow_trades.live_status DEFAULT 'UNKNOWN'` against its comment "TRADED |
+REJECTED | CANCELLED"; the writer's default "UNKNOWN" and `record_signal` (sic in the record; the method is
+`record_shadow_trade`) default "TRADED"; listed in A03's hand-off table under "A09 or A18"; handed to this part by the
+P04 table). A09 side: as recorded: `ShadowTrade` defaults `live_status` to "UNKNOWN" (L46), `record_shadow_trade` to
+"TRADED" (L103), the table to 'UNKNOWN' (L969), with no CHECK; the class has no construction site. Statements:
+P06-S068, P06-S071, P06-S079, P06-S080.
+
+**P06-S107** — FACT (related; not in the brief's list; for the lead to place). A03 R-12 (ISSUE (latent): `DATE()` on
+IST-offset text yields the UTC date; owners A12, A09; A03). A09 side: the allocator applies `DATE()` to `created_at`
+(the window) and to `exit_time` (the trading-day count); latent at the documented hours; the class is never built.
+Statements: P06-S057, P06-S058, P06-S090.
+
+**P06-S108** — FACT. A03 R-15 (withdrawn; pointers only: the shadow engine to H-49, the allocator to A02 K-09).
+Nothing is counted; both pointers are covered at P06-S105 and P06-S115. Statements: P06-S061, P06-S080.
+
+**P06-S109** — FACT. A05 XC-06 (ISSUE (minor), with a MATCH part: three consumers documented as fed by the live feed
+or its candles that nothing constructs; owner A09 for the shadow engine). A09 side: `on_tick` exists but acts only
+after `set_token_map`; nothing builds the engine or sets its map; the dispatcher feeds only the candle store and the
+shadow tracker; the injection method named by the docstring does not exist; whether any deployed variant built the
+engine is UNKNOWN / NOT ESTABLISHED, as XC-06 records. Statements: P06-S066, P06-S069, P06-S072 to P06-S074,
+P06-S080, P06-S084.
+
+**P06-S110** — FACT. A06 EV-10 (ISSUE (minor): collaborators documented but absent or unused; owner includes "A09 (the
+shadow engine; the rule and the private names; CD-12)"). A09 side, shadow-engine part: the docstring's injection
+through `set_shadow_engine()` and its "Called after live pipeline completes (success or reject)" have no counterpart
+in the code (no such method, no call, no construction, no processor attribute). The rule and the private names are
+part P03's (P03-S134, confirmed in the P03 CHECK). Statements: P06-S066, P06-S070, P06-S071, P06-S080.
+
+**P06-S111** — FACT. A07 SL-08 (ISSUE: the metrics script's "demotion" to PAPER_ONLY changes no strategy state and
+hands nothing to A09; owners A07, and A09 for "the governor and capital side, which reads nothing from the script;
+interface only"). A09 side, checked in A09's files: no file under `capital/` refers to `strategy_metrics`, a Sharpe
+value or `PAPER_ONLY`; the governor reads `trades` directly and keeps its pause in memory, writing no strategy state;
+the allocator is never constructed and `perf_weights` is never passed. Statements: P06-S028, P06-S061, P06-S062,
+P06-S094.
+
+**P06-S112** — FACT. A07 SL-09 (records observation, not counted: the index's Appendix A ("may set a strategy to
+PAPER_ONLY") and its entry A07 ("A09 may cite the capital and governor handoff of
+`scripts/compute_strategy_metrics.py`") describe behaviour the code does not have; the index is not amended). A09
+side, facts only: at the baseline nothing passes from the script to the governor or to any `capital/` module; the
+governor's inputs are the `trades` rows of its two queries and its configuration. No reading of the index sentence is
+adopted (A07-33 stays OPEN). Statements: P06-S017, P06-S019, P06-S094, P06-S111.
+
+**P06-S113** — FACT. A07 SL-12 (ISSUE: the per-strategy metrics count only CLOSED trades, while A09's governor and
+allocator and several store helpers also count CLOSED_MANUAL; owners A07, A09 (the governor and the allocator), A03,
+A15). A09 side: confirmed (governor L98 and L117, allocator L144); added as facts: the money field (gross for the
+governor, net for the allocator and the script), the day keys, the windows and the clocks also differ (P06-S086);
+nothing is classified. Statements: P06-S085 to P06-S098.
+
+**P06-S114** — FACT (Open Issues context, cited unchanged; this part answers none of them). A05-55 (was
+`capital/shadow_engine.py` meant to be part of the Live system? Rama answered OPEN on 17-Nov-2026; a Phase 2 input is
+recorded; the follow-up on live ticks is not yet asked): P06-S070, P06-S080, P06-S084. A07-02 and A07-03 (what
+PAPER_ONLY and the demotion rule were meant to do; A09's governor and capital logic at the interface only): P06-S028,
+P06-S094, P06-S111. A07-05 (whether CLOSED_MANUAL was meant to count in the strategy metrics): P06-S087, P06-S113.
+A07-06 (Rama's capital-metrics note; destination A09; no defect established): section 5 records facts only
+(P06-S085 to P06-S098). A07-33 (how the index's handoff sentence is to be read; A07's records question):
+P06-S112. Evidence: Open Issues Register A05-55, A07-02, A07-03, A07-05, A07-06, A07-33.
+
+**P06-S115** — FACT (related records not in the brief's list; for the lead to place; unchanged). A02 K-09, allocator
+side (P06-S061 to P06-S063; the sizer side is P02-S167); A02 K-72 and L-12 items 3 and 4 (P06-S102); A01 W-23
+(MATCH; the builder at the interface, P06-S035 to P06-S037, with the reading of its None branch noted at P06-S036
+without change); A06 PQ-20 (the governor receives `now.time()`, P06-S016); D-38 and A06-08 (the governor is called
+before the screening call, P06-S045); A07 SL-13 (the script dates trades by `updated_at`; A07's, P06-S090); A07
+EG-01, A08 RT-01 and A06 PQ-13 (reachability of the gate and retest call sites, P06-S044); A07 IC-011 and XS-17 (the
+owner cells of A01 W-23, A01 S-53 and A04 CS-31; D-44 P3 states that IC-011 is not closed by that decision; nothing
+here changes them).
+
+<!-- END OF SECTION 7 -->

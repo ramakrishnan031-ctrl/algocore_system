@@ -126,3 +126,109 @@ also reads at L1101 (`_resolve_reservation_id`, a store lookup when the row has 
 call.
 
 <!-- END OF BLOCK 1 (P04-S001 to P04-S025) -->
+
+## 2. Statements P04-S026 to P04-S050
+
+**P04-S026** — CONFIRMED. Captures and post-lock handling: L615-634, L676-686, L759-769, L872-891, L1161-1169,
+L1330-1373; `commit_to_used` L994-995 inside the outer `except` (L986). `_handle_invariant_violation` L2473-2516:
+telemetry, `hard_kill` in its own `try` (L2493-2503), then `on_critical` in its own `try` (L2509-2516). No rollback
+code exists in any mutator. `main.py` wiring as P04-S020.
+
+**P04-S027** — CORRECTED (lines only). The facts hold: `_write_ledger` L2520-2574, fifteen inserted columns
+(L2555-2567), `self._store.transaction()` L2552, telemetry L2571, log and re-raise L2572-2574; writers L470, L586,
+L660, L729, L840, L956, L1302, L1440, L1704. Correct schema lines: the table is `core/schema.sql` L518-542 (not
+L518-541); `entry_type` is L521 and its CHECK spans L522-524 (the eight values on L523-524, `TOP_UP` on L524), not
+"CHECK L521-523".
+
+**P04-S028** — CONFIRMED. Each pair as named (L468/L477, L584/L600, L658/L673, L727/L740, L838/L852, L954/L972,
+L1300/L1323, L1438/L1449, L1702 with no in-memory change); every INSERT precedes its mutation, so an INSERT exception
+leaves memory unchanged. Restore path L2237-2307 writes no row (docstring L2245-2248).
+
+**P04-S029** — CONFIRMED. Each row of the table matches the `_write_ledger` arguments at the cited lines, with the
+defaults of L2529-2536 (`signal_id`, `reservation_id`, `reason`, `direction`, `trade_id` None; `margin_delta`,
+`pnl_delta`, `costs` 0.0) for the cells marked "—" or 0.0.
+
+**P04-S030** — CORRECTED (lines only). The facts and the INTERPRETATION hold; several line references are off. Correct
+lines: `amount` comment `core/schema.sql` L525 (not L524); `balance_before`/`balance_after` comments L527-528 (not
+L526-527); `trade_id` comment L535 (not L533); `pnl_delta` comment L537 (not L535); RESET_PNL's `balance_before` and
+`balance_after` are L1707-1708 (not L1706-1707; L1706 is `bucket`); the store docstring naming RELEASE_USED and RESET_PNL
+is `core/state_store.py` L2664-2666 (not L2663-2665). Lines that hold: buffer release `amount` L730, `release` L661,
+COMMIT call L954-968 without `trade_id`, RESET_PNL `pnl_delta` L1710, `scripts/eod_broker_reconcile.py` L441-457 (the
+query at L450, "total" at L452). Note: the index (Appendix A) assigns `scripts/eod_broker_reconcile.py` to A12, so "the
+script owner" is A12.
+
+**P04-S031** — CONFIRMED. L445-495: guard L457-465; INIT row L468-476; L477-488; log L490-495; no validation of
+`broker_balance`; no invariant call. Only non-test caller `main.py` L2761; seed L2754-2760.
+
+**P04-S032** — CONFIRMED. L2337-2342; L2344-2345; L2353-2387 (each tests `bucket == _INTRADAY_BUCKET` only); L2347-2348
+and L2350-2351 have no caller (text search: definitions only); `_bucket_base` L2311-2335 used at L1454-1455 and
+L2434, L2448 only.
+
+**P04-S033** — CONFIRMED. RESERVE rows get `bucket=bucket` from `_bucket_for_intent` (L557, L588); the restore reads
+the row's bucket (L2270).
+
+**P04-S034** — CONFIRMED. L2578-2583; calls at L541, L649, L704, L811, L934, L1100, L1155, L1192, L1262, L1421, L1768
+(text search). Note: `get_live_reservations` (L1543-1560) and `today_realized_pnl_carryover` (L1938-1965; by design,
+docstring L1953-1954) also skip it; the draft's "not by" list omits them, without effect on the statement.
+
+**P04-S035** — CONFIRMED. L521-529; docstring L530-539.
+
+**P04-S036** — CONFIRMED. Steps (1) to (13) at L541, L543-547, L548-555, L557, L558, L562-563, L565, L567-577,
+L581-582, L584-595, L600-612 with L2175-2189, L615-620, L622-629 (L626 comment), L631-634.
+
+**P04-S037** — CONFIRMED. L581 (`uuid.uuid4().hex[:16]`); L2177 assigns without a membership test.
+
+**P04-S038** — CONFIRMED. L558-563, L587, L593; `config/system_config.yaml` L207-211; buffer 0.05 from L309 (not
+passed). Arithmetic: 10 x 2,500 / 5 = 5,000.00; x 0.05 = 250.00; total 5,250.00 = 21 % of 25,000; DELIVERY 25,000.00 +
+1,250.00 = 26,250.00.
+
+**P04-S039** — CONFIRMED. L557, L565, L567; docstring L134-136. Note (omission O-06 below): a bucket's availability can
+also fall below zero at a close, through `release_used` (L1324 adds margin plus a possibly negative net P&L), and at a
+restore (omission O-03), not only through a negative commit excess.
+
+**P04-S040** — CONFIRMED. L543-558: only the type and the finiteness are tested. The `except TypeError` (L554-555) is
+not reachable by `int`/`float` values; an `int` too large for a float makes `math.isnan` raise `OverflowError`
+(language fact), which is not caught. Negative inputs: `total_margin > avail_before` (L567) passes, `_bucket_deduct_avail`
+raises the availability and `_bucket_add_reserved` makes reserved negative (L2175-2176); below −1.0 the per-bucket
+guard (L2427-2440 or L2441-2454; `capital/invariant.py` L232-233) raises and the violation is handled after the lock
+(L632-634). A04 OA-10 Owner: "A04 (A09 for a quantity ceiling)".
+
+**P04-S041** — CORRECTED (interpretation). The FACT part holds: `ValueError` from L557 and any `_write_ledger`
+exception (L584-595) precede the state change; after a violation the record is in `_reservations` (L600-612) and in the
+ledger, `hard_kill` has been called (L632-633 → L2493-2498) and the caller gets the exception (L634); A06's handler then
+has no ID to release (`signals/signal_processor.py` L1340 is not reached). Correct interpretation of the last clause:
+the signal lookup is not a route back in practice. Every non-test caller of `get_reservation_id_for_signal` starts from
+a `trades` row (the EOD cancel's pending trades, `orders/eod_squareoff.py` L864-910; `_resolve_reservation_id`'s trade
+row, L2214-2224; the replay's open trades, L2002), and no trade row is created for a signal whose `reserve` raised
+(the placer, which creates it, is never called). So no non-test code releases such a record in the running process; it
+holds availability and both counts until the next restart, when it leaves memory (P04-S102). BL-3 check 7 sees it among
+the live reservations but only compares margins (`orders/order_reconciler.py` L4016-4039; part P05).
+
+**P04-S042** — CONFIRMED. `signals/signal_processor.py` L1327-1338, L2157-2168, L2490-2499; L1201
+(`f"REJECTED_{rej.check}"`); `ops_dashboard/backend/readers/db_reader.py` L53-57 (`REJECTED_RESERVE_FAILED` in
+`_CAPITAL_REJECT_STATUSES`). `reserve` makes no broker call (L521-635).
+
+**P04-S043** — CONFIRMED. No `self._log` call in L521-635 (text search of the range).
+
+**P04-S044** — CONFIRMED. L611, L2188; no strategy column in the INSERT (L2555-2560); restore L2288-2298 and replay
+L2105-2115 pass neither `slm_buffer` nor `strategy`. (The effect on the per-strategy cap: see the correction at
+P04-S104.)
+
+**P04-S045** — CONFIRMED. L562, L610, L2187; comment L560-561; `config/system_config.yaml` L203 and L204 as quoted.
+
+**P04-S046** — CONFIRMED. L562-567; consistent with P02-S120 as CORRECTED in `A09_P02_CHECK.md` (L437-445 of that
+file: any binding rung within about 5 % below the capital rung, with a weight of 1.0).
+
+**P04-S047** — CONFIRMED. L637-687 as described; `_apply_release` L2191-2195; docstring L638-647.
+
+**P04-S048** — CONFIRMED. L656, L661, L668 use `res.margin`; no `self._log` call in L637-687.
+
+**P04-S049** — CONFIRMED. L651-653; the EOD cancel reads the result (`orders/eod_squareoff.py` L910-916); the other
+callers call `release` as a statement (`signals/signal_processor.py` 21 sites, `orders/order_placer.py` L1991, L4452,
+`orders/order_reconciler.py` L2660), and the reconciler also discards the `bool` that `release_adopted_reservation`
+returns (L4334, L4362).
+
+**P04-S050** — CONFIRMED. L651-653 (presence only); L935-939 with L986-1040; L1105-1112, L2253-2268. A06 EV-04's
+heading and text use the phrase "a second capital owner".
+
+<!-- END OF BLOCK 2 (P04-S026 to P04-S050) -->

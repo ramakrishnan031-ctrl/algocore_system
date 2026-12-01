@@ -668,3 +668,85 @@ Evidence: sections 3.1 to 3.10; `config/system_config.yaml` L271 to L272, L283 t
 `main.py` L2896 to L2925.
 
 <!-- END OF SECTION 3 -->
+
+---
+
+## 4. Helpers: the hardened sector figure, the trailing-loss count and the sector lookup
+
+### 4.1 `_effective_sector_margin`
+
+**P03-S069** — FACT. `_effective_sector_margin(sector, existing_sector_margin)`: `get_res = getattr(self._fm,
+"get_live_reservations", None)`; if it is not callable, a WARNING "risk_engine.sector_toctou_degraded sector=%s
+reason=no_get_live_reservations -- SECTOR_EXPOSURE using DB truth only; reserved-not-placed window NOT closed" and
+`existing_sector_margin` is returned. Otherwise, inside `try`: `reserved = sum(r.margin for r in get_res().values() if
+self._resolve_sector(r.symbol) == sector)`; `open_partial = self._store.sector_exposure(sector, statuses=("OPEN",
+"PARTIAL"))`; return `max(existing_sector_margin, open_partial + reserved)`. Any exception logs the same event with
+`reason=%r` and returns `existing_sector_margin`. Evidence: `capital/risk_engine.py` L422 to L468.
+
+**P03-S070** — HISTORICAL. The docstring's design claims (FIX-185 class): `existing_sector_margin` "sums TRADE ROWS
+only, so a RESERVED-NOT-PLACED reservation — fund_manager.reserve() succeeded but its PENDING_FILL trade row is written
+later, OUTSIDE portfolio_lock — is invisible here"; "approve() runs inside portfolio_lock ... so the live reservation
+set is a consistent read"; the partition counts "every unit ... EXACTLY ONCE": OPEN and PARTIAL rows (reservation
+popped at fill) plus live reservations (reserved-not-placed plus PENDING_FILL), "open_partial + reserved therefore
+never double-counts a PENDING_FILL"; the result is "floored by DB truth (covers a restart that lost in-memory
+reservations but kept PENDING_FILL rows) and can ONLY harden, never loosen", and it "Degrades to DB truth — but LOUDLY
+(never silently)". Evidence: `capital/risk_engine.py` L425 to L446.
+
+**P03-S071** — INTERPRETATION. The two terms count entries once each but in different rupee bases: a live reservation's
+`margin` includes the SL-M buffer (0.05 of the base margin, P03-S040), while the trade rows' `margin_reserved` is the
+placer's unbuffered margin (P03-S061), and on the gate path the placer computes it from the FIX-025-adjusted entry
+price (P02 CHECK O-02). So `open_partial + reserved` is up to 5 percent higher, for each live reservation, than the
+same entries' trade-row figures, and `max()` keeps the higher sum. The effect is a slightly stricter figure, never a
+looser one; in observe mode it changes only when the WARNING of P03-S060 is logged. Evidence:
+`capital/risk_engine.py` L456 to L461; `capital/fund_manager.py` L557 to L612; `orders/order_placer.py` L965 to L973.
+
+**P03-S072** — INTERPRETATION. The reserved term resolves each reservation's sector at check time through
+`_resolve_sector`, while trade rows carry the sector the placer froze at insert from the same cache method; in the
+`main.py` build both use the cache loaded at boot (the lambda closes over that object, and `InstrumentCache.reload`,
+which returns a new instance, has no non-test caller), so the two attributions agree for the session. `_resolve_sector`
+runs once per live reservation on every approval. The degrade on a missing `get_live_reservations` logs on every call,
+not once; the `main.py` fund manager has the method, so that branch is not reached there. Evidence:
+`capital/risk_engine.py` L447 to L459; `orders/order_placer.py` L709 to L728; `core/instrument_cache.py` L188 to L200;
+`main.py` L2439 to L2441, L2908 (text search for `.reload(`: no non-test call on the cache).
+
+### 4.2 `_count_trailing_losses`
+
+**P03-S073** — FACT. `_count_trailing_losses(pnls)` walks the list from its first item, counts items below
+`_LOSS_THRESHOLD` (-1e-6) and stops at the first item that is not; it returns the count. Its docstring says the list
+is "most-recent first" and "Breakeven trades (pnl in [-1e-6, 0]) break the streak"; any non-loss (a profit too)
+breaks it. The list comes from `recent_trade_pnls(..., today=today)`, ordered by `exit_time DESC` (P03-S053).
+Evidence: `capital/risk_engine.py` L805 to L817; `core/state_store.py` L988 to L998.
+
+### 4.3 `_resolve_sector` and the sector source
+
+**P03-S074** — FACT. `_resolve_sector(symbol)` calls `self._sector_fn(symbol)`; it returns the result when it is a
+non-empty `str`; otherwise it logs a WARNING "RiskEngine: sector_lookup_fn(%r) returned %r (not a non-empty str);
+using UNKNOWN" and returns "UNKNOWN"; on any exception it logs a WARNING "RiskEngine: sector_lookup_fn(%r) raised %s:
+%s; using UNKNOWN" and returns "UNKNOWN". RE9: "sector_lookup_fn exception: treat as 'UNKNOWN', log WARNING"; the
+caller's comment adds "do not reject". Evidence: `capital/risk_engine.py` L29, L352 to L353, L819 to L839.
+
+**P03-S075** — FACT. `main.py` passes `sector_lookup_fn=lambda sym: instrument_cache.sector(sym)` (comment "HIGH #2:
+sector from instrument_cache (was lambda: 'UNKNOWN')"); `instrument_cache` is the local bound at the pre-load (L2439 to
+L2441), `None` if the load raised. `InstrumentCache.sector` returns "UNKNOWN" when the symbol is not in the cache or
+its sector is blank and never raises (IC8). INTERPRETATION: (a) a symbol missing from the cache, or with a blank
+sector, resolves to "UNKNOWN" with no WARNING: RE9's WARNING covers only an exception or a non-string or empty
+result; (b) with `instrument_cache` `None`, every lookup raises `AttributeError` inside the lambda and is logged and
+resolved to "UNKNOWN"; whether the startup checks always prevent a run without a cache is A01's (P02-S128). Evidence:
+`main.py` L2432 to L2449, L2907 to L2908; `core/instrument_cache.py` L20, L257 to L267.
+
+**P03-S076** — INTERPRETATION. "UNKNOWN" is one pooled sector for check 8: `sector_exposure("UNKNOWN")` sums every
+trade row stored with that sector, and every live reservation whose symbol resolves to it, so all symbols without
+sector data share one threshold. The placer stores "UNKNOWN" on a miss, a blank or a lookup error ("a distinct
+bucket, never NULL, never pooled into a real sector") and raises a one-shot data-quality alert when the UNKNOWN share
+of inserted trades exceeds `risk.sector_unknown_alert_pct` (committed 0.20; A10's). Rows with a NULL sector match no
+sector (A03 P-14). How many traded symbols fall into UNKNOWN depends on the sector data in `config/instruments.csv`
+(A05 IR-06, section 10). At the committed `observe` mode the pooled bucket only logs. Evidence:
+`core/state_store.py` L909 to L932; `orders/order_placer.py` L705 to L728, L1001; `main.py` L3086;
+`config/system_config.yaml` L323.
+
+**P03-S077** — FACT. The class has eight methods (`__init__`, `_require_delivery`, `approve`, `_approve`,
+`_effective_sector_margin`, `_run_checks`, `_count_trailing_losses`, `_resolve_sector`) and one closure (`reject` in
+`_run_checks`); none writes to the store, the fund manager or the kill switch. Evidence: `capital/risk_engine.py` L145,
+L222, L248, L258, L422, L470, L506, L805, L819.
+
+<!-- END OF SECTION 4 -->

@@ -470,3 +470,65 @@ R:R, sizing, risk and capital allocation).
   reserved price before the excess turns negative (P04-S072). Evidence: L562-563, L941-947, L2197-2210.
 
 <!-- END OF SECTION 4 -->
+
+## 5. `top_up_reservation` (L781-892) and its caller
+
+- **P04-S056** | FACT, HISTORICAL | FACT: `top_up_reservation(reservation_id, additional_margin, reason="")` returns a
+  `ReservationResult` (L781-786). HISTORICAL: its docstring: "FIX-075: Increase an existing reservation's margin. Used
+  when price drift detection requires more margin than originally reserved. Atomically checks available capital and
+  increases the reservation if sufficient funds exist ... Raises: ValueError: if reservation_id not found or
+  additional_margin <= 0; CapitalInvariantViolation" (L787-806). Evidence: the lines named.
+- **P04-S057** | FACT | The steps: `additional_margin <= 0` raises `ValueError` before the lock (L807-808); under the
+  lock (L810-811) an unknown ID raises `ValueError` (L812-817), unlike `release`, which returns `False`; if
+  `additional_margin` exceeds the reservation's bucket availability the method returns a failure with the existing ID,
+  `margin=additional_margin`, the bucket and "insufficient <bucket> capital for top-up: need ₹<x>, avail ₹<y>", with
+  no state change and no log (L819-833); otherwise it writes the TOP_UP row (`amount` and `margin_delta` =
+  +additional, reason as given or "price drift top-up", the reservation's `signal_id`; L835-849), deducts the amount
+  from availability and adds it to reserved (L851-853), replaces the record with `margin + additional`, keeping
+  `slm_buffer` and passing no `strategy` (L855-869), calls the invariant check inside the lock (FIX-165a, L871-877) and
+  returns success with the new total margin (L879-886); a captured violation is handled after the lock (L888-891).
+  No buffer is added to the extra amount. Evidence: the lines named.
+- **P04-S058** | FACT | Interface (A10's file; sequencing A10's): the only non-test caller is `OrderPlacer.place`
+  (`orders/order_placer.py` L1194-1290). With an adapter wired (`main.py` passes `broker_adapter`, L3081) and a
+  positive LTP from `_fetch_ltp` (L4036-4058), it computes `drift_pct = |ltp - entry| / entry`; above
+  `self._price_drift_threshold` (constructor default 0.005, L585, L668; the committed `risk.price_drift_threshold:
+  0.005` is not passed, A02 K-08) it computes `additional = fm.required_margin(qty, ltp, intent) -
+  fm.required_margin(qty, entry, intent)` (L1224-1226) and, only when positive, calls `top_up_reservation(...,
+  reason=f"price drift {pct:.2f}% → ₹{ltp:.2f}")` (L1228-1234). A failed top-up raises `OrderRejectedError` after
+  `_handle_placement_failure(..., final_status="REJECTED_PRICE_DRIFT")` (L1236-1259), which releases the reservation
+  (L4452); a successful one sets `entry_price = ltp` (L1262). The PENDING_FILL trade row, with `margin_reserved` from
+  the unbuffered `required_margin` at the pre-drift entry, is written before this check (L971-1010). Evidence: the
+  lines named.
+- **P04-S059** | FACT, INTERPRETATION | FACT (interface): the top-up call sits in a `try` whose handlers re-raise only
+  `OrderRejectedError` and log every other exception as `order_placer.price_drift_check_failed` with the note
+  "proceeding with original price" (`orders/order_placer.py` L1276-1290). INTERPRETATION: a `ValueError` (unknown
+  reservation) or a `CapitalInvariantViolation` raised by `top_up_reservation`, the latter after the kill switch's
+  `hard_kill` has run (P04-S026), is treated by the placer as a failed quote and placement continues; what the kill
+  switch then allows is A13's, the routing A10's. Evidence: the lines named.
+- **P04-S060** | INTERPRETATION | The fund manager's margin is direction-blind (FM4: price × quantity ÷ leverage), so a
+  price rise needs more margin for a BUY and for a SELL alike; the placer's comment on the no-top-up branch, "drift
+  increased price but less margin needed (e.g., SHORT position)" (`orders/order_placer.py` L1273), does not match that
+  formula (the branch is reached when the LTP is below the entry, for either side). The comment is A10's; the formula
+  is P04-S013. Evidence: L267-268; `orders/order_placer.py` L1224-1273.
+- **P04-S061** | FACT, INTERPRETATION | FACT: the rebuilt record has `strategy=None` (L858-869), so after a top-up
+  `count_live_reservations_for_strategy` no longer counts it (L1588-1589). INTERPRETATION (A06's cap, interface): the
+  per-strategy cap computes `max(open_partial + reserved, active_incl_pending) + 1` (`signals/signal_processor.py`
+  L758-771); the topped-up trade is PENDING_FILL, so the database term still sees it, but with a second reservation of
+  the same strategy still reserved-not-placed the two are no longer added: arithmetic, one topped-up PENDING_FILL
+  trade, one tagged reservation without a trade row, none open: `max(0 + 1, 1) + 1 = 2` instead of 3, so a cap of 2
+  would admit a third entry in that window. The cap logic is A06's; the tag loss is the fund manager's. Evidence: the
+  lines named.
+- **P04-S062** | INTERPRETATION | The TOP_UP row joins the reservation's ledger chain, but the replay applies only
+  RESERVE and COMMIT rows and records any other entry type in an open trade's chain as an anomaly (L2096-2144, part
+  P05), while the COMMIT row's excess (`balance_after - balance_before`) was computed from the topped-up margin
+  (L947, L952). Arithmetic: 10 shares at 2,500 INTRADAY reserve 5,250.00; a drift to 2,520 tops up 40.00 (record
+  5,290.00); a full fill at 2,520 commits 5,040.00 with excess 250.00. Live: availability −5,040.00 and used +5,040.00,
+  which balance. Replayed: availability −5,250.00 + 250.00 = −5,000.00 and used +5,040.00, so the three balances exceed
+  the total by 40.00, the top-up, above the 1.0 tolerance: the end-of-replay check would fail and
+  `rehydrate_from_open_trades` would raise `CapitalStateInconsistent` (L1874-1893) for any trade topped up by more
+  than 1.0 rupee and still OPEN or PARTIAL at a restart. The crash route (record restored from the RESERVE row, then
+  committed) has no such offset, because the restored record also lacks the top-up (excess 210.00; replay −5,250.00 +
+  210.00 = −5,040.00). Whether such a restart occurred: UNKNOWN / NOT ESTABLISHED. The replay is part P05's to
+  confirm. Evidence: the lines named.
+
+<!-- END OF SECTION 5 -->

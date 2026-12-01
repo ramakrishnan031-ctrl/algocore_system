@@ -940,8 +940,8 @@ R:R, sizing, risk and capital allocation).
   Evidence: the lines named; grep for each method name (the reconciler's L656 and the retry manager's L267
   `.release()` calls are lock releases, not fund-manager calls).
 - **P04-S113** | FACT | Part P05's methods, for reference only: `sync_from_broker` (`main.py` L1016),
-  `rehydrate_from_open_trades` (`main.py` L2815), `today_realized_pnl_carryover` (named in `main.py`'s
-  `compute_live_seed` docstring, L2077). No script under `scripts/` and no dashboard module calls a fund-manager
+  `rehydrate_from_open_trades` (`main.py` L2815), `today_realized_pnl_carryover` (`main.py` L2075-2078, the return
+  expression of `compute_live_seed`: broker net minus the carry-over). No script under `scripts/` and no dashboard module calls a fund-manager
   method; the readers outside the running process read `fm_ledger` directly (for example
   `scripts/eod_broker_reconcile.py` L441-457, `scripts/preflight/checks/engine.py` L140 onwards), which is part P05's
   ledger subject. Evidence: grep over `scripts/`, `ops/`, `ops_dashboard/`, `gui/`, `utils/` (one hit, `utils/startup_checks.py`
@@ -962,3 +962,42 @@ R:R, sizing, risk and capital allocation).
   Paths); A03 AUDIT Q-06 (Owner).
 
 <!-- END OF SECTION 9 -->
+
+## 10. Configuration keys read by this part (committed values only; production values UNKNOWN / NOT ESTABLISHED)
+
+- **P04-S116** | FACT | The keys behind the lifecycle, with the loader's rule, the fund manager's code default, the
+  wiring and the code-effective value at the committed files:
+
+| Key (file line) | Committed | Loader (`core/config_loader.py`) | Fund-manager default | Reaches the fund manager | Code-effective |
+|---|---|---|---|---|---|
+| `capital.intraday_bucket_pct` (`config/system_config.yaml` L197) | 0.70 | required float, `0 < x < 1` (L332, L382-387) | 0.70 (L299) | through `resolve_bucket_allocation` (`main.py` L2702-2708, L2722) | 0.70 |
+| `capital.positional_bucket_pct` (L198) | 0.30 | as above (L333, L382-387) | 0.30 (L300) | as above (`main.py` L2723) | 0.30 |
+| `capital.conditional_allocation_enabled` (L199) | false | bool, default false (L339) | — (read in `main.py` only, L2703) | selects the branch of `resolve_bucket_allocation` | fixed split |
+| `capital.slm_margin_buffer_pct` (L203) | 0.05 | float, default 0.05, no validator (L345) | 0.05 (L309) | not passed (`main.py` L2718-2736; A02 K-08) | 0.05 (the constructor default; a file edit has no effect) |
+| `capital.leverage_map.INTRADAY` (L208) | 5.0 | required, finite, within `leverage_safety` (L307-315, L389-409) | 5.0 (L314) | dict built at `main.py` L2677-2683 | 5.0 |
+| `capital.leverage_map.COVER_ORDER` (L209) | 6.0 | as above | 6.0 (L315) | as above | 6.0 |
+| `capital.leverage_map.DELIVERY` (L210) | 1.0 | as above, and pinned to exactly 1.0 (L317-322, `_DELIVERY_PINNED_LEVERAGE` L232) | 1.0 (L316) | as above | 1.0 |
+| `capital.leverage_map.BRACKET_ORDER` (L211) | 5.0 | as above | 5.0 (L317) | as above | 5.0 (A02 K-06: the product has no broker code, so the value cannot apply) |
+| `capital.leverage_safety.min_allowed` / `max_allowed` (L213-214) | 1.0 / 10.0 | required; the map must lie within (L389-409); hard cap `ABSOLUTE_MAX_LEVERAGE = 20.0` (L229) | — | not read by the fund manager | bound only |
+| `risk.daily_loss_limit_pct` (L316) | 0.03 | required, `0 < x <= 1` (L787, L848-853) | 0.03 (L304; validated `(0, 1]`, L329-332) | `main.py` L2727 | 0.03 |
+| `risk.price_drift_threshold` (L325) | 0.005 | float, default 0.005 (L807) | — (the placer's) | not passed to the placer (A02 K-08); placer default 0.005 (`orders/order_placer.py` L585) | 0.005 (top-up trigger, P04-S058) |
+
+  Evidence: the lines named.
+- **P04-S117** | FACT, INTERPRETATION | FACT: the fund manager itself reads no configuration file: every value comes
+  through its constructor (P04-S015, P04-S020). Not read by it: `capital.sl_limit_offset_pct`,
+  `capital.gtt_sl_limit_offset_pct`, `capital.emergency_exit_buffer_pct` (L204-206; other consumers, A02 K-07),
+  `product_map` (L157-161; the product resolver's), and the delivery flags, which reach it only through
+  `resolve_bucket_allocation` when the conditional split is enabled (P04-S009). INTERPRETATION: of the two capital
+  keys the fund manager's lifecycle depends on beyond the map and the buckets, one (`slm_margin_buffer_pct`) has no
+  runtime effect (A02 K-08), and the daily-loss percentage is shared with the pre-trade gate (part P03). Evidence: the
+  lines named.
+- **P04-S118** | FACT, HISTORICAL | Code constants of the lifecycle with no key: `_INVARIANT_TOLERANCE = 1.0` (L157;
+  part P05); the 1e-9 sum tolerance of FM12 (L324); the ID length 16 (L581) and the session-ID length 12 (L358);
+  `_MTM_STALE_AFTER_SEC = 45.0` (L1649); the 1.0x leverage fallback of `required_margin` (L267). HISTORICAL: the
+  legacy pending list holds "Make _INVARIANT_TOLERANCE configurable via system_config.yaml" and a change of its value
+  (`docs/pending_skipped_items.txt` L35, L42), neither done at the baseline. Evidence: the lines named.
+- **P04-S119** | FACT | The YAML's own comments on the buckets ("70% of total capital for intraday (MIS/CO)", "30% of
+  total capital for positional (CNC)", L197-198) match the intent sets (P04-S003): COVER_ORDER is intraday;
+  BRACKET_ORDER is intraday in the set but has no product code (A02 K-06). Evidence: the lines named.
+
+<!-- END OF SECTION 10 -->

@@ -673,3 +673,132 @@ R:R, sizing, risk and capital allocation).
   returns `False` (P04-S049). Evidence: L1191-1202.
 
 <!-- END OF SECTION 6 -->
+
+## 7. `release_used` (L1204-1374) and `_committed_release_margin` (L1376-1409)
+
+### 7.1 Contract, steps, formula
+
+- **P04-S086** | FACT, HISTORICAL | FACT: `release_used(symbol, exit_price, exit_qty, intent, entry_price, direction,
+  costs=0.0, trade_id=None)` returns a `ReleaseResult` (L1204-1214). HISTORICAL: its docstring: "Release used margin on
+  position close (FM5). Updates daily_realized_pnl (FM7)"; `costs` "E4 (2026-07-17): EVERY production caller must pass
+  the REAL costs from the shared CostCalculator. Passing 0.0 writes a GROSS pnl_delta ... The 0.0 default is retained
+  only for tests"; "CONTRACT — pnl_delta is NET (E4/W10, 2026-07-17): pnl_delta := gross_pnl - costs, and that same
+  NET number is what is credited to bucket avail and to _total. `costs` is written to the ledger ALONGSIDE, for
+  observability only; readers must NEVER subtract it again"; EF-3: LONG profits when exit > entry, SHORT when exit <
+  entry; "Raises: ValueError: direction not in {LONG, SHORT}. CapitalInvariantViolation" (L1215-1255). Evidence: the
+  lines named.
+- **P04-S087** | FACT | The steps: a direction outside {LONG, SHORT} raises `ValueError` before the lock
+  (L1256-1260); under the lock (L1261-1262): `bucket = self._bucket_for_intent(intent)` from the caller's intent
+  (L1263); `margin = self._committed_release_margin(trade_id, exit_qty, entry_price, intent)` (L1275-1277); gross P&L
+  `(exit_price - entry_price) * exit_qty` for LONG, `(entry_price - exit_price) * exit_qty` for SHORT (L1281-1284);
+  `pnl = gross_pnl - costs` (L1285); the RELEASE_USED row (`amount` and `margin_delta` = −margin, `pnl_delta=pnl`,
+  `costs`, `direction`, `trade_id`, reason `<symbol> exit: qty=<q> price=<p> pnl=<n:.2f> costs=<c:.2f>`, no
+  `signal_id` or `reservation_id`; L1299-1320); used minus `margin`, availability plus `margin + pnl`, `_total` plus
+  `pnl` (L1323-1326); the invariant check, captured (L1330-1334); when it passed, the post-trade daily-loss check
+  (L1337-1361; P04-S095) and the result `ReleaseResult(reservation_id="", margin_released=margin, bucket=bucket,
+  pnl_delta=pnl)` (L1363-1368); after the lock a captured violation is handled and re-raised (L1370-1373). Evidence:
+  the lines named.
+- **P04-S088** | FACT, INTERPRETATION | FACT (formula and units): released margin = committed margin × `exit_qty` ÷
+  committed quantity (or the fallback, P04-S089); net P&L = direction-signed price difference × `exit_qty` − `costs`;
+  rupees, unrounded; the same net figure is added to the bucket's availability and to `_total` and stored as
+  `pnl_delta`; `costs` is stored beside it. INTERPRETATION (arithmetic): LONG 10 shares, entry 2,500, exit 2,520, costs
+  30.00, committed 5,000.00 for 10: gross 200.00, net 170.00; used −5,000.00, availability +5,170.00, total +170.00.
+  The same prices for a SHORT give gross −200.00 and net −230.00. Evidence: L1275-1326.
+
+### 7.2 The committed-release margin (M-C7)
+
+- **P04-S089** | FACT, HISTORICAL | FACT: `_committed_release_margin(trade_id, exit_qty, entry_price, intent)`
+  (L1376-1409): with a `trade_id`, it asks the store for `get_entry_commit_margin(trade_id)` (L1396-1397); if that
+  returns `(committed_margin, committed_qty)` with `committed_qty > 0`, it returns `committed_margin * exit_qty /
+  committed_qty` (L1398-1401); otherwise it logs WARNING `fund_manager.release_used_commit_unresolved` (L1402-1408).
+  In every other case it returns `required_margin(exit_qty, entry_price, intent, self._leverage_map)` (L1409); with
+  `trade_id=None` that fallback is taken without a log line. HISTORICAL: the comment and docstring: the persisted
+  committed margin is "leverage-change-invariant: a full close ... frees exactly M1; partials (M-O2) free their slice"
+  (L1264-1274), and "A release must never raise here (the position is already realised at the broker; capital
+  cleanup proceeds)" (L1383-1395). Evidence: the lines named.
+- **P04-S090** | FACT, INTERPRETATION | FACT: the store method (`core/state_store.py` L2682-2722) reads
+  `trades.reservation_id` for the trade, then every COMMIT row of that reservation, sums their `amount`s and the
+  quantities parsed from `qty=(\d+)` in their reasons, and returns `None` for: no trade row or a NULL
+  `reservation_id`, no COMMIT row, a reason without the token, or a total quantity of 0; it has no `try`, so a database
+  error propagates through `release_used` (A03 Q-18, A03's record unchanged). The route goes through
+  `trades.reservation_id` because COMMIT rows carry no `trade_id` (P04-S030); the placer writes that column when it
+  creates the trade (`orders/order_placer.py` L996-1010, `reservation_id=reservation_id`). INTERPRETATION: the
+  fallback equals the committed margin only if the leverage map is unchanged and the caller's `entry_price` equals the
+  commit's fill price; the docstring's "must never raise" holds for the data cases, not for a database error.
+  Evidence: the lines named.
+- **P04-S091** | FACT, INTERPRETATION | FACT: the method subtracts the caller's `costs` (L1285). All four non-test
+  callers pass `costs=charges` and `trade_id` (`orders/order_placer.py` L2449-2458; `orders/order_reconciler.py`
+  L1366-1375, L2470-2479; `orders/cnc_gtt_monitor.py` L582-587); the charges come from the shared cost calculator,
+  with a fail-open zero on a costing failure (A04 CG-07) and as estimates from configured rates (A04 CG-15).
+  INTERPRETATION: the module docstring's "Does not deduct broker costs (caller passes net values)" (L73) and FM17's
+  "NOT in scope: ... cost deduction" (L38) are not literal: the caller passes the cost, the fund manager deducts it;
+  the E4 docstring (P04-S086) states the actual contract. Evidence: the lines named.
+- **P04-S092** | INTERPRETATION | The proportional release frees exactly the committed margin only when the exit
+  quantities of a trade sum to the committed quantity (the docstring's "denominator is always the ORIGINAL
+  committed_qty", L1386-1388). An exit quantity above the committed one frees more than was committed; `used` can then
+  fall below zero, which the per-bucket guard turns into a violation and a hard kill (part P05), or, while other
+  trades' margin sits in the same bucket's `used`, the excess is taken from theirs without any signal. Evidence:
+  L1396-1401, L1323.
+
+### 7.3 The bucket of the release
+
+- **P04-S093** | FACT, INTERPRETATION | FACT: the released bucket comes from the caller's `intent` (L1263), not from the
+  COMMIT row's or the reservation's bucket; nothing compares the two. `_check_invariant`'s own comment names the
+  consequence of a mismatch, "a wrong-bucket release drives positional_used < 0 while its avail stays >= 0" (L2417-2418),
+  which M-C3's per-bucket guard turns into a violation (part P05). Interface: the placer's exit path derives the
+  intent from the order protocol (`_PROTOCOL_TO_PRODUCT`: `CO_PLUS_TGT` → CO, `LIMIT_TRIPLE` → MIS; unknown protocol →
+  "MIS" with a WARNING; then `PRODUCT_TO_INTENT.get(product, "INTRADAY")`; `orders/order_placer.py` L425-428,
+  L2326-2338); the reconciler from the trade's product with "" and a skip when empty (`orders/order_reconciler.py`
+  L1283, L1345; L2437, L2450); the GTT monitor uses the CNC intent (`orders/cnc_gtt_monitor.py` L584).
+  INTERPRETATION: the placer's map has no delivery product, so its exit path can release only from the intraday
+  bucket; delivery trades are protected by a GTT and, by the placer's comment, are not registered for that exit path
+  ("NO _fill_map OCO registration", `orders/order_placer.py` L2947-2953), so the mismatch is not reached there; whether
+  any other route releases a delivery trade with an intraday intent is A10's and A12's. Evidence: the lines named.
+
+### 7.4 The post-trade daily-loss check (FM7) and its callback
+
+- **P04-S094** | FACT | After a passed invariant check (L1335-1361): `today = now_ist().date().isoformat()`;
+  `daily_pnl = self._store.get_daily_realized_net_pnl(today)`, the sum of `pnl_delta` over the day's rows, RESET_PNL
+  rows included (`core/state_store.py` L2647-2680); `loss_limit = self._daily_loss_limit_pct * self._total`, the
+  current total after this trade's P&L; if `self._total > 0 and daily_pnl <= -loss_limit`, a CRITICAL log
+  `fund_manager.daily_loss_breach` and, when a callback is wired, the telemetry count and `self._on_loss_breach()`
+  (L1348-1361). No check runs after a violation (the comment says the state is then corrupt, L1337-1339). Evidence:
+  the lines named.
+- **P04-S095** | FACT, INTERPRETATION | FACT: FM7 (P04-S002) holds: the callback is fired after a close, from the SQL
+  sum, not from an in-memory figure (FIX-051, L1340). INTERPRETATION (arithmetic): the limit is taken on the current
+  total, which already contains the day's losses: from an opening of 10,000.00 at 3 % the breach fires at a cumulative
+  net loss of 291.27 (2.9126 % of the opening), not 300.00. HISTORICAL: the BUILD 1 comment calls it "the SAME pct
+  the pre-trade gate uses, just on a realized (post-close) basis" (L1341-1344); the pre-trade gate's basis is part
+  P03's. The check runs at every close, so the callback can fire again later in the day if the realized sum again
+  crosses the limit (after a reset, P04-S096). Evidence: L1345-1361.
+- **P04-S096** | FACT, INTERPRETATION | FACT (interface): the wired callback (`main.py` `_make_daily_loss_cb`,
+  L756-822) logs CRITICAL, sends a notifier message, calls the late-bound `EodSquareoff.fire_now(reason=
+  "daily_loss_limit_breached", triggered_by="fund_manager")` and then `kill_switch.soft_kill(...)`; `fire_now` runs
+  `_fire`, whose step 7 calls `self._fm.reset_daily_pnl()` (`orders/eod_squareoff.py` L238-288, L529-534).
+  INTERPRETATION: all of this runs on the thread that called `release_used` while it holds the fund manager's RLock
+  (re-entrant, so the nested `reset_daily_pnl` and any `release` in the EOD sequence proceed); other threads needing
+  the lock (reservations, commits, other closes, snapshot reads) wait until the callback returns, broker cancels and
+  exits and the notifier's send included. C.1's rule of acting only after the lock is released (P04-S026) is applied
+  to invariant violations, not to this callback. After step 7 the day's realized sum read by `get_snapshot` and by
+  this check is 0.0 for the rest of the day (P04-S116). The callback's content is A01's (wiring), A12's (EOD) and
+  A13's (kill switch); whether a breach ever fired: UNKNOWN / NOT ESTABLISHED. Evidence: the lines named; L1356-1361.
+
+### 7.5 Failure routes, callers' handling, exactly-once
+
+- **P04-S097** | FACT | Failure routes: `ValueError` for a bad direction (before the lock) or an unknown intent (L1263,
+  before any state change); a database error from `_committed_release_margin` (P04-S090) or `_write_ledger` (before
+  the state change); a `CapitalInvariantViolation` after the mutation (state stays mutated, hard kill, no daily-loss
+  check). Interface: every caller catches `Exception` and logs (`orders/order_placer.py` L2459-2469, "Continue: trade
+  is CLOSED in DB; reconciler's CAPITAL_DRIFT check is the backstop"; `orders/order_reconciler.py` L1380-1384 and
+  L2485-2495, the latter "Conservative under-release (margin stays in ``used``)"; `orders/cnc_gtt_monitor.py`
+  L594-596), as the docstring's "swallow+reconciler backstop" describes (L914-916). Evidence: the lines named.
+- **P04-S098** | FACT | The result's `pnl_delta` is read by the reconciler (step texts, `orders/order_reconciler.py`
+  L1376-1379, L2480-2483) and by the GTT monitor, which records net = `pnl_delta` and gross = `pnl_delta + charges`
+  (`orders/cnc_gtt_monitor.py` L588-593); `reservation_id` is always "" and no caller reads `margin_released`.
+  Evidence: the lines named.
+- **P04-S099** | INTERPRETATION | `release_used` is not tied to a reservation and has no exactly-once guard of its own:
+  two calls for one close release twice and book the P&L twice; the second can drive `used` below zero (violation,
+  hard kill) or take margin silently from other trades in the same bucket (P04-S092). Exactly-once is the callers'
+  (for example the GTT monitor's gate, A03 Q-06; CHECK1's claim, A03 P-11). Evidence: L1204-1374.
+
+<!-- END OF SECTION 7 -->

@@ -8,3 +8,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:26 IST | DRAFT | Section 4 (release; release_slm_buffer and the buffer's path; P04-S047 to P04-S055) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 5 (top-up)
 01-Dec-2026 13:27 IST | DRAFT | Section 5 (top_up_reservation and its caller; P04-S056 to P04-S062) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 6 (commit, normal and adopted)
 01-Dec-2026 13:29 IST | DRAFT | Section 6 (commit_to_used, BL-4 wrapper, adopted-entry methods; P04-S063 to P04-S085) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 7 (release_used and committed-release margin)
+01-Dec-2026 13:31 IST | DRAFT | Section 7 (release_used, committed-release margin, release bucket, post-trade daily-loss check and callback, failure routes; P04-S086 to P04-S099) | A09_P04_FUND_MANAGER_LIFECYCLE_DRAFT.md | section 8 (counts, snapshot, MTM, daily reset)

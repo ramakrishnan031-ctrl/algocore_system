@@ -297,9 +297,9 @@ to L782 unrounded; `round(perf_weight, 4)` at L568, L573, L618, L636 (keys `perf
 and `round(..., 2)` at L785. (The reason strings format some values, for example `:.4f` at L449, which is not
 rounding of a returned value.)
 
-**P02-S083** — CONFIRMED (point (a): re-derived by plain arithmetic, no legacy code): 10.0 x (1 - 0.005) =
-9.949999999999999 in floats; 10.0 - that = 0.05000000000000071; 100.0 / 0.05000000000000071 = 1999.9999999999716;
-floor 1,999. The `_derive_prices` FIXED_PCT form `entry * (1 - sl_pct)` is its docstring (`signals/signal_processor.py`
+**P02-S083** — CONFIRMED (point (a): re-derived by plain arithmetic, no legacy code): 10.0 x (1 - 0.005) prints as
+9.95 but is the double 9.9499999999999992894...; 10.0 minus it = 0.05000000000000071; 100.0 / 0.05000000000000071 =
+1999.9999999999716; floor 1,999. The `_derive_prices` FIXED_PCT form `entry * (1 - sl_pct)` is its docstring (`signals/signal_processor.py`
 L1763); its exact code is P01's subject, as the draft says.
 
 **P02-S084** — CONFIRMED (point (a): re-derived). Intraday: risk floor(100 / 5) = 20; capital floor(7,000 / 100) = 70;
@@ -365,3 +365,101 @@ Every log call is conditional on a logger being set.
 L457. Note: the fund manager's snapshot is read (L357) before the raise.
 
 <!-- END OF BLOCK 4 -->
+
+---
+
+## Block 5 — P02-S101 to P02-S125
+
+**P02-S101** — CONFIRMED (plain arithmetic, no legacy code). Infinite entry with stop 495, capital 10,000,
+availability 7,000, leverage 5: risk floor(100 / inf) = 0, capital floor(7,000 / inf) = 0, concentration
+floor(1,000 / inf) = 0; L504 true, so `CAPITAL`; zero exit. Infinite stop with entry 500: risk 0, capital 70,
+concentration 2; L504 false, L506 true, so `RISK`, and L510 increments.
+
+**P02-S102** — CONFIRMED (plain Python: `max(0.0, nan)` is 0.0; `round(nan, 4)` is nan; `math.floor(inf)` raises
+`OverflowError`; `nan <= 0` is false and `math.floor(nan)` raises `ValueError`). L545, L565, L568, L602.
+
+**P02-S103** — CONFIRMED. L164 (default 0.05), L427 to L429 (`0 < 0` is false), L457 (division by an exact 0.0
+raises `ZeroDivisionError`); `main.py` L2840 to L2863 does not pass `min_tick_size`.
+
+**P02-S104** — CONFIRMED. Sizer L357 has no `try`; `capital/fund_manager.py` L1591 to L1613 (`with self._lock` L1596;
+`self._store.get_daily_realized_net_pnl(today)` L1599).
+
+**P02-S105** — CONFIRMED. L456 to L539 (non-positive total or availability gives `raw_qty <= 0`); L320 is the first
+price comparison (`None <= 0` raises `TypeError`; checked with plain Python).
+
+**P02-S106** — CONFIRMED. 0.01 x 5.00 = 0.05 and 0.05 / 0.003 = 16.67 (plain arithmetic); L429;
+`config/system_config.yaml` L229; the committed `sl_min_pct` values are 0.003 (13 intraday files) and 0.005 (the 3
+positional files).
+
+**P02-S107** — CONFIRMED (plain arithmetic): 0.01 T / d > 10,000 iff d < T / 1,000,000; at d = 0.05, T = 50,000
+gives exactly 10,000 (not rejected) and any larger T rejects; capital 100,000, entry 10.00, d 0.05: risk
+floor(1,000 / 0.05) = 20,000 (> 10,000, rejected at L461) while concentration floor(10,000 / 10) = 1,000.
+
+**P02-S108** — CONFIRMED. L456 to L539. Note: "CONCENTRATION 0" means the concentration quantity is 0; the reported
+code is `CONCENTRATION` only when the capital and risk quantities are both positive (with the risk quantity also 0
+the code is `RISK`, L506, as P02-S178 (a) shows; with the capital quantity 0 it is `CAPITAL`, L504).
+
+**P02-S109** — CONFIRMED. With m <= 1, `final_qty` <= `raw_qty` <= floor(0.10 T / E), so `final_qty` x E <= 0.10 T,
+below 0.40 T (L721 to L723), in both books (`config/system_config.yaml` L226, L236, L254, L259); with lot size 1 and
+threshold 1, `tiered_qty` >= 1 (L605) gives `final_qty` >= 1 (L639, L754); `MULTIPLIER` needs m > 1 (L613) and `FLAT`
+needs OFF mode (L628).
+
+**P02-S110** — CONFIRMED. `signals/signal_processor.py` L1127 to L1128 and L1201; L2123 to L2124 and L2316 to L2318;
+L2464 to L2465 and L2598 (also `admit_prepared` L1662 for an enforce candidate's later rejects, not a sizing code).
+
+**P02-S111** — CONFIRMED. L389 to L423 (`except Exception` L412); the cache lookup is also inside `except Exception`
+(L310 to L313); `get_snapshot` (`capital/fund_manager.py` L1591 to L1613) makes no broker call. Note: the conclusion
+assumes the state store's `get_daily_realized_net_pnl` does not raise `BrokerError` (A03's store; not examined here).
+
+**P02-S112** — CONFIRMED. `grep -n _fm capital/position_sizer.py` gives L182 and L357 only.
+
+**P02-S113** — CONFIRMED. `capital/fund_manager.py` L207 to L222 (eleven fields; `@dataclass(frozen=True)` L207),
+L1591 to L1613.
+
+**P02-S114** — CONFIRMED. L356 to L359.
+
+**P02-S115** — CORRECTED (citation). The pointers to L477, L478, L481, L1462 to L1467 and `_bucket_base` L2311 to L2335
+are right. But "reservations and releases move it (for example L558 to L567)" cites the reservation's margin
+computation and availability check, not the movement: the availability is reduced by `_bucket_deduct_avail`
+(`capital/fund_manager.py` L2353 to L2357), called from `_apply_reserve` (L2153, call at L2175), and restored by
+`_bucket_add_avail` (L2359 onwards).
+
+**P02-S116** — CONFIRMED. `main.py` L2702 to L2708, L2718 to L2723; `config/system_config.yaml` L197 to L199.
+
+**P02-S117** — CONFIRMED. L358 to L359, L456, L494 to L500, L722.
+
+**P02-S118** — CONFIRMED. `capital/fund_manager.py` L100 to L101, L108 to L109, L2337 to L2342 (`_bucket_for_intent`,
+used by `reserve` at L557).
+
+**P02-S119** — CONFIRMED. `capital/fund_manager.py` L248 to L268 (module function, `.get(intent, 1.0)`), L497 to L519
+(method); `main.py` L2728 and L2842 (the same dict object); the sizer copies it at L183.
+
+**P02-S120** — CORRECTED (minor, interpretation scope). The facts hold (`capital/fund_manager.py` L557 to L567:
+`base_margin` L558, buffer L562, total L563, test against the bucket's current availability L565 to L567;
+`slm_margin_buffer_pct` committed 0.05, `config/system_config.yaml` L203, not passed, A02 K-08). But the failure case
+is not limited to "the capital rung binds": with a multiplier of 1.0 any binding rung within about 5 % below the
+capital rung gives the same result. Arithmetic (plain numbers): availability 2,000, margin per share 10, capital rung
+200, concentration rung 199 (binding), weight 1.0: reservation 199 x 10 x 1.05 = 2,089.50 > 2,000. The LOW and MEDIUM
+conclusion holds for every binding rung, because `raw_qty` <= the capital rung: 0.7 x 1.05 = 0.735 < 1, except when
+the one-share floor lifts the quantity to 1 (1.05 x margin per share can exceed an availability between 1.0 and 1.05
+margins).
+
+**P02-S121** — CONFIRMED (point (c) confirmed from the sizer side). `self._sizer` is used only at
+`signals/signal_processor.py` L1112, L2108 and L2455 (and stored at L203); the enforce hand-off puts the sized result
+in the candidate's payload (L1150 to L1160, `_build_candidate` L1634 to L1638); `admit_prepared` (L1646 to L1660)
+passes `sizing=p.sizing` to `_admit_and_place` and does not size again. `portfolio_lock` is the fund manager's RLock
+(`capital/fund_manager.py` L427 to L443); taken at L1307, L2138, L2474 after sizing.
+
+**P02-S122** — CONFIRMED. L23 to L32, L357 (before the tick guard at L429); `capital/fund_manager.py` L1599 (the
+value goes into `daily_realized_pnl`, a field the sizer does not read).
+
+**P02-S123** — CONFIRMED. `main.py` L54, L2839 to L2863.
+
+**P02-S124** — CONFIRMED. Every row matches `main.py` L2678 to L2683 and L2839 to L2863; the cache is loaded from
+`config_dir / "instruments.csv"` (L2441) and stays `None` on any exception (L2439, L2445 to L2449).
+
+**P02-S125** — CONFIRMED. `main.py` L2840 to L2863; sizer L164 to L166; `core/config_loader.py` L466 to L467 (plain
+required fields, no validator); `config/system_config.yaml` L229 to L230; A02 AUDIT K-08 ("Four keys validated or
+configured but not passed") and A04 AUDIT RD-10 and CS-07 as cited.
+
+<!-- END OF BLOCK 5 -->

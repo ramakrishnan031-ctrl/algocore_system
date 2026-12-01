@@ -868,3 +868,58 @@ CLOSED_MANUAL, `COALESCE(exit_time, updated_at)`) is read by `reports/daily_trad
 L972 to L1009, L3194 to L3230; the cited callers.
 
 <!-- END OF SECTION 5 -->
+
+---
+
+## 6. Configuration keys read by this part, with code defaults
+
+Committed values are from `config/system_config.yaml` at the baseline; schema defaults from `core/config_loader.py`
+(A02's loader, interface only). Production values are UNKNOWN / NOT ESTABLISHED for every key (no production file
+examined).
+
+**P06-S099** — FACT. Keys and values:
+
+| Key | Reader (file:line) | Code fallback | Schema default | Committed value | Notes |
+|---|---|---|---|---|---|
+| `strategy_circuit_breaker.enabled` | `capital/strategy_governor.py` L35 (through `main.py` L849, L856 to L862) | True | True (L1840) | true (L733) | read once at construction |
+| `strategy_circuit_breaker.loss_multiplier` | `capital/strategy_governor.py` L36 | 2.0 | 2.0 (L1841) | 2.0 (L734) | no bound (P06-S006, P06-S014) |
+| `strategy_circuit_breaker.cutoff_time` | `capital/strategy_governor.py` L37 with `_parse_hhmm` L191 to L196 | "12:00"; 12:00 on any parse failure | "12:00" (L1842) | "12:00" (L735) | no format check (P06-S007, P06-S008) |
+| `strategy_circuit_breaker.lookback_days` | `capital/strategy_governor.py` L38 | 10 | 10 (L1843) | 10 (L736) | calendar days; no bound (P06-S020) |
+| `position_sizing.dynamic_by_winrate` | no A09 reader; `main.py` L2871 (boot log only) | — | True (L476) | true (L241) | A02 K-09 |
+| `position_sizing.min_multiplier` | no runtime reader | — | 0.5 (L477) | 0.5 (L242) | A02 K-09; not fed to the allocator's `min_weight` |
+| `position_sizing.max_multiplier` | `core/config_auditor.py` L412 (A02's auditor) | — | 2.0 (L478) | 2.0 (L243) | A02 K-09; not fed to the allocator's `max_weight` |
+
+The schema class `StrategyCircuitBreakerConfig` is `extra="forbid"`, so an unknown key under the block fails the
+load (A02's loader). Evidence: the cited lines; `core/config_loader.py` L1838 to L1844, L2023.
+
+**P06-S100** — FACT. Values with no configuration key: the allocator's `lookback_days` (10), `min_history_days` (5),
+`min_weight` (0.5) and `max_weight` (2.0) are `compute_weights` defaults only; the shadow engine's `enabled` (True)
+and logger are constructor defaults only. No key named for the shadow engine exists in the configuration files or the
+schema; the `shadow_tracker` block (`enabled: false`, `max_innings`, `alert_per_inning`) belongs to the shadow
+tracker (A11's) and is not read by `capital/shadow_engine.py`. None of the three files reads an environment variable.
+Evidence: `capital/performance_allocator.py` L56 to L63; `capital/shadow_engine.py` L71 to L79;
+`config/system_config.yaml` L492 to L506; text search for `environ` and `getenv` in the three files (no match).
+
+**P06-S101** — INTERPRETATION. Committed values of other topics' keys that bear on the governor's effect (context
+only; their owners keep them): with the global entry window `trading_hours.entry_start: "10:00"` to
+`entry_end: "15:00"` (A01's `MarketWindows`) and the cutoff "12:00", the governor can create a pause only for checks
+from 10:00 to just before 12:00, which is where the per-strategy windows also allow entry; it keeps rejecting a paused
+strategy until 15:00. `signal_processor.worker_count: 5` sets how many FCFS checks can run at once (P06-S030).
+Evidence: `config/system_config.yaml` L28, L47, L345, L735; `signals/signal_processor.py` L910 to L990.
+
+**P06-S102** — FACT (A02's records, cited unchanged). A02 K-72: the `strategy_circuit_breaker` block (four keys) "all
+reach; an invalid time silently becomes 12:00 (no loader validator: part L)", MATCH (4), FACT, owner A09, with the
+dashboard's display default False handed to A15. A02 L-12 items 3 and 4: the "HH:MM" format of `cutoff_time` and the
+positivity and order of `min_multiplier` and `max_multiplier` are stated but not enforced (ISSUE, owner A02). A02 K-09:
+the three performance keys have no behavioural effect (ISSUE; owners include A09 for the sizer and allocator).
+Evidence: A02 AUDIT K-72 (row L2339; A15 hand-off row L2383), L-12 (detail rows 3 and 4), K-09.
+
+**P06-S103** — FACT (pointers; other readers of the same keys, not A09's). The A15 dashboard reads
+`strategy_circuit_breaker` from the raw YAML for display (`ops_dashboard/backend/services/capacity.py` L120, L255 to
+L259; `ops_dashboard/backend/services/audit.py` L73; `ops_dashboard/backend/services/config_view.py` L38, L263) and the
+three performance keys (P06-S063). Legacy documents describe the block (`docs/CONFIG_GUIDE.md` L411 to L416: "pause a
+strategy if its daily loss > `loss_multiplier`(2×) the avg daily loss; no new pause after `cutoff_time` 12:00"). None
+of these changes what the governor receives. Evidence: the cited lines; `git grep strategy_circuit_breaker`
+(mandatory exclusions).
+
+<!-- END OF SECTION 6 -->

@@ -893,3 +893,140 @@ is text). Evidence: `main.py` L3580; `signals/signal_processor.py` L138, L161, L
 `position_sizer` in `main.py` (L54, L2840, L2851, L3580).
 
 <!-- END OF SECTION 5 -->
+
+---
+
+## 6. The call contract in `signals/signal_processor.py` (A06's file; contract only, A06 keeps orchestration)
+
+### 6.1 The three call sites and their arguments
+
+**P02-S133** — FACT. The sizer has three non-test call sites, all in `signals/signal_processor.py`: L1112 in
+`_process_one` (the FCFS path, whose sized result also feeds the allocator's shadow and enforce routing), L2108 in
+`continue_from_gate` (the gate path) and L2455 in `continue_from_retest` (the retest path). No other non-test code
+calls `calculate` (the example at `capital/position_sizer.py` L130 is docstring text). Evidence: `git grep` for
+`sizer\.calculate\(` and `_sizer\.calculate\(` with the mandatory exclusions.
+
+**P02-S134** — FACT. Arguments at each site (positional, then one keyword):
+
+| Argument | FCFS (L1112 to L1121) | Gate (L2108 to L2117) | Retest (L2455 to L2459) |
+|---|---|---|---|
+| `symbol` | `symbol` | `symbol` | `symbol` |
+| `side` | from the strategy direction (L1032 to L1035) | from `entry.direction` (L2101 to L2104) | from `parked.direction` (L2435 to L2436) |
+| `entry_price` | `entry_price` from `_derive_prices` (L1028 to L1030), re-derived from a live quote when the strategy has no pullback wait (L1081 to L1106) | `entry.entry_price` (stored, L2095) | `entry_est` from `_retest_entry_estimate` (L2443) |
+| `sl_price` | `sl_price` as above | `entry.sl_price` (stored, L2096) | `structure_sl` from the zone band and `retest_sl_buffer_pct` (L2437 to L2442) |
+| `intent` | `strategy_obj.intent` | `strategy_obj.intent` | `strategy_obj.intent` |
+| `score_tier` | `screen_result.tier` | `entry.tier` (L2099) | `parked.tier` (L2444) |
+| `lot_size` | `strategy_obj.lot_size` | `strategy_obj.lot_size` | `strategy_obj.lot_size` |
+| `perf_weight` | `self._perf_weights.get(strategy_obj.name, 1.0)` | same | same |
+| `entry_offset_pct` | not passed (0.0) | not passed (0.0) | not passed (0.0) |
+
+The derivation of the entry and stop values is part P01's subject (D-44 P1); the gate path's stored prices are an
+interface to A07. Evidence: `signals/signal_processor.py` lines cited.
+
+**P02-S135** — FACT. `side` is "BUY" when the direction is "LONG" or "BUY" and "SELL" otherwise, on all three paths.
+Evidence: `signals/signal_processor.py` L1034 to L1035, L2104, L2435 to L2436.
+
+**P02-S136** — FACT. `self._perf_weights` is `dict(perf_weights or {})` from the processor's constructor parameter
+`perf_weights` (default `None`); `main.py` constructs the processor without `perf_weights`; no other non-test code
+writes `_perf_weights` (text search). INTERPRETATION: the performance weight given to the sizer is 1.0 on every call
+in the `main.py` build (as A02 K-09 records). Evidence: `signals/signal_processor.py` L192, L236, L1120, L2116,
+L2458; `main.py` L3575 to L3623.
+
+**P02-S137** — FACT. `strategy_obj.lot_size` defaults to 1 in the strategy schema, and every committed strategy file
+sets 1, so the sizer's cache step (section 2.1) applies on all three paths. Evidence: `strategies/schema.py` L126;
+`config/strategies/*.yaml` (`lot_size: 1`); `capital/position_sizer.py` L309.
+
+**P02-S138** — FACT. A strategy's `intent` can only be INTRADAY or DELIVERY (`strategies/schema.py` L25, L152 to
+L158). At the committed files 15 strategies are enabled, 12 with INTRADAY and 3 with DELIVERY (`pb01_breakout_retest`
+is disabled), and the master switches are `trade_type: BOTH`, `delivery_enabled: true`, `force_intraday_only: false`.
+INTERPRETATION: at the committed files both buckets can be sized; the sizer's COVER_ORDER and BRACKET_ORDER routes
+(and their leverage values 6.0 and 5.0) cannot be reached through these call sites. Production values UNKNOWN /
+NOT ESTABLISHED. Evidence: `config/strategies/*.yaml` (`intent:` and `enabled:` lines);
+`config/system_config.yaml` L142, L149, L155; `strategies/control.py` L67 to L110 (A07's file, interface).
+
+**P02-S139** — FACT (A07's records, cited, not reclassified). The tier comes from the screener as HIGH, MEDIUM or LOW
+(`screening/quality_scorer.py` L122 to L132; `screening/hard_gate.py` L197 to L203). A07 QS-05 records that at the
+committed files a passing signal reaches the sizer as LOW unless its total is at least 65, MEDIUM at exactly 65
+without a timed-out step (65 to 78 with timed-out steps), and never HIGH; QS-01 records the 65, 78 and 72 ceilings.
+INTERPRETATION (A09 side, arithmetic at the committed weights): the multiplier applied is 0.50 for nearly every
+pass and 0.70 for a MEDIUM pass; the HIGH weight 1.0 is not used; with a performance weight of 1.0 the effective
+multiplier is 0.5 or 0.7. Evidence: A07 AUDIT, QS-01 and QS-05; `config/system_config.yaml` L238 to L240.
+
+### 6.2 How the result is used
+
+**P02-S140** — FACT. On all three paths: `except BrokerError` around `calculate` raises
+`_PipelineReject("SIZING_BROKER_ERROR", ...)` after recording an API failure on the kill switch; then `if not
+sizing.success: raise _PipelineReject(f"SIZING_{sizing.constraint}", sizing.reason)`. (Reachability of the first:
+P02-S111; status strings: P02-S110.) Evidence: `signals/signal_processor.py` L1122 to L1128, L2118 to L2124, L2460
+to L2465.
+
+**P02-S141** — FACT. FCFS path after a successful sizing: the V3 chain hook receives the entry, stop and screen result
+but not the sizing (L1136 to L1143); with the allocator in enforce mode and the strategy in scope, the sizing goes
+into the candidate's payload and the signal is handed off (L1147 to L1160); in shadow mode a copy without payload is
+observed (L1161 to L1168); the candidate's `margin_required` is `float(getattr(sizing, "margin_required", 0.0))`
+(L1643); otherwise `_admit_and_place(..., sizing=sizing, ...)` runs (L1179 to L1187), which `admit_prepared` also
+uses for enforce-mode candidates (L1646 to L1659). The allocator itself is A18's (interface only). Evidence:
+`signals/signal_processor.py` lines cited.
+
+**P02-S142** — FACT. In `_admit_and_place`, inside `portfolio_lock`, after the per-strategy cap and the
+one-trade-per-symbol-direction check (part P03's subject): `self._risk.approve(symbol, side, strategy_obj.intent,
+sizing, signal_id, processor_in_flight_count=...)` (L1315 to L1318), then `self._fm.reserve(symbol, sizing.qty,
+entry_price, strategy_obj.intent, signal_id, strategy=strategy_name)` (L1328 to L1331). Afterwards `sizing.qty` goes
+to the signal alert (L1378), the P1 evidence record with `sizing.breakdown` and `sizing.constraint` (L1442 to L1444),
+`self._placer.place(qty=sizing.qty, ..., sizing_breakdown=sizing.breakdown, ...)` (L1446 to L1460, qty L1449,
+breakdown L1458) and the S&R observer (L1557). Evidence: `signals/signal_processor.py` L1307 to L1331, L1378, L1442
+to L1460, L1557.
+
+**P02-S143** — FACT. The gate and retest paths use the result in the same way: approval (L2145 to L2148; L2481 to
+L2483), reservation with `sizing.qty` and the sized entry price (L2158 to L2161 with `entry_price`; L2491 to L2493
+with `entry_est`), alert (L2199; L2514 to L2517), evidence record (L2247 to L2249; L2549 to L2551), placement with
+`qty=sizing.qty` and `sizing_breakdown=sizing.breakdown` (L2252 to L2265; L2553 to L2561) and the S&R observer
+(L2303; L2591). Evidence: `signals/signal_processor.py` lines cited.
+
+**P02-S144** — FACT. Fields of `SizingResult` read after the call: by the signal processor `success`, `constraint`,
+`reason`, `qty`, `breakdown` and `margin_required` (the allocator candidate); by the risk engine `success`,
+`reason`, `bucket` and `margin_required` only (text search in `capital/risk_engine.py`: `bucket` 7 reads,
+`margin_required` 4, `reason` 1, `success` 1); by the fund manager's `reserve` only the quantity, with the entry price
+and intent. The order placer receives the quantity and the breakdown and recomputes `risk_amount = abs(entry_price -
+sl_price) * qty` and `margin_reserved = self._fm.required_margin(qty=qty, price=entry_price, intent=intent)` for the
+trade row. The sizer's `risk_amount` is read by no non-test code, although the risk engine's docstring says it uses
+it (RE2). Evidence: `signals/signal_processor.py` lines above; `capital/risk_engine.py` L12 to L13, L316, L523 to
+L540, L737; `orders/order_placer.py` L965 to L973 (A10's file, interface only).
+
+**P02-S145** — FACT. The breakdown reaches the `trades` row through the placer and `orders/order_manager.py`, which
+stores ten keys in ten columns (`tier_multiplier_mode`, `tier_weight_applied`, `perf_weight_applied`,
+`flat_value_rs_used`, `qty_by_risk`, `qty_by_capital`, `qty_by_concentration`, `qty_by_flat`, `binding_constraint`,
+`actual_position_value_rs`; NULL when a key is absent); migration v33 to v34 added these columns. Keys not stored:
+`raw_qty`, `tier_multiplier`, `tiered_qty`, `tier_mult`, `perf_weight`, `rung_before_multiplier`. The whole dict
+also goes into the P1 evidence record. Evidence: `orders/order_manager.py` L194, L210, L214 to L227, L256 to L259;
+`orders/order_placer.py` L886, L1013; `core/migrations.py` L64 to L68; `core/evidence_contract.py` L117, L153 to
+L157 (other topics' files; interface only).
+
+**P02-S146** — INTERPRETATION. The stored `binding_constraint` is the sizer's `constraint.lower()` at success; when the
+multiplier lowered the size (LOW or MEDIUM), it names the rung that bound the raw quantity, not the multiplier
+(P02-S067), and `rung_before_multiplier` is not stored; the reduction can be read from `tier_weight_applied` and
+`perf_weight_applied` on the same row. Evidence: `capital/position_sizer.py` L614, L784; `orders/order_manager.py`
+L256 to L259.
+
+**P02-S147** — FACT. On each path the price passed to `reserve` is the same value passed to the sizer (FCFS
+`entry_price`, gate `entry_price`, retest `entry_est`). INTERPRETATION: the reservation's margin and the sizer's
+margin rest on the same price and the same leverage map, so they differ by the fund manager's SL-M buffer only
+(P02-S120). Evidence: `signals/signal_processor.py` L1112 to L1116 and L1329, L2108 to L2112 and L2159, L2455 to
+L2456 and L2492.
+
+**P02-S148** — FACT. On each path the sizing call comes before the in-flight increment and the `portfolio_lock`
+block, and before any reservation exists: FCFS L1112 against L1302 and L1307 (inside `_admit_and_place`); gate L2108
+against L2133 and L2138; retest L2455 against L2469 and L2474. INTERPRETATION: a sizing failure leaves nothing to
+release; the snapshot timing is P02-S121. (The ordering itself is A06's.) Evidence: `signals/signal_processor.py`
+lines cited.
+
+**P02-S149** — INTERPRETATION. Because no call site passes `entry_offset_pct`, FIX-066's parameter has no effect in
+the `main.py` build (P02-S054). Evidence: `signals/signal_processor.py` L1112 to L1121, L2108 to L2117, L2455 to
+L2459; `capital/position_sizer.py` L263, L492.
+
+**P02-S150** — FACT. The allocator candidate's `margin_required` (from the sizing) is read by A18's allocator for its
+deployment and cash checks; the allocator is default-off and constructed only when configured (comments). The
+allocator's production mode is UNKNOWN / NOT ESTABLISHED. Evidence: `signals/signal_processor.py` L1145 to L1146,
+L1643; `allocation/portfolio_allocator.py` L186, L219, L229 to L230; `main.py` L3625 to L3631 (interface only).
+
+<!-- END OF SECTION 6 -->

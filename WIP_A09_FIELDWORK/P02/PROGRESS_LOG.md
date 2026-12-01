@@ -7,3 +7,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 12:29 IST | DRAFT | Section 3 (constraints and failure codes; P02-S086 to P02-S111) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 4 (fund-manager reads)
 01-Dec-2026 12:31 IST | DRAFT | Section 4 (fund-manager reads; P02-S112 to P02-S122) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 5 (main.py construction, interface)
 01-Dec-2026 12:32 IST | DRAFT | Section 5 (main.py construction, interface; P02-S123 to P02-S132) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 6 (signal_processor call contract)
+01-Dec-2026 12:34 IST | DRAFT | Section 6 (signal_processor call contract, interface; P02-S133 to P02-S150) | P02/A09_P02_POSITION_SIZER_DRAFT.md | Section 7 (configuration keys and defaults)

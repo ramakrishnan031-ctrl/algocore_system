@@ -869,4 +869,69 @@ R:R, sizing, risk and capital allocation).
 
 <!-- END OF SECTION 8 -->
 
+## 9. UNKNOWNs and points for the AUDIT (no classification)
+
+### 9.1 UNKNOWNs
+
+- **P05-S087** | UNKNOWN / NOT ESTABLISHED | The production-effective values of the keys of section 7 (the drift
+  thresholds and count, the reconciler's tolerance and cadence, the bucket split), and on which days production ran in
+  live mode. Evidence: no runtime configuration was examined in this part.
+- **P05-S088** | UNKNOWN / NOT ESTABLISHED | What the broker's equity `net` contains during the session: today's
+  realized P&L or not, the margin blocked for open positions or not, the proceeds of a carried position sold today or
+  not. The answer decides whether a mid-day restart leaves `_total` unchanged or moves it by Σ (P05-S009) and whether
+  a mid-day restart with open intraday positions passes the end-of-replay check (P05-S044). Evidence: the two
+  opposite legacy readings (P05-S009); A04 RD-06 (the broker's field definitions not established).
+- **P05-S089** | UNKNOWN / NOT ESTABLISHED | Whether any boot was seeded with 0.0 (a pre-market zero or an adapter
+  default), and whether any 09:15 sync produced a drift event or a kill. The only hints are HISTORICAL: decision
+  record 11's count of no escalating-source events in about 22 trading days and its two G3 events of 06-Jul with
+  `expected=0.0` (P05-S019, P05-S074). Evidence: code and legacy records only.
+- **P05-S090** | UNKNOWN / NOT ESTABLISHED | Whether any boot ended with `CapitalStateInconsistent` and exit 3, and
+  from which cause (a top-up offset, an intraday position at a mid-day restart, a negative seed); the CRITICAL line
+  `capital_state_inconsistent` and the kill switch's state would show it. Evidence: P05-S040, P05-S044, P05-S047.
+- **P05-S091** | UNKNOWN / NOT ESTABLISHED | The contents of `fm_ledger` and `orders` that the replay depends on:
+  chains with TOP_UP or RELEASE rows on OPEN or PARTIAL trades, RESERVE-only chains of open trades, trades with two
+  ENTRY rows, partial closes followed by a restart, chains older than 365 days on open trades. Evidence: P05-S036,
+  P05-S040 to P05-S042, P05-S048; no database was examined.
+- **P05-S092** | UNKNOWN / NOT ESTABLISHED | Whether check 7 ever published (its ERROR line `BL-3
+  CAPITAL_ACCOUNTING_DRIFT`), whether the drift handler ever called the kill switch (`triggered_by="drift_handler"`),
+  and whether a bucket overflow or an invariant violation ever occurred; the telemetry comments' "0 ever, by design"
+  are HISTORICAL runtime claims (P05-S015, P05-S062). Evidence: code only.
+
+### 9.2 Points for the AUDIT
+
+Pointers only: each names what the AUDIT may examine and the statements that hold the facts; no point is classified
+here, and points in other topics' files are listed for their owners.
+
+| Point | What the AUDIT may examine | Statements | Owner of the code |
+|---|---|---|---|
+| 1 | The live seed and the meaning of broker net: two legacy readings that cannot both hold; under one of them a mid-day restart moves `_total` by the day's realized P&L (up on a loss day) | P05-S003, P05-S004, P05-S008, P05-S009, P05-S088 | A09 (seed arithmetic, B-22); A01 (call site); A12 (G3's text); A04 (the field) |
+| 2 | A zero funds read: no guard at the seed or at the sync; at the sync a zero, or the FIX-164 premise case of a zero boot read, reaches the HARD tier; G3 has a zero guard the sync lacks | P05-S005, P05-S006, P05-S018, P05-S019 | A09; A04 (RD-06; A04-20 history OPEN); A01 (thread); A12 (G3) |
+| 3 | The drift ladder on the sync's delta: single-sample, absolute, sign discarded, no distinction between a deposit, a withdrawal, a charge or a default | P05-S014, P05-S017, P05-S069, P05-S075 | A09; A13 (kill effects); A01 C22 (A01-12 history OPEN) |
+| 4 | `main.py`'s 09:15 message and log use a delta that differs from the fund manager's by the carry | P05-S021 | A01 (message); A09 (carry) |
+| 5 | The intraday bucket at a mid-day restart: the carry forced to 0.0 and the end-of-replay guard; the "fail-safe" comment against a boot failure | P05-S043, P05-S044 | A09 |
+| 6 | The TOP_UP row skipped by the replay while the COMMIT excess includes it (from P04 point 1) | P05-S040; P04-S062 | A09 |
+| 7 | Replayed live records (RESERVE-only chains) against check 7's chain sum: a TOP_UP or a RELEASE in the chain becomes a drift event, up to a hard kill | P05-S041; P04 CHECK O-04 | A09; A12 (check 7, recovery gates) |
+| 8 | Partial closes invisible to the replay; the released slice back in `used` until the process ends | P05-S042, P05-S045 | A09; A12 (CHECK4) |
+| 9 | The open-trade read's join: a trade with two ENTRY rows replayed twice | P05-S035, P05-S036 | A03 (query); A10 (ENTRY rows); A09 (replay) |
+| 10 | Anomalies never stop the boot; a skipped trade's later close deducts margin `used` does not hold; retention of old chains | P05-S047, P05-S048, P05-S032 | A09; A03 (retention, H-04, Z-01) |
+| 11 | The write-ahead promise against what the replay re-applies; no row for the carry, Phase 2, the replay or the restore; the INIT row's meaning; the readers that take INIT, the latest row or the maximum `balance_after` as capital | P05-S001, P05-S027, P05-S028, P05-S029, P05-S086 | A09; A15, script owners (readers); A03 (Q-19) |
+| 12 | The invariant: per-bucket equality unreachable; global guards sum the buckets; P7a inert; tolerance 1.0 against the module's 0.01; INV7 against the guard's docstring; the mutation type dropped from guard failures; the kill reason without bucket or mutation | P05-S056, P05-S057, P05-S059, P05-S060, P05-S063 | A09 |
+| 13 | Legacy texts against code: the sync's docstring ("NOT net of positions") against its body ("CASH"); the SYNC row's purpose; FM9; FM18; FM19; the rehydrate docstring on buckets; the replay docstring on RELEASE_USED; the exception docstrings; DH1, DH2, DH4; `main.py`'s escalation comment | P05-S010, P05-S023, P05-S033, P05-S039, P05-S064, P05-S073 | A09; A01 (exceptions, `main.py` comment) |
+| 14 | The overflow event always comes with an invariant violation (its tier changes little); the zero-expected warning on every overflow event | P05-S015, P05-S072 | A09 |
+| 15 | The DH4 counter: events, not cycles; shared by three sources; reset by a NOISE event from any; not reset after an escalation; no lock | P05-S071 | A09 |
+| 16 | The event's payload: no reservation, trade, bucket, unit or cause; five publishers with four meanings and two sign conventions | P05-S066, P05-S067, P05-S077 | A01 (type, M-11); A09 (handler, fund-manager publishers); A12 (reconciler publishers) |
+| 17 | Exceptions other than the invariant's in the replay take the generic boot route; a second COMMIT row would raise `KeyError` | P05-S049 | A09; A01 (boot route) |
+| 18 | The carry fields kept after a carried position closes, and their readers (the sync's bases, the snapshot, G3's CHECK 2) | P05-S043, P05-S013 | A09; A12 (G3) |
+| 19 | The boot message and banner show the seed, not the total after rehydrate | P05-S007 | A01 |
+| 20 | Unused code: `compute_tradable_balance`; `get_consecutive_cycles` (no non-test caller); `_guard_non_negative`'s unused parameter | P05-S054, P05-S056, P05-S068 | A09 |
+| 21 | The boot order around the A08 threads, the startup reconcile and the replayed phantoms (A08 RT-11, A09 side) | P05-S052 | A01 (order); A08 (monitor) |
+| 22 | The lock held through the EOD checkpoint on the daily-loss route (A03 D-14, A09 side) | P05-S084, P05-S085; P04-S096, P04-S126 | A09 (lock); A12 (EOD); A03 (checkpoint) |
+
+### 9.3 Draft status
+
+- Statements P05-S001 to P05-S092; sections 1 to 9 complete; 22 points for the AUDIT. Prepared by the DRAFT helper
+  for the checker and the lead; nothing here is a project record or a decision. Finished: see the progress log.
+
+<!-- END OF SECTION 9 -->
+
 <!-- DRAFT-END -->

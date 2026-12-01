@@ -2,7 +2,7 @@
 
 **Status:** DRAFT — evidence for the A09 STUDY (Document 04, section 4; Document 07, section 5; D-25); not yet checked by the assembly checker or by Claude, reviewed by ChatGPT or approved by Rama
 **Date:** 2026-12-01
-**Revision history:** First version, 2026-12-01: assembled from part P05 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 86 statements are carried as written; 6 are carried with the check's correction applied, each marked "(corrected at check)" (P05-S002, S006, S008, S015, S029, S036); the check's 3 omissions are added as P05-S093 to P05-S095, each marked "(added at check)" with the check's omission number (section 10); no statement was dropped (the check found none NOT SUPPORTED). Cross-references to the P04 check's omissions are written as the statements added for them in the P04 evidence file (P04-S137 to P04-S143). Pointers to P05-S002, P05-S093 and P05-S094 are entered in the section 9.2 table (points 2 and 10), as the check asked. In P05-S041 the opening label "O-04, replay side" is reworded to name P04-S140 (wording only). The helpers' header table and draft status are not carried. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude.
+**Revision history:** First version, 2026-12-01: assembled from part P05 of the A09 fieldwork (D-44, working method). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs. 86 statements are carried as written; 6 are carried with the check's correction applied, each marked "(corrected at check)" (P05-S002, S006, S008, S015, S029, S036); the check's 3 omissions are added as P05-S093 to P05-S095, each marked "(added at check)" with the check's omission number (section 10); no statement was dropped (the check found none NOT SUPPORTED). Cross-references to the P04 check's omissions are written as the statements added for them in the P04 evidence file (P04-S137 to P04-S143). Pointers to P05-S002, P05-S093 and P05-S094 are entered in the section 9.2 table (points 2 and 10), as the check asked. In P05-S041 the opening label "O-04, replay side" is reworded to name P04-S140 (wording only). The helpers' header table and draft status are not carried. Assembled by a read-only assembly helper on Rama's decision of 01-Dec-2026; to be checked by a second helper and then independently by Claude. Checked by a second helper (A09_ASSEMBLY_CHECK, not kept, D-17) and corrected by Claude in the independent check, 01-Dec-2026 18:43 (IST): the references to the P04 check's notes and precisions in P05-S012, P05-S024, P05-S040, P05-S041, P05-S051 and P05-S056 are written as the statements and lines that hold their content; the section 0 note on the context parts and the section 10 preface name the parts' evidence files instead of the check files; six facts that the part's check noted on confirmed statements, found in no evidence statement, are added as P05-S096 to P05-S101, each marked "(added at check)". The file holds 101 statements.
 **Purpose and scope:** Part P05 of the A09 STUDY fieldwork, in `capital/fund_manager.py`, `capital/invariant.py` and `capital/drift_handler.py` (D-44 P5): `initialize` and the start-up seed (the seed's computation in `main.py` at the interface only); `sync_from_broker` and its 09:15 caller (interface); the ledger writes (`_write_ledger`: entry types, fields, ordering, failure handling) and the ledger's readers (interface); rehydration and replay (`rehydrate_from_open_trades` and its helpers, the carry, the intraday bucket, the recovery helpers and the boot order); the capital invariant in full, `_check_invariant` and the violation route; the drift handler in full and the `CapitalDriftDetected` event; the A03 storage contract used (interface only); the configuration keys read; the A09 side of the inherited items (A01-12 recorded as facts only, its history OPEN; A04-20 unchanged); the UNKNOWNs; and the points the AUDIT may examine. It classifies nothing and contains no design for the new system.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21; Source Inventory, SRC-10), read on 01-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Worked numbers are arithmetic from the code's formulas: INTERPRETATION, never runtime evidence. Project records: the algocore_system repository, branch `main`, commit `a4a2c12`, read only (the Decision Register, D-44; the Master System Investigation Index, entry A09; the approved A01 to A08 records, cited by ID).
 **Related documents:** the A09 STUDY (`A09_STUDY_2026-12-01.md`); the Decision Register, D-21, D-25 and D-44; the Master System Investigation Index, entry A09 and Appendix A; the Topic Completion Register, entry A09; Documents 04, 06, 07 and 08; the approved A01 to A08 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the Open Issues Register (A01-12, A03-16, A03-44, A03-47, A04-20); the other A09 evidence files (listed in the STUDY, section 17.2).
@@ -32,8 +32,7 @@
 - Boundaries kept (D-44): call sites are listed as interface only; earlier topics' IDs, owners, classifications,
   treatments and statuses are unchanged; A01-12's history stays OPEN and is neither asked nor answered here; A04-20's
   history stays OPEN. No V2 design, no recommendation.
-- Checked parts used for context (the CHECK governs where it corrects): P01 to P04 (`A09_P0n_CHECK.md`).
-  Cross-references name their statement IDs; an omission recorded by the P04 checker is named by the statement added
+- Parts used for context: P01 to P04 as checked (their evidence files `A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md`, `A09_POSITION_SIZER_2026-12-01.md`, `A09_RISK_ENGINE_AND_PROCESSOR_CAPS_2026-12-01.md` and `A09_FUND_MANAGER_LIFECYCLE_2026-12-01.md`). Cross-references name their statement IDs; an omission recorded by the P04 checker is named by the statement added
   for it in the P04 evidence file (P04-S137 to P04-S143, "added at the P04 check").
 
 ## 1. `initialize` and the start-up seed (interface)
@@ -163,7 +162,7 @@
   old_total`, `balance_after = new_total`, reason `broker sync: <old:.2f> -> <new:.2f>`, no signal, reservation or
   trade ID, and `margin_delta`, `pnl_delta` and `costs` 0.0 (L1438-1446). Both balances are totals that include the
   carry, not the bucket-scoped availabilities that the schema's column comments describe (`core/schema.sql` L527-528;
-  P04-S030 as corrected by the P04 CHECK). Evidence: the lines named.
+  P04-S030, corrected at check). Evidence: the lines named.
 - **P05-S013** | FACT, INTERPRETATION | FACT (formulas): `_bucket_base(bucket)` (L2311-2335) returns `(_total −
   carry_total) × pct + that bucket's own carry`. With the intraday carry always 0.0 (L1831), after the sync the
   intraday base is 0.70 × `broker_balance` and the positional base 0.30 × `broker_balance` + positional carry, and
@@ -274,8 +273,7 @@
 ## 3. Ledger writes (`_write_ledger`, L2520-2574): entry types, fields, ordering, failure handling
 
 - **P05-S024** | FACT | `_write_ledger` is recorded at P04-S027 (fifteen columns, one INSERT inside
-  `self._store.transaction()`, the telemetry count after the commit, log and re-raise on any exception; the P04 CHECK
-  corrects its line references). This part adds: the fund manager is the only writer of `fm_ledger` (grep: the one
+  `self._store.transaction()`, the telemetry count after the commit, log and re-raise on any exception; its schema line references are corrected at check). This part adds: the fund manager is the only writer of `fm_ledger` (grep: the one
   non-test `INSERT INTO fm_ledger` is L2555) and it never updates or deletes a row (P04-S121); the store's
   `transaction()` opens `BEGIN IMMEDIATE`, commits on success, and on any exception rolls back and re-raises
   (`core/state_store.py` L505-543). Evidence: the lines named; grep for `fm_ledger` in non-test Python files.
@@ -455,11 +453,9 @@
   left the live run at availability −5,000 and used +5,000, and the replay of RESERVE and COMMIT gives the same;
   RESERVE, COMMIT, then restore and RELEASE net to zero live after the commit, and the replay again gives the same.
   A skipped TOP_UP row does not (P05-S040). Evidence: the lines named.
-- **P05-S040** | FACT, INTERPRETATION | TOP_UP, replay side (P04-S062, CONFIRMED by the P04 CHECK's line-by-line
-  trace; not re-proved here): the TOP_UP row is skipped as an anomaly (L2134-2144) while the COMMIT row's excess was
+- **P05-S040** | FACT, INTERPRETATION | TOP_UP, replay side (P04-S062; not re-proved here): the TOP_UP row is skipped as an anomaly (L2134-2144) while the COMMIT row's excess was
   computed from the topped-up margin, so the replayed buckets exceed `_total` by the top-up and Phase 3 fails above
-  1.0 rupee; offsets of several trades add and the positional bucket keeps its offset too (P04 CHECK precisions (iii)
-  and (iv)); `_handle_invariant_violation` hard-kills and `main.py` exits 3 (P04 CHECK precision (i)), at every boot
+  1.0 rupee; offsets of several trades add and the positional bucket keeps its offset too (for example a DELIVERY entry of 10 at 2,500, topped up by 200.00 on a drift to 2,520 and filled there, leaves the replayed buckets 200.00 above `_total` once the carry is added, `capital/fund_manager.py` L1832-1837); `_handle_invariant_violation` hard-kills and `main.py` exits 3 (`main.py` L2814-2825 logs CRITICAL `capital_state_inconsistent`, closes the store and returns 3), at every boot
   while the trade stays OPEN or PARTIAL; the crash route (record restored from the RESERVE row, then committed) has no
   offset (P04-S062). This part adds: on that failure the anomaly naming the TOP_UP row travels only in the exception's
   context (L1888-1893; `core/exceptions.py` L47-49), because the per-anomaly WARNING lines are written only on success
@@ -476,7 +472,7 @@
   OPEN and not yet committed: P04-S123, A06 EV-04) gives 5,250 against 0.0, delta +5,250, the HARD tier on the first
   cycle. Whether a chain of either shape exists for an OPEN or PARTIAL trade depends on A12's recovery gates
   (P04-S084): UNKNOWN / NOT ESTABLISHED. Such a record also counts as a live reservation and no commit consumes it
-  (P04-S123 and its CHECK note). Evidence: the lines named.
+  (P04-S123; P04-S101). Evidence: the lines named.
 - **P05-S042** | FACT, INTERPRETATION | Partial closes: FACT: RELEASE_USED rows carry no reservation ID
   (P05-S026), so an OPEN or PARTIAL trade's chain never shows its earlier partial closes, and the replay puts the
   COMMIT row's full `amount` into `used` (L2126-2132); the reconciler's CHECK4 releases a slice with
@@ -577,7 +573,7 @@
   holds. FACT: `_apply_reserve` stores the record without testing for an existing ID (L2177; P04-S037); `_apply_release`
   and `_apply_commit` pop without a default (L2193, L2206); the replay uses `_apply_reserve` and `_apply_commit`, and
   `_apply_release` has one caller, `release` (L673). Replayed records carry `strategy=None` and `slm_buffer=0.0`
-  (P04-S044; by the P04 CHECK's correction of P04-S104 (b), replayed records cause no per-strategy cap gap), and the
+  (P04-S044; replayed records cause no per-strategy cap gap, P04-S104, corrected at check, case (b)), and the
   replay touches neither `_commit_claims` nor the MTM fields. Evidence: the lines named.
 - **P05-S052** | FACT, INTERPRETATION | A08 RT-11, the fund manager's side of the boot order (A01's sequencing;
   interface): `initialize` (`main.py` L2761) and `rehydrate_from_open_trades` (L2815) run before the A08 threads start
@@ -616,7 +612,7 @@
   `mutation_type` set to "NEGATIVE_<FIELD>", the unrounded lhs and rhs and their difference, and the other fields
   (L234-251). Its parameter `original_mutation_type` is not used in the body, so the caller's mutation type is not in
   the exception, while the bucket and the `reservation_id` argument (the fund manager's context ID) are. The value is
-  not rounded. A NaN value fails the `>=` test and raises (the P04 CHECK's note to P04-S066). Evidence: the lines
+  not rounded. A NaN value fails the `>=` test and raises (`capital/invariant.py` L155-160, L232-233; for NaN the per-bucket guards, L2427-2443, do not fire). Evidence: the lines
   named.
 - **P05-S057** | HISTORICAL, FACT | HISTORICAL: two texts of the module disagree on rounding in the guards: INV7 says
   the guards "round the field value too" (L32-33); `_guard_non_negative`'s docstring says "Do NOT round value before
@@ -948,7 +944,7 @@ here, and points in other topics' files are listed for their owners.
 
 ## 10. Statements added at check
 
-The checker's omissions (CHECK section 6, O-01 to O-03), each added as a new statement numbered after the last. The
+The checker's omissions (O-01 to O-03), each added as a new statement numbered after the last. The
 check asked six points of section 9.2 to carry its results (points 1, 2, 9, 10, 11 and 14): the corrected statements
 P05-S008, P05-S006, P05-S036, P05-S029 and P05-S015 are already cited there; P05-S002 and P05-S093 are added to point
 2 and P05-S094 to point 10.
@@ -989,3 +985,26 @@ P05-S008, P05-S006, P05-S036, P05-S029 and P05-S015 are already cited there; P05
   `CapitalStateInconsistent` leaves a HARD_KILL in place for the rest of that day; what a later same-day boot does with
   it is A13's. HISTORICAL: decision record 11 L80-83 ("Same-day kills deliberately persist within the day"). Evidence:
   the lines named.
+
+Added in the independent check (Claude, 01-Dec-2026): facts that the part's check noted on confirmed statements and that
+no evidence statement held, each added as a new statement numbered after the last, marked "(added at check)" and naming
+the statement it adds to.
+
+- **P05-S096** | FACT | (added at check) (the 09:15 test at the thread's start; adds to P05-S020) The 09:15 test runs
+  when the thread starts (`main.py` L997, L1004-1007), late in the boot (L4113), so a process that began before 09:15
+  but reaches L4113 after it skips the sync ("started after 09:15, skipping re-sync"). Evidence: the lines named.
+- **P05-S097** | INTERPRETATION, HISTORICAL, UNKNOWN / NOT ESTABLISHED | (added at check) (the 41 % threshold; adds to
+  P05-S044) The 41 % example assumes that the broker blocks exactly the fund manager's margin; the G3 docstring itself
+  records the broker's MIS margin as per instrument and marked to market (`orders/order_reconciler.py` L3739-3741), so
+  the exact threshold is UNKNOWN / NOT ESTABLISHED as well. Evidence: the lines named.
+- **P05-S098** | FACT | (added at check) (the boot route's log; adds to P05-S040) `main.py` L2823 logs `exc_info=True`
+  without the exception's context, so on this route the anomaly list is not logged at all. Evidence: the lines named.
+- **P05-S099** | FACT | (added at check) (the reconciler's two sources; adds to P05-S067) CHECK5 and G3 both publish
+  `source_module="order_reconciler"` (`orders/order_reconciler.py` L2569, L3915), so the handler cannot tell those two
+  apart even by source; among the three escalating sources it applies one rule. Evidence: the lines named.
+- **P05-S100** | INTERPRETATION | (added at check) (the shared counter; adds to P05-S017) "counted once" assumes that
+  the shared counter is not already at 2 from check-7 LOG_ONLY events, which would make a LOG_ONLY 09:15 event
+  SOFT_ESCALATED (P05-S071). Evidence: P05-S017 and P05-S071.
+- **P05-S101** | FACT | (added at check) (the generic boot route; adds to P05-S003 and P05-S049) An uncaught exception
+  leaves `_main_locked` through `main()`'s `finally` (`main.py` L2187-2190) to the module handlers: a
+  `TradingSystemError` exits 1 (L4288-4290), any other exception 2 (L4291-4293). Evidence: the lines named.

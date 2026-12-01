@@ -8,3 +8,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 15:49 IST | DRAFT | section 4 (intent sources collected: code texts, 233 legacy documents, approved records, 90 test files; P07-S037 to P07-S047) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 5 (UNKNOWNs)
 01-Dec-2026 15:50 IST | DRAFT | section 5 (UNKNOWNs, points for the lead, draft status; P07-S048 to P07-S057); draft complete: 57 statements, all cited IDs resolve | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | CHECK helper (A09_P07_CHECK.md)
 01-Dec-2026 15:53 IST | CHECK | section 0 (header, verdicts and method) | A09_P07_CHECK.md | section 1 (P07-S001 to P07-S016; configuration tables re-checked by script)
+01-Dec-2026 16:00 IST | CHECK | section 1 (P07-S001 to P07-S016: 16 CONFIRMED, notes on S003, S009, S011; 271 config assertions, all hold) | A09_P07_CHECK.md | section 2 (P07-S017 to P07-S031; six P07-only items against the code)

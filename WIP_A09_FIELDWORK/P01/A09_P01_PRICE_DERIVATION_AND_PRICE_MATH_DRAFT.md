@@ -756,4 +756,85 @@ effect readings) stays OPEN; T-07, T-12 and A02-03 keep their IDs, owners, class
   section 18.1). Evidence: `config/strategies/positional_momentum_long.yaml`, `positional_sector_rotation.yaml`,
   `positional_swing_long.yaml` L9-L36; `signals/signal_processor.py` L1778-1871, L1930-1936.
 
+## 8. Tick rounding on A09's side, and the two target formulas
+
+### 8.1 Tick rounding
+
+- **P01-S118** | FACT, INTERPRETATION | FACT: the A09-side values are unrounded: `_derive_prices`, `_derive_target`,
+  the re-anchor, the structure stop and the entry estimate contain no rounding (P01-S067; L2437-2443, L2642-2657).
+  INTERPRETATION (re-computation): LONG trigger 100, offset 0.001, `sl_pct` 0.01, ratio 1.5 give entry 99.9, stop
+  98.90100000000001 and target 101.3985 (SHORT: 100.1, 101.101 and 98.59849999999999); on a 0.05 tick this entry
+  happens to be a multiple, the stop and the target are not. Evidence: the lines named.
+- **P01-S119** | FACT | These unrounded values go to the sizer, the reservation, the alert (which formats them to 2
+  decimals for display only, L537-539), the evidence record and the placer (section 6). Evidence: section 6.
+- **P01-S120** | FACT | Downstream rounding (interface): the placer's comment says entry, SL and TGT tick-snapping
+  "moved to the SINGLE adapter chokepoint" and that `order_placer._round_to_tick` "is removed"
+  (`orders/order_placer.py` L928-931, A10's). The adapter snaps every `place_order` (`broker/zerodha_adapter.py`
+  L564-569, calling `_snap_order_to_tick` L1409-1463: for an "SL" order the limit rounds down for SELL and up for BUY
+  and the trigger to nearest; for any other order the price and the trigger round to nearest) and every
+  `modify_order` that carries a symbol (L1105-1114, nearest), with the tick from `_resolve_tick` (L1383-1407; the
+  `DEFAULT_TICK` fallback with one WARNING per symbol); its rounding helpers come from `broker/slippage_engine.py`
+  (L115-120), not from `round_to_tick`. A04 records the chokepoint and the fallback (OA-36, OA-37) and the two rounding
+  families (CG-12); A04's records, unchanged. Evidence: the lines named.
+- **P01-S121** | FACT, INTERPRETATION | FACT: inside `orders/price_math.py`, `marketable_limit_price` rounds down for
+  SELL and up for BUY; `calc_sl_limit_price` and `calc_gtt_limit_price` round their limits in the same directions;
+  `clamp_exit_into_band` rounds only the band edges (upper down, lower up; P01-S045); `calc_sl_price`, `calc_tgt_price`
+  and `tier_slippage_tolerance_rs` do not round. Callers that round a trigger to nearest before computing its limit:
+  `orders/breakeven_manager.py` L280, `orders/structure_exit_manager.py` L529, `orders/cnc_gtt.py` L115-116; callers
+  that compute the limit from an unrounded trigger and leave the trigger to the adapter: `orders/order_protocol_limit.py`
+  L375-379 and `orders/order_reconciler.py` L3297, L3314. INTERPRETATION: in the second group the distance between the
+  snapped trigger and the limit can differ slightly from the configured offset. Evidence: the lines named.
+- **P01-S122** | INTERPRETATION | A LIMIT entry order is submitted at the derived entry and snapped to nearest by the
+  adapter (P01-S120), so the order price can differ from the entry used for sizing, the reservation and the target by
+  up to half a tick; the retest entry is a MARKET order (P01-S101). Evidence: P01-S118, P01-S120.
+
+### 8.2 The two target formulas
+
+- **P01-S123** | FACT | Formula A, at signal time: `_derive_target`, with the method switch FIXED_PCT, RISK_REWARD or
+  ATR fallback, the `tgt_min_pct` guard and a `_PipelineReject` on failure (P01-S072 to P01-S078). Its bases: the
+  derived, possibly re-anchored entry and stop on FCFS and enforce (L1368); the entry estimate and the structure stop
+  on the retest path (L2467); the V3 copy (L1588). The gate path uses a stored target instead (L2097). Evidence: the
+  lines named.
+- **P01-S124** | FACT, HISTORICAL, INTERPRETATION | FACT: Formula B, at fill time and on retries: `calc_tgt_price` in
+  A10. At an entry fill: `calc_tgt_price(direction, entry_price=avg_fill_price, sl_price=fill_entry.sl_price,
+  rr_ratio=self._resolve_fill_rr(fill_entry.tgt_risk_reward, ...))` (`orders/order_placer.py` L2872-2879 limit triple,
+  L3166-3173 CO, L3565-3572 exit retry); in the TGT retry, with the trade row's `entry_actual_price`, `sl_initial` and
+  `tgt_risk_reward_applied` (L2706-2722), falling back to `tgt_initial` (L2723-2724). The fill entry's `sl_price`,
+  `tgt_price` and `tgt_risk_reward` are set from `place()`'s arguments (L1601-1606); the processor passes the
+  strategy's `tgt_risk_reward` (L1459, L2265, L2560; `getattr` default `None`). `_resolve_fill_rr` returns that ratio
+  when positive, else the constructor's `_rr_ratio` with a WARNING (L4153-4178); `rr_ratio` defaults to 2.0 (L571,
+  L616). INTERPRETATION: `main.py` constructs `OrderPlacer` without an `rr_ratio` argument (L3061-3087), so the
+  fallback is 2.0. HISTORICAL: "FIX-013: Recalculate TGT from actual fill price to preserve R:R. SL stays anchored to
+  original strategy level." (L2870-2871; the CO variant L3164-3165). FACT: Formula B has no method switch and no
+  minimum-distance guard (P01-S022). A10 owns these calls and their sequence (D-44 P5). Evidence: the lines named.
+- **P01-S125** | FACT | `_compute_tgt` (`orders/order_placer.py` L4387-4389) is `calc_tgt_price(side, entry_price,
+  sl_price, self._rr_ratio)`, used only when `place()` receives `tgt_price` `None` (L933-935); the processor passes a
+  target on all three paths (L1456, L2261, L2558), the gate path's being the stored value (L2097), so `_compute_tgt` is
+  not reached from them. Evidence: the lines named.
+- **P01-S126** | INTERPRETATION | Differences between A and B: (a) for a FIXED_PCT strategy A gives `entry * (1 +
+  tgt_pct)` (LONG) while B gives `fill + abs(fill - SL) * tgt_risk_reward`; every strategy carries a `tgt_risk_reward`
+  (schema default 2.0, required above 0, `strategies/schema.py` L95, L229-234), so a FIXED_PCT strategy's fill-time
+  target follows a ratio that its target method does not use; (b) for RISK_REWARD (all 16 committed files, ratio 1.5)
+  both use the same formula and ratio on different bases, A on the derived entry and B on the actual fill with the
+  same stop, so for a LONG with both above the stop B minus A equals (fill minus derived entry) times (1 + ratio), 2.5
+  times the entry difference at 1.5; (c) the `tgt_min_pct` guard applies to A only; (d) for an ATR target under WARN, A
+  uses the FIXED_PCT fallback while B uses RISK_REWARD. A10 logs the difference between its fill-time target and the
+  signal-time target (`orders/order_placer.py` L2880-2881 and the INFO log that follows). Evidence: P01-S074, P01-S076,
+  P01-S124.
+- **P01-S127** | FACT, HISTORICAL, INTERPRETATION | FACT: the shadow tracker (A11) holds a third derivation,
+  `_derive_sl_tgt_from_strategy` (`orders/shadow_tracker.py` L813-861): it maps ATR to FIXED_PCT without a HALT mode,
+  has no ZERO_SL reject, no gap buffer and no `tgt_min_pct` guard, uses `sl = entry_price` for an unknown stop method
+  and twice the stop distance for an unknown target method (L824-859). HISTORICAL: its docstring says it "Mirrors
+  signal_processor._derive_prices and _derive_target logic" (L821-822). FACT: it runs only when the tracker holds
+  `strategies` (L666-668; the inning-1 recalculation likewise, L327), and `main.py` L2946-2958 constructs the tracker
+  without them (A02 T-14's A11 row records the same). INTERPRETATION: under the committed wiring this derivation and
+  the tracker's `calc_tgt_price` call at L330 are not reached. A11's. Evidence: the lines named.
+- **P01-S128** | FACT, INTERPRETATION | FACT: against the module docstring's "Single source of truth for SL and target
+  price calculations" (P01-S003): the signal-time derivation writes its own FIXED_PCT stop and FIXED_PCT and
+  RISK_REWARD targets inline (`signals/signal_processor.py` L1836-1839, L1924-1936); the shadow tracker writes its
+  FIXED_PCT target inline (`orders/shadow_tracker.py` L848-853); the kill switch has its own marketable-exit formula
+  (P01-S028). INTERPRETATION: the single-source claim holds for `calc_tgt_price`'s callers in A10 and A11 and for
+  `calc_sl_price`'s single caller, not for the signal-time prices that size, reserve and place the trade. Evidence:
+  the lines named.
+
 <!-- DRAFT-END -->

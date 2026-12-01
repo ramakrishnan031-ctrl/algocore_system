@@ -225,4 +225,72 @@ Helper working file under the D-44 working method; not a project record. The che
   L229-234; `tgt_pct` has no field validator (grep).
 - **P01-S075** | CONFIRMED | L1937-1941; schema L206-213.
 
+### Block 4: P01-S076 to P01-S100 (sections 3 to 5)
+
+- **P01-S076** | CONFIRMED | L1943-1951 (strict `<`; reason to 5 decimals with method, entry and target); L225
+  (`float(tgt_min_pct)`); constructor default 0.003 at L178.
+- **P01-S077** | CONFIRMED | The guard is on `abs(tgt_price - entry) / entry` only (L1945); no field validator on
+  `tgt_pct` and the cross-field rule covers FIXED_PCT only (schema L94, L322-326); a FIXED_PCT SHORT with `tgt_pct` of 1 or
+  more gives `entry * (1 - tgt_pct)` <= 0 with a distance ratio >= 1, which passes. Committed files: all RISK_REWARD,
+  `tgt_pct: 0.0` (16 of 16, read).
+- **P01-S078** | CONFIRMED | L1953; checks at L1915-1916, L1938-1939, L1946-1947; status form at L1201, L1662, L2598.
+- **P01-S079** | CONFIRMED | Reading with IEEE semantics, checked by calculator: NaN entry fails `entry > 0`, guard skipped,
+  NaN target; infinite entry and stop give `abs(inf - inf)` = NaN, target NaN, guard comparison false, NaN returned.
+- **P01-S080** | CONFIRMED | `_admit_and_place`: in-flight increment L1302-1305, portfolio lock L1307-1344 (cap L1311,
+  direction rule L1312-1313, approval L1315-1325, reserve L1327-1340), no-placer return L1351-1363, target L1368, alert
+  L1371-1380, placement L1446-1460; retest L2454-2465, L2467, L2469-2472, L2474-2501; V3 L1587-1590; gate L2097. Release on
+  reject: L1188-1191 and L1213-1217; `admit_prepared` L1673-1677. The release routing is attributed to A06 (D-44 P1).
+- **P01-S081** | CONFIRMED | Docstring L2380-2381 quoted correctly; L2467; FIXED_PCT branch L1924-1929 ignores `sl`.
+- **P01-S082** | CONFIRMED | L1578-1603; L1588; L1594-1596; docstring L1584-1585 quoted correctly; the V3 hook (L1136-1143)
+  precedes the allocator hand-off (L1147-1160), so on enforce the V3 copy is built at prepare time.
+- **P01-S083** | CONFIRMED | Order L1028-1030, L1034-1035, L1042-1056, L1081-1106, L1111-1121; guard L1082; constructor
+  argument L190, stored L234; `main.py` L3616 `quote_fn=broker_adapter.get_quote`.
+- **P01-S084** | CONFIRMED | L1083-1091 as stated; comment L1066-1070 (D1) quoted correctly.
+- **P01-S085** | CONFIRMED | L1092-1106 as stated; `_reanchored` set False at L1081 and True at L1101; comment
+  L1078-1080; `_AdmitCtx.reanchored` L117-120; copied at L1180.
+- **P01-S086** | CONFIRMED | The second call (L1098-1100) uses the same `now` (L910); the only price-dependent reject of
+  `_derive_prices` is the entry <= 0 reject (L1786), unreachable for a positive live price and an offset in [0, 1); the
+  other rejects depend on the strategy and the mode only and would have fired in the first call.
+- **P01-S087** | CORRECTED (minor: the shadow candidate) | `trigger_price` is unchanged and goes to the placer (L1457),
+  the evidence record (L1435) and the V3 build (L1141, L1596): CONFIRMED; comment L1075-1077 quoted correctly. Correct
+  fact for the allocator: the trigger is held only in the enforce payload (`AdmitPayload.trigger_price`, built at
+  L1634-1638 when `with_payload=True`, L1154-1158). On shadow (L1164-1168, `with_payload=False`) `_build_candidate`
+  receives the trigger but returns a `ScoredCandidate` with no price field (L1639-1644; `allocation/models.py` L45-55,
+  `payload` None); only `triggered_at` is used, as `triggered_epoch` (L1628-1631).
+- **P01-S088** | CONFIRMED | No deviation bound, quote-age test or screening re-check in L1081-1106; A07 RP-09 records the
+  missing repeat and Rama's RS-25 statement (24-Nov-2026), A07's record unchanged.
+- **P01-S089** | CONFIRMED | L1092: `bool(nan)` is true and `nan > 0` false, so the stale basis and the "unavailable"
+  WARNING (L1102-1106); an infinite price passes; 0 or less keeps the stale basis.
+- **P01-S090** | CONFIRMED | L1045-1046 (trigger-derived entry and stop), return L1056; comment L1071-1072 quoted
+  correctly.
+- **P01-S091** | CONFIRMED | L1082; comment L1074-1075; grep finds no `.add(` call on an entry gate in non-test code except
+  the docstring example `screening/entry_gate.py` L103; processor comment L2236-2238 quoted correctly; no other
+  `pullback_wait` reference in `signals/signal_processor.py` (L1060 comment, L1082 only); A07 EG-01 (ISSUE) records the
+  same.
+- **P01-S092** | CORRECTED (minor: the shadow candidate) | The consumers on FCFS are CONFIRMED (sizer L1112-1121; V3
+  L1138-1141; enforce candidate L1154-1158; `_admit_and_place` L1182-1187, using the values at L1328-1331, L1368,
+  L1371-1380, L1436-1441, L1446-1460, L1550-1561); comment L1061-1065 quoted correctly. Correct fact: on shadow
+  (L1164-1168) the entry and stop are passed to `_build_candidate` but the returned candidate holds neither (no payload,
+  L1632-1638; fields L1639-1644; `allocation/models.py` L45-55); it holds `margin_required` from the sizing (L1643), which
+  was computed on them.
+- **P01-S093** | CONFIRMED | The ten files with `pullback_wait_enabled: false` are as listed (read in all 16 files);
+  `pb01_breakout_retest.yaml` L30 `enabled: false`.
+- **P01-S094** | CONFIRMED | Comment L2432-2434 quoted correctly; L2435-2444 as stated.
+- **P01-S095** | CONFIRMED | `/ 100.0` at L2438, L2441; constructor default 0.2 with its comment (L188); `float()` without
+  validation (L232); `main.py` L3610 passes `_sr_cfg.sl_buffer_pct` (`_sr_cfg = app_config.system.sr_detector`, `main.py`
+  L3421); committed 0.2 at `config/system_config.yaml` L540 with the comment quoted; A08 RT-32 (MATCH, A08's side). Note:
+  the loader has no validator on this key either (section 3, O-02).
+- **P01-S096** | CONFIRMED | L2446-2452; status L2598.
+- **P01-S097** | CONFIRMED | L2432-2467 read: no call of `_derive_prices`, no read of `entry_method` or
+  `entry_offset_pct`, so none of the listed rules applies.
+- **P01-S098** | CONFIRMED | L2454-2459, L2467, L2469-2472, L2491-2493, L2514-2517, L2547-2548, L2553-2562, L2588-2592.
+- **P01-S099** | CONFIRMED | L2642-2657 as stated; docstring L2643 and comment L2646-2649 quoted correctly; L2659-2661 is
+  the next section header.
+- **P01-S100** | CORRECTED (minor: an equivalence stated too narrowly) | Silent fallback when the quote returns nothing;
+  only an exception is logged (L2650-2657): CONFIRMED. The arithmetic is CONFIRMED: with the fallback, a LONG passes when
+  `band_high > band_low x 0.998` and a SHORT when `band_low < band_high x 1.002` (L2437-2452). Correct fact: these
+  conditions are wider than "a band whose high is not below its low": they hold for every band with high >= low and also
+  for a band whose high lies up to 0.2 % below its low (for example low 100, high 99.9: LONG stop 99.8, estimate 99.9,
+  passes). So, on the fallback, the reject cannot fire for any well-formed band with positive edges.
+
 <!-- CHECK-CONTINUES -->

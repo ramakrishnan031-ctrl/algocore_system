@@ -1,0 +1,108 @@
+# A09 P02 — THE POSITION SIZER — CHECK (checker helper output, working material)
+
+- **Status:** temporary fieldwork check for Phase 1 topic A09, part P02 (D-44 working method). Not a project record;
+  kept on the temporary branch `wip/a09-fieldwork` only. Written by the P02 CHECK helper, started 01-Dec-2026 12:47
+  IST. No project decision is made here; ownership and classification are left to Claude (the lead).
+- **Checked:** `P02/A09_P02_POSITION_SIZER_DRAFT.md`, statements P02-S001 to P02-S188 (the draft was not edited).
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local
+  read-only clone, shallow, one commit; confirmed with `git rev-parse HEAD`). Project records:
+  `algocore_system`, branch `main`, read only (D-44; the A01 to A08 AUDITs and RECONCILED TOPIC RECORDS).
+- **Method:** every statement was checked against the cited baseline lines with Read, grep, sed, awk and `git grep`
+  (with the mandatory exclusions). No legacy file was run, imported, tested or installed; no endpoint was contacted.
+  Worked numbers were re-derived by reading the code and by plain arithmetic (by hand or with plain Python numbers
+  outside the legacy code, never by calling legacy code). Where a draft statement depends on executing legacy code,
+  it is flagged (none found; see the point (a) notes).
+- **Verdicts:** CONFIRMED (the statement and its evidence hold; minor notes may be added); CORRECTED (part of the
+  statement is wrong or incomplete: the correct fact and the baseline lines are given); NOT SUPPORTED (the cited
+  evidence does not support the statement). "Note" lines add precision without changing the verdict.
+
+---
+
+## Block 1 — P02-S001 to P02-S025
+
+**P02-S001** — CONFIRMED. 822 lines (`wc -l`); docstring L1 to L33 with PS1 to PS13 (L10 to L25) and five "does
+NOT do" bullets (L28 to L32), quotes exact (the first quote is an elided form of L5 to L7).
+
+**P02-S002** — CONFIRMED. L36 to L43 as stated; `grep -n field` gives only L37 (the import) and L715 (comment "the
+log field"). Note: L34 also holds `from __future__ import annotations`, not listed by the draft.
+
+**P02-S003** — CONFIRMED. L49 to L62 exactly (`_VALID_SIDES` L56).
+
+**P02-S004** — CONFIRMED. L69 to L101: `@dataclass(frozen=True)`, eight fields in that order, no defaults.
+
+**P02-S005** — CONFIRMED. L71 to L93; quotes match (the "never mixed" fragment is from "they are never mixed",
+L86; the ZERO_MULTIPLIER quote is elided from L88 to L90).
+
+**P02-S006** — CONFIRMED. All eight failure returns (L441, L474, L530, L592, L669, L696, L738, L770) set
+`success=False, qty=0, margin_required=0.0, risk_amount=0.0, bucket=bucket`; success L800 with L781 to L782.
+
+**P02-S007** — CONFIRMED. L77, L492, L493, L781. The interpretation holds: the three call sites pass seven
+positional arguments (symbol to lot_size) and `perf_weight` by keyword, so `entry_offset_pct` (eighth parameter,
+L263) keeps 0.0 (`signals/signal_processor.py` L1112 to L1121, L2108 to L2117, L2455 to L2459).
+
+**P02-S008** — CONFIRMED. `grep 'constraint="'` and `grep 'constraint = "'` give exactly the eleven values at the
+lines stated (L447, L480, L675, L505, L507, L512, L598, L615, L628, L702, L744, L776); docstring list L80 to L90 has
+five.
+
+**P02-S009** — CORRECTED (minor wording). The lists of success and failure codes are right (the four post-multiplier
+failure returns hard-code their constraint, L675, L702, L744, L776, so `MULTIPLIER` and `FLAT` occur only on
+success). But "only `success` tells them apart" is too narrow: `qty` (0 on failure, at least 1 on success, L533 and
+L802) and the reason text (the zero exit's "qty=0: {constraint} exhausted ...", L525 to L529, against the success
+text, L788 to L798) also distinguish them. Correct fact: the `constraint` value alone does not distinguish success
+from failure for CAPITAL, RISK and CONCENTRATION; `success` (or `qty`, or the reason) does. The callers test
+`success` (`signals/signal_processor.py` L1127, L2123, L2464).
+
+**P02-S010** — CONFIRMED. L453, L486, L515 to L521 with L538, L566 to L574, L614 to L620, L629 to L636, L784 to
+L785. Note: the ZERO_MULTIPLIER return gets only L566 to L574 (it returns at L592 before L634 to L636), as the table
+in P02-S080 shows.
+
+**P02-S011** — CONFIRMED. Every return's reason is a non-empty f-string (L448 to L452, L481 to L485, L525 to L529,
+L575 to L580, L676 to L682, L691 to L695, L745 to L750, L756 to L769, L788 to L798); docstring L91.
+
+**P02-S012** — CONFIRMED. L112, L113, L119, L124 within L108 to L133.
+
+**P02-S013** — CONFIRMED. L135 to L181, every parameter and default as stated.
+
+**P02-S014** — CONFIRMED. Quotes at L139 to L141, L146, L149 to L153, L155 to L158. Note (see omission O-01): the
+comment's claim "None of these can ENLARGE a position ... it never sizes bigger than the three policy limits above
+allow" is recorded by the draft as a quotation only; the code contradicts it for `tier_multipliers` (a weight above
+1.0 lifts `tiered_qty` above the risk and concentration rungs, up to 2x `raw_qty`, L602 to L605; the code's own
+BUG-NI18 comment says so, L606 to L607).
+
+**P02-S015** — CORRECTED. The HISTORICAL part and the conclusion hold (the only non-test code construction is
+`main.py` L2840, all by keyword; 33 test-file lines contain `PositionSizer(`, confirmed by `git grep` with the
+mandatory exclusions). But the non-test matches other than `main.py` L2840 are five, not two: the docstring lines
+`capital/position_sizer.py` L12 and L116, and three documentation lines, `docs/audit/integrity_audit_2026.md` L953,
+`docs/web_claude/01_module_instructions/module_16_position_sizer.txt` L33 and
+`docs/web_claude/01_module_instructions/module_34_main.txt` L116 (text, not code). A search restricted to `*.py`
+gives only L12, L116 and `main.py` L2840.
+
+**P02-S016** — CONFIRMED. L182 to L209: all eighteen arguments stored; copies L183 and L187; handles L203 to L205.
+
+**P02-S017** — CONFIRMED. L210 to L214 is the only check in L182 to L214. Note: the check runs after the three
+telemetry handles are resolved (L203 to L205), so a constructor that raises has already marked the three units
+constructed (`core/effect_telemetry.py` L113); not reachable in the `main.py` build at a configuration that loads
+(P02-S130).
+
+**P02-S018** — CONFIRMED. L187 (`or`), L520 and L542 (`.get(score_tier, 1.0)`), L388 and L409
+(`.get(intent, 1.0)`); `main.py` L2678 to L2683 (four keys) and L2846 to L2850 (three keys). Note: a non-empty map
+lacking MEDIUM or LOW would size that tier at 1.0, above its default weight (direct construction only).
+
+**P02-S019** — CONFIRMED. L216 to L243; event name, extra keys, message and the docstring quote match.
+
+**P02-S020** — CONFIRMED. L374 to L384; constructor comment L169 to L177 quoted correctly.
+
+**P02-S021** — CONFIRMED. L361 to L373. Note: the code's words are "SILENTLY INHERITED" (L369); the draft quotes the
+prefix "SILENTLY INHERIT".
+
+**P02-S022** — CONFIRMED. L245 to L252.
+
+**P02-S023** — CONFIRMED. L247 says "eight return sites"; `grep -n "return SizingResult("` gives nine, at L441, L474,
+L530, L592, L669, L696, L738, L770, L800.
+
+**P02-S024** — CONFIRMED. L254 to L285. Note: the docstring's Args list (L287 to L298) also omits `perf_weight`.
+
+**P02-S025** — CONFIRMED. L291, L300 to L305, L429 to L454, L238 to L242. Note: the Raises text names "invalid
+entry_price" but not an invalid `sl_price`, which also raises (L324 to L327).
+
+<!-- END OF BLOCK 1 -->

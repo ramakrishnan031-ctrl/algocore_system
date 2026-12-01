@@ -33,7 +33,8 @@
   treatments and statuses are unchanged; A01-12's history stays OPEN and is neither asked nor answered here; A04-20's
   history stays OPEN. No V2 design, no recommendation.
 - Checked parts used for context (the CHECK governs where it corrects): P01 to P04 (`A09_P0n_CHECK.md`).
-  Cross-references name their statement IDs; "P04 CHECK O-0n" names an omission recorded by the P04 checker.
+  Cross-references name their statement IDs; an omission recorded by the P04 checker is named by the statement added
+  for it in the P04 evidence file (P04-S137 to P04-S143, "added at the P04 check").
 
 ## 1. `initialize` and the start-up seed (interface)
 

@@ -707,3 +707,525 @@ changed and nothing here treats them as handed off. "Context only" means no A09-
   record's line L103 is right (P06-S127 (a), CONFIRMED in the P06 CHECK). Evidence: the lines named.
 
 <!-- END OF SECTION 3 -->
+
+## 4. Intent sources for the AUDIT (collected; not compared)
+
+Collected only: no source is compared with the code here, no conflict is resolved and nothing is classified; the AUDIT
+compares them (Document 08). Every legacy text is HISTORICAL (its truth is not assumed); a legacy text that attributes a
+decision to Rama is the legacy's attribution, not a project decision. Dates are those the source gives (a file name, a
+header, a dated label in a comment) or that an approved record gives; "no date" where neither does. Tests are stated
+expectations only: they were read as text, never run.
+
+- **P07-S037** | FACT | Method. Four searches, all read-only: (1) the A09 code (the eight `capital/` files,
+  `orders/price_math.py` and the A09 ranges of `signals/signal_processor.py`) for module docstrings with requirement
+  IDs and for comment or docstring lines carrying a dated or labelled change tag (FIX-, BUG-, NI-, M-C, BL-, H-, C.,
+  "Wave-", "BUILD", "TICK", "Diary", "SLICE", "PHASE-", a date); (2) the 474 files under `docs/` and the root `.md`
+  files (`AGENTS.md`, `DEPLOYMENT.md`, `GEMINI.md`, `PATHS.md`, `README.md`, `UNPUSHED_LEDGER.md`) for 60 A09 names and
+  requirement-ID patterns (the class, module and function names of section 0, the A09 configuration keys, `fm_ledger`,
+  `PS1` to `PS13`, `RE1` to `RE18`, `FM1` to `FM20`, `DH1` to `DH4`, `PA1` to `PA10`, `INV1` to `INV10`, `SPW4`, `SPW5`),
+  followed by a reading of the primary design documents at the lines cited; (3) the approved A01 to A08 intent-sources
+  files and RECONCILED TOPIC RECORDS for entries and hand-off summaries tied to A09; (4) `tests/` for files that import
+  or construct A09 classes or call the processor's A09 functions. `AGENTS.md` was read as a legacy document only; no
+  personal detail from it is copied. Evidence: the scripts' output (working material, D-17).
+
+### 4.1 Code docstrings and comments in A09 code
+
+- **P07-S038** | FACT, HISTORICAL | The module docstrings that state requirements (HISTORICAL; lines at the baseline):
+  `capital/position_sizer.py` L1-33 (PS1 to PS13, L10-25, and five "does NOT do" bullets, L28-32; P02-S001);
+  `capital/risk_engine.py` L1-56 (RE1 to RE12, RE14, RE16 to RE18, L10-48; RE13 labels the `risk:` block of the YAML and
+  RE15 the store's risk helpers; five "does NOT do" bullets, L51-55; P03-S001 and its CHECK); `capital/fund_manager.py`
+  L1-75 (FM1 to FM20; P04 section 1.1); `capital/invariant.py` L1-44 (INV1 to INV10, with FM11; P05 section 5.1);
+  `capital/drift_handler.py` L1-51 (DH1 to DH6, with FM9 and FM19; P05 section 6.2); `capital/strategy_governor.py`
+  L1-10 (no requirement IDs; P06 section 1.1); `capital/performance_allocator.py` L1-19 (PA1 to PA10; P06 section 3.1);
+  `capital/shadow_engine.py` L1-20 (no requirement IDs; P06 section 4.1); `orders/price_math.py` L1-15 ("Single source of
+  truth", FIX-004; P01-S003); `signals/signal_processor.py` L32 (SPW4) and the docstrings of `_derive_prices`
+  (from L1748), `_derive_target` (from L1901), `_enforce_strategy_position_cap` (L745-759, H-7, Wave-5),
+  `_enforce_one_trade_per_symbol_direction` (L803-833, TICK 2) and `_retest_entry_estimate` (from L2642) (P01 sections 2
+  to 5; P03 section 6). Evidence: the lines named; `grep` for the ID patterns over L1-120 of each file.
+- **P07-S039** | FACT | Dated or labelled change comments in A09 code (script count of comment or docstring lines
+  carrying such a tag):
+  `capital/position_sizer.py`: 40 lines, tags 16-Jul-2026, 22-Aug-2026, 23-Aug-2026, BUG-NI17, BUG-NI18, BUILD 1, Diary #4, FIX-021, FIX-041, FIX-066, FIX-072, FIX-132, FIX-133, FIX-144, M-C6, NI-1, NI-5;
+  `capital/risk_engine.py`: 55 lines, tags 02-Jul, 16-Jul, 18-Jun, 2026-04-26, 2026-06-15, 2026-06-19, 22-Aug-2026, 23-Aug-2026, 27-Jul, 27-Jul-2026, BUG A, BUG-NI9, BUILD 1, FIX-018, FIX-019, FIX-035, FIX-181, FIX-183, FIX-185, H-7, NI-3, PHASE-3, SLICE2;
+  `capital/fund_manager.py`: 110 lines, tags 10-Aug, 10-Aug-2026, 2026-04-25, 2026-07-17, 24-Jun, BL-1, BL-2, BL-4, BL-5, BL-7, BL-9, BUILD 1, C.1, FIX-035, FIX-051, FIX-075, FIX-090, FIX-113, FIX-165, FIX-166, FIX-185, H-1, H-4, H-7, M-C1, M-C3, M-C5, M-C7, M-C8, M-O2, PHASE-3, SLICE2, Wave-5;
+  `capital/invariant.py`: 1 lines, tags FIX-005;
+  `capital/drift_handler.py`: 4 lines, tags BL-2, BL-3, H-1;
+  `capital/strategy_governor.py`: 3 lines, tags 04-Aug-2026, 24-Jun, FIX-130;
+  `capital/performance_allocator.py`: 1 lines, tags FIX-132;
+  `capital/shadow_engine.py`: 1 lines, tags FIX-135;
+  `orders/price_math.py`: 5 lines, tags 22-Jun, FIX-014, FIX-181, FIX-190, SLICE2;
+  `signals/signal_processor.py` (A09 ranges only): 20 lines, tags 09-Aug-2026, 2026-04-25, 27-Jul, 27-Jul-2026, BL-16, FIX-067, FIX-128, FIX-130, FIX-181, H-7, M-S1, TICK 2, Wave-5.
+  Their dates, where given, are the comments' own (for example "M-C6 (16-Jul-2026)", "BUG-NI18 (23-Aug-2026)",
+  "C.1 (2026-04-25)", the governor's "D3, 04-Aug-2026"); their truth is not assumed. Evidence: the script's output.
+- **P07-S040** | FACT | The part statements that already quote A09 docstrings or comments (text search: a statement
+  mentioning a docstring, comment, module text or header with a quotation), by part:
+  P01 (43): P01-S003 to P01-S004, P01-S006, P01-S008, P01-S013, P01-S016, P01-S020, P01-S024, P01-S026, P01-S029, P01-S031, P01-S033 to P01-S034, P01-S036, P01-S044, P01-S048, P01-S054 to P01-S055, P01-S057 to P01-S058, P01-S060, P01-S064, P01-S069, P01-S072, P01-S076, P01-S081 to P01-S082, P01-S084 to P01-S085, P01-S087, P01-S090 to P01-S092, P01-S094 to P01-S096, P01-S099, P01-S102, P01-S104 to P01-S105, P01-S120, P01-S127 to P01-S128;
+  P02 (40): P02-S001, P02-S005, P02-S012, P02-S014 to P02-S015, P02-S019 to P02-S021, P02-S023 to P02-S027, P02-S030, P02-S042, P02-S045, P02-S049, P02-S052, P02-S056, P02-S061 to P02-S063, P02-S065, P02-S068, P02-S072 to P02-S073, P02-S075, P02-S089, P02-S107, P02-S122, P02-S126, P02-S128, P02-S152, P02-S154, P02-S157, P02-S159, P02-S164, P02-S177, P02-S183, P02-S187;
+  P03 (46): P03-S001, P03-S003, P03-S005 to P03-S006, P03-S008, P03-S010 to P03-S011, P03-S013, P03-S016, P03-S018 to P03-S020, P03-S022, P03-S025 to P03-S028, P03-S032, P03-S035, P03-S041, P03-S043, P03-S046, P03-S049 to P03-S050, P03-S052, P03-S058, P03-S070, P03-S073 to P03-S075, P03-S085, P03-S091, P03-S094 to P03-S097, P03-S101, P03-S103, P03-S110 to P03-S111, P03-S116, P03-S119, P03-S122, P03-S128, P03-S139, P03-S144;
+  P04 (38): P04-S002, P04-S004 to P04-S005, P04-S010, P04-S012 to P04-S013, P04-S021, P04-S030, P04-S035, P04-S039, P04-S045, P04-S047, P04-S052, P04-S056, P04-S060, P04-S063 to P04-S064, P04-S068, P04-S073, P04-S076 to P04-S077, P04-S083, P04-S086, P04-S089 to P04-S093, P04-S095, P04-S097, P04-S100 to P04-S101, P04-S103 to P04-S104, P04-S110, P04-S119 to P04-S120, P04-S125;
+  P05 (24): P05-S004, P05-S009 to P05-S010, P05-S014 to P05-S015, P05-S019, P05-S027, P05-S030, P05-S033, P05-S039, P05-S043 to P05-S045, P05-S049 to P05-S050, P05-S053, P05-S057, P05-S059, P05-S062, P05-S064 to P05-S065, P05-S071, P05-S073, P05-S092;
+  P06 (36): P06-S001 to P06-S004, P06-S007, P06-S010 to P06-S011, P06-S013, P06-S019, P06-S027 to P06-S028, P06-S038, P06-S044, P06-S047, P06-S050 to P06-S052, P06-S061, P06-S063, P06-S065 to P06-S066, P06-S070 to P06-S071, P06-S073 to P06-S074, P06-S081, P06-S083, P06-S090, P06-S095, P06-S104, P06-S106, P06-S110, P06-S119 to P06-S121, P06-S123.
+  (227 statements in all.) Evidence: the parts' statements.
+
+### 4.2 Legacy documents
+
+- **P07-S041** | HISTORICAL | The primary A09 design and decision sources, read at the lines cited (all HISTORICAL):
+
+| Source | Lines | Date as given | A09 subject | Already cited by |
+|---|---|---|---|---|
+| `docs/web_claude/01_module_instructions/module_15_fund_manager.txt` | L1-266 (17 requirement lines) | no date in the file; the approved records date this instruction set to 2026-04-17 (`bcf03b5`): A07 IS-642 (module 16), A06 WA-06 (module 19), A07 EG-01 (module 31) | the fund manager's build instruction (FM IDs) | — |
+| `docs/web_claude/01_module_instructions/module_16_position_sizer.txt` | L1-166 (13 requirement lines; the tier input L46; PS5 L61-64) | as above (A07 IS-642: 2026-04-17, `bcf03b5`) | the sizer's build instruction (PS IDs) | A07 IS-642 |
+| `docs/web_claude/01_module_instructions/module_17_risk_engine.txt` | L1-230 (17 requirement lines) | as above | the risk engine's build instruction (RE IDs) | — |
+| `docs/web_claude/01_module_instructions/module_23_invariant.txt` | L1-195 (10 requirement lines) | as above | the capital invariant (INV IDs) | — |
+| `docs/web_claude/01_module_instructions/module_30_signal_processor_wiring.txt` | SPW4 L113-135; SPW5 L136 onward | 2026-04-17 (A07 XS-08, module 30) | `_derive_prices(trigger_price, strategy)` and `_derive_target(entry, sl, strategy)` as designed | A07 XS-08 (other lines) |
+| `docs/web_claude/01_module_instructions/module_20_signal_processor.txt`, `module_25_order_reconciler.txt`, `module_34_main.txt` | A09 hits L28-269; L8-353; L109-438 | as above | the processor's sizing and reservation steps; the reconciler's capital checks (A12's); the construction of the capital objects (A01's) | — |
+| `docs/locked_decisions.yaml` | meta L22-26 (`created: "2026-04-14"`, "LOCKED"); Q1 L187-193; P4 L270-277; P5 L278-283; P11a L317-323; P10 L404-411; OP-LM1 and the next block L626-662; EOD11 L1542-1552; INV1 to INV10 L1573-1715; RC8 L2278-2285; S7 L2690-2698; QS5 L2829-2843 | 2026-04-14 (meta) | `max_open_positions` "Default value: 10" (Q1); the caps enforced in the risk engine (P4, P5); the sizer's four layers with binding-layer logging (P10); the price-based pullback wait (P11a); release of the reservation on a last-mile kill switch (OP-LM1); the reservation lookup through `fm_ledger` (EOD11, FM6); the invariant (INV); G3 capital drift (RC8, A12's); SHORT stop arithmetic "inverted in position_sizer (PS10)" (S7); the tier passed to the sizer (QS5, PS5) | A02 IS-141 (Q1); A07 IS-623 (P11a) |
+| `docs/v2_design_spec.md` | A09 hits L87-882 | header 2026-04-14 | the consolidated design specification's capital, sizing and risk sections | — |
+| `docs/CONFIG_GUIDE.md` | A09 hits L35-809; Section 1 "Capital & Risk" L56-158 (daily loss L60, buckets L79, leverage L86, sizing L95-125, caps L126-148, tier weights L149-158); price buffers L233-240; drift handler L402-410; `strategy_circuit_breaker` L411-416 | header 2026-06-19 | the configuration guide's A09 keys | A02 IS-134, IS-140, IS-141; P06-S103 |
+| `docs/02_strategy_yaml_guide.md` | A09 hits L22-152 | no date | the strategy fields that drive entry, stop and target | — |
+| `docs/01_system_architecture.md` | L66-68, L82-89, L97-99 | 2026-06-03 (A07 XS-08) | the capital layer (fund manager "Double-entry capital accounting", buckets 70/30; drift handler "Monitors FundManager vs broker margins"); A09 checks described as screening | A07 XS-08; P07-S026 |
+| `docs/04_db_schema_reference.md` | A09 hits L5-367 | header 04-Aug-2026 | `fm_ledger` and the trade tables' capital columns; the rule for reservations with no terminating row (P04 CHECK O-05) | P04 CHECK O-05 |
+| `docs/foundation_engineering_rules.md` | L100-105 | origin 06-Aug-2026 (L105) | "THE CONCRETE INVARIANT (Rama's ...)": the sum of all reservations across both pipelines can never exceed real capital (L101; a legacy attribution) | A01 intent-sources exclusion note (L1072) |
+| `docs/decisions/01_e4_w10_pnl_contract.md` | L9-30 | header 19-Jul-2026 | the `pnl_delta` contract (the daily-loss input); status OPEN | A04 IS-110 |
+| `docs/decisions/02_d1_concentration_sizing.md` | L8-18 | header 18-Jul-2026 | the concentration cap; "OPEN — Rama's call" | A02 IS-147 |
+| `docs/decisions/06_performance_allocator.md` | L1-30 | header 19-Jul-2026 | wire the allocator or leave `perf_weight` at 1.0; OPEN | A02 IS-137, CD-17 |
+| `docs/decisions/10_entry_throttle_admission.md` | L12 | header 19-Jul-2026 | arrival order against ranked admission | A02 IS-147 |
+| `docs/decisions/11_absolute_kill_ladder.md` | L85-97; A09 hits L93-182 | header 28-Jul-2026 | the drift ladder's rupee thresholds ("Option A, LEAVE AS-IS", as the legacy records it) | A01 intent sources (B) L858; Open Issues A01-12 |
+| `docs/decisions/DESIGN_midnight_day_floor.md` | L1-103 | header 21-Jul-2026 | the M-C1 live seed and rehydrate hazard | — |
+| `docs/design/sizing/` (seven files) | `current_sizing_chain_06aug2026.md` L5-210 (live-margin claim L134-136); `tier_multiplier_measurement_06aug2026.md` L3-5, L58-70; `config_surface_review_06aug2026.md` L34-255; `delivery_config_surface_06aug2026.md` L5-516; `dependency_map_06aug2026.md` L19-186; `margin_calibration_07aug2026.md` L1-4 and following; `sizing_thread_conclusions_06aug2026.md` L12-456 | 06-Aug-2026 (six); 07-Aug-2026 (margin calibration) | the sizing chain, the tier multiplier, the delivery configuration surface, the intraday divisor | A04 CD-08; A07 XS-08, IS-644; P07-S027 |
+| `docs/design/b1_daily_loss_unrealized_mtm_design_02jul2026.md` | L10-89 | 02-Jul-2026 | the daily-loss unrealized MTM switch | — |
+| `docs/design/a1_e1_orphan_fix_design_02jul2026.md`, `a2_timeout_retry_design_02jul2026.md` | L41; capital lines L16-130 | 02-Jul-2026 (file names) | the adopted-entry recovery (the fund manager's adopted-entry methods); the reservation on a timeout | — |
+| `docs/design/f6_delivery_exit_predicate_design_06aug2026.md` | A09 hits L114-744 | 06-Aug-2026 | the delivery book's capital references | — |
+| `docs/v3/V3_STEP5_RISK_SIZING_GAPMAP.md`, `V3_STEP6_PORTFOLIO_ALLOCATOR_PLAN.md`, `V3_PHASE0_INVESTIGATION_GAP_ANALYSIS.md` | L5-69; L7-170; L12-110 | headers 12-Jul-2026, 12-Jul-2026, 11-Jul-2026 | the V3 risk and sizing gap map (the sizer's `sl_price` as an input); the allocator plan (A18's) | A05 IS-57; A08 IS-595 |
+| `docs/pending_skipped_items.txt` | L30-35, L42 | no date | `_INVARIANT_TOLERANCE` to be made configurable and its value changed | P04-S118 |
+| `docs/audit/rulings_1_2_verification_07aug2026.md` | L23-27, L127, L394, L705-744, L822 | 07-Aug-2026 | Ruling 2 and its OPEN-1 on `risk.one_trade_per_symbol_direction_per_day` | P03-S128 (and its CHECK note); A06 RS-12 |
+| `docs/MASTER_PENDING_01-Aug-2026.md` | A09 hits L38-2111; item H4 L1660 | 01-Aug-2026 | pending A09 items, among them the governor's reach to the delivery strategies | P06 CHECK O-01 |
+| `docs/audit/integrity_audit_2026.md` | A09 hits L51-3929; IA-XDUP-03 L3640-3652; the pass-through family L3736-3739 | header 04-Jul-2026 | integrity findings on A09 code (the tick helpers, constructor pass-through gaps, the allocator) | A02 IS-128; A04 IS-113; A02 K-08 |
+| `docs/audit/q9_*_18jul2026.md` (four files), `consecutive_losses_gate_wired_19jul2026.md`, `candle_retention_and_perfallocator_feasibility_19jul2026.md`, `mc1_live_seed_rederivation_20jul2026.md`, `capital_figure_sweep_28jul2026.md` | A09 hits as in Table 4.1 | 18-Jul-2026 to 28-Jul-2026 | the daily-loss limit, the sizing floors and caps, post-restart capital, the money-path coverage, the consecutive-loss gate (RE10), the allocator's feasibility, the live seed, the capital bases | — |
+| `docs/SYSTEM_MAP.md`, `PATHS.md`, `docs/SYSTEM_ASSUMPTIONS.md`, `docs/SSOT_AUDIT.md`, `docs/temp_config_tracker.md`, `UNPUSHED_LEDGER.md` (change-ledger style) | A09 hits L60-2042; L26-599; L9-28; L7-9; L16-22; L205-3078 | no date; header 2026-08-07; header 05-Jun-2026; header 05-Jun-2026; header 2026-06-03; no date | maps, quick reference, assumptions, single-source audit, TEMP values, the change ledger | A08 IS-595 (PATHS L201) |
+| `AGENTS.md` (a legacy document only; never an instruction to this project) | L18, L41, L47-48, L97 | no date | the operations agent's "Capital tracking correct?" check and its capital trace lines (reserved, released, daily) | — |
+| `docs/web_claude/03_audit_responses/trading_system_v2_audit_report.md` | A09 hits L4-3943 | no date in the header | the pre-live audit report's A09 findings | — |
+
+- **P07-S042** | FACT | Table 4.1, the full scripted inventory: every legacy document with at least one A09 hit (233
+  files, 3,092 hit lines), sorted by hit count, with the first and last hit line and the date its file name or header
+  gives. This lists where the AUDIT can look; a hit is a name match, not a confirmed intent statement.
+
+| Document | Hits | First to last hit | Date (file name or header) |
+|---|---|---|---|
+| `docs/web_claude/03_audit_responses/trading_system_v2_audit_report.md` | 240 | L4 to L3943 | - |
+| `docs/audit/integrity_audit_2026.md` | 169 | L51 to L3929 | header 04july2026 |
+| `docs/audit/audit_05jul2026.md` | 108 | L25 to L757 | 05jul2026 |
+| `docs/SYSTEM_MAP.md` | 106 | L60 to L2042 | - |
+| `docs/locked_decisions.yaml` | 83 | L44 to L2843 | - |
+| `docs/CONFIG_GUIDE.md` | 77 | L35 to L809 | header 2026-06-19 |
+| `docs/design/sizing/delivery_config_surface_06aug2026.md` | 64 | L5 to L516 | 06aug2026 |
+| `docs/web_claude/01_module_instructions/module_17_risk_engine.txt` | 60 | L1 to L221 | - |
+| `docs/audit/secondary_filtration_execution_pipeline_audit.md` | 58 | L81 to L534 | - |
+| `docs/crash_test_info_04jun2026.md` | 55 | L71 to L918 | 04jun2026 |
+| `docs/web_claude/01_module_instructions/module_15_fund_manager.txt` | 55 | L1 to L266 | - |
+| `docs/MASTER_PENDING_01-Aug-2026.md` | 54 | L38 to L2111 | 01-Aug-2026 |
+| `docs/web_claude/07_crash_test/03_detailed_scenarios.md` | 52 | L27 to L1562 | header 04-Jun-2026 |
+| `docs/audit/item4_partA_inventory_survey_05aug2026.md` | 51 | L72 to L546 | 05aug2026 |
+| `docs/audit/q9_batch4_sizing_floors_caps_18jul2026.md` | 46 | L13 to L472 | 18jul2026 |
+| `docs/architectural_audit_2026-06-01.md` | 43 | L14 to L477 | 2026-06-01 |
+| `docs/web_claude/01_module_instructions/module_16_position_sizer.txt` | 40 | L1 to L136 | - |
+| `PATHS.md` | 39 | L26 to L599 | header 2026-08-07 |
+| `docs/design/sizing/config_surface_review_06aug2026.md` | 36 | L34 to L255 | 06aug2026 |
+| `docs/audit/rulings_1_2_verification_07aug2026.md` | 35 | L8 to L725 | 07aug2026 |
+| `docs/design/f6_delivery_exit_predicate_design_06aug2026.md` | 33 | L114 to L744 | 06aug2026 |
+| `docs/web_claude/01_module_instructions/module_23_invariant.txt` | 32 | L2 to L175 | - |
+| `docs/v2_design_spec.md` | 31 | L87 to L882 | header 2026-04-14 |
+| `docs/web_claude/00_source_documents/v2_design_spec.md` | 31 | L87 to L882 | header 2026-04-14 |
+| `docs/audit/q9_money_path_coverage_map_18jul2026.md` | 29 | L40 to L170 | 18jul2026 |
+| `docs/audit/e4_investigation_17jul2026.md` | 27 | L32 to L259 | 17jul2026 |
+| `docs/audit/candle_retention_and_perfallocator_feasibility_19jul2026.md` | 26 | L1 to L241 | 19jul2026 |
+| `docs/campaign_practices.md` | 26 | L309 to L1796 | header 02-Aug-2026 |
+| `docs/audit/HANDOFF_05-Aug-EVENING.md` | 24 | L18 to L1132 | header 05-Aug-2026 |
+| `docs/04_db_schema_reference.md` | 23 | L5 to L367 | header 04-Aug-2026 |
+| `docs/audit/ledger_3a_9_5_step1_03aug2026.md` | 23 | L153 to L732 | 03aug2026 |
+| `docs/audit/mc5_mc6_testmain_16jul2026.md` | 23 | L56 to L211 | 16jul2026 |
+| `docs/audit/boot_path_pair_design_20jul2026.md` | 22 | L40 to L368 | 20jul2026 |
+| `docs/audit/q9_batch5_post_restart_capital_18jul2026.md` | 22 | L47 to L399 | 18jul2026 |
+| `docs/audit/mc1_live_seed_rederivation_20jul2026.md` | 21 | L49 to L250 | 20jul2026 |
+| `docs/web_claude/03_audit_responses/deep_system_audit_2026-04-24_closure.md` | 21 | L33 to L220 | 2026-04-24 |
+| `docs/design/sizing/current_sizing_chain_06aug2026.md` | 20 | L5 to L210 | 06aug2026 |
+| `UNPUSHED_LEDGER.md` | 19 | L205 to L3078 | - |
+| `docs/audit/capital_figure_sweep_28jul2026.md` | 19 | L10 to L112 | 28jul2026 |
+| `docs/audit/capital_snapshot_verify_2026-07-25.md` | 19 | L3 to L156 | 2026-07-25 |
+| `docs/audit/consecutive_losses_gate_wired_19jul2026.md` | 19 | L1 to L392 | 19jul2026 |
+| `docs/audit/effect_verification_contract_01aug2026.md` | 19 | L47 to L173 | 01aug2026 |
+| `docs/v3/V3_PHASE0_INVESTIGATION_GAP_ANALYSIS.md` | 19 | L12 to L110 | header 11-Jul-2026 |
+| `docs/audit/q9_batch1_daily_loss_wired_18jul2026.md` | 18 | L16 to L163 | 18jul2026 |
+| `docs/decisions/DESIGN_midnight_day_floor.md` | 18 | L1 to L103 | header 21-Jul-2026 |
+| `docs/design/sizing/dependency_map_06aug2026.md` | 18 | L19 to L186 | 06aug2026 |
+| `docs/v3/V3_STEP5_RISK_SIZING_GAPMAP.md` | 18 | L5 to L69 | header 12-Jul-2026 |
+| `docs/web_claude/07_crash_test/01_framework_bible.md` | 18 | L28 to L570 | header 04-Jun-2026 |
+| `docs/audit/f1_trades_sector_16jul2026.md` | 17 | L8 to L165 | 16jul2026 |
+| `docs/audit/mc_cluster_investigation_16jul2026.md` | 17 | L38 to L123 | 16jul2026 |
+| `docs/audit/e4_w10_done_17jul2026.md` | 16 | L19 to L277 | 17jul2026 |
+| `docs/web_claude/03_audit_responses/extra_findings.md` | 16 | L47 to L228 | - |
+| `docs/audit/b1_midnight_floor_deploy_21jul2026.md` | 15 | L3 to L127 | 21jul2026 |
+| `docs/audit/daily_report_redesign_phase0_data_audit_30jun2026.md` | 15 | L40 to L237 | 30jun2026 |
+| `docs/audit/db_schema_review_15jun2026.md` | 15 | L24 to L217 | 15jun2026 |
+| `docs/audit/live_seed_mc1_wired_18jul2026.md` | 15 | L39 to L314 | 18jul2026 |
+| `docs/design/sizing/sizing_thread_conclusions_06aug2026.md` | 15 | L12 to L456 | 06aug2026 |
+| `docs/web_claude/00_source_documents/locked_decisions.yaml` | 15 | L44 to L384 | - |
+| `docs/web_claude/03_audit_responses/full_system_audit_2026-04-26.md` | 15 | L184 to L290 | 2026-04-26 |
+| `docs/report_data_contract.md` | 14 | L46 to L401 | - |
+| `docs/v3/V3_STEP6_PORTFOLIO_ALLOCATOR_PLAN.md` | 14 | L7 to L170 | header 12-Jul-2026 |
+| `docs/web_claude/01_module_instructions/module_25_order_reconciler.txt` | 14 | L8 to L353 | - |
+| `docs/audit/MONDAY_POST_SESSION_CHECKLIST.md` | 13 | L26 to L260 | header 19-Jul-2026 |
+| `docs/audit/daily_report_ledger_order_25jul2026.md` | 13 | L1 to L84 | 25jul2026 |
+| `docs/audit/system_flow_review_15jun2026.md` | 13 | L38 to L101 | 15jun2026 |
+| `docs/audit/system_security_audit_02jul2026.md` | 13 | L18 to L181 | 02jul2026 |
+| `docs/chatgpt_project_clarification.md` | 13 | L105 to L288 | header 2026-07-10 |
+| `docs/decisions/06_performance_allocator.md` | 13 | L1 to L30 | header 19-Jul-2026 |
+| `docs/web_claude/01_module_instructions/module_20_signal_processor.txt` | 13 | L28 to L269 | - |
+| `docs/web_claude/01_module_instructions/module_34_main.txt` | 13 | L109 to L438 | - |
+| `docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md` | 12 | L14 to L334 | 22jul2026 |
+| `docs/gui_project/G0_BACKEND_INVESTIGATION_REPORT.md` | 12 | L50 to L249 | header 2026-07-02 |
+| `docs/web_claude/03_audit_responses/mega_memory_and_fix_plan.txt` | 12 | L57 to L345 | - |
+| `docs/audit/full_system_audit_04july2026.md` | 11 | L39 to L212 | 04july2026 |
+| `docs/design/sizing/tier_multiplier_measurement_06aug2026.md` | 11 | L39 to L235 | 06aug2026 |
+| `docs/02_strategy_yaml_guide.md` | 10 | L22 to L152 | - |
+| `docs/audit/THURSDAY_CONTINGENCY_06-Aug-2026.md` | 10 | L75 to L316 | 06-Aug-2026 |
+| `docs/audit/masking_premise_sweep_19jul2026.md` | 10 | L3 to L72 | 19jul2026 |
+| `docs/audit/q9_batch3_capital_invariant_18jul2026.md` | 10 | L27 to L121 | 18jul2026 |
+| `docs/web_claude/02_phase_instructions/consolidated_pre_phase_c.txt` | 10 | L165 to L510 | - |
+| `docs/web_claude/03_audit_responses/deep_system_audit_2026-04-25.md` | 10 | L53 to L150 | 2026-04-25 |
+| `docs/web_claude/03_audit_responses/full_audit_raw_dump.txt` | 10 | L107 to L447 | - |
+| `docs/web_claude/07_crash_test/02_scenario_catalog.md` | 10 | L77 to L987 | header 04-Jun-2026 |
+| `docs/audit/e4_w10_outcome_impact_19jul2026.md` | 9 | L17 to L95 | 19jul2026 |
+| `docs/audit/q9_coverage_matrix_final_18jul2026.md` | 9 | L24 to L75 | 18jul2026 |
+| `docs/web_claude/01_module_instructions/module_27_strategies.txt` | 9 | L43 to L219 | - |
+| `docs/web_claude/01_module_instructions/module_30_signal_processor_wiring.txt` | 9 | L43 to L137 | - |
+| `docs/audit/monday_post_session_results_20jul2026.md` | 8 | L63 to L384 | 20jul2026 |
+| `docs/audit/reconciliation_redesign_design_30jul2026.txt` | 8 | L65 to L369 | 30jul2026 |
+| `docs/audit/reservation_nonatomicity_latent_or_live_04aug2026.md` | 8 | L44 to L125 | 04aug2026 |
+| `docs/decisions/11_absolute_kill_ladder.md` | 8 | L93 to L182 | header 28-Jul-2026 |
+| `docs/decisions/ACTIONS_not_decisions.md` | 8 | L335 to L354 | header 2026-06-15 |
+| `docs/design/b1_daily_loss_unrealized_mtm_design_02jul2026.md` | 8 | L10 to L89 | 02jul2026 |
+| `docs/web_claude/01_module_instructions/module_21_order_placer.txt` | 8 | L21 to L211 | - |
+| `docs/web_claude/02_phase_instructions/phase_g_medium_fixes.txt` | 8 | L54 to L169 | - |
+| `docs/05_incident_response.md` | 7 | L110 to L179 | - |
+| `docs/MASTER_PENDING_28-Jul-2026.txt` | 7 | L115 to L428 | 28-Jul-2026 |
+| `docs/audit/STOP_PROCEDURE_06-Aug-2026.md` | 7 | L98 to L126 | 06-Aug-2026 |
+| `docs/audit/q9_batch2_killswitch_toctou_18jul2026.md` | 7 | L31 to L182 | 18jul2026 |
+| `docs/web_claude/01_module_instructions/module_37_integration_smoke.txt` | 7 | L60 to L139 | - |
+| `docs/audit/ADDENDUM_capital_drift_05-Aug-2026.md` | 6 | L19 to L365 | 05-Aug-2026 |
+| `docs/audit/fix2_preflight_capital_checks_10aug2026.md` | 6 | L31 to L238 | 10aug2026 |
+| `docs/audit/fixes_15jul2026.md` | 6 | L1 to L113 | 15jul2026 |
+| `docs/audit/q4_hard_kill_delivery_decision_30jul2026.md` | 6 | L157 to L315 | 30jul2026 |
+| `docs/audit/slice25_never_run_pieces_26jul2026.md` | 6 | L32 to L130 | 26jul2026 |
+| `docs/audit/system_audit_14jun2026.md` | 6 | L29 to L195 | 14jun2026 |
+| `docs/audit/t2_multi_stock_blockers_28jul2026.md` | 6 | L31 to L291 | 28jul2026 |
+| `docs/audit/throttle_selection_and_record_correction_19jul2026.md` | 6 | L27 to L275 | 19jul2026 |
+| `docs/temp_config_tracker.md` | 6 | L16 to L22 | header 2026-06-03 |
+| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` | 6 | L13 to L27 | header 12-Jul-2026 |
+| `docs/web_claude/01_module_instructions/module_22_eod_squareoff.txt` | 6 | L97 to L271 | - |
+| `docs/web_claude/02_phase_instructions/phase_i_final_verdict.txt` | 6 | L38 to L122 | - |
+| `docs/web_claude/03_audit_responses/deep_system_audit_2026-04-24.md` | 6 | L26 to L200 | 2026-04-24 |
+| `docs/web_claude/04_post_build_ops/task1_audit_closeout_mempalace.txt` | 6 | L57 to L228 | - |
+| `docs/01_system_architecture.md` | 5 | L39 to L121 | - |
+| `docs/MASTER_PENDING_30-Jul-2026.md` | 5 | L356 to L579 | 30-Jul-2026 |
+| `docs/audit/broker_closing_capital_zero_21jul2026.md` | 5 | L9 to L57 | 21jul2026 |
+| `docs/audit/capital_snapshot_and_backup_retention_24jul2026.md` | 5 | L7 to L34 | 24jul2026 |
+| `docs/audit/capital_snapshot_redirect_25jul2026.md` | 5 | L21 to L77 | 25jul2026 |
+| `docs/audit/e4_w10_deploy_20jul2026.md` | 5 | L3 to L174 | 20jul2026 |
+| `docs/audit/ledger3b_separability_step1_04aug2026.md` | 5 | L14 to L48 | 04aug2026 |
+| `docs/audit/opening_capital_double_count_25jul2026.md` | 5 | L12 to L127 | 25jul2026 |
+| `docs/audit/pre15jun_large_orphans_22jul2026.md` | 5 | L30 to L100 | 22jul2026 |
+| `docs/audit/pre_deploy_review_checklist_14jul2026.md` | 5 | L18 to L85 | 14jul2026 |
+| `docs/audit/slice25_execution_plan_27jul2026.md` | 5 | L76 to L344 | 27jul2026 |
+| `docs/audit/wave7_triage_21jul2026.md` | 5 | L29 to L81 | 21jul2026 |
+| `docs/decisions/01_e4_w10_pnl_contract.md` | 5 | L9 to L30 | header 19-Jul-2026 |
+| `docs/design/p1_eod_broker_sync_assessment_02jul2026.md` | 5 | L52 to L68 | 02jul2026 |
+| `docs/expected_alarms.md` | 5 | L154 to L316 | - |
+| `docs/pending_skipped_items.txt` | 5 | L30 to L35 | - |
+| `docs/v3/V3_STEP10_PIPELINE_PLUMBING_PLAN.md` | 5 | L22 to L175 | header 12-Jul-2026 |
+| `docs/web_claude/01_module_instructions/module_41_interactive_startup.txt` | 5 | L398 to L469 | - |
+| `docs/web_claude/01_module_instructions/modules_38_39_40_final.txt` | 5 | L18 to L220 | - |
+| `docs/web_claude/03_audit_responses/second_audit_response.txt` | 5 | L107 to L184 | - |
+| `docs/audit/STOP_PROCEDURE_05-Aug-2026.md` | 4 | L291 to L299 | 05-Aug-2026 |
+| `docs/audit/artifact_baseline_reconciliation_19jul2026.md` | 4 | L56 to L117 | 19jul2026 |
+| `docs/audit/check1_product_skip_step1_05aug2026.md` | 4 | L56 to L419 | 05aug2026 |
+| `docs/audit/deploy_behaviour_delta_prediction_14jul2026.md` | 4 | L40 to L48 | 14jul2026 |
+| `docs/audit/followup_investigation_15jul2026.md` | 4 | L30 to L209 | 15jul2026 |
+| `docs/audit/mc8_investigation_16jul2026.md` | 4 | L21 to L84 | 16jul2026 |
+| `docs/audit/q6_two_pipeline_design_14jul2026.md` | 4 | L16 to L23 | 14jul2026 |
+| `docs/audit/signal_mortality_census_19jul2026.md` | 4 | L122 to L201 | 19jul2026 |
+| `docs/decisions/RUNBOOK_e4_w10_deploy.md` | 4 | L20 to L52 | - |
+| `docs/design/p1_eod_broker_reconcile_build_design_02jul2026.md` | 4 | L15 to L100 | 02jul2026 |
+| `docs/first_day_live_runbook.md` | 4 | L13 to L18 | header 2026-06-03 |
+| `docs/web_claude/01_module_instructions/consolidated_module_41_with_context.txt` | 4 | L321 to L396 | - |
+| `docs/web_claude/03_audit_responses/system_audit_v2_21042026.md` | 4 | L12 to L160 | - |
+| `docs/SSOT_AUDIT.md` | 3 | L7 to L9 | header 05-Jun-2026 |
+| `docs/SYSTEM_ASSUMPTIONS.md` | 3 | L9 to L28 | header 05-Jun-2026 |
+| `docs/audit/FRIDAY_MORNING_07-Aug-2026.md` | 3 | L19 to L92 | 07-Aug-2026 |
+| `docs/audit/ROLLBACK_AND_ATTENDANCE_23-Aug-2026.md` | 3 | L467 to L789 | 23-Aug-2026 |
+| `docs/audit/batch1_done_16jul2026.md` | 3 | L107 to L114 | 16jul2026 |
+| `docs/audit/decision_packages_19jul2026.md` | 3 | L41 to L90 | 19jul2026 |
+| `docs/audit/decision_readiness_triage_19jul2026.md` | 3 | L19 to L66 | 19jul2026 |
+| `docs/audit/effect_telemetry_phaseB_build_01aug2026.md` | 3 | L58 to L141 | 01aug2026 |
+| `docs/audit/f1_daily_loss_after_halt_21jul2026.md` | 3 | L21 to L33 | 21jul2026 |
+| `docs/audit/mk3_fk_enforcement_25jul2026.md` | 3 | L105 to L131 | 25jul2026 |
+| `docs/audit/mo5_investigation_22jul2026.md` | 3 | L27 to L40 | 22jul2026 |
+| `docs/audit/orphan_adoption_22jul2026.md` | 3 | L167 to L306 | 22jul2026 |
+| `docs/audit/paper_overnight_carry_26jul2026.md` | 3 | L91 to L153 | 26jul2026 |
+| `docs/audit/pending_reconciliation_14jul2026.md` | 3 | L24 to L207 | 14jul2026 |
+| `docs/audit/sizing_interaction_impact_report_13jul2026.md` | 3 | L5 to L66 | 13jul2026 |
+| `docs/audit_2026-05-18_completed.md` | 3 | L45 to L111 | 2026-05-18 |
+| `docs/decisions/DESIGN_09_prune_retention.md` | 3 | L31 to L128 | - |
+| `docs/web_claude/03_audit_responses/pre_live_audit_response.txt` | 3 | L70 to L93 | - |
+| `docs/web_claude/03_audit_responses/response_54_audit_accounts_nse.txt` | 3 | L75 to L78 | - |
+| `README.md` | 2 | L40 to L68 | header 11-May-2026 |
+| `docs/RUNBOOK.md` | 2 | L141 to L153 | header 05-Jun-2026 |
+| `docs/audit/VISUAL_APPROVAL_LEDGER_19-Aug-2026.md` | 2 | L33 to L647 | 19-Aug-2026 |
+| `docs/audit/alert_stream_fixes_26jul2026.md` | 2 | L363 to L365 | 26jul2026 |
+| `docs/audit/attribution_gloss_sweep_21jul2026.md` | 2 | L32 to L33 | 21jul2026 |
+| `docs/audit/audit_remediation_status_02jul2026.md` | 2 | L16 to L44 | 02jul2026 |
+| `docs/audit/deploy_done_16jul2026.md` | 2 | L20 to L83 | 16jul2026 |
+| `docs/audit/deploy_done_batch1_16jul2026.md` | 2 | L113 to L114 | 16jul2026 |
+| `docs/audit/deploy_done_mc_cluster_16jul2026.md` | 2 | L82 to L83 | 16jul2026 |
+| `docs/audit/deployment_evidence_pb01_shadow_14jul2026.md` | 2 | L26 to L53 | 14jul2026 |
+| `docs/audit/e4_w10_deploy_stopped_20jul2026.md` | 2 | L27 to L28 | 20jul2026 |
+| `docs/audit/gemini_watchman_alerts_21jul2026.md` | 2 | L28 to L65 | 21jul2026 |
+| `docs/audit/kill_persist_busy_timeout_25jul2026.md` | 2 | L68 to L69 | 25jul2026 |
+| `docs/audit/mc8_async_hardkill_16jul2026.md` | 2 | L31 to L32 | 16jul2026 |
+| `docs/audit/mc_cluster_consolidation_16jul2026.md` | 2 | L63 to L225 | 16jul2026 |
+| `docs/audit/monday_preboot_readiness_19jul2026.md` | 2 | L92 to L102 | 19jul2026 |
+| `docs/audit/slice25_decomposition_26jul2026.md` | 2 | L113 to L165 | 26jul2026 |
+| `docs/audit/w8_backfill_run_28jul2026.md` | 2 | L24 to L25 | 28jul2026 |
+| `docs/audit/wave7_nine_investigation_22jul2026.md` | 2 | L33 to L34 | 22jul2026 |
+| `docs/broker_integration_audit_2026-06-02.md` | 2 | L216 to L231 | 2026-06-02 |
+| `docs/decisions/00_INDEX.md` | 2 | L16 to L29 | header 19-Jul-2026 |
+| `docs/decisions/02_d1_concentration_sizing.md` | 2 | L8 to L18 | header 18jul2026 |
+| `docs/disaster_recovery.md` | 2 | L78 to L107 | header 2026-06-23 |
+| `docs/ops/offmarket_deploy_plan_03jul2026.md` | 2 | L207 to L219 | 03jul2026 |
+| `docs/v3/V3_STEP4_HARDGATE_SCORER_PLAN.md` | 2 | L15 to L146 | header 11-Jul-2026 |
+| `docs/v3/V3_STEP9_EXIT_ENGINE_GAPMAP.md` | 2 | L13 to L36 | header 12-Jul-2026 |
+| `docs/web_claude/00_source_documents/g1_to_g10_summary.txt` | 2 | L40 to L51 | - |
+| `docs/web_claude/01_module_instructions/kickoff_module_38.txt` | 2 | L26 to L41 | - |
+| `docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt` | 2 | L95 to L96 | - |
+| `docs/web_claude/03_audit_responses/address_four_concerns.txt` | 2 | L51 to L71 | - |
+| `docs/web_claude/03_audit_responses/deep_system_audit_2026-04-21.md` | 2 | L210 to L268 | 2026-04-21 |
+| `docs/web_claude/03_audit_responses/startup_flow_redesign_discussion.txt` | 2 | L45 to L244 | - |
+| `docs/web_claude/07_crash_test/00_index_and_addendum.md` | 2 | L162 to L230 | header 04-Jun-2026 |
+| `DEPLOYMENT.md` | 1 | L32 to L32 | header 2026-04-21 |
+| `docs/03_daily_operations_runbook.md` | 1 | L71 to L71 | - |
+| `docs/DEPLOY_CALENDAR_28-JUL_TO_04-AUG.txt` | 1 | L528 to L528 | header 27-Jul-2026 |
+| `docs/audit/BOOT_PROOF_75e637c_26-Aug-2026.md` | 1 | L273 to L273 | 26-Aug-2026 |
+| `docs/audit/batch_classification_16jul2026.md` | 1 | L34 to L34 | 16jul2026 |
+| `docs/audit/check1_deferral_26jul2026.md` | 1 | L149 to L149 | 26jul2026 |
+| `docs/audit/check1_external_close_26jul2026.md` | 1 | L132 to L132 | 26jul2026 |
+| `docs/audit/check1_w8_build_order_26jul2026.md` | 1 | L33 to L33 | 26jul2026 |
+| `docs/audit/ct_harness_safety_18jul2026.md` | 1 | L46 to L46 | 18jul2026 |
+| `docs/audit/d3_band_inversion_robustness_19jul2026.md` | 1 | L15 to L15 | 19jul2026 |
+| `docs/audit/f2_config_reload_investigation_24jul2026.md` | 1 | L56 to L56 | 24jul2026 |
+| `docs/audit/fix_sprint_21jul2026.md` | 1 | L68 to L68 | 21jul2026 |
+| `docs/audit/flip_push_plan_04aug2026.md` | 1 | L136 to L136 | 04aug2026 |
+| `docs/audit/forward_shadow_capacity_and_d4_feasibility_19jul2026.md` | 1 | L88 to L88 | 19jul2026 |
+| `docs/audit/integration_deploy_15jul2026.md` | 1 | L84 to L84 | 15jul2026 |
+| `docs/audit/locked_contract_staleness_sweep_22jul2026.md` | 1 | L85 to L85 | 22jul2026 |
+| `docs/audit/memory_compaction_20jul2026.md` | 1 | L62 to L62 | 20jul2026 |
+| `docs/audit/mo5_deploy_22jul2026.md` | 1 | L91 to L91 | 22jul2026 |
+| `docs/audit/ms4_gate1_impact_artifact_13jul2026.md` | 1 | L44 to L44 | 13jul2026 |
+| `docs/audit/orphan_adoption_forensics_22jul2026.md` | 1 | L29 to L29 | 22jul2026 |
+| `docs/audit/pyc_orphan_sweep_28jul2026.md` | 1 | L40 to L40 | 28jul2026 |
+| `docs/audit/regime_phase1_investigation_18jul2026.md` | 1 | L268 to L268 | 18jul2026 |
+| `docs/audit/senco_double_entry_27jul2026.md` | 1 | L101 to L101 | 27jul2026 |
+| `docs/audit/system_health_audit_15jul2026.md` | 1 | L134 to L134 | 15jul2026 |
+| `docs/audit/tick_candle_dormancy_25jul2026.md` | 1 | L240 to L240 | 25jul2026 |
+| `docs/audit/wave7_reachability_recheck_22jul2026.md` | 1 | L46 to L46 | 22jul2026 |
+| `docs/decisions/10_entry_throttle_admission.md` | 1 | L12 to L12 | header 19jul2026 |
+| `docs/decisions/DESIGN_ct_harness_safety.md` | 1 | L50 to L50 | header 21-Jul-2026 |
+| `docs/design/a1_e1_orphan_fix_design_02jul2026.md` | 1 | L41 to L41 | 02jul2026 |
+| `docs/foundation_engineering_rules.md` | 1 | L105 to L105 | - |
+| `docs/incident/2026-09-03_naked_position_ANANTRAJ.md` | 1 | L107 to L107 | 2026-09-03 |
+| `docs/trading_system_project_specific_rules.md` | 1 | L146 to L146 | - |
+| `docs/web_claude/01_module_instructions/module_18_kill_switch.txt` | 1 | L4 to L4 | - |
+| `docs/web_claude/01_module_instructions/module_28_scorer_executor.txt` | 1 | L73 to L73 | - |
+
+### 4.3 The approved records' A09 statements
+
+- **P07-S043** | FACT | Entries of the approved intent-sources files tied to A09 code or naming A09 (script: a table row
+  whose text names an A09 file, `price_math`, `_derive_prices`, `_derive_target` or A09), by file (`evidence/` of each
+  topic folder): A01 (`A01_AUDIT_INTENT_SOURCES_2026-11-05.md`): IS-7.11 (L285; C.1, publish only after releasing the
+  capital lock), IS-10.06 (L337; DH1 and the escalating set), H-n (L472), CD-26 (L1043), and the A01-12 conflict notes
+  (L858-865); A02 (`A02_AUDIT_INTENT_SOURCES_2026-11-06.md`): IS-128 (L219), IS-134 (L225), IS-137 (L228), IS-138
+  (L229), IS-140 (L231), IS-141 (L232), IS-144 (L235), IS-146 (L237), IS-147 (L238), CD-16 (L318), CD-17 (L319); A03:
+  rows 48 (L405) and 60 (L417); A04: IS-33 (L139), IS-110 (L265), IS-113 (L268), CD-08 (L341), CD-47 (L380), question
+  14 (L485); A05: IS-26 (L96), IS-57 (L159), IS-163 (L191), IS-172 (L218), IS-177 (L238), CD-11 (L384); A06: IS-107
+  (L233), IC-24 (L384), CD-12 (L409), CD-20 (L417), RS-12 (L452), rows 44 (L541), 33 (L606) and 42 (L615); A07: IS-001
+  (L159), IS-003 (L161), IS-004 (L162), IS-005 (L163), IS-019 (L184), IS-025 (L190), IS-034 (L255), IS-045 (L346), IS-608
+  (L393), IS-622 (L431), IS-059 (L457), IS-060 (L458), IS-061 (L459), IS-642 (L473), IS-644 (L475), IS-072 (L515, L779),
+  IC-011 (L720), ISA-Q2 (L917); A08: IS-003 (L173), IS-004 (L174), IS-006 (L176), IS-018 (L188), IS-030 (L257), IS-057
+  (L353), IS-070 (L366), IS-093 (L447), IS-595 (L464), IC-004 (L590). Evidence: the files and lines named.
+- **P07-S044** | FACT | The approved records' own statements of what A09 receives: the A09 owner rows and hand-off
+  summaries of the RECONCILED TOPIC RECORDS (A01 L305 and L317; A02 L342; A03 L406 and L419; A04 L415 and L428; A05 L467
+  and L480; A06 L532 and L548; A07 L544 and L560; A08 L508 and L520), the AUDITs' per-part hand-off rows to A09 (for
+  example A06 AUDIT L2271, L4011, L4952, L5215, L6551; A07 AUDIT L1209), the Open Issues entries of Table 3.2 and the
+  Decision Register's D-44 (P1 to P5). Their items and statements are mapped in section 3. Evidence: the lines named.
+- **P07-S045** | HISTORICAL | Statements attributed to Rama in the legacy sources and bearing on A09 (legacy
+  attributions, not project decisions; listed for the AUDIT's Rama-statement search): the capital invariant "Rama's"
+  (`docs/foundation_engineering_rules.md` L101); Ruling 2 and its OPEN-1 on the symbol-direction flag
+  (`docs/audit/rulings_1_2_verification_07aug2026.md` L23-27, L127, L394; A06 RS-12); the one-trade-per-symbol switch
+  turned on by Rama (A02 IS-144, RS-03), the sector cap's enforce mode only with Rama's approval (A02 IS-144, RS-04);
+  the decision records' "OPEN — Rama's call" on the concentration cap, the allocator and the throttle's admission order
+  (A02 IS-137, IS-147); decision 11's "Option A, LEAVE AS-IS" (Open Issues A01-12); the E4/W10 `pnl_delta` contract
+  (A04 IS-110, RS-09). The project's own records of Rama's statements are the Open Issues Register's answers (all
+  cited unchanged in section 3). Evidence: the lines named.
+
+### 4.4 Tests (stated expectations only; read as text, never run)
+
+- **P07-S046** | FACT | Table 4.2: the 90 test files that import or construct an A09 class or call one of the
+  processor's A09 functions (script; "A09 subject" names which A09 code the file touches; counts are of test functions
+  and of `assert`, `.assert...(` and `pytest.raises` lines).
+
+| Test file | A09 subject | Test functions | Assertion lines | Lines |
+|---|---|---|---|---|
+| `tests/crash_test/ct_day2_isolated.py` | fund_manager | 5 | 0 | 275 |
+| `tests/crash_test/ct_day3_isolated.py` | position_sizer, risk_engine, fund_manager | 9 | 3 | 413 |
+| `tests/crash_test/ct_day3_isolated_batch2.py` | position_sizer, risk_engine, fund_manager, invariant, strategy_governor | 5 | 0 | 344 |
+| `tests/crash_test/test_capital_invariant_violation.py` | fund_manager | 0 | 0 | 99 |
+| `tests/crash_test/test_double_release.py` | fund_manager | 0 | 0 | 101 |
+| `tests/crash_test/test_fund_manager_edges.py` | fund_manager | 1 | 0 | 135 |
+| `tests/crash_test/test_position_sizer_edges.py` | position_sizer, fund_manager | 0 | 0 | 114 |
+| `tests/integration/conftest.py` | position_sizer, risk_engine, fund_manager | 0 | 0 | 415 |
+| `tests/integration/test_alerts_pipeline.py` | fund_manager | 4 | 14 | 212 |
+| `tests/integration/test_emergency_exit_chain.py` | price_math, fund_manager | 1 | 13 | 225 |
+| `tests/integration/test_end_to_end_smoke.py` | risk_engine | 11 | 61 | 800 |
+| `tests/integration/test_hardening_scenarios.py` | position_sizer, risk_engine, fund_manager | 5 | 25 | 329 |
+| `tests/integration/test_q9_capital_invariant_wired.py` | fund_manager, invariant | 6 | 34 | 420 |
+| `tests/integration/test_q9_consecutive_losses_wired.py` | risk_engine | 13 | 33 | 412 |
+| `tests/integration/test_q9_daily_loss_limit_wired.py` | risk_engine, fund_manager | 1 | 32 | 376 |
+| `tests/integration/test_q9_live_seed_mc1_wired.py` | fund_manager | 14 | 56 | 616 |
+| `tests/integration/test_q9_post_restart_capital_wired.py` | position_sizer, fund_manager | 13 | 57 | 701 |
+| `tests/integration/test_q9_sizing_floors_caps_wired.py` | position_sizer, fund_manager, performance_allocator | 21 | 109 | 952 |
+| `tests/unit/test_a1e1_recovery_matrix.py` | fund_manager | 21 | 84 | 597 |
+| `tests/unit/test_a3_entry_kill_recheck.py` | fund_manager | 4 | 23 | 229 |
+| `tests/unit/test_alert_watcher.py` | fund_manager | 40 | 83 | 884 |
+| `tests/unit/test_b1_reconciler_mtm.py` | fund_manager | 6 | 12 | 149 |
+| `tests/unit/test_config_auditor.py` | position_sizer | 57 | 94 | 630 |
+| `tests/unit/test_delivery_config_independence.py` | position_sizer, risk_engine, fund_manager | 21 | 42 | 571 |
+| `tests/unit/test_diary4_tier_multiplier.py` | position_sizer, fund_manager | 19 | 46 | 260 |
+| `tests/unit/test_drift_handler.py` | drift_handler | 14 | 49 | 478 |
+| `tests/unit/test_e2_capital_tightening.py` | fund_manager, drift_handler | 10 | 32 | 435 |
+| `tests/unit/test_e3_hygiene.py` | fund_manager | 9 | 28 | 802 |
+| `tests/unit/test_e4_event_loop_safety.py` | sp_a09 | 16 | 30 | 737 |
+| `tests/unit/test_e4_w10_pnl_contract.py` | fund_manager | 20 | 42 | 599 |
+| `tests/unit/test_eod_lifecycle_pipeline_aware.py` | risk_engine | 23 | 54 | 572 |
+| `tests/unit/test_evidence_contract.py` | risk_engine | 84 | 227 | 1633 |
+| `tests/unit/test_fix063_two_pass_eod.py` | fund_manager | 3 | 6 | 255 |
+| `tests/unit/test_fix066_entry_offset_margin.py` | position_sizer, fund_manager | 5 | 16 | 285 |
+| `tests/unit/test_fix067_ms1_fresh_anchor.py` | fund_manager, sp_a09 | 7 | 27 | 250 |
+| `tests/unit/test_fix073_eod_entry_cutoff.py` | fund_manager | 5 | 13 | 372 |
+| `tests/unit/test_fix075_price_drift.py` | fund_manager | 6 | 20 | 512 |
+| `tests/unit/test_fix129_cold_start_safety.py` | fund_manager | 8 | 10 | 161 |
+| `tests/unit/test_fix129_rejection_handling.py` | fund_manager | 5 | 11 | 310 |
+| `tests/unit/test_fix130_sl_gap_buffer.py` | sp_a09 | 6 | 11 | 195 |
+| `tests/unit/test_fix130_strategy_governor.py` | strategy_governor | 9 | 19 | 275 |
+| `tests/unit/test_fix133_dynamic_sizing.py` | position_sizer, fund_manager | 5 | 9 | 130 |
+| `tests/unit/test_fix135_shadow_engine.py` | shadow_engine | 17 | 27 | 280 |
+| `tests/unit/test_fix148_broker_gaps.py` | fund_manager | 18 | 49 | 772 |
+| `tests/unit/test_fix181.py` | price_math, fund_manager | 44 | 79 | 594 |
+| `tests/unit/test_fix1_carried_position_rehydrate.py` | fund_manager | 10 | 49 | 531 |
+| `tests/unit/test_fund_manager.py` | fund_manager | 85 | 259 | 2513 |
+| `tests/unit/test_gate8_sector_toctou.py` | position_sizer, risk_engine, fund_manager | 3 | 14 | 140 |
+| `tests/unit/test_h7_strategy_cap_toctou.py` | fund_manager, sp_a09 | 7 | 17 | 248 |
+| `tests/unit/test_h8_shadow_tracker_strategy_column.py` | price_math | 2 | 5 | 123 |
+| `tests/unit/test_instrument_cache_integration.py` | position_sizer, fund_manager | 14 | 17 | 394 |
+| `tests/unit/test_invariant.py` | invariant | 34 | 33 | 730 |
+| `tests/unit/test_main.py` | position_sizer, risk_engine, fund_manager | 81 | 123 | 1294 |
+| `tests/unit/test_mc1_live_seed_rehydrate.py` | fund_manager | 11 | 47 | 453 |
+| `tests/unit/test_mc3_per_bucket_invariant.py` | fund_manager, invariant | 5 | 9 | 251 |
+| `tests/unit/test_mc5_commit_adopted_cas.py` | fund_manager | 5 | 20 | 262 |
+| `tests/unit/test_mc6_zero_multiplier_skip.py` | position_sizer, fund_manager | 7 | 22 | 153 |
+| `tests/unit/test_mc7_release_committed_margin.py` | fund_manager | 6 | 17 | 267 |
+| `tests/unit/test_mo1_flatten_quote_key.py` | price_math | 2 | 10 | 95 |
+| `tests/unit/test_mo2_check4_partial_capital.py` | fund_manager | 7 | 29 | 323 |
+| `tests/unit/test_ni17_qty_cap_guards_the_output.py` | position_sizer, fund_manager | 4 | 12 | 101 |
+| `tests/unit/test_ni18_constraint_reports_multiplier.py` | position_sizer, fund_manager | 4 | 12 | 106 |
+| `tests/unit/test_ni19_segment_split_is_partial_by_design.py` | position_sizer | 4 | 4 | 85 |
+| `tests/unit/test_ni3_delivery_count_caps_are_live.py` | risk_engine | 4 | 14 | 120 |
+| `tests/unit/test_ni5_position_sizer_policy_required.py` | position_sizer, risk_engine, fund_manager | 6 | 10 | 173 |
+| `tests/unit/test_ni9_delivery_count_caps_required.py` | risk_engine, fund_manager | 4 | 6 | 91 |
+| `tests/unit/test_nocil_clamp_fix.py` | price_math | 11 | 33 | 297 |
+| `tests/unit/test_one_trade_per_symbol_direction.py` | sp_a09 | 19 | 24 | 242 |
+| `tests/unit/test_order_placer.py` | fund_manager | 126 | 415 | 5140 |
+| `tests/unit/test_order_reconciler.py` | fund_manager, drift_handler | 97 | 346 | 3703 |
+| `tests/unit/test_p0_live_day1_fixes.py` | price_math, position_sizer, risk_engine, fund_manager | 25 | 51 | 528 |
+| `tests/unit/test_phase19_batch2.py` | fund_manager | 5 | 17 | 202 |
+| `tests/unit/test_phase3_delivery_caps_conditional_capital.py` | risk_engine, fund_manager | 11 | 20 | 242 |
+| `tests/unit/test_portfolio_allocator.py` | fund_manager | 19 | 45 | 293 |
+| `tests/unit/test_position_sizer.py` | position_sizer, fund_manager | 47 | 138 | 1171 |
+| `tests/unit/test_position_sizer_delivery_contract.py` | position_sizer | 5 | 10 | 115 |
+| `tests/unit/test_price_math.py` | price_math | 21 | 41 | 288 |
+| `tests/unit/test_risk_engine.py` | position_sizer, risk_engine, fund_manager | 49 | 128 | 1517 |
+| `tests/unit/test_signal_processor.py` | position_sizer, risk_engine, fund_manager, sp_a09 | 79 | 155 | 2501 |
+| `tests/unit/test_slice1_rr_aftercheck.py` | fund_manager | 24 | 57 | 643 |
+| `tests/unit/test_slippage_control.py` | price_math | 34 | 50 | 295 |
+| `tests/unit/test_sr_v2_continue.py` | sp_a09 | 7 | 33 | 247 |
+| `tests/unit/test_strategies.py` | sp_a09 | 37 | 69 | 686 |
+| `tests/unit/test_structure_exit_manager.py` | price_math | 23 | 63 | 566 |
+| `tests/unit/test_t2_limit_paths.py` | price_math | 7 | 20 | 197 |
+| `tests/unit/test_tgt_retry.py` | fund_manager | 25 | 77 | 642 |
+| `tests/unit/test_tick2_pipeline_scoped_daily_gate.py` | risk_engine, sp_a09 | 16 | 28 | 301 |
+| `tests/unit/test_tick_failsafe_snap.py` | price_math | 12 | 18 | 159 |
+| `tests/unit/test_time_authority_sweep.py` | risk_engine | 5 | 12 | 165 |
+| `tests/unit/test_unit3a_leverage_validation.py` | fund_manager | 19 | 30 | 305 |
+
+- **P07-S047** | FACT | The test functions of the 44 files dedicated to A09 code (name and line; the name states the
+  expectation; nothing was run). The parts cite tests in only eight places (`tests/unit/test_position_sizer.py`,
+  P02-S026; `tests/unit/test_phase19_batch2.py`, P04-S051; `tests/unit/test_fix130_strategy_governor.py`, P06-S028 and
+  P06-S033; `tests/unit/test_fix135_shadow_engine.py`, P06-S078 to P06-S081; `tests/integration/test_q9_sizing_floors_caps_wired.py`,
+  P06-S061 to P06-S065; `tests/unit/test_sr_v2_continue.py`, P06-S062 CHECK; `tests/conftest.py`, P06-S063 CHECK;
+  `tests/crash_test/ct_day3_isolated_batch2.py`, P06 CHECK O-02).
+
+  - `tests/unit/test_price_math.py` (21): `test_calc_sl_price_long` L24, `test_calc_sl_price_short` L30, `test_calc_sl_price_accepts_buy_sell_side` L36, `test_calc_tgt_price_long_rr2` L51, `test_calc_tgt_price_short_rr2` L58, `test_calc_tgt_price_matches_order_placer_formula` L65, `test_calc_tgt_price_matches_shadow_tracker_formula` L77, `test_calc_tgt_price_sl_equals_entry_gives_entry` L89, `test_gate_tgt_long_clamped_below_fill_unplaceable` L148, `test_gate_tgt_long_clamped_above_fill_placeable` L161, `test_gate_tgt_short_clamped_above_fill_unplaceable` L173, `test_gate_tgt_short_clamped_below_fill_placeable` L185, `test_gate_sl_long_clamped_below_fill_is_benign_placeable` L196, `test_gate_sl_long_clamped_at_or_above_fill_unplaceable` L209, `test_gate_sl_short_clamped_above_fill_is_benign_placeable` L220, `test_gate_sl_short_clamped_at_or_below_fill_unplaceable` L231, `test_gate_inside_band_unchanged_placeable` L241, `test_gate_no_band_data_passthrough_placeable` L252, `test_gate_nonpositive_price_unplaceable` L261, `test_gate_zero_entry_fill_fails_open_placeable` L270, `test_gate_invalid_leg_raises` L280.
+  - `tests/unit/test_nocil_clamp_fix.py` (11): `test_e2_place_exits_tgt_unplaceable_nocil_replay` L85, `test_e2_place_exits_tgt_unplaceable_short` L108, `test_e3_place_exits_sl_unplaceable_raises_nothing_placed` L127, `test_e3_benign_sl_clamp_still_places_both_legs` L142, `test_e4_place_tgt_only_unplaceable_not_placed` L164, `test_e4_place_tgt_only_placeable_after_band_relaxes` L176, `test_e6_tgt_retry_cycle_no_typeerror` L196, `test_e7_clamp_gate_is_sole_chokepoint` L214, `test_e8_gate_verdict_uses_settled_average_not_an_earlier_fill` L232, `test_e9_normal_long_targets_stay_placeable` L272, `test_e7_co_and_reconciler_assert_never_clamp` L287.
+  - `tests/unit/test_tick_failsafe_snap.py` (12): `test_resolve_tick_present_is_symbol_specific` L53, `test_resolve_tick_missing_falls_back_and_warns` L60, `test_resolve_tick_cache_none_falls_back` L67, `test_resolve_tick_nonpositive_falls_back` L72, `test_missing_tick_warning_throttled_once_per_symbol` L78, `test_snap_missing_symbol_never_unrounded` L88, `test_snap_iris_005` L95, `test_snap_tinytick_001_symbol_specific` L101, `test_snap_sl_rounds_away_from_trigger_direction_preserved` L107, `test_modify_order_live_snaps_price_and_trigger` L118, `test_modify_order_parity_snaps_in_both_modes` L127, `test_no_bypass_place_order_submits_snapped_price` L145.
+  - `tests/unit/test_position_sizer.py` (47): `test_risk_bound_qty` L144, `test_capital_bound_qty` L165, `test_concentration_bound_qty` L184, `test_tier_high_full_size` L207, `test_tier_medium_reduces_qty` L216, `test_tier_low_reduces_qty_audit_regression` L226, `test_lot_size_rounding_snaps_down` L245, `test_lot_size_larger_than_computed_qty_fails` L255, `test_fix021_high_skew_rejected` L272, `test_fix021_acceptable_skew_proceeds` L296, `test_fix021_lot_size_one_never_rejected` L317, `test_fix021_threshold_configurable` L337, `test_intraday_uses_intraday_bucket` L379, `test_delivery_uses_positional_bucket` L391, `test_intraday_exhausted_positional_has_cash_fails` L404, `test_margin_calc_intraday_5x_leverage` L422, `test_margin_calc_delivery_1x_leverage` L434, `test_sl_wrong_side_buy_logs_warning` L454, `test_sl_wrong_side_sell_logs_warning` L467, `test_sl_direction_warning_buy_with_a_real_logger` L509, `test_sl_direction_warning_sell_with_a_real_logger` L535, `test_the_real_logger_check_could_have_gone_red` L551, `test_no_extra_dict_uses_a_reserved_logrecord_key` L565, `test_entry_price_zero_raises_valueerror` L618, `test_sl_equals_entry_returns_failure` L629, `test_invalid_intent_raises_valueerror` L640, `test_invalid_tier_raises_valueerror` L651, `test_invalid_lot_size_raises_valueerror` L662, `test_invalid_side_raises_valueerror` L673, `test_determinism_same_inputs_same_result` L688, `test_breakdown_shows_all_three_candidates` L706, `test_reason_nonempty_on_success_and_failure` L722, `test_success_implies_qty_meets_minimums` L737, `test_risk_amount_equals_qty_times_sl_distance` L759, `test_sizing_result_is_frozen` L774, `test_sl_distance_uses_abs_regardless_of_side` L791, `test_fix041_sl_distance_zero` L810, `test_fix041_sl_distance_micro_fraction` L825, `test_fix041_qty_explosion_guard` L840, `test_fix041_penny_stock_guard` L858, `test_fix041_normal_sl_distance_proceeds` L871, `test_fix144_position_value_exceeds_cap_rejected` L888, `test_fix144_position_value_within_cap_proceeds` L918, `test_fix144_cap_logs_critical` L937, `test_fix072_live_margin_used_over_static` L976, `test_fix072_fallback_to_static_on_api_failure` L1017, `test_fix072_no_adapter_uses_static` L1062.
+  - `tests/unit/test_position_sizer_delivery_contract.py` (5): `test_unconfigured_delivery_refuses_it_does_not_inherit` L65, `test_each_missing_delivery_key_is_named_individually` L77, `test_delivery_knob_set_but_intraday_uses_global` L90, `test_delivery_bucket_applies_the_delivery_risk` L100, `test_delivery_max_position_value_is_inert_on_intraday` L110.
+  - `tests/unit/test_diary4_tier_multiplier.py` (19): `test_on_mode_score_based_sizing_unchanged` L54, `test_schema_default_enabled_is_true` L63, `test_shipped_config_default_enabled_is_true` L70, `test_on_mode_breakdown_fields` L76, `test_off_mode_three_scores_yield_same_qty` L90, `test_off_mode_flat_value_caps_qty` L98, `test_off_mode_safety_ceiling_caps_below_flat` L110, `test_off_mode_skip_when_below_one_lot` L119, `test_off_mode_lot_size_rounding_floor` L128, `test_off_mode_breakdown_fields` L135, `test_off_path_is_mode_agnostic_parity` L148, `test_pydantic_rejects_off_without_positive_flat` L176, `test_pydantic_accepts_on_with_null_flat_value` L181, `test_pydantic_accepts_off_with_positive_flat` L186, `test_sizer_init_rejects_off_without_flat` L191, `test_create_trade_persists_sizing_breakdown` L198, `test_preflight_tier_mode_check_on` L237, `test_preflight_tier_mode_check_off` L245, `test_cron_officer_eod_tier_mode_line` L253.
+  - `tests/unit/test_fix066_entry_offset_margin.py` (5): `test_entry_offset_pct_applied_to_margin` L88, `test_entry_offset_pct_zero_unchanged_margin` L137, `test_entry_offset_pct_default_zero` L167, `test_entry_offset_pct_one_percent` L194, `test_qty_by_capital_reduced_with_offset` L226.
+  - `tests/unit/test_fix133_dynamic_sizing.py` (5): `test_high_perf_weight_larger_qty` L45, `test_low_perf_weight_smaller_qty` L56, `test_perf_weight_zero_skips_the_trade` L67, `test_perf_weight_large_capped_at_2x` L92, `test_perf_weight_breakdown_recorded` L105.
+  - `tests/unit/test_mc6_zero_multiplier_skip.py` (7): `test_zero_multiplier_skips_instead_of_flooring_to_one_lot` L64, `test_negative_multiplier_skips_too` L76, `test_negative_tier_times_zero_perf_is_negative_zero_and_still_skips` L93, `test_tiny_positive_multiplier_still_gets_one_lot` L110, `test_normal_positive_multiplier_is_unchanged` L123, `test_the_2x_cap_and_scaling_are_unchanged` L132, `test_production_is_unaffected_because_the_allocator_clamps_min_weight` L145.
+  - `tests/unit/test_ni17_qty_cap_guards_the_output.py` (4): `test_the_premise_the_input_guard_cannot_see_this` L69, `test_the_multiplier_carries_the_ORDER_past_a_cap_the_input_never_trips` L77, `test_production_settings_are_unaffected` L88, `test_the_input_guard_still_works_and_was_not_moved` L95.
+  - `tests/unit/test_ni18_constraint_reports_multiplier.py` (4): `test_the_rung_is_named_when_it_actually_binds` L61, `test_the_rung_is_NOT_named_when_the_multiplier_lifts_above_it` L71, `test_a_shrinking_multiplier_still_names_the_rung` L83, `test_ni18_changed_the_label_and_NOT_the_quantity` L91.
+  - `tests/unit/test_ni19_segment_split_is_partial_by_design.py` (4): `test_the_three_percentage_rungs_are_split_per_book` L48, `test_the_five_mechanics_are_global_and_that_is_recorded` L56, `test_a_delivery_order_is_sized_on_delivery_percentages` L70, `test_the_boundary_is_exactly_these_eight` L78.
+  - `tests/unit/test_ni5_position_sizer_policy_required.py` (6): `test_policy_limits_have_no_default` L77, `test_programming_defaults_are_kept_and_unchanged` L86, `test_omitting_a_policy_limit_raises` L94, `test_the_classification_matches_riskengines_stated_contract` L105, `test_behaviour_is_unchanged_when_the_values_are_passed` L119, `test_every_construction_site_in_the_tree_passes_all_three` L132.
+  - `tests/unit/test_risk_engine.py` (49): `test_all_checks_pass` L256, `test_kill_switch_active_rejects` L279, `test_kill_switch_none_skips_check` L296, `test_sizing_valid_failure` L321, `test_capital_insufficient_intraday` L339, `test_capital_insufficient_positional` L357, `test_open_positions_at_limit` L378, `test_open_positions_counts_in_flight` L409, `test_fix185_hard_cap_burst_via_reservations` L438, `test_fix185_reservations_allow_final_slot` L471, `test_daily_trades_at_limit` L496, `test_bugb_daily_cap_burst_via_reservations` L535, `test_bugb_daily_cap_allows_final_slot` L562, `test_bugb_rejected_does_not_burn_daily_quota` L587, `test_bugb_restart_floor_via_pending_fill` L615, `test_bugb_replay_18jun_overshoot` L643, `test_consecutive_losses_at_limit` L680, `test_breakeven_not_counted_as_loss` L702, `test_zero_pnl_not_counted_as_loss` L734, `test_daily_loss_at_limit` L754, `test_daily_loss_positive_pnl_not_rejected` L771, `test_fix035_daily_loss_includes_unrealized_mtm` L786, `test_fix035_daily_loss_unrealized_keeps_under_limit` L812, `test_fix035_daily_loss_unrealized_offsets_realized_loss` L833, `test_sector_exposure_at_limit` L854, `test_sector_exposure_counts_in_flight_and_open` L879, `test_sector_cap_observe_mode_logs_would_reject_not_rejects` L913, `test_sector_exposure_sums_multi_position_resting_book_by_sector` L941, `test_risk_engine_docstring_references_the_real_sector_method` L957, `test_sector_exposure_statuses_default_is_byte_identical` L969, `test_effective_sector_margin_folds_reserved_not_placed` L985, `test_effective_sector_margin_no_double_count_pending_and_reservation` L1009, `test_effective_sector_margin_degrades_loudly` L1030, `test_duplicate_symbol_open` L1057, `test_duplicate_symbol_in_flight` L1075, `test_fix019_contrary_position_open_long_send_short` L1097, `test_fix019_contrary_position_concurrent_long_short` L1122, `test_fix019_same_direction_not_blocked_by_contrary_check` L1145, `test_fix019_no_existing_position_approve_normally` L1176, `test_check_order_first_failing_wins` L1193, `test_short_circuit_checks_run_length` L1215, `test_sector_lookup_raises_uses_unknown` L1237, `test_snapshot_has_all_nine_fields` L1263, `test_no_schism_same_margin_as_sizer` L1294, `test_determinism_same_inputs_same_result` L1330, `test_b1_shadow_off_enforces_realized_only_but_logs_would_reject` L1363, `test_b1_enforce_on_rejects_on_realized_plus_unrealized` L1385, `test_b1_enforce_on_but_stale_falls_back_to_realized_only_with_warn` L1403, `test_b1_enforce_realized_only_still_rejects_regression` L1424.
+  - `tests/unit/test_ni3_delivery_count_caps_are_live.py` (4): `test_no_surviving_claim_that_the_delivery_count_caps_are_inert` L56, `test_the_stale_claim_sweep_can_go_red` L62, `test_the_antecedent_is_false_in_the_shipped_config` L75, `test_the_branch_ni3_redescribes_is_the_branch_that_is_wired` L92.
+  - `tests/unit/test_ni9_delivery_count_caps_required.py` (4): `test_the_signature_no_longer_carries_the_silent_defaults` L52, `test_gating_a_DELIVERY_entry_without_the_caps_REFUSES` L61, `test_an_INTRADAY_entry_is_unaffected_by_the_missing_caps` L74, `test_supplying_the_caps_restores_normal_gating` L85.
+  - `tests/unit/test_gate8_sector_toctou.py` (3): `test_reserved_not_placed_folds_into_effective_via_real_reservation` L85, `test_full_approve_rejects_when_reservation_pushes_over_cap` L107, `test_no_reservation_effective_equals_db_truth` L131.
+  - `tests/unit/test_tick2_pipeline_scoped_daily_gate.py` (16): `test_intraday_completed_blocks_intraday_and_ALLOWS_delivery` L102, `test_delivery_completed_blocks_delivery_and_ALLOWS_intraday` L110, `test_cover_orders_count_as_INTRADAY` L117, `test_delivery_is_a_CLOSED_set_and_intraday_is_its_COMPLEMENT` L125, `test_an_unresolvable_product_blocks_BOTH_pipelines` L139, `test_pipeline_None_reproduces_the_OLD_gate_exactly` L148, `test_multiple_ENTRY_legs_do_not_double_count` L158, `test_the_SENCO_shape_is_still_blocked` L173, `test_FAILED_and_REJECTED_attempts_still_do_not_consume_the_day` L181, `test_direction_still_scopes_the_gate` L191, `test_yesterdays_trade_does_not_block_today` L198, `test_paper_and_live_resolve_IDENTICALLY` L205, `test_gate_passes_the_pipeline_and_names_it_in_the_reject` L227, `test_gate_2_and_gate_3_are_untouched` L238, `test_the_gate_does_not_depend_on_the_processor_INSTANCE` L249, `test_the_gate_RUNS_on_a_bare_stub__the_carried_countermeasure` L266.
+  - `tests/unit/test_one_trade_per_symbol_direction.py` (19): `test_off_is_a_true_no_op_and_never_even_reads_the_store` L84, `test_the_SHIPPED_config_has_the_rule_ON` L98, `test_the_CODE_default_stays_off_so_an_absent_key_cannot_silently_enable_it` L110, `test_todays_senco_reentry_is_blocked_when_ON` L122, `test_todays_senco_reentry_is_ALLOWED_when_OFF` L130, `test_a_short_entry_after_a_long_exit_is_allowed` L137, `test_a_second_short_after_a_short_IS_blocked` L144, `test_a_broker_rejected_entry_does_not_consume_the_days_slot` L152, `test_the_gate_reuses_fix181s_status_set_rather_than_restating_it` L161, `test_first_trade_of_the_day_is_never_blocked` L172, `test_a_different_symbol_is_not_blocked` L176, `test_yesterdays_trade_does_not_block_today` L181, `test_an_open_position_still_blocks_a_same_direction_entry` L188, `test_the_block_fires` L204, `test_the_opposite_direction_still_passes` L209, `test_a_rejected_order_does_not_consume_the_slot` L214, `test_the_first_trade_of_the_day_is_never_blocked` L218, `test_the_day_boundary_releases_the_symbol_tomorrow` L221, `test_it_blocks_only_the_traded_direction_across_a_full_day` L233.
+  - `tests/unit/test_h7_strategy_cap_toctou.py` (7): `test_toctou_burst_old_pattern_blows_cap_new_pattern_enforces` L103, `test_dedup_single_cap_check_and_all_paths_route_through_it` L179, `test_under_cap_allows` L194, `test_at_cap_rejects` L202, `test_live_reservation_counts_toward_cap` L213, `test_other_strategy_not_counted` L226, `test_count_live_reservations_for_strategy_is_scoped` L237.
+  - `tests/unit/test_fund_manager.py` (85): `test_initialize_splits_buckets_correctly` L112, `test_initialize_writes_ledger_row` L128, `test_margin_intraday_5x_leverage` L144, `test_margin_delivery_1x_leverage` L151, `test_margin_not_notional` L158, `test_reserve_intraday_draws_from_intraday_bucket` L171, `test_reserve_delivery_draws_from_positional_bucket` L187, `test_reserve_insufficient_returns_failure_no_state_change` L202, `test_reserve_writes_ledger_row` L218, `test_reservation_id_is_16_hex_chars` L231, `test_release_restores_available` L248, `test_release_twice_second_returns_false` L263, `test_release_unknown_id_returns_false` L277, `test_commit_full_fill_moves_reserved_to_used` L291, `test_commit_partial_fill_excess_returns_to_available` L305, `test_commit_higher_fill_price_deducts_deficit_from_available` L323, `test_commit_higher_fill_price_invariant_holds_across_many_fills` L342, `test_release_used_profit_increases_available_and_pnl` L361, `test_release_used_loss_decreases_daily_pnl` L379, `test_release_used_short_profit` L394, `test_release_used_short_loss` L410, `test_release_used_rejects_invalid_direction` L426, `test_daily_loss_limit_breach_fires_callback` L440, `test_sync_from_broker_updates_total_recomputes_available` L461, `test_sync_from_broker_does_not_touch_reserved_or_used` L474, `test_sync_never_subtracts_used_from_broker_balance` L492, `test_get_snapshot_returns_frozen_consistent_view` L518, `test_drain_intraday_can_still_reserve_delivery` L541, `test_cross_bucket_borrowing_forbidden` L559, `test_constructor_bucket_pct_not_summing_to_1_raises` L579, `test_constructor_missing_leverage_entry_raises` L592, `test_invariant_violation_raises_capital_invariant_violation` L609, `test_reset_daily_pnl_zeroes_pnl_leaves_reserved_used` L644, `test_fix035_update_unrealized_mtm_stores_value` L675, `test_fix035_get_total_unrealized_mtm_sums_all_trades` L700, `test_b1_mtm_freshness_status` L720, `test_b1_prune_set_based` L745, `test_b1_mtm_does_not_touch_capital_invariant` L761, `test_fix035_remove_unrealized_mtm_cleans_up` L782, `test_fix035_thread_safe_unrealized_mtm_operations` L809, `test_ledger_write_failure_rolls_back_mutation` L841, `test_thread_safety_100_concurrent_reserve_release` L874, `test_bl5_write_ahead_ledger_row_precedes_state_mutation` L921, `test_bl5_session_id_in_every_ledger_row` L962, `test_bl5_entry_type_check_constraint_rejects_bogus_value` L987, `test_bl5_margin_delta_positive_on_reserve` L1012, `test_bl5_margin_delta_negative_on_release_used` L1029, `test_bl5_pnl_delta_positive_on_long_profit` L1051, `test_bl5_pnl_delta_positive_on_short_profit` L1075, `test_bl5_direction_null_on_non_release_used_entries` L1098, `test_bl5_dead_capital_ledger_table_is_removed` L1119, `test_rehydrate_with_no_open_trades_is_noop` L1216, `test_rehydrate_replays_reserve_only` L1233, `test_rehydrate_replays_reserve_commit` L1267, `test_rehydrate_replays_full_cycle_short` L1295, `test_rehydrate_direction_lookup_from_trade_row` L1336, `test_rehydrate_missing_ledger_rows_is_anomaly` L1363, `test_rehydrate_raises_on_invariant_violation` L1383, `test_rehydrate_does_not_write_ledger_entries` L1414, `test_rehydrate_preserves_post_snapshot_equality` L1442, `test_rehydrate_multiple_reservations` L1519, `test_rehydrate_replays_todays_realized_pnl` L1553, `test_rehydrate_ignores_prior_days_pnl` L1581, `test_rehydrate_uses_entry_actual_price_over_target` L1606, `test_rehydrate_uses_qty_filled_over_planned` L1637, `test_bl9_invariant_violation_on_reserve_fires_hard_kill` L1691, `test_bl9_invariant_violation_on_release_fires_hard_kill` L1716, `test_bl9_invariant_violation_on_commit_fires_hard_kill` L1740, `test_bl9_invariant_violation_on_release_used_fires_hard_kill` L1772, `test_bl9_hard_kill_exception_does_not_swallow_invariant_violation` L1804, `test_bl9_invariant_violation_still_fires_on_critical_callback` L1829, `test_bl9_invariant_violation_with_kill_switch_none_degrades_gracefully` L1854, `test_c1_hard_kill_runs_with_lock_released` L1900, `test_c1_handle_invariant_violation_called_only_after_lock_release` L1960, `test_bl3_get_live_reservations_returns_locked_snapshot_copy` L1999, `test_bl4_commit_to_used_normal_path_no_hard_kill` L2066, `test_bl4_commit_to_used_ledger_write_failure_triggers_hard_kill` L2084, `test_bl4_commit_to_used_apply_failure_triggers_hard_kill` L2116, `test_bl4_commit_to_used_invariant_failure_still_triggers_bl4_hard_kill` L2143, `test_bl4_commit_to_used_hard_kill_called_before_reraise` L2176, `test_bl4_commit_to_used_with_kill_switch_none_logs_no_crash` L2206, `test_bl4_commit_to_used_kill_switch_failure_still_reraises_original` L2238, `test_bl4_commit_to_used_bl4_handler_does_not_fire_on_critical_callback` L2272, `test_fix051_500_mutations_exact_sum_no_drift` L2319, `test_fix051_correct_after_restart` L2359.
+  - `tests/unit/test_unit3a_leverage_validation.py` (19): `test_01_the_shipped_config_loads` L91, `test_02_absolute_ceiling_is_an_internal_constant` L98, `test_03_neutrality_oracle_reproduces_real_production_margins` L128, `test_04_cover_and_bracket_orders_still_resolve` L144, `test_05_each_missing_intent_is_rejected` L153, `test_09_intraday_dropped_decimal_low_is_rejected` L159, `test_10_delivery_is_pinned_to_exactly_one` L165, `test_11_zero_is_rejected` L173, `test_12_negative_is_rejected` L178, `test_13_above_the_ceiling_is_rejected` L183, `test_13b_bracket_and_delivery_are_now_covered_too` L193, `test_14_non_finite_is_rejected_explicitly` L200, `test_14b_nan_would_have_survived_a_bounds_only_check` L206, `test_15_governance_block_validates_itself` L223, `test_16_absolute_ceiling_cannot_be_raised_from_yaml` L229, `test_17_a_deliberate_governance_widening_is_permitted_without_code` L237, `test_18_parity_one_validator_serves_both_modes` L244, `test_mutation_map_documents_what_must_break_this_file` L264, `test_unit3b_cases_15_and_16_are_named_and_unasserted` L278.
+  - `tests/unit/test_mc3_per_bucket_invariant.py` (5): `test_t1_per_bucket_negative_used_raises` L112, `test_t2_per_bucket_negative_reserved_raises` L138, `test_t3_both_buckets_guarded` L157, `test_t4_no_false_positive_on_legitimate_states` L186, `test_t5_tolerance_boundary` L232.
+  - `tests/unit/test_mc5_commit_adopted_cas.py` (5): `test_two_concurrent_nongating_callers_cannot_double_commit` L101, `test_the_claim_is_released_so_a_later_legitimate_call_is_still_guarded` L175, `test_the_claim_is_released_when_the_commit_fails` L194, `test_a_gating_caller_still_commits_normally` L223, `test_the_caller_gate_still_admits_exactly_one_winner` L245.
+  - `tests/unit/test_mc7_release_committed_margin.py` (6): `test_t1_green_release_reverses_committed_margin_across_leverage_change` L122, `test_t1_red_recompute_fallback_reproduces_drift` L142, `test_t2_warm_restart_same_leverage_used_to_zero` L166, `test_t3_partial_release_proportional_committed_margin` L183, `test_t4_multi_bucket_each_reverses_committed` L210, `test_t5_mc1_carryover_preserved_after_fix` L239.
+  - `tests/unit/test_mc1_live_seed_rehydrate.py` (11): `test_T1_core_double_count_red_green` L140, `test_T1a_loss_day_sign` L166, `test_T1b_multi_trade` L188, `test_T1c_multi_bucket_parity_to_paper` L210, `test_T2_paper_untouched` L248, `test_T3_cold_boot_noop` L275, `test_T4_sync_drift_red_green` L296, `test_T5a_divergent_midnight_floors_break_the_cancellation` L353, `test_T5b_single_shared_floor_survives_midnight` L385, `test_T5c_no_arg_carryover_still_matches_today_floor` L410, `test_boot_derives_the_day_floor_once_and_passes_it_to_both` L423.
+  - `tests/unit/test_fix1_carried_position_rehydrate.py` (10): `test_a_carried_delivery_with_swept_cash_does_not_kill_the_boot` L195, `test_b_carried_delivery_with_high_cash_initialises_correctly` L219, `test_c_the_carry_stays_visible_as_exposure` L237, `test_d_rehydration_creates_no_artificial_capacity` L258, `test_e_boot_and_0915_sync_agree_exactly` L283, `test_f_no_carry_is_byte_identical_to_today` L325, `test_f2_no_carry_reports_zero_on_both_carry_fields` L353, `test_g_genuine_negative_capital_still_raises` L381, `test_h_case8_settlement_sweep_lands_on_the_0915_sync` L435, `test_h2_case8_survives_any_depth_of_sweep_on_both_paths` L505.
+  - `tests/unit/test_invariant.py` (34): `test_valid_balances_no_pnl` L64, `test_valid_balances_with_realized_loss` L76, `test_valid_balances_realized_profit_ignored` L89, `test_valid_zero_balances` L106, `test_off_by_paise_passes` L122, `test_off_by_rupee_raises` L135, `test_negative_available_raises` L153, `test_negative_reserved_raises` L169, `test_negative_used_raises` L185, `test_negative_cash_floor_raises` L201, `test_negative_realized_pnl_allowed` L217, `test_negative_guard_within_tolerance_allowed` L230, `test_custom_tolerance_passes` L259, `test_custom_tolerance_raises` L272, `test_context_dict_has_all_12_fields` L290, `test_context_lhs_rhs_delta_correct` L314, `test_context_caller_fields_preserved` L330, `test_compute_lhs_sums_correctly` L353, `test_compute_rhs_profit_case` L361, `test_compute_rhs_loss_case` L368, `test_compute_rhs_zero_pnl` L375, `test_compute_tradable_balance_matches_compute_rhs` L382, `test_severity_is_critical` L397, `test_isa_state_error` L405, `test_isa_trading_system_error` L413, `test_pure_same_inputs_same_result` L425, `test_thread_safe_50_concurrent_calls` L457, `test_importable_from_capital_invariant` L507, `test_inv7_sub_paise_drift_does_not_raise` L518, `test_inv7_half_paise_drift_passes` L539, `test_inv7_rupee_breach_still_raises` L557, `test_inv7_negative_guard_ignores_sub_paise_negative` L583, `test_fix005_minus_0_014_raises_with_tolerance_0_01` L604, `test_fix005_minus_0_009_passes_with_tolerance_0_01` L634.
+  - `tests/unit/test_drift_handler.py` (14): `test_noise_tier_no_log_no_kill` L111, `test_log_only_tier_critical_log_no_kill` L126, `test_soft_kill_tier_invokes_soft_kill` L142, `test_hard_kill_tier_invokes_hard_kill` L157, `test_consecutive_log_only_escalates_to_soft` L176, `test_consecutive_counter_resets_on_noise` L194, `test_consecutive_counter_resets_on_soft_tier` L212, `test_reconciler_sourced_event_logs_info_only` L234, `test_non_escalating_source_does_not_escalate_or_reset_counter` L253, `test_subscriber_exception_does_not_propagate` L282, `test_kill_switch_none_logs_escalation_impossible` L310, `test_drift_handler_config_validation` L325, `test_fund_manager_self_check_source_escalates` L364, `test_escalating_sources_frozenset_contents` L390.
+  - `tests/unit/test_e2_capital_tightening.py` (10): `test_h1_sync_bucket_overflow_raises` L129, `test_h1_sync_bucket_overflow_publishes_drift_with_correct_source_module` L145, `test_h1_sync_bucket_overflow_fires_hard_kill` L175, `test_h3_fund_manager_required_margin_matches_free_function` L199, `test_h3_order_placer_writes_trade_margin_from_required_margin_not_hardcode` L224, `test_h4_second_initialize_logs_warning_and_noop` L248, `test_h4_second_initialize_preserves_ledger_row_count` L279, `test_h5_transaction_uses_begin_immediate` L306, `test_h5_eight_concurrent_writers_no_locked_errors` L320, `test_escalating_sources_includes_fund_manager_bucket_overflow` L383.
+  - `tests/unit/test_fix130_strategy_governor.py` (9): `test_disabled_never_pauses` L90, `test_no_history_allows_trading` L100, `test_pause_fired_when_loss_exceeds_threshold` L110, `test_no_pause_when_loss_below_threshold` L128, `test_no_pause_after_cutoff_time` L145, `test_already_paused_returns_true` L161, `test_telegram_alert_sent_on_pause` L180, `test_pause_alert_dispatches_with_required_severity` L201, `test_pause_alert_states_both_restart_branches` L222.
+  - `tests/unit/test_fix135_shadow_engine.py` (17): `test_records_and_returns_id` L55, `test_persists_to_db` L66, `test_disabled_returns_none` L82, `test_rejected_signal_recorded` L92, `test_long_sl_hit` L111, `test_long_tgt_hit` L127, `test_short_sl_hit` L141, `test_short_tgt_hit` L156, `test_no_hit_stays_open` L170, `test_unknown_token_ignored` L184, `test_disabled_ignores_ticks` L198, `test_close_all_eod` L207, `test_eod_with_price_map` L227, `test_already_closed_not_double_closed` L240, `test_disabled_returns_zero` L252, `test_returns_all_trades_for_date` L261, `test_empty_date_returns_empty` L276.
+  - `tests/unit/test_fix130_sl_gap_buffer.py` (6): `test_long_buffer_applied_in_window` L113, `test_short_buffer_applied_in_window` L127, `test_no_buffer_after_gap_window` L139, `test_no_buffer_when_zero` L148, `test_at_window_boundaries` L157, `test_strategy_schema_has_field` L168.
+  - `tests/unit/test_fix067_ms1_fresh_anchor.py` (7): `test_t1_d1_convention_calls_get_quote_with_a_list` L154, `test_t2_fresh_sl_and_tgt_reanchored_from_live_ltp` L167, `test_t3_sizing_and_reservation_use_fresh_anchor` L184, `test_t4_h7_portfolio_lock_section_unchanged_by_reanchor` L201, `test_t5_retest_entry_estimate_uses_live_ltp_via_list_convention` L217, `test_t6_parity_paper_style_provider_same_reanchor` L228, `test_pullback_strategy_skips_fresh_reanchor` L244.
+  - `tests/unit/test_sr_v2_continue.py` (7): `test_confirm_reserves_and_places_market_with_structure_sl` L150, `test_short_confirm_reserves_and_places_market_with_structure_sl_above` L164, `test_short_bad_structure_when_entry_above_sl_releases_nothing` L182, `test_retest_timeout_keeps_reservation_and_marks_unknown` L203, `test_reject_after_reserve_releases_capital` L217, `test_reject_before_reserve_holds_no_capital` L226, `test_dormant_seam_helpers_are_noops` L236.
+  - `tests/integration/test_q9_capital_invariant_wired.py` (6): `test_invariant_holds_at_every_stage_of_a_losing_round_trip` L230, `test_invariant_holds_through_a_winning_round_trip` L246, `test_rejected_signal_moves_no_capital` L264, `test_invariant_holds_with_concurrent_positions_across_strategies` L291, `test_reader_equals_independent_ground_truth` L372, `test_the_double_counted_costs_discrepancy_is_gone_and_stays_gone` L384.
+  - `tests/integration/test_q9_consecutive_losses_wired.py` (13): `test_each_losing_close_advances_the_streak_by_exactly_one` L150, `test_the_loss_sizing_actually_stays_inside_both_daily_limits` L163, `test_a_winning_close_resets_the_streak_to_zero` L188, `test_a_loss_after_a_win_starts_a_fresh_streak_not_a_resumed_one` L204, `test_the_streak_is_scoped_to_today` L217, `test_at_the_threshold_the_next_signal_is_rejected_consecutive_losses` L249, `test_at_threshold_minus_one_the_gate_does_not_fire` L269, `test_after_a_win_breaks_the_streak_trading_resumes` L284, `test_the_streak_is_identical_after_a_restart` L312, `test_the_gate_still_fires_on_the_restored_streak` L326, `test_the_gate_has_no_paper_or_live_branch` L351, `test_the_streak_has_exactly_one_data_source` L374, `test_production_config_leaves_the_gate_reachable` L389.
+  - `tests/integration/test_q9_daily_loss_limit_wired.py` (1): `test_daily_loss_limit_both_halves_positive_and_negative` L267.
+  - `tests/integration/test_q9_live_seed_mc1_wired.py` (14): `test_the_stub_broker_is_not_an_adapter_and_holds_no_credentials` L174, `test_the_wired_fixture_never_builds_a_real_client` L183, `test_no_test_constructs_a_real_client_or_reads_live_credentials` L201, `test_the_guard_would_catch_the_real_doors_but_not_exception_imports` L223, `test_live_seed_lands_total_exactly_on_broker_net` L244, `test_without_the_subtraction_todays_pnl_is_counted_twice` L282, `test_with_no_realized_pnl_the_subtraction_is_a_noop` L301, `test_the_capital_picture_quantity_by_quantity` L316, `test_paper_and_live_seeds_each_land_correctly` L352, `test_both_modes_use_the_same_restore_function` L383, `test_the_carryover_equals_exactly_what_phase_2_re_applies` L446, `test_the_reset_pnl_row_cannot_reach_the_cancellation` L463, `test_the_rehydrate_reader_call_is_observational_only` L526, `test_both_sides_still_call_the_shared_helper` L592.
+  - `tests/integration/test_q9_post_restart_capital_wired.py` (13): `test_open_position_and_realized_pnl_are_restored_quantity_by_quantity` L239, `test_the_reader_still_agrees_with_the_snapshot_after_restart` L288, `test_realized_pnl_is_identical_after_a_restart` L314, `test_the_limit_still_enforces_on_the_restored_value` L338, `test_a_same_day_kill_is_still_armed_after_a_restart` L397, `test_a_prior_day_kill_is_auto_cleared_by_the_restart` L432, `test_the_restored_kill_still_blocks_an_entry_at_the_last_mile` L463, `test_a_pending_reservation_is_released_not_restored_and_not_lost` L536, `test_two_boot_cycles_produce_identical_state` L582, `test_rehydrate_is_not_idempotent_within_one_instance` L601, `test_rehydrate_has_no_mode_branch` L635, `test_the_live_seed_still_subtracts_the_carryover` L650, `test_there_is_exactly_one_restore_call_site` L687.
+  - `tests/integration/test_q9_sizing_floors_caps_wired.py` (21): `test_a_real_signal_reaches_the_sizer_and_concentration_binds` L264, `test_position_value_stays_within_the_concentration_cap` L329, `test_risk_arm_binds_only_when_the_stop_is_wide` L357, `test_capital_arm_binds_only_when_the_bucket_is_nearly_exhausted` L391, `test_the_tier_multiplier_actually_scales_the_quantity` L434, `test_concentration_arm_rejects_a_price_above_the_cap` L477, `test_zero_multiplier_places_nothing_and_leaks_no_capital` L519, `test_a_positive_multiplier_does_not_skip` L562, `test_a_negative_tier_multiplier_is_treated_as_zero` L579, `test_the_floor_engages_but_never_exceeds_the_binding_arm` L607, `test_the_floor_never_exceeds_a_cap_across_the_price_range` L645, `test_below_min_rejects_rather_than_placing_a_zero_quantity` L670, `test_invalid_sl_distance_rejects_before_any_division` L694, `test_qty_explosion_guard_rejects_an_absurd_risk_arm` L709, `test_lot_skew_rejects_when_rounding_wastes_too_much` L730, `test_position_value_cap_rejects_when_it_can_be_reached` L748, `test_a_multiplier_above_one_exceeds_every_clamp_arm` L804, `test_the_ceiling_itself_is_exactly_two_times_raw` L846, `test_perf_weight_is_never_wired_in_production` L874, `test_the_sizer_has_no_mode_branch` L924, `test_there_is_exactly_one_sizing_call_site_on_the_entry_path` L937.
+  - `tests/crash_test/ct_day3_isolated_batch2.py` (5): `ct070` L101, `ct075` L132, `ct084` L179, `ct086` L224, `ct087` L269.
+  - `tests/unit/test_phase3_delivery_caps_conditional_capital.py` (11): `test_allocation_cases` L93, `test_allocation_dormancy_flag_off_ignores_active_types` L100, `test_count_open_delivery_only_cnc_and_open_statuses` L112, `test_count_daily_delivery_only_today_cnc` L123, `test_open_delivery_cap_rejects_4th` L136, `test_daily_delivery_cap_rejects_6th` L149, `test_delivery_under_cap_approves` L163, `test_inertness_intraday_bucket_ignores_delivery_cap` L177, `test_inertness_count_open_delivery_zero_when_no_cnc` L192, `test_mis_regression_global_cap_unchanged` L203, `test_reject_path_zero_positional_no_borrow` L223.
+  - `tests/unit/test_delivery_config_independence.py` (21): `test_t1_recorded_cnc_risk_legs_are_unchanged` L167, `test_t1_every_leg_equals_the_pre_change_arithmetic` L181, `test_t1_shipped_delivery_values_equal_todays_effective_values` L194, `test_t2_changing_an_mis_key_does_not_move_any_delivery_limit` L210, `test_t2_changing_a_delivery_key_does_not_move_any_intraday_limit` L221, `test_t2_delivery_keys_actually_bind_on_a_delivery_entry` L232, `test_t2_gate_daily_loss_is_per_book_both_directions` L284, `test_t2_gate_sector_cap_is_per_book` L300, `test_t3_t4_missing_or_null_delivery_key_rejects_naming_the_key` L338, `test_t3_t4_rejection_is_not_a_fallback` L357, `test_t3_sizer_refuses_rather_than_inheriting` L373, `test_t3_gate_refuses_rather_than_inheriting` L382, `test_t5_the_shipped_config_loads` L394, `test_t5_valid_variants_are_not_rejected` L408, `test_t5_the_rejection_path_is_reachable_only_by_removing_or_nulling` L447, `test_t6_intraday_result_is_identical_however_delivery_is_configured` L463, `test_t6_intraday_legs_equal_the_pre_change_arithmetic` L476, `test_t7_drift_comparator_reads_no_sizing_or_risk_percentage` L490, `test_t7_drift_operands_are_snapshot_fields_only` L514, `test_b5_no_surviving_claim_that_delivery_is_never_live` L536, `test_b5_position_value_cap_reports_what_it_enforced` L548.
+
+  Evidence: the test files at the lines named (text only).
+
+<!-- END OF SECTION 4 -->

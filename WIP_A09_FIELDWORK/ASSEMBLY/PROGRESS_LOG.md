@@ -26,3 +26,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 17:13 IST | ASSEMBLY | STUDY section 14 (cross-topic boundaries; PLACEMENT_FAILED point left open) | A09_STUDY_2026-12-01.md | STUDY section 15
 01-Dec-2026 17:16 IST | ASSEMBLY | STUDY section 15 (points A09-AP-01 to AP-92 by script; UNKNOWNs A09-U-01 to U-33) | A09_STUDY_2026-12-01.md | STUDY section 16
 01-Dec-2026 17:17 IST | ASSEMBLY | STUDY section 16 (draft questions A09-Q-01 to Q-14; focused questions A07-06, P-28, H-49 included; A01-12, A08-29 not re-asked). Correction to the previous line: section 15 holds A09-U-01 to U-34 (34, not 33) | A09_STUDY_2026-12-01.md | STUDY section 17
+01-Dec-2026 17:18 IST | ASSEMBLY | STUDY section 17 (evidence index) | A09_STUDY_2026-12-01.md | STUDY section 2 (to be inserted after section 1)

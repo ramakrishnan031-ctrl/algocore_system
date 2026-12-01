@@ -7,3 +7,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 15:44 IST | DRAFT | section 3 (coverage matrix by script: 76 items, 22 OI entries, 63 related records; P07-S032 to P07-S036; no item without coverage) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 4 (intent sources)
 01-Dec-2026 15:49 IST | DRAFT | section 4 (intent sources collected: code texts, 233 legacy documents, approved records, 90 test files; P07-S037 to P07-S047) | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | section 5 (UNKNOWNs)
 01-Dec-2026 15:50 IST | DRAFT | section 5 (UNKNOWNs, points for the lead, draft status; P07-S048 to P07-S057); draft complete: 57 statements, all cited IDs resolve | A09_P07_CONFIG_AND_CROSS_TOPIC_DRAFT.md | CHECK helper (A09_P07_CHECK.md)
+01-Dec-2026 15:53 IST | CHECK | section 0 (header, verdicts and method) | A09_P07_CHECK.md | section 1 (P07-S001 to P07-S016; configuration tables re-checked by script)

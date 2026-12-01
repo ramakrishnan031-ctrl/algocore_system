@@ -365,3 +365,306 @@ L535, L564, L652; `capital/fund_manager.py` L100 to L101, L2337 to L2342; `capit
 L356.
 
 <!-- END OF SECTION 2 -->
+
+---
+
+## 3. The checks, one by one (`_run_checks`, in execution order)
+
+Each check appends its name to `checks_run` before testing; a failure returns `reject(check, reason)` at once. The
+callers turn a rejection into `_PipelineReject(failed_check, reason)` (P03-S067).
+
+### 3.1 Check 1 — KILL_SWITCH
+
+**P03-S037** — FACT. Run only when a kill switch is injected. Condition: `kill_active` (read once before the checks,
+P03-S029). Reason: "Kill switch is active; no new trades permitted". Threshold source: the kill switch's state
+(A13's); no configuration key of this engine. Evidence: `capital/risk_engine.py` L515 to L519.
+
+### 3.2 Check 2 — SIZING_VALID
+
+**P03-S038** — FACT. Condition: `not sizing_result.success`. Reason: "Sizing failed: {sizing_result.reason}".
+INTERPRETATION: through the non-test callers this check cannot fail: each of the three paths raises
+`SIZING_{constraint}` on a failed sizing before the lock is taken (P02-S110), and the allocator's enforce payload is
+built only after a successful sizing on the FCFS path and passed unchanged by `admit_prepared`; the check fails only
+for a direct call with a failed result. Evidence: `capital/risk_engine.py` L521 to L527; `signals/signal_processor.py`
+L1127 to L1128, L1147 to L1160, L1634 to L1638, L1646 to L1660, L2123 to L2124, L2464 to L2465.
+
+### 3.3 Check 3 — CAPITAL
+
+**P03-S039** — FACT. `bucket_avail` is `snap.intraday_avail` when `sizing_result.bucket == "intraday"`, otherwise
+`snap.positional_avail`. Condition: `bucket_avail < sizing_result.margin_required` (strict: equality passes). Reason:
+"Insufficient {bucket} capital: available={:.2f}, required={:.2f}". Units: rupees; the margin is the sizer's
+`qty × entry / leverage` (P02-S007). Threshold source: the fund manager's bucket availability (parts P04 and P05); no
+key of this engine. Evidence: `capital/risk_engine.py` L529 to L541.
+
+**P03-S040** — INTERPRETATION. The reservation that follows inside the same `portfolio_lock` needs the base margin
+plus the SL-M buffer (`base_margin × (1 + slm_margin_buffer_pct)`; 0.05, the fund manager's constructor default, equal
+to the committed `capital.slm_margin_buffer_pct`, which `main.py` does not pass: A02 K-08) against the same bucket
+availability, and no other thread can change that availability while the lock is held. So every entry check 3 rejects
+would also fail the reservation, and an entry whose availability lies between the margin and 1.05 times the margin
+passes check 3 and is then refused as `RESERVE_FAILED` (P02-S120's interface, from the engine's side). Check 3 is the
+weaker of the two tests; it gives an earlier rejection under its own label, before checks 4 to 10 run. With the
+sizer's live-margin branch wired (not in the `main.py` build) the two margins would also differ by leverage (P02 CHECK
+O-04). Evidence: `capital/risk_engine.py` L531 to L541; `capital/fund_manager.py` L309, L341, L557 to L576;
+`config/system_config.yaml` L203; `main.py` L2718 to L2735 (no `slm` argument).
+
+### 3.4 Check 4 — OPEN_POSITIONS
+
+**P03-S041** — FACT. Delivery branch (`sizing_result.bucket == "positional"`): condition `open_delivery_count >=
+eff_max_open_delivery`; reason "Delivery position cap reached: {n} open delivery (CNC), max={m}". The count is the
+database count of trades in OPEN, PARTIAL or PENDING_FILL whose ENTRY order has product 'CNC' (P03-S024); it has no
+processor in-flight term, no live-reservation term and no "+1" (the candidate is not counted, hence `>=`). The comment
+records "A5 -- INTENTIONAL asymmetric coupling" and NI-3 (22-Aug-2026): "This branch is LIVE and rejects real delivery
+entries." Threshold source: `risk.max_open_delivery_positions` (P03-S019). Evidence: `capital/risk_engine.py` L543 to
+L570.
+
+**P03-S042** — FACT. Intraday branch (any other bucket): `legacy_total = active_count + processor_in_flight_count`;
+`reserved_inflight = count_live_reservations()` if the fund manager has that method, else 0; `authoritative_total =
+max(open_count + reserved_inflight, active_count) + 1`; `effective_total = max(legacy_total, authoritative_total)`;
+condition `effective_total > self._max_open`; reason "Position cap reached: {effective_total} active
+(db_active[open+partial+pending_fill]={active_count}, open_partial={open_count}, live_reservations={reserved_inflight},
+processor_in_flight={processor_in_flight_count}), max={max}". Threshold source: `risk.max_open_positions` (`_max_open`).
+Evidence: `capital/risk_engine.py` L571 to L618.
+
+**P03-S043** — HISTORICAL. The comments give the history of the formula: FIX-018, the processor's in-flight count
+against concurrent signals; Bug E (P0, 2026-06-15), the single `active_count` query; FIX-181 (off-by-one): the
+processor's count already includes the candidate, so "active_total == max_open means 'candidate + (max_open - 1)
+existing' = max_open total -> ALLOW ... The previous `>=` rejected the legitimate final slot (max=3 only ever held
+2)"; FIX-185: the in-flight snapshot "is taken in signal_processor at increment time, BEFORE the candidate acquires
+portfolio_lock, so a burst of signals admitted at restart could under-count it ... (observed: 6 open vs max 5 on the
+18-Jun restart)", hence the reservation-based authoritative count, "+1 for THIS candidate", and "max() with
+legacy_total => can only ever HARDEN the cap, never loosen it". The incidents are runtime claims not examined here.
+Evidence: `capital/risk_engine.py` L572 to L604.
+
+**P03-S044** — INTERPRETATION (arithmetic). At the committed cap of 5, with no other signal in flight (processor count
+1, the candidate): 4 open or reserved entries give `authoritative_total` 5 and `legacy_total` 5, so the candidate
+passes as the fifth; 5 give 6 and it is rejected. The branch therefore holds at most `max_open_positions` open,
+pending or reserved entries counted together, of either book, at the moment of each intraday decision (P03-S046).
+Evidence: `capital/risk_engine.py` L585, L607 to L610; `config/system_config.yaml` L271.
+
+**P03-S045** — INTERPRETATION. `legacy_total` can count one entry twice. The processor increments its counter before
+the lock and decrements it only in the path's `finally`, after `place()` returns; `place()` writes the PENDING_FILL
+trade row outside the lock (the engine's own comment, L623 to L625). An entry that has written its row but not yet
+left its pipeline is then in `active_count` and in the processor count read by a later signal; the processor count
+also includes signals that will be rejected after their increment (for example by the per-strategy cap). Because
+`effective_total` takes the larger total, such an over-count can reject a candidate at the boundary that
+`authoritative_total` alone would admit; it cannot admit beyond `authoritative_total`. Whether this occurred in
+production is UNKNOWN / NOT ESTABLISHED. (The counter itself and its timing are A06's.) Evidence:
+`capital/risk_engine.py` L585, L607, L609, L621 to L627; `signals/signal_processor.py` L1248 to L1258, L1302 to
+L1307, L1446.
+
+**P03-S046** — INTERPRETATION (arithmetic). The A5 asymmetry: the intraday branch counts every position and
+reservation of both books (`count_active_positions`, `count_open_positions` and `count_live_reservations` have no
+product filter), so delivery holdings, including CNC positions held over several days, occupy intraday slots, while
+the delivery branch counts only CNC positions and ignores both the intraday positions and `max_open_positions`. At the
+committed caps (5 and 3): with 3 delivery positions open, at most 2 intraday entries pass (5 in total); with 5 intraday
+positions open, up to 3 delivery entries still pass (8 in total). The maximum number of concurrent positions thus
+depends on arrival order (5 to 8), while the YAML calls `max_open_positions` the "PORTFOLIO-wide cap" and "portfolio-wide
+cap on concurrent open positions". HISTORICAL: the comment says "at current capital, capital binds long before these
+counts, so the coupling is academic" (not examined). Evidence: `capital/risk_engine.py` L545 to L556, L564 to L618;
+`core/state_store.py` L618 to L656, L867 to L877; `capital/fund_manager.py` L1562 to L1576;
+`config/system_config.yaml` L267 to L271, L283.
+
+**P03-S047** — INTERPRETATION. The delivery branch reads database rows only. The trade row and its ENTRY order row are
+written by the order placer after the lock is released (the engine's comment L623 to L625; the ENTRY rows at
+`orders/order_placer.py` L1617 and L4669, A03 P-09; A10's), so two delivery entries admitted close together can both
+read the same count and both pass; the count also misses a trade whose CNC ENTRY row is not yet written (inner join).
+This is the window FIX-185 closed for the intraday branch with the live reservations. Whether it occurred in
+production is UNKNOWN / NOT ESTABLISHED. Evidence: `capital/risk_engine.py` L564 to L570, L587 to L602;
+`core/state_store.py` L867 to L877.
+
+### 3.5 Check 5 — DAILY_TRADES
+
+**P03-S048** — FACT. Delivery branch: condition `daily_delivery_count >= eff_max_daily_delivery`; reason "Delivery
+daily trade limit reached: {n} delivery (CNC) today, max={m}". The count is today's executed trades (by
+`created_at`) whose ENTRY order is CNC; no reservation term. Threshold source: `risk.max_daily_delivery_trades`.
+Evidence: `capital/risk_engine.py` L644 to L658; `core/state_store.py` L879 to L893.
+
+**P03-S049** — FACT. Intraday branch: `reserved_inflight_daily = count_live_reservations()` if present, else 0;
+`authoritative_daily = settled_today + reserved_inflight_daily`; `effective_daily = max(daily_count,
+authoritative_daily)`; condition `effective_daily >= self._max_daily` (the candidate is not counted, no "+1"); reason
+"Daily trade limit reached: {effective_daily} (db_today={daily_count}, settled_today={settled_today},
+live_reservations={reserved_inflight_daily}), max={max}". Threshold source: `risk.max_daily_trades`. HISTORICAL: the
+Bug B comment (2026-06-19) cites "the 18-Jun 8-vs-5 burst" and says "REJECTED/FAILED/CANCELLED enter NEITHER term ...
+so a rejection frees the slot and the next signal retries to reach max -- Rama's requirement" (an attribution by the
+comment, not a statement of Rama recorded by this project). Evidence: `capital/risk_engine.py` L620 to L643, L659 to
+L671.
+
+**P03-S050** — INTERPRETATION. (a) The comment describes the live reservations as "all today's: intraday, reset daily";
+`count_live_reservations()` has no product or date filter, so it also counts delivery reservations and any
+reservation still live from an earlier day. (b) `daily_count` and `settled_today` have no product filter either, so
+delivery entries count toward the intraday daily cap (the same asymmetry as P03-S046), while the delivery cap counts
+CNC entries only. (c) The day key is the trade row's `created_at` date: a trade created today counts for the rest of
+the day whatever its later status, unless it becomes CANCELLED, FAILED or REJECTED (outside the executed set), which
+frees the slot. (d) Arithmetic at the committed 10: 9 counted entries pass the candidate as the tenth; 10 reject it.
+Evidence: `capital/risk_engine.py` L630 to L638, L659 to L664; `core/state_store.py` L734 to L756, L831 to L853;
+`capital/fund_manager.py` L1562 to L1576.
+
+**P03-S051** — INTERPRETATION. The delivery daily branch has no reservation term, so the burst window that Bug B
+closed for the intraday cap (rows written after the lock) is open for delivery entries in the same way as P03-S047.
+Whether it occurred in production is UNKNOWN / NOT ESTABLISHED. Evidence: `capital/risk_engine.py` L621 to L627,
+L652 to L658.
+
+### 3.6 Check 6 — CONSECUTIVE_LOSSES
+
+**P03-S052** — FACT. Condition: `consec >= self._max_consec`, where `consec` is the trailing loss count of today's
+closed trades (P03-S053, section 4). Reason: "Consecutive loss limit reached: {consec} straight losses, max={max}". The
+comment says the check is "deliberately SHARED — no delivery variant. The streak breaker is a portfolio-wide circuit
+and applies to delivery entries too." FIX-183 scoped the streak to today ("A cross-day streak was a deadlock"). Threshold
+source: `risk.max_consecutive_losses`. INTERPRETATION: at the committed 4, the fourth loss in a row today blocks every
+new entry; the streak can end later that day only when a trade still open closes with a result that is not a loss
+(the newest closed trade decides). Evidence: `capital/risk_engine.py` L345 to L350, L673 to L682.
+
+**P03-S053** — INTERPRETATION. What the streak counts (the store read is A03's): trades with status CLOSED or
+CLOSED_MANUAL, `net_pnl IS NOT NULL`, `SUBSTR(exit_time,1,10)` equal to today, newest `exit_time` first; trades of
+every strategy and both books, including delivery trades entered on an earlier day and closed today. A closed row whose
+`net_pnl` is NULL is skipped, neither breaking nor extending the streak; EXITING trades are not counted until they
+close. Ties in `exit_time` have no secondary order. The read asks for `max_consecutive_losses + 1` rows, one more than
+the decision needs (harmless). Evidence: `core/state_store.py` L972 to L1009; `capital/risk_engine.py` L349 to L350,
+L805 to L817.
+
+### 3.7 Check 7 — DAILY_LOSS
+
+**P03-S054** — FACT. `limit = eff_daily_loss_pct * snap.total`; `daily_pnl = snap.daily_realized_pnl`;
+`unrealized_mtm, mtm_fresh = self._fm.get_unrealized_mtm_status()`; `use_unrealized =
+self._daily_loss_include_unrealized and mtm_fresh`; `enforced_pnl = daily_pnl + (unrealized_mtm if use_unrealized
+else 0.0)`; `shadow_pnl = daily_pnl + (unrealized_mtm if mtm_fresh else 0.0)`. Condition: `enforced_pnl < 0 and
+snap.total > 0 and abs(enforced_pnl) >= limit`; then `_fx_daily_loss.inc()` and the reason "Daily loss limit hit:
+total_pnl={enforced_pnl:.2f} (realized={daily_pnl:.2f}{u_note}), limit={limit:.2f}", with `u_note` " +
+unrealized=..." or " (realized-only)". Units: rupees; the limit is a fraction of total capital (both buckets).
+Threshold source: `risk.daily_loss_limit_pct` (intraday) or `risk.delivery_daily_loss_limit_pct` (delivery).
+Evidence: `capital/risk_engine.py` L684 to L731.
+
+**P03-S055** — FACT. Logs of check 7: with the unrealized switch on and the MTM not fresh, a WARNING
+"risk_engine.daily_loss.mtm_unavailable: enforcing realized-only (unrealized MTM stale/unavailable) realized=%.2f
+limit=%.2f" on every call; with total above 0, a fresh MTM and the switch off, an INFO
+"risk_engine.daily_loss.would_reject_with_unrealized ..." on every call where the shadow sum would reject and the
+enforced sum would not. Freshness is the fund manager's: the last refresh succeeded and is at most
+`_MTM_STALE_AFTER_SEC = 45.0` seconds old; the MTM values are written by the reconciler's refresh (A12's) through
+`update_unrealized_mtm` and `mark_unrealized_mtm_refreshed`. Evidence: `capital/risk_engine.py` L684 to L720;
+`capital/fund_manager.py` L1615 to L1625, L1648 to L1672.
+
+**P03-S056** — INTERPRETATION. `daily_realized_pnl` is `SUM(pnl_delta) FROM fm_ledger WHERE date = today` (A03 Q-42):
+net of costs, wins and losses together, so a profitable earlier trade offsets later losses before the limit is
+tested, and every RESET_PNL counter-entry of the date is included (P03-S058). Arithmetic: at the committed 0.03 and a
+total capital of 10,000, the limit is 300 rupees of net realized loss. HISTORICAL: the dashboard's daily-loss figure
+uses only the negative `RELEASE_USED` deltas and excludes this reader because of RESET_PNL (A15's decision D2,
+`ops_dashboard/docs/G2a_capacity_inventory.md` L53, L278), so the dashboard and the gate measure the day's loss
+differently. Evidence: `core/state_store.py` L2646 to L2679; `capital/fund_manager.py` L1596 to L1599;
+`config/system_config.yaml` L316 to L317.
+
+**P03-S057** — INTERPRETATION. "Per book" (RE18) means a per-book percentage only: both books compare the same
+account-wide realized P&L (and the same account-wide MTM) with a percentage of the same total capital. With both
+committed at 0.03, the split has no effect at the committed files; it would matter only if the two values differed.
+RE18's scope note says the fund manager's post-close circuit breaker stays global; that breaker is parts P04 and
+P05's. Evidence: `capital/risk_engine.py` L41 to L48, L327 to L339, L693 to L695; `config/system_config.yaml` L309 to
+L317.
+
+**P03-S058** — INTERPRETATION. `reset_daily_pnl` writes a RESET_PNL row with `pnl_delta = -old_pnl`, which brings the
+date's sum back to 0; the EOD job runs it at `eod_squareoff_time` 15:17 (comment: "it also does ... fund_manager.reset_daily_pnl",
+committed), and a partial-failure retry can write a second RESET_PNL row (`orders/eod_squareoff.py` L253 to L255). An
+entry gated after a reset on the same date would see only the realized P&L booked after the reset. The committed
+`eod_entry_cutoff` is 15:15 and `entry_end` 15:00; whether any admission can reach the gate after the reset (a manual
+EOD fire, the gate or retest paths) is the callers' (A06, A12) to establish. Evidence: `capital/fund_manager.py`
+L1686 to L1715; `config/system_config.yaml` L47 to L53; `core/state_store.py` L2663 to L2665.
+
+**P03-S059** — INTERPRETATION. When `snap.total <= 0`, check 7 never rejects and check 8 is skipped. Check 3 runs first
+and rejects any sized entry whose bucket availability is below its margin, so these two guards decide only if a
+bucket's availability can exceed a non-positive total (the fund manager's invariant, part P05's subject). Evidence:
+`capital/risk_engine.py` L531 to L541, L711, L722, L736.
+
+### 3.8 Check 8 — SECTOR_EXPOSURE
+
+**P03-S060** — FACT. Run only when `snap.total > 0`: `projected = effective_sector_margin +
+sizing_result.margin_required`; if `projected > eff_max_sector_pct * snap.total` (strict), `_fx_sector_cap.inc()`,
+then in mode "enforce" a rejection "Sector exposure would exceed limit: projected={:.2f} ({:.1f}%), max={:.1f}%", and
+in mode "observe" a WARNING "risk_engine.sector_cap_would_reject mode=observe verdict=WOULD_REJECT symbol=%s sector=%s
+current_pct=%.1f%% projected_pct=%.1f%% threshold_pct=%.1f%% projected=%.2f total=%.2f", after which the checks
+continue. The committed mode is `observe`, so the check rejects nothing at the committed files; the would-reject
+WARNING is logged on every call above the threshold. Threshold source: `risk.max_sector_exposure_pct` (intraday) or
+`risk.delivery_max_sector_exposure_pct` (delivery); mode `risk.sector_cap_mode`. Evidence: `capital/risk_engine.py`
+L733 to L763; `config/system_config.yaml` L313 to L314, L322.
+
+**P03-S061** — INTERPRETATION. The cap's unit is margin, not position value: the trade rows' `margin_reserved` is the
+placer's `required_margin(qty, entry_price, intent)` (`qty × price / leverage`, no SL-M buffer; A10's write), the live
+reservations' `margin` includes the SL-M buffer, and the candidate's `margin_required` excludes it. For an intraday
+entry (leverage 5.0) a sector at the 0.40 threshold holds positions worth about twice the total capital; for a
+delivery entry (leverage 1.0), 40 percent. The YAML describes the key as "max 40% of total capital in one sector" and
+the schema as "max fraction of capital in one sector", without saying margin or value. Evidence:
+`capital/risk_engine.py` L733 to L738; `orders/order_placer.py` L965 to L973, L1001 to L1007;
+`capital/fund_manager.py` L557 to L612; `config/system_config.yaml` L208 to L210, L313; `core/config_loader.py` L785.
+
+**P03-S062** — INTERPRETATION. As for check 7, "per book" is a per-book threshold applied to one account-wide figure:
+`effective_sector_margin` sums trade rows of every product and reservations of both books in the sector. With both
+thresholds committed at 0.40, the split has no effect at the committed files. Evidence: `capital/risk_engine.py`
+L327 to L339, L354 to L358; `core/state_store.py` L909 to L932.
+
+**P03-S063** — INTERPRETATION (arithmetic). At the committed sizing limits a position's value is at most 10 percent of
+total capital (the concentration rung, P02-S117), so its margin is at most 2 percent (intraday, leverage 5) or 10
+percent (delivery, leverage 1) of total capital. With at most 5 intraday and 3 delivery positions (P03-S046), a
+sector's margin sum is at most about 5 × 2 + 3 × 10 = 40 percent, plus the 5 percent buffer on any unfilled
+reservation, so `projected > 0.40 × total` needs nearly every slot in one sector, including all three delivery slots.
+This agrees in substance with the registry's "cap unapproachable at current sizing" (HISTORICAL, P03-S015); total
+capital moving between entry and check, and the buffers, decide the edge cases. Whether the threshold was ever crossed
+in production is UNKNOWN / NOT ESTABLISHED. Evidence: `config/system_config.yaml` L208 to L210, L226, L254, L271,
+L283, L313; `capital/position_sizer.py` L494 to L500 (P02-S117).
+
+### 3.9 Check 9 — CONTRARY_POSITION
+
+**P03-S064** — FACT. When `active_direction` is not `None`: `incoming_direction = "LONG" if side == "BUY" else
+"SHORT"`; contrary when incoming LONG meets active SHORT or incoming SHORT meets active LONG; then a WARNING
+"CONTRARY_POSITION wash trade blocked: symbol=%s incoming=%s conflicting_position=%s" and the reason "Cannot open
+{incoming} position: active {active} position exists for {symbol} (wash trade prevention)" (FIX-019). A stored
+direction other than LONG or SHORT is never contrary, and any side other than exactly "BUY" counts as SHORT; the
+processor always passes "BUY" or "SELL" (P02-S135). Threshold source: none (a state test). Evidence:
+`capital/risk_engine.py` L765 to L786.
+
+### 3.10 Check 10 — DUPLICATE_SYMBOL
+
+**P03-S065** — FACT. Condition: `has_dup` (any trade of the symbol in PENDING_FILL, OPEN or PARTIAL). Reason: the
+f-string "Active position or in-flight order already exists for symbol", which has no placeholder, so the symbol does
+not appear in the reason. The test has no product filter and no date term. Threshold source: none. Evidence:
+`capital/risk_engine.py` L788 to L794; `core/state_store.py` L934 to L948.
+
+**P03-S066** — INTERPRETATION. Checks 9 and 10 read one predicate: both store reads select trades of the symbol in
+the same three statuses, so `active_direction is not None` exactly when `has_dup` is true (barring a row change between
+the two reads). Together they reject any entry on a symbol with an active trade: check 9 takes the opposite-direction
+case and check 10 the rest. By code order check 9 can fire whenever an opposite-direction active trade exists.
+HISTORICAL: a legacy document records "`CONTRARY_POSITION` has fired ZERO times in 109,254 signals" and, as its
+OPEN-4, that "gate 3 makes gate 2 unreachable"; the code order (check 9 before check 10) does not support
+"unreachable", and the count is a runtime claim not examined here (UNKNOWN / NOT ESTABLISHED). The three statuses
+leave out EXITING, PENDING and UNKNOWN_IN_FLIGHT (A03 P-07, section 10). Evidence: `capital/risk_engine.py` L361 to
+L364, L765 to L794; `core/state_store.py` L934 to L970; `docs/audit/rulings_1_2_verification_07aug2026.md` L80 to
+L86, L397.
+
+### 3.11 Results and summary
+
+**P03-S067** — FACT. On a rejection the callers raise `_PipelineReject(approval.failed_check, approval.reason)`, and
+A06's handlers write the signal status `REJECTED_<check>` with the reason: `REJECTED_KILL_SWITCH`,
+`REJECTED_SIZING_VALID`, `REJECTED_CAPITAL`, `REJECTED_OPEN_POSITIONS`, `REJECTED_DAILY_TRADES`,
+`REJECTED_CONSECUTIVE_LOSSES`, `REJECTED_DAILY_LOSS`, `REJECTED_SECTOR_EXPOSURE`, `REJECTED_CONTRARY_POSITION` or
+`REJECTED_DUPLICATE_SYMBOL`; the delivery and intraday branches of checks 4 and 5 share one status each and differ
+only in the reason text. The statuses of the processor's two rules are `REJECTED_STRATEGY_POSITION_LIMIT` and
+`REJECTED_SYMBOL_DIRECTION_DAILY_LIMIT` (section 6). The status write and the release are A06's. Evidence:
+`signals/signal_processor.py` L94 to L100, L1193 to L1217, L1324 to L1325, L1661 to L1677, L2154 to L2155, L2488 to
+L2489.
+
+**P03-S068** — FACT. Summary of the checks at the committed files (code-effective values under the `main.py` wiring;
+production values UNKNOWN / NOT ESTABLISHED):
+
+| # | Check | Threshold (key) | Committed / code-effective | Test | Books | Mode |
+|---|---|---|---|---|---|---|
+| 1 | KILL_SWITCH | kill-switch state (A13) | runs (switch injected) | SOFT_KILL or HARD_KILL | shared | enforce |
+| 2 | SIZING_VALID | sizer result | n/a | `success` false | shared | enforce (unreachable via callers) |
+| 3 | CAPITAL | bucket availability (FM) | n/a | avail < margin | bucket of the sizer | enforce |
+| 4 | OPEN_POSITIONS | `risk.max_open_positions`; `risk.max_open_delivery_positions` | 5; 3 | intraday: effective total > 5; delivery: CNC open ≥ 3 | split (A5 asymmetry) | enforce |
+| 5 | DAILY_TRADES | `risk.max_daily_trades`; `risk.max_daily_delivery_trades` | 10; 5 | intraday: effective daily ≥ 10; delivery: CNC today ≥ 5 | split (A5 asymmetry) | enforce |
+| 6 | CONSECUTIVE_LOSSES | `risk.max_consecutive_losses` | 4 | today's trailing losses ≥ 4 | shared | enforce |
+| 7 | DAILY_LOSS | `risk.daily_loss_limit_pct`; `risk.delivery_daily_loss_limit_pct`; `risk.daily_loss_include_unrealized` | 0.03; 0.03; false | net loss ≥ pct × total (realized only) | per-book pct, account-wide P&L | enforce (unrealized in shadow) |
+| 8 | SECTOR_EXPOSURE | `risk.max_sector_exposure_pct`; `risk.delivery_max_sector_exposure_pct`; `risk.sector_cap_mode` | 0.40; 0.40; observe | projected margin > pct × total | per-book pct, account-wide sum | observe (logs only) |
+| 9 | CONTRARY_POSITION | none | n/a | opposite-direction active trade | product-blind | enforce |
+| 10 | DUPLICATE_SYMBOL | none | n/a | any active trade of the symbol | product-blind | enforce |
+
+Evidence: sections 3.1 to 3.10; `config/system_config.yaml` L271 to L272, L283 to L284, L313 to L317, L322, L324;
+`main.py` L2896 to L2925.
+
+<!-- END OF SECTION 3 -->

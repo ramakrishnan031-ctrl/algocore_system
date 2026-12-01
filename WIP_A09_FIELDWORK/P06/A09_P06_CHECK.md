@@ -346,3 +346,111 @@ L492-503 (quoted text L497-501).
 **P06-S075** — CONFIRMED. L182-189.
 
 <!-- END OF SECTION 3 -->
+
+## 4. Statements P06-S076 to P06-S100
+
+**P06-S076** — CONFIRMED. L204-229 (L207-209, L211-213, L215-218, L220, L221-229); both callers hold `_lock`
+(L155-165, L172-179); `_active` is only read or added to (L80, L89, L126, L157, L173-174, L207), never pruned.
+
+**P06-S077** — CONFIRMED. L231-250 (13 columns L236-239, 13 placeholders L240), L252-271; `core/state_store.py`
+L505-544.
+
+**P06-S078** — CONFIRMED (re-derived by reading). `core/state_store.py` L110 with L241-242 (`PRAGMA foreign_keys =
+ON` on every connection); `core/schema.sql` L957-979 (foreign keys L977-978, not deferrable, so a violation fails the
+statement; NOT NULL L959-967 and L973; `qty` DEFAULT 0 at L965 applies only when the column is omitted, and the INSERT
+names it, L236-240). The entry is added before the write (L125-128); failures are only logged (L249-250, L270-271);
+the UPDATE's row count is not read (L252-271). A NULL child key satisfies a foreign key (SQL rule). The fixture's
+comment (`tests/unit/test_fix135_shadow_engine.py` L17-19) gives the v26 foreign keys as the reason for seeding.
+
+**P06-S079** — CONFIRMED. `core/schema.sql` L951-955 (banner), L957-973 (the 16 columns as listed), L975-978 (foreign
+keys, "O1 (v26)"), L981-985 (indexes), L1638 (v21), L1646-1649 (v26); no CHECK in L957-979. Note: the draft's L1645
+belongs to the v25 entry (immaterial).
+
+**P06-S080** — CONFIRMED. `git grep` (mandatory exclusions): `ShadowEngine` only in the module (L68) and
+`tests/unit/test_fix135_shadow_engine.py`; `set_shadow_engine` only at L14; `shadow_trades`, outside the module and
+the schema, only in `core/migrations.py` L40 and L117, `scripts/backup_restore_drill.py` L66, `scripts/eod_cleanup.py`
+L197 and L201 (list L198-204; child delete L258-263), the test file and legacy documents; nothing under `reports/`.
+`core/evidence_artefact_manifest.txt` L33; `main.py` L2963-2971; no `shadow_engine` or `ShadowEngine` in
+`signals/signal_processor.py`. A03 H-49, A06 EV-10 and A05 XC-06 as cited.
+
+**P06-S081** — CONFIRMED. `wc -l` gives 279; the only construction is `_make_engine` (L43-44); classes L54, L110,
+L206, L260 with 4, 7, 4 and 2 tests; L80 (`today_ist()`), L92-104 (REJECTED), L125, L154, L238 (gross results);
+fixture L15-41 with the comment at L17-19.
+
+**P06-S082** — CONFIRMED. Index L129, L218, L219, L253; A03 AUDIT L1017-1029 (H-49; Owner L1027) and L1092 (hand-off
+row); A05 AUDIT XC-06 Owner ("A09 (the shadow engine)"); A06 AUDIT EV-10 Owner ("A09 (the shadow engine; ...)"); Open
+Issues Register A05-55 Owner ("XC-06: A09 (the shadow engine)").
+
+**P06-S083** — CONFIRMED. `git grep -i` for `shadow_trades`, `shadow_engine` and `ShadowEngine` in `allocation/`,
+`regime/` and `v3_chain/`: no match; `allocation/models.py` L67-70; `allocation/portfolio_allocator.py` L276-283;
+`docs/audit/regime_phase1_investigation_18jul2026.md` L261-270 (JSONL chosen; `shadow_trades` named as a "precedent"
+at L268-270). Item (d): the ownership stays open and no reading is adopted. Note: H-49 records the ownership in its
+Owner field as "A09 or A18 (index question)" under the classification ISSUE; the label OPEN QUESTION is the draft's
+own label for that open point (likewise "(OPEN QUESTION; not decided here)" in P06-S105), and no register entry holds
+the question (the Open Issues Register names the shadow engine only in A05-55, a different question).
+
+**P06-S084** — CONFIRMED. `docs/audit/mk3_fk_enforcement_25jul2026.md` L105, L7-12 (date L8; method L11-12);
+`docs/audit/fixes_15jul2026.md` L50-56 (BEFORE and AFTER both 0); `docs/decisions/DESIGN_09_prune_retention.md` L103;
+A05 XC-06 (the deployed-variant UNKNOWN).
+
+**P06-S085** — CONFIRMED. Open Issues Register A07-06 (the note of 24-Nov-2026 quoted in its Question; Status OPEN
+QUESTION; Resolution as quoted); A07 AUDIT SL-12 (L944); A07 STUDY L1041 (P07-S047).
+
+**P06-S086** — CONFIRMED. Each cell checked. Governor L91-127; allocator L56-74, L130-174. Script `compute_sharpe`:
+CLOSED L95, `SUM(net_pnl)` per date L91-92, `net_pnl IS NOT NULL` L96, bounds L97-98 with the start D − lookback
+(L85-87), None below two dates (L105-106), 0.0 at zero spread (L113-114); `compute_win_rate`: L137, L140-143, win
+`p > 0` L153, count L148; `_get_active_strategies`: L162-164, L167-169, no money condition; `--lookback` 30 (L60);
+`--date` or `today_ist()` (L35, L315). D − 30 to D inclusive is 31 dates. No `mode` term in any of the six queries.
+
+**P06-S087** — CONFIRMED. Governor L98, L117; allocator L144; script L95, L140, L168; `core/state_store.py` L1794-1822
+(quotation L1799-1802; "..." stands for "(Task 4, 2026-06-19)"), L1824-1873. The only non-test writer of
+CLOSED_MANUAL is L1814 (text search), called at `orders/order_reconciler.py` L1231.
+
+**P06-S088** — CONFIRMED. Governor L95, L114, L121; allocator L141, L145; script L92, L96, L137, L141, L153;
+`orders/order_manager.py` L613. INTERPRETATION sound (gross +15 with charges 20: +15 in the governor's sum, a net −5
+and no win for the other two; P06-S096).
+
+**P06-S089** — CONFIRMED. Governor L95, L121; allocator L145; script L96, L141, L165-172; P06-S024 (status first, money
+fields in a later statement).
+
+**P06-S090** — CONFIRMED. Governor L99, L113, L118-119; allocator L142, L146; script L91, L97-98, L142-143, L169;
+`core/state_store.py` L3194-3230 (quotations L3197, L3205-3207, L3213-3214); P03-S053 (CONFIRMED in the P03 CHECK);
+A03 R-12, R-13; A07 SL-13 (A07 AUDIT L958; UNKNOWN / NOT ESTABLISHED).
+
+**P06-S091** — CONFIRMED. Governor L109, L118-119; allocator L59, L73-74, L146; script L60, L85-87, L97-98, L131-133,
+L142-143, L162-164, L169; A07 STUDY L1029-1030 (P07-S017, P07-S019).
+
+**P06-S092** — CONFIRMED. Governor L92-93, L106-108; script L35, L315; allocator L73.
+
+**P06-S093** — CONFIRMED. Governor L97, L116; allocator L147; script L94, L139, L167; `signals/signal_processor.py`
+L1455, L2260, L2557 (`strategy=strategy_name`); `orders/order_placer.py` L996-1000 (`create_trade(...,
+strategy=strategy, ...)`).
+
+**P06-S094** — CONFIRMED. Script L258-265 (rounding 4, 4, 2; `total_trades` unrounded), L273-289 (INSERT OR REPLACE,
+then `_check_demotion`), L176-230 (reads `strategy_metrics`; logs CRITICAL; sends only with a notifier, and `main`
+passes `notifier=None`, L322); `git grep -i` for `strategy_metrics`, `sharpe` and `PAPER_ONLY` under `capital/`: no
+match; A07 SL-08 (A07 AUDIT L894).
+
+**P06-S095** — CONFIRMED. Script L11, L52-54, L308, L335-352 (skip L339); `main.py` L2233-2237.
+
+**P06-S096** — CONFIRMED (re-derived by arithmetic; item (e)). Nets: −100 − 20 = −120; −50 − 10 = −60; 15 − 20 = −5.
+Governor (CLOSED and CLOSED_MANUAL, gross): −100 − 50 + 15 = −135. Script (CLOSED only, net): −120 + (−5) = −125 as
+the date's `SUM(net_pnl)`; wins 0 of 2 (`p > 0`, L153). Allocator (both statuses, `net_pnl` not NULL): `COUNT(*)` 3,
+wins 0 (L140-141). Facts only: no defect, classification or meaning of Rama's note is inferred (A07-06 groundwork).
+
+**P06-S097** — CONFIRMED. A07 AUDIT SL-12 (L944: ISSUE; Owner as quoted); Open Issues Register A07-05 and A07-06
+(both OPEN QUESTION); A07 STUDY L1708 (A07-SU-38).
+
+**P06-S098** — CONFIRMED. P03-S053 and P03-S056 (CONFIRMED in the P03 CHECK); `core/state_store.py` L972-1009
+(day-scoped query L988-998), L3194-3230; callers `reports/daily_trade_review.py` L1055,
+`scripts/eod_broker_reconcile.py` L268, `scripts/reconcile_pnl.py` L151; `scripts/system_manager.py` L563-572 and
+`scripts/gemini_premarket_brief.py` L113-114 (text search).
+
+**P06-S099** — CONFIRMED. Every cell: governor L35-38, L191-196; `main.py` L849, L856-862, L2871;
+`core/config_loader.py` L1840-1844, L476-478; `config/system_config.yaml` L733-736, L241-243; `core/config_auditor.py`
+L412. `min_multiplier` has no non-test runtime reader (the A15 dashboard reads the raw YAML, P06-S063).
+
+**P06-S100** — CONFIRMED. Allocator L56-63; shadow engine L71-79; `git grep -i shadow_engine` in `config/` and
+`core/config_loader.py`: no match; `config/system_config.yaml` L492-506; no `environ` or `getenv` in the three files.
+
+<!-- END OF SECTION 4 -->

@@ -32,7 +32,8 @@
   the throttle, the kill-switch and shutdown checks and the exception routing (P1); the callers' sequencing stays with
   their topic (P5); A13 keeps the kill-switch implementation; A03 keeps the SQL and schema; earlier topics' IDs, owners,
   classifications, treatments and statuses are unchanged; A06-09 stays OPEN (P2). No V2 design, no recommendation.
-- **Started:** 01-Dec-2026 13:19 IST.
+- **Started:** 01-Dec-2026 13:19 IST. **Draft completed:** 01-Dec-2026 13:38 IST (all eleven sections; 148
+  statements; for the P03 checker).
 
 ---
 
@@ -1352,3 +1353,116 @@ the pre-flight's literal caps (P03-S119, P03-S120). Statements: P03-S093, P03-S1
 (Statement numbers abbreviated: S013 means P03-S013.) Evidence: the earlier records named; this part's statements.
 
 <!-- END OF SECTION 10 -->
+
+---
+
+## 11. UNKNOWNs and points for the AUDIT (no classification)
+
+### 11.1 UNKNOWN / NOT ESTABLISHED
+
+**P03-S136** — UNKNOWN / NOT ESTABLISHED. The production-effective value of every key in section 9 and of each
+strategy's `max_concurrent_positions`; the production distribution of the risk statuses (`REJECTED_<check>`,
+`REJECTED_STRATEGY_POSITION_LIMIT`, `REJECTED_SYMBOL_DIRECTION_DAILY_LIMIT`). HISTORICAL: legacy documents carry runtime
+counts (for example "`CONTRARY_POSITION` has fired ZERO times in 109,254 signals", P03-S066; the registry's "0 ever" for
+the daily-loss gate, P03-S015); none was examined. Evidence: none examined (no production configuration, database or
+log in scope).
+
+**P03-S137** — UNKNOWN / NOT ESTABLISHED. Whether, in production: the double count of P03-S045 rejected an entry; the
+delivery-branch windows of P03-S047 and P03-S051 let a delivery cap be exceeded; the sector threshold was ever crossed
+and how often the would-reject WARNING was logged (P03-S060, P03-S063); the MTM was fresh when the gate ran
+(P03-S055); an exception inside the engine produced `PLACEMENT_FAILED` (P03-S079); an admission reached the gate after
+the EOD reset (P03-S058); traded symbols lacked sector data (P03-S076; A05 IR-06); a PENDING trade held a live
+reservation (P03-S122). Evidence: as cited.
+
+**P03-S138** — UNKNOWN / NOT ESTABLISHED. The change history of the engine's lines and of the two processor rules
+(FIX-018, FIX-019, FIX-181, FIX-183, FIX-185, Bug B, Bug E, B-1, F1, H-7, BUG-NI9, NI-3, NI-12, fix item 1, TICK 2):
+the local clone is shallow, so only the dates written in comments are available here. Evidence: the clone has one
+commit (as P02-S176 records).
+
+### 11.2 Points for the AUDIT (raised for the lead; not classified)
+
+**P03-S139** — INTERPRETATION (point). Code-carried descriptions that the code does not match: RE2 and the `_approve`
+docstring on `risk_amount` (P03-S035); RE3's constructor list (P03-S010); RE14's imports (P03-S002); "takes NO
+defaults" (P03-S011); "Shorter than 9 on rejection" (P03-S006); "five sites" (P03-S020); the `processor_in_flight_count`
+docstring (P03-S022); the Bug E comment "kept only for the observability snapshot" (P03-S025); "Reads ... once at the
+start" (P03-S027); `_require_delivery`'s "both keys" (P03-S019); "stateless" and "No side effects" against the
+telemetry (P03-S016); the rule's "one COMPLETED trade" (P03-S096); the metrics comment "live_test override aware"
+(P03-S101); the stale line references ":89", ":102", ":96" (P03-S111); the legacy document's "unreachable" for check 9
+(P03-S066). Smaller items: the unused `datetime` import and the unused `in_flight_count` parameter (P03-S002,
+P03-S025); a snapshot that omits the values the checks decide on (P03-S031); check 10's reason without the symbol
+(P03-S065). Evidence: as cited.
+
+**P03-S140** — INTERPRETATION (point). Book scope of the caps: `max_open_positions` is not portfolio-wide for delivery
+entries, so concurrent positions can reach 5 to 8 depending on arrival order (P03-S046); delivery entries count toward
+the intraday daily cap but not the reverse (P03-S050); the per-book daily-loss and sector limits are per-book
+percentages over account-wide figures, equal at the committed values (P03-S057, P03-S062); no load-time check keeps a
+delivery cap tighter than its global twin (P03-S119). The asymmetry is stated as intentional ("A5 -- INTENTIONAL
+asymmetric coupling", L549 to L556), while the YAML calls the global cap "portfolio-wide". A02 also records LOCKED-YAML
+Q1's "Default value: 10" for `max_open_positions` against the file's 5 (A02 AUDIT L-13, table row 4). OPEN QUESTION
+(for the lead): whether the A09 AUDIT should put the intended scope of the global cap to Rama (OPEN FOR RAMA
+candidate). Evidence: as cited; `docs/locked_decisions.yaml` L187 to L193.
+
+**P03-S141** — INTERPRETATION (point). Concurrency: the delivery branches of checks 4 and 5 have no reservation term
+(P03-S047, P03-S051); checks 9 and 10 and the symbol-direction rule read trade rows only (P03-S099); the intraday cap's
+`legacy_total` can count one entry twice (P03-S045); 13 to 15 database reads run under `portfolio_lock` per admission
+(P03-S105; A03 P-12); the composite reads rely on database floors (P03-S124; A03 P-13); the A09 decisions admit by lock
+acquisition order (P03-S133; A06-02). Evidence: as cited.
+
+**P03-S142** — INTERPRETATION (point). Units and thresholds: check 3 is weaker than the reservation's buffered test
+and duplicates it under another label (P03-S040); the sector cap measures margin, not value (about twice the total
+capital in position value for intraday at the threshold, P03-S061), mixes buffered and unbuffered margins (P03-S071)
+and appears unreachable at the committed sizing (P03-S063); the daily-loss figure is net realized P&L, reset by the
+EOD RESET_PNL row (P03-S056, P03-S058), and the dashboard measures the day's loss differently (losses only, P03-S056);
+the streak counts trades closed today across books and skips rows with a NULL `net_pnl` (P03-S053); no check uses the
+trade's rupee risk (P03-S035). Evidence: as cited.
+
+**P03-S143** — INTERPRETATION (point). Silent or permissive defaults and fallbacks: the switches' schema defaults (the
+direction flag loads as false if its key is deleted, against the committed true; P03-S118); the constructor's silent
+coercion of `sector_cap_mode` (P03-S012); `count_live_reservations` absent gives 0 with no log (P03-S081); the private
+reads with defaults (`_one_trade_per_symbol_direction` False, `_max_daily` 0, `_max_open` 5; P03-S093, P03-S101,
+P03-S113); symbols without sector data pooled into "UNKNOWN" with no engine warning (P03-S075, P03-S076);
+`max_concurrent_positions` has no validator (P03-S088). In the `main.py` build at the committed files none of these
+defaults is in effect except the "UNKNOWN" pooling, whose extent depends on the sector data. Evidence: as cited.
+
+**P03-S144** — INTERPRETATION (point). Controls in observe or shadow mode at the committed files: check 8
+(`sector_cap_mode: observe`) rejects nothing, and the YAML, the loader and `main.py` comments say "Flip to `enforce`
+ONLY after an observe soak (>=1 session) + Rama's EXPLICIT approval" (HISTORICAL; `config/system_config.yaml` L318 to
+L321; `core/config_loader.py` L808 to L812; `main.py` L2909 to L2910), while the registry calls the soak "structurally
+eventless" (P03-S015, P03-S063); check 7's unrealized term is in shadow (`daily_loss_include_unrealized: false`, B-1).
+The allocator's comment "per-sector 0.40 is enforced there" (`allocation/portfolio_allocator.py` L181; A18's text) does
+not match the committed observe mode. OPEN QUESTION (for the lead): whether the AUDIT should put the observe and shadow
+states of these two controls to Rama, given that the comments make his approval the condition for enforcement (OPEN
+FOR RAMA candidate). Evidence: as cited.
+
+**P03-S145** — INTERPRETATION (point). Failure routing and logging: an exception inside the engine or the two rules is
+recorded as `PLACEMENT_FAILED`, not as a risk rejection (P03-S079, P03-S100); `RISK_BROKER_ERROR` cannot occur
+(P03-S080); per-call WARNINGs are not rate-limited (P03-S083). OPEN QUESTION (for the lead): as for the sizer
+(P02-S183), whether the engine-side part of the `PLACEMENT_FAILED` routing belongs to A09's AUDIT or stays with A06
+under D-44 P1 and P5. Evidence: as cited.
+
+**P03-S146** — INTERPRETATION (point). The symbol-direction rule and Ruling 2 (A06 ET-05): at the committed files the
+rule is on, per book and day-scoped, and overlaps the 300 s cooldown and check 10 (P03-S096, P03-S128); the legacy
+documents attribute to Rama a ruling that a flat symbol becomes eligible again at once, and call the flag's flip to
+false its "loosening half", not authorised (HISTORICAL). ET-05 already marks the intended rule OPEN FOR RAMA; the A09
+AUDIT may need to carry the rule's side (the committed true, the per-book scope, the `created_at` day key) into that
+question. Evidence: as cited.
+
+**P03-S147** — INTERPRETATION (point; cross-part and cross-topic pointers). Part P04: `release_slm_buffer` drops the
+strategy tag (P03-S089); the SL-M buffer against check 3 and inside check 8 (P03-S040, P03-S071); the reservation life
+cycle that the authoritative counts rely on (P03-S122, P03-S124). Part P05: the realized P&L and RESET_PNL (P03-S056,
+P03-S058); availability against total (P03-S059). Part P02: the sizer's `bucket` decides the engine's book (P03-S036).
+A18 and A06: the allocator's free-slot count uses the database active count without reservations (P03-S113); the
+processor's `_sector_for`, which feeds the allocator candidate's sector, looks for the cache methods `sector_for` and
+`get_sector`, which `InstrumentCache` does not define, so it returns "UNKNOWN" for every symbol, unlike the engine's
+lookup (`signals/signal_processor.py` L1605 to L1617; `core/instrument_cache.py` L219 to L295; A06's and A18's
+subject). A15: the dashboard's daily-loss source differs from the gate's (P03-S056). A10: the placer's kill-switch
+re-checks and its sector and margin writes (P03-S017, P03-S061, P03-S076). Evidence: as cited.
+
+### 11.3 Statement count
+
+**P03-S148** — FACT. This draft holds 148 numbered statements, P03-S001 to P03-S148: section 1, 19 (S001 to S019);
+section 2, 17 (S020 to S036); section 3, 32 (S037 to S068); section 4, 9 (S069 to S077); section 5, 7 (S078 to S084);
+section 6, 17 (S085 to S101); section 7, 7 (S102 to S108); section 8, 6 (S109 to S114); section 9, 6 (S115 to S120);
+section 10, 15 (S121 to S135); section 11, 13 (S136 to S148).
+
+<!-- END OF SECTION 11 -->

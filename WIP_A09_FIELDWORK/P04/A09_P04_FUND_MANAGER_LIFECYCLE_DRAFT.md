@@ -1085,7 +1085,8 @@ R:R, sizing, risk and capital allocation).
   holds the fund manager's lock. Evidence: L1356-1361; `main.py` L756-817.
 - **P04-S127** | FACT, INTERPRETATION | FACT (A06 PQ-02, A09 side): a drained signal that reaches `reserve` and then
   the processor's shutdown reject writes a RESERVE row and then a RELEASE row with the reason
-  "shutdown_before_placement" (`signals/signal_processor.py` L1403, L2220, L2526). INTERPRETATION: the fund manager's
+  "shutdown_before_placement", "shutdown_before_gate_placement" or "shutdown_before_retest_placement"
+  (`signals/signal_processor.py` L1403, L2220, L2526). INTERPRETATION: the fund manager's
   share of each such run is a lock acquisition and one database transaction per call, whose durations are UNKNOWN /
   NOT ESTABLISHED; if the process stops between the two rows, the RESERVE row stays without a RELEASE row and the record
   leaves memory at the restart (part P05). Evidence: the lines named; L584-595, L658-669.

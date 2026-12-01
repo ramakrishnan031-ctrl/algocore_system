@@ -12,3 +12,4 @@ Rule: append after every section; a resumed helper reads this log and the WIP br
 01-Dec-2026 13:32 IST | DRAFT | section 8 (main.py construction; P03-S109 to S114) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 9 (configuration keys)
 01-Dec-2026 13:34 IST | DRAFT | section 9 (configuration keys; P03-S115 to S120) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 10 (inherited items)
 01-Dec-2026 13:36 IST | DRAFT | section 10 (inherited items; P03-S121 to S135) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | section 11 (UNKNOWNs and points for the AUDIT)
+01-Dec-2026 13:38 IST | DRAFT | section 11 (UNKNOWNs and points for the AUDIT; P03-S136 to S148); DRAFT COMPLETE (148 statements) | A09_P03_RISK_ENGINE_AND_CAPS_DRAFT.md | hand-back to the lead; next: P03 CHECK helper

@@ -788,8 +788,39 @@ CONFIRMED, with one wording clarification.
 
 ## 6. Identifiers
 
-(pending)
+CONFIRMED: none.
+- **The scanner.** `python3 -I tools/scan_identifiers.py ASSEMBLY/` printed "SCANNED 13 files; FINDINGS 0" (exit 0). The files are the STUDY, the nine evidence files, ASSEMBLY_NOTES, PROGRESS_LOG and this check.
+- **Extra greps** over the STUDY and the evidence files, for the GitHub owner handle, `github.com`, `/home/`, an "@" outside code, the account-code pattern and the VM address, found only:
+  - the generic `/tmp` method notes in P07's conventions and P07-S057 (no machine path);
+  - Python decorators;
+  - "@" inside quoted legacy prices.
+- **Security handling:** no credential file was opened; credential variables do not occur; the legacy `AGENTS.md` is read as a document only (P07-S041). The STUDY's 1.10 handling is CONFIRMED.
 
 ## 7. Residual doubts for Claude
 
-(pending)
+1. **STUDY 1.9.** The replacement table maps the direction's sections 3, 5 and 6 item by item, on the A08 1.9 form. It is long. Claude may shorten it, provided every requirement of those sections stays answered or pointed to.
+2. **Doubt 1, group 1C.** Whether to keep the process provenance (section intros, context-part notes, the "Check" column) as A07 and A08 did, or make it uniform as proposed. Groups 1A and 1B should change, because their content is not in the evidence files.
+3. **Doubt 2.** Which of the 18 notes to carry, and in what form; "Note carried from the P0n check:" is proposed by analogy with A08's "(added in the check)". Items 1 to 5 also change STUDY sentences (2, 3.4, 7.2, 7.4, 8.1, 8.6). Item 7 is a plain line correction in P06-S039: the P06 check noted it, but it was carried uncorrected because the statement was CONFIRMED.
+4. **P01-S110 (section 5.4).** Rewording a CONFIRMED statement in the evidence is outside the assembly rule ("confirmed statements are not reworded"), but it serves D-44 P2, and the P01 check proposed it. If applied, list it in the P01 file's revision history.
+5. **A new factual error found at this check, not by a part check: P07-S047.** It names `tests/conftest.py` for the performance-key fixture. `git grep` at the baseline finds the three keys only in `ops_dashboard/tests/conftest.py` L204 (as the P06 check's note on P06-S063 says), and `tests/conftest.py` holds no such line. The correction is in doubt 1, 1B. Whether `ops_dashboard/tests/conftest.py` belongs to P07-S046's 90 test files was not checked.
+6. **Changes after the deployment (doubt 3).** The Source Inventory narrows A09-U-34 to at most one `capital/` file and one further `orders/` file. Settling it needs a clone with the history, which this fieldwork does not have. D-21 asks each topic to note the changes "topic by topic", so the AUDIT, or a later read of a full clone, may need to say which `capital/` file changed.
+7. **Not re-derived here:**
+   - INV-S01's Git blob values and file modes, since git object commands were not used under the brief's read-only tools; the bytes and SHA-256 were re-derived instead;
+   - P07 Table 4.1's per-row hit counts, which the P07 check also left as stated;
+   - the EOD11 line range: the A03 AUDIT cites `docs/locked_decisions.yaml` L1530 to L1543 and P07-S041's table L1542-1552. Correction 16-3 cites no lines, but any later citation should be checked.
+8. **Rama's assembly decision of 01-Dec-2026** is not in the Decision Register at `a4a2c12` (doubt 10). STUDY 1.5 should cite its ID once it is recorded.
+9. **The evidence files' Status line** says "not yet checked by the assembly checker or by Claude". Claude may update it after the independent check.
+10. **Totals of this check** (STUDY 904 lines, about 230 units read):
+    - **NOT SUPPORTED:** 0.
+    - **CORRECTED, substantive:** 1, STUDY 1.9 against the direction.
+    - **CORRECTED, minor, in section 1:** 28 (2-1 to 2-5; 3-1, 3-2; 6-1; 7-1; 8-1, 8-2; 10-1 to 10-3; 11-1 to 11-3; 13-1 to 13-3; 14-1; 15-1, 15-2; 16-1 to 16-4; 17-1).
+    - **Proposed further STUDY changes:** the 1.8 insertion (doubt 3); the two H-49 wordings (5.5); the five STUDY wordings of doubt 2, items 1 to 5; the five U-row pointers (3.4).
+    - **Evidence corrections:**
+      - P01-S156's "P02-S321";
+      - the P03 revision history;
+      - P07-S047's path;
+      - P06-S039's lines;
+      - the P01-S110 wording (recommended);
+      - the replacements for the CHECK-note references of doubt 1, 1B;
+      - the optional notes of doubt 2.
+    - **Everything else** is CONFIRMED.

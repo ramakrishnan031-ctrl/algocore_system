@@ -299,3 +299,42 @@ Placement test applied (the draft's own rule, ISB-P7, the approved A08 practice)
 | CD-546 | CONFIRMED | PALLOC L10 to L18, L64 to L86, L144 (`status IN ('CLOSED', 'CLOSED_MANUAL')`); `CapitalAllocationConfig` occurs only at PALLOC L17 (`git grep`); `main.py` has no construction | — |
 | CD-547 | CONFIRMED | SHENG L6 to L19; `set_shadow_engine` occurs only in SHENG L14; `ShadowEngine(` only in a test; no report reads `shadow_trades` (`git grep`) | — |
 | CD-548 | CONFIRMED | SYSCFG L203, L229, L230, L325; SPEC L73; `main.py` L2718 to L2736, L2839 to L2863; `orders/order_placer.py` L585 | — |
+
+### 2.10 Block 10: RS-501 to RS-514
+
+All are legacy attributions (HISTORICAL), checked only for location and fidelity; none was compared with the project's records of Rama's statements (half (a)'s and the assembly's, ISB-P5).
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| RS-501 | CONFIRMED | SPEC L11; CFGGUIDE L3 | — |
+| RS-502 | CONFIRMED | README L96 to L101 | — |
+| RS-503 | CONFIRMED | FER L101; `current_sizing_chain_06aug2026.md` L199 to L203 | — |
+| RS-504 | CONFIRMED | `current_sizing_chain_06aug2026.md` L128 to L131, L217 to L230, L245 to L246; `sizing_thread_conclusions_06aug2026.md` L116 to L119 | — |
+| RS-505 | CONFIRMED | `delivery_config_surface_06aug2026.md` L10, L79, L95, L103, L123, L126 to L131 (L127: "Qty = capital allocated per trade ÷ stop-loss distance per share") | — |
+| RS-506 | CONFIRMED | `config_surface_review_06aug2026.md` L7, L24, L30, L72 | — |
+| RS-507 | CONFIRMED | MP01 L371 to L392; M17 L67 to L93; RUL L23 to L27, L394, L395 ("needs one sentence from Rama") | — |
+| RS-508 | CONFIRMED | SYSCFG L290 to L299 | — |
+| RS-509 | CONFIRMED | RENG L171 to L173; SYSCFG L318 to L321; CFGLOADER L808 to L812 | — |
+| RS-510 | CONFIRMED | RENG L637 to L642 | — |
+| RS-511 | CONFIRMED | DEC01 L3, L24; `docs/decisions/RUNBOOK_e4_w10_deploy.md` L1, L12 to L13 | — |
+| RS-512 | CONFIRMED | DEC02 L3; DEC06 L3; DEC10 L3; `docs/decisions/00_INDEX.md` L3 | — |
+| RS-513 | CONFIRMED | DEC11 L7, L21, L35 to L36 | — |
+| RS-514 | CONFIRMED | PSZ L216 to L221 | — |
+
+Section 5's search, re-run (`git grep -n -I Rama`, four exclusions) over the nine A09 files, SYSCFG, CFGLOADER, `config/expected_managers.yaml`, README, CFGGUIDE, SPEC and FER, found every row above and the non-row lines the draft lists, plus two attributions bearing on A09 items that are neither rowed nor listed: SYSCFG L565 (the portfolio allocator's enforce mode "gated on ≥5 shadow sessions + regret review + Rama + an off-market cutover"; A18's key, bearing on A09-U-04) and, inside IS-619's own passage, MP01 L1660 ("Rama's target architecture: one command centre, TWO independent execution pipelines"). Proposed RS-515 and RS-516 (section 4). `capital/kill_switch.py` L318 ("Rama's 2026-06-20 decision") is A13's file and is rightly not a row.
+
+## 3. The writer's points and candidate questions
+
+| Point | Verdict | Resolution by evidence (nothing chosen between intent sources) |
+|---|---|---|
+| ISB-P1 (dating) | CORRECTED | The method holds (shallow clone, one commit; dates are the sources' own or an approved record's). One approved dating was missed: the A06 AUDIT (L4720) dates PROC L2236 to L2238 ("This path is DORMANT today: nothing calls EntryGate.add()") to 2026-09-10 (`3fc1d2e`), after the last recorded deployment. The draft cites those lines in CD-511 as a code fact and gives them no row; section 6.4's "one A09 source is dated after 02-Sep-2026" should read two (PROC L2236 to L2238 and L2539 to L2542). Proposed IS-650. A09-U-11 stays unsettled. |
+| ISB-P2 (the invariant's form) | CONFIRMED | IC-509 and IC-528 lay the anchored and the total forms side by side; the q9 batch-3 record (IS-640) is a reviewer's account. By evidence IC-532 is an identifier collision (two decisions called INV7), not a third intended behaviour: re-labelled a records observation (section 2.7). A related conflict the draft lacks: P7a's and SPEC's fixed `× 0.20` margin against the per-intent leverage map (proposed IC-537). |
+| ISB-P3 (the symbol-direction rule) | CONFIRMED | IC-520 holds; A06 ET-05 states "the intended rule is OPEN FOR RAMA" (A06 AUDIT, ET-05 block, from L5138) and A06 RS-12 (A06 intent-sources file L452) is the project-record row; both unchanged, nothing re-asked. |
+| ISB-P4 (own search: CD-529, CD-504) | CORRECTED | CD-504: the `offset_pct < 0` raise is a STUDY FACT (P01-S030); only the comparison with the docstring's "Raises" is the half's reading (section 2.8). CD-529: a wider search (adding `ops_dashboard/`) finds A15's capacity monitor marking the `max_daily_trades` row "WARNING" at 80 % (`ops_dashboard/backend/services/capacity.py` L30, L40 to L41, L135 to L136; test L19 to L22) — a dashboard status, not P4's Telegram warning; no Telegram warning at 80 % found (`git grep` for `80 ?%`, `0.8`, `0.80` and approach-of-cap wording over all non-test `.py` files). |
+| ISB-P5 (attributions) | CONFIRMED | Not checked against the project records (half (a)'s and the assembly's). Two omitted attributions found (RS-515, RS-516, section 4). |
+| ISB-P6 (other topics' files) | CORRECTED | The list is accurate and no receiving-side behaviour is examined in any row. One manifest-ID error at an other-topic citation: CD-510's "REL A06 EV-07" is not a manifest item (section 2.8). This check adds two other-topic citations, both as texts only: A15's dashboard capacity service (CD-529) and A06's AUDIT dating (ISB-P1). |
+| ISB-P7 (IC or CD) | CORRECTED | Resolved under the draft's own rule: IC-525, IC-526 and IC-536 stay in section 3 (each side holds a statement of intent: FER L101 against M15 FM4; M15 FM5 against FM17; SSOT_AUDIT L7 against SPEC principle 1). IC-517 moves to section 4 (neither side states intent). CD-540 moves to section 3 (BL-1's "ONLY RESERVE and COMMIT" against BL-5's "replays fm_ledger"; proposed IC-541). Further moves found by the same test: CD-530 and two parts of CD-544 (FM18's order and C.1's deferral against FM2's "before commit" and "rolled back"; proposed IC-539), CD-537 (EF-5 against EOD11's rejected alternative; proposed IC-540), CD-532 (merge into IC-529), CD-538 (merge into IC-501), and CD-517's stop-equals-entry clause (MED #8 against M16 PS8; proposed IC-538). IC-532 is re-labelled a records observation. |
+| ISB-P8 (rows added at the end) | CONFIRMED | IS-637 to IS-641 re-read (section 2.6); their cross-references in IC-509, IC-517, IC-524, IC-525, IC-528, IC-536, CD-518 and CD-540 are present. |
+| ISB-P9 (search limits) | CORRECTED | Accurate as a list, but the targeted sampling below (section 4) found sources the draft does not row in areas outside its reads: the Phase G and Phase I instruction files beyond MED #12 (`docs/web_claude/02_phase_instructions/`), the pre-Phase-C audit bundle, the schema's `× 0.20` margin comments and the integrity audit's IA-P3-06, MP01 L1660's coupling records, the 2026-09-10 processor comment, and the dashboard capacity service. Section 6.3 should name the phase-instruction folder (read only at MED #12) among the areas not read. |
+| ISB-P10 (records unchanged) | CONFIRMED | No row changes an inherited record's ID, owner, classification, treatment or status; A06-09 stays OPEN; A07 IC-011 not closed; A03 H-49's ownership not decided; A01-12 and A08-29 not re-asked. The rows proposed in section 4 change none either. |
+| ISB-R1 | CONFIRMED | Neutral and history-shaped. With IC-532 re-labelled, its basis is IC-509 and IC-528; proposed IC-537 (the `× 0.20` margin inside P7a's `margin_used`) bears on the same identity and may be cited with it. |

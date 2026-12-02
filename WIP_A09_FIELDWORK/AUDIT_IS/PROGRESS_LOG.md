@@ -8,3 +8,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:14 IST | WRITER-B | Section 2.3 (position sizer, IS-543..565) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.4 risk engine and processor rules
 02-Dec-2026 12:14 IST | WRITER-A | section 2.2 (price derivation; IS-020 to IS-037) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.3 (sizing)
 02-Dec-2026 12:15 IST | WRITER-A | section 2.3 (sizing; IS-038 to IS-047) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.4 (risk)
+02-Dec-2026 12:17 IST | WRITER-A | section 2.4 (risk; IS-048 to IS-059) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.5 (capital lifecycle)

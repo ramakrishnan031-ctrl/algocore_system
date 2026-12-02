@@ -4,3 +4,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 11:56 IST | WRITER-B | Section 1 (header, scope, method, kinds, short names) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.1 all-areas sources
 02-Dec-2026 12:07 IST | WRITER-B | Sections 2.1 (all areas, IS-501..508) and 2.2 (price derivation, IS-509..542) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.3 sizing; CD/IC rows for PD to be written in sections 3-4
 02-Dec-2026 12:07 IST | WRITER-A | header and section 1 (scope and method) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.1 (all areas)
+02-Dec-2026 12:10 IST | WRITER-A | section 2.1 (all areas; IS-001 to IS-019) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.2 (price derivation)

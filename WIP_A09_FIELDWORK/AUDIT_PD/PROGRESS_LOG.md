@@ -5,3 +5,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 14:23 IST | WRITER | section 2 (dispositions of the 52 items) | A09_AUDIT_PD_DRAFT.md | section 3 (ISSUE and UNKNOWN records PD-01 onward)
 02-Dec-2026 14:26 IST | WRITER | section 3 batch 1 (PD-01 to PD-05) | A09_AUDIT_PD_DRAFT.md | section 3 batch 2 (PD-06 to PD-10)
 02-Dec-2026 14:29 IST | WRITER | section 3 batch 2 (PD-06 to PD-10) | A09_AUDIT_PD_DRAFT.md | section 3 batch 3 (PD-11 to PD-17)
+02-Dec-2026 14:35 IST | WRITER | section 3 batch 3 (PD-11 to PD-17); section 3 complete | A09_AUDIT_PD_DRAFT.md | section 4 (MATCH rows PD-18 to PD-31)

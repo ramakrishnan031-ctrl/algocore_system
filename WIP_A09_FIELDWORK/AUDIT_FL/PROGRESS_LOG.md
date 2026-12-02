@@ -15,3 +15,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 18:03 IST | CHECKER | block 2 (FL-09 to FL-16 verdicts; lead notes 3 and 4 tested) | A09_AUDIT_FL_CHECK.md | block 3 (FL-17 to FL-22)
 02-Dec-2026 18:12 IST | CHECKER | block 3 (FL-17 to FL-22 verdicts; lead note 2) | A09_AUDIT_FL_CHECK.md | block 4 (FL-23 to FL-33; draft sections 5 to 9)
 02-Dec-2026 18:14 IST | CHECKER | block 4 (FL-23 to FL-33; draft sections 1, 2, 5 to 9), sections 4 to 8 (additional corrections, lead-note outcomes, omissions, totals, clone checks after 18:13 IST); check complete | A09_AUDIT_FL_CHECK.md | hand-back to the lead
+02-Dec-2026 18:14 IST | CHECKER | cross-reference fix in FL-19 (points for the lead are section 8) | A09_AUDIT_FL_CHECK.md | hand-back to the lead

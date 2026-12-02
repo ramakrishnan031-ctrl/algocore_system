@@ -10,3 +10,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 14:48 IST | WRITER | section 5 (handoffs) | A09_AUDIT_PD_DRAFT.md | section 6 (totals, by script)
 02-Dec-2026 14:50 IST | WRITER | section 6 (totals, counted by script) | A09_AUDIT_PD_DRAFT.md | section 7 (could not establish)
 02-Dec-2026 14:51 IST | WRITER | section 7 (could not establish; clone checks after the work 14:51 IST) | A09_AUDIT_PD_DRAFT.md | section 8 (questions for Rama)
+02-Dec-2026 14:53 IST | WRITER | section 8 (questions for Rama: no new question; Q-10 and Q-11 restated with context) | A09_AUDIT_PD_DRAFT.md | section 9 (sources beyond the intent-sources file)

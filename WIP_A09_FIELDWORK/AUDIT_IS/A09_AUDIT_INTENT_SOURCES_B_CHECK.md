@@ -177,3 +177,33 @@
 | IS-623 | CONFIRMED | DEC06 L1 to L30; `tests/integration/test_q9_sizing_floors_caps_wired.py` L60 to L70, L874; `core/config_auditor.py` L446 to L452 | — |
 | IS-624 | CONFIRMED | SHENG L1 to L20, L69, L105 to L108, L143, L168 | — |
 | IS-625 | CONFIRMED | `tests/unit/test_fix135_shadow_engine.py` L55, L66, L82, L92, L111 to L170, L207, L227; DBREF L62, L367 | — |
+
+### 2.6 Block 6: IS-626 to IS-641 and IC-501 to IC-509
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IS-626 | CONFIRMED | `allocation/portfolio_allocator.py` L179 to L181 | — |
+| IS-627 | CONFIRMED | SYSCFG L207, L212, L236, L271, L316, L727 to L729; LOCKED CL3 L751 to L754; README L98 to L101 | — |
+| IS-628 | CONFIRMED | SYSCFG L203, L229, L230, L325; `main.py` L2718 to L2736, L2839 to L2863 (none of the four keys occurs anywhere in `main.py`) | — |
+| IS-629 | CONFIRMED | `docs/temp_config_tracker.md` L1 to L23; AGENTS L97 (read through a mask; a legacy document only) | — |
+| IS-630 | CONFIRMED | `docs/SYSTEM_ASSUMPTIONS.md` L1 to L3, L9, L18, L28 | — |
+| IS-631 | CONFIRMED | `docs/SSOT_AUDIT.md` L1 to L11 | — |
+| IS-632 | CONFIRMED | `config/expected_managers.yaml` L1 to L12, L38 to L56, L163 to L168, L226 to L295, L380 | — |
+| IS-633 | CONFIRMED | `core/config_auditor.py` L171 to L180, L392 to L396, L434 to L452, L468 to L477 | — |
+| IS-634 | CONFIRMED | `config_surface_review_06aug2026.md` L1 to L8, L65 to L70, L78, L87 to L100 | — |
+| IS-635 | CONFIRMED | PROC L2376 to L2379; SYSCFG L127 | — |
+| IS-636 | CORRECTED | PATHS L283 to L292; PROC L2375 to L2418; A07 AUDIT SL-29, SL-30 (L1175 to L1176) | Location of the FACT: "the retest resumption also re-checks strategy control (PROC L2377 to L2378)" cites the docstring; the code fact is at L2411 to L2418 (`strategy_will_trade(...)`, reject `STRATEGY_CONTROL`), the lines A07 SL-30 cites. Corrected text: "(PROC L2411 to L2418; the docstring L2377 to L2378 says the same)". |
+| IS-637 | CONFIRMED | `sizing_thread_conclusions_06aug2026.md` L1 to L8, L100 to L130; `margin_calibration_07aug2026.md` L1 to L28 | — |
+| IS-638 | CONFIRMED | `delivery_config_surface_06aug2026.md` L1 to L13, L64 to L131 | — |
+| IS-639 | CORRECTED | `docs/audit/q9_batch5_post_restart_capital_18jul2026.md` L1 to L28, L129 to L153, L174 to L187; also L30, L209, L236 | Location: the runtime statements the row names lie outside its cited ranges — "Production runs `--mode live`" is at L30 and L209, the measured zero counts at L236. Corrected Source cell: "… L1 to L28, L30, L129 to L153, L174 to L187, L209, L236". |
+| IS-640 | CONFIRMED | `docs/audit/q9_batch3_capital_invariant_18jul2026.md` L1 to L20, L35 to L43 | — |
+| IS-641 | CONFIRMED | `docs/audit/q9_batch1_daily_loss_wired_18jul2026.md` L1 to L8, L44 to L60, L71 to L73 | — |
+| IC-501 | CORRECTED | FMGR L1944 to L1949, L1424 to L1431; M15 L20; SPEC L697; `orders/order_reconciler.py` L3710 to L3712, L3721; MP01 L1660 | Date: the MP01 statement "net of blocked margin" is in the sub-entry "REGISTERED 05-Aug" of L1660, so Y's date is "MP01 05-Aug", not "MP01 to 04-Aug" (as IS-619). The order of dates is unchanged (Y later). Note: on side X, M-C1 speaks to today's realized P&L, while M15 FM2 ("broker net (cash + holdings)") and SPEC C.5 speak to whether `net` is the total; the heading would cover all six sources as "What broker `net` contains (today's realized P&L; blocked margin; cash or total)". Sources stay side by side, none chosen. |
+| IC-502 | CONFIRMED | INVM L25 to L33, L224 to L233; `tests/unit/test_invariant.py` L583, L604 | — |
+| IC-503 | CONFIRMED | GOV L4 to L9, L42 (the set is only added to, L132; never cleared), L60 to L63, L144 to L174 | — |
+| IC-504 | CONFIRMED | LOCKED S4 L2662; SSCHEMA L90; the gap files; PROC L1877 to L1883; the FIX-130 tests | — |
+| IC-505 | CONFIRMED | LOCKED S6 L2676 to L2688; the positional files L21, L27; V3S5 L57 to L60 | — |
+| IC-506 | CONFIRMED | LOCKED S3 L2635, S13 L2761, L2764; SSCHEMA L95; YAMLGUIDE L43, L90; `orders/order_placer.py` L4153 to L4178 | — |
+| IC-507 | CONFIRMED | M30 L149 to L150; `orders/order_placer.py` L2870 to L2878 | — |
+| IC-508 | CONFIRMED | M17 L52 to L63, L77 to L81; RENG L20 to L23 | — |
+| IC-509 | CONFIRMED | SPEC L49; LOCKED G3 L71, P7a L297, INV2 L1595 to L1599, INV7 L1661 to L1671; INVM L12 to L15, L76 to L88; README L40 to L41; FMGR L12 to L13, L2397 to L2398, L2459 to L2460; q9 batch-3 L39 to L41 | — |

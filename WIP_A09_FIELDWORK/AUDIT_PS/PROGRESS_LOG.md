@@ -14,3 +14,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 14:41 IST | WRITER | section 8 (questions: A09-Q-04 to Q-06 restated; candidates PS-R1, PS-R2) | A09_AUDIT_PS_DRAFT.md | section 9 (sources beyond the intent-sources file)
 02-Dec-2026 14:42 IST | WRITER | section 9 (eight further sources; notes on the halves); draft complete | A09_AUDIT_PS_DRAFT.md | final consistency check by script; hand-back
 02-Dec-2026 14:43 IST | WRITER | final check by script (intent IDs, statements, records); section 1 dates bullet; A04 IS prefixes fixed | A09_AUDIT_PS_DRAFT.md | hand-back
+02-Dec-2026 15:55 IST | CHECKER | header, method, section 2 (dispositions by script: 36 of 36) and block 1 (PS-01 to PS-08) | A09_AUDIT_PS_CHECK.md | block 2 (PS-09 to PS-15)

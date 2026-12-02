@@ -17,3 +17,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 15:55 IST | CHECKER | header, method, section 2 (dispositions by script: 36 of 36) and block 1 (PS-01 to PS-08) | A09_AUDIT_PS_CHECK.md | block 2 (PS-09 to PS-15)
 02-Dec-2026 15:58 IST | CHECKER | block 2 (PS-09 to PS-15) | A09_AUDIT_PS_CHECK.md | block 3 (PS-16 to PS-23)
 02-Dec-2026 16:00 IST | CHECKER | block 3 (PS-16 to PS-23) | A09_AUDIT_PS_CHECK.md | block 4 (PS-24 to PS-28), handoffs, totals, omissions
+02-Dec-2026 16:04 IST | CHECKER | block 4 (PS-24 to PS-28), draft sections 1 and 5 to 9, KNOWN DEFECT table, omissions, totals | A09_AUDIT_PS_CHECK.md | clone check after; hand-back

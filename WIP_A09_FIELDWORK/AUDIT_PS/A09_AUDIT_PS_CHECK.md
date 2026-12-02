@@ -171,3 +171,102 @@ The MATCH rows carry the Document 04, section 5.4 fields in the short form that 
 
 **PS-23 — CONFIRMED** (MATCH).
 - Re-read: `capital/position_sizer.py` L69 to L101, L441 to L454 and the other eight returns (every failure `qty=0`, both money fields 0.0, the bucket set), L515 to L521, L781 to L809; M16 L50 to L59. Agreed.
+
+### 3.4 Block 4: PS-24 to PS-28 (MATCH records)
+
+**PS-24 — CONFIRMED** (MATCH; A06 PQ-08's A09 side).
+- Re-read: `capital/position_sizer.py` L162, L307 to L313; `core/instrument_cache.py` L230 to L235, L276; `main.py` L2439 to L2449, L2852; the 16 strategy files (`lot_size: 1` throughout); M16 L47, L72. IS-044 used as the half (a) check corrected it (PQ-08's item (8) quoted with the constructor comment). Agreed.
+
+**PS-25 — CONFIRMED** (MATCH; A01 S-27 and A02 V-33, A09 sides).
+- Re-read: `capital/position_sizer.py` L135 to L214; `main.py` L2814 to L2825 (the rehydration `try`, closed before the construction), L2839 to L2879 (one construction, every argument by keyword, no `try` around it; the boot log and print), L3580 (the sizer handed to the processor); search: the only non-test construction in code is `main.py` L2840. Agreed.
+
+**PS-26 — CONFIRMED** (MATCH; the call contract and A09-AP-28's engine-reads part).
+- Re-read: `signals/signal_processor.py` L1032 to L1035, L1112 to L1128, L1307 to L1331, L1446 to L1460, L1643, L2101 to L2124, L2158 to L2161, L2435 to L2465, L2491 to L2493; `capital/risk_engine.py` L523, L526, L531 to L540. Search in `capital/risk_engine.py`: `sizing_result.bucket` 7 mentions (comments L182, L313; code L316, L533, L539, L564, L652, five reads), `sizing_result.margin_required` 4, `sizing_result.success` 1, `sizing_result.reason` 1, and no other field: as the row states. The q9 header L19 to L20 (the probed call `('RELIANCE','BUY',999.0,991.008,'INTRADAY','HIGH',1) perf_weight=1.0`): exact. Agreed.
+
+**PS-27 — CORRECTED** (MATCH stands; owner wording).
+- Re-read: `capital/position_sizer.py` L203 to L205, L231, L245 to L252, L343 to L353, L402, L415, L431, L463, L582, L658, L725, L813 to L822; `config/expected_managers.yaml` L45 to L50; `core/effect_telemetry.py` L102 to L114. The 29 extra-field names (search over the `extra={...}` dicts and the two `_warn` dicts; a 30th match, "msg", is in the comment L228 only) include no reserved LogRecord attribute: confirmed.
+- Correction (owner, as the A08 AUDIT assigned registry text, VO-29): replace «Owner A09; A15 (the telemetry's consumers).» by «Owner A09 (the handle and the increment); A02 and A15 (the registry entry's text and line references, in A02's file and A15's mechanism; the census and the telemetry's consumers).»
+
+**PS-28 — CONFIRMED** (MATCH).
+- Re-read: `capital/position_sizer.py` L457, L495, L499, L568, L573, L602, L618, L625, L636, L639, L781 to L785. Arithmetic re-derived: entry 10.00 with a stop `10.00 × (1 − 0.005)` gives 0.05000000000000071 and 1,999 for an exact 2,000; 5,055 × 0.10 = 505.5, / 33.70 = 14.999999999999998, floor 14 for an exact 15. "Never higher" is an INTERPRETATION of correctly rounded binary64 arithmetic on two-decimal inputs (a quotient that is not exactly a whole number lies far from one, so rounding can only drop an exact whole number below it); the record labels it so. Agreed.
+
+## 4. The draft's other sections
+
+### 4.1 Section 1 (scope and method) — CONFIRMED, with one route
+- Sources, dates, boundaries, labels and the "latent" definition are stated as the A08 AUDIT gives them. The code list does not include the FIX-067 re-anchor (`signals/signal_processor.py` L1056 to L1106), a mode branch of the FCFS route that re-derives the entry and stop from the live price before sizing; no finding changes (section 6 below; PS-03 correction 1). `core/evidence_contract.py`, cited in section 5 "as P02-S145 cites them", was re-read here (L113 to L119, L150 to L157) and supports the citation.
+
+### 4.2 Section 5 (handoffs) — CORRECTED
+- **A02 row**: add the registry text, which the approved A08 AUDIT handed to A02 (the file) and A15 (the mechanism) (VO-29; its section 5, rows A02 and A15). Append to the row's text: «; the registry entries `position_sizer`, `sizer.risk_bind` and `sizer.live_margin` (`config/expected_managers.yaml` L45 to L50, L226 to L239): their acted meanings, the `sizer.risk_bind` reason "cannot bind for any legal config (ratio >=2 structurally); acted>0 = the algebra changed" against the counter's increments on zero-size failures, and line references that name `297b587`, not the baseline (A02's file; A15's mechanism, as the A08 AUDIT assigned them, VO-29)», and add PS-27 to its records («PS-02, PS-10, PS-11, PS-12, PS-13, PS-18, PS-25, PS-27»).
+- **A06 row (a)**: delete L1681 to L1683 from the sizer-exception route (PS-08, correction 1).
+- **A15 row**: append «; the evidence record keeps the whole sizing breakdown, the only store of the raw and tiered quantities (`core/evidence_contract.py` L113 to L119; PS-06)».
+- The other rows (A01, A03, A04, A05, A07, A08, A10, A13, A18, A19, other A09 parts) name the right owner and lines (re-read). No receiving-side behaviour of another topic is audited.
+
+### 4.3 Section 6 (totals) — CORRECTED (consequential; no count changes)
+- In the bullet after the table, replace «three carry "latent" alone (PS-04, PS-05, PS-10)» by «two carry "latent" alone (PS-05, PS-10); PS-04 carries no severity word (its occurrence depends on the production capital, UNKNOWN / NOT ESTABLISHED)».
+- In the conflicts bullet, delete «PS-04 (the guard's purpose),» and replace «PS-06 (the reported constraint; IC-510, IC-512)» by «PS-06 (the reported constraint; IC-512)»; add the sentence «PS-04's ordering point is a MATCH part with a recorded conflict (BUG-NI17 names FIX-041's Guard 2; the later q9 test), and its ISSUE part is a weakness that the code demonstrates (an absolute cap on a capital-scaled quantity).»
+- In the KNOWN DEFECT row, replace «considered and not given in nine records» by «considered and not given in ten records», add «PS-11 (points 1 to 3: (a) holds; (b) and (c) fail: unwired or unreached)», and replace «not considered in PS-01 and PS-11 (wording or inert elements, no mechanism) and in PS-07's prefix point» by «not considered in PS-01, in PS-11 point 5 (an unused import) and in PS-07's prefix point»; complete PS-05's entry as «PS-05 ((a) holds; (b) and (c) fail: unwired; (d) holds for the 0.0, negative and NaN edges)».
+
+### 4.4 Section 7 (could not establish) — CONFIRMED
+- The NI-16 search was repeated: two test docstrings only (q9 L64; NI-18 test L14 to L15). The clone checks after the work are the writer's; this check's own are in section 8.
+
+### 4.5 Section 8 (questions for Rama) — CORRECTED (context only; the questions stay as drafted)
+- A09-Q-04 to A09-Q-06 match the STUDY's section 16 rows L891 to L893 word for word (punctuation aside); none is answered; A05-02 and A07-21 are not put again; neutral.
+- **A09-Q-05 context**: «in the committed configuration the only such exception the callers could cause is an empty tier on the retest path, which is switched off» is not complete: the gate path sizes the prices stored in a rehydrated row as stored (P01-S105), so a non-positive stored price would raise a PS8 `ValueError` too. Replace by «in the committed configuration the callers could cause such an exception only through an empty tier on the retest path, which is switched off, or a non-positive price stored in a rehydrated gate row, whose existence is not established».
+- **PS-R2 context** (neutral balance, after PS-04's correction): replace «One legacy test calls the ordering deliberate ("a sanity guard on the arithmetic, not on the order"); the cap's own comment and rejection message describe a guard against oversized orders.» by «A later comment in the code keeps this check "deliberately" and adds a second check on the quantity actually ordered, and one legacy test calls the ordering deliberate ("a sanity guard on the arithmetic, not on the order"), testing it on an extreme case; the cap's own comment and rejection message describe a guard against oversized orders.» PS-R1: neutral, accurate at the committed values; no change.
+
+### 4.6 Section 9 (sources beyond the halves) — CONFIRMED
+- Rows 1 to 8 re-read at their lines (q9 L1 to L75, L694 to L728; IA L1065 to L1087; the loader L481 to L499; the registry L45 to L50; the sizer L159 to L168, L195 to L200, L481 to L485; the NI-18 test L14 to L15; the processor L1032 to L1033, L1234; the auditor test L499 to L502): quotations exact. The notes on the halves are accurate.
+
+## 5. KNOWN DEFECT re-tests (every ISSUE; single reading of (b); each condition's test is in the record's entry in section 3)
+
+| Record | (a) | (b) single reading | (c) | (d) | Outcome (draft -> check) |
+|---|---|---|---|---|---|
+| PS-01 | — | — | — | — | not considered (texts; no failing mechanism) -> unchanged |
+| PS-02 | holds (L510) | holds (tie at 0 reaches L510 for certain) | holds (expensive share at committed files) | fails (L502 states RISK for the tie; VO-04) | not given -> unchanged |
+| PS-03 | holds (L429) | holds (binary64, for certain) | fails (exact one-tick pair not shown under the documented set-up) | holds (INTERPRETATION) | not given -> unchanged |
+| PS-04 | holds (Guard 2) | holds (rejects for certain) | holds as INTERPRETATION (nothing committed bounds the broker balance) | fails (BUG-NI17 and q9 state the ordering deliberate) | not given -> unchanged |
+| PS-05 | holds (the branch) | fails (unwired) | fails (no adapter passed) | holds for the 0.0, negative, NaN edges and (iv); not established for (ii), (iii), (v) | not given -> unchanged ((c), (d) stated) |
+| PS-06 | fails (no re-point below 1) | — | — | — | not given -> unchanged |
+| PS-06 OFF reason (latent part) | holds | holds | fails (mode OFF and a lot or threshold above 1, not committed) | not established | not stated -> not given |
+| PS-07 miss | holds (`try`) | holds (silent 1, for certain) | holds as INTERPRETATION | fails (IC7 states the silent default; VO-04) | not given -> unchanged |
+| PS-07 prefix | — | — | — | — | not considered (naming) -> unchanged |
+| PS-09 buffer | fails (no mechanism) | — | — | — | not given -> unchanged |
+| PS-09 gate gap | holds (FIX-066 parameter) | fails (unwired) | fails (never passed; rehydrated rows only) | holds as INTERPRETATION | not given -> unchanged ((c), (d) stated) |
+| PS-10 | fails (no validation) | — | fails (no validation exists for these inputs) | — | not given -> unchanged ((c) stated) |
+| PS-11 points 1 to 3 | holds | fails (unwired or unreached) | fails | holds for (1); fails for (2), (3) | "not considered" -> considered and not given |
+| PS-11 point 5 | — | — | — | — | not considered (unused import) -> unchanged |
+| PS-12 | fails (keys not consulted) | — | — | — | not given -> unchanged |
+
+UNKNOWN records PS-08, PS-13, PS-14 and PS-15 need no test (intent not established, or runtime only). **No KNOWN DEFECT is given in this part, before or after the check.**
+
+## 6. Omissions (items or routes)
+
+- **Items**: none. All 36 allocated items are disposed exactly once (section 2, by script); the 8 cited-only items match the manifest.
+- **Routes and places** (each closed by a correction above, no result changing):
+  1. The enforce admission route: PS-08 and section 5 list `admit_prepared`'s handler (L1681 to L1683) as a route of a sizer exception; the sizer is never called there (calls at L1112, L2108, L2455 only). Corrected (PS-08, correction 1).
+  2. The FIX-067 re-anchor (L1056 to L1106) and the SHORT direction were not named in PS-03's reach. Corrected (PS-03, correction 1).
+  3. The evidence record's storage of the whole breakdown (`sizing_breakdown`) was not considered in PS-06's "fields not stored". Corrected (PS-06, correction 4).
+  4. The non-positive-price case of P02-S089 (a) was dropped from PS-08's reach and from A09-Q-05's context. Corrected.
+- **One place not examined, for the lead (no record proposed by the checker):** the tick guard compares every stop distance with one global tick, the constructor default 0.05 (L164, L429), while the instrument cache that the sizer already consults for the lot size holds a per-symbol `tick_size` (`core/instrument_cache.py` L278), which six other components use for their prices (`broker/zerodha_adapter.py` L1394; `orders/order_placer.py` L4031; `orders/breakeven_manager.py` L109; `orders/sl_breach_monitor.py` L77; `orders/smart_tgt_manager.py` L739; `orders/structure_exit_manager.py` L653). Neither the STUDY nor the draft mentions it. The intent sources name one value ("reject if sl_distance < min_tick", `config/system_config.yaml` L229; "below minimum tick size", L426), and `config/instruments.csv` is not committed, so the per-symbol tick sizes of the traded symbols are UNKNOWN / NOT ESTABLISHED; whether a symbol with a tick other than 0.05 ever reached the guard is not established. If the lead adds it, a natural home is PS-03 or PS-12 as a Consistency-across-components point (A05 at the interface for the cache's values); whether it is a MATCH (one global minimum by design), an ISSUE or UNKNOWN depends on intent that no source found states.
+- **Candidate records observations on the STUDY** (not counted, changing no record; for the lead): (i) P02-S088 lists "L1683 (`admit_prepared`)" among the handlers a sizer `ValueError` reaches, which the code does not support (PS-08); (ii) P02-S175 says "A04 RD-10 and RD-11 record the same UNKNOWN", while RD-11 records the branch only as unreached in the `main.py` build (A04 AUDIT L2763) (PS-15).
+
+## 7. Totals before and after the check
+
+| | Draft | After the check |
+|---|---:|---:|
+| ISSUE | 11 (PS-01 to PS-07, PS-09 to PS-12) | 11 (unchanged) |
+| UNKNOWN / NOT ESTABLISHED | 4 (PS-08, PS-13, PS-14, PS-15) | 4 (unchanged) |
+| MATCH | 13 (PS-16 to PS-28) | 13 (unchanged) |
+| KNOWN DEFECT given | 0 | 0 |
+| Records observations (counted: none) | 0 | 0 in the part; 2 candidates on the STUDY for the lead (section 6) |
+| Total result records | 28 | 28 |
+
+- **Verdicts**: CONFIRMED 13 (PS-12, PS-14, PS-17, PS-18, PS-19, PS-20, PS-21, PS-22, PS-23, PS-24, PS-25, PS-26, PS-28); CORRECTED 15 (PS-01 to PS-11, PS-13, PS-15, PS-16, PS-27); RESULT CHANGED 0.
+- **Substantive corrections**: PS-04 ("latent" withdrawn: total capital is the broker balance, not a committed value; the ISSUE basis restated under the supersession rule, the ordering a MATCH part with a recorded conflict, the ISSUE a capital-scaling weakness); PS-08 (the `admit_prepared` route removed; P02-S089 (a) restored; a label); PS-02, PS-13, PS-27 and section 5 (registry text owned by A02 and A15, as the A08 AUDIT assigned it); PS-06 (the IC-512 basis; the one-share floor in the impact sentence; the evidence record's full breakdown; the OFF-mode case completed); PS-15 (RD-11 citation); PS-05, PS-09, PS-10, PS-11 (KNOWN DEFECT conditions stated in full; PS-11 from "not considered" to "considered and not given" for points 1 to 3). **Minor (wording, lines)**: PS-01 (two), PS-03 (SHORT side; "latent" basis), PS-16 (M16 range), PS-21 (label, optional), section 2 rows A09-AP-22 and A09-AP-24, section 8 contexts.
+- **The lead's three points**: PS-16 and PS-20 "MATCH with a recorded conflict": supported (later-dated sources replace P10 and q6; IC-510 and IC-542 as the governing check states them). PS-04 "latent": not supported; the result stays ISSUE without a severity word, the occurrence UNKNOWN (production capital).
+- **D-44**: the `PLACEMENT_FAILED` routing stays an OPEN boundary between A06 and A09 (PS-08; A09-Q-04 OPEN; IC-002); no other topic's ID, owner, classification, treatment or status is changed by the draft or by this check; A06-09, A07 IC-011, A03 H-49, A01-12 and A08-29 are not touched.
+
+## 8. Points for the lead; clone check after the check
+
+- For decision: the omitted place in section 6 (the global tick against the cache's per-symbol tick); the two candidate records observations on the STUDY; the optional PS-21 label; whether PS-04's restated basis (a capital-scaling weakness) or the draft's (a conflict resolved one way) is put to ChatGPT, the result being ISSUE either way.
+- No severity, impact or runtime claim was added without a stated basis; every runtime point stays UNKNOWN / NOT ESTABLISHED.

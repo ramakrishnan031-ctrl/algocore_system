@@ -16,3 +16,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 14:43 IST | WRITER | final check by script (intent IDs, statements, records); section 1 dates bullet; A04 IS prefixes fixed | A09_AUDIT_PS_DRAFT.md | hand-back
 02-Dec-2026 15:55 IST | CHECKER | header, method, section 2 (dispositions by script: 36 of 36) and block 1 (PS-01 to PS-08) | A09_AUDIT_PS_CHECK.md | block 2 (PS-09 to PS-15)
 02-Dec-2026 15:58 IST | CHECKER | block 2 (PS-09 to PS-15) | A09_AUDIT_PS_CHECK.md | block 3 (PS-16 to PS-23)
+02-Dec-2026 16:00 IST | CHECKER | block 3 (PS-16 to PS-23) | A09_AUDIT_PS_CHECK.md | block 4 (PS-24 to PS-28), handoffs, totals, omissions

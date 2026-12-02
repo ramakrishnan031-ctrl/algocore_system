@@ -5,3 +5,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 16:50 IST | WRITER | section 2 (dispositions of the 56 items; record numbering fixed: FL-01 to FL-21 issues and unknowns, FL-22 records observation, FL-23 to FL-33 matches) | A09_AUDIT_FL_DRAFT.md | section 3 batch 1 (FL-01 to FL-04)
 02-Dec-2026 16:53 IST | WRITER | section 3 batch 1 (FL-01 to FL-04) | A09_AUDIT_FL_DRAFT.md | section 3 batch 2 (FL-05 to FL-09)
 02-Dec-2026 17:05 IST | WRITER | section 1 (SQLite library check and the ledger schema's NOT NULL columns); section 3 batch 2 (FL-05 to FL-09) | A09_AUDIT_FL_DRAFT.md | section 3 batch 3 (FL-10 to FL-14)
+02-Dec-2026 17:16 IST | WRITER | section 3 batch 3 (FL-10 to FL-14); section 1 short names; AP-49 disposition text corrected (NaN refused at the ledger write) | A09_AUDIT_FL_DRAFT.md | section 3 batch 4 (FL-15 to FL-22)

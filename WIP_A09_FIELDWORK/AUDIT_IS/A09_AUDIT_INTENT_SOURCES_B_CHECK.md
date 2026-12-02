@@ -117,3 +117,33 @@
 | IS-573 | CONFIRMED | RENG L543 to L563, L572 to L604, L620 to L651; SYSCFG L261 to L284; CFGLOADER L747 to L777; CFGGUIDE L126 to L133 | Note for CD-536: RENG L591 to L597 (FIX-185) carries the same "no overlap and no gap" partition claim as FMGR L1579 to L1587 (section 2.8, CD-536). |
 | IS-574 | CONFIRMED | LOCKED Q1 L187 to L193, P4 L270 to L277, P5 L278 to L284 | Note for CD-529: P5 applies "Same enforcement as P4" to `max_open_positions` as well (L280). |
 | IS-575 | CONFIRMED | RENG L345 to L350, L673 to L675, L805 to L812; CFGGUIDE L141 to L147; SYSCFG L315; `docs/audit/consecutive_losses_gate_wired_19jul2026.md` L1 to L22; `ops_dashboard/docs/G2a_capacity_inventory.md` L55 | — |
+
+### 2.4 Block 4: IS-576 to IS-600
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IS-576 | RE-LABELLED | RENG L168 to L170, L684 to L701; SYSCFG L316 to L317, L324; CFGLOADER L801 to L806; CFGGUIDE L60 to L77; `docs/design/b1_daily_loss_unrealized_mtm_design_02jul2026.md` L1 to L27; `tests/unit/test_risk_engine.py` L786, L812, L1363, L1385, L1403 | Weight "STATES (code text, configuration and design)" → **"STATES (code text, configuration and design); EVIDENCE (tests)"**: the row quotes two test names, which the draft's section 1.3 makes EVIDENCE. Everything else is exact. |
+| IS-577 | RE-LABELLED | DEC01 L1 to L37 (L3 the hold quoted from 17-Jul; L7 "UPDATE 19-Jul-2026"); FMGR L1234 to L1239, L1294 to L1298; `core/state_store.py` L2649 to L2661; `tests/unit/test_e4_w10_pnl_contract.py` L1 to L23 | Weight → **"CONTEXT (an open decision); STATES (code text); EVIDENCE (test)"** (the test's docstring is quoted). |
+| IS-578 | RE-LABELLED | RENG L171 to L173, L352 to L358, L425 to L446, L733 to L745; SYSCFG L313 to L314, L318 to L323; CFGLOADER L808 to L815; `docs/audit/f1_trades_sector_16jul2026.md` L1 to L11; `tests/unit/test_risk_engine.py` L913, L985, L1030; `tests/unit/test_gate8_sector_toctou.py` L85, L107, L131 | Weight → **"STATES (code text and configuration); CONTEXT; EVIDENCE (tests)"**. |
+| IS-579 | RE-LABELLED | RENG L765 to L794; M17 L77 to L91; `tests/unit/test_risk_engine.py` L1057, L1075, L1097, L1122, L1145 | Weight → **"STATES (code text); EVIDENCE (tests)"**. |
+| IS-580 | CORRECTED | RENG L157 to L167, L181 to L190, L223 to L231, L322 to L341; CFGLOADER L762 to L777; `tests/unit/test_ni9_delivery_count_caps_required.py` L52, L61, L74; `tests/unit/test_ni3_delivery_count_caps_are_live.py` L56, L75, L92 | Quotation length: "carried silent defaults of 3 / 5 while this class's own docstring says it "takes NO defaults"" is one continuous quotation of 16 words (L158 to L159; the draft's length check counted the nested quotation separately). Corrected text: the delivery count caps "carried silent defaults of 3 / 5" (L158), against the class docstring's "takes NO defaults" (L159). |
+| IS-581 | CONFIRMED | RENG L85 to L100, L112 to L143, L248 to L253, L267 to L291, L295 to L309, L543, L684 | — |
+| IS-582 | CONFIRMED | DEC02 L1 to L29 (L12: "the risk sizer is dead by algebra") | — |
+| IS-583 | CONFIRMED | DEC10 L1 to L14, L28 | — |
+| IS-584 | CONFIRMED | `docs/v3/V3_STEP5_RISK_SIZING_GAPMAP.md` L18, L44 to L55 | — |
+| IS-585 | CONFIRMED | `tests/unit/test_risk_engine.py` (the eleven quoted names, L296 to L1294); `tests/integration/test_q9_consecutive_losses_wired.py` L217, L312, L351, L389; `tests/integration/test_q9_daily_loss_limit_wired.py` L267; `tests/unit/test_phase3_delivery_caps_conditional_capital.py` L177, L203; `tests/unit/test_delivery_config_independence.py` L284, L300 | — |
+| IS-586 | CONFIRMED | FMGR L1 to L75 | — |
+| IS-587 | CONFIRMED | M15 L1 to L195, L208 to L251 | — |
+| IS-588 | CONFIRMED | FMGR L118 to L146; SYSCFG L196 to L199; CFGGUIDE L79 to L84 | — |
+| IS-589 | CONFIRMED | FMGR L254 to L268, L426 to L443, L503 to L519; FER L96 to L105; `current_sizing_chain_06aug2026.md` L199 to L203 | — |
+| IS-590 | CONFIRMED | FMGR L183 to L204, L229 to L241, L530 to L539, L560 to L563; SYSCFG L203; CFGGUIDE L235 | — |
+| IS-591 | RE-LABELLED | FMGR L689 to L702, L739 to L756; `docs/audit/system_security_audit_02jul2026.md` L152; IA L2047 to L2053; `ops_dashboard/backend/readers/db_reader.py` L501 to L504; `tests/unit/test_phase19_batch2.py` L83, L177, L181 | Weight → **"STATES (code text); CONTEXT; EVIDENCE (tests)"** (the Kind names TEST; the tests are cited as the only callers). Quotations exact. |
+| IS-592 | CONFIRMED | FMGR L636 to L687; LOCKED OP-LM1 L626 to L646, OP-LM2 L648 to L668 | — |
+| IS-593 | CONFIRMED | FMGR L787 to L871; `orders/order_placer.py` L1224 to L1272; SYSCFG L325 | — |
+| IS-594 | CONFIRMED | FMGR L900 to L1005 | — |
+| IS-595 | RE-LABELLED | FMGR L1042 to L1205 (L1045, L1070, L1089, L1187); `docs/design/a1_e1_orphan_fix_design_02jul2026.md` L1 to L5, L38 to L43; `docs/design/a2_timeout_retry_design_02jul2026.md` L1 to L4, L16, L51, L70 to L77, L91; `tests/unit/test_mc5_commit_adopted_cas.py` L101, L175, L245 | Weight → **"STATES (code text and design); EVIDENCE (tests)"**. |
+| IS-596 | CORRECTED | FMGR L1213 to L1298, L1337 to L1344, L1383 to L1395; `tests/unit/test_mc7_release_committed_margin.py` L122, L183 | Quotation: "a full close frees exactly M1" drops a parenthesis without marking it; L1273 to L1274 read "a full close (sum of exit_qty == committed_qty) frees exactly M1" (L1385 to L1386: "a full close frees exactly the committed M1"). Corrected text: "a full close … frees exactly M1" (L1273 to L1274). Also RE-LABELLED: Weight → "STATES (code text); EVIDENCE (tests)". |
+| IS-597 | CONFIRMED | FMGR L1544 to L1595, L1688 to L1712 | — |
+| IS-598 | CONFIRMED | FMGR L414 to L422, L1649 to L1685 | — |
+| IS-599 | CONFIRMED | LOCKED EOD11 L1542 to L1555; FMGR L1729 to L1731, L1993 to L1996, L2215 to L2217; `core/state_store.py` L1281 to L1298; `core/schema.sql` L171, L1622 | — |
+| IS-600 | CONFIRMED | `tests/unit/test_fund_manager.py` (names L112 to L2359; the BL-4 kills L2084 to L2176); `tests/unit/test_unit3a_leverage_validation.py` L98, L165, L200, L229 | — |

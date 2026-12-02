@@ -8,3 +8,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 17:16 IST | WRITER | section 3 batch 3 (FL-10 to FL-14); section 1 short names; AP-49 disposition text corrected (NaN refused at the ledger write) | A09_AUDIT_FL_DRAFT.md | section 3 batch 4 (FL-15 to FL-22)
 02-Dec-2026 17:24 IST | WRITER | section 3 batch 4 (FL-15 to FL-22; FL-22 in part PD's records-observation form) | A09_AUDIT_FL_DRAFT.md | section 4 (MATCH records FL-23 to FL-33)
 02-Dec-2026 17:29 IST | WRITER | section 4 (MATCH records FL-23 to FL-33); FL-19 NaN top-up route corrected (the only caller refuses a NaN LTP) | A09_AUDIT_FL_DRAFT.md | section 5 (handoffs)
+02-Dec-2026 17:32 IST | WRITER | section 5 (handoffs); IC-530 added to FL-11 and FL-33; IS numbers added (IS-571, IS-576, IS-588, IS-599) | A09_AUDIT_FL_DRAFT.md | sections 6 to 9 and the script checks

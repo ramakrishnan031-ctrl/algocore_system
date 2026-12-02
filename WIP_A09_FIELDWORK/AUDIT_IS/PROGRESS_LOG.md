@@ -23,3 +23,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:34 IST | WRITER-A | sections 5 to 7 (could not establish; open points; counts; areas with no project-record intent source); quotation-length and line-number checks; header counts | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | done: hand back to the lead (checker next)
 02-Dec-2026 12:41 IST | WRITER-B | Section 3 (IC-501..536) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 4 (CD-501..548)
 02-Dec-2026 12:52 IST | WRITER-B | Section 4 (CD-501..548) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 5 (legacy attributions to Rama)
+02-Dec-2026 12:56 IST | WRITER-B | Section 2.9 added (IS-637, IS-638: two sizing design notes) and cross-references in IC-517, IC-525, CD-518; P06 citations corrected in IC-516, CD-546 | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 5 (legacy attributions to Rama)

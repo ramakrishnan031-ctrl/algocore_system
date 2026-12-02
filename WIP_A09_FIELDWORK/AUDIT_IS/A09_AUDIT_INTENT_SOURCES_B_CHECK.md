@@ -365,7 +365,7 @@ Found by targeted sampling of the areas the draft lists as not read in full (sec
 | IS-658 | `docs/audit/ledger_3a_9_5_step1_03aug2026.md` L1 to L6, L350 to L356, L436 to L450; MP01 L1662 (item 9, sub-item 4) | 03-Aug-2026 | RECORD | the measurement before the D3 ruling (IS-617): the alert's "paused for the rest of today" is "CONTRADICTED BY ITS OWN CODE" (MP01), the alert "faithfully reproducing" the module's headline, which disagrees with its own implementation note; the lifetime is "CONDITIONALLY wrong — the condition is the cutoff". "fired live ×2 on 03-Aug" is a runtime claim, UNKNOWN / NOT ESTABLISHED | CONTEXT | A09-AP-84, A09-Q-09, A09-U-28; IC-503 |
 | IS-659 | `ops_dashboard/backend/services/capacity.py` L30 to L42, L135 to L136; `ops_dashboard/tests/test_capacity.py` L19 to L22 [A15] | no date | DECLARATION; TEST | the capacity monitor's status rule "used ≥ 80% of limit → WARNING", applied to the `max_daily_trades` row; the test: 8 of 10 is "WARNING" (a dashboard status, not a Telegram warning) | EVIDENCE | A09-AP-33, A09-AP-38; CD-529 |
 
-### 4.2 Proposed IC rows (new matters and rows moved from section 4)
+### 4.2 Proposed IC rows (new matters, and rows moved from the draft's section 4)
 
 | ID | Behaviour or key | Source X says | Source Y says | Dates | Later; code | Bears on |
 |---|---|---|---|---|---|---|
@@ -378,7 +378,7 @@ Found by targeted sampling of the areas the draft lists as not read in full (sec
 
 Additions to existing rows (no new number): **IC-519** — add q6 as a third source: max open positions intended "PER-PIPELINE", and the A5 asymmetry "The one DEFERRED gap", to be fixed "into Slice 2.5" (L11, L23 to L30; IS-653; 14-Jul-2026). **IC-501** — add to side Y the 05-Aug addendum (IS-651; `margins.net` as the broker's "FREE CASH"; the attributed mechanism, RS-517), and to side X the sync docstring (FMGR L1418) and FM9 (L23) moved from CD-538. **IC-529** — absorbs CD-532 (same matter).
 
-### 4.3 Proposed CD row (moved from section 3)
+### 4.3 Proposed CD row (moved from the draft's section 3)
 
 | ID | Source (IS; date) | What it states | What the code does at `970aabf` | Bears on |
 |---|---|---|---|---|

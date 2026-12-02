@@ -21,3 +21,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 17:38 IST | CHECKER | section 3 block 1 (RE-01 to RE-08: 3 CONFIRMED, 5 CORRECTED; RE-02 (d) second reading flagged; RE-06 severity; RE-07 numeric example) | A09_AUDIT_RE_CHECK.md | section 3 block 2 (RE-09 to RE-16)
 02-Dec-2026 17:42 IST | CHECKER | section 3 block 2 (RE-09 to RE-16: 6 CONFIRMED, 2 CORRECTED; RE-16 ownership tested: split, flagged) | A09_AUDIT_RE_CHECK.md | section 3 block 3 (RE-17 to RE-24)
 02-Dec-2026 17:45 IST | CHECKER | section 3 block 3 (RE-17 to RE-24: 8 CONFIRMED; sixteen test names checked at their lines) | A09_AUDIT_RE_CHECK.md | section 3 block 4 (RE-25 to RE-31)
+02-Dec-2026 17:50 IST | CHECKER | section 3 block 4 (RE-25 to RE-31: 5 CONFIRMED, 1 CORRECTED (RE-25), 1 RESULT CHANGED (RE-28 MATCH -> ISSUE: max-not-sum shortfall)) | A09_AUDIT_RE_CHECK.md | section 4 (the draft's other sections) and section 5 (KNOWN DEFECT re-tests)

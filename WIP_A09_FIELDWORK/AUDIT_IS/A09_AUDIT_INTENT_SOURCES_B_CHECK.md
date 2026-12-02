@@ -57,3 +57,33 @@
 | IS-523 | CONFIRMED | PM L284 to L329; SMAP L1127 to L1140, L1458 to L1467 | — |
 | IS-524 | CONFIRMED | PROC L1740 to L1774, L1744 to L1746 | — |
 | IS-525 | CONFIRMED | PROC L1786 to L1798, L1840 to L1846 | — |
+
+### 2.2 Block 2: IS-526 to IS-550
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IS-526 | CONFIRMED | PROC L1813 to L1835 | — |
+| IS-527 | CONFIRMED | PROC L1771 to L1773, L1873 to L1893; SSCHEMA L90; the four gap files (L26, L25, L26, L26); YAMLGUIDE L36, L85; `tests/unit/test_fix130_sl_gap_buffer.py` L1 to L10, L113 to L125 (expected `sl * (1 - 0.003)`), L157 to L158 | — |
+| IS-528 | CONFIRMED | LOCKED S3 L2624 to L2646, S4 L2648 to L2664, S5 L2666 to L2674 | — |
+| IS-529 | CONFIRMED | LOCKED S6 L2676 to L2688, S13 L2757 to L2769; the three positional files L21; YAMLGUIDE L90 | — |
+| IS-530 | CORRECTED | M30 SPW4 L113 to L134, SPW5 L136 to L150, SPW7 L165 to L174 | Quotation: "adjust sl to min/max" merges two quotations; M30 L130 to L131 read "adjust sl to min" and "adjust sl to max". Corrected text: bounds: "adjust sl to min", "adjust sl to max", "Log WARNING on adjustment" (L130 to L132). The rest is exact. |
+| IS-531 | CONFIRMED | PROC L1897 to L1953 | The INTERPRETATION holds: `tgt_pct` 0.0 in all 16 files (P07-S003) against `tgt_min_pct` 0.003 (L1945). |
+| IS-532 | CONFIRMED | PROC L1943 to L1951; CFGLOADER L573 to L575; SYSCFG L348; CFGGUIDE L351 to L353 | — |
+| IS-533 | CONFIRMED | CFGLOADER L569 to L572 (in the processor's configuration class, beside `worker_count`); SYSCFG L344 to L353 (no `atr_fallback_mode`); `phase_g_medium_fixes.txt` L110 to L123; `second_audit_response.txt` L178 to L179; `mega_memory_and_fix_plan.txt` L284 to L290 | — |
+| IS-534 | CONFIRMED | PROC L1058 to L1106; `tests/unit/test_fix067_ms1_fresh_anchor.py` L1 to L15; `docs/audit/full_system_audit_04july2026.md` L134; SMAP L1348 | — |
+| IS-535 | CONFIRMED | IA L23 (session window), L575 to L610, L828 to L840 | — |
+| IS-536 | CONFIRMED | LOCKED P11a L317 to L323; `gap_fade_long.yaml`, `gap_go_long.yaml`, `gap_go_short.yaml`, `range_breakout_long.yaml` L3; YAMLGUIDE L84, L94 | — |
+| IS-537 | RE-LABELLED | PROC L2010 to L2026 | Weight STATES (code text) → **EVIDENCE**: the docstring describes what `continue_from_gate` does (bypasses steps 1 to 4, re-checks the kill switch and window, passes `release_ltp`); under the draft's section 1.3 a docstring that describes the code is implementation evidence, the weight the draft itself gives the `_derive_prices` and `_derive_target` docstrings (IS-524, IS-531). Location, quotations and date are right. |
+| IS-538 | CONFIRMED | PROC L2375 to L2384, L188, L2432 to L2447, L2642 to L2643; SYSCFG L528 to L540; CFGLOADER L1182, L1211; PATHS L390; A08 intent-sources file IC-502 (L615) | Note: the STATES part rests on the rule-like comment L2446 ("Entry must sit on the profitable side of the structure SL") and the configuration comment (SYSCFG L540); the docstring and the parameter comment are descriptive. |
+| IS-539 | CONFIRMED | PROC L2536 to L2562; SYSCFG L529; A08 intent-sources file L387 (IS-574: L2539 to L2542 dated 2026-09-10, `3fc1d2e`) | — |
+| IS-540 | CONFIRMED | PROC L486, L530 to L542 (`_emit_signal_alert`; called at L1371, L2192 and, on the retest path, L2514) | — |
+| IS-541 | CONFIRMED | `tests/unit/test_sr_v2_continue.py` L150, L164, L182, L226; `tests/unit/test_fix067_ms1_fresh_anchor.py` L46, L167, L184, L217, L244; `tests/unit/test_signal_processor.py` L1160 to L1180 | — |
+| IS-542 | CONFIRMED | `tests/unit/test_price_math.py` L148 to L277 (L252 to L258: TGT 505 against a LONG fill 480); `tests/unit/test_nocil_clamp_fix.py` L214, L287; `tests/unit/test_tick_failsafe_snap.py` L60, L88 | — |
+| IS-543 | CONFIRMED | PSZ L1 to L33 | — |
+| IS-544 | CONFIRMED | M16 L17 to L127, L136 to L162 | Note for IC-538 (proposed, section 4): M16 PS8 (L86) lists `sl_price == entry_price` among the `ValueError` cases. |
+| IS-545 | CONFIRMED | LOCKED P10 L404 to L411; SPEC L151 | — |
+| IS-546 | CORRECTED | LOCKED QS5 L2829 to L2837, QS7 L2839 to L2846; `config/scoring_weights.yaml` L24 to L27 | Date: the scoring-file comment carries its own date. Corrected Date cell: "2026-04-14 (LOCKED); the scoring comment BUILD 1 (#4, 24-Jun; no year)". |
+| IS-547 | CONFIRMED | PSZ L71 to L93 | — |
+| IS-548 | CONFIRMED | PSZ L108 to L133, L245 to L252, L254 to L306 | — |
+| IS-549 | CONFIRMED | PSZ L139 to L177; `tests/unit/test_ni5_position_sizer_policy_required.py` L77, L94, L105, L132 | — |
+| IS-550 | CONFIRMED | PSZ L216 to L225; `docs/trading_system_project_specific_rules.md` L133 to L138; LOCKED PR10 L1385 to L1390 | — |

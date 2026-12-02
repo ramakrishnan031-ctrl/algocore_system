@@ -12,3 +12,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:19 IST | WRITER-A | section 2.5 (capital lifecycle; IS-060 to IS-071) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.6 (ledger, drift, sync)
 02-Dec-2026 12:19 IST | WRITER-B | Section 2.4 (risk engine and processor rules, IS-566..585) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.5 fund manager lifecycle
 02-Dec-2026 12:20 IST | WRITER-A | section 2.6 (ledger, drift, sync; IS-072 to IS-080) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.7 (governor, allocator, shadow)
+02-Dec-2026 12:21 IST | WRITER-A | section 2.7 (governor, allocator, shadow; IS-081 to IS-091) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.8 (configuration and cross-topic)

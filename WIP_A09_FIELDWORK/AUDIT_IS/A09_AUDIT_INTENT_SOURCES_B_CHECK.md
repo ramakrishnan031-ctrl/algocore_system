@@ -237,3 +237,33 @@
 | IC-532 | RE-LABELLED | LOCKED INV7 L1661 to L1674; M23 L83 to L89; FMGR L2389, L2394; INVM L25 to L33 | Not a conflict of intended behaviour: two different legacy decisions share the identifier "INV7" (LOCKED INV7, the delegation; INVM INV7, rounding to paise), and both are in the code (as the row says). The row itself calls it "A records point". Suggested: carry it as a records observation outside the IC count (the approved A07 and A08 files keep records observations separate); IC-509, IC-528 and ISB-R1 keep their references unchanged. |
 | IC-533 | CONFIRMED | CFGGUIDE L407 to L408; DRH L29 to L40; DEC11 L85 to L90 | — |
 | IC-534 | CONFIRMED | `allocation/portfolio_allocator.py` L179 to L181; SYSCFG L318 to L322; RENG L171 to L173, L743 to L745; F1 record L1 to L11 | — |
+
+### 2.8 Block 8: IC-535, IC-536 and CD-501 to CD-523
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IC-535 | CONFIRMED | `docs/temp_config_tracker.md` L3, L16 to L18; PSI L31 to L32; SYSCFG L200 to L202, L316; CFGGUIDE L72 | Note: the two X sources also differ from each other on the absolute key's production value (tracker 1250.0, L16; PSI "100000 -> 10000", L32); both are X, nothing chosen. |
+| IC-536 | CONFIRMED | `docs/SSOT_AUDIT.md` L3, L7; SPEC L42 to L43; project rules L22; DBREF L245 to L250; q9 batch-5 L176 to L182 | Stays IC (ISB-P7): SSOT_AUDIT names the ledger as the "Truth source" (a statement of design), SPEC principle 1 names the broker; the batch-5 record and DBREF are accounts of the code. |
+| CD-501 | CONFIRMED | PM L4 to L8; PROC L1836 to L1839, L1924 to L1936; `orders/shadow_tracker.py` L848 to L853; `capital/kill_switch.py` L1380 to L1383 | Note: PM's own scope sentence (L6 to L8) names only the placer's and the shadow tracker's formulas; M30 SPW4 and SPW5 (2026-04-17) had specified the stop and target formulas inside the processor's own methods (context only; no intent on centralisation). |
+| CD-502 | CONFIRMED | PM L23 to L26; `orders/eod_squareoff.py` L1542 to L1544; `orders/order_reconciler.py` L2323 to L2325, L3297, L3314; `orders/order_protocol_limit.py` L324 to L327, L346 to L349, L375 to L379, L560 to L563; PATHS L306 | — |
+| CD-503 | CONFIRMED | PM L141 to L153; CFGLOADER L374 to L380 | — |
+| CD-504 | CORRECTED | PM L187 to L189, L197 to L198, L201 to L213; P01-S030, P01-S032 | Last sentence (ISB-P4): the raise for `offset_pct < 0` is in the STUDY — P01-S030 records it as a FACT ("`offset_pct < 0` raises `ValueError`"); only its absence from the docstring's "Raises" is this half's reading. Corrected text: "FACT (P01-S030): L205 to L206 also raise for `offset_pct < 0`; that "Raises" (L197 to L198) does not list it is this half's own comparison (the STUDY does not make it; the same omission as CD-503)." The re-computation (0.05 and 0.04 give 0.0; 0.10 gives 0.05) was re-done and holds. |
+| CD-505 | CONFIRMED | PM L264 to L265; `orders/order_protocol_limit.py` L328, L352, L564 | — |
+| CD-506 | CONFIRMED | PM L268 to L269, L341 to L354 (99.97 against upper 102: upper_safe 99.95, `was_clamped` False — re-computed) | — |
+| CD-507 | CONFIRMED | PM L306 to L307, L317 to L320, L341 to L373; `orders/order_protocol_limit.py` L323, L559; `tests/unit/test_price_math.py` L252 to L258 | — |
+| CD-508 | CONFIRMED | PROC L1754 to L1774, L1786 to L1798, L1803 to L1807, L1825 to L1835, L1840 to L1846, L1901 to L1951 | — |
+| CD-509 | CONFIRMED | LOCKED S4 L2662, S5 L2666 to L2672; SSCHEMA L90, L94, L322 to L326; P07-S003 (four files carry the field) | — |
+| CD-510 | CORRECTED | CFGLOADER L571; `phase_g_medium_fixes.txt` L119 to L120; PROC L1201, L1805, L1916; `tests/unit/test_signal_processor.py` L1162, L1178 | Bears on: "REL A06 EV-07" is not a manifest item (the manifest's REL list has A06 EV-06, EV-08, EV-11, EV-19, EV-20, EV-22). A06 EV-07 is A06's AUDIT record of the double prefix (A06 AUDIT L371, L4204). Corrected cell: "A09-AP-19, A09-U-02; A06 EV-07 (A06's AUDIT record of the double prefix; not a manifest item; context, unchanged)". |
+| CD-511 | CONFIRMED | PROC L1074 to L1075, L2236 to L2238; IA L586 | Note: PROC L2236 to L2238 is dated 2026-09-10 by the approved A06 AUDIT (L4720) — after 02-Sep-2026; it has no row of its own (proposed IS-650, section 4). |
+| CD-512 | CONFIRMED | PROC L537, L2514, L2561 | — |
+| CD-513 | CONFIRMED | PSZ L5 to L7, L10, L32, L251, L357, L396, L510; P02-S122 | — |
+| CD-514 | CONFIRMED | PSZ L80 to L90; the eleven `constraint=` values | — |
+| CD-515 | CONFIRMED | PSZ L246 to L249; nine `return SizingResult(` (L441, L474, L530, L592, L669, L696, L738, L770, L800) | — |
+| CD-516 | CONFIRMED | PSZ L295 to L297, L489 to L491; no file under `orders/` contains `entry_offset_pct`; the three non-test call sites (PROC L1112, L2108, L2455) pass no `entry_offset_pct` | Note: M30 SPW4 (L116 to L118) applies the offset in `_derive_prices`, below the trigger for a LONG — context for the premise, not a contrary statement about the placer. |
+| CD-517 | MOVED (in part, CD→IC) | PSZ L266 to L306, L429 to L454, L238 to L242; M16 L83 to L91; `phase_g_medium_fixes.txt` L63 to L71; `phase_i_final_verdict.txt` L39, L117; `tests/unit/test_position_sizer.py` L629 to L636 | The clause "a stop equal to the entry is returned as a failed result … not raised" is a matter on which another legacy source states a different intent: M16 PS8 (L86) and the docstring's "Raises" (L303 to L305) say `ValueError`; the MED #8 fix instruction (L67 to L71) says "Reject with SizingResult(success=False, reason="SL_DISTANCE_ZERO")"; that clause moves to section 3 as proposed **IC-538** (section 4). The rest of the row (the formula omissions and the unlisted `_require_delivery` raise) stays in section 4, CONFIRMED. |
+| CD-518 | CONFIRMED | PSZ L155 to L160, L602 to L607; CFGLOADER L453 to L457 (bare floats, P07-S006); the ladder (`sizing_thread_conclusions_06aug2026.md` L128) | — |
+| CD-519 | CONFIRMED | PSZ L459 to L474, L602 to L605, L641 to L656 (2,117 × 2 = 4,234, re-computed) | — |
+| CD-520 | CONFIRMED | `config/expected_managers.yaml` L232; PSZ L502 to L512, L524 to L538 (both cases re-derived: a 0/0 tie reports RISK; at `sl_max_pct` 0.08 the risk and concentration quantities can floor to the same integer) | — |
+| CD-521 | CONFIRMED | PSZ L549 to L551, L605, L639 (raw 100 shares in lots of 50, × 0.3 = 30, 0 lots — re-computed) | — |
+| CD-522 | CONFIRMED | ARCH L66 to L68, L97 to L101; P07-S026 | — |
+| CD-523 | CONFIRMED | RENG L12 to L13, L278 to L279; the engine reads `sizing_result.success`, `.reason`, `.bucket`, `.margin_required` only (`git show` + grep) | — |

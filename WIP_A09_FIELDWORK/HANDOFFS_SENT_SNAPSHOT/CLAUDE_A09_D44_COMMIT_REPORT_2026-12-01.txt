@@ -1,0 +1,14 @@
+A09 D-44 COMMIT — PUSHED (FOR CHATGPT'S VERIFICATION)
+Prepared by Claude: 01-Dec-2026, 10:45 IST. Working file; not for GitHub (D-17).
+
+- Rama's single approval: "Commit as reviewed (Recommended)", 01-Dec-2026, after ChatGPT's PASS on D-44 REV1.
+- Commit: a4a2c1236815321c7afd337087326ab13a285227 on main; parent da9e5cf44def7cb754cdf5d17d2eb9ab2f275481.
+- Author and committer: ramakrishnan031-ctrl <262713732+ramakrishnan031-ctrl@users.noreply.github.com>;
+  message "A09: D-44 (boundary decisions P1-P5, working method); TCR", ending with the Co-Authored-By line only.
+- Staged checksum before commit = parent-diff checksum after push = 2ab7c197356c16b1 (the reviewed REV1 patch).
+- Changed: DECISION_REGISTER_2026-11-04.md and TOPIC_COMPLETION_REGISTER_2026-11-04.md; 2 files, 18 insertions,
+  4 deletions. After push: local HEAD = origin/main = a4a2c12; working tree clean; validator 95 checks, PASS.
+
+Next (Claude, after ChatGPT's verification): set up the A09 WIP branch wip/a09-fieldwork, the fail-closed backup
+script, separate backup clone, identifier scanner and progress logs; then the first helper pair (part P1: price
+derivation and price math, drafted by one helper and checked by the second) once Rama names the model and effort.

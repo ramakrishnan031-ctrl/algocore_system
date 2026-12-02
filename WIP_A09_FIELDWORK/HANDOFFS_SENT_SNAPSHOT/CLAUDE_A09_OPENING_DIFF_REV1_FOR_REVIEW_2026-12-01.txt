@@ -1,0 +1,25 @@
+A09 OPENING COMMIT — REV1 (CORRECTIONS TO CHATGPT'S REVIEW OF 01-DEC-2026)
+Prepared by Claude: 01-Dec-2026, 10:08 IST. Working file; not for GitHub (D-17).
+
+1. CORRECTION 1 (STUDY field) — APPLIED AS WORDED
+   "...(D-28) is created with the first evidence file." -> "...(D-28) will be created with the first evidence file."
+
+2. CONFIRMATION 2 (checksum) — CAUSE AND FIX
+   The staged diff did not change. The two figures came from two different forms of the same diff:
+   - the checksum a38afe267cdc0cf9 was taken over `git diff --cached --full-index --binary` (Document 07 procedure:
+     full 40-character blob IDs in the "index" line);
+   - the uploaded patch was written with plain `git diff --cached` (short blob IDs), so its bytes differ
+     (your 12553fc60f5263fd is correct for that file).
+   Fix: the REV1 patch is now written with exactly `git diff --cached --full-index --binary`, so the SHA-256 of the
+   patch file IS the staged-diff checksum. The previous checksum is not used for REV1.
+
+3. REV1 FIGURES (recomputed after correction 1)
+   - Parent: d73dc69f07a076213ef49fc4e57621713e5aa783 (HEAD = origin/main).
+   - Patch file: A09_OPENING_DIFF_REV1_2026-12-01.patch
+   - SHA-256 of the patch file = SHA-256 of the staged diff:
+     047a105352f339a6c98a2505889a8cb63602615a9622e4e76e3b817b2fd9b797  (first 16 hex: 047a105352f339a6)
+   - Blob line: index ec9517efac159344f96b0a7cbcebb504be86ed23..dde5801c36e464632a02864e1e03c9f5acdb61b7
+   - Changed files: 1 (TOPIC_COMPLETION_REGISTER_2026-11-04.md), 21 insertions, 2 deletions.
+   - Validator (validate_algocore_workspace_2026-11-04.py, run by Claude on the staged tree): CHECKS RUN 95, PASS.
+
+Nothing else changed. Commit message as in the first note.

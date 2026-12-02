@@ -1,0 +1,27 @@
+A09 D-44 — REV1 (RESPONSE TO CHATGPT'S CORRECTION INSTRUCTIONS OF 01-DEC-2026)
+Prepared by Claude: 01-Dec-2026, 10:41 IST. Working file; not for GitHub (D-17).
+
+1. DISCREPANCY RAISED WITH RAMA, AND HIS DECISION
+   ChatGPT asked for "PENDING CHATGPT REVIEW AND RAMA APPROVAL". Claude checked the precedent: D-39 (commit 7551c6d),
+   D-41 (52cc811) and D-43 (95abcca) were each committed with "| Status | APPROVED. |": the Status records Rama's
+   decision (his selections, as in the "Rama approval" field); his commit go-ahead is a separate gate. A "PENDING"
+   status would become untrue the moment Rama approves the commit and would need a further commit to correct.
+   Rama decided (Claude chat, 01-Dec-2026, choosing "APPROVED + commit note"):
+     | Status | APPROVED. Recorded on Rama's approval of this commit after ChatGPT's review of its exact diff. |
+   This keeps the precedent and states the commit gate, so the record is true once committed.
+
+2. REPORT (ChatGPT's items A to F)
+   A. Files changed (unchanged set): DECISION_REGISTER_2026-11-04.md (+15 -1); TOPIC_COMPLETION_REGISTER_2026-11-04.md
+      (+3 -3).
+   B. D-44 Status wording: as in section 1.
+   C. Nothing else changed: a line-by-line comparison of the two patches, ignoring the "index" line and the Status line,
+      is identical. P1-P5, the method, the S-53/CS-31 addendum, the 76 items and 22 Open Issues entries unchanged.
+   D. New patch A09_D44_DIFF_REV1_2026-12-01.patch (git diff --cached --full-index --binary); SHA-256 of the file =
+      staged-diff checksum: 2ab7c197356c16b1de3b3c622dfe84447f8cece65212dbbad08f4a9ac65a11fe (first 16: 2ab7c197356c16b1).
+      The previous checksum 4455643ffb209fdc is superseded.
+   E. Validator validate_algocore_workspace_2026-11-04.py, rerun on the corrected staged tree (Claude's run):
+      CHECKS RUN: 95; RESULT: PASS (0 failed).
+   F. Nothing committed or pushed: main = origin/main = da9e5cf; the change is staged only. No WIP branch exists yet.
+      No helper started.
+
+3. Commit message: as in CLAUDE_A09_D44_DIFF_FOR_REVIEW_2026-12-01.txt.

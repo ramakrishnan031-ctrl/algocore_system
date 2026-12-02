@@ -1,0 +1,306 @@
+A09 FIRST FIELDWORK CHECKPOINT — BOUNDARY EVIDENCE (FOR CHATGPT'S REVIEW, THEN RAMA'S DECISIONS)
+Prepared by Claude: 01-Dec-2026 (IST). Working file; not for GitHub (D-17). Read-only work; no legacy file run,
+imported or tested; no endpoint contacted. Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, OPEN FOR RAMA.
+Line numbers are at the legacy baseline. "SP" = signals/signal_processor.py (A06's file).
+
+=====================================================================================================
+1. POSITION
+=====================================================================================================
+- algocore_system main: da9e5cf44def7cb754cdf5d17d2eb9ab2f275481 (A09 IN PROGRESS; opening verified by ChatGPT).
+- Legacy baseline (D-21): trading-system-prod-snapshot 970aabf3c78d777d9d34549e021f7c8e756c7bdb; clean clone.
+- Security exclusions applied to every legacy search (accounts.csv, .env*, *.local.yaml, *token*.json).
+- Note: the legacy repository contains an AGENTS.md (an operations-agent charter for the legacy VM). Treated as a
+  legacy document only (possible intent source); its instructions were not followed; personal details in it are
+  not reproduced.
+
+=====================================================================================================
+2. A09 SOURCE-FILE INVENTORY (index entry A09) AND EXCLUSIONS
+=====================================================================================================
+| Path | Lines | Main contents (FACT) |
+|---|---|---|
+| capital/position_sizer.py | 822 | SizingResult; PositionSizer (calculate/_calculate; optional broker_adapter for live margin, L166/L389) |
+| capital/risk_engine.py | 839 | ApprovalResult; RiskEngine (approve/_approve, _run_checks, sector margin, trailing losses) |
+| capital/fund_manager.py | 2583 | resolve_bucket_allocation; required_margin; FundManager (portfolio_lock L427; initialize; reserve L521;
+|   |   | release L637; release_slm_buffer; top_up_reservation; commit_to_used L894; adopted entries; release_used L1204;
+|   |   | sync_from_broker L1411; live-reservation counts; MTM; reset_daily_pnl; rehydrate_from_open_trades L1720;
+|   |   | ledger replay/restore; buckets; _check_invariant L2391; _write_ledger L2520) |
+| capital/invariant.py | 251 | compute_lhs/rhs, compute_tradable_balance, assert_capital_invariant (only caller: fund_manager L85, L2430-2455) |
+| capital/drift_handler.py | 260 | CapitalDriftHandler (on_drift, _compute_tier, _dispatch) |
+| capital/strategy_governor.py | 196 | StrategyGovernor (check, _get_today_pnl, _get_avg_daily_loss, _pause_strategy) |
+| capital/performance_allocator.py | 174 | PerformanceAllocator (compute_weights, _fetch_stats) |
+| capital/shadow_engine.py | 271 | ShadowTrade; ShadowEngine (record, on_tick, close_all_eod, persist) |
+| orders/price_math.py | 377 | DEFAULT_TICK=0.05 (L27); round_to_tick; tier_slippage_tolerance_rs; calc_sl_price; calc_tgt_price;
+|   |   | EMERGENCY_EXIT_BUFFER_PCT; marketable_limit_price; calc_sl_limit_price; calc_gtt_limit_price;
+|   |   | DEFAULT_CIRCUIT_MARGIN_PCT=0.02 (L256); ClampResult; clamp_exit_into_band (L284) |
+Total 5,773 lines in the nine index files.
+Excluded: capital/kill_switch.py (2,151 lines; index entry A13); capital/__init__.py (empty); no script is assigned
+to A09 (scripts/compute_strategy_metrics.py cited only, index entry A07; A07-33 cite-only); A02 configuration
+definitions; A18 V3 allocation (allocation/, v3_chain/) at the interface only.
+
+=====================================================================================================
+3. CALL-SITE MAP FOR THE A09 INDEX PATHS (FACT unless labelled)
+=====================================================================================================
+Construction (main.py, A01's file): FundManager L2718; PositionSizer L2840 (NO broker_adapter passed, so the live
+margin branch L389 is not reached in this wiring; A04 RD-10/CS-07); RiskEngine L2896; StrategyGovernor via
+_build_strategy_governor L846-862 (built only if system.strategy_circuit_breaker exists), passed to SP at L3618;
+CapitalDriftHandler L3853, subscribed to CapitalDriftDetected L3858.
+Never constructed outside tests: PerformanceAllocator (only a dashboard text mention, ops_dashboard capacity.py
+L275) and ShadowEngine (no reference outside its file and tests). SP's perf_weights is not passed by main.py, so
+every perf_weight lookup returns 1.0 (SP L1120, L2116, L2458; A02 K-09; core/config_auditor.py L450 says the same).
+Callers by file (non-test):
+- PositionSizer.calculate: SP only (L1112 FCFS, L2108 gate, L2455 retest).
+- RiskEngine.approve: SP only (L1315, L2145, L2481); the direction-rule flag is read from the risk engine's private
+  attribute (SP L834, `_one_trade_per_symbol_direction`; A01 C36d).
+- FundManager: SP (reserve L1328/L2158/L2491; release at 21 sites; portfolio_lock; live-reservation counts);
+  orders/order_placer.py (commit_to_used x3, release x2, release_used, required_margin x3, top_up_reservation;
+  A10's file); orders/order_reconciler.py (11 calls; A12); orders/eod_squareoff.py (A12); orders/cnc_gtt_monitor.py;
+  allocation/portfolio_allocator.py (get_snapshot, portfolio_lock; A18); utils/startup_checks.py;
+  scripts/preflight/checks/engine.py; main.py (5).
+- invariant: fund_manager only. drift_handler: main.py wiring; mentioned in comments of kill_switch and reconciler.
+- StrategyGovernor.check: SP L985 (FCFS), L2088 (gate), L2427 (retest).
+- price_math: NOT imported by SP or by any capital/ file. Consumers are order/exit files of other owners:
+  broker/zerodha_adapter.py (DEFAULT_TICK in _resolve_tick L1384-1406; A04), orders/order_placer.py (DEFAULT_TICK;
+  calc_tgt_price L3564, L4388), order_protocol_limit.py (clamp_exit_into_band L324, L346, L560), breakeven_manager,
+  cnc_gtt, eod_squareoff, order_reconciler, sl_breach_monitor, structure_exit_manager, shadow_tracker
+  (calc_sl_price, calc_tgt_price), screening/hard_gate.py and secondary_screener.py (DEFAULT_CIRCUIT_MARGIN_PCT).
+INTERPRETATION (for the STUDY to confirm): A09's own entry path does no tick rounding; entry, stop and target leave
+SP's derivation unrounded, and any rounding is downstream (A10). Two target formulas exist: SP _derive_target
+(FIXED_PCT or RISK_REWARD, with tgt_min_pct) and price_math.calc_tgt_price (risk x ratio), the second used by A10's
+placer and the shadow tracker.
+
+=====================================================================================================
+4. BOUNDARY POINT 1 — A09 DECISION CONTENT IN A06'S signals/signal_processor.py
+=====================================================================================================
+Evidence (FACT): the A09-type decisions in SP and the A06 orchestration around them:
+| # | SP site | What it decides | Proposed A09 coverage |
+|---|---|---|---|
+| a | _derive_prices L1748-1899 | entry from trigger (MARKET / LIMIT offset), SL (FIXED_PCT; ATR falls back or HALTs), sl_min/max bounds, 09:15-09:30 gap buffer (L1745-1746, /100 at L1883), rejects INVALID_DERIVED_PRICE, ZERO_SL, REJECTED_NO_ATR_DATA | full study |
+| b | _derive_target L1901-1953 | target (FIXED_PCT / RISK_REWARD / ATR fallback), tgt_min_pct reject | full study |
+| c | momentum re-anchor L1081-1106 | re-derives entry/SL from a live quote (get_quote list, .last_price) when pullback_wait_enabled is false | full study of the price basis; A04 keeps get_quote |
+| d | retest pricing L2436-2467, _retest_entry_estimate L2642-2661 | structure SL from A08's band and retest_sl_buffer_pct; entry estimate = LTP else band edge; RETEST_BAD_STRUCTURE | study the A09 use (sizing, risk, target inputs); A08 keeps the values' meaning (D-41 P1; A08-29 not reopened) |
+| e | _enforce_strategy_position_cap L744-780 | per-strategy cap: max(open_partial + live reservations, active incl. PENDING_FILL) + 1 > max_concurrent_positions (getattr default 2) | full study (SQL read against A03's contract) |
+| f | _pipeline_for_intent L782-800, _enforce_one_trade_per_symbol_direction L802-865 | one executed trade per symbol+direction per day (flag risk.one_trade_per_symbol_direction_per_day; book from fund_manager intent sets) | full study |
+| g | admission sections under fund_manager.portfolio_lock: _admit_and_place L1277-1335, gate L2138-2170, retest L2474-2500 | order: cap -> direction rule -> approve -> reserve; arguments passed and results used | the contract and the A09 semantics; A06 keeps the in-flight counter, status writes and routing |
+| h | 21 release call sites (L1215, 1241, 1356, 1394, 1403, 1413, 1523, 1675, 1686, 2180, 2211, 2220, 2228, 2331, 2348, 2505, 2521, 2526, 2533, 2609, 2623) | which branch releases | A09 studies release() semantics, incl. a second release (A06 EV-05); A06 keeps which branch calls it (EV-03/04/05 A06 side) |
+| i | governor checks L985, L2088, L2427 | pause a strategy | A09 studies StrategyGovernor; the call sites stay A06's |
+| j | sizing calls L1112, L2108, L2455 (incl. perf_weight, tier) | quantity | A09 studies the sizer; arguments recorded as the contract |
+| k | gate path prices from WatchEntry L2095-2097 | none (prices read from a stored entry) | interface only (A07 entry gate; EG-01: gate never fed) |
+| l | V3 target build L1588 | none for the live order | interface only (A18) |
+A06 keeps (not studied by A09): intake, dispatcher and workers, signal statuses, in-flight counters, alerts, the
+throttle, kill-switch/shutdown checks, the retest diverter call, exception routing and resume orchestration.
+Readings for Rama (OPEN FOR RAMA):
+ A. As tabled: A09 studies a-f and the A09 semantics of g, h, i, j fully, at their SP lines; A06's orchestration
+    stays A06's; k and l interface only. Consequence: every price/size/risk/capital rule is studied once, by A09;
+    no A06 record changes.
+ B. Interface only: A09 records the SP call contracts and studies only its own nine files. Consequence: _derive_prices,
+    _derive_target, the cap and the direction rule (a-f) are studied by no topic beyond A06's interface record.
+ C. Broad: A09 also studies the admission orchestration (g-h in full). Consequence: duplicates A06's approved work.
+
+=====================================================================================================
+5. BOUNDARY POINT 2 — A06-09 (OPEN): WHO CONFIRMS A02's EFFECT READINGS T-07, T-12, A02-03
+=====================================================================================================
+FACT: A02's handoff table gives T-07, T-12 (and T-14) to A06 at SP; A06-09 is OPEN (Rama, 19-Nov-2026). The
+effects lie in _derive_prices/_derive_target (point 1, rows a-b):
+- T-07 (unit convention): sl_gap_buffer_pct is divided by 100 at L1883, inside the 09:15-09:30 window (L1745-1746);
+  whether it can act before the 10:00 entry floor depends on A01's global window (STUDY item).
+- T-12 (ATR accepted, not implemented): ATR branches L1802 and L1913 fall back to FIXED_PCT unless
+  atr_fallback_mode is HALT; with sl_pct 0 the fallback rejects ZERO_SL.
+- A02-03 (positional strategies FIXED_PCT 2 % / RISK_REWARD 1.5): applied by the FIXED_PCT branch and the
+  RISK_REWARD branch L1930.
+INTERPRETATION: if Rama takes reading 1A, A09 studies these lines and can state the effect readings as its side.
+Options (OPEN FOR RAMA; the items keep their IDs, owners, classifications and treatments in every option):
+ 1. A09 confirms the effect readings as part of point 1 (A06-09 then decided; Decision Register entry).
+ 2. A06's interface record is enough; A09 cites it only.
+ 3. Keep A06-09 OPEN; A09 records the code facts without calling them a confirmation.
+
+=====================================================================================================
+6. BOUNDARY POINT 3 — A07 IC-011 / XS-17: THE STRATEGY-GOVERNOR BUILDER
+=====================================================================================================
+FACT: the builder _build_strategy_governor is in main.py L846-862 (A01's file); it constructs StrategyGovernor
+from capital/strategy_governor.py (A09's file) with store, system.strategy_circuit_breaker, notifier, logger and
+mode, or returns None when that configuration is absent; SP calls check() at three sites. The governor reads
+`trades` (gross_pnl, status CLOSED/CLOSED_MANUAL, updated_at day key; A03 R-13) and its own configuration; no A07
+code takes part. A01 W-23 is a MATCH with owner cell "A01 (call site); A09, A07".
+INTERPRETATION: by index rule 1 the files keep their index owners (main.py A01; the class A09), which settles
+A09's side: A09 studies the class, its configuration, inputs and effects; A01's W-23 call site is unchanged. The
+"A07" in W-23's owner cell (and S-53, CS-31, which are not A09 code) is an A07/A01/A04 records point.
+Options (OPEN FOR RAMA): 1. Settled for A09 by the index; A09 records the facts; the earlier owner cells stay as
+written. 2. Ask Rama now what "A07" in W-23's owner cell was meant to cover (records question, likely OPEN).
+
+=====================================================================================================
+7. BOUNDARY POINT 4 — A07 RP-09 / A07-SP-167: THE CIRCUIT-PROXIMITY RULE
+=====================================================================================================
+FACT: the pre-fill rule screening/hard_gate.py circuit_proximity_reason (L55-110) tests the TRIGGER price (not the
+entry A09 derives) against upper*(1-m) and lower*(1+m), m = price_math DEFAULT_CIRCUIT_MARGIN_PCT 0.02 (L256),
+fail-open; secondary_screener.py delegates to it. The post-fill clamp price_math.clamp_exit_into_band (L284) is
+called only by orders/order_protocol_limit.py L324 (SL), L346 (TGT), L560 (A10's file). A09's file holds the
+shared constant and the clamp function; A09's own entry path does not apply either.
+Options (OPEN FOR RAMA):
+ 1. Split by file and use: A07 owns the pre-fill rule as decision content; A09 studies the constant and the
+    clamp function's math (edge cases); A10 owns the post-fill use. Consequence: no A07 or index record changes.
+ 2. Placement constraint of A10 (both uses). Consequence: A07's rule studied again by A10; A07 records unchanged.
+ 3. A09 price/risk decision. Consequence: A09 studies the pre-fill rule as well, overlapping A07's approved study.
+
+=====================================================================================================
+8. A05 DEFAULT_TICK 0.05 INTERFACE TRACE
+=====================================================================================================
+FACT: DEFAULT_TICK = 0.05 (price_math L27) is the default tick of round_to_tick, marketable_limit_price,
+calc_sl_limit_price, calc_gtt_limit_price and clamp_exit_into_band; imported as a fallback by the broker adapter's
+_resolve_tick (A04 OA-36), order_placer, breakeven_manager, cnc_gtt (lambda default), eod_squareoff,
+order_reconciler, sl_breach_monitor and structure_exit_manager (each "tick if tick > 0 else DEFAULT_TICK").
+No A09 entry-path code uses it (SP and capital/ do not import price_math). A05 XC-04 records the duplicated
+fallbacks; A05 keeps the cache. INTERPRETATION: A09 owns the constant and the helper math; the fallback decisions
+are each consumer owner's (A04, A10, A11, A12). The STUDY will tabulate each helper's rounding mode and edge cases.
+
+=====================================================================================================
+9. OTHER SCOPE POINT FOR RAMA (BOUNDARY POINT 5) — A09 FUNCTIONS CALLED FROM OTHER OWNERS' FILES
+=====================================================================================================
+FACT: most price_math helpers and several FundManager methods (commit_to_used, top_up_reservation,
+release_slm_buffer, release_used, adopted-entry methods, sync_from_broker, rehydrate_from_open_trades) are called
+only from A10, A11, A12 or A01 files. Proposal: A09 studies each such function fully (its math, state change,
+ledger write, failure routes); the callers' sequencing stays with the caller's topic (index rule 1). Options:
+ 1. As proposed. 2. A09 also studies each caller's sequence (overlaps A10-A12, not yet studied).
+
+=====================================================================================================
+10. WORKING METHOD (OPEN FOR RAMA)
+=====================================================================================================
+Size: 5,773 lines in the nine index files, plus the SP sites of point 1, 76 inherited items and 22 Open Issues
+entries. Options:
+ 1. Claude alone, part by part, with progress saved to files (ChatGPT REV3, section 9).
+ 2. Read-only helpers as for A07/A08 (STUDY in parts, each part checked by a second helper), under Rama's
+    30-Nov-2026 rules: at most two at a time; WIP branch wip/a09-fieldwork with checkpoints; Rama names the model
+    and effort before any helper starts.
+Suggested parts either way: P1 price derivation and price_math; P2 position sizer; P3 risk engine and the SP cap and
+direction rules; P4 fund manager reservation/commit/release; P5 fund manager ledger, rehydration, invariant, drift
+and sync; P6 governor, performance allocator, shadow engine; P7 configuration keys and cross-topic items.
+
+=====================================================================================================
+11. COVERAGE MATRIX — 76 INHERITED OWNER-ROW ITEMS (all 76 found in the approved records)
+=====================================================================================================
+| Topic | ID | Found in | A09 side, as Claude reads the record's subject (to confirm in STUDY) | Status at checkpoint |
+|---|---|---|---|---|
+| A01 | C22 | AUDIT row | fund_manager.sync_from_broker; drift ladder (drift_handler) | to trace in STUDY (A09 side only) |
+| A01 | C27 | AUDIT row | callback failure handling (A13 code, A01 wiring): the A09 callbacks behind it | to trace in STUDY (A09 side only) |
+| A01 | C29 | AUDIT row | event-bus coverage: A09 events (CapitalDriftDetected) | to trace in STUDY (A09 side only) |
+| A01 | C36d | AUDIT row | private members across owners: A09 internals read by others (e.g. _risk._one_trade_per_symbol_direction) | to trace in STUDY (A09 side only) |
+| A01 | B-22 | AUDIT row | compute_live_seed -> FundManager.initialize | to trace in STUDY (A09 side only) |
+| A01 | M-11 | AUDIT row | drift_handler.on_drift (CapitalDriftDetected) | to trace in STUDY (A09 side only) |
+| A01 | M-28 | AUDIT row | unknown-product fallbacks (sizer/fund_manager leverage, buckets) | to trace in STUDY (A09 side only) |
+| A02 | V-27 | AUDIT row | position_sizer cap/_max_effective_multiplier | to trace in STUDY (A09 side only) |
+| A02 | V-33 | AUDIT row | constructor defaults vs config (sizer, fund_manager) | to trace in STUDY (A09 side only) |
+| A02 | K-06 | AUDIT row | leverage map / product literals | to trace in STUDY (A09 side only) |
+| A02 | K-08 | AUDIT row | FundManager, PositionSizer constructor defaults | to trace in STUDY (A09 side only) |
+| A02 | K-09 | AUDIT row | perf_weights unwired; sizer 2x literal | to trace in STUDY (A09 side only) |
+| A03 | D-14 | Audit Findings Register row | fund_manager lock path at EOD checkpoint | to trace in STUDY (A09 side only) |
+| A03 | H-04 | Audit Findings Register row | fm_ledger append-only claim | to trace in STUDY (A09 side only) |
+| A03 | H-10 | Audit Findings Register row | capital-table comments | to trace in STUDY (A09 side only) |
+| A03 | H-49 | Audit Findings Register row | shadow_engine / shadow_trades | to trace in STUDY (A09 side only) |
+| A03 | P-07 | Audit Findings Register row | risk_engine active-trade set | to trace in STUDY (A09 side only) |
+| A03 | P-11 | Audit Findings Register row | capital release in multi-step sequences | to trace in STUDY (A09 side only) |
+| A03 | P-12 | Audit Findings Register row | portfolio_lock + store waits | to trace in STUDY (A09 side only) |
+| A03 | P-13 | Audit Findings Register row | risk_engine composite reads | to trace in STUDY (A09 side only) |
+| A03 | P-14 | Audit Findings Register row | risk_engine sector exposure | to trace in STUDY (A09 side only) |
+| A03 | P-28 | AUDIT row | fm_ledger reservation lookup | to trace in STUDY (A09 side only) |
+| A03 | Q-06 | Audit Findings Register row | capital side of GTT exit | to trace in STUDY (A09 side only) |
+| A03 | Q-18 | Audit Findings Register row | _committed_release_margin | to trace in STUDY (A09 side only) |
+| A03 | Q-19 | Audit Findings Register row | day-opening capital read | to trace in STUDY (A09 side only) |
+| A03 | Q-42 | AUDIT row | daily realized P&L (fm_ledger) | to trace in STUDY (A09 side only) |
+| A03 | Q-43 | AUDIT row | COMMIT reason qty parse | to trace in STUDY (A09 side only) |
+| A03 | R-05 | Audit Findings Register row | capital release after EOD broker action | to trace in STUDY (A09 side only) |
+| A03 | R-07 | Audit Findings Register row | capital release on reconciler FAILED mark | to trace in STUDY (A09 side only) |
+| A03 | R-13 | Audit Findings Register row | strategy_governor day key | to trace in STUDY (A09 side only) |
+| A03 | U-01 | Audit Findings Register row | capital side of clean-up modes | to trace in STUDY (A09 side only) |
+| A03 | U-08 | Audit Findings Register row | capital-safety guard in EOD clean-up | to trace in STUDY (A09 side only) |
+| A03 | Z-01 | Audit Findings Register row | fm_ledger retention | to trace in STUDY (A09 side only) |
+| A04 | OA-10 | Audit Findings Register row | values A09 hands to place_order | to trace in STUDY (A09 side only) |
+| A04 | OA-36 | AUDIT row | _resolve_tick fail-safe (DEFAULT_TICK) | to trace in STUDY (A09 side only) |
+| A04 | RD-06 | Audit Findings Register row | broker equity funds -> seed/re-sync | to trace in STUDY (A09 side only) |
+| A04 | RD-10 | Audit Findings Register row | get_live_margin_pct consumer (sizer) | to trace in STUDY (A09 side only) |
+| A04 | CS-07 | Audit Findings Register row | live margin read unwired (sizer without adapter) | to trace in STUDY (A09 side only) |
+| A04 | RL-16 | Audit Findings Register row | broker waits under portfolio_lock | to trace in STUDY (A09 side only) |
+| A04 | CG-07 | Audit Findings Register row | zero-cost fallback -> release_used(costs) | to trace in STUDY (A09 side only) |
+| A04 | CG-12 | Audit Findings Register row | tick rounding families | to trace in STUDY (A09 side only) |
+| A04 | CG-15 | Audit Findings Register row | stored charges -> fm_ledger pnl_delta | to trace in STUDY (A09 side only) |
+| A05 | IN-09 | Audit Findings Register row | instrument-cache miss in sizer (lot size) | to trace in STUDY (A09 side only) |
+| A05 | IR-06 | Audit Findings Register row | sector map -> risk_engine sector checks | to trace in STUDY (A09 side only) |
+| A05 | XC-04 | Audit Findings Register row | 0.05 tick fallback (price_math) | to trace in STUDY (A09 side only) |
+| A05 | XC-06 | Audit Findings Register row | shadow_engine never constructed | to trace in STUDY (A09 side only) |
+| A06 | WA-06 | Audit Findings Register row | signal age before A09 steps | to trace in STUDY (A09 side only) |
+| A06 | WA-07 | Audit Findings Register row | nan/inf trigger price -> _derive_prices | to trace in STUDY (A09 side only) |
+| A06 | PQ-02 | Audit Findings Register row | stop/drain with reservations held | to trace in STUDY (A09 side only) |
+| A06 | EV-03 | Audit Findings Register row | release depends on status write | to trace in STUDY (A09 side only) |
+| A06 | EV-04 | Audit Findings Register row | timeout branch -> release | to trace in STUDY (A09 side only) |
+| A06 | EV-05 | Audit Findings Register row | double release of one reservation | to trace in STUDY (A09 side only) |
+| A06 | EV-10 | Audit Findings Register row | processor reads of A09 internals; set_shadow_engine absent | to trace in STUDY (A09 side only) |
+| A06 | ET-03 | Audit Findings Register row | reserve before alert/throttle | to trace in STUDY (A09 side only) |
+| A06 | ET-05 | Audit Findings Register row | throttle cooldown vs A09 direction rule | to trace in STUDY (A09 side only) |
+| A06 | ET-13 | AUDIT row | throttle refusal releases reservation | to trace in STUDY (A09 side only) |
+| A06 | XA-01 | Audit Findings Register row | signals statuses (RESERVED) | to trace in STUDY (A09 side only) |
+| A07 | SL-08 | Audit Findings Register row | metrics demotion -> nothing reaches governor | to trace in STUDY (A09 side only) |
+| A07 | SL-09 | A07 AUDIT s.13 (records obs.) | records observation (A07 AUDIT s.13): PAPER_ONLY not read | to trace in STUDY (A09 side only) |
+| A07 | SL-12 | Audit Findings Register row | CLOSED vs CLOSED_MANUAL populations (governor, allocator) | to trace in STUDY (A09 side only) |
+| A07 | SL-29 | AUDIT row | strategy control before sizing | to trace in STUDY (A09 side only) |
+| A07 | SL-30 | AUDIT row | strategy control on resume paths | to trace in STUDY (A09 side only) |
+| A07 | QS-01 | Audit Findings Register row | score range -> tier input | to trace in STUDY (A09 side only) |
+| A07 | QS-05 | Audit Findings Register row | tier -> sizer score_tier | to trace in STUDY (A09 side only) |
+| A07 | HG-06 | Audit Findings Register row | gate_rr (V3) vs A09 R:R | to trace in STUDY (A09 side only) |
+| A07 | HG-07 | Audit Findings Register row | gate_rr ratio vs A09 R:R | to trace in STUDY (A09 side only) |
+| A07 | HG-28 | AUDIT row | proximity rule uses A09 constant | to trace in STUDY (A09 side only) |
+| A07 | EG-01 | Audit Findings Register row | gate never fed (gate-path prices) | to trace in STUDY (A09 side only) |
+| A07 | EG-24 | AUDIT row | continue_from_gate handoff to A09 | to trace in STUDY (A09 side only) |
+| A07 | RP-09 | Audit Findings Register row | circuit-proximity rule vs A09 entry/constant | to trace in STUDY (A09 side only) |
+| A07 | RP-16 | AUDIT row | 2% margin pre/post fill | to trace in STUDY (A09 side only) |
+| A07 | RP-18 | AUDIT row | decision handed to A09 | to trace in STUDY (A09 side only) |
+| A07 | XS-08 | Audit Findings Register row | documents vs code (A09 parts cited) | to trace in STUDY (A09 side only) |
+| A08 | RT-05 | Audit Findings Register row | retest duplicate test vs reservation | to trace in STUDY (A09 side only) |
+| A08 | RT-11 | Audit Findings Register row | thread start vs fund_manager rehydration | to trace in STUDY (A09 side only) |
+| A08 | RT-32 | AUDIT row | retest values -> sizing/target (zone band, buffer, MARKET) | to trace in STUDY (A09 side only) |
+
+Open Issues Register entries naming A09 (22): Owner field (19) and other fields (3). All kept unchanged.
+| Entry | Subject | Status (unchanged) | A09 action |
+|---|---|---|---|
+| A01-12 | C22, 09:15 re-sync and drift ladder | history OPEN; treatment AGREED | trace own side; do not re-ask |
+| A03-12 | U-01, clean-up modes | OPEN / agreed in part | A09 side only |
+| A03-16 | H-04, append-only tables (fm_ledger) | OPEN / agreed in part | A09 side only |
+| A03-17 | H-06 to H-10, status values in comments | OPEN / agreed in part | A09 side only |
+| A03-32 | P-07, which trades are "active" | OPEN / agreed in part | trace risk_engine set; ask only if material (focused Q2) |
+| A03-33 | P-16/17/19/24/36, executed/settled/open sets | OPEN / agreed in part | A09 side only |
+| A03-44 | D-14, EOD checkpoint and FIX-088 guard | OPEN / agreed in part | A09 side only |
+| A03-47 | Z-01, fm_ledger 365-day deletion | OPEN / agreed in part | A09 side only |
+| A04-20 | RD-05/06, unexpected broker response | OPEN / agreed in part | consumer side (seed, re-sync, sizer) |
+| A05-02 | IN-09, cache miss | OPEN / agreed in part | sizer lot-size miss |
+| A05-47 | IR-06, missing sector files | OPEN / agreed in part | risk_engine sector use |
+| A05-48 | IR-06, missing F&O list | OPEN / agreed in part | A09 side only |
+| A05-55 | XC-06, shadow engine in Live | OPEN / agreed in part | shadow_engine (focused Q3) |
+| A06-02 | ET-06, simultaneous signal admitted | OPEN / agreed in part | A09 side only |
+| A06-08 | A06-to-A07 hand-over line | decided (D-38) | cite only |
+| A06-09 | effect readings T-07, T-12, A02-03 | OPEN | boundary point 2 |
+| A07-02 | SL-08, PAPER_ONLY meaning (other field) | OPEN | cite only |
+| A07-03 | SL-08, demotion rule | OPEN | governor side only |
+| A07-05 | SL-12, CLOSED_MANUAL in metrics | OPEN | governor/allocator populations |
+| A07-06 | capital-metrics suspicion | OPEN QUESTION | examine; raise with Rama (focused Q1) |
+| A07-21 | QS-04, score rounding (other field) | OPEN | tier input only |
+| A07-33 | index sentence on the metrics script (other field) | OPEN (A07's) | cite only |
+
+=====================================================================================================
+12. UNKNOWNS, EVIDENCE GAPS AND SCOPE NOTES
+=====================================================================================================
+- UNKNOWN / NOT ESTABLISHED: production-effective configuration values and runtime behaviour of every A09 path
+  (no runtime evidence examined at this checkpoint).
+- Configuration keys A09 reads are not yet enumerated (STUDY P7); constructor defaults vs files (A02 K-08, V-33).
+- Not wired at the baseline (FACT, to be recorded, not judged here): PerformanceAllocator, ShadowEngine, the live
+  margin branch of the sizer, perf_weights (always 1.0). Whether earlier builds wired them: UNKNOWN.
+- A07-06 groundwork (FACT, no judgement): the governor sums gross_pnl of CLOSED/CLOSED_MANUAL trades keyed by
+  updated_at; the metrics script counts CLOSED only (A07 SL-12). Rama's concern is to be raised after the STUDY.
+
+=====================================================================================================
+13. DECISIONS REQUESTED FROM RAMA (after ChatGPT's review)
+=====================================================================================================
+ P1 signal_processor boundary: A / B / C (section 4).
+ P2 A06-09: 1 / 2 / 3 (section 5).
+ P3 IC-011 governor builder: 1 / 2 (section 6).
+ P4 RP-09 circuit-proximity: 1 / 2 / 3 (section 7).
+ P5 A09 functions called from other owners' files: 1 / 2 (section 9).
+ M  working method: 1 / 2 (section 10); if 2, Rama names the model and effort.
+Recorded afterwards as one Decision Register entry (D-44), committed only after ChatGPT's PASS on the exact diff and
+Rama's one approval of that commit.

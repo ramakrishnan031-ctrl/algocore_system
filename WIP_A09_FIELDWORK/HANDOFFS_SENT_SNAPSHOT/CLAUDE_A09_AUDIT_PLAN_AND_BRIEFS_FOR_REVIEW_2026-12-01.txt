@@ -1,0 +1,74 @@
+A09 AUDIT — PROPOSED PLAN AND HELPER BRIEFS (FOR CHATGPT'S REVIEW, THEN RAMA'S APPROVAL)
+Prepared by Claude: 01-Dec-2026 (IST). Working file; not for GitHub (D-17). Nothing started.
+
+0. BASIS
+- Document 04, section 4 step 6 and section 5 (the whole-system audit, every area and flow); Document 08, section 6;
+  D-44 (boundaries P1-P5; working method), D-45 (assembly method, STUDY); the A09 STUDY Revision 1 at main 14c9eaf.
+- Model: the approved A08 AUDIT (section 1.5 to 1.7): intent-sources file in two halves, parts written by one
+  read-only helper and checked by a second, a cross-part check, assembly, then ChatGPT's step-7 review.
+- Registers (Audit Findings, Open Issues) are NOT updated during fieldwork; issues go to Rama only after ChatGPT's
+  AUDIT review (step 8), in batches, with neutral answer sheets.
+
+1. INPUTS AND OUTPUTS
+- Inputs: the committed STUDY and its nine evidence files (963 statements); STUDY 15.1 (92 points A09-AP-01 to AP-92),
+  15.2 (34 UNKNOWNs A09-U-01 to U-34), 16 (14 draft questions A09-Q-01 to Q-14); STUDY 13 (76 owner-row items, 22 Open
+  Issues entries, related records); the legacy baseline 970aabf (read only).
+- Outputs (all DRAFT, after the AUDIT's own reviews): A09_AUDIT_<date>.md and evidence/A09_AUDIT_INTENT_SOURCES_<date>.md.
+
+2. RESULTS, CLASSIFICATIONS AND RULES (unchanged from A07/A08 AUDIT section 1.6)
+- Results: MATCH; ISSUE (minor / latent / KNOWN DEFECT provisional), with the basis named; UNKNOWN / NOT ESTABLISHED;
+  records observations listed separately and not counted.
+- Labels: FACT, INTERPRETATION, HISTORICAL (all legacy intent sources), KNOWN DEFECT (provisional), OPEN QUESTION,
+  UNKNOWN / NOT ESTABLISHED; OPEN FOR RAMA for anything Rama must decide.
+- KNOWN DEFECT rule: the A01 AUDIT's section 1.6 (conditions a-d) unchanged, with the A07/A08 single reading of
+  condition (b), applied as a working interpretation and flagged for ChatGPT's AUDIT review (as in A08).
+- Record fields: Document 04, section 5.4 (area and flow; category per section 5.3; intended behaviour and source;
+  code path; actual behaviour and effective value; evidence; result; classification; owner; handoffs).
+- D-44 kept: A06 keeps signal_processor orchestration (only A09 decision content audited); callers' sequencing stays
+  with the caller's topic (P5); A07 keeps the pre-fill circuit rule (P4); A06-09 stays OPEN (P2); A07 IC-011 not closed
+  (P3). No earlier record's ID, owner, classification, treatment or status changed; findings on other owners' code are
+  handoffs only. A01-12 and A08-29 not re-asked. No V2 design, no recommendation as a requirement.
+- Allocation: before fieldwork, a script assigns every STUDY item (92 AP, 34 U, 14 Q, 76 owner-row items, 22 Open
+  Issues entries, the related records) to exactly one owning part; where a behaviour spans parts, the part owning the
+  mechanism counts it and the other cites it (A08 rule).
+
+3. PARTS (aligned with the STUDY parts for traceability)
+| Part | Scope (STUDY sections; evidence) | Main points to audit (examples) |
+|---|---|---|
+| IS (intent sources) | two halves: (a) project records and Rama's statements; (b) legacy side (docs, locked decisions, config comments, docstrings, dated labels, commit text, tests as stated expectations), from STUDY 12 and P07's intent-source list | rows IS/IC/CD/RS as in A08; conflicts side by side |
+| PD | price derivation and price math (STUDY 3; P01) | tick rounding, two target formulas, gap buffer unreachable at 10:00, ATR fallback, clamp edge cases, retest pricing, non-finite inputs |
+| PS | position sizer (STUDY 4; P02) | unreachable constraints, entry_offset_pct unused, perf weight 1.0, risk_amount unread, SL-M buffer gap, one-tick stops |
+| RE | risk engine and the processor's cap and direction rules (STUDY 5; P03) | per-book counting, sector observe, unrealized shadow, CAPITAL vs reserve, private reads, PLACEMENT_FAILED routing (A09 side only) |
+| FL | fund manager reservation, commit and release (STUDY 6; P04) | top-up/strategy tag, daily-loss callback inside the lock, hard-kill routes, restore path, release_used |
+| LR | ledger, rehydration, invariant, drift, broker sync (STUDY 7; P05) | top-up replay -> boot stop (P04-S062/P05-S040), broker-net meaning (UNKNOWN), invariant tolerances, drift counter, 09:15 sync |
+| GA | governor, performance allocator, shadow engine (STUDY 8; P06) | in-memory pause, gross P&L, populations (A07-06 groundwork; no defect invented), unconstructed classes, shadow_trades (ownership OPEN) |
+| XC | configuration, wiring/threads/clocks across A09, values handed to A10-A18, inherited items and records (STUDY 9-11, 13, 14; P07) | config overrides/defaults, the 76 items and 22 entries (A09 side), related records, records observations |
+
+4. SEQUENCE (D-44: at most two helpers at a time; the next pair only after both hand back; WIP branch
+   wip/a09-fieldwork, identifier scan before every push; Rama names model and effort before any helper starts)
+   Pair 1: IS writers (a) and (b)          Pair 2: IS checkers (a) and (b)
+   Pair 3: PD and PS writers               Pair 4: PD and PS checkers
+   Pair 5: RE and FL writers               Pair 6: RE and FL checkers
+   Pair 7: LR and GA writers               Pair 8: LR and GA checkers
+   Then: XC writer; XC checker; a cross-part check (one helper: every item disposed once, no double counting,
+   consistent classifications and KNOWN DEFECT tests, every cross-reference resolves); assembly by one helper, checked by
+   a second, then Claude's independent check (the D-45 method applied to the AUDIT; see 6); ChatGPT's step-7 review.
+
+5. BRIEFS (to be written into the WIP tools folder, as for the STUDY)
+- Common brief: the STUDY common brief (security, read-only, saving/backup, no legacy execution, identifiers), plus
+  the AUDIT rules of section 2 above and the record fields.
+- Part brief (each of PD, PS, RE, FL, LR, GA, XC): allocated items (listed by script), the STUDY sections and evidence
+  statements to start from, the intent-sources file rows to use, the record template, output file
+  /home/claude/a09_fieldwork/AUDIT_<part>/A09_AUDIT_<part>_DRAFT.md with sections n.1 scope and method, n.2
+  dispositions of every allocated item, n.3 ISSUE and UNKNOWN records, n.4 MATCH records, n.5 handoffs to other
+  topics, n.6 totals, n.7 could not establish, n.8 questions about intent for Rama (neutral), n.9 sources beyond the
+  intent-sources file; checker writes A09_AUDIT_<part>_CHECK.md (per record CONFIRMED / CORRECTED / result changed,
+  with reasons; KNOWN DEFECT re-tests).
+- IS brief: the A08 intent-sources form (IS/IC/CD/RS rows; project-records rows 001-; legacy rows 501-).
+
+6. DECISIONS REQUESTED FROM RAMA (after ChatGPT's review of this plan)
+   1. Approve this AUDIT plan (parts, sequence, rules).
+   2. The Claude model and effort for the AUDIT helpers (Claude's recommendation: Opus 5.5, Max, as for A08 and the A09
+      STUDY).
+   3. The AUDIT's assembly by a helper, checked by a second helper, then Claude's independent check (as D-45 for the
+      STUDY); recorded in the Decision Register with the AUDIT commit.

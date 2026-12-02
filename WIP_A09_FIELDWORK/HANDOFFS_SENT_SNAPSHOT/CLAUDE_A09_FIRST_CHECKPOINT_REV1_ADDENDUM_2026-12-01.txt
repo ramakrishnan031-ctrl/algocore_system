@@ -1,0 +1,15 @@
+A09 FIRST CHECKPOINT — REV1 ADDENDUM (CHATGPT'S REVIEW, SECTION 2: P3 EVIDENCE POINTERS)
+Prepared by Claude: 01-Dec-2026 (IST). Replaces the sentence in checkpoint section 6 "(and S-53, CS-31, which are not
+A09 code)". Nothing else in the checkpoint changed. Working file; not for GitHub (D-17).
+
+- A01 S-53 (MATCH; owner cell "A01; A02, A07"): utils/startup_checks.py check_strategy_configs L1266-1293. FACT: it
+  imports strategies.loader.StrategyLoader and strategies.schema.StrategyConfig and loads the strategy files; it
+  imports and calls no capital/ module and no orders/price_math.py. Index owners: utils/startup_checks.py A01
+  (entry A01); strategies/loader.py and schema.py A02 (entry A07 excludes them to A02). No A09 component involved.
+- A04 CS-31 (owner text "A10; the module core/mis_blocklist.py ... feeding the screener's MIS pre-drop (A07)"):
+  core/mis_blocklist.py imports only json, os, threading, date, Path, typing, core.effect_telemetry and
+  core.time_authority, and contains no reference to capital/, the fund manager, risk engine, sizer or governor; its
+  consumers are the placer's failure path (orders/order_placer.py, A10) and the screener's pre-drop
+  (screening/secondary_screener.py L74, L114, L148, L572; A07). Index owner of the module: A12. No A09 component
+  involved.
+- Therefore only W-23 (the governor builder) touches A09 code; the A01 and A04 records stay exactly as written.

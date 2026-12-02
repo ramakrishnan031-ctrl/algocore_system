@@ -1,0 +1,37 @@
+A09 STUDY — SUBMITTED FOR CHATGPT'S STEP-5 REVIEW (Document 04, section 4)
+Prepared by Claude: 01-Dec-2026, 18:52 IST. Working file; not for GitHub (D-17).
+
+1. WHAT IS SUBMITTED
+   A09_STUDY_PACKAGE_COMBINED_FOR_REVIEW_2026-12-01.md = the STUDY (A09_STUDY_2026-12-01.md) and its nine evidence
+   files, one after another (each starts at "=== FILE: <name> ==="). Status DRAFT; nothing committed to main. After
+   your PASS, Claude prepares one commit for your diff review and Rama's single approval: the topic folder
+   A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION (STUDY + evidence/), the Topic Completion Register (STUDY
+   committed as DRAFT) and Decision Register D-45 (point 3 below).
+
+2. HOW IT WAS MADE (D-44 working method)
+   - Seven parts P01-P07, each drafted by one read-only helper and checked statement by statement by a second (Opus 5.5,
+     Max, Rama's choice): 906 statements written, 64 corrected at check, 40 added at check, none NOT SUPPORTED.
+   - Assembly by a helper, checked by a second helper, then Claude's independent check: the assembly checker found no
+     unsupported sentence; one substantive correction (section 1.9 rebuilt against your direction REV3, item by item:
+     sections 3, 5.A-5.H and 6.1-6.10), two factual errors left by the part checks (P07-S047 file path, P06-S039 lines),
+     and minor wording/label/pointer fixes; 17 more statements carried from the check notes. Final: 963 statements, all
+     cited in the STUDY; every ID resolves; identifier scan 0 findings; no MATCH/ISSUE classification in the STUDY.
+   - Claude's editorial choices at the independent check: section 1.9 replaced by the full table; "corrected/added at
+     check" markers kept (A07/A08 precedent) while every pointer to a check file was rewritten as self-contained text
+     (check files are not kept, D-17); P01-S110 reworded neutrally (D-44 P2).
+
+3. RAMA'S DECISION TO BE RECORDED (D-45, with the STUDY commit)
+   01-Dec-2026, Rama chose "Helper + my final check (Recommended)": the STUDY assembled by a read-only helper, checked by
+   a second helper, then checked independently by Claude — a clarification of D-44's working method ("assembled and
+   checked independently by Claude"). STUDY section 1.5 cites it as D-45.
+
+4. POINTS WORTH YOUR ATTENTION (facts; nothing classified yet)
+   - Restart after a reservation top-up: replay skips TOP_UP while COMMIT includes it -> invariant fails, hard kill,
+     exit 3 while the trade stays open (P04-S062, P05-S040).
+   - No tick rounding on A09's side; two target formulas (signal time vs fill time, fallback ratio 2.0) (section 3).
+   - Broker net: two opposite legacy texts on whether it includes today's realized P&L; UNKNOWN (P05-S009, S088).
+   - Governor: pause in memory only; gross P&L; only the FCFS call reachable (section 8). Allocator and shadow engine
+     never constructed; performance weight always 1.0.
+   - Open boundary questions kept OPEN, not decided: PLACEMENT_FAILED routing between A06 and A09 (section 14,
+     A09-Q-04); shadow_trades ownership (A09-Q-03); A06-09; A07 IC-011 not closed.
+   - Section 16 holds 14 draft intent questions for Rama (A01-12 and A08-29 not re-asked; RP-09 settled by D-44 P4).

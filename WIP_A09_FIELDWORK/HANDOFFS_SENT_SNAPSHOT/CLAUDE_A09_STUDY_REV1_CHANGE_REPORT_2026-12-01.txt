@@ -1,0 +1,42 @@
+A09 STUDY — REVISION 1 CHANGE REPORT (RESPONSE TO CHATGPT'S STEP-5 REVIEW, NOT PASSED, 01-DEC-2026)
+Prepared by Claude: 01-Dec-2026, 19:40 IST. Working file; not for GitHub (D-17).
+
+1. YOUR CORRECTION — VERIFIED AND APPLIED
+   Verified in the code (read only): `capital/position_sizer.py` L319-325 (price checks `<= 0`, false for NaN), L429
+   (tick guard `sl_distance < min_tick_size`, false for NaN), L457 `int(math.floor(risk_rs / sl_distance))` raises
+   ValueError for NaN; `calculate` (L245-252) does not catch it; `signals/signal_processor.py` L2467 `_derive_target`
+   comes after the sizer call; the outer handler L2616-2628 records PLACEMENT_FAILED. Your finding is correct.
+   Cause: an inconsistency between parts that the assembly checks missed: P02-S100 already stated the ValueError at
+   L457; P01-S160 (added at the P01 check) did not.
+
+2. CHANGES (exact diff: A09_STUDY_REV1_CHANGES_2026-12-01.diff; nothing else changed)
+   - P01-S160 (P01 evidence file): now says the bad-structure comparison at L2447 is false, the NaN stop reaches the
+     sizer, raises ValueError at position_sizer.py L457 (P02-S100), `_derive_target` (L2467) is not reached, and the
+     outer handler records PLACEMENT_FAILED (L2616-2628; P02-S183); evidence line list extended; a correction note added.
+     Labels unchanged (INTERPRETATION by reading; FACT for the `_retest_entry_estimate` sentence). Not classified.
+     Also corrected the earlier "both comparisons at L2447" to "the bad-structure comparison" (only one side is evaluated
+     for a given direction).
+   - STUDY section 3.5: the dependent sentence now says the NaN stop reaches the sizer, which raises ValueError before the
+     target is derived, so the signal ends PLACEMENT_FAILED (P01-S160; P02-S100).
+   - Same wrong reachability wording found in the A08 RT-19 row ("what A09 code it touches") of the related-records
+     table, in the P07 evidence file and the prior-topic handoffs file: aligned ("reaching the sizer, which raises
+     ValueError before `_derive_target`").
+   - Other citations checked and left unchanged because their wording is correct: STUDY section 10 "Missing or invalid
+     data" ("... end in NaN prices, zero exits or Python errors"), AP-15 and the P01 AUDIT-point row 15 (pointers only),
+     the A06 WA-07 coverage rows (pointers only).
+   - Revision-history lines added to the STUDY and the three changed evidence files; STUDY 17.2 line count of the P01
+     evidence file updated (1146 to 1149).
+
+3. CHECKS RE-RUN
+   - Statement counts unchanged: P01 166, P02 197, P03 155, P04 147, P05 101, P06 136, P07 61 (963); INV-S01 to S13.
+   - Every statement ID cited in the STUDY resolves; no MATCH/ISSUE classification added.
+   - Identifier scan: 0 findings (ASSEMBLY folder, combined file, diff).
+   - Combined package rebuilt with new line counts and SHA-256 prefixes for the four changed files:
+     STUDY 936 lines c8f741887baf742a; P01 evidence 1149 lines 2671c2f180f877ec; P07 evidence 1340 lines
+     6fec83520e971dc6; handoffs 267 lines 1c91863ea1d378eb (the other six files unchanged).
+   - Saved to wip/a09-fieldwork @ 3dd6f51. Nothing committed to main (still a4a2c12).
+
+4. AFTER YOUR PASS
+   Claude prepares one commit for your exact-diff review and Rama's single approval: topic folder
+   A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION (STUDY + evidence/), the Topic Completion Register (A09 STUDY
+   committed as DRAFT) and Decision Register D-45 (Rama's assembly-method decision of 01-Dec-2026).

@@ -1,0 +1,127 @@
+A09 AUDIT — PLAN AND HELPER BRIEFS, REVISION 1 (FOR CHATGPT'S RE-REVIEW, THEN RAMA'S DECISIONS)
+Prepared by Claude: 02-Dec-2026 (IST). Working file; not for GitHub (D-17). No AUDIT work started.
+Revision 1 answers ChatGPT's review of 01-Dec-2026 (NOT PASS; M-01 to M-08); mapping in section 9.
+
+0. BASIS
+- Document 04, section 4 step 6 and section 5 (5.1 sources of intent, 5.2 whole system, 5.3 what to look for, 5.4 what
+  is recorded); Document 08, section 6; Document 07 (sections 3, 5) and D-17; D-21 (baseline); D-44 (boundaries P1-P5,
+  working method); D-45 (STUDY assembly). The committed A09 STUDY, Revision 1, at main 14c9eaf.
+- Model: the approved A08 AUDIT (sections 1.5 to 1.7). Registers (Audit Findings, Open Issues) are not changed during
+  fieldwork; issues go to Rama only after ChatGPT's step-7 review (step 8), in batches, with neutral answer sheets.
+
+1. STRUCTURE (M-03)
+- The AUDIT has SEVEN technical parts, PD, PS, RE, FL, LR, GA and XC, matching STUDY parts P01-P07.
+- IS is NOT an eighth part: it is the preparatory intent-source evidence collection, in two halves (project records;
+  legacy side), producing evidence/A09_AUDIT_INTENT_SOURCES_<date>.md. It does not replace the comparison in the parts:
+  each part cites the IS rows for its items AND identifies and assesses every further applicable intent source itself.
+
+2. THE MANDATORY AUDIT METHOD, IN EVERY PART BRIEF (M-01; Document 08, section 6; Document 04, section 5)
+Every part must, for every allocated item and every component and flow of its STUDY sections:
+ 1. start from the STUDY's complete component, flow and item inventory for its sections and its allocated items;
+ 2. identify intended behaviour from every applicable source of Document 04, section 5.1 (IS rows plus its own search);
+ 3. search for EVERY place the item is read, set, overridden or defaulted (repository-wide `git grep` with the exclusions),
+    not only the obvious caller;
+ 4. trace each flow end to end on every applicable route: normal, rejection, error/exception, retry, timeout, restart
+    and recovery, mode branches (delivery/intraday, observe/enforce, flags), and shutdown;
+ 5. check defaults, fallbacks, hard-coded constants, units, rounding, time and clock, and precedence between sources;
+ 6. check every category of Document 04, section 5.3 (intended vs actual; logic and calculation; flow and state; failure
+    handling; consistency across components; weakness) and say for each item which categories were examined;
+ 7. record MATCH as well as ISSUE and UNKNOWN / NOT ESTABLISHED, with every field of Document 04, section 5.4;
+ 8. give evidence precise enough to identify file, function/class, line references and the fixed commit
+    (970aabf3c78d777d9d34549e021f7c8e756c7bdb).
+No route or item counts as covered because another part mentions it: only the owning part's disposition counts.
+
+3. RESULTS, CLASSIFICATIONS AND RULES (unchanged from the A07/A08 AUDITs, section 1.6)
+- Results: MATCH; ISSUE (minor / latent / KNOWN DEFECT provisional), with its basis named; UNKNOWN / NOT ESTABLISHED.
+  Records observations (a discrepancy in a project record, an existing technical record or the STUDY) are listed
+  separately, not counted, and change nothing.
+- Labels: FACT, INTERPRETATION, HISTORICAL (every legacy intent source), KNOWN DEFECT (provisional), OPEN QUESTION,
+  UNKNOWN / NOT ESTABLISHED; OPEN FOR RAMA where Rama must decide. No unsupported severity, impact or runtime claim.
+- KNOWN DEFECT rule: the A01 AUDIT section 1.6, conditions (a)-(d), unchanged, with the A07/A08 single reading of
+  condition (b) as a working interpretation flagged for ChatGPT's AUDIT review; the label stays provisional.
+- Record fields (Document 04, section 5.4): area and flow; category; intended behaviour and its source (IS row, or
+  path/lines/date, or "not established"); code path; actual behaviour and effective value; evidence; result;
+  classification; owner; handoffs.
+
+4. BOUNDARIES (M-04; D-44 P1-P5 kept)
+- A09 audits only: A09-owned code, configuration, wiring and decision semantics; the A09 decision content inside A06's
+  `signals/signal_processor.py` named in D-44 P1; the value or interface A09 produces or hands off; and the evidence
+  needed to establish A09's side of a handoff.
+- Receiving-side behaviour of A01, A04-A08, A10-A13 and A18 is NOT audited: where it matters, the part writes a precise
+  handoff note to the owning topic (owner, file:line, what to examine). A06 keeps orchestration and which branch calls
+  `release()`; A07 keeps the pre-fill circuit decision (P4); A10 keeps the post-fill clamp use and placement; A01 keeps
+  the StrategyGovernor builder and its call site (P3); callers' sequencing stays with their topic (P5).
+- Inherited records: every ID, owner, classification, treatment and status unchanged; nothing transferred. A06-09 stays
+  OPEN (P2); A07 IC-011 not closed (P3); shadow_trades ownership (A03 H-49) not decided; A01-12 and A08-29 not re-asked.
+- No V2 design; no recommendation recorded as a requirement.
+
+5. INTENT-SOURCE INVENTORY (M-02) — the IS halves must account for, where present and relevant:
+ (a) project-records half: the approved A01-A08 records and registers, the Master System Investigation Index, Documents
+     01-10, decisions (D-items), and Rama's statements of intended behaviour with date and exact source or wording;
+ (b) legacy-side half: configuration sources by key (YAML, JSON, CSV; environment-variable NAMES only, never values);
+     manuals, existing technical records, README files and legacy docs; comments and docstrings; function and variable
+     names; log and alert texts; dated labels and commit messages (the clone is shallow: commit text where available);
+     tests only where they state an expected behaviour (read as text, never run).
+- Each row says whether the source STATES intended behaviour or only gives implementation evidence or historical
+  context; a test, comment or name is never by itself conclusive proof of intent.
+- Conflicting sources are kept side by side; none is chosen. Where no source states intent, "not established".
+- Row numbering as A08: IS/IC/RS rows 001- (project records), IS/IC/CD rows 501- (legacy side).
+
+6. ALLOCATION MANIFEST (M-05) — BUILT NOW, FOR INSPECTION
+- File: A09_AUDIT_ALLOCATION_MANIFEST.tsv (305 rows + header; columns: group, id, title or owner cell, owning part,
+  cited by other parts, status, note), built by script from the committed STUDY (14c9eaf) and its prior-topic
+  handoffs evidence file; counts confirmed against those sources:
+  | Group | Total | PD | PS | RE | FL | LR | GA | XC |
+  | AP (STUDY 15.1) | 92 | 20 | 11 | 9 | 21 | 22 | 8 | 1 |
+  | U (STUDY 15.2) | 34 | 8 | 5 | 1 | 6 | 7 | 3 | 4 |
+  | Q (STUDY 16) | 14 | 2 | 3 | 2 | 2 | 1 | 4 | 0 |
+  | Inherited owner-row items | 76 | 13 | 11 | 8 | 21 | 10 | 8 | 5 |
+  | Open Issues entries naming A09 | 22 | 1 | 2 | 4 | 1 | 5 | 8 | 1 |
+  | Related records (not handed off; 63 + 4) | 67 | 8 | 4 | 15 | 5 | 8 | 10 | 17 |
+- Rules: owning part = the part of the item's primary A09-side statement (inherited items, Open Issues entries,
+  related records), else the part with most cited statements (AP, U, Q); other citing parts listed separately and do
+  not count it. Each item is allocated once; no duplicates; nothing UNALLOCATED. One item allocated by rule and flagged:
+  A09-U-34 (rests only on inventory statement INV-S10) -> XC, expected to stay UNKNOWN (needs a history clone and A17's
+  deployment records). Cite-only entries flagged: A06-08 (decided, D-38), A07-02 and A07-33 (A07's). Context-only
+  related records carry their owner. Any item a part finds it cannot own is referred back to Claude, never re-assigned
+  silently. Every inherited record keeps its original ID, owner, classification, treatment and status.
+
+7. SEQUENCE AND CONTROLS (M-06, M-07)
+- Pairs (at most two helpers; the next pair only after both helpers have completed and their final hand-back
+  notifications have arrived; a progress log or partial file is not completion):
+   1 IS writers (a),(b)   2 IS checkers   3 PD, PS writers   4 PD, PS checkers   5 RE, FL writers   6 RE, FL checkers
+   7 LR, GA writers   8 LR, GA checkers   9 XC writer   10 XC checker   11 cross-part check   12 assembly writer
+   13 assembly checker; then Claude's independent check; then ChatGPT's step-7 review.
+- Cross-part check (one helper) verifies: complete item and route coverage against the manifest; no omitted, duplicated
+  or unallocated item; every in-scope item disposed of once; consistent intent sources and classifications across parts;
+  no result silently changed between parts (checker changes listed); every handoff assigned to the right owner; every
+  cross-reference resolves; all Document 04 section 5.4 fields present; each provisional KNOWN DEFECT re-tested against
+  conditions (a)-(d) with the working reading of (b) flagged; no unsupported severity, impact or runtime assertion; all
+  totals reconcile with the manifest.
+- Restrictions stated verbatim in the common brief: only algocore_system (records, read only) and
+  trading-system-prod-snapshot at 970aabf (legacy, read only); no other repository opened, cloned, searched or used; the
+  legacy system never written, run, imported, tested, installed, repaired, tuned, deployed or operated; no broker,
+  scanner, webhook or other endpoint contacted; config/accounts.csv, .env*, *.local.yaml, *token*.json never opened and
+  excluded from every search; no secret value, identifier or personal detail written; the identifier scan before every
+  push; WIP saved only to wip/a09-fieldwork, never merged into main; tests read as text only.
+
+8. OUTPUT MANIFEST (M-08)
+| Item | Where | Kept as a project record? |
+| A09_AUDIT_<date>.md | topic folder | yes, DRAFT after the AUDIT's own checks and ChatGPT's step-7 review |
+| evidence/A09_AUDIT_INTENT_SOURCES_<date>.md | topic folder, evidence/ | yes (evidence), DRAFT |
+| Allocation manifest | WIP only; its totals and rules reproduced in the AUDIT's section 2 (coverage matrix) | no separate file (D-17) |
+| Cross-part check result | WIP only; its outcome summarised in the AUDIT's method section | no (D-17) |
+| Part drafts, checker reports, briefs, logs | WIP branch only | no (D-17) |
+Provenance in every kept file: legacy baseline 970aabf; algocore_system main commit read; dates and IST times; no
+additional permanent record created for convenience.
+
+9. MAPPING OF CHATGPT'S FINDINGS
+ M-01 -> section 2 (mandatory method, eight steps, in every part brief). M-02 -> section 5. M-03 -> section 1.
+ M-04 -> section 4. M-05 -> section 6 and the manifest file. M-06 -> section 7 (cross-part check). M-07 -> section 7
+ (restrictions verbatim). M-08 -> section 8.
+
+10. DECISIONS REQUESTED FROM RAMA (after ChatGPT's PASS)
+ 1. Approve this AUDIT plan (Revision 1).
+ 2. The Claude model and effort for the AUDIT helpers (Claude's and ChatGPT's recommendation: Opus 5.5, Max).
+ 3. The AUDIT's assembly by a helper, checked by a second helper, then Claude's independent check (the D-45 method,
+    applied to the AUDIT by a new decision, recorded in the Decision Register with the AUDIT commit).

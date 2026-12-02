@@ -1,0 +1,76 @@
+| A01 | C22 | AUDIT row | fund_manager.sync_from_broker; drift ladder (drift_handler) | to trace in STUDY (A09 side only) |
+| A01 | C27 | AUDIT row | callback failure handling (A13 code, A01 wiring): the A09 callbacks behind it | to trace in STUDY (A09 side only) |
+| A01 | C29 | AUDIT row | event-bus coverage: A09 events (CapitalDriftDetected) | to trace in STUDY (A09 side only) |
+| A01 | C36d | AUDIT row | private members across owners: A09 internals read by others (e.g. _risk._one_trade_per_symbol_direction) | to trace in STUDY (A09 side only) |
+| A01 | B-22 | AUDIT row | compute_live_seed -> FundManager.initialize | to trace in STUDY (A09 side only) |
+| A01 | M-11 | AUDIT row | drift_handler.on_drift (CapitalDriftDetected) | to trace in STUDY (A09 side only) |
+| A01 | M-28 | AUDIT row | unknown-product fallbacks (sizer/fund_manager leverage, buckets) | to trace in STUDY (A09 side only) |
+| A02 | V-27 | AUDIT row | position_sizer cap/_max_effective_multiplier | to trace in STUDY (A09 side only) |
+| A02 | V-33 | AUDIT row | constructor defaults vs config (sizer, fund_manager) | to trace in STUDY (A09 side only) |
+| A02 | K-06 | AUDIT row | leverage map / product literals | to trace in STUDY (A09 side only) |
+| A02 | K-08 | AUDIT row | FundManager, PositionSizer constructor defaults | to trace in STUDY (A09 side only) |
+| A02 | K-09 | AUDIT row | perf_weights unwired; sizer 2x literal | to trace in STUDY (A09 side only) |
+| A03 | D-14 | Audit Findings Register row | fund_manager lock path at EOD checkpoint | to trace in STUDY (A09 side only) |
+| A03 | H-04 | Audit Findings Register row | fm_ledger append-only claim | to trace in STUDY (A09 side only) |
+| A03 | H-10 | Audit Findings Register row | capital-table comments | to trace in STUDY (A09 side only) |
+| A03 | H-49 | Audit Findings Register row | shadow_engine / shadow_trades | to trace in STUDY (A09 side only) |
+| A03 | P-07 | Audit Findings Register row | risk_engine active-trade set | to trace in STUDY (A09 side only) |
+| A03 | P-11 | Audit Findings Register row | capital release in multi-step sequences | to trace in STUDY (A09 side only) |
+| A03 | P-12 | Audit Findings Register row | portfolio_lock + store waits | to trace in STUDY (A09 side only) |
+| A03 | P-13 | Audit Findings Register row | risk_engine composite reads | to trace in STUDY (A09 side only) |
+| A03 | P-14 | Audit Findings Register row | risk_engine sector exposure | to trace in STUDY (A09 side only) |
+| A03 | P-28 | AUDIT row | fm_ledger reservation lookup | to trace in STUDY (A09 side only) |
+| A03 | Q-06 | Audit Findings Register row | capital side of GTT exit | to trace in STUDY (A09 side only) |
+| A03 | Q-18 | Audit Findings Register row | _committed_release_margin | to trace in STUDY (A09 side only) |
+| A03 | Q-19 | Audit Findings Register row | day-opening capital read | to trace in STUDY (A09 side only) |
+| A03 | Q-42 | AUDIT row | daily realized P&L (fm_ledger) | to trace in STUDY (A09 side only) |
+| A03 | Q-43 | AUDIT row | COMMIT reason qty parse | to trace in STUDY (A09 side only) |
+| A03 | R-05 | Audit Findings Register row | capital release after EOD broker action | to trace in STUDY (A09 side only) |
+| A03 | R-07 | Audit Findings Register row | capital release on reconciler FAILED mark | to trace in STUDY (A09 side only) |
+| A03 | R-13 | Audit Findings Register row | strategy_governor day key | to trace in STUDY (A09 side only) |
+| A03 | U-01 | Audit Findings Register row | capital side of clean-up modes | to trace in STUDY (A09 side only) |
+| A03 | U-08 | Audit Findings Register row | capital-safety guard in EOD clean-up | to trace in STUDY (A09 side only) |
+| A03 | Z-01 | Audit Findings Register row | fm_ledger retention | to trace in STUDY (A09 side only) |
+| A04 | OA-10 | Audit Findings Register row | values A09 hands to place_order | to trace in STUDY (A09 side only) |
+| A04 | OA-36 | AUDIT row | _resolve_tick fail-safe (DEFAULT_TICK) | to trace in STUDY (A09 side only) |
+| A04 | RD-06 | Audit Findings Register row | broker equity funds -> seed/re-sync | to trace in STUDY (A09 side only) |
+| A04 | RD-10 | Audit Findings Register row | get_live_margin_pct consumer (sizer) | to trace in STUDY (A09 side only) |
+| A04 | CS-07 | Audit Findings Register row | live margin read unwired (sizer without adapter) | to trace in STUDY (A09 side only) |
+| A04 | RL-16 | Audit Findings Register row | broker waits under portfolio_lock | to trace in STUDY (A09 side only) |
+| A04 | CG-07 | Audit Findings Register row | zero-cost fallback -> release_used(costs) | to trace in STUDY (A09 side only) |
+| A04 | CG-12 | Audit Findings Register row | tick rounding families | to trace in STUDY (A09 side only) |
+| A04 | CG-15 | Audit Findings Register row | stored charges -> fm_ledger pnl_delta | to trace in STUDY (A09 side only) |
+| A05 | IN-09 | Audit Findings Register row | instrument-cache miss in sizer (lot size) | to trace in STUDY (A09 side only) |
+| A05 | IR-06 | Audit Findings Register row | sector map -> risk_engine sector checks | to trace in STUDY (A09 side only) |
+| A05 | XC-04 | Audit Findings Register row | 0.05 tick fallback (price_math) | to trace in STUDY (A09 side only) |
+| A05 | XC-06 | Audit Findings Register row | shadow_engine never constructed | to trace in STUDY (A09 side only) |
+| A06 | WA-06 | Audit Findings Register row | signal age before A09 steps | to trace in STUDY (A09 side only) |
+| A06 | WA-07 | Audit Findings Register row | nan/inf trigger price -> _derive_prices | to trace in STUDY (A09 side only) |
+| A06 | PQ-02 | Audit Findings Register row | stop/drain with reservations held | to trace in STUDY (A09 side only) |
+| A06 | EV-03 | Audit Findings Register row | release depends on status write | to trace in STUDY (A09 side only) |
+| A06 | EV-04 | Audit Findings Register row | timeout branch -> release | to trace in STUDY (A09 side only) |
+| A06 | EV-05 | Audit Findings Register row | double release of one reservation | to trace in STUDY (A09 side only) |
+| A06 | EV-10 | Audit Findings Register row | processor reads of A09 internals; set_shadow_engine absent | to trace in STUDY (A09 side only) |
+| A06 | ET-03 | Audit Findings Register row | reserve before alert/throttle | to trace in STUDY (A09 side only) |
+| A06 | ET-05 | Audit Findings Register row | throttle cooldown vs A09 direction rule | to trace in STUDY (A09 side only) |
+| A06 | ET-13 | AUDIT row | throttle refusal releases reservation | to trace in STUDY (A09 side only) |
+| A06 | XA-01 | Audit Findings Register row | signals statuses (RESERVED) | to trace in STUDY (A09 side only) |
+| A07 | SL-08 | Audit Findings Register row | metrics demotion -> nothing reaches governor | to trace in STUDY (A09 side only) |
+| A07 | SL-09 | A07 AUDIT s.13 (records obs.) | records observation (A07 AUDIT s.13): PAPER_ONLY not read | to trace in STUDY (A09 side only) |
+| A07 | SL-12 | Audit Findings Register row | CLOSED vs CLOSED_MANUAL populations (governor, allocator) | to trace in STUDY (A09 side only) |
+| A07 | SL-29 | AUDIT row | strategy control before sizing | to trace in STUDY (A09 side only) |
+| A07 | SL-30 | AUDIT row | strategy control on resume paths | to trace in STUDY (A09 side only) |
+| A07 | QS-01 | Audit Findings Register row | score range -> tier input | to trace in STUDY (A09 side only) |
+| A07 | QS-05 | Audit Findings Register row | tier -> sizer score_tier | to trace in STUDY (A09 side only) |
+| A07 | HG-06 | Audit Findings Register row | gate_rr (V3) vs A09 R:R | to trace in STUDY (A09 side only) |
+| A07 | HG-07 | Audit Findings Register row | gate_rr ratio vs A09 R:R | to trace in STUDY (A09 side only) |
+| A07 | HG-28 | AUDIT row | proximity rule uses A09 constant | to trace in STUDY (A09 side only) |
+| A07 | EG-01 | Audit Findings Register row | gate never fed (gate-path prices) | to trace in STUDY (A09 side only) |
+| A07 | EG-24 | AUDIT row | continue_from_gate handoff to A09 | to trace in STUDY (A09 side only) |
+| A07 | RP-09 | Audit Findings Register row | circuit-proximity rule vs A09 entry/constant | to trace in STUDY (A09 side only) |
+| A07 | RP-16 | AUDIT row | 2% margin pre/post fill | to trace in STUDY (A09 side only) |
+| A07 | RP-18 | AUDIT row | decision handed to A09 | to trace in STUDY (A09 side only) |
+| A07 | XS-08 | Audit Findings Register row | documents vs code (A09 parts cited) | to trace in STUDY (A09 side only) |
+| A08 | RT-05 | Audit Findings Register row | retest duplicate test vs reservation | to trace in STUDY (A09 side only) |
+| A08 | RT-11 | Audit Findings Register row | thread start vs fund_manager rehydration | to trace in STUDY (A09 side only) |
+| A08 | RT-32 | AUDIT row | retest values -> sizing/target (zone band, buffer, MARKET) | to trace in STUDY (A09 side only) |

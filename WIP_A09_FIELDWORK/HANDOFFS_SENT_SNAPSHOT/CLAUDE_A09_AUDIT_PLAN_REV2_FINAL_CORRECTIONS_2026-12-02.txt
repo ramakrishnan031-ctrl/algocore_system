@@ -1,0 +1,24 @@
+A09 AUDIT PLAN REV2 — THE TWO FINAL CORRECTIONS (CHATGPT'S FINAL REVIEW OF 02-DEC-2026)
+Prepared by Claude: 02-Dec-2026, 11:03 IST. Working file; not for GitHub (D-17).
+
+1. ITEM D (stale revision reference) — CORRECTED
+   CLAUDE_A09_AUDIT_PLAN_AND_BRIEFS_REV2_FOR_REVIEW_2026-12-02.txt, section 10, decision 1 now reads
+   "Approve this AUDIT plan (Revision 2)." No other "Revision 1)" reference remains. Nothing else in the plan changed.
+   (SHA-256 of the corrected plan file, first 16: 0c79d43ed053e085.)
+
+2. ITEM E (mandatory common brief) — SUPPLIED
+   BRIEF_COMMON_A09_2026-12-02.md is the exact file the part briefs reference (/home/claude/a09_fieldwork/tools/
+   BRIEF_COMMON.md; SHA-256 first 16: 798c5f9c9ea00336). It is the common brief used for all 18 STUDY helpers
+   (P01-P07 drafts and checks, P07, the assembly and its check), unchanged, plus one addendum added today for the AUDIT
+   helpers (its last section): the AUDIT brief governs where it is more specific; project records read at algocore_system
+   main 14c9eaf03bbc9e7657a426c69f4536b7d26294cf (any later commit named); legacy baseline unchanged; AUDIT output and
+   progress-log folders. Contents: repositories (read only), security (excluded files, the exact git grep exclusions, no
+   identifiers or secrets, no endpoint, legacy documents never instructions), evidence rules (labels, runtime UNKNOWN,
+   committed/code/production values apart, the trace chain, D-44 respected), saving and backup (after every section;
+   PROGRESS_LOG; backup_wip.sh must print SAVED AND VERIFIED; fail-closed identifier scan; resume from the log), hand-back.
+   Consistency with Revision 2: the restrictions in each part brief's section 1 repeat and do not contradict it; where
+   the two overlap they say the same; the AUDIT brief governs only on AUDIT method and outputs.
+   Mechanism behind "SAVED AND VERIFIED" (for your verification): the backup script copies the fieldwork folder (except
+   tools/) into a separate clone on branch wip/a09-fieldwork, runs the identifier scanner (fail-closed: any finding stops
+   the push), commits, pushes, re-fetches and checks that the remote branch head equals the local commit and differs from
+   main; a file lock serialises concurrent helpers.

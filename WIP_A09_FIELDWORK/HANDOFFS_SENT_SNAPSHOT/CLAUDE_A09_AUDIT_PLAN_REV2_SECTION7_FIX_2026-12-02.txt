@@ -1,0 +1,16 @@
+A09 AUDIT PLAN REV2 — SECTION 7 WORDING FIX (CHATGPT'S FOCUSED FINAL REVIEW OF 02-DEC-2026)
+Prepared by Claude: 02-Dec-2026, 11:07 IST. Working file; not for GitHub (D-17).
+
+Changes to CLAUDE_A09_AUDIT_PLAN_AND_BRIEFS_REV2_FOR_REVIEW_2026-12-02.txt (exact diff; nothing else changed):
+105c105 (section 7, your required fix, applied with your wording)
+<  - Restrictions stated verbatim in the common brief: only algocore_system (records, read only) and
+>  - Restrictions and operating controls, read together with the common brief and its AUDIT addendum: only algocore_system (records, read only) and
+126c126 (section 9, the same overstatement, aligned)
+<   (restrictions verbatim). M-08 -> section 8.
+>   (restrictions and operating controls). M-08 -> section 8.
+152c152 (section 11, the same, aligned)
+<   ... Each brief carries the restrictions verbatim, the eight-step method, the
+>   ... Each brief carries the restrictions in its own section 1, the eight-step method, the
+
+The word "verbatim" no longer appears in the plan. SHA-256 of the corrected plan (first 16): 42cf730454f1aff3.
+The common brief (798c5f9c9ea00336), the manifest and the part briefs are unchanged.

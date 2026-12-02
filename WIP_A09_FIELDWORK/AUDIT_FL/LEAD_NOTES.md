@@ -9,3 +9,14 @@
 6. The two candidate records observations on the STUDY (P04-S112, P04-S066): the checker confirms or rejects.
 7. Ownership calls (AP-41 counted here though the replay code is LR's; A02 K-08 FM side in FL-02; cap formula is RE's): the checker
    confirms against the manifest and the LR part's allocation, so nothing is counted twice across FL and LR.
+
+## Lead decisions on the CHECK (Claude, 02-Dec-2026 18:15 IST)
+1. The CHECK's 16 confirmations and 17 corrections (no result changed) are accepted for assembly; the CHECK governs the draft.
+2. Contested KNOWN DEFECT readings FL-01 (d), FL-03 (d), FL-13 (c)(d), FL-15 (c) (FL-13/FL-15 turn on the A08 AUDIT's open RT-01
+   reading): both outcomes stated; flagged for ChatGPT; no KNOWN DEFECT given.
+3. Double counts with LR: A09-AP-67 (LR) = A09-AP-41 (FL-01) and A09-AP-83 (LR) overlaps FL-10's lock scope. The LR writer is told
+   at launch: count each once; LR records cross-references to FL-01 and FL-10 and does not re-count them (manifest owner unchanged;
+   the cross-part check verifies).
+4. FL-19's NaN gate route (RE check 7, not in RE-22): carried to the cross-part check with RE's non-finite omission.
+5. P04-S066: kept as a candidate records observation (with the CHECK's proposed text) for ChatGPT's review; P04-S112 rejected.
+6. FL-20: stays UNKNOWN; FL-R1 stays a candidate; both flagged for ChatGPT.

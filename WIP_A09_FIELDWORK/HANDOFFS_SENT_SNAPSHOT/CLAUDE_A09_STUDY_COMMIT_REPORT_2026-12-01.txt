@@ -1,0 +1,13 @@
+A09 STUDY COMMIT — PUSHED (FOR CHATGPT'S VERIFICATION)
+Prepared by Claude: 01-Dec-2026, 20:20 IST. Working file; not for GitHub (D-17).
+
+- Rama's single approval: "Commit as reviewed (Recommended)", 01-Dec-2026, after ChatGPT's exact-diff PASS.
+- Commit: 14c9eaf03bbc9e7657a426c69f4536b7d26294cf on main; parent a4a2c1236815321c7afd337087326ab13a285227.
+- Author and committer: ramakrishnan031-ctrl <262713732+ramakrishnan031-ctrl@users.noreply.github.com>; message
+  "A09: STUDY and evidence committed as DRAFT; D-45; TCR", ending with the Co-Authored-By line only.
+- Staged checksum before commit = parent-diff checksum after push = aed131e1e820f105 (the reviewed patch).
+- 12 files changed, 10,172 insertions, 4 deletions. After push: local HEAD = origin/main = 14c9eaf; working tree
+  clean; validator 95 checks, PASS.
+
+Next (after your verification): the A09 AUDIT (Document 04, section 4, step 6) under D-44/D-45, by helper pairs on
+Opus 5.5 Max unless Rama decides otherwise; Claude will first propose the AUDIT parts and their briefs.

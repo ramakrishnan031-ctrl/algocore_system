@@ -1,0 +1,566 @@
+A09 INVESTIGATION DIRECTION — REVISION 3 (DRAFT)
+Trading_System-v2_redesign / algocore_system Prepared: 01-Dec-2026 (IST)
+Revision 3: process wording aligned with Rama’s 01-Dec-2026 instruction;
+substantive A09 scope and inherited issue coverage unchanged. Status:
+DRAFT — NOT APPROVED; A09 NOT OPENED
+
+PURPOSE AND AUTHORITY This is ChatGPT’s proposed investigation direction
+for Phase 1 topic A09. It is a working instruction for the A09 workflow,
+subject to the opening-commit gate below. It is not a permanent project
+record, must not be committed to GitHub, and does not itself open A09 or
+authorise fieldwork.
+
+Rama is Project Owner and Final Decision Maker. Rama’s 01-Dec-2026
+instruction is that ChatGPT continues its assigned preparation and
+review work without seeking approval at each intermediate ChatGPT step.
+There is no separate approval gate for this ChatGPT direction. A09 is
+opened through the Topic Completion Register only after ChatGPT has
+reviewed the exact opening diff and Rama gives one explicit approval for
+that GitHub commit. That single approval authorises the A09 opening
+commit; no second approval is requested for the same commit. Do not
+change any other register or the Master System Investigation Index as
+part of opening A09.
+
+GOVERNING BASIS Follow the current Project instructions and GitHub main.
+The controlling procedure is Document 04, Revision 6, especially
+sections 3, 4, 5, 6, 7, 8, 10, 11, 12 and 13. Apply Documents 02, 03,
+05, 06, 07, 08 and 10, together with the approved Master System
+Investigation Index, the current registers and the approved A01–A08
+RECONCILED TOPIC RECORDS.
+
+Current verified project state: - Project phase: Phase 1 — legacy study
+and audit. - A01–A08: CLOSED. - A09: NOT OPENED; it is the next topic in
+the approved sequence. - algocore_system main at the A08 closure
+verification: d73dc69f07a076213ef49fc4e57621713e5aa783. - ChatGPT
+compared this closure commit with current main; they were identical,
+with zero commits ahead or behind. - A08 approval/package commit:
+95abcca4e0a6852970027987c69f8a0765f41594. - OI-06 remains OPEN in
+Document 10, section 11. It concerns the later design-framework wording
+that maps “change” and “modify” to REVISE or UPGRADE. It is not an A09
+prerequisite and must not be silently resolved or changed during A09.
+
+Before fieldwork Claude must independently re-check the current main
+branch, exact head, local HEAD against origin/main, clean working tree,
+current validator path/version and validator instructions. Do not assume
+the handoff’s validator name, path or expected count is still current.
+The handoff reported 95/95 checks at d73dc69; ChatGPT verified the
+GitHub commit and diff but did not independently execute that validator.
+
+1.  APPROVED INDEX SCOPE — A09
+
+Topic: A09 — Entry price, R:R, sizing, risk and capital allocation.
+Order: P4. Document 08 coverage: items 8 (Entry price and R:R) and 9
+(Risk and capital allocation). Study prerequisites: A04, A07 and A08.
+All three are CLOSED.
+
+Scope: - Entry-price derivation and price mathematics. - Price
+buffers. - Stop-loss and target derivation. - Risk-to-reward inputs and
+calculation. - Position quantity. - Capital reservation, commitment and
+release. - Risk limits and invariants. - Capital drift. - Strategy
+allocation.
+
+Approved index paths: - capital/position_sizer.py -
+capital/risk_engine.py - capital/fund_manager.py -
+capital/invariant.py - capital/drift_handler.py -
+capital/strategy_governor.py - capital/performance_allocator.py -
+capital/shadow_engine.py - orders/price_math.py - Relevant configuration
+keys in A02. - V3 allocation references owned by A18.
+
+Boundary: - A09 owns the price, sizing, risk and capital decisions. -
+A10 owns order submission and order lifecycle. - A09 may cite the
+capital and governor handoff of scripts/compute_strategy_metrics.py.
+This script is not transferred to A09: the approved index assigns no
+scripts to A09. - Do not take ownership of A02 configuration
+definitions, A10 order placement/lifecycle, or A18 V3 allocation
+extensions. - Do not change the approved Master System Investigation
+Index or its ownership boundaries. Material ambiguity goes to Rama.
+
+2.  EXCLUSIONS AND TOPIC OWNERSHIP
+
+A09 must examine its own implementation and its side of each interface.
+It must not duplicate another topic’s investigation or silently reassign
+ownership.
+
+-   A01 owns orchestration, startup, runtime and shutdown. A09 records
+    its own drift-handler/event and capital-reconciliation interactions
+    at the interface; A01’s records remain unchanged.
+-   A02 owns configuration sources, schemas, loading, validation and
+    precedence. A09 identifies every configuration key it consumes,
+    traces its actual reads and effective code values, and cites A02. Do
+    not re-audit A02’s configuration implementation.
+-   A03 owns database schemas, migrations, persistence implementation
+    and store/transaction contracts. A09 traces its own writes, reads
+    and callers against those contracts; it does not re-audit A03’s
+    storage implementation.
+-   A04 owns broker adapters, authentication, broker-state translation
+    and broker request controls. A09 traces its use of broker margin,
+    cash, position or other returned data at the interface; it does not
+    re-audit adapter internals.
+-   A05 owns market data, instruments and external reference data. A09
+    traces its own use of supplied prices/data and records the handoff;
+    it does not re-audit data acquisition.
+-   A06 owns signal intake and processor orchestration. Some A09
+    decision code is located in A06’s signals/signal_processor.py. A09
+    may examine that decision content at the call sites only after Rama
+    decides the first-checkpoint boundary proposal; A06’s orchestration
+    remains A06’s.
+-   A07 owns strategy selection, screening, filtering and the decision
+    to accept/reject/advance a signal. A09 examines the score/tier and
+    other inputs it actually receives, not A07’s internal screening
+    logic.
+-   A08 owns S&R production and retest logic. A09 records the
+    S&R/retest-derived values it receives and uses, not A08’s
+    calculations.
+-   A10 owns order construction, submission, acknowledgements and
+    entry-stage order lifecycle. A09 traces the values and decisions
+    handed to A10, not the placement implementation.
+-   A11 owns post-entry position protection and trade exits. A09 records
+    stop/target/risk handoffs at the interface; A11 owns exit
+    management.
+-   A12 owns end-of-day, square-off and reconciliation workflows.
+-   A13 owns kill-switch, circuit-breaker and failure/recovery control.
+    A09 examines its capital/risk decisions and the event/interface to
+    A13, not A13’s control implementation.
+-   A18 owns V3, regime, chain and allocation extensions. A09 examines
+    only its own approved paths and the interface to A18.
+-   A19 tests are evidence of stated expectations, not proof of runtime
+    behaviour.
+
+3.  INHERITED FINDINGS AND CROSS-TOPIC HANDOFFS
+
+All earlier topic IDs, owners, classifications, treatments and statuses
+remain with their original records. A09 records its side, cites the
+source topic and cross-references the original ID. Do not reclassify,
+close, transfer or silently resolve an earlier finding.
+
+Complete owner-row coverage is mandatory: retrieve every ID in each
+approved A01–A08 RECONCILED TOPIC RECORD’s section 15.2 A09 owner row,
+plus every current Open Issues Register entry that names A09. The eight
+owner rows contain 76 IDs in total (7 + 5 + 21 + 9 + 4 + 11 + 16 + 3).
+The following is the verified cross-topic index; Claude must check each
+ID against the current approved record and register before fieldwork.
+
+A01 owner row (7): C22, C27, C29, C36d, B-22, M-11 and M-28. - C22 /
+Open Issues Register A01-12: the 09:15 capital re-sync, a deposit after
+pre-market start, the absolute drift ladder and its consequence. Rama’s
+historical answer remains OPEN. His accepted Phase 2 input is to
+distinguish legitimate broker cash deposits/withdrawals from unexplained
+capital discrepancies, record/reconcile legitimate changes, and not
+continue trading on an unverified capital figure. This is Phase 2 input,
+not a V2 design decision. - M-11: A01 identifies the
+CapitalDriftDetected event’s drift-handler part as A09-owned. Trace the
+A09 handler and its actual effects; A13 owns kill-switch
+implementation. - Do not infer any historical intent that Rama left
+OPEN.
+
+A02 owner row (5): V-27, V-33, K-06, K-08 and K-09. - Trace A09’s
+consumption of the relevant configuration/effect readings and handoffs,
+while A02 retains ownership of configuration sources, schema, loading,
+validation and precedence. - A06-09 below remains OPEN and specifically
+concerns who confirms A02’s effect readings T-07, T-12 and A02-03. Do
+not settle that question by assumption.
+
+A03 owner row (21): D-14, H-04, H-10, H-49, P-07, P-11, P-12, P-13,
+P-14, P-28, Q-06, Q-18, Q-19, Q-42, Q-43, R-05, R-07, R-13, U-01, U-08
+and Z-01. - Trace A09’s fm_ledger write-ahead and replay, and the
+risk-engine/fund-manager reads of the relevant storage. - Trace the
+reservation lifecycle and the meaning/use of “active” reservations; the
+earlier A03 study raised this as an A09 question, not a settled fact. -
+Establish the A09 side of shadow_trades and shadow_engine. The earlier
+record left ownership of shadow_trades between A09 and A18 as an OPEN
+ownership question; do not silently settle it by assumption. - Trace the
+SQL and storage interfaces of any A09-owned classes identified as
+unconstructed or partially wired. A03, A11 and A18 may own other
+sides. - A03’s records note that the “active reservation” read is what
+the EOD11 source intends; that does not itself establish A09’s actual
+behaviour or production runtime state.
+
+A04 owner row (9): OA-10, OA-36, RD-06, RD-10, CS-07, RL-16, CG-07,
+CG-12 and CG-15. - A04-20 (RD-05 and RD-06) remains an A04 finding. It
+records that get_margins can return zeros for a None/unexpected response
+or an absent field, and that get_live_margin_pct caches a fraction per
+symbol and intent. A04’s STUDY states that the position sizer is built
+without the adapter in the main.py wiring, so this live-margin path is
+not reached there and the static leverage table decides. A09 must verify
+the A09 consumer side and all actual call paths; do not re-audit A04’s
+adapter implementation. - Keep the distinction between a valid
+zero/empty broker value and malformed or missing broker data. The
+accepted A04 Phase 2 suggestion is an input only, not a Phase 1 design
+instruction or a reclassification. - Check all nine A04 owner-row IDs
+above and the other A04 broker-state/margin interfaces. Do not infer
+that a declared or documented broker value was effective in production.
+
+A05 owner row (4): IN-09, IR-06, XC-04 and XC-06. - Trace A09’s use of
+lot size, sector, instrument/reference data and tick-size information at
+the interface; A05 retains ownership of acquisition and cache
+implementation. - The A05 record identifies DEFAULT_TICK 0.05 in A09’s
+orders/price_math.py as a shared fallback constant alongside other
+tick-size paths. Trace A09’s actual use and consumers; do not re-audit
+A05’s data acquisition.
+
+A06 owner row (11): WA-06, WA-07, PQ-02, EV-03, EV-04, EV-05, EV-10,
+ET-03, ET-05, ET-13 and XA-01. - Reservation release around placement
+failures is part of the A06-to-A09 handoff (A06 TG10). Trace the A09
+release behaviour, including what happens when the same reservation is
+released a second time. Do not assume idempotency or infer it from a
+comment. - A06-09 (OPEN; Rama answered OPEN): who confirms A02’s effect
+readings T-07, T-12 and A02-03 — A09 when studied, or A06 at the
+interface. Preserve the OPEN status and do not decide the owner
+silently. - A09 decision code also appears in A06-owned
+signals/signal_processor.py, outside the A09 index paths. The approved
+A06 record identifies the following A09 decisions at those call sites:
+price derivation (the code is in A06’s file, the decisions are A09’s),
+quote read, per-strategy cap, symbol-direction rule, risk approval,
+reservation under portfolio_lock, reservation release and target
+derivation. A06 retains processor orchestration and its own control
+flow. - Before the A09 STUDY begins, Claude must prepare a
+first-checkpoint boundary proposal identifying exactly which A09
+decision content at these A06 call sites will be examined, what A06
+orchestration remains outside A09, and the evidence/interface boundary.
+ChatGPT reviews that proposal and presents it to Rama for decision. Do
+not alter the approved index. This follows the prior first-checkpoint
+boundary process used for A07 and A08 (D-39, D-41).
+
+A07 owner row (16): SL-08, SL-09, SL-12, SL-29, SL-30, QS-01, QS-05,
+HG-06, HG-07, HG-28, EG-01, EG-24, RP-09, RP-16, RP-18 and XS-08. -
+A07-06: Rama’s note that “Capital metrics may have a bug, but it should
+consider that too (later we will discuss deeply).” This is an OPEN
+QUESTION/suspicion, not an established defect. A09 must examine the
+capital-metrics side and raise the matter with Rama; do not pre-judge or
+invent the defect. - A07 RP-09 / A07-SP-167: unresolved boundary
+question whether the circuit-proximity rule in A07 is A07 decision
+content or a placement constraint of A09 or A10. The A07 record says
+this is reported, not resolved. A09 must trace its own price_math/2%
+margin side and the interface; do not take over A07’s screening logic or
+decide ownership silently. Refer the unresolved boundary to Rama if
+evidence and the approved index do not settle it. - A07 IC-011 / XS-17
+is another OPEN boundary: the owner cells of A01 W-23, A01 S-53 and A04
+CS-31 name A07 for code that the index assigns to A09, A01 or A10 (A12
+for the blocklist module). The strategy-governor builder is an A09/index
+boundary requiring evidence-led clarification. Record the exact
+code/interface facts; do not silently change any earlier owner cell or
+index entry. If the approved index and evidence do not settle the
+boundary, present it to Rama. - A07’s direct-path handoff to A09
+includes score_tier and score. A07 records that entry/stop/target,
+quantity, risk approval, reservation, per-strategy cap and placement are
+not A07 decisions. - A07-33 remains A07’s OPEN records question about
+what the index sentence on compute_strategy_metrics.py meant. Cite it
+only; do not reopen or answer it in A09. Separately, the A07 record
+reports no direct handoff from that metrics script to A09’s
+governor/capital logic; A09 must trace its own actual reads and must not
+infer a handoff. - A07 IC-011 is an OPEN boundary observation, not an
+approved reassignment. Preserve that distinction.
+
+A08 owner row (3): RT-05, RT-11 and RT-32. - D-41 P1: the A08 retest
+path passes A08-derived values including the zone band,
+retest_sl_buffer_pct and MARKET entry type through A06’s continuation
+path; A08 records the A09/A10 decisions at the interface only. A09
+traces its own receipt and use of those values. - A08-29 remains OPEN in
+A08: whether entry and exit were meant to share one stop buffer. It
+remains owned and recorded by A08; do not reopen or answer it. Record
+A09’s own entry-side facts and cite A08-29 where relevant. - A08-14 is
+Rama’s Phase 2 input about strategy-wise secondary filtering and S&R,
+with the question of what lower-level infrastructure may remain shared
+still OPEN. It is not an A09 architecture decision and does not change
+A09’s scope.
+
+Open Issues Register: - Retrieve every current entry that names A09 as
+owner, receiving topic or unresolved boundary. Preserve its exact ID,
+wording, owner, status and treatment. Do not infer ownership from a
+mention of A09 alone. - In particular, preserve the OPEN statuses and
+boundaries identified above: A06-09, A07 RP-09 / IC-011, A07-33
+(A07-owned; cite only), A08-29 (A08-owned; do not re-ask), and the A03
+shadow_trades ownership question. - No earlier issue is closed,
+reclassified or transferred by this direction.
+
+4.  STUDY BASELINE AND SOURCE RESTRICTIONS
+
+Fixed legacy study baseline (D-21): trading-system-prod-snapshot, branch
+main, commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb.
+
+Only permitted legacy repository:
+ramakrishnan031-ctrl/trading-system-prod-snapshot.
+
+The legacy system is DEAD / REFERENCE ONLY. Use a local read-only clone.
+Never write to it, run it, import it, test it, repair it, tune it,
+deploy it or revive it. Do not contact broker, scanner, webhook, account
+or other external endpoints as part of fieldwork.
+
+Do not open, clone, search, browse, inventory or use trading-system-v2,
+trading-system-sbx-snapshot or any other repository. D-12 excludes them.
+
+Use the exact baseline commit for code evidence. Note post-baseline
+changes and changes after the last recorded deployment separately;
+whether production ran later commits is UNKNOWN / NOT ESTABLISHED. Do
+not treat repository HEAD, last deployment and production runtime commit
+as interchangeable.
+
+Follow current Document 05–08 and D-07 for credential restrictions. Do
+not inspect prohibited credential-bearing files or validate credential
+values. Do not reproduce secrets. Until Phase 1 is complete, do not
+create GitHub issues, discussions, comments, warnings, register entries
+or a separate credential-leak investigation about suspected
+credential/security leaks.
+
+5.  INVESTIGATION REQUIREMENTS
+
+The STUDY must establish what the A09 code actually implements, not what
+comments, documentation or assumed legacy behaviour suggest. For every
+component and flow, trace:
+
+SOURCE / CONFIGURATION -> INPUT -> CALCULATION / LOGIC / OVERRIDE ->
+VALIDATION / GUARD -> EFFECTIVE VALUE -> OUTPUT (order, state or record)
+-> STORAGE / HANDOFF -> NEXT CONSUMER.
+
+At minimum cover:
+
+A. Entry-price derivation and price mathematics - Every caller and route
+into the A09 price derivation/math functions. - All inputs, source
+prices, reference values, units, transformations, rounding,
+tick/precision handling, buffers, defaults, fallbacks and hard-coded
+values. - How entry, stop-loss and target values are derived, validated,
+adjusted or rejected. - The source and use of the circuit-proximity
+margin and any price-band constraints, while preserving the A07/A09/A10
+boundary. - Every downstream consumer and the values handed to A10/A11.
+
+B. Stop-loss, target and R:R - Each formula and its exact inputs,
+including any strategy-specific or global source. - Direction handling,
+zero/negative/invalid distances, missing values, rounding, edge cases
+and exceptions. - Whether calculated, stored, displayed and submitted
+values differ; identify each transformation and owner. - Trace all entry
+pathways, including direct and retest/resume paths, without assuming
+they are equivalent.
+
+C. Quantity and risk - Every sizing route and the exact formula used. -
+Risk budget, stop distance, expected-loss logic, caps/floors, available
+capital, score/tier inputs and all overrides. - Units and rounding at
+each step; invalid or missing values; zero-distance and extreme cases. -
+All per-trade, daily, portfolio, strategy and concentration limits
+actually implemented in A09. - Approval/rejection outputs and the
+handoff to A10. - Do not infer intent or prescribe a preferred sizing
+model.
+
+D. Capital and reservation lifecycle - Broker cash/margin inputs and the
+exact consumer path. - Fund-manager state, available/used/reserved
+capital and all calculation paths. - Reservation creation, persistence,
+commit, release, expiry, rollback, replay and restart recovery. - The
+fm_ledger write-ahead/replay path and its A03 storage boundary. - Active
+reservation selection and every caller; distinguish an implemented query
+from a documented intention. - Invariants, drift detection,
+reconciliation, deposits/withdrawals and unexplained differences. -
+Distinguish notional/exposure, broker cash, margin, reserved capital and
+any other quantities exactly as the code does; do not collapse different
+meanings. - All error, partial-failure and concurrency routes that can
+leave capital reserved, released, duplicated or inconsistent.
+
+E. Risk engine and strategy governor - Every risk decision, guard,
+threshold, strategy limit and fallback. - How strategy identity,
+direction, score/tier, trade history, P&L or performance data reach the
+governor. - Exact data sources, date windows, status filters and
+calculation methods used by capital metrics/performance allocation. -
+How and when allocations change, what state is written, and whether a
+downstream trading-path consumer reads it. - Trace the strategy_governor
+and performance_allocator separately and together. - Keep A18’s V3
+allocation logic outside A09 except for the interface.
+
+F. Capital drift and control interactions - CapitalDriftDetected event
+production/consumption and A01 wiring. - Thresholds, signs,
+absolute/relative comparisons, units, repeated readings, hysteresis or
+escalation only where implemented. - Interaction with A13 kill-switch
+APIs and any other owner boundary. - Deposit/withdrawal versus
+unexplained discrepancy classification, if any; record unknowns rather
+than inventing a distinction. - Startup, market-open resync, live
+updates, failure and restart paths.
+
+G. State, persistence, concurrency and recovery - Every A09 state
+transition and its persistence. - Locking, thread/process ownership,
+races, idempotency, retries, transaction boundaries and ordering. -
+Normal, rejection, skip, exception, timeout, retry, restart, shutdown
+and partial-completion paths. - Whether failures are returned, logged,
+alerted, swallowed or converted to defaults. - Distinguish code
+behaviour from runtime occurrence; no runtime claim without surviving
+evidence.
+
+H. Configuration and intent-source audit - Enumerate every configuration
+key and environment variable A09 reads, naming environment variables by
+key only and never by value. - Find every read, write, override,
+default, fallback and hard-coded counterpart across the full A09
+scope. - Compare committed values, schema/default/documented/stated
+intent and code-effective values separately. - Production-effective
+values and historical runtime behaviour remain UNKNOWN / NOT ESTABLISHED
+unless surviving evidence proves them. - Collect all admitted intent
+sources: config, legacy manuals, docs, comments, docstrings, names,
+log/alert text, earlier approved records, Rama’s statements and tests as
+stated expectations. - Record conflicting sources side by side; do not
+silently select one.
+
+6.  FOCUSED QUESTIONS FOR RAMA
+
+These are questions to resolve after the STUDY and AUDIT have
+established the relevant facts. They are not pre-answered, and no answer
+is to be inferred.
+
+1.  A07-06 — Capital metrics concern: Rama previously said that capital
+    metrics may contain a bug and that it should be discussed deeply
+    later. After A09 traces the exact calculations and data sources, ask
+    what behaviour or incident he had in mind, if he remembers. If he
+    does not remember, keep the historical question OPEN. Do not present
+    the suspicion as a KNOWN DEFECT.
+
+2.  A03 handoff — Active reservations: After tracing the code and the
+    A03 storage contract, ask Rama only if the intended meaning or
+    ownership remains material and cannot be established from admitted
+    evidence. Keep actual implementation, historical intent and Phase 2
+    input separate.
+
+3.  A03 handoff — shadow_trades ownership: Investigate the A09
+    shadow_engine side and the A18 boundary. If ownership remains
+    ambiguous, present the exact paths and evidence to Rama. Do not
+    silently assign the table or A18’s V3 allocation extension to A09.
+
+4.  A07 RP-09 — Circuit-proximity ownership: Present the evidence for
+    the A07 screening check, A09 price_math/margin and A10 placement
+    boundary. Ask Rama to resolve ownership only if the approved index
+    and source evidence do not settle it.
+
+5.  A01-12 / C22: The historical answer is already OPEN and must not be
+    asked again as though unanswered. The accepted Phase 2 input is
+    already recorded. A09 should examine its own factual side and carry
+    the existing status unchanged.
+
+6.  A08-29: The historical question is already OPEN under A08. Do not
+    ask it again or change its status. Record the A09 entry-side facts
+    and cross-reference the A08 item.
+
+7.  A06-09 — Effect-reading ownership: Preserve Rama’s OPEN answer.
+    After the first-checkpoint evidence is assembled, present the
+    precise A06/A09 interface and ask Rama only if the owner of
+    confirming A02’s T-07, T-12 and A02-03 effect readings remains
+    unresolved. Do not settle the boundary in the direction or STUDY.
+
+8.  A06 signal_processor.py boundary: Before the STUDY, review Claude’s
+    proposal for the A09 decision content located in A06’s processor
+    call-sites (price derivation, quote read, per-strategy cap,
+    symbol-direction rule, risk approval, reservation/release and target
+    derivation). Rama must decide the proposed investigation boundary;
+    A06 orchestration remains A06’s and the approved index is unchanged.
+
+9.  A07 IC-011 / XS-17 — Strategy-governor ownership boundary: Record
+    the conflicting owner references and evidence. If the approved index
+    and code evidence do not settle the boundary, present it to Rama. Do
+    not change earlier owner cells or the index.
+
+10. A07-33: Keep this as A07’s OPEN records question and cite it only.
+    Do not reopen or answer it in A09. A09 must still trace its own
+    strategy-governor/capital-metrics reads independently.
+
+Any further intent question arising from the AUDIT must be
+evidence-based, grouped for Rama, and asked without a preselected answer
+or an implied recommendation. ChatGPT reviews the proposed questions
+before Claude presents them. Record each answer accurately and obtain
+Rama’s read-back confirmation.
+
+7.  REQUIRED DELIVERABLES
+
+Under Document 07 section 5 and D-25, the A09 package must contain: -
+A09_STUDY_YYYY-MM-DD.md - A09_AUDIT_YYYY-MM-DD.md -
+A09_RECONCILED_TOPIC_RECORD_YYYY-MM-DD.md - An evidence/ subfolder
+containing dated supporting evidence files.
+
+The RECONCILED TOPIC RECORD must retain distinct sections for: -
+Reconciled study findings. - Audit conclusions. - Rama’s decisions and
+Phase 2 inputs. - Unresolved OPEN items and cross-topic handoffs.
+
+Evidence must identify exact source path, fixed commit, function/class,
+line reference, configuration key, inputs, outputs, calculations,
+callers/callees, storage and handoffs where supported. Every issue and
+UNKNOWN must be traceable to its evidence and register record. Do not
+duplicate another topic’s finding or register entry.
+
+8.  REQUIRED WORKFLOW AND REVIEW GATES
+
+Follow Document 04 section 4. ChatGPT prepares the direction and focused
+questions; Claude then performs read-only fieldwork and prepares the
+STUDY and evidence; ChatGPT independently reviews the complete STUDY;
+Claude performs the full AUDIT against all intent sources and routes;
+ChatGPT reviews the AUDIT; every issue is raised and discussed with Rama
+and its treatment or OPEN status is recorded; findings are reconciled;
+Claude prepares the RECONCILED TOPIC RECORD and complete package;
+ChatGPT reviews every package file and reports PASS / NOT PASS and
+material findings; the final package is approved and committed under
+Document 07, section 6.3. For a given GitHub commit, ChatGPT must PASS
+the exact diff and Rama gives one explicit approval immediately before
+that commit. Where the commit is the topic-package approval commit,
+Rama’s one approval may state both package approval and authority to
+commit; do not ask twice for the same commit. ChatGPT verifies the
+pushed approval commit. A separately reviewed closure-register change is
+committed only after approval-commit verification; ChatGPT verifies the
+closure commit. Only after A09 closure is verified may A10 be
+considered.
+
+A topic may close with unresolved issues only under Document 05 section
+11.2 / D-24: every unresolved issue was discussed with Rama, Rama
+explicitly agreed it stays open, it is recorded OPEN and carried
+forward, and the topic is otherwise complete. Closure never means
+resolution.
+
+9.  FIELDWORK EXECUTION
+
+Claude is the primary fieldworker under Document 03. This direction does
+not require helper agents. Do not assume that helpers are needed or
+authorised. If Claude later proposes helper use, ChatGPT reviews the
+specific need and the governing procedure; Rama remains the decision
+maker for material scope and any applicable authorisation. No helper
+requirement is imported from temporary handoff material.
+
+Claude works read-only against the fixed legacy baseline and follows the
+current Document 06, 07 and 08 restrictions. Working material is kept
+separate from permanent project records. Do not commit prompts,
+instructions, reviews, handoffs or intermediate working material.
+
+For every GitHub commit, use the single-approval rule in section 8:
+ChatGPT reviews the exact diff; Rama gives one explicit approval for
+that specific commit immediately before it is made; Claude commits only
+that reviewed change; ChatGPT verifies the pushed commit.
+
+10. STRICT PROHIBITIONS
+
+-   Do not open A09 or begin fieldwork until the A09-opening change to
+    the Topic Completion Register has been reviewed by ChatGPT and
+    committed with Rama’s one explicit approval for that commit.
+-   Do not change any register other than the A09 opening entry as part
+    of the opening step. Do not alter the Master System Investigation
+    Index or earlier topic records.
+-   Do not make any GitHub commit without ChatGPT review of the exact
+    diff and one explicit Rama approval for that specific commit.
+-   Do not design V2, decide new architecture, select strategies or
+    prescribe calculations during Phase 1.
+-   Do not treat any legacy behaviour as a V2 requirement automatically.
+-   Do not repair, modify, tune, run, test, import, deploy or revive the
+    legacy system.
+-   Do not use excluded repositories or external endpoints.
+-   Do not expose credentials or inspect prohibited secret-bearing
+    files.
+-   Do not commit this direction, handoff, prompts, answer sheets,
+    reviews or intermediate working material. D-17 retains project
+    knowledge and evidence, not these instructions.
+
+11. CURRENT POSITION AND NEXT STEP
+
+This is ChatGPT’s working investigation direction, Revision 3, prepared
+on 01-Dec-2026. No separate Rama approval is required for ChatGPT to
+continue its assigned preparation and review work.
+
+A08 is CLOSED. A09 remains NOT OPENED. The next operational step is for
+Claude to prepare the exact A09 opening diff in the Topic Completion
+Register, run the current validator and submit the diff for ChatGPT’s
+review. After ChatGPT PASS, Rama gives one explicit approval for that
+specific GitHub commit. That approval authorises the opening commit.
+After the commit is verified, Claude begins the first read-only
+fieldwork checkpoint.
+
+The first checkpoint must propose the evidence-backed ownership
+boundaries identified in this direction. ChatGPT reviews the checkpoint
+and presents material unresolved boundaries to Rama for decision before
+the full STUDY proceeds. These are project decisions, not repeated
+approvals of routine Claude preparation.

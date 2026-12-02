@@ -238,3 +238,87 @@
 - **Re-read:** PROC L1930 to L1936 (the ratio used unrounded), L1459, L2265, L2560 (handed as `tgt_risk_reward`), L528 to L542 (the alert prints prices with two decimals and a stop-distance percent with one, no R:R ratio); `orders/order_placer.py` L937 to L958. A07 HG-07 quoted unchanged. Supported.
 - **Minor precision:** "logging it rounded to three decimals" — the gate logs `round(effective_rr, 3)` (L950) and states it with two decimals in the refusal text (L956, `{effective_rr:.2f}`), which is the pattern HG-07 describes; suggested text: «logging it rounded to three decimals (L950) and stating it with two in the refusal text (L956)».
 
+## 3. Dispositions of the 52 allocated items (checked by script)
+
+- **Script (inline, `python3 -I` from `/tmp`, standard library, no file kept):** read the manifest, revision 2 (309 rows), and the draft's section 2. Result: 52 rows with owning part PD (AP 20, U 8, Q 2, INH 13, OIR 1, REL 8); the draft's tables 2.1 to 2.6 hold 52 item rows; none missing, none twice, none extra; every row's "Records" cell names at least one PD record; table 2.7 holds exactly the five manifest items owned elsewhere that cite PD (A09-Q-05, part PS; A06 WA-06, A07 EG-01, A02 K-47, A07 RP-21, part XC), counted nowhere. Every STUDY statement ID the draft cites (179 with ranges expanded) exists in the A09 evidence files (script).
+- **Inherited items:** the quoted classifications, treatments and statuses of A01 C36d, A04 CG-12, A05 XC-04, A06 WA-07, A07 HG-06, HG-07 and RP-09 were compared with the Audit Findings Register rows (L96, L889, L1065, L1161, L1387, L1388, L1428): all match. The MATCH-row items (A04 OA-36, A07 HG-28, EG-24, RP-16, RP-18, A08 RT-32) are quoted from their AUDIT rows; A07 HG-22, HG-26 to HG-28 re-read at A07 AUDIT L2966 to L2989.
+- **Disposition text to change (consequential on the record verdicts):** 2.1 row A09-AP-09 (PD-09 correction (5)); 2.4 row A05 XC-04 (PD-02 correction (2)); 2.4 row A07 HG-28 (PD-06 correction (e)); 2.4 row A07 HG-06 (PD-30 result change). No item's disposition word (CONFIRMED, NARROWED, EXTENDED, SPLIT, NOT CONFIRMED) needs to change except that A09-AP-09's SPLIT gains the docstring part.
+
+## 4. Omissions (items, routes, intent sources, interface facts)
+
+- **Items:** none (section 3).
+- **Routes not examined (method step 4):**
+  1. *The order-retry route (FIX-069 requeue; PROC L1486 to L1525).* A `BrokerRateLimitError` at placement requeues the signal with its original `trigger_price` and `triggered_at`, after releasing the reservation; the signal re-enters `_process_one`, so the pre-flight, screening, `_derive_prices` (from the original trigger, with a new clock reading, so the gap test is re-evaluated), the re-anchor (a new quote for the nine enabled strategies without pullback wait) and the target run again, and the pullback strategies are placed on the original trigger, now older. FACT (code). Intent: RS-08 (A07 RS-24, the record's account) states that the first screening decision was meant to be kept and only the order retried; it does not say whether the order's prices were meant to be kept or re-derived (INTERPRETATION); A07 RP-01 records the re-screening (A07's, unchanged). Suggested: a MATCH or UNKNOWN part in PD-11 (the re-anchor on the retry route) and a note in PD-08 (the derivation re-run); no new ISSUE is shown by the code.
+  2. *Non-finite configuration and strategy values* (the draft's section 7 declares it "not examined"): see PD-14, "Route not examined" (A02 L-11; `strategies/schema.py`; re-computed outcomes, including a NaN target from a strategy file that passes the guard and A10's R:R gate and reaches placement). Suggested: PD-14 part (iii), latent.
+- **Earlier records and intent sources not cited:**
+  1. A02 L-11 (A02 AUDIT L352 to L364; ISSUE; Owner A02): NaN passes the loader's range rules, among them `capital.sl_limit_offset_pct` and `capital.emergency_exit_buffer_pct` — bears on PD-14 and on PD-04's statement "each loader-validated below 0.10". Exact text for PD-04, "Actual behaviour", after "(0.20 for the GTT offset)": insert «(a NaN written in the file passes the stop-limit offset's and the emergency buffer's rules, as A02 L-11 records, and the helpers' `< 0` checks then pass it too (PD-14); the GTT offset's rule refuses it)».
+  2. `config/system_config.yaml` L665 (A10's `slippage_control` comment): "TGT recalcs from fill (FIX-013)" — a further source on IC-507's side Y, for PD-10 (exact text under PD-10).
+  3. IS-550 (half (b); Bears on names "A09-AP-08 (the `getattr` default of `sl_gap_buffer_pct`, L1877)"): PD-08 does not cite it. At A09's side the `getattr` default is unreachable for schema objects (the field defaults to 0.0, `strategies/schema.py` L90), and the twelve files that omit the field take the schema's default (A02's file and schema; CD-509; A02-02 OPEN, IS-107). Suggested addition to PD-08's intended-behaviour field: «Project Rule 14 and "Rama's standard, verbatim" (a legacy attribution, RS-514; IS-550): missing strategy parameters "MUST NOT fall back to hardcoded defaults"; INTERPRETATION: the `getattr(strategy, "sl_gap_buffer_pct", 0.0)` default at L1877 is not reached for a schema object, whose field defaults to 0.0 (L90); the twelve files without the field rely on that schema default (A02's; CD-509; A02-02 OPEN)». No result changes.
+  4. STUDY section 1.8 (one changed `orders/` file after the last recorded deployment is not named) for PD-16 point 1 (exact text under PD-16).
+  5. Technical record 02 L1963 (the single-source statement) for PD-17 (exact text under PD-17).
+- **Interface facts not recorded (method step 2, the handoff end of the trace) — additions to section 5:** A04 row: the adapter's refusal of a LIMIT or SL price of 0 or less (`broker/zerodha_adapter.py` L2106 to L2109) for a 0.0 limit from PD-04 or PD-05. A10 row: the FIX-136 gate refuses a loss-side target but passes a non-positive SHORT target and a NaN target (L940 to L945; PD-09, PD-14); A10's guard `if upper_c or lower_c` passes a negative quote edge to the clamp (L323, L559; PD-06); on the retest path the processor hands the parked trigger as `signal_trigger_price` (PROC L2558), which FIX-128 compares with A10's LTP for the MARKET entry too (L1103 to L1111; PD-12). A02 row: the strategy schema's range rules, which a NaN passes (PD-14). A01 row: the literal default 0.005 at `main.py` L3829 to L3830 (PD-20).
+- **Method gaps corrected under the records:** the `DEFAULT_TICK` importer count and the tick resolvers (PD-02); the constructor defaults of the two constants (PD-20); the gate path's side mapping at L2104 (PD-30).
+- **D-44 boundary:** no receiving-side behaviour of another topic is audited in any record; every A04, A06, A07, A10, A11, A12, A13, A15, A18 and A19 fact is labelled interface and handed off; D-44 P2 (A06-09 OPEN, effects recorded as facts) and P4 (A07 keeps the pre-fill rule and its test of the trigger) are respected in PD-06, PD-08, PD-11, PD-22 and PD-24. No earlier topic's ID, owner, classification, treatment or status is changed by the draft or by this check; A01-12 and A08-29 are not re-asked; A07 IC-011 and A03 H-49 are not touched.
+
+## 5. KNOWN DEFECT re-tests (every ISSUE after the check; single reading of (b), Claude's working interpretation of 27-Nov-2026, flagged for ChatGPT's review; every label provisional)
+
+| Record (part) | (a) | (b) | (c) | (d) | Outcome |
+|---|---|---|---|---|---|
+| PD-01 | fails (no mechanism routes the copies through the module) | not reached | claim stated; its scope sentence names the placer and the tracker only | fails (M30 places the formulas in the processor) | not given |
+| PD-02 | fails at A09's side (the default is the stated fallback, working as written) | (holds if the default is read as the mechanism) | (holds) | fails (the adapter snaps to the instrument tick, IS-512, IS-542) | not given |
+| PD-03 | holds | holds | fails | not tested | not given |
+| PD-04 (i) | holds | holds | not established | not tested | not given |
+| PD-04 (ii), (iii) | fails (wording; no bound mechanism) | — | — | — | not given |
+| PD-05 (zero result) | fails (no result check); or holds reading the floor as the mechanism | holds | not established | not tested | not given |
+| PD-06 (i), crossed band from about 1.02 | holds | holds | holds (INTERPRETATION) | reading A (circuit band): fails; reading B (safe band): holds for a target, fails for a LONG stop below the fill | not given under reading A; KNOWN DEFECT (provisional) under reading B, target leg — flagged for ChatGPT |
+| PD-06 (i), band below about 1.02 | holds | holds | not established | holds on either reading | not given |
+| PD-06 (iii) | holds | holds | holds (INTERPRETATION) | fails on "actually moved" = beyond the snap; holds on the literal reading | not given on the first reading — flagged with (i) |
+| PD-06 (iv) | holds | holds | not established | fails (L264 to L265) | not given |
+| PD-06 (ii), (v) | fails | — | — | — | not given |
+| PD-07 | holds (freezing named as the mechanism) | holds | fails | not tested | not given |
+| PD-08 (ii) | holds | fails (outcome not certain for `sl_pct` at a bound: depends on the trigger) | not established | not tested | not given |
+| PD-08 (i) | fails (wording) | — | — | — | not given |
+| PD-08 (iii) | holds | holds | not established | fails (field comment, files and tests agree with the outcome) | not given |
+| PD-09 | fails (side, sign, bound); docstring wording | — | — | — | not given |
+| PD-10 (i) | A09's formula works as stated | — | — | fails (a conflict: FIX-013 and L665 agree with the outcome) | not given |
+| PD-10 (ii) | holds | holds | fails | fails (Slice 1 comment agrees) | not given |
+| PD-11 (i) | holds | reading 1 (draft's): fails; reading 2: holds | holds | holds | not given under reading 1; KNOWN DEFECT (provisional) under reading 2 — flagged for ChatGPT |
+| PD-11 (ii) | fails (no re-check mechanism) | — | — | — | not given |
+| PD-12 (i) | holds | holds | fails | not tested | not given |
+| PD-12 (ii) | holds | fails (works as its docstring states) | — | — | not given |
+| PD-12 (iii), (iv) | holds | holds | fails / not established | — | not given |
+| PD-14 (ii) | holds | holds | not established | not tested | not given |
+| PD-14 (i) clamp NaN | holds | holds | not established | — | not given |
+| PD-14 (i) others | fails (no finiteness mechanism) | — | — | — | not given |
+| PD-15 | holds | holds | fails at the committed files | not reached | not given |
+| PD-30 (new ISSUE) | holds | holds | fails | not tested | not given |
+
+- **Outcome:** KNOWN DEFECT given: 0 under the draft's readings (unchanged). Two outcomes depend on a reading that the lead's note 4 flags for ChatGPT's AUDIT review: PD-06 (i) — under reading B of "inside the band", a target in a crossed band of ratio from about 1.02 meets (a) to (d); PD-11 (i) — under reading 2 of (b), the pullback skip meets (a) to (d). Neither is decided here.
+
+## 6. Totals before and after the check
+
+| Result | Draft | After the check | Change |
+|---|---:|---:|---|
+| ISSUE | 14 | 15 | + PD-30 (MATCH -> ISSUE (minor, latent)) |
+| UNKNOWN / NOT ESTABLISHED | 2 | 2 | — (PD-13 confirmed UNKNOWN; PD-16) |
+| MATCH | 14 | 13 | − PD-30 |
+| Records observation (not counted) | 1 | 1 | PD-17 (one discrepancy added) |
+| Total result records | 30 | 30 | — (31 IDs, PD-01 to PD-31) |
+| KNOWN DEFECT given | 0 | 0 | two reading-dependent outcomes flagged (section 5) |
+
+- **Verdicts:** CONFIRMED 19 (PD-03, PD-04, PD-07, PD-13, PD-15, PD-16, PD-18, PD-19, PD-20, PD-21, PD-22, PD-23, PD-24, PD-25, PD-26, PD-27, PD-28, PD-29, PD-31; for PD-04, PD-16, PD-20, PD-22, PD-23 and PD-31 the text offered adds context, a cross-reference or a precision and corrects no error that changes a statement's substance); CORRECTED 11 (PD-01, PD-02, PD-05, PD-06, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14, PD-17); RESULT CHANGED 1 (PD-30). Total 31.
+- **Severity words (the lead's note 3):** after the check every ISSUE carries one, except PD-11 part (ii), for which neither "minor" nor "latent" is supported by the evidence and KNOWN DEFECT fails on (a) (reasons under PD-11); PD-10 (i) minor and PD-11 (i) minor supplied with their bases. Of the 15 ISSUE records: minor 13 (PD-01 to PD-12 and PD-15, several latent in whole or part), latent alone 1 (PD-14), minor and latent 1 more (PD-30) — i.e. PD-03, PD-04, PD-05, PD-09 (in part), PD-12, PD-15 and PD-30 latent for the whole record or its named parts as stated.
+- **The lead's points:** (1) RS-06 as Rama's statement of a kind of problem: applied rightly in PD-08 and PD-12. (2) PD-30: result changed to ISSUE (minor, latent); PD-13: UNKNOWN confirmed; PD-15 / A06 EV-07 split: confirmed (D-44 P1). (3) Severity words supplied (PD-10, PD-11 (i)); PD-11 (ii) flagged. (4) Both KNOWN DEFECT readings re-tested and stated (section 5). (5) The A09-side MATCH for A09-AP-09 (PD-09's MATCH part), AP-12 (PD-12's MATCH parts), AP-16 (PD-27), AP-17 (PD-22) and AP-18 (PD-28) is supported in each case.
+
+## 7. Points for the lead (nothing decided here)
+
+1. Flag for ChatGPT's AUDIT review: the reading of condition (d) for PD-06 (i) ("inside the band": circuit band or safe band) and of condition (b) for PD-11 (i) (the skip alone, or the skip with its stated premise); the outcomes under each reading are in section 5.
+2. PD-11 (ii): no severity word is supported on the evidence; the lead's rule cannot be met there without an unsupported claim.
+3. PD-30 moves from MATCH to ISSUE; its ID sits among the MATCH rows: keep the ID in section 3 or renumber (the lead's choice).
+4. PD-14 part (iii) (the configuration route) and the retry route (section 4) are additions of substance; both rest on code reading and, for the schema, on library behaviour observed with the workspace's Pydantic 2.13.5 (INTERPRETATION; the production version is UNKNOWN, A01 B-41).
+5. No question for Rama arises from this check; A09-Q-10 and A09-Q-11 stand as drafted.
+
+## 8. Clone checks after the check
+
+- 02-Dec-2026, 16:12 IST (FACT): `<legacy clone>`: `git rev-parse HEAD` = `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, `git status --short` and `git status --porcelain --ignored` printed nothing, shallow `true`; `<algocore_system clone>`: `git rev-parse HEAD` = `14c9eaf03bbc9e7657a426c69f4536b7d26294cf`, branch `main`, `git status --short` printed nothing. Nothing in either clone was written, run, imported or tested; every computation ran as an inline `python3 -I` expression from `/tmp`, imported nothing from either clone (the Pydantic probe used a model of the checker's own), and left no file. No endpoint was contacted. Only this file and the progress log were written.
+

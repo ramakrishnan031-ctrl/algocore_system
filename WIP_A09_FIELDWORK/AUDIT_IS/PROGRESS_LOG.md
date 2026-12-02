@@ -18,3 +18,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:25 IST | WRITER-A | section 3 (IC-001 to IC-010; 3.2 four rows) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 4 (RS rows)
 02-Dec-2026 12:27 IST | WRITER-A | section 4 (RS-01 to RS-34) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | sections 5 to 7 (could not establish; open points; counts; areas with no source)
 02-Dec-2026 12:28 IST | WRITER-B | Section 2.6 (ledger, rehydration, invariant, drift, sync, IS-601..615) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.7 governor, allocator, shadow engine
+02-Dec-2026 12:31 IST | WRITER-B | Section 2.7 (governor, allocator, shadow engine, IS-616..626) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.8 configuration

@@ -14,3 +14,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:20 IST | WRITER-A | section 2.6 (ledger, drift, sync; IS-072 to IS-080) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.7 (governor, allocator, shadow)
 02-Dec-2026 12:21 IST | WRITER-A | section 2.7 (governor, allocator, shadow; IS-081 to IS-091) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.8 (configuration and cross-topic)
 02-Dec-2026 12:22 IST | WRITER-A | section 2.8 (configuration and cross-topic; IS-092 to IS-101) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 3 (conflicts IC; records-only contradictions)
+02-Dec-2026 12:24 IST | WRITER-B | Section 2.5 (fund manager lifecycle, IS-586..600) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.6 ledger, rehydration, invariant, drift, sync

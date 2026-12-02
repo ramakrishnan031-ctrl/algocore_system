@@ -184,3 +184,59 @@ Every test name cited in these rows was checked at its cited line by a short scr
 
 **RE-31 — CONFIRMED.**
 - Re-read: `capital/risk_engine.py` L515 to L794; `signals/signal_processor.py` L1201, L1324 to L1325, L1662, L1706 to L1713, L2316 to L2317, L2598; `allocation/portfolio_allocator.py` L179 to L183; M17 L90 to L91. The names are RE5's; the handlers prefix `REJECTED_`; the allocator's within-batch label shares `REJECTED_DUPLICATE_SYMBOL` through `reject_prepared` (enforce mode, not committed). IS-055, IS-566, IS-567 correctly cited. Owners right (A09; A06 the writer; A15 the readers; A18 the label; handed off). 5.4 fields present.
+
+## 4. The draft's other sections
+
+### 4.1 Section 2 (dispositions) — CORRECTED (consequential on the record verdicts; the dispositions themselves stand)
+- Row A09-AP-32, records cell: replace «RE-01 (ISSUE, minor, with MATCH parts; KNOWN DEFECT not considered)» by «RE-01 (ISSUE, minor, with MATCH parts, point 17 without a severity word; KNOWN DEFECT not considered for points 1 to 16, 18 and 19, considered and not given for point 17)». (The draft's cell already disagreed with its own record, which considers point 17.)
+- Row A09-AP-33, records cell: replace «RE-02 (ISSUE, with MATCH parts and a latent part; KNOWN DEFECT considered and not given)» by «RE-02 (ISSUE, with MATCH parts and a latent part; KNOWN DEFECT considered and not given: (d) on two readings, flagged for ChatGPT)».
+- Row A09-AP-34, disposition cell: replace «the composite reads RE-28 (MATCH on the A09 side: no undercount; A03 P-13 stays UNKNOWN in A03's record)» by «the composite reads RE-28 (EXTENDED: ISSUE on the A09 side, the maximum with the floor counting a reservation-less PENDING_FILL row and an unplaced reservation only once between them, in checks 4, 5 and 8 and the H-7 cap; A03 P-13 stays UNKNOWN in A03's record)»; records cell: replace «RE-28» by «RE-28 (ISSUE; KNOWN DEFECT considered and not given: (c) on two readings, flagged for ChatGPT)».
+- Row A09-AP-35, records cell: replace «RE-06 (ISSUE, minor, with a MATCH part; KNOWN DEFECT considered and not given)» by «RE-06 (ISSUE, with a MATCH part; KNOWN DEFECT considered and not given)».
+- Table 2.4, row A03 P-13, A09-side cell: replace from «by code reading, yes for an undercount:» to the end of the cell by «by code reading, not fully: the approving thread holds `portfolio_lock` for the whole approval and every fund-manager mutation takes it, so the reservation set is fixed, and each composite's database floor counts a PENDING_FILL row whose reservation is gone; but each figure is the maximum of the floor and the composite, so when a reservation-less PENDING_FILL row (the commit-first window at a fill, OP-NS2, or a reservation lost at a restart) and an unplaced reservation coexist, the two are counted once between them (checks 4, 5 and 8 and the H-7 cap; check 4's legacy total can cover it)»; records cell: replace «RE-28 (MATCH, A09 side; P-13 keeps A03's record)» by «RE-28 (ISSUE, A09 side; P-13 keeps A03's record)».
+- Table 2.5, row A03-33, A09-side cell: after «(d) the open set feeds check 4's authoritative total and the check 8 partition; each as its comment states» add «, the composites' shortfall being RE-28's».
+- Table 2.6, row A02 K-49: the key count (RE-29's minor point).
+- The script check (42 of 42 once; every row names an RE record) is unaffected.
+
+### 4.2 Section 1 (scope and method) — CORRECTED (two points)
+- "Routes traced", restart and recovery: replace «and the floors of checks 4, 5 and 8 count PENDING_FILL rows whose reservation was lost, as FIX-185 states)» by «; the floors of checks 4, 5 and 8 count PENDING_FILL rows whose reservation was lost, as FIX-185 states, but the maximum with the reservation term does not add them to unplaced reservations, RE-28)», and add, after the timeout route, «the fill route (the commit that pops a reservation precedes the OPEN write, OP-NS2, `orders/order_placer.py` L2116 to L2145, so a PENDING_FILL row can be without a reservation while an approval runs, RE-28)».
+- "Code re-read at the baseline": add `orders/order_placer.py` L1466 to L1475, L2116 to L2145 and `orders/order_manager.py` L393 to L417 (A10's and A11's files, interface; FACT lines used by RE-04 and RE-28), `capital/fund_manager.py` L100 to L102 and `core/exceptions.py` L243. The intent sources added by this check are in section 9.
+- The rest is CONFIRMED: the clone checks, the inputs and their dates, the searches (re-run in part), the quotation check (re-run: 579 quotations, 600 fragments, all found but the one derived reason string the draft marks, «at cap: 0/0»), the arithmetic and library semantics (re-derived), the labels and the rules. One route the section does not state: non-finite runtime values at the engine's comparisons (section 7 below).
+
+### 4.3 Section 5 (handoffs) — CORRECTED (two additions; every owner named is right)
+- Row A10: add «the commit-then-record order at a fill (`orders/order_placer.py` L2116 to L2145; the partial-fill path L1847 to L1867): between the two writes the trade is PENDING_FILL without a reservation, the floor-only state of RE-28's shortfall».
+- Row "Other A09 parts", FL and LR: add «when the reservations lost at a restart are restored (the reconciler's recovery, P04-S104 (c)) relative to the first admissions after the restart, which bounds RE-28's restart case»; add RE-28 to the row's records cell.
+- Checked: every row names the owner the manifest or the approved records give (A01, A02 with A15 for the registry as VO-29 assigns it, A03, A05, A06, A07, A10, A12, A13, A14, A15, A18, A19; parts PS, FL, LR, GA, PD, XC); no row audits a receiving side; the `PLACEMENT_FAILED` routing stays an OPEN A06/A09 boundary (row A06 (a)); inherited records are cited unchanged.
+
+### 4.4 Section 6 (totals) — CORRECTED (consequential; section 8 of this check gives the counts)
+- ISSUE 11 -> 12 (RE-28 added); MATCH 15 -> 14 (RE-28 removed); UNKNOWN 5 unchanged; KNOWN DEFECT given 0 unchanged; considered and not given in ten -> eleven records (RE-28 added: (a) holds; (b) holds for checks 5 and 8 and the H-7 cap and fails for check 4; (c) on two readings); contested readings 3 -> 5 (RE-02 condition (d) and RE-28 condition (c) added); records observations 0 -> 1 (P03-S124, not counted).
+- Severity line: replace «four carry "minor" with its basis (RE-01, RE-06, RE-07, RE-16), one of them with a latent part (RE-07)» by «three carry "minor" with its basis (RE-01, whose point 17 carries no severity word; RE-07, with a latent part; RE-16)»; «six carry no severity word» by «eight carry no severity word (RE-02, which has a latent part; RE-03; RE-04; RE-06; RE-10; RE-11; RE-15; RE-28)»; «Eight ISSUE records have MATCH parts» by «Nine ISSUE records have MATCH parts» with RE-28 added to the list.
+- Bases line: add RE-28 to the records classified as a difference from intended behaviour (the "no gap" partitions and the floors' stated purpose against the maximum); RE-17, RE-19 and RE-23 stay the three MATCH records with a recorded conflict.
+
+### 4.5 Section 7 (could not establish) — CONFIRMED, with additions
+- Add to the second bullet's list «whether lost reservations were restored before the first admissions after a restart, and whether a fill's OPEN write ever trailed an approval that also saw an unplaced reservation (RE-28)»; to the third bullet «, and the two readings this check adds: RE-02 condition (d) (whether q6 replaces the A5 comment) and RE-28 condition (c) (whether the combined floor-only and reservation-only case is one the code claims to handle)».
+
+### 4.6 Section 8 (questions about intent) — CONFIRMED
+- Both questions stand as drafted, neutral, without a preselected answer; A06 ET-05 is not re-asked. Optional context for A09-Q-07 (not a change of the question): the A5 coupling was documented in the code with the delivery caps on 2026-06-26 (`docs/SYSTEM_MAP.md` L1384), before q6 named it a deferred gap.
+
+### 4.7 Section 9 (sources beyond the halves) — CONFIRMED (lead note 7)
+- All eight passages re-read at their lines and found as quoted: row 1 `orders/order_placer.py` L115, L121 to L124; row 2 `signals/signal_processor.py` L1282 to L1288; row 3 L1260 to L1262, L1266, L1486 to L1489; row 4 L1234; row 5 `main.py` L2881 to L2883, L2892 to L2895, L2909 to L2910, L2914 to L2917; row 6 `strategies/schema.py` L127; row 7 `orders/order_placer.py` L711 to L716 (with the F1 comment at L1001); row 8 `core/state_store.py` L641 to L650, L824 to L830, L914 to L924, L978 to L987. Carried to the cross-part check as the lead decided; this check adds two (section 9 below).
+
+## 5. KNOWN DEFECT re-tests (every ISSUE; single reading of (b); each condition's test is in the record's entry in section 3)
+
+| Record | (a) | (b) (single reading) | (c) | (d) | Outcome |
+|---|---|---|---|---|---|
+| RE-01 point 17 | holds (the rule's count) | holds (a PENDING_FILL entry counted for certain) | holds (arises, flag on) | fails (PROC L804, L821 to L823 state "executed") | not given (agrees) |
+| RE-01 other points | — | — | — | — | not considered (texts; no failing mechanism) |
+| RE-02 | holds | holds | holds | reading A fails ((Z), PATHS L366); reading B holds (q6 replaces (Z) and (X)) | not given; **contested (d), added by this check**; latent part not considered ((a) fails) |
+| RE-03 | holds | holds | reading A holds; reading B fails | reading A holds | not given; contested (agrees) |
+| RE-04 | holds | holds | reading A holds; reading B fails | reading A holds; reading B fails | not given; contested (agrees; RUL's own qualifier noted) |
+| RE-06 | holds | holds | holds | fails (check 3's sources state the unbuffered test) | not given (agrees) |
+| RE-07 (ii) | holds | holds | holds | fails ("can ONLY harden") | not given (agrees); (iii) not considered |
+| RE-08 | holds for (1) to (3); fails for (4) | holds for (1) to (3) | fails for every part (inputs with no validation, or not reachable on the documented set-up) | not reached | not given (agrees) |
+| RE-10 | holds | holds | holds | fails (the YAML's attribution, OPEN-1, TICK 2) | not given (agrees); no second reading found |
+| RE-11 | holds | holds | holds (INTERPRETATION) | fails (the three-status lists; FIX-185's own "OPEN/PARTIAL (open_count)") | not given (agrees) |
+| RE-15 | holds | holds | holds | reading A fails; reading B holds | not given; contested (agrees) |
+| RE-16 | fails (no warning or alert mechanism) | — | — | — | not considered (agrees) |
+| RE-28 (new ISSUE) | holds | holds for checks 5 and 8 and the H-7 cap; fails for check 4 (the legacy total can cover it) | reading A holds; reading B fails | reading A holds | not given; **contested (c), added by this check** |
+
+No KNOWN DEFECT is given in this part. Five records carry contested readings, each flagged for ChatGPT's review with both outcomes: RE-02 (d), RE-03 (c) and (d), RE-04 (c) and (d), RE-15 (d), RE-28 (c). The single reading of (b) stays a working interpretation submitted for ChatGPT's AUDIT review; under it, (b) fails nowhere in this part because a mechanism "works as its sources intend" while the sources conflict (the VO-04 test): RE-02 and RE-10 test their conflicts under (d).

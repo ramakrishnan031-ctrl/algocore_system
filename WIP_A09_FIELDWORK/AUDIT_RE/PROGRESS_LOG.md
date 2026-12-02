@@ -2,3 +2,4 @@
 Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next step>
 
 02-Dec-2026 16:30 IST | WRITER | header and section 1 (scope and method) | A09_AUDIT_RE_DRAFT.md | section 2 (dispositions of the 42 items)
+02-Dec-2026 16:34 IST | WRITER | section 2 (dispositions of the 42 items; checked by script: 42 of 42, none missing, extra or twice) | A09_AUDIT_RE_DRAFT.md | section 3 (ISSUE and UNKNOWN records RE-01 to RE-14)

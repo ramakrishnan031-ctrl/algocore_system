@@ -147,3 +147,33 @@
 | IS-598 | CONFIRMED | FMGR L414 to L422, L1649 to L1685 | — |
 | IS-599 | CONFIRMED | LOCKED EOD11 L1542 to L1555; FMGR L1729 to L1731, L1993 to L1996, L2215 to L2217; `core/state_store.py` L1281 to L1298; `core/schema.sql` L171, L1622 | — |
 | IS-600 | CONFIRMED | `tests/unit/test_fund_manager.py` (names L112 to L2359; the BL-4 kills L2084 to L2176); `tests/unit/test_unit3a_leverage_validation.py` L98, L165, L200, L229 | — |
+
+### 2.5 Block 5: IS-601 to IS-625
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IS-601 | CONFIRMED | SPEC L42 to L43, L48 to L49, L690 to L700, L761 to L770, L823 to L829 | — |
+| IS-602 | CONFIRMED | LOCKED G3 L69 to L78, P7a L295 to L302, INV1 L1578 to L1590, INV2 L1592 to L1604, RC8 L2278 to L2287 | — |
+| IS-603 | CORRECTED | INVM L1 to L50, L76 to L105, L124 to L153, L180 to L184, L224 to L231; M23 L12 to L109, L125 to L150 | Quotation: M23 L96 to L97 read "tolerance is parameter, not config — invariant tolerance is mathematical constant" (no "a"). Corrected text: M23: the tolerance "is parameter, not config — invariant tolerance is mathematical constant" (L96 to L97). Note: the module docstring lists INV1 to INV9 (L10 to L36) and cites INV10 only at L39. |
+| IS-604 | CONFIRMED | FMGR L149 to L157, L2389 to L2470, L2476 to L2489; LOCKED INV7 L1661 to L1674 | — |
+| IS-605 | CONFIRMED | `docs/pending_skipped_items.txt` L28 to L35, L41 to L44 | — |
+| IS-606 | CONFIRMED | FMGR L25 to L30, L1433 to L1436, L2518 to L2550; `core/schema.sql` L505 to L538; DBREF L1 to L6, L160 to L206, L245 to L262 | Note for CD-540 and ISB-P7: DBREF L258 to L260 records that the replay walks OPEN/PARTIAL trades only, so unterminated reservations "do NOT affect live capital" — a second legacy account (besides IS-639) that treats the narrow replay as protective (section 3). |
+| IS-607 | CONFIRMED | FMGR L23 to L24, L1411 to L1419, L1424 to L1431, L1450 to L1461, L1474 to L1486 | — |
+| IS-608 | CONFIRMED | FMGR L1938 to L1957; `orders/order_reconciler.py` L3700 to L3724; M15 L19 to L20 | — |
+| IS-609 | CONFIRMED | FMGR L377 to L396, L1779 to L1830, L1852 to L1871, L1874 to L1877; `tests/unit/test_fix1_carried_position_rehydrate.py` L195, L258, L283, L325, L381 | — |
+| IS-610 | CONFIRMED | FMGR L39 to L50, L1724 to L1766, L1972 to L1982, L1993 to L1996, L2096 to L2136 | — |
+| IS-611 | CONFIRMED | DRH L1 to L51, L66 to L70, L96 to L98, L164 to L166, L240 to L250; CFGLOADER L1868 to L1873; `main.py` L3849 to L3852 | — |
+| IS-612 | CONFIRMED | SYSCFG L726 to L730; CFGGUIDE L402 to L409; DEC11 L1 to L11, L85 to L97, L175 to L182 | — |
+| IS-613 | CONFIRMED | DMDF L1 to L27; `docs/audit/mc1_live_seed_rederivation_20jul2026.md` L1 to L11; `main.py` L2747 to L2752; `tests/unit/test_mc1_live_seed_rehydrate.py` L140, L248, L296, L353, L423; `tests/integration/test_q9_live_seed_mc1_wired.py` L244, L282, L383 | — |
+| IS-614 | CONFIRMED | `main.py` L982 to L986, L1015 to L1034, L4189 to L4205; `orders/order_reconciler.py` L3841 to L3848 | — |
+| IS-615 | CONFIRMED | the test lines named (all names present; `test_rehydrate_uses_entry_actual_price_over_target` at `tests/unit/test_fund_manager.py` L1606) | — |
+| IS-616 | CONFIRMED | GOV L1 to L10, L18 to L24, L42, L49 to L56, L63, L72 to L77 | — |
+| IS-617 | CONFIRMED | GOV L144 to L185 | — |
+| IS-618 | CONFIRMED | SYSCFG L732 to L736; CFGLOADER L1838 to L1844; CFGGUIDE L411 to L414; `main.py` L846 to L854 | — |
+| IS-619 | CORRECTED | MP01 L1 (title date), L1660 | Date: "01-Aug-2026 (file; entries to 04-Aug)" — the line carries entries to 05-Aug-2026 ("SUPERSEDED 05-Aug (§G4)"; "A FOURTH MEMBER REGISTERED 05-Aug"), and the "net of blocked margin" statement this row cites for IC-501 sits in that 05-Aug sub-entry. Corrected Date cell: "01-Aug-2026 (file); the H4 item 04-Aug, the drift sub-entry ("net of blocked margin") 05-Aug-2026". Note: the same line also records "Rama's target architecture" (a legacy attribution; proposed RS-515) and the H1, H3, H5 and H7 coupling records (proposed IS-655, section 4). |
+| IS-620 | CONFIRMED | `tests/unit/test_fix130_strategy_governor.py` L90, L100, L110, L145, L161, L201, L222 | — |
+| IS-621 | CONFIRMED | PALLOC L1 to L19, L37 to L50, L64 to L69, L78 to L86 | — |
+| IS-622 | CONFIRMED | SYSCFG L241 to L243; CFGLOADER L476 to L478; CFGGUIDE L149 to L155; `main.py` L2866 to L2873; PSZ L561 to L563; `ops_dashboard/docs/G2a_capacity_inventory.md` L76; `tests/unit/test_fix133_dynamic_sizing.py` L45, L56, L67, L92, L105; `tests/unit/test_mc6_zero_multiplier_skip.py` L145 | — |
+| IS-623 | CONFIRMED | DEC06 L1 to L30; `tests/integration/test_q9_sizing_floors_caps_wired.py` L60 to L70, L874; `core/config_auditor.py` L446 to L452 | — |
+| IS-624 | CONFIRMED | SHENG L1 to L20, L69, L105 to L108, L143, L168 | — |
+| IS-625 | CONFIRMED | `tests/unit/test_fix135_shadow_engine.py` L55, L66, L82, L92, L111 to L170, L207, L227; DBREF L62, L367 | — |

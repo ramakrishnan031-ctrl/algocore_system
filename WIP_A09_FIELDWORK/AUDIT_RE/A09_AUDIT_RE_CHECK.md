@@ -240,3 +240,52 @@ Every test name cited in these rows was checked at its cited line by a short scr
 | RE-28 (new ISSUE) | holds | holds for checks 5 and 8 and the H-7 cap; fails for check 4 (the legacy total can cover it) | reading A holds; reading B fails | reading A holds | not given; **contested (c), added by this check** |
 
 No KNOWN DEFECT is given in this part. Five records carry contested readings, each flagged for ChatGPT's review with both outcomes: RE-02 (d), RE-03 (c) and (d), RE-04 (c) and (d), RE-15 (d), RE-28 (c). The single reading of (b) stays a working interpretation submitted for ChatGPT's AUDIT review; under it, (b) fails nowhere in this part because a mechanism "works as its sources intend" while the sources conflict (the VO-04 test): RE-02 and RE-10 test their conflicts under (d).
+
+## 6. Lead-note outcomes
+
+1. **RE-15 and RE-16 inserted during drafting** — verified on evidence. RE-15 CONFIRMED (the double count exists only between the row write inside `place()` and its return; arithmetic re-derived). RE-16 CORRECTED in one reasoning sentence (M17 is later-dated than LOCKED, so the ground is "no conflict", not "neither names P4"); its result stands.
+2. **RE-16 ownership** — tested on the code and LOCKED P4 and P5 (RE-16 entry): P5 places the checks in the engine and P4 names both files; the engine's texts exclude events and its contract returns only the verdict; every admission-path notification is raised by A06's handlers. The warning at 80 % needs a near-cap value only the engine computes (A09) and a call only a handler makes (A06); the alert at 100 % can come from A06's handler alone. The obligation is split and no source names a single owner: **recorded as an ownership point for ChatGPT's AUDIT review**; the draft's owner field already states the split and is kept.
+3. **RE-03, RE-04, RE-15 contested readings** — confirmed: both outcomes stated in each, flagged, no KNOWN DEFECT given (RE-04's reading A noted to rest on check 10's comment and Ruling 2 rather than on RUL, whose own claim is limited "to the limit of what `trades` knows"). This check adds two contested readings: **RE-02 (d)** and **RE-28 (c)**.
+4. **RE-02 not "MATCH with a recorded conflict"** — confirmed, on a corrected basis: the A5 comment is dated 2026-06-26 by `docs/SYSTEM_MAP.md` L1383 to L1384, so q6 (14-Jul) is later and names it; but PATHS L366 restates the coupling as intentional in a file last updated 2026-08-07 (row undated), so no replacement is established; ISSUE on either reading (if q6 governs, the code differs from it at the committed files).
+5. **RE-28 (no undercount under the lock)** — **not confirmed**. The lock fixes the reservation set and each floor counts a reservation-less PENDING_FILL row, but each figure is the maximum of floor and composite, so a reservation-less PENDING_FILL row (the commit-first window at a fill, or a reservation lost at a restart) and an unplaced reservation are counted once between them: a shortfall of min(E, F) in checks 4 (unless the legacy total covers it), 5 and 8 and the H-7 cap. **RESULT CHANGED: MATCH -> ISSUE**; A03 P-13's own record (UNKNOWN) is untouched.
+6. **Ownership choices of section 1** — confirmed against the manifest: A09-AP-42, AP-43, AP-50, AP-52 and AP-60 are part FL's; A09-U-01, A01 C36d and A07 RP-18 part PD's; A09-U-11, A09-Q-04, A09-Q-05, A02 K-08 and A01 S-27 part PS's; A06 EV-10 part GA's; A03 R-42 part LR's; A09-U-31, A09-U-33, A09-U-34, A05-48, A02 K-40 to K-42, A06 EV-19 and A07 XS-08 part XC's. Part PS's draft cites RE2's `risk_amount` to part RE (PS-01 point 10), so RE counts it (RE-01 point 1) once.
+7. **Section 9's eight unlisted legacy passages** — each re-read at its lines and found (section 4.7); carried to the cross-part check; two more added by this check (section 9).
+
+## 7. Omissions (items or routes)
+
+- **Items:** none. 42 of 42 allocated items disposed once (section 2); the 16 items owned elsewhere that cite RE are all cited with the manifest's owners.
+- **Route 1 (now RE-28): the fill route.** The draft did not trace the commit-then-record order at a fill (OP-NS2; `orders/order_placer.py` L2116 to L2145; `orders/order_manager.py` L393 to L417) against the composites' maximum; addressed by RE-28's result change and the section 1 and section 5 corrections.
+- **Route 2 (not traced): non-finite runtime values at the engine's comparisons.** The engine checks no input for finiteness. By Python semantics (INTERPRETATION), a NaN `snap.total` makes check 7's and check 8's `snap.total > 0` guards false, so neither acts; a NaN bucket availability passes check 3 (`NaN < margin` is false); a NaN `margin_required` passes checks 3 and 8 (`NaN > x` is false). Whether such a value can reach the engine is another part's: the fund manager's `initialize` takes the broker balance with no finite check (`capital/fund_manager.py` L445 to L470; `reserve` checks only quantity and price, L549), parts FL and LR; the sizer's margin, parts PS and PD (PS-10 records that non-finite weights make the sizer raise). Not decided here: **for the cross-part check** (the lessons' item 3; A02 L-11 for configuration values), which may give it a record in this part (the engine's side) with pointers.
+- **Examined, no finding:** the clock. The rule reads its own IST date (PROC L840), the engine one (RENG L293) and the snapshot one (`capital/fund_manager.py` L1598); they can differ only across midnight, outside every committed entry window (`entry_end: "15:00"`). The stores: the engine's snapshot reaches neither the signal status (only the reason is stored, PROC L1201) nor the evidence records (P2_REJECT, L1202 to L1211; P1_ACCEPT, L1427 to L1445), as RE-01 point 16 states (the lessons' item 6). The FIX-069 double release (the placer's `_handle_placement_failure` and the processor's L1523 release the same id) is harmless: `FundManager.release` returns False for an unknown id (L637 to L653).
+
+## 8. Totals before and after the check
+
+| Result | Draft | After the check | Change |
+|---|---:|---:|---|
+| ISSUE | 11 | 12 | RE-28 added |
+| UNKNOWN / NOT ESTABLISHED | 5 | 5 | — |
+| MATCH | 15 | 14 | RE-28 removed |
+| Total result records | 31 | 31 | RE-01 to RE-31, contiguous |
+| KNOWN DEFECT given | 0 | 0 | — |
+| KNOWN DEFECT considered and not given | 10 records | 11 records | RE-28 added |
+| Contested readings (flagged for ChatGPT) | 3 (RE-03, RE-04, RE-15) | 5 (RE-02, RE-03, RE-04, RE-15, RE-28) | RE-02 (d), RE-28 (c) added |
+| "minor" | 4 (RE-01, RE-06, RE-07, RE-16) | 3 (RE-01 but point 17, RE-07, RE-16) | RE-06 and RE-01 point 17 lose the word |
+| "latent" alone | 1 (RE-08) | 1 (RE-08) | — |
+| No severity word | 6 | 8 | RE-06, RE-28 added |
+| Records observations (not counted) | 0 | 1 | P03-S124 (the STUDY's per-entry argument) |
+
+Verdicts of this check: **CONFIRMED 22** (RE-03, RE-05, RE-08, RE-10 to RE-15, RE-17 to RE-24, RE-26, RE-27, RE-29 to RE-31); **CORRECTED 8** (RE-01, RE-02, RE-04, RE-06, RE-07, RE-09, RE-16, RE-25); **RESULT CHANGED 1** (RE-28, MATCH -> ISSUE). Minor points (wording only, for the lead) in RE-08, RE-11 and RE-29 (section 2's K-49 row), whose verdicts stay CONFIRMED. Consequential cross-references for the assembly: RE-19 and RE-20 may add «the composite's shortfall when a reservation-less PENDING_FILL row and an unplaced reservation coexist: RE-28»; their MATCH results are unaffected.
+
+## 9. Sources the check adds (beyond the halves and the draft's section 9)
+
+| # | Source (path and lines) | Date | Kind | What it states (short quotation) | Used in |
+|---|---|---|---|---|---|
+| C1 | `docs/SYSTEM_MAP.md` L1383 to L1384 | 2026-06-26 (the entry's own date) | RECORD (change log) | "SLICE2.5-PHASE-3: delivery (CNC) count caps"; "A5 — INTENTIONAL asymmetric coupling (documented in code)" | RE-02 (dating (X) and (Z)); section 8 context |
+| C2 | `PATHS.md` L366 | file header "Last updated: 2026-08-07"; the row undated | RECORD (quick reference) | "A5: intraday branch unchanged → asymmetric coupling (delivery counts toward intraday cap, not vice-versa) — intentional, keeps live intraday cap byte-identical" | RE-02 (the undated restatement) |
+
+Searched with no further source found: the A5 coupling and the symmetry fix across the repository (only RENG L549 to L556, SMAP L1384, PATHS L366 and q6 L23 to L33; the Slice 2.5 decomposition and execution plan of 26 and 27-Jul-2026 do not mention the fix). Code lines used as FACT only are listed in section 4.2, not here. Both rows are HISTORICAL; neither is a runtime fact.
+
+## 10. Points for the lead; clone check after the check
+
+- **For the lead (nothing decided here):** (1) RE-28's result change (MATCH -> ISSUE) and the records observation on P03-S124; RE-25, RE-19 and RE-20 cross-refer to it. (2) The two contested readings added (RE-02 (d), RE-28 (c)), for ChatGPT's review with the other three. (3) Severity basis across parts: under the RE draft's own definition RE-06 carries no severity word, while part PS's twin PS-09 is "minor, latent" on a size-of-gap basis; the lead may align the two bases. (4) RE-16's ownership point for ChatGPT's AUDIT review. (5) Route 2 of section 7 (non-finite runtime values) for the cross-part check.
+- **Clone checks after the check** (02-Dec-2026, 17:52 IST): `<legacy clone>`: `git rev-parse HEAD` = `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, `git --no-optional-locks status --short` and `--porcelain --ignored` printed nothing, shallow (`true`); `<algocore_system clone>`: `git rev-parse HEAD` = `14c9eaf03bbc9e7657a426c69f4536b7d26294cf`, branch `main`, `git --no-optional-locks status --short` printed nothing. Nothing in either clone was written, run or imported; every script read standard input with `python3 -I` from `/tmp` and wrote no file; the draft was not edited.

@@ -14,3 +14,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 14:53 IST | WRITER | section 9 (seven source rows; notes on the halves); continuation marker removed | A09_AUDIT_PD_DRAFT.md | final checks by script; hand-back
 02-Dec-2026 14:54 IST | WRITER | final checks by script done (52/52 disposed; PD-01 to PD-31 contiguous; no undefined PD reference); scratch deleted; draft complete | A09_AUDIT_PD_DRAFT.md | hand-back to the lead; checker next
 02-Dec-2026 15:38 IST | CHECKER | check header and section 1 (scope and method; clone checks 15:38 IST) | A09_AUDIT_PD_CHECK.md | section 2 block 1 (PD-01 to PD-08)
+02-Dec-2026 15:52 IST | CHECKER | section 2 block 1 (PD-01 to PD-08 verdicts) | A09_AUDIT_PD_CHECK.md | block 2 (PD-09 to PD-16)

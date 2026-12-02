@@ -7,3 +7,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 16:43 IST | WRITER | section 3, records RE-04 to RE-07 | A09_AUDIT_RE_DRAFT.md | section 3, records RE-08 to RE-10
 02-Dec-2026 16:45 IST | WRITER | section 3, records RE-08 to RE-11 | A09_AUDIT_RE_DRAFT.md | section 3, records RE-12 to RE-14
 02-Dec-2026 16:46 IST | WRITER | section 3, records RE-12 to RE-14 (section 3 complete) | A09_AUDIT_RE_DRAFT.md | section 4 (MATCH records RE-15 to RE-29)
+02-Dec-2026 16:48 IST | WRITER | section 3, record RE-15 added (the legacy total's double count, ISSUE; planned MATCH IDs shifted to RE-16 to RE-30 by script; AP-34 row and RE-14 pointer updated) | A09_AUDIT_RE_DRAFT.md | section 4 (MATCH records RE-16 to RE-30)

@@ -127,6 +127,72 @@ As the draft's section 1.4 (MSII, DR, TCR, OIR, AFR, SRCINV, DOC01 to DOC10, WSO
 | IS-096 | CONFIRMED | A07 AUDIT L1175 (SL-29), L1176 (SL-30) | Quotations exact. |
 | IS-097 | CONFIRMED | AFR L1404, L1288; A07 AUDIT L3172 to L3184 (EG-01; result L3180, owner L3182); OIR L4141 to L4150 (A07-26); A08 IS L353; A08 AUDIT L3237 | Quotations exact. Note: EG-01's result also states that the pullback strategies enter "without the re-anchor that the processor skips for them on the premise that the gate waits", "the skipped re-anchor is A09's decision, handed off" (L3180); the premise's source is in proposed row IS-102. |
 | IS-098 | CONFIRMED | AFR L1439, L1300; A07 AUDIT L4206 to L4225 (XS-08) | Quotations exact. Note: XS-08's Owner field adds "A09 (the sizing note's subject, interface)". |
-| IS-099 | CONFIRMED | A07 AUDIT L3695 to L3708 (RP-11); A07 IS L841; A07 RTR L597; A02 IS L358 | Quotations exact. The tag "Rama's report of practice ... not a statement of intended behaviour" is examined with RS-10 below (RE-LABELLED there). |
+| IS-099 | RE-LABELLED | A07 AUDIT L3695 to L3708 (RP-11); A07 IS L813, L841; A07 RTR L590, L594, L597; A02 IS L358; OIR L13 | Quotations exact. Draft L230, "States intent?": replace "HISTORICAL CONTEXT (Rama's report of practice, RS-10, not a statement of intended behaviour); LEGACY ATTRIBUTION" by "STATES (Rama; RS-10, the record's account): how the legacy system was operated, an intent source under DOC04 5.1 (OIR L13; A07 IS L813 and A07 RTR L590, L594 count A07 RS-23 among his statements of how the legacy system was meant to work); it states no intended A09 value or behaviour; LEGACY ATTRIBUTION (A02 RS-15)". Reason: as for RS-10 (section 7 below). |
 | IS-100 | CORRECTED | A07 AUDIT L3741 (RP-21), L3555 to L3561 (RP-01); A07 RTR L341; A07 IS L839, L842 | Draft L231, "What it says": replace "and Rama states that the first screening decision "was meant to be kept and only the order retried" (RS-08)" by "and Rama states, in the record's account (A07 IS L839, applied to RS-24 at L842: "not his verbatim words"), that the first screening decision "was meant to be kept and only the order retried" (RS-08)". Reason: a record's account of Rama's words is labelled as such. Otherwise exact. |
 | IS-101 | CONFIRMED | A07 AUDIT L2118 (SX-30), L288 (A07-SP-162), L293 (A07-SP-167), L487 (Q15), L490 (Q18); A08 AUDIT L3235 to L3237 (XW-07) | Quotations exact. |
+
+## 6. Section 3: the conflict rows IC-001 to IC-010 and the four rows of section 3.2
+
+Every IC row was checked for its locations and quotations and for keeping both sides side by side with none chosen.
+
+| Row | Verdict | What was re-opened at `14c9eaf` | Correction or note |
+|---|---|---|---|
+| IC-001 | CONFIRMED | MSII L129, L215, L219; OIR L2953 (A05-55 Owner), L985 (A03-17 Owner); A03 AUDIT L1027 (H-49 Owner); A03 RTR L419; STUDY L456, L679 | Both sides as recorded; none chosen. Note: index rule 1 (MSII L12, "Folder coverage does not override explicit file ownership"; IS-002) is a project rule bearing on the point; the row rightly does not apply it. |
+| IC-002 | CONFIRMED | DR L618 (D-44 P1 "exception routing"; P5 "failure routes and return or exception contract"); STUDY section 14 and L891 (A09-Q-04) | Two clauses of one entry, side by side; none chosen. |
+| IC-003 | CONFIRMED | MSII L114, L303; TCR L128, L166; A07 AUDIT L898, L908 to L914; A07 IS L515; OIR L4254; STUDY L92 | All quotations exact; none chosen. |
+| IC-004 | CONFIRMED | A07 RTR L166 (point (3)), L793; DR L618 (D-44 P4); STUDY L678 | Quotations exact. The cell's "settles the point for A09's purposes without changing A07's records" restates D-44 P4's own allocation; the STUDY's reading is cited and not adopted. |
+| IC-005 | CONFIRMED | STUDY L558 (13.2); A08 AUDIT L3237; RTR owner rows; TCR L166; DR L618 | Quotations exact; none chosen. |
+| IC-006 | CORRECTED | STUDY L670 (13.4); P07 L1292 (P07-S056, "where they go is not decided here"); A06 AUDIT L4921; A07 AUDIT L2987, L2509; A03 AUDIT L1778 to L1781 | Draft L247, "Source X says": replace "A07 HG-26 ("A09 (the margin)")" by "A07 HG-26 ("A09 (the margin constant)")" (A07 AUDIT L2987). Reason: as IS-031. Otherwise exact; none chosen. |
+| IC-007 | CONFIRMED | A01 AUDIT L532; A07 IS L720 (IC-011, with S-53 at A01 AUDIT L488 and CS-31 at A04 AUDIT L3197 as A07 records them); MSII L129; DR L618 (D-44 P3); STUDY L677 | Quotations exact; none chosen. |
+| IC-008 | CONFIRMED | DR L576 (D-41 P1); A08 AUDIT L2534 (RT-32); DR L618; STUDY L192, L217, L478, L486 | Quotations exact; two readings, none chosen. |
+| IC-009 | CONFIRMED | A07 AUDIT L3850 (RPQ-1 and its answer), L3679; A07 IS L843; A07 RTR L599; AFR L1297 | Quotations exact; none chosen. Note: A07 AUDIT L3850 itself holds both the draft's option wording ("A: no ...", "B: yes, at least the circuit-limit distance check") and the recorded answer; it can be cited directly beside RTR L599. |
+| IC-010 | CORRECTED | A04 IS L485 (question 14); A04 AUDIT L3101 to L3113 (CS-07; L3105) | Draft L251, last cell: after "neither replaces the other" add: "; CS-07's intended field itself cites the disposition, "STUDY question 14: ANSWERED BY EVIDENCE at its date in the intent-sources file", "with the intent after 01-Aug not established" (A04 AUDIT L3105), so the two A04 records name each other and agree on that limit: an overlap of framings rather than a contradiction, none chosen". Reason: the row presents the two records as unconnected, which the record does not support. |
+
+Section 3.2 (records observations for the AUDIT parts):
+
+| Row (by IS number) | Verdict | What was re-opened | Note |
+|---|---|---|---|
+| IS-083 (A03 H-10 item 3) | CONFIRMED | A03 AUDIT L861; STUDY L675 | Exact. |
+| IS-089 (A01 W-23) | CONFIRMED | A01 AUDIT L532, L2006; STUDY L676 | Exact; labelled INTERPRETATION as the STUDY labels it. |
+| IS-017 (R02 L1625) | CONFIRMED | R02 L1625; STUDY L358, L382, L513 | Exact quotation; the code facts are the STUDY's, named. |
+| IS-017 (R01 L123) | CONFIRMED | R01 L123; STUDY L274, L495 | Exact; the INTERPRETATION is labelled. |
+
+## 7. Section 4: the RS rows RS-01 to RS-34 and their preface
+
+| Row | Verdict | What was re-opened at `14c9eaf` | Correction or note |
+|---|---|---|---|
+| Preface (draft L266) | CORRECTED | A07 IS L811 to L815; A07 RTR L590, L594, L601 | (1) Replace "(A07 IS L812)" by "(A07 IS L813)" (L812 is blank). (2) After "RS-09 (the circuit-proximity check repeated on the fresh price)" add: "; A07's records count two further answers among his statements of how the legacy system was meant to work, A07 RS-22 (the V3 gate values exploratory, nothing finally decided; HG-03) and A07-04 (the metrics script's "last three consecutive trading sessions"), which bear on A09 only through the inherited `gate_rr` items (HG-06, HG-07) and the metric populations of A09-AP-90 (proposed RS-37 and RS-38); and A07 RS-23 (RS-10) is such a statement of how the system was operated (A07 IS L813; A07 RTR L590)". Reason: the preface's "Only three" and "RS-04 and RS-10 are reports" do not match A07's own classification; whether RS-37 and RS-38 concern "an A09 subject" is for the lead (section 10). The same qualification applies to the counts in the header (draft L7), section 5 (L309), section 7.1 (L336, L338) and section 7.2 (L343). |
+| RS-01 | CONFIRMED | DR L621 | Exact. |
+| RS-02 | CONFIRMED | DR L635 | Exact. |
+| RS-03 | CONFIRMED | TCR L168 | Exact (the record's account, so labelled). |
+| RS-04 | CONFIRMED | DOC06 L62; SRCINV L104, L105, L111 | Exact. |
+| RS-05 | CONFIRMED | DR L297, L299 | Exact. |
+| RS-06 | CORRECTED | DOC04 L66, L68 | Draft L275, "What is recorded": after "his stop-loss example is" insert "(a strategy YAML gives one stop-loss, while the system trades with another)" before ""one illustration of the kind of problem, not its limit""; "Bears on": add A09-AP-08. Note for the lead (not a re-label): the example names an A09 subject, the stop-loss traded against the strategy file's; INTERPRETATION: it states a kind of problem, not a rule for a code path, and whether `_derive_prices`' bounds and gap buffer are such a case is part PD's to test. |
+| RS-07 | CONFIRMED | A07 IS L839; A07 RTR L595 | Exact; "the record's account, not his verbatim words" stated. |
+| RS-08 | CONFIRMED | A07 IS L842; A07 RTR L598, L341 | Exact; the record's account is stated in the preface. |
+| RS-09 | CONFIRMED | A07 IS L843; A07 RTR L599; AFR L1297; A07 AUDIT L3850 | Exact. Note: RPQ-1, which it answers, describes the re-anchor (IS-029, corrected). |
+| RS-10 | RE-LABELLED | A07 IS L813, L841; A07 RTR L590, L594, L597; OIR L13 | Draft L279, "Kind; states intent?": replace "report (practice); no legacy intent" by "STATES (Rama; the record's account): how the legacy system was operated, an intent source under DOC04 5.1 (OIR L13: "how it was operated, or what it was meant to do"; A07 IS L813 and A07 RTR L590 count A07 RS-23 among his statements of how the legacy system was meant to work); it states no intended A09 value or behaviour". Reason: the draft's label departs from the approved A07 records' classification and from the register's recording rule. |
+| RS-11 | CONFIRMED | OIR L3843, L3849, L3850; A07 RTR L556, L605, L769 | Exact. |
+| RS-12 | CONFIRMED | OIR L229, L231, L232 | Exact. |
+| RS-13 | CORRECTED | OIR L824 (A03-06), L914, L974, L989, L1214, L1229, L1394, L1439 | Add A03-06 (Resolution L824; batch 1, 10-Nov-2026: "Write all open & your suggestion accepted"), with proposed row IS-108, to the record, the quotations and "Bears on" (A03-06, A09-AP-85, A09-U-29). Otherwise exact. |
+| RS-14 | CONFIRMED | OIR L1842, L1845 | Exact. |
+| RS-15 | CONFIRMED | OIR L2192, L2207, L2672, L2837, L2852, L2957 | Exact. |
+| RS-16 | CONFIRMED | OIR L3040 to L3148, L3313, L3493, L3613, L3628; DR L537 | Exact. |
+| RS-17 | CONFIRMED | OIR L3790, L3805, L3835, L3970, L4015, L4045, L4075, L4150, L4210, L4225, L4255 | Exact. Note: A07-05's answer is recorded as "OPEN" (L3834), not D; the one A07 history question answered with intent, A07-04, is outside this row (proposed RS-38). |
+| RS-18 | CONFIRMED | OIR L4434, L4435, L4734, L4735, L4503, L4509, L4510 | Exact. |
+| RS-19 | CORRECTED | OIR L464, L479 (A02-02), L494, L509, L539, L584 | Add A02-02 (Resolution L479; 08-Nov-2026), with proposed row IS-107: his Phase 2 input in his words, "No Hardcode, No Default, No .py file reading"; "Bears on": add A09-AP-92. Otherwise exact. |
+| RS-20 | CONFIRMED | A07 RTR L793; DR L555 to L567 (D-40) | Exact. |
+| RS-21 | CONFIRMED | AFR L44, L211, L212, L346 to L358, L658 to L688, L929, L941, L947, L1093 to L1119, L1248 to L1303, L1488, L1489 | Exact. Note: if proposed row IS-106 is accepted, A07 batch 3, Item 6 (AFR L1274) joins the list (it already lies in L1248 to L1303). |
+| RS-22 | CONFIRMED | A01 IS L1061; A02 IS L360; OIR L226 | Exact. |
+| RS-23 | CONFIRMED | A01 IS L1055, L1057 | Exact. |
+| RS-24 | CONFIRMED | A01 IS L1060 | Exact. |
+| RS-25 | CONFIRMED | A02 IS L346, L235 | Exact. |
+| RS-26 | CONFIRMED | A02 IS L347 | Exact. |
+| RS-27 | CONFIRMED | A02 IS L349 | Exact. |
+| RS-28 | CONFIRMED | A02 IS L356 | Exact. |
+| RS-29 | CONFIRMED | A02 IS L357 | Exact. |
+| RS-30 | CONFIRMED | A02 IS L359, L266 | Exact. |
+| RS-31 | CONFIRMED | A02 IS L228, L238, L361; A04 IS L397 | Exact. |
+| RS-32 | CORRECTED | A06 IS L437, L452 | Draft L301, "What is recorded": after ""eligible again the instant it is flat"" add "; MASTER_PENDING L373 presents a text as "RAMA'S DECISION, VERBATIM" ("immediately becomes eligible again for every pipeline"), the one legacy text that presents his verbatim words on an A09 rule, which A06 records as "the document's attribution, not a statement recorded by this project" (A06 IS L437, L452)". Reason: the verbatim claim is the strongest legacy attribution on an A09 rule and was missing. |
+| RS-33 | CONFIRMED | A02 AUDIT L2316, L1740 | Exact. |
+| RS-34 | CONFIRMED | A01 IS L1072; P07 L792, L1077 | Exact. |

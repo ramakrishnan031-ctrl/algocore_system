@@ -8,3 +8,14 @@
    stay flagged for ChatGPT's AUDIT review; the checker re-tests them and states the outcome under each reading.
 5. Interface-only items recorded as MATCH on the A09 side with handoffs (AP-09, 12, 16, 17, 18): accepted in principle;
    the checker confirms each A09-side MATCH is supported.
+
+## Lead decisions on the CHECK (Claude, 02-Dec-2026 16:14 IST)
+1. The CHECK's 19 confirmations, 11 corrections and the PD-30 result change (MATCH -> ISSUE minor, latent, with MATCH parts) are
+   accepted for assembly; the CHECK governs the draft where they differ.
+2. PD-11 (ii): no severity word is supported on the evidence; recorded as ISSUE with no severity word and the reasons; flagged for
+   ChatGPT's AUDIT review.
+3. KNOWN DEFECT alternative readings (PD-06 (i) "inside the band" = safe band; PD-11 (i) condition (b) with its stated premise):
+   both outcomes stated side by side; flagged for ChatGPT's review; no KNOWN DEFECT given at this stage.
+4. Routes not examined (FIX-069 order retry re-deriving from the original trigger; non-finite configuration and strategy values):
+   carried to the cross-part check, which examines them (A02 L-11 cited); the uncited sources listed in the CHECK are added at assembly.
+5. Handoff additions in the CHECK section 4 (A04, A10 x3, A02, A01) are accepted for assembly.

@@ -1,0 +1,9 @@
+group counts {'AP': 92, 'U': 34, 'Q': 14, 'INH': 76, 'OIR': 22, 'REL': 67}
+unallocated ['A09-U-34']
+duplicates []
+AP {'PD': 20, 'PS': 11, 'RE': 9, 'FL': 21, 'LR': 22, 'GA': 8, 'XC': 1}
+U {'PD': 8, 'PS': 5, 'RE': 1, 'FL': 6, 'LR': 7, 'GA': 3, 'XC': 3}
+Q {'PD': 2, 'PS': 3, 'RE': 2, 'FL': 2, 'LR': 1, 'GA': 4, 'XC': 0}
+INH {'PD': 13, 'PS': 11, 'RE': 8, 'FL': 21, 'LR': 10, 'GA': 8, 'XC': 5}
+OIR {'PD': 1, 'PS': 2, 'RE': 4, 'FL': 1, 'LR': 5, 'GA': 8, 'XC': 1}
+REL {'PD': 8, 'PS': 4, 'RE': 15, 'FL': 5, 'LR': 8, 'GA': 10, 'XC': 17}

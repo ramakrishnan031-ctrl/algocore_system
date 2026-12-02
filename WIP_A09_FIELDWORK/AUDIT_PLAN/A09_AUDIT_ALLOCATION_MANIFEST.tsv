@@ -1,0 +1,306 @@
+group	id	title_or_owner_cell	owning_part	cited_by_other_parts	status	note
+AP	A09-AP-01	The module's "single source of truth" claim against the inline copies of the stop, target 	PD		in scope	
+AP	A09-AP-02	`DEFAULT_TICK`'s comment ("only the fallback ... recovery paths, tests") against its expli	PD		in scope	
+AP	A09-AP-03	`round_to_tick`: the unvalidated, case-sensitive mode; non-finite inputs; no documented ex	PD		in scope	
+AP	A09-AP-04	`calc_sl_limit_price`'s "Always > 0" against sub-tick triggers; no upper bound on the offs	PD		in scope	
+AP	A09-AP-05	`marketable_limit_price`'s docstring, which omits the negative-buffer error, and the unche	PD		in scope	
+AP	A09-AP-06	`clamp_exit_into_band`: crossed edges in a narrow band; an unclamped price returned unsnap	PD		in scope	
+AP	A09-AP-07	`ClampResult`'s "cannot be silently ignored" claim against what freezing does	PD		in scope	
+AP	A09-AP-08	`_derive_prices`: the docstring omits three rejects; the gap buffer after the bounds and u	PD		in scope	
+AP	A09-AP-09	`_derive_target`: the guard tests size, not side; `tgt_pct` has no upper bound; on FCFS an	PD		in scope	
+AP	A09-AP-10	The two target formulas: the 2.0 ratio fallback, a FIXED_PCT strategy's fill-time ratio, t	PD		in scope	
+AP	A09-AP-11	The re-anchor: no deviation bound, no quote age, no re-check; the pullback strategies plac	PD		in scope	
+AP	A09-AP-12	Retest pricing: no strategy stop bounds; the silent band-edge fallback; the estimate again	PD		in scope	
+AP	A09-AP-13	The gate path: stored prices sized, reserved and placed without A09-side checks	PD		in scope	
+AP	A09-AP-14	Unrounded prices for sizing, reservation and target against the snapped order price	PD		in scope	
+AP	A09-AP-15	Non-finite inputs through every A09-side function	PD		in scope	
+AP	A09-AP-16	The alert's fixed "(LIMIT)" label on the retest path's MARKET entry	PD		in scope	
+AP	A09-AP-17	`screening/secondary_screener.py` imports the margin constant without another reference	PD		in scope	
+AP	A09-AP-18	Helper calls inside classes that no non-test code constructs	PD		in scope	
+AP	A09-AP-19	The double-prefixed status REJECTED_REJECTED_NO_ATR_DATA	PD		in scope	
+AP	A09-AP-20	The shadow tracker's third derivation, not reached under the committed wiring	PD		in scope	
+AP	A09-AP-21	Code-carried descriptions that the sizer's code does not match (the constraint list, the r	PS		in scope	
+AP	A09-AP-22	The registry's claim that the risk rung "cannot bind for any legal config" against two ari	PS		in scope	
+AP	A09-AP-23	The tick guard's strict float comparison with no tolerance: a one-tick stop computed from 	PS		in scope	
+AP	A09-AP-24	The input quantity guard tests the risk rung alone, before the minimum; the output guard c	PS		in scope	
+AP	A09-AP-25	The unwired live-margin branch (a 0.0 margin becomes leverage 1.0; no bound; the counter b	PS		in scope	
+AP	A09-AP-26	Size reporting: the stored binding constraint names the rung when the tier weight lowered 	PS		in scope	
+AP	A09-AP-27	Silent or unlabelled paths: the cache miss, the logless zero exits, `REJECTED_LOT_SKEW` an	PS		in scope	
+AP	A09-AP-28	Cross-part interfaces: the unbuffered capital rung against the buffered reservation; the s	PS		in scope	
+AP	A09-AP-29	Inputs not guarded by the sizer or the loader (only the flat-mode pair; unbounded tier wei	PS		in scope	
+AP	A09-AP-30	Inert or unused elements (the FIX-066 parameter, the COVER_ORDER and BRACKET_ORDER routes 	PS		in scope	
+AP	A09-AP-31	Comment claims not verified at runtime ("20 of 20", "three real CNC entries", "Rs10,587", 	PS		in scope	
+AP	A09-AP-32	Code-carried descriptions that the engine's code does not match (RE2, RE3, RE14, "takes NO	RE		in scope	
+AP	A09-AP-33	Book scope of the caps: the global open-position cap is not portfolio-wide for delivery en	RE		in scope	
+AP	A09-AP-34	Concurrency: no reservation term in the delivery branches; checks 9 and 10 and the directi	RE		in scope	
+AP	A09-AP-35	Units and thresholds: check 3 weaker than the reservation's buffered test; the sector cap 	RE		in scope	
+AP	A09-AP-36	Silent or permissive defaults and fallbacks (the switches' schema defaults, the sector-mod	RE		in scope	
+AP	A09-AP-37	Controls in observe or shadow mode at the committed files (the sector cap; the unrealized 	RE		in scope	
+AP	A09-AP-38	Failure routing and logging: engine exceptions recorded `PLACEMENT_FAILED`; `RISK_BROKER_E	RE		in scope	
+AP	A09-AP-39	The symbol-direction rule against A06 ET-05 and Ruling 2: on at the committed files, per b	RE		in scope	
+AP	A09-AP-40	Cross-part and cross-topic pointers (the strategy tag and the SL-M buffer, P04; the realiz	RE		in scope	
+AP	A09-AP-41	A topped-up reservation's chain (RESERVE, TOP_UP, COMMIT) replayed without the TOP_UP row 	FL		in scope	
+AP	A09-AP-42	The SL-M buffer: levied on every reservation; its named release has no caller; the key is 	FL		in scope	
+AP	A09-AP-43	The strategy tag lost on a top-up, a restore and a replay, against H-7's "no overlap and n	FL		in scope	
+AP	A09-AP-44	`reserve`'s validation: no positivity or upper bound, negative inputs ending in a hard kil	FL		in scope	
+AP	A09-AP-45	The result dataclasses' field comments against the failure returns; `ReleaseResult.reserva	FL		in scope	
+AP	A09-AP-46	`commit_to_used` single-shot per reservation: a commit for an absent record is treated as 	FL		in scope	
+AP	A09-AP-47	A negative commit excess beyond the bucket's slack ending in a per-bucket violation and a 	FL		in scope	
+AP	A09-AP-48	The restored record's intent derived from the bucket (COVER_ORDER or BRACKET_ORDER committ	FL		in scope	
+AP	A09-AP-49	`release_used`: the bucket from the caller's intent, unchecked against the commit; exit qu	FL		in scope	
+AP	A09-AP-50	The post-trade daily-loss limit taken on the current total; the callback (full EOD sequenc	FL		in scope	
+AP	A09-AP-51	Stated design against code: FM2 "before commit"; FM17 and "does not deduct broker costs"; 	FL		in scope	
+AP	A09-AP-52	Reservations held with no holder and no sweep, against the counts' "authoritative" claim	FL		in scope	
+AP	A09-AP-53	The placer treating a `ValueError` or `CapitalInvariantViolation` from the top-up as a fai	FL		in scope	
+AP	A09-AP-54	The unrealized MTM: one freshness stamp for the whole map; gross MTM beside a net realized	FL		in scope	
+AP	A09-AP-55	Dead code: `release_slm_buffer`, `_bucket_reserved`, `_bucket_used`, `remove_unrealized_mt	FL		in scope	
+AP	A09-AP-56	`resolve_bucket_allocation` ignoring `intraday_pct` on the enabled two-book branch; the su	FL		in scope	
+AP	A09-AP-57	Database I/O and the breach callback inside the capital lock	FL		in scope	
+AP	A09-AP-58	The standalone EOD script reading the latest `balance_after` as the total	FL		in scope	
+AP	A09-AP-59	A03 P-11 points (1) and (2): realized P&L missing from the day's sum after a CHECK1 stop; 	FL		in scope	
+AP	A09-AP-60	The intent sets held in two files and imported privately by a third	FL		in scope	
+AP	A09-AP-61	`reset_daily_pnl` and `get_snapshot` without the initialization guard	FL		in scope	
+AP	A09-AP-62	The live seed and the meaning of broker net: two legacy readings that cannot both hold; un	LR		in scope	
+AP	A09-AP-63	A zero funds read: no guard at the seed or at the sync; at the sync a zero, or the FIX-164	LR		in scope	
+AP	A09-AP-64	The drift ladder on the sync's delta: single-sample, absolute, sign discarded, no distinct	LR		in scope	
+AP	A09-AP-65	`main.py`'s 09:15 message and log use a delta that differs from the fund manager's by the 	LR		in scope	
+AP	A09-AP-66	The intraday bucket at a mid-day restart: the carry forced to 0.0 and the end-of-replay gu	LR		in scope	
+AP	A09-AP-67	The TOP_UP row skipped by the replay while the COMMIT excess includes it (from P04 point 1	LR	FL	in scope	
+AP	A09-AP-68	Replayed live records (RESERVE-only chains) against check 7's chain sum: a TOP_UP or a REL	LR	FL	in scope	
+AP	A09-AP-69	Partial closes invisible to the replay; the released slice back in `used` until the proces	LR		in scope	
+AP	A09-AP-70	The open-trade read's join: a trade with two ENTRY rows replayed twice	LR		in scope	
+AP	A09-AP-71	Anomalies never stop the boot; a skipped trade's later close deducts margin `used` does no	LR		in scope	
+AP	A09-AP-72	The write-ahead promise against what the replay re-applies; no row for the carry, Phase 2,	LR		in scope	
+AP	A09-AP-73	The invariant: per-bucket equality unreachable; global guards sum the buckets; P7a inert; 	LR		in scope	
+AP	A09-AP-74	Legacy texts against code: the sync's docstring ("NOT net of positions") against its body 	LR		in scope	
+AP	A09-AP-75	The overflow event always comes with an invariant violation (its tier changes little); the	LR		in scope	
+AP	A09-AP-76	The DH4 counter: events, not cycles; shared by three sources; reset by a NOISE event from 	LR		in scope	
+AP	A09-AP-77	The event's payload: no reservation, trade, bucket, unit or cause; five publishers with fo	LR		in scope	
+AP	A09-AP-78	Exceptions other than the invariant's in the replay take the generic boot route; a second 	LR		in scope	
+AP	A09-AP-79	The carry fields kept after a carried position closes, and their readers (the sync's bases	LR		in scope	
+AP	A09-AP-80	The boot message and banner show the seed, not the total after rehydrate	LR		in scope	
+AP	A09-AP-81	Unused code: `compute_tradable_balance`; `get_consecutive_cycles` (no non-test caller); `_	LR		in scope	
+AP	A09-AP-82	The boot order around the A08 threads, the startup reconcile and the replayed phantoms (A0	LR		in scope	
+AP	A09-AP-83	The lock held through the EOD checkpoint on the daily-loss route (A03 D-14, A09 side)	LR	FL	in scope	
+AP	A09-AP-84	The governor's stated lifetime against the code: a set never cleared; the cutoff's two job	GA		in scope	
+AP	A09-AP-85	The governor's measures: the `updated_at` day key; gross P&L; realised results only; the a	GA		in scope	
+AP	A09-AP-86	The governor's failure and edge handling: fail-open beyond database errors; a silent 12:00	GA		in scope	
+AP	A09-AP-87	The builder's `None` branch, not reached through the loader, against A01 W-23's record (A0	GA		in scope	
+AP	A09-AP-88	The allocator's texts against its code, and the configuration and comments that describe i	GA		in scope	
+AP	A09-AP-89	The shadow engine's texts against its code and wiring, and its behaviour if it were built	GA		in scope	
+AP	A09-AP-90	The capital-metrics populations of the governor, the allocator and the metrics script (gro	GA		in scope	
+AP	A09-AP-91	Records points: A03 H-10 item 3's method name; the effect registry's older line reference 	GA	XC	in scope	
+AP	A09-AP-92	Configuration and records points: the schema defaults that differ from committed values an	XC		in scope	
+U	A09-U-01	The production-effective value of every A09 key and strategy field, the deployed configura	PD	FL,GA,LR,PS,RE,XC	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-02	Whether any signal reached an ATR branch, a ZERO_SL, INVALID_DERIVED_PRICE, TGT_DISTANCE_T	PD		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-03	How often the re-anchor took the live price, how often it fell back, and the size of the d	PD	XC	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-04	Whether the allocator ran in shadow or enforce mode in production, and the delay between p	PD	PS	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-05	Whether a non-finite price ever reached `_derive_prices` or the sizer	PD		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-06	Whether rehydrated `gate_state` rows existed, so whether the gate path ever placed stored 	PD	XC	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-07	The instrument ticks met and how often the 0.05 fallback applied	PD		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-08	Whether the clamp's crossed-edge case or its half-tick `was_clamped` case occurred	PD		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-09	The production capital level, the lot sizes of the traded symbols and the distribution of 	PS		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-10	Whether the live-margin branch ran in any deployed build; whether delivery entries were si	PS		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-11	The change history of the A09 files' lines (when each FIX, BUG, NI, M-C and BL change ente	PS	GA,RE	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-12	Whether any telemetry count was lost to concurrent increments	PS		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-13	Whether a stored retest row can lack a tier	PS		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-14	The production distribution of the risk statuses and whether the engine's edge cases occur	RE		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-15	The runtime contents of `fm_ledger` and `orders` that the lifecycle and the replay depend 	LR	FL	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-16	Whether any reservation was left held with no holder, and for how long	FL		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-17	Whether a top-up occurred and was followed by a restart while its trade was open	FL		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-18	Whether a commit had a negative excess beyond its bucket's slack, and whether BL-4 ever fi	FL		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-19	Whether the post-trade daily-loss callback fired, and how long the lock was held	FL	LR	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-20	Whether two commit paths ran for one reservation, the adopted-entry path re-created a clos	FL		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-21	Whether the recompute fallback of `_committed_release_margin` was taken	FL		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-22	What the broker's equity `net` contains during the session (today's realized P&L, the bloc	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-23	Whether any boot was seeded with 0.0 and whether a 09:15 sync produced a drift event or a 	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-24	Whether any boot ended with `CapitalStateInconsistent` and exit 3, and from which cause	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-25	Whether check 7 published, the drift handler called the kill switch, or a bucket overflow 	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-26	Whether malformed broker funds data occurred	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-27	Whether a restart happened with a trade in EXITING	LR		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-28	Whether, when and for which strategies the governor paused or rejected; whether its alerts	GA		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-29	Whether closed rows had `updated_at` moved later, CLOSED_MANUAL rows existed, money fields	GA		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-30	Whether any deployed variant built `ShadowEngine` or `PerformanceAllocator`; whether `shad	GA	XC	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-31	The runtime figures that legacy documents give for A09 behaviour (pauses, rejections, "0 e	XC	GA,LR,RE	in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-32	Whether any signal's total fell on a rounding boundary that changed its tier and so its we	XC		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-33	The completeness of the intent-source collection and of the related-records check	XC		in scope (could not establish: carried as UNKNOWN unless evidence found)	
+U	A09-U-34	Whether any A09 file changed after the last recorded deployment, whether the processor's e	XC		in scope (could not establish: carried as UNKNOWN unless evidence found)	assigned by rule: rests on inventory statement INV-S10 (no part statement); the evidence that would settle it (history clone, A17 deployment records) is outside A09; expected to stay UNKNOWN
+Q	A09-Q-01	Capital metrics (focused question; Open Issues A07-06): your note of 24-Nov-2026 says "Cap	GA		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-02	Active reservations (focused question; A03 P-28): the ledger lookup by signal returns the 	FL	LR,XC	draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-03	The shadow engine and `shadow_trades` (focused question; A03 H-49): the index gives `capit	GA		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-04	The `PLACEMENT_FAILED` routing point (section 14): should the sizer-side and engine-side p	PS	RE	draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-05	When sizing or risk approval raises an exception (for example a sizer `ValueError` for an 	PS	PD,RE	draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-06	Margin source (A04 CS-07's Rama field: "which margin source sizing should use; A09's"): si	PS		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-07	The open-position cap: `max_open_positions` (5) counts every position and reservation of b	RE		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-08	Controls in observe and shadow mode: the sector cap logs only (`sector_cap_mode: observe`)	RE		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-09	The governor's pause: the pause is held in memory only, so a restart drops it; the alert s	GA		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-10	The target: the target sent with the order is fixed at signal time from the derived entry 	PD		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-11	The re-anchor: for strategies without pullback wait, entry and stop are re-derived from an	PD		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-12	The SL-M buffer: every reservation holds 5 % more than its margin, whatever the intent or 	FL		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-13	Capital at a mid-day restart: the live seed is broker net minus the day's realized P&L, an	LR		draft question; not asked before ChatGPT's AUDIT review	
+Q	A09-Q-14	The performance weighting: the configuration says `dynamic_by_winrate: true` and the boot 	GA	PS,XC	draft question; not asked before ChatGPT's AUDIT review	
+INH	A01 C22	owner row A01 RTR L305	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 C27	owner row A01 RTR L305	LR	FL	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 C29	owner row A01 RTR L305	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 C36d	owner row A01 RTR L305	PD	RE	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 B-22	owner row A01 RTR L305	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 M-11	owner row A01 RTR L305	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A01 M-28	owner row A01 RTR L305	PS	FL,LR	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A02 V-27	owner row A02 RTR L342	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A02 V-33	owner row A02 RTR L342	PS	FL,XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A02 K-06	owner row A02 RTR L342	PS	FL,XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A02 K-08	owner row A02 RTR L342	PS	FL,RE,XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A02 K-09	owner row A02 RTR L342	PS	GA,XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 D-14	owner row A03 RTR L406	LR	FL	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 H-04	owner row A03 RTR L406	FL	GA,LR	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 H-10	owner row A03 RTR L406	GA	FL	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 H-49	owner row A03 RTR L406	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-07	owner row A03 RTR L406	RE		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-11	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-12	owner row A03 RTR L406	RE	FL	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-13	owner row A03 RTR L406	RE		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-14	owner row A03 RTR L406	RE		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 P-28	owner row A03 RTR L406	FL	LR	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Q-06	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Q-18	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Q-19	owner row A03 RTR L406	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Q-42	owner row A03 RTR L406	RE		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Q-43	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 R-05	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 R-07	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 R-13	owner row A03 RTR L406	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 U-01	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 U-08	owner row A03 RTR L406	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A03 Z-01	owner row A03 RTR L406	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 OA-10	owner row A04 RTR L415	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 OA-36	owner row A04 RTR L415	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 RD-06	owner row A04 RTR L415	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 RD-10	owner row A04 RTR L415	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 CS-07	owner row A04 RTR L415	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 RL-16	owner row A04 RTR L415	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 CG-07	owner row A04 RTR L415	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 CG-12	owner row A04 RTR L415	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A04 CG-15	owner row A04 RTR L415	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A05 IN-09	owner row A05 RTR L467	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A05 IR-06	owner row A05 RTR L467	RE	XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A05 XC-04	owner row A05 RTR L467	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A05 XC-06	owner row A05 RTR L467	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 WA-06	owner row A06 RTR L532	XC	PD	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 WA-07	owner row A06 RTR L532	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 PQ-02	owner row A06 RTR L532	FL	XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 EV-03	owner row A06 RTR L532	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 EV-04	owner row A06 RTR L532	FL	LR	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 EV-05	owner row A06 RTR L532	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 EV-10	owner row A06 RTR L532	GA	RE	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 ET-03	owner row A06 RTR L532	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 ET-05	owner row A06 RTR L532	RE		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 ET-13	owner row A06 RTR L532	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A06 XA-01	owner row A06 RTR L532	RE	FL	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 SL-08	owner row A07 RTR L544	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 SL-09	owner row A07 RTR L544	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 SL-12	owner row A07 RTR L544	GA		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 SL-29	owner row A07 RTR L544	XC		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 SL-30	owner row A07 RTR L544	XC	GA	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 QS-01	owner row A07 RTR L544	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 QS-05	owner row A07 RTR L544	PS		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 HG-06	owner row A07 RTR L544	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 HG-07	owner row A07 RTR L544	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 HG-28	owner row A07 RTR L544	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 EG-01	owner row A07 RTR L544	XC	GA,PD	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 EG-24	owner row A07 RTR L544	PD	XC	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 RP-09	owner row A07 RTR L544	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 RP-16	owner row A07 RTR L544	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 RP-18	owner row A07 RTR L544	PD	RE	in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A07 XS-08	owner row A07 RTR L544	XC		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A08 RT-05	owner row A08 RTR L508	FL		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A08 RT-11	owner row A08 RTR L508	LR		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+INH	A08 RT-32	owner row A08 RTR L508	PD		in scope (A09 side only; ID/owner/class/treatment/status unchanged)	
+OIR	A01-12	OIR L219 (Owner)	LR		in scope (A09 side only; entry unchanged)	
+OIR	A03-12	OIR L901 (Owner)	FL	XC	in scope (A09 side only; entry unchanged)	
+OIR	A03-16	OIR L961 (Owner)	LR	FL	in scope (A09 side only; entry unchanged)	
+OIR	A03-17	OIR L976 (Owner)	GA	FL,XC	in scope (A09 side only; entry unchanged)	
+OIR	A03-32	OIR L1201 (Owner)	RE		in scope (A09 side only; entry unchanged)	
+OIR	A03-33	OIR L1216 (Owner)	RE		in scope (A09 side only; entry unchanged)	
+OIR	A03-44	OIR L1381 (Owner)	LR		in scope (A09 side only; entry unchanged)	
+OIR	A03-47	OIR L1426 (Owner)	LR		in scope (A09 side only; entry unchanged)	
+OIR	A04-20	OIR L1832 (Owner)	LR		in scope (A09 side only; entry unchanged)	
+OIR	A05-02	OIR L2179 (Owner)	PS		in scope (A09 side only; entry unchanged)	
+OIR	A05-47	OIR L2824 (Owner)	RE		in scope (A09 side only; entry unchanged)	
+OIR	A05-48	OIR L2839 (Owner)	XC	RE	in scope (A09 side only; entry unchanged)	
+OIR	A05-55	OIR L2944 (Owner)	GA		in scope (A09 side only; entry unchanged)	
+OIR	A06-02	OIR L3030 (Owner)	RE		in scope (A09 side only; entry unchanged)	
+OIR	A06-08	OIR L3120 (Owner)	GA		cite only (decided by Rama, D-38); entry unchanged	
+OIR	A06-09	OIR L3135 (Owner)	PD	XC	in scope (A09 side only; entry unchanged)	stays OPEN (D-44 P2); A09 records code facts only
+OIR	A07-03	OIR L3792 (Owner)	GA		in scope (A09 side only; entry unchanged)	
+OIR	A07-05	OIR L3822 (Owner)	GA		in scope (A09 side only; entry unchanged)	
+OIR	A07-06	OIR L3837 (Owner)	GA		in scope (A09 side only; entry unchanged)	
+OIR	A07-02	OIR L3777 (other field)	GA		cite only (A07's own entry; names A09 outside the Owner field for A07-33, A07-02 Owner names A07 only); entry unchanged	
+OIR	A07-21	OIR L4062 (other field)	PS	XC	in scope (A09 side only; entry unchanged)	
+OIR	A07-33	OIR L4242 (other field)	GA		cite only (A07's own entry; names A09 outside the Owner field for A07-33, A07-02 Owner names A07 only); entry unchanged	
+REL	A03 P-22	"A03; A09" (MATCH; A03 AUDIT L1778)	RE		related record (not handed off; A09 side recorded)	
+REL	A03 P-23	"A03; A09" (MATCH; L1779)	RE		related record (not handed off; A09 side recorded)	
+REL	A03 P-25	"A03; A09" (MATCH; L1781)	RE		related record (not handed off; A09 side recorded)	
+REL	A03 R-12	"A12, A09; A03 (storage format of the time stamps)" (ISSUE (latent); L2560-2572)	GA		related record (not handed off; A09 side recorded)	
+REL	A03 R-15	withdrawn; pointers only, not counted (L2599 onward)	GA		related record (not handed off; A09 side recorded)	
+REL	A06 EV-20	"A06; A09 (the lock); A03" (MATCH; A06 AUDIT L4919)	RE		related record (not handed off; A09 side recorded)	
+REL	A06 PQ-20	"Owner A06 (call sites); A01 (the class ...)" (MATCH; A06 AUDIT L3997)	GA		related record (not handed off; A09 side recorded)	
+REL	A02 K-49	"A09, A06, A10, A20" (MATCH (13); ISSUE K-08 for `price_drift_threshold`; A02 AU	RE	XC	related record (not handed off; A09 side recorded)	
+REL	A02 K-72	"A09" (MATCH (4); A02 AUDIT L2339; the display default handed to A15, L2383)	GA	XC	related record (not handed off; A09 side recorded)	
+REL	A02 L-12 (items 3 and 4)	"A02." (ISSUE; A02 AUDIT L366-387)	GA		related record (not handed off; A09 side recorded)	
+REL	A02 L-42	"A02" (MATCH; A02 AUDIT L524)	RE	XC	related record (not handed off; A09 side recorded)	
+REL	A02 F-20	"A02." (A02 AUDIT L1630)	RE		related record (not handed off; A09 side recorded)	
+REL	A02 F-41	"A20; A02 (values)" (MATCH; A02 AUDIT L1740)	RE		related record (not handed off; A09 side recorded)	
+REL	A07 SL-13	"A07 (the script); A03 and the writers' owners (the updates)." (A07 AUDIT L958)	GA		related record (not handed off; A09 side recorded)	
+REL	A07 IC-011 and XS-17	IC-011: OPEN QUESTION on the owner cells of A01 W-23, A01 S-53 and A04 CS-31 (A0	GA		related record (not handed off; A09 side recorded)	
+REL	A06-08 and D-38 (cite only)	Open Issues A06-08, Decision AGREED (D-38, reading (b)); its Owner field names A	GA		related record (not handed off; A09 side recorded)	
+REL	A01 R16	row L2263 of A01's question table: "Needed by A09 to classify C22's handed-off c	LR		related record (not handed off; A09 side recorded)	
+REL	A01 S-27	"A01 (call site); A09; A13" (row L520); MATCH, "A09 and A13 own the internals; B	PS	LR,RE	related record (not handed off; A09 side recorded)	
+REL	A01 W-08	"A01; A09, A12" (row L529)	LR		related record (not handed off; A09 side recorded)	
+REL	A01 W-23	"A01 (call site); A09, A07" (row L532); MATCH (L2006)	GA		related record (not handed off; A09 side recorded)	
+REL	A02 K-40	"NO MATCH PART: K-05 \	XC	PS,RE	related record (not handed off; A09 side recorded)	
+REL	A02 K-41	"NO MATCH PART: K-05 \	XC	PS,RE	related record (not handed off; A09 side recorded)	
+REL	A02 K-42	"NO MATCH PART: K-05 \	XC	PS,RE	related record (not handed off; A09 side recorded)	
+REL	A02 K-47	"MATCH (9), FACT; ISSUE K-07 (2), K-08 (`slm_margin_buffer_pct`), K-10 (`max_all	XC	FL,PD,PS	related record (not handed off; A09 side recorded)	
+REL	A02 K-48	"MATCH (12), FACT; ISSUE K-08 (2), K-09 (3) \	XC	PS	related record (not handed off; A09 side recorded)	
+REL	A02 K-71	"MATCH (4), FACT ... \	XC	LR	related record (not handed off; A09 side recorded)	
+REL	A03 H-03	"A03; A09 (`fm_ledger` meaning), A11 (slippage tables), A20 (pre-flight tables).	LR	FL	related record (not handed off; A09 side recorded)	
+REL	A03 H-30	"MATCH; FACT \	LR		related record (not handed off; A09 side recorded)	
+REL	A03 H-36	"MATCH; FACT \	FL		related record (not handed off; A09 side recorded)	
+REL	A03 P-05	"A03 (the setters); A11 (the retry manager); A12 (stuck-EXITING reader); A09 (go	GA		related record (not handed off; A09 side recorded)	
+REL	A03 P-09	"A03 (the joins); A10 (the multiplicity, P04-S212); A09, A12 (consumers)." (A03 	LR		related record (not handed off; A09 side recorded)	
+REL	A03 P-16, P-17, P-19, P-24	"MATCH; FACT \	RE		related record (not handed off; A09 side recorded)	
+REL	A03 R-32	"MATCH with a recorded conflict (replaced by the later source); FACT \	LR		related record (not handed off; A09 side recorded)	
+REL	A03 R-42	"MATCH; FACT \	LR	RE	related record (not handed off; A09 side recorded)	
+REL	A04 RD-27	"MATCH; FACT; UNKNOWN / NOT ESTABLISHED ... \	PS		related record (not handed off; A09 side recorded)	
+REL	A05 IN-15	"MATCH; FACT \	RE		related record (not handed off; A09 side recorded)	
+REL	A06 ET-06	"A06 (the throttle's admission order); A07 and A09 (the admission decisions befo	RE		related record (not handed off; A09 side recorded)	
+REL	A06 EV-06	"A06; A09 (the release)." (A06 AUDIT L4520)	FL		related record (not handed off; A09 side recorded)	
+REL	A06 EV-08	"A06 (the statuses the pipeline leaves); A12 ...; A03 (retention); A09, A10 and 	FL	LR	related record (not handed off; A09 side recorded)	
+REL	A06 EV-22	"MATCH ... Owner A06; A04 (RD-14 ...); A09 (the re-anchor decision)" (row L4921)	PD		related record (not handed off; A09 side recorded)	
+REL	A07 HG-22	"A07 (the rule); A05 (the reference data the quote carries); A09 (the margin con	PD		related record (not handed off; A09 side recorded)	
+REL	A07 HG-26	"MATCH ... Owner A07; A09 (the margin constant)" (row L2987)	PD		related record (not handed off; A09 side recorded)	
+REL	A07 HG-27	"MATCH ... Owner A07; A06 (...). That the unchecked price reaches A09's and A10'	PD		related record (not handed off; A09 side recorded)	
+REL	A07 QS-17	"MATCH; FACT. Owner A07; A09 (the multiplier)" (row L2509)	PS		related record (not handed off; A09 side recorded)	
+REL	A07 RP-04	"A06 (ET-06; the throttle); A07 (...); A09 (the admission decisions after screen	RE		related record (not handed off; A09 side recorded)	
+REL	A07 RP-11	"A02 (the configuration); A07 (its readers); A01, A06, A09, A18 (their keys)." (	XC		related record (not handed off; A09 side recorded)	
+REL	A07 RP-12	"A07; A06, A08, A09, A10 (their steps of each path)." (A07 AUDIT L3709)	PD	XC	related record (not handed off; A09 side recorded)	
+REL	A07 RP-14	"A06 (the claim); A07 (no guard of its own, as designed); A09" (row L3734)	RE	FL	related record (not handed off; A09 side recorded)	
+REL	A07 RP-21	MATCH (row L3741): "the stages added later (the per-strategy window, the governo	XC	PD	related record (not handed off; A09 side recorded)	
+REL	A07 SX-17	"A07 (the executor); A06 (...); A09 (admission decisions after screening)." (A07	RE		related record (not handed off; A09 side recorded)	
+REL	A07 SX-30	"MATCH. Owner A07; A09 (the decisions not taken here)" (row L2118)	XC		context only (owner: "MATCH. Owner A07; A09 (the decisions not taken here)" (row )	
+REL	A08 RT-19	"A08 (...); A06 and A07 (...); A03 (...); A09 and A10 (sizing, placement and the	PD		related record (not handed off; A09 side recorded)	
+REL	A01 S-07	L1293: "crash recovery is done scenario-independently by the startup reconcile a	LR		related record (not handed off; A09 side recorded)	
+REL	A02 T-26	row L1273: "the inverted SL arithmetic is the consumer's (`signal_processor.py` 	PD		related record (not handed off; A09 side recorded)	
+REL	A03 R-02	L2429: "a lost race would leave a held position recorded CANCELLED or FAILED (th	FL	LR	related record (not handed off; A09 side recorded)	
+REL	A04 CS-05	L3089: "which reservation, if any, is then released is A06's and A09's to establ	FL		related record (not handed off; A09 side recorded)	
+REL	A06 EV-11	L4743: "only the later admission checks (A09's) could stop a second order"	RE	FL	related record (not handed off; A09 side recorded)	
+REL	A06 EV-19	row L4918: "strategy control (A07), per-strategy window (A01), governor (A09), e	XC	RE	related record (not handed off; A09 side recorded)	
+REL	A06 PQ-08	L3922: "the lot size it passes to the sizer is `strategy_obj.lot_size` (L1119; t	PS	XC	related record (not handed off; A09 side recorded)	
+REL	A07 QS-04	L2369: "the tier's sizing effect is A09's"; also the Audit Findings Register (L1	XC		related record (not handed off; A09 side recorded)	
+REL	A07 RP-01	L3561: "after a pass, A06's and A09's later statuses"	XC		context only (owner: L3561: "after a pass, A06's and A09's later statuses")	
+REL	A07 SR-19	L1607: "the heartbeat, then A09's `_derive_prices`"	PD		related record (not handed off; A09 side recorded)	
+REL	A08 XW-07	L3237: records observation that lists A07 EG-01's Owner as naming A09	XC		context only (owner: L3237: records observation that lists A07 EG-01's Owner as n)	
+REL	A07 focused question Q15	L487 (section 2.6, "By focused question (Q1 to Q26)", L467): "The exact decision	XC		context only (owner: L487 (section 2.6, "By focused question (Q1 to Q26)", L467):)	
+REL	A07 focused question Q18	L490: "... the handoff to A09"	XC		context only (owner: L490: "... the handoff to A09")	
+REL	A07-SP-162	L288, repeated L3534: "the multiplier is A09's"	XC		context only (owner: L288, repeated L3534: "the multiplier is A09's")	
+REL	A07-SP-167	L293, repeated L3539: "a placement constraint A09 or A10 owns"	XC		context only (owner: L293, repeated L3539: "a placement constraint A09 or A10 own)	

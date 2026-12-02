@@ -163,3 +163,44 @@
 - **Minor omission (point 1):** STUDY section 1.8 records that the commits after the last recorded deployment change two files under `orders/`, one named (`orders/mis_autosquareoff.py`) and one not named; whether that file is `orders/price_math.py` is not established. Suggested addition to point 1, after "whether any production file differed from the committed text": «(STUDY section 1.8: one of the two `orders/` files changed after the last recorded deployment is not named in the records, so whether the deployed `orders/price_math.py` was the baseline's text is not established)».
 - **Boundary:** each point names the owners of the evidence; no other topic's runtime is classified.
 
+### 2.3 Block 3: PD-17 to PD-24
+
+#### PD-17 — CORRECTED (records observation, not counted; one discrepancy to add)
+
+- **Re-read:** record 01 (`doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/01_SYSTEM_OVERVIEW.md`) L121; record 02 (`02_REPOSITORY_AND_FILE_MAP.md`) L952, L1959 to L1972, at algocore_system `14c9eaf`. Discrepancies (1) and (2) and the "no discrepancy" paragraph hold as written (L1968, L1970, L1972; the cited baseline lines L146 to L332 coincide).
+- **Addition (exact text).** After discrepancy (2), add: «(3) Record 02 L1963 states that the module "is the single source of truth for tick rounding and every SL/TGT/exit price formula used across the order stack": the processor writes its own stop and target formulas, the kill switch its own marketable-exit formula (PD-01), and the adapter snaps every submitted price with the slippage engine's helpers, not `round_to_tick` (PD-21; A04 CG-12, unchanged), so the statement reproduces the docstring's claim that PD-01 finds unmet.» Reason: the record repeats as fact a claim the code contradicts; Document 08, section 9 asks for such discrepancies to be recorded.
+- **Nature:** remains a records observation (not counted); no technical record changes.
+
+#### PD-18 — CONFIRMED (MATCH)
+
+- **Re-read:** PM L60 to L76; the only non-test caller, `orders/order_placer.py` L356 inside the tolerance function L329 to L361 (the `flat_tiers` branch; committed mode `sl_fraction`, `config/system_config.yaml` L670; `hard_max_slippage_rs` applied in every mode, L361). Re-computed: price 100 with tiers (100, 1) and (200, 2) returns 2; a NaN price returns the default. IS-514 CONFIRMED by the half (b) check. Supported as MATCH; the caller's mode is A10's (handoff row A10, L396).
+
+#### PD-19 — CONFIRMED (MATCH)
+
+- **Re-read:** PM L84 to L116, L220 to L252; `orders/cnc_gtt.py` L98 (`place_for_fill`), L112 to L118; `main.py` L3027 to L3030; `orders/shadow_tracker.py` L830, L855; `orders/order_placer.py` L2715, L2872, L3166, L3565, L4389. IS-510 (as corrected), IS-515, IS-520 CONFIRMED. The formulas, the GTT helper's three refusals (its "Raises" complete, L240 to L241) and its directional rounding are as stated. Supported as MATCH; guards left to callers, as stated.
+
+#### PD-20 — CONFIRMED, with three minor points (MATCH, A09 side)
+
+- **Re-read:** PM L119 to L124, L156 to L159; `config/system_config.yaml` L203 to L206; `main.py` L2246 to L2251 (kill switch), L3018 to L3022 (limit protocol), L3027 to L3030 (GTT), L3080 to L3086 (placer), L3824 to L3831 (structure exit); every non-test use of the two constants (search). The FACTs hold; "Mirrors" holds by value; the constants are used instead of the keys at the A11 and A12 sites named.
+- **Intent sources re-read:** IS-516, IS-518 (CONFIRMED), IS-025 (as corrected: the buffer's intent established by A02's reading, the stop-loss offset's not), IS-105, RS-19. Cited rightly.
+- **Minor points.** (1) Method step 3 (every place defaulted): the code path does not list the constructor defaults `orders/order_placer.py` L593 (`emergency_exit_buffer_pct = EMERGENCY_EXIT_BUFFER_PCT`), `orders/order_protocol_limit.py` L157, `orders/structure_exit_manager.py` L111 (`sl_limit_offset_pct = DEFAULT_SL_LIMIT_OFFSET_PCT`), `orders/breakeven_manager.py` L80 and `orders/sl_breach_monitor.py` L51; `main.py` passes the configured key to the first three (L3084, L3021, L3829 to L3830) and builds neither of the last two (PD-28). Suggested addition to the code path: «constructor defaults `orders/order_placer.py` L593, `orders/order_protocol_limit.py` L157, `orders/structure_exit_manager.py` L111, `orders/breakeven_manager.py` L80, `orders/sl_breach_monitor.py` L51 (overridden by `main.py` where the class is built; the last two not built)». (2) `main.py` L3829 to L3830 passes `getattr(app_config.system.capital, "sl_limit_offset_pct", 0.005)`, a third copy of the 0.005 value as a literal default in A01's wiring (unreached while the loader field exists, L346); suggested addition to section 5, A01 row: «the literal default 0.005 in `getattr(..., "sl_limit_offset_pct", 0.005)` at `main.py` L3829 to L3830 (PD-20)». (3) For the lead (no change proposed): PD-02 (ISSUE) and PD-20 (MATCH) treat similar caller facts differently; the distinction holds — PD-02's comment states where the constant is used ("only the fallback when a caller has no cache wired"), which the live calls contradict, while PD-20's comment states that the value can be overridden, which holds at the helper; the callers' bypass is A02 K-07's ISSUE (unchanged).
+- **MATCH supported** (A09 side); the handoffs to A02, A11 and A12 (section 5) name the right owners.
+
+#### PD-21 — CONFIRMED (MATCH, A09 side)
+
+- **Re-read:** PM L30 to L57; `broker/slippage_engine.py` L147 to L186 (the same Decimal expression with ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP); the tick sources (`broker/zerodha_adapter.py` L1383 to L1407; the five tick resolvers named under PD-02; `orders/cnc_gtt.py` L229 to L234), each returning a positive tick. Re-computed: 100.175 gives 100.2 on its decimal text, 100.15 on its binary value. IS-513 and IS-027 (as corrected) cited rightly. Supported; A04 CG-12 unchanged.
+
+#### PD-22 — CONFIRMED, with one consequential precision (MATCH, A09 side)
+
+- **Re-read:** PM L255 to L256, L293; `screening/hard_gate.py` L26 to L29, L58 to L64, L84 to L86; `screening/secondary_screener.py` L21 to L28 (import only); A10's three clamp calls (no margin argument). IS-521 CONFIRMED; IS-031 and IS-106 (as corrected and as added) cited rightly; A07 HG-26, HG-28 and RP-16 quoted unchanged. The lead's note 5: the A09-side MATCH for A09-AP-17 is supported (one constant, read by the pre-fill rule at `screening/hard_gate.py` L85 and the clamp's default at PM L293; the unused screener import is A07 SR-10's).
+- **Precision (follows PD-06's correction (e)):** replace "the crossed edges in a band of ratio at most 1.0408 are PD-06's" by «the crossed edges in a band of ratio at most about 1.0408 (slightly above it too, through the directional snapping) are PD-06's».
+
+#### PD-23 — CONFIRMED, with one minor precision (MATCH)
+
+- **Re-read:** PROC L1015 to L1030, L1748 to L1753, L1775, L1781 to L1784, L1836 to L1839, L1112 to L1121, L1371 to L1380; `strategies/schema.py` L24, L143 to L150; `docs/locked_decisions.yaml` L2690 to L2698 (S7: "SL math is inverted in position_sizer (PS10)"). IS-036, IS-530 (as corrected) and IC-514 (CONFIRMED) cited rightly; A07 RP-18, SR-19 and A02 T-26 quoted unchanged. Supported.
+- **Minor precision:** "the tier and the score go to the sizer (L1112 to L1121) and the alert (L1371 to L1380)" — the sizer receives the tier (L1118) and the alert the score (L1374); both also reach the V3 build (L1138 to L1141), the allocator's candidate (L1154 to L1168) and the evidence record (L1430 to L1431). Suggested text: «the tier goes to the sizer (L1118) and the score to the alert (L1374); both also reach the V3 build, the allocator's candidate and the evidence record (L1138 to L1168, L1430 to L1431), none of them the derivation (P01-S147)».
+
+#### PD-24 — CONFIRMED (MATCH, A09 side; facts, not a confirmation of A02 T-12 or A02-03)
+
+- **Re-read:** PROC L1801 to L1835, L1913 to L1953, L177 to L178, L222 to L225; `main.py` L3593 to L3594 (the configured `atr_fallback_mode` and `tgt_min_pct` passed); `core/config_loader.py` L569 to L575 (`Literal["WARN", "HALT"] = "WARN"`; `tgt_min_pct` 0.003); `config/system_config.yaml` L348 (`tgt_min_pct: 0.003`; no `atr_fallback_mode`); the sixteen strategy files (no ATR method; the positional files' 0.002 offset, 0.02 stop, ratio 1.5, giving the stated ×0.998, ×0.98 and ×1.03). IS-020, IS-524, IS-526, IS-529 to IS-533, IS-563, IC-505 cited rightly (IS-530 as corrected). D-44 P2 respected (A06-09 OPEN, not re-asked). Supported.
+

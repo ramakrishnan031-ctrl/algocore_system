@@ -16,3 +16,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 15:38 IST | CHECKER | check header and section 1 (scope and method; clone checks 15:38 IST) | A09_AUDIT_PD_CHECK.md | section 2 block 1 (PD-01 to PD-08)
 02-Dec-2026 15:52 IST | CHECKER | section 2 block 1 (PD-01 to PD-08 verdicts) | A09_AUDIT_PD_CHECK.md | block 2 (PD-09 to PD-16)
 02-Dec-2026 16:04 IST | CHECKER | section 2 block 2 (PD-09 to PD-16 verdicts) | A09_AUDIT_PD_CHECK.md | block 3 (PD-17 to PD-24)
+02-Dec-2026 16:07 IST | CHECKER | section 2 block 3 (PD-17 to PD-24 verdicts) | A09_AUDIT_PD_CHECK.md | block 4 (PD-25 to PD-31), then dispositions by script, handoffs, omissions, totals

@@ -13,3 +13,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 17:42 IST | WRITER | final script checks (56 of 56 items disposed once; FL-01 to FL-33 contiguous, each defined once; ISSUE 19, UNKNOWN 2, MATCH 11, records observation 1; intent-source list matches the citations); section 1 re-read list completed; continuation marker removed; draft complete | A09_AUDIT_FL_DRAFT.md | hand-back to the lead
 02-Dec-2026 17:55 IST | CHECKER | header, sections 1 and 2 (script check 56 of 56), block 1 (FL-01 to FL-08 verdicts) | A09_AUDIT_FL_CHECK.md | block 2 (FL-09 to FL-16)
 02-Dec-2026 18:03 IST | CHECKER | block 2 (FL-09 to FL-16 verdicts; lead notes 3 and 4 tested) | A09_AUDIT_FL_CHECK.md | block 3 (FL-17 to FL-22)
+02-Dec-2026 18:12 IST | CHECKER | block 3 (FL-17 to FL-22 verdicts; lead note 2) | A09_AUDIT_FL_CHECK.md | block 4 (FL-23 to FL-33; draft sections 5 to 9)

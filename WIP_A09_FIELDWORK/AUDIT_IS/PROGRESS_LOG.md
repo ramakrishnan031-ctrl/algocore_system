@@ -6,3 +6,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 02-Dec-2026 12:07 IST | WRITER-A | header and section 1 (scope and method) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.1 (all areas)
 02-Dec-2026 12:10 IST | WRITER-A | section 2.1 (all areas; IS-001 to IS-019) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.2 (price derivation)
 02-Dec-2026 12:14 IST | WRITER-B | Section 2.3 (position sizer, IS-543..565) | A09_AUDIT_INTENT_SOURCES_B_LEGACY_DRAFT.md | section 2.4 risk engine and processor rules
+02-Dec-2026 12:14 IST | WRITER-A | section 2.2 (price derivation; IS-020 to IS-037) | A09_AUDIT_INTENT_SOURCES_A_PROJECT_RECORDS_DRAFT.md | section 2.3 (sizing)

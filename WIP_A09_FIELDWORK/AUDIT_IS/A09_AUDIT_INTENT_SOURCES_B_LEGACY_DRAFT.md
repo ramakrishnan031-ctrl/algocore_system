@@ -443,3 +443,27 @@ Every runtime statement in a source cited here is UNKNOWN / NOT ESTABLISHED as a
 ### 6.5 Clone check after the work
 
 (Recorded at the end of the work.)
+
+## 7. Open points for the lead
+
+### 7.1 Points for the checker and the assembly (nothing decided)
+
+- **ISB-P1 (dating).** The legacy clone is shallow (section 1.1): no row is dated by its introducing commit, and the "Later" column of section 3 compares only the dates the sources give. Where an approved record dated a source while the history was available, that date is used and named. A09-U-11 stays unsettled.
+- **ISB-P2 (the invariant's form).** LOCKED INV7 (L1661 to L1674) makes the fund manager's degenerate call (the total identity with `pnl=0`) a locked decision of 2026-04-14, beside the anchored form of SPEC, LOCKED G3, P7a and INV2 of the same date (IC-509), the profit timing (IC-528) and a second meaning of "INV7" (IC-532); the q9 batch-3 record reads the two forms as different quantities (IS-640). None is chosen here; A09-AP-73 rests on all of them.
+- **ISB-P3 (the symbol-direction rule).** IC-520 sets the legacy Ruling 2 record and its verification against the switch's "TURNED ON by Rama" comment and TICK 2. A06 ET-05 already holds the intended rule OPEN FOR RAMA and is unchanged; the project's records of Rama's statements govern (A06 RS-12); nothing is re-asked.
+- **ISB-P4 (own search).** CD-529 (no 80 % warning of the daily trade cap) rests on this half's pattern search only (its terms are in the row); CD-504's last sentence is this half's own reading, not a STUDY statement.
+- **ISB-P5 (attributions).** Section 5's legacy attributions to Rama were not checked against the project records; that is half (a)'s and the assembly's.
+- **ISB-P6 (other topics' files).** Passages in other topics' files are cited only for what they state about A09 objects (D-44 P5): A10's fill-time target comment (IC-507) and drift comment (CD-535), A12's reconciler G3 docstring (IC-501), A15's dashboard texts (IC-522, IC-529), A18's allocator comment (IC-534), A03's ledger texts (IC-530, CD-537, CD-539, CD-540), A01's boot texts (IC-516, CD-543), A02's configuration and loader texts throughout. No receiving-side behaviour was examined.
+- **ISB-P7 (IC or CD).** A matter is in section 3 only where another legacy source states a different intent, and in section 4 where only the code contradicts the source (the A08 rule). Two matters first drafted as CD rows were moved to section 3 before section 4 was written (IC-525, IC-526). IC-517 sets a design note's description of the floor against two tests' expectations, neither a plain statement of intent (its row gives an INTERPRETATION); IC-536 and CD-540 now cite the q9 batch-5 record's judgement that the replay's narrower scope is deliberate (IS-639); the checker may judge whether either belongs in the other section.
+- **ISB-P8 (rows added at the end).** IS-637 to IS-641 were added after sections 3 and 4 were first written (section 2.9), with cross-references in IC-509, IC-517, IC-524, IC-525, IC-528, IC-536, CD-518 and CD-540; section 2.3's search of the seven sizing notes had given two of them no row.
+- **ISB-P9 (search limits).** Section 6.3: the pre-live audit report, the other dated audits, the crash-test, campaign and handoff documents, most q9 records, most of the 90 test files that touch A09 code and the long lines of PATHS and SMAP were not read in full; an unread passage may state intent.
+- **ISB-P10 (records unchanged).** No inherited record's ID, owner, classification, treatment or status is changed by any row: A06-09 stays OPEN; A07 IC-011 is not closed; A03 H-49's ownership is not decided (A09-Q-03 asks it; CD-547 records only the shadow engine's texts); A01-12 and A08-29 are not re-asked (IC-531 and the drift rows cite A01-12 unchanged).
+
+### 7.2 Possible additions to the STUDY's draft questions (ISB-R1 to ISB-R4; candidates for the lead; nothing has been put to Rama)
+
+Each would be a history question about intent, answerable OPEN; each rests on a conflict between legacy sources that no code fact can settle.
+
+- **ISB-R1 (IC-509, IC-528, IC-532; A09-AP-73).** Which capital identity and which timing of realized profits were intended: the anchored form, profits usable only from T+1 (SPEC, LOCKED G3, P7a, INV2, M23), or the total identity with profits credited at once (LOCKED INV7, M15 FM5, the fund manager)?
+- **ISB-R2 (IC-513; A09-U-10, A09-AP-29, A09-AP-33).** Was the delivery (CNC) book meant to trade at the baseline, as the 22 and 23-Aug comments say, or to stay dormant, as the earlier gap map, system map and guide say?
+- **ISB-R3 (IC-527; A09-AP-73).** Was the invariant tolerance meant to be 0.01 (the module, M15, M23, LOCKED INV2) or 1.0 rupee (FIX-113)?
+- **ISB-R4 (IC-521, IC-535, IC-506; A09-U-01).** Were the committed values intended where the legacy sources differ: `max_open_positions` 5 against LOCKED Q1's 10; the daily-loss limit 0.03 against the TEMP tracker's production 0.05; the reward-to-risk 1.5 in all sixteen files against LOCKED S3 and S13 (2.0; 2.5 and 1.5 for the gap strategies)? A02's Open Issues entry A02-03 already asks the positional methods (IC-505) and is not repeated.

@@ -87,3 +87,33 @@
 | IS-548 | CONFIRMED | PSZ L108 to L133, L245 to L252, L254 to L306 | — |
 | IS-549 | CONFIRMED | PSZ L139 to L177; `tests/unit/test_ni5_position_sizer_policy_required.py` L77, L94, L105, L132 | — |
 | IS-550 | CONFIRMED | PSZ L216 to L225; `docs/trading_system_project_specific_rules.md` L133 to L138; LOCKED PR10 L1385 to L1390 | — |
+
+### 2.3 Block 3: IS-551 to IS-575
+
+| Row | Verdict | Checked at `970aabf` | Correction or note |
+|---|---|---|---|
+| IS-551 | CONFIRMED | PSZ L361 to L384; SYSCFG L244 to L259; `tests/unit/test_position_sizer_delivery_contract.py` L65, L77; `tests/unit/test_ni19_segment_split_is_partial_by_design.py` L48, L56; `tests/unit/test_delivery_config_independence.py` L338, L357, L536 | — |
+| IS-552 | CONFIRMED | LOCKED S7 L2690 to L2698; PSZ L21, L341 to L353; M16 L105 to L109 | — |
+| IS-553 | CORRECTED | PSZ L386 to L423; `config/expected_managers.yaml` L1 to L4, L233 to L239; `docs/design/sizing/current_sizing_chain_06aug2026.md` L134 to L136 | Date: "the registry entry IA-P3-02" is a tag, not a date; the registry gives its own ("Frozen 01-Aug-2026 against deployed code 297b587", L4). Corrected Date cell: "FIX-072 (no date); the registry frozen 01-Aug-2026 (L4; entry tag IA-P3-02); the note 06-Aug-2026". Quotations exact. |
+| IS-554 | CONFIRMED | PSZ L426 to L428, L459 to L460, L641 to L655; SYSCFG L229 to L230 | — |
+| IS-555 | CONFIRMED | PSZ L489 to L492; `tests/unit/test_fix066_entry_offset_margin.py` L88, L167, L226 | — |
+| IS-556 | CONFIRMED | PSZ L502 to L512; `config/expected_managers.yaml` L226 to L232; `docs/audit/effect_verification_contract_01aug2026.md` L164; `tests/integration/test_q9_sizing_floors_caps_wired.py` L357 to L363 | — |
+| IS-557 | CONFIRMED | PSZ L541 to L564, L602 to L615, L621 to L628; `tests/unit/test_mc6_zero_multiplier_skip.py` L64, L145; `tests/unit/test_fix133_dynamic_sizing.py` L92; `tests/unit/test_ni18_constraint_reports_multiplier.py` L61, L91; `tests/integration/test_q9_sizing_floors_caps_wired.py` L607, L645, L804 | — |
+| IS-558 | CONFIRMED | PSZ L686 to L687, L707 to L720; SYSCFG L228, L231 to L236; CFGGUIDE L112 to L124 | — |
+| IS-559 | CONFIRMED | PSZ L307 to L313 | — |
+| IS-560 | CONFIRMED | PSZ L813 to L820; `tests/unit/test_position_sizer.py` L454, L509, L551, L565 | — |
+| IS-561 | CONFIRMED | CFGGUIDE L95 to L110, L149 to L155; SYSCFG L219 to L243 | — |
+| IS-562 | CONFIRMED | `current_sizing_chain_06aug2026.md` L1 to L5, L126 to L132, L196 to L213, L217 to L230, L241 to L256; `config_surface_review_06aug2026.md` L3 to L7; `tier_multiplier_measurement_06aug2026.md` L1 to L17, L56 to L71 | Note for IC-517: the tier measurement note (L16 to L17) records that every FIX-133 lift is "modifier-induced, never cap-induced" and holds "structurally" — a third legacy account on IC-517's question (section 2.6, IC-517). |
+| IS-563 | CONFIRMED | `docs/v3/V3_STEP5_RISK_SIZING_GAPMAP.md` L3 to L5, L13 to L24, L28, L32 to L37, L57 to L60 | — |
+| IS-564 | CONFIRMED | `docs/audit/q9_batch4_sizing_floors_caps_18jul2026.md` L1 to L29 | — |
+| IS-565 | CORRECTED | `tests/unit/test_position_sizer.py` (names L144 to L1062); `tests/unit/test_diary4_tier_multiplier.py` L63, L70, L119, L148; `tests/integration/test_q9_sizing_floors_caps_wired.py` L874, L924, L937 | Not supported in part: "the ValueError cases (entry 0, stop equal to entry, intent, tier, lot, side)". The stop-equal-to-entry test is `test_sl_equals_entry_returns_failure` (L629; its docstring: "MED #8 / FIX-041: sl_price == entry_price -> SizingResult failure, no ValueError"; constraint `INVALID_SL_DISTANCE`, L634). Corrected text: "the ValueError cases (entry 0, intent, tier, lot, side: L618, L640, L651, L662, L673); a stop equal to the entry "returns failure" (L629)". Bears on also IC-538 (proposed, section 4). |
+| IS-566 | CONFIRMED | RENG L1 to L56 | — |
+| IS-567 | CONFIRMED | M17 L1 to L65, L95 to L185, L198 to L223 | — |
+| IS-568 | CONFIRMED | M17 L67 to L93; MP01 L1, L371 to L392, L426 to L431; RUL L1 to L31, L69, L123 to L131, L392 to L397, L705 to L744 | Note: the verbatim sentence "One symbol may have only ONE SIMULTANEOUS OPEN position …" is MP01 L375's (M17 L71 has it in lower case); RUL L123 says "GATES 2 AND 3 ALREADY IMPLEMENT RULING 2" — the row's "checks 9 and 10" is the right mapping (RUL L719 to L720: gate 2 `CONTRARY_POSITION`, gate 3 `DUPLICATE_SYMBOL`). |
+| IS-569 | CONFIRMED | PROC L781 to L800, L802 to L864; SYSCFG L285 to L302; CFGLOADER L778 to L784; RENG L175 to L180; `docs/audit/senco_double_entry_27jul2026.md` L1 to L13 | — |
+| IS-570 | CONFIRMED | `tests/unit/test_one_trade_per_symbol_direction.py` L84, L98, L110, L137, L152, L181, L209, L221; `tests/unit/test_tick2_pipeline_scoped_daily_gate.py` L102, L110, L139, L148, L181, L198, L227 | — |
+| IS-571 | CONFIRMED | PROC L745 to L760, L1289 to L1312 | — |
+| IS-572 | CONFIRMED | `tests/unit/test_h7_strategy_cap_toctou.py` L103, L179, L194, L202, L213, L226 | — |
+| IS-573 | CONFIRMED | RENG L543 to L563, L572 to L604, L620 to L651; SYSCFG L261 to L284; CFGLOADER L747 to L777; CFGGUIDE L126 to L133 | Note for CD-536: RENG L591 to L597 (FIX-185) carries the same "no overlap and no gap" partition claim as FMGR L1579 to L1587 (section 2.8, CD-536). |
+| IS-574 | CONFIRMED | LOCKED Q1 L187 to L193, P4 L270 to L277, P5 L278 to L284 | Note for CD-529: P5 applies "Same enforcement as P4" to `max_open_positions` as well (L280). |
+| IS-575 | CONFIRMED | RENG L345 to L350, L673 to L675, L805 to L812; CFGGUIDE L141 to L147; SYSCFG L315; `docs/audit/consecutive_losses_gate_wired_19jul2026.md` L1 to L22; `ops_dashboard/docs/G2a_capacity_inventory.md` L55 | — |

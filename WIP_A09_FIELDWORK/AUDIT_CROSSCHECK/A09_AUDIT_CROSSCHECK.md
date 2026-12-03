@@ -76,7 +76,7 @@
 - **Part records:** every PD, PS, RE, FL, LR, GA and XC ID cited in the fourteen files is defined (script: 0 undefined). **Manifest items:** every A09-AP, A09-U and A09-Q ID cited exists in the manifest (0 undefined).
 - **STUDY statements:** every P0n-Snnn ID cited exists in the A09 STUDY or its evidence files (965 IDs found there), except P03-S280 (PS DRAFT, labelled "(A04's statement ID)") and P03-S278 (PS CHECK, the PS-15 replacement text, unlabelled); both are A04's STUDY statements (A04 AUDIT L2581, L2583). PROPOSED (assembly, PS-15): write «A04 P03-S278».
 - **Intent-source rows:** every A09 IS, IC, RS and CD number cited resolves to a row of half (a), half (b) or their CHECKs (417 rows: IS-001 to IS-109, IS-501 to IS-641, IS-650 to IS-659; IC-001 to IC-010, IC-501 to IC-542; RS-01 to RS-38, RS-501 to RS-518; CD-501 to CD-549). The other numbers cited are other topics' rows, each written with its topic and found in that topic's folder (A01 IC-29, IC-44, IC-51, IC-52; A02 IC-19, IS-146, RS-13 to RS-15; A04 IS-33, IS-34, IS-113; A05 IS-177; A06 IS-84, IS-116, CD-12, CD-32; A07 IC-011, IS-964).
-- **Earlier topics' record IDs** (the form «A0n XX-nn»): each found in its topic's folder at 14c9eaf (script; a presence test). **Section-9 row references:** each points to an existing row (PD 7 rows, PS 8, RE 8, GA 17, XC 6; FL and LR cite none by number).
+- **Earlier topics' record IDs** (the form «A0n XX-nn»): each found in its topic's folder at 14c9eaf (script; a presence test). **One ID collision:** part XC's own records XC-04 and XC-06 share their IDs with A05's records XC-04 and XC-06; PD writes "A05 XC-04" nine times and a bare "XC-04" six times, GA "A05 XC-06" twelve times and a bare "XC-06" five times (PD DRAFT L17, L87, L153, L392, PD CHECK L35; GA DRAFT L13, L68, L79, L197); every bare use means A05's record in its context ("XC-04 keeps A05's record"; "the A05 AUDIT XC-06 record"), and GA was written before part XC existed. PROPOSED (assembly): write the topic prefix on every other topic's ID («A05 XC-04», «A05 XC-06»), and, if the assembled AUDIT keeps the part prefixes, choose for part XC's records an ID form that cannot be read as A05's. **Section-9 row references:** each points to an existing row (PD 7 rows, PS 8, RE 8, GA 17, XC 6; FL and LR cite none by number).
 
 ### A8. All Document 04 section 5.4 fields present — PASS, with one precision
 
@@ -307,10 +307,95 @@
 - **Result:** 2,486 found verbatim in a source; 104 found in another part's file (a CHECK quoting its draft, a part quoting another part); 49 left, each read: 3 quote the WIP control texts (lead notes, lessons; PD CHECK L136, RE CHECK L82, LR CHECK L246); 15 differ only typographically (Markdown pipe escapes `&#124;` or `\|` for `|`; inner quotation marks turned from double to single, as in RE DRAFT L338 against RENG L580 to L585; a capital letter); 2 match another part once so normalised; 7 are line-join artefacts of multi-line sources and verbatim on re-reading (`capital/fund_manager.py` L1976 and L2581 to L2582; `capital/position_sizer.py` L556 to L557; `main.py` L1316 to L1317, L2059 to L2060 and L2783 to L2786; the PD CHECK's `_validate_finite_leverage` docstring at `core/config_loader.py` L236, L240); 6 are a check's own heading or proposal, computed timestamps or a message given "for example"; 2 are approved records' classification strings that the parts' checkers compared with the registers (PD DRAFT L88, A06 WA-07; LR DRAFT L87, A03 Z-01; not re-verified here); 2 put a method rule in quotation marks as a paraphrase (FL CHECK L109, "the mechanism works as its source states"; LR DRAFT L130, "a later-dated source replaces"); 7 are inexact renderings of legacy text, and 5 render test names as prose (below).
 - **Inexact renderings (PROPOSED exact text for the assembly; no result depends on any):**
   1. PD-02 (PD DRAFT L145, the title): "with no cache wired (recovery paths, tests)"; the source reads "a caller has no cache wired (recovery paths, tests)" (`orders/price_math.py` L26). Write «confines the constant to the case where "a caller has no cache wired (recovery paths, tests)"».
-  2. PS-07 or PS-03 context (PS DRAFT L153): "Qty explosion sanity cap — Prevents micro-fraction sl_distance from producing million-share orders" joins two comment lines with a dash the source lacks (`capital/position_sizer.py` L459 to L460). Write the two lines as two quotations.
+  2. PS-04 (PS DRAFT L153): "Qty explosion sanity cap — Prevents micro-fraction sl_distance from producing million-share orders" joins two comment lines with a dash the source lacks (`capital/position_sizer.py` L459 to L460). Write the two lines as two quotations.
   3. XC CHECK L38 (XC-01 correction 2): "affects: core/config_loader.py" renders the YAML list `affects: ["core/config_loader.py", "config/system_config.yaml"]` (`docs/locked_decisions.yaml` L2372). Quote the list as written.
   4. and 5. LR DRAFT L300: "Useful context kwargs: expected, actual, delta, operation" and "expected, actual, delta, anomalies" condense the docstrings' multi-line lists (`core/exceptions.py` L110 to L114, L129 to L133). Write «"Useful context kwargs:" (L110) followed by `expected`, `actual`, `delta`, `operation` (L111 to L114)» and the same for L129 to L133.
   6. FL DRAFT L473: "positional == 1 - intraday" condenses M15 L179 ("positional_bucket_pct: float (validated: == 1 - intraday)"). Quote the line as written.
   7. LR DRAFT L349: "capital drift <tier>: delta=Rs<|delta|> (expected=..., actual=..., source=...)" is a format with placeholders for the f-string at `capital/drift_handler.py` L234; label it «the message format (INTERPRETATION of L234 to L236)» or quote the f-string.
 - **Test names written as prose in quotation marks (the case the lead names):** a scripted test of every quotation's snake-case form against the legacy test functions (`def test_...`) found 43 distinct quotations (52 occurrences) that give a test's name as prose and are not verbatim anywhere in the legacy tree: PD 7 (PD DRAFT L149 two, L205 two, L275 three, L289), PS 21 (PS DRAFT L168, L258 three, L333, L334 three, L336 two, L339 four, L341 three, L342, L343 three; PS CHECK L66 and L68, "absurd risk arm" for `test_qty_explosion_guard_rejects_an_absurd_risk_arm`), FL 1 (FL DRAFT L219), LR 2 (LR DRAFT L231; the LR CHECK's "boot and 0915 sync agree exactly" for `test_e_boot_and_0915_sync_agree_exactly`, L31, L239, L256), GA 12 (GA DRAFT L132, L162, L190 five, L244 four; GA CHECK L114). 36 of the 43 come from half (b)'s prose, which writes test names the same way; 7 appear nowhere else (the four PS DRAFT L339 names, GA's "no pause when loss below threshold" and PS CHECK's "absurd risk arm"). RE and XC have none (RE wrote test names as names, its progress log 17:15 IST). PROPOSED (assembly, the parts and the merged intent-sources evidence): write each as its function name in code form, without quotation marks (for example `test_e_boot_and_0915_sync_agree_exactly`), as part RE does; the mapping is reproducible by the same script. Two of the 43 match only part of a longer name ("persists to db" for `test_paper_mode_persists_to_db`; "logs critical" for `test_cancel_broker_exception_logs_critical_continues`) and should be checked by eye at assembly.
 - **Outcome:** no quotation that carries a result is wrong in substance; the corrections are typographic or of form. Limits: AGENTS.md and files over 3 MB were not searched; commit messages are not in the shallow clone (no unmatched quotation depends on one).
+
+### Point 14 — RE-16: the ownership split between A09 and A06 (evidence for ChatGPT)
+
+- **The requirement (HISTORICAL; LOCKED, `docs/locked_decisions.yaml` L270 to L284, 2026-04-14):** P4, "max_trades_per_day enforcement": "Hard limit. Telegram warning at 80% of limit. Blocking alert + signal rejection at 100%. Daily report row shows whether limit was hit. Same Config Honor Principle from P2."; affects `signals/signal_processor.py` and `capital/risk_engine.py`. P5, "max_open_positions and max_trades enforcement": "Same enforcement as P4. Both checks happen in capital/risk_engine.py ..."; affects the same two files. SPEC section 1.4 (Config Honor) asks for an alert when any configured limit is reached (RE-16).
+- **The code (FACT; RE-16 as corrected; RE CHECK, RE-16 and lead-note outcome 2):** the engine computes the effective daily and open-position counts on every intraday approval, holds no 80 % test, calls no notifier and returns only its verdict and a reason naming the cap (`capital/risk_engine.py` L408 to L416, L606 to L618, L660 to L671; the counts are not returned); its own texts exclude events ("a GATE, not a monitor", RE7; L55; M17 RE12, RE14). Every notification on the admission paths is raised by A06's handlers (`signals/signal_processor.py` L545, L1227; the FCFS handler's only notifier call is for `EXPIRED`), which log the cap rejections at INFO and write `REJECTED_DAILY_TRADES` or `REJECTED_OPEN_POSITIONS` with no alert. A15's dashboard shows a WARNING status at 80 % and BREACH at 100 % (`ops_dashboard/backend/services/capacity.py` L30 to L42, L135 to L137), a status, not a Telegram warning; the daily report's row is A15's (not examined).
+- **The boundary (D-44 P1):** A09 owns the caps' decision content and the engine's contract; A06 keeps "alerts" among the processor's functions; A14 owns delivery.
+- **The split (the RE CHECK's reasoning, confirmed here on the same lines):** the 80 % warning needs a near-cap value that only the engine computes and does not expose (A09's contract) and a call that only a handler makes (A06's); the 100 % alert can be raised by A06's handler from the verdict alone. P4 names both files; no source names a single owner. RE-16 records the ISSUE once in A09 (minor) with the split in its owner field; A06's side would be A06's to record. **REFERRAL (ChatGPT's AUDIT review):** whether the obligation is A09's (the engine's contract exposing the counts), A06's (the handlers' alerts) or both; no approved record is changed.
+
+### Point 15 — Records observations and records points (none counted)
+
+| Observation | On | What it says (short) | Status |
+|---|---|---|---|
+| P02-S088 | the A09 STUDY (P02) | lists `admit_prepared`'s handler (L1683) among those a sizer `ValueError` reaches; the sizer is never called on that path (PS CHECK, PS-08 correction 1) | candidate, kept for ChatGPT (PS lead decision 5) |
+| P02-S175 | the A09 STUDY (P02) | says A04 RD-10 and RD-11 record the same UNKNOWN; RD-11 records the branch only as unreached in the `main.py` build (A04 AUDIT L2763) | candidate, kept for ChatGPT (PS lead decision 5) |
+| P03-S124 | the A09 STUDY (P03) | the per-entry argument that no entry is missed under the lock; right for each entry alone, but the composites take a maximum, so a reservation-less PENDING_FILL row and an unplaced reservation are counted once between them (RE-28) | kept for ChatGPT (RE lead decision 6) |
+| P04-S066 | the A09 STUDY (P04) | a non-finite fill price "makes used non-finite"; for NaN the COMMIT row's `REAL NOT NULL` amount refuses it before `_apply_commit`, for `+inf` the availability, not `used`, trips the guard; BL-4's hard kill holds in both | candidate with the FL CHECK's proposed text (FL lead decision 5); P04-S112 rejected |
+| LR-22 | the A09 STUDY (P05-S041) | makes RESERVE-only chains on OPEN or PARTIAL trades depend on A12's recovery gates; the placer's commit-failure route also creates them (point 5) | records observation, CONFIRMED by the LR CHECK |
+| LR-21 | approved A02 L-11 | L-11 lists the drift thresholds' ordering rule among those refusing NaN and infinity; it refuses NaN in any threshold and infinity in two of them, but not infinity in `hard_kill_threshold_rs` | records observation, CONFIRMED by the LR CHECK |
+| GA-09 | approved A03 H-10 item 3 | names the shadow engine's method `record_signal`; the method is `record_shadow_trade` | records observation, CONFIRMED by the GA CHECK |
+| FL-22 | existing technical record 02 | says every capital mutation goes through the four methods; `top_up_reservation`, the three adopted-entry methods, `reset_daily_pnl` and others also mutate | records observation, CONFIRMED by the FL CHECK (wording precision under A10) |
+| PD-17 | existing technical record 02 | its `orders.price_math` entry omits the negative-buffer `ValueError`; three of its "Unknowns" are settled by the code; record 01's and 02's re-anchor account agrees | records observation, CORRECTED by the PD CHECK (one discrepancy added) |
+| XC-05, XC-06 (records points) | the AUDIT's own sources; the manifest's context-only related records | the legacy attributions to Rama beside the project's records of his statements; the seven context-only records | not counted, CONFIRMED by the XC CHECK |
+
+- Each changes no record and is not counted in any total (section C); the STUDY and the approved records are unchanged.
+
+### Point 16 — Contested KNOWN DEFECT readings (none given)
+
+| Record | Condition | Reading giving no KNOWN DEFECT | Reading under which all four conditions hold | Outcome |
+|---|---|---|---|---|
+| PD-06 part (i) (crossed band from about 1.02) | (d) | A: "inside the band" = the circuit band | B: the safe band (for a target; a LONG stop below the fill still fails) | flagged; none given |
+| PD-06 part (iii) | (d) | "actually moved" = beyond the snap | the literal reading | flagged with (i); none given |
+| PD-11 part (i) | (b) | 1: the skip alone | 2: the skip with its stated premise | flagged; none given |
+| RE-02 | (d) | A: PATHS L366 keeps the coupling intended | B: q6 replaces (Z) and (X) | flagged; none given |
+| RE-03 | (c), (d) | B | A | flagged; none given |
+| RE-04 | (c), (d) | B (RUL's own qualifier) | A (check 10's comment and Ruling 2) | flagged; none given |
+| RE-15 | (d) | A | B (FIX-185's "can only HARDEN" does not accept the final-slot refusal) | flagged; none given |
+| RE-28 | (c) | B | A (for checks 5 and 8 and the H-7 cap; (b) fails for check 4) | flagged; none given |
+| FL-01 | (d) | 2: the skipped TOP_UP row | 1: the failed boot | flagged; none given |
+| FL-03 | (d) | 2: an admission beyond the cap (not established) | 1: the count's undercount | flagged; none given |
+| FL-13 | (c), (d) | the A08 AUDIT's open RT-01 reading one way | both resolved adversely | flagged; none given |
+| FL-15 | (c) | the open RT-01 reading one way | the other ((a), (b), (d) hold) | flagged; none given |
+| LR-06 | (d) | 2 | 1 | flagged; none given |
+| LR-17 (the phantom route) | (a) | A | B | flagged; none given |
+| GA-01 part (i) | (d) | 1 | 2 (the later D3 comment names the earlier wording) | flagged; none given |
+| GA-01 part (iii) | (c) | 1b: committed start ending flat | 1a: committed start with the self-exit's stay-up states; 2: the documented `--resume` start | flagged; none given |
+| LR-05 (the TOP_UP chain) | (d) | either | none: (c) not established | none on either reading |
+| LR-14 part (i) | (d) | either | none: (c) not established | none on either reading |
+| XC-01 (routes (i) to (iii)) | (b) | either | none: (c) fails | none on either reading |
+| RE-08 part (1) (A9, alignment 1) | (b) | either | none: (c) fails | none on either reading (proposed note) |
+
+- **Range:** 14 records would carry a KNOWN DEFECT on one reading (PD-06, PD-11; RE-02, RE-03, RE-04, RE-15, RE-28; FL-01, FL-03, FL-13, FL-15; LR-06, LR-17; GA-01); none is given. The single reading of (b) and the two forms of condition (c) (A9) are working interpretations for ChatGPT. **Classification readings (not KNOWN DEFECT), also flagged:** LR-01 part (iv), LR-09 (FM10 against BL-1), LR-10 (P7a's scope); FL-20 (UNKNOWN against ISSUE on IC-525 read as a live conflict); PS-04's basis (a capital-scaling weakness, or a conflict resolved one way; ISSUE either way); PD-11 part (ii) (no severity word).
+
+### Point 17 — Candidate questions (none is put)
+
+| Question | Source | Subject (short) |
+|---|---|---|
+| PS-R1 | PS DRAFT section 8, item 4 (PS-14) | which rung was meant to set the size of a normal trade (the 1 % risk rung never binds at the committed stops) |
+| PS-R2 | PS DRAFT section 8 (PS-04; context corrected by the PS CHECK) | whether the 10,000-share guard was meant to test the risk quantity or the ordered quantity |
+| FL-R1 | FL DRAFT section 8 (FL-20) | the margin model: leverage by intent against FER L101 ("unaware of leverage by design") |
+| GA-R1 | GA DRAFT section 8 (GA-02 part (f)) | what the "intraday strategy circuit breaker" was meant to cover (intraday strategies only, or every strategy for the rest of the day) |
+| ISB-R1 | half (b), section 7.2 (IC-509, IC-528, IC-532; A09-AP-73) | which capital identity and which timing of realized profits were intended |
+| ISB-R3 | half (b), section 7.2 (IC-527; A09-AP-73) | the invariant tolerance: 0.01 or 1.0 rupee |
+| A09-Q-01 | STUDY 16 (owner GA) | capital metrics (A07-06): which P&L, day key, window and population |
+| A09-Q-02 | STUDY 16 (FL) | active reservations: the lookup by signal and released or committed rows (A03 P-28) |
+| A09-Q-03 | STUDY 16 (GA) | the shadow engine and `shadow_trades` (A03 H-49) |
+| A09-Q-04 | STUDY 16 (PS) | the `PLACEMENT_FAILED` routing point: A09's AUDIT or A06's |
+| A09-Q-05 | STUDY 16 (PS) | an exception in sizing or approval recorded `PLACEMENT_FAILED` |
+| A09-Q-06 | STUDY 16 (PS) | the margin source for sizing (A04 CS-07) |
+| A09-Q-07 | STUDY 16 (RE) | the open-position cap's book scope |
+| A09-Q-08 | STUDY 16 (RE) | the sector cap in observe mode and the unrealized term in shadow |
+| A09-Q-09 | STUDY 16 (GA) | the governor's pause lost at a restart |
+| A09-Q-10 | STUDY 16 (PD) | the target fixed at signal time against the fill-time target |
+| A09-Q-11 | STUDY 16 (PD) | the re-anchor's bound, quote age and re-check |
+| A09-Q-12 | STUDY 16 (FL) | the SL-M buffer |
+| A09-Q-13 | STUDY 16 (LR; restated by LR) | capital at a mid-day restart: whether broker net includes the day's realized P&L |
+| A09-Q-14 | STUDY 16 (GA) | the performance weighting configured but never applied |
+
+- All stay drafts or candidates until after ChatGPT's AUDIT review (step 8, with neutral answer sheets); ISB-R2 and ISB-R4 are not carried by any part's lead notes (ISB-R4's first point overlaps A02-03, which half (b) says is not repeated). Nothing is put to Rama here.
+
+### Point 18 — The sequencing deviation (PLAN_DEVIATION_NOTE.md)
+
+- **Timeline (the parts' progress logs, IST):** 02-Dec: PS writer 14:19 to 14:43, PD writer 14:20 to 14:54; PD checker 15:38 to 16:13, PS checker 15:55 to 16:06; RE writer 16:30 to 17:21; FL writer 16:47 to 17:42; RE checker 17:24 to 17:54; FL checker to 18:14. 03-Dec: GA writer 13:22 to 13:45; LR writer 13:33 to 14:17; GA checker to 14:15; LR checker 14:33 to 14:52; XC writer 14:31 to 15:12; XC checker 15:34 to 15:46. The lead's decisions: PS 16:07, PD 16:14, RE 17:54, FL 18:15 (02-Dec); GA 14:16, LR 14:53, XC 15:46 (03-Dec).
+- **Reliance between helpers that overlapped (script over the drafts' record citations):** FL and RE cite none of each other's records; GA and LR cite none of each other's; GA's 17 "XC-06" are A05's record (A7), GA being written before part XC existed. Every other cross-part citation points to a part already checked: RE and FL cite PS (PS-01, PS-05, PS-08 to PS-12, PS-22; PS checked 16:06), LR cites FL and RE (checked 02-Dec), GA cites PS-01, PS-11, RE-08, RE-10, FL-17; PD and PS cite neither each other nor any later part.
+- **XC against the final LR CHECK: confirmed.** XC cites 22 LR records and 15 GA records. The XC writer's last section (15:12) records that it read part LR's check and lead notes for the cited LR records and aligned the draft (no cited result changed); the XC CHECK (15:34 to 15:46, after the LR CHECK of 14:52 and the LR lead decisions of 14:53) verified every cited record against each part's CHECK and LEAD_NOTES, LR in particular (XC CHECK section 5: LR-17's severity change not relied on; LR-17 and LR-21 to be added to section 2.8). This check's script (A5) finds no XC sentence stating an LR or GA result other than the final one. GA's CHECK (14:15) and lead decisions (14:16) preceded the XC writer's start (14:16).
+- **Outcome:** no part relied on an unfinished part; the deviation is one of timing only, as the note states (INTERPRETATION confirmed on the citations); it stays to be disclosed in the AUDIT's method section and to ChatGPT, as the note says. This cross-part check ran alone.

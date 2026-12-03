@@ -349,7 +349,7 @@
 | RE-02 | (d) | A: PATHS L366 keeps the coupling intended | B: q6 replaces (Z) and (X) | flagged; none given |
 | RE-03 | (c), (d) | B | A | flagged; none given |
 | RE-04 | (c), (d) | B (RUL's own qualifier) | A (check 10's comment and Ruling 2) | flagged; none given |
-| RE-15 | (d) | A | B (FIX-185's "can only HARDEN" does not accept the final-slot refusal) | flagged; none given |
+| RE-15 | (d) | A: FIX-185's "can only ever HARDEN the cap" accepts every stricter outcome | B: FIX-185's "no regression risk" means no outcome FIX-181 fixed returns | flagged; none given |
 | RE-28 | (c) | B | A (for checks 5 and 8 and the H-7 cap; (b) fails for check 4) | flagged; none given |
 | FL-01 | (d) | 2: the skipped TOP_UP row | 1: the failed boot | flagged; none given |
 | FL-03 | (d) | 2: an admission beyond the cap (not established) | 1: the count's undercount | flagged; none given |
@@ -399,3 +399,70 @@
 - **Reliance between helpers that overlapped (script over the drafts' record citations):** FL and RE cite none of each other's records; GA and LR cite none of each other's; GA's 17 "XC-06" are A05's record (A7), GA being written before part XC existed. Every other cross-part citation points to a part already checked: RE and FL cite PS (PS-01, PS-05, PS-08 to PS-12, PS-22; PS checked 16:06), LR cites FL and RE (checked 02-Dec), GA cites PS-01, PS-11, RE-08, RE-10, FL-17; PD and PS cite neither each other nor any later part.
 - **XC against the final LR CHECK: confirmed.** XC cites 22 LR records and 15 GA records. The XC writer's last section (15:12) records that it read part LR's check and lead notes for the cited LR records and aligned the draft (no cited result changed); the XC CHECK (15:34 to 15:46, after the LR CHECK of 14:52 and the LR lead decisions of 14:53) verified every cited record against each part's CHECK and LEAD_NOTES, LR in particular (XC CHECK section 5: LR-17's severity change not relied on; LR-17 and LR-21 to be added to section 2.8). This check's script (A5) finds no XC sentence stating an LR or GA result other than the final one. GA's CHECK (14:15) and lead decisions (14:16) preceded the XC writer's start (14:16).
 - **Outcome:** no part relied on an unfinished part; the deviation is one of timing only, as the note states (INTERPRETATION confirmed on the citations); it stays to be disclosed in the AUDIT's method section and to ChatGPT, as the note says. This cross-part check ran alone.
+
+## C. Reconciled totals and the consolidated handoff table
+
+### C1. Results per part and overall, after each part's CHECK (the governing figures; this check changes none)
+
+| Part | Items | IDs | ISSUE | UNKNOWN | MATCH | Not counted (IDs) | KNOWN DEFECT given | Records with a contested reading (KD on one reading) | Contested, no KD on either reading |
+|---|---:|---:|---:|---:|---:|---|---:|---|---|
+| PD | 52 | 31 | 15 | 2 | 13 | 1: PD-17 | 0 | 2: PD-06, PD-11 | — |
+| PS | 36 | 28 | 11 | 4 | 13 | 0 | 0 | 0 | — |
+| RE | 42 | 31 | 12 | 5 | 14 | 0 | 0 | 5: RE-02, RE-03, RE-04, RE-15, RE-28 | (RE-08 (1), if alignment 1 is accepted) |
+| FL | 56 | 33 | 19 | 2 | 11 | 1: FL-22 | 0 | 4: FL-01, FL-03, FL-13, FL-15 | — |
+| LR | 53 | 38 | 17 | 1 | 16 | 4: LR-19, LR-20 (pointers); LR-21, LR-22 | 0 | 2: LR-06, LR-17 | LR-05, LR-14 |
+| GA | 42 | 16 | 5 | 3 | 7 | 1: GA-09 | 0 | 1: GA-01 | — |
+| XC | 28 | 11 | 2 | 1 | 5 | 3: XC-04 (pointer); XC-05, XC-06 | 0 | 0 | XC-01 |
+| **Total** | **309** | **188** | **81** | **18** | **79** | **10** | **0** | **14 (range 0 to 14)** | **3 (4 with RE-08 (1))** |
+
+- Records observations on the STUDY without an ID, not counted: P02-S088, P02-S175 (PS), P03-S124 (RE), P04-S066 (FL, candidate) (point 15).
+
+### C2. Severity of the 81 ISSUE records after the checks (each record once, by its headline after the check)
+
+| Part | "minor" only | "minor" with a latent part or "minor, latent" | "latent" (whole or in part), no "minor" | "minor" in one part, no word in another | No word, with a latent part | No word, with minor and latent parts | No severity word | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PD | 3 (PD-01, 02, 07) | 10 (PD-03, 04, 05, 06, 08, 09, 10, 12, 15, 30) | 1 (PD-14) | 1 (PD-11) | 0 | 0 | 0 | 15 |
+| PS | 5 (PS-01, 02, 07, 11, 12) | 3 (PS-03, 06, 09) | 2 (PS-05, 10) | 0 | 0 | 0 | 1 (PS-04) | 11 |
+| RE | 1 (RE-16) | 1 (RE-07) | 1 (RE-08) | 1 (RE-01, point 17) | 1 (RE-02) | 0 | 7 (RE-03, 04, 06, 10, 11, 15, 28) | 12 |
+| FL | 6 (FL-02, 05, 11, 14, 17, 18) | 2 (FL-04, 08) | 3 (FL-13, 15, 19) | 0 | 2 (FL-07, 09) | 0 | 6 (FL-01, 03, 06, 10, 12, 16) | 19 |
+| LR | 6 (LR-09, 11, 12, 13, 15, 16) | 0 | 0 | 0 | 2 (LR-02, 03) | 1 (LR-14) | 8 (LR-01, 04, 05, 06, 07, 08, 10, 17) | 17 |
+| GA | 3 (GA-04, 05, 06) | 0 | 1 (GA-03) | 0 | 1 (GA-01) | 0 | 0 | 5 |
+| XC | 1 (XC-02) | 0 | 1 (XC-01) | 0 | 0 | 0 | 0 | 2 |
+| **Total** | **25** | **16** | **9** | **2** | **6** | **1** | **22** | **81** |
+
+- Each part's figures agree with its CHECK's severity statement (PD CHECK section 6: 14 with "minor", PD-14 "latent" alone; RE CHECK section 8: 3 "minor", 1 "latent" alone, 8 none; FL CHECK section 7: 8 minor, 3 latent, 1 latent in part, 7 none; LR CHECK section 7: 6 minor, 11 none; GA and XC CHECKs section 7 and 9).
+
+### C3. Effect of this check's proposals, if the lead accepts them (nothing is changed here)
+
+- **Counts:** point 1 adds PS-29 (UNKNOWN): PS UNKNOWN 4 -> 5, PS IDs 28 -> 29; overall UNKNOWN 18 -> 19 and IDs 188 -> 189 (no change if the lead places it as an UNKNOWN part of PS-03). No other proposal changes a count: the A01 M-28 site (A1) is a MATCH part of LR-37; RE-01 point 20 (point 10), FL-19 (iii)'s infinite case (point 3), PD-11's and PD-08's retry notes (point 2), PD-14 (iii) (point 2 (b); already counted in PD-14) and FL-16 point (2)'s reach (point 5) fall inside records already counted.
+- **Severity:** point 4 moves PS-09 from "minor, latent" to "no word, with latent parts" (PS: 2 in the second column, 1 in the fifth); overall 16 -> 15 and 6 -> 7. The referral of LR-11 (i) and (ii), LR-14 (iii) and FL-02 is not applied.
+- **Wording, owners and pointers only:** FL-01 (IC-541), LR's A15 row (A20), PS-15 (A04 P03-S278), PD and PS section-4 preambles, RE-08 (1) and PD-14 (iii) (KNOWN DEFECT wording), FL-22 (runtime phrase), FL section 1 and FL-24 (the FIX-069 order), PS section 1 (FIX-069), FL-17's owner field, RE-29 and RE's table 2.7 and section 5, RE-08 and LR-08 (SPEC's scope), XC-10's cross-reference, the related-record cross-references of point 11, the IS numbering of point 12, the quotation corrections of point 13, the A05-prefixed IDs (A7).
+
+### C4. Consolidated handoff table by topic (the parts' section 5 rows; records named in them)
+
+| Topic | Parts and records named in their section-5 rows | Added by the CHECKs (accepted) / proposed here |
+|---|---|---|
+| A01 | PD (PD-01, 02, 08, 11, 12, 20, 29); PS (PS-05, 07, 11, 12, 25); RE (RE-01, 18, 29, 30); FL (FL-01, 08, 10, 12, 15); LR (LR-02, 03, 08, 12, 16, 23, 24); GA (GA-01, 05, 12, 15); XC (XC-01, 07, 11) | PD CHECK: the literal 0.005 at `main.py` L3829 to L3830 (PD-20); LR CHECK: LR-17's A01 row |
+| A02 | PD (PD-04, 08, 09, 11, 12, 20, 23, 24, 30); PS (PS-02, 10, 11, 12, 13, 18, 25); RE (RE-01, 02, 07, 08, 14, 29); FL (FL-02, 15); LR (LR-03, 12, 14, 21); GA (GA-03, 05, 12, 15); XC (XC-01, 11) | PD CHECK: the strategy schema's range rules that NaN passes (PD-14); PS CHECK: registry text A02's file and A15's mechanism |
+| A03 | PD (PD-15); PS (PS-06, 08, 15); RE (RE-03, 05, 11, 12, 21, 24); FL (FL-09, 11, 19); LR (LR-02, 07, 08, 09, 34); GA (GA-02, 03, 06, 09) | — |
+| A04 | PD (PD-01, 02, 06, 11, 12, 13, 20, 21, 29); PS (PS-05); FL (FL-19, 27); LR (LR-01, 02, 04, 17) | PD CHECK: the adapter's refusal of a price of 0 or less (`broker/zerodha_adapter.py` L2106 to L2109; PD-04, PD-05) |
+| A05 | PD (PD-02, 06, 16); PS (PS-07, 15, 24); RE (RE-30); XC (XC-09) | proposed (point 1): which traded symbols had a tick other than 0.05 (PS-29) |
+| A06 | PD (PD-09, 11, 12, 14, 15, 26, 27); PS (PS-06, 07, 08, 11, 24); RE (RE-04, 09, 15, 16, 27, 29); FL (FL-03, 04, 12, 17, 24); GA (GA-04, 13, 16); XC (XC-03, 07, 08) | proposed (point 2): the FIX-069 re-queue puts the signal on the queue before releasing the reservation (`signals/signal_processor.py` L1520 to L1524); proposed (point 6): FL's A06 row drops the `_pipeline_for_intent` fallback (A09's under D-44 P1); point 14: RE-16's split (REFERRAL) |
+| A07 | PD (PD-06, 11, 14, 22, 25); PS (PS-08, 17); RE (RE-04, 13); GA (GA-07, 14); XC (XC-02, 03, 04) | — |
+| A08 | PD (PD-12); PS (PS-08, 15); LR (LR-26) | — |
+| A10 | PD (PD-02, 05, 06, 07, 10, 11, 12, 13, 14, 18, 25, 31); PS (PS-01, 06, 09); RE (RE-03, 07, 10, 12, 28, 30); FL (FL-01, 02, 06, 07, 09, 10, 11, 19, 25, 27); LR (LR-05, 07, 22); GA (GA-02); XC (XC-01) | PD CHECK: three A10 additions (FIX-136 passes a non-positive SHORT and a NaN target; the `if upper_c or lower_c` guard; FIX-128 on the parked trigger for the MARKET entry); proposed (point 5): FL-16 point (2)'s placer route in FL's A10 row |
+| A11 | PD (PD-01, 02, 05, 14, 20, 28, 29); FL (FL-09); GA (GA-02) | — |
+| A12 | PD (PD-02, 05, 14, 20); RE (RE-22); FL (FL-06, 08, 09, 10, 12, 13, 16, 19, 29); LR (LR-01, 04, 05, 06, 07, 08, 09, 14, 17, 20); GA (GA-02) | LR CHECK: LR-17's A12 row; GA CHECK: A12 as a TGT-retry caller; proposed (point 5): FL-16 point (2) in FL's A12 row |
+| A13 | PD (PD-01, 20); PS (PS-08); RE (RE-09, 18); FL (FL-01, 06, 07, 10); LR (LR-02, 04, 08, 11, 14, 15); GA (GA-02) | — |
+| A14 | PD (PD-27); RE (RE-16); GA (GA-01, 04) | point 14 (RE-16, delivery) |
+| A15 | PD (PD-15); PS (PS-02, 06, 13, 15, 27); RE (RE-07, 16, 21, 22, 31); FL (FL-02); LR (LR-09, 38); GA (GA-01, 05, 11, 15) | PS CHECK: the registry's mechanism; proposed (A6): LR's "A15 and the script owners" row names A20 for `scripts/preflight/checks/engine.py` |
+| A17 | XC (XC-03) | GA CHECK: an A17 row (the baseline unit's restart policy; GA-01) |
+| A18 | PD (PD-16, 24, 26); PS (PS-22, 26); RE (RE-05, 23, 29, 31); GA (GA-06); XC (XC-07) | — |
+| A19 | PD (PD-06, 15); PS (PS-01, 03, 04, 18); RE (RE-03, 04, 15); GA (GA-01, 05) | — |
+| A20 | none in the drafts | proposed (A6): `scripts/preflight/checks/engine.py` L120, a reader of the first INIT row (LR) |
+
+- No row hands a topic another topic's code (A6); A09-Q-04's `PLACEMENT_FAILED` routing stays the OPEN A06/A09 boundary; no receiving-side behaviour was audited by any part.
+
+### C5. Clone checks after the work
+
+- Recorded at the end of the work (section D).

@@ -12,3 +12,12 @@
 6. GA-01 contested readings (part (i) condition (d); part (iii) condition (c), the latter turns on the A08 open RT-01-type reading
    of "documented set-up"): both outcomes stay stated; flagged for ChatGPT. GA-R1 stays a candidate until after ChatGPT's review.
 7. GA-09 records observation (A03 H-10 item 3 method name) and section 9's notes for the cross-part check: carried forward.
+
+## Lead decisions on the CHECK (Claude, 03-Dec-2026 14:16 IST)
+1. The CHECK's 4 confirmations and 12 corrections (no result changed) are accepted for assembly; the CHECK governs the draft.
+2. GA-01 part (iii) condition (c) now on three readings (1a: committed start with the self-exit's stay-up states; 1b: committed
+   start ending flat; 2: documented --resume start); on 1a and 2 all four conditions hold. Flagged for ChatGPT; no KNOWN DEFECT
+   given at this stage. "Latent" applies only to the start-option route.
+3. GA-16 stays MATCH, citing the engine's design comment (RENG L175-L179).
+4. FL-17 vs D-44 P1 (_pipeline_for_intent range) observation: carried to the cross-part check; FL's CHECK governs meanwhile.
+5. GA-03 large-lookback silent case (machine-dependent year formatting; production behaviour UNKNOWN): accepted as stated.

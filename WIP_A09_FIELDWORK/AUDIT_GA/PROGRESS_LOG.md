@@ -6,3 +6,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 03-Dec-2026 13:30 IST | WRITER | section 3: GA-01 (ISSUE, latent in part, MATCH part; KD contested (d) and (c)) and GA-02 (UNKNOWN with MATCH parts) | A09_AUDIT_GA_DRAFT.md | GA-03 and GA-04
 03-Dec-2026 13:32 IST | WRITER | section 3: GA-03 (ISSUE latent, MATCH parts) and GA-04 (ISSUE minor, MATCH parts) | A09_AUDIT_GA_DRAFT.md | GA-05 to GA-09
 03-Dec-2026 13:36 IST | WRITER | section 3: GA-05 (ISSUE minor), GA-06 (ISSUE minor at the baseline), GA-07 and GA-08 (UNKNOWN), GA-09 (records observation) | A09_AUDIT_GA_DRAFT.md | section 4 MATCH records GA-10 to GA-16
+03-Dec-2026 13:38 IST | WRITER | section 4: MATCH records GA-10 to GA-16; GA-04 extended with part (3) (the branch comment); GA-06 set_token_map wording corrected | A09_AUDIT_GA_DRAFT.md | section 5 handoffs

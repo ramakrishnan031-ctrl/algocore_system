@@ -16,3 +16,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 03-Dec-2026 14:43 IST | CHECKER | block 2 verdicts LR-09 to LR-16 (and an added fact under LR-08) | A09_AUDIT_LR_CHECK.md | block 3 (LR-17 to LR-22)
 03-Dec-2026 14:45 IST | CHECKER | block 3 verdicts LR-17 to LR-22 (LR-17 severity changed; phantom-carry route added) | A09_AUDIT_LR_CHECK.md | block 4 (MATCH rows LR-23 to LR-38) and draft sections 1, 5 to 9
 03-Dec-2026 14:50 IST | CHECKER | block 4 (MATCH rows LR-23 to LR-38), draft sections 1, 2, 5 to 9, section 4 (additional corrections: LR-01) | A09_AUDIT_LR_CHECK.md | sections 5 to 8 (lead notes, omissions, totals, clone checks)
+03-Dec-2026 14:53 IST | CHECKER | sections 5 to 8 (lead-note outcomes, omissions, totals, clone checks); LR-36 corrected after block 4; check complete | A09_AUDIT_LR_CHECK.md | hand-back to the lead

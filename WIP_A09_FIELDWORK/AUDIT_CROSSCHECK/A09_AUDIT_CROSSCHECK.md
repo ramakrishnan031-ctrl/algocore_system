@@ -213,3 +213,90 @@
 | A03 Q-23 (L2197; borderline) | store docstrings that differ from the code | `fm_ledger_for_date` (a store method) | no | context only |
 | A04 CG-08 (L4826; borderline) | CHECK4 charges a full round trip per partial slice | `release_used` (receives the costs) | no | none needed; `release_used` books the NET P&L it is given (FL-09 (viii), FL-27; IC-524), so an over-stated cost lowers the booked P&L and the day's realized figure that both daily-loss checks read (INTERPRETATION); the amount is A12's and A04's; cross-reference in FL-27 |
 | A04 CG-22 (row L4962; borderline) | the normal exit path's use of the cost breakdown (interface) | `release_used` | no | context; FL-27 may cite it |
+
+### Point 12 — The unnumbered passages of every part's section 9: deduplicated, with IS numbers proposed
+
+- **Method (script):** the 80 section-9 rows of the seven drafts (PD 7, PS 8, RE 8, FL 10, LR 22, GA 17, XC 6) with the RE CHECK's rows C1 and C2 and the LR CHECK's two proposed rows (82 in all) were parsed into files and line ranges (half (b)'s short names mapped to paths) and compared with every row of half (b) and its CHECK and with each other. Found: PS#4 lies wholly inside IS-632 (`config/expected_managers.yaml` L38 to L56), so it needs no number (PS cites IS-632; PS's note (3) on IS-556 stands); five rows lie partly inside existing rows (PS#1 / IS-623; RE#5 / CD-527; LR#14 / IS-611 and CD-543; XC#5 / IS-588; XC#6 / CD-548, as the XC CHECK found); four pairs of rows overlap across parts (PS#7 with RE#4; RE#1 with FL#3; FL#3 with LR#10; FL#8 within LR#1; GA#13 within XC#2). Five rows are project records, not legacy passages (FL#10 = LR#22, A04 CS-08; LR#21, A02 L-11; GA#16, existing technical record 03; GA#17, A06 WI-19 and A08 VO-29). The PD CHECK's uncited `config/system_config.yaml` L665 lies inside PD#5's range (L662 to L674).
+- **PROPOSED numbering (the assembly's evidence file; half (b)'s series continues from IS-659, half (a)'s from IS-109; each row keeps its part's date, kind and quotation; the parts' citations change from "section 9, row n" to the number):**
+
+| IS | Source (lines new to the evidence) | Part rows merged |
+|---|---|---|
+| IS-660 | `config/system_config.yaml` L28 to L39 (`trading_hours.entry_start`) | PD#1 |
+| IS-661 | `ops_dashboard/docs/G2b1_strategy_attribution.md` L3, L24 to L33 | PD#2 |
+| IS-662 | `tests/unit/test_migrations.py` L370 to L378 | PD#3 |
+| IS-663 | `signals/signal_processor.py` L99 | PD#4 |
+| IS-664 | `orders/order_placer.py` L1099 to L1192; `config/system_config.yaml` L655, L662 to L674 (L665 also cited for PD-10) | PD#5; PD CHECK (L665) |
+| IS-665 | `orders/order_placer.py` L937 to L958; `config/system_config.yaml` L659 | PD#6 |
+| IS-666 | `orders/order_placer.py` L928 to L931; `broker/zerodha_adapter.py` L1417 to L1435 | PD#7 |
+| IS-667 | `tests/integration/test_q9_sizing_floors_caps_wired.py` L1 to L59, L71 to L75, L694 to L707, L709 to L728 (L60 to L70 are IS-623's) | PS#1 |
+| — | `config/expected_managers.yaml` L45 to L50: already IS-632 | PS#4 |
+| IS-668 | `docs/audit/integrity_audit_2026.md` L1065 to L1087 (IA-P3-04) | PS#2 |
+| IS-669 | `core/config_loader.py` L481 to L499 | PS#3 |
+| IS-670 | `capital/position_sizer.py` L159 to L168, L195 to L200, L481 to L485 | PS#5 |
+| IS-671 | `tests/unit/test_ni18_constraint_reports_multiplier.py` L14 to L15 | PS#6 |
+| IS-672 | `signals/signal_processor.py` L1032 to L1033, L1234 | PS#7, RE#4 |
+| IS-673 | `tests/unit/test_config_auditor.py` L499 to L502 | PS#8 |
+| IS-674 | `orders/order_placer.py` L115, L121 to L124 (OP-NS2) | RE#1, FL#3 (part) |
+| IS-675 | `signals/signal_processor.py` L1282 to L1288 | RE#2 |
+| IS-676 | `signals/signal_processor.py` L1260 to L1262, L1266, L1486 to L1489 | RE#3 |
+| IS-677 | `main.py` L2881 to L2883, L2892 to L2895, L2909 to L2910 (L2914 to L2917 are CD-527's) | RE#5 |
+| IS-678 | `strategies/schema.py` L127 | RE#6 |
+| IS-679 | `orders/order_placer.py` L711 to L716 | RE#7 |
+| IS-680 | `core/state_store.py` L641 to L650, L824 to L830, L914 to L924, L978 to L987 | RE#8 |
+| IS-681 | `main.py` L763 to L768 | FL#1 |
+| IS-682 | `orders/eod_squareoff.py` L240, L252 to L256, L417 to L423, L529 | FL#2 |
+| IS-683 | `orders/order_placer.py` L966 to L968, L1806 to L1807, L1935 to L1936 (L121 to L124: IS-674; L2093: IS-698) | FL#3 (rest) |
+| IS-684 | `orders/order_reconciler.py` L2486 to L2489, L3625 to L3627, L3634 to L3635, L3674, L3680 to L3681 | FL#4 |
+| IS-685 | `signals/signal_processor.py` L785 to L789, L1465 to L1477 | FL#5 |
+| IS-686 | `capital/fund_manager.py` L2272 to L2277 | FL#6 |
+| IS-687 | `capital/fund_manager.py` L2581 to L2582 | FL#7 |
+| IS-688 | `main.py` L2780 to L2813 | FL#8, LR#1 |
+| IS-689 | `config/system_config.yaml` L309 to L312 | FL#9 |
+| IS-690 | `main.py` L2055 to L2073 | LR#2 |
+| IS-691 | `main.py` L986 to L990 | LR#3 |
+| IS-692 | `orders/order_reconciler.py` L3744 to L3747 | LR#4 |
+| IS-693 | `orders/order_reconciler.py` L2358 to L2366, L2381 | LR#5 |
+| IS-694 | `orders/order_reconciler.py` L3995 to L4013 | LR#6 |
+| IS-695 | `orders/order_reconciler.py` L1502 to L1512, L1555 to L1559 | LR#7 |
+| IS-696 | `orders/order_reconciler.py` L1796 to L1810 | LR#8 |
+| IS-697 | `orders/order_reconciler.py` L3821 to L3824 | LR#9 |
+| IS-698 | `orders/order_placer.py` L2089 to L2097, L2129 to L2135 | LR#10, FL#3 (L2093) |
+| IS-699 | `orders/order_manager.py` L401 to L402 | LR#11 |
+| IS-700 | `core/state_store.py` L1253 to L1269 | LR#12 |
+| IS-701 | `core/state_store.py` L2726 to L2728, L2730 to L2733 | LR#13 |
+| IS-702 | `core/config_loader.py` L1866 to L1869, L1873 to L1881 (L1870 to L1872 are IS-611's and CD-543's) | LR#14 |
+| IS-703 | `docs/decisions/11_absolute_kill_ladder.md` L26 to L29, L119 to L130 | LR#15 |
+| IS-704 | `capital/fund_manager.py` L446 to L454, L2168, L2312 to L2326; `capital/drift_handler.py` L104 to L108 | LR#16 |
+| IS-705 | `tests/unit/test_invariant.py` L154 to L164 | LR#17 |
+| IS-706 | `ops_dashboard/backend/readers/db_reader.py` L355 to L358 | LR#18 |
+| IS-707 | `scripts/system_manager.py` L150 to L158, L224 to L229 | LR#19 |
+| IS-708 | `reports/daily_report.py` L450 to L453, L1202 to L1205 | LR#20 |
+| IS-709 | `capital/strategy_governor.py` L105 | GA#1 |
+| IS-710 | the LEDGER3A record, L443 to L454, L461 to L475, L477 to L507, L514 to L515, L522 to L540 (beyond IS-658) | GA#2 |
+| IS-711 | `ops_dashboard/docs/G3_0_CONTROL_PLANE_INVESTIGATION.md` L1 to L6, L55 to L65, L138 | GA#3 |
+| IS-712 | `ops_dashboard/docs/G2a_capacity_inventory.md` L1 to L6, L143 | GA#4 |
+| IS-713 | `tests/unit/test_mc6_zero_multiplier_skip.py` L18 to L20; `tests/unit/test_fix133_dynamic_sizing.py` L78 to L80 | GA#5 |
+| IS-714 | `core/state_store.py` L3194 to L3214 | GA#6 |
+| IS-715 | `core/state_store.py` L1844 to L1850, L2452 to L2455 | GA#7 |
+| IS-716 | `main.py` L1043 to L1055, L1230 to L1245, L4126 to L4133 | GA#8 |
+| IS-717 | `alerts/telegram_notifier.py` L357 to L363, L398 to L400 | GA#9 |
+| IS-718 | `core/schema.sql` L952 to L955, L963, L969, L971 | GA#10 |
+| IS-719 | `tests/unit/test_fix135_shadow_engine.py` L17 to L19 | GA#11 |
+| IS-720 | `tests/crash_test/ct_day3_isolated_batch2.py` L269 to L318 | GA#12 |
+| IS-721 | `core/time_authority.py` L94 to L109 | GA#13, XC#2 |
+| IS-722 | `core/config_auditor.py` L401 to L413 | GA#14 |
+| IS-723 | `config/system_config.yaml` L3 to L5 | GA#15 |
+| IS-724 | `docs/web_claude/01_module_instructions/module_20_signal_processor.txt` L61 to L70 (SP6) | XC#1 |
+| IS-725 | `strategies/schema.py` L43 to L47 | XC#3 |
+| IS-726 | `docs/locked_decisions.yaml` L2615 to L2622 (S2) | XC#4 |
+| IS-727 | `config/system_config.yaml` L144 to L155 (L199 is IS-588's) | XC#5 |
+| IS-728 | `main.py` L3613; `orders/order_placer.py` L1206 (L585 is CD-548's) | XC#6 |
+| IS-729 | `docs/SYSTEM_MAP.md` L1383 to L1384 | RE CHECK C1 |
+| IS-730 | `PATHS.md` L366 | RE CHECK C2 |
+| IS-731 | `orders/order_reconciler.py` L430 to L439, L860 to L863 | LR CHECK (LR-17's sources) |
+| IS-732 | `orders/cnc_gtt_monitor.py` L1 to L22 | LR CHECK (LR-17's sources) |
+| IS-110 (half (a)) | existing technical record 03 (`03_STARTUP_RUNTIME_AND_SCHEDULER.md`) L25, L164 to L177, L306 (IS-017 lists L105 to L107, L270, L310 only) | GA#16 |
+| IS-111 (half (a)) | existing technical record 02 (`02_REPOSITORY_AND_FILE_MAP.md`) L952, L1959 to L1972 (L1963 the PD CHECK's uncited source; IS-017 lists L1959 only) | PD-17; PD CHECK |
+| — (cited by record ID) | A04 CS-08 (A04 AUDIT L3115 to L3126); A02 L-11 (A02 AUDIT L352 to L362); A06 WI-19 and A08 VO-29 (A06 AUDIT L1299 to L1320; A08 AUDIT L176, L2000) | FL#10 = LR#22; LR#21 (and the PD CHECK's A02 L-11); GA#17 |
+
+- **Totals:** 73 legacy passages numbered (IS-660 to IS-732), two project-record rows (IS-110, IS-111), one row already numbered (IS-632), four approved records cited by their IDs; the other section-9 rows that are code lines read only as FACT are not intent sources and get no number (as the RE CHECK notes for its section 4.2). The lead may prefer IS numbers for the approved records too (IS-112 to IS-114); not proposed, since each resolves by its own ID (A7).

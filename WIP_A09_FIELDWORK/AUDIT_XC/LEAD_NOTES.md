@@ -9,3 +9,11 @@
    tests on evidence whether it is an ISSUE and in which part (GA owns the allocator); outcome to the cross-part check; I do not
    decide it silently.
 6. Section 9's passages to be numbered in the cross-part check; S5 date discrepancy (2026-04-14 vs 2026-04-17) noted, no result change.
+
+## Lead decisions on the CHECK (Claude, 03-Dec-2026 15:46 IST)
+1. The CHECK's 6 confirmations and 5 corrections (no result changed) are accepted for assembly; the CHECK governs the draft.
+2. EV-19's line: decided by Rama (D-38, reading (b); OIR A06-08 AGREED). The "stays OPEN FOR RAMA" wording is corrected everywhere.
+3. XC-01 condition (b) now contested (with RE-08 part (1), same structure): no KNOWN DEFECT on either reading; flagged for ChatGPT.
+4. Related records: 29 not in the manifest, 24 cited by no part (A01 M-07, M-08 added), 3 borderline: to the cross-part check.
+5. RENG L312-L315 stale force_intraday_only comment: to the cross-part check for placement (RE-01 or XC-10), counted once.
+6. Allocator date.today(): already GA-05 (iii) item (4); no new record.

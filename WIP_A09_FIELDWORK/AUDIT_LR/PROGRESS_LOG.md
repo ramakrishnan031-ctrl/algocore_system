@@ -13,3 +13,4 @@ Format: <DD-Mon-YYYY HH:MM IST> | <role> | <section done> | <file(s)> | <next st
 03-Dec-2026 14:16 IST | WRITER | sections 6 to 9 (totals, could not establish, questions, sources beyond the intent-sources file) | A09_AUDIT_LR_DRAFT.md | final script checks and hand-back
 03-Dec-2026 14:17 IST | WRITER | final script checks passed (53 items once; 38 IDs contiguous; sources listed = cited); draft complete | A09_AUDIT_LR_DRAFT.md | hand-back to the lead; the part's checker next
 03-Dec-2026 14:33 IST | CHECKER | header, sections 1 and 2 (script check of the 53 items), block 1 verdicts LR-01 to LR-08 | A09_AUDIT_LR_CHECK.md | block 2 (LR-09 to LR-16)
+03-Dec-2026 14:43 IST | CHECKER | block 2 verdicts LR-09 to LR-16 (and an added fact under LR-08) | A09_AUDIT_LR_CHECK.md | block 3 (LR-17 to LR-22)

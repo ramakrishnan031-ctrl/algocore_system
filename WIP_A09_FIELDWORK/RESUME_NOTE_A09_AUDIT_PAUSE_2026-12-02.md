@@ -47,3 +47,5 @@ clone algocore_system (read-only, main), the legacy repo (read-only, checkout 97
 /home/claude/a09_backup_clone, copy WIP_A09_FIELDWORK/ to /home/claude/a09_fieldwork and TOOLS_SNAPSHOT/ to
 /home/claude/a09_fieldwork/tools/. Handoff files already sent to ChatGPT are in HANDOFFS_SENT_SNAPSHOT/ (diff files omitted:
 they are reproducible from main).
+
+SUPERSEDED on 03-Dec-2026 17:07 IST by RESUME_NOTE_A09_AUDIT_PAUSE_2026-12-03.md

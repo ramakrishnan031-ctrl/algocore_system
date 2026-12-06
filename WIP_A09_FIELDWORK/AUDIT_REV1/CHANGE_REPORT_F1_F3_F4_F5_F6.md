@@ -467,3 +467,58 @@ estimate's call L2443, the bad-structure test L2447, the sizer call L2455, the t
 | R3 | 13, A14 row (third column) | "at Revision 1 (... referral R3): the delivery of the alert body's fixed texts (A06's content; PD-27)" |
 
 No record added; no result, classification, severity word or count changed; A06's approved records unchanged.
+
+## Part 2 — final pass, revised totals and verification
+
+| Place | Change |
+|---|---|
+| Status | "Revision 1, in two parts (the corrections of findings 1, 3, 4, 5 and 6; then Claude's decisions on the points they referred and on the six-category verification of finding 2), answers the six findings and is not yet reviewed by ChatGPT"; "not approved by Rama" kept |
+| Revision history (Revision 1 entry) | the reward-to-risk clause (D1) and the finding-2 clause (D4) as above; a "Revision 1, part 2" sentence appended (D1 to D5 and the unchanged results) |
+| 1.5 | the Revision 1 bullet: "... referred to Claude, who decided it in Revision 1's second part (next bullet)"; new bullet "Revision 1, part 2" (who and when; D1 to D5; the code and records re-read; the counts) |
+| 1.9, second paragraph | "its second part records Claude's decisions on the points referred (the rows D2.2, D2.3, D2.5 and D2.11 of section 19.2; D1.9 in section 19.1)" |
+| 19.2, intro | one sentence: part 2 recorded in rows D2.2, D2.3, D2.5 and D2.11 and in the bullets |
+| 19.4 | a "Revision 1, part 2" verification paragraph (the checks below) |
+
+**Revised totals (verified by script on the final text, 06-Dec-2026 17:32 IST):**
+- Items 309: 309 distinct rows in section 2, each once; every Records cell equal to its owning part's n.2.1 to n.2.6 row.
+- IDs 189: PD 31, PS 29, RE 31, FL 33, LR 38, GA 16, XC 11; each defined once (PD-30's and RE-28's pointer lines in their MATCH
+  tables are not definitions); each part contiguous.
+- ISSUE 80, UNKNOWN / NOT ESTABLISHED 19, MATCH 80, not counted 10 (179 counted) — unchanged by part 2. KNOWN DEFECT given 0.
+- Severity tally (section 18): 21 / 15 / 9 / 2 / 8 / 0 / 25 = 80 (was 22 / 15 / 9 / 3 / 8 / 0 / 23); 38 records carry "minor" (was 40).
+- Contested KNOWN DEFECT readings (section 15 (c), equal to 1.6 and 18): **15 records** with a KNOWN DEFECT on one reading (PD-06, PD-11,
+  **PD-14**; RE-02, RE-03, RE-04, RE-15, RE-28; FL-01, FL-03, FL-13, FL-15; LR-06, LR-17; GA-01): **range 0 to 15** (was 0 to 14);
+  **5 records** give none on either reading (RE-08 part (1), **LR-03** latent part, LR-05, LR-14 part (i) and latent part, XC-01) (was 4).
+- Every bare A09 record ID resolves; every A09 IS/IC/CD/RS number cited resolves (336 IS, 52 IC, 49 CD, 56 RS); the 25 citations that
+  do not resolve are the same other topics' numbers written in runs as at the start of part 2 (A06 CD-12, CD-32; A07 IC-011; A01 IC-29,
+  IC-44, IC-51, IC-52; A02 IC-19; A04 IS-113; A05 IS-177).
+- Appendix B: its 88 rows are the items of tables 5.2.1 to 5.2.6 and 6.2.1 to 6.2.6; its counts recomputed from its rows (462/48/0/18;
+  PD 281/25/0/6; PS 181/23/0/12; per-item figures 35/16/3 and 15/15/7).
+- Tables: every row has its header's cell count (the two quoted bars added in 5.5's A06 row are escaped; IS-664's as before).
+- Identifier scan (`tools/scan_identifiers.py`) on the AUDIT, the evidence file, this report and the log: no finding.
+- The evidence file is byte-identical to its state at the start of part 2 (no number or row needed to change).
+- Clone checks after the work (06-Dec-2026 17:32 IST): legacy HEAD `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, shallow, status and
+  `--porcelain --ignored` empty; algocore_system HEAD `14c9eaf03bbc9e7657a426c69f4536b7d26294cf`, `main`, status empty. Nothing written
+  to either clone, run or imported; no endpoint contacted; no credential file opened; the legacy `AGENTS.md` files not opened. The scratch
+  scripts (in a scratch directory under `/tmp`, run with `python3 -I`, standard library only) were deleted after use.
+
+## Part 2 — for Claude's attention
+
+1. **PD-14 part (iii) is a new contested reading** (D2): all four conditions hold only on one combination of readings (M-4 read as
+   covering any invalid derived input, which PS-08 already records as one of two readings, and the approved A02 L-11's reading of a
+   range validator, with the work environment's Pydantic 2.13.5 as INTERPRETATION). None given; contested range now 0 to 15. No record
+   meets "all four conditions clearly hold", so no "KNOWN DEFECT (provisional)" label was used.
+2. **LR-03's latent part and LR-14's latent part** now state (c) on the two readings and give none on either reading ((a) fails);
+   "none on either reading" goes from 4 to 5 records (LR-03 new; LR-14 already counted).
+3. **GA-03 part (4)**: its (c) became "not established" (the form of another topic's stored money value), consequential to re-wording
+   GA-03's single (c) clause; outcome unchanged ((a) fails).
+4. **PS-10's headline** says "a negative one skips silently through `ZERO_MULTIPLIER`" while its body and the code give a WARNING
+   (`position_sizer.zero_multiplier_skip`, L581 to L591; logger passed, `main.py` L2851). Not changed (outside D2).
+5. **D1's ready wording** is in section 14 as a block quotation labelled "not added; for ChatGPT's review of Revision 1 only", so it
+   cannot be read as a candidate; ChatGPT decides whether it is added.
+6. **Section 1.6's (c) note** now quotes the A01 rule's definition of the documented set-up ("with the committed input or a malformed
+   input that a validation step exists to reject") and names the two readings used in the re-tests; a method statement for ChatGPT's
+   review (it changes no approved record).
+7. **Section 19.1** ends "On this evidence each of the six categories is accounted for, for every PD and PS item; the first version's gap
+   is answered for ChatGPT's review of Revision 1" — a neutral wording choice that Claude may adjust.
+8. Part 1's referral items 4 to 7 (wording precision IS-733, RE-06's stale "minor", RE-16's precision, the accepted points A to H) were
+   outside this brief and are untouched.

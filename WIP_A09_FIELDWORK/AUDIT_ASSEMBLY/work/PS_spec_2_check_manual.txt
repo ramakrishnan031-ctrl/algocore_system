@@ -1,0 +1,121 @@
+@@@ id=PS-M01 | src=CHECK L31 (section 2, row A09-AP-22) | op=replace | scope=S2.1
+<<<OLD
+PS-02 (ISSUE, minor; KNOWN DEFECT considered and not given)
+>>>
+<<<NEW
+PS-02 (ISSUE, minor, with a MATCH part; KNOWN DEFECT considered and not given)
+>>>
+
+@@@ id=PS-M02 | src=CHECK L51 (PS-02 wording: the gate path) | op=replace | scope=PS-02
+<<<OLD
+neither path is built at the committed files (P06-S044, P07-S024)
+>>>
+<<<NEW
+the retest path is not built at the committed files, and the gate path is reached only by rows rehydrated from `gate_state`, no route adding new ones (P06-S044, P07-S024)
+>>>
+
+@@@ id=PS-M03 | src=CHECK L60 (PS-03 corr. 3) | op=replace | scope=PS-03
+<<<OLD
+the gate path's stored prices and the retest prices are part PD's subject and their paths are not built at the committed files
+>>>
+<<<NEW
+the gate path's stored prices and the retest prices are part PD's subject; the retest path is not built at the committed files, and the gate path is reached only by rows rehydrated from `gate_state`, no route adding new ones (P06-S044, P01-S105)
+>>>
+
+@@@ id=PS-M04 | src=CHECK L68 (PS-04 result paragraph replaced; PS lead decision 2) | op=field_set | scope=PS-04 | field=Result and classification
+<<<NEW
+ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH parts: (1) what the input guard tests: the earlier texts give it an order-level purpose (X), while BUG-NI17, which names FIX-041 and its Guard 2 (L641 to L649), and the later q9 test (L41 to L43, L710 to L712) state that it tests the risk arm before the minimum, deliberately, "even though concentration would have clamped the final quantity to something tiny"; the later and naming sources replace (X) on this point (MATCH with a recorded conflict, the A01 AUDIT's supersession rule); (2) the output guard guards the ordered quantity as BUG-NI17 states, and it cannot fire at the committed weights, which its own text calls latent, for another reason (PS-01 point 8). ISSUE part: the cap is an absolute share count applied to a quantity that scales with the broker balance, so from a total of about Rs 50,000 the guard rejects signals with ordinary stop distances whose orders would be far below the cap (at Rs 10,00,000, every entry below about Rs 100 with a 1 % stop); the texts that run with the guard describe an anomaly ("micro-fraction sl_distance", "million-share orders", "to prevent broker account suspension"), and the later sources' own case is an "absurd risk arm" (the q9 test: "sl_distance just above min_tick", L716 to L720); no source states that the guard is meant to reject such ordinary signals: a weakness that the code demonstrates (Document 04, section 5.3: Logic and calculation; Weakness), intent for that reach not established (candidate PS-R2). No severity word: the case needs no configuration, switch or input value other than a committed one (the guard runs on every call); it needs a broker balance above about Rs 50,000 (total capital is the broker balance, `capital/fund_manager.py` L477, L1449), whose production value is UNKNOWN / NOT ESTABLISHED (A09-U-09; PS-15 point 1); the comment's Rs 10,587 is HISTORICAL. KNOWN DEFECT considered and not given: (a) holds (Guard 2 is the mechanism meant to stop an oversized quantity); (b) holds on the single reading (whenever `qty_by_risk` exceeds the cap the signal is rejected, for certain); (c) holds as INTERPRETATION (the q9 test and BUG-NI17 describe the case, and nothing committed bounds the broker balance); (d) fails (the q9 test and BUG-NI17 state the ordering as deliberate).
+>>>
+
+@@@ id=PS-M05 | src=CHECK L80 (PS-06 corr. 1: the first sentence, which the CHECK's two sentences replace; the following "The other points ..." sentence kept) | op=replace | scope=PS-06
+<<<OLD
+The sources differ on what the reported constraint names when the tier lowers the size (M16's "TIER" and the docstring's "what bound the qty", against P10's binding layer among four layers), and the code reports the rung, P10's reading; BUG-NI18 settles only the upward case.
+>>>
+<<<NEW
+The sources differ on what the reported constraint names when the tier lowers the size: M16 PS4 lists "TIER" among the values of "what bound the qty" (2026-04-17), while the `SizingResult` docstring's list, which the code follows, has no tier value (its lines undated except the ZERO_MULTIPLIER line, M-C6, 16-Jul-2026) (IC-512; neither names the other; P10's "binding layer", replaced as a model by the later M16 PS2, PS-16, agrees with the docstring); the code reports the rung. BUG-NI18 settles only the upward case.
+>>>
+
+@@@ id=PS-M06 | src=CHECK L81 (PS-06 corr. 2: impact, the one-share floor) | op=replace | scope=PS-06
+<<<OLD
+at the committed weights every stored binding constraint of a successful size names a rung whose quantity the order did not reach
+>>>
+<<<NEW
+at the committed weights every stored binding constraint of a successful size with a raw quantity of 2 or more names a rung whose quantity the order did not reach (with a raw quantity of 1 the one-share floor keeps the order at the rung's quantity)
+>>>
+
+@@@ id=PS-M07 | src=CHECK L84 (PS-06 KD for the OFF-mode reason) | op=insert_after | scope=PS-06
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no mechanism re-points the constraint for a weight below 1).
+>>>
+<<<NEW
+For the OFF-mode reason: (a) and (b) hold; (c) fails (mode OFF and a lot size or threshold above 1 are needed, neither committed); (d) is not established.
+>>>
+
+@@@ id=PS-M08 | src=CHECK L95 (PS-08 corr. 1: route deleted from the code path) | op=delete | scope=PS-08
+<<<OLD
+, L1681 to L1683 (`admit_prepared`)
+>>>
+
+@@@ id=PS-M09 | src=CHECK L169 (PS-21 label; PS lead decision 6) | op=replace | scope=ROW:PS-21
+<<<OLD
+MATCH (A09 side of A01 M-28: no product fallback in the sizer; an unknown intent refused as PS8 states); IC-514 recorded (the later sources place the inversion in `_derive_prices`; S7's text names PS10).
+>>>
+<<<NEW
+MATCH with a recorded conflict (IC-514: the later M16 PS10 and SPW4 place the inversion in `_derive_prices`; S7's parenthesis names PS10) (A09 side of A01 M-28: no product fallback in the sizer; an unknown intent refused as PS8 states).
+>>>
+
+@@@ id=PS-M10 | src=CHECK L201 (A02 row: registry text, VO-29) | op=row_append | scope=S5 | row=A02 ( | cell=2 | sep=NONE
+<<<NEW
+; the registry entries `position_sizer`, `sizer.risk_bind` and `sizer.live_margin` (`config/expected_managers.yaml` L45 to L50, L226 to L239): their acted meanings, the `sizer.risk_bind` reason "cannot bind for any legal config (ratio >=2 structurally); acted>0 = the algebra changed" against the counter's increments on zero-size failures, and line references that name `297b587`, not the baseline (A02's file; A15's mechanism, as the A08 AUDIT assigned them, VO-29)
+>>>
+
+@@@ id=PS-M10b | src=CHECK L201 (A02 row records) | op=replace | scope=S5
+<<<OLD
+| PS-02, PS-10, PS-11, PS-12, PS-13, PS-18, PS-25 |
+>>>
+<<<NEW
+| PS-02, PS-10, PS-11, PS-12, PS-13, PS-18, PS-25, PS-27 |
+>>>
+
+@@@ id=PS-M11 | src=CHECK L203 (A15 row) | op=row_append | scope=S5 | row=A15 ( | cell=2 | sep=NONE
+<<<NEW
+; the evidence record keeps the whole sizing breakdown, the store that holds the raw and tiered quantities, which the `trades` row does not (`core/evidence_contract.py` L113 to L119; PS-06)
+>>>
+
+@@@ id=PS-M12 | src=CHECK L208 (section 6 conflicts bullet: PS-04 removed) | op=delete | scope=S6
+<<<OLD
+PS-04 (the guard's purpose), 
+>>>
+
+@@@ id=PS-M13 | src=CHECK L208 (section 6 conflicts bullet: sentence added) | op=insert_after | scope=S6
+<<<OLD
+PS-21 records IC-514 with the reading on which its sources agree.
+>>>
+<<<NEW
+PS-04's ordering point is a MATCH part with a recorded conflict (BUG-NI17 names FIX-041's Guard 2; the later q9 test), and its ISSUE part is a weakness that the code demonstrates (an absolute cap on a capital-scaled quantity).
+>>>
+
+@@@ id=PS-M14 | src=CHECK L209 (KD row: PS-11 added) | op=insert_after | scope=S6
+<<<OLD
+PS-10 ((a) fails),
+>>>
+<<<NEW
+PS-11 (points 1 to 3: (a) holds; (b) and (c) fail: unwired or unreached),
+>>>
+
+@@@ id=PS-M15 | src=CHECK L209 (KD row: PS-05 completed) | op=replace | scope=S6
+<<<OLD
+PS-05 ((a) holds; (b) fails: unwired)
+>>>
+<<<NEW
+PS-05 ((a) holds; (b) and (c) fail: unwired; (d) holds for the 0.0, negative and NaN edges)
+>>>
+
+@@@ id=PS-M16 | src=CHECK L216 (section 8, A09-Q-05 context) | op=replace | scope=S8
+<<<OLD
+in the committed configuration the only such exception the callers could cause is an empty tier on the retest path, which is switched off
+>>>
+<<<NEW
+in the committed configuration the callers could cause such an exception only through an empty tier on the retest path, which is switched off, or a non-positive price stored in a rehydrated gate row, whose existence is not established
+>>>
+

@@ -1,0 +1,96 @@
+@@@ id=PS-S01 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 | 
+>>>
+<<<NEW
+
+| IS-667 | 
+>>>
+
+@@@ id=PS-S02 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 | 
+>>>
+<<<NEW
+
+| IS-668 | 
+>>>
+
+@@@ id=PS-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 | 
+>>>
+<<<NEW
+
+| IS-669 | 
+>>>
+
+@@@ id=PS-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 | 
+>>>
+<<<NEW
+
+| IS-632 (already in half (b); no new number) | 
+>>>
+
+@@@ id=PS-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 | 
+>>>
+<<<NEW
+
+| IS-670 | 
+>>>
+
+@@@ id=PS-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 | 
+>>>
+<<<NEW
+
+| IS-671 | 
+>>>
+
+@@@ id=PS-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 7 | 
+>>>
+<<<NEW
+
+| IS-672 | 
+>>>
+
+@@@ id=PS-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 8 | 
+>>>
+<<<NEW
+
+| IS-673 | 
+>>>
+
+@@@ id=PS-S09 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=PS-S10 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+are in section 9 (eight rows).
+>>>
+<<<NEW
+are in section 9 (eight rows: IS-667 to IS-673, and IS-632 for row 4).
+>>>
+

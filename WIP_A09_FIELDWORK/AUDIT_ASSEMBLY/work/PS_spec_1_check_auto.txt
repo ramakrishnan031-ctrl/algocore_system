@@ -1,0 +1,255 @@
+@@@ id=PS-A001 | src=CHECK L32 | op=replace | scope=ALL
+<<<OLD
+PS-04 (ISSUE, latent, with a MATCH part; KNOWN DEFECT considered and not given)
+>>>
+<<<NEW
+PS-04 (ISSUE, with a MATCH part; occurrence depends on the production capital, UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered and not given)
+>>>
+
+@@@ id=PS-A002 | src=CHECK L43 (PS-01 corr. 1; the common trailing "(P02-S189 ..." of old and new dropped) | op=replace | scope=PS-01
+<<<OLD
+only the value cap, a rejection, still applies
+>>>
+<<<NEW
+only the two rejections after it still apply, the output quantity guard (L656) and the value cap (L723)
+>>>
+
+@@@ id=PS-A003 | src=CHECK L44 | op=insert_after | scope=ALL
+<<<OLD
+The code gives the MED #8 instruction's outcome, a failed result, under its own constraint name, not "SL_DISTANCE_ZERO".
+>>>
+<<<NEW
+The test that pins the outcome names the renaming: "FIX-041: enhanced from SL_DISTANCE_ZERO" (`tests/unit/test_position_sizer.py` L634), so the name difference itself follows a later change that names MED #8's reason; the conflict IC-538 concerns only `ValueError` against a failed result.
+>>>
+
+@@@ id=PS-A004 | src=CHECK L50 | op=replace | scope=ALL
+<<<OLD
+A09 (the classification, the counter and the registry entry's text for this unit); the registry's consumers are A15's (section 5).
+>>>
+<<<NEW
+A09 (the classification, the handle L204 and the increment L510, and the counter's comment L508 to L509); A02 and A15 (the registry entry's text, its acted meaning and its line references, in A02's file and A15's mechanism, as the A08 AUDIT assigned them, VO-29: handed off, section 5).
+>>>
+
+@@@ id=PS-A005 | src=CHECK L58 | op=replace | scope=ALL
+<<<OLD
+on FCFS the entry is the trigger times (1 − 0.001), or (1 − 0.002) for the delivery files, and the stop is the entry times (1 − `sl_pct`), neither rounded to the tick (P01-S118)
+>>>
+<<<NEW
+on FCFS the entry is the trigger (or, on the FIX-067 re-anchor, the live price) times (1 − 0.001) for LONG and (1 + 0.001) for SHORT, (1 − 0.002) for the three delivery files (all LONG), and the stop is the entry times (1 − `sl_pct`) for LONG and (1 + `sl_pct`) for SHORT (`signals/signal_processor.py` L1779 to L1784, L1836 to L1839), neither rounded to the tick (P01-S118)
+>>>
+
+@@@ id=PS-A006 | src=CHECK L59 | op=replace | scope=ALL
+<<<OLD
+basis for "latent": the case needs an entry and a stop exactly one tick apart in exact arithmetic, which the committed FCFS derivation does not produce
+>>>
+<<<NEW
+basis for "latent": the case needs an entry and a stop exactly one tick apart in exact arithmetic, which on FCFS needs an entry method or offset other than the committed LIMIT with 0.1 % or 0.2 % (for example an offset of 0, with which a tick-grid trigger of Rs 5.00 at a 1 % stop is computed as 0.04999999999999982 and rejected) or a trigger off the tick grid, and otherwise the retest path, which the committed files do not build, or a rehydrated gate row, which no committed route adds
+>>>
+
+@@@ id=PS-A007 | src=CHECK L69 | op=replace | scope=PS-04
+<<<OLD
+(latent; with a MATCH part)
+>>>
+<<<NEW
+(with a MATCH part)
+>>>
+
+@@@ id=PS-A008 | src=CHECK L69 | op=replace | scope=ALL
+<<<OLD
+Intended against actual (a conflict between legacy sources that the code resolves one way); Logic and calculation (a test on a quantity that is not the order)
+>>>
+<<<NEW
+Logic and calculation (an absolute cap on a capital-scaled quantity); Weakness; Intended against actual (the guard's texts describe an anomaly)
+>>>
+
+@@@ id=PS-A009 | src=CHECK L69 | op=replace | scope=ALL
+<<<OLD
+Neither side names the other's text.
+>>>
+<<<NEW
+BUG-NI17 names FIX-041 and its Guard 2 (L641 to L642); the q9 test names the guard as G3 (L39 to L43).
+>>>
+
+@@@ id=PS-A010 | src=CHECK L69 | op=replace | scope=ALL
+<<<OLD
+Intended against actual; Logic and calculation.
+>>>
+<<<NEW
+Logic and calculation; Weakness; Intended against actual.
+>>>
+
+@@@ id=PS-A011 | src=CHECK L75 | op=replace | scope=ALL
+<<<OLD
+(c) and (d) are not tested further.
+>>>
+<<<NEW
+(c) fails as well: under the documented set-up no live margin reaches the conversion, because `main.py` passes no adapter (L2840 to L2863), as A04 RD-10 records for its side; (d) holds for the 0.0, negative and NaN edges (FIX-072's "fallback to static on error"; A04 RD-10: "no source treats a zero margin as a valid figure") and for point (iv), and is not established for points (ii), (iii) and (v) (no source states a bound, a counting rule for a failed conversion, or which leverage the reservation was to use).
+>>>
+
+@@@ id=PS-A012 | src=CHECK L81 | op=replace | scope=ALL
+<<<OLD
+so the reported rung is `CONCENTRATION` while the order is half or 70 % of that rung's quantity
+>>>
+<<<NEW
+so the reported rung (`CONCENTRATION`, unless the bucket is nearly exhausted, PS-14) stands while the order is at most half or 70 % of that rung's quantity after flooring, or equal to it at a raw quantity of 1 (the one-share floor)
+>>>
+
+@@@ id=PS-A013 | src=CHECK L82 | op=replace | scope=ALL
+<<<OLD
+Latent part: the OFF-mode reason (mode OFF is not committed).
+>>>
+<<<NEW
+Latent part: the OFF-mode reason (mode OFF is not committed, and the case also needs a lot size above 1 or a `min_qty_threshold` above 1; the reason's quantities still show the actual cause, P02-S098).
+>>>
+
+@@@ id=PS-A014 | src=CHECK L83 | op=insert_after | scope=ALL
+<<<OLD
+the `trades` row stores ten keys (`orders/order_manager.py` L256 to L259) and not `raw_qty`, `tiered_qty`, `tier_multiplier`, `tier_mult`, `perf_weight` or `rung_before_multiplier` (P02-S145)
+>>>
+<<<NEW
+; the evidence record, where its recorder is built (`main.py` L3258 to L3266, L3622), keeps the whole breakdown as `sizing_breakdown` (`signals/signal_processor.py` L1443; `core/evidence_contract.py` L113 to L119; A15's and A06's, interface)
+>>>
+
+@@@ id=PS-A015 | src=CHECK L83 | op=replace | scope=ALL
+<<<OLD
+on the row the reduction can be read only through `tier_weight_applied` and the stored `qty_by_*` against `qty`
+>>>
+<<<NEW
+on the `trades` row the reduction can be read only through `tier_weight_applied` and the stored `qty_by_*` against `qty`; the evidence record keeps the raw and tiered quantities
+>>>
+
+@@@ id=PS-A016 | src=CHECK L89 | op=insert_after | scope=ALL
+<<<OLD
+INTERPRETATION: rule 14 and the attributed standard speak of missing parameters, and whether a missing instrument row is one is not stated; SPEC's principle names the pattern itself.
+>>>
+<<<NEW
+SPEC's statement also admits an exception "explicitly handled with documented recovery", which IC7's comment provides for a miss; the conflict is with its "no silent" heading and its ban on the catch-and-continue pattern, and the handler (`except Exception: pass`, L312 to L313) swallows every exception, not only the documented miss.
+>>>
+
+@@@ id=PS-A017 | src=CHECK L95 | op=replace | scope=ALL
+<<<OLD
+(`signals/signal_processor.py` L1233 to L1238, L2340 to L2345, L2616 to L2620, L1681 to L1683)
+>>>
+<<<NEW
+(`signals/signal_processor.py` L1233 to L1238, L2340 to L2345, L2616 to L2620; `admit_prepared`'s handler L1681 to L1683 cannot receive a sizer exception, the sizing having run in `_process_one` before the hand-off)
+>>>
+
+@@@ id=PS-A018 | src=CHECK L96 | op=replace | scope=ALL
+<<<OLD
+the PS8 raises cannot be triggered by the callers' inputs (P02-S089) except an empty tier on the retest path:
+>>>
+<<<NEW
+the PS8 raises cannot be triggered by the callers' inputs (P02-S089) except (a) a non-positive entry or stop price, which `_derive_prices` excludes on FCFS (L1786 to L1798) and which on the gate path depends on the stored prices (part PD's subject, P01-S105), and (b) an empty tier on the retest path:
+>>>
+
+@@@ id=PS-A019 | src=CHECK L97 | op=replace | scope=ALL
+<<<OLD
+the sizer's only broker call lies inside its own catch-all (L389 to L423), so no `BrokerError` can leave it and that branch cannot run (P02-S111)
+>>>
+<<<NEW
+the sizer's only broker call lies inside its own catch-all (L389 to L423); INTERPRETATION (P02-S111): no `BrokerError` can leave the sizer, so that branch cannot run
+>>>
+
+@@@ id=PS-A020 | src=CHECK L108 | op=replace | scope=ALL
+<<<OLD
+for the gate gap, (a) holds (the offset parameter is the mechanism FIX-066 describes) and (b) fails on the single reading (unwired: no call passes it).
+>>>
+<<<NEW
+for the gate gap, (a) holds (the offset parameter is the mechanism FIX-066 describes), (b) fails on the single reading (unwired: no call passes it), (c) fails (the case is not shown to arise under the documented set-up: the parameter is never passed and the gate path is fed only by rehydrated rows, P01-S105) and (d) holds as INTERPRETATION (FIX-066: "Reserve must cover the actual margin").
+>>>
+
+@@@ id=PS-A021 | src=CHECK L114 | op=replace | scope=ALL
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no validation mechanism exists for these inputs; condition (c) of the rule also excludes an input for which no validation exists).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) fails (no validation mechanism exists for these inputs; M-C6's `<= 0` test, L565, is meant for a zero or negative multiplier and does not claim a NaN); (c) fails (the rule excludes an input for which no validation exists); (b) and (d) are not reached.
+>>>
+
+@@@ id=PS-A022 | src=CHECK L120 | op=replace | scope=ALL
+<<<OLD
+KNOWN DEFECT not considered (inert or unused elements; no mechanism to test).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given for points (1) to (3): (a) holds (the offset parameter, L492; the COVER_ORDER and BRACKET_ORDER routes, L52 to L54 and L388; the performance weight, L545); (b) fails on the single reading (unwired or unreached: no call passes an offset or a weight, and no strategy can carry either intent; the routes work as PS7 states); (c) fails (the schema admits only INTRADAY and DELIVERY, `main.py` passes no `perf_weights`, and no call site passes an offset, so none of the cases arises under the documented set-up); (d) for (1) holds as INTERPRETATION only where the placed price exceeds the sized one (the gate path's moved BUY limit, PS-09: FIX-066's "Reserve must cover the actual margin"), and fails on FCFS, where the offset is applied to the entry before sizing so the sized entry is the placed price; (d) fails for (3) (the later records describe the weight as unwired and leave the choice open, DEC06, so not every source is contradicted); (d) is not established for (2) (the map's comments call the COVER_ORDER and BRACKET_ORDER values routine, `config/system_config.yaml` L207 to L211, while the strategy schema admits neither intent, and no source found says which governs). Not considered for point (5) (an unused import; no mechanism).
+>>>
+
+@@@ id=PS-A023 | src=CHECK L130 | op=replace | scope=ALL
+<<<OLD
+**Owner:** A09 (the sizer's texts and the registry entries for its units); A02 (the configuration comments); A15 (the registry's consumers).
+>>>
+<<<NEW
+**Owner:** A09 (the sizer's texts); A02 (the configuration comments, and the registry file's text and line references, as the A08 AUDIT assigned them, VO-29); A15 (the registry's mechanism and census).
+>>>
+
+@@@ id=PS-A024 | src=CHECK L131 | op=replace | scope=ALL
+<<<OLD
+**Issue category:** runtime claims without surviving evidence (Document 06, section 4.2); records consistency.
+>>>
+<<<NEW
+**Issue category:** runtime claims without surviving evidence (Document 06, section 4.2); Intended against actual, tested only where a code fact settles a claim (points 1 and 4).
+>>>
+
+@@@ id=PS-A025 | src=CHECK L141 | op=replace | scope=ALL
+<<<OLD
+(PS-05; A04 RD-10 and RD-11 record the same UNKNOWN)
+>>>
+<<<NEW
+(PS-05; A04 RD-10 records the same UNKNOWN, P03-S278; RD-11 records the branch as unreached in the `main.py` build)
+>>>
+
+@@@ id=PS-A026 | src=CHECK L151 | op=replace | scope=ALL
+<<<OLD
+M16 PS2, L17 to L28 (IS-544; 2026-04-17)
+>>>
+<<<NEW
+M16 PS2, L17 to L30 (IS-544; 2026-04-17)
+>>>
+
+@@@ id=PS-A027 | src=CHECK L190 | op=replace | scope=ALL
+<<<OLD
+Owner A09; A15 (the telemetry's consumers).
+>>>
+<<<NEW
+Owner A09 (the handle and the increment); A02 and A15 (the registry entry's text and line references, in A02's file and A15's mechanism; the census and the telemetry's consumers).
+>>>
+
+@@@ id=PS-A028 | src=CHECK L207 | op=replace | scope=ALL
+<<<OLD
+three carry "latent" alone (PS-04, PS-05, PS-10)
+>>>
+<<<NEW
+two carry "latent" alone (PS-05, PS-10); PS-04 carries no severity word (its occurrence depends on the production capital, UNKNOWN / NOT ESTABLISHED)
+>>>
+
+@@@ id=PS-A029 | src=CHECK L208 | op=replace | scope=ALL
+<<<OLD
+PS-06 (the reported constraint; IC-510, IC-512)
+>>>
+<<<NEW
+PS-06 (the reported constraint; IC-512)
+>>>
+
+@@@ id=PS-A030 | src=CHECK L209 | op=replace | scope=ALL
+<<<OLD
+considered and not given in nine records
+>>>
+<<<NEW
+considered and not given in ten records
+>>>
+
+@@@ id=PS-A031 | src=CHECK L209 | op=replace | scope=ALL
+<<<OLD
+not considered in PS-01 and PS-11 (wording or inert elements, no mechanism) and in PS-07's prefix point
+>>>
+<<<NEW
+not considered in PS-01, in PS-11 point 5 (an unused import) and in PS-07's prefix point
+>>>
+
+@@@ id=PS-A032 | src=CHECK L217 | op=replace | scope=ALL
+<<<OLD
+One legacy test calls the ordering deliberate ("a sanity guard on the arithmetic, not on the order"); the cap's own comment and rejection message describe a guard against oversized orders.
+>>>
+<<<NEW
+A later comment in the code keeps this check "deliberately" and adds a second check on the quantity actually ordered, and one legacy test calls the ordering deliberate ("a sanity guard on the arithmetic, not on the order"), testing it on an extreme case; the cap's own comment and rejection message describe a guard against oversized orders.
+>>>

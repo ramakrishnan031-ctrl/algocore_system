@@ -1,0 +1,122 @@
+OK   PS-A001 op=replace scope=ALL src=CHECK L32
+OK   PS-A002 op=replace scope=PS-01 src=CHECK L43 (PS-01 corr. 1; the common trailing "(P02-S189 ..." of old and new dropped)
+OK   PS-A003 op=insert_after scope=ALL src=CHECK L44
+OK   PS-A004 op=replace scope=ALL src=CHECK L50
+OK   PS-A005 op=replace scope=ALL src=CHECK L58
+OK   PS-A006 op=replace scope=ALL src=CHECK L59
+OK   PS-A007 op=replace scope=PS-04 src=CHECK L69
+OK   PS-A008 op=replace scope=ALL src=CHECK L69
+OK   PS-A009 op=replace scope=ALL src=CHECK L69
+OK   PS-A010 op=replace scope=ALL src=CHECK L69
+OK   PS-A011 op=replace scope=ALL src=CHECK L75
+OK   PS-A012 op=replace scope=ALL src=CHECK L81
+OK   PS-A013 op=replace scope=ALL src=CHECK L82
+OK   PS-A014 op=insert_after scope=ALL src=CHECK L83
+OK   PS-A015 op=replace scope=ALL src=CHECK L83
+OK   PS-A016 op=insert_after scope=ALL src=CHECK L89
+OK   PS-A017 op=replace scope=ALL src=CHECK L95
+OK   PS-A018 op=replace scope=ALL src=CHECK L96
+OK   PS-A019 op=replace scope=ALL src=CHECK L97
+OK   PS-A020 op=replace scope=ALL src=CHECK L108
+OK   PS-A021 op=replace scope=ALL src=CHECK L114
+OK   PS-A022 op=replace scope=ALL src=CHECK L120
+OK   PS-A023 op=replace scope=ALL src=CHECK L130
+OK   PS-A024 op=replace scope=ALL src=CHECK L131
+OK   PS-A025 op=replace scope=ALL src=CHECK L141
+OK   PS-A026 op=replace scope=ALL src=CHECK L151
+OK   PS-A027 op=replace scope=ALL src=CHECK L190
+OK   PS-A028 op=replace scope=ALL src=CHECK L207
+OK   PS-A029 op=replace scope=ALL src=CHECK L208
+OK   PS-A030 op=replace scope=ALL src=CHECK L209
+OK   PS-A031 op=replace scope=ALL src=CHECK L209
+OK   PS-A032 op=replace scope=ALL src=CHECK L217
+OK   PS-M01 op=replace scope=S2.1 src=CHECK L31 (section 2, row A09-AP-22)
+OK   PS-M02 op=replace scope=PS-02 src=CHECK L51 (PS-02 wording: the gate path)
+OK   PS-M03 op=replace scope=PS-03 src=CHECK L60 (PS-03 corr. 3)
+OK   PS-M04 op=field_set scope=PS-04 src=CHECK L68 (PS-04 result paragraph replaced; PS lead decision 2)
+OK   PS-M05 op=replace scope=PS-06 src=CHECK L80 (PS-06 corr. 1: the first sentence, which the CHECK's two sentences replace; the following "The other points ..." sentence kept)
+OK   PS-M06 op=replace scope=PS-06 src=CHECK L81 (PS-06 corr. 2: impact, the one-share floor)
+OK   PS-M07 op=insert_after scope=PS-06 src=CHECK L84 (PS-06 KD for the OFF-mode reason)
+OK   PS-M08 op=delete scope=PS-08 src=CHECK L95 (PS-08 corr. 1: route deleted from the code path)
+OK   PS-M09 op=replace scope=ROW:PS-21 src=CHECK L169 (PS-21 label; PS lead decision 6)
+OK   PS-M10 op=row_append scope=S5 src=CHECK L201 (A02 row: registry text, VO-29)
+OK   PS-M10b op=replace scope=S5 src=CHECK L201 (A02 row records)
+OK   PS-M11 op=row_append scope=S5 src=CHECK L203 (A15 row)
+OK   PS-M12 op=delete scope=S6 src=CHECK L208 (section 6 conflicts bullet: PS-04 removed)
+OK   PS-M13 op=insert_after scope=S6 src=CHECK L208 (section 6 conflicts bullet: sentence added)
+OK   PS-M14 op=insert_after scope=S6 src=CHECK L209 (KD row: PS-11 added)
+OK   PS-M15 op=replace scope=S6 src=CHECK L209 (KD row: PS-05 completed)
+OK   PS-M16 op=replace scope=S8 src=CHECK L216 (section 8, A09-Q-05 context)
+OK   PS-D01 op=replace scope=S2.4 src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site recorded in LR-37)
+OK   PS-D02 op=replace scope=PS-15 src=CROSSCHECK D1.7 (A7: P03-S278 is A04's statement)
+OK   PS-D03 op=insert_before scope=S1 src=CROSSCHECK D1.14 (point 2 (a): PS section 1, routes)
+OK   PS-D04 op=insert_after scope=PS-08 src=CROSSCHECK D1.16 (point 3: PS-08 names the OverflowError of an infinite total)
+OK   PS-D05 op=replace scope=PS-09 src=CROSSCHECK D1.17 (point 4: PS-09 severity)
+OK   PS-D06 op=replace scope=PS-09 src=CROSSCHECK D1.17 (point 4: PS-09 severity basis)
+OK   PS-D07 op=replace scope=PS-09 src=consequential on D1.17 (PS-09 title)
+OK   PS-D08 op=replace scope=S2.1 src=consequential on D1.17 (section 2.1, row A09-AP-28)
+OK   PS-D09 op=insert_before scope=ALL src=CROSSCHECK D1.13 (point 1: new record PS-29, UNKNOWN / NOT ESTABLISHED)
+OK   PS-D10 op=row_append scope=S5 src=CROSSCHECK D1.13 (handoff row A05)
+OK   PS-D10b op=replace scope=S5 src=consequential: A05 records cell
+     PS-D11a replaced 1 occurrences
+OK   PS-D11a op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, rows 1 and 2)
+     PS-D11b replaced 1 occurrences
+OK   PS-D11b op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, rows 1 and 6)
+     PS-D11r1 replaced 8 occurrences
+OK   PS-D11r1 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 1)
+     PS-D11r2 replaced 3 occurrences
+OK   PS-D11r2 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 2)
+     PS-D11r3 replaced 1 occurrences
+OK   PS-D11r3 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 3)
+     PS-D11r4 replaced 1 occurrences
+OK   PS-D11r4 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 4)
+     PS-D11r5 replaced 7 occurrences
+OK   PS-D11r5 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 5)
+     PS-D11r6 replaced 1 occurrences
+OK   PS-D11r6 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 6)
+     PS-D11r7 replaced 2 occurrences
+OK   PS-D11r7 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 7)
+     PS-D11r8 replaced 1 occurrences
+OK   PS-D11r8 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 8)
+OK   PS-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   PS-S09 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   PS-S10 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   PS-T01 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T02 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T03 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T04 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T05 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T06 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T07 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T08 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T09 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T10 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T11 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T12 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T13 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T14 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T15 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T16 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T17 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T18 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T19 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T20 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T21 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-T22 op=replace scope=ALL src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye)
+OK   PS-F01 op=replace scope=PS-04 src=CROSSCHECK D1.26 (point 13, rendering 2: PS-04 quotation as two quotations; `capital/position_sizer.py` L459 to L460 re-read)
+OK   PS-F02 op=replace scope=S6 src=CHECK s.7 (summary of the check) and CROSSCHECK D1.13
+OK   PS-F03 op=replace scope=S6 src=CROSSCHECK D1.13
+OK   PS-F04 op=replace scope=S6 src=CROSSCHECK D1.13
+OK   PS-F05 op=replace scope=S6 src=CROSSCHECK D1.13
+OK   PS-F06 op=replace scope=S6 src=CROSSCHECK D1.17 (consequential: the severity count)
+OK   PS-F07 op=replace scope=S6 src=PS lead decision 6 (consequential: PS-21 now carries the label)
+OK   PS-F08 op=replace scope=ALL src=assembly working-file header
+OK   PS-F09 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 111 FAIL 0

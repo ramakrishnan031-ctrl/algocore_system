@@ -1,0 +1,178 @@
+@@@ id=PS-D01 | src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site recorded in LR-37) | op=replace | scope=S2.4
+<<<OLD
+the fund manager's site (`capital/fund_manager.py` L2066) is part FL's
+>>>
+<<<NEW
+the fund manager's site (`capital/fund_manager.py` L2066) is recorded in LR-37 (part LR's mechanism; the cross-part check)
+>>>
+
+@@@ id=PS-D02 | src=CROSSCHECK D1.7 (A7: P03-S278 is A04's statement) | op=replace | scope=PS-15
+<<<OLD
+records the same UNKNOWN, P03-S278;
+>>>
+<<<NEW
+records the same UNKNOWN, A04 P03-S278;
+>>>
+
+@@@ id=PS-D03 | src=CROSSCHECK D1.14 (point 2 (a): PS section 1, routes) | op=insert_before | scope=S1
+<<<OLD
+Each record names the routes on which its finding lies.
+>>>
+<<<NEW
+The FIX-069 retry: the sizer runs again on the re-queued signal with a new snapshot (the cross-part check).
+>>>
+
+@@@ id=PS-D04 | src=CROSSCHECK D1.16 (point 3: PS-08 names the OverflowError of an infinite total) | op=insert_after | scope=PS-08
+<<<OLD
+a NaN price raises `ValueError` at L457 ("cannot convert float NaN to integer"),
+>>>
+<<<NEW
+an infinite total capital raises `OverflowError` at the same line (`risk_rs = total_capital * eff_risk_pct`, L456 to L457; the route is LR-02's and FL-09 (v)'s; the cross-part check),
+>>>
+
+@@@ id=PS-D05 | src=CROSSCHECK D1.17 (point 4: PS-09 severity) | op=replace | scope=PS-09
+<<<OLD
+- **Result and classification:** ISSUE (minor, latent).
+>>>
+<<<NEW
+- **Result and classification:** ISSUE, with latent parts.
+>>>
+
+@@@ id=PS-D06 | src=CROSSCHECK D1.17 (point 4: PS-09 severity basis) | op=replace | scope=PS-09
+<<<OLD
+Basis for "minor": the gap is at most 5 % of one size's margin, or Rs 2.00 a share on the gate path (Rs 0.40 of margin a share at the intraday leverage of 5.0).
+>>>
+<<<NEW
+No severity word for the buffer case at the committed values: at the one-share floor the entry is refused at the reservation (`REJECTED_RESERVE_FAILED`) instead of by the sizer, so the stored status differs, as in RE-06; latent for the buffer case at a weight reaching 1.0 (a size refused instead of reduced) and for the gate-path gap (as stated).
+>>>
+
+@@@ id=PS-D07 | src=consequential on D1.17 (PS-09 title) | op=replace | scope=PS-09
+<<<OLD
+is never passed (latent)
+>>>
+<<<NEW
+is never passed (with latent parts)
+>>>
+
+@@@ id=PS-D08 | src=consequential on D1.17 (section 2.1, row A09-AP-28) | op=replace | scope=S2.1
+<<<OLD
+PS-09 (ISSUE, minor, latent; KNOWN DEFECT considered and not given)
+>>>
+<<<NEW
+PS-09 (ISSUE, with latent parts; KNOWN DEFECT considered and not given)
+>>>
+
+@@@ id=PS-D09 | src=CROSSCHECK D1.13 (point 1: new record PS-29, UNKNOWN / NOT ESTABLISHED) | op=insert_before | scope=ALL | sep=\n\n
+<<<OLD
+## 4. Match records
+>>>
+<<<NEW
+##### PS-29 — The tick guard tests every stop distance against one global minimum (0.05) while the instrument cache holds each symbol's tick; which tick the guard was meant to test, and whether any traded symbol's tick differed from 0.05, are not established (UNKNOWN / NOT ESTABLISHED, with FACT parts)
+
+- **Area and flow:** FIX-041 guard 1 (`capital/position_sizer.py` L426 to L454) on every sizing call (`signals/signal_processor.py` L1112, L2108, L2455); the default (L164) and the wiring (`main.py` L2840 to L2862, A01's); the cache's `tick_size` (`core/instrument_cache.py` L278 to L285, A05's) and its readers at the interface.
+- **Issue category:** Consistency across components; Intended against actual (not established).
+- **Categories found:** Consistency across components; Intended against actual (not established).
+- **Intended behaviour and source:** (HISTORICAL) L426 to L428 ("SL distance below minimum tick size (penny stock / config error)"; "Prevents ZeroDivisionError and micro-fraction qty explosion"); L164; `config/system_config.yaml` L229 (A02's file); which tick is meant: not established. the texts name one value ("minimum tick size", "min_tick"); no source states whether that means one minimum for every symbol or each symbol's own tick: not established. On the one-value reading the code does what its texts say.
+- **Actual code path:** `capital/position_sizer.py` L162, L164, L426 to L454 (the guard; L429 the strict comparison); `main.py` L2840 to L2862 (no `min_tick_size` passed; A01's); `config/system_config.yaml` L229 (the committed key, not consulted, PS-12; A02's); `core/instrument_cache.py` L278 to L285 (`tick_size`, A05's); its readers at the interface: `broker/zerodha_adapter.py` L1390 to L1396 (A04's), `orders/order_placer.py` L4027 to L4033 (A10's); `.gitignore` L35 to L39 (`config/instruments.csv` not committed).
+- **Actual behaviour and effective value:** FACT (re-read at the baseline in the cross-part check): the sizer's FIX-041 guard 1 compares the stop distance with one value, `self._min_tick_size` (`capital/position_sizer.py` L426 to L454), whose constructor default is 0.05 (L164, "REJECTS a sub-tick SL (penny stock guard)"); `main.py` passes no `min_tick_size` (L2840 to L2862), so the default is the code-effective value (PS-12 records the key not consulted; the committed `position_sizing.min_tick_size` is also 0.05, `config/system_config.yaml` L229, "reject if sl_distance < min_tick (penny stock guard)"). The sizer holds the instrument cache (L162; `main.py` L2852, "IC7: lot_size from cache") and reads only the lot size from it; the cache exposes a per-symbol `tick_size` (`core/instrument_cache.py` L278 to L285, "Return the tick_size for a symbol (IC10)"), which the adapter's price snap (`broker/zerodha_adapter.py` L1390 to L1396) and the placer's tick resolver (`orders/order_placer.py` L4027 to L4033, falling back to `DEFAULT_TICK`) read; the part's check names four exit managers that do the same (not re-read in the cross-part check). The cache's source `config/instruments.csv` is not committed (`.gitignore` L35 to L39: generated data, regenerated on the VM daily), so the traded symbols' ticks are UNKNOWN / NOT ESTABLISHED. INTERPRETATION (re-derived): every committed strategy file uses `sl_method: "FIXED_PCT"` with `sl_pct` from 0.008 to 0.02 (sixteen files, search at 970aabf), so a stop distance falls below 0.05 only for an entry below 6.25 rupees (0.05 / 0.008), 5.00 at 0.01 and 2.50 at 0.02. For a symbol whose tick were below 0.05, a distance of one or more of its ticks but under 0.05 would be refused as `INVALID_SL_DISTANCE`; for a symbol whose tick were above 0.05, a distance between 0.05 and that tick would pass although it is less than one tick, against the guard's stated purpose.
+- **Evidence:** the lines above; the part's check (section 6 of its omissions); PS-03, PS-07, PS-12; PD-02, PD-13; A04 OA-36 (unchanged).
+- **Result and classification:** UNKNOWN / NOT ESTABLISHED, with FACT parts; FACT, INTERPRETATION, HISTORICAL; KNOWN DEFECT not applicable. Added at assembly by the lead's decision on the cross-part check (D1.13); flagged for ChatGPT's AUDIT review (the record and its placement).
+- **Severity or impact where established:** not established.
+- **Owner:** A09 (the guard and its value); A05 (the instrument ticks and the instrument file), A01 (the wiring) and A02 (the key), interface.
+- **Cross-reference:** PS-03, PS-07, PS-12, PS-15 point 1 (the production lot sizes; the ticks join it), PD-02, PD-13.
+- **Rama:** not needed to record the UNKNOWN.
+>>>
+
+@@@ id=PS-D10 | src=CROSSCHECK D1.13 (handoff row A05) | op=row_append | scope=S5 | row=A05 ( | cell=2 | sep=;SPACE
+<<<NEW
+which traded symbols had a tick other than 0.05 (the instrument file is generated daily and not committed) (PS-29)
+>>>
+
+@@@ id=PS-D10b | src=consequential: A05 records cell | op=replace | scope=S5
+<<<OLD
+| PS-07, PS-15, PS-24 |
+>>>
+<<<NEW
+| PS-07, PS-15, PS-24, PS-29 |
+>>>
+
+@@@ id=PS-D11a | src=CROSSCHECK D1.25 (citations, rows 1 and 2) | op=replace_all | scope=ALL | expect=1
+<<<OLD
+section 9, rows 1 and 2
+>>>
+<<<NEW
+IS-667, IS-668
+>>>
+
+@@@ id=PS-D11b | src=CROSSCHECK D1.25 (citations, rows 1 and 6) | op=replace_all | scope=ALL | expect=1
+<<<OLD
+section 9, rows 1 and 6
+>>>
+<<<NEW
+IS-667, IS-671
+>>>
+
+@@@ id=PS-D11r1 | src=CROSSCHECK D1.25 (citations, row 1) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 1
+>>>
+<<<NEW
+IS-667
+>>>
+
+@@@ id=PS-D11r2 | src=CROSSCHECK D1.25 (citations, row 2) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 2
+>>>
+<<<NEW
+IS-668
+>>>
+
+@@@ id=PS-D11r3 | src=CROSSCHECK D1.25 (citations, row 3) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 3
+>>>
+<<<NEW
+IS-669
+>>>
+
+@@@ id=PS-D11r4 | src=CROSSCHECK D1.25 (citations, row 4) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 4
+>>>
+<<<NEW
+IS-632
+>>>
+
+@@@ id=PS-D11r5 | src=CROSSCHECK D1.25 (citations, row 5) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 5
+>>>
+<<<NEW
+IS-670
+>>>
+
+@@@ id=PS-D11r6 | src=CROSSCHECK D1.25 (citations, row 6) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 6
+>>>
+<<<NEW
+IS-671
+>>>
+
+@@@ id=PS-D11r7 | src=CROSSCHECK D1.25 (citations, row 7) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 7
+>>>
+<<<NEW
+IS-672
+>>>
+
+@@@ id=PS-D11r8 | src=CROSSCHECK D1.25 (citations, row 8) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 8
+>>>
+<<<NEW
+IS-673
+>>>
+

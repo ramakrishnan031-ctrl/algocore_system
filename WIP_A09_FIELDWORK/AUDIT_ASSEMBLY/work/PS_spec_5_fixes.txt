@@ -1,0 +1,250 @@
+@@@ id=PS-T01 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"absurd risk arm"
+>>>
+<<<NEW
+`test_qty_explosion_guard_rejects_an_absurd_risk_arm`
+>>>
+
+@@@ id=PS-T02 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"fallback to static on api failure"
+>>>
+<<<NEW
+`test_fix072_fallback_to_static_on_api_failure`
+>>>
+
+@@@ id=PS-T03 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"applied to margin"
+>>>
+<<<NEW
+`test_entry_offset_pct_applied_to_margin`
+>>>
+
+@@@ id=PS-T04 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"default zero"
+>>>
+<<<NEW
+`test_entry_offset_pct_default_zero`
+>>>
+
+@@@ id=PS-T05 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"perf weight is never wired in production"
+>>>
+<<<NEW
+`test_perf_weight_is_never_wired_in_production`
+>>>
+
+@@@ id=PS-T06 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"the five mechanics are global and that is recorded"
+>>>
+<<<NEW
+`test_the_five_mechanics_are_global_and_that_is_recorded`
+>>>
+
+@@@ id=PS-T07 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"zero multiplier skips instead of flooring to one lot"
+>>>
+<<<NEW
+`test_zero_multiplier_skips_instead_of_flooring_to_one_lot`
+>>>
+
+@@@ id=PS-T08 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"the floor engages but never exceeds the binding arm"
+>>>
+<<<NEW
+`test_the_floor_engages_but_never_exceeds_the_binding_arm`
+>>>
+
+@@@ id=PS-T09 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"a multiplier above one exceeds every clamp arm"
+>>>
+<<<NEW
+`test_a_multiplier_above_one_exceeds_every_clamp_arm`
+>>>
+
+@@@ id=PS-T10 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"refuses it does not inherit"
+>>>
+<<<NEW
+`test_unconfigured_delivery_refuses_it_does_not_inherit`
+>>>
+
+@@@ id=PS-T11 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"the three percentage rungs are split per book"
+>>>
+<<<NEW
+`test_the_three_percentage_rungs_are_split_per_book`
+>>>
+
+@@@ id=PS-T12 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"risk_amount equals qty times sl distance"
+>>>
+<<<NEW
+`test_risk_amount_equals_qty_times_sl_distance`
+>>>
+
+@@@ id=PS-T13 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"sizing result is frozen"
+>>>
+<<<NEW
+`test_sizing_result_is_frozen`
+>>>
+
+@@@ id=PS-T14 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"breakdown shows all three candidates"
+>>>
+<<<NEW
+`test_breakdown_shows_all_three_candidates`
+>>>
+
+@@@ id=PS-T15 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"reason nonempty on success and failure"
+>>>
+<<<NEW
+`test_reason_nonempty_on_success_and_failure`
+>>>
+
+@@@ id=PS-T16 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"policy limits have no default"
+>>>
+<<<NEW
+`test_policy_limits_have_no_default`
+>>>
+
+@@@ id=PS-T17 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"omitting a policy limit raises"
+>>>
+<<<NEW
+`test_omitting_a_policy_limit_raises`
+>>>
+
+@@@ id=PS-T18 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"every construction site in the tree passes all three"
+>>>
+<<<NEW
+`test_every_construction_site_in_the_tree_passes_all_three`
+>>>
+
+@@@ id=PS-T19 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"exactly one sizing call site on the entry path"
+>>>
+<<<NEW
+`test_there_is_exactly_one_sizing_call_site_on_the_entry_path`
+>>>
+
+@@@ id=PS-T20 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"no extra dict uses a reserved logrecord key"
+>>>
+<<<NEW
+`test_no_extra_dict_uses_a_reserved_logrecord_key`
+>>>
+
+@@@ id=PS-T21 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"with a real logger"
+>>>
+<<<NEW
+`test_sl_direction_warning_buy_with_a_real_logger` and `test_sl_direction_warning_sell_with_a_real_logger`
+>>>
+
+@@@ id=PS-T22 | src=CROSSCHECK D1.26 (point 13: test name in code form; mapping by script, checked by eye) | op=replace | scope=ALL
+<<<OLD
+"logs critical"
+>>>
+<<<NEW
+`test_fix144_cap_logs_critical`
+>>>
+
+@@@ id=PS-F01 | src=CROSSCHECK D1.26 (point 13, rendering 2: PS-04 quotation as two quotations; `capital/position_sizer.py` L459 to L460 re-read) | op=replace | scope=PS-04
+<<<OLD
+"Qty explosion sanity cap — Prevents micro-fraction sl_distance from producing million-share orders"
+>>>
+<<<NEW
+"Qty explosion sanity cap" (L459) and "Prevents micro-fraction sl_distance from producing million-share orders" (L460)
+>>>
+
+@@@ id=PS-F02 | src=CHECK s.7 (summary of the check) and CROSSCHECK D1.13 | op=replace | scope=S6
+<<<OLD
+- **Records:** 28 IDs, PS-01 to PS-28; none withdrawn. Counted by script
+>>>
+<<<NEW
+- **Records:** 29 IDs, PS-01 to PS-29; none withdrawn. Checked 02-Dec-2026: no result changed; fifteen records corrected (PS-01 to PS-11, PS-13, PS-15, PS-16, PS-27) and thirteen confirmed; PS-04's "latent" withdrawn (total capital is the broker balance, not a committed value) and its basis restated (the ordering a MATCH part with a recorded conflict, the ISSUE a capital-scaling weakness); the registry text given to A02 and A15 as the A08 AUDIT assigned it (PS-02, PS-13, PS-27, section 5); the KNOWN DEFECT conditions of PS-05, PS-09, PS-10 and PS-11 stated in full; sections 2, 5, 6 and 8 corrected (the corrections are made in place in the records; the check log is working material, not kept: D-17). PS-29 (UNKNOWN / NOT ESTABLISHED: the global tick against the per-symbol tick) was added at assembly by the lead's decision on the cross-part check (D1.13), and PS-09's severity follows the one meaning of "minor" (D1.17). Counted by script
+>>>
+
+@@@ id=PS-F03 | src=CROSSCHECK D1.13 | op=replace | scope=S6
+<<<OLD
+| UNKNOWN / NOT ESTABLISHED | 4 | PS-08, PS-13, PS-14, PS-15 |
+>>>
+<<<NEW
+| UNKNOWN / NOT ESTABLISHED | 5 | PS-08, PS-13, PS-14, PS-15, PS-29 |
+>>>
+
+@@@ id=PS-F04 | src=CROSSCHECK D1.13 | op=replace | scope=S6
+<<<OLD
+| Total result records | 28 | PS-01 to PS-28, contiguous, each defined once (by script) |
+>>>
+<<<NEW
+| Total result records | 29 | PS-01 to PS-29, contiguous, each defined once (by script; PS-29 added at assembly) |
+>>>
+
+@@@ id=PS-F05 | src=CROSSCHECK D1.13 | op=replace | scope=S6
+<<<OLD
+not applicable to PS-08, PS-13, PS-14 and PS-15 (intent not established, or runtime only)
+>>>
+<<<NEW
+not applicable to PS-08, PS-13, PS-14, PS-15 and PS-29 (intent not established, or runtime only)
+>>>
+
+@@@ id=PS-F06 | src=CROSSCHECK D1.17 (consequential: the severity count) | op=replace | scope=S6
+<<<OLD
+eight carry "minor" with its basis (PS-01, PS-02, PS-03, PS-06, PS-07, PS-09, PS-11, PS-12), two of them also "latent" (PS-03, PS-09) and one with a latent part (PS-06);
+>>>
+<<<NEW
+seven carry "minor" with its basis (PS-01, PS-02, PS-03, PS-06, PS-07, PS-11, PS-12), one of them also "latent" (PS-03) and one with a latent part (PS-06); PS-09 carries no severity word for its buffer case at the committed values, with latent parts (the one meaning of "minor", the cross-part check);
+>>>
+
+@@@ id=PS-F07 | src=PS lead decision 6 (consequential: PS-21 now carries the label) | op=replace | scope=S6
+<<<OLD
+Two MATCH records carry a recorded conflict replaced by a later source: PS-16 (IC-510) and PS-20 (IC-542); PS-21 records IC-514 with the reading on which its sources agree.
+>>>
+<<<NEW
+Three MATCH records carry a recorded conflict replaced by a later source: PS-16 (IC-510), PS-20 (IC-542) and PS-21 (IC-514: the later M16 PS10 and SPW4 place the inversion in `_derive_prices`).
+>>>
+
+@@@ id=PS-F08 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+— WRITER DRAFT
+
+>>>
+<<<NEW
+— CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=PS-F09 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part PS), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part PS with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

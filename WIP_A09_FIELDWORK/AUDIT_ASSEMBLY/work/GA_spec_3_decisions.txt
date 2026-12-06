@@ -1,0 +1,350 @@
+@@@ id=GA-D01 | src=CROSSCHECK D1.8 (topic prefix on another topic's ID; the quoted block heading kept verbatim) | op=replace | scope=S1
+<<<OLD
+the A05 AUDIT XC-06 record (its block,
+>>>
+<<<NEW
+the A05 XC-06 record of the A05 AUDIT (its block,
+>>>
+
+@@@ id=GA-D02 | src=CROSSCHECK D1.8 | op=replace | scope=S2.4
+<<<OLD
+(A09 side; XC-06 keeps A05's record)
+>>>
+<<<NEW
+(A09 side; A05 XC-06 keeps A05's record)
+>>>
+
+@@@ id=GA-D03 | src=CROSSCHECK D1.8 (the run's second ID prefixed too) | op=replace | scope=GA-06
+<<<OLD
+(the wiring, XC-06 and EV-10, unchanged)
+>>>
+<<<NEW
+(the wiring, A05 XC-06 and A06 EV-10, unchanged)
+>>>
+
+@@@ id=GA-D04 | src=CROSSCHECK D1.20 (point 7: the method section states the difference and that A09 follows A08 VO-29) | op=replace | scope=ROW:GA-15
+<<<OLD
+a difference of treatment carried to the cross-part check and flagged for ChatGPT's AUDIT review, with no approved record changed
+>>>
+<<<NEW
+a difference of treatment that the AUDIT's method section states, A09 following A08 VO-29 (the cross-part check), flagged for ChatGPT's AUDIT review, with no approved record changed
+>>>
+
+@@@ id=GA-D05 | src=D-17 cleanup (a note for the cross-part check that records no separate outcome for it) | op=replace | scope=S5
+<<<OLD
+the cross-part check: the `UPDATE trades` statements of GA-02 (for LR and FL, whose replay and release read `trades`)
+>>>
+<<<NEW
+LR and FL: the `UPDATE trades` statements of GA-02 (their replay and release read `trades`; noted for the cross-part check, which records no separate outcome)
+>>>
+
+@@@ id=GA-D06 | src=D-17 cleanup (the cross-part check has run; the notes stay with the part) | op=replace | scope=S9
+<<<OLD
+Notes on the intent-sources halves, for the cross-part check (not records observations:
+>>>
+<<<NEW
+Notes on the intent-sources halves (not records observations:
+>>>
+
+@@@ id=GA-S01 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 | 
+>>>
+<<<NEW
+
+| IS-709 | 
+>>>
+
+@@@ id=GA-S02 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 | 
+>>>
+<<<NEW
+
+| IS-710 | 
+>>>
+
+@@@ id=GA-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 | 
+>>>
+<<<NEW
+
+| IS-711 | 
+>>>
+
+@@@ id=GA-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 | 
+>>>
+<<<NEW
+
+| IS-712 | 
+>>>
+
+@@@ id=GA-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 | 
+>>>
+<<<NEW
+
+| IS-713 | 
+>>>
+
+@@@ id=GA-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 | 
+>>>
+<<<NEW
+
+| IS-714 | 
+>>>
+
+@@@ id=GA-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 7 | 
+>>>
+<<<NEW
+
+| IS-715 | 
+>>>
+
+@@@ id=GA-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 8 | 
+>>>
+<<<NEW
+
+| IS-716 | 
+>>>
+
+@@@ id=GA-S09 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 9 | 
+>>>
+<<<NEW
+
+| IS-717 | 
+>>>
+
+@@@ id=GA-S10 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 10 | 
+>>>
+<<<NEW
+
+| IS-718 | 
+>>>
+
+@@@ id=GA-S11 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 11 | 
+>>>
+<<<NEW
+
+| IS-719 | 
+>>>
+
+@@@ id=GA-S12 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 12 | 
+>>>
+<<<NEW
+
+| IS-720 | 
+>>>
+
+@@@ id=GA-S13 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 13 | 
+>>>
+<<<NEW
+
+| IS-721 | 
+>>>
+
+@@@ id=GA-S14 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 14 | 
+>>>
+<<<NEW
+
+| IS-722 | 
+>>>
+
+@@@ id=GA-S15 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 15 | 
+>>>
+<<<NEW
+
+| IS-723 | 
+>>>
+
+@@@ id=GA-S16 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 16 | 
+>>>
+<<<NEW
+
+| IS-110 (half (a)) | 
+>>>
+
+@@@ id=GA-S17 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 17 | 
+>>>
+<<<NEW
+
+| — (cited by record ID: A06 WI-19, A08 VO-29) | 
+>>>
+
+@@@ id=GA-S18 | src=GA CHECK L168 row 18; CROSSCHECK point 12 gives it no number (its method counted the drafts' 80 rows with the RE and LR checks' rows) | op=replace | scope=S9
+<<<OLD
+
+| 18 | 
+>>>
+<<<NEW
+
+| — (added in the check; not numbered in the cross-part check) | 
+>>>
+
+@@@ id=GA-S19 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=GA-S20 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+Further sources used here that neither half lists are in section 9.
+>>>
+<<<NEW
+Further sources used here that neither half lists are in section 9 (IS-709 to IS-723 and IS-110; row 17 cited by record ID: A06 WI-19, A08 VO-29; the unit file's row, added in the check, not numbered).
+>>>
+
+@@@ id=GA-C01 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=GA-01
+<<<OLD
+RECORD; section 9, row 3)
+>>>
+<<<NEW
+RECORD; IS-711)
+>>>
+
+@@@ id=GA-C02 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=GA-01
+<<<OLD
+section 9, rows 2 and 3.
+>>>
+<<<NEW
+IS-710, IS-711.
+>>>
+
+@@@ id=GA-C03 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=GA-02
+<<<OLD
+rows; section 9, row 1)
+>>>
+<<<NEW
+rows; IS-709)
+>>>
+
+@@@ id=GA-C04 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=GA-02
+<<<OLD
+RECORD; section 9, row 4)
+>>>
+<<<NEW
+RECORD; IS-712)
+>>>
+
+@@@ id=GA-C05 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=GA-05
+<<<OLD
+(section 9, row 5)
+>>>
+<<<NEW
+(IS-713)
+>>>
+
+@@@ id=GA-C06 | src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers) | op=replace | scope=S9
+<<<OLD
+the helper's own docstring states it (row 1)
+>>>
+<<<NEW
+the helper's own docstring states it (IS-709)
+>>>
+
+@@@ id=GA-T01 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=GA-02
+<<<OLD
+the test "no history allows trading", IS-620
+>>>
+<<<NEW
+the test `test_no_history_allows_trading`, IS-620
+>>>
+
+@@@ id=GA-T02 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=GA-04
+<<<OLD
+acts as the test "no history allows trading" expects
+>>>
+<<<NEW
+acts as the test `test_no_history_allows_trading` expects
+>>>
+
+@@@ id=GA-T03 | src=CROSSCHECK D1.26 (point 13: test names in code form; "persists to db" checked by eye: `tests/unit/test_fix135_shadow_engine.py` L66; the sixth GA-10 name, verbatim elsewhere in the tree, written the same way for the list) | op=replace | scope=GA-06
+<<<OLD
+"records and returns id", "persists to db", "disabled returns none", "rejected signal recorded", the stop and target hits for LONG and SHORT, "close all eod",
+>>>
+<<<NEW
+`test_records_and_returns_id`, `test_persists_to_db`, `test_disabled_returns_none`, `test_rejected_signal_recorded`, the stop and target hits for LONG and SHORT, `test_close_all_eod`,
+>>>
+
+@@@ id=GA-T04 | src=CROSSCHECK D1.26 (point 13: test names in code form; "persists to db" checked by eye: `tests/unit/test_fix135_shadow_engine.py` L66; the sixth GA-10 name, verbatim elsewhere in the tree, written the same way for the list) | op=replace | scope=ROW:GA-10
+<<<OLD
+"disabled never pauses", "no history allows trading", "pause fired when loss exceeds threshold", "no pause when loss below threshold", "no pause after cutoff time", "already paused returns true"
+>>>
+<<<NEW
+`test_disabled_never_pauses`, `test_no_history_allows_trading`, `test_pause_fired_when_loss_exceeds_threshold`, `test_no_pause_when_loss_below_threshold`, `test_no_pause_after_cutoff_time`, `test_already_paused_returns_true`
+>>>
+
+@@@ id=GA-F01 | src=GA CHECK s.7 (summary of the check); the assembly's changes (GA lead decisions; CROSSCHECK D1.8, D1.20, D1.25, D1.26) | op=replace | scope=S6
+<<<OLD
+- **Records:** 16 IDs, GA-01 to GA-16; none withdrawn. Counted by script
+>>>
+<<<NEW
+- **Records:** 16 IDs, GA-01 to GA-16; none withdrawn; none added in the check. Checked 03-Dec-2026: no result changed; twelve records corrected (GA-01 to GA-08, GA-10, GA-13, GA-15, GA-16) and four confirmed (GA-09, GA-11, GA-12, GA-14); GA-01 part (iii) condition (c) set on three readings, the four conditions holding on readings 1a and 2, no KNOWN DEFECT given, and its "latent" confined to the start-option route; GA-16's MATCH tied to the engine's stated design (RENG L175 to L179); the section 2 preface and sections 5, 6, 7 and 9 corrected (an A17 row; A12 named as a TGT-retry caller; section 9's row 8 extended and a row for the baseline unit file added) (the corrections are made in place in the records; the check log is working material, not kept: D-17). At assembly (the lead's decisions on the check and on the cross-part check): the topic prefix on A05 XC-06 outside quotations (and on A06 EV-10 in one run), the registry precedent stated in the method section (GA-15), the IS numbers of section 9 (IS-709 to IS-723, IS-110; row 17 cited by record ID; the unit file's row not numbered in the cross-part check), and the test names in code form (GA-02, GA-04, GA-06, GA-10). Counted by script
+>>>
+
+@@@ id=GA-F02 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+ — WRITER DRAFT
+
+>>>
+<<<NEW
+ — CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=GA-F03 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part GA), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part GA with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

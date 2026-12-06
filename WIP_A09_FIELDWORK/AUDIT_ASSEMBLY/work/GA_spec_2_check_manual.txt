@@ -1,0 +1,152 @@
+@@@ id=GA-M01 | src=CHECK L17 (section 2.4 row A06 EV-10, part (2), carried from GA-16 correction 1) | op=replace | scope=S2.4
+<<<OLD
+so they carry the committed values; the flag's default is the rule's documented default (PROC L806; SYSCFG L286)
+>>>
+<<<NEW
+so they carry the committed values; the flag read is the engine's stated design (`capital/risk_engine.py` L175 to L179) and its default the rule's documented default (PROC L806; SYSCFG L286)
+>>>
+
+@@@ id=GA-M02 | src=CHECK L30 (GA-01 correction 2: the unit file added to the evidence) | op=replace | scope=GA-01
+<<<OLD
+IC-503; R03 L166 to L177; the code lines above.
+>>>
+<<<NEW
+IC-503; R03 L166 to L177; `deploy/systemd/trading-system.service` L19, L27 to L35 (A17's file; its comment line naming the primary account is not reproduced); the code lines above.
+>>>
+
+@@@ id=GA-M03 | src=CHECK L30 (GA-01 correction 2: the unit file added to section 1's interface list) | op=replace | scope=S1
+<<<OLD
+Existing technical record R03 (`03_STARTUP_RUNTIME_AND_SCHEDULER.md`) L16 to L32, L160 to L200 and L306, read for the process's lifecycle (GA-01).
+>>>
+<<<NEW
+Existing technical record R03 (`03_STARTUP_RUNTIME_AND_SCHEDULER.md`) L16 to L32, L160 to L200 and L306, read for the process's lifecycle (GA-01). At the interface: `deploy/systemd/trading-system.service` L19, L27 to L35 (A17's file; its comment line naming the primary account is not reproduced; GA-01).
+>>>
+
+@@@ id=GA-M04 | src=CHECK L33 (GA-01 correction 5: the section 6 severity bullet) | op=replace | scope=S6
+<<<OLD
+one "latent in part" (GA-01, for its part (iii); its parts (i) and (ii) carry no severity word, and the record says why)
+>>>
+<<<NEW
+one "latent in part" (GA-01, for part (iii)'s start-option route only; parts (i) and (ii), and part (iii)'s stay-up route, carry no severity word, and the record says why)
+>>>
+
+@@@ id=GA-M05 | src=CHECK L42 (GA-02 correction 1: the count in section 1) | op=replace | scope=S1
+<<<OLD
+30 statements in 10 files
+>>>
+<<<NEW
+28 statements in 10 files (29 matching lines, one a docstring)
+>>>
+
+@@@ id=GA-M06 | src=CHECK L42 (GA-02 correction 1: the count in section 2.1 row A09-AP-85 and GA-02 point (a)) | op=replace_all | scope=ALL | expect=2
+<<<OLD
+the 30 `UPDATE trades` statements
+>>>
+<<<NEW
+the 28 `UPDATE trades` statements
+>>>
+
+@@@ id=GA-M07 | src=CHECK L43 (GA-02 addition to point (a), "suggested"; outcome unchanged) | op=insert_after | scope=GA-02 | sep=SPACE
+<<<OLD
+none was found to run on a closed row on a later day by design
+>>>
+<<<NEW
+(a same-status write passes the trigger, `core/schema.sql` L286, but no caller writes CLOSED or CLOSED_MANUAL through the one generic status setter, `orders/order_manager.py` L709 to L716; `orders/order_placer.py` L1065, L1449, L2005 to L2008, L4448)
+>>>
+
+@@@ id=GA-M08 | src=CHECK L54 (GA-03 correction 2: addition to point (3), "suggested"; outcome unchanged) | op=insert_after | scope=GA-03 | sep=NONE
+<<<OLD
+(P06-S020)
+>>>
+<<<NEW
+; a `lookback_days` large enough to put the start before the year 1000 (375,076 days and more on 2026-12-03) gives, on a platform whose `strftime` does not pad the year to four digits (the work environment's), a text bound such as "997-06-20" that the stored dates do not reach, so the rule is off with no log line (INTERPRETATION; the production platform's behaviour is UNKNOWN / NOT ESTABLISHED)
+>>>
+
+@@@ id=GA-M09 | src=CHECK L114 (GA-10 correction 1: the CHECK's old text ends with an ellipsis; the cell's opening replaced) | op=replace | scope=ROW:GA-10
+<<<OLD
+the tests (IS-620): "disabled never pauses",
+>>>
+<<<NEW
+the tests (IS-620, and L128, `test_no_pause_when_loss_below_threshold`, which IS-620's location list omits): "disabled never pauses",
+>>>
+
+@@@ id=GA-M10 | src=CHECK L114 (GA-10 correction 1: L128 added to the row's evidence) | op=replace | scope=ROW:GA-10
+<<<OLD
+IS-616, IS-618, IS-620; the arithmetic (section 1) |
+>>>
+<<<NEW
+IS-616, IS-618, IS-620; `tests/unit/test_fix130_strategy_governor.py` L128; the arithmetic (section 1) |
+>>>
+
+@@@ id=GA-M11 | src=CHECK L145 (GA-15 correction 1: section 9 row 17, "may read") | op=replace | scope=S9
+<<<OLD
+the registry's older line references recorded on the topic's own side
+>>>
+<<<NEW
+the registry's older line references counted on the topic's own side (ISSUE, minor)
+>>>
+
+@@@ id=GA-M12 | src=CHECK L160 (section 5, row A01 part (a), second replacement) | op=replace | scope=S5
+<<<OLD
+(systemd's `Restart=on-failure`, R03 L166 to L177; operator restarts), are A01's to examine (with A16 for the operations)
+>>>
+<<<NEW
+(systemd's `Restart=on-failure` in the baseline unit, `deploy/systemd/trading-system.service` L27 to L35; R03 L166 to L177; operator restarts), are A01's to examine (with A17 for the unit file and A16 for the operations)
+>>>
+
+@@@ id=GA-M13 | src=CHECK L161 (section 5: new row To A17 (deployment)) | op=line_insert_after | scope=S5
+<<<OLD
+| A15 (dashboard, reports, the registry's mechanism) |
+>>>
+<<<NEW
+| A17 (deployment) | the baseline unit `deploy/systemd/trading-system.service` (L19, L27 to L35) starts `main.py --mode live`, restarts it mid-day after exit codes 1, 2 and 6 to 9 (`Restart=on-failure`, `RestartPreventExitStatus=3 4 5`; "restart so system can recover mid-day", L32) and leaves exit 4 to a manual `--resume` (L30); each mid-day restart empties the governor's pause set (GA-01 part (i)), and a `--resume` start leaves the end-of-day self-exit unarmed (GA-01 part (iii)); what production's unit was is NOT ESTABLISHED (R03 L306) | GA-01 |
+>>>
+
+@@@ id=GA-M14 | src=CHECK L165 (section 6 KNOWN DEFECT row: GA-01 part (iii) entry) | op=replace | scope=S6
+<<<OLD
+part (iii): (a), (b) and (d) hold; (c) contested: it fails on reading 1, the committed systemd start, and holds on reading 2, a documented `--resume` start
+>>>
+<<<NEW
+part (iii): (a), (b) and (d) hold; (c) contested on three readings: it fails on reading 1, the committed systemd start on a day that ends with nothing requiring the service, and holds on reading 1a, the committed start with the self-exit's documented stay-up states, and on reading 2, a documented `--resume` start
+>>>
+
+@@@ id=GA-M15 | src=CHECK L166 (section 7, third bullet) | op=replace | scope=S7
+<<<OLD
+which reading of condition (c) applies to GA-01 part (iii) (the committed systemd start, or a documented `--resume` start)
+>>>
+<<<NEW
+which reading of condition (c) applies to GA-01 part (iii) (the committed systemd start on a normal day, the committed start with the self-exit's documented stay-up states, or a documented `--resume` start)
+>>>
+
+@@@ id=GA-M16 | src=CHECK L166 (section 7, sixth bullet: addition) | op=insert_after | scope=S7 | sep=SPACE
+<<<OLD
+or held it up past midnight
+>>>
+<<<NEW
+or kept it alive through one of the self-exit's stay-up states (MAIN L1239 to L1326)
+>>>
+
+@@@ id=GA-M17 | src=CHECK L166 (section 7: new bullet) | op=line_insert_after | scope=S7
+<<<OLD
+- The production values of the four `strategy_circuit_breaker` keys
+>>>
+<<<NEW
+- How the production platform's `strftime` writes a year below 1000 (GA-03 point (3)'s extreme `lookback_days`; the work environment's does not pad it): not established, and moot at the committed 10.
+>>>
+
+@@@ id=GA-M18 | src=CHECK L168 (section 9, row 8 extended: lines, quotation, date) | op=replace | scope=S9
+<<<OLD
+| 8 | MAIN L1043 to L1055, L1230 to L1245, L4126 to L4133 [A01's file] | FIX-189 (no date; its service-window end "25-Jul-2026") | DECLARATION (comments, docstring) | the self-exit "sets the shutdown event once we are past the service-window end ... AND positions are flat"; "it NEVER exits while any position has live exposure"; "skipped for operator/diagnostic starts that deliberately bypassed the window guard (--interactive/--resume/TS_IGNORE_MARKET_WINDOW=1)" | GA-01 part (iii), section 2 preface |
+>>>
+<<<NEW
+| 8 | MAIN L1043 to L1055, L1230 to L1326, L4123 to L4135 [A01's file] | FIX-189 (no date; its service-window end "25-Jul-2026"); the stay-up rules of 25-Aug-2026 (L1247) | DECLARATION (comments, docstring) | the self-exit "sets the shutdown event once we are past the service-window end ... AND positions are flat"; "it NEVER exits while any position has live exposure"; "skipped for operator/diagnostic starts that deliberately bypassed the window guard (--interactive/--resume/TS_IGNORE_MARKET_WINDOW=1)"; "open positions that require THIS SERVICE to keep running" (L1248); "A delivery carry will hold the service open until this is fixed" (L1316 to L1317) | GA-01 part (iii), section 2 preface |
+>>>
+
+@@@ id=GA-M19 | src=CHECK L168 (section 9: row 18 added) | op=line_insert_after | scope=S9
+<<<OLD
+| 17 | A06 AUDIT, the WI-19 record
+>>>
+<<<NEW
+| 18 | `deploy/systemd/trading-system.service` L19, L27 to L35 [A17's file] | no date in the lines (the "18-Jun crash-loop" note, L31) | DECLARATION (unit file comments and directives) | `--mode live`; "Exit 1/2 = runtime error/crash -- restart so system can recover mid-day"; "Exit 4 = HALT: kill switch active, manual --resume required -- no restart"; `Restart=on-failure`; `RestartPreventExitStatus=3 4 5` | GA-01 (parts (i) and (iii)), section 5 (A01, A17) |
+>>>
+

@@ -1,0 +1,89 @@
+OK   GA-A001 op=replace scope=ALL src=CHECK L18
+OK   GA-A002 op=replace scope=GA-01 src=CHECK L29
+OK   GA-A003 op=replace scope=GA-01 src=CHECK L30
+OK   GA-A004 op=replace scope=GA-01 src=CHECK L30
+OK   GA-A005 op=replace scope=GA-01 src=CHECK L30
+OK   GA-A006 op=replace scope=GA-01 src=CHECK L31
+OK   GA-A007 op=replace scope=GA-01 src=CHECK L32
+OK   GA-A008 op=replace scope=GA-01 src=CHECK L32
+OK   GA-A009 op=replace scope=GA-01 src=CHECK L33
+OK   GA-A010 op=replace scope=GA-01 src=CHECK L34
+OK   GA-A011 op=replace scope=GA-03 src=CHECK L53
+OK   GA-A012 op=replace scope=GA-04 src=CHECK L63
+OK   GA-A013 op=replace scope=GA-05 src=CHECK L73
+OK   GA-A014 op=replace scope=GA-05 src=CHECK L74
+OK   GA-A015 op=replace scope=GA-06 src=CHECK L83
+OK   GA-A016 op=replace scope=ROW:A09-AP-89 src=CHECK L83
+OK   GA-A017 op=replace scope=GA-07 src=CHECK L96
+OK   GA-A018 op=replace scope=GA-08 src=CHECK L102
+OK   GA-A019 op=replace scope=ROW:A09-U-28 src=CHECK L102
+OK   GA-A021 op=replace scope=S9 src=CHECK L114
+OK   GA-A022 op=replace scope=ROW:GA-13 src=CHECK L135
+OK   GA-A023 op=replace scope=ROW:GA-15 src=CHECK L145
+OK   GA-A024 op=insert_after scope=ROW:GA-16 src=CHECK L152
+OK   GA-A025 op=replace scope=ROW:GA-16 src=CHECK L152
+OK   GA-A026 op=insert_after scope=ROW:GA-16 src=CHECK L152
+OK   GA-A027 op=insert_after scope=ROW:GA-16 src=CHECK L152
+OK   GA-A028 op=replace scope=S5 src=CHECK L160
+OK   GA-A029 op=replace scope=S5 src=CHECK L162
+OK   GA-A030 op=replace scope=S5 src=CHECK L163
+OK   GA-M01 op=replace scope=S2.4 src=CHECK L17 (section 2.4 row A06 EV-10, part (2), carried from GA-16 correction 1)
+OK   GA-M02 op=replace scope=GA-01 src=CHECK L30 (GA-01 correction 2: the unit file added to the evidence)
+OK   GA-M03 op=replace scope=S1 src=CHECK L30 (GA-01 correction 2: the unit file added to section 1's interface list)
+OK   GA-M04 op=replace scope=S6 src=CHECK L33 (GA-01 correction 5: the section 6 severity bullet)
+OK   GA-M05 op=replace scope=S1 src=CHECK L42 (GA-02 correction 1: the count in section 1)
+     GA-M06 replaced 2 occurrences
+OK   GA-M06 op=replace_all scope=ALL src=CHECK L42 (GA-02 correction 1: the count in section 2.1 row A09-AP-85 and GA-02 point (a))
+OK   GA-M07 op=insert_after scope=GA-02 src=CHECK L43 (GA-02 addition to point (a), "suggested"; outcome unchanged)
+OK   GA-M08 op=insert_after scope=GA-03 src=CHECK L54 (GA-03 correction 2: addition to point (3), "suggested"; outcome unchanged)
+OK   GA-M09 op=replace scope=ROW:GA-10 src=CHECK L114 (GA-10 correction 1: the CHECK's old text ends with an ellipsis; the cell's opening replaced)
+OK   GA-M10 op=replace scope=ROW:GA-10 src=CHECK L114 (GA-10 correction 1: L128 added to the row's evidence)
+OK   GA-M11 op=replace scope=S9 src=CHECK L145 (GA-15 correction 1: section 9 row 17, "may read")
+OK   GA-M12 op=replace scope=S5 src=CHECK L160 (section 5, row A01 part (a), second replacement)
+OK   GA-M13 op=line_insert_after scope=S5 src=CHECK L161 (section 5: new row To A17 (deployment))
+OK   GA-M14 op=replace scope=S6 src=CHECK L165 (section 6 KNOWN DEFECT row: GA-01 part (iii) entry)
+OK   GA-M15 op=replace scope=S7 src=CHECK L166 (section 7, third bullet)
+OK   GA-M16 op=insert_after scope=S7 src=CHECK L166 (section 7, sixth bullet: addition)
+OK   GA-M17 op=line_insert_after scope=S7 src=CHECK L166 (section 7: new bullet)
+OK   GA-M18 op=replace scope=S9 src=CHECK L168 (section 9, row 8 extended: lines, quotation, date)
+OK   GA-M19 op=line_insert_after scope=S9 src=CHECK L168 (section 9: row 18 added)
+OK   GA-D01 op=replace scope=S1 src=CROSSCHECK D1.8 (topic prefix on another topic's ID; the quoted block heading kept verbatim)
+OK   GA-D02 op=replace scope=S2.4 src=CROSSCHECK D1.8
+OK   GA-D03 op=replace scope=GA-06 src=CROSSCHECK D1.8 (the run's second ID prefixed too)
+OK   GA-D04 op=replace scope=ROW:GA-15 src=CROSSCHECK D1.20 (point 7: the method section states the difference and that A09 follows A08 VO-29)
+OK   GA-D05 op=replace scope=S5 src=D-17 cleanup (a note for the cross-part check that records no separate outcome for it)
+OK   GA-D06 op=replace scope=S9 src=D-17 cleanup (the cross-part check has run; the notes stay with the part)
+OK   GA-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S09 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S10 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S11 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S12 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S13 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S14 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S15 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S16 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S17 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   GA-S18 op=replace scope=S9 src=GA CHECK L168 row 18; CROSSCHECK point 12 gives it no number (its method counted the drafts' 80 rows with the RE and LR checks' rows)
+OK   GA-S19 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   GA-S20 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   GA-C01 op=replace scope=GA-01 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-C02 op=replace scope=GA-01 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-C03 op=replace scope=GA-02 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-C04 op=replace scope=GA-02 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-C05 op=replace scope=GA-05 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-C06 op=replace scope=S9 src=CROSSCHECK D1.25 (citations of section 9 rows changed to the numbers)
+OK   GA-T01 op=replace scope=GA-02 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   GA-T02 op=replace scope=GA-04 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   GA-T03 op=replace scope=GA-06 src=CROSSCHECK D1.26 (point 13: test names in code form; "persists to db" checked by eye: `tests/unit/test_fix135_shadow_engine.py` L66; the sixth GA-10 name, verbatim elsewhere in the tree, written the same way for the list)
+OK   GA-T04 op=replace scope=ROW:GA-10 src=CROSSCHECK D1.26 (point 13: test names in code form; "persists to db" checked by eye: `tests/unit/test_fix135_shadow_engine.py` L66; the sixth GA-10 name, verbatim elsewhere in the tree, written the same way for the list)
+OK   GA-F01 op=replace scope=S6 src=GA CHECK s.7 (summary of the check); the assembly's changes (GA lead decisions; CROSSCHECK D1.8, D1.20, D1.25, D1.26)
+OK   GA-F02 op=replace scope=ALL src=assembly working-file header
+OK   GA-F03 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 87 FAIL 0

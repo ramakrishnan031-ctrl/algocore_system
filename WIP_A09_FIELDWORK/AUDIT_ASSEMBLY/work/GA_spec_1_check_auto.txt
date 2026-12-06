@@ -1,0 +1,231 @@
+@@@ id=GA-A001 | src=CHECK L18 | op=replace | scope=ALL
+<<<OLD
+and it holds the process up while a position requires the service (L1052 to L1054)
+>>>
+<<<NEW
+and it holds the process up while a position counts as requiring the service (an intraday survivor, an identity conflict or an unresolved identity; a cleanly identified delivery carry is not counted, L1247 to L1250), while a HARD_KILL flatten is in progress or its test fails (L1272 to L1277), and when its position read fails (the product-blind fallback counts every delivery carry, L1306 to L1317) or its count fails (L1322 to L1325) (L1052 to L1054, L1239 to L1326)
+>>>
+
+@@@ id=GA-A002 | src=CHECK L29 | op=replace | scope=GA-01
+<<<OLD
+LEDGER3A's accounts of seven restarts between 12:00 and 15:00 in June 2026 and of pauses on four days (L485, L487)
+>>>
+<<<NEW
+LEDGER3A's accounts of seven restarts between 12:00 and 15:00 from 21-Jun to 01-Jul-2026 and of five pauses on four days (L485, L487)
+>>>
+
+@@@ id=GA-A003 | src=CHECK L30 | op=replace | scope=GA-01
+<<<OLD
+(`Restart=on-failure`, R03 L166 to L177; A01's record)
+>>>
+<<<NEW
+(`Restart=on-failure`; at the baseline `deploy/systemd/trading-system.service` L27 to L35: `Restart=on-failure`, `RestartPreventExitStatus=3 4 5`, and "Exit 1/2 = runtime error/crash -- restart so system can recover mid-day" (L32); R03 L166 to L177 records the same for a later testing copy; the unit file is A17's (index entry A17: `deploy/` systemd units), the lifecycle A01's)
+>>>
+
+@@@ id=GA-A004 | src=CHECK L30 | op=replace | scope=GA-01
+<<<OLD
+(systemd's restart on failure; an operator restart)
+>>>
+<<<NEW
+(systemd's restart on failure, whose stated purpose is to "recover mid-day", unit L32; an operator restart)
+>>>
+
+@@@ id=GA-A005 | src=CHECK L30 | op=replace | scope=GA-01
+<<<OLD
+(a startup HALT exits with code 4 "without `--resume`", R03 L172; A01's)
+>>>
+<<<NEW
+(the baseline unit, A17's file: "Exit 4 = HALT: kill switch active, manual --resume required -- no restart", L30; R03 L172; the start options A01's)
+>>>
+
+@@@ id=GA-A006 | src=CHECK L31 | op=replace | scope=GA-01
+<<<OLD
+(iii) needs the process alive past midnight: under the committed systemd start the self-exit ends it each evening once flat (section 2 preface, fact (2)), so the case needs a start with the self-exit unarmed (`--interactive`, `--resume` or `TS_IGNORE_MARKET_WINDOW` set to 1, MAIN L4126 to L4133) or a position that holds the service past the window (L1052 to L1054).
+>>>
+<<<NEW
+(iii) needs the process alive past midnight: under the committed systemd start the self-exit ends it each evening once nothing requires the service (section 2 preface, fact (2)), so the case needs either a start with the self-exit unarmed (`--interactive`, `--resume` or `TS_IGNORE_MARKET_WINDOW` set to 1, MAIN L4126 to L4133), or one of the self-exit's documented stay-up states persisting past midnight under the committed start: a position counted as requiring the service (an intraday survivor, an identity conflict or an unresolved identity; a cleanly identified delivery carry is not counted, L1247 to L1250), a HARD_KILL flatten in progress or a failure of its test (L1272 to L1277), a failed pipeline-aware position read, whose product-blind fallback counts every delivery carry ("A delivery carry will hold the service open until this is fixed", L1306 to L1317), or a failed count (L1322 to L1325); once past midnight the process is not due to exit again before the next window end (L1270) (A01's mechanisms; whether production ran so is UNKNOWN / NOT ESTABLISHED, A09-U-28).
+>>>
+
+@@@ id=GA-A007 | src=CHECK L32 | op=replace | scope=GA-01
+<<<OLD
+on reading 1 it is the committed systemd start, under which the self-exit is armed and the process ends each evening once flat, so the case does not arise and (c) fails;
+>>>
+<<<NEW
+on reading 1 it is the committed systemd start on a day that ends with nothing requiring the service, under which the process ends each evening, so the case does not arise and (c) fails; on reading 1a it is the committed systemd start together with the self-exit's own documented stay-up states (MAIN L1052 to L1054, L1239 to L1256, L1270 to L1326), under which the process can live past midnight with no value, switch or start option other than the committed ones, so (c) holds;
+>>>
+
+@@@ id=GA-A008 | src=CHECK L32 | op=replace | scope=GA-01
+<<<OLD
+With (c) contested, no KNOWN DEFECT is given; both outcomes are stated for ChatGPT's AUDIT review.
+>>>
+<<<NEW
+With (c) contested (it fails on reading 1 and holds on readings 1a and 2), no KNOWN DEFECT is given; on readings 1a and 2 all four conditions are met; the three outcomes are stated for ChatGPT's AUDIT review (reading 2 is of the A08 RT-01 / SC-01 kind, a documented operator start; reading 1a turns on whether a documented failure-handling state counts as "the documented set-up").
+>>>
+
+@@@ id=GA-A009 | src=CHECK L33 | op=replace | scope=GA-01
+<<<OLD
+(iii) is latent: it needs a start option or an environment setting other than the committed unit's, or a position that holds the service past the window.
+>>>
+<<<NEW
+(iii) is latent on its start-option route (a start with `--interactive`, `--resume` or `TS_IGNORE_MARKET_WINDOW` set to 1, none of them the committed unit's); on its stay-up route (the committed start with a counted position, a flatten, or a failed read or count persisting past midnight) the case needs no value, switch or condition other than the committed ones, so neither "minor" nor "latent" is supported there (lessons, point 1); the record's "latent in part" rests on that start-option route only.
+>>>
+
+@@@ id=GA-A010 | src=CHECK L34 | op=replace | scope=GA-01
+<<<OLD
+on reading 1 every source found counts, among them L9's "resets on process restart", the interim alert and `ct087`'s expectation, which state the outcome, so (d) fails
+>>>
+<<<NEW
+on reading 1 every source found counts: the declarations L9 ("resets on process restart") and L42 ("clears on restart/new day") (IS-616, STATES) state the outcome, and the interim alert (IS-617, EVIDENCE) and `ct087`'s second governor (a test; on P06-S130's reading that it models a restart) describe and pin it, so (d) fails
+>>>
+
+@@@ id=GA-A011 | src=CHECK L53 | op=replace | scope=GA-03
+<<<OLD
+a −∞ today pauses at once
+>>>
+<<<NEW
+a −∞ today pauses at the strategy's next check before the cutoff if its window holds a losing date (with none, the average is 0.0 and L74 to L75 return first)
+>>>
+
+@@@ id=GA-A012 | src=CHECK L63 | op=replace | scope=GA-04
+<<<OLD
+`core/state_store.py` L107 to L113 (a connection per thread; A03's)
+>>>
+<<<NEW
+`core/state_store.py` L107 to L113 (the pragmas applied to every connection) and L190 to L192, L215 to L249 (a connection per thread through `threading.local`; A03's)
+>>>
+
+@@@ id=GA-A013 | src=CHECK L73 | op=replace | scope=GA-05
+<<<OLD
+a `min_weight` above `max_weight` gives `min_weight` to every name (1.5 for 1.5 and 1.2)
+>>>
+<<<NEW
+a `min_weight` above `max_weight` gives `min_weight` to every name whenever one strategy has sufficient history (1.5 for 1.5 and 1.2; with none, the early return gives 1.0 to every name, below that `min_weight`, L88 to L94)
+>>>
+
+@@@ id=GA-A014 | src=CHECK L74 | op=replace | scope=GA-05
+<<<OLD
+a read failure returns no statistics, and the INFO line then gives the reason "no_sufficient_history" (P06-S059)
+>>>
+<<<NEW
+a read failure logs ERROR "performance_allocator.fetch_failed" and returns no statistics, and the INFO line that follows gives the reason "no_sufficient_history" (L152 to L157, L88 to L94; P06-S059)
+>>>
+
+@@@ id=GA-A015 | src=CHECK L83 | op=replace | scope=GA-06
+<<<OLD
+a `None` last price raises `TypeError` at `ltp <= 0` (L148)
+>>>
+<<<NEW
+a tick that carries a token and a `last_price` present as `None` raises `TypeError` at `ltp <= 0` (L148)
+>>>
+
+@@@ id=GA-A016 | src=CHECK L83 | op=replace | scope=ROW:A09-AP-89
+<<<OLD
+a tick whose `last_price` is `None` raises `TypeError` at L148, outside the lock
+>>>
+<<<NEW
+a tick that carries a token and a `last_price` present as `None` raises `TypeError` at L148, outside the lock
+>>>
+
+@@@ id=GA-A017 | src=CHECK L96 | op=replace | scope=GA-07
+<<<OLD
+(OIR A07-06, Question L3843 and Resolution L3850; half (a) RS-11, IS-088)
+>>>
+<<<NEW
+(OIR A07-06, Question L3843, Status L3849 and Resolution L3850; half (a) RS-11, IS-088)
+>>>
+
+@@@ id=GA-A018 | src=CHECK L102 | op=replace | scope=GA-08
+<<<OLD
+NARROWED: under the committed systemd start the process exits each evening once flat (section 2 preface, fact (2));
+>>>
+<<<NEW
+NARROWED: under the committed systemd start the process exits each evening once nothing requires the service, the self-exit's stay-up states aside (section 2 preface, fact (2); GA-01);
+>>>
+
+@@@ id=GA-A019 | src=CHECK L102 | op=replace | scope=ROW:A09-U-28
+<<<OLD
+under the committed systemd start the process exits each evening once flat (section 2 preface, fact (2)), so a pause can outlive its day only through an unarmed start or a held position (GA-01)
+>>>
+<<<NEW
+under the committed systemd start the process exits each evening once nothing requires the service (section 2 preface, fact (2)), so a pause can outlive its day only through an unarmed start or one of the self-exit's stay-up states (GA-01)
+>>>
+
+@@@ id=GA-A021 | src=CHECK L114 | op=replace | scope=S9
+<<<OLD
+(4) IS-620's location list in the half (b) check omits L180 (`test_telegram_alert_sent_on_pause`), which the draft row lists and the file has; nothing turns on it.
+>>>
+<<<NEW
+(4) IS-620's location list in the half (b) check omits L180 (`test_telegram_alert_sent_on_pause`), which the draft row lists and the file has, and neither the draft row nor the check lists L128 (`test_no_pause_when_loss_below_threshold`), which GA-10 quotes; nothing turns on either.
+>>>
+
+@@@ id=GA-A022 | src=CHECK L135 | op=replace | scope=ROW:GA-13
+<<<OLD
+which A06's handler records as `REJECTED_STRATEGY_CIRCUIT_BREAKER` with the reason (L1193 to L1220)
+>>>
+<<<NEW
+which A06's handlers record as `REJECTED_STRATEGY_CIRCUIT_BREAKER` with the reason (FCFS L1193 to L1220; gate L2309 to L2338; retest L2594 to L2614; P06-S040)
+>>>
+
+@@@ id=GA-A023 | src=CHECK L145 | op=replace | scope=ROW:GA-15
+<<<OLD
+handed off with A01, whose builder line it cites (section 5), as A06 WI-19 recorded the receiver's entry for A06's side; not counted here
+>>>
+<<<NEW
+handed off with A01, whose builder line it cites (section 5), and not counted here, as the approved A08 AUDIT (VO-29) and the lessons (point 4) direct; the approved A06 AUDIT counted the receiver entry's older line references as A06's own ISSUE (minor) (WI-19), a difference of treatment carried to the cross-part check and flagged for ChatGPT's AUDIT review, with no approved record changed
+>>>
+
+@@@ id=GA-A024 | src=CHECK L152 | op=insert_after | scope=ROW:GA-16 | sep=NONE
+<<<OLD
+the test (IS-570): "the CODE default stays off so an absent key cannot silently enable it"
+>>>
+<<<NEW
+; the engine's parameter comment, `capital/risk_engine.py` L175 to L179 (IS-569, as the half (b) check located it; 27-Jul-2026): "Default False = OFF ... Held here (not enforced here) because it is a risk rule and the SignalProcessor already reads scalars off this engine" (the stated design of the read)
+>>>
+
+@@@ id=GA-A025 | src=CHECK L152 | op=replace | scope=ROW:GA-16
+<<<OLD
+from the committed `true`, so the rule reads `true`
+>>>
+<<<NEW
+from the committed `true` (SYSCFG L302), so the rule reads `true`
+>>>
+
+@@@ id=GA-A026 | src=CHECK L152 | op=insert_after | scope=ROW:GA-16
+<<<OLD
+from the committed cap
+>>>
+<<<NEW
+(`max_daily_trades: 10`, SYSCFG L272)
+>>>
+
+@@@ id=GA-A027 | src=CHECK L152 | op=insert_after | scope=ROW:GA-16 | sep=NONE
+<<<OLD
+MATCH (A09 side of A06 EV-10's private reads; EV-10 keeps A06's record)
+>>>
+<<<NEW
+: the read at L834, inside the A09 range of D-44 P1, is the engine's stated design (RENG L175 to L179) with its stated default (RENG L176; PROC L806), so A09's side does what its sources intend; the rename risk of that design stays A06 EV-10's latent weakness at the interface (unchanged) and RE-08 point (7)'s cited fact
+>>>
+
+@@@ id=GA-A028 | src=CHECK L160 | op=replace | scope=S5
+<<<OLD
+and a position that requires the service holds the process up (L1052 to L1054), in which cases
+>>>
+<<<NEW
+and the self-exit's stay-up states hold the process up (a position counted as requiring the service, a HARD_KILL flatten, a failed position read whose fallback counts every delivery carry, a failed count; L1052 to L1054, L1239 to L1326), in which cases
+>>>
+
+@@@ id=GA-A029 | src=CHECK L162 | op=replace | scope=S5
+<<<OLD
+and the callers of the TGT-retry flags (A11 and A10; A03 P-05 unchanged)
+>>>
+<<<NEW
+and the callers of the TGT-retry flags (A10, `orders/order_placer.py` L2620; A11, `orders/tgt_retry_manager.py` L330 to L358; A12, `orders/order_reconciler.py` L4461; A03 P-05 unchanged)
+>>>
+
+@@@ id=GA-A030 | src=CHECK L163 | op=replace | scope=S5
+<<<OLD
+(c) the private reads of the risk engine's attributes (L730, L834) and their silent defaults (A06 EV-10 unchanged)
+>>>
+<<<NEW
+(c) the private reads of the risk engine's attributes, L730 (the metrics gauge, A06's code) and L834 (the rule's flag, inside the A09 range of D-44 P1, the engine's stated design, RENG L175 to L179; GA-16), whose rename risk A06 EV-10 records (unchanged)
+>>>

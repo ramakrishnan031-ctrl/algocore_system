@@ -1,0 +1,122 @@
+@@@ id=PD-F01 | src=HAND (CHECK L74, PD-06 KD re-test parts (iv), (v)): resolves the clause that correction (c) of CHECK L74 left dangling | op=replace | scope=PD-06
+<<<OLD
+(flagged with (i) for ChatGPT's review) or for (iv) and (v) (no caller reaches them).
+>>>
+<<<NEW
+(flagged with (i) for ChatGPT's review). For (iv): (a) holds (the polarity test runs without band data); (b) holds; (c) not established (A10 reaches it only through a negative quote edge, item (iv) of the actual behaviour); (d) fails (the "every caller must branch ... a wrong-side exit is never sent" text, PM L264 to L265, agrees with refusing a wrong-side price): not given. For (v): no validation mechanism; (a) fails.
+>>>
+
+@@@ id=PD-F02 | src=CHECK s.6 (summary of the check; replaces the writer's "not yet checked") | op=replace | scope=S6
+<<<OLD
+none withdrawn. Not yet checked: the part's checker has not run (the check is a separate file; the writer does not record its outcome here).
+>>>
+<<<NEW
+none withdrawn; none added in the check. Checked 02-Dec-2026: one result changed (PD-30, MATCH to ISSUE (minor, latent), with MATCH parts; now recorded in section 3, its MATCH row replaced by a pointer); eleven records corrected (PD-01, PD-02, PD-05, PD-06, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14, PD-17) and nineteen confirmed, six of them with context, a cross-reference or a precision added (PD-04, PD-16, PD-20, PD-22, PD-23, PD-31); the severity words of PD-10 and PD-11 (i) supplied, none being supported for PD-11 (ii); two KNOWN DEFECT outcomes found to depend on a reading (PD-06 (i), PD-11 (i)), both outcomes stated and none given; handoff facts added for A01, A02, A04 and A10; the two routes the check found unexamined were examined in the cross-part check (the FIX-069 retry: PD-08, PD-11; non-finite configuration and strategy values: PD-14 part (iii)) (the corrections are made in place in the records; the check log is working material, not kept: D-17).
+>>>
+
+@@@ id=PD-F03 | src=CHECK s.6 (totals after the check) | op=replace | scope=S6
+<<<OLD
+| ISSUE | 14 | PD-01, PD-02, PD-03, PD-04, PD-05, PD-06, PD-07, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14, PD-15 |
+>>>
+<<<NEW
+| ISSUE | 15 | PD-01, PD-02, PD-03, PD-04, PD-05, PD-06, PD-07, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14, PD-15, PD-30 |
+>>>
+
+@@@ id=PD-F04 | src=CHECK s.6 | op=replace | scope=S6
+<<<OLD
+| MATCH | 14 | PD-18, PD-19, PD-20, PD-21, PD-22, PD-23, PD-24, PD-25, PD-26, PD-27, PD-28, PD-29, PD-30, PD-31 |
+>>>
+<<<NEW
+| MATCH | 13 | PD-18, PD-19, PD-20, PD-21, PD-22, PD-23, PD-24, PD-25, PD-26, PD-27, PD-28, PD-29, PD-31 |
+>>>
+
+@@@ id=PD-F05 | src=CHECK s.5 (KD re-tests) | op=replace | scope=S6
+<<<OLD
+considered and not given in eight records:
+>>>
+<<<NEW
+considered and not given in nine records:
+>>>
+
+@@@ id=PD-F06 | src=CHECK s.5 (PD-06; PD lead decision 3) | op=replace | scope=S6
+<<<OLD
+PD-06 for (i) ((a) and (b) hold; (c) holds as INTERPRETATION; (d) fails on the circuit-band reading of "inside the band")
+>>>
+<<<NEW
+PD-06 for (i) ((a) and (b) hold; (c) holds as INTERPRETATION for a crossed band of ratio from about 1.02 and is not established below it; (d) fails on the circuit-band reading of "inside the band" (reading A) and holds for a target on the safe-band reading (reading B), under which the four conditions are met: both outcomes stated, flagged for ChatGPT's review, none given), for (iii) ((a) and (b) hold; (c) holds as INTERPRETATION; (d) fails on one reading of "actually moved", flagged with (i)) and for (iv) ((a) and (b) hold; (c) not established; (d) fails)
+>>>
+
+@@@ id=PD-F07 | src=CHECK s.5 (PD-08 (ii) corrected) | op=replace | scope=S6
+<<<OLD
+PD-08 for (ii) ((a) and (b) hold; (c) not established; (d) not tested)
+>>>
+<<<NEW
+PD-08 for (ii) ((a) holds; (b) fails on the single reading, the outcome not being certain for a stop at a bound; (c) not established; (d) not tested)
+>>>
+
+@@@ id=PD-F08 | src=CHECK s.5 (PD-11; PD lead decision 3) | op=replace | scope=S6
+<<<OLD
+(d) holds as far as the sources found go) and for (ii) ((a) fails)
+>>>
+<<<NEW
+(d) holds as far as the sources found go; on the other reading of (b), the skip tested with its stated premise, (b) holds and the four conditions are met: both outcomes stated, flagged for ChatGPT's review, none given) and for (ii) ((a) fails)
+>>>
+
+@@@ id=PD-F09 | src=CROSSCHECK D1.11, D1.15 (PD-14 (iii)); CHECK s.5 (PD-30) | op=replace | scope=S6
+<<<OLD
+PD-15 ((a) and (b) hold; (c) not established; (d) not tested); not considered in
+>>>
+<<<NEW
+for (iii) ((c) fails: a non-committed value that no validation refuses), PD-15 ((a) and (b) hold; (c) not established; (d) not tested), PD-30 ((a) and (b) hold; (c) fails; (d) not tested); not considered in
+>>>
+
+@@@ id=PD-F10 | src=CHECK s.6 (severity words after the check) | op=replace | scope=S6
+<<<OLD
+- Of the 14 ISSUE records, eleven carry "minor" with its basis (PD-01 to PD-09, PD-12, PD-15): six of them also "latent" for the whole record (PD-03, PD-04, PD-05, PD-09, PD-12, PD-15) and two "latent" for named parts (PD-06: (iv) and (v); PD-08: (ii) and the unit slip of (iii)); one carries "latent" alone (PD-14); two carry no severity word, their impact described with its basis (PD-10, whose part (ii) is latent; PD-11). Ten ISSUE records have MATCH parts and are counted as ISSUE (PD-01, PD-02, PD-06, PD-07, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14); two have UNKNOWN parts (PD-11, PD-12).
+>>>
+<<<NEW
+- Of the 15 ISSUE records, fourteen carry "minor" with its basis (PD-01 to PD-12, PD-15 and PD-30; for PD-11 its part (i) only, no severity word being supported for part (ii), whose basis is stated, flagged for ChatGPT's review) and one carries "latent" alone (PD-14). "Latent" for the whole record: PD-03, PD-04, PD-05, PD-12, PD-14, PD-15, PD-30; for named parts: PD-06 ((iv), (v) and a band below about 1.02), PD-08 ((ii) and the unit slip of (iii)), PD-09 (the side, sign and bound cases), PD-10 ((ii)). Eleven ISSUE records have MATCH parts and are counted as ISSUE (PD-01, PD-02, PD-06, PD-07, PD-08, PD-09, PD-10, PD-11, PD-12, PD-14, PD-30); two have UNKNOWN parts (PD-11, PD-12).
+>>>
+
+@@@ id=PD-F11 | src=consequential (records cited after the check and the cross-part check) | op=replace | scope=S6
+<<<OLD
+A02 T-07, T-11, T-12, T-14, T-26, K-07, K-22, IC-19, RS-15; A04 OA-10, OA-36, CG-12, CS-10, CS-23;
+>>>
+<<<NEW
+A02 T-07, T-11, T-12, T-14, T-26, K-07, K-22, L-11, IC-19, RS-15; A04 OA-10, OA-11, OA-12, OA-36, CG-12, CL-14, CS-10, CS-23;
+>>>
+
+@@@ id=PD-F12 | src=HAND (CHECK L149, PD-14 KD re-test for (i): "one condition (a) test" named in the verdict without exact text; the CHECK's words) | op=replace | scope=PD-14
+<<<OLD
+Not considered for (i): no finiteness mechanism exists, so (a) fails.
+>>>
+<<<NEW
+For (i), considered for the clamp's NaN case and not given: (a) holds (the band and polarity comparisons are the mechanism that decide `placeable`); (b) holds (NaN comparisons are false, for certain); (c) not established (whether a NaN exit price reaches A10's callers). Not considered for the derivations and helpers of (i): no finiteness mechanism exists, so (a) fails.
+>>>
+
+@@@ id=PD-F13 | src=CHECK s.5 (PD-14 (i) clamp NaN) | op=replace | scope=S6
+<<<OLD
+PD-14 for (ii) ((a) and (b) hold; (c) not established; (d) not tested), for (iii)
+>>>
+<<<NEW
+PD-14 for (i), the clamp's NaN case ((a) and (b) hold; (c) not established), for (ii) ((a) and (b) hold; (c) not established; (d) not tested) and for (iii)
+>>>
+
+@@@ id=PD-F14 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+— WRITER DRAFT
+
+>>>
+<<<NEW
+— CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=PD-F15 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part PD of the A09 AUDIT; Document 04, section 4, step 6), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part PD with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

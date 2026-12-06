@@ -1,0 +1,113 @@
+OK   PD-A001 op=replace scope=ALL src=CHECK L28
+OK   PD-A002 op=replace scope=ALL src=CHECK L38
+OK   PD-A003 op=replace scope=ALL src=CHECK L38
+OK   PD-A004 op=insert_after scope=ALL src=CHECK L38
+OK   PD-A005 op=replace scope=ALL src=CHECK L63
+OK   PD-A006 op=replace scope=ALL src=CHECK L63
+OK   PD-A007 op=replace scope=ALL src=CHECK L73
+OK   PD-A008 op=replace scope=ALL src=CHECK L73
+OK   PD-A009 op=replace scope=ALL src=CHECK L73
+OK   PD-A010 op=replace scope=ALL src=CHECK L73
+OK   PD-A011 op=replace scope=ALL src=CHECK L73
+OK   PD-A012 op=replace scope=ALL src=CHECK L73
+OK   PD-A013 op=replace scope=ALL src=CHECK L74
+OK   PD-A014 op=replace scope=ALL src=CHECK L89
+OK   PD-A015 op=replace scope=ALL src=CHECK L89
+OK   PD-A016 op=replace scope=ALL src=CHECK L102
+OK   PD-A017 op=replace scope=ALL src=CHECK L102
+OK   PD-A018 op=insert_after scope=ALL src=CHECK L102
+OK   PD-A019 op=replace scope=ALL src=CHECK L102
+OK   PD-A020 op=replace scope=PD-09 src=CHECK L102
+OK   PD-A021 op=insert_after scope=ALL src=CHECK L102
+OK   PD-A022 op=replace scope=ALL src=CHECK L111
+OK   PD-A023 op=replace scope=ALL src=CHECK L111
+OK   PD-A024 op=replace scope=ALL src=CHECK L112
+OK   PD-A025 op=replace scope=ALL src=CHECK L122
+OK   PD-A026 op=insert_after scope=ALL src=CHECK L124
+OK   PD-A027 op=replace scope=ALL src=CHECK L132
+OK   PD-A028 op=insert_after scope=PD-12 src=CHECK L132
+OK   PD-A029 op=replace scope=ALL src=CHECK L148
+OK   PD-A030 op=replace scope=ALL src=CHECK L196
+OK   PD-A031 op=replace scope=ALL src=CHECK L233
+OK   PD-M01 op=row_append scope=S5 src=CHECK L56 (PD-04 handoff point; PD-05 corr. 3; CHECK s.4)
+OK   PD-M01b op=replace scope=S5 src=consequential: records cell of A04 row
+OK   PD-M02 op=row_append scope=S5 src=CHECK L75 (PD-06 suggested A10 addition; CHECK s.4)
+OK   PD-M03 op=insert_after scope=S5 src=CHECK L104 (PD-09 suggested A10 change; CHECK s.4)
+OK   PD-M04 op=field_set scope=PD-11 src=CHECK L122 (PD-11 severity field; note to the lead dropped; PD lead decision 2)
+OK   PD-M05 op=insert_after scope=PD-11 src=CHECK L123 (PD-11 KD reading 2; PD lead decision 3)
+OK   PD-M06 op=row_append scope=S5 src=CHECK L132 (PD-12 A10 row addition)
+OK   PD-M07a op=field_append scope=PD-14 src=CHECK L147-148 (PD-14 part (iii), configuration route; CROSSCHECK D1.15)
+OK   PD-M07b op=insert_after scope=PD-14 src=CHECK L148 (PD-14 (iii) in the result; CROSSCHECK D1.15)
+OK   PD-M07c op=insert_after scope=PD-14 src=CROSSCHECK D1.11 (PD-14 (iii), condition (c))
+OK   PD-M07d op=insert_before scope=PD-14 src=CHECK L148 corr. 2 (PD-14 intended behaviour)
+OK   PD-M07e op=row_append scope=S5 src=CHECK L148 corr. 4 (A02 row)
+OK   PD-M07f op=row_append scope=S5 src=CHECK L148 corr. 4 (A10 row)
+OK   PD-M07g op=replace scope=S5 src=consequential: A02 records cell
+OK   PD-M07h op=replace scope=S5 src=consequential: A10 records cell (PD-09 named by the added text)
+OK   PD-M07i op=field_append scope=PD-14 src=CROSSCHECK D1.15 (A02 L-11 cited unchanged)
+OK   PD-M08 op=insert_after scope=PD-16 src=CHECK L163 (PD-16 point 1 addition)
+OK   PD-M09 op=field_append scope=PD-17 src=CHECK L171 (PD-17 discrepancy (3))
+OK   PD-M09b op=replace scope=PD-17 src=CROSSCHECK point 12 (IS-111)
+OK   PD-M10 op=row_append scope=S4 src=CHECK L186 (PD-20 minor point 1: code path)
+OK   PD-M11 op=row_append scope=S5 src=CHECK L186 (PD-20 minor point 2: A01 row; CHECK s.4)
+OK   PD-M12 op=replace scope=ROW:PD-23 src=CHECK L201 (PD-23 minor precision)
+OK   PD-M13 op=replace scope=S5 src=CHECK L239 (PD-31 minor precision; the quoted text stands in section 5, A10 row)
+OK   PD-M14 op=insert_after scope=PD-04 src=CHECK L254 (A02 L-11 for PD-04)
+OK   PD-M15 op=insert_before scope=PD-08 src=CHECK L256 (IS-550 for PD-08)
+OK   PD-M16 op=insert_after scope=PD-10 src=CHECK L113, L255 (L665 for PD-10; PD lead decision 4; inside IS-664, CROSSCHECK point 12)
+OK   PD-M17 op=insert_after scope=PD-06 src=CHECK L75 KD re-test, reading B (PD lead decision 3)
+OK   PD-D01 op=insert_after scope=PD-11 src=CROSSCHECK D1.14 (point 2 (a): PD-11 UNKNOWN part, the FIX-069 retry)
+OK   PD-D02 op=field_append scope=PD-08 src=CROSSCHECK D1.14 (point 2 (a): PD-08 note)
+OK   PD-D03 op=insert_after scope=ROW:PD-29 src=CROSSCHECK D1.2 (PD-29: the _max_open read)
+OK   PD-D04 op=field_append scope=PD-02 src=CROSSCHECK D1.24 (point 11: A04 CL-14)
+OK   PD-D05 op=field_append scope=PD-04 src=CROSSCHECK D1.24 (point 11: A04 OA-11)
+OK   PD-D06 op=row_append scope=S4 src=CROSSCHECK D1.24 (point 11: A04 OA-12)
+OK   PD-D07a op=replace scope=PD-02 src=CROSSCHECK D1.26 (point 13, rendering 1: PD-02 title)
+OK   PD-D07b op=replace scope=PD-02 src=CROSSCHECK D1.26 (point 13, rendering 1: the same rendering in PD-02's result field)
+OK   PD-D08a op=replace scope=S2.4 src=CROSSCHECK D1.8 (A05 prefix)
+OK   PD-D08b op=replace scope=S2.4 src=CROSSCHECK D1.8 (A05 prefix)
+OK   PD-D08c op=replace scope=PD-02 src=CROSSCHECK D1.8 (A05 prefix)
+OK   PD-D08d op=replace scope=S5 src=CROSSCHECK D1.8 (A05 prefix)
+OK   PD-D08e op=replace scope=S2.4 src=CROSSCHECK D1.8 (A05 prefix)
+OK   PD-D09r1 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r2 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r3 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r4 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r5 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r6 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09r7 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number)
+OK   PD-D09h op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   PD-D09i op=replace scope=S9 src=CROSSCHECK D1.25 (intro)
+OK   PD-D09j op=replace scope=S9 src=CROSSCHECK point 12 (IS-664 includes L665, PD-10)
+OK   PD-D09c1 op=replace scope=PD-08 src=CROSSCHECK D1.25 (citation)
+OK   PD-D09c2 op=replace scope=PD-15 src=CROSSCHECK D1.25 (citation)
+OK   PD-D09c3 op=replace scope=PD-15 src=CROSSCHECK D1.25 (citation)
+OK   PD-D09c4 op=replace scope=PD-15 src=CROSSCHECK D1.25 (citation)
+OK   PD-D09c5 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   PD-D10t1 op=replace scope=PD-02 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t2 op=replace scope=PD-02 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t3 op=replace scope=PD-06 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t4 op=replace scope=PD-06 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t5 op=replace scope=PD-11 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t6 op=replace scope=PD-11 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t7 op=replace scope=PD-11 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t8 op=replace scope=PD-12 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-D10t9 op=replace scope=PD-12 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   PD-S01 op=insert_before scope=ALL src=CHECK L229-L233 (PD-30 RESULT CHANGED; CROSSCHECK D1.1: full ISSUE record in section 3)
+OK   PD-S02 op=replace scope=S4 src=CROSSCHECK D1.1 (pointer line where the MATCH row was)
+OK   PD-F01 op=replace scope=PD-06 src=HAND (CHECK L74, PD-06 KD re-test parts (iv), (v)): resolves the clause that correction (c) of CHECK L74 left dangling
+OK   PD-F02 op=replace scope=S6 src=CHECK s.6 (summary of the check; replaces the writer's "not yet checked")
+OK   PD-F03 op=replace scope=S6 src=CHECK s.6 (totals after the check)
+OK   PD-F04 op=replace scope=S6 src=CHECK s.6
+OK   PD-F05 op=replace scope=S6 src=CHECK s.5 (KD re-tests)
+OK   PD-F06 op=replace scope=S6 src=CHECK s.5 (PD-06; PD lead decision 3)
+OK   PD-F07 op=replace scope=S6 src=CHECK s.5 (PD-08 (ii) corrected)
+OK   PD-F08 op=replace scope=S6 src=CHECK s.5 (PD-11; PD lead decision 3)
+OK   PD-F09 op=replace scope=S6 src=CROSSCHECK D1.11, D1.15 (PD-14 (iii)); CHECK s.5 (PD-30)
+OK   PD-F10 op=replace scope=S6 src=CHECK s.6 (severity words after the check)
+OK   PD-F11 op=replace scope=S6 src=consequential (records cited after the check and the cross-part check)
+OK   PD-F12 op=replace scope=PD-14 src=HAND (CHECK L149, PD-14 KD re-test for (i): "one condition (a) test" named in the verdict without exact text; the CHECK's words)
+OK   PD-F13 op=replace scope=S6 src=CHECK s.5 (PD-14 (i) clamp NaN)
+OK   PD-F14 op=replace scope=ALL src=assembly working-file header
+OK   PD-F15 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 112 FAIL 0

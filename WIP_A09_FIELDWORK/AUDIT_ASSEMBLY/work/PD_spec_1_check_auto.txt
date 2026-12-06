@@ -1,0 +1,247 @@
+@@@ id=PD-A001 | src=CHECK L28 | op=replace | scope=ALL
+<<<OLD
+and uses the entry as the stop for an unknown stop method and twice the stop distance for an unknown target method (L824 to L859; P01-S127)
+>>>
+<<<NEW
+and sets `sl = entry_price` for an unknown stop method (L831 to L832), which its bounds step then moves to `sl_min_pct` from the entry (L834 to L841), and takes twice the stop distance for an unknown target method (L856 to L859); both unknown-method branches lie outside what the schema admits (`strategies/schema.py` L35 to L36, L197 to L213: `sl_method` FIXED_PCT or ATR, `tgt_method` FIXED_PCT, RISK_REWARD or ATR) (P01-S127)
+>>>
+
+@@@ id=PD-A002 | src=CHECK L38 | op=replace | scope=ALL
+<<<OLD
+(the adapter L121, L1383 to L1407; five order files and the A19 script; confirmed against P01-S006)
+>>>
+<<<NEW
+(the adapter L121, L1383 to L1407; seven order files, as P01 section 1.14 lists them; a comment in the A19 script, `scripts/t2_cnc_gtt_realtest.py` L274; confirmed against P01-S005 and P01-S006)
+>>>
+
+@@@ id=PD-A003 | src=CHECK L38 | op=replace | scope=ALL
+<<<OLD
+`DEFAULT_TICK` is defined once (PM L27) and imported by the adapter and five order files
+>>>
+<<<NEW
+`DEFAULT_TICK` is defined once (PM L27) and imported by the adapter and seven order files (`orders/breakeven_manager.py`, `orders/cnc_gtt.py`, `orders/eod_squareoff.py`, `orders/order_placer.py`, `orders/order_reconciler.py`, `orders/sl_breach_monitor.py`, `orders/structure_exit_manager.py`)
+>>>
+
+@@@ id=PD-A004 | src=CHECK L38 | op=insert_after | scope=ALL
+<<<OLD
+the reconciler's G5b calls are a recovery path the comment names;
+>>>
+<<<NEW
+the tick resolvers of `orders/order_placer.py` L4026 to L4034, `orders/breakeven_manager.py` L104 to L112, `orders/structure_exit_manager.py` L647 to L656, `orders/sl_breach_monitor.py` L72 to L80 and `orders/cnc_gtt.py` L229 to L234 use the constant only when the cache is unwired, the lookup raises or the tick is not positive (A10's and A11's code; A04 CG-12's separate tick functions, unchanged), the fallback use the comment and FIX-170 describe;
+>>>
+
+@@@ id=PD-A005 | src=CHECK L63 | op=replace | scope=ALL
+<<<OLD
+return 0.0 — a price that neither "crosses the spread" at a capped worst case nor protects — without an error
+>>>
+<<<NEW
+return 0.0 without an error — a limit that caps nothing and that the adapter's own check refuses for a LIMIT or SL order (`broker/zerodha_adapter.py` L2106 to L2109, A04's; what each caller then does is its own)
+>>>
+
+@@@ id=PD-A006 | src=CHECK L63 | op=replace | scope=ALL
+<<<OLD
+A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff).
+>>>
+<<<NEW
+A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff); A04 (the adapter's refusal of a price of 0 or less, interface).
+>>>
+
+@@@ id=PD-A007 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+(i) the safe edges meet when upper / lower = (1 + m) / (1 − m) = 1.0408163... at m = 0.02, and snapping makes them cross:
+>>>
+<<<NEW
+(i) the unsnapped safe edges meet when upper / lower = (1 + m) / (1 − m) = 1.0408163... at m = 0.02; below that ratio the snapped edges always cross, and the directional snapping can also make them cross slightly above it (tick-aligned limits 57.55 and 55.25, ratio 1.0416, give `upper_safe` 56.35 and `lower_safe` 56.40); in a crossed band every input price is returned as `lower_safe`:
+>>>
+
+@@@ id=PD-A008 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+in each crossed case the result lies inside the circuit band (100.0 within 98 to 102) but outside the stated safe band, which is empty.
+>>>
+<<<NEW
+in these crossed cases the result lies inside the circuit band (100.0 within 98 to 102) but outside the stated safe band, which is empty; in a band narrower than about 1 + m the result lies above the upper limit itself (limits 101.5 and 100 give `lower_safe` 102.0, so a LONG TGT of 105 with fill 99 returns 102.0, `placeable` True).
+>>>
+
+@@@ id=PD-A009 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+A10's call sites call the function only when a band edge is present (L323, L559), so they do not reach this case.
+>>>
+<<<NEW
+A10's call sites call the function only when at least one band edge is truthy (L323, L559), so missing or zero band data does not reach this case; a negative edge in the quote would (whether a quote can carry one is not established; A04's and A05's data).
+>>>
+
+@@@ id=PD-A010 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+(d) fails: the `placeable` note's "inside the band" admits the reading of the circuit band [lower, upper], which every crossed result respects, and the polarity check still decides placeability as the "SINGLE chokepoint" text intends.
+>>>
+<<<NEW
+(d) fails for a crossed band in which `lower_safe` does not exceed the upper limit (ratio from about 1.02 up to about 1.0408 or slightly above): the `placeable` note's "inside the band" admits the reading of the circuit band [lower, upper], which the result then respects, and the polarity check still decides placeability as the "SINGLE chokepoint" text intends; for a band narrower than about 1.02 the result lies above the upper limit, against the `placeable` note on either reading, but (c) is not established for such a band (whether one can reach the clamp is not established: A07 HG-22, the exchange's band widths not relied on).
+>>>
+
+@@@ id=PD-A011 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+in the crossed case the result stays inside the circuit band and on the side the polarity check requires (a wrong-side result is still refused), so the departure is from the 2 % safety margin, not from the band;
+>>>
+<<<NEW
+in a crossed band of ratio from about 1.02 the result stays inside the circuit band and on the side the polarity check requires (a wrong-side result is still refused), so the departure is from the 2 % safety margin, not from the band; in a band narrower than about 1.02 (latent: whether one can occur is not established) the result lies above the upper limit;
+>>>
+
+@@@ id=PD-A012 | src=CHECK L73 | op=replace | scope=ALL
+<<<OLD
+in a band of ratio at most 1.0408 the clamp's two safe edges meet or cross, and its result can lie above the upper safe edge
+>>>
+<<<NEW
+in a band of ratio at most about 1.0408 (slightly above it too, through the directional snapping) the clamp's two safe edges meet or cross, every input then being returned as the lower safe edge, which lies above the upper safe edge, and above the upper limit itself in a band narrower than about 1.02
+>>>
+
+@@@ id=PD-A013 | src=CHECK L74 | op=replace | scope=ALL
+<<<OLD
+Not considered for (ii) and (iii) (wording and an unstated threshold, no failing mechanism)
+>>>
+<<<NEW
+Not considered for (ii) (wording; no mechanism snaps an unclamped price, so (a) fails). Considered for (iii) and not given: (a) and (b) hold; (c) holds as INTERPRETATION; (d) fails on the reading that "actually moved" excludes a move no larger than the adapter's nearest-tick snap, and holds on the literal reading, no source stating the threshold (flagged with (i) for ChatGPT's review)
+>>>
+
+@@@ id=PD-A014 | src=CHECK L89 | op=replace | scope=ALL
+<<<OLD
+so a LONG whose `sl_pct` equals `sl_min_pct` (or a SHORT whose `sl_pct` equals `sl_max_pct`) takes the adjust branch, logs its WARNING and sets a stop that differs from the computed one by float noise only (98.90100000000001 against 98.901)
+>>>
+<<<NEW
+so a stop whose `sl_pct` equals `sl_min_pct` or `sl_max_pct` takes the adjust branch for some trigger prices and not for others (re-computed over sampled triggers: at 0.01 about 44 % of LONG triggers give a ratio below the bound and about 54 % above it), logs its WARNING and sets a stop equal to the computed one or differing from it by float noise only (in this example both are 98.90100000000001)
+>>>
+
+@@@ id=PD-A015 | src=CHECK L89 | op=replace | scope=ALL
+<<<OLD
+(b) holds (by binary float arithmetic the ratio for these inputs falls below the bound, for certain)
+>>>
+<<<NEW
+(b) fails on the single reading: for `sl_pct` equal to a bound the ratio falls outside the bound for some trigger prices and not for others, so the outcome is not certain whenever the case occurs
+>>>
+
+@@@ id=PD-A016 | src=CHECK L102 | op=replace | scope=ALL
+<<<OLD
+which would refuse a loss-side or non-positive target, after the reservation (A10's code; not audited)
+>>>
+<<<NEW
+which refuses a loss-side target (its reward is then negative) but not a non-positive SHORT target, whose reward `entry − tgt` is large and positive (re-computed: entry 100, stop 101, target −20.0 give an effective ratio of 120), nor a NaN target (`effective_rr < min_effective_rr` is false for NaN), after the reservation (A10's code; not audited)
+>>>
+
+@@@ id=PD-A017 | src=CHECK L102 | op=replace | scope=ALL
+<<<OLD
+A10's R:R gate would refuse such a target before submission (interface)
+>>>
+<<<NEW
+A10's R:R gate refuses a loss-side target before submission, not a non-positive SHORT target (interface)
+>>>
+
+@@@ id=PD-A018 | src=CHECK L102 | op=insert_after | scope=ALL
+<<<OLD
+whose result the A09 derivation accepts.
+>>>
+<<<NEW
+The docstring (L1902 to L1909), the function's documented contract, names none of its three rejects — the HALT reject, `UNKNOWN_TGT_METHOD` and the BL-16 guard (CD-508; IS-531; wording, as PD-08 (i) for `_derive_prices`).
+>>>
+
+@@@ id=PD-A019 | src=CHECK L102 | op=replace | scope=ALL
+<<<OLD
+KNOWN DEFECT not considered: no mechanism for the side exists, so (a) fails.
+>>>
+<<<NEW
+KNOWN DEFECT not considered: no mechanism for the side or the sign exists, so (a) fails; the docstring omission is wording.
+>>>
+
+@@@ id=PD-A020 | src=CHECK L102 | op=replace | scope=PD-09
+<<<OLD
+minor and latent: basis —
+>>>
+<<<NEW
+minor; the side, sign and bound cases latent (the docstring omission is wording, not latent): basis —
+>>>
+
+@@@ id=PD-A021 | src=CHECK L102 | op=insert_after | scope=ALL
+<<<OLD
+the side and the upper bound in PD-09 (ISSUE part);
+>>>
+<<<NEW
+the docstring's omitted rejects (CD-508) in PD-09 (ISSUE part, wording);
+>>>
+
+@@@ id=PD-A022 | src=CHECK L111 | op=replace | scope=ALL
+<<<OLD
+ISSUE, with MATCH parts; part (ii) latent.
+>>>
+<<<NEW
+ISSUE (minor), with MATCH parts; part (ii) latent.
+>>>
+
+@@@ id=PD-A023 | src=CHECK L111 | op=replace | scope=ALL
+<<<OLD
+(i) no severity word: basis — for the committed RISK_REWARD strategies the two targets differ by 2.5 times the entry slippage, in the direction of the slippage; how far fills lay from derived entries is UNKNOWN / NOT ESTABLISHED (PD-16); (ii) latent.
+>>>
+<<<NEW
+(i) minor: basis — at the A09 side formula A is computed as SPW5 and the docstring state, from the strategy's own ratio, and the broker's target leg is placed from formula B with the same ratio and the same stop (A10's code, interface), so neither target departs from the strategy's ratio on its own basis; the conflict concerns which basis governs, a choice made in A10's code (A09-Q-10); for the committed RISK_REWARD strategies the two targets differ by 2.5 times the entry slippage, in its direction, whose size is UNKNOWN / NOT ESTABLISHED (PD-16); (ii) latent: no committed strategy has a FIXED_PCT or ATR target.
+>>>
+
+@@@ id=PD-A024 | src=CHECK L112 | op=replace | scope=ALL
+<<<OLD
+(a) the schema requires `tgt_risk_reward > 0` (default 2.0), so the processor always hands a positive ratio and the 2.0 fallback is not reached from its three paths; it serves trades with no stored ratio (A10's and A12's)
+>>>
+<<<NEW
+(a) the schema refuses a `tgt_risk_reward` of 0 or less (default 2.0), so for every finite value the processor hands a positive ratio and the 2.0 fallback is not reached from its three paths; it serves trades with no stored ratio (A10's and A12's); a NaN written in a strategy file would pass the schema's `v <= 0` test (INTERPRETATION: Pydantic's default admits NaN; the production version is UNKNOWN, A01 B-41) and A10's `_resolve_fill_rr` would treat it as missing and fall back to 2.0 with a WARNING (`orders/order_placer.py` L4166 to L4178, interface; PD-14)
+>>>
+
+@@@ id=PD-A025 | src=CHECK L122 | op=replace | scope=ALL
+<<<OLD
+ISSUE, with MATCH and UNKNOWN parts.
+>>>
+<<<NEW
+ISSUE ((i) minor; (ii) severity not established, basis in the severity field), with MATCH and UNKNOWN parts.
+>>>
+
+@@@ id=PD-A026 | src=CHECK L124 | op=insert_after | scope=ALL
+<<<OLD
+`reanchored` is recorded only from the re-anchor itself, as its comment requires
+>>>
+<<<NEW
+(Batch 1 evidence lines of 10 and 11-Sep-2026, after the last recorded deployment, whose production use is UNKNOWN, STUDY section 1.8; on the enforce path `admit_prepared` builds a new `_AdmitCtx`, whose `reanchored` stays `None`, as its comment says, L117 to L120, L1651)
+>>>
+
+@@@ id=PD-A027 | src=CHECK L132 | op=replace | scope=ALL
+<<<OLD
+each passing the bad-structure test, with a stop distance larger than the entry
+>>>
+<<<NEW
+each passing the bad-structure test, with a stop distance equal to the entry (buffer 100) or larger than it (buffer 150)
+>>>
+
+@@@ id=PD-A028 | src=CHECK L132 | op=insert_after | scope=PD-12
+<<<OLD
+the placer receives `entry_order_type="MARKET"` (L2561).
+>>>
+<<<NEW
+The placer also receives `signal_trigger_price=parked.trigger_price` (L2558), the trigger of the signal when it was parked; A10's FIX-128 guard compares its own LTP with that trigger whatever the entry type (`orders/order_placer.py` L1103 to L1111; interface; not audited).
+>>>
+
+@@@ id=PD-A029 | src=CHECK L148 | op=replace | scope=ALL
+<<<OLD
+Whether the loader and the strategy schema would refuse a non-finite number written in a configuration or strategy file was not examined by this part (A02's code); no committed YAML file under `config/` holds one (search at `970aabf`, with the exclusions).
+>>>
+<<<NEW
+Whether the deployed Pydantic version admitted a non-finite number written in a configuration or strategy file is not established (A01 B-41); A02 L-11 records that the loader's range rules let NaN through, and the strategy schema's rules are of the same kind (PD-14); no committed YAML file under `config/` holds one (search at `970aabf`, with the exclusions).
+>>>
+
+@@@ id=PD-A030 | src=CHECK L196 | op=replace | scope=ALL
+<<<OLD
+the crossed edges in a band of ratio at most 1.0408 are PD-06's
+>>>
+<<<NEW
+the crossed edges in a band of ratio at most about 1.0408 (slightly above it too, through the directional snapping) are PD-06's
+>>>
+
+@@@ id=PD-A031 | src=CHECK L233 | op=replace | scope=ALL
+<<<OLD
+PD-30 (MATCH, A09 side)
+>>>
+<<<NEW
+PD-30 (ISSUE (minor, latent), with MATCH parts; A09 side)
+>>>

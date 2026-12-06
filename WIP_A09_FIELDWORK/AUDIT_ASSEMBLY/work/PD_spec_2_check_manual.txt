@@ -1,0 +1,183 @@
+@@@ id=PD-M01 | src=CHECK L56 (PD-04 handoff point; PD-05 corr. 3; CHECK s.4) | op=row_append | scope=S5 | row=A04 ( | cell=2 | sep=;SPACE
+<<<NEW
+a 0.0 stop-limit limit (PD-04) or marketable-exit limit (PD-05) reaches `_validate_place_order`, which refuses a LIMIT or SL price of 0 or less (`broker/zerodha_adapter.py` L2106 to L2109); what each caller then does is its own (A10, A11, A12)
+>>>
+
+@@@ id=PD-M01b | src=consequential: records cell of A04 row | op=replace | scope=S5
+<<<OLD
+| PD-01, PD-02, PD-06, PD-11, PD-12, PD-13, PD-20, PD-21, PD-29 |
+>>>
+<<<NEW
+| PD-01, PD-02, PD-04, PD-05, PD-06, PD-11, PD-12, PD-13, PD-20, PD-21, PD-29 |
+>>>
+
+@@@ id=PD-M02 | src=CHECK L75 (PD-06 suggested A10 addition; CHECK s.4) | op=row_append | scope=S5 | row=A10 ( | cell=2 | sep=;SPACE
+<<<NEW
+A10's guard `if upper_c or lower_c` (L323, L559) passes a negative quote edge to the clamp (PD-06 (iv))
+>>>
+
+@@@ id=PD-M03 | src=CHECK L104 (PD-09 suggested A10 change; CHECK s.4) | op=insert_after | scope=S5 | sep=NONE
+<<<OLD
+the FIX-136 R:R gate tests formula A
+>>>
+<<<NEW
+, refusing a loss-side target but passing a non-positive SHORT target and a NaN target (L940 to L945)
+>>>
+
+@@@ id=PD-M04 | src=CHECK L122 (PD-11 severity field; note to the lead dropped; PD lead decision 2) | op=field_set | scope=PD-11 | field=Severity or impact where established
+<<<NEW
+(i) minor: basis — when A10 obtains a price, its FIX-128 guard (interface) refuses before submission a trade whose price has moved from the trigger beyond the committed tolerance (the smaller of 22 % of the stop distance and Rs 5.00, with the 1 % check kept; `config/system_config.yaml` L668 to L674), so the trigger basis that (i) leaves in place lies within that tolerance of a fresh price; when A10 obtains no price the check is skipped (`orders/order_placer.py` L1109) and the difference is not bounded; the staleness itself is UNKNOWN (PD-16 point 3); the missing wait is A07's (EG-01). (ii) no severity word is supported on the evidence: not "minor", because when a fresh price lies within the margin of a band edge while the trigger did not, the trade runs into A10's post-fill handling (interface; not audited), whose stop branch refuses a wrong-side stop with a log text naming an escalation to an emergency close and a hard kill (`orders/order_protocol_limit.py` L328 to L345); not "latent", because the case needs no non-committed value (the pre-fill rule is enabled, `config/system_config.yaml` L661, and nine enabled strategies reach the re-anchor); KNOWN DEFECT fails on (a). The window is narrow when A10 obtains a price (the fresh price within the FIX-128 tolerance of the trigger); whether it occurred is UNKNOWN (A07 RP-09's impact field). Flagged for ChatGPT's AUDIT review (PD lead decision 2).
+>>>
+
+@@@ id=PD-M05 | src=CHECK L123 (PD-11 KD reading 2; PD lead decision 3) | op=insert_after | scope=PD-11
+<<<OLD
+no source describes immediate placement on the trigger basis as intended).
+>>>
+<<<NEW
+Under the other reading of (b) — the skip tested together with the premise its comment states — (b) holds (at the baseline the skip produces placement on the trigger basis, without wait or refresh, for certain, whenever a passed signal of an enabled pullback strategy occurs), and the four conditions are met: KNOWN DEFECT (provisional) under that reading; the reading is flagged for ChatGPT's AUDIT review and not decided here.
+>>>
+
+@@@ id=PD-M06 | src=CHECK L132 (PD-12 A10 row addition) | op=row_append | scope=S5 | row=A10 ( | cell=2 | sep=;SPACE
+<<<NEW
+on the retest path the processor hands the parked trigger as `signal_trigger_price` (PROC L2558), which the FIX-128 guard compares with A10's LTP for the MARKET entry too (L1103 to L1111) (PD-12)
+>>>
+
+@@@ id=PD-M07a | src=CHECK L147-148 (PD-14 part (iii), configuration route; CROSSCHECK D1.15) | op=field_append | scope=PD-14 | field=Actual behaviour and effective value
+<<<NEW
+(iii) The configuration route (non-finite numbers written in the configuration or a strategy file): FACT (approved record): A02 L-11 (ISSUE; A02 AUDIT L352 to L364) records that NaN passes the loader's range rules written as "raise if v < x" or "raise if v <= x", among them `capital.sl_limit_offset_pct` (`core/config_loader.py` L357 to L363) and `capital.emergency_exit_buffer_pct` (L374 to L380), while the GTT offset's "require in range" rule (L370) refuses it. FACT (re-read): the strategy schema's rules for `entry_offset_pct` (`v < 0 or v >= 1`), `sl_min_pct` and `sl_max_pct` (`v <= 0 or v >= 1`) and `tgt_risk_reward` (`v <= 0`) are of the same kind; `tgt_pct` and `sl_gap_buffer_pct` have no field validator; the cross-field check refuses a NaN `sl_pct` (and NaN bounds) for a FIXED_PCT stop only (`strategies/schema.py` L215 to L249, L300 to L326); the model sets only `ConfigDict(extra="forbid")` (L50). INTERPRETATION (workspace Pydantic 2.13.5 and PyYAML, with a model of the checker's own, nothing imported from the clone; the production versions are UNKNOWN, A01 B-41): `.nan` passes such validators. Re-computed A09-side outcomes: a NaN `entry_offset_pct` gives a NaN entry past the `<= 0` reject (then the sizer raises, `PLACEMENT_FAILED`, as for a NaN trigger); a NaN `sl_pct` under the ATR fallback passes ZERO_SL (`nan <= 0.0` is false) and gives a NaN stop; NaN bounds (an ATR strategy only) silently disable the bounds test (a 20 % stop then passes); a NaN `tgt_pct` (FIXED_PCT) or `tgt_risk_reward` gives a NaN target past the BL-16 guard after sizing and the reservation, which A10's R:R gate does not refuse (PD-09's finding) — unlike the NaN trigger route, this NaN reaches placement, the alert and the evidence record, while A10's fill-time target uses a finite ratio (PD-10); an infinite `sl_gap_buffer_pct` gives a LONG stop of −inf; a NaN configured offset or buffer gives a NaN limit from `calc_sl_limit_price` or `marketable_limit_price`, whose `< 0` checks are false for NaN. Latent: no `.nan` or `.inf` in the committed files (A02 L-11's search for the loader's files; the sixteen strategy files re-tabulated in the part's check).
+>>>
+
+@@@ id=PD-M07b | src=CHECK L148 (PD-14 (iii) in the result; CROSSCHECK D1.15) | op=insert_after | scope=PD-14
+<<<OLD
+and the signal ends `PLACEMENT_FAILED` at the sizer.
+>>>
+<<<NEW
+(iii) non-finite configuration and strategy values pass the loader's and the schema's range rules (A02 L-11, A02's record unchanged; the schema A02's) and reach A09's functions, which return NaN or infinity silently; a NaN target from a strategy file passes the guard and reaches placement (latent).
+>>>
+
+@@@ id=PD-M07c | src=CROSSCHECK D1.11 (PD-14 (iii), condition (c)) | op=insert_after | scope=PD-14
+<<<OLD
+Not considered for (i): no finiteness mechanism exists, so (a) fails.
+>>>
+<<<NEW
+For (iii), KNOWN DEFECT considered and not given: (c) fails (a non-committed strategy or configuration value that no validation refuses; the A01 rule's documented set-up excludes it).
+>>>
+
+@@@ id=PD-M07d | src=CHECK L148 corr. 2 (PD-14 intended behaviour) | op=insert_before | scope=PD-14
+<<<OLD
+No source states the intended handling of a non-finite price in A09's functions
+>>>
+<<<NEW
+(6) The loader's range rules, as A02 recorded it (A02 L-11; approved 09-Nov-2026): each validator's message states its range, and `_validate_finite_leverage`'s docstring says "a range check alone lets NaN through ... Both must be named and refused" (applied to leverage only).
+>>>
+
+@@@ id=PD-M07e | src=CHECK L148 corr. 4 (A02 row) | op=row_append | scope=S5 | row=A02 ( | cell=2 | sep=;SPACE
+<<<NEW
+the strategy schema's range rules, which a NaN passes (`strategies/schema.py` L215 to L249; A02 L-11 for the loader, unchanged) (PD-14)
+>>>
+
+@@@ id=PD-M07f | src=CHECK L148 corr. 4 (A10 row) | op=row_append | scope=S5 | row=A10 ( | cell=2 | sep=;SPACE
+<<<NEW
+a NaN formula-A target passes the FIX-136 gate (L944 to L945) (PD-14)
+>>>
+
+@@@ id=PD-M07g | src=consequential: A02 records cell | op=replace | scope=S5
+<<<OLD
+| PD-04, PD-08, PD-09, PD-11, PD-12, PD-20, PD-23, PD-24, PD-30 |
+>>>
+<<<NEW
+| PD-04, PD-08, PD-09, PD-11, PD-12, PD-14, PD-20, PD-23, PD-24, PD-30 |
+>>>
+
+@@@ id=PD-M07h | src=consequential: A10 records cell (PD-09 named by the added text) | op=replace | scope=S5
+<<<OLD
+| PD-02, PD-05, PD-06, PD-07, PD-10, PD-11, PD-12, PD-13, PD-14, PD-18, PD-25, PD-31 |
+>>>
+<<<NEW
+| PD-02, PD-05, PD-06, PD-07, PD-09, PD-10, PD-11, PD-12, PD-13, PD-14, PD-18, PD-25, PD-27, PD-31 |
+>>>
+
+@@@ id=PD-M07i | src=CROSSCHECK D1.15 (A02 L-11 cited unchanged) | op=field_append | scope=PD-14 | field=Cross-reference
+<<<NEW
+A02 L-11 (NaN and infinity pass validators whose messages state a range; A02's record, unchanged).
+>>>
+
+@@@ id=PD-M08 | src=CHECK L163 (PD-16 point 1 addition) | op=insert_after | scope=PD-16
+<<<OLD
+whether any production file differed from the committed text
+>>>
+<<<NEW
+(STUDY section 1.8: one of the two `orders/` files changed after the last recorded deployment is not named in the records, so whether the deployed `orders/price_math.py` was the baseline's text is not established)
+>>>
+
+@@@ id=PD-M09 | src=CHECK L171 (PD-17 discrepancy (3)) | op=field_append | scope=PD-17 | field=Discrepancies (FACT)
+<<<NEW
+(3) Record 02 L1963 states that the module "is the single source of truth for tick rounding and every SL/TGT/exit price formula used across the order stack": the processor writes its own stop and target formulas, the kill switch its own marketable-exit formula (PD-01), and the adapter snaps every submitted price with the slippage engine's helpers, not `round_to_tick` (PD-21; A04 CG-12, unchanged), so the statement reproduces the docstring's claim that PD-01 finds unmet.
+>>>
+
+@@@ id=PD-M09b | src=CROSSCHECK point 12 (IS-111) | op=replace | scope=PD-17
+<<<OLD
+- **Cross-reference:** IS-017; PD-02;
+>>>
+<<<NEW
+- **Cross-reference:** IS-017; IS-111 (record 02 L952, L1959 to L1972, L1963 included); PD-02;
+>>>
+
+@@@ id=PD-M10 | src=CHECK L186 (PD-20 minor point 1: code path) | op=row_append | scope=S4 | row=PD-20 | | cell=4 | sep=;SPACE
+<<<NEW
+constructor defaults `orders/order_placer.py` L593, `orders/order_protocol_limit.py` L157, `orders/structure_exit_manager.py` L111, `orders/breakeven_manager.py` L80, `orders/sl_breach_monitor.py` L51 (overridden by `main.py` where the class is built; the last two not built)
+>>>
+
+@@@ id=PD-M11 | src=CHECK L186 (PD-20 minor point 2: A01 row; CHECK s.4) | op=row_append | scope=S5 | row=A01 ( | cell=2 | sep=;SPACE
+<<<NEW
+the literal default 0.005 in `getattr(..., "sl_limit_offset_pct", 0.005)` at `main.py` L3829 to L3830 (PD-20)
+>>>
+
+@@@ id=PD-M12 | src=CHECK L201 (PD-23 minor precision) | op=replace | scope=ROW:PD-23
+<<<OLD
+the tier and the score go to the sizer (L1112 to L1121) and the alert (L1371 to L1380), not to the derivation (P01-S147)
+>>>
+<<<NEW
+the tier goes to the sizer (L1118) and the score to the alert (L1374); both also reach the V3 build, the allocator's candidate and the evidence record (L1138 to L1168, L1430 to L1431), none of them the derivation (P01-S147)
+>>>
+
+@@@ id=PD-M13 | src=CHECK L239 (PD-31 minor precision; the quoted text stands in section 5, A10 row) | op=replace | scope=S5
+<<<OLD
+logging it rounded to three decimals
+>>>
+<<<NEW
+logging it rounded to three decimals (L950) and stating it with two in the refusal text (L956)
+>>>
+
+@@@ id=PD-M14 | src=CHECK L254 (A02 L-11 for PD-04) | op=insert_after | scope=PD-04
+<<<OLD
+(0.20 for the GTT offset)
+>>>
+<<<NEW
+(a NaN written in the file passes the stop-limit offset's and the emergency buffer's rules, as A02 L-11 records, and the helpers' `< 0` checks then pass it too (PD-14); the GTT offset's rule refuses it)
+>>>
+
+@@@ id=PD-M15 | src=CHECK L256 (IS-550 for PD-08) | op=insert_before | scope=PD-08
+<<<OLD
+All legacy sources HISTORICAL.
+>>>
+<<<NEW
+Project Rule 14 and "Rama's standard, verbatim" (a legacy attribution, RS-514; IS-550): missing strategy parameters "MUST NOT fall back to hardcoded defaults"; INTERPRETATION: the `getattr(strategy, "sl_gap_buffer_pct", 0.0)` default at L1877 is not reached for a schema object, whose field defaults to 0.0 (L90); the twelve files without the field rely on that schema default (A02's; CD-509; A02-02 OPEN).
+>>>
+
+@@@ id=PD-M16 | src=CHECK L113, L255 (L665 for PD-10; PD lead decision 4; inside IS-664, CROSSCHECK point 12) | op=insert_after | scope=PD-10
+<<<OLD
+IC-507: neither names the other.
+>>>
+<<<NEW
+`config/system_config.yaml` L665 (IS-664; A10's `slippage_control` comment; no date in the source): "(SL is fixed/signal-based, TGT recalcs from fill (FIX-013), so slippage directly inflates risk.)", a further legacy source on IC-507's side Y (the fill-time target); it changes no result (the conflict with SPW5 stands; neither names the other).
+>>>
+
+@@@ id=PD-M17 | src=CHECK L75 KD re-test, reading B (PD lead decision 3) | op=insert_after | scope=PD-06
+<<<OLD
+the exchange's band widths not relied on).
+>>>
+<<<NEW
+Under reading B of "inside the band" (the stated safe band, the band the docstring's "Band:" line names): for a target the outcome (`placeable` True outside an empty safe band) contradicts the "Band:" sentence (PM L306 to L307), the margin comment (PM L255) and the `placeable` note (PM L270 to L275), and no source found agrees with it (no test covers the case), so (d) holds and the four conditions are met: KNOWN DEFECT (provisional) under reading B, for a target in a crossed band of ratio from about 1.02; for a LONG stop raised to `lower_safe` below the fill, the benign-stop sentence (PM L314 to L315) agrees with `placeable=True`, so (d) fails for that case. Below about 1.02: not given under either reading, on (c). Both outcomes are stated; the reading is flagged for ChatGPT's AUDIT review and no KNOWN DEFECT is given at this stage.
+>>>
+

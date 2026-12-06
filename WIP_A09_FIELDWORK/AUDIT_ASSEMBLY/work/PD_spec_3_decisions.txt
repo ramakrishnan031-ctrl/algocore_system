@@ -1,0 +1,284 @@
+@@@ id=PD-D01 | src=CROSSCHECK D1.14 (point 2 (a): PD-11 UNKNOWN part, the FIX-069 retry) | op=insert_after | scope=PD-11
+<<<OLD
+since A10's FIX-128 guard compares A10's own fresh price with the trigger before submission (interface).
+>>>
+<<<NEW
+A further UNKNOWN part, the FIX-069 retry route (`signals/signal_processor.py` L1486 to L1525; the cross-part check): on the FIX-069 retry the re-anchor fetches a new quote and the pullback strategies keep the original, older trigger; whether the retry's prices were meant to be kept or re-derived is not established (RS-08 concerns the screening decision only).
+>>>
+
+@@@ id=PD-D02 | src=CROSSCHECK D1.14 (point 2 (a): PD-08 note) | op=field_append | scope=PD-08 | field=Actual behaviour and effective value
+<<<NEW
+FACT (the FIX-069 retry route, `signals/signal_processor.py` L1486 to L1525; the cross-part check): the derivation runs again on the retry, from the original trigger and a new clock reading, so the gap test is re-evaluated.
+>>>
+
+@@@ id=PD-D03 | src=CROSSCHECK D1.2 (PD-29: the _max_open read) | op=insert_after | scope=ROW:PD-29 | sep=;SPACE
+<<<OLD
+the risk engine's attribute is part RE's
+>>>
+<<<NEW
+the `_max_open` read (`main.py` L3639, A01's wiring for A18's `PortfolioAllocator`, built at the committed `allocator_mode: "shadow"`, `config/system_config.yaml` L565, `main.py` L3633): the attribute exists (RENG L194) and carries the committed `max_open_positions: 5` (`config/system_config.yaml` L271; `main.py` L2899), the same value as the default 5, so the read gives the committed cap (MATCH at A09's side, as GA-16 for the processor's reads); the rename risk is A01 C36d's (unchanged); RE-08 point (7) cites it
+>>>
+
+@@@ id=PD-D04 | src=CROSSCHECK D1.24 (point 11: A04 CL-14) | op=field_append | scope=PD-02 | field=Cross-reference
+<<<NEW
+A04 CL-14 (the T2 script's adapter without an instrument cache, the 0.05 fallback; context only; A04's record unchanged; the cross-part check).
+>>>
+
+@@@ id=PD-D05 | src=CROSSCHECK D1.24 (point 11: A04 OA-11) | op=field_append | scope=PD-04 | field=Cross-reference
+<<<NEW
+A04 OA-11 (validation before snapping: a validated positive price sent as 0.0; context only, the helpers' 0.0 results being PD-04's and PD-05's; A04's record unchanged; the cross-part check).
+>>>
+
+@@@ id=PD-D06 | src=CROSSCHECK D1.24 (point 11: A04 OA-12) | op=row_append | scope=S4 | row=PD-21 | cell=6 | sep=.SPACE
+<<<NEW
+Related (context only; the cross-part check): A04 OA-12 (an SL limit rounded past the trigger on placing, to the nearest on modifying; the helper's rounding is PD-04's and PD-21's; A04's record unchanged)
+>>>
+
+@@@ id=PD-D07a | src=CROSSCHECK D1.26 (point 13, rendering 1: PD-02 title) | op=replace | scope=PD-02
+<<<OLD
+`DEFAULT_TICK`'s comment confines the constant to callers "with no cache wired (recovery paths, tests)"
+>>>
+<<<NEW
+`DEFAULT_TICK`'s comment confines the constant to the case where "a caller has no cache wired (recovery paths, tests)"
+>>>
+
+@@@ id=PD-D07b | src=CROSSCHECK D1.26 (point 13, rendering 1: the same rendering in PD-02's result field) | op=replace | scope=PD-02
+<<<OLD
+ISSUE part: the comment confines the constant to callers "with no cache wired (recovery paths, tests)"
+>>>
+<<<NEW
+ISSUE part: the comment confines the constant to the case where "a caller has no cache wired (recovery paths, tests)"
+>>>
+
+@@@ id=PD-D08a | src=CROSSCHECK D1.8 (A05 prefix) | op=replace | scope=S2.4
+<<<OLD
+the separate literal 0.05 fallbacks that XC-04 lists are
+>>>
+<<<NEW
+the separate literal 0.05 fallbacks that A05 XC-04 lists are
+>>>
+
+@@@ id=PD-D08b | src=CROSSCHECK D1.8 (A05 prefix) | op=replace | scope=S2.4
+<<<OLD
+(MATCH part, A09 side; XC-04 keeps A05's record)
+>>>
+<<<NEW
+(MATCH part, A09 side; A05 XC-04 keeps A05's record)
+>>>
+
+@@@ id=PD-D08c | src=CROSSCHECK D1.8 (A05 prefix) | op=replace | scope=PD-02
+<<<OLD
+(XC-04's A09 side)
+>>>
+<<<NEW
+(A05 XC-04's A09 side)
+>>>
+
+@@@ id=PD-D08d | src=CROSSCHECK D1.8 (A05 prefix) | op=replace | scope=S5
+<<<OLD
+(XC-04 unchanged; PD-02)
+>>>
+<<<NEW
+(A05 XC-04 unchanged; PD-02)
+>>>
+
+@@@ id=PD-D08e | src=CROSSCHECK D1.8 (A05 prefix) | op=replace | scope=S2.4
+<<<OLD
+(A05 AUDIT, XC-04 block)
+>>>
+<<<NEW
+(A05 AUDIT, A05 XC-04 block)
+>>>
+
+@@@ id=PD-D09r1 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 1 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-660 |
+>>>
+
+@@@ id=PD-D09r2 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 2 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-661 |
+>>>
+
+@@@ id=PD-D09r3 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 3 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-662 |
+>>>
+
+@@@ id=PD-D09r4 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 4 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-663 |
+>>>
+
+@@@ id=PD-D09r5 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 5 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-664 |
+>>>
+
+@@@ id=PD-D09r6 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 6 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-665 |
+>>>
+
+@@@ id=PD-D09r7 | src=CROSSCHECK D1.25 (point 12: IS number) | op=replace | scope=S9
+<<<OLD
+| 7 (IS number to be assigned) |
+>>>
+<<<NEW
+| IS-666 |
+>>>
+
+@@@ id=PD-D09h | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+(to be numbered in the cross-part check)
+>>>
+<<<NEW
+(numbered in the cross-part check)
+>>>
+
+@@@ id=PD-D09i | src=CROSSCHECK D1.25 (intro) | op=replace | scope=S9
+<<<OLD
+The IS number of each row is to be assigned in the cross-part check (the intent-sources file, section 2.10).
+>>>
+<<<NEW
+Each row was given its IS number in the cross-part check (the intent-sources file).
+>>>
+
+@@@ id=PD-D09j | src=CROSSCHECK point 12 (IS-664 includes L665, PD-10) | op=replace | scope=S9
+<<<OLD
+| PD-11 (interface context); section 5 (A10); section 8 |
+>>>
+<<<NEW
+| PD-11 (interface context); PD-10 (L665); section 5 (A10); section 8 |
+>>>
+
+@@@ id=PD-D09c1 | src=CROSSCHECK D1.25 (citation) | op=replace | scope=PD-08
+<<<OLD
+(2026-07-16, as A02 T-11 records it; section 9, row 1)
+>>>
+<<<NEW
+(2026-07-16, as A02 T-11 records it; IS-660)
+>>>
+
+@@@ id=PD-D09c2 | src=CROSSCHECK D1.25 (citation) | op=replace | scope=PD-15
+<<<OLD
+(2026-07-03; A15's document; section 9, row 2)
+>>>
+<<<NEW
+(2026-07-03; A15's document; IS-661)
+>>>
+
+@@@ id=PD-D09c3 | src=CROSSCHECK D1.25 (citation) | op=replace | scope=PD-15
+<<<OLD
+(A19's; section 9, row 3)
+>>>
+<<<NEW
+(A19's; IS-662)
+>>>
+
+@@@ id=PD-D09c4 | src=CROSSCHECK D1.25 (citation) | op=replace | scope=PD-15
+<<<OLD
+section 9, rows 2 and 3;
+>>>
+<<<NEW
+IS-661, IS-662;
+>>>
+
+@@@ id=PD-D09c5 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+are in section 9 (seven rows).
+>>>
+<<<NEW
+are in section 9 (seven rows, IS-660 to IS-666).
+>>>
+
+@@@ id=PD-D10t1 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-02
+<<<OLD
+"falls back and warns"
+>>>
+<<<NEW
+`test_resolve_tick_missing_falls_back_and_warns`
+>>>
+
+@@@ id=PD-D10t2 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-02
+<<<OLD
+"never unrounded"
+>>>
+<<<NEW
+`test_snap_missing_symbol_never_unrounded`
+>>>
+
+@@@ id=PD-D10t3 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-06
+<<<OLD
+"no band data passthrough placeable"
+>>>
+<<<NEW
+`test_gate_no_band_data_passthrough_placeable`
+>>>
+
+@@@ id=PD-D10t4 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-06
+<<<OLD
+"zero entry fill fails open placeable"
+>>>
+<<<NEW
+`test_gate_zero_entry_fill_fails_open_placeable`
+>>>
+
+@@@ id=PD-D10t5 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-11
+<<<OLD
+"reanchored from live ltp"
+>>>
+<<<NEW
+`test_t2_fresh_sl_and_tgt_reanchored_from_live_ltp`
+>>>
+
+@@@ id=PD-D10t6 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-11
+<<<OLD
+"use fresh anchor"
+>>>
+<<<NEW
+`test_t3_sizing_and_reservation_use_fresh_anchor`
+>>>
+
+@@@ id=PD-D10t7 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-11
+<<<OLD
+"pullback strategy skips fresh reanchor"
+>>>
+<<<NEW
+`test_pullback_strategy_skips_fresh_reanchor`
+>>>
+
+@@@ id=PD-D10t8 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-12
+<<<OLD
+"reserves and places market with structure sl" (below for a long, "above" for a short)
+>>>
+<<<NEW
+`test_confirm_reserves_and_places_market_with_structure_sl` (below for a long; `test_short_confirm_reserves_and_places_market_with_structure_sl_above` for a short)
+>>>
+
+@@@ id=PD-D10t9 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=PD-12
+<<<OLD
+"uses live ltp"
+>>>
+<<<NEW
+`test_t5_retest_entry_estimate_uses_live_ltp_via_list_convention`
+>>>
+

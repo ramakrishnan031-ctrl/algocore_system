@@ -1,0 +1,66 @@
+@@@ id=LR-T01 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=LR-01
+<<<OLD
+"boot and 0915 sync agree exactly"
+>>>
+<<<NEW
+`test_e_boot_and_0915_sync_agree_exactly`
+>>>
+
+@@@ id=LR-T02 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=LR-08
+<<<OLD
+"missing ledger rows is anomaly"
+>>>
+<<<NEW
+`test_rehydrate_missing_ledger_rows_is_anomaly`
+>>>
+
+@@@ id=LR-F01 | src=D-17 cleanup (the part's check is done; the readings stay flagged for ChatGPT) | op=replace_all | scope=ALL | expect=2
+<<<OLD
+flagged for the checker and ChatGPT
+>>>
+<<<NEW
+flagged for ChatGPT
+>>>
+
+@@@ id=LR-F02 | src=LR CHECK s.7 (summary of the check); the assembly's changes (LR lead decisions; CROSSCHECK D1.3, D1.4, D1.6, D1.16, D1.18, D1.22, D1.24 to D1.26) | op=replace | scope=S6
+<<<OLD
+- **Records:** 38 IDs, LR-01 to LR-38; none withdrawn. Counted by script
+>>>
+<<<NEW
+- **Records:** 38 IDs, LR-01 to LR-38; none withdrawn; none added in the check. Checked 03-Dec-2026: one result changed in severity only (LR-17: from "minor, with a latent part" to no severity word, its reach widened to a carried position sold at the broker before the boot and released by the startup reconcile, its KNOWN DEFECT test contested at (a)); sixteen records corrected (LR-01 to LR-05, LR-07 to LR-11, LR-14, LR-15, LR-18, LR-26, LR-31, LR-36) and twenty-one confirmed; the KNOWN DEFECT statements completed or corrected in eleven records (LR-02, LR-03, LR-04, LR-07 to LR-11, LR-14, LR-15, LR-17) and two contested conditions added (LR-14 part (i) (d) and LR-17's phantom route (a)), both outcomes stated and none given; LR-08 given the schema's `signal_id TEXT NOT NULL` (no change of result); sections 1, 2, 5, 6 and 7 corrected and section 9 given two rows (the corrections are made in place in the records; the check log is working material, not kept: D-17). At assembly (the lead's decisions on the check and on the cross-part check): the two database routes to an exit 2 that the draft did not trace (LR-16), A01 M-28's fund-manager site (LR-37), A20 named for the preflight reader (section 5), SPEC's scope (LR-08), the checkpoint's wait counted in FL-10 (LR-20), FL-16 point (2)'s placer route (LR-22), the `+inf` seed counted here (LR-02), cross-references (LR-08, LR-36, LR-37), the IS numbers of section 9 (IS-688, IS-690 to IS-708, IS-731, IS-732), two quotations rendered exactly and one message format labelled (LR-12, LR-15), and two test names in code form (LR-01, LR-08). Counted by script
+>>>
+
+@@@ id=LR-F03 | src=CROSSCHECK D1.24, D1.4, D1.16 (consequential: records cited) | op=replace | scope=S6
+<<<OLD
+A01 B-22, B-41, C22, C27, C29, IC-51, IC-52, M-11, M-28, R16, S-07, S-27, W-08; A02 L-11; A03 D-14, H-03, H-04, H-30, P-09, P-11, P-28, Q-19, R-32, R-42, Z-01; A04 CS-08, RD-06;
+>>>
+<<<NEW
+A01 B-22, B-41, C22, C27, C29, IC-51, IC-52, M-07, M-08, M-11, M-28, R16, S-07, S-27, W-08; A02 L-11; A03 D-14, H-03, H-04, H-30, P-09, P-11, P-28, Q-19, R-32, R-42, Z-01, Z-26; A04 CS-08, PR-05, RD-06;
+>>>
+
+@@@ id=LR-F04 | src=CROSSCHECK D1.4, D1.16 (consequential: part PS's records cited) | op=replace | scope=S6
+<<<OLD
+part RE's: RE-02 (the dating precedent of its lead notes), RE-05.
+>>>
+<<<NEW
+part RE's: RE-02 (the dating precedent of its lead notes), RE-05; part PS's, at assembly: PS-08 (LR-02), PS-21 (LR-37).
+>>>
+
+@@@ id=LR-F05 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+— WRITER DRAFT
+
+>>>
+<<<NEW
+— CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=LR-F06 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part LR), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part LR with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

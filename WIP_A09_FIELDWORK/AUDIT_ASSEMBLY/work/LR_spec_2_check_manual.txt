@@ -1,0 +1,168 @@
+@@@ id=LR-M01 | src=CHECK L31 (LR-01 correction, part (iii)) | op=replace | scope=LR-01
+<<<OLD
+(iii) per bucket, no source states that the two routes must agree:
+>>>
+<<<NEW
+(iii) per bucket, the one source that states agreement, FIX 1's test "boot and 0915 sync agree exactly" (IS-609, EVIDENCE: every field compared, the cash unchanged and no realized P&L), is met in its case, and no source states agreement when Σ ≠ 0:
+>>>
+
+@@@ id=LR-M02 | src=CHECK L42 (LR-02 correction 3: KD sentence from its start to its end) | op=replace | scope=LR-02
+<<<OLD
+KNOWN DEFECT considered and not given: (i): (a) holds (the FM9 path and the tiers); (b) holds on the single reading (a zero seed and a 09:15 cash of 2,500 or more reach HARD for certain; VO-04 keeps the FIX-164 and ladder conflict out of (b)); (c) holds (the case FIX-164 names; a pre-market boot and FIX-189's out-of-session zero are the documented set-up); (d) fails: DH3, BL-2's comment and decision 11 state the HARD tier for any FM9 change of 2,500 or more; (ii): (c) not established (whether a defaulted zero can arise at 09:15 after FIX-178 is not established, as A04 RD-06's own test of (c) records); (iii) to (v): (a) fails (no guard at the seed or the sync); (vi): (c) fails (an input for which no validation exists, its form not established).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (i): (a) holds (the FM9 path and the tiers); (b) holds on the single reading (a zero seed and a 09:15 cash of 2,500 or more reach HARD for certain; VO-04 keeps the FIX-164 and ladder conflict out of (b)); (c) holds (the case FIX-164 names; a pre-market boot and FIX-189's out-of-session zero are the documented set-up); (d) fails: DH3, BL-2's comment and decision 11 state the HARD tier for any FM9 change of 2,500 or more; (ii): (a) and (b) hold as in (i); (c) not established (whether a defaulted zero can arise at 09:15 after FIX-178 is not established, as A04 RD-06's own test of (c) records); (d) fails as in (i); (iii) to (v): (a) fails (no guard at the seed or the sync); (b) to (d) not reached; (vi): (a) fails (no finiteness test at the seed or the sync; the NaN refusal is the schema's NOT NULL column, A03's, not a mechanism for the case); (c) fails as well (an input for which no validation exists, its form not established); (b) and (d) not reached.
+>>>
+
+@@@ id=LR-M03 | src=CHECK L51 (LR-03 latent part KD; the draft sentence with its full stop) | op=replace | scope=LR-03
+<<<OLD
+Latent part: (c) fails (a configuration value other than the committed one, which the loader's rules do not refuse).
+>>>
+<<<NEW
+Latent part: (a) fails for A09's code (the handler compares the configured thresholds with no test of their finiteness; the loader's validators are A02's, LR-21); (c) fails as well (the rule excludes an input for which no validation exists: the loader's `_positive` and ordering validators exist to refuse non-positive and unordered thresholds, not an infinite one; A02 L-11's wider reading is LR-21's records observation); (b) and (d) not reached.
+>>>
+
+@@@ id=LR-M04 | src=CHECK L124 (LR-11 correction 2, second replacement) | op=replace | scope=LR-11
+<<<OLD
+(iv): (a) fails (no mechanism adds the bucket or the mutation to the reason).
+>>>
+<<<NEW
+(iv): (a) fails (no mechanism adds the bucket or the mutation to the reason); (b) to (d) not reached.
+>>>
+
+@@@ id=LR-M05 | src=CHECK L174 (LR-17 replacement (2): add to the routes) | op=replace | scope=LR-17
+<<<OLD
+G3's cycles after the close.
+>>>
+<<<NEW
+G3's cycles after the close; a carried position sold at the broker before the boot (a phantom).
+>>>
+
+@@@ id=LR-M06 | src=CHECK L174 (LR-17 replacement (3): add at the end the INTERPRETATION of the route, CHECK L173, with its example) | op=insert_after | scope=LR-17 | sep=SPACE
+<<<OLD
+The per-bucket equality that `_bucket_base` feeds is never reached (P05-S059).
+>>>
+<<<NEW
+INTERPRETATION (the phantom route, re-traced on the lines): a carried position that the broker had already sold before the boot while its trade row stayed OPEN (a GTT fired after the CNC monitor's last in-hours cycle or while the process was down, or an operator's sale): the rehydrate replays every OPEN or PARTIAL trade by status (`core/state_store.py` L1463), so such a position enters `used` and the carry like a held one, and `_total` = net + C counts its margin although `net` already holds the sale's proceeds; the startup reconcile's closers then finalise it before any trade: the CNC GTT monitor's startup pass (`orders/order_reconciler.py` L430 to L439, "finalise a GTT-fired exit", run by `order_reconciler.start()` at `main.py` L3961, after the rehydrate at L2815 and before the processor's start at L3974; `orders/cnc_gtt_monitor.py` L13 to L14, L20, L560 to L596) for a delivery trade with an active GTT row, or CHECK1 (`orders/order_reconciler.py` L1230 to L1384) for one without (L858 to L870); each calls `release_used`, which frees the margin into the positional availability and leaves the carry and `_total` unchanged; the 09:15 sync then re-bases on net + C. INTERPRETATION (arithmetic re-derived): net 10,000 including the proceeds of a 1,000 delivery position sold earlier: the boot gives positional availability 0.30 × 10,000 − 1,000 + 1,000 = 3,000 and `_total` 11,000; after the release 4,000 and 11,000, against 3,000 and 10,000 on the broker's figures; the sync keeps 11,000 and (11,000 − 1,000) × 0.30 + 1,000 = 4,000. The books overstate the total and the positional availability by the position's margin for the rest of the process, raising the sizer's base, the post-trade loss limit's base and the positional capacity, against FIX 1's premise ("the broker had ALREADY removed that margin from the cash we split", FMGR L1797 to L1798), its "Net effect on free capital is ZERO" (L1806 to L1807) and the BUILD 1 #12 comment's "capital is correct before any trade" (`main.py` L3876; A01's file).
+>>>
+
+@@@ id=LR-M07 | src=CHECK L174 (LR-17 replacement (4): add to the basis) | op=replace | scope=LR-17
+<<<OLD
+with no mechanism to reduce them. KNOWN DEFECT
+>>>
+<<<NEW
+with no mechanism to reduce them; and for a carried position sold before the boot the carry overstates the books from the start, against FIX 1's premise and "Net effect on free capital is ZERO" and the BUILD 1 #12 comment's "capital is correct before any trade". KNOWN DEFECT
+>>>
+
+@@@ id=LR-M08 | src=CHECK L174 (LR-17 replacement (6): the severity field replaced) | op=field_set | scope=LR-17 | field=Severity or impact where established
+<<<NEW
+not established at runtime (A09-U-15, A09-U-22). No severity word: the phantom route needs no non-committed value, only a carried position sold at the broker before a boot (the case the startup pass exists for), and its outcome, a total and a positional availability overstated by the position's margin for the rest of the process, is not minor; the in-session sync case rests on what `net` contains, a matter of its meaning, which LR-01 and LR-04 treat as not supporting "latent", so "latent" is not used for it either.
+>>>
+
+@@@ id=LR-M09 | src=CHECK L174 (LR-17 replacement (8): evidence, the lines of (2) and the further lines; IS numbers per CROSSCHECK D1.25) | op=replace | scope=LR-17
+<<<OLD
+- **Evidence:** P05-S013, P05-S020, P05-S043, P05-S059; IS-609; the code lines above; the arithmetic.
+>>>
+<<<NEW
+- **Evidence:** P05-S013, P05-S020, P05-S043, P05-S059; IS-609; the code lines above; the startup reconcile's closers (`main.py` L2815, L3961, L3974; `orders/order_reconciler.py` L430 to L439, L1230 to L1384; `orders/cnc_gtt_monitor.py` L560 to L596; IS-731, IS-732); FMGR L1797 to L1798, L1806 to L1807; `main.py` L3869 to L3880; the arithmetic.
+>>>
+
+@@@ id=LR-M10 | src=CHECK L174 (LR-17 replacement (8): cross-reference) | op=replace | scope=LR-17
+<<<OLD
+- **Cross-reference:** A09-AP-79; A09-U-22; LR-01; LR-03; LR-04; LR-18 point 2.
+>>>
+<<<NEW
+- **Cross-reference:** A09-AP-79; A09-U-22; LR-01; LR-03; LR-04; LR-18 point 2; LR-26.
+>>>
+
+@@@ id=LR-M11 | src=CHECK L174 (LR-17 replacement (9): the A09-AP-79 disposition) | op=replace | scope=ROW:A09-AP-79
+<<<OLD
+CONFIRMED; NARROWED: at the baseline the one 09:15 sync runs before a carried position can close in session, and the per-bucket equality that `_bucket_base` feeds is unreachable, so the only reader of a stale carry is G3's CHECK 2 measurement (A12's, DEBUG only)
+>>>
+<<<NEW
+CONFIRMED; EXTENDED: a carried position the broker sold before the boot is replayed into the carry and finalised by the startup reconcile (the CNC GTT monitor's startup pass or CHECK1), so the carry overstates `_total`, the positional availability and the 09:15 sync's total by its margin for the rest of the process; otherwise the stale carry's readers are G3's CHECK 2 measurement (A12's, DEBUG only), the unreachable per-bucket equality and the sync after a close before its read
+>>>
+
+@@@ id=LR-M12 | src=CHECK L174 (LR-17 replacement (9): the A09-AP-79 records cell) | op=replace | scope=ROW:A09-AP-79
+<<<OLD
+LR-17 (ISSUE (minor); KNOWN DEFECT considered and not given: (a) fails)
+>>>
+<<<NEW
+LR-17 (ISSUE; KNOWN DEFECT considered and not given: (a) contested for the phantom route, all four holding on reading B)
+>>>
+
+@@@ id=LR-M13 | src=CHECK L180 (LR-18 point 1, second replacement) | op=replace | scope=LR-18
+<<<OLD
+code facts LR-05 to LR-09
+>>>
+<<<NEW
+code facts LR-05 to LR-09, LR-17
+>>>
+
+@@@ id=LR-M14 | src=CHECK L206 (LR-26: add LR-17 to its cross-reference) | op=replace | scope=ROW:LR-26
+<<<OLD
+Cross-reference A09-AP-82; A08 RT-11 |
+>>>
+<<<NEW
+Cross-reference A09-AP-82; A08 RT-11; LR-17 |
+>>>
+
+@@@ id=LR-M15 | src=CHECK L206 (A09-AP-82 disposition: add at the end) | op=replace | scope=ROW:A09-AP-82
+<<<OLD
+the route is A01's and A08's (RT-11 unchanged) |
+>>>
+<<<NEW
+the route is A01's and A08's (RT-11 unchanged); a positional phantom's carry stays in `_total` after its release (LR-17) |
+>>>
+
+@@@ id=LR-M16 | src=CHECK L220 (draft section 1: code re-read list completed) | op=insert_after | scope=S1 | sep=NONE
+<<<OLD
+`ops_dashboard/backend/readers/db_reader.py` L353 to L360 (A15's)
+>>>
+<<<NEW
+, L370 to L376, L443 to L480 (A15's); `core/state_store.py` L2724 to L2746 (A03's); `scripts/db_retention.py` L58 to L70 (A03's); `scripts/eod_broker_reconcile.py` L441 to L452 (A12's)
+>>>
+
+@@@ id=LR-M17 | src=CHECK L224 (draft section 5, A12 row: item (i)) | op=row_append | scope=S5 | row=A12 (`orders/order_reconciler.py` | cell=2 | sep=;SPACE
+<<<NEW
+(i) the startup reconcile's closers of a carried position (the CNC GTT monitor's startup pass, `orders/order_reconciler.py` L430 to L439, run at `main.py` L3961; CHECK1, L1230 to L1384, which skips delivery trades with an active GTT row, L860 to L870): a position the broker sold before the boot is replayed into the fund manager's carry and released by them with the carry left in `_total` (LR-17); what they select and how they book the P&L are theirs
+>>>
+
+@@@ id=LR-M18 | src=CHECK L224 (draft section 5, A01 row: item (h)) | op=row_append | scope=S5 | row=A01 (`main.py` | cell=2 | sep=;SPACE
+<<<NEW
+(h) the BUILD 1 #12 comment (`main.py` L3869 to L3879): its "capital is correct before any trade" does not hold for a positional phantom after the reconcile (LR-17; LR-26)
+>>>
+
+@@@ id=LR-M19 | src=CHECK L224 (draft section 5, A01 row: LR-17 and LR-26 added to its records) | op=replace | scope=S5
+<<<OLD
+| LR-02, LR-03, LR-08, LR-12, LR-16, LR-23, LR-24 |
+>>>
+<<<NEW
+| LR-02, LR-03, LR-08, LR-12, LR-16, LR-17, LR-23, LR-24, LR-26 |
+>>>
+
+@@@ id=LR-M20 | src=CHECK L274 (replacement for the section 6 KNOWN DEFECT row: count cell and explanation) | op=replace | scope=S6
+<<<OLD
+0 | considered and not given in every ISSUE record but LR-12 (wording only, "not considered"): LR-01 ((a), (b) hold; (c) not established; (d) fails), LR-02 ((i): (a) to (c) hold, (d) fails; (ii): (c) not established; (iii) to (v): (a) fails; (vi): (c) fails), LR-03 ((a) to (c) hold; (d) fails; the latent part: (c) fails), LR-04 ((a) holds; (b) not established; (c) holds if the premise holds; (d) holds), LR-05 ((a), (b) hold; (c) not established; (d) fails for the RELEASE chain and is contested for the TOP_UP chain), LR-06 ((a) to (c) hold; (d) contested), LR-07 ((a) fails; (c) fails), LR-08 ((a) fails for both parts), LR-09 ((a) fails), LR-10 ((a) fails, or (b) fails for an unwired helper; (d) fails), LR-11 ((i), (ii): (d) fails under VO-04; (iii): (a) to (c) hold, (d) fails; (iv): (a) fails), LR-13 ((a) to (c) hold; (d) fails), LR-14 ((i), (ii): (a), (b) hold, (c) not established, (d) fails for (i) and holds for (ii); (iii): (b) fails; the latent part: (c) fails), LR-15 ((a) fails), LR-16 ((a), (b) hold; (c) fails), LR-17 ((a) fails). Contested readings, both outcomes stated and flagged for ChatGPT: LR-05 (d) for the TOP_UP chain (no KNOWN DEFECT on either reading, since (c) is not established) and LR-06 (d) (on reading 1 all four conditions hold); so the KNOWN DEFECT count ranges from 0 to 1 on these readings, and no MATCH, ISSUE or UNKNOWN count changes
+>>>
+<<<NEW
+0 | considered and not given in every ISSUE record but LR-12 (wording only, "not considered"): LR-01 ((a), (b) hold; (c) not established; (d) fails), LR-02 ((i): (a) to (c) hold, (d) fails; (ii): (a), (b) hold, (c) not established, (d) fails; (iii) to (v): (a) fails; (vi): (a) and (c) fail), LR-03 ((a) to (c) hold; (d) fails; the latent part: (a) and (c) fail), LR-04 ((a), (b) hold; (c) not established; (d) holds), LR-05 ((a), (b) hold; (c) not established; (d) fails for the RELEASE chain and is contested for the TOP_UP chain), LR-06 ((a) to (c) hold; (d) contested), LR-07 ((a) and (c) fail), LR-08 ((a) fails for both parts), LR-09 ((a) fails), LR-10 ((a) fails, or (b) fails for an unwired helper; (d) fails), LR-11 ((i), (ii): (a) to (c) hold, (d) fails under VO-04; (iii): (a) to (c) hold, (d) fails; (iv): (a) fails), LR-13 ((a) to (c) hold; (d) fails), LR-14 ((ii): (a), (b) hold, (c) not established, (d) holds; (i): (a), (b) hold, (c) not established, (d) contested; (iii): (a) and (b) fail; the latent part: (a) and (c) fail), LR-15 ((a) fails), LR-16 ((a), (b) hold; (c) fails), LR-17 (after an in-session close: (a) fails; the phantom route: (a) contested, all four holding on reading B). Contested readings, both outcomes stated and flagged for ChatGPT: LR-05 (d) for the TOP_UP chain and LR-14 (i) (d) (no KNOWN DEFECT on either reading, since (c) is not established), LR-06 (d) (on reading 1 all four conditions hold) and LR-17's phantom route (a) (on reading B all four hold); so the KNOWN DEFECT count ranges from 0 to 2 on these readings, and no MATCH, ISSUE or UNKNOWN count changes
+>>>
+
+@@@ id=LR-M21 | src=CHECK L235 (section 9: the two proposed rows; LR lead decision 4; IS-731, IS-732 per CROSSCHECK D1.25) | op=line_insert_after | scope=S9
+<<<OLD
+| 22 | A04 AUDIT CS-08
+>>>
+<<<NEW
+| IS-731 (added in the check) | `orders/order_reconciler.py` L430 to L439, L860 to L863 [A12's file] | SLICE2.5-P2 (25-Jun-2026, as the monitor's header dates it) | DECLARATION | the startup pass (4a) "re-verify every overnight GTT against the broker ... finalise a GTT-fired exit"; delivery trades with an active GTT "are managed by CncGttMonitor ... NOT by the position/SL/exit checks below" | LR-17, LR-26 |
+| IS-732 (added in the check) | `orders/cnc_gtt_monitor.py` L1 to L22 [A12's file] | SLICE2.5-P2 (25-Jun-2026) | DECLARATION | the K6 ladder: "GTT triggered + holding FLAT -> GTT_EXIT: finalise trade (3.5) — the PRIMARY delivery exit path"; "GTT active + holding FLAT -> orphan: forensic-log + delete_gtt + finalise" | LR-17 |
+>>>
+
+@@@ id=LR-M22 | src=CHECK L97 (LR-08: additional fact, no change of result) | op=insert_after | scope=LR-08 | sep=SPACE
+<<<OLD
+trades in EXITING are not read.
+>>>
+<<<NEW
+FACT (re-read): the trades table declares `signal_id TEXT NOT NULL` (`core/schema.sql` L119; A03's file), so the replay's first skip route ("trade.signal_id is NULL", FMGR L1986 to L1991) cannot arise under the committed schema; the deployed schema is UNKNOWN / NOT ESTABLISHED. The other skip routes stand.
+>>>
+

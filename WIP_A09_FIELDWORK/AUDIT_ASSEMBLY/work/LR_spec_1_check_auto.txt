@@ -1,0 +1,263 @@
+@@@ id=LR-A001 | src=CHECK L40 | op=replace | scope=LR-02
+<<<OLD
+a NaN seed reaches the INIT row, whose `REAL NOT NULL` `balance_after` refuses it with `IntegrityError` (SQLite binding NaN as NULL; INTERPRETATION, section 1)
+>>>
+<<<NEW
+a NaN seed reaches the INIT row, whose `REAL NOT NULL` `amount` and `balance_after` both carry it, and the INSERT is refused with `IntegrityError` (reported on `amount`, the first in column order; SQLite binding NaN as NULL; INTERPRETATION, section 1)
+>>>
+
+@@@ id=LR-A002 | src=CHECK L41 | op=replace | scope=LR-02
+<<<OLD
+and the handler warns "possible publisher bug" because `expected` is about 0.0 (LR-13)
+>>>
+<<<NEW
+and, when no positional carry of 1.0 or more is held, the handler warns "possible publisher bug" because `expected` (the old total: 0.0 plus the carry) is below 1.0 (LR-13)
+>>>
+
+@@@ id=LR-A003 | src=CHECK L60 | op=replace | scope=LR-04
+<<<OLD
+at the committed sizing limits that needs a positional carry above about 3.1 times the cash, the state FIX 1's own 10-Aug account records
+>>>
+<<<NEW
+at the committed sizing limits, if the broker blocks exactly the fund manager's committed margin, that needs a positional carry above about 3.1 times the cash (about 0.56 times if it blocked the positions' whole value), the state FIX 1's own 10-Aug account records
+>>>
+
+@@@ id=LR-A004 | src=CHECK L60 | op=replace | scope=LR-04
+<<<OLD
+while the carry is below about 3.1 times the cash this stays under the threshold
+>>>
+<<<NEW
+while the carry is below about 3.1 times the cash this stays under the threshold if the broker blocks exactly the committed margin (a broker that blocked the five positions' whole value would cross it from a carry of about 0.56 times the cash: 0.70 × (cash − 5A) − A < −1.0 with A = 0.10 × (cash + carry))
+>>>
+
+@@@ id=LR-A005 | src=CHECK L60 | op=replace | scope=ROW:A09-AP-66
+<<<OLD
+which at the committed sizing limits needs a positional carry above about 3.1 times the cash
+>>>
+<<<NEW
+which at the committed sizing limits, if the broker blocks exactly the committed margin, needs a positional carry above about 3.1 times the cash (about 0.56 times if it blocked the positions' whole value)
+>>>
+
+@@@ id=LR-A006 | src=CHECK L61 | op=replace | scope=LR-04
+<<<OLD
+(b) not established: the outcome depends on the broker blocking the margin out of `net`, which is not established (A09-U-22), so it is not certain; (c) holds if that premise holds (the comment says the case is handled; the committed limits; an account state that FIX 1's own account records)
+>>>
+<<<NEW
+(b) holds on the single reading (once the broker's `net` lacks the blocked intraday margin, the replay deducts it a second time for certain, and above the threshold the end check raises for certain); (c) not established: the comment says the case is handled, and the committed limits and an account state like FIX 1's 10-Aug account allow it, but whether the case arises, that is whether the broker's `net` has that property, is not established (A09-U-22), as in LR-01
+>>>
+
+@@@ id=LR-A007 | src=CHECK L69 | op=replace | scope=LR-05
+<<<OLD
+(about 45 s for one record; sooner with other drifting records, LR-14)
+>>>
+<<<NEW
+(the third event comes two 15-second intervals after the first, about 30 s, decision 11 counting three cycles as "≈ 45 seconds"; sooner with other drifting records, LR-14)
+>>>
+
+@@@ id=LR-A008 | src=CHECK L86 | op=replace | scope=LR-07
+<<<OLD
+the case does not arise at the baseline
+>>>
+<<<NEW
+no baseline writer produces the case; whether the persisted data holds a trade with two ENTRY rows is UNKNOWN / NOT ESTABLISHED (A09-U-15; A03 P-09)
+>>>
+
+@@@ id=LR-A009 | src=CHECK L87 | op=replace | scope=LR-07
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no deduplication and no existing-ID test exists); (c) fails (no writer produces the case under the `main.py` wiring, as A03 P-09 records).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) fails (no deduplication and no existing-ID test exists); (c) fails as well (no writer produces the case under the `main.py` wiring, as A03 P-09 records); (b) and (d) not reached.
+>>>
+
+@@@ id=LR-A010 | src=CHECK L95 | op=replace | scope=LR-08
+<<<OLD
+KNOWN DEFECT considered and not given: the later close: (a) fails (no mechanism checks that the margin being released is held; FL-09 records `release_used`'s lack of a check against the commit); the failure logging: (a) fails (no mechanism logs the anomalies on that route).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: the later close: (a) fails (no mechanism checks that the margin being released is held; FL-09 records `release_used`'s lack of a check against the commit); the failure logging: (a) fails (no mechanism logs the anomalies on that route); for both, (b) to (d) not reached.
+>>>
+
+@@@ id=LR-A011 | src=CHECK L107 | op=replace | scope=LR-09
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no mechanism writes, or tries to write, a row for the lift).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) fails (no mechanism writes, or tries to write, a row for the lift); (b) to (d) not reached.
+>>>
+
+@@@ id=LR-A012 | src=CHECK L115 | op=replace | scope=LR-10
+<<<OLD
+(d) fails in any case (M15 FM5, INV7 and the fund manager's comment state the outcome).
+>>>
+<<<NEW
+(c) not reached on either view; (d) fails in any case (M15 FM5, INV7 and the fund manager's comment state the outcome).
+>>>
+
+@@@ id=LR-A013 | src=CHECK L123 | op=replace | scope=LR-11
+<<<OLD
+and the kill reason carries neither bucket nor mutation type
+>>>
+<<<NEW
+and a guard failure's kill reason carries neither the bucket nor the caller's mutation type (an equality failure's names the mutation type, not the bucket)
+>>>
+
+@@@ id=LR-A014 | src=CHECK L124 | op=replace | scope=LR-11
+<<<OLD
+(i) and (ii): the mechanisms work as one side of each conflict states, so the conflict is tested under (d) (VO-04), which fails (FIX-113 and FIX-005 state the outcomes);
+>>>
+<<<NEW
+(i) and (ii): (a) holds (the tolerance comparison; the unrounded guard); (b) holds on the single reading (the mechanisms work as one side of each conflict states, so the conflict is tested under (d), VO-04); (c) holds (every mutation reaches them at the committed values); (d) fails (FIX-113 and FIX-005 state the outcomes);
+>>>
+
+@@@ id=LR-A015 | src=CHECK L145 | op=replace | scope=LR-14
+<<<OLD
+and keep the counter at one or less (latent part)
+>>>
+<<<NEW
+and, with one drifting record among others, keep the counter at one or less (latent part)
+>>>
+
+@@@ id=LR-A016 | src=CHECK L146 | op=replace | scope=LR-14
+<<<OLD
+one record 300 off alone soft-kills at its third cycle (about 45 s, as decision 11 records)
+>>>
+<<<NEW
+one record 300 off alone soft-kills at its third consecutive event, two 15-second intervals after the first (about 30 s; decision 11 counts the three cycles as "≈ 45 seconds")
+>>>
+
+@@@ id=LR-A017 | src=CHECK L147 | op=replace | scope=LR-14
+<<<OLD
+(i): (a) and (b) hold as for (ii) (three LOG_ONLY events in one cycle escalate for certain), (c) not established for the same reason, and (d) fails (the loader's docstring counts "consecutive ... events", which states the outcome); (iii): (b) fails (the outcome is not certain). Latent part: (c) fails (a configuration value other than the committed one).
+>>>
+<<<NEW
+(i): (a) and (b) hold as for (ii) (three LOG_ONLY events in one cycle escalate for certain); (c) not established for the same reason; (d) contested: on reading 1 (check 7's `fund_manager_self_check` events are "fund_manager events") the loader's docstring counts events, which states the outcome, and (d) fails; on reading 2 (they are the "Reconciler-sourced events" of its next sentence, which do not count) no source states the outcome, DH4 and decision 11 speaking of cycles, and (d) holds; with (c) not established no KNOWN DEFECT follows on either reading; flagged; (iii): (a) fails (no lock or other mechanism for concurrent updates); (b) fails as well (a lost update is not certain); (c) and (d) not reached. Latent part: (a) fails for A09's code (the counter has no mechanism for a NaN tolerance, whose test is A12's check 7 and whose validator is A02's); (c) fails as well (the rule excludes an input for which no validation exists: the validator refuses negative values, not NaN, A02 L-11); (b) and (d) not reached.
+>>>
+
+@@@ id=LR-A018 | src=CHECK L156 | op=replace | scope=LR-15
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no mechanism carries an identity in the event or the reason).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) fails (no mechanism carries an identity in the event or the reason); (b) to (d) not reached.
+>>>
+
+@@@ id=LR-A019 | src=CHECK L174 | op=replace | scope=LR-17
+<<<OLD
+at the baseline the stale value reaches G3's CHECK 2 measurement (a DEBUG line, A12's), the unreachable per-bucket equality and, only if a carried position closes between the open and the one-shot 09:15 sync's read, the sync, where the carry would be added to the cash a second time if `net` already holds the sale's proceeds (minor, with a latent part)
+>>>
+<<<NEW
+for a carried position already sold at the broker before the boot, which the startup reconcile finalises (the CNC GTT monitor's startup pass, or CHECK1), the carry overstates `_total` from the boot and, after the release, the positional availability by the position's margin, and the 09:15 sync re-adds it, for the rest of the process; otherwise the stale value reaches G3's CHECK 2 measurement (a DEBUG line, A12's), the unreachable per-bucket equality and the sync after a close between the boot and the sync's read, where the carry is added to the cash a second time if `net` already holds the sale's proceeds
+>>>
+
+@@@ id=LR-A020 | src=CHECK L174 | op=insert_after | scope=LR-17 | sep=NONE
+<<<OLD
+which leaves the fields unchanged
+>>>
+<<<NEW
+; the startup reconcile's closers of a carried position, both after the rehydrate (`main.py` L2815) and before the processor starts (L3974): the CNC GTT monitor's startup pass (`orders/order_reconciler.py` L430 to L439, run at `main.py` L3961; `orders/cnc_gtt_monitor.py` L560 to L596) and CHECK1 (`orders/order_reconciler.py` L1230 to L1384) (A12's)
+>>>
+
+@@@ id=LR-A021 | src=CHECK L174 | op=replace | scope=LR-17
+<<<OLD
+`_total` keeps the carry too, which stays consistent with the account (the freed margin returns to availability and the cash rises by the sale)
+>>>
+<<<NEW
+`_total` keeps the carry too, which stays consistent with the account when the position closes after the boot (the freed margin returns to availability and the cash rises by the sale), but not when the broker sold it before the boot
+>>>
+
+@@@ id=LR-A022 | src=CHECK L174 | op=replace | scope=LR-17
+<<<OLD
+ISSUE (minor, with a latent part).
+>>>
+<<<NEW
+ISSUE.
+>>>
+
+@@@ id=LR-A023 | src=CHECK L174 | op=replace | scope=LR-17
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no mechanism changes the fields at a close).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: after an in-session close: (a) fails (no mechanism changes the fields at a close); (b) to (d) not reached. The phantom route is contested at (a): on reading A (the case is the carried position's close, and no mechanism reduces the carry) (a) fails; on reading B (the case is the phantom that the BUILD 1 #12 comment and the startup pass say they handle, and the mechanism is the rehydrate's carry with the startup release) (a) holds, (b) holds on the single reading (for such a phantom the carry and the release overstate `_total` and the positional availability by its margin for certain), (c) holds (the comment and the startup pass name the case; a GTT fired after the monitor's last cycle, or an operator's sale, arises under the documented set-up; for a sale of the previous day, whether its proceeds are in `net` at a pre-market boot is A09-U-22's) and (d) holds (no source states an overstated total; FIX 1 states a zero net effect on free capital); all four hold on reading B; no KNOWN DEFECT on the contested reading; flagged for ChatGPT.
+>>>
+
+@@@ id=LR-A024 | src=CHECK L174 | op=replace | scope=LR-17
+<<<OLD
+A12 (G3's CHECK 2), handed off (section 5)
+>>>
+<<<NEW
+A12 (G3's CHECK 2; the startup pass and CHECK1 as the closers, their selection of the trade not audited here) and A01 (the BUILD 1 #12 comment), handed off (section 5)
+>>>
+
+@@@ id=LR-A025 | src=CHECK L180 | op=replace | scope=LR-18
+<<<OLD
+chains older than 365 days on open trades)
+>>>
+<<<NEW
+chains older than 365 days on open trades, positional trades still OPEN at a boot whose position the broker no longer held)
+>>>
+
+@@@ id=LR-A026 | src=CHECK L206 | op=replace | scope=ROW:LR-26
+<<<OLD
+replayed trades that are flat at the broker hold margin until L3880 (intraday ones lower intraday availability; positional ones are offset by the carry), as the comment describes;
+>>>
+<<<NEW
+replayed trades that are flat at the broker hold margin until L3880, or, for a delivery trade with an active GTT row, until the CNC monitor's startup pass in `order_reconciler.start()` (L3961), both before L3974 (intraday ones lower intraday availability; positional ones are offset by the carry), as the comment describes; for a positional phantom the release leaves the carry in `_total` and in the positional base, so the comment's "capital is correct before any trade" does not hold for it after the reconcile (counted in LR-17);
+>>>
+
+@@@ id=LR-A027 | src=CHECK L211 | op=replace | scope=ROW:LR-31
+<<<OLD
+a signal ID on RESERVE rows
+>>>
+<<<NEW
+a signal ID on RESERVE, TOP_UP, COMMIT and `release`'s RELEASE rows (L591, L845, L961, L665)
+>>>
+
+@@@ id=LR-A028 | src=CHECK L216 | op=replace | scope=ROW:LR-36
+<<<OLD
+the tier with inclusive lower bounds on |delta| (DRH L132 to L139)
+>>>
+<<<NEW
+the tier with inclusive lower bounds on the absolute delta (DRH L132 to L139)
+>>>
+
+@@@ id=LR-A029 | src=CHECK L228 | op=replace | scope=S6
+<<<OLD
+seven carry "minor" with its basis (LR-09, LR-11, LR-12, LR-13, LR-15, LR-16, LR-17), LR-17 with a latent part; ten carry no severity word and say why (LR-01, LR-02, LR-03, LR-04, LR-05, LR-06, LR-07, LR-08, LR-10, LR-14)
+>>>
+<<<NEW
+six carry "minor" with its basis (LR-09, LR-11, LR-12, LR-13, LR-15, LR-16); eleven carry no severity word and say why (LR-01, LR-02, LR-03, LR-04, LR-05, LR-06, LR-07, LR-08, LR-10, LR-14, LR-17)
+>>>
+
+@@@ id=LR-A030 | src=CHECK L229 | op=replace | scope=S6
+<<<OLD
+every listed number is cited
+>>>
+<<<NEW
+every number listed as cited in the records is cited (the governing numbers, IS-009 apart, and those listed as read and not cited are not; CD-530 and CD-540 are named only as the rows moved into IC-539 and IC-541)
+>>>
+
+@@@ id=LR-A031 | src=CHECK L231 | op=replace | scope=S7
+<<<OLD
+on which LR-01 (which component is wrong), LR-04 (whether condition (b) is certain) and LR-17 (the latent sync case) turn
+>>>
+<<<NEW
+on which LR-01 (which component is wrong; condition (c)), LR-04 (condition (c), as aligned with LR-01) and LR-17 (the in-session sync case; for the phantom route only whether a sale of the previous day is in `net` at a pre-market boot) turn
+>>>
+
+@@@ id=LR-A032 | src=CHECK L231 | op=replace | scope=S7
+<<<OLD
+LR-05 (d) for the TOP_UP chain and LR-06 (d) (the outcome as the drift event or the locked slice, or as the record BL-1 rebuilds);
+>>>
+<<<NEW
+LR-05 (d) for the TOP_UP chain and LR-06 (d) (the outcome as the drift event or the locked slice, or as the record BL-1 rebuilds), LR-14 (i) (d) (whether check 7's events are the loader's "fund_manager events" or its "Reconciler-sourced events") and LR-17's phantom route (a) (the case as the carried position's close, with no reducing mechanism, or as the phantom that the BUILD 1 #12 comment and the startup pass say they handle);
+>>>
+
+@@@ id=LR-A033 | src=CHECK L231 | op=replace | scope=S7
+<<<OLD
+Whether two or more live records drift at once (LR-14 (c)), whether a carried position can close before the 09:15 sync's read (LR-17), and whether a commit can fail before its COMMIT row with the fill then recorded (LR-05 (c); A10's route, FL-06): not established at the baseline.
+>>>
+<<<NEW
+Whether two or more live records drift at once (LR-14 (c)) and whether a commit can fail before its COMMIT row with the fill then recorded (LR-05 (c); A10's route, FL-06): not established at the baseline. A carried position can be released before the 09:15 sync's read: the startup reconcile's closers finalise one the broker sold before the boot (LR-17's phantom route); whether such a phantom occurred is runtime (LR-18 point 1).
+>>>

@@ -1,0 +1,455 @@
+@@@ id=LR-D01 | src=CROSSCHECK D1.22 (point 9: SPEC "Fail fast, no silent" cited for its principle) | op=replace | scope=LR-08
+<<<OLD
+SPEC's "Fail fast, no silent" (IS-502): no "try/except/log/continue patterns".
+>>>
+<<<NEW
+SPEC section 1.4 L75 (IS-502; 2026-04-14), "Fail fast, no silent", whose text concerns exception handling ("Every exception either logs full traceback and raises, OR is explicitly handled with documented recovery"); cited for its principle only (INTERPRETATION): no "try/except/log/continue patterns".
+>>>
+
+@@@ id=LR-D02 | src=CROSSCHECK D1.24 (point 11: A03 Z-26) | op=field_append | scope=LR-08 | field=Cross-reference | sep=SPACE
+<<<NEW
+A03 Z-26 (the retention policy; context only, A03's record unchanged; the replay over the retention window is this record's, with FL-28; the cross-part check).
+>>>
+
+@@@ id=LR-D03 | src=CROSSCHECK D1.24 (point 11: A01 M-07 and A01 M-08) | op=row_append | scope=S4 | row=LR-36 | cell=6 | sep=;SPACE
+<<<NEW
+A01 M-07 (the event map: `CapitalDriftDetected` published by the fund manager's sync and subscribed by the drift handler; context only, the A09 side being LR-15 and this row); A01 M-08 (handler errors; DH6 is this row's MATCH; A01's ISSUE unchanged) (the cross-part check)
+>>>
+
+@@@ id=LR-D04 | src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site; area and flow) | op=row_append | scope=S4 | row=LR-37 | cell=2 | sep=;SPACE
+<<<NEW
+the A09 side of A01 M-28 at the fund manager (the replay's unknown-product fallback, L2065 to L2107; the item is part PS's, PS-21)
+>>>
+
+@@@ id=LR-D05 | src=CROSSCHECK D1.4 (A1: intent side) | op=row_append | scope=S4 | row=LR-37 | cell=3 | sep=;SPACE
+<<<NEW
+for the unknown-product fallback, A01 M-28 as A01 recorded it ("Different fallbacks for an unknown product"; ISSUE; owners "A01; A09, A10, A11, A12, A13"), and the restore helper's comment (L2272 to L2277), which takes the bucket from the ledger
+>>>
+
+@@@ id=LR-D06 | src=CROSSCHECK D1.4 (A1: the site, FACT re-read, and its INTERPRETATION) | op=row_append | scope=S4 | row=LR-37 | cell=4 | sep=.SPACE
+<<<NEW
+The A01 M-28 site (FACT, re-read for the cross-part check): the replay maps the trade's entry-order product through `core/constants.py`'s literal `PRODUCT_TO_INTENT` (MIS, CO, CNC, NRML; imported at L160) at L2065 to L2066; an unmapped or missing product falls back to the intent of the first RESERVE row's bucket with the WARNING `fund_manager.rehydrate_intent_fallback` (L2067 to L2094), and with no RESERVE row the trade is skipped as an anomaly (L2073 to L2083; LR-08 counts the skip); the replayed money's bucket always comes from the ledger row (L2101 to L2107), so the product map sets only the record's intent label. INTERPRETATION: at A09's side the fallback is the ledger's bucket, as the restore helper's comment states for the restore (L2272 to L2277); A01 M-28's different fallbacks across sites and A04 PR-05's literal table keep their records
+>>>
+
+@@@ id=LR-D07 | src=CROSSCHECK D1.4 (A1: evidence) | op=row_append | scope=S4 | row=LR-37 | cell=5 | sep=;SPACE
+<<<NEW
+A01 M-28 (as A01 recorded it); A04 PR-05 (A04 AUDIT L4403); L160, L2065 to L2107, L2272 to L2277
+>>>
+
+@@@ id=LR-D08 | src=CROSSCHECK D1.4 and D1.24 (A1; point 11: A04 PR-05) | op=row_append | scope=S4 | row=LR-37 | cell=6 | sep=;SPACE
+<<<NEW
+A01 M-28 (its fund-manager site: MATCH at A09's side; the item disposed in part PS, PS-21; M-28 keeps A01's record); A04 PR-05 (the literal `PRODUCT_TO_INTENT` in use; context only, A04's record unchanged) (the cross-part check)
+>>>
+
+@@@ id=LR-D09 | src=CROSSCHECK D1.4 (A1: LR section 1 points to LR-37) | op=replace | scope=S1
+<<<OLD
+A01 M-28's fund-manager site (the replay's intent fallback, L2066) is part PS's item and is only cited
+>>>
+<<<NEW
+A01 M-28's fund-manager site (the replay's intent fallback, L2065 to L2107) is recorded in LR-37 (part LR's mechanism; the cross-part check), the item staying part PS's (PS-21)
+>>>
+
+@@@ id=LR-D10 | src=CROSSCHECK D1.4 (consequential: section 2.7) | op=replace | scope=S2.7
+<<<OLD
+A01 M-28 (part PS: the unknown-product fallback; the fund manager's site L2066 is the replay's, not counted here)
+>>>
+<<<NEW
+A01 M-28 (part PS: the unknown-product fallback; the fund manager's site, L2065 to L2107, is recorded in LR-37 as a MATCH at A09's side, the item not counted here)
+>>>
+
+@@@ id=LR-D11 | src=CROSSCHECK D1.6 (A6: `scripts/preflight/` is A20's) | op=replace | scope=S5
+<<<OLD
+| A15 and the script owners |
+>>>
+<<<NEW
+| A15, A20 and the script owners |
+>>>
+
+@@@ id=LR-D12 | src=CROSSCHECK D1.6 (A6: name A20 for that file) | op=replace | scope=S5
+<<<OLD
+`scripts/preflight/checks/engine.py` L120;
+>>>
+<<<NEW
+`scripts/preflight/checks/engine.py` L120, A20's;
+>>>
+
+@@@ id=LR-D13 | src=CROSSCHECK D1.3 (FL-10's list now names the checkpoint; counted once, in FL-10) | op=replace | scope=LR-20
+<<<OLD
+FIX-063's 2-second sleep, against C.1's reason
+>>>
+<<<NEW
+FIX-063's 2-second sleep, and, as the cross-part check added, the EOD sequence's step 5c TRUNCATE checkpoint, against C.1's reason
+>>>
+
+@@@ id=LR-D14 | src=CROSSCHECK D1.3 | op=replace | scope=LR-20
+<<<OLD
+one more blocking step in the sequence that FL-10's list does not name.
+>>>
+<<<NEW
+one more blocking step in the sequence, which FL-10's list now names (the cross-part check).
+>>>
+
+@@@ id=LR-D15 | src=CROSSCHECK D1.3 | op=replace | scope=LR-20
+<<<OLD
+Flagged for the cross-part check, to add the checkpoint's wait to FL-10's list.
+>>>
+<<<NEW
+The cross-part check added the checkpoint's wait to FL-10's list, so it is counted once, in FL-10.
+>>>
+
+@@@ id=LR-D16 | src=CROSSCHECK D1.3 (consequential: section 2.1, A09-AP-83) | op=replace | scope=ROW:A09-AP-83
+<<<OLD
+which lengthens the hold FL-10 records;
+>>>
+<<<NEW
+which lengthens the hold FL-10 records and which FL-10's list now names (the cross-part check);
+>>>
+
+@@@ id=LR-D17 | src=CROSSCHECK D1.18 (point 5: FL-16 point (2) records the placer's route) | op=replace | scope=LR-22
+<<<OLD
+The same reach bears on part FL's FL-16 point (2), which calls the RESERVE-only chain "unreached" because the recovery is (section 7, for the cross-part check).
+>>>
+<<<NEW
+The same reach bears on part FL's FL-16 point (2), which now records the placer's route beside the recovery's (the cross-part check; FL-16 stays one ISSUE and LR-22 a records observation, not counted).
+>>>
+
+@@@ id=LR-D18 | src=CROSSCHECK D1.18 (consequential: section 1) | op=replace | scope=S1
+<<<OLD
+(cited in LR-05, with a reach that FL-16 did not consider, flagged in section 7)
+>>>
+<<<NEW
+(cited in LR-05; its reach through the placer's route is now recorded in FL-16, the cross-part check)
+>>>
+
+@@@ id=LR-D19 | src=CROSSCHECK D1.18 (consequential: section 2.1, A09-AP-68) | op=replace | scope=ROW:A09-AP-68
+<<<OLD
+(FL-16 point (2)'s later-close finding, cited; its reach flagged in section 7)
+>>>
+<<<NEW
+(FL-16 point (2)'s later-close finding, cited; its reach through the placer's route is now recorded there, the cross-part check)
+>>>
+
+@@@ id=LR-D20 | src=CROSSCHECK D1.16 (point 3: the `+inf` seed counted here; the sizer's `OverflowError` cited as PS-08's route) | op=replace | scope=LR-02
+<<<OLD
+(part PS's sizer and A06's routing; for the cross-part check, RE's lead notes point 5)
+>>>
+<<<NEW
+(part PS's sizer raises `OverflowError` on an infinite total before any engine check, a case of PS-08's exception route, cited, and A06's routing follows; the seed's and the sync's case is counted here once: the cross-part check)
+>>>
+
+@@@ id=LR-D21 | src=CROSSCHECK D1.3, D1.4, D1.16, D1.18 (section 5's cross-part row reworded to the outcomes) | op=replace | scope=S5
+<<<OLD
+| Other parts of A09 (for the cross-part check) | FL-01 (LR-19: counted once, there); FL-10 (LR-20: add the checkpoint's bounded wait to its list of blocking calls under the lock); FL-11 (the column comments for the INIT and SYNC rows, FM19's text, IC-539, IC-530: counted there, cited in LR-12); FL-16 point (2) (its "unreached" RESERVE-only chain is reached through the placer's route: LR-05, LR-22); FL-28 (A03-16's writer side); FL-19 and part RE's open non-finite point (RE lead decision 5): a `+inf` seed passes the boot check and reaches `_total` (LR-02, latent), and part PS's sizer would raise `OverflowError` on an infinite total (`math.floor(inf)`); RE-05 (the engine's reads under the lock; LR-32); part PD's A09-U-01 (production values) and part XC's A09-U-31 (legacy runtime figures; LR-18) | LR-02, LR-05, LR-12, LR-18, LR-19, LR-20, LR-22, LR-32 |
+>>>
+<<<NEW
+| Other parts of A09 (the cross-part check's outcomes) | FL-01 (LR-19: counted once, there); FL-10 (LR-20: the checkpoint's bounded wait now named in its list of blocking calls under the lock, counted there); FL-11 (the column comments for the INIT and SYNC rows, FM19's text, IC-539, IC-530: counted there, cited in LR-12); FL-16 point (2) (the RESERVE-only chain reached through the placer's route, now recorded there: LR-05, LR-22); FL-28 (A03-16's writer side); FL-19 and part RE's non-finite point: a `+inf` seed passes the boot check and reaches `_total` (LR-02, latent, counted here), and part PS's sizer raises `OverflowError` on an infinite total (`math.floor(inf)`; PS-08's exception route, cited); PS-21 (A01 M-28: its fund-manager site recorded in LR-37); RE-05 (the engine's reads under the lock; LR-32); part PD's A09-U-01 (production values) and part XC's A09-U-31 (legacy runtime figures; LR-18) | LR-02, LR-05, LR-12, LR-18, LR-19, LR-20, LR-22, LR-32, LR-37 |
+>>>
+
+@@@ id=LR-D22 | src=CROSSCHECK D1.3, D1.16, D1.18 (section 7's cross-part bullet reworded to the outcomes) | op=replace | scope=S7
+<<<OLD
+- For the cross-part check: the reach of FL-16 point (2) through the placer's route (LR-05, LR-22); the checkpoint's bounded wait under the capital lock, not named in FL-10's list (LR-20); the RE lead notes' open non-finite point, to which LR-02 adds that a `+inf` seed passes the boot check and reaches `_total` (latent) and FL-19 the lifecycle's inputs.
+>>>
+<<<NEW
+- Settled in the cross-part check (no count changes here): FL-16 point (2) now records the reach through the placer's route (LR-05, LR-22); FL-10's list now names the checkpoint's bounded wait under the capital lock (LR-20); the non-finite values are counted once each, a `+inf` seed passing the boot check and reaching `_total` in LR-02 (latent part), the lifecycle's inputs in FL-19 and FL-09 (v), the sizer's `OverflowError` on an infinite total cited as PS-08's exception route.
+>>>
+
+@@@ id=LR-D23 | src=LR lead decision 4 (the untraced exit-2 routes, LR CHECK section 6, routes (3) and (4)): LR-16 routes | op=replace | scope=LR-16
+<<<OLD
+Routes: a database error in a read; a second COMMIT row in one chain;
+>>>
+<<<NEW
+Routes: a database error in a read; a database error in the rehydrate's log-only read after a successful replay (`get_daily_realized_net_pnl`, L1895 to L1897, outside the lock and after Phase 3) or in the carryover's read inside the live seed (`main.py` L2076 to L2077; L1958 to L1965); a second COMMIT row in one chain;
+>>>
+
+@@@ id=LR-D24 | src=LR lead decision 4 (the untraced exit-2 routes): LR-16 actual behaviour | op=replace | scope=LR-16
+<<<OLD
+so no kill is persisted for the day (unlike exit 3, P05-S095).
+>>>
+<<<NEW
+so no kill is persisted for the day (unlike exit 3, P05-S095). Two further database routes of the same class (FACT, re-read in the part's check): a database error in the rehydrate's log-only read after a successful replay (`get_daily_realized_net_pnl`, L1895 to L1897, outside the lock and after Phase 3) ends the boot by exit 2 with the state already rebuilt and no anomaly logged; a database error in the carryover's read inside the live seed (`main.py` L2076 to L2077; L1958 to L1965) ends the boot before `initialize` by exit 2, beside A01 S-27's broker call outside any `try`; neither changes the result.
+>>>
+
+@@@ id=LR-D25 | src=LR lead decision 4 (consequential: section 1 routes) | op=replace | scope=S1
+<<<OLD
+a database error in the replay's reads;
+>>>
+<<<NEW
+a database error in the replay's reads, in the rehydrate's log-only read after the replay and in the carryover's read inside the live seed (LR-16);
+>>>
+
+@@@ id=LR-D26 | src=CROSSCHECK D1.26 (point 13, renderings 4 and 5: the docstrings' kwargs lists; `core/exceptions.py` L110 to L114 and L129 to L133 re-read by the assembly) | op=replace | scope=LR-12
+<<<OLD
+`CapitalInvariantViolation`'s "Useful context kwargs: expected, actual, delta, operation" (L110 to L114)
+>>>
+<<<NEW
+`CapitalInvariantViolation`'s "Useful context kwargs:" (L110) followed by `expected`, `actual`, `delta`, `operation` (L111 to L114)
+>>>
+
+@@@ id=LR-D27 | src=CROSSCHECK D1.26 (point 13, rendering 5) | op=replace | scope=LR-12
+<<<OLD
+`CapitalStateInconsistent`'s kwargs "expected, actual, delta, anomalies" (L129 to L134)
+>>>
+<<<NEW
+`CapitalStateInconsistent`'s "Useful context kwargs:" (L129) followed by `expected`, `actual`, `delta`, `anomalies` (L130 to L133)
+>>>
+
+@@@ id=LR-D28 | src=CROSSCHECK D1.26 (point 13, rendering 7: the message format labelled) | op=replace | scope=LR-15
+<<<OLD
+the kill reason is "capital drift <tier>: delta=Rs<|delta|> (expected=..., actual=..., source=...)".
+>>>
+<<<NEW
+the kill reason has the message format `capital drift <tier>: delta=Rs<|delta|> (expected=..., actual=..., source=...)` (INTERPRETATION of DRH L234 to L236: the f-string rendered with placeholders).
+>>>
+
+@@@ id=LR-D29 | src=LR CHECK L61 (consequential: LR-04's KNOWN DEFECT now (b) holds, (c) not established; section 2.1 A09-AP-66 records cell) | op=replace | scope=ROW:A09-AP-66
+<<<OLD
+KNOWN DEFECT considered and not given: (b) not established) |
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (c) not established) |
+>>>
+
+@@@ id=LR-S01 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 | 
+>>>
+<<<NEW
+
+| IS-688 | 
+>>>
+
+@@@ id=LR-S02 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 | 
+>>>
+<<<NEW
+
+| IS-690 | 
+>>>
+
+@@@ id=LR-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 | 
+>>>
+<<<NEW
+
+| IS-691 | 
+>>>
+
+@@@ id=LR-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 | 
+>>>
+<<<NEW
+
+| IS-692 | 
+>>>
+
+@@@ id=LR-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 | 
+>>>
+<<<NEW
+
+| IS-693 | 
+>>>
+
+@@@ id=LR-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 | 
+>>>
+<<<NEW
+
+| IS-694 | 
+>>>
+
+@@@ id=LR-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 7 | 
+>>>
+<<<NEW
+
+| IS-695 | 
+>>>
+
+@@@ id=LR-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 8 | 
+>>>
+<<<NEW
+
+| IS-696 | 
+>>>
+
+@@@ id=LR-S09 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 9 | 
+>>>
+<<<NEW
+
+| IS-697 | 
+>>>
+
+@@@ id=LR-S10 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 10 | 
+>>>
+<<<NEW
+
+| IS-698 | 
+>>>
+
+@@@ id=LR-S11 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 11 | 
+>>>
+<<<NEW
+
+| IS-699 | 
+>>>
+
+@@@ id=LR-S12 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 12 | 
+>>>
+<<<NEW
+
+| IS-700 | 
+>>>
+
+@@@ id=LR-S13 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 13 | 
+>>>
+<<<NEW
+
+| IS-701 | 
+>>>
+
+@@@ id=LR-S14 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 14 | 
+>>>
+<<<NEW
+
+| IS-702 | 
+>>>
+
+@@@ id=LR-S15 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 15 | 
+>>>
+<<<NEW
+
+| IS-703 | 
+>>>
+
+@@@ id=LR-S16 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 16 | 
+>>>
+<<<NEW
+
+| IS-704 | 
+>>>
+
+@@@ id=LR-S17 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 17 | 
+>>>
+<<<NEW
+
+| IS-705 | 
+>>>
+
+@@@ id=LR-S18 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 18 | 
+>>>
+<<<NEW
+
+| IS-706 | 
+>>>
+
+@@@ id=LR-S19 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 19 | 
+>>>
+<<<NEW
+
+| IS-707 | 
+>>>
+
+@@@ id=LR-S20 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 20 | 
+>>>
+<<<NEW
+
+| IS-708 | 
+>>>
+
+@@@ id=LR-S21 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 21 | 
+>>>
+<<<NEW
+
+| — (cited by record ID: A02 L-11) | 
+>>>
+
+@@@ id=LR-S22 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 22 | 
+>>>
+<<<NEW
+
+| — (cited by record ID: A04 CS-08) | 
+>>>
+
+@@@ id=LR-S23 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=LR-S24 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+Further sources used here that neither half lists are in section 9.
+>>>
+<<<NEW
+Further sources used here that neither half lists are in section 9 (IS-688, IS-690 to IS-708; IS-731 and IS-732 added in the check; rows cited by record ID: A02 L-11, A04 CS-08).
+>>>
+
+@@@ id=LR-S25 | src=CROSSCHECK D1.25 (row reference in the preamble) | op=replace | scope=S9
+<<<OLD
+one test file is used as EVIDENCE (row 17)
+>>>
+<<<NEW
+one test file is used as EVIDENCE (IS-705)
+>>>
+

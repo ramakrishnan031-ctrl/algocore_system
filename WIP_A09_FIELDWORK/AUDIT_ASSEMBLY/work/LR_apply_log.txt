@@ -1,0 +1,144 @@
+OK   LR-A001 op=replace scope=LR-02 src=CHECK L40
+OK   LR-A002 op=replace scope=LR-02 src=CHECK L41
+OK   LR-A003 op=replace scope=LR-04 src=CHECK L60
+OK   LR-A004 op=replace scope=LR-04 src=CHECK L60
+OK   LR-A005 op=replace scope=ROW:A09-AP-66 src=CHECK L60
+OK   LR-A006 op=replace scope=LR-04 src=CHECK L61
+OK   LR-A007 op=replace scope=LR-05 src=CHECK L69
+OK   LR-A008 op=replace scope=LR-07 src=CHECK L86
+OK   LR-A009 op=replace scope=LR-07 src=CHECK L87
+OK   LR-A010 op=replace scope=LR-08 src=CHECK L95
+OK   LR-A011 op=replace scope=LR-09 src=CHECK L107
+OK   LR-A012 op=replace scope=LR-10 src=CHECK L115
+OK   LR-A013 op=replace scope=LR-11 src=CHECK L123
+OK   LR-A014 op=replace scope=LR-11 src=CHECK L124
+OK   LR-A015 op=replace scope=LR-14 src=CHECK L145
+OK   LR-A016 op=replace scope=LR-14 src=CHECK L146
+OK   LR-A017 op=replace scope=LR-14 src=CHECK L147
+OK   LR-A018 op=replace scope=LR-15 src=CHECK L156
+OK   LR-A019 op=replace scope=LR-17 src=CHECK L174
+OK   LR-A020 op=insert_after scope=LR-17 src=CHECK L174
+OK   LR-A021 op=replace scope=LR-17 src=CHECK L174
+OK   LR-A022 op=replace scope=LR-17 src=CHECK L174
+OK   LR-A023 op=replace scope=LR-17 src=CHECK L174
+OK   LR-A024 op=replace scope=LR-17 src=CHECK L174
+OK   LR-A025 op=replace scope=LR-18 src=CHECK L180
+OK   LR-A026 op=replace scope=ROW:LR-26 src=CHECK L206
+OK   LR-A027 op=replace scope=ROW:LR-31 src=CHECK L211
+OK   LR-A028 op=replace scope=ROW:LR-36 src=CHECK L216
+OK   LR-A029 op=replace scope=S6 src=CHECK L228
+OK   LR-A030 op=replace scope=S6 src=CHECK L229
+OK   LR-A031 op=replace scope=S7 src=CHECK L231
+OK   LR-A032 op=replace scope=S7 src=CHECK L231
+OK   LR-A033 op=replace scope=S7 src=CHECK L231
+OK   LR-M01 op=replace scope=LR-01 src=CHECK L31 (LR-01 correction, part (iii))
+OK   LR-M02 op=replace scope=LR-02 src=CHECK L42 (LR-02 correction 3: KD sentence from its start to its end)
+OK   LR-M03 op=replace scope=LR-03 src=CHECK L51 (LR-03 latent part KD; the draft sentence with its full stop)
+OK   LR-M04 op=replace scope=LR-11 src=CHECK L124 (LR-11 correction 2, second replacement)
+OK   LR-M05 op=replace scope=LR-17 src=CHECK L174 (LR-17 replacement (2): add to the routes)
+OK   LR-M06 op=insert_after scope=LR-17 src=CHECK L174 (LR-17 replacement (3): add at the end the INTERPRETATION of the route, CHECK L173, with its example)
+OK   LR-M07 op=replace scope=LR-17 src=CHECK L174 (LR-17 replacement (4): add to the basis)
+OK   LR-M08 op=field_set scope=LR-17 src=CHECK L174 (LR-17 replacement (6): the severity field replaced)
+OK   LR-M09 op=replace scope=LR-17 src=CHECK L174 (LR-17 replacement (8): evidence, the lines of (2) and the further lines; IS numbers per CROSSCHECK D1.25)
+OK   LR-M10 op=replace scope=LR-17 src=CHECK L174 (LR-17 replacement (8): cross-reference)
+OK   LR-M11 op=replace scope=ROW:A09-AP-79 src=CHECK L174 (LR-17 replacement (9): the A09-AP-79 disposition)
+OK   LR-M12 op=replace scope=ROW:A09-AP-79 src=CHECK L174 (LR-17 replacement (9): the A09-AP-79 records cell)
+OK   LR-M13 op=replace scope=LR-18 src=CHECK L180 (LR-18 point 1, second replacement)
+OK   LR-M14 op=replace scope=ROW:LR-26 src=CHECK L206 (LR-26: add LR-17 to its cross-reference)
+OK   LR-M15 op=replace scope=ROW:A09-AP-82 src=CHECK L206 (A09-AP-82 disposition: add at the end)
+OK   LR-M16 op=insert_after scope=S1 src=CHECK L220 (draft section 1: code re-read list completed)
+OK   LR-M17 op=row_append scope=S5 src=CHECK L224 (draft section 5, A12 row: item (i))
+OK   LR-M18 op=row_append scope=S5 src=CHECK L224 (draft section 5, A01 row: item (h))
+OK   LR-M19 op=replace scope=S5 src=CHECK L224 (draft section 5, A01 row: LR-17 and LR-26 added to its records)
+OK   LR-M20 op=replace scope=S6 src=CHECK L274 (replacement for the section 6 KNOWN DEFECT row: count cell and explanation)
+OK   LR-M21 op=line_insert_after scope=S9 src=CHECK L235 (section 9: the two proposed rows; LR lead decision 4; IS-731, IS-732 per CROSSCHECK D1.25)
+OK   LR-M22 op=insert_after scope=LR-08 src=CHECK L97 (LR-08: additional fact, no change of result)
+OK   LR-D01 op=replace scope=LR-08 src=CROSSCHECK D1.22 (point 9: SPEC "Fail fast, no silent" cited for its principle)
+OK   LR-D02 op=field_append scope=LR-08 src=CROSSCHECK D1.24 (point 11: A03 Z-26)
+OK   LR-D03 op=row_append scope=S4 src=CROSSCHECK D1.24 (point 11: A01 M-07 and A01 M-08)
+OK   LR-D04 op=row_append scope=S4 src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site; area and flow)
+OK   LR-D05 op=row_append scope=S4 src=CROSSCHECK D1.4 (A1: intent side)
+OK   LR-D06 op=row_append scope=S4 src=CROSSCHECK D1.4 (A1: the site, FACT re-read, and its INTERPRETATION)
+OK   LR-D07 op=row_append scope=S4 src=CROSSCHECK D1.4 (A1: evidence)
+OK   LR-D08 op=row_append scope=S4 src=CROSSCHECK D1.4 and D1.24 (A1; point 11: A04 PR-05)
+OK   LR-D09 op=replace scope=S1 src=CROSSCHECK D1.4 (A1: LR section 1 points to LR-37)
+OK   LR-D10 op=replace scope=S2.7 src=CROSSCHECK D1.4 (consequential: section 2.7)
+OK   LR-D11 op=replace scope=S5 src=CROSSCHECK D1.6 (A6: `scripts/preflight/` is A20's)
+OK   LR-D12 op=replace scope=S5 src=CROSSCHECK D1.6 (A6: name A20 for that file)
+OK   LR-D13 op=replace scope=LR-20 src=CROSSCHECK D1.3 (FL-10's list now names the checkpoint; counted once, in FL-10)
+OK   LR-D14 op=replace scope=LR-20 src=CROSSCHECK D1.3
+OK   LR-D15 op=replace scope=LR-20 src=CROSSCHECK D1.3
+OK   LR-D16 op=replace scope=ROW:A09-AP-83 src=CROSSCHECK D1.3 (consequential: section 2.1, A09-AP-83)
+OK   LR-D17 op=replace scope=LR-22 src=CROSSCHECK D1.18 (point 5: FL-16 point (2) records the placer's route)
+OK   LR-D18 op=replace scope=S1 src=CROSSCHECK D1.18 (consequential: section 1)
+OK   LR-D19 op=replace scope=ROW:A09-AP-68 src=CROSSCHECK D1.18 (consequential: section 2.1, A09-AP-68)
+OK   LR-D20 op=replace scope=LR-02 src=CROSSCHECK D1.16 (point 3: the `+inf` seed counted here; the sizer's `OverflowError` cited as PS-08's route)
+OK   LR-D21 op=replace scope=S5 src=CROSSCHECK D1.3, D1.4, D1.16, D1.18 (section 5's cross-part row reworded to the outcomes)
+OK   LR-D22 op=replace scope=S7 src=CROSSCHECK D1.3, D1.16, D1.18 (section 7's cross-part bullet reworded to the outcomes)
+OK   LR-D23 op=replace scope=LR-16 src=LR lead decision 4 (the untraced exit-2 routes, LR CHECK section 6, routes (3) and (4)): LR-16 routes
+OK   LR-D24 op=replace scope=LR-16 src=LR lead decision 4 (the untraced exit-2 routes): LR-16 actual behaviour
+OK   LR-D25 op=replace scope=S1 src=LR lead decision 4 (consequential: section 1 routes)
+OK   LR-D26 op=replace scope=LR-12 src=CROSSCHECK D1.26 (point 13, renderings 4 and 5: the docstrings' kwargs lists; `core/exceptions.py` L110 to L114 and L129 to L133 re-read by the assembly)
+OK   LR-D27 op=replace scope=LR-12 src=CROSSCHECK D1.26 (point 13, rendering 5)
+OK   LR-D28 op=replace scope=LR-15 src=CROSSCHECK D1.26 (point 13, rendering 7: the message format labelled)
+OK   LR-D29 op=replace scope=ROW:A09-AP-66 src=LR CHECK L61 (consequential: LR-04's KNOWN DEFECT now (b) holds, (c) not established; section 2.1 A09-AP-66 records cell)
+OK   LR-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S09 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S10 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S11 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S12 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S13 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S14 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S15 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S16 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S17 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S18 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S19 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S20 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S21 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S22 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   LR-S23 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   LR-S24 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   LR-S25 op=replace scope=S9 src=CROSSCHECK D1.25 (row reference in the preamble)
+OK   LR-C01 op=replace scope=LR-03 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C02 op=replace scope=LR-03 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C03 op=replace scope=LR-04 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C04 op=replace scope=LR-04 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C05 op=replace scope=LR-05 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C06 op=replace scope=LR-05 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C07 op=replace scope=LR-05 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C08 op=replace scope=LR-05 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C09 op=replace scope=LR-06 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C10 op=replace scope=LR-06 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C11 op=replace scope=LR-06 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C12 op=replace scope=LR-08 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C13 op=replace scope=LR-08 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C14 op=replace scope=LR-08 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C15 op=replace scope=LR-09 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C16 op=replace scope=LR-09 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C17 op=replace scope=LR-11 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C18 op=replace scope=LR-11 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C19 op=replace scope=LR-14 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C20 op=replace scope=LR-14 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C21 op=replace scope=LR-15 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C22 op=replace scope=LR-15 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C23 op=replace scope=LR-16 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C24 op=replace scope=LR-16 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   LR-C25 op=replace scope=ROW:LR-26 src=CROSSCHECK D1.25 (consequential: IS-731 lists LR-26 among its users)
+OK   LR-T01 op=replace scope=LR-01 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   LR-T02 op=replace scope=LR-08 src=CROSSCHECK D1.26 (point 13: test name in code form)
+     LR-F01 replaced 2 occurrences
+OK   LR-F01 op=replace_all scope=ALL src=D-17 cleanup (the part's check is done; the readings stay flagged for ChatGPT)
+OK   LR-F02 op=replace scope=S6 src=LR CHECK s.7 (summary of the check); the assembly's changes (LR lead decisions; CROSSCHECK D1.3, D1.4, D1.6, D1.16, D1.18, D1.22, D1.24 to D1.26)
+OK   LR-F03 op=replace scope=S6 src=CROSSCHECK D1.24, D1.4, D1.16 (consequential: records cited)
+OK   LR-F04 op=replace scope=S6 src=CROSSCHECK D1.4, D1.16 (consequential: part PS's records cited)
+OK   LR-F05 op=replace scope=ALL src=assembly working-file header
+OK   LR-F06 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 142 FAIL 0

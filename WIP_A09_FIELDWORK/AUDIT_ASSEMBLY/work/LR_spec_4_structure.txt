@@ -1,0 +1,200 @@
+@@@ id=LR-C01 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-03
+<<<OLD
+the loader's docstring (CFGLOADER L1866 to L1876; section 9)
+>>>
+<<<NEW
+the loader's docstring (CFGLOADER L1866 to L1876; IS-702, with IS-611 and CD-543 for L1870 to L1872)
+>>>
+
+@@@ id=LR-C02 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-03
+<<<OLD
+CFGLOADER L1866 to L1876 (section 9)
+>>>
+<<<NEW
+CFGLOADER L1866 to L1876 (IS-702; L1870 to L1872 IS-611, CD-543)
+>>>
+
+@@@ id=LR-C03 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-04
+<<<OLD
+(`orders/order_reconciler.py` L3744 to L3747; section 9)
+>>>
+<<<NEW
+(`orders/order_reconciler.py` L3744 to L3747; IS-692)
+>>>
+
+@@@ id=LR-C04 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-04
+<<<OLD
+`orders/order_reconciler.py` L3744 to L3747 (section 9)
+>>>
+<<<NEW
+`orders/order_reconciler.py` L3744 to L3747 (IS-692)
+>>>
+
+@@@ id=LR-C05 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-05
+<<<OLD
+(`orders/order_reconciler.py` L3995 to L4013; A12's file; section 9)
+>>>
+<<<NEW
+(`orders/order_reconciler.py` L3995 to L4013; A12's file; IS-694)
+>>>
+
+@@@ id=LR-C06 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-05
+<<<OLD
+(`core/state_store.py` L1253 to L1269; A03's file; section 9)
+>>>
+<<<NEW
+(`core/state_store.py` L1253 to L1269; A03's file; IS-700)
+>>>
+
+@@@ id=LR-C07 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-05
+<<<OLD
+(`orders/order_placer.py` L2089 to L2097 and L2129 to L2135; A10's file; section 9)
+>>>
+<<<NEW
+(`orders/order_placer.py` L2089 to L2097 and L2129 to L2135; A10's file; IS-698)
+>>>
+
+@@@ id=LR-C08 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-05
+<<<OLD
+the code lines above (section 9 for the A10, A12 and A03 texts)
+>>>
+<<<NEW
+the code lines above (IS-694, IS-698, IS-699 and IS-700 for the A12, A10 and A03 texts)
+>>>
+
+@@@ id=LR-C09 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-06
+<<<OLD
+"Wave-6, audit 04-Jul"; A12's file; section 9)
+>>>
+<<<NEW
+"Wave-6, audit 04-Jul"; A12's file; IS-693)
+>>>
+
+@@@ id=LR-C10 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-06
+<<<OLD
+(04-Aug-2026; IS-606; section 9)
+>>>
+<<<NEW
+(04-Aug-2026; IS-606; IS-688)
+>>>
+
+@@@ id=LR-C11 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-06
+<<<OLD
+L2358 to L2366, L2381 (section 9)
+>>>
+<<<NEW
+L2358 to L2366, L2381 (IS-693)
+>>>
+
+@@@ id=LR-C12 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-08
+<<<OLD
+(L2788 to L2813, 04-Aug-2026; section 9)
+>>>
+<<<NEW
+(L2788 to L2813, 04-Aug-2026; IS-688)
+>>>
+
+@@@ id=LR-C13 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-08
+<<<OLD
+(L1502 to L1512, 2026-06-19; A12's file; section 9)
+>>>
+<<<NEW
+(L1502 to L1512, 2026-06-19; A12's file; IS-695)
+>>>
+
+@@@ id=LR-C14 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-08
+<<<OLD
+the code lines above (section 9 for the A01 and A12 texts)
+>>>
+<<<NEW
+the code lines above (IS-688 and IS-695 for the A01 and A12 texts)
+>>>
+
+@@@ id=LR-C15 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-09
+<<<OLD
+(L2788 to L2813; A01's file; section 9)
+>>>
+<<<NEW
+(L2788 to L2813; A01's file; IS-688)
+>>>
+
+@@@ id=LR-C16 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-09
+<<<OLD
+`main.py` L2788 to L2813 (section 9)
+>>>
+<<<NEW
+`main.py` L2788 to L2813 (IS-688)
+>>>
+
+@@@ id=LR-C17 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-11
+<<<OLD
+(`tests/unit/test_invariant.py` L154 to L164; EVIDENCE; section 9)
+>>>
+<<<NEW
+(`tests/unit/test_invariant.py` L154 to L164; EVIDENCE; IS-705)
+>>>
+
+@@@ id=LR-C18 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-11
+<<<OLD
+`tests/unit/test_invariant.py` L154 to L164 (section 9)
+>>>
+<<<NEW
+`tests/unit/test_invariant.py` L154 to L164 (IS-705)
+>>>
+
+@@@ id=LR-C19 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-14
+<<<OLD
+(CFGLOADER L1878 to L1881; A02's file; section 9)
+>>>
+<<<NEW
+(CFGLOADER L1878 to L1881; A02's file; IS-702)
+>>>
+
+@@@ id=LR-C20 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-14
+<<<OLD
+CFGLOADER L1878 to L1881 (section 9)
+>>>
+<<<NEW
+CFGLOADER L1878 to L1881 (IS-702)
+>>>
+
+@@@ id=LR-C21 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-15
+<<<OLD
+(`orders/order_reconciler.py` L4009 to L4012; A12's file; section 9)
+>>>
+<<<NEW
+(`orders/order_reconciler.py` L4009 to L4012; A12's file; IS-694)
+>>>
+
+@@@ id=LR-C22 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-15
+<<<OLD
+`orders/order_reconciler.py` L4009 to L4012 (section 9)
+>>>
+<<<NEW
+`orders/order_reconciler.py` L4009 to L4012 (IS-694)
+>>>
+
+@@@ id=LR-C23 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-16
+<<<OLD
+(L2780 to L2786; A01's file; section 9; IS-074 for S-27's reading of it)
+>>>
+<<<NEW
+(L2780 to L2786; A01's file; IS-688; IS-074 for S-27's reading of it)
+>>>
+
+@@@ id=LR-C24 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=LR-16
+<<<OLD
+`main.py` L2780 to L2786 (section 9)
+>>>
+<<<NEW
+`main.py` L2780 to L2786 (IS-688)
+>>>
+
+@@@ id=LR-C25 | src=CROSSCHECK D1.25 (consequential: IS-731 lists LR-26 among its users) | op=replace | scope=ROW:LR-26
+<<<OLD
+| P05-S052; IS-079; A08 RT-11 (A08 AUDIT L2372 to L2384); the lines named |
+>>>
+<<<NEW
+| P05-S052; IS-079, IS-731; A08 RT-11 (A08 AUDIT L2372 to L2384); the lines named |
+>>>
+

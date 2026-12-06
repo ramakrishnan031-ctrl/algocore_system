@@ -572,3 +572,18 @@ Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix e63e1bfff57e43b0).
 - The intent-sources file is byte-for-byte unchanged (SHA-256 prefix b2d17ae5c4d154bb). No other file changed.
 - Repository checked at 18:00 IST: branch main; HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf; working tree clean; nothing
   staged; no commit made.
+
+## Commit preparation — Status-line correction (Rama's instruction of 06-Dec-2026 18:07 IST, from ChatGPT's review)
+Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix 503e14c51e81675a).
+- Status line: "answers the six findings and is not yet reviewed by ChatGPT; not approved by Rama" -> "answers the six findings; reviewed by
+  ChatGPT at step 7 on 06-Dec-2026 (PASS, after the cross-file alignment); not approved by Rama". The reference to the first step-7
+  NOT PASS (findings 1 to 6) is kept.
+- Diffs: A09_AUDIT_FINAL_INCREMENTAL_DIFF_2026-12-06.txt (reviewed final -> status-corrected: one hunk) and the refreshed
+  A09_AUDIT_COMMIT_PREP_DIFF_2026-12-06.txt (Revision 1 as sent -> final: seven hunks; the Status line falls in the same hunk as the
+  revision history, both being near the top of the file).
+- The intent-sources file is byte-for-byte unchanged (SHA-256 prefix b2d17ae5c4d154bb). No other file changed.
+- For ChatGPT's decision (not changed, to keep the instructed scope): the intent-sources file's own Status line has the same stale phrase:
+  "Revision 1 corrects it and is not yet reviewed by ChatGPT; not approved by Rama". If ChatGPT agrees, the matching one-line correction
+  is "Revision 1 corrects it; reviewed by ChatGPT on 06-Dec-2026 (PASS, after the cross-file alignment); not approved by Rama".
+- Repository checked at 18:08 IST: branch main; HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf; working tree clean; nothing
+  staged; no commit made.

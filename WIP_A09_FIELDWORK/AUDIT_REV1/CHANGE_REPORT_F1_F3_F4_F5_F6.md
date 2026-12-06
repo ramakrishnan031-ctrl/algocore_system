@@ -93,3 +93,63 @@ convention, not a fault).
 - LR-16: its basis names "the absence of the day's persisted hard kill" (a stored status) as the difference, on a case that needs a
   ledger state that no writer produces ((c) fails in the record). Probably within the rule (the case cannot arise at the committed
   values), but its wording names a stored-status difference.
+
+## Finding 4 — candidate questions (ISB-R2, ISB-R4)
+
+**Premises verified at `14c9eaf` (all three hold):**
+1. A09-Q-07 asks the cap's scope, not its value: HOLDS. STUDY `A09_STUDY_2026-12-01.md` L894: "Was the global cap meant to cover all
+   concurrent positions of both books, or the intraday book only?" (no value is asked). (The intent-sources file's IC-521 lists A09-Q-07
+   under "bears on", which is why the first version treated it as covering the value.)
+2. A02-03 is IC-505 (the ATR methods), not IC-506: HOLDS. Open Issues Register L481 to L495: A02-03 asks "Do S6's ATR stop-loss and
+   target methods remain the intent for the three positional (DELIVERY) strategies, which the files set to a fixed 2 % stop and a 1.5 R
+   target?" (history OPEN; Rama answered OPEN on 08-Nov-2026); IC-505's own row says "Open Issues A02-03 (A02's) asks it". It does not
+   ask the reward-to-risk values of IC-506.
+3. A02-01 (a) answers the daily-loss 0.03 against 0.05 by evidence: HOLDS. Open Issues Register L451 to L466: "(a) The daily loss limit,
+   0.03 in the file against 0.05 in the revert table: ANSWERED BY EVIDENCE (0.03); not put to Rama", its evidence naming the table, the
+   TEMP tracker and the guide (all 2026-06-03) and the later-dated sources that settle 0.03. ISB-R4's daily-loss point (IC-535: the TEMP
+   tracker's 0.05) is the same matter.
+
+**Coverage searches at `14c9eaf`:** no Open Issues Register entry asks whether the delivery book was meant to trade (the delivery-related
+entries A04-06, the T2 real-money proof's runs, and A07-01, the reason label when both controls block a delivery strategy, ask other
+matters); none asks the value of `max_open_positions` (A02 L-13 records Q1's "Default value: 10" only against the schema's required key,
+Rama "not needed"); none asks the reward-to-risk values. PS-13 treats the "has traded" texts as runtime claims (UNKNOWN), so the intent
+of ISB-R2 is open; RS-07 (two pipelines) states no answer to it.
+
+**A further premise that does NOT hold, so not followed (referred to Claude):** the brief and ChatGPT treat the reward-to-risk values
+(IC-506) as an uncovered point. At `14c9eaf` the approved A02 AUDIT, record T-10 (`A02_AUDIT_2026-11-08.md`, the T-10 block: "Later
+source for R:R: commit `ca903ef` (2026-06-24): "Rama's standardization: tgt_risk_reward: 1.5 in every config/strategies/*.yaml"
+(HISTORICAL statement attributed to Rama), repeated in CFGGUIDE L605 to L610 and SMAP L1403"; result "MATCH with recorded conflict for
+R:R"), with A02 IC-19 ("Y names it", 24-Jun-2026), settles the per-category R:R of the thirteen intraday files by the later-dated source,
+the same kind of settlement on which ChatGPT treats the daily-loss point as answered; the A09 intent-sources file carries this as IS-024
+and RS-30 and PD-10 part (3) cites them; the three positional files' target method is A02-03's (OPEN). The A09 file's IC-506 row compares
+S3/S13 with the YAML guide (L43, L90) and the files only, and says "Neither names the other", so the later source is visible only in
+IS-024/RS-30. Therefore no IC-506 question was added: section 14 records ISB-R4 (c) as "not added at Revision 1; referred to Claude",
+with these facts, and leaves the decision to Claude and ChatGPT. If Claude decides to add it, a neutral wording ready to insert after
+ISB-R4 (a) in section 14:
+
+> - **ISB-R4 (c)** (candidate; IC-506; bears on PD-10 part (3) and A09-U-01; not needed to classify). Every one of the sixteen strategy
+>   files sets the reward-to-risk ratio `tgt_risk_reward` to 1.5. The locked decisions of April 2026 give 2.0 as the general value (S3)
+>   and, by strategy type, 2.0 for intraday strategies, 2.5 for gap go and 1.5 for gap fade (S13); a later change of 24-Jun-2026, as the
+>   approved A02 record T-10 records it, is described as "Rama's standardization: tgt_risk_reward: 1.5 in every config/strategies/*.yaml"
+>   (a statement attributed to you in the legacy records). Which reward-to-risk values did you intend for the strategies at the
+>   baseline? A: 1.5 for every strategy; B: the values by strategy type of S13 (2.0; 2.5 for gap go; 1.5 for gap fade); C: not sure;
+>   Other. Context: the target method of the three positional strategies (ATR or a fixed ratio) is A02-03's question (answered OPEN) and
+>   is not repeated.
+
+**Changes:**
+
+| Place | Old | New |
+|---|---|---|
+| 14, intro | "The table is the cross-part check's (its point 17); ..." | adds the Revision 1 rows (ISB-R2 and ISB-R4 (a) added; (b) linked to A02-01 (a); (c) referred) |
+| 14, table | ISB-R1, ISB-R3 only | rows ISB-R2 (IC-513), ISB-R4 (a) (IC-521), ISB-R4 (b) (IC-535: answered by evidence under A02-01 (a); not asked again), ISB-R4 (c) (IC-506: not added; referred) |
+| 14, after the table | one bullet: "ISB-R2 ... and ISB-R4 are carried by no part's notes ...; ISB-R4's first point overlaps A02-03, which half (b) says is not repeated" | the two candidates worded in full (neutral; options A/B/C/Other; context; no answer preselected); the bullet corrected: the first version's "overlaps A02-03" was not right (half (b)'s A02-03 note concerns IC-505); ISB-R4's three points kept apart, (b) answered by evidence, (c) referred with the A02 T-10 facts; ISA-Q1 sentence kept |
+| PS-13 | Cross-reference "ISB-R2 (...; not restated here)"; Rama "not needed (ISB-R2 is half (b)'s candidate for Claude)" | "listed among this AUDIT's candidate questions, section 14, since Revision 1"; Rama "not needed (ISB-R2, a candidate question in this AUDIT's section 14 since Revision 1, is not needed to classify)" |
+| 6.8 (part PS) | "ISB-R2 ... is not restated" | "is not restated here; since Revision 1 it is worded in this AUDIT's section 14" |
+| RE-02 | Cross-reference | adds "ISB-R4 (a) (the cap's value, IC-521, which A09-Q-07 does not ask; a candidate ... since Revision 1)" |
+| 7.8 (part RE), A09-Q-07 | — | one sentence: the cap's value is a separate candidate since Revision 1 (ISB-R4 (a)) |
+| PD-10 | Cross-reference | adds "ISB-R4 (c) (the ratio values: not added as a candidate at Revision 1, referred to Claude; this AUDIT's section 14)" |
+| 1.7 | question IDs | adds "ISB-R4's three points are written ISB-R4 (a) to (c) in section 14 since Revision 1" |
+| 19.2, D2.11 | "ISB-R2 and ISB-R4 are carried by no part. None is put" | outcome appended: ISB-R2 and ISB-R4 (a) added; (b) linked to A02-01 (a); (c) referred (A02 T-10); none is put |
+
+The evidence file's section 7.2 (half (b)'s ISB-R1 to ISB-R4 as checked) is unchanged: its ISB-R4 sentence on A02-03 correctly names
+IC-505.

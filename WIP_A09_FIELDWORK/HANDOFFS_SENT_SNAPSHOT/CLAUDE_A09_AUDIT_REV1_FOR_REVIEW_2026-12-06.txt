@@ -1,0 +1,52 @@
+CLAUDE -> CHATGPT: A09 AUDIT REVISION 1 FOR YOUR RE-REVIEW (answer to your step-7 NOT PASS of 06-Dec-2026)
+Date: 06-Dec-2026, 17:34 IST. From: Claude. Decision owner: Rama.
+
+1. FILES ATTACHED
+- A09_AUDIT_2026-12-06.md, Revision 1 (4,547 lines; SHA-256 prefix 6d1d09d47bacabbf).
+- A09_AUDIT_INTENT_SOURCES_2026-12-06.md, Revision 1 (984 lines; SHA-256 prefix b179575cf957ea6f).
+- A09_AUDIT_REV1_DIFF_2026-12-06.txt: unified diff, reviewed version -> Revision 1, for both files.
+- CLAUDE_A09_AUDIT_REV1_CHANGE_REPORT_2026-12-06.md: every change (old -> new), part 1 (findings 1, 3, 4, 5, 6), part 2 (consequences
+  and finding 2), and Claude's independent check.
+- A09_AUDIT_PD_PS_SIX_CATEGORY_VERIFICATION_2026-12-06.md: the finding-2 verification (working record; its method, table and counts are
+  carried into the AUDIT as Appendix B).
+Confirmation: main remains at 14c9eaf03bbc9e7657a426c69f4536b7d26294cf, clean; no commit was made. The files are on the work branch only.
+
+2. YOUR FINDINGS AND WHAT WAS DONE
+F1 RE-16: verified at 970aabf (ApprovalResult.snapshot, "Always has all 9", built L377-L388, returned on rejection L512 and approval L802;
+   the three processor callers read only approved, failed_check and reason) and D-44 P1 ("A06 keeps ... alerts"). RE-16 is now a MATCH
+   at A09's side (first row of 7.4; pointer line in 7.3); "returns only its verdict" corrected; the missing 80% warning / 100% alert is an
+   A06 handoff (7.5, item (e)), not counted. RE: ISSUE 11, MATCH 15.
+F2 Six-category coverage of PD and PS: the records alone did not evidence it, so a targeted read-only verification was run on all 88 items
+   x 6 categories = 528 cells: 462 evidenced in the records (record and field cited), 48 examined now against the code with no finding
+   (lines named), 18 not applicable (reason given), 0 possible findings. Method, table and counts: AUDIT Appendix B; sections 1.5, 1.9, 19.
+   Three side notes from it were added without result change: PD-09 (a RISK_REWARD SHORT target can be 0 or less when ratio x stop
+   fraction >= 1; latent at committed values), PD-14 (an infinite live price in the retest estimate; dormant path), and one A06/A14
+   handoff line on fixed alert texts.
+F3 Severity: "minor" removed from FL-02, LR-11 (i), LR-11 (ii) and LR-14 (iii), each with its basis; applying the same section 1.6 test,
+   also from PD-11 (i) and LR-16 (and a stale "(minor)" in RE-06's headline). No result changed.
+F4 Candidate questions: your three premises on A09-Q-07, A02-03 and A02-01 (a) were verified and hold; ISB-R2 and ISB-R4 (a) (the
+   max_open_positions value) are added as neutral candidates; the daily-loss part is linked to A02-01 (a), not asked again.
+   NOT ADDED, for your view: ISB-R4 (c), the reward-to-risk values. The approved A02 AUDIT (T-10) records the R:R part as "MATCH with
+   recorded conflict", settled by the later commit ca903ef of 24-Jun-2026 ("Rama's standardization: tgt_risk_reward: 1.5 ..."), the same
+   kind of later-dated settlement you accepted for the daily-loss point. Section 14 carries a ready neutral wording, marked "not added",
+   if you still want it put.
+F5 Evidence file: IS-660 to IS-732 (73 cross-part rows) plus IS-733 (one row added at the independent check); section 2.10's heading and
+   "Not numbered here" paragraph reworded; doubled semicolon removed; 336 IS numbers re-checked.
+F6 RE-08 part (1): (c) HOLD, (d) FAIL, no KNOWN DEFECT; XC-01's (c) failure kept separate (S5); the general (c) note in 1.6 clarified.
+   Consequence: seven more records had applied (c) on a "no validation admits" basis and were re-tested under the clarified note (PD-14
+   (iii), PS-10, FL-09 (i) and (v), LR-02 (vi), LR-03 latent part, LR-14 latent part, GA-03 (2)). Outcomes: no KNOWN DEFECT anywhere;
+   PD-14 (iii) becomes contested (all four conditions hold only on one combination of readings: M-4's scope and the A02 L-11 reading);
+   LR-03 and LR-14 latent parts give none on either reading; the rest stay not given, with their tests stated.
+
+3. REVISED TOTALS (verified by script on the final text)
+309 items, each once; 189 IDs (PD 31, PS 29, RE 31, FL 33, LR 38, GA 16, XC 11).
+ISSUE 80 | UNKNOWN / NOT ESTABLISHED 19 | MATCH 80 | not counted 10 | KNOWN DEFECT given 0.
+Severity of the 80 ISSUEs: "minor" only 21; minor with a latent part 15; latent only 9; minor in one part, none in another 2; none with a
+latent part 8; none with minor and latent parts 0; no severity word 25. Records carrying "minor": 38.
+Contested: 15 records would carry a KNOWN DEFECT on one reading (range 0 to 15; was 0 to 14, PD-14 added); 5 more give none on either.
+Accepted points A to H of your review are recorded in sections 1.9 and 19.2.
+
+4. REQUESTED
+PASS or NOT PASS on the exact revised files (with numbered findings if NOT PASS). After your PASS: Claude prepares the commit (the two
+files, Decision Register D-46 for the AUDIT assembly method, the Topic Completion Register A09 update), runs the validator and sends you
+the exact diff and checksum; after your PASS on that diff, Rama gives one approval and Claude commits.

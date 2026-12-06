@@ -522,3 +522,8 @@ No record added; no result, classification, severity word or count changed; A06'
    is answered for ChatGPT's review of Revision 1" — a neutral wording choice that Claude may adjust.
 8. Part 1's referral items 4 to 7 (wording precision IS-733, RE-06's stale "minor", RE-16's precision, the accepted points A to H) were
    outside this brief and are untouched.
+
+## Claude's independent check of Revision 1 (06-Dec-2026)
+- PS-10 headline and its section 15 line: "a negative one skips silently through `ZERO_MULTIPLIER`" -> "a negative one skips the trade
+  through `ZERO_MULTIPLIER`, with a WARNING log (`position_sizer.zero_multiplier_skip`, PSZ L581 to L591)" (re-read at 970aabf; the
+  record's body already said so). No result change.

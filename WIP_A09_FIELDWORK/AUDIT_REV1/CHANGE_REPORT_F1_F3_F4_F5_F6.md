@@ -587,3 +587,26 @@ Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix 503e14c51e81675a).
   is "Revision 1 corrects it; reviewed by ChatGPT on 06-Dec-2026 (PASS, after the cross-file alignment); not approved by Rama".
 - Repository checked at 18:08 IST: branch main; HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf; working tree clean; nothing
   staged; no commit made.
+
+## Commit preparation — intent-sources Status-line correction (Rama's instruction of 06-Dec-2026 18:16 IST, from ChatGPT's review)
+Both files have now changed since Revision 1 as sent; the statements above that the intent-sources file was byte-for-byte unchanged were
+true when written and are superseded here.
+Files changed in the commit preparation, each with its one-line Status correction:
+1. A09_AUDIT_2026-12-06.md — Status line: "... answers the six findings and is not yet reviewed by ChatGPT; not approved by Rama" ->
+   "... answers the six findings; reviewed by ChatGPT at step 7 on 06-Dec-2026 (PASS, after the cross-file alignment); not approved by
+   Rama" (with the earlier section 14 and ISB-R4 (c) closures already reviewed). Not changed again in this step.
+2. evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md — Status line: "Revision 1 corrects it and is not yet reviewed by ChatGPT; not approved by
+   Rama" -> "Revision 1 corrects it; reviewed by ChatGPT on 06-Dec-2026 (PASS, after the cross-file alignment); not approved by Rama".
+   This is its only change since the alignment version ChatGPT passed; no IS, IC, CD or RS row changed (the rows are identical, checked
+   by script).
+Diffs:
+- A09_AUDIT_INTENT_SOURCES_FINAL_INCREMENTAL_DIFF_2026-12-06.txt: the reviewed intent-sources version -> final (one hunk).
+- A09_AUDIT_FINAL_INCREMENTAL_DIFF_2026-12-06.txt: unchanged, for traceability (the AUDIT's Status-line hunk).
+- A09_AUDIT_COMMIT_PREP_DIFF_2026-12-06.txt, refreshed: Revision 1 as sent (AUDIT 6d1d09d47bacabbf; intent sources b179575cf957ea6f) ->
+  final, both files: AUDIT seven hunks; intent sources two hunks (the Status line with the revision history, and section 7.2's alignment).
+Final SHA-256:
+- A09_AUDIT_2026-12-06.md: 503e14c51e81675abad9613cfdf7a1ee7218b65522aa4598f12ccf7cea35a37a
+- evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md: 5056bd22ee93a2b4e2e2604404067909f1712140ff653dd15ee05cb5b867dd2f
+No other content of either file and no other file changed.
+Repository checked at 18:16 IST: branch main; HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf; working tree clean (0 status
+lines); nothing staged; no commit made; no register or other project file changed.

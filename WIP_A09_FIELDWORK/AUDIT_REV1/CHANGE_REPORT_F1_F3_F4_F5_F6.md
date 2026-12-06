@@ -47,3 +47,49 @@ assembly's 81/79 are records of those steps); section 7.6's "eight records corre
 "CD-529 RE-16" (RE-16 still cites CD-529); RE-20's cross-reference "P4's warning and alert: RE-16" (still the record of the A09 side);
 section 19.4's statements of the assembly check's and the independent check's verification (historical; Revision 1's verification is
 added after them, see the end of this report).
+
+## Finding 3 — severity ("minor" against section 1.6's rule)
+
+Test applied to each record's own evidence: does it show that none of the four outcomes of section 1.6 (admission decision, size, capital
+figure, stored status at the committed values) changes? For all four bases it does not, so "minor" is removed; no result changed; the
+basis is stated in each record.
+
+| Record | Old | New (basis stated in the record) |
+|---|---|---|
+| FL-02 (headline, Result, Severity field; section 15 line; records cells in 2.2, 8.2.1, Appendix A) | "(minor, with a MATCH part)"; "ISSUE (minor)"; "Basis for "minor": the buffer is never lost or mis-booked ...; a temporary hold of 5 % ... the reserve-failure margin of PS-09 ..." | "(with a MATCH part)"; "ISSUE, with a MATCH part"; "No severity word (Revision 1 ...): the record's own evidence shows a capital figure that changes at the committed values (availability lower by 5 % of each pending reservation's margin) and, in the band of RE-06 and PS-09, an admission decision ...; the case arises at the code-effective 0.05, so "latent" is not supported either" |
+| LR-11 parts (i) and (ii) (Result, Severity field; section 15 line; records cells in 2.2, 9.2.1, Appendix A) | "ISSUE (minor), with MATCH parts"; "minor, with its basis: (i) and (ii) move the line ... by at most about one rupee ... against a ladder ... in hundreds of rupees" | "ISSUE ((i) and (ii) no severity word since Revision 1; (iii) and (iv) minor; basis in the severity field)"; (i), (ii): the check's failure is a hard kill that refuses every later admission (check 1, RE-18), so in the band a kill decision and the admissions after it differ; (c) holds at the committed values; not "latent"; (iii) and (iv) keep "minor" (they change what an operator reads, not whether or when a kill fires) |
+| LR-14 part (iii) (Severity field; section 15 line) | "(iii) minor (at most one lost update at the one 09:15 event)" | "(iii) no severity word (Revision 1 ...): a lost update can change whether or when the count reaches N, and so whether or when the escalation's soft kill, which refuses later admissions (check 1, RE-18), fires; ... not "latent"; its effect not established" |
+
+Summaries updated: section 1.6 (the four bases: listed in the first version, "minor" removed at Revision 1, with each outcome named; PD-01's
+clause unchanged; 40 of the 80 ISSUE records carry "minor"); section 8.6 (FL: seven "minor", eight no word, FL-02 moved); section 9.6
+(LR: five "minor", LR-11 "minor" for (iii) and (iv) only, LR-14's minor part removed); section 18 (title, FL and LR rows, Total row, note);
+section 19.2 (D2.5 outcome; the "four size-of-gap bases" bullet).
+
+**Revised severity tally (section 18, verified by script against the records: 80 ISSUE records, each once; per-part totals agree):**
+
+| Part | "minor" only | "minor" with a latent part | "latent" only | "minor" in one part, no word in another | no word, "latent" for another | no word, with minor and latent parts | no severity word | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PD | 3 | 10 | 1 | 1 (PD-11) | 0 | 0 | 0 | 15 |
+| PS | 5 | 2 | 2 | 0 | 1 | 0 | 1 | 11 |
+| RE | 0 (RE-16 now MATCH) | 1 | 1 | 1 (RE-01) | 1 | 0 | 7 | 11 |
+| FL | 5 (FL-02 out) | 2 | 3 | 0 | 2 | 0 | 7 (FL-02 in) | 19 |
+| LR | 5 (LR-11 out) | 0 | 0 | 1 (LR-11 in) | 3 (LR-14 in) | 0 (LR-14 out) | 8 | 17 |
+| GA | 3 | 0 | 1 | 0 | 1 | 0 | 0 | 5 |
+| XC | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 2 |
+| **Total** | **22** (was 25) | **15** | **9** | **3** (was 2) | **8** (was 7) | **0** (was 1) | **23** (was 22) | **80** (was 81) |
+
+Records carrying "minor": 40 (was 43 after the checks, 44 counting PS-09 before assembly).
+
+**Consistency correction beyond the four (no result, severity or count change):** RE-06's headline and its section 15 line ended
+"(minor)", although the part's check withdrew RE-06's "minor" (section 1.5), its own Result field says "No severity word" and section 18
+already counted it under "No severity word"; "(minor)" -> "(with a MATCH part)" in both places. A script check of all 80 ISSUE headlines
+against their Result fields found no other headline claiming "minor" against its record (headlines that carry no severity word are the
+convention, not a fault).
+
+**Referred to Claude (not changed; ChatGPT did not raise them):** by the same test, two other bases may not meet section 1.6's rule:
+- PD-11 part (i): "minor" rests on a magnitude: the six pullback strategies are sized and placed on the trigger basis without the
+  re-anchor, a size and price difference at the committed values that the basis bounds by A10's FIX-128 tolerance, and which it says is
+  "not bounded" when A10 obtains no price (PD-11, Severity field). The part's check supplied this "minor" (section 1.5).
+- LR-16: its basis names "the absence of the day's persisted hard kill" (a stored status) as the difference, on a case that needs a
+  ledger state that no writer produces ((c) fails in the record). Probably within the rule (the case cannot arise at the committed
+  values), but its wording names a stored-status difference.

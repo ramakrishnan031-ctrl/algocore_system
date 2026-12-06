@@ -153,3 +153,28 @@ ISB-R4 (a) in section 14:
 
 The evidence file's section 7.2 (half (b)'s ISB-R1 to ISB-R4 as checked) is unchanged: its ISB-R4 sentence on A02-03 correctly names
 IC-505.
+
+## Finding 5 — the evidence file: IS-733 range and section 2.10 wording
+
+| File, place | Old | New |
+|---|---|---|
+| evidence, header **Counts** | "... and IS-660 to IS-733 (73 legacy passages added in the cross-part check and IS-733 at the independent check, section 2.10)" | "..., IS-660 to IS-732 (73 legacy passages added in the cross-part check, section 2.10) and IS-733 (1 legacy passage added at Claude's independent check, section 2.10)" |
+| evidence, header **Layout and numbering** | "2.10 the rows added in the cross-part check" | "2.10 the rows added in the cross-part check and the row added at Claude's independent check" |
+| evidence, 2.10 heading | "Sources added in the cross-part check (IS-110, IS-111; IS-660 to IS-733)" | "Sources added in the cross-part check (IS-110, IS-111; IS-660 to IS-732) and at Claude's independent check (IS-733)" |
+| evidence, 2.10 preface | "continue half (b)'s series from IS-660 and ... half (a)'s from IS-110"; "Not numbered here: PS's row 4 ...; the four approved records ... cited by GA); ; IS-733, the baseline unit file that the GA check added as GA's section 9 row 18 after the cross-part check's count, was numbered at Claude's independent check." | ranges stated (IS-660 to IS-732, 73 rows; IS-110 and IS-111); "Not numbered in the cross-part check: PS's row 4 ...; and the four approved records ... cited by GA). Added after the cross-part check: IS-733, the baseline unit file that the GA check added as GA's section 9 row 18 and that the cross-part check's numbering did not include, numbered at Claude's independent check (06-Dec-2026) and given as the last row of the table below (one row)." (doubled semicolon removed) |
+| AUDIT 19.1, "An intent row numbered at the independent check" (not the D1.9 bullet) | "... (GA-01 parts (i) and (iii)) after the cross-part check's count; Claude numbered it IS-733 ..." | "..., which the cross-part check's numbering did not include; Claude numbered it IS-733 ... (the intent-sources file, section 2.10, which since Revision 1 states it apart from the cross-part check's 75 rows)" |
+| AUDIT section 3 (the file's rows) | "... the 75 rows that the cross-part check numbered ... (IS-110, IS-111 and IS-660 to IS-732; its section 2.10)." then "Counts: 336 IS numbers" | adds ", and IS-733, the one row numbered at Claude's independent check (its section 2.10)" before the counts |
+
+Wording precision (applied with the rewording, not a change of fact): "added ... after the cross-part check's count" was replaced by "that
+the cross-part check's numbering did not include", because the GA check ran on 03-Dec-2026 from 13:46 to 14:15 IST, before the
+cross-part check began (15:48 IST), so "after" read as a time is doubtful; the assembly check (its lead point 2 and E-2) records that the
+cross-part check numbered GA's section 9 rows from the GA draft's lines, which did not hold the check's row 18.
+
+Other AUDIT sentences checked for the same fault, none found: section 1.7 (already "IS-660 to IS-732 ... and the row numbered at Claude's
+independent check (IS-733)"), section 1.5 (the cross-part check's "75 new intent rows ... (IS-110, IS-111 and IS-660 to IS-732)" and the
+assembly's "75 rows"), section 10.9's row "IS-733 (added in the check; numbered at the independent check)", section 19.4 and the revision
+history ("numbered IS-733").
+
+**Recheck by script (row definitions in the evidence file):** IS 336 (IS-001 to IS-111, IS-501 to IS-641, IS-650 to IS-733; IS-660 to
+IS-732 = 73 rows; IS-733 present; equal to the Counts line's ranges), IC 52, CD 49, RS 56; no number defined twice (the four rows of
+section 3.2 repeat IS-017, IS-083 and IS-089 by design: "the four project-record rows of section 3.2 by IS number"). No row renumbered.

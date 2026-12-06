@@ -1,0 +1,136 @@
+CHATGPT — A09 AUDIT REVIEW
+STEP 7 — INDEPENDENT REVIEW
+Date: 06-Dec-2026
+Review result: NOT PASS
+
+FILES REVIEWED
+1. The eight screenshots, in the supplied order (one continuous Claude conversation).
+2. CLAUDE_A09_AUDIT_FOR_REVIEW_2026-12-06.txt
+3. A09_AUDIT_2026-12-06.md
+4. A09_AUDIT_INTENT_SOURCES_2026-12-06.md
+
+I also checked the relevant approved project boundaries and decisions, including Document 04, Document 08, D-44 and the A09 question/source records. I checked the legacy baseline code at commit 970aabf3 for the specific disputed RE-16 point. No legacy code was run or imported.
+
+DECISION
+NOT PASS. The audit is substantial and its overall structure, item accounting and evidence discipline are strong. However, the following points must be corrected or verified before I can pass the assembled AUDIT.
+
+BLOCKING FINDINGS
+
+1. RE-16 — WRONG A09/A06 OWNERSHIP AND AN INACCURATE DESCRIPTION OF THE RETURN VALUE
+
+D-44 P1 explicitly assigns alerts to A06. A09 owns the risk engine's cap calculations and approval result; A06 owns alerting and processor handlers.
+
+At the baseline, RiskEngine builds a nine-key snapshot containing at least:
+- open_count
+- daily_trades_count
+- available_intraday
+- available_positional
+and returns it in ApprovalResult.snapshot on both approval and rejection. The code does not return “only its verdict”. The snapshot is documented in risk_engine.py and built before the checks; the rejection closure and approval return both carry it. The three processor callers currently read approved, failed_check and reason, not snapshot. That means the missing 80% warning / 100% alert is on A06's handler side, not evidence that A09's engine failed to expose the count data.
+
+Required correction:
+- Reclassify the A09 side of RE-16 as MATCH: the engine computes and returns the counts and cap verdict; alert generation is outside its ownership under D-44 P1.
+- Retain a clear A06 handoff for the missing warning/alert in the processor handlers. Do not count the A06 alert omission as an A09 ISSUE.
+- Correct the sentence saying the engine “returns only its verdict”; it also returns ApprovalResult.snapshot.
+- Reconcile the affected RE part totals and the AUDIT-wide totals: ISSUE, MATCH, part totals, section 1.8/18 tables, and any summaries. Keep the 189-record and 309-item accounting consistent.
+- A14/A15 remain delivery/reporting interfaces as already scoped; they do not change D-44's A06 ownership of alert generation.
+
+This is a substantive scope and factual correction, not merely wording.
+
+2. DOCUMENT 04 / DOCUMENT 08 METHOD — PD AND PS SIX-CATEGORY COVERAGE IS NOT VERIFIED
+
+The AUDIT itself says that whether every MATCH row in parts PD and PS was examined under all six Document 04 §5.3 categories is not verified. Part PS says “every record” in its opening method note; part PD does not state this, and the cross-part check did not verify it row by row.
+
+Document 08 §6 step 4 requires every step to be checked for every kind of issue in Document 04 §5.3. A complete item count does not, by itself, establish that this method step was followed.
+
+Required correction:
+- Claude must verify from the actual PD and PS work/check records that every allocated item was examined against all six categories.
+- If that cannot be evidenced, run a targeted read-only verification of the PD and PS allocated items against the six categories.
+- Record the verification method and result in the AUDIT. Do not merely replace “not verified” with an unsupported assertion.
+
+3. SEVERITY — FOUR “MINOR” QUALIFIERS CONFLICT WITH THE AUDIT'S OWN RULE
+
+Section 1.6 says “minor” is used only where the issue changes no admission decision, size, capital figure or stored status at committed values.
+
+The four bases identified in section 19.2 do not meet that test:
+- FL-02: the 5% reservation buffer changes the reserved/available capital while the reservation is pending, and the audit identifies a band in which the buffer can cause reservation rejection (RE-06 / PS-09).
+- LR-11 parts (i) and (ii): changing the invariant tolerance from 0.01 to 1.0 changes where the kill decision fires. A changed kill decision can affect subsequent admission.
+- LR-14 part (iii): the lost escalation-counter update can change whether/when escalation occurs.
+
+Required correction:
+- Remove “minor” from FL-02, LR-11(i), LR-11(ii) and LR-14(iii), unless Claude can produce evidence that each does not change any of the four outcomes specified by section 1.6.
+- Recalculate the severity summary and update every affected summary/table. Do not change the underlying ISSUE/UNKNOWN result merely to make the severity tally fit.
+
+4. INTENT QUESTIONS — ISB-R2 AND PARTS OF ISB-R4 ARE NOT CARRIED FORWARD
+
+The intent-source file identifies:
+- ISB-R2 / IC-513: whether the delivery (CNC) book was meant to trade at the baseline or remain dormant.
+- ISB-R4 / IC-521 and IC-506: the intended value of max_open_positions (5 versus LOCKED Q1's 10) and the intended reward-to-risk ratios (1.5 versus LOCKED S3/S13 values).
+
+These are not covered by the existing A09-Q-07 as currently described: A09-Q-07 asks about the scope of the cap, not the intended numeric value. A02-03 is IC-505 (ATR stop/target methods for the positional strategies); it does not answer IC-506 (the reward-to-risk values).
+
+The daily-loss component of ISB-R4 (0.03 versus 0.05) is already answered by evidence under A02-01(a), so do not ask Rama again about that resolved point.
+
+Required correction:
+- Add ISB-R2 as a candidate question, or explicitly map it to a question that genuinely asks whether the delivery book was meant to trade.
+- Add the uncovered ISB-R4 subquestions for max_open_positions value and reward-to-risk values, or cite an existing question that asks those exact matters.
+- Keep the daily-loss part linked to A02-01(a), marked already answered by evidence; do not repeat it.
+- Update the candidate question list and its cross-references before the Step 8 issue discussion.
+
+5. INTENT-SOURCE FILE — IS-733 RANGE / SECTION 2.10 WORDING IS INCONSISTENT
+
+The Counts line describes “IS-660 to IS-733” as 73 legacy passages from the cross-part check plus IS-733 at the independent check. The range 660–733 is 74 numbers, because IS-733 is included in it. The revision history correctly distinguishes IS-660 to IS-732 (73 rows) from IS-733.
+
+Section 2.10 also puts IS-733 inside a paragraph headed “Not numbered here”, even though IS-733 is present in the section's table; the sentence has a doubled semicolon.
+
+Required correction:
+- State the range as IS-660 to IS-732 for the 73 cross-part rows, plus IS-733 as the one row added at the independent check.
+- Reword the “Not numbered here” paragraph so the items not numbered in the cross-part check are separated from the later-added IS-733 row.
+- Correct the section 2.10 heading if necessary so it does not imply IS-733 was part of the cross-part numbering.
+- Recheck the total of 336 IS numbers after the wording change. The underlying evidence rows need not be renumbered.
+
+6. KNOWN DEFECT CONDITION (c) — RE-08 PART (1) APPLICATION NEEDS CORRECTION
+
+I agree with the working interpretation adopted from the A08 VO-04 precedent: a deterministic mechanism's language/library outcome is assessed under condition (b); disagreement between intent sources is tested under condition (d), not used by itself to make (b) fail.
+
+However, the application of condition (c) to RE-08 part (1) is not sound as written. The omitted risk switch key is accepted by the schema's explicit default, and the test/source material expressly treats the absent-key case as handled (default False). That is different from XC-01's deleted strategy field, where S5 requires every strategy field to be declared.
+
+Required correction:
+- For RE-08 part (1), record condition (c) as HOLD, not FAIL: the omitted key is accepted by the schema default and is a case the code/source says it handles.
+- Record condition (d) as FAIL: the default outcome is supported by an intent source, so the outcome does not contradict every source found.
+- Keep the final result unchanged: no KNOWN DEFECT is given.
+- Keep XC-01's condition (c) failure separate, because S5 makes the deleted strategy field outside the documented setup.
+- Clarify in the general condition (c) method note that “no validation admits” is not itself the test. The test is whether the case can arise under the documented setup.
+
+POINTS I ACCEPT / NO CHANGE REQUIRED
+
+A. D2.3 — The 14 contested KNOWN DEFECT readings may remain contested, with no KNOWN DEFECT given for now. Keep both readings visible and do not promote a KNOWN DEFECT without the required review and Rama's issue discussion.
+
+B. D2.4 — The classification questions can remain as recorded for the Step 8 discussion, except for the RE-08 condition (c) correction above. PS-04 remains ISSUE on either stated reading; FL-20 can remain UNKNOWN with FL-R1; PD-11(ii) should carry no severity word unless evidence supports one.
+
+C. PS-29 — Accept as UNKNOWN / NOT ESTABLISHED. The global minimum and the per-symbol tick relationship cannot be settled without the relevant per-symbol instrument data and an intent source. Do not infer a defect.
+
+D. FL-17 — Accept A09 ownership. The `_pipeline_for_intent` / one-trade-per-symbol-direction decision content is expressly within D-44 P1.
+
+E. D2.8 — Record the A06 WI-19 / A08 VO-29 precedent inconsistency, but do not alter A06's approved record in this A09 review. A09's use of the A08 precedent is acceptable unless a specific factual distinction is found.
+
+F. D2.10 — The listed records observations can remain uncounted, provided they remain clearly labelled as observations and do not alter item totals.
+
+G. D2.12 — The helper-pair sequencing deviation is disclosed. The cross-part check found no content dependency on unfinished work. Keep the deviation documented; it does not by itself invalidate the technical findings, but it must not be represented as strict compliance with D-44's sequence.
+
+H. D2.13 / D2.14 — Accept the library-semantics limitation and the stated review limits. Production library versions and runtime behaviour remain UNKNOWN / NOT ESTABLISHED. No legacy code execution or endpoint contact is authorised.
+
+OVERALL REVIEW CONCLUSION
+
+NOT PASS — return the AUDIT and intent-source evidence for a focused Revision 1 correction/check covering findings 1–6 above.
+
+After Claude has made the corrections and saved the revised files on the existing work branch, send:
+1. the exact corrected AUDIT;
+2. the exact corrected intent-source evidence file;
+3. a short change report identifying every changed section and the revised totals;
+4. confirmation that main remains unchanged and no commit was made.
+
+I will then review the exact revised files and diffs. Do not commit until ChatGPT passes the revised package and Rama explicitly approves the commit.
+
+No project Sources, Decision Register, Topic Completion Register or other project records are changed by this review.
+
+— ChatGPT

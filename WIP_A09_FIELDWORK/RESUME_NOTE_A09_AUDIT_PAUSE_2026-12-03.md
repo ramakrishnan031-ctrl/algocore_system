@@ -60,3 +60,5 @@ to /home/claude/a09_fieldwork/tools/; make backup_wip.sh executable; run the ide
 
 ## 6. ChatGPT
 Nothing has been sent to ChatGPT since the AUDIT plan REV2 PASS (02-Dec). No change to ChatGPT's Sources.
+
+SUPERSEDED on 06-Dec-2026 18:55 IST by RESUME_NOTE_A09_STEP8_START_2026-12-06.md

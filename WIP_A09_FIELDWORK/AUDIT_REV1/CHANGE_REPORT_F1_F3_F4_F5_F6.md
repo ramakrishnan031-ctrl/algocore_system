@@ -221,3 +221,63 @@ RE-28, FL-02, FL-04, FL-08, FL-13, FL-14, FL-15, FL-16, FL-19, LR-07, LR-16, GA-
 the documented options, the stated handling or a contested reading). The parts' method statements (sections 6.1 to 11.1: "an input for
 which no validation exists being excluded") are left as written and read with section 1.6's clarification (PD's 5.1 has no such clause).
 The AUDIT says, in section 1.6 and in 19.2 D2.2, which records were re-worded and which are kept as written for Claude's decision.
+
+## Revision entries, Status lines and the review's outcome
+
+| File, place | Change |
+|---|---|
+| AUDIT, Status | adds "reviewed by ChatGPT at step 7 on 06-Dec-2026 (NOT PASS, findings 1 to 6); Revision 1 answers the six findings and is not yet reviewed by ChatGPT"; "not approved by Rama" kept |
+| AUDIT, Revision history | Revision 1 entry (06-Dec-2026): findings 1, 3, 4, 5, 6 as answered; finding 2 by a separate read-only verification, recorded by Claude (section 19.1); results ISSUE 81 to 80, MATCH 79 to 80; UNKNOWN 19, not counted 10, IDs 189, items 309 unchanged; KNOWN DEFECT 0 |
+| AUDIT, 1.5 | new bullet "Revision 1": the review's outcome, who corrected what, the code and records re-read, finding 2 recorded by Claude, the rule for referrals, the counts after Revision 1 |
+| AUDIT, 1.9 | a paragraph added after the list (the D1.9 clause untouched): which D2 points the review decided (D2.9, D2.5), revised (D2.11), agreed (D2.1) or clarified (D2.2), and accepted with no change (points A to H: D2.3, D2.4 except RE-08's (c), D2.6, D2.7, D2.8, D2.10, D2.12, D2.13, D2.14); D1.8 not raised; D1.9 is finding 2 |
+| AUDIT, 19.2 intro | one sentence on the same outcome (the rows' last cells carry the details) |
+| AUDIT, 19.4 | Revision 1 verification paragraph (below) |
+| evidence, Status | adds "reviewed with the AUDIT at ChatGPT's step-7 review on 06-Dec-2026 (NOT PASS; its finding 5 concerns this file); Revision 1 corrects it and is not yet reviewed by ChatGPT" |
+| evidence, Revision history | Revision 1 entry (finding 5 corrections; 336 IS re-checked; findings 1, 3, 4, 6 concern the AUDIT; finding 2 recorded by Claude) |
+
+Recording the review's accepted points (A to H) in 1.9 and 19.2 goes slightly beyond the five findings; it keeps the "ChatGPT reviews"
+cells from reading as still open. Claude may drop or reword it.
+
+## Revised totals (verified by script on the final text, 06-Dec-2026 16:53 IST)
+
+- Items 309 (309 distinct rows in section 2; every Records cell equal to its owning part's n.2.1 to n.2.6 row).
+- IDs 189: PD 31, PS 29, RE 31, FL 33, LR 38, GA 16, XC 11; each defined once; each part contiguous.
+- ISSUE 80, UNKNOWN / NOT ESTABLISHED 19, MATCH 80, not counted 10 (179 counted). Per part: PD 15/2/13/1; PS 11/5/13/0;
+  RE 11/5/15/0; FL 19/2/11/1; LR 17/1/16/4; GA 5/3/7/1; XC 2/1/5/3. KNOWN DEFECT given 0; contested range 0 to 14 unchanged.
+- Severity tally (section 18): "minor" only 22; "minor" with a latent part 15; "latent" only 9; "minor" in one part, no word in another
+  3; no word for some parts, "latent" for another 8; no word with minor and latent parts 0; no severity word 23; total 80; 40 carry
+  "minor". Section 15 (a) lists the 80 ISSUE records and (b) the 19 UNKNOWN records, each once.
+- Every bare A09 ID resolves. Every A09 IS/IC/CD/RS number cited resolves to an evidence-file row (336 IS, 52 IC, 49 CD, 56 RS; none
+  defined twice); the 25 citations that do not resolve are other topics' numbers written in runs after a prefixed first ID (A06 CD-12,
+  CD-32; A07 IC-011; A01 IC-29, IC-44, IC-51, IC-52; A02 IC-19; A04 IS-113; A05 IS-177), the same set and counts as in the reviewed
+  original (section 19.2's ID-convention bullet names them).
+- Table shapes: every row has its header's cell count (the IS-664 row's escaped vertical bar apart, unchanged from the original).
+- New quotations checked at `970aabf` with `git grep -F` (the four exclusions): all present, modulo markup, comment markers or line
+  breaks (V3S5 "the live bucket is **never** `positional`"; CFGGUIDE "With `force_intraday_only: true` (current)"; SMAP L1413
+  "deliberately RAISED to **5/10** on the 23-Jun FIX-191 resume"; PSZ L556 to L559 "a config typo reaches / this", "Negative is /
+  treated exactly as zero"); "Rama's standardization: tgt_risk_reward: 1.5 ..." is quoted from the approved A02 T-10 (a commit message
+  not in the shallow clone) and attributed to it.
+- Identifier scan (`tools/scan_identifiers.py`) on the two files, this report and the log: no finding.
+- Clone checks after the work (06-Dec-2026 16:54 IST): legacy HEAD `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, status and
+  `--porcelain --ignored` empty, shallow; algocore_system HEAD `14c9eaf03bbc9e7657a426c69f4536b7d26294cf`, `main`, status empty.
+  Nothing was written to either clone, run or imported; no endpoint contacted; no credential file opened.
+
+## Everything referred to Claude (not applied)
+
+1. **F4, ISB-R4 (c), the reward-to-risk values (IC-506):** not added as a candidate; the approved A02 AUDIT's T-10 records the
+   per-category R:R as "MATCH with recorded conflict", the later source (commit `ca903ef`, 24-Jun-2026, "Rama's standardization:
+   tgt_risk_reward: 1.5 in every config/strategies/*.yaml") settling it, as ChatGPT treats the daily-loss point as settled under
+   A02-01 (a). A ready wording is above if Claude decides to add it.
+2. **F6, condition (c) re-tests not applied** (their (c) could change under the clarified test): PD-14 part (iii) (a KNOWN DEFECT
+   cannot be excluded beforehand if (c) holds), PS-10 (negative tier weight: M-C6), FL-09 parts (v) (would be "not established") and
+   (i), LR-02 part (vi) (would be "not established"), LR-03's latent part and LR-14's latent part (A02 L-11's approved "(c) holds"),
+   GA-03 part (2) (the "safe default", as RE-08 part (1)). The AUDIT says so in section 1.6 and 19.2 D2.2.
+3. **F3, two further "minor" bases** by the same test (ChatGPT did not raise them): PD-11 part (i) (a size and price gap bounded by
+   FIX-128's tolerance, "not bounded" when A10 obtains no price) and LR-16 (its basis names the absence of the day's persisted hard kill,
+   on a case no writer produces).
+4. **F5, wording precision applied, for confirmation:** "after the cross-part check's count" replaced by "that the cross-part check's
+   numbering did not include" (evidence 2.10 and AUDIT 19.1), the GA check having run before the cross-part check.
+5. **F3, consistency correction applied, for confirmation:** RE-06's stale "(minor)" in its headline and section 15 line.
+6. **F1, precision applied, for confirmation:** the RE-16 row says the counts are returned in `ApprovalResult.snapshot` (the database
+   counts, RE-01 point 16) and the cap verdict in `approved`, `failed_check` and `reason`.
+7. **Final pass:** the review's accepted points A to H recorded in sections 1.9 and 19.2 (may be dropped or reworded).

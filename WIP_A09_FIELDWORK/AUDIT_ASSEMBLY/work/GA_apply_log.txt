@@ -86,4 +86,5 @@ OK   GA-T04 op=replace scope=ROW:GA-10 src=CROSSCHECK D1.26 (point 13: test name
 OK   GA-F01 op=replace scope=S6 src=GA CHECK s.7 (summary of the check); the assembly's changes (GA lead decisions; CROSSCHECK D1.8, D1.20, D1.25, D1.26)
 OK   GA-F02 op=replace scope=ALL src=assembly working-file header
 OK   GA-F03 op=replace scope=ALL src=assembly working-file header
-TOTAL OK 87 FAIL 0
+OK   GA-D07 op=replace scope=S1 src=CROSSCHECK D1.8 (A07's IC-011 written with its topic)
+TOTAL OK 88 FAIL 0

@@ -78,4 +78,6 @@ OK   XC-C07 op=replace scope=ROW:A09-U-33 src=CROSSCHECK D1.25 (citations of sec
 OK   XC-F01 op=replace scope=S6 src=XC CHECK s.9 (summary of the check); the assembly's changes (XC lead decisions; CROSSCHECK D1.8, D1.21, D1.23 to D1.25)
 OK   XC-F02 op=replace scope=ALL src=assembly working-file header
 OK   XC-F03 op=replace scope=ALL src=assembly working-file header
-TOTAL OK 80 FAIL 0
+OK   XC-D08 op=replace scope=S1 src=CROSSCHECK D1.8 (another topic's IS number written with its topic: A07's IS-633 and IS-964 and A08's IS-574 would otherwise read as A09's)
+OK   XC-D09 op=replace scope=S1 src=CROSSCHECK D1.8 (A08's IS-574)
+TOTAL OK 82 FAIL 0

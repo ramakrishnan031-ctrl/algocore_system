@@ -1,0 +1,302 @@
+@@@ id=ISB-01 | src=ISB CHECK L38 (IS-503) | op=replace | scope=ROW:IS-503
+<<<OLD
+FACT: SPEC L10 counts 31 decisions; LOCKED counts 181 (it also holds module-level and strategy locks such as S3 to S13, P10, OP-LM1, EOD11, INV1 to INV10)
+>>>
+<<<NEW
+FACT: SPEC L10 counts 31 decisions (10 G + 3 Q + 18 P), among them P10 and P11a (LOCKED `architecture_review`, L218 to L416); LOCKED counts 181 (L25): it also holds module-level and strategy locks such as OP-LM1, EOD11, INV1 to INV10 and S3 to S13
+>>>
+
+@@@ id=ISB-02 | src=ISB CHECK L45 (IS-510) | op=replace | scope=ROW:IS-510
+<<<OLD
+the tests "Validate orders/price_math.py (FIX-004)"
+>>>
+<<<NEW
+the tests' docstring "Validates orders/price_math.py (FIX-004)" (L4)
+>>>
+
+@@@ id=ISB-03 | src=ISB CHECK L70 (IS-530) | op=replace | scope=ROW:IS-530
+<<<OLD
+bounds "adjust sl to min/max", "Log WARNING on adjustment"
+>>>
+<<<NEW
+bounds: "adjust sl to min", "adjust sl to max", "Log WARNING on adjustment" (L130 to L132)
+>>>
+
+@@@ id=ISB-04 | src=ISB CHECK L77 (IS-537, RE-LABELLED) | op=replace | scope=ROW:IS-537
+<<<OLD
+| STATES (code text) |
+>>>
+<<<NEW
+| EVIDENCE |
+>>>
+
+@@@ id=ISB-05 | src=ISB CHECK L86 (IS-546) | op=replace | scope=ROW:IS-546
+<<<OLD
+| 2026-04-14 (LOCKED) |
+>>>
+<<<NEW
+| 2026-04-14 (LOCKED); the scoring comment BUILD 1 (#4, 24-Jun; no year) |
+>>>
+
+@@@ id=ISB-06 | src=ISB CHECK L98 (IS-553) | op=replace | scope=ROW:IS-553
+<<<OLD
+FIX-072 (no date); the registry entry IA-P3-02; the note 06-Aug-2026
+>>>
+<<<NEW
+FIX-072 (no date); the registry frozen 01-Aug-2026 (L4; entry tag IA-P3-02); the note 06-Aug-2026
+>>>
+
+@@@ id=ISB-07 | src=ISB CHECK L110 (IS-565) | op=replace | scope=ROW:IS-565
+<<<OLD
+the ValueError cases (entry 0, stop equal to entry, intent, tier, lot, side)
+>>>
+<<<NEW
+the ValueError cases (entry 0, intent, tier, lot, side: L618, L640, L651, L662, L673); a stop equal to the entry "returns failure" (L629)
+>>>
+
+@@@ id=ISB-08 | src=ISB CHECK L110 (IS-565, Bears on) | op=row_append | scope=ALL | row=IS-565 | cell=7 | sep=,SPACE
+<<<NEW
+IC-538
+>>>
+
+@@@ id=ISB-09 | src=ISB CHECK L126 (IS-576, RE-LABELLED) | op=replace | scope=ROW:IS-576
+<<<OLD
+| STATES (code text, configuration and design) |
+>>>
+<<<NEW
+| STATES (code text, configuration and design); EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-10 | src=ISB CHECK L127 (IS-577, RE-LABELLED) | op=replace | scope=ROW:IS-577
+<<<OLD
+| CONTEXT (an open decision); STATES (code text) |
+>>>
+<<<NEW
+| CONTEXT (an open decision); STATES (code text); EVIDENCE (test) |
+>>>
+
+@@@ id=ISB-11 | src=ISB CHECK L128 (IS-578, RE-LABELLED) | op=replace | scope=ROW:IS-578
+<<<OLD
+| STATES (code text and configuration); CONTEXT |
+>>>
+<<<NEW
+| STATES (code text and configuration); CONTEXT; EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-12 | src=ISB CHECK L129 (IS-579, RE-LABELLED) | op=replace | scope=ROW:IS-579
+<<<OLD
+| STATES (code text) |
+>>>
+<<<NEW
+| STATES (code text); EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-13 | src=ISB CHECK L130 (IS-580) | op=replace | scope=ROW:IS-580
+<<<OLD
+the delivery count caps "carried silent defaults of 3 / 5 while this class's own docstring says it "takes NO defaults""
+>>>
+<<<NEW
+the delivery count caps "carried silent defaults of 3 / 5" (L158), against the class docstring's "takes NO defaults" (L159)
+>>>
+
+@@@ id=ISB-14 | src=ISB CHECK L141 (IS-591, RE-LABELLED) | op=replace | scope=ROW:IS-591
+<<<OLD
+| STATES (code text); CONTEXT |
+>>>
+<<<NEW
+| STATES (code text); CONTEXT; EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-15 | src=ISB CHECK L145 (IS-595, RE-LABELLED) | op=replace | scope=ROW:IS-595
+<<<OLD
+| STATES (code text and design) |
+>>>
+<<<NEW
+| STATES (code text and design); EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-16 | src=ISB CHECK L146 (IS-596) | op=replace | scope=ROW:IS-596
+<<<OLD
+"a full close frees exactly M1"
+>>>
+<<<NEW
+"a full close … frees exactly M1" (L1273 to L1274)
+>>>
+
+@@@ id=ISB-17 | src=ISB CHECK L146 (IS-596, also RE-LABELLED) | op=replace | scope=ROW:IS-596
+<<<OLD
+| STATES (code text) |
+>>>
+<<<NEW
+| STATES (code text); EVIDENCE (tests) |
+>>>
+
+@@@ id=ISB-18 | src=ISB CHECK L158 (IS-603) | op=replace | scope=ROW:IS-603
+<<<OLD
+the tolerance is "a parameter, not config — invariant tolerance is mathematical constant"
+>>>
+<<<NEW
+the tolerance "is parameter, not config — invariant tolerance is mathematical constant" (L96 to L97)
+>>>
+
+@@@ id=ISB-19 | src=ISB CHECK L174 (IS-619) | op=replace | scope=ROW:IS-619
+<<<OLD
+| 01-Aug-2026 (file; entries to 04-Aug) |
+>>>
+<<<NEW
+| 01-Aug-2026 (file); the H4 item 04-Aug, the drift sub-entry ("net of blocked margin") 05-Aug-2026 |
+>>>
+
+@@@ id=ISB-20 | src=ISB CHECK L196 (IS-636) | op=replace | scope=ROW:IS-636
+<<<OLD
+strategy control (PROC L2377 to L2378), a third site
+>>>
+<<<NEW
+strategy control (PROC L2411 to L2418; the docstring L2377 to L2378 says the same), a third site
+>>>
+
+@@@ id=ISB-21 | src=ISB CHECK L199 (IS-639) | op=replace | scope=ROW:IS-639
+<<<OLD
+`docs/audit/q9_batch5_post_restart_capital_18jul2026.md` L1 to L28, L129 to L153, L174 to L187
+>>>
+<<<NEW
+`docs/audit/q9_batch5_post_restart_capital_18jul2026.md` L1 to L28, L30, L129 to L153, L174 to L187, L209, L236
+>>>
+
+@@@ id=ISB-22 | src=ISB CHECK L202 (IC-501) | op=replace | scope=ROW:IC-501
+<<<OLD
+Y: MP01 to 04-Aug, FIX 1 10-Aug
+>>>
+<<<NEW
+Y: MP01 05-Aug, FIX 1 10-Aug
+>>>
+
+@@@ id=ISB-23 | src=ISB CHECK s.4.2 (IC-501: side X gains CD-538's sources) | op=row_append | scope=ALL | row=IC-501 | cell=3 | sep=;SPACE
+<<<NEW
+the sync docstring (FMGR L1418: `broker_balance` is "net equity from broker (already the total; NOT net of positions)") and FM9 (L23: FM9 "sets total"), moved from CD-538 in the check
+>>>
+
+@@@ id=ISB-24 | src=ISB CHECK s.4.2 (IC-501: side Y gains IS-651) | op=row_append | scope=ALL | row=IC-501 | cell=4 | sep=;SPACE
+<<<NEW
+the 05-Aug addendum (IS-651): `margins.net` as the broker's "FREE CASH", with the mechanism it attributes to Rama (RS-517), added in the check
+>>>
+
+@@@ id=ISB-25 | src=ISB CHECK s.4.2 (IC-519 addition) | op=row_append | scope=ALL | row=IC-519 | cell=6 | sep=.SPACE
+<<<NEW
+Added in the check, a third source: q6 (IS-653; 14-Jul-2026): max open positions intended "PER-PIPELINE", and the A5 asymmetry "The one DEFERRED gap", to be fixed "into Slice 2.5" (L11, L23 to L30)
+>>>
+
+@@@ id=ISB-26 | src=ISB CHECK s.4.2 (IC-529 absorbs CD-532) | op=row_append | scope=ALL | row=IC-529 | cell=6 | sep=.SPACE
+<<<NEW
+The row absorbs CD-532, the same matter (merged in the check)
+>>>
+
+@@@ id=ISB-27 | src=ISB CHECK L223 (IC-517 MOVED IC->CD) | op=row_append | scope=ALL | row=IC-517 | cell=6 | sep=.SPACE
+<<<NEW
+MOVED in the legacy-side check to section 4 as CD-549 (neither side states intent); the row is kept for its number
+>>>
+
+@@@ id=ISB-28 | src=ISB CHECK L238 (IC-532 RE-LABELLED) | op=row_append | scope=ALL | row=IC-532 | cell=6 | sep=.SPACE
+<<<NEW
+RE-LABELLED in the check: a records observation (two different legacy decisions share the identifier INV7, both in the code), carried outside the IC count; IC-509, IC-528 and ISB-R1 keep their references
+>>>
+
+@@@ id=ISB-29 | src=ISB CHECK L251 (CD-504) | op=replace | scope=ROW:CD-504
+<<<OLD
+FACT (this half's reading, not in the STUDY): L205 to L206 also raise for `offset_pct < 0`, which "Raises" does not list (the same omission as CD-503)
+>>>
+<<<NEW
+FACT (P01-S030): L205 to L206 also raise for `offset_pct < 0`; that "Raises" (L197 to L198) does not list it is this half's own comparison (the STUDY does not make it; the same omission as CD-503).
+>>>
+
+@@@ id=ISB-30 | src=ISB CHECK L257 (CD-510) | op=replace | scope=ROW:CD-510
+<<<OLD
+A09-AP-19, A09-U-02; REL A06 EV-07 |
+>>>
+<<<NEW
+A09-AP-19, A09-U-02; A06 EV-07 (A06's AUDIT record of the double prefix; not a manifest item; context, unchanged) |
+>>>
+
+@@@ id=ISB-31 | src=ISB CHECK L283 (CD-529) | op=insert_after | scope=ROW:CD-529 | sep=NONE
+<<<OLD
+The daily-report row is A14's and A15's and was not examined
+>>>
+<<<NEW
+; A15's dashboard shows a WARNING status at 80 % of the daily trade cap (capacity.py L30, L135 to L136); no Telegram warning at 80 % was found; the dashboard is A15's and was not examined further
+>>>
+
+@@@ id=ISB-32 | src=ISB CHECK L290 (CD-536) | op=replace | scope=ROW:CD-536
+<<<OLD
+| FMGR L1563 to L1574, L1579 to L1587 (IS-597; FIX-185, H-7) |
+>>>
+<<<NEW
+| FMGR L1563 to L1574, L1579 to L1587; RENG L591 to L597 (IS-597, IS-573; FIX-185, H-7) |
+>>>
+
+@@@ id=ISB-33 | src=ISB CHECK L264 (CD-517 MOVED in part) | op=row_append | scope=ALL | row=CD-517 | cell=4 | sep=.SPACE
+<<<NEW
+The clause on a stop equal to the entry (returned as a failed result, not raised) moved in the legacy-side check to section 3 as IC-538; the rest of the row stands
+>>>
+
+@@@ id=ISB-34 | src=ISB CHECK L284 (CD-530 MOVED) | op=row_append | scope=ALL | row=CD-530 | cell=4 | sep=.SPACE
+<<<NEW
+MOVED in the legacy-side check to section 3 as IC-539 (with CD-544's first two parts); the row is kept for its number
+>>>
+
+@@@ id=ISB-35 | src=ISB CHECK L286 (CD-532 MERGED) | op=row_append | scope=ALL | row=CD-532 | cell=4 | sep=.SPACE
+<<<NEW
+MERGED in the legacy-side check into IC-529 (the same matter); the row is kept for its number
+>>>
+
+@@@ id=ISB-36 | src=ISB CHECK L291 (CD-537 MOVED) | op=row_append | scope=ALL | row=CD-537 | cell=4 | sep=.SPACE
+<<<NEW
+MOVED in the legacy-side check to section 3 as IC-540; the row is kept for its number
+>>>
+
+@@@ id=ISB-37 | src=ISB CHECK L292 (CD-538 MERGED) | op=row_append | scope=ALL | row=CD-538 | cell=4 | sep=.SPACE
+<<<NEW
+MERGED in the legacy-side check into IC-501 (side X); the row is kept for its number
+>>>
+
+@@@ id=ISB-38 | src=ISB CHECK L294 (CD-540 MOVED) | op=row_append | scope=ALL | row=CD-540 | cell=4 | sep=.SPACE
+<<<NEW
+MOVED in the legacy-side check to section 3 as IC-541; the row is kept for its number
+>>>
+
+@@@ id=ISB-39 | src=ISB CHECK L298 (CD-544 MOVED in part) | op=row_append | scope=ALL | row=CD-544 | cell=4 | sep=.SPACE
+<<<NEW
+Its first two parts (FM19's hard kill before re-raising; the exception's "Caller must roll back the transaction") moved in the legacy-side check to section 3 as IC-539; the context-field part stands
+>>>
+
+@@@ id=ISB-40 | src=ISB CHECK s.5, 6.1 refinement (b) | op=insert_after | scope=S6.1 | sep=NONE
+<<<OLD
+only its purpose is stated (IS-534)
+>>>
+<<<NEW
+; the integrity audit's account of the gap (IA L835 to L838, inside IS-535's range) names it
+>>>
+
+@@@ id=ISB-41 | src=ISB CHECK s.5, 6.1 refinement (a) | op=insert_after | scope=S6.1 | sep=NONE
+<<<OLD
+FM5 and FM10 state atomicity and write-ahead only (IS-586, IS-587)
+>>>
+<<<NEW
+; the 05-Jul audit praises the ordering and recommends moving the callback out of the lock (IS-656), an audit's recommendation (CONTEXT)
+>>>
+
+@@@ id=ISB-42 | src=ISB CHECK s.5 (6.3) and ISB-P9 | op=insert_after | scope=S6.3 | sep=SPACE
+<<<OLD
+(for example `ops_dashboard/docs`) were searched only where a row says so.
+>>>
+<<<NEW
+The phase-instruction folder (`docs/web_claude/02_phase_instructions/`) was read only at MED #12, and `ops_dashboard/` only at the rows named (added in the check).
+>>>
+
+@@@ id=ISB-43 | src=ISB CHECK s.5 (6.4) and ISB-P1 | op=replace | scope=S6.4
+<<<OLD
+one A09 source is dated after 02-Sep-2026 by an approved record, PROC L2539 to L2542 (IS-539; 2026-09-10, as the approved A08 intent-sources file dates it).
+>>>
+<<<NEW
+two A09 sources are dated after 02-Sep-2026 by approved records, PROC L2539 to L2542 (IS-539; 2026-09-10, as the approved A08 intent-sources file dates it) and PROC L2236 to L2238 (IS-650; 2026-09-10, `3fc1d2e`, as the approved A06 AUDIT dates it, L4720).
+>>>
+

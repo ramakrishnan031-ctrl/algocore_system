@@ -348,3 +348,11 @@ acts as the test `test_no_history_allows_trading` expects
 **Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part GA with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
 >>>
 
+@@@ id=GA-D07 | src=CROSSCHECK D1.8 (A07's IC-011 written with its topic) | op=replace | scope=S1
+<<<OLD
+the A07 intent-sources file L720 (IC-011)
+>>>
+<<<NEW
+the A07 intent-sources file L720 (A07 IC-011)
+>>>
+

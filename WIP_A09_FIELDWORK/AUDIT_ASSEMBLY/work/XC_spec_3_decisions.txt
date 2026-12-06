@@ -220,3 +220,19 @@ None added in the check. Checked 03-Dec-2026: no result changed; five records co
 **Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part XC with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
 >>>
 
+@@@ id=XC-D08 | src=CROSSCHECK D1.8 (another topic's IS number written with its topic: A07's IS-633 and IS-964 and A08's IS-574 would otherwise read as A09's) | op=replace | scope=S1
+<<<OLD
+the A07 intent-sources file L442 (IS-633) and L653 (IS-964)
+>>>
+<<<NEW
+the A07 intent-sources file L442 (A07 IS-633) and L653 (A07 IS-964)
+>>>
+
+@@@ id=XC-D09 | src=CROSSCHECK D1.8 (A08's IS-574) | op=replace | scope=S1
+<<<OLD
+the A08 intent-sources file L387 (IS-574)
+>>>
+<<<NEW
+the A08 intent-sources file L387 (A08 IS-574)
+>>>
+

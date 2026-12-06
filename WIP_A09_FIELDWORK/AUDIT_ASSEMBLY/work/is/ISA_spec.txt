@@ -1,0 +1,465 @@
+@@@ id=ISA-01 | src=ISA CHECK L34 (IS-018) | op=replace | scope=ROW:IS-018
+<<<OLD
+92 points, 34 unknown items and 14 draft questions, each "OPEN FOR RAMA" and none raised (15, 16; TCR L169)
+>>>
+<<<NEW
+92 points for the AUDIT (pointers only; "no point is classified", STUDY L702), 34 UNKNOWN / NOT ESTABLISHED items (15.2) and 14 draft questions, each question "OPEN FOR RAMA" (L884) and none raised (TCR L169)
+>>>
+
+@@@ id=ISA-02 | src=ISA CHECK L41 (IS-025) | op=insert_after | scope=ROW:IS-025 | sep=;SPACE
+<<<OLD
+while three exit paths use the constant
+>>>
+<<<NEW
+A02-11's Evidence (L578), as A02 recorded it by evidence (at its date): the emergency buffer's docstring makes "that part's intent is established (K-07, ISSUE)"; "for the stop-loss offset no source settles whether the recovery path's constant is intended"
+>>>
+
+@@@ id=ISA-03 | src=ISA CHECK L47 (IS-026) | op=replace | scope=ROW:IS-026
+<<<OLD
+its A09 side, `_safe_tick` falling back to `DEFAULT_TICK` (STUDY 13.2: P01-S137, P01-S035)
+>>>
+<<<NEW
+its A09 sides (STUDY 13.2, L565: P01-S137, P03-S121): the GTT placer's `_safe_tick` falling back to `DEFAULT_TICK` (P01-S035), and `getattr(risk_engine, "_max_open", 5)` reading the risk engine's private attribute (A01 AUDIT L1094; P01-S137 names it, P03-S121 records it); C36d's Owner field: "A01 wiring; A04, A14 and A09 for the attributes" (A01 AUDIT L1098)
+>>>
+
+@@@ id=ISA-04 | src=ISA CHECK L48 (IS-027 (1)) | op=insert_after | scope=ROW:IS-027 | sep=NONE
+<<<OLD
+the slippage module hosting other rounding helpers
+>>>
+<<<NEW
+; IS-113 and CG-12's intended-behaviour field (A04 AUDIT L4886) also record, in A09's own file, that `DEFAULT_TICK` "is only the fallback when a caller has no cache wired (recovery paths, tests)" (`orders/price_math.py` L23 to L26), that `round_to_tick` "mirrors slippage_engine's FIX-014 approach" so that prices "stay byte-identical" (L34 to L36, 2026-06-16, FIX-181), and that "tick <= 0 falls back to plain 2-decimal rounding" (L43 to L44); and two legacy recommendations (DESCRIPTION, not decisions): IA-XDUP-03 (2026-08-01), "fold one family into the other (price_math as home)", and the audit of 06-Jul-2026, extract `DEFAULT_TICK` "to `core/constants.py`"; "No later source records a decision on either recommendation" (L4886)
+>>>
+
+@@@ id=ISA-05 | src=ISA CHECK L48 (IS-027 (2)) | op=replace | scope=ROW:IS-027
+<<<OLD
+XC-04 (ISSUE; TG17, AGREED): the 0.05 fallback handled separately at several sites, "no shared helper"
+>>>
+<<<NEW
+XC-04 (ISSUE (minor), with a MATCH part; TG17, AGREED): symbol text, quote keys and the 0.05 tick fallback "are each handled separately at several sites" (its "no shared helper" concerns symbol normalisation and quote keys only); intended behaviour as A05 recorded it (A05 AUDIT L3163): FIX-181 (`docs/SYSTEM_MAP.md` L1414 to L1415, 23-Jun-2026), a missing or zero tick "failed OPEN" and the fix added a resolver with the 0.05 fallback (IS-85); result: "No intent is established for a shared rule" (L3167); Owner field "A09 (`DEFAULT_TICK`)" among others (L3169)
+>>>
+
+@@@ id=ISA-06 | src=ISA CHECK L49 (IS-028) | op=insert_after | scope=ROW:IS-028 | sep=SPACE
+<<<OLD
+`INVALID_PRICE` "<= 0 or non-numeric"
+>>>
+<<<NEW
+(A06 adds: "No source states a rule for non-finite values, bounds, ticks or an instrument check", L2031; whether WR10's "non-numeric" covers "nan" and "inf" is A06's STUDY question 9, which "stays a draft question", L2060, L2072, never put to Rama; RT-19 repeats this, A08 AUDIT L2488)
+>>>
+
+@@@ id=ISA-07 | src=ISA CHECK L50 (IS-029) | op=replace | scope=ROW:IS-029
+<<<OLD
+FACT (search): no project record states the intended bound, quote age or re-check of the re-anchor; Rama's answers of 24-Nov-2026 bear on it only at its side (RS-08, a retried order keeps the first screening decision; RS-09, the circuit-proximity check repeated on the fresh price; INTERPRETATION: neither names the re-anchor)
+>>>
+<<<NEW
+FACT (search): no project record states the intended bound or quote age of the re-anchor. On its re-check, A07 records that no legacy source states "whether the screening checks should be repeated on the second quote" (A07 AUDIT L3671), and Rama's answer to RPQ-1 (24-Nov-2026; RS-09; the record's account) concerns that second quote: RPQ-1 describes the system that "fetched a fresh price" and "moved the entry, stop, target, quantity and reserved capital onto it" (A07 AUDIT L3850), and A07 names it "the FIX-067 re-anchor quote" (A07-SP-164, L290, L3536). RS-08 (a retried order keeps the first screening decision) concerns an order retry, not the re-anchor. The FIX-067 comments, as A07, A04 and A08 recorded them, are added row IS-102
+>>>
+
+@@@ id=ISA-08 | src=ISA CHECK L51 (IS-030 (1)) | op=replace | scope=ROW:IS-030
+<<<OLD
+Rama's answer to RPQ-1 (24-Nov-2026): repeat
+>>>
+<<<NEW
+Rama's answer to RPQ-1 (24-Nov-2026), in the record's account (A07 IS L839, "not his verbatim words", applied to RS-25 at L843): repeat
+>>>
+
+@@@ id=ISA-09 | src=ISA CHECK L51 (IS-030 (2)) | op=insert_after | scope=ROW:IS-030 | sep=NONE
+<<<OLD
+"so the trade is doomed before it fills"
+>>>
+<<<NEW
+; RP-09's intended-behaviour item (5): "Degraded-but-profitable R:R stays the R:R gate's job ... not this rule's" (IS-608); its item (4), the FIX-067 re-anchor comments, is added row IS-102
+>>>
+
+@@@ id=ISA-10 | src=ISA CHECK L52 (IS-031) | op=replace | scope=ROW:IS-031
+<<<OLD
+(HG-26, MATCH; "A09 (the margin)")
+>>>
+<<<NEW
+(HG-26, MATCH; owner "A07; A09 (the margin constant)"; its actual-behaviour cell also quotes the constant's own comment, `orders/price_math.py` L255 to L256, "FIX-190 (Bug D): default safety margin inside the circuit band (2%)")
+>>>
+
+@@@ id=ISA-11 | src=ISA CHECK L52 (IS-031) | op=insert_after | scope=ROW:IS-031 | sep=SPACE
+<<<OLD
+(HG-27, MATCH)
+>>>
+<<<NEW
+(the record adds: "No source names NaN or infinity")
+>>>
+
+@@@ id=ISA-12 | src=ISA CHECK L52 (IS-031) | op=insert_after | scope=ROW:IS-031 | sep=SPACE
+<<<OLD
+(HG-28, MATCH; handed to A09 for the margin)
+>>>
+<<<NEW
+(owner "A09 (the margin; handoff, section 5)"; it also cites `config/system_config.yaml` L661, IS-649)
+>>>
+
+@@@ id=ISA-13 | src=ISA CHECK L55 (IS-034) | op=replace | scope=ROW:IS-034
+<<<OLD
+the pending list of 01-Aug-2026, "`will_trade` IS A PERMISSION, NOT AN ORDER"
+>>>
+<<<NEW
+the pending list `docs/MASTER_PENDING_01-Aug-2026.md` (MP01 L58 to L60, lines dated 2026-08-05 by A07 IS-522, A07 IS L219), "`will_trade` IS A PERMISSION, NOT AN ORDER"
+>>>
+
+@@@ id=ISA-14 | src=ISA CHECK L55 (IS-034) | op=replace | scope=ROW:IS-034
+<<<OLD
+the "derived entry from _derive_p[rices]"
+>>>
+<<<NEW
+the "derived entry from _derive_prices"
+>>>
+
+@@@ id=ISA-15 | src=ISA CHECK L56 (IS-035) | op=insert_after | scope=ROW:IS-035 | sep=NONE
+<<<OLD
+"places a MARKET entry with a STRUCTURE SL below the reclaimed zone"
+>>>
+<<<NEW
+; "Structure SL on the far side of the confirmed zone; entry est = LTP"; MARKET "only for the SNR-V2 retest-confirm (fills at LTP, off by default)" (IS-580)
+>>>
+
+@@@ id=ISA-16 | src=ISA CHECK L65 (IS-044) | op=replace | scope=ROW:IS-044
+<<<OLD
+PQ-08 (ISSUE (minor)): the processor passes `strategy_obj.lot_size` to the sizer, "the sizer is A09's"
+>>>
+<<<NEW
+PQ-08 (ISSUE (minor)), its intended-behaviour item (8) as A06 recorded it: the processor's constructor comment (2026-04-17) "IC: optional InstrumentCache for lot_size/sector" and `main.py` L3592 "IC: lot_size/sector lookup", against which the processor never asks the cache for a lot size and passes `strategy_obj.lot_size` to the sizer ("the sizer is A09's")
+>>>
+
+@@@ id=ISA-17 | src=ISA CHECK L65 (IS-044) | op=insert_after | scope=ROW:IS-044 | sep=SPACE
+<<<OLD
+Phase 2 input "Never send an order using token 0"
+>>>
+<<<NEW
+(ChatGPT's suggestion, accepted by Rama, L2672)
+>>>
+
+@@@ id=ISA-18 | src=ISA CHECK L77 (IS-051) | op=replace | scope=ROW:IS-051
+<<<OLD
+"which approval reaches the throttle first" depends on how long screening and the other steps took (ET-06, UNKNOWN; owners include
+>>>
+<<<NEW
+"which approval reaches the throttle first" depends on how long screening and the other steps took (ET-06, UNKNOWN; the words are A06's own, in its handoff table to A07, A06 AUDIT L5214, quoted again by A07 RP-04 at A07 AUDIT L3601; ET-06's owners include
+>>>
+
+@@@ id=ISA-19 | src=ISA CHECK L79 (IS-053) | op=replace | scope=ROW:IS-053
+<<<OLD
+the cache contract IC1 to IC15
+>>>
+<<<NEW
+the cache contract IC1, IC3 to IC11 and IC15
+>>>
+
+@@@ id=ISA-20 | src=ISA CHECK L89 (IS-063) | op=insert_after | scope=ROW:IS-063 | sep=NONE
+<<<OLD
+"Atomic operations"
+>>>
+<<<NEW
+; P-11's field also records `adopt_recovery_trade_to_open` (2026-07-02): "Capital is committed by the caller AFTER a True return (exactly-once)"; the reconciler's CHECK1 comments (2026-07-26): the claim "is the IDEMPOTENT step and stays first ... it is the double-release guard"; and FIX-180: the financials make `trades.net_pnl` agree with `fm_ledger` (A03 AUDIT L1718)
+>>>
+
+@@@ id=ISA-21 | src=ISA CHECK L89 (IS-063, Bears on) | op=row_append | scope=ALL | row=IS-063 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-46
+>>>
+
+@@@ id=ISA-22 | src=ISA CHECK L92 (IS-066 (1)) | op=insert_after | scope=ROW:IS-066 | sep=NONE
+<<<OLD
+"against the fund manager's NET-contract text"
+>>>
+<<<NEW
+: the fund manager's own text, `capital/fund_manager.py` L1225 to L1232 (same date and commit, 2026-07-17), "EVERY production caller must pass the REAL costs from the shared CostCalculator", a 0.0 "silently breaks the "pnl_delta is NET" contract"; "neither names or replaces the other" (A04 AUDIT L4816); the code follows the wrapper (ISSUE (minor), L4820)
+>>>
+
+@@@ id=ISA-23 | src=ISA CHECK L92 (IS-066 (2)) | op=insert_after | scope=ROW:IS-066 | sep=SPACE
+<<<OLD
+"Identical cost_calculator applied in both paper and live modes"
+>>>
+<<<NEW
+and P7a (2026-04-17): realized P&L is today's net P&L from closed trades, "Charges deducted from realized_pnl, never from margin" (A04 AUDIT L4928)
+>>>
+
+@@@ id=ISA-24 | src=ISA CHECK L92 (IS-066, States intent?: the qualifier placed after RECORDS A LEGACY SOURCE) | op=replace | scope=ROW:IS-066
+<<<OLD
+| RECORDS A LEGACY SOURCE; LEGACY ATTRIBUTION; PHASE 2 INPUT (not legacy intent) |
+>>>
+<<<NEW
+| RECORDS A LEGACY SOURCE (with a conflict between legacy sources, as A04 recorded it); LEGACY ATTRIBUTION; PHASE 2 INPUT (not legacy intent) |
+>>>
+
+@@@ id=ISA-25 | src=ISA CHECK L93 (IS-067) | op=insert_after | scope=ROW:IS-067 | sep=NONE
+<<<OLD
+a known order type
+>>>
+<<<NEW
+; OA-10's field also records, in A09's file, `orders/price_math.py` L171 (2026-06-15): "Zerodha rejects SL-M orders via the API" (a claim about the broker), and IA-P4-02 (2026-08-01): no order-size ceiling between the sizer and the broker, a ceiling at ZA13 recommended and "Not built" (no decision recorded)
+>>>
+
+@@@ id=ISA-26 | src=ISA CHECK L93 (IS-067, Bears on) | op=row_append | scope=ALL | row=IS-067 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-04, A09-AP-24
+>>>
+
+@@@ id=ISA-27 | src=ISA CHECK L98 (IS-072, Bears on) | op=row_append | scope=ALL | row=IS-072 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-74
+>>>
+
+@@@ id=ISA-28 | src=ISA CHECK L99 (IS-073) | op=insert_after | scope=ROW:IS-073 | sep=NONE
+<<<OLD
+EV6's fields `expected`, `actual`, `delta`
+>>>
+<<<NEW
+, and DH1 and DH2 (`capital/drift_handler.py` L15 to L28): rupees for the escalating sources, while CHECK5 emits share quantities (A01 AUDIT L1578)
+>>>
+
+@@@ id=ISA-29 | src=ISA CHECK L99 (IS-073) | op=insert_after | scope=ROW:IS-073 | sep=NONE
+<<<OLD
+the locked decisions G9 and EV1 to EV6
+>>>
+<<<NEW
+, and DH6 (`capital/drift_handler.py` L45 to L50, 2026-08-01): subscribers swallow their own errors because the bus raises to the publisher (L994)
+>>>
+
+@@@ id=ISA-30 | src=ISA CHECK L99 (IS-073, Bears on) | op=row_append | scope=ALL | row=IS-073 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-74
+>>>
+
+@@@ id=ISA-31 | src=ISA CHECK L100 (IS-074, Bears on) | op=row_append | scope=ALL | row=IS-074 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-74, A09-AP-78
+>>>
+
+@@@ id=ISA-32 | src=ISA CHECK L116 (IS-085) | op=insert_after | scope=ROW:IS-085 | sep=NONE
+<<<OLD
+(CD-20: no such method)
+>>>
+<<<NEW
+; EV-10's other A09 side (STUDY L614: P06-S110, P03-S134): the processor reads the risk engine's private `_one_trade_per_symbol_direction` with a default of False, "the rule's stated default ("DEFAULT OFF", L806)", and `_max_daily`, and imports the fund manager's private intent sets (A06 AUDIT L4688 to L4697); and the processor's SP1, "Pure orchestration; no business logic" (L4686)
+>>>
+
+@@@ id=ISA-33 | src=ISA CHECK L116 (IS-085, Bears on) | op=row_append | scope=ALL | row=IS-085 | cell=4 | sep=,SPACE
+<<<NEW
+A09-AP-36, A09-AP-39, A09-AP-60
+>>>
+
+@@@ id=ISA-34 | src=ISA CHECK L118 (IS-087) | op=insert_after | scope=ROW:IS-087 | sep=NONE
+<<<OLD
+A07-03's Owner field: "A09's governor and capital logic at the interface only"
+>>>
+<<<NEW
+; the batch's third history answer, A07-04 (SL-11, SL-R1): ANSWERED, A, on 24-Nov-2026: the demotion rule meant "the last three consecutive trading sessions" (trading days, not calendar dates), against the code's last three stored rows (L3819, L3820; A07 RTR L590 and L601 count it among Rama's statements of how the legacy system was meant to work); see row RS-38
+>>>
+
+@@@ id=ISA-35 | src=ISA CHECK L118 (IS-087, States intent?) | op=row_append | scope=ALL | row=IS-087 | cell=6 | sep=;SPACE
+<<<NEW
+STATES (Rama; A07-04, the metrics script's window, A07's code)
+>>>
+
+@@@ id=ISA-36 | src=ISA CHECK L130 (IS-099, RE-LABELLED) | op=replace | scope=ROW:IS-099
+<<<OLD
+HISTORICAL CONTEXT (Rama's report of practice, RS-10, not a statement of intended behaviour); LEGACY ATTRIBUTION
+>>>
+<<<NEW
+STATES (Rama; RS-10, the record's account): how the legacy system was operated, an intent source under DOC04 5.1 (OIR L13; A07 IS L813 and A07 RTR L590, L594 count A07 RS-23 among his statements of how the legacy system was meant to work); it states no intended A09 value or behaviour; LEGACY ATTRIBUTION (A02 RS-15)
+>>>
+
+@@@ id=ISA-37 | src=ISA CHECK L131 (IS-100) | op=replace | scope=ROW:IS-100
+<<<OLD
+and Rama states that the first screening decision "was meant to be kept and only the order retried" (RS-08)
+>>>
+<<<NEW
+and Rama states, in the record's account (A07 IS L839, applied to RS-24 at L842: "not his verbatim words"), that the first screening decision "was meant to be kept and only the order retried" (RS-08)
+>>>
+
+@@@ id=ISA-38 | src=ISA CHECK L145 (IC-006) | op=replace | scope=ROW:IC-006
+<<<OLD
+A07 HG-26 ("A09 (the margin)")
+>>>
+<<<NEW
+A07 HG-26 ("A09 (the margin constant)")
+>>>
+
+@@@ id=ISA-39 | src=ISA CHECK L149 (IC-010) | op=insert_after | scope=ROW:IC-010 | sep=NONE
+<<<OLD
+neither replaces the other
+>>>
+<<<NEW
+; CS-07's intended field itself cites the disposition, "STUDY question 14: ANSWERED BY EVIDENCE at its date in the intent-sources file", "with the intent after 01-Aug not established" (A04 AUDIT L3105), so the two A04 records name each other and agree on that limit: an overlap of framings rather than a contradiction, none chosen
+>>>
+
+@@@ id=ISA-40 | src=ISA CHECK L164 (preface (1)) | op=replace | scope=S4
+<<<OLD
+(A07 IS L812)
+>>>
+<<<NEW
+(A07 IS L813)
+>>>
+
+@@@ id=ISA-41 | src=ISA CHECK L164 (preface (2)) | op=insert_after | scope=S4 | sep=NONE
+<<<OLD
+RS-09 (the circuit-proximity check repeated on the fresh price)
+>>>
+<<<NEW
+; A07's records count two further answers among his statements of how the legacy system was meant to work, A07 RS-22 (the V3 gate values exploratory, nothing finally decided; HG-03) and A07-04 (the metrics script's "last three consecutive trading sessions"), which bear on A09 only through the inherited `gate_rr` items (HG-06, HG-07) and the metric populations of A09-AP-90 (RS-37 and RS-38); and A07 RS-23 (RS-10) is such a statement of how the system was operated (A07 IS L813; A07 RTR L590)
+>>>
+
+@@@ id=ISA-42 | src=ISA CHECK L164 (preface: "Only three"); IS lead decision 2 | op=replace | scope=S4
+<<<OLD
+Only three state how the legacy system was meant to work for an A09 subject, all recorded by A07
+>>>
+<<<NEW
+Three bear directly on A09 subjects, stating how the legacy system was meant to work, and two more (RS-37, RS-38) bear at the context only (Claude's decision 2 on the half (a) check); the three are all recorded by A07
+>>>
+
+@@@ id=ISA-43 | src=ISA CHECK L164 (preface: "RS-04 and RS-10 are reports"); IS lead decision 1 | op=replace | scope=S4
+<<<OLD
+RS-04 and RS-10 are reports of facts or practice;
+>>>
+<<<NEW
+RS-04 is a report of facts and RS-10 a statement of how the system was operated (IS-099; the register's reading, OIR L13);
+>>>
+
+@@@ id=ISA-44 | src=ISA CHECK L170 (RS-06; the "Bears on" addition A09-AP-08 not made: IS lead decision 3 leaves it to part PD's AUDIT) | op=insert_after | scope=ROW:RS-06 | sep=SPACE
+<<<OLD
+his stop-loss example is
+>>>
+<<<NEW
+(a strategy YAML gives one stop-loss, while the system trades with another)
+>>>
+
+@@@ id=ISA-45 | src=ISA CHECK L174 (RS-10, RE-LABELLED) | op=replace | scope=ROW:RS-10
+<<<OLD
+report (practice); no legacy intent
+>>>
+<<<NEW
+STATES (Rama; the record's account): how the legacy system was operated, an intent source under DOC04 5.1 (OIR L13: "how it was operated, or what it was meant to do"; A07 IS L813 and A07 RTR L590 count A07 RS-23 among his statements of how the legacy system was meant to work); it states no intended A09 value or behaviour
+>>>
+
+@@@ id=ISA-46 | src=ISA CHECK L177 (RS-13: A03-06 added to the record) | op=row_append | scope=ALL | row=RS-13 | cell=2 | sep=;SPACE
+<<<NEW
+OIR A03-06 (Resolution L824)
+>>>
+
+@@@ id=ISA-47 | src=ISA CHECK L177 (RS-13: A03-06 added to the quotations) | op=row_append | scope=ALL | row=RS-13 | cell=4 | sep=;SPACE
+<<<NEW
+A03-06 (batch 1, 10-Nov-2026): "Write all open & your suggestion accepted" (IS-108)
+>>>
+
+@@@ id=ISA-48 | src=ISA CHECK L177 (RS-13, Bears on) | op=row_append | scope=ALL | row=RS-13 | cell=6 | sep=,SPACE
+<<<NEW
+A09-AP-85, A09-U-29
+>>>
+
+@@@ id=ISA-49 | src=ISA CHECK L183 (RS-19: A02-02 added) | op=row_append | scope=ALL | row=RS-19 | cell=2 | sep=;SPACE
+<<<NEW
+OIR A02-02 (Resolution L479)
+>>>
+
+@@@ id=ISA-50 | src=ISA CHECK L183 (RS-19: A02-02 added) | op=row_append | scope=ALL | row=RS-19 | cell=4 | sep=;SPACE
+<<<NEW
+A02-02 (08-Nov-2026; IS-107): his Phase 2 input in his words, "No Hardcode, No Default, No .py file reading"
+>>>
+
+@@@ id=ISA-51 | src=ISA CHECK L183 (RS-19, Bears on) | op=row_append | scope=ALL | row=RS-19 | cell=6 | sep=,SPACE
+<<<NEW
+A09-AP-92
+>>>
+
+@@@ id=ISA-52 | src=ISA CHECK L196 (RS-32) | op=insert_after | scope=ROW:RS-32 | sep=NONE
+<<<OLD
+"eligible again the instant it is flat"
+>>>
+<<<NEW
+; MASTER_PENDING L373 presents a text as "RAMA'S DECISION, VERBATIM" ("immediately becomes eligible again for every pipeline"), the one legacy text that presents his verbatim words on an A09 rule, which A06 records as "the document's attribution, not a statement recorded by this project" (A06 IS L437, L452)
+>>>
+
+@@@ id=ISA-53 | src=IS lead decision 1 (STATES (Rama) follows OIR L13); ISA CHECK s.10 point (3) | op=replace | scope=S1.3
+<<<OLD
+Rama's own statement to this project of how the legacy system was meant to work (Document 04, section 5.1), as the record gives it; RAMA (STATED).
+>>>
+<<<NEW
+Rama's own statement to this project of how the legacy system was operated or was meant to work (Document 04, section 5.1; the Open Issues Register's reading, OIR L13: "how it was operated, or what it was meant to do"), as the record gives it; a statement of how the system was operated states no intended A09 value unless it says so; RAMA (STATED).
+>>>
+
+@@@ id=ISA-54 | src=ISA CHECK s.9 (draft L309) | op=replace | scope=S5
+<<<OLD
+only RS-07, RS-08 and RS-09 (Rama's answers of 24-Nov-2026) state how the legacy system was meant to work for an A09 subject; every history question put to Rama on an A09 subject was answered OPEN, "not sure", "not recalled" or "does not remember" (RS-12 to RS-19);
+>>>
+<<<NEW
+RS-07, RS-08 and RS-09 (Rama's answers of 24-Nov-2026) state how the legacy system was meant to work for an A09 subject, and two more bear at the context only (RS-37, the V3 gate values exploratory; RS-38, A07-04's ANSWERED window of A07's metrics script); RS-10 (re-labelled) states how the system was operated; every other history question put to Rama on an A09 subject was answered OPEN, "not sure", "not recalled" or "does not remember" (RS-12 to RS-19);
+>>>
+
+@@@ id=ISA-55 | src=ISA CHECK s.9 (draft L314) | op=insert_after | scope=S5 | sep=SPACE
+<<<OLD
+Would settle it: a field-by-field review of the eight AUDITs and their evidence files.
+>>>
+<<<NEW
+The half's check scanned every Open Issues Register field and found A02-02, A03-06, A04-33 and A07-04 bearing on A09 subjects outside the Question fields (IS-104, IS-107, IS-108, RS-38), so the stated limit had an effect.
+>>>
+
+@@@ id=ISA-56 | src=ISA CHECK s.9 (draft L343) | op=replace | scope=S7.2
+<<<OLD
+the only statements of Rama that state intent for an A09 subject are RS-07, RS-08 and RS-09.
+>>>
+<<<NEW
+the statements of Rama that state intent directly for an A09 subject are RS-07, RS-08 and RS-09; RS-37 and RS-38 bear at the context only, and RS-10 states how the system was operated.
+>>>
+
+@@@ id=ISA-57 | src=ISA CHECK s.9 (draft L345) | op=replace | scope=S7.2
+<<<OLD
+the re-anchor's bound, quote age and re-check
+>>>
+<<<NEW
+the re-anchor's bound and quote age
+>>>
+
+@@@ id=ISA-58 | src=ISA CHECK s.9 (draft L345) | op=replace | scope=S7.2
+<<<OLD
+RS-09 (the circuit-proximity check repeated on the fresh price) and RS-08 (a retried order keeps the first screening decision) bear only at the side
+>>>
+<<<NEW
+RS-09 (the circuit-proximity check, not the whole screening, repeated on the fresh price; the record's account) answers RPQ-1, which asked about the re-anchor's fresh price (A07 AUDIT L3850; IS-029, corrected); RS-08 (a retried order keeps the first screening decision) bears only at the side; A07 RS-22 (RS-37) bears on the V3 `gate_rr` values only
+>>>
+
+@@@ id=ISA-59 | src=ISA CHECK s.9 (draft L350) | op=insert_after | scope=S7.2 | sep=SPACE
+<<<OLD
+the shadow engine's role carry legacy sources only.
+>>>
+<<<NEW
+A07-04's answered history (RS-38) states the intended window of A07's metrics script, one of the three populations A09-AP-90 compares; it states nothing about the governor or the allocator.
+>>>
+
+@@@ id=ISA-60 | src=ISA CHECK s.9 (draft L351) | op=replace | scope=S7.2
+<<<OLD
+RS-10 is a report of practice, not intent
+>>>
+<<<NEW
+RS-10 states how the system was operated (an intent source on practice, re-labelled), and no intended value
+>>>
+
+@@@ id=ISA-61 | src=ISA CHECK s.9 (draft L353: A09-AP-46 removed) | op=replace | scope=S7.2
+<<<OLD
+FL A09-AP-45, A09-AP-46, A09-AP-47,
+>>>
+<<<NEW
+FL A09-AP-45, A09-AP-47,
+>>>
+
+@@@ id=ISA-62 | src=ISA CHECK s.9 (draft L353: A09-AP-74 and A09-AP-78 removed) | op=replace | scope=S7.2
+<<<OLD
+LR A09-AP-67, A09-AP-69, A09-AP-74, A09-AP-76, A09-AP-78, A09-AP-79, A09-AP-81;
+>>>
+<<<NEW
+LR A09-AP-67, A09-AP-69, A09-AP-76, A09-AP-79, A09-AP-81;
+>>>
+
+@@@ id=ISA-63 | src=ISA CHECK s.10 (records points: IC-010) | op=replace | scope=S6
+<<<OLD
+IC-010 (A04's answer by evidence to its question 14 against CS-07's conflict; part PS, A09-Q-06)
+>>>
+<<<NEW
+IC-010 (A04's answer by evidence to its question 14 and CS-07's conflict, which cites it: an overlap of framings; part PS, A09-Q-06)
+>>>
+

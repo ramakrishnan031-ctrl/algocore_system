@@ -1,0 +1,178 @@
+@@@ id=FL-M01 | src=CHECK L19 (section 2.7 opening) | op=replace | scope=S2.7
+<<<OLD
+A09-AP-67, A09-AP-68, A09-AP-83 and A09-U-15 (part LR: the replay's scope, the reservation lookup in the replay, the EOD checkpoint under the breach callback's lock, the ledger replay after retention; cited in FL-01, FL-10, FL-16 and FL-28)
+>>>
+<<<NEW
+A09-AP-67, A09-AP-68, A09-AP-83 and A09-U-15 (part LR: the TOP_UP row skipped by the replay, which is the replay side of this part's A09-AP-41 (FL-01; the same finding, P05-S040 and P04-S062, to be counted once at assembly, the A01 AUDIT section 1.6 rule "A finding recorded by two items is counted once; the second item is a pointer"); the replayed RESERVE-only chains against check 7's chain sum; the EOD checkpoint under the breach callback's lock; the ledger runtime contents; cited in FL-01, FL-10, FL-16 and FL-28)
+>>>
+
+@@@ id=FL-M02 | src=CHECK L19 (FL-01 cross-reference) | op=replace | scope=FL-01
+<<<OLD
+part LR (A09-AP-67, A09-AP-68: the replay's scope and lookup)
+>>>
+<<<NEW
+part LR (A09-AP-67: the same finding seen from the replay, to be counted once; A09-AP-68: replayed chains against check 7)
+>>>
+
+@@@ id=FL-M03 | src=CHECK L30 (FL-01 actual behaviour) | op=replace | scope=FL-01
+<<<OLD
+at or below 1.0 the check passes
+>>>
+<<<NEW
+at or below that boundary the check passes
+>>>
+
+@@@ id=FL-M04 | src=CHECK L31, L247 (FL-01 intended behaviour: the L2135 comment, cited with IS-610) | op=insert_after | scope=FL-01 | sep=NONE
+<<<OLD
+they're noted as anomalies but not applied"
+>>>
+<<<NEW
+; the anomaly branch's comment (L2135; IS-610): "RELEASE / RELEASE_USED / etc. on an OPEN trade -- pathological." (it names no TOP_UP row; it bears on reading 2 of condition (d) below)
+>>>
+
+@@@ id=FL-M05 | src=CHECK L64 (FL-04 small omission, offered "may add") | op=insert_after | scope=FL-04 | sep=NONE
+<<<OLD
+omits the `ValueError` for an unknown intent, ledger exceptions and `OverflowError` (CD-531)
+>>>
+<<<NEW
+; P04-S041 also lists a `ZeroDivisionError` for a zero leverage among the exceptions the docstring does not name (unreachable, P04-S018)
+>>>
+
+@@@ id=FL-M06 | src=CHECK L80 (FL-06 KD for part (iv), appended to the record's KD sentence) | op=insert_after | scope=FL-06
+<<<OLD
+(the VO-04 test places the BL-4 and M-C5 conflict here).
+>>>
+<<<NEW
+For part (iv), (a) fails on the fund manager's side: it has no mechanism that selects a terminal trade's committed margin (`release_used` runs only when a closer calls it; the closers are A10's, A11's and A12's), so not given; the restart side (the replay walks OPEN and PARTIAL trades only) is part LR's (P05-S094).
+>>>
+
+@@@ id=FL-M07 | src=CHECK L98 (FL-08: the window, appended to the window sentence; trailing period dropped) | op=insert_after | scope=FL-08 | sep=NONE
+<<<OLD
+that the release would have undone
+>>>
+<<<NEW
+; `commit_adopted_entry` has the same unchecked window between its restore (L1112) and its commit (L1134), the claim guarding only a second commit of the same ID (P04-S139)
+>>>
+
+@@@ id=FL-M08 | src=CHECK L109 (FL-09 corr. 1, part (viii)) | op=replace | scope=FL-09
+<<<OLD
+(viii) not considered (a conflict about adoption; the mechanism works as E4/W10 states)
+>>>
+<<<NEW
+(viii): (a) holds (the NET computation, L1285, and the post-trade check on the summed `pnl_delta`); (b) holds on the single reading (the VO-04 test places the conflict between E4/W10 and decision 01 under (d)); (c) holds (every close); (d) fails (E4/W10, L1234 to L1239, states the outcome); not given
+>>>
+
+@@@ id=FL-M09 | src=CHECK L110 (FL-09 corr. 2, part (i)) | op=replace | scope=FL-09
+<<<OLD
+(i), (ii), (iv): (a) fails (no check exists)
+>>>
+<<<NEW
+(i): (a) holds (the per-bucket guard, L2427 to L2454, which M-C3 says surfaces a wrong-bucket release); (b) holds for a wrong bucket whose `used` covers the released margin (the guard cannot see that case, for certain); (c) fails (no committed route is shown to pass a mismatched intent, P04-S093; an intent for which no validation exists is excluded); (d) not reached; (ii) and (iv): (a) fails (no quantity or plausibility check exists)
+>>>
+
+@@@ id=FL-M10 | src=CHECK L111 (FL-09 corr. 3, the silent fallback) | op=field_append | scope=FL-09 | field=Result and classification
+<<<NEW
+The silent fallback for `trade_id=None`: (a) holds (the fallback's WARNING, L1402 to L1408, is the mechanism that M-C7's "LOGGED so it is never silent" names); (b) holds (with `trade_id=None` the WARNING is skipped, for certain); (c) fails (no caller passes `None`: `orders/order_placer.py` L2457, `orders/order_reconciler.py` L1374 and L2478, `orders/cnc_gtt_monitor.py` L587); not given.
+>>>
+
+@@@ id=FL-M11 | src=CHECK L122 (FL-10 (iii); the draft's parenthesis after "(d) fails" taken with the old text) | op=replace | scope=FL-10
+<<<OLD
+(iii): (a) holds (the reset), (b) fails on the single reading (the mechanism works as `fire_now`'s docstring states, the conflict with FM14 being tested under (d)), (d) fails (`fire_now`'s docstring names the reset within the breach-capable fire)
+>>>
+<<<NEW
+(iii): (a) holds (the reset); (b) holds on the single reading (on the breach route the RESET_PNL row zeroes the day's sum for certain; the VO-04 test places the FM14/`fire_now` conflict under (d)); (c) holds (a close that crosses the limit, at the committed 0.03 and the wired callback); (d) fails (`fire_now`'s docstring, A12's file, names the reset within the emergency fire, L252 to L254); not given
+>>>
+
+@@@ id=FL-M12 | src=CHECK L122 (FL-10 (i), (ii)) | op=insert_after | scope=FL-10 | sep=NONE
+<<<OLD
+and a deadlock is not certain ((b))
+>>>
+<<<NEW
+; (c) and (d) not reached
+>>>
+
+@@@ id=FL-M13 | src=CHECK L147 (FL-13 INTERPRETATION) | op=insert_after | scope=FL-13 | sep=NONE
+<<<OLD
+so "fresh" describes the map, not each entry
+>>>
+<<<NEW
+; a trade with no usable quote since it opened has no entry at all, and the map is still stamped fresh
+>>>
+
+@@@ id=FL-M14 | src=CHECK L148 (FL-13 KD sentence replaced) | op=replace | scope=FL-13
+<<<OLD
+KNOWN DEFECT considered and not given: (a) holds (the stamp); (b) holds (a partial refresh stamps fresh for certain); (c) the case can arise (a symbol without a usable quote), but at the committed switch only the shadow log uses the figure; (d) fails: the reconciler's own comment states the outcome for that entry ("leave last-known", L3674).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) holds (the stamp); (b) holds (a partial refresh stamps the map fresh, for certain); (c) is contested: on reading A (a committed-off switch turned on is within the documented set-up) the case reaches enforcement and (c) holds; on reading B it reaches only the shadow log line and (c) fails for enforcement (the open RT-01 reading of the A08 AUDIT); (d) is contested: on reading 1 (the outcome is the skipped entry's kept value) L3674 states it and (d) fails; on reading 2 (the outcome is a partly stale map reported fresh to an enforcing gate) the module's comment (L418 to L419) and the reconciler's aim (L3680 to L3681) contradict it and no source supports it, so (d) holds. On readings A and 2 together all four conditions would hold; with both conditions contested no KNOWN DEFECT is given and both are flagged for ChatGPT's AUDIT review.
+>>>
+
+@@@ id=FL-M15 | src=CHECK L163 (FL-15 (c)) | op=replace | scope=FL-15
+<<<OLD
+(c) not established: the case needs values other than the committed ones, so it is not shown to arise under the documented set-up
+>>>
+<<<NEW
+(c) is contested: on reading A (a committed-off switch turned on is within the documented set-up; the malformed pair qualifies as an input that the constructor's check exists to reject) (c) holds; on reading B (c) fails; (d) holds (M15 FM16's "validated: == 1 - intraday", FM12 and the docstring's "BOTH active -> the config split" describe a different outcome; the docstring's "Always sums to 1.0 so the FM12 ctor invariant holds" is the one sentence that could be read the other way, as a guarantee that the check always passes). On reading A all four conditions would hold; with (c) contested no KNOWN DEFECT is given, and both outcomes are flagged for ChatGPT's AUDIT review.
+>>>
+
+@@@ id=FL-M16 | src=CHECK L170 (FL-16 (1)) | op=insert_after | scope=FL-16 | sep=NONE
+<<<OLD
+no source states that these sequences survive a stop)
+>>>
+<<<NEW
+; (b) to (d) not reached
+>>>
+
+@@@ id=FL-M17 | src=CHECK L183 (FL-18 boot line) | op=replace | scope=FL-18
+<<<OLD
+FACT (interface): `main.py` calls `initialize` at L2761, before the boot snapshot at L2832
+>>>
+<<<NEW
+FACT (interface): `main.py` calls `initialize` at L2761; before it the live seed calls the fund manager only through `today_realized_pnl_carryover` (`main.py` L2075 to L2078), which skips the guard by design (L1953 to L1954); the components that call the unguarded methods are started after `initialize` (A01's sequencing)
+>>>
+
+@@@ id=FL-M18 | src=CHECK L190 (FL-19 corr. 1: the parenthesis) | op=replace | scope=FL-19
+<<<OLD
+(the later release frees the committed 0.0, M-C7)
+>>>
+<<<NEW
+(for a 0.0 price the later release frees the committed 0.0, M-C7; for a zero quantity the store finds no committed quantity, `core/state_store.py` L2720 to L2721, so the release recomputes a margin that `used` does not hold)
+>>>
+
+@@@ id=FL-M19 | src=CHECK L191 (FL-19 corr. 2; the CHECK's quoted old text paraphrases the draft's (iii), whose clause is replaced) | op=replace | scope=FL-19
+<<<OLD
+the gate's tests `enforced_pnl < 0` and `shadow_pnl < 0` are then false, so the unrealized term drops out of both the enforced and the shadow checks
+>>>
+<<<NEW
+the gate's comparisons with NaN are false (L712, L722): at the committed switch value only the shadow log line is lost; with the switch set to `true` and the map fresh, the enforced figure itself is NaN and the daily-loss check is skipped altogether, the realized loss included (part RE's comparison; a non-committed switch value)
+>>>
+
+@@@ id=FL-M20 | src=CHECK L229 (section 1: RS-04) | op=replace | scope=S1
+<<<OLD
+RS-13 and RS-34
+>>>
+<<<NEW
+RS-04, RS-13 and RS-34
+>>>
+
+@@@ id=FL-M21 | src=CHECK L234 (section 5, A12 row) | op=row_append | scope=S5 | row=A12 ( | cell=2 | sep=;SPACE
+<<<NEW
+(f) whether any close path (CHECK1, CHECK4 or another check) selects a trade recorded CANCELLED or FAILED whose position is held at the broker, so that `release_used` frees its committed margin (A03 R-02 unchanged; FL-06 part (iv))
+>>>
+
+@@@ id=FL-M22 | src=CHECK L238 (section 7) | op=replace | scope=S7
+<<<OLD
+Which reading of condition (d) of the KNOWN DEFECT rule applies in FL-01 (the failed boot, or the skipped TOP_UP row): for ChatGPT's AUDIT review.
+>>>
+<<<NEW
+Which reading applies to the contested KNOWN DEFECT conditions, for ChatGPT's AUDIT review: FL-01 (d) (the failed boot, or the skipped TOP_UP row); FL-03 (d) (the count's undercount, or an admission beyond the cap); FL-13 (c) and FL-15 (c) (whether a committed-off switch turned on is within the documented set-up: the A08 AUDIT's open RT-01 reading) and FL-13 (d) (the kept value of a skipped entry, or a partly stale map reported fresh). On reading 1 of FL-01 and FL-03, on reading A of FL-13 and FL-15 and on reading 2 of FL-13, all four conditions hold, so the KNOWN DEFECT count ranges from 0 to 4 on these readings; no MATCH, ISSUE or UNKNOWN count changes.
+>>>
+
+@@@ id=FL-M23 | src=CHECK L287 (section 6 KNOWN DEFECT row replaced) | op=replace | scope=S6
+<<<OLD
+| KNOWN DEFECT given | 0 | considered and not given in fifteen records: FL-01 ((a), (b) and (c) hold; (d) contested: it holds on reading 1, where the outcome is the failed boot that no source states for a topped-up trade, and fails on reading 2, where the outcome is the skipped TOP_UP row that BL-1 states; flagged for ChatGPT), FL-02 (the release: (a) holds, (b) fails, unwired), FL-03 ((a), (b) and (c) hold; (d) not established on A09's side), FL-04 (point (iii): (a) fails), FL-06 ((a) and (b) hold; (c) not established; (d) fails: BL-4 states the outcome), FL-07 ((a) and (b) hold; (c) not established; (d) fails: H-1 and M-C3 state the violation), FL-08 ((a) holds; (b) fails, unwired), FL-09 ((vii): (a) fails; (v): (a) and (b) hold, (c) fails, no validation existing; (i), (ii), (iv): (a) fails; (vi) as FL-07), FL-10 ((i), (ii), (iv): (a) fails; (iii): (a) holds, (b) fails, (d) fails), FL-12 (the counts: (a) fails; route (f): (a) holds, (b) fails, unwired), FL-13 ((a) and (b) hold; (c): the case arises, but at the committed switch it feeds only the shadow log; (d) fails: "leave last-known" is stated), FL-15 ((a), (b) and (d) hold; (c) not established), FL-16 ((1): (a) fails; (2): (b) fails, unwired), FL-18 ((a) fails), FL-19 ((i): (c) and (d) fail; (ii): (a) fails for zero and negative values, (d) fails for NaN and `None`; (iii): (a) fails); in FL-11 for FM2's check timing ((a) fails); not considered in FL-05, FL-14, FL-17, FL-11's wording points and FL-09 (viii) (wording, inert code or a conflict about adoption, no failing mechanism); not applicable to FL-20 and FL-21 (intent not established, or runtime only) |
+>>>
+<<<NEW
+| KNOWN DEFECT given | 0 | considered and not given in seventeen records: FL-01 ((a), (b) and (c) hold; (d) contested: holds on reading 1, the failed boot, fails on reading 2, the skipped TOP_UP row; flagged), FL-02 (the release: (a) holds, (b) fails, unwired, (c) fails, (d) holds; the key: (a) fails), FL-03 ((a), (b) and (c) hold; (d) contested: holds on reading 1, the count's undercount, not established on reading 2, an admission beyond the cap; flagged), FL-04 ((iii): (a) and (c) fail; (ii): (a) holds, (b) and (c) fail), FL-06 ((i): (a) and (b) hold, (c) not established, (d) fails; (iv): (a) fails), FL-07 ((a) and (b) hold; (c) not established; (d) fails), FL-08 ((a) holds; (b) and (c) fail; (d) holds), FL-09 ((viii): (a), (b) and (c) hold, (d) fails; (vii): (a) fails; (v): (a) and (b) hold, (c) fails; (i): (a) and (b) hold, (c) fails; (ii), (iv): (a) fails; the silent fallback: (a) and (b) hold, (c) fails; (vi) as FL-07), FL-10 ((i), (ii), (iv): (a) fails; (iii): (a), (b) and (c) hold, (d) fails), FL-11 (FM2's check timing and the rollback: (a) fails), FL-12 (the counts: (a) fails; route (f): (a) holds, (b) fails, (c) and (d) hold), FL-13 ((a) and (b) hold; (c) contested on the open RT-01 reading; (d) contested; flagged), FL-14 ((a) holds; (b) and (c) fail, unwired), FL-15 ((a), (b) and (d) hold; (c) contested on the open RT-01 reading; flagged), FL-16 ((1): (a) fails; (2): (a) holds, (b) and (c) fail), FL-18 ((a) fails; (c) not established), FL-19 ((i): (c) and (d) fail; (ii): (a) fails for zero and negative values, (d) fails for NaN, `None` and `+inf`; (iii): (a) fails); not considered in FL-05, FL-17 and FL-11's wording points (2) to (8) (wording or a duplication, no failing mechanism); not applicable to FL-20 and FL-21 |
+>>>
+

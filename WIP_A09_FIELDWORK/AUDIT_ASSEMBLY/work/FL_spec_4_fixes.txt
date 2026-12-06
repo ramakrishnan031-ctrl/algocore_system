@@ -1,0 +1,66 @@
+@@@ id=FL-T01 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=FL-01
+<<<OLD
+"a carried delivery with swept cash does not kill the boot"
+>>>
+<<<NEW
+`test_a_carried_delivery_with_swept_cash_does_not_kill_the_boot`
+>>>
+
+@@@ id=FL-T02 | src=CROSSCHECK D1.26 (point 13: test name in code form) | op=replace | scope=FL-07
+<<<OLD
+"commit higher fill price deducts deficit from available"
+>>>
+<<<NEW
+`test_commit_higher_fill_price_deducts_deficit_from_available`
+>>>
+
+@@@ id=FL-F01 | src=FL lead decision 3; CROSSCHECK A1 (A09-AP-67 counted once, in FL-01; LR-19 the pointer) | op=replace | scope=S2.7
+<<<OLD
+to be counted once at assembly, the A01 AUDIT section 1.6 rule
+>>>
+<<<NEW
+counted once, in FL-01, part LR disposing of A09-AP-67 by its pointer LR-19 (FL lead decision 3), the A01 AUDIT section 1.6 rule
+>>>
+
+@@@ id=FL-F02 | src=FL lead decision 3 (consequential) | op=replace | scope=FL-01
+<<<OLD
+(A09-AP-67: the same finding seen from the replay, to be counted once;
+>>>
+<<<NEW
+(A09-AP-67: the same finding seen from the replay, counted once here, LR-19 being part LR's pointer;
+>>>
+
+@@@ id=FL-F03 | src=CROSSCHECK D1.18 (section 6 KD row: FL-16 point (2) on two routes) | op=replace | scope=S6
+<<<OLD
+FL-16 ((1): (a) fails; (2): (a) holds, (b) and (c) fail)
+>>>
+<<<NEW
+FL-16 ((1): (a) fails; (2) on the recovery's route: (a) holds, (b) and (c) fail; on the placer's route: (a) and (b) hold, (c) not established, (d) not tested)
+>>>
+
+@@@ id=FL-F04 | src=FL CHECK s.7 (summary of the check) | op=replace | scope=S6
+<<<OLD
+- **Records:** 33 IDs, FL-01 to FL-33; none withdrawn. Counted by script
+>>>
+<<<NEW
+- **Records:** 33 IDs, FL-01 to FL-33; none withdrawn; none added in the check. Checked 02-Dec-2026: no result changed; seventeen records corrected (FL-01 to FL-04, FL-06, FL-08 to FL-16, FL-18, FL-19, FL-28) and sixteen confirmed; the KNOWN DEFECT statements completed or aligned with the VO-04 test in eleven records, and four conditions found contested (FL-01 (d), FL-03 (d), FL-13 (c) and (d), FL-15 (c)), both outcomes stated and none given; sections 1, 2, 5, 6 and 7 corrected (the corrections are made in place in the records; the check log is working material, not kept: D-17). At assembly (the lead's decisions on the cross-part check): FL-16 point (2)'s reach through the placer, FL-17's owner, FL-10's EOD checkpoint, FL-19 part (iii)'s infinite case, FL-22's runtime wording, the FIX-069 order (section 1, FL-24, the A06 row) and cross-references (FL-01, FL-27, FL-30). Counted by script
+>>>
+
+@@@ id=FL-F05 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+— WRITER DRAFT
+
+>>>
+<<<NEW
+— CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=FL-F06 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part FL), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part FL with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

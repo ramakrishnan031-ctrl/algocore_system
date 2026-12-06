@@ -1,0 +1,127 @@
+@@@ id=FL-A001 | src=CHECK L30 | op=replace | scope=FL-01
+<<<OLD
+the end-of-replay check fails for any top-up above 1.0 rupee
+>>>
+<<<NEW
+the end-of-replay check fails for any top-up whose offset, after the check's two-decimal rounding, exceeds 1.0 rupee (from about 1.005 rupees)
+>>>
+
+@@@ id=FL-A002 | src=CHECK L30 | op=replace | scope=FL-01
+<<<OLD
+Above the 1.0 tolerance the end check raises
+>>>
+<<<NEW
+Above the 1.0 tolerance, after both sides are rounded to two decimals (`capital/invariant.py` L185 to L189), the end check raises
+>>>
+
+@@@ id=FL-A003 | src=CHECK L30 | op=replace | scope=FL-01
+<<<OLD
+for a top-up above 1.0 the replayed partitions exceed `_total` by the top-up for certain and the check raises
+>>>
+<<<NEW
+for a top-up whose rounded offset exceeds 1.0 (from about 1.005 rupees) the replayed partitions exceed `_total` by the top-up and the check raises, for certain
+>>>
+
+@@@ id=FL-A004 | src=CHECK L30 | op=replace | scope=FL-01
+<<<OLD
+a top-up of 1.0 rupee or less passes the check
+>>>
+<<<NEW
+a top-up whose rounded offset does not exceed 1.0 rupee passes the check
+>>>
+
+@@@ id=FL-A005 | src=CHECK L44 | op=replace | scope=FL-02
+<<<OLD
+KNOWN DEFECT considered and not given: for the release, (a) holds (`release_slm_buffer` is the mechanism) and (b) fails, the mechanism being unwired (no caller); the levy works as FIX-090 states.
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: for the release, (a) holds (`release_slm_buffer` is the mechanism); (b) fails on the single reading (unwired: no non-test caller, P04-S051); (c) fails (its case, an accepted SL-M order, cannot arise at the baseline: every stop leg is placed as SL, P0, PM L171 to L172); (d) holds for the held buffer (no source found states that the buffer is to be held until the commit or the release; the later audits record it as fact, CONTEXT). For the key, (a) fails (no code passes or reads `slm_margin_buffer_pct`; A02 K-08). The levy works as FIX-090 states (MATCH part); the top-up's computation is A10's.
+>>>
+
+@@@ id=FL-A006 | src=CHECK L53 | op=replace | scope=FL-03
+<<<OLD
+(d) is not established on A09's side: whether the undercount ends in more positions than the cap allows depends on A06's steps between the second reservation and its placement (the throttle may refuse that candidate), so an outcome contradicting H-7 is not shown.
+>>>
+<<<NEW
+(d) is contested: on reading 1 (the outcome is the count's undercount, the fund manager's own mechanism) every source found (H-7 L1579 to L1587; FIX-185 RENG L591 to L597) is contradicted and none supports the dropped tag, so (d) holds; on reading 2 (the outcome is an admission beyond the cap) the result runs through A06's steps after the second reservation (the alert, the late checks, the entry throttle), so (d) is not established on A09's side. With (d) contested, no KNOWN DEFECT is given; both outcomes are flagged for ChatGPT's AUDIT review.
+>>>
+
+@@@ id=FL-A007 | src=CHECK L63 | op=replace | scope=FL-04
+<<<OLD
+KNOWN DEFECT considered and not given: for (iii), (a) fails (no positivity or range mechanism exists); (ii) has no failing mechanism (dead handlers); (i) not considered (wording).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: for (iii), (a) fails (no positivity, whole-number or range mechanism exists), (c) fails as well (no source states a sign or range rule for `reserve`, and no call site produces such inputs at the committed files), (b) and (d) not reached; for (ii), (a) holds (the `except TypeError` and the callers' `except BrokerError` are handlers), (b) fails on the single reading (neither can run: no input that passes L543 raises `TypeError`, and `reserve` raises no `BrokerError`, so both are in effect unwired), (c) fails (no source says `reserve` raises either); (i) not considered (wording).
+>>>
+
+@@@ id=FL-A008 | src=CHECK L97 | op=replace | scope=FL-08
+<<<OLD
+KNOWN DEFECT considered and not given: (a) holds (the methods); (b) fails on the single reading: the mechanisms are unwired at the baseline.
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) holds (the methods); (b) fails on the single reading (unwired at the baseline, A04 CS-08); (c) fails (the cases cannot arise under the documented set-up, the recovery never running); (d) holds for the released-reservation case (the `True` return and the second RELEASE row contradict the docstring's "Idempotent — returns False" and "the ledger balances once", and no source supports them).
+>>>
+
+@@@ id=FL-A009 | src=CHECK L132 | op=replace | scope=FL-11
+<<<OLD
+KNOWN DEFECT not considered (wording and design history), except for FM2's check timing: (a) fails (no mechanism checks before the commit).
+>>>
+<<<NEW
+KNOWN DEFECT not considered for the wording and design-history points (2) to (8); for FM2's check timing and the rollback that SPEC, M15 FM11's context and the exception's docstring state, (a) fails (no mechanism checks before the ledger commit and none rolls back), (b) to (d) not reached.
+>>>
+
+@@@ id=FL-A010 | src=CHECK L140 | op=replace | scope=FL-12
+<<<OLD
+for route (f), (a) holds (the recovery) and (b) fails on the single reading (the mechanism is unwired at the baseline, A04 CS-08).
+>>>
+<<<NEW
+for route (f), (a) holds (the recovery); (b) fails on the single reading (unwired at the baseline, A04 CS-08); (c) holds (the A-2 comment, PROC L1465 to L1477, names the recovery as the sole owner, and a placement timeout is a documented case); (d) holds (no source found accepts a record held with no owner); not given ((b) fails). For the counts, (d) would fail as well: OP-LM2 states that no reclaim exists.
+>>>
+
+@@@ id=FL-A011 | src=CHECK L155 | op=replace | scope=FL-14
+<<<OLD
+KNOWN DEFECT not considered (no mechanism runs).
+>>>
+<<<NEW
+KNOWN DEFECT considered and not given: (a) holds (each method is a mechanism); (b) fails on the single reading (unwired: no non-test caller); (c) fails (no route reaches them at the baseline); (d) not reached.
+>>>
+
+@@@ id=FL-A012 | src=CHECK L170 | op=replace | scope=FL-16
+<<<OLD
+(2): (b) fails on the single reading (unwired).
+>>>
+<<<NEW
+(2): (a) holds (the replay accepts a RESERVE-only chain and the recovery commits after its adopt); (b) fails on the single reading (the recovery is unwired at the baseline, A04 CS-08); (c) fails (the case cannot arise under the documented set-up); (d) not reached.
+>>>
+
+@@@ id=FL-A013 | src=CHECK L183 | op=replace | scope=FL-18
+<<<OLD
+`main.py` L2761, L2832
+>>>
+<<<NEW
+`main.py` L2075 to L2078, L2761
+>>>
+
+@@@ id=FL-A014 | src=CHECK L220 | op=replace | scope=FL-23
+<<<OLD
+the restore returns `None` with a CRITICAL log
+>>>
+<<<NEW
+the restore helper returns `None`, which `commit_adopted_entry` logs CRITICAL (L1113 to L1117) and the two other adopted-entry methods turn into `False` without a log (unreached under the `main.py` wiring)
+>>>
+
+@@@ id=FL-A015 | src=CHECK L228 | op=replace | scope=FL-23
+<<<OLD
+24
+>>>
+<<<NEW
+21
+>>>
+
+@@@ id=FL-A016 | src=CHECK L246 | op=replace | scope=ALL
+<<<OLD
+(h) at a restart every record of a trade not OPEN or PARTIAL leaves memory (A06 EV-08; P04-S102)
+>>>
+<<<NEW
+and, ending every such hold, (h) at a restart every record of a trade not OPEN or PARTIAL leaves memory while its RESERVE row keeps no closing row (A06 EV-08; P04-S102)
+>>>

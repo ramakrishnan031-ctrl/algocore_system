@@ -1,0 +1,274 @@
+@@@ id=FL-D01 | src=CROSSCHECK D1.3 (FL-10 part (i): the EOD checkpoint's wait) | op=insert_after | scope=FL-10 | sep=NONE
+<<<OLD
+holds the lock through the broker cancels and exits, the notifier's send and FIX-063's 2-second sleep
+>>>
+<<<NEW
+, and the EOD sequence's step 5c TRUNCATE checkpoint (`orders/eod_squareoff.py` L499 to L510, A12's call site; A03's `checkpoint()`), which can wait up to the busy timeout of 30 seconds under the same lock (A03 D-14, INTERPRETATION there; LR-20)
+>>>
+
+@@@ id=FL-D02 | src=CROSSCHECK D1.3 (FL-10 cross-reference) | op=field_append | scope=FL-10 | field=Cross-reference
+<<<NEW
+A03 D-14 (unchanged); LR-20.
+>>>
+
+@@@ id=FL-D03 | src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site recorded in LR-37) | op=replace | scope=ROW:FL-30
+<<<OLD
+is the replay's (L2066; part LR's), the item part PS's
+>>>
+<<<NEW
+is the replay's (L2066), recorded in LR-37 (part LR's mechanism; the cross-part check), the item part PS's
+>>>
+
+@@@ id=FL-D03b | src=CROSSCHECK D1.4 (section 2.7 mention of the same site) | op=replace | scope=S2.7
+<<<OLD
+the fund manager's site is the replay's, LR's; cited in FL-30
+>>>
+<<<NEW
+the fund manager's site is the replay's, recorded in LR-37 (the cross-part check); cited in FL-30
+>>>
+
+@@@ id=FL-D04 | src=CROSSCHECK D1.5 (A4: FL-01, IC-541's two texts and LR-09's later rule) | op=insert_after | scope=FL-01 | sep=NONE
+<<<OLD
+Y BL-1's "ONLY RESERVE and COMMIT"; neither names the other
+>>>
+<<<NEW
+ (for the replay's scope the later DBREF rule and `main.py` comment of 04-Aug-2026 replace BL-5: LR-09)
+>>>
+
+@@@ id=FL-D05 | src=CROSSCHECK D1.12 (A10: FL-22 runtime phrase) | op=replace | scope=FL-22
+<<<OLD
+(reached in production from the placer's drift check, `orders/order_placer.py` L1230)
+>>>
+<<<NEW
+(reached under the `main.py` wiring from the placer's drift check (`orders/order_placer.py` L1230); whether it ran in production is UNKNOWN / NOT ESTABLISHED (FL-21))
+>>>
+
+@@@ id=FL-D06 | src=CROSSCHECK D1.14 (point 2 (a): FL section 1, the FIX-069 order) | op=replace | scope=S1
+<<<OLD
+the FIX-069 re-queue, which releases and later reserves again for the same signal
+>>>
+<<<NEW
+the FIX-069 re-queue, which puts the signal on the queue (L1520) before it releases the attempt's reservation (L1521 to L1524), the order being A06's, handed off, and the retry reserves again for the same signal
+>>>
+
+@@@ id=FL-D07 | src=CROSSCHECK D1.14 (FL-24 cross-reference) | op=row_append | scope=S4 | row=FL-24 | cell=6 | sep=;SPACE
+<<<NEW
+the re-queue puts the signal on the queue (L1520) before it releases the attempt's reservation (L1521 to L1524); the order is A06's, handed off (the cross-part check)
+>>>
+
+@@@ id=FL-D08 | src=CROSSCHECK D1.19 (point 6: FL-17 owner field) | op=replace | scope=FL-17
+<<<OLD
+A06 (the private import and its fallback), handed off (section 5)
+>>>
+<<<NEW
+A09 (the private import inside `_pipeline_for_intent` and its fallback: the rule's decision content, D-44 P1, L782 to L865; the fallback's account-wide scope is RE-26's MATCH, cited)
+>>>
+
+@@@ id=FL-D09 | src=CROSSCHECK D1.19 (A06 row drops the fallback; letters re-ordered) and D1.14 (A06 row adds the FIX-069 order) | op=replace | scope=S5
+<<<OLD
+(a) the private import of the fund manager's intent sets inside a `try` that returns `None` on any exception (`signals/signal_processor.py` L782 to L800); (b) the `except BrokerError` branches around `reserve` (L1332 to L1335, L2162 to L2165, L2494 to L2497) cannot be reached; (c) the reservation precedes the trade row outside `portfolio_lock` (L1346 onward), the window in which a topped-up record's missing tag lets the per-strategy cap undercount; (d) EV-03, EV-04
+>>>
+<<<NEW
+(a) the `except BrokerError` branches around `reserve` (`signals/signal_processor.py` L1332 to L1335, L2162 to L2165, L2494 to L2497) cannot be reached; (b) the reservation precedes the trade row outside `portfolio_lock` (L1346 onward), the window in which a topped-up record's missing tag lets the per-strategy cap undercount; (c) the FIX-069 re-queue's order, put before release (`signals/signal_processor.py` L1520 to L1524): whether a retried signal can size or reserve while the first attempt's reservation is still held (FL-24); (d) EV-03, EV-04
+>>>
+
+@@@ id=FL-D10 | src=CROSSCHECK D1.19 (A06 row records: FL-17 no longer handed off to A06) | op=replace | scope=S5
+<<<OLD
+| FL-03, FL-04, FL-12, FL-17, FL-24 |
+>>>
+<<<NEW
+| FL-03, FL-04, FL-12, FL-24 |
+>>>
+
+@@@ id=FL-D11 | src=CROSSCHECK D1.16 (point 3: FL-19 part (iii) adds the infinite case) | op=insert_after | scope=FL-19 | sep=NONE
+<<<OLD
+(part RE's comparison; a non-committed switch value)
+>>>
+<<<NEW
+; an infinite LTP passing the same guard takes the same route (INTERPRETATION, L700, L722): with the switch on, `+inf` skips the check as NaN does and `-inf` rejects every entry (`abs(-inf) >= limit`); at the committed switch only the shadow line changes (the cross-part check)
+>>>
+
+@@@ id=FL-D12 | src=CROSSCHECK D1.18 (point 5 (i): FL-16 point (2)'s reach) | op=replace | scope=FL-16
+<<<OLD
+under the `main.py` wiring the recovery never runs (A04 CS-08), so case (2) cannot arise at the baseline
+>>>
+<<<NEW
+under the `main.py` wiring the recovery never runs (A04 CS-08), so the recovery's route cannot arise at the baseline; the same end state arises through the placer's route when `commit_to_used` fails before its COMMIT row (BL-4's hard kill; the fill recorded and the trade set OPEN all the same, `orders/order_placer.py` L2117 to L2150, `orders/order_manager.py` L401 to L421), whose replay is LR-05's (cited) and whose later close is this point's mechanism; whether it occurred is UNKNOWN / NOT ESTABLISHED (A09-U-15)
+>>>
+
+@@@ id=FL-D13 | src=CROSSCHECK D1.18 (point 5 (ii): severity of point (2)) | op=replace | scope=FL-16
+<<<OLD
+point (2) is unreached at the baseline.
+>>>
+<<<NEW
+point (2) has no severity word: it needs a commit failure and a restart at the committed wiring, runtime conditions (not latent), and the close can hard-kill or take margin from other trades (not minor) (the cross-part check).
+>>>
+
+@@@ id=FL-D14 | src=CROSSCHECK D1.18 (point 5 (iii): KD for point (2); merges the part check's text for the recovery's route) | op=replace | scope=FL-16
+<<<OLD
+(2): (a) holds (the replay accepts a RESERVE-only chain and the recovery commits after its adopt); (b) fails on the single reading (the recovery is unwired at the baseline, A04 CS-08); (c) fails (the case cannot arise under the documented set-up); (d) not reached.
+>>>
+<<<NEW
+(2): on the recovery's route, (a) holds (the replay accepts a RESERVE-only chain and the recovery commits after its adopt), (b) fails on the single reading (the recovery is unwired at the baseline, A04 CS-08), (c) fails (that route cannot arise under the documented set-up) and (d) is not reached; on the placer's route (the cross-part check), (a) holds (the recompute fallback is the mechanism for a release with no COMMIT row), (b) holds (it deducts a margin that `used` never received, for certain), (c) not established (whether a commit fails is runtime, as LR-05 tests the same premise), (d) not tested: not given.
+>>>
+
+@@@ id=FL-D15 | src=CROSSCHECK D1.18 (point 5 (iv): severity field) | op=field_append | scope=FL-16 | field=Severity or impact where established
+<<<NEW
+For point (2) on the placer's route, whether a commit failed before its COMMIT row and the trade was later closed after a restart is UNKNOWN / NOT ESTABLISHED (A09-U-15; LR-05).
+>>>
+
+@@@ id=FL-D16 | src=CROSSCHECK D1.18 (point 5 (iv): section 5, A10 row) | op=row_append | scope=S5 | row=A10 ( | cell=2 | sep=;SPACE
+<<<NEW
+(i) when `commit_to_used` fails before its COMMIT row, BL-4's hard kill re-raises and the entry-fill handler records the fill and sets the trade OPEN all the same (`orders/order_placer.py` L2117 to L2150; `orders/order_manager.py` L401 to L421), the route by which FL-16 point (2)'s end state arises (the replay's side is LR-05's)
+>>>
+
+@@@ id=FL-D16b | src=consequential: A10 records + FL-16 | op=replace | scope=S5
+<<<OLD
+| FL-01, FL-02, FL-06, FL-07, FL-09, FL-10, FL-11, FL-25 |
+>>>
+<<<NEW
+| FL-01, FL-02, FL-06, FL-07, FL-09, FL-10, FL-11, FL-16, FL-25 |
+>>>
+
+@@@ id=FL-D17 | src=CROSSCHECK D1.18 (point 5 (iv): section 5, A12 row) | op=row_append | scope=S5 | row=A12 ( | cell=2 | sep=;SPACE
+<<<NEW
+(g) the later close of a trade whose commit failed before its COMMIT row: `release_used` finds no COMMIT row and takes the recompute fallback, deducting a margin that `used` never received (FL-16 point (2))
+>>>
+
+@@@ id=FL-D18 | src=CROSSCHECK D1.18 (point 5 (iv): section 7) | op=insert_after | scope=S7 | sep=NONE
+<<<OLD
+whether the recompute fallback was taken
+>>>
+<<<NEW
+, including on a trade whose commit failed before its COMMIT row (FL-16 point (2); LR-05)
+>>>
+
+@@@ id=FL-D19 | src=CROSSCHECK D1.24 (point 11: A04 CG-08 and CG-22) | op=row_append | scope=S4 | row=FL-27 | cell=6 | sep=;SPACE
+<<<NEW
+A04 CG-08 (CHECK4 charges a full round trip per partial slice; context only, A04's record unchanged): `release_used` books the NET P&L it is given, so an over-stated cost lowers the booked P&L and the day's realized figure that both daily-loss checks read (INTERPRETATION; the amount is A12's and A04's); A04 CG-22 (the normal exit path's use of the cost breakdown; context only) (the cross-part check)
+>>>
+
+@@@ id=FL-S01 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 | 
+>>>
+<<<NEW
+
+| IS-681 | 
+>>>
+
+@@@ id=FL-S02 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 | 
+>>>
+<<<NEW
+
+| IS-682 | 
+>>>
+
+@@@ id=FL-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 | 
+>>>
+<<<NEW
+
+| IS-674 (L115, L121 to L124), IS-683 (the rest), IS-698 (L2093) | 
+>>>
+
+@@@ id=FL-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 | 
+>>>
+<<<NEW
+
+| IS-684 | 
+>>>
+
+@@@ id=FL-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 | 
+>>>
+<<<NEW
+
+| IS-685 | 
+>>>
+
+@@@ id=FL-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 | 
+>>>
+<<<NEW
+
+| IS-686 | 
+>>>
+
+@@@ id=FL-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 7 | 
+>>>
+<<<NEW
+
+| IS-687 | 
+>>>
+
+@@@ id=FL-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 8 | 
+>>>
+<<<NEW
+
+| IS-688 | 
+>>>
+
+@@@ id=FL-S09 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 9 | 
+>>>
+<<<NEW
+
+| IS-689 | 
+>>>
+
+@@@ id=FL-S10 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 10 | 
+>>>
+<<<NEW
+
+| — (cited by record ID: A04 CS-08) | 
+>>>
+
+@@@ id=FL-S11 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=FL-S12 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+are in section 9.
+>>>
+<<<NEW
+are in section 9 (IS-681 to IS-689, with IS-674 and IS-698 for parts of row 3; row 10 is A04 CS-08, cited by its ID).
+>>>
+
+@@@ id=FL-D20 | src=CROSSCHECK D1.26 (point 13, rendering 6: M15 L179 quoted as written) | op=replace | scope=S5
+<<<OLD
+M15 FM16's "positional == 1 - intraday"
+>>>
+<<<NEW
+M15 FM16's "positional_bucket_pct: float (validated: == 1 - intraday)" (M15 L179)
+>>>
+

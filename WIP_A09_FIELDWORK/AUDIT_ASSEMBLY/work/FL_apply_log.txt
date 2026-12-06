@@ -1,0 +1,83 @@
+OK   FL-A001 op=replace scope=ALL src=CHECK L30
+OK   FL-A002 op=replace scope=ALL src=CHECK L30
+OK   FL-A003 op=replace scope=ALL src=CHECK L30
+OK   FL-A004 op=replace scope=ALL src=CHECK L30
+OK   FL-A005 op=replace scope=ALL src=CHECK L44
+OK   FL-A006 op=replace scope=ALL src=CHECK L53
+OK   FL-A007 op=replace scope=ALL src=CHECK L63
+OK   FL-A008 op=replace scope=ALL src=CHECK L97
+OK   FL-A009 op=replace scope=ALL src=CHECK L132
+OK   FL-A010 op=replace scope=ALL src=CHECK L140
+OK   FL-A011 op=replace scope=ALL src=CHECK L155
+OK   FL-A012 op=replace scope=ALL src=CHECK L170
+OK   FL-A013 op=replace scope=ALL src=CHECK L183
+OK   FL-A014 op=replace scope=ROW:FL-28 src=CHECK L220 (FL-28; the phrase also stands in section 2, row L79: scoped to the FL-28 row the CHECK names)
+OK   FL-A015a op=replace scope=S1 src=CHECK L228 (section 1: 24 -> 21 `_fm.release(` calls, first place)
+OK   FL-A015b op=replace scope=S1 src=CHECK L228 (section 1: second place)
+OK   FL-A016 op=replace scope=ALL src=CHECK L246
+OK   FL-M01 op=replace scope=S2.7 src=CHECK L19 (section 2.7 opening)
+OK   FL-M02 op=replace scope=FL-01 src=CHECK L19 (FL-01 cross-reference)
+OK   FL-M03 op=replace scope=FL-01 src=CHECK L30 (FL-01 actual behaviour)
+OK   FL-M04 op=insert_after scope=FL-01 src=CHECK L31, L247 (FL-01 intended behaviour: the L2135 comment, cited with IS-610)
+OK   FL-M05 op=insert_after scope=FL-04 src=CHECK L64 (FL-04 small omission, offered "may add")
+OK   FL-M06 op=insert_after scope=FL-06 src=CHECK L80 (FL-06 KD for part (iv), appended to the record's KD sentence)
+OK   FL-M07 op=insert_after scope=FL-08 src=CHECK L98 (FL-08: the window, appended to the window sentence; trailing period dropped)
+OK   FL-M08 op=replace scope=FL-09 src=CHECK L109 (FL-09 corr. 1, part (viii))
+OK   FL-M09 op=replace scope=FL-09 src=CHECK L110 (FL-09 corr. 2, part (i))
+OK   FL-M10 op=field_append scope=FL-09 src=CHECK L111 (FL-09 corr. 3, the silent fallback)
+OK   FL-M11 op=replace scope=FL-10 src=CHECK L122 (FL-10 (iii); the draft's parenthesis after "(d) fails" taken with the old text)
+OK   FL-M12 op=insert_after scope=FL-10 src=CHECK L122 (FL-10 (i), (ii))
+OK   FL-M13 op=insert_after scope=FL-13 src=CHECK L147 (FL-13 INTERPRETATION)
+OK   FL-M14 op=replace scope=FL-13 src=CHECK L148 (FL-13 KD sentence replaced)
+OK   FL-M15 op=replace scope=FL-15 src=CHECK L163 (FL-15 (c))
+OK   FL-M16 op=insert_after scope=FL-16 src=CHECK L170 (FL-16 (1))
+OK   FL-M17 op=replace scope=FL-18 src=CHECK L183 (FL-18 boot line)
+OK   FL-M18 op=replace scope=FL-19 src=CHECK L190 (FL-19 corr. 1: the parenthesis)
+OK   FL-M19 op=replace scope=FL-19 src=CHECK L191 (FL-19 corr. 2; the CHECK's quoted old text paraphrases the draft's (iii), whose clause is replaced)
+OK   FL-M20 op=replace scope=S1 src=CHECK L229 (section 1: RS-04)
+OK   FL-M21 op=row_append scope=S5 src=CHECK L234 (section 5, A12 row)
+OK   FL-M22 op=replace scope=S7 src=CHECK L238 (section 7)
+OK   FL-M23 op=replace scope=S6 src=CHECK L287 (section 6 KNOWN DEFECT row replaced)
+OK   FL-D01 op=insert_after scope=FL-10 src=CROSSCHECK D1.3 (FL-10 part (i): the EOD checkpoint's wait)
+OK   FL-D02 op=field_append scope=FL-10 src=CROSSCHECK D1.3 (FL-10 cross-reference)
+OK   FL-D03 op=replace scope=ROW:FL-30 src=CROSSCHECK D1.4 (A1: A01 M-28's fund-manager site recorded in LR-37)
+OK   FL-D03b op=replace scope=S2.7 src=CROSSCHECK D1.4 (section 2.7 mention of the same site)
+OK   FL-D04 op=insert_after scope=FL-01 src=CROSSCHECK D1.5 (A4: FL-01, IC-541's two texts and LR-09's later rule)
+OK   FL-D05 op=replace scope=FL-22 src=CROSSCHECK D1.12 (A10: FL-22 runtime phrase)
+OK   FL-D06 op=replace scope=S1 src=CROSSCHECK D1.14 (point 2 (a): FL section 1, the FIX-069 order)
+OK   FL-D07 op=row_append scope=S4 src=CROSSCHECK D1.14 (FL-24 cross-reference)
+OK   FL-D08 op=replace scope=FL-17 src=CROSSCHECK D1.19 (point 6: FL-17 owner field)
+OK   FL-D09 op=replace scope=S5 src=CROSSCHECK D1.19 (A06 row drops the fallback; letters re-ordered) and D1.14 (A06 row adds the FIX-069 order)
+OK   FL-D10 op=replace scope=S5 src=CROSSCHECK D1.19 (A06 row records: FL-17 no longer handed off to A06)
+OK   FL-D11 op=insert_after scope=FL-19 src=CROSSCHECK D1.16 (point 3: FL-19 part (iii) adds the infinite case)
+OK   FL-D12 op=replace scope=FL-16 src=CROSSCHECK D1.18 (point 5 (i): FL-16 point (2)'s reach)
+OK   FL-D13 op=replace scope=FL-16 src=CROSSCHECK D1.18 (point 5 (ii): severity of point (2))
+OK   FL-D14 op=replace scope=FL-16 src=CROSSCHECK D1.18 (point 5 (iii): KD for point (2); merges the part check's text for the recovery's route)
+OK   FL-D15 op=field_append scope=FL-16 src=CROSSCHECK D1.18 (point 5 (iv): severity field)
+OK   FL-D16 op=row_append scope=S5 src=CROSSCHECK D1.18 (point 5 (iv): section 5, A10 row)
+OK   FL-D16b op=replace scope=S5 src=consequential: A10 records + FL-16
+OK   FL-D17 op=row_append scope=S5 src=CROSSCHECK D1.18 (point 5 (iv): section 5, A12 row)
+OK   FL-D18 op=insert_after scope=S7 src=CROSSCHECK D1.18 (point 5 (iv): section 7)
+OK   FL-D19 op=row_append scope=S4 src=CROSSCHECK D1.24 (point 11: A04 CG-08 and CG-22)
+OK   FL-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S09 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S10 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   FL-S11 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   FL-S12 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   FL-D20 op=replace scope=S5 src=CROSSCHECK D1.26 (point 13, rendering 6: M15 L179 quoted as written)
+OK   FL-T01 op=replace scope=FL-01 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   FL-T02 op=replace scope=FL-07 src=CROSSCHECK D1.26 (point 13: test name in code form)
+OK   FL-F01 op=replace scope=S2.7 src=FL lead decision 3; CROSSCHECK A1 (A09-AP-67 counted once, in FL-01; LR-19 the pointer)
+OK   FL-F02 op=replace scope=FL-01 src=FL lead decision 3 (consequential)
+OK   FL-F03 op=replace scope=S6 src=CROSSCHECK D1.18 (section 6 KD row: FL-16 point (2) on two routes)
+OK   FL-F04 op=replace scope=S6 src=FL CHECK s.7 (summary of the check)
+OK   FL-F05 op=replace scope=ALL src=assembly working-file header
+OK   FL-F06 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 82 FAIL 0

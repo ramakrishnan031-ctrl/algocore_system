@@ -281,3 +281,33 @@ cells from reading as still open. Claude may drop or reword it.
 6. **F1, precision applied, for confirmation:** the RE-16 row says the counts are returned in `ApprovalResult.snapshot` (the database
    counts, RE-01 point 16) and the cap verdict in `approved`, `failed_check` and `reason`.
 7. **Final pass:** the review's accepted points A to H recorded in sections 1.9 and 19.2 (may be dropped or reworded).
+
+# Part 2
+
+**Role:** REV1-PART2 (read-only helper; Claude decides). **Brief:** `AUDIT_REV1/BRIEF_REV1_PART2.md` (Claude's lead decisions D1 to D5,
+06-Dec-2026 16:55 IST). **File changed:** `AUDIT_REV1/A09_AUDIT_2026-12-06.md` only (the intent-sources file needed no change: no
+number or row changes in part 2). **Baselines read:** legacy clone `970aabf3c78d777d9d34549e021f7c8e756c7bdb` and algocore_system
+`14c9eaf03bbc9e7657a426c69f4536b7d26294cf`, both read only; clone checks at the start (06-Dec-2026 16:56 IST): HEAD at baseline,
+status empty, legacy clone shallow. Edits applied by script, each old text found the stated number of times.
+
+## D1 — ISB-R4 (c), the reward-to-risk values: not added; a point back to ChatGPT
+
+Facts re-read at `14c9eaf` (`git show`): the A02 AUDIT (`A02_AUDIT_2026-11-08.md`) record T-10 ("Later source for R:R: commit
+`ca903ef` (2026-06-24): "Rama's standardization: tgt_risk_reward: 1.5 in every config/strategies/*.yaml" ...; Result: ... MATCH with
+recorded conflict for R:R"; T-10 itself counted ISSUE for gap_go `sl_pct`, its R:R a MATCH part, per A02's section 7.6); its row T-24
+(S3's field list and defaults: "required set and defaults as S3 except the replaced time defaults | MATCH with recorded conflicts");
+T-09 (the three positional files; `tgt_method` MATCH with recorded conflict, BL-16; the ATR intent asked by A02-03). The A09
+intent-sources file: IS-024 (A02 IC-19, "Y names it"), RS-30, IC-506 ("the schema's 2.0 applies only to a file without the field").
+
+| Place | Old | New |
+|---|---|---|
+| Revision history (Revision 1 entry) | "its reward-to-risk point referred to Claude (section 14)" | "its reward-to-risk point not added, the review's premise not holding at `14c9eaf` (A02 T-10), and returned to ChatGPT as a point for its review (section 14)" |
+| PD-10, Cross-reference | "ISB-R4 (c) (the ratio values: not added as a candidate at Revision 1, referred to Claude; ...)" | "... not added as a candidate at Revision 1, the approved A02 T-10 recording them as MATCH with a recorded conflict; a point back to ChatGPT, with a ready neutral wording in this AUDIT's section 14)" |
+| 14, intro | "ISB-R4 (c) referred to Claude" | "ISB-R4 (c) not added, the review's premise not holding at `14c9eaf`, and returned to ChatGPT as a point for its review, with a ready neutral wording after the table" |
+| 14, table row ISB-R4 (c) | "not added at Revision 1; referred to Claude (see the last bullet)" | "not added at Revision 1 (the approved A02 T-10 records the per-category R:R as MATCH with a recorded conflict, settled by the later source of 24-Jun-2026); a point back to ChatGPT, with a ready neutral wording after the table; not a candidate" |
+| 14, last bullet, point (c) | "are not added and are referred to Claude: ... Whether a question on the values is still to be put is for Claude and ChatGPT." | "are not added (Claude's decision, Revision 1)": the premise stated plainly as not holding (A02 T-10; S3's 2.0 the schema default, A02 T-24 MATCH; the same kind of later-dated settlement as the daily-loss point, A02-01 (a)); "returned to ChatGPT as a point for its review of Revision 1 (section 19.2, D2.11)"; the wording "ready to be added after ISB-R4 (a)" should the review still find the values uncovered |
+| 14, after the last bullet | — | new: "Ready wording for ISB-R4 (c) (not added; for ChatGPT's review of Revision 1 only; neutral, with no answer preselected)", the part-1 wording as a block quotation (its "(candidate; ...; bears on ...)" changed to "(IC-506; would bear on PD-10 part (3) and A09-U-01; not needed to classify)", so it cannot be read as a candidate) |
+| 19.2, D2.11 (last cell) | "ISB-R4 (c) (the reward-to-risk values) referred to Claude, the approved A02 AUDIT recording ... (A02 T-10) (section 14)" | "not added (Claude's decision, Revision 1): the review's premise ... does not hold at `14c9eaf` ... (A02 T-10: commit `ca903ef` of 24-Jun-2026 ...); returned to ChatGPT as a point for its review of Revision 1, with a ready neutral wording in section 14 ..." |
+
+The candidate list is unchanged (ISB-R2 and ISB-R4 (a) remain the two candidates added at Revision 1). Section 1.5's Revision 1
+bullet and the revision history's part 2 sentence are updated in the final pass (below).

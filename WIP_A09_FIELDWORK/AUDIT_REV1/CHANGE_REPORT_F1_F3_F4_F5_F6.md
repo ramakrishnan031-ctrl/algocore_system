@@ -413,3 +413,28 @@ count equal to its list; row and column totals agree):**
 | **Total** | **21** (was 22) | **15** | **9** | **2** (was 3) | **8** | **0** | **25** (was 23) | **80** |
 
 Records carrying "minor": 38 (was 40 after part 1).
+
+## D4 — Six-category verification (finding 2): the method and result recorded; Appendix B added
+
+**Checked before recording (by script, standard library):** the verification table's 88 rows recounted from each cell's first word:
+E 462, N 48, F 0, NA 18 (PD 281/25/0/6; PS 181/23/0/12); by category (E/N/F/NA, both parts): intended against actual 87/0/0/1;
+logic and calculation 70/10/0/8; flow and state 85/1/0/2; failure handling 62/22/0/4; consistency across components 83/3/0/2;
+weakness 75/12/0/1 — equal to the verification's section 3. Its 88 items compared with this AUDIT's tables 5.2.1 to 5.2.6 and 6.2.1 to
+6.2.6: the same 88 items (52 + 36), none missing, none extra. Per-item figures re-derived: PD 35 items wholly E, 16 with an N cell, 3
+with an NA cell; PS 15, 15 and 7. The table holds record IDs and fields only (no line number of the working copy: the "AUD L<n>"
+convention appears only in the verification's method and limits, not carried); its legacy line numbers are at `970aabf`.
+
+| Place | Old | New |
+|---|---|---|
+| Revision history (Revision 1 entry) | "finding 2 (...) answered by a separate read-only verification, recorded by Claude (section 19.1)" | adds the result (88 items; 528 cells: 462 evidenced, 48 examined with no finding, 18 not applicable; no possible finding) and "(sections 1.5 and 19.1; Appendix B)" |
+| 1.5, the eight-step method bullet | "... found that it does not hold as a verified statement for parts PD and PS: it is not stated here for them and stays a coverage gap (section 19.1)" | "... found that it did not hold ...": then the method and result of the verification (cell rules in short; 528 cells: 462 / 48 / 18; no possible finding; three precisions decided by Claude, no result changed; RE, FL, LR, GA, XC not tested by it); pointer to Appendix B |
+| 1.5, Revision 1 bullet | "... answered by a separate read-only verification, recorded by Claude (section 19.1)" | "... (06-Dec-2026, 16:27 to 16:47 IST), whose method and result Claude recorded (above; section 19.1; Appendix B)" |
+| 1.9, first paragraph | "the six-category examination of the MATCH rows of parts PD and PS (D1.9), verified at the assembly check as not established (section 19.1)" | "the six-category examination of parts PD and PS (D1.9), which the assembly check found not established by the records and which Revision 1 verified (section 19.1; Appendix B)" |
+| 1.9, second paragraph | "D1.9 is the subject of finding 2 (section 19.1)" | "D1.9 is the subject of finding 2, answered by the verification of Appendix B (section 19.1)" |
+| 19.1, "The six-category examination" | "... is not verified ... it stays a gap" | the finding of the assembly check kept; the verification's who/when (working file not kept, D-17), method, result (528 cells; per-category and per-part counts), the three referrals and their outcome, the limits; "On this evidence each of the six categories is accounted for, for every PD and PS item; the first version's gap is answered for ChatGPT's review of Revision 1" |
+| 19.2, the D1.9 bullet | "verified at the assembly check; it does not hold as a verified statement for parts PD and PS (section 19.1)" | the assembly check's finding, the Revision 1 verification and its result, Appendix B; for ChatGPT's review of Revision 1 |
+| 19.4, Revision 1 paragraph | "Finding 2 is recorded by Claude (section 19.1)." | "Finding 2 is recorded in sections 1.5 and 19.1 and in Appendix B." |
+| new Appendix B (after Appendix A) | — | "The six-category verification of parts PD and PS (Revision 1)": intro (finding 2 quoted; who, when, accepted by Claude 16:48 IST; working file not kept; no record or result changed); B.1 Method (the six categories quoted from Document 04 L74 to L79, L81; Document 08 L93; scope; inputs; the records test and its result; the cell rules; conventions, including that "referral R1" to "R3" are the verification's referrals and the "R2" in row A09-U-04 is a legacy label); B.2 the 88-row table (B.2.1 PD, 52 rows; B.2.2 PS, 36 rows), verbatim except "(+ Rn)" -> "(+ referral Rn)" and "is referred as R1" -> "is referral R1"; B.3 the counts table (recomputed by the build script from B.2), per-part bullets and the result; B.4 the referrals and Claude's decisions (R1: PD-09; R2: PD-14; R3: handoff to A06, A14 for delivery); B.5 limits (E and N cells; legacy code read; NA judgements; runtime; re-computation; scope; security and clone checks) |
+
+Left unchanged on purpose: section 1.5's record of Claude's decision D1.9 on the cross-part check (the decision as taken) and section
+19.4's account of the assembly check's corrections ("the outcome of D1.9, which does not hold"), both records of those steps.

@@ -560,3 +560,15 @@ Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix 1f56aea85bd144f1; dif
   rows; no other AUDIT text; results unchanged (189 IDs; ISSUE 80, UNKNOWN 19, MATCH 80, not counted 10; KNOWN DEFECT given 0).
 - E. Repository checked at 17:54 IST: algocore_system branch main, HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf, working
   tree clean (no status lines); no commit made.
+
+## Commit preparation — one wording correction (Rama's instruction of 06-Dec-2026 18:00 IST, from ChatGPT's review)
+Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix e63e1bfff57e43b0).
+- Section 14, introductory paragraph: "none is answered here, and none is needed to classify a record. All stay drafts or candidates until
+  after ChatGPT's AUDIT review, when ..." -> "none is answered by this AUDIT, and none is needed to classify a record. Questions that
+  remain drafts or candidates stay unput until after ChatGPT's AUDIT review, when ..." (ChatGPT's suggested wording, verbatim). The rest
+  of the paragraph and the table are unchanged; the ISB-R4 (c) decision is not reopened.
+- Diffs: A09_AUDIT_FINAL_INCREMENTAL_DIFF_2026-12-06.txt (the reviewed commit-preparation version -> final: one hunk) and
+  A09_AUDIT_COMMIT_PREP_DIFF_2026-12-06.txt, refreshed (Revision 1 as sent, SHA-256 prefix 6d1d09d47bacabbf -> final: seven hunks).
+- The intent-sources file is byte-for-byte unchanged (SHA-256 prefix b2d17ae5c4d154bb). No other file changed.
+- Repository checked at 18:00 IST: branch main; HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf; working tree clean; nothing
+  staged; no commit made.

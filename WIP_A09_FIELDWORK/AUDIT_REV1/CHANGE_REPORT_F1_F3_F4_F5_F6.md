@@ -544,3 +544,19 @@ Changed file: evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md only (SHA-256 pref
   only"; now that ChatGPT has accepted the reasoning, that sentence can be closed at the commit preparation if ChatGPT agrees (not
   changed here, to keep this correction to the one file).
 - main remains at 14c9eaf03bbc9e7657a426c69f4536b7d26294cf, clean; no commit made.
+
+## Commit preparation (Rama's instruction of 06-Dec-2026 17:53 IST, after ChatGPT's PASS on the alignment)
+Changed file: A09_AUDIT_2026-12-06.md only (SHA-256 prefix 1f56aea85bd144f1; diff A09_AUDIT_COMMIT_PREP_DIFF_2026-12-06.txt).
+- A. Section 14: the sentence returning ISB-R4 (c) to ChatGPT is closed (the preface sentence, the ISB-R4 (c) table row, and the closing
+  paragraph): the reasoning (A02 T-10 and T-24) was reviewed and accepted by ChatGPT on 06-Dec-2026; ISB-R4 (c) is not a candidate and
+  is not to be put; IC-506 and its sources stay in the intent-sources file as evidence only.
+- B. The ready wording block for ISB-R4 (c) in section 14 is removed.
+- The same administrative reference, which would otherwise contradict section 14, is closed in PD-10's cross-reference and in section
+  19.2 (D2.11); the historical account in section 1.5 (Revision 1, part 2) gains a note that ChatGPT accepted the reasoning and the
+  wording was removed; a "Commit preparation" note is added to the revision history.
+- C. Classification unchanged: ISB-R4 (a) candidate; ISB-R4 (b) answered by evidence under A02-01 (a), not asked again; ISB-R4 (c) not a
+  candidate, not to be put.
+- D. Unchanged: the intent-sources file (byte-identical to the version ChatGPT passed; SHA-256 prefix b2d17ae5c4d154bb), IC-506 and its
+  rows; no other AUDIT text; results unchanged (189 IDs; ISSUE 80, UNKNOWN 19, MATCH 80, not counted 10; KNOWN DEFECT given 0).
+- E. Repository checked at 17:54 IST: algocore_system branch main, HEAD = origin/main = 14c9eaf03bbc9e7657a426c69f4536b7d26294cf, working
+  tree clean (no status lines); no commit made.

@@ -527,3 +527,20 @@ No record added; no result, classification, severity word or count changed; A06'
 - PS-10 headline and its section 15 line: "a negative one skips silently through `ZERO_MULTIPLIER`" -> "a negative one skips the trade
   through `ZERO_MULTIPLIER`, with a WARNING log (`position_sizer.zero_multiplier_skip`, PSZ L581 to L591)" (re-read at 970aabf; the
   record's body already said so). No result change.
+
+## Revision 1 alignment (ChatGPT's re-review of Revision 1, 06-Dec-2026: NOT PASS, one cross-file consistency point)
+Changed file: evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md only (SHA-256 prefix b2d17ae5c4d154bb).
+- Section 7.2 heading: "(ISB-R1 to ISB-R4; possible additions to the STUDY's draft questions)" -> "(ISB-R1 to ISB-R4: candidate
+  questions, and one historical conflict kept as evidence only)".
+- Section 7.2 preface: no longer says every ISB-R1 to ISB-R4 component is an OPEN-answerable candidate; it names the candidates
+  (ISB-R1, ISB-R2, ISB-R3, ISB-R4 (a)) and marks ISB-R4 (b) as answered by evidence and ISB-R4 (c) as not a candidate.
+- ISB-R4 split into (a) candidate (IC-521, max_open_positions); (b) answered by evidence under A02-01 (a), not asked again (IC-535);
+  (c) NOT A CANDIDATE; NOT TO BE PUT (IC-506), citing A02 T-10 (the later source of 24-Jun-2026, quotation verified at 14c9eaf) and
+  A02 T-24 (S3's 2.0 as the schema default where the field is absent). The A02-03 / IC-505 note kept.
+- Revision history: a "Revision 1 alignment" note.
+- Kept unchanged: IC-506, IC-535 and every legacy source row (the set of IS, IC, CD and RS numbers is identical, checked by script).
+- No other file changed: the AUDIT is byte-identical to the Revision 1 sent (SHA-256 prefix 6d1d09d47bacabbf). Note for ChatGPT: the
+  AUDIT's section 14 still calls ISB-R4 (c) "a point back to ChatGPT" and carries the ready wording "for ChatGPT's review of Revision 1
+  only"; now that ChatGPT has accepted the reasoning, that sentence can be closed at the commit preparation if ChatGPT agrees (not
+  changed here, to keep this correction to the one file).
+- main remains at 14c9eaf03bbc9e7657a426c69f4536b7d26294cf, clean; no commit made.

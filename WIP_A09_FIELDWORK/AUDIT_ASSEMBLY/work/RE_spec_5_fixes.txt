@@ -1,0 +1,114 @@
+@@@ id=RE-F01 | src=RE CHECK s.8 (summary of the check) | op=replace | scope=S6
+<<<OLD
+no records observation; none withdrawn. Not yet checked: the part's checker has not run (the check is a separate file; the writer does not record its outcome here).
+>>>
+<<<NEW
+no records observation with an ID; none withdrawn; none added in the check. Checked 02-Dec-2026: one result changed (RE-28, MATCH to ISSUE with no severity word; now recorded in section 3, its MATCH row replaced by a pointer); eight records corrected (RE-01, RE-02, RE-04, RE-06, RE-07, RE-09, RE-16, RE-25) and twenty-two confirmed, three of them with a wording point (RE-08, RE-11, RE-29's row in section 2.6); "minor" withdrawn from RE-06 and RE-01 point 17; two contested readings added (RE-02 condition (d), RE-28 condition (c)); the fill route and two sources (IS-729, IS-730) added (the corrections are made in place in the records; the check log is working material, not kept: D-17). At assembly: RE-01 point 20 and RE-08 part (1)'s second reading of (b), the cross-references of the cross-part check (RE-04, RE-19, RE-20, RE-22, RE-23, RE-27, RE-30), RE-29's pointer and SPEC's scope in RE-08 (the lead's decisions on the cross-part check).
+>>>
+
+@@@ id=RE-F02 | src=RE CHECK s.8 | op=replace | scope=S6
+<<<OLD
+| ISSUE | 11 | RE-01, RE-02, RE-03, RE-04, RE-06, RE-07, RE-08, RE-10, RE-11, RE-15, RE-16 |
+>>>
+<<<NEW
+| ISSUE | 12 | RE-01, RE-02, RE-03, RE-04, RE-06, RE-07, RE-08, RE-10, RE-11, RE-15, RE-16, RE-28 |
+>>>
+
+@@@ id=RE-F03 | src=RE CHECK s.8 | op=replace | scope=S6
+<<<OLD
+| MATCH | 15 | RE-17, RE-18, RE-19, RE-20, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-28, RE-29, RE-30, RE-31 |
+>>>
+<<<NEW
+| MATCH | 14 | RE-17, RE-18, RE-19, RE-20, RE-21, RE-22, RE-23, RE-24, RE-25, RE-26, RE-27, RE-29, RE-30, RE-31 |
+>>>
+
+@@@ id=RE-F04 | src=RE CHECK s.4.4 | op=replace | scope=S6
+<<<OLD
+considered and not given in ten records:
+>>>
+<<<NEW
+considered and not given in eleven records:
+>>>
+
+@@@ id=RE-F05 | src=RE CHECK s.5 (RE-02 (d) contested) | op=replace | scope=S6
+<<<OLD
+RE-02 ((a), (b) and (c) hold; (d) fails, the conflict tested under (d) by the VO-04 test)
+>>>
+<<<NEW
+RE-02 ((a), (b) and (c) hold; (d) on two readings: on reading A it fails, on reading B (q6 replaces the A5 comment and the earlier model) it holds and a KNOWN DEFECT (provisional) would follow; its latent part not considered, (a) failing)
+>>>
+
+@@@ id=RE-F06 | src=CROSSCHECK D1.10 (RE-08 (1)) | op=replace | scope=S6
+<<<OLD
+(b) holds for (1) to (3); (c) fails for every part;
+>>>
+<<<NEW
+(b) holds for (1) to (3) on the single reading, and fails for (1) on a second reading, as for XC-01; (c) fails for every part, on either reading;
+>>>
+
+@@@ id=RE-F07 | src=RE CHECK s.4.4 (RE-28 added) | op=replace | scope=S6
+<<<OLD
+; not considered in RE-01 for points 1 to 16, 18 and 19
+>>>
+<<<NEW
+, RE-28 ((a) holds; (b) holds for checks 5 and 8 and the H-7 cap and fails for check 4; (c) on two readings: on reading A it holds and, with (d), a KNOWN DEFECT (provisional) would follow for checks 5 and 8 and the H-7 cap, on reading B it fails); not considered in RE-01 for points 1 to 16 and 18 to 20
+>>>
+
+@@@ id=RE-F08 | src=RE CHECK s.4.4 (contested readings 3 -> 5) | op=replace | scope=S6
+<<<OLD
+| 3 | RE-03 and RE-04 (conditions (c) and (d)), RE-15 (condition (d)); each states both outcomes |
+>>>
+<<<NEW
+| 5 | RE-02 (condition (d)), RE-03 and RE-04 (conditions (c) and (d)), RE-15 (condition (d)), RE-28 (condition (c)); each states both outcomes |
+>>>
+
+@@@ id=RE-F09 | src=RE CHECK s.4.4 (records observation on the STUDY) | op=replace | scope=S6
+<<<OLD
+| Records observations (not counted) | 0 | none |
+>>>
+<<<NEW
+| Records observations (not counted) | 0 | none with an ID; one on the STUDY, not counted: P03-S124 (the per-entry argument that RE-28 corrects) |
+>>>
+
+@@@ id=RE-F10 | src=RE CHECK s.4.4 (bases: RE-28) | op=insert_after | scope=S6
+<<<OLD
+RE-03, RE-04 (its ISSUE part) and RE-07 part (ii).
+>>>
+<<<NEW
+RE-28 is a difference from intended behaviour (the "no gap" partitions and the floors' stated purpose against the maximum).
+>>>
+
+@@@ id=RE-F11 | src=consequential (RE-28 no longer a MATCH) | op=replace | scope=S6
+<<<OLD
+Of the UNKNOWN records, RE-09 has MATCH parts
+>>>
+<<<NEW
+Of the UNKNOWN records, RE-09 has MATCH parts
+>>>
+
+@@@ id=RE-F12 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+— WRITER DRAFT
+
+>>>
+<<<NEW
+— CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=RE-F13 | src=consequential (RE-28 an ISSUE: twelve records) | op=replace | scope=S6
+<<<OLD
+Of the 11 ISSUE records,
+>>>
+<<<NEW
+Of the 12 ISSUE records,
+>>>
+
+@@@ id=RE-F14 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part RE), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part RE with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

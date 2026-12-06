@@ -1,0 +1,185 @@
+@@@ id=RE-S01 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 | 
+>>>
+<<<NEW
+
+| IS-674 | 
+>>>
+
+@@@ id=RE-S02 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 | 
+>>>
+<<<NEW
+
+| IS-675 | 
+>>>
+
+@@@ id=RE-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 | 
+>>>
+<<<NEW
+
+| IS-676 | 
+>>>
+
+@@@ id=RE-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 | 
+>>>
+<<<NEW
+
+| IS-672 | 
+>>>
+
+@@@ id=RE-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 | 
+>>>
+<<<NEW
+
+| IS-677 | 
+>>>
+
+@@@ id=RE-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 | 
+>>>
+<<<NEW
+
+| IS-678 | 
+>>>
+
+@@@ id=RE-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 7 | 
+>>>
+<<<NEW
+
+| IS-679 | 
+>>>
+
+@@@ id=RE-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 8 | 
+>>>
+<<<NEW
+
+| IS-680 | 
+>>>
+
+@@@ id=RE-C01 | src=CROSSCHECK D1.25 (citations, row 1) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 1
+>>>
+<<<NEW
+IS-674
+>>>
+
+@@@ id=RE-C02 | src=CROSSCHECK D1.25 (citations, row 2) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 2
+>>>
+<<<NEW
+IS-675
+>>>
+
+@@@ id=RE-C03 | src=CROSSCHECK D1.25 (citations, row 3) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 3
+>>>
+<<<NEW
+IS-676
+>>>
+
+@@@ id=RE-C04 | src=CROSSCHECK D1.25 (citations, row 4) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 4
+>>>
+<<<NEW
+IS-672
+>>>
+
+@@@ id=RE-C05 | src=CROSSCHECK D1.25 (citations, row 5) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 5
+>>>
+<<<NEW
+IS-677
+>>>
+
+@@@ id=RE-C06 | src=CROSSCHECK D1.25 (citations, row 6) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 6
+>>>
+<<<NEW
+IS-678
+>>>
+
+@@@ id=RE-C07 | src=CROSSCHECK D1.25 (citations, row 7) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 7
+>>>
+<<<NEW
+IS-679
+>>>
+
+@@@ id=RE-C08 | src=CROSSCHECK D1.25 (citations, row 8) | op=replace_all | scope=ALL
+<<<OLD
+section 9, row 8
+>>>
+<<<NEW
+IS-680
+>>>
+
+@@@ id=RE-S09 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=RE-S10 | src=RE CHECK section 9 (C1, C2); CROSSCHECK D1.25 (IS-729, IS-730) | op=line_insert_after | scope=S9
+<<<OLD
+| IS-680 | `core/state_store.py`
+>>>
+<<<NEW
+| IS-729 (added in the check) | `docs/SYSTEM_MAP.md` L1383 to L1384 | 2026-06-26 (the entry's own date) | RECORD (change log) | "SLICE2.5-PHASE-3: delivery (CNC) count caps"; "A5 — INTENTIONAL asymmetric coupling (documented in code)" | RE-02 (dating (X) and (Z)); section 8 context |
+| IS-730 (added in the check) | `PATHS.md` L366 | file header "Last updated: 2026-08-07"; the row undated | RECORD (quick reference) | "A5: intraday branch unchanged → asymmetric coupling (delivery counts toward intraday cap, not vice-versa) — intentional, keeps live intraday cap byte-identical" | RE-02 (the undated restatement) |
+>>>
+
+@@@ id=RE-S11 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+are in section 9.
+>>>
+<<<NEW
+are in section 9 (IS-672 and IS-674 to IS-680; IS-729 and IS-730 added in the check).
+>>>
+
+@@@ id=RE-S12 | src=CROSSCHECK D1.25 (RE-02: IS-730) | op=replace | scope=RE-02
+<<<OLD
+but PATHS L366 restates
+>>>
+<<<NEW
+but PATHS L366 (IS-730) restates
+>>>
+
+@@@ id=RE-S13 | src=CROSSCHECK D1.25 (RE-02: IS-729) | op=replace | scope=RE-02
+<<<OLD
+(`docs/SYSTEM_MAP.md` L1383 to L1384), so q6
+>>>
+<<<NEW
+(`docs/SYSTEM_MAP.md` L1383 to L1384; IS-729), so q6
+>>>
+

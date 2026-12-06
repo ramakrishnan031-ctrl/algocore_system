@@ -1,0 +1,153 @@
+@@@ id=RE-M01 | src=CHECK L36 (RE-01 severity field, point 17) | op=field_append | scope=RE-01 | field=Severity or impact where established | sep=NONE
+<<<NEW
+; for point 17, the stored status of a same-direction re-entry while the first entry is PENDING_FILL
+>>>
+
+@@@ id=RE-M02 | src=CHECK L42 (RE-02 corr. 1; "section 9 of this check" -> IS-729, CROSSCHECK D1.25) | op=insert_after | scope=RE-02
+<<<OLD
+BUILD 1, 24-Jun-2026, before the delivery caps existed
+>>>
+<<<NEW
+(the delivery count caps were built on 2026-06-26, `docs/SYSTEM_MAP.md` L1383 to L1384, IS-729)
+>>>
+
+@@@ id=RE-M03 | src=CHECK L81 (RE-08 minor point 1; CROSSCHECK D1.21) | op=replace | scope=RE-08
+<<<OLD
+(6) the risk block's other numeric keys are validated:
+>>>
+<<<NEW
+(6) the risk block's numeric keys that reach the engine are validated:
+>>>
+
+@@@ id=RE-M04 | src=CHECK L92 (RE-09: MATCH part judging A06's handlers deleted) | op=delete | scope=RE-09
+<<<OLD
+; the three paths log the traceback, as SPEC's principle asks
+>>>
+
+@@@ id=RE-M05 | src=CHECK L104 (RE-11 minor point) | op=replace | scope=RE-11
+<<<OLD
+(the rule refuses it in the same direction and book the same day, not a reversal)
+>>>
+<<<NEW
+(the rule refuses it in the same direction and book when the exiting trade was created the same IST date; not a reversal, and not when the exiting trade was created on an earlier day)
+>>>
+
+@@@ id=RE-M06 | src=CHECK L196 (table 2.4, row A03 P-13: from the anchor to the end of the cell) | op=replace | scope=S2.4
+<<<OLD
+by code reading, yes for an undercount: the approving thread holds `portfolio_lock` for the whole approval and every fund-manager mutation takes it, so the reservation set is fixed, and each composite takes the maximum with a database floor read first that counts PENDING_FILL; a row that changes status between the reads can only be counted twice (stricter), never missed, whatever the order at a fill (the placer's OP-NS2 states commit first, then the status record, A10's text)
+>>>
+<<<NEW
+by code reading, not fully: the approving thread holds `portfolio_lock` for the whole approval and every fund-manager mutation takes it, so the reservation set is fixed, and each composite's database floor counts a PENDING_FILL row whose reservation is gone; but each figure is the maximum of the floor and the composite, so when a reservation-less PENDING_FILL row (the commit-first window at a fill, OP-NS2, or a reservation lost at a restart) and an unplaced reservation coexist, the two are counted once between them (checks 4, 5 and 8 and the H-7 cap; check 4's legacy total can cover it)
+>>>
+
+@@@ id=RE-M07 | src=CHECK L181, L198 (table 2.6, row A02 K-49: the key count; CROSSCHECK D1.21) | op=replace | scope=S2.6
+<<<OLD
+the engine receives twelve `risk` keys by keyword and the fund manager one more (`daily_loss_limit_pct`)
+>>>
+<<<NEW
+the engine receives twelve `risk` keys by keyword, the fund manager one of them again (`daily_loss_limit_pct`, `main.py` L2727) and the placer a thirteenth (`sector_unknown_alert_pct`, L3086)
+>>>
+
+@@@ id=RE-M08 | src=CHECK L202 (section 1: the fill route after the timeout route) | op=insert_after | scope=S1
+<<<OLD
+timeout (a placement timeout keeps the reservation for the reconciler while the trade is UNKNOWN_IN_FLIGHT, RE-11);
+>>>
+<<<NEW
+the fill route (the commit that pops a reservation precedes the OPEN write, OP-NS2, `orders/order_placer.py` L2116 to L2145, so a PENDING_FILL row can be without a reservation while an approval runs, RE-28);
+>>>
+
+@@@ id=RE-M09 | src=CHECK L203 (section 1: code re-read in the check) | op=insert_after | scope=S1
+<<<OLD
+Tests: only the names and docstrings quoted, at the lines given, read as text; no test was run.
+>>>
+<<<NEW
+Added in the check: `orders/order_placer.py` L1466 to L1475, L2116 to L2145 and `orders/order_manager.py` L393 to L417 (A10's and A11's files, interface; FACT lines used by RE-04 and RE-28), `capital/fund_manager.py` L100 to L102 and `core/exceptions.py` L243.
+>>>
+
+@@@ id=RE-M10 | src=CHECK L207 (section 5, A10 row) | op=row_append | scope=S5 | row=A10 ( | cell=2 | sep=;SPACE
+<<<NEW
+the commit-then-record order at a fill (`orders/order_placer.py` L2116 to L2145; the partial-fill path L1847 to L1867): between the two writes the trade is PENDING_FILL without a reservation, the floor-only state of RE-28's shortfall
+>>>
+
+@@@ id=RE-M11 | src=CHECK L208 (section 5, Other A09 parts: FL and LR) | op=insert_after | scope=S5
+<<<OLD
+the replay that rebuilds the live reservations at a restart;
+>>>
+<<<NEW
+FL and LR: when the reservations lost at a restart are restored (the reconciler's recovery, P04-S104 (c)) relative to the first admissions after the restart, which bounds RE-28's restart case;
+>>>
+
+@@@ id=RE-M11b | src=CHECK L208 (records cell + RE-28) | op=replace | scope=S5
+<<<OLD
+| RE-06, RE-07, RE-08, RE-09, RE-14, RE-22, RE-25, RE-29 |
+>>>
+<<<NEW
+| RE-06, RE-07, RE-08, RE-09, RE-14, RE-22, RE-25, RE-28, RE-29 |
+>>>
+
+@@@ id=RE-M12 | src=CHECK L213 (section 6 severity line; the CHECK's new text carries the list, so the draft's list after it is replaced with it) | op=replace | scope=S6
+<<<OLD
+six carry no severity word, the record stating why neither word is supported (RE-02, which has a latent part; RE-03; RE-04; RE-10; RE-11; RE-15)
+>>>
+<<<NEW
+eight carry no severity word (RE-02, which has a latent part; RE-03; RE-04; RE-06; RE-10; RE-11; RE-15; RE-28), the record stating why neither word is supported
+>>>
+
+@@@ id=RE-M13 | src=CHECK L213 (section 6 severity line) | op=replace | scope=S6
+<<<OLD
+Eight ISSUE records have MATCH parts and are counted as ISSUE (RE-01, RE-02, RE-06, RE-07, RE-08, RE-10, RE-11, RE-16)
+>>>
+<<<NEW
+Nine ISSUE records have MATCH parts and are counted as ISSUE (RE-01, RE-02, RE-06, RE-07, RE-08, RE-10, RE-11, RE-16, RE-28)
+>>>
+
+@@@ id=RE-M14 | src=CHECK L175 (RE-14 point 2: RE-28's case) | op=insert_after | scope=RE-14
+<<<OLD
+the legacy total's double count refusing a final slot (RE-15);
+>>>
+<<<NEW
+a composite shortfall with a reservation-less PENDING_FILL row and an unplaced reservation present at once (RE-28);
+>>>
+
+@@@ id=RE-M15 | src=CHECK L175 (section 7 first bullet: RE-28's case) | op=insert_after | scope=S7
+<<<OLD
+the legacy total's refusal of a final slot (RE-15),
+>>>
+<<<NEW
+a composite shortfall with a reservation-less PENDING_FILL row and an unplaced reservation present at once (RE-28),
+>>>
+
+@@@ id=RE-M16 | src=CHECK L217 (section 7: placed in the first bullet's runtime list; the CHECK says "the second bullet's list", whose subject is intent) | op=insert_after | scope=S7
+<<<OLD
+contention for `portfolio_lock` (RE-05);
+>>>
+<<<NEW
+whether lost reservations were restored before the first admissions after a restart, and whether a fill's OPEN write ever trailed an approval that also saw an unplaced reservation (RE-28);
+>>>
+
+@@@ id=RE-M17 | src=CHECK L217 (section 7, contested readings bullet) | op=insert_after | scope=S7 | sep=NONE
+<<<OLD
+removed (RE-15)
+>>>
+<<<NEW
+, and the two readings this check adds: RE-02 condition (d) (whether q6 replaces the A5 comment) and RE-28 condition (c) (whether the combined floor-only and reservation-only case is one the code claims to handle)
+>>>
+
+@@@ id=RE-M17b | src=consequential (five contested readings now) | op=replace | scope=S7
+<<<OLD
+- The three contested readings:
+>>>
+<<<NEW
+- The contested readings:
+>>>
+
+@@@ id=RE-M18 | src=CHECK L278 (RE-19 cross-reference) | op=row_append | scope=S4 | row=RE-19 | cell=6 | sep=;SPACE
+<<<NEW
+the composite's shortfall when a reservation-less PENDING_FILL row and an unplaced reservation coexist: RE-28
+>>>
+
+@@@ id=RE-M19 | src=CHECK L278 (RE-20 cross-reference) | op=row_append | scope=S4 | row=RE-20 | cell=6 | sep=;SPACE
+<<<NEW
+the composite's shortfall when a reservation-less PENDING_FILL row and an unplaced reservation coexist: RE-28
+>>>
+

@@ -1,0 +1,159 @@
+@@@ id=RE-A001 | src=CHECK L36 | op=replace | scope=RE-01
+<<<OLD
+Basis for "minor": each point is a text that no code reads; none changes an admission decision or a stored status at the committed values; point 16 concerns observability only (the decision and its stored reason are unaffected).
+>>>
+<<<NEW
+Basis for "minor" (points 1 to 16, 18 and 19): each is a text that no code reads; none changes an admission decision or a stored status at the committed values; point 16 concerns observability only (the decision and its stored reason are unaffected). Point 17 carries no severity word: the admission outcome is the same under both texts, but the stored status of a same-direction re-entry while the first entry is PENDING_FILL differs (the rule, which runs first, PROC L1312 to L1313, stores `REJECTED_SYMBOL_DIRECTION_DAILY_LIMIT`; under the "COMPLETED" texts check 10 would store `REJECTED_DUPLICATE_SYMBOL`), so "minor" is not supported for it, and the case arises at the committed files, so "latent" is not either.
+>>>
+
+@@@ id=RE-A002 | src=CHECK L36 | op=replace | scope=RE-01
+<<<OLD
+ISSUE (minor), with MATCH parts.
+>>>
+<<<NEW
+ISSUE (minor), with MATCH parts; point 17 without a severity word.
+>>>
+
+@@@ id=RE-A003 | src=CHECK L43 | op=replace | scope=RE-02
+<<<OLD
+No later-dated source is shown to replace the others: q6 (14-Jul) is the latest source that states an intended model, and it names A5 as a deferred gap; (Z)'s date is not established beyond q6 (14-Jul), whose section 3 already finds the asymmetry in the code (L23), and its NI-3 sentence (22-Aug) says nothing on the asymmetry; so the item is not a "MATCH with a recorded conflict".
+>>>
+<<<NEW
+No source is shown to replace the others. (Z)'s comment is dated 2026-06-26 by the SYSTEM_MAP entry that records "A5 — INTENTIONAL asymmetric coupling (documented in code)" (`docs/SYSTEM_MAP.md` L1383 to L1384), so q6 (14-Jul-2026) is later and names the coupling (L23), and by the A01 rule would replace (Z) and the earlier (X); but PATHS L366 restates the coupling as "intentional" in a file last updated on 2026-08-07, its row undated, and NI-3's sentence (22-Aug) says nothing on the asymmetry, so whether a source later than q6 restates (Z) is not established. On either reading the result is ISSUE: if q6 governs, the code differs from it at the committed files, where delivery is active (the master switches; NI-3) and the symmetry fix was not folded in; if no replacement is shown, the code resolves the conflict toward (Z). The item is therefore not a "MATCH with a recorded conflict".
+>>>
+
+@@@ id=RE-A004 | src=CHECK L44 | op=replace | scope=RE-02
+<<<OLD
+(d) fails ((Z) states the asymmetric coupling as intentional; under the VO-04 test the conflict among (X), (Y) and (Z) is tested here, not under (b)).
+>>>
+<<<NEW
+(d) has two plausible readings: reading A, (Z) and PATHS L366 are intent sources found that state the coupling as intentional, so (d) fails (under the VO-04 test the conflict among (X), (Y) and (Z) is tested here, not under (b)); reading B, q6, the latest dated source, names A5 and replaces (Z) and (X) under the A01 rule (PATHS L366 being of the 26-Jun build), so the outcome at the committed files contradicts the governing source and (d) holds, and a KNOWN DEFECT (provisional) would follow. Flagged for ChatGPT's review with both outcomes; no KNOWN DEFECT is given on a contested reading. Latent part: KNOWN DEFECT not considered (no cross-field check exists, so (a) fails).
+>>>
+
+@@@ id=RE-A005 | src=CHECK L55 | op=replace | scope=RE-04
+<<<OLD
+the first attempt's reservation is released before the requeue (L1519 to L1524)
+>>>
+<<<NEW
+the first attempt's reservation is released right after the requeue's `put` (L1520 to L1524), and on a `BrokerError` raised inside the placer's loop (a `BrokerRateLimitError` included, `core/exceptions.py` L243) the placer has already given the first attempt's trade row a final status and released its reservation before re-raising (`orders/order_placer.py` L1466 to L1475; A10's)
+>>>
+
+@@@ id=RE-A006 | src=CHECK L56 | op=replace | scope=RE-04
+<<<OLD
+reading A, check 10's "in-flight" and RUL's "gates 2 and 3 already implement Ruling 2" say the checks handle any second entry
+>>>
+<<<NEW
+reading A, check 10's "in-flight" and Ruling 2's stated outcome say the checks handle any second entry (RUL's "gates 2 and 3 already implement Ruling 2" is itself limited "to the limit of what `trades` knows", L124 to L125, which leans toward reading B)
+>>>
+
+@@@ id=RE-A007 | src=CHECK L67 | op=replace | scope=RE-06
+<<<OLD
+ISSUE (minor), with a MATCH part.
+>>>
+<<<NEW
+ISSUE, with a MATCH part.
+>>>
+
+@@@ id=RE-A008 | src=CHECK L67 | op=replace | scope=RE-06
+<<<OLD
+Basis for "minor": the admission outcome is the same (the entry is refused, no reservation is held); only the status label, the reason and the logs of checks 4 to 10 differ.
+>>>
+<<<NEW
+No severity word: the admission outcome is the same (the entry is refused, no reservation is held), but the stored status differs (`REJECTED_RESERVE_FAILED` with the reservation's reason, against `REJECTED_CAPITAL`) and the engine counts an approval, which the definition of "minor" excludes; the band arises at the committed values, so "latent" is not supported.
+>>>
+
+@@@ id=RE-A009 | src=CHECK L74 | op=replace | scope=RE-07
+<<<OLD
+(all eight as reservations: 42 %)
+>>>
+<<<NEW
+(the highest reachable figure is 41.5 %: five intraday and two delivery positions all unfilled reservations, 5 × 2.1 + 2 × 10.5 = 31.5 %, with a delivery candidate of 10 %, whose own margin carries no buffer; an intraday candidate can have at most four positions beside it, check 4 refusing it first, and reaches at most 35.6 %)
+>>>
+
+@@@ id=RE-A010 | src=CHECK L125 | op=replace | scope=RE-16
+<<<OLD
+neither names P4 or SPEC's principle, so they do not replace the alert requirement
+>>>
+<<<NEW
+they do not conflict with the alert requirement, which P4 places on both files (an alert raised by the processor from the engine's verdict would satisfy P4 and leave the engine "a gate, not a monitor"), so they do not replace it
+>>>
+
+@@@ id=RE-A011 | src=CHECK L161 | op=insert_after | scope=RE-25
+<<<OLD
+EXITING trades not counted: RE-11
+>>>
+<<<NEW
+; the composite's shortfall when a reservation-less PENDING_FILL row and an unplaced reservation of the strategy coexist: RE-28
+>>>
+
+@@@ id=RE-A012 | src=CHECK L192 | op=replace | scope=ALL
+<<<OLD
+RE-01 (ISSUE, minor, with MATCH parts; KNOWN DEFECT not considered)
+>>>
+<<<NEW
+RE-01 (ISSUE, minor, with MATCH parts, point 17 without a severity word; KNOWN DEFECT not considered for points 1 to 16, 18 and 19, considered and not given for point 17)
+>>>
+
+@@@ id=RE-A013 | src=CHECK L193 | op=replace | scope=ALL
+<<<OLD
+RE-02 (ISSUE, with MATCH parts and a latent part; KNOWN DEFECT considered and not given)
+>>>
+<<<NEW
+RE-02 (ISSUE, with MATCH parts and a latent part; KNOWN DEFECT considered and not given: (d) on two readings, flagged for ChatGPT)
+>>>
+
+@@@ id=RE-A014 | src=CHECK L194 | op=replace | scope=ALL
+<<<OLD
+the composite reads RE-28 (MATCH on the A09 side: no undercount; A03 P-13 stays UNKNOWN in A03's record)
+>>>
+<<<NEW
+the composite reads RE-28 (EXTENDED: ISSUE on the A09 side, the maximum with the floor counting a reservation-less PENDING_FILL row and an unplaced reservation only once between them, in checks 4, 5 and 8 and the H-7 cap; A03 P-13 stays UNKNOWN in A03's record)
+>>>
+
+@@@ id=RE-A015 | src=CHECK L194 | op=replace | scope=ALL
+<<<OLD
+RE-28
+>>>
+<<<NEW
+RE-28 (ISSUE; KNOWN DEFECT considered and not given: (c) on two readings, flagged for ChatGPT)
+>>>
+
+@@@ id=RE-A016 | src=CHECK L195 | op=replace | scope=ALL
+<<<OLD
+RE-06 (ISSUE, minor, with a MATCH part; KNOWN DEFECT considered and not given)
+>>>
+<<<NEW
+RE-06 (ISSUE, with a MATCH part; KNOWN DEFECT considered and not given)
+>>>
+
+@@@ id=RE-A017 | src=CHECK L196 | op=replace | scope=ALL
+<<<OLD
+RE-28 (MATCH, A09 side; P-13 keeps A03's record)
+>>>
+<<<NEW
+RE-28 (ISSUE, A09 side; P-13 keeps A03's record)
+>>>
+
+@@@ id=RE-A018 | src=CHECK L197 | op=insert_after | scope=ALL
+<<<OLD
+(d) the open set feeds check 4's authoritative total and the check 8 partition; each as its comment states
+>>>
+<<<NEW
+, the composites' shortfall being RE-28's
+>>>
+
+@@@ id=RE-A019 | src=CHECK L202 | op=replace | scope=ALL
+<<<OLD
+and the floors of checks 4, 5 and 8 count PENDING_FILL rows whose reservation was lost, as FIX-185 states)
+>>>
+<<<NEW
+; the floors of checks 4, 5 and 8 count PENDING_FILL rows whose reservation was lost, as FIX-185 states, but the maximum with the reservation term does not add them to unplaced reservations, RE-28)
+>>>
+
+@@@ id=RE-A020 | src=CHECK L213 | op=replace | scope=ALL
+<<<OLD
+four carry "minor" with its basis (RE-01, RE-06, RE-07, RE-16), one of them with a latent part (RE-07)
+>>>
+<<<NEW
+three carry "minor" with its basis (RE-01, whose point 17 carries no severity word; RE-07, with a latent part; RE-16)
+>>>

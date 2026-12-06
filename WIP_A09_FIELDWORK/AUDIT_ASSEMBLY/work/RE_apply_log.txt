@@ -1,0 +1,104 @@
+OK   RE-A001 op=replace scope=ALL src=CHECK L36
+OK   RE-A002 op=replace scope=ALL src=CHECK L36
+OK   RE-A003 op=replace scope=ALL src=CHECK L43
+OK   RE-A004 op=replace scope=ALL src=CHECK L44
+OK   RE-A005 op=replace scope=ALL src=CHECK L55
+OK   RE-A006 op=replace scope=ALL src=CHECK L56
+OK   RE-A007 op=replace scope=RE-06 src=CHECK L67
+OK   RE-A008 op=replace scope=ALL src=CHECK L67
+OK   RE-A009 op=replace scope=ALL src=CHECK L74
+OK   RE-A010 op=replace scope=ALL src=CHECK L125
+OK   RE-A011 op=insert_after scope=ALL src=CHECK L161
+OK   RE-A012 op=replace scope=ALL src=CHECK L192
+OK   RE-A013 op=replace scope=ALL src=CHECK L193
+OK   RE-A014 op=replace scope=ALL src=CHECK L194
+OK   RE-A015 op=replace scope=S2.1 src=CHECK L194 (row A09-AP-34, records cell; "RE-28" occurs 17 times: anchored on the cell's end)
+OK   RE-A016 op=replace scope=ALL src=CHECK L195
+OK   RE-A017 op=replace scope=ALL src=CHECK L196
+OK   RE-A018 op=insert_after scope=ALL src=CHECK L197
+OK   RE-A019 op=replace scope=ALL src=CHECK L202
+OK   RE-A020 op=replace scope=ALL src=CHECK L213
+OK   RE-M01 op=field_append scope=RE-01 src=CHECK L36 (RE-01 severity field, point 17)
+OK   RE-M02 op=insert_after scope=RE-02 src=CHECK L42 (RE-02 corr. 1; "section 9 of this check" -> IS-729, CROSSCHECK D1.25)
+OK   RE-M03 op=replace scope=RE-08 src=CHECK L81 (RE-08 minor point 1; CROSSCHECK D1.21)
+OK   RE-M04 op=delete scope=RE-09 src=CHECK L92 (RE-09: MATCH part judging A06's handlers deleted)
+OK   RE-M05 op=replace scope=RE-11 src=CHECK L104 (RE-11 minor point)
+OK   RE-M06 op=replace scope=S2.4 src=CHECK L196 (table 2.4, row A03 P-13: from the anchor to the end of the cell)
+OK   RE-M07 op=replace scope=S2.6 src=CHECK L181, L198 (table 2.6, row A02 K-49: the key count; CROSSCHECK D1.21)
+OK   RE-M08 op=insert_after scope=S1 src=CHECK L202 (section 1: the fill route after the timeout route)
+OK   RE-M09 op=insert_after scope=S1 src=CHECK L203 (section 1: code re-read in the check)
+OK   RE-M10 op=row_append scope=S5 src=CHECK L207 (section 5, A10 row)
+OK   RE-M11 op=insert_after scope=S5 src=CHECK L208 (section 5, Other A09 parts: FL and LR)
+OK   RE-M11b op=replace scope=S5 src=CHECK L208 (records cell + RE-28)
+OK   RE-M12 op=replace scope=S6 src=CHECK L213 (section 6 severity line; the CHECK's new text carries the list, so the draft's list after it is replaced with it)
+OK   RE-M13 op=replace scope=S6 src=CHECK L213 (section 6 severity line)
+OK   RE-M14 op=insert_after scope=RE-14 src=CHECK L175 (RE-14 point 2: RE-28's case)
+OK   RE-M15 op=insert_after scope=S7 src=CHECK L175 (section 7 first bullet: RE-28's case)
+OK   RE-M16 op=insert_after scope=S7 src=CHECK L217 (section 7: placed in the first bullet's runtime list; the CHECK says "the second bullet's list", whose subject is intent)
+OK   RE-M17 op=insert_after scope=S7 src=CHECK L217 (section 7, contested readings bullet)
+OK   RE-M17b op=replace scope=S7 src=consequential (five contested readings now)
+OK   RE-M18 op=row_append scope=S4 src=CHECK L278 (RE-19 cross-reference)
+OK   RE-M19 op=row_append scope=S4 src=CHECK L278 (RE-20 cross-reference)
+OK   RE-D01 op=insert_before scope=ALL src=CHECK L169-L177 (RE-28 RESULT CHANGED); CROSSCHECK D1.1 (full ISSUE record in section 3)
+OK   RE-D02 op=replace scope=S4 src=CROSSCHECK D1.1 (pointer line where the MATCH row was)
+OK   RE-D03 op=insert_after scope=RE-08 src=CROSSCHECK D1.10 (A9 alignment 1: RE-08 part (1), second reading of (b), as XC-01)
+OK   RE-D04 op=replace scope=RE-08 src=CROSSCHECK D1.22 (point 9: SPEC "Fail fast, no silent" cited for its principle)
+OK   RE-D05 op=replace scope=ROW:RE-29 src=CROSSCHECK D1.21 (point 8: RE-29)
+OK   RE-D06 op=replace scope=S2.7 src=CROSSCHECK D1.21 (point 8: table 2.7 row A02 K-08)
+OK   RE-D07 op=replace scope=S2.6 src=CROSSCHECK D1.21 (point 8: the XC CHECK's two precisions where the key is named)
+OK   RE-D08 op=replace scope=S5 src=CROSSCHECK D1.21 (point 8: section 5 moves the key from PS to XC)
+OK   RE-D09 op=replace scope=S5 src=CROSSCHECK D1.21 (point 8: section 5, XC)
+OK   RE-D10 op=insert_after scope=RE-01 src=CROSSCHECK D1.23 (point 10: RE-01 point 20, at the end of the actual-behaviour field, whose bold label carries no colon)
+OK   RE-D11 op=replace scope=RE-01 src=CROSSCHECK D1.23 (consequential: the basis covers point 20)
+OK   RE-D12 op=replace scope=S2.1 src=CROSSCHECK D1.23 (consequential: section 2.1 row A09-AP-32)
+OK   RE-D13 op=row_append scope=S4 src=CROSSCHECK D1.16 (point 3: RE-22)
+OK   RE-D14 op=row_append scope=S4 src=CROSSCHECK D1.16 (point 3: RE-23)
+OK   RE-D15 op=insert_before scope=S7 src=CROSSCHECK D1.16 (point 3: the part's check's route 2 closed)
+OK   RE-D16 op=field_append scope=RE-04 src=CROSSCHECK D1.24 (point 11: A04 PR-10)
+OK   RE-D17 op=row_append scope=S4 src=CROSSCHECK D1.24 (point 11: A06 ET-15)
+OK   RE-D18 op=row_append scope=S4 src=CROSSCHECK D1.24 (point 11: A05 IN-08)
+OK   RE-D19 op=field_append scope=RE-16 src=RE lead decision 3; CROSSCHECK point 14 (RE-16 ownership flagged)
+OK   RE-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   RE-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+     RE-C01 replaced 1 occurrences
+OK   RE-C01 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 1)
+     RE-C02 replaced 1 occurrences
+OK   RE-C02 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 2)
+     RE-C03 replaced 1 occurrences
+OK   RE-C03 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 3)
+     RE-C04 replaced 1 occurrences
+OK   RE-C04 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 4)
+     RE-C05 replaced 3 occurrences
+OK   RE-C05 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 5)
+     RE-C06 replaced 2 occurrences
+OK   RE-C06 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 6)
+     RE-C07 replaced 2 occurrences
+OK   RE-C07 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 7)
+     RE-C08 replaced 5 occurrences
+OK   RE-C08 op=replace_all scope=ALL src=CROSSCHECK D1.25 (citations, row 8)
+OK   RE-S09 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   RE-S10 op=line_insert_after scope=S9 src=RE CHECK section 9 (C1, C2); CROSSCHECK D1.25 (IS-729, IS-730)
+OK   RE-S11 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   RE-S12 op=replace scope=RE-02 src=CROSSCHECK D1.25 (RE-02: IS-730)
+OK   RE-S13 op=replace scope=RE-02 src=CROSSCHECK D1.25 (RE-02: IS-729)
+OK   RE-F01 op=replace scope=S6 src=RE CHECK s.8 (summary of the check)
+OK   RE-F02 op=replace scope=S6 src=RE CHECK s.8
+OK   RE-F03 op=replace scope=S6 src=RE CHECK s.8
+OK   RE-F04 op=replace scope=S6 src=RE CHECK s.4.4
+OK   RE-F05 op=replace scope=S6 src=RE CHECK s.5 (RE-02 (d) contested)
+OK   RE-F06 op=replace scope=S6 src=CROSSCHECK D1.10 (RE-08 (1))
+OK   RE-F07 op=replace scope=S6 src=RE CHECK s.4.4 (RE-28 added)
+OK   RE-F08 op=replace scope=S6 src=RE CHECK s.4.4 (contested readings 3 -> 5)
+OK   RE-F09 op=replace scope=S6 src=RE CHECK s.4.4 (records observation on the STUDY)
+OK   RE-F10 op=insert_after scope=S6 src=RE CHECK s.4.4 (bases: RE-28)
+OK   RE-F11 op=replace scope=S6 src=consequential (RE-28 no longer a MATCH)
+OK   RE-F12 op=replace scope=ALL src=assembly working-file header
+OK   RE-F13 op=replace scope=S6 src=consequential (RE-28 an ISSUE: twelve records)
+OK   RE-F14 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 95 FAIL 0

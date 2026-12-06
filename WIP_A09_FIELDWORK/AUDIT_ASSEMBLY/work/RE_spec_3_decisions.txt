@@ -1,0 +1,148 @@
+@@@ id=RE-D01 | src=CHECK L169-L177 (RE-28 RESULT CHANGED); CROSSCHECK D1.1 (full ISSUE record in section 3) | op=insert_before | scope=ALL | sep=\n\n
+<<<OLD
+## 4. Match records
+>>>
+<<<NEW
+##### RE-28 — The composite figures of checks 4, 5 and 8 and of the H-7 cap take the maximum of the database floor and the composite, so a reservation-less PENDING_FILL row and an unplaced reservation present at once are counted once between them, against the "no overlap and no gap" partitions and the floors' stated purpose (with MATCH parts; result changed from MATCH in the part's check)
+
+- **Area and flow:** The composite figures of checks 4, 5 and 8 and of the H-7 cap under concurrent row changes and after a restart (A03 P-13's A09 side; A03-33 (d)).
+- **Issue category:** Intended against actual (the "no gap" partitions and the floors' stated purpose against the maximum, the basis the part's check gives); Logic and calculation (each figure is the maximum of the floor and the composite, not their sum).
+- **Intended behaviour and source** (HISTORICAL unless marked): Bug E (`core/state_store.py` L644 to L650, 2026-06-15; section 9, row 8): a single query "closes" the two-read race; Bug B, L824 to L830 (2026-06-19): "settled + live_reservations partition today's quota usage with no overlap"; FIX-185, RENG L592 to L602 and the sector docstring L435 to L443: the partition counts each entry once, "floored by DB truth", and "can only ever HARDEN"; `count_live_reservations`'s docstring (`capital/fund_manager.py` L1572 to L1573; IS-597): "callers already holding portfolio_lock (an RLock) re-acquire it safely"; the placer's OP-NS2 (`orders/order_placer.py` L121 to L124; A10's text; section 9, row 1): at a fill, "commit → record → exits", "commit-first"; A03 P-13 (UNKNOWN; IS-049): "whether the fund-manager lock and the order of the status write and the reservation pop prevent it is A09's"; A03-33 (d): Rama OPEN (RS-13).
+- **Actual code path:** RENG L303 to L306 and L310 (the floors and the dated counts, read first), L354 (the sector floor), L605 to L607, L660 to L663, L456 to L461 (the reservation terms, read later inside the checks); the approving thread holds `portfolio_lock` throughout (PROC L1307 to L1344), and every fund-manager mutation, the fill's commit included, takes the same lock. PROC L772 (the H-7 cap's figure); `orders/order_placer.py` L121 to L124 (OP-NS2), L2116 to L2145 (the fill path: `commit_to_used`, which pops the reservation under the fund manager's lock, then `record_entry_fill`, a separate store write); `orders/order_manager.py` L393 to L417 (`record_entry_fill` sets `status = 'OPEN'`) (A10's, interface).
+- **Actual behaviour and effective value:** FACT: as the code path states, the approving thread holds `portfolio_lock` throughout and every fund-manager mutation takes the same lock, while the fill thread's OPEN write is a separate store write. INTERPRETATION (code reading): the reservation set cannot change during an approval; trade rows can, and the fill thread's OPEN write, which follows the commit that pops the reservation (OP-NS2, commit-first; `orders/order_placer.py` L2116 to L2145; `orders/order_manager.py` L393 to L417), takes no fund-manager lock. An entry with a reservation is counted by the reservation term, and if its row also moves into the open or settled set during the approval it is counted twice, which only hardens the figure; a PENDING_FILL row without a reservation (committed but not yet OPEN, or a reservation lost at a restart) is counted by the floor only, and an unplaced reservation by the reservation term only. Because each figure is the maximum of the floor and the composite, not their sum, an approval that sees both kinds counts min(E, F) entries too few: check 4's authoritative total, check 5's figure, check 8's figure and the H-7 cap's figure (PROC L772). Check 4's legacy total covers the unplaced reservations included in the candidate's in-flight snapshot; checks 5 and 8 and the H-7 cap have no such term. Examples (re-derived): check 5 admits an eleventh entry with 8 settled, one committed-not-yet-OPEN and one unplaced reservation; after a restart with 2 PENDING_FILL rows whose reservations were lost, it admits 12 entries against 10 until the reservations are restored. Whether any route writes the open status before the commit, the only way to a transient double count, is A10's. Arithmetic (plain, re-derived in the part's check): check 5 at the committed 10, with 8 settled entries today, one filled entry G committed and its row still PENDING_FILL, and one entry H reserved and not placed: `daily_count` 9, `settled_today` 8, reservations 1, figure max(9, 9) = 9 < 10, so the candidate is admitted as the eleventh entry of the day. Check 4 at 5, with 3 open, G and H as above: authoritative max(3 + 1, 4) + 1 = 5; the legacy total is 4 plus the candidate's in-flight snapshot, 6 if the snapshot includes H (refused) but 5 if H incremented after the candidate and took the lock before it (admitted: 6 positions). The H-7 cap at 2 with one such G and one such H of the strategy: max(0 + 1, 1) + 1 = 2, admitted as the third. After a restart with 6 settled entries and 2 PENDING_FILL rows whose reservations were lost: check 5 admits 4 more before refusing, 12 entries against 10, until the lost reservations are restored.
+- **Evidence:** P03-S027, P03-S104, P03-S124, P03-S131; IS-049, IS-573; RS-13; A03 P-13, A03-33 (unchanged); `orders/order_placer.py` L121 to L124, L2116 to L2145; `orders/order_manager.py` L393 to L417; the arithmetic above.
+- **Result and classification:** ISSUE, with MATCH parts (A09 side). FACT; HISTORICAL; INTERPRETATION. ISSUE part: the composites' maximum with the floor does not count a reservation-less PENDING_FILL row and an unplaced reservation together, against the "no overlap and no gap" partitions (FIX-185, Bug B, the sector docstring's "counted EXACTLY ONCE") and FIX-185's "a PENDING_FILL row whose in-memory reservation was lost across a restart is still counted"; FIX-185's "commit pops it exactly as status flips to OPEN" does not describe the commit-first order at a fill (OP-NS2, two writes). MATCH parts: the lock fixes the reservation set; a double count, where it can occur, is stricter. A03 P-13 keeps its UNKNOWN in A03's record. No severity word: the case arises at the committed values (any fill handled while another entry is reserved and unplaced; a restart before the lost reservations are restored), so "latent" is not supported, and its effect (a cap passed by min(E, F)) is not "minor" on any evidence; at the committed observe mode check 8 only logs. KNOWN DEFECT considered and not given: (a) holds (the floor is the mechanism for a reservation-less PENDING_FILL row, the reservation term for an unplaced entry); (b) holds for checks 5 and 8 and the H-7 cap (with both kinds present the maximum gives the shortfall for certain) and fails for check 4 on the single reading (the legacy total can cover the shortfall, so the outcome is not certain); (c) has two plausible readings: reading A, the partitions' "no gap" and the floors' stated purpose claim every in-flight or open position, and the combined case arises under the documented set-up, so (c) holds, and with (d) holding (no source accepts an undercount; "can only ever HARDEN ... never loosen") a KNOWN DEFECT (provisional) would follow for checks 5 and 8 and the H-7 cap; reading B, the floors are stated only for the restart case and the partitions assume that the pop and the OPEN write coincide, so no source states that the combination is handled, and (c) fails. Flagged for ChatGPT's review with both outcomes; no KNOWN DEFECT is given on a contested reading.
+- **Categories found:** Intended against actual; Logic and calculation.
+- **Severity or impact where established:** No severity word: the case arises at the committed values (any fill handled while another entry is reserved and unplaced; a restart before the lost reservations are restored), so "latent" is not supported, and its effect (a cap passed by min(E, F)) is not "minor" on any evidence; at the committed observe mode check 8 only logs. Whether such a shortfall ever admitted an entry in production is UNKNOWN / NOT ESTABLISHED (RE-14 point 2).
+- **Owner:** A09 (the composites, including the H-7 cap's, D-44 P1); A03 (snapshot semantics only, P-13 unchanged); A10 (the commit-then-record order at a fill and at partial fills, interface); parts FL and LR (when lost reservations are restored after a restart, interface).
+- **Cross-reference:** A09-AP-34; INH A03 P-13 (UNKNOWN, unchanged); entry A03-33 (d) (Rama OPEN, RS-13; unchanged); RE-15 (the legacy total's double count, a different mechanism); RE-19, RE-20 and RE-25 (the composite figures); RE-14 point 2 (runtime); P03-S124 (the STUDY's per-entry argument, a records observation, not counted).
+- **Rama:** not needed (the contested reading of condition (c) is flagged for ChatGPT's review).
+>>>
+
+@@@ id=RE-D02 | src=CROSSCHECK D1.1 (pointer line where the MATCH row was) | op=replace | scope=S4
+<<<OLD
+| RE-28 | The composite figures of checks 4, 5 and 8 under concurrent row changes (A03 P-13's A09 side; A03-33 (d)) | Bug E (`core/state_store.py` L644 to L650, 2026-06-15; section 9, row 8): a single query "closes" the two-read race; Bug B, L824 to L830 (2026-06-19): "settled + live_reservations partition today's quota usage with no overlap"; FIX-185, RENG L592 to L602 and the sector docstring L435 to L443: the partition counts each entry once, "floored by DB truth", and "can only ever HARDEN"; `count_live_reservations`'s docstring (`capital/fund_manager.py` L1572 to L1573; IS-597): "callers already holding portfolio_lock (an RLock) re-acquire it safely"; the placer's OP-NS2 (`orders/order_placer.py` L121 to L124; A10's text; section 9, row 1): at a fill, "commit → record → exits", "commit-first"; A03 P-13 (UNKNOWN; IS-049): "whether the fund-manager lock and the order of the status write and the reservation pop prevent it is A09's"; A03-33 (d): Rama OPEN (RS-13) | RENG L303 to L306 and L310 (the floors and the dated counts, read first), L354 (the sector floor), L605 to L607, L660 to L663, L456 to L461 (the reservation terms, read later inside the checks); the approving thread holds `portfolio_lock` throughout (PROC L1307 to L1344), and every fund-manager mutation, the fill's commit included, takes the same lock. INTERPRETATION (code reading): the reservation set cannot change during an approval; each composite takes the maximum with a floor that counts PENDING_FILL and is read before the composite's own row read; so an entry that is PENDING_FILL, OPEN or PARTIAL at the floor's read is never missed: if its reservation was already popped while its row is still PENDING_FILL (the commit-first order OP-NS2 states), the floor counts it; if its row moves into the open or settled set during the approval while its reservation is still held, it is counted twice, which only hardens the figure; a row closing between the reads leaves the floor counting it; a new row appearing between the reads belongs to an entry whose reservation is already counted. Whether any route writes the open status before the commit, the only way to the double count, is A10's (the partial-fill and adoption routes; not established here) | P03-S027, P03-S104, P03-S124, P03-S131; IS-049, IS-573; RS-13; A03 P-13, A03-33 (unchanged) | MATCH (A09 side: no undercount, as the comments' "no gap" and "can only HARDEN" state; a transient double count, where it can occur, is stricter, against the literal "no overlap"). A03 P-13 keeps its UNKNOWN in A03's record. Owner A09; A03 (snapshot semantics only); A10 (the order at partial fills and adoptions, interface). The legacy total's double count, a different mechanism: RE-15 |
+>>>
+<<<NEW
+| RE-28 | RESULT CHANGED in the part's check (MATCH -> ISSUE, no severity word): recorded in section 3 | — | — | — | — |
+>>>
+
+@@@ id=RE-D03 | src=CROSSCHECK D1.10 (A9 alignment 1: RE-08 part (1), second reading of (b), as XC-01) | op=insert_after | scope=RE-08
+<<<OLD
+(b) holds for (1) to (3) on the single reading (the fallback applies for certain);
+>>>
+<<<NEW
+for (1) a second plausible reading of (b), as for XC-01 (the cross-part check): the schema default works as its own sources declare it (A02 L-42's documented revert value; the test's stated choice), the conflict with the "No Silent Fallbacks" standard being one between the sources of a working mechanism, which the single reading tests under (d) (the VO-04 test); on that reading (b) fails for (1); the outcome is unchanged, (c) failing on either reading (flagged for ChatGPT's review with XC-01);
+>>>
+
+@@@ id=RE-D04 | src=CROSSCHECK D1.22 (point 9: SPEC "Fail fast, no silent" cited for its principle) | op=replace | scope=RE-08
+<<<OLD
+against silent fallbacks: SPEC section 1.4 L75 (IS-502; 2026-04-14), "Fail fast, no silent";
+>>>
+<<<NEW
+against silent fallbacks: SPEC section 1.4 L75 (IS-502; 2026-04-14), "Fail fast, no silent", whose text concerns exception handling ("Every exception either logs full traceback and raises, OR is explicitly handled with documented recovery"); cited for its principle only (INTERPRETATION);
+>>>
+
+@@@ id=RE-D05 | src=CROSSCHECK D1.21 (point 8: RE-29) | op=replace | scope=ROW:RE-29
+<<<OLD
+`risk.price_drift_threshold` to nobody (A02 K-08, part PS's, cited)
+>>>
+<<<NEW
+`risk.price_drift_threshold` to no runtime consumer (the placer's own default applies; the dashboard shows the file value; A02 K-08 unchanged; the fact is recorded once, in XC-01 part (2), cited)
+>>>
+
+@@@ id=RE-D06 | src=CROSSCHECK D1.21 (point 8: table 2.7 row A02 K-08) | op=replace | scope=S2.7
+<<<OLD
+| A02 K-08 | PS | `risk.price_drift_threshold` does not reach the engine (RE-29) |
+>>>
+<<<NEW
+| A02 K-08 | PS | `risk.price_drift_threshold` does not reach the engine (RE-29) (the fact recorded in XC-01 part (2)) |
+>>>
+
+@@@ id=RE-D07 | src=CROSSCHECK D1.21 (point 8: the XC CHECK's two precisions where the key is named) | op=replace | scope=S2.6
+<<<OLD
+`price_drift_threshold` does not reach the engine
+>>>
+<<<NEW
+`price_drift_threshold` does not reach the engine (no validator, CFGLOADER L807; no runtime consumer; the fact recorded in XC-01 part (2))
+>>>
+
+@@@ id=RE-D08 | src=CROSSCHECK D1.21 (point 8: section 5 moves the key from PS to XC) | op=replace | scope=S5
+<<<OLD
+A02 K-08 (`risk.price_drift_threshold` not reaching the engine); 
+>>>
+<<<NEW
+
+>>>
+
+@@@ id=RE-D09 | src=CROSSCHECK D1.21 (point 8: section 5, XC) | op=replace | scope=S5
+<<<OLD
+XC: A09-U-31, A09-U-34; A02 K-40 to K-42; A05-48; A06 EV-19; A07 XS-08
+>>>
+<<<NEW
+XC: A09-U-31, A09-U-34; A02 K-40 to K-42; A05-48; A06 EV-19; A07 XS-08; A02 K-08's `risk.price_drift_threshold` (no validator, no runtime consumer; the fact recorded in XC-01 part (2))
+>>>
+
+@@@ id=RE-D10 | src=CROSSCHECK D1.23 (point 10: RE-01 point 20, at the end of the actual-behaviour field, whose bold label carries no colon) | op=insert_after | scope=RE-01
+<<<OLD
+which the code tests with `enforced_pnl < 0` (L722).
+>>>
+<<<NEW
+(20) RENG L312 to L315 describes a load-time coercion of intent ("while force_intraday_only coerces every strategy to INTRADAY") that the loader no longer performs (Option A, 10-Jul-2026: `strategies/loader.py` L114 to L124, L137 to L149); the guard's stated outcome still holds through strategy control (A07's); a text no code reads, "minor" on RE-01's basis; KNOWN DEFECT not considered (a text) (the cross-part check).
+>>>
+
+@@@ id=RE-D11 | src=CROSSCHECK D1.23 (consequential: the basis covers point 20) | op=replace | scope=RE-01
+<<<OLD
+Basis for "minor" (points 1 to 16, 18 and 19):
+>>>
+<<<NEW
+Basis for "minor" (points 1 to 16 and 18 to 20):
+>>>
+
+@@@ id=RE-D12 | src=CROSSCHECK D1.23 (consequential: section 2.1 row A09-AP-32) | op=replace | scope=S2.1
+<<<OLD
+KNOWN DEFECT not considered for points 1 to 16, 18 and 19, considered and not given for point 17
+>>>
+<<<NEW
+KNOWN DEFECT not considered for points 1 to 16 and 18 to 20, considered and not given for point 17
+>>>
+
+@@@ id=RE-D13 | src=CROSSCHECK D1.16 (point 3: RE-22) | op=row_append | scope=S4 | row=RE-22 | cell=6 | sep=;SPACE
+<<<NEW
+a NaN or infinite unrealized term: FL-19 (iii); the engine compares it without a finiteness test (L700, L712, L722); a NaN or infinite total, availability or margin cannot reach the engine (ledger columns `REAL NOT NULL`; the sizer raises first): the cross-part check
+>>>
+
+@@@ id=RE-D14 | src=CROSSCHECK D1.16 (point 3: RE-23) | op=row_append | scope=S4 | row=RE-23 | cell=6 | sep=;SPACE
+<<<NEW
+a NaN or infinite unrealized term: FL-19 (iii); the engine compares it without a finiteness test (L700, L712, L722); a NaN or infinite total, availability or margin cannot reach the engine (ledger columns `REAL NOT NULL`; the sizer raises first): the cross-part check
+>>>
+
+@@@ id=RE-D15 | src=CROSSCHECK D1.16 (point 3: the part's check's route 2 closed) | op=insert_before | scope=S7 | sep=NONE
+<<<OLD
+- The receiving-side and neighbouring behaviour handed off
+>>>
+<<<NEW
+- Non-finite runtime values at the engine's comparisons (a route the part's check found not traced): examined in the cross-part check. The engine checks no input for finiteness, but of its inputs only the unrealized term can be non-finite on the code at the baseline, and that route is counted once, in FL-19 part (iii) (RE-22 and RE-23 cite it); a NaN or infinite total, availability or margin cannot reach the engine (the ledger's `REAL NOT NULL` columns refuse a NaN before any state change; the sizer raises on an infinite total before approval). No record in this part.
+
+>>>
+
+@@@ id=RE-D16 | src=CROSSCHECK D1.24 (point 11: A04 PR-10) | op=field_append | scope=RE-04 | field=Cross-reference
+<<<NEW
+A04 PR-10 (context only; its question, whether the entry rules let one symbol hold both product rows, stays A10's, unchanged): at A09's side check 10 is product-blind (`has_active_position` counts any PENDING_FILL, OPEN or PARTIAL trade of the symbol, `core/state_store.py` L934 to L948, A03's SQL), so a second row of one symbol cannot pass A09's entry checks except in this record's window (the cross-part check).
+>>>
+
+@@@ id=RE-D17 | src=CROSSCHECK D1.24 (point 11: A06 ET-15) | op=row_append | scope=S4 | row=RE-27 | cell=6 | sep=;SPACE
+<<<NEW
+A06 ET-15 (failure and lock contention: closed on error, no deadlock; context only, A06's record unchanged; the lock's span is this row's, the reads under it RE-05's; the cross-part check)
+>>>
+
+@@@ id=RE-D18 | src=CROSSCHECK D1.24 (point 11: A05 IN-08) | op=row_append | scope=S4 | row=RE-30 | cell=6 | sep=;SPACE
+<<<NEW
+A05 IN-08 (the processor's sector lookup names methods the cache lacks, A06's call sites; context only, A05's record unchanged; the engine's own lookup is this row's; the cross-part check)
+>>>
+
+@@@ id=RE-D19 | src=RE lead decision 3; CROSSCHECK point 14 (RE-16 ownership flagged) | op=field_append | scope=RE-16 | field=Owner | sep=SPACE
+<<<NEW
+The split between A09 (the engine's contract, which does not expose the counts) and A06 (the handlers' alerts) is an ownership point flagged for ChatGPT's AUDIT review (no source names a single owner); no approved record is changed.
+>>>
+

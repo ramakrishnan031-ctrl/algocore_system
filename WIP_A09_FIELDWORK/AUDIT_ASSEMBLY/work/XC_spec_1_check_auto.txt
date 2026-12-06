@@ -1,0 +1,240 @@
+@@@ id=XC-A001 | src=CHECK L37 | op=replace | scope=XC-01
+<<<OLD
+a non-finite value passes the validators (A02 L-11, unchanged), and its effect on the derivations is PD-14's, as part PD's check extended it to the configuration route (cited)
+>>>
+<<<NEW
+a NaN passes the schema's range rules for `entry_offset_pct`, `sl_min_pct`, `sl_max_pct` and `tgt_risk_reward`, and +infinity the ratio's (`v <= 0`), while +infinity is refused by the offset's and the bounds' `>= 1` tests and the cross-field rule refuses a NaN or infinite `sl_pct` under FIXED_PCT (SSCHEMA L215 to L249, L300 to L312; rules of the kind A02 L-11 records for the configuration loader, A02's record unchanged; INTERPRETATION, the workspace's Python semantics; the production versions UNKNOWN, A01 B-41); the effect on the derivations is PD-14 part (iii)'s, as part PD's check added it (cited)
+>>>
+
+@@@ id=XC-A002 | src=CHECK L38 | op=replace | scope=XC-01
+<<<OLD
+LOCKED CL3 L751 to L754 (2026-04-14; IS-627): `extra='forbid'` so that a mistyped key fails the load instead of silently using "a schema default"
+>>>
+<<<NEW
+LOCKED S4 L2651 (IS-528): "extra='forbid' (Project Rule 14)" for the strategy schema, with LOCKED CL3 L751 to L754 (2026-04-14; IS-627), which states the same rule for the configuration loader's models: a mistyped key fails the load instead of silently using "a schema default"
+>>>
+
+@@@ id=XC-A003 | src=CHECK L38 | op=replace | scope=XC-01
+<<<OLD
+(a MATCH part, as CL3 and SSCHEMA L47 state)
+>>>
+<<<NEW
+(a MATCH part, as S4 L2651 and SSCHEMA L47 state, and as CL3 states for the configuration models)
+>>>
+
+@@@ id=XC-A004 | src=CHECK L39 | op=replace | scope=XC-01
+<<<OLD
+and the three admission paths that read the fields
+>>>
+<<<NEW
+and the admission paths that read each field: `entry_offset_pct` only in `_derive_prices` on FCFS and at the re-anchor (L1028 to L1030, L1098 to L1100), the retest path pricing from the structure and the live estimate (L2435 to L2443) and the gate path from stored prices (L2095 to L2099); `tgt_risk_reward` in `_derive_target` on FCFS and retest (L1368, L2467) and in the hand-off to the placer on all three paths (L1459, L2265, L2560); the cap on all three (L1311, L2141, L2477)
+>>>
+
+@@@ id=XC-A006 | src=CHECK L45 | op=replace | scope=XC-01
+<<<OLD
+whose reliance on the default PD-08 records (cited)
+>>>
+<<<NEW
+whose reliance on the default A02 T-08 records (PD-08 records the absence; at the committed windows it changes nothing, route (vi))
+>>>
+
+@@@ id=XC-A007 | src=CHECK L52 | op=replace | scope=XC-02
+<<<OLD
+M17's "Sizer says HOW MANY; risk_engine says CAN WE TAKE THIS TRADE" with RE5's ten checks (IS-504, IS-566, IS-567)
+>>>
+<<<NEW
+M17's "Sizer says HOW MANY; risk_engine says CAN WE TAKE THIS TRADE" with RE5's checks (nine in M17, ten in the module docstring's RE5, IC-508; IS-504, IS-566, IS-567; the three checks in question are in both)
+>>>
+
+@@@ id=XC-A008 | src=CHECK L64 | op=replace | scope=XC-03
+<<<OLD
+after the floor of one share the two weights give different sizes only for a raw quantity of 3 or more (3: 1 against 2; 10: 5 against 7), and the same size for 1 or 2
+>>>
+<<<NEW
+after the floor of one share the two weights give the same size for a raw quantity of 1, 2 or 4 and different sizes for every other raw quantity from 3 upward (3: 1 against 2; 4: 2 either way; 10: 5 against 7)
+>>>
+
+@@@ id=XC-A009 | src=CHECK L64 | op=replace | scope=ROW:A09-U-32
+<<<OLD
+only for a raw quantity of 3 or more
+>>>
+<<<NEW
+for a raw quantity of 3 or more except 4
+>>>
+
+@@@ id=XC-A010 | src=CHECK L65 | op=insert_after | scope=XC-03
+<<<OLD
+(64.5 becomes 64, LOW, where half up gives 65, MEDIUM)
+>>>
+<<<NEW
+— the boundary at the committed `off` route; QS-04 also records, on the HardGate `enforce` route (not the committed mode), a kept sum of 44.4 that computes to 55.49999999999999 and 55 (LOW), the v3 MEDIUM needing a kept sum above 44.4 (A07 AUDIT L2366)
+>>>
+
+@@@ id=XC-A011 | src=CHECK L65 | op=replace | scope=ROW:A09-U-32
+<<<OLD
+the boundary that A07 QS-04 names (64.5)
+>>>
+<<<NEW
+the boundary that A07 QS-04 names at the committed route (64.5; a second on the non-committed `enforce` route)
+>>>
+
+@@@ id=XC-A012 | src=CHECK L66 | op=replace | scope=XC-03
+<<<OLD
+a ratio of 1.4 in `tiered_qty` before the floor
+>>>
+<<<NEW
+a ratio of 1.4 in `raw_qty × effective_mult` before the floor (PSZ L602)
+>>>
+
+@@@ id=XC-A015 | src=CHECK L68 | op=replace | scope=XC-03
+<<<OLD
+the sizer's "Rs10,587", "three real CNC entries", "20 of 20" and "the delivery (CNC) path IS live and HAS traded"
+>>>
+<<<NEW
+the sizer's "Rs10,587", "three real CNC entries" and "20 of 20" (PSZ L653, L372, L152) and the delivery keys' comment "the delivery (CNC) path IS live and HAS traded" (SYSCFG L245, A02's file)
+>>>
+
+@@@ id=XC-A016 | src=CHECK L69 | op=replace | scope=XC-03
+<<<OLD
+INTERPRETATION: the "216 / 1" of the A06 inventory and the AUDIT's 217 differ by the re-added slots line
+>>>
+<<<NEW
+INTERPRETATION: the "216 / 1" of the A06 inventory and the AUDIT's "217 lines added" differ by one line, perhaps the re-added slots tuple; the shallow clone cannot show which (no result depends on it)
+>>>
+
+@@@ id=XC-A017 | src=CHECK L77 | op=replace | scope=XC-04
+<<<OLD
+A07-Q13 (OPEN FOR RAMA, A07's) and A07-26 (Rama: D, Leave OPEN; RS-17) unchanged
+>>>
+<<<NEW
+A07-Q13, raised with Rama as A07-26 (History: OPEN QUESTION; Rama answered D, Leave OPEN / not established, 25-Nov-2026; RS-17), unchanged
+>>>
+
+@@@ id=XC-A018 | src=CHECK L90 | op=replace | scope=XC-06
+<<<OLD
+SL-13 being cited in GA-02
+>>>
+<<<NEW
+SL-13 being cited in GA-02 and GA-07
+>>>
+
+@@@ id=XC-A019 | src=CHECK L97 | op=replace | scope=ROW:XC-07
+<<<OLD
+the gate and retest paths take their own `now` after their window test (L2042, L2399)
+>>>
+<<<NEW
+the gate and retest paths take their own `now` for their window test (L2042 and L2399, read immediately before the tests at L2043 and L2400)
+>>>
+
+@@@ id=XC-A020 | src=CHECK L99 | op=replace | scope=ROW:XC-07
+<<<OLD
+(GA-05; its clock is set beside the governor's in GA-07, cited)
+>>>
+<<<NEW
+(GA-05, whose ISSUE part (iii) item (4) counts this read against the time authority's rule — minor, the class never constructed; KNOWN DEFECT not given, (b) fails as unwired — and GA-07, which lists the clock among the population differences; cited)
+>>>
+
+@@@ id=XC-A022 | src=CHECK L108 | op=replace | scope=ROW:XC-08
+<<<OLD
+EV-19's line between A06 and A07 stays OPEN FOR RAMA (A06's; neither reading adopted here)
+>>>
+<<<NEW
+EV-19's line between A06 and A07 was decided by Rama after A06 closed (D-38, 20-Nov-2026: reading (b), the hand-over at the screening call, PROC L998; OIR A06-08 governs, the approved A06 records not being edited); under it the governor's call before the screening call is recorded on A06's side at the interface and its logic is A09's, as GA-13 records
+>>>
+
+@@@ id=XC-A023 | src=CHECK L109 | op=replace | scope=ROW:XC-08
+<<<OLD
+the V3 observer and the allocator L1141 to L1168 (A18's)
+>>>
+<<<NEW
+the V3 observer and the allocator L1136 to L1172 (A18's)
+>>>
+
+@@@ id=XC-A024 | src=CHECK L137 | op=replace | scope=S1
+<<<OLD
+(the entry gate's own docstring L103 and the processor's comment L2237 only)
+>>>
+<<<NEW
+(the only lines naming the gate are its own docstring L103 and the processor's comment L2237; the other eight are set and counter calls)
+>>>
+
+@@@ id=XC-A025 | src=CHECK L137 | op=replace | scope=S1
+<<<OLD
+(the processor's and the fund manager's `time.monotonic()` intervals, the kill switch's (A13's) and the performance allocator's `date.today()`, L73)
+>>>
+<<<NEW
+(the processor's, the fund manager's and the kill switch's (A13's) `time.monotonic()` intervals, and the performance allocator's `date.today()`, L73)
+>>>
+
+@@@ id=XC-A027 | src=CHECK L138 | op=replace | scope=S2.7
+<<<OLD
+`price_drift_threshold` reaches no consumer
+>>>
+<<<NEW
+`price_drift_threshold` reaches no runtime consumer (the dashboard shows the file value, A02 K-08)
+>>>
+
+@@@ id=XC-A028 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+reaches no consumer
+>>>
+<<<NEW
+reaches no runtime consumer (the dashboard shows the file value: A02 K-08, A15's)
+>>>
+
+@@@ id=XC-A029 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+(GA-07)
+>>>
+<<<NEW
+(GA-05 part (iii) (4) counts it; GA-07 lists the clock)
+>>>
+
+@@@ id=XC-A030 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+`risk.price_drift_threshold` is validated and committed with no consumer
+>>>
+<<<NEW
+`risk.price_drift_threshold` has a schema default of 0.005 and no validator (`core/config_loader.py` L807) and is committed at 0.005 with no runtime consumer
+>>>
+
+@@@ id=XC-A031 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+only for a raw quantity of 3 or more
+>>>
+<<<NEW
+for a raw quantity of 3 or more except 4
+>>>
+
+@@@ id=XC-A032 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+the 22 related records
+>>>
+<<<NEW
+the 24 related records (with A01 M-07 and M-08; A03 Q-23, A04 CG-08 and CG-22 borderline)
+>>>
+
+@@@ id=XC-A033 | src=CHECK L139 | op=replace | scope=S5
+<<<OLD
+GA-07 records the clock
+>>>
+<<<NEW
+GA-05 part (iii) (4) counts the clock; GA-07 lists it
+>>>
+
+@@@ id=XC-A036 | src=CHECK L141 | op=replace | scope=S7
+<<<OLD
+The 22 related records
+>>>
+<<<NEW
+The 24 related records (A01 M-07 and M-08 added by the check; three borderline)
+>>>
+
+@@@ id=XC-A037 | src=CHECK L143 | op=replace | scope=S9
+<<<OLD
+`config/system_config.yaml` L144 to L155 and L199
+>>>
+<<<NEW
+`config/system_config.yaml` L144 to L155 (L199 is IS-588's)
+>>>
+

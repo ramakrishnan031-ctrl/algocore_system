@@ -1,0 +1,81 @@
+OK   XC-A001 op=replace scope=XC-01 src=CHECK L37
+OK   XC-A002 op=replace scope=XC-01 src=CHECK L38
+OK   XC-A003 op=replace scope=XC-01 src=CHECK L38
+OK   XC-A004 op=replace scope=XC-01 src=CHECK L39
+OK   XC-A006 op=replace scope=XC-01 src=CHECK L45
+OK   XC-A007 op=replace scope=XC-02 src=CHECK L52
+OK   XC-A008 op=replace scope=XC-03 src=CHECK L64
+OK   XC-A009 op=replace scope=ROW:A09-U-32 src=CHECK L64
+OK   XC-A010 op=insert_after scope=XC-03 src=CHECK L65
+OK   XC-A011 op=replace scope=ROW:A09-U-32 src=CHECK L65
+OK   XC-A012 op=replace scope=XC-03 src=CHECK L66
+OK   XC-A015 op=replace scope=XC-03 src=CHECK L68
+OK   XC-A016 op=replace scope=XC-03 src=CHECK L69
+OK   XC-A017 op=replace scope=XC-04 src=CHECK L77
+OK   XC-A018 op=replace scope=XC-06 src=CHECK L90
+OK   XC-A019 op=replace scope=ROW:XC-07 src=CHECK L97
+OK   XC-A020 op=replace scope=ROW:XC-07 src=CHECK L99
+OK   XC-A022 op=replace scope=ROW:XC-08 src=CHECK L108
+OK   XC-A023 op=replace scope=ROW:XC-08 src=CHECK L109
+OK   XC-A024 op=replace scope=S1 src=CHECK L137
+OK   XC-A025 op=replace scope=S1 src=CHECK L137
+OK   XC-A027 op=replace scope=S2.7 src=CHECK L138
+OK   XC-A028 op=replace scope=S5 src=CHECK L139
+OK   XC-A029 op=replace scope=S5 src=CHECK L139
+OK   XC-A030 op=replace scope=S5 src=CHECK L139
+OK   XC-A031 op=replace scope=S5 src=CHECK L139
+OK   XC-A032 op=replace scope=S5 src=CHECK L139
+OK   XC-A033 op=replace scope=S5 src=CHECK L139
+OK   XC-A036 op=replace scope=S7 src=CHECK L141
+OK   XC-A037 op=replace scope=S9 src=CHECK L143
+OK   XC-M01 op=insert_after scope=XC-01 src=CHECK L41 (XC-01 correction 5: the second reading of (b); placed after the KD sentence, since an insertion after the (b) clause would split it)
+OK   XC-M02 op=insert_after scope=XC-01 src=CHECK L40 (XC-01 correction 4: after route (vii))
+OK   XC-M03 op=replace scope=XC-02 src=CHECK L53 (XC-02 minor wording, "suggested", for consistency with the part's own rule)
+OK   XC-M04 op=replace scope=S6 src=CHECK L53 and L140 (section 6 KNOWN DEFECT row, XC-02 entry, "may read")
+OK   XC-M05 op=replace scope=XC-03 src=CHECK L66 (XC-03 correction 3: the weights marked as committed values)
+OK   XC-M06 op=replace scope=XC-03 src=CHECK L67 (XC-03 correction 4, the CHECK's elisions filled from the draft; CROSSCHECK D1.8 (A05 XC-09) and point 11 (the outcome, D1.24))
+OK   XC-M07 op=replace scope=XC-03 src=CHECK L143 (section 9 bullet: XC-03 point 3's count of unlisted passages)
+OK   XC-M08 op=replace scope=ROW:A09-U-33 src=CHECK L143 (consequential: section 2.2 row A09-U-33 repeats the statement) and L67 (the same counts in section 2.2)
+OK   XC-M09 op=replace scope=S2.7 src=CHECK L138 (section 2.7: A09-Q-14)
+OK   XC-M10 op=replace scope=S2.7 src=CHECK L138 (section 2.7: A06 PQ-08)
+OK   XC-M11 op=replace scope=ROW:A06 EV-19 src=CHECK L108 (XC-08 correction 1, consequential: section 2.6 EV-19 row)
+OK   XC-M12 op=replace scope=ROW:A02 K-40 src=CHECK L125 and L138 (section 2.6 K-40 row: K-05's classification)
+OK   XC-M13 op=replace scope=S2.8 src=CHECK L138 (section 2.8 row "10: restart": LR-17)
+OK   XC-M14 op=replace scope=S2.8 src=CHECK L132 and L138 (section 2.8 row "10: missing or invalid data": LR-21)
+OK   XC-M15 op=delete scope=S5 src=CHECK L108 and L139 (section 5, A06 row: the EV-19 clause deleted, D-38)
+OK   XC-M16 op=replace scope=S5 src=CHECK L139 and section 5 (the assembly row's LR sentence as the check's verification gives it)
+OK   XC-M17 op=replace scope=S6 src=CHECK L140 (section 6: «27 related records» -> «29»)
+OK   XC-M18 op=replace scope=S6 src=CHECK L140 (section 6: the "Contested readings" row 0 -> 1)
+OK   XC-M19 op=delete scope=S7 src=CHECK L108 and L141 (section 7, third bullet: the EV-19 clause deleted, D-38)
+OK   XC-M20 op=replace scope=S7 src=CHECK L141 and section 5 (section 7: the LR bullet superseded by the check's verification)
+OK   XC-M21 op=replace scope=S8 src=CHECK L108 and L142 (section 8, item 4 replaced: D-38)
+OK   XC-M22 op=replace scope=S8 src=CHECK L77 and L142 (section 8, item 5: A07-Q13 raised as A07-26, as in XC-04)
+OK   XC-M23 op=insert_after scope=ROW:XC-07 src=CHECK L98 (XC-07 correction 2: (b′) after INTERPRETATION (b))
+OK   XC-M24 op=insert_after scope=ROW:XC-07 src=CHECK L98 (XC-07 correction 2: the Result cell qualified)
+OK   XC-D01 op=replace scope=ROW:XC-10 src=CROSSCHECK D1.23 (point 10: XC-10's cross-reference to RE-01 point 20)
+OK   XC-D02 op=replace scope=ROW:XC-07 src=CROSSCHECK D1.24 (point 11: A03 Z-29)
+OK   XC-D03 op=replace scope=S7 src=CROSSCHECK point 11 (outcome for the related records; D1.24)
+OK   XC-D04 op=replace scope=S2.8 src=CROSSCHECK point 3 (non-finite values counted once each; D1.16)
+OK   XC-D05 op=replace scope=S5 src=D-17 cleanup (the row records cross-part facts; the cross-part check has run)
+OK   XC-D06 op=replace scope=S5 src=CROSSCHECK D1.21 (point 8: RE-29's pointer aligned)
+OK   XC-D07 op=replace scope=S5 src=CROSSCHECK point 11 (outcome for the related records)
+OK   XC-S01 op=replace scope=S9 src=CROSSCHECK D1.25 (heading)
+OK   XC-S02 op=replace scope=S9 src=CROSSCHECK D1.25 (preamble)
+OK   XC-S03 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S04 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S05 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S06 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S07 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S08 op=replace scope=S9 src=CROSSCHECK D1.25 (point 12: IS number in the first cell)
+OK   XC-S09 op=replace scope=S1 src=CROSSCHECK D1.25 (section 1 pointer)
+OK   XC-C01 op=replace scope=XC-01 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C02 op=replace scope=ROW:XC-07 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C03 op=replace scope=ROW:XC-07 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C04 op=replace scope=ROW:XC-11 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C05 op=replace scope=XC-03 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C06 op=replace scope=XC-03 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-C07 op=replace scope=ROW:A09-U-33 src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers)
+OK   XC-F01 op=replace scope=S6 src=XC CHECK s.9 (summary of the check); the assembly's changes (XC lead decisions; CROSSCHECK D1.8, D1.21, D1.23 to D1.25)
+OK   XC-F02 op=replace scope=ALL src=assembly working-file header
+OK   XC-F03 op=replace scope=ALL src=assembly working-file header
+TOTAL OK 80 FAIL 0

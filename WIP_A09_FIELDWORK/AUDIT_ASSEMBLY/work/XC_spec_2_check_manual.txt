@@ -1,0 +1,186 @@
+@@@ id=XC-M01 | src=CHECK L41 (XC-01 correction 5: the second reading of (b); placed after the KD sentence, since an insertion after the (b) clause would split it) | op=insert_after | scope=XC-01 | sep=SPACE
+<<<OLD
+(d) not reached (LOCKED S3 itself declares the default values while S5 forbids relying on them for absent keys; not weighed further).
+>>>
+<<<NEW
+A second plausible reading: the default mechanism works as its own sources declare it (LOCKED S3's listed defaults; the schema's field declarations), the conflict with S5 being one between the sources of a working mechanism, which the single reading tests under (d) (the VO-04 test); on that reading (b) fails. (c) fails on both readings and (d) fails (S3 itself declares the default values), so no KNOWN DEFECT on either; flagged for ChatGPT's review with RE-08 part (1), which has the same structure.
+>>>
+
+@@@ id=XC-M02 | src=CHECK L40 (XC-01 correction 4: after route (vii)) | op=insert_after | scope=XC-01 | sep=SPACE
+<<<OLD
+absent system-configuration keys taking their defaults are A02 L-04's (unchanged; its list was not compared here).
+>>>
+<<<NEW
+The positional files' `sl_atr_multiplier` 2.0 and `tgt_atr_multiplier` 3.0 differ from their schema defaults (1.5, 2.5), but no A09 code reads either field (`_derive_prices` and `_derive_target` fall back to FIXED_PCT for ATR without them, L1802 to L1811, L1913 to L1922); `lot_size` and `tgt_pct` equal their defaults in all sixteen files. On route (iv) the processor's own `ZERO_SL` reject (L1825 to L1835) would also refuse a 0.0 stop distance, after the load.
+>>>
+
+@@@ id=XC-M03 | src=CHECK L53 (XC-02 minor wording, "suggested", for consistency with the part's own rule) | op=replace | scope=XC-02
+<<<OLD
+KNOWN DEFECT considered and not given: (a) fails (no code reads either document, so no mechanism exists for the case); (b) to (d) not reached.
+>>>
+<<<NEW
+KNOWN DEFECT not considered (documents; no code reads either text).
+>>>
+
+@@@ id=XC-M04 | src=CHECK L53 and L140 (section 6 KNOWN DEFECT row, XC-02 entry, "may read") | op=replace | scope=S6
+<<<OLD
+and in XC-02 ((a) fails: no code reads either document; (b) to (d) not reached)
+>>>
+<<<NEW
+and in XC-02 not considered (documents)
+>>>
+
+@@@ id=XC-M05 | src=CHECK L66 (XC-03 correction 3: the weights marked as committed values) | op=replace | scope=XC-03
+<<<OLD
+decides between the weights 0.50 and 0.70,
+>>>
+<<<NEW
+decides between the committed weights 0.50 and 0.70 (SYSCFG L239 to L240; FACT about the file, A09-U-01),
+>>>
+
+@@@ id=XC-M06 | src=CHECK L67 (XC-03 correction 4, the CHECK's elisions filled from the draft; CROSSCHECK D1.8 (A05 XC-09) and point 11 (the outcome, D1.24)) | op=replace | scope=XC-03
+<<<OLD
+31 records cite A09 code (an A09 file, an A09 function, class or helper name, `fm_ledger` or `portfolio_lock`) without naming A09 in any field; one is an owner-row item (A04 OA-36, among the thirteen whose Owner field does not name A09, P07-S034) and 27 are in no list of the manifest (three more hits are hand-off rows, not records): A01 M-17; A02 K-07; A03 D-19, N-05, N-12, P-04, Z-26, Z-29; A04 CL-03, CL-14, OA-08, OA-11, OA-12, OA-13, RD-11, CS-10, RL-01, PR-05, PR-10; A05 IN-08, XC-09; A06 WI-13, EV-13, EV-14, ET-15; A07 SR-04, SR-10. Five of them are already cited by an A09 part (A02 K-07 and A04 CS-10 and A07 SR-10 by PD; A03 P-04 by GA; A04 RD-11 by PS); 22 are cited by none. None is an allocated item, none was audited here, and whether any needs an A09-side statement is for the lead (section 7);
+>>>
+<<<NEW
+33 records cite A09 code (an A09 file, an A09 function, class or helper name, `fm_ledger` or `portfolio_lock`) without naming A09 in any field; one is an owner-row item (A04 OA-36, among the thirteen whose Owner field does not name A09, P07-S034) and 29 are in no list of the manifest (three more hits are hand-off rows, not records): A01 M-07, M-08, M-17; A02 K-07; A03 D-19, N-05, N-12, P-04, Z-26, Z-29; A04 CL-03, CL-14, OA-08, OA-11, OA-12, OA-13, RD-11, CS-10, RL-01, PR-05, PR-10; A05 IN-08, A05 XC-09 (A05's record); A06 WI-13, EV-13, EV-14, ET-15; A07 SR-04, SR-10. Five of them are already cited by an A09 part (A02 K-07, A04 CS-10 and A07 SR-10 by PD; A03 P-04 by GA; A04 RD-11 by PS's check); 24 are cited by none (three of these, A03 N-12, A04 CL-03 and A04 PR-05, were examined by the half (a) intent check for intent only and given no row). A03 Q-23 and A04 CG-08 and CG-22 name an A09 method only (`fm_ledger_for_date`, `release_used`) and are left to the cross-part check. None is an allocated item and none was audited here; the cross-part check examined the 29 and the three borderline records and found that none needs a new A09 record or count, writing the optional cross-references into the records it names (LR-08, LR-36, LR-37, XC-07, PD-02, PD-04, PD-21, RE-04, RE-27, RE-30, FL-27) and recording A01 M-28's fund-manager site in LR-37 beside A04 PR-05;
+>>>
+
+@@@ id=XC-M07 | src=CHECK L143 (section 9 bullet: XC-03 point 3's count of unlisted passages) | op=replace | scope=XC-03
+<<<OLD
+this part used four legacy passages that neither half lists
+>>>
+<<<NEW
+this part used the legacy passages of section 9: rows 1 to 4 wholly new, rows 5 and 6 in part (SYSCFG L199 is IS-588's; the placer's L585 is cited by CD-548)
+>>>
+
+@@@ id=XC-M08 | src=CHECK L143 (consequential: section 2.2 row A09-U-33 repeats the statement) and L67 (the same counts in section 2.2) | op=replace | scope=ROW:A09-U-33
+<<<OLD
+this part used four legacy passages that neither half lists (section 9); a scan of the eight approved AUDITs found 27 records that cite A09 code without naming A09 and are not in the manifest, 22 of them cited by no A09 part
+>>>
+<<<NEW
+this part used the legacy passages of section 9: rows 1 to 4 wholly new, rows 5 and 6 in part (SYSCFG L199 is IS-588's; the placer's L585 is cited by CD-548); a scan of the eight approved AUDITs found 29 records that cite A09 code without naming A09 and are not in the manifest, 24 of them cited by no A09 part
+>>>
+
+@@@ id=XC-M09 | src=CHECK L138 (section 2.7: A09-Q-14) | op=replace | scope=S2.7
+<<<OLD
+A09-Q-14 (part GA: the performance weighting; cited in XC-01 part (2))
+>>>
+<<<NEW
+A09-Q-14 (part GA: the performance weighting; cited in section 8 (bearing on XC-01 part (2)))
+>>>
+
+@@@ id=XC-M10 | src=CHECK L138 (section 2.7: A06 PQ-08) | op=replace | scope=S2.7
+<<<OLD
+A06 PQ-08 (part PS, PS-24: the lot size from the strategy file; cited in XC-11)
+>>>
+<<<NEW
+A06 PQ-08 (part PS, PS-24: the lot size from the strategy file; cited in XC-09 and section 2.8 through PS-24)
+>>>
+
+@@@ id=XC-M11 | src=CHECK L108 (XC-08 correction 1, consequential: section 2.6 EV-19 row) | op=replace | scope=ROW:A06 EV-19
+<<<OLD
+(A06 AUDIT row L4918) |
+>>>
+<<<NEW
+(A06 AUDIT row L4918) (the line decided by D-38, reading (b); OIR A06-08) |
+>>>
+
+@@@ id=XC-M12 | src=CHECK L125 and L138 (section 2.6 K-40 row: K-05's classification) | op=replace | scope=ROW:A02 K-40
+<<<OLD
+K-05: "ISSUE; FACT";
+>>>
+<<<NEW
+K-05: "ISSUE; FACT; INTERPRETATION";
+>>>
+
+@@@ id=XC-M13 | src=CHECK L138 (section 2.8 row "10: restart": LR-17) | op=replace | scope=S2.8
+<<<OLD
+| 10: restart | FL-12, LR-04 to LR-09, LR-33, GA-01 (cited) |
+>>>
+<<<NEW
+| 10: restart | FL-12, LR-04 to LR-09, LR-17, LR-33, GA-01 (cited) |
+>>>
+
+@@@ id=XC-M14 | src=CHECK L132 and L138 (section 2.8 row "10: missing or invalid data": LR-21) | op=replace | scope=S2.8
+<<<OLD
+| 10: missing or invalid data | PD-14, PS-07, PS-10, RE-08, RE-12, FL-19, LR-02, GA-03 (cited);
+>>>
+<<<NEW
+| 10: missing or invalid data | PD-14, PS-07, PS-10, RE-08, RE-12, FL-19, LR-02, LR-21, GA-03 (cited);
+>>>
+
+@@@ id=XC-M15 | src=CHECK L108 and L139 (section 5, A06 row: the EV-19 clause deleted, D-38) | op=delete | scope=S5
+<<<OLD
+; EV-19's line stays OPEN FOR RAMA (A06's)
+>>>
+
+@@@ id=XC-M16 | src=CHECK L139 and section 5 (the assembly row's LR sentence as the check's verification gives it) | op=replace | scope=S5
+<<<OLD
+part LR's check, completed during this part's drafting, changes no cited LR result (LR-17's severity change concerns a record not cited here)
+>>>
+<<<NEW
+part LR's check, completed during this part's drafting, changes no cited LR result (LR-17's severity change concerns a record not cited here); the part's check verified every cited LR record against the final LR check and lead's notes, with no alignment needed beyond LR-17 and LR-21 in section 2.8
+>>>
+
+@@@ id=XC-M17 | src=CHECK L140 (section 6: «27 related records» -> «29») | op=replace | scope=S6
+<<<OLD
+the 27 related records found by the scan
+>>>
+<<<NEW
+the 29 related records found by the scan
+>>>
+
+@@@ id=XC-M18 | src=CHECK L140 (section 6: the "Contested readings" row 0 -> 1) | op=replace | scope=S6
+<<<OLD
+| Contested readings (flagged for ChatGPT's review; no KNOWN DEFECT given on them) | 0 | none in this part's records; XC-04 points to PD-11, whose KNOWN DEFECT test is contested on condition (b) in part PD's check (not re-tested here) |
+>>>
+<<<NEW
+| Contested readings (flagged for ChatGPT's review; no KNOWN DEFECT given on them) | 1 | XC-01 condition (b) (two readings, no KNOWN DEFECT under either, (c) failing on both; flagged with RE-08 part (1)); XC-04 points to PD-11, whose KNOWN DEFECT test is contested on condition (b) in part PD's check (not re-tested here) |
+>>>
+
+@@@ id=XC-M19 | src=CHECK L108 and L141 (section 7, third bullet: the EV-19 clause deleted, D-38) | op=delete | scope=S7
+<<<OLD
+ where the line between A06 and A07 lies in A06 EV-19 (OPEN FOR RAMA, A06's; XC-08);
+>>>
+
+@@@ id=XC-M20 | src=CHECK L141 and section 5 (section 7: the LR bullet superseded by the check's verification) | op=replace | scope=S7
+<<<OLD
+- Part LR's check was completed while this part was being drafted; it was read for the LR records cited here (LR-01, LR-03, LR-10, LR-12, LR-14, LR-18, LR-26, LR-28, LR-29, LR-36 among them), whose results it leaves unchanged, but this part was not re-read line by line against every LR correction; the assembly's cross-part check may find a wording to align.
+>>>
+<<<NEW
+- Part LR's check was completed while this part was being drafted; the part's check verified every cited LR record against the final LR check and lead's notes (LR-01, LR-03, LR-10, LR-12, LR-14, LR-18, LR-26, LR-28, LR-29, LR-36 among them): no cited result changed, and no alignment is needed beyond LR-17 and LR-21 in section 2.8.
+>>>
+
+@@@ id=XC-M21 | src=CHECK L108 and L142 (section 8, item 4 replaced: D-38) | op=replace | scope=S8
+<<<OLD
+4. **A06 EV-19's line** (OPEN FOR RAMA, A06's): which reading of the line between A06 and A07 holds. Bears on XC-08.
+>>>
+<<<NEW
+4. **A06 EV-19's line**: decided (D-38, 20-Nov-2026, reading (b)); not a question; bears on XC-08 as context.
+>>>
+
+@@@ id=XC-M22 | src=CHECK L77 and L142 (section 8, item 5: A07-Q13 raised as A07-26, as in XC-04) | op=replace | scope=S8
+<<<OLD
+5. **A07-Q13** (OPEN FOR RAMA, A07's) and **A07-26** (Rama: D, Leave OPEN; RS-17): the pullback-wait strategies. Bear on XC-04.
+>>>
+<<<NEW
+5. **A07-Q13**, raised with Rama as **A07-26** (History: OPEN QUESTION; Rama answered D, Leave OPEN / not established, 25-Nov-2026; RS-17): the pullback-wait strategies. Bears on XC-04.
+>>>
+
+@@@ id=XC-M23 | src=CHECK L98 (XC-07 correction 2: (b′) after INTERPRETATION (b)) | op=insert_after | scope=ROW:XC-07 | sep=SPACE
+<<<OLD
+so the date reads of one admission, seconds apart, fall on one IST date;
+>>>
+<<<NEW
+(b′) On the non-committed `enforce` route the steps under the lock run in the allocator's batch worker (`admit_prepared`, L1646 to L1660), with the FCFS instant carried in the payload (L1638, L1660) and no second window test; no step inside `_admit_and_place` uses that `now` (L1277 to L1500: the parameter only), and the rule, the engine and `reserve` read the IST clock themselves (L840; RENG L293; FMGR L582), so (a) and (c) hold on that route too; the window is not re-tested before those steps (A18's batch timing, handed off), and their date reads fall on the FCFS date unless a batch spans midnight, which the 15:00 window end excludes;
+>>>
+
+@@@ id=XC-M24 | src=CHECK L98 (XC-07 correction 2: the Result cell qualified) | op=insert_after | scope=ROW:XC-07 | sep=SPACE
+<<<OLD
+the age test being the processor's pre-flight check before the A09 steps
+>>>
+<<<NEW
+(on the three paths; on the enforce route the steps under the lock follow in the batch worker)
+>>>
+

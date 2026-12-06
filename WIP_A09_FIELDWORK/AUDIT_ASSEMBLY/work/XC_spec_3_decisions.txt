@@ -1,0 +1,222 @@
+@@@ id=XC-D01 | src=CROSSCHECK D1.23 (point 10: XC-10's cross-reference to RE-01 point 20) | op=replace | scope=ROW:XC-10
+<<<OLD
+Cross-reference: FL-15, FL-30 |
+>>>
+<<<NEW
+Cross-reference: FL-15, FL-30; the engine's stale clause at L312 to L315: RE-01 point 20 (the cross-part check) |
+>>>
+
+@@@ id=XC-D02 | src=CROSSCHECK D1.24 (point 11: A03 Z-29) | op=replace | scope=ROW:XC-07
+<<<OLD
+Cross-reference: PD-08, PD-11, PD-14, GA-07, GA-13; A09-U-03 |
+>>>
+<<<NEW
+Cross-reference: PD-08, PD-11, PD-14, GA-07, GA-13; A09-U-03; A03 Z-29 (the reference date and time zone; context only, A03's record unchanged; the A09 time base is this row's; the cross-part check) |
+>>>
+
+@@@ id=XC-D03 | src=CROSSCHECK point 11 (outcome for the related records; D1.24) | op=replace | scope=S7
+<<<OLD
+named, not audited; whether any needs an A09-side statement is for the lead.
+>>>
+<<<NEW
+named, not audited; the cross-part check found that none needs a new A09 record or count and wrote the optional cross-references into the parts' records.
+>>>
+
+@@@ id=XC-D04 | src=CROSSCHECK point 3 (non-finite values counted once each; D1.16) | op=replace | scope=S2.8
+<<<OLD
+non-finite configuration values are A02 L-11's and the cross-part check's (lead's notes on PD and RE) |
+>>>
+<<<NEW
+non-finite configuration values are A02 L-11's; the cross-part check counts each non-finite value once (PD-14, PS-10, LR-02, LR-03, LR-14, FL-09 (v), FL-19 (iii), GA-03) |
+>>>
+
+@@@ id=XC-D05 | src=D-17 cleanup (the row records cross-part facts; the cross-part check has run) | op=replace | scope=S5
+<<<OLD
+| A09 assembly (the other parts; the lead) |
+>>>
+<<<NEW
+| A09 assembly (the other parts; the cross-part check) |
+>>>
+
+@@@ id=XC-D06 | src=CROSSCHECK D1.21 (point 8: RE-29's pointer aligned) | op=replace | scope=S5
+<<<OLD
+RE-29 cites it to part PS and PS-12 does not record it;
+>>>
+<<<NEW
+RE-29 cited it to part PS and PS-12 does not record it (the cross-part check aligned RE-29's pointer to XC-01 part (2));
+>>>
+
+@@@ id=XC-D07 | src=CROSSCHECK point 11 (outcome for the related records) | op=replace | scope=S5
+<<<OLD
+that cite A09 code and that no A09 part cites (XC-03 point 3);
+>>>
+<<<NEW
+that cite A09 code and that no A09 part cites (XC-03 point 3; the cross-part check: none needs a new A09 record or count);
+>>>
+
+@@@ id=XC-S01 | src=CROSSCHECK D1.25 (heading) | op=replace | scope=S9
+<<<OLD
+## 9. Sources cited beyond the two halves of the intent-sources file (to be numbered in the cross-part check)
+>>>
+<<<NEW
+## 9. Sources cited beyond the two halves of the intent-sources file (numbered in the cross-part check)
+>>>
+
+@@@ id=XC-S02 | src=CROSSCHECK D1.25 (preamble) | op=replace | scope=S9
+<<<OLD
+The IS number of each row is to be assigned in the cross-part check.
+>>>
+<<<NEW
+The IS numbers were assigned in the cross-part check.
+>>>
+
+@@@ id=XC-S03 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 1 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-724 | 
+>>>
+
+@@@ id=XC-S04 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 2 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-721 | 
+>>>
+
+@@@ id=XC-S05 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 3 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-725 | 
+>>>
+
+@@@ id=XC-S06 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 4 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-726 | 
+>>>
+
+@@@ id=XC-S07 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 5 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-727 | 
+>>>
+
+@@@ id=XC-S08 | src=CROSSCHECK D1.25 (point 12: IS number in the first cell) | op=replace | scope=S9
+<<<OLD
+
+| 6 (IS number to be assigned) | 
+>>>
+<<<NEW
+
+| IS-728 | 
+>>>
+
+@@@ id=XC-S09 | src=CROSSCHECK D1.25 (section 1 pointer) | op=replace | scope=S1
+<<<OLD
+Further sources used here that neither half lists are in section 9.
+>>>
+<<<NEW
+Further sources used here that neither half lists are in section 9 (IS-721, IS-724 to IS-728).
+>>>
+
+@@@ id=XC-C01 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=XC-01
+<<<OLD
+as A02 T-08 dates L46; a passage neither half lists, section 9)
+>>>
+<<<NEW
+as A02 T-08 dates L46; a passage neither half lists, IS-725)
+>>>
+
+@@@ id=XC-C02 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=ROW:XC-07
+<<<OLD
+by the approved records; a passage neither half lists, section 9)
+>>>
+<<<NEW
+by the approved records; a passage neither half lists, IS-724)
+>>>
+
+@@@ id=XC-C03 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=ROW:XC-07
+<<<OLD
+no date; neither half lists it, section 9)
+>>>
+<<<NEW
+no date; neither half lists it, IS-721)
+>>>
+
+@@@ id=XC-C04 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=ROW:XC-11
+<<<OLD
+as A02 T-04 records it; section 9)
+>>>
+<<<NEW
+as A02 T-04 records it; IS-726)
+>>>
+
+@@@ id=XC-C05 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=XC-03
+<<<OLD
+in XC-11, as A02 T-04 cites it; section 9)
+>>>
+<<<NEW
+in XC-11, as A02 T-04 cites it; IS-724, IS-721, IS-725, IS-726)
+>>>
+
+@@@ id=XC-C06 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=XC-03
+<<<OLD
+rows 1 to 4 wholly new, rows 5 and 6 in part
+>>>
+<<<NEW
+rows 1 to 4 wholly new (IS-724, IS-721, IS-725, IS-726), rows 5 and 6 in part (IS-727, IS-728)
+>>>
+
+@@@ id=XC-C07 | src=CROSSCHECK D1.25 (citations of section 9 changed to the numbers) | op=replace | scope=ROW:A09-U-33
+<<<OLD
+rows 1 to 4 wholly new, rows 5 and 6 in part
+>>>
+<<<NEW
+rows 1 to 4 wholly new (IS-724, IS-721, IS-725, IS-726), rows 5 and 6 in part (IS-727, IS-728)
+>>>
+
+@@@ id=XC-F01 | src=XC CHECK s.9 (summary of the check); the assembly's changes (XC lead decisions; CROSSCHECK D1.8, D1.21, D1.23 to D1.25) | op=replace | scope=S6
+<<<OLD
+Not yet checked: the part's checker has not run (the check is a separate file; the writer does not record its outcome here).
+>>>
+<<<NEW
+None added in the check. Checked 03-Dec-2026: no result changed; five records corrected (XC-01, XC-02, XC-03, XC-07, XC-08) and six confirmed (XC-04, XC-05, XC-06, XC-09, XC-10, XC-11, four of them with a precision); XC-01 condition (b) given a second plausible reading (no KNOWN DEFECT on either, flagged with RE-08 part (1)); A06 EV-19's line recorded as decided by Rama (D-38, reading (b)) wherever the draft called it open; the related-records list completed (A01 M-07, M-08; 29 not in the manifest, 24 cited by no part; three borderline); sections 1, 2, 5, 6, 7, 8 and 9 corrected (the corrections are made in place in the records; the check log is working material, not kept: D-17). At assembly (the lead's decisions on the check and on the cross-part check): the topic prefix on A05 XC-09 (D1.8), RE-29's pointer aligned to XC-01 part (2) (D1.21), XC-10's cross-reference to RE-01 point 20 (D1.23), XC-07's to A03 Z-29 (D1.24), the outcome for the related records (point 11) and the IS numbers of section 9 (IS-721, IS-724 to IS-728).
+>>>
+
+@@@ id=XC-F02 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+ — WRITER DRAFT
+
+>>>
+<<<NEW
+ — CORRECTED (assembly working file)
+
+>>>
+
+@@@ id=XC-F03 | src=assembly working-file header | op=replace | scope=ALL
+<<<OLD
+**Status:** WORKING DRAFT of a read-only helper (WRITER, part XC), for the part's checker and then Claude's assembly;
+>>>
+<<<NEW
+**Status:** ASSEMBLY WORKING FILE (WIP only): the writer's draft of part XC with the part's check, the lead's decisions and the accepted cross-part dispositions applied (spec files in AUDIT_ASSEMBLY/work/);
+>>>
+

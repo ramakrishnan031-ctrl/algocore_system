@@ -377,3 +377,39 @@ LR-14's latent part is a second row for a record already counted).
   The headline was not changed (outside D2); a one-word precision may be wanted.
 - GA-03 part (4)'s (c) is now "not established" (the form of another topic's stored value), consequential to re-wording the single
   clause; the outcome (no KNOWN DEFECT: (a) fails) is unchanged.
+
+## D3 — F3 consequences: section 1.6's test applied to PD-11 part (i) and LR-16
+
+Test (section 1.6, D1.17): «"minor" only where the evidence shows that the case changes no admission decision, size, capital figure
+or stored status at the committed values»; per the lead's decision, "minor" removed where the record's own evidence shows one of the
+four outcomes changes. Both records' own evidence shows one, so "minor" is removed from both; no result changed; each record states the
+basis.
+
+| Record | Old severity | Own evidence (the outcome that changes) | New |
+|---|---|---|---|
+| PD-11 part (i) | "(i) minor: basis — when A10 obtains a price, its FIX-128 guard ... lies within that tolerance ...; when A10 obtains no price ... the difference is not bounded" | size and capital figure: at the committed files the six enabled pullback strategies are sized and reserved on the trigger basis instead of a fresh one (the re-anchor's own aim "so sized risk == actual risk and reserved capital == order value"); bounded only by A10's tolerance when A10 gets a price, unbounded otherwise | "(i) no severity word (Revision 1; ...)": basis stated; not "latent" (no non-committed value needed). PD-11 now: (i) no word, (ii) severity not established |
+| LR-16 | "minor, with its basis: ... the difference is the exit code an operator reads and the absence of the day's persisted hard kill" | stored status: the day's hard kill is persisted on the exit-3 route that the comment and FM18 intend and not on the exit-2 route the code takes (P05-S095) | "no severity word (Revision 1; ...)": basis stated; the case needs a ledger state that no writer produces (P05-S049), so it arises only outside the documented set-up ((c) fails) |
+
+**Places changed:** PD-11 Result head and Severity field (each also in its section 15 (a) line: 2 copies each); LR-16 Severity field
+(and its section 15 (a) line); XC-04's Finding ("PD-11 part (i) classifies (ISSUE (minor); ..." -> "(ISSUE, with no severity word since
+Revision 1, its "minor" removed by section 1.6's test; ..."); 1.6 severity bullet (a part-2 sentence; "40 of the 80" -> "38 of the 80");
+5.6 (severity bullet: thirteen "minor", PD-11 no word; the Revision 1 sentence extended); 9.6 (severity bullet: four "minor", twelve no
+word, LR-16 added; Revision 1 sentence extended); 18 (title; PD and LR rows; Total row; bullet, "38 of the 80"); 19.2 D2.5 (outcome
+appended) and the "four size-of-gap bases" bullet (one sentence). Section 1.5's account of the checks ("supplied two ("minor" for PD-10
+... and for PD-11 part (i) ...)") is kept as the record of that step.
+
+**Revised severity tally (section 18; verified by script: the 80 ISSUE records of the record blocks, each listed once; every cell's
+count equal to its list; row and column totals agree):**
+
+| Part | "minor" only | "minor" with a latent part | "latent" only | "minor" in one part, no word in another | no word, "latent" for another | no word, with minor and latent parts | no severity word | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PD | 3 | 10 | 1 | 0 (PD-11 out) | 0 | 0 | 1 (PD-11 in) | 15 |
+| PS | 5 | 2 | 2 | 0 | 1 | 0 | 1 | 11 |
+| RE | 0 | 1 | 1 | 1 | 1 | 0 | 7 | 11 |
+| FL | 5 | 2 | 3 | 0 | 2 | 0 | 7 | 19 |
+| LR | 4 (LR-16 out) | 0 | 0 | 1 | 3 | 0 | 9 (LR-16 in) | 17 |
+| GA | 3 | 0 | 1 | 0 | 1 | 0 | 0 | 5 |
+| XC | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 2 |
+| **Total** | **21** (was 22) | **15** | **9** | **2** (was 3) | **8** | **0** | **25** (was 23) | **80** |
+
+Records carrying "minor": 38 (was 40 after part 1).

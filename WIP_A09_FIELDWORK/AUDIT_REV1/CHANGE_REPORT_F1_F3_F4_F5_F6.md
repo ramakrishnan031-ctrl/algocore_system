@@ -311,3 +311,69 @@ intent-sources file: IS-024 (A02 IC-19, "Y names it"), RS-30, IC-506 ("the schem
 
 The candidate list is unchanged (ISB-R2 and ISB-R4 (a) remain the two candidates added at Revision 1). Section 1.5's Revision 1
 bullet and the revision history's part 2 sentence are updated in the final pass (below).
+
+## D2 — F6 consequences: conditions (c) and (d) re-tested for the seven records (section 1.6's clarified note)
+
+**Frame applied.** The A01 rule's (c) (A01 AUDIT L48, re-read at `14c9eaf`): "the case is one that the code itself or an intent source
+says it handles, and it can arise under the documented set-up", the set-up being an IST host running the documented options "with the
+committed input or a malformed input that a validation step exists to reject"; section 1.6's clarification (ChatGPT's finding 6): that no
+validation admits a value is not itself the test. Two readings exist for a non-finite value passing a range validator: the approved A02
+L-11 (`A02_AUDIT_2026-11-08.md` L352 to L364, re-read: "KNOWN DEFECT considered and not given: (a), (c) and (d) hold; (b) ... not
+established for the whole chain") and the narrower reading the LR records used ("exist to refuse non-positive and unordered thresholds,
+not an infinite one"). Code re-read at `970aabf` (`git show ... | nl -ba`): `signals/signal_processor.py` L1748 to L1800 (M-4's reject
+and its message, L1796); `strategies/schema.py` L200 to L250 (`_val_entry_offset` L244 to L249: "entry_offset_pct must be >= 0 and <
+1"); `capital/position_sizer.py` L136 to L200 (NI-5, L155 to L158 and L160: `tier_multipliers` among the defaulted parameters) and L536 to
+L612 (M-C6 L546 to L564; the WARNING L581 to L591; FIX-133 L603 to L605; BUG-NI18 L606 to L612); `main.py` L2838 to L2860 (the logger
+passed, L2851); `capital/strategy_governor.py` L30 to L42, L52 to L56, L64 to L73, L188 to L196.
+
+**Re-test outcomes (each record now states its tests of (c) and (d) with the evidence):**
+
+| Record | (c) before | (c) re-tested | (d) | Outcome |
+|---|---|---|---|---|
+| PD-14 part (iii), route of a NaN `entry_offset_pct` to M-4's reject | fails ("no validation refuses") | first prong (the code says it handles the case) holds on M-4's wider reading ("invalid derived input"; the reject's message names the key, L1796); second prong (can arise) holds as INTERPRETATION on A02 L-11's reading (the schema's rule states the range [0, 1), which NaN passes; Pydantic 2.13.5 and PyYAML in the work environment, deployed versions UNKNOWN), fails on the narrower reading | holds on M-4's wider reading (the outcome `PLACEMENT_FAILED` is what M-4 says the reject prevents; PS8 bears on the sizer's own validation errors, PS-08); on M-4's other reading (the `<= 0` entry check; PS-08 records both) (a) and (c) fail | **contested: KNOWN DEFECT on one combination of readings (M-4 wider + A02 L-11), none on the others; none given** (section 15 (c) row added) |
+| PD-14 part (iii), the other routes (NaN `sl_pct` under ATR, NaN bounds, NaN `tgt_pct`/`tgt_risk_reward`, infinite `sl_gap_buffer_pct`, NaN loader offset/buffer) | fails | holds on A02 L-11's reading for validated keys, fails on the narrower one; fails for unvalidated keys no code or source says it handles | not reached | none on either reading ((a) fails, as for (i)) |
+| PS-10 (1) negative tier weight | fails | holds (M-C6: "a config typo reaches this", "Negative is treated exactly as zero") | fails ((b) fails too: works as M-C6 states; ZERO_MULTIPLIER with the WARNING, logger passed) | none; clear |
+| PS-10 (2) weight above 1.0 | fails | holds (FIX-133's 2x cap; BUG-NI18 "The QUANTITY is deliberately unchanged"; no source states a bound) | fails ((b) fails too; FIX-133/BUG-NI18 support the outcome against NI-5's "None of these can ENLARGE", a conflict tested under (d)) | none; clear |
+| PS-10 (3) NaN weight; (4) keys not passed, perf weight, offset, default tier | fails | fails (no code or source says it handles a NaN weight; (4) needs a wiring or caller the set-up does not produce) | not reached | none; clear ((a) fails) |
+| FL-09 (v) non-finite price or cost | fails | not established (a server answer whose form is not established: the record's own latent basis) | not established (no input-validation rule for `release_used`; A17 at `reserve()`; LR-11's sources name no non-finite value) | none; clear ((c) not established) |
+| FL-09 (i) wrong bucket | fails (incl. "no validation exists") | fails, re-worded on the committed routes (P04-S093) | not reached | none; wording only |
+| LR-02 (vi) non-finite `net` | fails | not established (server answer, the note's second form) | not established (no source states the handling) | none; clear ((a) fails) |
+| LR-03, latent part (infinite hard threshold) | fails | holds on A02 L-11's reading, fails on the narrower one | holds (decision 11, DH3; no source supports removing the HARD tier) | none on either reading ((a) fails); row added to section 15 (c) |
+| LR-14, latent part (NaN tolerance) | fails | holds on A02 L-11's reading (it lists the four `order_reconciler` floats), fails on the narrower one | holds as for (ii) | none on either reading ((a) fails); row added to section 15 (c) |
+| GA-03 (2) malformed quoted `cutoff_time` | fails | holds (`_parse_hhmm`'s "safe default", L196; A02 K-72; format stated in SYSCFG L5, not enforced, A02 L-12 item 3; RE-08 part (1)'s structure) | fails (the comment states the default) | none; clear |
+| GA-03 (1), (3), (4) | fails (one clause for all parts) | (1) fails (the documented fail-open is for "any DB error", L55; absurd lookback or code change); (3) fails (no source states a range; no code or source says it handles such values); (4) not established (whether another topic's writer can store an infinite money value is A03's and A10's) | (1) not tested further (would fail) | none; (4)'s change from "fails" to "not established" is consequential re-wording, for Claude's attention |
+
+No result changed; no KNOWN DEFECT (provisional) given (no record has all four conditions clearly holding on the evidence). The
+contested range goes from 0 to 14 to **0 to 15** (PD-14 added); the "none on either reading" records go from 4 to **5** (LR-03 added;
+LR-14's latent part is a second row for a record already counted).
+
+**Places changed:**
+
+| Place | Change |
+|---|---|
+| PD-14, Result (the (iii) KNOWN DEFECT sentence) | rewritten as above (two routes; both readings stated; flagged for ChatGPT's review) |
+| PS-10, Result | rewritten by part (1) to (4) |
+| FL-09, Result | (v): (c) not established, (d) not established; (i): (c) re-worded |
+| LR-02, Result | (vi): (c) not established, (d) not established |
+| LR-03, Result (latent part) | (c) on two readings; (d) holds; none on either reading |
+| LR-14, Result (latent part) | (c) on two readings; (d) holds as for (ii); none on either reading |
+| GA-03, Result; its Records cell in 2.2, 10.2.1 and Appendix A (3 identical copies) | (c) by part; cell "(c) fails" -> "(c) fails for parts (1) and (3); part (2): (c) holds, (d) fails; part (4): (c) not established (Revision 1)" |
+| 1.5, the cross-part check bullet | pointer added: "15 since Revision 1" (the cross-part check's 14 kept as its finding) |
+| 1.6, condition (c) note | the "kept as written ... left to Claude" sentences replaced by the seven outcomes; one sentence added quoting the A01 rule's documented set-up and the two readings |
+| 1.6, contested readings bullet | 15 records (PD-14 added), range 0 to 15; LR-03's latent part and LR-14's latent part added to "none on either reading" |
+| 1.9 | "the 14 contested ..." -> "the contested KNOWN DEFECT readings (D2.3; 14 records in the first version, 15 since Revision 1)" |
+| 5.6 | Records bullet: a Revision 1 sentence; KD row: PD-14 (iii) as contested |
+| 6.6, 8.6, 9.6, 10.6 | KD rows for PS-10, FL-09, LR-02, LR-03, LR-14, GA-03; 9.6's contested sentence adds the two latent parts (LR's own range 0 to 2 unchanged) |
+| 15 (c) | heading notes three rows added at Revision 1; rows added: PD-14 part (iii) (after PD-11), LR-03 latent (before LR-05), LR-14 latent (after LR-14 part (i)); bullet: 15 records, 0 to 15 |
+| 18 | PD row "3: PD-06, PD-11, PD-14"; LR row "LR-03 (latent part), LR-05, LR-14 (part (i); latent part)"; All row "15 (range 0 to 15)" and "5"; bullet "0 to 15 (0 to 14 in the first version; ...)" |
+| 19.2, D2.2 | "kept as written ... left to Claude" replaced by the outcomes (Claude's decision, Revision 1's second part) |
+| 19.2, D2.3 | outcome appended (accepted at step 7, point A; PD-14 added; LR-03 and LR-14 latent parts added to none on either reading; for ChatGPT's review of Revision 1) |
+
+**For Claude's attention (not changed):**
+- PD-14 part (iii) is the only new "KNOWN DEFECT on one reading"; it rests on two contested points at once (M-4's scope, which PS-08
+  already records as two readings, and the A02 L-11 reading of a range validator). No record meets "all four conditions clearly hold".
+- PS-10's headline says "a negative one skips silently through `ZERO_MULTIPLIER`", while its own Actual behaviour and the code
+  (L581 to L591, the logger passed at `main.py` L2851) give a WARNING `position_sizer.zero_multiplier_skip`; "silently" may mean at load.
+  The headline was not changed (outside D2); a one-word precision may be wanted.
+- GA-03 part (4)'s (c) is now "not established" (the form of another topic's stored value), consequential to re-wording the single
+  clause; the outcome (no KNOWN DEFECT: (a) fails) is unchanged.

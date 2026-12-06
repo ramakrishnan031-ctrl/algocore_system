@@ -438,3 +438,32 @@ convention appears only in the verification's method and limits, not carried); i
 
 Left unchanged on purpose: section 1.5's record of Claude's decision D1.9 on the cross-part check (the decision as taken) and section
 19.4's account of the assembly check's corrections ("the outcome of D1.9, which does not hold"), both records of those steps.
+
+## D5 — Referrals R1 to R3 of the verification (LEAD_DECISIONS_SIX points 2 to 4)
+
+Code re-read at `970aabf` for the facts added (`git show ... | nl -ba`; `git ls-tree`): `signals/signal_processor.py` L1910 to L1953
+(`_derive_target`; the RISK_REWARD SHORT formula L1930 to L1936; the guard L1945), L2435 to L2470 (the retest structure stop, the
+estimate's call L2443, the bad-structure test L2447, the sizer call L2455, the target L2467), L2642 to L2657
+(`_retest_entry_estimate`), L528 to L549 (the alert body: L536, L537, L543; the title L547) and the calls of `_emit_signal_alert`
+(L1371, L2192, L2514; definition L486); `strategies/schema.py` L215 to L220 and L229 to L234; the sixteen `config/strategies/*.yaml`
+(the six SHORT files: RISK_REWARD, `tgt_risk_reward` 1.5, `sl_max_pct` 0.05, `gap_fade_short` and `gap_go_short` with
+`sl_gap_buffer_pct` 0.3; the three DELIVERY files: `intent: "DELIVERY"`, `enabled: true`, `smart_tgt_enabled: false`).
+
+| Referral | Place | Change (results unchanged) |
+|---|---|---|
+| R1 (PD-09) | Actual code path | adds `strategies/schema.py` L215 to L220, L229 to L234 |
+| R1 | Actual behaviour | PD-09 stated the non-positive SHORT target for FIXED_PCT only and said RISK_REWARD keeps the target "on the profit side", so the full precision was added (not only the sign): "which holds for the side, not the sign (... referral R1; FACT, re-read, and INTERPRETATION, re-computed)": the SHORT formula (L1930 to L1936) is 0 or less when ratio x stop-distance fraction >= 1; the schema's only ratio rule `v <= 0`; stop bounds below 1; the buffer unvalidated (PD-08); 100/150/2.0 -> 0.0, 2.5 -> −25.0, 105/20 -> 0.0, each passing the guard; latent: the six committed SHORT strategies give a target of at least about 92 % of the entry (88 % at an 8 % stop) |
+| R1 | Actual behaviour, A10's gate (interface) | "for a RISK_REWARD SHORT target of 0 or less the effective ratio equals the strategy's ratio, 2.0, 2.5 and 20.0 in the cases above, Revision 1" |
+| R1 | Result, ISSUE parts | the non-positive case adds "or a RISK_REWARD SHORT whose ratio times its stop-distance fraction is 1 or more, Revision 1"; ISSUE (minor, latent) unchanged |
+| R1 | Severity (record and its section 15 (a) copy) | basis adds "or, for the RISK_REWARD SHORT case, a ratio and a stop distance whose product is 1 or more, far from the committed 1.5 with a stop distance of at most about 5.3 % (Revision 1)"; "minor" and "latent" unchanged |
+| R1 | Cross-reference | adds "Appendix B (referral R1, Revision 1)" |
+| R2 (PD-14) | Actual behaviour (retest) | "while the estimate keeps a NaN live price out (L2653) but not an infinite one (... referral R2 ...)": `float(ltp)` returned whenever `ltp and ltp > 0` (L2652 to L2654); band 100 to 102, buffer 0.2: LONG infinite estimate passes the bad-structure test (L2447) and goes to the sizer (L2455; part PS's handling, not traced); SHORT rejected `RETEST_BAD_STRUCTURE`; dormant path (PD-12); quote form not established (A04's) |
+| R2 | Result, ISSUE part (i) list | adds "the retest estimate (an infinite live price returned as the entry estimate; Revision 1)" |
+| R2 | Result, MATCH parts | "keep a NaN live price out, as their `> 0` tests intend" + "(an infinite one passes both: the re-anchor re-derives it and the estimate returns it, within ISSUE part (i))" |
+| R2 | Cross-reference | adds "Appendix B (referral R2, Revision 1)" |
+| R3 | 5.5, A06 row | one line after the "(LIMIT)" label: the body's other fixed texts on all three paths (L1371, L2192, L2514): title "INTRADAY SIGNAL" (L547), "Priority rank: #1 of 1 candidates \| SIP: NO" (L536), "Smart TGT: enabled \| Timeout: 10 min" (L543) (bars escaped in the table); the DELIVERY consequence; A06 ET-03 does not describe these lines; A14 for delivery; not an A09 finding (PD-27's MATCH); occurrence UNKNOWN |
+| R3 | 5.5, A14 row | "... and of its body's fixed texts (A06's content; the A06 row; Revision 1, Appendix B, referral R3)" |
+| R3 | 13, A06 row (third column) | the R3 hand-off recorded (A06's content under D-44 P1; part PD's A06 row; A14 for delivery; not an A09 finding) |
+| R3 | 13, A14 row (third column) | "at Revision 1 (... referral R3): the delivery of the alert body's fixed texts (A06's content; PD-27)" |
+
+No record added; no result, classification, severity word or count changed; A06's approved records unchanged.

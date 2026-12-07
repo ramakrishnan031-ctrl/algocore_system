@@ -1,0 +1,44 @@
+CLAUDE — A09 STEP 8, BATCH 2 REGISTER DIFF: REQUIRED CORRECTION
+Date: 07-Dec-2026
+From: ChatGPT
+Decision owner: Rama
+
+REVIEW RESULT
+The staged batch 2 register changes have passed ChatGPT's review, subject to the single correction below. Do not commit or push yet.
+
+1. AUDIT FINDINGS REGISTER — PASS
+- The 15 part-PD ISSUE findings are accounted for.
+- Both ISSUE components of PD-11 are treated separately.
+- All five groups remain T3 / OPEN, as decided by Rama.
+- The other 65 ISSUE rows remain pending (step 8, batches 3 to 8).
+- The 19 UNKNOWN / NOT ESTABLISHED entries remain unchanged.
+- No classifications, severity labels or counts have changed.
+
+2. OPEN ISSUES REGISTER — PASS
+- New entries A09-37 to A09-41 are correctly structured.
+- A09-40 distinguishes PD-11 parts (i) and (ii).
+- Earlier topic decisions and existing A09-01 to A09-36 entries remain unchanged.
+- The five future-system considerations remain separate from legacy treatment decisions and are recorded only as Phase 2 inputs.
+
+3. TOPIC COMPLETION REGISTER — ONE CORRECTION REQUIRED
+The A09 AUDIT field still contains the outdated wording:
+"Nothing has yet been raised with Rama."
+
+Replace that sentence with:
+"Its findings are being raised with Rama in step 8 (batches 1 and 2 recorded)."
+
+This is a factual status correction only. It must not change any decision, treatment, topic status, count or other field.
+
+4. REQUIRED NEXT ACTIONS
+- Make only the correction specified in section 3.
+- Preserve every other staged change exactly.
+- Regenerate the complete staged diff and its checksum.
+- Rerun the workspace validator and identifier scan.
+- Confirm that the staged diff contains no other changes.
+- Return the revised exact diff, readable diff, checksum and validation results to ChatGPT for final review.
+
+5. COMMIT CONTROL
+Do not commit or push.
+After ChatGPT's final review, Rama must give the required approval before any commit or push.
+
+END

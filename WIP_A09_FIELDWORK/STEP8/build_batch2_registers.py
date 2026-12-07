@@ -283,5 +283,11 @@ t = once(t, 'the publication reference adds the AUDIT; A09 stays IN PROGRESS. No
          '2026-12-07: A09\'s issue discussion, batch 2 of 8 (part PD), recorded: the treatments of the 15 part PD ISSUE findings left '
          'OPEN by Rama (T3) on 07-Dec-2026, with ChatGPT\'s future-system considerations accepted as Phase 2 inputs (Open Issues Register '
          'A09-37 to A09-41; Audit Findings Register, "A09 treatment decisions"); A09 stays IN PROGRESS. No other entry or topic changed.')
+t = once(t, '(15 records would carry one on a contested reading, left for the issue discussion). Nothing has yet been raised with Rama. |',
+         '(15 records would carry one on a contested reading, left for the issue discussion). Its findings are being raised with Rama in '
+         'step 8 (batches 1 and 2 recorded). |')
+t = once(t, "(Open Issues Register A09-37 to A09-41; Audit Findings Register, \"A09 treatment decisions\"); A09 stays IN PROGRESS. No other entry or topic changed.",
+         "(Open Issues Register A09-37 to A09-41; Audit Findings Register, \"A09 treatment decisions\"); the AUDIT field's closing sentence "
+         "brought up to date (ChatGPT's review of the batch 2 register diff); A09 stays IN PROGRESS. No other entry or topic changed.")
 open(TCR, 'w', encoding='utf-8').write(t)
 print('OK: AFR PD rows 15, pending 3-to-8 rows 65; OIR A09-37..A09-41; TCR updated')

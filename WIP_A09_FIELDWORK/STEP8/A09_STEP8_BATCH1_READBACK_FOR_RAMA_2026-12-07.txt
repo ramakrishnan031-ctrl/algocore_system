@@ -1,0 +1,206 @@
+A09 — STEP 8, BATCH 1: READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 07-Dec-2026, 12:21 IST. Prepared by Claude from Rama's reply of 07-Dec-2026 and ChatGPT's guide of 07-Dec-2026. Nothing is written to any
+register or permanent record until Rama confirms this read-back.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+- All 36 questions: OPEN — "I am not confirming a historical intention where I cannot establish it with sufficient certainty."
+- No answer is inferred from the fact that every question is OPEN. Question IDs and the answer-sheet structure are kept.
+- Cross-references: A4 is answered through B7 and A13 through B10; both stay OPEN with them; no separate answer, question or
+  Open Issues Register entry is created for A4 or A13.
+- KNOWN DEFECT readings (Part A, and RE-02 through B7, GA-01 part (i) through B10): each stays contested; no KNOWN DEFECT is given;
+  no record is classified or reclassified; no MATCH / ISSUE / UNKNOWN count changes.
+- Treatments of the 80 ISSUE records: not decided by this batch; they are raised in batches 2 to 8.
+
+2. THREE THINGS KEPT APART
+(a) Historical intent: OPEN for all 36 questions.
+(b) Future-system input: ChatGPT's 36 future-system considerations (its guide of 07-Dec-2026, quoted verbatim in section 4) are
+    accepted by Rama as inputs for consideration during the authorised Phase 2 design work.
+(c) Approved future-system requirements: none are created. The acceptance does not turn any legacy behaviour into a requirement;
+    approves no V2 architecture, design, formula, threshold, configuration value, implementation or development; does not amend
+    the approved Master System Investigation Index or any approved decision; Phase 1 stays the current phase. At Phase 2 (after its
+    approval gate) each input is examined in context, challenged where appropriate and presented for Rama's decision.
+
+3. PROPOSED RECORDING (written only after your confirmation, then the exact register diff goes to ChatGPT for review and to you
+   for one approval before the commit)
+- Open Issues Register, new A09 section: 36 entries, A09-01 to A09-36, in the order of the answer sheet (table below). Each entry:
+  the question, its records, "raised 07-Dec-2026, batch 1; read-back confirmed", and Status:
+    Part A: "KNOWN DEFECT reading: OPEN QUESTION (Rama answered OPEN on 07-Dec-2026); no KNOWN DEFECT given; new-system input:
+    AGREED in part (ChatGPT's future-system consideration accepted by Rama as a Phase 2 input, as quoted); OPEN QUESTION in part
+    (its design details). Not a V2 design decision."
+    Part B: the same, with "History / intent: OPEN QUESTION" in place of the KNOWN DEFECT reading (B4: the scope point stays OPEN;
+    the approved index and A03 H-49 are unchanged; B24: RS-09 stands as recorded, its option letter unexplained, IC-009).
+- Audit Findings Register: a new A09 section built by program from the AUDIT's record blocks (as the A08 section was): 80 ISSUE and
+  19 UNKNOWN / NOT ESTABLISHED entries, each with "Treatment: pending (step 8, batches 2 to 8)", and the 15 contested KNOWN DEFECT
+  readings shown against their records as OPEN (A09 entries of the Open Issues Register).
+- Topic Completion Register, entry A09: issue discussion started (batch 1 of 8 answered and recorded); A09 stays IN PROGRESS.
+
+| Entry | Question | Records | Subject | Rama's answer |
+|---|---|---|---|---|
+| A09-01 | A1 | PD-06 parts (i), (iii) | which band "inside the band" meant | OPEN |
+| A09-02 | A2 | PD-11 part (i) | whether the pullback skip depended on the gate waiting for the current price | OPEN |
+| A09-03 | A3 | PD-14 part (iii) | the scope of M-4's "invalid derived input is a rejection" | OPEN |
+| A09-04 | A5 | RE-03 | whether the delivery caps were meant to count delivery entries still being placed | OPEN |
+| A09-05 | A6 | RE-04 | whether the capital-side per-symbol checks were meant to catch an in-flight second entry | OPEN |
+| A09-06 | A7 | RE-15 | whether refusing the last slot during another placement was acceptable | OPEN |
+| A09-07 | A8 | RE-28 | whether the composite counts were meant to include every open or in-flight position at every moment | OPEN |
+| A09-08 | A9 | FL-01 | whether a failed startup was an accepted result of BL-1 for a topped-up trade | OPEN |
+| A09-09 | A10 | LR-06 | whether the locked released margin after a restart was an accepted result of BL-1 | OPEN |
+| A09-10 | A11 | FL-03 | whether 'no overlap and no gap' applied to the count itself or only to admission beyond the cap | OPEN |
+| A09-11 | A12 | LR-17 | whether the startup pass was meant to correct the carry for a position sold before startup | OPEN |
+| A09-12 | A14 | GA-01 part (iii) | whether the stay-up states, or a --resume start, were part of normal documented operation | OPEN |
+| A09-13 | B1 | A09-Q-01, first part; GA-07; A07-06 | which metric, behaviour or incident the note "Capital metrics may have a bug" had in mind (history) | OPEN |
+| A09-14 | B2 | A09-Q-01, second part; GA-02 | which measure of a strategy's daily result the governor was meant to use | OPEN |
+| A09-15 | B3 | A09-Q-02; FL-12, FL-33; A03 P-28 | what an "active" reservation was meant to include | OPEN |
+| A09-16 | B4 | A09-Q-03; GA-06; A03 H-49 | whether the unused ShadowEngine is an A09 capital component or an A18 shadow / allocation concern (scope; no index change) | OPEN |
+| A09-17 | B5 | A09-Q-05; PS-08 | whether an exception in sizing or risk approval was meant to be recorded as a rejection or a placement failure | OPEN |
+| A09-18 | B6 | A09-Q-06; PS-05; A04 CS-07 | which margin sizing was meant to use | OPEN |
+| A09-19 | B7 | A09-Q-07; RE-02 (also answers A4) | which positions the open-position cap was meant to count | OPEN |
+| A09-20 | B8 | A09-Q-08, first part; RE-23 | the intended state of the sector cap at the baseline | OPEN |
+| A09-21 | B9 | A09-Q-08, second part; RE-07, RE-23 | the intended state of the daily-loss limit's unrealized term at the baseline | OPEN |
+| A09-22 | B10 | A09-Q-09; GA-01 part (i) (also answers A13) | whether a governor pause was meant to last for the rest of the trading day across a restart | OPEN |
+| A09-23 | B11 | A09-Q-10; PD-10 | which target was meant to govern the trade (formula A or formula B) | OPEN |
+| A09-24 | B12 | A09-Q-11; PD-11 UNKNOWN part | whether the re-anchor was meant to accept any live price | OPEN |
+| A09-25 | B13 | A09-Q-12; FL-02 | whether the 5 % SL-M buffer was meant to be held on every reservation as it is | OPEN |
+| A09-26 | B14 | A09-Q-13; LR-01 | what capital figure the fund manager was meant to start from at a mid-day restart | OPEN |
+| A09-27 | B15 | A09-Q-14; GA-05 | whether sizing was meant to apply per-strategy performance weights | OPEN |
+| A09-28 | B16 | PS-R1; PS-14 | which limit was meant to decide the size of a normal trade | OPEN |
+| A09-29 | B17 | PS-R2; PS-04 | whether the 10,000-share cap was meant to test the risk quantity or the ordered quantity | OPEN |
+| A09-30 | B18 | FL-R1; FL-20 | what a reservation was meant to hold | OPEN |
+| A09-31 | B19 | GA-R1; GA-02 part (f) | what the "intraday strategy circuit breaker" was meant to cover | OPEN |
+| A09-32 | B20 | ISB-R1; IC-509, IC-528, IC-532 | which capital identity and timing of realized profits was intended | OPEN |
+| A09-33 | B21 | ISB-R2; IC-513; PS-13; A09-U-10 | whether the delivery (CNC) book was meant to trade at the baseline | OPEN |
+| A09-34 | B22 | ISB-R3; IC-527; LR-11 | which invariant tolerance was intended (0.01 or 1.0 rupee) | OPEN |
+| A09-35 | B23 | ISB-R4 (a); IC-521; RE-02, RE-19; A09-U-01 | the intended value of max_open_positions (5 or 10) | OPEN |
+| A09-36 | B24 | ISA-Q1 (records); IC-009; RS-09 | which option the recorded answer of 24-Nov-2026 meant (circuit-proximity check on the fresh price) | OPEN |
+
+4. CHATGPT'S FUTURE-SYSTEM CONSIDERATIONS ACCEPTED AS PHASE 2 INPUTS (verbatim from its guide of 07-Dec-2026)
+
+A09-01 (A1): "A future design review should distinguish the exchange’s permitted price band from any internal safety buffer. It
+    should define what happens when the internal safe range is empty, and should never imply that an order price is safe merely
+    because it is exchange-valid. The actual future rule requires a separate approved design decision."
+
+A09-02 (A2): "A future design review should specify the authoritative entry price used for sizing, the maximum acceptable difference
+    from the signal/trigger price, quote freshness, and what happens when the market moves beyond those limits. These are separate
+    questions; this guide does not set thresholds."
+
+A09-03 (A3): "A future design review should define configuration validation at startup and runtime, numeric type/range checks, and
+    consistent distinctions between invalid signals, rejected requests, and failures after an order-placement process has begun. No
+    classification is approved here."
+
+A09-04 (A5): "A future design review should define the exact lifecycle counted by every cap: requested, reserved, submitted,
+    partially filled, open, cancelled, rejected, and closed. It should also examine simultaneous signals and restart recovery. Do
+    not assume delivery and intraday rules must be identical without an approved reason."
+
+A09-05 (A6): "A future design review should identify one authoritative duplicate-admission rule and define how it behaves under
+    concurrency, retries, partial fills, and restarts. It should avoid relying on timing assumptions between separate modules."
+
+A09-06 (A7): "A future design review should distinguish a deliberately conservative cap from an inaccurate count. It should assess
+    whether temporary over-counting is an approved safety margin or an unintended loss of capacity, and define the expected
+    behaviour under simultaneous orders."
+
+A09-07 (A8): "A future design review should define a single, reconcilable position/admission lifecycle and specify how each
+    transition changes capacity. It should test fills, partial fills, delayed broker updates, process crashes, and recovery without
+    double-counting or losing an active commitment."
+
+A09-08 (A9): "A future design review should consider whether every capital-changing event is represented in a durable event history
+    and whether restart reconstruction reproduces the same balances and reservations. It should define safe behaviour when the event
+    history is incomplete or inconsistent."
+
+A09-09 (A10): "A future design review should distinguish original quantity, current open quantity, filled sell quantity, released
+    margin, and realized P&L. Restart recovery should be checked against broker positions and the system’s own event records."
+
+A09-10 (A11): "A future design review should define whether each control requires an accurate observable count, a safe admission
+    decision, or both. It should make the source of strategy attribution explicit throughout reservation changes and recovery."
+
+A09-11 (A12): "A future design review should define how broker holdings, pending settlements, sold holdings, and carried capital are
+    reconciled at startup. It should identify the timestamp and source used for the opening position and capital snapshot."
+
+A09-12 (A14): "A future design review should define the trading-day boundary, persistence of risk controls across restart, and
+    explicit reset conditions. It should also distinguish normal shutdown from emergency or recovery operation. Do not infer the
+    future reset policy from the legacy behaviour."
+
+A09-13 (B1): "A future design review should define one authoritative meaning for strategy daily P&L and document any separate
+    reporting metrics. The exact gross/net basis, costs, day key, and window need an explicit approved decision."
+
+A09-14 (B2): "A future design review should define the P&L formula, cost treatment, time zone, trading-day boundary, treatment of
+    open/unrealized P&L, and measurement window consistently across governor, allocator, and reports."
+
+A09-15 (B3): "A future design review should define reservation states and transitions clearly, for example created, held, increased,
+    committed, released, expired, and reconciled. It should distinguish historical records from currently active capital
+    commitments."
+
+A09-16 (B4): "A future architecture review should assign clear ownership to each active subsystem and separately document unused or
+    historical code. Do not move the topic-index ownership without Rama’s express approval."
+
+A09-17 (B5): "A future design review should define lifecycle statuses precisely and ensure alerts, audit logs, and reports
+    distinguish business-rule rejection from technical or execution failure. The status should reflect the actual stage reached."
+
+A09-18 (B6): "A future design review should consider broker margin availability, freshness, instrument/product specificity, fallback
+    behaviour, and reconciliation against actual broker requirements. A fixed assumption should not silently be treated as a live
+    broker value."
+
+A09-19 (B7): "A future design review should define whether limits are account-wide, segment-specific, strategy-specific, or layered.
+    It should define exactly which position states count and ensure the same rule is applied consistently at every admission point."
+
+A09-20 (B8): "A future design review should distinguish monitoring controls from blocking controls, define thresholds and exposure
+    aggregation, and require an explicit approval before a control changes from observe to enforce."
+
+A09-21 (B9): "A future design review should define whether a risk limit uses realized P&L only or realized plus unrealized P&L, how
+    live prices are sourced, and how stale quotes, partial exits, and costs are handled. Monitoring and enforcement should remain
+    explicitly distinguishable."
+
+A09-22 (B10): "A future design review should define which risk-control states are durable, how they are restored, and what event or
+    trading-day boundary clears them. Recovery should not unintentionally bypass a risk stop."
+
+A09-23 (B11): "A future design review should specify the reference entry price, stop basis, reward/risk calculation, and whether the
+    target is fixed before submission or recalculated after fills. It should also define how partial fills and slippage are
+    treated."
+
+A09-24 (B12): "A future design review should consider quote timestamp, maximum quote age, permitted deviation from trigger,
+    spread/liquidity checks, circuit proximity, and the action when a quote fails validation. The numerical limits must be
+    separately determined and approved."
+
+A09-25 (B13): "A future design review should identify the reason for any buffer, whether it applies to all products, how it relates
+    to broker margin and price gaps, and when excess reserved funds are released. Avoid treating a blanket percentage as a
+    substitute for instrument-specific margin data."
+
+A09-26 (B14): "A future design review should define the capital source, its inclusions/exclusions, P&L timing, settlement treatment,
+    and restart reconciliation. It should guard against double-counting or subtracting realized P&L twice."
+
+A09-27 (B15): "A future design review should not assume win rate alone is a reliable sizing input. If performance weighting is ever
+    considered, it would need evidence-based measures, sample-size safeguards, drawdown controls, stability checks, and explicit
+    governance approval. This is not a recommendation to adopt it."
+
+A09-28 (B16): "A future design review should distinguish risk budget, order notional, broker margin, concentration, and available
+    cash. It should test whether the constraints interact as intended across different stop distances and instruments."
+
+A09-29 (B17): "A future design review should establish quantity limits in relation to actual order quantity, exchange freeze limits,
+    liquidity, market impact, and broker constraints. It should explain why each cap exists and at which calculation stage it
+    applies."
+
+A09-30 (B18): "A future design review should keep real cash capital, broker margin, order notional, and available buying power as
+    distinct quantities. It should reconcile system reservations against broker margin requirements and avoid confusing leveraged
+    exposure with cash held."
+
+A09-31 (B19): "A future design review should give controls names that match their scope and define whether a control applies per
+    strategy, segment, portfolio, or account. It should separately define the duration and reset rule."
+
+A09-32 (B20): "A future design review should define the capital base, realized-profit timing, realized-loss treatment, expenses,
+    broker cash, and intraday availability as separate explicit rules. It should not combine cash balance, equity, margin, and
+    buying power into one ambiguous “capital” number."
+
+A09-33 (B21): "A future design review should make segment activation explicit, evidence-backed, and independently controllable.
+    Configuration, deployment state, broker orders, and completed trades should not be treated as interchangeable proof."
+
+A09-34 (B22): "A future design review should define tolerance by the values being compared, currency precision, rounding method, and
+    operational risk. It should avoid one unexplained tolerance being reused for unrelated checks."
+
+A09-35 (B23): "A future design review should set position limits from an approved risk and capacity model, and define the counting
+    scope alongside the number. A number copied from a legacy configuration should not automatically become a future requirement."
+
+A09-36 (B24): "A future design review should specify which pre-trade checks must be repeated after a price refresh and immediately
+    before order submission. It should keep the scope precise: repeating the circuit-proximity check is not the same as rerunning
+    the entire strategy screen."
+
+5. PLEASE CONFIRM
+"Confirmed as written", or "Needs correction" with the points to change.

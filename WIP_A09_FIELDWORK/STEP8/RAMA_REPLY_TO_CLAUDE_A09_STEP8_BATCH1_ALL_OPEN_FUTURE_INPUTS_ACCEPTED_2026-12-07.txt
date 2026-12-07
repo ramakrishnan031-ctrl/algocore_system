@@ -1,0 +1,87 @@
+A09 — STEP 8, BATCH 1 RAMA’S RESPONSE TO CLAUDE Date: 07-Dec-2026
+
+Claude,
+
+My response to the Batch 1 answer sheet
+(A09_STEP8_BATCH1_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt) is as follows.
+
+1.  HISTORICAL-INTENT QUESTIONS — ALL OPEN
+
+For every question in Part A and Part B, my answer is:
+
+OPEN — I am not confirming a historical intention where I cannot
+establish it with sufficient certainty.
+
+Part A: A1 — OPEN A2 — OPEN A3 — OPEN A5 — OPEN A6 — OPEN A7 — OPEN A8 —
+OPEN A9 — OPEN A10 — OPEN A11 — OPEN A12 — OPEN A14 — OPEN
+
+Part B: B1 — OPEN B2 — OPEN B3 — OPEN B4 — OPEN B5 — OPEN B6 — OPEN B7 —
+OPEN B8 — OPEN B9 — OPEN B10 — OPEN B11 — OPEN B12 — OPEN B13 — OPEN B14
+— OPEN B15 — OPEN B16 — OPEN B17 — OPEN B18 — OPEN B19 — OPEN B20 — OPEN
+B21 — OPEN B22 — OPEN B23 — OPEN B24 — OPEN
+
+Cross-references: - A4 is answered through B7. Since B7 is OPEN, A4
+remains OPEN; do not create a separate answer or duplicate question. -
+A13 is answered through B10. Since B10 is OPEN, A13 remains OPEN; do not
+create a separate answer or duplicate question.
+
+Please preserve the question IDs and the answer-sheet structure. Do not
+infer an answer from the fact that I have left every question OPEN.
+
+2.  CHATGPT’S FUTURE-SYSTEM SUGGESTIONS — ACCEPTED AS PHASE 2 INPUTS
+
+I accept ChatGPT’s future-system considerations in the companion
+document:
+
+CHATGPT_A09_STEP8_BATCH1_PLAIN_ENGLISH_GUIDE_AND_FUTURE_CONSIDERATIONS_2026-12-07.txt
+
+Please carry these suggestions forward as accepted inputs for
+consideration during the authorised Phase 2 design work.
+
+Important scope of this acceptance: - This acceptance concerns ChatGPT’s
+future-system considerations, not the historical-intent answers. - It
+does not convert any legacy behaviour into a future-system
+requirement. - It does not approve a V2 architecture, detailed design,
+formula, threshold, configuration value, implementation or
+development. - It does not amend the approved Master System
+Investigation Index or any existing approved decision. - Phase 1 remains
+the current phase. No V2 design or development is authorised by this
+response. - When Phase 2 is reached through its proper approval gate,
+each suggestion must be examined in context, challenged where
+appropriate, and presented for my decision. Nothing becomes an approved
+requirement merely by being listed as an accepted input.
+
+Please preserve the distinction between: (a) historical intent: OPEN;
+(b) future-system input: ChatGPT’s guide suggestions accepted for later
+consideration; and (c) approved future-system requirements: none are
+created by this response.
+
+3.  REQUIRED READ-BACK BEFORE RECORDING
+
+As stated in the answer sheet, please prepare a read-back showing: -
+every Part A and Part B question ID with status OPEN; - the A4 → B7 and
+A13 → B10 cross-reference treatment; - the accepted future-system
+suggestions recorded separately as Phase 2 inputs, with the scope
+limitations above.
+
+Send me that read-back for confirmation before writing or changing any
+project register or permanent project record. Do not treat this message
+alone as confirmation of Claude’s proposed wording in the registers.
+
+4.  TREATMENT OF AUDIT FINDINGS
+
+This response answers Batch 1’s intent questions only. It does not
+decide the treatment of the 80 AUDIT ISSUE records (T1, T2 or T3), nor
+does it classify or reclassify any KNOWN DEFECT. Those treatment
+decisions must be raised with me in the subsequent issue-discussion
+batches, following the approved workflow.
+
+5.  CURRENT PROJECT CONTROL
+
+A09 remains IN PROGRESS at Step 8. Do not close A09, mark the topic
+package approved, or advance to the next topic on the basis of this
+Batch 1 response. Continue only after the read-back is confirmed and the
+remaining Step 8 discussions and required reconciliation/review steps
+are completed.
+
+Regards, Rama

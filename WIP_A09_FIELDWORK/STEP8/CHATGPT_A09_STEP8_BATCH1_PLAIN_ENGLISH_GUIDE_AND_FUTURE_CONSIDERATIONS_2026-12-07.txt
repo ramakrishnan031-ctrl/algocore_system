@@ -1,0 +1,828 @@
+A09 — STEP 8, BATCH 1 CHATGPT’S PLAIN-ENGLISH GUIDE FOR RAMA Market
+examples and future-system considerations Date: 07-Dec-2026
+
+PURPOSE AND IMPORTANT BOUNDARIES
+
+This guide follows Claude’s 36-question answer sheet. It explains what
+each question is asking, gives practical market examples, and identifies
+considerations that may be worth examining during the authorised
+future-system design phase.
+
+It does NOT select answers for Rama. No option is recommended as the
+answer to what the legacy system was intended to do. Please answer from
+your actual recollection, contemporaneous instructions, and intended
+legacy requirements. If you do not remember or cannot establish the
+intention, choose “Not sure / leave OPEN”.
+
+The questions are about historical intent, not what the legacy
+production system actually did in every live situation. The answer to a
+question does not, by itself, establish a defect. For Part A, the
+project’s four-condition KNOWN DEFECT test must still be applied as
+stated in the governing process.
+
+PHASE CONTROL: The project is currently in Phase 1. The legacy system is
+DEAD / REFERENCE ONLY. The future-system notes below are discussion
+considerations only. They are NOT V2 design, requirements, approved
+decisions, implementation instructions, or permission to begin Phase 2.
+Do not carry a legacy behaviour into a future system merely because it
+was once intended.
+
+HOW TO USE THIS GUIDE
+
+For each question: 1. Read Claude’s description and the options in the
+answer sheet. 2. Use this guide only to understand the practical
+consequence of each interpretation. 3. Answer what was intended
+historically, not what you now think would be best. 4. If uncertain,
+leave it OPEN. Do not guess to make the sheet complete.
+
+PART A — CONTESTED READINGS (12 QUESTIONS)
+
+A1. Exit-price clamp in a narrow exchange price band (PD-06)
+
+In plain English: The exchange may restrict a share to a daily range.
+The code also tries to stay a little away from the upper and lower
+limits. In a very narrow range, those extra safety gaps can consume the
+entire permitted range.
+
+Market example: Suppose a share has a lower circuit of Rs 100 and an
+upper circuit of Rs 103. If the code wants a safety gap of Rs 2 at each
+end, there is no price left between Rs 102 and Rs 101. A returned price
+near Rs 102 may still be within the exchange’s Rs 100–103 range, but it
+is not inside the intended inner safety zone.
+
+What the options mean: - A means the note’s phrase “inside the band”
+referred to the exchange’s official circuit range. - B means it referred
+to the narrower inner range after applying the safety gaps. - C means
+the historical wording does not let you establish which was intended.
+
+Future-system consideration (not a decision): A future design review
+should distinguish the exchange’s permitted price band from any internal
+safety buffer. It should define what happens when the internal safe
+range is empty, and should never imply that an order price is safe
+merely because it is exchange-valid. The actual future rule requires a
+separate approved design decision.
+
+A2. Pullback strategies and live-price refresh (PD-11)
+
+In plain English: The strategy detects a pullback at one price. Before
+an order is prepared, the market may have moved. The question is whether
+the old trigger price was deliberately intended to remain the sizing and
+order reference, or whether skipping a fresh price was conditional on a
+gate that was supposed to wait for the current price.
+
+Market example: A pullback signal occurs at Rs 500. The order is
+prepared when the share is trading at Rs 504. If sizing still uses Rs
+500, the quantity and risk calculation may not reflect the actual entry
+price. For a buy, a higher entry can mean more capital used and a
+different distance to the stop.
+
+What the options mean: - A means the refresh was intentionally skipped
+even without a current-price wait. - B means the skip depended on the
+gate actually waiting for the current price. - C means the intended
+condition is not established.
+
+Future-system consideration (not a decision): A future design review
+should specify the authoritative entry price used for sizing, the
+maximum acceptable difference from the signal/trigger price, quote
+freshness, and what happens when the market moves beyond those limits.
+These are separate questions; this guide does not set thresholds.
+
+A3. Invalid numeric strategy setting (PD-14)
+
+In plain English: A setting may contain an invalid number, such as NaN.
+The question is whether the old rule saying “invalid derived input is a
+rejection” was intended to cover all invalid derived inputs, including
+invalid values originating in configuration.
+
+Market example: A strategy’s entry offset should be 0.5%, but a
+malformed configuration value is NaN. The system cannot reliably
+calculate the entry price. The historical question is whether this
+should have been rejected during validation or treated as a placement
+failure later.
+
+What the options mean: - A limits the old comment’s rule to the
+particular entry-price check where it appears. - B extends the rule to
+every invalid derived input, including one caused by a setting. - C
+leaves the scope of the old rule unresolved.
+
+Future-system consideration (not a decision): A future design review
+should define configuration validation at startup and runtime, numeric
+type/range checks, and consistent distinctions between invalid signals,
+rejected requests, and failures after an order-placement process has
+begun. No classification is approved here.
+
+A5. Delivery caps and entries still being placed (RE-03)
+
+In plain English: A position limit can be checked against completed
+database trades only, or it can also account for entries that have been
+accepted and are still in progress. If two entries are processed almost
+together, both may see the same old count.
+
+Market example: The delivery limit is three. Two delivery positions
+already exist. Two new CNC buy signals arrive close together. If both
+checks see only the two completed trades, both may pass, leaving four
+positions after both orders are admitted.
+
+What the options mean: - A means the intended delivery rule did not
+include entries still being placed. - B means the delivery limit was
+intended to reserve capacity for every admission, including in-flight
+entries. - C leaves that historical intention open.
+
+Future-system consideration (not a decision): A future design review
+should define the exact lifecycle counted by every cap: requested,
+reserved, submitted, partially filled, open, cancelled, rejected, and
+closed. It should also examine simultaneous signals and restart
+recovery. Do not assume delivery and intraday rules must be identical
+without an approved reason.
+
+A6. Duplicate entry for the same stock while the first is in progress
+(RE-04)
+
+In plain English: The first order may have reserved capital but not yet
+created its trade record. A second signal for the same stock can arrive
+during that gap. The question is which legacy component was intended to
+prevent the duplicate.
+
+Market example: A BUY signal for INFY is accepted and its capital is
+reserved. Before the trade row is written, another INFY BUY signal
+arrives. A check that looks only at completed trade rows may not see the
+first entry yet.
+
+What the options mean: - A means duplicate prevention was intended to
+belong to the signal processor, not these capital-side checks. - B means
+the capital-side checks were also intended to detect any in-flight
+second entry. - C leaves the intended division of responsibility open.
+
+Future-system consideration (not a decision): A future design review
+should identify one authoritative duplicate-admission rule and define
+how it behaves under concurrency, retries, partial fills, and restarts.
+It should avoid relying on timing assumptions between separate modules.
+
+A7. Refusing the last available position slot (RE-15)
+
+In plain English: A count may temporarily count one order twice while it
+is being placed. That can make the system refuse a new signal even
+though one genuine slot remains available.
+
+Market example: The cap is five. Three positions are open and a fourth
+is being placed. If the fourth is counted twice, the displayed count
+becomes five. A fifth valid signal is refused until the fourth order
+finishes, even though only four positions would exist after the fourth
+is counted once.
+
+What the options mean: - A means the temporary stricter result was
+acceptable under the historical rule. - B means the phrase “no
+regression risk” was intended to preserve the last available slot. - C
+leaves the accepted behaviour unresolved.
+
+Future-system consideration (not a decision): A future design review
+should distinguish a deliberately conservative cap from an inaccurate
+count. It should assess whether temporary over-counting is an approved
+safety margin or an unintended loss of capacity, and define the expected
+behaviour under simultaneous orders.
+
+A8. Counting positions at the moment of a fill (RE-28)
+
+In plain English: A position may be moving between reservation, order
+placement, fill, and database recording. If the system takes the larger
+of two counts instead of reconciling them, a position may be missed
+during the transition.
+
+Market example: One order has filled but its final trade record is not
+yet updated. Another order is reserved but not yet placed. If the count
+sees only one side of these transitional states, it may report fewer
+positions than actually exist or are committed to exist.
+
+What the options mean: - A means the extra database count was intended
+only as a restart safeguard. - B means the intended rule required every
+open and in-flight position to be represented continuously, with no gap
+or overlap. - C leaves that historical scope unresolved.
+
+Future-system consideration (not a decision): A future design review
+should define a single, reconcilable position/admission lifecycle and
+specify how each transition changes capacity. It should test fills,
+partial fills, delayed broker updates, process crashes, and recovery
+without double-counting or losing an active commitment.
+
+A9. A topped-up trade at the next startup (FL-01)
+
+In plain English: A trade may need additional reserved capital later. If
+the startup rebuild replays only the original reserve and commit events
+but not the top-up, the rebuilt capital picture may differ from the
+pre-restart picture.
+
+Market example: An order initially reserves Rs 10,000. Later, because
+the actual requirement increases, another Rs 2,000 is reserved. After a
+restart, if the rebuild restores only Rs 10,000, its capital record is
+short by Rs 2,000 and a consistency check may stop startup.
+
+What the options mean: - A means startup failure in this top-up
+situation was accepted by the old rule as written. - B means startup was
+intended to reconstruct the topped-up trade correctly. - C leaves the
+historical intention open.
+
+Future-system consideration (not a decision): A future design review
+should consider whether every capital-changing event is represented in a
+durable event history and whether restart reconstruction reproduces the
+same balances and reservations. It should define safe behaviour when the
+event history is incomplete or inconsistent.
+
+A10. Partially closed trade after restart (LR-06)
+
+In plain English: When part of a position is sold, some capital may be
+released. After a restart, the old system may incorrectly treat the sold
+portion as still using capital.
+
+Market example: A position starts with 100 shares. Forty shares are
+sold, so the capital associated with those 40 shares is released. After
+a restart, the system may rebuild the position as though all 100 shares
+remain open and lock the released capital again.
+
+What the options mean: - A means that result was accepted under the old
+startup rule. - B means the rebuild was intended to preserve the
+partial-close and released-capital state. - C leaves the intention open.
+
+Future-system consideration (not a decision): A future design review
+should distinguish original quantity, current open quantity, filled sell
+quantity, released margin, and realized P&L. Restart recovery should be
+checked against broker positions and the system’s own event records.
+
+A11. Per-strategy count after a top-up (FL-03)
+
+In plain English: A top-up may cause a reservation to lose its strategy
+label. The per-strategy count can then be incomplete while another entry
+from that strategy is still in progress. The question is whether the old
+requirement was about the count always being accurate or only about
+preventing an extra admission.
+
+Market example: Strategy S has a limit of two positions. One position
+has been topped up and its reservation no longer carries the strategy
+tag. Another Strategy S entry is in progress. A report may show only one
+Strategy S reservation even though more capacity is already committed.
+
+What the options mean: - A means the intended requirement was
+specifically to prevent admission beyond the strategy limit; an
+imperfect intermediate count was not itself the stated requirement. - B
+means the count itself was intended to remain complete at all times. - C
+leaves the scope open.
+
+Future-system consideration (not a decision): A future design review
+should define whether each control requires an accurate observable
+count, a safe admission decision, or both. It should make the source of
+strategy attribution explicit throughout reservation changes and
+recovery.
+
+A12. Delivery position sold before startup (LR-17)
+
+In plain English: A carried delivery position may have been sold at the
+broker before the system starts. If startup releases the position but
+leaves its old margin in the carry figures, the system’s
+available-capital picture can be wrong.
+
+Market example: Yesterday’s CNC holding used Rs 25,000 of capital. The
+holding is sold before today’s startup. If the startup recognises the
+sale but still includes Rs 25,000 in carried margin, the system may
+understate available capital by Rs 25,000.
+
+What the options mean: - A means the startup pass was not intended to
+correct that carry state. - B means capital was intended to be correct
+after the startup pass, including this case. - C leaves the historical
+scope open.
+
+Future-system consideration (not a decision): A future design review
+should define how broker holdings, pending settlements, sold holdings,
+and carried capital are reconciled at startup. It should identify the
+timestamp and source used for the opening position and capital snapshot.
+
+A14. Process remains running after midnight (GA-01 part iii)
+
+In plain English: A governor pause may remain stored in process memory.
+If the process continues into the next trading day, yesterday’s pause
+may still apply. Some exceptional states may prevent the normal
+end-of-day exit; a resume start may also behave differently.
+
+Market example: A strategy reaches its daily loss threshold on Monday
+and is paused. The process remains alive after midnight. On Tuesday
+morning, the strategy may still be paused if the pause has no
+trading-day identifier or reset rule.
+
+What the options mean: - A means normal documented operation was
+expected to end flat and finish the process each day; the stay-up cases
+and resume start were not normal operation. - B means the identified
+stay-up states were part of normal operation. - C means a –resume start
+was part of normal operation. - D leaves the operational history open.
+
+Future-system consideration (not a decision): A future design review
+should define the trading-day boundary, persistence of risk controls
+across restart, and explicit reset conditions. It should also
+distinguish normal shutdown from emergency or recovery operation. Do not
+infer the future reset policy from the legacy behaviour.
+
+PART B — HISTORICAL INTENT AND RECORDS (24 QUESTIONS)
+
+B1. What Rama meant by “Capital metrics may have a bug” (24-Nov-2026)
+
+In plain English: This asks what particular mismatch, incident, or
+metric you were referring to in your note. It is a history question, not
+a request to choose a new capital model.
+
+Market example: On one trading day, the governor may show a strategy
+result of -Rs 135, while a performance allocator or reporting script
+shows -Rs 125. The difference could relate to gross versus net P&L,
+costs, the trading-day boundary, or the measurement window. The sheet
+asks which issue you had in mind.
+
+Future-system consideration (not a decision): A future design review
+should define one authoritative meaning for strategy daily P&L and
+document any separate reporting metrics. The exact gross/net basis,
+costs, day key, and window need an explicit approved decision.
+
+B2. What daily result the governor was intended to measure
+
+In plain English: This asks what the governor was supposed to monitor
+when deciding whether a strategy had reached its daily loss or
+performance limit.
+
+Market example: A strategy makes Rs 500 on one trade and loses Rs 700 on
+another. Brokerage, taxes, and other charges may turn a gross loss of Rs
+200 into a net loss of Rs 260. A governor using gross P&L may therefore
+make a different decision from one using net P&L. The day boundary and
+lookback window can also change the result.
+
+What to clarify in your answer: If you remember, state whether the
+intended measure was gross or net of costs, which trading day it
+belonged to, and whether the governor used only the current day or a
+multi-day window. If you do not remember, leave OPEN rather than
+reconstructing it from today’s preference.
+
+Future-system consideration (not a decision): A future design review
+should define the P&L formula, cost treatment, time zone, trading-day
+boundary, treatment of open/unrealized P&L, and measurement window
+consistently across governor, allocator, and reports.
+
+B3. Meaning of an “active” reservation
+
+In plain English: A reservation is capital set aside for a proposed or
+accepted trade. The question asks when a reservation should count as
+active: only while it is currently held, or also in situations where the
+latest database row says it was later released or committed.
+
+Market example: A BUY order reserves Rs 15,000. It is then cancelled and
+the reservation released. A later database lookup still returns the most
+recent reservation record. That historical row should not automatically
+be confused with capital that is still reserved now.
+
+Future-system consideration (not a decision): A future design review
+should define reservation states and transitions clearly, for example
+created, held, increased, committed, released, expired, and reconciled.
+It should distinguish historical records from currently active capital
+commitments.
+
+B4. Unused ShadowEngine scope
+
+In plain English: This is a project-boundary question. It asks which
+investigation topic should own the unused capital/shadow_engine.py
+mechanism for the A03 H-49 handoff. The answer does not itself move the
+approved topic-index entry.
+
+Market example: A code file exists but is never started. It may relate
+to capital management, or it may be closer to a shadow/allocation
+mechanism. The fact that it is unused does not by itself settle which
+topic owns its investigation.
+
+What the options mean: - A places the unused mechanism within A09
+capital. - B treats it as an A18 shadow/allocation concern. - C leaves
+the ownership question open.
+
+Future-system consideration (not a decision): A future architecture
+review should assign clear ownership to each active subsystem and
+separately document unused or historical code. Do not move the
+topic-index ownership without Rama’s express approval.
+
+B5. Error during sizing or risk approval
+
+In plain English: This asks how the legacy system was intended to
+classify a problem found before an order could be safely prepared.
+
+Market example: A signal arrives, but the risk-tier configuration is
+empty. No valid quantity or order can be calculated. The question is
+whether the intended record was “rejected” (the signal did not pass a
+required check) or “placement failed” (the process failed while trying
+to carry out an otherwise accepted signal).
+
+Future-system consideration (not a decision): A future design review
+should define lifecycle statuses precisely and ensure alerts, audit
+logs, and reports distinguish business-rule rejection from technical or
+execution failure. The status should reflect the actual stage reached.
+
+B6. Which margin source sizing was meant to use
+
+In plain English: The legacy sizing path uses fixed leverage numbers,
+while a separate broker live-margin read exists but is not connected.
+The question asks which source was intended historically.
+
+Market example: A share may require a different margin today from the
+fixed leverage assumption. If the system assumes 5x leverage but the
+broker allows only 2x for that share, the order’s required cash margin
+is different. Broker margin can vary by instrument, product, and date.
+
+What the options mean: - A means the intended sizing input was the
+broker’s live margin. - B means the intended input was the fixed
+leverage table. - C leaves the historical intention open.
+
+Future-system consideration (not a decision): A future design review
+should consider broker margin availability, freshness,
+instrument/product specificity, fallback behaviour, and reconciliation
+against actual broker requirements. A fixed assumption should not
+silently be treated as a live broker value.
+
+B7. Which positions the open-position limit was meant to count
+
+In plain English: The question asks whether the limit was for the whole
+account, separately for each book, or a mixed rule in which intraday
+entries count both books but delivery entries count only delivery.
+
+Market example: Suppose there are four intraday positions and two
+delivery holdings. A new intraday signal arrives. Depending on the
+intended rule, the system may count six positions together, count only
+the intraday book, or apply a different rule to delivery entries.
+
+What the options mean: - A means one portfolio-wide count across both
+books. - B means separate counts and limits for each book. - C means the
+coded asymmetry described in the sheet. - D leaves the intended counting
+model open.
+
+Future-system consideration (not a decision): A future design review
+should define whether limits are account-wide, segment-specific,
+strategy-specific, or layered. It should define exactly which position
+states count and ensure the same rule is applied consistently at every
+admission point.
+
+B8. Intended state of the sector limit
+
+In plain English: “Observe” means the system calculates or records a
+sector exposure condition but does not block a trade. “Enforcing” means
+it can prevent an entry when the limit would be exceeded.
+
+Market example: A portfolio already has substantial exposure to banking
+shares. A new bank-stock signal arrives. In observe mode, the system
+records that the sector limit would be exceeded but may still allow the
+entry. In enforcing mode, the entry is blocked if the rule says so.
+
+Future-system consideration (not a decision): A future design review
+should distinguish monitoring controls from blocking controls, define
+thresholds and exposure aggregation, and require an explicit approval
+before a control changes from observe to enforce.
+
+B9. Intended state of unrealized P&L in the daily-loss limit
+
+In plain English: Realized P&L comes from trades that have been closed
+or quantities that have been sold. Unrealized P&L is the gain or loss on
+positions still open. The legacy setting calculates the unrealized part
+but leaves it in shadow rather than using it to enforce the daily-loss
+limit.
+
+Market example: A trader has booked a realized loss of Rs 1,000. An open
+position is also down Rs 2,000. A realized-only loss measure sees Rs
+1,000; a combined realized-plus-unrealized measure sees Rs 3,000 before
+costs or other adjustments.
+
+Future-system consideration (not a decision): A future design review
+should define whether a risk limit uses realized P&L only or realized
+plus unrealized P&L, how live prices are sourced, and how stale quotes,
+partial exits, and costs are handled. Monitoring and enforcement should
+remain explicitly distinguishable.
+
+B10. Whether a governor pause should survive restart
+
+In plain English: The old pause is held in memory and therefore
+disappears when the process restarts. Other legacy text says the pause
+should persist for the rest of the trading day. The question asks which
+behaviour was intended.
+
+Market example: A strategy reaches its daily loss limit at 11:30 and is
+paused. The process restarts at 12:00. If the pause is intended to
+persist for the day, the restart should not silently allow the strategy
+to trade again.
+
+Future-system consideration (not a decision): A future design review
+should define which risk-control states are durable, how they are
+restored, and what event or trading-day boundary clears them. Recovery
+should not unintentionally bypass a risk stop.
+
+B11. Which target price was intended to govern the trade
+
+In plain English: The signal-time target and the fill-based target can
+differ if the order fills at a different price from the signal.
+
+Market example from the answer sheet: Signal entry Rs 500, stop Rs 495,
+reward/risk 1.5. Formula A gives Rs 507.50. If the fill is Rs 502 and
+the stop remains Rs 495, formula B gives Rs 512.50. These are different
+target levels.
+
+What the options mean: - A means the signal-time formula was intended to
+govern. - B means the target was intended to be recalculated from the
+actual fill. - C leaves the historical intention open.
+
+Future-system consideration (not a decision): A future design review
+should specify the reference entry price, stop basis, reward/risk
+calculation, and whether the target is fixed before submission or
+recalculated after fills. It should also define how partial fills and
+slippage are treated.
+
+B12. Limits on the live-price refresh
+
+In plain English: The old refresh accepts any positive quote, even if
+the quote is far from the signal price or stale. The question asks
+whether that unrestricted refresh was intended or whether the price was
+meant to stay within a permitted range and be fresh.
+
+Market example: A buy signal is generated near Rs 500. Before order
+preparation, the feed returns Rs 530, or a quote timestamp is several
+minutes old. Both are positive prices, but neither necessarily
+represents an acceptable current entry price for the original signal.
+
+Future-system consideration (not a decision): A future design review
+should consider quote timestamp, maximum quote age, permitted deviation
+from trigger, spread/liquidity checks, circuit proximity, and the action
+when a quote fails validation. The numerical limits must be separately
+determined and approved.
+
+B13. The 5% SL-M buffer
+
+In plain English: The reservation holds 5% more than the calculated
+margin for every reservation, not just a particular product or order
+type. The question asks whether that universal buffer was intended.
+
+Market example: If the calculated margin is Rs 20,000, a 5% buffer makes
+the reservation Rs 21,000. The extra Rs 1,000 remains tied up until the
+specified commit or release event.
+
+Future-system consideration (not a decision): A future design review
+should identify the reason for any buffer, whether it applies to all
+products, how it relates to broker margin and price gaps, and when
+excess reserved funds are released. Avoid treating a blanket percentage
+as a substitute for instrument-specific margin data.
+
+B14. Capital figure at a mid-day restart
+
+In plain English: This asks whether the broker’s current net figure
+already includes the day’s realized P&L, or whether the legacy system
+was meant to subtract that P&L when rebuilding its starting capital.
+
+Market example: The account starts the day at Rs 1,00,000 and books Rs
+2,000 realized profit by noon. If the broker net figure is already Rs
+1,00,000 plus that profit, subtracting Rs 2,000 would produce Rs
+1,00,000. If the broker figure does not include it, the same subtraction
+would produce a different result. The answer depends on the exact
+meaning and timing of the broker figure.
+
+What to be careful about: Do not answer only from the arithmetic in the
+example. The key historical fact is what the legacy broker-net field
+represented at the time it was read.
+
+Future-system consideration (not a decision): A future design review
+should define the capital source, its inclusions/exclusions, P&L timing,
+settlement treatment, and restart reconciliation. It should guard
+against double-counting or subtracting realized P&L twice.
+
+B15. Per-strategy performance weights
+
+In plain English: The legacy settings mention scaling trade size using a
+strategy’s performance or win rate, but the mechanism was not started
+and the effective weight stayed at 1.0. The question asks whether
+performance weighting was actually intended.
+
+Market example: Two strategies each produce a signal. A
+performance-weighting approach might assign a larger weight to a
+strategy with stronger historical results and a smaller weight to
+another. A weight of 1.0 for both means no such adjustment is applied.
+
+Future-system consideration (not a decision): A future design review
+should not assume win rate alone is a reliable sizing input. If
+performance weighting is ever considered, it would need evidence-based
+measures, sample-size safeguards, drawdown controls, stability checks,
+and explicit governance approval. This is not a recommendation to adopt
+it.
+
+B16. Which limit was meant to determine normal trade size
+
+In plain English: The legacy sizing calculation takes the smallest
+result from risk-per-trade, available capital, and stock concentration.
+The example shows that the concentration limit can be so restrictive
+that the risk limit never determines the final quantity.
+
+Market example from the answer sheet: Capital Rs 10,00,000; share price
+Rs 500; stop distance Rs 5. A 1% risk budget is Rs 10,000, giving 2,000
+shares by risk. A 10% concentration cap permits only Rs 1,00,000 of
+exposure, or 200 shares. The final quantity is 200.
+
+What the options mean: - A means the risk-per-trade limit was intended
+to be the decisive sizing constraint for a normal trade. - B means the
+10% concentration limit was intended to determine size in the described
+situation. - C leaves the historical intent open.
+
+Future-system consideration (not a decision): A future design review
+should distinguish risk budget, order notional, broker margin,
+concentration, and available cash. It should test whether the
+constraints interact as intended across different stop distances and
+instruments.
+
+B17. The 10,000-share safety limit
+
+In plain English: The old code checks the risk-based quantity against
+10,000 before applying the concentration cap. It can therefore reject a
+signal even though the final order quantity would have been below
+10,000.
+
+Market example from the answer sheet: Capital Rs 10,00,000; share price
+Rs 90; stop distance Rs 0.90. The risk calculation produces about 11,111
+shares. The concentration limit may then reduce the order to about 1,111
+shares. The question asks whether the 10,000 check was meant to apply
+before or after that reduction.
+
+What the options mean: - A means the risk-based quantity itself
+exceeding 10,000 was intended to reject the signal. - B means only the
+actual quantity to be ordered exceeding 10,000 was intended to reject
+it. - C leaves the intent open.
+
+Future-system consideration (not a decision): A future design review
+should establish quantity limits in relation to actual order quantity,
+exchange freeze limits, liquidity, market impact, and broker
+constraints. It should explain why each cap exists and at which
+calculation stage it applies.
+
+B18. What a capital reservation was meant to hold
+
+In plain English: The question contrasts reserving the broker-required
+margin with reserving the full order value. These are not the same when
+leverage is involved.
+
+Market example: An order has a notional value of Rs 1,00,000. If the
+broker requires 20% margin, the blocked margin is Rs 20,000 (before any
+applicable buffer). Reserving the full Rs 1,00,000 is a different
+capital model. The answer sheet also notes a conflicting legacy
+statement that the system should be unaware of leverage by design.
+
+What the options mean: - A means the reservation was intended to
+represent the broker-blocked margin and remain within real capital. - B
+means the full order value was intended to be reserved without
+leverage. - C leaves the historical intent open.
+
+Future-system consideration (not a decision): A future design review
+should keep real cash capital, broker margin, order notional, and
+available buying power as distinct quantities. It should reconcile
+system reservations against broker margin requirements and avoid
+confusing leveraged exposure with cash held.
+
+B19. Scope of the “intraday strategy circuit breaker”
+
+In plain English: The control is named “intraday”, but the legacy code
+applies it to delivery strategies too. The question asks whether the
+name described which strategies it controlled or how long the pause
+lasted.
+
+Market example: A delivery strategy has an open CNC position. An
+intraday strategy hits a daily loss threshold. If the breaker is
+account-wide, the delivery strategy may also be paused; if it is
+intraday-only, it may not be affected.
+
+What the options mean: - A means the breaker was intended to cover
+intraday strategies only. - B means it was intended to cover all
+strategies, with “intraday” referring to the duration of the pause. - C
+leaves the scope open.
+
+Future-system consideration (not a decision): A future design review
+should give controls names that match their scope and define whether a
+control applies per strategy, segment, portfolio, or account. It should
+separately define the duration and reset rule.
+
+B20. Capital definition and timing of realized profits
+
+In plain English: The two legacy positions differ on whether realized
+profits can increase the capital available for new trades immediately or
+only from the next trading day.
+
+Market example from the answer sheet: Starting capital is Rs 1,00,000. A
+trade books Rs 3,000 profit at 11:00. - Under the T+1 interpretation,
+the day’s new trades continue to use the Rs 1,00,000 capital base until
+the next trading day. - Under the immediate-credit interpretation, the
+capital base becomes Rs 1,03,000 for later trades that day. The question
+is which historical capital identity and timing rule was intended.
+
+Future-system consideration (not a decision): A future design review
+should define the capital base, realized-profit timing, realized-loss
+treatment, expenses, broker cash, and intraday availability as separate
+explicit rules. It should not combine cash balance, equity, margin, and
+buying power into one ambiguous “capital” number.
+
+B21. Whether the delivery (CNC) book was meant to trade at baseline
+
+In plain English: Some older notes describe delivery as dormant or
+parked, while later comments say it was live and had traded. The answer
+sheet says actual delivery entries are not established. This question
+asks what was intended, not what can be proven to have happened.
+
+Market example: A delivery strategy may be enabled in configuration, but
+that alone does not prove that it actually placed a live CNC order.
+Conversely, a comment saying it was live does not establish a specific
+completed trade without supporting evidence.
+
+What the options mean: - A means the delivery book was intended to trade
+at baseline. - B means it was intended to remain dormant. - C leaves the
+intended state open.
+
+Future-system consideration (not a decision): A future design review
+should make segment activation explicit, evidence-backed, and
+independently controllable. Configuration, deployment state, broker
+orders, and completed trades should not be treated as interchangeable
+proof.
+
+B22. Tolerance in the capital consistency check
+
+In plain English: A tolerance is the small difference the system allows
+when comparing two capital or ledger values. The legacy sources disagree
+between one paisa and one rupee.
+
+Market example: One calculation reports Rs 50,000.00 and another reports
+Rs 50,000.50. A tolerance of Rs 0.01 would flag the difference; a
+tolerance of Rs 1.00 would allow it. Whether that difference is harmless
+rounding or a meaningful mismatch depends on the calculation and source.
+
+What the options mean: - A means Rs 0.01 was intended. - B means Rs 1.00
+was intended. - C leaves the historical intent open.
+
+Future-system consideration (not a decision): A future design review
+should define tolerance by the values being compared, currency
+precision, rounding method, and operational risk. It should avoid one
+unexplained tolerance being reused for unrelated checks.
+
+B23. Intended value of the open-position limit
+
+In plain English: The committed configuration says five, while an
+earlier locked decision says ten. The question asks which number was
+intended at the legacy baseline.
+
+Market example: If the limit is five, a sixth eligible position is
+blocked once five countable positions exist. If it is ten, the system
+may admit up to ten under the applicable counting rule. The number is
+meaningful only together with the definition of which positions count.
+
+What the options mean: - A means five was intended. - B means ten was
+intended. - C leaves the historical value open.
+
+Future-system consideration (not a decision): A future design review
+should set position limits from an approved risk and capacity model, and
+define the counting scope alongside the number. A number copied from a
+legacy configuration should not automatically become a future
+requirement.
+
+B24. Records point: 24-Nov answer about circuit-proximity recheck
+
+In plain English: This is a records-accuracy question. The earlier
+answer was recorded as meaning that the circuit-proximity check should
+be repeated on the fresh price before order placement, but the original
+draft had the options labelled the opposite way around.
+
+Market example: A stock is near its upper circuit when the signal is
+generated. The system refreshes the live price before placing the order.
+The question is whether the circuit-proximity check was intended to run
+again using that refreshed price, rather than relying only on the
+earlier signal-time check.
+
+What the options mean: - A confirms that the check should be repeated on
+the fresh price before order placement. - B says it was not meant to be
+repeated. - C leaves the record correction open.
+
+Future-system consideration (not a decision): A future design review
+should specify which pre-trade checks must be repeated after a price
+refresh and immediately before order submission. It should keep the
+scope precise: repeating the circuit-proximity check is not the same as
+rerunning the entire strategy screen.
+
+CROSS-CHECKS BEFORE YOU SUBMIT YOUR ANSWERS
+
+-   A4 is answered through B7. Do not provide a separate answer for A4.
+-   A13 is answered through B10. Do not provide a separate answer for
+    A13.
+-   B1 is about what you meant in your 24-Nov note. B2 is the separate
+    question about the governor’s intended daily measurement.
+-   B8 is only the sector-cap state. B9 is only the unrealized component
+    of the daily-loss limit.
+-   B14 concerns the capital figure used at a mid-day restart. B20
+    concerns the overall capital identity and when realized profits
+    become usable. They are related but not identical questions.
+-   B24 checks the accuracy of the earlier recorded answer; it is not a
+    fresh strategy-design question.
+
+FINAL REMINDER
+
+Please answer the historical-intent questions from what you actually
+intended at the time. You are not being asked to approve a future
+architecture or to choose the technically best option today. If memory
+or evidence is insufficient, OPEN is a valid and useful answer.
+
+The future-system considerations in this guide are prompts for a later
+authorised design phase only. They do not amend the Master System
+Investigation Index, change any approved decision, resolve an audit
+finding, or authorise implementation.

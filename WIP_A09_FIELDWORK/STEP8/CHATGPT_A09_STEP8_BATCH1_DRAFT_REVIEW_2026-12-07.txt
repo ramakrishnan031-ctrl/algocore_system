@@ -1,0 +1,172 @@
+A09 STEP 8 — BATCH 1 DRAFT REVIEW ChatGPT review of
+CLAUDE_A09_STEP8_BATCH1_DRAFT_2026-12-06.txt Date: 07-Dec-2026 RESULT:
+NOT PASS — corrections required before the neutral answer sheet is
+issued to Rama.
+
+1.  REVIEW BASIS AND OVERALL RESULT
+
+I reviewed the complete Batch 1 draft against the current A09 AUDIT
+Revision 1, the A09 STUDY handoff material, Decision Register D-44 and
+D-46, the current Topic Completion Register, and Documents 04, 05 and
+10.
+
+The proposed structure is sound in principle: - Batch 1 handles
+contested KNOWN DEFECT readings and intent/records questions, without
+treatment decisions. - Batches 2–8 remain one audit part per batch: PD,
+PS, RE, FL, LR, GA and XC. - The 80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED
+and 80 MATCH totals are not changed by asking the questions. - Rama
+remains the decision owner.
+
+However, the draft has material scope and wording issues. Do not prepare
+or send the answer sheet yet.
+
+2.  REQUIRED CORRECTIONS
+
+M-01 — Remove A09-Q-04 (B4) as a question for Rama; D-44 already settles
+this boundary.
+
+B4 asks whether the sizer-side and engine-side part of PLACEMENT_FAILED
+routing belongs in A09’s AUDIT or stays with A06. This is already
+governed by D-44: - A09 audits its own functions fully, including
+validation, failure routes and return/exception contracts. - A06 retains
+outer exception routing, statuses and orchestration. - Caller sequence
+and lifecycle remain with the caller’s topic.
+
+Do not reopen this scope decision. Remove B4 from the question list and,
+if useful, retain D-44 as a fixed explanatory boundary note.
+
+Keep B5 (A09-Q-05). It asks a different, legitimate intent question:
+whether an exception from sizing or risk approval was meant to be
+recorded as a rejection or as a placement failure. This does not reopen
+ownership.
+
+M-02 — Clarify A09-Q-03 (B3): distinguish the code component from the
+database table.
+
+The current wording asks whether both the shadow engine and
+shadow_trades are recorded under A09 or A18. The source material
+distinguishes them: - capital/shadow_engine.py is listed in the A09
+scope. - shadow_trades is A03’s table/schema. - A18 owns the separate
+S&R shadow and portfolio-allocation extensions. - A03 H-49 carries an
+unresolved A09/A18 component/handoff question concerning the unused
+shadow-engine component.
+
+Do not imply that A18 owns the A03 table, and do not silently change the
+approved index. Reword the question narrowly so Rama is asked only to
+clarify the unresolved H-49 component/handoff classification. State
+explicitly that A03 remains the table/schema owner and preserve the
+current index assignment unless Rama expressly approves a scope change.
+
+Suggested wording: “For the purposes of the A03 H-49 handoff, should the
+unused ShadowEngine mechanism be treated as an A09 capital component or
+as an A18 shadow/allocation concern? The shadow_trades table and its
+schema remain A03’s; this question does not itself change the approved
+Master System Investigation Index.”
+
+M-03 — Correct the general mapping rule in section 0.
+
+The draft says that for each reading question, “one answer” gives no
+KNOWN DEFECT and “one answer” meets all four conditions. That is not
+accurate for A14 (GA-01 part (iii)): both B and C are stated to meet all
+four conditions.
+
+Change the general rule to say that the outcome is mapped per question
+and that the specific substantive answer(s) stated in that question
+determine the reading-specific result. Do not state that exactly one
+answer produces a KNOWN DEFECT.
+
+Keep the approved four-condition KNOWN DEFECT test unchanged. Rama’s
+answer supplies an intent/operational fact where needed; it does not
+replace ChatGPT’s independent application of the test.
+
+M-04 — Add an explicit OPEN response to every Part B question.
+
+Section 0 promises that every question has “Not sure / leave OPEN”. Part
+A provides this in its options, but Part B (B1–B23) does not
+consistently show it.
+
+Add a clear, neutral response option to every Part B item, or add a
+prominent Part B instruction that explicitly applies to every question:
+“If you are unsure or do not wish to decide a question now, answer OPEN.
+No answer is preselected.”
+
+For consistency with the stated rule and A08 method, I recommend showing
+“Not sure / leave OPEN” on each item, including ISA-Q1.
+
+M-05 — Reconcile the question count and numbering after removing B4.
+
+The current total is 12 Part A questions plus 23 Part B questions = 35.
+A4 and A13 are cross-references answered through B7 and B9, not
+additional independent questions.
+
+Once B4 is removed, the total becomes 12 + 22 = 34 independent
+questions, unless the corrected B3 or another item is split into more
+than one genuinely separate question. Recalculate the total, renumber
+Part B consistently, and update every cross-reference. Do not create an
+Open Issues Register entry for a cross-reference as if it were a second
+question.
+
+3.  POINTS CLAUDE ASKED CHATGPT TO DECIDE
+
+A11 — FL-03: KEEP, with the question framed as an intent clarification.
+
+The audit cites H-7’s “no overlap and no gap” language and the stated
+authoritative-count purpose. The question is whether the intended
+requirement applied to the count itself always being complete, or only
+to preventing an admission beyond the cap.
+
+This is a meaningful distinction for the intent record. Rama may clarify
+the intended scope. Do not ask him to decide the KNOWN DEFECT
+classification itself; ChatGPT must apply the approved four-condition
+test after his answer.
+
+A14 — GA-01 part (iii): KEEP, with the question framed as an
+operational-intent clarification.
+
+The audit identifies two possible normal-operation cases: the process
+remaining alive past midnight in the described stay-up states, and a
+–resume start. Whether either was part of normal documented operation is
+a legitimate fact/intent question for Rama.
+
+Rama’s answer supplies the operational-intent evidence; it does not let
+him waive or redefine the approved KNOWN DEFECT test. Preserve the
+distinct B and C outcomes, both of which the draft says meet the test.
+
+B3 — KEEP ONLY AFTER THE CLARIFICATION IN M-02. B4 — REMOVE as explained
+in M-01.
+
+4.  ITEMS THAT OTHERWISE PASS
+
+-   The 8-batch structure is consistent with Rama’s recorded choice and
+    the A08 precedent.
+-   Part A readings are correctly linked to corresponding intent
+    questions where indicated: RE-02 part (d) through B7 and GA-01
+    part (i) through B9.
+-   Settled matters are correctly kept out of the question set,
+    including A06-09, A06-08/D-38, RP-09/D-44 P4, ISB-R4 (b), and ISB-R4
+    (c).
+-   ISB-R2 and ISB-R4 (a) are valid candidates carried into the approved
+    AUDIT Revision 1; ISB-R4 (c) remains excluded following the accepted
+    cross-file review.
+-   PS-R1, PS-R2, FL-R1, GA-R1 and the ISB/ISA questions are grounded in
+    the AUDIT’s candidate-question list.
+-   The proposal to create A09 Open Issues entries only after questions
+    are raised and answered/read back is consistent with the workflow.
+    The Audit Findings Register can be populated from the AUDIT finding
+    records, with treatments pending the later part-specific batches.
+-   The answer sheet must remain neutral: no selected answers,
+    recommendations disguised as facts, or implied V2 requirements.
+
+5.  REQUIRED NEXT ACTION
+
+Claude: correct the five points above, provide the revised Batch 1 draft
+and a concise change report, and do not start the next batch or
+write/commit the register updates yet.
+
+ChatGPT will review the exact revised draft. Only after a PASS should
+Claude prepare the plain-English answer sheet for Rama’s discussion.
+
+This is a review of the Batch 1 draft only. It is not Rama’s approval,
+does not approve any treatment, does not change D-44 or the approved
+index, and does not authorise any legacy-system modification or V2
+design work.

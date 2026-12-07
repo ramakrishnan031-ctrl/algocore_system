@@ -1,0 +1,52 @@
+A09 — STEP 8, BATCH 1
+CHATGPT FRESH EXACT REGISTER DIFF REVIEW
+
+Date: 07-Dec-2026
+Review result: PASS
+
+Files reviewed:
+- CLAUDE_A09_STEP8_BATCH1_REGISTER_DIFF_FOR_REVIEW_2026-12-07(3).txt
+- A09_STEP8_BATCH1_REGISTER_INCREMENTAL_DIFF_2026-12-07.txt
+- A09_STEP8_BATCH1_REGISTER_STAGED_DIFF_2026-12-07(3).txt
+- A09_STEP8_BATCH1_REGISTER_READABLE_DIFF_2026-12-07(2).txt
+- The accompanying screenshot
+- The prior NOT PASS review and its three required corrections
+- A09 AUDIT Revision 1 and its intent-sources evidence at commit 1d6e62a, including GA-02, GA-06 and PD-11 part (ii)
+
+REVIEW FINDINGS
+
+1. A09-14 (B2): PASS.
+   The missing evidence summary is now present. It accurately describes the differing measures used by the governor, performance allocator and metrics script, and preserves GA-02's UNKNOWN / NOT ESTABLISHED status. It does not infer a defect.
+
+2. A09-16 (B4): PASS.
+   The scope question and evidence summary are now present. The wording preserves the distinction between A09's unused/unwired ShadowEngine, A03's shadow_trades table/schema, and A18's separate shadow/allocation scope. It explicitly leaves the ownership question unresolved and does not change the approved index or A03 H-49.
+
+3. A09-36 (B24): PASS.
+   The question and evidence are now present. The evidence preserves the recorded substance of Rama's answer (repeat the circuit-proximity check on the fresh price before order placement, not the whole screening) and openly records that the option-letter discrepancy is not explained by a retained record. It does not infer or silently correct the historical option letter.
+
+4. Scope of the correction: PASS.
+   The incremental diff contains only the three intended entry corrections. The staged diff contains exactly the three intended register files:
+   - Open Issues Register
+   - Audit Findings Register
+   - Topic Completion Register
+   The 80 ISSUE treatment cells use exactly "pending (step 8, batches 2 to 8)". The 19 UNKNOWN / NOT ESTABLISHED rows retain no treatment. The A09 count remains 99 (80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED), and the batch-1 Open Issues entries remain A09-01 to A09-36.
+
+5. Checksum: PASS.
+   Independently calculated SHA-256 of the uploaded staged-diff file:
+   de5fb06e6e4159b8e73715b5a923de54497f64ff70e2fb1d81f3b16a7949c9ee
+   The reported prefix de5fb06e6e4159b8 matches.
+
+6. Validator and identifier scan:
+   Claude reports validator PASS (0 failed) and no identifier-scan findings. These execution results were not independently rerun in ChatGPT's environment; the exact diff and reported outputs were reviewed.
+
+NON-BLOCKING NOTE
+
+Four other evidence cells retain second-person wording addressed to Rama (A09-19, A09-24, A09-26 and A09-35). They were deliberately left unchanged under the instruction to correct only A09-14, A09-16 and A09-36. This is not a blocker for this batch-1 diff review.
+
+DISPOSITION
+
+The corrected exact register diff PASSES ChatGPT review.
+
+This PASS is not Rama's commit approval. Do not commit or push yet. Claude must now present the exact three-file staged change and checksum to Rama and obtain his one explicit approval. After approval, Claude may commit and push the same reviewed content, then report the commit and post-push verification.
+
+A09 remains IN PROGRESS. Step 8 batch 1 is review-passed; it is not a topic closure or phase transition.

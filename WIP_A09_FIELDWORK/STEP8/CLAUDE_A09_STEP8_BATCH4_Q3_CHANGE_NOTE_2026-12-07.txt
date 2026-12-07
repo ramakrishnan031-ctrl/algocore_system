@@ -6,5 +6,5 @@ Change made (your final Q3 clarification of 07-Dec-2026), in A09_STEP8_BATCH4_AN
   that gap. Separately, ..."
 - After: "...so two delivery entries close together can both pass. The one-trade-per-symbol checks cannot see a same-symbol entry in that
   gap if it reaches the lock. Whether such entries can reach the lock remains an A06 question and is not decided here. Separately, ..."
-Nothing else in the answer sheet or the draft (Revision 1) changed (checked with a line diff: the three lines of that sentence only). No
+Nothing else in the answer sheet or the draft (Revision 1) changed (checked with a line diff: the two lines holding that sentence, now three). No
 register written; nothing committed or pushed; no treatment inferred or preselected.

@@ -1,0 +1,306 @@
+A09 — STEP 8, BATCH 4 (PART RE)
+PLAIN-ENGLISH DECISION GUIDE FOR RAMA
+With practical NSE-style market examples and ChatGPT's future-system considerations
+Date: 07-Dec-2026
+
+PURPOSE
+
+This guide explains the five Batch 4 questions in plain English. It gives practical market examples and separate suggestions to consider during Phase 2 (future-system design).
+
+IMPORTANT:
+- The examples are illustrative scenarios using familiar NSE shares. The prices and quantities are examples, not claims about actual market trades or current prices.
+- The future-system suggestions are considerations for Phase 2 only. They are NOT approved V2 requirements or design decisions.
+- I am not selecting T1, T2 or T3 for you. You may choose T3 (OPEN) for every group, choose differently by group, or give different choices for individual findings.
+- Your earlier Batch 1 answers and the A06 open questions remain unchanged.
+
+HOW TO ANSWER
+
+T1 — Agree with the finding and carry it forward as an input to Phase 2 only.
+T2 — Agree with the finding, but do not carry it forward.
+T3 — Leave the treatment OPEN; it remains an open issue.
+
+You can answer one choice for the whole group or give a separate choice for a named finding. Claude will read back exactly what would be recorded. Nothing should be written to the registers until you confirm that read-back.
+
+------------------------------------------------------------
+Q1. RE-A — RISK-ENGINE NOTES, SILENT DEFAULTS AND SETTINGS
+Findings: RE-01 and RE-08
+------------------------------------------------------------
+
+PLAIN-ENGLISH EXPLANATION
+
+The audit found two related concerns:
+
+1. Some technical notes describing the risk engine do not accurately describe what the code actually does. For example, notes about its inputs, constructor, whether it is stateless, whether it has side effects, and what information its result contains.
+2. Some configuration mistakes can be accepted silently. A missing or misspelled setting can cause the system to use a fallback value or behave differently without clearly warning the operator. The per-strategy cap also lacks a range check.
+
+The audit says these fallback situations are not active in the committed settings. This is a weakness in validation and documentation, not a statement that the current committed configuration is already using those fallback paths.
+
+PRACTICAL MARKET EXAMPLE
+
+Suppose the risk engine is configured to enforce a rule that prevents a second same-symbol, same-direction entry.
+
+A configuration typo changes the mode from "enforce" to "enforced". According to the audited behaviour, the system silently falls back to "observe".
+
+Now imagine the strategy generates a BUY signal for INFOSYS. The risk engine may log the check but fail to reject an entry that should have been blocked. The operator may believe the rule is enforcing when it is only observing.
+
+The important problem is not the share or the signal. It is that a configuration mistake can change a safety rule without a clear warning.
+
+CHATGPT'S FUTURE-SYSTEM CONSIDERATION
+
+During Phase 2, consider:
+- Validate all required settings when the system starts.
+- Reject unknown mode names instead of silently substituting another mode.
+- Check numeric settings against sensible, explicitly defined ranges.
+- Make missing or invalid safety-critical settings visible in logs and operator alerts.
+- For safety-critical settings, consider preventing trading from starting until the configuration is corrected.
+- Keep technical documentation aligned with the actual code interface and behaviour.
+
+The exact validation policy, allowed ranges and response to invalid configuration must be designed and approved in Phase 2. This guide is not deciding those details.
+
+YOUR TREATMENT
+RE-A (RE-01 and RE-08): ______
+
+------------------------------------------------------------
+Q2. RE-B — WHICH POSITIONS COUNT TOWARDS LIMITS?
+Findings: RE-02 and RE-11
+------------------------------------------------------------
+
+PLAIN-ENGLISH EXPLANATION
+
+The audit found two issues:
+
+1. The overall position limit behaves differently depending on which book receives signals first. An intraday entry counts positions from both the Intraday and Delivery books against the overall limit. A Delivery entry, however, checks only its own Delivery limit. Earlier project records disagree about what the intended rule was; those earlier answers remain OPEN.
+2. A trade in the EXITING state is excluded from several counts: open-position limit, sector figure, per-symbol checks and per-strategy cap. However, it is still counted by check 5 and by the symbol-direction rule. Therefore, EXITING is not treated consistently across all checks.
+
+PRACTICAL MARKET EXAMPLE — DIFFERENT BOOK ARRIVAL ORDER
+
+Assume:
+- Overall limit: 5 positions.
+- Delivery limit: 3 positions.
+
+Scenario A:
+- Three Delivery positions are opened first.
+- An Intraday signal arrives.
+- The Intraday check sees all three Delivery positions against the overall limit.
+- It can add only two more positions, reaching five in total.
+
+Scenario B:
+- Five Intraday positions are opened first.
+- A Delivery signal arrives.
+- The Delivery check sees no Delivery positions against its own limit of three.
+- It can add three Delivery positions.
+- The total can therefore reach eight.
+
+The result depends on which book's signals arrive first. This is the behaviour described by the audit; it does not establish which rule the new system should use.
+
+PRACTICAL MARKET EXAMPLE — EXITING POSITION
+
+Suppose there is an open RELIANCE trade. An exit order is sent and the trade changes to EXITING, but the broker has not yet confirmed the final exit.
+
+Some risk checks stop counting that trade, while check 5 and the symbol-direction rule continue counting it. As a result, different checks can reach different views of the system's current exposure.
+
+CHATGPT'S FUTURE-SYSTEM CONSIDERATION
+
+During Phase 2, consider:
+- Define exactly what counts as a position for each limit.
+- Define the lifecycle states clearly: signal accepted, reservation made, order submitted, partially filled, open, exit requested, exit pending, closed, and any other states the design requires.
+- Decide consistently how each state affects overall limits, book limits, sector exposure, per-strategy limits and symbol-direction restrictions.
+- Define the intended relationship between the Intraday and Delivery books and the overall limit.
+- Ensure the result does not unexpectedly depend on which book's signal arrives first.
+- Make the reason for a blocked or accepted trade visible to the operator.
+
+The earlier intent questions B7 and B23 remain OPEN. This Batch 4 treatment discussion does not answer them. The Phase 2 design must not assume an answer.
+
+YOUR TREATMENT
+RE-B (RE-02 and RE-11): ______
+
+------------------------------------------------------------
+Q3. RE-C — ORDERS THAT ARE STILL BEING PLACED
+Findings: RE-03, RE-04, RE-15 and RE-28
+------------------------------------------------------------
+
+PLAIN-ENGLISH EXPLANATION
+
+This group concerns the short period while an order is being processed — after capital has been reserved but before the trade row has been written or fully reflected in the relevant records.
+
+The audit identifies separate counting and visibility behaviours:
+
+1. Some Delivery limit checks count only completed trade rows. Two closely spaced signals can therefore both pass before either new trade row is visible.
+2. The one-trade-per-symbol checks cannot see a same-symbol entry in that gap if it reaches the lock. Whether such entries can reach the lock remains an A06 question and is NOT decided here.
+3. Separately, the open-position total can count an entry twice while it is being placed. This can make the system reject a new trade even though a slot is actually free.
+4. Separately again, composite counts can count a reservation-less PENDING_FILL row and an unplaced reservation only once between them.
+
+These are distinct behaviours. They should not be confused with one another.
+
+PRACTICAL MARKET EXAMPLE — TWO SIGNALS PASS THE SAME LIMIT
+
+Assume the Delivery limit is three and two Delivery trades are already open.
+
+A BUY signal for HDFC BANK arrives. Before its trade row is written, another Delivery signal arrives for ICICI BANK.
+
+If both checks see only the two completed trade rows, both may conclude that one slot is available. Both pass, and four Delivery trades may then be opened against a limit of three.
+
+PRACTICAL MARKET EXAMPLE — A FREE SLOT IS REJECTED
+
+Assume the overall limit is five and four positions should count.
+
+While a new order is being placed, the same entry is temporarily represented in two places used by the open-position total. The total can appear to be five rather than four. A valid new signal may then be rejected even though one slot should be free.
+
+PRACTICAL MARKET EXAMPLE — PENDING_FILL AND RESERVATION
+
+A trade row is marked PENDING_FILL but has no reservation linked to it, while an unplaced reservation also exists. The composite calculation may count these two records only once between them. This is a separate counting case from the double-counting example above.
+
+CHATGPT'S FUTURE-SYSTEM CONSIDERATION
+
+During Phase 2, consider a single, clearly defined admission and counting model that accounts for:
+- Signals being evaluated.
+- Capital reservations.
+- Orders submitted to the broker.
+- Orders awaiting acknowledgement or fill.
+- Partial fills and PENDING_FILL states.
+- Trade rows written to persistent records.
+- Exit requests and final closure.
+
+Potential design principles to evaluate:
+- A limit check and the corresponding reservation/admission should be handled safely when signals arrive close together.
+- The same economic trade should not be counted twice merely because it appears in more than one processing record.
+- A reservation and its corresponding trade row should not both be omitted from exposure calculations.
+- Retries or repeated broker updates should not create duplicate reservations or positions.
+- The operator should be able to understand why a signal passed or failed a limit check.
+
+These are design considerations for Phase 2, not a selected technical solution. The earlier Batch 1 answers A5, A6, A7 and A8 remain OPEN. The A06 question about whether same-symbol entries can reach the lock remains unresolved.
+
+YOUR TREATMENT
+RE-C (RE-03, RE-04, RE-15 and RE-28): ______
+
+------------------------------------------------------------
+Q4. RE-D — CAPITAL AND SECTOR CHECKS USE DIFFERENT MONEY FIGURES
+Findings: RE-06 and RE-07
+------------------------------------------------------------
+
+PLAIN-ENGLISH EXPLANATION
+
+The audit found two related but separate issues:
+
+RE-06 — Capital check and reservation mismatch:
+- The capital check approves an entry using the plain margin amount.
+- The later capital reservation requires the margin plus a 5% buffer.
+- Therefore, an entry can pass the first check but fail at the reservation stage.
+- The recorded reason then says "reservation failed" instead of "not enough capital".
+
+RE-07 — Sector calculation and warning mismatch:
+- The sector-concentration figure combines amounts calculated on two different bases: some include the 5% buffer and some do not.
+- Its observe-mode warning also prints two figures that use different bases.
+- The issue is the inconsistency of the figures and their presentation.
+
+PRACTICAL MARKET EXAMPLE — RE-06 ONLY
+
+Assume:
+- Free capital: Rs 10,000.
+- A proposed trade requires plain margin of Rs 9,800.
+- The initial capital check compares Rs 9,800 with Rs 10,000, so it passes.
+- The later reservation adds a 5% buffer.
+- Required reservation becomes Rs 10,290.
+- Only Rs 10,000 is available, so the reservation fails.
+
+The entry is therefore rejected after passing the earlier check. The recorded reason may say "reservation failed" rather than clearly explaining that the buffered reservation exceeded available capital.
+
+This example illustrates RE-06 only. It is not an example of RE-07.
+
+PRACTICAL MARKET EXAMPLE — RE-07
+
+Suppose the system has two open trades in the same sector:
+- One exposure amount is included with the 5% buffer.
+- Another exposure amount is included without the 5% buffer.
+
+The sector total then combines unlike figures. An observe-mode warning may display two totals that are not directly comparable because they use different bases.
+
+The concern is whether the sector figure and warning communicate a consistent measure of exposure.
+
+CHATGPT'S FUTURE-SYSTEM CONSIDERATION
+
+During Phase 2, consider:
+- Define the monetary basis used for capital eligibility.
+- Define the monetary basis used for reservation.
+- Define whether and where a buffer applies, and make that treatment explicit.
+- Define the basis used for sector concentration and ensure amounts are comparable before aggregation.
+- Use consistent figures in logs, warnings, dashboards and reports.
+- Give a clear rejection reason that identifies the actual failed check and the amount required versus the amount available.
+- Preserve enough calculation detail to explain a decision later.
+
+Do not assume from this legacy finding that the future system must keep or remove the 5% buffer. The buffer policy, capital model and sector methodology require Phase 2 analysis and approval.
+
+YOUR TREATMENT
+RE-D (RE-06 and RE-07): ______
+
+------------------------------------------------------------
+Q5. RE-E — SAME-DIRECTION RE-ENTRY RULE
+Finding: RE-10
+------------------------------------------------------------
+
+PLAIN-ENGLISH EXPLANATION
+
+The audited legacy rule is switched on. It blocks a second entry in the same symbol and direction, in the same book, for the rest of the same IST date — even if the first trade has already closed.
+
+The older written ruling says that when a symbol becomes flat, it should immediately become eligible again. The old documents disagree about whether the rule should be switched on.
+
+The intended rule remains an OPEN question under A06. This Batch 4 question does not resolve that intent question.
+
+PRACTICAL MARKET EXAMPLE
+
+Assume a LONG trade in TCS is opened in the Delivery book and closes at 11:00 IST.
+
+At 13:00 IST on the same date, another LONG signal appears for TCS in the same book.
+
+Under the currently audited legacy rule, the second LONG entry is refused for the rest of that IST date, even though the first trade is closed.
+
+This example describes the audited legacy behaviour only. It does not establish what the new system should do.
+
+CHATGPT'S FUTURE-SYSTEM CONSIDERATION
+
+During Phase 2, consider defining the re-entry policy explicitly, including:
+- Whether a second trade in the same symbol and direction is allowed after the first trade closes.
+- Whether the rule applies per book, across all books, or by another approved scope.
+- Whether LONG and SHORT directions are treated separately.
+- How the trading-day boundary is defined, including IST.
+- Whether a closed trade, a cancelled order or a rejected order affects re-entry eligibility.
+- Whether any cooldown period or other restriction is intended.
+
+The A06 question must be resolved through its own approved process. Do not automatically carry the legacy rule into the new system, and do not assume that the conflicting written ruling is correct.
+
+YOUR TREATMENT
+RE-E (RE-10): ______
+
+------------------------------------------------------------
+SUMMARY — YOUR FIVE ANSWERS
+------------------------------------------------------------
+
+Q1 — RE-A (RE-01, RE-08): ______
+Q2 — RE-B (RE-02, RE-11): ______
+Q3 — RE-C (RE-03, RE-04, RE-15, RE-28): ______
+Q4 — RE-D (RE-06, RE-07): ______
+Q5 — RE-E (RE-10): ______
+
+You may use T1, T2 or T3 for each group. You may also give different choices for individual findings within a group.
+
+IMPORTANT GOVERNANCE REMINDERS
+
+1. Five findings — RE-05, RE-09, RE-12, RE-13 and RE-14 — are classified UNKNOWN / NOT ESTABLISHED and are not part of these treatment questions. They receive no treatment in this batch.
+2. Earlier Batch 1 answers remain OPEN and are not changed by these questions.
+3. The A06 question about the intended same-direction re-entry rule remains OPEN.
+4. T1 means a Phase 2 input only. It does not approve a design or implementation.
+5. T2 means the finding is not carried forward. It does not erase the historical audit evidence.
+6. T3 means the treatment remains OPEN.
+7. No treatment is recorded until Claude reads back your answers and you confirm the read-back.
+8. A09 remains IN PROGRESS. Batch 4 does not close A09 or authorise Phase 2.
+
+CHATGPT'S OVERALL FUTURE-SYSTEM VIEW
+
+Across these five groups, the common future-system consideration is consistency and visibility:
+- Configuration should be validated rather than silently misinterpreted.
+- Position and exposure limits should use clearly defined lifecycle states and counting rules.
+- Order admission, reservation and position recording should not create race conditions or inconsistent totals.
+- Capital, reservation and sector calculations should use clearly defined and comparable monetary bases.
+- Re-entry behaviour should be an explicit approved rule, not an accidental inheritance from legacy code.
+
+These are recommendations for what Phase 2 should investigate and define. They are not treatment choices, approved V2 requirements, or permission to begin design or development during Phase 1.

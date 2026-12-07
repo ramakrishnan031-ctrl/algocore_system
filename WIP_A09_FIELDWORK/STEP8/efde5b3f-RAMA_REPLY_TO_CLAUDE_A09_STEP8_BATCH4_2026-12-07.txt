@@ -1,0 +1,66 @@
+TO: CLAUDE
+SUBJECT: A09 STEP 8 — BATCH 4 (PART RE) — RAMA'S ANSWERS AND FUTURE-SYSTEM INPUTS
+Date: 07-Dec-2026
+
+Please record my answers below for Batch 4. Before changing any register, send me an exact read-back of what you propose to record.
+
+1. TREATMENT ANSWERS — ALL FIVE GROUPS OPEN
+
+My answer to every treatment question is T3 (OPEN).
+
+Q1 — RE-A: RE-01 and RE-08
+Answer: T3 — treatment OPEN.
+
+Q2 — RE-B: RE-02 and RE-11
+Answer: T3 — treatment OPEN.
+
+Q3 — RE-C: RE-03, RE-04, RE-15 and RE-28
+Answer: T3 — treatment OPEN.
+
+Q4 — RE-D: RE-06 and RE-07
+Answer: T3 — treatment OPEN.
+
+Q5 — RE-E: RE-10
+Answer: T3 — treatment OPEN.
+
+All 11 findings therefore remain OPEN for treatment. None is recorded as T1 or T2. No finding is closed or removed from the audit.
+
+2. FUTURE-SYSTEM SUGGESTIONS — ACCEPTED AS PHASE 2 INPUTS
+
+I accept ChatGPT's future-system suggestions in the Batch 4 guide for all five groups:
+
+- RE-A: configuration validation, explicit handling of missing or invalid settings, range checks, clear warnings, and accurate technical documentation.
+- RE-B: clearly defined position lifecycle states and consistent counting across overall, book, sector, per-symbol and per-strategy limits; the intended relationship between the Intraday and Delivery books must be resolved.
+- RE-C: a consistent admission, reservation and position-counting model covering in-flight orders, fills, trade rows, retries and duplicate representations, with safe handling of closely timed signals.
+- RE-D: clearly defined and comparable monetary bases for capital eligibility, reservation and sector calculations; transparent buffer treatment and clear rejection reasons.
+- RE-E: an explicitly defined re-entry policy, including symbol, direction, book scope, IST trading-day boundary and treatment of closed, cancelled or rejected trades.
+
+These accepted suggestions are Phase 2 investigation/design inputs ONLY. They are not approved V2 requirements, final architecture decisions, implementation instructions or permission to begin Phase 2. Their detailed treatment must be assessed and decided through the approved Phase 2 process.
+
+3. IMPORTANT EXISTING OPEN MATTERS
+
+- The Batch 1 answers identified in the answer sheet remain OPEN and unchanged.
+- The A06 question about the intended same-direction re-entry rule remains OPEN and must not be answered or changed by this Batch 4 record.
+- The five findings classified UNKNOWN / NOT ESTABLISHED (RE-05, RE-09, RE-12, RE-13 and RE-14) remain outside this treatment batch and receive no treatment.
+- No earlier topic treatment, audit classification, finding label, severity, evidence or count is to be changed.
+
+4. REQUIRED READ-BACK BEFORE ANY REGISTER CHANGE
+
+Please prepare an exact read-back showing:
+
+- T3 / OPEN for each of the five groups and all 11 findings.
+- How the five OPEN group treatments will be tracked in the Open Issues Register. Continue the established batch convention, but first check whether an existing A09 open issue already covers any of these matters; do not create duplicates. If five new entries are proposed, show their proposed IDs and group/finding mapping.
+- The five sets of accepted future-system suggestions, clearly labelled as Phase 2 inputs only and kept separate from the OPEN treatment choices.
+- The exact wording to be entered in the Audit Findings Register, Open Issues Register and Topic Completion Register.
+- Confirmation that the earlier Batch 1, Batch 2 and Batch 3 records and all unrelated entries remain unchanged.
+- Confirmation that A09 remains IN PROGRESS and that the 54 findings assigned to batches 4 to 8 are not to be treated as completed merely because Batch 4 has been discussed. The remaining batch plan must be updated only as appropriate to the actual Batch 4 record.
+
+Do not write to any register, commit or push anything yet. Wait for my confirmation of the exact read-back. After I confirm, prepare the exact three-register diff for ChatGPT's review. Commit and push only after ChatGPT passes that diff and I give the separate explicit commit approval.
+
+5. GOVERNANCE
+
+My acceptance of ChatGPT's suggestions does not change my T3 answers. The treatments remain OPEN. Acceptance of future-system suggestions means only that they should be preserved as Phase 2 inputs for later investigation; it does not settle their technical implementation.
+
+A09 remains IN PROGRESS. Phase 1 continues. No Phase 2 transition, V2 design, development, legacy modification or deployment is authorised.
+
+Please send me the read-back for confirmation. Nothing is approved for recording until I confirm it.

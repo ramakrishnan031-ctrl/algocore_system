@@ -1,0 +1,71 @@
+A09 — STEP 8, BATCH 4 (PART RE): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 07-Dec-2026, 19:58 IST. Prepared by Claude from Rama's reply of 07-Dec-2026 and ChatGPT's batch 4 plain-English decision guide of
+07-Dec-2026 (batch 4 draft Revision 1 and the final answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+| Group | Findings | Treatment | Future-system suggestion |
+|---|---|---|---|
+| RE-A — The engine's texts, silent defaults and unchecked inputs | RE-01, RE-08 | T3 — OPEN | accepted as a Phase 2 input |
+| RE-B — Which positions the caps count: the two books and the "active" set | RE-02, RE-11 | T3 — OPEN | accepted as a Phase 2 input |
+| RE-C — Entries in flight: what the caps and the per-symbol checks can see | RE-03, RE-04, RE-15, RE-28 | T3 — OPEN | accepted as a Phase 2 input |
+| RE-D — The capital and sector checks' margin bases | RE-06, RE-07 | T3 — OPEN | accepted as a Phase 2 input |
+| RE-E — The symbol-direction rule against Ruling 2 | RE-10 | T3 — OPEN | accepted as a Phase 2 input |
+- In Rama's words: "All 11 findings therefore remain OPEN for treatment. None is recorded as T1 or T2. No finding is closed or
+  removed from the audit."
+
+2. TWO THINGS KEPT APART
+(a) Treatment: OPEN (T3) for all 11 findings in all five groups. None is AGREED.
+(b) Future-system input: ChatGPT's five suggestions (section 4, verbatim) accepted as Phase 2 inputs only. Rama's limit, quoted in each
+    record: "These accepted suggestions are Phase 2 investigation/design inputs ONLY. They are not approved V2 requirements, final
+    architecture decisions, implementation instructions or permission to begin Phase 2. Their detailed treatment must be assessed and
+    decided through the approved Phase 2 process." His statement that the acceptance does not change his T3 answers is quoted too.
+Unchanged: RE-05, RE-09, RE-12, RE-13 and RE-14 (UNKNOWN / NOT ESTABLISHED, no treatment); every MATCH and UNKNOWN component of the 11
+records; the batch-1, batch-2 and batch-3 entries A09-01 to A09-45 and their statuses (including A09-04 to A09-07, A09-19 to A09-21 and
+A09-35, which touch these findings); A06's open question on the intended same-direction re-entry rule (A06 ET-05); every earlier
+topic's record, treatment and Open Issues entry; the AUDIT's results, classifications, severity words, latent labels, evidence and
+counts (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED).
+
+3. PROPOSED RECORDING (written only after your confirmation; then the exact register diff goes to ChatGPT and to you for one approval)
+- Open Issues Register: checked first: no existing A09 entry records a treatment question for any RE finding (A09-04 to A09-07,
+  A09-19 to A09-21 and A09-35 are KNOWN DEFECT readings and intent questions, which stay as they are), so five new entries, no duplicate:
+    A09-46 — group RE-A (RE-01, RE-08)
+    A09-47 — group RE-B (RE-02, RE-11)
+    A09-48 — group RE-C (RE-03, RE-04, RE-15, RE-28)
+    A09-49 — group RE-D (RE-06, RE-07)
+    A09-50 — group RE-E (RE-10)
+  Each entry with the same fields as A09-37 to A09-45: the treatment question; the AUDIT records (section 7.3) and a short evidence
+  summary with the earlier items; impact (no count or classification changes); owner (Rama decides; Claude records); raised
+  07-Dec-2026, batch 4, read-back confirmed; next action: the treatment stays OPEN into the RECONCILED TOPIC RECORD (Document 05,
+  sections 8, 11.2 and 11.3), changing only by Rama's later decision recorded in the Decision Register (D-13); Status: "Treatment: OPEN
+  QUESTION (Rama chose T3 on 07-Dec-2026). New-system input: AGREED in part (ChatGPT's future-system suggestion, accepted by Rama as a
+  Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not a V2 design decision."; Resolution: the suggestion
+  quoted verbatim (section 4), then Rama's limit quoted. A09-50 (RE-10) also states that A06's open question on the intended rule is
+  not answered or changed.
+- Audit Findings Register, A09 section, "A09 treatment decisions": a batch 4 paragraph (Rama's words and limit; no history question;
+  the five UNKNOWN items untreated; A06's question untouched) and one entry per group with Rama's choice (T3, OPEN), its Open Issues
+  entry, the earlier items unchanged and the suggestion quoted verbatim.
+  The 11 RE ISSUE rows: "Raised with Rama" adds "07-Dec-2026, A09 issue discussion batch 4 (treatment decision, group RE-x);
+  read-back confirmed by Rama on 07-Dec-2026"; "Treatment" becomes "A09 batch 4, group RE-x, T3: treatment OPEN (Open Issues
+  Register A09-4x or A09-50)"; "Status" stays "OPEN QUESTION".
+  The other 43 pending ISSUE rows (parts FL 19, LR 17, GA 5, XC 2): "Treatment" becomes exactly "pending (step 8, batches 5 to 8)";
+  nothing else in them changes. The batch-2 and batch-3 rows and the 19 UNKNOWN / NOT ESTABLISHED rows: unchanged. The "How this
+  section is built" clause adds batch 4. Revision note: fifty-second version.
+- Topic Completion Register, entry A09: "Issues raised with Rama" adds batch 4 (11 RE treatments OPEN, A09-46 to A09-50) and "Batches
+  5 to 8 remain (43 ISSUE findings pending)"; "Open issues" reads A09-01 to A09-50; the AUDIT field's closing sentence becomes "Its
+  findings are being raised with Rama in step 8 (batches 1 to 4 recorded)."; A09 stays IN PROGRESS. Revision note: hundred-and-sixth
+  version. Open Issues Register revision note: fifty-eighth version.
+- On your point about the 54: only batch 4's 11 findings change; the remaining 43 are recorded as pending for batches 5 to 8, not as
+  completed.
+
+4. THE FIVE ACCEPTED SUGGESTIONS (ChatGPT's wording under "CHATGPT'S FUTURE-SYSTEM CONSIDERATION" in its batch 4 guide, verbatim, its
+   line breaks and bullet points joined into running text; Phase 2 inputs only; your one-line summaries in your reply match them)
+- RE-A (guide, Q1): "During Phase 2, consider: - Validate all required settings when the system starts. - Reject unknown mode names instead of silently substituting another mode. - Check numeric settings against sensible, explicitly defined ranges. - Make missing or invalid safety-critical settings visible in logs and operator alerts. - For safety-critical settings, consider preventing trading from starting until the configuration is corrected. - Keep technical documentation aligned with the actual code interface and behaviour. The exact validation policy, allowed ranges and response to invalid configuration must be designed and approved in Phase 2. This guide is not deciding those details."
+- RE-B (guide, Q2): "During Phase 2, consider: - Define exactly what counts as a position for each limit. - Define the lifecycle states clearly: signal accepted, reservation made, order submitted, partially filled, open, exit requested, exit pending, closed, and any other states the design requires. - Decide consistently how each state affects overall limits, book limits, sector exposure, per-strategy limits and symbol-direction restrictions. - Define the intended relationship between the Intraday and Delivery books and the overall limit. - Ensure the result does not unexpectedly depend on which book's signal arrives first. - Make the reason for a blocked or accepted trade visible to the operator. The earlier intent questions B7 and B23 remain OPEN. This Batch 4 treatment discussion does not answer them. The Phase 2 design must not assume an answer."
+- RE-C (guide, Q3): "During Phase 2, consider a single, clearly defined admission and counting model that accounts for: - Signals being evaluated. - Capital reservations. - Orders submitted to the broker. - Orders awaiting acknowledgement or fill. - Partial fills and PENDING_FILL states. - Trade rows written to persistent records. - Exit requests and final closure. Potential design principles to evaluate: - A limit check and the corresponding reservation/admission should be handled safely when signals arrive close together. - The same economic trade should not be counted twice merely because it appears in more than one processing record. - A reservation and its corresponding trade row should not both be omitted from exposure calculations. - Retries or repeated broker updates should not create duplicate reservations or positions. - The operator should be able to understand why a signal passed or failed a limit check. These are design considerations for Phase 2, not a selected technical solution. The earlier Batch 1 answers A5, A6, A7 and A8 remain OPEN. The A06 question about whether same-symbol entries can reach the lock remains unresolved."
+- RE-D (guide, Q4): "During Phase 2, consider: - Define the monetary basis used for capital eligibility. - Define the monetary basis used for reservation. - Define whether and where a buffer applies, and make that treatment explicit. - Define the basis used for sector concentration and ensure amounts are comparable before aggregation. - Use consistent figures in logs, warnings, dashboards and reports. - Give a clear rejection reason that identifies the actual failed check and the amount required versus the amount available. - Preserve enough calculation detail to explain a decision later. Do not assume from this legacy finding that the future system must keep or remove the 5% buffer. The buffer policy, capital model and sector methodology require Phase 2 analysis and approval."
+- RE-E (guide, Q5): "During Phase 2, consider defining the re-entry policy explicitly, including: - Whether a second trade in the same symbol and direction is allowed after the first trade closes. - Whether the rule applies per book, across all books, or by another approved scope. - Whether LONG and SHORT directions are treated separately. - How the trading-day boundary is defined, including IST. - Whether a closed trade, a cancelled order or a rejected order affects re-entry eligibility. - Whether any cooldown period or other restriction is intended. The A06 question must be resolved through its own approved process. Do not automatically carry the legacy rule into the new system, and do not assume that the conflicting written ruling is correct."
+Note: the guide's closing "CHATGPT'S OVERALL FUTURE-SYSTEM VIEW" summarises the five across groups; it is not recorded separately.
+Say if you want it recorded as well.
+
+5. YOUR CONFIRMATION
+Reply "Confirmed as written", or name what to change. Nothing is edited, committed or pushed before that.

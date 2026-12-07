@@ -1,0 +1,76 @@
+A09 STEP 8 — BATCH 1 DRAFT REVISION 2 REVIEW File reviewed:
+CLAUDE_A09_STEP8_BATCH1_DRAFT_REVISION2_2026-12-07.txt Date: 07-Dec-2026
+RESULT: PASS
+
+1.  REVIEW RESULT
+
+Revision 2 passes. Claude has implemented the two requested splits and
+the question set is now correctly counted as 36 independent questions:
+12 in Part A and 24 in Part B.
+
+2.  REQUIRED SPLITS — PASS
+
+-   B1 and B2 now separately ask the two A09-Q-01 matters:
+    (a) the metric, behaviour or incident Rama’s 24-Nov-2026 note had in
+        mind; and
+    (b) the measure of a strategy’s daily result intended for the
+        governor. Each has its own answer and OPEN option. B1 correctly
+        preserves the historical question as OPEN if Rama is unsure.
+-   B8 and B9 now separately ask the two A09-Q-08 matters:
+    (a) the intended state of the sector cap; and
+    (b) the intended state of the daily-loss limit’s unrealized term.
+        Each has its own options, answer and OPEN option.
+
+3.  COUNT AND CROSS-REFERENCES — PASS
+
+-   Part A: 12 questions (A1-A3, A5-A12 and A14).
+-   A4 is a cross-reference to B7; A13 is a cross-reference to B10.
+    Neither is an additional question or gets a separate Open Issues
+    Register entry.
+-   Part B: B1-B24, 24 questions.
+-   Total: 36 independent questions.
+-   Section 0’s A09-Q-05 reference correctly points to B5.
+-   A4 and A13 point to the correct revised Part B questions.
+-   The answer-sheet and register treatment now expressly requires a
+    separate answer/read-back and separate Open Issues Register entry
+    for each split question; no two answers are combined.
+
+4.  REVISION CONTROL — PASS
+
+I compared Revision 2 with Revision 1. The substantive changes are
+confined to the requested B1/B2 and B8/B9 splits, the resulting Part B
+renumbering, the affected cross-references, the B5 pointer in section 0,
+and the count/change report. The other substantive question wording and
+the previous five corrections remain unchanged.
+
+5.  OTHER REVIEW CHECKS — PASS
+
+-   Part A’s KNOWN DEFECT readings retain the neutral alternatives and
+    the rule that Rama supplies intent/operational facts; the
+    four-condition test is applied afterwards by Claude and
+    independently reviewed by ChatGPT.
+-   Part B retains the “Not sure / leave OPEN” option throughout,
+    including ISA-Q1.
+-   The fixed D-44 routing boundary remains settled and is not re-opened
+    as a Rama question.
+-   The ShadowEngine ownership question remains narrowly framed;
+    shadow_trades and its schema remain A03’s, and no index change is
+    implied.
+-   The document still states that Batch 1 is not a treatment round.
+    Batches 2 to 8 remain for treatment of the ISSUEs.
+-   No answer is preselected.
+
+6.  NEXT STEP / GOVERNANCE
+
+PASS applies to this Batch 1 question draft only.
+
+Claude may now prepare the neutral answer sheet and the accompanying
+guide, as the draft’s stated next sequence provides. Rama then supplies
+answers. Claude must prepare the read-back and the proposed register
+diff. ChatGPT reviews those before Rama’s explicit approval. Only after
+that approval may the relevant register changes be committed.
+
+This PASS does not itself record Rama’s answers, approve any treatment,
+close any issue, approve the A09 topic package, or authorise a phase
+transition. No legacy-system changes and no V2 design or development are
+authorised.

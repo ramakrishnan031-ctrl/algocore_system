@@ -1,0 +1,371 @@
+A09 — STEP 8, BATCH 1: QUESTIONS FOR RAMA (ANSWER SHEET)
+Date: 07-Dec-2026, 11:55 IST. Prepared by Claude from the batch 1 draft that ChatGPT passed (Revision 2). ChatGPT adds its own guide
+with market examples and its future-system suggestions.
+
+HOW TO ANSWER
+- 36 questions: Part A (12) and Part B (24). For each, write the letter of your answer, your own words, or OPEN.
+- Nothing is preselected. "Not sure / leave OPEN" is always a valid answer and changes no code fact.
+- You are asked what was INTENDED (or, for B1, what you had in mind). What production actually did stays "not established".
+- Batch 1 asks no treatments: those come in batches 2 to 8 (one per audit part).
+- Part A only: your answer supplies a fact about intent. After your answers, Claude applies the project's four-condition KNOWN DEFECT
+  test unchanged and ChatGPT reviews it; your answer does not by itself label anything.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+=====================================================================================================================================
+PART A — CASES WHERE THE LEGACY TEXTS CAN BE READ TWO WAYS (12 questions)
+=====================================================================================================================================
+
+A1. The exit-price clamp in a very narrow price band (PD-06)
+    What the code does: before an exit order is sent, its price is pushed inside the stock's daily price band, keeping a small safety gap
+    from both edges. When the band is very narrow (about 4 % wide or less), the two safety gaps overlap, so no "safe" price exists, and
+    the code returns a price outside the safe zone (but, above about 2 % width, still inside the exchange's own band).
+    Example: a stock may trade only between Rs 100.00 and Rs 103.00 today. With a safety gap at each edge, the safe zone vanishes; the
+    code returns a price near Rs 102, inside 100-103 but not inside the safe zone.
+    Question: the code's note says the result is "inside the band". Which band was meant?
+      A: the exchange's own price band (100-103 in the example)
+      B: the narrower safe zone, inside the safety gaps
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A2. Pullback strategies skip the live-price refresh (PD-11)
+    What the code does: most strategies refresh their entry price from the live market price before sizing. The pullback strategies skip
+    this, because a comment says the entry gate "already waits for current price". No code makes the gate wait, so the six enabled
+    pullback strategies are sized and placed on the older trigger price.
+    Example: a pullback signal fires at Rs 500; by the time the order is prepared the price is Rs 504. The trade is sized as if the
+    entry were Rs 500.
+    Question: was the skip meant only on the condition that the gate waits for the current price?
+      A: no, the skip was meant regardless of any wait
+      B: yes, the skip was meant only because the gate waits for the current price
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A3. A broken number in a strategy setting (PD-14)
+    What the code does: if a strategy setting such as the entry offset holds a "not a number" value (NaN, for example from a typing or
+    file error), it passes the settings check and the entry-price check, and the signal ends as "placement failed" instead of "rejected".
+    A code comment (M-4) says "invalid derived input is a rejection, not a placement failure".
+    Question: was M-4's rule meant to cover any invalid derived input, including a non-number coming from a setting?
+      A: no, only the specific entry-price check it sits on
+      B: yes, any invalid derived input
+      C: not sure / leave OPEN
+    Your answer: ____
+
+(A4: answered by your answer to B7; not a separate question.)
+
+A5. Delivery caps and entries still being placed (RE-03)
+    What the code does: the limits on delivery (CNC) positions count only trades already written to the database. Two delivery entries
+    approved a moment apart can both pass the limit before either is written. The intraday limits were fixed for exactly this (FIX-185,
+    Bug B); the delivery limits were not.
+    Example: delivery limit 3, two positions open. Two new delivery signals arrive within a second; both see "2 open" and both are
+    approved, making 4.
+    Question: were the delivery limits meant to count delivery entries still being placed, as the intraday limits do?
+      A: no, no source says the delivery limits do this
+      B: yes, the delivery limits were meant to hold against every admission ("ENFORCED")
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A6. The same stock twice in a moment (RE-04)
+    What the code does: the checks that stop a second trade in the same stock read only the trade table. A second entry for the same stock
+    that has reserved capital but not yet written its trade row is invisible to them.
+    Question: were these capital-side checks meant to catch such a second entry?
+      A: no, stopping duplicate entries was meant to be the signal processor's job (A06's claim)
+      B: yes, the checks were meant to handle any second entry ("in-flight", Ruling 2)
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A7. The last free slot during another entry's placement (RE-15)
+    What the code does: while another entry is being placed, one count adds that entry twice, so the last free slot is refused, although
+    FIX-181 calls that slot legitimate. FIX-185 kept the count as a hardening that "can only ever HARDEN the cap" with "no regression risk".
+    Example: limit 5 open trades; 3 are open and a 4th is being placed right now. The count reads 5 (the 4th counted twice), so a
+    legitimate 5th candidate is refused until the 4th's placement finishes.
+    Question: was refusing that last slot in this window acceptable?
+      A: yes, any stricter outcome was accepted
+      B: no, "no regression risk" meant the last slot stays available
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A8. Counting at the moment of a fill (RE-28)
+    What the code does: several limits take the larger of two counts instead of combining them, so for a short moment (a fill being
+    processed while another entry is reserved but not placed, or just after a restart) one position is missed and a limit can be passed
+    by one.
+    Question: were these counts meant to include every open or in-flight position at every moment?
+      A: no, the extra database count was meant only for the restart case
+      B: yes, "no overlap and no gap" at every moment
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A9. A topped-up trade at the next startup (FL-01)
+    What the code does: when a trade's reservation is topped up during the day, the startup rebuild (rule BL-1: replay "ONLY RESERVE and
+    COMMIT") skips the top-up row, so the startup check fails and the system does not start (for a top-up above about Rs 1).
+    Question: was a failed startup an accepted result of BL-1 for a topped-up trade?
+      A: yes, BL-1's rule as written
+      B: no, the startup was meant to rebuild topped-up trades correctly
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A10. A partly closed trade at the next startup (LR-06)
+    What the code does: after a restart, the capital already released by a partial close goes back into "used" and stays locked until the
+    process ends; a later note (CHECK4, M-O2) calls exactly that the defect it fixed.
+    Example: 100 shares bought, 40 sold (their capital released); restart; the capital for all 100 is locked again until the evening.
+    Question: was that an accepted result of BL-1?
+      A: yes
+      B: no, the rebuild was meant to handle partly closed trades correctly
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A11. The per-strategy count after a top-up (FL-03)
+    What the code does: after a top-up the reservation loses its strategy tag, so the per-strategy limit's count is short by one while
+    another reservation of the same strategy has no trade row yet. Whether a further entry is then actually admitted beyond the limit
+    depends on the signal processor's later steps.
+    Question: did the intended rule ("no overlap and no gap", the authoritative count) apply to the count itself always being complete,
+    or only to preventing an admission beyond the limit?
+      A: only to preventing an admission beyond the limit
+      B: to the count itself always being complete
+      C: not sure / leave OPEN
+    Your answer: ____
+
+A12. A delivery position sold before startup (LR-17)
+    What the code does: if a carried delivery position was already sold at the broker before the morning startup, the startup pass
+    releases it, but the "carry" figures keep its margin, so total capital is overstated by that margin all day. The startup comment says
+    "capital is correct before any trade".
+    Question: was the startup pass meant to correct the carry for such a position too?
+      A: no, the carry was outside that pass
+      B: yes, capital was meant to be correct after that pass
+      C: not sure / leave OPEN
+    Your answer: ____
+
+(A13: answered by your answer to B10; not a separate question.)
+
+A14. A process still running after midnight (GA-01 part (iii))
+    What the code does: a strategy paused by the governor stays paused in memory with no date, so a process still running after midnight
+    carries the pause into the next trading day. Under the normal start, the end-of-day self-exit can keep the process up in some states
+    (after a HARD_KILL flatten, or when the position read or count fails); a "--resume" start never sets up the self-exit.
+    Question: were those stay-up states, or a "--resume" start, part of normal documented operation?
+      A: no, normal operation ends flat each day
+      B: yes, the stay-up states are normal operation
+      C: yes, the "--resume" start is normal operation
+      D: not sure / leave OPEN
+    Your answer: ____
+
+=====================================================================================================================================
+PART B — WHAT WAS INTENDED, AND ONE RECORDS POINT (24 questions)
+=====================================================================================================================================
+
+B1. Your note "Capital metrics may have a bug" (24-Nov-2026)
+    The governor, the performance allocator and the metrics script each measure a strategy's day differently, so one day can read -135
+    in one place and -125 in another.
+    Question: which capital metric, behaviour or incident did your note have in mind?
+    Your answer (your words, or OPEN): ____
+
+B2. The governor's measure of a strategy's day
+    Question: which measure of a strategy's daily result was the governor meant to use (which P&L, gross or net of costs; which day;
+    which window of days)?
+    Your answer (your words, or OPEN): ____
+
+B3. What counts as an "active" reservation
+    The ledger lookup returns the latest reservation row for a signal whether or not it was later released or committed; the live counts
+    include every reservation held in memory.
+    Question: what was an "active" reservation meant to include?
+    Your answer (your words, or OPEN): ____
+
+B4. The unused ShadowEngine (scope point)
+    The file capital/shadow_engine.py is listed under A09 but is never started. The shadow_trades table and its schema stay A03's; A18
+    covers the separate S&R shadow and portfolio-allocation extensions. Your answer does not by itself change the topic index.
+    Question: for the A03 H-49 handoff, should the unused ShadowEngine be treated as an A09 capital component or as an A18 shadow /
+    allocation concern?
+      A: an A09 capital component
+      B: an A18 shadow / allocation concern
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B5. An error during sizing or risk approval
+    Today such an error (for example an empty tier table) records the signal as "placement failed".
+    Question: was such an error meant to be recorded as a rejection or as a placement failure?
+      A: a rejection
+      B: a placement failure
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B6. Which margin sizing uses
+    Sizing uses a fixed leverage table (5 for intraday, 6 for cover orders, 1 for delivery); a branch that reads the live margin from the
+    broker exists but is not connected. A04 recorded that the live read "was meant to be used" (at its date).
+    Question: which margin was sizing meant to use?
+      A: the live margin from the broker
+      B: the fixed leverage table
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B7. Which positions the open-position limit counts
+    The limit of 5 open positions counts both books (intraday and delivery) for an intraday entry, while a delivery entry checks only the
+    delivery limit (3); so between 5 and 8 positions can be open depending on the order in which signals arrive. Your recorded account
+    speaks of "two independent pipelines".
+    Question: which positions was the open-position limit meant to count?
+      A: all positions of both books (one limit for the whole account)
+      B: each book its own limits, counted separately
+      C: the intraday limit counting both books, and the delivery book its own limit (as coded)
+      D: not sure / leave OPEN
+    Your answer: ____
+
+B8. The sector limit's state
+    The sector limit is committed in "observe" mode: it only logs, it does not block.
+    Question: what state was it meant to have at the baseline?
+      A: enforcing
+      B: observe, as committed
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B9. The daily-loss limit's unrealized part
+    The daily-loss limit counts realized losses; the open-trade (unrealized) part is computed but only in "shadow" (not enforced).
+    Question: what state was the unrealized part meant to have at the baseline?
+      A: enforcing
+      B: shadow, as committed
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B10. A governor pause and a restart
+    A pause is held in memory only, so a restart clears it. The alert says so; the docstring says "for the rest of the trading day"; a
+    later comment records a ruling (D3) that "the pause should PERSIST".
+    Question: was a pause meant to last for the rest of the trading day across a restart?
+      A: yes
+      B: no, a restart was meant to clear it
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B11. Which target governs the trade
+    The target sent with the order is fixed at signal time (formula A); after the fill, A10 recomputes a target from the fill price
+    (formula B). They differ.
+    Example: signal entry Rs 500, stop Rs 495, ratio 1.5: target A = 500 + 1.5 x 5 = Rs 507.50. The fill comes at Rs 502 with the stop
+    unchanged: target B = 502 + 1.5 x 7 = Rs 512.50 (for these strategies the two differ by 2.5 times the entry slippage).
+    Question: which target was meant to govern the trade?
+      A: formula A, fixed at signal time
+      B: formula B, from the fill
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B12. The live-price refresh's limits
+    The refresh accepts any positive live price: no limit on how far it may be from the trigger, and no check of how old the quote is.
+    (You answered on 24-Nov-2026 that the circuit-proximity check was meant to be repeated on the fresh price; see B24.)
+    Question: was the refresh meant to accept any live price?
+      A: yes, any positive live price
+      B: no, only a price within a bound of the trigger and fresh enough
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B13. The 5 % SL-M buffer
+    Every reservation holds 5 % more than its margin, for every kind of trade, and the extra comes back only at the commit or a release.
+    Example: a trade needing Rs 20,000 margin reserves Rs 21,000.
+    Question: was the buffer meant to be held on every reservation in this way?
+      A: yes
+      B: no
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B14. Capital at a mid-day restart
+    At a mid-day restart the system starts from the broker's net figure minus the day's realized P&L; two legacy texts disagree on
+    whether the broker's figure already includes that P&L.
+    Example: you start with Rs 1,00,000 and book Rs 2,000 profit by noon; after a restart the system could start from Rs 98,000 or
+    Rs 1,00,000 depending on that reading.
+    Question: what capital figure was the system meant to start from at a mid-day restart?
+      A: broker net minus the day's realized P&L (as coded)
+      B: broker net as it stands
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B15. Per-strategy performance weights
+    The settings say position size should scale with each strategy's win rate, but that part is never started, so every trade uses a
+    weight of 1.0. A legacy note calls wiring it "OPEN — Rama's call".
+    Question: was position sizing meant to apply per-strategy performance weights?
+      A: yes
+      B: no
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B16. Which limit decides a normal trade's size
+    Size is the smallest of three limits: 1 % of capital at risk; the capital available; 10 % of capital in one stock. With stops of
+    0.8 % to 2 %, the 10 % limit is always smaller than the 1 % risk limit, so the risk limit never decides.
+    Example: capital Rs 10,00,000; stock Rs 500; stop 1 % (Rs 5). 1 % risk -> Rs 10,000 / 5 = 2,000 shares; 10 % concentration ->
+    Rs 1,00,000 / 500 = 200 shares. The size is 200.
+    Question: which limit was meant to decide the size of a normal trade?
+      A: the 1 % risk-per-trade limit
+      B: the 10 % concentration limit
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B17. The 10,000-share safety limit
+    This limit is checked on the risk-based quantity, before the concentration limit shrinks the order, so it can reject a signal whose
+    actual order would be small. It can happen only above about Rs 50,000 of capital.
+    Example: capital Rs 10,00,000; stock Rs 90; stop 1 % (Rs 0.90): risk quantity 11,111 shares, above 10,000, so the signal is
+    rejected, although the 10 % limit would have ordered only about 1,111 shares.
+    Question: was the limit meant to reject such signals?
+      A: yes, whenever the risk-based quantity exceeds 10,000
+      B: no, only when the quantity actually to be ordered exceeds 10,000
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B18. What a capital reservation holds
+    Each reservation holds the order value divided by a leverage figure (5 intraday, 6 cover order, 1 delivery), plus 5 %. A later legacy
+    rule says "the system is unaware of leverage by design" (the sum of reservations must never exceed real capital).
+    Question: what was a reservation meant to hold?
+      A: the margin the broker blocks for the order, the total staying within real capital
+      B: the full value of the order, with no leverage
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B19. The "intraday strategy circuit breaker"
+    It is named "intraday", but it applies to every strategy, the three delivery strategies included.
+    Question: what was it meant to cover?
+      A: intraday strategies only
+      B: every strategy ("intraday" meaning the pause lasts for the rest of the day)
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B20. How capital is defined, and when profits count
+    Two groups of legacy texts differ. One (SPEC, locked decisions G3, P7a, INV2, M23) anchors capital to a fixed cash floor and lets
+    the day's realized profits be used only from the next trading day (T+1). The other (locked decision INV7, M15, the fund manager's
+    code) uses a total-capital identity in which realized profits are credited at once.
+    Example: Rs 1,00,000 capital; Rs 3,000 profit booked at 11:00. Under the first, new trades today still see Rs 1,00,000; under the
+    second, they see Rs 1,03,000.
+    Question: which capital definition and timing of realized profits was intended?
+      A: anchored capital, realized profits usable from the next trading day (T+1)
+      B: total-capital identity, realized profits credited at once
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B21. The delivery (CNC) book at the baseline
+    The committed switches let the three enabled delivery strategies trade. Texts of June-July 2026 call the delivery path dormant or
+    parked; comments of 22-23 August 2026 say it "IS live and HAS traded". Whether any delivery entry traded is not established.
+    Question: was the delivery (CNC) book meant to trade at the baseline?
+      A: yes, it was meant to trade
+      B: no, it was meant to stay dormant
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B22. The capital check's tolerance
+    The ledger's consistency check allows a difference of 0.01 rupee in several texts (M15, the invariant module, locked decision INV2,
+    M23) and 1.0 rupee in FIX-113 ("Too tight (e.g., 0.1) would false-alarm"); the code passes 1.0 on every call.
+    Question: which tolerance was intended?
+      A: 0.01 rupee
+      B: 1.0 rupee
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B23. The open-position limit's value
+    The committed value is 5 (a system note says the limits were "deliberately RAISED to 5/10" on 23-Jun); the locked decision Q1
+    (14-Apr-2026) gives 10 as matching your risk appetite.
+    Question: which value did you intend at the baseline?
+      A: 5
+      B: 10
+      C: not sure / leave OPEN
+    Your answer: ____
+
+B24. A records point: your answer of 24-Nov-2026
+    Your answer on the circuit-proximity check was recorded as option A: repeat the check on the fresh price before the order is placed
+    (not the whole screening). In the draft of that question, option A had been worded "no", and repeating the check was option B.
+    Question: which did you mean?
+      A: the check was meant to be repeated on the fresh price before the order is placed
+      B: the check was not meant to be repeated
+      C: not sure / leave OPEN
+    Your answer: ____
+
+Not asked (already decided or already open elsewhere): where the "placement failed" routing is examined (D-44); the daily-loss limit
+0.03 against 0.05 (answered by evidence, A02-01 (a)); the reward-to-risk values (not a question, settled by A02 T-10); FL-13 and FL-15's
+reading, which follows Open Issues A08-01; A01-12, A08-29, A06-09, A05-55, A06 ET-05, RP-09 and A07-33.

@@ -34,7 +34,7 @@ for blk in re.split(r'\n(?=[AB]\d+\. )', sheet):
         continue
     qid, title = m.group(1), m.group(2).strip()
     body = blk.split('\n', 1)[1] if '\n' in blk else ''
-    body = body.split('Your answer')[0]
+    body = re.split(r'\n\s*Your answer(?::| \()', body)[0]
     qpos = body.find('Question:')
     context = ' '.join(body[:qpos].split()) if qpos >= 0 else ''
     qlines = [x.strip() for x in body[qpos:].split('\n') if x.strip()] if qpos >= 0 else []
@@ -90,7 +90,25 @@ Q = [  # (qid, AUDIT records, question tag, owner topic note, kind)
  ('B23', 'RE-02, RE-19 (MATCH); IC-521; A09-U-01', 'ISB-R4 (a)', ['RE-02'], 'H'),
  ('B24', 'PD-11 part (ii); IC-009; RS-09', 'ISA-Q1 (records)', ['PD-11'], 'R'),
 ]
+items['B2']['context'] = ("The governor, the performance allocator and the metrics script measure a strategy's daily result differently "
+    "(the closed statuses counted, gross or net P&L, the day key, the window), so one day can read -135 in one place and -125 in "
+    "another (B1). No legacy source establishes which P&L basis, day key, lookback window or population of trades the governor was meant "
+    "to use; GA-02 records these measure points as UNKNOWN / NOT ESTABLISHED (with MATCH parts), and no defect is inferred.")
+items['B24']['context'] += (" The option letter is not explained by any kept record (IC-009); PD-11 part (ii) rests on the answer as "
+    "recorded (RS-09: repeat the circuit-proximity check on the fresh price before the order is placed, not the whole screening).")
+THIRD = [("Your answer does not by itself change the topic index.",
+          "The class is never constructed (unwired); A03 H-49 records its A09 / A18 ownership point as unresolved; the answer does not by "
+          "itself change anything: the approved Master System Investigation Index and A03 H-49 stay unchanged."),
+         ("Your recorded account speaks of", "Rama's recorded account speaks of"),
+         ("(You answered on 24-Nov-2026", "(Rama answered on 24-Nov-2026"),
+         ("Example: you start with Rs 1,00,000 and book Rs 2,000 profit by noon;", "Example: the day starts with Rs 1,00,000 and Rs 2,000 profit is booked by noon;"),
+         ("matching your risk appetite", "matching Rama's risk appetite"),
+         ("Your answer on the circuit-proximity check was recorded", "Rama's answer on the circuit-proximity check was recorded")]
+for k in ('B4', 'B24'):  # ChatGPT's review of 07-Dec-2026: correct only A09-16 and A09-36 (and A09-14 above)
+    for o, n in THIRD:
+        items[k]['context'] = items[k]['context'].replace(o, n)
 assert len(Q) == 36 and all(q[0] in items and q[0] in fsc for q in Q), 'missing items'
+assert all(items[q[0]]['question'] and items[q[0]]['context'] for q in Q), [q[0] for q in Q if not (items[q[0]]['question'] and items[q[0]]['context'])]
 ent = {q[0]: 'A09-%02d' % (i + 1) for i, q in enumerate(Q)}
 
 RAISED = (f"{DATE} (A09 batch 1), after ChatGPT's reviews of the batch draft (Revision 2, PASS, {DATE}); Claude's neutral answer sheet "

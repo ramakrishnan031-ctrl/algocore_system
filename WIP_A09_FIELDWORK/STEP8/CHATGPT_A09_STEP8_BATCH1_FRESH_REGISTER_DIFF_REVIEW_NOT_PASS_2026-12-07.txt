@@ -1,0 +1,51 @@
+A09 — STEP 8, BATCH 1
+CHATGPT FRESH EXACT REGISTER DIFF REVIEW
+
+Date: 07-Dec-2026
+Review result: NOT PASS
+
+Files reviewed:
+- CHATGPT_NEW_CHAT_HANDOVER_A09_STEP8_2026-12-07.txt
+- CLAUDE_A09_STEP8_BATCH1_REGISTER_DIFF_FOR_REVIEW_2026-12-07.txt
+- A09_STEP8_BATCH1_REGISTER_STAGED_DIFF_2026-12-07.txt
+- A09_STEP8_BATCH1_REGISTER_READABLE_DIFF_2026-12-07.txt
+- A09_STEP8_BATCH1_READBACK_FOR_RAMA_2026-12-07.txt
+- CHATGPT_A09_STEP8_BATCH1_EXACT_REGISTER_DIFF_REVIEW_NOT_PASS_2026-12-07.txt
+- The attached screenshot
+- Relevant governing workflow, register rules, D-44 to D-46, and the A09 AUDIT and intent-sources files at commit 1d6e62a.
+
+WHAT PASSES
+
+1. The previous required correction is correctly applied: all 80 ISSUE rows use exactly
+   "pending (step 8, batches 2 to 8)".
+2. All 19 UNKNOWN / NOT ESTABLISHED rows retain no treatment.
+3. The three intended registers only are changed.
+4. The Open Issues Register contains exactly A09-01 to A09-36. The A4 and A13 cross-references do not create duplicate entries.
+5. The answers remain OPEN; no KNOWN DEFECT is given; the 15 contested readings remain open.
+6. The 36 future-system considerations are recorded separately as Phase 2 inputs, without creating requirements or V2 design decisions.
+7. The Topic Completion Register keeps A09 IN PROGRESS and updates the batch-1 and publication-reference fields.
+8. The readable and staged diffs have matching substantive patch content. The staged-diff file SHA-256 begins
+   a698713f9492f83c, matching the reported prefix.
+
+REQUIRED FINDINGS
+
+1. A09-14 (B2): the Evidence field is incomplete:
+   "AUDIT records GA-02: ..."
+   The plain-English evidence summary is missing. Add a concise, accurate summary from GA-02 explaining that the legacy sources do not establish which P&L basis, date key, lookback window or population was intended. Preserve GA-02's UNKNOWN / NOT ESTABLISHED classification; do not imply a defect.
+
+2. A09-16 (B4): both Question or discrepancy and the explanatory part of Evidence are blank.
+   Add the scope question already stated in the confirmed read-back: whether the unused ShadowEngine is an A09 capital component or an A18 shadow/allocation concern. Add a concise evidence summary from GA-06 and A03 H-49 explaining the unused/unwired status and the unresolved ownership point. Preserve the approved Master System Investigation Index and A03 H-49 unchanged.
+
+3. A09-36 (B24): both Question or discrepancy and the explanatory part of Evidence are blank.
+   Add the records question from the confirmed read-back: which option the recorded 24-Nov-2026 answer was intended to represent. Add a concise evidence summary from PD-11 part (ii), RS-09 and IC-009: Rama's recorded answer says to repeat the circuit-proximity check on the fresh price before order placement, not the whole screening; the option letter remains unexplained in the retained record. Do not infer the missing option letter.
+
+AFTER CORRECTION
+
+- Correct only the three entries above; do not alter Rama's answers, accepted Phase 2 inputs, classifications, counts, or any other register content.
+- Regenerate the exact staged diff and readable diff.
+- Confirm that only the same three registers change.
+- Re-run the workspace validator and identifier scan.
+- Report the new staged-diff checksum and confirm it matches the exact staged diff.
+- Submit the corrected diff for a fresh ChatGPT review.
+
+No commit or push is authorised by this review. After a fresh PASS, Claude must obtain Rama's one explicit approval for that commit before committing and pushing. A09 remains IN PROGRESS.

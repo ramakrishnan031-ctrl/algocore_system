@@ -1,0 +1,82 @@
+A09 — STEP 8, BATCH 2 (PART PD)
+CHATGPT REVIEW OF CLAUDE'S DRAFT
+Date: 07-Dec-2026
+Decision owner: Rama
+Review result: PASS WITH REQUIRED CLARIFICATIONS
+
+SOURCE
+CLAUDE_A09_STEP8_BATCH2_DRAFT_2026-12-07.txt
+The accompanying screenshot was also inspected. It presents the same batch scope and review questions and adds no new technical evidence.
+
+1. P1 — FIVE-GROUP STRUCTURE
+Recommendation: ACCEPT, with a clarification for PD-D.
+
+The five groups cover the 15 PD ISSUE records exactly once:
+- PD-A: PD-03, PD-04, PD-05, PD-06 and PD-07 (5)
+- PD-B: PD-01 and PD-02 (2)
+- PD-C: PD-08, PD-09, PD-10 and PD-12 (4)
+- PD-D: PD-11 (1)
+- PD-E: PD-14, PD-15 and PD-30 (3)
+
+The grouping is coherent. Keeping PD-11 separate is appropriate because three batch-1 entries attach to it and must remain OPEN and not be re-asked.
+
+Required clarification:
+PD-11 is a composite record containing ISSUE, MATCH and UNKNOWN material. The treatment question in PD-D must apply only to the ISSUE component(s) included in this treatment batch. It must not change the MATCH or UNKNOWN components, their classifications, or the separate batch-1 OPEN questions/readings. If Rama gives a different treatment to a subpart, Claude must record the scope precisely and must not imply that the other components were changed.
+
+The same principle applies to any other composite finding: a treatment decision must not silently alter a separately classified component or settle an OPEN history/intent/KNOWN DEFECT reading.
+
+2. P2 — WORDING FOR THE OTHER 65 ISSUE ROWS
+Recommendation: CHANGE.
+
+After the 15 PD ISSUE rows are raised in batch 2, the other 65 ISSUE rows should say exactly:
+
+"pending (step 8, batches 3 to 8)"
+
+Leaving "pending (step 8, batches 2 to 8)" would be stale: batch 2 is the current batch and will have been completed once its read-back and register update are recorded. This is a status-description correction only. It must not alter the findings, classifications, severity, latent labels, counts or treatments of those 65 rows.
+
+The 19 UNKNOWN / NOT ESTABLISHED rows continue to receive no treatment.
+
+3. P3 — FOUR SECOND-PERSON EVIDENCE PHRASES
+Recommendation: LEAVE UNCHANGED.
+
+Leave the Evidence wording in A09-19, A09-24, A09-26 and A09-35 as recorded. The second-person wording is not, by itself, evidence of an error in the underlying answer. Do not silently rewrite source-attributed evidence for stylistic consistency. Any later wording-only change should require Rama's explicit instruction and must preserve the recorded answer and its meaning.
+
+4. ADDITIONAL GOVERNANCE CLARIFICATION — T3
+The proposed recording rule says an Open Issues Register entry is added only if Rama gives an answer that needs one, for example T3 with a stated open point.
+
+Clarify the rule as follows:
+- T3 means the treatment remains OPEN; it is not an agreed treatment.
+- The unresolved treatment must remain visible and traceable in the Open Issues Register and the topic record, consistent with Document 05, sections 8, 11.2 and 11.3.
+- If an existing Open Issues Register entry already records that exact unresolved treatment question, cross-reference or update it; do not create a duplicate.
+- If no existing entry covers it, create an entry with the question, impact, evidence, owner and next action.
+- T1 and T2 are recorded as agreed treatments. They do not require a new Open Issues Register entry unless a separate unresolved issue remains.
+
+The 36 batch-1 entries and their statuses must not be changed merely because batch 2 is being processed. Any new entry must concern the unresolved treatment itself and must not reopen a batch-1 history/intent question.
+
+5. OTHER BATCH RULES — ACCEPT
+The draft correctly preserves these boundaries:
+- T1 is an input to the Phase 2 proposal only, not a V2 design decision.
+- T2 records agreement without carrying the finding forward as a Phase 2 input.
+- T3 leaves the treatment OPEN.
+- No option is preselected.
+- A treatment changes no legacy result, classification, severity, latent label or count.
+- Batch 2 does not re-ask history, intent or records questions answered OPEN in batch 1.
+- Earlier topics' records, IDs, classifications, treatments and statuses remain unchanged.
+- PD-13 and PD-16 remain UNKNOWN / NOT ESTABLISHED and receive no treatment; MATCH records and PD-17 remain outside this treatment batch.
+- No legacy code is repaired, tuned, run or tested; no V2 design decision is made.
+
+6. INSTRUCTIONS TO CLAUDE
+Before presenting the answer sheet to Rama:
+1. Retain the five groups and the 15-finding coverage.
+2. Add the PD-D clarification: treatment applies only to PD-11's ISSUE component(s); MATCH, UNKNOWN and batch-1 OPEN matters remain unchanged. Permit subpart-specific treatment where appropriate.
+3. Change the other 65 ISSUE rows' pending wording to "pending (step 8, batches 3 to 8)".
+4. Leave the four second-person Evidence phrases unchanged.
+5. Tighten the T3/Open Issues Register rule as described in section 4.
+6. Prepare the neutral answer sheet with no preselected option.
+7. Submit the revised draft and answer sheet for ChatGPT's review before asking Rama to decide.
+8. Do not update registers, commit or push the treatment decisions before Rama has answered and confirmed the read-back.
+
+7. DECISION CONTROL AND STATUS
+This review does not choose T1, T2 or T3 for any PD finding. Rama remains the decision owner.
+
+No register update, commit, push, topic closure or opening of A10 is authorised by this review. A09 remains IN PROGRESS. Batch 2 is not yet ready to be presented as the final answer sheet until the clarifications above are incorporated and reviewed.

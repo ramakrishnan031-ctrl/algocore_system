@@ -1,0 +1,70 @@
+A09 — STEP 8, BATCH 2: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART PD, PRICE CALCULATIONS
+Date: 07-Dec-2026, 15:55 IST. Prepared by Claude from the batch 2 draft, Revision 1 (for ChatGPT's review). ChatGPT adds its own guide
+with examples and its future-system considerations.
+
+HOW TO ANSWER
+- 5 questions, one per group of findings (15 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (A1, A2, A3, B11, B12, B24) stay OPEN as recorded,
+  and no choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Q1. Group PD-A — The price helpers at extreme values (5 findings: PD-03, PD-04, PD-05, PD-06, PD-07)
+    What the audit found: the small functions that round prices and build exit prices behave badly, or differently from their notes, at
+    extreme values: an unknown rounding instruction silently rounds to the nearest tick; a stop or exit price for a stock trading near
+    5 paise can come out as Rs 0.00 with no error; in a very narrow daily price band the exit-price clamp returns a price outside its
+    own safe zone; and two notes promise more than the code does. At the settings actually committed, most of this cannot happen.
+    Example: a stock may trade only between Rs 100.00 and Rs 103.00 today; the clamp's safe zone vanishes and it returns about Rs 102,
+    inside the exchange band but outside the safe zone (batch 1, A1, left OPEN).
+    Question: treatment for group PD-A?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q2. Group PD-B — "One single place" for price formulas, and the default tick (2 findings: PD-01, PD-02)
+    What the audit found: the price-math file calls itself the "single source of truth" for stop and target formulas, but the prices
+    that actually size and place every trade are worked out by separate copies of the same formulas elsewhere; a third copy (not used)
+    differs from the one it claims to mirror; the kill switch has its own exit formula. Separately, a default tick of 0.05 that is meant
+    only for callers without the instrument list is also used by live exit paths (the broker adapter corrects every price to the real
+    tick before sending).
+    Example: for a Rs 500 entry with a 1 % stop, both copies give Rs 495 today; if one copy were changed later, the two could disagree.
+    Question: treatment for group PD-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group PD-C — How the stop and target are worked out when a signal arrives, and on the retest path (4 findings: PD-08, PD-09,
+    PD-10, PD-12)
+    What the audit found: the stop function's note lists none of its four rejections, and its gap buffer uses a percent unit against
+    the locked decision S4 (at the committed 0.3 it applies 0.3 %, and cannot act in the committed trading window); the target check
+    tests the target's distance but not its side, so with other settings a target on the loss side could pass; the target sent at
+    signal time is replaced at the fill by a recomputed one, and the old texts disagree on which was meant to govern (batch 1, B11,
+    left OPEN); and the switched-off retest path does not check its buffer and falls back silently.
+    Example: entry Rs 500, stop Rs 495, reward-to-risk 1.5: the signal-time target is Rs 507.50; if the entry fills at Rs 501, the
+    recomputed target is Rs 510.00 (the difference is 2.5 times the Rs 1 slippage).
+    Question: treatment for group PD-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q4. Group PD-D — The live-price refresh before sizing (1 finding: PD-11; its issue parts only)
+    What the audit found: (i) the pullback strategies skip the live-price refresh because a comment says the entry gate waits for the
+    current price, which no code does, so the six enabled pullback strategies are sized and reserved on the older trigger price;
+    (ii) the refresh does not repeat the circuit-proximity check on the fresh price, which your recorded answer says was meant.
+    This question covers only those two issue parts. The parts that match, and the open point on whether any live price was meant to
+    be accepted (batch 1, B12), are not treated here and stay as they are; batch 1's A2 and B24 also stay OPEN.
+    Example: a pullback signal fires at Rs 500; by the time the order is prepared the price is Rs 504, but the trade is sized as if the
+    entry were Rs 500.
+    Question: treatment for PD-11's issue parts?   T1 / T2 / T3   (or one choice for part (i) and another for part (ii))
+    Your answer: ____
+
+Q5. Group PD-E — Bad values: "not a number" prices, the side text and a reject name (3 findings: PD-14, PD-15, PD-30)
+    What the audit found: a price that is "not a number" (NaN) or infinite is not refused by the price functions, so such a signal ends
+    as "placement failed" instead of "rejected" (batch 1, A3, left OPEN); one rejection is stored as REJECTED_REJECTED_NO_ATR_DATA
+    (the prefix twice) instead of REJECTED_NO_ATR_DATA, which other texts and a dashboard note expect; and any side text other than LONG
+    or BUY is treated as a short without a check. At the committed settings none of these is reached.
+    Example: a side value mistyped as "LNOG" would be handled as a SHORT, with no error.
+    Question: treatment for group PD-E?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Not asked: PD-13 and PD-16 (not established: no treatment); the parts of each finding that match; your batch 1 answers (A1, A2, A3, B11,
+B12, B24), which stay OPEN; earlier topics' agreed treatments, which stay unchanged.

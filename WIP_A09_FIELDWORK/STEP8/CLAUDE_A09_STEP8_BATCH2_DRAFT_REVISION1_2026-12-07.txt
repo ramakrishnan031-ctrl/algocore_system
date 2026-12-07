@@ -1,0 +1,149 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 2 DRAFT, REVISION 1 (PART PD: PRICE DERIVATION AND PRICE MATH), FOR YOUR
+RE-REVIEW, WITH THE ANSWER SHEET
+Date: 07-Dec-2026, 15:50 IST (Revision 1 of the draft of 13:45 IST, answering your review of 07-Dec-2026, PASS WITH REQUIRED
+CLARIFICATIONS; change report in section 4; the answer sheet is the separate file A09_STEP8_BATCH2_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt).
+From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a; your step-7 PASS), section 5 (part PD: records 5.3, handoffs 5.5,
+totals 5.6, questions 5.8) and section 15 (a); the registers at 9c80c84 (batch 1 recorded; your post-push PASS of 07-Dec-2026);
+Document 04, section 4, step 8 and section 5.5. Rama's decisions of 06-Dec-2026: eight batches; batches 2 to 8 = the ISSUEs of parts
+PD, PS, RE, FL, LR, GA and XC, one part per batch, for treatment. Precedent followed: A08's treatment batches (Audit Findings Register,
+"A08 treatment decisions").
+
+0. RULES FOR THIS BATCH
+- Treatment options (as A07 and A08): T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it
+  forward; T3, leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): it is not a V2
+  design decision, it changes no legacy finding, and no legacy behaviour becomes a new-system requirement automatically.
+- Neutral: no option preselected on Claude's answer sheet; ChatGPT's plain-English guide may give its future-system considerations
+  separately, as in batch 1 and in A08.
+- Scope: the 15 ISSUE records of part PD (AUDIT section 5.6): PD-01 to PD-12, PD-14, PD-15 and PD-30, in five groups (section 1).
+  Rama may answer a group as a whole or name any finding in it for a different treatment. PD-13 and PD-16 are UNKNOWN / NOT ESTABLISHED
+  and receive no treatment; the 13 MATCH records and PD-17 (records observation) are not put.
+- Treatment only: no new history, intent or records question. The AUDIT raises none for this part (section 5.8). Already answered in
+  batch 1, OPEN, and not re-asked: A09-Q-10 (PD-10; A09-23), A09-Q-11 (PD-11's UNKNOWN part; A09-24), ISA-Q1 (PD-11 part (ii);
+  A09-36), and the contested KNOWN DEFECT readings of PD-06 (A09-01), PD-11 part (i) (A09-02) and PD-14 part (iii) (A09-03). A treatment
+  does not decide any of those readings: they stay OPEN until the RECONCILED TOPIC RECORD (step 10), and no KNOWN DEFECT is given.
+- Earlier topics: each treatment concerns A09's side only. Every earlier topic's record named below keeps its classification, treatment
+  and status, unchanged and not reopened; the earlier Open Issues entries named (A02-05, A02-11, A06-09, A08-29) stay as recorded and are
+  not re-asked.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN /
+  NOT ESTABLISHED).
+- Composite records: a treatment applies only to a record's ISSUE component(s). It does not change a MATCH or UNKNOWN component, its
+  classification, or any OPEN history, intent, records or KNOWN DEFECT reading. Eleven of the 15 records have MATCH parts and two
+  (PD-11, PD-12) UNKNOWN parts (AUDIT section 5.6). Where Rama gives a sub-part its own treatment, the record names that sub-part
+  exactly and says that the record's other components are unchanged.
+- Severity words below are the AUDIT's, unchanged. "Latent" means the case needs a value or switch other than the committed ones.
+
+1. THE FIVE TREATMENT GROUPS (one treatment question per group)
+
+Group PD-A — The price helpers' contracts at edge values (5 findings: PD-03, PD-04, PD-05, PD-06, PD-07; `orders/price_math.py`)
+  - PD-03 (minor, latent): `round_to_tick` compares the rounding-mode text exactly and does not check it, so any other text silently
+    rounds to the nearest tick; its documented contract names no error.
+  - PD-04 (minor, latent; KNOWN DEFECT considered and not given): `calc_sl_limit_price` says its result is "Always > 0 for a positive
+    trigger", but for a SELL trigger below about 0.0503 (default offset and tick) it returns 0.0 without an error; its "Raises" leaves
+    out the negative-offset error; no helper bounds the offset or the buffer from above.
+  - PD-05 (minor, latent): `marketable_limit_price`'s "Raises" leaves out the negative-buffer error, and a SELL at a last price of about
+    one tick (also a GTT SELL leg at a trigger of about one tick) returns 0.0 without an error.
+  - PD-06 (minor; parts (iv) and (v) latent; KNOWN DEFECT considered and not given): `clamp_exit_into_band`: in a price band of ratio
+    at most 1.0408 the safety edges cross and the result lies outside the stated safe band (above a ratio of about 1.02 still inside the
+    exchange band); an unclamped price is returned unsnapped; `was_clamped` ignores moves of half a tick or less; the side test runs
+    without band data, against the fail-open sentence; the margin and the tick are not checked.
+  - PD-07 (minor; wording): `ClampResult` says "Frozen on purpose: placeable cannot be silently ignored", but freezing only stops the
+    fields being changed; it cannot make a caller read `placeable` (the three non-test callers do read it).
+  Earlier items: PD-06's KNOWN DEFECT reading, A09-01 (OPEN; not decided by this treatment). PD-06 is A09's side of A07 HG-28; A07
+  HG-22 stays UNKNOWN / NOT ESTABLISHED (no treatment), as A07 recorded it. PD-04 cites A04 OA-11 as context (A04 treatment group TG13,
+  unchanged).
+  Question: treatment for group PD-A? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PD-B — "Single source of truth" and the tick default (2 findings: PD-01, PD-02)
+  - PD-01 (minor): the module calls itself the "Single source of truth for SL and target price calculations", but the prices that size,
+    reserve and place every trade are computed by the processor's own inline copies; the shadow tracker holds a third derivation (not
+    reached in the committed wiring) that differs from the one it says it mirrors; the kill switch has its own exit-price formula. At the
+    baseline the copies give the same values; the risk is a later change to one copy only.
+  - PD-02 (minor): `DEFAULT_TICK`'s comment limits the constant to callers with no instrument cache ("recovery paths, tests"), but live
+    exit paths whose caller holds an adapter with a cache use it; the adapter re-snaps every submitted price with the instrument's tick.
+  Earlier items: PD-01 bears on A04 CS-10 (A04 treatment group TG18), A02 K-07 (two parts: the SL offset with A02-11; the emergency exit buffer, A02 batch T5, group G2),
+  A02 T-14 (A02 batch T3, group G3) and A04 CG-12 (A04 treatment group TG27); PD-02 is A09's side of A05 XC-04 (A05 treatment group
+  TG17) and of A04 OA-36 (not an A04 register entry); all unchanged and not reopened.
+  Question: treatment for group PD-B? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PD-C — The signal-time stop and target, and retest pricing (4 findings: PD-08, PD-09, PD-10, PD-12)
+  - PD-08 (minor; part (ii) and the unit slip of part (iii) latent): `_derive_prices`'s docstring names none of its four rejects; a stop
+    the file puts exactly at a bound can take the adjust branch through float rounding; the gap buffer's percent unit follows its field
+    comment, against LOCKED S4 (at the committed 0.3 the code applies 0.3 %, and the buffer cannot act at the committed windows).
+  - PD-09 (minor; the side, sign and bound cases latent): `_derive_target`'s minimum-distance guard tests the target's distance, not its
+    side, and `tgt_pct` has no upper bound, so a loss-side or non-positive target can pass (every committed strategy is RISK_REWARD,
+    where the target is on the profit side by construction).
+  - PD-10 (minor; part (ii) latent): the target A09 derives at signal time is replaced at the fill by A10's recomputed target; the legacy
+    sources conflict on which governs (IC-507); the fill-time formula uses the strategy's `tgt_risk_reward` even for a FIXED_PCT or ATR
+    target method; the guard applies to the signal-time target only.
+  - PD-12 (minor, latent; the path is dormant at the committed files): retest pricing: the buffer is not checked (100 or more gives a
+    stop at or below 0 that the bad-structure test passes); the band-edge fallback is silent; the "R:R-preserving" target holds for
+    RISK_REWARD only; `float(fallback)` lies outside the `try`.
+  Earlier items: PD-10, A09-23 (A09-Q-10, OPEN; not re-asked). PD-08 bears on A02 T-07 (A02 batch T3, group G2) and A02 T-11 (decided
+  with A02-05); A06-09 stays OPEN and is not re-asked. PD-12 bears on A02 K-22 (A02 batch T5, group G3) and uses A08's values as A08
+  RT-32 records them; A08-29 is not reopened. All unchanged.
+  Question: treatment for group PD-C? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PD-D — The live-quote re-anchor (1 finding: PD-11)
+  - PD-11 (part (i): no severity word, Revision 1; part (ii): severity not established; with MATCH and UNKNOWN parts; KNOWN DEFECT
+    considered and not given): the pullback strategies skip the re-anchor on the premise that the entry gate waits for the current
+    price, which the code does not do, so the six enabled pullback strategies are sized and reserved on the trigger price; the re-anchor
+    repeats no circuit-proximity check on the fresh price, which Rama's recorded answer says was meant (RS-09); it has no deviation bound
+    or quote-age test, whose intent is not established.
+  Earlier items: A09-02 (part (i)'s KNOWN DEFECT reading), A09-24 (A09-Q-11) and A09-36 (the option letter of RS-09), all OPEN and not
+  re-asked; this treatment decides none of them. PD-11 bears on A07 EG-01 (A07 batch 5, T1), A07 RP-09 (A07 batch 6, T1; where the
+  circuit rule tests is A07's, D-44 P4) and A06 WA-06 (A06 treatment group TG1); A06 EV-22 and A07 RP-21 stay as recorded. All unchanged.
+  Scope of this treatment: PD-11's ISSUE components only, part (i) (the skip on an unmet premise) and part (ii) (no circuit re-check on
+  the fresh price). Its MATCH parts and its UNKNOWN part (no deviation bound or quote-age test, whose intent is not established) are
+  not treated and stay as classified; the batch-1 entries above stay OPEN. Rama may give part (i) and part (ii) different treatments.
+  Question: treatment for PD-11's ISSUE components? T1 / T2 / T3 (or one treatment for part (i) and another for part (ii)).
+
+Group PD-E — Bad values: non-finite prices, side text and the stored reject name (3 findings: PD-14, PD-15, PD-30)
+  - PD-14 (latent; KNOWN DEFECT considered and not given): no A09-side function refuses a NaN or infinite price: `_derive_prices`
+    passes one past its "<= 0" reject, against the M-4 comment ("invalid derived input is a rejection"), and the signal ends
+    PLACEMENT_FAILED at the sizer; `_derive_target` returns NaN past its guard; the clamp returns a NaN price as placeable.
+  - PD-15 (minor, latent): the ATR HALT reject's check name already carries the "REJECTED_" prefix that A06's handlers add, so the
+    stored status would be `REJECTED_REJECTED_NO_ATR_DATA`, not the `REJECTED_NO_ATR_DATA` that the loader comment, the fix instruction,
+    a dashboard document and a migration test name.
+  - PD-30 (minor, latent): `_is_long` and its users send any side text other than LONG or BUY down the short path without checking it,
+    unlike the module's three helpers that refuse an unknown side; the side is written in three forms across A09's scope.
+  Earlier items: PD-14 part (iii)'s KNOWN DEFECT reading, A09-03 (OPEN; not decided by this treatment); A09-17 (A09-Q-05, part PS's)
+  stays as recorded. PD-14 is A09's side of A06 WA-07 (A06 treatment group TG1) and bears on A02 L-11 (A02 batch T1, group G3); PD-15 is
+  A09's side of A06 EV-07's double prefix (A06 treatment group TG9); PD-30 is A09's side of A07 HG-06 (A07 batch 4, T1). All unchanged.
+  Question: treatment for group PD-E? T1 / T2 / T3 (or name a finding to treat differently).
+
+2. RECORDING (proposed, as A08; nothing written before Rama's answers and the read-back)
+- Audit Findings Register, A09 section: a new "A09 treatment decisions" subsection (the batch-1 note, the T1 / T2 / T3 definitions,
+  then the batch 2 paragraph and one entry per group, with Rama's choice and any future-system consideration he accepts, quoted verbatim
+  from ChatGPT's guide); for each of the 15 PD ISSUE rows: "Raised with Rama" (date, batch 2, group, read-back), "Treatment" (in place of
+  "pending (step 8, batches 2 to 8)"), "Status" (AGREED for T1 or T2 once the read-back is confirmed; OPEN QUESTION for T3). PD-13 and
+  PD-16 unchanged. The other 65 ISSUE rows' treatment cell becomes exactly "pending (step 8, batches 3 to 8)" (your review, P2): a
+  status-description change only; their findings, classifications, severities, latent labels, counts and statuses are unchanged. The
+  19 UNKNOWN / NOT ESTABLISHED rows keep no treatment.
+- Topic Completion Register, A09: "Issues raised with Rama" and "Open issues" brought up to date; A09 stays IN PROGRESS.
+- Open Issues Register (your review, section 4; Document 05, sections 8, 11.2 and 11.3):
+  - T1 and T2 are agreed treatments; they need no new entry unless a separate unresolved issue remains.
+  - T3 leaves the treatment OPEN; it is not an agreed treatment, and it stays visible and traceable: if an existing entry already
+    records that exact unresolved treatment question, it is cross-referenced or updated, with no duplicate; otherwise a new entry
+    (A09-37 onward) is created with the question, impact, evidence, owner and next action.
+  - A new entry concerns the unresolved treatment only and reopens no batch-1 question; the 36 batch-1 entries and their statuses are
+    not changed by this batch. (No existing A09 entry records a PD treatment question, so a T3 here would create a new entry.)
+- Flow: your review of this draft -> Claude's neutral answer sheet -> your plain-English guide -> Rama's answers -> Claude's read-back ->
+  exact register diff -> your review -> Rama's one approval -> commit and push -> your post-push check.
+
+3. POINTS FROM THE FIRST VERSION, AS RESOLVED BY YOUR REVIEW
+- P1 (grouping): accepted; five groups kept, 15 findings covered once each; PD-D's scope clarified (section 1).
+- P2 (the other 65 rows): changed to "pending (step 8, batches 3 to 8)" (section 2).
+- P3 (four second-person Evidence phrases in A09-19, A09-24, A09-26, A09-35): left unchanged, as recorded; not put to Rama in this
+  batch. Any later wording-only change needs Rama's explicit instruction and must keep the recorded answer and its meaning.
+
+4. CHANGE REPORT (Revision 1 against the draft of 13:45 IST)
+- Section 0: the composite-record rule added (your review, section 1, second paragraph).
+- Group PD-D: the scope paragraph added; the question now names PD-11's ISSUE components and allows part (i) and part (ii) separate
+  treatments (your instruction 2).
+- Section 2: the other 65 rows' wording fixed to "pending (step 8, batches 3 to 8)" (instruction 3); the T3 / Open Issues Register rule
+  tightened as your section 4 (instruction 5); T1 / T2 status AGREED, T3 OPEN QUESTION.
+- Section 3: P1 to P3 recorded as resolved; P3 left unchanged (instruction 4).
+- The five groups, their findings, the earlier-item references, the severity words and the batch-1 links are unchanged (instruction 1).
+- The neutral answer sheet is prepared (instruction 6): A09_STEP8_BATCH2_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt, nothing preselected.
+- Nothing is written to the registers, committed or pushed before Rama's answers and the confirmed read-back (instruction 8).

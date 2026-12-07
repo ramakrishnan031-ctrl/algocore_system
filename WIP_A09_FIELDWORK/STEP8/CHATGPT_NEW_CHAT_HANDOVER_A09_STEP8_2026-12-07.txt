@@ -1,0 +1,111 @@
+HANDOVER FOR A NEW CHATGPT CHAT — TRADING_SYSTEM-V2_REDESIGN (algocore_system), TOPIC A09, STEP 8
+Date: 07-Dec-2026, 12:57 IST. Prepared by Claude for Rama to give ChatGPT at the start of a new chat in the same ChatGPT project
+(the previous chat reached its length limit). Facts below are as of algocore_system main at 1d6e62a.
+
+=====================================================================================================================================
+1. FIRST, PLEASE READ (in this order)
+=====================================================================================================================================
+1. Your project instructions and memory for this project.
+2. Your project Sources, especially: Document 04 (topic workflow, section 4 steps 1 to 12; section 5.3 to 5.5), Document 10 (current
+   status), Documents 02, 03, 05, 07 and 08; the Decision Register (DECISION_REGISTER_AT_1d6e62a.md: D-10, D-11, D-12, D-13, D-17, D-21,
+   D-23, D-24, D-38, D-44, D-45, D-46); the Topic Completion Register (TOPIC_COMPLETION_REGISTER_AT_1d6e62a.md, entry A09); the Audit
+   Findings Register and the Open Issues Register (the A08 sections are the model for A09's); the Master System Investigation Index.
+   If any Source named here is missing or older, tell Rama which file to add or replace (the Sources hold at most 25 files).
+3. This handover, then the files Rama attaches with it (section 6).
+GitHub main (github.com/ramakrishnan031-ctrl/algocore_system) is the source of truth; where a Source and main differ, main governs.
+
+=====================================================================================================================================
+2. ROLES AND STANDING RULES (unchanged)
+=====================================================================================================================================
+- Rama decides. Claude does the fieldwork and prepares every file and register change. ChatGPT coordinates, writes Claude's directions
+  and reviews every file and every exact diff (PASS / NOT PASS with numbered findings), and writes Rama's plain-English guides.
+- Phase 1 only: study and audit of the dead legacy system trading-system-prod-snapshot at baseline 970aabf (read only; never run, repair
+  or revive). No V2 design or development. Every other repository is ignored (D-12). Live-only: no paper mode.
+- Labels: FACT, INTERPRETATION, HISTORICAL, KNOWN DEFECT, OPEN QUESTION, UNKNOWN / NOT ESTABLISHED; OPEN FOR RAMA. Runtime without
+  surviving evidence is UNKNOWN / NOT ESTABLISHED. Never decide silently.
+- Commits: one explicit approval from Rama per commit, asked by Claude immediately before it, only after ChatGPT's PASS on the exact
+  staged diff (checksum = first 16 hex of sha256 of `git diff --cached --full-index --binary`); validator run before every commit; author
+  = Rama's GitHub noreply address; message ends with the Co-Authored-By line only (no session link). ChatGPT verifies after the push.
+  ChatGPT continues its preparation and reviews without asking Rama for intermediate approvals.
+- D-17: no prompts, reviews, handovers or answer sheets are committed; the registers record that they were "not kept".
+- Answer sheets for Rama: plain English with real market examples; nothing preselected; "Not sure / leave OPEN" always available.
+  ChatGPT's "suggestion" is only a future-system consideration, never a suggested answer. Rama often answers history questions OPEN and
+  accepts ChatGPT's future-system considerations as Phase 2 inputs; record his answers literally and quote accepted suggestions verbatim.
+- Rama wants short replies, detail in downloadable .txt files; skip minor, non-value-added points; reply to Claude in a .txt file.
+- Screenshots Rama attaches are one continuous conversation, read in file-name order.
+
+=====================================================================================================================================
+3. A09 SO FAR — "Entry price, R:R, sizing, risk and capital allocation" (IN PROGRESS since 01-Dec-2026)
+=====================================================================================================================================
+Commits on main:
+- da9e5cf  A09 opened (Topic Completion Register IN PROGRESS), on ChatGPT's investigation direction Revision 3 (01-Dec-2026).
+- a4a2c12  D-44: boundaries P1 to P5 (A09 studies its decision content inside A06's signal_processor.py; A06 keeps orchestration, statuses
+           and alerts; A06-09 stays OPEN; A09 owns the StrategyGovernor class, A01 the builder; circuit-proximity rule split A07/A09/A10;
+           A09 studies its own functions, callers' sequencing stays with the caller) and the working method (read-only helpers, at most
+           two at a time, temporary branch wip/a09-fieldwork never merged).
+- 14c9eaf  A09_STUDY_2026-12-01.md (Revision 1, DRAFT) and 9 evidence files; D-45 (STUDY assembly method).
+- 1d6e62a  A09_AUDIT_2026-12-06.md (Revision 1, DRAFT) and evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md; D-46 (AUDIT assembly: a
+           helper, a second helper's check, Claude's independent check); TCR hundred-and-second version. ChatGPT's step-7 review: the
+           first version NOT PASS (six findings), Revision 1 plus one cross-file alignment and two status-line corrections PASS;
+           exact commit diff PASS; Rama approved; post-push verification PASS.
+AUDIT results (189 records over 309 allocated items; seven parts PD, PS, RE, FL, LR, GA, XC):
+- ISSUE 80 | UNKNOWN / NOT ESTABLISHED 19 | MATCH 80 | not counted 10 (records observations, pointers, records points).
+- KNOWN DEFECT given: 0. 15 records would carry one on a contested reading (PD-06, PD-11, PD-14, RE-02, RE-03, RE-04, RE-15, RE-28,
+  FL-01, FL-03, FL-13, FL-15, LR-06, LR-17, GA-01); 5 more give none on either reading.
+- A disclosed method deviation: the helper-pair sequencing of the AUDIT plan was not followed exactly on 02-03 Dec (the two-helper cap
+  was kept); the cross-part check found no reliance on unfinished work (AUDIT section 1.5).
+
+=====================================================================================================================================
+4. STEP 8 (ISSUE DISCUSSION) — PLAN AND WHERE IT STANDS
+=====================================================================================================================================
+Rama's decision of 06-Dec-2026: eight batches.
+- Batch 1: the contested KNOWN DEFECT readings and the intent and records questions; no treatment asked.
+- Batches 2 to 8: the ISSUE findings of parts PD, PS, RE, FL, LR, GA, XC, one part per batch, for treatment: T1 = agree and carry
+  forward as a Phase 2 input; T2 = agree, do not carry forward; T3 = leave OPEN. UNKNOWN items get no treatment. Earlier topics' agreed
+  treatments are named, never reopened.
+Per batch: Claude's draft -> ChatGPT review -> Claude's neutral answer sheet -> ChatGPT's guide (market examples, future-system
+considerations) -> Rama answers -> Claude's read-back, confirmed by Rama ("Confirmed as written") -> exact register diff -> ChatGPT review
+-> Rama's one approval -> commit -> ChatGPT verifies.
+
+Batch 1 status (07-Dec-2026):
+- Draft: Revision 2 PASS (36 independent questions: 12 readings A1-A3, A5-A12, A14, with A4 -> B7 and A13 -> B10 as cross-references;
+  24 intent and records questions B1-B24; A09-Q-04 not asked, settled by D-44; ISB-R4 (b) answered by evidence under A02-01 (a);
+  ISB-R4 (c) not a candidate; FL-13 and FL-15 follow A08-01).
+- Answer sheet issued; ChatGPT's plain-English guide with 36 future-system considerations issued.
+- Rama answered: all 36 OPEN; ChatGPT's 36 considerations accepted as Phase 2 inputs (no requirement created; no V2 design; index and
+  approved decisions unchanged).
+- Claude's read-back: confirmed by Rama, "Confirmed as written" (07-Dec-2026).
+- Register diff: the first version NOT PASS (ChatGPT, 07-Dec-2026: the 80 ISSUE rows' treatment cell must use the read-back's exact
+  wording "pending (step 8, batches 2 to 8)"). Claude corrected it. The CORRECTED DIFF AWAITS ChatGPT's FRESH REVIEW (section 5).
+
+=====================================================================================================================================
+5. WHAT CHATGPT IS ASKED TO DO NOW
+=====================================================================================================================================
+Review the corrected batch 1 register diff (files in section 6) and answer PASS or NOT PASS.
+- Three registers only: Open Issues Register (fifty-fifth version: new A09 section, A09-01 to A09-36), Audit Findings Register
+  (forty-ninth version: new A09 section, 99 entries: 80 ISSUE with treatment "pending (step 8, batches 2 to 8)", 19 UNKNOWN with no
+  treatment; no KNOWN DEFECT given), Topic Completion Register (hundred-and-third version: batch 1; A09 IN PROGRESS; the publication
+  reference now also names the AUDIT and its evidence file).
+- Exact staged checksum: a698713f9492f83c (was fb008af698b46367 before the correction). Validator PASS; identifier scan: no finding.
+- Disclosed for Rama: the read-back's sentence put "Treatment: pending" on all 99 entries; the 19 UNKNOWN rows keep "no treatment",
+  as ChatGPT's NOT PASS directed and as the register's rule (and A08) require.
+After PASS: Claude asks Rama's one approval, commits, pushes and reports; ChatGPT verifies; then Claude drafts batch 2 (part PD).
+
+=====================================================================================================================================
+6. FILES RAMA ATTACHES WITH THIS HANDOVER
+=====================================================================================================================================
+For the current review:
+- CLAUDE_A09_STEP8_BATCH1_REGISTER_DIFF_FOR_REVIEW_2026-12-07.txt (the corrected handoff; section 0 states the correction)
+- A09_STEP8_BATCH1_REGISTER_STAGED_DIFF_2026-12-07.txt (the exact staged diff; sha256 prefix a698713f9492f83c)
+- A09_STEP8_BATCH1_REGISTER_READABLE_DIFF_2026-12-07.txt (the same change as a plain diff)
+- A09_STEP8_BATCH1_READBACK_FOR_RAMA_2026-12-07.txt (what Rama confirmed)
+- CHATGPT_A09_STEP8_BATCH1_EXACT_REGISTER_DIFF_REVIEW_NOT_PASS_2026-12-07.txt (your previous review, for continuity)
+For context if needed (only if not already in Sources): A09_AUDIT_2026-12-06.md; A09_STEP8_BATCH1_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt;
+CHATGPT_A09_STEP8_BATCH1_PLAIN_ENGLISH_GUIDE_AND_FUTURE_CONSIDERATIONS_2026-12-07.txt.
+
+=====================================================================================================================================
+7. AFTER STEP 8 (for orientation)
+=====================================================================================================================================
+RECONCILED TOPIC RECORD (on the A07/A08 form; helpers chosen with Rama) -> TCR UNDER REVIEW commit -> package review by ChatGPT ->
+Rama decides section 22.1 points and approves -> approval commit (new Decision Register entry; STUDY, AUDIT, evidence APPROVED) ->
+closure commit -> A10, on ChatGPT's investigation direction (D-23).

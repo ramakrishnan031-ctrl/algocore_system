@@ -1,0 +1,52 @@
+RAMA -> CLAUDE
+A09 STEP 8, BATCH 3 (PART PS — POSITION SIZER)
+RAMA'S ANSWERS
+Date: 07-Dec-2026
+
+1. TREATMENT ANSWERS
+
+My treatment choice for every question/group is T3 — OPEN.
+
+- PS-A (PS-01, PS-02): T3 — OPEN.
+- PS-B (PS-03, PS-04, PS-10, PS-12): T3 — OPEN.
+- PS-C (PS-05, PS-09): T3 — OPEN.
+- PS-D (PS-06, PS-07, PS-11): T3 — OPEN.
+
+No ISSUE finding in batch 3 is being recorded as T1 or T2. Do not interpret any of these answers as agreement to close or resolve the findings.
+
+2. FUTURE-SYSTEM CONSIDERATIONS
+
+I accept ChatGPT's future-system suggestions in the batch-3 guide.
+
+Record these as accepted Phase 2 inputs only, preserving the wording and scope of the suggestions in the guide.
+
+This acceptance:
+- does not change any legacy audit classification or finding;
+- does not resolve any historical intent question;
+- does not constitute a V2 requirement, architecture decision or design approval;
+- does not authorise implementation or development;
+- does not change the T3 (OPEN) treatment of any batch-3 finding.
+
+Keep the future-system considerations clearly separate from the OPEN treatment decisions.
+
+3. REQUIRED READ-BACK BEFORE RECORDING
+
+Please prepare and send me an exact read-back of what you propose to record, including:
+
+- all four group treatments as T3 (OPEN), with their exact finding IDs;
+- the proposed Open Issues Register entries and their identifiers, beginning after the existing A09-41 range, without duplicating any existing open issue;
+- the exact wording and placement of the accepted Phase 2 inputs;
+- the treatment/status wording proposed for the 11 batch-3 ISSUE findings in the Audit Findings Register;
+- the proposed Topic Completion Register update, including the batch-3 status and pending count.
+
+The five UNKNOWN / NOT ESTABLISHED findings (PS-08, PS-13, PS-14, PS-15 and PS-29), all MATCH components, and the earlier batch-1 and batch-2 decisions/questions must remain unchanged.
+
+The 54 ISSUE findings not included in batch 3 remain pending for batches 4 to 8. A09 must remain IN PROGRESS.
+
+4. CONTROL
+
+Do not change any register yet. Do not commit or push anything.
+
+First send me the exact read-back. I will check it and explicitly confirm or request corrections. Only after my confirmation should you prepare the register diff for ChatGPT's independent review. Rama's separate approval is required before any commit or push.
+
+No new topic, A10 work, Phase 2 design or development is authorised by this reply.

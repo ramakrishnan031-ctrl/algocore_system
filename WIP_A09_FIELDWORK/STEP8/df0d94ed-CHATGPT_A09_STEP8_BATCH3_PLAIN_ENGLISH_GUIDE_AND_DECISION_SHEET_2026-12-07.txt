@@ -1,0 +1,288 @@
+A09 — STEP 8, BATCH 3 (PART PS)
+PLAIN-ENGLISH DECISION GUIDE FOR RAMA
+Position Sizer — 11 ISSUE findings in four groups
+Date: 07-Dec-2026
+
+PURPOSE
+
+This guide explains Claude's four treatment questions in everyday language, with illustrative market examples and ChatGPT's suggestions for what may be worth carrying into Phase 2.
+
+The examples are explanations, not claims that these exact trades or losses occurred in the legacy system. The future-system suggestions are discussion inputs only. They are not V2 requirements, design decisions or implementation instructions.
+
+HOW TO ANSWER
+
+For each group choose:
+
+T1 — Agree with the ISSUE finding and carry it forward as an input for Phase 2 only.
+T2 — Agree with the finding, but do not carry it forward.
+T3 — Leave its treatment OPEN.
+
+You may choose one treatment for the whole group, or give a different treatment to an individual finding within it.
+
+A T1 answer does not approve a design or require that the new system behave in a particular way. It only says the finding should be considered during Phase 2.
+
+A T2 answer does not deny the audited finding. It means you do not want it carried forward as a Phase 2 input.
+
+A T3 answer leaves the treatment unresolved and traceable as an open issue.
+
+The audit classifications, MATCH parts, UNKNOWN / NOT ESTABLISHED findings, earlier history questions and previous decisions do not change through these answers.
+
+------------------------------------------------------------
+Q1 — PS-A: SIZER NOTES AND TELEMETRY DESCRIPTION
+Findings: PS-01 and PS-02
+------------------------------------------------------------
+
+WHAT IT MEANS IN PLAIN ENGLISH
+
+The position sizer's own notes and descriptions do not always match what the code actually does.
+
+For example, a note says the sizer has "no I/O", but it reads the database to obtain the capital figure. Other descriptions about the possible reasons for a sizing result, the number of return sites, broker calls, examples and figures are also inaccurate or outdated.
+
+There is also a telemetry description problem. The registry says the 1% risk limit cannot bind under any legal configuration. The audit found legal configurations in which the risk rung can limit the size. Therefore, a person reading the counter description could misunderstand what an increase in that counter means.
+
+The audit does not establish that this changed the actual trade size at the committed settings. It identifies a documentation and interpretation problem.
+
+REAL-MARKET EXAMPLE (ILLUSTRATIVE)
+
+Suppose an operator sees a system note saying:
+
+"The position sizer does not read the database."
+
+The operator is investigating why the system selected 50 shares instead of 100. They may assume the sizer only used the values passed into it. But the sizer actually reads the database for the capital figure. The operator may therefore investigate the wrong place and misunderstand the calculation.
+
+Similarly, suppose a monitoring screen says the risk limit can never be the limiting factor. An operator sees the risk-bind counter change and assumes the sizing formula has changed, when the counter's meaning may not be what the description claims.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION
+
+Consider requiring system documentation, code behaviour and telemetry descriptions to agree.
+
+For important sizing counters, the future system could clearly document:
+- exactly what event increments the counter;
+- what the counter does NOT mean;
+- which sizing stage or constraint it refers to;
+- whether it records an attempted constraint, an actual binding constraint, or a rejection.
+
+This would help an operator diagnose why a trade was sized or rejected without relying on outdated comments or misleading counter names.
+
+This is a suggestion for Phase 2 consideration only. It does not prescribe a telemetry design.
+
+YOUR TREATMENT: T1 / T2 / T3 / DIFFERENT BY FINDING
+Your answer: ______________________________
+
+------------------------------------------------------------
+Q2 — PS-B: SAFETY CHECKS, LIMITS AND UNCHECKED SETTINGS
+Findings: PS-03, PS-04, PS-10 and PS-12
+------------------------------------------------------------
+
+WHAT IT MEANS IN PLAIN ENGLISH
+
+This group covers four different weaknesses in the checks and configuration used by the sizer.
+
+1. One-tick stop distance and rounding (PS-03)
+A stop exactly one tick away from the entry can be rejected because the calculation uses a strict floating-point comparison with no tolerance. A mathematically valid one-tick distance can be represented internally as a number slightly below the threshold.
+
+2. Quantity guard applied too early (PS-04)
+The sizer checks the risk-based quantity against the 10,000-share guard before applying smaller limits such as the concentration limit. This means the intermediate quantity can be rejected even though the final order quantity would have been much smaller. The audit records that the legacy material both gives the guard an order-level purpose and calls the current ordering deliberate; this intent conflict is not resolved here.
+
+3. Configuration values are not sufficiently validated (PS-10)
+Some settings can accept unsuitable values. For example, a tier weight above 1.0 can increase quantity; a negative weight can skip a trade; and a NaN weight can cause an arithmetic error. Other settings lack range checks, and the score tier can silently default to MEDIUM.
+
+4. Two configured limits are not passed into the sizer (PS-12)
+The configuration file and schema contain the minimum tick size and maximum order quantity, but main.py does not pass them into the sizer. The sizer therefore uses constructor defaults. Those defaults happen to equal the current configured values, but changing the configuration values would not change the guards.
+
+REAL-MARKET EXAMPLES (ILLUSTRATIVE)
+
+Example A — One-tick stop:
+A share is trading at Rs 100.00 and the intended stop is Rs 99.95, exactly one Rs 0.05 tick away. Due to floating-point representation, the calculated distance may become 0.049999... rather than 0.05. A strict comparison can reject the signal even though the trader selected a one-tick stop.
+
+Example B — Quantity guard before concentration:
+Assume total capital is Rs 10,00,000, the risk-based calculation produces approximately 11,100 shares, and the 10% concentration limit would reduce the final order to approximately 1,100 shares. The current sequence checks 11,100 against the 10,000-share guard first and rejects the signal before applying the concentration limit.
+
+Example C — Configuration change does not take effect:
+The configuration file is changed to allow a maximum order quantity of 5,000 shares. But because main.py does not pass that value to the sizer, the sizer continues using its constructor default of 10,000. The operator believes the tighter limit is active when it is not.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION
+
+Consider requiring the future system to have:
+- explicit validation of all sizing inputs and configuration values before trading starts;
+- clear permitted ranges and units for every setting;
+- a defined policy for missing, invalid, non-finite or contradictory values;
+- a clear order for applying risk, concentration, quantity and lot-size limits;
+- a distinction between an intermediate calculated quantity and the final permitted order quantity;
+- a clear and tested configuration-to-runtime wiring check, so a changed configuration value actually reaches the component that uses it;
+- tick-distance comparisons that behave consistently at exact tick boundaries.
+
+The future system should make it possible to explain why a signal was accepted or rejected, and which limit determined the final quantity.
+
+Important: The audit identifies a legacy intent conflict around the quantity guard's order of application. This suggestion does not decide that historical question or select the future ordering.
+
+YOUR TREATMENT: T1 / T2 / T3 / DIFFERENT BY FINDING
+Your answer: ______________________________
+
+------------------------------------------------------------
+Q3 — PS-C: MARGIN SIZING AND CONSISTENCY BETWEEN SIZING,
+RESERVATION AND PLACEMENT
+Findings: PS-05 and PS-09
+------------------------------------------------------------
+
+WHAT IT MEANS IN PLAIN ENGLISH
+
+This group contains two connected issues.
+
+1. Which margin is used to size the trade (PS-05)
+The code contains a branch intended to use live broker margin, but that branch is not connected in the audited main.py build. The static leverage map therefore decides every size in that build.
+
+The legacy sources conflict on which margin sizing was intended to use. That historical intent question remains OPEN.
+
+The audit also explains what could happen if the disconnected live-margin branch were connected: a zero, negative or NaN margin would be converted to leverage 1.0 rather than the static value; a very large leverage value would have no upper limit; and the resulting leverage could differ from what reservation and the risk engine use. These are conditional findings about the branch if wired, not a claim that the branch was active in the audited main.py build.
+
+2. Sizing, reservation and placed price do not use a fully consistent basis (PS-09)
+The capital sizing rung divides available capital by the unbuffered margin per share. The reservation step adds a 5% SL-M buffer. Therefore, the quantity allowed by sizing can fail when the system tries to reserve capital.
+
+Separately, on one gate path, the placer may place a BUY up to Rs 2.00 above the price used for sizing and reservation. The offset parameter intended for this price gap is not passed.
+
+REAL-MARKET EXAMPLES (ILLUSTRATIVE)
+
+Example A — Reservation buffer:
+Suppose available capital is Rs 10,000 and the margin requirement is Rs 100 per share.
+
+The sizing calculation allows:
+Rs 10,000 / Rs 100 = 100 shares.
+
+But if reservation adds a 5% buffer, the reserved amount becomes:
+100 shares x Rs 100 x 1.05 = Rs 10,500.
+
+The sizing step allows 100 shares, but the reservation step cannot reserve the required Rs 10,500 from the available Rs 10,000. The signal may therefore fail after it has passed sizing.
+
+Example B — Price changes before placement:
+Suppose the system sizes and reserves a BUY using Rs 500 per share for 100 shares. On the gate path, the placed BUY price can be as much as Rs 502 per share.
+
+The notional value at Rs 500 is Rs 50,000. At Rs 502 it is Rs 50,200. That is a Rs 200 difference in notional value. The exact margin impact depends on the applicable instrument margin, but the example shows why the price basis used for sizing/reservation and the final order price need to be reconciled.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION
+
+Consider requiring the future system to define and reconcile, before an order is sent:
+- the authoritative margin source for the instrument and product;
+- the margin value and any buffer used for sizing;
+- the amount reserved for the intended order;
+- the price basis used to calculate quantity and reserve capital;
+- the maximum permitted difference between the sizing price and the final order price;
+- what happens if the final required reservation exceeds available capacity;
+- what happens if live margin is missing, zero, negative, non-finite or implausibly large.
+
+A useful future-system control would be a pre-placement consistency check: the final quantity, current margin, buffer, order price and reserved amount must all fit within the available capacity before submission.
+
+The system should fail safely and explain the reason if the numbers no longer reconcile. It should not silently use one margin for sizing and another for reservation or risk.
+
+Important boundaries:
+- The audit does not establish that a broker accepted an order whose margin exceeded the reservation. That remains UNKNOWN / NOT ESTABLISHED in the related A10/A04 investigation.
+- The legacy sources conflict on which margin sizing was meant to use. Do not resolve that historical intent question through this treatment answer.
+- No margin source, leverage rule, buffer percentage or price-offset policy is selected here.
+
+YOUR TREATMENT: T1 / T2 / T3 / DIFFERENT BY FINDING
+Your answer: ______________________________
+
+------------------------------------------------------------
+Q4 — PS-D: SIZER REPORTING, SILENT PATHS AND UNUSED PARTS
+Findings: PS-06, PS-07 and PS-11
+------------------------------------------------------------
+
+WHAT IT MEANS IN PLAIN ENGLISH
+
+This group concerns whether the system can explain what it did and whether its configuration and code accurately represent the paths that are actually used.
+
+1. Size explanation can be misleading (PS-06)
+A score-tier weight can reduce the raw quantity, but the stored binding-constraint description still names the earlier limit that bounded the raw quantity. The stored trade row does not preserve both the raw quantity and the tier-adjusted quantity. A person reviewing the record may therefore misunderstand why the final order quantity was smaller.
+
+2. Some paths are silent or use a quiet fallback (PS-07)
+If a symbol is missing from the instrument cache, the sizer silently keeps the passed lot size of 1 without a log entry. Some zero-size and rejection paths also do not create a sizer log line, although their reasons travel with the result. The audit does not establish how often the missing-instrument path occurred because no log records a miss.
+
+3. Some settings and routes are unused (PS-11)
+The audited main.py build contains elements that are not operationally used: the FIX-066 offset parameter is never passed; no strategy can use the COVER_ORDER or BRACKET_ORDER routes; the performance weight is always 1.0; flat mode is off in the committed files; and an import is unused. Configuration and boot output can therefore suggest that a capability exists when it is not actually active.
+
+REAL-MARKET EXAMPLES (ILLUSTRATIVE)
+
+Example A — Why was the quantity reduced?
+A concentration limit permits 100 shares. A score-tier weight of 0.5 then reduces the final quantity to 50 shares.
+
+If the stored record only says "concentration limit" and does not preserve the raw 100-share quantity and the later 50-share result, an operator reviewing the trade may incorrectly conclude that the system placed the full quantity allowed by concentration. The record does not explain the tier reduction.
+
+Example B — Missing instrument data:
+A signal arrives for a symbol, but its lot-size information is missing from the instrument cache. Instead of clearly rejecting the signal or raising an observable error, the sizer silently continues with a lot size of 1. An operator may not realise that the instrument reference data was incomplete.
+
+Example C — Capability appears enabled:
+A configuration screen or boot message suggests a performance weight is applied. But the audited main.py build always uses 1.0, so no performance-based adjustment actually occurs. An operator could believe a score or performance adjustment is affecting quantity when it is not.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION
+
+Consider requiring the future system to preserve an auditable explanation of each sizing result, including:
+- the raw risk-based quantity;
+- each subsequent reduction or limit applied;
+- the final permitted quantity;
+- the actual binding constraint(s);
+- the reason for any rejection or fallback;
+- the relevant configuration values and market inputs used.
+
+Also consider a clear policy that missing instrument data or invalid lot-size information must never be silently replaced with an assumed value without an explicit, visible decision. The system should report the issue and follow a defined safe outcome.
+
+Finally, configuration, boot messages and operational reports should distinguish:
+- active and usable features;
+- configured but inactive features;
+- unsupported routes;
+- unused or obsolete settings.
+
+This would help operators understand what the system really did, not merely what a configuration file or comment appears to say.
+
+This is a future-system consideration only. It does not decide which unused legacy components should be retained, removed or redesigned.
+
+YOUR TREATMENT: T1 / T2 / T3 / DIFFERENT BY FINDING
+Your answer: ______________________________
+
+------------------------------------------------------------
+IMPORTANT ITEMS THAT ARE NOT BEING ASKED AGAIN
+------------------------------------------------------------
+
+The following five findings are classified by the audit as UNKNOWN / NOT ESTABLISHED and receive no treatment in this batch:
+PS-08, PS-13, PS-14, PS-15 and PS-29.
+
+The MATCH parts of findings are not part of these treatment questions.
+
+Your earlier batch-1 answers B5, B6, B16, B17 and B21 remain OPEN as recorded. This batch does not decide them again.
+
+Earlier topics' agreed treatments and decisions remain unchanged.
+
+The batch has 11 ISSUE findings in total:
+- PS-A: PS-01, PS-02
+- PS-B: PS-03, PS-04, PS-10, PS-12
+- PS-C: PS-05, PS-09
+- PS-D: PS-06, PS-07, PS-11
+
+------------------------------------------------------------
+AFTER YOU COMPLETE YOUR ANSWERS
+------------------------------------------------------------
+
+Claude will read back exactly what is proposed for recording. Check that read-back carefully.
+
+Nothing should be written to the registers until you confirm the read-back.
+
+After your confirmation:
+1. Claude prepares the exact register diff.
+2. ChatGPT reviews every changed file and the diff.
+3. Rama gives the explicit approval before commit/push.
+4. Claude commits only after that approval and reports the commit and verification results.
+
+A09 remains IN PROGRESS. Batch 3 does not close A09, start A10, authorise Phase 2, decide V2 design or permit development.
+
+------------------------------------------------------------
+YOUR ANSWERS
+------------------------------------------------------------
+
+PS-A: __________________
+PS-B: __________________
+PS-C: __________________
+PS-D: __________________
+
+Any finding-specific exception or different treatment:
+____________________________________________________________
+____________________________________________________________
+____________________________________________________________

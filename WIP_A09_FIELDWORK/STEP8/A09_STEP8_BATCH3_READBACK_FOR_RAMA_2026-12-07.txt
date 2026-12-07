@@ -1,0 +1,65 @@
+A09 — STEP 8, BATCH 3 (PART PS): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 07-Dec-2026, 17:52 IST. Prepared by Claude from Rama's reply of 07-Dec-2026 and ChatGPT's plain-English decision guide of
+07-Dec-2026 (batch 3 draft Revision 1 and answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms this.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+| Group | Findings | Treatment | Future-system suggestion |
+|---|---|---|---|
+| PS-A — The sizer's texts and its telemetry description | PS-01, PS-02 | T3 — OPEN | accepted as a Phase 2 input |
+| PS-B — The sizer's guards, limits and unchecked inputs | PS-03, PS-04, PS-10, PS-12 | T3 — OPEN | accepted as a Phase 2 input |
+| PS-C — Margin sizing and consistency between sizing, reservation and placement | PS-05, PS-09 | T3 — OPEN | accepted as a Phase 2 input |
+| PS-D — What the sizer reports, its silent paths and its inert elements | PS-06, PS-07, PS-11 | T3 — OPEN | accepted as a Phase 2 input |
+- In Rama's words: "No ISSUE finding in batch 3 is being recorded as T1 or T2. Do not interpret any of these answers as agreement
+  to close or resolve the findings."
+
+2. TWO THINGS KEPT APART
+(a) Treatment: OPEN (T3) for all 11 findings. None is AGREED; no finding is closed or resolved.
+(b) Future-system input: ChatGPT's four suggestions (section 4, verbatim) accepted as Phase 2 inputs only. As Rama stated, the
+    acceptance does not change any legacy audit classification or finding; does not resolve any historical intent question; does not
+    constitute a V2 requirement, architecture decision or design approval; does not authorise implementation or development; and does
+    not change the T3 (OPEN) treatment of any batch-3 finding.
+Unchanged: PS-08, PS-13, PS-14, PS-15 and PS-29 (UNKNOWN / NOT ESTABLISHED, no treatment); every MATCH component; the batch-1 and
+batch-2 entries A09-01 to A09-41 and their statuses (including A09-17, A09-18, A09-28, A09-29 and A09-33, which touch these
+findings); every earlier topic's record, treatment and Open Issues entry; the AUDIT's results, classifications, severity words, latent
+labels and counts (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED).
+
+3. PROPOSED RECORDING (written only after your confirmation; then the exact register diff goes to ChatGPT for review and to you for
+   one approval before the commit)
+- Open Issues Register (T3 stays traceable; no existing entry records a PS treatment question, so new entries, no duplicate): four new
+  entries after A09-41, one per group:
+    A09-42 — group PS-A (PS-01, PS-02)
+    A09-43 — group PS-B (PS-03, PS-04, PS-10, PS-12)
+    A09-44 — group PS-C (PS-05, PS-09)
+    A09-45 — group PS-D (PS-06, PS-07, PS-11)
+  Each entry as A09-37 to A09-41: the treatment question; the AUDIT records (section 6.3) and a short evidence summary with the earlier
+  items; impact (no count or classification changes); owner (Rama decides; Claude records); raised 07-Dec-2026, batch 3, read-back
+  confirmed; next action: the treatment stays OPEN into the RECONCILED TOPIC RECORD (Document 05, sections 8, 11.2 and 11.3), and
+  changes only by Rama's later decision recorded in the Decision Register (D-13); Status: "Treatment: OPEN QUESTION (Rama chose T3 on
+  07-Dec-2026). New-system input: AGREED in part (ChatGPT's future-system suggestion, accepted by Rama as a Phase 2 input); OPEN
+  QUESTION in part (its design details, left for Phase 2). Not a V2 design decision."; Resolution: the suggestion quoted verbatim
+  (section 4), followed by Rama's five limits above.
+- Audit Findings Register, A09 section, "A09 treatment decisions": a batch 3 paragraph (Rama's words and limits; no history question;
+  the five UNKNOWN items untreated) and one entry per group with Rama's choice (T3, OPEN), its Open Issues entry, the earlier items
+  unchanged, and the suggestion quoted verbatim.
+  The 11 PS ISSUE rows: "Raised with Rama" adds "07-Dec-2026, A09 issue discussion batch 3 (treatment decision, group PS-x);
+  read-back confirmed by Rama on 07-Dec-2026"; "Treatment" becomes "A09 batch 3, group PS-x, T3: treatment OPEN (Open Issues
+  Register A09-4x)"; "Status" stays "OPEN QUESTION".
+  The other 54 pending ISSUE rows: "Treatment" becomes exactly "pending (step 8, batches 4 to 8)"; nothing else in them changes.
+  The 15 batch-2 rows and the 19 UNKNOWN / NOT ESTABLISHED rows: unchanged. The section's "How this section is built" clause adds
+  batch 3. Revision note: fifty-first version.
+- Topic Completion Register, entry A09: "Issues raised with Rama" adds batch 3 (11 PS treatments OPEN, A09-42 to A09-45; batches 4
+  to 8 remain, 54 ISSUE findings pending); "Open issues" reads A09-01 to A09-45; the AUDIT field's closing sentence becomes "Its
+  findings are being raised with Rama in step 8 (batches 1 to 3 recorded)."; A09 stays IN PROGRESS. Revision note: hundred-and-fifth
+  version. Open Issues Register revision note: fifty-seventh version.
+
+4. THE FOUR ACCEPTED SUGGESTIONS (ChatGPT's wording in its batch 3 decision guide, the one Rama answered on; verbatim, its line breaks
+   and bullet points joined into running text; Phase 2 inputs only)
+- PS-A (guide, Q1): "Consider requiring system documentation, code behaviour and telemetry descriptions to agree. For important sizing counters, the future system could clearly document: - exactly what event increments the counter; - what the counter does NOT mean; - which sizing stage or constraint it refers to; - whether it records an attempted constraint, an actual binding constraint, or a rejection. This would help an operator diagnose why a trade was sized or rejected without relying on outdated comments or misleading counter names. This is a suggestion for Phase 2 consideration only. It does not prescribe a telemetry design."
+- PS-B (guide, Q2): "Consider requiring the future system to have: - explicit validation of all sizing inputs and configuration values before trading starts; - clear permitted ranges and units for every setting; - a defined policy for missing, invalid, non-finite or contradictory values; - a clear order for applying risk, concentration, quantity and lot-size limits; - a distinction between an intermediate calculated quantity and the final permitted order quantity; - a clear and tested configuration-to-runtime wiring check, so a changed configuration value actually reaches the component that uses it; - tick-distance comparisons that behave consistently at exact tick boundaries. The future system should make it possible to explain why a signal was accepted or rejected, and which limit determined the final quantity. Important: The audit identifies a legacy intent conflict around the quantity guard's order of application. This suggestion does not decide that historical question or select the future ordering."
+- PS-C (guide, Q3): "Consider requiring the future system to define and reconcile, before an order is sent: - the authoritative margin source for the instrument and product; - the margin value and any buffer used for sizing; - the amount reserved for the intended order; - the price basis used to calculate quantity and reserve capital; - the maximum permitted difference between the sizing price and the final order price; - what happens if the final required reservation exceeds available capacity; - what happens if live margin is missing, zero, negative, non-finite or implausibly large. A useful future-system control would be a pre-placement consistency check: the final quantity, current margin, buffer, order price and reserved amount must all fit within the available capacity before submission. The system should fail safely and explain the reason if the numbers no longer reconcile. It should not silently use one margin for sizing and another for reservation or risk. Important boundaries: - The audit does not establish that a broker accepted an order whose margin exceeded the reservation. That remains UNKNOWN / NOT ESTABLISHED in the related A10/A04 investigation. - The legacy sources conflict on which margin sizing was meant to use. Do not resolve that historical intent question through this treatment answer. - No margin source, leverage rule, buffer percentage or price-offset policy is selected here."
+- PS-D (guide, Q4): "Consider requiring the future system to preserve an auditable explanation of each sizing result, including: - the raw risk-based quantity; - each subsequent reduction or limit applied; - the final permitted quantity; - the actual binding constraint(s); - the reason for any rejection or fallback; - the relevant configuration values and market inputs used. Also consider a clear policy that missing instrument data or invalid lot-size information must never be silently replaced with an assumed value without an explicit, visible decision. The system should report the issue and follow a defined safe outcome. Finally, configuration, boot messages and operational reports should distinguish: - active and usable features; - configured but inactive features; - unsupported routes; - unused or obsolete settings. This would help operators understand what the system really did, not merely what a configuration file or comment appears to say. This is a future-system consideration only. It does not decide which unused legacy components should be retained, removed or redesigned."
+Note: ChatGPT's earlier review file for this batch also carried shorter "future-system considerations"; they are not recorded, because
+Rama answered on the decision guide. Say if you want them recorded instead or as well.
+
+5. YOUR CONFIRMATION
+Reply "Confirmed as written", or name what to change. Nothing is edited, committed or pushed before that.

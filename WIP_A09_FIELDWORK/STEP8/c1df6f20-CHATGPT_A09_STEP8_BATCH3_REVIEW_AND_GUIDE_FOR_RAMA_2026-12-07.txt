@@ -1,0 +1,120 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 3 (PART PS — POSITION SIZER)
+INDEPENDENT REVIEW AND GUIDE FOR RAMA
+Date: 07-Dec-2026
+Review status: PASS WITH ONE REQUIRED CLARIFICATION
+
+1. REVIEW RESULT
+
+I reviewed:
+- CLAUDE_A09_STEP8_BATCH3_DRAFT_2026-12-07.txt
+- A09_STEP8_BATCH3_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt
+- A09 AUDIT, Revision 1, committed at 1d6e62a, part PS (section 6), including the ISSUE, MATCH and UNKNOWN / NOT ESTABLISHED classifications.
+- The post-batch-2 register position at 85f498f.
+- The governing issue-discussion and governance rules in Documents 04 and 05.
+
+The batch is structurally sound and consistent with the Phase 1 process. The 11 ISSUE findings are included, in four groups. The five UNKNOWN / NOT ESTABLISHED findings (PS-08, PS-13, PS-14, PS-15 and PS-29) are correctly excluded from treatment. MATCH components are expressly protected from a treatment decision.
+
+The batch does not reopen earlier history questions, change earlier topics' decisions, reclassify findings, or make a V2 design decision. The four questions are neutral: no T1, T2 or T3 choice is preselected.
+
+2. REQUIRED CLARIFICATION — PS-C GROUP TITLE
+
+Current title:
+"Which margin sizes the trade"
+
+Required replacement:
+"Margin sizing and consistency between sizing, reservation and placement"
+
+Reason:
+PS-05 concerns the unwired live-margin branch and which margin is used to size a trade. PS-09 also concerns the difference between the margin used by the capital sizing rung and the 5% buffer applied by reservation. But PS-09 additionally records the gate-path BUY price potentially being up to Rs 2.00 above the price used for sizing and reservation, and the FIX-066 offset parameter not being passed.
+
+The current title is therefore too narrow for the two findings grouped under it. The proposed title covers both findings without changing their substance or deciding whether the grouping is retained.
+
+Apply the same title in the draft and the answer sheet. No other change to the grouping is required.
+
+3. CHATGPT'S PLAIN-ENGLISH GUIDE FOR RAMA
+
+The choices are:
+- T1: Agree with the ISSUE finding and carry it forward as a Phase 2 input only.
+- T2: Agree with the finding, but do not carry it forward.
+- T3: Leave its treatment OPEN.
+
+These choices concern treatment of the ISSUE components only. They do not alter any AUDIT classification, MATCH component, UNKNOWN / NOT ESTABLISHED item, earlier decision or OPEN history question. T1 is not a V2 design decision and does not authorise implementation.
+
+PS-A — Sizer notes and telemetry description (PS-01, PS-02)
+
+In plain English:
+Some descriptions and comments about the position sizer do not accurately describe what the code does. Separately, the telemetry description for the risk-binding counter is misleading: the risk rung can bind under legal configurations, contrary to the registry description. These findings concern documentation and interpretation of telemetry, not a change to sizing at the committed settings.
+
+Example:
+A maintainer reading "no I/O" could reasonably expect the sizer not to read the database. The code does read the database for the capital figure.
+
+Future-system consideration (not a requirement or design):
+Should documentation, code behaviour and telemetry descriptions be kept aligned, with counter meanings stated precisely enough that operators do not infer an incorrect event from a counter change?
+
+PS-B — Sizer guards, limits and unchecked inputs (PS-03, PS-04, PS-10, PS-12)
+
+In plain English:
+This group concerns the checks and configuration inputs around sizing:
+- A floating-point comparison can reject a stop that is exactly one tick away because the calculated distance can fall just below the threshold.
+- The 10,000-share quantity guard is applied to the risk-derived quantity before smaller limits reduce the order quantity. This can reject a signal even though the eventual order quantity would be below the cap.
+- Several inputs are not validated for sensible ranges or values.
+- Two configuration values are present in the configuration/schema but are not passed by main.py, so constructor defaults are used instead. Those defaults happen to equal the committed configuration values.
+
+Example:
+At Rs 10,00,000 capital, a 1% risk amount is Rs 10,000. For a Rs 90 stock with a Rs 0.90 stop distance, the risk-derived quantity is about 11,111 shares. The 10% concentration limit would reduce the permitted quantity to about 1,111 shares, but the earlier 10,000-share guard rejects the larger intermediate quantity first.
+
+Future-system consideration (not a requirement or design):
+Should input validation, quantity limits and configuration wiring be explicit and applied at a consistent point, so that a signal is assessed against the quantity that could actually be ordered? What should happen when a setting is invalid or absent? No particular validation scheme or rejection model is selected here.
+
+PS-C — Margin sizing and consistency between sizing, reservation and placement (PS-05, PS-09)
+
+In plain English:
+This group covers two related but distinct paths:
+- PS-05: a branch intended to use live broker margin is not wired in the main.py build. The static leverage map decides every size in that build. The audit also records unsafe behaviour that would arise if the live-margin branch were wired, while the source material conflicts on which margin sizing was intended to use. The history question remains OPEN.
+- PS-09: the capital sizing calculation uses unbuffered margin per share, but reservation adds a 5% SL-M buffer. A quantity can therefore pass sizing and fail reservation. Separately, the gate path can place a BUY at a price up to Rs 2.00 above the price used for sizing and reservation; the relevant offset parameter is not passed.
+
+Example:
+If Rs 10,000 is available and margin is Rs 100 per share, the sizing calculation allows 100 shares. If reservation adds a 5% buffer, it needs Rs 10,500 and cannot reserve that quantity from Rs 10,000.
+
+Future-system consideration (not a requirement or design):
+Should the quantity calculation, capital reservation and final placed-price assumptions use one consistent, explicitly defined basis, including any buffer or permitted price movement? Separately, what source of margin should be considered in Phase 2, given that the legacy intent question remains OPEN? No margin source, leverage rule, buffer policy or price-offset design is selected here.
+
+PS-D — Sizer reporting, silent paths and unused elements (PS-06, PS-07, PS-11)
+
+In plain English:
+The recorded explanation of why a quantity was selected can be inaccurate after a score-tier reduction. Some paths in the sizer are silent or do not produce a log entry. Some settings, order routes and code elements are present but unused in the main.py build.
+
+Example:
+A concentration limit allows 100 shares. A score-tier weight of 0.5 reduces the order to 50 shares. The stored binding-constraint description still names the concentration limit and does not show the tier reduction or preserve both quantities.
+
+Future-system consideration (not a requirement or design):
+Should sizing outcomes preserve enough information to explain the final quantity and the constraints or adjustments that produced it? Should meaningful rejection and fallback paths be observable? Should unused settings and routes be clearly identified rather than appearing operational? No logging schema, telemetry model or removal decision is selected here.
+
+4. POINTS P1 AND P2
+
+P1 — Grouping:
+The four-group structure is acceptable. Keep PS-09 with PS-05 because both concern consistency between sizing, margin and the subsequent reservation/placement path. The title correction above makes the scope of the group clear. PS-09's price-gap component must remain visible in the description; do not reduce it to a margin-only issue.
+
+P2 — Topic Completion Register wording:
+The proposed closing wording "(batches 1 to 3 recorded)" is consistent with the current sequence once batch 3 has been discussed, read back, confirmed and recorded. It must not be applied merely because the draft has been prepared or sent to Rama. Until the register update is made after the confirmed discussion, the existing register wording remains authoritative.
+
+5. RECORDING AND CONTROL CHECKS FOR THE NEXT STEP
+
+After Rama answers:
+- Claude must read back the exact treatment for each group and any finding given a different treatment.
+- No register is changed until Rama confirms that read-back.
+- T1/T2 treatments are recorded against ISSUE components only. A T3 treatment remains OPEN and must be visible in the Open Issues Register, without creating a duplicate of an existing unresolved question.
+- Preserve all MATCH and UNKNOWN / NOT ESTABLISHED components and all prior OPEN history/intent questions.
+- Update the Audit Findings Register, Open Issues Register where required, and Topic Completion Register consistently.
+- The pending ISSUE count should be reconciled: 65 ISSUE findings were pending after batch 2; this batch puts 11 to Rama, leaving 54 pending for batches 4 to 8.
+- Keep A09 IN PROGRESS. Do not begin A10 or Phase 2.
+- Submit the exact proposed register diff for ChatGPT review before Rama's approval and before commit/push.
+
+6. FINAL REVIEW STATUS
+
+PASS WITH ONE REQUIRED CLARIFICATION:
+Rename PS-C in both files to:
+"Margin sizing and consistency between sizing, reservation and placement"
+
+The plain-English guide and future-system considerations above are for Rama's decision discussion only. They do not preselect T1/T2/T3 and are not new-system requirements or design decisions.

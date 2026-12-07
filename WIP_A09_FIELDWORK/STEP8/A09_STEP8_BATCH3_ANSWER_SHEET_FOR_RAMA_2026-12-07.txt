@@ -1,6 +1,6 @@
 A09 — STEP 8, BATCH 3: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART PS, THE POSITION SIZER
-Date: 07-Dec-2026, 17:40 IST. Prepared by Claude with the batch 3 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
-and its future-system considerations.
+Date: 07-Dec-2026, 17:40 IST. Prepared by Claude with the batch 3 draft (Revision 1; group PS-C's title as ChatGPT's review of the
+same day requires). ChatGPT adds its own guide with examples and its future-system considerations.
 
 HOW TO ANSWER
 - 4 questions, one per group of findings (11 findings in all). For each, write T1, T2 or T3, or your own words.
@@ -34,7 +34,7 @@ Q2. Group PS-B — The sizer's safety checks, limits and unchecked settings (4 f
     Question: treatment for group PS-B?   T1 / T2 / T3   (or name a finding for a different choice)
     Your answer: ____
 
-Q3. Group PS-C — Which margin sizes the trade (2 findings: PS-05, PS-09)
+Q3. Group PS-C — Margin sizing and consistency between sizing, reservation and placement (2 findings: PS-05, PS-09)
     What the audit found: a branch that would size from the broker's live margin exists but is not connected, so the fixed leverage
     table decides every size (batch 1, B6, left OPEN on which margin was meant); if it were connected, a zero or invalid margin would be
     treated as no leverage and there would be no upper limit. Separately, the size is worked out on the plain margin, while the capital

@@ -1,0 +1,113 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 3 DRAFT, REVISION 1 (PART PS: THE POSITION SIZER), WITH THE ANSWER SHEET
+Date: 07-Dec-2026, 17:38 IST (Revision 1 of the draft of 17:35 IST: your review of 07-Dec-2026, PASS WITH ONE REQUIRED CLARIFICATION;
+change report in section 4). From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 6 (part PS: records 6.3, handoffs 6.5, totals 6.6, questions
+6.8) and section 15 (a); the registers at 85f498f (batch 2 recorded; your post-push PASS of 07-Dec-2026); Document 04, section 4, step 8
+and section 5.5; the batch 2 rules as your reviews of 07-Dec-2026 settled them. The answer sheet is the separate file
+A09_STEP8_BATCH3_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt (sent with this draft, to save a round; nothing preselected).
+
+0. RULES FOR THIS BATCH (as batch 2)
+- Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
+  leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): not a V2 design decision; it
+  changes no legacy finding; no legacy behaviour becomes a new-system requirement automatically.
+- Neutral: no option preselected; your plain-English guide may give future-system considerations separately.
+- Scope: the 11 ISSUE records of part PS (AUDIT section 6.6): PS-01 to PS-07 and PS-09 to PS-12, in four groups (section 1). Rama may
+  answer a group as a whole or name any finding in it for a different treatment. PS-08, PS-13, PS-14, PS-15 and PS-29 are UNKNOWN / NOT
+  ESTABLISHED and receive no treatment; the 13 MATCH records are not put.
+- Composite records: a treatment applies only to a record's ISSUE component(s); it does not change a MATCH or UNKNOWN component, its
+  classification, or any OPEN history, intent, records or KNOWN DEFECT reading. Six of the 11 records have MATCH parts (PS-01, PS-02,
+  PS-04, PS-05, PS-07, PS-11; AUDIT section 6.6). Where Rama gives a sub-part its own treatment, the record names it exactly and says
+  that the other components are unchanged.
+- Treatment only: no new history, intent or records question. Already answered in batch 1, OPEN, and not re-asked: A09-Q-05 (PS-08's
+  UNKNOWN part; A09-17), A09-Q-06 (PS-05; A09-18), PS-R1 (PS-14; A09-28), PS-R2 (PS-04; A09-29), ISB-R2 (PS-13 point 5; A09-33);
+  A09-Q-04 was not put (settled by D-44, P1 and P5). Part FL's A09-Q-12 (A09-25) and part GA's A09-Q-14 (A09-27), cited by PS-09 and
+  PS-11, stay as recorded. A05-02 (cited by PS-07) stays OPEN and is not re-asked. No KNOWN DEFECT is given in part PS (considered and
+  not given in ten records; AUDIT section 6.6), and no contested reading attaches to it.
+- Earlier topics: each treatment concerns A09's side only; every earlier record named below keeps its classification, treatment and
+  status, unchanged and not reopened.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT
+  ESTABLISHED). Severity words below are the AUDIT's.
+
+1. THE FOUR TREATMENT GROUPS (one treatment question per group)
+
+Group PS-A — The sizer's texts and its telemetry description (2 findings: PS-01, PS-02)
+  - PS-01 (minor; with MATCH parts): code-carried descriptions in the sizer that its code does not match: the five-value constraint
+    list, "eight return sites", the docstring formula and its "Raises" text, "no I/O" and "no side effects", PS1's "no broker calls",
+    FIX-066's premise, M-C6's "2 lots" example, BUG-NI17's reachability figures and "None of these can ENLARGE a position". No effect
+    on behaviour at the committed values; a reader would be misled.
+  - PS-02 (minor; with a MATCH part): the registry's `sizer.risk_bind` entry says the risk term "cannot bind for any legal config" and
+    "acted>0 = the algebra changed", while at every committed stop percentage the counter can increment only on a zero-size failure,
+    and legal configurations exist in which the risk rung bounds a size. No effect on sizing; whether any increment occurred is
+    UNKNOWN / NOT ESTABLISHED.
+  Earlier items: PS-02's registry text is A02's file and A15's mechanism at the interface (as the A08 AUDIT assigned them, VO-29);
+  PS-14 (UNKNOWN; A09-28) stays OPEN and untreated.
+  Question: treatment for group PS-A? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PS-B — The sizer's guards, limits and unchecked inputs (4 findings: PS-03, PS-04, PS-10, PS-12)
+  - PS-03 (minor, latent): the tick guard is a strict float comparison with no tolerance, so a stop exactly one tick from the entry can
+    be computed as below 0.05 and rejected as `INVALID_SL_DISTANCE`, against FIX-041's "sub-tick" purpose.
+  - PS-04 (no severity word: its occurrence depends on the production capital, UNKNOWN / NOT ESTABLISHED; with a MATCH part): the
+    quantity guard tests the risk quantity alone, before the minimum, so from a total capital of about Rs 50,000 it rejects signals whose
+    ordered quantity, bounded by the concentration rung, would be far below the cap; the ordering itself is a MATCH part with a recorded
+    conflict.
+  - PS-10 (latent): inputs that neither the sizer nor the loader guards: the tier weights are bare floats (above 1.0 enlarges the size;
+    negative skips the trade with a WARNING; NaN raises); `min_tick_size` and `max_single_order_qty` have no range check;
+    `perf_weight` and `entry_offset_pct` are not checked; `score_tier` defaults silently to "MEDIUM". None at the committed values.
+  - PS-12 (minor): the FIX-041 limits come from constructor defaults: the two `position_sizing` keys are required and committed, but
+    `main.py` passes neither, so the guards use 0.05 and 10000 from the constructor (equal to the committed values).
+  Earlier items: PS-04's intent question, A09-29 (PS-R2), stays OPEN and is not re-asked. PS-12 is A09's side of A02 K-08 (A02 batch
+  T5, group G1), unchanged and not reopened.
+  Question: treatment for group PS-B? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PS-C — Margin sizing and consistency between sizing, reservation and placement (2 findings: PS-05, PS-09)
+  - PS-05 (latent; with a MATCH part): the live-margin branch (FIX-072) is not wired, so the static leverage map decides every size,
+    while the sources conflict on which margin sizing should use; wired, the branch would turn a 0.0, negative or NaN margin into a
+    leverage of 1.0, accept any large leverage, count before checking, keep a live value on its except path, and size on a leverage that
+    the reservation and the risk engine do not use.
+  - PS-09 (no severity word for the buffer case at the committed values; with latent parts): the capital rung divides the availability
+    by the unbuffered margin per share while `reserve` adds the 5 % SL-M buffer, so a size the capital rung allows can fail at
+    reservation; on the gate path the placer may place a BUY up to Rs 2.00 above the sized and reserved price, and FIX-066's offset
+    parameter, meant for such a gap, is never passed.
+  Earlier items: PS-05's intent question, A09-18 (A09-Q-06), stays OPEN and is not re-asked; PS-05 bears on A04 CS-07 (A04 treatment
+  group TG18) and A04 RD-10 (A04 treatment group TG15), and on A04 RD-27 (not an A04 register entry); part FL's A09-25 (A09-Q-12, the
+  buffer itself) stays as recorded. Unchanged and not reopened.
+  Question: treatment for group PS-C? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group PS-D — What the sizer reports, its silent paths and its inert elements (3 findings: PS-06, PS-07, PS-11)
+  - PS-06 (minor; with a latent part): when the tier weight lowers the size, the result and the stored `binding_constraint` still name
+    the rung that bound the raw quantity, while M16 listed "TIER" among "what bound the qty"; the `trades` row keeps no raw or tiered
+    quantity; one tier weight under three keys; `risk_amount` read by no code; one name in two cases in two stores; in mode OFF the
+    `BELOW_MIN` reason always names the flat value.
+  - PS-07 (minor; with a MATCH part): a symbol missing from the instrument cache keeps the passed lot size 1 with no log
+    (`except Exception: pass`), against SPEC's "fail fast, no silent" principle, while the IC7 comment states the silent default; the
+    zero exits, `REJECTED_LOT_SKEW` and `BELOW_MIN` log nothing in the sizer; `REJECTED_LOT_SKEW` alone carries the status prefix.
+  - PS-11 (minor; with MATCH parts): inert or unused elements in the `main.py` build: the FIX-066 offset parameter (never passed), the
+    COVER_ORDER and BRACKET_ORDER routes and their leverage values, the performance weight (always 1.0), the flat mode (off at the
+    committed files) and an unused `field` import.
+  Earlier items: PS-06 bears on A07 QS-05 (A07 batch 4, T1); PS-07 bears on A05 IN-09 (UNKNOWN / NOT ESTABLISHED, no treatment) and
+  A05-02 (OPEN, not re-asked), and on A06 EV-07 (A06 treatment group TG9) for the status writer; PS-11 bears on A02 K-06 (A02 batch T5,
+  group G2) and A02 K-09 (A02 batch T5, group G1); part GA's A09-27 (A09-Q-14, the performance weighting) stays as recorded. Unchanged
+  and not reopened.
+  Question: treatment for group PS-D? T1 / T2 / T3 (or name a finding to treat differently).
+
+2. RECORDING (as batch 2; nothing written before Rama's answers and the read-back)
+- Audit Findings Register, A09 section, "A09 treatment decisions": the batch 3 paragraph and one entry per group (Rama's choice; any
+  accepted consideration quoted verbatim from your guide); the 11 PS ISSUE rows: "Raised with Rama" adds the batch 3 date, group and
+  read-back (replacing "Not yet raised ..." or a batch-1 cell's closing "; treatment not yet raised"), "Treatment" the group and choice,
+  "Status" AGREED for T1 or T2 once the read-back is confirmed, OPEN QUESTION for T3; the other 54 pending ISSUE rows' treatment cell
+  becomes exactly "pending (step 8, batches 4 to 8)"; the UNKNOWN / NOT ESTABLISHED rows unchanged.
+- Open Issues Register: for T3, a new entry per group (from A09-42), unless an existing entry already records that exact unresolved
+  treatment question (cross-referenced or updated, no duplicate); T1 and T2 need no entry unless a separate unresolved issue remains;
+  the 41 existing A09 entries unchanged.
+- Topic Completion Register, A09: "Issues raised with Rama" and "Open issues" brought up to date; the AUDIT field's closing sentence
+  becomes "(batches 1 to 3 recorded)"; A09 stays IN PROGRESS.
+- Flow: your review of this draft and the sheet -> your plain-English guide -> Rama's answers -> Claude's read-back -> exact register
+  diff -> your review -> Rama's one approval -> commit and push -> your post-push check.
+
+3. POINTS FROM THE FIRST VERSION, AS RESOLVED BY YOUR REVIEW
+- P1 (grouping): four groups kept; PS-09 stays with PS-05, its price-gap component kept visible in the group's description.
+- P2 (the AUDIT field's wording): "(batches 1 to 3 recorded)" applies only when batch 3 has been discussed, read back, confirmed and
+  recorded; until that register update the existing wording stands.
+
+4. CHANGE REPORT (Revision 1 against the draft of 17:35 IST)
+- Group PS-C renamed "Margin sizing and consistency between sizing, reservation and placement" in this draft and in the answer sheet (your required clarification); nothing else changed in either file.

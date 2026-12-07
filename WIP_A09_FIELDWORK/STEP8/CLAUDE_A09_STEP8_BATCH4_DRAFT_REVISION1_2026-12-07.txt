@@ -1,0 +1,119 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 4 DRAFT, REVISION 1 (PART RE: THE RISK ENGINE AND ITS RULES), WITH THE ANSWER
+SHEET
+Date: 07-Dec-2026, 18:22 IST (Revision 1 of the draft of 18:15 IST: your review of 07-Dec-2026, PASS WITH MINOR CLARIFICATIONS TO
+THE ANSWER SHEET; change report in section 4). From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 7 (part RE: records 7.3, totals 7.6, questions 7.8) and
+section 15 (a); the registers at 0ef8d96 (batch 3 recorded; your post-push PASS of 07-Dec-2026); Document 04, section 4, step 8 and
+section 5.5; the rules your reviews of batches 2 and 3 settled. The answer sheet is the separate file
+A09_STEP8_BATCH4_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt (sent with this draft; nothing preselected).
+
+0. RULES FOR THIS BATCH (as batches 2 and 3)
+- Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
+  leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): not a V2 design decision; it
+  changes no legacy finding; no legacy behaviour becomes a new-system requirement automatically.
+- Neutral: no option preselected; your plain-English guide may give future-system suggestions separately.
+- Scope: the 11 ISSUE records of part RE (AUDIT section 7.6): RE-01, RE-02, RE-03, RE-04, RE-06, RE-07, RE-08, RE-10, RE-11, RE-15 and
+  RE-28, in five groups (section 1). Rama may answer a group as a whole or name any finding in it for a different treatment. RE-05, RE-09,
+  RE-12, RE-13 and RE-14 are UNKNOWN / NOT ESTABLISHED and receive no treatment; the 15 MATCH records are not put (RE-16 among them, a
+  MATCH at A09's side since Revision 1).
+- Composite records: a treatment applies only to a record's ISSUE component(s); it does not change a MATCH, UNKNOWN or latent component,
+  its classification, or any OPEN history, intent, records or KNOWN DEFECT reading. Where Rama gives a sub-part its own treatment, the
+  record names it exactly and says that the other components are unchanged.
+- Treatment only: no new history, intent or records question. Already answered in batch 1, OPEN, and not re-asked: the KNOWN DEFECT
+  readings of RE-03 (A09-04), RE-04 (A09-05), RE-15 (A09-06) and RE-28 (A09-07), and RE-02's (through A09-19); A09-Q-07 (RE-02;
+  A09-19); A09-Q-08 in two parts (RE-23, a MATCH; RE-07; A09-20, A09-21); ISB-R4 (a) (RE-02, the cap's value; A09-35). A treatment
+  decides none of those readings: they stay OPEN until the RECONCILED TOPIC RECORD, and no KNOWN DEFECT is given. Also not re-asked:
+  A06 ET-05's direction rule (OPEN as A06 records it), A03-32's history and A03-33 (b) and (d).
+- Earlier topics: each treatment concerns A09's side only; every earlier record named below keeps its classification, treatment and
+  status, unchanged and not reopened.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT
+  ESTABLISHED). Severity words below are the AUDIT's ("not established" where the AUDIT gives none).
+
+1. THE FIVE TREATMENT GROUPS (one treatment question per group)
+
+Group RE-A — The engine's texts, silent defaults and unchecked inputs (2 findings: RE-01, RE-08)
+  - RE-01 (minor, with MATCH parts; point 17 without a severity word): code-carried descriptions of the engine and the two rules that
+    their code does not match (RE2's `risk_amount`, RE3's constructor, RE4's signature, "takes NO defaults", "stateless", "No side
+    effects", check 4's and check 7's headers, M17's snapshot and log claims, the rule's "COMPLETED" label, check 10's reason, RUL's
+    "gate 2 unreachable", and others); no effect on behaviour at the committed values; a reader would be misled.
+  - RE-08 (latent, with MATCH parts): a deleted switch key loads its schema default silently (the symbol-direction rule off, against the
+    committed `true`); a mode string other than the two exact ones is coerced to "observe" with no log; an absent
+    `count_live_reservations` gives 0 with no log while the sector hardening degrades "LOUDLY"; the per-strategy cap has no validator;
+    none in effect at the committed files.
+  Earlier items: RE-08 is A09's side of A02 L-42 (not an A02 register entry) and bears on A02 L-11 (A02 batch T1, group G3); unchanged.
+  Question: treatment for group RE-A? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group RE-B — Which positions the caps count: the two books and the "active" set (2 findings: RE-02, RE-11)
+  - RE-02 (not established; with MATCH parts and a latent part): an intraday entry counts every position, reservation and entry of both
+    books against the global caps, while a delivery entry sees only its own delivery caps, so 5 to 8 positions can be open and 10 to 15
+    entries made in a day by arrival order; the sources conflict (a "PORTFOLIO-wide cap"; q6's per-pipeline model with "The one DEFERRED
+    gap"; the engine's "INTENTIONAL asymmetric coupling") and the code resolves them toward the last; no check keeps a delivery cap
+    tighter than its twin.
+  - RE-11 (not established; with a MATCH part): an EXITING trade is in no reservation term and outside the "active" set, so check 4,
+    check 8, checks 9 and 10 and the per-strategy cap do not count it while check 5 and the symbol-direction rule do, against the "no
+    overlap and no gap" partition; a PENDING trade's reservation depends on its route.
+  Earlier items: RE-02's intent question and KNOWN DEFECT reading, A09-19 (A09-Q-07), and its cap value, A09-35 (ISB-R4 (a)), stay
+  OPEN and are not re-asked. RE-11 is A09's side of A03 P-07 (A03 treatment group TG5); A03-32's history stays OPEN, not re-asked.
+  Unchanged and not reopened.
+  Question: treatment for group RE-B? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group RE-C — Entries in flight: what the caps and the per-symbol checks can see (4 findings: RE-03, RE-04, RE-15, RE-28)
+  - RE-03 (not established): the delivery branches of checks 4 and 5 read database rows only, with no live-reservation term and an
+    inner join on the ENTRY order row written after the broker answers, so two delivery entries admitted close together can both pass a
+    delivery cap; FIX-185 and Bug B closed this window for the intraday branches only.
+  - RE-04 (not established; with an UNKNOWN part): the per-symbol checks inside the lock (check 9, check 10 and the symbol-direction rule)
+    read trade rows only, so a same-symbol entry that has reserved but not yet written its trade row is invisible to them; whether such
+    entries can reach the lock is A06's to establish (UNKNOWN part, untreated).
+  - RE-15 (not established): check 4's legacy total counts an entry twice while it is being placed, so the candidate for the final slot,
+    which FIX-181 admits, is refused during another entry's placement.
+  - RE-28 (no severity word; with MATCH parts): the composite figures of checks 4, 5 and 8 and of the H-7 cap take the maximum of the
+    database floor and the composite, so a reservation-less PENDING_FILL row and an unplaced reservation present at once are counted once
+    between them, against the "no overlap and no gap" partitions; the case arises at the committed values.
+  Earlier items: the KNOWN DEFECT readings of RE-03 (A09-04), RE-04 (A09-05), RE-15 (A09-06) and RE-28 (A09-07) stay OPEN and are not
+  decided by this treatment. RE-03 bears on A03 P-22 and RE-28 on A03 P-13 (UNKNOWN / NOT ESTABLISHED, no treatment) and A03-33 (d)
+  (OPEN); RE-04 is A09's side of A07 RP-14 and A06 EV-11 (A06 treatment group TG6) and cites A04 PR-10 (A04 treatment group TG25) as
+  context. Unchanged and not reopened.
+  Question: treatment for group RE-C? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group RE-D — The capital and sector checks' margin bases (2 findings: RE-06, RE-07)
+  - RE-06 (no admission effect; with a MATCH part): check 3 (CAPITAL) passes an entry whose bucket covers the sizer's margin but not the
+    margin plus the 5 % SL-M buffer that the reservation in the same lock needs, so such an entry is refused as `RESERVE_FAILED` after
+    checks 4 to 10 have run, not as `REJECTED_CAPITAL`.
+  - RE-07 (minor; with MATCH parts and a latent part): check 8's sector figure sums margins in two rupee bases (live reservations with the
+    5 % buffer, trade rows and the candidate without it); its observe-mode WARNING sets a figure without reservations beside one with
+    them; at the committed sizing the 0.40 threshold can be crossed only with nearly every slot in one sector.
+  Earlier items: A09-21 (A09-Q-08, second part; RE-07) and A09-20 (RE-23, the mode, a MATCH) stay OPEN and are not re-asked; RE-07 is
+  A09's side of A03 P-24; RE-06 relates to part PS's PS-09 (batch 3, A09-44, OPEN) and part FL's buffer (A09-25). Unchanged.
+  Question: treatment for group RE-D? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group RE-E — The symbol-direction rule against Ruling 2 (1 finding: RE-10)
+  - RE-10 (not established; with MATCH parts): the rule, on at the committed files, scoped per book and to the IST date of the entry's
+    creation, refuses a same-direction re-entry in the same book for the rest of the day after the symbol is flat, which Ruling 2 as the
+    legacy documents attribute it ("immediately becomes eligible again for every pipeline") contradicts; the legacy sources conflict on
+    the rule's state and the code keeps it on.
+  Earlier items: RE-10 is A09's side of A06 ET-05 (A06 treatment group TG12), whose intended rule stays OPEN as A06 records it and is not
+  re-asked; A03-33 (b) stays as recorded. Unchanged and not reopened.
+  Question: treatment for RE-10? T1 / T2 / T3.
+
+2. RECORDING (as batches 2 and 3; nothing written before Rama's answers and the read-back)
+- Audit Findings Register, A09 section, "A09 treatment decisions": the batch 4 paragraph and one entry per group; the 11 RE ISSUE rows:
+  "Raised with Rama" adds the batch 4 date, group and read-back, "Treatment" the group and choice, "Status" AGREED for T1 or T2 once the
+  read-back is confirmed, OPEN QUESTION for T3; the other 43 pending ISSUE rows' treatment cell becomes exactly "pending (step 8,
+  batches 5 to 8)"; earlier batch rows and the UNKNOWN / NOT ESTABLISHED rows unchanged.
+- Open Issues Register: for T3, a new entry per group (from A09-46), with no duplicate; T1 and T2 need no entry unless a separate
+  unresolved issue remains; the 45 existing A09 entries unchanged.
+- Topic Completion Register, A09: "Issues raised with Rama" and "Open issues" brought up to date; the AUDIT field's closing sentence
+  becomes "(batches 1 to 4 recorded)" only once batch 4 is recorded; A09 stays IN PROGRESS.
+- Flow: your review -> your guide -> Rama's answers -> Claude's read-back -> exact register diff -> your review -> Rama's one approval
+  -> commit and push -> your post-push check.
+
+3. POINT FROM THE FIRST VERSION, AS RESOLVED BY YOUR REVIEW
+- P1 (grouping): five groups accepted; no split or merge.
+
+4. CHANGE REPORT (Revision 1 against the draft of 18:15 IST)
+- This draft: only the header, section 3 and this section changed; the groups, findings, earlier items and recording rules unchanged.
+- Answer sheet (Revision 1): your four clarifications applied in your suggested words: Q3 (RE-C) distinguishes the double count while
+  an entry is being placed from the composite counts' single count of a reservation-less PENDING_FILL row and an unplaced
+  reservation; Q5 (RE-E) states the same book and the same IST date, the intended rule still OPEN under A06; Q2 (RE-B) names check 5
+  and the symbol-direction rule as still counting an EXITING trade (the excluded counts now also name the per-strategy cap, as the
+  AUDIT's RE-11 lists it); Q4 (RE-D) ties the example to RE-06 and names RE-07 as the separate sector-basis issue.

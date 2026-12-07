@@ -1,6 +1,6 @@
 A09 — STEP 8, BATCH 4: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART RE, THE RISK ENGINE AND ITS RULES
-Date: 07-Dec-2026, 18:18 IST. Prepared by Claude with the batch 4 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
-and its future-system suggestions.
+Date: 07-Dec-2026, 18:18 IST; Revision 1, 18:22 IST (four wording clarifications from ChatGPT's review of the same day: Q2, Q3, Q4,
+Q5). Prepared by Claude with the batch 4 draft. ChatGPT adds its own guide with examples and its future-system suggestions.
 
 HOW TO ANSWER
 - 5 questions, one per group of findings (11 findings in all). For each, write T1, T2 or T3, or your own words.
@@ -29,7 +29,8 @@ Q2. Group RE-B — Which positions the limits count: the two books and the "acti
     What the audit found: an intraday entry counts the positions of both books (intraday and delivery) against the overall limits, but a
     delivery entry counts only its own delivery limits, so how many positions can be open at once depends on which book's signals arrive
     first; the old texts disagree on which was meant (batch 1, B7 and B23, left OPEN). Separately, a trade that is in the middle of
-    exiting is left out of several counts (the open-position limit, the sector figure, the per-symbol checks) but kept in others.
+    exiting is left out of several counts (the open-position limit, the sector figure, the per-symbol checks and the per-strategy cap).
+    It is still counted by check 5 and by the symbol-direction rule, even though several other limits and checks exclude it.
     Example: with limits of 5 overall and 3 for delivery, if 3 delivery trades open first, intraday can add only 2 (5 in all); if 5
     intraday trades open first, delivery still sees 0 of its own and can add 3 (8 in all).
     Question: treatment for group RE-B?   T1 / T2 / T3   (or name a finding for a different choice)
@@ -37,9 +38,10 @@ Q2. Group RE-B — Which positions the limits count: the two books and the "acti
 
 Q3. Group RE-C — Orders still being placed: what the limits can see (4 findings: RE-03, RE-04, RE-15, RE-28)
     What the audit found: while an order is between "capital reserved" and "trade row written", some checks cannot see it: the delivery
-    limits count only finished rows, so two delivery entries close together can both pass; the one-trade-per-symbol checks cannot see a
-    same-symbol entry in that gap; the open-position count can count one entry twice and refuse the last free slot; and in another case
-    two such entries are counted as one. Your batch 1 answers on these (A5, A6, A7, A8) stay OPEN.
+    limits count only finished rows, so two delivery entries close together can both pass; and the one-trade-per-symbol checks cannot
+    see a same-symbol entry in that gap. Separately, the open-position total can count an entry twice while it is being placed, refusing
+    a free slot; and the composite counts can count a reservation-less PENDING_FILL row and an unplaced reservation only once between
+    them. Your batch 1 answers on these (A5, A6, A7, A8) stay OPEN.
     Example: the delivery limit is 3 and 2 delivery trades are open; two new delivery signals arrive a moment apart, both see 2, both
     pass, and 4 delivery trades open.
     Question: treatment for group RE-C?   T1 / T2 / T3   (or name a finding for a different choice)
@@ -51,16 +53,19 @@ Q4. Group RE-D — The capital and sector checks use different money figures (2 
     capital"); and the sector-concentration figure adds up amounts on two different bases (some with the 5 % buffer, some without), and
     its observe-mode warning prints two figures on different bases. The trade is refused either way; the label and the figures differ.
     Example (illustrative): Rs 10,000 is free and the entry's margin is Rs 9,800; the capital check passes, but the reservation needs
-    Rs 10,290 (with the 5 % buffer), so the entry is recorded as "reservation failed".
+    Rs 10,290 (with the 5 % buffer), so the entry is recorded as "reservation failed". This example illustrates RE-06. RE-07 is the
+    separate issue about the mixed margin bases used in the sector figure and its observe-mode warning.
     Question: treatment for group RE-D?   T1 / T2 / T3   (or name a finding for a different choice)
     Your answer: ____
 
 Q5. Group RE-E — The same-direction re-entry rule (1 finding: RE-10)
-    What the audit found: the rule that stops a second same-direction entry in a symbol on the same day is switched on, works per book,
-    and keeps a symbol blocked in that direction for the rest of the day even after the first trade has closed, while the legacy ruling
-    (as the old documents state it) says a flat symbol "immediately becomes eligible again"; the old texts disagree on whether the rule
-    should be on. The intended rule itself is an open question kept under A06 and is not asked again here.
-    Example: a LONG trade in a stock closes at 11:00; a new LONG signal for the same stock at 13:00 is refused for the rest of the day.
+    What the audit found: the rule that stops a second same-direction entry in the same symbol and the same book, on the same IST date as
+    the first entry, is switched on. It keeps that symbol/direction blocked in that book for the rest of that IST date, even after the
+    first trade has closed, while the legacy ruling (as the old documents state it) says a flat symbol "immediately becomes eligible
+    again"; the old texts disagree on whether the rule should be on. The intended rule itself is an open question kept under A06 and is
+    not asked again here.
+    Example: a LONG trade in a stock closes at 11:00 IST; a new LONG signal for the same stock in the same book at 13:00 IST on the same
+    date is refused for the rest of that date.
     Question: treatment for RE-10?   T1 / T2 / T3
     Your answer: ____
 

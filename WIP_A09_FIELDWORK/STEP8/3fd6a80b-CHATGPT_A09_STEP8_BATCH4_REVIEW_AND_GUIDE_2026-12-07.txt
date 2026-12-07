@@ -1,0 +1,132 @@
+A09 — STEP 8, BATCH 4 (PART RE: THE RISK ENGINE AND ITS RULES)
+CHATGPT INDEPENDENT REVIEW AND GUIDE FOR RAMA
+Date: 07-Dec-2026
+
+REVIEW RESULT
+PASS WITH MINOR CLARIFICATIONS TO THE ANSWER SHEET.
+The five-group structure and the 11-finding scope are acceptable. The draft may proceed after the answer-sheet wording points in section 2 are corrected. No treatment is selected or recommended for Rama.
+
+1. PROCEDURAL AND SCOPE REVIEW
+
+- The batch follows Document 04, section 4, step 8: raise the ISSUE findings with Rama and record his treatment or OPEN status.
+- The batch is treatment-only. It does not re-ask the history, intent or records questions answered OPEN in Batch 1.
+- The 11 ISSUE findings are allocated once across five groups:
+  RE-A: RE-01, RE-08 (2)
+  RE-B: RE-02, RE-11 (2)
+  RE-C: RE-03, RE-04, RE-15, RE-28 (4)
+  RE-D: RE-06, RE-07 (2)
+  RE-E: RE-10 (1)
+- RE-05, RE-09, RE-12, RE-13 and RE-14 are UNKNOWN / NOT ESTABLISHED and correctly receive no treatment.
+- Composite findings retain their MATCH, UNKNOWN and latent components. A treatment applies only to the ISSUE component(s).
+- Earlier-topic findings and open questions remain with their existing owners and statuses. The A06 question on the intended same-direction re-entry rule is not re-asked.
+- T1 is a Phase 2 input only; T2 does not carry the finding forward; T3 leaves the treatment OPEN. None is a V2 design decision or an instruction to change the legacy system.
+- The recording sequence is correct: ChatGPT review and guide; Rama's answers; Claude's exact read-back; Rama's confirmation; exact register diff; ChatGPT review; Rama's approval; commit/push; ChatGPT post-push verification.
+
+Current project position: A09 remains IN PROGRESS. Batches 1 to 3 have been recorded; batches 4 to 8 are the remaining treatment batches. This batch does not close A09.
+
+2. REQUIRED ANSWER-SHEET CLARIFICATIONS
+
+These are clarity corrections, not changes to the AUDIT findings or the proposed grouping.
+
+A. Q3 / RE-C — distinguish the four different counting behaviours.
+The current summary says that “in another case two such entries are counted as one.” That is too loose: RE-28 specifically concerns a reservation-less PENDING_FILL trade row and an unplaced reservation being present together and counted once between them in composite figures.
+
+Suggested replacement:
+“Separately, the open-position total can count an entry twice while it is being placed, refusing a free slot; and the composite counts can count a reservation-less PENDING_FILL row and an unplaced reservation only once between them.”
+
+B. Q5 / RE-E — preserve the scope and date basis.
+The AUDIT says the current rule is scoped per book and to the IST date of the entry's creation. The answer sheet says “same day” and “works per book” but does not make the IST date basis explicit.
+
+Suggested replacement:
+“The rule that stops a second same-direction entry in the same symbol and the same book, on the same IST date as the first entry, is switched on. It keeps that symbol/direction blocked in that book for the rest of that IST date, even after the first trade has closed.”
+
+Keep the separate statement that the intended rule remains OPEN under A06 and is not being asked again here.
+
+C. Q2 / RE-B — name the exception to exiting-trade counting.
+The answer sheet says an EXITING trade is excluded from several counts but kept in others. To avoid implying that it is treated uniformly, identify the key distinction.
+
+Suggested addition:
+“It is still counted by check 5 and by the symbol-direction rule, even though several other limits and checks exclude it.”
+
+D. Q4 / RE-D — tie the refusal example specifically to RE-06.
+The Rs 10,000 / Rs 9,800 / Rs 10,290 example illustrates the capital-check/reservation mismatch in RE-06. It should not read as though RE-07's sector calculation itself necessarily refuses that trade.
+
+Suggested addition after the example:
+“This example illustrates RE-06. RE-07 is the separate issue about the mixed margin bases used in the sector figure and its observe-mode warning.”
+
+3. REVIEW OF THE FIVE GROUPS
+
+RE-A — RE-01 and RE-08
+Grouping is acceptable: both concern the reliability of the risk engine's own contracts/descriptions and settings validation/default behaviour. The answer-sheet example is useful. It correctly states that the cited silent fallbacks are not in effect at the committed settings.
+
+Phase 2 consideration (not a design decision):
+Consider explicit validation of required settings, allowed mode values and numeric ranges; make missing or invalid safety-critical settings visible and fail safely rather than silently changing behaviour. Align code-facing descriptions with the actual interface and outputs.
+
+Illustrative example:
+If a required mode is misspelled, the system should make the configuration problem unmistakable rather than silently behaving as though observe mode had been selected.
+
+RE-B — RE-02 and RE-11
+Grouping is acceptable: both concern which positions and lifecycle states are included in the capacity/limit calculations. The arrival-order example communicates the asymmetric book behaviour. The answer sheet should retain the distinction between EXITING trades excluded from some checks and included in others.
+
+Phase 2 consideration:
+Define and document one consistent position/reservation lifecycle model for limit counting. Clarify which states count toward global limits, per-book limits, sector concentration and per-symbol restrictions. Ensure the result does not depend unexpectedly on which book's signals arrive first.
+
+Illustrative example:
+With an overall limit of 5 and a delivery limit of 3, the example shows that delivery-first and intraday-first arrival sequences can produce different total open-position counts. The future-system discussion should decide the intended limit semantics explicitly rather than inherit this asymmetry.
+
+RE-C — RE-03, RE-04, RE-15 and RE-28
+Grouping is acceptable: these findings concern visibility and arithmetic of entries while placement and reservation state are changing. The answer-sheet wording needs the RE-28 clarification in section 2A so it does not collapse distinct behaviours into “two entries counted as one”.
+
+Phase 2 consideration:
+Examine a single, consistent admission/counting model that accounts for in-flight orders, live reservations, PENDING_FILL states and persisted trade rows. Consider atomic admission/reservation handling and idempotent counting so concurrent signals cannot both pass a cap, an entry is not counted twice, and a reservation plus its corresponding row is neither omitted nor double-counted. The precise design belongs to Phase 2.
+
+Illustrative examples:
+- Delivery limit 3, with 2 already open: two closely spaced signals both see 2 and pass, resulting in 4.
+- Separately, a placement in progress can temporarily cause a count to include one entry twice and reject a genuinely available final slot.
+- Separately again, a reservation-less PENDING_FILL row and an unplaced reservation can coexist and be counted only once in composite figures.
+
+RE-D — RE-06 and RE-07
+Grouping is acceptable: both concern monetary bases used by risk/capital checks. The example correctly demonstrates that a check can pass on plain margin while the later reservation requires margin plus a 5% SL-M buffer. Keep that example tied to RE-06; RE-07 is the separate sector aggregation/warning basis issue.
+
+Phase 2 consideration:
+Use clearly defined and consistently applied monetary bases across sizing, capital eligibility, reservation, sector concentration and reporting. Make any required buffer treatment explicit and consistent, and ensure rejection reasons and displayed figures explain the actual check that failed.
+
+Illustrative example:
+Free capital Rs 10,000; margin Rs 9,800; reservation with 5% buffer Rs 10,290. The plain-margin check passes, but the buffered reservation cannot be made. The point is the mismatch between the two checks and their recorded reason, not a proposal to retain or remove the buffer.
+
+RE-E — RE-10
+Keeping this finding separate is correct because the intended same-direction re-entry rule remains an OPEN question under A06. The treatment question here must not decide that A06 intent question. The answer-sheet example is understandable, but should state “same book” and “same IST date” as noted above.
+
+Phase 2 consideration:
+Resolve the A06 intent question through its own process. In Phase 2, define the re-entry rule explicitly, including symbol, direction, book/product scope, trading-day boundary/time zone, and whether a closed/flat position becomes eligible again. Do not assume either the current legacy implementation or the conflicting legacy ruling is the new-system rule.
+
+Illustrative example:
+A LONG trade closes at 11:00 IST. A later LONG signal in the same symbol and same book on the same IST date is refused by the current legacy rule. This illustrates what the audited code does; it does not settle what V2 should do.
+
+4. POINT P1 — GROUPING REVIEW
+
+ChatGPT agrees with the proposed five-group structure.
+
+- RE-A groups documentation/contract mismatches with silent defaults and unchecked settings.
+- RE-B groups book-level capacity semantics with lifecycle-state counting.
+- RE-C groups in-flight visibility and count composition.
+- RE-D groups inconsistent monetary bases in capital and sector checks.
+- RE-E remains separate because its intended rule is an OPEN A06 question and must not be resolved by this treatment discussion.
+
+No split or merge is required. This is a review of the presentation structure only; Rama remains the decision owner for every treatment.
+
+5. NO TREATMENT RECOMMENDATION
+
+No T1, T2 or T3 choice is recommended or preselected. The guide above explains why each issue may matter to a future system; it must not steer Rama into accepting a particular treatment. Rama may choose one treatment for a whole group or give a different treatment for a named finding, as the answer sheet allows.
+
+6. FINAL DISPOSITION
+
+- Draft: PASS, subject to the four answer-sheet clarity edits in section 2.
+- Grouping P1: ACCEPTABLE.
+- Finding scope and count: 11 ISSUE findings in five groups; five UNKNOWN / NOT ESTABLISHED findings correctly excluded from treatment.
+- New history/intent/records questions: none.
+- Treatment choices: none selected.
+- A09: remains IN PROGRESS.
+- No repository or register change is authorised by this review.
+
+Claude should apply only the answer-sheet wording clarifications, return the revised draft and answer sheet for a final quick check, and wait for Rama's answers. Nothing is to be written to the registers until Rama answers and confirms Claude's exact read-back.

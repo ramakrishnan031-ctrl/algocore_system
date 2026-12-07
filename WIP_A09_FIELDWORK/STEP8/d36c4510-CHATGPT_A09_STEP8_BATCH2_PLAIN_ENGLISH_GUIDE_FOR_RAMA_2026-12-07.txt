@@ -1,0 +1,163 @@
+A09 — STEP 8, BATCH 2
+CHATGPT PLAIN-ENGLISH GUIDE FOR RAMA
+Part PD — Price derivation and price math
+Date: 07-Dec-2026
+
+PURPOSE
+This guide explains the five groups in Claude's neutral answer sheet in
+plain English. It gives examples and separates possible future-system
+considerations from decisions about the legacy findings.
+
+No T1, T2 or T3 choice is recommended or preselected. Rama decides each
+treatment. A future-system consideration becomes a Phase 2 input only if
+Rama explicitly accepts it. It is not a V2 requirement or design decision.
+
+HOW TO CHOOSE
+- T1: agree with the finding and carry it forward as an input for Phase 2.
+- T2: agree with the finding, but do not carry it forward.
+- T3: leave the treatment OPEN. It remains traceable as an open issue.
+You may choose for a whole group, or specify a different choice for an
+individual finding. For PD-11, you may choose separately for part (i) and
+part (ii).
+
+Q1 — PD-A: PRICE HELPERS AT EXTREME VALUES
+Findings: PD-03, PD-04, PD-05, PD-06 and PD-07.
+
+In plain English:
+These are small functions used to round prices, calculate stop/exit prices
+and clamp exit prices to a price band. The audit found edge cases where
+inputs are not fully checked, a calculated sell price can become zero, or
+the clamp's claimed safe zone can fail in a narrow band. It also found a
+difference between what a code note promises and what the code can enforce.
+
+Example:
+If a stock's exchange band is Rs 100 to Rs 103, the band is narrow enough
+for the clamp's internal safety edges to cross. The returned value can be
+inside the exchange band but outside the helper's stated safe zone. This
+illustrates the difference between being within the exchange band and
+being within the helper's own safe range.
+
+Possible Phase 2 consideration (not a requirement):
+Whether price helpers should have explicit, validated input contracts for
+rounding modes, offsets, buffers, ticks and band limits, and how they
+should signal an unusable or non-positive result. No particular validation
+scheme or implementation is decided here.
+
+Q2 — PD-B: ONE AUTHORITATIVE PRICE FORMULA AND THE DEFAULT TICK
+Findings: PD-01 and PD-02.
+
+In plain English:
+The price-math module describes itself as the single source of truth, but
+other live code paths calculate the prices used to size, reserve and place
+trades using their own copies. The baseline copies produce the same values,
+but a future change to only one copy could make them disagree. Separately,
+a default tick intended for paths without an instrument cache is also used
+on live exit paths; the broker adapter re-snaps submitted prices to the
+instrument's actual tick.
+
+Example:
+For an entry of Rs 500 and a 1% stop, two formula copies both produce
+Rs 495 today. If one copy later changes and the other does not, the trade
+could be sized or placed using a different price.
+
+Possible Phase 2 consideration (not a requirement):
+Whether each pricing responsibility should have one clearly authoritative
+definition, or whether any duplicated calculations should have explicit
+consistency controls; and how the correct instrument tick should be
+identified at each point. No architecture or implementation is decided.
+
+Q3 — PD-C: SIGNAL-TIME STOP/TARGET AND RETEST PRICING
+Findings: PD-08, PD-09, PD-10 and PD-12.
+
+In plain English:
+The audit found incomplete rejection documentation and edge-case checks
+around stop and target calculations. A target-distance check does not
+always establish that the target is on the profit side. The target derived
+when the signal arrives can later be replaced by a target recalculated
+from the actual fill. The legacy sources do not agree on which target was
+meant to govern. A separate retest path is switched off in the committed
+configuration, but its code has unchecked inputs and silent fallback
+behaviour.
+
+Example:
+Entry at signal time Rs 500, stop Rs 495 and reward-to-risk 1.5 gives a
+signal-time target of Rs 507.50. If the actual fill is Rs 501 and the stop
+remains Rs 495, recalculation at the fill gives Rs 510.00. The difference
+is Rs 2.50, which is 2.5 times the Rs 1 entry slippage. This illustrates
+why the choice of target basis matters; it does not decide which basis was
+intended.
+
+Possible Phase 2 consideration (not a requirement):
+Whether the future system should define one explicit target basis and
+calculation lifecycle, clearly define units and bounds for stop/target
+inputs, and validate that a target is on the intended side of entry.
+The legacy intent conflict remains OPEN; this guide does not resolve it.
+
+Q4 — PD-D: LIVE-PRICE REFRESH BEFORE SIZING
+Finding: PD-11, ISSUE components only.
+
+In plain English:
+For six enabled pullback strategies, the expected live-price refresh is
+skipped because the code relies on an entry-gate behaviour that is not
+actually present. As a result, sizing and reservation use the older
+trigger price. A second issue is that the refresh does not repeat the
+circuit-proximity check on the fresh price, although the retained answer
+from Rama says that this relevant check was meant to be repeated.
+
+Example:
+A pullback signal is triggered at Rs 500. By the time the order is being
+prepared, the live price is Rs 504. The audited path sizes and reserves
+using Rs 500 rather than re-anchoring to Rs 504.
+
+Important scope boundary:
+This treatment question applies only to PD-11 part (i), the skipped
+re-anchor on the unmet premise, and part (ii), the missing circuit-
+proximity re-check. The MATCH parts and the UNKNOWN part (whether a
+deviation bound or quote-age test was intended) are not treated here.
+Batch-1 questions A09-02, A09-24 and A09-36 remain OPEN and are not
+answered by a treatment choice.
+
+Possible Phase 2 consideration (not a requirement):
+Whether the future system should define when a quote must be refreshed
+before sizing/reservation and exactly which checks must be repeated on
+that fresh quote. The unknown intent about deviation bounds and quote age
+must remain unresolved unless separately established.
+
+Q5 — PD-E: INVALID NUMBERS, SIDE TEXT AND REJECTION NAME
+Findings: PD-14, PD-15 and PD-30.
+
+In plain English:
+The audit found that non-finite values such as NaN or infinity are not
+consistently rejected by the price functions; an invalid signal can proceed
+farther and end as placement failure instead of being rejected at the
+price-validation stage. A side value other than the recognised LONG/BUY
+forms can be treated as SHORT without an explicit validation. A rejection
+name also receives the REJECTED_ prefix twice.
+
+Example:
+If a side value is mistyped as "LNOG", the audited helper path treats it
+as a short-side value rather than rejecting the unknown text.
+
+Possible Phase 2 consideration (not a requirement):
+Whether the future system should validate finite, usable prices and
+recognised side values at a clear boundary, and use one consistent
+rejection-status naming convention. No validation design or error model
+is selected here.
+
+IMPORTANT BOUNDARIES
+- PD-13 and PD-16 are UNKNOWN / NOT ESTABLISHED and receive no treatment.
+- MATCH components are not part of these treatment questions.
+- The batch-1 answers/readings A09-01 to A09-36 remain as recorded; this
+  batch does not reopen or decide them.
+- PD-11's MATCH and UNKNOWN components remain unchanged.
+- The A09 audit findings, classifications, severity words, latent labels
+  and counts are not changed by treatment.
+- Earlier topics' decisions and records remain unchanged.
+- No legacy code is repaired, tuned, run or tested.
+- No V2 design decision is made by selecting T1.
+
+AFTER RAMA ANSWERS
+Claude should read back each choice and any different choice for an
+individual finding or PD-11 subpart. Rama confirms the read-back before
+any register is changed. T3 treatment remains OPEN and must be traceable
+in the Open Issues Register without duplicating an existing entry.

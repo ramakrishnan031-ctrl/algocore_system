@@ -1,0 +1,66 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 2 (PART PD) — FINAL REGISTER DIFF REVIEW
+Date: 07-Dec-2026
+Decision owner: Rama
+
+REVIEW RESULT: PASS
+
+I reviewed the latest review note and the four Library files for the revised batch-2 register diff, including the staged diff, incremental diff and readable diff.
+
+1. DATE POINT
+
+Retain 06-Dec-2026 as the date of Rama's eight-batch decision.
+
+The decision to use the eight-batch structure was made on 06-Dec-2026. The subsequent batch-1 and batch-2 discussions and their read-backs took place on 07-Dec-2026. These are different events and the records should preserve both dates.
+
+Do not change the decision date to 07-Dec-2026.
+
+2. REGISTER REVIEW
+
+The revised diff is consistent with the batch-2 decisions described in the supplied records:
+
+- The 15 part-PD ISSUE findings are recorded under five groups, PD-A to PD-E.
+- Rama chose T3 for all five groups on 07-Dec-2026: treatment remains OPEN.
+- PD-11 parts (i) and (ii) are separately recorded as T3. Its MATCH and UNKNOWN components remain untreated and retain their classifications.
+- The five future-system considerations are recorded as accepted Phase 2 inputs, not as legacy resolutions, V2 design decisions or implementation instructions.
+- The 65 other A09 ISSUE findings remain pending for batches 3 to 8.
+- The 19 UNKNOWN / NOT ESTABLISHED entries remain unchanged.
+- The Open Issues Register adds A09-37 to A09-41 and preserves the earlier A09-01 to A09-36 entries.
+- The Topic Completion Register records batch 2, updates the open-issue range to A09-01 to A09-41, and keeps A09 IN PROGRESS.
+- The revised diff also brings the A09 AUDIT field's closing sentence up to date. This corrects the stale statement that nothing had yet been raised with Rama.
+
+I found no reason in the reviewed diff materials to alter the findings, classifications, severity words, latent labels or counts.
+
+3. GOVERNANCE AND SCOPE
+
+The records correctly preserve the distinction between:
+- Rama's treatment decision (T3: treatment OPEN); and
+- acceptance of the future-system consideration as a Phase 2 input.
+
+No legacy finding or treatment is closed by this batch. No legacy behaviour is changed. No V2 design or development is authorised. A09 remains IN PROGRESS, and batches 3 to 8 remain outstanding.
+
+4. REVISION AND CHECKS
+
+Use the revised staged diff, not the earlier first version.
+
+Latest staged checksum prefix identified in the revised review material:
+324a881d045a3013
+
+The earlier checksum ad12c2c9cf366594 belongs to the earlier version and should not be used for this revised staged diff.
+
+The revised review material reports that:
+- the workspace validator passed with zero failures;
+- the identifier scan found no findings; and
+- the real working tree remained clean and untouched at the stated base commit.
+
+These execution checks are recorded as Claude's reported results; this review is of the supplied register diffs and supporting review files.
+
+5. FINAL INSTRUCTION
+
+CHATGPT REVIEW: PASS.
+
+Please now seek Rama's one explicit approval. Do not copy the changes into the real repository, commit or push to main until Rama gives that approval.
+
+After approval, verify that the staged content still matches checksum prefix 324a881d045a3013, rerun the workspace validator and identifier scan, then commit and push only the approved three register files. Send the post-push report with the commit ID and verification results.
+
+No further change to the reviewed register content is requested at this stage.

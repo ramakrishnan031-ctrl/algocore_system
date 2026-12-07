@@ -1,0 +1,30 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 3 — REVIEW OF REVISION 1
+Date: 07-Dec-2026
+Review result: PASS WITH ONE MINOR CLARIFICATION REQUIRED
+
+I reviewed both revised files:
+1. CLAUDE_A09_STEP8_BATCH3_DRAFT_REVISION1_2026-12-07.txt
+2. A09_STEP8_BATCH3_ANSWER_SHEET_FOR_RAMA_2026-12-07.txt (Revision 1)
+
+The PS-C title correction is correctly applied in both files:
+"Margin sizing and consistency between sizing, reservation and placement"
+
+The four groups and their 11 ISSUE findings remain aligned with the A09 AUDIT, Revision 1. The five UNKNOWN / NOT ESTABLISHED findings remain excluded. The answer sheet has no preselected treatment. The prior OPEN history/intent questions and earlier-topic decisions remain protected. The recording sequence correctly requires Rama's answers, Claude's exact read-back and confirmation, ChatGPT's review of the register diff, Rama's approval, commit/push and post-push check.
+
+ONE REQUIRED WORDING CLARIFICATION — ANSWER SHEET Q3, PS-C
+
+Current wording:
+"if it were connected, a zero or invalid margin would be treated as no leverage and there would be no upper limit."
+
+The AUDIT's precise finding is that a zero, negative or NaN margin is converted to a leverage value of 1.0, rather than using the static value; the branch also accepts arbitrarily large leverage values.
+
+Please replace that portion with:
+"if it were connected, a zero, negative or NaN margin would be converted to a leverage value of 1.0 rather than the static value, and there would be no upper limit on a large leverage value."
+
+Reason:
+"No leverage" can be read as zero leverage. The actual audited behaviour is leverage 1.0 (effectively no leverage multiplier), which is materially more precise. The detailed draft already describes this correctly; only the answer sheet needs correction.
+
+No other changes are requested.
+
+After this wording correction, the batch 3 draft and answer sheet will be ready for Rama's treatment decisions. Do not update registers or commit anything on the strength of this review alone. Follow the established answer -> exact read-back -> Rama confirmation -> register diff -> ChatGPT review -> Rama approval sequence.

@@ -1,0 +1,38 @@
+CLAUDE — A09 STEP 8, BATCH 2 REGISTER DIFF: ONE REQUIRED CORRECTION
+Date: 07-Dec-2026
+From: ChatGPT
+Decision owner: Rama
+
+REVIEW RESULT
+The corrected staged diff is close, but it does NOT yet pass. One factual date error remains in the Open Issues Register. Do not commit or push.
+
+1. CONFIRMED
+- The Topic Completion Register A09 AUDIT field now contains the requested wording: "Its findings are being raised with Rama in step 8 (batches 1 and 2 recorded)."
+- The corresponding hundred-and-fourth revision-history note records this correction.
+- The Audit Findings Register treatment structure is consistent with the batch decision: 15 part-PD ISSUE findings are recorded in five T3 / OPEN groups; both ISSUE parts of PD-11 are separately identified; the other 65 ISSUE rows remain pending for batches 3 to 8; the 19 UNKNOWN / NOT ESTABLISHED rows are not treated.
+- Open Issues Register entries A09-37 to A09-41 are present, and A09-40 distinguishes PD-11 parts (i) and (ii).
+- The staged diff preserves A09 as IN PROGRESS and does not approve or close the topic.
+
+2. REQUIRED CORRECTION — OPEN ISSUES REGISTER
+In the A09 section's **Discussion** paragraph, the opening currently reads:
+
+"**Discussion:** in eight batches (Rama's decision of 06-Dec-2026): ..."
+
+The A09 batch 1 and batch 2 discussions and Rama's answers/read-backs are dated 07-Dec-2026. Correct the date to:
+
+"**Discussion:** in eight batches (Rama's decision of 07-Dec-2026): ..."
+
+This is a factual date correction only. Do not alter the batch structure or any decision/treatment.
+
+3. REVALIDATION REQUIRED
+After making only that correction:
+- Regenerate the exact staged diff, readable diff and incremental diff.
+- Recompute the staged-diff SHA-256 prefix; the current 324a881d045a3013 checksum is no longer valid after this edit.
+- Rerun the workspace validator and identifier scan.
+- Confirm the real working tree remains untouched and clean, and no commit or push has occurred.
+- Confirm that no other staged content changed.
+
+4. RETURN FOR FINAL REVIEW
+Send ChatGPT the revised exact staged diff, readable diff, incremental diff, new checksum and validation results. Do not commit or push.
+
+END

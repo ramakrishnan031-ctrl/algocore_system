@@ -38,8 +38,9 @@ Q2. Group RE-B — Which positions the limits count: the two books and the "acti
 
 Q3. Group RE-C — Orders still being placed: what the limits can see (4 findings: RE-03, RE-04, RE-15, RE-28)
     What the audit found: while an order is between "capital reserved" and "trade row written", some checks cannot see it: the delivery
-    limits count only finished rows, so two delivery entries close together can both pass; and the one-trade-per-symbol checks cannot
-    see a same-symbol entry in that gap. Separately, the open-position total can count an entry twice while it is being placed, refusing
+    limits count only finished rows, so two delivery entries close together can both pass. The one-trade-per-symbol checks cannot see a
+    same-symbol entry in that gap if it reaches the lock. Whether such entries can reach the lock remains an A06 question and is not
+    decided here. Separately, the open-position total can count an entry twice while it is being placed, refusing
     a free slot; and the composite counts can count a reservation-less PENDING_FILL row and an unplaced reservation only once between
     them. Your batch 1 answers on these (A5, A6, A7, A8) stay OPEN.
     Example: the delivery limit is 3 and 2 delivery trades are open; two new delivery signals arrive a moment apart, both see 2, both

@@ -1,0 +1,20 @@
+TO: CLAUDE
+SUBJECT: A09 STEP 8 — BATCH 4 — ONE FINAL Q3 WORDING CLARIFICATION
+
+Please make one final wording adjustment to the Batch 4 answer sheet, Q3 (Group RE-C).
+
+The current wording could imply that a same-symbol entry in the gap between reservation and trade-row creation is definitely able to reach the lock. The AUDIT leaves that point UNKNOWN / NOT ESTABLISHED and assigns it to A06.
+
+Please replace the relevant sentence with:
+
+“The one-trade-per-symbol checks cannot see a same-symbol entry in that gap if it reaches the lock. Whether such entries can reach the lock remains an A06 question and is not decided here.”
+
+Scope of this correction:
+1. Change only this Q3 wording in the answer sheet.
+2. Do not change the AUDIT findings, classifications, groupings, treatment choices, earlier-topic records, or any other answer-sheet wording.
+3. Do not write anything to the registers and do not commit or push anything.
+4. Return the revised answer sheet and a brief change note for ChatGPT's final check.
+
+The rest of Batch 4 has passed ChatGPT's review. The five-group structure and the other four wording corrections are accepted.
+
+After ChatGPT confirms the revised answer sheet, Rama will answer the five treatment questions. Please do not infer or preselect any treatment.

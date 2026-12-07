@@ -1,0 +1,59 @@
+A09 — STEP 8, BATCH 3: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART PS, THE POSITION SIZER
+Date: 07-Dec-2026, 17:40 IST. Prepared by Claude with the batch 3 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
+and its future-system considerations.
+
+HOW TO ANSWER
+- 4 questions, one per group of findings (11 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (B5, B6, B16, B17, B21) stay OPEN as recorded,
+  and no choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Q1. Group PS-A — The sizer's own notes and its telemetry description (2 findings: PS-01, PS-02)
+    What the audit found: several notes inside the position sizer describe things its code does not do (for example the list of
+    reasons a size can carry, "no I/O", "no broker calls", and examples and figures that are out of date); and the telemetry list says
+    the 1 % risk limit "cannot bind for any legal config", although legal settings exist where it does, so an increase of that counter
+    would be read wrongly. None of this changes a size at the committed settings.
+    Example: a reader trusting "no I/O" would not expect the sizer to read the database for the capital figure, which it does.
+    Question: treatment for group PS-A?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q2. Group PS-B — The sizer's safety checks, limits and unchecked settings (4 findings: PS-03, PS-04, PS-10, PS-12)
+    What the audit found: the minimum-stop-distance check has no tolerance, so a stop exactly one tick away can be rejected through a
+    rounding effect; the 10,000-share safety cap is tested on the risk-based quantity before the smaller limits are applied, so with a
+    large capital it rejects signals whose real order would be far smaller (batch 1, B17, left OPEN); some settings (the tier weights,
+    the tick and quantity limits, the default tier) are not checked for sensible values; and the two limits in the configuration file
+    are not actually passed in, so the sizer uses its built-in defaults (equal today to the file's values).
+    Example: with Rs 10,00,000 capital and a 1 % stop, a Rs 90 stock gives a risk-based quantity of about 11,100 shares, above the
+    10,000 cap, so the signal is rejected, although the 10 % concentration limit would have allowed only about 1,100 shares.
+    Question: treatment for group PS-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group PS-C — Which margin sizes the trade (2 findings: PS-05, PS-09)
+    What the audit found: a branch that would size from the broker's live margin exists but is not connected, so the fixed leverage
+    table decides every size (batch 1, B6, left OPEN on which margin was meant); if it were connected, a zero or invalid margin would be
+    treated as no leverage and there would be no upper limit. Separately, the size is worked out on the plain margin, while the capital
+    reservation adds a 5 % buffer, so a size the sizer allows can then fail at reservation; and on one path the order can be placed up
+    to Rs 2.00 above the price that was sized and reserved.
+    Example (illustrative): Rs 10,000 available and Rs 100 margin per share gives 100 shares; reserving them with the 5 % buffer needs
+    Rs 10,500, so the reservation fails.
+    Question: treatment for group PS-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q4. Group PS-D — What the sizer reports, its silent paths and its unused parts (3 findings: PS-06, PS-07, PS-11)
+    What the audit found: when the score tier reduces a size, the stored "binding constraint" still names the limit that set the size
+    before the reduction, and the stored row keeps neither quantity; a stock missing from the instrument list silently keeps a lot size
+    of 1 with no log line, and some sizer outcomes log nothing; and several parts are present but unused (an offset setting never
+    passed, two order types no strategy can use, a performance weight that is always 1.0, a flat mode that is off, an unused import).
+    Example: the concentration limit allows 100 shares and a tier weight of 0.5 makes the order 50 shares; the stored record still says
+    the concentration limit decided the size.
+    Question: treatment for group PS-D?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Not asked: PS-08, PS-13, PS-14, PS-15 and PS-29 (not established: no treatment); the parts of each finding that match; your batch 1
+answers (B5, B6, B16, B17, B21), which stay OPEN; earlier topics' agreed treatments, which stay unchanged.

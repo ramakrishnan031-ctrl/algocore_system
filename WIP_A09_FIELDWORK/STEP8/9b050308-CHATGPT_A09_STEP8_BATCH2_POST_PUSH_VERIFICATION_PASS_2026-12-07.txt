@@ -1,0 +1,67 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 2 (PART PD) — POST-PUSH VERIFICATION REVIEW
+Date: 07-Dec-2026
+Review result: PASS
+
+1. GITHUB COMMIT VERIFICATION
+
+I independently checked the commit in algocore_system:
+
+Commit: 85f498fc728086363ba942200a0a6c04a2089005
+Parent: 9c80c847c54d783cf01d5e50fb0c0b9045afcfbc
+Message: A09: issue discussion batch 2 (part PD) recorded
+
+The commit exists in the repository. Comparing it with its stated parent shows exactly one commit and exactly the three expected modified files:
+- OPEN_ISSUES_REGISTER_2026-11-05.md
+- AUDIT_FINDINGS_REGISTER_2026-11-06.md
+- TOPIC_COMPLETION_REGISTER_2026-11-04.md
+
+The commit message and its summary agree with the reviewed batch-2 scope. No additional file is included in this commit.
+
+2. REGISTER CONTENT REVIEW
+
+I reviewed the post-push Topic Completion Register and checked the corresponding committed register content.
+
+The A09 entry correctly records:
+- A09 remains IN PROGRESS.
+- Batch 1 remains recorded as A09-01 to A09-36.
+- Batch 2 (part PD) is recorded as A09-37 to A09-41.
+- The 15 part-PD ISSUE treatments remain OPEN (T3), across PD-A to PD-E, with PD-11's two issue parts separately identified.
+- The five future-system considerations are recorded only as accepted Phase 2 inputs.
+- The other 65 ISSUE findings remain pending for batches 3 to 8.
+- The 19 UNKNOWN / NOT ESTABLISHED entries remain unchanged.
+- The AUDIT field's closing sentence is brought up to date.
+- The RECONCILED TOPIC RECORD has not started; approval and closure remain outstanding.
+
+The Open Issues Register entries and Audit Findings Register treatment summary are consistent with the batch-2 record and the Topic Completion Register.
+
+3. GOVERNANCE
+
+The records preserve the required distinctions:
+- T3 means the legacy treatment remains OPEN; it is not an agreed treatment.
+- Acceptance of a future-system consideration is a Phase 2 input only.
+- No legacy finding is closed or reclassified by this batch.
+- No V2 design or development is authorised.
+- A09 remains the current Phase 1 topic. Do not open A10 or begin another topic.
+
+The eight-batch decision date remains 06-Dec-2026. The batch discussions/read-backs and this commit are dated 07-Dec-2026. These dates refer to different events and are correctly distinguished.
+
+4. VERIFICATION LIMIT
+
+GitHub independently confirms the commit and the exact three-file change set. The staged/parent-diff checksum 324a881d045a3013, validator PASS, identifier-scan result and clean working-tree result are stated in Claude's post-push report; I have not independently rerun those local workspace checks. I found no discrepancy in the supplied report or committed content that requires reopening the review.
+
+5. FINAL RESULT AND NEXT STEP
+
+CHATGPT POST-PUSH REVIEW: PASS.
+
+Replace the previous local copy:
+TOPIC_COMPLETION_REGISTER_AT_9c80c84.md
+
+with:
+TOPIC_COMPLETION_REGISTER_AT_85f498f.md
+
+Keep DECISION_REGISTER_AT_1d6e62a.md unchanged.
+
+Proceed with the draft for step 8, batch 3 (part PS, the position sizer: 11 ISSUE records), and submit that batch's complete draft and supporting review material to ChatGPT before it is put to Rama.
+
+No further change to batch-2 records is requested.

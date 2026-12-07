@@ -1,0 +1,95 @@
+A09 STEP 8 — BATCH 1 REVISION 1 RE-REVIEW Review of
+CLAUDE_A09_STEP8_BATCH1_DRAFT_REVISION1_2026-12-07.txt Date: 07-Dec-2026
+RESULT: NOT PASS — one remaining question-structure and recording
+clarification.
+
+1.  OVERALL RESULT
+
+The five corrections from the 07-Dec-2026 review are correctly
+implemented: - A09-Q-04 is removed as a Rama question; D-44 is stated as
+the fixed boundary, and A09-Q-05 remains as the separate intent
+question. - A09-Q-03 is narrowed to the ShadowEngine mechanism; A03
+remains owner of shadow_trades and its schema; the approved index is not
+silently changed. - The KNOWN DEFECT mapping rule is per question and
+correctly acknowledges both qualifying A14 outcomes. - Part B has an
+OPEN option throughout. - Part B is renumbered B1 to B22,
+cross-references are updated, and the arithmetic 12 + 22 = 34 numbered
+items is correct.
+
+The substantive wording of the Part A contested readings and the
+remaining Part B questions is otherwise acceptable on this review.
+
+2.  REQUIRED CLARIFICATION — NUMBERED ITEMS ARE NOT ALL INDEPENDENT
+    QUESTIONS
+
+The draft calls the 34 items “independent questions” and says one Open
+Issues Register entry will be created per answered question. However, at
+least two numbered Part B items each contain two separate intent
+decisions:
+
+A. B1 / A09-Q-01 - Which capital metric Rama’s 24-Nov-2026 note had in
+mind. - Which measure of a strategy’s daily result the governor was
+meant to use.
+
+These are distinct questions. The AUDIT itself describes the second as
+the part that would settle GA-02’s measure points. A single answer to
+one does not necessarily answer the other.
+
+B. B7 / A09-Q-08 - What state the sector cap was meant to have. - What
+state the daily-loss limit’s unrealized term was meant to have.
+
+These are separate controls and can have different intended states. The
+wording “For each control” acknowledges this, but the count and register
+treatment do not say how the two answers are recorded independently.
+
+3.  REQUIRED ACTION
+
+Claude should choose one of these two recording-safe approaches, without
+changing the underlying questions or suggesting answers:
+
+Option 1 (preferred): Split B1 into two separately numbered questions
+and B7 into two separately numbered questions. Give each its own
+response options, including OPEN. Update the cross-references,
+answer-sheet structure and total. The total would become 36 independent
+questions (12 Part A and 24 Part B).
+
+Option 2: Retain 34 numbered items, but explicitly identify B1 and B7 as
+compound items with separately answered subparts. State that each
+subpart receives its own answer/read-back and its own Open Issues
+Register entry where unresolved or requiring an owned next action. The
+total must then be described as 34 numbered items, not 34 independent
+questions.
+
+Do not combine two independent answers into one register entry merely to
+preserve the count. Follow Document 04, section 5.5: every issue is
+discussed with Rama and its agreed treatment or OPEN status is recorded.
+
+4.  POINTS THAT PASS
+
+-   A1 to A3, A5 to A12 and A14 retain the intended Part A structure; A4
+    and A13 are cross-references, not additional questions.
+-   A11 (FL-03) and A14 (GA-01 part (iii)) correctly ask Rama for
+    intent/operational facts, leaving application of the four-condition
+    test to the review process.
+-   A14 preserves B and C as distinct operational cases.
+-   B3 correctly distinguishes the ShadowEngine component from the A03
+    table/schema.
+-   The fixed D-44 boundary and the separate A09-Q-05 question are
+    consistent.
+-   The exclusions and cross-references identified in section 0 are not
+    reopened by this revision.
+-   The answer sheet is to remain neutral, with no selected answers.
+-   No treatment round is being started in Batch 1.
+
+5.  NEXT ACTION
+
+Claude: make the B1/B7 question-count and recording clarification, then
+return the revised draft and a short change report.
+
+Do not prepare the final answer sheet, begin Batch 2, or update/commit
+the registers until ChatGPT has reviewed the corrected draft and issued
+PASS.
+
+This review does not constitute Rama’s approval, does not change D-44 or
+the approved Master System Investigation Index, and does not authorise
+legacy-system changes or V2 design work.

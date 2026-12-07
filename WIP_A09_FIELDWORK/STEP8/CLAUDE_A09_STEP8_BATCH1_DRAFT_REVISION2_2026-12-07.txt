@@ -1,0 +1,178 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 1 DRAFT, REVISION 2 FOR YOUR RE-REVIEW
+Date: 07-Dec-2026, 11:52 IST (Revision 2 of the draft of 06-Dec-2026, 19:01 IST; Revision 1 answered your review of 07-Dec-2026, M-01 to
+M-05; Revision 2 answers your re-review of the same day (B1 and B7 split); change report in section 4). From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a; your post-push PASS), sections 14 and 15 (c) to (e); the intent-sources
+file, section 7; Document 04, section 4, step 8 and section 5.5. Rama's decisions of 06-Dec-2026: eight batches (batch 1 = the contested
+KNOWN DEFECT readings and the intent questions; batches 2 to 8 = the ISSUEs of parts PD, PS, RE, FL, LR, GA, XC, for treatment); drafting
+by Claude without helpers.
+
+0. RULES FOR THIS BATCH
+- Batch 1 asks no treatment (T1/T2/T3 start at batch 2). It asks statements of intent and one records question.
+- Neutral: no answer preselected; every question has "Not sure / leave OPEN"; history stays UNKNOWN / NOT ESTABLISHED.
+- Not asked again: A01-12; A08-29; A06-09 (OPEN, D-44 P2); A05-55; A06 ET-05's direction rule; RP-09 (settled by D-44 P4); A07-33 (A07's);
+  A07-06's history part only through A09-Q-01 as A07 handed it; ISB-R4 (b) (answered by evidence, A02-01 (a)); ISB-R4 (c) (not a candidate,
+  your review of Revision 1).
+- Fixed boundary, not asked: where the PLACEMENT_FAILED routing is examined (the STUDY's A09-Q-04; IC-002) is settled by D-44: A09 audits
+  its own functions fully, including their validation, failure routes and return and exception contracts (P5); A06 keeps the outer
+  exception routing, the statuses and the orchestration (P1); the callers' sequencing stays with the caller's topic (P5). A09-Q-04 is
+  therefore not put; A09-Q-05 (how such an exception was meant to be recorded) is a separate intent question and is kept (B5 below).
+- Linked, not asked: FL-13 condition (c) and FL-15 condition (c) turn on the same reading as Open Issues A08-01 ("does a documented master
+  switch that is OFF in the committed settings count as part of the documented set-up"; OPEN, Rama answered C on 29-Nov-2026); they follow
+  A08-01 and are not re-asked. FL-13's condition (d) (reading 1: the skipped entry's kept value; reading 2: a partly stale map reported
+  fresh to an enforcing gate) matters only if A08-01 is answered B; proposed: not asked now, recorded as dependent on A08-01.
+- No question for: LR-03 (latent part), LR-05, LR-14 (part (i) and latent part), XC-01, RE-08 part (1): no KNOWN DEFECT on either reading.
+- Mapping of answers: the outcome is mapped per question; the substantive answer or answers named in each question determine the
+  reading-specific result (in A14 two answers, B and C, each meet the reading under which all four conditions hold). Rama's answer
+  supplies an intent or operational fact only; it does not decide the classification: after his answer the approved four-condition
+  KNOWN DEFECT test (the A01 AUDIT's section 1.6) is applied unchanged, by Claude and reviewed independently by ChatGPT; where it is met,
+  the record would carry KNOWN DEFECT (provisional) at the RECONCILED TOPIC RECORD. "Not sure / leave OPEN" keeps the reading contested
+  (none given), as A08-01 to A08-04 did. No MATCH / ISSUE / UNKNOWN count changes in any case.
+- Recording (proposed, as A08 batch 1): the answers go to new Open Issues Register entries A09-01 onward; the batch-1 register commit also
+  creates the Audit Findings Register's A09 section from the AUDIT's record blocks (80 ISSUE and 19 UNKNOWN / NOT ESTABLISHED entries,
+  treatments pending batches 2 to 8), and updates the Topic Completion Register's A09 fields ("Issues raised with Rama", "Open issues").
+
+PART A — CONTESTED KNOWN DEFECT READINGS, PUT AS STATEMENTS OF INTENT (AUDIT section 15 (c); each record states both outcomes)
+
+A1. PD-06 parts (i) and (iii) — the exit-price clamp in a very narrow circuit band. Facts: when the exchange's price band is narrower than
+    about 4 % (ratio <= 1.0408), the clamp's "safe" inner band is empty and the function returns a price outside it; above a ratio of about
+    1.02 the price still lies inside the exchange's own band. The note says the result is "inside the band". Question: which band did the
+    note mean? A: the exchange's circuit band (no KNOWN DEFECT); B: the narrower safe band the docstring's "Band:" line names (all four
+    conditions hold for a target from a ratio of about 1.02; part (iii) follows); C: not sure / leave OPEN.
+A2. PD-11 part (i) — the pullback strategies skip the live-price refresh because the comment says the entry gate "already waits for current
+    price"; no code makes the gate wait, so they are sized and placed on the trigger price. Question: was the skip meant only on the
+    condition that the gate waits for the current price? A: no, the skip was meant regardless (no KNOWN DEFECT); B: yes, only because the
+    gate waits (all four hold); C: not sure / leave OPEN. (A07 EG-01 keeps the missing wait.)
+A3. PD-14 part (iii) — a NaN value in a strategy setting (for example `entry_offset_pct`) passes the schema's range rule and the derived
+    entry's "<= 0" reject, and the signal ends PLACEMENT_FAILED instead of rejected; the M-4 comment says "invalid derived input is a
+    rejection, not a placement failure". Question: was M-4's rule meant to cover any invalid derived input, including a non-number coming
+    from a setting? A: no, only the entry check it sits on (no KNOWN DEFECT); B: yes, any invalid derived input (all four hold, with A02
+    L-11's approved reading of the range validator); C: not sure / leave OPEN.
+A4. RE-02 condition (d) — answered through B7 (A09-Q-07), not asked separately (mapping in B7); a cross-reference, not a question, and
+    no separate Open Issues entry.
+A5. RE-03 — the delivery caps (checks 4 and 5, delivery branches) count database rows only, so two delivery entries admitted close
+    together can both pass a delivery cap; the intraday branches were fixed for this by FIX-185 and Bug B. Question: were the delivery caps
+    meant to count delivery entries still being placed, as the intraday caps do? A: no, no source claims it (no KNOWN DEFECT); B: yes, the
+    delivery caps were meant to be "ENFORCED" against every admission (all four hold); C: not sure / leave OPEN.
+A6. RE-04 — the one-trade-per-symbol checks inside the lock read trade rows only, so a same-symbol entry that has reserved capital but not
+    yet written its trade row is invisible to them. Question: were these A09 checks meant to catch such an entry? A: no, duplicate
+    admission is A06's claim (no KNOWN DEFECT); B: yes, check 10's "in-flight" and Ruling 2 meant the checks to handle any second entry (all
+    four hold); C: not sure / leave OPEN. (A06 ET-05's rule is not re-asked.)
+A7. RE-15 — during another entry's placement, check 4's older total counts that entry twice and refuses the last free slot, which FIX-181
+    calls legitimate; FIX-185 kept the older total as a hardening that "can only ever HARDEN the cap" with "no regression risk". Question:
+    was refusing the last slot in that window acceptable? A: yes, any stricter outcome was accepted (no KNOWN DEFECT); B: no, "no regression
+    risk" meant the last slot stays available (all four hold); C: not sure / leave OPEN.
+A8. RE-28 — the composite counts of checks 4, 5 and 8 and of the per-strategy cap take the larger of two counts, so a fill handled while
+    another entry is reserved but not placed (or a restart before lost reservations are restored) is counted once instead of twice, and a
+    cap can be passed. Question: were these counts meant to cover every open or in-flight position at every moment? A: no, the database
+    floor was meant only for the restart case (no KNOWN DEFECT); B: yes, "no overlap and no gap" at every moment (all four hold for checks 5
+    and 8 and the per-strategy cap); C: not sure / leave OPEN.
+A9. FL-01 — a trade topped up during the day (FIX-075) is replayed at boot without its TOP_UP row, because the rule BL-1 replays "ONLY
+    RESERVE and COMMIT", so the startup check fails and the boot stops (for a top-up above about Rs 1.005). Question: was a failed boot an
+    accepted outcome of BL-1 for a topped-up trade? A: yes, BL-1's rule as written (no KNOWN DEFECT); B: no, the boot was meant to rebuild
+    topped-up trades (all four hold); C: not sure / leave OPEN.
+A10. LR-06 — same rule, partial closes: after a restart, a partly closed trade's released margin returns to "used" and stays there until
+    the process ends, which CHECK4's M-O2 note calls the defect it fixed. Question: was that an accepted outcome of BL-1? A: yes (no KNOWN
+    DEFECT); B: no, the replay was meant to rebuild partly closed trades (all four hold); C: not sure / leave OPEN.
+A11. FL-03 — after a top-up the per-strategy cap's count drops the strategy tag, so the count is short while another reservation of the
+    same strategy has no trade row yet; whether a second entry is then actually admitted beyond the cap runs through A06's later steps.
+    Question (intent clarification): did the intended requirement ("no overlap and no gap", the authoritative count) apply to the count
+    itself always being complete, or only to preventing an admission beyond the cap? A: only to preventing an admission beyond the cap
+    (not established on A09's side: no KNOWN DEFECT on the test); B: to the count itself always being complete (all four conditions
+    then hold on the test); C: not sure / leave OPEN. Rama is not asked to decide the classification; the test is applied after his answer.
+A12. LR-17 — the boot comment says "capital is correct before any trade" and the startup pass releases a carried delivery position already
+    sold at the broker before the boot, but the carry fields keep its margin, so total capital is overstated by that margin all day.
+    Question: was the startup pass meant to correct the carry for such a position too? A: no, the carry was outside that pass (no KNOWN
+    DEFECT); B: yes, capital was meant to be correct after that pass (all four hold); C: not sure / leave OPEN.
+A13. GA-01 part (i) — answered through B10 (A09-Q-09), not asked separately (mapping in B10); a cross-reference, not a question, and
+    no separate Open Issues entry.
+A14. GA-01 part (iii) — a process alive past midnight carries every governor pause into the next trading day. Under the committed start
+    the end-of-day self-exit can keep the process up (after a HARD_KILL flatten, a failed position read or count), and a `--resume` start
+    never arms it. Question (operational intent): were those stay-up states, or a `--resume` start, part of normal
+    documented operation? A: no, normal operation ends flat each day (no KNOWN DEFECT on the test); B: yes, the stay-up states are normal
+    operation; C: yes, the `--resume` start is normal operation (B and C kept distinct; on either, all four conditions then hold on the
+    test); D: not sure / leave OPEN. The answer supplies operational fact only; it does not waive or redefine the test.
+
+PART B — INTENT AND RECORDS QUESTIONS (AUDIT section 14; wording as there, with the context the parts added)
+Every Part B question carries the option "Not sure / leave OPEN"; no answer is preselected. The answer sheet shows the options in full.
+B1. A09-Q-01, first part (A07-06, as A07 handed it; GA-07): which capital metric, behaviour or incident did your note of 24-Nov-2026
+    ("Capital metrics may have a bug") have in mind? Answered in your words, or: not sure / leave OPEN (history).
+B2. A09-Q-01, second part (GA-02's measure points): which measure of a strategy's daily result was the governor meant to use (which P&L,
+    gross or net; which day key; which window)? Answered in your words, or: not sure / leave OPEN.
+B3. A09-Q-02 (A03 P-28; FL-12, FL-33): what an "active" reservation was meant to include. The AUDIT finds it material on two routes and on
+    the counts; proposed: ask. Answered in your words, or: not sure / leave OPEN.
+B4. A09-Q-03 (A03 H-49; GA-06; reworded at Revision 1 of this draft): for the purposes of the A03 H-49 handoff, should the unused
+    ShadowEngine mechanism (`capital/shadow_engine.py`, never constructed) be treated as an A09 capital component or as an A18
+    shadow / allocation concern? The `shadow_trades` table and its schema remain A03's; A18 owns the separate S&R shadow and
+    portfolio-allocation extensions; this question does not itself change the approved Master System Investigation Index, which lists
+    the file under A09 (a scope change needs Rama's express approval). A: an A09 capital component; B: an A18 shadow / allocation concern;
+    C: not sure / leave OPEN.
+B5. A09-Q-05 (PS-08's UNKNOWN part): was an exception in sizing or risk approval meant to be recorded as a rejection or as a placement
+    failure? A: a rejection; B: a placement failure; C: not sure / leave OPEN.
+B6. A09-Q-06 (A04 CS-07's Rama field; PS-05; with A04's "ANSWERED BY EVIDENCE (at its date)" that the live read "was meant to be used",
+    IC-010, as context): which margin was sizing meant to use? A: the live margin from the broker; B: the static leverage map; C: not
+    sure / leave OPEN.
+B7. A09-Q-07 (RE-02; with RS-07, your recorded account of "two independent pipelines", as context): which positions was the open-position
+    cap meant to count? A: all positions of both books (one portfolio-wide cap, X); B: each book its own caps (per-pipeline, q6, Y);
+    C: the intraday cap counting both books and the delivery book its own (the coded asymmetry, Z); D: not sure / leave OPEN. Mapping for
+    RE-02 (d): B -> q6 governs -> reading B: all four conditions hold on the test; C -> reading A: none; A -> the code differs from X and
+    the test is redone after the answer; D -> stays contested.
+B8. A09-Q-08, first part (RE-23): what state was the sector cap (committed: `sector_cap_mode: observe`, logging only) meant to have at the
+    baseline? A: enforcing; B: observe, as committed; C: not sure / leave OPEN.
+B9. A09-Q-08, second part (RE-07, RE-23): what state was the daily-loss limit's unrealized term (committed:
+    `daily_loss_include_unrealized: false`, computed in shadow) meant to have at the baseline? A: enforcing; B: shadow, as committed;
+    C: not sure / leave OPEN.
+B10. A09-Q-09 (GA-01 part (i)): was a governor pause meant to last for the rest of the trading day across a restart? A: yes (the D3 ruling
+    governs: reading 2, all four conditions hold on the test); B: no, a restart was meant to clear it (reading 1: none); C: not sure /
+    leave OPEN.
+B11. A09-Q-10 (PD-10; IC-507): which target was meant to govern the trade? A: formula A, fixed at signal time; B: A10's formula B, from the
+    fill; C: not sure / leave OPEN.
+B12. A09-Q-11 (PD-11's UNKNOWN part; with RS-09 and RS-08 as context): was the re-anchor meant to accept any live price (no bound against
+    the trigger, no quote-age test)? A: yes, any positive live price; B: no, a bounded and fresh price only; C: not sure / leave OPEN.
+B13. A09-Q-12 (FL-02; IC-529): was the 5 % SL-M buffer meant to be held on every reservation as it is? A: yes; B: no; C: not sure /
+    leave OPEN.
+B14. A09-Q-13 (LR-01; with RS-23 and RS-517 as context): what capital figure was the fund manager meant to start from at a mid-day
+    restart? A: broker net minus the day's realized P&L (as coded); B: broker net as it stands; C: not sure / leave OPEN.
+B15. A09-Q-14 (GA-05; A02 K-09 unchanged): was sizing meant to apply per-strategy performance weights? A: yes; B: no; C: not sure /
+    leave OPEN.
+B16. PS-R1 (PS-14): which limit was meant to decide the size of a normal trade? A: the 1 % risk-per-trade limit; B: the 10 % concentration
+    limit; C: not sure / leave OPEN.
+B17. PS-R2 (PS-04): was the 10,000-share cap meant to reject such signals? A: yes, whenever the risk-based quantity exceeds the cap; B: no,
+    only when the quantity actually to be ordered exceeds it; C: not sure / leave OPEN.
+B18. FL-R1 (FL-20): what was a reservation meant to hold? A: the margin the broker blocks for the order, the sum staying within the real
+    capital; B: the full order value, with no leverage; C: not sure / leave OPEN.
+B19. GA-R1 (GA-02 part (f)): what was the "intraday strategy circuit breaker" meant to cover? A: intraday strategies only; B: every
+    strategy, "intraday" meaning the pause lasts for the rest of the day; C: not sure / leave OPEN.
+B20. ISB-R1 (IC-509, IC-528, IC-532): which capital identity and timing of realized profits was intended? A and B: the two legacy accounts,
+    worded in full on the answer sheet; C: not sure / leave OPEN.
+B21. ISB-R2 (IC-513; PS-13 point 5; A09-U-10): was the delivery (CNC) book meant to trade at the baseline? A: yes, it was meant to trade;
+    B: no, it was meant to stay dormant; C: not sure / leave OPEN.
+B22. ISB-R3 (IC-527; LR-11): which invariant tolerance was intended? A: 0.01 rupee; B: 1.0 rupee; C: not sure / leave OPEN.
+B23. ISB-R4 (a) (IC-521; RE-02, RE-19; A09-U-01): the intended value of `max_open_positions`? A: 5; B: 10; C: not sure / leave OPEN.
+B24. ISA-Q1 (records; IC-009; RS-09): your answer of 24-Nov-2026 was recorded as option A ("repeat the circuit-proximity check on the fresh
+    price before the order is placed"), while in the draft option A had been "no": which did you mean? A: the check was meant to be
+    repeated on the fresh price before the order is placed; B: the check was not meant to be repeated; C: not sure / leave OPEN.
+
+3. COUNT
+36 independent questions: 12 in Part A (A1 to A3, A5 to A12, A14; A4 and A13 are cross-references answered through B7 and B10) and 24 in
+Part B (B1 to B24; A09-Q-01 is asked as B1 and B2, A09-Q-08 as B8 and B9, each part with its own options, answer, read-back and Open
+Issues Register entry). One Open Issues Register entry per answered question; none for a cross-reference; no two answers combined in one
+entry. One batch, the answer sheet in two parts (A readings; B intent and records), as Rama decided.
+
+4. CHANGE REPORT
+Revision 2 (against your re-review of 07-Dec-2026): your Option 1. A09-Q-01 split into B1 (the note's metric; history) and B2 (the
+governor's daily measure); A09-Q-08 split into B8 (the sector cap) and B9 (the daily-loss limit's unrealized term), each with its own
+options including OPEN; Part B renumbered B1 to B24 (old B2 to B6 become B3 to B7, old B8 to B22 become B10 to B24); cross-references
+A4 -> B7, A13 -> B10 and section 0's A09-Q-05 -> B5 updated; section 3 now 36 independent questions, each recorded separately. Nothing
+else changed.
+Revision 1 (against your review of 07-Dec-2026):
+- M-01: A09-Q-04 removed as a question; D-44 (P1 and P5) stated in section 0 as a fixed boundary; A09-Q-05 kept (now B5).
+- M-02: A09-Q-03 (B3) reworded on your suggested wording: the unused ShadowEngine mechanism only; `shadow_trades` and its schema stay
+  A03's; A18's own extensions named; no change to the approved index without Rama's express approval.
+- M-03: section 0's mapping rule is now per question, naming A14's two answers; Rama's answer supplies fact only; the four-condition test
+  is applied unchanged after it and reviewed by you.
+- M-04: an instruction heads Part B, and every Part B item (now B1 to B24, ISA-Q1 included) shows "Not sure / leave OPEN" with its options.
+- M-05: Part B renumbered B1 to B22 (old B5 to B23 become B4 to B22); the cross-references A4 -> B6 and A13 -> B8 corrected; total 34;
+  cross-references get no Open Issues entry (superseded by Revision 2's numbering).
+- A11 (FL-03) and A14 (GA-01 (iii)) kept and framed as intent and operational clarifications (your section 3).
+Nothing else changed. After your PASS: the neutral answer sheet; your guide; Rama answers; read-back; register diff; your review; Rama's
+approval; commit.

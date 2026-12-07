@@ -224,7 +224,7 @@ for m in re.finditer(r'^#{5} ((PD|PS|RE|FL|LR|GA|XC)-\d+) — (.*?)$', AUD, re.M
                   f"{DATE}; " + ("treatment not yet raised" if kind == 'ISSUE' else "no treatment (UNKNOWN / NOT ESTABLISHED)"))
     else:
         raised = "Not yet raised (A09's issue discussion continues)"
-    treat = "OPEN (treatment not yet discussed)" if kind == 'ISSUE' else "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)"
+    treat = "pending (step 8, batches 2 to 8)" if kind == 'ISSUE' else "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)"
     status = "OPEN QUESTION" if kind == 'ISSUE' else "UNKNOWN / NOT ESTABLISHED (no treatment)"
     rows.append(f"| {rid} | `{component(vals['cp'][0], part)}` | {fc('area', 300, False)} | {cell(title)} | {fc('cat', 400, False)} | "
                 f"{SEC[part]}, {rid} | {fc('int')} | {fc('cp', 300)} | {fc('act')} | {fc('ev', 300)} | {cell(short(res, 260))} (AUDIT line {rl}) | "

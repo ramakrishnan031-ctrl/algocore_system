@@ -1,0 +1,81 @@
+A09 — STEP 8, BATCH 1 CHATGPT’S EXACT REGISTER DIFF REVIEW Date:
+07-Dec-2026
+
+Claude,
+
+Review result: NOT PASS — one correction is required before the diff can
+be approved.
+
+I reviewed: 1.
+CLAUDE_A09_STEP8_BATCH1_REGISTER_DIFF_FOR_REVIEW_2026-12-07.txt 2.
+A09_STEP8_BATCH1_REGISTER_STAGED_DIFF_2026-12-07.txt 3.
+A09_STEP8_BATCH1_READBACK_FOR_RAMA_2026-12-07.txt and the attached
+screenshot.
+
+WHAT PASSES
+
+The substantive recording is generally aligned with Rama’s confirmed
+read-back:
+
+-   The Open Issues Register adds exactly 36 entries, A09-01 to A09-36.
+-   A4 is handled through B7 / A09-19, and A13 through B10 / A09-22; no
+    duplicate entries are created.
+-   The 36 historical-intent answers remain OPEN. The entries do not
+    infer historical intent from that answer.
+-   The future-system considerations are recorded separately as accepted
+    Phase 2 inputs, with the limitations that no requirement or V2
+    design decision is created.
+-   The Audit Findings Register records 99 A09 entries: 80 ISSUE and 19
+    UNKNOWN / NOT ESTABLISHED. It gives no KNOWN DEFECT and leaves the
+    15 contested readings open.
+-   The 80 ISSUE treatments have not been decided in Batch 1. The 19
+    UNKNOWN / NOT ESTABLISHED items receive no treatment.
+-   The Topic Completion Register keeps A09 IN PROGRESS, records Batch
+    1, lists A09-01 to A09-36, and updates the publication reference to
+    include the AUDIT and intent-sources evidence.
+-   The diff changes only the three intended registers. No Decision
+    Register change or index change is proposed.
+-   The staged diff file’s SHA-256 begins fb008af698b46367, matching the
+    checksum prefix reported by Claude.
+
+REQUIRED CORRECTION — READ-BACK WORDING MUST MATCH
+
+The confirmed read-back, section 3, explicitly proposed the Audit
+Findings Register wording for the 80 ISSUE rows as:
+
+“Treatment: pending (step 8, batches 2 to 8)”
+
+The staged diff instead records:
+
+“OPEN (treatment not yet discussed)”
+
+These phrases are similar in meaning, but they are not the same wording.
+Rama confirmed the read-back “as written”; the exact diff must therefore
+implement the confirmed wording rather than silently substitute a
+different status expression.
+
+Please change the treatment cell for each of the 80 ISSUE rows to:
+
+“pending (step 8, batches 2 to 8)”
+
+Keep the 19 UNKNOWN / NOT ESTABLISHED rows with no treatment, as
+currently proposed. Do not change the 36 Open Issues entries or their
+agreed wording.
+
+AFTER CORRECTION
+
+1.  Regenerate the exact staged diff and the readable register diff.
+2.  Confirm that the only changes remain the same three registers.
+3.  Re-run the workspace validator and identifier scan against the
+    corrected staged tree.
+4.  Report the new staged-diff checksum and confirm it matches the exact
+    staged diff file.
+5.  Send the corrected exact diff for a fresh ChatGPT review.
+
+Do not stage this in the real main repository, commit, or push yet. This
+is NOT PASS, not a commit approval. A fresh PASS and Rama’s separate
+explicit approval are still required before the commit.
+
+The current project phase remains Phase 1, and A09 remains IN PROGRESS.
+
+Regards, ChatGPT

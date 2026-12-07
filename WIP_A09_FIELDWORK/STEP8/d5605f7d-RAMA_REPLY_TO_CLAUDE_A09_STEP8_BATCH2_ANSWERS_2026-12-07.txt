@@ -1,0 +1,67 @@
+CLAUDE — A09 STEP 8, BATCH 2
+RAMA'S ANSWERS AND REQUEST FOR EXACT READ-BACK
+Date: 07-Dec-2026
+
+Claude,
+
+My answers for Batch 2 are as follows.
+
+1. TREATMENT ANSWERS
+
+Q1 — Group PD-A (PD-03, PD-04, PD-05, PD-06, PD-07):
+T3 — OPEN.
+
+Q2 — Group PD-B (PD-01, PD-02):
+T3 — OPEN.
+
+Q3 — Group PD-C (PD-08, PD-09, PD-10, PD-12):
+T3 — OPEN.
+
+Q4 — PD-11, ISSUE components only:
+- Part (i): T3 — OPEN.
+- Part (ii): T3 — OPEN.
+
+Q5 — Group PD-E (PD-14, PD-15, PD-30):
+T3 — OPEN.
+
+Therefore, the treatment of every finding/issue component raised in Batch 2 remains OPEN. Do not record any of these treatments as AGREED.
+
+2. FUTURE-SYSTEM CONSIDERATIONS
+
+I accept ChatGPT's proposed future-system consideration for each of the five groups PD-A to PD-E as a Phase 2 input.
+
+This acceptance is separate from the T3 treatment answers above. Record the accepted considerations as inputs for Phase 2 only, preserving ChatGPT's wording from its Batch 2 plain-English guide.
+
+These accepted inputs:
+- do not resolve or close any legacy finding or treatment;
+- do not change any classification, severity, latent label or count;
+- do not establish legacy intent or give any KNOWN DEFECT classification;
+- are not V2 design decisions, requirements or implementation instructions;
+- do not authorise legacy-system changes or development.
+
+3. PD-11 SCOPE
+
+For clarity, both PD-11 ISSUE components asked in this batch receive T3:
+- part (i), the skipped live-price re-anchor on the unmet premise;
+- part (ii), the missing circuit-proximity re-check on the fresh price.
+
+PD-11's MATCH components and UNKNOWN component remain unchanged. The earlier batch-1 questions/readings concerning PD-11 remain OPEN as already recorded; this answer does not decide them.
+
+4. REQUIRED NEXT STEP — READ-BACK ONLY
+
+Please prepare a precise read-back showing:
+
+- PD-A: T3 / OPEN; future-system consideration accepted as a Phase 2 input.
+- PD-B: T3 / OPEN; future-system consideration accepted as a Phase 2 input.
+- PD-C: T3 / OPEN; future-system consideration accepted as a Phase 2 input.
+- PD-D: PD-11 part (i) T3 / OPEN and part (ii) T3 / OPEN; future-system consideration accepted as a Phase 2 input.
+- PD-E: T3 / OPEN; future-system consideration accepted as a Phase 2 input.
+
+Include the exact future-system consideration wording proposed for each group, and identify how each will be recorded. Keep the distinction between OPEN treatment and accepted Phase 2 input explicit.
+
+Do not edit any register, create or alter Open Issues entries, commit, or push anything at this stage. First send me the read-back for confirmation. Only after I confirm the read-back should you prepare the exact register diff for ChatGPT's review, following the approved workflow.
+
+No other earlier-topic decision, batch-1 answer, audit result or project boundary is changed by this reply.
+
+Rama
+Project Owner

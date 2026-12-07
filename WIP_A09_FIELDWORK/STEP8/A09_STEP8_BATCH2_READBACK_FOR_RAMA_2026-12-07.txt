@@ -1,0 +1,68 @@
+A09 — STEP 8, BATCH 2 (PART PD): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 07-Dec-2026, 16:15 IST. Prepared by Claude from Rama's reply of 07-Dec-2026 and ChatGPT's plain-English guide of 07-Dec-2026
+(batch 2 draft Revision 1 and answer sheet: ChatGPT PASS, 07-Dec-2026). Nothing is written to any register until Rama confirms this.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+| Group | Findings | Treatment | Future-system consideration |
+|---|---|---|---|
+| PD-A | PD-03, PD-04, PD-05, PD-06, PD-07 | T3 — OPEN | accepted as a Phase 2 input |
+| PD-B | PD-01, PD-02 | T3 — OPEN | accepted as a Phase 2 input |
+| PD-C | PD-08, PD-09, PD-10, PD-12 | T3 — OPEN | accepted as a Phase 2 input |
+| PD-D | PD-11 part (i) (the skipped live-price re-anchor on the unmet premise); PD-11 part (ii) (the missing circuit-proximity re-check on the fresh price) | part (i) T3 — OPEN; part (ii) T3 — OPEN | accepted as a Phase 2 input |
+| PD-E | PD-14, PD-15, PD-30 | T3 — OPEN | accepted as a Phase 2 input |
+- In Rama's words: "the treatment of every finding/issue component raised in Batch 2 remains OPEN. Do not record any of these
+  treatments as AGREED."
+
+2. TWO THINGS KEPT APART
+(a) Treatment: OPEN (T3) for all 15 findings, and for both PD-11 issue parts. None is AGREED.
+(b) Future-system input: ChatGPT's five considerations (section 4, verbatim) are accepted as Phase 2 inputs only. As Rama stated, they
+    do not resolve or close any legacy finding or treatment; do not change any classification, severity, latent label or count; do not
+    establish legacy intent or give any KNOWN DEFECT classification; are not V2 design decisions, requirements or implementation
+    instructions; and do not authorise legacy-system changes or development.
+Unchanged: PD-11's MATCH components and UNKNOWN component; PD-13 and PD-16 (UNKNOWN / NOT ESTABLISHED, no treatment); the batch-1
+entries A09-01 to A09-36 and their statuses (including A09-01, A09-02, A09-03, A09-23, A09-24 and A09-36, which touch these findings);
+the four second-person Evidence phrases in A09-19, A09-24, A09-26 and A09-35; every earlier topic's record, treatment and Open Issues
+entry; the AUDIT's results, classifications, severity words, latent labels and counts (99 A09 register entries: 80 ISSUE, 19 UNKNOWN /
+NOT ESTABLISHED).
+
+3. PROPOSED RECORDING (written only after your confirmation; then the exact register diff goes to ChatGPT for review and to you for
+   one approval before the commit)
+- Open Issues Register (T3 must stay traceable; no existing A09 entry records a PD treatment question, so new entries, no duplicate):
+  five new entries, one per group, A09-37 to A09-41:
+    A09-37 group PD-A (PD-03 to PD-07); A09-38 group PD-B (PD-01, PD-02); A09-39 group PD-C (PD-08, PD-09, PD-10, PD-12);
+    A09-40 group PD-D (PD-11 part (i) and part (ii), each T3, named separately); A09-41 group PD-E (PD-14, PD-15, PD-30).
+  Each entry: the treatment question; the records (AUDIT section 5.3) and a short evidence summary; impact (no count or classification
+  changes); owner (Rama decides; Claude records); raised 07-Dec-2026, batch 2, read-back confirmed; next action: the treatment stays
+  OPEN and is carried into the RECONCILED TOPIC RECORD (Document 05, sections 8, 11.2 and 11.3); Status: "Treatment: OPEN QUESTION
+  (Rama chose T3 on 07-Dec-2026); new-system input: AGREED in part (ChatGPT's future-system consideration accepted by Rama as a
+  Phase 2 input, as quoted); OPEN QUESTION in part (its design details). Not a V2 design decision."; Resolution: the consideration
+  quoted verbatim, with Rama's five limits above.
+- Audit Findings Register, A09 section:
+    a new subsection "A09 treatment decisions": the batch-1 note, the T1 / T2 / T3 definitions, the batch 2 paragraph, and one entry
+    per group with Rama's choice (T3, OPEN), its Open Issues entry and the accepted consideration quoted verbatim;
+    the 15 PD ISSUE rows: "Raised with Rama" adds "07-Dec-2026, A09 issue discussion batch 2 (treatment decision, group PD-x); read-back
+    confirmed by Rama on 07-Dec-2026"; "Treatment" becomes "A09 batch 2, group PD-x, T3: treatment OPEN (Open Issues Register
+    A09-3x)"; "Status" stays "OPEN QUESTION";
+    the other 65 ISSUE rows: "Treatment" becomes "pending (step 8, batches 3 to 8)"; nothing else in them changes;
+    PD-13, PD-16 and the other UNKNOWN / NOT ESTABLISHED rows: unchanged (no treatment).
+- Topic Completion Register, entry A09: "Issues raised with Rama" and "Open issues" add batch 2 (15 PD treatments OPEN; A09-37 to
+  A09-41); A09 stays IN PROGRESS.
+
+4. THE FIVE ACCEPTED CONSIDERATIONS (ChatGPT's wording in its batch 2 guide, quoted verbatim; Phase 2 inputs only)
+- PD-A (guide, Q1): "Whether price helpers should have explicit, validated input contracts for rounding modes, offsets, buffers, ticks
+  and band limits, and how they should signal an unusable or non-positive result. No particular validation scheme or implementation is
+  decided here."
+- PD-B (guide, Q2): "Whether each pricing responsibility should have one clearly authoritative definition, or whether any duplicated
+  calculations should have explicit consistency controls; and how the correct instrument tick should be identified at each point. No
+  architecture or implementation is decided."
+- PD-C (guide, Q3): "Whether the future system should define one explicit target basis and calculation lifecycle, clearly define units
+  and bounds for stop/target inputs, and validate that a target is on the intended side of entry. The legacy intent conflict remains
+  OPEN; this guide does not resolve it."
+- PD-D (guide, Q4): "Whether the future system should define when a quote must be refreshed before sizing/reservation and exactly which
+  checks must be repeated on that fresh quote. The unknown intent about deviation bounds and quote age must remain unresolved unless
+  separately established."
+- PD-E (guide, Q5): "Whether the future system should validate finite, usable prices and recognised side values at a clear boundary,
+  and use one consistent rejection-status naming convention. No validation design or error model is selected here."
+
+5. YOUR CONFIRMATION
+Reply "Confirmed as written", or name what to change. Nothing is edited, committed or pushed before that.

@@ -1,0 +1,29 @@
+CLAUDE -> CHATGPT: A09 STEP 8, BATCH 2 (PART PD) — POST-PUSH REPORT (Document 07, section 6)
+Date: 07-Dec-2026, 17:10 IST
+
+1. Approval and commit
+- Rama's one explicit approval was given after your final PASS of 07-Dec-2026 on the exact staged diff (checksum 324a881d045a3013).
+- Commit 85f498fc728086363ba942200a0a6c04a2089005, parent 9c80c847c54d783cf01d5e50fb0c0b9045afcfbc, pushed to main.
+- Message: "A09: issue discussion batch 2 (part PD) recorded"; ends with the Co-Authored-By line only; no session link.
+- Author: Rama's GitHub noreply address.
+
+2. Content (the same three files you reviewed)
+- doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md (A09-37 to A09-41; fifty-sixth version)
+- doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md ("A09 treatment decisions"; 15 PD rows T3, treatment
+  OPEN; other 65 ISSUE rows "pending (step 8, batches 3 to 8)"; fiftieth version)
+- doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md (batch 2; open issues A09-01 to A09-41; the AUDIT
+  field's closing sentence brought up to date; hundred-and-fourth version)
+
+3. Verification
+- Before commit: staged checksum 324a881d045a3013 (equals the reviewed diff); identifier scan of the staged diff: no findings;
+  validator RESULT: PASS (0 failed).
+- After push: parent-diff checksum (git diff --full-index --binary HEAD~1 HEAD) 324a881d045a3013; HEAD = origin/main =
+  85f498fc728086363ba942200a0a6c04a2089005; working tree clean; validator RESULT: PASS (0 failed).
+
+4. Status
+- A09 remains IN PROGRESS. Batch 2 recorded: all 15 part PD treatments OPEN (T3); five considerations accepted as Phase 2 inputs.
+- The eight-batch decision date stays 06-Dec-2026, as your final review confirmed.
+- Next: step 8, batch 3 (part PS, the position sizer: 11 ISSUE records), draft for your review.
+
+5. Sources
+- Replace TOPIC_COMPLETION_REGISTER_AT_9c80c84.md with TOPIC_COMPLETION_REGISTER_AT_85f498f.md. DECISION_REGISTER_AT_1d6e62a.md stays.

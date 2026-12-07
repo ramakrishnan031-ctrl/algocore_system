@@ -1,0 +1,69 @@
+A09 — STEP 8, BATCH 4: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART RE, THE RISK ENGINE AND ITS RULES
+Date: 07-Dec-2026, 18:18 IST. Prepared by Claude with the batch 4 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
+and its future-system suggestions.
+
+HOW TO ANSWER
+- 5 questions, one per group of findings (11 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (A5, A6, A7, A8, B7, B8, B9, B23) stay OPEN as
+  recorded, and no choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Q1. Group RE-A — The risk engine's own notes, silent defaults and unchecked settings (2 findings: RE-01, RE-08)
+    What the audit found: many notes in the risk engine and its two rules describe things the code does not do (its inputs, its
+    constructor, "stateless", "no side effects", what a result carries, and others); and some settings fall back silently: if the
+    switch line for the symbol-direction rule were deleted, the rule would quietly switch off; a mistyped mode word becomes "observe"
+    with no log line; one missing setting gives 0 with no log; and the per-strategy cap has no range check. None of this is in effect
+    at the committed settings.
+    Example: if the mode were written "enforced" instead of "enforce", the check would quietly stay in observe mode (log only, no
+    rejection), and no message would say so.
+    Question: treatment for group RE-A?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q2. Group RE-B — Which positions the limits count: the two books and the "active" list (2 findings: RE-02, RE-11)
+    What the audit found: an intraday entry counts the positions of both books (intraday and delivery) against the overall limits, but a
+    delivery entry counts only its own delivery limits, so how many positions can be open at once depends on which book's signals arrive
+    first; the old texts disagree on which was meant (batch 1, B7 and B23, left OPEN). Separately, a trade that is in the middle of
+    exiting is left out of several counts (the open-position limit, the sector figure, the per-symbol checks) but kept in others.
+    Example: with limits of 5 overall and 3 for delivery, if 3 delivery trades open first, intraday can add only 2 (5 in all); if 5
+    intraday trades open first, delivery still sees 0 of its own and can add 3 (8 in all).
+    Question: treatment for group RE-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group RE-C — Orders still being placed: what the limits can see (4 findings: RE-03, RE-04, RE-15, RE-28)
+    What the audit found: while an order is between "capital reserved" and "trade row written", some checks cannot see it: the delivery
+    limits count only finished rows, so two delivery entries close together can both pass; the one-trade-per-symbol checks cannot see a
+    same-symbol entry in that gap; the open-position count can count one entry twice and refuse the last free slot; and in another case
+    two such entries are counted as one. Your batch 1 answers on these (A5, A6, A7, A8) stay OPEN.
+    Example: the delivery limit is 3 and 2 delivery trades are open; two new delivery signals arrive a moment apart, both see 2, both
+    pass, and 4 delivery trades open.
+    Question: treatment for group RE-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q4. Group RE-D — The capital and sector checks use different money figures (2 findings: RE-06, RE-07)
+    What the audit found: the capital check approves an entry on the plain margin, but the capital reservation that follows needs the
+    margin plus a 5 % buffer, so such an entry is then refused under a different label ("reservation failed" instead of "not enough
+    capital"); and the sector-concentration figure adds up amounts on two different bases (some with the 5 % buffer, some without), and
+    its observe-mode warning prints two figures on different bases. The trade is refused either way; the label and the figures differ.
+    Example (illustrative): Rs 10,000 is free and the entry's margin is Rs 9,800; the capital check passes, but the reservation needs
+    Rs 10,290 (with the 5 % buffer), so the entry is recorded as "reservation failed".
+    Question: treatment for group RE-D?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q5. Group RE-E — The same-direction re-entry rule (1 finding: RE-10)
+    What the audit found: the rule that stops a second same-direction entry in a symbol on the same day is switched on, works per book,
+    and keeps a symbol blocked in that direction for the rest of the day even after the first trade has closed, while the legacy ruling
+    (as the old documents state it) says a flat symbol "immediately becomes eligible again"; the old texts disagree on whether the rule
+    should be on. The intended rule itself is an open question kept under A06 and is not asked again here.
+    Example: a LONG trade in a stock closes at 11:00; a new LONG signal for the same stock at 13:00 is refused for the rest of the day.
+    Question: treatment for RE-10?   T1 / T2 / T3
+    Your answer: ____
+
+Not asked: RE-05, RE-09, RE-12, RE-13 and RE-14 (not established: no treatment); the parts of each finding that match; your batch 1
+answers (A5 to A8, B7 to B9, B23), which stay OPEN; A06's open question on the direction rule; earlier topics' agreed treatments,
+which stay unchanged.

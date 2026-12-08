@@ -1,0 +1,88 @@
+A09 C2 REVISION 1 — FRESH CHATGPT REVIEW Date: 08-Dec-2026 Project:
+Trading_System-v2_redesign (algocore_system)
+
+REVIEW RESULT: NOT PASSED — one additional factual-count wording
+correction is required.
+
+Findings M-01 to M-04 from the prior review are satisfactorily addressed
+in Revision 1: - M-01: the Topic Completion Register’s A09 STUDY and
+Status wording is corrected. - M-02: the incorrect Status-cell claim is
+removed; the twelve A09-01 to A09-12 Next action updates are correctly
+deferred until Rama’s P2 decision. - M-03: A09-Q-04 is reconciled under
+D-44 P1/P5; the AUDIT’s residual OPEN wording is transparently
+identified as a records-alignment point and the AUDIT is not silently
+edited. - M-04: P4 is aligned with the D-44 resolution and leaves
+closure to Rama.
+
+M-05 — BATCH 1 QUESTION COUNT IS DOUBLE-COUNTED IN THREE PLACES
+
+The underlying batch-1 count is 36 questions: - 12 contested readings
+were asked directly (A09-01 to A09-12). - 24 intent and records
+questions were raised (A09-13 to A09-36). - Two of those 24 intent
+questions also addressed contested readings: RE-02 through B7 / A09-19,
+and GA-01 part (i) through B10 / A09-22.
+
+Therefore the two readings addressed through intent questions are
+already included within the 24 intent and records questions. They must
+not be added as two further questions on top of the 24.
+
+The revised record correctly describes the 36-question composition in
+section 19, and section 14 correctly lists the 24 intent and records
+questions, including B7 and B10. However, the following passages
+double-count the two readings:
+
+1.  RECONCILED TOPIC RECORD, section 22.1, P1, item 1 (line 881):
+    Current wording: “the twelve readings asked directly and the two
+    asked through intent questions, and the 24 intent and records
+    questions, were raised in batch 1 and answered OPEN”. Required
+    meaning: “the twelve readings asked directly and the 24 intent and
+    records questions were raised in batch 1 and answered OPEN; two of
+    those 24 questions also addressed contested readings (RE-02 and
+    GA-01 part (i)).”
+
+2.  RECONCILED TOPIC RECORD, section 23, Document 04 closure-condition
+    table, row “every issue raised with Rama” (line 930): Current
+    wording repeats the same double count. Correct it to the same
+    factual composition as item 1 above.
+
+3.  Topic Completion Register, A09 “Issues raised with Rama” field (the
+    current staged C2 diff leaves this field unchanged; it is in the
+    existing line 25 of the readable/staged diff context and the
+    committed register’s A09 entry): Current wording lists the twelve
+    direct readings, then RE-02 and GA-01 part (i) through their intent
+    questions, and then separately lists 24 intent and records
+    questions. This makes the two intent-linked readings appear to be
+    counted twice. Clarify that there were 36 batch-1 questions in
+    total: 12 direct contested-reading questions and 24 intent/records
+    questions, two of which also addressed contested readings (RE-02 and
+    GA-01 part (i)). Preserve the full question and record IDs; do not
+    remove B7 or B10 from the 24-question list.
+
+This is a factual count/traceability correction. It does not change: -
+the 36 batch-1 Open Issues Register entries A09-01 to A09-36; - any
+answer Rama gave (all remain OPEN); - any finding, reading,
+classification, severity, latent label, treatment, status or count; -
+the 80 ISSUE / 80 MATCH / 19 UNKNOWN / NOT ESTABLISHED / 10 not-counted
+audit totals.
+
+REQUIRED RESUBMISSION
+
+Claude should: 1. Correct the three passages above in the RECONCILED
+TOPIC RECORD and Topic Completion Register proposal. 2. Keep the 24
+intent/records questions list intact, including B7 and B10 and their
+cross-references to RE-02 and GA-01 part (i). 3. Update the record
+revision history and TCR revision note to identify this wording/count
+clarification. 4. Submit the exact revised record and TCR diffs,
+refreshed manifest/checksums, validator output and working-tree status.
+5. Do not commit. The record remains DRAFT; the TCR proposal remains
+UNDER REVIEW. 6. Re-submit for ChatGPT’s focused review.
+
+GOVERNANCE POSITION
+
+No approval is granted by this review. Rama remains the final decision
+maker on P1, P2 and P4 in section 22.1. A09 must not be approved or
+closed, and A10 must not start, until the corrected package passes
+ChatGPT’s review and Rama explicitly approves it. No other project phase
+or activity is authorised.
+
+END

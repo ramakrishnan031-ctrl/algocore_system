@@ -1,0 +1,33 @@
+CLAUDE -> CHATGPT: A09 C2 — PACKAGE RESUBMISSION, REVISION 2 (your fresh review of 08-Dec-2026: M-01 to M-04 PASS; M-05 NOT PASSED)
+Date: 08-Dec-2026, 19:43 IST. From: Claude. Decision owner: Rama. Nothing committed; record DRAFT; A09 IN PROGRESS at c31c79d.
+
+1. M-05 CORRECTED (batch-1 count: 36 = 12 readings asked directly + 24 intent and records questions, B7 and B10 among the 24)
+- Record, section 22.1, P1 item 1: "the twelve readings asked directly and the 24 intent and records questions were raised in batch 1
+  and answered OPEN, 36 questions in all; two of those 24 questions also addressed contested readings (RE-02 through B7, A09-19; GA-01
+  part (i) through B10, A09-22)".
+- Record, section 23, row "every issue raised with Rama": "the twelve readings asked directly and the 24 intent and records questions
+  (36 in all; two of the 24, B7 and B10, also addressing the readings of RE-02 and GA-01 part (i)) raised in batch 1 ... (A09-01 to
+  A09-36)".
+- Topic Completion Register, A09 "Issues raised with Rama": "Batch 1, 07-Dec-2026: 36 questions, namely the twelve contested KNOWN DEFECT
+  readings asked directly (PD-06, ..., GA-01 part (iii)) and 24 intent and records questions (A09-Q-01 in two parts, ..., ISB-R4 (a)
+  and ISA-Q1), two of which also addressed contested readings (A09-Q-07, item B7, the reading of RE-02; A09-Q-09, item B10, that of
+  GA-01 part (i)), all answered OPEN, ..." The 24-question list is intact (A09-Q-07 = B7, A09-Q-09 = B10).
+- Searched the whole record: the other two places that name "two ... through intent questions" (section 10, batch 1; section 16's
+  closing paragraph) speak of the readings put (12 direct + 2 through B7 and B10), not of the question count, so they are unchanged.
+- Record revision history and TCR revision note both record the M-05 clarification. Wording only: no entry, answer, reading,
+  classification, severity, latent label, treatment, status or count changed.
+
+2. REFRESHED MANIFEST
+- A09_RECONCILED_TOPIC_RECORD_2026-12-08.md (DRAFT, Revision 1 with M-05): 965 lines; SHA-256
+  7cdf030f0a55cc873cffd7853be170ec60ce390ef4a3f76573fccc44f1b620f1 (supersedes 3d725c99...).
+- STUDY, AUDIT, ten evidence files, step-9 results: unchanged (first submission, section 2 B; record section 24).
+
+3. C2 DIFF, REVISION 2 (Topic Completion Register only)
+- Base main c31c79d47811ac6d2d627b8f8202e2389f806b51; one file; 5 insertions, 5 deletions (Status, STUDY, Issues raised with Rama,
+  RECONCILED TOPIC RECORD, revision line).
+- SHA-256 of `git diff --cached --full-index --binary`: b5d6f75b83724e76484c1a9324d0dca29a82e6e21d03afb64931fb64602431aa (supersedes
+  5a9a794c...). Validator: RESULT: PASS (0 failed). Identifier scan: SCANNED 1 files; FINDINGS 0. Real working tree clean at c31c79d.
+- Files: A09_C2_TCR_STAGED_DIFF_REVISION2_2026-12-08.txt, A09_C2_TCR_READABLE_DIFF_REVISION2_2026-12-08.txt.
+
+4. NEXT (after your PASS): Rama's one approval of the C2 commit (TCR UNDER REVIEW) -> commit and push -> your post-push check -> Rama's
+   decisions on P1, P2 and P4 (section 22.1) with the package -> the approval commit (C3), reviewed first.

@@ -1,0 +1,447 @@
+A09 — STEP 8, BATCH 5
+RAMA'S DECISION SHEET — PART FL: FUND MANAGER
+Plain-English guide with illustrative Indian-market examples and separate future-system suggestions
+
+Date: 08-Dec-2026
+Project: Trading_System-v2_redesign (algocore_system)
+Phase: Phase 1 — A09 investigation
+Batch: Step 8, Batch 5 of 8
+Scope: 19 ISSUE findings, FL-01 to FL-19
+
+IMPORTANT
+This document is to help Rama understand the six treatment questions and record his answers.
+No treatment is preselected. ChatGPT is not deciding for Rama.
+The market examples are simplified illustrations to explain the audited behaviour. They are not claims that these events occurred in live trading, and they do not change the audit evidence.
+Future-system suggestions are separate Phase 2 investigation inputs only. They are NOT approved V2 requirements, design decisions, or instructions to build anything.
+
+============================================================
+1. HOW TO ANSWER
+============================================================
+
+For each group, choose one:
+
+T1 — Agree with the finding and carry it forward as an input to Phase 2.
+     This records an input for later investigation only. It does not mean the
+     legacy behaviour must be copied into the new system.
+
+T2 — Agree with the finding, but do not carry it forward as a Phase 2 input.
+
+T3 — Leave the treatment OPEN. The finding remains listed as an open issue.
+
+You may choose one treatment for the whole group, or give a different treatment
+for an individual finding within that group.
+
+Your treatment does not change:
+- the audit evidence or what the legacy code did;
+- the finding's classification, severity or MATCH / ISSUE / UNKNOWN components;
+- any earlier topic's decision;
+- any history, intent or records question already left OPEN.
+
+After you answer, Claude must read back exactly what is to be recorded. You confirm
+that read-back before any register is changed. ChatGPT then reviews the proposed
+register diff. Rama gives separate explicit approval before commit and push.
+
+============================================================
+2. GROUP FL-A — NOTES, UNUSED METHODS AND START-UP CHECKS
+Findings: FL-05, FL-11, FL-14, FL-17, FL-18 (5 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — IN PLAIN ENGLISH
+
+- Some comments and notes in the fund-manager code describe behaviour incorrectly.
+  Examples include saying that a failed write is rolled back when it is not, or
+  saying broker costs are not deducted when the release path does deduct them.
+- Five methods have no non-test caller in the investigated code.
+- Order-intent lists are defined in two files and copied privately into a third.
+  If an import fails, that third file silently falls back to a broader account-wide
+  scope.
+- Three functions do not check whether the fund manager has completed its
+  initialization, even though the other functions do.
+
+The audit says these issues do not change a trade at the committed settings.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Suppose an operator reads a code comment saying:
+"If the capital-ledger write fails, the previous state is rolled back."
+
+The operator may believe the ledger has safely returned to its old state. But the
+audited path writes the record first and does not perform that rollback. The comment
+could therefore give the operator the wrong expectation during an incident.
+
+Another example: a method appears in the fund-manager module and looks operational,
+but the code search found no non-test caller. Its presence alone does not prove that
+the live trading workflow uses it.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Keep operational documentation, comments, function contracts and actual return
+   values consistent. Important failure behaviour should be described accurately.
+2. During Phase 2, decide which capabilities are genuinely required. Do not carry
+   unused legacy methods into the new system merely because they exist.
+3. Keep shared order-intent definitions authoritative. Avoid private copies and
+   silent fallback to a broader scope.
+4. Define one clear initialization/readiness contract. Public operations should
+   not behave unpredictably depending on which method is called first.
+5. Add tests for initialization failure, import failure and incorrect assumptions
+   about rollback or broker-cost handling.
+
+RAMA'S ANSWER — FL-A
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-05: ______  FL-11: ______  FL-14: ______  FL-17: ______  FL-18: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+3. GROUP FL-B — NUMERIC INPUTS NOT FULLY CHECKED
+Findings: FL-04, FL-19 (2 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — IN PLAIN ENGLISH
+
+- The reserve path rejects NaN and infinity, but does not fully check that values
+  are positive, that quantities are whole numbers, or that values stay within
+  sensible upper bounds.
+- A negative quantity or price can increase apparent availability and trigger a
+  capital violation and a hard trading halt.
+- The commit path does not validate the fill price or quantity adequately.
+  A missing or invalid fill price can trigger a hard halt. A zero price or zero
+  quantity can result in no margin being committed for a position that exists.
+- The audit distinguishes quantity from price: whole-number validation applies
+  to share quantity, not to price. Fractional prices can be valid.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Suppose a live equity order is for 100 shares of a stock. The broker confirms a
+fill, but an unexpected or malformed event reaches the system with quantity 0,
+or with no usable fill price.
+
+The fund manager may fail to reserve or commit the correct capital for the real
+position. In the audited cases, some invalid values lead to a hard trading halt;
+a zero price or quantity can leave a real position without the corresponding
+margin being committed.
+
+A different example is a negative quantity entering a reservation calculation.
+Instead of reserving capital, the arithmetic can make available capital appear
+larger. That is a dangerous accounting result.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Define validation separately for price, quantity, margin, costs and percentages.
+2. Enforce positive and finite values where appropriate.
+3. Apply whole-number and lot-size rules to quantity, not to price. Price precision
+   should follow the instrument and broker's permitted tick size.
+4. Define reasonable upper bounds and instrument-specific constraints.
+5. Validate broker fill events before changing capital records.
+6. If the broker confirms a real position but the internal event is malformed,
+   preserve the broker-confirmed position as a fact, prevent unsafe new admissions
+   as appropriate, and enter a controlled reconciliation process. Do not silently
+   ignore the fill or misrepresent the position.
+
+RAMA'S ANSWER — FL-B
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-04: ______  FL-19: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+4. GROUP FL-C — TOP-UPS, THE 5% BUFFER AND STRATEGY IDENTITY
+Findings: FL-01, FL-02, FL-03 (3 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — IN PLAIN ENGLISH
+
+- When a reservation is increased (a top-up), the restart replay does not include
+  the top-up entry in the same way as the commit record. The ledger can therefore
+  fail its start-up consistency check after a top-up above approximately ₹1.005.
+  The audit describes a delivery trade held across days as a scenario where the
+  start-up check could fail while that trade remains held.
+- The legacy fund manager adds a 5% buffer to every reservation for an SL-M order
+  type that the audited order routes no longer use. The named release path for
+  that buffer has no caller. The order placer's drift top-up also ignores the
+  buffer already held.
+- When a reservation is topped up, the strategy label can be lost. The per-strategy
+  limit can then undercount that strategy's exposure.
+
+These findings have linked earlier questions that remain OPEN. This treatment
+question does not answer those earlier questions.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Suppose a strategy generates a delivery buy signal for 100 shares at ₹500.
+The system reserves capital based on the initial expected price. Before the order
+is completed, the expected price moves and the reservation is topped up by ₹50.
+
+The audit says the top-up row is missing from restart replay while the commit
+record includes the increased amount. If the position remains open overnight,
+the next start-up consistency check may see a mismatch and refuse to start.
+
+Separately, imagine two strategies each have their own capital or position limit.
+A reservation belongs to Strategy A. If its strategy label is lost during a top-up,
+the per-strategy calculation may fail to count that reservation against Strategy A.
+The total capital may still be recorded, but the strategy-specific count can be
+wrong.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Make the reservation ledger complete and replayable. Every reserve, top-up,
+   commit, release and correction should have a consistent recorded event.
+2. Define whether a reservation buffer is needed at all, why it exists, how it is
+   calculated and how it is released. Do not assume the new system must retain
+   or remove the legacy 5% buffer.
+3. Preserve strategy identity and allocation metadata across top-up, commit,
+   release, restart and replay.
+4. Ensure per-strategy capacity calculations are consistent before and after
+   restart.
+5. Test price movement, repeated top-ups, overnight positions and restart replay.
+
+RAMA'S ANSWER — FL-C
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-01: ______  FL-02: ______  FL-03: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+5. GROUP FL-D — COMMITTING AND RELEASING CAPITAL
+Findings: FL-06, FL-07, FL-09 (3 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — IN PLAIN ENGLISH
+
+- The commit method is single-shot for a reservation. A second commit attempt
+  against an already committed reservation is treated as corruption and can
+  trigger a hard trading halt on the normal fill path.
+- If a broker-confirmed fill needs more margin than the reservation plus its
+  held buffer, and the bucket does not have enough remaining availability, the
+  capital calculation can go below its allowed limit. The guard raises an error
+  after the commit record and mutation have already happened. The fill is then
+  treated as corruption and trading is halted; the earlier mutation is not rolled
+  back.
+- The release method does not check that the amount, book or quantity being
+  released matches what was actually committed. It also lacks its own exactly-once
+  guard and does not adequately validate prices, quantity or costs.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Suppose the fund manager reserves ₹10,000 for an equity trade and holds an
+additional ₹500 buffer. The bucket has only ₹200 of spare availability.
+
+The broker confirms a fill that requires ₹900 more margin than originally planned.
+The extra ₹500 buffer is not enough, and the remaining ₹200 is also insufficient.
+The audited path can mutate the books and then raise a violation, treating the
+broker-confirmed fill as corruption and halting trading.
+
+Another example: a close operation releases ₹10,000, but the amount or book passed
+to the release method does not match the original committed reservation. Because
+the method does not check the committed amount/book/quantity, the internal capital
+books can become inaccurate.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Define explicit reservation and committed-position states with controlled
+   transitions.
+2. Make repeated commit/release events safe using stable broker order, trade or
+   event identifiers and idempotent processing.
+3. Define how a broker-confirmed fill that exceeds the reservation is recorded
+   and managed. A real executed position must not be erased or misrepresented
+   because internal reserved capital was insufficient.
+4. Release only against persisted committed amounts, with matching book and
+   quantity checks.
+5. Ensure release is exactly-once or safely repeatable after retries and restarts.
+6. Define reconciliation and escalation behaviour for a genuine margin shortfall.
+
+RAMA'S ANSWER — FL-D
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-06: ______  FL-07: ______  FL-09: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+6. GROUP FL-E — RESERVATIONS WITH NO HOLDER AND INTERRUPTED RECOVERY
+Findings: FL-08, FL-12, FL-16 (3 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — THREE SEPARATE ISSUES
+
+FL-12 — A reservation can remain held without a corresponding holder or trade
+on identified failure paths. It continues to count against limits and keeps
+capital unavailable until restart.
+
+FL-16 — If a close or recovery sequence is interrupted part-way, committed
+margin can remain in "used", while realised profit or loss is omitted from the
+daily loss figure. A separate interrupted adopt-then-commit recovery sequence
+can leave an OPEN trade with a RESERVE-only chain that replay accepts.
+
+FL-08 — The adopted-entry recovery methods are not reached by the baseline
+main.py wiring. If those methods were reached, the restored records would be
+incorrect in the ways described by the audit.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Example 1 — FL-12:
+An order is placed but times out. The recovery path does not run. The ₹8,000
+reservation remains held even though there is no corresponding live order holder
+or trade. That ₹8,000 remains unavailable for another signal and a position slot
+can remain blocked until restart.
+
+Example 2 — FL-16:
+A trade is closed, but the process stops after the close has started and before
+the capital release and realised P&L update are both completed. The internal
+"used" margin may remain allocated and the realised loss or profit may be missing
+from the daily-loss calculation. This can make the capital and daily risk picture
+inconsistent.
+
+Example 3 — FL-08:
+A recovery method exists in the code but is not reached through the baseline
+application wiring. The audit says that if it were reached, it would restore
+some records incorrectly. This is different from FL-12's stranded reservation
+and FL-16's interrupted close/recovery state.
+
+FL-16 GROUPING
+FL-16 remains in FL-E. It is grouped here by its interrupted-close/recovery
+outcome, not because its code path is unrelated to release_used. FL-D focuses
+on commit/release validation and repeated-operation behaviour.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Give every reservation a clear owner, lifecycle state and terminal outcome.
+2. Define how orphaned reservations are detected, reconciled and released.
+3. Make timeout, cancellation, rejection and partial-failure paths deterministic.
+4. Make close processing resumable after interruption. Margin release and realised
+   P&L should be recorded exactly once.
+5. Define and test adopted-position recovery before relying on it.
+6. Distinguish an unreachable recovery path from a path that is reached but
+   restores incorrect state.
+7. Provide a reconciliation report for broker positions versus internal
+   reservations and committed capital.
+
+RAMA'S ANSWER — FL-E
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-08: ______  FL-12: ______  FL-16: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+7. GROUP FL-F — DAILY-LOSS CHECK, OPEN-TRADE VALUE FRESHNESS AND TWO-BOOK SPLIT
+Findings: FL-10, FL-13, FL-15 (3 findings)
+============================================================
+
+WHAT THE AUDIT FOUND — IN PLAIN ENGLISH
+
+- When the configured daily-loss limit is hit, the fund manager runs the square-off
+  callback while holding the capital lock. That sequence includes broker cancels
+  and exits, a notification, a two-second pause and a database step. Other capital
+  actions must wait while the lock is held.
+- Open-trade unrealised MTM values share one freshness timestamp. If one position
+  is refreshed but another is skipped, the whole map can be stamped fresh even
+  though one trade's value is stale. The audit also notes unrealised MTM is gross
+  of costs beside a net realised figure.
+- On the enabled two-book path, the configured intraday_pct is ignored. A malformed
+  allocation pair can pass validation silently. This path is dormant at the
+  committed legacy settings.
+
+ILLUSTRATIVE MARKET EXAMPLE
+
+Example 1 — FL-10:
+Suppose the configured daily-loss limit is reached during the trading session.
+The system starts square-off. While broker cancellation and exit requests are
+being processed, another signal arrives and needs a capital reservation.
+Because the capital lock remains held through the square-off callback, that
+reservation or another capital action must wait.
+
+Example 2 — FL-13:
+Suppose the system tracks two open positions, Stock A and Stock B. A refresh
+updates Stock A, but Stock B's quote or MTM refresh is skipped. If one timestamp
+is applied to the whole map, Stock B's old value may appear fresh. The audit also
+notes a gross-versus-net comparison: unrealised MTM is gross of costs while
+realised P&L is net of costs.
+
+Example 3 — FL-15:
+Suppose a two-book allocation is configured with delivery and intraday percentages.
+On the enabled two-book branch, the intraday_pct value is ignored, so a malformed
+pair can pass validation even though the disabled branch would reject it.
+
+The 0.03 (3%) value mentioned in the audit is a committed LEGACY configuration
+value for the illustrative example only. It is NOT a proposed or approved
+new-system setting.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY
+
+1. Avoid holding a capital-state lock across slow broker calls, notifications,
+   sleeps or database work. Define safe state transitions around external actions
+   and revalidate before committing results.
+2. Track freshness per position or per value, rather than using one timestamp
+   that can make a stale position look fresh.
+3. Define whether realised and unrealised P&L are gross or net, and make the
+   enforcement and reporting bases explicit and comparable.
+4. Validate capital-book percentages and allocation constraints consistently on
+   every configuration path, including enabled feature paths.
+5. Define what happens when the daily-loss limit is reached, including concurrency,
+   broker failures, partial exits and reconciliation. These are design questions
+   for Phase 2, not decisions made here.
+
+RAMA'S ANSWER — FL-F
+Whole group:  T1 / T2 / T3 / Other: ______________________
+
+If any individual finding has a different treatment:
+FL-10: ______  FL-13: ______  FL-15: ______
+
+Your reason / comment (optional):
+________________________________________________________________
+________________________________________________________________
+
+============================================================
+8. ITEMS NOT BEING DECIDED IN THIS BATCH
+============================================================
+
+- FL-20 and FL-21 are UNKNOWN / NOT ESTABLISHED. No treatment is requested.
+- MATCH components of composite findings remain MATCH.
+- Earlier Batch 1 questions/readings identified in Claude's draft remain OPEN.
+  This batch does not answer them.
+- A08-01 remains OPEN. This batch does not decide the related FL-13 / FL-15
+  historical readings.
+- Earlier topics' decisions remain unchanged.
+- The 19 treatments in this batch do not change any finding's result,
+  classification, severity or count.
+- A09 remains IN PROGRESS after this batch. No Phase 2 transition is authorised.
+
+============================================================
+9. SUMMARY — RAMA'S SIX ANSWERS
+============================================================
+
+FL-A (FL-05, FL-11, FL-14, FL-17, FL-18): ______________________
+FL-B (FL-04, FL-19): ___________________________________________
+FL-C (FL-01, FL-02, FL-03): ___________________________________
+FL-D (FL-06, FL-07, FL-09): ___________________________________
+FL-E (FL-08, FL-12, FL-16): ___________________________________
+FL-F (FL-10, FL-13, FL-15): ___________________________________
+
+Any finding-specific exceptions:
+________________________________________________________________
+________________________________________________________________
+
+Any overall comments or instructions:
+________________________________________________________________
+________________________________________________________________
+
+END OF RAMA'S DECISION SHEET

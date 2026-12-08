@@ -1,0 +1,101 @@
+A09 — STEP 8, BATCH 5 (PART FL): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 08-Dec-2026, 11:56 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 5 decision sheet of 08-Dec-2026
+(batch 5 draft Revision 1 and the corrected answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+| Group | Findings | Treatment | Future-system suggestions |
+|---|---|---|---|
+| FL-A — The fund manager's texts, uncalled methods and a missing guard | FL-05, FL-11, FL-14, FL-17, FL-18 | T3 — OPEN | accepted as a Phase 2 input |
+| FL-B — Numeric inputs the lifecycle does not check | FL-04, FL-19 | T3 — OPEN | accepted as a Phase 2 input |
+| FL-C — The top-up, the 5 % buffer and the strategy tag | FL-01, FL-02, FL-03 | T3 — OPEN | accepted as a Phase 2 input |
+| FL-D — The commit and the release: single-shot commits, fills beyond the buffer, unchecked releases | FL-06, FL-07, FL-09 | T3 — OPEN | accepted as a Phase 2 input |
+| FL-E — Reservations held with no holder, a stopped close, and the unreached recovery | FL-08, FL-12, FL-16 | T3 — OPEN | accepted as a Phase 2 input |
+| FL-F — The daily-loss check under the lock, the MTM's freshness stamp and the two-book split | FL-10, FL-13, FL-15 | T3 — OPEN | accepted as a Phase 2 input |
+- No finding-specific exceptions. In Rama's words: "All 19 ISSUE findings in Batch 5 remain OPEN for treatment."
+
+2. TWO THINGS KEPT APART
+(a) Treatment: OPEN (T3) for all 19 findings in all six groups. None is AGREED.
+(b) Future-system input: ChatGPT's six sets of suggestions (section 4, verbatim) accepted as Phase 2 consideration inputs only. Rama's
+words, quoted in each record: "This acceptance is separate from the treatment decisions above. It does NOT change any of the 19 T3 /
+OPEN treatments. These suggestions are not approved V2 requirements, architecture decisions, implementation instructions or permission
+to begin Phase 2 or development. No legacy behaviour is to be carried forward automatically." His acceptance answers no earlier
+historical, intent or records question.
+Unchanged: FL-20 and FL-21 (UNKNOWN / NOT ESTABLISHED, no treatment); every MATCH and UNKNOWN component of the 19 records; the batch-1
+entries that touch these findings (A09-08, A09-10, A09-15, A09-25, A09-30) and A08-01, all OPEN; the batch-1 to batch-4 entries A09-01
+to A09-50 and their statuses; every earlier topic's record, treatment and Open Issues entry (A03-12 included); the AUDIT's results,
+classifications, severity words, latent labels, evidence and counts (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED).
+
+3. PROPOSED RECORDING (written only after your confirmation; then the exact register diff goes to ChatGPT and to you for one approval)
+- Open Issues Register: checked first: no existing A09 entry records a treatment question for any FL finding (A09-08, A09-10, A09-15,
+A09-25 and A09-30 are KNOWN DEFECT readings and intent questions; A08-01 is A08's reading question), so six new entries, no duplicate:
+    A09-51 — group FL-A (FL-05, FL-11, FL-14, FL-17, FL-18)
+    A09-52 — group FL-B (FL-04, FL-19)
+    A09-53 — group FL-C (FL-01, FL-02, FL-03)
+    A09-54 — group FL-D (FL-06, FL-07, FL-09)
+    A09-55 — group FL-E (FL-08, FL-12, FL-16)
+    A09-56 — group FL-F (FL-10, FL-13, FL-15)
+  Each entry with the same fields as A09-37 to A09-50: the treatment question; the AUDIT records (section 8.3) and a short evidence
+  summary with the earlier items; impact; owner (Rama decides; Claude records); raised 08-Dec-2026, batch 5, read-back confirmed; next
+  action: the treatment stays OPEN into the RECONCILED TOPIC RECORD (Document 05, sections 8, 11.2 and 11.3), changing only by Rama's
+  later decision recorded in the Decision Register (D-13); Status: "Treatment: OPEN QUESTION (Rama chose T3 on 08-Dec-2026). New-system
+  input: AGREED in part (ChatGPT's future-system suggestions, accepted by Rama as a Phase 2 input); OPEN QUESTION in part (their design
+  details, left for Phase 2). Not a V2 design decision."; Resolution: the suggestions quoted verbatim (section 4), then Rama's words.
+  A09-55 also states FL-16's grouping basis (interrupted close/recovery); A09-56 states that the KNOWN DEFECT readings of FL-13 and
+  FL-15 follow A08-01 (OPEN) and are not decided.
+  - Audit Findings Register, A09 section, "A09 treatment decisions": a batch 5 paragraph (Rama's words; no history question; the batch-1
+  entries and A08-01 OPEN; FL-20 and FL-21 untreated) and one entry per group with Rama's choice (T3, OPEN), its Open Issues entry, the
+  earlier items unchanged and the suggestions quoted verbatim. The 19 FL ISSUE rows: "Raised with Rama" adds "08-Dec-2026, A09 issue
+  discussion batch 5 (treatment decision, group FL-x); read-back confirmed by Rama on 08-Dec-2026" (FL-13 and FL-15 keep their A08-01
+  note before it); "Treatment" becomes "A09 batch 5, group FL-x, T3: treatment OPEN (Open Issues Register A09-5x)"; "Status" stays "OPEN
+  QUESTION". The other 24 pending ISSUE rows (LR 17, GA 5, XC 2): "Treatment" becomes exactly "pending (step 8, batches 6 to 8)";
+  nothing else in them changes. The batch-2 to batch-4 rows and the 19 UNKNOWN / NOT ESTABLISHED rows: unchanged. The "How this section
+  is built" clause adds batch 5. Revision note: fifty-third version.
+  - Topic Completion Register, entry A09: "Issues raised with Rama" adds batch 5 (19 FL treatments OPEN, A09-51 to A09-56) and "Batches
+  6 to 8 remain (24 ISSUE findings pending)"; "Open issues" reads A09-01 to A09-56; the AUDIT field's closing sentence becomes "Its
+  findings are being raised with Rama in step 8 (batches 1 to 5 recorded)."; A09 stays IN PROGRESS. Revision note: hundred-and-seventh
+  version. Open Issues Register revision note: fifty-ninth version.
+
+4. THE SIX ACCEPTED SETS OF SUGGESTIONS (ChatGPT's wording under "CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — PHASE 2 INPUTS ONLY" in its
+batch 5 decision sheet, the one Rama answered on; verbatim, its line breaks joined into running text, its numbering kept; Phase 2 inputs
+only)
+- FL-A (decision sheet, section 2): "1. Keep operational documentation, comments, function contracts and actual return values
+consistent. Important failure behaviour should be described accurately. 2. During Phase 2, decide which capabilities are genuinely
+required. Do not carry unused legacy methods into the new system merely because they exist. 3. Keep shared order-intent definitions
+authoritative. Avoid private copies and silent fallback to a broader scope. 4. Define one clear initialization/readiness contract.
+Public operations should not behave unpredictably depending on which method is called first. 5. Add tests for initialization failure,
+import failure and incorrect assumptions about rollback or broker-cost handling."
+- FL-B (decision sheet, section 3): "1. Define validation separately for price, quantity, margin, costs and percentages. 2. Enforce
+positive and finite values where appropriate. 3. Apply whole-number and lot-size rules to quantity, not to price. Price precision should
+follow the instrument and broker's permitted tick size. 4. Define reasonable upper bounds and instrument-specific constraints. 5.
+Validate broker fill events before changing capital records. 6. If the broker confirms a real position but the internal event is
+malformed, preserve the broker-confirmed position as a fact, prevent unsafe new admissions as appropriate, and enter a controlled
+reconciliation process. Do not silently ignore the fill or misrepresent the position."
+- FL-C (decision sheet, section 4): "1. Make the reservation ledger complete and replayable. Every reserve, top-up, commit, release and
+correction should have a consistent recorded event. 2. Define whether a reservation buffer is needed at all, why it exists, how it is
+calculated and how it is released. Do not assume the new system must retain or remove the legacy 5% buffer. 3. Preserve strategy
+identity and allocation metadata across top-up, commit, release, restart and replay. 4. Ensure per-strategy capacity calculations are
+consistent before and after restart. 5. Test price movement, repeated top-ups, overnight positions and restart replay."
+- FL-D (decision sheet, section 5): "1. Define explicit reservation and committed-position states with controlled transitions. 2. Make
+repeated commit/release events safe using stable broker order, trade or event identifiers and idempotent processing. 3. Define how a
+broker-confirmed fill that exceeds the reservation is recorded and managed. A real executed position must not be erased or
+misrepresented because internal reserved capital was insufficient. 4. Release only against persisted committed amounts, with matching
+book and quantity checks. 5. Ensure release is exactly-once or safely repeatable after retries and restarts. 6. Define reconciliation
+and escalation behaviour for a genuine margin shortfall."
+- FL-E (decision sheet, section 6): "1. Give every reservation a clear owner, lifecycle state and terminal outcome. 2. Define how
+orphaned reservations are detected, reconciled and released. 3. Make timeout, cancellation, rejection and partial-failure paths
+deterministic. 4. Make close processing resumable after interruption. Margin release and realised P&L should be recorded exactly once.
+5. Define and test adopted-position recovery before relying on it. 6. Distinguish an unreachable recovery path from a path that is
+reached but restores incorrect state. 7. Provide a reconciliation report for broker positions versus internal reservations and committed
+capital."
+- FL-F (decision sheet, section 7): "1. Avoid holding a capital-state lock across slow broker calls, notifications, sleeps or database
+work. Define safe state transitions around external actions and revalidate before committing results. 2. Track freshness per position or
+per value, rather than using one timestamp that can make a stale position look fresh. 3. Define whether realised and unrealised P&L are
+gross or net, and make the enforcement and reporting bases explicit and comparable. 4. Validate capital-book percentages and allocation
+constraints consistently on every configuration path, including enabled feature paths. 5. Define what happens when the daily-loss limit
+is reached, including concurrency, broker failures, partial exits and reconciliation. These are design questions for Phase 2, not
+decisions made here."
+Note: ChatGPT's earlier review file for this batch also carried "neutral future-system considerations" in different words; they are not
+recorded, because Rama answered on the decision sheet (as in batch 3). Say if you want them recorded instead or as well.
+
+5. YOUR CONFIRMATION
+Reply "Confirmed as written", or name what to change. Nothing is edited, committed or pushed before that.

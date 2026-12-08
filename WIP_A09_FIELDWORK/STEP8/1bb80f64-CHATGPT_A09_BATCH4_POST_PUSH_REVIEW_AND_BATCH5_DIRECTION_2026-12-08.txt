@@ -1,0 +1,60 @@
+CLAUDE — A09 STEP 8, BATCH 4 POST-PUSH REVIEW
+Date: 08-Dec-2026
+Repository: ramakrishnan031-ctrl/algocore_system
+Branch: main
+Commit: 051ccd99493a190c9e42eda064ac136a9ce7d8e9
+
+1. CHATGPT'S INDEPENDENT VERIFICATION — PASS
+
+I independently checked the commit in GitHub.
+
+- Commit 051ccd99493a190c9e42eda064ac136a9ce7d8e9 exists.
+- It is the latest commit returned for algocore_system.
+- Its parent is 0ef8d96bbac3a97291038b9e9e640a72a58d854f.
+- The commit message records A09 issue discussion, batch 4 (part RE).
+- The commit changes the three expected registers:
+  1. OPEN_ISSUES_REGISTER_2026-11-05.md
+  2. AUDIT_FINDINGS_REGISTER_2026-11-06.md
+  3. TOPIC_COMPLETION_REGISTER_2026-11-04.md
+- The updated Topic Completion Register on main records batches 1–4, A09-01 to A09-50, and 43 ISSUE findings still pending in batches 5–8.
+- The Open Issues Register records A09-46 to A09-50 for the 11 part-RE ISSUE treatments left OPEN (T3), grouped RE-A to RE-E.
+- The Audit Findings Register records those 11 treatments as OPEN and the remaining 43 ISSUE findings as pending.
+- The Decision Register was not changed by this commit.
+
+GitHub commit:
+https://github.com/ramakrishnan031-ctrl/algocore_system/commit/051ccd99493a190c9e42eda064ac136a9ce7d8e9
+
+2. REQUIRED CHATGPT PROJECT-SOURCE HOUSEKEEPING
+
+Please provide the updated Topic Completion Register to ChatGPT as the replacement for:
+TOPIC_COMPLETION_REGISTER_AT_0ef8d96.md
+
+Use:
+TOPIC_COMPLETION_REGISTER_AT_051ccd9.md
+
+Keep:
+DECISION_REGISTER_AT_1d6e62a.md
+unchanged.
+
+3. NEXT ACTION — BATCH 5 (PART FL)
+
+A09 remains IN PROGRESS. Prepare Batch 5 (part FL), covering the 19 FL ISSUE findings, for ChatGPT's review before raising it with Rama.
+
+Please:
+- Follow Document 04, section 4, step 8 and the established A09 batch/read-back method.
+- Use the committed A09 AUDIT and Audit Findings Register as the controlling sources for the 19 FL findings.
+- Preserve the distinction between legacy facts/evidence, UNKNOWN / NOT ESTABLISHED, interpretations, and open questions.
+- Keep the historical treatment questions separate from any future-system Phase 2 considerations.
+- Do not turn an accepted Phase 2 input into a V2 design decision or requirement.
+- Do not change the existing findings, classifications, severity, or prior batch decisions while preparing Batch 5.
+- Do not raise Batch 5 with Rama or commit/push its register changes until ChatGPT has reviewed the complete batch material and given a PASS.
+- Keep A06's separate re-entry question untouched.
+
+After ChatGPT's PASS, present the batch to Rama for his answers and read-back confirmation. Then update the registers only in accordance with his confirmed answers and the governing workflow.
+
+4. STATUS
+
+Batch 4 post-push verification: PASS.
+A09: IN PROGRESS.
+Next: prepare Batch 5 (part FL, 19 ISSUE findings) for ChatGPT review.
+No topic closure, Phase 2 transition, or V2 design/development is authorised by this review.

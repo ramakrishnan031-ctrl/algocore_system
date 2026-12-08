@@ -1,0 +1,84 @@
+A09 — STEP 8, BATCH 5: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART FL, THE FUND MANAGER (RESERVE, COMMIT, RELEASE)
+Date: 08-Dec-2026, 11:45 IST. Prepared by Claude with the batch 5 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
+and its future-system suggestions.
+
+HOW TO ANSWER
+- 6 questions, one per group of findings (19 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (A9, A11, B3, B13, B18) stay OPEN as recorded, and
+  so does the A08 open question (A08-01) that two of them follow; no choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Background: the "fund manager" is the part that holds capital for each trade: it reserves money when a signal is approved, commits it
+when the entry fills, and releases it when the trade closes. It also runs the daily-loss check.
+
+Q1. Group FL-A — The fund manager's own notes, unused functions and a missing start-up check (5 findings: FL-05, FL-11, FL-14, FL-17,
+    FL-18)
+    What the audit found: several notes describe the code wrongly (for example, "rolled back" where nothing is rolled back, and "does not
+    deduct broker costs" where costs are deducted); five functions are never called; the lists of order types are kept in two files and
+    a third file copies them privately, falling back silently if the copy fails; and three functions skip the "has it started?" check
+    that all the others make. None of these changes a trade at the committed settings.
+    Example: a reader who trusts "if the write fails, the change is rolled back" would expect clean undo; in fact the record is written
+    first and nothing is undone.
+    Question: treatment for group FL-A?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q2. Group FL-B — Numbers the fund manager does not check (2 findings: FL-04, FL-19)
+    What the audit found: reserving capital refuses "not a number" and infinity, but not a negative or fractional quantity or price, and
+    a negative one ends in a capital violation and a full trading halt (hard kill); committing a fill does not check the fill price or
+    quantity, so a missing or "not a number" fill price also ends in a hard kill, and a zero price commits no margin for a real position.
+    None of these values arises at the committed settings and routes.
+    Example: if a fill event ever arrived with no price, the system would treat it as corruption and stop all trading for the day.
+    Question: treatment for group FL-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group FL-C — Top-ups, the 5 % buffer and the strategy label (3 findings: FL-01, FL-02, FL-03)
+    What the audit found: when the entry price moves and the reservation is topped up, the restart replay leaves out the top-up line
+    while the commit line includes it, so for any top-up above about Rs 1 the start-up check fails (batch 1, A9, left OPEN); every
+    reservation holds an extra 5 % for an order type no longer used, and its release is never called (batch 1, B13, left OPEN); and the
+    strategy label is dropped on a topped-up record, so the per-strategy limit can count one trade too few (batch 1, A11, left OPEN).
+    Example: a delivery trade is topped up by Rs 50 when the price moves; it is held overnight; next morning the start-up check finds
+    the books Rs 50 out and the system does not start.
+    Question: treatment for group FL-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q4. Group FL-D — Committing and releasing capital (3 findings: FL-06, FL-07, FL-09)
+    What the audit found: a second "filled" message for the same trade, which the code's own note calls a "spurious emergency halt",
+    stops all trading (hard kill) on the normal path; a fill priced above the reservation by more than the 5 % buffer, when the bucket
+    is nearly full, is treated as corruption and stops all trading, even though the broker confirmed the fill; and releasing capital at
+    the close does not check that the amount, book or quantity match what was committed.
+    Example (illustrative): Rs 10,000 of margin is reserved plus the 5 % buffer (Rs 500), and the bucket has Rs 200 spare; the fill
+    needs Rs 900 more margin than planned, Rs 400 beyond the buffer and more than the Rs 200 spare; the shortfall is treated as
+    corruption and the day's trading stops.
+    Question: treatment for group FL-D?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q5. Group FL-E — Money held with no owner, interrupted closes and the unused recovery path (3 findings: FL-08, FL-12, FL-16)
+    What the audit found: in several failure cases (and on the normal "order timed out" path, whose recovery is not connected) a
+    reservation stays held with no trade to release it, so it keeps counting against the limits and keeps money unavailable until a
+    restart (batch 1, B3, left OPEN); if the system stops in the middle of closing a trade, that trade's margin stays marked as used and
+    its profit or loss never enters the day's loss figure; and the recovery functions for adopted entries are never reached, and would
+    restore records wrongly if they were.
+    Example: an order times out; its Rs 8,000 reservation stays held for the rest of the day, so one position slot and Rs 8,000 stay
+    blocked.
+    Question: treatment for group FL-E?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q6. Group FL-F — The daily-loss check, the open-trade value stamp and the two-book split (3 findings: FL-10, FL-13, FL-15)
+    What the audit found: when the daily-loss limit is hit, the whole square-off (broker cancels and exits, a message, a 2-second pause,
+    a database step) runs while the capital lock is held, so every other capital action waits; the value of open trades carries one
+    "fresh" time stamp for all of them, so a stale value for one trade can be reported as fresh; and a setting for splitting capital
+    between the two books is ignored on one path, so a wrong pair of values would be accepted silently. The last two are switched off at
+    the committed settings; their known-defect readings follow the open A08 question.
+    Example: the 3 % daily-loss limit is hit at 13:10; while the system squares off all positions, no other order can reserve or release
+    capital until it finishes.
+    Question: treatment for group FL-F?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Not asked: FL-20 and FL-21 (not established: no treatment); the parts of each finding that match; your batch 1 answers (A9, A11, B3,
+B13, B18), which stay OPEN; the A08 open question A08-01; earlier topics' agreed treatments, which stay unchanged.

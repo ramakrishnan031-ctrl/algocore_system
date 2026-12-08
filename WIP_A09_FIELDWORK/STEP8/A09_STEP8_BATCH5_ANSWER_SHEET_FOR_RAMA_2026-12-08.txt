@@ -1,6 +1,6 @@
 A09 — STEP 8, BATCH 5: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART FL, THE FUND MANAGER (RESERVE, COMMIT, RELEASE)
-Date: 08-Dec-2026, 11:45 IST. Prepared by Claude with the batch 5 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
-and its future-system suggestions.
+Date: 08-Dec-2026, 11:45 IST; Revision 1, 11:50 IST (ChatGPT's six wording corrections of the same day: Q1, Q2, Q4, Q5, Q6). Prepared
+by Claude with the batch 5 draft. ChatGPT adds its own guide with examples and its future-system suggestions.
 
 HOW TO ANSWER
 - 6 questions, one per group of findings (19 findings in all). For each, write T1, T2 or T3, or your own words.
@@ -20,7 +20,7 @@ when the entry fills, and releases it when the trade closes. It also runs the da
 Q1. Group FL-A — The fund manager's own notes, unused functions and a missing start-up check (5 findings: FL-05, FL-11, FL-14, FL-17,
     FL-18)
     What the audit found: several notes describe the code wrongly (for example, "rolled back" where nothing is rolled back, and "does not
-    deduct broker costs" where costs are deducted); five functions are never called; the lists of order types are kept in two files and
+    deduct broker costs" where costs are deducted); five methods have no non-test caller; the lists of order types are kept in two files and
     a third file copies them privately, falling back silently if the copy fails; and three functions skip the "has it started?" check
     that all the others make. None of these changes a trade at the committed settings.
     Example: a reader who trusts "if the write fails, the change is rolled back" would expect clean undo; in fact the record is written
@@ -29,9 +29,10 @@ Q1. Group FL-A — The fund manager's own notes, unused functions and a missing 
     Your answer: ____
 
 Q2. Group FL-B — Numbers the fund manager does not check (2 findings: FL-04, FL-19)
-    What the audit found: reserving capital refuses "not a number" and infinity, but not a negative or fractional quantity or price, and
-    a negative one ends in a capital violation and a full trading halt (hard kill); committing a fill does not check the fill price or
-    quantity, so a missing or "not a number" fill price also ends in a hard kill, and a zero price commits no margin for a real position.
+    What the audit found: reserving capital refuses "not a number" and infinity, but `reserve` does not enforce positive values,
+    whole-number quantities or upper bounds (a negative quantity or price ends in a capital violation and a full trading halt, a hard
+    kill); and `commit_to_used` does not validate fill price or quantity, so a missing or "not a number" fill price also ends in a hard
+    kill, and a zero price or quantity commits no margin for a real position. (The whole-number rule concerns quantity, not price.)
     None of these values arises at the committed settings and routes.
     Example: if a fill event ever arrived with no price, the system would treat it as corruption and stop all trading for the day.
     Question: treatment for group FL-B?   T1 / T2 / T3   (or name a finding for a different choice)
@@ -48,10 +49,11 @@ Q3. Group FL-C — Top-ups, the 5 % buffer and the strategy label (3 findings: F
     Your answer: ____
 
 Q4. Group FL-D — Committing and releasing capital (3 findings: FL-06, FL-07, FL-09)
-    What the audit found: a second "filled" message for the same trade, which the code's own note calls a "spurious emergency halt",
-    stops all trading (hard kill) on the normal path; a fill priced above the reservation by more than the 5 % buffer, when the bucket
-    is nearly full, is treated as corruption and stops all trading, even though the broker confirmed the fill; and releasing capital at
-    the close does not check that the amount, book or quantity match what was committed.
+    What the audit found: a second commit attempt against an already committed reservation, which the code's own note calls a "spurious
+    emergency halt", stops all trading (hard kill) on the normal path; a broker-confirmed fill that requires more margin than the
+    reservation plus its held buffer, where the bucket has insufficient remaining availability, is treated as corruption after the books
+    have been changed and stops all trading; and releasing capital at the close does not check that the amount, book or quantity match
+    what was committed.
     Example (illustrative): Rs 10,000 of margin is reserved plus the 5 % buffer (Rs 500), and the bucket has Rs 200 spare; the fill
     needs Rs 900 more margin than planned, Rs 400 beyond the buffer and more than the Rs 200 spare; the shortfall is treated as
     corruption and the day's trading stops.
@@ -59,24 +61,28 @@ Q4. Group FL-D — Committing and releasing capital (3 findings: FL-06, FL-07, F
     Your answer: ____
 
 Q5. Group FL-E — Money held with no owner, interrupted closes and the unused recovery path (3 findings: FL-08, FL-12, FL-16)
-    What the audit found: in several failure cases (and on the normal "order timed out" path, whose recovery is not connected) a
-    reservation stays held with no trade to release it, so it keeps counting against the limits and keeps money unavailable until a
-    restart (batch 1, B3, left OPEN); if the system stops in the middle of closing a trade, that trade's margin stays marked as used and
-    its profit or loss never enters the day's loss figure; and the recovery functions for adopted entries are never reached, and would
-    restore records wrongly if they were.
+    What the audit found three separate things:
+    - FL-12: on the identified failure paths (and on the normal "order timed out" path, whose recovery is not connected) a reservation is
+      left held with no corresponding holder or trade, so it keeps counting against the limits and keeps money unavailable until a
+      restart (batch 1, B3, left OPEN).
+    - FL-16: if a close (or the recovery's adopt-then-commit sequence) is interrupted part-way, the trade's committed margin stays in
+      "used" and its realised profit or loss is left out of the day's loss figure.
+    - FL-08: the adopted-entry recovery methods are not reached by the baseline wiring, and would restore records incorrectly if they
+      were reached.
     Example: an order times out; its Rs 8,000 reservation stays held for the rest of the day, so one position slot and Rs 8,000 stay
     blocked.
     Question: treatment for group FL-E?   T1 / T2 / T3   (or name a finding for a different choice)
     Your answer: ____
 
 Q6. Group FL-F — The daily-loss check, the open-trade value stamp and the two-book split (3 findings: FL-10, FL-13, FL-15)
-    What the audit found: when the daily-loss limit is hit, the whole square-off (broker cancels and exits, a message, a 2-second pause,
+    What the audit found: when the configured daily-loss limit is hit, the whole square-off (broker cancels and exits, a message, a 2-second pause,
     a database step) runs while the capital lock is held, so every other capital action waits; the value of open trades carries one
-    "fresh" time stamp for all of them, so a stale value for one trade can be reported as fresh; and a setting for splitting capital
-    between the two books is ignored on one path, so a wrong pair of values would be accepted silently. The last two are switched off at
+    "fresh" time stamp for all of them, so a stale value for one trade can be reported as fresh; and the configured intraday_pct is
+    ignored on the enabled two-book path, allowing a malformed allocation pair to pass validation silently. The last two are switched off at
     the committed settings; their known-defect readings follow the open A08 question.
-    Example: the 3 % daily-loss limit is hit at 13:10; while the system squares off all positions, no other order can reserve or release
-    capital until it finishes.
+    Example (illustrative): the configured daily-loss limit (0.03, that is 3 %, in the committed legacy files, as the audit records it; not
+    a new-system setting) is hit at 13:10; while the system squares off all positions, no other order can reserve or release capital
+    until it finishes.
     Question: treatment for group FL-F?   T1 / T2 / T3   (or name a finding for a different choice)
     Your answer: ____
 

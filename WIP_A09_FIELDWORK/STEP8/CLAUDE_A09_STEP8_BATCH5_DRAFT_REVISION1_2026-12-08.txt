@@ -1,0 +1,147 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 5 DRAFT, REVISION 1 (PART FL: THE FUND MANAGER'S RESERVATION, COMMIT AND
+RELEASE), WITH THE ANSWER SHEET
+Date: 08-Dec-2026, 11:50 IST (Revision 1 of the draft of 11:40 IST: your review of 08-Dec-2026, PASS WITH REQUIRED WORDING CORRECTIONS;
+change report in section 4). From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 8 (part FL: records 8.3, handoffs 8.5, totals 8.6, could not
+establish 8.7, questions 8.8) and section 15 (a); the registers at 051ccd9 (batch 4 recorded; your post-push PASS and your batch 5
+direction of 08-Dec-2026); Document 04, section 4, step 8 and section 5.5; the rules your reviews of batches 2 to 4 settled. The answer
+sheet is the separate file A09_STEP8_BATCH5_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected).
+
+0. RULES FOR THIS BATCH (as batches 2 to 4)
+- Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
+  leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): not a V2 design decision; it
+  changes no legacy finding; no legacy behaviour becomes a new-system requirement automatically.
+- Neutral: no option preselected; your plain-English guide may give future-system suggestions separately.
+- Scope: the 19 ISSUE records of part FL (AUDIT section 8.6): FL-01 to FL-19, in six groups (section 1). Rama may answer a group as a
+  whole or name any finding in it for a different treatment. FL-20 and FL-21 are UNKNOWN / NOT ESTABLISHED and receive no treatment
+  (FL-20's question, A09-30, stays OPEN); the 11 MATCH records (FL-23 to FL-33) and FL-22 (records observation) are not put.
+- Composite records: a treatment applies only to a record's ISSUE component(s); it does not change a MATCH, UNKNOWN or latent component,
+  its classification, or any OPEN history, intent, records or KNOWN DEFECT reading. Ten of the 19 records have MATCH parts (FL-02,
+  FL-03, FL-04, FL-06, FL-08, FL-09, FL-10, FL-11, FL-12, FL-19; AUDIT section 8.6). Where Rama gives a sub-part its own treatment, the
+  record names it exactly and says that the other components are unchanged.
+- Treatment only: no new history, intent or records question. Already answered in batch 1, OPEN, and not re-asked: the KNOWN DEFECT
+  readings of FL-01 (A09-08) and FL-03 (A09-10); A09-Q-02 (FL-12; A09-15); A09-Q-12 (FL-02; A09-25); FL-R1 (FL-20; A09-30). The
+  KNOWN DEFECT readings of FL-13 and FL-15 follow the Open Issues Register entry A08-01 (OPEN; not re-asked in batch 1 and not here). A
+  treatment decides none of those readings: they stay OPEN until the RECONCILED TOPIC RECORD, and no KNOWN DEFECT is given. A03-12
+  (OPEN, cited by FL-12) is not re-asked.
+- Earlier topics: each treatment concerns A09's side only; every earlier record named below keeps its classification, treatment and
+  status, unchanged and not reopened.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT
+  ESTABLISHED). Severity words below are the AUDIT's ("not established" where the AUDIT says neither "minor" nor "latent" holds).
+
+1. THE SIX TREATMENT GROUPS (one treatment question per group)
+
+Group FL-A — The fund manager's texts, uncalled methods and a missing guard (5 findings: FL-05, FL-11, FL-14, FL-17, FL-18)
+  - FL-05 (minor): the result dataclasses' field comments do not match the returns (`margin` and `bucket` on failures;
+    `CommitResult.actual_margin` "deducted from used" though added; `ReleaseResult`'s "0 for plain release" never applies).
+  - FL-11 (minor; with MATCH parts): stated design against the code: "before commit" and "rolled
+    back" against the write-ahead order with nothing rolled back (IC-539); "does not deduct broker costs" against `release_used`
+    deducting them (IC-526); "first RESERVE row" against the latest; "frozen" and "in-place" against a plain dataclass rebuilt; others.
+  - FL-14 (minor): five methods have no non-test caller (`release_slm_buffer`, `_bucket_reserved`, `_bucket_used`,
+    `remove_unrealized_mtm`, `get_total_unrealized_mtm`).
+  - FL-17 (minor): the intent sets are held in two files and imported privately by a third, inside a `try` that falls back silently to
+    an account-wide scope.
+  - FL-18 (minor): `reset_daily_pnl`, `get_snapshot` and `get_live_reservations` do not call the initialization guard that every
+    mutator calls.
+  Earlier items: FL-17's fallback scope is RE-26's MATCH and the sizer's copy part PS's PS-22 (cited, not treated here).
+  Question: treatment for group FL-A? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group FL-B — Numeric inputs the lifecycle does not check (2 findings: FL-04, FL-19)
+  - FL-04 (minor; with a latent part and a MATCH part): `reserve` refuses NaN and infinity as A17 states, but has no positivity,
+    whole-number or upper-bound check (a negative quantity or price raises availability and ends in a violation and a hard kill); its
+    "Raises" omits several exceptions; its `except TypeError` cannot be reached.
+  - FL-19 (latent; with a MATCH part): a NaN top-up passes the `<= 0` test and stops only at the ledger write; `commit_to_used` checks
+    neither price nor quantity, so a missing, NaN or infinite fill price ends in BL-4's hard kill and a 0.0 price or quantity commits no
+    margin for a held position; and similar gaps on the MTM path.
+  Earlier items: FL-04 cites A04 OA-10 (A04 treatment group TG13); FL-19 cites A02 L-11 (A02 batch T1, group G3); part PS's PS-08
+  (UNKNOWN part; A09-17) stays as recorded. Unchanged and not reopened.
+  Question: treatment for group FL-B? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group FL-C — The top-up, the 5 % buffer and the strategy tag (3 findings: FL-01, FL-02, FL-03)
+  - FL-01 (no severity word: none established at runtime, A09-U-17): a topped-up reservation's chain is replayed without its TOP_UP row
+    while the COMMIT row's excess includes it, so the end-of-replay check fails for any top-up above about Rs 1.005; a topped-up
+    delivery trade held across days would fail every boot while it is held.
+  - FL-02 (no severity word; with a MATCH part): 5 % is added to every reservation for an SL-M margin that no order uses since stop legs
+    became stop-limit; the named release has no caller; the key is not passed; the placer's drift top-up ignores the buffer held.
+  - FL-03 (not established; with MATCH parts): the strategy tag is dropped when a record is topped up, restored or (were it wired)
+    buffer-released, and replayed records carry none, so the per-strategy cap undercounts after a top-up while another reservation of
+    the same strategy has no trade row yet.
+  Earlier items: the KNOWN DEFECT readings of FL-01 (A09-08) and FL-03 (A09-10) and FL-02's intent question, A09-25 (A09-Q-12), stay
+  OPEN and are not decided by this treatment. FL-02 bears on A02 K-08 (A02 batch T5, group G1) and part PS's PS-09 (batch 3, A09-44,
+  OPEN). Unchanged and not reopened.
+  Question: treatment for group FL-C? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group FL-D — The commit and the release: single-shot commits, fills beyond the buffer, unchecked releases (3 findings: FL-06, FL-07,
+FL-09)
+  - FL-06 (not established; with a MATCH part): `commit_to_used` is single-shot per reservation and treats a commit for an absent record
+    as corruption, so a second commit for an already committed reservation, which the method's own M-C5 text calls "a SPURIOUS
+    emergency halt", ends in BL-4's hard kill on the normal fill path; a fill after a release ends there too, as BL-4 states.
+  - FL-07 (not established; latent in part): a fill priced above the reservation beyond the buffer, in a bucket whose availability is
+    smaller than the deficit, drives the availability below -1.0; the guard then raises after the COMMIT row and the mutation, and a
+    broker-confirmed fill is escalated as corruption with a hard kill; nothing is rolled back.
+  - FL-09 (not established; with latent parts and a MATCH part): `release_used` frees the committed margin of the caller's bucket and
+    quantity with no check against the commit, no exactly-once guard of its own and no validation of its prices, quantity or costs.
+  Earlier items: FL-06 bears on A03 R-07 and A03 R-02 (A03 treatment group TG5) and A06 EV-04 (A06 treatment group TG10); FL-09 on A03
+  Q-06 and A03 Q-18 (A03 treatment group TG2). Unchanged and not reopened.
+  Question: treatment for group FL-D? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group FL-E — Reservations held with no holder, a stopped close, and the unreached recovery (3 findings: FL-08, FL-12, FL-16)
+  - FL-08 (minor at the baseline, where it is unreached; with a MATCH part): the three adopted-entry methods are unreached under the `main.py` wiring
+    (the reconciler's recovery never runs, A04 CS-08); were they wired, the restored record's intent, check and amount would be wrong in
+    the ways the record lists.
+  - FL-12 (not established; with MATCH parts): reservations can stay held with no holder (after a violation in `reserve`, a failing
+    status write, an exception in the EOD cancel, a rolled-back EOD write, a manual cleanup, and on the ordinary placement-timeout route
+    whose recovery the wiring never runs); each stays counted and keeps its margin out of availability until a restart.
+  - FL-16 (not established): A03 P-11's A09 side: after a stop between CHECK1's claim and `release_used`, a trade's committed margin
+    stays in `used` and its realized P&L never enters the day's sum; a stop between the recovery's adopt and its commit would leave an
+    OPEN trade with a RESERVE-only chain that the replay accepts.
+  Earlier items: FL-12's intent question, A09-15 (A09-Q-02), stays OPEN and is not re-asked; A03-12 (OPEN) is not re-asked. FL-08 and
+  FL-12 bear on A04 CS-08 (A04 treatment group TG18) and A06 EV-04 and EV-03 (A06 treatment group TG10); FL-12 on A06 EV-08 and PQ-02
+  (A06 treatment group TG7) and A03 R-05 and U-01 (A03 treatment groups TG2 and TG14); FL-16 is A09's side of A03 P-11 (A03 treatment
+  group TG2). Unchanged and not reopened.
+  Question: treatment for group FL-E? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group FL-F — The daily-loss check under the lock, the MTM's freshness stamp and the two-book split (3 findings: FL-10, FL-13, FL-15)
+  - FL-10 (not established; with a MATCH part): the post-trade daily-loss check runs its callback inside the capital lock, so FIX-128's
+    sequence (the alert, the whole EOD square-off, then `soft_kill`) holds the lock through broker cancels and exits, a notifier send,
+    a 2-second sleep and a database checkpoint.
+  - FL-13 (latent): the unrealized MTM carries one freshness stamp for the whole map, so a refresh that updates one open trade and skips
+    another stamps the map fresh with the skipped entry's old value, against the module's own freshness statement; the stored MTM is
+    gross of costs beside a net realized figure; no effect on enforcement at the committed values (shadow mode).
+  - FL-15 (latent): `resolve_bucket_allocation` ignores the configured `intraday_pct` on its enabled two-book branch, so a malformed pair
+    that the constructor rejects on the disabled branch is accepted silently on the enabled one; dormant at the committed values.
+  Earlier items: the KNOWN DEFECT readings of FL-13 and FL-15 follow A08-01 (OPEN) and are not decided by this treatment. FL-10 bears on
+  A04 RL-16 (A04 treatment group TG28), A01 C27 (cited by part LR) and A03 D-14 (A03 treatment group TG3). Unchanged and not reopened.
+  Question: treatment for group FL-F? T1 / T2 / T3 (or name a finding to treat differently).
+
+2. RECORDING (as batches 2 to 4; nothing written before Rama's answers and the read-back)
+- Audit Findings Register, A09 section, "A09 treatment decisions": the batch 5 paragraph and one entry per group; the 19 FL ISSUE rows:
+  "Raised with Rama" adds the batch 5 date, group and read-back (FL-13 and FL-15: after their A08-01 note), "Treatment" the group and
+  choice, "Status" AGREED for T1 or T2 once the read-back is confirmed, OPEN QUESTION for T3; the other 24 pending ISSUE rows' treatment
+  cell becomes exactly "pending (step 8, batches 6 to 8)"; earlier batch rows and the UNKNOWN / NOT ESTABLISHED rows unchanged.
+- Open Issues Register: for T3, a new entry per group (from A09-51), with no duplicate; T1 and T2 need no entry unless a separate
+  unresolved issue remains; the 50 existing A09 entries unchanged.
+- Topic Completion Register, A09: "Issues raised with Rama" and "Open issues" brought up to date; the AUDIT field's closing sentence
+  becomes "(batches 1 to 5 recorded)" only once batch 5 is recorded; A09 stays IN PROGRESS.
+- Flow: your review -> your guide -> Rama's answers -> Claude's read-back -> exact register diff -> your review -> Rama's one approval
+  -> commit and push -> your post-push check.
+
+3. POINT FROM THE FIRST VERSION, AS RESOLVED BY YOUR REVIEW
+- P1: keep FL-16 in FL-E. It is grouped there by its interrupted-close/recovery outcome, not because its code path is unrelated to
+  release_used. FL-D remains focused on commit/release validation and repeated-operation behaviour.
+
+4. CHANGE REPORT (Revision 1 against the draft of 11:40 IST)
+- This draft: only the header, section 3 and this section changed; the groups, findings, earlier items and recording rules unchanged.
+- Answer sheet (Revision 1), your corrections 1 to 6 applied:
+  1. Q1: "five methods have no non-test caller".
+  2. Q2: your wording: `reserve` does not enforce positive values, whole-number quantities or upper bounds; `commit_to_used` does not
+     validate fill price or quantity; a note that the whole-number rule concerns quantity, not price.
+  3. Q4: "a second commit attempt against an already committed reservation"; and "a broker-confirmed fill that requires more margin than
+     the reservation plus its held buffer, where the bucket has insufficient remaining availability" (with "after the books have been
+     changed", from FL-07's post-mutation guard).
+  4. Q5: FL-12, FL-16 and FL-08 set out as three separate findings, in your terms.
+  5. Q6: "when the configured daily-loss limit is hit". The example keeps the value, because the AUDIT states it as the committed legacy
+     value (FL-10's severity field: "the committed `daily_loss_limit_pct` 0.03"); it is labelled illustrative, the committed legacy value
+     as the audit records it, and "not a new-system setting". If you prefer the value removed, say so and Claude removes it.
+  6. Q6: your wording: "the configured intraday_pct is ignored on the enabled two-book path, allowing a malformed allocation pair to pass
+     validation silently".

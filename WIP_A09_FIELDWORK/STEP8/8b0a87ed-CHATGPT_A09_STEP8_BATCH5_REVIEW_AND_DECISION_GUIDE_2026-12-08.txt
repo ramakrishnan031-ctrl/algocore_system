@@ -1,0 +1,126 @@
+CHATGPT REVIEW AND DECISION GUIDE
+A09 — STEP 8, BATCH 5 (PART FL: FUND MANAGER)
+Date: 08-Dec-2026
+
+REVIEW RESULT
+PASS WITH REQUIRED WORDING CORRECTIONS.
+
+The six-group structure covers the 19 ISSUE findings listed in Claude's draft:
+FL-A: FL-05, FL-11, FL-14, FL-17, FL-18 (5)
+FL-B: FL-04, FL-19 (2)
+FL-C: FL-01, FL-02, FL-03 (3)
+FL-D: FL-06, FL-07, FL-09 (3)
+FL-E: FL-08, FL-12, FL-16 (3)
+FL-F: FL-10, FL-13, FL-15 (3)
+
+The answer sheet correctly leaves all six treatment choices blank. No T1/T2/T3 treatment is recommended or preselected in this guide. Rama alone decides each treatment.
+
+REQUIRED CORRECTIONS TO THE ANSWER SHEET
+
+1. Q1 / FL-A — precision
+The draft says five methods have no NON-TEST caller. The answer sheet says five functions are "never called". Change this to "five methods have no non-test caller" so that test-only calls are not erased from the description.
+
+2. Q2 / FL-B — numeric validation
+The answer sheet says "negative or fractional quantity or price". This is inaccurate/ambiguous: the audit's whole-number requirement applies to quantity, not price. Fractional prices can be valid. Suggested wording:
+"reserve does not enforce positive values, whole-number quantities or upper bounds; commit_to_used does not validate fill price or quantity."
+Keep price validation distinct from quantity validation.
+
+3. Q4 / FL-D — describe the failure precisely
+Replace "a second 'filled' message for the same trade" with:
+"a second commit attempt against an already committed reservation".
+This tracks the draft's exact description and avoids implying that every duplicate broker fill notification has the same effect.
+
+Also replace "a fill priced above the reservation" with:
+"a broker-confirmed fill that requires more margin than the reservation plus its held buffer, where the bucket has insufficient remaining availability".
+The problem described is the margin shortfall and post-mutation hard kill, not simply a price comparison.
+
+4. Q5 / FL-E — separate the two recovery findings
+Make clear that:
+- FL-12 concerns reservations left held without a corresponding holder/trade on the identified failure paths.
+- FL-16 concerns an interrupted close/recovery sequence: committed margin remains in used and realised P&L is omitted from the daily sum.
+- FL-08 separately concerns adopted-entry recovery methods that are not reached by the baseline wiring and would restore records incorrectly if reached.
+This avoids blending FL-08 and FL-16 into one recovery defect.
+
+5. Q6 / FL-F — avoid adding an unsupported configured value
+The answer sheet's "3% daily-loss limit" example is not stated in the Batch 5 draft. Unless the AUDIT explicitly supports that value and it is intended only as an illustrative example, replace it with "when the configured daily-loss limit is hit". Do not imply 3% is a new-system setting.
+
+6. Q6 / FL-F — clarify the two-book finding
+Prefer:
+"the configured intraday_pct is ignored on the enabled two-book path, allowing a malformed allocation pair to pass validation silently."
+This is closer to the draft's stated finding than the broader phrase "setting for splitting capital between two books is ignored".
+
+GROUPING REVIEW — P1 (FL-16)
+
+I recommend retaining FL-16 in FL-E, with a short explanation, rather than moving it to FL-D.
+
+Reason:
+- FL-D is about commit/release operation semantics: repeated commit, post-fill margin shortfall and unchecked release.
+- FL-E is about orphaned/stranded capital and interrupted recovery/close paths.
+- FL-16's key outcome follows an interruption: committed margin remains in used and realised P&L does not enter the daily sum; its second scenario concerns an interrupted adopt-to-commit recovery sequence.
+- FL-16 does touch release_used, so there is a legitimate boundary with FL-D. But its primary failure scenario is interrupted close/recovery, which fits FL-E's lifecycle/recovery theme.
+
+Suggested clarification to add to the draft's P1 response:
+"Keep FL-16 in FL-E. It is grouped there by its interrupted-close/recovery outcome, not because its code path is unrelated to release_used. FL-D remains focused on commit/release validation and repeated-operation behaviour."
+
+This is a grouping recommendation only. It does not change the finding, ownership, classification or treatment.
+
+CHATGPT'S NEUTRAL FUTURE-SYSTEM CONSIDERATIONS
+These are possible Phase 2 investigation inputs only. They are not V2 requirements, architecture decisions or implementation instructions. Nothing here assumes legacy behaviour should be retained.
+
+FL-A — Documentation, unused methods, shared definitions and initialization
+- Keep one authoritative definition for shared order/product intent sets; avoid private copies and silent broadening fallbacks.
+- Make function contracts, result fields, comments and operational documentation agree with actual behaviour.
+- Decide in Phase 2 which capabilities are genuinely required; do not carry unused legacy methods forward merely because they exist.
+- Apply an explicit and consistent initialization/readiness contract to public operations.
+
+FL-B — Numeric input validation
+- Define validation separately for prices, quantities, margins and costs.
+- Check finite and positive values where appropriate; enforce whole-number/lot-size rules on quantity, not on price.
+- Define permitted bounds, precision and instrument-specific quantity constraints.
+- Treat malformed broker fill data as a reconciliation and safety event: prevent new admissions as appropriate, preserve the broker-confirmed position, and provide a controlled recovery path. Do not assume a hard kill is always the correct response.
+
+FL-C — Reservation top-ups, buffer and strategy identity
+- Ensure the reservation ledger is complete and replayable: every top-up must be represented consistently in the event history and commit calculation.
+- Define explicitly whether any reservation buffer exists, its purpose, applicability and release lifecycle. Do not infer that the future system must retain or remove the legacy 5% buffer.
+- Preserve strategy identity and other allocation metadata across top-up, commit, release, restart and replay.
+- Make per-strategy capacity calculations consistent before and after restart.
+
+FL-D — Commit and release integrity
+- Define idempotency using stable broker order/trade/event identifiers and explicit state transitions.
+- Reconcile repeated fill notifications safely rather than automatically treating every repeat as corruption.
+- Define how a broker-confirmed fill that exceeds the reservation is recorded and managed; do not erase or misrepresent an executed position because the internal reservation was insufficient.
+- Release only against persisted committed amounts, with quantity/book checks and an exactly-once or safely repeatable contract.
+
+FL-E — Reservation ownership and interrupted recovery
+- Give every reservation an explicit owner, lifecycle state and terminal outcome; identify how orphaned reservations are detected and resolved.
+- Make timeout, cancellation, rejection and partial-failure paths release or reconcile reservations deterministically.
+- Make close processing resumable after interruption, with margin release and realised P&L recorded exactly once.
+- Define and test adopted-position recovery before it is relied upon. Distinguish a path that is unreachable from a path that is reached but restores incorrect state.
+
+FL-F — Daily-loss processing, MTM freshness and allocation validation
+- Avoid holding a capital-state lock across slow broker calls, notifications, sleeps or database work. Define a safe state transition around external actions and revalidate before committing results.
+- Track freshness per position or value, rather than allowing one refreshed item to make an entire map appear fresh.
+- Define whether unrealised and realised P&L are gross or net and keep reporting/enforcement bases explicit and comparable.
+- Validate capital-book percentages and allocation constraints consistently on every configuration path, including enabled feature paths.
+- Treat the legacy daily-loss threshold and two-book configuration as evidence to investigate, not as future-system defaults.
+
+SCOPE AND GOVERNANCE CHECK
+- The batch asks treatment only for the 19 ISSUE records FL-01 to FL-19.
+- FL-20 and FL-21 remain UNKNOWN / NOT ESTABLISHED and receive no treatment.
+- MATCH components of composite records remain MATCH and are not treated.
+- The batch 1 questions/readings and A08-01 dependencies explicitly identified in the draft remain OPEN; this batch does not decide them.
+- Earlier topics' records and treatments remain unchanged.
+- A T1 choice is a Phase 2 input only; it does not make legacy behaviour a requirement.
+- A T3 choice requires the corresponding OPEN issue to remain visible and be recorded without duplication.
+- No register changes should be made until Rama answers, Claude reads back the exact choices, and Rama confirms the read-back.
+
+NEXT REVIEW GATE
+After Rama answers:
+1. Claude reads back each group and any finding-specific exception exactly.
+2. Rama confirms the read-back.
+3. Claude prepares the exact register diff.
+4. ChatGPT reviews the diff for scope, IDs, classifications, treatment wording, OPEN dependencies, counts and consistency.
+5. Rama gives the one explicit approval before commit/push.
+6. ChatGPT performs the post-push verification.
+
+A09 remains IN PROGRESS. This Batch 5 review does not close A09 or advance the project phase.

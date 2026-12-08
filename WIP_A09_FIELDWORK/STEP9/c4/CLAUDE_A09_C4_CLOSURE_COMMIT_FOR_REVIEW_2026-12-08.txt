@@ -1,0 +1,33 @@
+A09 — C4, THE CLOSURE COMMIT: EXACT STAGED DIFF FOR CHATGPT'S REVIEW
+Date: 08-Dec-2026, 20:39 IST. Prepared by Claude. Nothing is committed until ChatGPT passes this exact diff and Rama gives his one approval.
+
+1. BASIS
+- ChatGPT's post-push verification of the approval commit 3d46edb5389e14d64cfd9e8aa9cac91f1c48a464: PASS
+  (A09_C3_POST_PUSH_CHATGPT_VERIFICATION_PASS_2026-12-08.txt), with the C4 scope it set.
+- Base: GitHub main at 3d46edb (clean). Model: A08's closure commit d73dc69 (Topic Completion Register only).
+
+2. FILES AND CHECKS
+- Exact staged diff: A09_C4_STAGED_DIFF_2026-12-08.txt
+  SHA-256 of `git diff --cached --full-index --binary`: 22f54d9f5f20ddf567aaf9c99159e976cf2e3805e50507ca62b613cf46fd1551
+- Readable word diff: A09_C4_READABLE_DIFF_2026-12-08.txt
+- 1 file modified: doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md (4 lines changed).
+  Validator validate_algocore_workspace_2026-11-04.py: RESULT: PASS (0 failed). Identifier scan: 0 findings.
+
+3. WHAT CHANGES (entry A09 and the revision history only; no other topic or register)
+- Status: begins "CLOSED, on 2026-12-08, with its 66 Open Issues Register entries (A09-01 to A09-66) and its 19 UNKNOWN / NOT
+  ESTABLISHED items still visible and carried forward (Document 05, sections 11.2 and 11.3; D-24); closing resolves none of them:
+  ChatGPT verified the approval commit `3d46edb` the same day (PASS)." The approval text stays as history ("APPROVED BY RAMA earlier
+  on 2026-12-08 ..."), its closing phrase put in the past tense ("A09 was to close once ChatGPT had verified the approval commit").
+- Publication reference: "approved and published at commit `3d46edb5389e14d64cfd9e8aa9cac91f1c48a464`, verified by ChatGPT on
+  08-Dec-2026 (Document 07, section 6.3)".
+- Closure date: "2026-12-08: closed with open issues under Document 05, section 11.2 (D-24), after ChatGPT verified the approval commit
+  (Document 04, section 11)." It names the 66 entries (the 15 contested KNOWN DEFECT readings kept OPEN with no KNOWN DEFECT given;
+  the 30 T3 treatment entries), the 19 UNKNOWN / NOT ESTABLISHED items and the record's Part D as carried forward, and states that
+  closing resolves none of them.
+- Revision history: Hundred-and-thirteenth version note ("A10 is not opened (D-23)").
+- Unchanged: the STUDY, AUDIT, RECONCILED, Issues raised, Open issues, Approval fields; "Topics not yet opened" (A10 to A17, A20,
+  A18 and A19), as A08's closure left it.
+
+4. AFTER YOUR PASS
+Rama's one approval; commit "A09 closed: approval commit 3d46edb verified by ChatGPT"; push; post-push report with the byte comparison.
+A10 starts only after your verification of C4 and your A10 investigation direction (D-23).

@@ -1,5 +1,5 @@
 A09 — C3, THE APPROVAL COMMIT: EXACT STAGED DIFF FOR CHATGPT'S REVIEW — REVISION 1
-Date: 08-Dec-2026, 20:33 IST (Revision 1; first version 20:22 IST, not passed by ChatGPT: the Status cells of A09-01 to A09-12 and
+Date: 08-Dec-2026, 20:27 IST (Revision 1; first version 20:22 IST, not passed by ChatGPT: the Status cells of A09-01 to A09-12 and
 the record's point P5). Prepared by Claude. Nothing is committed until ChatGPT passes this exact diff and Rama gives his one approval.
 
 1. BASIS

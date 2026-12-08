@@ -1,0 +1,75 @@
+A09 — STEP 8, BATCH 6: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART LR, THE CAPITAL LEDGER, RESTART AND BROKER SYNC
+Date: 08-Dec-2026, 12:45 IST. Prepared by Claude with the batch 6 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
+and its future-system suggestions.
+
+HOW TO ANSWER
+- 5 questions, one per group of findings (17 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (A10, A12, B14, B22) stay OPEN as recorded, and no
+  choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Background: at every start the system reads the account cash from the broker ("the seed"), rebuilds the capital still held by open
+trades from its own ledger ("the replay"), and checks that the books balance (the "invariant"); at 09:15 it re-reads the broker cash
+and compares (the "drift" check), and a large difference can stop trading (soft or hard kill).
+
+Q1. Group LR-A — Reading the broker's cash at start-up and at 09:15 (4 findings: LR-01, LR-02, LR-03, LR-04)
+    What the audit found: two parts of the system assume opposite things about whether the broker's cash figure already includes today's
+    realised profit, so after a mid-day restart one of them is wrong (batch 1, B14, left OPEN); the start-up and 09:15 reads accept any
+    figure, including zero, so a zero read before market open turns the 09:15 re-read into a full trading halt when the real cash is
+    Rs 2,500 or more; the 09:15 check cannot tell a deposit from a loss, so a deposit of Rs 1,000 soft-stops and Rs 2,500 hard-stops
+    trading at market open; and after a mid-day restart an open intraday trade's margin can be deducted twice.
+    Example: you add Rs 5,000 to the trading account before market open; at 09:15 the system sees Rs 5,000 more than it expected and
+    stops trading for the day.
+    Question: treatment for group LR-A?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q2. Group LR-B — What the restart rebuild gets wrong or leaves out (5 findings: LR-05, LR-06, LR-07, LR-08, LR-16)
+    What the audit found: after a restart, a trade whose commit never completed is rebuilt from its first line only, so the 15-second
+    check then sees a difference every cycle and can stop trading; a trade that was partly closed is rebuilt as if fully open, so the
+    closed part's margin stays blocked (batch 1, A10, left OPEN); a trade listed twice would be counted twice (no current path produces
+    this); a trade the rebuild skips, such as one that was exiting at the restart, holds no margin, so its later close takes margin it
+    does not hold; and some start-up errors take the general exit, with no recorded hard kill, where the code's note says they should
+    take the stricter one.
+    Example: you sold half of a 200-share delivery position yesterday; after this morning's restart the system still blocks margin for
+    all 200 shares.
+    Question: treatment for group LR-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group LR-C — Carried positions, the ledger's record and same-day profits (3 findings: LR-09, LR-10, LR-17)
+    What the audit found: at start-up the system adds the margin of carried (overnight) positions to its total without writing a ledger
+    line, so the ledger's opening line shows a smaller total than the one in use; a profit booked today can be used for new trades
+    straight away, while one of the system's own rules says profits are usable only the next day (T+1); and the carried-margin figure is
+    never reduced when a carried position closes, so if the position was sold at the broker before the start, the system works with a
+    total that is too large for the rest of the day (batch 1, A12, left OPEN).
+    Example: a delivery position with Rs 20,000 margin was sold at the broker yesterday evening; this morning the system still counts
+    Rs 20,000 more capital than the account has.
+    Question: treatment for group LR-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q4. Group LR-D — The balance check's tolerance and the drift counter (2 findings: LR-11, LR-14)
+    What the audit found: the books-must-balance check allows a difference of Rs 1.00, while the design documents say Rs 0.01, and it
+    does not round as one rule says, which moves the point at which a full trading halt fires by up to about a rupee (batch 1, B22, left
+    OPEN); and the counter that escalates repeated small differences counts events, not checks, so three small differences in one check
+    can stop trading at once, while a lasting difference on one trade may never escalate.
+    Example: the books are out by Rs 0.50; under the documents' Rs 0.01 rule this would fail the check; the code lets it pass.
+    Question: treatment for group LR-D?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q5. Group LR-E — The ledger's notes, a misleading warning and the alert's content (3 findings: LR-12, LR-13, LR-15)
+    What the audit found: several notes describe the ledger and the start-up wrongly (for example "does not touch buckets", and "the
+    reconciler's events cannot kill"); a warning that says "possible publisher bug" is written for every normal overflow event; and the
+    drift alert and the kill reason do not say which trade, reservation or cause triggered them, although the check's own note says they
+    should. None of these changes a trade.
+    Example: trading stops with the reason "capital drift"; the alert does not say which trade caused it, so it has to be traced in the
+    logs.
+    Question: treatment for group LR-E?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Not asked: LR-18 (not established: no treatment); the parts of each finding that match; your batch 1 answers (A10, A12, B14, B22), which
+stay OPEN; earlier topics' agreed treatments and open questions, which stay unchanged.

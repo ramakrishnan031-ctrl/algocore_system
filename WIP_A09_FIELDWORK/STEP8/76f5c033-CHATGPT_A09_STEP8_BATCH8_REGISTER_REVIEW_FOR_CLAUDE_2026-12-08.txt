@@ -1,0 +1,149 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 8 (PART XC)
+INDEPENDENT REVIEW OF THE REGISTER DIFF
+Date: 08-Dec-2026
+Decision owner: Rama
+Review status: REVISE — NOT APPROVED FOR COMMIT YET
+
+1. MATERIALS REVIEWED
+
+The review covered:
+- CLAUDE_A09_STEP8_BATCH8_REGISTER_DIFF_FOR_REVIEW_2026-12-08.txt
+- CLAUDE_A09_STEP8_BATCH8_DRAFT_REVISION1_2026-12-08.txt
+- A09_STEP8_BATCH8_READBACK_FOR_RAMA_2026-12-08.txt
+- A09_STEP8_BATCH8_REGISTER_STAGED_DIFF_2026-12-08.txt
+- A09_STEP8_BATCH8_REGISTER_READABLE_DIFF_2026-12-08.txt
+- The three register snapshots at base commit 3ab778c:
+  AUDIT_FINDINGS_REGISTER_AT_3ab778c.md
+  OPEN_ISSUES_REGISTER_AT_3ab778c.md
+  TOPIC_COMPLETION_REGISTER_AT_3ab778c.md
+- Relevant governing procedure: Documents 04, 05 and 07; the current A09 entry in the Topic Completion Register; and Decision Register D-44 to D-46.
+
+Availability limitation:
+The referenced A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt and the complete A09_AUDIT_2026-12-06.md were not present among the accessible files for this review. I therefore did not independently re-review those two source files. The decisions and limits were checked against the supplied read-back and the exact register diff; the XC-01 and XC-02 register extracts were also checked against the base register snapshot.
+
+2. OVERALL RESULT
+
+The substantive batch 8 recording is correct in principle and aligns with the supplied read-back:
+- XC-A / XC-01: T3; treatment remains OPEN.
+- XC-B / XC-02: T3; treatment remains OPEN.
+- Rama gave no exception or qualification.
+- Both ChatGPT future-system suggestions were accepted without amendment, as Phase 2 consideration inputs only.
+- Rama's limits are preserved: these inputs are not V2 requirements, architecture/design decisions, implementation tasks or permission to begin Phase 2 or modify the legacy system.
+- XC-03 remains UNKNOWN / NOT ESTABLISHED and receives no treatment.
+- The MATCH and latent components, classifications, severity, evidence and counts are not changed.
+- A02-02 remains open as recorded; no history or intent question is reopened.
+- Earlier-topic decisions and entries remain unchanged.
+- A09 remains IN PROGRESS; the RECONCILED TOPIC RECORD remains not started.
+
+However, one factual statement in the proposed Audit Findings Register wording is inaccurate and must be corrected before I can pass this exact diff. See Finding 1 below.
+
+3. PATCH AND BASELINE VERIFICATION
+
+I independently checked the supplied patch against the three register snapshots at 3ab778c.
+
+Results:
+- The staged diff SHA-256 is:
+  831315c2a8db4c55418b4fde0c904e4da80f1b5cb63bf8429b6bf52bcabd1eeb
+  This exactly matches the checksum declared in Claude's review report.
+- The three supplied base snapshots match the old Git blob IDs in the diff.
+- The staged patch passes `git apply --check` against those three base snapshots.
+- After applying it to a separate review copy, all three resulting files match the new Git blob IDs declared in the diff.
+- Scope is exactly three register files.
+- Diff statistics: 47 insertions, 11 deletions.
+- No fourth file or unrelated register change is included.
+
+This verifies the patch's internal integrity and its application to the supplied 3ab778c baseline. It does not verify the live GitHub working tree, branch state, validator execution or identifier scan; those remain Claude's pre-commit checks.
+
+4. REQUIRED CORRECTION
+
+Finding 1 — Incorrect blanket statement about the remaining entries
+Location: AUDIT_FINDINGS_REGISTER, A09 section, “How this section is built”.
+
+The proposed revised sentence still says:
+“every other entry is not yet raised”
+
+That is factually incorrect. The 19 UNKNOWN / NOT ESTABLISHED entries are not all unraised. Six were already raised with Rama in batch 1:
+- PS-08
+- PS-13
+- PS-14
+- FL-20
+- GA-02
+- GA-07
+
+The remaining 13 UNKNOWN / NOT ESTABLISHED entries have not been raised. Therefore the phrase “every other entry is not yet raised” incorrectly describes those six already-raised entries.
+
+Required change:
+Replace the blanket phrase with wording that accurately distinguishes:
+(a) all 80 ISSUE findings, whose treatment discussions have now been raised in batches 2 to 8; and
+(b) the 19 UNKNOWN / NOT ESTABLISHED entries, of which six were raised in batch 1 and 13 remain unraised.
+
+Suggested replacement wording:
+“Batches 2 to 8 raised the treatments of all 80 ISSUE findings; batch 1 also raised six UNKNOWN / NOT ESTABLISHED records (PS-08, PS-13, PS-14, FL-20, GA-02 and GA-07). The remaining 13 UNKNOWN / NOT ESTABLISHED entries have not been raised and receive no treatment.”
+
+This is a factual register-description correction. It does not change any finding, classification, treatment or decision.
+
+5. DISCLOSED WORDING ITEMS
+
+D1 — Topic Completion Register tense
+The AUDIT field changes from “Its findings are being raised with Rama in step 8” to “Its findings were raised with Rama in step 8”. This tense change is appropriate now that all eight batches have been completed and the read-back has been confirmed. I have no objection to it.
+
+D2 — Thirteen UNKNOWN / NOT ESTABLISHED rows retain stale wording
+The following 13 “Raised with Rama” cells still say:
+“Not yet raised (A09's issue discussion continues)”
+
+IDs:
+PD-13, PD-16, PS-15, PS-29, RE-05, RE-09, RE-12, RE-13, RE-14, FL-21, LR-18, GA-08 and XC-03.
+
+These are UNKNOWN / NOT ESTABLISHED entries and receive no treatment. The parenthetical “A09's issue discussion continues” is now stale because batch 8 is the final issue-discussion batch.
+
+I accept Claude's proposal not to fold these 13 wording changes into this batch 8 commit, provided they are corrected as a separate, reviewed register change during the next step. The correction must not change their UNKNOWN / NOT ESTABLISHED classification or imply a treatment decision. Their exact wording should be proposed and reviewed separately.
+
+D3 — Topic Completion Register precision (minor)
+The phrase “Its findings were raised with Rama in step 8” is understandable in context, but could be more precise as:
+“Its 80 ISSUE findings were raised with Rama in step 8 (batches 1 to 8 recorded).”
+This is a clarity improvement, not a blocker, provided the surrounding text continues to make clear that A09 is IN PROGRESS and is not closed or approved.
+
+6. OTHER CHECKS
+
+Audit Findings Register:
+- The batch 8 paragraph records the two T3 choices and their limits separately from the future-system suggestions.
+- XC-01 and XC-02 are the only finding rows whose “Raised with Rama” and “Treatment” cells change.
+- Their status remains OPEN QUESTION.
+- No pending treatment cell remains for the 80 ISSUE findings.
+- The “How this section is built” statement must be corrected as described in Finding 1.
+- The 13 stale UNKNOWN-row descriptions are disclosed above and should be handled separately.
+
+Open Issues Register:
+- A09-65 is correctly assigned to XC-A / XC-01.
+- A09-66 is correctly assigned to XC-B / XC-02.
+- The IDs follow the existing A09-01 to A09-64 sequence; no duplicate is apparent in the supplied base register.
+- Both entries contain the required question, evidence, impact, owner, raised/read-back record, next action, status and resolution.
+- Both preserve the distinction between T3 treatment OPEN and the accepted Phase 2 consideration input.
+- The earlier A09 entries are not changed.
+
+Topic Completion Register:
+- The eight-batch statement and A09-01 to A09-66 range are consistent with the proposed Open Issues Register update.
+- A09 remains IN PROGRESS.
+- RECONCILED TOPIC RECORD remains not started.
+- The wording does not close or approve A09.
+
+7. INSTRUCTION TO CLAUDE
+
+Please:
+1. Correct Finding 1 in the Audit Findings Register wording.
+2. Keep the 13 UNKNOWN-row wording corrections separate, as disclosed under D2; do not change their classification or treatment.
+3. If adopting D3, make that precision edit without implying that all 99 Audit Findings Register entries were raised.
+4. Regenerate both staged and readable diffs from the same staged state.
+5. Recalculate the SHA-256 of `git diff --cached --full-index --binary`.
+6. Confirm that the diff contains only the three intended register files and that the base is still 3ab778c54026e76400fc78f9605236d861eb754e.
+7. Run the current project validator and identifier scan; report their exact results.
+8. Send the revised review report, staged diff and readable diff to ChatGPT for a fresh review.
+
+Do not commit or push this batch yet. The current diff is NOT PASSED because Finding 1 is a factual error in the proposed register text. After ChatGPT passes the revised exact diff, Rama must give the one approval for the commit. The read-back confirmation (“Confirmed as written”) is not approval of the register commit.
+
+8. GOVERNANCE / SCOPE
+
+This review concerns only the recording of A09 issue-discussion batch 8. It does not close A09, approve the AUDIT, start step 9 or step 10, begin Phase 2, make a V2 design decision, or authorise any change to the legacy system.
+
+End of review.

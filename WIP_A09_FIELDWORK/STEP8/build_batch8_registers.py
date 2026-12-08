@@ -79,11 +79,17 @@ t = once(t, 'to batch-6 row or UNKNOWN / NOT ESTABLISHED row changed; no entry o
          'groups XC-A and XC-B, so the 2 part XC treatments stay OPEN (Open Issues Register A09-65 and A09-66), with ChatGPT\'s future-system '
          'suggestion for each group accepted without amendment as a Phase 2 consideration input, after the read-back Rama confirmed the same '
          'day; the XC-01 and XC-02 rows\' "Raised with Rama" and treatment cells updated (status OPEN QUESTION); no pending treatment cell '
-         'remains; no result, classification, severity, latent label, count, batch-1 to batch-7 row or UNKNOWN / NOT ESTABLISHED row '
+         'remains; the A09 "How this section is built" clause now states that batches 2 to 8 raised the treatments of all 80 ISSUE '
+         'findings, that batch 1 also raised questions on six UNKNOWN / NOT ESTABLISHED records and that 13 have not been raised (it '
+         'previously read "every other entry is not yet raised", which did not fit those six); no result, classification, severity, latent label, count, batch-1 to batch-7 row or UNKNOWN / NOT ESTABLISHED row '
          'changed; no entry of A01 to A08 changed.')
-t = once(t, 'batch 7 (08-Dec-2026) raised the treatments of the 5 part GA ISSUE findings, all left OPEN (T3); every other entry',
+t = once(t, 'batch 7 (08-Dec-2026) raised the treatments of the 5 part GA ISSUE findings, all left OPEN (T3); every other entry is not yet '
+         'raised; UNKNOWN / NOT ESTABLISHED items receive no treatment.',
          'batch 7 (08-Dec-2026) raised the treatments of the 5 part GA ISSUE findings, all left OPEN (T3); batch 8 (08-Dec-2026) raised '
-         'the treatments of the 2 part XC ISSUE findings, both left OPEN (T3); every other entry')
+         'the treatments of the 2 part XC ISSUE findings, both left OPEN (T3). Batches 2 to 8 raised the treatments of all 80 ISSUE '
+         'findings; batch 1 also raised questions on six UNKNOWN / NOT ESTABLISHED records (PS-08, PS-13, PS-14, FL-20, GA-02 and GA-07), '
+         'answered OPEN. The remaining 13 UNKNOWN / NOT ESTABLISHED entries have not been raised; no UNKNOWN / NOT ESTABLISHED entry '
+         'receives a treatment.')
 td = ['',
       'Batch 8 of A09\'s issue discussion (part XC, configuration, wiring and cross-topic items; the last batch), 08-Dec-2026: Rama answered '
       'on 08-Dec-2026 in the ChatGPT chat, on Claude\'s answer sheet (batch 8 draft, Revision 1, and answer sheet, ChatGPT PASS the same '
@@ -192,7 +198,7 @@ t = once(t, 'batch 7: A09-62 to A09-64, the part GA treatments left OPEN).',
          'batch 7: A09-62 to A09-64, the part GA treatments left OPEN; batch 8: A09-65 and A09-66, the part XC treatments left OPEN).')
 t = once(t, '| Open issues | A09-01 to A09-64 (', '| Open issues | A09-01 to A09-66 (')
 t = once(t, 'Its findings are being raised with Rama in step 8 (batches 1 to 7 recorded). |',
-         'Its findings were raised with Rama in step 8 (batches 1 to 8 recorded). |')
+         'Its 80 ISSUE findings were raised with Rama in step 8 (batches 1 to 8 recorded). |')
 t = once(t, 'reads "batches 1 to 7 recorded"; A09 stays IN PROGRESS. No other entry or topic changed.',
          'reads "batches 1 to 7 recorded"; A09 stays IN PROGRESS. No other entry or topic changed. Hundred-and-tenth version, 2026-12-08: '
          'A09\'s issue discussion, batch 8 of 8 (part XC), recorded: the treatments of the 2 part XC ISSUE findings left OPEN by Rama (T3) on '

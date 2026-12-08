@@ -1,0 +1,63 @@
+CHATGPT REVIEW — A09 STEP 8, BATCH 4 (PART RE)
+Date: 08-Dec-2026
+Base stated by Claude: algocore_system main at 0ef8d96
+Supplied staged-diff SHA-256 prefix: d27871055f344297
+
+REVIEW RESULT: NOT PASS — CORRECTIONS REQUIRED
+
+Scope reviewed
+- Audit Findings Register — A09 batch 4 treatment record and affected finding rows.
+- Open Issues Register — A09-46 to A09-50.
+- Topic Completion Register — A09 status and progress fields.
+- Claude's review handoff, staged diff, readable diff and Rama's read-back.
+
+Checks that PASS
+1. The five groups and finding allocations match the read-back:
+   RE-A: RE-01, RE-08; RE-B: RE-02, RE-11; RE-C: RE-03, RE-04, RE-15, RE-28;
+   RE-D: RE-06, RE-07; RE-E: RE-10.
+2. All 11 ISSUE findings are recorded as T3 / treatment OPEN. The five UNKNOWN items
+   RE-05, RE-09, RE-12, RE-13 and RE-14 remain untreated.
+3. The five accepted future-system suggestions in the register match the corresponding
+   five quotations in the supplied read-back. Rama's limitation is preserved: these
+   are Phase 2 inputs only, not approved V2 requirements or design decisions, and do
+   not change the T3 answers.
+4. The A06 re-entry question (A06 ET-05) remains unresolved and is not answered or
+   changed by A09-50. The RE-04 qualification about whether entries can reach the lock
+   is preserved.
+5. The arithmetic is consistent: 80 ISSUE findings total; 37 covered by batches 2–4
+   (15 + 11 + 11), leaving 43 for batches 5–8 (FL 19, LR 17, GA 5, XC 2).
+   The 19 UNKNOWN / NOT ESTABLISHED items remain untreated.
+6. The Topic Completion Register correctly keeps A09 IN PROGRESS, records batches
+   1–4, lists A09-01 to A09-50 and leaves 43 ISSUE findings pending.
+7. The staged and readable diffs contain the same substantive changes. Their only
+   differences are the expected abbreviated versus full Git blob IDs in the index
+   headers. I independently calculated the SHA-256 prefix of the supplied staged
+   diff file: d27871055f344297, matching the handover.
+
+Required corrections
+M-01 — Open Issues Register, A09-46 to A09-49:
+The Question or discrepancy field says “what treatment does the findings ... receive?”
+Correct the four entries to “what treatment do the findings ... receive?”
+
+M-02 — Open Issues Register, A09-50, Resolution:
+The sentence currently says “The finding' results, classifications ...”.
+Correct it to “The finding's results, classifications ...”.
+This correction was already identified in the preceding ChatGPT review discussion,
+but it remains in the staged and readable diffs supplied for this review.
+
+Required next steps
+1. Correct M-01 and M-02 in the three-register working copy.
+2. Regenerate the staged and readable diffs from the corrected files.
+3. Recalculate and report the new staged-diff SHA-256 prefix.
+4. Rerun the workspace validator and identifier scan on the corrected preparation copy,
+   and report their results.
+5. Submit the corrected exact diff for a fresh ChatGPT review.
+
+No commit or push is authorised by this review. After a fresh PASS, Claude must ask
+Rama for the one explicit approval before committing and pushing.
+
+Limit of this review
+The supplied handoff reports that the validator passed and the identifier scan found
+nothing. I reviewed the supplied diff artifacts and independently checked the staged
+diff file's checksum, but did not execute the repository validator or inspect the
+live Git working tree.

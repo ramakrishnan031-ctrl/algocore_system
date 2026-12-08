@@ -195,9 +195,9 @@ for gr in GROUPS:
         '', '| Field | Entry |', '|---|---|',
         '| Issue ID | %s |' % gr['oi'],
         '| Topic | A09 |',
-        '| Question or discrepancy | Treatment question (batch 4, group %s, question %s): what treatment does%s %s receive? T1, agree and '
+        '| Question or discrepancy | Treatment question (batch 4, group %s, question %s): what treatment %s %s receive? T1, agree and '
         'carry forward as a Phase 2 input; T2, agree but do not carry forward; T3, leave the treatment OPEN. |'
-        % (gr['key'], gr['q'], ' the finding' if one else '', lst if one else 'the findings ' + lst),
+        % (gr['key'], gr['q'], 'does the finding' if one else 'do the findings', lst),
         '| Evidence | AUDIT record%s %s (section 7.3): %s Earlier items: %s (The records as committed at `1d6e62a`.) |'
         % ('' if one else 's', lst, gr['ev'][0].upper() + gr['ev'][1:], gr['earlier']),
         '| Impact | No result, classification, severity, latent label or MATCH / ISSUE / UNKNOWN / NOT ESTABLISHED count changes on any '
@@ -209,11 +209,11 @@ for gr in GROUPS:
         '| Status | Treatment: OPEN QUESTION (Rama chose T3 on 07-Dec-2026). New-system input: AGREED in part (ChatGPT\'s future-system '
         'suggestion, accepted by Rama as a Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not a V2 design '
         'decision. |',
-        '| Resolution | (1) The finding%s\' results, classifications, severity words and latent labels as in the AUDIT, unchanged; MATCH '
+        '| Resolution | (1) The %s results, classifications, severity words and latent labels as in the AUDIT, unchanged; MATCH '
         'and UNKNOWN components not treated. (2) Rama\'s treatment: T3, OPEN; not an agreed treatment.%s (3) Future-system suggestion '
         'accepted by Rama (ChatGPT\'s wording in its batch 4 decision guide of 07-Dec-2026, %s, its line breaks and bullet points joined '
         'into running text; a Phase 2 input, not a design decision): "%s" Accepted as a Phase 2 input only; %s. |'
-        % ('' if one else 's', extra, gr['q'], gr['cons'], LIMITS),
+        % ('finding\'s' if one else 'findings\'', extra, gr['q'], gr['cons'], LIMITS),
     ]))
 t = t.rstrip('\n') + '\n' + '\n'.join(blocks) + '\n'
 open(OIR, 'w', encoding='utf-8').write(t)

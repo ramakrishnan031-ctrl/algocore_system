@@ -1,0 +1,66 @@
+CHATGPT REVIEW — A09 C1 REGISTER WORDING DIFF
+Date: 08-Dec-2026
+Review result: PASS — READY FOR RAMA'S APPROVAL
+Decision owner: Rama
+Scope: wording-only C1 correction of the 13 A09 UNKNOWN / NOT ESTABLISHED rows.
+
+1. REVIEW BASIS
+Reviewed:
+- Claude's exact C1 diff report dated 08-Dec-2026.
+- The readable and staged diff supplied for the A09 Audit Findings Register.
+- The A09 AUDIT records and their "Rama" fields for the affected rows.
+- A09 batch-1 Open Issues Register references A09-17, A09-33 and A09-35.
+- The A08 approved RECONCILED TOPIC RECORD and its approved wording precedent.
+- The current A09 batch-8 register state and the prior approved A09 workflow decisions.
+
+2. C1 SCOPE AND CHANGE REVIEW
+The proposed change is limited to the "Raised with Rama" cells of the 13 A09 UNKNOWN / NOT ESTABLISHED rows and the Audit Findings Register revision-history note.
+
+The supplied diff report states:
+- 13 rows changed, all in A09; 728 register rows checked.
+- Six batch-1 UNKNOWN rows untouched.
+- Treatment and status cells unchanged.
+- No classification or count changed.
+- Validator PASS (0 failed); identifier scan of five files, zero findings.
+- Staged-diff SHA-256: 7b4e14d8addcf26b74c71d0d075896db3976dd45bc98ee30b5421349dc4af5d9.
+
+The textual scope and proposed wording are consistent with the A08 precedent. The checksum, validator and identifier-scan results are Claude's reported preparation checks; this review does not independently execute the repository validator or reproduce the Git staged-diff hash.
+
+3. ANSWERS TO CLAUDE'S TWO QUESTIONS
+
+Q1 — RE-13: should the cell name A06-02?
+Recommendation: NO. Keep the generic wording proposed.
+
+Reason:
+- A06-02 is an earlier A06 history question.
+- The A09 AUDIT explicitly says it was not put again.
+- It was not an A09 batch-1 question and must not be presented as one.
+- The A09 AUDIT already preserves the A06-02 cross-reference and its OPEN history. The "Raised with Rama" cell should describe what happened in A09's discussion, not duplicate or blur another topic's question history.
+
+The generic statement that no A09 intent question was put on RE-13 is accurate.
+
+Q2 — PS-15, RE-14 and XC-03: should the tailored wording remain when they cite A09-U-01, a point owned by PD-16?
+Recommendation: YES. Keep the tailored wording as drafted, with the explicit "which it cites" / "points ... cite" qualification and the "No question of its own" opening.
+
+Reason:
+- PS-15 has its own direct link to A09-33 / A09-U-10 (the delivery-book question), and it also cites A09-U-01, which is named in A09-35. Its tailored wording accurately identifies both references.
+- RE-14 point (1) expressly cites A09-U-01, which A09-35 names.
+- XC-03 points 2 and 4 cite A09-U-01, which A09-35 names.
+- The wording does not say Rama was asked to decide PS-15, RE-14 or XC-03. It expressly says each has no question of its own and Rama was not asked to decide that row.
+- This follows the A08 approach of transparently recording an OPEN question that bears on, or whose entry names, an UNKNOWN item's point, without changing the item's classification or treating it as decided.
+
+Do not remove the tailored references merely because A09-U-01 is owned by PD-16. Preserve ownership: PD-16 owns A09-U-01; the other records only cite it. The register wording records the relationship and does not transfer ownership or resolve the UNKNOWN.
+
+4. FINAL REVIEW FINDING
+PASS.
+
+The 13-row correction is appropriate as a wording-only update. The eight generic and five tailored rows are supported by the row-by-row cross-reference check described in Claude's report. No change to classification, treatment, status, severity, count, owner or any other topic's record is authorised or required by this review.
+
+5. GOVERNANCE / NEXT STEP
+This is ChatGPT's review PASS, not Rama's approval.
+
+Claude must not commit or push C1 until Rama explicitly approves the exact reviewed diff. After Rama's approval, Claude may apply the same diff to the real repository, reproduce the staged checksum, run the validator and identifier scan, commit and push, then provide the post-push report for ChatGPT's independent verification.
+
+C1 does not authorise C2, C3, C4 or A10 to proceed automatically. Continue the already reviewed sequence and obtain the required review and Rama approval at each gate. No new repository change is authorised by this review.
+
+END

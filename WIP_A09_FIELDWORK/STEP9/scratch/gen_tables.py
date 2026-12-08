@@ -72,7 +72,7 @@ def t_b1():
         if m: summ[m.group(1)]=m.group(2)
     for i in range(1,37):
         k='A09-%02d'%i; v=oir[k]
-        title=v['title']; item=title.split(':')[0]; tq=title[len(item)+1:].strip()
+        title=v['title']; item=title.split(':')[0]; tq=title[len(item)+1:].strip().replace('Your note','[Rama\'s] note').replace('your answer','[Rama\'s] answer')
         r=v['Resolution']; q=re.search(r'\(3\).*?: "(.*?)" Accepted',r) or re.search(r'\(3\).*?: "(.*)"',r)
         rec=re.sub(r'\s*\(([^()]*\([^()]*\))*[^()]*;\s*batch-1 item [AB]\d+\)$','',summ[k])
         out.append(f"| {k} ({item}) | {esc(summ[k])} | {esc(tq)} | OPEN | {esc(first_sentence(q.group(1)) if q else '?')} |")

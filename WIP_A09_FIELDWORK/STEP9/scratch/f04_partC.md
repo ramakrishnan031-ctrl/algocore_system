@@ -33,7 +33,7 @@ Only what the registers record as his statements is set out here; the registers 
 
 ### 18.1 The 36 batch-1 entries (A09-01 to A09-36)
 
-Summaries only; the Open Issues Register quotes each question, evidence, answer and accepted consideration in full and governs. Each entry was answered OPEN on 07-Dec-2026 and records, in its Resolution (3), ChatGPT's future-system consideration that Rama accepted as a Phase 2 input (its first sentence below, by script; the full text, and any later sentences that limit it, are in the entry). No entry records a treatment: batch 1 asked none.
+Summaries only; the Open Issues Register quotes each question, evidence, answer and accepted consideration in full and governs. Each entry was answered OPEN on 07-Dec-2026 and records, in its Resolution (3), ChatGPT's future-system consideration that Rama accepted as a Phase 2 input (its first sentence below, by script; the full text, and any later sentences that limit it, are in the entry). No entry records a treatment: batch 1 asked none. The entries' titles address Rama; where a title says "your", this table writes "[Rama's]" in brackets (A09-13, A09-36).
 
 <!-- B1_TABLE -->
 

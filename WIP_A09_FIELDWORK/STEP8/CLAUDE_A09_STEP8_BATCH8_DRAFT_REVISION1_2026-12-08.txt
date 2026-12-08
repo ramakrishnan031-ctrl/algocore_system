@@ -1,13 +1,13 @@
-CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 8 DRAFT, REVISION 1 (PART XC: CONFIGURATION, WIRING AND CROSS-TOPIC ITEMS), WITH THE ANSWER
-SHEET AND THE CHANGE PLAN
-Date: 08-Dec-2026, 16:34 IST; Revision 1, 08-Dec-2026, 16:45 IST (your review of 08-Dec-2026, PASS with one clarification: P2's T2
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 8 DRAFT, REVISION 1 (PART XC: CONFIGURATION, WIRING AND CROSS-TOPIC ITEMS),
+WITH THE ANSWER SHEET AND THE CHANGE PLAN
+Date: 08-Dec-2026, 16:34 IST; Revision 1, 08-Dec-2026, 16:43 IST (your review of 08-Dec-2026, PASS with one clarification: P2's T2
 wording corrected; and one correction of Claude's own: the RECONCILED TOPIC RECORD is Document 04, section 4, step 10, not step 9).
 From: Claude. Decision owner: Rama.
 Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 11 (part XC: records 11.3, handoffs 11.5, totals 11.6, questions
 11.8); the registers at 3ab778c (batch 7 recorded; your post-push PASS of 08-Dec-2026); Document 04, section 4, step 8 and section 5.5;
 the rules your reviews of batches 2 to 7 settled. The answer sheet is the separate file
-A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected). Your future-system considerations go in your own guide, separate from the treatment
-choices; this draft gives none.
+A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected). Your future-system considerations
+go in your own guide, separate from the treatment choices; this draft gives none.
 
 0. RULES FOR THIS BATCH (as batches 2 to 7)
 - Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
@@ -83,8 +83,8 @@ Per group, by answer:
   reconciled with their evidence, and the RECONCILED TOPIC RECORD), as a separate package and review; batch 8 does not close A09.
 
 3. POINTS FOR YOUR REVIEW (OPEN QUESTION; not decided)
-- P1 (your review: PASS). Two groups of one finding each (the two findings concern unrelated subjects: a configuration mechanism with a latent effect on
-  prices, and a legacy document), rather than one group with an option to treat each differently.
+- P1 (your review: PASS). Two groups of one finding each (the two findings concern unrelated subjects: a configuration mechanism with
+  a latent effect on prices, and a legacy document), rather than one group with an option to treat each differently.
 - P2 (your review: PASS, clarified). The change plan for T1 and T2: AGREED, and no Open Issues entry, with any accepted suggestions
   quoted in the Audit Findings Register's group entry only. T2's definition is not new: it is already recorded in the Audit Findings
   Register's "A09 treatment decisions" at 3ab778c ("T2, agree but do not carry it forward"); no earlier A09 batch has selected it, so

@@ -1,0 +1,65 @@
+CHATGPT FRESH REVIEW — A09 STEP 8, BATCH 4 (PART RE)
+Date: 08-Dec-2026
+Review of corrected package received at approximately 11:14 IST.
+
+REVIEW RESULT: PASS
+
+Scope
+Reviewed the corrected Claude handoff, incremental correction diff, staged diff,
+readable diff, and supplied screenshot. Compared the staged and readable diffs,
+checked all five corrected Open Issues entries, the Audit Findings Register
+treatment updates, and the Topic Completion Register progress fields.
+
+Corrections M-01 and M-02
+PASS.
+- A09-46 to A09-49 now use the plural construction: “what treatment do the
+  findings ... receive?”
+- A09-50 correctly retains the singular construction: “what treatment does
+  the finding RE-10 receive?”
+- A09-50 Resolution now reads “The finding's results ...”.
+- No residual instance of either reported grammatical error was found in the
+  staged or readable diff.
+
+Diff integrity and scope
+PASS.
+- The incremental correction diff contains exactly five changed lines in five
+  hunks: the four Question or discrepancy fields A09-46 to A09-49 and the
+  A09-50 Resolution field.
+- The Audit Findings Register and Topic Completion Register are unchanged
+  from the previously reviewed build, as stated in Claude's handoff.
+- The staged and readable diffs contain identical substantive lines. Their
+  differences are limited to diff presentation metadata (index identifiers
+  and hunk offsets).
+- The staged diff file's SHA-256 begins d86e0df6076dd7cb, matching the checksum
+  reported in Claude's handoff.
+
+Register consistency
+PASS.
+- The 11 RE ISSUE findings are recorded in their five treatment groups:
+  RE-A (2), RE-B (2), RE-C (4), RE-D (2), RE-E (1).
+- All 11 retain T3 / treatment OPEN; none is marked T1, T2 or closed.
+- The five accepted future-system suggestions remain Phase 2 inputs only.
+  They are not V2 requirements, architecture decisions, or permission to
+  begin Phase 2.
+- The five UNKNOWN / NOT ESTABLISHED findings remain untreated.
+- Earlier linked records remain unchanged. In particular, A06 ET-05 remains
+  OPEN and is not answered by A09-50; the qualification on RE-04 concerning
+  whether the entry reaches the lock remains preserved.
+- The remaining 43 ISSUE findings are correctly identified as pending in
+  batches 5 to 8 (FL 19, LR 17, GA 5, XC 2).
+- Topic Completion Register records batches 1 to 4, A09-01 to A09-50, and
+  43 ISSUE findings pending. A09 remains IN PROGRESS.
+
+Validation limitation
+Claude reports that the workspace validator passed (0 failed), the identifier
+scan found no findings, and the real working tree remains clean at
+0ef8d96 with nothing committed or pushed. I reviewed these reported results
+but did not independently execute the validator or inspect Claude's live
+working tree. The staged diff file checksum was independently checked.
+
+Approval boundary
+This is ChatGPT's PASS of the corrected Batch 4 register diff. It is not
+Rama's approval to commit or push. Claude must now request Rama's one explicit
+approval. Until that approval is given, nothing may be committed or pushed.
+
+No change to project Sources is required.

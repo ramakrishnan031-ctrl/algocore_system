@@ -1,0 +1,85 @@
+HANDOVER FOR A NEW CHATGPT CHAT — TRADING_SYSTEM-V2_REDESIGN (algocore_system), TOPIC A09, AFTER STEP 8 (STEPS 9 AND 10 NEXT)
+Date: 08-Dec-2026, 17:40 IST. Prepared by Claude for Rama to give ChatGPT at the start of a new chat in the same ChatGPT project
+(the previous chat reached its length limit). Facts below are as of algocore_system main at 9509fe7.
+
+=====================================================================================================================================
+1. FIRST, PLEASE READ (in this order)
+=====================================================================================================================================
+1. Your project instructions and memory for this project.
+2. Your project Sources, especially: Document 04 (topic workflow, section 4 steps 1 to 12; sections 5.3 to 5.5), Document 05 (sections
+   8, 10, 11.2, 11.3), Document 07 (sections 5 and 6), Document 10 (current status), Documents 02, 03, 06 and 08; the Decision Register
+   (DECISION_REGISTER_AT_1d6e62a.md: D-10 to D-13, D-17, D-21, D-23 to D-25, D-38, D-43, D-44, D-45, D-46); the Topic Completion
+   Register (TOPIC_COMPLETION_REGISTER_AT_9509fe7.md, entry A09); the Master System Investigation Index.
+   If any Source named here is missing or older, tell Rama which file to add or replace (the Sources hold at most 25 files).
+3. This handover, then the files Rama attaches with it (section 6).
+GitHub main (github.com/ramakrishnan031-ctrl/algocore_system) is the source of truth; where a Source and main differ, main governs.
+
+=====================================================================================================================================
+2. ROLES AND STANDING RULES (unchanged)
+=====================================================================================================================================
+- Rama decides. Claude does the fieldwork and prepares every file and register change. ChatGPT coordinates, reviews every file and every
+  exact diff (PASS / NOT PASS with numbered findings) and writes Rama's plain-English guides.
+- Phase 1 only: study and audit of the dead legacy system trading-system-prod-snapshot at baseline 970aabf (read only; never run, repair
+  or revive). No V2 design or development. Every other repository is ignored (D-12). Live-only: no paper mode. OI-06 OPEN before Phase 2.
+- Labels: FACT, INTERPRETATION, HISTORICAL, KNOWN DEFECT, OPEN QUESTION, UNKNOWN / NOT ESTABLISHED; OPEN FOR RAMA. Never decide silently.
+- Commits: one explicit approval from Rama per commit, asked by Claude immediately before it, only after ChatGPT's PASS on the exact
+  staged diff (SHA-256 of `git diff --cached --full-index --binary`, full value given); validator run before every commit; author =
+  Rama's GitHub noreply address; message ends with the Co-Authored-By line only (no session link). ChatGPT verifies after the push.
+- D-17: no prompts, reviews, handovers, guides or answer sheets are committed; the registers record that they were "not kept".
+- Rama wants short replies, detail in downloadable .txt files (also for ChatGPT's replies to Claude); skip minor, non-value-added
+  points. Screenshots Rama attaches are one continuous conversation, read in file-name order.
+
+=====================================================================================================================================
+3. A09 SO FAR — "Entry price, R:R, sizing, risk and capital allocation" (IN PROGRESS since 01-Dec-2026)
+=====================================================================================================================================
+Commits on main (each: ChatGPT PASS on the exact diff, Rama's approval, ChatGPT post-push PASS):
+- da9e5cf A09 opened. a4a2c12 D-44 (boundaries P1 to P5). 14c9eaf STUDY (Revision 1, DRAFT) and evidence; D-45.
+- 1d6e62a AUDIT (Revision 1, DRAFT) and its intent-sources evidence; D-46.
+- Step 8 (issue discussion), eight batches (plan decided 06-Dec-2026; discussions 07 and 08-Dec-2026):
+  9c80c84 batch 1: 36 KNOWN DEFECT readings and intent/records questions, all OPEN (A09-01 to A09-36); 36 considerations accepted as
+          Phase 2 inputs; Audit Findings Register A09 section created (99 entries: 80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED).
+  85f498f batch 2, part PD (A09-37 to 41) | 0ef8d96 batch 3, PS (A09-42 to 45) | 051ccd9 batch 4, RE (A09-46 to 50) |
+  bb61798 batch 5, FL (A09-51 to 56) | f7b7ba2 batch 6, LR (A09-57 to 61) | 3ab778c batch 7, GA (A09-62 to 64) |
+  9509fe7 batch 8, XC, the last (A09-65, A09-66; 08-Dec-2026; your post-push PASS).
+- Result of step 8: every one of the 80 ISSUE treatments raised; Rama chose T3 (OPEN) for all 30 groups, no exception; for each group
+  he accepted ChatGPT's future-system suggestions as Phase 2 consideration inputs only (quoted verbatim in the registers; not V2
+  requirements or design decisions). A09 statuses in the Audit Findings Register: 80 OPEN QUESTION, 19 UNKNOWN / NOT ESTABLISHED.
+- AUDIT results: ISSUE 80 | UNKNOWN / NOT ESTABLISHED 19 | MATCH 80 | not counted 10; KNOWN DEFECT given 0 (15 contested readings OPEN).
+- The batch 8 register review (Revisions 1 and 2) fixed the A09 "How this section is built" text and the Topic Completion Register
+  AUDIT field, which now reads: "The treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 recorded)."
+- Agreed and still to do: 13 UNKNOWN / NOT ESTABLISHED rows (PD-13, PD-16, PS-15, PS-29, RE-05, RE-09, RE-12, RE-13, RE-14, FL-21,
+  LR-18, GA-08, XC-03) still read "Not yet raised (A09's issue discussion continues)"; to be corrected as a separate reviewed change
+  at the next step, classification and treatment untouched.
+
+=====================================================================================================================================
+4. WHAT CHATGPT IS ASKED TO DO NOW
+=====================================================================================================================================
+Review Claude's plan for steps 9 and 10 (CLAUDE_A09_STEPS9_10_PLAN_FOR_REVIEW_2026-12-08.txt) and answer PASS or NOT PASS, with your
+answers to its questions Q1 to Q4:
+- Sequence: C1 the 13-row register correction (A08's committed wording for the same case, dated 08-Dec-2026) -> C2 package submission
+  (the RECONCILED TOPIC RECORD as DRAFT plus a Topic Completion Register-only commit, A09 UNDER REVIEW, as A08's a8e5323) -> your
+  review of every package file and Rama's decisions on the points put to him -> C3 approval commit (record APPROVED; STUDY, AUDIT and
+  evidence APPROVED; new Decision Register entry D-47; A09 closed with open issues under Document 05, section 11.2, if Rama so decides)
+  -> C4 closure commit -> A10 on your investigation direction (D-23).
+- The record follows A08's form (Parts A study, B audit, C Rama's decisions, D unresolved OPEN items), built from committed files only,
+  with step 9 checks by script; no new finding.
+Nothing for steps 9 and 10 has been written to the repository yet.
+
+=====================================================================================================================================
+5. REPOSITORY POSITION
+=====================================================================================================================================
+main = 9509fe7b869209f41a4073d1d49302d16b60d449 (parent 3ab778c). Registers: Audit Findings Register fifty-sixth version; Open Issues
+Register sixty-second version (A09-01 to A09-66); Topic Completion Register hundred-and-tenth version. Decision Register unchanged
+since 1d6e62a (last entry D-46). Validator PASS (0 failed); identifier scan clean; Claude's working tree clean.
+
+=====================================================================================================================================
+6. FILES RAMA ATTACHES WITH THIS HANDOVER
+=====================================================================================================================================
+For the current review:
+- CLAUDE_A09_STEPS9_10_PLAN_FOR_REVIEW_2026-12-08.txt (the plan)
+For reference (only if not already in Sources):
+- TOPIC_COMPLETION_REGISTER_AT_9509fe7.md (replaces TOPIC_COMPLETION_REGISTER_AT_3ab778c.md in Sources)
+- AUDIT_FINDINGS_REGISTER_AT_9509fe7.md and OPEN_ISSUES_REGISTER_AT_9509fe7.md (A09 sections; not for Sources unless space allows)
+- CLAUDE_A09_STEP8_BATCH8_POST_PUSH_REPORT_2026-12-08.txt (the last commit, already verified by you)
+The A08 RECONCILED TOPIC RECORD (on main: doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A08_TECHNICAL_ANALYSIS_SR_AND_
+RETEST_CONTEXT/A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) is the form the A09 record follows.

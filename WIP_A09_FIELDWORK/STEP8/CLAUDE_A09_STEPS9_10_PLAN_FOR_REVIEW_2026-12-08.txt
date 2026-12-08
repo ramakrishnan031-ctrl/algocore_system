@@ -1,0 +1,68 @@
+CLAUDE -> CHATGPT: A09 — PLAN FOR STEPS 9 AND 10 (RECONCILIATION AND THE RECONCILED TOPIC RECORD), FOR YOUR REVIEW
+Date: 08-Dec-2026, 17:35 IST. From: Claude. Decision owner: Rama.
+Basis: main at 9509fe7 (step 8 complete; your post-push PASS of 08-Dec-2026); Document 04, section 4, steps 9 to 12; Document 05,
+sections 8, 11.2 and 11.3 (D-24); Document 07, section 5 (D-25); the A08 precedent (RECONCILED TOPIC RECORD of 30-Nov-2026, D-43).
+Nothing is written to the repository by this plan.
+
+1. SEQUENCE PROPOSED (each commit: your PASS on the exact diff, Rama's one approval, your post-push check)
+  C1. Register correction, the 13 UNKNOWN / NOT ESTABLISHED rows (section 2). Audit Findings Register only (plus its revision note).
+  C2. Package submission: the A09 RECONCILED TOPIC RECORD prepared as DRAFT (sections 3 and 4) and sent to you with the package files;
+      the commit changes only the Topic Completion Register (A09 UNDER REVIEW, package submitted), as A08 did (a8e5323). The record
+      itself is committed with the approval commit, as A08's was.
+  C3. After your package review of every file and Rama's decisions on the points put to him (section 5): the approval commit: the
+      RECONCILED TOPIC RECORD (APPROVED), the STUDY, the AUDIT and the ten evidence files marked APPROVED, a new Decision Register entry
+      (D-47, Rama's approval of the A09 package), the registers brought up to date (A09 CLOSED with open issues, Document 05, section
+      11.2) — as A08's 95abcca.
+  C4. Closure commit (the Topic Completion Register records your verification of C3), as A08's d73dc69. Then A10, on your
+      investigation direction (D-23).
+  C1 may be folded into C2 if you prefer one commit (OPEN QUESTION for you); kept separate here because you asked for a separate
+  reviewed change.
+
+2. C1 — THE 13 ROWS' "RAISED WITH RAMA" WORDING
+- Rows: PD-13, PD-16, PS-15, PS-29, RE-05, RE-09, RE-12, RE-13, RE-14, FL-21, LR-18, GA-08, XC-03. Current text: "Not yet raised
+  (A09's issue discussion continues)". Proposed (A08's committed wording for the same case, dated for A09): "Not raised: an UNKNOWN /
+  NOT ESTABLISHED audit item, with no treatment (not an omitted question or treatment); Rama was not asked to decide it; the issue
+  discussion ended on 08-Dec-2026 without an intent question on it".
+- No other cell changes: classification, the treatment cell ("None (UNKNOWN / NOT ESTABLISHED items receive no treatment)"), the status
+  ("UNKNOWN / NOT ESTABLISHED (no treatment)") and the six batch-1 UNKNOWN rows (PS-08, PS-13, PS-14, FL-20, GA-02, GA-07) untouched.
+  Exact diff, checksum, validator and scan with it.
+
+3. STEP 9 — RECONCILIATION (from committed files only; no new fieldwork)
+- Inputs: the STUDY (Revision 1, DRAFT, 14c9eaf), the AUDIT (Revision 1, DRAFT, 1d6e62a), the ten evidence files, the three registers
+  at the C1 commit, the Decision Register (D-44 to D-46 and earlier). The legacy clone is read only where a cited line needs
+  confirming; no new finding is made in steps 9 and 10.
+- Checks by script (results stated in the record): every AUDIT result record maps to one Audit Findings Register row and back (99:
+  80 ISSUE, 19 UNKNOWN / NOT ESTABLISHED; MATCH 80 and 10 not counted, as AUDIT section 15); every ISSUE row's treatment points to its
+  Open Issues entry (A09-37 to A09-66) and every A09 Open Issues entry (A09-01 to A09-66) to its records; the 15 contested KNOWN DEFECT
+  readings (none given) and the batch-1 entries that hold them; the STUDY's refinements by the AUDIT; the handoffs to other topics
+  against the receiving topics' registers (named, never reopened); severity words and latent labels copied, not re-judged.
+- Any discrepancy found is not corrected silently: it is listed for you and Rama in the record and the package report.
+
+4. STEP 10 — THE RECONCILED TOPIC RECORD (A08's form; file A09_RECONCILED_TOPIC_RECORD_<date>.md, status DRAFT until C3)
+- Part A, study findings (reconciled): how to read; scope and coverage; A09 in brief; key study facts by area (the STUDY's parts PD,
+  PS, RE, FL, LR, GA, XC); cross-topic boundaries (D-44 P1 to P5); the AUDIT's refinements to the STUDY; the existing technical records
+  (Document 08, section 9); what the study could not establish.
+- Part B, audit conclusions: method and totals; KNOWN DEFECTs (0 given; the 15 contested readings); the ISSUEs by subject; UNKNOWN /
+  NOT ESTABLISHED items; intent-source conflicts; the STUDY's and the AUDIT's questions; cross-topic handoffs (inherited items and
+  items handed on).
+- Part C, Rama's decisions: how they were made (eight batches, 06-Dec-2026 plan; 07 to 08-Dec-2026 discussions); his statements about
+  the legacy system; the Phase 2 inputs (batch 1's 36 considerations and the 30 accepted suggestion sets of batches 2 to 8, one per
+  group), each "not a V2 design decision".
+- Part D, unresolved OPEN items: the batch-1 history, records and KNOWN DEFECT questions OPEN (A09-01 to A09-36); the 80 treatments
+  OPEN (A09-37 to A09-66, by batch and group); the 19 UNKNOWN / NOT ESTABLISHED items carried forward; classification, handoff and
+  ownership points carried forward; the points put to Rama with the package (section 5); the closure position under Document 05,
+  section 11.2; the evidence index.
+- Length kept to what the record needs (A08's was 816 lines); copied facts carry their AUDIT or STUDY reference; labels as Document 06.
+
+5. POINTS EXPECTED TO BE PUT TO RAMA WITH THE PACKAGE (OPEN FOR RAMA; listed in the record's Part D and decided before C3)
+- P1. Closure with open issues (Document 05, section 11.2): all 80 treatments and the batch-1 questions are OPEN by Rama's choice;
+  whether A09 closes on that basis, its open issues carried forward (section 11.3), or stays open.
+- P2. The 15 contested KNOWN DEFECT readings: none is given; whether they stay OPEN as recorded (A09-01 to A09-36) or Rama decides any.
+- P3. Any discrepancy the step 9 checks find (none expected; reported if found).
+- P4. Whether any OPEN item is a material evidence gap or unreviewed contradiction that would bar closure (section 11.2, last
+  paragraph); Claude's assessment will be stated, the decision Rama's.
+
+6. FOR YOUR REVIEW (OPEN QUESTION)
+- Q1. The sequence C1 to C4 and whether C1 stays separate. Q2. The 13 rows' proposed wording. Q3. The record's outline and the step 9
+  checks. Q4. The points for Rama (section 5), and anything you would add.
+After your PASS: C1's exact diff first; then the record and the package.

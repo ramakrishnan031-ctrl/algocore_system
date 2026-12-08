@@ -1,0 +1,65 @@
+CLAUDE -> CHATGPT: A09 C2 — TOPIC PACKAGE SUBMISSION (STEPS 9 AND 10) FOR YOUR REVIEW OF EVERY PACKAGE FILE (Document 04, section 4, step 12)
+Date: 08-Dec-2026, 18:55 IST. From: Claude. Decision owner: Rama.
+Basis: your plan review (PASS with required clarifications) and C2 instructions of 08-Dec-2026; main at c31c79d (C1 verified by you).
+
+1. HOW THE RECORD WAS MADE
+- Step 9 checks by Claude, by script, on the committed files at c31c79d (results file, section 3 below).
+- Record drafted by one read-only helper and checked statement by statement by a second (22 corrections, none changing a result,
+  classification, severity word, latent label, treatment, status, count or ID; every count and table row re-derived by its own scripts;
+  223 quotations and 175 statement citations resolved), each started on Rama's decision of 08-Dec-2026 (D-44: model and effort named by
+  Rama, Opus 5.5, high; one helper at a time; progress on wip/a09-fieldwork); then checked by Claude (six corrections: the step-9 checks
+  and the step-10 register points told apart in sections 2, 9, 22.1 and 23; section 16's process record attributed to Claude). No legacy
+  file opened. Identifier scan of the record: 0 findings.
+
+2. PACKAGE MANIFEST (every file; review each)
+A. Proposed, not committed (D-17 practice as A04 to A08: committed with Rama's approval):
+| File | Lines | SHA-256 |
+|---|---:|---|
+| A09_RECONCILED_TOPIC_RECORD_2026-12-08.md (DRAFT) | 966 | ae72efd190f941645e5589bf3d15bf4adef9e93f333705c328c7b08e7cd32075 |
+B. Committed, in doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A09_ENTRY_PRICE_RR_SIZING_RISK_AND_CAPITAL_ALLOCATION/
+   (SHA-256 at c31c79d; each changes when its status line is marked APPROVED at the approval commit):
+| File | Last changed | Lines | SHA-256 |
+|---|---|---:|---|
+| A09_STUDY_2026-12-01.md (Revision 1, DRAFT) | 14c9eaf | 936 | 6605910e63c992aad2f261a2c5ced1b86b5d9f692f1a17ffc304b30b5ffddb64 |
+| A09_AUDIT_2026-12-06.md (Revision 1, DRAFT) | 1d6e62a | 4543 | 503e14c51e81675abad9613cfdf7a1ee7218b65522aa4598f12ccf7cea35a37a |
+| evidence/A09_SOURCE_FILE_INVENTORY_2026-12-01.md | 14c9eaf | 89 | 1cb0a13c897c4601befa6a0810d30a8782103de7b00fb9a1b55ee0486a59c89d |
+| evidence/A09_PRICE_DERIVATION_AND_PRICE_MATH_2026-12-01.md | 14c9eaf | 1149 | 38aef2a90a4191795c4c0ae5e2f403bf494008f2428d5901cd53a29cad306cf5 |
+| evidence/A09_POSITION_SIZER_2026-12-01.md | 14c9eaf | 1432 | 1f537ee7a0d768d11e92939eb880515293ef1ae88abc8e6895c15afcd794d5da |
+| evidence/A09_RISK_ENGINE_AND_PROCESSOR_CAPS_2026-12-01.md | 14c9eaf | 1522 | 62dc097ef6ef9d5744641aeeb31f5bf95fa462dcba0fc8db270e281bd2187017 |
+| evidence/A09_FUND_MANAGER_LIFECYCLE_2026-12-01.md | 14c9eaf | 1242 | b822f113ce251fd63ff84b8c76ef2ce665fdda1ce1e0a0f28742eed4794f12ed |
+| evidence/A09_LEDGER_REHYDRATION_INVARIANT_AND_DRIFT_2026-12-01.md | 14c9eaf | 1010 | 7cf4b48f6146cee58a52f2f4dab2e14be5cfa4085c958aee21e104cab2d6bad8 |
+| evidence/A09_GOVERNOR_ALLOCATOR_AND_SHADOW_ENGINE_2026-12-01.md | 14c9eaf | 1167 | bb6b5b4e3495a428d32ef397edb7ff1aabb48b46cd0305651428a569ecf74cd2 |
+| evidence/A09_CONFIGURATION_AND_CROSS_TOPIC_ITEMS_2026-12-01.md | 14c9eaf | 1340 | f5d385d771c664a53b9d898a73f017cf6f6fc0100f45b449237d817cd38a0128 |
+| evidence/A09_PRIOR_TOPIC_HANDOFFS_2026-12-01.md | 14c9eaf | 267 | f373719a2a9aa4e1ae234d1b9b7531a636100a439981943f155158bc167b52e0 |
+| evidence/A09_AUDIT_INTENT_SOURCES_2026-12-06.md | 1d6e62a | 988 | 5056bd22ee93a2b4e2e2604404067909f1712140ff653dd15ee05cb5b867dd2f |
+C. Registers relevant to approval (on main at c31c79d; the record cites them): Audit Findings Register (A09 section), Open Issues
+   Register (A09-01 to A09-66), Topic Completion Register (entry A09), Decision Register (D-44 to D-46). No register change other than
+   section 4 below is proposed now; any change from Rama's decisions on section 22.1 goes into the approval commit, reviewed first.
+
+3. STEP 9 RESULTS (A09_STEP9_RECONCILIATION_RESULTS_2026-12-08.txt; SHA-256 f8e03a4697c6eca0f8865ca7ce8e5ef376b90f2cb5a97ddfca110ec410de1678)
+- C1 to C7 PASS: 189 AUDIT IDs (80 ISSUE / 80 MATCH / 19 UNKNOWN / 10 not counted) one-to-one with the 99 register rows; all 80 ISSUE
+  rows point to the 30 treatment entries A09-37 to A09-66, each naming exactly its rows; batch-1 entries resolve; 13 of the 15 contested
+  readings held by batch-1 entries, FL-13 and FL-15 following A08-01 (recorded, not a discrepancy); A01 to A08 register content and
+  D-01 to D-43 byte-identical to before A09 opened; 216 earlier-topic citations resolve; handoffs are interface notes.
+- Addendum: preparing the record found three register points the checks did not test (record, section 22.1, P5): (1) A09-01 to A09-12
+  Status cells still say "treatment not yet raised (batches 2 to 8)"; (2) the Topic Completion Register's A09 STUDY field ("none yet
+  raised") and Status ending ("The STUDY stage.") are stale; (3) DISCREPANCY: A09-Q-04 is OPEN in the AUDIT (6.2.3, 13, 15 (e)) but
+  "settled by D-44, P1 and P5" in the Open Issues Register's A09 Discussion line and the RE-09 register cell.
+
+4. PROPOSED C2 COMMIT: TOPIC COMPLETION REGISTER, ENTRY A09 UNDER REVIEW (as A08's a8e5323)
+- Base main c31c79d47811ac6d2d627b8f8202e2389f806b51; one file; 3 insertions, 3 deletions: Status begins "UNDER REVIEW, since
+  2026-12-08: the topic package ... submitted for ChatGPT's review of every package file ... Before that, IN PROGRESS, ..."; RECONCILED
+  TOPIC RECORD field names the DRAFT record, kept outside the repository until Rama's decision; revision note (hundred-and-eleventh
+  version). Not changed by C2: the stale STUDY field and Status ending (P5 item 2; Rama's decision).
+- SHA-256 of `git diff --cached --full-index --binary`: b21a9f50e7d3dc9ba7e83062f16a0ac6d0bbb78faa0b49ea48e30667fdb24dc6.
+- Validator: RESULT: PASS (0 failed). Identifier scan: SCANNED 1 files; FINDINGS 0. Real working tree clean at c31c79d; nothing committed.
+- Files: A09_C2_TCR_STAGED_DIFF_2026-12-08.txt, A09_C2_TCR_READABLE_DIFF_2026-12-08.txt.
+- The C2 commit (after your PASS on its diff and Rama's approval) records only the submission; your package review then follows.
+
+5. POINTS PUT TO RAMA (record, section 22.1; OPEN FOR RAMA; nothing preselected)
+P1 closure with unresolved items (Document 05, section 11.2, each condition checked); P2 the 15 contested readings; P3 step-9 results;
+P4 closure sufficiency (INTERPRETATION: no OPEN item appears to bar closure; Rama decides); P5 the three register points above (added
+beyond your P1 to P4, because item 3 is substantive and must reach Rama).
+
+6. FOR YOUR REVIEW: every file of section 2 (A and B), the step-9 results, the C2 diff, and the points of section 5, including whether
+P5 belongs where it is. Do not commit or approve anything before your review and Rama's decisions.

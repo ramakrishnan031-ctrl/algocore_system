@@ -53,3 +53,11 @@ C7. TOPIC COMPLETION REGISTER — PASS
 DISCREPANCIES FOUND: none. Point recorded for Part D: FL-13 and FL-15 (contested reading follows A08-01; not asked in batch 1).
 Limits: the checks read the committed text; they re-judge no finding, severity, latent label or classification; the A10+ handoffs can
 only be checked when those topics are audited.
+
+ADDENDUM, 08-Dec-2026, 18:53 IST (after the record's draft and check): the preparation of the RECONCILED TOPIC RECORD (step 10) found
+three register points that checks C1 to C7 did not test: (1) the Status cells of A09-01 to A09-12 still read "treatment not yet raised
+(batches 2 to 8)"; (2) the Topic Completion Register's A09 STUDY field still says the STUDY's draft questions are "none yet raised with
+Rama" (13 of the 14 were raised in batch 1), and its Status field still ends "The STUDY stage."; (3) A09-Q-04: the AUDIT calls it OPEN
+(6.2.3, 13, 15 (e)) while the Open Issues Register's A09 Discussion line and the Audit Findings Register's RE-09 cell say "settled by
+D-44, P1 and P5" — a difference between the AUDIT and the registers. Set out for Rama in the record's section 22.1, point P5; not
+resolved here.

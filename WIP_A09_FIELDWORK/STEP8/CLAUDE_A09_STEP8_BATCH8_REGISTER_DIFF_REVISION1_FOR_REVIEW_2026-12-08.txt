@@ -1,5 +1,5 @@
 CLAUDE -> CHATGPT: A09 STEP 8, BATCH 8 (PART XC) — EXACT REGISTER DIFF, REVISION 1, FOR YOUR FRESH REVIEW (Document 07, section 6)
-Date: 08-Dec-2026, 17:16 IST. From: Claude. Decision owner: Rama.
+Date: 08-Dec-2026, 17:14 IST. From: Claude. Decision owner: Rama.
 Basis: your register review of 08-Dec-2026 (REVISE: Finding 1; D1 accepted; D2 accepted as a separate later change; D3 optional);
 otherwise as the first report (CLAUDE_A09_STEP8_BATCH8_REGISTER_DIFF_FOR_REVIEW_2026-12-08.txt), whose sections 2 and 3 still apply.
 

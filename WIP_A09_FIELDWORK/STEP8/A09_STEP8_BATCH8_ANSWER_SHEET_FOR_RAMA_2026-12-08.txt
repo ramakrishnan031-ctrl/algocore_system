@@ -1,0 +1,44 @@
+A09 — STEP 8, BATCH 8: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART XC, CONFIGURATION, WIRING AND CROSS-TOPIC ITEMS
+Date: 08-Dec-2026, 16:34 IST. Prepared by Claude with the batch 8 draft. ChatGPT adds its own guide with examples and its future-system
+suggestions. This is the last of the eight batches.
+
+HOW TO ANSWER
+- 2 questions, one per finding. For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected.
+- No history question is asked. Your earlier answer on A02-02 (whether the rule "every strategy file must list every setting" still
+  applies: left OPEN) stays as recorded, and no choice here changes it.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Background: each strategy has its own settings file (entry offset, stop, target ratio, position cap and so on). The program also has a
+built-in default for each setting. A legacy design rule (S5) says every strategy file must list every setting and must never rely on a
+built-in default.
+
+Q1. Group XC-A — A deleted line in a strategy file silently takes the built-in default (1 finding: XC-01)
+    What the audit found: if a line were deleted from a strategy file by mistake, the system would load without any warning and use the
+    built-in default instead: an entry exactly at the trigger price instead of slightly better; a target at 2.0 times the stop distance
+    instead of 1.5; or a cap of 2 open positions instead of 3 on a gap strategy. This is against the legacy rule S5. All the committed
+    strategy files list these settings, so nothing is wrong today; it would happen only if a file were edited. (A misspelt setting name,
+    by contrast, does stop the system loudly, and a deleted stop-loss setting also stops it.)
+    Example: someone deletes the line `tgt_risk_reward: 1.5` while editing a strategy file. The system starts normally, and every trade
+    of that strategy now aims for 2 times its risk instead of 1.5 times (long trigger 100, 1 % stop: target 101.90 instead of 101.40),
+    with no message anywhere.
+    Question: treatment for group XC-A?   T1 / T2 / T3
+    Your answer: ____
+
+Q2. Group XC-B — The legacy architecture document describes some checks in the wrong place (1 finding: XC-02)
+    What the audit found: the old architecture document says three risk checks (sector exposure, consecutive losses, number of open
+    positions) and the lot-size and minimum-quantity rules run in the screening stage. In the code, the three risk checks run later, in
+    the risk engine, after the quantity is worked out, and the sizer applies the lot and minimum rules itself. It is a documentation
+    error only: no code reads the document, and no trade is affected. (The note on the sizer's tier steps is correct.)
+    Example: someone reading the document to find where the sector-exposure limit is checked would look in the screening code and not
+    find it; it is in the risk engine.
+    Question: treatment for group XC-B?   T1 / T2 / T3
+    Your answer: ____
+
+Not asked: XC-03 (not established: no treatment); the parts of each finding that match; your earlier answer on A02-02, which stays
+OPEN; earlier topics' agreed treatments and open questions, which stay unchanged.

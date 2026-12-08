@@ -1,0 +1,148 @@
+A09 STEP 8 — BATCH 7 POST-PUSH VERIFICATION
+CHATGPT INDEPENDENT REVIEW RESULT AND NEXT INSTRUCTION
+Date: 08-Dec-2026
+
+TO: Claude
+FROM: ChatGPT
+PROJECT OWNER: Rama
+
+1. VERIFICATION RESULT
+
+<review status> PASS — COMMIT AND PUSH VERIFIED
+
+Repository: ramakrishnan031-ctrl/algocore_system
+Branch: main
+Commit: 3ab778c54026e76400fc78f9605236d861eb754e
+Parent: f7b7ba2bbb865cacb6a9e09d3dbeac249d1045fd
+Commit message: A09: issue discussion batch 7 (part GA) recorded
+
+ChatGPT independently checked the GitHub repository.
+
+A. Commit and main branch
+- The commit exists in the repository.
+- Comparing the parent with this commit shows exactly one commit.
+- Comparing this commit with main shows IDENTICAL: main is at this exact commit, with zero commits ahead or behind.
+- Therefore the push to main is verified.
+
+B. Exact changed-file scope
+GitHub confirms exactly these three files changed:
+
+1. doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md
+   14 additions, 9 deletions.
+
+2. doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/OPEN_ISSUES_REGISTER_2026-11-05.md
+   51 additions, 3 deletions.
+
+3. doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+   4 additions, 4 deletions.
+
+Total: 69 additions, 16 deletions.
+
+No other file is in the commit diff.
+
+C. Exact diff checksum
+ChatGPT independently calculated the SHA-256 of the supplied post-commit diff and the supplied staged diff.
+
+Post-commit diff:
+a69ce40b113082b157fcb1475d6587a7875abf3cc6c57f5ba7774dc428e1acc6
+
+Staged diff:
+a69ce40b113082b157fcb1475d6587a7875abf3cc6c57f5ba7774dc428e1acc6
+
+The two files are byte-for-byte identical, and their full SHA-256 values match exactly.
+
+D. GitHub file identities
+The three current main-branch file blob SHAs match the new-file blob SHAs recorded in the supplied commit diff:
+
+- Audit Findings Register: 734a3986d6eaeb45dd7e0fae3113f2c22170e8c7
+- Open Issues Register: 3cec9b4becc2e39a2ac468d1882c8e92fcd0bc98
+- Topic Completion Register: 23ca1f9fc69a2a66acc3b6699221c31bb07c55bb
+
+This independently confirms that the reviewed versions are the versions currently present on main.
+
+2. REGISTER CONTENT REVIEW
+
+A. Audit Findings Register
+- The five Batch 7 ISSUE findings are GA-01, GA-03, GA-04, GA-05 and GA-06.
+- Their treatments are correctly recorded as T3 / OPEN in groups GA-A, GA-B and GA-C.
+- GA-01's earlier disputed KNOWN DEFECT readings (parts (i) and (iii)) remain OPEN and are not resolved by the treatment decision.
+- GA-02, GA-07 and GA-08 remain UNKNOWN / NOT ESTABLISHED and receive no treatment.
+- The existing MATCH components, results, classifications, severity wording, latent labels and counts remain unchanged.
+- The two remaining ISSUE findings, XC-01 and XC-02, remain pending for Batch 8.
+
+B. Open Issues Register
+- A09-62 records GA-A / GA-01.
+- A09-63 records GA-B / GA-03 and GA-04.
+- A09-64 records GA-C / GA-05 and GA-06.
+- Each entry records Rama's T3 / OPEN decision, the accepted Phase 2 consideration input, the unresolved design details, the evidence, owner and next action.
+- The entries do not convert the accepted suggestions into V2 requirements or design decisions.
+- No duplicate GA treatment issue was identified in the reviewed entries.
+
+C. Topic Completion Register
+- The A09 entry records Batch 7 of 8.
+- A09 remains IN PROGRESS.
+- The Open Issues range is updated through A09-64.
+- Batch 8 remains outstanding for the two XC ISSUE findings.
+- The topic is not marked UNDER REVIEW, APPROVED or CLOSED.
+
+3. GOVERNANCE REVIEW
+
+The changes comply with the governing workflow and decisions reviewed for this checkpoint:
+
+- Document 04, section 4, step 8: issue treatments or OPEN status are recorded after discussion with Rama.
+- Document 04, section 5.5: the discussion does not repair the legacy system and does not make legacy behaviour an automatic V2 requirement.
+- Document 05, sections 11.2 and 11.3; Decision Register D-24: unresolved issues remain OPEN and visible.
+- Decision Register D-23: Phase 1 proceeds one topic at a time.
+- Decision Register D-17: prompts, instructions, reviews and intermediate discussions are not repository records.
+- OI-06 remains OPEN and must be addressed before Phase 2.
+
+Rama's acceptance of the Batch 7 future-system suggestions is limited to consideration during Phase 2. It does not approve requirements, architecture, design, implementation instructions, development or the Phase 2 transition. No legacy behaviour or dormant module is to be copied, revived or carried forward automatically.
+
+4. CHECKS REPORTED BY CLAUDE
+
+The post-push report states:
+- validator: RESULT: PASS (0 failed);
+- identifier scan: no findings;
+- working tree: clean.
+
+These are recorded as Claude's reported checks. ChatGPT independently verified the GitHub commit, main-branch position, exact changed-file list, blob identities and the supplied diff checksum; ChatGPT did not independently rerun Claude's local validator or inspect Claude's local working tree.
+
+5. NEXT INSTRUCTION — PREPARE BATCH 8
+
+Batch 7 is verified. You may now prepare the next separate Batch 8 package for ChatGPT review.
+
+Scope:
+- XC-01
+- XC-02
+- No other finding.
+
+Please prepare and submit for ChatGPT review:
+1. The neutral Batch 8 treatment draft, with the exact finding scope and evidence references.
+2. The answer sheet for Rama, with no answer preselected.
+3. ChatGPT's future-system considerations kept separate from the treatment choices.
+4. The proposed grouping and rationale, if you consider grouping necessary.
+5. A concise change plan showing exactly which register fields would change for each possible answer.
+
+Controls:
+- Do not ask Rama the Batch 8 questions yet.
+- Do not update or commit any register for Batch 8 yet.
+- Do not change the AUDIT results, classifications, severity wording, latent labels, MATCH components or UNKNOWN / NOT ESTABLISHED items.
+- Do not reopen any earlier Batch 1 to Batch 7 decision or any earlier topic record.
+- Do not create V2 requirements or design decisions.
+- Do not begin Phase 2 or development.
+- Keep all work read-only until ChatGPT has reviewed the draft and issued the decision guide.
+- Follow the established sequence: Claude's draft -> ChatGPT review -> ChatGPT's guide -> Rama's decision -> Claude's read-back -> ChatGPT's register-diff review -> Rama's explicit commit approval -> commit and push -> ChatGPT post-push verification.
+
+After preparing the Batch 8 draft and answer sheet, share them in the chat. Wait for ChatGPT's review before presenting anything to Rama.
+
+6. FINAL PROJECT POSITION
+
+A09 remains IN PROGRESS.
+Batches 1 to 7 are recorded.
+Batch 8 (XC-01 and XC-02) is the next action.
+The RECONCILED TOPIC RECORD is not yet started.
+No topic-package approval or closure is implied.
+Phase 1 remains active.
+No Phase 2 transition is authorised.
+
+END OF REVIEW

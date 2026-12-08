@@ -1,0 +1,38 @@
+A09 — PACKAGE DECISIONS FOR RAMA (RECONCILED TOPIC RECORD, SECTION 22.1: P1, P2, P4)
+Date: 08-Dec-2026, 19:53 IST. Prepared by Claude. ChatGPT has passed the package (C2 verified at 6db86f3). Nothing is preselected.
+Your answers are recorded literally; nothing is written until you confirm a read-back, and the approval commit (C3) is reviewed by
+ChatGPT before you approve it.
+
+WHERE A09 STANDS
+- All 80 issues: treatment OPEN (your T3 choices, batches 2 to 8). All 36 batch-1 questions: answered OPEN. 19 items could not be
+  established and get no treatment. No KNOWN DEFECT is given. Your accepted future-system suggestions are Phase 2 inputs only.
+- Approving the package does not change any finding, count, treatment or answer.
+
+P1. CLOSE A09 WITH ITS OPEN ITEMS CARRIED FORWARD?
+    The project rules (Document 05, section 11.2) allow a topic to close with open items only if every item was discussed with you and
+    you agree it stays open, each is in the Open Issues Register, the register lists them, and the evidence is otherwise complete. The
+    record checks each condition (section 22.1, P1).
+    A: Approve the package; A09 closes after ChatGPT verifies the approval commit; all 66 open entries (A09-01 to A09-66) stay visible
+       and are carried forward. A10 can then start (D-23).
+    B: Keep A09 open; name the item(s) that must be resolved first. The package is not approved and A10 does not start.
+    Your answer: ____
+
+P2. THE 15 DISPUTED KNOWN DEFECT READINGS
+    15 issues would be labelled KNOWN DEFECT under one reading of the rule and not under the other (PD-06, PD-11, PD-14, RE-02, RE-03,
+    RE-04, RE-15, RE-28, FL-01, FL-03, FL-13, FL-15, LR-06, LR-17, GA-01). You answered OPEN on 13 of them in batch 1; FL-13 and FL-15
+    depend on A08's open question A08-01. The label changes no count: each stays one of the 80 issues either way.
+    a: Keep all 15 OPEN as recorded (no KNOWN DEFECT given); Claude updates the "Next action" wording of A09-01 to A09-12 to say they
+       are carried forward OPEN.
+    b: Decide a reading for named record(s): say which record and which reading; Claude then prepares the register change for
+       ChatGPT's review. (For FL-13 and FL-15, A08-01 itself would stay OPEN under A08.)
+    Your answer: ____
+
+P4. DOES ANY OPEN ITEM BLOCK CLOSURE?
+    Claude's assessment (an interpretation, not a decision): no open item is a material evidence gap or unreviewed contradiction. The
+    missing runtime evidence is the project-wide limit (both legacy machines gone); intent conflicts are recorded; the disputed readings
+    affect only a label; the A09-Q-04 boundary is settled by D-44 (the AUDIT's wording is noted in the record, not left for you).
+    a: Agree: nothing open blocks closure (fits P1 option A).
+    b: Name the item you consider a blocking gap or contradiction (fits P1 option B).
+    Your answer: ____
+
+For information only (no decision): P3, the step 9 checks found no discrepancy; P5, the wording updates due at approval.

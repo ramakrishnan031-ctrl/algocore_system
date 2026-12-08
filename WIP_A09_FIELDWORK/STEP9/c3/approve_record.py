@@ -18,7 +18,7 @@ rep(F1, "instead of adding those two readings to the 24; wording only.",
     "and Rama's approval of the package: Rama's decisions of 08-Dec-2026 on section 22.1 (P1 option A, P2 option (a), P4 option (a); P3 "
     "and P5 needing no separate decision) recorded in that section and in section 19 (with the entries' \"Next action\" cells as the "
     "approval records them); sections 23 and 24 brought to the approved position (the closure wording; the hashes of the files as marked "
-    "APPROVED); the Sources line notes that the STUDY and the AUDIT are marked APPROVED with this record; status marked APPROVED; no finding, count, classification, treatment or open item changed.")
+    "APPROVED); the Sources line notes that the STUDY and the AUDIT are marked APPROVED with this record; after ChatGPT's review of the approval commit of the same day, point P5, item 1, and section 19 distinguish the reading status of the Status cells of A09-01 to A09-12 (OPEN QUESTION, unchanged) from their treatment clause, corrected at approval to name the finding's T3 treatment as OPEN; status marked APPROVED; no finding, count, classification, treatment or open item changed.")
 rep(F1, "D-44, D-45 and D-46; the A01 to A08 RECONCILED TOPIC RECORDS", "D-44, D-45, D-46 and D-47; the A01 to A08 RECONCILED TOPIC RECORDS")
 rep(F1, "(Revision 1, DRAFT, committed at `14c9eaf`;", "(Revision 1, committed at `14c9eaf` as DRAFT and marked APPROVED with this record;")
 rep(F1, "(Revision 1, DRAFT, committed at `1d6e62a`;", "(Revision 1, committed at `1d6e62a` as DRAFT and marked APPROVED with this record;")
@@ -35,14 +35,18 @@ after_line(F5, "- *Options.* For information;", "- " + DEC + " No separate decis
 after_line(F5, "- *Options.* (a) Rama accepts that no OPEN item", "- " + DEC + " Option (a): no OPEN item bars closure.")
 p = os.path.join(D, F5); t = open(p).read()
 k = t.index("**P5. Register maintenance due at approval**"); e = t.index("\n\n### 22.2", k)
-t = t[:e] + "\n\n" + DEC + (" No separate decision: item 1 made in the approval commit (each cell: \"None in the intent discussion; at the "
+t = t[:e] + "\n\n" + DEC + (" No separate decision: item 1 made in the approval commit (each \"Next action\" cell: \"None in the intent discussion; at the "
     "RECONCILED TOPIC RECORD (section 22.1, point P2) Rama kept the reading OPEN on 08-Dec-2026 (Decision Register, D-47); it is carried "
-    "forward OPEN (Document 05, sections 11.2 and 11.3; D-24).\"); item 2 made with the UNDER REVIEW update (`6db86f3`); the STUDY, the "
+    "forward OPEN (Document 05, sections 11.2 and 11.3; D-24).\"; each Status cell's treatment clause naming the finding's T3 treatment "
+    "as OPEN, with its batch, group and Open Issues Register entry, for example \"PD-06's treatment T3, OPEN (A09 batch 2, group PD-A; Open "
+    "Issues Register A09-37)\", the reading status OPEN QUESTION unchanged); item 2 made with the UNDER REVIEW update (`6db86f3`); the STUDY, the "
     "AUDIT and the ten evidence files marked APPROVED in the approval commit (status and revision lines only).") + t[e:]
 open(p, 'w').write(t)
+rep(F5, "Their Status cells, which record each reading as OPEN QUESTION, are not changed: the treatments raised in batches 2 to 8 (T3) decided no reading (section 10).",
+    "Their Status cells record two things. The reading status, OPEN QUESTION, is not changed: the treatments raised in batches 2 to 8 (T3) decided no reading (section 10). Their treatment clause, \"treatment not yet raised (batches 2 to 8)\", is out of date, since each finding's treatment was raised and left OPEN (T3); at approval it is corrected, wording only, to name that treatment, T3, OPEN, with its batch, group and Open Issues Register entry (section 20); no treatment decision changes.")
 # 19
 rep(F5, "they are brought up to date after Rama's decision on point P2 (section 22.1, point P5).",
-    "at approval they record that Rama kept the readings OPEN on 08-Dec-2026 (D-47) and that each is carried forward OPEN (section 22.1, points P2 and P5).")
+    "at approval they record that Rama kept the readings OPEN on 08-Dec-2026 (D-47) and that each is carried forward OPEN, and the treatment clause of their Status cells names the finding's T3 treatment, OPEN, the reading status staying OPEN QUESTION (section 22.1, points P2 and P5).")
 # 23
 p = os.path.join(D, F5); t = open(p).read()
 k = t.index("## 23. Closure position\n\n") + len("## 23. Closure position\n\n"); e = t.index("\n\nDocument 04, section 11 (before closure):", k)

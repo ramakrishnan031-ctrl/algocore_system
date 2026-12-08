@@ -1,0 +1,79 @@
+A09 — C3, THE APPROVAL COMMIT: EXACT STAGED DIFF FOR CHATGPT'S REVIEW — REVISION 1
+Date: 08-Dec-2026, 20:33 IST (Revision 1; first version 20:22 IST, not passed by ChatGPT: the Status cells of A09-01 to A09-12 and
+the record's point P5). Prepared by Claude. Nothing is committed until ChatGPT passes this exact diff and Rama gives his one approval.
+
+1. BASIS
+- Rama's decisions, confirmed by him on 08-Dec-2026 at 20:12 IST ("Confirmed as written") on A09_PACKAGE_DECISIONS_READBACK_FOR_RAMA_2026-12-08.txt:
+  P1 option A (approve the package; A09 closes after ChatGPT verifies this commit, all 66 open entries carried forward);
+  P2 option (a) (all 15 contested KNOWN DEFECT readings kept OPEN; no KNOWN DEFECT given; counts unchanged);
+  P4 option (a) (no OPEN item bars closure). P3 and P5 need no separate decision.
+  His statement recorded with them: "we are in Phase-1, so recorded everything which means we are not going to solve anything, instead just
+  record then while phase-2 we will re-open then discuss then solve or redesign".
+- Base: GitHub main at 6db86f3d74aabc8da0dc3bdfbadbeba5ba469d48 (clean). Model: A08's approval commit 95abcca.
+
+2. FILES AND CHECKS
+- Exact staged diff: A09_C3_STAGED_DIFF_2026-12-08.txt
+  SHA-256 of `git diff --cached --full-index --binary`: 20f80c11393c38aff6df65f47639880bfd260357ac2988bc3913c2f8070e9314
+- Readable word diff of the 16 changed files (the new record excluded): A09_C3_READABLE_DIFF_2026-12-08.txt
+- The record as committed: A09_RECONCILED_TOPIC_RECORD_2026-12-08.md (971 lines;
+  SHA-256 de1ec711ed30d5219a929fef229e889b6f54e6265263099e66093e4513dcdf48)
+- Its changes from the version you passed (SHA-256 7cdf030f0a55cc873cffd7853be170ec60ce390ef4a3f76573fccc44f1b620f1):
+  A09_C3_RECORD_CHANGES_FROM_REVIEWED_DRAFT_2026-12-08.txt
+- 17 files: 1 added (the record), 16 modified. Validator validate_algocore_workspace_2026-11-04.py: RESULT: PASS (95 checks, 0 failed).
+  Identifier scan of the 17 files: 0 findings.
+
+3. WHAT CHANGES
+a) The RECONCILED TOPIC RECORD added, Revision 2, APPROVED. Changes from the passed version only:
+   - Status line APPROVED (A08 wording); Revision 2 added to the revision history; D-47 added to Related documents.
+   - Sources line: the STUDY and the AUDIT "committed at ... as DRAFT and marked APPROVED with this record" (was "Revision 1, DRAFT").
+   - Section 22.1: "Decided by Rama on 08-Dec-2026 (D-47)" before "OPEN FOR RAMA"; a decision line under each of P1 to P5
+     (P1 with Rama's statement; P3 and P5 "No separate decision"). The options text is unchanged.
+   - Section 19: the Next-action sentence states the approved position, and that the Status cells' treatment clause names the T3
+     treatment, OPEN, the reading status staying OPEN QUESTION.
+   - Section 22.1, P5 item 1 (Revision 1 of C3): "Their Status cells record two things. The reading status, OPEN QUESTION, is not
+     changed ... Their treatment clause, \"treatment not yet raised (batches 2 to 8)\", is out of date ...; at approval it is corrected,
+     wording only, to name that treatment, T3, OPEN, with its batch, group and Open Issues Register entry (section 20); no treatment
+     decision changes." The P5 decision line records both cell changes.
+   - Section 23: opening paragraph and table brought to the approved position (review done; approval given; committed with the approval;
+     status history with 6db86f3); the two 11.2 bullets that said "would record" / "for Rama's decision".
+   - Section 24: hashes of the twelve files as marked APPROVED (recomputed from the staged files); "the approval commit" for the record;
+     the commits list adds 6db86f3. Lines column unchanged (only the status and revision lines changed, one line each).
+   No finding, count, classification, treatment, option text or open item changed.
+b) STUDY, AUDIT and the ten evidence files: status line APPROVED (A08 wording: STUDY "...record governs (its section 6)", section 6 being
+   the AUDIT's refinements; AUDIT "...record governs"; evidence "APPROVED — evidence for the A09 STUDY/AUDIT, approved by Rama on
+   2026-12-08 with the A09 topic package (Decision Register, D-47)"); revision history: "Approved by Rama on 2026-12-08 with the A09 topic
+   package (Decision Register, D-47): status marked APPROVED; content unchanged." Nothing else.
+c) Decision Register: new D-47 (nine fields, D-43's form), only Rama's actual decisions; its Exact decision now also names the
+   Status-cell correction (wording only); Twenty-ninth version note.
+d) Open Issues Register: A09 Source "APPROVED ... (D-47); Revision 1"; "66 entries so far" -> "66 entries"; the Next action cells of
+   A09-01 to A09-12 (each "...at the RECONCILED TOPIC RECORD (section 22.1, point P2) Rama kept the reading OPEN on 08-Dec-2026 (Decision
+   Register, D-47); it is carried forward OPEN (Document 05, sections 11.2 and 11.3; D-24).");
+   REVISION 1: the Status cells of A09-01 to A09-12: "treatment not yet raised (batches 2 to 8)" replaced by the finding's treatment as the
+   Audit Findings Register's treatment cell records it (checked against each cell):
+     A09-01 PD-06 T3, OPEN (A09 batch 2, group PD-A; A09-37)      A09-07 RE-28 T3, OPEN (batch 4, RE-C; A09-48)
+     A09-02 PD-11 T3 for part (i) and T3 for part (ii), OPEN      A09-08 FL-01 T3, OPEN (batch 5, FL-C; A09-53)
+            (batch 2, PD-D; A09-40)                                A09-09 LR-06 T3, OPEN (batch 6, LR-B; A09-58)
+     A09-03 PD-14 T3, OPEN (batch 2, PD-E; A09-41)                A09-10 FL-03 T3, OPEN (batch 5, FL-C; A09-53)
+     A09-04 RE-03 T3, OPEN (batch 4, RE-C; A09-48)                A09-11 LR-17 T3, OPEN (batch 6, LR-C; A09-59)
+     A09-05 RE-04 T3, OPEN (batch 4, RE-C; A09-48)                A09-12 GA-01 T3, OPEN (batch 7, GA-A; A09-62)
+     A09-06 RE-15 T3, OPEN (batch 4, RE-C; A09-48)
+   Form in each cell, e.g. "PD-06's treatment T3, OPEN (A09 batch 2, group PD-A; Open Issues Register A09-37)." The rest of each Status
+   cell is unchanged: "KNOWN DEFECT reading: OPEN QUESTION (Rama answered OPEN on 07-Dec-2026); no KNOWN DEFECT given; ...".
+   No "treatment not yet raised (batches 2 to 8)" remains in a cell (it survives only quoted in the revision note). Sixty-third version note (now also recording the Status-cell correction).
+e) Audit Findings Register: A09 Source as in (d); Entries "99, approved by Rama on 2026-12-08 with the A09 topic package (D-47):";
+   Fifty-eighth version note.
+f) Topic Completion Register, entry A09: Status APPROVED BY RAMA (2026-12-08, D-47), UNDER REVIEW kept as history; STUDY, AUDIT and
+   RECONCILED fields APPROVED (STUDY and AUDIT fields also state the evidence files APPROVED; A08's STUDY field had left "all DRAFT");
+   Approval filled; Publication reference names the approved record; Closure date still "Not closed." (C4); Hundred-and-twelfth version note.
+
+4. YOUR C3 FINDING (first version): ADDRESSED IN REVISION 1
+The stale treatment clause of the Status cells of A09-01 to A09-12 is corrected as above, and P5 item 1 now separates the unchanged
+reading status (OPEN QUESTION) from the treatment-clause correction (T3, OPEN). No answer, reading, finding, classification, treatment
+decision, count or issue status changed; no KNOWN DEFECT given; Rama's P1 A, P2 (a) and P4 (a) unchanged. Only the Open Issues Register,
+the Decision Register (D-47 text) and the record differ from the first version; the hashes of the twelve APPROVED package files in the
+record's section 24 are unchanged.
+
+5. AFTER YOUR PASS
+Rama's one approval; commit "A09 topic package approved by Rama (D-47)" (author: Rama's noreply address; message ends with the
+Co-Authored-By line only); push; post-push report with the byte comparison of the pushed diff to this staged diff. Then C4 (A09 CLOSED,
+closure date) for your review.

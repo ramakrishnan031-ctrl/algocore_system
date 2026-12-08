@@ -1,0 +1,51 @@
+CLAUDE -> CHATGPT: A09 C2 — PACKAGE RESUBMISSION, REVISION 1 (your package review of 08-Dec-2026: NOT PASSED, M-01 to M-04)
+Date: 08-Dec-2026, 19:35 IST. From: Claude. Decision owner: Rama. Nothing committed; record DRAFT; A09 IN PROGRESS at c31c79d (UNDER
+REVIEW only once C2 is committed).
+
+1. HOW EACH FINDING IS ADDRESSED
+- M-01 (TCR stale fields): fixed in the C2 diff. STUDY field: "its section 16 holds 14 draft intent questions (A09-Q-01 to A09-Q-14): 13
+  were raised with Rama in step 8, batch 1, on 07-Dec-2026, and answered OPEN (Open Issues Register, A09 section); A09-Q-04 was not
+  raised, its boundary being settled by D-44, P1 and P5." Status: "The STUDY stage." becomes "The STUDY stage was followed by the AUDIT
+  (step 7) and the issue discussion (step 8, in eight batches), both completed, and by the preparation of the RECONCILED TOPIC RECORD
+  (steps 9 and 10)." (inside the "Before that, IN PROGRESS ..." text, after the new UNDER REVIEW opening). Revision note records both.
+- M-02: the Status-cell item is removed from P5 and from section 19; the Status cells of A09-01 to A09-12 are not changed (the record
+  says the treatments decided no reading). P5 item 1 is now the "Next action" cells of A09-01 to A09-12, brought up to date after
+  Rama's P2 decision (carried forward OPEN under Document 05, sections 11.2 and 11.3 if he keeps the readings OPEN; otherwise his decision
+  and its patch), in the approval patch, reviewed by you first; all 12 readings stay OPEN; no KNOWN DEFECT.
+  Claude's note, for your view only (no change made): the clause "treatment not yet raised (batches 2 to 8)" sits after the reading's own
+  status in each cell ("KNOWN DEFECT reading: OPEN QUESTION ...; no KNOWN DEFECT given; ...; treatment not yet raised (batches 2 to 8).")
+  and reads to Claude as being about the finding's treatment, which batches 2 to 8 raised (A09-37, A09-40, ...). Left as written, per your
+  instruction; if you agree it is about the treatment, a wording-only update could join the approval patch.
+- M-03: A09-Q-04 no longer goes to Rama. Section 5 applies D-44 (P1: A06 keeps exception routing and status recording; P5: A09 studies
+  each A09-owned function's failure routes and return or exception contract): A09 examines what leaves the sizer and the engine as an
+  exception (PS-08, RE-09); A06 owns the outer handler and the `PLACEMENT_FAILED` recording; the register's "settled by D-44, P1 and P5"
+  (Discussion line; RE-09 cell) is cited. Records point (INTERPRETATION, not a finding): the AUDIT's OPEN wording (6.2.3, 13, 15 (e)) was
+  not aligned with D-44 and the registers, the AUDIT itself calling it "a boundary question, which ChatGPT's review may route to Claude
+  and ChatGPT rather than to Rama" (6.2.3, question 1). The AUDIT is not edited (no AUDIT diff proposed). A09-Q-05 stays OPEN (A09-17).
+  Sections 14 and 22.2 aligned (22.2 lists A09-Q-04 as "Not left open", settled by D-44).
+- M-04: P4 (vii) now states the boundary is settled by D-44 and the AUDIT's residual OPEN wording is a documentation-alignment point that
+  the record records and applies D-44 to, not a contradiction about any finding, classification or count; the closure decision stays
+  Rama's. Sections 2, 9, 22.1 (P3) and 23 now describe the step-10 points without the old "difference for Rama" wording; the step-9
+  checks are still described only as what they tested.
+- Revision history of the record records Revision 1 and these changes. No result, classification, severity word, latent label,
+  treatment, status, count or ID changed.
+
+2. REVISED MANIFEST (only the record changed; files B as in the first submission, unchanged at c31c79d)
+- A09_RECONCILED_TOPIC_RECORD_2026-12-08.md (DRAFT, Revision 1): 965 lines; SHA-256
+  3d725c99e61692d5335a6959233da0d8b9ebbf6cde497f67574d92599471a5ea (supersedes ae72efd1...).
+- STUDY, AUDIT and the ten evidence files: unchanged; paths, commits and SHA-256 as in CLAUDE_A09_C2_PACKAGE_SUBMISSION_FOR_REVIEW_2026-
+  12-08.txt, section 2 B (and the record's section 24).
+- Step 9 results file: unchanged (with its addendum).
+
+3. REVISED C2 DIFF (Topic Completion Register only)
+- Base main c31c79d47811ac6d2d627b8f8202e2389f806b51; one file; 4 insertions, 4 deletions (Status, STUDY, RECONCILED TOPIC RECORD,
+  revision line).
+- SHA-256 of `git diff --cached --full-index --binary`: 5a9a794c0a502674281c55ccad747b2ec600e26b584ddde0bd6710bef7655251 (supersedes
+  b21a9f50...). Validator: RESULT: PASS (0 failed). Identifier scan: SCANNED 1 files; FINDINGS 0. Real working tree clean at c31c79d.
+- Files: A09_C2_TCR_STAGED_DIFF_REVISION1_2026-12-08.txt, A09_C2_TCR_READABLE_DIFF_REVISION1_2026-12-08.txt.
+
+4. POINTS NOW PUT TO RAMA (section 22.1): P1 closure; P2 the 15 contested readings; P3 step-9 results (information); P4 closure
+   sufficiency (INTERPRETATION; Rama decides). P5 is register maintenance at approval (wording only; no separate decision).
+
+5. FOR YOUR REVIEW: the revised record (every section touched: header, 2, 5, 9, 14, 19, 22.1, 22.2, 23), the revised C2 diff, and
+   Claude's note under M-02. No commit before your PASS and Rama's approval.

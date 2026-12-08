@@ -1,0 +1,196 @@
+A09 C2 — CHATGPT PACKAGE REVIEW FINDINGS Date: 08-Dec-2026 Project:
+Trading_System-v2_redesign (algocore_system) Review basis: Claude’s A09
+C2 submission, reconciled record, Step 9 results, TCR diffs, and
+committed A09 package/registers at
+c31c79d47811ac6d2d627b8f8202e2389f806b51.
+
+REVIEW RESULT: NOT PASSED — targeted corrections are required before the
+package can be passed to Rama for approval.
+
+This is a review finding, not an approval or a project decision. Do not
+commit the C2 change, approve or close A09, or start A10 on the basis of
+this review.
+
+1.  REVIEW SCOPE AND LIMITS
+
+Reviewed: - The 966-line A09 RECONCILED TOPIC RECORD (DRAFT), including
+reconciliation, Part D, section 22.1, closure position and evidence
+index. - Claude’s package submission and manifest. - Step 9
+reconciliation results and addendum. - Proposed C2 Topic Completion
+Register diff. - Committed A09 STUDY, AUDIT, ten evidence files and
+relevant registers at c31c79d. - D-44, D-45, D-46 and governing
+Documents 04, 05 and 07.
+
+The GitHub file line counts are consistent with the manifest’s counts
+(the fetch representation includes the final newline as an additional
+split element). The manifest identifies one proposed reconciled record
+plus the STUDY, AUDIT and ten evidence files. The STUDY and AUDIT had
+already passed their earlier ChatGPT review gates (steps 5 and 7).
+
+Limitations: I did not independently rerun Claude’s validator, reproduce
+the SHA-256 values, or inspect Claude’s local working-tree state. Those
+checks remain Claude-reported. No GitHub changes were made.
+
+2.  M-01 — TOPIC COMPLETION REGISTER HAS TWO STALE A09 FIELDS
+
+The proposed C2 diff changes the A09 Status to UNDER REVIEW and adds the
+RECONCILED TOPIC RECORD reference, but leaves two stale statements:
+
+A. A09 STUDY field: It still says the STUDY holds draft intent
+questions, “none yet raised with Rama”. In fact, 13 of 14 draft
+questions were raised with Rama in batch 1 and answered OPEN. A09-Q-04
+was not raised because its scope is settled by D-44 P1/P5 (see M-03).
+
+B. A09 Status field: The old status text still ends “The STUDY stage.”
+The topic has completed the STUDY, AUDIT and eight issue-discussion
+batches and is now at package review.
+
+Required: - Update the STUDY field to state that 13 of 14 draft
+questions were raised and answered OPEN, and identify A09-Q-04 as
+settled by D-44 P1/P5, not awaiting Rama. - Replace or remove “The STUDY
+stage.” The current stage is package review after completion of step 8
+and preparation of steps 9 and 10. - Update the revision-history note to
+record these factual corrections. - Submit the exact revised one-file
+diff, file list, checksum and validator result for review. Do not commit
+until the revised diff is reviewed and Rama authorises the commit.
+
+This is a factual register-maintenance correction, not a material
+decision for Rama.
+
+3.  M-02 — P5 ITEM 1 MISIDENTIFIES A09-01 TO A09-12 STATUS WORDING AS
+    STALE
+
+The record’s section 22.1, P5 item 1, says the Status cells of A09-01 to
+A09-12 are stale because batches 2 to 8 raised treatments.
+
+That reasoning conflates two different things: - A09-01 to A09-12 are
+batch-1 entries about contested KNOWN DEFECT readings. Rama answered
+OPEN to those readings. - Batches 2 to 8 were the treatment round for
+the 80 ISSUE findings. Their T3 decisions did not decide the 12
+contested KNOWN DEFECT readings.
+
+Therefore “treatment not yet raised (batches 2 to 8)” remains factually
+accurate for those 12 contested readings: the readings were not decided
+in batches 2 to 8 and remain OPEN. Do not change their Status cells on
+the mistaken basis that the ISSUE treatment round covered them.
+
+There is a separate stale field: - The “Next action” cells of A09-01 to
+A09-12 say the reading is taken up again in the RECONCILED TOPIC RECORD
+(step 10). - The record has now been prepared. Following Rama’s P2
+decision, those Next action cells should be updated to record the actual
+next action (for example, carried forward OPEN under Document 05,
+section 11.2, if he keeps the readings OPEN).
+
+Required: - Remove or rewrite P5 item 1. Do not call the Status wording
+stale. - Record the Next action update separately and tie it to Rama’s
+P2 decision and the approval patch. - Preserve all 12 readings as OPEN
+unless Rama explicitly decides otherwise. Do not assign KNOWN DEFECT
+without the required decision and reviewed patch.
+
+4.  M-03 — A09-Q-04 IS A D-44 SCOPE QUESTION, NOT A NEW QUESTION FOR
+    RAMA
+
+The record’s P5 item 3 asks Rama to choose which record stands: the
+AUDIT’s OPEN label for A09-Q-04 or the registers’ “settled by D-44, P1
+and P5” wording.
+
+D-44 already settles the boundary: - D-44 P1: A06 keeps exception
+routing, orchestration and status recording. A09 studies the A09
+semantics of its sizing, risk-approval, reservation and release calls. -
+D-44 P5: A09 studies each A09-owned function fully, including its
+failure routes and return/exception contract; caller ordering,
+orchestration and lifecycle stay with the caller’s topic.
+
+Applied here: - A09 examines what the sizer and risk engine do when they
+raise or propagate an exception, including their return/exception
+contracts. - A06 owns the outer handler and the recording of the signal
+as PLACEMENT_FAILED. - A09-Q-05, about whether such an exception was
+intended to end as a rejection or as a placement failure, is the
+remaining intent question. It was raised with Rama in batch 1 and
+remains OPEN (A09-17). - A09-Q-04 asks where the routing boundary is
+examined. D-44 P1/P5 settle that split. The AUDIT itself says this point
+may be routed to Claude and ChatGPT rather than Rama.
+
+Required: - Do not present P5 item 3 as a choice for Rama. - Reconcile
+the record by applying D-44: A09 examines the function’s exception
+contract; A06 owns outer exception routing/status recording. -
+Transparently note that the AUDIT’s OPEN wording for A09-Q-04 (sections
+6.2.3, 13 and 15(e)) was not aligned with D-44 and the register wording.
+Do not silently alter the AUDIT or register. If Claude proposes changing
+the AUDIT text, submit that separate exact diff for ChatGPT review
+first. - Keep A09-Q-05 OPEN as already decided by Rama. Do not infer the
+intended legacy outcome.
+
+This correction changes no ISSUE, MATCH or UNKNOWN classification,
+count, severity, latent label or treatment.
+
+5.  M-04 — P4 CLOSURE ASSESSMENT MUST BE ALIGNED WITH M-03
+
+P4 says no material evidence gap or unreviewed contradiction appears to
+bar closure, but also points to P5 item 3 as an unresolved difference
+between the AUDIT and registers for Rama to decide.
+
+Those statements do not sit together. After M-03 is corrected using
+D-44: - State that the scope split is settled by D-44. - Identify the
+AUDIT’s residual OPEN wording as a documentation-alignment issue and
+explain how the reconciled record handles it. - Reassess closure
+sufficiency under Document 05, section 11.2. - Keep the closure decision
+with Rama. ChatGPT’s review does not approve or close A09.
+
+6.  STEP 9 RESULTS — ACCEPT ONLY WITH THE STATED LIMITS
+
+The Step 9 report says seven scripted checks (C1 to C7) passed on
+committed files at c31c79d. The arithmetic is internally consistent: -
+80 ISSUE + 80 MATCH + 19 UNKNOWN / NOT ESTABLISHED + 10 not counted =
+189 AUDIT IDs. - The Audit Findings Register contains 80 ISSUE and 19
+UNKNOWN rows (99 rows). - The 80 ISSUE rows map to the 30 treatment
+entries A09-37 to A09-66. - The 66 Open Issues Register entries are
+A09-01 to A09-66.
+
+The record correctly distinguishes the scripted Step 9 checks from the
+additional points found while preparing Step 10. Do not describe the
+seven checks as testing the three Step 10 points. Keep the limits
+explicit: the scripts checked committed text, did not reopen legacy
+fieldwork and did not re-judge findings or classifications.
+
+The Step 9 result file and validator were not independently rerun by
+ChatGPT. Do not represent Claude’s checks as independently reproduced by
+ChatGPT.
+
+7.  OTHER GOVERNANCE CHECKS
+
+-   The reconciled record remains DRAFT and correctly stays outside the
+    repository pending Rama’s approval.
+-   The package submission says nothing has been committed or approved.
+-   The proposed C2 change is limited to the Topic Completion Register;
+    no unrelated file is identified in the submitted diff.
+-   No V2 design, development, legacy repair/tuning/revival or separate
+    credential-leak investigation is authorised during Phase 1.
+-   Accepted future-system suggestions remain Phase 2 consideration
+    inputs only, not requirements or design decisions.
+-   The 15 contested KNOWN DEFECT readings remain OPEN; this review
+    assigns no KNOWN DEFECT.
+-   FL-13 and FL-15 follow A08-01, which Rama previously left OPEN. Do
+    not reopen A08 or reassign ownership.
+-   The 13 UNKNOWN / NOT ESTABLISHED items not individually raised are
+    not automatically new issue findings. Preserve their classifications
+    and no-treatment status.
+-   Do not begin A10. D-23 requires A09’s package to pass ChatGPT review
+    and receive Rama’s explicit approval first.
+
+8.  REQUIRED RESUBMISSION
+
+Claude should: 1. Revise the A09 RECONCILED TOPIC RECORD to address
+M-02, M-03 and M-04. 2. Revise the Topic Completion Register proposal to
+address M-01. 3. Correct the Next action fields of A09-01 to A09-12 in
+the approval patch after Rama’s P2 decision; do not incorrectly change
+their current Status wording. 4. Update P5 so it contains only genuine
+unresolved register discrepancies. Remove the false claim about A09-01
+to A09-12 Status cells and do not refer A09-Q-04 to Rama as a new
+decision. 5. Keep the record DRAFT and the TCR proposal UNDER REVIEW; do
+not commit. 6. Submit the complete revised manifest and exact revised
+diffs, with checksums, validator output and working-tree status. 7.
+Re-submit the complete package for ChatGPT’s review. Rama’s approval
+remains pending.
+
+END

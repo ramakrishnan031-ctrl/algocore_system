@@ -1,0 +1,122 @@
+A09 — STEP 8, BATCH 8 (PART XC)
+CHATGPT REVIEW AND GUIDE FOR RAMA
+Date: 08-Dec-2026
+
+TO: Rama (Project Owner); Claude
+REVIEW RESULT: PASS WITH ONE CLARIFICATION
+
+1. REVIEW SCOPE AND BASIS
+
+Reviewed:
+- Claude's A09 Batch 8 draft dated 08-Dec-2026.
+- The separate answer sheet for Rama.
+- A09 AUDIT Revision 1, section 11 (Part XC), at the repository's main branch.
+- The Audit Findings Register, Open Issues Register and Topic Completion Register at commit 3ab778c.
+- Approved Document 04, especially section 5.5.
+- Document 10, especially the register fields and current A09 status.
+- Decision Register entries D-44 to D-46 and the current A09 progress record.
+
+The repository remains algocore_system, branch main. The Batch 7 commit 3ab778c is the verified current main position. A09 AUDIT remains DRAFT, Revision 1; the AUDIT's step-7 review PASS does not make the AUDIT or topic package APPROVED.
+
+2. REVIEW FINDINGS
+
+A. Scope — PASS
+- Batch 8 correctly contains only the two ISSUE findings XC-01 and XC-02.
+- XC-03 is UNKNOWN / NOT ESTABLISHED and correctly receives no treatment.
+- The MATCH components and records observations are correctly excluded.
+- No history or intent question is being re-asked. A02-02 remains OPEN and is not reopened.
+- The two findings concern unrelated subjects, so two separate one-finding groups are appropriate:
+  XC-A — XC-01
+  XC-B — XC-02
+
+B. Technical summary — PASS
+XC-01 is accurately described as a latent issue: at the committed strategy files, the relevant lines are present; if a relevant line were later deleted, the loader can supply the schema default without reporting the omission. The stated examples correspond to the AUDIT. A misspelt key and a deleted stop-loss field have different, fail-fast behaviour, and the guide correctly preserves that distinction.
+
+XC-02 is accurately described as a minor documentation discrepancy. The architecture document locates checks differently from the code; the risk checks occur after sizing inside portfolio_lock, while the sizer applies lot and minimum-quantity rules itself. The document is not read by code, and the tier-measurement note's relevant sizer description is a MATCH component.
+
+C. Treatment groups — PASS
+Keep XC-A and XC-B separate. They are not two aspects of one common defect and Rama should be able to choose different treatments for them.
+
+D. T1 / T2 / T3 wording — PASS WITH CLARIFICATION
+The draft says there is no earlier T2 in the project to copy from. Clarify this as follows:
+
+- The T2 option is already defined in the A09 treatment-decisions section of the Audit Findings Register at 3ab778c: "T2, agree but do not carry it forward".
+- No earlier A09 treatment batch has actually used T2. Therefore there is no prior T2 application/recording example to copy, but the option's definition is not new.
+- Keep the existing definition and the proposed recording:
+  T1: agreed; carried forward as a Phase 2 input; Status AGREED; no Open Issues entry.
+  T2: agreed; not carried forward; Status AGREED; no Open Issues entry.
+  T3: treatment remains OPEN; Status OPEN QUESTION; create the corresponding Open Issues Register entry.
+
+This treatment framework is already recorded in the A09 register. No amendment to a governing document is proposed.
+
+3. CHANGE-PLAN REVIEW — PASS
+
+The proposed register effects are consistent with the existing structure, subject to Rama's answers and subsequent read-back:
+
+- Audit Findings Register: record the two group decisions; update only XC-01 and XC-02's "Raised with Rama", Treatment and Status fields as appropriate; preserve the AUDIT classifications, components, severity/impact, labels and counts.
+- Open Issues Register: create no entry for T1 or T2. For each T3 group, create one entry in group order, starting A09-65 for XC-A if it is T3; XC-B receives the next available number if it is also T3. If XC-A is not T3 and XC-B is T3, XC-B receives A09-65. Do not create duplicate entries.
+- Topic Completion Register: record Batch 8 as raised only after Rama's answers and confirmed read-back. A09 remains IN PROGRESS; the RECONCILED TOPIC RECORD remains not started.
+- No finding, result, classification, severity, latent label or count changes. XC-03 and all MATCH components remain untouched.
+
+The proposed "all eight batches recorded" wording is appropriate only after both Batch 8 questions have been answered and the read-back has been confirmed. It does not mean A09 is complete, approved or closed.
+
+4. GUIDE FOR RAMA — TREATMENT QUESTIONS
+
+No answer is preselected. For each group, choose T1, T2 or T3, or state another treatment in your own words.
+
+T1 — Agree with the finding and carry it forward as a Phase 2 input.
+T2 — Agree with the finding, but do not carry it forward.
+T3 — Leave the treatment OPEN.
+
+These are treatment choices only. They do not change the legacy code, resolve any historical intent question, alter the AUDIT classification or approve a V2 requirement or design.
+
+Q1. XC-A — XC-01: a deleted strategy-file line silently takes the built-in default.
+
+The finding is latent at the committed files: the relevant settings are present today. It concerns what happens if a setting line is accidentally removed later. The loader can then supply the schema default without warning, changing the effective entry offset, target ratio or strategy position cap. A misspelt field and a deleted stop-loss field behave differently and stop loading.
+
+Treatment: T1 / T2 / T3.
+
+Q2. XC-B — XC-02: the legacy architecture document describes some A09 checks in the wrong place.
+
+This is a minor documentation issue, not a live code failure. The document places three risk checks in the screening stage and describes lot/minimum quantity checks as post-sizing screening; the baseline code performs these steps elsewhere. No code reads the document, and the tier-measurement note's relevant description is a MATCH.
+
+Treatment: T1 / T2 / T3.
+
+5. CHATGPT'S FUTURE-SYSTEM CONSIDERATIONS
+(Separate from the treatment choices. Rama may accept, reject, amend or leave these unaccepted. Acceptance would mean Phase 2 consideration only.)
+
+For XC-A — configuration completeness and silent defaults:
+
+At Phase 2, examine an explicit configuration contract that distinguishes required fields from optional fields; defines whether and when defaults are permitted; detects missing required strategy settings before the strategy is admitted; and reports the missing key and affected strategy clearly. Examine consistent enforcement across every relevant entry path. The design should distinguish an omitted key from an explicitly supplied value.
+
+This does not decide that all defaults must be prohibited. It does not resolve A02-02's OPEN historical question, adopt LOCKED S5 as a new-system requirement, choose any default value, or select an implementation.
+
+For XC-B — architecture documentation accuracy:
+
+At Phase 2, examine how authoritative architecture documentation should describe component ownership, execution order, and the location of validation and risk checks accurately. Consider keeping current implementation facts, intended architecture and measurement-only material clearly distinguished, with a controlled source/version and review process so that documentation does not mislead future maintainers.
+
+This does not propose changing the legacy architecture document, does not make that document authoritative for V2, and does not prescribe the new system's architecture.
+
+6. GOVERNANCE AND NEXT STEPS
+
+- The issue discussion is treatment-only under Document 04, section 5.5.
+- The accepted future-system considerations, if Rama accepts them, are Phase 2 inputs only. They are not requirements or design decisions.
+- Nothing in this review authorises legacy repair, modification, tuning or revival.
+- No V2 design or development may begin during Phase 1.
+- OI-06 remains OPEN and must be addressed before Phase 2.
+- Do not update or commit registers yet.
+
+Process:
+1. Claude makes the one clarification in the draft: T2's definition already exists, although no earlier A09 batch has selected it.
+2. Claude presents the neutral answer sheet and this guide to Rama.
+3. Rama answers the two treatment questions and separately accepts, rejects or amends the future-system considerations.
+4. Claude reads back the exact decisions and wording.
+5. Rama confirms the read-back.
+6. Claude prepares the exact three-register diff.
+7. ChatGPT reviews the proposed diff.
+8. Rama gives explicit commit approval.
+9. Claude commits and pushes; ChatGPT verifies the post-push state.
+
+After Batch 8, the next A09 step is the RECONCILED TOPIC RECORD (step 10), as a separate package and review. Batch 8 does not itself close A09.
+
+END OF REVIEW

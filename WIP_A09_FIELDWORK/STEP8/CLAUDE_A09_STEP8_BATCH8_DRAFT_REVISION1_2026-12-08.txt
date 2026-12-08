@@ -1,0 +1,94 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 8 DRAFT, REVISION 1 (PART XC: CONFIGURATION, WIRING AND CROSS-TOPIC ITEMS), WITH THE ANSWER
+SHEET AND THE CHANGE PLAN
+Date: 08-Dec-2026, 16:34 IST; Revision 1, 08-Dec-2026, 16:45 IST (your review of 08-Dec-2026, PASS with one clarification: P2's T2
+wording corrected; and one correction of Claude's own: the RECONCILED TOPIC RECORD is Document 04, section 4, step 10, not step 9).
+From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 11 (part XC: records 11.3, handoffs 11.5, totals 11.6, questions
+11.8); the registers at 3ab778c (batch 7 recorded; your post-push PASS of 08-Dec-2026); Document 04, section 4, step 8 and section 5.5;
+the rules your reviews of batches 2 to 7 settled. The answer sheet is the separate file
+A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected). Your future-system considerations go in your own guide, separate from the treatment
+choices; this draft gives none.
+
+0. RULES FOR THIS BATCH (as batches 2 to 7)
+- Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
+  leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): not a V2 design decision; it
+  changes no legacy finding; no legacy behaviour becomes a new-system requirement automatically.
+- Scope: the 2 ISSUE records of part XC (AUDIT section 11.6), XC-01 and XC-02, the last 2 of A09's 80 ISSUE findings; no other finding.
+  XC-03 is UNKNOWN / NOT ESTABLISHED and receives no treatment; the 5 MATCH records (XC-07 to XC-11), the pointer XC-04 and the records
+  points XC-05 and XC-06 are not put.
+- Composite records: a treatment applies only to a record's ISSUE component(s); it does not change a MATCH or latent component, its
+  classification, or any OPEN history, intent or KNOWN DEFECT reading. Where Rama gives a sub-part its own treatment, the record names
+  it exactly and says that the other components are unchanged.
+- Treatment only: no history, intent or scope question. No batch-1 entry concerns XC-01 or XC-02. A02-02 (A02's; history OPEN,
+  08-Nov-2026), whether LOCKED S5 still governs the strategy files, bears on XC-01 and is not re-asked. XC-01's KNOWN DEFECT test
+  (considered, none given on either reading of condition (b), (c) failing on both; flagged with RE-08 part (1)) is not decided by a
+  treatment; no KNOWN DEFECT is given.
+- Earlier topics: each treatment concerns A09's side only; every earlier record named below keeps its classification, treatment and
+  status, unchanged and not reopened.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT
+  ESTABLISHED). Severity words below are the AUDIT's.
+
+1. THE TWO TREATMENT GROUPS (one question per group; the two findings concern unrelated things, so they are not put together)
+
+Group XC-A — A deleted strategy-file line silently takes the code's default (1 finding: XC-01)
+  - XC-01 (latent; with MATCH parts): A09's readers take whatever the loader supplies, so a line deleted from a strategy file would
+    silently give (i) an entry at the trigger (`entry_offset_pct` 0.0: LONG trigger 100 gives 100.0 instead of 99.9), (ii) a target and
+    a fill-time ratio of 2.0 instead of 1.5 (`tgt_risk_reward`: LONG trigger 100, `sl_pct` 0.01, target 101.898 instead of 101.3985), or
+    (iii) a cap of 2 instead of 3 on a gap strategy (`max_concurrent_positions`), with no report from the loader, the processor or the
+    placer, against LOCKED S5's "No reliance on Pydantic defaults for absent keys" and the schema's own "YAMLs must include all of them",
+    with CL3 and the "No Silent Fallbacks" standard. Every ISSUE route needs a strategy file other than the committed ones (none is in
+    effect at the committed files). MATCH parts: a deleted `sl_pct` stops the load; the other differing defaults change nothing at the
+    committed methods and windows; a misspelt field stops the load; the readers' own fallbacks are not reached. Part (2),
+    `risk.price_drift_threshold`, passed nowhere, records no A09-side finding (its reader would be A10's) and is not treated.
+  Earlier items: this is A09's side of A02 T-08 (treatment decided with A02-02: AGREED in part, OPEN QUESTION in part, the design
+  details; Rama's Phase 2 input recorded there, "No Hardcode, No Default, No .py file reading"); A02 L-04 (batch T1, group G2), L-11
+  (batch T1, group G3) and K-08 (batch T5, group G1), all AGREED; A02 L-42 (MATCH); part RE's RE-08 part (1), the same mechanism for the
+  `risk` switch (batch 4, group RE-A, OPEN, A09-46). XC-01's notes to A02, A10 and A01 (AUDIT section 11.5) are interface notes.
+  Unchanged and not reopened.
+  Question: treatment for group XC-A? T1 / T2 / T3.
+
+Group XC-B — The legacy architecture document's account of A09's components (1 finding: XC-02)
+  - XC-02 (minor, documentation; with a MATCH part): the architecture document places three of the risk engine's checks (sector
+    exposure, consecutive losses, position limits) in the screening layer's step executor and the sizer's lot-size and minimum-quantity
+    rules in the secondary screener's "post-sizing validation", while at the baseline those checks run after sizing inside
+    `portfolio_lock` and the sizer applies the lot and minimum rules itself; its capital layer names neither the sizer nor the risk
+    engine (context, not counted). MATCH part: the tier measurement note's account of the sizer's tier steps, and the fund manager's
+    line. No code reads either document; the documents are kept unchanged (Document 08, section 9).
+  Earlier items: A07 XS-08 counts the same document's account of A07's components (A07 batch 6, T1, AGREED); A06 CD-32, counted in A06
+  XA-03 (A06 treatment group TG16, AGREED), for the processor's part. Unchanged and not reopened.
+  Question: treatment for group XC-B? T1 / T2 / T3.
+
+2. CHANGE PLAN: WHICH REGISTER FIELDS CHANGE FOR EACH POSSIBLE ANSWER (nothing written before Rama's answers and the read-back)
+Common to every answer:
+- Audit Findings Register, A09 section: "A09 treatment decisions" gains the batch 8 paragraph (Rama's words, any limits he gives; no
+  history question; XC-03 untreated) and one entry per group (Rama's choice; the earlier items unchanged; any suggestions he accepts,
+  quoted verbatim from the guide he answers on). XC-01 and XC-02 rows: "Raised with Rama" replaces "Not yet raised (A09's issue
+  discussion continues)" with "08-Dec-2026 [or the answer date], A09 issue discussion batch 8 (treatment decision, group XC-x);
+  read-back confirmed by Rama on [date]". No pending treatment cell remains, so the word "pending" leaves the A09 rows. "How this
+  section is built" adds batch 8. Revision note (fifty-sixth version). Every other row unchanged.
+- Topic Completion Register, entry A09: "Issues raised with Rama": "Batch 8 remains (2 ISSUE findings pending)." is replaced by the
+  batch 8 sentence and "All eight batches recorded: the treatment of every A09 ISSUE finding has been raised with Rama."; the AUDIT
+  field's closing sentence becomes "(batches 1 to 8 recorded)"; A09 stays IN PROGRESS; the RECONCILED TOPIC RECORD stays not started.
+  Revision note (hundred-and-tenth version).
+Per group, by answer:
+| Answer | Audit Findings Register row: "Treatment" | Row "Status" | Open Issues Register |
+|---|---|---|---|
+| T1 | "A09 batch 8, group XC-x, T1: carried forward as a Phase 2 input ("A09 treatment decisions", above)" | AGREED | no entry (none unless Rama leaves a separate point open, which then gets its own entry) |
+| T2 | "A09 batch 8, group XC-x, T2: agreed, not carried forward ("A09 treatment decisions", above)" | AGREED | no entry |
+| T3 | "A09 batch 8, group XC-x, T3: treatment OPEN (Open Issues Register A09-6x)" | OPEN QUESTION | a new entry, from A09-65, numbered in group order (XC-A first) among the T3 groups only, with no duplicate; Source line, Discussion sentence, table row; revision note (sixty-second version) |
+- With no T3 answer, the Open Issues Register is not changed and the Topic Completion Register's "Open issues" field stays A09-01 to
+  A09-64; with one or two T3 answers, it reads to the last new entry.
+- Flow: your review -> your guide (with your future-system considerations, separate) -> Rama's answers -> Claude's read-back -> exact
+  register diff -> your review -> Rama's one approval -> commit and push -> your post-push check. Then steps 9 and 10 (the findings
+  reconciled with their evidence, and the RECONCILED TOPIC RECORD), as a separate package and review; batch 8 does not close A09.
+
+3. POINTS FOR YOUR REVIEW (OPEN QUESTION; not decided)
+- P1 (your review: PASS). Two groups of one finding each (the two findings concern unrelated subjects: a configuration mechanism with a latent effect on
+  prices, and a legacy document), rather than one group with an option to treat each differently.
+- P2 (your review: PASS, clarified). The change plan for T1 and T2: AGREED, and no Open Issues entry, with any accepted suggestions
+  quoted in the Audit Findings Register's group entry only. T2's definition is not new: it is already recorded in the Audit Findings
+  Register's "A09 treatment decisions" at 3ab778c ("T2, agree but do not carry it forward"); no earlier A09 batch has selected it, so
+  only its recording form in a row is new ("A09 batch 8, group XC-x, T2: agreed, not carried forward"). T1's recording follows A07's
+  ("A07 batch N, T1: carried forward as a Phase 2 input"). The Topic Completion Register's closing wording "All eight batches recorded:
+  the treatment of every A09 ISSUE finding has been raised with Rama." is written only after both answers and the confirmed read-back;
+  it does not mean A09 is complete, approved or closed.

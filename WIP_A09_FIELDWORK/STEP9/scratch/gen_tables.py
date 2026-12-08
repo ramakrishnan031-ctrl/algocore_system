@@ -77,10 +77,24 @@ def t_b1():
         rec=re.sub(r'\s*\(([^()]*\([^()]*\))*[^()]*;\s*batch-1 item [AB]\d+\)$','',summ[k])
         out.append(f"| {k} ({item}) | {esc(summ[k])} | {esc(tq)} | OPEN | {esc(first_sentence(q.group(1)) if q else '?')} |")
     return '\n'.join(out)
+def earlier_items(e):
+    # earlier-topic IDs named in a group's record: "A0n XX-nn", "A0n-nn", and bare "XX-nn" continuing a list
+    # whose nearest preceding topic prefix (A01 to A08) in the same clause gives the topic (checker's fix)
+    found=set(re.findall(r'\bA0[1-8] [A-Z]{1,3}-\d+\b|\bA0[1-8]-\d+\b|\bA0[1-8] C\d+[a-z]?\b',e))
+    for m in re.finditer(r'\b([A-Z]{1,3})-(\d+)\b',e):
+        tok=m.group(0); pre=e[:m.start()]
+        if re.search(r'A0\d[ -]$',pre) or re.search(r'A09-$',pre): continue
+        if m.group(1) in ('PD','PS','RE','FL','LR','GA','XC','D','IC','IS','RS','CD','Q','TG'): continue
+        tops=list(re.finditer(r'\bA0([1-9])[ -]',pre))
+        if not tops: continue
+        t=tops[-1]
+        if t.group(1)=='9': continue
+        found.add('A0'+t.group(1)+' '+tok)
+    return sorted(found,key=lambda s:(s[:3],s))
 def t_groups():
-    out=['| Batch, group — subject (Audit Findings Register) | Findings (count) | Rama\'s choice (entry) | Earlier topics\' items named as unchanged, not reopened (by script from the group\'s record) | Accepted suggestion, in brief (its opening words; quoted in full in the register) |','|---|---|---|---|---|']
+    out=['| Batch, group — subject (Audit Findings Register) | Findings (count) | Rama\'s choice (entry) | Earlier topics\' items named in the group\'s record (by script) | Accepted suggestion, in brief (its opening words; quoted in full in the register) |','|---|---|---|---|---|']
     for x in groups:
-        ear=sorted(set(re.findall(r'\bA0[1-8] [A-Z]{1,3}-\d+\b|\bA0[1-8]-\d+\b',x['earlier'])),key=lambda s:(s[:3],s))
+        ear=earlier_items(x['earlier'])
         out.append(f"| {x['batch']}, {x['g']} — {esc(x['t'])} | {', '.join(x['ids'])} ({x['n']}) | {esc(x['ch'])} ({x['oi']}) | {', '.join(ear) if ear else '—'} | {esc(short(x['quote'],150))} |")
     return '\n'.join(out)
 def t_treat_open():

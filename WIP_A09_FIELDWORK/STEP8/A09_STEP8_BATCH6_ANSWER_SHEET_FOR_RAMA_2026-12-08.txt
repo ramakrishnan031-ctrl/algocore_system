@@ -1,6 +1,6 @@
 A09 — STEP 8, BATCH 6: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART LR, THE CAPITAL LEDGER, RESTART AND BROKER SYNC
-Date: 08-Dec-2026, 12:45 IST. Prepared by Claude with the batch 6 draft (for ChatGPT's review). ChatGPT adds its own guide with examples
-and its future-system suggestions.
+Date: 08-Dec-2026, 12:45 IST; Revision 1, 12:50 IST (ChatGPT's corrections of the same day to Q2 and Q4). Prepared by Claude with the
+batch 6 draft. ChatGPT adds its own guide with examples and its future-system suggestions.
 
 HOW TO ANSWER
 - 5 questions, one per group of findings (17 findings in all). For each, write T1, T2 or T3, or your own words.
@@ -30,12 +30,19 @@ Q1. Group LR-A — Reading the broker's cash at start-up and at 09:15 (4 finding
     Your answer: ____
 
 Q2. Group LR-B — What the restart rebuild gets wrong or leaves out (5 findings: LR-05, LR-06, LR-07, LR-08, LR-16)
-    What the audit found: after a restart, a trade whose commit never completed is rebuilt from its first line only, so the 15-second
-    check then sees a difference every cycle and can stop trading; a trade that was partly closed is rebuilt as if fully open, so the
-    closed part's margin stays blocked (batch 1, A10, left OPEN); a trade listed twice would be counted twice (no current path produces
-    this); a trade the rebuild skips, such as one that was exiting at the restart, holds no margin, so its later close takes margin it
-    does not hold; and some start-up errors take the general exit, with no recorded hard kill, where the code's note says they should
-    take the stricter one.
+    What the audit found five separate things:
+    - LR-05: an OPEN or PARTIAL trade can have a RESERVE row but no applied COMMIT (this can happen when the commit fails before its
+      COMMIT row but the order placer records the fill anyway). After restart, the rebuild uses only the RESERVE amount, while the
+      15-second check compares the full ledger chain. A TOP_UP can therefore create repeated drift and a soft kill; a RELEASE of
+      Rs 2,500 or more can cause an immediate hard kill.
+    - LR-06: a trade that was partly closed is rebuilt as if fully open, so the closed part's margin stays blocked (batch 1, A10, left
+      OPEN).
+    - LR-07: a trade listed twice would be counted twice; no current writer produces a duplicate ENTRY row.
+    - LR-08: a trade skipped at restart (for example one that was EXITING) is left without its margin in "used"; its later close can then
+      deduct margin that is not held (a hard kill mid-session, or margin taken from other trades).
+    - LR-16: a second COMMIT row for one reservation would raise an error and take the general exit (exit 2), with no recorded hard kill,
+      rather than the stricter exit 3 that the code's note reserves for a stored inconsistency; no writer produces such a second row.
+      (An ordinary database error taking the general exit is what the note intends: that part matches and is not asked.)
     Example: you sold half of a 200-share delivery position yesterday; after this morning's restart the system still blocks margin for
     all 200 shares.
     Question: treatment for group LR-B?   T1 / T2 / T3   (or name a finding for a different choice)
@@ -56,7 +63,8 @@ Q4. Group LR-D — The balance check's tolerance and the drift counter (2 findin
     What the audit found: the books-must-balance check allows a difference of Rs 1.00, while the design documents say Rs 0.01, and it
     does not round as one rule says, which moves the point at which a full trading halt fires by up to about a rupee (batch 1, B22, left
     OPEN); and the counter that escalates repeated small differences counts events, not checks, so three small differences in one check
-    can stop trading at once, while a lasting difference on one trade may never escalate.
+    can stop trading at once, while a lasting difference on one trade may never escalate; that counter also has a lost-update case (two
+    updates at the same moment can count as one).
     Example: the books are out by Rs 0.50; under the documents' Rs 0.01 rule this would fail the check; the code lets it pass.
     Question: treatment for group LR-D?   T1 / T2 / T3   (or name a finding for a different choice)
     Your answer: ____

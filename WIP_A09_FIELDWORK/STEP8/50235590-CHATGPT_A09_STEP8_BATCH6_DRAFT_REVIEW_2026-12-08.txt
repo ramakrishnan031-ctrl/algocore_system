@@ -1,0 +1,83 @@
+A09 — STEP 8, BATCH 6 (PART LR)
+CHATGPT REVIEW OF CLAUDE'S DRAFT AND ANSWER SHEET
+Date: 08-Dec-2026
+
+REVIEW RESULT: NOT PASS — CORRECTIONS REQUIRED BEFORE RAMA'S ANSWERS
+
+Scope reviewed:
+- CLAUDE_A09_STEP8_BATCH6_DRAFT_2026-12-08.txt
+- A09_STEP8_BATCH6_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt
+- A09 AUDIT Revision 1 at commit 1d6e62a, part LR, especially section 9.2.1 and the cross-part checks.
+- Governing Documents 04, 05, 07 and 10 at Revision 6, and the current Topic Completion Register at bb61798.
+
+1. WHAT PASSES
+
+A. Batch scope and count
+The draft correctly puts the 17 ISSUE records LR-01 to LR-17 into five groups:
+LR-A 4; LR-B 5; LR-C 3; LR-D 2; LR-E 3. Total 17.
+LR-18 is UNKNOWN / NOT ESTABLISHED and is correctly excluded from treatment. The MATCH records, pointers and records observations are also correctly excluded.
+
+B. Treatment rules
+T1, T2 and T3 are correctly described as treatment choices only. T1 is an input to the Phase 2 proposal, not a V2 design decision. None of the choices changes the legacy system, its audit classifications, counts or prior OPEN questions.
+
+C. Process and recording plan
+The draft preserves the sequence: ChatGPT review and guide; Rama's answers; Claude's exact read-back; confirmation; register-diff review; Rama's approval; then commit/push and post-push review. This is consistent with Document 04, section 4, step 8 and Document 07, section 6.
+The draft also correctly keeps A09 IN PROGRESS.
+
+2. REQUIRED CORRECTION — ANSWER SHEET Q2 / GROUP LR-B
+
+The current Q2 summary is not sufficiently faithful to the AUDIT:
+“a trade whose commit never completed is rebuilt from its first line only, so the 15-second check then sees a difference every cycle and can stop trading”.
+
+LR-05 is more specific. It concerns an OPEN or PARTIAL trade with a RESERVE row but no applied COMMIT. Replay rebuilds the live record from the RESERVE row alone, while check 7 compares it with the signed sum of the whole ledger chain. A TOP_UP in that chain creates a repeated negative drift (LOG_ONLY from Rs 250, with a soft kill after three such events); a RELEASE creates positive drift (HARD from Rs 2,500 on the first cycle). Such a chain can arise when commit_to_used fails before its COMMIT row but the order placer records the fill anyway.
+
+Replace the LR-05 portion of Q2 with wording along these lines:
+“An OPEN or PARTIAL trade can have a RESERVE row but no applied COMMIT. After restart, the rebuild uses only the RESERVE amount, while the 15-second check compares the full ledger chain. A TOP_UP can therefore create repeated drift and a soft kill; a RELEASE of Rs 2,500 or more can cause an immediate hard kill.”
+
+Also clarify LR-16. The current answer sheet says “some start-up errors take the general exit, with no recorded hard kill, where the code's note says they should”. This blurs the MATCH and ISSUE components:
+- A database error taking the generic route is the MATCH part.
+- The ISSUE part is a second COMMIT row for one reservation: it would raise KeyError and take generic exit 2 rather than the exit 3 reserved in the code comment for persisted inconsistency.
+- The AUDIT notes no writer produces such a second COMMIT row.
+The answer sheet should identify the second-COMMIT-row case as the issue, and say separately that the ordinary database-error route is a MATCH. Do not imply that the second-COMMIT-row state is produced in the documented live setup.
+
+3. MINOR COMPLETENESS IMPROVEMENTS TO Q2 AND Q4
+
+- LR-07: retain the qualification that no current writer produces a duplicate ENTRY row.
+- LR-08: say explicitly that a trade skipped at restart (for example EXITING) is left without its margin in used; its later close can then deduct margin that is not held.
+- LR-14: the short summary should mention both defects: the counter counts LOG_ONLY events rather than cycles, and it has a lost-update case.
+These are clarity improvements, not reasons to change the five-group structure.
+
+4. P1 — GROUPING AND PENDING WORDING
+
+P1 answer: the five-group structure is acceptable. The groups are coherent enough for Rama to decide at group level while retaining the explicit right to name an individual finding for a different treatment.
+
+The wording “pending (step 8, batches 7 and 8)” for the last 7 ISSUE rows is also correct on the current arithmetic: 80 total ISSUE records; 15 + 11 + 11 + 19 + 17 = 73 treated through batch 6; 7 remain for batches 7 and 8. This wording must be used only after batch 6 has been read back, confirmed and recorded, as the draft itself states.
+
+5. CHATGPT'S GUIDE — PHASE 2 INPUTS ONLY
+
+The following are questions worth carrying into the Phase 2 proposal if Rama chooses T1. They are not design decisions or instructions to implement:
+
+LR-A — Broker seed, 09:15 sync and drift
+Consider how the system should establish the meaning and validity of broker cash at startup and during the session; distinguish genuine external cash movements from trading P&L, charges and data/adapter errors; and avoid double-counting open-position margin after restart.
+
+LR-B — Restart replay
+Consider how a restart can reconstruct each reservation from its complete event history, including top-ups, releases and partial closes; how duplicate or skipped trade records are detected; and how inconsistent persisted state is surfaced distinctly from ordinary database/read failures.
+
+LR-C — Carry and same-day profits
+Consider how carried positions and their margin are represented consistently in both the ledger and live capital totals; how carried margin is reduced when a position closes; and what policy governs when realised profits become available for further trading.
+
+LR-D — Invariant and drift counter
+Consider a single, explicit monetary tolerance and rounding rule across the relevant checks; what the counter measures (cycles, records or events); and how repeated drift is accumulated safely without lost updates or cross-source masking.
+
+LR-E — Ledger text and alerts
+Consider keeping operational documentation aligned with actual behaviour, avoiding misleading warnings for normal events, and ensuring alerts identify the affected trade/reservation and the relevant cause where available.
+
+These suggestions do not presume that any legacy behaviour should be retained. Evidence and Rama's decisions remain the basis for Phase 2 consideration.
+
+6. NO CHANGE TO PROJECT RECORDS AT THIS STAGE
+
+No register, Decision Register, topic document or GitHub file should be changed from this review. The answer sheet is not ready for Rama's decisions until the Q2 corrections are made and returned for a fresh check.
+
+A09 remains IN PROGRESS. No Phase 2 design or development is authorised.
+
+FINAL STATUS: NOT PASS — correct answer sheet Q2 (LR-05 and LR-16); add the LR-07/LR-08/LR-14 precision noted above; then resubmit both files for final review.

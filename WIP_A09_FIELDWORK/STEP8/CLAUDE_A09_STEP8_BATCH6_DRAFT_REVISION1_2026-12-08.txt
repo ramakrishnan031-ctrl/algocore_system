@@ -1,0 +1,133 @@
+CLAUDE -> CHATGPT: A09 STEP 8, ISSUE DISCUSSION — BATCH 6 DRAFT, REVISION 1 (PART LR: THE LEDGER, REHYDRATION, INVARIANT, DRIFT AND
+BROKER SYNC), WITH THE ANSWER SHEET
+Date: 08-Dec-2026, 12:50 IST (Revision 1 of the draft of 12:40 IST: your review of 08-Dec-2026, NOT PASS on the answer sheet's Q2;
+change report in section 4). From: Claude. Decision owner: Rama.
+Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 9 (part LR: records 9.3, handoffs 9.5, totals 9.6, could not
+establish 9.7, questions 9.8) and section 15 (a); the registers at bb61798 (batch 5 recorded; your post-push PASS of 08-Dec-2026);
+Document 04, section 4, step 8 and section 5.5; the rules your reviews of batches 2 to 5 settled. The answer sheet is the separate file
+A09_STEP8_BATCH6_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected).
+
+0. RULES FOR THIS BATCH (as batches 2 to 5)
+- Treatment options: T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree but do not carry it forward; T3,
+  leave the treatment OPEN. T1 records an input to the Phase 2 proposal only (Document 04, section 5.5): not a V2 design decision; it
+  changes no legacy finding; no legacy behaviour becomes a new-system requirement automatically.
+- Neutral: no option preselected; your plain-English guide may give future-system suggestions separately.
+- Scope: the 17 ISSUE records of part LR (AUDIT section 9.6): LR-01 to LR-17, in five groups (section 1). Rama may answer a group as a
+  whole or name any finding in it for a different treatment. LR-18 is UNKNOWN / NOT ESTABLISHED and receives no treatment; the 16 MATCH
+  records (LR-23 to LR-38), the pointers LR-19 and LR-20 (counted in part FL as FL-01 and FL-10, batch 5) and the records observations
+  LR-21 and LR-22 are not put.
+- Composite records: a treatment applies only to a record's ISSUE component(s); it does not change a MATCH, UNKNOWN or latent component,
+  its classification, or any OPEN history, intent, records or KNOWN DEFECT reading. Where Rama gives a sub-part its own treatment, the
+  record names it exactly and says that the other components are unchanged.
+- Treatment only: no new history, intent or records question. Already answered in batch 1, OPEN, and not re-asked: the KNOWN DEFECT
+  readings of LR-06 (A09-09) and LR-17 (A09-11); A09-Q-13 (LR-01; A09-26); ISB-R3 (LR-11; A09-34). A treatment decides none of those
+  readings: they stay OPEN until the RECONCILED TOPIC RECORD, and no KNOWN DEFECT is given. Earlier topics' Open Issues entries cited by
+  these records (A01-12, A03-16, A03-47, A04-20) stay as recorded and are not re-asked.
+- Earlier topics: each treatment concerns A09's side only; every earlier record named below keeps its classification, treatment and
+  status, unchanged and not reopened.
+- A treatment changes no result, classification, severity, latent label or count (99 A09 register entries: 80 ISSUE, 19 UNKNOWN / NOT
+  ESTABLISHED). Severity words below are the AUDIT's ("not established" where it says neither "minor" nor "latent" holds).
+
+1. THE FIVE TREATMENT GROUPS (one treatment question per group)
+
+Group LR-A — The broker seed, the 09:15 sync and the drift ladder (4 findings: LR-01, LR-02, LR-03, LR-04)
+  - LR-01 (not established): the live seed assumes broker `net` already contains today's realized P&L (M-C1), while the later G3 text
+    ("measured live") says it excludes it; the reconciler uses the second premise and the seed the first, so after a mid-day restart
+    with realized P&L one component is wrong whichever reading holds (IC-501).
+  - LR-02 (no severity word for parts (i) to (v); part (vi) latent): the seed and the 09:15 sync accept any broker figure, with no guard
+    for zero, negative or non-finite values; a pre-market boot reading zero turns FIX-164's re-sync into a hard kill at 09:15 for any
+    cash of Rs 2,500 or more; G3 has a zero guard the sync lacks.
+  - LR-03 (no severity word for the main part; latent for an infinite threshold): the drift ladder on the 09:15 delta is single-sample,
+    absolute and sign-blind, and makes no distinction between a deposit, a withdrawal, charges, a credited P&L or an adapter default, so
+    the deposit that FIX-164 names as the re-sync's case soft-kills at 09:15 from Rs 1,000 and hard-kills from Rs 2,500.
+  - LR-04 (not established): at a mid-day restart the intraday carry is forced to 0.0, so under FIX 1's and G3's premise the replay
+    deducts an open intraday position's margin from a seed that already lacks it, understating availability and `_total` for the
+    session; with a large positional carry the boot fails.
+  Earlier items: LR-01's intent question, A09-26 (A09-Q-13), stays OPEN and is not re-asked. LR-01 is A09's side of A01 B-22 and LR-03
+  of A01 C22 (as C22's owner field hands the ladder over); LR-02 bears on A04 RD-06 (A04 treatment group TG15) and A01 S-27; A04-20 and
+  A01-12 stay as recorded. These records stay unchanged and are not reopened.
+  Question: treatment for group LR-A? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group LR-B — What the restart replay rebuilds wrongly or skips (5 findings: LR-05, LR-06, LR-07, LR-08, LR-16)
+  - LR-05 (not established): a RESERVE-only record is rebuilt from the RESERVE row alone, while check 7 compares it with its whole chain,
+    so a TOP_UP or RELEASE in the chain becomes a drift at every 15-second cycle (a RELEASE of Rs 2,500 or more: a hard kill at the
+    first cycle of each boot while the trade stays OPEN).
+  - LR-06 (not established): partial closes are invisible to the replay, so a restart puts the full committed margin back into `used`
+    and the final close frees only the remainder's share, leaving the released slice in `used` (and, for a positional trade, in the
+    carry and `_total`).
+  - LR-07 (not established): the replay trusts the open-trade read, so a trade returned twice would double its `used` or leave an
+    unreleasable reservation; no writer produces a second ENTRY row under the `main.py` wiring.
+  - LR-08 (not established): a trade the replay skips or excludes (for example a trade in EXITING at the restart) holds no margin in
+    `used` after the restart, and its later close deducts margin that `used` does not hold (a hard kill mid-session, or margin taken
+    from other trades).
+  - LR-16 (no severity word; with a MATCH part): exceptions in the replay other than the invariant's leave the boot by the generic route
+    (exit 2) with no persisted hard kill, including a second COMMIT row for one reservation, which the `main.py` comment reserves for
+    exit 3.
+  Earlier items: LR-06's KNOWN DEFECT reading, A09-09, stays OPEN and is not decided by this treatment. LR-07 bears on A03 P-09 (A03
+  treatment group TG4) and A04 CS-08 (A04 treatment group TG18); LR-08 on A03 Z-01 (A03 treatment group TG11), A03-47 and A03-16;
+  LR-05, LR-06 and LR-08 cite part FL's FL-06, FL-16, FL-27 and FL-09 (batch 5, OPEN). Unchanged and not reopened.
+  Question: treatment for group LR-B? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group LR-C — The carry, the ledger's record and the timing of profits (3 findings: LR-09, LR-10, LR-17)
+  - LR-09 (minor; with MATCH parts): the rehydrate's carry lift changes `_total` and the positional availability with no ledger row, so
+    on a day with a positional carry the INIT row records the cash seed while the fund manager works from a larger total; no capital
+    decision reads the total back from the ledger.
+  - LR-10 (not established; with a MATCH part): P7a's rule that profits are not usable until T+1 against the fund manager's crediting of
+    every profit to availability at once (IC-528), so a same-day profit can fund new trades.
+  - LR-17 (not established): the carry fields are set only by the rehydrate and never reduced when a carried position closes, so for a
+    carried position already sold at the broker before the boot the carry overstates `_total` and the positional availability by the
+    position's margin for the rest of the process.
+  Earlier items: LR-17's KNOWN DEFECT reading, A09-11, stays OPEN and is not decided by this treatment. LR-09 bears on A03 Q-19 (A03
+  treatment group TG6). Unchanged and not reopened.
+  Question: treatment for group LR-C? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group LR-D — The invariant's tolerance and the drift counter (2 findings: LR-11, LR-14)
+  - LR-11 (parts (i) and (ii): no severity word; parts (iii) and (iv): minor; with MATCH parts): the invariant's tolerance is Rs 1.0
+    (FIX-113) against the module's and the locked decisions' 0.01 (IC-527); the guards do not round, against INV7 (IC-502); a guard
+    failure replaces the caller's mutation type; and an unused parameter. Parts (i) and (ii) move the line at which a hard-kill check
+    fires by up to about one rupee.
+  - LR-14 (no severity word; with a latent part, a NaN reconciler tolerance): the DH4 counter counts LOG_ONLY events, not cycles, across three
+    sources, so three drifting records escalate within one 15-second cycle while a persistent drift on one record never escalates if
+    another record's NOISE-tier drift is published each cycle; the counter has a lost-update case.
+  Earlier items: LR-11's intent question, A09-34 (ISB-R3), stays OPEN and is not re-asked. LR-14 bears on A02 L-11 (A02 batch T1, group
+  G3). Unchanged and not reopened.
+  Question: treatment for group LR-D? T1 / T2 / T3 (or name a finding to treat differently).
+
+Group LR-E — The ledger's texts, the overflow warning and the event payload (3 findings: LR-12, LR-13, LR-15)
+  - LR-12 (minor): legacy texts against the code: the SYNC row's stated purpose, the ledger's column comments for total rows, FM18's
+    helper list and its "corruption", the rehydrate docstring's "does NOT touch buckets", the replay docstring, DH1, DH2 and DH4's
+    source lists, the loader's "consecutive fund_manager events", and others.
+  - LR-13 (minor; with a MATCH part): the drift handler's zero-expected warning ("possible publisher bug") rests on a stale premise, so it
+    is written for every bucket-overflow event.
+  - LR-15 (minor; with MATCH parts): neither the drift event nor the kill reason identifies a reservation, trade, bucket or cause,
+    although check 7's docstring makes each event per reservation "so ops can grep the trail".
+  Earlier items: LR-12, LR-13 and LR-15 bear on A01 M-11 (A01 group I; its drift-handler part is A09's); LR-12 item 2 is part FL's
+  FL-11 (batch 5, OPEN) and bears on A03 H-03 (A03 treatment group TG4). Unchanged and not reopened.
+  Question: treatment for group LR-E? T1 / T2 / T3 (or name a finding to treat differently).
+
+2. RECORDING (as batches 2 to 5; nothing written before Rama's answers and the read-back)
+- Audit Findings Register, A09 section, "A09 treatment decisions": the batch 6 paragraph and one entry per group; the 17 LR ISSUE rows:
+  "Raised with Rama" adds the batch 6 date, group and read-back, "Treatment" the group and choice, "Status" AGREED for T1 or T2 once the
+  read-back is confirmed, OPEN QUESTION for T3; the other 7 pending ISSUE rows' treatment cell becomes exactly "pending (step 8, batches
+  7 and 8)"; earlier batch rows and the UNKNOWN / NOT ESTABLISHED rows unchanged.
+- Open Issues Register: for T3, a new entry per group (from A09-57), with no duplicate; T1 and T2 need no entry unless a separate
+  unresolved issue remains; the 56 existing A09 entries unchanged.
+- Topic Completion Register, A09: "Issues raised with Rama" and "Open issues" brought up to date; the AUDIT field's closing sentence
+  becomes "(batches 1 to 6 recorded)" only once batch 6 is recorded; A09 stays IN PROGRESS.
+- Flow: your review -> your guide -> Rama's answers -> Claude's read-back -> exact register diff -> your review -> Rama's one approval
+  -> commit and push -> your post-push check.
+
+3. POINT FROM THE FIRST VERSION, AS RESOLVED BY YOUR REVIEW
+- P1: five groups accepted; "pending (step 8, batches 7 and 8)" for the last 7 rows, used only once batch 6 is read back, confirmed and
+  recorded.
+
+4. CHANGE REPORT (Revision 1 against the draft of 12:40 IST)
+- This draft: only the header, section 3 and this section changed; the groups, findings, earlier items and recording rules unchanged.
+- Answer sheet (Revision 1):
+  - Q2 rewritten as five separate findings: LR-05 in your suggested words (with the route by which such a chain arises: the commit fails
+    before its COMMIT row while the placer records the fill); LR-06 unchanged; LR-07 keeps "no current writer produces a duplicate ENTRY
+    row"; LR-08 says the skipped trade is left without its margin in "used" and its later close can deduct margin not held; LR-16 names
+    the second-COMMIT-row case as the issue, says no writer produces it, and states separately that the ordinary database-error route is
+    a MATCH and not asked.
+  - Q4: LR-14's lost-update case added beside the events-not-cycles defect.
+  - Nothing else in the sheet changed.

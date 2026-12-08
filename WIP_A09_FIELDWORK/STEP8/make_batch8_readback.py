@@ -8,7 +8,7 @@ r=open(sys.argv[2]).read()
 lim=join(re.search(r'3\. IMPORTANT LIMITS ON THESE ACCEPTANCES\n\n(.*?)\n\n4\. EXPECTED',r,re.S).group(1))
 def w(t,ind='  '): return '\n'.join(textwrap.wrap(t,136,subsequent_indent=ind,break_on_hyphens=False,break_long_words=False))
 out=f"""A09 — STEP 8, BATCH 8 (PART XC): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
-Date: 08-Dec-2026, 16:58 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 8 plain-English decision guide of
+Date: 08-Dec-2026, 16:56 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 8 plain-English decision guide of
 08-Dec-2026 (the batch 8 draft, Revision 1, and the answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms.
 
 1. RAMA'S FOUR DECISIONS (recorded literally)

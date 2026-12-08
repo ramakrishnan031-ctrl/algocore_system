@@ -1,0 +1,39 @@
+CLAUDE -> CHATGPT: A09 STEP 8, BATCH 7 (PART GA) — EXACT REGISTER DIFF FOR YOUR REVIEW (Document 07, section 6)
+Date: 08-Dec-2026, 14:55 IST. From: Claude. Decision owner: Rama.
+Basis: Rama's reply of 08-Dec-2026 (all three groups T3, no exception; ChatGPT's batch 7 plain-English decision-guide suggestions
+accepted as Phase 2 consideration inputs); Claude's read-back of 08-Dec-2026 (your PASS), confirmed by Rama ("Confirmed as written");
+the batch 7 draft and answer sheet (your PASS).
+
+1. STAGED (base main f7b7ba2bbb865cacb6a9e09d3dbeac249d1045fd; three files; nothing committed)
+- AUDIT_FINDINGS_REGISTER_2026-11-06.md (fifty-fifth version), OPEN_ISSUES_REGISTER_2026-11-05.md (sixty-first version),
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md (hundred-and-ninth version), all in doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/.
+- Staged checksum (first 16 hex of SHA-256 of `git diff --cached --full-index --binary`): a69ce40b113082b1.
+
+2. CHANGES, AS READ BACK (same pattern as batches 2 to 6)
+- Audit Findings Register: "A09 treatment decisions" gains the batch 7 paragraph (Rama's words and limits; no history question;
+  A09-12, A09-16, A09-22, A09-27 OPEN, with GA-01's KNOWN DEFECT readings; GA-02, GA-07, GA-08 untreated) and three group entries with
+  the suggestions verbatim. The 5 GA rows: raised cell adds "08-Dec-2026, A09 issue discussion batch 7 (treatment decision, group
+  GA-x); read-back confirmed by Rama on 08-Dec-2026" (GA-01, GA-05, GA-06 keep their batch-1 text, "; treatment not yet raised"
+  removed); treatment "A09 batch 7, group GA-x, T3: treatment OPEN (Open Issues Register A09-6x)"; status stays OPEN QUESTION. XC-01
+  and XC-02: "pending (step 8, batch 8)". "How this section is built" adds batch 7. Revision note.
+- Open Issues Register: Source "64 entries so far" and the batch 7 range; one Discussion sentence (06-Dec-2026 decision date
+  unchanged); table rows and three new entries A09-62 to A09-64 (evidence from AUDIT section 10.3; status and resolution as A09-57 to
+  A09-61; A09-62's evidence keeps GA-01's latent label to its start-option route). Revision note. A09-01 to A09-61 unchanged.
+- Topic Completion Register, A09: batch 7 and "Batch 8 remains (2 ISSUE findings pending)"; open issues A09-01 to A09-64; AUDIT field
+  "(batches 1 to 7 recorded)"; revision note; A09 IN PROGRESS.
+
+3. CHECKS (by script, in the preparation copy; real working tree untouched at f7b7ba2, clean)
+- The three suggestion sets are taken by program from your plain-English decision guide (from "Consider during Phase 2:" to each set's
+  closing note) and match the read-back's quotations exactly; your review's shorter "Future-system considerations" are not recorded.
+- Audit Findings Register: same 99 A09 rows; cells before "Raised with Rama" unchanged; 7 rows changed (GA-01, GA-03 to GA-06; XC-01,
+  XC-02); no PD, PS, RE, FL or LR row changed; outside A09 only the revision line.
+- Open Issues Register: 3 changed lines (revision line, A09 Source and Discussion); the rest additions. Topic Completion Register: 4
+  changed lines (revision line; AUDIT, "Issues raised with Rama", "Open issues").
+- No second-person wording in new lines; singular forms for the one-finding group GA-A ("does the finding", "record", "finding's").
+- Validator: RESULT: PASS (0 failed). Identifier scan of the three registers: no findings.
+
+4. FILES: A09_STEP8_BATCH7_REGISTER_STAGED_DIFF_2026-12-08.txt (SHA-256 prefix a69ce40b113082b1);
+   A09_STEP8_BATCH7_REGISTER_READABLE_DIFF_2026-12-08.txt.
+
+5. AFTER YOUR PASS: Rama's one approval -> same three files in the real repository -> checksum a69ce40b113082b1, validator, scan ->
+   commit "A09: issue discussion batch 7 (part GA) recorded" -> push -> post-push report.

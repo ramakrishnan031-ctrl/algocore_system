@@ -3,8 +3,8 @@ SHEET AND THE CHANGE PLAN
 Date: 08-Dec-2026, 16:34 IST. From: Claude. Decision owner: Rama.
 Basis: the A09 AUDIT (Revision 1, DRAFT, committed at 1d6e62a), section 11 (part XC: records 11.3, handoffs 11.5, totals 11.6, questions
 11.8); the registers at 3ab778c (batch 7 recorded; your post-push PASS of 08-Dec-2026); Document 04, section 4, step 8 and section 5.5;
-the rules your reviews of batches 2 to 7 settled. The answer sheet is the separate file A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt
-(sent with this draft; nothing preselected). Your future-system considerations go in your own guide, separate from the treatment
+the rules your reviews of batches 2 to 7 settled. The answer sheet is the separate file
+A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08.txt (sent with this draft; nothing preselected). Your future-system considerations go in your own guide, separate from the treatment
 choices; this draft gives none.
 
 0. RULES FOR THIS BATCH (as batches 2 to 7)

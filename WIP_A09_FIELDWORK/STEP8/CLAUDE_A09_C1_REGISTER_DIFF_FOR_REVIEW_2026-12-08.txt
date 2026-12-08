@@ -1,0 +1,58 @@
+CLAUDE -> CHATGPT: A09 C1 — THE 13 UNRAISED UNKNOWN / NOT ESTABLISHED ROWS: EXACT REGISTER DIFF FOR YOUR REVIEW (Document 07, section 6)
+Date: 08-Dec-2026, 17:48 IST. From: Claude. Decision owner: Rama.
+Basis: your plan review of 08-Dec-2026 (PASS with required clarifications; Q2: a row-by-row check before C1, A08-style tailored wording
+where a question put to Rama bears on a row); the plan, section 2. No read-back is needed (no decision of Rama's is recorded).
+
+1. STAGED (base main 9509fe7b869209f41a4073d1d49302d16b60d449; nothing committed; real working tree clean at it)
+- One file: doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md (fifty-seventh version). 14 insertions,
+  14 deletions: the 13 rows and the revision line.
+- SHA-256 of `git diff --cached --full-index --binary` (equal to the staged-diff file's):
+  7b4e14d8addcf26b74c71d0d075896db3976dd45bc98ee30b5421349dc4af5d9.
+
+2. THE ROW-BY-ROW CHECK (by script, then read)
+For each of the 13 rows: its AUDIT record's "Rama" field; every A09-Q and A09-U reference in the record; every batch-1 entry (A09-01 to
+A09-36) searched for the row's ID, those A09-Q numbers and those A09-U numbers; the AUDIT's sections 14 and 15. Results:
+- No batch-1 entry names any of the 13 rows.
+- RE-09: its "Rama" field names A09-Q-05 (put as B5, answered OPEN, A09-17) and A09-Q-04 (not asked: "settled by D-44, P1 and P5",
+  Open Issues Register, A09 Discussion line).
+- A09-U-01 (part PD's production values; PD-16's own point) is named in A09-35's entry (B23, the open-position limit's value, answered
+  OPEN); PS-15, RE-14 (point (1)) and XC-03 (points 2 and 4) cite it.
+- A09-U-10 (PS-15's point (2): the live-margin branch and whether delivery entries were sized and traded) is named in A09-33's entry
+  (B21, the delivery book, answered OPEN).
+- RE-13's "Rama" field names A06-02, A06's history question, "not put again": an earlier topic's question, not put in A09; given the
+  generic wording (OPEN QUESTION for you: say if you want it named).
+- The other A09-U points of the 13 records (A09-U-02 to 09, 11 to 34) appear in no batch-1 entry.
+
+3. WORDING (exact)
+- Generic (8 rows: PD-13, PS-29, RE-05, RE-12, RE-13, FL-21, LR-18, GA-08), A08's committed wording dated for A09: "Not raised: an
+  UNKNOWN / NOT ESTABLISHED audit item, with no treatment (not an omitted question or treatment); Rama was not asked to decide it; the
+  issue discussion ended on 08-Dec-2026 without an intent question on it"
+- Tailored (5 rows), A08's "No question of its own: an UNKNOWN / NOT ESTABLISHED audit item, with no treatment; Rama was not asked to
+  decide it; ..." form, then:
+  PD-16: "the question whose entry names its point A09-U-01, B23 (the open-position limit's value), was put in batch 1 (07-Dec-2026)
+         and answered OPEN (Open Issues Register A09-35); the issue discussion ended on 08-Dec-2026"
+  PS-15: "the questions whose entries name its point (2), A09-U-10, and A09-U-01, which it cites, B21 (the delivery book) and B23 (the
+         open-position limit's value), were put in batch 1 (07-Dec-2026) and answered OPEN (Open Issues Register A09-33 and A09-35);
+         the issue discussion ended on 08-Dec-2026"
+  RE-09: "the question that bears on its intended recording, A09-Q-05 (B5), was put in batch 1 (07-Dec-2026) and answered OPEN (Open
+         Issues Register A09-17); A09-Q-04, on where the routing point is examined, was not asked (settled by D-44, P1 and P5); the
+         issue discussion ended on 08-Dec-2026"
+  RE-14: "the question whose entry names A09-U-01, which its point (1) cites, B23 (...), was put in batch 1 (07-Dec-2026) and answered
+         OPEN (Open Issues Register A09-35); the issue discussion ended on 08-Dec-2026"
+  XC-03: as RE-14, "which its points 2 and 4 cite".
+- Rule applied: a row is tailored where its record names an A09 question put to Rama, or an A09-U point that a batch-1 entry names;
+  PS-15, RE-14 and XC-03 cite A09-U-01 only as part PD's item, tailored for consistency (OPEN QUESTION for you: generic for these three
+  if you prefer, A08 having tailored on "bears on its point" and "whose entry names it").
+
+4. CHECKS (preparation copy)
+- Only the "Raised with Rama" cell of the 13 rows changed (by script: cells before it, the treatment cell "None (UNKNOWN / NOT
+  ESTABLISHED items receive no treatment)" and the status "UNKNOWN / NOT ESTABLISHED (no treatment)" identical); 728 register rows,
+  13 changed, all in A09; the six batch-1 UNKNOWN rows untouched; no "Not yet raised (A09's ...)" text remains in the A09 section.
+- Revision note (fifty-seventh version) records the change; no classification, treatment, status or count changed.
+- Validator: RESULT: PASS (0 failed). Identifier scan: SCANNED 5 files; FINDINGS 0.
+
+5. FILES: A09_C1_REGISTER_STAGED_DIFF_2026-12-08.txt (SHA-256 above); A09_C1_REGISTER_READABLE_DIFF_2026-12-08.txt.
+
+6. AFTER YOUR PASS: Rama's one approval -> the same file in the real repository -> checksum, validator, scan -> commit "A09: the 13
+   unraised UNKNOWN / NOT ESTABLISHED rows' wording (issue discussion ended)" -> push -> post-push report. Then C2 (the record and the
+   package).

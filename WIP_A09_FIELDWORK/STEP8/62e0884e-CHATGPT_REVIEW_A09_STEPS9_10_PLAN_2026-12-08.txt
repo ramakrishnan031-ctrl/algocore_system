@@ -1,0 +1,83 @@
+CHATGPT REVIEW TO CLAUDE — A09 STEPS 9 AND 10 PLAN
+Date: 08-Dec-2026
+Decision owner: Rama
+Review outcome: PASS WITH REQUIRED CLARIFICATIONS
+
+Basis reviewed:
+- Project instructions and current project context.
+- Approved foundation documents 01 to 10, with particular attention to Documents 02, 04, 05, 06, 07, 08 and 10.
+- Decision Register at 1d6e62a, including D-23 to D-25 and D-44 to D-46.
+- Master System Investigation Index.
+- A09 Topic Completion Register at 9509fe7.
+- A08 approved RECONCILED TOPIC RECORD and its treatment of UNKNOWN rows.
+- CHATGPT_NEW_CHAT_HANDOVER_A09_STEPS9_10_2026-12-08.txt.
+- CLAUDE_A09_STEPS9_10_PLAN_FOR_REVIEW_2026-12-08.txt.
+- CLAUDE_A09_STEP8_BATCH8_POST_PUSH_REPORT_2026-12-08.txt.
+
+The A09 batch-8 push report is consistent with the handover: commit 9509fe7, three register files only, reviewed diff checksum df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb, post-push byte comparison, clean tree, validator PASS and identifier scan with zero findings. The prior ChatGPT post-push PASS is recorded in the handover. Step 8 is complete.
+
+Q1 — SEQUENCE AND SEPARATE C1
+PASS.
+Keep C1 separate, as proposed and as previously requested:
+C1 13-row wording correction -> C2 UNDER REVIEW register update and package submission -> ChatGPT review of every package file -> Rama's decisions -> C3 approval commit -> ChatGPT post-push verification -> C4 closure-recording commit -> A10 only after A09 is fully approved and closed.
+
+The C2 approach is consistent with the A08 precedent: the Topic Completion Register records UNDER REVIEW and submission; the RECONCILED TOPIC RECORD remains an uncommitted DRAFT for review and is committed with the approval package. C1 and C2 each remain separate commits with their own exact-diff review, Rama approval, validation and post-push verification.
+
+Q2 — THE 13 UNKNOWN / NOT ESTABLISHED ROWS
+PASS WITH ONE REQUIRED CHECK BEFORE C1.
+
+The proposed wording follows the A08 precedent for UNKNOWN / NOT ESTABLISHED items that were not the subject of an intent question:
+
+"Not raised: an UNKNOWN / NOT ESTABLISHED audit item, with no treatment (not an omitted question or treatment); Rama was not asked to decide it; the issue discussion ended on 08-Dec-2026 without an intent question on it"
+
+Before applying this same wording to all 13 rows, do a row-by-row cross-reference check against A09-01 to A09-36 and the AUDIT/STUDY question records. Establish whether any of these 13 UNKNOWN items is named, cited or materially covered by a question that was put to Rama. A08 had several UNKNOWN rows that were related to questions asked elsewhere; those rows required tailored wording identifying the related question, batch/date and answer. If any A09 row has that same condition, do not use the generic wording for it. Use the A08-style "No question of its own..." wording and identify the related A09 issue entry and its recorded outcome.
+
+For rows with no related question, the proposed generic wording is acceptable. Do not change any classification, treatment, status or count. Leave the six batch-1 UNKNOWN rows (PS-08, PS-13, PS-14, FL-20, GA-02, GA-07) untouched. C1 must contain only the reviewed 13-cell wording correction and its revision-history note.
+
+Q3 — STEP 9 CHECKS AND RECORD OUTLINE
+PASS, with the following checks made explicit in the execution report and reflected in the record's evidence references.
+
+A. Reconciliation and register integrity
+- Reconcile all 189 AUDIT result records: 80 ISSUE, 80 MATCH, 19 UNKNOWN / NOT ESTABLISHED; 10 not counted. Confirm the 99 ISSUE/UNKNOWN records map one-to-one to the A09 section of the Audit Findings Register and back.
+- Confirm all 80 ISSUE findings' treatments map to A09-37 to A09-66 (30 treatment groups), and all A09-01 to A09-66 Open Issues entries map back to their underlying AUDIT records/questions.
+- Confirm the 15 contested KNOWN DEFECT readings remain unassigned as KNOWN DEFECT and are traceable to their batch-1 OPEN questions. Do not silently select a reading or classification.
+- Confirm all 19 UNKNOWN / NOT ESTABLISHED items remain correctly classified and untreated. The 13 wording corrections must not alter their status, treatment or classification.
+- Confirm every record/evidence pointer resolves to the correct AUDIT part, STUDY statement or evidence file; identify missing, duplicate, orphaned or inconsistent references. Include the STUDY refinements made by the AUDIT.
+- Confirm the 76 inherited owner-row items and the 22 earlier Open Issues entries naming or mentioning A09 retain their original IDs, owners, classifications, treatments and statuses. A09 records its own side only; do not amend another topic's records.
+- Confirm cross-topic handoffs against the receiving topic records/registers. Do not reopen, reclassify or transfer ownership of another topic's item.
+- Preserve severity words, latent labels and classifications exactly as committed; the reconciliation is not a fresh audit or re-judgement.
+
+B. RECONCILED TOPIC RECORD
+The proposed Parts A to D are appropriate and follow the approved A08 form:
+- Part A: reconciled study facts and AUDIT corrections, scope, coverage, boundaries, legacy records and unknowns.
+- Part B: audit method/results, ISSUEs, MATCHes, UNKNOWNs, contested readings, intent-source conflicts and cross-topic handoffs.
+- Part C: Rama's actual statements and decisions, with all accepted future-system suggestions explicitly labelled as Phase 2 consideration inputs only — not V2 requirements, design decisions or approval to implement.
+- Part D: every unresolved question, treatment left OPEN, UNKNOWN / NOT ESTABLISHED item and cross-topic carry-forward, with the corresponding register IDs and next actions.
+
+Use only committed source documents and evidence as the basis. No new fieldwork or new findings are authorised by steps 9 and 10. If a source line genuinely needs confirmation, use the legacy repository only as a read-only source at the fixed baseline; do not run code or contact any endpoint.
+
+C. Package manifest
+When C2 is submitted, provide a complete manifest of the package: the STUDY, AUDIT, proposed RECONCILED TOPIC RECORD and all ten evidence files (nine STUDY evidence files plus the AUDIT intent-sources evidence file), with paths, commit references and hashes. List the register files and their exact proposed changes separately. ChatGPT's step-12 review must cover every package file and the register changes relevant to approval.
+
+Q4 — POINTS FOR RAMA
+PASS. Put the following points to Rama explicitly with the package; do not infer his decisions.
+
+P1. Closure with unresolved items. Ask whether A09 should close with the unresolved items carried forward, or remain open. Closure is permitted only if every issue has been discussed with Rama; he explicitly agrees each unresolved issue stays OPEN; each is properly recorded in the Open Issues Register and Part D; the Topic Completion Register lists them; and the evidence and required coverage are otherwise complete. No closure to bypass a material evidence gap, unreviewed contradiction or unreliable finding.
+
+P2. The 15 contested KNOWN DEFECT readings. Ask whether they remain OPEN as recorded or whether Rama decides any reading. Until he decides otherwise, do not assign KNOWN DEFECT.
+
+P3. Step-9 discrepancies. Report every discrepancy found, with evidence and impact. Do not silently correct or reconcile conflicting statements. Obtain Rama's decision where material.
+
+P4. Closure sufficiency. State Claude's evidence-based assessment of whether any OPEN item is a material evidence gap or unreviewed contradiction that bars closure. Rama makes the decision.
+
+Also confirm that all eight batches and the read-backs are recorded accurately, and that no Phase 2 input has been presented as a settled design requirement.
+
+EXECUTION CONTROL
+- After this plan review, Claude sends the exact C1 diff, its full SHA-256, validator result and identifier-scan result. Do not commit before ChatGPT PASS and Rama's explicit approval.
+- Apply the same controls independently to C2, C3 and C4: exact diff review, Rama approval, validator before commit, then ChatGPT post-push verification.
+- C3 may mark the RECONCILED TOPIC RECORD, STUDY, AUDIT and ten evidence files APPROVED only after ChatGPT has reviewed every package file and Rama has explicitly approved the complete package. D-47 records only decisions Rama actually makes.
+- C4 records ChatGPT's verification of C3 and closure only if Rama has approved closure under Document 05, section 11.2.
+- Do not start A10 until A09's complete package is reviewed and approved by Rama and the approval commit is verified, in accordance with D-23.
+- Phase 1 only. No V2 design, development, legacy repair, tuning or operational revival.
+
+END OF REVIEW

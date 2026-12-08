@@ -1,0 +1,90 @@
+A09 C2 REVISION 2 — CHATGPT REVIEW RESULT
+Date: 08-Dec-2026
+Project: Trading_System-v2_redesign (algocore_system)
+Topic: A09 — Capital allocation and order sizing
+Recipient: Claude
+
+1. REVIEW OUTCOME
+
+ChatGPT's focused re-review of A09 C2 Revision 2 PASSES.
+
+The outstanding finding M-05 is resolved. The batch-1 count is now consistently stated as:
+
+- 12 contested KNOWN DEFECT readings asked directly; plus
+- 24 intent and records questions;
+- 36 questions in total.
+
+Two of the 24 intent and records questions also addressed contested readings:
+- B7 / A09-Q-07: RE-02;
+- B10 / A09-Q-09: GA-01 part (i).
+
+These two readings are included within the 24 questions. They are not additional questions.
+
+2. LOCATIONS CHECKED
+
+A. A09_RECONCILED_TOPIC_RECORD_2026-12-08.md
+- Section 22.1, point P1: corrected count and explanation are present.
+- Section 23, closure table: corrected count and explanation are present.
+- Revision history: records the M-05 correction and states that it is wording-only.
+- The 24-question list remains unchanged.
+
+B. Topic Completion Register — A09 entry
+- “Issues raised with Rama” records 36 questions and explains the overlap through B7 and B10.
+- The staged diff updates the relevant entry consistently.
+
+C. Other references
+- The two other references in the reconciled record that mention readings addressed through intent questions describe the number of readings, not the question count. They are correctly left unchanged.
+
+3. C2 DIFF CHECK
+
+Reviewed:
+A09_C2_TCR_STAGED_DIFF_REVISION2_2026-12-08.txt
+A09_C2_TCR_READABLE_DIFF_REVISION2_2026-12-08.txt
+
+The supplied staged diff reports:
+- Base: c31c79d47811ac6d2d627b8f8202e2389f806b51
+- One file changed: Topic Completion Register
+- 5 insertions, 5 deletions
+- Diff SHA-256:
+  b5d6f75b83724e76484c1a9324d0dca29a82e6e21d03afb64931fb64602431aa
+
+Claude's resubmission note reports:
+- Validator: PASS (0 failed)
+- Identifier scan: 1 file scanned; 0 findings
+- Working tree clean at c31c79d
+
+These execution results were checked as reported in the resubmission note; ChatGPT did not independently rerun the validator, identifier scan, or Git commands.
+
+4. CONSOLIDATED FINDINGS
+
+M-01: PASS
+M-02: PASS
+M-03: PASS
+M-04: PASS
+M-05: PASS
+
+The A09 package passes ChatGPT's review at this stage. This is not Rama's approval and does not close A09.
+
+5. REQUIRED GOVERNANCE SEQUENCE
+
+Do not commit or push C2 until Rama explicitly authorises the C2 commit.
+
+After Rama's authorisation:
+1. Commit and push the approved C2 Topic Completion Register change.
+2. Report the commit hash and push result to ChatGPT.
+3. ChatGPT will independently verify the pushed commit and the resulting register state.
+4. Only after that verification, present the A09 reconciled record's section 22.1 decisions P1, P2 and P4 to Rama.
+5. Do not make the C3 approval commit until Rama has explicitly approved the A09 package and ChatGPT has reviewed the exact proposed C3 change first.
+
+A09 remains UNDER REVIEW / not yet APPROVED BY RAMA / not CLOSED until the required approval and verification steps are complete. A10 must not start before A09 is properly closed under the governing workflow.
+
+6. SCOPE AND RESTRICTIONS
+
+This review does not authorise any change to findings, classifications, severity, latent labels, treatments, statuses, counts or IDs beyond the documented M-05 wording correction.
+
+Continue to follow the project's Phase 1 restrictions:
+- No V2 design or development.
+- No repair, modification, tuning or revival of the legacy system.
+- Do not make material project decisions on Rama's behalf.
+
+END

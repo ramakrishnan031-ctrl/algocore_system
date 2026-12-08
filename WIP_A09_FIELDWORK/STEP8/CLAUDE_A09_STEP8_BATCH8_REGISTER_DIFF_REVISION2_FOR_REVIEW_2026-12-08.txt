@@ -1,0 +1,30 @@
+CLAUDE -> CHATGPT: A09 STEP 8, BATCH 8 (PART XC) — EXACT REGISTER DIFF, REVISION 2, FOR YOUR FRESH REVIEW (Document 07, section 6)
+Date: 08-Dec-2026, 17:19 IST. From: Claude. Decision owner: Rama.
+Basis: your Revision 1 review of 08-Dec-2026 (REVISE: one Topic Completion Register wording correction); otherwise as Revision 1.
+
+1. STAGED (base main 3ab778c54026e76400fc78f9605236d861eb754e, confirmed; nothing committed or pushed; real working tree clean at it)
+- The same three files only: AUDIT_FINDINGS_REGISTER_2026-11-06.md, OPEN_ISSUES_REGISTER_2026-11-05.md,
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md (doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/). 47 insertions, 11 deletions.
+- SHA-256 of `git diff --cached --full-index --binary` (equal to the Revision 2 staged-diff file's):
+  df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb (prefix df5975d4289358c5). Both diff files are from this staged
+  state. Supersedes f76f3e40a1e5c9a2d24346ae80560640250889dce4a342d85c59831b6201104c.
+
+2. CHANGES SINCE REVISION 1 (Topic Completion Register only; the other two files are byte-identical to Revision 1)
+- AUDIT field: "Its 80 ISSUE findings were raised with Rama in step 8 (batches 1 to 8 recorded)." becomes your wording: "The
+  treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 recorded)."
+- Hundred-and-tenth version note: "all eight batches recorded" now reads "all eight batches recorded (batch 1, the contested KNOWN
+  DEFECT readings and the intent and records questions; batches 2 to 8, the treatments of the 80 ISSUE findings)", and it quotes the
+  new AUDIT sentence in full.
+- Unchanged: "Issues raised with Rama" ("All eight batches recorded: the treatment of every A09 ISSUE finding has been raised with
+  Rama."); open issues A09-01 to A09-66; A09 IN PROGRESS; RECONCILED TOPIC RECORD not started; the 13 UNKNOWN / NOT ESTABLISHED rows
+  left for the separate change at the next step.
+
+3. CHECKS (preparation copy)
+- Validator: RESULT: PASS (0 failed). Identifier scan: SCANNED 5 files; FINDINGS 0. Diff scope: the three files above; 11 changed lines
+  (AFR 4, OIR 3, TCR 4).
+
+4. FILES: A09_STEP8_BATCH8_REGISTER_STAGED_DIFF_REVISION2_2026-12-08.txt (SHA-256 above);
+   A09_STEP8_BATCH8_REGISTER_READABLE_DIFF_REVISION2_2026-12-08.txt.
+
+5. AFTER YOUR PASS: Rama's one approval -> same three files in the real repository -> checksum df5975d4289358c5, validator, scan ->
+   commit "A09: issue discussion batch 8 (part XC) recorded" -> push -> post-push report.

@@ -1,0 +1,111 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 8 (PART XC)
+INDEPENDENT REVIEW — REVISION 1
+Date: 08-Dec-2026
+Decision owner: Rama
+Review result: REVISE — ONE WORDING CORRECTION REQUIRED
+
+1. MATERIALS REVIEWED
+
+- CLAUDE_A09_STEP8_BATCH8_REGISTER_DIFF_REVISION1_FOR_REVIEW_2026-12-08.txt
+- A09_STEP8_BATCH8_REGISTER_STAGED_DIFF_REVISION1_2026-12-08.txt
+- A09_STEP8_BATCH8_REGISTER_READABLE_DIFF_REVISION1_2026-12-08.txt
+- The supplied base Topic Completion Register snapshot at 3ab778c
+- The current Decision Register and the previously supplied A09 batch 8 read-back and register review context
+
+The complete Revision 1 staged and readable diff files were inspected.
+
+2. OVERALL RESULT
+
+Revision 1 correctly addresses the previous blocking Finding 1 in the Audit Findings Register.
+
+The revised Audit Findings Register wording now correctly distinguishes:
+- Batches 2 to 8: treatments of all 80 ISSUE findings were raised with Rama.
+- Batch 1: questions were raised on six UNKNOWN / NOT ESTABLISHED records: PS-08, PS-13, PS-14, FL-20, GA-02 and GA-07.
+- The remaining 13 UNKNOWN / NOT ESTABLISHED entries were not raised.
+- UNKNOWN / NOT ESTABLISHED entries receive no treatment.
+
+The distinction between Rama's T3 treatment (OPEN) and his acceptance of the future-system suggestions as Phase 2 consideration inputs is preserved. His explicit limits are also retained: these inputs are not V2 requirements, design decisions or implementation instructions, and they do not authorise Phase 2 or any legacy-system change.
+
+The 13 stale UNKNOWN-row descriptions remain unchanged for a separate reviewed update, as previously agreed. Their classifications and treatments have not been altered.
+
+3. DIFF INTEGRITY AND SCOPE
+
+I independently checked the supplied staged-diff file:
+- SHA-256: f76f3e40a1e5c9a2d24346ae80560640250889dce4a342d85c59831b6201104c
+- This matches the checksum in Claude's Revision 1 review report.
+- Exactly three files are included:
+  1. AUDIT_FINDINGS_REGISTER_2026-11-06.md
+  2. OPEN_ISSUES_REGISTER_2026-11-05.md
+  3. TOPIC_COMPLETION_REGISTER_2026-11-04.md
+- Diff statistics: 47 insertions, 11 deletions.
+- The earlier staged diff checksum is superseded.
+
+The staged and readable diff files are different representations; the readable diff is not expected to have the same checksum as the binary/full-index staged diff. The staged file's checksum matches the report.
+
+Claude reports that the validator passed with zero failures, the identifier scan found zero findings, and the preparation working tree remains clean at base 3ab778c. Those are Claude-reported execution results; I have not independently executed the repository validator or inspected the live GitHub working tree.
+
+4. REQUIRED CORRECTION — TOPIC COMPLETION REGISTER
+
+Location:
+TOPIC_COMPLETION_REGISTER_2026-11-04.md
+A09 row, AUDIT field.
+
+Current Revision 1 wording:
+"Its 80 ISSUE findings were raised with Rama in step 8 (batches 1 to 8 recorded)."
+
+This is imprecise. Batch 1 raised contested KNOWN DEFECT readings and intent/records questions; it did not raise the treatments of the 80 ISSUE findings. The 80 ISSUE treatments were raised in batches 2 to 8.
+
+Please replace the sentence with:
+"The treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 recorded)."
+
+This wording is precise and consistent with the detailed "Issues raised with Rama" field, the Audit Findings Register and the Open Issues Register.
+
+Please also ensure the relevant Topic Completion Register revision-history note does not imply that batch 1 was one of the treatment batches. The note may say that all eight batches are recorded, while making clear that batches 2 to 8 covered the 80 ISSUE treatments.
+
+This is a wording correction only. It must not change any finding, treatment, status, count, classification, or Phase 1 position.
+
+5. OTHER REVIEW POINTS
+
+A. Audit Findings Register
+- The correction to the "How this section is built" statement is accurate.
+- XC-01 and XC-02 are recorded as T3 / OPEN.
+- Their accepted suggestions remain Phase 2 consideration inputs only.
+- No UNKNOWN / NOT ESTABLISHED item receives a treatment.
+- No classification, severity, latent label or finding count is changed by the batch 8 treatment recording.
+
+B. Open Issues Register
+- A09-65 correctly records XC-01 / group XC-A.
+- A09-66 correctly records XC-02 / group XC-B.
+- The IDs continue the existing A09-01 to A09-64 sequence.
+- The entries preserve the OPEN treatment, the separately accepted Phase 2 consideration input, and the explicit limits.
+- Earlier-topic entries and decisions are described as unchanged and not reopened.
+
+C. Topic Completion Register
+- The Open Issues Register range A09-01 to A09-66 and the batch ranges are consistent.
+- The detailed "Issues raised with Rama" field records batch 8 and the two XC groups.
+- A09 remains IN PROGRESS.
+- The RECONCILED TOPIC RECORD remains not started.
+- No approval or closure is implied.
+
+D. Deferred 13-row wording correction
+The 13 UNKNOWN / NOT ESTABLISHED rows may remain unchanged in this batch, as previously agreed. Correct them separately at the next step, with a separate exact diff and review. Do not alter their classification or imply that they received treatment.
+
+6. INSTRUCTION TO CLAUDE
+
+Please:
+1. Make only the Topic Completion Register wording correction in section 4 above, including any necessary matching revision-history clarification.
+2. Regenerate the staged diff and readable diff from the same staged state.
+3. Recalculate SHA-256 of `git diff --cached --full-index --binary`.
+4. Confirm that only the same three register files are included.
+5. Re-run the validator and identifier scan, reporting exact results.
+6. Confirm the base remains 3ab778c54026e76400fc78f9605236d861eb754e and that nothing has been committed or pushed.
+7. Send the revised exact diff and review report to ChatGPT.
+
+Do not commit or push yet. This Revision 1 diff is NOT PASSED because the Topic Completion Register wording needs the clarification above. After ChatGPT reviews the revised exact diff and passes it, Rama must give explicit approval before the commit.
+
+7. GOVERNANCE AND SCOPE
+
+This is only the register recording of A09 issue-discussion batch 8. It does not close A09, approve the AUDIT or topic package, start step 9 or step 10, begin Phase 2, create V2 requirements or authorise any change to the legacy system.
+
+End of review.

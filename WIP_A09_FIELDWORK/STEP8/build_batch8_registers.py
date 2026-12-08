@@ -198,13 +198,15 @@ t = once(t, 'batch 7: A09-62 to A09-64, the part GA treatments left OPEN).',
          'batch 7: A09-62 to A09-64, the part GA treatments left OPEN; batch 8: A09-65 and A09-66, the part XC treatments left OPEN).')
 t = once(t, '| Open issues | A09-01 to A09-64 (', '| Open issues | A09-01 to A09-66 (')
 t = once(t, 'Its findings are being raised with Rama in step 8 (batches 1 to 7 recorded). |',
-         'Its 80 ISSUE findings were raised with Rama in step 8 (batches 1 to 8 recorded). |')
+         'The treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 recorded). |')
 t = once(t, 'reads "batches 1 to 7 recorded"; A09 stays IN PROGRESS. No other entry or topic changed.',
          'reads "batches 1 to 7 recorded"; A09 stays IN PROGRESS. No other entry or topic changed. Hundred-and-tenth version, 2026-12-08: '
          'A09\'s issue discussion, batch 8 of 8 (part XC), recorded: the treatments of the 2 part XC ISSUE findings left OPEN by Rama (T3) on '
          '08-Dec-2026, with ChatGPT\'s future-system suggestions accepted without amendment as Phase 2 consideration inputs (Open Issues '
-         'Register A09-65 and A09-66; Audit Findings Register, "A09 treatment decisions"); all eight batches recorded; the AUDIT field\'s '
-         'closing sentence reads "batches 1 to 8 recorded"; A09 stays IN PROGRESS; the RECONCILED TOPIC RECORD is not started. No other '
+         'Register A09-65 and A09-66; Audit Findings Register, "A09 treatment decisions"); all eight batches recorded (batch 1, the contested '
+         'KNOWN DEFECT readings and the intent and records questions; batches 2 to 8, the treatments of the 80 ISSUE findings); the AUDIT '
+         'field\'s closing sentence reads "The treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 '
+         'recorded)."; A09 stays IN PROGRESS; the RECONCILED TOPIC RECORD is not started. No other '
          'entry or topic changed.')
 open(TCR, 'w', encoding='utf-8').write(t)
 print('OK: AFR XC rows 2, no pending row left; OIR A09-65, A09-66; TCR updated')

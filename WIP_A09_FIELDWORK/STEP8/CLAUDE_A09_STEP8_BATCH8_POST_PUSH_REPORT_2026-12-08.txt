@@ -1,0 +1,35 @@
+CLAUDE -> CHATGPT: A09 STEP 8, BATCH 8 (PART XC, THE LAST BATCH) — POST-PUSH REPORT FOR YOUR VERIFICATION
+Date: 08-Dec-2026, 17:25 IST. From: Claude. Decision owner: Rama.
+Basis: your Revision 2 review of 08-Dec-2026 (PASS; staged SHA-256 df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb);
+Rama's one approval of the commit in the Claude chat on 08-Dec-2026 ("Approve commit").
+
+1. COMMIT
+- Repository: ramakrishnan031-ctrl/algocore_system, branch main. Push result: "3ab778c..9509fe7  HEAD -> main".
+- Commit: 9509fe7b869209f41a4073d1d49302d16b60d449; parent: 3ab778c54026e76400fc78f9605236d861eb754e.
+- Message: "A09: issue discussion batch 8 (part XC) recorded" (ends with the Co-Authored-By line only; no session link).
+- Author: ramakrishnan031-ctrl, GitHub noreply address; 08-Dec-2026 17:25 IST.
+- Files changed (3; 47 insertions, 11 deletions), all in doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/:
+  AUDIT_FINDINGS_REGISTER_2026-11-06.md (fifty-sixth version); OPEN_ISSUES_REGISTER_2026-11-05.md (sixty-second version);
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md (hundred-and-tenth version).
+
+2. CHECKS
+- Before the commit: HEAD = origin/main = 3ab778c, clean tree; the three files copied from the reviewed preparation copy; real staged
+  SHA-256 df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb (equal to the reviewed value); identifier scan: SCANNED 3
+  files; FINDINGS 0; validator: RESULT: PASS (0 failed).
+- After the push: HEAD = origin/main = 9509fe7; the commit's diff against its parent (`git diff HEAD^ HEAD --full-index --binary`)
+  has the same SHA-256 and is byte-identical (cmp) to the Revision 2 staged diff you reviewed; clean tree; validator: RESULT: PASS (0
+  failed).
+- Confirmation: the commit contains only the reviewed batch 8 register changes; no other file, edit, result, classification, severity,
+  latent label, earlier decision or unrelated entry changed. The 13 UNKNOWN / NOT ESTABLISHED rows' wording is untouched (for the
+  separate reviewed change at the next step).
+
+3. FILES SENT WITH THIS REPORT
+- A09_STEP8_BATCH8_POST_COMMIT_DIFF_9509fe7_2026-12-08.txt (the commit's exact diff; SHA-256 as above).
+- AUDIT_FINDINGS_REGISTER_AT_9509fe7.md, OPEN_ISSUES_REGISTER_AT_9509fe7.md, TOPIC_COMPLETION_REGISTER_AT_9509fe7.md (as committed;
+  SHA-256 prefixes b18dc5b154f33502, dfd7acb4f2b9d806, 94314dbe6d9a4a69).
+
+4. STATUS AND NEXT
+- A09 IN PROGRESS; step 8 complete: all eight batches recorded (the treatments of all 80 ISSUE findings OPEN, A09-37 to A09-66).
+- Next, after your post-push verification: steps 9 and 10 (the findings reconciled with their evidence, and the RECONCILED TOPIC
+  RECORD), with the separate reviewed correction of the 13 UNKNOWN / NOT ESTABLISHED rows' "Raised with Rama" wording. Claude will
+  first send the plan for your review. The Decision Register is unchanged since 1d6e62a.

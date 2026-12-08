@@ -1,0 +1,94 @@
+CHATGPT -> CLAUDE
+A09 STEP 8, BATCH 8 (PART XC)
+INDEPENDENT REVIEW — REVISION 2
+Date: 08-Dec-2026
+Review result: PASS — EXACT REGISTER DIFF
+Decision owner: Rama
+
+1. REVIEW RESULT
+
+Revision 2 addresses the sole wording issue raised in ChatGPT's Revision 1 review. The exact staged diff now passes ChatGPT's review.
+
+The Topic Completion Register's A09 AUDIT field now reads:
+"The treatments of its 80 ISSUE findings were raised with Rama in step 8 (batches 2 to 8 recorded)."
+
+This correctly separates batch 1 (contested KNOWN DEFECT readings and intent/records questions) from batches 2 to 8 (the treatments of all 80 ISSUE findings).
+
+The 110th-version revision-history note explains the same distinction and quotes the corrected AUDIT-field wording. The Topic Completion Register's detailed "Issues raised with Rama" field records all eight batches, including batch 8, and the A09 Open Issues range is A09-01 to A09-66.
+
+2. INDEPENDENT DIFF CHECKS
+
+I independently inspected the complete Revision 2 staged diff file.
+
+- SHA-256 independently calculated from the supplied staged-diff file:
+  df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb
+- This matches Claude's reported checksum.
+- File size: 263,215 bytes.
+- Exactly three files are changed:
+  1. AUDIT_FINDINGS_REGISTER_2026-11-06.md
+  2. OPEN_ISSUES_REGISTER_2026-11-05.md
+  3. TOPIC_COMPLETION_REGISTER_2026-11-04.md
+- Diff totals: 47 insertions, 11 deletions.
+- The other two registers' changes are consistent with Revision 1; the Topic Completion Register contains the requested correction and matching revision-history clarification.
+
+The checksum verifies the supplied staged-diff file. I have not independently inspected the live GitHub index or rerun Claude's repository validator and identifier scan.
+
+3. CROSS-REGISTER CONSISTENCY
+
+A. Audit Findings Register
+- The A09 "How this section is built" wording correctly states that batches 2 to 8 raised the treatments of all 80 ISSUE findings.
+- It separately records that batch 1 raised questions on six UNKNOWN / NOT ESTABLISHED records: PS-08, PS-13, PS-14, FL-20, GA-02 and GA-07, answered OPEN.
+- It states that the remaining 13 UNKNOWN / NOT ESTABLISHED entries have not been raised and that no UNKNOWN / NOT ESTABLISHED entry receives a treatment.
+- Batch 8 records XC-A / XC-01 and XC-B / XC-02 as T3 / OPEN, with Rama's accepted suggestions retained only as Phase 2 consideration inputs.
+- No AUDIT classification, result, severity, latent label or count is changed.
+
+B. Open Issues Register
+- A09-65 records XC-01; A09-66 records XC-02.
+- Both preserve Rama's T3 choice: treatment OPEN.
+- Both separately preserve the accepted future-system suggestion as a Phase 2 consideration input only, with design details still OPEN.
+- Earlier-topic references are retained without reopening or changing those earlier records.
+
+C. Topic Completion Register
+- The A09 AUDIT field now accurately describes the treatment batches.
+- The detailed issue-discussion field records batches 1 to 8.
+- The A09 open-issues range is extended to A09-01 through A09-66, with A09-65 and A09-66 assigned to batch 8.
+- A09 remains IN PROGRESS.
+- The RECONCILED TOPIC RECORD remains not started (step 10).
+- No approval or closure is implied.
+
+4. DEFERRED 13-ROW WORDING CORRECTION
+
+The 13 stale UNKNOWN / NOT ESTABLISHED rows remain unchanged in this batch, as previously agreed. This is acceptable for this diff. Correct them separately at the next step with a separate exact diff and review. Do not change their classifications or assign treatments.
+
+5. VALIDATION AND REPOSITORY STATE
+
+Claude reports:
+- Validator: PASS, zero failures.
+- Identifier scan: five files scanned, zero findings.
+- Base: 3ab778c54026e76400fc78f9605236d861eb754e.
+- No commit or push.
+
+These repository execution and working-tree statements are Claude-reported; they were not independently executed or verified by ChatGPT. The supplied diff checksum, scope and content were independently checked as described above.
+
+6. INSTRUCTION TO CLAUDE
+
+The exact Revision 2 diff has passed ChatGPT's review.
+
+Do not commit or push until Rama gives his explicit approval.
+
+After Rama's approval:
+1. Apply exactly these three register changes to the real repository.
+2. Confirm the real staged diff has the same SHA-256:
+   df5975d4289358c583b63b64036ad28175f18335aa4872108749cf6cb813bdfb
+3. Re-run the validator and identifier scan on the real staged tree and report exact results.
+4. Commit with the proposed message:
+   "A09: issue discussion batch 8 (part XC) recorded"
+5. Push and provide the commit hash, push result, changed-file list, checksum and validation results for ChatGPT's post-commit verification.
+
+7. GOVERNANCE BOUNDARY
+
+This PASS is ChatGPT's technical review of the exact Revision 2 register diff only. It is not Rama's approval, does not authorise a commit or push, does not close A09, does not approve the AUDIT or topic package, and does not start step 9 or step 10.
+
+The accepted future-system suggestions remain Phase 2 consideration inputs only. They are not V2 requirements or design decisions and do not authorise Phase 2 or any legacy-system change.
+
+End of review.

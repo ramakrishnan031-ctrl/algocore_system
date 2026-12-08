@@ -1,0 +1,271 @@
+A09 — STEP 8, BATCH 8 (FINAL BATCH)
+PLAIN-ENGLISH DECISION GUIDE FOR RAMA
+With real-market-style examples and ChatGPT's future-system considerations
+Date: 08-Dec-2026
+
+PURPOSE
+
+This guide explains the two remaining A09 audit findings in ordinary language. It gives a practical market example for each and separates:
+1. Your decision about how to treat the legacy finding; and
+2. ChatGPT's suggestions to consider later, during Phase 2.
+
+No answer is selected for you. You are the Project Owner and final decision maker.
+
+============================================================
+PART 1 — HOW TO ANSWER
+============================================================
+
+For each finding, choose one:
+
+T1 — Agree with the finding and carry it forward as a Phase 2 consideration input only.
+T2 — Agree with the finding, but do not carry it forward.
+T3 — Leave the treatment OPEN. It remains an unresolved issue.
+
+Important:
+- T1 is not approval of a V2 requirement or design.
+- T2 means the finding is accepted but is not carried forward as a Phase 2 input.
+- T3 means the treatment remains OPEN and will be recorded in the Open Issues Register.
+- These choices do not change the legacy code, the audit result, the finding's classification, its severity, its labels or its count.
+- No history question is being asked. Your earlier A02-02 answer remains OPEN and is not changed by this batch.
+- XC-03 remains UNKNOWN / NOT ESTABLISHED and is not part of this decision.
+
+============================================================
+PART 2 — YOUR TWO DECISIONS
+============================================================
+
+QUESTION 1 — GROUP XC-A
+Finding: XC-01
+Subject: A missing strategy setting can silently use a built-in default.
+
+WHAT THE AUDIT FOUND
+
+Each strategy has a settings file. It can contain values such as:
+- Entry offset;
+- Stop-loss percentage;
+- Target risk/reward ratio; and
+- Maximum number of concurrent positions.
+
+The committed strategy files currently contain the relevant settings. The audit does NOT say that a strategy is currently trading with a missing setting.
+
+The issue is a possible future editing mistake: if someone accidentally deletes a setting line, the loader may quietly use the built-in default instead of reporting that the strategy file is incomplete.
+
+A misspelt setting name behaves differently: it stops the load. A deleted stop-loss setting also stops the load. Do not confuse those cases with the silent-default issue.
+
+REAL-MARKET-STYLE EXAMPLE 1 — TARGET PRICE CHANGES
+
+Assume a share has a long trigger price of Rs 100.
+
+The strategy file is intended to use:
+- Entry offset: 0.1% below the trigger;
+- Stop-loss: 1%;
+- Target risk/reward: 1.5 times the risk.
+
+With the intended entry offset, the entry is Rs 99.90. A 1% stop is approximately Rs 98.901. The risk per share is approximately Rs 0.999.
+
+At 1.5 times the risk, the target is approximately Rs 101.3985.
+
+Now imagine someone accidentally deletes the line:
+tgt_risk_reward: 1.5
+
+If the loader silently supplies its built-in default of 2.0, the target becomes approximately Rs 101.898 instead. The strategy may still start and trade, but it is now using a different target ratio without warning.
+
+This is an illustration of the audited mechanism, not a claim that this has happened in the committed strategy files.
+
+REAL-MARKET-STYLE EXAMPLE 2 — ENTRY PRICE CHANGES
+
+If the intended entry offset is 0.1% below a Rs 100 trigger, the intended entry is Rs 99.90.
+
+If that setting line is deleted and a built-in 0.0% default is silently used, the entry becomes Rs 100.00. The trade enters at the trigger instead of the intended better price.
+
+REAL-MARKET-STYLE EXAMPLE 3 — POSITION CAP CHANGES
+
+Suppose a gap strategy is intended to allow up to 3 concurrent positions. If the max_concurrent_positions line is deleted and a built-in default of 2 is silently used, the strategy may stop admitting a third otherwise eligible position. The operator may not know that the strategy file was incomplete.
+
+WHAT THIS MEANS
+
+This is a latent configuration risk. The current committed files contain the settings. The concern is that a later accidental deletion can silently change trading behaviour.
+
+YOUR TREATMENT DECISION FOR XC-A / XC-01:
+
+[ ] T1 — Agree and carry this finding forward as a Phase 2 consideration input only.
+[ ] T2 — Agree, but do not carry it forward.
+[ ] T3 — Leave the treatment OPEN.
+[ ] Other treatment / explanation:
+
+Your answer: ___________________________________________
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION FOR XC-A
+(Separate from T1/T2/T3)
+
+My recommendation is to examine a clear configuration-completeness control during Phase 2.
+
+The future design investigation should consider:
+
+1. Clearly identify which settings are mandatory and which are genuinely optional.
+2. If a mandatory setting is missing, detect it before the affected strategy is allowed to run.
+3. Report the exact missing setting and the affected strategy in a clear error or operational alert.
+4. Allow defaults only where the future design explicitly declares a setting optional and defines the default intentionally.
+5. Distinguish between a setting that is absent and one that is explicitly supplied with a value.
+6. Apply the same validation consistently wherever strategy settings are loaded or used.
+
+Practical example:
+If a strategy requires tgt_risk_reward and the line is missing, the system should identify the incomplete configuration and prevent that strategy from being admitted. It should not silently change the target from 1.5R to 2.0R.
+
+My suggestion is NOT that every default must automatically be prohibited. Phase 2 should decide which settings are mandatory, which may be optional, and how each is validated.
+
+This suggestion does not resolve A02-02, does not adopt LOCKED S5 as a new-system rule, and does not select a design or implementation.
+
+YOUR RESPONSE TO CHATGPT'S XC-A SUGGESTION:
+
+[ ] ACCEPT — record as a Phase 2 consideration input only.
+[ ] REJECT — do not carry this suggestion forward.
+[ ] AMEND — my wording / limitation is:
+
+_______________________________________________________
+
+_______________________________________________________
+
+
+============================================================
+QUESTION 2 — GROUP XC-B
+Finding: XC-02
+Subject: The legacy architecture document describes some checks in the wrong system stage.
+
+WHAT THE AUDIT FOUND
+
+The old architecture document says that certain checks happen in the screening stage. However, the baseline code performs them elsewhere:
+
+- Sector-exposure check;
+- Consecutive-loss check;
+- Open-position limit check.
+
+In the baseline code, these three checks run after sizing inside portfolio_lock, in the risk-engine flow.
+
+The architecture document also describes lot-size and minimum-quantity rules as post-sizing screening checks. In the baseline code, the sizer applies those rules itself.
+
+The audit classifies this as a documentation error only:
+- No code reads the architecture document.
+- The document discrepancy does not itself change a trade.
+- The tier-measurement note's description of the sizer's tier steps is a MATCH component and is not part of this issue.
+
+REAL-MARKET-STYLE EXAMPLE 1 — SECTOR EXPOSURE
+
+Suppose a strategy identifies a valid buy signal in a bank share. The order is sized, but the portfolio already has too much exposure to that sector.
+
+A developer or auditor reads the old architecture document and looks in the screening stage for the sector-exposure check. They do not find it there because the baseline code performs the check later, inside the risk-engine flow in portfolio_lock.
+
+The practical problem is that the document sends the reader to the wrong place when investigating or maintaining the system. It is not evidence that the sector check failed or that an incorrect trade occurred.
+
+REAL-MARKET-STYLE EXAMPLE 2 — OPEN-POSITION LIMIT
+
+Suppose the system already has the maximum permitted number of open positions. A new signal is identified and sized, but the later risk check prevents another position from being admitted.
+
+If a maintainer relies on the old architecture document, they may search the screening component for the position-limit check. The baseline code places that check in the later risk-engine flow.
+
+REAL-MARKET-STYLE EXAMPLE 3 — LOT SIZE AND MINIMUM QUANTITY
+
+Suppose a calculated order quantity is 37 units, but the instrument must be traded in a lot size of 25 units. The quantity must be adjusted to a valid lot multiple, subject to the relevant minimum-quantity rule.
+
+The old document describes this as a post-sizing screening responsibility. The baseline code applies the lot and minimum rules inside the sizer itself.
+
+These examples explain the documentation mismatch. They do not propose changing the legacy document or treating it as the design authority for the new system.
+
+WHAT THIS MEANS
+
+This is a minor documentation accuracy issue. The code's behaviour is not being reported as defective by this finding. The concern is that the architecture document can mislead someone who uses it to understand where a check is actually performed.
+
+YOUR TREATMENT DECISION FOR XC-B / XC-02:
+
+[ ] T1 — Agree and carry this finding forward as a Phase 2 consideration input only.
+[ ] T2 — Agree, but do not carry it forward.
+[ ] T3 — Leave the treatment OPEN.
+[ ] Other treatment / explanation:
+
+Your answer: ___________________________________________
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTION FOR XC-B
+(Separate from T1/T2/T3)
+
+My recommendation is to examine a controlled documentation approach during Phase 2.
+
+The future design investigation should consider:
+
+1. Clearly document which component owns each responsibility.
+2. Show the actual order in which validation, sizing, risk checks and order processing occur.
+3. Keep three kinds of information separate:
+   - Verified implementation facts;
+   - Approved future architecture/design; and
+   - Measurement-only or research observations.
+4. Identify the authoritative document and its revision/status.
+5. Consider a review or validation process that catches documentation which no longer matches the approved architecture or implementation.
+
+Practical example:
+If the future system checks sector exposure after sizing in its risk-control component, the authoritative architecture document should say so. A maintainer should not have to search the screening component based on an outdated diagram or description.
+
+This is a documentation-governance suggestion. It does not mean the old architecture document should be modified now, does not make that legacy document authoritative for V2, and does not prescribe the new system's component structure.
+
+YOUR RESPONSE TO CHATGPT'S XC-B SUGGESTION:
+
+[ ] ACCEPT — record as a Phase 2 consideration input only.
+[ ] REJECT — do not carry this suggestion forward.
+[ ] AMEND — my wording / limitation is:
+
+_______________________________________________________
+
+_______________________________________________________
+
+
+============================================================
+PART 3 — FINAL ANSWER SUMMARY FOR CLAUDE
+============================================================
+
+Please fill in:
+
+1. XC-A / XC-01 treatment: T1 / T2 / T3 / Other: __________
+
+2. XC-B / XC-02 treatment: T1 / T2 / T3 / Other: __________
+
+3. Future-system suggestion for XC-A:
+   ACCEPT / REJECT / AMEND
+
+   Limits or amended wording, if any:
+   _____________________________________________________
+
+4. Future-system suggestion for XC-B:
+   ACCEPT / REJECT / AMEND
+
+   Limits or amended wording, if any:
+   _____________________________________________________
+
+============================================================
+PART 4 — WHAT HAPPENS AFTER YOU ANSWER
+============================================================
+
+1. Claude will read back your answers exactly as they are to be recorded.
+2. You confirm or correct that read-back.
+3. Claude prepares the exact proposed changes to the Audit Findings Register, Open Issues Register and Topic Completion Register.
+4. ChatGPT reviews the exact register diff.
+5. You give explicit approval before any commit.
+6. Claude commits and pushes only after that approval.
+7. ChatGPT verifies the pushed commit.
+
+Register effects under the existing treatment framework:
+
+- T1: finding status AGREED; carried forward as a Phase 2 consideration input; no Open Issues entry.
+- T2: finding status AGREED; not carried forward; no Open Issues entry.
+- T3: treatment remains OPEN; status OPEN QUESTION; corresponding Open Issues Register entry required.
+
+No register changes are authorised by this guide.
+
+PROJECT BOUNDARIES
+
+- A09 remains IN PROGRESS.
+- Batch 8 is the final issue-discussion batch, but it does not close or approve A09.
+- The RECONCILED TOPIC RECORD is a separate workflow step (Document 04, section 4, step 10).
+- Phase 1 remains active.
+- OI-06 remains OPEN and must be addressed before Phase 2.
+- No legacy repair, modification, tuning or revival is authorised.
+- No V2 design or development is authorised during Phase 1.
+- Accepted future-system suggestions are Phase 2 consideration inputs only, not approved requirements or design decisions.
+
+END OF GUIDE

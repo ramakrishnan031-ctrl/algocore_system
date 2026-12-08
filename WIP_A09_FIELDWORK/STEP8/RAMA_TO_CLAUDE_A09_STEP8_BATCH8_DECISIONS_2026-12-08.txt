@@ -1,0 +1,106 @@
+RAMA'S DECISIONS — A09 STEP 8, BATCH 8
+To: Claude
+Date: 08-Dec-2026
+Project: algocore_system
+Topic: A09 — Entry Price, R:R, Sizing, Risk and Capital Allocation
+
+Please use this message together with:
+CHATGPT_A09_BATCH8_PLAIN_ENGLISH_DECISION_GUIDE_WITH_MARKET_EXAMPLES_2026-12-08.txt
+
+1. RAMA'S TREATMENT DECISIONS
+
+Q1 — XC-A / XC-01:
+T3 — Leave the treatment OPEN.
+
+Q2 — XC-B / XC-02:
+T3 — Leave the treatment OPEN.
+
+There are no exceptions or qualifications to these two answers.
+
+2. FUTURE-SYSTEM SUGGESTIONS
+
+XC-A / XC-01 — ACCEPT.
+
+I accept ChatGPT's complete future-system suggestion in the decision guide, without amendment, as a Phase 2 consideration input only. This includes investigating:
+- Identification of mandatory and optional configuration settings;
+- Detection of missing mandatory settings before the affected strategy can run;
+- Clear reporting of the missing setting and affected strategy;
+- Deliberate, explicitly defined defaults only for settings classified as optional;
+- Distinguishing absent settings from explicitly supplied values; and
+- Consistent validation wherever strategy settings are loaded or used.
+
+XC-B / XC-02 — ACCEPT.
+
+I accept ChatGPT's complete future-system suggestion in the decision guide, without amendment, as a Phase 2 consideration input only. This includes investigating:
+- Clear ownership of each responsibility by component;
+- Accurate documentation of the order of validation, sizing, risk checks and order processing;
+- Separation of verified implementation facts, approved future architecture/design, and measurement-only or research observations;
+- Identification of the authoritative document and its revision/status; and
+- A review or validation process to identify documentation that no longer matches the approved architecture or implementation.
+
+3. IMPORTANT LIMITS ON THESE ACCEPTANCES
+
+Both suggestions are accepted only as inputs for consideration during Phase 2.
+
+They are NOT:
+- Approved V2 requirements;
+- Approved V2 architecture or design decisions;
+- Permission to begin V2 design during Phase 1;
+- Permission to modify, repair, tune or revive the legacy system;
+- Permission to change any legacy code or configuration; or
+- A resolution of any separate historical or intent question.
+
+Do not convert the accepted suggestions into requirements or implementation tasks. Preserve the wording and limited status stated above.
+
+4. EXPECTED RECORDING OF THE TWO T3 ANSWERS
+
+Please prepare a read-back for Rama before editing any register.
+
+Subject to the existing A09 treatment framework:
+- XC-01 remains OPEN QUESTION, with treatment T3 / OPEN.
+- XC-02 remains OPEN QUESTION, with treatment T3 / OPEN.
+- Each finding must have its own corresponding Open Issues Register entry, because these are two separate groups and two separate findings.
+- Use the next available A09 issue identifiers after checking the current Open Issues Register. Do not assume identifiers without checking.
+- The Audit Findings Register must record both findings as T3 / treatment OPEN.
+- The Topic Completion Register must record that Batch 8 has been raised with Rama and read-back is pending confirmation until Rama confirms it.
+- Record both accepted future-system suggestions as Phase 2 consideration inputs only, preserving the distinction between acceptance and approval of a future requirement/design.
+
+XC-03 remains UNKNOWN / NOT ESTABLISHED and receives no treatment. Do not change it.
+
+5. REQUIRED NEXT SEQUENCE
+
+1. First send Rama an exact read-back of all four decisions:
+   - XC-01: T3 / OPEN;
+   - XC-02: T3 / OPEN;
+   - XC-A future-system suggestion: ACCEPT, Phase 2 consideration input only;
+   - XC-B future-system suggestion: ACCEPT, Phase 2 consideration input only.
+2. Do not edit the registers until Rama confirms that read-back.
+3. After confirmation, prepare the proposed changes to the Audit Findings Register, Open Issues Register and Topic Completion Register.
+4. Send ChatGPT the complete review material, including:
+   - Claude's review/change summary;
+   - Exact diff for all affected registers;
+   - Staged diff;
+   - Readable diff;
+   - Updated register copies or exact commit/base references;
+   - Validator and identifier-scan results; and
+   - Checksum for the exact proposed change.
+5. Wait for ChatGPT's review and PASS.
+6. Obtain Rama's explicit commit approval.
+7. Only then commit and push to main.
+8. Report the commit and provide the post-push evidence for ChatGPT's independent verification.
+
+Do not commit, push or make any register change before the required read-back confirmation, ChatGPT review and Rama's explicit approval.
+
+6. PROJECT STATUS AND BOUNDARIES
+
+- A09 remains IN PROGRESS.
+- Batch 8 is the final issue-discussion batch; it does not itself close A09.
+- Step 9 is findings reconciliation.
+- Step 10 is preparation of the RECONCILED TOPIC RECORD (Document 04, section 4).
+- The RECONCILED TOPIC RECORD has not yet started.
+- Phase 1 remains active.
+- OI-06 remains OPEN and must be addressed before Phase 2.
+- No V2 design or development is authorised during Phase 1.
+- No legacy repair, modification, tuning or revival is authorised.
+
+END

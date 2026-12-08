@@ -75,11 +75,11 @@ Q5. Group FL-E — Money held with no owner, interrupted closes and the unused r
     Your answer: ____
 
 Q6. Group FL-F — The daily-loss check, the open-trade value stamp and the two-book split (3 findings: FL-10, FL-13, FL-15)
-    What the audit found: when the configured daily-loss limit is hit, the whole square-off (broker cancels and exits, a message, a 2-second pause,
-    a database step) runs while the capital lock is held, so every other capital action waits; the value of open trades carries one
-    "fresh" time stamp for all of them, so a stale value for one trade can be reported as fresh; and the configured intraday_pct is
-    ignored on the enabled two-book path, allowing a malformed allocation pair to pass validation silently. The last two are switched off at
-    the committed settings; their known-defect readings follow the open A08 question.
+    What the audit found: when the configured daily-loss limit is hit, the whole square-off (broker cancels and exits, a message, a 2-second
+    pause, a database step) runs while the capital lock is held, so every other capital action waits; the value of open trades carries
+    one "fresh" time stamp for all of them, so a stale value for one trade can be reported as fresh; and the configured intraday_pct is
+    ignored on the enabled two-book path, allowing a malformed allocation pair to pass validation silently. The last two are switched
+    off at the committed settings; their known-defect readings follow the open A08 question.
     Example (illustrative): the configured daily-loss limit (0.03, that is 3 %, in the committed legacy files, as the audit records it; not
     a new-system setting) is hit at 13:10; while the system squares off all positions, no other order can reserve or release capital
     until it finishes.

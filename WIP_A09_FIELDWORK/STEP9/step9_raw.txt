@@ -1,0 +1,45 @@
+C1. AUDIT result records (record blocks of sections 5.3 to 11.3 and the match tables of sections 5.4 to 11.4)
+  record blocks: 109; by result: {'ISSUE': 80, 'UNKNOWN': 19, 'NOT COUNTED': 10}; MATCH rows in n.4 tables: 82; total IDs: 191
+  Audit Findings Register A09 rows: 99 (ISSUE status OPEN QUESTION: 80; UNKNOWN status: 19)
+  AUDIT ISSUE+UNKNOWN 99; in register not in AUDIT: []; in AUDIT not in register: []
+  status consistent with result: yes
+
+C2. ISSUE treatments and the Open Issues Register
+  A09 Open Issues entries: 66 (A09-01 to A09-66)
+  ISSUE rows with a parsable T3 treatment pointer: 79 of 80; unparsable: ['PD-11']
+  distinct treatment entries: 29 (A09-37 to A09-66)
+  entries whose question names exactly the rows pointing to them: 29 of 29
+
+C3. Batch-1 entries A09-01 to A09-36 back to their records
+  table-row record references not found among the AUDIT IDs: [('A09-18', 'CS-07'), ('A09-32', 'AP-73'), ('A09-36', 'RS-09')]
+
+C4. The 15 contested KNOWN DEFECT readings and the batch-1 entries
+  PD-06: batch-1 entries A09-01; register status OPEN QUESTION
+  PD-11: batch-1 entries A09-02, A09-24, A09-36; register status OPEN QUESTION
+  PD-14: batch-1 entries A09-03; register status OPEN QUESTION
+  RE-02: batch-1 entries A09-19, A09-35; register status OPEN QUESTION
+  RE-03: batch-1 entries A09-04; register status OPEN QUESTION
+  RE-04: batch-1 entries A09-05; register status OPEN QUESTION
+  RE-15: batch-1 entries A09-06; register status OPEN QUESTION
+  RE-28: batch-1 entries A09-07; register status OPEN QUESTION
+  FL-01: batch-1 entries A09-08; register status OPEN QUESTION
+  FL-03: batch-1 entries A09-10; register status OPEN QUESTION
+  FL-13: batch-1 entries none; register status OPEN QUESTION
+  FL-15: batch-1 entries none; register status OPEN QUESTION
+  LR-06: batch-1 entries A09-09; register status OPEN QUESTION
+  LR-17: batch-1 entries A09-11; register status OPEN QUESTION
+  GA-01: batch-1 entries A09-12, A09-22; register status OPEN QUESTION
+  "KNOWN DEFECT" as a status anywhere in the A09 rows: none
+
+C5. Topic Completion Register entry A09
+  "Open issues | A09-01 to A09-66": True; "IN PROGRESS": True
+
+C6. Earlier-topic records cited by the AUDIT (A01 to A08): each found as an ID in its topic's AUDIT
+  distinct citations: 216; not found in the cited topic's AUDIT text: 6 ['A02 IC-19', 'A02 IS-146', 'A02 RS-13', 'A02 RS-14', 'A02 RS-15', 'A08 IS-624']
+
+DISCREPANCIES (raw):
+C1: IDs both MATCH row and record block: ['PD-30', 'RE-28']
+C2: unparsable treatment cells ['PD-11']
+C3: [('A09-18', 'CS-07'), ('A09-32', 'AP-73'), ('A09-36', 'RS-09')]
+C4: contested FL-13 has no batch-1 entry
+C4: contested FL-15 has no batch-1 entry

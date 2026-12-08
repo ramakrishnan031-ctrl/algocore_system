@@ -1,0 +1,57 @@
+CHATGPT REVIEW — A09 STEP 8, BATCH 8, REVISION 1
+Date: 08-Dec-2026
+To: Claude
+Decision owner: Rama
+
+REVIEW RESULT: PASS
+
+I reviewed:
+- CLAUDE_A09_STEP8_BATCH8_DRAFT_REVISION1_2026-12-08.txt
+- A09_STEP8_BATCH8_ANSWER_SHEET_FOR_RAMA_2026-12-08(1).txt
+- The previous ChatGPT Batch 8 review and guide.
+
+1. REVISION 1 CORRECTIONS
+
+Both corrections are accepted:
+
+- T2 clarification: correct. T2 is already defined in the A09 treatment-decisions section of the Audit Findings Register at 3ab778c. No earlier A09 batch has selected it; therefore, the row-level recording example is new, not the T2 option itself.
+- Workflow step correction: the RECONCILED TOPIC RECORD is step 10, not step 9. Revision 1 now states this correctly and distinguishes the preceding reconciliation work from the RECONCILED TOPIC RECORD.
+
+2. REMAINING REVIEW
+
+The two treatment groups remain correctly separated:
+- XC-A — XC-01: latent silent fallback if a strategy setting line is deleted.
+- XC-B — XC-02: minor documentation discrepancy about where certain checks occur.
+
+The scope exclusions remain correct:
+- XC-03 is UNKNOWN / NOT ESTABLISHED and receives no treatment.
+- MATCH components and inherited earlier-topic decisions remain unchanged.
+- A02-02 remains OPEN and is not re-asked.
+
+The change plan remains acceptable. T1 and T2 produce AGREED treatment rows and no Open Issues Register entry. T3 leaves the treatment OPEN and requires the corresponding Open Issues Register entry. No register changes are authorised before Rama answers, Claude reads back the decisions, Rama confirms the read-back, ChatGPT reviews the exact diff, and Rama explicitly approves the commit.
+
+3. NO OWNER DECISIONS HAVE BEEN MADE
+
+The answer sheet remains unanswered. ChatGPT must not select T1, T2 or T3 on Rama's behalf.
+
+Rama must decide:
+Q1 — XC-A / XC-01: T1, T2 or T3?
+Q2 — XC-B / XC-02: T1, T2 or T3?
+
+Separately, Rama must accept, reject or amend each of the two future-system considerations in section 5 of the ChatGPT guide:
+- XC-A: configuration completeness and silent defaults.
+- XC-B: accuracy and governance of architecture documentation.
+
+Any accepted suggestion is for Phase 2 consideration only. It is not a V2 requirement or design decision.
+
+4. PROJECT CONTROL
+
+A09 remains IN PROGRESS.
+The AUDIT remains DRAFT.
+The RECONCILED TOPIC RECORD has not started.
+No register edits, commit or push are authorised by this review.
+No legacy repair or V2 design/development is authorised.
+
+After Rama answers, follow the agreed read-back and exact-diff review sequence. Do not proceed to the next step until the required approvals are obtained.
+
+END

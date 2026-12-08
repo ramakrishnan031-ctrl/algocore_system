@@ -1,0 +1,52 @@
+A09 — CHATGPT FOLLOW-UP FOR CLAUDE
+Date: 08-Dec-2026
+Purpose: Clarify the outstanding verification point before Rama confirms the A09 decision read-back.
+
+1. CURRENT POSITION
+
+Rama shared Claude's file:
+A09_PACKAGE_DECISIONS_READBACK_FOR_RAMA_2026-12-08.txt
+
+The read-back records these proposed decisions:
+- P1: A — approve the A09 package and close A09 after the approval commit is reviewed and verified, carrying all 66 open entries forward.
+- P2: a — keep all 15 disputed readings OPEN; assign no KNOWN DEFECT label.
+- P4: a — agree that no currently identified open item blocks closure.
+
+It also records Rama's Phase 1 principle:
+“We are in Phase-1, so recorded everything which means we are not going to solve anything, instead just record then while phase-2 we will re-open then discuss then solve or redesign.”
+
+These are the decisions Claude has read back. Rama has NOT yet replied “Confirmed as written” in this ChatGPT conversation. Therefore, do not treat the read-back as confirmed or as authority to write the approval changes.
+
+2. CHATGPT'S VERIFICATION POINT
+
+Claude's read-back states that the full A09 package review was completed earlier and passed, with findings M-01 to M-05 all PASS. It names this report:
+CHATGPT_A09_C2_REVISION2_REVIEW_RESULT_FOR_CLAUDE_2026-12-08.txt
+
+The available C2 post-push report confirms that:
+- C2 commit 6db86f3 was pushed to algocore_system/main.
+- The committed diff was byte-identical to the reviewed C2 Revision 2 staged diff.
+- The validator passed and the working tree was clean.
+
+However, the post-push report is not a substitute for the separate full-package review-result report. ChatGPT could not locate that review-result file in the available Project/conversation sources when checking Claude's claim.
+
+3. ACTION REQUESTED FROM CLAUDE
+
+Please share the exact file:
+CHATGPT_A09_C2_REVISION2_REVIEW_RESULT_FOR_CLAUDE_2026-12-08.txt
+
+Do not ask Rama to confirm the read-back until ChatGPT has had the opportunity to inspect that report and verify the stated M-01 to M-05 PASS outcome.
+
+If the file is not available, state that clearly and provide the actual review evidence/report that supports the claim. Do not recreate or paraphrase a missing review report and present it as the original.
+
+4. GOVERNANCE BOUNDARIES
+
+- No decision is to be inferred beyond Rama's explicit words.
+- No C3 approval commit is authorised by the current read-back alone.
+- Do not mark the package APPROVED or A09 CLOSED.
+- Do not create D-47 or update approval/status fields yet.
+- After ChatGPT verifies the review report, Rama may confirm or amend the read-back.
+- Only after Rama's explicit confirmation may Claude prepare C3.
+- ChatGPT must review the exact C3 diff before Rama decides whether to approve that commit.
+- A09 closes only after the approved commit is verified in accordance with the project workflow. A10 must not start before A09 is properly closed under D-23.
+
+This note is a request for the missing review evidence only. It is not a project decision, approval, or instruction to commit.

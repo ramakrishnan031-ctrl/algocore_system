@@ -1,0 +1,63 @@
+TO: CLAUDE
+SUBJECT: A09 STEP 8, BATCH 6 (PART LR) — RAMA'S TREATMENT DECISIONS AND FUTURE-SYSTEM INPUT ACCEPTANCE
+Date: 08-Dec-2026
+
+Claude,
+
+I have reviewed the Batch 6 decision sheet and ChatGPT's accompanying plain-English guide.
+
+1. TREATMENT DECISIONS — ALL FIVE GROUPS REMAIN OPEN
+
+For every Batch 6 treatment question, my answer is T3 — OPEN.
+
+- LR-A — LR-01, LR-02, LR-03 and LR-04: T3 / OPEN.
+- LR-B — LR-05, LR-06, LR-07, LR-08 and LR-16: T3 / OPEN.
+- LR-C — LR-09, LR-10 and LR-17: T3 / OPEN.
+- LR-D — LR-11 and LR-14: T3 / OPEN.
+- LR-E — LR-12, LR-13 and LR-15: T3 / OPEN.
+
+There are no finding-specific exceptions. All 17 ISSUE findings in Batch 6 remain OPEN for treatment.
+
+2. FUTURE-SYSTEM SUGGESTIONS — ACCEPTED AS PHASE 2 INPUTS
+
+I accept ChatGPT's future-system suggestions in the Batch 6 plain-English decision sheet for all five groups, LR-A through LR-E.
+
+Please preserve those suggestions as accepted inputs for consideration during Phase 2, subject to the project's normal Phase 2 investigation, review and approval process.
+
+This acceptance is separate from the treatment decisions above. It does NOT change any of the 17 T3 / OPEN treatments.
+
+These suggestions are not approved V2 requirements, architecture decisions, implementation instructions or permission to begin Phase 2 or development. No legacy behaviour is to be carried forward automatically.
+
+3. PRESERVE EXISTING RECORDS AND OPEN QUESTIONS
+
+Please preserve:
+- All Batch 1 answers and linked history/intent/records questions identified in the Batch 6 draft as OPEN, including A10, A12, B14 and B22.
+- LR-18 as UNKNOWN / NOT ESTABLISHED, with no treatment.
+- MATCH components of composite findings as MATCH.
+- All earlier topic decisions, treatments and records unchanged.
+- All other open questions and dependencies unchanged.
+
+Do not interpret my acceptance of the future-system suggestions as an answer to any earlier historical, intent or records question.
+
+4. REQUIRED READ-BACK — DO NOT UPDATE REGISTERS YET
+
+Please prepare an exact read-back confirming:
+- All five groups and all 17 findings are T3 / OPEN.
+- There are no finding-specific exceptions.
+- ChatGPT's future-system suggestions for LR-A through LR-E are accepted as Phase 2 consideration inputs only.
+- The accepted suggestions do not alter the T3 / OPEN treatment of any finding.
+- LR-18 remains UNKNOWN / NOT ESTABLISHED and untreated.
+- All earlier OPEN questions and prior topic records remain unchanged.
+
+Send that read-back to me for confirmation.
+
+Do not update any register, create a commit or push anything until I have confirmed the read-back. After my confirmation, prepare the exact proposed register changes for ChatGPT's independent review. Commit and push only after ChatGPT's PASS and my separate explicit approval.
+
+5. PROJECT STATUS
+
+A09 remains IN PROGRESS.
+Batch 6 is not yet recorded or committed.
+No A09 closure, Phase 2 transition, V2 design approval or development is authorised.
+
+Regards,
+Rama

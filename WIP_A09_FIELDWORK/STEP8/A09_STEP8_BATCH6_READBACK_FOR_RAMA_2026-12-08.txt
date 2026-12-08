@@ -1,0 +1,96 @@
+A09 — STEP 8, BATCH 6 (PART LR): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
+Date: 08-Dec-2026, 12:52 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 6 decision sheet of 08-Dec-2026
+(batch 6 draft Revision 1 and the corrected answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms.
+
+1. WHAT RAMA ANSWERED (recorded literally)
+| Group | Findings | Treatment | Future-system suggestions |
+|---|---|---|---|
+| LR-A — The broker seed, the 09:15 sync and the drift ladder | LR-01, LR-02, LR-03, LR-04 | T3 — OPEN | accepted as a Phase 2 input |
+| LR-B — What the restart replay rebuilds wrongly or skips | LR-05, LR-06, LR-07, LR-08, LR-16 | T3 — OPEN | accepted as a Phase 2 input |
+| LR-C — The carry, the ledger's record and the timing of profits | LR-09, LR-10, LR-17 | T3 — OPEN | accepted as a Phase 2 input |
+| LR-D — The invariant's tolerance and the drift counter | LR-11, LR-14 | T3 — OPEN | accepted as a Phase 2 input |
+| LR-E — The ledger's texts, the overflow warning and the event payload | LR-12, LR-13, LR-15 | T3 — OPEN | accepted as a Phase 2 input |
+- No finding-specific exceptions. In Rama's words: "All 17 ISSUE findings in Batch 6 remain OPEN for treatment."
+
+2. TWO THINGS KEPT APART
+(a) Treatment: OPEN (T3) for all 17 findings in all five groups. None is AGREED.
+(b) Future-system input: ChatGPT's five sets of suggestions (section 4, verbatim) accepted as Phase 2 consideration inputs only. Rama's
+  words, quoted in each record: "This acceptance is separate from the treatment decisions above. It does NOT change any of the 17 T3 /
+  OPEN treatments. These suggestions are not approved V2 requirements, architecture decisions, implementation instructions or permission
+  to begin Phase 2 or development. No legacy behaviour is to be carried forward automatically." His acceptance answers no earlier
+  historical, intent or records question.
+Unchanged: LR-18 (UNKNOWN / NOT ESTABLISHED, no treatment); every MATCH and UNKNOWN component of the 17 records; the batch-1 entries
+  that touch these findings (A09-09, A09-11, A09-26, A09-34: your A10, A12, B14, B22), all OPEN; the batch-1 to batch-5 entries A09-01
+  to A09-56 and their statuses; every earlier topic's record, treatment and Open Issues entry (A01-12, A03-16, A03-47, A04-20 included);
+  the AUDIT's results, classifications, severity words, latent labels, evidence and counts (99 A09 register entries: 80 ISSUE, 19
+  UNKNOWN / NOT ESTABLISHED).
+
+3. PROPOSED RECORDING (written only after your confirmation; then the exact register diff goes to ChatGPT and to you for one approval)
+- Open Issues Register: checked first: no existing A09 entry records a treatment question for any LR finding (A09-09, A09-11, A09-26 and
+  A09-34 are KNOWN DEFECT readings and intent questions), so five new entries, no duplicate:
+    A09-57 — group LR-A (LR-01, LR-02, LR-03, LR-04)
+    A09-58 — group LR-B (LR-05, LR-06, LR-07, LR-08, LR-16)
+    A09-59 — group LR-C (LR-09, LR-10, LR-17)
+    A09-60 — group LR-D (LR-11, LR-14)
+    A09-61 — group LR-E (LR-12, LR-13, LR-15)
+  Each entry with the same fields as A09-37 to A09-56: the treatment question; the AUDIT records (section 9.3) and a short evidence
+  summary with the earlier items; impact; owner (Rama decides; Claude records); raised 08-Dec-2026, batch 6, read-back confirmed; next
+  action: the treatment stays OPEN into the RECONCILED TOPIC RECORD (Document 05, sections 8, 11.2 and 11.3), changing only by Rama's
+  later decision recorded in the Decision Register (D-13); Status: "Treatment: OPEN QUESTION (Rama chose T3 on 08-Dec-2026). New-system
+  input: AGREED in part (ChatGPT's future-system suggestions, accepted by Rama as a Phase 2 input); OPEN QUESTION in part (their design
+  details, left for Phase 2). Not a V2 design decision."; Resolution: the suggestions quoted verbatim (section 4), then Rama's words.
+  A09-58 also states that LR-16's ordinary database-error route is a MATCH part, not treated.
+  - Audit Findings Register, A09 section, "A09 treatment decisions": a batch 6 paragraph (Rama's words; no history question; the batch-1
+  entries OPEN; LR-18 untreated) and one entry per group with Rama's choice (T3, OPEN), its Open Issues entry, the earlier items
+  unchanged and the suggestions quoted verbatim. The 17 LR ISSUE rows: "Raised with Rama" adds "08-Dec-2026, A09 issue discussion batch
+  6 (treatment decision, group LR-x); read-back confirmed by Rama on 08-Dec-2026"; "Treatment" becomes "A09 batch 6, group LR-x, T3:
+  treatment OPEN (Open Issues Register A09-5x or A09-6x)"; "Status" stays "OPEN QUESTION". The other 7 pending ISSUE rows (GA 5, XC 2):
+  "Treatment" becomes exactly "pending (step 8, batches 7 and 8)"; nothing else in them changes. The batch-2 to batch-5 rows and the 19
+  UNKNOWN / NOT ESTABLISHED rows: unchanged. The "How this section is built" clause adds batch 6. Revision note: fifty-fourth version.
+  - Topic Completion Register, entry A09: "Issues raised with Rama" adds batch 6 (17 LR treatments OPEN, A09-57 to A09-61) and "Batches
+  7 and 8 remain (7 ISSUE findings pending)"; "Open issues" reads A09-01 to A09-61; the AUDIT field's closing sentence becomes "Its
+  findings are being raised with Rama in step 8 (batches 1 to 6 recorded)."; A09 stays IN PROGRESS. Revision note: hundred-and-eighth
+  version. Open Issues Register revision note: sixtieth version.
+
+4. THE FIVE ACCEPTED SETS OF SUGGESTIONS (ChatGPT's wording under "CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION" in
+  its batch 6 decision sheet, the one Rama answered on; verbatim, its line breaks joined into running text; Phase 2 inputs only)
+- LR-A (decision sheet, Q1): "- Define precisely what each broker cash/balance field means, including whether realised P&L, charges,
+  collateral or margin are already included. - Treat broker data as an external input that must be validated for missing, zero,
+  negative, non-finite, stale or inconsistent values before it affects capital calculations. - Consider distinguishing deposits and
+  withdrawals from trading P&L, charges, margin movements and data/adapter errors. A cash increase should not automatically be
+  interpreted as a trading loss or system fault. - Consider a controlled reconciliation process that explains a difference before
+  deciding whether trading should be restricted. - On restart, consider reconstructing held margin from a consistent
+  position-and-reservation record so the same margin is neither omitted nor deducted twice."
+- LR-B (decision sheet, Q2): "- Consider reconstructing each live reservation from its complete, ordered history of reserve, commit,
+  top-up, partial close and release events, rather than relying on a single starting row. - Consider making order fills and
+  capital-ledger updates safely repeatable (idempotent), so a retry cannot create a second economic effect or leave a fill without its
+  corresponding capital record. - Consider explicit reconciliation of broker orders/positions against internal trade state during
+  restart, including OPEN, PARTIAL, EXITING and recently closed states. - Consider detecting duplicate, missing or contradictory records
+  and surfacing them as distinct integrity conditions, rather than silently double-counting or skipping them. - Consider defining
+  separate handling for persisted-state inconsistency and ordinary database/availability errors. The system should not claim that an
+  impossible or unproduced state is occurring; it should still have a clear defensive response if such data is encountered."
+- LR-C (decision sheet, Q3): "- Consider having one consistent source of truth for cash, open positions, held margin, carried positions
+  and ledger balances. The opening ledger record and the capital figures used for decisions should reconcile. - Consider reconciling
+  overnight/carry positions with the broker's actual current positions before treating them as live capital commitments. - Consider
+  defining exactly when realised profits, charges and losses become available or reduce capacity, and apply that timing consistently
+  across all capital calculations. - Consider updating or releasing carried capital as soon as the related position is confirmed closed,
+  with safeguards against duplicate release. - Do not assume the legacy T+1 rule is automatically right for the new system. Treat the
+  timing as a Phase 2 policy question for Rama to decide."
+- LR-D (decision sheet, Q4): "- Consider defining one explicit monetary precision, rounding method and tolerance policy, then applying
+  it consistently to every relevant ledger and capital invariant. - Consider using decimal-safe monetary arithmetic and validating all
+  configured tolerances against invalid values, including NaN and infinity. - Decide what the drift counter is intended to measure:
+  repeated cycles, distinct reservations, individual events or another defined unit. The counter's name, implementation and alert
+  wording should all match that definition. - Consider making counter updates atomic or otherwise concurrency-safe, so simultaneous
+  events cannot overwrite one another. - Consider keeping the original mutation type and failure context visible when an invariant
+  rejects an operation, rather than replacing useful diagnostic information."
+- LR-E (decision sheet, Q5): "- Consider treating operational documentation, code comments and runbooks as controlled records that must
+  match observed and approved behaviour. - Consider using clear event categories and warning levels, so normal events are not labelled
+  as suspected software faults. - Consider making alerts actionable: include the affected trade/reservation or bucket, event time,
+  observed and expected values where safe, and a clear cause/category when known. - Consider using a trace or correlation identifier so
+  an operator can follow one order, reservation and ledger event across the system. - Avoid exposing credentials, tokens or other
+  secrets in logs and alerts."
+Note: ChatGPT's draft review for this batch also carried shorter "Phase 2 inputs" in different words; they are not recorded, because
+  Rama answered on the decision sheet (as in batches 3 and 5).
+
+5. YOUR CONFIRMATION
+Reply "Confirmed as written", or name what to change. Nothing is edited, committed or pushed before that.

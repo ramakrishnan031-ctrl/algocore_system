@@ -1,0 +1,227 @@
+A09 — STEP 8, BATCH 6 (PART LR)
+RAMA'S DECISION SHEET — PLAIN ENGLISH, MARKET EXAMPLES AND CHATGPT'S FUTURE-SYSTEM SUGGESTIONS
+Date: 08-Dec-2026
+
+PURPOSE
+This sheet explains the five Batch 6 treatment questions in plain English, using Indian-market examples. It also gives ChatGPT's separate suggestions for topics to consider during Phase 2.
+
+IMPORTANT
+- There are 17 ISSUE findings in this batch: LR-01 to LR-17.
+- They are grouped into five questions: LR-A to LR-E.
+- No treatment is preselected. You may choose T1, T2 or T3 for each group, or give a different answer for an individual finding.
+- These are decisions about how to treat the legacy audit findings. They do not repair or change the legacy system.
+- ChatGPT's future-system suggestions are separate from your treatment choices. They are consideration inputs only, not approved V2 requirements, architecture or implementation instructions.
+- Nothing is automatically carried from the legacy system into the future system.
+
+THE THREE CHOICES
+T1 — Agree with the finding and carry it forward as an input to the Phase 2 proposal. This is an input only, not a V2 design decision.
+T2 — Agree with the finding, but do not carry it forward.
+T3 — Leave the treatment OPEN. The finding remains unresolved for treatment.
+
+You can choose one treatment for the whole group, or name any finding in the group for a different treatment.
+
+------------------------------------------------------------
+Q1. GROUP LR-A — BROKER CASH AT START-UP AND AT 09:15
+Findings: LR-01, LR-02, LR-03, LR-04 (4 findings)
+
+WHAT THE AUDIT FOUND
+
+1. LR-01 — Conflicting meaning of broker cash
+One part of the system assumes the broker's "net" cash figure already includes today's realised profit. Another part assumes it does not. After a restart during the trading day, the system can therefore calculate available capital incorrectly whichever assumption is used.
+
+2. LR-02 — No proper validation of broker cash
+The start-up read and the 09:15 re-read can accept zero, negative or non-finite values. The audit describes a zero value read before market open causing the 09:15 re-sync to trigger a hard kill when the actual cash is Rs 2,500 or more. Another guard exists in a different path but is missing from this sync.
+
+3. LR-03 — The 09:15 drift check cannot tell why cash changed
+The check looks at the size of the difference but does not distinguish a deposit, withdrawal, charges, credited profit or an adapter default. The audit says a deposit can trigger the same response as a loss: soft kill from Rs 1,000 and hard kill from Rs 2,500.
+
+4. LR-04 — Intraday margin can be deducted twice after a mid-day restart
+The intraday carry is reset to zero during restart. Under the audited cash premise, the replay can then deduct margin for an open intraday position from a seed that already excludes that margin. This understates available capital and can cause the start-up to fail when the carried amount is large.
+
+REAL MARKET EXAMPLE
+
+Suppose your Zerodha account has Rs 50,000 available. Before market open, you add another Rs 5,000. At 09:15, the system sees the Rs 5,000 increase but cannot recognise it as a deposit. It may treat the increase as dangerous drift and stop trading, even though the account has received additional cash.
+
+Another example: you have an open intraday position with Rs 8,000 margin held. The system restarts during the day. If the broker cash seed and the system's replay are interpreted inconsistently, the Rs 8,000 can be deducted twice from the amount considered available.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION
+
+- Define precisely what each broker cash/balance field means, including whether realised P&L, charges, collateral or margin are already included.
+- Treat broker data as an external input that must be validated for missing, zero, negative, non-finite, stale or inconsistent values before it affects capital calculations.
+- Consider distinguishing deposits and withdrawals from trading P&L, charges, margin movements and data/adapter errors. A cash increase should not automatically be interpreted as a trading loss or system fault.
+- Consider a controlled reconciliation process that explains a difference before deciding whether trading should be restricted.
+- On restart, consider reconstructing held margin from a consistent position-and-reservation record so the same margin is neither omitted nor deducted twice.
+
+YOUR DECISION
+Treatment for Group LR-A (LR-01 to LR-04):  T1 / T2 / T3 / Other: __________
+
+If any finding needs a different treatment, identify it and state the choice:
+________________________________________________________________
+Your comments:
+________________________________________________________________
+
+------------------------------------------------------------
+Q2. GROUP LR-B — WHAT RESTART REBUILDS INCORRECTLY OR LEAVES OUT
+Findings: LR-05, LR-06, LR-07, LR-08, LR-16 (5 findings)
+
+WHAT THE AUDIT FOUND
+
+1. LR-05 — Replay may rebuild only the original reservation
+An OPEN or PARTIAL trade can have a RESERVE row but no applied COMMIT row. This can happen when the commit operation fails before writing its COMMIT row, while the order placer nevertheless records the fill. After restart, the rebuild uses only the RESERVE amount, but the 15-second check compares the full ledger chain. A TOP_UP can therefore create repeated drift and a soft kill. A RELEASE of Rs 2,500 or more can cause an immediate hard kill.
+
+2. LR-06 — Partial closes are not reflected in restart replay
+If part of a position was closed before restart, replay can put the full committed margin back into "used" as if the whole position were still open. The final close then releases only the remaining portion, leaving the already-released margin stuck in used.
+
+3. LR-07 — Duplicate open-trade read could double-count a trade
+If the same trade were returned twice by the open-trade read, its used amount could be counted twice or its reservation could become difficult to release. The audit also says no current writer in the documented wiring produces a duplicate ENTRY row. Keep that qualification: this is not evidence that a current writer is producing duplicate entries.
+
+4. LR-08 — A trade skipped during restart can have no margin in used
+For example, a trade in EXITING state may be skipped or excluded during restart. Its margin is then absent from used. When the trade later closes, the system may deduct margin that it is not holding, causing a hard kill or taking margin away from other trades.
+
+5. LR-16 — Second COMMIT row handling differs from the code comment
+A second COMMIT row for one reservation would raise an error and take the generic exit (exit 2), without a persisted hard kill, instead of the stricter exit 3 mentioned in the code comment for a stored inconsistency. The audit says no writer produces such a second COMMIT row. An ordinary database error taking the generic exit is the MATCH component and is not the issue being asked for treatment.
+
+REAL MARKET EXAMPLE
+
+Suppose you buy 200 shares of a stock and the system reserves Rs 20,000 of capital. Later, you sell 100 shares and release the corresponding margin. If the system restarts but rebuilds the original 200-share amount, it can continue blocking the margin for shares you have already sold.
+
+Another example: a trade is being exited when the system restarts. If restart skips that trade and does not restore its held margin, the later exit process may try to release money that is not present in the system's used balance.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION
+
+- Consider reconstructing each live reservation from its complete, ordered history of reserve, commit, top-up, partial close and release events, rather than relying on a single starting row.
+- Consider making order fills and capital-ledger updates safely repeatable (idempotent), so a retry cannot create a second economic effect or leave a fill without its corresponding capital record.
+- Consider explicit reconciliation of broker orders/positions against internal trade state during restart, including OPEN, PARTIAL, EXITING and recently closed states.
+- Consider detecting duplicate, missing or contradictory records and surfacing them as distinct integrity conditions, rather than silently double-counting or skipping them.
+- Consider defining separate handling for persisted-state inconsistency and ordinary database/availability errors. The system should not claim that an impossible or unproduced state is occurring; it should still have a clear defensive response if such data is encountered.
+
+YOUR DECISION
+Treatment for Group LR-B (LR-05, LR-06, LR-07, LR-08, LR-16):  T1 / T2 / T3 / Other: __________
+
+If any finding needs a different treatment, identify it and state the choice:
+________________________________________________________________
+Your comments:
+________________________________________________________________
+
+------------------------------------------------------------
+Q3. GROUP LR-C — CARRIED POSITIONS, LEDGER RECORD AND SAME-DAY PROFITS
+Findings: LR-09, LR-10, LR-17 (3 findings)
+
+WHAT THE AUDIT FOUND
+
+1. LR-09 — Carried margin changes the total without a ledger entry
+During restart, the system adds the margin of carried positions to its total without writing a corresponding ledger row. The INIT row can therefore show the cash seed while the fund manager uses a larger total.
+
+2. LR-10 — Same-day profit may be used before the stated T+1 point
+One rule says profits should not be usable until T+1, but the fund manager credits each profit to availability immediately. This can allow a profit made today to fund another trade today.
+
+3. LR-17 — Carried margin is not reduced when a carried position closes
+The carry fields are set during restart but are not reduced when a carried position closes. If the position was already sold at the broker before the system starts, the system can continue counting its margin in total and positional availability for the rest of the process.
+
+REAL MARKET EXAMPLE
+
+You hold a delivery position overnight that has Rs 20,000 margin/capital allocated to it. You sell the position through the broker before starting the trading system. If the restart process still counts that Rs 20,000 as carried margin, the system may believe it has Rs 20,000 more capital available or included in its total than it should.
+
+Another example: a stock trade makes Rs 3,000 realised profit at 11:00 AM. If the system makes that profit available immediately, it may use it to size a new trade at 12:00 PM, even though the stated rule says the profit is available only on T+1.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION
+
+- Consider having one consistent source of truth for cash, open positions, held margin, carried positions and ledger balances. The opening ledger record and the capital figures used for decisions should reconcile.
+- Consider reconciling overnight/carry positions with the broker's actual current positions before treating them as live capital commitments.
+- Consider defining exactly when realised profits, charges and losses become available or reduce capacity, and apply that timing consistently across all capital calculations.
+- Consider updating or releasing carried capital as soon as the related position is confirmed closed, with safeguards against duplicate release.
+- Do not assume the legacy T+1 rule is automatically right for the new system. Treat the timing as a Phase 2 policy question for Rama to decide.
+
+YOUR DECISION
+Treatment for Group LR-C (LR-09, LR-10, LR-17):  T1 / T2 / T3 / Other: __________
+
+If any finding needs a different treatment, identify it and state the choice:
+________________________________________________________________
+Your comments:
+________________________________________________________________
+
+------------------------------------------------------------
+Q4. GROUP LR-D — BALANCE-CHECK TOLERANCE AND DRIFT COUNTER
+Findings: LR-11, LR-14 (2 findings)
+
+WHAT THE AUDIT FOUND
+
+1. LR-11 — Different parts of the system use different balance tolerances
+The invariant check uses Rs 1.00, while the module and locked decisions refer to Rs 0.01. The guards do not apply the required rounding rule. The audit says this can move the point at which a hard-kill check fires by up to about one rupee. It also identifies guard behaviour that can replace the caller's mutation type, and an unused parameter.
+
+2. LR-14 — Drift counter counts events, not cycles, and can lose updates
+The counter counts LOG_ONLY events across three sources, not the number of checking cycles. Three small drift events from different records within one 15-second cycle can therefore escalate immediately. On the other hand, one persistent drift may never escalate if another record's lower-tier event is published each cycle. The counter also has a lost-update case: two simultaneous updates can be recorded as one. The audit also identifies a latent NaN reconciler-tolerance condition.
+
+REAL MARKET EXAMPLE
+
+Suppose the internal capital ledger says Rs 25,000.00 but the calculated total is Rs 24,999.50. If one check allows Rs 1.00 while the approved design record says Rs 0.01, the same Rs 0.50 difference can pass one check and fail another.
+
+Another example: three separate small differences are logged during one 15-second check cycle. If the counter counts events rather than cycles, the system may escalate as though the problem persisted over three separate checks, even though all three events occurred in one cycle.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION
+
+- Consider defining one explicit monetary precision, rounding method and tolerance policy, then applying it consistently to every relevant ledger and capital invariant.
+- Consider using decimal-safe monetary arithmetic and validating all configured tolerances against invalid values, including NaN and infinity.
+- Decide what the drift counter is intended to measure: repeated cycles, distinct reservations, individual events or another defined unit. The counter's name, implementation and alert wording should all match that definition.
+- Consider making counter updates atomic or otherwise concurrency-safe, so simultaneous events cannot overwrite one another.
+- Consider keeping the original mutation type and failure context visible when an invariant rejects an operation, rather than replacing useful diagnostic information.
+
+YOUR DECISION
+Treatment for Group LR-D (LR-11, LR-14):  T1 / T2 / T3 / Other: __________
+
+If any finding needs a different treatment, identify it and state the choice:
+________________________________________________________________
+Your comments:
+________________________________________________________________
+
+------------------------------------------------------------
+Q5. GROUP LR-E — LEDGER NOTES, MISLEADING WARNING AND ALERT CONTENT
+Findings: LR-12, LR-13, LR-15 (3 findings)
+
+WHAT THE AUDIT FOUND
+
+1. LR-12 — Several code comments and documents do not match actual behaviour
+The audit identifies multiple examples, including the stated purpose of the SYNC row, ledger column comments, helper descriptions, the rehydrate docstring, replay documentation, drift-handler source lists and other operational notes.
+
+2. LR-13 — A warning can describe a normal event as a possible bug
+The warning says "possible publisher bug" when the expected amount is zero. The audit says this is based on an outdated assumption and is written for every bucket-overflow event.
+
+3. LR-15 — Drift alerts do not identify the affected item or cause
+The drift event and kill reason do not identify the reservation, trade, bucket or cause, even though the check's docstring says each event is per reservation so operations can trace it.
+
+REAL MARKET EXAMPLE
+
+Suppose trading stops because of a capital-drift check. The alert only says "capital drift". It does not identify whether the issue relates to the INFY trade, a particular reservation, a ledger bucket or a broker-sync difference. Someone must search through logs to discover what happened.
+
+Another example: a normal bucket-overflow event produces a warning that says "possible publisher bug". The operator may investigate a software fault even though the event is part of normal operation.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS — FOR PHASE 2 CONSIDERATION
+
+- Consider treating operational documentation, code comments and runbooks as controlled records that must match observed and approved behaviour.
+- Consider using clear event categories and warning levels, so normal events are not labelled as suspected software faults.
+- Consider making alerts actionable: include the affected trade/reservation or bucket, event time, observed and expected values where safe, and a clear cause/category when known.
+- Consider using a trace or correlation identifier so an operator can follow one order, reservation and ledger event across the system.
+- Avoid exposing credentials, tokens or other secrets in logs and alerts.
+
+YOUR DECISION
+Treatment for Group LR-E (LR-12, LR-13, LR-15):  T1 / T2 / T3 / Other: __________
+
+If any finding needs a different treatment, identify it and state the choice:
+________________________________________________________________
+Your comments:
+________________________________________________________________
+
+------------------------------------------------------------
+FINAL CHECK BEFORE SENDING YOUR ANSWERS
+
+- There are five treatment questions, Q1 to Q5.
+- All 17 ISSUE findings are included.
+- LR-18 is UNKNOWN / NOT ESTABLISHED and is not assigned a treatment.
+- MATCH components and previously OPEN history/intent/records questions are not decided by these treatment answers.
+- Earlier topic records and earlier batch answers remain unchanged.
+- You may choose T1, T2 or T3 for a whole group, or specify a different choice for an individual finding.
+- ChatGPT's future-system suggestions are separate Phase 2 consideration inputs only. They are not automatically accepted or approved requirements.
+
+After you provide your answers, Claude should prepare an exact read-back. Do not allow register updates or a commit until you have confirmed that read-back. ChatGPT must then review the proposed register diff, and your separate approval is required before commit/push.
+
+A09 remains IN PROGRESS. Phase 1 continues. No Phase 2 design or development is authorised by this decision sheet.

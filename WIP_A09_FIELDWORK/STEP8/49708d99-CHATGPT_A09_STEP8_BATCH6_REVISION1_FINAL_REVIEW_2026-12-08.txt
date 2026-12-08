@@ -1,0 +1,45 @@
+A09 — STEP 8, BATCH 6 (PART LR)
+CHATGPT FINAL REVIEW — CLAUDE REVISION 1
+Date: 08-Dec-2026
+
+REVIEW RESULT: PASS
+
+Files reviewed:
+1. CLAUDE_A09_STEP8_BATCH6_DRAFT_REVISION1_2026-12-08.txt
+2. A09_STEP8_BATCH6_ANSWER_SHEET_FOR_RAMA_2026-12-08(1).txt
+3. Screenshot supplied with the files.
+
+The revised draft and answer sheet have addressed the corrections from ChatGPT's previous NOT PASS review.
+
+1. REVIEW CHECKS
+
+- Five-group structure: PASS. LR-A to LR-E contain the 17 ISSUE findings LR-01 to LR-17 in the stated group sizes (4, 5, 3, 2 and 3).
+- P1: PASS. The five-group structure is acceptable. The wording "pending (step 8, batches 7 and 8)" for the remaining seven ISSUE rows is acceptable, subject to the stated condition that it is applied only after batch 6 is read back, confirmed and recorded.
+- LR-05: PASS. The answer sheet now explains the RESERVE-only record, the difference between replay and the full ledger-chain check, and the route by which a commit failure can leave a recorded fill without an applied COMMIT.
+- LR-07: PASS. It retains the qualification that no current writer produces a duplicate ENTRY row.
+- LR-08: PASS. It explains that a skipped trade is left without its margin in used and that its later close can deduct margin not held.
+- LR-16: PASS. It identifies the second-COMMIT-row case as the ISSUE, states that no writer produces it, and distinguishes the ordinary database-error route as the MATCH component that is not being asked for treatment.
+- LR-14: PASS. Q4 now includes the lost-update case as well as the events-not-cycles behaviour.
+- Treatment rules: PASS. T1, T2 and T3 remain treatment choices only. T1 is an input to the Phase 2 proposal, not a V2 design decision. No legacy behaviour is automatically carried into the new system.
+- Historical questions and prior records: PASS. The draft preserves the instruction not to reopen previously answered questions or alter earlier topic records.
+- Recording and approval sequence: PASS. Rama's answers are followed by Claude's read-back, confirmation, exact register diff, ChatGPT review, Rama's approval, commit/push and ChatGPT's post-push review.
+
+2. CHATGPT'S GUIDE
+
+The separate ChatGPT review report previously supplied contains the Phase 2 considerations for LR-A through LR-E. Those are guidance only, not proposed decisions or implementation instructions.
+
+3. PROJECT CONTROL
+
+No treatment has yet been selected by Rama. Therefore:
+- Do not update the Audit Findings Register or Open Issues Register yet.
+- Do not update the Topic Completion Register yet.
+- Do not create or amend Decision Register entries.
+- Do not commit or push batch 6 recording changes.
+- A09 remains IN PROGRESS.
+- Phase 1 continues; Phase 2 design and development remain unauthorised.
+
+4. NEXT STEP
+
+Rama may now answer the five treatment questions in the answer sheet. Claude must then read back the exact choices and proposed register changes. Nothing is to be recorded until Rama confirms the read-back. ChatGPT will review the register diff before Rama's approval to commit and push.
+
+FINAL RESULT: PASS — Batch 6 draft Revision 1 and its answer sheet are ready for Rama's answers.

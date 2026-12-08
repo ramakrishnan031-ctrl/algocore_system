@@ -1,0 +1,61 @@
+TO: CLAUDE
+SUBJECT: A09 STEP 8, BATCH 7 (PART GA) — RAMA'S TREATMENT DECISIONS AND FUTURE-SYSTEM INPUT ACCEPTANCE
+Date: 08-Dec-2026
+
+Claude,
+
+I have reviewed the Batch 7 decision sheet and ChatGPT's plain-English guide.
+
+1. TREATMENT DECISIONS — ALL THREE GROUPS REMAIN OPEN
+
+My answer to Q1, Q2 and Q3 is T3 — OPEN.
+
+- GA-A — GA-01: T3 / OPEN.
+- GA-B — GA-03 and GA-04: T3 / OPEN.
+- GA-C — GA-05 and GA-06: T3 / OPEN.
+
+There are no finding-specific exceptions. All five ISSUE findings in Batch 7 remain OPEN for treatment. None is AGREED.
+
+2. FUTURE-SYSTEM SUGGESTIONS — ACCEPTED AS PHASE 2 CONSIDERATION INPUTS
+
+I accept ChatGPT's future-system suggestions for all three groups, GA-A, GA-B and GA-C, as Phase 2 consideration inputs.
+
+Please preserve the suggestions from ChatGPT's Batch 7 guide word for word, with this limitation:
+
+This acceptance is for consideration during Phase 2 only. It does not approve any V2 requirement, architecture, design, implementation instruction or development activity. It does not authorise the Phase 2 transition. It does not mean that any legacy behaviour or dormant module should be copied, revived or carried forward automatically.
+
+This acceptance is separate from my treatment decisions. All five findings remain T3 / OPEN.
+
+3. PRESERVE EXISTING FINDINGS AND DECISIONS
+
+Please preserve the following without change:
+- GA-02, GA-07 and GA-08 remain UNKNOWN / NOT ESTABLISHED and receive no treatment in this batch.
+- MATCH components remain MATCH and are not treated.
+- The earlier Batch 1 answers A13, A14, B4, B10 and B15 remain OPEN and are not answered again.
+- Earlier KNOWN DEFECT readings and history/intent questions remain OPEN exactly as previously recorded.
+- All earlier topic decisions, treatments, findings, classifications, severity words, latent labels and counts remain unchanged.
+- No answer in this batch resolves an earlier historical, intent or records question.
+
+4. REQUIRED READ-BACK — DO NOT UPDATE REGISTERS YET
+
+Please prepare an exact read-back confirming:
+- GA-01, GA-03, GA-04, GA-05 and GA-06 are all T3 / OPEN.
+- There are no finding-specific exceptions.
+- ChatGPT's future-system suggestions for GA-A, GA-B and GA-C are accepted as Phase 2 consideration inputs only, preserving the guide's wording.
+- The acceptance does not alter any T3 / OPEN treatment.
+- GA-02, GA-07 and GA-08 remain UNKNOWN / NOT ESTABLISHED and untreated.
+- MATCH components and all earlier OPEN questions/records remain unchanged.
+- The remaining two ISSUE findings, XC-01 and XC-02, remain pending for Batch 8, consistent with the approved batch plan.
+
+Send the read-back to me for confirmation.
+
+Do not update any register, create a commit or push anything until I have confirmed the read-back. After my confirmation, prepare the exact proposed register changes for ChatGPT's independent review. Commit and push only after ChatGPT's PASS and my separate explicit approval.
+
+5. PROJECT STATUS
+
+A09 remains IN PROGRESS.
+Batch 7 is not yet recorded or committed.
+No A09 closure, Phase 2 transition, V2 design approval or development is authorised.
+
+Regards,
+Rama

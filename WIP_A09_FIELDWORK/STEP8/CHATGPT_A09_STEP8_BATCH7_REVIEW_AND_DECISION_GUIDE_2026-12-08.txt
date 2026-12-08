@@ -1,0 +1,111 @@
+A09 — STEP 8, BATCH 7
+CHATGPT REVIEW AND DECISION GUIDE FOR RAMA
+Part GA: Strategy Governor, Performance Allocator and Shadow Engine
+Date: 08-Dec-2026
+
+1. CHATGPT REVIEW RESULT
+
+BATCH 7 DRAFT: PASS.
+ANSWER SHEET: PASS, with the clarifying context below supplied separately.
+
+The three-group structure is appropriate:
+- GA-A: GA-01 alone.
+- GA-B: GA-03 and GA-04.
+- GA-C: GA-05 and GA-06.
+
+The grouping keeps the governor's pause-lifetime issue separate from its error/configuration/concurrency issues, and groups the two modules that are present as code but are not constructed in production.
+
+The scope is correctly limited to the five ISSUE records: GA-01, GA-03, GA-04, GA-05 and GA-06. GA-02, GA-07 and GA-08 are UNKNOWN / NOT ESTABLISHED and are not treatment questions. MATCH components are not treatment questions.
+
+The answer sheet correctly keeps the earlier batch-1 answers A13, A14, B4, B10 and B15 OPEN and does not ask them again. The treatments in this batch must not be used to resolve those earlier questions or the already-open KNOWN DEFECT readings.
+
+No correction is required before Rama receives the answer sheet.
+
+2. CLARIFICATION AND DECISION GUIDE
+
+No treatment is recommended or preselected. Rama chooses T1, T2 or T3 for each group, or gives a different choice for an individual finding.
+
+T1: agree with the finding and carry it forward as a Phase 2 input only.
+T2: agree with the finding but do not carry it forward.
+T3: leave the treatment OPEN.
+
+A T1 choice does not make a V2 requirement or design decision. It does not mean the legacy behaviour should be copied. A T3 choice leaves the treatment unresolved and traceable.
+
+Q1 — GA-A: GA-01, the governor's pause lifetime
+
+The issue has three parts:
+(i) A restart at or after the cutoff loses the in-memory pause, and the strategy can trade again even though the loss condition remains.
+(ii) The interim alert says a restart before the cutoff re-pauses the strategy, but this depends on another check occurring before the cutoff while the loss condition still holds.
+(iii) A process that stays running past midnight carries the pause into the next trading day because the set is not dated or cleared.
+
+The finding includes a MATCH part. Its latent label applies only to the start-option route described in the AUDIT; it must not be broadened to the whole finding.
+
+Important: the KNOWN DEFECT readings and the historical/intent questions from batch 1 remain OPEN. Choosing a treatment here does not decide them.
+
+Future-system considerations (not requirements or a design):
+- Consider defining the lifecycle and persistence rules for protective pauses, including restart recovery and trading-day boundaries.
+- Consider separating the rule for creating a new pause from the rule for honouring an existing pause.
+- Consider making pause state observable and auditable, with a clear reason and effective trading date.
+- Consider defining who or what may clear a pause and under which approved conditions.
+
+Q2 — GA-B: GA-03 and GA-04, governor errors, settings and concurrency
+
+GA-03 covers:
+- The query handler fails open on any exception, not only a database error.
+- A malformed cutoff silently falls back to 12:00.
+- Numeric and time settings are not range-validated; invalid values can disable or invert the rule.
+- A non-finite money value could reach the calculation.
+- The committed settings examined by the AUDIT do not exhibit these invalid values.
+
+GA-04 covers:
+- Two simultaneous checks for the same strategy can each produce the pause warning and alert.
+- The pause decision itself is not changed by this race.
+- is_paused has no non-test caller.
+- One code comment describes a case the query cannot produce.
+
+The findings include MATCH components. GA-03 is labelled latent; GA-04 is minor. Keep those labels and their scope unchanged.
+
+Future-system considerations (not requirements or a design):
+- Consider validating all risk and governor settings at configuration load, including type, finite-number, range and time-format checks.
+- Consider distinguishing recoverable broker/database/data failures from programming or unexpected failures, with an explicit safe response for each.
+- Consider ensuring that a protective state transition and its side effects are coordinated so concurrent checks do not emit duplicate notifications.
+- Consider making error logs actionable, with the failed operation, relevant context and a trace/correlation identifier, while excluding secrets.
+- Consider removing or correcting stale comments and unused public methods as part of controlled documentation/code governance.
+
+Q3 — GA-C: GA-05 and GA-06, the performance allocator and shadow engine
+
+GA-05: the performance allocator is not constructed in production code. Nevertheless, configuration, startup text, dashboard text, comments and test descriptions imply that it is active. Actual sizing uses a weight of 1.0. The dormant module also contains differences between its own documentation and code, plus behaviours that would need review if it were ever considered for use.
+
+GA-06: the shadow engine is not constructed in production code. Its documentation describes Live-mode and strategy-config behaviour that the code does not implement. The dormant module also has potential faults if it were ever started.
+
+Neither module affects current trades according to the AUDIT's code-path findings. Do not treat the presence of code, settings or startup text as evidence that either module ran.
+
+Future-system considerations (not requirements or a design):
+- Consider requiring an explicit, verifiable component lifecycle: configured, constructed, started, healthy and stopped should be distinguishable states.
+- Consider ensuring startup messages and dashboards report observed runtime state rather than intended or configured state.
+- Consider requiring dormant modules to pass a fresh design, safety and test review before any future activation.
+- Consider keeping optional allocation or shadow functionality isolated so it cannot silently affect Live trading.
+- Consider defining how shadow results are labelled and reconciled without confusing simulated activity with actual orders or positions.
+
+3. POINT P1 — GROUPING AND BATCH 8 WORDING
+
+ChatGPT agrees with the proposed grouping:
+- GA-01 stands alone because it concerns the lifecycle of an actually wired protective governor behaviour and has a different severity/latent profile.
+- GA-03 and GA-04 are appropriately grouped as governor reliability and operational handling issues.
+- GA-05 and GA-06 are appropriately grouped as two unbuilt/dormant modules.
+
+The proposed pending wording "pending (step 8, batch 8)" for XC-01 and XC-02 is appropriate, provided the batch-8 draft in fact contains those two remaining ISSUE records and no other pending ISSUE records. The A09 AUDIT totals and the Topic Completion Register currently show seven ISSUE findings still pending after batch 6; batch 7 addresses five GA findings, leaving two for batch 8.
+
+4. GOVERNANCE AND RECORDING CHECKS
+
+If Rama answers:
+- Keep the batch-1 answers and all earlier-topic records unchanged.
+- Apply each treatment only to the ISSUE component(s) in the selected GA finding/group.
+- Do not change any result, classification, severity word, latent label, MATCH component or count.
+- Do not give a KNOWN DEFECT classification through a treatment answer.
+- If T3 is selected, add the corresponding new A09 open issue entry without duplication.
+- Update the Audit Findings Register, Open Issues Register and Topic Completion Register consistently.
+- Keep A09 IN PROGRESS. Do not start the RECONCILED TOPIC RECORD or another topic as a consequence of this batch.
+- After Claude's read-back is confirmed by Rama, ChatGPT must review the exact proposed register diff before Rama's approval and the commit/push.
+
+END

@@ -1,0 +1,182 @@
+A09 — STEP 8, BATCH 7
+PLAIN-ENGLISH DECISION GUIDE FOR RAMA
+Part GA: Strategy Governor, Performance Allocator and Shadow Engine
+Date: 08-Dec-2026
+
+PURPOSE
+
+This guide explains Claude's three questions using practical Indian stock-market examples. It also gives ChatGPT's independent suggestions for what could be considered during Phase 2.
+
+No answer is selected for you. Please choose T1, T2 or T3 for each group. You may choose differently for individual findings inside a group.
+
+T1 = Agree with the finding and carry it forward as a Phase 2 input only.
+T2 = Agree with the finding, but do not carry it forward.
+T3 = Leave its treatment OPEN.
+
+Accepting a Phase 2 suggestion is a separate choice. It does not approve a V2 requirement, architecture or implementation. Nothing from the legacy system is automatically carried into the new system.
+
+------------------------------------------------------------
+Q1 — GA-A: STRATEGY GOVERNOR PAUSE LIFETIME
+Finding: GA-01
+------------------------------------------------------------
+
+WHAT THIS MEANS
+
+The strategy governor is a protective circuit breaker. Based on the current legacy rule, it can pause a strategy when that strategy's loss for the day crosses the configured threshold. The cutoff for creating/re-creating the pause is 12:00.
+
+The audit found three behaviours:
+
+1. The pause is held only in the running process's memory. If the service restarts at or after 12:00, the pause disappears. Because the cutoff has passed, the governor cannot create it again that day. The strategy can therefore start taking trades again even though the loss condition remains true.
+2. A restart before 12:00 does not automatically guarantee that the pause returns. A new signal/check must occur before 12:00 and the loss condition must still be true.
+3. The pause is not cleared or dated at the end of the trading day. If the service remains running through midnight, yesterday's pause can carry into the next trading day.
+
+REAL MARKET EXAMPLE
+
+Assume a strategy trades NIFTY 50 stocks during the day. Its configured governor threshold is crossed after losses in two trades, and the strategy is paused at 11:20.
+
+- If the trading service restarts at 12:30, the in-memory pause is lost. The strategy may be allowed to generate another entry that afternoon, even though its daily loss condition was already breached.
+- In another case, if the service remains running after market close and into the next trading day, the old pause may still be present. The strategy could remain blocked on the next day even though the new trading day should have a fresh daily calculation.
+
+These are examples of the audited behaviour, not recommendations about how a future system must work.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS
+
+Consider during Phase 2:
+- Define exactly when a protective pause starts, what event can remove it, and when it expires.
+- Consider preserving protective state across service restarts, rather than relying only on process memory.
+- Identify pauses by trading date so a previous day's pause cannot accidentally block the next trading day.
+- Separate the time limit for creating a new pause from the obligation to honour a pause that has already been created.
+- Record the strategy, trading date, trigger reason, threshold and time of each pause and release for audit and support.
+- Define a controlled release/recovery process. A restart alone should not silently remove a protective restriction.
+
+These are design considerations only. They do not decide whether the future system should use this governor or this threshold.
+
+YOUR TREATMENT FOR GA-A / GA-01:  T1 / T2 / T3 / Other: __________
+
+Do you accept ChatGPT's future-system suggestions for GA-A as Phase 2 consideration inputs?
+YES / NO / ACCEPT WITH LIMITS: ______________________________
+
+------------------------------------------------------------
+Q2 — GA-B: GOVERNOR ERRORS, INVALID SETTINGS AND SIMULTANEOUS CHECKS
+Findings: GA-03 and GA-04
+------------------------------------------------------------
+
+WHAT THIS MEANS
+
+GA-03 — Error and settings handling
+
+- If an error occurs while the governor reads the day's results, the current code allows the strategy to continue trading. This applies to errors beyond the database errors described in its documentation.
+- The error message gives limited information, making the cause harder to investigate.
+- A wrongly formatted cutoff time can silently become 12:00.
+- Settings are not checked for sensible values. For example:
+  * loss_multiplier = 0 can cause any realised loss to trigger a pause.
+  * a negative multiplier can cause a strategy to be paused even when it is in profit.
+  * a lookback period of zero or less can switch off the rule.
+- The audit says these invalid settings are not present in the committed configuration examined.
+
+GA-04 — Two checks at the same time
+
+If two signals for the same strategy are checked at almost exactly the same time, both checks can try to create the same pause and send the alert. The strategy's pause result is not changed, but the alert may be duplicated. The audit also notes an unused method and a misleading code comment.
+
+REAL MARKET EXAMPLE
+
+Assume a BANKNIFTY-related strategy has a daily-loss governor.
+
+- A configuration edit accidentally sets loss_multiplier to 0. The next small realised loss may trigger a pause, even though the intended threshold was much higher. Without validation, the system may accept the setting without warning.
+- Separately, two qualifying signals for the same strategy arrive at nearly the same moment. Both checks detect the pause condition and the operator receives two pause alerts for one strategy event.
+- If the governor cannot read the day's trade results because of an unexpected data or software error, the current behaviour may allow new trades rather than clearly indicating that the risk check could not be completed.
+
+The examples illustrate the audit findings. The audit does not say that these invalid settings are currently active.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS
+
+Consider during Phase 2:
+- Validate configuration before trading starts: correct data type, allowed range, finite numeric values, valid time format and sensible lookback period.
+- Reject invalid risk settings with a clear start-up/configuration error; do not silently replace them with defaults.
+- Define the safe response when a risk check cannot obtain reliable data. Distinguish a known temporary data-source failure from an unexpected software error; make the permitted trading response explicit and auditable.
+- Make a pause transition idempotent: repeated or simultaneous checks for the same strategy and trading date should not create duplicate state changes or duplicate alerts.
+- Log enough diagnostic information to identify the failed operation and cause, while never logging credentials or secrets.
+- Keep comments, configuration descriptions, tests and dashboard wording consistent with the behaviour actually running.
+
+These suggestions do not prescribe a particular fail-open/fail-closed policy. That is a material future-system risk decision and must be investigated and approved during Phase 2.
+
+YOUR TREATMENT FOR GA-B / GA-03 AND GA-04:
+T1 / T2 / T3 / Other (specify if GA-03 and GA-04 differ): __________
+
+Do you accept ChatGPT's future-system suggestions for GA-B as Phase 2 consideration inputs?
+YES / NO / ACCEPT WITH LIMITS: ______________________________
+
+------------------------------------------------------------
+Q3 — GA-C: PERFORMANCE ALLOCATOR AND SHADOW ENGINE NOT STARTED
+Findings: GA-05 and GA-06
+------------------------------------------------------------
+
+WHAT THIS MEANS
+
+GA-05 — Performance allocator
+
+The allocator is intended to calculate weights from past strategy performance and use those weights when sizing trades. But the audit found that the production code never constructs/starts it. Every sizing call therefore uses a weight of 1.0.
+
+Despite this, some configuration descriptions, start-up text, dashboard wording, comments and test notes make it look as if performance weights are active. The dormant allocator code and its notes also disagree, and the audit identifies potential faults if someone were to start it.
+
+GA-06 — Shadow engine
+
+The shadow engine is intended to record trades that the system did not take. But the audit found that it is not started. Its documentation describes Live-mode restrictions and strategy-configured stop-loss/target behaviour that the code does not actually implement. The audit also identifies potential faults if the module were ever started.
+
+The audit says neither module affects trades today. The presence of code, settings or a start-up message is not proof that a component is running.
+
+REAL MARKET EXAMPLE
+
+Performance allocator:
+Suppose Strategy A has performed well over a measured period and Strategy B has performed poorly. A performance allocator might, in principle, assign different sizing weights to them. But in the audited legacy system both continue to receive a weight of 1.0. A dashboard message suggesting that performance weighting is active could therefore mislead an operator into believing that position sizes reflect past performance when they do not.
+
+Shadow engine:
+Suppose a live strategy generates a BUY signal in RELIANCE, but the live entry is not taken because a filter rejects it. A shadow engine might record that missed signal and later calculate what would have happened. However, the audited module is not started, so the existence of its code does not mean that these missed trades are being recorded. Its documented simulated fill, stop and target rules also do not match the code described by the audit.
+
+CHATGPT'S FUTURE-SYSTEM SUGGESTIONS
+
+Consider during Phase 2:
+- Treat each optional module as inactive unless its actual runtime state proves that it has been constructed, started and is healthy.
+- Make start-up logs and dashboards report observed runtime state, not merely configuration or intended capability.
+- Do not activate a dormant module simply because code and configuration files exist. Require a fresh purpose, design, risk review, tests and explicit approval first.
+- If a performance-based allocator is considered, define its data quality, minimum sample size, calculation method, weight bounds, update frequency, fallback behaviour and effect on risk limits before any design is approved.
+- Ensure any future allocator cannot exceed approved capital, per-trade risk or exposure limits, regardless of its performance score.
+- If a shadow engine is considered, clearly separate simulated records from actual orders, positions, fills and P&L. Label all shadow results as simulated and define the assumed entry, exit, costs and missing-data treatment.
+- Keep optional analytics or shadow functions isolated so their failure cannot affect live order placement or risk controls.
+- Reconcile documentation, configuration, tests, dashboards and actual runtime behaviour before a component is declared operational.
+
+These suggestions do not recommend that either legacy module be revived or copied. Phase 2 must decide independently whether the new system needs equivalent capabilities at all.
+
+YOUR TREATMENT FOR GA-C / GA-05 AND GA-06:
+T1 / T2 / T3 / Other (specify if GA-05 and GA-06 differ): __________
+
+Do you accept ChatGPT's future-system suggestions for GA-C as Phase 2 consideration inputs?
+YES / NO / ACCEPT WITH LIMITS: ______________________________
+
+------------------------------------------------------------
+IMPORTANT ITEMS THAT REMAIN UNCHANGED
+------------------------------------------------------------
+
+- GA-02, GA-07 and GA-08 are UNKNOWN / NOT ESTABLISHED and receive no treatment in this batch.
+- MATCH parts of composite findings are not treated.
+- The earlier batch 1 answers A13, A14, B4, B10 and B15 remain OPEN exactly as recorded.
+- The earlier KNOWN DEFECT readings and history/intent questions identified in Claude's draft remain OPEN. Your treatment choices here do not answer them.
+- Earlier topics' agreed treatments and open questions remain unchanged.
+- No finding result, classification, severity, latent label or count changes as a result of a treatment answer.
+- If you accept a future-system suggestion, it is a Phase 2 consideration input only. It is not an approved V2 requirement, architecture decision, implementation instruction or permission to begin Phase 2 or development.
+- Do not assume that any legacy behaviour or module should be carried into the new system.
+
+------------------------------------------------------------
+HOW TO REPLY
+------------------------------------------------------------
+
+Please provide:
+1. Q1 treatment and future-system suggestion acceptance/limits.
+2. Q2 treatment and future-system suggestion acceptance/limits.
+3. Q3 treatment and future-system suggestion acceptance/limits.
+
+You may answer T3 for all three groups and still accept the future-system suggestions, or choose any other combination. Treatment and future-system input acceptance are separate decisions.
+
+Claude must then send an exact read-back. Nothing is written to the registers until you confirm that read-back. The exact register diff must then be reviewed by ChatGPT, and committed only after your separate explicit approval.
+
+END OF GUIDE

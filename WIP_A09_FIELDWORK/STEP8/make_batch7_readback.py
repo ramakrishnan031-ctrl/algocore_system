@@ -9,7 +9,7 @@ lim=re.search(r'\n(This acceptance is for consideration during Phase 2 only\..*?
 sep=re.search(r'\n(This acceptance is separate from my treatment decisions\..*?OPEN\.)\n',rama).group(1)
 def w(t,ind='  '): return '\n'.join(textwrap.wrap(t,136,initial_indent='',subsequent_indent=ind,break_on_hyphens=False,break_long_words=False))
 out=f"""A09 — STEP 8, BATCH 7 (PART GA): READ-BACK OF WHAT WILL BE RECORDED (FOR RAMA'S CONFIRMATION)
-Date: 08-Dec-2026, 14:35 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 7 plain-English decision guide of
+Date: 08-Dec-2026, 14:27 IST. Prepared by Claude from Rama's reply of 08-Dec-2026 and ChatGPT's batch 7 plain-English decision guide of
 08-Dec-2026 (the batch 7 draft and answer sheet: ChatGPT PASS). Nothing is written to any register until Rama confirms.
 
 1. WHAT RAMA ANSWERED (recorded literally)

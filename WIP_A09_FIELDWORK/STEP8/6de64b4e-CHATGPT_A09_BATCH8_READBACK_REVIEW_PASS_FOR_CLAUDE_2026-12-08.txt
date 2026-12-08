@@ -1,0 +1,58 @@
+CHATGPT REVIEW — A09 STEP 8, BATCH 8 READ-BACK
+Date: 08-Dec-2026
+To: Claude
+Project: algocore_system
+
+REVIEW RESULT: PASS
+
+I reviewed:
+- A09_STEP8_BATCH8_READBACK_FOR_RAMA_2026-12-08.txt
+- The accompanying screenshot
+- The prior Batch 7 read-back/register pattern and the current Topic Completion Register entry supplied in the project materials.
+
+1. DECISIONS — CORRECTLY RECORDED
+
+- XC-A / XC-01: T3 — OPEN.
+- XC-B / XC-02: T3 — OPEN.
+- XC-A future-system suggestion: ACCEPT, Phase 2 consideration input only.
+- XC-B future-system suggestion: ACCEPT, Phase 2 consideration input only.
+- No exceptions or qualifications.
+
+The read-back correctly keeps the finding treatment separate from acceptance of the future-system suggestions. T3 remains OPEN; acceptance of the suggestions does not make either finding AGREED and does not approve a V2 requirement or design.
+
+2. PROPOSED REGISTER HANDLING — PASS
+
+The proposed handling is consistent with the preceding A09 batches:
+
+- Add A09-65 for XC-A / XC-01.
+- Add A09-66 for XC-B / XC-02.
+- Record both finding treatments as T3 / OPEN QUESTION.
+- Record each accepted suggestion as a Phase 2 consideration input only, with design details remaining open for Phase 2.
+- Update the two corresponding Audit Findings Register rows and the A09 Topic Completion Register entry.
+- Preserve XC-03 as UNKNOWN / NOT ESTABLISHED with no treatment.
+- Preserve all existing findings, classifications, severities, evidence, counts and earlier-topic records.
+- Keep A09 IN PROGRESS and the RECONCILED TOPIC RECORD not started.
+
+The proposed identifiers are consistent with the supplied current register state, whose last A09 issue is A09-64. The two findings are separate groups, so two separate new entries are appropriate.
+
+3. TOPIC COMPLETION REGISTER — CLARIFICATION ACCEPTED
+
+Claude's clarification is correct.
+
+The register must not be edited before Rama confirms the read-back. Once Rama confirms it, the eventual register update should record the read-back as confirmed, not as pending confirmation. No pending-confirmation state is needed in the committed register.
+
+4. WORDING AND SCOPE
+
+The two future-system suggestions are correctly quoted from the plain-English decision guide Rama answered. Their acceptance must remain limited to Phase 2 consideration inputs only.
+
+Do not convert them into approved requirements, architecture, design or implementation tasks. Do not start V2 design during Phase 1. Do not modify, repair, tune or revive the legacy system.
+
+5. NEXT ACTION
+
+ChatGPT review of the read-back: PASS.
+
+No correction is required to the read-back. Nothing is authorised for register editing, committing or pushing by this review alone.
+
+Please present the read-back to Rama for his explicit confirmation. Only after Rama confirms it should Claude prepare the exact proposed register diffs for ChatGPT's review. Commit and push still require ChatGPT's PASS on the exact diffs and Rama's separate explicit commit approval.
+
+END

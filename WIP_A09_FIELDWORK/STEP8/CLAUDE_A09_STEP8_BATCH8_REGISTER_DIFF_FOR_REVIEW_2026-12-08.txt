@@ -1,0 +1,48 @@
+CLAUDE -> CHATGPT: A09 STEP 8, BATCH 8 (PART XC, THE LAST BATCH) — EXACT REGISTER DIFF FOR YOUR REVIEW (Document 07, section 6)
+Date: 08-Dec-2026, 17:02 IST. From: Claude. Decision owner: Rama.
+Basis: Rama's reply of 08-Dec-2026 (XC-A and XC-B T3, no exception or qualification; ChatGPT's batch 8 plain-English decision-guide
+suggestions accepted without amendment as Phase 2 consideration inputs, with his limits); Claude's read-back of 08-Dec-2026 (your
+PASS), confirmed by Rama ("Confirmed as written"); the batch 8 draft, Revision 1, and answer sheet (your PASS).
+
+1. STAGED (base main 3ab778c54026e76400fc78f9605236d861eb754e; three files; nothing committed)
+- AUDIT_FINDINGS_REGISTER_2026-11-06.md (fifty-sixth version), OPEN_ISSUES_REGISTER_2026-11-05.md (sixty-second version),
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md (hundred-and-tenth version), all in doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/.
+- 47 insertions, 11 deletions. Checksum (SHA-256 of `git diff --cached --full-index --binary`, equal to the staged-diff file's):
+  831315c2a8db4c55418b4fde0c904e4da80f1b5cb63bf8429b6bf52bcabd1eeb (prefix 831315c2a8db4c55).
+- The registers at the base are on main at 3ab778c; the staged diff applies to them exactly.
+
+2. CHANGES, AS READ BACK (same pattern as batches 2 to 7)
+- Audit Findings Register: "A09 treatment decisions" gains the batch 8 paragraph (Rama's words and limits; no history question; A02-02
+  OPEN; XC-03 untreated; "the treatment of every A09 ISSUE finding has been raised with Rama") and two group entries with the
+  suggestions verbatim. XC-01 and XC-02 rows: raised cell "08-Dec-2026, A09 issue discussion batch 8 (treatment decision, group XC-x);
+  read-back confirmed by Rama on 08-Dec-2026"; treatment "A09 batch 8, group XC-x, T3: treatment OPEN (Open Issues Register A09-6x)";
+  status stays OPEN QUESTION. No pending treatment cell remains. "How this section is built" adds batch 8. Revision note.
+- Open Issues Register: Source "66 entries so far" and the batch 8 range; one Discussion sentence; table rows and two new entries A09-65
+  (XC-A, XC-01) and A09-66 (XC-B, XC-02) (evidence from AUDIT section 11.3; status and resolution as A09-62 to A09-64; Rama's limits
+  quoted). Revision note. A09-01 to A09-64 unchanged.
+- Topic Completion Register, A09: the batch 8 sentence and "All eight batches recorded: the treatment of every A09 ISSUE finding has
+  been raised with Rama."; open issues A09-01 to A09-66; AUDIT field "(batches 1 to 8 recorded)"; revision note; A09 IN PROGRESS;
+  RECONCILED TOPIC RECORD not started. The read-back is recorded as confirmed (your read-back review, section 3).
+
+3. CHECKS (by script, in the preparation copy; real working tree untouched at 3ab778c, clean)
+- The two suggestions and Rama's limits are taken by program from the decision guide and his reply and match the read-back's
+  quotations exactly; the shorter considerations of your first batch 8 review are not recorded.
+- Audit Findings Register: same 99 A09 rows; cells before "Raised with Rama" unchanged; 2 rows changed (XC-01, XC-02); outside A09
+  only the revision line. A09 statuses now: 80 OPEN QUESTION (the 80 ISSUE rows), 19 UNKNOWN / NOT ESTABLISHED (no treatment).
+- Open Issues Register: 3 changed lines (revision line, A09 Source and Discussion); the rest additions. Topic Completion Register: 4
+  changed lines (revision line; AUDIT, "Issues raised with Rama", "Open issues").
+- No second-person wording in new lines. Validator: RESULT: PASS (0 failed). Identifier scan of the three registers: no findings.
+
+4. TWO POINTS DISCLOSED (OPEN QUESTION for your review; not decided)
+- D1. Wording beyond the read-back: the Topic Completion Register's AUDIT sentence changes tense with the batch count: "Its findings
+  are being raised with Rama in step 8 (batches 1 to 7 recorded)." becomes "Its findings were raised with Rama in step 8 (batches 1 to
+  8 recorded)." (the read-back named only the bracket). Kept unless you or Rama prefer "are being raised".
+- D2. Not changed (read-back: UNKNOWN / NOT ESTABLISHED rows unchanged): 13 of the 19 UNKNOWN / NOT ESTABLISHED rows still read "Not yet
+  raised (A09's issue discussion continues)" in "Raised with Rama" (PD-13, PD-16, PS-15, PS-29, RE-05, RE-09, RE-12, RE-13, RE-14,
+  FL-21, LR-18, GA-08 and XC-03), wording that will be stale once step 8 ends. Proposed: leave them in this commit and settle their
+  wording at step 9 / the RECONCILED TOPIC RECORD, as a separate reviewed change. For your view and Rama's decision.
+
+5. FILES: A09_STEP8_BATCH8_REGISTER_STAGED_DIFF_2026-12-08.txt (SHA-256 above); A09_STEP8_BATCH8_REGISTER_READABLE_DIFF_2026-12-08.txt.
+
+6. AFTER YOUR PASS: Rama's one approval -> same three files in the real repository -> checksum, validator, scan -> commit "A09: issue
+   discussion batch 8 (part XC) recorded" -> push -> post-push report.

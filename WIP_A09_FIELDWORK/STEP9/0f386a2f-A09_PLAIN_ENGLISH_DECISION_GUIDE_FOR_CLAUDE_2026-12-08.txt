@@ -1,0 +1,96 @@
+A09 PACKAGE DECISION SHEET — PLAIN-ENGLISH GUIDE FOR RAMA
+Prepared for Claude | 08-Dec-2026
+
+PURPOSE
+This note explains the three decisions in A09_PACKAGE_DECISION_SHEET_FOR_RAMA_2026-12-08.txt.
+It does NOT make or preselect any decision for Rama. It is guidance only.
+No repository change, approval commit (C3), or topic closure is authorised by this note.
+
+1. P1 — SHOULD A09 CLOSE WITH UNRESOLVED ITEMS?
+
+Option A — Approve the package and close A09
+- Approve the complete A09 topic package.
+- Carry forward all 66 A09 OPEN QUESTION entries (A09-01 to A09-66).
+- Preserve the 19 UNKNOWN / NOT ESTABLISHED findings.
+- Preserve the existing classifications and treatments.
+- A09 becomes CLOSED only after the approval commit is made and ChatGPT verifies it.
+- A10 may start only after A09 has been reviewed and approved, and the required commit verification is complete.
+
+This does NOT mean that the 66 open items have been resolved. They remain visible and carried forward under the project's governance rules.
+
+Option B — Keep A09 open
+- Do not approve the package.
+- Rama must identify the item or items that must be resolved first.
+- A09 remains open and A10 does not start.
+
+Governing basis: Document 05, section 11.2; Decision D-24. Document 04, sections 11 and 12, governs closure and the next-topic handover.
+
+2. P2 — HOW SHOULD THE 15 DISPUTED KNOWN-DEFECT READINGS BE TREATED?
+
+Option a — Keep all 15 readings OPEN
+- Do not select either disputed reading for any of the 15 records.
+- Do not assign a KNOWN DEFECT label on the basis of these disputed readings.
+- Keep the relevant entries OPEN as recorded.
+- Keep the existing ISSUE, MATCH and UNKNOWN counts unchanged.
+- Claude may update the Next Action wording of A09-01 to A09-12 to reflect that the readings remain OPEN and are carried forward.
+
+Option b — Decide selected readings
+- Rama identifies each record and states which reading he accepts.
+- Only a record whose accepted reading satisfies all four KNOWN DEFECT conditions may receive that label.
+- Claude prepares the required register patch; ChatGPT reviews it before any commit.
+- The other reading remains unadopted.
+- FL-13 and FL-15 depend on A08-01; a decision about them in A09 alone would not change A08-01.
+
+P2 is separate from the closure decision. Choosing option a preserves uncertainty; it does not add 15 defects.
+
+3. P4 — DOES ANYTHING CURRENTLY OPEN BLOCK CLOSURE?
+
+Option a — Agree that nothing currently open prevents closure
+- Accept the record's assessment that no known material evidence gap or unreviewed contradiction bars closure.
+- This does not mean every historical question is resolved.
+- It means the investigation and required coverage are otherwise complete within the project's stated evidence limits, with unresolved matters recorded and carried forward.
+
+Option b — Identify a blocker
+- Rama names the specific item or items he considers a material evidence gap or unreviewed contradiction.
+- A09 remains open until the blocking concern is addressed.
+
+The P4 assessment in the reconciled record is explicitly an INTERPRETATION for Rama's decision, not an established fact.
+
+4. HOW P1 AND P4 FIT TOGETHER
+
+P1-A (close A09) is consistent with P4-a (nothing blocks closure).
+
+P1-B (keep A09 open) is consistent with P4-b (identify a blocker).
+
+P1-A combined with P4-b would be inconsistent unless the identified blocking concern is resolved or otherwise addressed before approval.
+
+P2 is independent of this pairing.
+
+5. IMPORTANT GOVERNANCE BOUNDARIES
+
+- Rama is the decision-maker. ChatGPT's review does not itself approve the package.
+- Do not treat unresolved findings as automatically preventing closure.
+- Do not hide, delete, or silently resolve unresolved findings.
+- Do not assign KNOWN DEFECT labels without an accepted reading that satisfies the governing conditions.
+- No V2 design or development is authorised by A09 approval.
+- No C3 approval commit should be prepared as approved until Rama's decisions and package approval are explicit.
+- After Rama gives his choices, Claude must read them back for confirmation before writing anything.
+- Claude then prepares the approval commit (C3) for ChatGPT to review before Rama approves it.
+
+6. RAMA'S DECISION — LEFT BLANK
+
+P1: [Rama to choose A or B]
+If P1-B, items that must be resolved first:
+[Not supplied]
+
+P2: [Rama to choose a or b]
+If P2-b, record ID(s) and selected reading(s):
+[Not supplied]
+
+P4: [Rama to choose a or b]
+If P4-b, item(s) that block closure and why:
+[Not supplied]
+
+STATUS
+No choices have been made in this guide. It is not an approval, decision-register entry, or instruction to commit.
+Claude must wait for Rama's explicit decisions and confirmation.

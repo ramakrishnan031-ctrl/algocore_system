@@ -1,0 +1,59 @@
+A09 PACKAGE DECISION RECOMMENDATION FOR RAMA
+Date: 2026-12-08
+Project: Trading_System-v2_redesign (algocore_system)
+Topic: A09
+
+PURPOSE
+This note records ChatGPT's recommendation on Claude's three A09 package decisions. It is a recommendation for Rama's consideration, not an approval or instruction to make repository changes.
+
+RECOMMENDED CHOICES
+
+P1 — Should A09 close with its 66 open items carried forward?
+Recommendation: A — Approve and close.
+
+Reason:
+A09 can be closed as an investigation topic once its Phase 1 investigation and audit requirements are complete. Closing the topic does not mean that the 66 open items have been solved. They remain recorded and carried forward for later consideration.
+
+P2 — What happens to the 15 disputed KNOWN DEFECT readings?
+Recommendation: a — Keep all 15 OPEN.
+
+Reason:
+Do not assign a KNOWN DEFECT label where the evidence has not established that conclusion. Preserve the disputed readings as OPEN, without changing their classification merely to force a resolution during Phase 1.
+
+P4 — Does any open item block A09's closure?
+Recommendation: a — Nothing blocks closure.
+
+Reason:
+An unresolved question does not automatically prevent a Phase 1 topic from closing. A closure blocker would be an incomplete investigation or audit requirement, a material evidence gap, or an unreviewed contradiction. Items properly recorded as unresolved can be carried forward under the project's governance rules.
+
+PHASE BOUNDARY — IMPORTANT
+
+Phase 1:
+- Investigate the legacy system.
+- Study and audit its actual behaviour and evidence.
+- Reconcile findings.
+- Record established facts, known defects where supported, unknowns, contradictions, and open questions.
+- Do not solve, repair, tune, revive, or redesign the legacy system.
+- Do not make V2 design decisions.
+
+Phase 2:
+- Revisit the carried-forward open items.
+- Discuss and evaluate them.
+- Decide what should be retained, changed, redesigned, or not carried forward.
+- Complete and approve the new system design before development.
+
+KEY DISTINCTION
+Closing A09 means its Phase 1 investigation package is complete and approved. It does NOT mean that all 66 open items, the 15 disputed readings, or other unresolved matters have been solved. Those matters remain visible for the appropriate later phase.
+
+QUALIFICATION / GOVERNANCE
+The recommendation for P1-A and P4-a is conditional on the required independent ChatGPT review confirming that the complete A09 package satisfies the Phase 1 investigation and audit requirements. The complete package review has not yet been completed in this conversation. Therefore, this note does not declare A09 approved or closed.
+
+PROPOSED READ-BACK TO CLAUDE
+Subject to Rama's confirmation, the intended choices are:
+- P1: A — Approve and close A09, with all 66 open items carried forward.
+- P2: a — Keep all 15 disputed readings OPEN; assign no KNOWN DEFECT label.
+- P4: a — Nothing currently identified blocks closure, provided the required independent package review confirms that the investigation and audit requirements are complete.
+
+Claude must read these choices back to Rama for confirmation before writing or changing records. After confirmation, Claude may prepare the C3 approval commit for ChatGPT's review. Rama remains the final decision-maker; no package approval or repository change is authorised by this recommendation alone.
+
+END

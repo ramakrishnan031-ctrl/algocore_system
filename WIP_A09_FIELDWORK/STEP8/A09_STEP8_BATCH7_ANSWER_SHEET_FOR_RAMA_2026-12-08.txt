@@ -1,0 +1,58 @@
+A09 — STEP 8, BATCH 7: TREATMENT QUESTIONS FOR RAMA (ANSWER SHEET) — PART GA, THE STRATEGY GOVERNOR, THE PERFORMANCE ALLOCATOR AND THE
+SHADOW ENGINE
+Date: 08-Dec-2026, 13:50 IST. Prepared by Claude with the batch 7 draft. ChatGPT adds its own guide with examples and its future-system
+suggestions.
+
+HOW TO ANSWER
+- 3 questions, one per group of findings (5 findings in all). For each, write T1, T2 or T3, or your own words.
+- The three choices:
+    T1: agree with the finding and carry it forward as an input to Phase 2 (an input only; not a design decision for the new system).
+    T2: agree with the finding, but do not carry it forward.
+    T3: leave the treatment OPEN (it stays listed as an open issue).
+- Nothing is preselected. You may answer a group as a whole, or name any finding in it for a different choice.
+- No history question is asked again. Your batch 1 answers that touch these findings (A13, A14, B4, B10, B15) stay OPEN as recorded, and
+  no choice here changes them.
+- Your choice changes no audit finding, label or count; it only records what happens to the finding next.
+- After you answer, Claude reads back exactly what will be recorded, and you confirm it before anything is written to the registers.
+
+Background: the "strategy governor" (circuit breaker) pauses a strategy for the day when its loss today is more than 2 times its average
+losing day, but only before 12:00. The "performance allocator" (weights by past results) and the "shadow engine" (records the trades the
+system did not take) exist as code, but nothing in the system ever starts them.
+
+Q1. Group GA-A — How long the governor's pause lasts (1 finding: GA-01)
+    What the audit found: the pause is kept only in memory. If the service restarts at or after 12:00, the pause is lost and cannot be
+    made again, so the strategy trades for the rest of the day however large its loss; a later design note (D3, 04-Aug-2026) says the
+    pause should persist (batch 1, A13 and B10, left OPEN). The alert says a restart before 12:00 "re-pauses" the strategy, but that
+    happens only if a new signal of that strategy is checked before 12:00 with the loss still beyond the limit. And the pause is never
+    cleared at day end, so if the process stays running past midnight, the pause carries into the next trading day (batch 1, A14, left
+    OPEN).
+    Example: a strategy is paused at 11:00 after a big loss; the service restarts at 12:30; the strategy is allowed to trade again until
+    the close.
+    Question: treatment for group GA-A?   T1 / T2 / T3
+    Your answer: ____
+
+Q2. Group GA-B — The governor's handling of errors and wrong settings, and two checks at once (2 findings: GA-03, GA-04)
+    What the audit found: GA-03: any error while the governor reads the day's results, not only a database error, lets the strategy
+    trade, with one error line and no detail; a mistyped cutoff time silently becomes 12:00; no setting is range-checked, so a
+    multiplier of 0 would pause on any loss, a negative one would pause a strategy in profit, and some values (for example a look-back of
+    0 days) switch the breaker off without warning. None of these is in effect with the committed settings. GA-04: two signals of the
+    same strategy checked at the same moment can each send the pause alert, so the alert can arrive twice (the pause itself is not
+    affected); one method is never used, and one code comment describes a case that cannot happen.
+    Example: someone types `loss_multiplier: 0` by mistake; from then on, the first losing trade of any strategy before 12:00 pauses
+    that strategy, and nothing warns that the setting is unusual.
+    Question: treatment for group GA-B?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Q3. Group GA-C — The two modules that are never started (2 findings: GA-05, GA-06)
+    What the audit found: GA-05: the performance allocator is never started, yet the settings, the start-up message ("x perf_weights"),
+    two dashboard texts, a code comment and two test notes describe it as running; every trade is sized with a weight of 1.0; a legacy
+    decision note calls wiring it "OPEN — Rama's call" (batch 1, B15, left OPEN); its own notes also differ from its code, and its
+    arithmetic would have faults if it were ever started. GA-06: the shadow engine's notes say it runs only in Live mode and uses the
+    strategy's own stop and target, but the code has no such logic, and it would have faults if it were ever started (batch 1, B4, left
+    OPEN). Neither module affects any trade today.
+    Example: the start-up message says sizing uses "perf_weights", but no trade has ever been sized by past performance.
+    Question: treatment for group GA-C?   T1 / T2 / T3   (or name a finding for a different choice)
+    Your answer: ____
+
+Not asked: GA-02, GA-07 and GA-08 (not established: no treatment); the parts of each finding that match; your batch 1 answers (A13,
+A14, B4, B10, B15), which stay OPEN; earlier topics' agreed treatments and open questions, which stay unchanged.

@@ -1,0 +1,107 @@
+A10 AUDIT REVISION 2 AND AUDIT COMMIT — REQUEST FOR CHATGPT'S REVIEW OF THE EXACT STAGED DIFF
+Date: 09-Dec-2026, 22:50 IST. From: Claude. For: ChatGPT (via Rama).
+Basis: your step-7 review (NOT PASS, M-01 to M-03), your response confirming Claude's proposed actions (1) to (4), and
+Rama's "CONFIRMED AS WRITTEN" (09-Dec-2026, 22:32 IST). Nothing is committed or pushed.
+
+1. FILES
+ a. A10_AUDIT_COMMIT_STAGED_DIFF_2026-12-09.txt: the exact staged diff (git diff --cached --full-index --binary)
+    against main 2a4391357ff594a36077670da774dae2d0ade8be.
+    SHA-256 of the diff file: 4cda9289c20f129f4043dec5f55f0212f0052e3a59e651b3249fa9c625a5e97b
+    4 files changed, 2834 insertions(+), 6 deletions(-).
+ b. A10_AUDIT_REV1_TO_REV2_CHANGES_2026-12-09.txt: what changed in the AUDIT between the version you reviewed
+    (d8ce0793...) and Revision 2 (unified diff; 34 changed lines). For reading only; (a) is what is committed.
+
+ SHA-256 of each staged file:
+  4f7e3408fa5acc1e28073e11cfbde6dbfd6952400c3b96a23394b35aea3abaec  .../A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/A10_AUDIT_2026-12-09.md (added; Revision 2)
+  5f8b2df2404ca073dcae409cb8b3df3508e206780736beff688ed073b754461a  .../evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md (added; unchanged since your review)
+  3bacbcabe01fb25964003456195634abda369f87fc5d5d55d9e465d1c56d0682  doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+  18919131b76b02f1f16a77208c06897f0b55a580513500ee634632a5331bfc71  doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
+
+2. CHECKS RUN
+ - Validator validate_algocore_workspace_2026-11-04.py on the prepared tree: CHECKS RUN 95, RESULT: PASS (0 failed).
+ - Identifier scan: PASS on all four files and on the diff. No working path (/home/...) anywhere in the diff.
+ - Counts recomputed by script after the edits:
+   - 204 manifest items, each present;
+   - record blocks AE 17, AS 16, AL 10, AX 3, giving ISSUE 40 and UNKNOWN 5 (AS-32 is the records observation);
+   - MATCH rows giving 47 (AS-21 is a pointer);
+   - every table row has the right cell count.
+   - Stale-total search: the only remaining hits are history lines, which are correct as history.
+
+3. WHAT CHANGED IN REVISION 2 (only what you confirmed)
+ M-01  AS-08 part (i): KNOWN DEFECT (provisional). The four conditions are stated in the record:
+       (a) The step order: the send (OP L4425-4437) comes before the cancel (OP L4439-4445).
+       (b) Cancellation is never first on any route that carries broker order IDs, because the synchronous send
+           (M-A2) must return before the cancel can begin. These routes are the CO soft failure (OP L1517-1519), the
+           order-row persist failure (OP L1539-1541) and the fill-map registration failure (OP L1727-1729). None of
+           them passes suppress_alert=True; only OP L1186-1190 does. The basis is this guaranteed order, not a claim
+           that any harmful or 8-second wait occurs.
+       (c) These routes are documented as handled, and they arise under the documented set-up with the notifier that
+           main.py always wires.
+       (d) The docstring "Cancellation is first" (OP L4406-4408) is the only admitted source on the order, and no
+           admitted source states alert-first.
+       Occurrence, the wait's length and any impact remain UNKNOWN / NOT ESTABLISHED. Parts (ii) to (iv) are
+       unchanged. The first version's text is kept as history.
+       Counts: KNOWN DEFECT given 0 -> 1; considered and not given 25 -> 24; contested 2 -> 1 (AE-16);
+       ISSUE / UNKNOWN / MATCH 40 / 5 / 47 and not counted 2 are unchanged.
+       The counts are updated in sections 1.6, 2.2, 6.3, 6.6, 11, 14, 15.2 (CD-7) and 15.3, and in the revision history.
+ AL-08 The KNOWN DEFECT test for the second cause (AL-M01) is now explicit and kept apart from the PARTIAL-poll cause:
+       (a) holds: OP:2706 and the pass-through at OP:2739.
+       (b) not established on A10's side: with a non-positive entry price the code takes the stored tgt_initial
+           (OP:2714-2724), and what the clamp does with a 0.0 reference is A09's (D-44 P4).
+       (c) the failed-write route is reachable on the same footing as AS-08 (i); its occurrence is UNKNOWN / NOT
+           ESTABLISHED.
+       (d) not tested.
+       Result: not given. AL-08's ISSUE (latent) result and every total are unchanged (CD-17).
+       NOTE: your response puts the not-given result down to the failed write's unknown occurrence. The record
+       instead rests "not given" on (b), and keeps the occurrence UNKNOWN. This keeps (c) consistent with M-01,
+       where routes that depend on a failed DB write or registration count as arising under the documented set-up.
+       The outcome is the same either way.
+ M-02  D-50 is a candidate that states the deviation plainly; see section 4.
+ M-03  AL-M02 is carried in sections 10 and 15.2 (CD-13) as a handoff to A03 (P-07, P-17) and A09 (RE-11, RE-28,
+       A09-07):
+       - unclassified and not counted on A10's side;
+       - surfaced at step 8 for Rama's awareness only: not a new history question, and A09-07 is not asked again;
+       - the owners examine it under D-23, and any change to their records is theirs;
+       - carried into the A10 RECONCILED TOPIC RECORD;
+       - earlier records are unchanged.
+
+4. REGISTERS IN THE DIFF
+ - Topic Completion Register, Hundred-and-sixteenth version, entry A10:
+   - the AUDIT field is filled in (Revision 2, DRAFT);
+   - "ChatGPT's step-5 review passed the STUDY's Revision 3 on 09-Dec-2026" is recorded, in the STUDY field, the
+     Status field and the revision history, as you asked;
+   - the step-7 review is recorded in the outcome-neutral form used before: "did not pass the first version (M-01 to
+     M-03), and Revision 2 was submitted for re-review the same day";
+   - the publication reference names the AUDIT.
+ - Decision Register, Thirty-second version, D-50. The entry records:
+   - (1) the plan method: four parts, 204 items, ten of the D-49 items in AX and CG-02 in AL;
+   - (2) the effort change: Rounds 1-3 high, Rounds 4-6 max, applied before ChatGPT's review. It is called "a
+     deviation from D-48's sequence, not compliance with it", and Rama's approval of the commit is described as
+     acceptance of a completed deviation that "does not satisfy D-48's 'before it is applied' retroactively".
+   STATUS WORDING: as with D-48 and D-49, the committed text reads APPROVED "by Rama's approval of the commit that
+   records this entry, given after ChatGPT's review of its exact diff". That text is true only once the commit exists,
+   and the commit exists only on Rama's approval. The text must be in the reviewed diff, because the committed diff is
+   cmp-checked against the reviewed one. If you want different status wording, say so and Claude will revise the diff.
+
+5. COMMIT MESSAGE (proposed)
+ A10: AUDIT (Revision 2) and intent-sources evidence committed as DRAFT; D-50; TCR
+
+ A10 AUDIT Revision 2 and its intent-sources evidence file added as DRAFT in the A10 topic folder (204 items; 94 IDs:
+ ISSUE 40, UNKNOWN 5, MATCH 47, not counted 2; KNOWN DEFECT given 1, provisional: AS-08 (i)). Topic Completion Register
+ entry A10: AUDIT stage recorded; ChatGPT's step-5 PASS of STUDY Revision 3 recorded. Decision Register D-50: the AUDIT
+ method and the deviation from D-48's helper effort for Rounds 4 to 6.
+
+ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+6. AFTER YOUR REVIEW
+ If you pass the exact diff, Rama gives one approval. His approval card will also ask him to accept the completed
+ deviation recorded in D-50.
+
+ Claude will then:
+ 1. copy the files into the real repository;
+ 2. cmp the new staged diff against this one (SHA-256 4cda9289...);
+ 3. re-run the scan and the validator;
+ 4. commit with the noreply author and push;
+ 5. report the commit for your post-push verification.
+
+ After that comes the Sources refresh, then step 8.

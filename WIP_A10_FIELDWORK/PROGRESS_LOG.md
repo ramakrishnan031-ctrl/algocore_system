@@ -16,3 +16,4 @@
 - 2026-12-09 14:28 IST: proposed D-49 staged in prep (sha 6aee4365...); assembly briefs written; sent for ChatGPT review; waiting for Rama's choice.
 - 2026-12-09 14:39 IST: D-49 Revision 1 (PROPOSED status; revision line) after ChatGPT review; sha b3a419e7...; sent.
 - 2026-12-09 14:44 IST: assembly briefs Revision 2 (conflict hierarchy; checker F2/F3) per ChatGPT conditional pass; assembly-method question to Rama next.
+- 2026-12-09 14:46 IST: Rama chose (b) and approved D-49 wording ('(b) — D-45 method; approve D-49 wording. & Confirmed as written.'); placeholder filled in prep copy (Status stays PROPOSED until final STUDY-commit diff). Assembler starting.

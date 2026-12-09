@@ -2,3 +2,4 @@
 20:26 IST AUDIT assembly checker: skeleton created (A10_AUDIT_ASSEMBLY_CHECK.md, sections A-L)
 20:28 IST AUDIT assembly checker: read briefs, plan, four checks, AUDIT s1-s4 and s9-s15; starting scripted checks
 20:32 IST AUDIT assembly checker: section A done (204/204; 94 IDs; missed items placed); B and J in progress
+20:37 IST AUDIT assembly checker: sections B, C, I written (B-1: AS env-var correction not applied); next D, E, F, G, H, K

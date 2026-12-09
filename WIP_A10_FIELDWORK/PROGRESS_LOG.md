@@ -43,3 +43,4 @@
 21:01 IST Round 6 returned: counts reconcile (204; 94 IDs: 40/5/48/1); 58 statements spot-checked, all confirmed; 17 corrections (B1 D3 E3 F3 G2 J3 K2); evidence per 15.4 row. Claude's independent check starting.
 21:09 IST Claude's independent check done: CD-1..CD-22 applied (work/claude_check.py, work/sec14_15.py); results ISSUE 40, UNK 5, MATCH 47, not counted 2; KD given 0, considered 25 (2 contested); latent 21; IS 214. Scans PASS; tables OK; manifest 204 present.
 21:10 IST Step-7 review package written: OUT/A10_AUDIT_STEP7_REVIEW_REQUEST_2026-12-09.txt + OUT/A10_AUDIT_AND_INTENT_SOURCES_FOR_STEP7_REVIEW_2026-12-09.txt (AUDIT d8ce0793..., evidence 5f8b2df2...); proposed D-50 inside.
+22:34 IST AUDIT Revision 2 applied (work/step7_rev2.py) after ChatGPT step-7 review M-01..M-03 and Rama's 'CONFIRMED AS WRITTEN' (22:32): AS-08 (i) KD provisional; AL-08 cause-2 basis; D-50 candidate; AL-M02 handoff. KD given 1, considered 24, contested 1. Checks PASS.

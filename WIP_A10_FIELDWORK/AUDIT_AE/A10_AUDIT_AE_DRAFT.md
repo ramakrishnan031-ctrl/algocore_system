@@ -41,7 +41,74 @@ For every allocated item and every component and flow of STUDY section 3: (1) st
 The STUDY's inventory (P5-S063 to P5-S075) was the starting point. Sources found here and not in the STUDY's P1 statements: the FIX-191 docstring of `record_api_failure` (AE-01), module 21 OP5 step 1 (AE-05), the FIX-067/M-S1 entry of `SYSTEM_MAP.md` L1348 (AE-06), the pipeline audit L269 (AE-02, AE-11), the `EntryGateConfig` docstring L1798-1800 and the YAML comment L662 (AE-06), the schema column comment L130 (AE-03), the dashboard docstring L490-505 (AE-31), the test docstring of `test_rr_gate_disabled_when_zero` (AE-11), and Rama's RS-24 (AE-07).
 
 ## AE.2 Disposition of every allocated item
-STATUS: IN PROGRESS
+
+All 52 items allocated to part AE (the manifest's rows with part = AE) are disposed below, each exactly once, by the record that answers it. Dispositions: CONFIRMED (the STUDY's facts hold at the baseline), NARROWED, EXTENDED, CORRECTED (a STUDY fact needs a precision). Inherited items keep their owners, IDs, classifications, statuses and treatments, quoted unchanged from the direction Revision 1, section 5; only A10's side is recorded here, and nothing is transferred or reclassified.
+
+### AE.2.1 STUDY points for the AUDIT allocated to AE (10)
+| Item | Subject in brief | Disposition | Record |
+|---|---|---|---|
+| A10-AP-01 | `place()` declines only by raising; its docstring describes a narrower contract; callers record every decline as an API failure and PLACEMENT_FAILED | CONFIRMED; EXTENDED: `record_api_failure` counts only `BrokerTimeoutError` and `BrokerRateLimitError` since FIX-191 (`capital/kill_switch.py` L809-850), so the eight placer-side declines (all `OrderRejectedError`) are passed to the kill switch but never counted toward its auto-trip, as FIX-191's text intends | AE-01 (ISSUE, with MATCH parts) |
+| A10-AP-02 | reservation ownership when `place()` raises (two release calls; one; none on timeout) against OP-LM2 and "SINGULAR ownership" | CONFIRMED; EXTENDED: the locked OP-LM2 (`docs/locked_decisions.yaml` L648-667) requires a release on "every path in OrderPlacer.place() that cannot complete order placement", and "SINGULAR ownership" is the A-2 comment of the timeout route (SP:1475); the second release returns `False` and writes nothing (`capital/fund_manager.py` L651-653) | AE-02 (ISSUE (minor), with MATCH parts) |
+| A10-AP-05 | the drift top-up replaces the entry with the raw LTP after the trade row, R:R gate, target and sizing were fixed | CONFIRMED; EXTENDED: the replaced price comes from a second quote that the slippage guard did not test; the trade row's `entry_target_price` is "the LIMIT price we want" by its column comment (`core/schema.sql` L130) | AE-03 (ISSUE, with MATCH parts) |
+| A10-AP-06 | absent input validation in `place()` | CONFIRMED (pre-submission part; the protocols' part, P2-S136, is part AS's and is not re-audited here); EXTENDED: module 21 OP5 step 1 states validation before any state change; the committed callers bound side and freshness | AE-05 (ISSUE (latent), with MATCH parts) |
+| A10-AP-07 | the slippage guard: absolute move, original trigger with a re-anchored stop, silent skip without an LTP | CONFIRMED; NARROWED: the absolute move and the trigger-with-fresh-stop basis are the stated design (YAML L662; `core/config_loader.py` L1798-1800; `docs/SYSTEM_MAP.md` L1348); the silent skip remains | AE-06 (ISSUE (latent), with MATCH parts) |
+| A10-AP-08 | route asymmetries; the immediate re-queue against its comment | CONFIRMED; EXTENDED: Rama's RS-24 (24-Nov-2026) states that a rate-limit retry was meant to retry only the order | AE-07 (ISSUE, with MATCH parts) |
+| A10-AP-09 | non-fatal and unchecked writes (PENDING; `link_signal_trade`, `update_trade_status`, `update_order_status`, `record_entry_fill`) | CONFIRMED (all five writes re-read, OM L393-421, L709-752) | AE-08 (ISSUE, with MATCH parts) |
+| A10-AP-10 | stale intent texts met before submission | CONFIRMED | AE-09 (ISSUE (minor)) |
+| A10-AP-11 | sector counters updated without a lock | CONFIRMED | AE-10 (ISSUE (minor), with MATCH parts) |
+| A10-AP-12 | the R:R gate's skips and its reject without a trade row | CONFIRMED; EXTENDED: the pipeline audit states that every pre-submit gate runs after the trade row exists; a NaN target and a non-positive SHORT target pass the gate | AE-11 (ISSUE, with MATCH parts) |
+
+### AE.2.2 STUDY UNKNOWN items allocated to AE (5)
+| Item | Subject in brief | Disposition | Record |
+|---|---|---|---|
+| A10-U-02 | whether routes 2 and 3 and the `admit_prepared` caller ran in production | CONFIRMED (no runtime evidence read) | AE-15 (UNKNOWN / NOT ESTABLISHED) |
+| A10-U-03 | how often the slippage, drift and liquidity checks were skipped for want of an LTP | CONFIRMED | AE-15 |
+| A10-U-04 | drift-adjusted entries and declines at runtime | CONFIRMED | AE-15 |
+| A10-U-05 | whether the double release occurs at runtime and with what effect | CONFIRMED; NARROWED: the effect of the second call is code-established (returns `False`, no ledger row, no state change: `capital/fund_manager.py` L651-653); only its occurrence is UNKNOWN | AE-15 (the static part in AE-02) |
+| A10-U-15 | whether production carried the committed trades CHECK and the terminal-status trigger | CONFIRMED | AE-15 |
+
+### AE.2.3 Inherited items allocated to AE (37; owner, ID, classification, status and treatment unchanged)
+| Prior item (owner) | Classification; status; treatment (direction Revision 1, section 5; unchanged) | A10 side at the baseline | Record |
+|---|---|---|---|
+| B-36 (A01) | ISSUE; FACT; AGREED; Group D (AGREED, 06-Nov-2026, with its exceptions) | confirmed: the only `MarketWindows` call in `OrderPlacer` (OP:1077) passes `now_ist()`; the A01 time-zone contract is met at A10's call site; the 30-day cap is not reached by A10's call | AE-20 (MATCH, A10 side) |
+| L-14 (A02) | ISSUE; FACT; INTERPRETATION; AGREED; Batch T1 group G3 (AGREED, 09-Nov-2026) | confirmed: A10's validator warns on `by_symbol`/`by_strategy` keys and never compares `by_price_band` keys with `slippage_bands`; its resolver silently ignores an unmatched key; the maps are empty at the baseline | AE-14 (ISSUE (minor, latent), A10 side) |
+| V-07 (A02) | ISSUE; FACT; AGREED; Batch T2 group G2 (AGREED, 09-Nov-2026) | confirmed: A10's validator skips the symbol check when `known_symbols` is `None`, as its signature allows; the boot caller passes symbols, the auditor callers do not (A02's, A20's, A15's) | AE-14 |
+| V-31 (A02) | MATCH; FACT (A02 AUDIT); —; — | confirmed: A10's validator is pure and returns warnings, as the auditor relies on | AE-28 (MATCH, A10 side) |
+| K-08 (A02) | ISSUE; FACT; AGREED; Batch T5 group G1 (AGREED, 09-Nov-2026) | confirmed: `price_drift_threshold` is not passed by `main.py`; the constructor default 0.005 equals the committed key | AE-12 (ISSUE, A10 side) |
+| K-21 (A02) | ISSUE; FACT; AGREED; Batch T5 group G3 (AGREED, 09-Nov-2026) | confirmed: A10 applies each setting's unit as its own comment states (P1-S102) | AE-29 (MATCH, A10 side) |
+| K-29 (A02) | ISSUE; FACT; AGREED; Batch T5 group G1 (AGREED, 09-Nov-2026) | confirmed: `liquidity_check_enabled` is not passed; the constructor default `False` turns the check off against the committed `true` | AE-12 |
+| RD-34 (A04) | MATCH; FACT (A04 AUDIT); —; — | confirmed: A10's two quote readers parse the raw dict themselves and turn a missing key, an empty answer or any exception into "no LTP" or "liquid" | AE-13 (A10's record; RD-34 keeps A04's MATCH) |
+| CG-26 (A04) | MATCH; FACT (A04 AUDIT); —; — | confirmed: the three `entry_gate` settings and `slippage_bands` reach `OrderPlacer` (`main.py` L3074-3077) | AE-27 (MATCH, A10 side) |
+| IN-09 (A05) | UNKNOWN / NOT ESTABLISHED; UNKNOWN / NOT ESTABLISHED (no treatment); OPEN | confirmed: A10 turns a cache miss or a lookup exception into the sector "UNKNOWN" and counts it for a one-shot alert | AE-10 |
+| DC-17 (A05) | MATCH (the status filter); FACT; INTERPRETATION (A05 AUDIT); —; — | confirmed: `place()` returns normally only when no exception left it, so `PROCESSED` follows an accepted entry submission | AE-24 (MATCH, A10 side) |
+| XC-04 (A05) | ISSUE; FACT; INTERPRETATION; HISTORICAL; AGREED; A05 treatment group TG17 (AGREED, 17-Nov-2026) | confirmed: A10 builds `f"NSE:{symbol}"` itself at four places in two methods, with the literal exchange | AE-13 (ISSUE (minor), A10 side) |
+| WA-06 (A06) | ISSUE; FACT; INTERPRETATION; HISTORICAL; AGREED; A06 treatment group TG1 (AGREED, 19-Nov-2026) | confirmed: `place()` has no signal-age check; its only time guard is the EOD cut-off | AE-05 |
+| PQ-04 (A06) | ISSUE; FACT; INTERPRETATION; HISTORICAL; AGREED; A06 treatment group TG11 (AGREED, 19-Nov-2026) | confirmed: the placer marks the first attempt's trade FAILED and releases before the caller re-queues | AE-07 |
+| EV-02 (A06) | ISSUE; FACT; INTERPRETATION; HISTORICAL; AGREED; A06 treatment group TG9 (AGREED, 19-Nov-2026) | confirmed: after a normal return the placer owns the trade and the reservation (SP:1461); no A10 code reads `signals.status`; a later failing `PROCESSED` write leaves a live A10 trade under a `PLACEMENT_FAILED` signal (A06's case (b)) | AE-01 |
+| EV-18 (A06) | MATCH (the sequence) (A06 AUDIT); —; — | confirmed: the outcome classes `place()` produces (normal return; `BrokerTimeoutError`; `BrokerRateLimitError` only from the engine; `OrderRejectedError`; other exceptions) are the ones the sequence's statuses key on | AE-24 |
+| ET-12 (A06) | MATCH; FACT (A06 AUDIT); —; — | confirmed: `place()` adds no throttle of its own and is called once after each `admit(symbol)` | AE-25 (MATCH, A10 side) |
+| EG-24 (A07) | MATCH at the interface (A07 AUDIT); —; — | confirmed: `place()` consumes the gate entry's prices and `release_ltp` (FIX-025) as handed | AE-23 (MATCH, A10 side) |
+| RP-01 (A07) | ISSUE, with MATCH parts; FACT; HISTORICAL; INTERPRETATION; OPEN QUESTION; AGREED; A07 batch 6, T1: carried forward as a Phase 2 input | confirmed: each re-queued attempt that reaches `place()` creates a new trades row and overwrites `signals.trade_id` | AE-07 |
+| XS-21 (A07) | MATCH (A07's side) (A07 AUDIT); —; — | confirmed: the three liquidity keys have no reader reaching `OrderPlacer`; its own parameters apply | AE-12 |
+| PD-09 (A09) | ISSUE (minor, latent), with MATCH parts (…); OPEN QUESTION; A09 batch 2, group PD-C, T3: treatment OPEN (Open Issues Register A09-39) | confirmed: A10's R:R gate refuses a loss-side target when `min_effective_rr > 0` and entry ≠ stop; it passes a non-positive SHORT target and a NaN target | AE-11 |
+| PD-11 (A09) | ISSUE ((i) no severity word since Revision 1; (ii) severity not established; …), with MATCH and UNKNOWN parts; OPEN QUESTION; A09 batch 2, group PD-D, T3 (Open Issues Register A09-40) | confirmed: the FIX-128 guard compares the placer's own fresh LTP with the trigger and is the only price-move bound for the pullback strategies, when an LTP is obtained | AE-06 |
+| PD-12 (A09) | ISSUE (minor, latent), with MATCH and UNKNOWN parts (…); OPEN QUESTION; A09 batch 2, group PD-C, T3 (Open Issues Register A09-39) | confirmed: on the retest route the parked trigger reaches the FIX-128 guard for the MARKET entry | AE-06 |
+| PD-18 (A09) | MATCH (A09 AUDIT); —; — | confirmed: A10's `flat_tiers` caller of `tier_slippage_tolerance_rs` is not reached at the committed `sl_fraction` mode | AE-26 (MATCH, A10 side) |
+| PD-25 (A09) | MATCH (A09 side) (A09 AUDIT); —; — | confirmed: `place()` re-derives none of the gate entry's prices; it applies only FIX-025 | AE-23 |
+| PD-27 (A09) | MATCH (A09 side) (A09 AUDIT); —; — | confirmed: `place()` passes `entry_order_type="MARKET"` unchanged to the engine | AE-30 (MATCH, A10 side) |
+| PD-31 (A09) | MATCH (A09 side) (A09 AUDIT); —; — | confirmed: the gate compares the unrounded ratio; logs it to three decimals and words the refusal with two | AE-11 |
+| PS-09 (A09) | ISSUE, with latent parts (…); OPEN QUESTION; A09 batch 3, group PS-C, T3 (Open Issues Register A09-44) | confirmed and EXTENDED: the FIX-025 raise of a BUY limit above the reserved price is never topped up, because the drift block's baseline is the adjusted price | AE-04 (ISSUE (latent), with MATCH parts) |
+| RE-07 (A09) | ISSUE (minor), with MATCH parts and a latent part (…); OPEN QUESTION; A09 batch 4, group RE-D, T3 (Open Issues Register A09-49) | confirmed: the trade row's `margin_reserved` is A09's unbuffered `required_margin` on the entry after FIX-025 | AE-31 (MATCH, A10 side) |
+| RE-12 (A09) | UNKNOWN / NOT ESTABLISHED, with FACT parts (…); UNKNOWN / NOT ESTABLISHED (no treatment); None | confirmed: A10's sector write is never NULL ("UNKNOWN" or a non-empty text) | AE-10 |
+| RE-30 (A09) | MATCH (A09 side) (A09 AUDIT); —; — | confirmed: A10 writes "UNKNOWN" as a distinct bucket, never NULL, never a real sector | AE-10 |
+| FL-01 (A09) | ISSUE (…); OPEN QUESTION; A09 batch 5, group FL-C, T3 (Open Issues Register A09-53) | confirmed: A10's drift block is the only caller of `top_up_reservation` and so the source of every TOP_UP row | AE-03 |
+| FL-11 (A09) | ISSUE (minor), with MATCH parts (…); OPEN QUESTION; A09 batch 5, group FL-A, T3 (Open Issues Register A09-51) | confirmed: the comment at OP:1272 ("e.g., SHORT position") states a direction-dependent margin that A09's formula does not have | AE-03 |
+| FL-19 (A09) | ISSUE (latent), with MATCH parts (…); OPEN QUESTION; A09 batch 5, group FL-B, T3 (Open Issues Register A09-52) | confirmed: a NaN LTP becomes `None` in `_fetch_ltp`, so no NaN reaches `top_up_reservation` from A10; an infinite LTP passes and ends in a refused top-up | AE-03 |
+| FL-25 (A09) | MATCH (A09 side of A09-AP-53) (A09 AUDIT); —; — | confirmed: A10's broad handler treats a `ValueError` or `CapitalInvariantViolation` from the top-up as a failed quote and places at the original price | AE-03 |
+| LR-22 (A09) | records observation, not counted; changes no record (A09 AUDIT, item LR-22); —; — | CONFIRMED inline (A10 side): on `BrokerTimeoutError` the caller relinquishes the reservation without releasing it (SP:1464-1484, P1-S011) and the placer keeps it in the in-memory timeout queue (OP:1457-1463), whose reader is unwired at the committed wiring (P5-S014); so the placer's route can leave a RESERVE-only chain, as LR-22 observes. No A10 result is counted: LR-22 is A09's records observation, and the timeout body is part AS's (A10-AP-24) | inline (not counted) |
+| XC-01 (A09) | ISSUE (latent), with MATCH parts (…); OPEN QUESTION; A09 batch 8, group XC-A, T3 (Open Issues Register A09-65) | confirmed: the caller hands `tgt_risk_reward` through `getattr(..., None)` and `place()` stores it unchanged on the trade row; the drift threshold is the constructor default | AE-12 |
+
+Count: 10 + 5 + 37 = 52 items, each disposed once (51 by a record, 1 inline: A09 LR-22).
 
 ## AE.3 ISSUE and UNKNOWN records
 STATUS: IN PROGRESS

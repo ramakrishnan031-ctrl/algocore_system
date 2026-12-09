@@ -2,6 +2,7 @@
 
 Writer: P3 helper (Round 3). Baseline: trading-system-prod-snapshot 970aabf3c78d777d9d34549e021f7c8e756c7bdb (static reading only). Records: algocore_system main ac94171.
 Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION. No ISSUE/MATCH classification in this STUDY draft.
+Writer draft STATUS: COMPLETE (13 sections; statements P3-S001 to P3-S134; for the Round 4 checker).
 Excluded this round (Rama (B), 09-Dec-2026): clamp_exit_into_band and fill-time calc_tgt_price call details; listed as call sites only in section 8.
 
 ## 1. Fill map and event subscriptions

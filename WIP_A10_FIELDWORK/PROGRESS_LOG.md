@@ -28,3 +28,4 @@
 - 2026-12-09 16:57 IST: AUDIT part plan Rev 1 (M-01, M-02).
 - 2026-12-09 17:03 IST: AUDIT part plan Rev 2 (M-03).
 - 2026-12-09 17:06 IST: AUDIT part plan Rev 3 (M-04).
+- 2026-12-09 17:11 IST: Rama confirmed AUDIT plan and method (read-back); manifest (204) and Round 1 briefs written; AE/AS writers starting.

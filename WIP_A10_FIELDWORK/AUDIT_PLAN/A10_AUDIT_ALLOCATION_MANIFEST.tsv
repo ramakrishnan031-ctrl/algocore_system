@@ -1,0 +1,205 @@
+item	kind	part	owner_topic	text_or_map_row
+A10-AP-01	AP	AE	A10	"`place()` declines only by raising; the docstring's ""Raises BrokerError on hard broker failure"" and OP1 describe a narrower contract than the eight placer-side declines; the callers record every placer-side decline as a kill-switch API failure and PLACEMENT_FAILED (P1-S113; P1-S001, P1-S080; P5-S058)."
+A10-AP-02	AP	AE	A10	"reservation ownership when `place()` raises: two release calls on the handler paths and the FIX-069 re-queue, one on the R:R gate, `required_margin` and `create_trade`, none on timeout, against OP-LM2 and ""SINGULAR ownership"" (P1-S114, corrected; P1-M01; P2-M02 (c))."
+A10-AP-03	AP	AS	A10	protocol selection: the strategy `order_protocol` (13 of 16 CO_PLUS_TGT) has no effect; every entry uses the unwired default LIMIT_TRIPLE; OP9, P8_P13 and FEE3 state intent- or strategy-driven selection (P1-S115; P2-S123; P2-S016 to P2-S021).
+A10-AP-04	AP	AX	A10	configuration wiring: the committed `liquidity_check_enabled: true` is not honoured; the drift threshold, spread and depth match only by coincidence of defaults; `smart_tgt.enabled` is read only to word an alert; `trigger_pct` and `step_pct` are read without fallback (P1-S116; P5-S086; P5-S023, P5-S026).
+A10-AP-05	AP	AE	A10	the drift top-up replaces the entry with the raw LTP after the trade row, R:R gate, target and sizing were fixed, and the trade row is not updated; only a margin-raising drift changes the entry (P1-S117, corrected; P1-S060, P1-S072, P1-S074).
+A10-AP-06	AP	AE	A10	absent input validation in `place()` and in the protocols (side, quantity, price finiteness, sign and side, intent, `entry_order_type`, reservation, signal freshness, duplicate trade per signal) (P1-S118; P2-S136; P1-S049, P2-S044).
+A10-AP-07	AP	AE	A10	the slippage guard measures the absolute move from the trigger, uses the original trigger with a possibly re-anchored stop, and is silently skipped without an LTP (P1-S119; P1-S067, P1-S068).
+A10-AP-08	AP	AE	A10	route asymmetries: re-queue only on route 1, `release_ltp` only on route 2, MARKET only on route 3, symbol in-flight claim released only on route 1, target source per route; the re-queue is immediate against its comment (P1-S120; P1-S025, P1-S103, P1-M01).
+A10-AP-09	AP	AE	A10	non-fatal and unchecked writes: the PENDING write failure is non-fatal; `link_signal_trade`, `update_trade_status`, `update_order_status` and `record_entry_fill` check no affected rows and no prior status (P1-S121; P3-S126; P1-S063, P1-S065, P3-S074, P3-S076).
+A10-AP-10	AP	AE	A10	"stale intent texts met before submission (OP1, OP3, OP4, OP9, OP10, the IC8 comments, ""does not send Telegram alerts"", the stale ""~:944"" / ""~:959"" references) (P1-S122; P1-M03)."
+A10-AP-11	AP	AE	A10	the sector counters are updated without a lock from concurrent placement threads (P1-S123; P5-S030).
+A10-AP-12	AP	AE	A10	the R:R gate is skipped when entry equals stop or the minimum is not positive, and its reject leaves no trade row (P1-S124).
+A10-AP-13	AP	AS	A10	non-Broker exceptions (unknown protocol, `RateLimitAbortedError`, a raising kill-switch check or margin-cache call) leave `place()` with no failure handling: trade PENDING, reservation held, no alert (P2-S124; P2-S054, P2-M04, P2-M07).
+A10-AP-14	AP	AS	A10	retry-loop comments and docstring rules claim protocol-side cancels and a 429-only loop that the code does not have; 16388 and 429 share one budget (P2-S125; P2-S055, P2-S056, P2-M02, P2-M03).
+A10-AP-15	AP	AS	A10	the EntryEngine soft-failure contract (EE3, OPC4, `rejection_reason`) against code where no `execute` returns `success=False`; the soft-failure branch in `place()` is unreachable (P2-S126).
+A10-AP-16	AP	AS	A10	the abstract `execute` signature lacks `order_protocol` and `entry_order_type`; the CO protocol ignores `entry_order_type` (P2-S127).
+A10-AP-17	AP	AS	A10	"the entry orders row: no price or trigger price, ""LIMIT"" for a MARKET entry, ""ENTRY"" for a CO entry, product from OrderPlacer, `placed_at` at insert time, first status 'PENDING' against the adapter's ""SUBMITTED"" (P2-S128; P2-S087 to P2-S090, P2-M06)."
+A10-AP-18	AP	AS	A10	durable intent before submission is only the trades row; windows exist in which a broker order has no local row (P2-S129; P2-S091 to P2-S093).
+A10-AP-19	AP	AS	A10	"`_handle_placement_failure`: alert before cancel against its docstring; release regardless of the cancel outcome; no orders-row update; ""ORDER REJECTED"" for every status; symbol omitted on five routes; `signal_id` unused; MIS-block recording by text match (P2-S130; P2-S068 to P2-S073, P2-M01, P2-M05; P1-M03)."
+A10-AP-20	AP	AS	A10	entry-failure cancels pass no variety and reach the adapter through private attributes (P2-S131; P2-S075 to P2-S077).
+A10-AP-21	AP	AS	A10	the persist-failure route fires `hard_kill` and the registration-failure route does not; a missing kill switch is silent (P2-S132).
+A10-AP-22	AP	AS	A10	an empty internal order id with a valid broker id silently skips fill tracking (P2-S133).
+A10-AP-23	AP	AS	A10	"the ""ORDER PLACED"" alert fires on acceptance, not fill; the LIMIT protocol logs the entry price for a MARKET order sent at 0.0 (P2-S134)."
+A10-AP-24	AP	AX	A10	"the timeout route: the backoff docstring against UNKNOWN_IN_FLIGHT and the queue; the queue's reader is unwired on the committed configuration; its comment's value shape and ""3 cycles (45s)"" differ from the code; the queue is lost at restart (P2-S135; P5-S084; P3-S013, P5-S014, P5-S015, P5-S048)."
+A10-AP-25	AP	AS	A10	the `_FillEntry` protocol comes from `place()`'s local value while other uses take the result's (P2-S137).
+A10-AP-26	AP	AX	A10	"idempotency claims (""cannot double-process"", ""thread-safe"") against the get-then-pop pattern and the per-operation lock; duplicate prevention for `OrderFilled` rests on the monitor (P3-S115; P5-S083; P3-S043, P5-S040, P5-S041)."
+A10-AP-27	AP	AL	A10	events with no fill-map entry, including every post-restart entry event, are dropped without a log, alert or handoff; ENTRY rows are not rebuilt by design; PENDING_FILL and UNKNOWN_IN_FLIGHT trades match no start-up query (P3-S116, P3-S117; P5-S085; P3-S019, P5-S049, P5-S051, P3-M03).
+A10-AP-28	AP	AL	A10	entry-stage trade status vocabulary: FAILED for every zero-fill termination, OPEN after a partial termination, PENDING while working, although CANCELLED, REJECTED* and PARTIAL exist (P3-S118).
+A10-AP-29	AP	AL	A10	failure continuation: after a commit failure (which fires `hard_kill` per A09's contract) or a record failure the handlers still record, hand off and register (P3-S119; P5-S082).
+A10-AP-30	AP	AL	A10	"the R5 cancel-failure path releases, marks FAILED and alerts ""Broker rejected entry order"" for an order that may be live (P3-S120; P3-S065)."
+A10-AP-31	AP	AL	A10	R3 and R4 cancel failures leave a stale fill-map entry, a held reservation, a PENDING trade and an unprotected partial (P3-S121; P3-S066).
+A10-AP-32	AP	AL	A10	"the PARTIAL FILL alert omits the required severity and asserts ""SL placed"" and ""unfilled portion cancelled"" whatever the outcome (P3-S122; P5-S082)."
+A10-AP-33	AP	AL	A10	an unknown protocol gets no protective handoff and no log on all three paths (P3-S123; P5-S081).
+A10-AP-34	AP	AL	A10	the breakeven registration is unreachable twice over; the smart-target registration ignores `smart_tgt.enabled` against the schema and YAML comments; neither runs at the baseline protocol; the schema defines the `trailing_sl_*` fields (P3-S124; P5-S087).
+A10-AP-35	AP	AL	A10	the orders row against the trades row on fills (COMPLETE with stale figures), overwrites without a status guard, and REJECTED and EXPIRED expected by A10 but never published (P3-S125; P3-M01, P3-S103).
+A10-AP-36	AP	AL	A10	"`record_entry_fill` has no status guard, its ""one transaction"" text against the second latency transaction, and latency measured from local persistence to local detection (P3-S126)."
+A10-AP-37	AP	AL	A10	stale or conflicting intent texts met in the fill lifecycle (P3-S127).
+A10-AP-38	AP	AL	A10	a fill price of 0.0 can reach commit, record and the protective call (and, through the carve-out calls, the target computation and `entry_fill`) on the fallback and primary partial paths; cancel-time partial figures are the monitor's last poll (P3-S128; P3-M05, P3A-M01).
+A10-AP-39	AP	AL	A10	the protective work and its A11 consequences run synchronously inside the monitor's publish call; publish failures are caught differently by event, leaving the order watched on two of them (P5-S089; P3-S070, P3-M02).
+A10-AP-40	AP	AX	A10	"intent texts that differ from the code met in P5: P11b's ""force-exit the filled portion"", OP4, the kill-switch example naming a non-existent `cancel_all_open`, the EOD leg, the monitor's orphan docstrings, module_21's ""(lock; ordered)"" (P5-S088)."
+A10-U-01	U	AX	A10	production-effective values of every configuration key the A10 code consumes, whether production ran the committed `main.py` wiring, and which strategies (and protocol values) were enabled (P1-S108; P3-S114; P5-S027, P5-S076).
+A10-U-02	U	AE	A10	whether routes 2 (gate) and 3 (retest) and the `admit_prepared` caller of route 1 ever ran in production (P1-S109).
+A10-U-03	U	AE	A10	how often the slippage guard, drift check and liquidity check were skipped for want of an LTP (P1-S110).
+A10-U-04	U	AE	A10	whether any trade was placed at a drift-adjusted entry, and whether any R:R, end-of-day, slippage, drift, liquidity or kill-switch decline occurred and how it was recorded (P1-S111).
+A10-U-05	U	AE	A10	whether the double release of one reservation occurs at runtime and with what effect (P1-S112; P1 CHECK D1).
+A10-U-06	U	AS	A10	which protocol production entries actually used (legacy texts claim all LIMIT_TRIPLE) (P2-S116).
+A10-U-07	U	AS	A10	whether the broker exception's code attribute ever carries 16388, so whether the FIX-072 branches run (P2-S117; P2-S099).
+A10-U-08	U	AS	A10	whether a broker 429 or a 16388 rejection can accompany an accepted order (the premise of retry duplicate-safety) (P2-S118).
+A10-U-09	U	AS	A10	whether the adapter can raise a non-`BrokerError` after submission or return an empty or placeholder broker id for a submitted order; whether the kill-switch check or `invalidate_margin_cache` can raise inside the loop (P2-S119; P2-M04).
+A10-U-10	U	AS	A10	whether any persist failure, registration failure, failed cancel, UNKNOWN_IN_FLIGHT timeout or uncaught non-Broker exception occurred, and the broker state afterwards (P2-S120).
+A10-U-11	U	AS	A10	"the broker's reading of a CO with order type ""SL"", price = entry and trigger = stop, and of a ""regular"" cancel of a CO order (P2-S121; P2-S032, P2-S077)."
+A10-U-12	U	AS	A10	whether the adapter's resolved product ever differed from the product OrderPlacer stores (P2-S122; P2-S089).
+A10-U-13	U	AS	A10	whether the notifier call in `_handle_placement_failure` can delay the broker cancel (P2-M01).
+A10-U-14	U	AS	A10	whether the broker can return a duplicate broker order id (P2-S094).
+A10-U-15	U	AE	A10	whether the production database carried the committed trades CHECK with `GLOB 'REJECTED*'` and the terminal-status trigger (P1-S079, corrected; P1-M02).
+A10-U-16	U	AL	A10	every runtime question of the fill lifecycle: partial fills, cancels by each B1 route, rejections, fills, events dropped for want of a fill-map entry, commit or record failures, `hard_kill`, protective-handoff exceptions, the fallback partial path and whether the PARTIAL FILL alert was ever delivered (P3-S111; P3-S030, P3-S039).
+A10-U-17	U	AX	A10	the real thread interleaving of event deliveries, the number of worker threads in production, and whether any of the races recorded in section 8.1 occurred (P3-S112; P5-S044, P5-S077).
+A10-U-18	U	AL	A10	whether broker-reported fill quantity or price ever differed from what the monitor published (fallbacks, stale cancel-time figures, stale COMPLETE snapshot) (P3-S113).
+A10-U-19	U	AL	A10	whether a fill was ever processed for a trade already marked FAILED, or for a reservation already released (P3-S077, P3-S045).
+A10-U-20	U	AX	A10	whether any entry order was working at a production restart, any restart happened with an entry in the crash states of P5-S050, and what the reconciler, monitor and fund manager then did; how many rows `rehydrate_fill_map` inserted at any real start; whether the monitor's cancel routes acted on re-watched entries (P3-S099; P5-S053, P5-S078; P3-M03).
+A10-U-21	U	AL	A10	how often the circuit band was available, a clamp changed a price, or an unplaceable result occurred at the seven carve-out calls (P3A-S021).
+A10-U-22	U	AX	A10	whether any CO_PLUS_TGT entry, any F&O instrument, or any symbol with both MIS and CNC rows was ever traded (P5-S079).
+A10-U-23	U	AX	A10	how long the synchronous protective work held the monitor's publishing thread (P5-S080).
+A10-U-24	U	AX	A10	on which thread each live publication of the three events ran (A04's subject) (P5-S033, P5-S077).
+A01 C36a	INH	AL	A01	map row 1; parts: P1; P2; P3; A10-side: P1-S044, P1-S095; P2-S065, P2-S108 (P2 CHECK C4 added this mapping; P2-S108 line corrected to CL:1687); P3-S051, P3-S052, P3-S100 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A01 B-36	INH	AE	A01	map row 2; parts: P1; A10-side: P1-S066 as context; the handed-off point per P1 CHECK C2: the only MarketWindows call in OrderPlacer (OP:1077) passes now_ist()
+A01 M-07	INH	AL	A01	map row 3; parts: P5; P3; A10-side: none in P1/P2; P5-S033, P5-S035; handlers P3
+A01 M-08	INH	AL	A01	map row 4; parts: P3; A10-side: none in P1/P2; context P5-S033 (synchronous delivery; EventDispatchError to the publisher); P3-S008, P3-S022, P3-S059, P3-S070 (as corrected at check), P3-S104 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); also P3-M02 (P3 CHECK C suggestion 1)
+A01 M-28	INH	AS	A01	map row 5; parts: P2; P5; A10-side: P2-S089 (entry orders row product from product_resolver.resolve(intent)); P5 pointer
+A01 M-31	INH	AX	A01	map row 6; parts: P5; A10-side: none in P1/P2
+A01 M-44	INH	AX	A01	map row 7; parts: P5; A10-side: none in P1/P2; P1-S122 records OP4
+A02 L-14	INH	AE	A02	map row 8; parts: P1; A10-side: P1-S029, P1-S030, P1-S090 (overrides part only; P1 CHECK C: the `tiers` of L-14 is a different model)
+A02 L-44	INH	AS	A02	map row 9; parts: P1; P2; A10-side: P1-S038, P1-S092; P2-S047, P2-S107
+A02 V-07	INH	AE	A02	map row 10; parts: P1; A10-side: P1-S030
+A02 V-31	INH	AE	A02	map row 11; parts: P1; A10-side: P1-S030
+A02 T-14	INH	AL	A02	map row 12; parts: P1; P2; P3; A10-side: P1-S055, P1-S099; P2-S016 to P2-S021, P2-S110; P5-S023 (table row 'strategy order_protocol'); P3-S029, P3-S052, P3-S100(d) (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); also P3-S050 (P3 CHECK C suggestion 2)
+A02 K-08	INH	AE	A02	map row 13; parts: P1; A10-side: P1-S045, P1-S046, P1-S071, P1-S094; P5-S026
+A02 K-21	INH	AE	A02	map row 14; parts: P1; A10-side: P1-S102
+A02 K-28	INH	AL	A02	map row 15; parts: P1; P2; P3; A10-side: P1-S044, P1-S095; P2-S065, P2-S108 (as corrected); P5-S023; P3-S051, P3-S052, P3-S100 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A02 K-29	INH	AE	A02	map row 16; parts: P1; A10-side: P1-S045, P1-S046, P1-S075, P1-S082, P1-S094; P5-S026
+A03 H-02	INH	AS	A03	map row 17; parts: P2; A10-side: P2-S086, P2-S094
+A03 H-10	INH	AS	A03	map row 18; parts: P2; A10-side: P2-S087, P2-S088
+A03 P-06	INH	AL	A03	map row 19; parts: P2; P3; A10-side: P2-S085, P2-S112, P2-M06 (P2 CHECK C4 suggestion); P3 for the handlers' terminal sets (for example OP:1939); P3-S017, P3-S033, P3-S034, P3-S073 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A03 P-09	INH	AL	A03	map row 20; parts: P2; P3; A10-side: P2-S086; P3-S079 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A03 Q-06	INH	AX	A03	map row 21; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A03 Q-24	INH	AS	A03	map row 22; parts: P2; A10-side: P2-S086 (one ENTRY spec per place() call), P2-S104 (new trade_id per call) — multiplicity at the writer
+A03 R-01	INH	AL	A03	map row 23; parts: P2; P3; A10-side: P2-S082 to P2-S085; P3-S071 to P3-S085 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A03 R-04	INH	AL	A03	map row 24; parts: P3; A10-side: P2-S081 (P2 CHECK C4 suggestion); P3 for OrderManager.update_order_status; P3-S071, P3-S074, P3-S075, P3-S103 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A03 R-06	INH	AL	A03	map row 25; parts: P2; P5; P3; A10-side: P2-S016 to P2-S021, P2-S110 (CO activation: code-effective LIMIT_TRIPLE); P5-S023; P3-S107 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A03 R-14	INH	AL	A03	map row 26; parts: P2; P3; A10-side: P2-S086, P2-S104 (same multiplicity facts as Q-24); P3-S079 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 CL-17	INH	AS	A04	map row 27; parts: P2; A10-side: P2-S024, P2-S036
+A04 OA-01	INH	AS	A04	map row 28; parts: P1; P2; A10-side: P1-S011, P1-S013, P1-S020, P1-S024; P2-S052, P2-S053
+A04 OA-04	INH	AS	A04	map row 29; parts: P2; A10-side: P2-S050, P2-S099
+A04 OA-07	INH	AS	A04	map row 30; parts: P2; A10-side: P2-S047, P2-S051, P2-S101, P2-S102
+A04 OA-08	INH	AS	A04	map row 31; parts: P2; A10-side: P2-S052
+A04 OA-16	INH	AS	A04	map row 32; parts: P2; A10-side: P2-S039
+A04 OA-17	INH	AS	A04	map row 33; parts: P2; A10-side: P2-S029, P2-S041, P2-S098
+A04 OA-22	INH	AS	A04	map row 34; parts: P2; A10-side: P2-S076, P2-S077
+A04 OA-37	INH	AS	A04	map row 35; parts: P1; P2; A10-side: P1-S051, P1-S084; P2-S097
+A04 RD-01	INH	AS	A04	map row 36; parts: P1; P2; A10-side: P1-S070, P1-S100; P2 CHECK C4 (entry pacing pointer only)
+A04 RD-28	INH	AS	A04	map row 37; parts: P2; A10-side: P2-S050
+A04 RD-34	INH	AE	A04	map row 38; parts: P1; A10-side: P1-S070, P1-S076
+A04 CS-03	INH	AS	A04	map row 39; parts: P1; P2; A10-side: P1-S011, P1-S012, P1-S013, P1-S020, P1-S024, P1-S025(d); P2-S050 to P2-S054
+A04 CS-05	INH	AS	A04	map row 40; parts: P1; P2; A10-side: P1-S003, P1-S013, P1-S014; P2-S054, P2-M04
+A04 CS-07	INH	AS	A04	map row 41; parts: P2; A10-side: P2-S050
+A04 CS-08	INH	AL	A04	map row 42; parts: P1; P2; P5; P3; A10-side: P1-S011, P1-S020, P1-S024; P2-S052, P2-S105; P5-S014, P5-S015, P5-S051; P3-S013, P3-S014, P3-S098 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 CS-10	INH	AX	A04	map row 43; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A04 CS-11	INH	AS	A04	map row 44; parts: P1; P2; A10-side: P1-S044, P1-S070, P1-S100; P2-S075, P2-S076
+A04 RL-01	INH	AS	A04	map row 45; parts: P2; A10-side: P2-S051, P2-S100
+A04 RL-02	INH	AS	A04	map row 46; parts: P1; P2; A10-side: P1-S011, P1-S012, P1-S013, P1-S020, P1-S024, P1-S080; P2-S051, P2-S053
+A04 RL-04	INH	AS	A04	map row 47; parts: P2; P5; A10-side: P2-S110
+A04 RL-16	INH	AS	A04	map row 48; parts: P2; A10-side: P2-S051 (P2 CHECK C4 suggestion: the 429 retry pacing relies on the blocking acquire); concurrency note P5-S032
+A04 MO-02	INH	AL	A04	map row 49; parts: P3; A10-side: none in P1/P2 (placer's zero-fill branch OP:1961-2015, per the A04 AUDIT); P3-S106 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 MO-03	INH	AL	A04	map row 50; parts: P3; A10-side: none in P1/P2 (OM.update_order_status COALESCE; zero-fill alert OP:1977, per the A04 AUDIT); P3-S035, P3-S105 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 MO-04	INH	AL	A04	map row 51; parts: P3; A10-side: none in P1/P2 (the OrderManager writer); P3-S011, P3-S103 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 MO-11	INH	AL	A04	map row 52; parts: P5; P2; P3; A10-side: P2-S110 (CO activation); P5-S045, P5-S049, P5-S051; P3-S017, P3-S019, P3-S107 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 MO-12	INH	AL	A04	map row 53; parts: P3; A10-side: none in P1/P2 (the fallback branch from OP:2017); P3-S062, P3-S064 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); also P3-S070 (as corrected at check) and P3-M02 (P3 CHECK C suggestion 1)
+A04 MO-13	INH	AL	A04	map row 54; parts: P3; A10-side: none in P1/P2 (partial-fill handling); P3-S065, P3-S066, P3-S067 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); also P3-S070 (as corrected at check) and P3-M02 (P3 CHECK C suggestion 1)
+A04 MO-14	INH	AL	A04	map row 55; parts: P2; P3; A10-side: P2-S077; P3-S062 (failed-cancel consequences P3-S065 to P3-S067) (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A04 MO-26	INH	AL	A04	map row 56; parts: P3; A10-side: none in P1/P2; context P5-S033, P5-S041 (pop-first in the partial handler); P3-S104 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); also P3-S070 (as corrected at check) and P3-M02 (P3 CHECK C suggestion 1)
+A04 PR-08	INH	AS	A04	map row 57; parts: P2; A10-side: P2-S089
+A04 PR-09	INH	AS	A04	map row 58; parts: P2; A10-side: P2-S086, P2-S088
+A04 PR-10	INH	AX	A04	map row 59; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A04 PR-11	INH	AX	A04	map row 60; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A04 CG-02	INH	AL	A04	map row 61; parts: P5 (A11 pointer); P3; A10-side: none in P1/P2
+A04 CG-05	INH	AX	A04	map row 62; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A04 CG-06	INH	AX	A04	map row 63; parts: P5 (A11 pointer); A10-side: none in P1/P2; P2-S061, P2-S110
+A04 CG-07	INH	AX	A04	map row 64; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A04 CG-12	INH	AX	A04	map row 65; parts: P5; A10-side: none in P1/P2
+A04 CG-26	INH	AE	A04	map row 66; parts: P1; A10-side: P1-S044, P1-S087 to P1-S091
+A05 LF-13	INH	AX	A05	map row 67; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A05 LF-17	INH	AX	A05	map row 68; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A05 IN-02	INH	AL	A05	map row 69; parts: P5 (A11 pointers); P3; A10-side: none in P1/P2; P3-S051 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A05 IN-06	INH	AX	A05	map row 70; parts: P5; A10-side: none in P1/P2
+A05 IN-07	INH	AX	A05	map row 71; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A05 IN-09	INH	AE	A05	map row 72; parts: P1; A10-side: P1-S061
+A05 IR-01	INH	AX	A05	map row 73; parts: P5; A10-side: none in P1/P2
+A05 DC-08	INH	AX	A05	map row 74; parts: P5; A10-side: none in P1/P2
+A05 DC-09	INH	AX	A05	map row 75; parts: P5; A10-side: none in P1/P2
+A05 DC-17	INH	AE	A05	map row 76; parts: P1; A10-side: P1-S002, P1-S010, P1-S104
+A05 XC-04	INH	AE	A05	map row 77; parts: P1; A10-side: P1-S070, P1-S100
+A05 XC-06	INH	AX	A05	map row 78; parts: P5; A10-side: P1-S045, P1-S096; P5-S024
+A06 WA-06	INH	AE	A06	map row 79; parts: P1; A10-side: P1-M06, P1-S049 (no signal-age check in place(); route ages bounded upstream)
+A06 WA-07	INH	AS	A06	map row 80; parts: P1; P2; A10-side: P1-S049, P1-S101; P2-S044
+A06 PQ-02	INH	AS	A06	map row 81; parts: P2; P5; A10-side: P2-S054 (RateLimitAbortedError leaves place() without failure handling)
+A06 PQ-04	INH	AE	A06	map row 82; parts: P1; A10-side: P1-S012, P1-S103
+A06 EV-02	INH	AE	A06	map row 83; parts: P1; A10-side: P1-S010, P1-S014, P1-S080
+A06 EV-05	INH	AS	A06	map row 84; parts: P1; P2; A10-side: P1-S012, P1-M01, P1-S079, P1-S080 (P1 CHECK C3: S054 and S059 are single-release contrast cases); P2-S069, P2-S072
+A06 EV-07	INH	AS	A06	map row 85; parts: P1; P2; A10-side: P1-S063 (link_signal_trade); P2-S143
+A06 EV-12	INH	AS	A06	map row 86; parts: P1; P2; A10-side: P1-S012, P1-S013; P2-S051, P2-S053
+A06 EV-18	INH	AE	A06	map row 87; parts: P1; A10-side: P1-S009, P1-S010, P1-S011, P1-S014
+A06 ET-01	INH	AS	A06	map row 88; parts: P1; P2; A10-side: P1-S009, P1-S018, P1-S022; P2-S054, P2-S067 (P2 CHECK C4 added)
+A06 ET-07	INH	AS	A06	map row 89; parts: P1; P2; A10-side: P1-S001, P1-S002; P2-S067 (runtime part UNKNOWN / NOT ESTABLISHED)
+A06 ET-12	INH	AE	A06	map row 90; parts: P1; A10-side: P1-S009, P1-S018, P1-S022
+A07 EG-24	INH	AE	A07	map row 91; parts: P1; A10-side: P1-S016 to P1-S020
+A07 RP-01	INH	AE	A07	map row 92; parts: P1; A10-side: P1-S012, P1-S103
+A07 RP-09	INH	AL	A07	map row 93; parts: P1; P3 carve-out addendum (post-fill side); A10-side: P1-S007, P1-S068; P3A-S013 to P3A-S016 (post-fill side; addendum section 7) (corrected at check: P5 CHECK A, P5-S054 row 93; C3)
+A07 RP-16	INH	AL	A07	map row 94; parts: P3 carve-out addendum; A10-side: P3A-S013, P3A-S014, P3A-S016, P3A-S018 (the post-fill clamp calls' precondition and argument lists: no margin argument is passed, so the function's default applies; A09 owns the constant)
+A07 XS-17	INH	AS	A07	map row 95; parts: P2; A10-side: P2-M05, P2-S070 (the placer's MIS-block recording)
+A07 XS-19	INH	AL	A07	map row 96; parts: P1; P2; P3; A10-side: P1-S055, P1-S099; P2-S017, P2-S018; P3-S029, P3-S052, P3-S100(d) (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A07 XS-21	INH	AE	A07	map row 97; parts: P1; A10-side: P1-S046, P1-S094
+A08 VO-04	INH	AS	A08	map row 98; parts: P1; P2; A10-side: P1-S104; P2-S052
+A08 VO-12	INH	AL	A08	map row 99; parts: P3; P2; A10-side: P2-S068 to P2-S073 (failure-route trade row); P3 for fill columns (record_entry_fill); P3-S036, P3-S063, P3-S077 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A08 RT-19	INH	AS	A08	map row 100; parts: P1; P2; A10-side: P1-S049, P1-S101; P2-S044
+A08 RT-32	INH	AS	A08	map row 101; parts: P1; P2; A10-side: P1-S022, P1-S023; P2-S039, P2-S042, P2-S088
+A09 PD-02	INH	AL	A09	map row 102; parts: P3 carve-out addendum; P5 (A11 pointer); A10-side: P3A-S014, P3A-S016, P3A-S018 (the clamp calls LIM:324-327, 346-349, 560-563 pass no tick argument)
+A09 PD-05	INH	AX	A09	map row 103; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A09 PD-06	INH	AL	A09	map row 104; parts: P3 carve-out addendum; A10-side: EXCLUDED (P3 carve-out addendum); P3A-S013 to P3A-S019 (the addendum's section 7; added at assembly, P5 CHECK C3 and P5-S060 verdict)
+A09 PD-07	INH	AL	A09	map row 105; parts: P3 carve-out addendum; A10-side: EXCLUDED (P3 carve-out addendum); P3A-S013 to P3A-S019 (the addendum's section 7; added at assembly, P5 CHECK C3 and P5-S060 verdict)
+A09 PD-09	INH	AE	A09	map row 106; parts: P1; A10-side: P1-S053
+A09 PD-10	INH	AL	A09	map row 107; parts: P1; P3; P3 carve-out addendum; A10-side: P1-S007, P1-S019, P1-S023, P1-S052 (signal-time side); fill-time calc_tgt_price side: EXCLUDED (P3 carve-out addendum); P3-S053 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5); P3A-S004 to P3A-S012 (the addendum's section 7; added at assembly, P5 CHECK C3 and 
+A09 PD-11	INH	AE	A09	map row 108; parts: P1; A10-side: P1-S007, P1-S019
+A09 PD-12	INH	AE	A09	map row 109; parts: P1; A10-side: P1-S022
+A09 PD-13	INH	AS	A09	map row 110; parts: P1; P2; A10-side: P1-S051, P1-S084; P2-S097
+A09 PD-14	INH	AS	A09	map row 111; parts: P1; P2; A10-side: P1-S049, P1-S101; P2-S044
+A09 PD-18	INH	AE	A09	map row 112; parts: P1; A10-side: P1-S031
+A09 PD-25	INH	AE	A09	map row 113; parts: P1; A10-side: P1-S018, P1-S019
+A09 PD-27	INH	AE	A09	map row 114; parts: P1; A10-side: P1-S022
+A09 PD-31	INH	AE	A09	map row 115; parts: P1; A10-side: P1-S053
+A09 PS-01	INH	AX	A09	map row 116; parts: P5; A10-side: none in P1/P2
+A09 PS-06	INH	AS	A09	map row 117; parts: P2; A10-side: P2-S082 (sizing columns written by create_trade; ten per P2 CHECK D1)
+A09 PS-09	INH	AE	A09	map row 118; parts: P1; A10-side: P1-S050 (added by P1 CHECK C1), P1-S056, P1-S071, P1-S072, P1-S074
+A09 RE-03	INH	AS	A09	map row 119; parts: P2; A10-side: P2-S091
+A09 RE-07	INH	AE	A09	map row 120; parts: P1; A10-side: P1-S056 (margin_reserved = required_margin, unbuffered), P1 section 4.7
+A09 RE-10	INH	AS	A09	map row 121; parts: P1; P2; A10-side: P1-S079 (final status per decline); P2-S068 to P2-S073
+A09 RE-12	INH	AE	A09	map row 122; parts: P1; A10-side: P1-S061
+A09 RE-28	INH	AL	A09	map row 123; parts: P3; A10-side: none in P1/P2 (commit-then-record order at fill and partial fill)
+A09 RE-30	INH	AE	A09	map row 124; parts: P1; A10-side: P1-S061
+A09 FL-01	INH	AE	A09	map row 125; parts: P1; A10-side: P1-S072
+A09 FL-02	INH	AL	A09	map row 126; parts: P1; P3; A10-side: P1-S072 to P1-S074; P3-S041 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A09 FL-06	INH	AL	A09	map row 127; parts: P3; A10-side: none in P1/P2; context P5-S041 (get-then-pop in the dispatcher); P3-S043, P3-S044, P3-S045 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A09 FL-07	INH	AL	A09	map row 128; parts: P1; P3; A10-side: P1-S050, P1-S072; P3-S026, P3-S044 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A09 FL-09	INH	AX	A09	map row 129; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A09 FL-10	INH	AL	A09	map row 130; parts: P3; A10-side: none in P1/P2; P5-S002 (record before handoff)
+A09 FL-11	INH	AE	A09	map row 131; parts: P1; A10-side: P1-S072 (corrected; the OP:1272 comment as intent source); P1 section 4.14 (the OP:1272 comment lies in the drift block, OP:1194-1289)
+A09 FL-16	INH	AL	A09	map row 132; parts: P3; A10-side: none in P1/P2 (fill recorded after a failed commit)
+A09 FL-19	INH	AE	A09	map row 133; parts: P1; A10-side: P1-S072, P1-S101
+A09 FL-25	INH	AE	A09	map row 134; parts: P1; A10-side: P1-S072, P1-S073
+A09 FL-27	INH	AX	A09	map row 135; parts: P5 (A11 pointer); A10-side: none in P1/P2
+A09 LR-05	INH	AL	A09	map row 136; parts: P3; A10-side: none in P1/P2 (fill recorded after a failed commit); P3-S044, P3-S057, P3-S077 (added at assembly from P3-S108, P3 section 11.2, confirmed at P3 CHECK C; P5 CHECK C5)
+A09 LR-07	INH	AS	A09	map row 137; parts: P2; A10-side: P2-S086
+A09 LR-22	INH	AE	A09	map row 138; parts: P1; A10-side: P1-S011
+A09 GA-02	INH	AL	A09	map row 139; parts: P2; P3; A10-side: P2-S143 (trades status UPDATE sets updated_at, OM:714); P3 for record_entry_fill's updated_at (OM:417)
+A09 XC-01	INH	AE	A09	map row 140; parts: P1; A10-side: P1-S098

@@ -111,8 +111,40 @@ OM = orders/order_manager.py. Every cited line was opened at baseline 970aabf. "
 | P1-S097 | CONFIRMED | Readers: main.py:3632-3633 (allocator) and main.py:3423 (`_v2_on` from sr_detector.wait_for_retest_enabled). |
 | P1-S098 | CONFIRMED | SP:1453/2257/2556, 1034-1035, 2104, 2435, 1459/2265/2560, 1910-1946, 1082. |
 | P1-S099 | CONFIRMED | strategies/schema.py:60, 161-166; 16 files, 13 CO_PLUS_TGT / 3 LIMIT_TRIPLE (grep of config/strategies/*.yaml); no strategy-attribute reader (git grep). |
+| P1-S100 | CONFIRMED | OP:1108, 1202, 4051, 4054, 4078, 4081. |
+| P1-S101 | CONFIRMED | OP:4057-4058; INTERPRETATION label correct. |
+| P1-S102 | CONFIRMED | OP:1111, 1124, 1128, 388, 4097-4098, 1204, 1209, 740, 744, 352. |
+| P1-S103 | CONFIRMED | SP:1489, 1520, 1521. |
+| P1-S104 | CONFIRMED | Line pairs verified on all three routes. |
+| P1-S105 | CORRECTED (3 lines) | See section C: A09 PS-09 must also cite P1-S050 (the FIX-025 gate-path raise of a BUY entry up to the buffer above the sized/reserved price is part of PS-09's own finding); A01 B-36's A10 side is the caller's `now` argument (OP:1077 passes now_ist(), imported OP:236), not the holiday rule; A06 EV-05 should cite P1-S012 (re-queue release) and the double-release paths, while P1-S054/S059 are single-release paths. All other 54 lines: ID, owner topic and cited A10-side facts confirmed. |
+| P1-S106 | CONFIRMED | 83 IDs; all in direction Rev 1 section 5 under the stated topics; none overlaps 7.2. |
+| P1-S107 | CONFIRMED | Recomputed: 57 + 83 = 140, no duplicates, no ID outside the direction list (direction: A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39). |
+| P1-S108 | CONFIRMED | Correct UNKNOWN label. |
+| P1-S109 | CONFIRMED | SP:2236-2240, 2539-2542. |
+| P1-S110 | CONFIRMED | |
+| P1-S111 | CONFIRMED | |
+| P1-S112 | CONFIRMED | Add the FIX-069 re-queue path (P1-M01) to the paths named. The two-call fact itself is code-established (D1); only the runtime occurrence and effect are UNKNOWN. |
+| P1-S113 | CONFIRMED | Eight = R:R gate + seven handler paths. |
+| P1-S114 | CORRECTED | "link-path-before-handler" names no real case: a link_signal_trade failure always calls the handler (OP:1029-1033). The single-release cases (caller only) are the R:R gate, required_margin raising and create_trade raising; the two-release cases are the seven handler paths plus the post-submit BrokerError paths, including FIX-069 re-queue (P1-M01). See D1. |
+| P1-S115 | CONFIRMED | |
+| P1-S116 | CONFIRMED | |
+| P1-S117 | CORRECTED (wording) | The drift check (quote, drift_pct, log) runs whenever the adapter is set (OP:1198-1221); only the top-up and the entry replacement need additional_margin > 0 (OP:1228). Rest confirmed (D6). |
+| P1-S118 | CONFIRMED | |
+| P1-S119 | CONFIRMED | |
+| P1-S120 | CONFIRMED | |
+| P1-S121 | CONFIRMED | Add: a DB-level prior-state check (schema.sql:291-300) exists for terminal states (P1-M02). |
+| P1-S122 | CONFIRMED | Add: the ORDER REJECTED alerts sent through _handle_placement_failure (OP:4425-4437) on six of the seven pre-submit declines; the OP-A-3 comment's stale line references "~:944" and "~:959" (OP:1321, 1331). |
+| P1-S123 | CONFIRMED | OP:734-743 (no lock). |
+| P1-S124 | CONFIRMED | |
+| P1-S125 | CONFIRMED | |
+| P1-S126 | CONFIRMED | |
+| P1-S127 | CONFIRMED | OP:620-624, 652. |
+| P1-S128 | CONFIRMED | OP:657-659, 757-771; SP:1464-1484. |
+| P1-S129 | CONFIRMED | SP:1389, 2206, 2519; 1479, 1491, 1535, 2277, 2285, 2572, 2580. |
+| P1-S130 | CONFIRMED | OP:773-839; main.py:3955. |
+| P1-S131 | CONFIRMED | |
 
-STATUS: IN PROGRESS, continues at P1-S100
+STATUS: COMPLETE (131 statements)
 
 ## Section B — MISSED items
 STATUS: IN PROGRESS

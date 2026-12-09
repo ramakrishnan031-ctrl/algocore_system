@@ -66,6 +66,8 @@ is to be recorded as D-50 with the AUDIT commit. You assemble; you decide nothin
 - Count each finding once: AE-12 holds the liquidity and drift wiring half of A10-AP-04 (AX counts only the rest); AS-11 (iii)
   holds the "Smart TGT monitoring: ACTIVE" alert text; AE-08 holds the update_order_status / record_entry_fill method facts (AL
   cites it). Where two parts still count the same finding, mark both "(CONFLICT — reported to Claude)".
+- The eleven D-49 items: ten are disposed in part AX, A04 CG-02 in part AL (manifest allocation); sections 1 and 2 state this
+  split (the plan's "incl. the eleven D-49 items" for AX was inexact; corrected by Claude during the work).
 - Contested or undecided points the checks leave to Claude (e.g. AE-16's KNOWN DEFECT reading and AE-M01; AS-08 (i) condition
   (b); A04 CL-17's count; RD-01's A10 side): carry the writer's text with the check's correction and add "(OPEN POINT — for
   Claude)"; never decide.

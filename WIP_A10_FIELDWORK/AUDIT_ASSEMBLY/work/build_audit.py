@@ -374,8 +374,8 @@ with open(OUT, "w", encoding="utf-8") as f:
             if v["part"] != p or v["res"] not in ("ISSUE", "UNKNOWN"): continue
             first = re.split(r"(?<=\.)\s", v["rt"], maxsplit=1)[0]
             marks = []
-            if "OPEN POINT — for Claude" in v["block"] or "OPEN POINT — for Claude" in v["head"]: marks.append("OPEN POINT — for Claude")
-            if "CONFLICT — reported to Claude" in v["block"]: marks.append("CONFLICT — reported to Claude")
+            if "OPEN POINT — for Claude" in v["block"] and "OPEN POINT — for Claude" not in v["head"]: marks.append("OPEN POINT — for Claude")
+            if "CONFLICT — reported to Claude" in v["block"] and "CONFLICT — reported to Claude" not in v["head"]: marks.append("CONFLICT — reported to Claude")
             mk = (" (" + "; ".join(marks) + ")") if marks else ""
             w(f"- **{rid}** — {first}{mk} — {strip_corr(v['head'])}")
         w()

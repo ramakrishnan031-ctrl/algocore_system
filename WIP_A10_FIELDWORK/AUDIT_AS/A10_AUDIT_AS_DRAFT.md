@@ -73,7 +73,7 @@ A09 AUDIT's readings of (b) and (c).
   "discarded at :949 (X6)"); AUD05 L632 to L639 ("ADJUDICATION — SETTLED: every live entry executes LIMIT_TRIPLE; the YAML
   `order_protocol` field is dead config"), L668 ("[HIGH] Config-vs-execution divergence on the protocol axis"), L696 ("Either
   delete `order_protocol` from YAMLs (single source: code) or wire it through place() behind a preflight check — the half-state
-  is the risk"); IA26 L1260 to L1268 (re-measured: the default "decides every trade"; "the YAML `order_protocol` field ... remains
+  is the risk"); IA26 L1253 to L1260 (re-measured: the default "decides every trade"; "the YAML `order_protocol` field ... remains
   dead config"). No project record (Decision Register, Open Issues Register) states Rama's intent on the protocol (search of
   `doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/` for `order_protocol` and `LIMIT_TRIPLE`; only A02 T-09's and A04 OA-22's own
   texts mention it).

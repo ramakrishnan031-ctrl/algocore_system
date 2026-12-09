@@ -3,6 +3,7 @@
 Draft checked: /home/claude/a10_fieldwork/P1/A10_P1_ENTRY_HANDOFF_AND_CONSTRUCTION_DRAFT.md
 Draft SHA-256 at start: 696fd17292cd6ddeeda1f02a84642bb9aea88ca66f2dea918255b501b0c52878
 Check started: 09-Dec-2026 12:58 IST
+Check status: COMPLETE
 Baselines: legacy trading-system-prod-snapshot @ 970aabf3c78d777d9d34549e021f7c8e756c7bdb (static reading only);
 algocore_system main @ ac941714a5b32bc8b991731e3c9097c69e6ce814.
 
@@ -147,13 +148,128 @@ OM = orders/order_manager.py. Every cited line was opened at baseline 970aabf. "
 STATUS: COMPLETE (131 statements)
 
 ## Section B — MISSED items
-STATUS: IN PROGRESS
+Each item is in P1 scope (writer brief items 1, 4, 6, 7 or direction questions 5, 15, 17, 20) and absent from the draft. Labels as they
+would be written in the STUDY; no ISSUE/MATCH classification.
 
-## Section C — inherited-item check
-STATUS: IN PROGRESS
+- P1-M01 FACT (route 1, FIX-069 re-queue after a placer-side release): place()'s submit loop catches a client-side BrokerRateLimitError
+  in its generic `except BrokerError` branch (OP:1466-1475: _handle_placement_failure -> trade status FAILED, OP:4448, and
+  fund_manager.release, OP:4452; then re-raise), because BrokerRateLimitError is neither OrderRejectedError, BrokerRateLimit429Error nor
+  BrokerTimeoutError (core/exceptions.py:166, 243, 261, 215). All pre-submit quote reads swallow exceptions (_fetch_ltp OP:4059-4064,
+  drift try OP:1277-1289, _check_liquidity OP:4147-4151), so in OP:871-1344 a BrokerRateLimitError can reach the caller only from
+  engine.execute. The caller's re-queue branch then releases the same reservation_id a second time ("requeued_transient_error",
+  SP:1522-1524), or, when retry_count >= 3 or the queue is full, the outer handler releases it (SP:1239-1243). The re-queued signal
+  re-runs from _process_one and, if it reaches place() again, creates a new trades row and a new reservation; link_signal_trade
+  overwrites signals.trade_id (OM:718-723). INTERPRETATION: the comment's "re-queuing for retry is idempotent" (SP:1487-1488) holds
+  for broker orders but the first attempt leaves a FAILED trades row. Routes 2 and 3 have no re-queue (P1-S020, S024).
+- P1-M02 FACT (DB guards on entry-stage trade statuses; A03 owns the schema): trades.status CHECK with `OR status GLOB 'REJECTED*'`
+  (core/schema.sql:158-161) and trigger trg_trades_terminal_status_guard (schema.sql:291-300) that aborts any status change away from
+  CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED*. The pre-submit transitions written by A10 (PENDING_FILL -> PENDING, OP:1065;
+  -> FAILED / REJECTED / REJECTED_PRICE_DRIFT / CANCELLED via _handle_placement_failure, OP:4448) all start from a non-terminal state.
+  The OP:1330-1332 comment relies on this guard. Production schema version: UNKNOWN / NOT ESTABLISHED.
+- P1-M03 FACT (call-site consequences of the seven handler calls; P2 owns the body): six of the seven pre-submit handler calls send a
+  notifier "ORDER REJECTED — <symbol>" WARNING (OP:4425-4437; the slippage call passes suppress_alert=True, OP:1190). The calls at
+  OP:1030 (link failure) and OP:1254 (price drift) pass no symbol, so the alert title reads "unknown" (OP:4429) and the MIS-blocklist
+  record, which requires a symbol (OP:4462), is skipped. Pointer for P2; relevant to P1-S079 and to the "does not send Telegram alerts"
+  intent line (P1-S027, S122).
+- P1-M04 FACT (wiring gap the writer left open, P1-S047): main.py:3588 passes `order_placer=order_placer` into SignalProcessor(...)
+  (construction starts main.py:3575); SP:211 stores it as self._placer. The same placer object is also passed to TGTRetryManager
+  (main.py:3143-3146; A11 pointer).
+- P1-M05 FACT (pre-call reject between reservation and place() on route 1): _derive_target (SP:1368) can raise _PipelineReject
+  (REJECTED_NO_ATR_DATA SP:1915-1918, UNKNOWN_TGT_METHOD SP:1938-1941, TGT_DISTANCE_TOO_SMALL SP:1946-1951) after fm.reserve; the outer
+  handler writes status "REJECTED_<check>" (SP:1201; for the ATR case the stored status is "REJECTED_REJECTED_NO_ATR_DATA") and releases
+  the reservation (SP:1213-1217). On route 3 the same call (SP:2467) precedes the reservation, so nothing is released. A06/A09 own
+  the method; this is the caller-side path to place().
+- P1-M06 FACT (staleness on the resume routes, direction question 5): route 3 deliberately skips the 60 s expiry (docstring SP:2377-2378,
+  comment SP:2396); route 2 has no age/expiry check in SP:2034-2093; place() has none (P1-S049). Signal age at placement on these routes
+  is therefore bounded only by the gate/retest components (A07/A08) and the EOD cut-off (OP:1076-1097).
+- P1-M07 FACT (locks, direction question 20): place() takes no lock in OP:871-1344 (no `with self._...` or lock use in that range);
+  it is entered concurrently from the dispatcher thread pool (SP:390, 397), the two-worker gate-release pool (main.py:865-867), the
+  RetestMonitor poll thread (retest_monitor.py:189) and the allocator worker (main.py:3644). Atomicity of the caller's approve+reserve is
+  provided by fm.portfolio_lock on the caller side (SP:1307, 2138, 2474), which is released before place() is called. Runtime
+  interleavings: UNKNOWN / NOT ESTABLISHED.
+
+STATUS: COMPLETE (7 MISSED items)
+
+## Section C — inherited-item check (against direction Revision 1, section 5)
+Method: the 140 IDs were parsed from direction Rev 1 section 5 with their owner topics and compared with draft 7.2 (57) and 7.3 (83).
+Result: 57 + 83 = 140; every ID exists in the direction under the stated topic; no ID appears in both lists; no draft ID is outside
+the direction list. Subjects of the 41 entered items were checked against the Audit Findings Register one-line findings at ac94171; the
+16 not-entered items (MATCH / records observations) against the direction rows. No reclassification made.
+
+A10-side facts cited in 7.2: confirmed for 54 lines; three corrections:
+1. A09 PS-09: the register finding includes "on the gate path the placer may place a BUY up to Rs 2.00 above the sized and reserved
+   price" (FIX-025). Add P1-S050 (OP:907-914; buffer main.py:3074, committed 2.0) to the cited statements; the existing citations
+   (S056, S071, S072, S074) are correct.
+2. A01 B-36: the A01 AUDIT's handoff row for A10 (A01_AUDIT_2026-11-05.md L2193) asks the callers to confirm "that their `now`
+   arguments stay IST" (the MATCH part). The A10-side fact is: the only MarketWindows call in OrderPlacer (OP:1077) passes now_ist()
+   (core.time_authority, imported OP:236); no other _market_windows use in orders/order_placer.py (grep: OP:665, 1076-1089). The holiday
+   rule of P1-S066 may stay as context but is not the handed-off point. (MarketWindows.next_trading_day's 30-day cap, B-36's ISSUE part,
+   is not reached by A10's call.)
+3. A06 EV-05: the register finding names "after a BrokerError from place() (including a client-side limit that FIX-069 re-queues)".
+   Cite P1-S012 and P1-M01, and the seven handler paths (P1-S079, S080); P1-S054 and P1-S059 are single-release paths and do not
+   evidence a second release (they may stay as the contrast case).
+
+Edge cases requested by the writer:
+- B-36: in P1 scope (the EOD cut-off call is pre-submit, OP:1076-1097); A10 side as corrected in point 2.
+- L-14: in P1 scope. The A02 finding lists the free-key maps, among them the slippage overrides (config_loader.py:1732-1734). The A10
+  consumer is resolve_slippage_fraction (P1-S029: an unmatched key is silently skipped) and the startup warner (P1-S030). The `tiers`
+  map named in L-14 (config_loader.py L2271, SlippageTierConfig at L2264) is a different model from entry_gate.slippage_control.tiers
+  (list[SlippageTier], config_loader.py:1769), so P1-S090's tiers are not L-14's `tiers`. Mapping S029, S030, S090 acceptable; S090
+  only for the overrides part.
+- PS-09: in P1 scope for the placement side (FIX-025 and the drift top-up); the sizing/reservation side stays A09's. Add P1-S050 as in
+  point 1.
+
+STATUS: COMPLETE
 
 ## Section D — writer's open points
-STATUS: IN PROGRESS
+D1. "Possible double release" — verdict: CONFIRMED in part, CORRECTED in part. Verified from the code path by path (A09 owns release
+semantics; call-site facts only):
+- Two release calls (placer OP:4452, then caller): link_signal_trade failure (OP:1030), OP-LM1 (OP:1055), EOD (OP:1092), slippage
+  (OP:1186), drift (OP:1254), liquidity (OP:1300), pre-submit kill switch (OP:1340). In each, place() raises OrderRejectedError, SP:1461 /
+  2267 / 2563 is not reached, the caller still holds the id (route 1 copies it back, SP:1188-1191) and releases it in the outer handler
+  (SP:1239-1243, 1684-1688, 2346-2348, 2621-2623). Same for post-submit BrokerErrors handled at OP:1391-1402, 1416-1419, 1472-1475 (P2),
+  and for the FIX-069 re-queue (P1-M01: SP:1522-1524 or SP:1239-1243).
+- One release call (caller only): R:R gate (OP:955), required_margin raising (OP:971), create_trade raising (OP:996), and any non-Broker
+  exception escaping engine.execute (not caught by OP:1358-1475; P2). P1-S054 and P1-S059 belong here, not among the double releases.
+- No release by either: BrokerTimeoutError (OP:1433-1465 keeps it; callers set the id to None, SP:1483, 2281, 2576).
+- Release reasons differ: placer "placement_failed: <exc>" (OP:4452); caller "placement_failed" (SP:1241) or
+  "requeued_transient_error" (SP:1523). Both sites ignore the boolean return value and log any exception (OP:4451-4454; SP:1240-1243).
+- A09 pointer only: FundManager.release's docstring and its first lines say an unknown or already released id returns False
+  ("Idempotent", capital/fund_manager.py:643, 651-653). Effect at runtime: UNKNOWN / NOT ESTABLISHED (P1-S112 stands).
+D2. GLOB clause — verdict: CORRECTED. Actual clause: core/schema.sql:161 `OR status GLOB 'REJECTED*'`, inside the CHECK at L158-161
+  (comment L152-154). See P1-S079 row and P1-M02 (terminal-status trigger L291-300).
+D3. Partition — verdict: CONFIRMED (140 = 57 + 83, no overlap, all IDs and owners match direction Rev 1). Three mapping corrections and
+  the edge-case views are in section C.
+D4. Dormancy values — verdict: CONFIRMED. Committed `portfolio_allocator.allocator_mode: "shadow"` (config/system_config.yaml:565) and
+  `sr_detector.wait_for_retest_enabled: false` (yaml:529); production values are labelled UNKNOWN / NOT ESTABLISHED in P1-S006, S021,
+  S108, S109. Additional fact for S021: at the committed value no RetestMonitor is constructed (main.py:3423, 3769), so
+  continue_from_retest has no wired caller; the allocator is constructed in shadow mode (main.py:3633) and only observes (SP:1161-1168).
+D5. liquidity_check_enabled not passed — verdict: CONFIRMED. main.py:3061-3087 passes no liquidity_check_enabled,
+  liquidity_max_spread_pct, liquidity_min_depth_qty, price_drift_threshold, rr_ratio, default_order_protocol or breakeven_manager;
+  constructor defaults False / 0.5 / 500 / 0.005 / 2.0 / "LIMIT_TRIPLE" / None (OP:571-572, 577, 585, 589-591); _check_liquidity returns
+  (True, "") at OP:4075-4076. Committed entry_gate.liquidity_check_enabled true (yaml:658); schema default True (config_loader.py:1807);
+  no non-test reader (git grep, section A row S046).
+D6. Order of operations for the drift replacement — verdict: CONFIRMED. Line by line: FIX-025 adjustment OP:906-914 -> target fallback
+  OP:934-935 -> R:R gate OP:938-958 -> direction/risk_amount OP:964-965 -> margin_reserved OP:971-973 -> band/fraction OP:983-991 ->
+  create_trade with entry_target_price, sl_initial, tgt_initial, margin_reserved, risk_amount, qty OP:996-1015 -> link OP:1028 -> OP-LM1
+  OP:1050 -> PENDING OP:1065 -> EOD OP:1076 -> slippage guard OP:1103-1192 (uses trigger and sl_price, not entry) -> original_entry_price
+  OP:1197 -> drift quote/compare OP:1202-1209 -> top-up OP:1230 -> `entry_price = current_ltp` OP:1261 -> liquidity OP:1293 (does not use
+  entry_price) -> kill-switch re-check OP:1335 -> execute OP:1345 with the replaced entry and the unchanged sl_price, tgt_price, qty.
+  Qty and the reservation were fixed earlier by the caller (SP:1112-1121 / 1328-1331; SP:2107-2117 / 2158-2161; SP:2455-2459 /
+  2491-2493). No write updates the trade row's entry_target_price afterwards (OP:1262-1344).
+
+STATUS: COMPLETE
 
 ## Section E — summary counts
-STATUS: IN PROGRESS
+- Statements checked: 131 (P1-S001 to P1-S131).
+- CONFIRMED: 123 (several with minor line or wording notes that do not change the fact: S004, S034, S039, S067 and others noted).
+- CORRECTED: 8 — S064 (line, minor), S072 (label: one clause is INTERPRETATION), S079 (GLOB clause found), S086 (line, minor),
+  S091 (schema default exists), S105 (three mapping lines), S114 (case list), S117 (wording).
+- NOT SUPPORTED: 0.  OUT OF SCOPE: 0 (Q1 (b), B1, B2 and the A03/A04/A09/A13 boundaries were respected; exit-side items are pointers only).
+- MISSED: 7 (P1-M01 to P1-M07).
+- Inherited items: 140 = 57 + 83, no overlap; 3 mapping corrections (PS-09, B-36, EV-05).
+- Writer's open points: D1 confirmed in part / corrected in part; D2 corrected; D3-D6 confirmed.
+- Security: no identifier, path, account or credential value written; no legacy file run or imported; no endpoint contacted. The legacy
+  AGENTS.md met during reading was treated as a legacy document, not as instructions.
+
+STATUS: COMPLETE

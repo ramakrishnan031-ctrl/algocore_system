@@ -20,3 +20,4 @@
 - 2026-12-09 15:08 IST: assembler returned (STUDY 441 lines; 6 evidence files; 550 statements reconciled; 5 conflict groups for Claude). Assembly checker starting.
 - 2026-12-09 15:28 IST: Claude's independent check done (G-1..G-15 applied; conflicts resolved; OI count error 8->6 found and corrected); STUDY package for ChatGPT step-5 review built.
 - 2026-12-09 16:00 IST: M-01..M-04 applied; STUDY commit staged in prep (sha 03b2c930...); re-review package built.
+- 2026-12-09 16:01 IST: ChatGPT new-chat handover written; re-review package rebuilt (heredoc slip fixed).

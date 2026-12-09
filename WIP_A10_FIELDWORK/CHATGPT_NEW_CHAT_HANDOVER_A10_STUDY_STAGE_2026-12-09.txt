@@ -1,0 +1,84 @@
+CHATGPT NEW-CHAT HANDOVER — A10 STUDY STAGE (Trading_System-v2_redesign / algocore_system)
+Prepared by Claude: 09-Dec-2026, 16:01 IST, at Rama's request, because the previous ChatGPT chat reached its length limit.
+For: the new ChatGPT chat in the same ChatGPT project. Where this note and the foundation documents differ, the documents govern.
+
+1. YOUR ROLE (Document 03; Document 04)
+- ChatGPT coordinates and reviews: writes investigation directions; reviews every file and every exact diff; verifies every pushed
+  commit; writes Rama's plain-English decision guides (answer options BLANK; any "suggestion" is a future-system consideration
+  only, never a preselected answer). Claude is the fieldworker and file preparer. Rama decides everything and gives ONE explicit
+  approval per GitHub commit, after your PASS on the exact staged diff.
+- Phase 1 = legacy study and audit only (no legacy repair, no V2 design). Legacy system: trading-system-prod-snapshot at
+  970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21), DEAD / REFERENCE ONLY. Every other repository except algocore_system is ignored
+  (D-12). Live-only: no paper mode, no parity steps.
+- Labels: FACT, UNKNOWN / NOT ESTABLISHED, INTERPRETATION, HISTORICAL, KNOWN DEFECT, OPEN QUESTION; OPEN FOR RAMA. Runtime behaviour
+  without surviving evidence is UNKNOWN / NOT ESTABLISHED (Document 06, 4.2). Prompts, reviews and handovers are never committed
+  (D-17). Your outputs to Claude are .txt files; Rama relays them.
+
+2. WHERE THE PROJECT STANDS (verify against your Sources and GitHub)
+- A01 to A09 CLOSED (A09: D-47, approval commit 3d46edb, closure 62d3e5e).
+- A10 "Order creation, placement and entry protocols" OPEN: IN PROGRESS. Opening commit ac941714a5b32bc8b991731e3c9097c69e6ce814
+  (verified by you): Topic Completion Register entry A10 and D-48. main = ac94171.
+- D-48 (approved): the 140 inherited items (A10 owner rows of the approved A01-A09 records: A01 7, A02 9, A03 10, A04 40, A05 12,
+  A06 12, A07 7, A08 4, A09 39); B1 (A04 keeps broker/order_monitor.py; A10 studies only the entry-side consequences of cancelling
+  an unfilled entry); B2 (exit work in orders/order_placer.py -> A11 pointers; square-off/reconciliation -> A12 pointers); the
+  helper-pair method; Claude Opus 5.5 high.
+- Rama's STUDY-stage decisions of 09-Dec-2026 (to be recorded as D-49 in the STUDY commit; D-49 is not yet in GitHub):
+  (Q1 (b)) all protective stop-loss/target placement, including the first after an entry fill, is A11's; A10 records only the
+  handoff point. (Carve-out (ii)) D-44 P4 unchanged; A10 records only caller-side facts at the seven calls of
+  clamp_exit_into_band (order_protocol_limit.py L324, L346, L560) and calc_tgt_price (order_placer.py L2872, L3166, L3565, L2715).
+  (Eleven items) A05 IN-07; A04 CS-10, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07; A09 PD-05, FL-09, FL-27: "A11 pointers,
+  explained"; owner rows unchanged; the carve-out not extended. (Assembly) D-45's method applied to A10 (one helper assembles, a
+  second checks, Claude checks independently); Rama: "(b) — D-45 method; approve D-49 wording. & Confirmed as written."
+- STUDY fieldwork DONE: parts P1, P2, P3 (+ Claude's carve-out addendum P3A) and P5, each written and checked statement by
+  statement: 522 statements + 28 added at check = 550; assembled into A10_STUDY_2026-12-09.md + six evidence files; assembly
+  checked; Claude's independent check done.
+- Your step-5 review of 09-Dec-2026 (the last act of the previous chat): REVISE, findings M-01 to M-04 (two stale 8-vs-6 counts in
+  evidence file 5; the conflict history of map rows 94/102; P3A-S013 narrowed to the carve-out), plus the Topic Completion Register
+  correction (see 4).
+
+3. WHAT IS WAITING FOR YOU NOW (the first task of this chat)
+File from Claude: A10_STUDY_REV1_AND_COMMIT_DIFF_FOR_CHATGPT_2026-12-09.txt (Part 1: the corrections M-01 to M-04; Part 2: the
+proposed STUDY commit; Part 3: the readable word diff of the two registers; Part 4: the STUDY and six evidence files as they would
+be committed) and A10_STUDY_COMMIT_STAGED.diff (exact staged diff; SHA-256
+03b2c930413cef4bc0b0f614ac8523d286ea2ff586c668cd4fc5521a334e374a; parent ac94171; 9 files, 5060 insertions, 6 deletions).
+Please: (1) re-review the STUDY Revision 1 at step 5 (Document 04, section 4); (2) review the exact commit diff (the topic folder
+A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS with the STUDY and six evidence files as DRAFT; Topic Completion Register
+Hundred-and-fifteenth version; D-49 in final form, APPROVED on Rama's approval of this commit). Return PASS or the exact points.
+After your PASS: Claude asks Rama for one approval, commits, pushes and sends the post-push report for your verification.
+
+4. CLAUDE'S REPORTED ERROR (already corrected in the package; please confirm)
+At the A10 opening, Claude's script listed 8 Open Issues Register entries mentioning A10 outside the Owner field; the correct number
+is 6 (A04-37, A09-09, A09-23, A09-39, A09-44, A09-65). A03-51 and A08-36 contain no "A10" text (wrong block boundary). The wrong
+list is in direction Revision 1 (working file) and in the committed Topic Completion Register A10 "Open issues" field; the STUDY
+commit corrects that field with a revision note. In A09-09, "A10" is also a batch item label.
+
+5. NEXT STEPS AFTER THE STUDY COMMIT
+- Sources refresh (Claude provides): A10_STUDY_AND_EVIDENCE_AT_<sha>.txt replaces A09_STUDY_AND_EVIDENCE_AT_62d3e5e.txt; the
+  changed registers TOPIC_COMPLETION_REGISTER_AT_<sha>.md and DECISION_REGISTER_AT_<sha>.md replace the _AT_ac94171 copies.
+- AUDIT (step 6): you may issue an A10 AUDIT direction or review Claude's AUDIT part plan; the method follows D-48/D-49 (helper
+  pairs; D-46 applied D-45 to the A09 AUDIT; any change of method needs Rama's decision first). Every finding then goes to Rama in
+  step 8 (batches; treatments T1/T2/T3; Open Issues entries; read-backs), then the RECONCILED TOPIC RECORD (steps 9-10), the
+  package review (step 12), Rama's approval (step 13), closure.
+- STUDY points for the AUDIT: A10-AP-01 to AP-40; UNKNOWN items A10-U-01 to U-24 (STUDY sections 11-12).
+
+6. YOUR SOURCES (25 files; Rama refreshed them on 09-Dec-2026)
+Documents 01 to 10; MASTER_SYSTEM_INVESTIGATION_INDEX; SOURCE_INVENTORY; WHOLE_SYSTEM_OVERVIEW; OPERATIONAL_WORKFLOWS;
+PHASE1_METHODOLOGY_APPLICATION; BASE_FILES_REVISION_5_REPORT; BASE_FILES_REVISION_6_REPORT; GITHUB_ALGOCORE_SYSTEM_SETUP_RECORD;
+TOPIC_COMPLETION_REGISTER_AT_ac94171.md; DECISION_REGISTER_AT_ac94171.md; OPEN_ISSUES_REGISTER_2026-11-05_AT_62d3e5e.md;
+AUDIT_FINDINGS_REGISTER_2026-11-06_AT_62d3e5e.md; A01_TO_A09_RECONCILED_TOPIC_RECORDS_COMBINED_2026-12-08_APPROVED.md;
+A09_STUDY_AND_EVIDENCE_AT_62d3e5e.txt; A09_AUDIT_AND_INTENT_SOURCES_AT_62d3e5e.txt.
+
+7. WORKING RULES RAMA HAS SET (apply throughout)
+- Short plain-English replies to Rama; detail in .txt files. When Rama must answer, give him a .txt with real market examples;
+  options blank; your recommendation clearly marked as yours, never as his decision.
+- Skip minor, non-value-added points; raise substantive ones only. One approval per commit; no repeated approvals.
+- Never treat a recommendation or a relayed file as Rama's approval; Claude reads Rama's decisions back to him before applying them.
+- Check facts before relying on them (code, documents); Claude cross-checks your instructions too (for example, it found that the
+  protocol code is called by the order_placer.py exit methods, not the reverse, and that direction Revision 1's original section 5
+  list was misattributed; both were corrected with your agreement).
+- Lessons from A09/A10: recompute counts from the committed files; search for stale wording ("not yet", "pending", "DRAFT",
+  "proposed", "8"/"eight") before every register diff; keep each correction to the points raised.
+
+8. FIRST MESSAGE SUGGESTED FOR THIS CHAT
+"Read CHATGPT_NEW_CHAT_HANDOVER_A10_STUDY_STAGE_2026-12-09.txt, then review A10_STUDY_REV1_AND_COMMIT_DIFF_FOR_CHATGPT_2026-12-09.txt
+and A10_STUDY_COMMIT_STAGED.diff as section 3 describes, and give Claude a .txt result."

@@ -69,7 +69,9 @@ is to be recorded as D-50 with the AUDIT commit. You assemble; you decide nothin
 - The eleven D-49 items: ten are disposed in part AX, A04 CG-02 in part AL (manifest allocation); sections 1 and 2 state this
   split (the plan's "incl. the eleven D-49 items" for AX was inexact; corrected by Claude during the work).
 - Contested or undecided points the checks leave to Claude (e.g. AE-16's KNOWN DEFECT reading and AE-M01; AS-08 (i) condition
-  (b); A04 CL-17's count; RD-01's A10 side): carry the writer's text with the check's correction and add "(OPEN POINT — for
+  (b); A04 CL-17's count; RD-01's A10 side; AL-04 (i)'s KNOWN DEFECT, given by the writer, condition (c) disputed by the
+  check: carry it as given-provisional with the check's reasons and "(OPEN POINT — for Claude)"; AL-07's KNOWN DEFECT wording
+  (A03 R-04 on A10's side); AL-M02 (PENDING handoff); AX-01's KNOWN DEFECT basis under the A09 reading of (b)): carry the writer's text with the check's correction and add "(OPEN POINT — for
   Claude)"; never decide.
 - Hierarchy (as the STUDY assembly): an unambiguous checker correction or addition is applied; where the check is ambiguous,
   conflicts with another checked part, or lacks evidence, do NOT apply or harmonise; carry the draft unchanged with

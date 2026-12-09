@@ -57,6 +57,15 @@ Source; Related documents). Sections:
 Rules for the STUDY: every factual sentence cites the statement IDs it rests on (e.g. "(P1-S055; P2-S016)"); no new fact; no
 classification; boundaries as plan 3, 3a, 3b; interpretations stay INTERPRETATION; UNKNOWNs stay UNKNOWN.
 
+## Corrections and conflicts (hierarchy; ChatGPT's review of 09-Dec-2026)
+1. An unambiguous checker correction or addition is applied as stated above (the check governs).
+2. Where the check itself is ambiguous, conflicts with another checked part, or lacks evidence: do NOT apply or harmonise
+   anything for that item; carry the draft statement unchanged with the marker "(CONFLICT — reported to Claude)" and list it
+   in your hand-back with both wordings and their references. Never invent or silently harmonise wording.
+3. Claude resolves each reported item only by reference to the supplied evidence and the baseline code, records the
+   resolution in the working log, and, where the evidence does not settle it, preserves the conflict and reports it to
+   ChatGPT/Rama.
+
 ## Saving
 FIRST ACTION: create the six evidence skeletons and the STUDY skeleton, log in ASSEMBLY/PROGRESS_LOG.md, back up
 ("ASSEMBLY assembler <step>"). Save, log and back up after each file and at least every 15 minutes. If resumed, read the log

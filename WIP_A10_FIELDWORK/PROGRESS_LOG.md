@@ -15,3 +15,4 @@
 - 2026-12-09 14:07 IST: Round 4 done (P3 125/9, addendum 20/1, 7 missed; P5 80/11/1 superseded, 7 missed; 140-row map PASS). All parts written and checked. Assembly method question raised.
 - 2026-12-09 14:28 IST: proposed D-49 staged in prep (sha 6aee4365...); assembly briefs written; sent for ChatGPT review; waiting for Rama's choice.
 - 2026-12-09 14:39 IST: D-49 Revision 1 (PROPOSED status; revision line) after ChatGPT review; sha b3a419e7...; sent.
+- 2026-12-09 14:44 IST: assembly briefs Revision 2 (conflict hierarchy; checker F2/F3) per ChatGPT conditional pass; assembly-method question to Rama next.

@@ -15,6 +15,14 @@ Write ASSEMBLY/A10_ASSEMBLY_CHECK.md:
  E. The direction-question table (1-28): each answer points to statements that exist.
  F. Spot check against the code: at least 40 statements across all files (at least 8 per evidence file 1-4), opened at the
     cited baseline lines.
+ F2. Evidence file 5 (the prior-topic handoff map): verify all 140 rows present exactly once; each row's source topic, ID,
+    owner text and AUDIT line match the approved records (A01-A09 RECONCILED TOPIC RECORDS' A10 owner rows and the owner
+    topics' AUDITs at /home/claude/algocore_system); each A10-side citation resolves to a real A10 statement ID in the evidence
+    files; the eleven D-49 items carry the verbatim owner text, the handoff point and the A11 explanation, with no change to
+    prior ownership, classification, status or treatment. Report the method (script or manual) and the counts.
+ F3. Evidence file 6 (the source-file inventory): verify every legacy file cited anywhere in the STUDY and evidence files is
+    listed; no uncited file is presented as a source; each path is exact; each line count matches `wc -l` on the fixed
+    baseline clone; each listed part reference resolves. Report the method and the counts.
  G. Summary counts and a list of corrections for Claude (file, location, current text, correct text, evidence).
 FIRST ACTION: skeleton and backup ("ASSEMBLY checker <step>"); save at least every 15 minutes; log in
 ASSEMBLY/PROGRESS_LOG_CHECK.md. Not complete until the final backup prints SAVED AND VERIFIED.

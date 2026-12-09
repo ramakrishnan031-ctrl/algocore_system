@@ -259,11 +259,116 @@ STATUS: DONE
 
 ## 4. Full entry fill
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 4.1 Pop, capital commit and trade row (_handle_entry_fill OP:2089-2150)
+- P3-S043 FACT: _handle_entry_fill(event, fill_entry) pops event.internal_order_id from _fill_map under the lock without checking the
+  pop result (OP:2098-2100), then logs INFO "order_placer.fill_received" with trade_id, internal_order_id, broker_order_id,
+  avg_fill_price, filled_qty (OP:2105-2114). The fill_entry it uses is the one obtained by _on_order_filled's earlier get (OP:1776,
+  1784). INTERPRETATION (concurrency, code facts P3-S007/P3-S020): the get and the pop are two separate lock sections; two deliveries of
+  OrderFilled for the same internal_order_id on different threads could both pass the get before either pops, and both would run the
+  handler; within one thread a repeated OrderFilled after the first has completed finds no entry and is dropped. The live monitor
+  publishes OrderFilled only on a successful OSM transition to COMPLETE (MON:992-994), which the OSM allows once per order (terminal
+  states have no exits, broker/order_state_machine.py:10-20; A04). Runtime interleaving: UNKNOWN / NOT ESTABLISHED. The docstrings'
+  claim that the three handlers "cannot double-process" (OP:1806-1807, 1935-1936; "Safe to call once per internal_id", OP:2093) rests
+  on the pops; _on_order_filled itself does a get (OP:1776).
+- P3-S044 FACT (capital, A09 owns the method): self._fm.commit_to_used(reservation_id=fill_entry.reservation_id,
+  actual_fill_price=event.avg_fill_price, actual_qty=event.filled_qty) (OP:2117-2122). The CommitResult is not read. Any exception is
+  logged (log_exception + ERROR "order_placer.commit_capital_failed" with trade_id, reservation_id) and swallowed (OP:2123-2128); the
+  comment states that commit_to_used "has already fired kill_switch.hard_kill before re-raising" and that "DB recording of the fill still
+  proceeds so the trade row matches broker truth" (OP:2129-2135). Consequence chain as code facts: commit_to_used's BL-4 handler calls
+  kill_switch.hard_kill(reason="commit_to_used failed for reservation_id=...", triggered_by="fund_manager.commit_to_used") when a kill
+  switch is wired, then re-raises (capital/fund_manager.py:986-1040). What hard_kill does is A13's (pointer). A10 continues with
+  record_entry_fill, the protective handoff and the registrations after a commit failure (no return in OP:2123-2135).
+- P3-S045 FACT (A09 contract relevant to duplicates, call-site view): commit_adopted_entry's docstring states that a second
+  commit_to_used for an already-committed reservation "finds no reservation, raises ValueError, and BL-4 fires hard_kill"
+  (capital/fund_manager.py:1085-1087). INTERPRETATION: any double processing of one entry's fill through A10's handlers (P3-S043) would
+  reach commit_to_used twice with the same reservation_id and, by that contract, trigger hard_kill on the second call; and a fill
+  processed by A10 for a reservation already released (for example by place()'s failure route or by another component) would do the
+  same. Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
+- P3-S046 FACT (trade row): self._om.record_entry_fill(trade_id, avg_fill_price=event.avg_fill_price, qty_filled=event.filled_qty,
+  filled_at=event.filled_at or now_ist().isoformat()) (OP:2138-2144); exceptions logged (ERROR "order_placer.record_fill_failed") and
+  swallowed (OP:2145-2150). The event values are passed without conversion (contrast: the protective call converts them with int() and
+  float(), OP:2160-2161, 2168-2169). No check that filled_qty equals fill_entry.qty: a COMPLETE fill with a monitor-substituted quantity
+  or price (P3-S011) is recorded as received.
+- P3-S047 FACT (docstring): "Exceptions in commit_to_used / record_entry_fill are logged but not re-raised: the trade is open at the
+  broker; the reconciler is the backstop for capital/DB drift" (OP:2094-2096). Reconciler behaviour is A12's (pointer).
+
+### 4.2 Protective-placement handoff (OP:2152-2171) — see section 5
+- P3-S048 FACT: after record_entry_fill, the handler calls _place_limit_triple_exits (LIMIT_TRIPLE) or _place_co_tgt_exit
+  (CO_PLUS_TGT) with reason "entry_fill" (OP:2156-2171); details of the trigger, arguments and surrounding state in section 5
+  (P3-S052 to P3-S058). No try surrounds these calls.
+
+### 4.3 Registration with the breakeven and smart-target managers (handoff points; OP:2173-2239)
+- P3-S049 FACT (breakeven, OP:2173-2199): registration requires all of: fill_entry.order_protocol == "LIMIT_TRIPLE";
+  self._breakeven_manager is not None; getattr(fill_entry, "strategy_obj", None) is not None; getattr(fill_entry.strategy_obj,
+  "trailing_sl_enabled", False) (OP:2174-2179). If met, it reads self._om.get_trade(trade_id) and, if the row exists, calls
+  self._breakeven_manager.register_trade(trade_id, symbol, direction, entry_price=float(event.avg_fill_price),
+  target_price=float(trade_row["tgt_initial"] or 0), breakeven_trigger_pct / partial_lock_trigger_pct / partial_lock_sl_pct from the
+  strategy object's trailing_sl_* attributes) (OP:2180-2193); any exception logged (ERROR "order_placer.breakeven_register_failed") and
+  swallowed (OP:2194-2199).
+- P3-S050 FACT / INTERPRETATION (reachability): (a) _FillEntry has no strategy_obj slot and nothing sets one (P3-S002), so
+  getattr(fill_entry, "strategy_obj", None) is always None and the condition at OP:2177 is always false; (b) main.py does not pass
+  breakeven_manager, so self._breakeven_manager is None (P1-S045). Either alone prevents the call: at the baseline the breakeven
+  registration and the trailing_sl_* reads at OP:2178, 2190-2192 are unreachable (code fact; this is the caller-side answer to A02's
+  "trailing_sl_* guard that may be unreachable" lead, direction section 5). The legacy audit text docs/audit/audit_05jul2026.md:669
+  states the same two disablers (HISTORICAL intent/record source, line numbers of an older revision).
+- P3-S051 FACT (smart target, OP:2201-2239): registration requires fill_entry.order_protocol == "CO_PLUS_TGT",
+  self._smart_tgt_manager is not None and self._smart_tgt_config is not None (OP:2204-2208); it does not test
+  smart_tgt_config.enabled (contrast the ORDER PLACED alert's smart_on test, OP:1746-1750). It reads get_trade(trade_id) and raises
+  RuntimeError("trade ... vanished before register") if None (OP:2210-2212); initial_sl = float(trade_row["sl_initial"]) (OP:2213); the
+  instrument token from self._instrument_cache.get_by_symbol(symbol).instrument_token, with any exception (including a None return)
+  giving token 0 (comment "cache miss; smart_tgt tolerates 0 (LTP lookup fallback)") and 0 when no cache is set (OP:2214-2221); then
+  self._smart_tgt_manager.register_trade(trade_id, symbol, instrument_token=token, direction, entry_price=event.avg_fill_price,
+  initial_sl, qty=event.filled_qty, trigger_pct=self._smart_tgt_config.trigger_pct, step_pct=self._smart_tgt_config.step_pct)
+  (OP:2222-2232). Any exception is logged (log_exception + CRITICAL "order_placer.smart_tgt_register_failed") and not re-raised
+  (OP:2233-2240). SmartTgtManager.register_trade raises ValueError for a trade already registered and is a no-op when the manager's
+  enabled flag is False (orders/smart_tgt_manager.py:249-264; A11's file, contract only); main.py constructs it with enabled=True
+  (main.py:2973-2979) and passes smart_tgt_config=app_config.system.smart_tgt (main.py:3071-3072).
+- P3-S052 FACT / INTERPRETATION (reachability at the baseline wiring): the smart-target registration is reached only for a fill_entry
+  whose order_protocol is "CO_PLUS_TGT"; fill_entry.order_protocol is place()'s default protocol, "LIMIT_TRIPLE" at the baseline wiring
+  (P1-S045, P1-S115, P2-S061). INTERPRETATION: code-effective, the smart-target registration is not reached at the baseline; if the
+  protocol were CO_PLUS_TGT, it would register regardless of smart_tgt.enabled (inherited A01 C36a / A02 K-28 subject; A10 side only).
+- P3-S053 FACT: initial_sl and target_price for the registrations come from the trades row written at create_trade (sl_initial,
+  tgt_initial; P2-S082), i.e. the pre-fill values; any fill-time target recomputation inside the protective methods is not written back by
+  _handle_entry_fill (no update call in OP:2089-2239; the excluded carve-out, section 8, may add facts here later).
+- P3-S054 FACT (what is not done at fill time by A10): no PositionOpened or similar event is published (no bus.publish in
+  OP:1767-2239); no orders-row write; no update of trades.sl_initial / tgt_initial; no reconciliation read; no check of a kill-switch state
+  before the protective handoff (absent).
 
 ## 5. Protective-placement handoff points (Q1 (b))
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Scope: the call, its trigger condition, the arguments and state passed, and what the A10 handler does before and after. The inside of
+_place_limit_triple_exits (OP:2825) and _place_co_tgt_exit (OP:3128) is A11's and is not studied here.
+- P3-S055 FACT (signatures only): both methods are keyword-only with trade_id: str, fill_entry: _FillEntry, qty_filled: int,
+  avg_fill_price: float, reason: str and are annotated -> None (OP:2825-2833, 3128-3136).
+- P3-S056 FACT (the six call sites):
+  | Call | Handler | Trigger condition | qty_filled passed | avg_fill_price passed | reason |
+  | OP:1882 _place_limit_triple_exits | _on_order_partially_terminated | ENTRY leg popped; order_protocol == "LIMIT_TRIPLE" | event.filled_qty (raw) | event.avg_fill_price (raw) | f"partial_terminated_{event.reason.lower()}" |
+  | OP:1890 _place_co_tgt_exit | same | order_protocol == "CO_PLUS_TGT" | same | same | same |
+  | OP:2072 _place_limit_triple_exits | _on_order_status_changed fallback | terminal status, qty_filled > 0, entry popped, "LIMIT_TRIPLE" | event.qty_filled (raw) | float(event.avg_fill_price or 0.0) | f"partial_terminated_{status.lower()}_fallback" |
+  | OP:2080 _place_co_tgt_exit | same | same, "CO_PLUS_TGT" | same | same | same |
+  | OP:2157 _place_limit_triple_exits | _handle_entry_fill | OrderFilled for an ENTRY leg; "LIMIT_TRIPLE" | int(event.filled_qty) | float(event.avg_fill_price) | "entry_fill" |
+  | OP:2165 _place_co_tgt_exit | same | "CO_PLUS_TGT" | same | same | "entry_fill" |
+  In every case trade_id = fill_entry.trade_id and the whole fill_entry is passed (with reservation_id, side, sl_price, tgt_price,
+  intent, tgt_risk_reward, order_protocol, direction, symbol, qty as populated at placement, P2-S060).
+- P3-S057 FACT (state at the moment of handoff): in all six cases the fill_entry has already been popped from _fill_map; commit_to_used
+  has been called (success or failure swallowed); record_entry_fill has been called (success or failure swallowed). No A10 code checks
+  either outcome before handing off. The trades row is therefore OPEN if record_entry_fill succeeded, or still PENDING if it failed.
+- P3-S058 FACT (after the handoff): the partial handler then attempts the PARTIAL FILL alert (P3-S030); the fallback returns; the
+  full-fill handler proceeds to the breakeven and smart-target registrations (4.3). The A10 handlers record no entry-side result of the
+  protective call (the methods return None; nothing is read or written by the caller afterwards).
+- P3-S059 FACT (exceptions at the handoff): none of the six calls is inside a try in the calling handler (OP:1880-1896, 2070-2086,
+  2152-2171). Whether the called methods catch their own exceptions is A11's subject. INTERPRETATION: an exception escaping a protective
+  method would skip the remaining steps of the calling handler (alert / registrations) and propagate to EventBus.publish, which logs it
+  and raises EventDispatchError to the monitor (P3-S008, P3-S022); the commit and record steps would already have run.
+- P3-S060 FACT (no handoff): no protective call is made when order_protocol is neither "LIMIT_TRIPLE" nor "CO_PLUS_TGT" (no else
+  branch at OP:1881-1896, 2071-2086, 2156-2171), when the event finds no _fill_map entry (P3-S021; this includes every post-restart
+  entry event, P3-S019, and every timeout-queued trade, P3-S015), and on the zero-fill path (P3-S035).
+- P3-S061 FACT (pointer): these methods reach FullEntryEngine.place_deferred_exits and the protocol place_exits (plan section 2; P5 map).
+  The clamp_exit_into_band and fill-time calc_tgt_price calls on that path are EXCLUDED from this round (section 8).
 
 ## 6. B1 entry cancels (entry-side consequences)
 

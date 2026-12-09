@@ -32,3 +32,4 @@
 17:37 IST AUDIT Round 1 returned: AE 52/52 items, 31 counted IDs (15 ISSUE, 1 UNKNOWN, 15 MATCH), KD 0 (AE-16 contested reading); AS 65/65 items, 31 counted IDs + 1 records observation (13 ISSUE, 2 UNKNOWN, 16 MATCH), KD 0. Claude coverage check: all 117 items present (AE writes "V-07 (A02)" form); scans PASS; clones clean. AL/AX briefs written with Round 1 cross-part notes. Waiting for Rama before Round 2.
 17:53 IST AUDIT Round 2 returned: AE check 24 CONFIRMED / 7 CORRECTED / 0 NS / 0 OOS, AE-M01 proposed (cut-off vs 15:09 MIS square-off), AE-16 KD (c) disputed by checker; AS check 26 CONFIRMED / 6 CORRECTED, AS-M01 (A15 handoff), open: CL-17 count, AS-08 (b). Corrections to be applied at assembly (Round 5). Waiting for Rama before Round 3.
 18:03 IST AUDIT Round 3 (AL and AX writers, Opus 5.5 high) started after Rama's go-ahead.
+18:05 IST AUDIT assembler and assembly-checker briefs written (AUDIT_ASSEMBLY/), ready for Rounds 5-6.

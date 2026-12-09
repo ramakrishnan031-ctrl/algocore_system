@@ -272,8 +272,198 @@ OP = orders/order_placer.py.
 ### 3.3 What each None/default disables in place()
 STATUS: IN PROGRESS, continues after section 4 reading
 
-## 4. OrderPlacer.place() before submission (L871-1344)
-STATUS: IN PROGRESS
+## 4. OrderPlacer.place() before submission (OP:871-1344)
+
+Sub-sections follow code order. "Caller releases" refers to the caller-side reservation release of P1-S014 / P1-S020 / P1-S024.
+
+### 4.1 Signature, telemetry, input validation present and absent (OP:871-904)
+- P1-S048 FACT: Signature per P1-S004. First statement: self._fx_place.inc() (OP:904), counted "at dispatch" (comment OP:901-903).
+- P1-S049 FACT (absent checks): place() performs no validation of its inputs before acting: no check that qty > 0 or is an int; that
+  entry_price, sl_price, tgt_price are finite and > 0; that side is "BUY" or "SELL" (any value other than "BUY" is treated as SELL at
+  OP:908-913 and as SHORT at OP:964); that sl_price is on the protective side of entry_price; that tgt_price is on the profit side;
+  that intent is a known intent; that reservation_id is non-empty or refers to a live reservation; that signal_id is non-empty or has not
+  already produced a trade (no duplicate/already-processed check inside place()); that entry_order_type is "LIMIT" or "MARKET"; or
+  that the signal is fresh (no age/staleness check in place()). Duplicate and staleness protection, where it exists, is on the
+  caller side or elsewhere (A06/A07 subjects). The only value checks before create_trade are the R:R gate (4.3) and, implicitly,
+  arithmetic that would raise on wrong types.
+
+### 4.2 FIX-025 gate slippage protection (OP:905-926)
+- P1-S050 FACT: requested_entry = entry_price (OP:906). Only if release_ltp is not None (route 2 only, P1-S025): BUY ->
+  entry_price = min(entry_price + self._entry_gate_slippage_buffer, release_ltp); else -> max(entry_price - buffer, release_ltp)
+  (OP:907-914); INFO log order_placer.slippage_protection with requested_entry, release_ltp, adjusted_limit, buffer (OP:915-926).
+  Buffer source: system.entry_gate.slippage_buffer (main.py:3074); code default 2.0 (OP:579). The buffer is in rupees (added to a
+  price). No check that release_ltp > 0. INTERPRETATION: a BUY whose release_ltp is below entry_price is lowered to release_ltp; a
+  BUY whose release_ltp is above entry_price+buffer is capped at entry_price+buffer.
+- P1-S051 FACT: Tick snapping is not done in place(): the comment at OP:928-931 states entry/SL/TGT snapping moved on 23-Jun to the
+  adapter chokepoint zerodha_adapter._snap_order_to_tick and the old IC8 _round_to_tick was removed. No rounding call exists between
+  OP:905 and OP:1345 (the only _tick_for call is OP:3902, exit side). The constructor comment "None = no tick rounding" (OP:631-632)
+  and set_instrument_cache's docstring "IC8 tick-size rounding" (OP:703) and main.py:3088 comment "IC8: tick rounding" remain;
+  in place() the instrument cache is used only for the sector lookup (4.6). The adapter snap is A04's.
+
+### 4.3 Target fallback and FIX-136 R:R gate (OP:933-958)
+- P1-S052 FACT: If tgt_price is None, tgt_price = self._compute_tgt(side, entry_price, sl_price) = calc_tgt_price(side, entry, sl,
+  self._rr_ratio) (OP:934-935, OP:4387-4389; rr_ratio 2.0 code default, not wired: P1-S045). Routes 1 and 3 always pass a float from
+  _derive_target, which either returns a float or raises _PipelineReject (SP:1901-1955); route 2 passes entry.tgt_price from the
+  WatchEntry (A07). INTERPRETATION: the internal fallback is reachable only if a WatchEntry carries tgt_price None.
+- P1-S053 FACT: R:R gate runs only if self._min_effective_rr > 0 and entry_price != sl_price (OP:938). sl_dist = |entry - sl|;
+  reward_dist = tgt - entry (BUY) or entry - tgt (other); effective_rr = reward/sl_dist (0.0 if sl_dist <= 0) (OP:939-944). If
+  effective_rr < min_effective_rr: WARNING order_placer.rr_gate_failed and raise OrderRejectedError("RR_GATE_FAILED: ...",
+  trade_id="", ...) (OP:945-958). min_effective_rr source: system.entry_gate.min_effective_rr (main.py:3083; committed 1.0,
+  yaml:659; schema default 1.0, config_loader:1808; constructor default 0.0, OP:592).
+- P1-S054 FACT: The R:R gate raises before create_trade and without calling _handle_placement_failure: no trade row, no reservation
+  release by place(); the caller's generic Exception handler releases the reservation and marks the signal PLACEMENT_FAILED
+  (P1-S014). The gate uses entry_price after the FIX-025 adjustment and before the drift adjustment (4.9); it is not re-run after
+  OP:1261. With entry_price == sl_price the gate is skipped (OP:938).
+
+### 4.4 Protocol choice (OP:960-961) — pointer to P2 for the engine branch
+- P1-S055 FACT: order_protocol = self._default_protocol (OP:961). No per-call, per-strategy or per-intent selection is made in
+  place(); `intent` and `strategy` are not consulted for the protocol. With main.py not passing default_order_protocol
+  (P1-S045), the code-effective value is "LIMIT_TRIPLE". The docstring OP9 (P1-S026) describes selection "determined by intent".
+  How FullEntryEngine uses order_protocol and entry_order_type is P2's subject.
+
+### 4.5 Trade fields and margin (OP:963-973) — A09 call site
+- P1-S056 FACT: direction = "LONG" if side == "BUY" else "SHORT" (OP:964); risk_amount = |entry - sl| * qty (OP:965);
+  margin_reserved = self._fm.required_margin(qty=qty, price=entry_price, intent=intent) (OP:971-973; FundManager.required_margin
+  at capital/fund_manager.py:497, A09). The returned float is used only as trade-row metadata (margin_reserved column) and is not
+  compared with the reservation's amount; no reconciliation of the reservation with qty/entry here. If required_margin raises,
+  the exception propagates before create_trade (no try), and the caller releases the reservation.
+
+### 4.6 Phase 3a slippage fraction resolution (OP:975-991)
+- P1-S057 FACT: Only when slippage_control is not None, enabled is truthy (getattr fallback False) and mode == "sl_fraction":
+  band price = signal_trigger_price if truthy and > 0 else entry_price; _band0 = get_price_band(band price, self._slippage_bands)
+  (orders/slippage_recorder.py:76-92: "LO-HI" HI-exclusive or "N+" labels; None if no match or bands empty); (_tol_fraction,
+  _tol_source) = resolve_slippage_fraction(cfg, symbol, strategy, _band0) (OP:983-991). Otherwise both stay None (OP:981-982).
+  Values are recorded on the trade row (4.7) and reused by the slippage guard (4.11).
+
+### 4.7 create_trade (OP:993-1015) — P2 studies OrderManager internals
+- P1-S058 FACT: trade_id = self._om.create_trade(signal_id, symbol, direction, strategy, sector=self._resolve_trade_sector(symbol),
+  qty, entry_target_price=entry_price, sl_initial=sl_price, tgt_initial=tgt_price, order_protocol, margin_reserved, risk_amount,
+  reservation_id, mode=self._mode, tolerance_fraction_used=_tol_fraction, tolerance_source=_tol_source, sizing_breakdown,
+  tgt_risk_reward_applied=tgt_risk_reward) (OP:996-1015). Call site facts from orders/order_manager.py:175-209: keyword-only;
+  trade_id generated inside create_trade via new_trade_id() (OM:208), not in place() as OP4 says; INSERT with status 'PENDING_FILL',
+  entry_mode 'FULL', qty_filled 0 inside self._store.transaction(); returns a value used as trade_id (the visible tail reads
+  `return self.get_trade(trade_id)` at OM:703, whose enclosing method was not resolved in this part: P2 to confirm what create_trade
+  returns).
+- P1-S059 FACT: create_trade is not inside a try in place(). If it raises, no _handle_placement_failure runs, no trade row exists,
+  and the exception reaches the caller, which releases the reservation and marks the signal PLACEMENT_FAILED (P1-S014).
+- P1-S060 FACT: Trade row values are frozen at this point: entry_target_price is the entry after FIX-025 adjustment but before the
+  drift adjustment (4.9); margin_reserved is computed on that entry (4.5). No later statement in OP:1016-1344 updates the trade
+  row's entry_target_price, sl_initial, tgt_initial or margin_reserved (only status updates via update_trade_status and
+  _handle_placement_failure).
+
+### 4.8 Sector resolution (OP:710-755)
+- P1-S061 FACT: _resolve_trade_sector(symbol): "UNKNOWN" by default; if _instrument_cache set, ic.sector(symbol) is used when it is
+  a non-empty str; any exception is logged WARNING order_placer.sector_lookup_failed and degrades to "UNKNOWN" (OP:717-726); calls
+  _track_sector_dq(sector == "UNKNOWN") and returns (OP:727-728). It never raises (docstring OP:714-716).
+- P1-S062 FACT: _track_sector_dq increments session counters; once total >= _SECTOR_DQ_MIN_SAMPLE (10, OP:708) and
+  unknown/total > sector_unknown_alert_pct, it fires one WARNING log and a notifier.send(severity "WARNING", title "[<mode>]
+  Sector data-quality: high UNKNOWN rate") once per process, swallowing notifier exceptions (OP:730-755). Counters are in memory
+  and reset on restart (comment OP:636-639). Threshold source: risk_cfg.sector_unknown_alert_pct (main.py:3086). The counters are
+  updated without a lock (none present) from whichever thread calls place().
+
+### 4.9 link_signal_trade (OP:1017-1037)
+- P1-S063 FACT: self._om.link_signal_trade(signal_id, trade_id) (OP:1028): UPDATE signals SET trade_id WHERE signal_id inside a
+  transaction (OM:718-723). The UPDATE's affected-row count is not checked (no check present at OM:718-723 or OP:1028); a missing
+  signals row would not raise. On any exception: _handle_placement_failure(trade_id, reservation_id, signal_id, exc,
+  broker_order_ids=()) with default final_status "FAILED" (OP:1029-1033), then raise OrderRejectedError("link_signal_trade failed:
+  ...") from exc (OP:1034-1037). Ordering: create_trade -> link_signal_trade -> log order_placer.place_start (OP:1039-1047).
+
+### 4.10 OP-LM1 last-mile kill-switch check (OP:1049-1058) — A13 owns the kill switch
+- P1-S064 FACT: If self._kill_switch is not None and is_active("entry") (True for SOFT_KILL or HARD_KILL, capital/kill_switch.py:510-516):
+  OrderRejectedError("kill_switch_active_last_mile"); _handle_placement_failure(trade_id, reservation_id, signal_id, ks_exc,
+  symbol=symbol) (final_status default "FAILED"); raise (OP:1050-1058). With kill_switch None the check is skipped (constructor
+  comment "OP-LM1: may be None (disabled)", OP:618; main.py passes kill_switch, P1-S044).
+
+### 4.11 PENDING transition (OP:1060-1071)
+- P1-S065 FACT: self._om.update_trade_status(trade_id, "PENDING") (OP:1065; UPDATE trades SET status, updated_at, OM:709-716, no
+  affected-row or prior-state check visible there). Any exception is logged WARNING order_placer.pending_status_update_failed and
+  placement continues ("Non-fatal", OP:1066-1071). INTERPRETATION: if this write fails, the trade row stays PENDING_FILL while
+  placement proceeds. The comment ties the PENDING state to OrderMonitor recognising an instant fill before track() (FIX-071 Part A,
+  OP:1061-1063); that mechanism is A04's/P3's.
+
+### 4.12 FIX-073 EOD entry cut-off (OP:1073-1097)
+- P1-S066 FACT: Only if self._market_windows is not None: if market_windows.is_past_eod_entry_cutoff(now_ist()) ->
+  OrderRejectedError("order rejected: past EOD entry cutoff HH:MM"), WARNING order_placer.rejected_past_eod_cutoff,
+  _handle_placement_failure(..., final_status="REJECTED", symbol=symbol), raise (OP:1076-1097). is_past_eod_entry_cutoff returns
+  True on a trading holiday, else now.time() >= eod_entry_cutoff_t (core/market_windows.py:177-190; docstring default 15:15,
+  configurable via trading_hours.eod_entry_cutoff; MarketWindows is not an A10 file). main.py passes market_windows (P1-S044).
+
+### 4.13 FIX-128 / Phase 3a slippage guard (OP:1099-1192)
+- P1-S067 FACT: Runs only if signal_trigger_price is not None and > 0 (OP:1103). LTP = release_ltp if not None (route 2), else
+  self._fetch_ltp(symbol) (OP:1104-1108). If the LTP is None the guard is skipped silently (no log in this branch; _fetch_ltp logs at
+  DEBUG on exception, OP:4058-4063) (OP:1109). All three routes pass signal_trigger_price (P1-S007, S019, S023).
+- P1-S068 FACT: _slip_rs = |LTP - signal_trigger_price|; _slip_pct = _slip_rs / trigger * 100 (OP:1110-1111). If slippage_control
+  is not None and enabled: _slippage_decision(cfg, signal_trigger_price, sl_price, _slip_rs, _slip_pct, tier tuples,
+  max_entry_slippage_pct, fraction_override=_tol_fraction) (OP:1112-1121); else the legacy flat % check: abort if _slip_pct >
+  max_entry_slippage_pct (OP:1122-1129). The direction of the move is not considered (absolute value): a favourable move is treated
+  the same as an adverse one. The tolerance basis is signal_trigger_price vs sl_price, where sl_price may already be re-anchored to a
+  fresh LTP on route 1 (P1-S007) while signal_trigger_price is the original trigger.
+- P1-S069 FACT: An INFO log order_placer.entry_slippage_observed is always written when an LTP was obtained (OP:1134-1149). On abort:
+  OrderRejectedError("slippage_exceeded: ..."), WARNING order_placer.slippage_guard_exceeded, notifier.send WARNING
+  "[<mode>] SLIPPAGE GUARD — <symbol>" (exceptions logged, OP:1170-1185), _handle_placement_failure(..., final_status="REJECTED",
+  symbol=symbol, suppress_alert=True), raise (OP:1150-1192).
+- P1-S070 FACT (_fetch_ltp, OP:4036-4064): returns None if no adapter; calls self._adapter.get_quote_raw([f"NSE:{symbol}"]) (A04
+  adapter; exchange hard-coded "NSE"); returns float(last_price) if > 0, else None; any exception -> DEBUG log, None. No staleness
+  check on the quote (no timestamp read).
+
+### 4.14 FIX-075 price-drift check and top_up_reservation (OP:1194-1289) — A09 owns the method
+- P1-S071 FACT: original_entry_price = entry_price (OP:1197). Only if self._adapter is not None (OP:1198): a second, separate
+  _fetch_ltp call (OP:1202; the slippage guard's LTP is not reused). If LTP not None and original_entry_price truthy: drift_pct =
+  |LTP - original| / original (OP:1203-1204); threshold self._price_drift_threshold (0.005 code default; not wired, P1-S045-S046)
+  (OP:1207). If drift_pct > threshold: INFO order_placer.price_drift_detected; original_margin = _fm.required_margin(qty, original,
+  intent); new_margin = _fm.required_margin(qty, LTP, intent); additional_margin = new - original (OP:1209-1226).
+- P1-S072 FACT: If additional_margin > 0: top_up_result = self._fm.top_up_reservation(reservation_id=reservation_id,
+  additional_margin=additional_margin, reason="price drift x% -> Rs y") (OP:1228-1234; method capital/fund_manager.py:781, returns
+  ReservationResult, A09). If not top_up_result.success: OrderRejectedError("price drift ... insufficient capital available"),
+  WARNING order_placer.rejected_price_drift (with reason_if_failed), _handle_placement_failure(..., final_status=
+  "REJECTED_PRICE_DRIFT") without symbol (so symbol stays the default "") , raise (OP:1236-1258). If success: entry_price =
+  current_ltp and INFO order_placer.price_drift_top_up_success (OP:1260-1271). If additional_margin <= 0 (LTP below the original
+  price for any side, since margin is computed on price*qty), entry_price is unchanged (comment OP:1272).
+- P1-S073 FACT (exceptions): OrderRejectedError inside the try is re-raised (OP:1274-1276); any other exception (quote failure,
+  required_margin or top_up_reservation raising) is logged WARNING order_placer.price_drift_check_failed "proceeding with original
+  price" and placement continues (OP:1277-1289). INTERPRETATION: if top_up_reservation raises after partially changing state, place()
+  continues with the original price; the reservation's state in that case is A09's subject.
+- P1-S074 FACT (what is not recomputed after the drift adjustment): when entry_price is moved to current_ltp (OP:1261), sl_price,
+  tgt_price, qty, risk_amount, the R:R gate (4.3) and the trade row (P1-S060) are not recomputed or updated in OP:1262-1344. The new
+  entry_price is the LTP itself (not a re-derived limit with offset). For route 3 (entry_order_type "MARKET") the same replacement
+  applies to the value passed as entry_price.
+
+### 4.15 FIX-134 liquidity check (OP:1291-1305; body OP:4066-4151)
+- P1-S075 FACT: Called only if self._mode == "LIVE" and self._adapter is not None (OP:1293); mode is mode_label =
+  str(args.mode or "live").upper() (main.py:2241/2645). _check_liquidity returns (True, "") immediately when
+  self._liquidity_check_enabled is False (OP:4075-4076); with main.py not passing it (P1-S045) the code-effective value is False,
+  so the body below is not reached at the baseline wiring.
+- P1-S076 FACT (body as written): get_quote_raw([NSE:<symbol>]); missing quote/key, LTP <= 0, or best bid/ask <= 0 -> (True, "");
+  spread_pct = (best_ask - best_bid)/LTP*100 > max_spread_pct -> WARNING log, notifier "LOW LIQUIDITY", (False, reason); top-of-book
+  depth on the opposite side (sell for BUY, buy for SELL) < min_depth_qty -> WARNING, notifier, (False, reason); any exception ->
+  DEBUG log, (True, "") (OP:4066-4151). Depth check compares with min_depth_qty, not with the order qty.
+- P1-S077 FACT: On (False, reason): OrderRejectedError("insufficient_liquidity: ..."); _handle_placement_failure(...,
+  final_status="CANCELLED", symbol=symbol); raise (OP:1295-1305).
+
+### 4.16 A-3 pre-submit kill-switch re-check (OP:1307-1344)
+- P1-S078 FACT: max_429_retries = self._rl_backoff.max_placer_retries (OP:1316; config broker_limits.rate_limit_backoff via
+  main.py:3073; RateLimitBackoffConfig() defaults if None). Loop `for attempt in range(max_429_retries + 1)` (OP:1319). At the top
+  of every iteration, before the try: if kill_switch not None and is_active("entry") -> OrderRejectedError(
+  "kill_switch_active_last_mile_presubmit"); _handle_placement_failure(..., symbol=symbol) (final "FAILED"); raise (OP:1335-1343).
+  The comment explains it is placed after the network I/O (_fetch_ltp, drift re-quote, liquidity) and inside the loop so a kill
+  arriving during a 429 backoff is caught (OP:1320-1334). The loop body from OP:1344 (try / engine.execute / retries) is P2's.
+
+### 4.17 _handle_placement_failure calls in OP:871-1344 (reason codes; method body is P2's)
+- P1-S079 FACT: Seven calls in this range: (1) OP:1030 link_signal_trade failure, final "FAILED", broker_order_ids=(), symbol not
+  passed; (2) OP:1055 OP-LM1 kill switch, "FAILED", symbol; (3) OP:1092 EOD cut-off, "REJECTED", symbol; (4) OP:1186 slippage,
+  "REJECTED", symbol, suppress_alert=True; (5) OP:1254 price drift, "REJECTED_PRICE_DRIFT", symbol not passed; (6) OP:1300
+  liquidity, "CANCELLED", symbol; (7) OP:1340 pre-submit kill switch, "FAILED", symbol. Signature: (trade_id, reservation_id,
+  signal_id, exc, broker_order_ids=(), final_status="FAILED", symbol="", suppress_alert=False) (OP:4391-4400); docstring: cancel
+  live broker orders, mark trade final_status, release capital reservation (OP:4402-4404). The schema's trades.status CHECK list
+  (core/schema.sql:151-160, A03) names PENDING, PENDING_FILL, OPEN, PARTIAL, EXITING, CLOSED, CLOSED_MANUAL, CANCELLED, FAILED,
+  UNKNOWN_IN_FLIGHT and a comment says REJECTED* is allowed via GLOB (the GLOB clause lies beyond the lines read).
+- P1-S080 FACT: Every one of the seven calls is followed by a raise of an OrderRejectedError (a BrokerError subclass). At the callers
+  this reaches the BrokerError branch (record_api_failure on the kill switch, then re-raise) and the outer handler, which marks the
+  signal PLACEMENT_FAILED and releases the reservation if the caller still holds the id (P1-S013, P1-S014, P1-S020, P1-S024). The
+  callers do not distinguish placer-side declines (kill switch, EOD, slippage, drift, liquidity, R:R) from broker failures: all are
+  recorded as kill-switch API failures and PLACEMENT_FAILED signals. INTERPRETATION: whether the release inside
+  _handle_placement_failure plus the caller's release produce a double release, and what FundManager.release does with an already
+  released id, are for P2 (method body) and A09 (release semantics).
 
 ## 5. Values handed to self._engine.execute (L1345)
 STATUS: IN PROGRESS

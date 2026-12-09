@@ -150,7 +150,33 @@ STATUS: DONE (134 statements)
 | P3-S134 | CONFIRMED | |
 
 ### A2. Carve-out addendum (P3A-S001 to P3A-S021)
-STATUS: IN PROGRESS
+STATUS: DONE (21 statements)
+
+Boundary check (plan section 3a): every statement stays at inputs passed, result returned, caller use (including `placeable`) and caller sequence/handoff at the seven calls. No statement describes the calc_tgt_price or clamp_exit_into_band implementation (A09) or re-audits a formula. The two statements closest to protocol internals, P3A-S013 (what `_circuit_limits` returns, as the precondition for whether the clamp is called) and P3A-S017 (the clamp flags carried into the result objects and the SL-only route), stop at the precondition/handoff and name A11 for the rest: inside the carve-out. No OUT OF SCOPE verdict.
+
+| Statement | Verdict | Note |
+|---|---|---|
+| P3A-S001 | CONFIRMED | Call sites verified (OP:2715, 2872, 3166, 3565; OPL:324, 346, 560). Non-test git grep: calls only in OPL (definition orders/price_math.py:284); other hits are comments/docstrings (core/exceptions.py:184, OP:2728, screening/secondary_screener.py:22, OPL:309). None in order_protocol_co.py. |
+| P3A-S002 | CONFIRMED | OP:1882-1894, 2072-2084, 2157-2169; OP:572, 961. INTERPRETATION label right. See P3A-M01 (avg 0.0 reaching the call). |
+| P3A-S003 | CONFIRMED | OP:2863-2868; OP:3157-3162. |
+| P3A-S004 | CONFIRMED | OP:2872-2879; OP:3166-3173. |
+| P3A-S005 | CONFIRMED | OP:4153-4178; OP:571, 616; main.py:3061-3087 passes no rr_ratio, so 2.0 is code-effective. |
+| P3A-S006 | CONFIRMED | OP:2880-2893; OP:3174-3187 (the log also carries sl_price). |
+| P3A-S007 | CONFIRMED | OP:2897-2907 (entry_fill at OP:2907); OP:3191-3201 (no entry_fill on the CO call); OP:3120-3126, 3322-3326. Engine forwards entry_fill on the LIMIT route only (orders/full_entry_engine.py:200-210). |
+| P3A-S008 | CONFIRMED | No check or rounding between OP:2872 and OP:2903, nor between OP:3166 and OP:3197. |
+| P3A-S009 | CORRECTED (minor) | Grep list exact (14 lines). But "used only at the lines listed in P3A-S006/S007" is not exact: OP:3212 is the CRITICAL log in _place_co_tgt_exit's exception handler (A11), and OP:3565/3581/3766 are the retry method's own variable (P3A-S010). Correct text: used only at the lines of P3A-S006, S007 and S010 and the exception-path log at OP:3212. The "no write-back" fact is confirmed (no write in OP or OM; tgt_initial from create_trade, OP:1005). |
+| P3A-S010 | CONFIRMED | OP:3558-3586 (calc_tgt_price imported locally at OP:3564), OP:3763-3768. |
+| P3A-S011 | CONFIRMED | OP:2702-2722. |
+| P3A-S012 | CONFIRMED | OP:2723-2740, comment OP:2726-2732. |
+| P3A-S013 | CONFIRMED | OPL:252-268, 317-323. |
+| P3A-S014 | CONFIRMED | OPL:281-282, 324-327. |
+| P3A-S015 | CONFIRMED | OPL:328-345, 350-351. |
+| P3A-S016 | CONFIRMED | OPL:346-368. |
+| P3A-S017 | CONFIRMED (line nit) | OPL:444-445, 523-524; SL-only return is OPL:452-463 (not 465); OP:3341 SLUnplaceableError test is in _is_ltp_validation_error (pointer). |
+| P3A-S018 | CONFIRMED | OPL:557-563; entry_fill forwarded by orders/full_entry_engine.py:213-235 from OP:2739. |
+| P3A-S019 | CONFIRMED | OPL:564-577. |
+| P3A-S020 | CONFIRMED | Sequence consistent with P3A-S001 to S019. |
+| P3A-S021 | CONFIRMED | Correctly UNKNOWN / NOT ESTABLISHED. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

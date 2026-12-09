@@ -179,7 +179,7 @@ the record named (another A10 part's record where so stated, its ID assigned by 
 
 
 ## AS.3 ISSUE and UNKNOWN records
-STATUS: DONE (AS-01 to AS-15)
+STATUS: DONE (AS-01 to AS-15; records observation AS-32)
 
 Conventions: OP = `orders/order_placer.py`; OM = `orders/order_manager.py`; FEE = `orders/full_entry_engine.py`; EE =
 `orders/entry_engine.py`; CO = `orders/order_protocol_co.py`; LIM = `orders/order_protocol_limit.py`; ZA =
@@ -779,6 +779,21 @@ A09 AUDIT's readings of (b) and (c).
 - **Cross-reference:** A04 OA-16, A08 RT-32 (A10 side here); AS-05, AS-06, AS-11.
 - **Rama:** not needed to classify.
 
+##### AS-32 — Records observation (not counted): existing technical record 02's entries for the six A10 modules checked against the code at their P2 statements
+
+- **Record concerned:** `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md`
+  L1796 to L1938 (algocore_system `2a43913`).
+- **What the record says and what the code does:** (1) L1798: `orders.entry_engine` is "The abstract entry-placement interface
+  (G10) that orders.order_placer and the protocol modules depend on instead of a concrete class"; FACT: the placer imports and is
+  typed to the concrete `FullEntryEngine` (OP L238, L564) and branches on the protocol name (AS-05). (2) L1891 (`orders.order_placer`,
+  Outputs): `place()` "raises OrderRejectedError / BrokerError / BrokerTimeoutError after cleanup"; FACT: this holds for the
+  routes through `_handle_placement_failure`; the timeout route keeps the reservation by design (P2-S052) and a non-`BrokerError`
+  leaves with no cleanup (AS-02). (3) Agreement: the record's accounts of the two `execute` methods (one order each; empty broker id
+  rejected; MARKET price 0.0), the engine's `ValueError`, the `EntryResult` invariants and EE3's being "documentation only" (L1808)
+  agree with the code (AS-04, AS-16 to AS-19).
+- **Classification:** records observation, not counted; no record, register or STUDY text is changed.
+- **Cross-reference:** AS-02, AS-04, AS-05, AS-16 to AS-19.
+
 ## AS.4 MATCH records
 STATUS: DONE (AS-16 to AS-31)
 
@@ -808,16 +823,134 @@ the others having been examined with no finding. KNOWN DEFECT is not considered 
 
 
 ## AS.5 Handoffs to other topics
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Interface facts only; each owner keeps its logic, IDs, classifications, treatments and statuses. Nothing here is counted as an A10
+ISSUE inside another topic's code, and no receiving-side behaviour is classified; each note names the owner, the place at the
+baseline and what to examine.
+
+| To | What part AS records at the interface (what to examine) | Records |
+|---|---|---|
+| A01 (`main.py`) | `main.py` L3040 to L3045 and L3061 to L3087 pass no `default_protocol` or `default_order_protocol` (every entry LIMIT_TRIPLE); L2243 and L3069 construct and pass a kill switch unconditionally; L3081 injects the adapter that the protocols also hold (L3015, L3019); the shutdown sequencing in which a placement can meet the limiter's abort (A01 C14 unchanged) | AS-01, AS-02, AS-09, AS-23 |
+| A02 (configuration, strategy schema) | the strategy field `order_protocol` is required and validated (`strategies/schema.py` L57 to L60, L161 to L167) but read by no placement code (A02 T-14 unchanged); `config/broker_limits.yaml` L38's "429-only" comment against the shared 16388/429 budget | AS-01, AS-03 |
+| A03 (database) | the `orders` table comments that A10's entry rows do not follow: price and trigger "as sent to broker" (`core/schema.sql` L325, L331, L332), the "CO" leg (L320 to L322; the reader ST14 filters `leg='ENTRY' AND variety='co'`), the OSM write vocabulary (L335 to L336); the primary key a duplicate broker id would violate (L316) | AS-06, AS-24 |
+| A04 (adapter, monitor) | what `kite_status_code` holds (ZA L20 to L21, L316; OA-04); the `str()` conversion that could defeat OP-LM3's check (OA-17); the "regular" cancel default met by the entry-failure cancel (ZA L1021 to L1033; OA-22); the bare MARKET entry (ZA L505; OA-16); the `place_order` raises list, which omits the two rate-limit classes the placer handles and lists `ValueError` (ZA L539 to L545; OA-18); whether a non-`BrokerError` can follow a submission; the product coercion (PR-08); the margin cache the 16388 retry invalidates (CS-07, RD-28) | AS-02, AS-06, AS-09, AS-13, AS-14, AS-15, AS-20 |
+| A06 (signal processor) | the caller's outer handler for a non-`BrokerError` from `place()`: PLACEMENT_FAILED and a release only when its local id is set; the trade row left PENDING (`signals/signal_processor.py` L1233 to L1246, as A04 CS-05 records); PQ-02's drain and the SHUTDOWN reject before `place()` | AS-02 |
+| A07 (strategies, screening) | thirteen strategy files declaring CO_PLUS_TGT that no code reads (A07 XS-19 unchanged); the screener's MIS pre-drop, which reads the blocklist the placer writes (A07 SR-20 unchanged) | AS-01, AS-08 |
+| A09 (capital) | `FundManager.release`'s return, ignored by the handler (`capital/fund_manager.py` L637 to L646); the delivery checks that cannot see an entry before its ENTRY row exists (RE-03 unchanged); the reported binding constraint stored as given (PS-06 unchanged); the symbol-direction rule's reading of the placer's final statuses (RE-10 unchanged) | AS-07, AS-08, AS-25, AS-29 |
+| A11 (protective orders, smart target) | the smart-target registration gated on CO_PLUS_TGT (OP L2204 to L2208), never reached while every entry is LIMIT_TRIPLE; the "ORDER PLACED" body's tick marks after SL and TGT before any protective order exists; `_cancel_oco_siblings`, which passes a variety (OP L4531); the exit-side `_cancel_broker_orders` call with one argument (OP L3267, P2-S079), noted in passing | AS-01, AS-09, AS-11 |
+| A12 (reconciler, MIS blocklist module) | PENDING trades with no ENTRY row after a crash in the submission window or a non-`BrokerError` exit (the orphaned-PENDING query, P5-S051); a live order whose cancel failed after a persist or registration failure (CRITICAL `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED`; OP L4488 to L4489 call the reconciler the backstop); the registration route's 'PENDING' ENTRY row left beside a FAILED trade after `untrack`; the blocklist module `core/mis_blocklist.py` (record and TTL) | AS-02, AS-07, AS-08 |
+| A13 (kill switch) | whether `is_active("entry")` can raise (OP L1335, outside the `try`); `hard_kill` on the persist-failure route (OP L1545) and its swallowed exception | AS-02, AS-23 |
+| A14 (notifications) | whether `notifier.send` is synchronous and can delay the broker cancel that follows it in `_handle_placement_failure` (LD TG6: timeouts and retries); delivery of "ORDER PLACED" and "ORDER REJECTED" | AS-08, AS-11 |
+| A15 (reports, dashboard) | readers of the entry row's `price`, `order_type` and first status; the "ORDER PLACED — <symbol>" title parsed by `scripts/generate_screened_stocks_csv.py` L9 and L183 and described in `docs/symbol_logging_audit_2026-05-09.md` L31 to L96 | AS-06, AS-11 |
+| A19 (tests) | `tests/unit/test_order_placer.py` L2808 to L2816: the test named `test_co_plus_tgt_soft_fail_cancels_co` now verifies that `place()` succeeds with a CO only (its docstring); `tests/unit/test_alert_direction_eod_29jun.py` L149 to L161 pins the ORDER PLACED body's direction line only | AS-04, AS-11 |
+| Other A10 parts | part AE: the contract of `place()` (A10-AP-01; A06 ET-01), reservation ownership and the two releases (A10-AP-02; A06 EV-05), the absent validation in `place()` and the protocols (A10-AP-06; A06 WA-07, A08 RT-19, A09 PD-14), unchecked writes (A10-AP-09), the stale texts before submission incl. "does not send Telegram alerts" and the A-3 comment's line references (A10-AP-10); part AL: the unknown protocol at the handoff (A10-AP-33), the smart-target registration (A10-AP-34); part AX: `smart_tgt.enabled` consumption (A10-AP-04), the timeout route, its queue and the G7 docstring (A10-AP-24; A08 VO-04's recovery side) | AS-01, AS-02, AS-08, AS-11, AS-12, AS-21, AS-31 |
 
 ## AS.6 Totals
-STATUS: IN PROGRESS
+STATUS: DONE (counted by script; see the table)
 
 ## AS.7 Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Every point of AS-14: which protocol production used; whether a 429 or 16388 can accompany an accepted order; what
+  `kite_status_code` holds; the adapter's post-submission raises and empty or placeholder ids; whether persist, registration, cancel,
+  timeout or uncaught failures occurred and the broker state after; the broker's reading of the CO entry and of a "regular" cancel of
+  a CO; product divergence; the notifier's timing; duplicate broker ids (A10-U-06 to A10-U-14). Would settle them: the legacy
+  period's `trades` and `orders` rows, the placer's and adapter's logs, the broker's order book and SDK documentation; none is
+  admitted.
+- Rama's intent on the protocol (AS-01) and on a durable record of the broker order before submission (AS-07): not stated in any
+  project record; drafted in AS.8, not asked.
+- Whether M21's pre-submission orders row and its "NOT auto-retried" rule were replaced by OMgr3, BL-8, BL-19 and FIX-072 is an
+  INTERPRETATION (AS-03, AS-06, AS-07, AS-23): no source says in words that M21 is superseded, except LD's OP-LM header ("locked
+  wins") for the kill switch's optionality.
+- Dates: the clone holds one commit, so no line could be dated with `git blame` or `git log`; FIX-016, FIX-072, FIX-093, SNR-V2 and
+  H-10 carry no date in the lines read; the later-source judgements in AS-03, AS-04, AS-08 and AS-19 rest on a source naming the
+  earlier one, not on dates.
+- Production-effective configuration (A10-U-01, part AX's): every committed value cited here is FACT about the file only.
+- **Clone checks after the work** (09-Dec-2026; FACT): recorded at the final save below.
 
 ## AS.8 Draft questions about intent for Rama
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Drafts only; not asked here; each stays OPEN FOR RAMA. Neither is needed to classify a record.
+
+- **AS-Q1 (AS-01).** The strategy files say which order type each strategy should use (most say "cover order with a separate
+  target"), but the system ignores that setting and places every entry as a plain limit order, with the stop-loss and target placed
+  only after the entry fills. Which did you intend: every strategy using the plain limit-order method, each strategy using the method
+  its file names, or something else?
+- **AS-Q2 (AS-07).** The system writes the order to its own records only after the broker has accepted it; if the program stops in
+  between, or the broker does not answer in time, the system can have a live order at the broker with no order record of its own. Was
+  a record of the order meant to be saved before it is sent (as the first placer design said), or was the current order of steps
+  intended?
 
 ## AS.9 Intent sources cited
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Family: CFG configuration (by key); STR strategy files; DOC documents and legacy technical records; CMT comments and docstrings;
+NAM names; LOG log and alert texts; REC earlier approved records; RAMA Rama's recorded intent; TST tests as stated expectations.
+Every legacy source is HISTORICAL.
+
+| # | Source (file:line at `970aabf` unless stated) | Family | What it states | Used in |
+|---|---|---|---|---|
+| 1 | `docs/locked_decisions.yaml` L304 to L315 (P8_P13) | DOC | per-strategy `order_protocol`, CO_PLUS_TGT default, LIMIT_TRIPLE fallback | AS-01 |
+| 2 | `docs/locked_decisions.yaml` L615 to L621 (OP-LM header) | DOC | locked decisions authoritative; "locked wins" over ad-hoc spec | AS-23 |
+| 3 | `docs/locked_decisions.yaml` L626 to L646 (OP-LM1) | DOC | kill-switch check immediately before execute; FAILED, release, raise; optional, None = disabled | AS-21, AS-23, AS-29 |
+| 4 | `docs/locked_decisions.yaml` L648 to L667 (OP-LM2) | DOC | every failure path of `place()` must release; leaks are permanent within the session | AS-02, AS-08, AS-29 |
+| 5 | `docs/locked_decisions.yaml` L676 to L700 (OP-LM3) | DOC | empty broker id is a failure, validated in the protocols; CO TGT soft success (pre-FIX-016) | AS-04, AS-10, AS-16, AS-18, AS-20 |
+| 6 | `docs/locked_decisions.yaml` L137 to L138 (G7 rate limits) | DOC | 4-step 429 backoff to soft kill | AS.1 (searched; A04 RL-01's) |
+| 7 | `docs/locked_decisions.yaml` L1936 to L1945 (TG6) | DOC | notifier POST with timeout, 429 sleep up to 5 s, retries | AS-08 |
+| 8 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L16 to L28 (OP2) | DOC | kill switch mandatory | AS-23 |
+| 9 | same file L54 to L75 (OP5) | DOC | orders row PENDING before the call, SUBMITTED after; FAILED and release on exception | AS-06, AS-07 |
+| 10 | same file L77 to L82 (OP6) | DOC | empty broker id treated as failure | AS-20 |
+| 11 | same file L84 to L88 (OP7) | DOC | the placer's job ends at successful dispatch | AS-11 |
+| 12 | same file L90 to L98 (OP8) | DOC | place is not auto-retried; verify with broker first | AS-03, AS-07 |
+| 13 | `docs/audit/audit_05jul2026.md` L632 to L639, L668, L696, L704 | DOC | LIMIT_TRIPLE executes every entry; YAML field dead config; the half-state is the risk | AS-01 |
+| 14 | `docs/audit/audit_05jul2026.md` L669, L695, L705 | DOC | alerts claim trailing that does not run; make the ORDER PLACED alert honest | AS-11 |
+| 15 | `docs/audit/integrity_audit_2026.md` L1253 to L1260 | DOC | the default decides every trade; YAML field dead config | AS-01 |
+| 16 | `docs/audit/integrity_audit_2026.md` L1269 to L1271, L2897, L3915 | DOC | every ORDER PLACED alert claims smart-target monitoring active; "STILL FALSE" | AS-11 |
+| 17 | `docs/MASTER_PENDING_28-Jul-2026.txt` L462 to L468 (X6) | DOC | the placer discards the strategies' CO_PLUS_TGT | AS-01 |
+| 18 | `docs/MASTER_PENDING_01-Aug-2026.md` L1662 (item 9) | DOC | alert false-safety claims; code half not built | AS-11 |
+| 19 | `config/expected_managers.yaml` L198 to L204 | CFG | co_protocol expected-dormant | AS-01 |
+| 20 | `config/broker_limits.yaml` L38 | CFG | `max_placer_retries` "for 429-only failures" | AS-03, AS-27 |
+| 21 | `config/system_config.yaml` L642 | CFG | `smart_tgt.enabled` master switch for OrderPlacer's SmartTgt wiring | AS-11 |
+| 22 | `config/strategies/*.yaml` (`order_protocol` lines; P2-S017) | STR | 13 CO_PLUS_TGT, 3 LIMIT_TRIPLE | AS-01 |
+| 23 | `orders/entry_engine.py` L6 to L8, L12 to L20 (EE2 to EE4), L42 to L56, L96 | CMT | interface callers depend on; soft failures; protocol-agnostic; tag for traceability | AS-04, AS-05, AS-10, AS-16, AS-19 |
+| 24 | `orders/full_entry_engine.py` L11 to L17 (FEE1 to FEE4), L84, L91 | CMT | routing, ValueError on unknown, per-call selection, thin router | AS-01, AS-12, AS-17 |
+| 25 | `orders/order_protocol_co.py` L12, L26 to L38 (OPC1 to OPC7), L73 to L75 (FIX-016), L86, L103, L106 to L112, L114, L132 | CMT | CO default; CO mechanics; soft failure (OPC4); CO entry only; ignores entry type; tag truncation | AS-01, AS-04, AS-05, AS-09, AS-12, AS-18, AS-19 |
+| 26 | `orders/order_protocol_limit.py` L5 to L11, L29 to L38 (OPL1 to OPL6), L148 to L150, L183, L186 to L194, L199, L207 to L210 | CMT | ENTRY only; v2 default before CO validated; no cleanup on execute failure; tag = trade id; MARKET at price 0 | AS-01, AS-03, AS-05, AS-11, AS-12, AS-15, AS-19 |
+| 27 | `orders/order_placer.py` L15 to L16 (OP2), L21 to L23 (OP4), L24 to L25 (OP5), L28 to L29 (OP7), L31 to L33 (OP9), L41 | CMT | synchronous placement; DB row before broker call; fill map; failure cleanup; protocol by intent; kill switch optional | AS-01, AS-02, AS-07, AS-08, AS-10, AS-11, AS-23 |
+| 28 | `orders/order_placer.py` L42 to L52 (OP-LM2, OP-LM3 in the docstring) | CMT | every BrokerError and soft path releases; empty broker id raises | AS-03, AS-20 |
+| 29 | `orders/order_placer.py` L55 to L86 (OP-BL8a to f) | CMT | atomic persist after acceptance; cancel, FAILED, release, hard_kill on persist failure; hard_kill only there; best-effort cancel | AS-03, AS-04, AS-07, AS-08, AS-23, AS-24 |
+| 30 | `orders/order_placer.py` L89 to L113 (OP-BL19a to d) | CMT | 429-only retry; no sleep; exhaustion cleanup; duplicate safety, superseded example | AS-03, AS-22 |
+| 31 | `orders/order_placer.py` L116 to L120 (OP-NS1) | CMT | SL and TGT deferred to fill time | AS-11 |
+| 32 | `orders/order_placer.py` L163 to L173 (OP-AR1, OP-AR2), L176 to L194 (OP-EF2a, OP-EF2b) | CMT | insert before track; registration cleanup without hard_kill | AS-10, AS-23, AS-24 |
+| 33 | `orders/order_placer.py` L618, L625 to L628, L633, L661 to L662 | CMT | kill switch may be None; defaults if no backoff config; ORDER PLACED wiring; adapter injected for 16388 | AS-09, AS-11, AS-23, AS-27 |
+| 34 | `orders/order_placer.py` L854 to L858, L864 to L868 | CMT/LOG | the ORDER PLACED body and its labels | AS-11 |
+| 35 | `orders/order_placer.py` L886, L1013 | CMT | sizing audit stored on the trades row | AS-25 |
+| 36 | `orders/order_placer.py` L928 to L931 | CMT | the adapter is the sole snap point | AS-26 |
+| 37 | `orders/order_placer.py` L966 to L970 (H-3) | CMT | no cross-module private attribute access | AS-09 |
+| 38 | `orders/order_placer.py` L1018 to L1026 (H-21 / M-5) | CMT | link before execute; hard failure on link error | AS-30 |
+| 39 | `orders/order_placer.py` L1307 to L1315, L1320 to L1334, L1467 to L1471 | CMT | retry comments (protocol cancels; FIX-072 addition; A-3 re-check) | AS-03, AS-21 |
+| 40 | `orders/order_placer.py` L1434 to L1437 (FIX-068) | CMT | timeout: do not mark FAILED or release; UNKNOWN_IN_FLIGHT | AS-29, AS-31 |
+| 41 | `orders/order_placer.py` L1477 to L1491 (H-10) | CMT | shared budget; non-BrokerError leaves the trade PENDING and leaks the reservation; 16388 means no position | AS-02, AS-03, AS-13 |
+| 42 | `orders/order_placer.py` L1504 to L1506, L1527 to L1531, L1566, L1683 to L1688 | CMT | soft failure comment; orders live with no DB rows undetectable by the reconciler; empty broker id skip; no hard_kill on registration failure | AS-04, AS-07, AS-10, AS-23 |
+| 43 | `orders/order_placer.py` L4402 to L4421 | CMT | handler steps; "Cancellation is first"; REJECTED for 16388; alert on rejection | AS-08, AS-13, AS-29 |
+| 44 | `orders/order_placer.py` L4456 to L4461, L4581 to L4591, L4646 to L4655, L4658 | CMT | MIS record; cancel never raises, release regardless; adapter on the protocols; persist propagates; product from the resolver | AS-06, AS-08, AS-09, AS-28 |
+| 45 | `orders/order_manager.py` L10 to L40 (OMgr1 to OMgr11) | CMT | thin DB layer; trade id and PENDING_FILL; broker id as orders key; link; atomic entry sequence | AS-07, AS-24, AS-25, AS-30 |
+| 46 | `core/exceptions.py` L215 to L221, L243 to L258, L261 to L281, L284 to L298 | CMT | timeout backoff; client-side limit; 429 retry without caller sleep; shutdown abort is not a failure | AS-02, AS-22 |
+| 47 | `core/mis_blocklist.py` L5 to L19, L33 to L35 | CMT | observe the broker's MIS-blocked phrase; case-insensitive substring match | AS-08 |
+| 48 | `core/schema.sql` L320 to L342 | CMT | orders row as sent; price, trigger, CO leg, OSM status vocabulary | AS-06 |
+| 49 | `core/state_store.py` L2220 to L2224 (ST14) | CMT | the CO ENTRY row filtered `leg='ENTRY' AND variety='co'` | AS-06 |
+| 50 | `core/ids.py` L111 to L112 | CMT | internal deduplication uses the full trade id | AS-19 |
+| 51 | `broker/zerodha_adapter.py` L20 to L23 (ZA6, ZA7), L142, L150, L1026 to L1033 (A04's) | CMT | context keys; PENDING then SUBMITTED; internal id always assigned; caller owns the transition; variety for CO cancels | AS-06, AS-08, AS-09, AS-10, AS-13 |
+| 52 | `broker/order_state_machine.py` L9 to L13, L101 to L102 (A04's) | CMT | PENDING precedes submission; UNKNOWN_IN_FLIGHT for a timeout on place | AS-06, AS-31 |
+| 53 | `main.py` L3052 to L3054 (A01's) | CMT | the placer records broker MIS-blocks | AS-08 |
+| 54 | `tests/unit/test_order_placer.py` L735 to L760, L2809 to L2815 | TST | unknown protocol ValueError; post-FIX-016 no CO soft failure | AS-04, AS-17 |
+| 55 | `tests/unit/test_order_placer.py` L2691, L2729, L2999, L3109 (names) | TST | persist failure cancels and fires hard_kill; protocol reject does not; registration cleanup | AS-23 |
+| 56 | `tests/unit/test_a3_entry_kill_recheck.py` L155 (name) | TST | a kill during a 429 backoff rejects on the retry | AS-21 |
+| 57 | `tests/unit/test_alert_direction_eod_29jun.py` L149 to L161 | TST | ORDER PLACED body: direction line first | AS-11 |
+| 58 | log texts `order_placer.16388_*`, `.429_*`, `.place_timeout_UNKNOWN_IN_FLIGHT`, `.ef2_track_failure_cleanup`, `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED` (OP L1364, L1381, L1407, L1421, L1439, L1715, L4598, L4613, L4624) | LOG | the outcome each route announces | AS-03, AS-08, AS-14 |
+| 59 | names `max_429_retries`, `retried_16388`, `rejection_reason`, `suppress_alert` (OP L1316, L1318; EE L65; OP L4400) | NAM | weak intent: a 429 budget; one 16388 retry; soft-failure reason; caller-sent alert | AS-03, AS-04, AS-08 |
+| 60 | A01 to A09 AUDIT records of the 43 inherited items (algocore_system `2a43913`) | REC | the owners' findings and what each asks of A10 | AS.2.3 and the records named there |
+| 61 | Decision Register D-48, D-49; Open Issues Register; Audit Findings Register (searched) | RAMA | scope and boundaries; no statement on this part's subjects | AS.1 (h) |
+| 62 | `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md` L1796 to L1938 (algocore_system) | DOC | existing technical record's account of the six modules | AS-32 |

@@ -10,7 +10,7 @@ Abbreviations as in the draft: OP = orders/order_placer.py; OM = orders/order_ma
 
 ## A. Verdict table
 ### A1. P3 draft (P3-S001 to P3-S134)
-STATUS: IN PROGRESS (S001-S050 done)
+STATUS: IN PROGRESS (S001-S075 done)
 
 | Statement | Verdict | Note |
 |---|---|---|
@@ -64,6 +64,31 @@ STATUS: IN PROGRESS (S001-S050 done)
 | P3-S048 | CONFIRMED | OP:2156-2171. |
 | P3-S049 | CONFIRMED (wording nit) | OP:2173-2199. target_price is `float(trade_row.get("tgt_initial", 0) or 0)` (OP:2189), not `trade_row["tgt_initial"]`; same effect. |
 | P3-S050 | CONFIRMED | (a) OP:498-503 no slot, OP:2177; (b) main.py:3061-3087 passes no breakeven_manager, OP:577/622 default None. docs/audit/audit_05jul2026.md:669 states both disablers (HISTORICAL). Direction Rev 1 line 300 is the A02 lead cited. Open point 3: section D. |
+| P3-S051 | CONFIRMED | OP:2201-2240; OP:1746-1750 contrast; orders/smart_tgt_manager.py:249-264 (ValueError on duplicate; no-op when disabled); main.py:2973-2979 (enabled=True), 3071-3072. Open point 4: section D. |
+| P3-S052 | CONFIRMED | OP:961 order_protocol = self._default_protocol; OP:572 default "LIMIT_TRIPLE"; main.py:3061-3087 passes no default_order_protocol. INTERPRETATION label right. |
+| P3-S053 | CONFIRMED | create_trade at OP:996-1005 writes sl_initial=sl_price, tgt_initial=tgt_price; no update call in OP:2089-2239. The carve-out addendum P3A-S009 now supplies the write-back fact (no write of actual_tgt_price in OP/OM); the pointer "may add facts here later" is satisfied by P3A-S009. |
+| P3-S054 | CONFIRMED | No bus.publish, no kill-switch call/check, no orders write in OP:1767-2240 (grep). |
+| P3-S055 | CONFIRMED | OP:2825-2833, 3128-3136. |
+| P3-S056 | CONFIRMED | All six rows verified (OP:1881-1896, 2071-2086, 2156-2171). |
+| P3-S057 | CONFIRMED (nit) | "OPEN if record_entry_fill succeeded, or still PENDING if it failed": more exactly, its prior status if it failed (normally PENDING; a terminal status when the trigger blocked the write, P3-S077). |
+| P3-S058 | CONFIRMED | OP:1898-1912; OP:2087; OP:2173-2239; methods annotated -> None. |
+| P3-S059 | CONFIRMED | No try at OP:1880-1896, 2070-2086, 2152-2171. The final hop ("raises EventDispatchError to the monitor") differs by event: see P3-S070 correction. |
+| P3-S060 | CONFIRMED | |
+| P3-S061 | CONFIRMED | Pointer: orders/full_entry_engine.py:121, 200, 206. |
+| P3-S062 | CORRECTED (R4 qualifier) | Routes R1-R6 verified (MON:530-590, 794-867, 883-978, 1074-1126, 1128-1207; main.py:1761-1774, 3004-3011). Correction to R4: the ENTRY-leg return at MON:940 happens only when `first_partial` is true (MON:904, 911); an ENTRY leg seen PARTIAL on a later poll (for example when the R3 _handle_terminal raised before the transition/untrack, MON:1037 publish has no try) falls through to the R4 timeout path. "In practice the '' leg" should be INTERPRETATION. Also R3/R4 publish OrderPartiallyTerminated only if entry.filled_qty > 0 (MON:1033); with a zero recorded fill the zero-fill path follows. |
+| P3-S063 | CONFIRMED | reason string f"entry_{status.lower()}_zero_fill" = "entry_cancelled_zero_fill" (OP:1993). |
+| P3-S064 | CONFIRMED | MON:564, 840, 1113, 1198 direct transitions; MON:895-897, 1044. UNKNOWN label right. |
+| P3-S065 | CONFIRMED | MON:1116-1126; rejection_reason = entry.status_message from the last (OPEN) poll (MON:766, 1328-1333); OP:1975-1989 alert text "Broker rejected entry order after placement."; main.py:825-829 soft_kill. |
+| P3-S066 | CONFIRMED | MON:871-875 (also fires on_orphan -> soft_kill, main.py:825-829). |
+| P3-S067 | CONFIRMED | R2 force-close fires once per day (MON:812-818), so a failed R2 cancel is not retried by R2; later events of the still-watched order reach A10 normally. |
+| P3-S068 | CONFIRMED | MON:602-630 (R2 at MON:615 runs before the per-order loop, outside the per-order try at MON:623); main.py:1767-1774. |
+| P3-S069 | CONFIRMED | MON:340-385 (DETECT-ONLY MON:371-374); EV:172-192. Note: the rehydrate_from_store docstring (MON:400-403) still says orphans "must be marked FAILED with capital released" — stale intent text vs MON:346-357 (A04's; mention only). |
+| P3-S070 | CORRECTED | The poll-cycle catch (MON:623-630) applies only to exceptions escaping _process_order. For OrderStatusChanged, the publish is wrapped in _safe_transition's own try (MON:1311-1349): an EventDispatchError from a failing A10 handler (for example the fallback path's protective call, P3-S040) is logged as "order_monitor.status_changed_publish_failed" and swallowed there, and the caller then continues (for example untrack at MON:565, 841, 1070, 1114, 1199). For OrderFilled (MON:999-1012) and OrderPartiallyTerminated (MON:1037-1051) there is no try: the EventDispatchError propagates out of _handle_complete / _handle_terminal to the poll-cycle catch, skipping untrack (MON:1020) after OrderFilled, and skipping the terminal transition and untrack (MON:1064-1070) after OrderPartiallyTerminated (so the order stays watched; the re-publish is the A04 MO-26 subject). "The OSM transition is not reversed" is right for OrderFilled and OrderStatusChanged; for OrderPartiallyTerminated the terminal transition has not yet happened. For R1 (shutdown) and R2 there is no OrderFilled/OrderPartiallyTerminated publish, so nothing propagates. Monitor-side consequences remain A04's. |
+| P3-S071 | CONFIRMED | OM:148-171. |
+| P3-S072 | CONFIRMED | OM:155-163. |
+| P3-S073 | CONFIRMED | core/schema.sql:343-346. |
+| P3-S074 | CONFIRMED | OM:726-752; callers OM:156, orders/order_reconciler.py:4593 (non-test git grep). |
+| P3-S075 | CONFIRMED | (a)-(c) verified; only CREATE TRIGGER in core/schema.sql is :291; OSM:11-28; MON:1312-1318. |
 
 ### A2. Carve-out addendum (P3A-S001 to P3A-S021)
 STATUS: IN PROGRESS

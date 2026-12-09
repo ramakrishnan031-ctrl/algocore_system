@@ -178,16 +178,86 @@ Each row was examined under the six Document 04 section 5.3 categories; the row 
 | AX-10 | Restart recovery, entry side (STUDY 8.2), beyond A10-AP-24 and A10-AP-27 | the `rehydrate_fill_map` docstring OP L775-L801 (B.1, 2026-04-25): exit legs only, keyed by the broker id because "the original ord_-prefixed id ... is not persisted", "ENTRY legs are intentionally skipped: their reservation_id is gone post-restart ... would call commit_to_used with an unknown reservation_id"; "Returns the number of entries inserted" | OP L803-L838: reads the open orders rows, inserts one row per SL/TGT/EOD leg with a non-empty broker id not already present, under the lock, with an empty reservation id and default side, prices, intent and ratio; ENTRY skipped (OP L819-L820); a fetch failure returns 0; called once at `main.py` L3955 after the capital rehydration, the synchronous reconcile and the monitor's rehydration, before the threads (P5-S045 to P5-S047) | P5-S045 to P5-S048; P3-S016 to P3-S018 | MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part AL; the timeout part in AX-01); how the exit handler uses the defaulted fields (A11 pointer). Categories examined: intended against actual, flow and state, failure handling. Owner A10; A04 (monitor rehydration), A09 (capital), A12 (reconcile) as call sites |
 
 ## AX.5 Handoffs to other topics
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Receiving-side behaviour is not audited here; each line names the owner, the place and what to examine. Nothing is transferred; the owners' records stay unchanged.
+
+| To | What to examine (file:line at `970aabf`) | From |
+|---|---|---|
+| A01 (orchestration) | the only `OrderReconciler` construction passes no `order_placer` (`main.py` L3124-L3139), so the placer's timeout queue (OP L1457-L1463) has no running reader; the four KNOWN DEFECT conditions as A10 found them: (a) holds, (b) holds for the read on this wiring, (c) holds, (d) holds for the queue's stated purpose (A04 CS-08 unchanged) | AX-01 (iv) |
+| A12 (reconciliation) | the prepass gate (`orders/order_reconciler.py` L844-L845) and its two feeds (L4178-L4196): a timed-out trade that survives a restart (durable status UNKNOWN_IN_FLIGHT, A10's queue empty) is in neither feed, even with the placer passed; whether CHECK9 or another check acts on a filled timed-out entry on the committed wiring (the A2 design's §5 backstop) | AX-01 (iv), (v) |
+| A03 (persistence) | the start-up queries `get_open_orders_for_rehydration` (`core/state_store.py` L1041-L1078) and `get_orphaned_pending_trades` (L1080-L1110): neither selects UNKNOWN_IN_FLIGHT (nor PENDING_FILL, part AL's A10-AP-27) | AX-01 (v) |
+| A09 (capital) | the comments `capital/fund_manager.py` L1044-L1050 and L2238-L2241, which expect the recovery to rebuild a crashed UNKNOWN_IN_FLIGHT entry's reservation from the ledger, against a recovery that cannot see such a trade after a restart; the second-commit `hard_kill` contract (`capital/fund_manager.py` L1085-L1087) that a double-processed fill would meet | AX-01 (v); AX-02 |
+| A04 (broker interface) | whether every live publication of `OrderFilled`, `OrderPartiallyTerminated` and `OrderStatusChanged` runs on the monitor's poll thread (`broker/order_monitor.py` L503-L508, L1000, L1038, L1334), on which A10's deduplication depends; the timeout mapping (`broker/zerodha_adapter.py` L307-L329; OA-01 unchanged) that decides whether `place()`'s timeout route is reached | AX-02; AX-01 (c) |
+| A13 (kill switch) | the usage example `capital/kill_switch.py` L245 names `order_placer.cancel_all_open`, which OrderPlacer does not define; `main.py` passes no `on_hard_kill_cancel_fn` | AX-06 (3) |
+| A11 (protection, exits) | the thirteen pointer items and A04 CG-12 (AX.2.3), owner rows unchanged; for CG-06: the `_FillEntry` carries both `order_protocol` (LIMIT_TRIPLE on the committed wiring) and `intent` (OP L498-L503), and the exit path derives the product from the protocol (OP L2328-L2338); the `_ltp_callback_registered` flag set without a lock (OP L3407-L3409) | AX.2.3; AX-09 |
+| A06 (signal intake) | A05 DC-08's interface side: the writer of `signals.triggered_at` is `signals/webhook_receiver.py` L958 (an A06 file); no A10 file writes or reads it | AX.2.3 (DC-08) |
+| Part AL (within A10) | A04 CS-08 (allocated to AL) and AX-01 (iv) hold the same wiring fact: count once; AX-01 holds A10's re-examination of the four conditions that CS-08 asks for; A10-AP-34 and A02 K-28 hold the `smart_tgt.enabled` registration (AX-04 counts nothing of it); A10-AP-27 holds the post-restart entry events; A10-AP-28 the OPEN status after a partial (P11b side in AX-06); A10-AP-39 the synchronous protective work | AX-01, AX-04, AX-06, AX-09, AX-10 |
+| Part AS (within A10) | AS-03's and AS-31's pointers to A10-AP-24 resolve to AX-01 (which also holds A08 VO-04's recovery side); AS-11 (iii) keeps the alert text | AX-01; AX-04 |
+| Part AE (within A10) | AE-12 keeps the liquidity and drift wiring half of A10-AP-04; AE-02's and the A09 LR-22 inline note's "part AS (A10-AP-24)" should read part AX (as the AE check found) | AX.2.1 |
 
 ## AX.6 Totals
-STATUS: IN PROGRESS
+STATUS: DONE (counted by a script over AX.2 and the manifest; the script read only this draft and the manifest and was not kept, D-17)
+
+- **Allocated items:** 32 (4 AUDIT points, 6 UNKNOWNs, 22 inherited items); disposed in AX.2: 32, each exactly once (none missing, none extra, none twice; "A04 CS-10" and "CS-10 (A04)" forms both matched).
+- **How disposed:** by an AX record 15 (A10-AP-04 → AX-04 (with AE-12 and parts AL and AS cited for the other halves); A10-AP-24 → AX-01; A10-AP-26 → AX-02; A10-AP-40 → AX-06; A10-U-01, U-17, U-20, U-22, U-23, U-24 → AX-03; A05 IN-06, IR-01, DC-09 → AX-03; A01 M-44 → AX-08; A05 XC-06 → AX-07); by a pointer 15 (to A11: A03 Q-06, A04 CS-10, PR-10, PR-11, CG-05, CG-06, CG-07, CG-12, A05 LF-13, LF-17, IN-07, A09 PD-05, FL-09, FL-27; to A06: A05 DC-08); inline 2 (A01 M-31 and A09 PS-01: A10 side confirmed, wording or another topic's text, no separate A10 result, not counted).
+- **Records:** 10 IDs, AX-01 to AX-10, contiguous, each defined once: **ISSUE 2** (AX-01; AX-02, latent), **UNKNOWN / NOT ESTABLISHED 1** (AX-03, seven points), **MATCH 7** (AX-04 to AX-10; AX-06 with a recorded conflict; AX-05, AX-09 and AX-10 are coverage rows with no allocated item of their own).
+- **KNOWN DEFECT (provisional) given: 0.** Considered and not given: AX-01 ((a), (c), (d) hold; (b) fails for A10's code: the failing read lies in A01's wiring and A12's gate and feeds; the conditions are handed to A01 and A12), AX-02 ((b) fails; (c) not established). Not considered: AX-03 (UNKNOWN); the MATCH rows.
+- **Not counted here (counted elsewhere, cited):** AE-12 (A10-AP-04's liquidity and drift wiring); AE-09 (OP4); AS-11 (iii) (the smart-target alert text); part AL's A10-AP-34 and A02 K-28 (`smart_tgt.enabled` registration); AS-31 (the timeout trade status); A04 CS-08 (AL).
+- **Records observations (not counted):** 1 (AX-05: constructor defaults differing from schema defaults without effect on the one construction site).
+- **Draft questions for Rama:** 2 (AX.8; not asked).
 
 ## AX.7 Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE
 
-## AX.8 Draft questions about intent for Rama
-STATUS: IN PROGRESS
+- The runtime of every record (AX-03): no production database, log, broker answer, VM file or thread dump was read.
+- The date of the `BrokerTimeoutError` docstring and of the FIX-068 and FIX-028 texts: the clone holds one commit, so `git log` cannot date lines; FIX-068 (2026-05-16) and FIX-028 (2026-05-14) are dated as the approved A04 AUDIT dates them (CS-08, MO-12); the A2 design and OP-LM2 carry their own dates. The MATCH-with-conflict readings in AX-01 (i), (ii) and AX-06 (1) rest on those datings.
+- Whether any path outside A10's files (A12's CHECK9 or the operator) acted on a timed-out entry on the committed wiring (AX-01; A12's).
+- **Open points for Claude:** (1) the lead's message counts the eleven D-49 items among AX's 13 pointer items; the manifest allocates ten of them to AX and A04 CG-02 to part AL (row "A04 CG-02 INH AL"), and AX's 13 pointer items are those ten plus A03 Q-06, A05 LF-13 and A05 LF-17; AX disposed of the 32 manifest rows as allocated. (2) A04 CS-08 (part AL) and AX-01 (iv) hold the same wiring fact: the assembly should count it once and keep AX-01 as the record of A10's re-examination of the four conditions that CS-08 asks for. (3) A10-AP-04: the brief's example, `smart_tgt.enabled` consumption, was examined and found fully held by part AL (A10-AP-34, as BRIEF_AUDIT_AL directs; A02 K-28 is AL's) and AS-11 (iii); if AL's final draft does not count the registration, AX-04 should take it. (4) AX-06 (6) rejects the STUDY's reading of module 21's "(lock; ordered)" as a lock statement (P5-S088); please confirm. (5) AX-06 (1) gives P11b against FIX-028 as a MATCH with a recorded conflict under the A01 section 1.6 rule (later-dated source), while the locked file states "locked wins"; AE-21 applied the locked file's rule where the locked text was the later source, so the two readings are consistent, but the assembly may wish to state the rule once. (6) For part AS's pointers: A10-AP-24 → **AX-01**; A10-AP-04 → **AX-04** (with AE-12, AL's A10-AP-34 and AS-11 (iii) for the other halves).
+
+## AX.8 Draft questions about intent for Rama (plain wording; not asked here)
+STATUS: DONE
+
+- **Q1 (AX-01):** When the broker did not answer an order in time, the system was designed to mark the trade "unknown" and let the reconciler check with the broker a few seconds later. In the committed start-up code the reconciler was started without that link, and the list of such trades was kept only in memory, so a restart forgot them. Do you recall any trade left in an "unknown" state after a broker timeout, and was the reconciler meant to be linked to the order placer in production?
+- **Q2 (AX-06):** The locked rule P11b said: if an entry is only partly filled when its time runs out, sell the filled part at market and mark the trade failed. The later code instead keeps the filled part as an open trade and protects it with a stop-loss and target. Which behaviour did you want?
 
 ## AX.9 Intent sources cited
-STATUS: IN PROGRESS
+STATUS: DONE
+
+File:line at `970aabf` unless another record is named; all legacy sources HISTORICAL; intent only, never proof of behaviour.
+
+| # | Source | Family | What it states | Used in |
+|---|---|---|---|---|
+| 1 | `orders/order_placer.py` L1434-L1437 (FIX-068) | comment | timeout: do not mark FAILED, do not release; UNKNOWN_IN_FLIGHT; "let reconciler poll the broker" | AX-01 |
+| 2 | `orders/order_placer.py` L655-L657 (FIX-068) | comment | queue value shape `{signal_id, reservation_id, internal_order_ids: list}`; "order_reconciler polls these and resolves them after 3 cycles (45s)" | AX-01 |
+| 3 | `orders/order_placer.py` L758-L760 | docstring | the getter is "Called by order_reconciler during CHECK_UNKNOWN_IN_FLIGHT check" | AX-01 |
+| 4 | `docs/design/a2_timeout_retry_design_02jul2026.md` §3, §5, test table rows 1, 3, 5 (02-Jul-2026) | document | the recovery owns a timed-out entry; do not retry; reservation held; dependency on the reconciler thread; "until restart" | AX-01 |
+| 5 | `signals/signal_processor.py` L1465-L1477 (A-2, 02-Jul) | comment (A06 file) | the 15 s recovery is the "SOLE owner"; reservation relinquished without release | AX-01 |
+| 6 | `core/exceptions.py` L215-L218 | docstring | `BrokerTimeoutError`: "Caller should apply the G7 backoff sequence (1s / 5s / 30s / soft_kill)" | AX-01 (i) |
+| 7 | `docs/locked_decisions.yaml` L135-L138 (G7) | document | 4-step backoff on 429 | AX-01 (i) |
+| 8 | `docs/locked_decisions.yaml` L648-L668 (OP-LM2, locked 2026-04-16); `orders/order_placer.py` L42-L44 | document; docstring | release on every placement-failure path / "Every BrokerError" | AX-01 (ii) |
+| 9 | `capital/fund_manager.py` L1044-L1050, L2238-L2241 | comment (A09 file) | a crashed UNKNOWN_IN_FLIGHT entry's reservation is rebuilt from the ledger for the tag-correlation recovery | AX-01 (v) |
+| 10 | `orders/order_reconciler.py` L211-L213, L835-L845, L4158-L4168 | comment (A12 file; reader-side context) | the absence poll budget 3, "~45s at the 15s reconcile poll, matching FIX-068"; the prepass replaces `_check_unknown_in_flight` | AX-01 (texts) |
+| 11 | `orders/order_placer.py` L30 (OP8) | docstring | "Thread-safe: _fill_map guarded by threading.Lock" | AX-02, AX-09 |
+| 12 | `orders/order_placer.py` L1771-L1772, L1806-L1807, L1935-L1936, L2093 | docstring | "must be thread-safe"; "pops ... atomically, so ... cannot double-process"; "Safe to call once per internal_id" | AX-02 |
+| 13 | `orders/order_placer.py` L195-L206 (OP-EF2c, OP-EF2d) | docstring | the track-failure trigger near-impossible; the fill-before-map race "NOT addressed", "Not production-reachable" | AX-02 |
+| 14 | `orders/order_placer.py` L690-L691 | comment | synchronous subscription, "no deadlock risk" | AX-09 |
+| 15 | `orders/order_manager.py` L38-L40, L355-L356 | docstring | callers must not wrap `insert_orders_atomic` in their own transaction | AX-09 |
+| 16 | `core/config_loader.py` L1687-L1700; `config/system_config.yaml` L641-L646 | configuration | `smart_tgt` master switch "if false, OrderPlacer skips SmartTgt wiring" / "skips register_trade"; trigger and step required fractions | AX-04; AX.2.1 |
+| 17 | `orders/order_placer.py` L597-L603 (BL-7b) | comment and check | CO_PLUS_TGT needs trigger_pct/step_pct; manager without configuration refused | AX-04 |
+| 18 | `config/system_config.yaml` L155-L206, L323-L325, L648-L718; `config/broker_limits.yaml` L38; `core/config_loader.py` L346-L379, L807-L816, L1765-L1808, L2027-L2029, L2205-L2233; `orders/order_placer.py` L571-L596, L625-L628 | configuration; comments | committed values, schema defaults, constructor defaults and their comments | AX-05 |
+| 19 | `docs/locked_decisions.yaml` L325-L332 (P11b) | document | partial fill at timeout: force-exit at MARKET, FULLY FAILED, release all | AX-06 (1) |
+| 20 | `orders/order_placer.py` L1789-L1807 (FIX-028, 2026-05-14 per A04 MO-12); `core/events.py` L113 | docstring | protect the filled quantity; record OPEN | AX-06 (1) |
+| 21 | `docs/locked_decisions.yaml` L618-L621 | document | "locked_decisions.yaml is authoritative ... locked wins" (legacy precedence text) | AX-06 (1) |
+| 22 | `orders/order_placer.py` L403-L404 | comment | EOD leg valid though `eod_squareoff` does not populate the map | AX-06 (4) |
+| 23 | `capital/kill_switch.py` L245 | docstring (A13 file) | usage example `on_hard_kill_cancel_fn=order_placer.cancel_all_open` | AX-06 (3) |
+| 24 | `broker/order_monitor.py` L341-L356, L399-L403 | docstring (A04 file) | orphaned PENDING: detect-only against "must be marked FAILED with capital released" | AX-06 (5) |
+| 25 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L11, L54-L75, L90-L98; module 13 L48, L69; module 15 L42; module 16 L17; module 20 L61; module 22 L129 | document | "LOCK BEFORE BUILD"; "(lock)" marks locked items; OP5 pipeline; OP8 placement idempotency | AX-06 (6); AX-02 (not compared) |
+| 26 | `orders/breakeven_manager.py` L395-L397; OP L577, L622 | comment | `main.py` never constructs a BreakevenManager; "None = disabled" | AX-07 |
+| 27 | A05 XC-06 (A05 AUDIT L3187-L3197), citing `config/expected_managers.yaml` "expected-absent" | earlier approved record | the breakeven manager is expected absent | AX-07 |
+| 28 | `orders/order_placer.py` L21 (OP4); A01 M-44 (A01 AUDIT L2030) | docstring; earlier record | trade id "inside place()"; the unused import | AX-08 |
+| 29 | `orders/order_placer.py` L775-L801 (B.1, 2026-04-25) | docstring | exit legs rebuilt only; ENTRY skipped and why; broker id as key | AX-10 |
+| 30 | `orders/order_placer.py` L421-L424 | comment | "Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT" | AX.2.3 (M-31) |
+| 31 | `capital/position_sizer.py` L296, L490 (FIX-066) | comment (A09 file) | "order_placer places at entry_price * (1 + entry_offset_pct)" | AX.2.3 (PS-01) |
+| 32 | A04 CS-08 (A04 AUDIT, block CS-08), MO-12, MO-13; A02 K-28, L-13 | earlier approved records | the recovery wiring and the four conditions left to A10 and A12; FIX-028 dating; the switch reaching no acting consumer; P11b's fields | AX-01, AX-04, AX-06 |
+| 33 | Decision Register D-48, D-49 | Rama's recorded intent | B1, B2, Q1 (b); the eleven items as "A11 pointers, explained" | AX.2.3 |

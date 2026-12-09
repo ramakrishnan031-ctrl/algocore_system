@@ -38,7 +38,7 @@ STATUS: IN PROGRESS, continues at the intent-source search record (families 5.1 
 STATUS: IN PROGRESS
 
 ## AS.3 ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues after AS-04
+STATUS: IN PROGRESS, continues after AS-09
 
 Conventions: OP = `orders/order_placer.py`; OM = `orders/order_manager.py`; FEE = `orders/full_entry_engine.py`; EE =
 `orders/entry_engine.py`; CO = `orders/order_protocol_co.py`; LIM = `orders/order_protocol_limit.py`; ZA =
@@ -238,6 +238,224 @@ A09 AUDIT's readings of (b) and (c).
 - **Cross-reference:** A10-AP-15; AS-08 (the soft route's omitted symbol, part (v)); AS-16 (`__post_init__`, MATCH).
 - **Rama:** not needed.
 
+##### AS-05 — The abstract `execute` signature lacks `order_protocol` and `entry_order_type`, and the placer depends on the concrete engine and on the protocol name, against EE's "protocol-agnostic" interface; the CO protocol ignores `entry_order_type`, so a MARKET request would be sent as an SL-type cover order at the entry estimate (latent)
+
+- **Area and flow:** EE L85 to L98 (abstract signature) → FEE L72 to L86 (adds `order_protocol`, `entry_order_type`) → CO L91 to
+  L103 / LIM L171 to L183 (add `entry_order_type`); OP L564 (`entry_engine: FullEntryEngine`), OP L1354 to L1355, L1625, L1738
+  (protocol passed and read); the retest route's `entry_order_type="MARKET"` (P1-S023; route not constructed at the committed
+  `wait_for_retest_enabled: false`, P1-S021).
+- **Issue category:** Intended against actual (design text against code); Consistency across components; Weakness (silent
+  conversion, latent).
+- **Intended behaviour and source (HISTORICAL):** EE L6 to L8: "Defines the interface that FullEntryEngine (and future
+  ScalingEntryEngine) must implement. Callers depend only on this interface, not the concrete implementation"; EE4 (L19 to L20):
+  "Protocol-agnostic interface: callers don't know whether CO or LIMIT_TRIPLE is used underneath". For the MARKET entry: OP L888
+  and LIM L183 (SNR-V2: "MARKET" for the WAIT_FOR_RETEST confirm entry) and LIM L207 to L209 (the fill "lands at LTP"); for the
+  CO: CO L103 ("accepted for engine symmetry; CO ignores it (CO entry is always order_type="SL")"), OPC2 (CO L27): "CO uses
+  variety="co", order_type="SL"".
+- **Actual code path:** EE L85 to L98; FEE L84 to L85, L114 to L119; CO L103, L122 to L133 (`order_type="SL"`, `price=entry_price`);
+  LIM L183, L210 to L219; OP L564, L1345 to L1356, L1596, L1625, L1738.
+- **Actual behaviour and effective value:** FACT: the abstract contract has nine parameters; the concrete engine and both protocols
+  add parameters the abstract one lacks (P2-S005, P2-S006); the placer is typed to the concrete engine, passes the protocol name
+  and branches on the protocol name in the result and, after a fill, in the handoff (P5-S001 to P5-S006, AL's subject). FACT: the
+  CO `execute` accepts `entry_order_type` and does not read it (P2-S025). INTERPRETATION: a MARKET request routed to the CO protocol
+  would be sent as an SL-type CO with `price=entry_price` (the retest path's estimate) and `trigger_price=sl_price`; at the committed
+  wiring neither the CO protocol (AS-01) nor the retest route (P1-S021) is reached, so the conversion is latent.
+- **Evidence:** P2-S005, P2-S006, P2-S025, P2-S027, P2-S127; the lines above.
+- **Result and classification:** ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): EE's stated
+  interface (callers depend only on it; protocol-agnostic) against a caller bound to the concrete engine and to the protocol
+  name (design text against code). Part (ii), latent: the SNR-V2 texts intend a MARKET entry filling at the LTP, while the CO's own
+  comment intends that CO ignores the order type; the two meet only if the retest route and the CO protocol are both active, and
+  then a MARKET request would be sent silently as an SL-type CO (a conflict the code resolves one way, unwarned). Basis of "minor"
+  (part (i)): no admission decision, size, capital figure or stored status changes at the committed values. KNOWN DEFECT
+  considered for part (ii) and not given: (a) holds (the CO's fixed `order_type="SL"`); (b) holds (the parameter is never read,
+  so the conversion is certain whenever the case occurs); (c) fails (the case needs the CO protocol, which no committed wiring
+  selects, together with the retest route, which the committed configuration does not construct); (d) fails (the CO comment
+  intends exactly this). Part (i): not considered (design text).
+- **Severity or impact where established:** minor for part (i), basis above; part (ii) latent.
+- **Owner:** A10.
+- **Cross-reference:** A10-AP-16; AS-01; AS-15 (the MARKET entry at the LIMIT protocol); A08 RT-32 (AS-15).
+- **Rama:** not needed.
+
+##### AS-06 — The entry `orders` row: no price or trigger price, order type "LIMIT" for a MARKET entry, first status 'PENDING' written after the broker accepted the order (against the write vocabulary in which PENDING precedes submission); with MATCH parts (the product from OrderPlacer's resolver, the leg "ENTRY" for a CO entry as the CO reader filters, `placed_at` after the broker's return)
+
+- **Area and flow:** `_persist_entry_orders` (OP L4637 to L4706) → `OrderInsertSpec` (OM L66 to L83) → `insert_orders_atomic`
+  (OM L339 to L391), after the engine returned (OP L1524 to L1526); the reader `get_co_entry_order_for_trade` (`core/state_store.py`
+  L2216 to L2230, A03's) at the interface.
+- **Issue category:** Intended against actual; Consistency across components (stored row against the order sent); Flow and state.
+- **Intended behaviour and source (HISTORICAL):** `core/schema.sql` L325 ("Order parameters as sent to broker"), L331 (`price`:
+  "LIMIT price; null for MARKET"), L332 (`trigger_price`: "SL/SL-M trigger; null for LIMIT/MARKET"), L327 (`order_type`:
+  "LIMIT/MARKET/SL-M/SL"), L320 to L322 (`leg` ... "O2 (v25): CO = CO-bracket entry leg (order_protocol_co)"), L335 to L342
+  (`status`: "OSM STATES ... OrderStateMachine.STATES is the write vocabulary"); `broker/order_state_machine.py` L9 to L13 and
+  L101 to L102 (A04's): PENDING → SUBMITTED on a successful submission; ZA7 (ZA L22 to L23): "registers with state_machine in
+  PENDING. Success -> SUBMITTED"; PlacedOrder.status "SUBMITTED" (ZA L150); M21 OP5 (L54 to L68): the orders row written with
+  status PENDING before the adapter call and updated to SUBMITTED on success. For the product: OP L4658 (HIGH #7: "product code
+  must come from injected resolver; no hardcoded fallback"). For the CO leg: ST14 (`core/state_store.py` L2220 to L2224): "Return
+  the CO ENTRY order row ... Filters: leg='ENTRY' AND variety='co'". For `placed_at`: M21 OP5 step 6 (`placed_at=now_ist()` after
+  the adapter's success).
+- **Actual code path:** OP L4661 (product), L4662 (variety), L4666 to L4675 (the ENTRY spec: no `price`, no `trigger_price`,
+  `order_type="SL"` for CO_PLUS_TGT else "LIMIT", leg "ENTRY"); OM L360 (`now`), L377 ('PENDING'), L387 to L388 (NULL unless > 0);
+  LIM L210 to L216 (MARKET sent at price 0.0).
+- **Actual behaviour and effective value:** FACT (P2-S087 to P2-S090, P2-M06, confirmed): (i) the entry row's `price` and
+  `trigger_price` are NULL for every entry, including the LIMIT price sent (committed wiring: every entry); (ii) its `order_type`
+  is "LIMIT" whenever the result's protocol is LIMIT_TRIPLE, so a MARKET entry (retest route; not constructed at the committed
+  configuration) is stored as "LIMIT"; (iii) its first status is 'PENDING', written after the adapter returned a broker id, while
+  the adapter's own record of the same order is SUBMITTED; A10 does not read `PlacedOrder.status` (P2-S098); the status is next
+  written by OrderManager's OrderStatusChanged handler from the monitor's polls (P2-S081; A04's). FACT: (iv) the product is
+  `product_resolver.resolve(intent)`, not `PlacedOrder.product` (P2-S089); at the file values (`force_intraday_only: false`) the
+  adapter resolves the same intent with the same map (A04 PR-08, FACT recorded there), and even with the coercion on, strategy
+  entries are not affected (PR-08's corrected reading); (v) a CO entry would be stored with leg "ENTRY", variety "co" and the
+  resolver's product for the strategy's intent ("MIS" or "CNC"), as sent (A04 PR-09; latent, AS-01); (vi) `placed_at` is the
+  insert time after the broker's return (P2-S090).
+- **Evidence:** P2-S080, P2-S085 to P2-S090, P2-M06, P2-S098, P2-S128; A04 PR-08 and PR-09 (FACT as recorded there); the lines
+  above.
+- **Result and classification:** ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the row does not
+  record the price or trigger sent, against the schema's "Order parameters as sent to broker" (intended against actual; A03 H-10
+  item 9's A10 side); (ii) "LIMIT" stored for a MARKET entry, against the schema's order-type list and the SNR-V2 MARKET intent
+  (latent: the retest route is not constructed at the committed configuration); (iii) 'PENDING' written after acceptance, against
+  the write vocabulary the schema names, in which PENDING precedes submission and SUBMITTED follows success (ZA7, the state
+  machine; M21 wrote PENDING before the call and SUBMITTED after) — the row's first status names a stage the order has passed.
+  MATCH parts: (iv) the product from the injected resolver, as HIGH #7 states (and equal to the sent product at the file values,
+  per A04 PR-08); (v) leg "ENTRY" with variety "co" for a CO entry, as ST14's reader filters (the schema's O2 comment naming a
+  "CO" leg is A03 H-10's comment side, latent here); (vi) `placed_at` taken after the broker's success, as M21 OP5 places it.
+  KNOWN DEFECT not considered for (i) and (iii) (field and status choices; no failing mechanism); considered for (ii) and not given:
+  (a) holds (the protocol-keyed `order_type` expression), (b) holds (MARKET is stored as "LIMIT" for certain), (c) fails (the
+  retest route is not constructed under the committed configuration), (d) holds.
+- **Severity or impact where established:** not established: which readers use the entry row's `price`, `order_type` or first
+  status is outside A10 (A12, A15); the stored status differs from the adapter's until the monitor's first update.
+- **Owner:** A10 (the specs it builds); A03 (the schema comments, H-10 unchanged; the DDL); A04 (the adapter's product and
+  status; PR-08 and PR-09 unchanged).
+- **Cross-reference:** A10-AP-17; A10-U-12 and A10-U-14 (AS-14 points 7 and 9); A03 H-10, A04 PR-08, A04 PR-09 (A10 side here);
+  AS-24 (atomicity, H-02); AS-15 (the MARKET entry).
+- **Rama:** not needed.
+
+##### AS-07 — The only durable record before submission is the trades row: the entry `orders` row is written only after the broker answers, so on every placement there is a window, and on four failure routes a path, in which a broker order can exist with no local `orders` row; the code's own text calls that state undetectable by the reconciler (with MATCH parts: the trades row before any broker call; the post-acceptance atomic persist as BL-8 designs it)
+
+- **Area and flow:** the write order of `place()`: trades INSERT (OP L996), signals link (L1028), trades PENDING (L1065), broker
+  submission (L1345 to L1356), orders INSERT (L1525 → L4706), fill map and `track` (L1588 to L1621); the timeout, persist-failure
+  and retry routes.
+- **Issue category:** Flow and state (durability); Failure handling; Weakness.
+- **Intended behaviour and source (HISTORICAL):** OP4 (OP L21 to L23): "DB row created before any broker call"; OP-BL8a and
+  OP-BL8b (OP L55 to L67, locked 2026-04-19): `_persist_entry_orders` atomic, after the broker accepted the orders; on its failure
+  "cancels every broker order it placed ... then fires kill_switch.hard_kill (capital tracking has broken: orders live at broker,
+  no DB rows)"; the place() comment OP L1527 to L1531: "orders live, no DB rows ... a capital-tracking breakdown the reconciler
+  cannot detect (no DB rows to compare against)"; BL-8's "reconciler is a backstop, not a primary recovery mechanism" (OP L60 to
+  L61); OMgr3 (OM L14 to L16): "broker_order_id is the PK for the orders table (schema v4)". Earlier design: M21 OP5 steps 3 to 7
+  (L58 to L72): an orders row written with PENDING before the adapter call, updated after (replaced, as INTERPRETATION, by OMgr3's
+  broker-id key, which cannot exist before submission, and by BL-8's post-acceptance persist). M21 OP8 (L93 to L96): "If placer
+  raises mid-dispatch ... The orders table row exists. Reconciler ... resolves ambiguous state". No later source states a durable
+  record of the broker order before or during submission.
+- **Actual code path:** OP L996, L1028, L1065, L1345 to L1356, L1433 to L1465 (timeout: no orders row), L1524 to L1561 (persist
+  failure), L1588 to L1621; OM L208 to L262 (the trades row has no broker-id column; P2-S091).
+- **Actual behaviour and effective value:** FACT (P2-S091 to P2-S093, with the check's additions): a broker order can exist with no
+  local orders row (a) between the broker's acceptance and the INSERT on every successful placement; (b) on the timeout route
+  (no orders row is ever written by `place()`; the recovery queue's reader is unwired, A10-AP-24, part AX); (c) after a persist
+  failure whose cancel also failed (CRITICAL `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED`; `hard_kill`, AS-23); (d) if the adapter
+  submitted an order and then raised, or returned an empty broker id (A04's; A10-U-09); (e) for a non-`BrokerError` raised after
+  submission (AS-02); (f) on a 429 or 16388 retry, if the earlier attempt had in fact created an order (premise UNKNOWN, A10-U-08),
+  since only the final result is persisted. FACT: A10 writes no orders row claiming a submission without a broker call (P2-S093
+  (c)). FACT: the trades row exists before any broker call (OP L996) and carries no broker id. The delivery checks that need the
+  CNC ENTRY row (A09 RE-03) therefore cannot see an entry in window (a) (FACT at the interface; A09's subject).
+- **Evidence:** P2-S086, P2-S091 to P2-S093, P2-S129; P2 CHECK note on P2-S092 ((f) and the resolver nuance); the lines above.
+- **Result and classification:** ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. MATCH parts: the trades row before
+  any broker call (OP4); the post-acceptance atomic persist with cancel, FAILED, release and `hard_kill` on its failure (OP-BL8a,
+  OP-BL8b; AS-23, AS-24); the design change from M21's pre-submission orders row to the broker-id key (OMgr3) is a later source
+  replacing the earlier (INTERPRETATION; recorded conflict). ISSUE part: intent for a durable record of the broker order before
+  or during submission is not established, but the code's own text (OP L1527 to L1531; OP-BL8b) states that "orders live, no DB
+  rows" is a capital-tracking breakdown "the reconciler cannot detect", and the code leaves exactly that state in window (a) on a
+  crash, on route (b) by design, and on routes (c) to (f) (a weakness the code demonstrates, Document 04 section 5.3). KNOWN DEFECT
+  considered and not given: (a) fails for the crash window and route (f) (no mechanism records the order before the INSERT);
+  route (b) is A10-AP-24's (part AX); routes (d) and (e) rest on adapter behaviour not established ((c) not established).
+- **Severity or impact where established:** not established (every case's occurrence is UNKNOWN / NOT ESTABLISHED, A10-U-10).
+- **Owner:** A10 (the write order); A12 (orphan detection and recovery, interface); A04 (the adapter's answers); A09 (RE-03's
+  delivery checks, unchanged).
+- **Cross-reference:** A10-AP-18; A10-U-08, A10-U-10 (AS-14 points 2 and 5); A09 RE-03 (A10 side here); AS-02, AS-23, AS-24;
+  A10-AP-24 (part AX).
+- **Rama:** not needed to classify.
+
+##### AS-08 — `_handle_placement_failure`: the "ORDER REJECTED" alert runs before the broker cancel, against the docstring's "Cancellation is first"; the alert is titled "ORDER REJECTED" for every final status and reads "unknown" on five routes; the cancel's outcome is not fed back and no orders-row state is moved, against the adapter's statement that the transition is the caller's (with MATCH parts: cancel, then status, then release, as OP-BL8c orders them; release whatever the cancel outcome, as OP-BL8d intends; the MIS-block record by the broker's phrase; the REJECTED status for a second 16388)
+
+- **Area and flow:** OP L4391 to L4466 (the six steps), its sixteen call sites (P2-S074: seven pre-submission, nine
+  submission-side; the soft, persist and registration routes pass broker ids), `_cancel_broker_orders` (L4576 to L4635);
+  `core/mis_blocklist.py` L33 to L55 (A12's module; the matcher read at the call); the notifier (A14's) at the interface.
+- **Issue category:** Failure handling; Intended against actual; Consistency across components (alert texts).
+- **Intended behaviour and source (HISTORICAL):** the docstring (OP L4402 to L4408): "cancel any live broker orders, mark trade
+  as final_status (default FAILED), release capital reservation. Each step is best-effort with its own try/except. Cancellation is
+  first because once we've decided to roll back, leaving live orders at the broker is the worst outcome"; OP-BL8c (OP L68 to L71,
+  2026-04-19): `_cancel_broker_orders` "before the existing FAILED+release flow"; OP-BL8d (L72 to L76) and the method's docstring
+  (OP L4581 to L4589): "Never raises; cleanup must reach the FAILED+release stage regardless of cancel outcome"; LD OP-LM2 (L650 to
+  L658): log, FAILED, release; OP7 (OP L28 to L29): "set trade=FAILED, release reservation, cancel any partially placed orders
+  best-effort"; FIX-129 (OP L4418 to L4420, L4399): "sends Telegram WARNING when an order is rejected", `symbol` "for Telegram alert
+  body"; FIX-072 (OP L4414 to L4416): REJECTED "for known rejection scenarios like 16388"; ZA's `cancel_order` docstring (ZA L1026
+  to L1030, A04's): "State machine transition is the CALLER's responsibility after inspecting the result"; for the MIS record:
+  `core/mis_blocklist.py` L5 to L19, L33 to L35 (the broker's literal phrase, "Case-insensitive substring match"), OP L4456 to
+  L4461 and `main.py` L3052 to L3054 (the placer records "broker MIS-blocks"); the notifier's own design LD TG6 (L1936 to L1945,
+  A14's): a POST with a timeout, a 429 sleep of up to 5 s and retries on 5xx.
+- **Actual code path:** OP L4422 (log), L4425 to L4437 (alert), L4440 to L4445 (cancel), L4447 to L4450 (status), L4451 to L4454
+  (release, return ignored), L4462 to L4466 (MIS record); L4607 to L4635 (no state transition, no result returned); call sites
+  OP L1030, L1254 (P1 range, no symbol), L1517, L1539, L1727 (no symbol).
+- **Actual behaviour and effective value:** FACT (P2-S068 to P2-S073, P2-M01, P2-M05, confirmed): the alert precedes the cancel;
+  the alert title is "ORDER REJECTED" for FAILED, REJECTED, REJECTED_PRICE_DRIFT and CANCELLED alike (the persist failure, the
+  registration failure, the kill-switch decline and the exhausted 429 included); five routes pass no symbol, so the title reads
+  "unknown" and the MIS step is skipped; none of those five can carry a broker rejection text (link and drift failures, the
+  unreachable soft route, a database or monitor exception) (INTERPRETATION from the routes, P2-S070); the release runs whatever
+  the cancel outcome; no orders-row status is changed, so on the registration route the inserted 'PENDING' row stays beside a
+  FAILED trade (P2-S093 corrected); `signal_id` is accepted and unused. INTERPRETATION: if `notifier.send` follows TG6
+  synchronously, the cancel on the three routes that pass broker ids can wait for its timeouts and retries; the notifier's
+  behaviour is A14's (A10-U-13).
+- **Evidence:** P2-S068 to P2-S077, P2-S130, P2-M01, P2-M05, P2-M07; P1-M03; the lines above.
+- **Result and classification:** ISSUE, with MATCH and UNKNOWN parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) alert
+  before cancel against the docstring's "Cancellation is first" and its reason (intended against actual); (ii) "ORDER REJECTED" for
+  every final status against FIX-129's "when an order is rejected" (alert text); (iii) "unknown" in the title on five routes
+  against FIX-129's `symbol` "for Telegram alert body" (two of the five call sites, L1030 and L1254, are in part AE's range;
+  their call-site facts are P1's, the handler's default is counted here); (iv) no orders-row transition after the cancel, against
+  the adapter's statement that the transition is the caller's (the registration route leaves a 'PENDING' row beside a FAILED
+  trade). MATCH parts: the order cancel → status → release, as OP-BL8c (the later source, naming "the existing FAILED+release flow")
+  sets it against OP7 and OP-LM2 (MATCH with a recorded conflict); the release whatever the cancel outcome (OP-BL8d, the method's
+  docstring); the MIS record by the broker's literal phrase, case-insensitive, on routes that carry a symbol (the module's design;
+  no broker-rejection route lacks the symbol); REJECTED for a second 16388 (FIX-072). UNKNOWN parts: whether the alert can delay
+  the cancel (A10-U-13); `signal_id` unused (no source names a use; no weakness shown). Parts (ii) and (iii) are "minor" (alert
+  wording: no admission decision, size, capital figure or stored status changes); parts (i) and (iv) carry no severity word ((i)
+  could delay a cancel, not established; (iv) leaves a stored status). KNOWN DEFECT considered for (i) and not given: (a) holds (the
+  step order), (b) fails (that the alert delays the cancel is not certain: it depends on the notifier, A14's); (ii) to (iv) not
+  considered (texts; for (iv) no mechanism for the transition exists, (a) fails).
+- **Severity or impact where established:** minor for (ii) and (iii), basis above; not established for (i) and (iv).
+- **Owner:** A10 (the handler); A14 (the notifier's timing); A04 (the cancel contract); A12 (the MIS blocklist module; the
+  reconciler as backstop for failed cancels); A06 (the caller's second release, EV-05 unchanged).
+- **Cross-reference:** A10-AP-19; A10-U-13 (AS-14 point 8); A06 EV-05 (the handler's release step here; the two-release pattern in
+  part AE's record for A10-AP-02); A07 XS-17 (A10 side: the MIS record, part (MATCH)); A09 RE-10 (AS-29); AS-04, AS-09, AS-23.
+- **Rama:** not needed.
+
+##### AS-09 — The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup, beside the injected `self._adapter` that the comment says the placer does not hold, and they pass no variety, so a cover-order entry would be cancelled as "regular" (latent)
+
+- **Area and flow:** `_cancel_broker_orders` (OP L4576 to L4635) and `_resolve_adapter` (L4568 to L4574) against `self._adapter`
+  (L662, `main.py` L3081); the entry-failure routes that pass broker ids (soft, persist, registration).
+- **Issue category:** Consistency across components; Weakness (latent variety).
+- **Intended behaviour and source (HISTORICAL):** the H-3 comment in the same method that calls the fund manager (OP L966 to
+  L970): "No cross-module private attribute access -- FundManager.required_margin() encapsulates its leverage map internally";
+  FIX-072 (OP L661 to L662): the injected broker adapter; the comment at OP L4590 to L4591: "The adapter lives on the protocol
+  objects, not on OrderPlacer"; ZA `cancel_order` docstring (ZA L1031 to L1033, A04's): the variety parameter exists "so callers can
+  cancel CO bracket orders (variety="co")", "Default stays "regular" for existing callers"; ZA17 (CO L132): cover orders have
+  variety "co".
+- **Actual code path:** OP L4592 to L4595 (inline lookup of `_engine._co._adapter`, else `_engine._limit._adapter`), L4609
+  (`adapter.cancel_order(bid)`, no variety); `_cancel_oco_siblings` passes a variety (L4531; A11's).
+- **Actual behaviour and effective value:** FACT (P2-S075 to P2-S077): the cancel reaches the adapter through private attributes;
+  under `main.py`'s wiring the protocols and `self._adapter` hold the same instance (`main.py` L3015, L3019, L3081), so there is no
+  behavioural difference (A04 CS-11, FACT recorded there); the comment at L4590 is stale since FIX-072 injected the adapter. FACT:
+  no variety is passed, so a cancel is sent as "regular"; a CO entry is not reached under the committed wiring (AS-01), so the
+  cover-order case is latent; the broker's answer to a "regular" cancel of a cover order is UNKNOWN / NOT ESTABLISHED (A10-U-11).
+- **Evidence:** P2-S075 to P2-S077, P2-S131; A04 CS-11, OA-22; the lines above.
+- **Result and classification:** ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one
+  adapter, one through private attributes, against the file's own "No cross-module private attribute access" and with a stale
+  comment (A04 CS-11's A10 side); "minor": no behavioural effect under `main.py`'s wiring (the same instance). Part (ii), latent:
+  the cancel of a CO entry without `variety="co"`, against the adapter docstring's stated purpose of the parameter. KNOWN DEFECT
+  considered for (ii) and not given: (a) holds (the cancel call), (b) not established (the broker's answer to a "regular" cancel of
+  a CO order is outside the repository), (c) fails (no CO entry under the committed wiring); (i) not considered (no failing
+  mechanism).
+- **Severity or impact where established:** minor for (i); (ii) latent.
+- **Owner:** A10 (the placer's holdings, comment and cancel arguments); A04 (the cancel's default, OA-22 unchanged; the injection
+  contract, CS-11 unchanged).
+- **Cross-reference:** A10-AP-20; A10-U-11 (AS-14 point 6); A04 CS-11, A04 OA-22 (cancel part) (A10 side here); AS-01; AS-08.
+- **Rama:** not needed.
 
 ## AS.4 MATCH records
 STATUS: IN PROGRESS

@@ -321,4 +321,67 @@ AL-01's (d) reading; no further missing `severity` in A10's files (all nine othe
 
 ## E. Summary
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+**Verdicts (section A).** Records AL-01 to AL-20: CONFIRMED 13 (AL-02, AL-03, AL-05, AL-06, AL-10, AL-11, AL-13, AL-15,
+AL-16, AL-17, AL-18, AL-19, AL-20; AL-03 and AL-19 with a precision); CORRECTED 7 (AL-01 scope narrowed to the restart
+route; AL-04 KNOWN DEFECT not given; AL-07 KNOWN DEFECT wording after A04 MO-04; AL-08 two precisions and one extension;
+AL-09 narrowed to one text; AL-12 handoff wording; AL-14 source added); NOT SUPPORTED 0 as whole records (two parts inside
+corrected records: AL-01's timeout-queue and lost-attempt routes; AL-09's rehydrate-key text); OUT OF SCOPE 0.
+Inline and pointer dispositions: 6 of 6 CONFIRMED (A03 R-06 inline; A04 CS-08 to part AX; A04 CG-02 to A11 under D-49;
+the further pointers of A02 T-14, A07 XS-19, A09 FL-02). AL.2.1 dispositions affected: A10-AP-27 (scope), AP-28 (source),
+AP-32 (KNOWN DEFECT not given), AP-37 (one text, not two); the other 51 dispositions stand.
+
+**Dispositions (section B).** PASS: 55 of 55 allocated items disposed exactly once; both ID forms matched; 20 record IDs
+defined once; the 38 inherited rows' quoted classification, status and treatment equal direction Revision 1 section 5.
+
+**Intent sources (section C).** Every Document 04 section 5.1 family re-searched; no A10 file reads an environment
+variable; additions: LD L434-437 `fail_fast_no_silent`; BL-14 (legacy pre-live audit, the `notifier.send` call-site
+contract); `docs/SYSTEM_MAP.md` L1409 (the same missing-`severity` defect elsewhere); A04 MO-13's quotation of the FIX-130
+Item 16 commit ("Telegram alert"); A04 L4239 and MO-02 on the broker's status vocabulary; FIX-071 Part A (OP:1061-1063);
+OP:784-788; OP-NS3's symmetry; the strategies' `tgt_risk_reward: 1.5` (schema L95, L229-233); the reader-side PENDING_FILL
+texts. Intent and actual-behaviour evidence are kept apart in the draft.
+
+**Missed items (section D).** AL-M01 (the stored 0.0 or NULL price reaching the target-retry clamp's `entry_fill`;
+extension of AL-08) and AL-M02 (the PENDING handoff's missing records and window statement). No new count.
+
+**Totals if the corrections are applied.** 20 IDs: ISSUE 9, UNKNOWN / NOT ESTABLISHED 1, MATCH 10 (unchanged). KNOWN DEFECT
+given 0 (draft: 1); considered and not given 5 (AL-01, AL-02, AL-04 (i), AL-06 (i), AL-08); not considered 4 (AL-03,
+AL-05, AL-06 (ii), AL-09); carried from A03 R-04 on A10's side, not a new KNOWN DEFECT, 1 (AL-07).
+
+**Rulings asked for.**
+1. AL-04 part (i): (a) holds; (b) holds (one `TelegramNotifier`, built unconditionally at `main.py` L2628 in
+   `_main_locked` and passed at L3078; stored unwrapped at OP:634; `send` has a required `severity`, no default, no
+   `**kwargs`, no decorator, subclass, wrapper or rebinding; the `TypeError` is caught at OP:1911 and logged at OP:1912;
+   no other code sends the FIX-130 alert); (c) NOT ESTABLISHED (the step is reached only after a broker status "PARTIAL",
+   whose return is not established: A04 L4239, P06-S276; A04 MO-02's precedent; A09 AUDIT section 1.6 reading); (d)
+   holds. I do not agree that the KNOWN DEFECT should be given; the ISSUE stands. The writer's reading (all four hold) is
+   recorded for ChatGPT's review.
+2. The four considered-not-given readings (AL-01 (d), AL-02 (b), AL-06 (i) (c), AL-08 (c)): all CONFIRMED.
+3. A04 CG-02: CONFIRMED (owner text verbatim against A04 L4752 and map row 61; handoff point P5-S006; counted nowhere in
+   AL-08 or AL-15).
+4. AL-20 and AE-11 (ii): CONFIRMED, caller-side only, within D-49 carve-out (ii) and D-44 P4; two precisions for AE-11 (ii)
+   (the "no R:R test" rests on OP:2863-2907; the recomputed target is a separate computation, equal to the gate-tested
+   value only by coincidence of inputs); at the committed files the fill-time ratio is 1.5.
+5. The PENDING handoff: facts CONFIRMED; owners A03 and A09 CONFIRMED; correctly left unclassified on A10's side; wording
+   CORRECTED (the commit-to-OPEN window is counted by neither term; name A03 P-07 and P-17, A09 RE-11 and RE-28, and Open
+   Issues Register A09-07).
+6. A04 CS-08: CONFIRMED; AX-01 part (iv) holds the wiring fact once, with A10's re-examination of the four conditions.
+7. A10-AP-36: CONFIRMED (no conflict with OMgr4).
+8. A10-AP-28: the cited sources state FAILED and OPEN but not "PENDING while working" (FIX-071 Part A does; source added);
+   A10-AP-29 and AP-39: the cited sources state the behaviour.
+
+**Open points for Claude.**
+1. Decide AL-04 (i)'s KNOWN DEFECT at assembly (this check: not given, (c) not established; the writer: given). The
+   progress-log line of 18:22 IST records Claude's confirmation of OP:1906-1910 against L348-351, which settles (a) and
+   (b) only.
+2. Apply AL-07's KNOWN DEFECT wording (A04 MO-04 precedent) and the AL.6 tallies above.
+3. AL-M02 bears on Open Issues Register A09-07 (Rama answered OPEN on 07-Dec-2026 on a premise of PENDING_FILL rows) and
+   on A03 P-17's MATCH; whether and how to put this to Rama through ChatGPT is for Claude (records unchanged; no
+   reclassification here).
+4. Assembly cross-references: name "AX-01 (iv)" in the CS-08 pointer; carry the AE-11 (ii) precisions; correct AL.5 row
+   A01 ("arises on every run" → each time the step is reached).
+
+Check finished: 09-Dec-2026, 18:57 IST. Draft unchanged
+(SHA-256 at the end equal to the value at the start, verified before the final backup).
+

@@ -39,3 +39,4 @@
 18:56 IST AX checker returned: records 6 CONF / 4 CORR; dispositions 7 CONF / 10 CORR (D-49 rows lack verbatim owner text / AUDIT line); AX-M01 (CS-08 second half, OR L3447-3465, no count change); AX-01 KD basis to A09 1.6 reading of (b); obs count 1->0. AL checker still running.
 18:58 IST AL checker returned: records 13 CONF / 7 CORR; dispositions 6/6 CONF; disputes AL-04 (i) KD: (c) not established (broker 'PARTIAL' status not established, as A04 MO-02); AL-M01, AL-M02 (no new count). Round 4 complete. Assembler brief updated with AL/AX open points. Waiting for Rama before Round 5.
 19:16 IST AUDIT Round 5 (assembler, Opus 5.5 max) started after Rama's go-ahead.
+20:20 IST Round 5 returned: AUDIT 2397 lines, intent sources 376 lines; 204 items; 94 IDs (40 ISSUE incl. AE-36, 5 UNK, 48 MATCH, 1 not counted); KD 1 as carried (AL-04 (i)); 20 conflict/open-point rows in 15.4. Waiting for Rama before Round 6.

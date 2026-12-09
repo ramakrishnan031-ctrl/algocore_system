@@ -8,3 +8,4 @@
 09-Dec-2026 12:31 IST P2 writer section 9 done; statements P2-S107-P2-S112
 09-Dec-2026 12:31 IST P2 writer section 10 done; statements P2-S113-P2-S115
 09-Dec-2026 12:32 IST P2 writer sections 11-12 done; statements P2-S116-P2-S144
+09-Dec-2026 12:33 IST P2 writer final pass done (line-reference corrections, labels on S123-S144); statements P2-S001-P2-S144; draft complete

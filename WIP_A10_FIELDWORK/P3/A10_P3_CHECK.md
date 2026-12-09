@@ -216,4 +216,13 @@ STATUS: DONE
 11. S108-S110 (inherited scoping): CONFIRMED (section C).
 
 ## E. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P3 draft (134 statements): CONFIRMED 125 (three with wording/line nits: S042, S049, S057); CORRECTED 9 (S002, S012, S014, S023, S041, S062, S070, S080, S132); NOT SUPPORTED 0; OUT OF SCOPE 0.
+- Carve-out addendum (21 statements): CONFIRMED 20 (one line nit, S017); CORRECTED 1 (S009); NOT SUPPORTED 0; OUT OF SCOPE 0. The addendum stays inside the plan section 3a carve-out.
+- MISSED items: P3 six (P3-M01 to P3-M06); addendum one (P3A-M01).
+- Main corrections: S070/M02 (publish-failure catchers differ by event: OrderStatusChanged errors are swallowed inside MON _safe_transition; OrderFilled / OrderPartiallyTerminated errors reach the poll-cycle catch and skip untrack / the terminal transition); S041/M01 (the live monitor publishes only OPEN, PARTIAL, COMPLETE, CANCELLED, FAILED: no SUBMITTED, TRIGGER_PENDING or EXPIRED); S023/S062 (ENTRY partials are cancelled at the first PARTIAL poll; R4's ENTRY exclusion holds only on that first poll); S012 (subscriber order is a FACT; only two subscribers); S014/S132/M04 (reconciler also calls remove_from_timeout_recovery at :4261 and reads _fill_map privately at :3447-3464); S080 (FAILED -> FAILED passes the trigger); S002 (grep-hit parenthesis incomplete).
+- Writer's open points: 10 CONFIRMED, 1 CORRECTED (point 10, S012 upgraded to FACT).
+- Inherited-item mapping: confirmed (23 + 60 = 83; six handler-side additions valid; no record changed).
+- Labels: no runtime claim found labelled FACT without surviving evidence; UNKNOWN / NOT ESTABLISHED used correctly throughout.
+Check completed: see the last progress-log line for the time.

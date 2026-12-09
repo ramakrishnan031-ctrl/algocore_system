@@ -56,6 +56,8 @@ def apply_ops(text, ops, part):
             li += 1
         line = lines[li]
         if line.startswith("|") or line.startswith("#"):
+            if line.startswith("|") and ("|" in old or "|" in new):
+                raise OpError(f"{part} op {k} (corr): a table-row correction spans a cell separator: {old[:80]!r}")
             lines[li] = line.replace(marker, f"(corrected at check: {ref}; draft wording: «{old}»)", 1)
         else:
             end = _bullet_end(lines, li)

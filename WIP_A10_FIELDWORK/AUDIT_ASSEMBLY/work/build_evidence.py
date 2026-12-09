@@ -52,7 +52,8 @@ for (key, fam, src, date, states, label, cites) in C:
     if len(parts) >= 2: sec = "2.1"
     elif len(parts) == 1: sec = {"AE": "2.2", "AS": "2.3", "AL": "2.4", "AX": "2.5"}[parts[0]]
     else: sec = "2.6"
-    entries.append(dict(key=key, fam=fam, src=src, date=date, states=states, label=label, cites=cites, parts=parts, checks=checks, sec=sec))
+    _esc = lambda x: re.sub(r"(?<!\\)\|", r"\\|", x)   # a bar inside a table cell is escaped (GFM)
+    entries.append(dict(key=key, fam=fam, src=_esc(src), date=date, states=_esc(states), label=label, cites=cites, parts=parts, checks=checks, sec=sec))
 
 order = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
 n = 0

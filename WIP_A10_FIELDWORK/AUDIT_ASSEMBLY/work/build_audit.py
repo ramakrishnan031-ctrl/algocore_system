@@ -27,7 +27,10 @@ def section(text, n, k):
     return text[a: a + 4 + nxt.start()] if nxt else text[a:]
 
 def cells(line):
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    s = line.strip()
+    if s.startswith("|"): s = s[1:]
+    if s.endswith("|") and not s.endswith("\\|"): s = s[:-1]
+    return [c.strip() for c in re.split(r"(?<!\\)\|", s)]   # an escaped bar stays inside its cell
 
 # ---------------- records ----------------
 recs = {}
@@ -90,19 +93,23 @@ assert not missing and not wrongpart and not extra, (missing, wrongpart, extra)
 
 RID = re.compile(r"\b(?:AE|AS|AL|AX)-\d{2}\b")
 def disp_short(item):
-    d = disps[item]; cell = d["cell"]; ids = []
-    for x in RID.findall(cell):
-        if x not in ids: ids.append(x)
-    low = cell.lower()
-    if d["part"] == "AS" and item == "A04 CL-17":
-        return "inline A10-side record since the check (OPEN POINT — for Claude: its count)"
-    if "pointer" in low[:40] or low.startswith("pointer"):
-        m = re.search(r"pointer(?: to)? (A\d{2})", cell)
-        if m and not ids: return f"pointer to {m.group(1)}" + (" (D-49 item)" if "D-49" in cell or "D-49" in d["line"] else "")
-        return "pointer to " + ", ".join(ids) if ids else "pointer"
-    if low.startswith("inline") or "inline" in low[:60]:
-        return "inline (not counted)" + (f"; {', '.join(ids)}" if ids else "")
-    return ", ".join(ids) if ids else cell[:60]
+    d = disps[item]; cell = d["cell"]
+    c0 = re.sub(r"«[^»]*»", "", cell)           # draft wordings aside
+    openm = " (OPEN POINT — for Claude)" if "OPEN POINT — for Claude" in c0 else ""
+    ids = list(dict.fromkeys(RID.findall(c0)))
+    low = c0.lower().lstrip()
+    if item == "A04 CL-17":
+        return "inline A10-side record since the check (the draft: a pointer to A04) (OPEN POINT — for Claude: its count)"
+    if low.startswith("pointer"):
+        m = re.match(r"\s*pointer to (A\d{2})\b", c0)
+        if m:
+            return f"pointer to {m.group(1)}" + (" (D-49 item)" if "D-49" in d["line"] else "") + openm
+        mm = re.search(r"\b((?:AE|AS|AL|AX)-\d{2}(?: \([ivx]+\))?)", c0)
+        return (f"pointer to {mm.group(1)}" if mm else "pointer") + openm
+    if "inline" in low[:60]:
+        return "inline (not counted)" + (f"; {', '.join(ids)} named" if ids else "")
+    assert ids, (item, cell[:80])
+    return ids[0] + (f" (also named: {', '.join(ids[1:])})" if len(ids) > 1 else "")
 
 def res_of(ids):
     return "; ".join(f"{i} ({recs[i]['res'].replace('UNKNOWN','UNKNOWN / NOT ESTABLISHED')})" for i in ids if i in recs)
@@ -232,27 +239,34 @@ with open(OUT, "w", encoding="utf-8") as f:
     w()
     w("### 2.2 The 40 points for the AUDIT")
     w()
-    w("| Item | Part | Record(s) | Result |\n|---|---|---|---|")
+    w("The record column of the owning part's row, in its words; the result is the first record's, read by script from the record itself.")
+    w()
+    w("| Item | Part (its table) | Record(s) (the owning part's record column) | Result |\n|---|---|---|---|")
     for m in manifest:
         if m["kind"] == "AP":
-            ids = [x for x in RID.findall(disps[m["item"]]["cell"])]
-            ids = list(dict.fromkeys(ids))
-            w(f"| {m['item']} | {m['part']} | {', '.join(ids)} | {res_of(ids[:1])} |")
+            ids = list(dict.fromkeys(RID.findall(disps[m["item"]]["cell"])))
+            w(f"| {m['item']} | {m['part']} ({disps[m['item']]['sub']}) | {disps[m['item']]['cell']} | {recs[ids[0]]['res'].replace('UNKNOWN','UNKNOWN / NOT ESTABLISHED')} |")
+    w()
+    w("A10-AP-04 is SPLIT in part AX's row: its part (1), the liquidity and drift wiring, is counted by AE-12 (part AE); the two A10 consequences of its part (2), `smart_tgt.enabled`, by AL-06 (ii) (the registration) and AS-11 (iii) (the alert text); its part (3) is AX-04's. A10-AP-39's runtime part (the duration) goes with AL-10 point 1, as the row states.")
     w()
     w("### 2.3 The 24 UNKNOWN items")
     w()
-    w("| Item | Part | Record(s) | Result |\n|---|---|---|---|")
+    w("Each is runtime or history that no surviving evidence settles; the owning part's UNKNOWN record disposes of it (its point number as the part's row gives it), and the other records that the row names hold the static code facts.")
+    w()
+    w("| Item | Part (its table) | Record(s) (the owning part's record column) | Result |\n|---|---|---|---|")
     for m in manifest:
         if m["kind"] == "U":
             ids = list(dict.fromkeys(RID.findall(disps[m["item"]]["cell"])))
-            w(f"| {m['item']} | {m['part']} | {', '.join(ids)} | {res_of(ids[:1])} |")
+            w(f"| {m['item']} | {m['part']} ({disps[m['item']]['sub']}) | {disps[m['item']]['cell']} | {recs[ids[0]]['res'].replace('UNKNOWN','UNKNOWN / NOT ESTABLISHED')} |")
     w()
     w("### 2.4 The 140 inherited items")
     w()
-    w("| Item | Owner | Part | Disposition (record, pointer or inline) |\n|---|---|---|---|")
+    w("The disposition is the owning part's: the record that carries A10's side (other records that the part's record column names in parentheses), or the pointer's target (counting nothing in the owning part), or \"inline\" (A10's side stated, not counted). Section 4.1 gives each part's full row.")
+    w()
+    w("| Item | Owner | Part (its table) | Disposition (record, pointer or inline) |\n|---|---|---|---|")
     for m in manifest:
         if m["kind"] == "INH":
-            w(f"| {m['item']} | {m['owner']} | {m['part']} | {disp_short(m['item'])} |")
+            w(f"| {m['item']} | {m['owner']} | {m['part']} ({disps[m['item']]['sub']}) | {disp_short(m['item'])} |")
     w()
     w(T.S25)
     # ---- section 3 ----
@@ -281,6 +295,8 @@ with open(OUT, "w", encoding="utf-8") as f:
     w()
     s24 = section(ptext["AX"], "8", 2)
     a = s24.index("#### 8.2.4 "); blk = s24[a:]
+    w("Copied by script from part AX's section 8.2.4, the part that carries these entries; the wording \"not an AX subject\" in its last column is part AX's.")
+    w()
     for l in blk.split("\n")[1:]:
         w(l)
     w(T.S43)

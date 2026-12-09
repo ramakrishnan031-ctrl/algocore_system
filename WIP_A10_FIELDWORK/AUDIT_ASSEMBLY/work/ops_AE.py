@@ -184,10 +184,13 @@ OPS = [
  "- **Q6 (AE-36; added at check: AE-M01).** After the MIS square-off moved to 15:09, was 15:15 still meant as the last moment to send a new entry order? " + OPEN + ": whether Q6 is put with Q5)"),
 
 # ---------------- AE.9 ----------------
-("corr", "| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20 |",
- "| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20, L27 |",
+("corr", "`docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20",
+ "`docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20, L27",
  "AE check A.2, AE-32: the \"never derives an SL\" sentence is at L27"),
 # ---------------- pointer IDs (assembly) ----------------
 ("sub", "as a lifecycle question (A10-AP-36, part AL).", "as a lifecycle question (A10-AP-36, part AL: AL-19)."),
 ("sub", "Production-effective values: UNKNOWN / NOT ESTABLISHED (A10-U-01, part AX).", "Production-effective values: UNKNOWN / NOT ESTABLISHED (A10-U-01, part AX: AX-03)."),
+# ---------------- table bars escaped (formatting only) ----------------
+("sub", "sl_fraction `min(|signal − sl| × frac, absolute_cap_rs)`", "sl_fraction `min(\\|signal − sl\\| × frac, absolute_cap_rs)`"),
+("sub", "`SL_dist = |signal_trigger − sl_price|`; cap-only if SL missing; the guard compares", "`SL_dist = \\|signal_trigger − sl_price\\|`; cap-only if SL missing; the guard compares"),
 ]

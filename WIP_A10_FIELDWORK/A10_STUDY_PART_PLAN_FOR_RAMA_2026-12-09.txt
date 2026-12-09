@@ -43,6 +43,16 @@ acceptance or rejection, verification, retry, replacement, modification and prot
 This is a functional boundary, consistent with D-48 B2; no file ownership changes. (Read back to Rama and confirmed as
 written, 09-Dec-2026; to be recorded with the STUDY commit, after ChatGPT's review.)
 
+3a. BOUNDARY DECISION AFTER ROUND 2 — RAMA, 09-Dec-2026 13:26 IST: OPTION (ii); ROUND 3 OPTION (B)
+D-44 P4 stays unchanged. Q1 (b) keeps protective-leg placement with A11, with one narrow carve-out: A10 records only the
+caller-side facts at the calls of clamp_exit_into_band (order_protocol_limit.py L324, L346, L560) and calc_tgt_price
+(order_placer.py L2872, L3166, L3565, L2715): the inputs passed, the result returned and how the caller uses it (including
+whether `placeable` is read), and the caller sequence and handoff. A10 does not study or describe the protective-leg
+implementation, protocol internals, retry implementation or the A11 lifecycle beyond those interactions.
+Round 3 (B): P3 and P5 start now with these call details excluded; Claude adds the carve-out material afterwards as a
+P3 addendum, checked by a checker, before assembly. (Chosen by Rama in the Claude chat; ChatGPT had recommended (ii) and
+(B), shown to him for information.)
+
 4. PARTS
 P1 Entry handoff and order construction
    The three entry routes into place() (caller side), what reaches place() (the A09 prices, quantity, strategy, IDs: consumed,

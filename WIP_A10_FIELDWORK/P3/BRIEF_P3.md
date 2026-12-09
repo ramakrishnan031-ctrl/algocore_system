@@ -18,7 +18,8 @@ Read first, as context only: P1 and P2 drafts and their CHECK files (P1/, P2/), 
 3. The protective-placement handoff ONLY (Q1 (b)): the calls into _place_limit_triple_exits / _place_co_tgt_exit at
    L1882/L1890, L2072/L2080, L2157/L2165: the condition that triggers each call, the arguments and state passed, and what
    the A10 handler does before and after (including on an exception). Do NOT study inside those methods.
-4. HELD — DO NOT STUDY until Rama decides the boundary conflict (A10_ROUND2_RESULT_AND_BOUNDARY_CONFLICT_2026-12-09.txt):
+4. EXCLUDED FROM THIS ROUND — DO NOT STUDY, WRITE UP OR INFER (Rama's decision (B), 09-Dec-2026; the carve-out of plan
+   section 3a is added later as a separate addendum):
    the clamp_exit_into_band calls (order_protocol_limit.py L324, L346, L560) and the fill-time calc_tgt_price calls
    (order_placer.py L2872, L3166, L3565, L2715). List them as call sites only in section 8 with "HELD (boundary decision
    pending)". _compute_tgt L4387-4389 is P1's.

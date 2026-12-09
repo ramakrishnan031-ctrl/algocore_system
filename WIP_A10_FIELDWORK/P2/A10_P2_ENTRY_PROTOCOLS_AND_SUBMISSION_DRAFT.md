@@ -437,7 +437,90 @@ Summary table of the routes from L1335 (all FACT, references above):
 ("release" means _handle_placement_failure calls self._fm.release; each step there is best effort, section 6.)
 
 ## 6. Placement failure and cancels (orders/order_placer.py L4391-4635)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+P2-S068 FACT. _handle_placement_failure(trade_id, reservation_id, signal_id, exc, broker_order_ids=(),
+final_status="FAILED", symbol="", suppress_alert=False) -> None (order_placer.py:4391-4401). signal_id is accepted
+and not used in the body (:4422-4466). The docstring states: cancel live broker orders, mark the trade final_status,
+release the reservation; "Each step is best-effort with its own try/except. Cancellation is first" (:4402-4421).
+
+P2-S069 FACT. Step order in the body: (1) log_exception(self._log, exc) (:4422; level from exc.SEVERITY for a
+TradingSystemError, else ERROR; core/logger.py:316-336); (2) if self._notifier is not None and not suppress_alert:
+notifier.send(severity="WARNING", title="[<mode>] ORDER REJECTED — <symbol or 'unknown'>", body "Status:
+<final_status>\nReason: <str(exc)[:200]>", source_module="order_placer"), exception logged at ERROR and swallowed
+(:4425-4437); (3) ids = non-empty broker_order_ids; if any, self._cancel_broker_orders(ids,
+reason="placement_failure: <exception type name>") (:4440-4445); (4) self._om.update_trade_status(trade_id,
+final_status), exception logged and swallowed (:4447-4450); (5) self._fm.release(reservation_id, "placement_failed:
+<exc>"), exception logged and swallowed (:4451-4454); (6) if self._mis_blocklist is not None and symbol and
+is_mis_block_rejection(exc): self._mis_blocklist.record_block(symbol), exception logged and swallowed (:4462-4466).
+
+P2-S070 FACT. The alert is titled "ORDER REJECTED" for every final_status, including FAILED from a DB persist failure,
+a registration failure or a kill-switch decline (:4429). For the three place() routes that do not pass symbol (soft
+failure :1517, persist failure :1539, registration failure :1727) the title reads "unknown" and step (6) is skipped
+because symbol is "" (:4429, :4462).
+
+P2-S071 FACT. Step (4) issues "UPDATE trades SET status = ?, updated_at = ? WHERE trade_id = ?" in its own
+transaction (orders/order_manager.py:709-716). The UPDATE has no status precondition in the WHERE clause and the
+method does not check the affected row count (absent checks; :709-716). The database trigger
+trg_trades_terminal_status_guard aborts a status change away from CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or any
+REJECTED* status with an IntegrityError (core/schema.sql:291-300; A03 owns it); in _handle_placement_failure that
+error would be caught and logged by step (4)'s handler (:4449-4450). No orders-row status is changed by
+_handle_placement_failure (no update_order_status call in :4391-4466): on the persist, registration and soft routes the
+entry order row (if written) keeps its inserted status after the broker cancel request (section 7 for the inserted
+status). INTERPRETATION: any later orders-row update after the cancel depends on the order_monitor / reconciler paths
+(A04 / A12 / P3), not on this method.
+
+P2-S072 FACT. Step (5) calls the A09 method FundManager.release(reservation_id, reason) whose signature is
+release(self, reservation_id: str, reason: str = "") -> bool and whose docstring says it returns False when the
+reservation_id is not found ("Idempotent") (capital/fund_manager.py:637-643). _handle_placement_failure ignores the
+return value (:4452). A09 owns release semantics (call site only).
+
+P2-S073 FACT. The ordering cancel -> trade status -> release means that a reservation is released whether or not the
+broker cancel succeeded: _cancel_broker_orders never raises and does not report its result back (P2-S076), and
+_handle_placement_failure does not condition steps (4)-(5) on the cancel outcome (:4440-4454). INTERPRETATION: on the
+persist / registration / soft routes, a failed cancel leaves a possibly live broker entry whose trade row is FAILED and
+whose reservation is released; recovery would depend on other components (reconciler; A12) and on the CRITICAL log tag
+(P2-S076). Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
+
+P2-S074 FACT. Callers of _handle_placement_failure (all in place(); grep of "_handle_placement_failure(" in
+orders/order_placer.py; no caller outside this file in non-test code): pre-submission routes recorded by P1 —
+:1030 (link_signal_trade failure, broker_order_ids=()), :1055 (OP-LM1 kill switch), :1092 (EOD entry cutoff,
+final_status="REJECTED"), :1186 (slippage guard, final_status="REJECTED", suppress_alert=True), :1254 (price drift,
+final_status="REJECTED_PRICE_DRIFT", symbol not passed), :1300 (liquidity, final_status="CANCELLED"); submission-side
+routes recorded in section 5 — :1340, :1391 (REJECTED), :1399, :1416, :1472, :1498, :1517, :1539, :1727. (:1505 is a
+comment, not a call.)
+
+P2-S075 FACT. _resolve_adapter() returns getattr(self._engine, "_co", None)._adapter if present, else
+getattr(getattr(self._engine, "_limit", None), "_adapter", None) (:4568-4574). It reads private attributes of the
+engine and protocol objects. Its only caller is _cancel_oco_siblings (:4501). _cancel_broker_orders duplicates the same
+lookup inline rather than calling it (:4590-4595). Neither uses self._adapter (the broker_adapter injected into
+OrderPlacer, :662).
+
+P2-S076 FACT. _cancel_broker_orders(broker_order_ids, reason) (:4576-4635): if no adapter is reachable, logs CRITICAL
+"order_placer.cancel_no_adapter CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" and returns (:4596-4605). Otherwise for
+each ID it calls adapter.cancel_order(bid) — no variety argument, so the adapter default variety="regular" applies
+(broker/zerodha_adapter.py:1021-1025) — and: on exception logs CRITICAL "order_placer.cancel_raised
+CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" and continues (:4608-4620); on a result whose success is falsy logs
+CRITICAL "order_placer.cancel_rejected CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (:4622-4630); else INFO
+"order_placer.cancel_ok" (:4631-4635). It never raises and returns None. The adapter docstring states cancel_order
+"does not raise on kite-level rejection (returns success=False instead). State machine transition is the CALLER's
+responsibility after inspecting the result" (zerodha_adapter.py:1026-1030); _cancel_broker_orders performs no state
+transition and no orders-row update (absent; :4607-4635). A04 owns cancel_order.
+
+P2-S077 FACT. For a CO_PLUS_TGT entry (variety "co"), the entry-failure cancel path calls cancel_order without
+variety="co" (:4609), while the adapter docstring states the variety parameter exists "so callers can cancel CO bracket
+orders (variety="co")" (zerodha_adapter.py:1031-1033) and _cancel_oco_siblings passes variety (:4531). INTERPRETATION:
+with the committed wiring the CO entry is not reached (P2-S033), so this is latent; broker behaviour for a "regular"
+cancel of a CO order is UNKNOWN / NOT ESTABLISHED (A04).
+
+P2-S078 FACT. _cancel_oco_siblings (:4468-4566) is called only from _handle_exit_fill (:2434, enclosing method
+_handle_exit_fill at :2275). The entry route (place() and _handle_placement_failure) does not reach it. Exit-only:
+pointer to A11 (section 12); not studied.
+
+P2-S079 FACT. Other callers of _cancel_broker_orders outside the entry-failure route are in exit-side methods
+(:2608, :2753, :2776, :3038, :3267, :3698, :3856) (grep). Pointers only (A11); not studied. Observed in passing for A11:
+the call at :3267 (inside _place_co_tgt_exit, :3128) passes one argument, self._cancel_broker_orders(broker_ids_to_cancel),
+while the signature requires broker_order_ids and reason (:4576-4580). Not investigated further here (A11).
 
 ## 7. OrderManager writes (orders/order_manager.py)
 STATUS: IN PROGRESS

@@ -10,3 +10,4 @@
 15:04 IST assembler: STUDY sections 6-8 drafted
 15:06 IST assembler: STUDY sections 9-12 drafted
 15:07 IST assembler: STUDY assembled (441 lines; all 550 statement IDs cited; all cited IDs exist in evidence)
+15:08 IST assembler: final reconciliation done (550 = 522 + 28; 33 corrected; 1 superseded); task complete

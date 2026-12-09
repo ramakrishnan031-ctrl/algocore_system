@@ -33,3 +33,4 @@
 17:53 IST AUDIT Round 2 returned: AE check 24 CONFIRMED / 7 CORRECTED / 0 NS / 0 OOS, AE-M01 proposed (cut-off vs 15:09 MIS square-off), AE-16 KD (c) disputed by checker; AS check 26 CONFIRMED / 6 CORRECTED, AS-M01 (A15 handoff), open: CL-17 count, AS-08 (b). Corrections to be applied at assembly (Round 5). Waiting for Rama before Round 3.
 18:03 IST AUDIT Round 3 (AL and AX writers, Opus 5.5 high) started after Rama's go-ahead.
 18:05 IST AUDIT assembler and assembly-checker briefs written (AUDIT_ASSEMBLY/), ready for Rounds 5-6.
+18:21 IST AX writer returned: 32/32, 10 records (2 ISSUE, 1 UNKNOWN, 7 MATCH), KD 0; AP-24 -> AX-01, AP-04 -> AX-04. Claude's error found: plan Rev 3 parenthetical 'incl. the eleven D-49 items' for AX is wrong (manifest gives A04 CG-02 to AL; AX holds ten); AL launch message said the eleven are AX's: correction sent to AL writer. Counts (AX 22, AL 38) unaffected. D-50 wording must say ten in AX, CG-02 in AL.

@@ -5,3 +5,4 @@
 14:56 IST assembler: evidence files 1-4 written (P1 131+7, P2 144+7, P3 134+6 with P3A 21+1, P5 s1-5,7-9 88+7; S054-S057 go to file 5)
 14:58 IST assembler: evidence file 5 written (140-row map corrected; 11 D-49 rows; 34 OIR entries; conflicts rows 94, 102 + P3-gap notes rows 3, 61, 123, 130, 132, 139)
 14:59 IST assembler: evidence file 6 written (88 legacy files)
+15:02 IST assembler: STUDY header + sections 3, 4 drafted (work/study/)

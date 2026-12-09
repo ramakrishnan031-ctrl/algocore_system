@@ -135,7 +135,83 @@ OP = orders/order_placer.py.
   route 1. All three use the same placer object and the same place() method; none passes a protocol choice.
 
 ## 2. orders/order_placer.py module level (L1-542)
-STATUS: IN PROGRESS
+
+### 2.1 Module docstring (intent source; HISTORICAL text, not proof of behaviour)
+- P1-S026 HISTORICAL (intent source): the docstring records locked decisions OP1-OP11 (OP:11-35). Statements relevant to P1:
+  OP1 gives place()'s signature as eight positional values -> None (OP:12-14); the actual signature has 14 keyword-only parameters
+  (P1-S004). OP3 says tgt_price is "computed internally: entry +/- (entry-sl)*rr_ratio", default rr_ratio 2.0 (OP:17-20); place()
+  receives tgt_price from the caller (OP:883 comment "SPW6: provided by signal_processor; overrides OP3"). OP4 says the trade_id is
+  assigned via new_trade_id() inside place() and the DB row is created before any broker call (OP:21-23). OP9 says order_protocol is
+  determined by intent, "INTRADAY" -> default_protocol (LIMIT_TRIPLE by default; overridable at construction), "Future: per-strategy
+  config via scanner_configs" (OP:31-33). OP10 says sector is passed as None (OP:34); place() resolves a sector (section 4). The
+  actual code for each is described in sections 3-5; the comparison is left to the AUDIT.
+- P1-S027 HISTORICAL (intent source): OP-LM1 states a kill-switch last-mile check "Immediately before engine.execute()" that marks the
+  trade FAILED, releases the reservation and raises OrderRejectedError("kill_switch_active_last_mile") (OP:38-41). OP-LM2 states every
+  BrokerError and soft-failure path releases the reservation via _handle_placement_failure() (OP:42-44). OP-LM3 places empty
+  broker_order_id validation in the protocol files (OP:45-52; P2's subject). OP-BL19a-d describe a 429-only retry loop around
+  engine.execute with max rate_limit_backoff.max_placer_retries (default 3) (OP:88-113; P2's subject). OP-NS1-NS5 (two-phase
+  LIMIT_TRIPLE, exits deferred to fill time; OP:115-160) and OP-AR1/AR2, OP-EF2a-d (OP:162-206) describe P2/P3/A11 subjects; pointers
+  only. The docstring's "does NOT do" list (OP:208-213) includes "Does not send Telegram alerts"; send_alert_recorded is imported at
+  OP:235 (its use in this range is recorded in section 4 where met).
+
+### 2.2 Imports (OP:215-248)
+- P1-S028 FACT: Imports used by the P1 range include: FundManager (capital.fund_manager, OP:226) and KillSwitch (OP:227) as types;
+  RateLimitBackoffConfig, SmartTgtConfig (core.config_loader, OP:228); EventBus and event classes OrderFilled,
+  OrderPartiallyTerminated, OrderStatusChanged, PositionClosed (OP:230); BrokerError, BrokerRateLimit429Error, BrokerTimeoutError,
+  OrderRejectedError, SLUnplaceableError (OP:231); new_trade_id, truncate_tag_for_broker (core.ids, OP:232); now_ist (OP:236);
+  EntryResult (orders.entry_engine, OP:237); FullEntryEngine (OP:238); OrderInsertSpec, OrderManager (OP:239); from
+  orders.price_math: DEFAULT_TICK, EMERGENCY_EXIT_BUFFER_PCT, calc_tgt_price, marketable_limit_price, tier_slippage_tolerance_rs
+  (OP:240-246); get_price_band (orders.slippage_recorder, OP:247); SmartTgtManager (OP:248); CostCalculator, OrderMonitor,
+  determine_close_direction, ProductResolver (broker.*, OP:222-225); is_mis_block_rejection (OP:234); send_alert_recorded (OP:235).
+  PRODUCT_TO_INTENT is imported mid-module from core.constants (OP:430).
+
+### 2.3 resolve_slippage_fraction (OP:251-276)
+- P1-S029 FACT: Inputs cfg, symbol, strategy, price_band; returns (fraction, source). Global = getattr(cfg, "max_slippage_fraction",
+  0.22) (code fallback 0.22, OP:264). If cfg.overrides exists and overrides.enabled is truthy: by_symbol[symbol] wins
+  ("symbol:<symbol>"), else by_strategy[strategy] ("strategy:<name>"), else by_price_band[price_band] ("band:<band>") (OP:265-275);
+  otherwise (global, "global") (OP:276). No validation of the returned fraction's range or type in this function (none present);
+  docstring says range rejection (0,1] happens at config load (OP:290, A02's subject). Empty symbol/strategy strings skip their level
+  (OP:268, OP:271). Only caller: place() OP:990 (git grep; non-test).
+
+### 2.4 validate_slippage_overrides (OP:279-322)
+- P1-S030 FACT: Pure warning generator; returns a list of strings, never raises by design, never rejects (docstring OP:287-293). If
+  overrides is None or not enabled -> []. Flags fractions < extreme_lo 0.05 or > extreme_hi 0.50 in by_price_band, by_strategy,
+  by_symbol; by_symbol keys not in known_symbols; by_strategy keys not in known_strategies (OP:294-322). A non-numeric fraction would
+  raise TypeError at the comparison (OP:303): no type guard. Callers: main.py:3220-3228 (startup, inside try/except that logs
+  "slippage override validation skipped (non-fatal)") and core/config_auditor.py:568-569. Not called from place().
+
+### 2.5 _compute_slippage_tolerance (OP:325-361)
+- P1-S031 FACT: mode = getattr(cfg, "mode", "sl_fraction") (code fallback "sl_fraction", OP:345). sl_fraction: frac =
+  fraction_override if not None else cfg.max_slippage_fraction (attribute access without fallback, OP:348-349); if sl_price is not
+  None and > 0: sl_dist = |signal_price - sl_price|, tol = min(sl_dist*frac, cfg.absolute_cap_rs); else tol = cfg.absolute_cap_rs
+  (OP:350-354). flat_tiers: tier_slippage_tolerance_rs(signal_price, tier_tuples, cfg.default_max_slippage_rs) (OP:355-356; helper
+  in orders/price_math.py:60-76: first band with price < max_price after sorting, else default). pct: signal_price*max_pct/100
+  (OP:357-358). Unknown mode: cfg.absolute_cap_rs (OP:359-360). Returns (min(tol, cfg.hard_max_slippage_rs), sl_dist) (OP:361).
+- P1-S032 FACT (absent checks): no check that signal_price, frac, absolute_cap_rs or hard_max_slippage_rs are finite or positive; no
+  check that sl_price lies on the protective side of signal_price (abs() is used, OP:351); an SL of 0 or None falls back to the
+  absolute cap. The cfg attributes other than mode are read without getattr defaults, so a missing attribute raises AttributeError
+  (whether config load guarantees them is A02's subject).
+
+### 2.6 _slippage_decision (OP:364-390)
+- P1-S033 FACT: Calls _compute_slippage_tolerance (OP:380-382). Abort reason if slip_rs > tol, formatted with SL distance and the
+  slippage as a percentage of SL when sl_dist is truthy (OP:383-386). Else, if getattr(cfg, "also_apply_pct_check", True) (code
+  fallback True) and mode != "pct" and slip_pct > max_pct: abort "slippage x% > flat limit y%" (OP:387-389). Else (None, tol,
+  sl_dist) (OP:390). Comparison is strict ">" in both checks. Only caller: place() OP:1117.
+
+### 2.7 Constants and taxonomy (OP:393-450)
+- P1-S034 FACT: Leg constants ENTRY, SL, TGT, EOD and _VALID_LEGS (OP:407-411); _LEG_TO_EXIT_REASON SL->SL_HIT, TGT->TGT_HIT,
+  EOD->EOD_SQUAREOFF (OP:415-419; used by the exit-fill handler OP:2299, A11 pointer); _PROTOCOL_TO_PRODUCT CO_PLUS_TGT->CO,
+  LIMIT_TRIPLE->MIS (OP:425-428; used at OP:2328, exit side, A11 pointer); _TERMINAL_ORDER_STATUSES {COMPLETE, CANCELLED, FAILED,
+  EXPIRED, REJECTED} (OP:435-437; used at OP:2699 target-retry and OP:4261, A11 pointers); _EXIT_RETRY_TTL_SEC 180.0 (OP:450, A11).
+  None of these is read inside place() L871-1344 (git grep line list above).
+
+### 2.8 _ExitRetryParams (OP:453-472) and _FillEntry (OP:479-536) — pointers only
+- P1-S035 FACT (pointer, A11): _ExitRetryParams is a dataclass for exit orders awaiting a valid LTP (FIX-061), MAX_RETRIES 3,
+  constructed at OP:3387. Not used by the entry path.
+- P1-S036 FACT (pointer, P3): _FillEntry is the fill-map row keyed by internal_order_id, __slots__ trade_id, reservation_id, symbol,
+  qty, leg, order_protocol, direction, side, sl_price, tgt_price, intent, tgt_risk_reward (OP:498-503); constructor raises ValueError
+  for an invalid leg (OP:520-524); tgt_risk_reward default 0.0 with comment "0.0/falsy -> fill uses _rr_ratio fallback" (OP:518).
+  P3 studies its population and use.
 
 ## 3. OrderPlacer construction and wiring
 STATUS: IN PROGRESS

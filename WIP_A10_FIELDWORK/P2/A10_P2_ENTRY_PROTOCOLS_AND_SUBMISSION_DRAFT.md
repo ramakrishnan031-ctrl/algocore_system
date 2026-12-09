@@ -752,7 +752,64 @@ the literal kite code 16388 (order_placer.py:1361, :1378); the trade status lite
 (:4398, :1393); the orders status literal 'PENDING' (order_manager.py:377).
 
 ## 10. Inherited items in scope
-STATUS: IN PROGRESS
+STATUS: DONE (partial map for P2 scope only; P5 makes the complete map)
+
+Authority: direction Revision 1 section 5 (140 items). Each item keeps its original owner, ID, classification, status
+and treatment; nothing below reclassifies or reopens it. The column "P2 statements" lists where this draft records
+A10's side of the code facts the item touches. Item titles were read from the owning topic's AUDIT headings
+(algocore_system main ac94171) only to locate the A10 side; no record was changed.
+
+P2-S113 FACT. Items whose A10 side falls in P2 scope:
+| Item (owner) | Subject as titled in the owner's AUDIT | P2 statements |
+| A02 T-14 | strategy fields nothing reads, incl. order_protocol (OPEN QUESTION for A10) | P2-S016 to P2-S021, P2-S110 |
+| A07 XS-19 | order_protocol and A07 (A04 OA-22's A07 side) | P2-S017, P2-S018 |
+| A02 L-44 | consumers building models from code defaults (order_placer.py:626-628) | P2-S047, P2-S107 |
+| A02 K-28 | smart_tgt.enabled reaches no acting consumer | P2-S065, P2-S108 |
+| A04 CL-17 | no broker-adapter interface; callers bound to the Zerodha adapter | P2-S024, P2-S036 (protocols type-annotated ZerodhaAdapter, order_protocol_co.py:49, :80; order_protocol_limit.py:56, :155) |
+| A04 OA-01 | unwrapped HTTP timeouts become plain BrokerError, not BrokerTimeoutError | P2-S052, P2-S053 (a plain BrokerError takes the FAILED + release route, not UNKNOWN_IN_FLIGHT) |
+| A04 OA-04 | kite_status_code is an HTTP status while the placer tests 16388 | P2-S050, P2-S099 |
+| A04 OA-07 | who repeats an action after a broker 429 | P2-S047, P2-S051, P2-S101, P2-S102 |
+| A04 OA-08 | place_order marks FAILED on every SDK exception; UNKNOWN_IN_FLIGHT never entered (adapter side) | P2-S052 (trade-level UNKNOWN_IN_FLIGHT on BrokerTimeoutError only) |
+| A04 OA-16 | protection band opt-in; MARKET requests leave without it | P2-S039 (the MARKET entry passes no market_protection) |
+| A04 OA-17 | broker answers taken unchecked (str() of the order id) | P2-S029, P2-S041, P2-S098 |
+| A04 OA-22 | cancel_order defaults to "regular" | P2-S076, P2-S077 |
+| A04 OA-37 | adapter tick-snap rules (MATCH) | P2-S097 (A10 passes unrounded prices) |
+| A04 RD-28 | margin cache lifetime; invalidate_margin_cache | P2-S050 |
+| A04 CS-03 | callers answer the same adapter exceptions differently | P2-S050 to P2-S054, table after P2-S067 |
+| A04 CS-05 | entry placement handles only BrokerError subclasses (ValueError, shutdown abort skip the failure path) | P2-S054 |
+| A04 CS-07 | the placer's 16388 invalidation clears an empty cache | P2-S050 |
+| A04 CS-08 | reconciler built without the order placer; timeout queue never read | P2-S052, P2-S105 |
+| A04 CS-11 | the placer reaches the adapter by two routes, one via private attributes | P2-S075, P2-S076 |
+| A04 RL-01 | no escalation of sustained 429s to soft kill | P2-S051, P2-S100 |
+| A04 RL-02 | client-side bucket timeout vs broker 429 counted differently | P2-S051, P2-S053 (A10 side: 429 retried; BrokerRateLimitError single attempt, FAILED) |
+| A04 MO-14 | the monitor's cancels pass no variety (UNKNOWN) | P2-S077 (A10's own entry-failure cancel also passes none) |
+| A04 PR-08 | one order, two product resolutions; orders rows ignore PlacedOrder.product | P2-S089 |
+| A04 PR-09 | variety and product never checked against each other (CO) | P2-S086, P2-S088 |
+| A03 H-02 | TEXT primary keys accept NULL | P2-S086, P2-S094 (A10 writes an orders row only for a non-empty broker ID) |
+| A03 H-10 | comments/defaults differing from DDL or writers | P2-S087, P2-S088 (entry row price/trigger NULL; order_type "LIMIT" for MARKET; leg "ENTRY" not "CO") |
+| A03 P-09 | ENTRY-leg multiplicity | P2-S086 (one ENTRY spec per place() call) |
+| A03 R-01 | OrderManager documented as sole owner of trades/orders SQL | P2-S082 to P2-S085 (A10's own writes go through OrderManager) |
+| A06 EV-05 | two release calls for one reservation after a BrokerError from place() | P2-S069, P2-S072 (place() releases before re-raising; release returns False when absent, ignored) |
+| A06 EV-12 | a broker 429 and a client-side limit take different processor branches (MATCH) | P2-S051, P2-S053 |
+| A06 ET-07 | UNKNOWN incl. "a place() that declines without raising" | P2-S067 (no non-raising decline route in code) |
+| A08 VO-04 | an ambiguous placement time-out never reaches the seam | P2-S052 |
+| A08 RT-19 | non-finite prices on the V2 path passed to the placer | P2-S044 (no finiteness check in the protocols) |
+| A08 RT-32 | retest values incl. the MARKET entry type reaching continue_from_retest | P2-S039, P2-S042, P2-S088 |
+| A09 PD-13 | sizing on unrounded prices while the adapter snaps (UNKNOWN) | P2-S097 |
+| A09 PD-14 | non-finite inputs not refused A09-side | P2-S044 |
+| A09 RE-03 | delivery checks need the CNC ENTRY row written only after the broker answers | P2-S091 |
+| A09 LR-07 | replay trusts the open-trade read (two ENTRY rows) | P2-S086 |
+
+P2-S114 FACT. Items of section 5 not mapped above are outside P2's scope as far as this static read shows (pre-submission
+checks, fill and lifecycle, exits, costs, monitor internals, capital lifecycle, signal pipeline), for example A04
+CS-10, RL-04, PR-10, PR-11, CG-*; A04 MO-02/03/04/11/12/13/26 (P3); A09 PD-10 and the FL-*/LR-05 capital lifecycle
+items (P3); A01, A05 and most A06/A07 items (P1/P5). This is a writer's scoping note, not a determination; P5 owns the
+complete map.
+
+P2-S115 FACT. Section 5 A10-specific leads met in P2 scope: (1) A01's "whether place() can decline an entry without
+raising and which exceptions the placer lets through" — code facts at P2-S054 and P2-S067; runtime answer UNKNOWN /
+NOT ESTABLISHED. (2) A02's "order_protocol as a field with no non-test strategy-attribute reader" — confirmed as code
+fact at P2-S018; caller-side behaviour P2-S016, P2-S019, P2-S110. The trailing_sl_* guard is not in P2 scope (A11/P5).
 
 ## 11. UNKNOWNs and points for the AUDIT (no ISSUE / MATCH)
 STATUS: IN PROGRESS

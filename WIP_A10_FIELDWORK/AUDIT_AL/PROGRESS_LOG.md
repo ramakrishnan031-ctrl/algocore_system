@@ -1,3 +1,4 @@
 # AUDIT AL writer progress log
 18:04 IST writer skeleton created; sections AL.1-AL.9 headings
 18:08 IST writer section AL.1 done (scope, method, intent-source search)
+18:14 IST writer section AL.3 in progress; records AL-01 to AL-05

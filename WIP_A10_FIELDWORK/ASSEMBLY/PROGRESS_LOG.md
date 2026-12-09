@@ -7,3 +7,4 @@
 14:59 IST assembler: evidence file 6 written (88 legacy files)
 15:02 IST assembler: STUDY header + sections 3, 4 drafted (work/study/)
 15:03 IST assembler: STUDY section 5 drafted
+15:04 IST assembler: STUDY sections 6-8 drafted

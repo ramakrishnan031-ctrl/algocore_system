@@ -302,10 +302,296 @@ Each part's n.6 agrees with its records after the checks: AE ISSUE 16 (with AE-3
 and 1 records observation (14 ISSUE if A04 CL-17's inline side were counted); AL 9 / 1 / 10; AX 2 / 1 / 7 and records observations 0.
 
 ## J. D-17 and S3
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- `tools/scan_identifiers.py` on copies of both files (outside the fieldwork tree, `python3 -I`): "SCANNED 2 files; FINDINGS 0". No
+  working path (no "/home/" path) and no other absolute machine path in either file; no credential value; environment variables by name only.
+- Working-material text: "helper", "Round n", "brief" and "manifest" occur only in the method summary (header L5; section 1.5
+  L37-53; the part introductions L563, L1052, L1557, L1925; section 12 L2318; evidence file L5), as the assembler's brief allows and
+  as the A09 AUDIT's header does; "wip/a10-fieldwork" (L53) is the branch D-48 names. No review discussion, prompt or check-to-helper
+  text was found. Two residues, neither a security matter: (i) section 8.1.1 (L1931) gives "FACT (manifest): ... (manifest row "A04
+  CG-02 INH AL")", citing a row of the allocation manifest, a working file not kept (D-17), as the basis of a fact; the allocation is
+  already reproduced in sections 2.2 to 2.4, so the row quotation can go (L-12); (ii) section 1.3 (L25) says the plan's "incl. the
+  eleven D-49 items" was "corrected by Claude during the work (section 1.5)", but section 1.5 says nothing of it (an unresolved internal
+  reference; L-13).
+- **Text attributing an instruction or decision to Rama without a project record at `2a43913`:**
+  1. L37: "The A10 AUDIT part plan, Revision 3 ... was approved by Rama on 09-Dec-2026" (also L52 "the plan's AUDIT method, approved
+     by Rama with the plan on 09-Dec-2026", and L569 "(approved by Rama, 09-Dec-2026)"). No record at `2a43913` (the plan was written
+     at 16:53 IST, after the STUDY commit); the plan's section 4 says the method is recorded as D-50 with the AUDIT commit. L39 and
+     L52 carry "D-50 (to be recorded)"; L37 and L569 do not.
+  2. L39: "Rama decided on 09-Dec-2026 that Rounds 4 to 6 ... run on Claude Opus 5.5 at max effort; the decision is part of this
+     AUDIT's method, D-50 (to be recorded)". Consistent with the decision as Claude recorded it for this check; no project record yet,
+     and the text says so. Evidence for D-50's wording: D-48 (Decision Register L674) reads "The A10 STUDY fieldwork runs on Claude
+     Opus 5.5 at high effort. A change to this method or to a scope boundary is brought to Rama and ChatGPT before it is applied", and
+     D-49 (L688) carries "Claude Opus 5.5 at high effort" unchanged; the plan, Revision 3 (L49), states "Model: Claude Opus 5.5, high:
+     required by D-48 and carried forward unchanged by D-49 (not an open choice)". L39's "as D-48 and D-49 require" for Rounds 1 to 3
+     is the plan's reading: D-48's sentence names the STUDY fieldwork.
+  3. L1570 (section 7.1.2), L1758 (AL-07 part (iii)) and L1936 (section 8.1.2): "Rama asked that wording-only points not be raised as
+     findings unless they change meaning". No project record (Decision Register, registers and Documents searched at `2a43913` for
+     "wording-only", "wording only", "cosmetic": no such instruction); none of the four part briefs contains it. The AUDIT already
+     marks each place "(OPEN POINT — for Claude ...)" and the evidence file does not number it (L342). See K row 15.
+  4. L1790 (AL-09's result field): "OP-NS5 (OP:141-160), whose update of 22-Jul-2026 keeps `hard_kill` (Rama, Decision 7)". The
+     attribution is the legacy comment's own (OP L152: "The hard_kill is RETAINED (Rama, Decision 7, 22-Jul)"), HISTORICAL, not a
+     project record; the evidence file labels it so (RS-12, "legacy attribution ... (HISTORICAL)"), but the AUDIT's sentence states it
+     without that qualification and reads as a decision of Rama. L-14.
+  Attributions checked and found to have a project record: L22 Q1 (b) (D-49, Decision Register L688, L692); L519 / L2006 "Rama does
+  not remember" (Open Issues Register L40); L531 / L2018 "Rama's additional input (4)" (L2036); "Rama's answer ... OPEN" for A09-23
+  (L4872) and A09-07 (L4856, L5019); RS-24 (A07 evidence L842); RPQ-1 (A07 AUDIT; Audit Findings Register L1428). Legacy attributions
+  correctly qualified: L749 and L1035 (`docs/SYSTEM_MAP.md` L1348, "per Rama" as the record states), L1949 (`config/system_config.yaml`
+  L58-L74, "an objective attributed to Rama"). One qualification to note: L1818 and L2388 say A09-07 was "answered OPEN by Rama ... on
+  a premise of PENDING_FILL rows"; the register's question (L5013-5014) is in plain words ("a fill being processed while another entry
+  is reserved but not placed, or just after a restart") and does not name PENDING_FILL; the term is RE-28's (A09 AUDIT L2045). See K
+  row 12.
 
 ## K. The assembler's CONFLICT and OPEN POINT items (section 15.4 rows 1 to 20)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+What the evidence shows, row by row, so that Claude can resolve each; nothing is decided here. "A01 rule" = A01 AUDIT section 1.6,
+L44-50; "A09 (b)" and "A09 (c)" = the A09 AUDIT section 1.6 readings, L74 and L75; "A09 contested" = L76.
+
+**Row 1 — AE-21 and AS-21 (CONFLICT).**
+- Code (section H rows 1, 2): OP-LM1 at OP L1049-1058; the A-3 re-check at OP L1319-1344, raised outside the `try` (L1344).
+- AE-21 (L915) covers both checks and the recorded conflict (module 21's mandatory kill switch against the locked optional one);
+  AS-21 (L1411) covers only the A-3 re-check (OP L1335-1343) and cites the test `tests/unit/test_a3_entry_kill_recheck.py` L155.
+  AS-21's content lies wholly inside AE-21's; AE-21's first check and conflict are not in AS-21.
+- Neither record disposes an allocated item: AE check B ("Records defined but cited by no disposition: AE-21 ..."), AS check B
+  ("Records not cited in AS.2: AS-16 to AS-19, AS-21").
+- The STUDY states the re-check in both parts' sections: P1-S129 (OP:1050 and OP:1335) and P2-S048, P2-S106 (STUDY 4.5). The plan
+  puts the submission loop in part AS (plan L19) and the range before submission in part AE (plan L18).
+- Count effect: AS-21 cited from AE-21 (or the reverse, with AE-21 narrowed to OP L1049-1058) — MATCH 47 if one record is withdrawn,
+  48 if AE-21 is narrowed and AS-21 kept.
+
+**Row 2 — AE-32 and AS-26 (CONFLICT).**
+- Code: OP L928-931 (the snap moved to the adapter; section H row 4).
+- AE-32 (L926): subject the ten keyword arguments handed to the engine (OP L1345-1356); the rounding is one clause; no allocated item.
+  AS-26 (L1416): its whole subject is the unrounded prices; it disposes A04 OA-37 and A09 PD-13 (section 2.4, L220, L295).
+- STUDY: P1-S051 and P2-S097 both state it.
+- Count effect: none if AE-32's clause cites AS-26 (AE-32 keeps the rest).
+
+**Row 3 — AL-11 and AX-09 (CONFLICT).**
+- Overlap: the lock-guarded fill-map access (OP8, OP L30; `_fill_map_lock` OP L647) and the three synchronous subscriptions with
+  OrderManager's first (OP L693, L697, L700; P3-S012 / P5-S035).
+- AL-11 (L1817) disposes A01 M-07 (section 2.4, L188) and adds the `_FillEntry` slots, the ENTRY key and "A10 publishes no event at a
+  fill". AX-09 (L2097) is a coverage row with no allocated item (L2088) and adds the other two locks (OP L651, L659), OMgr11's
+  transaction rule, `place()`'s lock-free body and the rehydration order. Each has content the other lacks.
+- STUDY: P3-S007, P3-S012 (section 5.1) and P5-S028, P5-S035 (section 8.1) state the same facts.
+- Count effect: none unless a record is withdrawn.
+
+**Row 4 — AE-02 (iv) and AX-01 (ii) (CONFLICT and OPEN POINT).**
+- Both are MATCH parts inside ISSUE records; no count changes either way.
+- Allocation text: A10-AP-02 (part AE) reads "... none on timeout, against OP-LM2 and "SINGULAR ownership" (P1-S114, corrected;
+  P1-M01; P2-M02 (c))" (STUDY L388; manifest row A10-AP-02). A10-AP-24 (part AX) does not name OP-LM2 (STUDY L410).
+- P2-M02 (c) (evidence file 2, L540-548) states the OP-LM2 / timeout difference and points to "the AUDIT list (P2-S125, P2-S135)";
+  P2-S135 is A10-AP-24.
+- AS-03 (L1210) routes it: "The comparison of OP-LM2 with the timeout route (P2-M02 (c)) is A10-AP-24's subject (part AX; AX-01
+  part (ii))". The AX check (E, open point 1) proposed keeping it in AX-01 on that routing.
+- So the STUDY routes it both ways: A10-AP-02's own wording supports AE-02 (iv) as the allocated home; P2-M02 (c) and AS-03 support
+  AX-01 (ii). The AX check's proposal rests on AS-03's routing, not on the allocation text.
+
+**Row 5 — AE-16's KNOWN DEFECT reading (OPEN POINT).**
+- (a) holds on either reading: the cut-off test, OP L1076-1077.
+- (b): the test runs once (OP L1077), before the quote reads (OP:1108, OP:1202) and the loop (OP L1319-1356). At 15:15 the force-close
+  callback calls `soft_kill` (`main.py` L3009-3010, L688-701), so `is_active("entry")` is true and A-3 (OP L1335) refuses every later
+  iteration. A submission after 15:15 therefore needs the last A-3 check to come before the soft kill took effect (the check's
+  "residual"). Under A09 (b) ("fails only for unwired mechanisms, mechanisms that work as their sources intend, or outcomes that are
+  not certain"), the outcome given an in-call delay is certain only on that residual.
+- (c), first limb (does a source say the cut-off handles an in-call delay?):
+  - texts whose subject is the signal: OP L1073-1075 ("Prevents signals delayed in rate limiter ..."); MW L28-30 and L181-183 ("...
+    rate limiter or entry gate ..."); the test docstring L4-7;
+  - a text that is not restricted to the signal: YAML L48, "FIX-073: absolute last moment to place order (prevents rate-limiter
+    delays from opening positions after EOD)" (IS-081). The check's (c) argument quotes YAML L48's first half only and does not
+    address this parenthesis;
+  - a delay mechanism before `place()` existed but is unwired: FIX-007, SP L415-427 (`main.py` L3575-3623 passes no `rate_limiter`).
+- (c), second limb (can it arise under the documented set-up?): the in-call delays are limiter waits and 429 answers. Under A09 (c),
+  a server answer whose form is not established gives "(c) not established".
+- (d) holds on the writer's reading: no source accepts a later submission.
+- Treatment of such cases: A09 contested lists records that would carry a KNOWN DEFECT on one reading, with both outcomes stated and
+  none given ("the count ranges from 0 to 15"). The writer's framing follows that practice. The A10 AUDIT's section 1.6 lists AE-16
+  under "Readings left open" but states no range.
+- Both readings give "not given".
+
+**Row 6 — AE-36 from AE-M01 (OPEN POINT).**
+- Facts (section H rows 10-12): YAML L44-46 (T5, 29-Jun): "eod_entry_cutoff stays 15:15 (separate mechanism, out of scope) ... Keep
+  both"; YAML L49-53: 15:17 is "NOT the primary MIS square-off"; YAML L58-73 (28-Aug and 03-Sep-2026): `mis_squareoff_cutoff`
+  "15:09", "CAS also accepts NO orders 15:15-15:20"; MW L185: "Default cutoff is 15:15 IST (2 minutes before EOD squareoff at
+  15:17)"; A12's `orders/mis_autosquareoff.py` L26-35 (IS-188): passes at 15:03 and 15:06.
+- KNOWN DEFECT: (d) fails on YAML L46, an intent source that keeps 15:15, so the record gives none on any reading of (c). Its
+  "(c) arguable" is not one of A09 (c)'s outcomes (holds, fails, not established); the FIX-073 texts name the 15:17 square-off (MW
+  L185), and no source ties `eod_entry_cutoff` to `mis_squareoff_cutoff`.
+- The "latent" basis is a runtime delay only (section G, G-2).
+- Ownership evidence: the record compares two configured values. A02 owns the configuration definitions (boundary in the common
+  brief, L38-39), and A02 K-36 matched both keys without comparing their values. A10 owns the use of the cut-off before placement
+  (OP L1073-1097). The check proposes A10 as owner, with handoffs to A12, A02 and A01.
+- Counted at assembly: ISSUE 40; 39 without AE-36 (section 14, L2342).
+
+**Row 7 — AS-08 part (i), condition (b) (OPEN POINT).**
+- Code (section H rows 26-28):
+  - the docstring, OP L4406-4408: "Cancellation is first because once we've decided to roll back, leaving live orders at the broker
+    is the worst outcome";
+  - the order: the alert, OP L4425-4437, comes before the cancel, OP L4439-4445;
+  - the send is synchronous: YAML L393-396 (M-A2) and CL L989-992 ("Sends are synchronous on live threads, so this is what stops a
+    hung Telegram endpoint from holding an order/kill/signal path"); deadline 8 s (YAML L393; CL L996 default 8.0).
+- Broker ids reach the cancel only at three of the fifteen call sites (OP L1517, L1539, L1727; AS check A.1).
+- Under A09 (b) the step order is certain whenever the route runs with a notifier and `suppress_alert` False; the delay's length,
+  bounded by the deadline, is runtime.
+- Under the A01 rule (L50) a comment mismatch is an ISSUE, not a KNOWN DEFECT: the docstring against the code order can be read as
+  that (no failing mechanism, "not considered") or as an ordering mechanism that fails for certain. FIX-129's docstring (OP
+  L4418-4420) adds the alert without placing it, so it is not a source on the order.
+- If (b) holds: (c) the case (a rollback with live broker orders) is one the code says it handles (OP L4403-4408, OP-BL8c); (d) the
+  docstring is the only source on the order (AS check E.3, point 2).
+
+**Row 8 — A04 CL-17's count (OPEN POINT).**
+- Records:
+  - A04 AUDIT L742, Owner: "A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12,
+    A13; A01 for `main.py`)";
+  - A04 RECONCILED TOPIC RECORD L416 lists CL-17 in A10's row;
+  - evidence file 5, map row 27 (L83): P2-S024, P2-S036, with no "pointer only" note;
+  - A04 CL-17's result (L740): ISSUE; "its consumers depend on Zerodha-only members, codes and fields"; "KNOWN DEFECT not considered:
+    an absence".
+- The AUDIT's own practice for an inherited ISSUE whose A10 side shows an A10 difference is to count it as an A10 ISSUE record: AE-12
+  (A02 K-08, K-29), AE-13 (A05 XC-04), AE-14 (A02 L-14, V-07).
+- Inline, uncounted dispositions are used where A10's side is wording (A01 M-31, L488), another topic's text (A09 PS-01, L507), FACT
+  only (A03 R-06, L454) or runtime (A06 ET-07, L429).
+- The check's suggested inline text itself says "the finding is CL-17's, unchanged, and is not recounted here" (AS check A.2).
+- Count: part AS's ISSUE 14 if counted, 13 if not.
+
+**Row 9 — A04 RD-01's A10 side (OPEN POINT).**
+- Records: A04 AUDIT L2624, Owner: A04 only (parts RD, OA, RL). A04 RECONCILED TOPIC RECORD L416 lists RD-01 under A10. Map row 36
+  (L92): "P1; P2 | P1-S070, P1-S100; P2 CHECK C4 (entry pacing pointer only)"; the "pointer only" note follows the P2 entry.
+- The P1 statements' A10 facts are recorded in part AE without naming RD-01: `_fetch_ltp` and the limiter's 30 s wait with the
+  swallowed `BrokerRateLimitError` on a quote read (AE-06, L753, added at the AE check); the raw quote reads (AE-13, L842); the waits
+  after the cut-off (AE-16, L886).
+- RD-01's mechanism (the translator's bucket choice, ZA L2052-2078 as A04 records it) is A04's; A10 has no mechanism in it.
+- So no A10 result is lost; what is absent is a cross-reference from the RD-01 row (L1131) to AE-06, AE-13 and AE-16 for the P1 side.
+
+**Row 10 — AL-04 part (i)'s KNOWN DEFECT (OPEN POINT).**
+- (a) and (b), section H rows 35-37: the call without `severity`, OP L1906-1910; the signature with `severity` required, no default,
+  `alerts/telegram_notifier.py` L348-356; caught and logged, OP L1911-1912. The notifier is built unconditionally (`main.py`
+  L2628-2642) and passed at L3078 (AL check A.2.1).
+- (c), section H rows 38-40: the step is reached only through `OrderPartiallyTerminated`, published only `if entry.filled_qty > 0`
+  (MON L1033); `filled_qty` is assigned only at MON L896, in `_handle_partial`, which runs only for the status in {"PARTIAL"} (MON
+  L86, L773-774).
+  - A04 AUDIT L4239: which status strings the broker returned, "PARTIAL" included, is not established, and is settled only by "the
+    broker API documentation for the SDK version in use, or captured `order_history` responses".
+  - A04 MO-02 gave "(c) not established" on the same dependency (A04 AUDIT L3795).
+  - A09 (c): "(c) not established" for "a server answer ... whose form is not established".
+  - The writer's (c) ("a LIMIT entry partly filled at the broker") does not address the status-string dependency.
+  - HISTORICAL only: IA26 L1548, L1693, "no PARTIAL has ever been observed".
+- From the user's memory (not a project record): a standing rule (13-Nov-2026) to check authoritative sources, such as the broker's
+  official API documentation, before a technical assumption. Together with A04 L4239, this names the evidence that would settle (c);
+  this checker contacted no endpoint.
+- Count: 1 as carried (sections 1.6 and 14); 0 on the check's reading.
+
+**Row 11 — AL-07's KNOWN DEFECT wording (OPEN POINT).**
+- A03 AUDIT L2456: R-04's KNOWN DEFECT (provisional), whose condition (a) names "the OMgr10 subscriber persists each broker-reported
+  status snapshot"; L2458, Owner: "A10 (the writer)".
+- A04 AUDIT L381 ("MO-04 carries R-04's KNOWN DEFECT for its A04 side (not a new A04 KNOWN DEFECT)") and L4226 ("Carried from A03
+  R-04, not counted as an A04 KNOWN DEFECT: 1").
+- The check's wording follows that approved precedent. The AUDIT already shows it (L1758) with the draft wording kept, and section 14
+  does not count it as a new KNOWN DEFECT.
+
+**Row 12 — AL-M02, the PENDING handoff (OPEN POINT).**
+- Code: OP L1061-1065 writes 'PENDING' before the broker call (FIX-071 Part A; section H row 45); the status sets lack 'PENDING'
+  (SS L635, L654, L706, L734-736, AL check A.2.5); `commit_to_used` pops the reservation (FM L2206).
+- Records: A03 P-07 (A03 AUDIT L1660), A03 P-17 (L1773), A09 RE-11 (A09 AUDIT L1968), A09 RE-28 (L2045, "a reservation-less
+  PENDING_FILL row").
+- Open Issues Register A09-07 (L4856, L5013-5020): the question put to Rama is in plain words ("a fill being processed while another
+  entry is reserved but not placed, or just after a restart"); "Rama answered OPEN on 07-Dec-2026". The term PENDING_FILL is RE-28's,
+  not the question's, so "answered OPEN ... on a premise of PENDING_FILL rows" (L1818, L2388; evidence file RS-07) is an
+  interpretation through RE-28.
+- No A10 count changes and no record changes; whether to raise it through ChatGPT is Claude's (AL check E, open point 3).
+
+**Row 13 — AX-01's KNOWN DEFECT basis (OPEN POINT).**
+- Code (section H rows 49-52): no release, the queue write, then re-raise (OP L1433-1465); the queue is a dict built in `__init__`
+  (OP L655-659); the prepass gate (OR L844-845, with L301 and L321); the only construction passes no `order_placer` (`main.py`
+  L3124-3139).
+- A09 (b): "(b) fails only for unwired mechanisms, mechanisms that work as their sources intend, or outcomes that are not certain".
+  Both of the check's grounds are of that list: the reader is unwired, and A10's route works as FIX-068 (OP L1434-1437) and the A2
+  design state.
+- The writer's ground ("A10's write succeeds by language semantics; what fails for certain is the read") is not one of those grounds,
+  and on the committed wiring the read is never made.
+- Part (v): A09 (c) gives "(c) fails" for "a wiring that the documented set-up does not produce (RE-08 parts (2) and (3))", and the
+  restart loss needs a placer-passing wiring.
+- Section 8.5's A01 line (L2105) still states "(b) holds for the read on this wiring", which the A09 reading contradicts; the check's
+  corrected text is beside it.
+- A04 CS-08's own "(b) holds" stays A04's. Outcome on both readings: not given.
+
+**Row 14 — A05 DC-08 as a records observation (OPEN POINT).**
+- A05 AUDIT L2636 labels `signals/webhook_receiver.py` L958 "A10's, interface only"; L2641, Owner: "A10 (the stored form of
+  `triggered_at`, interface only)".
+- MASTER_SYSTEM_INVESTIGATION_INDEX L102 lists `webhook_receiver.py` among A06's paths (heading "### A06").
+- No A10 file reads or writes `signals.triggered_at` (AX check A.2; OM L718-724 writes only `trade_id`).
+- The A09 AUDIT's definition (section 1.6, L72: "a true discrepancy found in a project record") fits; A05's record is unchanged
+  either way.
+
+**Row 15 — the instruction attributed to Rama on wording-only differences (OPEN POINT).**
+- No project record: the Decision Register, the registers and the Documents at `2a43913` were searched for "wording-only", "wording
+  only" and "cosmetic", and none holds such an instruction; none of the four part briefs contains it.
+- From the user's memory (not a project record): a stated standing preference to skip minor and non-value-added points and raise
+  only substantive ones, for reviews and handoffs.
+- The approved method:
+  - A01 rule L50: "a comment mismatch ... is an ISSUE";
+  - the A09 AUDIT carries wording parts as minor ISSUE parts (L955-956, "(ii) is wording"; L969);
+  - project instruction 12 and Document 05, section 10: minor points are listed for Rama to decide.
+- Where the instruction is applied: the method statements L1570 and L1936; AL-07 part (iii) (L1758: the REJECTED and EXPIRED literals,
+  which the record also calls a no-effect MATCH part, A03 P-06's A10 side); AL-09's dropped rehydrate-key text (L1790), where the
+  check gives a substantive reason (read whole, the docstring states the key, OP L784-788).
+- In both places a text was dropped, the AUDIT gives a reason besides the instruction; the instruction itself has no record.
+
+**Row 16 — missed items carried as extensions (OPEN POINT).**
+- AL-M01 in AL-08 (L1771) adds a second cause: a NULL `entry_actual_price` left by a failed `record_entry_fill` (AL-15), which A10's
+  caller turns into 0.0 (OP:2706, `or 0.0`) and passes to the target-retry clamp (OPL:560).
+  - AL-08's KNOWN DEFECT (c) (L1773) and its latent basis (L1775) are written only for the first cause (a PARTIAL poll with a falsy
+    average); no condition or basis is stated for the NULL cause; AL-08's (d) is "not tested".
+  - OPL:281-282 ("0.0 -> fail open, no polarity check") is a text on the clamp's side bearing on (d).
+  - So the finding is counted, inside AL-08's ISSUE, but its tests are not stated for that cause.
+- AL-M02 (L1818, L1835, L1837) is handoff wording only: A10's own 'PENDING' write is AL-14's MATCH (OP L1061-1063); the sets and caps
+  are A03's and A09's. No A10-side finding is left uncounted.
+- AX-M01 (L2056, L2107) is A12's fallback read of A10's private `_fill_map` (OR L3447-3465), unreached on the committed wiring; A10
+  has no mechanism in it. Nothing is left uncounted.
+- The checks themselves proposed no new record: AL check D ("No new ISSUE, MATCH or UNKNOWN record is needed ... (no new count)") and
+  AX check D ("no separate A10 ISSUE ... No count changes"). The assembly followed the checks rather than its own brief's rule.
+
+**Row 17 — AS-08's text left unaligned (OPEN POINT).**
+- The corrected INTERPRETATION (L1279) reads: "`notifier.send` is a synchronous call ... the cancel always waits for the send to return,
+  up to the configured deadline ...".
+- AS-14 point 8 is corrected to the same effect (L1366: "how long the synchronous `notifier.send` call ... delays the broker cancel").
+- Still carried, and inconsistent with both: the UNKNOWN part (L1282, "whether the alert can delay the cancel (A10-U-13)"), the
+  severity clause (L1282, "(i) could delay a cancel, not established") and section 6.5's A14 row (L1441, "whether `notifier.send` is
+  synchronous and can delay the broker cancel").
+- The evidence (YAML L393-396; CL L989-992) supports the corrected reading; the three texts follow from it ("how long", not
+  "whether").
+
+**Row 18 — NOT SUPPORTED parts applied as corrections (Note).**
+- No check gave a record-level NOT SUPPORTED verdict: AL check E, L326-330 ("NOT SUPPORTED 0 as whole records (two parts inside
+  corrected records ...)"); AX check E, L359-364 ("one parenthesis inside AX-01 NOT SUPPORTED as written").
+- The checks supplied the corrected texts (AL check A.1, AL-01 and AL-09; AX check A.1, correction 1).
+- The draft wording is kept below each (L1670-1673, L1790, L2052); nothing is deleted.
+
+**Row 19 — optional suggestions not applied (Note).**
+- The AE check's suggestion is less optional than row 19 states. Its D (L112) says "part AS may wish to name the adapter's input
+  refusals", but its A.1 (AE-05) says "part AS should be told that AE-05 relies on A10-AP-13's escape route for adapter-refused
+  inputs".
+- AE-05's cross-reference (L741) points to "AS-02, A10-AP-13" for that route. AS-02's text (L1188-1200) names an unknown protocol's
+  `ValueError`, `RateLimitAbortedError`, a raising kill-switch check and the margin-cache call, but not the adapter's ZA13
+  `ValueError` (ZA L539-540, L555-560).
+- The pointer therefore resolves to AS-02's class of finding (the loop's handlers catch only `BrokerError` subclasses, OP L1358,
+  L1403, L1433, L1466), not to a named case.
+- The AX check's `core/events.py` L252-258 is optional; it is numbered IS-192, "considered; no record changed"; its example is the
+  paper-synth thread.
+
+**Row 20 — the "considered and not given" count, 26 or 27 (Note).**
+- By the literal result-field wording: 27 (AE 11, AS 10, AL 4, AX 2); 28 with AL-04 (i) on the check's reading.
+- By the parts' own lists: 26. Section 6.6 (L1456) lists nine and omits AS-01, whose result field (L1182) reads "considered and not
+  given: (a) fails — no mechanism reads the strategy's protocol (an absence, not a failing mechanism)".
+- By the AUDIT's own convention (section 1.6, L61, from A09 L73, "where a record concerns a wording or design difference with no
+  mechanism to test, it says 'not considered'"), with the approved A04 AUDIT's same treatment of CL-17 (L740: "KNOWN DEFECT not
+  considered: an absence, not a mechanism that fails (condition (a) fails)"):
+  - AS-01, AE-10 (i) (L810) and AE-12 (L836) are "not considered";
+  - which gives 24 (AE 9, AS 9, AL 4, AX 2), or 25 with AL-04 (i) on the check's reading;
+  - AE-05, AE-14, AL-03, AL-05 and AL-06 (ii) already follow that convention.
+- The parts are not internally consistent: part AE lists AE-10 and AE-12 as considered while classing AE-05 and AE-14 as not
+  considered. The section 1.6 and section 14 figure depends on which classification is applied (section G, G-1).
 
 ## L. Summary counts and corrections for Claude
 STATUS: IN PROGRESS

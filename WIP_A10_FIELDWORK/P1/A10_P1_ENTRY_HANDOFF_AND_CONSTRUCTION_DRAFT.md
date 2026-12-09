@@ -5,6 +5,7 @@ Baseline: trading-system-prod-snapshot @ 970aabf3c78d777d9d34549e021f7c8e756c7bd
 Records: algocore_system main @ ac941714a5b32bc8b991731e3c9097c69e6ce814 (read only).
 Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
 No ISSUE / MATCH classification in this STUDY draft. Line references are file:line at the baseline.
+STATUS: COMPLETE (writer draft, 09-Dec-2026); for the P1 checker.
 
 ## 1. The three entry routes into OrderPlacer.place()
 
@@ -270,6 +271,7 @@ OP = orders/order_placer.py.
   The SignalProcessor construction argument was not traced in this part (A01/A06 call site).
 
 ### 3.3 What each None/default disables in place()
+(Numbering note: written after section 4, so its statements are P1-S081 and P1-S082; numbers are unique, not in file order.)
 - P1-S081 FACT: Effects inside place() OP:871-1344 of optional collaborators/settings: kill_switch None -> both last-mile checks
   skipped (OP:1050, OP:1335); market_windows None -> EOD cut-off skipped (OP:1076); broker_adapter None -> _fetch_ltp returns None
   (OP:4048-4049) so the slippage guard is skipped unless release_ltp is given (OP:1105-1109), the drift check is skipped (OP:1198) and
@@ -660,8 +662,71 @@ there (MATCH items and records observations), from the item rows of the owning A
   ENTRY order row timing; WA-06/WA-07 intake values that reach place() unvalidated, see P1-S049) and are for P2/P3/P5 to place.
 - P1-S107 FACT (count check): 7.2 lists 57 IDs (C36a and K-28 on one line) and 7.3 lists 83 IDs; 57 + 83 = 140.
 
-## 8. UNKNOWNs and points for the AUDIT
-STATUS: IN PROGRESS
+## 8. UNKNOWNs and points for the AUDIT (no ISSUE / MATCH classification)
+
+### 8.1 UNKNOWN / NOT ESTABLISHED
+- P1-S108 UNKNOWN / NOT ESTABLISHED: production-effective values of every key in section 6 (allocator_mode, wait_for_retest_enabled,
+  slippage_control, min_effective_rr, slippage_buffer, max_entry_slippage_pct, max_placer_retries, sector_unknown_alert_pct) and
+  which strategies (and so which order_protocol values) were enabled in production.
+- P1-S109 UNKNOWN / NOT ESTABLISHED: whether routes 2 (gate) and 3 (retest) and the admit_prepared caller of route 1 ever ran in
+  production; the code comments call routes 2 and 3 dormant (SP:2236-2240, SP:2539-2542) and the committed configuration supports that
+  for route 3 and admit_prepared (P1-S006, P1-S021), but no runtime evidence was read.
+- P1-S110 UNKNOWN / NOT ESTABLISHED: how often the slippage guard, the drift check and the liquidity check were skipped because the
+  LTP read returned None (no surviving logs read; the skip in the slippage guard writes no log, P1-S067).
+- P1-S111 UNKNOWN / NOT ESTABLISHED: whether any trade was placed at a drift-adjusted entry (P1-S072), whether any R:R-gate,
+  EOD, slippage, drift, liquidity or kill-switch decline occurred, and how each was recorded at runtime.
+- P1-S112 UNKNOWN / NOT ESTABLISHED: whether the double release (P1-S014, P1-S080) occurs at runtime and with what effect; depends on
+  _handle_placement_failure (P2) and FundManager.release (A09).
+
+### 8.2 Points for the AUDIT (facts to compare with intent; not findings)
+- P1-S113 OPEN QUESTION (for the AUDIT): place() declines only by raising; the docstring's OP1 signature and "Raises BrokerError on
+  hard broker failure" describe a narrower contract than the eight placer-side declines that raise OrderRejectedError (P1-S001,
+  S079, S080). Callers record every placer-side decline as a kill-switch API failure and PLACEMENT_FAILED.
+- P1-S114 OPEN QUESTION: reservation ownership on a raised place(): the caller still holds reservation_id when place() raises (other
+  than timeout / re-queue) and releases it; place() releases it inside _handle_placement_failure on seven paths but not on the R:R gate,
+  create_trade, required_margin or link-path-before-handler cases (P1-S014, S054, S059, S079). Compare with OP-LM2 ("Every BrokerError
+  and soft-failure path calls fund_manager.release") and A-2's "SINGULAR ownership".
+- P1-S115 OPEN QUESTION: protocol selection: place() always uses default_order_protocol ("LIMIT_TRIPLE", not wired); 13 of 16
+  strategy files say CO_PLUS_TGT; OP9 says intent-driven; no caller passes a protocol (P1-S055, S099, S026).
+- P1-S116 OPEN QUESTION: the committed entry_gate.liquidity_check_enabled true is not honoured (code-effective False) (P1-S046,
+  S075); price_drift_threshold, max_spread_pct, min_depth_qty are honoured only by coincidence of defaults.
+- P1-S117 OPEN QUESTION: the drift top-up replaces entry_price with the raw LTP after the trade row, the R:R gate, the target and the
+  sizing were fixed on the earlier entry; the trade row is not updated (P1-S060, S072, S074). Also: the drift check runs only when the
+  LTP is above the original price for margin purposes (additional_margin > 0), so a drift that lowers margin leaves entry unchanged.
+- P1-S118 OPEN QUESTION: absent input validation in place() (P1-S049): side, qty, price finiteness/sign/side, intent, entry_order_type,
+  reservation, signal freshness and duplicate trade per signal_id.
+- P1-S119 OPEN QUESTION: the slippage guard measures |LTP - trigger| regardless of direction and uses the original trigger with a
+  possibly re-anchored SL (P1-S068); the guard is silently skipped when no LTP is available (P1-S067).
+- P1-S120 OPEN QUESTION: route asymmetries (P1-S025): rate-limit re-queue only on route 1; release_ltp only on route 2; MARKET only
+  on route 3; symbol in-flight claim released only on route 1; tgt source differs per route.
+- P1-S121 OPEN QUESTION: the PENDING status write failure is non-fatal (P1-S065); link_signal_trade and update_trade_status do not
+  check affected rows (P1-S063, S065).
+- P1-S122 OPEN QUESTION: stale intent sources met in this range: OP1 signature, OP3 internal target, OP4 trade_id "inside place()",
+  OP9 intent-driven protocol, OP10 "sector passed as None", the "IC8 tick rounding" comments (OP:631-632, 703; main.py:3088), the
+  "does not send Telegram alerts" line while place() sends slippage and sector alerts (P1-S026, S027, S051, S058, S061, S069).
+- P1-S123 OPEN QUESTION: the _track_sector_dq counters are updated without a lock from concurrent placement threads (P1-S062).
+- P1-S124 OPEN QUESTION: the R:R gate is skipped when entry_price == sl_price and when min_effective_rr <= 0 (P1-S053); its reject
+  happens before the trade row exists, so no trade row records it (P1-S054).
 
 ## 9. Boundary pointers met (A04, A09, A11, A12, A13 and others)
-STATUS: IN PROGRESS
+
+- P1-S125 FACT (A04): adapter calls in this range: get_quote_raw([NSE:<symbol>]) at OP:4051 and OP:4078 (return: dict keyed
+  "NSE:<symbol>" with last_price and depth, any exception caught by A10). The tick snap at zerodha_adapter._snap_order_to_tick (per the
+  OP:928-931 comment) and the place_order calls inside the protocols (P2) are A04's. broker/order_monitor.py is not touched in this range.
+- P1-S126 FACT (A09): call sites only: FundManager.required_margin (OP:971-973, OP:1224-1225), FundManager.top_up_reservation
+  (OP:1230-1234), PositionSizer.calculate / risk approve / fm.reserve / fm.release (caller side, SP), _derive_prices / _derive_target
+  (SP), tier_slippage_tolerance_rs (OP:356), calc_tgt_price via _compute_tgt (OP:4389). A09 owns their semantics.
+- P1-S127 FACT (A11, pointers only): _ExitRetryParams (OP:453-472), _LEG_TO_EXIT_REASON, _PROTOCOL_TO_PRODUCT,
+  _TERMINAL_ORDER_STATUSES, _EXIT_RETRY_TTL_SEC (OP:407-450); emergency_exit_buffer_pct, smart_tgt_manager / smart_tgt_config,
+  breakeven_manager, live_feed held by OrderPlacer (OP:620-624, 652); the protective placement chain is not reached in OP:871-1344.
+- P1-S128 FACT (A12, pointers only): _timeout_recovery_queue and get_timeout_recovery_trades / remove_from_timeout_recovery
+  (OP:658-659, 757-771), read by the reconciler; the caller's TIMEOUT branch relies on the reconciler's in-flight recovery (SP:1464-1484).
+- P1-S129 FACT (A13): kill_switch.is_active("entry") at OP:1050 and OP:1335 (and on the caller side SP:1389, 2206, 2519, plus the
+  earlier route checks); record_api_failure on the caller side for timeout, rate-limit and other BrokerError (SP:1479, 1491, 1535,
+  2277, 2285, 2572, 2580). Consequences recorded in P1-S064, S078, S080.
+- P1-S130 FACT (P2 / P3 within A10): self._engine.execute and the BL-19 / 16388 loop from OP:1344; _handle_placement_failure body
+  (OP:4391 on); OrderManager internals; _persist_entry_orders, _fill_map population and track(); _FillEntry use; event handlers
+  subscribed at OP:693-700; rehydrate_fill_map (OP:773-839, main.py:3955).
+- P1-S131 FACT (other owners met): MarketWindows.is_past_eod_entry_cutoff (core/market_windows.py:177-190); InstrumentCache.sector
+  (OP:721); get_price_band (orders/slippage_recorder.py:76-92); the entry throttle, evidence capture and SNR observer on the caller side
+  (A06 file); config_auditor's use of validate_slippage_overrides (core/config_auditor.py:568-569).

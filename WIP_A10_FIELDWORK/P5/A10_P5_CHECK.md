@@ -6,7 +6,7 @@ Check started: 09-Dec-2026 13:53 IST
 Baselines: legacy trading-system-prod-snapshot @ 970aabf3c78d777d9d34549e021f7c8e756c7bdb; algocore_system main @ ac941714a5b32bc8b991731e3c9097c69e6ce814 (both read-only, static reading only).
 
 ## A. Verdict table
-STATUS: IN PROGRESS, continues at P5-S054
+STATUS: DONE (92 statements)
 
 Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line references re-opened at baseline 970aabf (OP = orders/order_placer.py, OM = orders/order_manager.py, FEE = orders/full_entry_engine.py, CO = orders/order_protocol_co.py, LIM = orders/order_protocol_limit.py, OR = orders/order_reconciler.py, SS = core/state_store.py, CL = core/config_loader.py, yaml = config/system_config.yaml).
 
@@ -65,6 +65,45 @@ Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line refe
 | P5-S051 | CONFIRMED | SS:1080-1110 predicate; order_monitor.py:340-389 detect-only (docstring L342-357); OR:4185-4186 gated. |
 | P5-S052 | CONFIRMED | OP:2093-2096, 2240. |
 | P5-S053 | CONFIRMED | UNKNOWN label correct; log OP:835-838. |
+| P5-S054 | CORRECTED (6 rows) | Table structure confirmed (section C: 140 rows, IDs/owners/order identical to direction Rev 1 section 5, no duplicates). Row corrections: (row 6, M-31) the comment is OP:421-424 ("lockstep" at OP:424) and _PROTOCOL_TO_PRODUCT is OP:425-428, not "OP:420-423 ... (OP:424-427)"; (row 62, CG-05) the cost call is `self._cost_calculator.round_trip_breakdown(qty, entry_price, exit_price, product)` at OP:2346-2351 and passes NO direction (signature broker/cost_calculator.py:272-280 has no direction parameter); direction (OP:2324) is used only for the gross P&L (OP:2362-2366). This is exactly CG-05's owner text "callers that pass SHORT trades without a direction" (A04 AUDIT L4794); the draft's "cost call with direction ... (OP:2324, 2363)" is wrong; (row 63, CG-06, and row 5, M-28) the empty result of `_PROTOCOL_TO_PRODUCT.get(..., "")` (OP:2328) is replaced by "MIS" with a WARNING (OP:2329-2336) and intent comes from _PRODUCT_TO_INTENT (OP:2338); add OP:2329-2338; (row 93, RP-09) the carve-out addendum maps A07 RP-09's post-fill side to P3A-S013 to S016 (A10_P3_CARVEOUT_ADDENDUM.md section 7, L112): the part column should read "P1; P3 carve-out addendum (post-fill side)"; (row 94, RP-16) mapping to the addendum is plausible (A10 side = "the post-fill gate", A09 AUDIT L653; A09 AUDIT L378: "A10's three call sites pass no margin"), but the addendum's section 7 does not list RP-16; (row 102, PD-02) the addendum does not list PD-02 either; PD-02's A10 side is "the calls that pass no tick or the constant" (A09 AUDIT L929): the clamp calls pass no tick (LIM:324-327, 346-349, 560-563), calc_sl_limit_price passes no tick (LIM:375-379, A11), and "the emergency-exit constant" should read DEFAULT_TICK fallback in OP._tick_for (OP:4026-4034, used OP:3902; A11). Other P5-scope facts re-checked and confirmed: M-07 (OP:693/697/700, OM:144, PositionClosed OP:2473, no InstrumentsRefreshed in A10 files), M-44 (OP:21, OP:232, OM:208), CS-10 (OP:3902, 3905, 4026-4034), PR-11 (determine_close_direction OP:224 import, OP:3886; none in OP:871-1763), CG-02 (OP:2323, OM:588-593, OM:414), CG-12 (OP:4192), IN-02 (OP:2214-2221, 3401-3404), DC-08 (OM:718-724), PS-01 (no entry_offset_pct in orders/), PQ-02 (no shutdown check in OP:871-1766), GA-02 (OM:714, OM:417). |
+| P5-S055 | CONFIRMED | Re-parsed: 140 rows; owners A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39; part counts P1 66, P2 57, P3 18, P5 32, addendum 5; no duplicate pair or bare ID. (Counts change if the RP-09 correction is applied: addendum 6.) |
+| P5-S056 | CONFIRMED | IN-07 owner text matches A05 AUDIT L1910 verbatim. CS-10 (A04 AUDIT L3143), PR-10 (L4483), PR-11 (L4497), CG-02 (L4752), CG-05 (L4794), CG-06 (L4808), CG-07 (L4822), PD-05 (A09 AUDIT L971), FL-09 (A09 AUDIT L2423) owner fields name A10 as stated. FL-27 is a MATCH row whose own owner is A09 (A09 AUDIT L2625); its A10 link is the A09 RECONCILED record's A10 handoff list (and A04 CG-07's "A10 (the normal path's branch)"). Superseded in part by Rama's 3b decision (see section D, point 8). |
+| P5-S057 | CONFIRMED | Direction L294-297: 26 Owner, 8 other. |
+| P5-S058 | CONFIRMED | P1-S001, S002, S113 (an OPEN QUESTION statement), P2-S054, S067 and P1-S111, P2-S120 exist with the cited content; P2-M04 is in the P2 CHECK. |
+| P5-S059 | CONFIRMED | References correct; trailing_sl_* answer rests on P5-S024 (confirmed). |
+| P5-S060 | CORRECTED (now answerable) | P1 references confirmed. The P3 draft and the carve-out addendum now exist: commit/release calls on fill events are at P3-S026 and P3-S028 (partial-termination handler), P3-S038/S039 (status-change fallback), P3-S044 (full fill), P3-S035 (zero-fill release); the fill-time target formula and the post-fill clamp use are at P3A-S004 to S012 and P3A-S013 to S019. Lead 3 can be closed as "answered at P1-S072 to S074, P3 and the addendum" at assembly (Claude), keeping A09's method ownership. |
+| P5-S061 | CONFIRMED | No status changed. |
+| P5-S062 | CONFIRMED | |
+| P5-S063 | CONFIRMED | Index entries A10-A12 at L134-159; decision files exist. |
+| P5-S064 | CONFIRMED | locked_decisions.yaml L304-315 (P8_P13, "'CO_PLUS_TGT' default, 'LIMIT_TRIPLE' fallback"), L325-332 (P11b; the text continues "force-exit the filled portion at MARKET, mark trade as FULLY FAILED"), L626, L648, L669-675, L676, L683-687, L2374-2383 all confirmed. |
+| P5-S065 | CONFIRMED | module_21 is 212 lines; L54 "OP5 — Pipeline (lock; ordered):"; L90 "OP8 — Idempotency:"; module_14/15/25/32 exist. |
+| P5-S066 | CONFIRMED | All files exist; SYSTEM_MAP L274, L485; strategy guide L15, L124; CONFIG_GUIDE L302, L601; MASTER_PENDING L464 cites ":949". |
+| P5-S067 | CONFIRMED | expected_managers.yaml L61, L83-95, L190, L199-204, L218, L314 quoted correctly. |
+| P5-S068 | CORRECTED (minor) | Counts confirmed for the files listed, but the list is not "largest by mention count": docs/audit/effect_telemetry_phaseB_build_01aug2026.md (12), docs/audit/locked_contract_staleness_sweep_22jul2026.md (10), docs/audit/item4_partA_inventory_survey_05aug2026.md (10) and docs/audit/full_system_audit_04july2026.md (10) are omitted while exit_rejection_hard_kill_forensics_22jul2026.md (10) is listed. Inventory-only; no effect on facts. |
+| P5-S069 | CONFIRMED | Five files exist under doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/. |
+| P5-S070 | CONFIRMED | yaml L155, L170-181, L204-206, L323-325, L641-646 (L642 quote), L648-706 (L650-654 comment), L712-718; BL:38; schema.py L60, L105-108, L161-166; CL L1687 quote, L1793. |
+| P5-S071 | CORRECTED (minor) | All ranges confirmed except the _PROTOCOL_TO_PRODUCT comment, which is OP:421-424 (not L420-423); OP-AR1-2 end at L173 (L174 blank). |
+| P5-S072 | CONFIRMED | OM docstring L1-46 (OMgr1 L10 to OMgr11 L33-40), L86-92; CO L1-44, OPC1-7 L26-38, class L71; LIM L1-49, OPL1-7 L29-48, class L146; EE L1-26, EE1-5 L11-21; FEE L1-24, FEE1-5 L11-18; FEE:135-145. |
+| P5-S073 | CONFIRMED | events.py L255-257; order_monitor.py L1027-1032, L341-356, L399-403; kill_switch.py L245 (no cancel_all_open in OrderPlacer, grep); breakeven_manager.py L395-397; position_sizer.py L296, L490; SS L1050-1055, L1082-1093. |
+| P5-S074 | CONFIRMED | All titles and lines confirmed; the full title= grep of the A10 files adds only the A11 exit-alert formatter (OP:2268, called OP:2408). "No alert title" in OM, protocols, engines confirmed. |
+| P5-S075 | CONFIRMED | Index L231 boundary text confirmed. |
+| P5-S076 | CONFIRMED | UNKNOWN label correct. |
+| P5-S077 | CONFIRMED | UNKNOWN label correct. |
+| P5-S078 | CONFIRMED | UNKNOWN label correct. |
+| P5-S079 | CONFIRMED | UNKNOWN label correct. |
+| P5-S080 | CONFIRMED | UNKNOWN label correct. |
+| P5-S081 | CONFIRMED | Description only; facts at P5-S003. |
+| P5-S082 | CONFIRMED | Description only. |
+| P5-S083 | CONFIRMED | Description only. |
+| P5-S084 | CONFIRMED | Quote OP:655-657 correct. Add for the AUDIT (P3-S013): the comment's value shape "{signal_id, reservation_id, internal_order_ids: list}" (OP:656) differs from the stored dict (no internal_order_ids, OP:1458-1463). |
+| P5-S085 | CONFIRMED | Description only; see MISSED P5-M02 for the PENDING sub-case of (e). |
+| P5-S086 | CONFIRMED | Description only; facts confirmed in P5-S023/S026. |
+| P5-S087 | CONFIRMED | |
+| P5-S088 | CONFIRMED | P11b text confirmed (it also says "mark trade as FULLY FAILED"); OP4/OP:232; kill_switch L245; OP:403-404; module_21 L54. |
+| P5-S089 | CONFIRMED | Description only. |
+| P5-S090 | SUPERSEDED (decided) | The open question is answered by Rama's decision of 09-Dec-2026 13:52 IST (plan section 3b, "A11 pointers, explained"), taken after the draft was written (draft complete 13:44-13:45 IST). See section D, point 8, for what the rows still need. |
+| P5-S091 | CONFIRMED (now resolvable) | Both P3 documents now exist; see P5-S060 and section C for the statements to add at assembly. |
+| P5-S092 | CONFIRMED | Matches P2 CHECK section C, C4 (P-06 -> P2-S085/S112/M06; R-04 -> P2-S081 with P3; RL-16 -> P2-S051; RD-01 entry pacing pointer). Claude to confirm at assembly. |
 
 
 ## B. MISSED items

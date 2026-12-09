@@ -9,3 +9,4 @@
 17:31 IST AUDIT AS writer section AS.2 done; 65 of 65 items disposed (script check: none missing, extra or duplicated)
 17:32 IST AUDIT AS writer section AS.1 done (intent-source search record, families a-h)
 17:34 IST AUDIT AS writer sections AS.5, AS.7, AS.8, AS.9 done; AS-32 records observation added
+17:34 IST AUDIT AS writer section AS.6 done (totals by script)

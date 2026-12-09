@@ -1,17 +1,17 @@
 # A10 evidence: acknowledgement, fill and the entry lifecycle (part P3, with the carve-out addendum)
 
-**Status:** DRAFT — evidence for the A10 STUDY, for ChatGPT's review
+**Status:** DRAFT — evidence for the A10 STUDY (Document 04, section 4; Document 07, section 5; D-25); checked by the assembly checker and independently by Claude, 09-Dec-2026; reviewed with the STUDY by ChatGPT, step-5 review passed on 2026-12-09 (Document 04, section 4, step 5); not approved by Rama
 **Date:** 2026-12-09
-**Revision history:** First version, 2026-12-09: assembled from part P3 and the P3 carve-out addendum (written by Claude, the lead) of the A10 fieldwork (D-48 helper-pair method; assembly under D-49, proposed). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs (D-49 assembly rule 1). 155 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 145 as written; 10 in corrected form, marked "(corrected at check: <check reference>)", with the draft wording kept below as "Draft wording:" (P3-S002, P3-S012, P3-S014, P3-S023, P3-S041, P3-S062, P3-S070, P3-S080, P3-S132, P3A-S009). 7 items that the check found missing are carried as statements under their own IDs in the section they belong to, marked "(added at check)" (P3-M01, P3-M02, P3-M03, P3-M04, P3-M05, P3-M06, P3A-M01). Total: 162 statements. Nothing dropped, merged or renumbered. Of these, the carve-out addendum (section 14) holds 21 statements P3A-S001 to P3A-S021 and 1 added at check (P3A-M01); the P3 draft 134 and 6 added at check. Corrected at Claude's independent check, 09-Dec-2026 15:28 (IST): the addendum's section 7 now also lists A07 RP-16 and A09 PD-02 (mapping only; assembly check H1, H2).
+**Revision history:** First version, 2026-12-09: assembled from part P3 and the P3 carve-out addendum (written by Claude, the lead) of the A10 fieldwork (D-48 helper-pair method; assembly under D-49). The part was written by one read-only helper and checked statement by statement against the baseline by a second read-only helper; where the check corrects or adds, the check governs (D-49 assembly rule 1). 155 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 145 as written; 10 in corrected form, marked "(corrected at check: <check reference>)", with the draft wording kept below as "Draft wording:" (P3-S002, P3-S012, P3-S014, P3-S023, P3-S041, P3-S062, P3-S070, P3-S080, P3-S132, P3A-S009). 7 items that the check found missing are carried as statements under their own IDs in the section they belong to, marked "(added at check)" (P3-M01, P3-M02, P3-M03, P3-M04, P3-M05, P3-M06, P3A-M01). Total: 162 statements. Nothing dropped, merged or renumbered. Of these, the carve-out addendum (section 14) holds 21 statements P3A-S001 to P3A-S021 and 1 added at check (P3A-M01); the P3 draft 134 and 6 added at check. Corrected at Claude's independent check, 09-Dec-2026 15:28 (IST): the addendum's section 7 now also lists A07 RP-16 and A09 PD-02 (mapping only; assembly check H1, H2). Revision 1, 09-Dec-2026 15:57 (IST), after ChatGPT's step-5 review of 09-Dec-2026: M-04 (P3A-S013 narrowed to caller-side facts; P3A-S020's sequence wording narrowed); nothing else changed.
 **Purpose and scope:** Part P3 of the A10 STUDY fieldwork: `_FillEntry` and the fill map, the event subscriptions (interface only), the timeout-recovery accessors (entry side), `rehydrate_fill_map`; the partial-fill, status-change and full-fill handlers (entry side), with the A09 capital calls on fill events (caller-side sequencing and call-site inputs and outputs only); the protective-placement handoff points (handoff only, Q1 (b)); the entry-side consequences of cancelling an unfilled entry (B1); the OrderManager entry-lifecycle writes (`update_order_status`, `record_entry_fill`, latency, `update_trade_status`, `link_signal_trade`); correlation; restart (entry side); configuration keys; the A10 side of the inherited items in P3 scope; UNKNOWNs and points for the AUDIT; boundary pointers. Section 14 carries the carve-out addendum (plan section 3a, D-49): the caller-side facts at the seven `clamp_exit_into_band` and fill-time `calc_tgt_price` calls. Direction questions 9, 10, 12-14, 16-18, 20, 23.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 09-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `ac941714a5b32bc8b991731e3c9097c69e6ce814` (written `ac94171`), read only.
-**Related documents:** the A10 STUDY (`A10_STUDY_2026-12-09.md`); the Decision Register, D-21 (baseline), D-25 (topic document names), D-28 (topic folder names), D-44 P4 (A09/A10 boundary), D-48 (A10 opening decisions: the inherited handoff list, boundaries B1 and B2, the working method) and D-49 (proposed: Q1 (b), the post-fill carve-out, the eleven inherited exit-code items, the STUDY assembly method); the Master System Investigation Index, entries A10, A11 and A12; the Topic Completion Register, entry A10; Documents 04, 06 (section 4.2), 07 and 08; the approved A01 to A09 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the other A10 evidence files (listed in the STUDY, section 13).
+**Related documents:** the A10 STUDY (`A10_STUDY_2026-12-09.md`); the Decision Register, D-21 (baseline), D-25 (topic document names), D-28 (topic folder names), D-44 P4 (A09/A10 boundary), D-48 (A10 opening decisions: the inherited handoff list, boundaries B1 and B2, the working method) and D-49 (Q1 (b), the post-fill carve-out, the eleven inherited exit-code items, the STUDY assembly method); the Master System Investigation Index, entries A10, A11 and A12; the Topic Completion Register, entry A10; Documents 04, 06 (section 4.2), 07 and 08; the approved A01 to A09 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the other A10 evidence files (listed in the STUDY, section 13).
 
 ## 0. Conventions
 
 - **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
   clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed.
-- **Governing:** Decision Register D-48 (handoff list, B1, B2, working method) and D-49 (proposed: Q1 (b), the post-fill
+- **Governing:** Decision Register D-48 (handoff list, B1, B2, working method) and D-49 (Q1 (b), the post-fill
   carve-out of plan section 3a, the eleven items of plan section 3b, the assembly method); D-44 P4; Master System
   Investigation Index entries A10, A11 and A12; the A10 investigation direction, Revision 1; the A10 STUDY part plan,
   Revision 2 (sections 3, 3a and 3b); the approved A01 to A09 RECONCILED TOPIC RECORDS; Document 08 (method).
@@ -1089,10 +1089,13 @@ reading only. Statements P3A-S001 onward; to be checked by the Round 4 P3 checke
 
 ### 14.4 clamp_exit_into_band at the first placement (order_protocol_limit.py L324, L346)
 
-- P3A-S013 FACT (precondition): `upper_c, lower_c = self._circuit_limits(symbol)` (L319); the clamps run only
-  `if upper_c or lower_c` (L323). `_circuit_limits` (L252-268) returns `(None, None)` when the quote fails or is absent
-  (exception logged at DEBUG), so with no band data neither clamp is called and the prices are used as received (the
-  comment at L317-318: "gate fails open").
+- P3A-S013 FACT (precondition) (corrected at Claude's independent check, after ChatGPT's step-5 review of 09-Dec-2026, M-04): the caller
+  obtains `upper_c, lower_c` from `self._circuit_limits(symbol)` (L319) and calls the two clamps only `if upper_c or lower_c`
+  (L323); when neither value is truthy, neither clamp is called and the prices are used as received. How
+  `_circuit_limits` obtains the band (its quote retrieval, failure handling and return, L252-268) is A11's: pointer only.
+  Draft wording: `upper_c, lower_c = self._circuit_limits(symbol)` (L319); the clamps run only `if upper_c or lower_c` (L323).
+  `_circuit_limits` (L252-268) returns `(None, None)` when the quote fails or is absent (exception logged at DEBUG), so with no
+  band data neither clamp is called and the prices are used as received (the comment at L317-318: "gate fails open").
   Check (P3 CHECK A2): CONFIRMED — OPL:252-268, 317-323.
 - P3A-S014 FACT (inputs, SL): `clamp_exit_into_band(sl_price, leg="SL", direction=entry_side, entry_fill=entry_fill,
   upper_circuit=upper_c, lower_circuit=lower_c)` (L324-327); `sl_price` is the value received from the caller
@@ -1131,11 +1134,12 @@ reading only. Statements P3A-S001 onward; to be checked by the Round 4 P3 checke
 
 - P3A-S020 FACT: Entry fill event -> A10 handler (P3 sections 2-4) -> `_place_limit_triple_exits` (A11 method) ->
   `qty_filled <= 0` early return, else calc_tgt_price from the fill price, the placement-time stop and the trade's R:R ->
-  INFO log of the delta -> `place_deferred_exits` -> `LimitTripleProtocol.place_exits` (A11) -> circuit band fetch -> if a
-  band exists: SL clamp (unplaceable: raise before placing anything) then TGT clamp (unplaceable: SL only) -> leg
+  INFO log of the delta -> `place_deferred_exits` -> `LimitTripleProtocol.place_exits` (A11) -> the caller obtains
+  `upper_c`/`lower_c` (A11 pointer) -> if either is truthy: SL clamp (unplaceable: raise before placing anything) then TGT clamp (unplaceable: SL only) -> leg
   placement (A11). The retry paths repeat the target computation (L3565 from the fill map; L2715 from the trades row) and,
   for the target retry, the TGT clamp (L560).
-  Check (P3 CHECK A2): CONFIRMED — Sequence consistent with P3A-S001 to S019.
+  Check (P3 CHECK A2): CONFIRMED — Sequence consistent with P3A-S001 to S019. Wording narrowed at Claude's independent check
+  (ChatGPT's step-5 review of 09-Dec-2026, M-04): "circuit band fetch -> if a band exists" replaced by the caller-side wording above.
 - P3A-S021 UNKNOWN / NOT ESTABLISHED: how often the band was available, the clamps changed a price, or an unplaceable
   result occurred in production; no runtime evidence survives in the admitted sources.
   Check (P3 CHECK A2): CONFIRMED — Correctly UNKNOWN / NOT ESTABLISHED.

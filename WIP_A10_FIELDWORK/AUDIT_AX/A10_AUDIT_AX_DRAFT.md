@@ -5,7 +5,7 @@ Topic A10 (Order creation, placement and entry protocols). Legacy baseline 970aa
 Draft for Claude's assembly; no project decision is made here.
 
 ## AX.1 Scope, method and the intent-source search record
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (inputs read: briefs, manifest (32 AX rows: 4 AP, 6 U, 22 INH, 13 of them A11/A12 pointer items), D-48, D-49, audit part plan Rev 3, STUDY sections 1-2 and 6-12, evidence file 4 in full, evidence file 5 rows and section 3, Round 1 drafts AE and AS and their checks for double counting; continues at the owner texts of the 22 inherited items)
 
 ## AX.2 Disposition of every allocated item
 STATUS: IN PROGRESS

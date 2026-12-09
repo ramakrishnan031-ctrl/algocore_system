@@ -2,6 +2,8 @@
 
 Status: DRAFT — assembly check of the A10 STUDY and its six evidence files, for Claude (proposed D-49; effective only
 after Rama's approval). Date 2026-12-09. Checker: A10 STUDY ASSEMBLY CHECKER helper. Read-only; no assembled file edited.
+Check status: COMPLETE. Baselines: legacy 970aabf (static reading only); algocore_system ac94171 (read only). Working scripts in
+ASSEMBLY/checkwork/ (python3 -I -B; read only on the working files).
 
 ## A. Completeness
 STATUS: DONE (09-Dec-2026 15:13 IST)
@@ -387,7 +389,7 @@ H1. Map row 94 (A07 RP-16; marked "P3 carve-out addendum"; addendum section 7 do
 
 H2. Map row 102 (A09 PD-02; carried unchanged).
 - PD-02's code path names the A10 callers "orders/order_protocol_limit.py L324 to L327, L346 to L349, L375 to L379, L560 to L563
-  (no tick; A10's)" (A09_AUDIT_2026-12-06.md L925; block heading L919).
+  (no tick; A10's)" (A09_AUDIT_2026-12-06.md L924; block heading L919).
 - Code: the three clamp calls pass no `tick` (LIM:324-327, 346-349, 560-563, as above); `calc_sl_limit_price(exit_side=...,
   trigger_price=sl_price, offset_pct=self._sl_limit_offset_pct)` passes no `tick_size` (LIM:375-379; signature
   orders/price_math.py:162-167), an exit-leg (A11) call; `_tick_for` returns DEFAULT_TICK when no cache, when the lookup fails or
@@ -410,11 +412,11 @@ that already hold the A10 side, by subject:
 - RE-28 (A09 AUDIT block L2045: the fill path "commit_to_used, which pops the reservation ..., then record_entry_fill",
   OP:2116-2145, takes no fund-manager lock for the OPEN write): P3-S044 (commit, then record), P3-S085 (write order on one fill,
   separate transactions), P3-S028 (order on the partial path), P3-S007 (no lock held during capital or DB calls).
-- FL-10 (A09 AUDIT L2427+12, Owner "... A10 (OP-NS2's order) ..."): P3-S085 (commit -> record -> handoff order), P3-S119 (quotes
+- FL-10 (A09 AUDIT L2438, Owner "... A10 (OP-NS2's order) ..."): P3-S085 (commit -> record -> handoff order), P3-S119 (quotes
   OP-NS2, OP:121-124, as the intent text; an AUDIT-point statement), P5-S002 (already cited).
 - FL-16 (A09 AUDIT block L2517; point (2) "on the placer's route, whether a commit failed before its COMMIT row and the trade was
   later closed"): P3-S044 (continues after a commit failure; records the fill), P3-S026 (same on the partial path), P3-S085.
-- GA-02 (A09 AUDIT L3384+12, Owner "... A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface)"): P3-S076
+- GA-02 (A09 AUDIT L3395, Owner "... A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface)"): P3-S076
   (record_entry_fill sets updated_at = now, OM:408-421) and P3-S080 (update_trade_status); P2-S143 is already cited.
 - None of these is a new fact; adding them would be a mapping choice for Claude (P5 CHECK C5 asked for "P3's own mapping", which
   P3-S108 does not give for these six).

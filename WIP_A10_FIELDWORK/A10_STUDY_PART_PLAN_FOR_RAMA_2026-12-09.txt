@@ -1,5 +1,5 @@
 A10 STUDY — PART PLAN FOR RAMA'S APPROVAL
-Prepared by Claude: 09-Dec-2026, 09:52 IST
+Prepared by Claude: 09-Dec-2026, 09:46 IST
 Basis: A10 direction Revision 1; D-48 (B1, B2, helper-pair method; Claude Opus 5.5 high); Master System Investigation Index
 entries A10, A11, A12. Baseline: trading-system-prod-snapshot 970aabf (read-only). Facts below come from a static read of the
 six A10 files (function list and line ranges; nothing run or imported).

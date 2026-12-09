@@ -495,16 +495,68 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   (9) order_protocol — self._default_protocol, code-effective "LIMIT_TRIPLE" (P1-S055).
   (10) entry_order_type — caller value: "MARKET" on route 3, default "LIMIT" on routes 1 and 2 (P1-S025).
 - P1-S085 FACT (not passed to the engine): signal_id, reservation_id, strategy, signal_trigger_price, release_ltp, sizing_breakdown,
-  tgt_risk_reward, requested_entry, margin_reserved, the slippage tolerance values and the sector. The broker tag used for the
-  orders is therefore derived downstream from trade_id or other values (truncate_tag_for_broker is imported at OP:232; where the tag
-  is built is P2's subject).
+  tgt_risk_reward, requested_entry, margin_reserved, the slippage tolerance values and the sector. FullEntryEngine.execute also
+  accepts tag: str = "" (orders/full_entry_engine.py:83), which place() does not pass; the CO protocol builds the order tag as
+  truncate_tag_for_broker(tag or trade_id) (orders/order_protocol_co.py:115, 196), and the reconciler expects
+  truncate_tag_for_broker(trade_id) (orders/order_reconciler.py:223, 238). The LIMIT protocol's tag construction and the engine's
+  handling are P2's subject. INTERPRETATION: the broker tag derives from trade_id, not from signal_id.
 - P1-S086 FACT: State existing at the moment of the first execute call: trade row inserted (status PENDING_FILL, then PENDING if the
   OP:1065 write succeeded); signals.trade_id linked; reservation held (and possibly topped up); no orders rows; nothing in _fill_map
   for this trade; no broker call made by place() other than quote reads via get_quote_raw (OP:1108, 1202, 4079). Persistence of
   entry orders (_persist_entry_orders), _fill_map population and track() follow execute and are P2/P3 subjects.
 
 ## 6. Configuration keys read in this range
-STATUS: IN PROGRESS
+
+Columns: key | reader (file:line) | code default/fallback in the A10 code | schema default (A02) | committed value. Production
+values are UNKNOWN / NOT ESTABLISHED for every key. A02 owns the definitions; this is the consumer side only.
+
+### 6.1 system_config.yaml keys reaching OrderPlacer (via main.py:3061-3087)
+- P1-S087 FACT: entry_gate.slippage_buffer | main.py:3074 -> OP:630, used OP:910/913 | constructor 2.0 (OP:579) | required, no
+  default (core/config_loader.py:1803) | 2.0 (yaml:648).
+- P1-S088 FACT: entry_gate.max_entry_slippage_pct | main.py:3075 -> OP:670, used OP:1119, 1124-1128 | 1.0 (OP:586) | 1.0
+  (config_loader:1804) | 1.0 (yaml:655).
+- P1-S089 FACT: entry_gate.min_effective_rr | main.py:3083 -> OP:685, used OP:938-945 | 0.0 (OP:592) | 1.0 (config_loader:1808)
+  | 1.0 (yaml:659).
+- P1-S090 FACT: entry_gate.slippage_control.* | main.py:3076 -> OP:673-677, used OP:984-991, 1112-1121 | absent object -> legacy
+  flat % guard; getattr fallbacks enabled False (OP:984, 1113), mode "sl_fraction" (OP:345) or "" (OP:985), max_slippage_fraction
+  0.22 (OP:264, resolve only), also_apply_pct_check True (OP:387); other sub-keys read without fallback (OP:349, 352, 354, 356,
+  360, 361) | schema (config_loader:1765-1775): enabled False, mode "sl_fraction" (validated to sl_fraction|flat_tiers|pct,
+  config_loader:1778-1784), max_slippage_fraction 0.22, absolute_cap_rs 5.0, tiers [], default_max_slippage_rs 2.0,
+  also_apply_pct_check True, hard_max_slippage_rs 10.0 | committed (yaml:663-710): enabled true, mode sl_fraction,
+  max_slippage_fraction 0.22, absolute_cap_rs 5.00, hard_max_slippage_rs 10.0, also_apply_pct_check true,
+  default_max_slippage_rs 2.00, four tiers (100/1.00, 200/1.25, 500/2.00, 999999/3.00), overrides.enabled true with by_price_band,
+  by_strategy and by_symbol all {} (empty).
+- P1-S091 FACT: slippage_bands | main.py:3077 -> OP:680, used OP:989 | [] (OP:680) | list field (config_loader:2027; default not
+  read) | ["0-100","100-200","200-300","300-500","500-1000","1000+"] (yaml:712-718). INTERPRETATION: with the committed empty override
+  maps, resolve_slippage_fraction returns (0.22, "global") for every entry at the committed configuration.
+- P1-S092 FACT: broker_limits rate_limit_backoff.max_placer_retries | main.py:3073 -> OP:626-628, used OP:1316 |
+  RateLimitBackoffConfig() default if None | 3 (config_loader:2205) | 3 (config/broker_limits.yaml:38).
+- P1-S093 FACT: risk.sector_unknown_alert_pct | main.py:3086 -> OP:640, used OP:740 | 0.20 (OP:595) | 0.20 (config_loader:816) |
+  0.20 (yaml:323).
+- P1-S094 FACT: Keys defined in configuration but with no reader reaching OrderPlacer (P1-S046): entry_gate.liquidity_check_enabled
+  (committed true; code-effective False), entry_gate.max_spread_pct (0.5; code 0.5), entry_gate.min_depth_qty (500; code 500),
+  risk.price_drift_threshold (0.005; code 0.005).
+- P1-S095 FACT: Other keys passed to OrderPlacer but not read in OP:871-1344 (pointers): system.smart_tgt (main.py:3072; P3/A11),
+  system.capital.emergency_exit_buffer_pct (main.py:3084; committed 0.01 yaml:206; A11), system.mis_filter.ttl_days (blocklist,
+  main.py:3057; P2), system.capital.sl_limit_offset_pct (LimitTripleProtocol, main.py:3021; P2/A11).
+- P1-S096 FACT: Constructor parameters with no configuration source at all: rr_ratio (2.0), default_order_protocol ("LIMIT_TRIPLE"),
+  breakeven_manager (None) (P1-S045).
+- P1-S097 FACT: system.portfolio_allocator.allocator_mode (main.py:3632-3633; committed "shadow", yaml:565) and
+  wait_for_retest_enabled (committed false, yaml:529) decide whether routes via admit_prepared and continue_from_retest are live
+  (P1-S006, P1-S021); readers are in main.py/A06 files.
+
+### 6.2 Strategy YAML fields feeding place() (read by the caller, A06 file)
+- P1-S098 FACT: Fields read at the call sites and passed into place(): intent (SP:1453, 2257, 2556), direction -> side (SP:1034-1035,
+  2104 from WatchEntry.direction, 2435 from parked.direction), tgt_risk_reward via getattr default None (SP:1459, 2265, 2560), and
+  through _derive_target: tgt_method, tgt_pct, tgt_risk_reward, direction (SP:1910-1946). pullback_wait_enabled decides the M-S1
+  re-anchor (SP:1082). place() itself reads no strategy object.
+- P1-S099 FACT: strategy field order_protocol: required str in strategies/schema.py:60, validated to CO_PLUS_TGT or LIMIT_TRIPLE
+  (schema.py:161-166). Committed values: 13 of the 16 files in config/strategies/ say "CO_PLUS_TGT" (for example
+  first_pullback_long.yaml:11, gap_fade_long.yaml:12, gap_go_long.yaml:12); 3 say "LIMIT_TRIPLE" (positional_momentum_long.yaml:12,
+  positional_sector_rotation.yaml:12, positional_swing_long.yaml:12). No call site passes it into place() (P1-S025), and place() uses
+  self._default_protocol (P1-S055). git grep for `.order_protocol` / "order_protocol" in non-test, non-dashboard Python finds only
+  trade-row, fill-map and result uses, no strategy-attribute reader. Which strategies are enabled in production: UNKNOWN / NOT
+  ESTABLISHED (A02/A06 subject).
 
 ## 7. Inherited items (A10-side facts in P1 scope)
 STATUS: IN PROGRESS

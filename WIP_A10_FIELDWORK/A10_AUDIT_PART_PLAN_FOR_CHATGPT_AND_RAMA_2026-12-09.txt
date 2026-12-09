@@ -1,0 +1,51 @@
+A10 AUDIT — PART PLAN (for ChatGPT's review, then Rama's approval)
+Prepared by Claude: 09-Dec-2026, 16:53 IST. Basis: Document 04, section 4, step 6 and section 5; Document 08, section 6; the
+committed A10 STUDY (main 2a43913, Revision 3); D-48 (B1, B2, method), D-49 (Q1 (b), the carve-out, the eleven items, assembly);
+the A09 AUDIT precedent (D-46). Nothing started; no helper running.
+
+1. WHAT THE AUDIT DOES
+For every A10 component and flow in the STUDY (sections 3 to 8) and every allocated item, compare actual with intended behaviour
+(Document 04, 5.1-5.4): intended behaviour from every source (configuration, documents, comments and docstrings, names, log and
+alert texts, earlier records, Rama's recorded intent); every place a value is read, set, overridden or defaulted; every route
+(normal, reject, exception, retry, timeout, restart, shutdown); every 5.3 category. Results: MATCH, ISSUE (minor / latent /
+KNOWN DEFECT provisional, on the A01 AUDIT section 1.6 conditions (a)-(d), as for A01-A09), UNKNOWN / NOT ESTABLISHED. Matches
+are recorded too. Boundaries unchanged: A10 audits its own code and decisions only; receiving-side behaviour of other topics gets
+a handoff note (A04 adapter and monitor mechanics; A09 formulas; A11 protective legs and exits; A12 square-off/reconciliation;
+A13 kill switch; A03 schema). Inherited items keep ID, owner, classification, status and treatment; nothing is transferred.
+
+2. PARTS (follow the STUDY's parts; each item allocated to exactly one part)
+| Part | Scope (STUDY sections; evidence file) | STUDY AUDIT points | STUDY UNKNOWNs | Inherited items |
+| AE Entry handoff and construction | s3; P1 (callers, place() before submission, construction/wiring, config read there) | 10 | 5 | 37 |
+| AS Protocols and submission | s4; P2 (protocol selection, CO/LIMIT entry, submission loop, retries, placement failure, OrderManager writes) | 13 | 9 | 43 |
+| AL Fill and entry lifecycle | s5; P3 + P3A (fill map, handlers, B1 entry side, handoff point, carve-out caller facts) | 13 | 4 | 38 |
+| AX Cross-cutting | s6-s8; P5 (A11/A12 boundary map as pointers, consolidated configuration, concurrency, restart recovery) | 4 | 6 | 22 (13 of them A11/A12 pointer items, incl. the eleven D-49 items) |
+Totals: 40 AUDIT points (A10-AP-01..40), 24 UNKNOWNs (A10-U-01..24), 140 inherited items. AX also records "what stays as
+recorded" for the 26 + 6 Open Issues Register entries naming or mentioning A10 (they stay under their topics, as in A09 AUDIT 4.2).
+A manifest (one row per item -> part) is built by script from the STUDY and evidence file 5 and given to each helper; the
+assembly check confirms every item is disposed of exactly once.
+Intent sources: no separate collection round. The STUDY already holds the inventory (P5 section 8, P5-S063 to S075, file:line);
+each writer starts from it and adds its own search; the assembler collects every source cited into the AUDIT's intent-sources
+evidence file (as A09 had).
+
+3. HELPER ROUNDS (D-48 limits: at most two helpers at a time; the next round only after both have returned)
+ Round 1: writers AE and AS.      Round 2: checkers AE and AS.
+ Round 3: writers AL and AX.      Round 4: checkers AL and AX.
+ Round 5: assembler (AUDIT + intent-sources evidence file).   Round 6: assembly checker (also the cross-part check: duplicates,
+ contradictions between parts, items disposed of once).   Then Claude's independent check.
+Each helper read-only on both repositories; skeleton saved first; save and back up to wip/a10-fieldwork at least every 15
+minutes (the scanner runs before every push); no legacy file run, imported or tested; no endpoint contacted.
+Model: Claude Opus 5.5, high (as D-48).
+Compared with A09's AUDIT (which had two intent-source rounds and a separate cross-part check), this keeps the same checks with
+two fewer rounds.
+
+4. AFTER THE AUDIT
+ChatGPT's step-7 review; on PASS, the AUDIT commit (AUDIT + intent-sources evidence, DRAFT; Topic Completion Register; the AUDIT
+method in the Decision Register as D-50). That Topic Completion Register update will also record, as ChatGPT asked, that its
+step-5 review passed STUDY Revision 3 on 09-Dec-2026. Then step 8: every issue raised with Rama in batches.
+
+5. FOR RAMA TO DECIDE (after ChatGPT's review; no option preselected)
+ (1) Approve this part plan (parts AE, AS, AL, AX; six rounds), or change it.
+ (2) AUDIT method: helper pairs as in the STUDY, with the assembly by D-45/D-46's method (helper assembles, second helper checks,
+     Claude checks independently); recorded as D-50 with the AUDIT commit. Or another method.
+ (3) Model and effort: Claude Opus 5.5 high (Recommended: same as the STUDY; the AUDIT disposes of 204 items (40 + 24 + 140) and checks every flow against
+     intent) / Opus 5.5 medium (cheaper; more risk of missed issues).

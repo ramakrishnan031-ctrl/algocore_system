@@ -65,7 +65,7 @@ Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line refe
 | P5-S051 | CONFIRMED | SS:1080-1110 predicate; order_monitor.py:340-389 detect-only (docstring L342-357); OR:4185-4186 gated. |
 | P5-S052 | CONFIRMED | OP:2093-2096, 2240. |
 | P5-S053 | CONFIRMED | UNKNOWN label correct; log OP:835-838. |
-| P5-S054 | CORRECTED (6 rows) | Table structure confirmed (section C: 140 rows, IDs/owners/order identical to direction Rev 1 section 5, no duplicates). Row corrections: (row 6, M-31) the comment is OP:421-424 ("lockstep" at OP:424) and _PROTOCOL_TO_PRODUCT is OP:425-428, not "OP:420-423 ... (OP:424-427)"; (row 62, CG-05) the cost call is `self._cost_calculator.round_trip_breakdown(qty, entry_price, exit_price, product)` at OP:2346-2351 and passes NO direction (signature broker/cost_calculator.py:272-280 has no direction parameter); direction (OP:2324) is used only for the gross P&L (OP:2362-2366). This is exactly CG-05's owner text "callers that pass SHORT trades without a direction" (A04 AUDIT L4794); the draft's "cost call with direction ... (OP:2324, 2363)" is wrong; (row 63, CG-06, and row 5, M-28) the empty result of `_PROTOCOL_TO_PRODUCT.get(..., "")` (OP:2328) is replaced by "MIS" with a WARNING (OP:2329-2336) and intent comes from _PRODUCT_TO_INTENT (OP:2338); add OP:2329-2338; (row 93, RP-09) the carve-out addendum maps A07 RP-09's post-fill side to P3A-S013 to S016 (A10_P3_CARVEOUT_ADDENDUM.md section 7, L112): the part column should read "P1; P3 carve-out addendum (post-fill side)"; (row 94, RP-16) mapping to the addendum is plausible (A10 side = "the post-fill gate", A09 AUDIT L653; A09 AUDIT L378: "A10's three call sites pass no margin"), but the addendum's section 7 does not list RP-16; (row 102, PD-02) the addendum does not list PD-02 either; PD-02's A10 side is "the calls that pass no tick or the constant" (A09 AUDIT L929): the clamp calls pass no tick (LIM:324-327, 346-349, 560-563), calc_sl_limit_price passes no tick (LIM:375-379, A11), and "the emergency-exit constant" should read DEFAULT_TICK fallback in OP._tick_for (OP:4026-4034, used OP:3902; A11). Other P5-scope facts re-checked and confirmed: M-07 (OP:693/697/700, OM:144, PositionClosed OP:2473, no InstrumentsRefreshed in A10 files), M-44 (OP:21, OP:232, OM:208), CS-10 (OP:3902, 3905, 4026-4034), PR-11 (determine_close_direction OP:224 import, OP:3886; none in OP:871-1763), CG-02 (OP:2323, OM:588-593, OM:414), CG-12 (OP:4192), IN-02 (OP:2214-2221, 3401-3404), DC-08 (OM:718-724), PS-01 (no entry_offset_pct in orders/), PQ-02 (no shutdown check in OP:871-1766), GA-02 (OM:714, OM:417). |
+| P5-S054 | CORRECTED (6 rows) | Table structure confirmed (section C: 140 rows, IDs/owners/order identical to direction Rev 1 section 5, no duplicates). Row corrections: (row 6, M-31) the comment is OP:421-424 ("lockstep" at OP:424) and _PROTOCOL_TO_PRODUCT is OP:425-428, not "OP:420-423 ... (OP:424-427)"; (row 62, CG-05) the cost call is `self._cost_calculator.round_trip_breakdown(qty, entry_price, exit_price, product)` at OP:2347-2352 and passes NO direction (signature broker/cost_calculator.py:272-280 has no direction parameter); direction (OP:2324) is used only for the gross P&L (OP:2362-2366). This is exactly CG-05's owner text "callers that pass SHORT trades without a direction" (A04 AUDIT L4794); the draft's "cost call with direction ... (OP:2324, 2363)" is wrong; (row 63, CG-06, and row 5, M-28) the empty result of `_PROTOCOL_TO_PRODUCT.get(..., "")` (OP:2328) is replaced by "MIS" with a WARNING (OP:2329-2337) and intent comes from _PRODUCT_TO_INTENT (OP:2338); add OP:2329-2338; (row 93, RP-09) the carve-out addendum maps A07 RP-09's post-fill side to P3A-S013 to S016 (A10_P3_CARVEOUT_ADDENDUM.md section 7, L112): the part column should read "P1; P3 carve-out addendum (post-fill side)"; (row 94, RP-16) mapping to the addendum is plausible (A10 side = "the post-fill gate", A09 AUDIT L653; A09 AUDIT L378: "A10's three call sites pass no margin"), but the addendum's section 7 does not list RP-16; (row 102, PD-02) the addendum does not list PD-02 either; PD-02's A10 side is "the calls that pass no tick or the constant" (A09 AUDIT L929): the clamp calls pass no tick (LIM:324-327, 346-349, 560-563), calc_sl_limit_price passes no tick (LIM:375-379, A11), and "the emergency-exit constant" should read DEFAULT_TICK fallback in OP._tick_for (OP:4026-4034, used OP:3902; A11). Other P5-scope facts re-checked and confirmed: M-07 (OP:693/697/700, OM:144, PositionClosed OP:2473, no InstrumentsRefreshed in A10 files), M-44 (OP:21, OP:232, OM:208), CS-10 (OP:3902, 3905, 4026-4034), PR-11 (determine_close_direction OP:224 import, OP:3886; none in OP:871-1763), CG-02 (OP:2323, OM:588-593, OM:414), CG-12 (OP:4192), IN-02 (OP:2214-2221, 3401-3404), DC-08 (OM:718-724), PS-01 (no entry_offset_pct in orders/), PQ-02 (no shutdown check in OP:871-1766), GA-02 (OM:714, OM:417). |
 | P5-S055 | CONFIRMED | Re-parsed: 140 rows; owners A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39; part counts P1 66, P2 57, P3 18, P5 32, addendum 5; no duplicate pair or bare ID. (Counts change if the RP-09 correction is applied: addendum 6.) |
 | P5-S056 | CONFIRMED | IN-07 owner text matches A05 AUDIT L1910 verbatim. CS-10 (A04 AUDIT L3143), PR-10 (L4483), PR-11 (L4497), CG-02 (L4752), CG-05 (L4794), CG-06 (L4808), CG-07 (L4822), PD-05 (A09 AUDIT L971), FL-09 (A09 AUDIT L2423) owner fields name A10 as stated. FL-27 is a MATCH row whose own owner is A09 (A09 AUDIT L2625); its A10 link is the A09 RECONCILED record's A10 handoff list (and A04 CG-07's "A10 (the normal path's branch)"). Superseded in part by Rama's 3b decision (see section D, point 8). |
 | P5-S057 | CONFIRMED | Direction L294-297: 26 Owner, 8 other. |
@@ -107,13 +107,122 @@ Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line refe
 
 
 ## B. MISSED items
-STATUS: IN PROGRESS
+STATUS: DONE
 
-## C. Inherited-item check
-STATUS: IN PROGRESS
+- P5-M01 (concurrency, section 4.2; completeness of subscribers): a non-test grep of `.subscribe(` finds exactly two OrderStatusChanged subscribers (OM:144, OP:700), so P5-S035's order is complete and P3-S012's "other subscribers ... not inventoried" is answered: none. OrderFilled has a second, asynchronous subscriber, orders/slippage_recorder.py:113 (`async_dispatch=True`, own single-thread executor, submitted before the synchronous subscribers run, core/events.py:317-319); it is not A10 code (pointer), but it is another thread context that receives the same fill event. FACT.
+- P5-M02 (restart, P5-S050 (e) / P5-S051): on the BrokerTimeoutError route the UNKNOWN_IN_FLIGHT write is best-effort; its failure is logged and swallowed (OP:1448-1454) and the queue entry is still written (OP:1457-1463). If that write failed, the trade stays PENDING with no orders row, so after a restart it IS matched by get_orphaned_pending_trades (SS:1080-1110), unlike case (e) as written. P3-S098 records this sub-case; P5 should too. FACT.
+- P5-M03 (restart, P5-S049): a post-restart OrderPartiallyTerminated for a re-watched ENTRY order also finds no fill-map row and returns (OP:1810-1815), so the partial fill-then-cancel case is likewise unhandled by A10 (P3-S019 states all three handlers). FACT.
+- P5-M04 (configuration table, P5-S023): trading_hours.eod_entry_cutoff (committed "15:15", config/system_config.yaml:48; schema core/config_loader.py:90, required, validated L145-171) reaches A10 code indirectly through MarketWindows (main.py:2320-2329, eod_entry_cutoff at main.py:2326; passed as market_windows, main.py:3082) and is read at OP:1077 via is_past_eod_entry_cutoff (core/market_windows.py:177-190). Indirect keys of the same kind (mis_filter.ttl_days, gtt_sl_limit_offset_pct, delivery_enabled) are in the table; this one is not. FACT.
+- P5-M05 (configuration table, P5-S023): system.product_map (config/system_config.yaml:157) reaches A10 code through ProductResolver (main.py:2349; passed as product_resolver, main.py:3070) and decides the product written on the entry orders rows (OP:4661, P2-S089). Not in the table. FACT.
+- P5-M06 (configuration table, assembly): P3 section 10 (P3 draft L588-610) lists the order-monitor timeout keys whose entry-side consequences A10 records under B1 (fill_timeout_sec yaml:194, partial_fill_timeout_minutes yaml:739, force_close_time yaml:740, entry_gate.min_pending_rr). The consolidated table should take them in at assembly (P3 was not available to the writer). OPEN QUESTION for Claude (assembly).
+- P5-M07 (concurrency, P5-S038): see the CORRECTED verdict: portfolio_allocator.start() (main.py:3651) and retest_monitor.start() (main.py:3797) precede rehydrate_fill_map (main.py:3955) whenever those components are constructed. FACT; consequence at committed configuration: none (allocator "shadow" never places, retest not constructed; P1 CHECK D4).
 
-## D. Writer's open points and specific checks (BRIEF_P5_CHECK points 1-8)
-STATUS: IN PROGRESS
+## C. Inherited-item check (P5 section 6)
+STATUS: DONE
+
+Method: direction Revision 1 section 5 parsed with its topic headers (lines 130-292) and compared row by row with the P5-S054
+table (script output reproduced in the counts below). No item was reclassified.
+
+C1. Count and identity (the 140-row map check): PASS. 140 rows numbered 1-140; the (topic, ID) sequence is identical to the
+direction's order; owner topic of every row matches; no duplicate (topic, ID) pair and no duplicate bare ID; owner counts
+A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39 = 140.
+
+C2. Checker corrections from P1 and P2 carried: PASS. PS-09 cites P1-S050 (row 118); B-36 cites the IST `now` argument at OP:1077
+(row 2); EV-05 cites P1-S012, P1-M01, P1-S079, P1-S080 with S054/S059 as contrast cases (row 84); C36a cites P2-S065 / P2-S108
+(row 1); ET-01 cites P2-S054 / P2-S067 (row 88). P1-mapped and P2-mapped rows agree with P1-S105 and P2-S113; rows where P5
+adds P1/P2 statements for items P1 had placed outside its scope (P1-S106: for example WA-06, WA-07, RE-07, RE-10, RE-12, FL-02,
+FL-07, FL-11, Q-24, R-14, XS-17, VO-12, GA-02, EV-07, M-28) are P5's own assignments; the cited statements exist; Claude to accept
+at assembly.
+
+C3. Carve-out items: PARTLY CORRECT. PD-06, PD-07 (row 104, 105) and PD-10's fill-time part (row 107) are marked "P3 carve-out
+addendum": correct. A07 RP-09 (row 93) is NOT marked although the addendum maps its post-fill side (P3A-S013 to S016): correction
+in P5-S054. RP-16 (row 94) and PD-02 (row 102) are marked for the addendum, which does not list them in its section 7: either add
+them to the addendum's section 7 or mark them as pointers; Claude to decide at assembly (no reclassification either way).
+
+C4. A10-side facts in the P5-scope rows: confirmed except rows 5/63 (default "MIS" omitted), 6 (line numbers), 62 (CG-05: no
+direction is passed) and 102 (DEFAULT_TICK wording), as in the P5-S054 verdict.
+
+C5. P3 statements to add at assembly (P5-S091): the 18 rows naming P3 (M-07, M-08, P-06, R-04, MO-02, MO-03, MO-04, MO-12,
+MO-13, MO-26, CG-02, VO-12, RE-28, FL-06, FL-10, FL-16, LR-05, GA-02) should take P3's own mapping from P3 draft section 11.2
+(L644-694); not cross-checked statement by statement here (P3 has its own checker).
+
+C6. The eleven "A11 pointers, explained" items: see section D, point 8.
+
+## D. Writer's open points and the specific checks of BRIEF_P5_CHECK
+STATUS: DONE
+
+Writer's open points:
+- P5-S090 (owner fields naming A10 for exit code): DECIDED after the draft by Rama, 09-Dec-2026 13:52 IST (plan section 3b): owner
+  rows unchanged; the STUDY records the handoff point and explains that the exit code is A11's under D-48 B2 and Q1 (b); the 3a
+  carve-out is not extended to them. The statement should be rewritten as a record of that decision, not an open question.
+- P5-S091 (P3 statements and lead 3): resolvable now; P3 draft and addendum exist (see P5-S060, C3, C5).
+- P5-S092 (P2 CHECK C4 suggestions): agreed as taken up; Claude to confirm.
+
+Specific checks:
+1. A11/A12 handoff maps: every A11 method exists at the def lines given; every non-test caller line confirmed by grep; entries stay
+   at pointer level (docstring first line, labelled INTERPRETATION). One line correction (FEE:165-177). The clamp and fill-time
+   calc_tgt_price calls appear only as "EXCLUDED (P3 carve-out addendum)" (P5-S013, P5-S060, rows 94/102/104/105/107). A12 map
+   (P5-S014 to S022) confirmed, with the P5-S016 refinement. Slight excess: row 61 (CG-02) describes close_trade's ceiling rule
+   (OM:588-593), an A11/A03 internal; acceptable as a pointer but could be cut to "close_trade (A11 pointer)".
+2. Configuration table: readers, code defaults, schema defaults, committed values and main.py wiring confirmed for every row; two
+   reader-line corrections (price_drift_threshold OP:1207; liquidity OP:4073-4074); production values UNKNOWN throughout (P5-S027,
+   S076). Missing indirect keys: P5-M04 (eod_entry_cutoff), P5-M05 (product_map); P3 keys at assembly (P5-M06).
+3. Concurrency: three locks and every acquisition site confirmed; thread/callback contexts confirmed with one file-path correction
+   (screening/retest_monitor.py) and the P5-S038 correction; runtime interleaving labelled UNKNOWN throughout (P5-S044, S077). One
+   factual error (P5-S029: OM forbids, not permits, wrapping insert_orders_atomic in an outer transaction).
+4. Restart recovery vs P3 section 9 / P3-S019 / P3-S096: NO CONTRADICTION. P5-S045/S046 = P3-S017/S018; P5-S049 = P3-S019/S096
+   (P3 states all three handlers drop the event; P5 names two: P5-M03); P5-S048 = P3-S094; P5-S047 = P3-S097. P3-S098 adds the
+   PENDING sub-case that P5-S050 (e)/S051 lack (P5-M02). P3-S096 adds A09's commit_adopted_entry docstring
+   (capital/fund_manager.py:1042-1050) as a further intent source for the AUDIT.
+5. Inherited-item map: 140 rows, no duplicates, IDs and owners as in direction Rev 1 section 5 (C1); P1/P2 checker corrections
+   applied (C2); carve-out marking: RP-09 missing, RP-16/PD-02 not in the addendum's list (C3). No reclassification anywhere.
+6. Direction section 5 leads: lead 1 answered (P1/P2; runtime UNKNOWN); lead 2 answered (P1/P2 and P5-S024); lead 3 open in the
+   draft but now answerable from P1-S072 to S074, P3 (S026, S028, S035, S038, S044) and P3A-S004 to S019 (P5-S060 verdict); lead 4
+   correctly recorded as untouched.
+7. Intent-source inventory: every source exists at the file:line given, with one line correction (OP:421-424) and the incomplete
+   "largest by mention count" list (P5-S068).
+8. The eleven items of plan section 3b (A05 IN-07; A04 CS-10, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07; A09 PD-05, FL-09, FL-27):
+   - Recorded as A11 pointers: yes for ten (rows 43, 60-64, 71, 103, 129, 135 carry "(A11 pointer)"). Row 59 (PR-10) is labelled
+     "P5" only and adds an entry-side fact; for consistency it should read "P5 (A11 pointer)" (the entry-side sentence is not A11
+     study and may stay).
+   - No substantive A11 study: yes; each row is one or two pointer lines (CG-02's close_trade ceiling detail is the only internal
+     described, see point 1).
+   - Handoff point recorded: NOT explicitly. The rows name the A11 method but not the A10 handoff that reaches it. The handoff
+     points, from the code: emergency-exit items CS-10, PR-10, PR-11, PD-05 -> the protective handoff of P5-S001 (handlers call
+     _place_limit_triple_exits / _place_co_tgt_exit); _emergency_market_exit is reached only inside those A11 methods (OP:2940,
+     3622, 3643). Exit-fill items CG-02, CG-05, CG-06, CG-07, FL-09, FL-27 -> the dispatcher of P5-S006 (non-ENTRY legs to
+     _handle_exit_fill, OP:1785-1786). IN-07 -> P5-S001 again: _add_to_exit_retry is called inside _place_limit_triple_exits
+     (OP:2911-2912) and _on_ltp_tick_for_retry is the LiveFeed callback it registers (OP:3407-3409).
+   - Explanation under D-48 B2 and Q1 (b): absent from the rows (only P5-S056 and S090 raise it as an open boundary point); one
+     sentence per row or one shared sentence is needed at assembly.
+   - Owner rows quoted unchanged: only IN-07 is quoted (P5-S056, S090), verbatim (A05 AUDIT L1910). For assembly, the owner texts
+     are: CS-10 "A13 (the kill switch's builder) and A10, A11, A12 for their builders' tick sources (boundary); A02 for the buffer
+     key (K-07); A04 for the snap rule (OA-12, OA-36)" (A04 AUDIT L3143); PR-10 "A04 (the helper's symbol-net contract); A13 (the
+     kill switch's flatten and retry decisions; boundary); A10 (the emergency exit; boundary)" (L4483); PR-11 "A04 (the helpers; the
+     adapter's unlogged failure classes are parts RD and RL); A13 and A10 (the callers' logs; boundary)" (L4497); CG-02 "A04 (the
+     calculator's contract); A10 (the normal exit path's 0.0 default and the gross P&L against it)" (L4752); CG-05 "A04 (the
+     round-trip contract); A10 and A12 (callers that pass SHORT trades without a direction)" (L4794); CG-06 "A10 (the normal path's
+     derivation and default); A12 (the reconciler's pass-through); A11 (the GTT literal); A04 side: one calculator with three input
+     contracts" (L4808); CG-07 "A04 (the wrapper and its contract); A10 (the normal path's branch); A09 (the NET contract's
+     readers)" (L4822); PD-05 "A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff); A04 (the
+     adapter's refusal of a price of 0 or less, interface)" (A09 AUDIT L971); FL-09 "... A10 (the placer's 0.0 default and its exit
+     quantity), A11 (the GTT gate; Q-06 unchanged) and A12 (CHECK1, CHECK4), handed off ..." (A09 AUDIT L2423); FL-27: MATCH row,
+     owner A09 (A09 AUDIT L2625), A10 link via the A09 RECONCILED record's A10 handoff list. (All in algocore_system at ac94171.)
+   - The 3a carve-out is not extended to them: correct (none of the eleven is marked for the addendum).
 
 ## E. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Statements checked: 92 (P5-S001 to P5-S092).
+- CONFIRMED: 80 (P5-S091 counted here as "confirmed, now resolvable").
+- CORRECTED: 11 (S009, S016, S023, S029, S032, S035, S038, S054, S060, S068, S071). Substantive: S029 (OM forbids, not permits,
+  an outer transaction), S038 (allocator / retest threads can start before the fill-map rehydration), S054 (CG-05 cost call passes
+  no direction; RP-09 carve-out marking; plus four row line/wording fixes), S060 (lead 3 now answerable). The rest are line or
+  wording fixes.
+- NOT SUPPORTED: 0.
+- OUT OF SCOPE: 0 (no Q1 (b), B1, B2 or A04/A09/A03/A13 breach; CG-02's close_trade detail noted as slight excess).
+- SUPERSEDED by Rama's later decision: 1 (P5-S090; plan section 3b, 13:52 IST, after the draft).
+- MISSED items: 7 (P5-M01 to P5-M07).
+- Inherited-item map: 140 rows, no duplicates, IDs/owners/order identical to direction Rev 1 section 5: PASS; 6 rows to correct
+  (5/63, 6, 62, 93, 102; 94 flagged).
+- P3 consistency (restart): no contradiction; two P3 facts to add (P5-M02, P5-M03).

@@ -354,7 +354,63 @@ Static facts only; runtime interleavings are UNKNOWN / NOT ESTABLISHED throughou
   whether any of the races above occurred.
 
 ## 5. Restart recovery (entry side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Static facts only. No restart log, database snapshot or VM evidence was read: every statement about what happened after a real restart
+is UNKNOWN / NOT ESTABLISHED. A03 owns the queries, A04 the monitor rehydration, A09 the capital rehydration, A12 the reconciler.
+
+### 5.1 What A10 rebuilds at start
+- P5-S045 FACT: The only A10 rebuild step is OrderPlacer.rehydrate_fill_map(store), called once from main.py:3955 (return value not
+  used). It reads StateStore.get_open_orders_for_rehydration (core/state_store.py:1041-1078: orders rows with status in PENDING,
+  SUBMITTED, OPEN, PARTIAL, TRIGGER_PENDING, joined to trades for symbol, order_protocol, direction), and under _fill_map_lock inserts
+  one _FillEntry per row whose leg is SL, TGT or EOD and whose order_id is non-empty and not already present (OP:812-833). Key: the
+  broker order id, used as the synthetic internal id because "the original ord_-prefixed id from new_order_id() is not persisted"
+  (OP:784-788). Fields set: trade_id, reservation_id "" , symbol, qty (qty_requested), leg, order_protocol (upper-cased), direction; side,
+  sl_price, tgt_price, intent and tgt_risk_reward take the constructor defaults (OP:824-832; constructor OP:505-541). A fetch failure is
+  logged and returns 0 (OP:803-810); nothing else is retried.
+- P5-S046 FACT: ENTRY legs are skipped on purpose (OP:819-820). The docstring gives the reason: "their reservation_id is gone
+  post-restart and capital state is reconstructed by fund_manager.rehydrate_from_open_trades. Re-entering ENTRY into _fill_map would
+  route post-restart fills to _handle_entry_fill, which would call commit_to_used with an unknown reservation_id" (OP:790-795).
+- P5-S047 FACT (ordering at start; A01 call sites): fund_manager.rehydrate_from_open_trades (main.py:2815) -> order_reconciler.reconcile_once
+  (main.py:3880) -> order_monitor.rehydrate_from_store (main.py:3952) -> order_placer.rehydrate_fill_map (main.py:3955) ->
+  order_monitor.start (main.py:3960) -> signal_processor.start (main.py:3974). get_all_open_trades, which the capital rehydration reads
+  (main.py:2789 comment), selects only trades with status OPEN or PARTIAL (state_store.py:1432-1465). A09/A03 pointer.
+
+### 5.2 Entry-stage state that is not rebuilt (code facts)
+- P5-S048 FACT: Held only in memory and not rebuilt: the ENTRY rows of _fill_map (with their reservation_id, intent, sl_price, tgt_price,
+  tgt_risk_reward and the ord_ internal ids; P1-S040, P5-S046); the _timeout_recovery_queue (OP:658; no persistence and no rebuild code);
+  the sector data-quality counters (OP:640-643, comment "reset on restart" OP:639); _pending_exit_retry and _ltp_callback_registered
+  (A11). No A10 code persists or reloads any of these.
+- P5-S049 FACT / INTERPRETATION (an entry order still working at the broker across a restart): OrderMonitor.rehydrate_from_store
+  re-watches every non-terminal orders row, ENTRY legs included, passing leg=row["leg"] (broker/order_monitor.py:386-482; A04). If such an
+  entry fills afterwards, OrderPlacer._on_order_filled finds no fill-map row and returns without action or log ("Not our trade (could be
+  from another component or already handled)", OP:1778-1780). So after a restart A10 itself performs none of the entry-fill work for that
+  order: no record_entry_fill (trade stays in its pre-fill status), no capital commit, and no protective handoff (P5-S001 is not reached).
+  A terminal zero-fill status for the same order likewise finds no row in _on_order_status_changed and returns (OP:1943-1946), so
+  _handle_placement_failure-style cleanup is not run by A10 either. OrderManager's handler still writes the orders-row status (OM:148-173).
+  Which component, if any, then protects, records or releases such a trade is A12's/A04's/A09's subject (the reconciler's adoption path
+  is gated on the placer, P5-S015).
+- P5-S050 FACT (trade statuses at a crash, by point in place(); A10 write order from P2-S091 and P1 CHECK D6): (a) after create_trade and
+  before the PENDING write (OP:996-1065): trade PENDING_FILL, no broker call yet; (b) after the PENDING write and before the broker
+  returns (OP:1065-1345+): trade PENDING, no orders row; (c) after the broker accepts and before the orders INSERT (OP:1345-1525): trade
+  PENDING, broker order live, no orders row (P2-S092); (d) after the orders INSERT and before fill-map/track (OP:1525-1588): trade PENDING,
+  orders row 'PENDING'; (e) after the BrokerTimeoutError route: trade UNKNOWN_IN_FLIGHT, queue entry lost at restart.
+- P5-S051 FACT (which start-up reader sees each case): StateStore.get_orphaned_pending_trades selects trades with status 'PENDING' and no
+  ENTRY orders row with a non-empty order_id (state_store.py:1080-1110), so it covers (b) and (c) only. Its readers are
+  OrderMonitor._cleanup_orphaned_pending_trades, which since A-1/E-1 only logs a WARNING and changes nothing (order_monitor.py:340-389,
+  docstring L346-356), and the reconciler prepass (order_reconciler.py:4185), which is not reached on the committed wiring (P5-S015).
+  Case (d) appears in get_open_orders_for_rehydration (status 'PENDING' is in its set) and is re-watched by the monitor, with the
+  consequence of P5-S049. Case (a) (PENDING_FILL) and case (e) (UNKNOWN_IN_FLIGHT) match neither query, and neither status is in
+  get_all_open_trades' OPEN/PARTIAL set. INTERPRETATION: on the committed code and wiring no start-up path reads a PENDING_FILL or
+  UNKNOWN_IN_FLIGHT trade; whether any later path does is outside A10's files.
+- P5-S052 FACT: A10 has no start-up check that compares its trades rows with the broker's order book; it relies on the reconciler and the
+  monitor (comments OP:2093-2096, 2240; P5-S021).
+
+### 5.3 Evidence absent
+- P5-S053 UNKNOWN / NOT ESTABLISHED: whether any production restart happened with an entry in states (a) to (e) or with a working entry
+  order; what the reconciler, monitor and fund manager did with such trades; the number of rows rehydrate_fill_map inserted at any real
+  start (its INFO log "order_placer.rehydrate_fill_map", OP:835-838, was not available); whether production ran the committed main.py
+  start-up order.
 
 ## 6. Inherited-item map (140 items, direction Revision 1 section 5)
 STATUS: IN PROGRESS

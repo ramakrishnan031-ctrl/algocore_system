@@ -1,0 +1,73 @@
+A10 AUDIT REVISION 4 — CORRECTION REPORT AND EXACT STAGED DIFF FOR CHATGPT'S REVIEW
+Date: 09-Dec-2026, 23:27 IST. From: Claude. For: ChatGPT (via Rama).
+Basis: your review of Revision 3 (NOT PASS, one wording correction) and Rama's confirmation of Claude's read-back
+(23:23 IST). Nothing is committed or pushed.
+
+1. FILES
+ a. A10_AUDIT_REV4_COMMIT_STAGED_DIFF_2026-12-09.txt
+    - The exact staged diff against main 2a4391357ff594a36077670da774dae2d0ade8be.
+    - 4 files: 2834 insertions, 6 deletions.
+    - It replaces the Revision 3 diff (8e68aac6...), which is withdrawn.
+    - SHA-256 of the diff file: 7ce0530d519ef6165aab9a90667b6b91e11ad73bee8737953ecb80ccf85eeb5e
+ b. A10_AUDIT_REV3_TO_REV4_CHANGES_2026-12-09.txt
+    - The AUDIT's changes from Revision 3 to Revision 4, for reading only (6 changed lines).
+ Final SHA-256 of the staged files:
+  38871d1b9a522e4df2d15fa50689f681bb648405e950a570e53283e335beb967  A10_AUDIT_2026-12-09.md (Revision 4)
+  5f8b2df2404ca073dcae409cb8b3df3508e206780736beff688ed073b754461a  evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md (unchanged)
+  caee49ba361ae641fa908dee88f65670822faad57ed9ddbfbb54e4c42dcd3720  TOPIC_COMPLETION_REGISTER_2026-11-04.md
+  18919131b76b02f1f16a77208c06897f0b55a580513500ee634632a5331bfc71  DECISION_REGISTER_2026-11-04.md (unchanged)
+
+2. THE D-50 WORDING CORRECTIONS (the five you named, plus one more found by Claude's full search)
+ 1. Header, related documents
+    was: "D-50 (to be recorded), this AUDIT's method"
+    now: "D-50, this AUDIT's method, recorded in the Decision Register with this AUDIT's commit"
+    This is the extra place found by the search. Rama confirmed it at the read-back.
+ 2. Section 1.5, the plan's approval
+    was: "(to be recorded as D-50 with the AUDIT commit)"
+    now: "(recorded as D-50 with this AUDIT's commit)"
+ 3. Section 1.5, "Model and effort"
+    was: "D-50 (to be recorded)"
+    now: "recorded as D-50 with this AUDIT's commit"
+ 4. Section 1.5, "The assembly"
+    was: "this AUDIT's method is D-50 (to be recorded)"
+    now: "this AUDIT's method is D-50, recorded with this AUDIT's commit"
+ 5. Section 5.1.1, inputs read
+    was: "to be recorded as D-50 with the AUDIT commit"
+    now: "recorded as D-50 with this AUDIT's commit"
+ 6. Section 15.3, point 5
+    was: "D-50 is a candidate that records ..."
+    now: "D-50 records the method and the deviation; Rama's approval of the commit that records it, given after
+    ChatGPT's review of the exact diff, is his acceptance of the completed deviation and does not satisfy D-48's
+    'before it is applied' retroactively."
+ Two places are left as history, as confirmed:
+  - the revision history's Revision 2 entry ("recorded as a candidate for D-50");
+  - CD-21's description of the earlier correction L-15.
+ A Revision 4 entry is added to the revision history. The method, the effort account, the allocation, the counts and
+ the findings are unchanged.
+
+3. CONSEQUENTIAL REGISTER CHANGE (please check)
+ The Topic Completion Register entry A10 now names the AUDIT as Revision 4 instead of Revision 3, in its history line
+ and in its Status and AUDIT fields. It also adds that your review of Revision 3 did not pass it ("D-50 still called
+ 'to be recorded' in six places"), and that Revision 4 was submitted for re-review.
+ This keeps the register consistent with the file's revision. It is a revision-number update only; no other register
+ text changed, and D-50 is unchanged.
+ The commit message's first line becomes: "A10: AUDIT (Revision 4) and intent-sources evidence committed as DRAFT;
+ D-50; TCR".
+
+4. CHECKS
+ - Validator validate_algocore_workspace_2026-11-04.py: CHECKS RUN 95, RESULT: PASS (0 failed).
+ - Identifier scan: PASS on all four files and on the diff. No working path anywhere in the diff.
+ - Totals, unchanged:
+   - 204 items;
+   - record blocks AE 17, AS 16, AL 10, AX 3;
+   - ISSUE 40, UNKNOWN 5, MATCH 47, not counted 2;
+   - KNOWN DEFECT given 1 (AS-08 (i)); considered and not given 24; one contested reading (AE-16).
+ - All 20 rows of section 15.4 still carry their "Resolved" notes, unchanged.
+ - Every table row has the right cell count.
+
+5. NEXT
+ If you pass this exact diff, Rama gives one approval, which includes accepting the D-50 deviation.
+ Claude then:
+ 1. cmp's the staged diff against 7ce0530d...;
+ 2. commits and pushes;
+ 3. reports the commit for your verification.

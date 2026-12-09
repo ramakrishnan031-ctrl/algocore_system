@@ -162,13 +162,153 @@ Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. "Note" adds cont
 | P2-S144 | CONFIRMED | signal_processor.py:1446, :2251, :2553 verified as self._placer.place( calls. |
 
 ## B. MISSED items
-STATUS: IN PROGRESS
+STATUS: DONE
+
+In P2 scope (writer brief items 5, 6, 7, 8) and not recorded in the draft. Static facts at the baseline; runtime UNKNOWN /
+NOT ESTABLISHED throughout. No classification.
+
+P2-M01 FACT (intent text vs code). _handle_placement_failure's docstring says "Cancellation is first because once we've
+decided to roll back, leaving live orders at the broker is the worst outcome" (order_placer.py:4406-4408), but the body runs
+log_exception (:4422) and the notifier.send "ORDER REJECTED" alert (:4425-4437, a notifier call whose exceptions are
+swallowed) before the broker cancel (:4440-4445). The draft records the step order (P2-S069) and quotes the docstring
+(P2-S068) but does not record the divergence; for the AUDIT list (P2-S130). Whether the notifier call can delay the cancel
+is UNKNOWN / NOT ESTABLISHED (notifier implementation outside A10).
+
+P2-M02 FACT (intent text vs code). Three OrderPlacer module-docstring rules differ from the code and are not recorded:
+(a) OP-BL19a (order_placer.py:89-93): the retry loop is "scoped ONLY to BrokerRateLimit429Error", while the code also
+retries once on OrderRejectedError with kite_status_code 16388 (FIX-072; :1314-1315, :1361-1377); (b) OP-BL19c (:98-101):
+on 429 exhaustion "FAILED + release + optional hard_kill -- identical to any other BrokerError", while no hard_kill is
+called on the 429-exhausted route or on any loop handler (:1404-1419, :1466-1475; hard_kill only at :1545 on persist
+failure); (c) OP-LM2 (:42-44): "Every BrokerError and soft-failure path calls fund_manager.release(reservation_id, reason)
+before returning/raising", while the BrokerTimeoutError route keeps the reservation by design (FIX-068 comment
+:1434-1437; no release in :1433-1465). For the AUDIT list (P2-S125, P2-S135).
+
+P2-M03 FACT (HISTORICAL comment). A third in-code comment repeats the superseded cancel claim: the A-3 comment says "BL-19
+already cancelled the prior attempt's legs, so re-check-then-reject is safe" (order_placer.py:1327-1329). P2-S055 cites
+only :1307-1309 and :1467-1471. Neither protocol execute cancels (P2-S055).
+
+P2-M04 FACT. Two calls in the submission loop can raise outside any failure handling, with the same consequence class as
+P2-S054 (trade keeps PENDING, reservation not released by place(), no cancel): (a) self._kill_switch.is_active("entry")
+at order_placer.py:1335 runs before the try (:1344) on every iteration; (b) self._adapter.invalidate_margin_cache(symbol,
+intent) at :1374-1375 runs inside the OrderRejectedError handler with no try; an exception raised there propagates out
+of place() instead of continuing the retry. Whether either call can raise is outside A10 (A13 kill switch; A04 adapter,
+zerodha_adapter.py:1668 by signature only): UNKNOWN / NOT ESTABLISHED. For the AUDIT list (P2-S124).
+
+P2-M05 FACT. The MIS-blocklist condition in _handle_placement_failure step (6) is not described: is_mis_block_rejection
+(core/mis_blocklist.py:38-55) returns True when the lower-cased text of str(exc) plus the exception context's
+rejection_reason / reason / message contains "mis orders are currently blocked" (:35). Step (6) is evaluated on every
+route that passes symbol, whatever final_status, and is skipped where symbol is "" (P2-S070). main.py:3055-3059 constructs
+the shared MisLearnedBlocklist and :3085 passes it (A01 call site). The blocklist's later reader is the screener (A07;
+pointer).
+
+P2-M06 FACT. The entry orders row is inserted with status literal 'PENDING' (order_manager.py:377), while the adapter's
+own contract says a successful live place_order leaves its internal order "SUBMITTED" (ZA7, zerodha_adapter.py:22-23;
+PlacedOrder.status "SUBMITTED" | "PENDING" (paper), :150). A10 does not read PlacedOrder.status (P2-S098), so the row's
+first status does not reflect the acknowledged state; later updates come from the A04-fed OrderStatusChanged handler
+(P2-S081). Relevant to open point 6 and A03 P-06 (stored vocabulary; owner field names A10 for the placer). For the AUDIT
+list (P2-S128).
+
+P2-M07 FACT. Alert coverage by route is not stated: the BrokerTimeoutError route (:1433-1465) and the uncaught
+non-BrokerError route (P2-S054, P2-M04) send no Telegram alert (no _handle_placement_failure, no notifier call; CRITICAL
+log only on the timeout route, nothing from place() on the uncaught route), while every route through
+_handle_placement_failure sends "ORDER REJECTED" unless suppress_alert (P2-S069, P2-S070). What the caller (A06) alerts:
+outside P2.
 
 ## C. Inherited-item check
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Checked against direction Revision 1 section 5 (/home/claude/a10_fieldwork/A10_INVESTIGATION_DIRECTION_REV1_2026-12-09.txt
+lines 121-302) and the owners' AUDIT headings in algocore_system main ac94171 (A01_AUDIT_2026-11-05, A02_AUDIT_2026-11-08,
+A03_AUDIT_2026-11-10, A04_AUDIT_2026-11-13, A06_AUDIT_2026-11-18, A07_AUDIT_2026-11-24, A08_AUDIT_2026-11-29,
+A09_AUDIT_2026-12-06). Nothing was reclassified.
+
+C1. IDs and topics. All 37 rows of the P2-S113 table exist in section 5 under the stated owning topic: A02 T-14, L-44,
+K-28; A07 XS-19; A04 CL-17, OA-01, OA-04, OA-07, OA-08, OA-16, OA-17, OA-22, OA-37, RD-28, CS-03, CS-05, CS-07, CS-08,
+CS-11, RL-01, RL-02, MO-14, PR-08, PR-09; A03 H-02, H-10, P-09, R-01; A06 EV-05, EV-12, ET-07; A08 VO-04, RT-19, RT-32;
+A09 PD-13, PD-14, RE-03, LR-07. The IDs named in P2-S100, P2-S104, P2-S105 and P2-S114 (A04 RL-01, CS-08, CS-10, RL-04,
+PR-10, PR-11, CG-*, MO-02/03/04/11/12/13/26; A06 PQ-04, EV-05; A07 RP-01; A09 PD-10, FL-*, LR-05) also exist there.
+
+C2. Subjects. Each "Subject as titled" cell matches the owner's AUDIT heading in substance (for example A04 OA-04 heading
+A04_AUDIT L2115; CS-05 L3083; CS-08 L3115; CS-11 L3147; PR-08 L4445; A03 H-10 L854; P-09 L1687; R-01 L2406; A02 T-14
+L1156; K-28 L2198; A06 EV-05 L4443; ET-07 L5166; A08 VO-04 L1769; RT-19 L2484; A09 PD-13 L1073; RE-03 L1848; LR-07 L2924).
+Minor: the A04 OA-04 heading names both 16388 and 16418; only 16388 is in P2 scope (16418 is tested in exit-side code,
+order_placer.py:3334-3347, A11).
+
+C3. A10-side facts cited in the table: verified against the code (CL-17: ZerodhaAdapter imports/annotations at
+order_protocol_co.py:49, :80 and order_protocol_limit.py:56, :155; OA-01: a plain BrokerError takes the FAILED + release
+route, :1466-1475; H-02: an orders row only for a non-empty broker ID, :4666; EV-05: release before re-raise, :4452;
+RE-03: the ENTRY row only after the broker answers, P2-S091; RL-02: BrokerRateLimitError single attempt, :1466). All
+correct.
+
+C4. Mappings missed (A10 side in P2 scope; P5 owns the complete map):
+- A01 C36a ("SmartTgtManager(enabled=True) overrides the configured master switch"; A01_AUDIT L1068-1076): its A10 side
+  cites order_placer.py L1744-1750 ("reads enabled only to word an order alert"), owner field "A10 (the placer never checks
+  the switch)". P2 statements: P2-S065, P2-S108 (the writer mapped only A02 K-28 there).
+- A06 ET-01 (entry counted at the admit before place(); A06_AUDIT L5082-5092): owner field "A10 (what place() does, and
+  whether it can decline an entry without raising: 18.2 item 14, ET-07)". P2 statements: P2-S054, P2-S067 (the writer
+  mapped only ET-07).
+Possible further mappings for P5 to decide (A10 side thin or shared with P3): A03 P-06 (order terminal/open sets; owner
+field names A10 for the placer's stored vocabulary; A03_AUDIT L1646-1656) -> P2-S085, P2-S112, P2-M06; A03 R-04 (the
+EventBus order-status writer; owner field "A10 (the writer)"; A03_AUDIT L2448-2458) -> P2-S081 (P3 for the fill
+consequences); A04 RL-16 (acquire's 30 s bound, the blocking wait that the 429 retry pacing relies on) -> P2-S051; A04
+RD-01 (a quote 429 freezes the order bucket) -> entry pacing only, pointer.
 
 ## D. Writer's open points
-STATUS: IN PROGRESS
+STATUS: DONE
+
+1. Line numbers (spot-check throughout). The four corrected in the writer's final pass are right: core/schema.sql:316
+   (order_id TEXT PRIMARY KEY) and :320-322 (leg CHECK incl. 'CO', O2 comment); orders/order_manager.py:712 (the
+   transaction of update_trade_status, method :709-716); core/exceptions.py:262-268 (BrokerRateLimit429Error docstring).
+   Further corrections found: P2-S016 (call at :1345, not :1350); P2-S108 (config_loader.py:1687, not :1686); P2-S082
+   (ten sizing columns, not nine). Minor precision only: P2-S021 (locked_decisions.yaml:304-315; expected_managers.yaml
+   :198-204), P2-S138 (untrack at order_monitor.py:484). Every other cited line checked was right.
+2. S054: CONFIRMED. place()'s loop catches exactly OrderRejectedError (:1358), BrokerRateLimit429Error (:1403),
+   BrokerTimeoutError (:1433) and BrokerError (:1466); there is no enclosing try around the loop (:1319 at method-body
+   level). ValueError (engine :99-103; adapter docstring :540) and RateLimitAbortedError (TradingSystemError,
+   exceptions.py:284) are not BrokerError subclasses, so they leave place() with no _handle_placement_failure: the trade
+   keeps its prior status (PENDING if :1065 succeeded), the reservation is not released by place(), no cancel is issued.
+   Two more calls with the same consequence: P2-M04.
+3. Retries: CONFIRMED. 429: up to max_placer_retries (committed 3) further executions (:1319, :1404, :1420-1432); 16388:
+   one retry (:1361-1377); one shared range() budget (:1319), so a first 16388 on the final iteration ends the loop with
+   result None (H-10 guard :1492-1501); every re-execution passes the same arguments and no tag, so each protocol uses the
+   same broker tag trade_id[:16] (:1345-1356; full_entry_engine.py:83; co :115; limit :200). The comments at
+   :1307-1309 ("the protocol has already cancelled any legs it placed") and :1467-1471 ("LimitTriple cancels ENTRY on SL
+   fail") describe cancels that neither protocol execute performs (co :91-165; limit :171-248: one place_order, no
+   cancel_order). A third such comment at :1327-1329 (P2-M03), and docstring OP-BL19a/OP-BL19c divergences (P2-M02).
+4. 16388 reachability: CONFIRMED as handled. P2-S099 states it as an OPEN QUESTION (A10 side of A04 OA-04) and P2-S117 as
+   UNKNOWN / NOT ESTABLISHED. The adapter is cited by docstring (ZA6 :20-21) and one implementation line (:316, the
+   kite_status_code assignment); the latter goes slightly beyond signature/docstring but adds no study of internals and
+   is the line OA-04 itself concerns. No adapter internals were studied further.
+5. S092-S093: write order CONFIRMED line by line: trades INSERT 'PENDING_FILL' (:996 -> order_manager.py:236), signals
+   UPDATE (:1028 -> :718-724), trades 'PENDING' (:1065), broker submission (:1345 -> co :123 / limit :211), orders INSERT
+   (:1525 -> :4706 -> :361-391), _fill_map + track (:1588-1621). S092 paths (a)-(e) CONFIRMED; add (f) the retry case.
+   S093 CORRECTED in part (b): the soft route writes no orders row (raise :1521 precedes :1525); only the registration
+   route leaves a 'PENDING' entry row beside a FAILED trade.
+6. Entry orders row: CONFIRMED. price and trigger_price not passed, so stored NULL (:4667-4675; OrderInsertSpec defaults
+   :81-83; NULL rule :387-388); order_type from result.order_protocol only, "LIMIT" for LIMIT_TRIPLE including the MARKET
+   retest (:4671 vs order_protocol_limit.py:210-216); leg literal "ENTRY", never "CO" (:4669; schema.sql:320-322);
+   product from self._product_resolver.resolve(intent) (:4661), not PlacedOrder.product; variety "co"/"regular" from
+   result.order_protocol (:4662); placed_at = now_ist() at the insert (order_manager.py:360). Add: status literal 'PENDING'
+   while the adapter reports "SUBMITTED" (P2-M06).
+7. S079: CONFIRMED. order_placer.py:3267 `self._cancel_broker_orders(broker_ids_to_cancel)` inside _place_co_tgt_exit
+   (def :3128); signature :4576-4580 `_cancel_broker_orders(self, broker_order_ids: List[str], reason: str)` with no
+   default for reason. Pointer to A11 only; not investigated further.
+8. S021: CONFIRMED. docs/MASTER_PENDING_28-Jul-2026.txt:464 and config/expected_managers.yaml:204 cite ":949" (also
+   order_protocol_co.py:112); the assignment `order_protocol = self._default_protocol` is at order_placer.py:961. Line
+   drift; HISTORICAL label right.
+9. CONFIRMED. order_placer.py:3929 is inside _emergency_market_exit (def :3860; tag EXIT_<trade_id> :3936), called only
+   from _place_limit_triple_exits (:2940; def :2825) and _retry_limit_triple_exits (:3622, :3643; def :3491): exit-only,
+   A11. _cancel_oco_siblings (:4468-4566) is called only at :2434 inside _handle_exit_fill (def :2275): exit-only, A11;
+   the entry route (place(), _handle_placement_failure) does not reach it.
 
 ## E. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Statements checked: 144 (P2-S001 to P2-S144), plus the route table after P2-S067.
+- CONFIRMED: 140 (several with notes). CORRECTED: 4 (P2-S016, P2-S082, P2-S093, P2-S108). NOT SUPPORTED: 0. OUT OF SCOPE: 0
+  (no statement breaches Q1 (b), B1, B2 or the A04/A09/A03/A13 boundary; A11/A12/A13 material is pointer-only).
+- Labels: no runtime claim found without an UNKNOWN label; INTERPRETATION and HISTORICAL labels appropriate.
+- MISSED items: 7 (P2-M01 to P2-M07).
+- Inherited items: 37 mapped IDs valid; 2 mappings missed (A01 C36a, A06 ET-01); 4 possible further mappings left to P5.
+- Writer's open points: 9 checked; all CONFIRMED, open point 5 with one correction (P2-S093 (b)) and one addition (P2-S092 (f)).
+- Check completed: see the last PROGRESS_LOG_CHECK.md line and the final SAVED AND VERIFIED line.

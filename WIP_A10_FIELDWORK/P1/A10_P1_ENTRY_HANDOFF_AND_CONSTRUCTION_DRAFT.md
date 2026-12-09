@@ -214,7 +214,63 @@ OP = orders/order_placer.py.
   P3 studies its population and use.
 
 ## 3. OrderPlacer construction and wiring
-STATUS: IN PROGRESS
+
+### 3.1 OrderPlacer.__init__ (OP:562-700)
+- P1-S037 FACT: Required positional/keyword collaborators: entry_engine (FullEntryEngine), order_manager (OrderManager),
+  fund_manager (FundManager), bus (EventBus), logger, order_monitor (OrderMonitor), cost_calculator (CostCalculator) (OP:564-570).
+  No type or None check is made on any of them in __init__ (none present).
+- P1-S038 FACT: Optional settings and code defaults (OP:571-595): rr_ratio 2.0; default_order_protocol "LIMIT_TRIPLE";
+  kill_switch None; product_resolver None; smart_tgt_manager None; smart_tgt_config None; breakeven_manager None;
+  rate_limit_backoff None (replaced by RateLimitBackoffConfig() defaults, OP:626-628); entry_gate_slippage_buffer 2.0;
+  notifier None; mode "LIVE"; live_feed None; broker_adapter None; market_windows None; price_drift_threshold 0.005;
+  max_entry_slippage_pct 1.0; slippage_control None; slippage_bands None (stored as list, OP:680); liquidity_check_enabled False;
+  liquidity_max_spread_pct 0.5; liquidity_min_depth_qty 500; min_effective_rr 0.0; emergency_exit_buffer_pct
+  EMERGENCY_EXIT_BUFFER_PCT (price_math); mis_blocklist None; sector_unknown_alert_pct 0.20.
+- P1-S039 FACT: The only constructor validation: ValueError if smart_tgt_manager is given without smart_tgt_config (OP:597-603).
+  No range check on rr_ratio, slippage settings, drift threshold, liquidity thresholds, min_effective_rr or sector_unknown_alert_pct;
+  default_order_protocol is stored without checking it against the known protocols (OP:617).
+- P1-S040 FACT: State created: effect-telemetry handles "order_placer" and "placer.emergency_exit" (OP:612-613);
+  _instrument_cache = None until set_instrument_cache (OP:632, comment "None = no tick rounding"); sector data-quality counters
+  (OP:640-643); _fill_map dict + threading.Lock (OP:646-647); _pending_exit_retry dict + lock, _ltp_callback_registered False
+  (OP:650-653); _timeout_recovery_queue dict + lock (OP:658-659, comment: polled by order_reconciler, A12 pointer);
+  _slippage_tier_tuples precomputed from slippage_control.tiers (OP:674-677). All in memory; none persisted.
+- P1-S041 FACT: Event subscriptions made in the constructor: OrderFilled -> _on_order_filled (OP:693); OrderPartiallyTerminated ->
+  _on_order_partially_terminated (OP:697); OrderStatusChanged -> _on_order_status_changed (OP:700). Handler behaviour is P3's.
+- P1-S042 FACT: set_instrument_cache(cache) only assigns self._instrument_cache (OP:702-704); no validation.
+
+### 3.2 main.py construction site (A01's file; call site only)
+- P1-S043 FACT: The only non-test construction of OrderPlacer is main.py:3061-3087 (git grep; the other hit is the docstring example
+  OP:548). Collaborators built immediately before it: CoPlusTgtProtocol(adapter, logger) main.py:3014-3017; LimitTripleProtocol(adapter,
+  logger, sl_limit_offset_pct=system.capital.sl_limit_offset_pct) main.py:3018-3022; CncGttPlacer(...) main.py:3027-3036 and
+  hydrate_from_store() main.py:3039; FullEntryEngine(co_protocol, limit_protocol, logger, cnc_gtt_placer) main.py:3040-3045;
+  OrderManager(state_store=store, logger, bus) main.py:3046-3050; MisLearnedBlocklist(path data_store/mis_blocklist.json,
+  ttl_days=system.mis_filter.ttl_days) main.py:3055-3059.
+- P1-S044 FACT: Arguments passed at main.py:3061-3087: entry_engine=full_engine; order_manager; fund_manager; bus=event_bus;
+  logger; order_monitor; cost_calculator; kill_switch; product_resolver; smart_tgt_manager=smart_tgt;
+  smart_tgt_config=system.smart_tgt; rate_limit_backoff=broker_limits.rate_limit_backoff;
+  entry_gate_slippage_buffer=system.entry_gate.slippage_buffer; max_entry_slippage_pct=system.entry_gate.max_entry_slippage_pct;
+  slippage_control=system.entry_gate.slippage_control; slippage_bands=system.slippage_bands; notifier; mode=mode_label;
+  live_feed; broker_adapter; market_windows; min_effective_rr=system.entry_gate.min_effective_rr;
+  emergency_exit_buffer_pct=system.capital.emergency_exit_buffer_pct; mis_blocklist; sector_unknown_alert_pct=
+  risk_cfg.sector_unknown_alert_pct. set_instrument_cache(instrument_cache) follows at main.py:3088.
+- P1-S045 FACT: Not passed at main.py:3061-3087, so the code default applies: rr_ratio (2.0), default_order_protocol
+  ("LIMIT_TRIPLE"), breakeven_manager (None), price_drift_threshold (0.005), liquidity_check_enabled (False),
+  liquidity_max_spread_pct (0.5), liquidity_min_depth_qty (500).
+- P1-S046 FACT: Configuration keys exist for four of these but have no reader that reaches OrderPlacer: entry_gate.
+  liquidity_check_enabled (committed true, config/system_config.yaml:658; schema default True, core/config_loader.py:1807),
+  entry_gate.max_spread_pct (committed 0.5, yaml:656; schema 0.5, config_loader:1805), entry_gate.min_depth_qty (committed 500,
+  yaml:657; schema 500, config_loader:1806), risk.price_drift_threshold (committed 0.005, yaml:325; schema 0.005,
+  config_loader:807). git grep for `.liquidity_check_enabled`, `.min_depth_qty`, `.price_drift_threshold` finds no non-test,
+  non-dashboard reader; `.max_spread_pct` is read only as a strategy attribute in screening/secondary_screener.py:238/464 (A05/A06
+  subject, different object). INTERPRETATION: code-effective liquidity check in place() is disabled (False) regardless of the
+  committed true; code-effective drift threshold, spread and depth equal the committed values only because the code defaults
+  coincide. Production-effective values: UNKNOWN / NOT ESTABLISHED.
+- P1-S047 FACT: OrderPlacer is passed to SignalProcessor as the placer (the `self._placer` used at SP:1351, 2174, 2503); the
+  placer-None branches (P1-S009) exist on the caller side. main.py:3955 calls order_placer.rehydrate_fill_map(store) (P3 pointer).
+  The SignalProcessor construction argument was not traced in this part (A01/A06 call site).
+
+### 3.3 What each None/default disables in place()
+STATUS: IN PROGRESS, continues after section 4 reading
 
 ## 4. OrderPlacer.place() before submission (L871-1344)
 STATUS: IN PROGRESS

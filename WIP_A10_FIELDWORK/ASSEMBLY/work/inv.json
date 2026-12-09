@@ -1,0 +1,741 @@
+{
+ "files": {
+  "AGENTS.md": [
+   109,
+   4442,
+   [
+    "P1"
+   ]
+  ],
+  "alerts/telegram_notifier.py": [
+   914,
+   36732,
+   [
+    "P3"
+   ]
+  ],
+  "allocation/models.py": [
+   103,
+   3905,
+   [
+    "P3"
+   ]
+  ],
+  "allocation/portfolio_allocator.py": [
+   336,
+   16899,
+   [
+    "P3"
+   ]
+  ],
+  "broker/cost_calculator.py": [
+   353,
+   15635,
+   [
+    "P5"
+   ]
+  ],
+  "broker/order_monitor.py": [
+   1351,
+   61408,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "broker/order_state_machine.py": [
+   231,
+   10261,
+   [
+    "P3"
+   ]
+  ],
+  "broker/zerodha_adapter.py": [
+   2520,
+   115374,
+   [
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "capital/fund_manager.py": [
+   2583,
+   118545,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "capital/kill_switch.py": [
+   2151,
+   108965,
+   [
+    "P1",
+    "P5"
+   ]
+  ],
+  "capital/position_sizer.py": [
+   822,
+   43742,
+   [
+    "P5"
+   ]
+  ],
+  "config/broker_limits.yaml": [
+   40,
+   1361,
+   [
+    "P1",
+    "P2",
+    "P5"
+   ]
+  ],
+  "config/expected_managers.yaml": [
+   386,
+   22155,
+   [
+    "P2",
+    "P5"
+   ]
+  ],
+  "config/strategies/first_pullback_long.yaml": [
+   54,
+   1121,
+   [
+    "P1"
+   ]
+  ],
+  "config/strategies/gap_fade_long.yaml": [
+   56,
+   1285,
+   [
+    "P1"
+   ]
+  ],
+  "config/strategies/gap_go_long.yaml": [
+   56,
+   1265,
+   [
+    "P1"
+   ]
+  ],
+  "config/strategies/pb01_breakout_retest.yaml": [
+   79,
+   3051,
+   [
+    "P2"
+   ]
+  ],
+  "config/strategies/positional_momentum_long.yaml": [
+   55,
+   1310,
+   [
+    "P1"
+   ]
+  ],
+  "config/strategies/positional_sector_rotation.yaml": [
+   55,
+   1315,
+   [
+    "P1"
+   ]
+  ],
+  "config/strategies/positional_swing_long.yaml": [
+   55,
+   1291,
+   [
+    "P1"
+   ]
+  ],
+  "config/system_config.yaml": [
+   753,
+   55901,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "core/config_auditor.py": [
+   858,
+   45055,
+   [
+    "P1"
+   ]
+  ],
+  "core/config_loader.py": [
+   2516,
+   127242,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "core/effect_telemetry.py": [
+   320,
+   12924,
+   [
+    "P2"
+   ]
+  ],
+  "core/events.py": [
+   365,
+   15023,
+   [
+    "P3",
+    "P5"
+   ]
+  ],
+  "core/exceptions.py": [
+   422,
+   18013,
+   [
+    "P1",
+    "P2",
+    "P3"
+   ]
+  ],
+  "core/ids.py": [
+   124,
+   5731,
+   [
+    "P2",
+    "P3"
+   ]
+  ],
+  "core/logger.py": [
+   472,
+   21078,
+   [
+    "P2"
+   ]
+  ],
+  "core/market_windows.py": [
+   333,
+   13938,
+   [
+    "P1",
+    "P5"
+   ]
+  ],
+  "core/mis_blocklist.py": [
+   160,
+   6651,
+   [
+    "P2"
+   ]
+  ],
+  "core/schema.sql": [
+   1654,
+   104053,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "core/state_store.py": [
+   3355,
+   153466,
+   [
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "data/live_feed.py": [
+   790,
+   34774,
+   [
+    "P5"
+   ]
+  ],
+  "docs/02_strategy_yaml_guide.md": [
+   157,
+   5329,
+   [
+    "P5"
+   ]
+  ],
+  "docs/CONFIG_GUIDE.md": [
+   818,
+   43351,
+   [
+    "P5"
+   ]
+  ],
+  "docs/MASTER_PENDING_28-Jul-2026.txt": [
+   743,
+   55730,
+   [
+    "P2",
+    "P5"
+   ]
+  ],
+  "docs/SYSTEM_MAP.md": [
+   2065,
+   705794,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/audit_05jul2026.md": [
+   821,
+   153084,
+   [
+    "P3",
+    "P5"
+   ]
+  ],
+  "docs/audit/effect_telemetry_phaseB_build_01aug2026.md": [
+   166,
+   13149,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/effect_verification_contract_01aug2026.md": [
+   323,
+   28031,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md": [
+   345,
+   24660,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/full_system_audit_04july2026.md": [
+   274,
+   38805,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/integrity_audit_2026.md": [
+   4593,
+   368033,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/item4_partA_inventory_survey_05aug2026.md": [
+   559,
+   49736,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/locked_contract_staleness_sweep_22jul2026.md": [
+   147,
+   9955,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/secondary_filtration_execution_pipeline_audit.md": [
+   534,
+   45203,
+   [
+    "P5"
+   ]
+  ],
+  "docs/audit/system_security_audit_02jul2026.md": [
+   210,
+   37581,
+   [
+    "P5"
+   ]
+  ],
+  "docs/design/a2_timeout_retry_design_02jul2026.md": [
+   137,
+   13066,
+   [
+    "P5"
+   ]
+  ],
+  "docs/design/terminal_state_write_guard_design_07jul2026.md": [
+   220,
+   20168,
+   [
+    "P5"
+   ]
+  ],
+  "docs/locked_decisions.yaml": [
+   3074,
+   167677,
+   [
+    "P2",
+    "P5"
+   ]
+  ],
+  "docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md": [
+   46,
+   8507,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_14_order_monitor.txt": [
+   175,
+   7154,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_15_fund_manager.txt": [
+   266,
+   11285,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_21_order_placer.txt": [
+   212,
+   9034,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_25_order_reconciler.txt": [
+   379,
+   14793,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_30_signal_processor_wiring.txt": [
+   280,
+   11362,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/01_module_instructions/module_32_smart_tgt_manager.txt": [
+   370,
+   14259,
+   [
+    "P5"
+   ]
+  ],
+  "docs/web_claude/03_audit_responses/trading_system_v2_audit_report.md": [
+   3952,
+   175224,
+   [
+    "P5"
+   ]
+  ],
+  "main.py": [
+   4293,
+   208758,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "ops_dashboard/backend/readers/config_reader.py": [
+   336,
+   14273,
+   [
+    "P2"
+   ]
+  ],
+  "ops_dashboard/backend/readers/db_reader.py": [
+   4205,
+   201593,
+   [
+    "P5"
+   ]
+  ],
+  "ops_dashboard/backend/services/config_view.py": [
+   973,
+   50600,
+   [
+    "P1"
+   ]
+  ],
+  "ops_dashboard/backend/services/system_logs.py": [
+   632,
+   28559,
+   [
+    "P2"
+   ]
+  ],
+  "orders/breakeven_manager.py": [
+   419,
+   17990,
+   [
+    "P3",
+    "P5"
+   ]
+  ],
+  "orders/closure_classifier.py": [
+   162,
+   7122,
+   [
+    "P5"
+   ]
+  ],
+  "orders/cnc_gtt.py": [
+   262,
+   12434,
+   [
+    "P5"
+   ]
+  ],
+  "orders/entry_engine.py": [
+   119,
+   5209,
+   [
+    "P2",
+    "P5"
+   ]
+  ],
+  "orders/eod_squareoff.py": [
+   1887,
+   85123,
+   [
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "orders/full_entry_engine.py": [
+   236,
+   9338,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "orders/mis_autosquareoff.py": [
+   1324,
+   66453,
+   [
+    "P5"
+   ]
+  ],
+  "orders/order_manager.py": [
+   769,
+   34485,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P3A",
+    "P5"
+   ]
+  ],
+  "orders/order_placer.py": [
+   4706,
+   219497,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P3A",
+    "P5"
+   ]
+  ],
+  "orders/order_protocol_co.py": [
+   255,
+   10872,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P3A",
+    "P5"
+   ]
+  ],
+  "orders/order_protocol_limit.py": [
+   622,
+   28685,
+   [
+    "P2",
+    "P3",
+    "P3A",
+    "P5"
+   ]
+  ],
+  "orders/order_reconciler.py": [
+   4621,
+   229305,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "orders/price_math.py": [
+   377,
+   14798,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P3A",
+    "P5"
+   ]
+  ],
+  "orders/slippage_recorder.py": [
+   299,
+   15827,
+   [
+    "P1",
+    "P5"
+   ]
+  ],
+  "orders/smart_tgt_manager.py": [
+   896,
+   37594,
+   [
+    "P3"
+   ]
+  ],
+  "orders/structure_exit_manager.py": [
+   672,
+   30091,
+   [
+    "P2",
+    "P5"
+   ]
+  ],
+  "orders/tgt_retry_manager.py": [
+   394,
+   16997,
+   [
+    "P5"
+   ]
+  ],
+  "screening/retest_monitor.py": [
+   441,
+   19889,
+   [
+    "P1",
+    "P5"
+   ]
+  ],
+  "screening/secondary_screener.py": [
+   705,
+   35461,
+   [
+    "P1",
+    "P3"
+   ]
+  ],
+  "screening/step_executor.py": [
+   423,
+   17364,
+   [
+    "P1"
+   ]
+  ],
+  "scripts/replay_signals.py": [
+   243,
+   8290,
+   [
+    "P3"
+   ]
+  ],
+  "scripts/t2_cnc_gtt_realtest.py": [
+   606,
+   32894,
+   [
+    "P2"
+   ]
+  ],
+  "signals/signal_processor.py": [
+   2703,
+   139403,
+   [
+    "P1",
+    "P2",
+    "P3",
+    "P5"
+   ]
+  ],
+  "strategies/schema.py": [
+   375,
+   14263,
+   [
+    "P1",
+    "P2",
+    "P5"
+   ]
+  ],
+  "tests/unit/test_tgt_retry.py": [
+   641,
+   32158,
+   [
+    "P2"
+   ]
+  ]
+ },
+ "unresolved": {
+  "data_store/mis_blocklist.json": [
+   "P1"
+  ],
+  "doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md": [
+   "P1",
+   "P3"
+  ],
+  "A01_AUDIT_2026-11-05.md": [
+   "P1"
+  ],
+  "locked_decisions.yaml": [
+   "P2",
+   "P5"
+  ],
+  "PROGRESS_LOG_CHECK.md": [
+   "P2"
+  ],
+  "AUDIT_FINDINGS_REGISTER_2026-11-06.md": [
+   "P3"
+  ],
+  "doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md": [
+   "P5"
+  ],
+  "DECISION_REGISTER_2026-11-04.md": [
+   "P5"
+  ],
+  "MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md": [
+   "P5"
+  ],
+  "01_SYSTEM_OVERVIEW.md": [
+   "P5"
+  ],
+  "02_REPOSITORY_AND_FILE_MAP.md": [
+   "P5"
+  ],
+  "03_STARTUP_RUNTIME_AND_SCHEDULER.md": [
+   "P5"
+  ],
+  "03A_CRON_REGISTRY_TABLE.md": [
+   "P5"
+  ],
+  "LEGACY_SYSTEM_MANUAL_INDEX.md": [
+   "P5"
+  ],
+  "A10_P3_CARVEOUT_ADDENDUM.md": [
+   "P5"
+  ]
+ }
+}

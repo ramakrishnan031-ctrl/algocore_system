@@ -10,7 +10,7 @@ Abbreviations as in the draft: OP = orders/order_placer.py; OM = orders/order_ma
 
 ## A. Verdict table
 ### A1. P3 draft (P3-S001 to P3-S134)
-STATUS: IN PROGRESS (S001-S075 done)
+STATUS: IN PROGRESS (S001-S100 done)
 
 | Statement | Verdict | Note |
 |---|---|---|
@@ -89,6 +89,31 @@ STATUS: IN PROGRESS (S001-S075 done)
 | P3-S073 | CONFIRMED | core/schema.sql:343-346. |
 | P3-S074 | CONFIRMED | OM:726-752; callers OM:156, orders/order_reconciler.py:4593 (non-test git grep). |
 | P3-S075 | CONFIRMED | (a)-(c) verified; only CREATE TRIGGER in core/schema.sql is :291; OSM:11-28; MON:1312-1318. |
+| P3-S076 | CONFIRMED | OM:393-432. |
+| P3-S077 | CONFIRMED | core/schema.sql:286-300 (trigger fires only when NEW.status <> OLD.status; 'OPEN' differs from every terminal status, so it always raises from a terminal one); the whole UPDATE statement is aborted, so entry_actual_price/qty_filled are not written either. Open point 9: section D. |
+| P3-S078 | CONFIRMED | OM:17-19 vs OM:487-495. |
+| P3-S079 | CONFIRMED | OM:454-506; placed_at P2-S090; filled_at MON:997/1010, MON:1035 (partial path, via event.filled_at), OP:2061 (fallback). |
+| P3-S080 | CORRECTED (minor) | Facts and callers confirmed (OM:709-716; OP:1065, 1449, 2005, 4448). The INTERPRETATION needs the trigger's same-status exemption: the FAILED write raises only if the trade is already in a different terminal status; FAILED -> FAILED passes (core/schema.sql:286, 297, "WHEN NEW.status <> OLD.status"). |
+| P3-S081 | CONFIRMED | OM:718-724; OP:1028. |
+| P3-S082 | CONFIRMED | OM:756-761; OP:2181, 2210, 2314 (other callers inside OM: OM:550, 707). |
+| P3-S083 | CONFIRMED | OM:763-769; OP:2698 (store.get_orders_for_trade, a StateStore method of the same name, not OM's), 4249, 4492. |
+| P3-S084 | CONFIRMED | Pointer. |
+| P3-S085 | CONFIRMED | Sequence verified (MON:992 then 999; OP:2117-2150; OM:409-421, 487-495). |
+| P3-S086 | CONFIRMED | core/ids.py:60-66; broker/zerodha_adapter.py:605; OM:14-16. |
+| P3-S087 | CONFIRMED | |
+| P3-S088 | CONFIRMED | Relies on P2 section 5; adapter id generation at broker/zerodha_adapter.py:605. |
+| P3-S089 | CONFIRMED | MON:883-908, 981-1012, 1022-1064. |
+| P3-S090 | CONFIRMED | |
+| P3-S091 | CONFIRMED | |
+| P3-S092 | CONFIRMED | core/ids.py:104-124 (tag[:16]); MON:351-354. |
+| P3-S093 | CONFIRMED | Enclosing methods verified: OPL:324/346 in place_exits (OPL:270), OPL:560 in place_tgt_only (OPL:527); OP:2715 in retry_tgt_for_trade (OP:2660); OP:2872 in _place_limit_triple_exits (OP:2825); OP:3166 in _place_co_tgt_exit (OP:3128); OP:3565 in _retry_limit_triple_exits (OP:3491); _compute_tgt OP:4387-4389. |
+| P3-S094 | CONFIRMED | Queue writer only OP:1458 (grep). |
+| P3-S095 | CONFIRMED | |
+| P3-S096 | CONFIRMED | FM:1042-1050. INTERPRETATION label right. See P3-M03 for the post-restart cancel-route consequence. |
+| P3-S097 | CONFIRMED | main.py:2815, 3952, 3955, 3960-3961, 3968-3971, 3974. |
+| P3-S098 | CONFIRMED | OP:1448-1463. |
+| P3-S099 | CONFIRMED | |
+| P3-S100 | CONFIRMED | config/system_config.yaml:642-644; core/config_loader.py:1687-1689; OP:1749, 2204-2208, 2230-2231; main.py:3072. |
 
 ### A2. Carve-out addendum (P3A-S001 to P3A-S021)
 STATUS: IN PROGRESS

@@ -1,5 +1,5 @@
-A10 AUDIT — PART PLAN, REVISION 1 (for ChatGPT's review, then Rama's approval)
-Prepared by Claude: 09-Dec-2026, 16:53 IST; Revision 1: 16:57 IST, after ChatGPT's review of the same day (M-01, M-02). Basis: Document 04, section 4, step 6 and section 5; Document 08, section 6; the
+A10 AUDIT — PART PLAN, REVISION 2 (for ChatGPT's review, then Rama's approval)
+Prepared by Claude: 09-Dec-2026, 16:53 IST; Revision 1: 16:57 IST, after ChatGPT's review of the same day (M-01, M-02); Revision 2: 17:03 IST (M-03). Basis: Document 04, section 4, step 6 and section 5; Document 08, section 6; the
 committed A10 STUDY (main 2a43913, Revision 3); D-48 (B1, B2, method), D-49 (Q1 (b), the carve-out, the eleven items, assembly);
 the A09 AUDIT precedent (D-46). Nothing started; no helper running.
 
@@ -24,15 +24,15 @@ recorded" for the 26 + 6 Open Issues Register entries naming or mentioning A10 (
 A manifest (one row per item -> part) is built by script from the STUDY and evidence file 5 and given to each helper; the
 assembly check confirms every item is disposed of exactly once.
 Intent sources (M-01): no separate collection round; completeness is checked instead, at three levels:
- - each part writer searches every Document 04 section 5.1 source family for its scope (configuration and strategy files,
-   documents and legacy technical records, comments and docstrings, names, log and alert texts, earlier approved records,
+ - each part writer searches every Document 04 section 5.1 source family for its scope (configuration sources: YAML, JSON and CSV files and
+   environment variables identified by key; strategy files; documents and legacy technical records, comments and docstrings, names, log and alert texts, earlier approved records,
    Rama's recorded intent), using the STUDY inventory (P5-S063 to S075) as a starting point, not a limit, and records which
-   families it searched and how;
- - the part checker re-checks that search and the distinction between a source that states intended behaviour and evidence of
+   families it searched and how; environment variables are recorded by NAME only, never a value (D-07);
+ - the part checker re-checks that search (every 5.1 family, environment variables by key included) and the distinction between a source that states intended behaviour and evidence of
    actual behaviour, and adds any relevant source missed;
  - the assembler collects every source cited into the AUDIT's intent-sources evidence file, and the assembly checker checks it
    for omitted, duplicated, misattributed or mischaracterised sources (including sources found by the parts but not in the
-   STUDY inventory) and verifies that every 5.1 family is covered across the four parts.
+   STUDY inventory) and verifies that every 5.1 family, environment variables by key included, is covered across the four parts.
 
 3. HELPER ROUNDS (D-48 limits: at most two helpers at a time; the next round only after both have returned)
  Round 1: writers AE and AS.      Round 2: checkers AE and AS.
@@ -64,3 +64,5 @@ step-5 review passed STUDY Revision 3 on 09-Dec-2026. Then step 8: every issue r
 
 REVISION 1 CHANGE NOTE: M-01 (intent-source completeness controls, section 2) and M-02 (checker independence and the assembly
 check's coverage, section 3) added; the A09 comparison reworded; nothing else changed.
+REVISION 2 CHANGE NOTE: M-03: environment variables identified by key (names only, D-07) added to the writer's search, the part
+checker's re-check and the assembly completeness check; nothing else changed.

@@ -440,7 +440,7 @@ A09 AUDIT's readings of (b) and (c).
   `trigger_price` are NULL for every entry, including the LIMIT price sent (committed wiring: every entry); (ii) its `order_type`
   is "LIMIT" whenever the result's protocol is LIMIT_TRIPLE, so a MARKET entry (retest route; not constructed at the committed
   configuration) is stored as "LIMIT"; (iii) its first status is 'PENDING', written after the adapter returned a broker id, while
-  the adapter's own record of the same order is SUBMITTED; A10 does not read `PlacedOrder.status` (P2-S098); the status is next
+  by the adapter's own contract (ZA7) the same order is SUBMITTED; A10 does not read `PlacedOrder.status` (P2-S098); the status is next
   written by OrderManager's OrderStatusChanged handler from the monitor's polls (P2-S081; A04's). FACT: (iv) the product is
   `product_resolver.resolve(intent)`, not `PlacedOrder.product` (P2-S089); at the file values (`force_intraday_only: false`) the
   adapter resolves the same intent with the same map (A04 PR-08, FACT recorded there), and even with the coercion on, strategy
@@ -851,8 +851,8 @@ STATUS: DONE (counted by script over sections AS.2 to AS.4 and the manifest; the
 was deleted after use, not kept: D-17)
 
 - **Allocated items:** 65 (13 AUDIT points, 9 UNKNOWN items, 43 inherited items); disposed in AS.2: 65, each exactly once (none
-  missing, none extra, none twice). Of the 43 inherited items, 37 are disposed by an AS record and 6 by a pointer that counts
-  nothing here: A04 CL-17 and A04 RD-01 (to A04, reason stated); A06 WA-07, A08 RT-19 and A09 PD-14 (to part AE's record for
+  missing, none extra, none twice). Of the 43 inherited items, 36 are disposed by an AS record, 6 by a pointer that counts
+  nothing here, and 1 inline (A06 ET-07): A04 CL-17 and A04 RD-01 (to A04, reason stated); A06 WA-07, A08 RT-19 and A09 PD-14 (to part AE's record for
   A10-AP-06); A06 ET-01 (to part AE's record for A10-AP-01). A06 ET-07 is disposed inline (UNKNOWN / NOT ESTABLISHED for its runtime
   part; its static part answered as FACT) with AS-14 point 5; A06 EV-05 and A08 VO-04 are disposed by AS records with a further
   pointer for the part counted elsewhere (part AE, A10-AP-02; part AX, A10-AP-24).
@@ -873,7 +873,7 @@ was deleted after use, not kept: D-17)
 - **Records not tied to a single allocated item** (components of STUDY section 4 audited under method step 1): AS-16 to AS-19, AS-21
   (and the components also carried by inherited items in AS-20, AS-22, AS-24 to AS-31).
 - **Not counted here, cited only:** A10-AP-01, AP-02, AP-04, AP-06, AP-09, AP-10, AP-24, AP-33, AP-34 (other parts); earlier topics'
-  records cited without change: A02 K-28, T-14; A04 OA-18; A06 PQ-04; A07 XS-19, SR-20; A01 C14, M-44; and the inherited items'
+  records cited without change: A02 K-28, T-14; A04 OA-18; A07 XS-19, SR-20; A01 C14, M-44; and the inherited items'
   owner records in AS.2.3.
 
 ## AS.7 Could not establish

@@ -26,3 +26,8 @@ Write ASSEMBLY/A10_ASSEMBLY_CHECK.md:
  G. Summary counts and a list of corrections for Claude (file, location, current text, correct text, evidence).
 FIRST ACTION: skeleton and backup ("ASSEMBLY checker <step>"); save at least every 15 minutes; log in
 ASSEMBLY/PROGRESS_LOG_CHECK.md. Not complete until the final backup prints SAVED AND VERIFIED.
+ H. The assembler's reported conflicts (marked "CONFLICT" in the files; map rows 94, 102, 3, 61, 123, 130, 132, 139; Open
+    Issues Register A03-51 and A08-36; direction lead 3; P5-S092; P5 check C2; P5-M06) and its own additions to map rows (P3
+    citations on rows 1, 12, 15, 20, 23, 25, 26, 42, 52, 55, 69, 96, 107, 126, 128; P3-S070/P3-M02 on rows 4, 53, 54, 56;
+    P3-S050 on row 12; P3A citations on rows 104, 105, 107): for each, state what the evidence shows (with file:line), so
+    Claude can resolve it. Do not edit the files.

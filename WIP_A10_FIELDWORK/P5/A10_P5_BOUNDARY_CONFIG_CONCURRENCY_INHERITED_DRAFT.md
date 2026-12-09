@@ -299,7 +299,7 @@ Static facts only; runtime interleavings are UNKNOWN / NOT ESTABLISHED throughou
 - P5-S033 FACT (event-bus delivery into the handlers): OrderPlacer subscribes its three handlers without async_dispatch (OP:693, 697,
   700), and OrderManager subscribes _on_order_status_changed the same way when given a bus (OM:143-144; main.py:3049 passes event_bus). EventBus.publish invokes synchronous
   subscribers "in the caller's thread", in subscription order, calls every subscriber even if one raises, then raises
-  EventDispatchError to the publisher if any failed (core/events.py:298-340). In live mode the publishers of OrderFilled,
+  EventDispatchError to the publisher if any failed (core/events.py:300-340; subscribe :268-297). In live mode the publishers of OrderFilled,
   OrderPartiallyTerminated and OrderStatusChanged are in broker/order_monitor.py (L1000, L1038, L1334); the monitor's poll thread is
   started at order_monitor.py:503-508 (loop L594). A paper-mode publisher of OrderFilled exists at broker/zerodha_adapter.py:2394
   (source_module "zerodha_adapter_paper"); not studied (live-only project). Whether every live publication happens on the poll thread

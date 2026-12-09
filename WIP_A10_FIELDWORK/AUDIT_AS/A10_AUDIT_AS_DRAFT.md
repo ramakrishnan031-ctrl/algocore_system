@@ -1,6 +1,6 @@
 # A10 AUDIT — PART AS (Protocols, entry engines and broker submission) — WRITER DRAFT
 
-Prepared by the AUDIT AS writer helper, 09-Dec-2026 (IST). Baseline: legacy trading-system-prod-snapshot at 970aabf
+Prepared by the AUDIT AS writer helper, 09-Dec-2026, 17:12 to 17:36 IST. STATUS: COMPLETE (writer draft; for the AS checker). Baseline: legacy trading-system-prod-snapshot at 970aabf
 (read only); project records algocore_system main at 2a43913 (read only). Authority: A10 AUDIT part plan Revision 3;
 D-48 (B1, B2); D-49. STUDY section 4 (evidence file 2, part P2).
 
@@ -894,7 +894,12 @@ STATUS: DONE
   H-10 carry no date in the lines read; the later-source judgements in AS-03, AS-04, AS-08 and AS-19 rest on a source naming the
   earlier one, not on dates.
 - Production-effective configuration (A10-U-01, part AX's): every committed value cited here is FACT about the file only.
-- **Clone checks after the work** (09-Dec-2026; FACT): recorded at the final save below.
+- **Clone checks after the work** (09-Dec-2026, 17:35 IST; FACT): legacy clone `git rev-parse HEAD` =
+  `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, `git status --porcelain --ignored` printed nothing, shallow `true`; algocore_system
+  clone `git rev-parse HEAD` = `2a4391357ff594a36077670da774dae2d0ade8be`, branch `main`, `git status --short` printed nothing.
+  Nothing in either clone was written, run or imported; no endpoint was contacted; the only scripts run were the counting and
+  extraction scripts of sections AS.2 and AS.6 (`python3 -I`, standard library, outside both clones, reading only project records
+  and this draft; deleted after use).
 
 ## AS.8 Draft questions about intent for Rama
 STATUS: DONE

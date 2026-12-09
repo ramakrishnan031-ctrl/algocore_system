@@ -12,11 +12,11 @@ Abbreviations as in the draft: OP = `orders/order_placer.py`; OR = `orders/order
 FM = `capital/fund_manager.py`; MON = `broker/order_monitor.py`; LD = `docs/locked_decisions.yaml`; CL = `core/config_loader.py`.
 
 ## A. Verdicts (records AX-01 to AX-10; inline and pointer dispositions)
-STATUS: IN PROGRESS (AX-01 and AX-02 written; continues at AX-03)
+STATUS: DONE
 
 ### A.1 Records
 
-#### AX-01 (A10-AP-24) — CORRECTED (two points; result, classification and counts unchanged)
+#### AX-01 (A10-AP-24) — CORRECTED (three points; result, classification and counts unchanged)
 Confirmed against the code:
 - FACT: the timed-out trade goes only to an in-memory queue: OP L1433-L1465 (CRITICAL log L1438-L1447; best-effort
   `update_trade_status(trade_id, "UNKNOWN_IN_FLIGHT")` L1448-L1455, failure logged and swallowed; dict write under
@@ -131,7 +131,7 @@ categories are named.
   (2) drift threshold, spread and depth equal only by default coincidence → AE-12 (AE check row AE-12 and point 2: counted there, not
   touching the rest); (3) `smart_tgt.enabled` read only to word an alert → the registration that ignores the switch is AL-06 (ii)
   (AL draft L193, A10-AP-34) and the alert's "Smart TGT monitoring: ACTIVE" text is AS-11 (iii) ("here only the alert text is
-  counted", AS draft L329-L332); the only non-test reader of the switch is OP L1749 (`git grep`; `main.py` L2978 builds the manager
+  counted", AS draft L659-L661); the only non-test reader of the switch is OP L1749 (`git grep`; `main.py` L2978 builds the manager
   with `enabled=True`, a literal); (4) `trigger_pct` / `step_pct` → AX-04 (MATCH). AS-11 (iii) points "the configuration-consumption
   side of `smart_tgt.enabled`" to part AX; AX-04 sends it on to AL-06 (ii): a chain, not a gap, provided AL's check keeps AL-06 (ii)
   (the writer's open point (3) states the fallback). For the assembler: AS-11's pointer should resolve to AL-06 (ii) through AX-04.
@@ -264,9 +264,9 @@ unchanged." All texts re-read at 2a43913.
   fits the sentence's sense.)
 
 ### A.4 AX.5 to AX.9 (other statements)
-- AX.5: lines checked; corrections are those of AX-01 (the A01 line) and AX-06 (the AE/AS cross-reference); the A12 line should add
-  the CHECK2 in-flight tuple and IA-P5-04 (section C, items 2 and 3); the AE line's "part AS → part AX" note is right (AE check row
-  LR-22). CONFIRMED otherwise.
+- AX.5: lines checked; the A01 line is corrected under AX-01 (correction 2); the A12 line should add IA-P5-04 with the CHECK2
+  in-flight tuple (section C, item 2) and CS-08's fallback half (AX-M01); the AE line's "part AS → part AX" note is right (AE check
+  row LR-22). CONFIRMED otherwise.
 - AX.6 totals: CONFIRMED (15 / 15 / 2; ISSUE 2, UNKNOWN 1, MATCH 7; KNOWN DEFECT given 0), except "Records observations (not counted):
   1" → 0 (AX-05 correction) and the AX-01 KNOWN DEFECT wording (AX-01 correction 2).
 - AX.7: correct the docstring-dating bullet (AX-01 correction 3); open points (1) and (2) are resolved (section E).
@@ -294,10 +294,108 @@ draft's AX.2.1 to AX.2.3 tables; both item forms ("A04 CS-10" and "CS-10 (A04)")
   categories: named in every record.
 
 ## C. Intent-source re-check (Document 04 section 5.1 families; environment variables by key, NAME only)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Every family re-searched for AX's scope with `git grep` (four exclusions) and direct reads; the writer's AX.1.3 record is confirmed
+except where stated. Intent and actual behaviour are kept apart in the draft (every legacy text is cited as intent, HISTORICAL; the
+behaviour is from the code); the additions below keep the same separation.
+
+| Family | Re-check | Result |
+|---|---|---|
+| Configuration: YAML | `config/system_config.yaml` L641-L646 (smart_tgt; L642 "master switch; if false, OrderPlacer skips SmartTgt wiring"), L643-L644, entry-gate keys, L7 header; `config/broker_limits.yaml` L38; `config/expected_managers.yaml` L335-L342; CL L1686-L1700, L1765-L1811, L2027-L2029, L2203-L2207 | CONFIRMED. One supporting value not cited: `order_reconciler.poll_interval_sec: 15` (YAML L469), the basis of the FIX-068 comment's "3 cycles (45s)" (reader-side, A12's key). |
+| Configuration: JSON, CSV | tracked `config/` files listed (accounts.csv, `.env*`, `*.local.yaml`, `*token*.json` excluded, never opened); CSV headers of `accounts_multi_example.csv`, `reference_data/security_master_file.csv`, `index_members/fno_symbols.csv` tested for A10 column names (no content printed); no tracked JSON mentions OrderPlacer | CONFIRMED: no JSON or CSV file holds an A10 key. |
+| Environment variables (by key, NAME only) | the six A10 files and the modules they call at run time (`core/time_authority.py`, `core/market_windows.py`, `core/ids.py`, `orders/price_math.py`, `core/events.py`, `broker/product_resolver.py`, `core/mis_blocklist.py`): no `environ`/`getenv`; `main.py`: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_PRIMARY, TS_IGNORE_MARKET_WINDOW (L2159, L4132 only), WEBHOOK_SECRET, ZERODHA_ACCESS_TOKEN, ZERODHA_API_KEY, and names taken from configuration (`api_key_env`, `api_secret_env`, `bot_token_env` at L2629) | CONFIRMED: no A10 file reads an environment variable; none supplies an OrderPlacer setting; TS_IGNORE_MARKET_WINDOW does not reach `MarketWindows` (`main.py` L2320-L2329); `mode` comes from the CLI (`main.py` L2241, refreshed L2644, passed L3079). Completeness only: the configured name `bot_token_env` (L2629) is missing from the writer's list; it builds the notifier's credential, not an A10 setting. |
+| Strategy files | `config/strategies/*.yaml` (16): `order_protocol` 13 CO_PLUS_TGT, 3 LIMIT_TRIPLE; `smart_tgt_enabled` in all 16; no `trailing_sl_*` | CONFIRMED: no strategy key is read by A10 code (grep of OP and FEE). |
+| Documents and legacy technical records | writer's list re-read (A2 design; LD P11b L325-L332, G7 L135-L138, OP-LM block L615-L667 with "locked wins" L620-L621; module 21; the "(lock" markers; v2 spec L192); then `git grep` of `docs/` for UNKNOWN_IN_FLIGHT, `timeout_recovery`, P11b | Two relevant sources missed (items 1, 2 below); module 34 (`module_34_main.txt` L170-L176, an early construction without `order_placer`) predates FIX-068 and states nothing on that wiring (considered, not needed). |
+| Comments and docstrings | writer's list re-read; STUDY inventory P5-S073 re-checked | One inventoried text not used (item 3 below). |
+| Function and variable names | as the writer | CONFIRMED (no name used as proof). |
+| Log and alert texts | OP L1438-L1447, L1453; no notifier call in OP L1433-L1465; no `logging.Handler` subclass in non-test code that forwards records | CONFIRMED: the timeout route logs CRITICAL and alerts nothing. |
+| Earlier approved records | writer's list; A04 OA rows; A09 AUDIT section 1.6; A04 MO-12; A08 VO-04; A02 T-10 (via the A09 intent file) | Two used sources missed: A04's dating of the G7 docstring (2026-04-17, A04 AUDIT L3059, L3861; AX-01 correction 3) and the A09 AUDIT section 1.6 single reading of (b) (AX-01 correction 2). |
+| Rama's recorded intent | Decision Register (D-48, D-49), Open Issues Register, Topic Completion Register searched for P11b, UNKNOWN_IN_FLIGHT, timeout recovery, `_fill_map`, `order_placer=` | CONFIRMED: no recorded Rama decision on the timeout route, the idempotency texts, P11b or the reconciler wiring (the register's UNKNOWN_IN_FLIGHT mentions are A03 status-set history questions). |
+
+Sources to add (no result changes; each bears on AX-01):
+1. `docs/design/a1_e1_orphan_fix_design_02jul2026.md` (02-Jul-2026; Documents): L82 "The reconciler's recovery processes both sources
+   ...: (a) `order_placer.get_timeout_recovery_trades()` (UNKNOWN_IN_FLIGHT) and (b) `state_store.get_orphaned_pending_trades()`
+   (crash PENDING-no-rows)"; L99 "Wire the recovery prepass into the startup + 15-min reconcile". Intent for AX-01 (iv) (the queue is
+   the timeout feed); for (v) it gives a timed-out trade after a restart no feed (silent), while FM L1042-L1050 and the A2 design
+   L66, L107 expect a restart to recover it. HISTORICAL. (A04 CS-08 cites it as A1E1-DESIGN.)
+2. `docs/audit/integrity_audit_2026.md` IA-P5-04 (L1738-L1756; summary L1588-L1590; 2026-08-01 as A04 dates IA26; legacy technical
+   record, a DESCRIPTION, not intent): "UNKNOWN_IN_FLIGHT (place-timeout) recovery is not restart-durable: the recovery queue is
+   in-memory only ..., the crash feed selects `status='PENDING'` only ..., and CHECK2's in-flight dispatch lists
+   `("PENDING_FILL","PENDING")` only ... so a restart between the timeout and its resolution strands the trade in a state no feed
+   re-produces"; root cause given as "FIX-068 pre-dates the A-1/E-1 unification; the crash feed was never widened"; recommendation
+   described, not applied. Its counts ("0 ever") are runtime claims: UNKNOWN / NOT ESTABLISHED (Document 06, section 4.2). It treats
+   the mid-session recovery as running, which the committed wiring contradicts (as A04 CS-08 found for the records of 02-Jul). It is
+   the legacy owner's own description of AX-01 (v); it does not accept the loss, so (d) still holds. Reader-side facts for the A12
+   handoff (A12's code, not audited): CHECK2's in-flight tuple is OR L938-L940 at the baseline and omits UNKNOWN_IN_FLIGHT; the
+   reconciler's own `_RECOVERY_STATES` includes it (OR L214). Cited nowhere in the STUDY, the parts or the approved records.
+3. `core/events.py` L252-L258 (FIX-003; Comments; in the STUDY inventory, P5-S073): async dispatch is for "handlers that must not
+   block the publisher thread (e.g. OrderPlacer._on_order_filled called from the paper-synth thread)". Considered for AX-09: the
+   example is the paper-synth thread (paper mode: outside the live-only scope), the OP6 comment (OP L691-L692) answers that case, and
+   it states nothing for the live monitor thread; no result change. Not cited by AX-09 or by AL-18 (A10-AP-39), which may wish to.
 
 ## D. Missed issues (AX-M01 onward)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- **AX-M01 — coverage: A04 CS-08's second half (the reconciler's SL-check fallback into A10's private `_fill_map`) has no stated A10
+  side.** Part AL disposes of all of A04 CS-08 by a pointer to AX's record for A10-AP-24 (AL draft L81: "the reconciler's private
+  `_fill_map` read (P3-M04) is unreached under the `main.py` wiring | pointer: counted in part AX's record for A10-AP-24"), but AX-01
+  mentions only the queue. FACT: A12's `_already_has_live_sl` falls back to `order_placer._fill_map`, reading it under
+  `getattr(op, "_fill_map_lock", None)` when the broker-orders source is unwired or raises (OR L3425-L3466, fallback L3447-L3465;
+  P5-S016 corrected, P3-M04); on the committed wiring `op` is `None` (no placer passed), so the fallback is never reached. Result:
+  no separate A10 ISSUE (A12's code; A01 C36d's A10/A12 side and A04 CS-08 unchanged). Fix to the draft: add to AX-01's
+  cross-reference and to the AX.5 A12 line: "CS-08's second half: A12's fallback read of A10's private `_fill_map` and
+  `_fill_map_lock` (OR L3447-L3465; P5-S016, P3-M04), unreached on the same wiring; no separate A10 result." No count changes.
+
+No other missed issue found in AX's scope (configuration keys read in the A10 files, every lock and thread context, the restart
+rebuild and its failure route, the A11 and A12 pointers, the six UNKNOWNs). Points examined and not raised: the rehydrate fetch
+failure (ERROR log, 0 returned, return value unused; needs a store failure at start-up, which would also stop the other start-up
+reads; no source states another handling); `entry_gate.force_intraday_only` (read by the adapter, A04; its A10 effect is part AS's
+A10-U-12); the second 0.05 literal in OP (L284, a slippage-fraction bound).
 
 ## E. Summary
-STATUS: IN PROGRESS
+STATUS: DONE
+
+**Counts by verdict.** Records (10): CONFIRMED 6 (AX-02, AX-04, AX-07, AX-08, AX-09, AX-10); CORRECTED 4 (AX-01, AX-03, AX-05,
+AX-06); NOT SUPPORTED 0; OUT OF SCOPE 0. Inline and pointer dispositions (17): CONFIRMED 7 (A01 M-31, A09 PS-01 inline; A03 Q-06,
+A04 CG-12, A05 LF-13, A05 LF-17 to A11; A05 DC-08 to A06); CORRECTED 10 (the ten D-49 rows: add the verbatim owner text with its
+AUDIT line; PR-10 also drops "counted ... by AE-05"); NOT SUPPORTED 0; OUT OF SCOPE 0. AX.2.4: CORRECTED (status wording of A09-39,
+A09-44, A09-65). Dispositions script: 32 of 32, each once. No result, classification or count changes, except AX.6's records
+observations 1 → 0.
+
+**Rulings asked for.**
+- AX-01: the timed-out trade goes only to an in-memory queue; nothing on the committed wiring reads it; a restart empties it:
+  CONFIRMED. The conflicts with the G7 docstring and OP-LM2 are correctly MATCH with recorded conflicts; the A2 design is dated
+  02-Jul-2026 in its own header, FIX-068 2026-05-16 as A04 CS-08 records it, and the G7 docstring 2026-04-17 as A04's OA records date
+  it (correction 3). KNOWN DEFECT test: outcome CONFIRMED (not given; (b) fails), basis CORRECTED to the A09 AUDIT's single reading
+  (A10's route works as its sources state; the queue's reader is an unwired mechanism), AX.5's "(b) holds for the read" corrected,
+  and part (v) given "(c) fails" (latent wiring); this is the re-examination A04 CS-08 asks of A10. AX-01 (iv) and AL's CS-08 pointer
+  count the wiring fact once: CONFIRMED (AL L81), with CS-08's fallback half to be stated (AX-M01). A08 VO-04's recovery side and
+  OP-LM2 against the timeout route are held: CONFIRMED. The A2 design does name a restart path (correction 1).
+- AX-02: the get-then-unchecked-pop on the `OrderFilled` path; (b) fails, (c) not established: CONFIRMED (P3-S068 to be cited).
+- AX-04: nothing counted twice, nothing left uncounted (AE-12; AL-06 (ii); AS-11 (iii); AX-04): CONFIRMED.
+- AX-06: "(lock; ordered)" is a locked-decision marker, not a thread lock (module instruction texts): CONFIRMED; P11b against FIX-028
+  under the later-dated-source rule: CONFIRMED (A01 AUDIT section 1.6; A02 T-10 precedent); one cross-reference corrected.
+- The 15 pointers and 2 inline items are proper dispositions; A04 CG-12's pointer to A11 is justified; the ten D-49 rows need the
+  verbatim owner texts (given in A.2).
+- AX-05: the three default differences are facts and are correctly uncounted; the note is not a records observation.
+- AX.2.4: entries unchanged; 26 + 6 reconciled by script against the register at 2a43913.
+
+**Open points for Claude (assembly).**
+1. OP-LM2 against the timeout route is recorded twice as a MATCH with a recorded conflict: AE-02 part (iv) (AE draft L135) and AX-01
+   part (ii). AS-03 directs it to A10-AP-24; keep it in AX-01 and have AE-02 (iv) cite AX-01 (no count changes: both are MATCH parts
+   inside ISSUE records).
+2. KNOWN DEFECT reading for an unwired reader: A10 should state (b) once, on the A09 AUDIT's single reading (fails), as part AS does;
+   A04 CS-08's own "(b) holds" stays as recorded (a prior topic's classification keeps its record).
+3. The chain AS-11 (iii) → AX-04 → AL-06 (ii) holds only if AL's check keeps AL-06 (ii); otherwise AX-04 takes the registration
+   (the writer's open point 3).
+4. A05 DC-08's record labels `signals/webhook_receiver.py` L958 "A10's, interface only" while the index places the file under A06; the
+   draft states the fact. That is a discrepancy in a project record, the kind the A09 AUDIT counts as a records observation; whether
+   to list it as one (in place of the AX-05 note) is Claude's choice.
+5. The writer's open points: (1) resolved by the lead's correction (ten D-49 items in AX; A04 CG-02 in AL); (2) already met by AL's
+   draft (CS-08 pointer, L81), pending AL's check; (3) see point 3; (4) the "(lock)" rejection is confirmed; (5) agreed: the A01 AUDIT
+   section 1.6 rule governs and AE-21 and AX-06 (1) are consistent; state the rule once; (6) record IDs for part AS's pointers:
+   A10-AP-24 → AX-01, A10-AP-04 → AX-04 (with AE-12, AL-06 (ii) and AS-11 (iii)).
+
+Check finished 09-Dec-2026 (IST time in the progress log); draft SHA-256 unchanged at the end
+(ed9eab843882315722c35b159eca54c83513379364048aeb5f1fb4789a48fe0d); both clones clean.

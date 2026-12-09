@@ -35,7 +35,94 @@ STATUS: IN PROGRESS, continues at the intent-source search record (families 5.1 
   Tests read as documents only. Nothing in either clone was written, run or imported; no endpoint contacted.
 
 ## AS.2 Disposition of every allocated item
-STATUS: IN PROGRESS
+STATUS: DONE (65 of 65; checked by script against the manifest, section AS.6)
+
+All 65 items allocated to part AS (the manifest's rows with part = AS) are disposed below, each exactly once. Dispositions of the
+STUDY's points: CONFIRMED (the STUDY's facts hold at the baseline), NARROWED, EXTENDED, SPLIT, NOT CONFIRMED (as a difference).
+Inherited items keep their owners, IDs, classifications, treatments and statuses, quoted unchanged from the direction Revision 1,
+section 5; only A10's side is recorded. A "pointer" disposes of an item here and counts nothing; the finding is counted once in
+the record named (another A10 part's record where so stated, its ID assigned by that part).
+
+#### AS.2.1 STUDY points for the AUDIT allocated to AS (13)
+
+| Item | Subject in brief | Disposition | Records |
+|---|---|---|---|
+| A10-AP-03 | the strategy `order_protocol` has no effect; every entry uses the unwired default LIMIT_TRIPLE; OP9, P8_P13 and FEE3 | CONFIRMED (re-read; search repeated); EXTENDED: LIM L10 to L11 ("the v2 default before CO is validated") sides with OP9's default, and the 05-Jul and integrity audits call the half-state the risk without settling it, so the sources conflict | AS-01 (ISSUE) |
+| A10-AP-13 | non-Broker exceptions leave `place()` with no failure handling | CONFIRMED; EXTENDED: OP-LM2's "Every path ... MUST call fund_manager.release" and the H-10 comment's own statement of the outcome ("the trade stays PENDING and the fund-manager reservation is leaked") state the intent | AS-02 (ISSUE; KNOWN DEFECT considered, not given) |
+| A10-AP-14 | retry-loop comments and docstring rules against the code; 16388 and 429 share one budget | CONFIRMED; EXTENDED: the configuration comment `config/broker_limits.yaml` L38 ("429-only"); NARROWED: the 16388 retry and the shared budget are MATCH with recorded conflicts (FIX-072 names the loop; H-10 names the starved case and accepts it); OP-LM2 against the timeout route left to A10-AP-24 (part AX) | AS-03 (ISSUE (minor), with MATCH parts) |
+| A10-AP-15 | the soft-failure contract against code where no `execute` returns `success=False` | CONFIRMED; NARROWED: the absence of a CO soft failure is what FIX-016 and the test docstring, the later sources, state (MATCH part); the stale texts and the dead branch remain | AS-04 (ISSUE (minor), with a MATCH part) |
+| A10-AP-16 | the abstract signature lacks `order_protocol` and `entry_order_type`; CO ignores `entry_order_type` | CONFIRMED; SPLIT: the interface against EE's "protocol-agnostic" text (minor); the silent MARKET-to-SL conversion (latent) | AS-05 (ISSUE (minor, with a latent part)) |
+| A10-AP-17 | the entry orders row: no price or trigger, "LIMIT" for MARKET, "ENTRY" for CO, product, `placed_at`, first status 'PENDING' | CONFIRMED; SPLIT: ISSUE parts (no price or trigger; "LIMIT" for MARKET, latent; 'PENDING' after acceptance); MATCH parts (the product from the resolver, HIGH #7; leg "ENTRY" for CO, as ST14 filters; `placed_at` after success, as M21) | AS-06 (ISSUE, with MATCH parts) |
+| A10-AP-18 | durable intent before submission is only the trades row; windows with no local orders row | CONFIRMED; EXTENDED: the code's own text (OP L1527 to L1531) calls "orders live, no DB rows" undetectable by the reconciler; M21's earlier pre-submission row replaced by OMgr3 and BL-8 | AS-07 (ISSUE, with MATCH parts) |
+| A10-AP-19 | `_handle_placement_failure`: alert before cancel, release regardless, no orders-row update, "ORDER REJECTED" for every status, symbol omitted, `signal_id` unused, MIS by text match | CONFIRMED; SPLIT: ISSUE parts (alert before cancel; title for every status; "unknown"; no orders-row transition); MATCH parts (cancel → status → release, OP-BL8c; release whatever the cancel, OP-BL8d; the MIS phrase match; REJECTED for 16388); UNKNOWN parts (A10-U-13; `signal_id`) | AS-08 (ISSUE, with MATCH and UNKNOWN parts) |
+| A10-AP-20 | entry-failure cancels pass no variety and reach the adapter through private attributes | CONFIRMED; EXTENDED: the same file's H-3 "No cross-module private attribute access" and the stale comment at OP L4590 | AS-09 (ISSUE (minor, with a latent part)) |
+| A10-AP-21 | the persist-failure route fires `hard_kill`, the registration-failure route does not; a missing kill switch is silent | CONFIRMED as fact; NOT CONFIRMED as a difference: OP-BL8b, OP-BL8e and OP-EF2b state exactly this asymmetry, and OP-LM1 makes the kill switch optional ("None = disabled"); `main.py` always passes one | AS-23 (MATCH, with a recorded conflict) |
+| A10-AP-22 | an empty internal order id with a valid broker id silently skips fill tracking | CONFIRMED | AS-10 (ISSUE (latent)) |
+| A10-AP-23 | the "ORDER PLACED" alert fires on acceptance; the LIMIT log's price for a MARKET order | CONFIRMED; NARROWED: the timing and title match OP2 (MATCH part); EXTENDED: the body's "Fill", its tick marks after SL and TGT and its smart-target line (read here; P2-S066 had left the body unstudied) | AS-11 (ISSUE (minor), with a MATCH part) |
+| A10-AP-25 | the `_FillEntry` protocol from `place()`'s local value, other uses from the result | CONFIRMED (equal on the committed wiring) | AS-12 (ISSUE (latent)) |
+
+#### AS.2.2 STUDY UNKNOWN items allocated to AS (9)
+
+| Item | Subject in brief | Disposition | Records |
+|---|---|---|---|
+| A10-U-06 | which protocol production entries used | UNKNOWN / NOT ESTABLISHED | AS-14 point 1; AS-01 |
+| A10-U-07 | whether `kite_status_code` ever carries 16388 | UNKNOWN / NOT ESTABLISHED | AS-14 point 3; AS-13 |
+| A10-U-08 | whether a 429 or a 16388 can accompany an accepted order | UNKNOWN / NOT ESTABLISHED | AS-14 point 2; AS-03, AS-07 |
+| A10-U-09 | non-`BrokerError` after submission; empty or placeholder broker id; a raising kill-switch check or cache call | UNKNOWN / NOT ESTABLISHED | AS-14 point 4; AS-02, AS-10 |
+| A10-U-10 | whether persist, registration, cancel, timeout or uncaught failures occurred, and the broker state after | UNKNOWN / NOT ESTABLISHED | AS-14 point 5; AS-07, AS-08 |
+| A10-U-11 | the broker's reading of the CO "SL" entry and of a "regular" cancel of a CO | UNKNOWN / NOT ESTABLISHED | AS-14 point 6; AS-09 |
+| A10-U-12 | whether the adapter's product ever differed from the stored one | UNKNOWN / NOT ESTABLISHED | AS-14 point 7; AS-06 |
+| A10-U-13 | whether the notifier call can delay the broker cancel | UNKNOWN / NOT ESTABLISHED | AS-14 point 8; AS-08 |
+| A10-U-14 | whether the broker can return a duplicate broker order id | UNKNOWN / NOT ESTABLISHED | AS-14 point 9; AS-24 |
+
+#### AS.2.3 Inherited items allocated to AS (43; IDs, owners, classifications, treatments and statuses quoted unchanged)
+
+| Prior item | Classification; treatment; status (unchanged, as direction Revision 1 section 5 lists them) | A10 side at the baseline | Records |
+|---|---|---|---|
+| A01 M-28 | "ISSUE; FACT, INTERPRETATION"; "AGREED"; "Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the site postures are their owners'" | confirmed: the entry row's product is `product_resolver.resolve(intent)` with no fallback (HIGH #7); a resolution failure takes the persist-failure route; the exit-side "MIS" fallback is an A11 pointer | AS-28 (MATCH, A10 side) |
+| A02 L-44 | "MATCH for the A02 part; FACT; consumer parts handed off (A02 AUDIT, item L-44)"; —; — | confirmed: `main.py` passes the loaded `rate_limit_backoff`; the model-default fallback is reached only by other constructors | AS-27 (MATCH, A10 side) |
+| A03 H-02 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A03 treatment group TG4 (AGREED, 11-Nov-2026)" | confirmed: A10 writes an orders row only for a non-empty broker id; a missing id raises in the protocol before persistence (OP-LM3); whether the adapter's conversion can turn a missing id into text is A04 OA-17's | AS-24 (MATCH, A10 side); AS-20 |
+| A03 H-10 | "ISSUE; FACT; HISTORICAL"; "AGREED"; "A03 treatment group TG13 (AGREED, 11-Nov-2026)" | confirmed for item 9's values: price and trigger NULL; "LIMIT" for a MARKET entry; leg "ENTRY" (not "CO") for a CO entry, as ST14's reader filters | AS-06 (parts (i), (ii), (v)) |
+| A03 Q-24 | "UNKNOWN / NOT ESTABLISHED"; "UNKNOWN / NOT ESTABLISHED (no treatment)"; "OPEN" | confirmed: one ENTRY spec per `place()` call and a new trade id per call, so A10's writer gives no trade two ENTRY rows; other writers are A12's | AS-24 (MATCH, A10 side) |
+| A04 CL-17 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG1 (AGREED, 13-Nov-2026)" | confirmed: the protocols are annotated `ZerodhaAdapter` (CO L49, L80; LIM L56, L155) and the placer tests the Kite code 16388 (OP L1361, L1378) | pointer to A04 (CL-17): the absence of an adapter interface is the adapter contract's; A10's annotations follow the only adapter that exists; the 16388 branch's reachability is AS-13 |
+| A04 OA-01 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG10 (AGREED, 13-Nov-2026)" | confirmed: a plain `BrokerError` takes handler 4 (FAILED, release), not UNKNOWN_IN_FLIGHT | AS-22 (MATCH, A10 side); AS-31 |
+| A04 OA-04 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG10 (AGREED, 13-Nov-2026)" | confirmed: the placer reads `context["kite_status_code"]` and compares it with 16388 | AS-13 (UNKNOWN, with a MATCH part) |
+| A04 OA-07 | "ISSUE; FACT; HISTORICAL"; "AGREED"; "A04 treatment group TG11 (AGREED, 13-Nov-2026)" | confirmed: the only 429-specific repeat is the placer's BL-19 loop | AS-22 (MATCH, A10 side) |
+| A04 OA-08 | "ISSUE; FACT; INTERPRETATION; OPEN QUESTION"; "AGREED"; "A04 treatment group TG12 (AGREED, 13-Nov-2026)" | confirmed: the trade is set UNKNOWN_IN_FLIGHT on `BrokerTimeoutError` only | AS-31 (MATCH, A10 side) |
+| A04 OA-16 | "ISSUE; FACT; INTERPRETATION; OPEN QUESTION"; "AGREED"; "A04 treatment group TG14 (AGREED, 13-Nov-2026)" | confirmed: the MARKET entry passes no `market_protection` (latent: retest route not constructed) | AS-15 (ISSUE (latent), with MATCH parts) |
+| A04 OA-17 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG10 (AGREED, 13-Nov-2026)" | confirmed: A10's check is the OP-LM3 truthiness test on the broker id; the internal id is not checked | AS-20 (MATCH, A10 side); AS-10 |
+| A04 OA-22 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG14 (AGREED, 13-Nov-2026)" | confirmed: the entry-failure cancel passes no variety; no new entry takes the CO protocol under `main.py`'s wiring (the selection is A10's) | AS-09 (cancel part); AS-01 (CO activation) |
+| A04 OA-37 | "MATCH; FACT (A04 AUDIT)"; —; — | confirmed: A10 passes unrounded prices; the adapter is the sole snap point | AS-26 (MATCH, A10 side) |
+| A04 RD-01 | "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG11 (AGREED, 13-Nov-2026)" | confirmed at the interface: the entry `place_order` acquires the `order` bucket that a quote-read 429 freezes (P2 CHECK C4, pacing pointer); A10's own quote reads before submission are part AE's (P1-S070) | pointer to A04 (RD-01): the bucket chosen and its pacing are the limiter's and the adapter's; no A10 mechanism is involved on the submission side |
+| A04 RD-28 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG28 (AGREED, 13-Nov-2026)" | confirmed: the placer calls `invalidate_margin_cache(symbol, intent)` before the 16388 retry | AS-13 |
+| A04 CS-03 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG17 (AGREED, 13-Nov-2026)" | confirmed: the placer's outcomes per class (route table after P2-S067) | AS-22 (MATCH, A10 side); AS-02, AS-31 |
+| A04 CS-05 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG17 (AGREED, 13-Nov-2026)" | confirmed: `ValueError` and `RateLimitAbortedError` skip `_handle_placement_failure` | AS-02 (ISSUE) |
+| A04 CS-07 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG18 (AGREED, 13-Nov-2026)" | confirmed: the invalidation before the retry; the retry re-submits identical arguments | AS-13 |
+| A04 CS-11 | "ISSUE; FACT; INTERPRETATION"; "AGREED"; "A04 treatment group TG18 (AGREED, 13-Nov-2026)" | confirmed: two routes to one instance; the stale comment at OP L4590 | AS-09 (part (i)) |
+| A04 RL-01 | "ISSUE; FACT; INTERPRETATION; HISTORICAL; OPEN QUESTION"; "AGREED"; "A04 treatment group TG19 (AGREED, 13-Nov-2026)" | confirmed: the placer escalates nothing after exhausted 429 retries (FAILED and release only) | AS-22 (MATCH, A10 side: BL-19) |
+| A04 RL-02 | "ISSUE; FACT; INTERPRETATION; HISTORICAL; OPEN QUESTION"; "AGREED"; "A04 treatment group TG19 (AGREED, 13-Nov-2026)" | confirmed: a 429 is retried; a client-side `BrokerRateLimitError` is a single attempt (FAILED) | AS-22 (MATCH, A10 side) |
+| A04 RL-04 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG19 (AGREED, 13-Nov-2026)" | confirmed: the smart-target registration (OP L2204 to L2208) is not reached while every entry is LIMIT_TRIPLE | AS-01 (consequence recorded); the manager's tokens are A11's |
+| A04 RL-16 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG28 (AGREED, 13-Nov-2026)" | confirmed: the 429 retry's pacing relies on the blocking `acquire` (OP-BL19b) | AS-22 (MATCH, A10 side) |
+| A04 PR-08 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG24 (AGREED, 13-Nov-2026)" | confirmed: the stored product is the placer's resolution, `PlacedOrder.product` unread | AS-06 (part (iv), MATCH); AS-14 point 7 |
+| A04 PR-09 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A04 treatment group TG24 (AGREED, 13-Nov-2026)" | confirmed: a CO entry row would carry variety "co" with the resolver's MIS/CNC product, as sent (latent) | AS-06 (part (v)); AS-01 |
+| A06 WA-07 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A06 treatment group TG1 (AGREED, 19-Nov-2026)" | confirmed: neither protocol checks finiteness; prices pass unchecked to the adapter (P2-S044) | pointer: counted in part AE's record for A10-AP-06 (absent validation in `place()` and in the protocols, P2-S136) |
+| A06 PQ-02 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A06 treatment group TG7 (AGREED, 19-Nov-2026)" | confirmed: `RateLimitAbortedError` leaves `place()` without failure handling; `place()` has no shutdown check | AS-02 (ISSUE) |
+| A06 EV-05 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A06 treatment group TG10 (AGREED, 19-Nov-2026)" | confirmed: the handler releases before re-raising and ignores `release`'s return | AS-08 (the release step, MATCH part); the two-release pattern counted in part AE's record for A10-AP-02 |
+| A06 EV-07 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A06 treatment group TG9 (AGREED, 19-Nov-2026)" | confirmed: A10 sets `signals.trade_id` and writes no signal status | AS-30 (MATCH, A10 side) |
+| A06 EV-12 | "MATCH (A06 AUDIT)"; —; — | confirmed: a 429 reaches the caller only after the placer's retries; a client-side limit is a single attempt | AS-22 (MATCH, A10 side) |
+| A06 ET-01 | "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED"; "A06 treatment group TG12 (AGREED, 19-Nov-2026)" | confirmed: `place()` returns nothing and raises on every decline, a pre-submission decline and a broker refusal alike (P2-S067) | pointer: the contract of `place()` against its texts is counted in part AE's record for A10-AP-01; A10 side recorded here as FACT |
+| A06 ET-07 | "UNKNOWN / NOT ESTABLISHED"; "UNKNOWN / NOT ESTABLISHED (no treatment)"; "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)" | static part answered: no route of `place()` declines without raising (P2-S067); runtime part UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED inline (runtime); AS-14 point 5 |
+| A07 XS-17 | "records observation, not counted (A07 AUDIT, item XS-17; IC-011 OPEN QUESTION)"; —; — | confirmed: the placer records a broker MIS-block by the module's phrase on routes that carry a symbol (P2-M05, P2-S070) | AS-08 (MATCH part); XS-17 stays A07's records observation, unchanged |
+| A08 VO-04 | "ISSUE (minor); FACT; HISTORICAL; INTERPRETATION"; "AGREED"; "A08 batch 4, group VO-B, T1: carried forward as a Phase 2 input" | confirmed: on a placement timeout the placer writes UNKNOWN_IN_FLIGHT, queues the trade and re-raises; the queue's reader is unwired (A10-AP-24, part AX) | AS-31 (MATCH, A10 side: the trade status); the recovery path is counted in part AX's record for A10-AP-24 |
+| A08 RT-19 | "UNKNOWN / NOT ESTABLISHED, with a MATCH part; FACT; HISTORICAL; INTERPRETATION"; "UNKNOWN / NOT ESTABLISHED (no treatment)"; "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)" | confirmed: no finiteness check in the protocols (P2-S044) | pointer: counted in part AE's record for A10-AP-06 |
+| A08 RT-32 | "MATCH (A08's side) (A08 AUDIT)"; —; — | confirmed: the MARKET entry reaches the LIMIT protocol as order type MARKET at price 0.0; the row stores "LIMIT"; the log shows the estimate | AS-15 (MATCH part); AS-06 (ii), AS-11 (iv) |
+| A09 PD-13 | "UNKNOWN / NOT ESTABLISHED, with a MATCH part ..."; "UNKNOWN / NOT ESTABLISHED (no treatment)"; "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)" | confirmed: A10 passes the unrounded prices it holds; no rounding before the adapter | AS-26 (MATCH, A10 side) |
+| A09 PD-14 | "ISSUE (latent), with MATCH parts ..."; "OPEN QUESTION"; "A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)" | confirmed: the protocols do not refuse a non-finite price (P2-S044) | pointer: counted in part AE's record for A10-AP-06 |
+| A09 PS-06 | "ISSUE (minor), with a latent part ..."; "OPEN QUESTION"; "A09 batch 3, group PS-D, T3: treatment OPEN (Open Issues Register A09-45)" | confirmed: `create_trade` stores the ten sizing-audit columns as given | AS-25 (MATCH, A10 side) |
+| A09 RE-03 | "ISSUE ..."; "OPEN QUESTION"; "A09 batch 4, group RE-C, T3: treatment OPEN (Open Issues Register A09-48)" | confirmed: the ENTRY row is written only after the broker answers (write order) | AS-07 (ISSUE, with MATCH parts) |
+| A09 RE-10 | "ISSUE, with MATCH parts ..."; "OPEN QUESTION"; "A09 batch 4, group RE-E, T3: treatment OPEN (Open Issues Register A09-50)" | confirmed: the final status on each submission-side route | AS-29 (MATCH, A10 side); AS-08 |
+| A09 LR-07 | "ISSUE ..."; "OPEN QUESTION"; "A09 batch 6, group LR-B, T3: treatment OPEN (Open Issues Register A09-58)" | confirmed: A10's writer produces one ENTRY row per trade | AS-24 (MATCH, A10 side) |
+
 
 ## AS.3 ISSUE and UNKNOWN records
 STATUS: DONE (AS-01 to AS-15)

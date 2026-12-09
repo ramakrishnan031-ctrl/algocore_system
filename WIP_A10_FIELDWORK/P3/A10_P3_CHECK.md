@@ -39,3 +39,43 @@ STATUS: IN PROGRESS (S001-S050 done)
 | P3-S023 | CORRECTED (completion) | Facts confirmed (MON:773-774, 908, 979; OP:1938-1940). Missing qualifier: for an ENTRY leg the first PARTIAL poll itself triggers the immediate cancel (MON:904-930, FIX-130 Option A, route R3), in the same poll right after the PARTIAL transition; so the "partly filled and still working" stage lasts only until that cancel succeeds (then _handle_terminal) or fails (then _fire_orphan, P3-S066). Last sentence should also name the zero-fill terminal path (section 3), not only "a terminal status with a fill". |
 | P3-S024 | CONFIRMED | OP:1809-1829. |
 | P3-S025 | CONFIRMED | OP:1831-1845; MON:1033. Note: avg_price may be 0.0 when the broker's polled average was falsy (MON:765, 897, 1045); see P3-M05. |
+| P3-S026 | CONFIRMED | OP:1849-1863; FM:899, 924-930, 980-985, 986-1040. Continuation after failure confirmed (no return). |
+| P3-S027 | CONFIRMED | OP:1866-1878; core/schema.sql:158-161 allows 'PARTIAL'. INTERPRETATION correct (qty_planned untouched by record_entry_fill, OM:410-421). |
+| P3-S028 | CONFIRMED | Order and no-try at OP:1880-1896 verified. |
+| P3-S029 | CONFIRMED | OP:1881, 1889; no else. Default protocol OP:961 (self._default_protocol), constructor default OP:572. |
+| P3-S030 | CONFIRMED | OP:1899-1912; alerts/telegram_notifier.py:348-356 (severity first positional, no default); main.py:2628 builds a TelegramNotifier, passed at main.py:3078; no reassignment between them. INTERPRETATION (TypeError, caught at OP:1911-1912) correct; runtime UNKNOWN correctly labelled. |
+| P3-S031 | CONFIRMED | MON:1063-1064; OP:1943-1946; OP:1806-1807; MON:1026-1029. |
+| P3-S032 | CONFIRMED | OP:1802-1804 vs body OP:1809-1912. |
+| P3-S033 | CONFIRMED | OP:1938-1959. |
+| P3-S034 | CONFIRMED | MON:782-783; OSM:9-10; MON:1334-1342. Add (P3-M01): the same holds for "EXPIRED" — no broker status maps to it in MON:770-790 and no MON call site transitions to EXPIRED, so EXPIRED in OP:1939 is also not produced by the live monitor. |
+| P3-S035 | CONFIRMED | OP:1963-2015; FM:637-647. |
+| P3-S036 | CONFIRMED | OP:2004-2008; core/schema.sql:158-161. |
+| P3-S037 | CONFIRMED | No orders-row write in OP:1914-2087. |
+| P3-S038 | CONFIRMED | OP:2017-2087. |
+| P3-S039 | CONFIRMED | (a)-(d) verified (OP:2024, 2042, 2058, 2061, 2076, 2084; MON:1324-1326; EV:196-219). Note: "the partial-terminated event was not published" includes the four direct-_safe_transition cancel routes (R1, R2, R5, R6) when filled_qty > 0 (P3-S064); the INTERPRETATION is consistent with that. |
+| P3-S040 | CONFIRMED | OP:2071-2086 no try. Where that exception then lands: see the P3-S070 correction (the OrderStatusChanged publish failure is caught inside MON _safe_transition, MON:1311-1349). |
+| P3-S041 | CORRECTED | Three rows need correction. (1) Row "SUBMITTED / OPEN / TRIGGER_PENDING": the monitor maps broker OPEN, "TRIGGER PENDING" and SUBMITTED to one handler (MON:85, 770-771) that publishes only OSM state "OPEN" (MON:879); no MON call site publishes SUBMITTED or TRIGGER_PENDING (all _safe_transition targets: MON:564, 840, 879, 908, 992, 1064, 1113, 1123, 1198; _handle_terminal callers MON:780, 783, 930, 968). The orders row is written "OPEN". (2) Row "CANCELLED/FAILED/EXPIRED": EXPIRED is not produced by the live monitor (P3-M01); live terminal states are CANCELLED and FAILED only. (3) Row "PARTIAL (working)": for an ENTRY leg the first PARTIAL poll triggers the R3 immediate cancel (P3-S023 correction), so this row is transient. The COMPLETE row's orders figures are the stale watch-entry values (P3-S103). Other rows confirmed. |
+| P3-S042 | CONFIRMED | MON:1309-1310; OSM docstring "Single source of truth" is at OSM:5-6 (draft says 4-5; trivial). No A10 read of orders row or broker in OP:1767-2239. |
+| P3-S043 | CONFIRMED | OP:2098-2114, 1776, 1784; MON:992-994; OSM:11-20 (terminal no exits; OSM4 at OSM:27-28). Labels right (INTERPRETATION / UNKNOWN). Open point 2: section D. |
+| P3-S044 | CONFIRMED | OP:2117-2135; FM:986-1040 (hard_kill call FM:1025-1028). |
+| P3-S045 | CONFIRMED | FM:1085-1087 (commit_adopted_entry docstring). INTERPRETATION + UNKNOWN labels right. |
+| P3-S046 | CONFIRMED | OP:2138-2150, 2160-2161, 2168-2169. |
+| P3-S047 | CONFIRMED | OP:2094-2096. |
+| P3-S048 | CONFIRMED | OP:2156-2171. |
+| P3-S049 | CONFIRMED (wording nit) | OP:2173-2199. target_price is `float(trade_row.get("tgt_initial", 0) or 0)` (OP:2189), not `trade_row["tgt_initial"]`; same effect. |
+| P3-S050 | CONFIRMED | (a) OP:498-503 no slot, OP:2177; (b) main.py:3061-3087 passes no breakeven_manager, OP:577/622 default None. docs/audit/audit_05jul2026.md:669 states both disablers (HISTORICAL). Direction Rev 1 line 300 is the A02 lead cited. Open point 3: section D. |
+
+### A2. Carve-out addendum (P3A-S001 to P3A-S021)
+STATUS: IN PROGRESS
+
+## B. MISSED items
+STATUS: IN PROGRESS
+
+## C. Inherited-item check
+STATUS: IN PROGRESS
+
+## D. Writer's open points
+STATUS: IN PROGRESS
+
+## E. Summary counts
+STATUS: IN PROGRESS

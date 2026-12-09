@@ -432,7 +432,82 @@ submission (P2-S060), and rehydrate_from_store re-watches ENTRY rows after resta
 
 ## 7. OrderManager entry-lifecycle writes
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+A03 owns the schema and StateStore (tables, columns, constraints named only). P2 section 7 covers create_trade, insert_order,
+insert_orders_atomic and the transaction primitive (P2-S080 to P2-S094); not repeated.
+
+### 7.1 OrderStatusChanged writer (OM:148-171)
+- P3-S071 FACT: OrderManager._on_order_status_changed(event) calls self.update_order_status(broker_order_id=event.broker_order_id,
+  status=event.status, qty_filled=event.qty_filled, avg_fill_price=event.avg_fill_price, rejection_reason=getattr(event,
+  "rejection_reason", None), filled_at=now_ist().isoformat() if event.status == "COMPLETE" else None) (OM:154-163). Any exception is
+  logged at ERROR "order_manager.on_order_status_changed_failed" with internal_order_id, broker_order_id, status, error, and swallowed
+  (OM:164-171; docstring: "a DB write failure must not crash order_monitor", OM:150-152). It is called for every OrderStatusChanged
+  (OPEN, PARTIAL, COMPLETE, terminal), for every leg, not only the entry.
+- P3-S072 FACT: The event's status is written as given; the handler does not filter, map or validate it (OM:156-163). filled_at for
+  COMPLETE is the handler's own now_ist(), not a broker time and not OrderFilled.filled_at (OM:155).
+- P3-S073 FACT (orders status values, A03 constraint named only): the orders.status CHECK lists PENDING, SUBMITTED, OPEN, PARTIAL,
+  COMPLETE, CANCELLED, FAILED, EXPIRED, UNKNOWN_IN_FLIGHT, TRIGGER_PENDING, 'TRIGGER PENDING' and not REJECTED
+  (core/schema.sql:343-346). INTERPRETATION: an OrderStatusChanged with status "REJECTED" would fail the CHECK inside the UPDATE and be
+  logged and swallowed by P3-S071; the live monitor does not publish REJECTED (P3-S034).
+
+### 7.2 update_order_status (OM:726-752)
+- P3-S074 FACT: One transaction: UPDATE orders SET status = ?, qty_filled = ?, avg_fill_price = ?, rejection_reason =
+  COALESCE(?, rejection_reason), filled_at = COALESCE(?, filled_at), updated_at = now WHERE order_id = broker_order_id (OM:736-752). No
+  WHERE condition on the current status, no rowcount check, no return value (absent). Callers (non-test): OM:156 and
+  orders/order_reconciler.py:4593 (A12 pointer).
+- P3-S075 FACT / INTERPRETATION: (a) avg_fill_price is overwritten unconditionally, so an event carrying None (no fill, or the monitor's
+  average not > 0, MON:1324-1326) writes NULL over any earlier value; qty_filled is likewise overwritten; (b) there is no terminal-status
+  guard on orders (the only trigger in core/schema.sql is trg_trades_terminal_status_guard on trades, :291-300), so a later event can
+  change a terminal orders status; whether the publisher can emit one after a terminal transition is A04's (the OSM rejects transitions
+  out of terminal states, broker/order_state_machine.py:10-24); (c) an event whose broker_order_id has no orders row (or is "" — the
+  monitor sends "" when it has no watch entry, MON:1312-1318) updates zero rows silently. For the entry leg, place() writes the orders row
+  (P2-S091 step 5) before it calls track() (step 6), so monitor events for a newly placed entry find the row (INTERPRETATION from the
+  order of calls).
+
+### 7.3 record_entry_fill (OM:393-432) and latency (OM:434-506)
+- P3-S076 FACT: record_entry_fill(trade_id, avg_fill_price, qty_filled, filled_at) runs one transaction: UPDATE trades SET status =
+  'OPEN', entry_actual_price = avg_fill_price, entry_time = filled_at, qty_filled = qty_filled, updated_at = now WHERE trade_id = ?
+  (OM:408-421); logs INFO "entry_fill_recorded" (OM:422-429); then calls _compute_and_store_latency(trade_id, filled_at) (OM:432). No
+  input validation, no WHERE condition on the current trade status, no rowcount check (absent). Exceptions from the UPDATE propagate to the
+  caller (all three A10 callers catch them, sections 2-4).
+- P3-S077 FACT / INTERPRETATION (status transitions it can make): the UPDATE sets 'OPEN' from any non-terminal status (PENDING,
+  PENDING_FILL, UNKNOWN_IN_FLIGHT, PARTIAL, EXITING, OPEN). From a terminal status (CLOSED, CLOSED_MANUAL, FAILED, CANCELLED, REJECTED*)
+  the trades trigger raises (RAISE(ABORT) -> sqlite3.IntegrityError per the schema comment, core/schema.sql:286-300); the A10 caller logs
+  and swallows it. INTERPRETATION: a fill processed for a trade already marked FAILED (for example by place()'s failure route) is not
+  recorded on the trade row, while commit_to_used and the protective handoff still run (sections 4-5). Whether this occurs: UNKNOWN / NOT
+  ESTABLISHED.
+- P3-S078 FACT: The OMgr4 locked decision says record_entry_fill sets the columns "in one transaction" (OM:17-19); the latency
+  columns are written afterwards in a second, separate transaction (OM:487-495). The trade row is therefore OPEN before the latency columns
+  are written; a latency failure does not undo the fill record.
+- P3-S079 FACT (_compute_and_store_latency): reads trades.signal_id (OM:461-464), signals.received_at for that signal (OM:467-471), and
+  the placed_at of `SELECT placed_at FROM orders WHERE trade_id = ? AND leg = 'ENTRY'` via fetch_one (OM:473-476); computes
+  signal_to_order_ms, order_to_fill_ms, total_latency_ms clamped at 0 (OM:454-458, 482-484); writes them if any is not None
+  (OM:486-495). Any exception is logged at DEBUG "latency_compute_failed" and swallowed (OM:505-506). INTERPRETATION: placed_at is the DB
+  insert time after the broker call returned (P2-S090) and filled_at is the time the monitor detected the fill (MON:997, 1010) or now_ist()
+  on the fallback path (OP:2061), so order_to_fill_ms measures from local persistence to local detection, not broker timestamps.
+
+### 7.4 update_trade_status, link_signal_trade, get_trade, get_orders_for_trade
+- P3-S080 FACT: update_trade_status(trade_id, status): one transaction, UPDATE trades SET status = ?, updated_at = ? WHERE trade_id = ?
+  (OM:709-716). No Python-side status validation or rowcount check (absent). The trades CHECK accepts PENDING, PENDING_FILL, OPEN,
+  PARTIAL, EXITING, CLOSED, CLOSED_MANUAL, CANCELLED, FAILED, UNKNOWN_IN_FLIGHT or a value matching 'REJECTED*' (core/schema.sql:158-161);
+  the terminal trigger forbids changing a terminal status (core/schema.sql:291-300). A10 callers in the entry lifecycle: OP:1065
+  ("PENDING", P1), OP:1449 ("UNKNOWN_IN_FLIGHT", P2-S052), OP:2005 ("FAILED", zero-fill, P3-S035), OP:4448 (final_status of
+  _handle_placement_failure, P2). INTERPRETATION: the zero-fill FAILED write raises if the trade is already terminal (caught and logged,
+  OP:2009-2014).
+- P3-S081 FACT: link_signal_trade(signal_id, trade_id): one transaction, UPDATE signals SET trade_id = ? WHERE signal_id = ?
+  (OM:718-724); no rowcount check; caller place() OP:1028 (P1-S063). Not called by the fill or status handlers.
+- P3-S082 FACT: get_trade(trade_id) returns dict(row) of SELECT * FROM trades WHERE trade_id = ? or None (OM:756-761); no exception
+  handling inside. A10 entry-side callers: OP:2181 (breakeven registration, unreachable, P3-S050) and OP:2210 (smart-target registration,
+  P3-S051); OP:2314 is _handle_exit_fill (A11 pointer).
+- P3-S083 FACT: get_orders_for_trade(trade_id) returns SELECT * FROM orders WHERE trade_id = ? ORDER BY placed_at as dicts (OM:763-769).
+  It is not called by the A10 entry-side handlers; its OP callers are retry_tgt_for_trade (OP:2698, via a store argument), _verify_exits_placed
+  (OP:4249) and _cancel_oco_siblings (OP:4492) — A11 pointers.
+- P3-S084 FACT (pointers, A11): record_exits_verification and close_trade (OM:508 on) are not studied here.
+- P3-S085 FACT (transactions and ordering on a fill): within one OrderFilled delivery the A10 writes are, in order: (1) OrderManager orders
+  row COMPLETE — in the earlier OrderStatusChanged delivery for the COMPLETE transition (P3-S011, P3-S012); (2) FundManager ledger COMMIT
+  (A09, inside commit_to_used); (3) trades row OPEN (record_entry_fill transaction); (4) trades latency columns (second transaction);
+  then the protective handoff (A11). Each is a separate transaction; there is no transaction spanning capital and trade row (absent).
 
 ## 8. Correlation and EXCLUDED call sites
 

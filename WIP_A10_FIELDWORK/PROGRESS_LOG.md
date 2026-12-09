@@ -10,3 +10,4 @@
 - 2026-12-09 13:26 IST: Rama chose boundary (ii) (D-44 kept; narrow carve-out) and Round 3 (B); plan section 3a added; P3/P5 writers starting (Opus 5.5 high).
 - 2026-12-09 13:27 IST: read-back of (ii)/(B) confirmed by Rama; P3/P5 briefs final; Round 3 writers starting.
 - 2026-12-09 13:43 IST: P3 writer returned (134 statements); Claude wrote P3 carve-out addendum (P3A-S001-S021), line refs self-checked.
+- 2026-12-09 13:45 IST: P5 writer returned (92 statements; 140-item map complete). Round 3 done. Open point: 11 inherited items whose A10-named code is below the Q1(b) handoff.

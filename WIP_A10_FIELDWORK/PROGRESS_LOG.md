@@ -29,3 +29,4 @@
 - 2026-12-09 17:03 IST: AUDIT part plan Rev 2 (M-03).
 - 2026-12-09 17:06 IST: AUDIT part plan Rev 3 (M-04).
 - 2026-12-09 17:11 IST: Rama confirmed AUDIT plan and method (read-back); manifest (204) and Round 1 briefs written; AE/AS writers starting.
+17:50 IST AUDIT Round 1 returned: AE 52/52 items, 31 counted IDs (15 ISSUE, 1 UNKNOWN, 15 MATCH), KD 0 (AE-16 contested reading); AS 65/65 items, 31 counted IDs + 1 records observation (13 ISSUE, 2 UNKNOWN, 16 MATCH), KD 0. Claude coverage check: all 117 items present (AE writes "V-07 (A02)" form); scans PASS; clones clean. AL/AX briefs written with Round 1 cross-part notes. Waiting for Rama before Round 2.

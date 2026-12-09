@@ -4,3 +4,4 @@
 19:24 IST AUDIT assembler: all inputs read (4 drafts, 4 checks, plan, manifest, A09 model, STUDY header/s1/s13); building part transforms and IS catalogue
 19:37 IST AUDIT assembler: part transforms built for AE (54 ops) and AS (50 ops) in AUDIT_ASSEMBLY/work; AL, AX next
 19:42 IST AUDIT assembler: all four part transforms build (AE 54, AS 50, AL 51, AX 59 ops; every op matched once)
+19:50 IST AUDIT assembler: evidence file sections 1-5 written (IS-001 to IS-211; IC-001 to IC-028; RS-01 to RS-12); scan clean

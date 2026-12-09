@@ -8,6 +8,8 @@ OPS = [
 ("sub", "STATUS: DONE (counted by script over sections AS.2 to AS.4 and the manifest; the script read only this draft and the manifest and\nwas deleted after use, not kept: D-17)",
  "Counted by script over sections AS.2 to AS.4 and the allocation manifest (the script, not kept: D-17); re-counted by script at assembly."),
 
+("sub", "- **Method.** The eight steps of the common AUDIT brief (Document 04, sections 5.1 to 5.4; Document 08, section 6),",
+ "- **Method.** The eight steps of the AUDIT method (the AUDIT part plan, Revision 3; Document 04, sections 5.1 to 5.4; Document 08, section 6),"),
 # ---------------- AS.2 dispositions ----------------
 ("corr", "CONFIRMED; EXTENDED: the same file's H-3 \"No cross-module private attribute access\" and the stale comment at OP L4590",
  "CONFIRMED; EXTENDED: the same file's H-3 \"No cross-module private attribute access\" (its subject is FundManager's leverage map; read as a file-wide rule: INTERPRETATION) and the stale comment at OP L4590",

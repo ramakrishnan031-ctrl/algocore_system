@@ -161,7 +161,7 @@ OPS = [
 ("sub", "| Part AX (within A10) | A10-AP-04 (configuration wiring), which covers the same unpassed settings as AE-12: count once at assembly; the concurrency map for the sector counters (AE-10; P5-S030); A10-U-01 (production configuration) | AE-10, AE-12 |",
  "| Part AX (within A10) | A10-AP-04 (configuration wiring): AE-12 holds its liquidity and drift half and AX-04 its remainder, counted once; the concurrency map for the sector counters (AE-10; P5-S030; AX-09); A10-U-01 (production configuration; AX-03) | AE-10, AE-12 |"),
 ("sub", "No handoff to A11, A12 or A13: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action.",
- "No handoff to A11, A12 or A13 from the writer's records: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action. The A12 handoff above belongs to AE-36 (added at check: AE-M01)."),
+ "No handoff to A11 or A13: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action. The one A12 handoff (above) belongs to AE-36 (added at check: AE-M01)."),
 
 # ---------------- AE.6 totals ----------------
 ("sub", "- Records: 31 counted IDs: **ISSUE 15** (AE-01 to AE-14, AE-16), **UNKNOWN / NOT ESTABLISHED 1** (AE-15), **MATCH 15** (AE-21 to AE-35). Not used: AE-17 to AE-20.",

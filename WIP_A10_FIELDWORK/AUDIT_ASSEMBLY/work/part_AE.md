@@ -388,7 +388,7 @@ Receiving-side behaviour is not audited here; each line names the owner, the pla
 | Part AL (within A10) | the fill-time target recomputed from the fill (the carve-out, P3A; AL-20 and section 7.5), which bears on what the R:R gate's test of the signal-time target protects (AE-11 (ii)); `record_entry_fill`'s status guard and second transaction (A10-AP-35, A10-AP-36; AL-07, AL-19), whose method facts AE-08 records | AE-08, AE-11 |
 | Part AX (within A10) | A10-AP-04 (configuration wiring): AE-12 holds its liquidity and drift half and AX-04 its remainder, counted once; the concurrency map for the sector counters (AE-10; P5-S030; AX-09); A10-U-01 (production configuration; AX-03) | AE-10, AE-12 |
 
-No handoff to A11, A12 or A13 from the writer's records: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action. The A12 handoff above belongs to AE-36 (added at check: AE-M01).
+No handoff to A11 or A13: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action. The one A12 handoff (above) belongs to AE-36 (added at check: AE-M01).
 
 ### 5.6 Totals
 

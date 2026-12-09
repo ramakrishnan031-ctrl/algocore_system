@@ -22,17 +22,17 @@ CO = orders/order_protocol_co.py, LIM = orders/order_protocol_limit.py.
 - P5-S001 FACT: Protective placement is invoked from exactly three A10 entry-side handlers, each with an if/elif on
   fill_entry.order_protocol: (a) _handle_entry_fill (OP:2089-2240) at OP:2157 (LIMIT_TRIPLE -> _place_limit_triple_exits) and OP:2165
   (CO_PLUS_TGT -> _place_co_tgt_exit), with qty_filled=int(event.filled_qty), avg_fill_price=float(event.avg_fill_price),
-  reason="entry_fill" (OP:2157-2170); (b) _on_order_status_changed (OP:1914-2087) at OP:2072 / OP:2080, qty_filled=event.qty_filled,
+  reason="entry_fill" (OP:2156-2171); (b) _on_order_status_changed (OP:1914-2087) at OP:2072 / OP:2080, qty_filled=event.qty_filled,
   avg_fill_price=avg_price, reason=f"partial_terminated_{status.lower()}_fallback" (OP:2071-2086), followed by `return` (OP:2087);
   (c) _on_order_partially_terminated (OP:1788-1912) at OP:1882 / OP:1890, qty_filled=qty_filled, avg_fill_price=avg_price,
   reason=f"partial_terminated_{event.reason.lower()}" (OP:1881-1896). In all three the keyword arguments are trade_id, fill_entry
   (the whole _FillEntry row: trade_id, reservation_id, symbol, qty, leg, order_protocol, direction, side, sl_price, tgt_price, intent,
   tgt_risk_reward, OP:498-503), qty_filled, avg_fill_price and reason.
-- P5-S002 FACT: Entry-side state recorded before the handoff in each handler: the OrderManager.record_entry_fill call (OP:2138-2143;
-  OP:2057-2062; OP:1867-1872) runs before the protective call, and its exception is logged and swallowed (OP:2144-2149; OP:2063-2068;
+- P5-S002 FACT: Entry-side state recorded before the handoff in each handler: the OrderManager.record_entry_fill call (OP:2139-2144;
+  OP:2057-2062; OP:1867-1872) runs before the protective call, and its exception is logged and swallowed (OP:2145-2150; OP:2063-2068;
   OP:1873-1878), so the protective call is reached whether or not the trade row was set OPEN. The capital calls that precede it are
   P3's subject (A09 owns the methods).
-- P5-S003 FACT: There is no `else` branch after the elif in any of the three sites (OP:2157-2170, OP:2071-2086, OP:1881-1896): a
+- P5-S003 FACT: There is no `else` branch after the elif in any of the three sites (OP:2156-2171, OP:2071-2086, OP:1881-1896): a
   fill_entry.order_protocol other than "LIMIT_TRIPLE" or "CO_PLUS_TGT" invokes no protective placement and writes no log at that point.
   _FillEntry validates leg (OP:520-524) but not order_protocol (P1-S036). Whether such a value can arise: P2-S061 / P2-S137 (the row
   takes place()'s local protocol value).
@@ -54,8 +54,8 @@ CO = orders/order_protocol_co.py, LIM = orders/order_protocol_limit.py.
   self._engine.place_deferred_exits (OP:3191) -> FEE.place_deferred_exits -> CO.place_exits (FEE:200). FEE.place_deferred_exits
   first routes intent "DELIVERY" with a CNC GTT placer to self._cnc_gtt.place_for_fill (FEE:150-175; orders/cnc_gtt.py, A11) and
   raises ValueError for any protocol other than the two (FEE:177-185). The retry path OP._retry_limit_triple_exits calls the same
-  engine method at OP:3575. The protocol files do not call back into order_placer.py (plan section 2; no OrderPlacer reference in CO
-  or LIM by grep).
+  engine method at OP:3575. The protocol files do not call back into order_placer.py (plan section 2): CO and LIM contain no import of
+  or call into it; their mentions of OrderPlacer are docstrings and comments only (for example CO:184, LIM:188, LIM:287).
 - P5-S008 FACT (target-retry chain): orders/tgt_retry_manager.py:313 (A11 file) and OP:3541 (inside _retry_limit_triple_exits) call
   OP.retry_tgt_for_trade (OP:2660-2823) -> self._engine.place_deferred_tgt_only (OP:2736) -> FEE.place_deferred_tgt_only (FEE:213-236)
   -> self._limit.place_tgt_only (FEE:232; LIM:527-622). Construction of TGTRetryManager with order_placer=order_placer: main.py:3143-3146
@@ -132,7 +132,50 @@ CO = orders/order_protocol_co.py, LIM = orders/order_protocol_limit.py.
   calc_tgt_price calls at OP:2872, OP:3166, OP:3565, OP:2715 — EXCLUDED (P3 carve-out addendum).
 
 ## 2. A12 handoff map (pointers only)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Rule: square-off and reconciliation work met in the A10 files is recorded as a factual pointer for A12 (Master System
+Investigation Index entry A12, L152-159: end-of-day lifecycle, MIS auto-square-off, EOD square-off, closure classification, local
+and broker reconciliation, residual positions, next-session handoff). Nothing below is studied for A12.
+
+- P5-S014 FACT (timeout-recovery list: A10 writer, A12 reader): place() writes the trade into self._timeout_recovery_queue under
+  self._timeout_recovery_lock on BrokerTimeoutError (OP:1457-1463; P2-S052), after setting the trade status "UNKNOWN_IN_FLIGHT"
+  (OP:1449) and keeping the reservation (P2 CHECK D-route list). Public accessors: get_timeout_recovery_trades (OP:757-763, returns a
+  list copy of the keys under the lock) and remove_from_timeout_recovery (OP:765-771, pop under the lock). The only non-test reader is
+  orders/order_reconciler.py:4179 inside OrderReconciler._recover_in_flight_entries (order_reconciler.py:4169 onward), and the only
+  remover is order_reconciler.py:4259-4261 (source "timeout"). The docstring of get_timeout_recovery_trades names the reader
+  "order_reconciler during CHECK_UNKNOWN_IN_FLIGHT check" (OP:758-760); the reconciler comment says the unified prepass "Replaces the old
+  post-G5b _check_unknown_in_flight" (order_reconciler.py:840-841). HISTORICAL/intent text only.
+- P5-S015 FACT (wiring of that reader): _recover_in_flight_entries runs only `if self._order_placer is not None`
+  (order_reconciler.py:844-845); OrderReconciler takes order_placer as an optional keyword defaulting to None (order_reconciler.py:301,
+  321); the only construction in main.py (main.py:3124-3139) passes no order_placer. INTERPRETATION: on the committed wiring the
+  timeout-recovery list is written by A10 but never read, and the crash (orphaned-PENDING) feed of the same prepass
+  (order_reconciler.py:4185, StateStore.get_orphaned_pending_trades) is not reached either, because the whole prepass is gated on the
+  placer. This is the A10 side of A04 CS-08 (inherited; not reclassified). Production wiring: UNKNOWN / NOT ESTABLISHED.
+- P5-S016 FACT (second reconciler reach into OrderPlacer state): OrderReconciler._already_has_live_sl falls back to
+  order_placer._fill_map, taking `getattr(op, "_fill_map_lock", None)` and reading the values under it, only when broker_orders_fn is
+  unwired (order_reconciler.py:3425-3466). The attribute names match OrderPlacer's (OP:646-647). On the committed wiring
+  broker_orders_fn is passed (main.py:3134) and order_placer is not (P5-S015), so this fallback is not reached. Pointer for A12.
+- P5-S017 FACT (EOD leg in the A10 fill map): _VALID_LEGS includes "EOD" (OP:410-411); _LEG_TO_EXIT_REASON maps EOD to
+  "EOD_SQUAREOFF" (OP:415-419); the module comment says EOD "is reserved for eod_squareoff-originated tracks; it is a valid value today
+  even though eod_squareoff does not currently populate _fill_map" (OP:403-404). orders/eod_squareoff.py tracks its exit orders with
+  OrderMonitor.track(..., leg="EOD") (eod_squareoff.py:1314-1323, 1570, 1681) and has no reference to OrderPlacer or its _fill_map
+  (grep). rehydrate_fill_map does insert EOD-leg rows found in the orders table after a restart (OP:819), so a post-restart EOD fill
+  would dispatch to _handle_exit_fill (OP:1785-1786; A11/A12 pointer). Whether EOD rows reach the orders table with leg "EOD" is A12's
+  subject.
+- P5-S018 FACT (MIS auto-square-off): orders/mis_autosquareoff.py:1022-1028 mentions "order_placer._fill_map" in a comment only; no code
+  reference to OrderPlacer exists in that file (grep). Pointer for A12.
+- P5-S019 FACT (closure): OM.close_trade (OM:508-707) writes trades.exit_reason (comment OM:89-92: "Shadow_tracker and the EOD reports consume this
+  field; unknown values collapse to \"EOD\" in shadow_tracker's reason_map"); its only non-test caller is _handle_exit_fill (OP:2370). Closure classification (orders/closure_classifier.py)
+  maps legs SL/TGT/EOD to sources (closure_classifier.py:33). A11/A12 pointers; not studied.
+- P5-S020 FACT (OrderManager use by the reconciler): OM's constructor comment says standalone instances "inside reconciler" pass bus=None
+  (OM:136-139); OrderManager.insert_order is called from orders/order_reconciler.py:3095, 3339, 4584 (P2-S141). A12 pointers.
+- P5-S021 FACT (backstop comments in A10 code that name the reconciler): smart-tgt registration failure "reconciler + manual ops as
+  backstop" (OP:2240); a failed entry-failure cancel leaves the reconciler as "backstop" (P2-S073; P2-S141); the timeout route relies on
+  the in-flight recovery (P1-S128). Each is an intent statement; whether the reconciler covers the case is A12's subject and, at the
+  committed wiring, depends on P5-S015.
+- P5-S022 FACT (not A12): the FIX-073 EOD entry cut-off in place() (OP:1073-1097, P1-S066) is an entry-side decline (A10, P1). It
+  rejects new entries after the cut-off; it does not square off anything.
 
 ## 3. Configuration consumed by the A10 files
 STATUS: IN PROGRESS

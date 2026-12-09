@@ -42,3 +42,4 @@
 20:20 IST Round 5 returned: AUDIT 2397 lines, intent sources 376 lines; 204 items; 94 IDs (40 ISSUE incl. AE-36, 5 UNK, 48 MATCH, 1 not counted); KD 1 as carried (AL-04 (i)); 20 conflict/open-point rows in 15.4. Waiting for Rama before Round 6.
 21:01 IST Round 6 returned: counts reconcile (204; 94 IDs: 40/5/48/1); 58 statements spot-checked, all confirmed; 17 corrections (B1 D3 E3 F3 G2 J3 K2); evidence per 15.4 row. Claude's independent check starting.
 21:09 IST Claude's independent check done: CD-1..CD-22 applied (work/claude_check.py, work/sec14_15.py); results ISSUE 40, UNK 5, MATCH 47, not counted 2; KD given 0, considered 25 (2 contested); latent 21; IS 214. Scans PASS; tables OK; manifest 204 present.
+21:10 IST Step-7 review package written: OUT/A10_AUDIT_STEP7_REVIEW_REQUEST_2026-12-09.txt + OUT/A10_AUDIT_AND_INTENT_SOURCES_FOR_STEP7_REVIEW_2026-12-09.txt (AUDIT d8ce0793..., evidence 5f8b2df2...); proposed D-50 inside.

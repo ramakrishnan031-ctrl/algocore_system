@@ -1,0 +1,82 @@
+A10 AUDIT — REQUEST FOR CHATGPT'S STEP-7 REVIEW (Document 04, section 4, step 7)
+Date: 09-Dec-2026, 21:15 IST. From: Claude. For: ChatGPT (via Rama).
+
+1. WHAT TO REVIEW
+File: A10_AUDIT_AND_INTENT_SOURCES_FOR_STEP7_REVIEW_2026-12-09.txt (both files, each with its SHA-256)
+ - A10_AUDIT_2026-12-09.md (2435 lines), SHA-256 d8ce07932b6b4d550bb90b843a633754c88fdf5f33b3b0c854cac202011e58c8
+ - evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md (379 lines), SHA-256 5f8b2df2404ca073dcae409cb8b3df3508e206780736beff688ed073b754461a
+Both are DRAFT and not committed. Baseline 970aabf (read-only); project records at main 2a43913.
+
+2. HOW IT WAS MADE (the approved AUDIT plan, Revision 3)
+Four parts (AE, AS, AL, AX), each written by one read-only helper and checked by a second (Rounds 1-4); assembled by
+a helper (Round 5) and checked by a second (Round 6); then Claude's independent check (AUDIT section 15.2, decisions
+CD-1 to CD-22). Rounds 1-3 used Opus 5.5 high; Rounds 4-6 used Opus 5.5 max (Rama's decision; see point 5 below).
+
+3. RESULTS (AUDIT section 14)
+204 items, each disposed of once. 94 IDs: ISSUE 40, UNKNOWN / NOT ESTABLISHED 5, MATCH 47, not counted 2 (AS-21, a
+pointer to AE-21; AS-32, a records observation). "minor" 14, "latent" 21. KNOWN DEFECT given 0; considered and not
+given 25, of which 2 are contested readings (so the range is 0 to 2). Intent sources: IS-001 to IS-214, IC-001 to
+IC-028, RS-01 to RS-12.
+
+4. POINTS FOR YOUR REVIEW (AUDIT section 15.3)
+ 1. Two contested KNOWN DEFECT readings, none given: AE-16 (the 15:15 cut-off is checked once, before rate-limited
+    steps; CD-5) and AS-08 (i) (the rejection alert is sent before the broker cancel, against the docstring's
+    "Cancellation is first"; CD-7). Each record states both readings.
+ 2. AL-04 (i): the partial-fill alert omits the notifier's required "severity", so it raises TypeError every time and
+    is never sent. The writer gave a KNOWN DEFECT. Claude's check, like the AL check, gives none: (c) is not
+    established because the step needs a broker status "PARTIAL", which A04 records as not established (A04 MO-02
+    precedent; the A09 reading of (c)) (CD-10). The ISSUE stands.
+ 3. AL-M02 (CD-13): between the commit and the OPEN write, a 'PENDING' trade is counted by neither the state-store
+    floors nor the reservation term. This bears on A03 P-07, P-17, A09 RE-11, RE-28 and Open Issues Register A09-07
+    (OPEN). Should it go to Rama at step 8 as a handoff note to A03 and A09?
+ 4. Counting choices that change totals: AS-21 as a pointer (CD-1; MATCH 47); A04 CL-17's A10 side not counted as an
+    ISSUE (CD-8; it would make part AS 14); AE-36 counted as an ISSUE (CD-6; without it, 39); the "considered"
+    convention (CD-20; 25).
+ 5. Process (D-48): D-48 says a change to its method is brought to Rama and ChatGPT before it is applied. Rama decided
+    at 18:24 IST (read-back confirmed) to run Rounds 4-6 on Opus 5.5 max instead of high. Claude applied the change
+    without bringing it to you first. D-50 below records it.
+ 6. The plan's allocation wording: the approved plan said part AX holds all eleven D-49 items, but the manifest gave
+    A04 CG-02 to part AL. Claude found the discrepancy during Round 3, told Rama and corrected the AL writer. The counts
+    (AX 22, AL 38) were never affected.
+ 7. STUDY corrections for a later STUDY revision (AUDIT section 13), for example P5-S088's "(lock; ordered)" (AX-06)
+    and P2-S066's unstudied ORDER PLACED body (AS-11).
+ 8. The questions for Rama (AUDIT section 11) are drafts, not asked; they go to Rama at step 8 after this review.
+
+5. PROPOSED DECISION REGISTER ENTRY D-50 (for your review; recorded with the AUDIT commit on Rama's approval)
+ Title: D-50 — The A10 AUDIT method (the part plan, Revision 3) and Rama's change to the helper effort for Rounds 4 to 6
+ Date: 2026-12-09
+ Subject: How the A10 AUDIT was carried out, a clarification of D-48's working method for the AUDIT stage (as D-46 was
+   for A09), and one change to D-48's helper effort.
+ Exact decision: (1) The A10 AUDIT follows the A10 AUDIT part plan, Revision 3: four parts following the STUDY's parts
+   (AE: STUDY section 3, P1; AS: section 4, P2; AL: section 5, P3 and P3A; AX: sections 6 to 8, P5), with 204 items
+   (40 points for the AUDIT, 24 UNKNOWN items, 140 inherited items) each allocated to exactly one part before the
+   fieldwork; ten of the eleven D-49 "A11 pointers, explained" items are disposed of in part AX and A04 CG-02 in part
+   AL; six rounds of read-only helpers, at most two at a time (writers AE and AS; their checkers; writers AL and AX;
+   their checkers; an assembler; an assembly checker), each checker different from the writer it checks; then Claude's
+   independent check; intent-source completeness checked at three levels (writer, part checker, assembly checker),
+   environment variables by name only. (2) Helper effort: Rounds 1 to 3 on Claude Opus 5.5 at high effort, as D-48
+   and D-49 provide; Rounds 4 to 6 on Claude Opus 5.5 at max effort, by Rama's decision of 09-Dec-2026. The change was
+   applied on Rama's decision before ChatGPT had reviewed it, although D-48 provides that a change to its method is
+   brought to Rama and ChatGPT before it is applied; it is recorded here for ChatGPT's review.
+ Rationale: (1) Claude's AUDIT part plan, Revisions 1 to 3, after ChatGPT's reviews M-01 to M-04 of 09-Dec-2026
+   (intent-source completeness, checker independence, environment variables by key, the model under D-48 and D-49).
+   (2) Rama chose max effort for the checking, assembly and assembly-check rounds.
+ Evidence: the A10 AUDIT part plan, Revision 3, and its allocation manifest, and ChatGPT's reviews (not kept as files,
+   D-17); the A10 AUDIT, sections 1.5 and 15.2; its intent-sources evidence file.
+ Rama approval: (1) Rama's confirmation in the Claude chat on 09-Dec-2026 of the read-back approving the AUDIT part
+   plan, Revision 3, and its method: "Confirmed as written". (2) Rama's answer in the Claude chat on 09-Dec-2026 at
+   the Round 4 question, "Use Opus 5.5 max", and, at its read-back, "Max for Rounds 4, 5, 6".
+ Affected documents: the A10 AUDIT and its intent-sources evidence file; the Topic Completion Register, entry A10.
+   D-48 and D-49 are not otherwise changed.
+ Status: APPROVED. Recorded on Rama's approval of the AUDIT commit after ChatGPT's review of its exact diff.
+
+6. WHAT FOLLOWS
+If you pass the AUDIT: Claude prepares the AUDIT commit and its exact staged diff with SHA-256, covering
+ - the two files above;
+ - the Topic Completion Register, entry A10. The entry records the AUDIT stage and also records, as you asked, that
+   your step-5 review passed STUDY Revision 3 on 09-Dec-2026;
+ - the Decision Register, D-50 as reviewed.
+You then review the exact diff, and Rama gives one approval. After the push and its verification comes the Sources
+refresh, then step 8: the issues go to Rama in batches.
+
+If you find points, list them. Claude answers them in a revision of these files.

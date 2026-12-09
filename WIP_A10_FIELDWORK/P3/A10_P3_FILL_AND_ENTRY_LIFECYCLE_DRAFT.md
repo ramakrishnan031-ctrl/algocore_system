@@ -134,11 +134,128 @@ All line numbers at baseline 970aabf.
 
 ## 2. Partial fills (entry side)
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P3-S023 FACT (what reaches A10 while an entry is partly filled and still working): a broker PARTIAL status is handled by the
+  monitor's _handle_partial (MON:773-774; A04), which emits no OrderFilled ("No OrderFilled on PARTIAL -- only on COMPLETE (OM8)",
+  MON:979); the OSM transition to PARTIAL publishes OrderStatusChanged(status "PARTIAL"), which OrderPlacer._on_order_status_changed
+  ignores because PARTIAL is not in its terminal set (OP:1938-1940). INTERPRETATION: while an entry is partly filled and still
+  working, A10 records nothing: the trades row keeps its placement status ('PENDING', P2-S091), no capital is committed, no
+  record_entry_fill runs and no protective handoff occurs; only OrderManager's writer updates the orders row (status PARTIAL,
+  qty_filled, avg_fill_price; section 7). A10 acts only when the order reaches COMPLETE (section 4) or a terminal status with a
+  fill (this section).
+
+### 2.1 _on_order_partially_terminated (OP:1788-1912)
+- P3-S024 FACT (routing and idempotency): the handler pops the _fill_map entry for event.internal_order_id under the lock and returns
+  silently if absent (OP:1809-1815). If the popped entry's leg is not ENTRY it logs WARNING
+  "order_placer.partial_terminated_exit_leg_skipped" and returns (OP:1818-1829); the exit-leg entry has then been removed from
+  _fill_map by this pop (OP:1811). (Exit-leg consequence: A11 pointer.)
+- P3-S025 FACT: For an ENTRY leg it takes trade_id = fill_entry.trade_id, qty_filled = event.filled_qty, avg_price =
+  event.avg_fill_price (OP:1831-1833), logs WARNING "order_placer.partial_entry_terminated" with reason, qty_filled, qty_requested
+  (fill_entry.qty) and avg_fill_price (OP:1835-1845). No check is made that qty_filled > 0, that qty_filled <= fill_entry.qty, that
+  avg_price > 0 or that event.reason is one of the documented values (absent; OP:1831-1896). The publisher emits this event only when
+  entry.filled_qty > 0 (MON:1033; A04).
+- P3-S026 FACT (capital call, A09 owns the method): self._fm.commit_to_used(reservation_id=fill_entry.reservation_id,
+  actual_fill_price=avg_price, actual_qty=qty_filled) (OP:1849-1853). The CommitResult returned (capital/fund_manager.py:899, 980-985)
+  is not assigned or read (OP:1849). Any exception is caught, logged (log_exception + ERROR
+  "order_placer.partial_terminated_commit_failed" with trade_id and reservation_id) and swallowed (OP:1854-1862); the comment says
+  "commit_to_used has already fired hard_kill (BL-4)" (OP:1863). FACT (A09 contract as documented, call-site view only): commit_to_used
+  raises ValueError for an unknown reservation and re-raises any internal failure after calling kill_switch.hard_kill when a kill
+  switch is wired (capital/fund_manager.py:924-930, 986-1040). The handler continues to record_entry_fill and the protective handoff
+  after a commit failure (no return in OP:1854-1863).
+- P3-S027 FACT (trade row): self._om.record_entry_fill(trade_id, avg_fill_price=avg_price, qty_filled=qty_filled,
+  filled_at=event.filled_at or now_ist().isoformat()) (OP:1866-1872). Any exception is logged (ERROR
+  "order_placer.partial_terminated_record_fill_failed") and swallowed (OP:1873-1878). record_entry_fill writes status 'OPEN' (section
+  7); A10 writes no 'PARTIAL' trade status on this path although the trades CHECK allows it (core/schema.sql:158-161; A03 names only).
+  INTERPRETATION: after a partial termination the trade row shows status OPEN with qty_filled below qty_planned; qty_planned is not
+  changed by A10.
+- P3-S028 FACT (order of operations): pop -> log -> commit_to_used -> record_entry_fill -> protective handoff (section 5) -> alert. No
+  step's failure stops a later step, except that an exception raised by the protective-placement call is not caught in this handler
+  (OP:1880-1896 has no try), so it would skip the alert and propagate to EventBus.publish (P3-S022).
+- P3-S029 FACT (protocol branch): the protective handoff is made only if fill_entry.order_protocol == "LIMIT_TRIPLE" or
+  "CO_PLUS_TGT" (OP:1881, 1889). There is no else branch: for any other order_protocol value no protective call is made and nothing
+  is logged about it (absent; OP:1880-1896). fill_entry.order_protocol is place()'s local default protocol (P2-S061), which is not
+  validated against the known names (P1-S039).
+- P3-S030 FACT (alert): if self._notifier is not None, the handler calls self._notifier.send(title=..., body=..., source_module=...)
+  without a severity argument (OP:1899-1910); the body text states "SL placed for <qty_filled> shares | unfilled portion cancelled"
+  (OP:1904) regardless of the outcome of the protective handoff and of the event reason. TelegramNotifier.send declares severity as its
+  first required parameter (alerts/telegram_notifier.py:348-356), and main.py passes a TelegramNotifier (main.py:2628, 3078).
+  INTERPRETATION (Python call semantics): with the baseline notifier this call raises TypeError, which the handler catches and logs at
+  ERROR "order_placer: partial_fill notifier.send failed" (OP:1911-1912), so the PARTIAL FILL alert is not delivered. Runtime
+  occurrence: UNKNOWN / NOT ESTABLISHED (no logs read).
+- P3-S031 FACT (orders row on this path): the monitor then publishes OrderStatusChanged for the terminal transition (MON:1063-1064);
+  OrderManager writes the orders row (status CANCELLED / FAILED / EXPIRED, qty_filled, avg_fill_price; section 7);
+  OrderPlacer._on_order_status_changed finds the _fill_map entry already popped and returns (OP:1943-1946). The docstring states this
+  ordering as the idempotency design (OP:1806-1807; MON:1026-1029).
+- P3-S032 FACT (docstring vs code): the docstring says exit placement "uses the retry mechanism from FIX-012: retry up to 4 times with
+  backoff; on final failure, trigger soft_kill (not hard_kill)" (OP:1802-1804). No retry or soft_kill call exists in the handler body
+  (OP:1809-1912); whatever happens inside _place_limit_triple_exits / _place_co_tgt_exit is A11's subject. Intent source vs code: for
+  the AUDIT (no conclusion here about the A11 methods).
 
 ## 3. Status changes (entry side)
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 3.1 _on_order_status_changed (OP:1914-2087)
+- P3-S033 FACT (filter): status = (event.status or "").upper(); the handler returns at once unless status is CANCELLED, REJECTED,
+  FAILED or EXPIRED (OP:1938-1940). OPEN, SUBMITTED, TRIGGER_PENDING, PARTIAL, COMPLETE and any other value are ignored by A10.
+  It then pops the _fill_map entry for event.internal_order_id under the lock and returns silently if absent (OP:1942-1946); a non-ENTRY
+  leg is logged (WARNING "order_placer.terminal_status_exit_leg_skipped") and skipped after having been popped (OP:1948-1959; A11
+  pointer for the exit-leg consequence).
+- P3-S034 FACT (what the live publisher sends): the monitor maps a broker "REJECTED" status to the OSM state "FAILED"
+  (MON:782-783) and the OSM has no REJECTED state (broker/order_state_machine.py:9-10, OSM1 list of nine states); OrderStatusChanged
+  carries the OSM state (MON:1334-1338). INTERPRETATION: from the live monitor, A10 receives a broker rejection as status "FAILED"; the
+  "REJECTED" value in A10's filter (OP:1939) and alert condition (OP:1975) is not produced by the monitor at the baseline (it can be
+  produced only by another publisher, none found in non-test code, P3-S009).
+- P3-S035 FACT (zero-fill path, event.qty_filled <= 0; OP:1963-2015): (1) log WARNING "order_placer.entry_cancelled_zero_fill" with
+  trade_id, status, qty_requested, reservation_id (OP:1964-1973); (2) if a notifier is set and status is FAILED or REJECTED: send
+  severity "WARNING", title "[<mode>] ORDER REJECTED — <symbol>", body with status, trade_id and the first 200 characters of
+  event.rejection_reason or the status; exception logged at ERROR and swallowed (OP:1975-1989); no alert is sent for CANCELLED or
+  EXPIRED on this path; (3) self._fm.release(reservation_id=fill_entry.reservation_id, reason=f"entry_{status.lower()}_zero_fill")
+  (OP:1990-1994); its boolean return (True released / False not found, capital/fund_manager.py:637-647) is not read; any exception is
+  logged (ERROR "order_placer.zero_fill_release_failed") and swallowed (OP:1995-2003); (4) self._om.update_trade_status(trade_id,
+  status="FAILED") (OP:2004-2008); any exception logged (ERROR "order_placer.zero_fill_mark_failed_error") and swallowed
+  (OP:2009-2014); (5) return (OP:2015).
+- P3-S036 FACT: The trade status written on the zero-fill path is "FAILED" for every terminal status, including a CANCELLED entry that
+  the system itself cancelled (for example a monitor timeout cancel, section 6). The trades CHECK allows 'CANCELLED' and 'REJECTED*'
+  (core/schema.sql:158-161); A10 writes neither on this path. INTERPRETATION: the trade row does not distinguish a broker rejection
+  from a cancel or an expiry; the distinction survives only in the orders row status written by OrderManager (section 7) and in logs.
+- P3-S037 FACT (no orders-row write by OrderPlacer): the handler writes no orders row; the orders row's terminal status is written by
+  OrderManager's own OrderStatusChanged subscriber (P3-S012; section 7). Neither handler checks the other's outcome.
+- P3-S038 FACT (fallback partial path, event.qty_filled > 0; OP:2017-2087): the comment says this is a fallback for tests that publish
+  OrderStatusChanged directly and "Edge cases where OrderPartiallyTerminated wasn't emitted" (OP:2017-2022). Steps: avg_price =
+  float(event.avg_fill_price or 0.0) (OP:2024); WARNING "order_placer.partial_entry_terminated_via_status_changed" (OP:2025-2036);
+  commit_to_used(reservation_id, actual_fill_price=avg_price, actual_qty=event.qty_filled) with result unread and exceptions logged
+  (ERROR "order_placer.partial_commit_failed") and swallowed (OP:2039-2053); record_entry_fill(trade_id, avg_price, event.qty_filled,
+  filled_at=now_ist().isoformat()) with exceptions logged (ERROR "order_placer.partial_record_fill_failed") and swallowed
+  (OP:2056-2068); protective handoff for LIMIT_TRIPLE / CO_PLUS_TGT with reason f"partial_terminated_{status.lower()}_fallback"
+  (OP:2071-2086; section 5); return (OP:2087).
+- P3-S039 FACT (differences between the fallback and the primary partial handler): the fallback (a) uses avg_fill_price 0.0 when the
+  event carries None, and passes it to commit_to_used, record_entry_fill and the protective call (OP:2024, 2042, 2058, 2076, 2084); the
+  monitor sends None when its average is not > 0 (MON:1324-1326); (b) uses now_ist() as filled_at, not an event time (OP:2061;
+  OrderStatusChanged has no filled_at field, EV:196-219); (c) sends no alert; (d) has no else branch for an unknown protocol, like the
+  primary handler. INTERPRETATION: with the live monitor, which publishes OrderPartiallyTerminated before the terminal
+  OrderStatusChanged (P3-S011), this fallback is reached only if the partial-terminated event was not published or its handler did not
+  pop the entry first; whether that occurred: UNKNOWN / NOT ESTABLISHED.
+- P3-S040 FACT (exceptions): the zero-fill path catches every step's exception. The fallback path does not wrap the protective calls
+  (OP:2071-2086), so their exceptions propagate to EventBus.publish (P3-S022).
+
+### 3.2 Per-status summary (entry leg; A10 representation)
+- P3-S041 FACT (table; "trade" = trades.status written by A10; "orders" = written by OrderManager's subscriber, section 7; "fill map"
+  = OrderPlacer._fill_map):
+  | Broker/monitor state (as published) | A10 handler action | trade | capital (A09 call) | fill map | orders row |
+  | SUBMITTED / OPEN / TRIGGER_PENDING | none (filtered, OP:1939) | unchanged (PENDING) | reservation held | entry kept | status updated |
+  | PARTIAL (working) | none (filtered) | unchanged (PENDING) | held | kept | PARTIAL, qty, avg |
+  | COMPLETE -> OrderFilled | _handle_entry_fill (section 4) | OPEN via record_entry_fill | commit_to_used | popped | COMPLETE, filled_at |
+  | CANCELLED/FAILED/EXPIRED, filled > 0 | _on_order_partially_terminated (2.1) | OPEN (qty_filled < planned) | commit_to_used | popped | terminal status, qty, avg |
+  | CANCELLED/FAILED/EXPIRED, filled 0 | zero-fill path (3.1) | FAILED | release | popped | terminal status |
+  | REJECTED (not sent by the live monitor) | as FAILED/CANCELLED (3.1) | FAILED | release | popped | write fails (P3-S062) |
+  | event with no fill-map entry | dropped silently | unchanged | unchanged | — | written if the row exists |
+- P3-S042 FACT (source of truth at each stage, as the code shows): the monitor's OSM is described as the authority for order state
+  ("OSM is authoritative", MON:1309-1310; "Single source of truth", broker/order_state_machine.py:4-5; A04). A10's routing truth is the
+  in-memory _fill_map (P3-S020); A10's durable entry state is the trades row status; the orders row is a snapshot written from events
+  (section 7). No A10 code reads the orders row or the broker to decide an entry-stage transition in OP:1767-2239 (absent); the
+  handlers trust the event fields. Reconciliation against the broker is A12's.
 
 ## 4. Full entry fill
 

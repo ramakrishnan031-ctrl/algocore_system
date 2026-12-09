@@ -686,14 +686,91 @@ side. Candidates were taken from the 83 IDs of P1-S106 (P1 section 7.3).
   PR-09 (P2), PR-10, PR-11, CG-02, CG-05, CG-06, CG-07, CG-12; A05 LF-13, LF-17, IN-06, IN-07, IR-01, DC-08, DC-09, XC-06; A06 WA-06,
   WA-07, PQ-02, EV-07; A07 RP-16, XS-17; A09 PD-02, PD-05, PS-01, PS-06, RE-03 (P2), RE-07, RE-10, RE-12, RE-28, FL-09, FL-10, FL-11,
   FL-16, FL-27, LR-07 (P2), GA-02. This is a writer's scoping note, not a determination.
-- P3-S110 FACT (count check of 11.2 against P1-S106): 11.2 maps 24 IDs from P1-S106 (M-08, P-06, P-09, R-01, R-04, R-06, R-14, MO-02,
-  MO-03, MO-04, MO-11, MO-12, MO-13, MO-14, MO-26, CS-10 is not among them; CS-08 is a P1-mapped ID; IN-02, VO-12, FL-02, FL-06, FL-07,
-  LR-05, PD-06, PD-07) plus the P1-mapped IDs CS-08, PD-10, C36a, K-28, T-14, XS-19 for the handler side. P5 verifies the totals.
+- P3-S110 FACT (count check against P1-S106's 83 IDs): 11.2 maps 23 of them (A01 M-08; A03 P-06, P-09, R-01, R-04, R-06, R-14; A04
+  MO-02, MO-03, MO-04, MO-11, MO-12, MO-13, MO-14, MO-26; A05 IN-02; A08 VO-12; A09 FL-02, FL-06, FL-07, LR-05, PD-06, PD-07) and P3-S109
+  lists the other 60 (A01 4, A03 4, A04 22, A05 8, A06 4, A07 2, A09 16); 23 + 60 = 83. 11.2 also adds the handler side of six IDs that
+  P1 mapped (A04 CS-08, A09 PD-10, A01 C36a, A02 K-28, A02 T-14, A07 XS-19). P5 verifies the complete map of 140.
 
 ## 12. UNKNOWNs and points for the AUDIT
 
-STATUS: IN PROGRESS
+STATUS: DONE (no ISSUE / MATCH classification)
+
+### 12.1 UNKNOWN / NOT ESTABLISHED
+- P3-S111 UNKNOWN / NOT ESTABLISHED: every runtime question in this part: how many entries were partly filled, cancelled by each B1
+  route, rejected, or filled; whether any event was dropped for lack of a fill-map entry (no log exists for that case, P3-S021); whether
+  any commit_to_used failure, hard_kill, record_entry_fill failure or protective-handoff exception occurred; whether the fallback partial
+  path (P3-S038) ever ran; whether the PARTIAL FILL alert ever reached the notifier (P3-S030). No database, log, broker or VM evidence was
+  read.
+- P3-S112 UNKNOWN / NOT ESTABLISHED: the real thread interleaving of event deliveries (poll thread, shutdown thread; P3-S043, P3-S068)
+  and whether two deliveries for one order ever overlapped.
+- P3-S113 UNKNOWN / NOT ESTABLISHED: whether broker-reported fill quantity/price ever differed from what the monitor published (fallback to
+  requested qty / expected price, P3-S011; stale cancel-time figures, P3-S064; stale COMPLETE snapshot, P3-S103).
+- P3-S114 UNKNOWN / NOT ESTABLISHED: production-effective configuration (smart_tgt, monitor timeouts, min_pending_rr) and the protocol in
+  effect (P3-S100, P3-S101).
+
+### 12.2 Points for the AUDIT (facts to compare with intent; not findings)
+- P3-S115 OPEN QUESTION: idempotency claims vs code: the docstrings say the three handlers "cannot double-process" (OP:1806-1807,
+  1935-1936), but _on_order_filled does a get and _handle_entry_fill pops in a later lock section (P3-S043); duplicate prevention for
+  OrderFilled therefore rests on the monitor's OSM (A04). Compare with OP8 ("must be thread-safe", OP:1772) and with FL-06's second-commit
+  hard_kill (P3-S045).
+- P3-S116 OPEN QUESTION: post-restart entry events are dropped silently (P3-S019, P3-S096): the rehydrate docstring explains the choice
+  for capital (P3-S018), but no A10 code records, alerts or hands off such an event; compare with the intent sources that the reconciler
+  is the backstop (OP:2094-2096; MON:395-398) — A12 subject for the remedy side.
+- P3-S117 OPEN QUESTION: events with no fill-map entry are dropped without a log (P3-S021, P3-S091).
+- P3-S118 OPEN QUESTION: trade status vocabulary at the entry stage: A10 writes FAILED for every zero-fill termination (rejection, cancel,
+  expiry, system cancels; P3-S036, P3-S063) and OPEN for a partial termination (P3-S027), although the trades CHECK offers CANCELLED,
+  REJECTED* and PARTIAL; the trade stays PENDING while the entry is working or partly filled (P3-S023, P3-S041).
+- P3-S119 OPEN QUESTION: failure continuation: after a commit_to_used failure (which fires hard_kill per A09's contract) the handlers still
+  record the fill, hand off to protection and register managers (P3-S026, P3-S044); after a record_entry_fill failure they still hand off
+  (P3-S057). Compare with OP-NS2 ("commit-first so capital accounting matches broker truth even if exits placement raises", OP:121-124)
+  and the BL-4 comment (OP:2129-2135). How hard_kill interacts with the subsequent protective placement is A13/A11's subject.
+- P3-S120 OPEN QUESTION: the R5 cancel-failure path makes A10 release the reservation, mark the trade FAILED and send "ORDER REJECTED ...
+  Broker rejected entry order after placement" for an order whose cancel failed and which may still be live (P3-S065).
+- P3-S121 OPEN QUESTION: R3/R4 cancel failure leaves a stale fill-map entry, a held reservation, a PENDING trade and an unprotected partial
+  position with no further A10 event (P3-S066).
+- P3-S122 OPEN QUESTION: the PARTIAL FILL alert call omits the required severity argument (P3-S030) and its body asserts "SL placed" and
+  "unfilled portion cancelled" independent of outcome.
+- P3-S123 OPEN QUESTION: unknown order_protocol values get no protective handoff and no log on all three paths (P3-S029, P3-S060).
+- P3-S124 OPEN QUESTION: the breakeven registration is unreachable twice over (P3-S050) and the smart-target registration ignores
+  smart_tgt.enabled while the schema and YAML comments say OrderPlacer skips it when disabled (P3-S051, P3-S100(b)); at the baseline
+  protocol neither runs (P3-S052).
+- P3-S125 OPEN QUESTION: orders row vs trades row on fills: the orders row can be COMPLETE with qty_filled 0 / NULL price while the trades
+  row records the fill (P3-S103); update_order_status overwrites figures without a status guard (P3-S075); orders CHECK lacks REJECTED
+  while A10 expects it (P3-S073, P3-S034).
+- P3-S126 OPEN QUESTION: record_entry_fill has no status guard (OPEN from any non-terminal status, including UNKNOWN_IN_FLIGHT and EXITING)
+  and its OMgr4 "one transaction" text vs the second latency transaction (P3-S077, P3-S078); latency measures local persistence to local
+  detection (P3-S079).
+- P3-S127 OPEN QUESTION: stale or conflicting intent texts met in this part: the FIX-068 queue comment (internal_order_ids; "3 cycles
+  (45s)", P3-S013); the FIX-028 docstring's "retry up to 4 times ... soft_kill" (P3-S032); the leg-taxonomy EOD note (P3-S003); the
+  rehydrate docstring's "broker-order-id-keyed _fill_map" while in-session keys are internal ids (OP:779-780 vs OP:1588-1607); the EOD
+  marker comment's capital-release expectation (P3-S107).
+- P3-S128 OPEN QUESTION: the fallback partial path passes avg_fill_price 0.0 into commit, record and the protective call when the event
+  carries None (P3-S039), and every cancel-time partial figure is the monitor's last poll (P3-S064).
 
 ## 13. Boundary pointers (A04, A09, A11, A12, A13)
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P3-S129 FACT (A04): broker/order_monitor.py publishers MON:1000, 1038, 1334; status mapping MON:770-790; cancel routes MON:554, 831, 922,
+  960, 1107, 1192; rehydrate_from_store MON:386-480 and _cleanup_orphaned_pending_trades MON:340-385; _fire_orphan MON:871-875; poll-cycle
+  exception handling MON:623-630; OSM broker/order_state_machine.py. Only their interface and entry-side consequences are recorded here.
+  The paper-synthesis OrderFilled at broker/zerodha_adapter.py:2394 is outside the live-only scope (pointer).
+- P3-S130 FACT (A09): call sites only: FundManager.commit_to_used at OP:1849, 2040, 2118 (inputs reservation_id, fill price, fill qty;
+  result unread; exceptions swallowed); FundManager.release at OP:1991 (inputs reservation_id, reason f"entry_{status}_zero_fill"; bool
+  unread); fund_manager.rehydrate_from_open_trades (main.py:2815) and commit_adopted_entry (capital/fund_manager.py:1052) as recovery
+  pointers. A09 owns their semantics; no formula is re-audited. The fill-time calc_tgt_price and clamp_exit_into_band calls are EXCLUDED
+  (P3-S093).
+- P3-S131 FACT (A11, pointers only): _place_limit_triple_exits (OP:2825) and _place_co_tgt_exit (OP:3128) and everything they call;
+  _handle_exit_fill (OP:2275, routed at OP:1786); exit-leg skips in the partial and status handlers (OP:1818-1829, 1948-1959) and their
+  consequence for exit legs; BreakevenManager.register_trade and SmartTgtManager.register_trade internals (orders/breakeven_manager.py:116,
+  orders/smart_tgt_manager.py:237); OrderManager.record_exits_verification and close_trade; retry_tgt_for_trade, _verify_exits_placed and
+  _cancel_oco_siblings as get_orders_for_trade callers (P3-S083).
+- P3-S132 FACT (A12, pointers only): orders/order_reconciler.py:4179 (timeout-queue read) and :4593 (update_order_status caller); the
+  reconciler's in-flight/tag-correlation recovery of PENDING / UNKNOWN_IN_FLIGHT entries (MON:351-357; capital/fund_manager.py:1042-1050);
+  eod_squareoff pending-entry cancels and the EOD CO-cancel marker row (orders/eod_squareoff.py:1209-1232).
+- P3-S133 FACT (A13, pointers only): kill_switch.hard_kill fired inside commit_to_used on failure (capital/fund_manager.py:1020-1034), as
+  relied on by the A10 comments (OP:1863, 2129-2135); soft_kill via the monitor's on_orphan and on_force_close callbacks (main.py:694-701,
+  825-829). A10's handlers make no kill-switch call and check no kill-switch state (P3-S054).
+- P3-S134 FACT (A01/A03): EventBus semantics (EV:241-345) and main.py wiring/startup order (main.py:2973-2979, 3046-3087, 3952-3976) are
+  recorded as interfaces only; schema names and constraints (core/schema.sql:158-161, 291-300, 343-346) and the rehydration query
+  (SS:1041-1078) are A03's.

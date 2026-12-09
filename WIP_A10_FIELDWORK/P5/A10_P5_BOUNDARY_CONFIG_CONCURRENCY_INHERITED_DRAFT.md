@@ -582,10 +582,120 @@ below the Q1 (b) handoff, where A10 records the pointer only. Column "P5 A10-sid
   A10 in another field. They stay under their originating topics, unchanged; this part neither reads them as A10 items nor maps them.
 
 ## 7. A10 leads of direction section 5
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Direction Revision 1 section 5, lines 298-302 list four A10-specific leads. Each is answered below by pointing to where the A10-side
+code facts are recorded; runtime answers stay UNKNOWN / NOT ESTABLISHED. Nothing here resolves an earlier topic's item.
+
+- P5-S058 FACT (lead 1, A01: whether place() can decline an entry without raising, and which exceptions the placer lets through):
+  answered as code facts in P1-S001, P1-S002, P1-S113 (place() declines only by raising; eight placer-side declines raise
+  OrderRejectedError) and P2-S054, P2-S067, P2-M04 (no non-raising decline route; the submission loop catches exactly
+  OrderRejectedError, BrokerRateLimit429Error, BrokerTimeoutError and BrokerError; ValueError and RateLimitAbortedError, and exceptions
+  from the kill-switch check and invalidate_margin_cache, leave place() without failure handling). The production/runtime part remains
+  open (UNKNOWN / NOT ESTABLISHED; P1-S111, P2-S120).
+- P5-S059 FACT (lead 2, A02: order_protocol has no non-test strategy-attribute reader; a trailing_sl_* guard may be unreachable):
+  order_protocol: answered in P1-S055, P1-S099, P2-S016 to P2-S021, P2-S110 (no reader; every entry uses the OrderPlacer default
+  "LIMIT_TRIPLE"; no caller passes a protocol). trailing_sl_*: answered in P5-S024 (the BreakevenManager registration in
+  _handle_entry_fill needs breakeven_manager, which main.py does not pass, and fill_entry.strategy_obj, which _FillEntry's __slots__ do
+  not include and no code sets; the guard cannot be satisfied on the baseline code and wiring). The handler sequence itself is P3's; the
+  BreakevenManager is A11's. Runtime: UNKNOWN / NOT ESTABLISHED.
+- P5-S060 FACT (lead 3, A09: A10 owns the fill-time target formula, the post-fill clamp_exit_into_band use, the price-drift top-up
+  trigger and the commit/release calls on fill events; verify from the A10 code and keep A09's method ownership): the price-drift
+  top-up trigger is answered in P1-S072 to P1-S074 (P1 section 4.14; P1 CHECK D6 line-by-line order). The fill-time target formula
+  (calc_tgt_price at OP:2872, OP:3166, OP:3565, OP:2715) and the post-fill clamp_exit_into_band use (LIM:324, LIM:346, LIM:560): EXCLUDED
+  (P3 carve-out addendum), per plan section 3a. The commit/release calls on fill events: P3 (in progress at the time of writing; P3
+  draft not read by this part). The placement-failure release calls (not fill events) are in P1-S014, P1 CHECK D1, P2-S069, P2-S072.
+  Remains open in this part until the P3 draft and the carve-out addendum exist.
+- P5-S061 FACT (lead 4, A09's 19 UNKNOWN / NOT ESTABLISHED items and 66 OPEN entries carried forward): this part resolves none of them
+  and changes no status; the A09 items handed to A10 keep their rows in section 6 with their original classification and treatment.
+- P5-S062 FACT (the Open Issues Register entries that name A10, direction lines 294-297): not A10 items; stay under their topics
+  (P5-S057).
 
 ## 8. Intent sources for the AUDIT (question 24)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Inventory only; no comparison with the code is made here. Every source is an intent statement (HISTORICAL where dated), not proof of
+behaviour. Legacy paths are in trading-system-prod-snapshot at 970aabf; project records in algocore_system at ac94171.
+
+### 8.1 Earlier approved records and Rama's recorded intent
+- P5-S063 FACT: Decision Register D-48 (A10 handoff list, boundaries B1 and B2, helper-pair method) and D-44 P4 (A09 keeps
+  clamp_exit_into_band's math and contract; A10 keeps the post-fill use and sequence) (doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/
+  DECISION_REGISTER_2026-11-04.md; copy at /home/claude/a10_fieldwork/DECISION_REGISTER_AT_ac94171.md). Rama's Q1 (b) decision and the
+  section 3a carve-out of 09-Dec-2026 (plan Revision 2, sections 3 and 3a; to be recorded with the STUDY commit). Master System
+  Investigation Index entries A10, A11, A12 (MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L134-159). The approved A01-A09 RECONCILED
+  TOPIC RECORDS and AUDITs, whose A10 handoffs are mapped in section 6 (their item texts state what the owner expects A10 to establish,
+  for example A03 Q-24 / R-14 "A10 (multiplicity)", A04 CG-06 "A10 (the normal path's derivation and default)", A05 IN-07).
+
+### 8.2 Legacy design documents and decision files
+- P5-S064 FACT: docs/locked_decisions.yaml: P8_P13 "Order architecture: CO + LIMIT TGT with fallback", order_protocol per strategy YAML
+  with CO_PLUS_TGT default (L304-315); P11b "Entry order fill timeout" (L325-331: cancel and FAILED on timeout; "On partial fill at
+  timeout: force-exit the filled portion"); OP-LM1 kill-switch last-mile check (L626), OP-LM2 reservation release on every placement
+  failure path (L648), OP-LM3 empty broker_order_id treated as placement failure (L676), with the superseded LIMIT_TRIPLE SL/TGT scope
+  note (L669-675) and the per-protocol failure table (L683-687); RC18 "G5b order placement via adapter.place_order(); no order_placer
+  import" (L2374-2383, A12 side).
+- P5-S065 FACT: docs/web_claude/01_module_instructions/module_21_order_placer.txt (212 lines; OP1-OP15: purpose, constructor, API,
+  last-mile kill switch, ordered pipeline "(lock; ordered)" at L54, broker response validation, entry order timeout, idempotency at
+  L90, order row schema, trade id generation, event publication). Related module instructions: module_14_order_monitor.txt,
+  module_15_fund_manager.txt, module_25_order_reconciler.txt, module_32_smart_tgt_manager.txt (other topics; cited for interfaces only).
+- P5-S066 FACT: docs/design/a2_timeout_retry_design_02jul2026.md (timeout / retry design) and docs/design/
+  terminal_state_write_guard_design_07jul2026.md (the terminal-status guard the OP:1330-1332 comment relies on, P1-M02);
+  docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md (entry engine gap map, cited by docs/SYSTEM_MAP.md L274); docs/02_strategy_yaml_guide.md L15 and
+  L124 (order_protocol "Order placement method", example CO_PLUS_TGT); docs/CONFIG_GUIDE.md L302 and L601 (order_protocol);
+  docs/MASTER_PENDING_28-Jul-2026.txt L464 (protocol default cited at ":949", P2 CHECK D8); docs/SYSTEM_MAP.md L485 (orders/ package
+  description).
+- P5-S067 FACT: config/expected_managers.yaml entries naming A10 code: L61 (signal_processor dispatch to order_placer.place()), L83-95
+  (order_placer; LimitTripleProtocol effect point, "a LIMIT_TRIPLE entry sequence executed"), L190 (CoPlusTgt "starved — protocol never
+  assigned (order_placer.py:949 unconditional default, X6)"), L199-204 (CoPlusTgtProtocol), L218 (tick feed "ENFORCES IA-P1-06
+  (order_placer.py:3393 latent caller)", A11 pointer), L314 (_emergency_market_exit, A11 pointer). Line numbers inside these texts are
+  HISTORICAL and differ from the baseline (P2 CHECK D8).
+- P5-S068 FACT: legacy audit records that discuss A10 code (largest by mention count of order_placer/OrderPlacer, git grep -c, docs/
+  only): docs/web_claude/03_audit_responses/trading_system_v2_audit_report.md (60), docs/SYSTEM_MAP.md (48), docs/audit/audit_05jul2026.md
+  (46), docs/audit/integrity_audit_2026.md (26), docs/locked_decisions.yaml (14), docs/web_claude/01_module_instructions/
+  module_30_signal_processor_wiring.txt (13), docs/audit/secondary_filtration_execution_pipeline_audit.md (12),
+  docs/audit/effect_verification_contract_01aug2026.md (11), docs/design/terminal_state_write_guard_design_07jul2026.md (11),
+  docs/audit/system_security_audit_02jul2026.md (11), docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md (10, A11 side). Not
+  read in full by this part; inventory only.
+- P5-S069 FACT: the project's own copies of the legacy technical records: doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/
+  00_EXISTING_LEGACY_TECHNICAL_RECORDS/ (01_SYSTEM_OVERVIEW.md, 02_REPOSITORY_AND_FILE_MAP.md, 03_STARTUP_RUNTIME_AND_SCHEDULER.md,
+  03A_CRON_REGISTRY_TABLE.md, LEGACY_SYSTEM_MANUAL_INDEX.md) in algocore_system; not read for A10 content by this part.
+
+### 8.3 Configuration files (intent as committed)
+- P5-S070 FACT: config/system_config.yaml keys and comments for the A10 consumer side (P5-S023): entry_gate L648-706 (including the
+  comment at L650-654 on max_entry_slippage_pct and slippage_control being "TWO DIFFERENT, complementary guards"), smart_tgt L641-646
+  ("master switch; if false, OrderPlacer skips SmartTgt wiring", L642), capital L204-206, risk L323-325, slippage_bands L712-718,
+  mis_filter L170-181, delivery_enabled L155; config/broker_limits.yaml L38 ("BL-19: OrderPlacer retry cap for 429-only failures");
+  config/strategies/*.yaml order_protocol lines (13 CO_PLUS_TGT, 3 LIMIT_TRIPLE, P1-S099); strategies/schema.py L60, L105-108,
+  L161-166; core/config_loader.py comments at L1687 ("if False, OrderPlacer skips register_trade") and L1793.
+
+### 8.4 Module docstrings and in-code rule labels (A10 files)
+- P5-S071 FACT: orders/order_placer.py module docstring L1-214: OP1-OP11 (L12-36), OP-LM1-3 (L38-47), OP-BL8a-f (L55-88), OP-BL19a-d
+  (L89-115), OP-NS1-5 (L116-157), OP-AR1-2 (L163-175), OP-EF2a-d (L176-206), "What This Module Does NOT Do" (L208-213); the leg routing
+  comment block (L396-404); _PROTOCOL_TO_PRODUCT comment (L420-423); constructor comments (for example OP:631-632 "IC8 tick rounding",
+  OP:654-657 timeout queue "order_reconciler polls these", OP:690-692 synchronous subscription); method docstrings of place() (OP:871-900),
+  the handlers (OP:1768-1773, OP:1789-1807, OP:1915-1930, OP:2090-2097), rehydrate_fill_map (OP:774-801), get_timeout_recovery_trades /
+  remove_from_timeout_recovery (OP:758-769), _handle_placement_failure (OP:4392-4420), _persist_entry_orders (OP:4638-4655).
+- P5-S072 FACT: orders/order_manager.py OMgr1-OMgr11 (L10-40) and the exit_reason taxonomy comment (L86-92); orders/order_protocol_co.py
+  OPC1-OPC7 (L26-40) and the class docstring "(P8/P13 default)" (L69-76); orders/order_protocol_limit.py OPL1-OPL7 (L29-48) and the class
+  docstring "(P8/P13 fallback)" (L144-151); orders/entry_engine.py EE1-EE5 (L11-22); orders/full_entry_engine.py FEE1-FEE5 (L11-24) and the
+  place_deferred_exits docstring (FEE:122-145).
+- P5-S073 FACT (intent texts in other files that describe A10 behaviour): core/events.py L255-257 (async dispatch "e.g.
+  OrderPlacer._on_order_filled"), broker/order_monitor.py L1027-1032 (FIX-028 event order) and L340-356 / L398-404 (orphaned-PENDING:
+  detect-only text against the rehydrate docstring's "must be marked FAILED with capital released"; A04's texts), capital/kill_switch.py
+  L245 (docstring usage example `on_hard_kill_cancel_fn=order_placer.cancel_all_open`; OrderPlacer defines no cancel_all_open, grep),
+  orders/breakeven_manager.py L395-397 ("main.py never constructs a BreakevenManager"), capital/position_sizer.py L296 and L490 (FIX-066:
+  "order_placer places at entry_price * (1 + entry_offset_pct)"), core/state_store.py L1052-1055 and L1083-1093 (rehydration and orphan
+  query docstrings).
+
+### 8.5 Alert and log texts (A10 files; wording as intent of what the operator is told)
+- P5-S074 FACT: notifier titles in orders/order_placer.py: "Sector data-quality: high UNKNOWN rate" (OP:752), "SLIPPAGE GUARD — <symbol>"
+  (OP:1176), "✅ ORDER PLACED — <symbol>" (OP:1758; body builder OP:844-869), "PARTIAL FILL -- <symbol>" with body "SL placed for <qty>
+  shares | unfilled portion cancelled" (OP:1902-1907), "ORDER REJECTED — <symbol>" on the zero-fill status path (OP:1980) and in
+  _handle_placement_failure with fallback "unknown" (OP:4429), "LOW LIQUIDITY -- <symbol>" (OP:4112, 4138); A11-side titles
+  "EMERGENCY EXIT -- <symbol>" (OP:4013) and "EXIT CHECK — <symbol>" (OP:4374). Log event names used as intent markers include
+  "order_placer.rehydrate_fill_map" (OP:836), "order_placer.timeout_status_update_failed" (OP:1453), "EF2_TRACK_FAILURE_CLEANUP" (OP-EF2a,
+  OP:185), "order_placer.record_fill_failed" (OP:2148). No alert title exists in order_manager.py, the protocol files or the engines.
+- P5-S075 FACT (tests as documents, not run): the legacy tests that exercise A10 code are evidence of the tested claim only (Master
+  System Investigation Index L231). This part did not inventory them; P1-P3 cite individual tests where used.
 
 ## 9. UNKNOWNs and points for the AUDIT
 STATUS: IN PROGRESS

@@ -30,7 +30,7 @@ All line numbers at baseline 970aabf.
   (OP:394-405).
 - P3-S004 FACT: Populating sites for the ENTRY leg: place() OP:1588-1607 (P2-S060; the key is result.entry_internal_id, i.e.
   PlacedOrder.internal_order_id returned through the protocol; the stored order_protocol is place()'s local value, P2-S061;
-  tgt_risk_reward is `tgt_risk_reward or 0.0`). rehydrate_fill_map (OP:824-832) creates only SL/TGT/EOD rows (P3-S011). The SL/TGT
+  tgt_risk_reward is `tgt_risk_reward or 0.0`). rehydrate_fill_map (OP:824-832) creates only SL/TGT/EOD rows (P3-S017). The SL/TGT
   rows created by place() at OP:1623-1675 are not reached at the baseline (P2-S063); exit-leg rows created by the exit methods are
   A11's (pointer).
 - P3-S005 FACT (field use by the A10 entry-side handlers, OP:1767-2239): trade_id (every handler), reservation_id (commit_to_used

@@ -413,7 +413,173 @@ is UNKNOWN / NOT ESTABLISHED. A03 owns the queries, A04 the monitor rehydration,
   start-up order.
 
 ## 6. Inherited-item map (140 items, direction Revision 1 section 5)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Rules (direction Revision 1 section 5): every item keeps its original owner topic, ID, classification, status and treatment; nothing
+here reclassifies, reopens or transfers an item, and no approved record or register entry is changed. The map records only where
+A10's side of each item is held. Sources: the item list and order of direction Revision 1 section 5 (lines 136-292), parsed together
+with /home/claude/a10_fieldwork/opening/handoffs.json (the extraction made at the A10 opening from the A10 owner rows of the approved
+A01-A09 RECONCILED TOPIC RECORDS and the Audit Findings Register at algocore_system ac94171); the owners' AUDIT item blocks (Owner
+fields and A10 mentions) for the 64 items that P1 and P2 did not map; P1 section 7.2 with P1 CHECK section C (three corrections:
+PS-09, B-36, EV-05); P2 section 10 with P2 CHECK section C (two added mappings: C36a, ET-01; four suggestions: P-06, R-04, RL-16,
+RD-01, taken up below).
+
+Column "A10 part": P1, P2, P3, P5 or "P3 carve-out addendum" (plan section 3a); "(A11 pointer)" marks items whose A10-file code lies
+below the Q1 (b) handoff, where A10 records the pointer only. Column "P5 A10-side facts" is filled only for items in P5's own scope
+(boundary, configuration, concurrency, restart, A11/A12 pointers); "—" means the A10 side is held by the part named.
+
+- P5-S054 FACT (table; columns: # | ID | owner topic | A10 part | statements already written | P5 A10-side facts):
+  | 1 | C36a | A01 | P1; P2 | P1-S044, P1-S095; P2-S065, P2-S108 (P2 CHECK C4 added this mapping; P2-S108 line corrected to CL:1687) | — |
+  | 2 | B-36 | A01 | P1 | P1-S066 as context; the handed-off point per P1 CHECK C2: the only MarketWindows call in OrderPlacer (OP:1077) passes now_ist() | — |
+  | 3 | M-07 | A01 | P5; P3 | none in P1/P2; P5-S033, P5-S035; handlers P3 | A10 subscribers: OrderPlacer._on_order_filled, _on_order_partially_terminated, _on_order_status_changed (OP:693, 697, 700; sync), OrderManager._on_order_status_changed (OM:144; sync). A10 publisher: PositionClosed from the exit-fill handler (OP:2473, A11 pointer). No A10 file publishes or subscribes InstrumentsRefreshed. |
+  | 4 | M-08 | A01 | P3 | none in P1/P2; context P5-S033 (synchronous delivery; EventDispatchError to the publisher) | — |
+  | 5 | M-28 | A01 | P2; P5 | P2-S089 (entry orders row product from product_resolver.resolve(intent)); P5 pointer | Exit-side site: _PROTOCOL_TO_PRODUCT.get(fill_entry.order_protocol, "") in _handle_exit_fill (OP:2328; A11 pointer). |
+  | 6 | M-31 | A01 | P5 | none in P1/P2 | OP:420-423 comment "Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT" above _PROTOCOL_TO_PRODUCT (OP:424-427); intent text only. |
+  | 7 | M-44 | A01 | P5 | none in P1/P2; P1-S122 records OP4 | OP:232 imports new_trade_id (with truncate_tag_for_broker); OrderPlacer never calls new_trade_id (grep: only OP:21 docstring and OP:232); trade_id is assigned in OrderManager.create_trade (OM:208). OP4 (OP:21) says "inside place()". |
+  | 8 | L-14 | A02 | P1 | P1-S029, P1-S030, P1-S090 (overrides part only; P1 CHECK C: the `tiers` of L-14 is a different model) | — |
+  | 9 | L-44 | A02 | P1; P2 | P1-S038, P1-S092; P2-S047, P2-S107 | — |
+  | 10 | V-07 | A02 | P1 | P1-S030 | — |
+  | 11 | V-31 | A02 | P1 | P1-S030 | — |
+  | 12 | T-14 | A02 | P1; P2 | P1-S055, P1-S099; P2-S016 to P2-S021, P2-S110; P5-S023 (table row 'strategy order_protocol') | — |
+  | 13 | K-08 | A02 | P1 | P1-S045, P1-S046, P1-S071, P1-S094; P5-S026 | — |
+  | 14 | K-21 | A02 | P1 | P1-S102 | — |
+  | 15 | K-28 | A02 | P1; P2 | P1-S044, P1-S095; P2-S065, P2-S108 (as corrected); P5-S023 | — |
+  | 16 | K-29 | A02 | P1 | P1-S045, P1-S046, P1-S075, P1-S082, P1-S094; P5-S026 | — |
+  | 17 | H-02 | A03 | P2 | P2-S086, P2-S094 | — |
+  | 18 | H-10 | A03 | P2 | P2-S087, P2-S088 | — |
+  | 19 | P-06 | A03 | P2; P3 | P2-S085, P2-S112, P2-M06 (P2 CHECK C4 suggestion); P3 for the handlers' terminal sets (for example OP:1939) | — |
+  | 20 | P-09 | A03 | P2 | P2-S086 | — |
+  | 21 | Q-06 | A03 | P5 (A11 pointer) | none in P1/P2 | No A10-side entry fact: the GTT exit is cnc_gtt_monitor (A11). A10 files touch CNC GTT only through FEE.place_deferred_exits' DELIVERY branch (FEE:150-175) and OP._finalize_cnc_gtt (OP:2530-2552), both A11 pointers (P5-S007, P5-S009). |
+  | 22 | Q-24 | A03 | P2 | P2-S086 (one ENTRY spec per place() call), P2-S104 (new trade_id per call) — multiplicity at the writer | — |
+  | 23 | R-01 | A03 | P2 | P2-S082 to P2-S085 | — |
+  | 24 | R-04 | A03 | P3 | P2-S081 (P2 CHECK C4 suggestion); P3 for OrderManager.update_order_status | — |
+  | 25 | R-06 | A03 | P2; P5 | P2-S016 to P2-S021, P2-S110 (CO activation: code-effective LIMIT_TRIPLE); P5-S023 | CO activation depends on the protocol choice: every entry uses OrderPlacer.default_order_protocol "LIMIT_TRIPLE" on the committed wiring; production protocol UNKNOWN / NOT ESTABLISHED (P2-S116). |
+  | 26 | R-14 | A03 | P2 | P2-S086, P2-S104 (same multiplicity facts as Q-24) | — |
+  | 27 | CL-17 | A04 | P2 | P2-S024, P2-S036 | — |
+  | 28 | OA-01 | A04 | P1; P2 | P1-S011, P1-S013, P1-S020, P1-S024; P2-S052, P2-S053 | — |
+  | 29 | OA-04 | A04 | P2 | P2-S050, P2-S099 | — |
+  | 30 | OA-07 | A04 | P2 | P2-S047, P2-S051, P2-S101, P2-S102 | — |
+  | 31 | OA-08 | A04 | P2 | P2-S052 | — |
+  | 32 | OA-16 | A04 | P2 | P2-S039 | — |
+  | 33 | OA-17 | A04 | P2 | P2-S029, P2-S041, P2-S098 | — |
+  | 34 | OA-22 | A04 | P2 | P2-S076, P2-S077 | — |
+  | 35 | OA-37 | A04 | P1; P2 | P1-S051, P1-S084; P2-S097 | — |
+  | 36 | RD-01 | A04 | P1; P2 | P1-S070, P1-S100; P2 CHECK C4 (entry pacing pointer only) | — |
+  | 37 | RD-28 | A04 | P2 | P2-S050 | — |
+  | 38 | RD-34 | A04 | P1 | P1-S070, P1-S076 | — |
+  | 39 | CS-03 | A04 | P1; P2 | P1-S011, P1-S012, P1-S013, P1-S020, P1-S024, P1-S025(d); P2-S050 to P2-S054 | — |
+  | 40 | CS-05 | A04 | P1; P2 | P1-S003, P1-S013, P1-S014; P2-S054, P2-M04 | — |
+  | 41 | CS-07 | A04 | P2 | P2-S050 | — |
+  | 42 | CS-08 | A04 | P1; P2; P5 | P1-S011, P1-S020, P1-S024; P2-S052, P2-S105; P5-S014, P5-S015, P5-S051 | Reader of the timeout list gated on order_placer, which main.py:3124-3139 does not pass (order_reconciler.py:301, 321, 844-845, 4179); the same gate also blocks the orphaned-PENDING feed and the _fill_map fallback (P5-S015, P5-S016). |
+  | 43 | CS-10 | A04 | P5 (A11 pointer) | none in P1/P2 | A10 file builder: _emergency_market_exit (OP:3860-4024) uses self._tick_for(symbol) (OP:3902; OP:4026-4034) and self._emergency_exit_buffer_pct (OP:3905; committed 0.01). Exit side under Q1 (b): A11. |
+  | 44 | CS-11 | A04 | P1; P2 | P1-S044, P1-S070, P1-S100; P2-S075, P2-S076 | — |
+  | 45 | RL-01 | A04 | P2 | P2-S051, P2-S100 | — |
+  | 46 | RL-02 | A04 | P1; P2 | P1-S011, P1-S012, P1-S013, P1-S020, P1-S024, P1-S080; P2-S051, P2-S053 | — |
+  | 47 | RL-04 | A04 | P2; P5 | P2-S110 | SmartTgtManager registration is gated on fill_entry.order_protocol == "CO_PLUS_TGT" (OP:2204-2208), not reached when every entry is LIMIT_TRIPLE (P2-S110); the manager's token use is A11's. |
+  | 48 | RL-16 | A04 | P2 | P2-S051 (P2 CHECK C4 suggestion: the 429 retry pacing relies on the blocking acquire); concurrency note P5-S032 | — |
+  | 49 | MO-02 | A04 | P3 | none in P1/P2 (placer's zero-fill branch OP:1961-2015, per the A04 AUDIT) | — |
+  | 50 | MO-03 | A04 | P3 | none in P1/P2 (OM.update_order_status COALESCE; zero-fill alert OP:1977, per the A04 AUDIT) | — |
+  | 51 | MO-04 | A04 | P3 | none in P1/P2 (the OrderManager writer) | — |
+  | 52 | MO-11 | A04 | P5; P2 | P2-S110 (CO activation); P5-S045, P5-S049, P5-S051 | A10 start-up step reads the same non-terminal orders set (state_store.py:1041-1078) but inserts only SL/TGT/EOD rows (OP:819); the orders INSERT on the entry route is a plain INSERT via insert_orders_atomic (P2-S086); a reused broker id at that insert is A03/A04's subject. |
+  | 53 | MO-12 | A04 | P3 | none in P1/P2 (the fallback branch from OP:2017) | — |
+  | 54 | MO-13 | A04 | P3 | none in P1/P2 (partial-fill handling) | — |
+  | 55 | MO-14 | A04 | P2 | P2-S077 | — |
+  | 56 | MO-26 | A04 | P3 | none in P1/P2; context P5-S033, P5-S041 (pop-first in the partial handler) | — |
+  | 57 | PR-08 | A04 | P2 | P2-S089 | — |
+  | 58 | PR-09 | A04 | P2 | P2-S086, P2-S088 | — |
+  | 59 | PR-10 | A04 | P5 | none in P1/P2 | Emergency exit: A11 pointer (OP:3860-4024). Entry side: place() has no check of an existing position or product for the symbol (P1-S049); duplicate-symbol refusal is A09's risk engine. Whether one symbol held MIS and CNC rows at once: UNKNOWN / NOT ESTABLISHED. |
+  | 60 | PR-11 | A04 | P5 (A11 pointer) | none in P1/P2 | Caller in an A10 file: _emergency_market_exit (A11 pointer); no entry-route call of the position helpers in place() (grep of OP:871-1763). |
+  | 61 | CG-02 | A04 | P5 (A11 pointer); P3 | none in P1/P2 | Exit path _handle_exit_fill reads entry_actual_price with `or 0.0` (OP:2323; A11 pointer); close_trade skips the ceiling when entry_actual_price is NULL (OM:588-593; A11 pointer). Entry side: trades.entry_actual_price is set only by record_entry_fill (OM:414; P3). |
+  | 62 | CG-05 | A04 | P5 (A11 pointer) | none in P1/P2 | The cost call with direction is in _handle_exit_fill (OP:2324, 2363; A11 pointer); no cost call on the entry route. |
+  | 63 | CG-06 | A04 | P5 (A11 pointer) | none in P1/P2; P2-S061, P2-S110 | _handle_exit_fill derives product from _PROTOCOL_TO_PRODUCT.get(fill_entry.order_protocol, "") (OP:2328; A11 pointer). Entry side: fill_entry.order_protocol is place()'s local protocol, LIMIT_TRIPLE on the committed wiring, whatever the intent (P2-S061, P2-S110). |
+  | 64 | CG-07 | A04 | P5 (A11 pointer) | none in P1/P2 | Costing branch in the exit path (A11 pointer); none on the entry route. |
+  | 65 | CG-12 | A04 | P5 | none in P1/P2 | A10-file tick functions: _tick_for (OP:4026-4034; used OP:3902, exit side) and the 0.05 floor in _exit_price_mismatch (OP:4192; A11). place() passes unsnapped prices (P1-S051). |
+  | 66 | CG-26 | A04 | P1 | P1-S044, P1-S087 to P1-S091 | — |
+  | 67 | LF-13 | A05 | P5 (A11 pointer) | none in P1/P2 | The bound-method registration is the exit-retry path, guarded by _ltp_callback_registered (OP:3407-3409; A11 pointer; P5-S030). |
+  | 68 | LF-17 | A05 | P5 (A11 pointer) | none in P1/P2 | The subscribing caller is _add_to_exit_retry (OP:3361-3429, subscribe at OP:3404), an A11 path (P5-S009). |
+  | 69 | IN-02 | A05 | P5 (A11 pointers) | none in P1/P2 | Token-0 consumers in an A10 file: SmartTgtManager registration token fallback 0 (OP:2214-2221, after the protective handoff) and the exit-retry lookup (OP:3401-3404): both A11 subjects. |
+  | 70 | IN-06 | A05 | P5 | none in P1/P2 | place() makes no instrument-type or segment check (P1-S049); A10 code builds quote keys as NSE:<symbol> (P1-S100). Whether an F&O contract was traded: UNKNOWN / NOT ESTABLISHED. |
+  | 71 | IN-07 | A05 | P5 (A11 pointer) | none in P1/P2 | The code is _add_to_exit_retry / _on_ltp_tick_for_retry (OP:3361-3489), exit-retry machinery: A11 under Q1 (b). Boundary point for Claude (section 9). |
+  | 72 | IN-09 | A05 | P1 | P1-S061 | — |
+  | 73 | IR-01 | A05 | P5 | none in P1/P2 | As IN-06 (A10 side: whether any F&O instrument was traded): no instrument-type check in place(); runtime UNKNOWN / NOT ESTABLISHED. |
+  | 74 | DC-08 | A05 | P5 | none in P1/P2 | A10 files do not write signals.triggered_at; OrderManager.link_signal_trade writes only signals.trade_id (OM:718-724). |
+  | 75 | DC-09 | A05 | P5 | none in P1/P2 | Which symbols were actually traded is runtime evidence: UNKNOWN / NOT ESTABLISHED. |
+  | 76 | DC-17 | A05 | P1 | P1-S002, P1-S010, P1-S104 | — |
+  | 77 | XC-04 | A05 | P1 | P1-S070, P1-S100 | — |
+  | 78 | XC-06 | A05 | P5 | P1-S045, P1-S096; P5-S024 | OrderPlacer.breakeven_manager defaults to None (OP:577) and main.py does not pass it; the registration guard also needs strategy_obj, which _FillEntry cannot hold (P5-S024). |
+  | 79 | WA-06 | A06 | P1 | P1-M06, P1-S049 (no signal-age check in place(); route ages bounded upstream) | — |
+  | 80 | WA-07 | A06 | P1; P2 | P1-S049, P1-S101; P2-S044 | — |
+  | 81 | PQ-02 | A06 | P2; P5 | P2-S054 (RateLimitAbortedError leaves place() without failure handling) | place() has no shutdown check of its own (P1-S049 list; P2-S054). |
+  | 82 | PQ-04 | A06 | P1 | P1-S012, P1-S103 | — |
+  | 83 | EV-02 | A06 | P1 | P1-S010, P1-S014, P1-S080 | — |
+  | 84 | EV-05 | A06 | P1; P2 | P1-S012, P1-M01, P1-S079, P1-S080 (P1 CHECK C3: S054 and S059 are single-release contrast cases); P2-S069, P2-S072 | — |
+  | 85 | EV-07 | A06 | P1; P2 | P1-S063 (link_signal_trade); P2-S143 | — |
+  | 86 | EV-12 | A06 | P1; P2 | P1-S012, P1-S013; P2-S051, P2-S053 | — |
+  | 87 | EV-18 | A06 | P1 | P1-S009, P1-S010, P1-S011, P1-S014 | — |
+  | 88 | ET-01 | A06 | P1; P2 | P1-S009, P1-S018, P1-S022; P2-S054, P2-S067 (P2 CHECK C4 added) | — |
+  | 89 | ET-07 | A06 | P1; P2 | P1-S001, P1-S002; P2-S067 (runtime part UNKNOWN / NOT ESTABLISHED) | — |
+  | 90 | ET-12 | A06 | P1 | P1-S009, P1-S018, P1-S022 | — |
+  | 91 | EG-24 | A07 | P1 | P1-S016 to P1-S020 | — |
+  | 92 | RP-01 | A07 | P1 | P1-S012, P1-S103 | — |
+  | 93 | RP-09 | A07 | P1 | P1-S007, P1-S068 | — |
+  | 94 | RP-16 | A07 | P3 carve-out addendum | EXCLUDED (P3 carve-out addendum): the post-fill circuit margin at the clamp_exit_into_band calls | — |
+  | 95 | XS-17 | A07 | P2 | P2-M05, P2-S070 (the placer's MIS-block recording) | — |
+  | 96 | XS-19 | A07 | P1; P2 | P1-S055, P1-S099; P2-S017, P2-S018 | — |
+  | 97 | XS-21 | A07 | P1 | P1-S046, P1-S094 | — |
+  | 98 | VO-04 | A08 | P1; P2 | P1-S104; P2-S052 | — |
+  | 99 | VO-12 | A08 | P3; P2 | P2-S068 to P2-S073 (failure-route trade row); P3 for fill columns (record_entry_fill) | — |
+  | 100 | RT-19 | A08 | P1; P2 | P1-S049, P1-S101; P2-S044 | — |
+  | 101 | RT-32 | A08 | P1; P2 | P1-S022, P1-S023; P2-S039, P2-S042, P2-S088 | — |
+  | 102 | PD-02 | A09 | P3 carve-out addendum; P5 (A11 pointer) | EXCLUDED (P3 carve-out addendum) for LIM:324-327, 346-349, 560-563 | LIM:375-379 (SL limit with no tick) and the emergency-exit constant are A11 pointers. |
+  | 103 | PD-05 | A09 | P5 (A11 pointer) | none in P1/P2 | A10-file caller of marketable_limit_price: _emergency_market_exit (OP:3905; A11 pointer); no entry-route caller. |
+  | 104 | PD-06 | A09 | P3 carve-out addendum | EXCLUDED (P3 carve-out addendum) | — |
+  | 105 | PD-07 | A09 | P3 carve-out addendum | EXCLUDED (P3 carve-out addendum) | — |
+  | 106 | PD-09 | A09 | P1 | P1-S053 | — |
+  | 107 | PD-10 | A09 | P1; P3 carve-out addendum | P1-S007, P1-S019, P1-S023, P1-S052 (signal-time side); fill-time calc_tgt_price side: EXCLUDED (P3 carve-out addendum) | — |
+  | 108 | PD-11 | A09 | P1 | P1-S007, P1-S019 | — |
+  | 109 | PD-12 | A09 | P1 | P1-S022 | — |
+  | 110 | PD-13 | A09 | P1; P2 | P1-S051, P1-S084; P2-S097 | — |
+  | 111 | PD-14 | A09 | P1; P2 | P1-S049, P1-S101; P2-S044 | — |
+  | 112 | PD-18 | A09 | P1 | P1-S031 | — |
+  | 113 | PD-25 | A09 | P1 | P1-S018, P1-S019 | — |
+  | 114 | PD-27 | A09 | P1 | P1-S022 | — |
+  | 115 | PD-31 | A09 | P1 | P1-S053 | — |
+  | 116 | PS-01 | A09 | P5 | none in P1/P2 | FIX-066's premise "order_placer places at entry_price * (1 + entry_offset_pct)": no entry_offset_pct exists in any orders/ file (grep); place() passes entry_price to the engine unchanged except for FIX-025 and the drift replacement (P1-S050, P1-S072; P1 CHECK D6). |
+  | 117 | PS-06 | A09 | P2 | P2-S082 (sizing columns written by create_trade; ten per P2 CHECK D1) | — |
+  | 118 | PS-09 | A09 | P1 | P1-S050 (added by P1 CHECK C1), P1-S056, P1-S071, P1-S072, P1-S074 | — |
+  | 119 | RE-03 | A09 | P2 | P2-S091 | — |
+  | 120 | RE-07 | A09 | P1 | P1-S056 (margin_reserved = required_margin, unbuffered), P1 section 4.7 | — |
+  | 121 | RE-10 | A09 | P1; P2 | P1-S079 (final status per decline); P2-S068 to P2-S073 | — |
+  | 122 | RE-12 | A09 | P1 | P1-S061 | — |
+  | 123 | RE-28 | A09 | P3 | none in P1/P2 (commit-then-record order at fill and partial fill) | — |
+  | 124 | RE-30 | A09 | P1 | P1-S061 | — |
+  | 125 | FL-01 | A09 | P1 | P1-S072 | — |
+  | 126 | FL-02 | A09 | P1 | P1-S072 to P1-S074 | — |
+  | 127 | FL-06 | A09 | P3 | none in P1/P2; context P5-S041 (get-then-pop in the dispatcher) | — |
+  | 128 | FL-07 | A09 | P1 | P1-S050, P1-S072 | — |
+  | 129 | FL-09 | A09 | P5 (A11 pointer) | none in P1/P2 | The placer's 0.0 default and exit quantity are in _handle_exit_fill (OP:2323; A11 pointer). |
+  | 130 | FL-10 | A09 | P3 | none in P1/P2; P5-S002 (record before handoff) | — |
+  | 131 | FL-11 | A09 | P1 | P1 section 4.14 (the OP:1272 comment lies in the drift block, OP:1194-1289) | — |
+  | 132 | FL-16 | A09 | P3 | none in P1/P2 (fill recorded after a failed commit) | — |
+  | 133 | FL-19 | A09 | P1 | P1-S072, P1-S101 | — |
+  | 134 | FL-25 | A09 | P1 | P1-S072, P1-S073 | — |
+  | 135 | FL-27 | A09 | P5 (A11 pointer) | none in P1/P2 | release_used is called from the exit path (_handle_exit_fill; A11 pointer); no entry-route call. |
+  | 136 | LR-05 | A09 | P3 | none in P1/P2 (fill recorded after a failed commit) | — |
+  | 137 | LR-07 | A09 | P2 | P2-S086 | — |
+  | 138 | LR-22 | A09 | P1 | P1-S011 | — |
+  | 139 | GA-02 | A09 | P2; P3 | P2-S143 (trades status UPDATE sets updated_at, OM:714); P3 for record_entry_fill's updated_at (OM:417) | — |
+  | 140 | XC-01 | A09 | P1 | P1-S098 | — |
+- P5-S055 FACT (count check): the table has 140 rows, one per item, in the order of direction Revision 1 section 5; by owner A01 7,
+  A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39 (total 140); no ID appears twice (the 140 (topic, ID) pairs and the 140
+  bare IDs are both unique: A05 XC-04 / XC-06 and A09 XC-01 are different IDs). Rows naming each part (an item can name more than one):
+  P1 66, P2 57, P3 18, P5 32, P3 carve-out addendum 5. Items that neither P1 nor P2 mapped: 64 (assigned above: P3, P5, the carve-out
+  addendum, or P1/P2 where an existing statement already holds the A10 side, for example WA-06 via P1-M06).
+- P5-S056 FACT (items whose owner text names A10 for code that Q1 (b) places below the handoff): A05 IN-07 (Owner "A10 (the consumer's
+  code and its classification)", A05 AUDIT L1910) concerns _add_to_exit_retry / _on_ltp_tick_for_retry; A04 CS-10, PR-10, PR-11 and
+  A09 PD-05 name A10 for the emergency exit; A04 CG-02, CG-05, CG-06, CG-07 and A09 FL-09, FL-27 name A10 for the exit-fill path. Each
+  keeps its owner and record; A10 holds only the pointer (section 1). Raised for Claude in section 9 (boundary, not decided here).
+- P5-S057 FACT (Open Issues Register entries naming A10, direction section 5 lines 294-297): 26 with A10 in the Owner field and 8 with
+  A10 in another field. They stay under their originating topics, unchanged; this part neither reads them as A10 items nor maps them.
 
 ## 7. A10 leads of direction section 5
 STATUS: IN PROGRESS

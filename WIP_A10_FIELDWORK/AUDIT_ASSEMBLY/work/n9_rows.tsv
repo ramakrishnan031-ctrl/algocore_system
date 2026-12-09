@@ -1,0 +1,181 @@
+AE	1	`orders/order_placer.py` L11-35 (OP1-OP11)	docstring (locked design decisions)	OP1 signature → None; OP3 internal target; OP4 trade id inside `place()`, DB row before any broker call, FAILED and release on broker failure; OP7 failure cleanup; OP8 thread-safe fill map; OP9 protocol by intent; OP10 sector None	AE-01, AE-02, AE-09, AE-10, AE-22
+AE	2	`orders/order_placer.py` L37-44 (OP-LM1, OP-LM2)	docstring	last-mile kill switch; release on every BrokerError and soft-failure path	AE-02, AE-21
+AE	3	`orders/order_placer.py` L88-113 (OP-BL19a-d)	docstring	429-only retry, no sleep, acquire blocks	AE-16
+AE	4	`orders/order_placer.py` L208-213	docstring	"Does not send Telegram alerts"	AE-09
+AE	5	`orders/order_placer.py` L571-595, L597-603, L609-700	parameter and constructor comments	FIX-025, FIX-075, FIX-128, FIX-134, FIX-136, F1 comments; BL-7b validation; "IC8 ... None = no tick rounding"; OP6 subscriptions	AE-09, AE-10, AE-12, AE-33
+AE	6	`orders/order_placer.py` L703	docstring	"IC8 tick-size rounding"	AE-09
+AE	7	`orders/order_placer.py` L706-716, L731-733	docstrings (F1, 16-Jul-2026)	sector at insert, never NULL, "UNKNOWN" bucket, never raises; one-shot session alert	AE-10
+AE	8	`orders/order_placer.py` L883, L888	parameter comments	"SPW6: provided by signal_processor; overrides OP3"; MARKET for the retest confirm entry	AE-09, AE-30
+AE	9	`orders/order_placer.py` L890-900	docstring of `place()`	"Raises BrokerError on hard broker failure (after cleanup)"; FIX-025 formula	AE-01, AE-04
+AE	10	`orders/order_placer.py` L928-931	comment (23-Jun)	tick snap moved to the adapter	AE-09, AE-32
+AE	11	`orders/order_placer.py` L937	comment	FIX-136 "abort if effective R:R too low after slippage"	AE-11
+AE	12	`orders/order_placer.py` L966-970	comment (H-3)	leverage-aware margin instead of a hard-coded 0.20	AE-31
+AE	13	`orders/order_placer.py` L975-980	comment (Phase 3a)	fraction resolved up-front, enforced and recorded	AE-35
+AE	14	`orders/order_placer.py` L1018-1026	comment (H-21 / M-5)	link before execute; hard-fail pattern; audit traceability	AE-08, AE-22
+AE	15	`orders/order_placer.py` L1061-1063, L1071	comment (FIX-071 Part A)	PENDING "ensures OrderMonitor can recognize the order"; "Non-fatal"	AE-08
+AE	16	`orders/order_placer.py` L1073-1075	comment (FIX-073)	cut-off before broker placement; "signals delayed in rate limiter"	AE-16
+AE	17	`orders/order_placer.py` L1099-1102	comment (FIX-128)	"Best-effort: if LTP unavailable, skip check and proceed"	AE-06
+AE	18	`orders/order_placer.py` L1195-1196, L1206, L1260, L1272, L1278-1279, L1287	comments and log text (FIX-075)	top up on drift since reservation; "Load threshold from config"; "use current_ltp for placement"; "(e.g., SHORT position)"; "don't block order on quote failure"; "proceeding with original price"	AE-03, AE-12
+AE	19	`orders/order_placer.py` L1291-1292, L4070-4071	comment and docstring (FIX-134)	liquidity check before entry, live only, best-effort	AE-34
+AE	20	`orders/order_placer.py` L1307-1313	comment (BL-19, FIX-072)	the loop's acquire blocks until the bucket thaws	AE-16
+AE	21	`orders/order_placer.py` L1320-1334	comment (A-3)	kill-switch re-check after the I/O, inside the loop; "~:944", "~:959"	AE-09, AE-16, AE-21
+AE	22	`orders/order_placer.py` L4038-4046	docstring (FIX-180)	earlier quote path "silently disabled both guards on every order — first-live-day incident"; best-effort `None`	AE-06, AE-13
+AE	23	`orders/order_placer.py` L287-293	docstring	validator flags; "Does NOT reject"; pure	AE-14, AE-28
+AE	24	`orders/order_manager.py` L10-23 (OMgr1-OMgr6)	docstring	thin DB layer, no business logic; `record_entry_fill` "in one transaction"; status-only update; link	AE-08, AE-22
+AE	25	`signals/signal_processor.py` L1461	comment (A06's file)	"placer owns it now"	AE-02
+AE	26	`signals/signal_processor.py` L1465-1477	comment (A-2, 02-Jul-2026)	timeout: recovery is the SOLE owner; "SINGULAR ownership"	AE-02
+AE	27	`signals/signal_processor.py` L1487-1489, L1521	comment (FIX-069)	idempotent re-queue; "45s total, 15s each"; "reconciler will retry"	AE-07
+AE	28	`signals/signal_processor.py` L2102-2103	comment	placer expects "BUY"/"SELL"	AE-05
+AE	29	`capital/kill_switch.py` L809-814, L828-840	docstring and comment (FIX-191, 23-Jun-2026)	business rejections, the slippage abort included, never count toward the auto-trip	AE-01
+AE	30	`capital/fund_manager.py` L637-647	docstring (A09's)	`release` idempotent, `False` when already released	AE-02
+AE	31	`capital/fund_manager.py` L504-508	docstring (A09's)	`required_margin` for `trades.margin_reserved` metadata	AE-31
+AE	32	`core/schema.sql` L130, L136	column comments (A03's)	`entry_target_price` "the LIMIT price we want"; `margin_reserved` "qty * entry * 0.20"	AE-03, AE-31
+AE	33	`config/system_config.yaml` L42, L48	configuration comment (FIX-073)	"absolute last moment to place order (prevents rate-limiter delays ...)"	AE-16
+AE	34	`config/system_config.yaml` L323	configuration comment (F1)	one-shot alert over a fraction of inserted trades	AE-10, AE-29
+AE	35	`config/system_config.yaml` L325	configuration comment (FIX-075)	0.5 % drift triggers a top-up before placement	AE-03, AE-12, AE-29
+AE	36	`config/system_config.yaml` L648-649	configuration comment (FIX-025)	gate release slippage protection; rupee buffer	AE-04, AE-07
+AE	37	`config/system_config.yaml` L650-674	configuration comments (FIX-128, sl_fraction)	two complementary guards; "Aborts if \	LTP - signal trigger\	> tolerance"; the tolerance formula, cap, ceiling, belt-and-suspenders	AE-06, AE-29, AE-35
+AE	38	`config/system_config.yaml` L656-659	configuration comments (FIX-134, FIX-136)	liquidity check enabled; spread and depth; R:R abort after slippage	AE-11, AE-12, AE-29, AE-34
+AE	39	`config/system_config.yaml` L675-681, L682-706	configuration comments	`flat_tiers` kept for A/B; override hierarchy; "MUST match"; "WARNED at startup"	AE-14, AE-26, AE-35
+AE	40	`core/config_loader.py` L90, L1789-1808	schema docstring and comments (A02's)	FIX-073 absolute last entry; FIX-025 formula; FIX-128 abs deviation aborts; FIX-134 default `True`; FIX-136 abort after slippage	AE-04, AE-06, AE-11, AE-12, AE-16
+AE	41	`docs/locked_decisions.yaml` L620-640, L648-667	locked decisions (2026-04-16)	locked file authoritative; OP-LM1 immediately before execute, optional kill switch; OP-LM2 release on every path	AE-02, AE-21
+AE	42	`docs/web_claude/01_module_instructions/module_21_order_placer.txt` L16-28, L30-56, L69-75, L174-205	legacy build instruction (undated)	kill switch mandatory; `PlacementResult`, no raise; pre-check of inputs before any state change; tests for invalid inputs	AE-01, AE-05, AE-21
+AE	43	`docs/SYSTEM_MAP.md` L1348	legacy record (07-Jul-2026, FIX-067/M-S1; "per Rama" as the record states)	the FIX-128 guard sizes its tolerance off the fresh stop; the trigger preserved; residual bounded	AE-06
+AE	44	`docs/SYSTEM_MAP.md` L1670-1697	legacy record (20-Jun-2026)	sl_fraction model; `SL_dist =	signal_trigger − sl_price	`; cap-only if SL missing; the guard compares \	LTP − trigger\		AE-06, AE-35
+AE	45	`docs/architectural_audit_2026-06-01.md` L136-137, L200	legacy audit	FIX-128 aborts above 1 %; the R:R gate rejects post-slippage R:R below 1.0	AE-11
+AE	46	`docs/audit/secondary_filtration_execution_pipeline_audit.md` L263, L269, L272-292, L295, L301	legacy audit (baseline `8116b74`)	decline texts; "All pre-submit gates run after the trade DB row is created"; the pipeline order (R:R gate before `create_trade`); the adapter validates inputs before a token; Live `rl.acquire()` before `kite.place_order`	AE-01, AE-02, AE-05, AE-11, AE-12, AE-16
+AE	47	`docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20	legacy record (12-Jul-2026)	slippage enforcement; the order path never derives an SL	AE-32
+AE	48	`ops_dashboard/backend/readers/db_reader.py` L490-504	docstring	`trades.margin_reserved` = `qty * price / leverage`, unbuffered	AE-31
+AE	49	`tests/unit/test_fix136_batch9.py` L362-365	test (stated expectation only)	"min_effective_rr=0 disables the gate"	AE-11
+AE	50	A07 AUDIT intent sources RS-24 (algocore_system, A07 evidence)	Rama's recorded intent (24-Nov-2026)	on a rate-limit retry, keep the first screening decision and retry only the order	AE-07
+AE	51	The owner AUDIT records named in AE.1.1 (A01 B-36; A02 L-14, V-07, V-31, K-08, K-21, K-29; A04 RD-34, CG-26, RL-16; A05 IN-09, DC-17, XC-04; A06 WA-06, PQ-04, EV-02, EV-18, ET-12; A07 EG-24, RP-01, XS-21, HG-07; A09 PD-09, PD-11, PD-12, PD-14, PD-18, PD-25, PD-27, PD-31, PS-09, RE-07, RE-12, RE-30, FL-01, FL-11, FL-19, FL-25, LR-22, XC-01)	earlier approved records	the owners' recorded sources and requests to A10, cited "as recorded"	AE.2; the records named there
+AE	52	The Decision Register D-48, D-49	Rama's decisions (09-Dec-2026)	A10 scope, boundaries B1, B2, Q1 (b), the carve-out	AE.1
+AS	1	1	`docs/locked_decisions.yaml` L304 to L315 (P8_P13)	DOC	per-strategy `order_protocol`, CO_PLUS_TGT default, LIMIT_TRIPLE fallback	AS-01
+AS	2	2	`docs/locked_decisions.yaml` L615 to L621 (OP-LM header)	DOC	locked decisions authoritative; "locked wins" over ad-hoc spec	AS-23
+AS	3	3	`docs/locked_decisions.yaml` L626 to L646 (OP-LM1)	DOC	kill-switch check immediately before execute; FAILED, release, raise; optional, None = disabled	AS-21, AS-23, AS-29
+AS	4	4	`docs/locked_decisions.yaml` L648 to L667 (OP-LM2)	DOC	every failure path of `place()` must release; leaks are permanent within the session	AS-02, AS-08, AS-29
+AS	5	5	`docs/locked_decisions.yaml` L676 to L700 (OP-LM3)	DOC	empty broker id is a failure, validated in the protocols; CO TGT soft success (pre-FIX-016)	AS-04, AS-10, AS-16, AS-18, AS-20
+AS	6	6	`docs/locked_decisions.yaml` L137 to L138 (G7 rate limits)	DOC	4-step 429 backoff to soft kill	AS.1 (searched; A04 RL-01's)
+AS	7	7	`docs/locked_decisions.yaml` L1936 to L1945 (TG6)	DOC	notifier POST with timeout, 429 sleep up to 5 s, retries	AS-08
+AS	8	8	`docs/web_claude/01_module_instructions/module_21_order_placer.txt` L16 to L28 (OP2)	DOC	kill switch mandatory	AS-23
+AS	9	9	same file L54 to L75 (OP5)	DOC	orders row PENDING before the call, SUBMITTED after; FAILED and release on exception	AS-06, AS-07
+AS	10	10	same file L77 to L82 (OP6)	DOC	empty broker id treated as failure	AS-20
+AS	11	11	same file L84 to L88 (OP7)	DOC	the placer's job ends at successful dispatch	AS-11
+AS	12	12	same file L90 to L98 (OP8)	DOC	place is not auto-retried; verify with broker first	AS-03, AS-07
+AS	13	13	`docs/audit/audit_05jul2026.md` L632 to L639, L668, L696, L704	DOC	LIMIT_TRIPLE executes every entry; YAML field dead config; the half-state is the risk	AS-01
+AS	14	14	`docs/audit/audit_05jul2026.md` L669, L695, L705	DOC	alerts claim trailing that does not run; make the ORDER PLACED alert honest	AS-11
+AS	15	15	`docs/audit/integrity_audit_2026.md` L1253 to L1260	DOC	the default decides every trade; YAML field dead config	AS-01
+AS	16	16	`docs/audit/integrity_audit_2026.md` L1269 to L1271, L2897, L3915	DOC	every ORDER PLACED alert claims smart-target monitoring active; "STILL FALSE"	AS-11
+AS	17	17	`docs/MASTER_PENDING_28-Jul-2026.txt` L462 to L468 (X6)	DOC	the placer discards the strategies' CO_PLUS_TGT	AS-01
+AS	18	18	`docs/MASTER_PENDING_01-Aug-2026.md` L1662 (item 9)	DOC	alert false-safety claims; code half not built	AS-11
+AS	19	19	`config/expected_managers.yaml` L198 to L204	CFG	co_protocol expected-dormant	AS-01
+AS	20	20	`config/broker_limits.yaml` L38	CFG	`max_placer_retries` "for 429-only failures"	AS-03, AS-27
+AS	21	21	`config/system_config.yaml` L642	CFG	`smart_tgt.enabled` master switch for OrderPlacer's SmartTgt wiring	AS-11
+AS	22	22	`config/strategies/*.yaml` (`order_protocol` lines; P2-S017)	STR	13 CO_PLUS_TGT, 3 LIMIT_TRIPLE	AS-01
+AS	23	23	`orders/entry_engine.py` L6 to L8, L12 to L20 (EE2 to EE4), L42 to L56, L96	CMT	interface callers depend on; soft failures; protocol-agnostic; tag for traceability	AS-04, AS-05, AS-10, AS-16, AS-19
+AS	24	24	`orders/full_entry_engine.py` L11 to L17 (FEE1 to FEE4), L84, L91	CMT	routing, ValueError on unknown, per-call selection, thin router	AS-01, AS-12, AS-17
+AS	25	25	`orders/order_protocol_co.py` L12, L26 to L38 (OPC1 to OPC7), L73 to L75 (FIX-016), L86, L103, L106 to L112, L114, L132	CMT	CO default; CO mechanics; soft failure (OPC4); CO entry only; ignores entry type; tag truncation	AS-01, AS-04, AS-05, AS-09, AS-12, AS-18, AS-19
+AS	26	26	`orders/order_protocol_limit.py` L5 to L11, L29 to L38 (OPL1 to OPL6), L148 to L150, L183, L186 to L194, L199, L207 to L210	CMT	ENTRY only; v2 default before CO validated; no cleanup on execute failure; tag = trade id; MARKET at price 0	AS-01, AS-03, AS-05, AS-11, AS-12, AS-15, AS-19
+AS	27	27	`orders/order_placer.py` L15 to L16 (OP2), L21 to L23 (OP4), L24 to L25 (OP5), L28 to L29 (OP7), L31 to L33 (OP9), L41	CMT	synchronous placement; DB row before broker call; fill map; failure cleanup; protocol by intent; kill switch optional	AS-01, AS-02, AS-07, AS-08, AS-10, AS-11, AS-23
+AS	28	28	`orders/order_placer.py` L42 to L52 (OP-LM2, OP-LM3 in the docstring)	CMT	every BrokerError and soft path releases; empty broker id raises	AS-03, AS-20
+AS	29	29	`orders/order_placer.py` L55 to L86 (OP-BL8a to f)	CMT	atomic persist after acceptance; cancel, FAILED, release, hard_kill on persist failure; hard_kill only there; best-effort cancel	AS-03, AS-04, AS-07, AS-08, AS-23, AS-24
+AS	30	30	`orders/order_placer.py` L89 to L113 (OP-BL19a to d)	CMT	429-only retry; no sleep; exhaustion cleanup; duplicate safety, superseded example	AS-03, AS-22
+AS	31	31	`orders/order_placer.py` L116 to L120 (OP-NS1)	CMT	SL and TGT deferred to fill time	AS-11
+AS	32	32	`orders/order_placer.py` L163 to L173 (OP-AR1, OP-AR2), L176 to L194 (OP-EF2a, OP-EF2b)	CMT	insert before track; registration cleanup without hard_kill	AS-10, AS-23, AS-24
+AS	33	33	`orders/order_placer.py` L618, L625 to L628, L633, L661 to L662	CMT	kill switch may be None; defaults if no backoff config; ORDER PLACED wiring; adapter injected for 16388	AS-09, AS-11, AS-23, AS-27
+AS	34	34	`orders/order_placer.py` L854 to L858, L864 to L868	CMT/LOG	the ORDER PLACED body and its labels	AS-11
+AS	35	35	`orders/order_placer.py` L886, L1013	CMT	sizing audit stored on the trades row	AS-25
+AS	36	36	`orders/order_placer.py` L928 to L931	CMT	the adapter is the sole snap point	AS-26
+AS	37	37	`orders/order_placer.py` L966 to L970 (H-3)	CMT	no cross-module private attribute access	AS-09
+AS	38	38	`orders/order_placer.py` L1018 to L1026 (H-21 / M-5)	CMT	link before execute; hard failure on link error	AS-30
+AS	39	39	`orders/order_placer.py` L1307 to L1315, L1320 to L1334, L1467 to L1471	CMT	retry comments (protocol cancels; FIX-072 addition; A-3 re-check)	AS-03, AS-21
+AS	40	40	`orders/order_placer.py` L1434 to L1437 (FIX-068)	CMT	timeout: do not mark FAILED or release; UNKNOWN_IN_FLIGHT	AS-29, AS-31
+AS	41	41	`orders/order_placer.py` L1477 to L1491 (H-10)	CMT	shared budget; non-BrokerError leaves the trade PENDING and leaks the reservation; 16388 means no position	AS-02, AS-03, AS-13
+AS	42	42	`orders/order_placer.py` L1504 to L1506, L1527 to L1531, L1566, L1683 to L1688	CMT	soft failure comment; orders live with no DB rows undetectable by the reconciler; empty broker id skip; no hard_kill on registration failure	AS-04, AS-07, AS-10, AS-23
+AS	43	43	`orders/order_placer.py` L4402 to L4421	CMT	handler steps; "Cancellation is first"; REJECTED for 16388; alert on rejection	AS-08, AS-13, AS-29
+AS	44	44	`orders/order_placer.py` L4456 to L4461, L4581 to L4591, L4646 to L4655, L4658	CMT	MIS record; cancel never raises, release regardless; adapter on the protocols; persist propagates; product from the resolver	AS-06, AS-08, AS-09, AS-28
+AS	45	45	`orders/order_manager.py` L10 to L40 (OMgr1 to OMgr11)	CMT	thin DB layer; trade id and PENDING_FILL; broker id as orders key; link; atomic entry sequence	AS-07, AS-24, AS-25, AS-30
+AS	46	46	`core/exceptions.py` L215 to L221, L243 to L258, L261 to L281, L284 to L298	CMT	timeout backoff; client-side limit; 429 retry without caller sleep; shutdown abort is not a failure	AS-02, AS-22
+AS	47	47	`core/mis_blocklist.py` L5 to L19, L33 to L35	CMT	observe the broker's MIS-blocked phrase; case-insensitive substring match	AS-08
+AS	48	48	`core/schema.sql` L320 to L342	CMT	orders row as sent; price, trigger, CO leg, OSM status vocabulary	AS-06
+AS	49	49	`core/state_store.py` L2220 to L2224 (ST14)	CMT	the CO ENTRY row filtered `leg='ENTRY' AND variety='co'`	AS-06
+AS	50	50	`core/ids.py` L111 to L112	CMT	internal deduplication uses the full trade id	AS-19
+AS	51	51	`broker/zerodha_adapter.py` L20 to L23 (ZA6, ZA7), L142, L150, L1026 to L1033 (A04's)	CMT	context keys; PENDING then SUBMITTED; internal id always assigned; caller owns the transition; variety for CO cancels	AS-06, AS-08, AS-09, AS-10, AS-13
+AS	52	52	`broker/order_state_machine.py` L9 to L13, L101 to L102 (A04's)	CMT	PENDING precedes submission; UNKNOWN_IN_FLIGHT for a timeout on place	AS-06, AS-31
+AS	53	53	`main.py` L3052 to L3054 (A01's)	CMT	the placer records broker MIS-blocks	AS-08
+AS	54	54	`tests/unit/test_order_placer.py` L735 to L760, L2809 to L2815	TST	unknown protocol ValueError; post-FIX-016 no CO soft failure	AS-04, AS-17
+AS	55	55	`tests/unit/test_order_placer.py` L2691, L2729, L2999, L3109 (names)	TST	persist failure cancels and fires hard_kill; protocol reject does not; registration cleanup	AS-23
+AS	56	56	`tests/unit/test_a3_entry_kill_recheck.py` L155 (name)	TST	a kill during a 429 backoff rejects on the retry	AS-21
+AS	57	57	`tests/unit/test_alert_direction_eod_29jun.py` L149 to L161	TST	ORDER PLACED body: direction line first	AS-11
+AS	58	58	log texts `order_placer.16388_*`, `.429_*`, `.place_timeout_UNKNOWN_IN_FLIGHT`, `.ef2_track_failure_cleanup`, `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED` (OP L1364, L1381, L1407, L1421, L1439, L1715, L4598, L4613, L4624)	LOG	the outcome each route announces	AS-03, AS-08, AS-14
+AS	59	59	names `max_429_retries`, `retried_16388`, `rejection_reason`, `suppress_alert` (OP L1316, L1318; EE L65; OP L4400)	NAM	weak intent: a 429 budget; one 16388 retry; soft-failure reason; caller-sent alert	AS-03, AS-04, AS-08
+AS	60	60	A01 to A09 AUDIT records of the 43 inherited items (algocore_system `2a43913`)	REC	the owners' findings and what each asks of A10	AS.2.3 and the records named there
+AS	61	61	Decision Register D-48, D-49; Open Issues Register; Audit Findings Register (searched)	RAMA	scope and boundaries; no statement on this part's subjects	AS.1 (h)
+AS	62	62	`doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md` L1796 to L1938 (algocore_system)	DOC	existing technical record's account of the six modules	AS-32
+AL	1	`orders/order_placer.py` L24-25 (OP5)	docstring	in-memory fill map keyed by `internal_order_id`; "Cleaned up on OrderFilled or FAILED"	AL-02, AL-03, AL-09, AL-11, AL-17
+AL	2	`orders/order_placer.py` L26-27 (OP6), L30 (OP8)	docstring	the OrderFilled handler commits, records, sets OPEN; the fill map lock-guarded	AL-11, AL-12
+AL	3	`orders/order_placer.py` L116-130 (OP-NS1 to OP-NS3, locked 2026-04-24)	docstring	exits deferred to the fill at the actual quantity; "commit → record → exits → smart_tgt register", "commit-first ... even if exits placement raises"; the partial-cancel path also places exits	AL-03, AL-05, AL-06, AL-12, AL-13, AL-15, AL-16, AL-18
+AL	4	`orders/order_placer.py` L141-160 (OP-NS5)	docstring	exit placement failure: `hard_kill`; "Do NOT re-raise inside the event handler; reconciler is the backstop"	AL-01, AL-09, AL-18
+AL	5	`orders/order_placer.py` L480-496, L394-405	docstring, comment	`_FillEntry` caches protocol and direction for branching; leg taxonomy	AL-09, AL-11, AL-17
+AL	6	`orders/order_placer.py` L622	comment	`breakeven_manager` "None = disabled"	AL-06
+AL	7	`orders/order_placer.py` L690-700	comments	synchronous OrderFilled subscription ("no deadlock risk"); FIX-028 and Audit #7 + FIX-017 subscriptions	AL-11, AL-13, AL-18
+AL	8	`orders/order_placer.py` L779-780, L784-794	docstring	"broker-order-id-keyed _fill_map"; ENTRY rows skipped and why	AL-01, AL-09
+AL	9	`orders/order_placer.py` L1779, L1814	comments	"Not our trade (could be from another component or already handled)"	AL-01
+AL	10	`orders/order_placer.py` L1790-1807	docstring (FIX-028)	naked position risk; commit, record OPEN, place exits at the filled quantity; "retry up to 4 times ... soft_kill"; "cannot double-process"	AL-03, AL-08, AL-09, AL-13
+AL	11	`orders/order_placer.py` L1863, L2129-2135, L2090-2096	comments, docstring	`hard_kill` already fired; recording proceeds "so the trade row matches broker truth"; exceptions "logged but not re-raised ... the reconciler is the backstop"	AL-01, AL-15
+AL	12	`orders/order_placer.py` L1898, L1902-1904	comment (FIX-130 Item 16), alert body	"Telegram alert for partial fill"; "SL placed for <n> shares \	unfilled portion cancelled"	AL-04
+AL	13	`orders/order_placer.py` L1915-1937 (FIX-017)	docstring	zero-fill: release, "Mark trade FAILED (no position at broker)"	AL-02, AL-14, AL-16
+AL	14	`orders/order_placer.py` L1974, L1982 (FIX-129 Item 43)	comment, alert body	alert "for broker-side rejection of placed order"; "Broker rejected entry order after placement"	AL-02, AL-14
+AL	15	`orders/order_placer.py` L2017-2022	comment	the fallback for "Edge cases where OrderPartiallyTerminated wasn't emitted"; "safe fallback"	AL-08, AL-16
+AL	16	`orders/order_placer.py` L2152-2155 (FIX-016)	comment	exits deferred to fill time for both protocols	AL-05, AL-18
+AL	17	`orders/order_placer.py` L2173 (FIX-132 Item 8), L2201-2203 (BL-7d), L2220	comments	register LIMIT_TRIPLE trades with BreakevenManager; CO-only smart-target registration and why; "smart_tgt tolerates 0"	AL-06
+AL	18	`orders/order_placer.py` L2870-2871 (FIX-013), L2876 (Slice 1), L2907, L2726-2732	comments	target from the actual fill price, stop anchored; strategy R:R with fallback 2.0; the fill as the gate reference; the wrong-side check "only in clamp_exit_into_band"	AL-08, AL-20
+AL	19	`orders/order_protocol_limit.py` L281-282, L317-318	parameter text, comment	`entry_fill` "0.0 -> fail open, no polarity check"; "gate fails open"	AL-08, AL-20
+AL	20	`orders/order_manager.py` L10-11, L14-19, L28-32 (OMgr1, OMgr3, OMgr4, OMgr10), L150-152, L436-441	docstrings	thin layer; internal id not stored; four columns in one transaction; "persists the broker-reported snapshot"; a write failure must not crash the monitor; latency definitions	AL-07, AL-17, AL-19
+AL	21	`core/schema.sql` L131, L152-159, L186-188	schema comments (A03's)	`entry_actual_price` "actual fill price"; trades status vocabulary; latency columns	AL-08, AL-14, AL-19
+AL	22	`config/system_config.yaml` L642; `core/config_loader.py` L1687	configuration comments (A02's)	`smart_tgt.enabled`: OrderPlacer skips SmartTgt wiring / `register_trade` when false	AL-06
+AL	23	`strategies/schema.py` L103-108	schema comment (A02's)	trailing SL (FIX-132 Item 8) "Applies to LIMIT_TRIPLE protocol"; field defaults	AL-06
+AL	24	`orders/breakeven_manager.py` L390-396 (E2, 25-Jul-2026)	docstring (A11's file)	"LATENT: main.py never constructs a BreakevenManager"	AL-06
+AL	25	`screening/hard_gate.py` L60-61	docstring (A07's file)	the pre-fill rule uses the same `DEFAULT_CIRCUIT_MARGIN_PCT` as the post-fill gate	AL-20
+AL	26	`alerts/telegram_notifier.py` L348-360	interface (A14's)	`send(severity, title, body, source_module, ...)`, severity tiers	AL-04
+AL	27	`docs/locked_decisions.yaml` L327 (P11b; file created 2026-04-14), L572	design decisions	timeout cancel → trade FAILED "(not PARTIAL)"; the bus raises one `EventDispatchError`, "failures are loud"	AL-01, AL-02, AL-14, AL-16
+AL	28	`docs/web_claude/01_module_instructions/module_14_order_monitor.txt` L39-45 (OM5), L64-70 (OM8), L94-98 (OM12)	module instruction	REJECTED → FAILED; no OrderFilled on PARTIAL; idempotent polling	AL-02, AL-07, AL-13, AL-14
+AL	29	`docs/web_claude/01_module_instructions/module_21_order_placer.txt` L84-88 (OP7)	module instruction	the placer's job "ends at successful dispatch"; fills by the monitor	AL.1
+AL	30	`docs/audit/audit_05jul2026.md` L651, L669, L695	legacy audit (CONTEXT)	the partial-fill flow; "No SL trailing of any kind executes live"; make the ORDER PLACED alert honest	AL-06, AL.1
+AL	31	`docs/audit/integrity_audit_2026.md` L1440, L1510-1530	legacy audit (HISTORICAL counts)	zero-fill counts and orders statuses; the monitor-to-placer flow	AL-10
+AL	32	`tests/unit/test_fix130_partial_fill.py` L4-7	test docstring (stated expectation; not run)	the partial cancel triggers the SL placement chain	AL-03, AL-04
+AL	33	Decision Register D-44 P4, D-48, D-49 (`DECISION_REGISTER_AT_2a43913.md`)	Rama's recorded decisions	boundaries B1, B2, Q1 (b), carve-out (ii)	AL.1
+AL	34	Open Issues Register A09-23, A09-07 (algocore_system `2a43913`)	Rama's recorded answers	which target governs: OPEN; counting at the moment of a fill: OPEN	AL-12, AL-20
+AX	1	1	`orders/order_placer.py` L1434-L1437 (FIX-068)	comment	timeout: do not mark FAILED, do not release; UNKNOWN_IN_FLIGHT; "let reconciler poll the broker"	AX-01
+AX	2	2	`orders/order_placer.py` L655-L657 (FIX-068)	comment	queue value shape `{signal_id, reservation_id, internal_order_ids: list}`; "order_reconciler polls these and resolves them after 3 cycles (45s)"	AX-01
+AX	3	3	`orders/order_placer.py` L758-L760	docstring	the getter is "Called by order_reconciler during CHECK_UNKNOWN_IN_FLIGHT check"	AX-01
+AX	4	4	`docs/design/a2_timeout_retry_design_02jul2026.md` §3, §5, test table rows 1, 3, 5 (02-Jul-2026)	document	the recovery owns a timed-out entry; do not retry; reservation held; dependency on the reconciler thread; "until restart"	AX-01
+AX	5	5	`signals/signal_processor.py` L1465-L1477 (A-2, 02-Jul)	comment (A06 file)	the 15 s recovery is the "SOLE owner"; reservation relinquished without release	AX-01
+AX	6	6	`core/exceptions.py` L215-L218	docstring	`BrokerTimeoutError`: "Caller should apply the G7 backoff sequence (1s / 5s / 30s / soft_kill)"	AX-01 (i)
+AX	7	7	`docs/locked_decisions.yaml` L135-L138 (G7)	document	4-step backoff on 429	AX-01 (i)
+AX	8	8	`docs/locked_decisions.yaml` L648-L668 (OP-LM2, locked 2026-04-16); `orders/order_placer.py` L42-L44	document; docstring	release on every placement-failure path / "Every BrokerError"	AX-01 (ii)
+AX	9	9	`capital/fund_manager.py` L1044-L1050, L2238-L2241	comment (A09 file)	a crashed UNKNOWN_IN_FLIGHT entry's reservation is rebuilt from the ledger for the tag-correlation recovery	AX-01 (v)
+AX	10	10	`orders/order_reconciler.py` L211-L213, L835-L845, L4158-L4168	comment (A12 file; reader-side context)	the absence poll budget 3, "~45s at the 15s reconcile poll, matching FIX-068"; the prepass replaces `_check_unknown_in_flight`	AX-01 (texts)
+AX	11	11	`orders/order_placer.py` L30 (OP8)	docstring	"Thread-safe: _fill_map guarded by threading.Lock"	AX-02, AX-09
+AX	12	12	`orders/order_placer.py` L1771-L1772, L1806-L1807, L1935-L1936, L2093	docstring	"must be thread-safe"; "pops ... atomically, so ... cannot double-process"; "Safe to call once per internal_id"	AX-02
+AX	13	13	`orders/order_placer.py` L195-L206 (OP-EF2c, OP-EF2d)	docstring	the track-failure trigger near-impossible; the fill-before-map race "NOT addressed", "Not production-reachable"	AX-02
+AX	14	14	`orders/order_placer.py` L690-L691	comment	synchronous subscription, "no deadlock risk"	AX-09
+AX	15	15	`orders/order_manager.py` L38-L40, L355-L356	docstring	callers must not wrap `insert_orders_atomic` in their own transaction	AX-09
+AX	16	16	`core/config_loader.py` L1687-L1700; `config/system_config.yaml` L641-L646	configuration	`smart_tgt` master switch "if false, OrderPlacer skips SmartTgt wiring" / "skips register_trade"; trigger and step required fractions	AX-04; AX.2.1
+AX	17	17	`orders/order_placer.py` L597-L603 (BL-7b)	comment and check	CO_PLUS_TGT needs trigger_pct/step_pct; manager without configuration refused	AX-04
+AX	18	18	`config/system_config.yaml` L155-L206, L323-L325, L648-L718; `config/broker_limits.yaml` L38; `core/config_loader.py` L346-L379, L807-L816, L1765-L1808, L2027-L2029, L2205-L2233; `orders/order_placer.py` L571-L596, L625-L628	configuration; comments	committed values, schema defaults, constructor defaults and their comments	AX-05
+AX	19	19	`docs/locked_decisions.yaml` L325-L332 (P11b)	document	partial fill at timeout: force-exit at MARKET, FULLY FAILED, release all	AX-06 (1)
+AX	20	20	`orders/order_placer.py` L1789-L1807 (FIX-028, 2026-05-14 per A04 MO-12); `core/events.py` L113	docstring	protect the filled quantity; record OPEN	AX-06 (1)
+AX	21	21	`docs/locked_decisions.yaml` L618-L621	document	"locked_decisions.yaml is authoritative ... locked wins" (legacy precedence text)	AX-06 (1)
+AX	22	22	`orders/order_placer.py` L403-L404	comment	EOD leg valid though `eod_squareoff` does not populate the map	AX-06 (4)
+AX	23	23	`capital/kill_switch.py` L245	docstring (A13 file)	usage example `on_hard_kill_cancel_fn=order_placer.cancel_all_open`	AX-06 (3)
+AX	24	24	`broker/order_monitor.py` L341-L356, L399-L403	docstring (A04 file)	orphaned PENDING: detect-only against "must be marked FAILED with capital released"	AX-06 (5)
+AX	25	25	`docs/web_claude/01_module_instructions/module_21_order_placer.txt` L11, L54-L75, L90-L98; module 13 L48, L69; module 15 L42; module 16 L17; module 20 L61; module 22 L129	document	"LOCK BEFORE BUILD"; "(lock)" marks locked items; OP5 pipeline; OP8 placement idempotency	AX-06 (6); AX-02 (not compared)
+AX	26	26	`orders/breakeven_manager.py` L395-L397; OP L577, L622	comment	`main.py` never constructs a BreakevenManager; "None = disabled"	AX-07
+AX	27	27	A05 XC-06 (A05 AUDIT L3187-L3197), citing `config/expected_managers.yaml` "expected-absent"	earlier approved record	the breakeven manager is expected absent	AX-07
+AX	28	28	`orders/order_placer.py` L21 (OP4); A01 M-44 (A01 AUDIT L2030)	docstring; earlier record	trade id "inside place()"; the unused import	AX-08
+AX	29	29	`orders/order_placer.py` L775-L801 (B.1, 2026-04-25)	docstring	exit legs rebuilt only; ENTRY skipped and why; broker id as key	AX-10
+AX	30	30	`orders/order_placer.py` L421-L424	comment	"Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT"	AX.2.3 (M-31)
+AX	31	31	`capital/position_sizer.py` L296, L490 (FIX-066)	comment (A09 file)	"order_placer places at entry_price * (1 + entry_offset_pct)"	AX.2.3 (PS-01)
+AX	32	32	A04 CS-08 (A04 AUDIT, block CS-08), MO-12, MO-13; A02 K-28, L-13	earlier approved records	the recovery wiring and the four conditions left to A10 and A12; FIX-028 dating; the switch reaching no acting consumer; P11b's fields	AX-01, AX-04, AX-06
+AX	33	33	Decision Register D-48, D-49	Rama's recorded intent	B1, B2, Q1 (b); the eleven items as "A11 pointers, explained"	AX.2.3

@@ -148,4 +148,12 @@ OPS = [
 ("sub", "- **Records not tied to a single allocated item** (components of STUDY section 4 audited under method step 1): AS-16 to AS-19, AS-21 (and the components also carried by inherited items in AS-20, AS-22, AS-24 to AS-31).",
  "- **Records not tied to a single allocated item** (components of STUDY section 4 audited under method step 1): AS-16 to AS-19, AS-21 (and the components also carried by inherited items in AS-20, AS-22, AS-24 to AS-31).\n"
  "- **The check (summary):** 32 records checked, 26 CONFIRMED and 6 CORRECTED (AS-04, one source mis-assigned; AS-08, an intent source missed and the KNOWN DEFECT basis of part (i); AS-09, one source over-read and two missed; AS-14 point 8; AS-31, a recorded conflict missed; AS-32, a line reference), none NOT SUPPORTED or OUT OF SCOPE; 65 of 65 items disposed once (script); 64 dispositions confirmed and one corrected (A04 CL-17); one missed item, AS-M01, an A15 interface fact carried in section 6.5 and not counted; totals after the corrections: ISSUE 13 (14 if the A04 CL-17 inline side is counted), UNKNOWN / NOT ESTABLISHED 2, MATCH 16, records observation 1."),
+# ---------------- pointer IDs and list wording (assembly) ----------------
+("sub", "the queue's reader is unwired (A10-AP-24, part AX) |", "the queue's reader is unwired (A10-AP-24, part AX: AX-01) |"),
+("sub", "the two-release pattern in part AE's record for A10-AP-02);", "the two-release pattern in part AE's record for A10-AP-02, AE-02);"),
+("sub", "so 36 by a record, 5 by a pointer and 2 inline: A04 CL-17 (inline since the check) and A04 RD-01 (to A04, reason stated);",
+ "so 36 by a record, 5 by a pointer and 2 inline (A06 ET-07; A04 CL-17 since the check). The writer's six pointers: A04 CL-17 and A04 RD-01 (to A04, reason stated);"),
+("sub", "(to part AE's record for A10-AP-06); A06 ET-01 (to part AE's record for A10-AP-01).", "(to part AE's record for A10-AP-06, AE-05); A06 ET-01 (to part AE's record for A10-AP-01, AE-01)."),
+("sub", "(part AE, A10-AP-02; part AX, A10-AP-24).", "(part AE, A10-AP-02: AE-02; part AX, A10-AP-24: AX-01)."),
+("sub", "- Production-effective configuration (A10-U-01, part AX's):", "- Production-effective configuration (A10-U-01, part AX: AX-03, point 1):"),
 ]

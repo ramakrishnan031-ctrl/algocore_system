@@ -30,11 +30,16 @@ def build(part):
 
 if __name__ == "__main__":
     ok = True
+    import json, os
+    cfile = f"{W}/ops_counts.json"
+    counts = json.load(open(cfile)) if os.path.exists(cfile) else {}
     for p in sys.argv[1:]:
         try:
             n, log = build(p)
+            counts[p] = n
             print(f"{p}: {n} ops applied; corr {sum(1 for x in log if x[1]=='corr')}, sub {sum(1 for x in log if x[1]=='sub')}")
         except OpError as e:
             ok = False
             print("FAIL", e)
+    if ok: json.dump(counts, open(cfile, "w"))
     sys.exit(0 if ok else 1)

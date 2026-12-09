@@ -282,25 +282,25 @@ A row's "Parts citing it" names each part and the row of its section n.9 table (
 
 | IS | Source | Check reference |
 |---|---|---|
-| IS-132 | `docs/locked_decisions.yaml` L570-L573 (EV4) | AL check A.1, AL-01 (its subject: subscriber exceptions); A.2.8 |
 | IS-007 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L54-L75 (OP5) | AS check A.1, AS-31 (step 7); C.2 |
-| IS-053 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L174-L205 (its test list) | AS check A.1, AS-31 (L183) |
-| IS-154 | module instructions' "(lock)" markers: module 21 L9, L11, L54; module 13 L48, L69; module 15 L42; module 16 L17; module 20 L61; module 22 L129 (with module 19 L49, module 24 L169, module 37 L46 named at the check) | AX check A.1, AX-06 (module 19 L49, module 24 L169, module 37 L46 added) |
 | IS-016 | `orders/order_placer.py` L42-L44 (OP-LM2 in the module docstring) | AS check A.1, AS-02 (note: narrower than the locked text); C.1 (d) |
 | IS-018 | `orders/order_placer.py` L116-L130 (OP-NS1 to OP-NS3) | AL check C, comments (3); A.2.8 |
 | IS-025 | `orders/order_placer.py` L774-L801 (`rehydrate_fill_map`, B.1) | AL check C, comments (2); A.1, AL-09 |
 | IS-027 | `orders/order_placer.py` L966-L970 (H-3) | AS check A.1, AS-09 (its scope: FundManager's leverage map); C.2 |
-| IS-067 | `orders/order_placer.py` L1061-L1063, L1071 (FIX-071 Part A) | AL check C, comments (1); A.1, AL-14; A.2.8 |
 | IS-031 | `orders/order_placer.py` L1434-L1437 (FIX-068) | AE check A.1, AE-02 (an additional intent source for MATCH part (iv)); C, comments (3) |
-| IS-161 | `capital/fund_manager.py` L1042-L1050, L2238-L2241 (A09's file) | AX check A.1, AX-01 correction 1 (L1042) |
 | IS-037 | `core/exceptions.py` L215-L221, L243-L258, L261-L281, L284-L298 | AX check A.1, AX-01 correction 3 (the date) |
-| IS-149 | `alerts/telegram_notifier.py` L348-L396 (`send`; A14's interface) | AS check A.1, AS-08 (the synchronous `send`, L348-L396) |
-| IS-123 | `docs/audit/audit_05jul2026.md` L632-L639, L668, L696, L704 | AS check C.1 (c) and D, AS-M01 (L668's dashboard clause) |
-| IS-168 | `docs/design/a2_timeout_retry_design_02jul2026.md` §3, §5, test table rows 1, 3, 5 (L3, L34, L58, L66, L77, L98, L107, L130) | AX check A.1, AX-01 correction 1 (L3, L34, L58, L66, L77, L98, L107, L130) |
-| IS-152 | `tests/unit/test_fix130_partial_fill.py` L1-L8 (L4-L7) | AL check A.2.1 (the test exercises the monitor only) |
-| IS-169 | A05 XC-06 (A05 AUDIT L3187-L3197), citing `config/expected_managers.yaml` "expected-absent" (L335-L342) | AX check A.1, AX-07 (`config/expected_managers.yaml` L335-L342) |
+| IS-053 | `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L174-L205 (its test list) | AS check A.1, AS-31 (L183) |
+| IS-067 | `orders/order_placer.py` L1061-L1063, L1071 (FIX-071 Part A) | AL check C, comments (1); A.1, AL-14; A.2.8 |
 | IS-088 | A07 RS-24 (`A07_AUDIT_INTENT_SOURCES_2026-11-24.md` L842; question A07-Q15) | AE check A.1, AE-07 (location L842; its subject: screening); C, Rama's recorded intent |
+| IS-123 | `docs/audit/audit_05jul2026.md` L632-L639, L668, L696, L704 | AS check C.1 (c) and D, AS-M01 (L668's dashboard clause) |
+| IS-132 | `docs/locked_decisions.yaml` L570-L573 (EV4) | AL check A.1, AL-01 (its subject: subscriber exceptions); A.2.8 |
+| IS-149 | `alerts/telegram_notifier.py` L348-L396 (`send`; A14's interface) | AS check A.1, AS-08 (the synchronous `send`, L348-L396) |
+| IS-152 | `tests/unit/test_fix130_partial_fill.py` L1-L8 (L4-L7) | AL check A.2.1 (the test exercises the monitor only) |
 | IS-153 | Open Issues Register A09-23, A09-07 (algocore_system `2a43913`) | AL check C, earlier records (4) (A09-07) |
+| IS-154 | module instructions' "(lock)" markers: module 21 L9, L11, L54; module 13 L48, L69; module 15 L42; module 16 L17; module 20 L61; module 22 L129 (with module 19 L49, module 24 L169, module 37 L46 named at the check) | AX check A.1, AX-06 (module 19 L49, module 24 L169, module 37 L46 added) |
+| IS-161 | `capital/fund_manager.py` L1042-L1050, L2238-L2241 (A09's file) | AX check A.1, AX-01 correction 1 (L1042) |
+| IS-168 | `docs/design/a2_timeout_retry_design_02jul2026.md` §3, §5, test table rows 1, 3, 5 (L3, L34, L58, L66, L77, L98, L107, L130) | AX check A.1, AX-01 correction 1 (L3, L34, L58, L66, L77, L98, L107, L130) |
+| IS-169 | A05 XC-06 (A05 AUDIT L3187-L3197), citing `config/expected_managers.yaml` "expected-absent" (L335-L342) | AX check A.1, AX-07 (`config/expected_managers.yaml` L335-L342) |
 
 ## 3. Conflicts between sources
 

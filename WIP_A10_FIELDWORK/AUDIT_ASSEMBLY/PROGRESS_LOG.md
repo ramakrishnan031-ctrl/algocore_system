@@ -5,3 +5,4 @@
 19:37 IST AUDIT assembler: part transforms built for AE (54 ops) and AS (50 ops) in AUDIT_ASSEMBLY/work; AL, AX next
 19:42 IST AUDIT assembler: all four part transforms build (AE 54, AS 50, AL 51, AX 59 ops; every op matched once)
 19:50 IST AUDIT assembler: evidence file sections 1-5 written (IS-001 to IS-211; IC-001 to IC-028; RS-01 to RS-12); scan clean
+- 2026-12-09 20:06 IST: pointer IDs completed (AE 2, AS 6, AL 1 ops; no unresolved pointer); AS.6 pointer list wording made unambiguous; severity tally by script over whole ISSUE records, cross-checked with each part's n.6 (minor 14, latent 23); D-50 wording made exact; op counts computed (AE 56, AS 57, AL 52, AX 59). Rebuilt AUDIT (totals unchanged: 94 IDs, ISSUE 40, UNKNOWN 5, MATCH 48, not counted 1).

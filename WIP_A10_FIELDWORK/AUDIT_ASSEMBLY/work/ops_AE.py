@@ -187,4 +187,7 @@ OPS = [
 ("corr", "| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20 |",
  "| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20, L27 |",
  "AE check A.2, AE-32: the \"never derives an SL\" sentence is at L27"),
+# ---------------- pointer IDs (assembly) ----------------
+("sub", "as a lifecycle question (A10-AP-36, part AL).", "as a lifecycle question (A10-AP-36, part AL: AL-19)."),
+("sub", "Production-effective values: UNKNOWN / NOT ESTABLISHED (A10-U-01, part AX).", "Production-effective values: UNKNOWN / NOT ESTABLISHED (A10-U-01, part AX: AX-03)."),
 ]

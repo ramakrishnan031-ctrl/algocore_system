@@ -90,7 +90,8 @@ for e in entries:
         p, r = part_of(c)
         if p and r is not None:
             rowmap.setdefault(f"{p}{r}", []).append(e["IS"])
-json.dump({"rowmap": rowmap, "IS": IS, "checkadded": {e["IS"]: e["key"] for e in entries if e["checks"]}}, open(f"{W}/is_map.json", "w"), indent=0)
+checkIS = {p: sorted(e["IS"] for e in entries if f"{p}c" in e["cites"]) for p in PARTS}
+json.dump({"rowmap": rowmap, "IS": IS, "checkIS": checkIS, "sec": {e["IS"]: e["sec"] for e in entries}, "n": len(entries)}, open(f"{W}/is_map.json", "w"), indent=0)
 
 def I(*keys): return ", ".join(IS[k] for k in keys)
 
@@ -203,7 +204,7 @@ with open(OUT, "w", encoding="utf-8") as f:
     w("(b) Sources a part's draft cites that a check also cited for a further record or with a correction (the row is in sections 2.1 to 2.5):")
     w()
     w("| IS | Source | Check reference |\n|---|---|---|")
-    for e in entries:
+    for e in sorted(entries, key=lambda x: x["IS"]):
         if e["sec"] != "2.6" and e["checks"]:
             w(f"| {e['IS']} | {e['src']} | {CHECKREF.get(e['key'], '; '.join(c[:2] + ' check' for c in e['checks']))} |")
     w()

@@ -286,7 +286,7 @@ Interface facts only; each owner keeps its logic, IDs, classifications, treatmen
 
 ### 7.6 Totals
 
-- **Allocated items:** 55 (13 AUDIT points, 4 UNKNOWN items, 38 inherited items); disposed in section 7.2: 55, each exactly once (none missing, none extra, none twice; both "A04 CS-10"-style and "CS-10 (A04)"-style forms matched). Of the 38 inherited items, 35 are disposed by an AL record (three of them, A02 T-14, A07 XS-19 and A09 FL-02, with a further pointer to another part for the part counted there), 2 by a pointer that counts nothing here (A04 CS-08, to part AX's record for A10-AP-24; A04 CG-02, an A11 pointer, explained, under D-49, with its owner text verbatim and the handoff point P5-S006) and 1 inline (A03 R-06: FACT; CO activation counted in AS-01).
+- **Allocated items:** 55 (13 AUDIT points, 4 UNKNOWN items, 38 inherited items); disposed in section 7.2: 55, each exactly once (none missing, none extra, none twice; both "A04 CS-10"-style and "CS-10 (A04)"-style forms matched). Of the 38 inherited items, 35 are disposed by an AL record (three of them, A02 T-14, A07 XS-19 and A09 FL-02, with a further pointer to another part for the part counted there), 2 by a pointer that counts nothing here (A04 CS-08, to part AX's record for A10-AP-24, AX-01 (iv); A04 CG-02, an A11 pointer, explained, under D-49, with its owner text verbatim and the handoff point P5-S006) and 1 inline (A03 R-06: FACT; CO activation counted in AS-01).
 - **Records:** 20 IDs, AL-01 to AL-20, contiguous, each defined once.
 
 | Result | Count | IDs |

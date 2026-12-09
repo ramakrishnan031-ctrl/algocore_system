@@ -511,15 +511,101 @@ insert_orders_atomic and the transaction primitive (P2-S080 to P2-S094); not rep
 
 ## 8. Correlation and EXCLUDED call sites
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 8.1 Correlation of order events to trade, signal and reservation
+- P3-S086 FACT (identifier chain, in-session): signal_id -> trade_id: trades.signal_id at create_trade (P2-S082) and signals.trade_id via
+  link_signal_trade (P3-S081); trade_id -> reservation_id: trades.reservation_id (P2-S082) and _FillEntry.reservation_id (P2-S060);
+  broker order -> trade: orders.order_id (broker id, primary key) with orders.trade_id (P2-S084/P2-S085); event -> trade: the
+  event's internal_order_id is the _fill_map key, whose value carries trade_id and reservation_id (P3-S020, P3-S024, P3-S033). The
+  internal id is PlacedOrder.internal_order_id, generated per adapter place_order call as "ord_" + uuid4 hex (core/ids.py:60-66;
+  broker/zerodha_adapter.py:605; A04) and passed to track() as the watch key (P2-S060). It is not stored in the database (OM:14-16).
+- P3-S087 FACT: A10's handlers correlate on internal_order_id only. They do not compare event.broker_order_id, symbol, side or quantity
+  with the fill-map entry or with the orders row (absent; OP:1774-1786, 1809-1833, 1942-1963, 2098-2122).
+- P3-S088 FACT (stability across retries): each pass of place()'s retry loop that reaches the adapter calls place_order afresh (P2 section
+  5), and each adapter call generates a new internal id (broker/zerodha_adapter.py:605). Only the EntryResult of the attempt that returns
+  is put into _fill_map (OP:1588-1607). INTERPRETATION: an earlier attempt that produced a broker order but ended in an exception would
+  have no fill-map entry and no watch from place(), so its events would not be correlated by A10 (P2-S092(d) records the adapter-side
+  question as UNKNOWN / NOT ESTABLISHED).
+- P3-S089 FACT (stability across partial fills): the same watch entry, and so the same internal_order_id, is used for every PARTIAL poll
+  and the final COMPLETE or terminal event of one order (MON:883-908, 981-1012, 1022-1064; A04). A10 receives a single event at
+  COMPLETE or termination carrying the cumulative quantity (P3-S023).
+- P3-S090 FACT (stability across restart): after restart both the monitor and rehydrate_fill_map use the broker order id as the
+  internal id (P3-S017, P3-S019); ENTRY rows are not put back into _fill_map. The trade_id and reservation_id are not recoverable from an
+  event for a rehydrated ENTRY order through A10 (P3-S019).
+- P3-S091 FACT (event with no matching entry): dropped silently by all three handlers, with no log, metric or alert in OrderPlacer
+  (P3-S021). OrderManager's writer still runs for OrderStatusChanged (P3-S071) and matches on broker id.
+- P3-S092 FACT (broker tag, pointer): the entry order's broker tag is truncate_tag_for_broker(tag or trade_id), i.e. the first 16
+  characters of the trade_id when no tag is passed (P2-S038; core/ids.py:104-124). A10's fill and status handlers do not use the tag. The
+  monitor's orphan cleanup docstring says the reconciler correlates crashed PENDING trades "to its broker order by tag" (MON:351-354;
+  A12 pointer). INTERPRETATION: the 16-character tag keeps "trd_" plus 12 hexadecimal characters of the trade id, so it is a truncated,
+  not a full, identifier.
+
+### 8.2 EXCLUDED call sites (Rama's decision (B), 09-Dec-2026; plan section 3a)
+- P3-S093 FACT (list only; not studied, not written up, nothing inferred):
+  | Call site | Enclosing method (by line position) | Status |
+  | orders/order_protocol_limit.py:324 clamp_exit_into_band | LimitTripleProtocol.place_exits | EXCLUDED (carve-out addendum later) |
+  | orders/order_protocol_limit.py:346 clamp_exit_into_band | LimitTripleProtocol.place_exits | EXCLUDED (carve-out addendum later) |
+  | orders/order_protocol_limit.py:560 clamp_exit_into_band | LimitTripleProtocol.place_tgt_only | EXCLUDED (carve-out addendum later) |
+  | orders/order_placer.py:2715 calc_tgt_price | OrderPlacer.retry_tgt_for_trade | EXCLUDED (carve-out addendum later) |
+  | orders/order_placer.py:2872 calc_tgt_price | OrderPlacer._place_limit_triple_exits | EXCLUDED (carve-out addendum later) |
+  | orders/order_placer.py:3166 calc_tgt_price | OrderPlacer._place_co_tgt_exit | EXCLUDED (carve-out addendum later) |
+  | orders/order_placer.py:3565 calc_tgt_price | OrderPlacer._retry_limit_triple_exits | EXCLUDED (carve-out addendum later) |
+  _compute_tgt (order_placer.py:4387-4389, calc_tgt_price at :4389) is P1's (P1-S126). The handoff into the methods that contain
+  :2872 and :3166 is recorded in section 5 (P3-S056); nothing inside them is described here.
 
 ## 9. Restart and recovery (entry side)
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P3-S094 FACT (in-memory entry-stage state lost on restart): _fill_map (P3-S006), _timeout_recovery_queue (P1-S040, P3-S013) and the
+  link from internal_order_id to trade/reservation (P3-S086) exist only in memory. rehydrate_fill_map restores only SL/TGT/EOD rows
+  (P3-S017); no code restores ENTRY rows or the timeout queue (git grep: the queue's only writer is OP:1457-1463; no loader exists).
+- P3-S095 FACT (durable entry-stage state available at restart): trades rows (status PENDING_FILL / PENDING / UNKNOWN_IN_FLIGHT / OPEN /
+  FAILED ..., reservation_id, qty_planned, entry_target_price, sl_initial, tgt_initial; P2-S082), orders rows for entries that reached
+  persistence (broker id, status as last written by OrderManager, qty_filled, avg_fill_price; P3-S074), signals.trade_id, and the A09
+  ledger (fm_ledger; A09). Nothing durable records the internal_order_id or the fill-map content (OM:14-16).
+- P3-S096 FACT / INTERPRETATION (entry orders still working at restart): the monitor re-watches them under the broker id (P3-S019);
+  their fill, partial-termination or terminal events find no _fill_map entry and are ignored by OrderPlacer (P3-S019, P3-S021), so A10
+  makes no commit_to_used, no record_entry_fill, no release and no protective handoff for them; OrderManager still updates their orders
+  rows. The rehydrate docstring gives the reason for skipping ENTRY rows (P3-S018) and points to fund_manager.rehydrate_from_open_trades
+  for capital; A09's commit_adopted_entry docstring says that replay covers only OPEN/PARTIAL trades and that crashed PENDING /
+  UNKNOWN_IN_FLIGHT entries are recovered by the reconciler's tag-correlation pass (capital/fund_manager.py:1042-1050; A09/A12
+  pointers). Which component closes the gap for a working ENTRY order whose trade row is PENDING at restart, and with what result, is
+  A12's subject; at the A10 level it is not handled.
+- P3-S097 FACT (startup order, call sites only): main.py runs fund_manager.rehydrate_from_open_trades (main.py:2815), later
+  order_monitor.rehydrate_from_store (main.py:3952) and order_placer.rehydrate_fill_map (main.py:3955), then order_monitor.start() and
+  order_reconciler.start() (main.py:3960-3961), asserts that the synchronous startup reconcile has run (main.py:3968-3971), then starts the
+  signal processor (main.py:3974). A01/A12 own that sequence.
+- P3-S098 FACT (timeout-queued trades): a trade queued at OP:1457-1463 is held in memory only; after restart it is a trades row with
+  status UNKNOWN_IN_FLIGHT (if the best-effort status write succeeded, P2-S052) or PENDING, with no orders row from place(). Its recovery
+  is the reconciler's (A12; A04 CS-08 records that the reconciler is built without the placer, so get_timeout_recovery_trades is not read in
+  production wiring — inherited item, not re-examined here).
+- P3-S099 UNKNOWN / NOT ESTABLISHED: whether any entry order was working at a restart in production, and what happened to it; no
+  database, log or broker evidence was read.
 
 ## 10. Configuration keys read
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P3-S100 FACT: The A10 entry-side handlers (OP:1767-2239) and the OrderManager methods in scope read no configuration file directly. The
+  values they use that originate in configuration are: (a) self._smart_tgt_config.trigger_pct and .step_pct at OP:2230-2231, from
+  system.smart_tgt passed at main.py:3072; committed trigger_pct 0.005 and step_pct 0.003 (config/system_config.yaml:643-644);
+  SmartTgtConfig declares enabled, trigger_pct and step_pct without defaults (core/config_loader.py:1687-1689) — reached only for
+  CO_PLUS_TGT (P3-S052); (b) smart_tgt.enabled (committed true, config/system_config.yaml:642) is NOT read by the registration at
+  OP:2204-2208 (it is read only for the ORDER PLACED alert, OP:1749, P2-S065); the schema comment says "if False, OrderPlacer skips
+  register_trade" (core/config_loader.py:1687) and the YAML comment "if false, OrderPlacer skips SmartTgt wiring"
+  (config/system_config.yaml:642) — intent sources vs code, for the AUDIT; (c) strategy attributes trailing_sl_enabled,
+  trailing_sl_breakeven_trigger_pct, trailing_sl_partial_lock_trigger_pct, trailing_sl_partial_lock_sl_pct are referenced at OP:2178,
+  2190-2192 but unreachable (P3-S050); (d) default_order_protocol (code default "LIMIT_TRIPLE", not wired, P1-S045) decides every
+  protocol branch in the handlers through fill_entry.order_protocol (P3-S029).
+- P3-S101 FACT (monitor settings that trigger the B1 cancel routes; consumer is A04's monitor, listed for the entry-flow view only):
+  order_monitor fill_timeout_sec (committed 60, config/system_config.yaml:194; validator >= 5, core/config_loader.py:415-428);
+  partial_fill_timeout_minutes (committed 5, yaml:739); force_close_time (committed "15:15", yaml:740); entry_gate.min_pending_rr
+  (committed 1.0, yaml:660; schema default 0.0, core/config_loader.py:1809); wired at main.py:3004-3011. Production-effective values:
+  UNKNOWN / NOT ESTABLISHED.
+- P3-S102 FACT: No configuration key controls whether A10 commits, releases, records the fill or hands off to protection; those steps
+  are unconditional in the handlers (OP:1849, 1867, 1991, 2005, 2040, 2057, 2118, 2139).
 
 ## 11. Inherited items in scope
 

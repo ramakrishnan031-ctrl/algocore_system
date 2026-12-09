@@ -710,7 +710,46 @@ P2-S106 FACT. Kill-switch interaction with retries: the pre-submit kill-switch c
 iteration (P2-S048), so a kill activated during a 429 or 16388 retry stops the next submission.
 
 ## 9. Configuration keys read in scope
-STATUS: IN PROGRESS
+STATUS: DONE
+
+A02 owns the definitions. Committed value, code-effective value and production-effective value are kept apart;
+production-effective values are UNKNOWN / NOT ESTABLISHED throughout (no VM evidence in this study).
+
+P2-S107 FACT. broker_limits.rate_limit_backoff.max_placer_retries — committed 3 (config/broker_limits.yaml:38); model
+default 3 with validator >= 0 (core/config_loader.py:2205, :2226-2233); the block itself defaults to
+RateLimitBackoffConfig() if omitted (:2254-2256). Read path: main.py:3073 passes app_config.broker_limits.rate_limit_backoff
+to OrderPlacer; OrderPlacer falls back to RateLimitBackoffConfig() if None (order_placer.py:626-628); read at
+order_placer.py:1316. Code-effective value on the committed files: 3, i.e. up to 4 engine executions (P2-S047). The
+other fields of the block (initial_delay_sec, max_delay_sec, multiplier, jitter_sec) are not read in P2 scope (A04's
+adapter uses them).
+
+P2-S108 FACT. system.smart_tgt.enabled — committed true (config/system_config.yaml:642); required field with no default
+(core/config_loader.py:1686). Read in P2 scope only for the ORDER PLACED alert's smart_on flag via
+getattr(self._smart_tgt_config, "enabled", False) (order_placer.py:1746-1750); main.py:3072 passes
+app_config.system.smart_tgt. (A02 K-28 records that the switch reaches no acting consumer; inherited; the acting side is
+A11's.)
+
+P2-S109 FACT. system.capital.sl_limit_offset_pct — committed 0.005 (config/system_config.yaml:204); model default 0.005,
+validator 0 <= v < 0.10 (core/config_loader.py:346, :357-362). main.py:3021 passes it to LimitTripleProtocol (stored at
+order_protocol_limit.py:167; constructor default DEFAULT_SL_LIMIT_OFFSET_PCT = 0.005, orders/price_math.py:159). Not read
+by the entry execute; used only by the exit legs (A11). Recorded because it is the only configuration value injected
+into an A10 protocol constructor.
+
+P2-S110 FACT. Protocol choice has no configuration key: OrderPlacer.default_order_protocol (code default
+"LIMIT_TRIPLE", order_placer.py:572) and FullEntryEngine.default_protocol (code default "LIMIT_TRIPLE",
+full_entry_engine.py:61) are not passed by main.py (P2-S012, P2-S016), and the strategy key order_protocol is not read
+(P2-S018). Code-effective protocol for every entry on the committed wiring: "LIMIT_TRIPLE".
+
+P2-S111 FACT. No other configuration key is read inside the P2 scope (orders/entry_engine.py, orders/full_entry_engine.py,
+the two protocol execute methods, order_placer.py:1307-1763 and :4391-4706, order_manager.py:66-391). Keys used by the
+adapter during place_order (for example force_intraday_only, delivery_enabled, the product map, tick data) are A04's /
+A02's; keys read in place() before L1307 (for example entry_gate.min_effective_rr, slippage settings, market windows)
+are P1's.
+
+P2-S112 FACT. Non-key constants in scope that affect behaviour: the 16-character broker tag limit (core/ids.py:124);
+the literal kite code 16388 (order_placer.py:1361, :1378); the trade status literals 'PENDING_FILL'
+(order_manager.py:236), "PENDING" (order_placer.py:1065), "UNKNOWN_IN_FLIGHT" (:1449), "FAILED" / "REJECTED" defaults
+(:4398, :1393); the orders status literal 'PENDING' (order_manager.py:377).
 
 ## 10. Inherited items in scope
 STATUS: IN PROGRESS

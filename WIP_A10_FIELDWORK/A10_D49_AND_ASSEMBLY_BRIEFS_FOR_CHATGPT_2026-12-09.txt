@@ -1,42 +1,37 @@
-A10 — PROPOSED D-49 AND THE ASSEMBLY BRIEFS (for ChatGPT's review; then Rama's decision)
-Prepared by Claude: 09-Dec-2026, 14:28 IST. Responds to A10_STUDY_ASSEMBLY_METHOD_RECOMMENDATION_FOR_CLAUDE_2026-12-09.txt.
-Nothing committed or pushed; no helper briefed or started; Rama has not yet chosen (a) or (b).
+A10 — PROPOSED D-49 (REVISION 1) AND THE ASSEMBLY BRIEFS (for ChatGPT's review; then Rama's decision)
+Prepared by Claude: 09-Dec-2026, 14:28 IST; Revision 1: 09-Dec-2026, 14:39 IST, after ChatGPT's review of the same day
+(A10_CHATGPT_REVIEW_D49_AND_ASSEMBLY_BRIEFS_2026-12-09.txt). Nothing committed or pushed; no helper briefed or started; Rama has
+not yet chosen (a) or (b).
 
-1. THE PROPOSED DECISION REGISTER CHANGE
-- Number: D-49 (next free; Decision Register Thirty-first version). Parent: main ac94171. One file, 15 insertions, 1 deletion
-  (the revision-history line and the new entry). Staged diff: A10_D49_PROPOSED_STAGED.diff, SHA-256
-  6aee43658b048b43d76685b2de8d6e8f7103d4fad6da48b79037129d1f0ead4b. Validator: 95 checks, PASS. Identifier scan: 0 findings.
-- Affected D-48 wording (D-48, Exact decision, working method): "Claude assembles, validates and owns the complete STUDY".
-  D-48 itself is NOT edited: as D-45 did for D-44, D-49 records the difference so the method is not changed silently.
-- D-49 also records the three STUDY-stage decisions Rama has already confirmed by read-back (Q1 (b); the carve-out (ii);
-  the eleven items "A11 pointers, explained"), so all four post-D-48 decisions sit in one entry.
-- The "Rama approval" field holds a bracketed placeholder for the assembly method; Rama's words replace it before the A10
-  STUDY commit. D-49 is committed with the STUDY (as D-45 was), so its final diff is reviewed again with the STUDY package.
+REVISION 1 CHANGE NOTE (only the points raised; nothing else changed)
+1. D-49 Status: "APPROVED ..." replaced by "PROPOSED — the assembly method is pending Rama's decision; Q1, the carve-out and the
+   eleven items were confirmed by Rama on 2026-12-09 (Rama approval). Not APPROVED until Rama's decision on the assembly method is
+   recorded in this entry and he approves the commit that records it, after ChatGPT's review of its exact diff."
+2. Revision-history line: now "decision D-49 PROPOSED (... confirmed by Rama on 09-Dec-2026, and the STUDY assembly method,
+   pending Rama's decision); not yet recorded as approved." It no longer says the decisions are recorded with the STUDY commit.
+3. The bracketed placeholder for the assembly approval is kept until Rama chooses.
+4. Assembler brief: the hand-back line now says that conflicting statements (draft against check, or between parts) are
+   reported to Claude and never resolved by assumption. The checker brief is unchanged.
+New staged diff: A10_D49_PROPOSED_STAGED.diff (same name, replaces the earlier one), SHA-256
+b3a419e7ec7f673dd53c3d01a51ef131496a0997befe3ac7b223d99d80d3832d; parent ac94171; 1 file, 15 insertions, 1 deletion; validator
+95 checks PASS; identifier scan 0 findings.
 
-2. CONFIRMATION THAT THE BRIEFS KEEP THE BOUNDARIES
-- Helpers read only; they write only in the fieldwork folder; backups to wip/a10-fieldwork; identifier scan before every push;
-  Claude Opus 5.5 high; at most two helpers (assembler first; checker after it returns).
-- Every statement is carried with its ID and label; corrected statements keep the draft wording below the corrected text;
-  P5-S090 marked superseded by D-49; all 28 additions carried under their own IDs; nothing dropped, merged or renumbered;
-  counts reconciled per part.
-- No classification (no ISSUE/MATCH/KNOWN DEFECT); interpretations and unknowns keep their labels.
-- Q1, the seven-call carve-out (addendum kept as its own section, not extended), the eleven items (verbatim owner text,
-  handoff point, A11 explanation), B1 and B2, and the A03/A04/A09/A13 limits are written into the briefs.
-- The STUDY is DRAFT for ChatGPT's step-5 review; the RECONCILED TOPIC RECORD governs where it differs (stated at approval,
-  as for A09).
+WHAT HAPPENS NEXT
+- I ask Rama by question box: (a) Claude assembles alone under D-48 as written, or (b) D-45's method, with his explicit approval
+  of D-49's assembly paragraph as written. No helper starts before that.
+- If (b): his words replace the placeholder; Status and the revision-history line become the approved form ("APPROVED. Recorded
+  on Rama's approval of this commit after ChatGPT's review of its exact diff."; "Rama's decisions of 09-Dec-2026, recorded with
+  the commit of the A10 STUDY"); that final D-49 diff is reviewed by ChatGPT with the STUDY package before the commit.
+- If (a): the assembly paragraph and its rationale/approval parts are removed; D-49 keeps the three confirmed decisions, in the
+  same approved form, reviewed with the STUDY package.
 
-3. WHERE I WAIT
-After ChatGPT's review of this file and the staged diff, I ask Rama by question box to choose (a) or (b) and, for (b), to
-approve D-49's wording. No helper starts before that approval. If Rama chooses (a), D-49 keeps the three confirmed decisions
-and drops the assembly paragraph, and I assemble myself.
-
-4. PROPOSED D-49 — READABLE WORD DIFF ({+added+}; the long revision-history line shown from the change)
+PROPOSED D-49 — READABLE WORD DIFF ({+added+}; the long revision-history line shown from the change)
 diff --git a/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md b/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
-index 45b2627..ad4daa6 100644
+index 45b2627..42753bb 100644
 --- a/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
 +++ b/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/DECISION_REGISTER_2026-11-04.md
 @@ -5 +5 @@
-[Revision history line, unchanged up to] ...{+Thirty-first version, 2026-12-09: decision D-49 (the A10 STUDY-stage decisions: the protective-leg boundary Q1 (b), the post-fill carve-out under D-44 P4, the eleven inherited exit-code items and the STUDY assembly method), Rama's decisions of 09-Dec-2026, recorded with the commit of the A10 STUDY.+}
+[Revision history line, unchanged up to] ...{+Thirty-first version, 2026-12-09: decision D-49 PROPOSED (the A10 STUDY-stage decisions: the protective-leg boundary Q1 (b), the post-fill carve-out under D-44 P4 and the eleven inherited exit-code items, confirmed by Rama on 09-Dec-2026, and the STUDY assembly method, pending Rama's decision); not yet recorded as approved.+}
 @@ -680,0 +681,14 @@
 {+## D-49 — A10 STUDY-stage decisions: the protective-leg boundary, the post-fill carve-out, eleven inherited exit-code items and the STUDY assembly method+}
 
@@ -50,10 +45,10 @@ index 45b2627..ad4daa6 100644
 {+| Evidence | Claude's A10 STUDY part plan (Revisions 1 and 2, with its sections 3a and 3b), the Round 2, Round 3 and Round 4 reports and ChatGPT's reviews and recommendations of 09-Dec-2026 (not kept as files, D-17); the A10 STUDY, its method section, and its evidence files; D-44 P4; D-48; the Topic Completion Register, entry A10. |+}
 {+| Rama approval | (Q1) Rama's decision of 09-Dec-2026, read back in the Claude chat and confirmed "Confirmed as written". (Carve-out) Rama's selections in the Claude chat on 2026-12-09, "(ii) Keep D-44; narrow carve-out" and, for the round then pending, "(B) Start now, disputed calls excluded", read back and confirmed "Confirmed as written". (Eleven items) Rama's confirmation in the Claude chat on 2026-12-09 of the read-back "A11 pointers, explained": "Confirmed as written". (Assembly) [Rama's approval, with its words, to be inserted here before the A10 STUDY commit; the assembly helpers start only after it.] |+}
 {+| Affected documents | The A10 STUDY and its evidence files; the Topic Completion Register, entry A10. D-44 and D-48 are not changed. |+}
-{+| Status | APPROVED. Recorded on Rama's approval of this commit after ChatGPT's review of its exact diff. |+}
+{+| Status | PROPOSED — the assembly method is pending Rama's decision; Q1, the carve-out and the eleven items were confirmed by Rama on 2026-12-09 (Rama approval). Not APPROVED until Rama's decision on the assembly method is recorded in this entry and he approves the commit that records it, after ChatGPT's review of its exact diff. |+}
 
 
-5. ASSEMBLER BRIEF (ASSEMBLY/BRIEF_ASSEMBLER.md)
+ASSEMBLER BRIEF (ASSEMBLY/BRIEF_ASSEMBLER.md)
 ================================================================
 # A10 STUDY ASSEMBLER (read tools/BRIEF_COMMON.md first; its security, saving and evidence rules apply)
 Authority: proposed D-49 (assembly), effective only after Rama's approval. You assemble; you decide nothing.
@@ -118,9 +113,10 @@ classification; boundaries as plan 3, 3a, 3b; interpretations stay INTERPRETATIO
 FIRST ACTION: create the six evidence skeletons and the STUDY skeleton, log in ASSEMBLY/PROGRESS_LOG.md, back up
 ("ASSEMBLY assembler <step>"). Save, log and back up after each file and at least every 15 minutes. If resumed, read the log
 and continue. Not complete until the final backup prints SAVED AND VERIFIED. Hand-back: files, line counts, statement counts
-per evidence file reconciled against the parts, anything you could not place (for Claude), last SAVED AND VERIFIED line.
+per evidence file reconciled against the parts, anything you could not place or that conflicts between a draft and its
+check or between parts (for Claude; never resolve it by assumption), last SAVED AND VERIFIED line.
 
-6. ASSEMBLY CHECKER BRIEF (ASSEMBLY/BRIEF_ASSEMBLY_CHECKER.md)
+ASSEMBLY CHECKER BRIEF (ASSEMBLY/BRIEF_ASSEMBLY_CHECKER.md; unchanged)
 ================================================================
 # A10 STUDY ASSEMBLY CHECKER (read tools/BRIEF_COMMON.md first; its security, saving and evidence rules apply)
 Authority: proposed D-49 (assembly), effective only after Rama's approval. You check; you do not edit the assembly.

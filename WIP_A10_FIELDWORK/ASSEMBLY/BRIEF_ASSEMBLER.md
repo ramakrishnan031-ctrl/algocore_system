@@ -61,4 +61,5 @@ classification; boundaries as plan 3, 3a, 3b; interpretations stay INTERPRETATIO
 FIRST ACTION: create the six evidence skeletons and the STUDY skeleton, log in ASSEMBLY/PROGRESS_LOG.md, back up
 ("ASSEMBLY assembler <step>"). Save, log and back up after each file and at least every 15 minutes. If resumed, read the log
 and continue. Not complete until the final backup prints SAVED AND VERIFIED. Hand-back: files, line counts, statement counts
-per evidence file reconciled against the parts, anything you could not place (for Claude), last SAVED AND VERIFIED line.
+per evidence file reconciled against the parts, anything you could not place or that conflicts between a draft and its
+check or between parts (for Claude; never resolve it by assumption), last SAVED AND VERIFIED line.

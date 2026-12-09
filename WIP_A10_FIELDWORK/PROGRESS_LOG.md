@@ -14,3 +14,4 @@
 - 2026-12-09 13:52 IST: Rama confirmed read-back: Round 4 start (Opus 5.5 high); 11 items 'A11 pointers, explained' (plan 3b). Checkers starting.
 - 2026-12-09 14:07 IST: Round 4 done (P3 125/9, addendum 20/1, 7 missed; P5 80/11/1 superseded, 7 missed; 140-row map PASS). All parts written and checked. Assembly method question raised.
 - 2026-12-09 14:28 IST: proposed D-49 staged in prep (sha 6aee4365...); assembly briefs written; sent for ChatGPT review; waiting for Rama's choice.
+- 2026-12-09 14:39 IST: D-49 Revision 1 (PROPOSED status; revision line) after ChatGPT review; sha b3a419e7...; sent.

@@ -91,7 +91,45 @@ Method: line diff (checkwork/diffs.py) of each CORRECTED statement against its d
   parenthesis change at P1-S072; neither changes a fact). P5-S054's row-level corrections are verified in C/F2.
 
 ## C. The 140-row map
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: checkwork/mapchk.py (python3 -I -B). The A10 owner rows were parsed from the nine approved RECONCILED TOPIC RECORDS at
+algocore_system ac94171 (A01 L306, A02 L343, A03 L407, A04 L416, A05 L468, A06 L533, A07 L545, A08 L509, A09 L637) and from
+direction Revision 1 section 5; the map rows from evidence 5, P5-S054.
+
+- Rows: 140, numbered 1-140 without gap (evidence 5 L57-L196).
+- IDs and owner topics: the (owner topic, ID) sequence of the map is identical, row by row and in order, to direction Revision 1
+  section 5, which is itself identical to the A10 owner rows of the nine RECONCILED records (140 = A01 7, A02 9, A03 10, A04 40,
+  A05 12, A06 12, A07 7, A08 4, A09 39). No duplicate pair, no duplicate bare ID.
+- No reclassification: the map carries no classification, status or treatment column, and no row assigns one; the only
+  classification word in the rows is the quoted fact that FL-27 "is a MATCH row whose owner is A09" (row 135), which restates the
+  A09 AUDIT (L2625). Owner topics unchanged in all 140 rows.
+- Check corrections of P5-S054: rows 5 and 63 (OP:2329-2338 "MIS" default), 6 (OP:421-424 / 425-428), 62 (CG-05: no direction
+  passed, OP:2347-2352, cost_calculator.py:272-280), 93 (RP-09: "P1; P3 carve-out addendum (post-fill side)", P3A-S013 to S016)
+  applied as the check states; row 59 part column "P5 (A11 pointer)" (P5 CHECK D point 8) applied. Rows 94 (RP-16) and 102 (PD-02)
+  carried unchanged with "(CONFLICT — reported to Claude)" (see H). Draft wording of all changed rows kept below the table.
+- The eleven D-49 rows (43 CS-10, 59 PR-10, 60 PR-11, 61 CG-02, 62 CG-05, 63 CG-06, 64 CG-07, 71 IN-07, 103 PD-05, 129 FL-09,
+  135 FL-27): each carries (a) the owner text, verbatim, with its AUDIT file and line: all ten Owner lines compared character for
+  character with A04_AUDIT_2026-11-13.md L3143, L4483, L4497, L4752, L4794, L4808, L4822, A05_AUDIT_2026-11-15.md L1910,
+  A09_AUDIT_2026-12-06.md L971, L2423: identical; each line lies inside its item's block (headings CS-10 L3133, PR-10 L4473,
+  PR-11 L4487, CG-02 L4742, CG-05 L4784, CG-06 L4798, CG-07 L4812, IN-07 L1900, PD-05 L961, FL-09 L2412); FL-27 is the MATCH row
+  at A09 AUDIT L2625 whose result cell says "owner A09": quoted correctly; (b) the A10 handoff point: P5-S001 for IN-07, CS-10,
+  PR-10, PR-11, PD-05 and P5-S006 for CG-02, CG-05, CG-06, CG-07, FL-09, FL-27, exactly as the assembler brief; (c) the sentence
+  "The code is exit work that D-48 B2 and Q1 (D-49) give to A11; A11 records its substance." (capitalised; otherwise the brief's
+  text). Evidence 5 section 2 indexes the eleven with the same lines and handoff points. No owner, classification, status or
+  treatment changed; the carve-out is not extended to any of them (none marked for the addendum).
+- Result: PASS, with the presentation/consistency points below (none changes an ID, owner or classification):
+  C-1 (minor) P5-S055 (count check, carried unchanged and CONFIRMED) states part counts "P3 18 ... P3 carve-out addendum 5"; after
+      the assembly changes the part column counts are P1 66, P2 57, P3 32, P5 32, addendum 6 (script recount). The check note
+      already warns "Counts change if the RP-09 correction is applied"; any STUDY sentence using these counts must use the new ones.
+  C-2 (minor) Row 107 (PD-10) cites P3-S053 but its part column reads "P1; P3 carve-out addendum" without "P3".
+  C-3 (minor) Row 4 (M-08) cites P3-S070 twice (in the P3-S108 list and again "as corrected at check").
+  C-4 (minor) Rows 73 (IR-01), 74 (DC-08), 75 (DC-09) and 131 (FL-11) cite no A10 statement ID. For 73-75 the A10 side is the
+      P5 row text itself (part of P5-S054); row 131 cites only "P1 section 4.14"; the statement holding the OP:1272 comment is
+      P1-S072 (as corrected). These rows are the draft's, unchanged and not flagged by the P5 check.
+  C-5 (presentation) The map is a list of pipe rows inside the P5-S054 bullet with no header/separator row (as in the draft), so
+      it does not render as a table; the CONFLICT notes of rows 3, 61, 94, 102, 123, 130, 132, 139 and the row-59 marker sit after
+      the closing pipe. Text is complete; rendering only.
 
 ## D. STUDY sentences
 STATUS: IN PROGRESS
@@ -102,8 +140,25 @@ STATUS: IN PROGRESS
 ## F. Spot check against the code
 STATUS: IN PROGRESS
 
-## F2. Evidence file 5 (prior-topic handoff map)
-STATUS: IN PROGRESS
+## F2. Evidence file 5 (the prior-topic handoff map)
+STATUS: DONE
+
+Method: script (checkwork/mapchk.py) for rows, IDs, owners, order and citations; manual line-by-line comparison for the ten
+Owner texts (section C); script/grep of the Open Issues Register for section 3.
+
+- All 140 rows present exactly once; source topic and ID of every row match the A10 owner row of the approved RECONCILED record
+  of that topic and the direction order (140/140).
+- Owner text and AUDIT line: the map quotes owner text only for the eleven D-49 rows (the brief requires it only there); 11/11
+  verbatim and at the cited lines (section C). For the other 129 rows only the owner topic is given, and it matches.
+- A10-side citations: every Pn-Snnn / Pn-Mnn / P3A-Snnn ID cited in the 140 rows (including range endpoints) exists as a
+  statement in evidence files 1-5: 0 unresolved. Two bare references ("S054", "S059" in row 84) are P1-S054 / P1-S059 by context
+  and exist. Rows citing no statement ID: 73, 74, 75, 131 (point C-4).
+- Assembler's additions to the rows (P3 citations from P3-S108; P3 CHECK C suggestions; P3A citations from the addendum section 7):
+  all verified against the source lists; details in H.
+- Open Issues Register list (section 3): 26 + 8 = 34 entries, exactly the IDs of direction Revision 1 section 5, each under its
+  own topic, quoted from OPEN_ISSUES_REGISTER_2026-11-05.md at ac94171 without change. Spot-checked lines: A01-13 L40/L243,
+  A03-51 L734, A04-34 L2051, A08-36 L4300 (summary rows and Owner fields as quoted). A03-51 and A08-36: see H.
+- No change to prior ownership, classification, status or treatment found anywhere in evidence 5.
 
 ## F3. Evidence file 6 (source-file inventory)
 STATUS: IN PROGRESS

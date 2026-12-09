@@ -38,3 +38,4 @@
 18:24 IST Rama's decision (read-back confirmed): Opus 5.5 MAX for Rounds 4, 5 and 6 (changes D-48/D-49 'high' for these rounds; to be recorded in D-50). Round 4 (AL and AX checkers) starting.
 18:56 IST AX checker returned: records 6 CONF / 4 CORR; dispositions 7 CONF / 10 CORR (D-49 rows lack verbatim owner text / AUDIT line); AX-M01 (CS-08 second half, OR L3447-3465, no count change); AX-01 KD basis to A09 1.6 reading of (b); obs count 1->0. AL checker still running.
 18:58 IST AL checker returned: records 13 CONF / 7 CORR; dispositions 6/6 CONF; disputes AL-04 (i) KD: (c) not established (broker 'PARTIAL' status not established, as A04 MO-02); AL-M01, AL-M02 (no new count). Round 4 complete. Assembler brief updated with AL/AX open points. Waiting for Rama before Round 5.
+19:16 IST AUDIT Round 5 (assembler, Opus 5.5 max) started after Rama's go-ahead.

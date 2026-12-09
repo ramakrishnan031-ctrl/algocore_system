@@ -156,4 +156,6 @@ OPS = [
 ("sub", "(to part AE's record for A10-AP-06); A06 ET-01 (to part AE's record for A10-AP-01).", "(to part AE's record for A10-AP-06, AE-05); A06 ET-01 (to part AE's record for A10-AP-01, AE-01)."),
 ("sub", "(part AE, A10-AP-02; part AX, A10-AP-24).", "(part AE, A10-AP-02: AE-02; part AX, A10-AP-24: AX-01)."),
 ("sub", "- Production-effective configuration (A10-U-01, part AX's):", "- Production-effective configuration (A10-U-01, part AX: AX-03, point 1):"),
+# ---------------- another topic's IS number qualified (convention, section 1.7) ----------------
+("sub", "; IS-580: MARKET \"only for the SNR-V2", "; A08 IS-580: MARKET \"only for the SNR-V2"),
 ]

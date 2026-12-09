@@ -193,4 +193,6 @@ OPS = [
 # ---------------- table bars escaped (formatting only) ----------------
 ("sub", "sl_fraction `min(|signal − sl| × frac, absolute_cap_rs)`", "sl_fraction `min(\\|signal − sl\\| × frac, absolute_cap_rs)`"),
 ("sub", "`SL_dist = |signal_trigger − sl_price|`; cap-only if SL missing; the guard compares", "`SL_dist = \\|signal_trigger − sl_price\\|`; cap-only if SL missing; the guard compares"),
+# ---------------- another topic's IS number qualified (convention, section 1.7) ----------------
+("sub", "(as A09 FL-25 records it, IS-593)", "(as A09 FL-25 records it, A09 IS-593)"),
 ]

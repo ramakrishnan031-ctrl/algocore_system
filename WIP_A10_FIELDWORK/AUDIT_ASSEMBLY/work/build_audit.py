@@ -221,7 +221,7 @@ for p in PARTS:
         ids = []
         for x in RID.findall(c[-1]):
             if x not in ids: ids.append(x)
-        added = "(added at check" in line
+        added = ("(added at check" in line) or bool(re.search(r"\(corrected at check: [^)]*\b(?:AE|AS|AL|AX)-M\d\d", line))   # an addition, or an extension for a missed item
         for tp in tops:
             handoff.setdefault(tp, {}).setdefault(p, {"ids": [], "added": False})
             for i in ids:
@@ -247,6 +247,10 @@ with open(OUT, "w", encoding="utf-8") as f:
     for _p in PARTS: s1 = s1.replace("{OPS_" + _p + "}", str(_oc[_p]))
     assert "{OPS_" not in s1
     s1 = s1.replace("{KDC}", str(KDC)).replace("{KDC1}", str(KDC + 1)).replace("{KDS}", str(sum(KD_STATED_N.values())))
+    _ev = open(f"/home/claude/a10_fieldwork/AUDIT_ASSEMBLY/evidence/A10_AUDIT_INTENT_SOURCES_{DATE}.md", encoding="utf-8").read()
+    _nic = len(re.findall(r"^\| IC-\d{3} \|", _ev, re.M)); _nrs = len(re.findall(r"^\| RS-\d{2} \|", _ev, re.M))
+    assert f"IS-001 to IS-{ism['n']:03d}, IC-001 to IC-{_nic:03d}, RS-01 to RS-{_nrs:02d}" in s1, (ism["n"], _nic, _nrs)
+    assert f"IC-001 to IC-{_nic:03d}" in T.S3 and f"RS-01 to RS-{_nrs:02d}" in T.S3
     s1 = s1.replace("94 IDs: ISSUE 40, UNKNOWN 5, MATCH 48, not counted 1", f"{ALL['ids']} IDs: ISSUE {ALL['ISSUE']}, UNKNOWN {ALL['UNKNOWN']}, MATCH {ALL['MATCH']}, not counted {ALL['OBS']}")
     w(s1)
     # ---- section 2 ----
@@ -287,6 +291,15 @@ with open(OUT, "w", encoding="utf-8") as f:
     w("### 2.4 The 140 inherited items")
     w()
     w("The disposition is the owning part's: the record that carries A10's side (other records that the part's record column names in parentheses), or the pointer's target (counting nothing in the owning part), or \"inline\" (A10's side stated, not counted). Section 4.1 gives each part's full row.")
+    w()
+    _kinds = {p: {"record": 0, "pointer": 0, "inline": 0} for p in PARTS}
+    for m in manifest:
+        if m["kind"] == "INH":
+            _d = disp_short(m["item"]); _k = "pointer" if _d.startswith("pointer") else "inline" if _d.startswith("inline") else "record"
+            _kinds[m["part"]][_k] += 1
+    _tk = {k: sum(_kinds[p][k] for p in PARTS) for k in ("record", "pointer", "inline")}
+    assert sum(_tk.values()) == 140
+    w("By kind (by script): " + f"{_tk['record']} by a record, {_tk['pointer']} by a pointer, {_tk['inline']} inline" + " (" + "; ".join(f"part {p}: {_kinds[p]['record']}, {_kinds[p]['pointer']}, {_kinds[p]['inline']}" for p in PARTS) + "; A04 CL-17 counted inline, as since the AS check).")
     w()
     w("| Item | Owner | Part (its table) | Disposition (record, pointer or inline) |\n|---|---|---|---|")
     for m in manifest:

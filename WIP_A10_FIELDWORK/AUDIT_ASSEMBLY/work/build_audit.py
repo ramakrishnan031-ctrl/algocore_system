@@ -151,6 +151,30 @@ SEV_STATED = {
 for _p in PARTS:
     assert sevlists(_p) == SEV_STATED[_p], (_p, sevlists(_p))
 
+def kdlists(p):
+    # by each ISSUE / UNKNOWN record's result field (draft wordings aside)
+    G, C, CAR, NC = [], [], [], []
+    for rid, v in sorted(recs.items()):
+        if v["part"] != p or v["res"] not in ("ISSUE", "UNKNOWN"): continue
+        rt = re.sub(r"«[^»]*»", "", v["rt"])
+        if re.search(r"part \(i\) KNOWN DEFECT \(provisional\)", rt): G.append(rid)
+        elif re.search(r"KNOWN DEFECT \(provisional\) is carried on A10's side", rt): CAR.append(rid)
+        elif re.search(r"KNOWN DEFECT considered|KNOWN DEFECT: \(a\)|; considered for \(", rt): C.append(rid)
+        else: NC.append(rid)
+    return G, C, CAR, NC
+KD_EXPECT = {"AE": ([], ["AE-02", "AE-03", "AE-04", "AE-06", "AE-07", "AE-08", "AE-10", "AE-11", "AE-12", "AE-16", "AE-36"], []),
+             "AS": ([], ["AS-01", "AS-02", "AS-05", "AS-06", "AS-07", "AS-08", "AS-09", "AS-10", "AS-12", "AS-15"], []),
+             "AL": (["AL-04"], ["AL-01", "AL-02", "AL-06", "AL-08"], ["AL-07"]),
+             "AX": ([], ["AX-01", "AX-02"], [])}
+for _p in PARTS:
+    _g, _c, _car, _nc = kdlists(_p)
+    assert (_g, _c, _car) == KD_EXPECT[_p], (_p, _g, _c, _car)
+KD_STATED_N = {"AE": 11, "AS": 9, "AL": 4, "AX": 2}   # the parts' own lists in their sections n.6
+KD_NOTE = {"AE-16": "AE-16 (contested; OPEN POINT)", "AE-36": "AE-36 (added at check: AE-M01; OPEN POINT)",
+           "AS-01": "AS-01 ((a) fails; not in section 6.6's list)", "AS-05": "AS-05 (ii)", "AS-06": "AS-06 (ii)",
+           "AS-08": "AS-08 (i) (OPEN POINT)", "AS-09": "AS-09 (ii)", "AL-06": "AL-06 (i)", "AX-01": "AX-01 (OPEN POINT: its basis)"}
+KDC = sum(len(kdlists(p)[1]) for p in PARTS)
+
 # ---------------- part sections with IS columns ----------------
 def part_with_is(p):
     t = ptext[p]; n = SECT[p]
@@ -222,6 +246,7 @@ with open(OUT, "w", encoding="utf-8") as f:
     _oc = _json.load(open("/home/claude/a10_fieldwork/AUDIT_ASSEMBLY/work/ops_counts.json"))
     for _p in PARTS: s1 = s1.replace("{OPS_" + _p + "}", str(_oc[_p]))
     assert "{OPS_" not in s1
+    s1 = s1.replace("{KDC}", str(KDC)).replace("{KDC1}", str(KDC + 1)).replace("{KDS}", str(sum(KD_STATED_N.values())))
     s1 = s1.replace("94 IDs: ISSUE 40, UNKNOWN 5, MATCH 48, not counted 1", f"{ALL['ids']} IDs: ISSUE {ALL['ISSUE']}, UNKNOWN {ALL['UNKNOWN']}, MATCH {ALL['MATCH']}, not counted {ALL['OBS']}")
     w(s1)
     # ---- section 2 ----
@@ -353,19 +378,24 @@ with open(OUT, "w", encoding="utf-8") as f:
     # ---- section 14 ----
     w("## 14. Totals")
     w()
-    w("Re-counted by script at assembly from the record blocks of each part's section n.3 (their result fields) and the rows of each section n.4, and compared with each part's section n.6 and the allocation (section 2.1).")
+    w("Re-counted by script at assembly from the record blocks of each part's section n.3 (their result fields) and the rows of each section n.4, and compared with each part's section n.6 and the allocation (section 2.1); the KNOWN DEFECT columns are read from each ISSUE and UNKNOWN record's result field (where a part's own list differs, both are given).")
     w()
     w("| Part (section) | Items | IDs | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Counted | Not counted | KNOWN DEFECT given | KNOWN DEFECT considered, not given |\n|---|---:|---:|---:|---:|---:|---:|---|---|---|")
-    KD = {"AE": ("0", "11 (AE-02, AE-03, AE-04, AE-06, AE-07, AE-08, AE-10, AE-11, AE-12, AE-16 (contested), AE-36)"),
-          "AS": ("0", "9 (AS-02, AS-05 (ii), AS-06 (ii), AS-07, AS-08 (i) (OPEN POINT), AS-09 (ii), AS-10, AS-12, AS-15)"),
-          "AL": ("1 as carried: AL-04 (i) (OPEN POINT — for Claude: 0 on the check's reading)", "4 (AL-01, AL-02, AL-06 (i), AL-08); 5 on the check's reading, with AL-04 (i)"),
-          "AX": ("0", "2 (AX-01 (OPEN POINT: its basis), AX-02)")}
+    KD = {}
+    for p in PARTS:
+        g, c, car, nc_ = kdlists(p)
+        gtxt = "0" if not g else f"{len(g)} as carried: " + ", ".join(x + " (i)" for x in g) + " (OPEN POINT — for Claude: 0 on the check's reading)"
+        ctxt = f"{len(c)} (" + ", ".join(KD_NOTE.get(x, x) for x in c) + ")"
+        if g: ctxt += f"; {len(c) + len(g)} on the check's reading, with " + ", ".join(x + " (i)" for x in g)
+        if car: ctxt += "; " + ", ".join(car) + " carries A03 R-04's KNOWN DEFECT (provisional) on A10's side, not counted here (OPEN POINT — for Claude: its wording)"
+        if len(c) != KD_STATED_N[p]: ctxt += f"; the part's section {SECT[p]}.6 names {KD_STATED_N[p]}"
+        KD[p] = (gtxt, ctxt)
     for p in PARTS:
         t = TOT[p]; nc = t["ISSUE"] + t["UNKNOWN"] + t["MATCH"]
         ncl = ", ".join(r for r, v in sorted(recs.items()) if v["part"] == p and v["res"] == "OBS")
         w(f"| {p} ({SECT[p]}) | {items_by_part[p]} | {t['ids']} | {t['ISSUE']} | {t['UNKNOWN']} | {t['MATCH']} | {nc} | {t['OBS']}{(': ' + ncl) if ncl else ''} | {KD[p][0]} | {KD[p][1]} |")
     nca = ALL["ISSUE"] + ALL["UNKNOWN"] + ALL["MATCH"]
-    w(f"| **All** | **204** | **{ALL['ids']}** | **{ALL['ISSUE']}** | **{ALL['UNKNOWN']}** | **{ALL['MATCH']}** | **{nca}** | **{ALL['OBS']}** | **1 as carried (0 on the AL check's reading)** | **26 (27 on the AL check's reading)** |")
+    w(f"| **All** | **204** | **{ALL['ids']}** | **{ALL['ISSUE']}** | **{ALL['UNKNOWN']}** | **{ALL['MATCH']}** | **{nca}** | **{ALL['OBS']}** | **1 as carried (0 on the AL check's reading)** | **{KDC} ({KDC + 1} on the AL check's reading; {sum(KD_STATED_N.values())} in the parts' own lists)** |")
     w()
     w(f"- {ALL['ids']} IDs: {nca} counted ({ALL['MATCH']} MATCH, {ALL['ISSUE']} ISSUE, {ALL['UNKNOWN']} UNKNOWN / NOT ESTABLISHED) and {ALL['OBS']} not counted (the records observation AS-32); none withdrawn; AE-17 to AE-20 unused. AE-36 (added at check: AE-M01) is counted as ISSUE as the check proposes (OPEN POINT — for Claude): without it, {ALL['ids']-1} IDs and ISSUE {ALL['ISSUE']-1}. If A04 CL-17's inline A10 side were counted as an A10 ISSUE (OPEN POINT — for Claude), part AS's ISSUE would be 14.")
     w("- Not counted: the pointers and inline dispositions (section 2.5); the records observations (section 9); the inherited items and register entries, each counted in its own topic (section 4); the questions (section 11).")

@@ -5,7 +5,7 @@ Prepared by the AUDIT AS writer helper, 09-Dec-2026 (IST). Baseline: legacy trad
 D-48 (B1, B2); D-49. STUDY section 4 (evidence file 2, part P2).
 
 ## AS.1 Scope, method and the intent-source search record
-STATUS: IN PROGRESS, continues at the intent-source search record (families 5.1 (c) onward)
+STATUS: DONE
 
 - **Scope (FACT).** STUDY section 4 and evidence file 2 (part P2, `A10_ENTRY_PROTOCOLS_AND_BROKER_SUBMISSION_2026-12-09.md`):
   `EntryResult` and `EntryEngine` (`orders/entry_engine.py`); protocol selection (`orders/full_entry_engine.py` L56 to L119 and the
@@ -33,6 +33,60 @@ STATUS: IN PROGRESS, continues at the intent-source search record (families 5.1 
   (lines named in each record). Every repository-wide `git grep -n -I` carried
   `':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'`.
   Tests read as documents only. Nothing in either clone was written, run or imported; no endpoint contacted.
+- **The intent-source search record (Document 04 section 5.1 families; method step 2).** Every legacy source is HISTORICAL; a source
+  that STATES intent is kept apart from evidence of ACTUAL behaviour (code is never an intent source for itself; tests are read as
+  stated expectations only, never as proof of runtime). The STUDY's inventory (P5-S063 to P5-S075) was the starting point:
+  - (a) *Configuration sources, by key.* YAML: `config/broker_limits.yaml` L25 to L40 read (the G7 `backoff_sequence_sec`, the BL-6
+    block, L38 `max_placer_retries` "BL-19: OrderPlacer retry cap for 429-only failures"); `config/system_config.yaml` L161, L209,
+    L642 (COVER_ORDER product and leverage; `smart_tgt.enabled` "if false, OrderPlacer skips SmartTgt wiring"), found by
+    `git grep -n -I -i -E "order_protocol|max_placer_retries|placer|cover.?order"` over `config/*.yaml`, `config/*.json`,
+    `config/*.csv`, `config/**/*.json` with the four exclusions; `config/expected_managers.yaml` L83 to L94, L190, L198 to L204
+    (the managers' expected states: co_protocol "expected-dormant", the starved smart target). JSON and CSV: the committed JSON and
+    CSV files under `config/` are reference data (index members) and an example accounts file; none names a placement key (file list
+    only; no account file opened). Environment variables, by key: `git grep -n -E "os\.environ|getenv"` over the six A10 files,
+    `core/mis_blocklist.py` and `core/ids.py` found none; a repository-wide search of non-test `*.py` for environment reads whose
+    line names a protocol, placer, order, retry or kill switch found none. No environment variable decides any behaviour in this
+    part's scope (names only would be recorded; there are none to record).
+  - (b) *Strategy files.* `config/strategies/*.yaml`, the `order_protocol` lines (P2-S017, confirmed by the search above restricted
+    to `config/strategies/`): 13 CO_PLUS_TGT, 3 LIMIT_TRIPLE; no other strategy key is read by the code of this part.
+  - (c) *Documents and legacy technical records.* `docs/locked_decisions.yaml` searched for `OP-LM`, `P8_P13`, `BL-19`, `BL-8`,
+    `order_protocol`, soft failure, `16388`, `UNKNOWN_IN_FLIGHT`, `429`, failure-table and `RC18`: read P8_P13 (L304 to L315), the
+    OP-LM header and OP-LM1 to OP-LM3 (L612 to L700), the G7 rate-limit entry (L137 to L138), TG6 (L1936 to L1949, the notifier's
+    retries, A14's) and RC18 (L2374 to L2382, A12's); `docs/web_claude/01_module_instructions/module_21_order_placer.txt` in full
+    (L1 to L212; the earliest placer design, partly replaced); `docs/audit/audit_05jul2026.md` searched for `order_protocol`,
+    `LIMIT_TRIPLE`, `CO_PLUS` and `ORDER PLACED` (L356, L632 to L643, L668 to L705 read); `docs/audit/integrity_audit_2026.md`
+    (L1 to L12, L1228 to L1275, L2897, L3915); `docs/MASTER_PENDING_28-Jul-2026.txt` L462 to L468 (X6, through P2-S021) and
+    `docs/MASTER_PENDING_01-Aug-2026.md` L1662 (item 9); a repository-wide search for `_format_order_placed_body` and `ORDER PLACED`
+    (twenty-nine hits read in their lines). The project's copies of the existing legacy technical records (Document 08 section 9):
+    `02_REPOSITORY_AND_FILE_MAP.md` entries for `orders.entry_engine` (L1796 to L1808), `orders.full_entry_engine` (L1829 to
+    L1845), `orders.order_manager` (L1866 to L1883), `orders.order_placer` (L1884 to L1903), `orders.order_protocol_co` (L1904 to
+    L1920) and `orders.order_protocol_limit` (L1921 to L1938), checked against the code: AS-32 (records observation, not counted).
+  - (d) *Comments and docstrings.* The module docstrings of `orders/entry_engine.py` (EE1 to EE5), `orders/full_entry_engine.py`
+    (FEE1 to FEE5), `orders/order_protocol_co.py` (OPC1 to OPC7, FIX-016), `orders/order_protocol_limit.py` (OPL1 to OPL7, the
+    naked-short and SL-M notes), `orders/order_placer.py` L1 to L214 (OP1 to OP11, OP-LM1 to OP-LM3, OP-BL8a to f, OP-BL19a to d,
+    OP-NS1 to NS5, OP-AR1 and 2, OP-EF2a to d), `orders/order_manager.py` L1 to L40 (OMgr1 to OMgr11); the method docstrings and
+    in-code comments of every function in scope (cited in the records); `core/exceptions.py` L150 to L298 (the class docstrings);
+    `core/mis_blocklist.py` L1 to L55; `core/schema.sql` L286 to L362 (the trigger and the `orders` table comments); the adapter's
+    ZA rules, `PlacedOrder` and the `place_order` and `cancel_order` docstrings at the interface (A04's); `broker/order_state_machine.py`
+    OSM1 and the transition table (A04's).
+  - (e) *Function and variable names.* Read as weak intent only: `max_429_retries` (OP L1316; the name says 429 while the budget also
+    carries the 16388 retry: AS-03), `retried_16388`, `_handle_placement_failure`, `suppress_alert`, `_cancel_broker_orders`,
+    `_persist_entry_orders`, `insert_orders_atomic`, `_resolve_adapter`, `EntryResult.rejection_reason`.
+  - (f) *Log and alert texts.* `order_placer.16388_margin_rejection_retry`, `.16388_margin_still_insufficient`, `.429_retry`,
+    `.429_retries_exhausted`, `.place_timeout_UNKNOWN_IN_FLIGHT`, `.hard_kill_failed`, `.ef2_track_failure_cleanup
+    EF2_TRACK_FAILURE_CLEANUP`, `.place_complete`, the `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED` family, `full_entry_engine.execute`,
+    `co_plus_tgt.co_placed phase1_only`, `limit_triple.entry_placed`; the alerts "ORDER PLACED" (title and body, OP L844 to L869,
+    L1758) and "ORDER REJECTED" (OP L4429 to L4433).
+  - (g) *Earlier approved records.* The owner AUDITs' record blocks of the 43 inherited items (A01 M-28; A02 L-44; A03 H-02, H-10,
+    Q-24; A04 CL-17, OA-01, OA-04, OA-07, OA-08, OA-16, OA-17, OA-22, OA-37, RD-01, RD-28, CS-03, CS-05, CS-07, CS-11, RL-01, RL-02,
+    RL-04, RL-16, PR-08, PR-09; A06 WA-07, PQ-02, EV-05, EV-07, EV-12, ET-01, ET-07; A07 XS-17; A08 VO-04, RT-19, RT-32; A09 PD-13,
+    PD-14, PS-06, RE-03, RE-10, LR-07), read at their Owner, Result and Rama fields and, where needed, their text; the A01 AUDIT
+    section 1.6 and the A09 AUDIT sections 1.5 to 1.7.
+  - (h) *Rama's recorded intent.* The Decision Register (D-48, D-49: scope and boundaries only), the Open Issues Register and the
+    Audit Findings Register searched for `order_protocol`, `LIMIT_TRIPLE` and protocol: no statement of Rama's intent on any subject
+    of this part was found (only A02 T-09's and A04 OA-22's own register texts name the protocol). No question is put to Rama here
+    (section AS.8 drafts only).
+- **Clone checks after the work:** section AS.7, last bullet.
 
 ## AS.2 Disposition of every allocated item
 STATUS: DONE (65 of 65; checked by script against the manifest, section AS.6)

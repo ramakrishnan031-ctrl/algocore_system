@@ -1,7 +1,7 @@
 # A10 AUDIT PART AS — CHECKER REPORT
 
 Draft checked: AUDIT_AS/A10_AUDIT_AS_DRAFT.md (SHA-256 at start: 3a54d606faff818795547a13c1e33e76990c2f43fae4239f383ba7c821ccd085)
-Checker start: 09-Dec-2026 17:38 IST. Baselines: legacy 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read only); algocore_system 2a4391357ff594a36077670da774dae2d0ade8be (read only).
+Checker start: 09-Dec-2026 17:38 IST; finished 17:50 IST. Draft SHA-256 unchanged at finish. Clone checks at finish: both clones at the baselines, working trees clean. Baselines: legacy 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read only); algocore_system 2a4391357ff594a36077670da774dae2d0ade8be (read only).
 The checker did not write the draft. The draft was not edited.
 
 ## A. Verdicts (records AS-01 to AS-32 and inline dispositions)
@@ -65,13 +65,124 @@ A10-side fact stated is right at the baseline). One row is CORRECTED:
 | A06 EV-05 (two-release pattern), A04 RD-01, the other inherited rows | CONFIRMED | Classifications, treatments and statuses checked by script against direction Revision 1 section 5: every quoted value matches (section B). |
 
 ## B. Dispositions (script check against the manifest)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Script (`python3 -I`, standard library, outside both clones; reads only the manifest, the draft and the direction file; not kept,
+D-17) parsed the first column of every table row in draft section AS.2 and compared it with the manifest rows whose `part` = AS.
+Inherited IDs were matched in both forms ("A04 CL-17" and "CL-17 (A04)").
+
+- Manifest rows with part = AS: 65 (13 AP, 9 U, 43 INH). Draft AS.2 table rows: 65. Missing: none. Duplicated: none. Extra: none.
+  Every item is also mentioned elsewhere in the draft. Result: each allocated item disposed exactly once — CONFIRMED.
+- Record IDs: AS-01 to AS-32, contiguous, each defined once; every record ID cited in AS.2 is defined. Records not cited in AS.2:
+  AS-16 to AS-19, AS-21 (components of STUDY section 4) and AS-32 (records observation), as the draft's AS.6 states — CONFIRMED.
+- Inherited classifications, treatments and statuses: every quoted value in AS.2.3 compared by script with direction Revision 1
+  section 5 (`A10_INVESTIGATION_DIRECTION_REV1_2026-12-09.txt` L121 to L303): all 43 match (the A09 entries shortened with "..." match
+  the direction's own shortened text). No owner, ID, classification, treatment or status was changed — CONFIRMED.
+- Document 04 section 5.4 fields: script check of AS-01 to AS-15 — every record carries Area and flow, Issue category, Intended
+  behaviour and source, Actual code path, Actual behaviour and effective value, Evidence, Result and classification, Severity,
+  Owner, Cross-reference (handoffs) and Rama. AS-14 (an aggregate UNKNOWN record) gives the intended behaviour and code path "as in
+  the records cited by point", acceptable for that record. The MATCH table AS-16 to AS-31 carries the same fields in short form —
+  CONFIRMED.
+- Document 04 section 5.3 categories: named in each ISSUE/UNKNOWN record; the MATCH section states that all six were examined per
+  row — CONFIRMED.
+- KNOWN DEFECT tests: every test re-checked (A.1). Correct except the basis of (b) for AS-08 part (i), which the missed M-A2 source
+  changes (A.1, AS-08; E.3 point 2). None given; no provisional label is due on the draft's facts as corrected, subject to that
+  reading.
+- Boundaries: no record audits A04 adapter or monitor internals, A09 formulas, A11 protective placement (the seven carve-out calls are
+  not in this part), A12 reconciliation or A13 kill-switch logic; receiving-side facts are cited from the owners' records or left as
+  handoffs. No OUT OF SCOPE verdict.
+- Totals (AS.6) after the corrections in A: ISSUE 13, UNKNOWN 2, MATCH 16 (three with a recorded conflict: AS-19, AS-23, AS-31),
+  records observation 1; unchanged otherwise. If Claude counts the A04 CL-17 inline result as an A10 ISSUE (A.2), the ISSUE count
+  becomes 14.
 
 ## C. Intent-source re-check
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Every Document 04 section 5.1 family was re-searched for part AS's scope. Every `git grep` in the legacy clone carried the four
+mandatory exclusions. Legacy sources are HISTORICAL; sources that state intent are kept apart from evidence of actual behaviour.
+
+### C.1 Families re-searched
+
+| Family | How re-searched | Result |
+|---|---|---|
+| (a) Configuration (YAML, JSON, CSV) | `git grep -n -I` for `order_protocol`, `max_placer_retries`, `placer`, `cover.?order`, `smart_tgt`, `send_deadline`, `bot_token_env`, `chat_id_env` over `config/` | The writer's sources verified (`config/broker_limits.yaml` L25 to L40; `config/system_config.yaml` L159 to L162, L207 to L210, L641 to L642; `config/expected_managers.yaml` L83 to L94, L186 to L204). **Missed:** `config/system_config.yaml` L386 to L396 (`alerts.telegram`: `enabled: true`, `max_retries: 3`, `retry_backoff_seconds: 2.0`, `send_deadline_seconds: 8` with the M-A2 comment that alert sends are synchronous on live threads), with `core/config_loader.py` L987 to L996 (code defaults; the same statement). Bears on AS-08 (i) and A10-U-13 (A.1). |
+| (a) Environment variables, by key (names only) | `git grep -n -I -E "os\.environ|getenv"` over the six A10 files, `core/exceptions.py`, `core/mis_blocklist.py`, `core/ids.py`: none. Repository-wide over non-test `*.py`, filtered for protocol, placer, order, retry, kill, notifier, alert terms | The writer's statement "no environment variable decides any behaviour in this part's scope" holds for A10's own logic. CORRECTED in one respect: whether the two alerts of this part (ORDER PLACED, ORDER REJECTED) are sent depends on the notifier that `main.py` L2628 to L2640 builds from the environment key named by `alerts.telegram.bot_token_env` (TELEGRAM_BOT_TOKEN, `config/system_config.yaml` L388; read as `os.environ[...]` at `main.py` L2629) and the channel keys TELEGRAM_CHANNEL_PRIMARY and TELEGRAM_CHANNEL_SECONDARY (L416, L419; read per send, `alerts/telegram_notifier.py` L622), with `telegram.enabled`. Names only; no value read. These are A14's; for part AS they decide only alert delivery (AS-08, AS-11), not any placement route. |
+| (b) Strategy files | `git grep` of `order_protocol` in `config/strategies/` | 13 "CO_PLUS_TGT", 3 "LIMIT_TRIPLE": CONFIRMED. No other strategy key is read by this part's code. |
+| (c) Documents and legacy technical records | `git grep -l -I` over `docs/**`, `*.md`, `*.txt` for `order_protocol`, `16388`, `_handle_placement_failure`, `max_placer_retries`, `ORDER REJECTED`, `insert_orders_atomic`; each hit relevant to the part read in its line | The writer's sources verified (LD P8_P13, OP-LM header, OP-LM1 to OP-LM3, G7, TG6, RC18; M21 L1 to L212; AUD05; IA26; MASTER_PENDING X6 and item 9; record 02 entries). **Missed for AS-01:** `docs/CONFIG_GUIDE.md` L301 to L304 ("order protocol (per-strategy)": "CO_PLUS_TGT (Cover Order with broker SL + our target — intraday), LIMIT_TRIPLE (... positional)") and `docs/02_strategy_yaml_guide.md` L15 ("`order_protocol` ... Order placement method") and L124 (example "CO_PLUS_TGT"): operator guides on the group (1) side. They widen the conflict's group (1) and do not change AS-01's result. Also AUD05 L668's "displayed by dashboards" (cited by the writer for L668 but without its dashboard clause): see AS-M01. Other document hits (SYSTEM_MAP, PATHS, `docs/04_db_schema_reference.md`, the legacy audits on 16388 or the handler) repeat facts or describe other topics; none adds intent for this part's subjects. |
+| (d) Comments and docstrings | Re-read the docstrings and comments the draft cites; read the whole of OP L1 to L214, CO L1 to L170, LIM L1 to L250, FEE L1 to L125, EE L1 to L119, OM L1 to L45 | All citations accurate except as corrected in A. **Missed:** OP L3927 to L3928 (OrderPlacer "holds the broker adapter directly as self._adapter"; AS-09); OP L134 to L140 (the broker's "Market orders without market protection are not allowed"; AS-15); LD L669 to L675 (OP-LM3's 2026-07-22 header; AS-04, AS-20); the narrower module-docstring OP-LM2, OP L42 to L44 (AS-02, no effect). The H-3 comment (OP L966 to L970) is about FundManager's leverage map; its use as a file-wide rule is an INTERPRETATION (AS-09). |
+| (e) Names | `max_429_retries`, `retried_16388`, `rejection_reason`, `suppress_alert`, `_resolve_adapter`, `_persist_entry_orders`, `insert_orders_atomic` | Read as weak intent, as the draft does: CONFIRMED. |
+| (f) Log and alert texts | The log names and alert titles cited (OP L1364, L1381, L1407, L1421, L1439, L1715, L4429, L4598, L4613, L4624, L1758) | Accurate: CONFIRMED. |
+| (g) Earlier approved records | A04 AUDIT records CS-05, OA-04, CS-07, CL-17, RD-01 read in full at their fields; A04 RECONCILED TOPIC RECORD handoff table (L416); direction Revision 1 section 5 | Cited accurately, except that CL-17's Owner field gives A10 its annotations and branches (A.2). **Missed:** Open Issues Register A04-26 (Resolution: Kite documentation, checked 13-Nov-2026, says cancel and modify carry the variety and "it is important to send the right one"; "question 28 stays deferred to A10"); bears on AS-09 (ii) and AS-06 (v), results unchanged. |
+| (h) Rama's recorded intent | `grep -rn -i` for `order_protocol`, `LIMIT_TRIPLE`, `cover order`, `CO_PLUS_TGT` over `doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/` | No statement of Rama's intent on the protocol or on any other subject of this part. A04-26 records Rama's answer on the legacy system as OPEN (no statement, none inferred): this supports the draft's "not established" and AS-Q1. CONFIRMED. |
+| Tests as stated expectations | `tests/unit/test_order_placer.py` L735 to L760, L2689 to L2692, L2727 to L2730, L2808 to L2816, L2997 to L3000, L3107 to L3110; `tests/unit/test_a3_entry_kill_recheck.py` L152 to L157; `tests/unit/test_alert_direction_eod_29jun.py` L149 to L161 (cited) | Read as documents only, never run; quoted accurately; kept apart from behaviour: CONFIRMED. |
+
+### C.2 Rulings on the intent sources the writer found outside the STUDY inventory
+
+| Source | Cited accurately? | Kept apart from actual behaviour? | Ruling |
+|---|---|---|---|
+| M21 in full (`docs/web_claude/01_module_instructions/module_21_order_placer.txt` L1 to L212) | Yes: OP2 L16 to L28, OP5 L54 to L75, OP6 L77 to L82, OP7 L84 to L88, OP8 L90 to L98 | Yes (HISTORICAL; "partly replaced" stated as INTERPRETATION in AS.7) | CONFIRMED; one use missed: OP5 step 7 and test list L183 conflict with FIX-068 (AS-31, A.1). M21 OP5 step 1 (L55 to L56, input pre-check) is part AE's subject (AE-05 cites it). |
+| LD L620 to L621 (OP-LM header, "locked wins") | Yes | Yes | CONFIRMED; that M21 is the "ad-hoc spec" meant is an INTERPRETATION, stated in AS.7. |
+| LD TG6 (L1936 to L1949) | Yes (POST with timeout; 429 sleep up to 5 s, retry once; 5xx retries) | Yes (A14's design) | CONFIRMED as quoted, but incomplete for the use made of it: the later M-A2 deadline (C.1 (a)) bounds the whole send; AS-08 corrected. |
+| H-3 comment (OP L966 to L970) | Quote accurate | Yes | CORRECTED in use: its scope is FundManager's leverage map; as a file-wide rule it is an INTERPRETATION (AS-09). |
+| H-10 comment (OP L1477 to L1491) | Yes | Yes (a comment that states intended outcomes; not used as proof of runtime) | CONFIRMED (AS-02, AS-03, AS-13). |
+| Test docstring `tests/unit/test_order_placer.py` L2809 to L2815 | Yes | Yes (stated expectation; never run) | CONFIRMED (AS-04). |
+| ST14 (`core/state_store.py` L2219 to L2224) | Yes | Yes (A03's reader; cited at the interface) | CONFIRMED (AS-06 (v)). |
+| Legacy audits' ORDER PLACED findings (AUD05 L669, L695, L705; IA26 L1269 to L1272, L2897, L3915; MASTER_PENDING_01-Aug L1662) | Yes | Yes (HISTORICAL; their production counts are legacy statements, not runtime evidence) | CONFIRMED (AS-11). |
 
 ## D. Missed issues
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Only one item meets the bar (not cosmetic, changes what is recorded). The other gaps found are corrections to existing records and are
+listed in section A (AS-04, AS-08, AS-09, AS-14, AS-31, AS-32; A04 CL-17's disposition) and in section C (missed intent sources).
+
+- **AS-M01 — A15 handoff (interface fact; not an A10 ISSUE; not counted): the ops dashboard displays the strategy files' declared
+  `order_protocol`.** FACT: `ops_dashboard/backend/readers/config_reader.py` L60 to L88 loads each `config/strategies/*.yaml` and returns
+  `"order_protocol": s.get("order_protocol")` (L79) for display, while every entry is placed with the OrderPlacer default LIMIT_TRIPLE
+  (AS-01). HISTORICAL: AUD05 L668 names this ("12/15 YAMLs declare CO_PLUS_TGT (validated by schema, displayed by dashboards) while the
+  machine runs LIMIT_TRIPLE unconditionally"). This is the only non-placement reader of the field found, so AS-01's "read by no
+  placement code" stays true, but the draft's AS.5 handoff to A15 (readers of the entry row) should also name this reader. Owner A15
+  (what the dashboard shows and to whom); A10's side is AS-01. Suggested addition to AS.5, A15 row: "the ops dashboard reads and shows
+  the declared `order_protocol` of each strategy file (`ops_dashboard/backend/readers/config_reader.py` L79), which no placement code
+  reads (AS-01; AUD05 L668)".
 
 ## E. Summary
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### E.1 Counts
+- Records checked: 32 (AS-01 to AS-32). CONFIRMED 26; CORRECTED 6 (AS-04, AS-08, AS-09, AS-14 point 8, AS-31, AS-32); NOT SUPPORTED 0;
+  OUT OF SCOPE 0.
+- Allocated items: 65 of 65 disposed exactly once (script). Dispositions CONFIRMED 64; CORRECTED 1 (A04 CL-17: pointer back to the owner
+  is not a proper disposition of A10's side).
+- Missed issues: 1 (AS-M01, an A15 handoff, not counted). Missed intent sources: 8 (C.1: the M-A2 notifier deadline in configuration and
+  loader; CONFIG_GUIDE and the strategy guide; OP L3927 to L3928; OP L134 to L140; LD L669 to L675; Open Issues Register A04-26; M21
+  OP5 step 7 / L183 against FIX-068); environment keys bearing on alert delivery named (TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_PRIMARY,
+  TELEGRAM_CHANNEL_SECONDARY; names only).
+- No classification of an earlier topic's item changed; the draft was not edited.
+
+### E.2 Rulings on the writer's points
+1. AS-01: each cited source is on the side stated; the code follows group (2) and not OP9's intent clause — CONFIRMED (two operator
+   guides to add to group (1); AS-M01).
+2. AS-02: the KNOWN DEFECT test is right; (c) not established, consistent with A04 CS-05's own (c) — CONFIRMED.
+3. AS-06 and AS-07: the order of local writes against the broker call and the reconciler comment (OP L1527 to L1531) are cited
+   accurately against M21 OP5 and the code — CONFIRMED.
+4. AS-11: the ORDER PLACED body facts are correct, read for the first time here (P2-S066 left it unstudied), and within A10's scope (the
+   last step of `place()`'s success route; only the alert text counted) — CONFIRMED.
+5. Pointers: A04 RD-01 to A04 — proper; A06 WA-07, A08 RT-19, A09 PD-14 to part AE's AE-05 — proper; A06 ET-01 to AE-01 — proper;
+   A10-AP-24 to part AX — proper, pending AX's record; A04 CL-17 to A04 — CORRECTED (A10 owns its annotations and branches under CL-17's
+   Owner field).
+6. Intent sources outside the STUDY inventory: cited accurately and kept apart from actual behaviour, except the H-3 comment's scope
+   (AS-09) and TG6's use without the later M-A2 deadline (AS-08).
+
+### E.3 Open points for Claude
+1. A04 CL-17: choose whether A10's inline result (A.2) is counted as an A10 ISSUE (ISSUE total 14) or recorded as a non-counted A10-side
+   note under CL-17 (total 13).
+2. AS-08 part (i), KNOWN DEFECT condition (b): with the synchronous send now stated (M-A2) and confirmed at the call contract, the
+   cancel always waits for the alert, up to 8 s at the committed value. Decide the reading of (b) — "the mechanism fails for certain"
+   (cancellation is never first) or "the material outcome (a harmful delay) is runtime" — under the A09 AUDIT's single reading of (b);
+   if (b) holds, test (c) (persist and registration failures, documented as handled) and (d) (the docstring "Cancellation is first" is
+   the only source on the order) explicitly. This checker does not decide it.
+3. A04 RD-01: the draft attributes A10's pre-submission quote reads to part AE, but AE holds no RD-01 disposition; confirm at assembly
+   that no A10 result is expected for the P1 side (STUDY map row 36: "entry pacing pointer only").
+4. Possible double count between AS-11 part (iii) (the alert's "Smart TGT monitoring: ACTIVE" text) and part AX's record for A10-AP-04
+   ("`smart_tgt.enabled` is read only to word an alert"): count the divergence once at assembly.
+5. A10-AP-24 (part AX): when AX is checked, confirm that its record covers A08 VO-04's recovery side, on which AS-31's pointer depends.

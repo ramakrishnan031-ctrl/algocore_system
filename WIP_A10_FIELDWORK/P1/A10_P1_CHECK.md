@@ -62,8 +62,57 @@ OM = orders/order_manager.py. Every cited line was opened at baseline 970aabf. "
 | P1-S048 | CONFIRMED | OP:901-904. |
 | P1-S049 | CONFIRMED | OP:871-1344. Route 3 explicitly skips the 60 s expiry (SP:2378) and route 2 has no expiry check (SP:2034-2093) (see P1-M06). |
 | P1-S050 | CONFIRMED | OP:905-926; main.py:3074; OP:579. |
+| P1-S051 | CONFIRMED | OP:928-931; only _tick_for call OP:3902 (grep); OP:631-632, 703; main.py:3088. |
+| P1-S052 | CONFIRMED | OP:934-935, 4387-4389; SP:1901-1953. Minor: _derive_target can also raise non-_PipelineReject errors (e.g. float() on a bad tgt_pct/tgt_risk_reward, SP:1925, 1932), which reach the caller's generic handler; the INTERPRETATION stands. |
+| P1-S053 | CONFIRMED | OP:938-958; main.py:3083; yaml:659; config_loader.py:1808; OP:592. |
+| P1-S054 | CONFIRMED | OP:955-958 before OP:996. This is a SINGLE-release path (only the caller releases: SP:1239-1243 / 2346-2348 / 2621-2623); see D1. |
+| P1-S055 | CONFIRMED | OP:961; FullEntryEngine uses `order_protocol or self._default_protocol` (orders/full_entry_engine.py:93; P2), so the placer's non-empty value always governs. |
+| P1-S056 | CONFIRMED | OP:964-973; capital/fund_manager.py:497. |
+| P1-S057 | CONFIRMED | OP:981-991; orders/slippage_recorder.py:76-92. |
+| P1-S058 | CONFIRMED | OP:996-1015; OM:175-209, 208 (new_trade_id), 211 (transaction), 236 ('PENDING_FILL', 'FULL', ..., 0), 263-270. |
+| P1-S059 | CONFIRMED | OP:996 not in a try. SINGLE-release path (caller only); see D1. |
+| P1-S060 | CONFIRMED | OP:1016-1344: only update_trade_status (OP:1065) and _handle_placement_failure writes. |
+| P1-S061 | CONFIRMED | OP:710-728. |
+| P1-S062 | CONFIRMED | OP:708, 730-755 (strict `>`: OP:740 returns when frac <= threshold); main.py:3086 (risk_cfg = app_config.system.risk, main.py:2891). |
+| P1-S063 | CONFIRMED | OP:1027-1047; OM:718-723. |
+| P1-S064 | CORRECTED (minor) | Fact correct; the cited capital/kill_switch.py:510-516 is the docstring; the code is kill_switch.py:519-520 (`intent in ("entry","any")` -> state in SOFT_KILL/HARD_KILL). OP:1050-1058, 618. |
+| P1-S065 | CONFIRMED | OP:1060-1071; OM:709-716. Note: a DB-level prior-state check exists outside OM: trigger trg_trades_terminal_status_guard (core/schema.sql:291-300, A03) aborts any status change away from CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED*; it does not fire for PENDING_FILL -> PENDING (see P1-M02). |
+| P1-S066 | CONFIRMED | OP:1073-1097; core/market_windows.py:177-190 (holiday test is_trading_holiday, market_windows.py:93-106). |
+| P1-S067 | CONFIRMED | OP:1103-1109; _fetch_ltp exception log OP:4059-4063 (minor). |
+| P1-S068 | CONFIRMED | OP:1110-1129. |
+| P1-S069 | CONFIRMED | OP:1134-1192. |
+| P1-S070 | CONFIRMED | OP:4036-4064. |
+| P1-S071 | CONFIRMED | OP:1197-1226. |
+| P1-S072 | CORRECTED (label) | Facts at OP:1228-1272 and fund_manager.py:781 confirmed. The clause "LTP below the original price for any side, since margin is computed on price*qty" depends on A09's formula (required_margin = qty * price / leverage, fund_manager.py:248-262 docstring) and is INTERPRETATION, not FACT. The code comment at OP:1272 ("e.g., SHORT position") is an intent source that conflicts with that reading; record it as such. |
+| P1-S073 | CONFIRMED | OP:1274-1289. |
+| P1-S074 | CONFIRMED | Open point 6 (D6). |
+| P1-S075 | CONFIRMED | OP:1293, 4073-4076; main.py:2241, 2645. |
+| P1-S076 | CONFIRMED | OP:4077-4151. Also: notifier exceptions in the liquidity body are swallowed silently (`pass`, OP:4116-4117, 4142-4143). |
+| P1-S077 | CONFIRMED | OP:1295-1305. |
+| P1-S078 | CONFIRMED | OP:1316-1343; config_loader.py:2205; broker_limits.yaml:38. |
+| P1-S079 | CORRECTED | Seven calls and the signature (OP:4391-4400) confirmed. Correction to the last sentence: the GLOB clause is in the CHECK itself, core/schema.sql:158-161: `CHECK (status IN ('PENDING','PENDING_FILL','OPEN','PARTIAL','EXITING','CLOSED','CLOSED_MANUAL','CANCELLED','FAILED','UNKNOWN_IN_FLIGHT') OR status GLOB 'REJECTED*')`; the comment is L152-154. So REJECTED and REJECTED_PRICE_DRIFT pass the committed schema's CHECK; whether the production database carried this schema version is UNKNOWN / NOT ESTABLISHED (A03). See D2. |
+| P1-S080 | CONFIRMED | Seven raise lines OP:1034/1058/1097/1192/1258/1305/1343; caller branches SP:1533-1536 -> 1233-1246, SP:2283-2286 -> 2340-2355, SP:2578-2581 -> 2616-2628. |
+| P1-S081 | CONFIRMED | Lines verified. Minor addition: notifier None also suppresses the liquidity alerts (OP:4108, 4134) and the ORDER REJECTED alert inside _handle_placement_failure (OP:4425; P2 body). |
+| P1-S082 | CONFIRMED | |
+| P1-S083 | CONFIRMED | OP:1345-1356; full_entry_engine.py:72-86. |
+| P1-S084 | CONFIRMED | |
+| P1-S085 | CONFIRMED | full_entry_engine.py:83; order_protocol_co.py:115, 196; order_reconciler.py:223, 238. |
+| P1-S086 | CORRECTED (minor) | The get_quote_raw call lines are OP:4051 (inside _fetch_ltp, reached from OP:1108 and OP:1202) and OP:4078 (_check_liquidity), not OP:4079. Rest confirmed. |
+| P1-S087 | CONFIRMED | main.py:3074; OP:630, 579, 910, 913; config_loader.py:1803; yaml:649 (entry_gate). |
+| P1-S088 | CONFIRMED | Also used via _slippage_decision at OP:388 (max_pct). |
+| P1-S089 | CONFIRMED | |
+| P1-S090 | CONFIRMED | Minor: tiers are read via getattr with fallback [] (OP:676) and overrides via getattr fallback None (OP:265); committed values yaml:668-706 confirmed; schema config_loader.py:1765-1784. |
+| P1-S091 | CORRECTED | The schema field has a default_factory equal to the committed six labels ["0-100","100-200","200-300","300-500","500-1000","1000+"] (core/config_loader.py:2027-2029); "default not read" should be replaced by that. The INTERPRETATION (0.22, "global" at the committed configuration) is correct: all three override maps are {} (yaml:697, 701, 706). |
+| P1-S092 | CONFIRMED | config_loader.py:2205; broker_limits.yaml:38. |
+| P1-S093 | CONFIRMED | yaml:323 (risk); config_loader.py:816. |
+| P1-S094 | CONFIRMED | |
+| P1-S095 | CONFIRMED | main.py:3072, 3084 (yaml:206 capital 0.01), 3057, 3021. |
+| P1-S096 | CONFIRMED | |
+| P1-S097 | CONFIRMED | Readers: main.py:3632-3633 (allocator) and main.py:3423 (`_v2_on` from sr_detector.wait_for_retest_enabled). |
+| P1-S098 | CONFIRMED | SP:1453/2257/2556, 1034-1035, 2104, 2435, 1459/2265/2560, 1910-1946, 1082. |
+| P1-S099 | CONFIRMED | strategies/schema.py:60, 161-166; 16 files, 13 CO_PLUS_TGT / 3 LIMIT_TRIPLE (grep of config/strategies/*.yaml); no strategy-attribute reader (git grep). |
 
-STATUS: IN PROGRESS, continues at P1-S051
+STATUS: IN PROGRESS, continues at P1-S100
 
 ## Section B — MISSED items
 STATUS: IN PROGRESS

@@ -1,0 +1,32 @@
+A10 — ROUND 3 RESULT AND ONE POINT FOR RAMA (11 inherited items)
+Prepared by Claude: 09-Dec-2026, 13:51 IST. For Rama and ChatGPT. Nothing committed; Round 4 not started.
+
+1. ROUND 3 (written; not yet checked)
+- P3 (acknowledgement, fill and the entry lifecycle): 134 statements. P5 (boundary map, configuration, concurrency, restart
+  recovery, the 140-item map, intent sources): 92 statements; the inherited map has exactly 140 rows (7/9/10/40/12/12/7/4/39),
+  no duplicates, nothing reclassified.
+- Carve-out addendum (Rama's decision (ii)): 21 statements written by Claude at the seven clamp_exit_into_band /
+  calc_tgt_price calls, caller-side facts only; to be checked by the Round 4 P3 checker.
+- Code facts of note (STUDY facts, not findings): after a restart, working entry orders are watched again but their fills are
+  not handled by A10 (the fill map rebuilds only SL/TGT/EOD rows); the breakeven registration can never run on the baseline
+  wiring (answers A02's trailing_sl_* lead); a failed fill-timeout cancel is treated as a rejection although the order may still
+  be live; the timeout-recovery list written by place() has no reader on the committed wiring (main.py does not pass the placer to
+  the reconciler).
+
+2. POINT FOR RAMA — 11 inherited items whose owner rows name A10 for exit code
+FACT: the approved owner rows of these items name A10, but the code they concern is exit code in orders/order_placer.py:
+- the exit-retry machinery (_add_to_exit_retry / _on_ltp_tick_for_retry): A05 IN-07 (owner "A10 (the consumer's code and its
+  classification)");
+- the emergency exit (_emergency_market_exit): A04 CS-10, PR-10, PR-11; A09 PD-05;
+- the exit-fill path (_handle_exit_fill): A04 CG-02, CG-05, CG-06, CG-07; A09 FL-09, FL-27.
+Under D-48 B2 (exit work in order_placer.py is mapped and handed to A11) and Rama's Q1 (b), this code is A11's. The records stay
+unchanged in every option (owner, ID, classification, status, treatment).
+Options for how the STUDY treats them (no option preselected):
+ (a) A11 pointers, explained: A10 records its handoff point and the pointer; the STUDY states that the owner row names A10 but
+     the code lies in exit work that D-48 B2 and Q1 (b) give to A11, so A11 records the substance.
+ (b) Same as the carve-out: A10 records caller-side facts at those points too (inputs, results, how the caller uses them).
+ (c) Other wording.
+Consideration (background only): unlike the clamp/target calls, no approved decision gives A10 this exit code; B2 already maps
+exit work to A11. Either way the item lists in the STUDY will show where each item's substance is recorded.
+
+3. ROUND 4: P3 checker (P3 + addendum) and P5 checker; briefs ready; Claude Opus 5.5 high (D-48) unless Rama says otherwise.

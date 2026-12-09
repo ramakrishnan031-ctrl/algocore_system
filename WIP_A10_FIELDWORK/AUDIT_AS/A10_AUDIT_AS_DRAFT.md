@@ -57,7 +57,7 @@ STATUS: DONE
     `LIMIT_TRIPLE`, `CO_PLUS` and `ORDER PLACED` (L356, L632 to L643, L668 to L705 read); `docs/audit/integrity_audit_2026.md`
     (L1 to L12, L1228 to L1275, L2897, L3915); `docs/MASTER_PENDING_28-Jul-2026.txt` L462 to L468 (X6, through P2-S021) and
     `docs/MASTER_PENDING_01-Aug-2026.md` L1662 (item 9); a repository-wide search for `_format_order_placed_body` and `ORDER PLACED`
-    (twenty-nine hits read in their lines). The project's copies of the existing legacy technical records (Document 08 section 9):
+    (35 hits, each read in its line). The project's copies of the existing legacy technical records (Document 08 section 9):
     `02_REPOSITORY_AND_FILE_MAP.md` entries for `orders.entry_engine` (L1796 to L1808), `orders.full_entry_engine` (L1829 to
     L1845), `orders.order_manager` (L1866 to L1883), `orders.order_placer` (L1884 to L1903), `orders.order_protocol_co` (L1904 to
     L1920) and `orders.order_protocol_limit` (L1921 to L1938), checked against the code: AS-32 (records observation, not counted).

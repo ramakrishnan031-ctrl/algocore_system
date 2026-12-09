@@ -347,16 +347,111 @@ Not used: AE-17 to AE-20 (AE-20 was drafted as a MATCH row for the EOD cut-off a
 
 
 ## AE.5 Handoffs to other topics
-STATUS: IN PROGRESS
+
+Receiving-side behaviour is not audited here; each line names the owner, the place and what to examine. Nothing is transferred; the owner's records stay unchanged.
+
+| To | What to examine (file:line at `970aabf`) | From |
+|---|---|---|
+| A04 (broker interface; monitor mechanics, B1) | how the monitor treats an instant fill of an entry whose trade stayed PENDING_FILL because the PENDING write failed (OP:1061-1071; the FIX-071 Part A premise) | AE-08 (i) |
+| A04 | the limiter waits that can follow A10's EOD cut-off test inside one `place()` call: the quote reads (`get_quote_raw` at OP:4051) and the entry's `place_order` token, each bounded by `acquire`'s 30 s (RL-16), and the 429 penalty waits of the retry loop (OP:1307-1313) | AE-16 |
+| A04 | the forms of `get_quote_raw` answer that make A10's `_fetch_ltp` return `None` (empty dict, missing key, zero `last_price`), which skip the slippage guard silently (OP:4052-4058) | AE-06 (i) |
+| A09 (capital) | whether the reservation's SL-M buffer covers the FIX-025 raise of a gate-route BUY limit, which A10's drift top-up never includes because its baseline is the adjusted price (OP:905-914, OP:1197-1226; A09 PS-09 and its handoff item (f)) | AE-04 |
+| A09 | the reservation's state when `top_up_reservation` writes its TOP_UP row and then meets an invariant violation, while A10 continues at the original price (OP:1274-1289; A09 FL-25, FL-01) | AE-03 (iv) |
+| A06 (signal processor) | the `PLACEMENT_FAILED` status for the placer's business declines (SP:1233-1246, 2340-2355, 2616-2628), whose reason text alone tells them apart from a broker failure | AE-01 |
+| A06 | whether routes 2 and 3 were meant to have the FIX-069 re-queue, and which component releases the symbol in-flight claim on route 3 (SP:2553-2640; P1-S025 (f)) | AE-07 |
+| A07 (gate) and A01 (`main.py`) | the source and the positivity of `release_ltp` handed at a gate PRICE_HIT (`main.py` L879-881; the entry's extras) | AE-04 (ii) |
+| A01 (orchestration) | whether the process restarts each trading day, which decides whether A10's in-memory sector counters ("this session") cover one session (OP:636-639) | AE-10 (ii) |
+| A01 | the `main.py` construction that does not pass `liquidity_check_enabled`, `liquidity_max_spread_pct`, `liquidity_min_depth_qty` and `price_drift_threshold` (`main.py` L3061-3087; A02 K-08, K-29 unchanged), and the comment "IC8: tick rounding" at `main.py` L3088 | AE-12; AE-09 |
+| A03 (schema) | the column comments `entry_target_price` "the LIMIT price we want" and `margin_reserved` "qty * entry * 0.20" (`core/schema.sql` L130, L136) against what A10 writes; the production schema version (A10-U-15) | AE-03 (i); AE-31; AE-15 |
+| Part AS (within A10) | the loop's failure route taken by an adapter refusal of invalid inputs (AE-05); `_handle_placement_failure`'s body cited at AE-01, AE-02 (A10-AP-19); the protocol selection behind OP9 (AE-09; A10-AP-03) | AE-01, AE-02, AE-05, AE-09 |
+| Part AL (within A10) | the fill-time target recomputed from the fill (the carve-out, P3A), which bears on what the R:R gate's test of the signal-time target protects (AE-11 (ii)); `record_entry_fill`'s status guard and second transaction (A10-AP-35, A10-AP-36), whose method facts AE-08 records | AE-08, AE-11 |
+| Part AX (within A10) | A10-AP-04 (configuration wiring), which covers the same unpassed settings as AE-12: count once at assembly; the concurrency map for the sector counters (AE-10; P5-S030); A10-U-01 (production configuration) | AE-10, AE-12 |
+
+No handoff to A11, A12 or A13: the pre-submission range reaches no protective-leg, square-off or reconciliation code; A13's kill switch is met only as calls (AE-21) and as the FIX-191 counter consequence (AE-01), which needs no action.
 
 ## AE.6 Totals
-STATUS: IN PROGRESS
+
+- Allocated items: 52 (10 AUDIT points, 5 UNKNOWNs, 37 inherited items); disposed: 52, each exactly once (51 by a record, 1 inline: A09 LR-22, a records observation of A09, A10 side confirmed, not counted).
+- Records: 31 counted IDs: **ISSUE 15** (AE-01 to AE-14, AE-16), **UNKNOWN / NOT ESTABLISHED 1** (AE-15), **MATCH 15** (AE-21 to AE-35). Not used: AE-17 to AE-20.
+- ISSUE records carrying "minor": 6 (AE-01, AE-02, AE-09, AE-10, AE-13, AE-14), each with its basis; carrying "latent" as the whole record's word: 6 (AE-04, AE-05, AE-06, AE-13, AE-14, AE-16); with latent parts named in the record: AE-08 (ii), AE-11 (iii), AE-12 (ii); no severity word: AE-03, AE-07, AE-08, AE-11, AE-12 (each with its basis).
+- New finding not among the STUDY's AUDIT points: AE-16 (the EOD cut-off tested before the rate-limited steps), which also answers A01 B-36's A10 side.
+- KNOWN DEFECT (provisional) given: **0**. Considered and not given: AE-02 ((b) fails), AE-03 ((c) fails), AE-04 ((c) fails), AE-06 ((d) fails), AE-07 ((d) fails), AE-08 ((i): (d) fails; (ii): (c) fails), AE-10 ((a) fails), AE-11 ((c) fails), AE-12 ((a) fails), AE-16 (contested: all four hold on one reading of "rate limiter" in FIX-073's comment; (c) fails on the other). Not considered (wording, duplication or no mechanism): AE-01, AE-05, AE-09, AE-13, AE-14.
+- Records observations (not counted): 1 (AE.7).
+- Draft questions for Rama: 5 (AE.8; not asked).
 
 ## AE.7 Could not establish
-STATUS: IN PROGRESS
 
-## AE.8 Draft questions about intent for Rama
-STATUS: IN PROGRESS
+- The runtime of every record: whether any of the declines, skips, replacements, re-queues or double releases occurred, and the production configuration (AE-15; A10-U-01 is part AX's). No production database, log, broker answer or VM file was read.
+- Which "rate limiter" FIX-073's comment ("Prevents signals delayed in rate limiter") meant: the signal queue before `place()`, the adapter's order limiter, or both; the KNOWN DEFECT test of AE-16 turns on it (contested reading; for ChatGPT's review and Claude's decision).
+- The date order of the module 21 build instruction and the module docstring: the clone holds one commit (`git log` cannot date lines), and the instruction carries no date; AE-01 and AE-05 record both sources without choosing by date.
+- Whether the legacy process restarted each trading day (A01's), which decides whether the sector counters' "this session" holds (AE-10).
+- **Records observation (not counted; changes no record):** the project's copy of existing technical record 02, entry `orders.order_placer` (`doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md` L1884 onward), lists the liquidity check among `place()`'s "last-mile gates" without its code-effective disabled state (AE-12), and gives the validator's boot caller as `main.py:3231` where the call is at L3216-3228 (P1-S030); the rest of the entry used here (the gate order, "raises after cleanup") agrees with the code.
+- **Open points for Claude:** (1) AE-12 holds A10's side of A02 K-08, K-29, A07 XS-21 and A09 XC-01 and overlaps A10-AP-04 (part AX): the assembly should count the wiring finding once and keep the inherited items' dispositions here; (2) AE-16 is a finding outside the STUDY's points, found while auditing A01 B-36's call site; B-36 is disposed by AE-16 (its MATCH part), not by a MATCH row; (3) AE-16's contested KNOWN DEFECT reading; (4) AE-08 records the OrderManager method facts of `update_order_status` and `record_entry_fill` because A10-AP-09 is allocated here, while their callers and A10-AP-35 and A10-AP-36 are part AL's: part AL should cite AE-08, not re-count; (5) AE-05 covers both parts of A10-AP-06 (`place()` and the protocols); part AS should not dispose of P2-S136 again; (6) AE-11 (ii) depends on part AL's account of the fill-time target (carve-out) for what the gate protects.
+- **Clone checks after the work** (09-Dec-2026; FACT): recorded at the final save in the progress log line; both clones unchanged (see the hand-back).
 
-## AE.9 Intent sources cited
-STATUS: IN PROGRESS
+## AE.8 Draft questions about intent for Rama (plain wording; not asked here)
+
+- **Q1 (AE-03).** When the price moved more than 0.5 % between the signal and the order and the system topped up the reserved money, it sent the order at the new market price but kept the old entry price on the trade record, with the old stop, target and size. Was the trade record meant to show the price actually sent, and were the stop, target or size meant to follow the new price, or stay as calculated at the signal?
+- **Q2 (AE-05).** An early build note for the order placer said it should refuse an order with a zero quantity, a zero or negative price, or an unknown intent before writing anything. The final system writes the trade record first and leaves the checking to the broker connection. Was the early check still wanted?
+- **Q3 (AE-06).** The slippage check (how far the price has moved from the alert price) is skipped when the system cannot get a current price, and nothing is logged when that happens. Was the order meant to go ahead without the check in that case, and should a skipped check have been visible to you?
+- **Q4 (AE-11).** The reward-to-risk check before an order is the only pre-order check that leaves no trade record when it refuses an order; every other refusal leaves a REJECTED, FAILED or CANCELLED trade record. Was a trade record meant to exist for a reward-to-risk refusal too?
+- **Q5 (AE-16).** The 15:15 last-entry time is checked once, before the system fetches prices and waits for its turn to send the order; the order can therefore reach the broker a little after 15:15 if those waits are long. Was 15:15 meant as the latest moment the order is sent to the broker, or the latest moment the system starts placing it?
+
+## AE.9 Intent sources cited (file:line at `970aabf` unless another record is named; family; what it states; all legacy sources HISTORICAL)
+
+| Source | Family | What it states | Records |
+|---|---|---|---|
+| `orders/order_placer.py` L11-35 (OP1-OP11) | docstring (locked design decisions) | OP1 signature → None; OP3 internal target; OP4 trade id inside `place()`, DB row before any broker call, FAILED and release on broker failure; OP7 failure cleanup; OP8 thread-safe fill map; OP9 protocol by intent; OP10 sector None | AE-01, AE-02, AE-09, AE-10, AE-22 |
+| `orders/order_placer.py` L37-44 (OP-LM1, OP-LM2) | docstring | last-mile kill switch; release on every BrokerError and soft-failure path | AE-02, AE-21 |
+| `orders/order_placer.py` L88-113 (OP-BL19a-d) | docstring | 429-only retry, no sleep, acquire blocks | AE-16 |
+| `orders/order_placer.py` L208-213 | docstring | "Does not send Telegram alerts" | AE-09 |
+| `orders/order_placer.py` L571-595, L597-603, L609-700 | parameter and constructor comments | FIX-025, FIX-075, FIX-128, FIX-134, FIX-136, F1 comments; BL-7b validation; "IC8 ... None = no tick rounding"; OP6 subscriptions | AE-09, AE-10, AE-12, AE-33 |
+| `orders/order_placer.py` L703 | docstring | "IC8 tick-size rounding" | AE-09 |
+| `orders/order_placer.py` L706-716, L731-733 | docstrings (F1, 16-Jul-2026) | sector at insert, never NULL, "UNKNOWN" bucket, never raises; one-shot session alert | AE-10 |
+| `orders/order_placer.py` L883, L888 | parameter comments | "SPW6: provided by signal_processor; overrides OP3"; MARKET for the retest confirm entry | AE-09, AE-30 |
+| `orders/order_placer.py` L890-900 | docstring of `place()` | "Raises BrokerError on hard broker failure (after cleanup)"; FIX-025 formula | AE-01, AE-04 |
+| `orders/order_placer.py` L928-931 | comment (23-Jun) | tick snap moved to the adapter | AE-09, AE-32 |
+| `orders/order_placer.py` L937 | comment | FIX-136 "abort if effective R:R too low after slippage" | AE-11 |
+| `orders/order_placer.py` L966-970 | comment (H-3) | leverage-aware margin instead of a hard-coded 0.20 | AE-31 |
+| `orders/order_placer.py` L975-980 | comment (Phase 3a) | fraction resolved up-front, enforced and recorded | AE-35 |
+| `orders/order_placer.py` L1018-1026 | comment (H-21 / M-5) | link before execute; hard-fail pattern; audit traceability | AE-08, AE-22 |
+| `orders/order_placer.py` L1061-1063, L1071 | comment (FIX-071 Part A) | PENDING "ensures OrderMonitor can recognize the order"; "Non-fatal" | AE-08 |
+| `orders/order_placer.py` L1073-1075 | comment (FIX-073) | cut-off before broker placement; "signals delayed in rate limiter" | AE-16 |
+| `orders/order_placer.py` L1099-1102 | comment (FIX-128) | "Best-effort: if LTP unavailable, skip check and proceed" | AE-06 |
+| `orders/order_placer.py` L1195-1196, L1206, L1260, L1272, L1278-1279, L1287 | comments and log text (FIX-075) | top up on drift since reservation; "Load threshold from config"; "use current_ltp for placement"; "(e.g., SHORT position)"; "don't block order on quote failure"; "proceeding with original price" | AE-03, AE-12 |
+| `orders/order_placer.py` L1291-1292, L4070-4071 | comment and docstring (FIX-134) | liquidity check before entry, live only, best-effort | AE-34 |
+| `orders/order_placer.py` L1307-1313 | comment (BL-19, FIX-072) | the loop's acquire blocks until the bucket thaws | AE-16 |
+| `orders/order_placer.py` L1320-1334 | comment (A-3) | kill-switch re-check after the I/O, inside the loop; "~:944", "~:959" | AE-09, AE-16, AE-21 |
+| `orders/order_placer.py` L4038-4046 | docstring (FIX-180) | earlier quote path "silently disabled both guards on every order — first-live-day incident"; best-effort `None` | AE-06, AE-13 |
+| `orders/order_placer.py` L287-293 | docstring | validator flags; "Does NOT reject"; pure | AE-14, AE-28 |
+| `orders/order_manager.py` L10-23 (OMgr1-OMgr6) | docstring | thin DB layer, no business logic; `record_entry_fill` "in one transaction"; status-only update; link | AE-08, AE-22 |
+| `signals/signal_processor.py` L1461 | comment (A06's file) | "placer owns it now" | AE-02 |
+| `signals/signal_processor.py` L1465-1477 | comment (A-2, 02-Jul-2026) | timeout: recovery is the SOLE owner; "SINGULAR ownership" | AE-02 |
+| `signals/signal_processor.py` L1487-1489, L1521 | comment (FIX-069) | idempotent re-queue; "45s total, 15s each"; "reconciler will retry" | AE-07 |
+| `signals/signal_processor.py` L2102-2103 | comment | placer expects "BUY"/"SELL" | AE-05 |
+| `capital/kill_switch.py` L809-814, L828-840 | docstring and comment (FIX-191, 23-Jun-2026) | business rejections, the slippage abort included, never count toward the auto-trip | AE-01 |
+| `capital/fund_manager.py` L637-647 | docstring (A09's) | `release` idempotent, `False` when already released | AE-02 |
+| `capital/fund_manager.py` L504-508 | docstring (A09's) | `required_margin` for `trades.margin_reserved` metadata | AE-31 |
+| `core/schema.sql` L130, L136 | column comments (A03's) | `entry_target_price` "the LIMIT price we want"; `margin_reserved` "qty * entry * 0.20" | AE-03, AE-31 |
+| `config/system_config.yaml` L42, L48 | configuration comment (FIX-073) | "absolute last moment to place order (prevents rate-limiter delays ...)" | AE-16 |
+| `config/system_config.yaml` L323 | configuration comment (F1) | one-shot alert over a fraction of inserted trades | AE-10, AE-29 |
+| `config/system_config.yaml` L325 | configuration comment (FIX-075) | 0.5 % drift triggers a top-up before placement | AE-03, AE-12, AE-29 |
+| `config/system_config.yaml` L648-649 | configuration comment (FIX-025) | gate release slippage protection; rupee buffer | AE-04, AE-07 |
+| `config/system_config.yaml` L650-674 | configuration comments (FIX-128, sl_fraction) | two complementary guards; "Aborts if \|LTP - signal trigger\| > tolerance"; the tolerance formula, cap, ceiling, belt-and-suspenders | AE-06, AE-29, AE-35 |
+| `config/system_config.yaml` L656-659 | configuration comments (FIX-134, FIX-136) | liquidity check enabled; spread and depth; R:R abort after slippage | AE-11, AE-12, AE-29, AE-34 |
+| `config/system_config.yaml` L675-681, L682-706 | configuration comments | `flat_tiers` kept for A/B; override hierarchy; "MUST match"; "WARNED at startup" | AE-14, AE-26, AE-35 |
+| `core/config_loader.py` L90, L1789-1808 | schema docstring and comments (A02's) | FIX-073 absolute last entry; FIX-025 formula; FIX-128 abs deviation aborts; FIX-134 default `True`; FIX-136 abort after slippage | AE-04, AE-06, AE-11, AE-12, AE-16 |
+| `docs/locked_decisions.yaml` L620-640, L648-667 | locked decisions (2026-04-16) | locked file authoritative; OP-LM1 immediately before execute, optional kill switch; OP-LM2 release on every path | AE-02, AE-21 |
+| `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L16-28, L30-56, L69-75, L174-205 | legacy build instruction (undated) | kill switch mandatory; `PlacementResult`, no raise; pre-check of inputs before any state change; tests for invalid inputs | AE-01, AE-05, AE-21 |
+| `docs/SYSTEM_MAP.md` L1348 | legacy record (07-Jul-2026, FIX-067/M-S1; "per Rama" as the record states) | the FIX-128 guard sizes its tolerance off the fresh stop; the trigger preserved; residual bounded | AE-06 |
+| `docs/SYSTEM_MAP.md` L1670-1697 | legacy record (20-Jun-2026) | sl_fraction model; `SL_dist = |signal_trigger − sl_price|`; cap-only if SL missing; the guard compares \|LTP − trigger\| | AE-06, AE-35 |
+| `docs/architectural_audit_2026-06-01.md` L136-137, L200 | legacy audit | FIX-128 aborts above 1 %; the R:R gate rejects post-slippage R:R below 1.0 | AE-11 |
+| `docs/audit/secondary_filtration_execution_pipeline_audit.md` L263, L269, L272-292, L295, L301 | legacy audit (baseline `8116b74`) | decline texts; "All pre-submit gates run after the trade DB row is created"; the pipeline order (R:R gate before `create_trade`); the adapter validates inputs before a token; Live `rl.acquire()` before `kite.place_order` | AE-01, AE-02, AE-05, AE-11, AE-12, AE-16 |
+| `docs/v3/V3_STEP7_ENTRY_ENGINE_GAPMAP.md` L12-20 | legacy record (12-Jul-2026) | slippage enforcement; the order path never derives an SL | AE-32 |
+| `ops_dashboard/backend/readers/db_reader.py` L490-504 | docstring | `trades.margin_reserved` = `qty * price / leverage`, unbuffered | AE-31 |
+| `tests/unit/test_fix136_batch9.py` L362-365 | test (stated expectation only) | "min_effective_rr=0 disables the gate" | AE-11 |
+| A07 AUDIT intent sources RS-24 (algocore_system, A07 evidence) | Rama's recorded intent (24-Nov-2026) | on a rate-limit retry, keep the first screening decision and retry only the order | AE-07 |
+| The owner AUDIT records named in AE.1.1 (A01 B-36; A02 L-14, V-07, V-31, K-08, K-21, K-29; A04 RD-34, CG-26, RL-16; A05 IN-09, DC-17, XC-04; A06 WA-06, PQ-04, EV-02, EV-18, ET-12; A07 EG-24, RP-01, XS-21, HG-07; A09 PD-09, PD-11, PD-12, PD-14, PD-18, PD-25, PD-27, PD-31, PS-09, RE-07, RE-12, RE-30, FL-01, FL-11, FL-19, FL-25, LR-22, XC-01) | earlier approved records | the owners' recorded sources and requests to A10, cited "as recorded" | AE.2; the records named there |
+| The Decision Register D-48, D-49 | Rama's decisions (09-Dec-2026) | A10 scope, boundaries B1, B2, Q1 (b), the carve-out | AE.1 |
+
+Environment variables: none bearing on the range (searched by key, AE.1.3). JSON and CSV configuration: none bearing on the range.

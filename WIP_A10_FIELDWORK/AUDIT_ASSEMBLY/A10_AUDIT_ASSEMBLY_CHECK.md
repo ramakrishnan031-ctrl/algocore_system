@@ -69,10 +69,68 @@ Method: `checkwork/chk_c.py` read every record block of sections 5.3, 6.3, 7.3 a
 - Gaps by record: none.
 
 ## D. Cross-part
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- **Splits named in the brief.** A10-AP-04: AE-12 holds the liquidity and drift wiring (L836: "this record holds the liquidity and
+  drift wiring half"); AX-04 counts only `trigger_pct` and `step_pct` (MATCH; section 2.2 L145); AL-06 (ii) holds the registration
+  that ignores `smart_tgt.enabled`; AS-11 (iii) holds the alert text (L1326: "here only the alert text is counted"), and its pointer
+  for the configuration side resolves through AX-04 to AL-06 (ii) (L1326, L1329), as the AX check (A.1, AX-04) required. AE-08 holds
+  the method facts of `update_order_status` and `record_entry_fill`; AL-07 and AL-19 cite it without recount (L1757 "AE-08 (method
+  facts, cited)"; section 2.5 L332). Each is counted once.
+- **Double counts.** The four pairs the assembler marked (AE-21/AS-21, AE-32/AS-26, AL-11/AX-09, AE-02 (iv)/AX-01 (ii)) are the only
+  double counts found; the evidence on each is in section K, rows 1 to 4. No other finding is counted in two parts (the "count once"
+  statements of sections 2.5, 5.6, 6.6, 7.6 and 8.6 were read against the records).
+- **Pointers across parts.** Every pointer to another part's record names the record (script over the phrase "part XX's record for
+  A10-AP-nn": every occurrence is followed by the record ID; the draft placeholders survive only inside quoted draft wordings,
+  L456, L1632). AS's pointers for A10-AP-04 and A10-AP-24 resolve to AX-04 and AX-01 (L1326, L1329; L1151, L1210); A04 CS-08 names
+  AX-01 (iv) (L1632); A08 VO-04's recovery side is held by AX-01 (iv) (L2056), as AS-31 requires.
+- **Handoffs addressed to owner topics.** Section 10's rows were compared with the parts' n.5 rows: A14 for the notifier (AS-08,
+  AS-11, AL-04, AL-14), A15 for the dashboard reader (AS-M01), A13 for the kill switch, A12 for the reconciler, A06 for
+  `webhook_receiver.py` (an A06 path by the index, MASTER_SYSTEM_INVESTIGATION_INDEX L102), A09 for formulas and caps, A03 for the
+  sets and queries, A04 for the monitor and adapter, A01 for wiring, A02 for keys, A19 for tests. No handoff is addressed to a topic
+  that does not own the subject. (The AL check, A.2.5, names `allocation/portfolio_allocator.py` as an A18 reader of the status sets
+  "as the A09 AUDIT's handoff row L2100 records"; the AUDIT's section 7.5 hands the sets to A03 and A09 only, which is consistent with
+  that existing A09 handoff; no correction proposed.)
+- **Boundaries.** B1: the monitor lines cited in AL-03, AL-04 and AL-08 (MON:86, 773-774, 895-897, 931-939, 1033) are read as the
+  interface that decides whether an A10 handler is reached, not audited; no A04 mechanism is classified. B2 and Q1 (b): no protective
+  method body is audited; the six P5-S001 calls and P5-S006 are handoff points. Carve-out (ii): AL-20 and the AL-M01 extension of
+  AL-08 (OP:2706, the target-retry clamp input) are caller-side facts at the D-49 calls (OP:2715; LIM L560). The eleven D-49 items:
+  ten pointers in AX with the owner text verbatim (L491-509) and A04 CG-02 in AL (L465), each with its handoff point. Receiving-side
+  rule: other topics' code is cited as interface or handed off; findings in other topics' code are handed off, not counted (for
+  example AX-M01, A12's fallback read). No breach found.
+- **Contradiction inside one record (carried, not harmonised):** AS-08 — see section K row 17.
 
 ## E. Inherited items
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: `checkwork/chk_e.py` parsed direction Revision 1, section 5 (`A10_INVESTIGATION_DIRECTION_REV1_2026-12-09.txt`, 140 items
+with owner, ID, classification, status and treatment) and compared each part's inherited-item table in the AUDIT (sections 5.2.3,
+6.2.3, 7.2.3, 8.2.3, copied into section 4.1). Evidence file 5 (`A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md`) map rows cited by the AUDIT
+were opened (rows 27, 36, 59, 61, 135: L83, L92, L115, L117/L283, L289).
+
+- IDs and owners: all 140 present with the direction's owner; nothing transferred; no item reclassified (no part changes an inherited
+  item's result, classification, status or treatment; A10's results are recorded on A10's side only). Section 4.2's 26 + 6 register
+  entries were checked against the AX check's script (A.3) and the register's summary rows; unchanged.
+- Part AL: 38 of 38 quote the direction's values exactly. Part AS: 36 exactly, 7 shortened with "..." (A08 VO-04 drops the
+  direction's "(A08 treatment decisions, above)"; the six A09 rows elide the long classification texts); no status or treatment word
+  changed. Part AE: 26 exactly; 11 shortened. Ten of the eleven are elisions marked "(…)" inside the classification text, but in
+  eight A09 rows the treatment field also loses words without an elision mark: PD-11, PD-12, PS-09, RE-07, FL-01, FL-11, FL-19 and
+  XC-01 drop ": treatment OPEN" (for example direction L270 "A09 batch 3, group PS-C, T3: treatment OPEN (Open Issues Register A09-44)"
+  against AUDIT L659 "A09 batch 3, group PS-C, T3 (Open Issues Register A09-44)"), and PD-11 also drops its part-by-part treatment
+  "T3 for part (i) and T3 for part (ii) ... the MATCH and UNKNOWN parts not treated" (direction L260; AUDIT L653). A07 RP-01 drops
+  "(A07 treatment decisions, below)". The status column (OPEN QUESTION) is intact, so nothing reads as a different treatment, but the
+  rows are not "unchanged" quotations as the table header (L629) and section 4.3 (L557) say. **Finding E-1** (L-04).
+- Part AX: its table (L1976-1999; section 4.1 L486-509) quotes no classification, status or treatment; it gives a short label per
+  item, "(A01; ISSUE minor)", "(A04; D-49 item)", "(A05; UNKNOWN)". The labels with a severity word follow the owner AUDITs (for
+  example A01 AUDIT L584 and L1725: M-31 "ISSUE (minor)"), not the direction's Audit Findings Register text ("ISSUE; FACT"), and the
+  ten D-49 rows carry "D-49 item" in place of a classification. Nothing is reclassified. But section 4.1's lead (L349: "the
+  classification, status and treatment quoted unchanged from the A10 investigation direction") and section 4.3 (L557: "the checks
+  compared every quoted value ... by script: 37, 43, 38 and 22 of 22 equal") are not true for part AX: the AX check (its sections A.2
+  and B) compared dispositions, owner texts and the D-49 rows, not quoted classification, status and treatment values, and part AX
+  quotes none. **Finding E-2** (L-05).
+- The AS table header reads "Classification; treatment; status" (L1115, L395) while its cells give classification; status; treatment
+  in the direction's order (for example A01 M-28: "ISSUE; FACT, INTERPRETATION"; "AGREED"; "Group I (AGREED, ...)"); a reader taking
+  the header literally would read "AGREED" as the treatment. **Finding E-3** (L-06; wording that changes how the cells are read).
 
 ## F. Intent-source completeness (M-01)
 STATUS: IN PROGRESS
@@ -81,7 +139,74 @@ STATUS: IN PROGRESS
 STATUS: IN PROGRESS
 
 ## H. Spot check against the code
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: `git show 970aabf:<path> | sed -n` in the read-only clone (HEAD `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, `git status
+--short` empty before and after); nothing run, imported or tested; the four exclusions on the one `git grep`. 58 record statements,
+each CONFIRMED at the cited lines unless stated.
+
+| # | Part / record | Statement checked | Lines at 970aabf | Verdict |
+|---|---|---|---|---|
+| 1 | AE-21 | OP-LM1 check before the quote I/O, raising after `_handle_placement_failure` | OP L1049-1058 (`is_active("entry")` L1050) | CONFIRMED |
+| 2 | AE-21 | A-3 re-check at the top of every loop iteration, raised outside the `try` | OP L1319-1344 (`is_active` L1335, raise L1343, `try` L1344) | CONFIRMED |
+| 3 | AE-09 | the A-3 comment's stale "~:944" and "~:959" | OP L1321, L1331 | CONFIRMED |
+| 4 | AE-32 | no rounding in `place()`; snap at the adapter | OP L928-931 | CONFIRMED |
+| 5 | AE-16 | cut-off tested once with `now_ist()` | OP L1076-1077 | CONFIRMED |
+| 6 | AE-16 (4) | force-close at 15:15 wired to a soft kill | `main.py` L3009-3010; L688-701 (`soft_kill`, reason "circuit_breaker_force_close_15:15") | CONFIRMED |
+| 7 | AE-16 (c) | FIX-073 texts name "signals delayed in rate limiter" | OP L1073-1075; `core/market_windows.py` L28-30, L181-183; test L4-7 | CONFIRMED |
+| 8 | AE-16 (c) | "absolute last moment to place order" | YAML L48 — the full comment also reads "(prevents rate-limiter delays from opening positions after EOD)" (see K row 5) | CONFIRMED, with that addition |
+| 9 | AE-16 (c) | FIX-007 re-queue before `place()`, unwired | SP L415-427; `main.py` L3575-3623 passes no `rate_limiter` | CONFIRMED |
+| 10 | AE-36 | cut-off 15:15 kept as a separate mechanism | YAML L44-46 (29-Jun) | CONFIRMED |
+| 11 | AE-36 | 15:17 "NOT the primary MIS square-off" | YAML L49-53 | CONFIRMED |
+| 12 | AE-36 | primary MIS square-off 15:09; "CAS also accepts NO orders 15:15-15:20" | YAML L58-73 | CONFIRMED |
+| 13 | AE-05 | adapter validation `_validate_place_order`, ZA13 `ValueError` | ZA L539-540, L555, L560, def L2080 | CONFIRMED |
+| 14 | AE-06 | `_fetch_ltp`: five `None` causes, only the exception logs (DEBUG) | OP L4048-4064 | CONFIRMED |
+| 15 | AE-02 | `release` returns `False` for an absent reservation | FM L648-653 | CONFIRMED |
+| 16 | AE-12 | constructor defaults 0.005, False, 0.5, 500 | OP L585, L589-591 | CONFIRMED |
+| 17 | AE-12 | `main.py` passes none of the four | `main.py` L3061-3087 (no match) | CONFIRMED |
+| 18 | AE-13 | `NSE:` key built in `place()`'s reader | OP L4051, L4054 | CONFIRMED |
+| 19 | AS-01 | default protocol "LIMIT_TRIPLE" | OP L572 | CONFIRMED |
+| 20 | AS-01 | `order_protocol = self._default_protocol`, no per-strategy read | OP L961 | CONFIRMED |
+| 21 | AS-01 | 13 strategy files CO_PLUS_TGT, 3 LIMIT_TRIPLE | `config/strategies/*.yaml` | CONFIRMED |
+| 22 | AS-02 | loop handlers catch only `BrokerError` subclasses | OP L1358, L1403, L1433, L1466 | CONFIRMED |
+| 23 | AS-02 | `RateLimitAbortedError(TradingSystemError)` | `core/exceptions.py` L284 | CONFIRMED |
+| 24 | AS-04 | both `execute` return `success=True` | CO L156-157; LIM L239-240 | CONFIRMED |
+| 25 | AS-07 | the persist-failure comment: "the reconciler cannot detect" | OP L1527-1531 | CONFIRMED |
+| 26 | AS-08 | docstring "Cancellation is first" | OP L4406-4408 | CONFIRMED |
+| 27 | AS-08 | alert sent before the cancel | OP L4425-4437 (send), L4439-4445 (cancel) | CONFIRMED |
+| 28 | AS-08 | M-A2: synchronous sends, 8 s cap | YAML L393-396 | CONFIRMED |
+| 29 | AS-08 | the alert is titled "ORDER REJECTED" for every final status | OP L4429-4432 | CONFIRMED |
+| 30 | AS-10 | two-id condition, no `else` | OP L1588 | CONFIRMED |
+| 31 | AS-11 | body "Fill: ₹{entry_price}", tick marks, smart line from `smart_on` | OP L859-868 | CONFIRMED |
+| 32 | AS-21 | "kill_switch_active_last_mile_presubmit" | OP L1335-1343 | CONFIRMED |
+| 33 | AS-26 | "the adapter is now the sole snap point" | OP L928-931 | CONFIRMED |
+| 34 | AL-01 | bare returns on a missing fill-map entry | OP L1778-1780, L1813-1815, L1945-1946 | CONFIRMED |
+| 35 | AL-04 | notifier call without `severity` | OP L1906-1910 | CONFIRMED |
+| 36 | AL-04 | `send(self, severity: str, title, body, source_module, ...)` | `alerts/telegram_notifier.py` L348-356 | CONFIRMED |
+| 37 | AL-04 | `TypeError` caught and logged | OP L1900, L1911-1912 | CONFIRMED |
+| 38 | AL-04 (c) | the partial branch runs only for status "PARTIAL" | MON L86, L773-774 | CONFIRMED |
+| 39 | AL-04 (c) | `entry.filled_qty` assigned only in `_handle_partial` | MON L67 (default), L896 (only assignment) | CONFIRMED |
+| 40 | AL-04 (c) | `OrderPartiallyTerminated` only when `filled_qty > 0` | MON L1033 | CONFIRMED |
+| 41 | AL-06 | `_FillEntry.__slots__` has no `strategy_obj` | OP L498-503 | CONFIRMED |
+| 42 | AL-06 (ii) | smart-target registration gate has no `enabled` test | OP L2204-2208 | CONFIRMED |
+| 43 | AL-08 | missing price converted to 0.0 | OP L2024 | CONFIRMED |
+| 44 | AL-09 | OP-NS5 keeps `hard_kill` "(Rama, Decision 7, 22-Jul)" | OP L141-160 (L152) | CONFIRMED (a legacy attribution; see section J) |
+| 45 | AL-14 | FIX-071 Part A: PENDING before the broker call | OP L1061-1065 | CONFIRMED |
+| 46 | AL-04 / AL-08 | A04 AUDIT: broker status vocabulary not established; MO-02 "(c) not established" | A04 AUDIT L4239, L3795 | CONFIRMED |
+| 47 | AL-07 | A03 R-04's condition (a) names the OMgr10 subscriber; Owner "A10 (the writer)" | A03 AUDIT L2456, L2458 | CONFIRMED |
+| 48 | AL-07 | A04 MO-04 carries R-04's KNOWN DEFECT, not a new one | A04 AUDIT L381, L4226 | CONFIRMED |
+| 49 | AX-01 | FIX-068 comment; queue write; re-raise; no release | OP L1433-1437, L1457-1465 | CONFIRMED |
+| 50 | AX-01 | queue is an in-memory dict built in `__init__` | OP L655-659 | CONFIRMED |
+| 51 | AX-01 | prepass gate `if self._order_placer is not None` | OR L844-845; L301, L321 | CONFIRMED |
+| 52 | AX-01 | the only `OrderReconciler` construction passes no `order_placer` | `main.py` L3124-3139 | CONFIRMED |
+| 53 | AX-01 | FM comment on rebuilding a crashed UNKNOWN_IN_FLIGHT reservation | FM L1042-1050 (the quoted sentence is L1047-1050; part AX cites L1042 in AX-01 and L1044 in section 8.5 and row IS-161; no change of meaning) | CONFIRMED |
+| 54 | AX-02 | `get` under the lock, return on `None`, later pop | OP L1775-1780; pops L1810-1811, L1943-1944 | CONFIRMED |
+| 55 | AX-04 | `trigger_pct`, `step_pct` read inside the CO-only block | OP L2230-2231 within L2204-2208 | CONFIRMED |
+| 56 | AX-06 | "LOCK BEFORE BUILD:" in module 21 | `module_21_order_placer.txt` L9 | CONFIRMED |
+| 57 | AX-07 / AX-08 | `breakeven_manager=None` "None = disabled"; unused `new_trade_id` import | OP L577, L622; L232 | CONFIRMED |
+| 58 | AX-09 / AX-10 | three `threading.Lock`; ENTRY skipped by the leg test | OP L647, L651, L659; L819-820 | CONFIRMED |
+
+By part: AE 18, AS 15, AL 15, AX 10 (all at least 8). No statement was found wrong at the baseline.
 
 ## I. Totals
 STATUS: DONE (KNOWN DEFECT tallies discussed in section G and K row 20)

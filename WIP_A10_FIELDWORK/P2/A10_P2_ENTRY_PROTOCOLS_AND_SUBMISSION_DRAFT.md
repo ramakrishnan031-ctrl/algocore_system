@@ -812,7 +812,90 @@ NOT ESTABLISHED. (2) A02's "order_protocol as a field with no non-test strategy-
 fact at P2-S018; caller-side behaviour P2-S016, P2-S019, P2-S110. The trailing_sl_* guard is not in P2 scope (A11/P5).
 
 ## 11. UNKNOWNs and points for the AUDIT (no ISSUE / MATCH)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+UNKNOWN / NOT ESTABLISHED (static evidence cannot settle):
+P2-S116 UNKNOWN / NOT ESTABLISHED. Which protocol production entries actually used, and on which code and wiring
+(legacy texts claim 423/423 or 805/805 LIMIT_TRIPLE / variety regular; P2-S021).
+P2-S117 UNKNOWN / NOT ESTABLISHED. Whether the SDK exception's code attribute ever equals 16388, i.e. whether the FIX-072
+branches run (P2-S050, P2-S099; A04 OA-04).
+P2-S118 UNKNOWN / NOT ESTABLISHED. Whether a broker 429 or a 16388 rejection can coexist with an accepted order (the
+premise of retry duplicate-safety, P2-S102).
+P2-S119 UNKNOWN / NOT ESTABLISHED. Whether the adapter can raise a non-BrokerError after submission, or return an empty or
+placeholder broker_order_id for a submitted order (P2-S054, P2-S092 (d)-(e); A04 OA-17).
+P2-S120 UNKNOWN / NOT ESTABLISHED. Whether any persist failure, registration failure, failed cancel, UNKNOWN_IN_FLIGHT
+timeout or uncaught non-BrokerError ever occurred in production, and what the broker state was afterwards.
+P2-S121 UNKNOWN / NOT ESTABLISHED. Broker interpretation of a CO with order_type "SL", price=entry and trigger=sl
+(P2-S032), and of a "regular" cancel of a CO order (P2-S077).
+P2-S122 UNKNOWN / NOT ESTABLISHED. Whether the adapter's resolved product ever differed from OrderPlacer's stored
+product (P2-S089; A04 PR-08).
+
+Points for the AUDIT (descriptions only; no classification):
+P2-S123 Protocol selection: strategy-file order_protocol (13 of 16 CO_PLUS_TGT) has no effect; OrderPlacer default
+LIMIT_TRIPLE always (P2-S016 to P2-S021); OP9 docstring says "determined by intent" while code does not branch on intent
+(P2-S020); intent sources P8_P13 / FEE3 state per-strategy selection.
+P2-S124 Exceptions outside BrokerError (ValueError incl. unknown protocol, RateLimitAbortedError) leave place() with no
+failure handling: trade stays PENDING, reservation held (P2-S054).
+P2-S125 Retry-loop comments claim protocol-side cancellation that the protocols no longer perform (P2-S055); 16388 and
+429 share one attempt budget (P2-S056).
+P2-S126 EntryEngine contract texts (EE3 soft failure; OPC4 TGT-after-CO; rejection_reason) vs code where no execute
+returns success=False; the soft-failure branch in place() is unreachable with the baseline protocols (P2-S003, P2-S008 to
+P2-S010, P2-S031, P2-S057).
+P2-S127 Abstract execute signature lacks order_protocol and entry_order_type (P2-S006); CO execute ignores
+entry_order_type, so a MARKET request through CO would be an SL-type CO at entry_price (P2-S025).
+P2-S128 Entry orders row: price and trigger_price stored NULL; order_type "LIMIT" for a MARKET entry; leg "ENTRY" for a
+CO entry; product resolved by OrderPlacer not the adapter; placed_at = DB insert time (P2-S087 to P2-S090).
+P2-S129 Durable intent before submission: only the trades row; no orders row until after the broker returns; windows in
+which a broker order has no local row (P2-S091 to P2-S093).
+P2-S130 _handle_placement_failure: releases the reservation regardless of cancel outcome; does not update the orders row;
+alert always titled "ORDER REJECTED"; symbol omitted on three routes (alert "unknown", MIS blocklist skipped); signal_id
+unused (P2-S068 to P2-S073).
+P2-S131 Entry-failure cancels pass no variety (P2-S076, P2-S077); adapter reached through protocol private attributes by
+two duplicated lookups rather than self._adapter (P2-S075).
+P2-S132 Persist-failure route fires hard_kill; registration-failure route does not, by design comment (P2-S058,
+P2-S064); a missing kill switch on the persist route is silent (P2-S058).
+P2-S133 Empty internal_order_id with a valid broker ID would silently skip fill tracking (P2-S062).
+P2-S134 The "ORDER PLACED" alert fires on acceptance, not fill (P2-S066); the LIMIT protocol logs price=entry_price for a
+MARKET order sent at 0.0 (P2-S042).
+P2-S135 BrokerTimeoutError docstring prescribes G7 backoff; place() uses UNKNOWN_IN_FLIGHT and the reconciler queue
+(P2-S052, P2-S100); A04 CS-08 states the queue's reader is not wired (inherited; A12 side).
+P2-S136 No validation in the protocols of side, qty, price sign/finiteness, stop side or intent (P2-S044); reliance on
+upstream (P1) and adapter (A04) checks.
+P2-S137 _FillEntry.order_protocol taken from place()'s local value while other uses take result.order_protocol
+(P2-S061).
+
+## 12. Boundary pointers met (A04, A09, A11, A12, A13)
+STATUS: DONE
+
+P2-S138 A04 (call and contract only): ZerodhaAdapter.place_order (broker/zerodha_adapter.py:494-546) from
+order_protocol_co.py:123 and order_protocol_limit.py:211; cancel_order (zerodha_adapter.py:1021-1033) from
+order_placer.py:4609; invalidate_margin_cache (zerodha_adapter.py:1668) from order_placer.py:1375; get_quote from
+order_protocol_limit.py:256 (_circuit_limits, exit-only); OrderMonitor.track / untrack (broker/order_monitor.py:252) from
+order_placer.py:1609, :1640, :1665, :1698; the exception classes in core/exceptions.py. Adapter internals (validation,
+tick snap, product coercion, rate limiting, state machine) not studied.
+P2-S139 A09 (call sites only): FundManager.release(reservation_id, reason) from order_placer.py:4452
+(capital/fund_manager.py:637); the reservation held through the BrokerTimeoutError route (P2-S052); the prices
+(entry_price, sl_price, tgt_price) and qty passed to the engine are consumed unchanged (P2-S049, P2-S097).
+P2-S140 A11 (pointers only, Rama Q1 (b)): FullEntryEngine.place_deferred_exits (full_entry_engine.py:121-211) and
+place_deferred_tgt_only (:213-236); CoPlusTgtProtocol.place_exits (order_protocol_co.py:169-255);
+LimitTripleProtocol.place_exits (order_protocol_limit.py:270-525), place_tgt_only (:527-622), _circuit_limits
+(:252-268), ExitLegsResult / TgtOnlyResult (:73-128); OrderPlacer._emergency_market_exit with its place_order at
+order_placer.py:3929 and insert_order at :3965; _cancel_oco_siblings (:4468-4566, called from _handle_exit_fill :2434);
+the exit-side _cancel_broker_orders callers (:2608, :2753, :2776, :3038, :3267, :3698, :3856), including the
+one-argument call at :3267 noted at P2-S079; the SL/TGT blocks of place() registration (:1623-1675) if an EntryResult
+ever carried exit legs (P2-S063). The protective-placement trigger after an entry fill is P3's to record.
+P2-S141 A12 (pointers only): the timeout recovery queue written at order_placer.py:1457-1463 and its reconciler reader
+(orders/order_reconciler.py, per the plan L4179; A04 CS-08); OrderManager.insert_order callers in
+orders/order_reconciler.py:3095, :3339, :4584; reconciler as "backstop" for failed cancels (comments order_placer.py:4488-4489,
+P2-S073).
+P2-S142 A13 (call and consequence only): self._kill_switch.is_active("entry") at order_placer.py:1335 (pre-submit, every
+loop iteration) and self._kill_switch.hard_kill(reason=..., triggered_by="order_placer.place") at :1545 on persist failure;
+a hard_kill exception is logged and swallowed (:1552-1560). Kill-switch semantics not studied.
+P2-S143 A03 (writes named only): trades INSERT (order_manager.py:212-262), trades status UPDATE (:712-716), signals
+trade_id UPDATE (:721-724), orders INSERT (:363-391); StateStore.transaction (core/state_store.py:506-536); the
+trades terminal-status trigger (core/schema.sql:291-300); the orders primary key (core/schema.sql:313).
+P2-S144 A06 / A01 (call sites only): place() callers in signals/signal_processor.py (L1446, L2251, L2553 per the plan;
+P1 records them); construction of the protocols, engine, OrderManager and OrderPlacer at main.py:3014-3087.
 
 ## 12. Boundary pointers met (A04, A09, A11, A12, A13)
 STATUS: IN PROGRESS

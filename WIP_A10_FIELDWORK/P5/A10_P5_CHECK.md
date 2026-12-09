@@ -6,7 +6,7 @@ Check started: 09-Dec-2026 13:53 IST
 Baselines: legacy trading-system-prod-snapshot @ 970aabf3c78d777d9d34549e021f7c8e756c7bdb; algocore_system main @ ac941714a5b32bc8b991731e3c9097c69e6ce814 (both read-only, static reading only).
 
 ## A. Verdict table
-STATUS: IN PROGRESS, continues at P5-S028
+STATUS: IN PROGRESS, continues at P5-S054
 
 Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line references re-opened at baseline 970aabf (OP = orders/order_placer.py, OM = orders/order_manager.py, FEE = orders/full_entry_engine.py, CO = orders/order_protocol_co.py, LIM = orders/order_protocol_limit.py, OR = orders/order_reconciler.py, SS = core/state_store.py, CL = core/config_loader.py, yaml = config/system_config.yaml).
 
@@ -39,6 +39,32 @@ Verdict key: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. All line refe
 | P5-S025 | CONFIRMED | Only hit is the CO:112 comment. |
 | P5-S026 | CONFIRMED | Seven unpassed parameters (constructor OP:562-596 vs main.py:3061-3087). |
 | P5-S027 | CONFIRMED | Correct UNKNOWN label. |
+| P5-S028 | CONFIRMED | Lock lines OP:647, 651, 659; every acquisition site listed matches grep (OP:762, 770, 813, 1457, 1589, 1629, 1654, 1693, 1775, 1810, 1943, 2099, 2295, 2633, 2785, 3049, 3070, 3277, 3386, 3444, 3594, 3707, 3728, 3976). Held only around dict operations at the A10-side sites. |
+| P5-S029 | CORRECTED | No lock/thread in the five files (only "Locked Design Decisions"): confirmed. But OM:38-40 and OM:355-356 say the opposite of the draft: "nested transactions are NOT supported -- callers must not wrap this method in their own transaction block" (insert_orders_atomic; StateStore.transaction docstring SS:517-519 "Nested transactions are NOT supported"). Correct text: OrderManager's multi-row atomicity relies on StateStore.transaction (A03), and its docstrings forbid callers from wrapping insert_orders_atomic in an outer transaction block. |
+| P5-S030 | CONFIRMED | place() body takes only the two dict locks; _track_sector_dq OP:730-755 unlocked; flag OP:3407-3409 unlocked; caller lock SP:1307, 2138, 2474. |
+| P5-S031 | CONFIRMED | OP:30, OP:1771-1772, OP:1806-1807 quoted correctly (intent text). |
+| P5-S032 | CORRECTED (minor) | signal_processor.py:310-313 and main.py:3590, main.py:865-867, main.py:3644 confirmed. The RetestMonitor file is screening/retest_monitor.py (the on_confirm call into SignalProcessor.continue_from_retest is at L187; L189 is the error log). |
+| P5-S033 | CONFIRMED | OP:693, 697, 700; OM:143-144; main.py:3049; events.py subscribe L268, publish L300 to the EventDispatchError raise (~L339-340); publishers order_monitor.py:999-1000, 1037-1038, 1334 (in _handle_complete, _handle_terminal, _safe_transition); thread L508, loop L594; paper publisher zerodha_adapter.py:2393-2394. A non-test grep finds no other publisher of the three events. Thread question correctly left UNKNOWN (A04). |
+| P5-S034 | CONFIRMED | Follows from synchronous subscription; INTERPRETATION and UNKNOWN labels correct. |
+| P5-S035 | CORRECTED (minor) | Order of construction confirmed. OM's handler swallows at OM:164-171 (except at OM:164), not "OM:169-173" (OM:173 is the next section comment). |
+| P5-S036 | CONFIRMED | OP:3408; live_feed.py:211; tgt_retry_manager.py:313; main.py:3977; OP:2785. Pointer only. |
+| P5-S037 | CONFIRMED | main.py:3961; OR:4179, 4261, 3449-3462. |
+| P5-S038 | CORRECTED | Order main.py:2815 -> 3880 -> 3952 -> 3955 -> 3960/3961/3974/3977 and live_feed.connect() at 3947 confirmed. But the INTERPRETATION "none of the A10-entering threads of P5-S032 to P5-S037 has been started" is true only at the committed configuration: in code, main.py starts portfolio_allocator (main.py:3651, whenever allocator_mode != "off"; committed "shadow", yaml:565, which per P1 CHECK D4 never places) and retest_monitor (main.py:3797, inside the V2 retest block; not constructed at the committed configuration per P1 CHECK D4) before main.py:3955. Correct wording: at the committed configuration no thread that can call place() is started before rehydrate_fill_map; with enforce mode or the V2 retest path on, the allocator worker and the RetestMonitor thread are started earlier (main.py:3651, 3797). Runtime UNKNOWN. |
+| P5-S039 | CONFIRMED | OP:163-168 (OP-AR1), OP:200-206 (OP-EF2d), OP:1583-1609 insert-then-track. |
+| P5-S040 | CONFIRMED | OP-EF2a OP:176-188, cleanup OP:1689-1700, OP-EF2c OP:195-199; OP:2099-2100. |
+| P5-S041 | CONFIRMED | OP:1775-1776, 2099-2100, 1810-1815, 1943-1946; order_monitor.py:1027-1032. Label split correct. |
+| P5-S042 | CONFIRMED | Release OP:4452; queue OP:1457-1463. |
+| P5-S043 | CONFIRMED | Trigger core/schema.sql:291-300 (blocks change away from CLOSED, CLOSED_MANUAL, FAILED, CANCELLED, REJECTED*). Outcome left not established. |
+| P5-S044 | CONFIRMED | UNKNOWN label correct. |
+| P5-S045 | CONFIRMED | main.py:3955 (return unused); SS:1041-1078 status set and join confirmed; OP:812-833 insert loop, OP:784-788, OP:803-810, OP:505-541. |
+| P5-S046 | CONFIRMED | OP:818-820 skip; docstring OP:790-795 quoted correctly. |
+| P5-S047 | CONFIRMED | main.py:2815, 3880, 3952, 3955, 3960, 3974; main.py:2789 comment; SS:1432-1465 OPEN/PARTIAL. |
+| P5-S048 | CONFIRMED | OP:658 (no persistence), OP:639-643 counters, comment "reset on restart" at OP:639. |
+| P5-S049 | CONFIRMED | order_monitor.py:410-482 re-watches every non-terminal row with a broker id (no leg filter; leg=row["leg"] at L471); OP:1778-1780; OP:1943-1946; OM:148-171. Completeness note: an OrderPartiallyTerminated for such an entry also finds no row and returns (OP:1810-1815), so a post-restart partial fill-then-cancel likewise gets no A10 handling. |
+| P5-S050 | CONFIRMED | create_trade OP:996, PENDING OP:1065, execute OP:1345, timeout route OP:1433-1464, _persist_entry_orders OP:1525 (orders rows inserted with status 'PENDING', OM:324/377), fill-map/track from OP:1588. |
+| P5-S051 | CONFIRMED | SS:1080-1110 predicate; order_monitor.py:340-389 detect-only (docstring L342-357); OR:4185-4186 gated. |
+| P5-S052 | CONFIRMED | OP:2093-2096, 2240. |
+| P5-S053 | CONFIRMED | UNKNOWN label correct; log OP:835-838. |
 
 
 ## B. MISSED items

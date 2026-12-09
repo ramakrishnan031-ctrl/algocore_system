@@ -10,13 +10,13 @@ Abbreviations as in the draft: OP = orders/order_placer.py; OM = orders/order_ma
 
 ## A. Verdict table
 ### A1. P3 draft (P3-S001 to P3-S134)
-STATUS: IN PROGRESS (S001-S025 done)
+STATUS: IN PROGRESS (S001-S050 done)
 
 | Statement | Verdict | Note |
 |---|---|---|
 | P3-S001 | CONFIRMED | __slots__ OP:498-503; constructor OP:505-519 (7 required, 5 defaulted); only check `leg not in _VALID_LEGS` OP:520-524. |
 | P3-S002 | CORRECTED (minor, parenthesis only) | Core FACT confirmed: no `strategy_obj` slot; no assignment of `strategy_obj` on a _FillEntry anywhere. The parenthesis "the other hits are allocation/models.py:25 and allocation/portfolio_allocator.py:73-86" is incomplete: non-test `git grep strategy_obj -- '*.py'` also hits OP:2177-2183 (the reads themselves), signals/signal_processor.py (a local variable, e.g. :948-1002, :1184, :1459) and scripts/replay_signals.py:97-159. None is an attribute assignment on a _FillEntry. |
-| P3-S003 | CONFIRMED | Docstring OP:480-496; leg taxonomy comment OP:383-395 (the comment block sits at OP:383-395, not 394-405; the quoted text is exact). Label intent source correct. |
+| P3-S003 | CONFIRMED | Docstring OP:480-496; leg taxonomy comment OP:393-405 (quoted text exact). Label intent source correct. |
 | P3-S004 | CONFIRMED | Insert OP:1588-1607 keyed by result.entry_internal_id; condition also requires result.entry_broker_order_id truthy (OP:1588). tgt_risk_reward `or 0.0` OP:1606. |
 | P3-S005 | CONFIRMED | Field uses verified OP:1767-2239. qty is also read in the zero-fill log (OP:1970); still no arithmetic use. Note: the PARTIAL FILL alert uses event.symbol (OP:1902, 1907), not fill_entry.symbol. |
 | P3-S006 | CONFIRMED | OP:645-647. |

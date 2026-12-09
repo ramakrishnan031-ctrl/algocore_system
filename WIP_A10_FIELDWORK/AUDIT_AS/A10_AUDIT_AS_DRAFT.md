@@ -38,7 +38,7 @@ STATUS: IN PROGRESS, continues at the intent-source search record (families 5.1 
 STATUS: IN PROGRESS
 
 ## AS.3 ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues after AS-09
+STATUS: DONE (AS-01 to AS-15)
 
 Conventions: OP = `orders/order_placer.py`; OM = `orders/order_manager.py`; FEE = `orders/full_entry_engine.py`; EE =
 `orders/entry_engine.py`; CO = `orders/order_protocol_co.py`; LIM = `orders/order_protocol_limit.py`; ZA =
@@ -374,8 +374,8 @@ A09 AUDIT's readings of (b) and (c).
 
 ##### AS-08 — `_handle_placement_failure`: the "ORDER REJECTED" alert runs before the broker cancel, against the docstring's "Cancellation is first"; the alert is titled "ORDER REJECTED" for every final status and reads "unknown" on five routes; the cancel's outcome is not fed back and no orders-row state is moved, against the adapter's statement that the transition is the caller's (with MATCH parts: cancel, then status, then release, as OP-BL8c orders them; release whatever the cancel outcome, as OP-BL8d intends; the MIS-block record by the broker's phrase; the REJECTED status for a second 16388)
 
-- **Area and flow:** OP L4391 to L4466 (the six steps), its sixteen call sites (P2-S074: seven pre-submission, nine
-  submission-side; the soft, persist and registration routes pass broker ids), `_cancel_broker_orders` (L4576 to L4635);
+- **Area and flow:** OP L4391 to L4466 (the six steps), its fifteen call sites (P2-S074: six before the loop, nine in
+  and after it; the soft, persist and registration routes pass broker ids), `_cancel_broker_orders` (L4576 to L4635);
   `core/mis_blocklist.py` L33 to L55 (A12's module; the matcher read at the call); the notifier (A14's) at the interface.
 - **Issue category:** Failure handling; Intended against actual; Consistency across components (alert texts).
 - **Intended behaviour and source (HISTORICAL):** the docstring (OP L4402 to L4408): "cancel any live broker orders, mark trade
@@ -430,8 +430,7 @@ A09 AUDIT's readings of (b) and (c).
 - **Area and flow:** `_cancel_broker_orders` (OP L4576 to L4635) and `_resolve_adapter` (L4568 to L4574) against `self._adapter`
   (L662, `main.py` L3081); the entry-failure routes that pass broker ids (soft, persist, registration).
 - **Issue category:** Consistency across components; Weakness (latent variety).
-- **Intended behaviour and source (HISTORICAL):** the H-3 comment in the same method that calls the fund manager (OP L966 to
-  L970): "No cross-module private attribute access -- FundManager.required_margin() encapsulates its leverage map internally";
+- **Intended behaviour and source (HISTORICAL):** the H-3 comment in `place()` (OP L966 to L970): "No cross-module private attribute access -- FundManager.required_margin() encapsulates its leverage map internally";
   FIX-072 (OP L661 to L662): the injected broker adapter; the comment at OP L4590 to L4591: "The adapter lives on the protocol
   objects, not on OrderPlacer"; ZA `cancel_order` docstring (ZA L1031 to L1033, A04's): the variety parameter exists "so callers can
   cancel CO bracket orders (variety="co")", "Default stays "regular" for existing callers"; ZA17 (CO L132): cover orders have
@@ -456,6 +455,189 @@ A09 AUDIT's readings of (b) and (c).
   contract, CS-11 unchanged).
 - **Cross-reference:** A10-AP-20; A10-U-11 (AS-14 point 6); A04 CS-11, A04 OA-22 (cancel part) (A10 side here); AS-01; AS-08.
 - **Rama:** not needed.
+
+##### AS-10 — An entry whose broker id is returned but whose internal order id is empty is persisted, then silently left out of the fill map and the monitor: no error, no log (latent)
+
+- **Area and flow:** the protocols' return (CO L156 to L165, LIM L239 to L248: `entry_internal_id` copied unchecked) →
+  `_persist_entry_orders` (OP L4666: the row keyed by the broker id) → the registration block (OP L1588: both ids required).
+- **Issue category:** Failure handling (silent skip); Flow and state; Weakness.
+- **Intended behaviour and source (HISTORICAL):** EE L50 to L51: `entry_internal_id` is the "Internal ord_ ID for the entry order
+  (used by order_monitor for fill tracking)"; OP5 (OP L24 to L25): "In-memory fill map: internal_order_id → {...}"; OP-AR1 (OP
+  L163 to L169): per leg the fill-map insert "MUST happen BEFORE order_monitor.track()"; the block comment OP L1566: "Empty
+  broker_order_id → skip (handles soft-fail legs gracefully)" (it names the broker id, not the internal id); ZA7 (ZA L22 to L23):
+  "place_order calls new_order_id()" (the adapter always assigns one; PlacedOrder L142 "ord_<hex32>"); LD OP-LM3's rationale
+  (L690 to L693): an order with "no recoverable broker reference" must not be tracked as success (the analogous case for the broker
+  id). No source states the handling of an empty internal id.
+- **Actual code path:** OP L1588 (`if result.entry_internal_id and result.entry_broker_order_id:`), with no `else`; CO L138, LIM
+  L224 (only the broker id is tested).
+- **Actual behaviour and effective value:** FACT (P2-S062): with an empty internal id and a non-empty broker id the entry is
+  persisted ('PENDING' row), not inserted in the fill map, not tracked, and `place()` returns normally with the "ORDER PLACED"
+  alert; nothing is logged about the skip. INTERPRETATION: such an entry's fills would produce no event for A10 and the trade
+  would stay PENDING until another component acts (P3 / A12). Whether the adapter can return an empty internal id is A04's: by
+  ZA7 it always assigns one (the case needs an adapter answer whose form the documented adapter does not produce).
+- **Evidence:** P2-S029, P2-S041, P2-S060, P2-S062, P2-S098, P2-S133; the lines above.
+- **Result and classification:** ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. Basis: intent for the case is not established;
+  the code itself demonstrates the weakness — a live, persisted entry dropped from fill tracking with no signal, where the
+  comment's stated purpose of the skip is the soft-fail legs (empty broker id). KNOWN DEFECT considered and not given: (a) holds
+  (the two-id condition), (b) holds (the skip is certain whenever the case occurs), (c) fails (the documented adapter always
+  assigns an internal id, ZA7, so the case does not arise under the documented set-up), (d) holds.
+- **Severity or impact where established:** latent; not established.
+- **Owner:** A10 (the condition); A04 (the adapter's answer).
+- **Cross-reference:** A10-AP-22; A10-U-09 (AS-14 point 4); AS-20 (OP-LM3); A04 OA-17 (AS-20).
+- **Rama:** not needed.
+
+##### AS-11 — The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a "Fill" price and marks the stop and the target as done when nothing has filled and no protective order exists (exits are deferred to the fill), and states the smart-target monitoring as active on configuration alone; the LIMIT protocol logs the entry price for a MARKET order sent at 0.0 (latent)
+
+- **Area and flow:** OP L1733 to L1763 (success log and alert), `_format_order_placed_body` OP L844 to L869; LIM L230 to L237 (the
+  "limit_triple.entry_placed" log); the notifier (A14's) at the interface.
+- **Issue category:** Intended against actual (alert and log content against state); Consistency across components.
+- **Intended behaviour and source (HISTORICAL):** OP2 (OP L15 to L16): "place() is synchronous: creates trade, places orders,
+  registers with order_monitor, returns. Fill handling is async"; M21 OP7 (L88): "This module's job ends at successful dispatch";
+  OP L633: "wiring for ORDER PLACED / TGT HIT / SL HIT"; OP-NS1 (OP L116 to L120) and LIM L5 to L8, L186 to L190: SL and TGT
+  "DEFERRED to fill time"; the body's own labels ("Fill:", the tick marks after SL and TGT; OP L864 to L868); the 29-Jun body
+  docstring (OP L854 to L858) and its test (`tests/unit/test_alert_direction_eod_29jun.py` L149 to L161, the direction line only);
+  AUD05 L669 ("[HIGH] No SL trailing of any kind executes live, while config and alerts claim otherwise"), L695 ("Make the ORDER
+  PLACED alert honest: derive `smart_on` from actual registration"), L705; IA26 L1269 to L1271 and L3915 ("STILL FALSE");
+  `docs/MASTER_PENDING_01-Aug-2026.md` L1662 (item 9, "Alert fatigue / false-safety claims ("Smart TGT ACTIVE" ...)", its code half
+  "NOT BUILT"). For the log: LIM L207 to L210 (a MARKET entry "passes price=0").
+- **Actual code path:** OP L1743 to L1761: after persistence and registration, title "[<mode>] (check mark) ORDER PLACED —
+  <symbol>", body from L864 to L868: "Direction", "Fill: Rs <entry_price> | Qty | <HH:MM> IST", "SL: Rs <sl_price> (tick) | TGT: Rs
+  <tgt_price> (tick)", "Smart TGT monitoring: ACTIVE (FIXED mode)" when `smart_tgt_manager`, `smart_tgt_config` and
+  `smart_tgt_config.enabled` are set (L1746 to L1750), else "disabled"; LIM L235 (`"price": entry_price`).
+- **Actual behaviour and effective value:** FACT: the alert is sent when the adapter has accepted the entry and it has been
+  persisted and registered, not on a fill (P2-S066). FACT (read here; P2-S066 left the body unstudied): the body labels the
+  pre-fill entry price as "Fill" (for a MARKET entry, the estimate), and marks the stop and the target with tick marks although,
+  at that point, no stop or target order exists (both are placed only after a fill, A11's) and the target shown is the signal-time
+  target, which the fill handlers recompute from the fill price (P3A-S004 to P3A-S012); the smart-target line reads "ACTIVE" at the
+  committed values (`smart_tgt.enabled: true`, manager wired, `main.py` L3071 to L3072) although the registration is gated on
+  CO_PLUS_TGT (OP L2204 to L2208), which no entry takes (AS-01). FACT: the LIMIT log records `price` = `entry_price` even when a
+  MARKET order was sent with price 0.0 (P2-S042); the retest route is not constructed at the committed configuration (latent).
+- **Evidence:** P2-S042, P2-S065, P2-S066, P2-S134; P3A-S004 to P3A-S012 (cited); the lines above.
+- **Result and classification:** ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing
+  and title (sent at successful dispatch, "ORDER PLACED"), as OP2 and M21 OP7 intend. ISSUE parts: (i) "Fill" for an unfilled
+  order, against the state; (ii) tick marks after SL and TGT before any protective order exists, against OP-NS1's deferral (the
+  body predates nothing in the code that would make them true at send time); (iii) "Smart TGT monitoring: ACTIVE" on configuration
+  alone, against AUD05 L695 and IA26 (the configuration-consumption side of `smart_tgt.enabled` is A10-AP-04, part AX, and the
+  registration gate is A10-AP-34, part AL; here only the alert text is counted); (iv) the LIMIT log's `price` for a MARKET order
+  (latent). Basis of "minor": alert and log texts change no admission decision, size, capital figure or stored status. KNOWN DEFECT
+  not considered (texts; no failing mechanism).
+- **Severity or impact where established:** minor, basis above.
+- **Owner:** A10 (the body and the log); A14 (delivery); A11 (the protective orders and the smart-target registration, unchanged).
+- **Cross-reference:** A10-AP-23; A10-AP-04 (part AX), A10-AP-34 (part AL); AS-15 (the MARKET entry); A02 K-28 (cited).
+- **Rama:** not needed.
+
+##### AS-12 — The `_FillEntry` records `place()`'s local protocol, while the SL block and the completion log read the result's; they can differ only on a wiring with an empty OrderPlacer default (latent)
+
+- **Area and flow:** OP L961 (local `order_protocol`) → FEE L93 (`order_protocol or self._default_protocol`) → the protocol's literal
+  in `EntryResult` (CO L164, LIM L247) → OP L1596 (`_FillEntry.order_protocol` from the local value), L1006 (trade row from the
+  local value), L1625 and L1738 (result's value), L4662 and L4671 (`_persist_entry_orders`: result's value).
+- **Issue category:** Consistency across components (one fact, two sources); Weakness (latent).
+- **Intended behaviour and source (HISTORICAL):** OPL6 (LIM L38): "order_protocol = "LIMIT_TRIPLE" on the EntryResult"; OPC7 (CO
+  L38): "order_protocol = "CO_PLUS_TGT""; EE L54: `order_protocol` "CO_PLUS_TGT" | "LIMIT_TRIPLE" on the result; FEE L84 and L91: an
+  empty `order_protocol` "uses default". No source states which value the fill map or the trade row should carry.
+- **Actual code path:** the lines above.
+- **Actual behaviour and effective value:** FACT: on the committed wiring the local value is "LIMIT_TRIPLE", the engine routes on
+  it, and the result carries the same literal, so all uses agree (P2-S061). INTERPRETATION: if OrderPlacer were constructed with
+  an empty `default_order_protocol` and the engine with a valid default, the broker order and the orders row would follow the
+  engine's protocol while the trade row and the `_FillEntry` held "", and the fill-time handoff's if/elif would find no branch
+  (A10-AP-33, part AL).
+- **Evidence:** P2-S013, P2-S061, P2-S137; the lines above.
+- **Result and classification:** ISSUE (latent). FACT; INTERPRETATION. Basis: intent is not established; the code demonstrates a
+  weakness — two sources for one fact that agree only because the committed default is a valid name. KNOWN DEFECT considered and
+  not given: (a) holds (the local assignment), (b) holds (the divergence is certain in the case), (c) fails (no documented wiring
+  passes an empty default), (d) not tested (no source states the intended carrier).
+- **Severity or impact where established:** latent.
+- **Owner:** A10.
+- **Cross-reference:** A10-AP-25; A10-AP-33 (part AL); AS-01.
+- **Rama:** not needed.
+
+##### AS-13 — The FIX-072 16388 retry: the A10 code does what its comment states (invalidate the margin cache, retry once, REJECTED on the second), but whether the branch can run at all depends on what the adapter's `kite_status_code` holds, and the invalidation clears a cache no wired path fills (UNKNOWN, with a MATCH part)
+
+- **Area and flow:** OP L1358 to L1402 (handler 1), L1374 to L1375 (`invalidate_margin_cache`, ZA L1668 by signature; A04's);
+  the adapter's `kite_status_code` (ZA6, ZA L20 to L21; set from the SDK's `code`, ZA L316, A04's).
+- **Issue category:** Failure handling; Consistency across components (a Kite error-code literal in A10).
+- **Intended behaviour and source (HISTORICAL):** FIX-072 (OP L1314 to L1315): "Also retry once on 16388 (insufficient margin) after
+  invalidating the margin cache to force a fresh fetch"; OP L1359, L1373, L1376, L1379, L1390 (comments); the handler's docstring
+  (OP L4414 to L4416): REJECTED "for known rejection scenarios like 16388 (insufficient margin after retry with fresh broker data)";
+  H-10 (OP L1490 to L1491): "16388 == order REJECTED by the broker, so there is NO open position".
+- **Actual code path:** OP L1360 (`rej_exc.context.get("kite_status_code")`), L1361 to L1377, L1378 to L1396, L1397 to L1402.
+- **Actual behaviour and effective value:** FACT: a first 16388 invalidates the cache (when an adapter is injected; `main.py` L3081
+  injects one) and re-executes with the same arguments; a second 16388 ends REJECTED with release; any other rejection ends FAILED
+  (P2-S050, P2-S101). FACT as recorded by A04 (unchanged): `kite_status_code` is the exception's `code`, an HTTP status by the
+  adapter's own comments (A04 OA-04), and under `main.py`'s wiring the cache that the invalidation clears is always empty (A04
+  CS-07; the cache's lifetime A04 RD-28). INTERPRETATION: the retry is an identical re-submission whose outcome depends on the
+  broker's own margin check; whether either 16388 branch is reachable is UNKNOWN / NOT ESTABLISHED (A10-U-07).
+- **Evidence:** P2-S050, P2-S099, P2-S101, P2-S117; A04 OA-04, CS-07, RD-28 (as recorded there); the lines above.
+- **Result and classification:** UNKNOWN / NOT ESTABLISHED, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the
+  A10 branch does what FIX-072 and the handler's docstring state (one invalidation, one retry, REJECTED after the second, FAILED for
+  other rejections). UNKNOWN part: whether the branch runs (what the field holds is A04 OA-04's subject, not established); the
+  "fresh fetch" premise against a cache no wired path fills is A04 CS-07's conflict, counted there. The shared-budget starvation is
+  AS-03's MATCH part. KNOWN DEFECT not considered (reachability not established).
+- **Severity or impact where established:** not established.
+- **Owner:** A10 (the branches and the literal); A04 (the field's value, OA-04; the cache, CS-07 and RD-28; the Zerodha binding,
+  CL-17).
+- **Cross-reference:** A04 OA-04, CS-07, RD-28 (A10 side here); A04 CL-17 (the 16388 literal as a Zerodha binding; pointer in
+  AS.2); A10-U-07 (AS-14 point 3); AS-03.
+- **Rama:** not needed.
+
+##### AS-14 — Runtime of the protocols, the submission loop, persistence and the failure handler that does not survive (A10-U-06 to A10-U-14)
+
+- **Area and flow:** every route of STUDY section 4 at runtime.
+- **Issue category:** Flow and state; Failure handling (runtime only).
+- **Intended behaviour and source:** as in the records cited by point.
+- **Actual code path:** as in the records cited.
+- **Actual behaviour and effective value:** UNKNOWN / NOT ESTABLISHED, by point (no production database, log, broker or VM
+  evidence is admitted; Document 06, section 4.2): (1) which protocol production entries used (A10-U-06; the legacy counts are
+  HISTORICAL; AS-01); (2) whether a broker 429 or a 16388 rejection can accompany an accepted order, the premise of the retries'
+  duplicate-safety (A10-U-08; AS-03, AS-07 (f)); (3) whether `kite_status_code` ever carries 16388 (A10-U-07; AS-13; A04 OA-04);
+  (4) whether the adapter can raise a non-`BrokerError` after submission or return an empty or placeholder broker id, and whether
+  the kill-switch check or `invalidate_margin_cache` can raise in the loop (A10-U-09; AS-02, AS-07 (d), AS-10; A04 OA-17);
+  (5) whether any persist failure, registration failure, failed cancel, UNKNOWN_IN_FLIGHT timeout or uncaught non-`BrokerError`
+  occurred, and the broker state afterwards (A10-U-10; AS-02, AS-07, AS-08, AS-23); (6) the broker's reading of a CO with order
+  type "SL", price = entry and trigger = stop, and of a "regular" cancel of a CO (A10-U-11; AS-09; A04 OA-22); (7) whether the
+  adapter's resolved product ever differed from the stored one (A10-U-12; AS-06 (iv); A04 PR-08); (8) whether the notifier call
+  in `_handle_placement_failure` can delay the broker cancel (A10-U-13; AS-08 (i); the notifier is A14's); (9) whether the broker
+  can return a duplicate broker order id (A10-U-14; AS-24; it would take the persist-failure route through the orders primary key,
+  P2-S094).
+- **Evidence:** P2-S116 to P2-S122, P2-M01, P2-S094; STUDY section 11.
+- **Result and classification:** UNKNOWN / NOT ESTABLISHED. Settling evidence: the legacy period's `trades` and `orders` rows
+  (protocol, statuses, variety), the placer's and adapter's log lines (`order_placer.16388_*`, `order_placer.429_*`,
+  `place_timeout_UNKNOWN_IN_FLIGHT`, `CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED`, `ef2_track_failure_cleanup`), the broker's order
+  book and the SDK's documentation; none is admitted evidence. KNOWN DEFECT not considered (runtime).
+- **Severity or impact where established:** not established.
+- **Owner:** A10; A04 (points 2 to 4, 6, 7, 9: broker and adapter behaviour); A14 (point 8).
+- **Cross-reference:** A10-U-06 to A10-U-14; the records named per point.
+- **Rama:** not needed.
+
+##### AS-15 — The MARKET entry at the LIMIT protocol (the dormant retest route): price 0.0 as SNR-V2 states, but no `market_protection`, against the adapter change that states the broker refuses a bare MARKET order (latent; with MATCH parts)
+
+- **Area and flow:** the retest route's `entry_order_type="MARKET"` (P1-S023) → `place()` → FEE L85, L118 → LIM L183, L210 to L219
+  → `place_order(price=0.0, order_type="MARKET")` with `market_protection` omitted (ZA default None, ZA L505; A04's).
+- **Issue category:** Intended against actual (sources conflict); Consistency across components.
+- **Intended behaviour and source (HISTORICAL):** SNR-V2 (LIM L183, L207 to L209): a MARKET entry "passes price=0 — kite and the
+  tick-snap both ignore price for MARKET, and the fill ... lands at LTP"; OP L888; as A08 RT-32 recorded its sources (PATHS.md
+  L390 to L391, "MARKET route ... (MARKET→price=0)"; IS-580: MARKET "only for the SNR-V2 retest-confirm (fills at LTP, off by
+  default)"). Against it, as A04 OA-16 recorded its source: the 10-Sep adapter change "states that the broker refuses every bare
+  MARKET order" and adds an opt-in protection band used only by the MIS auto-square-off (A04's record, unchanged; not re-read here
+  beyond the record).
+- **Actual code path:** LIM L210 to L219 (no `market_protection`, no `variety`, no `trigger_price` passed); ZA L494 to L506
+  (signature, A04's).
+- **Actual behaviour and effective value:** FACT: a MARKET entry is sent with price 0.0 and no protection band (P2-S039). FACT: the
+  retest route is not constructed at the committed `wait_for_retest_enabled: false` (P1-S021), so no MARKET entry is sent on the
+  committed configuration (latent). How the broker answers a bare MARKET order is UNKNOWN / NOT ESTABLISHED (A04 OA-16; A04's
+  STUDY question 12). The stored row ("LIMIT") is AS-06 (ii); the log's price is AS-11 (iv).
+- **Evidence:** P2-S039, P2-S040, P2-S097; P1-S021, P1-S023 (cited); A04 OA-16 and A08 RT-32 (as recorded there).
+- **Result and classification:** ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. MATCH parts: price 0.0 and
+  order type MARKET reach the adapter as SNR-V2 and A08 RT-32's sources state (A08 RT-32's A10 side). ISSUE part: the sources
+  conflict on whether a bare MARKET order is placeable, and A10's caller passes no protection band (A04 OA-16's A10 side; the
+  chokepoint's default is A04's). KNOWN DEFECT considered and not given: (a) holds (the MARKET call without a band), (b) not
+  established (broker behaviour outside the repository), (c) fails (the route is not constructed under the committed
+  configuration), (d) fails (SNR-V2 intends exactly this call).
+- **Severity or impact where established:** latent.
+- **Owner:** A10 (the caller's arguments); A04 (the chokepoint's default and the broker rule, OA-16 unchanged); A06 and A08 (the
+  retest route, RT-32 unchanged).
+- **Cross-reference:** A04 OA-16, A08 RT-32 (A10 side here); AS-05, AS-06, AS-11.
+- **Rama:** not needed to classify.
 
 ## AS.4 MATCH records
 STATUS: IN PROGRESS

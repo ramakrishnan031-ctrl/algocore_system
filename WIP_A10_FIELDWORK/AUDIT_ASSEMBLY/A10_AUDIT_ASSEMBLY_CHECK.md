@@ -133,10 +133,79 @@ were opened (rows 27, 36, 59, 61, 135: L83, L92, L115, L117/L283, L289).
   the header literally would read "AGREED" as the treatment. **Finding E-3** (L-06; wording that changes how the cells are read).
 
 ## F. Intent-source completeness (M-01)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: `checkwork/chk_f.py`, `chk_f2.py` parsed every IS row of the evidence file and every row of the AUDIT's sections 5.9, 6.9,
+7.9 and 8.9; every source the four checks added (AE check C and D; AS check A.1, C.1, C.2, D; AL check A.2, C, D; AX check A.1, C, D)
+was looked up in the catalogue by a pattern of its own (49 patterns).
+
+- Numbering: IS-001 to IS-211, contiguous; 211 primary rows (2.1: 51, 2.2: 37, 2.3: 43, 2.4: 22, 2.5: 17, 2.6 (a): 41), matching
+  section 3 of the AUDIT and section 1 of the evidence file; no IS number is assigned twice; no identical source cell carries two
+  numbers. Section 2.6 (b) (19 rows, L283-303) is a cross-reference list of existing numbers that a check re-cited, not duplicates.
+  IC-001 to IC-028 and RS-01 to RS-12 as stated.
+- Part citations: all 233 IS references in the four n.9 tables resolve to an existing row whose file matches (one row, L2174, cites
+  two sources with IS-022 and IS-036, correctly).
+- Sources added at the checks: all numbered (IS-171 to IS-211, or an existing number listed in 2.6 (b)), including the sources found
+  outside the STUDY inventory (for example the M-A2 deadline IS-179 and IS-182, `fail_fast_no_silent` IS-172, the A1/E1 design IS-200,
+  IA-P5-04 IS-199, `core/events.py` L252-L258 IS-192, the 15:09 square-off IS-176, FIX-007 IS-175, BL-14 IS-202), except:
+  - `docs/v2_design_spec.md` L192 (P11b's v2-spec copy, 2026-04-17 as A04 MO-12 dates it): named in part AX's search record (L1944)
+    and cited by the AX check (A.1, AX-06 (1)) as an earlier source; no IS row (section 5's documents row names it, L370, with no
+    number). **F-1** (L-07).
+  - A02 T-10 (the precedent for a later source replacing a LOCKED value, cited by the AX check, A.1, AX-06 (1), "as cited in the A09
+    AUDIT intent file L982"): not carried into the AUDIT and not numbered. A precedent record, not an intent source; noted only.
+  - RS-05 (A07 RPQ-1) and RS-09 (Open Issues Register A01-13) are cited by parts AL and AX and carry "—" in their IS column; RS-05 also
+    gives no record line, although RPQ-1 is in the approved A07 records (A07 AUDIT; Audit Findings Register L1428). **F-2** (L-08).
+  - The A01 AUDIT section 1.6 (the KNOWN DEFECT rule every part applies) has no IS row, while the A09 AUDIT section 1.6 is IS-208,
+    attributed only to "AL check C ... AX check A.1" although parts AE, AS and AL cite it in their records (for example AE-16 L889,
+    AL-04 L1716). Both are the AUDIT's method rule rather than legacy intent; numbering one and not the other, and attributing IS-208
+    to the checks only, is inconsistent. Noted (no correction proposed beyond IS-208's "parts citing" column, L-08).
+  - Not numbered and rightly so: `docs/expected_alarms.md` and module 34 (searched; nothing stated), OR L938-L940 and L214 (A12 code,
+    reader-side facts, section 8.5).
+- Characterisation: rows read against their sources at the baseline where the sources were opened in section H (IS-081 YAML L42,
+  L48; IS-176 YAML L44-L74; IS-175 SP L415-L426; IS-185 MW; IS-186 ZA; IS-189 MON L84; IS-161 FM; IS-208 A09 AUDIT L73-L76): correct,
+  with one exception: **IS-193** (`ops_dashboard/backend/readers/config_reader.py` L60-L88, L79; evidence file L261) is entered as a
+  "comment / docstring" intent source, HISTORICAL, "the dashboard returns each strategy file's declared `order_protocol` for display".
+  It is a code line (the AS check, D, AS-M01: "FACT: ... returns `"order_protocol": s.get("order_protocol")` (L79) for display"),
+  evidence of A15's actual behaviour at the interface, not a statement of intent. **F-3** (L-09).
+- Families (evidence file section 5, L359-376): every Document 04 section 5.1 family has a row — configuration YAML, schema comments,
+  JSON and CSV, environment variables by key (names only: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_PRIMARY, TELEGRAM_CHANNEL_SECONDARY,
+  ZERODHA_API_KEY, ZERODHA_ACCESS_TOKEN, WEBHOOK_SECRET, the names configured by `api_key_env` / `api_secret_env`,
+  TS_IGNORE_MARKET_WINDOW; no value), strategy files, documents and legacy technical records, comments and docstrings, names, log and
+  alert texts, tests as stated expectations, earlier approved records, Rama's recorded intent — and each row names the parts that
+  searched it. The AUDIT's own part AS search record disagrees with that row on environment variables (finding B-1).
+- Intent kept apart from actual behaviour: yes in the parts' records (intent fields HISTORICAL; behaviour from the code); the
+  exception is IS-193 above.
 
 ## G. Results and labels
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- KNOWN DEFECT tests: every one of the 44 ISSUE and UNKNOWN records carries a KNOWN DEFECT statement (`checkwork/chk_kd.py`): given 1
+  as carried (AL-04 (i)); considered and not given 27 by the literal wording; not considered 15; UNKNOWN records "not considered" or
+  "no test". Each considered record names the conditions that hold and the one that fails. AL-04 (i), AE-16, AS-08 (i) and AX-01 carry
+  the writer's test with the check's test and an OPEN POINT (section K rows 5, 7, 10, 13); AE-36 carries the check's proposed test
+  (row 6).
+- **G-1 (the "considered and not given" category is applied two ways).** The AUDIT's own convention (section 1.6, L61, from the A09
+  AUDIT section 1.6, L73): "where a record concerns a wording or design difference with no mechanism to test, it says 'not
+  considered'". Records whose only test is "(a) fails: no mechanism" are classed both ways: as "considered and not given" in AE-10 (i)
+  (L810: "(a) fails for the counters as a protection (no lock mechanism exists); not given"), AE-12 (L836: "(a) fails: no mechanism
+  carries the keys to the placer") and AS-01 (L1182: "(a) fails — no mechanism reads the strategy's protocol (an absence, not a failing
+  mechanism)"); as "not considered" in AE-05 (L738), AE-14 (L862), AL-03 (L1702), AL-05 (L1730) and AL-06 (ii) (section 7.6, L1857). On
+  the AUDIT's own convention AE-10 (i), AE-12 and AS-01 are "not considered", which gives 24 (AE 9, AS 9, AL 4, AX 2); by the literal
+  result-field wording 27; by the parts' own lists 26 (part AE lists AE-10 and AE-12, part AS omits AS-01). See K row 20; L-10.
+- Severity words: "minor" (14) and "latent" (23) each appear with a basis in the record (severity field, or the result field for AS-05,
+  AS-09, AS-10, AS-12, AS-15, AX-02); every "minor" basis was read against the meaning in section 1.6 (no admission decision, size,
+  capital figure or stored status changes at the committed values): no case found where the record's own evidence shows such a change.
+- **G-2 ("latent" bases outside the definition).** Section 1.6 (L59) defines "latent": "the case needs an input value, a configuration
+  value, a switch setting or a wiring other than the committed ones, or a server answer whose form is not established". AE-36's basis
+  (L904) is only a runtime delay: "the case needs a delay of about six to nine minutes or more between the 15:00 window check and the
+  cut-off test (no runtime evidence)". AE-16's corrected basis (L891) is a runtime delay "followed by limiter waits or 429 answers";
+  only the 429 answers fit the definition (a server answer). Neither basis names an input, configuration, switch or wiring other than
+  the committed ones. Both texts come from the AE check (A.1 AE-16 (1); D, AE-M01). For Claude: whether "latent" stands on these bases
+  or the records carry no severity word with the occurrence UNKNOWN (as AL-04 (i) and AL-03 do). L-11.
+- UNKNOWNs stay UNKNOWN: AE-15, AS-13, AS-14, AL-10 and AX-03 are UNKNOWN / NOT ESTABLISHED and no part converts a runtime gap into
+  a defect or a match; legacy runtime counts (IA26) are kept HISTORICAL throughout.
+- No V2 design, recommendation or fix: none found (searches for "recommend", "fix", "V2 design", "should" in both files find only
+  quotations of legacy texts and the security rule's "no ... recommendation").
 
 ## H. Spot check against the code
 STATUS: DONE

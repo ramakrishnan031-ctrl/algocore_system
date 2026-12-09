@@ -1,3 +1,4 @@
 - 2026-12-09 09:4x IST: A10 opened (ac94171, verified by ChatGPT); wip/a10-fieldwork created; tools set up.
 - 2026-12-09 09:46 IST: STUDY part plan drafted for Rama (Q1 protective legs open).
 - 2026-12-09 09:50 IST: part plan Revision 1 after ChatGPT review (Q1 options a-d; call-direction correction).
+- 2026-12-09 09:58 IST: Rama confirmed Q1 (b) at read-back; plan Revision 2 being written.

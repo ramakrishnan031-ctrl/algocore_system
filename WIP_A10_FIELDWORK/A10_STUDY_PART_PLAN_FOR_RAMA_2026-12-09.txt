@@ -1,12 +1,12 @@
-A10 STUDY — PART PLAN FOR RAMA'S APPROVAL (REVISION 1)
-Prepared by Claude: 09-Dec-2026, 09:46 IST; Revision 1: 09-Dec-2026, 09:50 IST (after ChatGPT's review of 09-Dec-2026)
+A10 STUDY — PART PLAN FOR RAMA'S APPROVAL (REVISION 2)
+Prepared by Claude: 09-Dec-2026, 09:46 IST; Revision 1: 09:50 IST; Revision 2: 09-Dec-2026, 09:59 IST (Rama's Q1 decision (b))
 Basis: A10 direction Revision 1; D-48 (B1, B2, helper-pair method; Claude Opus 5.5 high); Master System Investigation Index
-entries A10, A11, A12. Baseline: trading-system-prod-snapshot 970aabf (read-only). Facts below come from a static read of the
-A10 files (function list, line ranges and call lines; nothing run or imported).
+entries A10, A11, A12; Rama's Q1 decision of 09-Dec-2026. Baseline: trading-system-prod-snapshot 970aabf (read-only). Facts
+below come from a static read of the A10 files (function list, line ranges and call lines; nothing run or imported).
 No helper fieldwork has started. No repository change was made for this revision (main stays at ac94171).
 
 0. SETUP DONE
-- Temporary branch wip/a10-fieldwork created from main ac94171; backups "SAVED AND VERIFIED" (latest 3d1cf43, 09:46 IST).
+- Temporary branch wip/a10-fieldwork created from main ac94171; backups "SAVED AND VERIFIED" after each step.
   The fail-closed scan stopped the first push on four validator-text terms (0.0.0.0, SHA224, ISO8601, AES128), reviewed and
   added to the allowlist with reasons; no real identifier was involved.
 - Tools: identifier scanner, allowlist, backup script, common helper brief (copied from the A09 snapshot, renamed A10).
@@ -26,110 +26,79 @@ No helper fieldwork has started. No repository change was made for this revision
 2. HOW THE PROTECTIVE LEGS ARE REACHED (FACT, static call lines)
 - The entry-fill handlers (A10: _handle_entry_fill L2157/L2165, _on_order_status_changed L2072/L2080 and the partial-fill
   handler L1882/L1890) call two order_placer.py exit methods: _place_limit_triple_exits (L2825) and _place_co_tgt_exit (L3128).
-- Those exit methods call DOWN into the engine: self._engine.place_deferred_exits (L2897, L3191), which calls the protocol's
+- Those exit methods call down into the engine: self._engine.place_deferred_exits (L2897, L3191), which calls the protocol's
   place_exits (full_entry_engine.py L200, L206). The retry path _retry_limit_triple_exits calls the same engine method (L3575).
-- The protocol files do not call back into order_placer.py (they import only entry_engine, price_math and, in the CO file,
-  full_entry_engine's result type).
+- The protocol files do not call back into order_placer.py.
 - place_tgt_only / place_deferred_tgt_only are reached only from retry_tgt_for_trade (L2736), the target-retry path driven by
-  orders/tgt_retry_manager.py (an A11 path); they are not part of the first placement.
+  orders/tgt_retry_manager.py (an A11 path).
 - _persist_sl_only_protected (called at L2962) and _verify_exits_placed (L3120, L3322, L3763) are called from the
   order_placer.py exit methods.
 
-3. ONE QUESTION BEFORE THE PLAN CAN BE FIXED — OPEN FOR RAMA
-Q1. Who studies the protective stop-loss and target legs that are placed right after an entry fills?
-Example: BUY 100 INFY filled at Rs 1,500.00; the system then places SL-M SELL at Rs 1,485 and LIMIT SELL target at Rs 1,530.
-Who studies that first placement of the two exit legs?
-Background: the index gives A10 "the CO and limit protocols" and A11 "stop-loss and target management, ... retries" and
-"per-position protection". D-48 B2 gives A11 the exit work found in orders/order_placer.py.
-Options (no option preselected):
-  (a) Protocol level only (ChatGPT's narrowed reading of B2). A10 studies the protocol files' first-placement code:
-      place_exits in order_protocol_co.py and order_protocol_limit.py and place_deferred_exits in full_entry_engine.py
-      (inputs received, broker calls, results and failures returned), and its own entry-fill handlers' calls into the
-      order_placer.py exit methods (arguments passed; what the A10 handler does on their return or exception). The
-      order_placer.py exit methods themselves (_place_limit_triple_exits, _place_co_tgt_exit, _persist_sl_only_protected,
-      _verify_exits_placed) stay A11 scope under B2: A10 records only their call boundary and hands A11 the pointers.
-      place_tgt_only / place_deferred_tgt_only (target retry only) go to A11 as pointers.
-      Note: because the order_placer.py exit methods sit between the A10 handler and the protocol code (section 2), A10 would
-      study the top and bottom of this chain and A11 the middle; each topic needs the other's pointers.
-  (b) All to A11. A10 studies only the entry order and its fill; the whole first-placement chain (the order_placer.py exit
-      methods and the protocols' place_exits / place_deferred_exits / place_tgt_only) is mapped and handed to A11.
-  (c) Change B2. Rama amends D-48 so that A10 also studies the first-placement methods in order_placer.py; this would be an
-      explicit change to D-48, reviewed by ChatGPT and recorded in the Decision Register.
-  (d) Your own wording.
-Consideration (background only, not an answer): whichever option is chosen, the chain from the entry fill to the protocol's
-broker calls has to be traced end to end by someone, and the handoff line recorded in both topics.
+3. Q1 — DECIDED BY RAMA (09-Dec-2026): OPTION (b)
+All protective-leg placement, including the first stop-loss and target orders placed right after an entry fills, is A11's
+to study. A10 studies the entry order and its lifecycle and records only the handoff point: the event or condition that
+invokes protection placement, the function called and the relevant arguments and state passed, the point where the entry
+flow hands off, and any entry-side result or state A10 records before or after it. Protective order construction, broker
+acceptance or rejection, verification, retry, replacement, modification and protection-failure handling belong to A11.
+This is a functional boundary, consistent with D-48 B2; no file ownership changes. (Read back to Rama and confirmed as
+written, 09-Dec-2026; to be recorded with the STUDY commit, after ChatGPT's review.)
 
-4. PROPOSED PARTS (P4 and P5 depend on Q1)
+4. PARTS
 P1 Entry handoff and order construction
    The three entry routes into place() (caller side), what reaches place() (the A09 prices, quantity, strategy, IDs: consumed,
-   not re-derived), the module-level slippage functions (L251-390), OrderPlacer.__init__, and place() up to the protocol
-   choice: every check, default, transformation and omission before submission (direction questions A1-A5, B8).
-P2 Protocols, engines and broker submission (entry)
+   not re-derived; A09's rules not reopened), the module-level slippage functions (L251-390), OrderPlacer.__init__, and place()
+   up to the protocol choice: every check, default, transformation and omission before submission (direction questions A1-A5,
+   B8).
+P2 Entry protocols, engines and broker submission
    place() from the protocol choice on; EntryEngine / FullEntryEngine.execute; CoPlusTgtProtocol.execute and
-   LimitTripleProtocol.execute (with _circuit_limits); each entry place_order call into the A04 adapter, recorded as the
-   call and its return/exception contract (A04's adapter internals not studied); _handle_placement_failure;
-   _persist_entry_orders and OrderManager.insert_orders_atomic / insert_order / create_trade (B6-B7, C11, C15, D19, D21-D22).
+   LimitTripleProtocol.execute (with _circuit_limits, as far as the entry uses it); each entry place_order call into the A04
+   adapter, recorded as the call and its return/exception contract (A04's adapter internals not studied);
+   _handle_placement_failure; _persist_entry_orders and OrderManager.insert_orders_atomic / insert_order / create_trade
+   (B6-B7, C11, C15, D19, D21-D22). place_exits, place_tgt_only and place_deferred_exits / _tgt_only are not studied; P5
+   records their pointers for A11.
 P3 Acknowledgement, fill and the entry lifecycle
    _FillEntry, rehydrate_fill_map, the status/fill/partial handlers (entry side), _handle_entry_fill (the fill-time target
    calc_tgt_price / _compute_tgt / _resolve_fill_rr, the post-fill clamp_exit_into_band use, the commit/release and
-   price-drift top-up calls on fill events: caller-side sequencing only, A09 keeps the method semantics), timeout recovery,
-   OrderManager.record_entry_fill / update_order_status / update_trade_status / link_signal_trade / latency; B1 limited to
-   the entry-side consequences of cancelling an unfilled entry order (trigger as relevant to the entry flow, order and
-   trade-record states, capital release or reservation; A04 keeps broker/order_monitor.py and its broker mechanics); the
-   handoff to A11 (B9-B10, C12-C14, C16-C18, D20, D23).
-P4 Protective legs at entry — only under Q1 (a) or (c)
-   Under (a): place_exits in both protocol files and place_deferred_exits, and the A10 handlers' call boundary into the four
-   order_placer.py exit methods (arguments, return/exception handling on the A10 side). The four methods' internals are not
-   studied (A11 pointers in P5).
-   Under (c): as (a), plus the four order_placer.py methods in full.
-   Under (b): no P4.
-P5 Boundary map, configuration, concurrency and inherited items (holds the A11 and A12 handoff map)
-   The A11 handoff map: _place_limit_triple_exits, _place_co_tgt_exit, _persist_sl_only_protected and _verify_exits_placed
-   (under (a) and (b)); retry_tgt_for_trade, place_tgt_only and place_deferred_tgt_only; _handle_exit_fill, the exit-retry
-   machinery, _emergency_market_exit and the other exit methods of order_placer.py; under (b) also the protocols' place_exits
-   and place_deferred_exits; and OrderManager.close_trade, whose only non-test caller is the exit-fill handler
-   (order_placer.py L2370). The A12 handoff map: any square-off or reconciliation work found in order_placer.py and
-   order_manager.py (for example the timeout-recovery list read by orders/order_reconciler.py L4179), as pointers only;
-   A10 keeps the entry side of timeout recovery (P3). Also: the configuration keys the A10
-   code reads (consumer side; A02 owns definitions); locks, threads, callbacks and ordering across the A10 files; restart
-   recovery; and the A10 side of the 140 inherited items and the A10 leads in direction section 5, as tracing and mapping
-   only (each item keeps its ID, owner, classification, status and treatment).
+   price-drift top-up calls on fill events: caller-side sequencing and call-site inputs/outputs only, A09 keeps the method
+   semantics and formulas), timeout recovery (entry side), OrderManager.record_entry_fill / update_order_status /
+   update_trade_status / link_signal_trade / latency; B1 limited to the entry-side consequences of cancelling an unfilled
+   entry order (trigger as relevant to the entry flow, order and trade-record states, capital release or reservation; A04
+   keeps broker/order_monitor.py and its broker mechanics); the protective-placement trigger and handoff only (section 3);
+   the handoff to A11 (B9-B10, C12-C14, C16-C18, D20, D23).
+P4 Removed (Q1 (b)); its functions are A11 pointers in P5.
+P5 Boundary map, configuration, concurrency and inherited items
+   A11 handoff map (pointers and boundary facts only; no A11 investigation in A10): the call chain of section 2;
+   CoPlusTgtProtocol.place_exits; LimitTripleProtocol.place_exits and place_tgt_only; FullEntryEngine.place_deferred_exits
+   and place_deferred_tgt_only; OrderPlacer._place_limit_triple_exits, _place_co_tgt_exit, _persist_sl_only_protected and
+   _verify_exits_placed; retry_tgt_for_trade; _handle_exit_fill, the exit-retry machinery, _emergency_market_exit and the
+   other exit methods of order_placer.py; OrderManager.close_trade (its only non-test caller is the exit-fill handler,
+   order_placer.py L2370). A12 handoff map: any square-off or reconciliation work found in order_placer.py and
+   order_manager.py (for example the timeout-recovery list read by orders/order_reconciler.py L4179), as pointers only.
+   Also: the configuration keys the A10 code reads (consumer side; A02 owns definitions); locks, threads, callbacks and
+   ordering across the A10 files; restart recovery; and the A10 side of the 140 inherited items and the A10 leads in direction
+   section 5, as tracing and mapping only (each item keeps its ID, owner, classification, status and treatment; no earlier
+   topic is reopened and no record changed).
 The AUDIT (step 6) follows after ChatGPT's STUDY review, with its own part plan.
 
 5. HELPER SCHEDULE (D-48)
 - Round 1: writers for P1 and P2. Round 2: checkers for P1 and P2.
-- Under (a) or (c): Round 3 writers for P3 and P4; Round 4 their checkers; Round 5 writer then checker for P5.
-- Under (b): Round 3 writers for P3 and P5 (P5 holds the whole A11 handoff map, including the first-placement chain);
-  Round 4 their checkers.
+- Round 3: writers for P3 and P5. Round 4: checkers for P3 and P5.
 - Each round starts only after both helpers of the previous round have returned. Then Claude assembles and checks the whole
   STUDY. Every helper is read-only on both repositories, saves after each section, appends to its progress log and runs the
-  fail-closed backup to wip/a10-fieldwork; not complete until "SAVED AND VERIFIED". Claude Opus 5.5, high (D-48).
+  fail-closed backup to wip/a10-fieldwork; not complete until "SAVED AND VERIFIED". No legacy file is run, imported or
+  tested; no broker, scanner, webhook or other endpoint is contacted. Claude Opus 5.5, high (D-48).
 
-6. WHAT I NEED FROM YOU
-- Your answer to Q1: (a), (b), (c) or your own wording.
-- Approval of the part plan (P1 to P5 and the helper schedule), or the changes you want.
-I will read your answers back before writing anything; the Q1 answer and the part plan would be recorded with the STUDY
-commit (as D-45 was for A09), after ChatGPT's review; option (c) would be a D-48 change recorded in the Decision Register.
+6. WHAT I NEED FROM YOU (after ChatGPT's review of this revision)
+- Your approval of this plan (P1, P2, P3, P5 and the four rounds), or the changes you want.
 
 ======================================================================
-REVISION 1 CHANGE NOTE (for ChatGPT)
-1. Q1 option (a) narrowed to the protocol level as ChatGPT proposed; it states that the four order_placer.py exit methods
-   stay A11 scope under B2, with only their call boundary recorded by A10. Option (b) kept. Option (c) added for an
-   explicit D-48 change (the first version's (a), which ChatGPT found conflicts with B2 as written); (d) own wording.
-   No option preselected.
-2. New section 2 (FACT, static call lines). Correction to ChatGPT's narrowed wording: the protocols do not pass inputs
-   "into the order_placer protection helpers"; the call runs the other way: A10 entry-fill handlers -> order_placer.py exit
-   methods (A11 under B2) -> engine.place_deferred_exits -> protocol place_exits. Option (a) is worded on that basis, with a
-   note that A10 would hold the top and bottom of the chain and A11 the middle.
-3. place_tgt_only / place_deferred_tgt_only are reached only from the target-retry path (retry_tgt_for_trade L2736, driven
-   by A11's tgt_retry_manager.py), so they are A11 pointers under every option (the first version had them in P4).
-4. P4: the four order_placer.py methods removed from A10 study scope under (a); listed in P5 as A11 pointers. P4 exists only
-   under (a) or (c).
-5. P5: explicit A11 handoff map (the four methods and the other exit methods; under (b) also the protocols' first-placement
-   code; close_trade, whose only non-test caller is the exit-fill handler L2370) and A12 map (the first version's example
-   "close_trade's reconciliation callers" was wrong and is replaced by the reconciler's read of the timeout-recovery list,
-   order_reconciler.py L4179); the 140 inherited items stated as tracing and mapping only.
-6. P2 and P3 wording: A04 adapter internals not studied (call and return/exception contract only); A09 values consumed, not
-   re-derived; B1 limited to the entry-side consequences.
-7. Helper schedule: per option; under (b) P5 is named as the part holding the A11 handoff map.
-8. No helper fieldwork started; no repository change for this correction (main ac94171; only wip/a10-fieldwork backups).
+REVISION 2 CHANGE NOTE (for ChatGPT)
+1. Section 3: Q1 recorded as Rama's decision (b), with the handoff-only recording list taken from ChatGPT's review
+   (event/condition, called function and arguments/state, handoff point, entry-side result or state) and the A11 list
+   (construction, acceptance/rejection, verification, retry, replacement, modification, protection-failure handling).
+2. P4 removed; its functions moved to P5's A11 handoff map (with place_tgt_only and place_deferred_tgt_only).
+3. P2: states that place_exits / place_tgt_only / place_deferred_exits / _tgt_only are not studied.
+4. P3: protective-placement trigger and handoff only; A09 formulas not re-audited (call-site inputs/outputs only).
+5. Helper schedule: four rounds (P1+P2 writers, their checkers, P3+P5 writers, their checkers); the earlier fifth round is
+   not needed with P4 removed.
+6. Sections 0-2 unchanged except trimming the option-specific wording in section 2. No helper started; no repository change.

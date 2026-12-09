@@ -267,7 +267,7 @@ evidence files (corrected form where corrected).
 | 44 | P5-S011 (4) | OP:4576-4580, 3267, 4442-4445 | CONFIRMED (reason required; one-argument call at 3267) |
 | 45 | P5-S028 (4) | OP:646-647 | CONFIRMED (threading.Lock) |
 | 46 | P5-S003 (4) | OP:1895-1899, 2085-2088, 2170-2173 | CONFIRMED (no else) |
-| 47 | P5-S032 (4, corrected) | (file path screening/retest_monitor.py confirmed by F3 inventory) | CONFIRMED |
+| 47 | P5-S032 (4, corrected) | screening/retest_monitor.py:185-190 | CONFIRMED (on_confirm call L187; error log L189) |
 | 48 | Evidence 5 row 6 (M-31) | OP:421-428 | CONFIRMED (comment 421-424, map 425-428) |
 | 49 | Evidence 5 row 62 (CG-05) | OP:2347-2352; cost_calculator.py:272-280 | CONFIRMED (no direction parameter or argument) |
 | 50 | Evidence 5 rows 5/63 | OP:2323-2338 | CONFIRMED ("MIS" default with WARNING; _PRODUCT_TO_INTENT) |
@@ -322,7 +322,153 @@ STUDY or in evidence files 1-5; part references were resolved the same way again
   (quoted register text only); 1 listed file not cited by any statement (AGENTS.md).
 
 ## G. Summary counts and corrections for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Counts per check section:
+- A: 550/550 statements present exactly once (522 draft + 28 additions); 0 missing; 0 duplicates; order preserved; 489
+  uncorrected statements verbatim; 522 verdict lines match the checks.
+- B: 33/33 CORRECTED verdicts applied with draft wording kept; P5-S090 superseded marker present; 0 not applied; 0 misapplied
+  (2 cosmetic notes).
+- C: 140/140 rows, IDs and owner topics identical to direction Revision 1 section 5 and the nine RECONCILED records; 0
+  reclassifications; 11/11 D-49 rows with verbatim owner text, AUDIT line, handoff point and A11 sentence; 5 minor points
+  (C-1 to C-5).
+- D: 0 unresolved citations; 0 classifications; 0 boundary breaches; 9 sentences to reword (D-1 to D-9); 1 section-2 bullet
+  without statement citation (D-6).
+- E: 28 questions, 0 missing references.
+- F: 53 statements opened at the baseline (12 / 13 / 12 / 10 / 6 for evidence 1-5): 53 CONFIRMED.
+- F2: 140/140 rows; 0 unresolved A10-side citations; 4 rows citing no statement ID; 34 register entries as listed.
+- F3: 88/88 paths exact, line counts and byte counts equal; 1 listed file cited by no statement (AGENTS.md); 1 name in quoted
+  register text not listed (sr_detector/detector.py; acceptable).
+- H: 9 items examined; evidence given for each; 15 + 4 + 1 + 3 assembler additions verified.
+
+Corrections for Claude (file, location, current text, correct text, evidence):
+
+| # | File | Location | Current text | Correct text | Evidence |
+|---|---|---|---|---|---|
+| G-1 | A10_STUDY_2026-12-09.md | L88 (section 2) | "the trade queued for a reconciler that the committed wiring never runs" | "the trade queued in an in-memory timeout-recovery list that, INTERPRETATION, is never read on the committed wiring (the reconciler's prepass needs the placer, which `main.py` does not pass)" (+ cite P5-S014) | P5-S014, P5-S015; order_reconciler.py:844-845; main.py:3124-3139 |
+| G-2 | A10_STUDY_2026-12-09.md | L87 (section 2) | "FACT: every entry uses the LIMIT_TRIPLE protocol ...; the strategy files' `order_protocol` ... is read by nothing" | "FACT: on the committed wiring every entry uses LIMIT_TRIPLE (code-effective value) ...; no non-test code reads a strategy's `order_protocol` attribute ...; the protocol production used is UNKNOWN / NOT ESTABLISHED" (+ cite P2-S116) | P2-S110, P2-S018, P2-S116 |
+| G-3 | A10_STUDY_2026-12-09.md | L93 (section 2) | "and PENDING_FILL and UNKNOWN_IN_FLIGHT trades are read by no start-up path" | "and, INTERPRETATION, PENDING_FILL and UNKNOWN_IN_FLIGHT trades are read by no start-up path" | P5-S051 (INTERPRETATION); STUDY L332 |
+| G-4 | A10_STUDY_2026-12-09.md | L85 (section 2) | "(and a dormant allocator path)" | "(and the allocator path, INTERPRETATION: dormant at the committed configuration)" | P1-S006 |
+| G-5 | A10_STUDY_2026-12-09.md | L213 (5.1) | "In live operation all three events come from `broker/order_monitor.py` (P3-S009)." | "INTERPRETATION: in live operation all three events come from `broker/order_monitor.py` (P3-S009)." | P3-S009 |
+| G-6 | A10_STUDY_2026-12-09.md | L94 (section 2) | "... production configuration (section 11)." | add statement citations, e.g. "(P2-S116; P1-S108 to P1-S111; P2-S120; P3-S111; P5-S053; section 11)" | assembler brief: every section-2 sentence cited |
+| G-7 | A10_STUDY_2026-12-09.md | L160 (4.2) | "FACT: an omitted or unsupported strategy value fails at strategy load under the schema" | "FACT: an unsupported strategy value fails at strategy load; INTERPRETATION: an omitted one also fails schema validation (no default)" | P2-S019 |
+| G-8 | A10_STUDY_2026-12-09.md | L175 (4.5) | "up to `max_placer_retries + 1` engine executions (committed 3)" | "up to `max_placer_retries + 1` engine executions (`max_placer_retries` committed 3, so up to four)" | P2-S047, P2-S107; P2 CHECK D3 |
+| G-9 | A10_STUDY_2026-12-09.md | L342 (9) and L37 (1.5) | "the four A10 leads ... are answered as code facts"; 1.5 lists lead 3 as left to Claude | "leads 1 to 3 are answered as static code facts ...; lead 4: A09's 19 UNKNOWN and 66 OPEN items are carried, none resolved"; and either close lead 3 in 1.5 or mark it open in 9 (Claude's choice, H5) | P5-S058 to P5-S061; P5 CHECK A (P5-S060) |
+| G-10 | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | row 131 (FL-11) | "P1 section 4.14 (the OP:1272 comment lies in the drift block, OP:1194-1289)" | add "P1-S072 (corrected; the OP:1272 comment as intent source)" | P1-S072; P1 CHECK A (P1-S072) |
+| G-11 | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | row 107 (PD-10), part column | "P1; P3 carve-out addendum" | "P1; P3; P3 carve-out addendum" (the row cites P3-S053) | row text; P3-S108 |
+| G-12 | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | row 4 (M-08) | P3-S070 cited twice | cite once ("P3-S070 (as corrected at check)") | cosmetic |
+| G-13 | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | P5-S055 (carried, CONFIRMED) | part counts "P3 18 ... addendum 5" | leave the statement; add an assembly note: after assembly the part column counts are P1 66, P2 57, P3 32, P5 32, addendum 6 | script recount (checkwork/); P5 CHECK A note on P5-S055 |
+| G-14 | A10_SOURCE_FILE_INVENTORY_2026-12-09.md | INV-S02 table, `AGENTS.md` row; Purpose line | listed as cited by P1 | remove from the cited-source table (count 81 others / 87 total) or move to INV-S04 as "named only in the security notes (P1 CHECK; STUDY 1.9)" | P1 draft has no AGENTS.md citation; P1 CHECK L273 |
+| G-15 | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | rows 94, 102, 3, 61, 123, 130, 132, 139 | CONFLICT notes | resolve per H1-H3 (Claude's mapping choice; evidence given) | section H |
+| G-16 (optional) | A10_BOUNDARY_MAP_..._2026-12-09.md | P5-S068 corrected text | "(a selection, not the largest by mention count, ..., git grep -c, docs/ only; also: <four files>): <list>" | move the "also:" list after the main list for readability | P5 CHECK A (P5-S068) |
+| G-17 (optional) | A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md | P5-S054 table | pipe rows with no header row; CONFLICT notes after the closing pipe | add a header and separator row, or keep as text | presentation only |
+
+No identifier, credential, personal name (other than Rama) or absolute legacy machine path was written in this check. No legacy
+file was run, imported or tested; no endpoint was contacted; no assembled file, part or log was edited.
 
 ## H. The assembler's reported conflicts and its own additions
-STATUS: IN PROGRESS
+STATUS: DONE
+
+For each item: what the evidence shows (file:line at baseline 970aabf or at algocore_system ac94171), so Claude can resolve it.
+Nothing here edits a file or decides an item.
+
+H1. Map row 94 (A07 RP-16; marked "P3 carve-out addendum"; addendum section 7 does not list it).
+- RP-16 is a MATCH row; its owner cell reads "A07; A09 (the constant); A10 (the post-fill gate)" and its finding says the rule
+  "reads A09's DEFAULT_CIRCUIT_MARGIN_PCT (0.02), which is also the default margin of `clamp_exit_into_band` that A10's limit
+  protocol calls at placement" (A07_AUDIT_2026-11-24.md L3736).
+- Code: `clamp_exit_into_band` has keyword parameters `tick: float = DEFAULT_TICK` and `margin_pct: float =
+  DEFAULT_CIRCUIT_MARGIN_PCT` (orders/price_math.py:284-294; A09's, signature only); the three A10-file calls pass neither
+  (LIM:324-327, 346-349, 560-563: price, leg, direction, entry_fill, upper_circuit, lower_circuit only).
+- Existing statements that hold this A10 side: P3A-S013 (precondition), P3A-S014, P3A-S016, P3A-S018 (the argument lists, quoted
+  in full; they show no margin argument, though none says "no margin" in words). So the evidence supports citing P3A-S013,
+  S014, S016, S018 on row 94 (an addendum-side mapping), or recording it as a pointer; either way no reclassification. If Claude
+  wants the "no margin passed" fact stated explicitly, it is not yet a statement (the A09 AUDIT L378 wording "A10's three call
+  sites pass no margin" is the owner's, per the P5 check).
+
+H2. Map row 102 (A09 PD-02; carried unchanged).
+- PD-02's code path names the A10 callers "orders/order_protocol_limit.py L324 to L327, L346 to L349, L375 to L379, L560 to L563
+  (no tick; A10's)" (A09_AUDIT_2026-12-06.md L925; block heading L919).
+- Code: the three clamp calls pass no `tick` (LIM:324-327, 346-349, 560-563, as above); `calc_sl_limit_price(exit_side=...,
+  trigger_price=sl_price, offset_pct=self._sl_limit_offset_pct)` passes no `tick_size` (LIM:375-379; signature
+  orders/price_math.py:162-167), an exit-leg (A11) call; `_tick_for` returns DEFAULT_TICK when no cache, when the lookup fails or
+  when the tick is not positive (OP:4026-4034), used at OP:3902 inside _emergency_market_exit (A11). DEFAULT_TICK = 0.05 with
+  the "fallback when a caller has no cache wired" comment (orders/price_math.py:23-27).
+- So the P5 check's wording correction ("the emergency-exit constant" -> "the DEFAULT_TICK fallback in OP._tick_for
+  (OP:4026-4034, used OP:3902; A11)") is borne out by the code, and the clamp-side A10 facts are held by P3A-S014, S016, S018
+  (argument lists). The open choice (addendum section 7 vs pointer) is the same as H1.
+
+H3. Rows 3 (M-07), 61 (CG-02), 123 (RE-28), 130 (FL-10), 132 (FL-16), 139 (GA-02): name P3, but P3-S108 does not map them and
+P3-S109 lists all six outside P3 scope (verified: P3-S109 text includes M-07, CG-02, RE-28, FL-10, FL-16, GA-02). P3 statements
+that already hold the A10 side, by subject:
+- M-07 (A01 AUDIT L1530-1552: the publisher/subscriber map; OrderPlacer's three subscribers sync, no outer try; MATCH with an
+  ISSUE for InstrumentsRefreshed): P3-S008 (the three sync subscriptions, publish semantics), P3-S009 (publishers), P3-S012
+  (corrected: the only two OrderStatusChanged subscribers), P3-S022 (no try in _on_order_filled); P5-M01 (slippage recorder
+  async subscriber).
+- CG-02 (A04 AUDIT L4752: "A10 (the normal exit path's 0.0 default ...)"): the exit-path part is A11 (D-49 item; handoff P5-S006).
+  The row's entry-side sentence "trades.entry_actual_price is set only by record_entry_fill (OM:414; P3)" is held by P3-S076
+  (record_entry_fill sets entry_actual_price = avg_fill_price, OM:408-421).
+- RE-28 (A09 AUDIT block L2045: the fill path "commit_to_used, which pops the reservation ..., then record_entry_fill",
+  OP:2116-2145, takes no fund-manager lock for the OPEN write): P3-S044 (commit, then record), P3-S085 (write order on one fill,
+  separate transactions), P3-S028 (order on the partial path), P3-S007 (no lock held during capital or DB calls).
+- FL-10 (A09 AUDIT L2427+12, Owner "... A10 (OP-NS2's order) ..."): P3-S085 (commit -> record -> handoff order), P3-S119 (quotes
+  OP-NS2, OP:121-124, as the intent text; an AUDIT-point statement), P5-S002 (already cited).
+- FL-16 (A09 AUDIT block L2517; point (2) "on the placer's route, whether a commit failed before its COMMIT row and the trade was
+  later closed"): P3-S044 (continues after a commit failure; records the fill), P3-S026 (same on the partial path), P3-S085.
+- GA-02 (A09 AUDIT L3384+12, Owner "... A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface)"): P3-S076
+  (record_entry_fill sets updated_at = now, OM:408-421) and P3-S080 (update_trade_status); P2-S143 is already cited.
+- None of these is a new fact; adding them would be a mapping choice for Claude (P5 CHECK C5 asked for "P3's own mapping", which
+  P3-S108 does not give for these six).
+
+H4. Open Issues Register A03-51 and A08-36 (direction Revision 1 lists them as "other fields mention A10").
+- A03-51 block: OPEN_ISSUES_REGISTER_2026-11-05.md L1486-L1500 (next heading "## A04 — ..." at L1501); no "A10" text inside it.
+  The nearest "A10" after it is in the A04 section's Source preamble, L1503 ("... asked only if A10 or A11 establishes their path
+  as reachable").
+- A08-36 block: L4827-L4841 (next heading "## A09 — ..." at L4842); no "A10" text inside it. The nearest "A10" after it is in the
+  A09 summary table, L4858 (the A09-09 row, "batch-1 item A10").
+- INTERPRETATION: both are the last entry of their topic, and the "A10" text lies in the next topic's preamble, which a search
+  that ran each block to the next "### " heading would have attributed to them. The assembler's statement (no A10 text found) is
+  correct; the direction list is approved text, so any change to it is for Claude to report to ChatGPT/Rama.
+
+H5. Direction lead 3 (STUDY 1.5 "left to Claude"; STUDY 9 presents it as answered; P5-S060 carried in corrected form).
+- The P5 check's verdict on P5-S060 is CORRECTED with explicit text ("Lead 3 can be closed as 'answered at P1-S072 to S074, P3 and
+  the addendum' at assembly (Claude)"); the assembler applied the corrected text and also listed closure as Claude's decision.
+- The cited statements exist and say what P5-S060 (corrected) attributes to them: drift top-up trigger P1-S071 to P1-S074; commit
+  on fill events P3-S026 (partial), P3-S038/S039 (fallback), P3-S044 (full); release on zero fill P3-S035; fill-time target
+  P3A-S004 to S012; post-fill clamp P3A-S013 to S019 (all spot-read; P3-S026, S035, S044, P3A-S004, S013-S015, S019 verified
+  against the code in F). Runtime parts remain UNKNOWN. The evidence supports "answered as static code facts"; the STUDY should
+  not show it both as open (1.5) and answered (9) — Claude to choose one wording (see D-9).
+
+H6. P5-S092 (P2 CHECK C4's four suggestions "taken up"; Claude to confirm).
+- Row 19 P-06 cites P2-S085, P2-S112, P2-M06; row 24 R-04 cites P2-S081; row 48 RL-16 cites P2-S051: all exist and match the P2
+  check's suggestions. Row 36 RD-01 cites P1-S070, P1-S100 and "P2 CHECK C4 (entry pacing pointer only)": the P2 part is a check
+  reference, not a statement (the P2 check itself called RD-01 "entry pacing only, pointer"). Evidence: taken up as stated.
+
+H7. P5 check C2 (P5's own P1/P2 citations for items P1 placed outside its scope: WA-06, WA-07, RE-07, RE-10, RE-12, FL-02, FL-07,
+FL-11, Q-24, R-14, XS-17, VO-12, GA-02, EV-07, M-28).
+- Every cited ID exists (script). Subject fit spot-read: WA-06 -> P1-M06, P1-S049 (no age check); RE-07 -> P1-S056 (unbuffered
+  margin_reserved); RE-10 -> P1-S079, P2-S068..S073 (final status per decline); Q-24/R-14 -> P2-S086, P2-S104 (one ENTRY spec per
+  call; new trade id per call); XS-17 -> P2-M05, P2-S070 (MIS-block recording); EV-07 -> P1-S063 (link_signal_trade); M-28 ->
+  P2-S089 (product from the resolver). FL-11 cites no statement ID (point C-4: P1-S072 holds the OP:1272 comment). No
+  reclassification in any of them.
+
+H8. P5-M06 (P3 monitor keys in the consolidated configuration table; carried as OPEN QUESTION, and added by the assembler in
+STUDY section 7, last row).
+- P3-S101 lists the keys and committed values; verified at the baseline: fill_timeout_sec 60 (config/system_config.yaml:194),
+  partial_fill_timeout_minutes 5 (L739), force_close_time "15:15" (L740), entry_gate.min_pending_rr 1.0 (L660). The STUDY row
+  matches P3-S101. The P5 check called this "OPEN QUESTION for Claude (assembly)"; the assembler both added the row and kept
+  the question open (STUDY L314) — consistent with the check; Claude may close it.
+
+H9. P5-S090 (superseded) and P5 check D point 8: applied as the brief requires (sections B and C). No conflict found.
+
+Assembler's own additions to map rows (verified against their sources):
+- P3 citations on rows 1, 12, 15, 20, 23, 25, 26, 42, 52, 55, 69, 96, 107, 126, 128: each equals the IDs P3-S108 gives for that item
+  (C36a/K-28 -> P3-S051, S052, S100; T-14/XS-19 -> P3-S029, S052, S100(d); P-09/R-14 -> P3-S079; R-01 -> P3-S071 to S085;
+  R-06 -> P3-S107; CS-08 -> P3-S013, S014, S098; MO-11 -> P3-S017, S019, S107; MO-14 -> P3-S062 (S065-S067); IN-02 -> P3-S051;
+  PD-10 -> P3-S053; FL-02 -> P3-S041; FL-07 -> P3-S026, S044). 15/15 match. Rows 4, 19, 24, 49-51, 53, 54, 56, 99, 127, 136
+  (rows that already named P3) also carry exactly the P3-S108 IDs.
+- P3-S070 / P3-M02 on rows 4 (M-08), 53 (MO-12), 54 (MO-13), 56 (MO-26): exactly P3 CHECK C suggestion (1). Row 4 cites P3-S070
+  twice (C-3).
+- P3-S050 on row 12 (T-14): exactly P3 CHECK C suggestion (2).
+- P3A citations on rows 104 (PD-06), 105 (PD-07): P3A-S013 to S019; row 107 (PD-10): P3A-S004 to S012: exactly the addendum's
+  section 7 (A10_P3_CARVEOUT_ADDENDUM.md L109-113). Row 93 (RP-09) P3A-S013 to S016 likewise (a check correction).
+- Result: all additions are supported by the sources named; none changes an owner or classification.

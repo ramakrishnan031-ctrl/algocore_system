@@ -5,3 +5,4 @@
 15:16 IST checker section F3 done (88/88 paths, lines, bytes; 1 minor)
 15:19 IST checker sections D, E done (0 unresolved IDs; 9 wording corrections D-1..D-9; table PASS)
 15:21 IST checker section F done (53/53 confirmed at baseline)
+15:24 IST checker sections G, H done (17 corrections listed; 9 conflict items with evidence)

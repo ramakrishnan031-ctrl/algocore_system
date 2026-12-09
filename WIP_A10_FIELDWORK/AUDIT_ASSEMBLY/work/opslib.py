@@ -35,6 +35,14 @@ def apply_ops(text, ops, part):
             text = text.replace(old, new)
             log.append((k, kind, "", old[:60]))
             continue
+        if kind == "span":   # ("span", start, end, replacement): replace from start through end (each once)
+            end_m, repl = op[2], op[3]
+            a = text.index(old); b = text.index(end_m, a) + len(end_m)
+            if text.count(end_m) != 1:
+                raise OpError(f"{part} op {k} (span): end marker found {text.count(end_m)} times")
+            text = text[:a] + repl + text[b:]
+            log.append((k, kind, "", old[:60]))
+            continue
         ref = op[3]
         marker = f"(corrected at check: {ref})"
         new_full = new + " " + marker

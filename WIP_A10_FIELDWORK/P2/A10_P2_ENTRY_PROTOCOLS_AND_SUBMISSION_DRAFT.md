@@ -42,8 +42,7 @@ Returns EntryResult(success=False) only for soft rejections" (entry_engine.py:16
 P2-S008 FACT. Neither concrete protocol execute (order_protocol_co.py:91-165; order_protocol_limit.py:171-248) nor
 FullEntryEngine.execute (full_entry_engine.py:72-119) contains a statement that returns EntryResult(success=False); on
 every non-raising path they return EntryResult(success=True, ...) (order_protocol_co.py:156-165;
-order_protocol_limit.py:239-248). A search of the A10 scope files for "success=False" is recorded in section 5 for the
-caller's handling (P2-S0xx cross-reference at section 5).
+order_protocol_limit.py:239-248). The caller's soft-failure branch is recorded at P2-S057.
 
 P2-S009 FACT. The docstring EE2 states "tgt is empty if TGT was not placed" and the module-level wording of OPC4 in
 order_protocol_co.py describes a "success=False surfacing the CO broker_order_id" path when the target fails after the
@@ -257,7 +256,185 @@ zerodha_adapter.py:510).
 P2-S045 FACT. place_exits (:270-525) and place_tgt_only (:527-622) are not studied (A11; pointers in section 12).
 
 ## 5. OrderPlacer.place() from submission on (orders/order_placer.py L1345-1763)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Context needed for this section (P1 owns L871-1306; recorded here only as the state on arrival at the loop):
+P2-S046 FACT. place() is declared "-> None" (order_placer.py:871-889). Before the submission loop it has already:
+created the trade row via self._om.create_trade(...) with order_protocol=order_protocol (:996-1015); linked the signal
+(:1027-1037); run the OP-LM1 kill-switch check (:1050-1058); set the trade to "PENDING" with a non-fatal update whose
+failure is only logged (:1064-1071). So on reaching L1319 a trades row exists (status PENDING if that update
+succeeded) and a fund-manager reservation identified by reservation_id is held (A09 owns the reservation). No orders
+row exists yet (orders rows are written only by _persist_entry_orders, :1525; section 7).
+
+The submission loop (L1307-1475):
+P2-S047 FACT. max_429_retries = self._rl_backoff.max_placer_retries (:1316), where self._rl_backoff =
+rate_limit_backoff or RateLimitBackoffConfig() (:626-628); main.py:3073 passes app_config.broker_limits.rate_limit_backoff.
+The loop is "for attempt in range(max_429_retries + 1)" (:1319), so up to max_placer_retries + 1 engine executions.
+result starts None (:1317) and retried_16388 False (:1318). Key and defaults: section 9.
+
+P2-S048 FACT. At the top of every iteration, if self._kill_switch is not None and self._kill_switch.is_active("entry"),
+place() builds OrderRejectedError("kill_switch_active_last_mile_presubmit"), calls
+_handle_placement_failure(trade_id, reservation_id, signal_id, ks_exc, symbol=symbol) and raises it (:1335-1343). The
+raise is outside the try, so the loop's handlers do not catch it (comment :1329-1330; structure :1335-1344). On a
+second or later iteration no broker order is cancelled by this path (broker_order_ids not passed) (:1340-1342).
+
+P2-S049 FACT. The engine call is self._engine.execute(symbol=symbol, side=side, qty=qty, entry_price=entry_price,
+sl_price=sl_price, tgt_price=tgt_price, intent=intent, trade_id=trade_id, order_protocol=order_protocol,
+entry_order_type=entry_order_type) (:1345-1356). tag is not passed, so FullEntryEngine uses tag="" and each protocol
+uses truncate_tag_for_broker(trade_id), i.e. the first 16 characters of trade_id, as the broker tag
+(full_entry_engine.py:83; order_protocol_co.py:115; order_protocol_limit.py:200; core/ids.py:124). On a normal return
+the loop breaks (:1357). The values passed are those held by place() at that point (entry_price possibly adjusted by
+the P1-scope slippage/drift logic; tgt_price either the caller's or self._compute_tgt; P1 scope).
+
+P2-S050 FACT. Handler 1: "except OrderRejectedError as rej_exc" (:1358). It reads kite_code =
+rej_exc.context.get("kite_status_code") (:1360). (a) kite_code == 16388 and not retried_16388: set retried_16388 =
+True, log WARNING "order_placer.16388_margin_rejection_retry", call self._adapter.invalidate_margin_cache(symbol,
+intent) if self._adapter is not None, and "continue" to the next iteration (:1361-1377). (b) kite_code == 16388 and
+retried_16388: log ERROR "order_placer.16388_margin_still_insufficient", call _handle_placement_failure(...,
+final_status="REJECTED", symbol=symbol) and re-raise (:1378-1396). (c) any other OrderRejectedError (including the
+protocols' empty-broker_order_id OrderRejectedError, whose context has no kite_status_code; P2-S029, P2-S041):
+_handle_placement_failure(..., symbol=symbol) with default final_status "FAILED", then re-raise (:1397-1402).
+
+P2-S051 FACT. Handler 2: "except BrokerRateLimit429Error as rl_exc" (:1403). If attempt == max_429_retries: log ERROR
+"order_placer.429_retries_exhausted", _handle_placement_failure(..., symbol=symbol), re-raise (:1404-1419). Otherwise
+log WARNING "order_placer.429_retry" and fall through to the next iteration without sleeping (:1420-1432).
+BrokerRateLimit429Error subclasses BrokerError, not OrderRejectedError (core/exceptions.py:158, :261).
+
+P2-S052 FACT. Handler 3: "except BrokerTimeoutError as timeout_exc" (:1433). It logs CRITICAL
+"order_placer.place_timeout_UNKNOWN_IN_FLIGHT" (:1438-1447), attempts self._om.update_trade_status(trade_id,
+"UNKNOWN_IN_FLIGHT") with any exception logged and swallowed (:1448-1455), adds trade_id ->
+{signal_id, reservation_id, symbol, added_at} to self._timeout_recovery_queue under self._timeout_recovery_lock
+(:1457-1463), then re-raises (:1465). It does NOT call _handle_placement_failure, does not release the reservation,
+does not cancel, writes no orders row, inserts no _fill_map entry and calls no order_monitor.track (absent on this
+path; :1433-1465). The comment states the intent: "we don't know if the order reached the broker. Do NOT mark FAILED,
+do NOT release capital ... let reconciler poll the broker" (:1434-1437). The consumer of the queue is A12's
+reconciler (pointer, section 12); P3 records the entry-side timeout recovery.
+
+P2-S053 FACT. Handler 4: "except BrokerError as exc" (:1466) catches every other BrokerError subclass that reaches
+place() from the engine, for example ProductNotSupportedError, BrokerAuthError, BrokerRateLimitError (client-side
+bucket timeout), SLUnplaceableError and InvalidTransitionError (core/exceptions.py:180-301 class list). It calls
+_handle_placement_failure(..., symbol=symbol) (final_status "FAILED") and re-raises (:1472-1475). No retry.
+
+P2-S054 FACT. Exceptions not caught by the loop: any exception that is not a BrokerError subclass. These include
+ValueError (raised by FullEntryEngine.execute for an unknown protocol, full_entry_engine.py:99-103, and listed by the
+adapter docstring for invalid inputs, zerodha_adapter.py:540), RateLimitAbortedError (a TradingSystemError, not a
+BrokerError, core/exceptions.py:284), and any other non-BrokerError exception from the engine, protocol or adapter.
+place() has no enclosing try around the loop (the "for" at :1319 is at method-body level), so such an exception leaves
+place() immediately without _handle_placement_failure: the trade row keeps its prior status (PENDING if :1065
+succeeded), the reservation is not released by place(), and no cancel is issued (absent handling; :1319-1475).
+Runtime occurrence: UNKNOWN / NOT ESTABLISHED. What the caller (signal_processor, A06) does with it: P1 / A06 call
+sites only.
+
+P2-S055 FACT. The comments justifying the retry loop state that "the protocol has already cancelled any legs it
+placed (OP7 / OP-BL8e), so re-executing is safe w.r.t. duplicate orders" (:1307-1309) and, for handler 4, "The
+protocol's own cleanup already cancelled any in-flight legs (LimitTriple cancels ENTRY on SL fail; CoPlusTgt has no
+inter-leg state on raise)" (:1467-1471). At the baseline neither protocol execute contains a cancel call
+(order_protocol_co.py:91-165; order_protocol_limit.py:171-248): each places one order only. The module docstring marks
+the LimitTriple example as superseded ("[EXAMPLE SUPERSEDED 2026-07-22, doc-only ...] engine.execute now places the
+ENTRY LIMIT only ... The duplicate-safety CLAIM still holds — a 429 raises pre-placement", order_placer.py:102-113).
+The in-code comments at :1307-1309 and :1467-1471 were not updated. HISTORICAL comment text vs code; for the AUDIT.
+
+P2-S056 FACT. The H-10 guard: if the loop ends with result None, place() builds BrokerError("Entry engine produced no
+result: retry budget exhausted before any placement outcome (16388 margin retry starved on the final attempt)"), calls
+_handle_placement_failure(..., symbol=symbol) and raises it (:1492-1501). The comment states the reachable case: the
+first 16388 arriving on the final attempt, whose "continue" ends the range (:1477-1491). Code fact: the 16388 retry
+and the 429 retries share one attempt budget (:1319, :1377, :1431).
+
+P2-S057 FACT. Soft-failure branch: if not result.success, place() builds BrokerError("Entry engine returned
+success=False: " + result.rejection_reason), collects the non-empty entry/sl/tgt broker IDs, calls
+_handle_placement_failure(trade_id, reservation_id, signal_id, soft_err, broker_order_ids=soft_ids) — symbol is not
+passed — and raises soft_err (:1503-1521). INTERPRETATION: with the baseline protocols this branch is not reachable,
+because no execute returns success=False (P2-S008) and EntryResult(success=True) without an entry_broker_order_id
+cannot be constructed (P2-S003). The comment names the case it was written for ("CoPlusTgt: CO live, TGT dead",
+:1504), which the FIX-016 CO execute no longer produces (P2-S031).
+
+Persistence and its failure route (L1523-1561):
+P2-S058 FACT. place() calls self._persist_entry_orders(trade_id, result, symbol, qty, side, intent) (:1525) inside
+"try ... except Exception as persist_exc" (:1524-1526). On any exception: it collects the non-empty broker IDs from
+result (:1532-1538), calls _handle_placement_failure(trade_id, reservation_id, signal_id, persist_exc,
+broker_order_ids=placed_ids) — symbol not passed (:1539-1542) — then, if self._kill_switch is not None, calls
+self._kill_switch.hard_kill(reason="persist_entry_orders failed after broker success: <type>: <exc>",
+triggered_by="order_placer.place") inside its own try; a hard_kill exception is logged (log_exception + CRITICAL
+"order_placer.hard_kill_failed") and swallowed (:1543-1560); finally the original persist exception is re-raised
+(:1561). A13 owns the kill switch: call and consequence only (section 12). If self._kill_switch is None no hard_kill is
+attempted and nothing is logged about its absence (:1543).
+
+P2-S059 FACT. Ordering on this route: cancel of the broker entry (inside _handle_placement_failure) happens before
+hard_kill (:1539-1545). The trade status written is "FAILED" (default final_status, :4398, :4448).
+
+Fill-tracking registration (L1563-1731):
+P2-S060 FACT. After persistence succeeds, place() computes exit_side and now = now_ist() (:1574-1575) and, inside
+"try ... except Exception as track_exc" (:1582, :1676): for the entry leg, if result.entry_internal_id and
+result.entry_broker_order_id are both non-empty, it inserts self._fill_map[entry_internal_id] = _FillEntry(trade_id,
+reservation_id, symbol, qty, leg=_LEG_ENTRY, order_protocol=order_protocol, direction, side, sl_price, tgt_price,
+intent, tgt_risk_reward=(tgt_risk_reward or 0.0)) under self._fill_map_lock (:1588-1607), records it in
+successfully_inserted (:1608), then calls self._order_monitor.track(internal_order_id=entry_internal_id,
+broker_order_id=entry_broker_order_id, symbol, side, qty, expected_price=entry_price, placed_at=now, leg="ENTRY",
+tgt_price=tgt_price, sl_price=sl_price) (:1609-1620) and records successfully_tracked (:1621). The _FillEntry content
+and its later use are P3's (handoff to the fill handlers); track() is A04's (signature broker/order_monitor.py:252-264).
+
+P2-S061 FACT. The _FillEntry order_protocol stored is place()'s local order_protocol (the OrderPlacer default), not
+result.order_protocol (:1596); the SL-leg condition and the place_complete log use result.order_protocol (:1625,
+:1738). With the baseline protocols both are the same string when the default is a valid name (P2-S030, P2-S042).
+
+P2-S062 FACT. If the entry_internal_id is empty (PlacedOrder.internal_order_id falsy) while entry_broker_order_id is
+non-empty, the entry leg is neither inserted in _fill_map nor tracked, and no error is raised or logged on that
+condition (absent check; :1588). The protocols do not check internal_order_id (P2-S029, P2-S041). INTERPRETATION: such
+a live entry would have an orders row (written from entry_broker_order_id, section 7) but no fill tracking in place().
+
+P2-S063 FACT. The SL block (:1623-1650) runs only if result.order_protocol != "CO_PLUS_TGT" and sl_internal_id and
+sl_broker_order_id are non-empty; the TGT block (:1652-1675) only if tgt_internal_id and tgt_broker_order_id are
+non-empty. Both protocols' execute return those fields as "" (P2-S030, P2-S042), so INTERPRETATION: at the baseline
+only the ENTRY block executes at placement time; the SL/TGT blocks are residual for an EntryResult that carries exit
+legs (comment :1564-1566 and :1652 describe a TGT "both LIMIT_TRIPLE and CO_PLUS_TGT place", which is HISTORICAL
+relative to FIX-016 / OP-NS1).
+
+P2-S064 FACT. On any exception in the registration block: pop every successfully_inserted id from _fill_map under the
+lock (:1693-1695); call self._order_monitor.untrack(iid) for each successfully_tracked id, with each untrack exception
+logged and swallowed (:1696-1705); collect all non-empty broker IDs (:1707-1713); log CRITICAL
+"order_placer.ef2_track_failure_cleanup EF2_TRACK_FAILURE_CLEANUP ..." (:1714-1725); call
+_handle_placement_failure(trade_id, reservation_id, signal_id, track_exc, broker_order_ids=all_broker_ids) — symbol
+not passed (:1727-1730); re-raise (:1731). No hard_kill on this path (comment :1683-1688). The orders rows written by
+_persist_entry_orders are not deleted or updated by place() on this path; _handle_placement_failure updates only the
+trade status (section 6). The A04 order_monitor is constructed as a required parameter (order_monitor: OrderMonitor,
+no default; order_placer.py:569; main.py:3067 passes it).
+
+P2-S065 FACT. Success completion: log INFO "order_placer.place_complete" with trade_id, entry_broker_id, protocol
+(:1733-1740). Then, if self._notifier is not None, inside try: build a body via self._format_order_placed_body(direction,
+entry_price, qty, now_hm, sl_price, tgt_price, smart_on) and call self._notifier.send(severity="INFO",
+title="[<mode>] ✅ ORDER PLACED — <symbol>", body, source_module="order_placer"); any exception is logged at ERROR
+and swallowed (:1742-1763). smart_on is true only if smart_tgt_manager and smart_tgt_config are set and
+smart_tgt_config.enabled (:1746-1750).
+
+P2-S066 FACT. The "ORDER PLACED" alert is sent when the entry order has been accepted by the adapter (broker ID
+returned), persisted and registered — not when it has filled (:1733-1763 follow the persist and track steps; no fill
+check). The alert text says "ORDER PLACED"; the body content is built by _format_order_placed_body (not studied in
+detail here; P1/P3 may record it).
+
+P2-S067 FACT. Return value of place() on each route: on the success route place() falls off the end and returns None
+(:889 annotation; no return statement in :871-1763 — awk search for "return" in that range finds none). Every
+failure route in L1319-1731 raises: OrderRejectedError (kill switch pre-submit; 16388 second; other rejections),
+BrokerRateLimit429Error (exhausted), BrokerTimeoutError (UNKNOWN_IN_FLIGHT), other BrokerError, BrokerError (H-10 None
+guard; soft failure), the persist exception (any type), the registration exception (any type), and uncaught
+non-BrokerError exceptions (P2-S054). place() never returns a "declined" value: every decline is an exception.
+
+Summary table of the routes from L1335 (all FACT, references above):
+| Route | Trade status written | Reservation | Broker cancel | hard_kill | Raised |
+| Kill switch pre-submit (:1335) | FAILED | release | none | no | OrderRejectedError |
+| 16388 first (:1361) | none | held | none | no | (retry) |
+| 16388 second (:1378) | REJECTED | release | none | no | OrderRejectedError |
+| Other OrderRejectedError (:1397) | FAILED | release | none | no | OrderRejectedError |
+| 429 not last (:1420) | none | held | none | no | (retry) |
+| 429 last (:1404) | FAILED | release | none | no | BrokerRateLimit429Error |
+| BrokerTimeoutError (:1433) | UNKNOWN_IN_FLIGHT (best effort) | held; queued | none | no | BrokerTimeoutError |
+| Other BrokerError (:1466) | FAILED | release | none | no | the BrokerError |
+| Non-BrokerError from engine (P2-S054) | unchanged | held | none | no | the exception |
+| result None (:1492) | FAILED | release | none | no | BrokerError |
+| success=False (:1503) | FAILED | release | non-empty IDs | no | BrokerError |
+| Persist failure (:1526) | FAILED | release | non-empty IDs | yes, if kill_switch | the persist exception |
+| Registration failure (:1676) | FAILED | release | non-empty IDs | no | the registration exception |
+| Success | (unchanged: PENDING) | held | none | no | returns None |
+("release" means _handle_placement_failure calls self._fm.release; each step there is best effort, section 6.)
 
 ## 6. Placement failure and cancels (orders/order_placer.py L4391-4635)
 STATUS: IN PROGRESS

@@ -135,10 +135,126 @@ P2-S022 FACT. place_deferred_exits (full_entry_engine.py:121-211) and place_defe
 studied here (A11, Rama Q1 (b)); pointers in section 12.
 
 ## 3. CO entry (orders/order_protocol_co.py)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+P2-S023 FACT. _exit_side(entry_side) returns "SELL" if entry_side == "BUY" else "BUY" (order_protocol_co.py:61-62); any
+value other than "BUY" (including lower case or an invalid string) maps to "BUY". In this file it is used only outside
+execute (place_exits; A11). execute does not call it (order_protocol_co.py:91-165).
+
+P2-S024 FACT. CoPlusTgtProtocol subclasses EntryEngine (order_protocol_co.py:69). __init__(adapter, logger) stores
+self._adapter and self._log and resolves self._fx_execute = _effect_handle("co_protocol") (:78-87). main.py:3014-3017
+constructs it with the shared broker_adapter (A01 call site only).
+
+P2-S025 FACT. CoPlusTgtProtocol.execute (order_protocol_co.py:91-165) accepts symbol, side, qty, entry_price, sl_price,
+tgt_price, intent, trade_id, tag="" and entry_order_type="LIMIT"; the comment states entry_order_type is "accepted for
+engine symmetry; CO ignores it (CO entry is always order_type="SL")" (:103). tgt_price is accepted and not used in
+execute (no reference after :99 inside :104-165). INTERPRETATION: a MARKET entry request (entry_order_type="MARKET",
+P1 scope for where it is set) would be placed as an SL-type CO at entry_price if the CO protocol were selected.
+
+P2-S026 FACT. Order of operations in execute: (1) self._fx_execute.inc() (:113; EffectCounter.inc is a plain integer
+increment, core/effect_telemetry.py:84-87); (2) order_tag = truncate_tag_for_broker(tag or trade_id) (:115), which
+returns tag[:16] or "" (core/ids.py:104-124); (3) a DEBUG log "co_plus_tgt.order_tag_truncated" (:116-119); (4) the
+adapter call (:122-133); (5) the empty-id check (:138-142); (6) an INFO log (:144-153); (7) return (:156-165).
+
+P2-S027 FACT. The entry CO adapter call is self._adapter.place_order(symbol=symbol, side=side, qty=qty,
+price=entry_price, order_type="SL", intent=intent, tag=order_tag, trigger_price=sl_price, variety="co")
+(order_protocol_co.py:123-133). market_protection is not passed (adapter default None; zerodha_adapter.py:505). No
+product is passed; the adapter resolves the product from intent (adapter docstring, zerodha_adapter.py:510-511; A04).
+side, qty, entry_price, sl_price and intent are passed exactly as received; execute performs no validation,
+rounding or transformation of them (absent checks; :91-133).
+
+P2-S028 FACT. Exception handling at the CO call: "except BrokerError: raise" (:134-135), which re-raises unchanged; any
+non-BrokerError exception (for example ValueError, which the adapter docstring lists for invalid inputs,
+zerodha_adapter.py:540) is not caught here either and propagates. INTERPRETATION: the try/except is a no-op for
+behaviour; every adapter exception reaches FullEntryEngine.execute and then OrderPlacer.place() (section 5).
+
+P2-S029 FACT. If place_order returns a PlacedOrder whose broker_order_id is falsy, execute raises
+OrderRejectedError("adapter returned empty broker_order_id for CO order", symbol, trade_id, leg="CO") (:137-142).
+OrderRejectedError subclasses BrokerError (core/exceptions.py:158, :166). No cancel and no log is issued on this path
+inside execute (absent; :137-142). The adapter's PlacedOrder.internal_order_id is not checked (absent check).
+
+P2-S030 FACT. On success execute logs "co_plus_tgt.co_placed phase1_only" at INFO with trade_id, symbol,
+broker_order_id, entry_price, sl_price, tgt_deferred=True (:144-153) and returns EntryResult(success=True,
+entry_broker_order_id=co_placed.broker_order_id, sl_broker_order_id="", tgt_broker_order_id="",
+entry_internal_id=co_placed.internal_order_id, sl_internal_id="", tgt_internal_id="", order_protocol="CO_PLUS_TGT")
+(:156-165). The returned order_protocol is the literal "CO_PLUS_TGT", independent of the engine argument.
+
+P2-S031 FACT. The module docstring (:5-23, :26-36) describes a two-order protocol (CO + TGT LIMIT) and OPC4's
+"If TGT fails after CO ... return success=False" path; the class docstring and execute docstring describe FIX-016
+two-phase placement where execute places the CO only and the TGT is placed by place_exits after the entry fills
+(:73-75, :106-109). Two intent texts in one file describe different behaviour; the code follows the FIX-016 text.
+For the AUDIT (section 11).
+
+P2-S032 FACT. Intent text at :18-20 states that for a BUY CO "The broker places a buy limit at entry_price with a
+built-in SL at sl_price"; the call passes order_type="SL" with price=entry_price and trigger_price=sl_price (:127-131).
+How Zerodha interprets variety="co" with order_type="SL" and these two prices is broker behaviour: UNKNOWN / NOT
+ESTABLISHED in this study (A04 owns the adapter and broker mechanics; no broker documentation was consulted).
+
+P2-S033 INTERPRETATION. With the committed wiring (P2-S012, P2-S016, P2-S018) CoPlusTgtProtocol.execute is not reached
+from OrderPlacer.place(); config/expected_managers.yaml:199-204 records the same expectation ("expected-dormant").
+Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
+
+P2-S034 FACT. place_exits (order_protocol_co.py:169-255) is not studied (A11; pointer in section 12).
 
 ## 4. LIMIT entry (orders/order_protocol_limit.py)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+P2-S035 FACT. ExitLegsResult (order_protocol_limit.py:73-109) and TgtOnlyResult (:112-128) are the return types of
+place_exits / place_tgt_only; they are not used by execute (pointer only, A11). _exit_side (:135-137) has the same
+body as the CO helper (P2-S023) and is not called by execute (:171-248).
+
+P2-S036 FACT. LimitTripleProtocol.__init__(adapter, logger, sl_limit_offset_pct=DEFAULT_SL_LIMIT_OFFSET_PCT) stores
+self._adapter, self._log, self._fx_execute = _effect_handle("limit_protocol") and self._sl_limit_offset_pct
+(:153-167); DEFAULT_SL_LIMIT_OFFSET_PCT = 0.005 (orders/price_math.py:159). sl_limit_offset_pct is not used by execute
+(it is an exit-leg parameter; A11). main.py:3018-3022 constructs it with the shared broker_adapter and
+sl_limit_offset_pct=app_config.system.capital.sl_limit_offset_pct (A01 call site; key recorded in section 9).
+
+P2-S037 FACT. LimitTripleProtocol.execute (:171-248) accepts symbol, side, qty, entry_price, sl_price, tgt_price,
+intent, trade_id, tag="" and entry_order_type="LIMIT" (comment: "SNR-V2: "MARKET" for the retest entry", :183). The
+docstring states sl_price and tgt_price "are accepted here for signature symmetry ... but are NOT used — the caller
+must forward them to place_exits() at fill time" (:192-194); the body does not reference them (:196-248).
+
+P2-S038 FACT. Order of operations: (1) self._fx_execute.inc() (:198); (2) order_tag = truncate_tag_for_broker(tag or
+trade_id) (:200; tag[:16], core/ids.py:124); (3) DEBUG log "limit_triple.order_tag_truncated" (:201-204); (4)
+_entry_order_price = 0.0 if entry_order_type == "MARKET" else entry_price (:210); (5) the adapter call (:211-219); (6)
+the empty-id check (:224-228); (7) INFO log (:230-237); (8) return (:239-248).
+
+P2-S039 FACT. The entry LIMIT adapter call is self._adapter.place_order(symbol=symbol, side=side, qty=qty,
+price=_entry_order_price, order_type=entry_order_type, intent=intent, tag=order_tag) (:211-219). trigger_price,
+variety and market_protection are not passed, so the adapter defaults apply: trigger_price=0.0, variety="regular",
+market_protection=None (zerodha_adapter.py:503-505). For entry_order_type "LIMIT" the price is entry_price unchanged;
+for "MARKET" the price is 0.0 (:210). Any other entry_order_type value (for example "SL") is passed through to the
+adapter as order_type with price=entry_price and trigger_price=0.0; execute does not validate entry_order_type (absent
+check; :183, :210-216). The adapter docstring states trigger_price is "required > 0 for SL/SL-M" and that inputs are
+validated (ValueError, ZA13) (zerodha_adapter.py:521, :540); A04 owns that validation.
+
+P2-S040 FACT. The comment at :207-209 states "a MARKET entry ... passes price=0 — kite and the tick-snap both ignore
+price for MARKET, and the fill (live or paper synth) lands at LTP". Intent source; broker and adapter behaviour are
+A04's and runtime UNKNOWN / NOT ESTABLISHED here.
+
+P2-S041 FACT. Exception handling: "except BrokerError: raise" (:220-221) re-raises unchanged; non-BrokerError exceptions
+are not caught and propagate (same structure as P2-S028). If the PlacedOrder has a falsy broker_order_id, execute
+raises OrderRejectedError("adapter returned empty broker_order_id for ENTRY order", symbol, trade_id, leg="ENTRY")
+(:223-228). No cancel and no log on that path inside execute (absent).
+
+P2-S042 FACT. On success execute logs "limit_triple.entry_placed" at INFO with trade_id, symbol, broker_order_id and
+"price": entry_price (:230-237) — the logged price is entry_price even when a MARKET order was sent with price 0.0
+(:210 vs :235). It returns EntryResult(success=True, entry_broker_order_id=entry_placed.broker_order_id, all sl_/tgt_
+fields "", entry_internal_id=entry_placed.internal_order_id, order_protocol="LIMIT_TRIPLE") (:239-248).
+
+P2-S043 FACT. _circuit_limits (:252-268) is called only at :319 (place_exits) and :557 (place_tgt_only); execute does
+not call it (git grep "_circuit_limits", security exclusions applied: definitions/calls at order_protocol_limit.py:252,
+:319, :557 only, plus a comment in orders/price_math.py:322 and a test comment). It therefore plays no part in the
+entry order (pointer only, A11). For completeness of the A04-call record: it calls self._adapter.get_quote([symbol]),
+catches every Exception, logs DEBUG "limit_triple.circuit_limits_fetch_failed" and returns (None, None) (:255-268).
+
+P2-S044 FACT. Neither protocol execute checks that side is "BUY"/"SELL", that qty > 0, that prices are positive or
+finite, that sl_price is on the correct side of entry_price, or that intent is a known value (absent checks;
+order_protocol_co.py:91-142; order_protocol_limit.py:171-228). Such checks, where they exist, are upstream (P1 scope,
+place() before L1345) or in the adapter (A04, _validate_place_order per its docstring line "Validates inputs",
+zerodha_adapter.py:510).
+
+P2-S045 FACT. place_exits (:270-525) and place_tgt_only (:527-622) are not studied (A11; pointers in section 12).
 
 ## 5. OrderPlacer.place() from submission on (orders/order_placer.py L1345-1763)
 STATUS: IN PROGRESS

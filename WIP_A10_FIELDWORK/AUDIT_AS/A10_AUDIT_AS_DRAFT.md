@@ -515,8 +515,7 @@ A09 AUDIT's readings of (b) and (c).
 - **Evidence:** P2-S042, P2-S065, P2-S066, P2-S134; P3A-S004 to P3A-S012 (cited); the lines above.
 - **Result and classification:** ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing
   and title (sent at successful dispatch, "ORDER PLACED"), as OP2 and M21 OP7 intend. ISSUE parts: (i) "Fill" for an unfilled
-  order, against the state; (ii) tick marks after SL and TGT before any protective order exists, against OP-NS1's deferral (the
-  body predates nothing in the code that would make them true at send time); (iii) "Smart TGT monitoring: ACTIVE" on configuration
+  order, against the state; (ii) tick marks after SL and TGT before any protective order exists, against OP-NS1's deferral; (iii) "Smart TGT monitoring: ACTIVE" on configuration
   alone, against AUD05 L695 and IA26 (the configuration-consumption side of `smart_tgt.enabled` is A10-AP-04, part AX, and the
   registration gate is A10-AP-34, part AL; here only the alert text is counted); (iv) the LIMIT log's `price` for a MARKET order
   (latent). Basis of "minor": alert and log texts change no admission decision, size, capital figure or stored status. KNOWN DEFECT

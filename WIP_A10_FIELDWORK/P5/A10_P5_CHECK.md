@@ -3,6 +3,7 @@
 Draft checked: /home/claude/a10_fieldwork/P5/A10_P5_BOUNDARY_CONFIG_CONCURRENCY_INHERITED_DRAFT.md
 Draft SHA-256 at start: 0e7e609ddb63d324966a3d3d7d0923418062e51154eb0c8ae69233830fb700db
 Check started: 09-Dec-2026 13:53 IST
+Check completed: 09-Dec-2026 14:06 IST (draft SHA-256 unchanged at completion)
 Baselines: legacy trading-system-prod-snapshot @ 970aabf3c78d777d9d34549e021f7c8e756c7bdb; algocore_system main @ ac941714a5b32bc8b991731e3c9097c69e6ce814 (both read-only, static reading only).
 
 ## A. Verdict table

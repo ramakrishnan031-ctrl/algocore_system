@@ -17,3 +17,6 @@ Specific checks:
    applicable. No reclassification anywhere.
 6. The direction section 5 leads: each answered where P5 says, or still open.
 7. The intent-source inventory: each cited source exists at the file:line given.
+8. Rama's decision of 09-Dec-2026 (plan section 3b): A05 IN-07; A04 CS-10, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07; A09 PD-05,
+   FL-09, FL-27 are "A11 pointers, explained": check that P5 records them as A11 pointers with their handoff point and no
+   substantive A11 study, and that their owner rows are quoted unchanged.

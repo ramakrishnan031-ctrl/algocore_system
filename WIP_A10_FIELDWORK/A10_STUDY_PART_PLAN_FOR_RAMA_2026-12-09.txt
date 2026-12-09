@@ -53,6 +53,11 @@ Round 3 (B): P3 and P5 start now with these call details excluded; Claude adds t
 P3 addendum, checked by a checker, before assembly. (Chosen by Rama in the Claude chat; ChatGPT had recommended (ii) and
 (B), shown to him for information.)
 
+3b. INHERITED ITEMS WHOSE OWNER ROWS NAME A10 FOR EXIT CODE — RAMA, 09-Dec-2026 13:52 IST: "A11 POINTERS, EXPLAINED"
+A05 IN-07; A04 CS-10, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07; A09 PD-05, FL-09, FL-27: owner rows unchanged; the STUDY
+records the handoff point and explains that this exit code is A11's under D-48 B2 and Q1 (b); the seven-call carve-out of
+section 3a is not extended to them. (ChatGPT's recommendation, read back to Rama and confirmed as written.)
+
 4. PARTS
 P1 Entry handoff and order construction
    The three entry routes into place() (caller side), what reaches place() (the A09 prices, quantity, strategy, IDs: consumed,

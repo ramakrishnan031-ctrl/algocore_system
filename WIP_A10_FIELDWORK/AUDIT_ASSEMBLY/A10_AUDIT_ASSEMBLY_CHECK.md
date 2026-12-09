@@ -2,7 +2,7 @@
 
 Checked files: AUDIT_ASSEMBLY/A10_AUDIT_2026-12-09.md and AUDIT_ASSEMBLY/evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md
 (assembler's final build 20:18 IST, 09-Dec-2026). Checker: a read-only helper different from the assembler and from every part writer
-and checker; the assembly was not edited. Check started 20:26 IST and finished 21:00 IST, 09-Dec-2026.
+and checker; the assembly was not edited. Check started 20:26 IST and finished 20:59 IST, 09-Dec-2026.
 Inputs read: the four briefs; the plan (Revision 3); the manifest (204 rows); the four drafts and their checks; the AUDIT and the
 evidence file in full where checked; the committed A10 STUDY and evidence files, the Decision Register, the registers and the A01,
 A03, A04, A05, A07 and A09 AUDITs at algocore_system `2a43913` (read only, `git status --short` empty); the legacy clone at

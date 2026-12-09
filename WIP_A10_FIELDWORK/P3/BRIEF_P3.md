@@ -34,7 +34,7 @@ Read first, as context only: P1 and P2 drafts and their CHECK files (P1/, P2/), 
 7. Correlation: how order events are matched to the trade/signal/reservation (order id, tag, trade_id, fill-map key);
    stability across retries and partial fills; what happens to an event with no matching entry.
 8. Output sections: 1 fill map and subscriptions; 2 partial fills; 3 status changes; 4 full fill; 5 protective-placement
-   handoff points; 6 B1 entry cancels; 7 OrderManager entry-lifecycle writes; 8 correlation and HELD call sites; 9 restart
+   handoff points; 6 B1 entry cancels; 7 OrderManager entry-lifecycle writes; 8 correlation and EXCLUDED call sites; 9 restart
    and recovery (entry side); 10 configuration keys read; 11 inherited items in scope (from direction Revision 1 section 5;
    see P1 draft section 7.3 for the 83 items outside P1); 12 UNKNOWNs and points for the AUDIT; 13 boundary pointers
    (A04, A09, A11, A12, A13).

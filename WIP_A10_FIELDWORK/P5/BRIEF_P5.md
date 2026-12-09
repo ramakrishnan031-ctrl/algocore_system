@@ -13,7 +13,7 @@ Read first: P1 and P2 drafts and CHECK files (P1/, P2/). P3 is written at the sa
    _cancel_oco_siblings; OrderManager.record_exits_verification and close_trade. For each: file, lines, caller(s), the
    A11 index item it serves, one line on what it does (from its name/docstring, labelled as such). The one-argument call
    at order_placer.py L3267 (P2-S079) is a pointer. The clamp_exit_into_band and fill-time calc_tgt_price calls are
-   HELD (boundary decision pending): list them with "HELD".
+   EXCLUDED from this round (plan section 3a): list them with "EXCLUDED (P3 carve-out addendum)" and nothing more.
 2. A12 handoff map: any square-off or reconciliation work in the A10 files (for example the timeout-recovery list read by
    orders/order_reconciler.py L4179; anything on the EOD/MIS path), pointers only.
 3. Configuration consumed by the A10 files: one consolidated table (key, file:line of each reader, code default or
@@ -26,7 +26,7 @@ Read first: P1 and P2 drafts and CHECK files (P1/, P2/). P3 is written at the sa
 5. Restart recovery (entry side): what is rebuilt at start (rehydrate_fill_map, main.py L3955; timeout-recovery list),
    from which rows, and what entry-stage state cannot be recovered; evidence absent.
 6. The complete inherited-item map: all 140 items of direction Revision 1 section 5, one row each: ID | owner topic |
-   A10 part that holds its A10 side (P1, P2, P3, P5, or "HELD") | statements already written (P1/P2 drafts and checks,
+   A10 part that holds its A10 side (P1, P2, P3, P5, or "P3 carve-out addendum") | statements already written (P1/P2 drafts and checks,
    including the checkers' mapping corrections) | for items in P5's own scope, the A10-side facts. Do not reclassify any
    item. Verify the total is 140 with no duplicates.
 7. The A10 leads of direction section 5: say where each is answered (part and statements) or that it remains open.

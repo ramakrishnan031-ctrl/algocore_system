@@ -298,7 +298,7 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   adapter chokepoint zerodha_adapter._snap_order_to_tick and the old IC8 _round_to_tick was removed. No rounding call exists between
   OP:905 and OP:1345 (the only _tick_for call is OP:3902, exit side). The constructor comment "None = no tick rounding" (OP:631-632)
   and set_instrument_cache's docstring "IC8 tick-size rounding" (OP:703) and main.py:3088 comment "IC8: tick rounding" remain;
-  in place() the instrument cache is used only for the sector lookup (4.6). The adapter snap is A04's.
+  in place() the instrument cache is used only for the sector lookup (4.8). The adapter snap is A04's.
 
 ### 4.3 Target fallback and FIX-136 R:R gate (OP:933-958)
 - P1-S052 FACT: If tgt_price is None, tgt_price = self._compute_tgt(side, entry_price, sl_price) = calc_tgt_price(side, entry, sl,
@@ -312,7 +312,7 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   yaml:659; schema default 1.0, config_loader:1808; constructor default 0.0, OP:592).
 - P1-S054 FACT: The R:R gate raises before create_trade and without calling _handle_placement_failure: no trade row, no reservation
   release by place(); the caller's generic Exception handler releases the reservation and marks the signal PLACEMENT_FAILED
-  (P1-S014). The gate uses entry_price after the FIX-025 adjustment and before the drift adjustment (4.9); it is not re-run after
+  (P1-S014). The gate uses entry_price after the FIX-025 adjustment and before the drift adjustment (4.14); it is not re-run after
   OP:1261. With entry_price == sl_price the gate is skipped (OP:938).
 
 ### 4.4 Protocol choice (OP:960-961) — pointer to P2 for the engine branch
@@ -333,7 +333,7 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   band price = signal_trigger_price if truthy and > 0 else entry_price; _band0 = get_price_band(band price, self._slippage_bands)
   (orders/slippage_recorder.py:76-92: "LO-HI" HI-exclusive or "N+" labels; None if no match or bands empty); (_tol_fraction,
   _tol_source) = resolve_slippage_fraction(cfg, symbol, strategy, _band0) (OP:983-991). Otherwise both stay None (OP:981-982).
-  Values are recorded on the trade row (4.7) and reused by the slippage guard (4.11).
+  Values are recorded on the trade row (4.7) and reused by the slippage guard (4.13).
 
 ### 4.7 create_trade (OP:993-1015) — P2 studies OrderManager internals
 - P1-S058 FACT: trade_id = self._om.create_trade(signal_id, symbol, direction, strategy, sector=self._resolve_trade_sector(symbol),
@@ -341,13 +341,11 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   reservation_id, mode=self._mode, tolerance_fraction_used=_tol_fraction, tolerance_source=_tol_source, sizing_breakdown,
   tgt_risk_reward_applied=tgt_risk_reward) (OP:996-1015). Call site facts from orders/order_manager.py:175-209: keyword-only;
   trade_id generated inside create_trade via new_trade_id() (OM:208), not in place() as OP4 says; INSERT with status 'PENDING_FILL',
-  entry_mode 'FULL', qty_filled 0 inside self._store.transaction(); returns a value used as trade_id (the visible tail reads
-  `return self.get_trade(trade_id)` at OM:703, whose enclosing method was not resolved in this part: P2 to confirm what create_trade
-  returns).
+  entry_mode 'FULL', qty_filled 0 inside self._store.transaction(); logs trade_created and returns the trade_id string (OM:263-270).
 - P1-S059 FACT: create_trade is not inside a try in place(). If it raises, no _handle_placement_failure runs, no trade row exists,
   and the exception reaches the caller, which releases the reservation and marks the signal PLACEMENT_FAILED (P1-S014).
 - P1-S060 FACT: Trade row values are frozen at this point: entry_target_price is the entry after FIX-025 adjustment but before the
-  drift adjustment (4.9); margin_reserved is computed on that entry (4.5). No later statement in OP:1016-1344 updates the trade
+  drift adjustment (4.14); margin_reserved is computed on that entry (4.5). No later statement in OP:1016-1344 updates the trade
   row's entry_target_price, sl_initial, tgt_initial or margin_reserved (only status updates via update_trade_status and
   _handle_placement_failure).
 

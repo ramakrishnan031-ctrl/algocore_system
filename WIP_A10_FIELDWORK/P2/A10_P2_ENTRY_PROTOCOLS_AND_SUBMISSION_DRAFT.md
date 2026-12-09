@@ -523,7 +523,108 @@ the call at :3267 (inside _place_co_tgt_exit, :3128) passes one argument, self._
 while the signature requires broker_order_ids and reason (:4576-4580). Not investigated further here (A11).
 
 ## 7. OrderManager writes (orders/order_manager.py)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+A03 owns the schema and StateStore; tables and columns are named only.
+
+P2-S080 FACT. OrderInsertSpec is a frozen dataclass with broker_order_id, leg, transaction_type, order_type, product,
+variety, qty_requested (no defaults) and price=0.0, trigger_price=0.0, leg_index=0 (order_manager.py:66-83).
+
+P2-S081 FACT. OrderManager.__init__(state_store, logger, bus=None) stores them and, if bus is not None, subscribes
+self._on_order_status_changed to OrderStatusChanged (order_manager.py:124-144). main.py:3046-3050 constructs it with
+bus=event_bus (A01 call site). The handler (:148-171) calls update_order_status for the broker-reported snapshot and
+swallows exceptions; it is the A04-fed orders-row status writer (P3 records the entry-side consequences).
+
+P2-S082 FACT. create_trade (order_manager.py:175-270) assigns trade_id = new_trade_id() ("trd_" + uuid4 hex,
+core/ids.py:55-57), takes now = now_ist().isoformat(), and in one self._store.transaction() executes one INSERT INTO
+trades with columns trade_id, signal_id, symbol, direction, strategy, sector, qty_planned, qty_filled (literal 0),
+entry_target_price, entry_actual_price (NULL), sl_initial, tgt_initial, margin_reserved, risk_amount, created_at,
+updated_at, status (literal 'PENDING_FILL'), entry_mode (literal 'FULL'), order_protocol, recovered_flag (literal 0),
+reservation_id, mode, tolerance_fraction_used, tolerance_source, nine sizing-audit columns from sizing_breakdown
+(tier_multiplier_mode ... actual_position_value_rs; NULL when absent), and tgt_risk_reward_applied (:208-262). It
+logs INFO "trade_created" (:263-269) and returns trade_id (:270). It performs no validation of its inputs and catches
+no exception (absent; :175-270): a DB error propagates to place() at :996, which has no handler around that call
+(P1 scope for the consequence).
+
+P2-S083 FACT. StateStore.transaction() issues BEGIN IMMEDIATE, yields a cursor, COMMITs on normal exit and ROLLBACKs
+on any exception; nested transactions are not supported (core/state_store.py:506-536; A03). Each OrderManager write
+method opens its own transaction (create_trade :211; insert_order :309; insert_orders_atomic :361;
+update_trade_status :711; link_signal_trade :720).
+
+P2-S084 FACT. insert_order (order_manager.py:289-337) inserts one orders row: order_id=broker_order_id, trade_id, leg,
+leg_index, transaction_type, order_type, product, variety, qty_requested, price (NULL unless > 0), trigger_price (NULL
+unless > 0), status literal 'PENDING', qty_filled 0, avg_fill_price NULL, placed_at=now, updated_at=now. It is not
+called on the entry route: its callers are order_placer.py:3965 (inside _emergency_market_exit, A11) and
+orders/order_reconciler.py:3095, :3339, :4584 (A12) (git grep, non-test). Pointer only.
+
+P2-S085 FACT. insert_orders_atomic(trade_id, order_specs) (order_manager.py:339-391): returns without writing if
+order_specs is empty (:358-359); otherwise takes one now and, inside one transaction, executes one INSERT INTO orders
+per spec with the same columns and literals as insert_order (status 'PENDING', qty_filled 0, avg_fill_price NULL,
+placed_at = updated_at = now; price / trigger_price NULL unless > 0) (:360-391). Any exception rolls back every row
+and propagates (docstring :347-349; StateStore behaviour P2-S083). No exception is caught in the method.
+
+P2-S086 FACT. _persist_entry_orders (order_placer.py:4637-4706) builds the specs: it raises RuntimeError("OrderPlacer
+requires product_resolver") if self._product_resolver is None (:4659-4660); product =
+self._product_resolver.resolve(intent) (:4661); co_variety = "co" if result.order_protocol == "CO_PLUS_TGT" else
+"regular" (:4662). If result.entry_broker_order_id is non-empty it appends OrderInsertSpec(broker_order_id=entry ID,
+leg="ENTRY", transaction_type=side, order_type="SL" if CO_PLUS_TGT else "LIMIT", product, variety=co_variety,
+qty_requested=qty) (:4666-4675); SL and TGT specs follow only for non-empty sl_/tgt_broker_order_id (:4680-4701;
+always empty at the baseline, P2-S063). It then calls self._om.insert_orders_atomic(trade_id, specs) (:4706). All
+exceptions propagate to place() (:4653-4654 docstring; no try in the body).
+
+P2-S087 FACT. Fields not passed by _persist_entry_orders: price and trigger_price (so both are stored NULL for the
+entry row, including the LIMIT price and the CO trigger) and leg_index (0) (:4667-4675 vs OrderInsertSpec defaults
+:81-83 and the NULL rule :387-388). The schema comments describe price as "LIMIT price; null for MARKET" and
+trigger_price as "SL/SL-M trigger" (core/schema.sql:331-332). INTERPRETATION: the entry orders row does not record the
+price sent to the broker.
+
+P2-S088 FACT. The entry orders row's order_type is derived from result.order_protocol only: "LIMIT" for LIMIT_TRIPLE
+(:4671). When place() was called with entry_order_type="MARKET" (the retest route; P1 scope), the broker order was
+placed as MARKET with price 0.0 (order_protocol_limit.py:210-216), but the row records order_type "LIMIT"
+(order_placer.py:4671). The leg is "ENTRY" for a CO entry too; the schema permits a "CO" leg value described as the
+"CO-bracket entry leg (order_protocol_co)" (core/schema.sql:320-322); _persist_entry_orders never writes "CO" (:4669).
+
+P2-S089 FACT. The product stored is self._product_resolver.resolve(intent) computed in OrderPlacer (:4661), not a
+value returned by the adapter. The adapter's PlacedOrder carries its own product field ("broker code e.g. MIS",
+broker/zerodha_adapter.py:149), which A10 does not read (the protocols return only broker_order_id and
+internal_order_id in EntryResult; P2-S030, P2-S042). The adapter-side intent handling (force_intraday_only coercion
+noted at zerodha_adapter.py:571-584) is A04's. INTERPRETATION: if the adapter resolved a different product from the
+one OrderPlacer resolves, the orders row would not reflect the broker product; whether that can happen is for A04 /
+the AUDIT. Runtime UNKNOWN / NOT ESTABLISHED.
+
+P2-S090 FACT. placed_at on the entry row is the time of the DB insert (now_ist() inside insert_orders_atomic,
+order_manager.py:360), taken after the broker call returned, not a broker timestamp (:4706 runs after :1345-1356).
+
+P2-S091 FACT. Write order on the entry route (direction question 22). Sequence: (1) trades row INSERT
+status 'PENDING_FILL' (order_placer.py:996; order_manager.py:236); (2) signals.trade_id UPDATE (:1028;
+order_manager.py:718-724); (3) trades status UPDATE 'PENDING' (non-fatal) (:1065); (4) broker submission
+(:1345-1356 -> protocol place_order); (5) orders row INSERT for the entry (:1525 -> :4706); (6) _fill_map insert and
+order_monitor.track (:1588-1621). No intent or "about to submit" record is written to the orders table before (4);
+the only durable pre-submission record is the trades row (status PENDING/PENDING_FILL) with qty_planned and
+entry_target_price and no broker order ID (order_manager.py:214-244 has no broker-ID column).
+
+P2-S092 FACT / INTERPRETATION. Code paths on which a broker order can exist without a local orders row (runtime
+occurrence UNKNOWN / NOT ESTABLISHED for each): (a) the window between (4) and (5) on every successful placement
+(INTERPRETATION: a crash or a fill in that window finds no orders row); (b) BrokerTimeoutError (P2-S052): no orders
+row is ever written by place(); recovery is queue-based (A12); (c) persist failure (P2-S058): the INSERT rolled back,
+the cancel is best effort; if it fails, the live order has no row (CRITICAL "CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED"
+logged); (d) an adapter that submitted an order but raised, or returned an empty broker_order_id (P2-S029/P2-S041),
+would leave an order without a row and without a cancel (adapter behaviour is A04's; whether it can occur is UNKNOWN /
+NOT ESTABLISHED); (e) a non-BrokerError raised after submission inside the adapter (P2-S054): no row, no cancel, no
+failure handling. Also: the orders row is keyed by broker order ID only; internal_order_id is not stored
+(order_manager.py:14-16, :305-306).
+
+P2-S093 FACT / INTERPRETATION. Code paths on which local state claims more than the broker has: (a) the trades row
+is 'PENDING' before submission (:1065), so a trade in 'PENDING' with no orders row is the normal state between (3)
+and (5), and remains if place() exits via a non-BrokerError exception (P2-S054); (b) after a successful cancel on the
+persist / registration / soft routes the trades row is FAILED but, on the registration and soft routes, the orders row
+inserted at (5) keeps status 'PENDING' unless another component updates it (P2-S071); (c) an orders row with status
+'PENDING' is written only after the adapter returned a non-empty broker_order_id (:4666), so A10 writes no orders row
+claiming submission without a broker call. Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
+
+P2-S094 FACT. A duplicate broker_order_id INSERT would violate the orders primary key (order_id TEXT PRIMARY KEY,
+core/schema.sql:313) and raise inside insert_orders_atomic, taking the persist-failure route including hard_kill
+(P2-S058). Whether the broker can return a duplicate ID is UNKNOWN / NOT ESTABLISHED.
 
 ## 8. Adapter contract and duplicate submission
 STATUS: IN PROGRESS

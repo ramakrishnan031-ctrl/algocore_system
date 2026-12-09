@@ -698,4 +698,62 @@ behaviour. Legacy paths are in trading-system-prod-snapshot at 970aabf; project 
   System Investigation Index L231). This part did not inventory them; P1-P3 cite individual tests where used.
 
 ## 9. UNKNOWNs and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE
+
+No ISSUE / MATCH classification is made here. "AUDIT POINT" lines describe a fact pattern to compare with intent in the AUDIT; the facts
+are at the cited statements.
+
+### 9.1 UNKNOWN / NOT ESTABLISHED
+- P5-S076 UNKNOWN / NOT ESTABLISHED: production-effective values of every configuration key in P5-S023 and whether production ran the
+  committed main.py wiring (P5-S027).
+- P5-S077 UNKNOWN / NOT ESTABLISHED: on which thread each live OrderFilled / OrderPartiallyTerminated / OrderStatusChanged publication
+  ran (A04 subject), and so whether the get-then-pop window of P5-S041 or the cleanup-versus-fill window of P5-S040 could ever be
+  entered; any runtime interleaving of the contexts of section 4.2 (P5-S044).
+- P5-S078 UNKNOWN / NOT ESTABLISHED: whether any restart occurred with an entry in the states of P5-S050 or with a working entry order,
+  and what other components did with such trades (P5-S053).
+- P5-S079 UNKNOWN / NOT ESTABLISHED: whether any CO_PLUS_TGT entry, any F&O instrument, or any symbol holding both MIS and CNC rows was
+  ever traded (A03 R-06, A04 MO-11 / PR-10, A05 IN-06 / IR-01 sides; P2-S116).
+- P5-S080 UNKNOWN / NOT ESTABLISHED: how long the synchronous protective work held the monitor's publishing thread at runtime (P5-S034).
+
+### 9.2 Points for the AUDIT (descriptions only)
+- P5-S081 AUDIT POINT (INTERPRETATION): the three protective-handoff sites have no else branch; a fill_entry.order_protocol other than
+  the two literals invokes no protection and writes no log at the handoff (P5-S003), while _FillEntry does not validate the field.
+- P5-S082 AUDIT POINT (INTERPRETATION): a failed record_entry_fill is logged and swallowed and the handoff still runs (P5-S002); the
+  handlers read no result from the protective methods (P5-S005); the partial-fill alert says "SL placed for <qty> shares" whatever the
+  protective outcome (P5-S004, P5-S074).
+- P5-S083 AUDIT POINT (INTERPRETATION): the "cannot double-process" text (OP:1806-1807) against the get-then-pop pattern of
+  _on_order_filled / _handle_entry_fill (P5-S041); the registration-failure cleanup and a concurrent fill share only the per-operation
+  lock (P5-S040; OP-EF2c/OP-EF2d call the races near-impossible / not production-reachable).
+- P5-S084 AUDIT POINT (INTERPRETATION): the timeout-recovery list is written by place() and read only by a reconciler prepass that
+  the committed main.py wiring never runs (P5-S014, P5-S015); the constructor comment says "order_reconciler polls these and resolves
+  them after 3 cycles (45s)" (OP:655-657) and the getter docstring names a "CHECK_UNKNOWN_IN_FLIGHT check" that the reconciler comment
+  says was replaced (order_reconciler.py:840-841). The list is also lost at a restart (P5-S048).
+- P5-S085 AUDIT POINT (INTERPRETATION): after a restart A10 does not rebuild ENTRY fill-map rows by design (OP:790-795), so a
+  post-restart entry fill or zero-fill status for a re-watched entry order gets no A10 handling (P5-S049); PENDING_FILL and
+  UNKNOWN_IN_FLIGHT trades are matched by no start-up query, and the orphaned-PENDING readers are detect-only or unwired (P5-S051).
+  Compare with OP-LM2, OP7, FIX-071's and the monitor docstrings' texts (P5-S073).
+- P5-S086 AUDIT POINT (INTERPRETATION): configuration wiring gap: seven OrderPlacer parameters not passed (four with keys, one of them
+  committed true and code-effective False); system.smart_tgt.enabled read only to word an alert; trigger_pct/step_pct read without
+  fallback after the handoff (P5-S023, P5-S026).
+- P5-S087 AUDIT POINT (INTERPRETATION): the BreakevenManager / trailing_sl_* guard cannot be satisfied on the baseline code and wiring
+  (P5-S024), while the strategy schema defines the four trailing_sl_* fields (strategies/schema.py:105-108).
+- P5-S088 AUDIT POINT (INTERPRETATION): intent texts that differ from the code met in this part: locked_decisions P11b "On partial fill at
+  timeout: force-exit the filled portion" (L325-332) against the partial-fill handlers, which place protection at the filled quantity
+  (P5-S001 (b), (c)); OP4 "trade_id assigned via core.ids.new_trade_id() inside place()" with an unused import (A01 M-44 row);
+  kill_switch.py L245's usage example naming a non-existent OrderPlacer.cancel_all_open (P5-S073); the EOD leg reserved in the fill map
+  while eod_squareoff does not populate it (P5-S017); the order monitor's two docstrings on orphaned PENDING trades (P5-S073);
+  module_21 OP5 "Pipeline (lock; ordered)" against a place() that holds no lock across its body (P5-S030, P5-S065).
+- P5-S089 AUDIT POINT (INTERPRETATION): the protective work and its A11 consequences (broker calls, retries, emergency exit, hard kill) run
+  synchronously inside the monitor's publish call (P5-S034), and a raising subscriber makes publish() raise EventDispatchError to the
+  monitor after all subscribers ran (P5-S033; A01 M-08 and A04 MO-26 sides, P3 for whether the handlers raise).
+
+### 9.3 Open points for Claude (boundary and assembly; not decided here)
+- P5-S090 OPEN QUESTION (boundary, for Claude / Rama): several approved owner fields name A10 for code that Q1 (b) places below the
+  handoff (A05 IN-07 "A10 (the consumer's code and its classification)"; A04 CS-10, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07; A09 PD-05,
+  FL-09, FL-27). This part records them as A11 pointers (P5-S056). Whether the STUDY should say how these owner fields are honoured
+  under Q1 (b) is not decided here.
+- P5-S091 OPEN QUESTION (assembly): section 7 lead 3 and the rows marked P3 / "P3 carve-out addendum" in section 6 depend on the P3
+  draft and the carve-out addendum, which this part did not read (written in the same round). The P3 statements should be added to
+  the section 6 rows at assembly.
+- P5-S092 OPEN QUESTION (assembly): P2 CHECK C4's four "possible further mappings" were taken up as follows: A03 P-06 -> P2/P3; A03
+  R-04 -> P3 (with P2-S081); A04 RL-16 -> P2 (P2-S051); A04 RD-01 -> already P1 (pointer kept). Claude to confirm at assembly.

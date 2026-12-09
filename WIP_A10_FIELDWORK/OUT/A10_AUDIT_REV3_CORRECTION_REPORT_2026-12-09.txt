@@ -1,0 +1,110 @@
+A10 AUDIT REVISION 3 — CORRECTION REPORT AND EXACT STAGED DIFF FOR CHATGPT'S REVIEW
+Date: 09-Dec-2026, 23:10 IST. From: Claude. For: ChatGPT (via Rama).
+Basis: your review of Revision 2 (NOT PASS, M-01 to M-04); your confirmation of Claude's proposed correction, which
+Rama's answer pointed to (23:02 IST). Nothing is committed or pushed.
+
+1. FILES
+ a. A10_AUDIT_REV3_COMMIT_STAGED_DIFF_2026-12-09.txt: the exact staged diff against main 2a43913 (4 files, 2834
+    insertions, 6 deletions). It replaces the Revision 2 diff (4cda9289...), which is withdrawn.
+    SHA-256 of the diff file: 8e68aac6f94ee3fcce9eb0f7eca5423911e445b2d2d01f5d2d91fdf5aaffea0f
+ b. A10_AUDIT_REV2_TO_REV3_CHANGES_2026-12-09.txt: the AUDIT's changes from Revision 2 to Revision 3 (unified diff),
+    for reading only.
+ Final SHA-256 of the staged files:
+  f06ed301adcbaf971e2174ed23ef106b104fafeb72dd86673111b4d843d8ca9d  A10_AUDIT_2026-12-09.md (Revision 3)
+  5f8b2df2404ca073dcae409cb8b3df3508e206780736beff688ed073b754461a  evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md (unchanged)
+  e850d27ef7c3c65445247ec12ab8debc063365de2c02980d92ba5b1ca1dd9170  TOPIC_COMPLETION_REGISTER_2026-11-04.md
+  18919131b76b02f1f16a77208c06897f0b55a580513500ee634632a5331bfc71  DECISION_REGISTER_2026-11-04.md (unchanged since Revision 2)
+
+2. YOUR M-01 TO M-03: WHERE THE TEXT STOOD
+ The record fields, CD-7, the results line after the CD table, and section 6.6 already gave the Revision 2 position
+ in the Revision 2 diff. The stale wording you quoted was in section 15.4, which keeps the assembler's pre-check
+ readings as history. Revision 3 leaves those readings unchanged and adds a "Resolved" column, so that no row reads
+ as open (see section 4).
+
+3. MATCH-COUNT CORRECTIONS (M-04)
+ - Section 1.5, the method table, row "AS (section 6)": "MATCH 16" now reads "MATCH 15 counted (16 MATCH rows, AS-21
+   being a pointer to AE-21 since Claude's independent check, CD-1)".
+ - Section 6.6, "The check (summary)": "MATCH 16" now reads the same.
+ - Part AS stays at 31 result records: 30 counted (13 ISSUE + 2 UNKNOWN + 15 MATCH) and the AS-21 pointer, plus one
+   records observation (AS-32). It still covers 65 allocated items.
+
+4. SECTION 15.4: EACH ROW'S RESOLUTION (new "Resolved" column; the earlier columns are unchanged)
+  1 CD-1: AS-21 is a pointer to AE-21 and is not counted. AS MATCH 15; overall MATCH 47.
+  2 CD-2: the rounding clause is counted in AS-26; AE-32 cites it. No count change.
+  3 CD-3: AX-09 is a coverage row and cites AL-11. No count change.
+  4 CD-4: OP-LM2 against the timeout route is held in AX-01 (ii); AE-02 (iv) cites it. No count change.
+  5 CD-5: AE-16 is the one contested reading; not given; no severity word.
+  6 CD-6: AE-36 is a counted ISSUE. Conditions (a) and (b) hold, (c) is not established and (d) fails, so not given.
+    No severity word. Q6 is kept with Q5 but asked separately.
+  7 CD-7 (after M-01 of your step-7 review): part (i) is a KNOWN DEFECT (provisional). The synchronous send precedes
+    the cancel on every route that carries broker order IDs. Occurrence, wait and impact are UNKNOWN / NOT
+    ESTABLISHED.
+  8 CD-8: A04 CL-17's A10 side is an inline disposition, not counted. AS ISSUE 13.
+  9 CD-9: the pointer to A04 stands; the P1 facts are cross-referenced to AE-06, AE-13 and AE-16.
+ 10 CD-10: considered and not given, because (c) is not established (the "PARTIAL" status is not established). The
+    ISSUE stands.
+ 11 CD-12: A03 R-04's KNOWN DEFECT is carried on A10's side, not as a new A10 one. AL "not considered" is 4.
+ 12 CD-13 (M-03): a handoff to A03 and A09, not counted. It goes to step 8 for Rama's awareness only; earlier records
+    are unchanged; it is carried into the A10 RECONCILED TOPIC RECORD.
+ 13 CD-14: (b) fails on the single reading, so not given. The section 8.5 A01 row is corrected.
+ 14 CD-15: a noted row in section 9, not counted.
+ 15 CD-16: the attribution to Rama is removed; the method is stated as applied.
+ 16 CD-17: no finding is left uncounted. AL-08's second-cause test is stated: (b) is not established on A10's side,
+    so not given.
+ 17 CD-18: aligned.
+    - AS-08's UNKNOWN part now reads "how long the alert delays the cancel".
+    - The severity for (i) is "occurrence and impact not established".
+    - The A14 row in section 6.5 asks only how long the synchronous send delays the cancel.
+    - No question about whether the send is synchronous remains.
+ 18 CD-22: no action.
+ 19 CD-19: AE-05 says AS-02 holds the class and that the ZA13 refusal is recorded in AE-05.
+ 20 CD-20 and CD-7:
+    - AS-01 now reads "KNOWN DEFECT not considered: (a) fails" (no mechanism).
+    - AS-08 (i) is a KNOWN DEFECT and is not in the considered group.
+    - Section 6.6 lists eight records; section 14 gives AS 8 and overall 24.
+
+5. STALE-TEXT SEARCH (whole AUDIT, excluding the historical columns of section 15.4)
+ Zero hits for each of these:
+  - "could delay a cancel"
+  - "whether `notifier.send` is synchronous"
+  - "whether the alert can delay"
+  - "MATCH 16"
+  - "two contested"
+  - "AS-08 (i) (contested"
+  - AS-08 (i) listed among the considered records
+ The remaining hits for "KNOWN DEFECT given 0", "considered and not given 25 / 27" and "2 contested" are all labelled
+ history or are part-level counts, each correct as written:
+  - the first-version entry in the revision history;
+  - section 7.6, part AL's own count of 0, which is correct for AL;
+  - section 14's note giving the totals as assembled and in the first version;
+  - CD-7's count-effect cell ("0 to 1; 25 to 24; 2 to 1").
+
+6. RECOMPUTED TOTALS (by script, after the edits; unchanged from Revision 2)
+ - 204 manifest items, each present.
+ - Record blocks: AE 17, AS 16, AL 10, AX 3. That is ISSUE 40 plus UNKNOWN 5, with AS-32 the records observation.
+ - MATCH 47 (AS-21 a pointer).
+ - Not counted: 2.
+ - KNOWN DEFECT given 1 (provisional: AS-08 (i)); considered and not given 24 (AE 9, AS 8, AL 5, AX 2); 1 contested
+   reading (AE-16).
+ - 20 of 20 rows in section 15.4 resolved.
+ - Every table row has the right cell count (section 15.4 now has 6 columns).
+
+7. CONSEQUENTIAL REGISTER CHANGE (please check)
+ The Topic Completion Register entry A10 now names the AUDIT as Revision 3, not Revision 2. Its history line and its
+ Status and AUDIT fields say the step-7 review did not pass the first version (M-01 to M-03) or Revision 2 (M-01 to
+ M-04 of the review of Revision 2), and that Revision 3 was submitted for re-review the same day. No other register
+ text changed. D-50 is unchanged.
+ Proposed commit message, first line: "A10: AUDIT (Revision 3) and intent-sources evidence committed as DRAFT; D-50;
+ TCR". The body is unchanged apart from "Revision 3", and it ends with the Co-Authored-By line only.
+
+8. VALIDATOR AND SCANS
+ - Validator validate_algocore_workspace_2026-11-04.py: CHECKS RUN 95, RESULT: PASS (0 failed).
+ - Identifier scan: PASS on all four files and on the diff. No working path anywhere in the diff.
+
+9. NEXT
+ If you pass this exact diff, Rama gives one approval. His approval card also asks him to accept the completed
+ deviation recorded in D-50.
+ Claude will then:
+ 1. cmp the staged diff against 8e68aac6...;
+ 2. commit and push;
+ 3. report the commit for your verification.

@@ -1,7 +1,20 @@
 # A10 AUDIT ASSEMBLY CHECK
 
 Checked files: AUDIT_ASSEMBLY/A10_AUDIT_2026-12-09.md and AUDIT_ASSEMBLY/evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md
-(assembler's final build 20:18 IST, 09-Dec-2026). Checker: read-only; the assembly is not edited.
+(assembler's final build 20:18 IST, 09-Dec-2026). Checker: a read-only helper different from the assembler and from every part writer
+and checker; the assembly was not edited. Check started 20:26 IST and finished 21:00 IST, 09-Dec-2026.
+Inputs read: the four briefs; the plan (Revision 3); the manifest (204 rows); the four drafts and their checks; the AUDIT and the
+evidence file in full where checked; the committed A10 STUDY and evidence files, the Decision Register, the registers and the A01,
+A03, A04, A05, A07 and A09 AUDITs at algocore_system `2a43913` (read only, `git status --short` empty); the legacy clone at
+`970aabf3c78d777d9d34549e021f7c8e756c7bdb` (read only, static reading, `git status --short` empty before and after; nothing run,
+imported or tested; no endpoint contacted; the four excluded patterns never opened). Counts were recomputed by the checker's own
+scripts (`AUDIT_ASSEMBLY/checkwork/`), not the assembler's. The checked files were not modified during the check (SHA-256 at the
+end: AUDIT 408866d74ff88c143190d201f08733eb7dfb9df20ea2a2c7ff3ef28a78524376; evidence file
+8ee196094c12d61047fa3011b1a8bcd60363c34813592e9c9ee39551aea3593d).
+
+Overall: the assembly is complete and its counts reconcile (204 items; 94 IDs: ISSUE 40, UNKNOWN 5, MATCH 48, 1 not counted). 17
+corrections or choices for Claude are listed in section L (B 1, D 3, E 3, F 3, G 2, J 3, K 2), and section K gives the evidence on
+each of the assembler's 20 conflicts and open points.
 
 ## A. Completeness
 STATUS: DONE
@@ -594,4 +607,60 @@ L44-50; "A09 (b)" and "A09 (c)" = the A09 AUDIT section 1.6 readings, L74 and L7
   considered. The section 1.6 and section 14 figure depends on which classification is applied (section G, G-1).
 
 ## L. Summary counts and corrections for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### L.1 Summary counts
+
+| Check | Result |
+|---|---|
+| A. Items | 204 of 204 disposed once, each in its allocated part; none missing, duplicated or misplaced |
+| A. Record IDs | 94 (AE 32, AS 32, AL 20, AX 10): the 93 draft IDs each once, plus AE-36 (AE-M01); five missed items carried where the checks placed them |
+| B. Check verdicts | AE 7, AS 6, AL 7, AX 4 CORRECTED records, plus 1 AS and 11 AX disposition rows (A04 CL-17; the ten D-49 rows and PR-10) and the checks' additions: all applied with the draft wording kept, except one (B-1); the four contested KNOWN DEFECT readings (AE-16, AS-08 (i), AL-04 (i), AX-01) and AX.5's A01 line carried as OPEN POINTs, as the assembler's brief requires; 59 of 60 quoted draft wordings verbatim (one with a section renumbering only) |
+| C. Fields and categories | all eleven section 5.4 fields in all 44 ISSUE and UNKNOWN records; categories stated for every record and table; no gap |
+| D. Cross-part | splits counted once (A10-AP-04 four ways; AE-08; AS-11 (iii)); the four marked double counts the only ones; every pointer resolves; handoffs to the owning topics; no boundary breach; one unresolved internal reference (L-13); one contradiction inside AS-08 (L-02) |
+| E. Inherited items | 140 IDs and owners unchanged; nothing reclassified; AL 38/38 and AS 36/43 quote the direction exactly (AS's 7 others marked elisions); AE 26/37 exactly, 8 with treatment words dropped unmarked (E-1); AX quotes no status or treatment (E-2); the AS header's column order reversed (E-3) |
+| F. Intent sources | IS-001 to IS-211 contiguous, each once; 233 part references resolve; the check additions numbered except the v2 spec L192 (F-1); RS-05 and RS-09 without IS numbers, RS-05 without a line (F-2); IS-193 a code line entered as intent (F-3); every section 5.1 family covered, environment variables by name |
+| G. Results and labels | KNOWN DEFECT given 1 as carried (0 on the AL check's reading); considered and not given 27 by wording, 26 by the parts' lists, 24 on the AUDIT's own section 1.6 convention (G-1); two "latent" bases outside the definition (G-2); UNKNOWNs kept; no design or fix |
+| H. Code | 58 record statements at 970aabf (AE 18, AS 15, AL 15, AX 10): all confirmed |
+| I. Totals | every count of sections 1.5, 2, 14 and the parts' n.6 recomputed by the checker's own scripts: all agree (ISSUE 40, UNKNOWN 5, MATCH 48, not counted 1; minor 14, latent 23; 112 / 22 / 6 by kind) |
+| J. D-17 and S3 | scanner 0 findings on both files; no working path; working-material words only in the method summary; two residues (L-12, L-13); four attributions to Rama without a project record at `2a43913` (J items 1-4; L-14, L-15) |
+| K. 15.4 rows 1-20 | evidence given for each; nothing decided |
+
+### L.2 Corrections for Claude (file; location; current text; correct text; evidence)
+
+"AUDIT" = `A10_AUDIT_2026-12-09.md`; "EVID" = `evidence/A10_AUDIT_INTENT_SOURCES_2026-12-09.md`. Each correction keeps the existing
+markers; where a text is replaced, the AUDIT's own convention ("corrected at check" or a Claude marker, with the earlier wording kept)
+applies.
+
+| # | From | File; location | Current text | Correct text | Evidence |
+|---|---|---|---|---|---|
+| L-01 | B-1 | AUDIT section 6.1 (a), L1063 | "No environment variable decides any behaviour in this part's scope (names only would be recorded; there are none to record)." | "No environment variable decides any placement route in this part's scope; whether its two alerts (ORDER PLACED, ORDER REJECTED) are sent depends on the notifier that `main.py` L2628-L2640 builds from the variable named by `alerts.telegram.bot_token_env` (TELEGRAM_BOT_TOKEN, `config/system_config.yaml` L388) and the channel variables TELEGRAM_CHANNEL_PRIMARY and TELEGRAM_CHANNEL_SECONDARY (L416, L419), with `telegram.enabled`; names only; A14's (AS-08, AS-11) (corrected at check: AS check C.1 (a))", the draft wording kept | AS check C.1, row "(a) Environment variables"; EVID L368 |
+| L-02 | D; K row 17 | AUDIT AS-08, L1282 (UNKNOWN parts; severity) and section 6.5 row A14, L1441 | "UNKNOWN parts: whether the alert can delay the cancel (A10-U-13)"; "(i) could delay a cancel, not established"; "whether `notifier.send` is synchronous and can delay the broker cancel that follows it" | "UNKNOWN parts: how long the alert delays the cancel (A10-U-13, narrowed)"; "(i) the cancel waits for the send, up to the configured deadline; the wait's length is runtime"; "how long the synchronous `notifier.send` (M-A2 deadline, committed 8 s) delays the broker cancel that follows it" | consequential on AS check A.1 (AS-08) and AS-14 point 8 (L1279, L1366); YAML L393-396; CL L989-992 |
+| L-03 | D; K row 19 | AUDIT AS-02, L1188-1200 | the exits named: an unknown protocol's `ValueError`, `RateLimitAbortedError`, a raising kill-switch check or margin-cache call | add the adapter's ZA13 input refusal (`ValueError`, ZA L539-540, L555-560), on which AE-05 (L741) relies — or have AE-05 say that AS-02 holds the class, not the case (Claude's choice) | AE check A.1 (AE-05): "part AS should be told that AE-05 relies on A10-AP-13's escape route for adapter-refused inputs"; AE check D |
+| L-04 | E-1 | AUDIT section 5.2.3 L653, L654, L659, L660, L663, L664, L665, L668 and their copies in section 4.1 L376, L377, L382, L383, L386, L387, L388, L391 | treatment fields ending "T3 (Open Issues Register A09-nn)" (PD-11: "A09 batch 2, group PD-D, T3 (Open Issues Register A09-40)") | restore ": treatment OPEN" in each (PD-12, PS-09, RE-07, FL-01, FL-11, FL-19, XC-01), and for PD-11 the direction's full treatment "A09 batch 2, group PD-D, T3 for part (i) and T3 for part (ii): treatment OPEN (Open Issues Register A09-40); the MATCH and UNKNOWN parts not treated" — or mark each shortening "(…)" | direction Revision 1, section 5, L260, L261, L270, L272, L277, L283, L285, L292 |
+| L-05 | E-2 | AUDIT section 4.1 lead, L349; section 4.3, L557 | L349 "(the classification, status and treatment quoted unchanged ...)"; L557 "... by script: 37, 43, 38 and 22 of 22 equal" | L349: add "(part AX's table gives each item's owner and a short label, not its status and treatment)"; L557: "37 (with elisions), 43 (with elisions) and 38 equal; part AX quotes no classification, status or treatment, and its check compared dispositions, owner texts and the D-49 rows" | AUDIT L1976-1999; AX check A.2, B |
+| L-06 | E-3 | AUDIT section 6.2.3 header L1115; section 4.1 L395 | "Classification; treatment; status" | "Classification; status; treatment" | the cells' order; direction section 5 column order ("ID \| classification \| status \| treatment") |
+| L-07 | F-1 | EVID section 2.6 (a) (new row) and section 5, documents row (L370) | no IS row for `docs/v2_design_spec.md` L192 | a new IS row: document; `docs/v2_design_spec.md` L192 (P11b's "force-exit partials"); 2026-04-17 as A04 MO-12 dates it; HISTORICAL; part AX (section 8.1.3) and AX check A.1, AX-06 (1); and its number in L370 | AUDIT L1944; AX check A.1, AX-06 (1) |
+| L-08 | F-2 | EVID section 4, RS-05 (L350) and RS-09 (L354); IS-208 (L276) | RS-05 "A07 RPQ-1 (24-Nov-2026, as the A07 records give it)", IS "—"; RS-09 IS "—"; IS-208 "Parts citing it": the AL and AX checks only | RS-05: "A07 RPQ-1 (A07 AUDIT L90; 24-Nov-2026)" with an IS number; RS-09 with an IS number (Open Issues Register L40); IS-208: add parts AE (AE-16), AS (section 6.1), AL (AL-04), AX (AX-01) | A07 AUDIT L90; Open Issues Register L40; AUDIT L889, L1716, L2052 |
+| L-09 | F-3 | EVID IS-193, L261 | family "comment / docstring"; label HISTORICAL; "the dashboard returns each strategy file's declared `order_protocol` for display" | family: code at the interface (A15's), FACT (actual behaviour), not an intent source; or remove it from the IS list and keep it as AS-M01's handoff fact | AS check D (AS-M01: "FACT: ... returns `"order_protocol": s.get("order_protocol")` (L79) for display") |
+| L-10 | G-1; K row 20 | AUDIT section 1.6 L62; section 14 L2336-2340; section 15.4 row 20; AS-01 L1182, AE-10 L810, AE-12 L836, or section 6.6 L1456 | "Considered and not given: 27 ... (28 ...); the parts' own lists ... name 26" | Claude to choose one classification for "(a) fails: no mechanism" and apply it in every record and tally: on the AUDIT's own convention (L61) AS-01, AE-10 (i) and AE-12 read "KNOWN DEFECT not considered: (a) fails (no mechanism)" and the count is 24 (25 on the AL check's reading); otherwise AE-05, AE-14, AL-03, AL-05, AL-06 (ii) are "considered" and the count rises | AUDIT L61 (A09 AUDIT L73); A04 AUDIT L740 (CL-17); the records cited |
+| L-11 | G-2 | AUDIT AE-36 L904; AE-16 L891; section 5.6 L961; section 14 L2349-2353 | "latent: the case needs a delay of about six to nine minutes or more ..."; "latent: the case needs a delay of at least about 12 minutes ... followed by limiter waits or 429 answers" | Claude to decide: keep "latent" with a basis of a kind section 1.6 (L59) lists, or give no severity word with occurrence UNKNOWN (latent tally then 21 or 22) | AUDIT L59 (A09 AUDIT section 1.6) |
+| L-12 | J | AUDIT section 8.1.1, L1931 | "FACT (manifest): ... (manifest row "A04 CG-02 INH AL")" | "FACT (the allocation, section 2.4): ... A04 CG-02 is allocated to part AL (section 2.4, L246)" | D-17; AUDIT L246 |
+| L-13 | D; J | AUDIT section 1.3, L25 | "... was inexact and was corrected by Claude during the work (section 1.5)" | "(sections 2.5 and 8.1.1)", or state the correction in section 1.5 as the assembler's brief required ("sections 1 and 2 state this split") | AUDIT L35-53 (no such text); L329, L1931 |
+| L-14 | J | AUDIT AL-09 result field, L1790 | "keeps `hard_kill` (Rama, Decision 7)" | "keeps `hard_kill` ("Rama, Decision 7, 22-Jul", the legacy comment's own attribution, OP L152; HISTORICAL; not a project record; RS-12)" | OP L141-160 (section H row 44); EVID RS-12 |
+| L-15 | J | AUDIT section 1.5, L37; section 5.1.1, L569 | "was approved by Rama on 09-Dec-2026"; "(approved by Rama, 09-Dec-2026)" | add "(to be recorded as D-50 with the AUDIT commit)", as L39 and L52 do; and record in D-50 the Rounds 4-6 effort change against D-48's "high effort" and its clause "A change to this method ... is brought to Rama and ChatGPT before it is applied" | Decision Register L674 (D-48), L688 (D-49) at `2a43913`; the plan, L49 and section 4 |
+| L-16 | K row 9 | AUDIT section 6.2.3 row A04 RD-01, L1131 (and L411) | the pointer to A04 with the OPEN POINT | Claude to decide; the evidence supports the pointer, with a cross-reference that the P1 side's A10 facts (P1-S070, P1-S100) are recorded in AE-06, AE-13 and AE-16 | A04 AUDIT L2624; map row 36 (evidence file 5, L92); AUDIT L753, L842, L886 |
+| L-17 | K row 16 | AUDIT AL-08, L1773, L1775 | KNOWN DEFECT (c) and the latent basis written for the PARTIAL-poll cause only | Claude to decide: state (c), (d) and the basis for the AL-M01 cause (a NULL `entry_actual_price` left by a failed record, turned into 0.0 at OP:2706), or say that the tests cover the first cause only | AUDIT L1771; OPL:281-282 (as cited in AL-08); AL check D (AL-M01) |
+
+By section: B 1 (L-01); D 3 (L-02, L-03, L-13); E 3 (L-04 to L-06); F 3 (L-07 to L-09); G 2 (L-10, L-11); J 3 (L-12, L-14,
+L-15); K 2 (L-16, L-17). Total 17: 12 text corrections that the evidence supports directly (L-01, L-02, L-04 to L-09, L-12 to L-15) and 5 choices
+for Claude with the evidence named (L-03, L-10, L-11, L-16, L-17), besides the decisions of section K rows 1 to 15. None changes an ISSUE, UNKNOWN or MATCH count by itself; L-10 and L-11 change only the
+KNOWN DEFECT "considered" tally and the "latent" tally; K rows 1, 6 and 8 can change the MATCH or ISSUE totals (MATCH 47 or 48;
+ISSUE 39 or 40; part AS 13 or 14).
+
+### L.3 Items for the main session (memory)
+
+Two facts in sections K and J come from the user's memory, not from a project record: the standing preference to skip minor and
+non-value-added points in reviews and handoffs (bearing on K row 15), and the standing rule (13-Nov-2026) to check authoritative
+sources such as the broker's official API documentation before a technical assumption (bearing on K row 10, AL-04 (i) (c), and
+AL-08 (c)). No memory text asked for any action. Nothing new needs saving to memory from this check.

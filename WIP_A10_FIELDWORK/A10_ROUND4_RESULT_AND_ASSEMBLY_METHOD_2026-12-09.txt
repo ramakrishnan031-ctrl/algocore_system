@@ -1,0 +1,38 @@
+A10 — ROUND 4 RESULT AND THE STUDY ASSEMBLY METHOD (for Rama and ChatGPT)
+Prepared by Claude: 09-Dec-2026, 14:07 IST. Nothing committed. No helper running.
+
+1. ALL FOUR PARTS WRITTEN AND CHECKED (plan Revision 2, sections 3, 3a, 3b)
+| Part | Statements | Confirmed | Corrected | Not supported | Out of scope | Missed items added |
+| P1 entry handoff and construction | 131 | 123 | 8 | 0 | 0 | 7 |
+| P2 entry protocols and submission | 144 | 140 | 4 | 0 | 0 | 7 |
+| P3 fill and entry lifecycle | 134 | 125 | 9 | 0 | 0 | 6 |
+| P3 carve-out addendum (Claude) | 21 | 20 | 1 | 0 | 0 | 1 |
+| P5 boundary, config, concurrency, inherited | 92 | 80 | 11 (+1 superseded by plan 3b) | 0 | 0 | 7 |
+Total: 522 statements; 488 confirmed, 33 corrected, 1 superseded; 28 missed items to add. The P3 checker confirmed the addendum
+stays inside the carve-out (plan 3a). The P5 checker passed the 140-row inherited map (7/9/10/40/12/12/7/4/39, no duplicates,
+nothing reclassified) and listed what the rows of the 11 plan-3b items still need at assembly (the A10 handoff point and the
+"A11's under D-48 B2 and Q1 (b)" explanation; the owner texts with their AUDIT lines).
+All files are on wip/a10-fieldwork (P1/, P2/, P3/, P5/: draft, check, briefs, logs; last backup 14:06 IST).
+Further code facts from Round 4 (STUDY facts, not findings): the live order monitor never reports EXPIRED; an exception in an A10
+fill handler escapes the monitor's poll for fill events but is swallowed for status events; after a restart, re-watched entry
+orders can still be cancelled by the monitor while A10 drops the resulting events (no release, no trade-status write); a 0.0 fill
+price can reach the fill-time target calculation unchecked.
+
+2. NEXT STEP: ASSEMBLY OF THE A10 STUDY AND ITS EVIDENCE FILES — METHOD QUESTION (OPEN FOR RAMA; ChatGPT's view requested)
+The A10 STUDY (A10_STUDY_2026-12-09.md) and its evidence files (one per part, the check governing where it corrects or adds,
+plus a prior-topic handoffs file with the 140-item map and a source-file inventory, as for A09) must be assembled from the
+checked parts. D-48 says: "Claude assembles, validates and owns the complete STUDY."
+Options (no option preselected):
+ (a) As D-48 is written: Claude assembles the evidence files and the STUDY itself and checks them; no helper.
+ (b) As A09's D-45: one read-only helper assembles from the checked parts, a second read-only helper checks the assembly
+     against the parts, the checks and the code, then Claude checks the result independently, applies the corrections and
+     stays accountable. This is a change to D-48's method, so it needs ChatGPT's review and Rama's approval, and would be
+     recorded (with Q1 (b), plan 3a and plan 3b) in the Decision Register with the STUDY commit.
+Claude's view (for Rama to weigh, not an answer): about 520 statements and 28 additions across four parts make the assembly long;
+under (a) it runs in this chat, which is already long (a new chat may be needed mid-way); under (b) the two helpers carry the
+bulk and Claude keeps its own check independent, as for A09. Model for any helper: Claude Opus 5.5, high (D-48).
+
+3. AFTER ASSEMBLY (Document 04, section 4, step 5)
+STUDY + evidence to ChatGPT for review (files sent as one combined .txt); after PASS, the STUDY commit (DRAFT) with the Topic
+Completion Register update and the Decision Register entry for Q1 (b), plan 3a and plan 3b (and the assembly method if (b)),
+on Rama's one approval; then ChatGPT's Sources refresh (A10_STUDY_AND_EVIDENCE_AT_<sha>.txt replacing the A09 one).

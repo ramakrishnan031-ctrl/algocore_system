@@ -1,5 +1,5 @@
 # A10 AUDIT — PART AE (ENTRY HANDOFF AND ORDER CONSTRUCTION) — WRITER DRAFT
-Prepared by the AUDIT AE writer helper, 09-Dec-2026 (IST; started 17:11 IST). Baseline: legacy `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (read only); algocore_system `main` at `2a4391357ff594a36077670da774dae2d0ade8be` (read only).
+Prepared by the AUDIT AE writer helper, 09-Dec-2026 (IST; started 17:11 IST; completed 09-Dec-2026 17:34 IST). Baseline: legacy `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (read only); algocore_system `main` at `2a4391357ff594a36077670da774dae2d0ade8be` (read only).
 Scope: STUDY section 3 (evidence file 1, part P1). Allocated items: 52 (10 AUDIT points, 5 UNKNOWNs, 37 inherited items).
 No result here is approved; KNOWN DEFECT labels, where considered, are provisional; nothing is decided for Rama.
 
@@ -387,7 +387,7 @@ No handoff to A11, A12 or A13: the pre-submission range reaches no protective-le
 - Whether the legacy process restarted each trading day (A01's), which decides whether the sector counters' "this session" holds (AE-10).
 - **Records observation (not counted; changes no record):** the project's copy of existing technical record 02, entry `orders.order_placer` (`doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md` L1884 onward), lists the liquidity check among `place()`'s "last-mile gates" without its code-effective disabled state (AE-12), and gives the validator's boot caller as `main.py:3231` where the call is at L3216-3228 (P1-S030); the rest of the entry used here (the gate order, "raises after cleanup") agrees with the code.
 - **Open points for Claude:** (1) AE-12 holds A10's side of A02 K-08, K-29, A07 XS-21 and A09 XC-01 and overlaps A10-AP-04 (part AX): the assembly should count the wiring finding once and keep the inherited items' dispositions here; (2) AE-16 is a finding outside the STUDY's points, found while auditing A01 B-36's call site; B-36 is disposed by AE-16 (its MATCH part), not by a MATCH row; (3) AE-16's contested KNOWN DEFECT reading; (4) AE-08 records the OrderManager method facts of `update_order_status` and `record_entry_fill` because A10-AP-09 is allocated here, while their callers and A10-AP-35 and A10-AP-36 are part AL's: part AL should cite AE-08, not re-count; (5) AE-05 covers both parts of A10-AP-06 (`place()` and the protocols); part AS should not dispose of P2-S136 again; (6) AE-11 (ii) depends on part AL's account of the fill-time target (carve-out) for what the gate protects.
-- **Clone checks after the work** (09-Dec-2026; FACT): recorded at the final save in the progress log line; both clones unchanged (see the hand-back).
+- **Clone checks after the work** (09-Dec-2026 17:34 IST; FACT): legacy clone `git rev-parse HEAD` = `970aabf3c78d777d9d34549e021f7c8e756c7bdb`, `git status --short` printed nothing; algocore_system `git rev-parse HEAD` = `2a4391357ff594a36077670da774dae2d0ade8be`, `git status --short` printed nothing. Nothing in either clone was written, run, imported or tested; no endpoint was contacted.
 
 ## AE.8 Draft questions about intent for Rama (plain wording; not asked here)
 

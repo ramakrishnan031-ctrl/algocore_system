@@ -3,3 +3,4 @@
 - 2026-12-09 09:50 IST: part plan Revision 1 after ChatGPT review (Q1 options a-d; call-direction correction).
 - 2026-12-09 09:58 IST: Rama confirmed Q1 (b) at read-back; plan Revision 2 being written.
 - 2026-12-09 11:16 IST: Rama approved plan Rev 2 and Round 1; briefs written; P1/P2 writers starting.
+- 2026-12-09 12:22 IST: Round 1 writers stopped with nothing saved; save rule tightened (skeleton first; save every <=15 min); writers restarted.

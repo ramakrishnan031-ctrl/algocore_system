@@ -67,7 +67,12 @@ algocore_system project. Claude (the lead) assembles and checks your output; you
   It must print "SAVED AND VERIFIED". If it prints FAIL (for example an identifier finding), fix your file and rerun;
   never bypass it, never edit the scanner or its allowlist. Your task is not complete until your final save prints
   SAVED AND VERIFIED.
-- If resumed, first read your PROGRESS_LOG.md and your saved files, and continue from the last saved section.
+- FIRST ACTION (before any deep reading): create your draft file with every section heading and the line
+  "STATUS: IN PROGRESS" under each, append a log line and run the backup. Then save, log and back up after EVERY
+  sub-section, and in any case at least every 15 minutes of work, even if a section is unfinished (mark it
+  "IN PROGRESS, continues at <file:line>"). Never hold more than 15 minutes of work unsaved. (Added 09-Dec-2026 after
+  the first Round 1 helpers stopped after an hour with nothing saved.)
+- If resumed, first read your PROGRESS_LOG.md and your saved files, and continue from the last saved point.
 
 ## Hand-back
 End with a short summary: files written, sections done, statement count, open points for Claude, and the last

@@ -512,7 +512,7 @@ values are UNKNOWN / NOT ESTABLISHED for every key. A02 owns the definitions; th
 
 ### 6.1 system_config.yaml keys reaching OrderPlacer (via main.py:3061-3087)
 - P1-S087 FACT: entry_gate.slippage_buffer | main.py:3074 -> OP:630, used OP:910/913 | constructor 2.0 (OP:579) | required, no
-  default (core/config_loader.py:1803) | 2.0 (yaml:648).
+  default (core/config_loader.py:1803) | 2.0 (yaml:649).
 - P1-S088 FACT: entry_gate.max_entry_slippage_pct | main.py:3075 -> OP:670, used OP:1119, 1124-1128 | 1.0 (OP:586) | 1.0
   (config_loader:1804) | 1.0 (yaml:655).
 - P1-S089 FACT: entry_gate.min_effective_rr | main.py:3083 -> OP:685, used OP:938-945 | 0.0 (OP:592) | 1.0 (config_loader:1808)
@@ -522,7 +522,7 @@ values are UNKNOWN / NOT ESTABLISHED for every key. A02 owns the definitions; th
   0.22 (OP:264, resolve only), also_apply_pct_check True (OP:387); other sub-keys read without fallback (OP:349, 352, 354, 356,
   360, 361) | schema (config_loader:1765-1775): enabled False, mode "sl_fraction" (validated to sl_fraction|flat_tiers|pct,
   config_loader:1778-1784), max_slippage_fraction 0.22, absolute_cap_rs 5.0, tiers [], default_max_slippage_rs 2.0,
-  also_apply_pct_check True, hard_max_slippage_rs 10.0 | committed (yaml:663-710): enabled true, mode sl_fraction,
+  also_apply_pct_check True, hard_max_slippage_rs 10.0 | committed (yaml:668-706): enabled true, mode sl_fraction,
   max_slippage_fraction 0.22, absolute_cap_rs 5.00, hard_max_slippage_rs 10.0, also_apply_pct_check true,
   default_max_slippage_rs 2.00, four tiers (100/1.00, 200/1.25, 500/2.00, 999999/3.00), overrides.enabled true with by_price_band,
   by_strategy and by_symbol all {} (empty).

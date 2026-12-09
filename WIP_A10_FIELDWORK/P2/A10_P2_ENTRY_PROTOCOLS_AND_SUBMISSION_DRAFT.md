@@ -627,7 +627,87 @@ core/schema.sql:313) and raise inside insert_orders_atomic, taking the persist-f
 (P2-S058). Whether the broker can return a duplicate ID is UNKNOWN / NOT ESTABLISHED.
 
 ## 8. Adapter contract and duplicate submission
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Entry submission call sites (A04 owns broker/zerodha_adapter.py; cited by signature, docstring and raised exceptions):
+P2-S095 FACT. The place_order calls in the A10 files are: order_protocol_co.py:123 (CO entry, execute), :200
+(place_exits, A11); order_protocol_limit.py:211 (LIMIT entry, execute), :382 and :466 (place_exits, A11), :580
+(place_tgt_only, A11); order_placer.py:3929 (grep "place_order(" over orders/order_placer.py, order_manager.py,
+full_entry_engine.py, entry_engine.py and the two protocol files). The call at order_placer.py:3929 is inside
+_emergency_market_exit (method starts :3860) and places a closing order with tag truncate_tag_for_broker(f"EXIT_{trade_id}")
+(:3936): exit-only, pointer to A11. The entry submissions are therefore exactly two: order_protocol_co.py:123 and
+order_protocol_limit.py:211.
+
+P2-S096 FACT. Adapter signature: place_order(self, symbol: str, side: str, qty: int, price: float, order_type: str,
+intent: str, tag: Optional[str] = None, trigger_price: float = 0.0, variety: str = "regular",
+market_protection: Optional[float] = None) -> PlacedOrder (broker/zerodha_adapter.py:494-506). Docstring: "Validates
+inputs, acquires rate limit token, resolves product code, registers with state machine, calls kite, transitions state"
+(:510-511); price "> 0 for LIMIT/SL; may be 0 for MARKET" (:517); trigger_price "required > 0 for SL/SL-M" (:521);
+variety "default "regular"; "co" for CO orders" (:522); market_protection None omits the field (:523-534). Returns
+"PlacedOrder with internal_order_id and broker_order_id" (:536-537). Raises ValueError (invalid inputs, ZA13),
+ProductNotSupportedError (ZA4), BrokerAuthError and BrokerTimeoutError (ZA5), OrderRejectedError ("kite rejected the
+order", ZA5), BrokerError ("any other kite error", ZA5) (:539-545). PlacedOrder fields: internal_order_id ("ord_<hex32>"),
+broker_order_id, symbol, side, qty, price, order_type, product, status ("SUBMITTED" | "PENDING" (paper)), ts,
+trigger_price, variety (zerodha_adapter.py:141-153).
+
+P2-S097 FACT. Arguments A10 passes, by call: CO entry — symbol, side, qty, price=entry_price, order_type="SL",
+intent, tag=trade_id[:16], trigger_price=sl_price, variety="co" (P2-S027). LIMIT entry — symbol, side, qty,
+price=entry_price (0.0 for MARKET), order_type=entry_order_type ("LIMIT" default, "MARKET" on the retest route), intent,
+tag=trade_id[:16]; trigger_price, variety and market_protection omitted (P2-S039). A10 applies no rounding or tick snap
+to any price before the call (comment order_placer.py:928-931: "the adapter is now the sole snap point"); the snap is
+A04's (A04 OA-37 at the interface; A09 PD-13).
+
+P2-S098 FACT. Return contract A10 relies on: only PlacedOrder.broker_order_id (truthiness checked; copied to
+EntryResult.entry_broker_order_id) and PlacedOrder.internal_order_id (copied without check to entry_internal_id)
+(order_protocol_co.py:138, :158, :161; order_protocol_limit.py:224, :241, :244). PlacedOrder.price, trigger_price,
+product, status, variety and ts are not read by A10 (absent reads in the protocols and in place()). A non-empty but
+meaningless broker_order_id string would pass the check (A04 OA-17 records the adapter's str() of the order id; A04's).
+
+P2-S099 FACT. Exception contract A10 relies on: the protocols re-raise BrokerError unchanged and let every other
+exception through (P2-S028, P2-S041); place() distinguishes OrderRejectedError with context["kite_status_code"] == 16388,
+BrokerRateLimit429Error, BrokerTimeoutError and other BrokerError (P2-S050 to P2-S053). The ZA6 docstring lists
+kite_status_code among the OrderRejectedError context keys (zerodha_adapter.py:20-21); the value is set from the SDK
+exception's code attribute (zerodha_adapter.py:316; A04's implementation). Whether that attribute ever carries 16388 is
+the subject of A04 OA-04 (inherited; P2-S050). OPEN QUESTION (A10 side of OA-04): whether the 16388 branches at
+order_placer.py:1361 and :1378 are reachable at runtime; UNKNOWN / NOT ESTABLISHED from static evidence in A10's files.
+
+P2-S100 FACT. BrokerTimeoutError's own docstring says "Caller should apply the G7 backoff sequence (1s / 5s / 30s /
+soft_kill)" (core/exceptions.py:215-221); place() instead marks the trade UNKNOWN_IN_FLIGHT and re-raises with no retry
+or backoff (P2-S052). Intent text vs code; for the AUDIT (A04 RL-01 is the inherited item on the G7 ladder).
+
+Duplicate submission (direction question 14):
+P2-S101 FACT. A10 code paths that call the adapter's place_order a second time for the same trade_id within one
+place() call: (a) the FIX-072 16388 retry (one extra execute; order_placer.py:1361-1377); (b) the BL-19 429 retries (up
+to max_placer_retries extra executes; :1403-1432). Each re-execution calls the protocol execute again with the same
+arguments and therefore the same broker tag trade_id[:16] (P2-S049). No other path in place() re-invokes the engine:
+BrokerTimeoutError, other OrderRejectedError and other BrokerError are single attempt (:1397-1402, :1433-1475).
+
+P2-S102 FACT / INTERPRETATION. Duplicate-safety of (a) and (b) rests on the premise that the previous attempt created
+no broker order: for (a) the broker rejected it (16388 classified as a rejection, OrderRejectedError); for (b) the
+docstring states "a 429 raises pre-placement, so a re-executed ENTRY-only protocol places nothing twice"
+(order_placer.py:108-113), and BrokerRateLimit429Error's docstring says "we DID reach the broker and got a 429 back"
+(core/exceptions.py:263-268). A10 performs no broker-side check (no order lookup by tag) before a retry (absent;
+:1319-1432) and the adapter docstring states no idempotency or tag de-duplication for place_order (zerodha_adapter.py:507-545).
+Whether a broker 429 or 16388 can accompany an accepted order is broker behaviour: UNKNOWN / NOT ESTABLISHED.
+
+P2-S103 FACT. The broker tag is the first 16 characters of the trade_id ("trd_" + 12 hex characters) (core/ids.py:55-57,
+:104-124). The core/ids.py docstring states "Internal deduplication still uses the full trade_id" (:111-112). A10's
+entry route does not use the tag for any de-duplication (no read of the tag in place() or the protocols). INTERPRETATION:
+the tag is a traceability aid only on the A10 side.
+
+P2-S104 FACT. Across place() calls: place() creates a new trade_id for every call (order_manager.py:208), so A10 has no
+mechanism of its own that would recognise a second place() call for the same signal_id as a duplicate (no signal_id
+check against existing trades in :871-1763 — P1 records the pre-submission checks; the A06/A07 callers own signal-level
+de-duplication). The FIX-069 re-queue that re-runs a signal after a client-side limit is A06's (A06 PQ-04, EV-05; A07
+RP-01; inherited). Runtime occurrence of duplicate entries: UNKNOWN / NOT ESTABLISHED.
+
+P2-S105 FACT. After BrokerTimeoutError the trade is queued for the reconciler and place() re-raises (P2-S052); A10 does
+not resubmit. Whether any later component resubmits an entry for that trade or signal is outside A10's files (A06 / A12;
+A04 CS-08 records that main.py builds the reconciler without the order placer; inherited). Runtime: UNKNOWN / NOT
+ESTABLISHED.
+
+P2-S106 FACT. Kill-switch interaction with retries: the pre-submit kill-switch check runs at the top of every loop
+iteration (P2-S048), so a kill activated during a 429 or 16388 retry stops the next submission.
 
 ## 9. Configuration keys read in scope
 STATUS: IN PROGRESS

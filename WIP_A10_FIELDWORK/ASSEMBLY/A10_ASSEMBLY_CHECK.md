@@ -160,8 +160,28 @@ Owner texts (section C); script/grep of the Open Issues Register for section 3.
   A03-51 L734, A04-34 L2051, A08-36 L4300 (summary rows and Owner fields as quoted). A03-51 and A08-36: see H.
 - No change to prior ownership, classification, status or treatment found anywhere in evidence 5.
 
-## F3. Evidence file 6 (source-file inventory)
-STATUS: IN PROGRESS
+## F3. Evidence file 6 (the source-file inventory)
+STATUS: DONE
+
+Method: script (checkwork/inv.py, python3 -I -B). The tracked-file list of the baseline was taken with `git ls-tree -r
+--name-only 970aabf` in the read-only clone (security exclusions applied; nothing opened beyond blob byte/newline counts via
+`git show 970aabf:<path>`). A file counts as cited when its full path, or its basename where unique in the tree, occurs in the
+STUDY or in evidence files 1-5; part references were resolved the same way against each part's draft and check.
+
+- Inventory entries: 88 (6 A10 index paths + 82 others), as INV-S03 states.
+- Every path is an exact tracked path at 970aabf: 88/88. Line counts (newline count = `wc -l`) match for 88/88; byte counts
+  match for 88/88. The six A10 paths agree with the part plan section 1 (4706, 769, 255, 622, 119, 236).
+- Every legacy file cited in the STUDY and evidence files 1-5 is listed, with one exception that is not a source citation:
+  `sr_detector/detector.py` occurs only inside a verbatim Open Issues Register Owner field quoted in evidence 5 (A08-19, L348).
+  Acceptable as is; Claude may add a sentence to INV-S04 if wanted.
+- No inventory entry is uncited by its convention ("draft or check names the file"); every listed part reference resolves
+  (0 failures). One presentation point: `AGENTS.md` (listed "P1") is named by no P1 draft statement; it appears only in the P1
+  CHECK's security line ("met during reading ... not as instructions") and in the STUDY's security sentence (section 1, L81).
+  It is therefore presented in the INV-S02 table as a cited source although no statement cites it (finding F3-1, minor).
+- INV-S04's notes (two `locked_decisions.yaml` files; untracked `data_store/mis_blocklist.json`; the strategy glob) verified:
+  both locked_decisions.yaml paths exist in the tree; data_store/mis_blocklist.json is not tracked.
+- Counts: 88 checked; 0 path errors; 0 line-count errors; 0 byte errors; 0 unresolved part references; 1 cited name not listed
+  (quoted register text only); 1 listed file not cited by any statement (AGENTS.md).
 
 ## G. Summary counts and corrections for Claude
 STATUS: IN PROGRESS

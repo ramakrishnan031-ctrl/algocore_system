@@ -178,7 +178,89 @@ and broker reconciliation, residual positions, next-session handoff). Nothing be
   rejects new entries after the cut-off; it does not square off anything.
 
 ## 3. Configuration consumed by the A10 files
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Consumer side only (A02 owns definitions). Committed value, code-effective value and production-effective value are kept apart;
+every production-effective value is UNKNOWN / NOT ESTABLISHED (no VM evidence read). Sources: P1 section 6 (P1-S087 to P1-S099) with
+P1 CHECK corrections (S091), P2 section 9 (P2-S107 to P2-S112) with P2 CHECK corrections (S108), plus this part's own read of
+orders/order_manager.py, orders/entry_engine.py, orders/full_entry_engine.py, orders/order_protocol_co.py and
+orders/order_protocol_limit.py. Abbreviations: yaml = config/system_config.yaml; CL = core/config_loader.py; BL = config/broker_limits.yaml.
+
+- P5-S023 FACT (consolidated table; columns: key | A10 reader (file:line) | A10 code default / fallback | schema default (CL) |
+  committed value | main.py passes it? | statements):
+  | entry_gate.slippage_buffer | OP:630, used OP:910/913 | 2.0 (OP:579) | required, none (CL:1803) | 2.0 (yaml:649) | yes,
+    main.py:3074 | P1-S087 |
+  | entry_gate.max_entry_slippage_pct | OP:670, used OP:388, 1119, 1124-1128 | 1.0 (OP:586) | 1.0 (CL:1804) | 1.0 (yaml:655) | yes,
+    main.py:3075 | P1-S088 |
+  | entry_gate.min_effective_rr | OP:685, used OP:938-945 | 0.0 (OP:592) | 1.0 (CL:1808) | 1.0 (yaml:659) | yes, main.py:3083 |
+    P1-S089 |
+  | entry_gate.slippage_control.* (enabled, mode, max_slippage_fraction, absolute_cap_rs, tiers, default_max_slippage_rs,
+    also_apply_pct_check, hard_max_slippage_rs, overrides.*) | OP:673-677, 983-991, 1112-1121, 264-265, 345-361, 387 | object None ->
+    legacy flat % guard; getattr fallbacks enabled False, mode "sl_fraction"/"", max_slippage_fraction 0.22, tiers [], overrides None,
+    also_apply_pct_check True; other sub-keys read without fallback | CL:1765-1784 (enabled False, mode "sl_fraction", 0.22, 5.0, [],
+    2.0, True, 10.0) | yaml:668-706 (enabled true, sl_fraction, 0.22, 5.00, 10.0, true, 2.00, four tiers, override maps all {}) | yes,
+    main.py:3076 | P1-S090 |
+  | slippage_bands | OP:680, used OP:989 | [] (OP:680) | default_factory = the six committed labels (CL:2027-2029; P1 CHECK S091) |
+    six labels (yaml:712-718) | yes, main.py:3077 | P1-S091 |
+  | broker_limits rate_limit_backoff.max_placer_retries | OP:626-628, used OP:1316 | RateLimitBackoffConfig() if None | 3, validator
+    >= 0 (CL:2205, 2226-2233) | 3 (BL:38) | yes, main.py:3073 | P1-S092, P2-S107 |
+  | risk.sector_unknown_alert_pct | OP:640, used OP:740 | 0.20 (OP:595) | 0.20 (CL:816; validator CL:876-880) | 0.20 (yaml:323) | yes,
+    main.py:3086 | P1-S093 |
+  | system.smart_tgt.enabled | OP:1746-1750 (alert wording only, getattr fallback False); OP:2204-2208 tests only that the config
+    object is not None, not .enabled | none for the object (None, OP:576) | required, none (CL:1687) | true (yaml:642) | yes, main.py:3072
+    (whole smart_tgt object) | P2-S108 (as corrected), P1-S095 |
+  | system.smart_tgt.trigger_pct / step_pct | OP:2230-2231 (SmartTgtManager.register_trade arguments, after the protective handoff;
+    A11 subject) | none (attribute read without fallback) | required, validator 0 < v < 1 (CL:1688-1689, 1693-1700) | 0.005 / 0.003
+    (yaml:643-644) | yes, inside the smart_tgt object | this part |
+  | system.capital.sl_limit_offset_pct | LIM:157 (constructor; stored LIM:167; exit legs only, A11) | DEFAULT_SL_LIMIT_OFFSET_PCT 0.005
+    (orders/price_math.py:159) | 0.005, validator 0 <= v < 0.10 (CL:346, 357-362) | 0.005 (yaml:204) | yes, main.py:3021 (also to
+    CncGttPlacer as gtt_tgt_limit_offset_pct, main.py:3030) | P2-S109 |
+  | system.capital.emergency_exit_buffer_pct | OP:624, used OP:3905 (_emergency_market_exit, A11) | EMERGENCY_EXIT_BUFFER_PCT 0.01
+    (price_math.py:124) | 0.01, validator (CL:351, 374-379) | 0.01 (yaml:206) | yes, main.py:3084 | P1-S095 |
+  | system.mis_filter.ttl_days | not read by A10 code; used to build the MisLearnedBlocklist passed as mis_blocklist (main.py:3055-3059,
+    3085) | n/a (OP: mis_blocklist None = inert) | 1, validator >= 1 (CL:443-449) | 1 (yaml:181) | yes (indirectly) | P1-S095, P2-M05 |
+  | system.capital.gtt_sl_limit_offset_pct; system.delivery_enabled | not read by A10 code; passed to CncGttPlacer, which is passed into
+    FullEntryEngine (main.py:3027-3045) and used only by place_deferred_exits' DELIVERY branch (FEE:150-175, A11) | n/a | 0.03 (CL:350);
+    False (CL:2037) | 0.03 (yaml:205); true (yaml:155) | yes | this part (pointer) |
+  | entry_gate.liquidity_check_enabled | no reader reaches OrderPlacer; constructor param OP:589, used OP:4075 | False (OP:589) | True
+    (CL:1807) | true (yaml:658) | NO | P1-S045, S046, S094 |
+  | entry_gate.max_spread_pct | no reader reaches OrderPlacer; constructor param, used OP:4097-4098 | 0.5 (OP:590) | 0.5 (CL:1805) | 0.5
+    (yaml:656) | NO | P1-S046, S094 |
+  | entry_gate.min_depth_qty | no reader reaches OrderPlacer; constructor param, used in _check_liquidity | 500 (OP:591) | 500 (CL:1806) |
+    500 (yaml:657) | NO | P1-S046, S094 |
+  | risk.price_drift_threshold | no reader reaches OrderPlacer; constructor param OP:585, used OP:1204, 1209 | 0.005 (OP:585) | 0.005
+    (CL:807) | 0.005 (yaml:325) | NO | P1-S045, S046, S094 |
+  | (no key) rr_ratio | OP:571, used OP:4389 (_compute_tgt) and as the fill-time fallback (P3) | 2.0 | n/a | n/a | NO | P1-S096 |
+  | (no key) OrderPlacer.default_order_protocol | OP:572, OP:617, used OP:961 | "LIMIT_TRIPLE" | n/a | n/a | NO | P1-S055, P2-S110 |
+  | (no key) FullEntryEngine.default_protocol | FEE:61 | "LIMIT_TRIPLE" | n/a | n/a | NO (main.py:3040-3045) | P2-S110 |
+  | (no key) breakeven_manager | OP:577 | None | n/a | n/a | NO | P1-S096 |
+  | strategy order_protocol | no strategy-attribute reader in the A10 files (P1-S099, P2-S018) | n/a | required, CO_PLUS_TGT or
+    LIMIT_TRIPLE (strategies/schema.py:60, 161-166) | 13 of 16 files CO_PLUS_TGT, 3 LIMIT_TRIPLE | not passed by any caller | P1-S099,
+    P2-S016 to S021 |
+  | strategy trailing_sl_enabled, trailing_sl_breakeven_trigger_pct, trailing_sl_partial_lock_trigger_pct,
+    trailing_sl_partial_lock_sl_pct | OP:2176-2190 via getattr(fill_entry, "strategy_obj", None) | getattr fallbacks None / False |
+    False, 60.0, 80.0, 40.0 (strategies/schema.py:105-108) | no committed strategy file sets any trailing_sl_* key (grep of
+    config/strategies/) | n/a | this part, P5-S024 |
+  | strategy intent, direction, tgt_risk_reward, tgt_method, tgt_pct, pullback_wait_enabled | read by the A06 caller, not by A10 code
+    (P1-S098) | getattr default None for tgt_risk_reward (SP:1459, 2265, 2560) | strategies/schema.py | per file | n/a | P1-S098 |
+- P5-S024 FACT (the trailing_sl_* guard): the BreakevenManager registration in _handle_entry_fill runs only when
+  fill_entry.order_protocol == "LIMIT_TRIPLE", self._breakeven_manager is not None, getattr(fill_entry, "strategy_obj", None) is not
+  None and the strategy's trailing_sl_enabled is true (OP:2174-2179). _FillEntry declares __slots__ without strategy_obj (OP:498-503) and
+  no non-test code assigns or reads strategy_obj outside OP:2177-2183 (grep), so getattr returns None; in addition main.py does not pass
+  breakeven_manager (P1-S045) and orders/breakeven_manager.py:395-397 states "main.py never constructs a BreakevenManager, so
+  order_placer's reference is always None". INTERPRETATION: on the baseline code and wiring the guard cannot be satisfied by either
+  condition. This is the A10 caller-side fact for the A02 lead (section 7); BreakevenManager behaviour is A11's.
+- P5-S025 FACT: orders/order_manager.py, orders/entry_engine.py and orders/order_protocol_co.py read no configuration key, environment
+  variable or configuration file (grep for config, cfg, environ, getenv, yaml: no hits other than comments). orders/full_entry_engine.py
+  has only the code default default_protocol (FEE:61). orders/order_protocol_limit.py reads only its constructor argument
+  sl_limit_offset_pct (LIM:157, 167).
+- P5-S026 FACT (summary of the wiring gap): of the OrderPlacer constructor parameters, seven are not passed by main.py:3061-3087
+  (rr_ratio, default_order_protocol, breakeven_manager, price_drift_threshold, liquidity_check_enabled, liquidity_max_spread_pct,
+  liquidity_min_depth_qty; P1 CHECK D5). Four of these have configuration keys (P1-S046); three have none (P1-S096). Code-effective
+  values on the committed files: liquidity check off (committed true); drift threshold, spread and depth equal to the committed values only
+  because the defaults coincide; protocol LIMIT_TRIPLE for every entry.
+- P5-S027 UNKNOWN / NOT ESTABLISHED: the production-effective value of every key in P5-S023, whether production ran the committed
+  main.py wiring, and which strategy files were enabled in production.
 
 ## 4. Concurrency across the A10 files
 STATUS: IN PROGRESS

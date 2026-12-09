@@ -21,7 +21,7 @@ All line numbers at baseline 970aabf.
 - P3-S002 FACT: Because the class declares __slots__ and no `strategy_obj` slot, an instance has no `strategy_obj` attribute and
   none can be assigned (Python __slots__ semantics; the attribute name does not appear in OP:498-503). git grep finds no assignment
   of `strategy_obj` on a _FillEntry anywhere in the repository (the other hits are allocation/models.py:25 and
-  allocation/portfolio_allocator.py:73-86, a different object). Consequence for _handle_entry_fill: see P3-S046.
+  allocation/portfolio_allocator.py:73-86, a different object). Consequence for _handle_entry_fill: see section 4.3.
 - P3-S003 FACT: The docstring states that `leg` drives routing in _on_order_filled and that order_protocol / direction are cached
   "so entry-fill handling can branch ... without a DB round-trip"; for LIMIT_TRIPLE the ENTRY leg also caches side, sl_price,
   tgt_price, intent so the fill handler can place SL + TGT "via FullEntryEngine.place_deferred_exits" (OP:480-496; intent source,
@@ -249,7 +249,7 @@ STATUS: DONE
   | COMPLETE -> OrderFilled | _handle_entry_fill (section 4) | OPEN via record_entry_fill | commit_to_used | popped | COMPLETE, filled_at |
   | CANCELLED/FAILED/EXPIRED, filled > 0 | _on_order_partially_terminated (2.1) | OPEN (qty_filled < planned) | commit_to_used | popped | terminal status, qty, avg |
   | CANCELLED/FAILED/EXPIRED, filled 0 | zero-fill path (3.1) | FAILED | release | popped | terminal status |
-  | REJECTED (not sent by the live monitor) | as FAILED/CANCELLED (3.1) | FAILED | release | popped | write fails (P3-S062) |
+  | REJECTED (not sent by the live monitor) | as FAILED/CANCELLED (3.1) | FAILED | release | popped | write fails (section 7) |
   | event with no fill-map entry | dropped silently | unchanged | unchanged | — | written if the row exists |
 - P3-S042 FACT (source of truth at each stage, as the code shows): the monitor's OSM is described as the authority for order state
   ("OSM is authoritative", MON:1309-1310; "Single source of truth", broker/order_state_machine.py:4-5; A04). A10's routing truth is the

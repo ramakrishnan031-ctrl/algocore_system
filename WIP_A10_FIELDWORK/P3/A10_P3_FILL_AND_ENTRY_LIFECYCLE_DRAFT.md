@@ -297,7 +297,7 @@ STATUS: DONE
 ### 4.2 Protective-placement handoff (OP:2152-2171) — see section 5
 - P3-S048 FACT: after record_entry_fill, the handler calls _place_limit_triple_exits (LIMIT_TRIPLE) or _place_co_tgt_exit
   (CO_PLUS_TGT) with reason "entry_fill" (OP:2156-2171); details of the trigger, arguments and surrounding state in section 5
-  (P3-S052 to P3-S058). No try surrounds these calls.
+  (P3-S055 to P3-S061). No try surrounds these calls.
 
 ### 4.3 Registration with the breakeven and smart-target managers (handoff points; OP:2173-2239)
 - P3-S049 FACT (breakeven, OP:2173-2199): registration requires all of: fill_entry.order_protocol == "LIMIT_TRIPLE";
@@ -372,7 +372,63 @@ _place_limit_triple_exits (OP:2825) and _place_co_tgt_exit (OP:3128) is A11's an
 
 ## 6. B1 entry cancels (entry-side consequences)
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Scope (D-48 B1): A04 keeps broker/order_monitor.py and its broker mechanics (cancel calls, OSM transitions, timing, orphan
+verification). For each cancel route this section records only whether it concerns an entry order, the trigger as it bears on the
+entry flow, the event or status that reaches A10, and the resulting order/trade-record and capital consequences through A10's
+handlers. Every route below runs only for an order the monitor is watching; place() registers the entry with track() after a successful
+submission (P2-S060), and rehydrate_from_store re-watches ENTRY rows after restart (P3-S019).
+
+- P3-S062 FACT (route table; MON line of the cancel call -> what follows; A10 consequence per sections 2-3):
+  | Route (MON) | Entry? | Trigger (entry-flow view) | Cancel succeeds: transition and event to A10 | Cancel fails | 
+  | R1 cancel_all_entry_orders :554 (method :530-590) | legs "" and "ENTRY" only (:551) | graceful shutdown: main.py _shutdown calls it after stopping the reconciler and before order_monitor.stop() (main.py:1761-1774) | _safe_transition(CANCELLED) directly (:564), not _handle_terminal; then untrack (:565) -> OrderStatusChanged(CANCELLED, qty_filled = monitor's last filled_qty) | WARNING/ERROR log only (:567-584); no transition, no event |
+  | R2 _check_force_close :831 (method :794-867) | every watched leg except SL/TGT/EOD (:828) | once per day at the force-close time, in the poll cycle (:615, :806-818); then the on_force_close callback (soft_kill, main.py:694-701; A13) | _safe_transition(CANCELLED) directly (:840); untrack (:841) -> OrderStatusChanged(CANCELLED, qty_filled as watched) | CRITICAL log only (:842-858); no event |
+  | R3 _handle_partial immediate cancel :922 (method :883-940) | leg == "ENTRY" only (:911) | the first PARTIAL poll of an entry (FIX-130 Option A, :891-892, :910-911) | _handle_terminal(CANCELLED) (:930) -> OrderPartiallyTerminated (filled_qty = entry.filled_qty > 0) then OrderStatusChanged(CANCELLED) | CRITICAL log; _fire_orphan (on_orphan callback + untrack) (:931-939); no event to A10 |
+  | R4 _handle_partial stuck timeout :960 (:942-978) | legs other than SL/TGT/EOD (:944); an ENTRY leg returns earlier at :940, so in practice the "" leg | partial_fill_timeout elapsed | _handle_terminal(CANCELLED) (:968) | CRITICAL log; _fire_orphan (:970-977) |
+  | R5 _check_fill_timeout :1107 (method :1074-1126; called from _handle_open :880) | legs other than SL/TGT/EOD (:1085) | entry OPEN longer than fill_timeout (:1097) | _safe_transition(CANCELLED) directly (:1113); untrack -> OrderStatusChanged(CANCELLED) | _safe_transition(FAILED) (:1123), untrack, on_orphan callback (:1125-1126) -> OrderStatusChanged(FAILED) |
+  | R6 _check_price_movement_cancel :1192 (method :1128-1207; called from _handle_open :881) | leg == "ENTRY" only (:1149) | remaining reward / risk below min_pending_rr (FIX-141, :1130-1145; skipped when min_pending_rr <= 0, :1147) | _safe_transition(CANCELLED) directly (:1198); untrack -> OrderStatusChanged(CANCELLED) | ERROR log only (:1200-1207); no transition, no event; order stays watched |
+  The trigger settings (fill_timeout_sec, partial_fill_timeout_minutes, force-close time, min_pending_rr) are passed to the monitor at
+  main.py:3004-3011; they are A04/A02 subjects (keys listed, not studied, section 10).
+- P3-S063 FACT / INTERPRETATION (A10 consequence of a successful cancel with no fill, R1, R2, R5, R6): OrderStatusChanged(CANCELLED,
+  qty_filled 0) -> OrderManager writes the orders row CANCELLED (section 7) -> OrderPlacer zero-fill path: fill-map entry popped,
+  FundManager.release(reservation_id, reason "entry_cancelled_zero_fill") and trades.status "FAILED"; no alert (CANCELLED is not in the
+  alert condition, OP:1975) (P3-S035, P3-S036). The trade row therefore records a system-initiated cancel (timeout, shutdown, force-close,
+  pending-R:R) as FAILED.
+- P3-S064 FACT / INTERPRETATION (successful cancel with a partial fill): R3 and R4 go through _handle_terminal and so publish
+  OrderPartiallyTerminated first -> OrderPlacer _on_order_partially_terminated (section 2.1: commit_to_used, record_entry_fill OPEN,
+  protective handoff). R1, R2, R5 and R6 call _safe_transition directly, so no OrderPartiallyTerminated is published; if the watched
+  entry's filled_qty is > 0 (possible for R1 and R2, which take every watched ENTRY leg; R5 and R6 run from _handle_open, i.e. an OPEN
+  poll), the OrderStatusChanged(CANCELLED, qty_filled > 0) reaches OrderPlacer's fallback partial path (P3-S038: commit, record OPEN,
+  protective handoff with avg price 0.0 if the event carries None). The quantity A10 commits and records is the monitor's last polled
+  filled_qty (entry.filled_qty), not a broker figure read after the cancel (MON:895-897, 1044; P3-S011). Whether the broker filled more
+  between that poll and the cancel: UNKNOWN / NOT ESTABLISHED.
+- P3-S065 FACT / INTERPRETATION (cancel failure on R5): the monitor transitions the order to FAILED although the cancel was not
+  confirmed (MON:1116-1126). OrderStatusChanged(FAILED, qty_filled 0, rejection_reason = the broker status message if any) reaches
+  OrderPlacer's zero-fill path: release of the reservation, trades.status FAILED, and the "ORDER REJECTED — <symbol>" alert with body
+  "Broker rejected entry order after placement" (OP:1975-1989) — for an order whose cancel failed, which the monitor itself treats as an
+  orphan (on_orphan -> soft_kill, main.py:825-829; A13). The fill-map entry is popped and the order is untracked (MON:1124), so a later
+  fill of that order reaches no A10 handler in this session. INTERPRETATION: A10 then holds no reservation, a FAILED trade row and no
+  fill routing for an order that may still be live at the broker; recovery is A12's (reconciler) and A04's (orphan handling) subject.
+- P3-S066 FACT / INTERPRETATION (cancel failure on R3 and R4): _fire_orphan untracks the order and publishes nothing (MON:871-875).
+  A10's fill-map entry stays in memory (no pop), the reservation stays held, the trades row stays PENDING, and the partly filled
+  position has no A10 protective handoff. Because the order is untracked, no later monitor event will reach A10 for it in this session.
+  INTERPRETATION: the fill-map entry is then stale until process exit.
+- P3-S067 FACT (cancel failure on R1, R2, R6): no transition and no event: A10 state is unchanged (fill-map entry kept, reservation held,
+  trade PENDING). For R6 the order stays watched and its later events reach A10 normally. For R1 the process is shutting down; for R2 the
+  order stays watched (only the successful branch untracks, MON:841).
+- P3-S068 FACT (thread context): R2 to R6 run inside the monitor's poll cycle (MON:602-630); R1 runs in the thread that calls main.py
+  _shutdown, before order_monitor.stop() (main.py:1767-1774). INTERPRETATION: during shutdown R1's events can reach OrderPlacer's
+  handlers on the shutdown thread while the poll thread may still be publishing; the handlers' only shared-state guard is
+  _fill_map_lock (P3-S007). Runtime interleaving: UNKNOWN / NOT ESTABLISHED.
+- P3-S069 FACT (other monitor entry-side actions that are not cancels; pointers): OrderMonitor._cleanup_orphaned_pending_trades
+  (MON:340-385) only logs PENDING trades that have no orders rows ("DETECT-ONLY: never FAILED, never release", MON:371-374) and defers
+  them to the reconciler's tag-correlation recovery (A12). The eod_squareoff pending-entry cancels counted by EodSquareoffComplete
+  (EV:172-192) are A12's (pointer; not traced here).
+- P3-S070 FACT (exceptions from A10 back to the monitor): the monitor's poll cycle catches any exception from _process_order and logs
+  "order_monitor.process_order_failed" (MON:623-630); an EventDispatchError raised by a failing A10 handler (P3-S022) is therefore logged
+  by the monitor. The OSM transition that triggered the publish is not reversed (MON:1309-1310). INTERPRETATION: the event is not
+  re-delivered to A10. The monitor-side consequences (watch-list state) are A04's.
 
 ## 7. OrderManager entry-lifecycle writes
 

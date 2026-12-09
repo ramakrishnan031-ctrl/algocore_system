@@ -263,7 +263,95 @@ orders/order_protocol_limit.py. Abbreviations: yaml = config/system_config.yaml;
   main.py wiring, and which strategy files were enabled in production.
 
 ## 4. Concurrency across the A10 files
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Static facts only; runtime interleavings are UNKNOWN / NOT ESTABLISHED throughout (no logs, thread dumps or VM evidence read).
+
+### 4.1 Locks in the A10 files
+- P5-S028 FACT: Three locks exist, all in OrderPlacer.__init__, all threading.Lock (non-reentrant), all in-memory:
+  (a) _fill_map_lock (OP:647) guarding _fill_map (OP:646). Uses: rehydrate_fill_map OP:813 (whole insert loop); place() registration
+  OP:1589, 1629, 1654 (inserts) and OP:1693 (cleanup pops); _on_order_filled OP:1775 (get, not pop); _on_order_partially_terminated
+  OP:1810 (pop); _on_order_status_changed OP:1943 (pop); _handle_entry_fill OP:2099 (pop, result ignored); _handle_exit_fill OP:2295;
+  A11 methods OP:2633, 2785, 3049, 3070, 3277, 3707, 3728, 3976. The lock is held only around the dict operation in every use; no
+  broker call, DB call or other lock acquisition happens while it is held in the A10-side uses (OP:813-833 builds _FillEntry objects
+  under it).
+  (b) _timeout_recovery_lock (OP:659) guarding _timeout_recovery_queue (OP:658). Uses: get_timeout_recovery_trades OP:762,
+  remove_from_timeout_recovery OP:770, place() BrokerTimeoutError route OP:1457.
+  (c) _pending_exit_retry_lock (OP:651) guarding _pending_exit_retry (OP:650): A11 pointer (uses OP:3386, 3444, 3594).
+- P5-S029 FACT: orders/order_manager.py, orders/entry_engine.py, orders/full_entry_engine.py, orders/order_protocol_co.py and
+  orders/order_protocol_limit.py define no lock and start no thread (grep for lock/thread: only the words "Locked Design Decisions" in
+  module docstrings). OrderManager's multi-row atomicity relies on StateStore.transaction (A03; P2-S143); OM:40 and OM:356 state that
+  callers may wrap methods in their own transaction block.
+- P5-S030 FACT: place() takes no lock of its own across its body (P1-M07); it takes _timeout_recovery_lock and _fill_map_lock only for
+  the dict writes named above. The caller's approve+reserve atomicity uses fm.portfolio_lock on the caller side, released before place()
+  is called (P1-M07; SP:1307, 2138, 2474). Unlocked shared state in OrderPlacer: the sector data-quality counters updated by
+  _track_sector_dq (OP:730-755; P1-S123) and the _ltp_callback_registered flag (OP:653, set at OP:3407-3409 without a lock; A11 pointer).
+- P5-S031 FACT (intent text): OP8 "Thread-safe: _fill_map guarded by threading.Lock" (OP:30); the _on_order_filled docstring "Called
+  from order_monitor's poll thread; must be thread-safe (OP8)" (OP:1771-1772); the _on_order_partially_terminated docstring
+  "Idempotency: pops from _fill_map atomically, so OrderPartiallyTerminated and OrderFilled cannot double-process" (OP:1806-1807).
+
+### 4.2 Thread and callback contexts that enter A10 code
+- P5-S032 FACT (into place()): (1) the SignalProcessor worker pool "sp-worker", ThreadPoolExecutor(max_workers=worker_count)
+  (signal_processor.py:310-313; worker_count from sp_cfg.worker_count, main.py:3590; route 1); (2) the two-worker "gate-release" pool
+  (main.py:865-867; route 2); (3) the RetestMonitor poll thread (retest_monitor.py:189; route 3; not constructed at the committed
+  configuration, P1 CHECK D4); (4) the allocator worker calling admit_prepared (main.py:3644; route 1; shadow at the committed
+  configuration). Source: P1-M07 and P1 CHECK D4. Several place() calls can therefore run at once for different signals.
+- P5-S033 FACT (event-bus delivery into the handlers): OrderPlacer subscribes its three handlers without async_dispatch (OP:693, 697,
+  700), and OrderManager subscribes _on_order_status_changed the same way when given a bus (OM:143-144; main.py:3049 passes event_bus). EventBus.publish invokes synchronous
+  subscribers "in the caller's thread", in subscription order, calls every subscriber even if one raises, then raises
+  EventDispatchError to the publisher if any failed (core/events.py:298-340). In live mode the publishers of OrderFilled,
+  OrderPartiallyTerminated and OrderStatusChanged are in broker/order_monitor.py (L1000, L1038, L1334); the monitor's poll thread is
+  started at order_monitor.py:503-508 (loop L594). A paper-mode publisher of OrderFilled exists at broker/zerodha_adapter.py:2394
+  (source_module "zerodha_adapter_paper"); not studied (live-only project). Whether every live publication happens on the poll thread
+  is A04's subject: UNKNOWN / NOT ESTABLISHED here.
+- P5-S034 FACT (consequence for the handoff): because the handlers are synchronous, the entry-fill work, the protective handoff
+  (P5-S001) and the A11 protective methods below it (broker calls, retries, emergency exit, hard kill) all run on the publishing thread
+  before publish() returns to the monitor. INTERPRETATION: the monitor's next poll step for other orders waits for that work. Duration at
+  runtime: UNKNOWN / NOT ESTABLISHED.
+- P5-S035 FACT (subscription order for OrderStatusChanged): OrderManager is constructed at main.py:3046-3050 and OrderPlacer at
+  main.py:3061-3087, so OrderManager's handler (orders-row status write, OM:148-173) is registered first and runs before
+  OrderPlacer._on_order_status_changed for the same event (events.py subscribe appends; publish iterates in order). OM's handler swallows
+  its own exceptions (OM:169-173).
+- P5-S036 FACT (A11 contexts, pointers): the LiveFeed tick callback _on_ltp_tick_for_retry registered at OP:3408 (data/live_feed.py:211 register_callback; the calling
+  thread is not studied);
+  TGTRetryManager calling retry_tgt_for_trade (tgt_retry_manager.py:313; started main.py:3977); both take OrderPlacer locks
+  (_pending_exit_retry_lock; _fill_map_lock at OP:2785). Not studied.
+- P5-S037 FACT (A12 context, unwired): the OrderReconciler thread (started main.py:3961) would call get_timeout_recovery_trades /
+  remove_from_timeout_recovery and read _fill_map under _fill_map_lock (order_reconciler.py:4179, 4261, 3449-3462) only if built with
+  the placer; it is not (P5-S015, P5-S016).
+- P5-S038 FACT (startup, main thread): rehydrate_fill_map runs at main.py:3955, after order_monitor.rehydrate_from_store (main.py:3952) and
+  the synchronous reconcile_once (main.py:3880), and before order_monitor.start() (main.py:3960), order_reconciler.start() (3961),
+  signal_processor.start() (3974) and tgt_retry_manager.start() (3977). INTERPRETATION: none of the A10-entering threads of P5-S032 to P5-S037 has been started by main.py when the fill map is
+  rehydrated (live_feed.connect() at main.py:3947 precedes it, but the LiveFeed callback into OrderPlacer is registered only by the A11
+  exit-retry path, OP:3408).
+
+### 4.3 Where two contexts can touch the same trade, fill-map entry or reservation (code facts; interleaving UNKNOWN)
+- P5-S039 FACT (place() thread vs poll thread, same entry order): place() inserts the _FillEntry before calling order_monitor.track()
+  for each leg (OP-AR1, OP:163-168; P2-S060), so a fill can be discovered by the monitor only after the fill-map row exists. The module
+  docstring states the residual "fill arrives before _fill_map populated" race is "NOT addressed" and "Not production-reachable" (OP-EF2d,
+  OP:200-206). The orders row is inserted before the fill-map row and track() (P2-S091).
+- P5-S040 FACT (registration-failure cleanup vs fill): on an exception in the registration block, place() pops the fill-map rows it
+  inserted, untracks tracked legs and calls _handle_placement_failure (cancel, trade FAILED, reservation release) on the place() thread
+  (P2-S064; OP-EF2a OP:176-190). If the monitor had already delivered a fill for a tracked leg, _handle_entry_fill on the poll thread
+  would have popped the row and run the entry-fill work (OP:2099-2100). The code has no shared flag or lock that orders these two paths
+  beyond the per-operation _fill_map_lock. Occurrence: UNKNOWN / NOT ESTABLISHED (OP-EF2c calls the trigger "near-impossible", OP:196-199).
+- P5-S041 FACT (get-then-pop in the fill dispatcher): _on_order_filled reads the row with .get() under the lock (OP:1775-1776) and
+  releases the lock; _handle_entry_fill pops it later and ignores the pop result (OP:2099-2100), continuing with the row already read.
+  _on_order_partially_terminated and _on_order_status_changed each pop and return when the pop yields None (OP:1810-1815, OP:1943-1946).
+  INTERPRETATION: the "cannot double-process" text (OP:1806-1807) holds when these events are delivered one after another on one thread
+  (the FIX-028 comment says OrderPartiallyTerminated is published before OrderStatusChanged, order_monitor.py:1027-1032); if an OrderFilled
+  and another event for the same internal id were delivered concurrently on different threads, both could proceed. Runtime: UNKNOWN /
+  NOT ESTABLISHED (depends on P5-S033's open point).
+- P5-S042 FACT (reservation): the placer-side release (_handle_placement_failure, OP:4452) and the caller-side release run on the same
+  thread one after the other (P1 CHECK D1); the entry-fill commit (P3 subject; A09 method) runs on the publishing thread. The only
+  reservation hand-over between threads in A10 code is the BrokerTimeoutError route, where the reservation id is placed in the
+  timeout-recovery queue for another component (OP:1457-1463) and that queue has no reader on the committed wiring (P5-S015).
+- P5-S043 FACT (trade row): the trade row is written by place() (PENDING_FILL, PENDING, FAILED/REJECTED*, UNKNOWN_IN_FLIGHT) on the
+  place() thread and by record_entry_fill (OPEN) on the publishing thread; the terminal-status trigger in the schema blocks a change away
+  from a terminal status (P1-M02; core/schema.sql:291-300). Which write wins if a fill is recorded for a trade that place() has just
+  marked FAILED is decided by that trigger and by OM's SQL (A03; P3 for record_entry_fill's WHERE clause): not established here.
+- P5-S044 UNKNOWN / NOT ESTABLISHED: any runtime interleaving of the contexts in 4.2, the number of sp-worker threads in production, and
+  whether any of the races above occurred.
 
 ## 5. Restart recovery (entry side)
 STATUS: IN PROGRESS

@@ -21,8 +21,7 @@ Read first, as context only: P1 and P2 drafts and their CHECK files (P1/, P2/), 
 4. EXCLUDED FROM THIS ROUND — DO NOT STUDY, WRITE UP OR INFER (Rama's decision (B), 09-Dec-2026; the carve-out of plan
    section 3a is added later as a separate addendum):
    the clamp_exit_into_band calls (order_protocol_limit.py L324, L346, L560) and the fill-time calc_tgt_price calls
-   (order_placer.py L2872, L3166, L3565, L2715). List them as call sites only in section 8 with "HELD (boundary decision
-   pending)". _compute_tgt L4387-4389 is P1's.
+   (order_placer.py L2872, L3166, L3565, L2715). List them as call sites only in section 8 with "EXCLUDED (carve-out addendum later)". _compute_tgt L4387-4389 is P1's.
 5. B1 (D-48): broker/order_monitor.py cancels unfilled ENTRY orders (around L535-560 and further cancel calls L831, L922,
    L960, L1107, L1192). For each cancel route, identify only: whether it concerns an entry order, the trigger as relevant to
    the entry flow (for example a timeout or shutdown), the event or status that reaches A10 afterwards, the resulting

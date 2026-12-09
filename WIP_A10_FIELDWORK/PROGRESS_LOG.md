@@ -6,3 +6,4 @@
 - 2026-12-09 12:22 IST: Round 1 writers stopped with nothing saved; save rule tightened (skeleton first; save every <=15 min); writers restarted.
 - 2026-12-09 12:34 IST: Round 1 writers returned (P1 131, P2 144 statements); Round 2 checker briefs written; awaiting Rama's go-ahead.
 - 2026-12-09 12:58 IST: Rama approved Round 2 (Opus 5.5 high, nothing to add); P1/P2 checkers started.
+- 2026-12-09 13:10 IST: Round 2 done (P1 123/8/7M; P2 140/4/7M). Boundary conflict found (D-44 P4 vs Q1 b: clamp and fill-time target inside A11 methods); reported; Round 3 briefs ready, held.

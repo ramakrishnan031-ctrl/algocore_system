@@ -1,0 +1,53 @@
+A10 — ROUND 2 RESULT AND A BOUNDARY CONFLICT FOUND BEFORE ROUND 3
+Prepared by Claude: 09-Dec-2026, 13:09 IST. For Rama and ChatGPT. Nothing committed; Round 3 not started.
+
+PART 1 — ROUNDS 1 AND 2 (P1 and P2 written and checked)
+- P1 (entry handoff and order construction): 131 statements; checker: 123 CONFIRMED, 8 CORRECTED, 0 NOT SUPPORTED, 0 out of
+  scope; 7 MISSED items. P2 (entry protocols and submission): 144 statements; checker: 140 CONFIRMED, 4 CORRECTED, 0 NOT
+  SUPPORTED, 0 out of scope; 7 MISSED items. Corrections and missed items are applied by Claude at assembly.
+- Code facts of note (STUDY facts, not findings; the AUDIT classifies):
+  * The strategies' order_protocol field is never read when an order is placed: place() always uses the placer's default
+    "LIMIT_TRIPLE" (order_placer.py L572, L961); 13 of the 16 strategy files say CO_PLUS_TGT.
+  * place() returns nothing and declines only by raising; the three callers ignore its return value.
+  * place() validates none of its inputs and does no tick snapping; the liquidity check is off by wiring (main.py does not
+    pass liquidity_check_enabled; code default False against a committed true).
+  * place() catches only broker error classes; a ValueError, a rate-limit abort or an exception from the last kill-switch
+    re-check (L1335, outside the try) leaves the trade PENDING, the reservation held and no cancel.
+  * The reservation can be released twice on several paths (placer and caller both release); timeouts keep it.
+  * Retries (429 up to 3 more, 16388 once) re-send with the same tag and no broker-side check first; comments say the
+    protocols cancel placed legs, which neither protocol does.
+  * The entry orders row stores price and trigger as NULL, order_type "LIMIT" even for a MARKET retest entry.
+Saved: P1/A10_P1_CHECK.md and P2/A10_P2_CHECK.md on wip/a10-fieldwork (last backup 13:08 IST).
+
+PART 2 — BOUNDARY CONFLICT (OPEN FOR RAMA; the direction says: stop and report, do not resolve)
+FACT (static code, baseline 970aabf):
+- The only non-test calls of clamp_exit_into_band are inside LimitTripleProtocol.place_exits (order_protocol_limit.py
+  L324, L346) and place_tgt_only (L560): the protective-leg code.
+- The fill-time target (calc_tgt_price, "formula B") is computed inside _place_limit_triple_exits (order_placer.py L2872)
+  and _place_co_tgt_exit (L3166), and on retries in _retry_limit_triple_exits (L3565) and retry_tgt_for_trade (L2715).
+  The only entry-side use is _compute_tgt (L4389), called from place() (P1 covers it).
+APPROVED RECORDS:
+- D-44 P4 (A09, approved 01-Dec-2026): "A10 owns the post-fill use [of clamp_exit_into_band] and the caller sequence".
+- The approved A09 record and A10 direction Revision 1 section 5 say A10 owns the fill-time target formula and the
+  post-fill clamp_exit_into_band use. Inherited items whose A10 side is this code include A09 PD-06, PD-07, PD-10 and
+  A07 RP-09 (owner rows unchanged).
+RAMA'S Q1 (b) (09-Dec-2026, to be recorded with the STUDY commit): all protective-leg placement, including the first, is
+A11's; place_exits, place_tgt_only, _place_limit_triple_exits and _place_co_tgt_exit are A11 pointers.
+CONFLICT: under Q1 (b) the code that D-44 P4 and the A09 handoffs give to A10 sits wholly inside A11's methods.
+
+Options (no option preselected):
+ (i)  Keep Q1 (b) in full. The post-fill clamp use and the fill-time target go to A11. This changes the A10 part of D-44 P4
+      (an approved decision): a new Decision Register entry with Rama's explicit approval after ChatGPT's review; the
+      inherited items keep their records, and A10 records that their A10 side is carried to A11 under that entry.
+ (ii) Keep Q1 (b) with a carve-out honouring D-44 P4. A10 records, as caller-side facts only, the calls of
+      clamp_exit_into_band (L324, L346, L560) and calc_tgt_price (L2872, L3166, L3565, L2715): the inputs passed, the result
+      returned and what the caller does with it (for example whether `placeable` is read), and the caller sequence; every
+      other part of protective-leg placement stays A11's. D-44 is unchanged; the Q1 record names the carve-out.
+ (iii) Your own wording.
+Consideration (background only): (i) keeps one topic per method but moves an approved A09 handoff; (ii) keeps D-44 as
+written but has A10 reading small parts of A11's methods.
+
+PART 3 — ROUND 3 (P3 and P5 writers): briefs are ready; two ways to proceed (no option preselected)
+ (A) Hold Round 3 until the conflict is decided.
+ (B) Start Round 3 now with the disputed calls excluded from P3 (listed as call sites only) and add them after the decision.
+Model: Claude Opus 5.5, high (D-48).

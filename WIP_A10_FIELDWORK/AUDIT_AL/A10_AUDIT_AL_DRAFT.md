@@ -272,16 +272,98 @@ The same fields in short form. Intended-behaviour sources are HISTORICAL; the ac
 | AL-20 | Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 carve-out (ii)); A09 PD-02, PD-06, PD-07, PD-10, A07 RP-09, RP-16: A10 side | FIX-013 (OP:2870-2871): "Recalculate TGT from actual fill price to preserve R:R. SL stays anchored to original strategy level"; Slice 1 (OP:2876): "honour THIS trade's strategy R:R (fallback 2.0 + WARNING)"; OP:2907: `entry_fill` "NOCIL placeability gate reference"; OPL:281-282: `entry_fill` "0.0 -> fail open, no polarity check"; OPL:317-318: "gate fails open" without band data; OP:2726-2732: the wrong-side check "now lives only in clamp_exit_into_band (single chokepoint)"; `ClampResult` "placeable cannot be silently ignored" (A09 PD-07's source); `screening/hard_gate.py` L60-61: the pre-fill rule "Uses the SAME DEFAULT_CIRCUIT_MARGIN_PCT as the post-fill placeability gate" (A07 RP-16) | first placement (OP:2872, 3166): `calc_tgt_price(direction, entry_price=<fill price>, sl_price=fill_entry.sl_price, rr_ratio=_resolve_fill_rr(...))`, the ratio being the trade's `tgt_risk_reward` when positive, else 2.0 with a WARNING (P3A-S004, P3A-S005); the result logged against the placement-time target and handed on as `tgt_price` (with `entry_fill` = the fill price on the LIMIT path) and as `intended_tgt` (P3A-S006, P3A-S007); no caller check of sign, finiteness or side and no rounding (P3A-S008); not written back: `trades.tgt_initial` keeps the signal-time target (P3A-S009). Retries: OP:3565 from the retry parameters; OP:2715 from the trades row, only for positive entry and stop, falling back to `tgt_initial` and then skipping (P3A-S010 to P3A-S012). Clamps: called only when `upper_c or lower_c` is truthy (P3A-S013); `placeable` read at all three (OPL:328, 352, 564): an unplaceable stop raises before any leg, an unplaceable target routes to the SL-only result or returns unplaced (P3A-S014 to P3A-S019); no margin and no tick argument passed, so the module defaults apply (`margin_pct` = `DEFAULT_CIRCUIT_MARGIN_PCT` 0.02, `orders/price_math.py` L256, L293) (P3A-S014, P3A-S016, P3A-S018) | P3A-S001 to P3A-S021, P3A-M01 | MATCH (A10's calls against A10's own texts: the fill-based target, the ratio fallback, the fill as the gate reference, the fail-open precondition, `placeable` read everywhere); logic and calculation (inputs and use), flow and state; owner A10 (the caller side); A09 (the formulas and the clamp contract; PD-02, PD-06, PD-07, PD-10 unchanged: PD-02's "no tick" at these calls and PD-10's formula A against formula B, with Rama's answer OPEN (Open Issues Register A09-23), are counted in A09's records, not again here); A07 (RP-09's pre-fill decision, RP-16's shared margin, unchanged: the post-fill gate uses the same default constant, as HG L60-61 states); the 0.0 fill price is AL-08 |
 
 ## AL.5 Handoffs to other topics
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Interface facts only; each owner keeps its logic, IDs, classifications, treatments and statuses. Nothing here is counted as an A10 ISSUE inside another topic's code, and no receiving-side behaviour is classified; each note names the owner, the place at the baseline and what to examine.
+
+| To | What part AL records at the interface (what to examine) | Records |
+|---|---|---|
+| A01 (`main.py`) | L2973-2979 builds SmartTgtManager with `enabled=True` (C36a unchanged); L3061-3087 passes no `breakeven_manager` (OP:622 "None = disabled") and no protocol; L2628 / L3078 construct and pass the TelegramNotifier unconditionally (the PARTIAL FILL call's `TypeError` therefore arises on every run); L3952 / L3955 rehydration order (M-08, M-07 unchanged) | AL-01, AL-04, AL-06, AL-11 |
+| A03 (database) | the trades trigger refuses an OPEN write on a FAILED row (`core/schema.sql` L286-300), so a fill after an R5 refused cancel cannot be recorded on the trade row; the orders CHECK lacks REJECTED (L343-346; P-06); `orders.qty_filled` / `avg_fill_price` overwritten by the COMPLETE snapshot (R-04, its KNOWN DEFECT (provisional) unchanged); the floors' status sets (`core/state_store.py` L635, L654, L706, L734-736) omit 'PENDING' (with A09, below) | AL-02, AL-07, AL-12 |
+| A04 (broker interface; monitor mechanics, B1) | the R5 refused cancel published as FAILED with qty 0 (MON:1116-1126; MO-13); the R3 / R4 refused cancels published as nothing (MON:871-875; MO-13); the 0.0 or None average with a positive quantity (MON:765, 897, 1045, 1324-1326; MO-12); the stale COMPLETE payload (MON:989-1007; MO-04); the re-watch of ENTRY rows and the cancel routes acting on them after a restart (MON:419-475, P3-M03; MO-11); the different catchers of a publish failure (MON:623-630, 1311-1349; MO-26) | AL-01, AL-02, AL-03, AL-07, AL-08, AL-16, AL-18 |
+| A09 (capital, prices) | RE-28: A10's in-flight status from OP:1064-1071 to the OPEN write is 'PENDING' (FIX-071), or 'PENDING_FILL' only if that write failed; the floors and the executed set (`core/state_store.py` L635, L654, L706, L734-736) count PENDING_FILL, OPEN and PARTIAL but not PENDING, so the commit-to-OPEN window and the whole working stage are seen only through the reservation term; whether the composites were meant to see PENDING is A09's (RE-28 and A03 P-13 unchanged); what `commit_to_used` and `calc_tgt_price` do with a 0.0 fill price (AL-08); the commit's lock wait on the monitor's publishing thread (FL-10); formula A against formula B (PD-10; Rama OPEN, A09-23) | AL-08, AL-12, AL-20 |
+| A11 (protective orders) | whether an exception can leave `_place_limit_triple_exits` / `_place_co_tgt_exit` (OP:2825, 3128) into A10's handlers (OP-NS5 says it must not); their retry and escalation on failure against the FIX-028 docstring's "retry up to 4 times ... soft_kill" (OP:1802-1804) and OP-NS5's `hard_kill`; `place_exits` with `entry_fill` 0.0 (OPL:281-282); the SL-only route, `SLUnplaceableError` handling and the target-retry scheduling after an unplaceable result (OPL:328-345, 452-463, 564-575; OP:3341); the managers' behaviour behind the registrations (`orders/breakeven_manager.py` L116; `orders/smart_tgt_manager.py` L237-264); the protective placement after a `hard_kill` (with A13) | AL-06, AL-08, AL-09, AL-15, AL-18, AL-20 |
+| A12 (reconciliation, square-off) | recovery of a working entry after a restart whose events A10 drops (AL-01); PENDING_FILL and UNKNOWN_IN_FLIGHT trades matched by no start-up query (P5-S051); a FAILED trade with no reservation whose order may be live after an R5 refused cancel (AL-02); a PENDING trade with a held reservation and a stale fill-map entry after an R3 / R4 refused cancel (AL-03); the reconciler's private `_fill_map` read (`orders/order_reconciler.py` L3447-3464; unreached, A04 CS-08) | AL-01, AL-02, AL-03 |
+| A13 (kill switch) | the `hard_kill` fired inside `commit_to_used` (FM:986-1040) and whether it blocks the protective placement that A10 still hands off (the comment OP:2129-2135 says "nothing new can be placed"); the orphan soft kill on refused cancels (`main.py` L825-829) | AL-02, AL-03, AL-15 |
+| A14 (notifications) | delivery of "ORDER REJECTED" on the zero-fill path; the PARTIAL FILL call that never reaches `send` (AL-04; the contract `alerts/telegram_notifier.py` L348-356 unchanged) | AL-04, AL-14 |
+| A15 (reports, dashboard) | readers of `orders.qty_filled` / `avg_fill_price` for entries (AL-07); `trades.tgt_initial`, which the dashboard labels "TGT (System)" beside the broker target (`ops_dashboard/backend/readers/db_reader.py` L2463; `ops_dashboard/backend/api/trading.py` L316, L558), and which keeps the signal-time target after the fill (AL-20); `entry_actual_price` 0.0 (AL-08) | AL-07, AL-08, AL-20 |
+| Other A10 parts | part AE: AE-08 holds the method facts of `update_order_status` and `record_entry_fill` (cited in AL-07, AL-19, not re-counted); AE-03 the drift top-up (A09 FL-02's A10 computation); **AE-11 (ii) can rely on AL-20 as follows:** at the first protective placement the target sent is not the signal-time target that the R:R gate tested; A10 recomputes it after the fill as `calc_tgt_price(direction, entry_price = the fill price the handler passes, sl_price = the stop carried on the fill entry (place()'s `sl_price` at the insert, OP:1601), rr_ratio = the trade's `tgt_risk_reward` when positive, else 2.0 with a WARNING)` (OP:2872-2879; P3A-S004, P3A-S005); the caller makes no R:R or minimum-ratio test, no sign, finiteness or side check and no rounding of the result (P3A-S008), and does not write it back (`trades.tgt_initial` keeps the signal-time target, P3A-S009); the result is clamped, or found unplaceable (SL-only or no target), only when band data exist (P3A-S013 to P3A-S019); the CO call (OP:3166) is not reached at the committed wiring; a 0.0 fill price can reach the call on two paths (AL-08); what the formula returns, and whether formula A or B was meant to govern, are A09's (PD-10, Rama OPEN, A09-23). Part AS: AS-01 (protocol selection), AS-11 (iii) (the ORDER PLACED alert text), AS-12 (the protocol recorded on the fill entry), AS-17 (the engine's refusal of an unknown protocol), AS-24 (one ENTRY row per trade). Part AX: A10-AP-04 (`smart_tgt.enabled` and `trigger_pct` / `step_pct` consumption), A10-AP-24 (the timeout queue; A04 CS-08's count), A10-AP-26 (idempotency texts, the get-then-pop window; A09 FL-06's double-processing side), A10-AP-40 (LD P11b's force-exit), and the eleven D-49 items (A04 CG-02's A11-pointer explanation) | AL-05, AL-06, AL-07, AL-09, AL-12, AL-14, AL-19, AL-20 |
 
 ## AL.6 Totals
-STATUS: IN PROGRESS
+STATUS: DONE (counted by script over AL.2 to AL.4 and the manifest; the script read only this draft and the manifest and was not kept, D-17)
+
+- **Allocated items:** 55 (13 AUDIT points, 4 UNKNOWN items, 38 inherited items); disposed in AL.2: 55, each exactly once (none missing, none extra, none twice; both "A04 CS-10"-style and "CS-10 (A04)"-style forms matched). Of the 38 inherited items, 36 are disposed by an AL record (four of them, A02 T-14, A07 XS-19, A09 FL-02 and A04 CG-02, with a further pointer to another part for the part counted there), 1 by a pointer that counts nothing here (A04 CS-08, to part AX's record for A10-AP-24) and 1 inline (A03 R-06: FACT; CO activation counted in AS-01).
+- **Records:** 20 IDs, AL-01 to AL-20, contiguous, each defined once.
+
+| Result | Count | IDs |
+|---|---:|---|
+| ISSUE | 9 | AL-01, AL-02, AL-03, AL-04, AL-05, AL-06, AL-07, AL-08, AL-09 |
+| UNKNOWN / NOT ESTABLISHED | 1 | AL-10 (four points: A10-U-16, U-18, U-19, U-21) |
+| MATCH | 10 | AL-11 to AL-20 |
+| KNOWN DEFECT (provisional) given | 1 | AL-04 part (i) (all four conditions (a) to (d) hold, each stated); within the ISSUE count |
+| KNOWN DEFECT considered and not given | 4 | AL-01 ((a), (b), (c) hold; (d) fails); AL-02 ((a) holds; (b) fails); AL-06 part (i) ((a), (b) hold; (c) fails); AL-08 ((a), (b) hold; (c) not established) |
+| KNOWN DEFECT not considered | 5 | AL-03 ((a) fails on A10's side), AL-05 ((a) fails), AL-06 part (ii) ((a) fails), AL-07 (A10's writer works as designed), AL-09 (texts) |
+| Records observations (not counted) | 0 | none |
+| Withdrawn | 0 | none |
+
+- **Severity words:** "minor" (with its basis) for AL-09 and AL-04 part (ii); "latent" for the whole of AL-05 and AL-08 and for AL-06 part (ii); no severity word for AL-01, AL-02, AL-03, AL-04 part (i), AL-06 part (i) and AL-07 (each with its basis).
+- **Records not tied to a single allocated item** (components of STUDY section 5 audited under method step 1): AL-11, AL-13, AL-16, AL-17, AL-18 (in part) and AL-20 (also carrying inherited items' A10 sides).
+- **Not counted here, cited only:** AE-03, AE-08, AE-11 (part AE); AS-01, AS-11, AS-12, AS-17, AS-24 (part AS); A10-AP-04, AP-24, AP-26, AP-40 and the D-49 explanations (part AX); earlier topics' records cited without change: A03 R-04, A04 MO-04, MO-12, MO-13, A09 PD-02, PD-10 (their findings counted in their own records).
 
 ## AL.7 Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE
 
-## AL.8 Draft questions about intent for Rama
-STATUS: IN PROGRESS
+- Every runtime question of the fill lifecycle (AL-10 points 1 to 4): no database, log, broker or VM evidence was admitted or read; the legacy audits' counts (IA26 L1440; A04's "no PARTIAL observed live") are HISTORICAL, not evidence.
+- Whether an exception can leave the A11 protective methods into A10's handlers (AL-18): A11's code, not studied (Q1 (b)).
+- Whether the broker's order history can report a positive filled quantity with no positive average price (AL-08, condition (c)): outside the admitted repository (the broker API's behaviour).
+- What `commit_to_used` and `calc_tgt_price` return for a 0.0 fill price (AL-08): A09's formulas, not re-audited.
+- Whether the hard kill fired by a commit failure blocks the protective placement A10 still hands off (AL-15): A13's and A11's.
+- How long the synchronous protective work held the monitor's thread (AL-18; P5-S080).
+
+## AL.8 Draft questions about intent for Rama (plain wording; not asked here)
+STATUS: DONE
+
+- **Q1 (AL-01).** After a restart, if an entry order that was still waiting at the broker later fills, the order-placing code ignores the fill without writing anything to its log: no capital booking, no trade update, no stop-loss or target. Was it meant to leave such fills entirely to the reconciler, without at least recording that it saw them?
+- **Q2 (AL-02, AL-03).** When the system tries to cancel an entry order that has waited too long and the broker refuses the cancel, the trade is marked failed, its reserved money is released and an "order rejected" alert is sent, although the order may still be live; when the cancel of a partly filled entry is refused, the trade is left waiting with its money reserved and no stop-loss for the filled part. What was meant to happen to the trade and its money when a cancel is refused?
 
 ## AL.9 Intent sources cited
-STATUS: IN PROGRESS
+STATUS: DONE
+
+File:line at `970aabf` unless another record is named; every legacy source HISTORICAL; family as Document 04 section 5.1.
+
+| Source | Family | What it states | Cited in |
+|---|---|---|---|
+| `orders/order_placer.py` L24-25 (OP5) | docstring | in-memory fill map keyed by `internal_order_id`; "Cleaned up on OrderFilled or FAILED" | AL-02, AL-03, AL-09, AL-11, AL-17 |
+| `orders/order_placer.py` L26-27 (OP6), L30 (OP8) | docstring | the OrderFilled handler commits, records, sets OPEN; the fill map lock-guarded | AL-11, AL-12 |
+| `orders/order_placer.py` L116-130 (OP-NS1 to OP-NS3, locked 2026-04-24) | docstring | exits deferred to the fill at the actual quantity; "commit → record → exits → smart_tgt register", "commit-first ... even if exits placement raises"; the partial-cancel path also places exits | AL-03, AL-05, AL-06, AL-12, AL-13, AL-15, AL-16, AL-18 |
+| `orders/order_placer.py` L141-160 (OP-NS5) | docstring | exit placement failure: `hard_kill`; "Do NOT re-raise inside the event handler; reconciler is the backstop" | AL-01, AL-09, AL-18 |
+| `orders/order_placer.py` L480-496, L394-405 | docstring, comment | `_FillEntry` caches protocol and direction for branching; leg taxonomy | AL-09, AL-11, AL-17 |
+| `orders/order_placer.py` L622 | comment | `breakeven_manager` "None = disabled" | AL-06 |
+| `orders/order_placer.py` L690-700 | comments | synchronous OrderFilled subscription ("no deadlock risk"); FIX-028 and Audit #7 + FIX-017 subscriptions | AL-11, AL-13, AL-18 |
+| `orders/order_placer.py` L779-780, L784-794 | docstring | "broker-order-id-keyed _fill_map"; ENTRY rows skipped and why | AL-01, AL-09 |
+| `orders/order_placer.py` L1779, L1814 | comments | "Not our trade (could be from another component or already handled)" | AL-01 |
+| `orders/order_placer.py` L1790-1807 | docstring (FIX-028) | naked position risk; commit, record OPEN, place exits at the filled quantity; "retry up to 4 times ... soft_kill"; "cannot double-process" | AL-03, AL-08, AL-09, AL-13 |
+| `orders/order_placer.py` L1863, L2129-2135, L2090-2096 | comments, docstring | `hard_kill` already fired; recording proceeds "so the trade row matches broker truth"; exceptions "logged but not re-raised ... the reconciler is the backstop" | AL-01, AL-15 |
+| `orders/order_placer.py` L1898, L1902-1904 | comment (FIX-130 Item 16), alert body | "Telegram alert for partial fill"; "SL placed for <n> shares \| unfilled portion cancelled" | AL-04 |
+| `orders/order_placer.py` L1915-1937 (FIX-017) | docstring | zero-fill: release, "Mark trade FAILED (no position at broker)" | AL-02, AL-14, AL-16 |
+| `orders/order_placer.py` L1974, L1982 (FIX-129 Item 43) | comment, alert body | alert "for broker-side rejection of placed order"; "Broker rejected entry order after placement" | AL-02, AL-14 |
+| `orders/order_placer.py` L2017-2022 | comment | the fallback for "Edge cases where OrderPartiallyTerminated wasn't emitted"; "safe fallback" | AL-08, AL-16 |
+| `orders/order_placer.py` L2152-2155 (FIX-016) | comment | exits deferred to fill time for both protocols | AL-05, AL-18 |
+| `orders/order_placer.py` L2173 (FIX-132 Item 8), L2201-2203 (BL-7d), L2220 | comments | register LIMIT_TRIPLE trades with BreakevenManager; CO-only smart-target registration and why; "smart_tgt tolerates 0" | AL-06 |
+| `orders/order_placer.py` L2870-2871 (FIX-013), L2876 (Slice 1), L2907, L2726-2732 | comments | target from the actual fill price, stop anchored; strategy R:R with fallback 2.0; the fill as the gate reference; the wrong-side check "only in clamp_exit_into_band" | AL-08, AL-20 |
+| `orders/order_protocol_limit.py` L281-282, L317-318 | parameter text, comment | `entry_fill` "0.0 -> fail open, no polarity check"; "gate fails open" | AL-08, AL-20 |
+| `orders/order_manager.py` L10-11, L14-19, L28-32 (OMgr1, OMgr3, OMgr4, OMgr10), L150-152, L436-441 | docstrings | thin layer; internal id not stored; four columns in one transaction; "persists the broker-reported snapshot"; a write failure must not crash the monitor; latency definitions | AL-07, AL-17, AL-19 |
+| `core/schema.sql` L131, L152-159, L186-188 | schema comments (A03's) | `entry_actual_price` "actual fill price"; trades status vocabulary; latency columns | AL-08, AL-14, AL-19 |
+| `config/system_config.yaml` L642; `core/config_loader.py` L1687 | configuration comments (A02's) | `smart_tgt.enabled`: OrderPlacer skips SmartTgt wiring / `register_trade` when false | AL-06 |
+| `strategies/schema.py` L103-108 | schema comment (A02's) | trailing SL (FIX-132 Item 8) "Applies to LIMIT_TRIPLE protocol"; field defaults | AL-06 |
+| `orders/breakeven_manager.py` L390-396 (E2, 25-Jul-2026) | docstring (A11's file) | "LATENT: main.py never constructs a BreakevenManager" | AL-06 |
+| `screening/hard_gate.py` L60-61 | docstring (A07's file) | the pre-fill rule uses the same `DEFAULT_CIRCUIT_MARGIN_PCT` as the post-fill gate | AL-20 |
+| `alerts/telegram_notifier.py` L348-360 | interface (A14's) | `send(severity, title, body, source_module, ...)`, severity tiers | AL-04 |
+| `docs/locked_decisions.yaml` L327 (P11b; file created 2026-04-14), L572 | design decisions | timeout cancel → trade FAILED "(not PARTIAL)"; the bus raises one `EventDispatchError`, "failures are loud" | AL-01, AL-02, AL-14, AL-16 |
+| `docs/web_claude/01_module_instructions/module_14_order_monitor.txt` L39-45 (OM5), L64-70 (OM8), L94-98 (OM12) | module instruction | REJECTED → FAILED; no OrderFilled on PARTIAL; idempotent polling | AL-02, AL-07, AL-13, AL-14 |
+| `docs/web_claude/01_module_instructions/module_21_order_placer.txt` L84-88 (OP7) | module instruction | the placer's job "ends at successful dispatch"; fills by the monitor | AL.1 |
+| `docs/audit/audit_05jul2026.md` L651, L669, L695 | legacy audit (CONTEXT) | the partial-fill flow; "No SL trailing of any kind executes live"; make the ORDER PLACED alert honest | AL-06, AL.1 |
+| `docs/audit/integrity_audit_2026.md` L1440, L1510-1530 | legacy audit (HISTORICAL counts) | zero-fill counts and orders statuses; the monitor-to-placer flow | AL-10 |
+| `tests/unit/test_fix130_partial_fill.py` L4-7 | test docstring (stated expectation; not run) | the partial cancel triggers the SL placement chain | AL-03, AL-04 |
+| Decision Register D-44 P4, D-48, D-49 (`DECISION_REGISTER_AT_2a43913.md`) | Rama's recorded decisions | boundaries B1, B2, Q1 (b), carve-out (ii) | AL.1 |
+| Open Issues Register A09-23, A09-07 (algocore_system `2a43913`) | Rama's recorded answers | which target governs: OPEN; counting at the moment of a fill: OPEN | AL-12, AL-20 |

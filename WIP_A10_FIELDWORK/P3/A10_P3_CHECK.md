@@ -10,7 +10,7 @@ Abbreviations as in the draft: OP = orders/order_placer.py; OM = orders/order_ma
 
 ## A. Verdict table
 ### A1. P3 draft (P3-S001 to P3-S134)
-STATUS: IN PROGRESS (S001-S100 done)
+STATUS: DONE (134 statements)
 
 | Statement | Verdict | Note |
 |---|---|---|
@@ -114,6 +114,40 @@ STATUS: IN PROGRESS (S001-S100 done)
 | P3-S098 | CONFIRMED | OP:1448-1463. |
 | P3-S099 | CONFIRMED | |
 | P3-S100 | CONFIRMED | config/system_config.yaml:642-644; core/config_loader.py:1687-1689; OP:1749, 2204-2208, 2230-2231; main.py:3072. |
+| P3-S101 | CONFIRMED | config/system_config.yaml:194, 739, 740, 660; core/config_loader.py:415-429, 1809; main.py:3004-3011 (min_pending_rr from app_config.system.entry_gate). Production-effective UNKNOWN correctly labelled. |
+| P3-S102 | CONFIRMED | |
+| P3-S103 | CONFIRMED | MON:989-992, 1322-1326, 1006-1007; the watch entry's fill figures are written only at MON:895-897 (_handle_partial). Open point 8: section D. |
+| P3-S104 | CONFIRMED | OP:1810-1811, 1943-1944, 2099-2100. INTERPRETATION consistent with MON:1033-1070 and MON:1250-1262 (COMPLETE -> COMPLETE returns False, no re-publish of OrderFilled). |
+| P3-S105 | CONFIRMED | OP:1977; MON:766, 1328-1333. |
+| P3-S106 | CONFIRMED | OP:1963; MON:895-897 (fill recorded only on PARTIAL polls), MON:779-783. |
+| P3-S107 | CONFIRMED | orders/eod_squareoff.py:1209-1232; SS:1074-1075; OP:818-833; OP:1948-1959. |
+| P3-S108 | CONFIRMED | Section C. |
+| P3-S109 | CONFIRMED | Section C (writer's scoping note; the plan section 3b items are all in this list, for P5). |
+| P3-S110 | CONFIRMED | Recomputed: P1-S106 has 83 unique IDs; 23 (11.2) + 60 (S109) = 83, no overlap, none missing, none extra; S109 per topic A01 4, A03 4, A04 22, A05 8, A06 4, A07 2, A09 16. |
+| P3-S111 | CONFIRMED | |
+| P3-S112 | CONFIRMED | |
+| P3-S113 | CONFIRMED | |
+| P3-S114 | CONFIRMED | |
+| P3-S115 | CONFIRMED | |
+| P3-S116 | CONFIRMED | MON:395-398 cited intent verified. |
+| P3-S117 | CONFIRMED | |
+| P3-S118 | CONFIRMED | |
+| P3-S119 | CONFIRMED | OP:121-124 (OP-NS2) verified. |
+| P3-S120 | CONFIRMED | |
+| P3-S121 | CONFIRMED | |
+| P3-S122 | CONFIRMED | |
+| P3-S123 | CONFIRMED | |
+| P3-S124 | CONFIRMED | |
+| P3-S125 | CONFIRMED | Add EXPIRED alongside REJECTED as a status A10 expects but the live monitor never publishes (P3-M01). |
+| P3-S126 | CONFIRMED | |
+| P3-S127 | CONFIRMED | OP:779-780 ("broker-order-id-keyed _fill_map") vs OP:1588-1607 verified. Could add the MON:400-403 FIX-071 Part B docstring (stale vs MON:346-357; A04's). |
+| P3-S128 | CONFIRMED | Could add that the primary partial path can also pass avg 0.0 (P3-M05). |
+| P3-S129 | CONFIRMED | Pointer list verified. |
+| P3-S130 | CONFIRMED | OP:1849, 2040, 2118, 1991; main.py:2815; FM:1052. |
+| P3-S131 | CONFIRMED | OP:2275 (_handle_exit_fill), 1786; orders/breakeven_manager.py:116; orders/smart_tgt_manager.py:237. |
+| P3-S132 | CORRECTED (completion) | Add orders/order_reconciler.py:4261 (remove_from_timeout_recovery caller) and :3447-3464 (private read of OrderPlacer._fill_map, P3-M04) to the A12 pointers. Rest confirmed. |
+| P3-S133 | CONFIRMED | FM:1020-1034; main.py:694-701, 825-829. |
+| P3-S134 | CONFIRMED | |
 
 ### A2. Carve-out addendum (P3A-S001 to P3A-S021)
 STATUS: IN PROGRESS

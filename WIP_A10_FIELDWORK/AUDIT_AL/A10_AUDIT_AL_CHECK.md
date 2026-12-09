@@ -9,7 +9,7 @@ the correction that A04 CG-02 is allocated to part AL (A11 pointer, explained; D
 
 ## A. Verdicts (AL-01 to AL-20; inline and pointer dispositions)
 
-STATUS: IN PROGRESS, continues at AL-20 (carve-out caller facts) and A.3 (inherited rows)
+STATUS: DONE
 
 Every cited line was re-opened at `970aabf` (static reading only). Abbreviations as in the draft (OP, OM, OPL, MON, FM, LD).
 Labels: FACT unless marked; Python semantics INTERPRETATION (A01 AUDIT section 1.6).
@@ -25,7 +25,7 @@ Labels: FACT unless marked; Python semantics INTERPRETATION (A01 AUDIT section 1
 | AL-05 | CONFIRMED | OP:961 (`order_protocol = self._default_protocol`), OP:572/617 (default "LIMIT_TRIPLE"), `orders/full_entry_engine.py` L93-103 (`order_protocol or self._default_protocol`; any other value raises `ValueError`); OP:1881-1896, 2071-2086, 2156-2171 (no `else`). |
 | AL-06 | CONFIRMED | OP:498-503 (`__slots__` without `strategy_obj`), OP:2174-2179, OP:2204-2208 (no `enabled` test), OP:2189 and 2213 (pre-fill `tgt_initial` / `sl_initial`), OP:2214-2221; `config/system_config.yaml` L642; `core/config_loader.py` L1687; `strategies/schema.py` L103-108; no committed strategy file sets `trailing_sl_*` (git grep: no hit); `main.py` L3061-3087 passes no `breakeven_manager`. KNOWN DEFECT reading for (i): see A.2.2. |
 | AL-07 | CONFIRMED, one correction to the KNOWN DEFECT statement | Facts confirmed: OM:148-171 (docstring L150 "Persist the broker-reported status snapshot"), OM:736-752 (unconditional status, quantity, price), MON:989-1012 (final figures only in `OrderFilled`). CORRECTED: "KNOWN DEFECT not considered on A10's side: the writer works as designed" contradicts the approved A03 R-04, whose condition (a) names the OMgr10 subscriber as the mechanism that fails and whose Owner field gives "A10 (the writer)". Corrected, after the A04 MO-04 precedent (A04 AUDIT L381, L4226): "A03 R-04's KNOWN DEFECT (provisional) is carried on A10's side (the writer) as A03 records it; it is not counted as a new A10 KNOWN DEFECT." AL.6's "KNOWN DEFECT not considered" line to read the same. Result (ISSUE, with MATCH parts) unchanged. |
-| AL-08 | CONFIRMED, two precisions | (1) Condition (c): the 0.0 requires a PARTIAL poll (a broker status string whose return is not established, A04 P06-S276) whose average is falsy (MON:765, 895-897); the "direct-route cancel" alternative is not independent, since a direct-route event carries `None`, and so 0.0 at OP:2024, only when the stored average is not positive (MON:1324-1326). "(c) not established" stands. (2) Severity line: "which follow a failed R3 cancel" is inexact: a refused R3 cancel untracks the order (MON:931-939), so no direct route follows it; the direct routes meet a stored fill only when the entry stayed watched after its first PARTIAL (the R3 cancel raised, A04 MO-13; or the R3 publish raised, P3-S062 R4 note, A04 MO-26). "Latent" unchanged. |
+| AL-08 | CONFIRMED, two precisions and one extension | Extension (FACT; caller side under carve-out (ii)): the 0.0 also reaches a gate through the stored price: `retry_tgt_for_trade` reads `entry_price = float(trade["entry_actual_price"] or 0.0)` (OP:2706) and passes it as `entry_fill` to the target-retry clamp (OP:2739 → OPL:560; P3A-S011, P3A-S012, P3A-S018), so a stored 0.0 (this record) or a NULL left by a failed record (AL-15) arrives there as 0.0; the target computation itself is skipped by the caller's `entry_price > 0` guard (OP:2714) and `tgt_initial` is used. OPL:281-282 states "0.0 -> fail open, no polarity check" for the same gate; what the clamp does with 0.0 is A09's. Same latent ISSUE, not a new record. (1) Condition (c): the 0.0 requires a PARTIAL poll (a broker status string whose return is not established, A04 P06-S276) whose average is falsy (MON:765, 895-897); the "direct-route cancel" alternative is not independent, since a direct-route event carries `None`, and so 0.0 at OP:2024, only when the stored average is not positive (MON:1324-1326). "(c) not established" stands. (2) Severity line: "which follow a failed R3 cancel" is inexact: a refused R3 cancel untracks the order (MON:931-939), so no direct route follows it; the direct routes meet a stored fill only when the entry stayed watched after its first PARTIAL (the R3 cancel raised, A04 MO-13; or the R3 publish raised, P3-S062 R4 note, A04 MO-26). "Latent" unchanged. |
 | AL-09 | CORRECTED (narrowed to one text) | NOT SUPPORTED as meaning-changing: the rehydrate docstring's "broker-order-id-keyed _fill_map" (OP:780). The same docstring states at OP:784-788 that the original key is the ord_-prefixed internal id and that the broker id is the post-restart synthetic key; read whole, the phrase describes the post-restart lookup (wording only; not raised). The FIX-028 text stands: its "on final failure, trigger soft_kill (not hard_kill)" (OP:1802-1804) conflicts with OP-NS5 (OP:141-160), whose update of 22-Jul-2026 keeps `hard_kill` (Rama, Decision 7): a later-dated source on the same behaviour; whether the protective methods retry is inside A11's code (pointer). Corrected title: "The FIX-028 docstring states a retry and a soft_kill for exit-placement failure, against OP-NS5's later-dated hard_kill (ISSUE (minor))". |
 | AL-10 | CONFIRMED | Add as HISTORICAL context for point 1 only: IA26 L1548 and L1693 ("no PARTIAL has ever been observed" live; not admitted runtime evidence). |
 | AL-11 | CONFIRMED | OM constructed with the bus at `main.py` L3046-3049 before OrderPlacer (L3061); subscribers appended in order (EV:263-295). |
@@ -37,8 +37,211 @@ Labels: FACT unless marked; Python semantics INTERPRETATION (A01 AUDIT section 1
 | AL-17 | CONFIRMED | OM:473-476 (`fetch_one`, no ORDER BY). |
 | AL-18 | CONFIRMED | See A.2.8. |
 | AL-19 | CONFIRMED, basis precision | A10-AP-36's NOT CONFIRMED is right (A.2.7). Precision: "EXITING trades have no fill-map entry for these callers (P3-S015)": P3-S015 covers only the timeout route. Basis (FACT, A13's file read as interface): the hard-kill flatten marks EXITING only rows with a non-zero `trades.qty_filled` (`capital/kill_switch.py` L1734-1739), which A10 writes only after popping the entry (OP:2098-2100, 2139-2144); a row whose quantity another component wrote while A10's entry was still mapped is outside A10's files (A12, A13). |
-| AL-20 | IN PROGRESS | |
+| AL-20 | CONFIRMED (caller-side only; see A.2.4) | OP:2872-2879, 3166-3173, 3565-3572, 2706-2724; OP:4153-4178 (`_resolve_fill_rr`), OP:571/616 (`rr_ratio` 2.0, not passed by `main.py`); OPL:319-368 (precondition L323, `placeable` read L328 and L352), OPL:557-577 (L564); `orders/price_math.py` L256, L284-294 (signature defaults `tick`, `margin_pct`); `screening/hard_gate.py` L60-61. One caller input to add (FACT, carve-out (ii)): at the target retry the clamp's `entry_fill` is `float(trades.entry_actual_price or 0.0)` (OP:2706, 2739 → OPL:560; P3A-S011, P3A-S012, P3A-S018), i.e. 0.0 when the stored price is NULL (a failed record, AL-15) or 0.0 (AL-08); see AL-08's extension in A.2.2. |
 
+
+### A.2 Rulings requested by the lead
+
+#### A.2.1 AL-04 part (i): the PARTIAL FILL alert's missing `severity` — KNOWN DEFECT test, each condition independently
+
+Verifications (all FACT at `970aabf`, static reading):
+- The call: OP:1906-1910 calls `self._notifier.send(title=..., body=..., source_module="order_placer")`; no `severity`.
+  Every other A10 notifier call passes one (OP:751, 1175, 1757, 1979, 2417, 4111, 4137, 4373, 4428; OP:4010-4012 uses
+  `send_alert_recorded(..., severity="CRITICAL")`).
+- The signature: `alerts/telegram_notifier.py` L348-356, `def send(self, severity: str, title: str, body: str,
+  source_module: str, context=None, write_sentinel=True)`: `severity` positional-or-keyword with no default; no `*args`
+  or `**kwargs`. No decorator on `send` (L344-347 are comments), no second `send` or class-level `send =` in the class, no
+  `__getattr__`, `__getattribute__`, `__new__`, `__init_subclass__` or metaclass in the file; no subclass of
+  `TelegramNotifier` anywhere in the repository (git grep, the four exclusions applied); no code rebinds `.send` or an
+  OrderPlacer's `_notifier` (git grep for `._notifier =`, `.send =`, `setattr(..., "send")`: only each class's own
+  constructor assignment).
+- The wiring: `main.py` L42 imports `TelegramNotifier` from `alerts/telegram_notifier.py`; the only construction in
+  `_main_locked` (L2193) is L2628-2642, at function-body level with no enclosing branch; the only `OrderPlacer(` is
+  L3061-3087 in the same function, passing `notifier=notifier` (L3078); no assignment to `notifier` lies between them (the
+  other assignment, L331, is in the separate boot-abort function). OrderPlacer stores it unwrapped (OP:634
+  `self._notifier = notifier`). `kill_switch.set_notifier` (L2648) and `effect_telemetry.assert_composition` (L4244;
+  `core/effect_telemetry.py` L152-215, calls `send_critical` only) do not wrap or rebind it. The construction reads the bot
+  token through the environment variable named by `alerts.telegram.bot_token_env` (L2629, `os.environ[...]`): if the
+  variable were absent the boot would stop with `KeyError` before OrderPlacer exists, so in any run that reaches the
+  handler the notifier is this `TelegramNotifier`. Argument binding precedes the body, so `telegram.enabled: false`
+  (L375-382) does not prevent the error.
+- The catch: the call sits inside `try:` (OP:1900); `except Exception as exc:` (OP:1911) catches `TypeError`; OP:1912 logs
+  `self._log.error("order_placer: partial_fill notifier.send failed: %s", exc)` and the handler returns normally. As the
+  writer says. (The body is built first, OP:1901-1905; a `None` price would raise `TypeError` in the f-string inside the
+  same `try`; the monitor never sends `None` on this event, MON:1045.)
+- No other sender: `OrderPartiallyTerminated` has one non-test subscriber, OP:697; the monitor holds no notifier (no
+  `notifier` or `.send(` in `broker/order_monitor.py`); git grep for "PARTIAL FILL", "FIX-130" and "Item 16" in
+  non-test code finds the alert only at OP:1898-1912. No other code sends the FIX-130 partial-fill alert.
+- Tests: `tests/unit/test_fix130_partial_fill.py` exercises the monitor only (its header L1-8); no test reaches the
+  placer's alert step. As the writer says.
+
+The four conditions (A01 AUDIT section 1.6):
+- (a) HOLDS: the code implements a mechanism for the case: the notifier call at OP:1906-1910.
+- (b) HOLDS (INTERPRETATION, Python call semantics): with the wired notifier, binding a call that omits a required
+  positional-or-keyword parameter raises `TypeError` for certain each time the step runs; no other notifier, wrapper,
+  adapter, default or `**kwargs` path exists (verifications above).
+- (c) NOT ESTABLISHED. First limb holds: the code says it handles the case (FIX-028 docstring OP:1788-1800; FIX-130
+  comment OP:1898; the monitor's FIX-130 Option A, MON:891-892, 910-930). Second limb (the case can arise under the
+  documented set-up) is not established: the step is reached only through `OrderPartiallyTerminated` for an in-session
+  ENTRY with a fill-map entry; the monitor publishes that event only when `entry.filled_qty > 0` (MON:1033), and
+  `entry.filled_qty` is assigned only in `_handle_partial` (MON:895-897; its only other value is the default 0, MON:67),
+  which runs only when the polled broker status is the literal "PARTIAL" (MON:86, 773-774). Whether the broker returns
+  that string is UNKNOWN / NOT ESTABLISHED: the approved A04 AUDIT lists "which status strings the broker returned
+  (transitional, PARTIAL, EXPIRED, SUBMITTED)" among the facts that need "the broker API documentation for the SDK
+  version in use, or captured `order_history` responses" (A04 AUDIT L4239; P06-S276), and on the same dependency A04
+  MO-02 gave "KNOWN DEFECT considered and not given: (c) not established" (A04 AUDIT L3795). The A09 AUDIT's approved
+  working reading of (c) gives "(c) not established" for "a server answer ... whose form is not established" (A09 AUDIT
+  L75). HISTORICAL only, not admitted runtime evidence: the legacy integrity audit records "no PARTIAL has ever been
+  observed" over 205 entry fills (`docs/audit/integrity_audit_2026.md` L1548; also L1693). The writer's (c) ("a LIMIT
+  entry partly filled at the broker; no non-committed option or input is needed") does not address this dependency; the
+  monitor comment "These are the exact Zerodha order status strings as documented in the SDK" (MON:84) is a legacy
+  claim that A04 had and did not accept as establishing the broker's vocabulary.
+- (d) HOLDS: no intent source found accepts the suppression; FIX-130 Item 16 states the alert (comment OP:1898; and the
+  commit message as the approved A04 AUDIT quotes it, commit `0cc0009`, 2026-05-30: "ENTRY leg cancelled immediately on
+  first PARTIAL; Telegram alert", A04 MO-13 at L3945); the notifier contract requires a tier (L357-363); added sources
+  (section C): the locked principle `fail_fast_no_silent` (LD L434-437) and the legacy record of the same missing-argument
+  pattern at another site as "a lost circuit-breaker ALERT" with a "one-line fix queued" (`docs/SYSTEM_MAP.md` L1409,
+  HISTORICAL).
+
+Ruling: I do NOT agree that the KNOWN DEFECT should be given. Corrected classification for AL-04 part (i): "ISSUE.
+FACT; INTERPRETATION. KNOWN DEFECT considered and not given: (a), (b) and (d) hold; (c) not established: the alert step
+is reached only after a broker status 'PARTIAL', whose return under the documented set-up is not established (A04
+P06-S276; A04 MO-02's precedent; A09 AUDIT section 1.6 reading of (c))." The ISSUE stands with no severity word (the
+alert is lost whenever the step runs; occurrence UNKNOWN). For ChatGPT's review, the writer's reading is recorded: if the
+broker's return of "PARTIAL" were treated as an ordinary case of the documented set-up, all four conditions would hold;
+on the A04 and A09 readings (c) is not established. AL.6 then shows KNOWN DEFECT given 0 and "considered and not given"
+5 (adding AL-04 (i)); the ISSUE count (9) is unchanged.
+
+#### A.2.2 The four considered-not-given readings (and AL-08's extension)
+
+| Record | Writer's reading | Ruling |
+|---|---|---|
+| AL-01 (d) | (a), (b), (c) hold; (d) fails: the outcome agrees with the comment's action and with the rehydrate docstring's choice | CONFIRMED. The rehydrate docstring states the choice not to route post-restart ENTRY events (OP:790-794: re-entering ENTRY rows "would route post-restart fills to _handle_entry_fill, which would call commit_to_used with an unknown reservation_id"), so at least one intent source agrees with the drop and (d) fails. With part (i) narrowed to the restart route (A.1), the reading is, if anything, firmer. No KNOWN DEFECT. |
+| AL-02 (b) | (a) holds; (b) fails: the outcome is wrong only if the order is live or later fills | CONFIRMED. A refused cancel (MON:1107-1126) can meet an order already ended at the broker; release and FAILED are then not wrong, so the actions do not fail for certain. The alert's "Broker rejected" text is false on this route, but a text is not a failing mechanism (A01 AUDIT section 1.6: a comment mismatch is an ISSUE). No KNOWN DEFECT. |
+| AL-06 (i) (c) | (a), (b) hold; (c) fails: no strategy sets `trailing_sl_enabled`; `main.py` passes no manager, "None = disabled" | CONFIRMED. No committed strategy file sets any `trailing_sl_*` field (git grep: none); `main.py` L3061-3087 passes no `breakeven_manager` (default None, OP:577, 622). The A09 AUDIT's reading gives "(c) fails" for "a wiring that the documented set-up does not produce" (A09 AUDIT L75, RE-08 parts (2), (3)). No KNOWN DEFECT. |
+| AL-08 (c) | (a), (b) hold; (c) not established (broker history) | CONFIRMED, with the precision in A.1 (both routes need a PARTIAL poll whose average is falsy; the direct-route alternative is not independent). The same broker-answer dependency (A04 P06-S276) applies; consistent with A.2.1. No KNOWN DEFECT. |
+
+#### A.2.3 A04 CG-02 in AL.2.3 (A11 pointer, explained; D-49)
+
+CONFIRMED. (1) Owner text: the draft's quotation "A04 (the calculator's contract); A10 (the normal exit path's 0.0
+default and the gross P&L against it)." is identical, character for character, to the A04 AUDIT at L4752 (block CG-02,
+L4742-4755) and to the committed map row 61 (evidence file `A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md` L117, and its D-49
+table row L283: "| 61 | CG-02 | A04 | A04_AUDIT_2026-11-13.md L4752 | P5-S006 |"). (2) Handoff point P5-S006: the
+dispatcher `_on_order_filled` (OP:1767-1786) sends ENTRY legs to `_handle_entry_fill` (L1783-1784) and every other leg to
+`_handle_exit_fill` (L1785-1786); the CG-02 code (OP:2323 `float(trade_row.get("entry_actual_price") or 0.0)`; OM:588-593)
+lies below that point, in exit work that D-48 B2 and Q1 give to A11. (3) Nothing in the draft audits A11 code for CG-02.
+(4) Not counted twice: AL-08 cites CG-02 only as a cross-reference ("an A11 pointer under D-49 ... its entry-side fact
+cites this record"); AL-15 names it in its owner cell as "CG-02 unchanged; disposed as an A11 pointer under D-49 in
+AL.2.3"; neither counts it, and AL.6 counts CG-02 among the two pointers that count nothing. The entry-side fact quoted
+(`trades.entry_actual_price` set only by `record_entry_fill`, OM:409-421; NULL after a failed record; 0.0 when 0.0 is
+passed) is right (P3-S076). The correction to the lead's brief (CG-02 in AL, ten D-49 items in AX) is applied
+consistently in AL.1.1, AL.2.3, AL.5 and AL.6.
+
+#### A.2.4 AL-20 and what AE-11 (ii) relies on
+
+CONFIRMED: every AL-20 statement and the AL.5 paragraph for AE-11 (ii) are caller-side facts within D-49 carve-out (ii)
+("the inputs passed, the result returned and how the caller uses it (including whether `placeable` is read), and the
+caller sequence and handoff") and D-44 P4 ("A10 owns the post-fill use and the caller sequence"): the inputs of the four
+`calc_tgt_price` calls (OP:2872-2879, 3166-3173, 3565-3572, 2715-2722), the ratio resolution (OP:4153-4178), the result's
+use (log, `tgt_price`, `intended_tgt`, no write-back; P3A-S006 to S009), the caller's absent checks, the clamp
+precondition, the three reads of `placeable` and the argument lists (no margin, no tick, so the signature defaults apply,
+`orders/price_math.py` L292-293). No formula, clamp internal, protocol internal or retry implementation is described;
+`DEFAULT_CIRCUIT_MARGIN_PCT` and formula A against B are left to A09 (PD-02, PD-10; Rama OPEN, A09-23). AE-11 (ii) can rely
+on AL.5's account, with two precisions: (1) "the caller makes no R:R or minimum-ratio test" rests on the code (OP:2863-2907
+contains no ratio test), P3A-S008 covering only sign, finiteness, side and rounding; (2) "the target sent is not the
+signal-time target that the R:R gate tested" means a separate computation from the fill (OP:2872-2879) whose value equals
+the gate-tested target only when the fill price, the carried stop and the ratio reproduce it; the gate tests the
+placement-time target (OP:933-958, AE-11). Add the target-retry input of A.1 (AL-20 row).
+
+#### A.2.5 The PENDING handoff (`core/state_store.py` L635, L654, L706, L734-736 against OP:1064-1071)
+
+Facts CONFIRMED: OP:1065 writes 'PENDING' before the broker call (FIX-071 Part A, comment OP:1061-1063; failure logged,
+L1066-1071, leaving 'PENDING_FILL' from `create_trade`, OMgr2 L12-13); `count_in_flight_orders` counts 'PENDING_FILL' only
+(L635); `count_active_positions` and `get_active_positions_with_identity` count OPEN, PARTIAL, PENDING_FILL (L654, L706);
+`_EXECUTED_TRADE_STATUSES` is PENDING_FILL, OPEN, PARTIAL, EXITING, CLOSED, CLOSED_MANUAL (L734-736). None includes 'PENDING'.
+Readers: `capital/risk_engine.py` L303-306 and the allocator (A09's).
+Owners CONFIRMED as A03 (the sets, `core/state_store.py`) and A09 (their use in the caps), with two corrections to the
+handoff text (AL.5 rows A03 and A09; AL-12's result cell):
+1. Part of the fact is already recorded: A03 P-07 ("The 'active' trade set excludes EXITING, PENDING and
+   UNKNOWN_IN_FLIGHT, although its docstring claims all live exposure", A03 AUDIT L1660) and its A09 side RE-11 (whose
+   point (c) leaves "whether a PENDING trade holds a live reservation" to A10 and A12, A09 AUDIT L1968-1976). What is new
+   from A10's side: (a) the executed set (L734-736), which A03 P-17 records as MATCH against FIX-181's text (A03 AUDIT
+   L1773), also omits 'PENDING', although FIX-181's comment counts a trade that "reached the broker as a live (or
+   live-bound) position" (L729-733); (b) A09 RE-28's analysis takes a committed-but-not-yet-OPEN row to be PENDING_FILL
+   (A09 AUDIT L2045-2051), while A10 leaves it 'PENDING'. The handoff should name A03 P-07 and P-17 and A09 RE-11 and
+   RE-28; A03 P-13 (the lock and write-order UNKNOWN) is not the record that bears on the sets.
+2. "the commit-to-OPEN window and the whole working stage are seen only through the reservation term" is wrong for the
+   window: `commit_to_used` pops the reservation (`capital/fund_manager.py` L2206, `_apply_commit`; A09 RE-28's code path
+   says the same), so between the commit and the OPEN write a 'PENDING' trade is counted by neither the floors nor the
+   reservation term; the same holds for a trade left 'PENDING' after a committed but failed record (AL-15) for the rest of
+   the session. Only the working stage (reservation held) is seen through the reservation term. AL-12's "(or 'PENDING_FILL'
+   only if the FIX-071 write failed), a status the floors do not count": the floors do count PENDING_FILL; only 'PENDING'
+   is uncounted.
+Left unclassified on A10's side: CORRECT. A10 writes 'PENDING' as its own FIX-071 text states; the sets and the
+docstrings that presume PENDING_FILL for a placed entry (L630-631, L641-642; `capital/fund_manager.py` L1565-1569) are
+other topics' texts about their own counts; the inconsistency is counted on the readers' side (A03 P-07) and the new parts
+go to A03 and A09 by handoff. No inherited record is changed.
+
+#### A.2.6 A04 CS-08: pointer to part AX
+
+CONFIRMED. A04 CS-08's Owner field gives A10 "the queue and the trade status" (A04 AUDIT block CS-08) and asks A10 and
+A12 to re-examine the four conditions. AX-01 part (iv) holds the wiring fact (the queue's only reader runs behind the
+reconciler's placer gate, OR L844-845, which `main.py` L3124-3139 never satisfies) and AX-01's "Result" holds A10's
+re-examination of (a) to (d); the trade-status side is AS-31's (cited by AX-01 (iii)); the AX draft states the
+count-once arrangement (AX.5 row "Part AL": "A04 CS-08 (allocated to AL) and AX-01 (iv) hold the same wiring fact: count
+once"). CS-08's G5b fallback to the placer's private `_fill_map` (OR L3449-3465) is A12's read of A10's attribute,
+unreached on the committed wiring (P3-M04); it gives no A10-side finding to count. The wiring fact is counted once. At
+assembly the pointer should name "AX-01 (iv)" (the draft says "part AX's record for A10-AP-24").
+
+#### A.2.7 A10-AP-36: the claimed conflict with OMgr4
+
+CONFIRMED (NOT CONFIRMED as a difference). OMgr4 (OM:17-19) names `status=OPEN, entry_actual_price, entry_time,
+qty_filled in one transaction`; the first UPDATE (OM:409-421) writes exactly those four (with `updated_at`) in one
+`transaction()`; the latency columns are written afterwards in a second, best-effort transaction (OM:487-495), which the
+method's own docstring announces (OM:404-406: "also computes and stores signal-to-fill latency metrics ... best-effort").
+OMgr4 does not name the latency columns, so the second transaction does not contradict it. The latency definitions name
+local columns (OM:438-440; `core/schema.sql` L186-188), as AL-19 says.
+
+#### A.2.8 A10-AP-28, AP-29, AP-39 given as MATCH: do the cited sources state the behaviour?
+
+- A10-AP-28 (AL-14): partly. FIX-017 (OP:1922-1924) states release and FAILED for every zero-fill terminal status; LD
+  P11b (L327) states FAILED on timeout; FIX-028 (OP:1799) states OPEN after a partial termination; M14 OM5 maps a broker
+  rejection to FAILED. None of the cited sources states "PENDING while working"; FIX-071 Part A does (OP:1061-1063). CORRECTED
+  in A.1 (source added; the readers' PENDING_FILL texts recorded as the other side, counted in A03 P-07 / A09 RE-11). MATCH
+  stands.
+- A10-AP-29 (AL-15): yes. The handler docstring (OP:2093-2096) and the BL-4 comment (OP:2129-2135) state the continuation
+  on the full-fill path ("logged but not re-raised", "DB recording of the fill still proceeds"); OP-NS3 (OP:125-130) states
+  that both paths are symmetric ("fill → commit → record → place_exits"), which carries the same order to the partial and
+  fallback paths (OP:1863 states only that the kill has fired). The locked principle LD L434-437 accepts a swallowed
+  exception "explicitly handled with documented recovery", and the docstring documents the recovery (the reconciler). The
+  comment's "nothing new can be placed" (OP:2134) is the open point the draft hands to A13 and A11. CONFIRMED.
+- A10-AP-39 (AL-18): yes. OP:691-692 states the synchronous OrderFilled subscription; LD EV4 (L570-572) states that the bus
+  invokes every subscriber within the publish call; OP-NS1 to NS3 (OP:116-130) and FIX-016 (OP:2152-2155) state the handoff
+  point and order; OP-NS5 (OP:141-145) states that exit-placement failure must not be re-raised inside the event handler,
+  which places the no-raise duty on the protective methods (A11). CONFIRMED.
+
+### A.3 Inline and pointer dispositions; inherited rows
+
+| Disposition | Verdict | Note |
+|---|---|---|
+| A03 R-06, inline FACT | CONFIRMED | OP:1948-1959 (non-ENTRY skip); OP:814-833 with the rehydration query `core/state_store.py` L1041-1078 (status filter only, no leg or date filter): an OPEN marker row with leg EOD is re-inserted after a restart; CO activation off (OP:961, AS-01). |
+| A04 CS-08, pointer to part AX | CONFIRMED | A.2.6. |
+| A04 CG-02, A11 pointer (D-49) | CONFIRMED | A.2.3. |
+| A02 T-14, further pointer to AS-01 | CONFIRMED | the protocol selection is AS-01's; the guard's A10 side is AL-06 (i). |
+| A07 XS-19, further pointer to AS-01 | CONFIRMED | handlers branch on `fill_entry.order_protocol` (OP:1881, 2071, 2156), set from `place()`'s default (OP:961, 1596). |
+| A09 FL-02, further pointer to AE-03 | CONFIRMED | no capital call on an OPEN or acceptance event (OP:1767-2240); the drift top-up is AE-03's. |
+
+Inherited rows (38): the quoted classification, status and treatment of every row equals direction Revision 1 section 5
+(script comparison of the quoted fields: 38 of 38 equal). The A10-side statements were re-read at the code; all are
+CONFIRMED except where A.1 or A.2 corrects the record they point to (A04 MO-11 and MO-13 through AL-01 and AL-03's
+precisions; A09 RE-28 through A.2.5's wording; A03 R-04 and A04 MO-04 through AL-07's KNOWN DEFECT wording). Checked
+specifically: C36a and K-28 (OP:1746-1750 and 2204-2208: `enabled` read only for the ORDER PLACED wording); M-07 and M-08
+(OP:693-700; the six unwrapped protective calls); P-06 (OP:1939; orders CHECK `core/schema.sql` L343-346 lacks REJECTED;
+MON:783 maps REJECTED to FAILED; no EXPIRED mapping); P-09 and R-14 (OM:473-476); MO-02 and MO-03 (OP:1963, 1977); MO-11
+(query with no date filter, L1074-1076); MO-14 (no cancel call in OP:1767-2240); MO-26 (pops at OP:1811, 1944); IN-02
+(OP:2214-2221); RP-09, RP-16, PD-02, PD-06, PD-07, PD-10 (A.2.4); VO-12 (trigger `core/schema.sql` L291-300 refuses the
+OPEN write on FAILED); FL-06 (pops OP:1811, 1944, 2100 before commits OP:1849, 2040, 2118); FL-07, FL-16, LR-05 (OP:1854-1878,
+2045-2068, 2123-2150); GA-02 (OM:408, 417; OM:714).
 
 ## B. Dispositions (script check against the manifest)
 

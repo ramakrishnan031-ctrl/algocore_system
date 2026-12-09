@@ -2,3 +2,4 @@
 18:25 IST checker skeleton created; sections A-E headings; draft sha256 be8a68df...
 18:31 IST checker section B done (55/55 PASS); section A in progress (AL-04 KD test drafted)
 18:44 IST checker section A in progress: AL-01 to AL-19 verdicts saved; AL-20, A.2 rulings, A.3 inherited rows next
+18:50 IST checker section A done (AL-01..AL-20; A.2 rulings; A.3 dispositions)

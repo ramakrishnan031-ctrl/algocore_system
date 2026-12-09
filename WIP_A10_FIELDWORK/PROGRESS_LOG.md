@@ -9,3 +9,4 @@
 - 2026-12-09 13:10 IST: Round 2 done (P1 123/8/7M; P2 140/4/7M). Boundary conflict found (D-44 P4 vs Q1 b: clamp and fill-time target inside A11 methods); reported; Round 3 briefs ready, held.
 - 2026-12-09 13:26 IST: Rama chose boundary (ii) (D-44 kept; narrow carve-out) and Round 3 (B); plan section 3a added; P3/P5 writers starting (Opus 5.5 high).
 - 2026-12-09 13:27 IST: read-back of (ii)/(B) confirmed by Rama; P3/P5 briefs final; Round 3 writers starting.
+- 2026-12-09 13:43 IST: P3 writer returned (134 statements); Claude wrote P3 carve-out addendum (P3A-S001-S021), line refs self-checked.

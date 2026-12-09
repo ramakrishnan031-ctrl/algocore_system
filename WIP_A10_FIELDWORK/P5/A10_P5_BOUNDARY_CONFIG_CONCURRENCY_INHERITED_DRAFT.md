@@ -628,7 +628,7 @@ behaviour. Legacy paths are in trading-system-prod-snapshot at 970aabf; project 
 
 ### 8.2 Legacy design documents and decision files
 - P5-S064 FACT: docs/locked_decisions.yaml: P8_P13 "Order architecture: CO + LIMIT TGT with fallback", order_protocol per strategy YAML
-  with CO_PLUS_TGT default (L304-315); P11b "Entry order fill timeout" (L325-331: cancel and FAILED on timeout; "On partial fill at
+  with CO_PLUS_TGT default (L304-315); P11b "Entry order fill timeout" (L325-332: cancel and FAILED on timeout; "On partial fill at
   timeout: force-exit the filled portion"); OP-LM1 kill-switch last-mile check (L626), OP-LM2 reservation release on every placement
   failure path (L648), OP-LM3 empty broker_order_id treated as placement failure (L676), with the superseded LIMIT_TRIPLE SL/TGT scope
   note (L669-675) and the per-protocol failure table (L683-687); RC18 "G5b order placement via adapter.place_order(); no order_placer
@@ -671,19 +671,19 @@ behaviour. Legacy paths are in trading-system-prod-snapshot at 970aabf; project 
 - P5-S071 FACT: orders/order_placer.py module docstring L1-214: OP1-OP11 (L12-36), OP-LM1-3 (L38-47), OP-BL8a-f (L55-88), OP-BL19a-d
   (L89-115), OP-NS1-5 (L116-157), OP-AR1-2 (L163-175), OP-EF2a-d (L176-206), "What This Module Does NOT Do" (L208-213); the leg routing
   comment block (L396-404); _PROTOCOL_TO_PRODUCT comment (L420-423); constructor comments (for example OP:631-632 "IC8 tick rounding",
-  OP:654-657 timeout queue "order_reconciler polls these", OP:690-692 synchronous subscription); method docstrings of place() (OP:871-900),
-  the handlers (OP:1768-1773, OP:1789-1807, OP:1915-1930, OP:2090-2097), rehydrate_fill_map (OP:774-801), get_timeout_recovery_trades /
-  remove_from_timeout_recovery (OP:758-769), _handle_placement_failure (OP:4392-4420), _persist_entry_orders (OP:4638-4655).
-- P5-S072 FACT: orders/order_manager.py OMgr1-OMgr11 (L10-40) and the exit_reason taxonomy comment (L86-92); orders/order_protocol_co.py
-  OPC1-OPC7 (L26-40) and the class docstring "(P8/P13 default)" (L69-76); orders/order_protocol_limit.py OPL1-OPL7 (L29-48) and the class
-  docstring "(P8/P13 fallback)" (L144-151); orders/entry_engine.py EE1-EE5 (L11-22); orders/full_entry_engine.py FEE1-FEE5 (L11-24) and the
-  place_deferred_exits docstring (FEE:122-145).
+  OP:655-657 timeout queue "order_reconciler polls these", OP:690-691 synchronous subscription); method docstrings of place() (OP:890-900),
+  the handlers (OP:1768-1773, OP:1789-1807, OP:1915-1937, OP:2090-2097), rehydrate_fill_map (OP:774-801), get_timeout_recovery_trades /
+  remove_from_timeout_recovery (OP:758-769), _handle_placement_failure (OP:4402-4421), _persist_entry_orders (OP:4646-4655).
+- P5-S072 FACT: orders/order_manager.py module docstring L1-46 (OMgr1-OMgr11 at L10-40) and the exit_reason taxonomy comment (L86-92); orders/order_protocol_co.py
+  module docstring L1-44 (OPC1-OPC7 at L26-40) and the class docstring "(P8/P13 default)" (L69-76); orders/order_protocol_limit.py module docstring L1-49 (OPL1-OPL7 at L29-48) and the class
+  docstring "(P8/P13 fallback)" (L144-151); orders/entry_engine.py module docstring L1-26 (EE1-EE5 at L11-22); orders/full_entry_engine.py module docstring L1-24
+  (FEE1-FEE5 at L11-18) and the place_deferred_exits docstring (FEE:135-145).
 - P5-S073 FACT (intent texts in other files that describe A10 behaviour): core/events.py L255-257 (async dispatch "e.g.
-  OrderPlacer._on_order_filled"), broker/order_monitor.py L1027-1032 (FIX-028 event order) and L340-356 / L398-404 (orphaned-PENDING:
+  OrderPlacer._on_order_filled"), broker/order_monitor.py L1027-1032 (FIX-028 event order) and L341-356 / L399-403 (orphaned-PENDING:
   detect-only text against the rehydrate docstring's "must be marked FAILED with capital released"; A04's texts), capital/kill_switch.py
   L245 (docstring usage example `on_hard_kill_cancel_fn=order_placer.cancel_all_open`; OrderPlacer defines no cancel_all_open, grep),
   orders/breakeven_manager.py L395-397 ("main.py never constructs a BreakevenManager"), capital/position_sizer.py L296 and L490 (FIX-066:
-  "order_placer places at entry_price * (1 + entry_offset_pct)"), core/state_store.py L1052-1055 and L1083-1093 (rehydration and orphan
+  "order_placer places at entry_price * (1 + entry_offset_pct)"), core/state_store.py L1050-1055 and L1082-1093 (rehydration and orphan
   query docstrings).
 
 ### 8.5 Alert and log texts (A10 files; wording as intent of what the operator is told)
@@ -692,8 +692,8 @@ behaviour. Legacy paths are in trading-system-prod-snapshot at 970aabf; project 
   shares | unfilled portion cancelled" (OP:1902-1907), "ORDER REJECTED — <symbol>" on the zero-fill status path (OP:1980) and in
   _handle_placement_failure with fallback "unknown" (OP:4429), "LOW LIQUIDITY -- <symbol>" (OP:4112, 4138); A11-side titles
   "EMERGENCY EXIT -- <symbol>" (OP:4013) and "EXIT CHECK — <symbol>" (OP:4374). Log event names used as intent markers include
-  "order_placer.rehydrate_fill_map" (OP:836), "order_placer.timeout_status_update_failed" (OP:1453), "EF2_TRACK_FAILURE_CLEANUP" (OP-EF2a,
-  OP:185), "order_placer.record_fill_failed" (OP:2148). No alert title exists in order_manager.py, the protocol files or the engines.
+  "order_placer.rehydrate_fill_map" (OP:836), "order_placer.timeout_status_update_failed" (OP:1453), "EF2_TRACK_FAILURE_CLEANUP" (OP-EF2a
+  OP:184; emitted at OP:1716), "order_placer.record_fill_failed" (OP:2148). No alert title exists in order_manager.py, the protocol files or the engines.
 - P5-S075 FACT (tests as documents, not run): the legacy tests that exercise A10 code are evidence of the tested claim only (Master
   System Investigation Index L231). This part did not inventory them; P1-P3 cite individual tests where used.
 

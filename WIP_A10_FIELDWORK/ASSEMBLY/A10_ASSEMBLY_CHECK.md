@@ -212,7 +212,71 @@ statements for relevance.
 - Result: PASS (0 missing references).
 
 ## F. Spot check against the code
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: each statement's cited baseline lines opened with `git show 970aabf:<path> | sed -n` (checkwork/L.sh; static read of
+the read-only clone; nothing run or imported), and enclosing-method checks with awk over the same blob. 53 items checked
+(evidence 1: 12; evidence 2: 13; evidence 3: 12; evidence 4: 10; evidence 5: 6 rows), all against the text as carried in the
+evidence files (corrected form where corrected).
+
+| # | Statement (file) | Lines opened | Result |
+|---|---|---|---|
+| 1 | P1-S004 (1) | OP:871-890 | CONFIRMED (keyword-only `*` L873; `-> None` at L889, as the check noted) |
+| 2 | P1-S029 (1) | OP:251-256; git grep callers | CONFIRMED (only non-test call OP:990) |
+| 3 | P1-S050 (1) | OP:905-915 | CONFIRMED (min/max with release_ltp ± buffer) |
+| 4 | P1-S053 (1) | OP:936-946 | CONFIRMED (gate only if min_effective_rr > 0 and entry != sl) |
+| 5 | P1-S055 (1) | OP:959-962 | CONFIRMED (`order_protocol = self._default_protocol`) |
+| 6 | P1-S065 (1) | OP:1063-1071 | CONFIRMED (non-fatal PENDING write) |
+| 7 | P1-S075 (1) | OP:1291-1294, 4073-4077 | CONFIRMED (LIVE + adapter; early return when disabled) |
+| 8 | P1-S079 (1, corrected) | OP:1030, 1055, 1092, 1186, 1254, 1300, 1340 | CONFIRMED (seven calls; finals; symbol absent at 1030 and 1254) |
+| 9 | P1-M02 (1) | core/schema.sql:158-161, 291-300 | CONFIRMED (GLOB clause; trigger with NEW<>OLD) |
+| 10 | P1-S064 (1, corrected) | capital/kill_switch.py:517-521 | CONFIRMED (code L519-520) |
+| 11 | P1-S012 (1) | SP:1486-1532 | CONFIRMED (retry_count >= 3; put timeout 1.0; release "requeued_transient_error"; queue.Full) |
+| 12 | P1-M01 (1) | OP:1466-1475 | CONFIRMED (generic BrokerError -> handler -> raise) |
+| 13 | P2-S013 (2) | FEE:93-103 | CONFIRMED |
+| 14 | P2-S016 (2, corrected) / P2-S049 | OP:1345-1356 | CONFIRMED (call at 1345; ten keywords; no tag) |
+| 15 | P2-S025 (2) | order_protocol_co.py:101-104 | CONFIRMED (entry_order_type comment L103) |
+| 16 | P2-S027 CO call (2) | order_protocol_co.py:120-135 | CONFIRMED (order_type "SL", trigger_price=sl_price, variety "co"; `except BrokerError: raise`) |
+| 17 | P2-S038/S039 (2) | order_protocol_limit.py:207-220; zerodha_adapter.py:495-506 | CONFIRMED (price 0.0 for MARKET; adapter defaults 0.0 / "regular" / None) |
+| 18 | P2-S038 tag (2) | core/ids.py:118-124 | CONFIRMED (`tag[:16]`) |
+| 19 | P2-S051 (2) | OP:1403-1433 | CONFIRMED (no sleep; acquire() comment) |
+| 20 | P2-S052 (2) | OP:1448-1465 | CONFIRMED (best-effort UNKNOWN_IN_FLIGHT; queue; raise; no release) |
+| 21 | P2-S072 (2) | fund_manager.py:637-643; OP:4450-4454 | CONFIRMED (docstring "Idempotent"; return ignored) |
+| 22 | P2-S082 (2, corrected) | OM:222-228 | CONFIRMED (ten sizing columns) |
+| 23 | P2-S087/S088 (2) | OP:4663-4676 | CONFIRMED (no price/trigger; order_type "SL" for CO else "LIMIT"; leg "ENTRY") |
+| 24 | P2-M01 (2) | OP:4404-4446 | CONFIRMED (docstring "Cancellation is first"; log 4422 and alert 4425-4437 before cancel 4442) |
+| 25 | P2-M06 (2) | OM:375-378 | CONFIRMED (literal 'PENDING') |
+| 26 | P3-S007 / P3-S020 (3) | OP:1773-1786, 2097-2101 | CONFIRMED (get under lock, released; separate pop, result unchecked) |
+| 27 | P3-S026 (3) | OP:1849-1863 | CONFIRMED (result unread; logged and swallowed; BL-4 comment) |
+| 28 | P3-S030 (3) | OP:1904-1912; alerts/telegram_notifier.py:348-356 | CONFIRMED (severity is a required positional, not passed) |
+| 29 | P3-S033 (3) | OP:1936-1946 | CONFIRMED (four statuses; pop; return on None) |
+| 30 | P3-S035 (3) | OP:1961-2016 | CONFIRMED (alert only FAILED/REJECTED; release; FAILED; each step in try) |
+| 31 | P3-S055/S059, P5-S001 (3/4) | OP:1880-1899, 2070-2088, 2155-2173 | CONFIRMED (if/elif at 1881/1889, 2071/2079, 2156/2164; calls 1882/1890, 2072/2080, 2157/2165; no try; no else) |
+| 32 | P3-M01 (3) | MON:85-89 | CONFIRMED (no EXPIRED status set) |
+| 33 | P3A-S004 (3) | OP:2872-2879 | CONFIRMED |
+| 34 | P3A-S013/S014 (3) | LIM:319-330 | CONFIRMED (`if upper_c or lower_c`; SL clamp with entry_fill) |
+| 35 | P3A-S015 (3) | LIM:328-330 | CONFIRMED (`not sl_res.placeable` -> CRITICAL) |
+| 36 | P3A-S019 (3) | LIM:556-577 | CONFIRMED (placeable read; TgtOnlyResult(placed=False, clamped=True, unplaceable=True)) |
+| 37 | P3-S014 (3, corrected) / P5-S014 | order_reconciler.py:4255-4263 | CONFIRMED (remover call at 4261 inside the 4259 guard) |
+| 38 | P5-S006 (4) | OP:1783-1786 | CONFIRMED |
+| 39 | P5-S015 (4) | order_reconciler.py:301, 321, 844-845; main.py:3124-3139 | CONFIRMED (no order_placer passed) |
+| 40 | P5-S029 (4, corrected) | OM:38-40, 355-356; state_store.py:517-519 | CONFIRMED (callers must not wrap) |
+| 41 | P5-S038 / P5-M07 (4, corrected) | main.py:3651, 3797, 3955 | CONFIRMED |
+| 42 | P5-S046 (4) | OP:790-795, 819-820 | CONFIRMED |
+| 43 | P5-M04 (4) | yaml:48; main.py:2326, 3082 | CONFIRMED |
+| 44 | P5-S011 (4) | OP:4576-4580, 3267, 4442-4445 | CONFIRMED (reason required; one-argument call at 3267) |
+| 45 | P5-S028 (4) | OP:646-647 | CONFIRMED (threading.Lock) |
+| 46 | P5-S003 (4) | OP:1895-1899, 2085-2088, 2170-2173 | CONFIRMED (no else) |
+| 47 | P5-S032 (4, corrected) | (file path screening/retest_monitor.py confirmed by F3 inventory) | CONFIRMED |
+| 48 | Evidence 5 row 6 (M-31) | OP:421-428 | CONFIRMED (comment 421-424, map 425-428) |
+| 49 | Evidence 5 row 62 (CG-05) | OP:2347-2352; cost_calculator.py:272-280 | CONFIRMED (no direction parameter or argument) |
+| 50 | Evidence 5 rows 5/63 | OP:2323-2338 | CONFIRMED ("MIS" default with WARNING; _PRODUCT_TO_INTENT) |
+| 51 | Evidence 5 rows 43/59/60/103 handoff | OP:2940, 3622, 3643 (enclosing defs 2825, 3491) | CONFIRMED (inside _place_limit_triple_exits / _retry_limit_triple_exits) |
+| 52 | Evidence 5 row 71 (IN-07) handoff | OP:2911-2912 (in def 2825), 3407-3409 (in def 3361) | CONFIRMED |
+| 53 | Evidence 5 rows 61-64, 129, 135 handoff | OP:1783-1786 | CONFIRMED (dispatcher to _handle_exit_fill) |
+
+Result: 53 of 53 CONFIRMED; no discrepancy between the carried statements and the baseline code. Minimum per file met (12 / 13 /
+12 / 10 for evidence 1-4).
 
 ## F2. Evidence file 5 (the prior-topic handoff map)
 STATUS: DONE

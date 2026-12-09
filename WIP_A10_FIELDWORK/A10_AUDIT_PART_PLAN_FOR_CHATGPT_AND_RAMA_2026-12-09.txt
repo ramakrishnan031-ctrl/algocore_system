@@ -1,5 +1,5 @@
-A10 AUDIT — PART PLAN (for ChatGPT's review, then Rama's approval)
-Prepared by Claude: 09-Dec-2026, 16:53 IST. Basis: Document 04, section 4, step 6 and section 5; Document 08, section 6; the
+A10 AUDIT — PART PLAN, REVISION 1 (for ChatGPT's review, then Rama's approval)
+Prepared by Claude: 09-Dec-2026, 16:53 IST; Revision 1: 16:57 IST, after ChatGPT's review of the same day (M-01, M-02). Basis: Document 04, section 4, step 6 and section 5; Document 08, section 6; the
 committed A10 STUDY (main 2a43913, Revision 3); D-48 (B1, B2, method), D-49 (Q1 (b), the carve-out, the eleven items, assembly);
 the A09 AUDIT precedent (D-46). Nothing started; no helper running.
 
@@ -23,20 +23,32 @@ Totals: 40 AUDIT points (A10-AP-01..40), 24 UNKNOWNs (A10-U-01..24), 140 inherit
 recorded" for the 26 + 6 Open Issues Register entries naming or mentioning A10 (they stay under their topics, as in A09 AUDIT 4.2).
 A manifest (one row per item -> part) is built by script from the STUDY and evidence file 5 and given to each helper; the
 assembly check confirms every item is disposed of exactly once.
-Intent sources: no separate collection round. The STUDY already holds the inventory (P5 section 8, P5-S063 to S075, file:line);
-each writer starts from it and adds its own search; the assembler collects every source cited into the AUDIT's intent-sources
-evidence file (as A09 had).
+Intent sources (M-01): no separate collection round; completeness is checked instead, at three levels:
+ - each part writer searches every Document 04 section 5.1 source family for its scope (configuration and strategy files,
+   documents and legacy technical records, comments and docstrings, names, log and alert texts, earlier approved records,
+   Rama's recorded intent), using the STUDY inventory (P5-S063 to S075) as a starting point, not a limit, and records which
+   families it searched and how;
+ - the part checker re-checks that search and the distinction between a source that states intended behaviour and evidence of
+   actual behaviour, and adds any relevant source missed;
+ - the assembler collects every source cited into the AUDIT's intent-sources evidence file, and the assembly checker checks it
+   for omitted, duplicated, misattributed or mischaracterised sources (including sources found by the parts but not in the
+   STUDY inventory) and verifies that every 5.1 family is covered across the four parts.
 
 3. HELPER ROUNDS (D-48 limits: at most two helpers at a time; the next round only after both have returned)
  Round 1: writers AE and AS.      Round 2: checkers AE and AS.
  Round 3: writers AL and AX.      Round 4: checkers AL and AX.
- Round 5: assembler (AUDIT + intent-sources evidence file).   Round 6: assembly checker (also the cross-part check: duplicates,
- contradictions between parts, items disposed of once).   Then Claude's independent check.
+ Round 5: assembler (AUDIT + intent-sources evidence file).   Round 6: assembly checker.   Then Claude's independent check.
+Independence (M-02): each part checker is a different helper from that part's writer (no helper checks its own work) and checks
+every result statement by statement against the baseline code and cited evidence. The assembly checker covers at least: all 204
+items disposed of exactly once, in the right part, none omitted or duplicated; every relevant Document 04 section 5.3 category
+considered in each part; every section 5.4 field present for each result; contradictions, duplicate or inconsistent findings and
+unresolved references across parts; handoffs addressed to the right owner topic; the intent-source completeness check (M-01);
+inherited IDs, owners, classifications, statuses and treatments unchanged.
 Each helper read-only on both repositories; skeleton saved first; save and back up to wip/a10-fieldwork at least every 15
 minutes (the scanner runs before every push); no legacy file run, imported or tested; no endpoint contacted.
 Model: Claude Opus 5.5, high (as D-48).
-Compared with A09's AUDIT (which had two intent-source rounds and a separate cross-part check), this keeps the same checks with
-two fewer rounds.
+This is a reduced arrangement compared with A09's AUDIT (D-46: two checked intent-source halves and a separate cross-part check):
+those checks are kept but assigned within the six rounds, as set out above; it is not identical to A09's workflow.
 
 4. AFTER THE AUDIT
 ChatGPT's step-7 review; on PASS, the AUDIT commit (AUDIT + intent-sources evidence, DRAFT; Topic Completion Register; the AUDIT
@@ -49,3 +61,6 @@ step-5 review passed STUDY Revision 3 on 09-Dec-2026. Then step 8: every issue r
      Claude checks independently); recorded as D-50 with the AUDIT commit. Or another method.
  (3) Model and effort: Claude Opus 5.5 high (Recommended: same as the STUDY; the AUDIT disposes of 204 items (40 + 24 + 140) and checks every flow against
      intent) / Opus 5.5 medium (cheaper; more risk of missed issues).
+
+REVISION 1 CHANGE NOTE: M-01 (intent-source completeness controls, section 2) and M-02 (checker independence and the assembly
+check's coverage, section 3) added; the A09 comparison reworded; nothing else changed.

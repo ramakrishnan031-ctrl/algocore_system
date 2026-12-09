@@ -25,3 +25,4 @@
 - 2026-12-09 16:37 IST: M-07 applied (Revision 3); commit re-staged (sha 1a3cc892...); Rev 3 package built.
 - 2026-12-09 16:44 IST: STUDY committed 2a43913 (Rama approved; post-push identical); Sources files prepared.
 - 2026-12-09 16:53 IST: ChatGPT verified 2a43913; AUDIT part plan drafted for ChatGPT review.
+- 2026-12-09 16:57 IST: AUDIT part plan Rev 1 (M-01, M-02).

@@ -1,0 +1,6 @@
+# Reviewed false positives only (exact string # reason). Never a real identifier.
+noreply@anthropic.com # the mandatory Co-Authored-By trailer address (project rule 8), not a personal address
+0.0.0.0 # the validator's own description of allowed addresses (non-routable placeholder), not an IP address of any machine
+SHA224 # hash-algorithm name in the validator's list of allowed technical terms
+ISO8601 # date-format standard name in the validator's list of allowed technical terms
+AES128 # cipher name in the validator's list of allowed technical terms

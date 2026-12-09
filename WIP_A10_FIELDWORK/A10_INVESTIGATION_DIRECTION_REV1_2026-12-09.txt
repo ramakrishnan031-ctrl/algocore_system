@@ -1,0 +1,359 @@
+A10 INVESTIGATION DIRECTION — REVISION 1
+Order Creation, Placement and Entry Protocols
+Issued: 08-Dec-2026 (ChatGPT); Revision 1: 09-Dec-2026
+Project: Trading_System-v2_redesign (algocore_system)
+Phase: Phase 1 — legacy-system study and audit only
+Authority: Rama, Project Owner and Final Decision Maker
+
+REVISION 1 NOTE
+Prepared by Claude on 09-Dec-2026 at Rama's instruction (his decision 1 of 09-Dec-2026), for ChatGPT's verification against
+the approved records. Only section 5's inherited handoff list changes; every other section is ChatGPT's text of 08-Dec-2026, unchanged.
+Rama's decisions of 09-Dec-2026 on the boundaries B1 and B2, the working method and the model/effort are recorded separately
+(proposed Decision Register D-48) and are not part of this direction.
+
+1. AUTHORITY AND START POSITION
+
+Rama has authorised proceeding with A10 after A09 was closed. A09 is CLOSED following Decision D-47 and ChatGPT's verification of approval commit 3d46edb. A10 is the next topic in the approved Master System Investigation Index, under D-23.
+
+This direction authorises A10's opening/checkpoint work. It does not authorise V2 design, legacy repair, tuning, implementation, deployment, live trading, or any change to the legacy system.
+
+The handover screenshot says the validator passed 95 checks and identifies algocore_system main at 62d3e5e. Treat those as handover-reported facts until independently rechecked from the current repository. The named file CLAUDE_NEW_CHAT_HANDOVER_A10_START_2026-12-08.md was not available in the material supplied to ChatGPT in this chat; only the screenshot was available. If the markdown handover contains additional material facts, surface them at the checkpoint rather than assuming them.
+
+2. GOVERNING PROCEDURE — MUST FOLLOW
+
+Before A10 work, Claude must review:
+- Document 04, Topic Investigation Workflow & AI Continuity Protocol, Revision 6.
+- The approved Master System Investigation Index, A10 entry and index rules.
+- Documents 05, 07, 08 and 10 where relevant.
+- Decision Register, especially D-23, D-24, D-25, D-47 and any applicable A04/A09 boundary decisions.
+- The approved A01–A09 reconciled topic records and relevant open-issue/audit-register handoffs.
+
+Document 04 sequence applies:
+1. ChatGPT issues the investigation direction and focused questions.
+2. Claude inspects the actual repository through a local read-only clone.
+3. Claude records exact paths, functions/classes, line references and commit studied.
+4. Claude traces inputs, logic, validations, outputs, storage and handoffs, recording unknowns.
+5. ChatGPT independently reviews/challenges the STUDY.
+6. Claude performs the whole-topic AUDIT against actual and intended behaviour.
+7. ChatGPT reviews/challenges the AUDIT.
+8. Every issue is raised with Rama; treatment or OPEN status is recorded.
+9–10. Reconcile findings and prepare the authoritative RECONCILED TOPIC RECORD.
+11–13. Prepare the complete package; ChatGPT reviews every file; Rama approves or rejects.
+
+Do not skip stages or treat this direction as approval of later documents or commits.
+
+3. APPROVED A10 SCOPE — DO NOT EXPAND OR ALTER
+
+Topic: A10 — Order creation, placement and entry protocols
+Order: P4
+Document 08 coverage: item 10
+Prerequisites: A04 and A09 — both are CLOSED.
+
+Scope:
+- Order construction.
+- Entry orchestration.
+- Order placement.
+- CO and limit protocols.
+- Broker submission call sites.
+- Broker acknowledgements as consumed by the A10 order workflow.
+- Entry-stage order state transitions.
+
+Approved index paths:
+- orders/order_placer.py
+- orders/order_manager.py
+- orders/order_protocol_co.py
+- orders/order_protocol_limit.py
+- orders/entry_engine.py
+- orders/full_entry_engine.py
+- Broker submission call sites, with the A04 adapter implementation remaining A04-owned.
+
+Ownership boundaries:
+- A04 owns the broker protocol, broker adapter implementation and broker-state mapping. A10 studies its caller-side use and the order-lifecycle decisions made by A10; do not duplicate A04's adapter investigation.
+- A09 owns entry-price derivation, sizing, risk and capital decisions. A10 consumes those outputs and studies its order-side effects and lifecycle; do not reopen A09's decisions or re-investigate its owned calculations.
+- A10 ends at the accepted, working or filled order and its handoff to position management.
+- A11 owns post-entry protection, position management and trade exits. Do not absorb A11's logic into A10.
+- A12 owns end-of-day square-off and reconciliation; A10 records only its own boundary and handoff.
+- A01 owns main.py orchestration; A10 may cite relevant call sites, not take over A01's file.
+- A02 owns configuration definitions; A10 studies how its order workflow consumes relevant settings, not the configuration loader/schema.
+
+No change to the approved index, topic order, scope or ownership boundaries is authorised by this direction.
+
+4. INVESTIGATION QUESTIONS — STUDY THE CODE, DO NOT ASSUME ANSWERS
+
+A. Entry handoff and order construction
+1. What exact object/data reaches each A10 entry route, from which caller, and with what status/contract?
+2. Which values are consumed from the signal and A09 outputs: symbol/instrument, side, product, quantity, entry, stop, target, order type, trigger/limit price, strategy and identifiers?
+3. Where is the broker order payload assembled? Record every field, transformation, default, validation and omission.
+4. Are different entry routes materially different (including FCFS, enforce, gate, retest or any other actual route found)? Map each route independently; do not infer that all routes use the same placer or protocol.
+5. What prevents an invalid, incomplete, stale or already-processed order from reaching submission? Identify checks that are absent as well as checks that exist.
+
+B. Order protocols and price handling
+6. How are CO and LIMIT protocols selected, configured and executed? What happens when the strategy configuration omits order_protocol or provides an unsupported value?
+7. Does the order path use strategy-specific order_protocol values, defaults or hardcoded choices? Trace the actual readers and branches.
+8. How are entry, limit, trigger, stop and target values transformed, rounded or tick-snapped before submission? Keep A04's adapter-side tick snapping as an A04 boundary, while documenting what A10 passes to it.
+9. Trace A10's post-fill use of clamp_exit_into_band, including the shared circuit-margin constant's use only as needed to understand the A10 caller sequence. A09 owns the helper implementation and shared calculation; A07 owns the pre-fill decision.
+10. Trace the fill-time target calculation (including calc_tgt_price) and compare its inputs and outputs with the prices supplied by A09. Do not infer intended behaviour from names or comments.
+
+C. Submission, acknowledgement and lifecycle
+11. For every submission route, trace the exact call into the A04 adapter and the return/exception contract A10 receives.
+12. How are broker acknowledgements, order IDs, pending/open/working states, partial fills, fills, rejects, cancellations, timeouts and unknown outcomes represented and persisted by A10?
+13. What is the source of truth at each stage: local order state, broker response, broker state mapping, database row, in-memory state or another source?
+14. How are retries, duplicate submissions, repeated callbacks, concurrent events and process interruption handled? Can a retry create a second broker order? Establish evidence, or mark runtime behaviour UNKNOWN / NOT ESTABLISHED.
+15. What happens when place() declines an entry without raising, or when the placer raises an exception? Identify exactly which exceptions are caught, propagated, logged or converted into statuses.
+16. How are order events correlated to the originating signal/trade/request? Are identifiers stable and unique across retries and partial fills?
+17. Which state transitions trigger A09 reservation commit/release or related capital calls? A10 studies its caller-side sequencing and calls; A09 owns the capital method semantics. Reconcile the boundary with A09's approved record.
+18. What is handed to A11 after acceptance, working status or fill? Identify the exact payload, state, identifiers, prices and timing. Stop at the A10/A11 boundary.
+
+D. Failure handling, concurrency and persistence
+19. Trace every validation failure, broker failure, timeout, malformed response and unexpected state through A10 to its recorded outcome.
+20. Identify locks, queues, callbacks, worker/thread interactions and ordering assumptions that affect duplicate prevention or state transitions.
+21. Trace order creation and state persistence, including writes, updates, transaction boundaries and recovery reads. A03 owns the database implementation/schema; A10 owns its use and order-state decisions.
+22. Identify any order that can be submitted without durable local intent/state, or any local state that can claim submission without a corresponding broker call. Do not infer runtime occurrence.
+23. Establish what can and cannot be recovered after process restart, and what evidence is absent.
+
+E. Intended behaviour and whole-topic audit
+24. Collect every admitted intent source relevant to A10: configuration keys and strategy files, documentation, legacy technical records, comments/docstrings, names, logs/alerts, earlier approved topic records and Rama's recorded intent. Distinguish source statements from code facts.
+25. Compare intended and actual behaviour across every A10 route and flow, not just the normal successful order path.
+26. Record matches as well as issues, with exact evidence and classification.
+27. Record UNKNOWN / NOT ESTABLISHED wherever runtime, broker, VM, log, database or other unavailable evidence would be required. Never turn absence of evidence into a defect or a match.
+28. Do not assign KNOWN DEFECT unless Document 04's classification standard is met by evidence. Do not silently resolve contradictory sources.
+
+5. INHERITED HANDOFFS — TRACE, DO NOT REOPEN OR RECLASSIFY (REVISION 1)
+
+Authority: the A10 owner rows of the approved A01-A09 RECONCILED TOPIC RECORDS (algocore_system main `62d3e5e`) govern the inherited
+handoff IDs and count (Rama, 09-Dec-2026; ChatGPT's checkpoint review of 09-Dec-2026). Total 140 items: A01 7, A02 9, A03 10,
+A04 40, A05 12, A06 12, A07 7, A08 4, A09 39. IDs that a record only mentions in its boundary text are not A10 handoffs.
+
+Rules:
+- Each item keeps its original topic owner, ID, classification, status and treatment. A10 records its own side of each handoff only.
+- No approved A01-A09 record, owner field, register entry, classification, status or treatment is changed.
+- Earlier topics' Open Issues Register entries stay under their originating topics; naming A10 as an owner, or mentioning A10 in
+  another field, does not transfer them to A10.
+- Columns below: ID | classification (Audit Findings Register, shortened where marked (…); the AUDIT governs) | status | treatment.
+  Items not entered in the Audit Findings Register (MATCH items and records observations, under its "Not entered" rule) show
+  the AUDIT's own result instead, with status and treatment "—".
+
+A01 -> A10 (7): A01_RECONCILED_TOPIC_RECORD_2026-11-06.md, section 15 ("15. Cross-topic handoffs"), owner row A10.
+  - C36a | ISSUE; FACT | AGREED | Group H (AGREED, 06-Nov-2026, with its exceptions)
+  - B-36 | ISSUE; FACT | AGREED | Group D (AGREED, 06-Nov-2026, with its exceptions)
+  - M-07 | ISSUE (with a MATCH part); FACT | AGREED | Group I (AGREED, 06-Nov-2026, with its exceptions)
+  - M-08 | ISSUE; FACT, INTERPRETATION | AGREED | Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the stuck watch entry is for A04 and A10 to confirm
+  - M-28 | ISSUE; FACT, INTERPRETATION | AGREED | Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the site postures are their owners'
+  - M-31 | ISSUE; FACT | AGREED | Group I (AGREED, 06-Nov-2026, with its exceptions)
+  - M-44 | MATCH; FACT (A01 AUDIT, item M-44) | — | —
+
+A02 -> A10 (9): A02_RECONCILED_TOPIC_RECORD_2026-11-09.md, section 15.2 ("15.2 A02 items handed to other topics"), owner row A10.
+  - L-14 | ISSUE; FACT; INTERPRETATION | AGREED | Batch T1 group G3 (AGREED, 09-Nov-2026)
+  - L-44 | MATCH for the A02 part; FACT; consumer parts handed off (A02 AUDIT, item L-44) | — | —
+  - V-07 | ISSUE; FACT | AGREED | Batch T2 group G2 (AGREED, 09-Nov-2026)
+  - V-31 | MATCH; FACT (A02 AUDIT) | — | —
+  - T-14 | ISSUE; FACT; OPEN QUESTION | AGREED | Batch T3 group G3 (AGREED, 09-Nov-2026)
+  - K-08 | ISSUE; FACT | AGREED | Batch T5 group G1 (AGREED, 09-Nov-2026)
+  - K-21 | ISSUE; FACT | AGREED | Batch T5 group G3 (AGREED, 09-Nov-2026)
+  - K-28 | ISSUE; FACT | AGREED | Batch T5 group G1 (AGREED, 09-Nov-2026)
+  - K-29 | ISSUE; FACT | AGREED | Batch T5 group G1 (AGREED, 09-Nov-2026)
+
+A03 -> A10 (10): A03_RECONCILED_TOPIC_RECORD_2026-11-11.md, section 15.2 ("15.2 A03 items handed to other topics"), owner row A10.
+  - H-02 | ISSUE; FACT; INTERPRETATION | AGREED | A03 treatment group TG4 (AGREED, 11-Nov-2026)
+  - H-10 | ISSUE; FACT; HISTORICAL | AGREED | A03 treatment group TG13 (AGREED, 11-Nov-2026)
+  - P-06 | ISSUE; FACT; INTERPRETATION | AGREED | A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  - P-09 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A03 treatment group TG4 (AGREED, 11-Nov-2026)
+  - Q-06 | ISSUE; FACT; INTERPRETATION | AGREED | A03 treatment group TG2 (AGREED, 11-Nov-2026)
+  - Q-24 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+  - R-01 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  - R-04 | ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL | AGREED | A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  - R-06 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  - R-14 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+
+A04 -> A10 (40): A04_RECONCILED_TOPIC_RECORD_2026-11-14.md, section 15.2 ("15.2 A04 items handed to other topics"), owner row A10.
+  - CL-17 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG1 (AGREED, 13-Nov-2026)
+  - OA-01 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG10 (AGREED, 13-Nov-2026)
+  - OA-04 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG10 (AGREED, 13-Nov-2026)
+  - OA-07 | ISSUE; FACT; HISTORICAL | AGREED | A04 treatment group TG11 (AGREED, 13-Nov-2026)
+  - OA-08 | ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED | A04 treatment group TG12 (AGREED, 13-Nov-2026)
+  - OA-16 | ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED | A04 treatment group TG14 (AGREED, 13-Nov-2026)
+  - OA-17 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG10 (AGREED, 13-Nov-2026)
+  - OA-22 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG14 (AGREED, 13-Nov-2026)
+  - OA-37 | MATCH; FACT (A04 AUDIT) | — | —
+  - RD-01 | ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG11 (AGREED, 13-Nov-2026)
+  - RD-28 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG28 (AGREED, 13-Nov-2026)
+  - RD-34 | MATCH; FACT (A04 AUDIT) | — | —
+  - CS-03 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG17 (AGREED, 13-Nov-2026)
+  - CS-05 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG17 (AGREED, 13-Nov-2026)
+  - CS-07 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG18 (AGREED, 13-Nov-2026)
+  - CS-08 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG18 (AGREED, 13-Nov-2026)
+  - CS-10 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG18 (AGREED, 13-Nov-2026)
+  - CS-11 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG18 (AGREED, 13-Nov-2026)
+  - RL-01 | ISSUE; FACT; INTERPRETATION; HISTORICAL; OPEN QUESTION | AGREED | A04 treatment group TG19 (AGREED, 13-Nov-2026)
+  - RL-02 | ISSUE; FACT; INTERPRETATION; HISTORICAL; OPEN QUESTION | AGREED | A04 treatment group TG19 (AGREED, 13-Nov-2026)
+  - RL-04 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG19 (AGREED, 13-Nov-2026)
+  - RL-16 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG28 (AGREED, 13-Nov-2026)
+  - MO-02 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG20 (AGREED, 13-Nov-2026)
+  - MO-03 | ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION | AGREED | A04 treatment group TG20 (AGREED, 13-Nov-2026)
+  - MO-04 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG20 (AGREED, 13-Nov-2026); follows A03 R-04's agreed treatment (A03 TG5)
+  - MO-11 | UNKNOWN / NOT ESTABLISHED; FACT; HISTORICAL | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+  - MO-12 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG21 (AGREED, 13-Nov-2026)
+  - MO-13 | ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED | A04 treatment group TG21 (AGREED, 13-Nov-2026)
+  - MO-14 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+  - MO-26 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG22 (AGREED, 13-Nov-2026)
+  - PR-08 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG24 (AGREED, 13-Nov-2026)
+  - PR-09 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG24 (AGREED, 13-Nov-2026)
+  - PR-10 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG25 (AGREED, 13-Nov-2026)
+  - PR-11 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG25 (AGREED, 13-Nov-2026)
+  - CG-02 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  - CG-05 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  - CG-06 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  - CG-07 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  - CG-12 | ISSUE; FACT; INTERPRETATION | AGREED | A04 treatment group TG27 (AGREED, 13-Nov-2026)
+  - CG-26 | MATCH; FACT (A04 AUDIT) | — | —
+
+A05 -> A10 (12): A05_RECONCILED_TOPIC_RECORD_2026-11-17.md, section 15.2 ("15.2 A05 items handed to other topics"), owner row A10.
+  - LF-13 | ISSUE; INTERPRETATION; FACT; HISTORICAL | AGREED | A05 treatment group TG3 (AGREED, 17-Nov-2026)
+  - LF-17 | ISSUE; FACT; HISTORICAL; INTERPRETATION | AGREED | A05 treatment group TG8 (AGREED, 17-Nov-2026)
+  - IN-02 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A05 treatment group TG11 (AGREED, 17-Nov-2026)
+  - IN-06 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A05 treatment group TG13 (AGREED, 17-Nov-2026)
+  - IN-07 | ISSUE; FACT; INTERPRETATION | AGREED | A05 treatment group TG12 (AGREED, 17-Nov-2026)
+  - IN-09 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+  - IR-01 | ISSUE; FACT; HISTORICAL; INTERPRETATION | AGREED | A05 treatment group TG13 (AGREED, 17-Nov-2026)
+  - DC-08 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A05 treatment group TG15 (AGREED, 17-Nov-2026)
+  - DC-09 | UNKNOWN / NOT ESTABLISHED; FACT; INTERPRETATION; HISTORICAL | UNKNOWN / NOT ESTABLISHED (no treatment) | OPEN
+  - DC-17 | MATCH (the status filter); FACT; INTERPRETATION (A05 AUDIT) | — | —
+  - XC-04 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A05 treatment group TG17 (AGREED, 17-Nov-2026)
+  - XC-06 | ISSUE; FACT; HISTORICAL | AGREED | A05 treatment group TG8 (AGREED, 17-Nov-2026)
+
+A06 -> A10 (12): A06_RECONCILED_TOPIC_RECORD_2026-11-20.md, section 15.2 ("15.2 A06 items handed to other topics"), owner row A10.
+  - WA-06 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG1 (AGREED, 19-Nov-2026)
+  - WA-07 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG1 (AGREED, 19-Nov-2026)
+  - PQ-02 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG7 (AGREED, 19-Nov-2026)
+  - PQ-04 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG11 (AGREED, 19-Nov-2026)
+  - EV-02 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG9 (AGREED, 19-Nov-2026)
+  - EV-05 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG10 (AGREED, 19-Nov-2026)
+  - EV-07 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG9 (AGREED, 19-Nov-2026)
+  - EV-12 | MATCH (A06 AUDIT) | — | —
+  - EV-18 | MATCH (the sequence) (A06 AUDIT) | — | —
+  - ET-01 | ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED | A06 treatment group TG12 (AGREED, 19-Nov-2026)
+  - ET-07 | UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment) | None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  - ET-12 | MATCH; FACT (A06 AUDIT) | — | —
+
+A07 -> A10 (7): A07_RECONCILED_TOPIC_RECORD_2026-11-25.md, section 15.2 ("15.2 A07 items handed to other topics"), owner row A10.
+  - EG-24 | MATCH at the interface (A07 AUDIT) | — | —
+  - RP-01 | ISSUE, with MATCH parts; FACT; HISTORICAL; INTERPRETATION; OPEN QUESTION | AGREED | A07 batch 6, T1: carried forward as a Phase 2 input ("A07 treatment decisions", below)
+  - RP-09 | ISSUE (Revision 2: its UNKNOWN part is now a second ISSUE part); FACT; HISTORICAL; INTERPRETATION | AGREED | A07 batch 6, T1: carried forward as a Phase 2 input ("A07 treatment decisions", below)
+  - RP-16 | MATCH; FACT; INTERPRETATION (A07 AUDIT) | — | —
+  - XS-17 | records observation, not counted (A07 AUDIT, item XS-17; IC-011 OPEN QUESTION) | — | —
+  - XS-19 | MATCH (A07's side) (A07 AUDIT) | — | —
+  - XS-21 | MATCH (A07's side) (A07 AUDIT) | — | —
+
+A08 -> A10 (4): A08_RECONCILED_TOPIC_RECORD_2026-11-30.md, section 15.2 ("15.2 A08 items handed to other topics"), owner row A10.
+  - VO-04 | ISSUE (minor); FACT; HISTORICAL; INTERPRETATION | AGREED | A08 batch 4, group VO-B, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  - VO-12 | ISSUE (minor), with an UNKNOWN part; FACT; HISTORICAL; INTERPRETATION; UNKNOWN / NOT ESTABLISHED | AGREED | A08 batch 4, group VO-B, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  - RT-19 | UNKNOWN / NOT ESTABLISHED, with a MATCH part; FACT; HISTORICAL; INTERPRETATION | UNKNOWN / NOT ESTABLISHED (no treatment) | None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  - RT-32 | MATCH (A08's side) (A08 AUDIT) | — | —
+
+A09 -> A10 (39): A09_RECONCILED_TOPIC_RECORD_2026-12-08.md, section 15.2 ("15.2 A09 items handed to other topics"), owner row A10.
+  - PD-02 | ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the comment confines the constant to the case where "a (…) | OPEN QUESTION | A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)
+  - PD-05 | ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISSUE parts: the "Raises" omits the negative-buffer error (wording) (…) (AUDIT (…) | OPEN QUESTION | A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)
+  - PD-06 | ISSUE (minor, latent in part), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) in a band of ratio at most 1.0408 the (…) | OPEN QUESTION | A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)
+  - PD-07 | ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the docstring attributes to freezing a property freezing (…) | OPEN QUESTION | A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)
+  - PD-09 | ISSUE (minor, latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: no A09-side check of the target's side or sign (…) | OPEN QUESTION | A09 batch 2, group PD-C, T3: treatment OPEN (Open Issues Register A09-39)
+  - PD-10 | ISSUE (minor), with MATCH parts; part (ii) latent. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) two legacy sources give the (…) | OPEN QUESTION | A09 batch 2, group PD-C, T3: treatment OPEN (Open Issues Register A09-39)
+  - PD-11 | ISSUE ((i) no severity word since Revision 1; (ii) severity not established; basis in the severity field), with MATCH and UNKNOWN parts. (…) | OPEN QUESTION | A09 batch 2, group PD-D, T3 for part (i) and T3 for part (ii): treatment OPEN (Open Issues Register A09-40); the MATCH and UNKNOWN parts not treated
+  - PD-12 | ISSUE (minor, latent), with MATCH and UNKNOWN parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the buffer is not validated, so a (…) | OPEN QUESTION | A09 batch 2, group PD-C, T3: treatment OPEN (Open Issues Register A09-39)
+  - PD-13 | UNKNOWN / NOT ESTABLISHED, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: every tick snap is placed at the adapter, as (…) | UNKNOWN / NOT ESTABLISHED (no treatment) | None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  - PD-14 | ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) no A09-side function refuses a non-finite price, and (…) | OPEN QUESTION | A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)
+  - PD-18 | MATCH (A09 AUDIT) | — | —
+  - PD-25 | MATCH (A09 side) (A09 AUDIT) | — | —
+  - PD-27 | MATCH (A09 side) (A09 AUDIT) | — | —
+  - PD-31 | MATCH (A09 side) (A09 AUDIT) | — | —
+  - PS-01 | ISSUE (minor), with MATCH parts. HISTORICAL against FACT; INTERPRETATION for point 4's determinism and for the reach of points 7 to 9. (…) | OPEN QUESTION | A09 batch 3, group PS-A, T3: treatment OPEN (Open Issues Register A09-42)
+  - PS-06 | ISSUE (minor), with a latent part. FACT; HISTORICAL; INTERPRETATION. The sources differ on what the reported constraint names when the tier (…) | OPEN QUESTION | A09 batch 3, group PS-D, T3: treatment OPEN (Open Issues Register A09-45)
+  - PS-09 | ISSUE, with latent parts. FACT; HISTORICAL; INTERPRETATION. The capital rung does not allow for the buffer that the reservation adds (…) (…) | OPEN QUESTION | A09 batch 3, group PS-C, T3: treatment OPEN (Open Issues Register A09-44)
+  - RE-03 | ISSUE. FACT; HISTORICAL; INTERPRETATION. Intent for the delivery branches' treatment of in-flight entries is not established (…) (AUDIT (…) | OPEN QUESTION | A09 batch 4, group RE-C, T3: treatment OPEN (Open Issues Register A09-48)
+  - RE-07 | ISSUE (minor), with MATCH parts and a latent part. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (ii) the gate's figure sums two rupee (…) | OPEN QUESTION | A09 batch 4, group RE-D, T3: treatment OPEN (Open Issues Register A09-49)
+  - RE-10 | ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the legacy sources conflict on the rule's state and on whether a (…) | OPEN QUESTION | A09 batch 4, group RE-E, T3: treatment OPEN (Open Issues Register A09-50)
+  - RE-12 | UNKNOWN / NOT ESTABLISHED, with FACT parts. FACT (the engine's reads; no production writer of NULL since 16-Jul); HISTORICAL; (…) | UNKNOWN / NOT ESTABLISHED (no treatment) | None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  - RE-28 | ISSUE, with MATCH parts (A09 side). FACT; HISTORICAL; INTERPRETATION. ISSUE part: the composites' maximum with the floor does not count a (…) | OPEN QUESTION | A09 batch 4, group RE-C, T3: treatment OPEN (Open Issues Register A09-48)
+  - RE-30 | MATCH (A09 side) (A09 AUDIT) | — | —
+  - FL-01 | ISSUE. FACT (the rows and the replay rule); INTERPRETATION (the offset and its reach). The code demonstrates a state that its own replay (…) | OPEN QUESTION | A09 batch 5, group FL-C, T3: treatment OPEN (Open Issues Register A09-53)
+  - FL-02 | ISSUE, with a MATCH part. HISTORICAL against FACT; INTERPRETATION for the interface arithmetic. The levy's stated release event (an (…) | OPEN QUESTION | A09 batch 5, group FL-C, T3: treatment OPEN (Open Issues Register A09-53)
+  - FL-06 | ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: a conflict between two code texts that the code resolves one way on the (…) | OPEN QUESTION | A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+  - FL-07 | ISSUE (latent in part). FACT; HISTORICAL; INTERPRETATION. Basis: where intent is not established for this case, the code demonstrates a (…) | OPEN QUESTION | A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+  - FL-09 | ISSUE, with MATCH parts and latent parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (viii) a conflict between sources that the code (…) | OPEN QUESTION | A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+  - FL-10 | ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: (i) where no source states the callback's lock scope, the code (…) | OPEN QUESTION | A09 batch 5, group FL-F, T3: treatment OPEN (Open Issues Register A09-56)
+  - FL-11 | ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: stale or untrue design texts and conflicts between sources that (…) | OPEN QUESTION | A09 batch 5, group FL-A, T3: treatment OPEN (Open Issues Register A09-51)
+  - FL-16 | ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: where intent is not established for these windows, the code demonstrates a weakness: (1) a (…) | OPEN QUESTION | A09 batch 5, group FL-E, T3: treatment OPEN (Open Issues Register A09-55)
+  - FL-19 | ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: where no source states validation for these inputs, the code (…) | OPEN QUESTION | A09 batch 5, group FL-B, T3: treatment OPEN (Open Issues Register A09-52)
+  - FL-25 | MATCH (A09 side of A09-AP-53) (A09 AUDIT) | — | —
+  - FL-27 | MATCH (A09 sides) (A09 AUDIT) | — | —
+  - LR-05 | ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: two mechanisms of the code disagree about a replayed record: the replay rebuilds it from (…) | OPEN QUESTION | A09 batch 6, group LR-B, T3: treatment OPEN (Open Issues Register A09-58)
+  - LR-07 | ISSUE. FACT; INTERPRETATION. Basis: where no source states the handling, the code demonstrates a weakness: the replay double-applies (…) | OPEN QUESTION | A09 batch 6, group LR-B, T3: treatment OPEN (Open Issues Register A09-58)
+  - LR-22 | records observation, not counted; changes no record (A09 AUDIT, item LR-22) | — | —
+  - GA-02 | UNKNOWN / NOT ESTABLISHED, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. UNKNOWN parts (a) to (f): no source states which P&L, which (…) | UNKNOWN / NOT ESTABLISHED (no treatment) | None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  - XC-01 | ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: routes (i) to (iii): S5 and the schema's own docstring (…) | OPEN QUESTION | A09 batch 8, group XC-A, T3: treatment OPEN (Open Issues Register A09-65)
+
+Open Issues Register entries that name A10 (they stay under their topics, unchanged): Owner field names A10 in 26: A01-13, A03-17,
+A03-30, A03-33, A03-34, A04-16, A04-17, A04-18, A04-25, A04-26, A04-27, A04-32, A04-33, A04-34, A05-02, A05-07, A05-11, A05-33,
+A05-34, A05-35, A05-37, A05-38, A05-43, A05-44, A05-45, A08-19; other fields mention A10 in 8: A03-51, A04-37, A08-36, A09-09,
+A09-23, A09-39, A09-44, A09-65.
+Additional A10-specific leads already visible in approved records:
+- A01's record identifies questions around whether place() can decline an entry without raising and which exceptions the placer lets through; the production/runtime answer is not established by the surviving evidence.
+- A02's record identifies order_protocol as a field with no non-test strategy-attribute reader in the studied baseline and a trailing_sl_* guard that may be unreachable; the A10/A11 owners must establish the actual caller-side behaviour.
+- A09's record states that A10 owns the fill-time target formula, the post-fill clamp_exit_into_band use, the price-drift top-up trigger and the commit/release calls on fill events. Verify these from the A10 code and preserve A09's method ownership.
+- The A09 record's 19 UNKNOWN / NOT ESTABLISHED items and 66 OPEN entries remain carried forward. Do not resolve them through A10 unless an exact A10-owned question is explicitly assigned here and the evidence genuinely settles only A10's side.
+
+6. EXCLUSIONS AND SAFETY RESTRICTIONS
+
+- The legacy production system is DEAD / REFERENCE ONLY.
+- Investigate only trading-system-prod-snapshot at the fixed baseline commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb, unless the governing records explicitly require a later comparison; report any post-baseline changes as historical context, not production behaviour.
+- Every repository other than algocore_system and trading-system-prod-snapshot is ignored.
+- Do not repair, modify, tune, refactor, test-run or revive legacy code.
+- Do not design V2, propose implementation details as decisions, create requirements, or begin development. Phase 1 records facts and evidence only.
+- Do not assume legacy behaviour should be carried into V2.
+- Do not run/import legacy files or contact Zerodha, Chartink, webhooks, broker endpoints or any other external endpoint.
+- Do not inspect credential values, tokens, account identifiers or local secret overlays. Do not start a credential/security-leak investigation or create GitHub issues/discussions/comments/warnings/register entries about suspected leaks before Phase 1 is complete (D-07).
+- Do not change the ten foundation documents, approved index, prior topic records or existing decisions.
+- Keep prompts, instructions, discussions and interim reviews out of the repository (Document 07, section 3; D-17).
+
+7. FIRST CHECKPOINT — NO STUDY FIELDWORK YET
+
+First, complete an opening/checkpoint only:
+1. Confirm the current GitHub main HEAD and exact state of the Topic Completion Register from the repository, without making changes.
+2. Confirm A09 is CLOSED and A10 is not already open. If either differs from the Project Sources, stop and report the discrepancy.
+3. Confirm the legacy baseline clone is read-only and at the exact approved commit. Do not run code.
+4. Re-read the A10 index entry and the inherited A01–A09 handoffs listed above. Report any ambiguity or conflict; do not resolve it yourself.
+5. Prepare the exact proposed A10 opening change to the Topic Completion Register only, if required by Document 10 and the current register state. Do not edit or commit it yet.
+6. Report the validator path, command and current result. Run only the approved validator as Document 07 requires; do not substitute an old validator or invent an expected count.
+7. Report the GitHub remote/branch and the permissions error in exact non-secret wording. Do not expose tokens, credential values or URLs containing embedded credentials.
+8. Provide the exact diff, parent/main commit, validator output, repository state, and proposed opening commit message to ChatGPT for review.
+9. Wait for ChatGPT's review and Rama's explicit approval of the specific opening commit before committing/pushing any change.
+
+Do not start A10 STUDY helpers or substantive fieldwork until the opening checkpoint has been reviewed and the working method, helper use, model and effort have been explicitly settled with Rama. The A09 helper method is a precedent, not automatic authority to reuse for A10.
+
+8. PUSH / BRANCH SAFETY
+
+The screenshot reports that Claude's session permission check refused a request for push access to algocore_system. This is not enough to establish whether the cause is GitHub repository permissions, the GitHub App/OAuth installation, Claude's connected-tool authorization, or a session-level approval gate.
+
+Until clarified:
+- Continue read-only inspection and prepare the checkpoint locally; do not repeatedly retry push.
+- Do not use or request a personal access token in chat, do not paste credentials, and do not grant broad access to all repositories.
+- If an authorization prompt appears, Rama should inspect the exact provider, repository name and requested permission. Prefer repository-specific access to algocore_system and the minimum write scope needed for a temporary A10 working branch. Do not authorize unrelated repositories.
+- Do not push fieldwork to main. Any temporary A10 branch must be separate from main and must follow the method Rama approves for A10.
+- If the failure is a Claude-session/tool permission gate rather than a GitHub denial, the GitHub repository role may already be correct; resolve the session authorization through Claude's own UI/admin controls.
+- Report the exact error text and the point at which it occurs. Never claim access is fixed until a permitted, non-destructive check confirms it.
+
+9. REQUIRED CHECKPOINT REPORT TO CHATGPT
+
+Return:
+A. Current algocore_system main SHA and clean/dirty state.
+B. A09/A10 Topic Completion Register status.
+C. Legacy baseline SHA and read-only confirmation.
+D. A10 path inventory and any scope discrepancy.
+E. Inherited handoffs checked, with any missing references.
+F. Validator exact command and complete result.
+G. Push permission error, classified only as confirmed fact or unknown cause.
+H. Exact proposed Topic Completion Register diff and commit message, if an opening update is required.
+I. Any clarification needed from Rama.
+
+Do not create or commit the STUDY, AUDIT, evidence, Audit Findings Register entries, Open Issues Register entries, or RECONCILED TOPIC RECORD at this checkpoint. Those are later workflow steps.
+
+END OF A10 INVESTIGATION DIRECTION

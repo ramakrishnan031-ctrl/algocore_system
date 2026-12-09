@@ -1,0 +1,41 @@
+A10 OPENING — FIVE POINTS FOR RAMA'S DECISION (plain English)
+Prepared by Claude: 09-Dec-2026, 09:24 IST
+From: ChatGPT's review of the A10 opening checkpoint (09-Dec-2026), section 7.
+Your answers stay blank here; you choose in the question box. "Consideration" lines are background only, not a suggested answer.
+
+1. CORRECTING THE HANDOFF LIST (direction section 5)
+What it is: earlier topics passed some of their findings to A10 ("A10 owns this side"). ChatGPT's direction listed the wrong IDs
+for five topics. The approved topic records give 140 items: A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39.
+Proposal: Claude prepares direction Revision 1 using exactly those record rows. Nothing in A01-A09 changes; each item keeps its
+owner, ID, status and treatment; earlier topics' open issues stay under their own topics; A10 records only its own side.
+Example: A04 finding RL-16 (the broker rate limiter) is on A04's A10 list. A10 would record how the order code reacts when the
+limiter refuses an order, not re-study the limiter itself.
+
+2. B1 — CANCELLING ENTRY ORDERS THAT DID NOT FILL
+What it is: the file broker/order_monitor.py belongs to A04 (broker topic). Inside it, the system cancels entry orders that
+reached Zerodha but never filled (its own description: entries "cancelled cleanly" when the session ends).
+Example: a LIMIT BUY for TATASTEEL at Rs 140.00 sits open; the price never comes down; the monitor cancels it.
+Proposal: A04 keeps the file and its broker mechanics; A10 studies only the entry side: when the cancel is decided, what
+state the order and the trade record end up in, and what capital is released.
+Consideration: without this split, an unfilled-entry cancel could fall between A04 and A10 and be studied by neither.
+
+3. B2 — NON-ENTRY PARTS OF orders/order_placer.py
+What it is: order_placer.py (4,706 lines) is an A10 file, but it also calls "cancel order" in two places. Some of it may
+serve exits, square-off or reconciliation.
+Example: if a function cancels the stop-loss leg before a 15:15 square-off, that is exit/square-off work, not entry.
+Proposal: A10 studies the entry work in the file; any exit work is only mapped and handed to A11, any square-off or
+reconciliation work to A12; the index's file ownership does not change.
+
+4. WORKING METHOD FOR THE A10 STUDY
+Proposal (ChatGPT's recommendation, based on A09's D-44 to D-46):
+- Helpers are read-only; at most 2 at a time; the next pair starts only after both have returned.
+- One helper writes each STUDY part; a second checks it line by line against the code.
+- Claude assembles and checks the whole STUDY and stays responsible for it.
+- Work is saved and backed up to a temporary branch wip/a10-fieldwork (never main), with an identifier scan before every push.
+- No legacy file is run, imported or tested; no broker, scanner, webhook or other endpoint is contacted.
+- You name the Claude model and effort before helpers start.
+
+5. CLAUDE MODEL AND EFFORT FOR A10 FIELDWORK
+Options: Claude Opus 5.5 high (Recommended: A10's main file is 4,706 lines with several entry routes and failure paths, and
+A09 ran well at this level); Claude Opus 5.5 medium (cheaper; more risk of missed paths); Claude Sonnet 5.5 high (cheaper
+again; weaker on long cross-file tracing). Claude Fable 5.2 is not offered (no budget).

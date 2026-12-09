@@ -1,0 +1,28 @@
+diff --git a/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md b/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+index ec3ebc0..18a62b5 100644
+--- a/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
++++ b/doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md
+@@ -5 +5 @@
+[Revision history line] ...{+Hundred-and-fourteenth version, 2026-12-09: topic A10 opened on ChatGPT's A10 investigation direction of 08-Dec-2026, issued after A09 closed (D-23), with Rama's one approval of this opening commit after ChatGPT's review of its exact diff; A10 IN PROGRESS, the first fieldwork checkpoint stage. No other entry or topic changed.+}
+@@ -178,0 +179,19 @@
+{+## A10 — Order creation, placement and entry protocols+}
+
+{+| Field | Entry |+}
+{+|---|---|+}
+{+| Topic ID | A10 |+}
+{+| Topic name | Order creation, placement and entry protocols |+}
+{+| Scope | Order construction, entry orchestration, order placement, the CO and limit protocols, broker submission, acknowledgements and entry-stage state transitions: `orders/order_placer.py`, `orders/order_manager.py`, `orders/order_protocol_co.py`, `orders/order_protocol_limit.py`, `orders/entry_engine.py`, `orders/full_entry_engine.py` and the broker submission call sites (A04 owns the adapter implementation); the index assigns A10 no script (Master System Investigation Index, entry A10 and Appendix A). Document 08, section 3, coverage item 10. Prerequisites A04 and A09, both CLOSED. Study baseline: trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21). Boundary: A10 ends at the accepted, working or filled order and its handoff to position management; A04 owns the broker protocol, and A11 owns post-entry protection and management (index, entry A10); A09 owns the price, sizing, risk and capital decisions, and A10 owns order submission and lifecycle (index, entry A09); A04 owns the broker protocol and broker-state mapping, and A10 to A12 own the system's order and position lifecycle decisions (index, entry A04). The approved records of A01 to A09 hand A10 140 items in their owner rows (A01 section 15, the others section 15.2: A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39); each keeps its original owner, ID, classification, status and treatment, A10 recording its own side only. Boundary points to be proposed at the first fieldwork checkpoint for Rama's decision, without any change to the index: the cancellation of unfilled entry orders in A04's `broker/order_monitor.py`, and any parts of `orders/order_placer.py` that serve exits, square-off or reconciliation rather than entry. |+}
+{+| Phase | Phase 1 (authorised by Rama, D-27) |+}
+{+| Status | IN PROGRESS, since 2026-12-09: opened on ChatGPT's A10 investigation direction (dated 08-Dec-2026; Document 04, section 4, step 1), issued after A09 closed (D-23); Rama approved this opening with his one approval of the opening commit, after ChatGPT's review of its exact diff. The first fieldwork checkpoint stage: read-only work on the baseline; its boundary proposals go to ChatGPT's review and Rama's decision, and the working method, helper use, model and effort are settled with Rama, before the STUDY fieldwork starts; no legacy file is run, imported or tested, and no broker, scanner, webhook or other endpoint is contacted. |+}
+{+| STUDY | Not started. The topic folder `A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS` (D-28) will be created with the first evidence file. |+}
+{+| AUDIT | Not started (step 6). |+}
+{+| RECONCILED TOPIC RECORD | Not started (step 10). |+}
+{+| Issues raised with Rama | None yet. |+}
+{+| Open issues | None yet for A10. The open issues of earlier topics whose Owner field names A10 (A01-13, A03-17, A03-30, A03-33, A03-34, A04-16, A04-17, A04-18, A04-25, A04-26, A04-27, A04-32, A04-33, A04-34, A05-02, A05-07, A05-11, A05-33, A05-34, A05-35, A05-37, A05-38, A05-43, A05-44, A05-45 and A08-19), and the eight that mention A10 in other fields (A03-51, A04-37, A08-36, A09-09, A09-23, A09-39, A09-44 and A09-65), stay in the Open Issues Register under their topics, with their IDs and statuses unchanged. |+}
+{+| Reviewer | ChatGPT (Document 04, section 4, steps 5, 7 and 12). |+}
+{+| Approval | None yet. Rama approves or rejects the topic document and package (Document 07, section 6.3). |+}
+{+| Publication reference | Topic folder: `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/` (not yet created). |+}
+{+| Closure date | Not closed. |+}
+
+@@ -181 +200 @@
+[-A10-]{+A11+} to A17, A20, A18 and A19, in that order (Master System Investigation Index, section 2). Each is entered here when it is opened, after the previous topic package has been reviewed by ChatGPT and approved by Rama (D-23). The synthesis deliverables S1 to S5 (index, section 4) are not module topics (index rule 10).

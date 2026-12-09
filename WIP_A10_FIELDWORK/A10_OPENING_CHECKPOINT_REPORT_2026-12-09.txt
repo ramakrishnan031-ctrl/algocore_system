@@ -1,0 +1,111 @@
+A10 OPENING CHECKPOINT REPORT (for ChatGPT's review)
+Prepared by Claude: 09-Dec-2026, 09:17 IST
+Responds to: A10_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-08.txt, section 9 (items A to I)
+Nothing committed. No STUDY fieldwork, helper, WIP branch or register entry started. No legacy file run, imported or tested.
+
+A. algocore_system main
+- FACT: origin/main = local HEAD = 62d3e5e000f049361674935b0984bb24ca709ff7 ("A09 closed: approval commit 3d46edb verified by ChatGPT").
+- FACT: working tree clean (git status --porcelain: 0 lines). Remote branches: main, wip/a09-fieldwork (fd2dc52). Nothing else.
+
+B. Topic Completion Register (doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/TOPIC_COMPLETION_REGISTER_2026-11-04.md)
+- FACT: last version is the Hundred-and-thirteenth (2026-12-08). A09 Status: "CLOSED, on 2026-12-08 ... ChatGPT verified the approval
+  commit `3d46edb` the same day (PASS)"; Closure date 2026-12-08.
+- FACT: no A10 entry; "Topics not yet opened" begins "A10 to A17, A20, A18 and A19". A10 is not open.
+- No discrepancy with ChatGPT's Sources copy TOPIC_COMPLETION_REGISTER_AT_62d3e5e.md (same commit).
+- Note (wording only): the direction's section 1 says A09 closed after "ChatGPT's verification of approval commit 3d46edb"; the
+  register agrees. D-47 is the approval; 62d3e5e is the closure commit.
+
+C. Legacy baseline
+- FACT: trading-system-prod-snapshot cloned read-only (anonymous read; not attached with push), HEAD =
+  970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21), tree clean. Its push URL is set to an invalid value as an extra guard.
+  No code run. Secret files excluded from every grep.
+
+D. A10 path inventory and scope
+- FACT: all six index paths exist at the baseline (lines): orders/order_placer.py 4706; orders/order_manager.py 769;
+  orders/order_protocol_co.py 255; orders/order_protocol_limit.py 622; orders/entry_engine.py 119; orders/full_entry_engine.py 236.
+- FACT: every non-test place_order() call is in A10 paths: order_placer.py L3929; order_protocol_co.py L123, L200;
+  order_protocol_limit.py L211, L382, L466, L580. (place_gtt in orders/cnc_gtt.py and scripts/t2_cnc_gtt_realtest.py belong to
+  other topics' paths.) Adapter definitions: broker/zerodha_adapter.py L494 place_order, L702 place_gtt, L1021 cancel_order,
+  L1084 modify_order (A04).
+- OPEN QUESTION (boundary, not resolved): broker/order_monitor.py (an A04 path, index entry A04) cancels unfilled ENTRY orders
+  (L542-554 docstring "entries ... cancelled cleanly"; further cancel calls L831, L922, L960, L1107, L1192). This is an entry-stage
+  lifecycle decision inside an A04 file.
+- OPEN QUESTION (boundary, not resolved): order_placer.py also calls cancel_order (L4531, L4609); whether parts of this 4706-line
+  file serve exits, square-off or reconciliation (A11/A12) is not yet established.
+- Direction section 3 paraphrases the index scope ("broker acknowledgements as consumed by the A10 order workflow", "broker
+  submission call sites"); no material conflict with the index text, which the proposed register entry quotes.
+
+E. Inherited handoffs — MATERIAL DISCREPANCY in direction section 5
+Checked against the approved records' owner rows for A10 (A01 section 15; A02-A09 section 15.2), at 62d3e5e:
+- A01 -> A10: C36a, B-36, M-07, M-08, M-28, M-31, M-44 — matches.
+- A02 -> A10: L-14, L-44, V-07, V-31, T-14, K-08, K-21, K-28, K-29 — matches.
+- Labelled "A04 -> A10" in the direction: H-02, H-10, P-06, P-09, Q-06, Q-24, R-01, R-04, R-06, R-14 — these are A03's row
+  (A03 record, section 15.2), not A04's.
+- A04's real A10 row (40 items) is missing from the direction: CL-17, OA-01, OA-04, OA-07, OA-08, OA-16, OA-17, OA-22, OA-37,
+  RD-01, RD-28, RD-34, CS-03, CS-05, CS-07, CS-08, CS-10, CS-11, RL-01, RL-02, RL-04, RL-16, MO-02, MO-03, MO-04, MO-11, MO-12,
+  MO-13, MO-14, MO-26, PR-08, PR-09, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07, CG-12, CG-26.
+- A05 -> A10: LF-13 ... XC-06 (12) — matches.
+- "A06 -> A10" in the direction (D-08, P-02, P-11, P-12, Q-11, R-08): these are A03 IDs that the A06 record cites in its
+  boundary text ("A03 (the A06 sides of D-08, ...)"), not A06's A10 row. A06's real row: WA-06, WA-07, PQ-02, PQ-04, EV-02, EV-05,
+  EV-07, EV-12, EV-18, ET-01, ET-07, ET-12.
+- "A07 -> A10" in the direction (OA-22, RD-12, RL-11, PR-23, CG-05): A04 IDs cited in the A07 record's boundary text. A07's real
+  row: EG-24, RP-01, RP-09, RP-16, XS-17, XS-19, XS-21.
+- "A08 -> A10" in the direction (CL-11, CL-15, RL-05, RL-06): A04 IDs cited in the A08 record's boundary text. A08's real row:
+  VO-04, VO-12, RT-19, RT-32.
+- "A09 -> A10" in the direction (OA-10, OA-36, RD-06, RD-10, CS-07, RL-16, CG-07, CG-12, CG-15): this is A04's list of items
+  handed to A09 (A09 record, "The 76 owner-row items", A04 part). A09's real A10 row (39): PD-02, PD-05, PD-06, PD-07, PD-09,
+  PD-10, PD-11, PD-12, PD-13, PD-14, PD-18, PD-25, PD-27, PD-31, PS-01, PS-06, PS-09, RE-03, RE-07, RE-10, RE-12, RE-28, RE-30,
+  FL-01, FL-02, FL-06, FL-07, FL-09, FL-10, FL-11, FL-16, FL-19, FL-25, FL-27, LR-05, LR-07, LR-22, GA-02, XC-01.
+- Total from the records: 140 items (A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39). The proposed register
+  entry (item H) uses these record counts, not the direction's list.
+- Open Issues Register (363 entries): Owner names A10 in 26 (A01-13, A03-17, A03-30, A03-33, A03-34, A04-16, A04-17, A04-18,
+  A04-25, A04-26, A04-27, A04-32, A04-33, A04-34, A05-02, A05-07, A05-11, A05-33, A05-34, A05-35, A05-37, A05-38, A05-43,
+  A05-44, A05-45, A08-19); 8 more mention A10 in other fields (A03-51, A04-37, A08-36, A09-09, A09-23, A09-39, A09-44, A09-65).
+- Request: please issue a corrected section 5 (direction Revision 1), or confirm that the records' owner rows govern.
+
+F. Validator
+- Path: doc/00_PROJECT_CONTROL/02_REVISION_AND_VALIDATION_HISTORY/validate_algocore_workspace_2026-11-04.py (the latest; the two
+  validate_base_files_* scripts are superseded and were not used for this result).
+- Command: python3 -I doc/00_PROJECT_CONTROL/02_REVISION_AND_VALIDATION_HISTORY/validate_algocore_workspace_2026-11-04.py .
+- Result at main 62d3e5e: "CHECKS RUN: 95" / "RESULT: PASS (0 failed)", exit 0.
+- Result on the prep copy with the proposed change staged: "CHECKS RUN: 95" / "RESULT: PASS (0 failed)", exit 0.
+- Identifier scan of the changed file: 0 findings.
+
+G. Push permission
+- FACT: exact error on 08-Dec-2026 ~22:19 IST, returned by the add_repo request for push access, before any git or GitHub call:
+  "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access]."
+  Classification: a Claude session permission gate (confirmed by its wording and by the absence of any GitHub call); not a
+  GitHub denial.
+- FACT: on 09-Dec-2026, at Rama's instruction, retried once: algocore_system attached with push access (the only repository
+  attached to the session). Non-destructive check: git push --dry-run origin HEAD:refs/heads/wip/a10-push-check -> exit 0,
+  "* [new branch] HEAD -> wip/a10-push-check" (dry run; git ls-remote afterwards shows only main and wip/a09-fieldwork, so
+  nothing was created). No token or credential was requested or shown.
+- No A10 WIP branch is created until Rama approves A10's working method (direction section 8).
+
+H. Proposed Topic Completion Register change (staged in a prep copy only; not committed)
+- Parent: 62d3e5e000f049361674935b0984bb24ca709ff7. One file changed, 21 insertions, 2 deletions:
+  1. Revision history: adds the "Hundred-and-fourteenth version, 2026-12-09" sentence.
+  2. New section "## A10 — Order creation, placement and entry protocols" (A09 opening form, commit da9e5cf, as the model).
+  3. "Topics not yet opened": "A10 to A17" -> "A11 to A17".
+- Staged diff: A10_OPENING_STAGED.diff, SHA-256 b81e4cd4a99cd98a95348c0a3443d6f348e96835836ea4b6640fca73eb30e9e4
+  (git diff --cached --full-index --binary). Readable word diff: A10_OPENING_READABLE_DIFF.txt.
+- Proposed commit message:
+    A10 opened: Topic Completion Register (IN PROGRESS)
+
+    Topic Completion Register: the A10 entry (IN PROGRESS, the first fieldwork
+    checkpoint stage), opened on ChatGPT's A10 investigation direction of
+    08-Dec-2026 after A09 closed, with Rama's one approval of this commit after
+    ChatGPT's review of the exact diff. No other file changed.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- If section 5 of the direction is revised (item E), the entry's Status may name the revision ("direction (Revision 1, ...)");
+  the counts already follow the records.
+
+I. Clarifications
+1. Item E: corrected handoff list (direction Revision 1) or confirmation that the records' owner rows govern.
+2. The two boundary points of item D are named in the proposed entry as points "to be proposed at the first fieldwork
+   checkpoint for Rama's decision"; they are not resolved here.
+3. Working method, helper use, model and effort: to be settled with Rama after this review, before any STUDY fieldwork.
+4. The markdown handover (Claude's own continuity note, kept only in the Claude Project; D-17) adds no fact that changes items
+   A to H; its facts (main 62d3e5e, validator PASS 95, next register numbers, wip/a09-fieldwork kept until A10's tools exist)
+   are re-verified above.

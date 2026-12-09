@@ -1,0 +1,124 @@
+VALIDATION OF . (mode: working tree)
+PASS M1 every folder is an approved folder (Document 07, section 3) or lies below an open folder (33 folders found)
+PASS M2 the 27 required files are present (170 files found under doc/)
+PASS M2b every file is in a folder that may hold it, with an approved name and file type
+PASS M7 no standalone AI instruction, review or response file (a name beginning CLAUDE_ or CHATGPT_), under the retention rule (Document 07, section 3)
+PASS M5 nothing outside doc/, apart from Git's own .git folder
+PASS M3 the 13 pinned historical files (the revision reports of Revisions 1 to 4, the two earlier validators, the setup record and the five originals) are byte-for-byte unchanged (SHA-256)
+PASS M4 the five original technical records are present (public by decision D-08)
+PASS V1 exactly the ten foundation documents present (10 .md files)
+PASS V2 01 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 01 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 01 top-level sections numbered 1..9 without gaps
+PASS V5 01 no leftover Markdown escapes
+PASS V6 01 has a related-documents line
+PASS V2 02 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 02 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 02 top-level sections numbered 1..6 without gaps
+PASS V5 02 no leftover Markdown escapes
+PASS V6 02 has a related-documents line
+PASS V2 03 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 03 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 03 top-level sections numbered 1..6 without gaps
+PASS V5 03 no leftover Markdown escapes
+PASS V6 03 has a related-documents line
+PASS V2 04 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 04 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 04 top-level sections numbered 1..13 without gaps
+PASS V5 04 no leftover Markdown escapes
+PASS V6 04 has a related-documents line
+PASS V2 05 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 05 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 05 top-level sections numbered 1..11 without gaps
+PASS V5 05 no leftover Markdown escapes
+PASS V6 05 has a related-documents line
+PASS V2 06 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 06 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 06 top-level sections numbered 1..6 without gaps
+PASS V5 06 no leftover Markdown escapes
+PASS V6 06 has a related-documents line
+PASS V2 07 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 07 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 07 top-level sections numbered 1..8 without gaps
+PASS V5 07 no leftover Markdown escapes
+PASS V6 07 has a related-documents line
+PASS V2 08 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 08 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 08 top-level sections numbered 1..12 without gaps
+PASS V5 08 no leftover Markdown escapes
+PASS V6 08 has a related-documents line
+PASS V2 09 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 09 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 09 top-level sections numbered 1..8 without gaps
+PASS V5 09 no leftover Markdown escapes
+PASS V6 09 has a related-documents line
+PASS V2 10 UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS V3 10 title, status (a Document 07 status, Revision N), Date line equal to the file-name date, revision history
+PASS V4 10 top-level sections numbered 1..11 without gaps
+PASS V5 10 no leftover Markdown escapes
+PASS V6 10 has a related-documents line
+PASS V7 all 961 cross-references (documents, sections, decisions) resolve
+PASS V8 no 'sandbox'/'duplicate copy' study method left (replaced by the read-only clone)
+PASS V9 algocore_system spelled one way only
+PASS V9b algocore_system named in the repository, publication and open-item sections
+PASS V10 settled repository visibility no longer shown as OPEN
+PASS V11 phase names consistent (Pre-Phase, Phase 1, Phase 2, Phase 3)
+PASS V12 the six Phase 2 outcome labels identical in 02 section 4 and 09 section 2
+PASS V13 the six evidence classifications identical in 04 section 6 and 08 section 7
+PASS V14 approved sequence complete in 01 section 5
+PASS V15 approved sequence mapped completely in 02 section 1
+PASS V16 intended-vs-actual whole-system audit rule stated once (04 section 5) and referenced from 01, 02, 03, 08, 09
+PASS V17 audit rule scoped to the entire system (all areas and flows), stop-loss shown as one illustration only
+PASS V23 no Revision 1 wording left that limits the audit to configuration items
+PASS V18 runtime limitation stated once (06 section 4.2) and referenced from 04 and 08
+PASS V19 review-round control present (05 section 10)
+PASS V20 open-items table in 10 section 11 agrees with the Decision Register: OPEN ['OI-06'], CLOSED ['OI-01', 'OI-02', 'OI-03', 'OI-04', 'OI-05', 'OI-07', 'OI-08', 'OI-09', 'OI-10']; OPEN FOR RAMA markers per file {'05': 1, '09': 1}
+PASS V10b no wording left that shows a CLOSED item as open or proposed (revision histories excepted)
+PASS V10c no wording left that a later decision superseded (revision histories excepted)
+PASS V24 revision histories follow the review-round convention, and 10 section 11's heading matches 10's revision
+PASS V25 one commit and approval rule, in 07 section 6 (6.1 to 6.5), referred to from 01, 02, 03, 04, 05, 06 and 08
+PASS V26 every gate of 02 section 6, from Foundation → Pre-Phase to Live deployment, needs ChatGPT's review and Rama's explicit approval
+PASS V27 01 section 2 and 06 section 3 agree: the legacy repository is studied, and trading-system-v2, trading-system-sbx-snapshot and every other repository are ignored (D-12)
+PASS V28 the bare name 'Master Index' appears only in 01 section 5 (the approved sequence) and in 10 section 1, which explains it; elsewhere both indexes are named in full
+PASS V29 05 section 11.1 covers the six registers and the open items table, as Rama decided (D-13)
+PASS R1 Decision Register: 47 decisions, each with exactly the nine fields of Document 10, section 5
+PASS R2 Document 05, section 4 uses the field names of Document 10, section 5
+PASS R4 register and README: UTF-8, LF only, no tabs, no trailing spaces, single final newline
+PASS R3 the Pre-Phase source-inventory folder's README says it is not the authoritative Source Inventory and names the register folder (working notes may be added beside it)
+PASS S0 every file is readable as UTF-8 text
+PASS S1 no IPv4 address other than loopback (exemptions: see the scope below)
+PASS S2 no token shaped like an account identifier (exemptions: see the scope below)
+PASS S3 no machine path in project-control files (exemptions: see the scope below)
+PASS S4 no credential-like assignment (exemptions: see the scope below)
+PASS S5 no long key-like string other than commit or SHA-256 hashes (exemptions: see the scope below)
+PASS S6 no known secret format (exemptions: see the scope below)
+PASS S7 no e-mail address (exemptions: see the scope below)
+PASS S8 no Claude session link (exemptions: see the scope below)
+NOTE approved folders not present, which is allowed (Git keeps no empty folders): ['doc/03_PHASE2_NEW_SYSTEM_DESIGN', 'doc/03_PHASE2_NEW_SYSTEM_DESIGN/DESIGN_TOPIC_DOCUMENTATION', 'doc/99_ARCHIVE']
+
+SECURITY-PATTERN CHECKS - SCOPE AND LIMITS
+Scope: every file under doc/, line by line, new working records included. Only text files are allowed there (M2b), so
+every file is scanned. Nothing is kept private (D-08): the five original technical records are public as they are,
+so S1 to S3 do not apply to them. (Their redacted copies were removed as duplicates, D-18.)
+S1 IPv4 addresses (dotted quads of valid octets); loopback 127.x.x.x and 0.0.0.0 are allowed.
+   Not covered: IPv6, host names, addresses written in other forms.
+S2 tokens shaped like account identifiers: 2 to 4 capital letters followed by 3 to 6 digits, as a separate word.
+   Allowed technical terms: SHA224/256/384/512, ISO8601, RFC numbers, AES128/192/256.
+   Not covered: identifiers of other shapes (lower case, separators, other lengths).
+S3 machine paths: home folders under /home or /Users, and a drive letter followed by a colon and a slash or backslash.
+   The 2026-11-03 validator holds such paths as search patterns and is exempt (its content is pinned by SHA-256).
+S4 credential-like assignments: api key, api secret, secret, access token, token, password, passwd or totp, then = or :,
+   then a value of 12 or more key characters with both letters and digits.
+   Not covered: secrets without such a key word, or shorter values.
+S5 long key-like strings: 32 or more letters and digits, mixed; lower-case hexadecimal of 40 or 64 characters
+   (git commit and SHA-256 hashes) is allowed.
+S6 known secret formats: GitHub tokens, AWS access key IDs, Slack tokens, Telegram bot tokens, private-key blocks.
+   Not covered: other providers' formats.
+S7 e-mail addresses.
+S8 Claude session links; the 2026-11-03 validator holds them as search strings and is exempt (content pinned).
+These are pattern checks. A PASS means that no listed pattern was found; it does not prove that a file holds no
+sensitive information. Values that the patterns do not describe can be found only by human review.
+
+CHECKS RUN: 95
+
+RESULT: PASS (0 failed)

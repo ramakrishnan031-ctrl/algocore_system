@@ -549,7 +549,7 @@ no exception (absent; :175-270): a DB error propagates to place() at :996, which
 P2-S083 FACT. StateStore.transaction() issues BEGIN IMMEDIATE, yields a cursor, COMMITs on normal exit and ROLLBACKs
 on any exception; nested transactions are not supported (core/state_store.py:506-536; A03). Each OrderManager write
 method opens its own transaction (create_trade :211; insert_order :309; insert_orders_atomic :361;
-update_trade_status :711; link_signal_trade :720).
+update_trade_status :712; link_signal_trade :720).
 
 P2-S084 FACT. insert_order (order_manager.py:289-337) inserts one orders row: order_id=broker_order_id, trade_id, leg,
 leg_index, transaction_type, order_type, product, variety, qty_requested, price (NULL unless > 0), trigger_price (NULL
@@ -623,7 +623,7 @@ inserted at (5) keeps status 'PENDING' unless another component updates it (P2-S
 claiming submission without a broker call. Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
 
 P2-S094 FACT. A duplicate broker_order_id INSERT would violate the orders primary key (order_id TEXT PRIMARY KEY,
-core/schema.sql:313) and raise inside insert_orders_atomic, taking the persist-failure route including hard_kill
+core/schema.sql:316) and raise inside insert_orders_atomic, taking the persist-failure route including hard_kill
 (P2-S058). Whether the broker can return a duplicate ID is UNKNOWN / NOT ESTABLISHED.
 
 ## 8. Adapter contract and duplicate submission
@@ -686,7 +686,7 @@ P2-S102 FACT / INTERPRETATION. Duplicate-safety of (a) and (b) rests on the prem
 no broker order: for (a) the broker rejected it (16388 classified as a rejection, OrderRejectedError); for (b) the
 docstring states "a 429 raises pre-placement, so a re-executed ENTRY-only protocol places nothing twice"
 (order_placer.py:108-113), and BrokerRateLimit429Error's docstring says "we DID reach the broker and got a 429 back"
-(core/exceptions.py:263-268). A10 performs no broker-side check (no order lookup by tag) before a retry (absent;
+(core/exceptions.py:262-268). A10 performs no broker-side check (no order lookup by tag) before a retry (absent;
 :1319-1432) and the adapter docstring states no idempotency or tag de-duplication for place_order (zerodha_adapter.py:507-545).
 Whether a broker 429 or 16388 can accompany an accepted order is broker behaviour: UNKNOWN / NOT ESTABLISHED.
 
@@ -893,7 +893,7 @@ loop iteration) and self._kill_switch.hard_kill(reason=..., triggered_by="order_
 a hard_kill exception is logged and swallowed (:1552-1560). Kill-switch semantics not studied.
 P2-S143 A03 (writes named only): trades INSERT (order_manager.py:212-262), trades status UPDATE (:712-716), signals
 trade_id UPDATE (:721-724), orders INSERT (:363-391); StateStore.transaction (core/state_store.py:506-536); the
-trades terminal-status trigger (core/schema.sql:291-300); the orders primary key (core/schema.sql:313).
+trades terminal-status trigger (core/schema.sql:291-300); the orders primary key (core/schema.sql:316).
 P2-S144 A06 / A01 (call sites only): place() callers in signals/signal_processor.py (L1446, L2251, L2553 per the plan;
 P1 records them); construction of the protocols, engine, OrderManager and OrderPlacer at main.py:3014-3087.
 

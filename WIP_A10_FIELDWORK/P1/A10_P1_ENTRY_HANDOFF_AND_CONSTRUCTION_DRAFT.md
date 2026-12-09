@@ -559,7 +559,106 @@ values are UNKNOWN / NOT ESTABLISHED for every key. A02 owns the definitions; th
   ESTABLISHED (A02/A06 subject).
 
 ## 7. Inherited items (A10-side facts in P1 scope)
-STATUS: IN PROGRESS
+
+Rules: each item keeps its original owner, ID, classification, status and treatment (direction Revision 1, section 5). Nothing below
+reclassifies or reopens an item; it lists only the A10-side facts this part established, by statement number. Item subjects were taken
+from the one-line findings of doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md and, for items not entered
+there (MATCH items and records observations), from the item rows of the owning AUDIT at algocore_system ac94171. P5 makes the complete map.
+
+### 7.1 Additional statements made for the inherited items
+- P1-S100 FACT: place() can call adapter.get_quote_raw up to three times before submission: OP:1108 (via _fetch_ltp, only when
+  release_ltp is None and signal_trigger_price > 0), OP:1202 (via _fetch_ltp, when the adapter is set) and OP:4078 (_check_liquidity,
+  only when liquidity_check_enabled; code-effective False, P1-S075). Each site builds the key f"NSE:{symbol}" itself (OP:4051, 4054,
+  4078, 4081); there is no shared key helper in this range. The rate-limit bucket that get_quote_raw consumes is A04's subject.
+- P1-S101 FACT: _fetch_ltp returns `ltp if ltp > 0 else None` (OP:4058) after float(last_price or 0). INTERPRETATION (Python
+  semantics): a NaN LTP fails `> 0` and becomes None (guard skipped); +infinity passes and would be used by the slippage guard and the
+  drift check; a non-numeric value raises inside the try and becomes None.
+- P1-S102 FACT (units of the settings consumed in this range): max_entry_slippage_pct is used as a percentage (divided by 100 at
+  OP:1124; compared with a percentage at OP:1111/1128); liquidity_max_spread_pct is compared with a percentage (OP:4097-4098);
+  price_drift_threshold is a fraction (OP:1204, 1209); sector_unknown_alert_pct is a fraction (OP:740; shown *100 at OP:744);
+  slippage_control.max_slippage_fraction is a fraction of the SL distance (OP:352).
+- P1-S103 FACT: The FIX-069 comment says "Max 3 retries (45s total, 15s each)" (SP:1489) and the dict comment says the reconciler will
+  retry (SP:1521); the code re-queues immediately with self._queue.put(signal_dict, timeout=1.0) (SP:1520); no delay or reconciler call
+  exists in this branch.
+- P1-S104 FACT: On all three routes, the PROCESSED status, the processed/placed stats and the SNR observer (_sr_observe) are reached
+  only after a normal return from place(); the BrokerTimeoutError branch returns before them (route 1 SP:1464-1484 vs SP:1543-1561;
+  route 2 SP:2269-2282 vs SP:2290-2307; route 3 SP:2565-2577 vs SP:2583-2592).
+
+### 7.2 Items with A10-side facts in P1 scope (ID -> statements; A10 side only)
+- P1-S105 FACT (mapping list; each line is an index, the facts are in the cited statements):
+  A02 K-08 (A10 part: risk.price_drift_threshold not passed) -> P1-S045, S046, S071, S094.
+  A02 K-21 (_pct units) -> P1-S102.
+  A02 K-29 (liquidity check configured on, never runs) -> P1-S045, S046, S075, S082, S094.
+  A02 T-14 (strategy fields configured and unread; order_protocol) -> P1-S055, S099.
+  A02 V-07 (override-symbol checks) -> P1-S030 (main.py passes known_symbols; config_auditor caller not traced here).
+  A02 V-31 (MATCH; the auditor reuses A10's validator) -> P1-S030.
+  A02 L-44 (MATCH; models from code defaults, incl. OP:626-628) -> P1-S038, S092.
+  A02 L-14 (mapping fields accept any keys; consumer side) -> P1-S029, S030, S090.
+  A04 OA-01 (plain BrokerError instead of BrokerTimeoutError) -> caller side: P1-S011, S013, S020, S024 (a plain BrokerError takes the
+    PLACEMENT_FAILED-and-release branch, not the TIMEOUT branch).
+  A04 CS-03 (callers answer adapter exception classes differently) -> P1-S011, S012, S013, S020, S024, S025(d).
+  A04 CS-05 (entry handles only BrokerError subclasses) -> caller side: P1-S003, S013, S014 (non-Broker exceptions such as
+    RateLimitAbortedError reach the generic handler); the placer-side loop is P2's.
+  A04 CS-08 (reconciler built without the placer; in-flight recovery never runs) -> caller-side reliance on that recovery:
+    P1-S011, S020, S024 (the TIMEOUT branch hands the reservation to the recovery without releasing it).
+  A04 CS-11 (two routes to the adapter) -> P1-S044 (broker_adapter passed directly), S070, S100.
+  A04 RD-01 (get_quote_raw and the rate-limit bucket) -> P1-S070, S100.
+  A04 RD-34 (MATCH; get_quote_raw raw contract) -> P1-S070, S076.
+  A04 RL-02 (limiter outcomes at the breakers) -> caller-side record_api_failure calls: P1-S011, S012, S013, S020, S024, S080.
+  A04 OA-37 (MATCH; adapter snap rules) -> P1-S051, S084 (A10 passes unsnapped prices).
+  A04 CG-26 (MATCH; entry_gate settings in main.py) -> P1-S044, S087-S091.
+  A05 XC-04 (NSE:<symbol> keys built at several sites) -> P1-S070, S100.
+  A05 IN-09 (cache-miss handling differs by consumer) -> P1-S061 (sector "UNKNOWN").
+  A06 EV-05 (two release calls for one reservation) -> P1-S014, S054, S059, S080.
+  A06 EV-12 (MATCH; client-side limit re-queued, broker 429 terminal) -> P1-S012, S013.
+  A06 EV-18 (MATCH; FCFS status sequence) -> P1-S009, S010, S011, S014.
+  A06 EV-02 (status writes that misdescribe the signal) -> P1-S010, S014, S080.
+  A06 PQ-04 (FIX-069 re-queues at once) -> P1-S012, S103.
+  A06 ET-01 (entry counted at the throttle admit before place()) -> P1-S009, S018, S022.
+  A06 ET-07 (UNKNOWN, incl. a place() that declines without raising) -> P1-S001, S002 (no non-raising decline exists in the code; the
+    runtime part stays UNKNOWN / NOT ESTABLISHED).
+  A06 ET-12 (MATCH; every placement passes the throttle immediately before) -> P1-S009, S018, S022.
+  A05 DC-17 (MATCH; PROCESSED after placement returns) -> P1-S002, S010, S104.
+  A07 EG-24 (MATCH at the interface; continue_from_gate) -> P1-S016 to S020.
+  A07 RP-01 (FIX-069 retry re-enters processing) -> P1-S012, S103.
+  A07 RP-09 (circuit rule on the trigger; re-anchored entry) -> P1-S007 (entry re-anchored; signal_trigger_price stays the trigger),
+    S068.
+  A07 XS-19 (MATCH, A07 side; order_protocol) -> P1-S055, S099.
+  A07 XS-21 (MATCH, A07 side; entry_gate section, max_spread_pct) -> P1-S046, S094.
+  A08 VO-04 (placed trades leaving no observer row; timeout) -> P1-S104.
+  A08 RT-19 (non-finite prices reaching the placer) -> P1-S049, S101.
+  A08 RT-32 (MATCH, A08 side; retest values and MARKET entry) -> P1-S022, S023.
+  A09 PD-09 (loss-side target can pass _derive_target) -> P1-S053 (the R:R gate rejects a non-positive reward only when
+    min_effective_rr > 0 and entry != sl).
+  A09 PD-10 (two target formulas) -> P1-S007, S019, S023 (signal-time target and tgt_risk_reward passed), S052; fill-time part is P3's.
+  A09 PD-11 (pullback strategies skip the re-anchor) -> P1-S007, S019.
+  A09 PD-12 (retest pricing, buffer not validated) -> P1-S022.
+  A09 PD-13 (unrounded sized prices vs adapter snap) -> P1-S051, S084.
+  A09 PD-14 (non-finite inputs) -> P1-S049, S101.
+  A09 PD-18 (MATCH; tier_slippage_tolerance_rs, A10's caller) -> P1-S031.
+  A09 PD-25 (MATCH; gate path stored prices) -> P1-S018, S019.
+  A09 PD-27 (MATCH; retest alert values) -> P1-S022.
+  A09 PD-31 (MATCH; no decision on a rounded R:R) -> P1-S053 (the gate compares the unrounded ratio; the log rounds to 3 places).
+  A09 PS-09 (sized margin vs reserved and placed) -> P1-S056, S071, S072, S074.
+  A09 RE-30 (MATCH; sector lookup and pooled UNKNOWN) -> P1-S061.
+  A09 FL-01 (topped-up reservation chain) -> call site P1-S072.
+  A09 FL-19 (numeric inputs not validated; "the only caller refuses a NaN price first") -> P1-S072, S101.
+  A09 FL-25 (MATCH; top_up_reservation, A09 side) -> P1-S072, S073.
+  A09 LR-22 (records observation; the placer's route creates RESERVE-only chains) -> P1-S011 (reservation kept on timeout).
+  A09 XC-01 (strategy schema defaults vs committed values) -> P1-S098 (tgt_risk_reward via getattr default None).
+  A01 C36a / A02 K-28 (smart_tgt.enabled) -> P1-S044, S095 (passed to OrderPlacer; not read in OP:871-1344).
+  A01 B-36 (market-calendar search) -> P1-S066 (is_past_eod_entry_cutoff treats a trading holiday as past cut-off; calendar internals
+    not A10's).
+
+### 7.3 Items whose subject lies outside P1 scope (for P3/P5; nothing recorded here)
+- P1-S106 FACT (list): A01 M-07, M-08, M-28, M-31, M-44; A03 H-02, H-10, P-06, P-09, Q-06, Q-24, R-01, R-04, R-06, R-14; A04 CL-17,
+  OA-04, OA-07, OA-08, OA-16, OA-17, OA-22, RD-28, CS-07, CS-10, RL-01, RL-04, RL-16, MO-02, MO-03, MO-04, MO-11, MO-12, MO-13, MO-14,
+  MO-26, PR-08, PR-09, PR-10, PR-11, CG-02, CG-05, CG-06, CG-07, CG-12; A05 LF-13, LF-17, IN-02, IN-06, IN-07, IR-01, DC-08, DC-09,
+  XC-06; A06 WA-06, WA-07, PQ-02, EV-07; A07 RP-16, XS-17; A08 VO-12; A09 PD-02, PD-05, PD-06, PD-07, PS-01, PS-06, RE-03, RE-07,
+  RE-10, RE-12, RE-28, FL-02, FL-06, FL-07, FL-09, FL-10, FL-11, FL-16, FL-27, LR-05, LR-07, GA-02. INTERPRETATION: several of these
+  touch the entry flow after OP:1345 (for example OA-04/RD-28/CS-07 the 16388 retry; OA-08 and P-09 entry persistence; RE-03 the
+  ENTRY order row timing; WA-06/WA-07 intake values that reach place() unvalidated, see P1-S049) and are for P2/P3/P5 to place.
+- P1-S107 FACT (count check): 7.2 lists 57 IDs (C36a and K-28 on one line) and 7.3 lists 83 IDs; 57 + 83 = 140.
 
 ## 8. UNKNOWNs and points for the AUDIT
 STATUS: IN PROGRESS

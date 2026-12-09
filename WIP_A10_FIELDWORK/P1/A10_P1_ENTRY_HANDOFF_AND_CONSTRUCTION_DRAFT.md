@@ -270,7 +270,19 @@ OP = orders/order_placer.py.
   The SignalProcessor construction argument was not traced in this part (A01/A06 call site).
 
 ### 3.3 What each None/default disables in place()
-STATUS: IN PROGRESS, continues after section 4 reading
+- P1-S081 FACT: Effects inside place() OP:871-1344 of optional collaborators/settings: kill_switch None -> both last-mile checks
+  skipped (OP:1050, OP:1335); market_windows None -> EOD cut-off skipped (OP:1076); broker_adapter None -> _fetch_ltp returns None
+  (OP:4048-4049) so the slippage guard is skipped unless release_ltp is given (OP:1105-1109), the drift check is skipped (OP:1198) and
+  the liquidity check is skipped (OP:1293); slippage_control None or not enabled -> no Phase 3a fraction (OP:984) and the legacy flat
+  % guard is used (OP:1122-1129); slippage_bands empty -> band overrides never match (OP:678-680); instrument cache None -> sector
+  "UNKNOWN" (OP:717-719); notifier None -> slippage and sector alerts not sent (OP:1170, OP:749); min_effective_rr 0.0 (constructor
+  default) -> R:R gate skipped (OP:938); liquidity_check_enabled False -> liquidity body skipped (OP:4075); mode other than "LIVE"
+  -> liquidity check skipped (OP:1293). product_resolver, smart_tgt_manager/config, breakeven_manager, live_feed, cost_calculator,
+  mis_blocklist and emergency_exit_buffer_pct are not read in OP:871-1344 (P2/P3/A11 pointers).
+- P1-S082 FACT (baseline wiring): main.py passes kill_switch, market_windows, broker_adapter, slippage_control, slippage_bands,
+  notifier, min_effective_rr and instrument cache (P1-S044); it does not pass liquidity_check_enabled (P1-S045). INTERPRETATION:
+  at the baseline wiring, of the checks above only the liquidity check is disabled by construction; the others' runtime
+  enablement depends on configuration values whose production state is UNKNOWN / NOT ESTABLISHED.
 
 ## 4. OrderPlacer.place() before submission (OP:871-1344)
 
@@ -463,8 +475,33 @@ Sub-sections follow code order. "Caller releases" refers to the caller-side rese
   _handle_placement_failure plus the caller's release produce a double release, and what FundManager.release does with an already
   released id, are for P2 (method body) and A09 (release semantics).
 
-## 5. Values handed to self._engine.execute (L1345)
-STATUS: IN PROGRESS
+## 5. Values handed to self._engine.execute (OP:1345-1356)
+
+- P1-S083 FACT: The call is self._engine.execute(symbol=symbol, side=side, qty=qty, entry_price=entry_price, sl_price=sl_price,
+  tgt_price=tgt_price, intent=intent, trade_id=trade_id, order_protocol=order_protocol, entry_order_type=entry_order_type)
+  (OP:1345-1356), keyword arguments, ten fields. self._engine is the FullEntryEngine passed as entry_engine (main.py:3062, 3040-3045).
+- P1-S084 FACT (field sources and transformations on the A10 side):
+  (1) symbol — caller value, unchanged.
+  (2) side — caller value, unchanged (string; not validated, P1-S049).
+  (3) qty — caller's sizing.qty (A09), unchanged; not re-sized after the drift adjustment.
+  (4) entry_price — caller's entry_price, then (a) route 2 only: FIX-025 min/max with release_ltp +/- buffer (P1-S050), then (b) if
+      drift > threshold and the top-up succeeded: replaced by the current LTP (P1-S072). No rounding or tick snap in place()
+      (P1-S051); snapping is at the adapter (A04).
+  (5) sl_price — caller's value, unchanged in place().
+  (6) tgt_price — caller's value, or _compute_tgt(side, entry_price, sl_price) with rr_ratio 2.0 if None (P1-S052); computed on the
+      entry before any drift adjustment.
+  (7) intent — caller's strategy_obj.intent, unchanged.
+  (8) trade_id — returned by OrderManager.create_trade (P1-S058).
+  (9) order_protocol — self._default_protocol, code-effective "LIMIT_TRIPLE" (P1-S055).
+  (10) entry_order_type — caller value: "MARKET" on route 3, default "LIMIT" on routes 1 and 2 (P1-S025).
+- P1-S085 FACT (not passed to the engine): signal_id, reservation_id, strategy, signal_trigger_price, release_ltp, sizing_breakdown,
+  tgt_risk_reward, requested_entry, margin_reserved, the slippage tolerance values and the sector. The broker tag used for the
+  orders is therefore derived downstream from trade_id or other values (truncate_tag_for_broker is imported at OP:232; where the tag
+  is built is P2's subject).
+- P1-S086 FACT: State existing at the moment of the first execute call: trade row inserted (status PENDING_FILL, then PENDING if the
+  OP:1065 write succeeded); signals.trade_id linked; reservation held (and possibly topped up); no orders rows; nothing in _fill_map
+  for this trade; no broker call made by place() other than quote reads via get_quote_raw (OP:1108, 1202, 4079). Persistence of
+  entry orders (_persist_entry_orders), _fill_map population and track() follow execute and are P2/P3 subjects.
 
 ## 6. Configuration keys read in this range
 STATUS: IN PROGRESS

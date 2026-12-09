@@ -1,6 +1,6 @@
 # A10 STUDY — PART P5 DRAFT: BOUNDARY MAP, CONFIGURATION, CONCURRENCY, RECOVERY AND INHERITED ITEMS
 
-Writer helper draft (Round 3), started 09-Dec-2026 13:28 IST. Baseline: trading-system-prod-snapshot 970aabf3c78d777d9d34549e021f7c8e756c7bdb
+Writer helper draft (Round 3), started 09-Dec-2026 13:28 IST; draft complete 09-Dec-2026 13:45 IST (92 statements). Baseline: trading-system-prod-snapshot 970aabf3c78d777d9d34549e021f7c8e756c7bdb
 (static reading only; nothing run, imported or tested). Project records: algocore_system main ac941714a5b32bc8b991731e3c9097c69e6ce814.
 Governing: plan Revision 2 with section 3a; direction Revision 1 (questions 20, 23, 24; section 5). Statements P5-S001 onwards.
 No ISSUE / MATCH classification in this STUDY part.
@@ -140,7 +140,7 @@ and broker reconciliation, residual positions, next-session handoff). Nothing be
 
 - P5-S014 FACT (timeout-recovery list: A10 writer, A12 reader): place() writes the trade into self._timeout_recovery_queue under
   self._timeout_recovery_lock on BrokerTimeoutError (OP:1457-1463; P2-S052), after setting the trade status "UNKNOWN_IN_FLIGHT"
-  (OP:1449) and keeping the reservation (P2 CHECK D-route list). Public accessors: get_timeout_recovery_trades (OP:757-763, returns a
+  (OP:1449) and keeping the reservation (no release on this route; P1 CHECK D1, P2 CHECK M02 (c)). Public accessors: get_timeout_recovery_trades (OP:757-763, returns a
   list copy of the keys under the lock) and remove_from_timeout_recovery (OP:765-771, pop under the lock). The only non-test reader is
   orders/order_reconciler.py:4179 inside OrderReconciler._recover_in_flight_entries (order_reconciler.py:4169 onward), and the only
   remover is order_reconciler.py:4259-4261 (source "timeout"). The docstring of get_timeout_recovery_trades names the reader

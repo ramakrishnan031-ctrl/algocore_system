@@ -132,10 +132,84 @@ direction Revision 1 section 5; the map rows from evidence 5, P5-S054.
       the closing pipe. Text is complete; rendering only.
 
 ## D. STUDY sentences
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: script (checkwork/study.py) over all 441 lines for citations, ID existence (range endpoints expanded) and
+classification wording; then every bullet of sections 2-12 read beside its cited statements (checkwork/show.py prints each
+cited statement as carried in the evidence files); the line numbers that STUDY sentences quote were compared with the cited
+statements and, for the spot set of section F, with the code.
+
+Script results:
+- Cited IDs: every Pn-Snnn / Pn-Mnn / P3A-Snnn / INV-Snn cited in the STUDY exists in the evidence files (0 unresolved),
+  including all range endpoints. Section 13's line counts (1002, 1155, 1147, 791, 368, 121) equal `wc -l` of the six files; its
+  statement counts equal section A's.
+- Classification wording: ISSUE / MATCH / KNOWN DEFECT occur only in the method sentences (1.7 "No statement is labelled KNOWN
+  DEFECT", 1.8 row 28, 12 preamble "No point is classified ..."); no finding is classified. "fix" occurs only in "No V2 design,
+  recommendation or fix". No recommendation found.
+- Sentences without a statement citation: only framing text (part introductions at L98, L150, L207, L267; L337; L356; L385) and
+  one section-2 bullet, L94 ("UNKNOWN / NOT ESTABLISHED: every runtime question ... (section 11)"), which cites a section, not
+  statements (point D-6). No new fact found that is not in a cited statement.
+- Boundaries: no Q1 (b) breach (protective construction, acceptance, verification, retry and failure handling are absent;
+  section 5.8 stops at the handoff; section 5.9 stays inside the seven-call carve-out as the P3 check found for P3A); the eleven
+  items are pointers with the explanation (6.1, 9); B1 respected (5.7 records the entry-side consequences; monitor mechanics only
+  at the interface, from P3-S011/S062); B2 respected (6.1/6.2 pointers); A09 formulas not described (call sites, inputs and uses
+  only; release semantics cited as A09's docstring); A04 adapter only by call and contract; A03 only by A10's writes/reads; A13
+  only by calls. Observation (not a breach; two checkers accepted it as a pointer): 6.1 L273 records that the exit-side call at
+  OP:3267 passes one argument where two are required (P5-S011, P2-S079) — an A11 code fact stated as a pointer.
+
+Sentences needing correction (wording vs cited statements; all minor except D-1 and D-2):
+- D-1 (L88, section 2) "the trade queued for a reconciler that the committed wiring never runs": not what P5-S015 says. The
+  reconciler is constructed and runs; it is its in-flight prepass that is gated on `order_placer`, which main.py does not pass,
+  and P5-S015 labels "never read" as INTERPRETATION. Correct text: "... the trade queued in an in-memory timeout-recovery list
+  that, INTERPRETATION, is never read on the committed wiring, because the reconciler's prepass needs the placer, which
+  `main.py` does not pass (P5-S014, P5-S015) ...".
+- D-2 (L87, section 2) "FACT: every entry uses the LIMIT_TRIPLE protocol ...; the strategy files' `order_protocol` ... is read by
+  nothing": P2-S110 says "Code-effective protocol for every entry on the committed wiring"; production protocol is UNKNOWN /
+  NOT ESTABLISHED (P2-S116; A10-U-06); P2-S018 says no non-test code reads a strategy object's `order_protocol` attribute (the
+  schema validator and the dashboard do read the key). Correct text: "FACT: on the committed wiring every entry uses the
+  LIMIT_TRIPLE protocol (code-effective value), the unwired OrderPlacer default; no non-test code reads a strategy's
+  `order_protocol` attribute (13 of 16 files CO_PLUS_TGT); the protocol production used is UNKNOWN / NOT ESTABLISHED; ..."
+  (add P2-S116).
+- D-3 (L93, section 2) "PENDING_FILL and UNKNOWN_IN_FLIGHT trades are read by no start-up path" under FACT: P5-S051 states it as
+  INTERPRETATION (as the STUDY itself does at L332). Insert "INTERPRETATION:" before that clause.
+- D-4 (L85, section 2) "(and a dormant allocator path)" under FACT: dormancy at the committed configuration is P1-S006's
+  INTERPRETATION. Suggested: "(and the allocator path, INTERPRETATION: dormant at the committed configuration)".
+- D-5 (L213, 5.1) "In live operation all three events come from `broker/order_monitor.py` (P3-S009)" under FACT: P3-S009 labels
+  this INTERPRETATION (the publishers listed are FACT). Insert "INTERPRETATION:".
+- D-6 (L94, section 2): the UNKNOWN bullet cites "(section 11)" only; the brief asks every section-2 sentence to cite
+  statements. Suggested citation: (P2-S116; P1-S108 to P1-S111; P2-S120; P3-S111; P5-S053).
+- D-7 (L160, 4.2) "FACT: an omitted or unsupported strategy value fails at strategy load under the schema": for an omitted value
+  P2-S019 says "INTERPRETATION: an omitted field fails schema validation at load"; only the unsupported-value case is FACT.
+  Suggested: "an unsupported strategy value fails at strategy load (FACT); an omitted one, INTERPRETATION, also fails schema
+  validation (no default) (P2-S019)".
+- D-8 (L175, 4.5) "the loop runs up to `max_placer_retries + 1` engine executions (committed 3)": reads as three executions;
+  the committed value 3 is `max_placer_retries`, so up to four executions (P2-S047, P2-S107; P2 CHECK D3). Suggested:
+  "(`max_placer_retries` committed 3, so up to four executions)".
+- D-9 (L342, 9) "the four A10 leads ... are answered as code facts": lead 4 is not answered but left unresolved by design
+  (P5-S061, "resolves none"). Suggested: "leads 1 to 3 are answered as code facts ...; lead 4: A09's 19 UNKNOWN and 66 OPEN items
+  are carried, none resolved (P5-S061)". Also note the tension with 1.5 (lead 3 listed as left to Claude) — see H.
+- D-10 (presentation) L278 "removed at 4259-4261" is right (P5-S014: the remover's guarded call spans 4259-4261, the call at
+  4261, as P3-S014 corrected); no change needed. Listed only because P3-S014 and P5-S014 quote it differently.
+
+Interpretations and unknowns otherwise kept as such (spot-read: 3.2 route 1, 3.3, 3.4 drift, 4.3, 4.5, 5.2-5.4, 5.7, 8.1-8.2);
+section 11's 24 UNKNOWNs and section 12's 40 points each rest on existing UNKNOWN / AUDIT POINT / OPEN QUESTION statements.
+Counts: 441 lines; 8 framing lines without statement citation (acceptable) + 1 section-2 bullet (D-6); 0 unresolved IDs;
+0 classifications; 0 boundary breaches; 9 wording corrections (D-1 to D-9).
 
 ## E. Direction-question table (1-28)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Method: script (all IDs in STUDY L49-L77 resolved against the evidence files, ranges expanded) and a read of each row's cited
+statements for relevance.
+- 28 questions covered in 27 rows (25 and 26 share a row). Every statement ID and range cited in the table exists (0 missing).
+  Q27 cites A10-U-01 to A10-U-24, which exist in section 11 (24 items); Q25/26 point to the AUDIT and section 12 ("—"); Q28 to
+  1.7 ("none assigned"). The section numbers given in each row exist and hold the cited statements.
+- Relevance spot-read (all rows): each row's statements address its question (e.g. Q6 P2-S011..S019 protocol selection and the
+  ValueError; Q9 P3A-S001, S013..S020 clamps; Q10 P3A-S002..S012, P3A-M01, P1-S052; Q13 P3-S042, P2-S091; Q16 P3-S086..S092,
+  P2-S049, P2-S103; Q22 P2-S091..S093; Q23 P5-S045..S053, P5-M02, P5-M03, P3-S094..S099, P3-M03).
+- Minor: Q4 cites P1-S120, which is an OPEN QUESTION/AUDIT-list statement restating P1-S025 (acceptable); Q12 could also cite
+  P3-M01 (EXPIRED never published) — optional.
+- Result: PASS (0 missing references).
 
 ## F. Spot check against the code
 STATUS: IN PROGRESS

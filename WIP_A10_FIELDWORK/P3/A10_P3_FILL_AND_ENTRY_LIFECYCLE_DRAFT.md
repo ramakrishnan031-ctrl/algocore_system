@@ -609,7 +609,86 @@ STATUS: DONE
 
 ## 11. Inherited items in scope
 
-STATUS: IN PROGRESS
+STATUS: DONE (P3 scope only; P5 makes the complete map of 140)
+
+Rules: each item keeps its original owner, ID, classification, status and treatment (direction Revision 1, section 5). Nothing below
+reclassifies, reopens or treats an item; it lists only A10-side code facts in P3 scope. Subjects are taken from the one-line findings
+of doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md (algocore_system ac94171) only to locate the A10
+side. Candidates were taken from the 83 IDs of P1-S106 (P1 section 7.3).
+
+### 11.1 Additional statements made for inherited items
+- P3-S103 FACT (A03 R-04 / A04 MO-04, A10 side): on a COMPLETE poll the monitor computes final_qty / final_price (MON:989-990) but passes
+  the watch entry to _safe_transition without updating entry.filled_qty / entry.avg_fill_price first (MON:992), so the
+  OrderStatusChanged(COMPLETE) that OrderManager writes carries the watch entry's earlier figures (MON:1322-1326: qty_filled =
+  entry.filled_qty; avg None if not > 0), while the OrderFilled that A10's _handle_entry_fill records on the trade row carries final_qty /
+  final_price (MON:1006-1007). INTERPRETATION: for an entry with no earlier PARTIAL poll, the orders row is written COMPLETE with
+  qty_filled 0 and avg_fill_price NULL while the trades row records the fill (P3-S046, P3-S075(a)); A10 does not reconcile the two.
+- P3-S104 FACT (A04 MO-26 / A01 M-08, A10 side): A10's partial and status handlers pop the fill-map entry before any step that can raise
+  (OP:1810-1811, 1943-1944), and the only uncaught steps are the protective calls (P3-S059). INTERPRETATION: if the monitor re-publishes
+  an OrderPartiallyTerminated after a raising first delivery (the A04 subject of MO-26), the second delivery finds no entry and is dropped
+  (P3-S021), so A10 does not commit or record twice; the trade's protective handoff is then not retried by A10. For OrderFilled, the
+  monitor does not re-publish after the COMPLETE transition (P3-S070), so a raising A10 handler leaves no second chance either.
+- P3-S105 FACT (A04 MO-03, A10 side): the ORDER REJECTED alert body uses event.rejection_reason or the status (OP:1977); the monitor
+  fills rejection_reason from entry.status_message (MON:1328-1333), whose source is the A04 subject of MO-03. INTERPRETATION: if no
+  broker text reaches the monitor, the alert's "Reason:" line shows the status word ("FAILED").
+- P3-S106 FACT (A04 MO-02, A10 side): A10's zero-fill decision tests event.qty_filled <= 0 only (OP:1963) and does not query the broker;
+  if a fill reported on a CANCELLED or REJECTED row is not recorded by the monitor (the A04 subject of MO-02), A10 takes the zero-fill
+  path (release, FAILED) for that entry.
+- P3-S107 FACT (A03 R-06 / A04 MO-11, A10 side): the EOD CO-cancel marker row is inserted with leg 'EOD' and status 'OPEN'
+  (orders/eod_squareoff.py:1219-1232; A12's file), a status in the rehydration query (SS:1074-1075); rehydrate_fill_map would therefore
+  insert an EOD _FillEntry keyed by that synthetic order id after a restart (OP:818-833) — an exit-leg row (A11/A12 consequence; pointer).
+  The marker's comment expects capital release through _on_order_status_changed (orders/eod_squareoff.py:1209-1214); A10's handler skips
+  non-ENTRY legs (OP:1948-1959).
+
+### 11.2 Items with A10-side facts in P3 scope (ID -> statements; A10 side only)
+- P3-S108 FACT (mapping list):
+  A01 M-08 (a failing subscriber could leave a filled order watched; the stuck watch entry for A04 and A10 to confirm) -> P3-S008,
+    P3-S022, P3-S059, P3-S070, P3-S104 (A10 side: which A10 steps can raise into the publisher).
+  A03 P-06 (order terminal/open sets vs the OSM; startup rehydration of non-terminal orders) -> P3-S017, P3-S033, P3-S034, P3-S073
+    (A10's terminal filter includes REJECTED, which the OSM lacks; orders CHECK lacks REJECTED).
+  A03 P-09 (ENTRY-leg multiplicity) -> P3-S079 (the latency read takes one ENTRY row by fetch_one, no ORDER BY).
+  A03 R-01 (OrderManager documented as sole owner of trades/orders SQL) -> P3-S071 to P3-S085 (all A10 entry-lifecycle writes go through
+    OrderManager).
+  A03 R-04 (EventBus order-status writer overwrites fill figures with stale values) -> P3-S071, P3-S074, P3-S075, P3-S103.
+  A03 R-06 (EOD CO-cancel marker row) -> P3-S107 (pointer).
+  A03 R-14 (UNKNOWN: LIMIT 1 / single-row reads of a trade's ENTRY order without ORDER BY) -> P3-S079.
+  A04 MO-02 (polled fill recorded only on PARTIAL/COMPLETE rows) -> P3-S106.
+  A04 MO-03 (no broker rejection text leaves the monitor) -> P3-S035, P3-S105.
+  A04 MO-04 (COMPLETE OrderStatusChanged built from the stale watch entry) -> P3-S011, P3-S103.
+  A04 MO-11 (UNKNOWN: rehydration of earlier-day and synthetic rows) -> P3-S017, P3-S019, P3-S107.
+  A04 MO-12 (cancel finalisation: last polled figures; four of six paths never publish OrderPartiallyTerminated) -> P3-S062, P3-S064.
+  A04 MO-13 (failed cancel handled six ways; PARTIAL paths drop the order) -> P3-S065, P3-S066, P3-S067.
+  A04 MO-14 (UNKNOWN: monitor cancels pass no variety) -> P3-S062 (A10 consequence of a failed cancel per route: P3-S065 to P3-S067);
+    no A10 code passes a variety on these routes (A10 makes no cancel call in OP:1767-2239).
+  A04 MO-26 (raising subscribers and the idempotent return) -> P3-S104.
+  A04 CS-08 (reconciler built without the placer; the timeout queue never read) -> P3-S013, P3-S014, P3-S098.
+  A05 IN-02 (token-0 rows; consumers treat token 0 differently) -> P3-S051 (smart-target registration falls back to token 0 on any
+    lookup exception or no cache).
+  A08 VO-12 (outcome values beside cancelled/failed/rejected trade rows) -> P3-S036, P3-S063 (A10 writes FAILED for every zero-fill
+    terminal status, including system cancels), P3-S077.
+  A09 FL-02 (SL-M buffer; the named release at SL-M acceptance has no caller) -> P3-S041 (A10's handlers take no capital action on
+    OPEN/acceptance events; the first capital call is commit_to_used at fill or release at zero-fill termination).
+  A09 FL-06 (commit_to_used single-shot; a second commit is treated as corruption) -> P3-S043, P3-S044, P3-S045.
+  A09 FL-07 (fill above the reservation beyond the buffer raises after the COMMIT) -> P3-S026, P3-S044 (A10 swallows the exception and
+    continues to record the fill and hand off).
+  A09 LR-05 (replayed RESERVE-only record for an OPEN/PARTIAL trade) -> P3-S044, P3-S057, P3-S077 (A10 writes trades OPEN through
+    record_entry_fill even when commit_to_used failed).
+  A09 PD-10 (two target formulas; fill-time part) -> P3-S053 (handlers pass pre-fill tgt_initial to registration); the fill-time calc_tgt_price
+    calls are EXCLUDED (P3-S093) -> "P3 carve-out addendum".
+  A09 PD-06, PD-07 (clamp_exit_into_band behaviour; whether callers read placeable) -> "P3 carve-out addendum" (P3-S093); nothing recorded
+    here.
+  A01 C36a / A02 K-28 (smart_tgt.enabled) -> P3-S051, P3-S052, P3-S100 (registration does not test enabled; not reached at the baseline
+    protocol). These two IDs are mapped by P1 (P1-S105); P3 adds the handler side.
+  A02 T-14 / A07 XS-19 (order_protocol) -> P3-S029, P3-S052, P3-S100(d) (handler branches follow place()'s default protocol). Mapped by
+    P1/P2; P3 adds the handler side.
+- P3-S109 FACT (items of P1-S106 judged outside P3 scope on this static read, for P5 to place): A01 M-07, M-28, M-31, M-44; A03 H-02,
+  H-10 (P2), Q-06, Q-24; A04 CL-17, OA-04, OA-07, OA-08, OA-16, OA-17, OA-22, RD-28, CS-07 (P2), CS-10, RL-01, RL-04, RL-16, PR-08,
+  PR-09 (P2), PR-10, PR-11, CG-02, CG-05, CG-06, CG-07, CG-12; A05 LF-13, LF-17, IN-06, IN-07, IR-01, DC-08, DC-09, XC-06; A06 WA-06,
+  WA-07, PQ-02, EV-07; A07 RP-16, XS-17; A09 PD-02, PD-05, PS-01, PS-06, RE-03 (P2), RE-07, RE-10, RE-12, RE-28, FL-09, FL-10, FL-11,
+  FL-16, FL-27, LR-07 (P2), GA-02. This is a writer's scoping note, not a determination.
+- P3-S110 FACT (count check of 11.2 against P1-S106): 11.2 maps 24 IDs from P1-S106 (M-08, P-06, P-09, R-01, R-04, R-06, R-14, MO-02,
+  MO-03, MO-04, MO-11, MO-12, MO-13, MO-14, MO-26, CS-10 is not among them; CS-08 is a P1-mapped ID; IN-02, VO-12, FL-02, FL-06, FL-07,
+  LR-05, PD-06, PD-07) plus the P1-mapped IDs CS-08, PD-10, C36a, K-28, T-14, XS-19 for the handler side. P5 verifies the totals.
 
 ## 12. UNKNOWNs and points for the AUDIT
 

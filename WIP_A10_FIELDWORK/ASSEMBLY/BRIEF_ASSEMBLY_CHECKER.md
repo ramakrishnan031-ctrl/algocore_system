@@ -1,0 +1,20 @@
+# A10 STUDY ASSEMBLY CHECKER (read tools/BRIEF_COMMON.md first; its security, saving and evidence rules apply)
+Authority: proposed D-49 (assembly), effective only after Rama's approval. You check; you do not edit the assembly.
+Read: ASSEMBLY/BRIEF_ASSEMBLER.md (what was required), the plan (sections 3, 3a, 3b), the four parts with their checks, and the
+assembled files in ASSEMBLY/ (STUDY and six evidence files).
+Write ASSEMBLY/A10_ASSEMBLY_CHECK.md:
+ A. Completeness: per part, every draft statement ID and every check addition present exactly once in the evidence file
+    (script it with grep/python on the working files only; report counts and any missing/duplicate IDs).
+ B. Corrections: every CORRECTED verdict in the four checks applied in the carried statement, with the draft wording kept;
+    P5-S090 marked superseded by D-49. List any not applied or misapplied.
+ C. The 140-row map: 140 rows, IDs and owner topics as direction Revision 1 section 5, no reclassification; the eleven D-49
+    rows carry the verbatim owner text with its AUDIT line, the handoff point and the A11 explanation.
+ D. STUDY sentences: for every cited sentence, the cited statements support it (wording, label, line numbers); flag any
+    sentence without a citation, any new fact, any ISSUE/MATCH/KNOWN DEFECT wording, any interpretation or unknown turned into
+    fact, any boundary breach (Q1, carve-out limits, eleven items, B1, B2, A04/A09/A03/A13 limits).
+ E. The direction-question table (1-28): each answer points to statements that exist.
+ F. Spot check against the code: at least 40 statements across all files (at least 8 per evidence file 1-4), opened at the
+    cited baseline lines.
+ G. Summary counts and a list of corrections for Claude (file, location, current text, correct text, evidence).
+FIRST ACTION: skeleton and backup ("ASSEMBLY checker <step>"); save at least every 15 minutes; log in
+ASSEMBLY/PROGRESS_LOG_CHECK.md. Not complete until the final backup prints SAVED AND VERIFIED.

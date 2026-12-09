@@ -1,0 +1,1 @@
+# Assembly checker progress log

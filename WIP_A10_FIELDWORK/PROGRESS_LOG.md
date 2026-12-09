@@ -13,3 +13,4 @@
 - 2026-12-09 13:45 IST: P5 writer returned (92 statements; 140-item map complete). Round 3 done. Open point: 11 inherited items whose A10-named code is below the Q1(b) handoff.
 - 2026-12-09 13:52 IST: Rama confirmed read-back: Round 4 start (Opus 5.5 high); 11 items 'A11 pointers, explained' (plan 3b). Checkers starting.
 - 2026-12-09 14:07 IST: Round 4 done (P3 125/9, addendum 20/1, 7 missed; P5 80/11/1 superseded, 7 missed; 140-row map PASS). All parts written and checked. Assembly method question raised.
+- 2026-12-09 14:28 IST: proposed D-49 staged in prep (sha 6aee4365...); assembly briefs written; sent for ChatGPT review; waiting for Rama's choice.

@@ -2,8 +2,8 @@
 
 **Status:** DRAFT — evidence for the A10 STUDY, for ChatGPT's review
 **Date:** 2026-12-09
-**Revision history:** First version, 2026-12-09: built at assembly (D-49, proposed) from the file references in the four checked parts and their checks (P1, P2, P3 with the carve-out addendum, P5): every legacy path cited, resolved against `git ls-tree -r HEAD` of the baseline clone (a bare file name was resolved only where exactly one tracked file has that name; abbreviations such as OP, SP, OM, MON, LIM were resolved to the file each part defines), with its line count at the baseline (`git show 970aabf:<path> | wc -l`) and its size in bytes. No statement of the parts is carried here (this file holds INV entries only).
-**Purpose and scope:** Identifies the legacy files the A10 STUDY cites, which A10 parts cite each, and which are the A10 paths of the Master System Investigation Index (entry A10). Files cited only as intent sources (docs/, config/expected_managers.yaml, AGENTS.md) are legacy documents, not instructions. Project records of algocore_system cited by the parts are not legacy files and are not listed.
+**Revision history:** First version, 2026-12-09: built at assembly (D-49, proposed) from the file references in the four checked parts and their checks (P1, P2, P3 with the carve-out addendum, P5): every legacy path cited, resolved against `git ls-tree -r HEAD` of the baseline clone (a bare file name was resolved only where exactly one tracked file has that name; abbreviations such as OP, SP, OM, MON, LIM were resolved to the file each part defines), with its line count at the baseline (`git show 970aabf:<path> | wc -l`) and its size in bytes. No statement of the parts is carried here (this file holds INV entries only). Corrected at Claude's independent check, 09-Dec-2026 15:28 (IST): `AGENTS.md` removed from the cited-source table (cited by no statement; assembly check G-14); totals 81 others, 87 in all.
+**Purpose and scope:** Identifies the legacy files the A10 STUDY cites, which A10 parts cite each, and which are the A10 paths of the Master System Investigation Index (entry A10). Files cited only as intent sources (docs/, config/expected_managers.yaml) are legacy documents, not instructions. Project records of algocore_system cited by the parts are not legacy files and are not listed.
 **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 09-Dec-2026 from the local read-only clone with Read, grep, `git grep` and sed; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json`, none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `ac941714a5b32bc8b991731e3c9097c69e6ce814` (written `ac94171`), read only.
 **Related documents:** the A10 STUDY (`A10_STUDY_2026-12-09.md`); the Decision Register, D-21 (baseline), D-25 (topic document names), D-28 (topic folder names), D-44 P4 (A09/A10 boundary), D-48 (A10 opening decisions: the inherited handoff list, boundaries B1 and B2, the working method) and D-49 (proposed: Q1 (b), the post-fill carve-out, the eleven inherited exit-code items, the STUDY assembly method); the Master System Investigation Index, entries A10, A11 and A12; the Topic Completion Register, entry A10; Documents 04, 06 (section 4.2), 07 and 08; the approved A01 to A09 RECONCILED TOPIC RECORDS and AUDITs (cited by ID); the other A10 evidence files (listed in the STUDY, section 13).
 
@@ -30,11 +30,10 @@
 
 ## 2. Every other legacy file cited
 
-- **INV-S02** | FACT | 82 further legacy files are cited by the parts (call sites, interfaces, configuration, schema, tests read as evidence, and intent sources):
+- **INV-S02** | FACT | 81 further legacy files are cited by the parts (call sites, interfaces, configuration, schema, tests read as evidence, and intent sources):
 
 | Path | Lines | Bytes | Parts citing |
 |---|---|---|---|
-| `AGENTS.md` | 109 | 4442 | P1 |
 | `alerts/telegram_notifier.py` | 914 | 36732 | P3 |
 | `allocation/models.py` | 103 | 3905 | P3 |
 | `allocation/portfolio_allocator.py` | 336 | 16899 | P3 |
@@ -117,5 +116,7 @@
 | `strategies/schema.py` | 375 | 14263 | P1, P2, P5 |
 | `tests/unit/test_tgt_retry.py` | 641 | 32158 | P2 |
 
-- **INV-S03** | FACT | Total: 88 legacy files (6 A10 paths + 82 others).
+- **INV-S03** | FACT | Total: 87 legacy files (6 A10 paths + 81 others).
 - **INV-S04** | FACT | References not resolved to one tracked file: the bare name `locked_decisions.yaml` (P2, P5) matches two tracked files, `docs/locked_decisions.yaml` and `docs/web_claude/00_source_documents/locked_decisions.yaml`; the parts' line-cited references name `docs/locked_decisions.yaml` (listed above). `data_store/mis_blocklist.json` (P1) is not a tracked file at the baseline (a runtime data path named in the code; nothing to count). The glob `config/strategies/*.yaml` (P1, P2: 16 files) is cited as a set; only the strategy files named individually are listed.
+
+Note (Claude's independent check, 09-Dec-2026): `AGENTS.md` (109 lines at the baseline) was removed from the cited-source table: no A10 statement cites it; it is named only in the security notes (STUDY section 1.9), as a legacy document read, never as instructions (assembly check G-14).

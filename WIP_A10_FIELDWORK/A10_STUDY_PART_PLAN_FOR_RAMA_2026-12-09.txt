@@ -1,0 +1,81 @@
+A10 STUDY — PART PLAN FOR RAMA'S APPROVAL
+Prepared by Claude: 09-Dec-2026, 09:52 IST
+Basis: A10 direction Revision 1; D-48 (B1, B2, helper-pair method; Claude Opus 5.5 high); Master System Investigation Index
+entries A10, A11, A12. Baseline: trading-system-prod-snapshot 970aabf (read-only). Facts below come from a static read of the
+six A10 files (function list and line ranges; nothing run or imported).
+
+0. SETUP DONE
+- Temporary branch wip/a10-fieldwork created from main ac94171; first backup "SAVED AND VERIFIED" at 918b45b (09:44 IST).
+  The fail-closed scan worked: it stopped the first push on four validator-text terms (0.0.0.0, SHA224, ISO8601, AES128),
+  which were reviewed and added to the allowlist with reasons; no real identifier was involved.
+- Tools: identifier scanner, allowlist, backup script, common helper brief (copied from the A09 snapshot, renamed A10).
+
+1. SIZE OF THE TOPIC (FACT)
+- orders/order_placer.py 4,706 lines. Inside class OrderPlacer: place() L871-1763 (893 lines, the entry path); the fill and
+  status handlers L1767-2239; exit-related methods L2243-4024 (exit fills, protective-leg placement, retries, emergency exit);
+  helpers L4026-4706 (LTP, liquidity, fill R:R, exit verification, placement failure, cancels, entry-order persistence).
+- orders/order_manager.py 769 (trades and orders in the database: create_trade, insert_orders_atomic, record_entry_fill,
+  update_order_status, close_trade ...).
+- orders/order_protocol_co.py 255 and orders/order_protocol_limit.py 622: each has execute() (the entry) and place_exits()
+  (the protective stop-loss/target legs); the limit file also has place_tgt_only().
+- orders/entry_engine.py 119 and orders/full_entry_engine.py 236 (protocol choice; place_deferred_exits / _tgt_only).
+- Entry callers: signals/signal_processor.py L1446, L2251, L2553 (three routes into place(); A06's file, call sites only);
+  wiring in main.py L3014-3040 and the fill-map rehydration at L3955 (A01's file, call sites only).
+
+2. ONE QUESTION BEFORE THE PLAN CAN BE FIXED — OPEN FOR RAMA
+Q1. Who studies the protective stop-loss and target legs that are placed right after an entry fills?
+What it is: when an entry fills, the system places its protection (for CO: the target order; for LIMIT: the SL and target
+legs). That code is in A10's own protocol files (place_exits, place_tgt_only, place_deferred_exits) and in order_placer.py
+(_place_limit_triple_exits, _place_co_tgt_exit, _verify_exits_placed). The index gives A10 "the CO and limit protocols", and
+gives A11 "stop-loss and target management, ... retries" and "per-position protection". B2 (D-48) covers exit work in
+order_placer.py but does not name the protocol files.
+Example: BUY 100 INFY filled at Rs 1,500.00; the system then places SL-M SELL at Rs 1,485 and LIMIT SELL target at Rs 1,530.
+Who studies that first placement of the two exit legs?
+Options (no option preselected):
+  (a) A10 studies the first placement of the protective legs, as part of the CO and LIMIT protocols, up to the legs' broker
+      acceptance or failure (including the verification that they were placed); everything after that (target retries,
+      exit fills, emergency exits, modifications, the hard kill for an unprotected position) is mapped and handed to A11.
+  (b) A10 studies only the entry order; all protective-leg placement, including the first, is mapped and handed to A11.
+  (c) Something else (Rama's own wording).
+Consideration (background only, not an answer): the entry and its first protection are placed in one sequence; whichever
+topic studies the first placement will need the other side's pointers, so the handoff line has to be recorded either way.
+
+3. PROPOSED PARTS (provisional until Q1 is answered)
+P1 Entry handoff and order construction
+   The three entry routes into place() (caller side), what reaches place() (the A09 prices, quantity, strategy, IDs), the
+   module-level slippage functions (L251-390), OrderPlacer.__init__, and place() up to the protocol choice: every check,
+   default, transformation and omission before submission (questions A1-A5, B8).
+P2 Protocols, engines and broker submission
+   place() from the protocol choice on; EntryEngine / FullEntryEngine; CoPlusTgtProtocol.execute and
+   LimitTripleProtocol.execute (with _circuit_limits); each place_order call into the A04 adapter and the return/exception
+   contract; _handle_placement_failure; _persist_entry_orders and OrderManager.insert_orders_atomic / insert_order /
+   create_trade (questions B6-B7, C11, C15, D19, D21-D22).
+P3 Acknowledgement, fill and the entry lifecycle
+   _FillEntry, rehydrate_fill_map, the status/fill/partial handlers (entry side), _handle_entry_fill (the fill-time target
+   calc_tgt_price / _compute_tgt / _resolve_fill_rr, the post-fill clamp_exit_into_band use, the commit/release and
+   price-drift top-up calls on fill events), timeout recovery, OrderManager.record_entry_fill / update_order_status /
+   update_trade_status / link_signal_trade / latency, B1 (order_monitor's unfilled-entry cancel: entry consequences only),
+   and the handoff to A11 (questions B9-B10, C12-C14, C16-C18, D20, D23).
+P4 Protective legs at entry — depends on Q1
+   Under (a): the protocols' place_exits / place_tgt_only, place_deferred_exits / _tgt_only, _place_limit_triple_exits,
+   _place_co_tgt_exit, _persist_sl_only_protected, _verify_exits_placed, up to acceptance or failure.
+   Under (b): no study part; these become pointers in P5.
+P5 Boundary map, configuration, concurrency and inherited items
+   B2 pointers for the non-entry methods of order_placer.py and order_manager.py (close_trade etc.) to A11/A12; the
+   configuration keys the A10 code reads (consumer side; A02 owns definitions); locks, threads, callbacks and ordering
+   across the A10 files; restart recovery; and the A10 side of the 140 inherited items and of the A10 leads in direction
+   section 5 (questions D20, D23, E24 as far as the STUDY records sources).
+The AUDIT (step 6) follows after ChatGPT's STUDY review, with its own part plan.
+
+4. HELPER SCHEDULE (D-48)
+- Round 1: writers for P1 and P2 (two helpers). Round 2: checkers for P1 and P2. Round 3: writers for P3 and P4 (or P3 and
+  P5 under Q1 (b)). Round 4: their checkers. Round 5: writer then checker for the remaining part. Each round starts only
+  after both helpers of the previous round have returned. Then Claude assembles and checks the whole STUDY.
+- Every helper: read-only on both repositories; saves after each section, appends to its progress log and runs the
+  fail-closed backup to wip/a10-fieldwork; not complete until "SAVED AND VERIFIED". Claude Opus 5.5, high (D-48).
+
+5. WHAT I NEED FROM YOU
+- Your answer to Q1: (a), (b) or your own wording.
+- Approval of the part plan (P1 to P5 and the helper schedule), or the changes you want.
+I will read your answers back before writing anything; the Q1 answer and the part plan would be recorded with the STUDY
+commit (as D-45 was for A09), after ChatGPT's review.

@@ -326,10 +326,84 @@ The rule is the A01 AUDIT's, section 1.6, applied unchanged: "(a) the code imple
 - **The treatments do not decide KNOWN DEFECT dispositions:** "A treatment applies only to a record's ISSUE component or components: it changes no MATCH or UNKNOWN component, no result, classification, severity word, latent label or count, no KNOWN DEFECT disposition, and no earlier topic's record." (Audit Findings Register, A10 treatment decisions).
 
 ## 11. The ISSUEs, by part
-STATUS: IN PROGRESS
+
+Forty ISSUE records (AUDIT 11; 14). Each table gives the record's result exactly as AUDIT 11 heads it (severity words and latent labels unchanged; the markers "(POINT FOR CLAUDE, ...)" and "(CONFLICT, ...)" left out), its title in the AUDIT's own words (shortened at a clause boundary where marked "(…)", by script) and the batch, item and Open Issues Register entry under which it was raised (Audit Findings Register, A10 treatment decisions; Open Issues Register, A10 entries). The full record (area and flow, issue category, intended behaviour and source, code path, actual behaviour and effective value, evidence, KNOWN DEFECT statement, severity or impact with its basis, owner, cross-references and Rama field) is in the AUDIT section named, and the register row carries the opening of each field with its AUDIT line. Each Open Issues Register entry records "the finding's result, classification, severity words and latent labels as in the AUDIT" (its Resolution, point (1)). Every treatment is T3, OPEN (Part C, section 18; Part D, section 20).
+
+FACT (by script, for this record): for 38 of the 40 ISSUE records the result as AUDIT 11 heads it is the opening of the record's own result field. The two exceptions are AE-16 and AE-36: AUDIT 11.1 heads them with "no severity word: Claude's independent check, CD-11", while their result fields open "ISSUE (latent), with MATCH parts" (AE-16, AUDIT line 890) and "ISSUE (latent)" (AE-36, AUDIT line 904), and their titles, given in full below, keep "(latent; ...)"; the difference is stated in section 9 and put to Rama in section 22.1 (P1), and this record changes neither wording.
+
+**Part AE — entry handoff and order construction (AUDIT 5.3; 16 ISSUE).**
+
+| Record | Result, as headed in AUDIT 11.1 | Finding (the record's title, shortened where marked "(…)") | Batch, item (entry) |
+|---|---|---|---|
+| AE-01 | ISSUE (minor), with MATCH parts | `place()`'s decline contract: eight placer-side declines raise the same `BrokerError` subclass as a broker failure (…) | 3, 1 (A10-12) |
+| AE-02 | ISSUE (minor), with MATCH parts | Reservation ownership when `place()` raises: the placer and then the caller release the same reservation on the seven handler paths (…) | 2, 3 (A10-09) |
+| AE-03 | ISSUE, with MATCH parts | The FIX-075 drift block: a margin-raising drift replaces the entry with the raw LTP of a second quote after the trade row, the R:R gate (…) | 2, 1 (A10-07) |
+| AE-04 | ISSUE (latent), with MATCH parts | FIX-025 on the gate route: the limit adjustment follows its stated formula, but the adjusted price is not reconciled with the reservation made at the stored entry (…) | 2, 2 (A10-08) |
+| AE-05 | ISSUE (latent), with MATCH parts | `place()` validates none of its inputs, although the module 21 build instruction specified a pre-check before any state change (…) | 1, 6 (A10-06) |
+| AE-06 | ISSUE (latent), with MATCH parts | The FIX-128 slippage guard measures the absolute move from the trigger and sizes its tolerance off the fresh stop, as its sources state (…) | 1, 4 (A10-04) |
+| AE-07 | ISSUE, with MATCH parts | Route asymmetries and the FIX-069 re-queue: the differences between the three routes follow their own design texts, but the route-1 re-queue retries the whole signal (…) | 3, 2 (A10-13) |
+| AE-08 | ISSUE, with MATCH parts | Non-fatal and unchecked writes: the PENDING write may fail and placement continues, although its comment says it "ensures" the monitor can recognise an instant fill (…) | 3, 3 (A10-14) |
+| AE-09 | ISSUE (minor) | Stale intent texts met before submission: OP1's signature, OP3's internal target, OP4's "inside place()", OP9's intent-driven protocol, OP10's "sector passed as None" (…) | 3, 5 (A10-16) |
+| AE-10 | ISSUE (minor), with MATCH parts | Sector resolution at insert: the resolver writes a non-NULL sector and degrades to "UNKNOWN" as its docstring states (…) | 3, 4 (A10-15) |
+| AE-11 | ISSUE, with MATCH parts and latent parts | The FIX-136 R:R gate: it compares the unrounded ratio with `min_effective_rr` as its texts state and is disabled at 0 as its test states (…) | 1, 3 (A10-03) |
+| AE-12 | ISSUE (A10 side), with a MATCH part | OrderPlacer's settings that `main.py` does not pass: the committed `entry_gate.liquidity_check_enabled: true` is not honoured (…) | 1, 5 (A10-05) |
+| AE-13 | ISSUE (minor, latent), with a MATCH part | The quote reads before submission: A10 consumes the adapter's raw `get_quote_raw` answer field by field, as its contract requires (…) | 2, 4 (A10-10) |
+| AE-14 | ISSUE (minor, latent), with MATCH parts | A10's slippage-override validator and resolver: the validator warns on `by_symbol` and `by_strategy` keys and extreme fractions as its docstring states (…) | 2, 5 (A10-11) |
+| AE-16 | ISSUE, with MATCH parts (no severity word: Claude's independent check, CD-11; KNOWN DEFECT a contested reading, none given: CD-5) | The FIX-073 EOD cut-off: checked with an IST `now` as the A01 contract requires and refusing a late entry as REJECTED, but checked once, before the two rate-limited quote reads and the submission loop whose limiter waits and 429 retries can carry the broker call past the cut-off; unlike the kill switch (A-3), the cut-off is not re-checked inside the loop (latent; with MATCH parts; KNOWN DEFECT contested, not given) | 1, 1 (A10-01) |
+| AE-36 | ISSUE (no severity word: Claude's independent check, CD-11; KNOWN DEFECT not given, (d) fails: CD-6) | The FIX-073 cut-off (15:15) now lies after the primary MIS square-off (15:09): its stated purpose, no position opened after the EOD square-off, was written against 15:17 and was not revisited when the primary square-off moved (latent; proposed ISSUE) (added at check: AE-M01) (POINT FOR CLAUDE, resolved at Claude's independent check, section 15.2: whether it becomes a record, its classification and whether its draft question goes to Rama with Q5) | 1, 2 (A10-02) |
+
+**Part AS — protocols, entry engines and broker submission (AUDIT 6.3; 13 ISSUE).**
+
+| Record | Result, as headed in AUDIT 11.2 | Finding (the record's title, shortened where marked "(…)") | Batch, item (entry) |
+|---|---|---|---|
+| AS-01 | ISSUE | Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code (…) | 4, 1 (A10-17) |
+| AS-02 | ISSUE | Exceptions that are not `BrokerError` subclasses (an unknown protocol's `ValueError`, the limiter's `RateLimitAbortedError` (…) | 6, 2 (A10-29) |
+| AS-03 | ISSUE (minor), with MATCH parts | The submission loop's own texts: three in-code comments still claim protocol-side cancels that neither protocol performs (…) | 5, 4 (A10-26) |
+| AS-04 | ISSUE (minor), with a MATCH part | The EntryEngine soft-failure contract (EE2, EE3, OPC4, OP-BL8f, `rejection_reason`) against code in which no `execute` returns `success=False` (…) | 4, 2 (A10-18) |
+| AS-05 | ISSUE (minor, with a latent part) | The abstract `execute` signature lacks `order_protocol` and `entry_order_type`, and the placer depends on the concrete engine and on the protocol name (…) | 4, 3 (A10-19) |
+| AS-06 | ISSUE, with MATCH parts | The entry `orders` row: no price or trigger price, order type "LIMIT" for a MARKET entry (…) | 5, 2 (A10-24) |
+| AS-07 | ISSUE, with MATCH parts | The only durable record before submission is the trades row: the entry `orders` row is written only after the broker answers, so on every placement there is a window (…) | 5, 1 (A10-23) |
+| AS-08 | ISSUE, with MATCH and UNKNOWN parts; part (i) KNOWN DEFECT (provisional) (CD-7) | `_handle_placement_failure`: the "ORDER REJECTED" alert runs before the broker cancel, against the docstring's "Cancellation is first" (…) | 6, 1 (A10-28) |
+| AS-09 | ISSUE (minor, with a latent part) | The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup (…) | 6, 3 (A10-30) |
+| AS-10 | ISSUE (latent) | An entry whose broker id is returned but whose internal order id is empty is persisted, then silently left out of the fill map and the monitor: no error, no log (latent) | 5, 3 (A10-25) |
+| AS-11 | ISSUE (minor), with a MATCH part | The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement intends (…) | 6, 4 (A10-31) |
+| AS-12 | ISSUE (latent) | The `_FillEntry` records `place()`'s local protocol, while the SL block and the completion log read the result's (…) | 4, 4 (A10-20) |
+| AS-15 | ISSUE (latent), with MATCH parts | The MARKET entry at the LIMIT protocol (the dormant retest route): price 0.0 as SNR-V2 states, but no `market_protection` (…) | 4, 5 (A10-21) |
+
+**Part AL — acknowledgement, fill and entry lifecycle (AUDIT 7.3; 9 ISSUE).**
+
+| Record | Result, as headed in AUDIT 11.3 | Finding (the record's title, shortened where marked "(…)") | Batch, item (entry) |
+|---|---|---|---|
+| AL-01 | ISSUE, with a MATCH part | Events that find no fill-map entry are dropped by all three handlers with no log, alert or handoff; the code's comment calls such an event "not our trade" (…) | 7, 1 (A10-32) |
+| AL-02 | ISSUE | A failed fill-timeout cancel (route R5) reaches A10 as a zero-fill FAILED: A10 releases the reservation (…) | 7, 2 (A10-33) |
+| AL-03 | ISSUE | A failed first-PARTIAL or stuck-partial cancel (routes R3 and R4) publishes nothing: A10 keeps a stale fill-map entry until process exit, the reservation stays held (…) | 7, 3 (A10-34) |
+| AL-04 | ISSUE; part (i): KNOWN DEFECT considered and not given (Claude's independent check, CD-10; the writer gave it) | The PARTIAL FILL alert is called without the notifier's required `severity` argument, so with the wired TelegramNotifier the call raises `TypeError` (…) | 8, 3 (A10-38) |
+| AL-05 | ISSUE (latent) | An `order_protocol` other than the two literals gets no protective handoff and no log line on all three handoff paths (…) | 4, 6 (A10-22) |
+| AL-06 | ISSUE, with a MATCH part | The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold (…) | 8, 4 (A10-39) |
+| AL-07 | ISSUE, with MATCH parts | On every entry fill A10 holds two records of the same fill that can disagree: OrderManager's subscriber writes the orders row COMPLETE from the monitor's earlier (…) | 8, 1 (A10-36) |
+| AL-08 | ISSUE (latent) | A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and, through it (…) | 8, 2 (A10-37) |
+| AL-09 | ISSUE (minor) | The FIX-028 docstring states a retry and a soft_kill for exit-placement failure (…) | 8, 5 (A10-40) |
+
+**Part AX — cross-cutting: boundary map, configuration, concurrency and restart (AUDIT 8.3; 2 ISSUE).**
+
+| Record | Result, as headed in AUDIT 11.4 | Finding (the record's title, shortened where marked "(…)") | Batch, item (entry) |
+|---|---|---|---|
+| AX-01 | ISSUE, with MATCH parts | The placement-timeout route: no retry and the kept reservation follow the later A2 design (MATCH parts, recorded conflicts with the G7 docstring and OP-LM2) (…) | 5, 5 (A10-27) |
+| AX-02 | ISSUE (latent), with MATCH parts | Fill-map idempotency: OP8's "guarded by threading.Lock" holds for every access, and the two design-accepted races are as OP-EF2c/d state (MATCH parts) (…) | 7, 4 (A10-35) |
+
+FACT (Audit Findings Register, A10 treatment decisions; Open Issues Register, A10 entries): batch 1 raised AE-16, AE-36, AE-11, AE-06, AE-12 and AE-05 (A10-01 to A10-06); batch 2 AE-03, AE-04, AE-02, AE-13 and AE-14 (A10-07 to A10-11); batch 3 AE-01, AE-07, AE-08, AE-10 and AE-09 (A10-12 to A10-16); batch 4 AS-01, AS-04, AS-05, AS-12, AS-15 and AL-05 (A10-17 to A10-22); batch 5 AS-07, AS-06, AS-10, AS-03 and AX-01 (A10-23 to A10-27); batch 6 AS-08, AS-02, AS-09 and AS-11 (A10-28 to A10-31); batch 7 AL-01, AL-02, AL-03 and AX-02 (A10-32 to A10-35); batch 8 AL-07, AL-08, AL-04, AL-06 and AL-09 (A10-36 to A10-40), with part AX's question Q2 on the MATCH AX-06 (A10-41) (step-9 results, C2).
 
 ## 12. UNKNOWN / NOT ESTABLISHED items
-STATUS: IN PROGRESS
+
+Five records (AUDIT 14; Audit Findings Register, A10 "Entries" line): runtime evidence that does not survive in the material read; each disposes of STUDY UNKNOWN items (section 8). None has a treatment: each register row reads "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)" in its treatment cell and "UNKNOWN / NOT ESTABLISHED (no treatment)" in its Status cell. None was raised in the issue discussion; their "Raised with Rama" cells were worded at `0899107` (Audit Findings Register; step-9 results, C1). The cells are quoted in full, verbatim:
+
+- **AE-15** — UNKNOWN / NOT ESTABLISHED, with FACT parts (AUDIT line 869). What it concerns: UNKNOWN: the runtime of the pre-submission range: whether routes 2 and 3 and the `admit_prepared` caller ran; how often the guards were skipped for want of an LTP (…). Raised with Rama (Audit Findings Register line 1861): "Not raised; A10's issue discussion ended without raising this item; it has no intent question of its own; the AUDIT intent questions whose records name it or its points, part AE's Q5 (AE-16: A10-U-04) and Q3 (AE-06: A10-U-03) in batch 1 and Q1 (AE-03: A10-U-04) in batch 2 (10-Dec-2026), were answered OPEN (Open Issues Register A10-01, A10-04 and A10-07)".
+- **AS-13** — UNKNOWN / NOT ESTABLISHED, with a MATCH part (AUDIT line 1347). What it concerns: The FIX-072 16388 retry: the A10 code does what its comment states (invalidate the margin cache, retry once, REJECTED on the second) (…). Raised with Rama (Audit Findings Register line 1876): "Not raised; A10's issue discussion ended without raising this item; no AUDIT intent question bears on it".
+- **AS-14** — UNKNOWN / NOT ESTABLISHED (AUDIT line 1361). What it concerns: Runtime of the protocols, the submission loop, persistence and the failure handler that does not survive (A10-U-06 to A10-U-14). Raised with Rama (Audit Findings Register line 1877): "Not raised; A10's issue discussion ended without raising this item; it has no intent question of its own; the AUDIT intent questions whose records name its points, AS-Q1 (AS-01: points 1 and 6) in batch 4, and AS-Q2 (AS-07: points 2, 4 and 5) and part AX's Q1 (AX-01: point 5) in batch 5 (10-Dec-2026), were answered OPEN (Open Issues Register A10-17, A10-23 and A10-27)".
+- **AL-10** — UNKNOWN / NOT ESTABLISHED (AUDIT line 1800). What it concerns: UNKNOWN: the runtime of the fill lifecycle: partial fills, cancels by each B1 route and their failures, rejections, fills, events dropped for want of a fill-map entry, commit or record failures, `hard_kill` (…). Raised with Rama (Audit Findings Register line 1888): "Not raised; A10's issue discussion ended without raising this item; it has no intent question of its own; the AUDIT intent questions whose records name it, part AL's Q1 (AL-01) and Q2 (AL-02 and AL-03, asked once), were put in batch 7 (10-Dec-2026) and answered OPEN (Open Issues Register A10-32 to A10-34)".
+- **AX-03** — UNKNOWN / NOT ESTABLISHED (one record, seven points) (AUDIT line 2075). What it concerns: UNKNOWN / NOT ESTABLISHED: production configuration and wiring; real thread interleavings and the publishing thread; restarts with a working or in-flight entry; instruments and symbols traded (…). Raised with Rama (Audit Findings Register line 1891): "Not raised; A10's issue discussion ended without raising this item; it has no intent question of its own; the AUDIT intent question whose record names it, part AX's Q1 (AX-01), was put in batch 5 (10-Dec-2026) and answered OPEN (Open Issues Register A10-27)".
+
+FACT: what would settle each item is stated in its record (section 8 above; for AS-14, its "Settling evidence"); "No production database, log, configuration snapshot, broker record or thread dump of the legacy period was examined by any part" (AUDIT 1.9; Document 06, section 4.2).
 
 ## 13. Intent-source conflicts
 STATUS: IN PROGRESS

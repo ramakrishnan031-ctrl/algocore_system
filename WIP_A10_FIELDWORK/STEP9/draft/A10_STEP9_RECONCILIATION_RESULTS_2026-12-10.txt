@@ -1,14 +1,67 @@
-A10 STEP 9 — RECONCILIATION RESULTS (drafting helper's first draft, 2026-12-10)
-STATUS: IN PROGRESS
+A10 — STEP 9 RECONCILIATION RESULTS (Document 04, section 4, step 9) — DRAFTING HELPER'S FIRST DRAFT
+Date: 10-Dec-2026. Prepared by the read-only drafting helper (rtr-drafter; Claude Opus 5.5, xhigh effort, on Rama's decision of
+10-Dec-2026), by script where possible, from committed files only at algocore_system main 0899107697e614d3838b1e6ec6f341b0ef15ebbb
+(verified with git rev-parse HEAD at the start, 21:07 IST; working tree clean): the STUDY and its six evidence files at 2a43913,
+the AUDIT and its intent-sources file at c1785df, the Audit Findings Register at 0899107, the Open Issues Register and the Topic
+Completion Register at 60550d9, the Decision Register at c1785df (each file's last commit, read with git show 0899107:<path>). No
+legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. For the checking helper and Claude:
+every check below is re-runnable from the scripts in STEP9/draft/work/ (working material, not kept: D-17).
+STATUS: IN PROGRESS (checks C1 and C2 done; continues at C3)
 
-SCOPE AND SOURCES
-STATUS: IN PROGRESS
+C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and R2 recorded below)
+- Record blocks (AUDIT sections 5.3, 6.3, 7.3, 8.3; "##### XX-nn" headings, by script c1_audit.py): 46 = 40 ISSUE + 5 UNKNOWN /
+  NOT ESTABLISHED + 1 records observation (AS-32). By part: AE 17 (ISSUE 16: AE-01 to AE-14, AE-16, AE-36; UNKNOWN 1: AE-15); AS 16
+  (ISSUE 13: AS-01 to AS-12, AS-15; UNKNOWN 2: AS-13, AS-14; records observation AS-32); AL 10 (ISSUE 9: AL-01 to AL-09; UNKNOWN 1:
+  AL-10); AX 3 (ISSUE 2: AX-01, AX-02; UNKNOWN 1: AX-03). Result read from each block's "Result and classification" field (AE-36's
+  field is headed "Result and classification (proposed at check)" and reads "ISSUE (latent)"; see point R2).
+- Match tables (sections 5.4, 6.4, 7.4, 8.4): 48 rows = 47 MATCH + the pointer AS-21 ("a pointer to AE-21; not counted: Claude's
+  independent check, CD-1", AUDIT line 1412). AE 15 (AE-21 to AE-35); AS 16 rows (AS-16 to AS-31; AS-21 the pointer, so 15 MATCH);
+  AL 10 (AL-11 to AL-20); AX 7 (AX-04 to AX-10). AE-17 to AE-20 unused (AUDIT section 5.4, closing note; section 1.7).
+- Totals against AUDIT section 14: 94 IDs = 46 blocks + 48 table rows; counted 92 (ISSUE 40, UNKNOWN 5, MATCH 47); not counted 2
+  (AS-21, AS-32); by part AE 32/16/1/15, AS 32/13/2/15 (+2 not counted), AL 20/9/1/10, AX 10/2/1/7 (IDs/ISSUE/UNKNOWN/MATCH): equal to
+  section 14's table and to section 2.1's 204 items (AE 52, AS 65, AL 55, AX 32). KNOWN DEFECT given 1 (AS-08 part (i), provisional;
+  CD-7); considered and not given 24 (AE 9, AS 8, AL 5, AX 2), of which 1 contested (AE-16; CD-5), as sections 1.6, 14 and 15.2.
+- Audit Findings Register, section "A10 findings" (by script c1_afr.py): 45 rows, exactly the 40 ISSUE and 5 UNKNOWN records, one to
+  one (no ID in one and not the other); 15 columns in every row (cells with an escaped "\|" read as one cell). The "Entries" header
+  line and "A10 counts" agree: 45 = 40 ISSUE (KNOWN DEFECT 1, provisional: AS-08 part (i); 1 contested reading OPEN: AE-16) + 5
+  UNKNOWN / NOT ESTABLISHED; MATCH (47) and the 2 not-counted records not entered.
+- Each row's Status: the 40 ISSUE rows "OPEN QUESTION"; the 5 UNKNOWN rows "UNKNOWN / NOT ESTABLISHED (no treatment)", their
+  treatment cell "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)". No row's classification carries KNOWN DEFECT as
+  given except as the AUDIT's AS-08 result field says (part (i) provisional).
+- Each row against its AUDIT record (by script c1_cells.py): the Finding cell equals the record's title (45 of 45); the
+  Classification cell opens with the record's result field (45 of 45); every "(AUDIT line N)" reference (267 cells) names the line
+  of that field in the AUDIT as committed at c1785df (unchanged at 0899107: the AUDIT's only commit is c1785df). The cells that differ
+  in form are the register's stated conventions (AE-09 and AE-36: code path and behaviour in one field; AX-01, AX-02, AX-03: the AX
+  records' field names), not differences of content.
+- The five UNKNOWN rows' "Raised with Rama" cells (0899107; ChatGPT PUSH VERIFIED, STEP9/inputs): AS-13 reads "Not raised; A10's
+  issue discussion ended without raising this item; no AUDIT intent question bears on it"; AE-15, AS-14, AL-10 and AX-03 read "Not
+  raised; A10's issue discussion ended without raising this item; it has no intent question of its own; ..." and name the AUDIT
+  intent questions whose records name them, each "answered OPEN" with its Open Issues Register entries (AE-15: A10-01, A10-04,
+  A10-07; AS-14: A10-17, A10-23, A10-27; AL-10: A10-32 to A10-34; AX-03: A10-27). Consistent with the AUDIT's section 2.3 and
+  section 11 and with ChatGPT's instruction to use the proposed wording only "if accurate for that specific row" (the committed
+  "Version B" diff, ChatGPT PASS; STEP9/inputs, method review, section 1).
+- Points (not discrepancies of count or result): R1 (AE-01's severity word in the disposition tables) and R2 (AE-36's "proposed"
+  wording and "latent" in its title) are set out under DISCREPANCIES AND POINTS.
 
-C1. AUDIT result records against the Audit Findings Register's A10 section
-STATUS: IN PROGRESS
-
-C2. ISSUE treatments against the Open Issues Register
-STATUS: IN PROGRESS
+C2. ISSUE TREATMENTS AND THE OPEN ISSUES REGISTER — PASS
+- Each of the 40 ISSUE rows' treatment cell reads "A10 batch N, item M, T3: treatment OPEN (Open Issues Register A10-nn)" and its
+  "Raised with Rama" cell names the same batch, item and entry (script c2_map.py: 40 of 40 consistent). Mapping (row -> entry):
+  batch 1: AE-16 A10-01, AE-36 A10-02, AE-11 A10-03, AE-06 A10-04, AE-12 A10-05, AE-05 A10-06; batch 2: AE-03 A10-07, AE-04 A10-08,
+  AE-02 A10-09, AE-13 A10-10, AE-14 A10-11; batch 3: AE-01 A10-12, AE-07 A10-13, AE-08 A10-14, AE-10 A10-15, AE-09 A10-16; batch 4:
+  AS-01 A10-17, AS-04 A10-18, AS-05 A10-19, AS-12 A10-20, AS-15 A10-21, AL-05 A10-22; batch 5: AS-07 A10-23, AS-06 A10-24, AS-10
+  A10-25, AS-03 A10-26, AX-01 A10-27; batch 6: AS-08 A10-28, AS-02 A10-29, AS-09 A10-30, AS-11 A10-31; batch 7: AL-01 A10-32, AL-02
+  A10-33, AL-03 A10-34, AX-02 A10-35; batch 8: AL-07 A10-36, AL-08 A10-37, AL-04 A10-38, AL-06 A10-39, AL-09 A10-40.
+- Open Issues Register, A10 section (script c2_oir.py): 41 summary rows and 41 entries (A10-01 to A10-41), each ID once; the Source
+  line's batch ranges (A10-01 to A10-06 batch 1 ... A10-36 to A10-41 batch 8) agree with the entries. Each entry A10-01 to A10-40
+  names in its heading and its question exactly the one row that points to it; each summary row's "AUDIT IDs" cell names the same
+  record, batch and item as the Audit Findings Register (40 of 40).
+- A10-41: "AX-06 (part AX's intent question Q2, asked as a question only; a MATCH, no treatment; batch-8 item 6)"; status "History:
+  OPEN QUESTION (part AX's Q2); Treatment: none (MATCH); Phase 2 consideration: carried forward, not approved"; no Audit Findings
+  Register row names it (AX-06 is a MATCH row, AUDIT section 8.4), and no row points to it. As the Audit Findings Register's batch-8
+  paragraph records ("a MATCH with a recorded conflict that has no entry in this register").
+- Every summary row's Status gives "Treatment: OPEN QUESTION (T3)" for A10-01 to A10-40 and "Phase 2 consideration: carried forward,
+  not approved" for all 41; A10-28 adds "KNOWN DEFECT (part (i)): OPEN QUESTION, provisional"; A10-01 adds "KNOWN DEFECT reading: OPEN
+  QUESTION".
 
 C3. KNOWN DEFECTs
 STATUS: IN PROGRESS

@@ -66,7 +66,13 @@ K-06. Section 16, third bullet (draft line 509).
   1 to 4"; batch 5 paragraph (line 1813): "its five future-system considerations had been finalised before he answered".
   Omitted batch restored; timing as the paragraphs give it.
   Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
-STATUS: IN PROGRESS (header, sections 1 to 18 checked; continues at section 19)
+K-07. Section 21, paragraph "ISSUEs with UNKNOWN parts" (draft line 686).
+  Draft: "AS-08 is "ISSUE, with MATCH and UNKNOWN parts" (how long the alert delays the cancel, A10-U-13), and"
+  Corrected: "AS-08 is "ISSUE, with MATCH and UNKNOWN parts" (its UNKNOWN parts: how long the alert delays the cancel, A10-U-13, and `signal_id` unused; AUDIT line 1283), and"
+  Source: AUDIT 6.3, AS-08 result field (line 1283): "UNKNOWN parts: how long the alert delays the cancel (A10-U-13, narrowed; Claude's independent check, CD-18); `signal_id` unused (no source names a use; no weakness shown)"; AUDIT 6.2.1, row A10-AP-19 (line 1093): "UNKNOWN parts (A10-U-13; `signal_id`)".
+  Kind: missing (second UNKNOWN part omitted).
+  Effect: changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
+STATUS: IN PROGRESS (header, sections 1 to 21 checked; continues at section 22)
 
 2. INDEPENDENT RE-CHECK OF THE STEP-9 RESULTS (C1 to C10; D1 and D2; R1 to R11)
 STATUS: IN PROGRESS

@@ -21,3 +21,4 @@
 10-Dec-2026 22:12 IST checker: header and sections 1 to 8 (Part A) checked; K-01, K-02 applied in STEP9/check/ record
 10-Dec-2026 22:15 IST checker: Part B (sections 9 to 15) checked by script and reading; K-03 applied
 10-Dec-2026 22:17 IST checker: Part C (sections 16 to 18) checked; 41 considerations verified verbatim in both registers; K-04 to K-06 applied
+- 10-Dec-2026 22:19 IST checker: Part D sections 19-21 checked; K-07 (section 21, AS-08 UNKNOWN parts) recorded; continues at section 22.

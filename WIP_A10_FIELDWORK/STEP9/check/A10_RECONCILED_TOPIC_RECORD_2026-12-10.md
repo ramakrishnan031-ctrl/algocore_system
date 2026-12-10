@@ -683,7 +683,7 @@ The five records of section 12 are carried forward, each with what its record sa
 - **AL-10** (A10-U-16, A10-U-18, A10-U-19, A10-U-21): the runtime of the fill lifecycle.
 - **AX-03** (A10-U-01, A10-U-17, A10-U-20, A10-U-22, A10-U-23, A10-U-24; the A10 sides of A05 IN-06, IR-01 and DC-09): production configuration and wiring, thread interleavings, restarts, instruments traded and the duration of synchronous protective work.
 
-**ISSUEs with UNKNOWN parts:** AS-08 is "ISSUE, with MATCH and UNKNOWN parts" (how long the alert delays the cancel, A10-U-13), and the runtime side of every ISSUE record is UNKNOWN / NOT ESTABLISHED (AUDIT 1.9); a treatment applies only to ISSUE components, so the T3 choices settle none of them. The STUDY's 24 UNKNOWN items are each carried by an AUDIT record and none is settled (section 8). Whether any behaviour recorded in this topic occurred in production is UNKNOWN / NOT ESTABLISHED (AUDIT 1.9).
+**ISSUEs with UNKNOWN parts:** AS-08 is "ISSUE, with MATCH and UNKNOWN parts" (its UNKNOWN parts: how long the alert delays the cancel, A10-U-13, and `signal_id` unused; AUDIT line 1283), and the runtime side of every ISSUE record is UNKNOWN / NOT ESTABLISHED (AUDIT 1.9); a treatment applies only to ISSUE components, so the T3 choices settle none of them. The STUDY's 24 UNKNOWN items are each carried by an AUDIT record and none is settled (section 8). Whether any behaviour recorded in this topic occurred in production is UNKNOWN / NOT ESTABLISHED (AUDIT 1.9).
 
 ## 22. Points carried forward
 

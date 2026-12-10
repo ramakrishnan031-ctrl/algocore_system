@@ -1,0 +1,7 @@
+line references next to a quotation checked: 75 ; not on the line named: 6
+  RECORD line 697: AUDIT/AFR/OIR/TCR/STUDY/IS lines [2357]: 'latent' found at {'AUDIT': [110, 111, 120, 124], 'AFR': [5, 18, 57, 72], 'OIR': [406, 407, 1118, 1133], 'STUDY': [191], 'IS': [324, 330, 334]}
+  STEP9 line 68: AUDIT/AFR/OIR/TCR/STUDY/IS lines [1771]: 'The provisional KNOWN DEFECT is not confirmed or rejected at' found at {'AFR': [1821], 'OIR': [6375]}
+  STEP9 line 234: AUDIT/AFR/OIR/TCR/STUDY/IS lines [984, 2252]: 'Was a trade record meant to exist for an R:R refusal too, as' found at {'OIR': [5993]}
+  STEP9 line 273: AUDIT/AFR/OIR/TCR/STUDY/IS lines [2244, 2245]: "AE-16 and AE-36 carry no severity word since Claude's indepe" found at {'AUDIT': [2353]}
+  STEP9 line 296: AUDIT lines [3]: "submitted for ChatGPT's step-5 re-review" found at {}
+  STEP9 line 306: AUDIT/AFR/OIR/TCR/STUDY/IS lines [2095]: 'AX-04 (MATCH, part (3) only)' found at {'AUDIT': [108, 1961]}

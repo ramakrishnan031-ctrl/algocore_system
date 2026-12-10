@@ -6,16 +6,16 @@ QUOTATIONS: RECORD /home/claude/a10_fieldwork/STEP9/draft/A10_RECONCILED_TOPIC_R
   units with an odd number of double quotes: []
 ======================================================================
 QUOTATIONS: STEP9 /home/claude/a10_fieldwork/STEP9/draft/A10_STEP9_RECONCILIATION_RESULTS_2026-12-10.txt
-   OK in cited source (level 0) : 152
+   OK in cited source (level 0) : 160
    notation explained (not a quotation) : 5
-  total quoted spans: 157
+  total quoted spans: 165
   units with an odd number of double quotes: []
   named only as unused (the AUDIT states AE-17 to AE-20 unused: True): ['AE-17', 'AE-20']
 ======================================================================
 IDS: RECORD distinct IDs: 525 occurrences: 1923 not found: 0
   named only as unused (the AUDIT states AE-17 to AE-20 unused: True): ['AE-17', 'AE-20']
 ======================================================================
-IDS: STEP9 distinct IDs: 148 occurrences: 406 not found: 0
+IDS: STEP9 distinct IDs: 151 occurrences: 446 not found: 0
 ======================================================================
 COUNTS (computed from the committed files)
   ISSUE: 40 {'AE': 16, 'AS': 13, 'AL': 9, 'AX': 2}
@@ -67,11 +67,15 @@ FORBIDDEN CONTENT AND RULES
     T1/T2 context: historical intent is being asserted or inferred."; the answers file first "gave T1 for the four findings, and since his wo
     T1/T2 context: E findings, so each treatment stays OPEN, with no exception; none was agreed as T1 or T2 (Audit Findings Register, A10 tre
     T1/T2 context: ings, so each treatment stays OPEN, with no exception; none was agreed as T1 or T2 (Audit Findings Register, A10 treatment
-  STEP9: AGREED in part 0; STATUS: IN PROGRESS 1; e-mail address 0; IPv4 address 0; absolute machine path 0; key fingerprint 0; secret-like assignment 0; treatment T1 or T2 0; emoji 0
+  STEP9: AGREED in part 0; STATUS: IN PROGRESS 0; e-mail address 0; IPv4 address 0; absolute machine path 0; key fingerprint 0; secret-like assignment 0; treatment T1 or T2 4; emoji 0
+    T1/T2 context: 3 entries, and AS-08 part (i)),   each OPEN; section 20: 40 rows, each T3, none T1 or T2; sections 12 and 21 name the same
+    T1/T2 context: ies, and AS-08 part (i)),   each OPEN; section 20: 40 rows, each T3, none T1 or T2; sections 12 and 21 name the same five 
+    T1/T2 context:  Mnn, Non and Snn, none a personal name; the only personal   name used is Rama. T1 and T2 occur 8 times in the record, eac
+    T1/T2 context: on and Snn, none a personal name; the only personal   name used is Rama. T1 and T2 occur 8 times in the record, each insid
   RECORD capitalised words found in no committed source: ['Best', 'Clause', 'Contexts', 'Cross', 'Fills', 'Forty', 'Mnn', 'Non', 'Snn']
   RECORD backtick spans of four or more words: 1
     `git show 0899107:<path> | sha256sum`
-  STEP9 capitalised words found in no committed source: []
+  STEP9 capitalised words found in no committed source: ['Best', 'Capitalised', 'Clause', 'Considerations', 'Contexts', 'Cross', 'Fills', 'Forty', 'Mnn', 'Non', 'Self', 'Snn', 'Targets']
   STEP9 backtick spans of four or more words: 0
   record: 'CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only' occurrences: 38
   record: 'provisional' near AS-08 (i): 6

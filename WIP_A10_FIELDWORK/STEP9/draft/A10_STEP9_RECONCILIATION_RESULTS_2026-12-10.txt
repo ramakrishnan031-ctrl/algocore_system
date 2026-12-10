@@ -6,7 +6,7 @@ the AUDIT and its intent-sources file at c1785df, the Audit Findings Register at
 Completion Register at 60550d9, the Decision Register at c1785df (each file's last commit, read with git show 0899107:<path>). No
 legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. For the checking helper and Claude:
 every check below is re-runnable from the scripts in STEP9/draft/work/ (working material, not kept: D-17).
-STATUS: CHECKS C1 TO C10 DONE; the DRAFTER'S SELF-CHECK follows the record's draft
+STATUS: DONE (checks C1 to C10, discrepancies and points with the ADDENDUM, LIMITS, and the DRAFTER'S SELF-CHECK)
 
 C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and R2 recorded below)
 - Record blocks (AUDIT sections 5.3, 6.3, 7.3, 8.3; "##### XX-nn" headings, by script c1_audit.py): 46 = 40 ISSUE + 5 UNKNOWN /
@@ -75,7 +75,7 @@ C3. KNOWN DEFECTS — PASS
 - Contested reading: 1, AE-16 (CD-5; AUDIT 1.6, 14, 15.3 point 1): KNOWN DEFECT not given; range 1 to 2. Register: batch-1 bullet
   (line 1781) "its KNOWN DEFECT stays a contested reading, none given (CD-5)"; A10-01 Status "KNOWN DEFECT reading: OPEN QUESTION
   (Rama answered OPEN on 10-Dec-2026: neither reading selected; no KNOWN DEFECT given)"; Resolution quotes Rama: "OPEN. Do not choose
-  Reading 1 or Reading 2 and do not give a KNOWN DEFECT on the basis of this unanswered question."; Next action (line 5969): "The
+  Reading 1 or Reading 2 and do not give a KNOWN DEFECT on the basis of this unanswered question."; Next action (line 5968): "The
   KNOWN DEFECT reading is taken up again in the RECONCILED TOPIC RECORD (step 10)." (carried to the record's Part D, section 22.1).
 - Considered and not given: 24 (AUDIT section 14: AE-02, AE-03, AE-04, AE-06, AE-07, AE-08, AE-11, AE-16 (contested), AE-36; AS-02,
   AS-05 (ii), AS-06 (ii), AS-07, AS-09 (ii), AS-10, AS-12, AS-15; AL-01, AL-02, AL-04 (i), AL-06 (i), AL-08; AX-01, AX-02). Each
@@ -279,10 +279,10 @@ POINTS
   AE-36 carry no severity word since Claude's independent check, CD-11", latent total 21; section 11.1 (lines 2244, 2245) gives
   "ISSUE, with MATCH parts (no severity word ...)" and "ISSUE (no severity word ...)" in the result position while repeating each
   title with "latent". Two further facts the brief and the register's A10 header did not name: AE-36's title also carries "latent"
-  (the register's header, line 1771, says "their result fields, and AE-16's title, say "latent""; the register's own AE-36 Finding
+  (the register's header, line 1773, says "their result fields, and AE-16's title, say "latent""; the register's own AE-36 Finding
   cell quotes the title with "(latent; proposed ISSUE)"), and AE-36's title, result-field heading and section 5.6 (line 961,
   "proposed ISSUE (latent)") still say "proposed", while CD-6 made it a counted ISSUE (section 14). The Audit Findings Register
-  quotes both records as committed and keeps the difference "for the RECONCILED TOPIC RECORD" (line 1771). Not resolved here; no
+  quotes both records as committed and keeps the difference "for the RECONCILED TOPIC RECORD" (line 1773). Not resolved here; no
   severity chosen.
 - R3. The drafter's brief names "Appendix A (the A10-AP points and their dispositions)" for check C5; the A10 AUDIT has no Appendix
   (C5). Sections 2.2 and 5.2.1 to 8.2.1 were used.
@@ -302,6 +302,26 @@ POINTS
   readings that turn on the broker's API documentation or status vocabulary (AL-04 (i), CD-10; AS-09 (ii), AS-15), A04's subject.
 STATUS: DONE (as at the end of the checks; the record's preparation may add points, listed under ADDENDUM below)
 
+ADDENDUM (points found while the record was prepared and at the self-check; nothing in the repository fixed here)
+- R9. The A10-AP-04 disposition cell in AUDIT 8.2.1 (line 1961): its part (3) ends "(3) `trigger_pct` and `step_pct` read without
+  fallback:" with nothing after the colon; the record column reads "AX-04 (MATCH, part (3) only)", and AX-04's row in AUDIT 8.4
+  (line 2095) holds the comparison. No result or count depends on it. A records point for a later AUDIT revision, if any (record
+  section 22.2).
+- R10. Two further places carry AE-36's "proposed" and "latent" wording, part of R2 and of the record's point P1 (record sections 13
+  and 22.1), not a separate point: AUDIT 5.6 (line 961), "proposed ISSUE (latent)"; and the intent-sources file, IC-011's last cell,
+  "AE-36 (added at check: AE-M01): ISSUE (latent) proposed". Not resolved here; no severity chosen.
+- R11. Self-check finding on this file's own check C9: script c9_cons.py ended two consideration texts early, at an inner quotation
+  followed by a closing bracket (A10-32, AL-01, after "only lives for a day"; A10-35, AX-02, after "Exchange generated trade ID").
+  The script now finds the closing quotation mark with nesting (c9_cons.py; cons_fix.py) and was re-run: 40 of 40 texts still
+  identical, character for character, between the two registers, and 25 parentheses still carry the marking, so C9's result stands.
+  The record's first assembly had the two texts cut short; its section 18.3 now carries both in full.
+- Corrections made to this file at the self-check (wording and line references only; no check result, count or point changed): in
+  R2, the register line for the header note and for the words kept for the RECONCILED TOPIC RECORD is 1773, not 1771 (twice); in C3,
+  A10-01's Next action is at Open Issues Register line 5968, not 5969; in C2 and C8 (d), two quoted forms that were not verbatim (a
+  pattern with placeholders, and a field name joined to its value) are replaced by AE-16's actual treatment cell and by the field's
+  own value; in C6, the old line is marked as the 62d3e5e text.
+STATUS: DONE
+
 LIMITS
 - The checks read the committed text at 0899107 only; they re-judge no finding, result, severity word, latent label,
   classification, KNOWN DEFECT disposition or treatment, and they settle nothing that only legacy code or runtime evidence could
@@ -313,4 +333,59 @@ LIMITS
 STATUS: DONE
 
 DRAFTER'S SELF-CHECK
-STATUS: IN PROGRESS
+- Run on 10-Dec-2026 (22:00 to 22:05 IST) by script, read-only (git show at 0899107; the Topic Completion Register also at 62d3e5e
+  for C6's old line), with python3 -I -B: STEP9/draft/work/selfcheck.py (output work/selfcheck_out.txt) and work/linecheck.py
+  (output work/linecheck_out.txt). Targets: the record's draft, A10_RECONCILED_TOPIC_RECORD_2026-12-10.md (780 lines, sections 1 to
+  24 and Parts A to D), and this file. This section holds no quotation, so the counts below do not include it.
+- 1. Quotations verbatim in the cited source: PASS. Every double-quoted span outside code was matched against the committed files
+  (the AUDIT, the STUDY, the six STUDY evidence files, the intent-sources file, the four registers, Documents 01 to 10, the approved
+  A09 record and, as a fallback, every other committed doc file); a span with an ellipsis was checked piece by piece; nested
+  quotations were resolved by trying the enclosing span. Record: 467 spans, 446 found exactly (no normalisation needed) in a source
+  that the same line or its context (its section heading, or the paragraph that introduces its list or table) cites, 21 explanations
+  of notation in section 1 and section 6 (reference forms and the refined-note marker), 0 not found, 0 found only in an uncited
+  source, no line with an odd number of quotation marks. This file: 165 spans, 160 found exactly in a cited source (the briefs and
+  STEP9/inputs counting as sources only for this file, which cites them), 5 notation, 0 not found, 0 uncited.
+- 2. Line references next to a quotation: 75 checked by linecheck.py; 69 name the line that holds the quotation; the 6 that the
+  pairing heuristic flagged were verified by hand as correct (record section 22.1, P1: the latent total 21 is on AUDIT line 2357,
+  the All row; this file: C3's register header line 1771 carries no quotation; D1 (a)'s AUDIT quotation follows its line reference
+  at lines 984 and 2252; R2's section 11.1 quotations are on lines 2244 and 2245; R7's AUDIT line 3 and STUDY line 3 each hold their
+  own Status wording; R9's AX-04 row is line 2095). Three wrong line references in this file and one in the record were found and
+  corrected first (ADDENDUM; record section 22.1).
+- 3. Every ID exists: PASS. Record: 525 distinct IDs (1,923 occurrences); this file: 151 (446). Each was found where it is defined:
+  AE, AS, AL and AX numbers as AUDIT record headings or table rows (AS-21 as the pointer row); AE-M, AS-M, AL-M and AX-M numbers, CD
+  numbers, A10-AP and A10-U numbers in the AUDIT; A10-01 to A10-41 as Open Issues Register entries; other topics' IDs in the Open
+  Issues or Audit Findings Register; IS, IC and RS numbers in the intent-sources file; D numbers as Decision Register headings; P1,
+  P2, P3, P3A and P5 statement and check numbers in their evidence files (P5-S054 to P5-S057 in the prior-topic handoffs file); INV
+  numbers in the inventory. AE-17 and AE-20 appear only where the AUDIT's own statement that AE-17 to AE-20 are unused is reported
+  (AUDIT 1.7; 5.4).
+- 4. Counts consistent: PASS. Recomputed from the AUDIT: ISSUE 40 (AE 16, AS 13, AL 9, AX 2), UNKNOWN / NOT ESTABLISHED 5, MATCH 47
+  (AE 15, AS 15, AL 10, AX 7), the records observation AS-32 and the pointer AS-21 not counted: 94 IDs; AUDIT 14 states 204, 94, 40,
+  47, 24, 14 and 21. The record's severity table is identical, row for row, to AUDIT 14's (6 of 6 rows). The result fields alone use
+  minor in 14 ISSUE records (AUDIT 14: 14) and latent in 22, which is AUDIT 14's 21 plus AE-16 and AE-36 (no severity word since
+  CD-11; record point P1) less AS-02 (its latent is in its actual-behaviour field, AUDIT line 1195, and AUDIT 14 counts any field):
+  consistent with the AUDIT's own rule and with point P1. Audit Findings Register: 45 A10 entries. Open Issues Register: A10-01 to
+  A10-41. Considerations: 41 (record section 18.3: 41 entries). Record section 10: 25 rows (24 considered and not given, AE-16 the
+  contested one, plus the provisional AS-08 part (i)); section 19: 14 rows (twelve questions in 13 entries, and AS-08 part (i)),
+  each OPEN; section 20: 40 rows, each T3, none T1 or T2; sections 12 and 21 name the same five UNKNOWN items; the prior-topic
+  handoffs file holds the 140-item map. Every other number placed before ISSUE, UNKNOWN, MATCH, IDs or considerations in the record
+  was read in context: each is a part count, the STUDY's 24 UNKNOWN items, A09's 19 UNKNOWN items, AE's 32 IDs, or the 40
+  considerations that the two registers share (with A10-41's in the Open Issues Register only).
+- 5. Rules: PASS. The treatment-state phrase that the brief forbids: absent from both files. STATUS lines still in progress: 0 in
+  the record. No e-mail address, IP address, absolute machine path (one, the working-copy path in the record's hash command, was
+  removed from section 24 at this check), key fingerprint, secret-like assignment or emoji in either file. Capitalised words found
+  in no committed source: Best, Clause, Contexts, Cross, Fills, Forty, Mnn, Non and Snn, none a personal name; the only personal
+  name used is Rama. T1 and T2 occur 8 times in the record, each inside a quotation of the options or of Rama's words, or saying
+  that none was agreed. The carry-forward marking occurs 38 times in the record, each as recorded in the registers; AS-08 part (i)
+  is called provisional and AE-16's reading contested wherever they are named. The only backtick span of four or more words is the
+  hash command in section 24 (code).
+- 6. Fixes made in the record at this check (no result, classification, severity word, latent label, KNOWN DEFECT disposition,
+  count, ID, treatment or status changed): section 6, the disposition-word combinations are no longer quoted (they are counts of
+  words, not quotations); section 16, the Raised with Rama cells are cited to the Audit Findings Register; section 18, a placeholder
+  pattern replaced by AE-16's actual treatment cell, and the considerations of A10-32 and A10-35 restored in full (R11); section
+  22.1, P1, the latent total cited to AUDIT line 2357; section 23, the Topic Completion Register's Approval value quoted as it
+  stands; section 24, the absolute path removed from the hash command.
+- 7. Limits of this self-check: it proves that each quoted text occurs verbatim in a source cited on its line or in its context, not
+  that it lies in the exact section or line cited (line references are checked only where a quotation stands next to one); single
+  words and short labels are found easily; unquoted paraphrase, the separation of Parts A to D, the labels and the absence of
+  recommendations were reviewed by reading, not by program. The checking helper's independent check follows.
+STATUS: DONE

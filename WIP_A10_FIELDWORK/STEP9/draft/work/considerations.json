@@ -1,0 +1,408 @@
+{
+"AE-16": {
+"eid": "A10-01",
+"afr_line": 1781,
+"oir_line": 5970,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 1; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 1; carried forward, not approved",
+"text": "Examine whether the last-entry cut-off should be evaluated at the actual broker-submission attempt, including after waits and before every retry or final send. Examine its interaction with the kill-switch check and define one unambiguous time-boundary rule.",
+"same_text": true,
+"src_same": true
+},
+"AE-36": {
+"eid": "A10-02",
+"afr_line": 1782,
+"oir_line": 5985,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 2; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 2; carried forward, not approved",
+"text": "Examine and define the intended relationship between the last permitted entry time and the applicable MIS square-off schedule. Any permitted gap between the two should be deliberate, documented and validated when the schedule changes.",
+"same_text": true,
+"src_same": true
+},
+"AE-11": {
+"eid": "A10-03",
+"afr_line": 1783,
+"oir_line": 6000,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 3; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 3; carried forward, not approved",
+"text": "Examine how an R:R refusal should be represented in the order/trade lifecycle, including whether an attempt record is required and how its status and any reservation are handled. Keep the scope to the R:R refusal and the order-placement boundary. Do not change the separate KNOWN DEFECT disposition for sub-finding (iii).",
+"same_text": true,
+"src_same": true
+},
+"AE-06": {
+"eid": "A10-04",
+"afr_line": 1784,
+"oir_line": 6015,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 4; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 4; carried forward, not approved",
+"text": "Define an explicit policy for every case where live-price data is missing, invalid or unavailable when a pre-order guard is due to run. The policy should specify whether the order is stopped or allowed to proceed, how the skipped check is recorded, and how the operator is informed. Examine normal-entry and retest routes separately, including which price is appropriate for comparison. Do not assume the legacy fail-open behaviour should be carried forward.",
+"same_text": true,
+"src_same": true
+},
+"AE-12": {
+"eid": "A10-05",
+"afr_line": 1785,
+"oir_line": 6030,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 5; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 5; carried forward, not approved",
+"text": "Examine an end-to-end way to verify that every configured control reaches its actual runtime consumer and that the effective value matches the configuration. This should cover enable/disable switches and numeric thresholds. Missing or mismatched configuration wiring should be detectable and visible, rather than silently replaced by code defaults.",
+"same_text": true,
+"src_same": true
+},
+"AE-05": {
+"eid": "A10-06",
+"afr_line": 1786,
+"oir_line": 6045,
+"src_afr": "Rama's answers file of 10-Dec-2026, item 6; carried forward, not approved",
+"src_oir": "Rama's answers file of 10-Dec-2026, item 6; carried forward, not approved",
+"text": "Examine a clear validation boundary before any trade record, signal link or PENDING state is written. Consider validation of required order values, including quantity, price validity, side, intent, order type and relevant stop/target relationships. Define the responsibility split between the caller, order-placement layer and broker adapter. Do not expand this finding into caller-owned signal-age validation.",
+"same_text": true,
+"src_same": true
+},
+"AE-03": {
+"eid": "A10-07",
+"afr_line": 1790,
+"oir_line": 6060,
+"src_afr": "Rama's batch-2 answers file of 10-Dec-2026, item 1: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-2 answers file of 10-Dec-2026, item 1: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider keeping the planned/sizing price, the price actually submitted to the broker, and the actual fill price as distinct recorded values. It should also define what must happen when the price changes after sizing: whether the order is stopped or the quantity, stop, target, risk and reserved money are recalculated together before submission. A later post-fill target calculation should remain clearly separate from the pre-submission decision.",
+"same_text": true,
+"src_same": false
+},
+"AE-04": {
+"eid": "A10-08",
+"afr_line": 1791,
+"oir_line": 6075,
+"src_afr": "Rama's batch-2 answers file of 10-Dec-2026, item 2: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-2 answers file of 10-Dec-2026, item 2: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider ensuring that every price adjustment made before order submission is reflected in the money reserved for that order. The reservation check should use a clearly defined price baseline and validate that every price used to construct an order is valid and positive.",
+"same_text": true,
+"src_same": false
+},
+"AE-02": {
+"eid": "A10-09",
+"afr_line": 1792,
+"oir_line": 6090,
+"src_afr": "Rama's batch-2 answers file of 10-Dec-2026, item 3: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-2 answers file of 10-Dec-2026, item 3: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider assigning one clearly identified component responsibility for releasing reserved money on every order-failure path. The release operation should be safe if called more than once, and its result should be traceable so that reservation and release state can be reconciled.",
+"same_text": true,
+"src_same": false
+},
+"AE-13": {
+"eid": "A10-10",
+"afr_line": 1793,
+"oir_line": 6105,
+"src_afr": "Rama's batch-2 answers file of 10-Dec-2026, item 4: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-2 answers file of 10-Dec-2026, item 4: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider building the broker instrument key from one authoritative instrument record, including the exchange and symbol, rather than repeating a hardcoded exchange value in multiple places.",
+"same_text": true,
+"src_same": false
+},
+"AE-14": {
+"eid": "A10-11",
+"afr_line": 1794,
+"oir_line": 6120,
+"src_afr": "Rama's batch-2 answers file of 10-Dec-2026, item 5: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-2 answers file of 10-Dec-2026, item 5: ChatGPT's recommendation on the answer sheet, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider validating every configured price-band override against the authoritative list of permitted band labels during configuration/start-up validation, and making any invalid or unmatched price-band key visible. Whether an invalid override should warn or prevent start-up is left OPEN for Phase 2.",
+"same_text": true,
+"src_same": false
+},
+"AE-01": {
+"eid": "A10-12",
+"afr_line": 1798,
+"oir_line": 6135,
+"src_afr": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 1, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 1, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider distinguishing a refusal generated by its own pre-submission checks from a rejection returned by the broker. The outcome model and stored reason should identify the source and category of the decision, so callers do not have to infer it from free-text error messages. Connectivity or transport failures should remain distinguishable from both business-rule refusals and broker rejections.",
+"same_text": true,
+"src_same": false
+},
+"AE-07": {
+"eid": "A10-13",
+"afr_line": 1799,
+"oir_line": 6150,
+"src_afr": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 2, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 2, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider a retry workflow that preserves the completed signal screening decision and retries only the order attempt, rather than re-running intake, screening, sizing and capital reservation for the same signal. It should also consider retaining a traceable parent-signal relationship to every attempt, rather than overwriting the only signal-to-trade link. Retry limits, pacing, idempotency and the routes to which retries apply should be explicitly examined in Phase 2.",
+"same_text": true,
+"src_same": false
+},
+"AE-08": {
+"eid": "A10-14",
+"afr_line": 1800,
+"oir_line": 6165,
+"src_afr": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 3, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 3, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider defining which pre-submission record writes are mandatory before an order may be sent. It should examine the failure policy for the PENDING status write and verify that the signal-link update actually affects the intended row. A failed mandatory write or a zero-row link should produce an explicit, observable outcome; the exact stop, recovery and recording rules remain for Phase 2 to decide.",
+"same_text": true,
+"src_same": false
+},
+"AE-10": {
+"eid": "A10-15",
+"afr_line": 1801,
+"oir_line": 6180,
+"src_afr": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 4, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 4, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider making the shared sector-quality counters and one-time alert flag safe under concurrent order placement. It should also define the population and measurement period used by the alert: for example, whether the count represents successfully inserted trade records or placement attempts, and whether the period is a trading session or process lifetime. The counter, threshold, reset rule and alert wording should describe the same population and period.",
+"same_text": true,
+"src_same": false
+},
+"AE-09": {
+"eid": "A10-16",
+"afr_line": 1802,
+"oir_line": 6195,
+"src_afr": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 5, accepted by Rama; carried forward, not approved",
+"src_oir": "Rama's batch-3 answers file of 10-Dec-2026: ChatGPT's recommendation on the answer sheet, item 5, accepted by Rama; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider maintaining accurate, reviewable descriptions of each order-step contract, including its inputs, outputs, responsibilities and side effects. Descriptions and comments should be updated when the behaviour changes, with practical automated checks to help identify stale signatures, references or claims.",
+"same_text": true,
+"src_same": false
+},
+"AS-01": {
+"eid": "A10-17",
+"afr_line": 1806,
+"oir_line": 6210,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 1; wording: Claude's combined proposal (from both recommendations), accepted by ChatGPT unchanged; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 1; wording: Claude's combined proposal (from both recommendations), accepted by ChatGPT unchanged; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider one explicit, authoritative entry-method selection policy that states whether the method is chosen system-wide or per strategy, so that the method resolved for an order is the same method shown in the strategy configuration, the operator interface and the trade records, and no setting is validated and displayed while the order step ignores it. Before submission, the selected method should be validated as supported for the instrument, segment and broker product. Do not assume the historical intent or choose the policy in Phase 1.",
+"same_text": true,
+"src_same": true
+},
+"AS-04": {
+"eid": "A10-18",
+"afr_line": 1807,
+"oir_line": 6225,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 2; wording: ChatGPT's revised wording at its challenge (from both recommendations), accepted by Claude; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 2; wording: ChatGPT's revised wording at its challenge (from both recommendations), accepted by Claude; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider one explicit, typed contract for entry outcomes that distinguishes successful broker submission/acknowledgement, a system-side refusal before submission, a rejection returned by the broker, an unexpected technical error, and an uncertain submission outcome where broker receipt or acceptance cannot yet be established. The caller's handling paths and written documentation should match that contract; a result state that cannot occur should not remain as a misleading live branch. Any such future design should preserve clear diagnostics and must not treat a partial or uncertain broker outcome as an ordinary refusal or assume that no order exists.",
+"same_text": true,
+"src_same": true
+},
+"AS-05": {
+"eid": "A10-19",
+"afr_line": 1808,
+"oir_line": 6240,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 3; wording: ChatGPT's recommendation with Claude's change (any requested order type), accepted by ChatGPT; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 3; wording: ChatGPT's recommendation with Claude's change (any requested order type), accepted by ChatGPT; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider an entry interface that owns method-specific behaviour behind a clear contract, so callers do not depend on concrete protocol internals. The interface should validate that the requested order type is supported by the selected method and reject an unsupported combination before broker submission. It must never silently translate a requested order type, such as a MARKET entry, into a different one.",
+"same_text": true,
+"src_same": true
+},
+"AS-12": {
+"eid": "A10-20",
+"afr_line": 1809,
+"oir_line": 6255,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 4; wording: ChatGPT's recommendation with Claude's addition (\"at the step that actually decides it\"), accepted by ChatGPT; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 4; wording: ChatGPT's recommendation with Claude's addition (\"at the step that actually decides it\"), accepted by ChatGPT; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider resolving the entry method once, at the step that actually decides it, into one validated, immutable value and using that same value throughout order submission, trade records, fill tracking, protective-order handling, logs and order records. Missing or inconsistent method values should be rejected or escalated explicitly rather than allowing separate copies to diverge.",
+"same_text": true,
+"src_same": true
+},
+"AS-15": {
+"eid": "A10-21",
+"afr_line": 1810,
+"oir_line": 6270,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 5; wording: ChatGPT's recommendation with Claude's addition (a check before trading starts) and ChatGPT's clarification at its challenge (it does not replace the check at each submission), accepted by Claude; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 5; wording: ChatGPT's recommendation with Claude's addition (a check before trading starts) and ChatGPT's clarification at its challenge (it does not replace the check at each submission), accepted by Claude; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider a central, current broker-rule check for every order path that submits MARKET or SL-M orders, including a readiness check before trading starts and a check at each submission, for any market-protection requirement applicable to the instrument, segment and product. The pre-session readiness check must not replace the submission-time check. If the applicable current requirement cannot be determined or required protection cannot be supplied, the system should stop the submission and raise a clear diagnostic rather than assume broker acceptance. This is a future safeguard; it does not establish how Zerodha handled the legacy orders.",
+"same_text": true,
+"src_same": true
+},
+"AL-05": {
+"eid": "A10-22",
+"afr_line": 1811,
+"oir_line": 6285,
+"src_afr": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 6; wording: ChatGPT's recommendation, unchanged, accepted by both; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process, 10-Dec-2026; item 6; wording: ChatGPT's recommendation, unchanged, accepted by both; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider exhaustive handling of every supported entry method at fill time, with a validated method required before an entry is submitted. An unknown or missing method must never silently skip protective orders. If an unexpected value is nevertheless encountered after a fill, the system should immediately log and alert the condition and invoke a separately defined safe recovery/escalation process so the open position is not silently left without protection.",
+"same_text": true,
+"src_same": true
+},
+"AS-07": {
+"eid": "A10-23",
+"afr_line": 1815,
+"oir_line": 6300,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (the link to the broker order_id also when it is established later from broker evidence), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (the link to the broker order_id also when it is established later from broker evidence), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider recording each submission attempt durably before sending it, using a locally generated unique attempt identifier and an immutable snapshot of the request. Where supported, a compact broker tag may carry that identifier for correlation, subject to the broker's format and length limits. The local attempt record must be linked to the broker order_id when one is returned or later established from broker evidence, while keeping the two identifiers distinct. A timeout or ambiguous response must remain unresolved until sufficient broker evidence establishes the outcome; absence from a single order-book read must not be treated as proof that no order was accepted or as permission to retry. Recovery must respect the broker order book's daily retention and rate limits, preserve unresolved attempts across restarts and day boundaries, and alert/escalate any case that cannot be resolved safely.",
+"same_text": true,
+"src_same": true
+},
+"AS-06": {
+"eid": "A10-24",
+"afr_line": 1816,
+"oir_line": 6315,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (local states follow the actual order of events), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (local states follow the actual order of events), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider preserving an immutable record of the complete effective request actually submitted to the broker, including every applicable instrument, side, order-type, quantity, product, variety, validity, price/trigger and optional or variety-specific parameter. The record should separately preserve the broker's acknowledgement, order_id, response and subsequent order updates. Local submission-attempt states should follow the actual order of events and remain distinct from broker-reported statuses, with an explicit mapping that can tolerate additional or unknown broker status values. Reconciliation should use the broker's reported quantities, including filled, pending and cancelled quantities, rather than relying on a status label alone.",
+"same_text": true,
+"src_same": true
+},
+"AS-10": {
+"eid": "A10-25",
+"afr_line": 1817,
+"oir_line": 6330,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: ChatGPT's revised wording at its challenge (step 2), accepted by Claude unchanged at step 3, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: ChatGPT's revised wording at its challenge (step 2), accepted by Claude unchanged at step 3, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider an invariant that every broker-accepted order remains visible to tracking and reconciliation, even if an internal identifier or tracking registration is missing. Where the broker order_id exists, it should be retained as the broker reference and linked to the durable local submission attempt and trade. Where the broker order_id is not available, the attempt must remain explicitly unresolved and be handled through the durable recovery path, not silently dropped. Missing identifiers or failed tracking registration must be logged and alerted, must not be reported as an ordinary successful placement, and must trigger the defined safe escalation/handoff.",
+"same_text": true,
+"src_same": true
+},
+"AS-03": {
+"eid": "A10-26",
+"afr_line": 1818,
+"oir_line": 6345,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: ChatGPT's revised wording at its challenge (step 2), accepted by Claude unchanged at step 3, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: ChatGPT's revised wording at its challenge (step 2), accepted by Claude unchanged at step 3, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider one authoritative submission-retry policy that defines the exact retryable response classes, the evidence required to establish that a prior attempt created no broker order, the maximum total attempts and shared budget, the waits/backoff, and the outcome when the budget is exhausted. An uncertain submission outcome must not be treated as a definite rejection or retried blindly; it must enter the durable reconciliation path. The code, configuration, tests, comments and operational records should express the same policy, and cancellation must never be claimed unless it was actually requested and its result recorded.",
+"same_text": true,
+"src_same": true
+},
+"AX-01": {
+"eid": "A10-27",
+"afr_line": 1819,
+"oir_line": 6360,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 5; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (prompt escalation within a defined time), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 5; wording: ChatGPT's revised wording at its challenge (step 2), with Claude's addition at step 3 (prompt escalation within a defined time), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider a durable, mandatory recovery process for every submission whose broker outcome is uncertain, integrated into startup and runtime readiness and surviving restarts. It should use the durable local attempt record and available broker order/trade evidence to resolve the outcome, without blind retry or treating one empty order-book read as proof of non-acceptance. Recovery should reconcile broker status together with filled, pending and cancelled quantities, book each execution exactly once, retain the reservation until the exposure is understood, and hand any resulting position to the correct protection/management owner. Because the broker order book is daily and transient, unresolved attempts must be preserved, and escalated promptly within a defined time and in any case before that evidence window expires; they must not be silently carried into a new day as if the broker history remained queryable.",
+"same_text": true,
+"src_same": true
+},
+"AS-08": {
+"eid": "A10-28",
+"afr_line": 1823,
+"oir_line": 6375,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five clarifications and its additional suggestion (a durable recovery record) at its challenge (step 2), Claude's additions at step 3 (the link to the AS-02 owner, the note that the legacy design releases the money whatever the cancel outcome, and escalation within a defined time), and ChatGPT's amendment at its review of Revision 1 (the recovery record written before the cancellation request is sent), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five clarifications and its additional suggestion (a durable recovery record) at its challenge (step 2), Claude's additions at step 3 (the link to the AS-02 owner, the note that the legacy design releases the money whatever the cancel outcome, and escalation within a defined time), and ChatGPT's amendment at its review of Revision 1 (the recovery record written before the cancellation request is sent), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider a failure clean-up, run by the one placement-failure owner considered under AS-02, that issues the cancellation request for any order that may be live ahead of any notification and is never held up by one: alerts go through a durable, non-blocking handoff. Before issuing the cancellation request, the clean-up should durably write a recovery record identifying the trade and the order, the intended cancellation and the order reference needed to reconcile it; the cancellation request follows immediately, and the record is then updated with the request attempt, the broker's response, the order state observed from the broker's order book or order history, any fills, the handling of the reserved money and the escalation. The record must allow recovery after a crash at any point, including when the request's outcome is uncertain, and recovery must reconcile with the broker before deciding whether another action is needed. A successful cancellation request is not proof of cancellation: the final state (cancelled, still pending, refused or unresolved) is taken only from observed broker state, and any quantity filled before the cancellation took effect is reconciled as a position. The reserved money should stay held until no live or filled exposure remains or the exposure has passed to the position's own record, and should not be released merely because a cancellation was requested or its result is uncertain (the legacy design releases it whatever the cancel outcome). Alerts should give the true status and reason, say when a cancellation is pending or unresolved, be followed by an update once the final state is known, and name the instrument from the durable trade or order record or, if it cannot be established, the trade's stable internal identifier with the instrument marked unavailable, never an invented symbol. A cancellation that fails or stays unresolved should be escalated promptly, within a defined time, to reconciliation and the operator.",
+"same_text": true,
+"src_same": true
+},
+"AS-02": {
+"eid": "A10-29",
+"afr_line": 1824,
+"oir_line": 6390,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal (with Claude's additional suggestion that every exit route is listed and tested) with ChatGPT's five clarifications and its additional suggestion (an explicit unresolved state for an uncertain submission) at its challenge (step 2), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal (with Claude's additional suggestion that every exit route is listed and tested) with ChatGPT's five clarifications and its additional suggestion (an explicit unresolved state for an uncertain submission) at its challenge (step 2), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider one owner for every exit from order placement that does not end in a recorded success, whatever the kind of error, with a clean-up that depends on the stage reached: before any broker submission there is nothing to cancel; a submission whose outcome is uncertain enters the durable recovery considered under AS-07 and AX-01 as an explicit unresolved state, not an ordinary failure; an order known to exist has its live remainder cancelled and any fills reconciled; a partly filled order's position is kept and accounted for. That owner sets the trade's final state and releases the reserved money exactly once, and only when the broker exposure is resolved or has passed to a position. The clean-up should be idempotent and safe across a retry or restart (no repeated cancellation, no second release, no overwriting of a later broker-confirmed fill or state), keep the original error as the primary failure, record clean-up errors separately, and alert. Each exit route should be listed in the design and covered by fault tests at each stage (including shutdown, a timeout or ambiguous response, a partial fill, a clean-up failure, a retry and a restart) that check the resulting trade and order state, exposure, reservation and alert or escalation, not only that a handler ran.",
+"same_text": true,
+"src_same": true
+},
+"AS-09": {
+"eid": "A10-30",
+"afr_line": 1825,
+"oir_line": 6405,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's clarifications 1 to 3 and its additional suggestion (one typed order reference) at its challenge (step 2), and Claude's addition at step 3 (prompt escalation, since an unresolved clean-up cancel leaves the order live); ChatGPT's clarification 4 (latent, not observed) is already stated in the item's findings, agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's clarifications 1 to 3 and its additional suggestion (one typed order reference) at its challenge (step 2), and Claude's addition at step 3 (prompt escalation, since an unresolved clean-up cancel leaves the order live); ChatGPT's clarification 4 (latent, not observed) is already stated in the item's findings, agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that each component needing broker actions (place, cancel, modify) is given an explicit broker-interface dependency, with no reaching into another component's private parts and no duplicated look-up of the broker connection; this does not require one global or serialised component. Broker operations should take one validated order reference in which the broker order_id, the order's actual variety and, where the operation requires it (for example an open second-leg order), the parent_order_id travel together, taken from reliable stored order data and checked before a cancel or modify is sent. If the variety or the parent relationship is missing or inconsistent, the system should not fall back to \"regular\": it should reconcile against the broker's order details where possible, and otherwise keep the action unresolved and escalate it promptly.",
+"same_text": true,
+"src_same": true
+},
+"AS-11": {
+"eid": "A10-31",
+"afr_line": 1826,
+"oir_line": 6420,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five clarifications and its additional suggestion (one lifecycle vocabulary) at its challenge (step 2), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five clarifications and its additional suggestion (one lifecycle vocabulary) at its challenge (step 2), agreed at ChatGPT's PASS of Revision 2; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider one explicit lifecycle vocabulary for orders, positions and protection, used alike in alerts, logs and stored records, and alerts that state only what is established when they are sent. An accepted entry is described as accepted, not filled; a requested LIMIT price is labelled as requested, and for a MARKET order any estimate is labelled as an estimate or reference value, never as an execution price. A stop-loss or target is described by its actual state (planned and not yet submitted; submitted and awaiting the broker; working at the broker; or rejected, cancelled or otherwise not active), or left out while it is intentionally deferred, and is never shown as protective before that state is established. A feature such as smart-target monitoring is shown as active only after its registration for that trade has succeeded. Logs keep requested values, values actually sent to the broker, broker acknowledgements and statuses, and fill values distinct.",
+"same_text": true,
+"src_same": true
+},
+"AL-01": {
+"eid": "A10-32",
+"afr_line": 1830,
+"oir_line": 6435,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's four refinements and its suggested direction at its challenge (step 2: a recovery basis that survives a restart; the start-up order, with events held during recovery; unmatched events recorded, classified and reconciled, with escalation under a defined policy; the daily-history limit), and Claude's retention at step 3 of \"never only with an in-memory list\" and of the prompt protective handoff for a fill found at recovery, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's four refinements and its suggested direction at its challenge (step 2: a recovery basis that survives a restart; the start-up order, with events held during recovery; unmatched events recorded, classified and reconciled, with escalation under a defined policy; the daily-history limit), and Claude's retention at step 3 of \"never only with an in-memory list\" and of the prompt protective handoff for a fill found at recovery, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that every broker order event, from polling, a broker update or any other source, is correlated with durable records of the system's own orders, never only with an in-memory list, so that a restart does not change how an event is handled. Start-up recovery should restore each unfinished order's local order, trade, reservation and protection state and reconcile it against broker-observed state before its events can cause financial or trade-state effects; events received during recovery should be held safely, neither lost nor acted on against incomplete state. A fill found or received for a recovered order is booked once, recorded and handed promptly to protection. An event that matches no known order, or is inconsistent with the order's recorded state, should never be dropped silently: it should be durably recorded, classified (for example as stale, duplicate or belonging to another component) and reconciled, with unresolved or material cases escalated under a defined policy. Because the broker's order history is transient (it \"only lives for a day",
+"same_text": true,
+"src_same": true
+},
+"AL-02": {
+"eid": "A10-33",
+"afr_line": 1831,
+"oir_line": 6450,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's four refinements at its challenge (step 2: the request result kept distinct from the observed order state; an observed final outcome applied as observed; the reservation held until the unfilled order's end is established; a distinct cancel-failure alert in place of a false rejection alert), and Claude's addition at step 3 (prompt escalation within a defined time, as in Batch 5's AX-01 and Batch 6's AS-08), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's four refinements at its challenge (step 2: the request result kept distinct from the observed order state; an observed final outcome applied as observed; the reservation held until the unfilled order's end is established; a distinct cancel-failure alert in place of a false rejection alert), and Claude's addition at step 3 (prompt escalation within a defined time, as in Batch 5's AX-01 and Batch 6's AS-08), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that the result of a cancel request that is refused, fails, times out or is left pending is not by itself proof of the order's state: the request result is kept distinct from the broker order's observed state. The order stays under monitoring as unresolved, the trade is not marked failed, and the full reservation stays held while the order may still be live. The outcome is established from broker-observed order status and filled, pending and cancelled quantities: an observed final outcome is applied as observed (the reservation is released only once the order is established as ended unfilled, and any fill is booked once and handed to protection), and an order whose state remains uncertain stays unresolved and is escalated promptly, within a defined time; any retry of the cancel follows a policy set in Phase 2. No broker-rejection alert is sent for a cancel failure: a distinct cancel-failed, unconfirmed or unresolved-order alert or escalation is sent instead, so that the operator is told when an order may still be live.",
+"same_text": true,
+"src_same": true
+},
+"AL-03": {
+"eid": "A10-34",
+"afr_line": 1832,
+"oir_line": 6465,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: ChatGPT's suggested direction and four refinements at its challenge (step 2: the capital treatment of both portions; quantity-aware protection without duplicates; the broker-state uncertainty kept explicit; the mechanics left to A11, A12, A13 and Phase 2), built on Claude's step-1 proposal, and Claude's retention at step 3 of a defined owner and time limit for every unresolved order (the stale in-memory entry, part (i)), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: ChatGPT's suggested direction and four refinements at its challenge (step 2: the capital treatment of both portions; quantity-aware protection without duplicates; the broker-state uncertainty kept explicit; the mechanics left to A11, A12, A13 and Phase 2), built on Claude's step-1 proposal, and Claude's retention at step 3 of a defined owner and time limit for every unresolved order (the stale in-memory entry, part (i)), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that, where an entry is partly filled and the cancellation of its remainder is refused or unconfirmed, the order stays monitored as unresolved and the filled quantity is not left waiting on the cancel's outcome: the confirmed filled quantity is booked exactly once, the trade records the open filled position, and that quantity is handed promptly to protection. The unfilled remainder stays reserved while it may still fill, since the broker's documentation does not establish that it cannot fill while a cancellation is pending; only the remainder established as cancelled or unfilled is released, once the broker outcome is confirmed. Any later fills are reconciled and protected without duplicate booking or duplicate protection, and protection is kept matched to the filled quantity. Every unresolved order has a defined owner and is reconciled and escalated within a defined time, so that no record of a working order stays unresolved silently. The protective-order mechanics and any exit decision are left to A11, A12, A13 and Phase 2.",
+"same_text": true,
+"src_same": true
+},
+"AX-02": {
+"eid": "A10-35",
+"afr_line": 1833,
+"oir_line": 6480,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: ChatGPT's suggested direction and five refinements at its challenge (step 2: durable idempotency made mandatory; a genuine fill distinguished from a notification; \"once\" stated for the effects, not the delivery; an atomic claim, with a durable pending-action record for downstream actions; the test set), built on Claude's step-1 proposal, and Claude's additions at step 3 (the broker's trade identity, checked in the Kite Connect documentation, and the retained rule that comments describe the mechanism actually used), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: ChatGPT's suggested direction and five refinements at its challenge (step 2: durable idempotency made mandatory; a genuine fill distinguished from a notification; \"once\" stated for the effects, not the delivery; an atomic claim, with a durable pending-action record for downstream actions; the test set), built on Claude's step-1 proposal, and Claude's additions at step 3 (the broker's trade identity, checked in the Kite Connect documentation, and the retained rule that comments describe the mechanism actually used), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that order-event processing is idempotent across concurrent delivery, more than one event source and replay after a restart, by construction rather than by the delivery thread. A delivery may be repeated; its effects (the capital booking, the trade's fill record and the protection handoff) must be applied once. Each genuine fill should be identified and recorded durably, so that distinct partial fills stay distinct while a repeated notification of the same fill has no second effect: by the broker's own trade identity where available (in Zerodha's terms, \"An order may have one or more trades\", each with an \"Exchange generated trade ID",
+"same_text": true,
+"src_same": true
+},
+"AL-07": {
+"eid": "A10-36",
+"afr_line": 1837,
+"oir_line": 6495,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: the broker's trade identity as the primary identity of each fill; the order record and the fill record kept as distinct kinds of record; one canonical fill record per broker trade identity, with the order-level figures derived or reconciled; no stale snapshot marking an order complete and no older or missing observation overwriting confirmed values; the source and time of each observation kept, so that an interim snapshot is told apart from a genuine conflict), and Claude's retention at step 3 of the label on each stored figure (requested, interim or confirmed), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 1; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: the broker's trade identity as the primary identity of each fill; the order record and the fill record kept as distinct kinds of record; one canonical fill record per broker trade identity, with the order-level figures derived or reconciled; no stale snapshot marking an order complete and no older or missing observation overwriting confirmed values; the source and time of each observation kept, so that an interim snapshot is told apart from a genuine conflict), and Claude's retention at step 3 of the label on each stored figure (requested, interim or confirmed), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider keeping the order record and the fill record as distinct kinds of record: the order record follows the order's lifecycle, and a fill record holds one individual execution. Each genuine fill should have one canonical, durable record, identified by the broker's own trade identity where available (Batch 7's AX-02 consideration), and the order's filled quantity and average price should be derived from, or reconciled against, those fill records and the broker's order history. A stale status snapshot should never mark an order complete with a zero or missing quantity or price where broker-confirmed fills exist, and older or missing observations should never overwrite confirmed values. Every stored observation should keep its source and time and show whether it is a requested value, an interim observation or a confirmed fill, so that reconciliation can tell a legitimate interim snapshot from a genuine conflict; a genuine disagreement between the order record and the fill records should be detected, recorded and escalated, never kept silently.",
+"same_text": true,
+"src_same": true
+},
+"AL-08": {
+"eid": "A10-37",
+"afr_line": 1838,
+"oir_line": 6510,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal, restructured to separate actual from provisional values, with ChatGPT's seven refinements at its challenge (step 2: the confirmed quantity recognised at once and placed in a controlled protection and reconciliation state; a missing, zero or negative price never shown as the actual price; a provisional reference labelled, sourced, time-stamped and kept distinct; never silently becoming the entry, booking, target or profit-and-loss basis; the safe interim action defined in Phase 2, with escalation when safe protection cannot be established; the actual price from broker evidence, including the trades, with durable correction; price-dependent checks failing safely and visibly), and Claude's additions at step 3 (the record and alert for a fill whose price is unconfirmed, kept from step 1; a failed check leading to escalation, not to a silently unprotected position), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 2; wording: jointly revised at step 3: Claude's step-1 proposal, restructured to separate actual from provisional values, with ChatGPT's seven refinements at its challenge (step 2: the confirmed quantity recognised at once and placed in a controlled protection and reconciliation state; a missing, zero or negative price never shown as the actual price; a provisional reference labelled, sourced, time-stamped and kept distinct; never silently becoming the entry, booking, target or profit-and-loss basis; the safe interim action defined in Phase 2, with escalation when safe protection cannot be established; the actual price from broker evidence, including the trades, with durable correction; price-dependent checks failing safely and visibly), and Claude's additions at step 3 (the record and alert for a fill whose price is unconfirmed, kept from step 1; a failed check leading to escalation, not to a silently unprotected position), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that a missing, zero or negative price is never represented as an actual fill price, whether it comes from the broker, an event or a stored record. A confirmed positive filled quantity is recognised at once and placed, without unnecessary delay, in a controlled state of protection and price reconciliation, and the case is recorded and alerted. The actual price is taken from authoritative broker evidence, including the individual trades where the order's average price is not available for the order's state, and any provisional values used meanwhile are reconciled and corrected durably. A provisional reference used for an interim protective action is labelled as provisional, with its source and time, and kept distinct from the actual execution price; it never silently becomes the actual entry price, the booked execution value, the final target basis or the profit-and-loss basis. Phase 2 should define which protective action is safe while the true price is unavailable, and the case should be escalated if safe protection cannot be established; no provisional price is assumed to be safe in itself. A price-dependent safety check, such as the stop-loss side check, should fail safely and visibly when no valid reference is available, never pass silently or switch itself off, and a failed check should lead to that escalation rather than leave the position silently unprotected.",
+"same_text": true,
+"src_same": true
+},
+"AL-04": {
+"eid": "A10-38",
+"afr_line": 1839,
+"oir_line": 6525,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: the durable, non-blocking handoff with bounded retry, fallback and operator-visible escalation; idempotent or deduplicated delivery and retry; confirmed facts only in the alert; partial-fill detection from broker-confirmed quantities and the order's lifecycle; tests of both the success and the failure path), and Claude's retention at step 3 of the type check before release, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 3; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: the durable, non-blocking handoff with bounded retry, fallback and operator-visible escalation; idempotent or deduplicated delivery and retry; confirmed facts only in the alert; partial-fill detection from broker-confirmed quantities and the order's lifecycle; tests of both the success and the failure path), and Claude's retention at step 3 of the type check before release, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that every alert path, including rarely reached ones such as a partial fill, is checked by type checking before release and tested against the actual alert interface, for both successful delivery and the failure and fallback path. A failed alert is an operational failure, not only a log line: alerts go through the durable, non-blocking alert handoff considered under AS-08, with bounded retry, a defined fallback and escalation visible to the operator, without holding up the trading action; delivery and retry are idempotent or deduplicated, so that a retry cannot produce misleading duplicate notifications. An alert states only confirmed facts: the actual filled and remaining quantities, the actual outcome of the order's remainder, and the protection state as established (Batch 6's AS-11 consideration); it does not say that a stop-loss is placed unless that result is confirmed. A partial fill is detected from broker-confirmed quantities and the order's lifecycle, not solely from a literal status word such as PARTIAL, whose return by the broker is not established.",
+"same_text": true,
+"src_same": true
+},
+"AL-06": {
+"eid": "A10-39",
+"afr_line": 1840,
+"oir_line": 6540,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: a rule defined separately for each feature; intentionally disabled distinguished from enabled but unavailable or failed; start-up validation of the component and settings; the reason for a skip or failure recorded, an expected disabled state not treated as an error; tests of the applicable combinations), and Claude's retention at step 3 of the rule that settings, comments and design texts describe the rule actually applied, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 4; wording: jointly revised at step 3: Claude's step-1 proposal with ChatGPT's five refinements at its challenge (step 2: a rule defined separately for each feature; intentionally disabled distinguished from enabled but unavailable or failed; start-up validation of the component and settings; the reason for a skip or failure recorded, an expected disabled state not treated as an error; tests of the applicable combinations), and Claude's retention at step 3 of the rule that settings, comments and design texts describe the rule actually applied, agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider an explicit enablement rule for each optional feature applied after a fill (for example trailing the stop-loss, or smart-target monitoring), defined separately for each feature and holding only the conditions that feature actually needs (such as the entry method, a strategy setting, a master switch or the presence of its managing component), read from validated settings and from data the trade actually carries. A feature that is intentionally disabled or not applicable is skipped cleanly; a feature configured as enabled but unavailable, or whose registration fails, is a configuration or operational error that fails validation or is made visible. At start-up, each enabled feature should be checked for its required component and all its required settings, so that no setting can claim a feature that the running system cannot provide. The reason a registration was skipped or failed is recorded, without treating an expected disabled state as an error. Tests cover the applicable combinations of entry method, feature setting, master switch and component availability, checking both registration and expected non-registration; settings, comments and design texts describe the rule the code actually applies.",
+"same_text": true,
+"src_same": true
+},
+"AL-09": {
+"eid": "A10-40",
+"afr_line": 1841,
+"oir_line": 6555,
+"src_afr": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 5; wording: Claude's step-1 proposal, accepted by ChatGPT at its challenge (step 2), with ChatGPT's recommended refinement adopted at step 3 (the policy as the single controlled contract, with comments agreeing with it or pointing to it, not another independently maintained description), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 5; wording: Claude's step-1 proposal, accepted by ChatGPT at its challenge (step 2), with ChatGPT's recommended refinement adopted at step 3 (the policy as the single controlled contract, with comments agreeing with it or pointing to it, not another independently maintained description), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "The future system should consider that the response to a failure to place a position's stop-loss or target (whether and how often it is retried, with what delay, and which kill level or other escalation follows) is defined once, as the single controlled design and behaviour contract, with the implementation and its tests conforming to it. Code comments and descriptions should either agree with that contract or point to it, rather than restate it as another independently maintained description, and should be updated, or marked as replaced, whenever the policy changes.",
+"same_text": true,
+"src_same": true
+},
+"AX-06": {
+"eid": "A10-41",
+"oir_line": 6570,
+"src_oir": "finalised by steps 1 to 4 of Rama's process before he answered, 10-Dec-2026; item 6; wording: ChatGPT's additional suggestion at its challenge (step 2), under Rama's Batch 5 rule, with Claude's two refinements at step 3 (the case widened from the time limit to any end of a partly filled entry, since the legacy code cancels the remainder at the first partial fill as well as after a wait; Rama's historical answer named as an input to the decision, not the decision), agreed at ChatGPT's PASS of Revision 1; accepted by Rama for carry-forward; carried forward, not approved; marked \"CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.\"",
+"text": "Phase 2 should decide and document explicitly the new system's disposition of an entry that ends only partly filled, whether its time limit expires or its unfilled remainder is cancelled for another reason: whether the filled portion is force-exited or retained as an open position and protected. That decision should be made on its own merits and not inferred automatically from the legacy code or the earlier locked rule; Rama's answer to the historical question in this item is recorded as an input to it, not as the decision. It should be coordinated with, but not conflated with, the separate safeguards for a refused or unresolved cancellation of the unfilled remainder (Batch 7's AL-03 consideration)."
+}
+}

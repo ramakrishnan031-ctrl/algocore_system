@@ -6,7 +6,7 @@ the AUDIT and its intent-sources file at c1785df, the Audit Findings Register at
 Completion Register at 60550d9, the Decision Register at c1785df (each file's last commit, read with git show 0899107:<path>). No
 legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. For the checking helper and Claude:
 every check below is re-runnable from the scripts in STEP9/draft/work/ (working material, not kept: D-17).
-STATUS: IN PROGRESS (checks C1 to C5 done; continues at C6)
+STATUS: IN PROGRESS (checks C1 to C10 done; discrepancies and points list continues)
 
 C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and R2 recorded below)
 - Record blocks (AUDIT sections 5.3, 6.3, 7.3, 8.3; "##### XX-nn" headings, by script c1_audit.py): 46 = 40 ISSUE + 5 UNKNOWN /
@@ -112,10 +112,12 @@ C5. STUDY REFINEMENTS BY THE AUDIT — PASS (point R3 on the brief's reference)
 - The A10 AUDIT has no "Appendix A" (no occurrence of "Appendix" in the AUDIT or the STUDY at 0899107). The A10-AP points and their
   dispositions are in AUDIT section 2.2 (all 40, with the record and result) and the parts' tables 5.2.1, 6.2.1, 7.2.1 and 8.2.1
   (subject, disposition, record); the UNKNOWN items in section 2.3 and tables 5.2.2, 6.2.2, 7.2.2, 8.2.2 (script c5_disp.py: 64
-  rows). Dispositions of the 40 points: CONFIRMED (9), CONFIRMED with EXTENDED (13), NARROWED (5), SPLIT (7), EXTENDED and NARROWED
-  (2), and "NOT CONFIRMED as a difference" on points that are interpretations by design (5: A10-AP-21 AS-23, A10-AP-28 AL-14,
-  A10-AP-29 AL-15, A10-AP-36 AL-19, A10-AP-39 AL-18; AUDIT 13, closing note); part AX's four (8.2.1: A10-AP-04 SPLIT, A10-AP-24
-  CONFIRMED; EXTENDED, A10-AP-26 CONFIRMED; NARROWED, A10-AP-40 SPLIT, with P5-S088's reading REJECTED). The 24 UNKNOWN items: AE's
+  rows). Dispositions of the 40 points (by script, from the disposition cells): CONFIRMED only 5 (A10-AP-09, -10, -11, -22, -25);
+  CONFIRMED; EXTENDED 14 (13 in parts AE, AS, AL and part AX's A10-AP-24); CONFIRMED; NARROWED 5 (A10-AP-07, -15, -33, -37 and part
+  AX's A10-AP-26); CONFIRMED with both EXTENDED and NARROWED 2 (A10-AP-14, -23); SPLIT 9 (seven "CONFIRMED; SPLIT" rows, A10-AP-16,
+  -17, -19, -27, -32, -34, -35, and part AX's A10-AP-04 and A10-AP-40, the latter with P5-S088's "(lock; ordered)" reading REJECTED);
+  "CONFIRMED as fact; NOT CONFIRMED as a difference" 5, on points that are interpretations by design (A10-AP-21 AS-23, A10-AP-28
+  AL-14, A10-AP-29 AL-15, A10-AP-36 AL-19, A10-AP-39 AL-18; AUDIT 13, closing note). 5 + 14 + 5 + 2 + 9 + 5 = 40. The 24 UNKNOWN items: AE's
   five CONFIRMED (A10-U-05 also NARROWED: the second release's effect is code-established, only its occurrence UNKNOWN); the other
   19 "UNKNOWN / NOT ESTABLISHED" or "covered by" their part's UNKNOWN record (AS-14, AL-10, AX-03). Every one stays UNKNOWN / NOT
   ESTABLISHED (section 2.3: "Each is runtime or history that no surviving evidence settles").
@@ -126,20 +128,102 @@ C5. STUDY REFINEMENTS BY THE AUDIT — PASS (point R3 on the brief's reference)
 - The STUDY stays as committed: its only commit is 2a43913 (git log at 0899107); Document 07, section 3. The record applies the
   refinements as "[refined: ...]" notes (record section 6).
 
-C6. Earlier topics' records
-STATUS: IN PROGRESS
+C6. EARLIER TOPICS' RECORDS AND THE INHERITED ITEMS — PASS
+- Line-by-line comparison of each register at 62d3e5e (the commit before A10 opened) and at 0899107 (script c6_regs.py, difflib):
+  Audit Findings Register: the only changes are line 5 (the revision history; the old line is an exact prefix of the new one, the
+  59th to 67th versions appended) and the A10 section appended after the A09 section (new lines 1767 to 1900); the A01 to A09
+  sections are byte-identical. Open Issues Register: line 5 (the 64th to 71st versions appended) and the A10 section appended (new
+  lines 5907 to 6571); the A01 to A09 entries are byte-identical. Decision Register: line 5 (the 30th to 32nd versions appended) and
+  D-48, D-49 and D-50 appended (new lines 667 to 708); D-01 to D-47 are byte-identical. Topic Completion Register (not required by
+  the brief; checked): line 5 (the 114th to 124th versions appended), the A10 entry added (lines 179 to 197) and the "Topics not
+  yet opened" line changed from "A10 to A17, ..." to "A11 to A17, ..."; no other entry changed. Version counts at 0899107 (script):
+  Audit Findings Register 67, Open Issues Register 71, Topic Completion Register 124, Decision Register 32. No other repository file
+  outside the A10 topic folder changed between 62d3e5e and 0899107 (git diff --stat: the four registers and the nine A10 files).
+- So every earlier item keeps its ID, owner, classification, treatment and status (D-48 (1)). The 140 inherited items (AUDIT 2.4,
+  by script c6_inh.py): 140 rows, 140 distinct IDs; by owner A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39 (as
+  D-48 (1) and the Topic Completion Register's Scope); by disposition 112 record, 22 pointer, 6 inline (AE 36/0/1, AS 36/5/2, AL
+  35/2/1, AX 5/15/2), as section 2.4 states; each of the 140 IDs is found in its owner topic's committed AUDIT. The 26 + 6 register
+  entries (AUDIT 4.2): every "(Lnnn)" summary-row reference still names that entry's summary row at 0899107 (the earlier sections'
+  line numbers are unchanged, the A10 sections being appended); the AUDIT's 4.3 and the Topic Completion Register's "Open issues"
+  field keep them under their topics, unchanged.
 
-C7. Cross-topic handoffs
-STATUS: IN PROGRESS
+C7. CROSS-TOPIC HANDOFFS — PASS (interface notes only for A11 onward)
+- AUDIT section 10 re-derived by script (c7_hand.py) from the "To" and "From"/"Records" columns of sections 5.5, 6.5, 7.5 and 8.5:
+  for every receiving topic (A01, A02, A03, A04, A06, A07, A09, A11, A12, A13, A14, A15, A19) the parts and records equal section
+  10's row (13 of 13). The parts' rows "within A10" are cross-references, excluded by section 10's own rule (section 2.5). No row
+  for A05, A08, A16 to A18 or A20.
+- For A01 to A09 the receiving records are unchanged (C6); nothing is transferred, reclassified or reopened (AUDIT 4.3, 10).
+- For A11 onward (topics not yet opened) the handoffs are interface notes for those topics to examine (AUDIT 1.3, the receiving-side
+  rule; 10); no receiving-side behaviour was audited. Section 10's last bullet: AE-M01's handoffs (A12, A02, A01), AS-M01 (A15; not
+  counted), AL-M02 (A03 P-07, P-17; A09 RE-11, RE-28, A09-07; unclassified, not counted; "to be surfaced at step 8 for Rama's
+  awareness"; "carried into the A10 RECONCILED TOPIC RECORD"; see DISCREPANCY D2), AX-M01 (A12).
 
-C8. Topic Completion Register entry A10 and stale wording
-STATUS: IN PROGRESS
+C8. TOPIC COMPLETION REGISTER ENTRY A10, AND STALE WORDING — PASS on the facts recorded; POINT R4 (four fields due for the
+    package-submission update)
+- Entry A10 at 0899107 (last changed at 60550d9; lines 179 to 197): IN PROGRESS; Scope and boundaries as D-48; STUDY: Revision 3,
+  DRAFT, passed by ChatGPT's step-5 review on 09-Dec-2026; AUDIT: Revision 4, DRAFT, results 204 items, 94 IDs, ISSUE 40, UNKNOWN 5,
+  MATCH 47, not counted 2, KNOWN DEFECT given 1 (provisional: AS-08 part (i)), considered and not given 24 (one contested, AE-16) -
+  equal to AUDIT 14; passed on 09-Dec-2026 and its push check of c1785df passed on 10-Dec-2026; Issues raised with Rama: batches 1
+  to 8, each as the two other registers record them, ending "All 40 ISSUE findings and the AUDIT's twelve intent questions have now
+  been raised."; Open issues: A10-01 to A10-41 and the 26 + 6 earlier entries, unchanged; Approval: none yet; Closure: not closed.
+  These agree with the AUDIT and the other two registers.
+- Wording that the end of the issue discussion, or the steps since, have made stale or that the package-submission update will need
+  to change (POINT R4; none changes a result, count or status): (a) Status ends "batch 8 recorded, the last; the RECONCILED TOPIC
+  RECORD (steps 9 and 10) follows." and names no commit for batch 8 (60550d9) or its post-push check, and no text in the register
+  records the commit 0899107 (the five UNKNOWN rows' wording, the Audit Findings Register's 67th version); (b) the AUDIT field's
+  last sentence, "The AUDIT's questions are raised with Rama in the issue discussion (step 8).", is in the present tense, while the
+  "Issues raised with Rama" field records all twelve raised and answered OPEN; (c) the STUDY field's "none of its questions has been
+  raised with Rama": the A10 STUDY holds no questions for Rama (it has no draft-question section; its section 1.8 maps the
+  direction's questions to the STUDY sections that answer them), and the twelve questions raised are the AUDIT's, so the sentence is
+  accurate but may be read as implying open STUDY questions (the kind of field A09's step 10 corrected, A09 record, revision history,
+  M-01); (d) "RECONCILED TOPIC RECORD: Not started (step 10)." (current at 0899107; to change with the package).
+- Open Issues Register A10 entries (Status, Next action, Resolution; script search for stale markers such as "not yet", "continues",
+  "later batch", "to be raised"): no stale wording found. Every Next action reads "None in the intent discussion; ... carried into the
+  RECONCILED TOPIC RECORD (step 10) as unresolved ..."; A10-01 adds "The KNOWN DEFECT reading is taken up again in the RECONCILED
+  TOPIC RECORD (step 10)." The Discussion note ends "With batch 8, all 40 ISSUE findings and the AUDIT's twelve intent questions
+  have been raised." Current.
+- Audit Findings Register A10 section header lines (1769 to 1773): current for a DRAFT, unapproved package (Source: "not approved by
+  Rama"; Entries: "45, proposed: ..."; "for ChatGPT's review"); the A09 section's corresponding lines were brought to "approved by
+  Rama ... with the A09 topic package (D-47)" at approval, so the A10 lines are approval-time maintenance, not stale now (POINT R6).
+  The five UNKNOWN rows' "Not yet raised (A10's issue discussion continues)" was replaced at 0899107 (C1).
 
-C9. The future-system considerations
-STATUS: IN PROGRESS
+C9. THE FUTURE-SYSTEM CONSIDERATIONS — PASS
+- One consideration per ISSUE finding (40) and one for AX-06's question (A10-41): 41. Script c9_cons.py extracted, for each of the 40
+  findings, the quoted consideration from its Audit Findings Register batch bullet ("A10 treatment decisions") and from its Open
+  Issues Register entry's Resolution: 40 of 40 identical, character for character. A10-41's consideration is in the Open Issues
+  Register only (AX-06 has no Audit Findings Register row; the batch-8 paragraph says it "is recorded, with its own Phase 2
+  consideration, in the Open Issues Register (A10-41)").
+- The wording source in parentheses is identical in the two registers for batches 1 and 4 to 8 (30 findings). For batches 2 and 3
+  (AE-03, AE-04, AE-02, AE-13, AE-14; AE-01, AE-07, AE-08, AE-10, AE-09) the Open Issues Register's parenthesis adds 'marked
+  "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only."', which the Audit Findings Register states once in each batch's
+  paragraph (batch 2: 'marked "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only."'; batch 3: the same marking): a
+  difference of placement, not of text (no discrepancy).
+- Carry-forward wording by batch, as recorded: batch 1, "carried forward, not approved" with Rama's words "I do NOT approve any of
+  these suggestions as a V2 requirement, design decision, architecture, or implementation instruction now." (no "CARRIED FORWARD -
+  NOT APPROVED" marking recorded for batch 1); batches 2 and 3, ChatGPT's recommendation accepted by Rama, marked "CARRIED FORWARD -
+  NOT APPROVED; Phase 2 consideration only."; batches 4 to 8 and A10-41, finalised by steps 1 to 4 of Rama's process, accepted for
+  carry-forward, marked "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only." (25 parentheses carry the marking: the 24
+  findings of batches 4 to 8 and A10-41). No register text calls a consideration a requirement or approved; the record quotes each
+  with its source as recorded (record section 18).
 
-C10. Open points inside the AUDIT itself
-STATUS: IN PROGRESS
+C10. OPEN POINTS INSIDE THE AUDIT — PASS (all resolved in the AUDIT), with DISCREPANCY D2 and POINTS R5 and R7 on what follows
+- Markers (script): "POINT FOR CLAUDE" 40 occurrences and "(CONFLICT, ...)" 11, every one reading "resolved at Claude's independent
+  check, section 15.2"; "OPEN POINT" occurs only in the Kind column of section 15.4 (14 rows; rows 1 to 3 are CONFLICT, rows 18 to
+  20 notes); section 15.4 has 20 rows and 20 "Resolved:" cells, each naming its decision (CD-1 to CD-22; CD-21 for the assembly
+  check's corrections). No unresolved marker remains.
+- Section 15.1 (coverage gaps): every runtime side UNKNOWN / NOT ESTABLISHED (AE-15, AS-14, AL-10, AX-03); code outside A10's scope
+  met at the interface handed off (A11's protective methods, A12's recovery feeds, A04's status vocabulary and publishing threads,
+  A14's notifier timing, A13's kill switch after a hard_kill); carried to record sections 12, 15 and 21.
+- Section 15.3 (points for ChatGPT's review), how each stands at 0899107: (1) AE-16's contested reading - ChatGPT passed Revision 4;
+  Rama kept the reading OPEN in batch 1 (A10-01); A10-01's Next action says it "is taken up again in the RECONCILED TOPIC RECORD (step
+  10)" (record section 22.1). (2) AL-04 (i) - "ChatGPT's step-7 review accepted this"; batch 8 kept it considered and not given
+  (A10-38). (3) AL-M02 - "carried as a handoff to A03 and A09 for step 8 (Rama's awareness)": no A10 register text records it
+  (DISCREPANCY D2). (4) counting choices - accepted by ChatGPT (as the point says). (5) the D-48 process deviation - recorded as
+  D-50 (2), approved with c1785df. (6) the plan's allocation wording - corrected; D-50 (1) records it. (7) the three STUDY corrections
+  for a later STUDY revision - no STUDY revision exists at 0899107 (the STUDY's only commit is 2a43913) and no register records a
+  decision on whether or when one takes them (POINT R5). (8) the draft questions - all twelve raised in batches 1 to 8 (C4).
+- Section 12 (the AUDIT's evidence index) still reads "to be computed at commit" in its SHA-256 column for all eight files (lines
+  2312 to 2319) (POINT R7; the record's section 24 gives the hashes at 0899107).
 
 DISCREPANCIES AND POINTS
 STATUS: IN PROGRESS

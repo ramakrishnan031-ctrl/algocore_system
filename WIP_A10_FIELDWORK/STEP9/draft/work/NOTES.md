@@ -8,3 +8,5 @@
 - Run python with -I -B (no __pycache__; scanner fails on .pyc).
 - Step 9 checks C1-C10 written (21:20 IST). D1 = OIR question wording (A10-03/04/06/07); D2 = AL-M02 not in registers. R1-R8 points.
 - NEXT: the record, section by section. Generate verbatim lists (considerations, questions, IDs) by script from registers.
+- Read for Part A: STUDY 1-10 (sections 3.1-8.2). STUDY has NO draft questions for Rama; 1.8 maps direction questions.
+- Record writing order: header+1+2 -> Part A (3-8) -> Part B (9-15) -> Part C (16-18) -> Part D (19-24).

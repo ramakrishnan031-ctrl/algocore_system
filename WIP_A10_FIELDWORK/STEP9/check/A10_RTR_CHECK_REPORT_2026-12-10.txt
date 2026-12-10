@@ -36,7 +36,37 @@ K-03. Section 11, the FACT paragraph after the introduction (draft line 332).
   "is the opening" was miscounted for AS-08 and AL-04; the substance (same result word, labels and KNOWN DEFECT disposition)
   holds, so the 38 and the two named exceptions stand.
   Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
-STATUS: IN PROGRESS (header, sections 1 to 15 checked; continues at section 16)
+K-04. Section 17, second bullet (draft line 530).
+  Draft: "each entry's Impact reads "No result, classification, severity word, latent label or MATCH / ISSUE / UNKNOWN / NOT
+  ESTABLISHED count changes on any answer or treatment" (Open Issues Register, A10 entries)."
+  Corrected: "the Impact of each of the 40 finding entries (A10-01 to A10-40) reads "... count changes on any answer or
+  treatment", and A10-41's reads "No result, classification, severity word, latent label or MATCH / ISSUE / UNKNOWN / NOT
+  ESTABLISHED count changes on the answer; AX-06 stays a MATCH with a recorded conflict, and no treatment applies." (Open
+  Issues Register, A10 entries)."
+  Source: Open Issues Register, Impact fields of A10-01 to A10-41 (checker's script: the quoted text is in 40 of 41; A10-41's
+  Impact, OIR entry A10-41, differs as quoted). Mis-quoted for one entry.
+  Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
+K-05. Section 17, fifth bullet (draft line 533).
+  Draft: "None was put to him in A10's discussion (Open Issues Register, A10 entries)."
+  Corrected: "None was put to him as a question in A10's discussion; the one that an entry names, OP-NS5's, appears in
+  A10-40's Evidence (the answer sheet's wording) as "its own attribution, "Rama, Decision 7, 22-Jul", is the legacy comment's,
+  HISTORICAL, not a project record" (Open Issues Register A10-40; A10 entries)."
+  Source: Open Issues Register A10-40, Evidence (OIR line 6549), which ends "(Claude's answer sheet, in plain English; the
+  record as committed at `c1785df`.)" and names RS-12's attribution; its Question field (line 6548) asks only the treatment.
+  The draft's unqualified "None was put to him" is not supported for RS-12, which the batch-8 sheet showed him as HISTORICAL
+  context (no question on it). Wording narrowed to what the register shows.
+  Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
+K-06. Section 16, third bullet (draft line 509).
+  Draft: "In batches 1 to 3 the sheets gave Claude's and ChatGPT's future-system recommendations separately; from batch 4 the
+  considerations were finalised by the process below."
+  Corrected: "In batches 1 to 4 the sheets gave Claude's and ChatGPT's future-system recommendations separately; from batch 4
+  the considerations were finalised by the process below (in batch 4 after Rama answered; from batch 5 before he answered)."
+  Source: Audit Findings Register, A10 treatment decisions, batch 4 paragraph (AFR line 1804): the batch-4 sheet "gave Claude's
+  and ChatGPT's future-system recommendations separately" and "the future-system considerations were then finalised by steps
+  1 to 4"; batch 5 paragraph (line 1813): "its five future-system considerations had been finalised before he answered".
+  Omitted batch restored; timing as the paragraphs give it.
+  Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
+STATUS: IN PROGRESS (header, sections 1 to 18 checked; continues at section 19)
 
 2. INDEPENDENT RE-CHECK OF THE STEP-9 RESULTS (C1 to C10; D1 and D2; R1 to R11)
 STATUS: IN PROGRESS

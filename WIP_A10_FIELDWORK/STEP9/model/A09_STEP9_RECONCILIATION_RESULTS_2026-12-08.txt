@@ -1,0 +1,63 @@
+A09 — STEP 9 RECONCILIATION RESULTS (Document 04, section 4, step 9)
+Date: 08-Dec-2026, 18:08 IST. Prepared by Claude, by script, from committed files only at main c31c79d47811ac6d2d627b8f8202e2389f806b51
+(the STUDY at 14c9eaf, the AUDIT and its intent-sources file at 1d6e62a, the registers at c31c79d). No legacy file was opened for these
+checks; no new finding is made.
+
+C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS
+- The AUDIT's record blocks (sections 5.3 to 11.3): 109 = 80 ISSUE + 19 UNKNOWN / NOT ESTABLISHED + 10 not counted (pointers LR-19,
+  LR-20, XC-04; records observations PD-17, FL-22, LR-21, LR-22, GA-09; records points XC-05, XC-06). The match tables (sections 5.4 to
+  11.4): 82 rows, of which PD-30 and RE-28 read "RESULT CHANGED in the part's check (MATCH -> ISSUE ...): recorded in section 3", so 80
+  MATCH. 189 IDs in all, as AUDIT section 18.
+- The Audit Findings Register's A09 section: 99 rows, exactly the 80 ISSUE and 19 UNKNOWN / NOT ESTABLISHED records, one-to-one (no ID
+  in one and not the other). Status: the 80 ISSUE rows OPEN QUESTION; the 19 UNKNOWN rows "UNKNOWN / NOT ESTABLISHED (no treatment)".
+  No row carries KNOWN DEFECT.
+
+C2. ISSUE TREATMENTS AND THE OPEN ISSUES REGISTER — PASS
+- Each of the 80 ISSUE rows points to one treatment entry ("A09 batch N, group XX-X, T3: treatment OPEN (Open Issues Register A09-nn)");
+  PD-11 carries "T3 for part (i) and T3 for part (ii)" (A09-40), as recorded in batch 2. The 30 entries A09-37 to A09-66 are each
+  pointed to, and each entry's question names exactly the rows that point to it.
+- The 36 batch-1 entries (A09-01 to A09-36) name records that exist in the AUDIT; the three non-matches of the first script run were
+  not A09 record IDs (A04 CS-07 in A09-18; A09-AP-73 in A09-32; the intent-source row RS-09 in A09-36). 66 A09 entries in all.
+
+C3. THE 15 CONTESTED KNOWN DEFECT READINGS — PASS, with one point recorded
+- None is given; each record's register status is OPEN QUESTION. Thirteen are held by batch-1 entries: PD-06 (A09-01), PD-11 (A09-02,
+  A09-24, A09-36), PD-14 (A09-03), RE-02 (A09-19, A09-35), RE-03 (A09-04), RE-04 (A09-05), RE-15 (A09-06), RE-28 (A09-07), FL-01
+  (A09-08), FL-03 (A09-10), LR-06 (A09-09), LR-17 (A09-11), GA-01 (A09-12, A09-22).
+- Point (not a discrepancy): FL-13 and FL-15 have no batch-1 entry. The Open Issues Register's A09 Discussion line records why: "Not
+  asked: ... FL-13's and FL-15's condition (c), which follow A08-01". Their contested reading turns on the A08 AUDIT's open RT-01-type
+  reading of the documented set-up (AUDIT section 1.6 and section 15 (c); D2.3), tracked by A08-01. The record's Part D will say so.
+
+C4. STUDY REFINEMENTS BY THE AUDIT — PASS
+- AUDIT Appendix A lists 75 STUDY points (A09-AP-nn) with their dispositions (CONFIRMED, EXTENDED, NARROWED, SPLIT and others) and the
+  records that take them; AUDIT section 17 lists five STUDY statements (P02-S088, P02-S175, P03-S124, P04-S066, P05-S041) as records
+  observations for a later STUDY revision; none changes a result. The STUDY stays as committed (Document 07, section 3); the record
+  applies the refinements as "[refined: ...]" in Part A.
+
+C5. EARLIER TOPICS' RECORDS AND THE INHERITED ITEMS — PASS
+- The registers' content before the A09 section is byte-identical at c31c79d and at d73dc69 (the commit before A09 opened), revision
+  lines aside: Audit Findings Register (A01 to A08 sections) and Open Issues Register (A01 to A08 entries). So the 76 owner-row items,
+  the 22 Open Issues entries naming A09 and every other earlier record keep their IDs, owners, classifications, treatments and
+  statuses (D-44). Decision Register D-01 to D-43: identical; D-44 to D-46 added.
+- 216 distinct earlier-topic citations in the AUDIT ("A0n XX-nn"): 210 found in the cited topic's AUDIT; the other 6 (A02 IC-19,
+  IS-146, RS-13, RS-14, RS-15; A08 IS-624) are rows of those topics' intent-sources files, where they are found.
+
+C6. CROSS-TOPIC HANDOFFS — PASS (interface notes only)
+- AUDIT section 13 (by script at assembly) gives the handoffs by receiving topic with the records named. For A01 to A08 the receiving
+  records are unchanged (C5). For A10 onward (topics not yet opened) the handoffs are interface notes for those topics to examine; no
+  receiving-side behaviour was audited, and nothing is reopened or transferred.
+
+C7. TOPIC COMPLETION REGISTER — PASS
+- Entry A09: IN PROGRESS; open issues A09-01 to A09-66; AUDIT field "The treatments of its 80 ISSUE findings were raised with Rama in
+  step 8 (batches 2 to 8 recorded)."; RECONCILED TOPIC RECORD not started.
+
+DISCREPANCIES FOUND: none. Point recorded for Part D: FL-13 and FL-15 (contested reading follows A08-01; not asked in batch 1).
+Limits: the checks read the committed text; they re-judge no finding, severity, latent label or classification; the A10+ handoffs can
+only be checked when those topics are audited.
+
+ADDENDUM, 08-Dec-2026, 18:53 IST (after the record's draft and check): the preparation of the RECONCILED TOPIC RECORD (step 10) found
+three register points that checks C1 to C7 did not test: (1) the Status cells of A09-01 to A09-12 still read "treatment not yet raised
+(batches 2 to 8)"; (2) the Topic Completion Register's A09 STUDY field still says the STUDY's draft questions are "none yet raised with
+Rama" (13 of the 14 were raised in batch 1), and its Status field still ends "The STUDY stage."; (3) A09-Q-04: the AUDIT calls it OPEN
+(6.2.3, 13, 15 (e)) while the Open Issues Register's A09 Discussion line and the Audit Findings Register's RE-09 cell say "settled by
+D-44, P1 and P5" — a difference between the AUDIT and the registers. Set out for Rama in the record's section 22.1, point P5; not
+resolved here.

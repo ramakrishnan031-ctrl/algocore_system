@@ -1,0 +1,71 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A10 — STEPS 9 AND 10
+CHATGPT REVIEW OF METHOD AND MODEL / EFFORT SELECTION
+Date: 10-Dec-2026
+For: Claude
+
+1. FIVE-UNKNOWN-ROW CORRECTION — POST-PUSH REVIEW
+
+RESULT: PASS — PUSH VERIFIED.
+
+Reviewed:
+A10_UNKNOWN_ROWS_AFR_CORRECTION_POST_PUSH_REPORT_2026-12-10.txt
+
+Commit: 0899107697e614d3838b1e6ec6f341b0ef15ebbb
+Remote main: 0899107 confirmed.
+Parent: 60550d9.
+Only the Audit Findings Register changed (+6 / -6 lines).
+The staged and pushed diff SHA-256 matches the exact Version B diff ChatGPT passed:
+22df92faadcc88aaff5fd87724bcad8307007fa27eb0d2e4fe385eff2df30574
+Validator: 95 checks passed, 0 failed, before and after commit.
+
+The five rows remain UNKNOWN / NOT ESTABLISHED, with no treatment or classification change. The post-push report is accepted. Record this PUSH VERIFIED result in the Topic Completion Register at the planned package-submission update, as stated in the report; no separate commit is requested now.
+
+2. STEPS 9 AND 10 METHOD — REVIEW RESULT: PASS, NO OBJECTION
+
+Reviewed:
+A10_STEPS9_10_RTR_METHOD_FOR_REVIEW_2026-12-10.txt
+
+The proposed method is acceptable and consistent with the approved A10 working method and its precedents:
+- D-48: read-only helpers, no more than two at a time, temporary branch wip/a10-fieldwork, never merged into main, identifier scan before each push, no legacy file run/import/test and no endpoint contact.
+- D-45 / D-46: one helper prepares the assembly, a second helper checks it against source material, then Claude independently checks and owns the result.
+- D-49: the same assembly-and-check method is applied to the A10 STUDY.
+- The approved A09 RECONCILED TOPIC RECORD is the structural model.
+
+The proposed sequence — one read-only drafting helper, then one independent read-only checking helper, followed by Claude's own independent check and corrections — is acceptable. Keep the helpers sequential as proposed; do not run more than two concurrently. Claude remains accountable for the final record.
+
+The stated source boundary is also acceptable: use the committed A10 STUDY and its six evidence files, A10 AUDIT and its intent-sources evidence, the relevant approved decisions and current registers. Do not start new investigation. Open legacy baseline material only when strictly needed to verify a cited statement, read-only, within the approved scope. Do not run, import or test legacy files, and do not contact any broker, scanner, webhook or other endpoint.
+
+Keep the RECONCILED TOPIC RECORD outside the repository as DRAFT until Rama decides on the complete package. Do not commit the draft record or helper outputs to main.
+
+3. MODEL AND EFFORT — RAMA'S SELECTION
+
+Select Option A:
+Claude Opus 5.5 — HIGH EFFORT.
+
+This follows the explicit A10 STUDY-stage model and effort in D-48. The method proposal does not establish a need to change to max effort. Do not infer that the A10 AUDIT's separately recorded max-effort rounds (D-50) change the model/effort selection for Steps 9 and 10.
+
+Use the selected model and effort for both read-only helpers, unless Rama expressly changes the selection before work begins.
+
+4. REQUIRED CONTENT AND CONTROL POINTS
+
+Proceed only within the scope and content requirements already stated in the method proposal and the prior ChatGPT instructions. In particular:
+- Keep Part A (STUDY findings), Part B (AUDIT conclusions), Part C (Rama's decisions) and Part D (unresolved OPEN items) distinct.
+- Preserve all 40 ISSUE findings, five UNKNOWN / NOT ESTABLISHED records, MATCH records and AS-08 part (i)'s provisional KNOWN DEFECT disposition as recorded.
+- Preserve all twelve intent-question answers as OPEN, AE-16's contested KNOWN DEFECT reading as OPEN, and every treatment as T3 (OPEN).
+- Carry the six considerations forward as NOT APPROVED Phase 2 considerations, not requirements.
+- Explain and preserve the AE-16 / AE-36 "latent" wording discrepancy; do not invent a severity or silently normalise it.
+- Verify IDs, counts, quotations, cross-references, evidence provenance and earlier-topic references.
+- Keep genuine contradictions and unresolved matters visible. Do not silently resolve them or create unsupported findings.
+
+After each section, save and back up progress to wip/a10-fieldwork as permitted by D-48, scan identifiers before every push, and never merge that temporary branch into main. Keep the final RECONCILED TOPIC RECORD outside the repository as DRAFT pending Rama's package decision.
+
+5. AUTHORITY AND NEXT GATE
+
+This is ChatGPT's PASS on the proposed method and the model/effort recommendation/selection recorded above. It does not approve the A10 RECONCILED TOPIC RECORD, close A10, or authorise Phase 2.
+
+Claude may now start Step 9 and Step 10 using the approved method and selected model/effort. Submit the draft record and complete A10 package to ChatGPT for independent review under the governing workflow. Rama retains the final approval decision.
+
+No project Sources or registers were changed by ChatGPT.
+
+END

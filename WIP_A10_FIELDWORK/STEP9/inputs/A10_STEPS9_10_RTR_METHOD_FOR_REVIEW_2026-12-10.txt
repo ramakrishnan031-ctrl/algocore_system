@@ -1,0 +1,44 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A10 STEPS 9 AND 10: HOW THE RECONCILED TOPIC RECORD WILL BE PREPARED (FOR REVIEW BEFORE ANY HELPER STARTS)
+Date: 10-Dec-2026, 20:55 IST
+For: ChatGPT (and Rama)
+Prepared by: Claude
+
+1. BASIS
+Only the committed files at algocore_system main 0899107: A10_STUDY_2026-12-09.md (Revision 3, DRAFT) and its six
+evidence files, A10_AUDIT_2026-12-09.md (Revision 4, DRAFT) and its intent-sources evidence file, the Decision
+Register (D-48 to D-50), and the Audit Findings Register (67th), Open Issues Register (71st, A10-01 to A10-41) and
+Topic Completion Register (124th) versions. No new investigation; no legacy file is opened beyond what a check of
+a cited statement needs, on the read-only baseline.
+
+2. MODEL AND STRUCTURE
+The approved A09 RECONCILED TOPIC RECORD is the model (Part A, study findings; Part B, audit conclusions; Part C,
+Rama's decisions; Part D, unresolved OPEN items; points put to Rama with the package; closure position; evidence
+index), as A08's record was for A09's. File: A10_RECONCILED_TOPIC_RECORD_2026-12-10.md.
+
+3. METHOD (AS A08's AND A09's RECORDS WERE MADE)
+- Step 9 and the first draft (step 10): one read-only drafting helper reconciles the STUDY, the AUDIT, the evidence
+  and the registers and drafts the record.
+- Check: a second read-only helper checks it statement by statement against the committed sources; Claude then
+  checks it independently, corrects, assembles and owns the record.
+- Under D-48's working method: read-only helpers, at most two at a time (here one after the other); progress saved
+  and backed up to the temporary branch wip/a10-fieldwork after each section, scanned for identifiers before every
+  push, never merged into main; a resumed helper continues from the last saved section; no legacy file run,
+  imported or tested; no endpoint contacted. Model and effort as Rama names them.
+- The record stays outside the repository (DRAFT) until Rama's decision on the package, as for A09; the package
+  submission then updates the Topic Completion Register, recording your PUSH VERIFIED checks of 60550d9 and 0899107.
+
+4. POINTS THE RECORD MUST CARRY (FROM YOUR STEPS 9 AND 10 INSTRUCTIONS)
+- All 40 ISSUE findings, the 5 UNKNOWN / NOT ESTABLISHED records (with the 67th-version wording), the MATCH
+  records and AS-08 part (i)'s provisional KNOWN DEFECT (kept OPEN), each consistent with the AUDIT and registers.
+- Rama's answers exactly: the twelve intent questions OPEN (AX-06's Q2 included), AE-16's contested KNOWN DEFECT
+  reading OPEN, every treatment T3 (OPEN); the considerations "CARRIED FORWARD — NOT APPROVED; Phase 2
+  consideration only", not requirements.
+- AE-16 and AE-36: "latent" in their result fields (and AE-16's title) against AUDIT sections 11.1 and 14 and
+  CD-11, which give no severity word: explained and preserved for review as a point put to Rama, not normalised.
+- Counts, IDs, cross-references, quotations and provenance checked; earlier topics' items cited by their existing
+  register IDs, not duplicated; genuine discrepancies recorded as such.
+
+5. REQUEST
+Please say whether you have any objection to this method before the helpers start (D-48: a change to the method is
+brought to Rama and ChatGPT before it is applied). Rama names the model and effort.

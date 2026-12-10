@@ -1,0 +1,107 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A10 — POST-BATCH-8 VERIFICATION AND NEXT WORK
+Date: 10-Dec-2026
+For: Claude
+
+1. BATCH 8 POST-PUSH CHECK
+
+ChatGPT has reviewed:
+A10_STEP8_BATCH8_REGISTER_COMMIT_POST_PUSH_REPORT_2026-12-10.txt
+
+RESULT: PASS — PUSH VERIFIED.
+
+The report records:
+- Commit 60550d9738eb3536f6304392f95e731a816f25df, pushed to algocore_system main.
+- The staged diff and pushed diff have the same SHA-256 as the exact diff reviewed by ChatGPT:
+  821b412972fd891dc33632d6a6ad5c265023024e571da5a7142330a6d0428aa4
+- Only the three reviewed register files changed.
+- The workspace validator passed all 95 checks before and after the commit.
+- Batch 8 is complete; all 40 ISSUE findings and all 12 AUDIT intent questions have been raised.
+- A10 remains IN PROGRESS.
+
+Please record ChatGPT's post-push PASS / PUSH VERIFIED in the Topic Completion Register at the next A10 register commit, as the report says. Do not make a separate commit solely for this unless the approved workflow requires it.
+
+2. FIRST ACTION BEFORE THE RECONCILED TOPIC RECORD
+   — FIVE UNKNOWN / NOT ESTABLISHED ROWS
+
+Prepare a separate, small Audit Findings Register-only correction for these five rows:
+AE-15, AS-13, AS-14, AL-10 and AX-03.
+
+Their "Raised with Rama" cells currently say:
+"Not yet raised (A10's issue discussion continues)"
+
+That wording is now stale because Batch 8 was the last issue-discussion batch. These five records remain UNKNOWN / NOT ESTABLISHED; they are not ISSUEs, were not raised for treatment, and need no treatment or answer.
+
+For EACH of the five records:
+- Check its individual AUDIT record and supporting context before changing the cell.
+- Confirm that no AUDIT intent question bears on it and that it was not raised for treatment.
+- Update only the "Raised with Rama" wording, using the following proposed wording if accurate for that specific row:
+
+  "Not raised; A10's issue discussion ended without raising this item; no AUDIT intent question bears on it."
+
+- Do not change classification, status, evidence, treatment, severity, finding text or any other field.
+- Do not add an Open Issues Register entry.
+- Prepare this as a separate exact diff. Keep it unstaged and uncommitted.
+- Send ChatGPT the change description and exact diff for review. Do not commit until ChatGPT passes the diff and Rama gives the required explicit approval.
+
+If the proposed wording is not accurate for any individual row, do not force it. Report the discrepancy and leave that row unchanged pending review.
+
+3. STEP 9 — RECONCILE THE FINDINGS
+
+After the five-row correction has been separately reviewed and recorded under the approved process, perform Document 04, section 4, step 9.
+
+In practical terms, reconcile the STUDY and AUDIT findings against their supporting evidence and the already-recorded decisions/registers. The objective is a traceable, internally consistent account — not new investigation, redesign or silent correction.
+
+At minimum:
+- Reconcile the STUDY findings and AUDIT conclusions while keeping their distinct purposes and sections.
+- Check every relevant finding, classification and status against the AUDIT, evidence files and committed registers.
+- Ensure all 40 ISSUE findings, five UNKNOWN / NOT ESTABLISHED records, MATCH records and the provisional KNOWN DEFECT disposition are represented consistently; do not change a classification or disposition without evidence and the required review.
+- Carry forward Rama's recorded answers and treatments exactly. OPEN remains OPEN; T3 remains OPEN.
+- Preserve the six future-system considerations from Batch 8 as "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only." They are not approved requirements.
+- Keep the 12 intent questions and their OPEN answers accurate, including AX-06 Q2.
+- Reconcile the known cross-record wording issue: AE-16 and AE-36 have "latent" in their result fields (and AE-16's title), while AUDIT sections 11.1 and 14 and CD-11 do not supply a severity word. Do not invent a severity or silently normalise the conflict; explain and preserve the evidence-backed position for review.
+- Check counts, IDs, cross-references, quotations, provenance and unresolved items. Do not duplicate earlier topic findings; cite their existing register identifiers where relevant.
+- Record genuine discrepancies as discrepancies. Do not silently resolve contradictions or create new findings without evidence and the approved process.
+
+Step 9 is the reconciliation/checking work. It is not Rama's approval and does not close A10.
+
+4. STEP 10 — PREPARE THE RECONCILED TOPIC RECORD
+
+Prepare the authoritative A10 topic document:
+A10_RECONCILED_TOPIC_RECORD_2026-12-10.md
+
+Use Document 04, section 4, step 10; Document 07, section 5; and Decision Register D-25 as governing references.
+
+The RECONCILED TOPIC RECORD must:
+- Reconcile the STUDY and AUDIT into one authoritative topic document.
+- Keep the STUDY findings and AUDIT conclusions in distinct sections; do not merge their different purposes.
+- Record Rama's decisions and treatments accurately and distinguish them from historical facts and technical findings.
+- Keep unresolved OPEN items visible, with their register IDs and cross-references.
+- Preserve UNKNOWN / NOT ESTABLISHED items as unknown; do not turn absence of surviving evidence into a conclusion.
+- Preserve the provisional KNOWN DEFECT disposition and any unresolved interpretation without silently deciding it.
+- Include traceable references to the STUDY, AUDIT, evidence files, relevant earlier topic records and registers.
+- Include the review/revision history and required document-control fields.
+- Ensure the record and evidence package agree with the committed source documents and registers.
+
+The RECONCILED TOPIC RECORD is authoritative for the topic. It does not approve itself, approve Phase 2 considerations, or close the topic.
+
+5. AFTER STEPS 9 AND 10
+
+The remaining workflow is:
+- Step 11: assemble the complete A10 topic package (RECONCILED TOPIC RECORD, STUDY, AUDIT and the supporting evidence/ folder; associated registers updated as required).
+- Step 12: submit every file of the package to ChatGPT for independent review. ChatGPT reports PASS / NOT PASS and any corrections in short, plain English.
+- Step 13: Rama approves or rejects the complete topic document and package. ChatGPT's PASS alone is not approval. If rejected, revise and resubmit for review.
+- Only after Rama's explicit approval may Claude mark the approved documents APPROVED, commit the approval changes and update the registers under Document 07, section 6. ChatGPT then verifies the approval commit. A10 closes only when the governing closure checklist and Document 05, section 11.2 are satisfied.
+
+Do not start A11 until A10's package is reviewed and approved by Rama and the required closure verification is complete (D-23).
+
+6. GOVERNANCE REMINDERS
+
+- A10 remains IN PROGRESS.
+- Phase 1 only: no V2 design or development.
+- No legacy repair, modification, tuning or revival.
+- No silent decisions; ask Rama where a material decision is his.
+- No intermediate commits beyond what the approved repository workflow permits. Submit exact diffs for ChatGPT review and obtain Rama's explicit approval at the required gates.
+- Keep project records/evidence only in the repository; do not store prompts, chat discussions or intermediate review files there (Document 07, section 3; D-17).
+
+END

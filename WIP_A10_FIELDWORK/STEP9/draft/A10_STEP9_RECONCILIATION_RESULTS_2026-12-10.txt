@@ -6,7 +6,7 @@ the AUDIT and its intent-sources file at c1785df, the Audit Findings Register at
 Completion Register at 60550d9, the Decision Register at c1785df (each file's last commit, read with git show 0899107:<path>). No
 legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. For the checking helper and Claude:
 every check below is re-runnable from the scripts in STEP9/draft/work/ (working material, not kept: D-17).
-STATUS: IN PROGRESS (checks C1 and C2 done; continues at C3)
+STATUS: IN PROGRESS (checks C1 to C5 done; continues at C6)
 
 C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and R2 recorded below)
 - Record blocks (AUDIT sections 5.3, 6.3, 7.3, 8.3; "##### XX-nn" headings, by script c1_audit.py): 46 = 40 ISSUE + 5 UNKNOWN /
@@ -63,14 +63,68 @@ C2. ISSUE TREATMENTS AND THE OPEN ISSUES REGISTER — PASS
   not approved" for all 41; A10-28 adds "KNOWN DEFECT (part (i)): OPEN QUESTION, provisional"; A10-01 adds "KNOWN DEFECT reading: OPEN
   QUESTION".
 
-C3. KNOWN DEFECTs
-STATUS: IN PROGRESS
+C3. KNOWN DEFECTS — PASS
+- Given: 1, provisional: AS-08 part (i) (AUDIT 1.6; 6.3, AS-08, result field "part (i) KNOWN DEFECT (provisional) (Claude's
+  independent check, revised after ChatGPT's step-7 review, CD-7)"; 14; 15.2, CD-7). Register disposition: Audit Findings Register
+  batch-6 bullet (line 1823): "The AUDIT's provisional KNOWN DEFECT for part (i) was kept OPEN (A10-28): neither confirmed nor
+  withdrawn, it stays provisional, as the AUDIT gives it (section 1.6)"; Open Issues Register A10-28, Status (line 6374): "KNOWN
+  DEFECT (part (i)): OPEN QUESTION (Rama kept it OPEN on 10-Dec-2026; it stays provisional, as the AUDIT gives it)"; Resolution
+  quotes Rama: "The provisional KNOWN DEFECT is not confirmed or rejected at this stage. It remains provisional, as provided by the
+  AUDIT's rule."; Next action: carried into the RECONCILED TOPIC RECORD as unresolved. The register header (line 1771) agrees.
+- Contested reading: 1, AE-16 (CD-5; AUDIT 1.6, 14, 15.3 point 1): KNOWN DEFECT not given; range 1 to 2. Register: batch-1 bullet
+  (line 1781) "its KNOWN DEFECT stays a contested reading, none given (CD-5)"; A10-01 Status "KNOWN DEFECT reading: OPEN QUESTION
+  (Rama answered OPEN on 10-Dec-2026: neither reading selected; no KNOWN DEFECT given)"; Resolution quotes Rama: "OPEN. Do not choose
+  Reading 1 or Reading 2 and do not give a KNOWN DEFECT on the basis of this unanswered question."; Next action (line 5969): "The
+  KNOWN DEFECT reading is taken up again in the RECONCILED TOPIC RECORD (step 10)." (carried to the record's Part D, section 22.1).
+- Considered and not given: 24 (AUDIT section 14: AE-02, AE-03, AE-04, AE-06, AE-07, AE-08, AE-11, AE-16 (contested), AE-36; AS-02,
+  AS-05 (ii), AS-06 (ii), AS-07, AS-09 (ii), AS-10, AS-12, AS-15; AL-01, AL-02, AL-04 (i), AL-06 (i), AL-08; AX-01, AX-02). Each
+  record's result field states the test (script c3_kd.py prints the KNOWN DEFECT sentence of every block), and each of the 24
+  batch bullets of the Audit Findings Register says the KNOWN DEFECT "stays considered and not given" (AE-16: "stays a contested
+  reading, none given (CD-5)"; AE-36: "(CD-6)"; AX-01: "on A10's side"; AL-08: "for both causes", as CD-17 sets the second cause's
+  test; AL-04: "(part (i))", as CD-10). The other 16 bullets keep "not considered" (with the record's reason: no mechanism, wording,
+  texts, CD-20) or, for AS-08, the given provisional KNOWN DEFECT; AL-07's bullet: "A03 R-04's KNOWN DEFECT (provisional) stays
+  carried on A10's side as A03 records it, with no new A10 KNOWN DEFECT" (CD-12). No register cell gives, withdraws or re-words a
+  KNOWN DEFECT disposition; the Audit Findings Register's classification cells copy the result fields (C1).
+- History kept in the AUDIT and not changed: AL-04 part (i) was given by its writer and is considered and not given since CD-10;
+  AS-08 (i) was a contested reading in the first version and is given since Revision 2 (CD-7; M-01); the count history is AUDIT
+  14, first bullet.
 
-C4. The twelve intent questions
-STATUS: IN PROGRESS
+C4. THE TWELVE INTENT QUESTIONS — PASS on asking, batch and answer; DISCREPANCY D1 on the registers' quoted wording of four
+    questions
+- The AUDIT's twelve questions (script c4_q.py): sections 5.8 (Q1 AE-03, Q2 AE-05, Q3 AE-06, Q4 AE-11, Q5 AE-16, Q6 AE-36), 6.8
+  (AS-Q1 AS-01, AS-Q2 AS-07), 7.8 (Q1 AL-01, Q2 AL-02 and AL-03), 8.8 (Q1 AX-01, Q2 AX-06); section 11 repeats each, word for word
+  (12 of 12 equal).
+- Asked in its batch, answered OPEN in its entry: Q5 (A10-01), Q6 (A10-02), Q4 (A10-03), Q3 (A10-04, two answer fields: order
+  behaviour; operator visibility), Q2 (A10-06) in batch 1; Q1 (A10-07, two answer fields: trade record; stop, target and size) in
+  batch 2; AS-Q1 (A10-17) in batch 4; AS-Q2 (A10-23) and part AX's Q1 (A10-27) in batch 5; part AL's Q1 (A10-32) and Q2 (A10-33 and
+  A10-34; asked once, in item 2, for AL-02 and AL-03) in batch 7; part AX's Q2 (A10-41, on the MATCH AX-06, a question only, no
+  treatment) in batch 8. Each entry's Status reads "History: OPEN QUESTION" (A10-04 and A10-07: "(both fields)"); A10-33 and
+  A10-34 both "History: OPEN QUESTION (Q2)", and the Audit Findings Register's AL-03 cell says "the intent question Q2 (asked in
+  item 2)". The other 28 entries (A10-05, A10-08 to A10-16, A10-18 to A10-22, A10-24 to A10-26, A10-28 to A10-31, A10-35 to
+  A10-40) read "History: not asked" (no AUDIT question). Entries holding two answer fields: A10-04 and A10-07 (A10-01 holds the
+  question Q5 and, separately, the KNOWN DEFECT reading).
+- Wording: verbatim (in whole or as quoted fragments) in A10-01 (Q5's question sentence), A10-02 (Q6), A10-17 (AS-Q1), A10-23
+  (AS-Q2), A10-27 (part AX's Q1), A10-32 (part AL's Q1), A10-33 and A10-34 (part AL's Q2) and A10-41 (part AX's Q2). NOT verbatim in
+  four entries, each of which attributes the quoted text to the AUDIT: see DISCREPANCY D1 below (A10-03 Q4, A10-04 Q3, A10-06 Q2,
+  A10-07 Q1). The answers (OPEN) are not affected.
 
-C5. STUDY refinements by the AUDIT
-STATUS: IN PROGRESS
+C5. STUDY REFINEMENTS BY THE AUDIT — PASS (point R3 on the brief's reference)
+- The A10 AUDIT has no "Appendix A" (no occurrence of "Appendix" in the AUDIT or the STUDY at 0899107). The A10-AP points and their
+  dispositions are in AUDIT section 2.2 (all 40, with the record and result) and the parts' tables 5.2.1, 6.2.1, 7.2.1 and 8.2.1
+  (subject, disposition, record); the UNKNOWN items in section 2.3 and tables 5.2.2, 6.2.2, 7.2.2, 8.2.2 (script c5_disp.py: 64
+  rows). Dispositions of the 40 points: CONFIRMED (9), CONFIRMED with EXTENDED (13), NARROWED (5), SPLIT (7), EXTENDED and NARROWED
+  (2), and "NOT CONFIRMED as a difference" on points that are interpretations by design (5: A10-AP-21 AS-23, A10-AP-28 AL-14,
+  A10-AP-29 AL-15, A10-AP-36 AL-19, A10-AP-39 AL-18; AUDIT 13, closing note); part AX's four (8.2.1: A10-AP-04 SPLIT, A10-AP-24
+  CONFIRMED; EXTENDED, A10-AP-26 CONFIRMED; NARROWED, A10-AP-40 SPLIT, with P5-S088's reading REJECTED). The 24 UNKNOWN items: AE's
+  five CONFIRMED (A10-U-05 also NARROWED: the second release's effect is code-established, only its occurrence UNKNOWN); the other
+  19 "UNKNOWN / NOT ESTABLISHED" or "covered by" their part's UNKNOWN record (AS-14, AL-10, AX-03). Every one stays UNKNOWN / NOT
+  ESTABLISHED (section 2.3: "Each is runtime or history that no surviving evidence settles").
+- AUDIT section 13 lists three STUDY corrections for a later STUDY revision: P2-S066 (completion: the ORDER PLACED body, AS-11),
+  P5-S088 (reading rejected: "(lock; ordered)", AX-06 (6)) and A10-U-24 with P5-S077 (precision: R1's OrderStatusChanged at graceful
+  shutdown runs off the poll thread, AX-03 point (6)); "None changes a result of this AUDIT"; whether and when a STUDY revision takes
+  them is the AUDIT's section 15.3, point 7.
+- The STUDY stays as committed: its only commit is 2a43913 (git log at 0899107); Document 07, section 3. The record applies the
+  refinements as "[refined: ...]" notes (record section 6).
 
 C6. Earlier topics' records
 STATUS: IN PROGRESS

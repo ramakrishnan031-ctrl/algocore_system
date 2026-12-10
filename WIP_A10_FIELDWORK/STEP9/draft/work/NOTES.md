@@ -5,3 +5,4 @@
 - Candidate check: sec 2.2 AE-01 "(ISSUE, with MATCH parts)" vs sec 11.1 "ISSUE (minor), with MATCH parts" -> check record result field.
 - AE-16 and AE-36 headlines in 11.1 contain "(latent; ...)" while sec 14 and CD-11 say no severity word.
 - Avoid writing "AGREED in part" anywhere (brief).
+- Run python with -I -B (no __pycache__; scanner fails on .pyc).

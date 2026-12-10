@@ -23,3 +23,4 @@
 10-Dec-2026 22:17 IST checker: Part C (sections 16 to 18) checked; 41 considerations verified verbatim in both registers; K-04 to K-06 applied
 - 10-Dec-2026 22:19 IST checker: Part D sections 19-21 checked; K-07 (section 21, AS-08 UNKNOWN parts) recorded; continues at section 22.
 - 10-Dec-2026 22:23 IST checker: sections 22-24 checked (SHA-256 and line counts recomputed, all equal); K-08 (AE-36 title markers, sections 9 and 22.1) and K-09 (section 22.2, AS-09 (ii)/AS-15 condition (b)) recorded; next: whole-record quotation/ID/count self-check, then independent step-9 re-check.
+- 10-Dec-2026 22:28 IST checker: whole-record attribution, ID and forbidden-content checks run (no new finding beyond K-01 to K-09); step-9 re-check C1 to C6 done by own scripts (rc1, rc2, rc4, rc5, rc6, rc6b); K-10 (section 9, C6 summary) recorded; next C7 to C10, D2, R1 to R11.

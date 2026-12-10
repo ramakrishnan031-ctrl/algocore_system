@@ -84,7 +84,13 @@ K-09. Section 22.2, bullet "Not settled from the committed files" (draft line 73
   Source: AUDIT 6.3, AS-09 result field (line 1298): "KNOWN DEFECT considered for (ii) and not given: (a) holds (the cancel call), (b) not established (the broker's answer to a "regular" cancel of a CO order is outside the repository), (c) fails (no CO entry under the committed wiring)"; AS-15 result field (line 1384): "(b) not established (broker behaviour outside the repository), (c) fails (the route is not constructed under the committed configuration), (d) fails (SNR-V2 intends exactly this call)"; AUDIT 15.3, point 2 (line 2401) and CD-10 (line 2382) concern AL-04 part (i) only.
   Kind: wrong / mis-cited (AS-09 (ii) and AS-15 turn on condition (b), not (c); AUDIT 15.3, point 2 names AL-04 (i) only).
   Effect: changes no result, classification, severity word, latent label, KNOWN DEFECT disposition (all three stay "considered and not given"), treatment, status, count or ID. The same wording is in the step-9 results, point R8 (see section 2, R8).
-STATUS: IN PROGRESS (header, sections 1 to 24 checked; final quotation and self-check pending)
+K-10. Section 9, bullet "Step 9 reconciliation", the summary of check C6 (draft line 284).
+  Draft: "(C6) the registers changed only in their A10 sections, the Decision Register gained D-48 to D-50 only, and the 140 inherited items are found in their owners' AUDITs (PASS)"
+  Corrected: "(C6) since A09 closed (`62d3e5e`) the registers changed only in their A10 sections, their revision histories (versions appended) and the Topic Completion Register's "Topics not yet opened" section (now "A11 to A17, A20, A18 and A19"), the Decision Register gained D-48 to D-50 only, and the 140 inherited items are found in their owners' AUDITs (PASS)"
+  Source: git show 62d3e5e:<register> against git show 0899107:<register> (checker's script rc6.py, difflib): in each of the four registers line 5 (the revision history) changed, the old text being an exact prefix of the new (Audit Findings Register 59th to 67th versions, Open Issues Register 64th to 71st, Decision Register 30th to 32nd, Topic Completion Register 114th to 124th); the Topic Completion Register's "Topics not yet opened" section (line 200 at 0899107) changed from "A10 to A17, A20, A18 and A19, ..." to "A11 to A17, A20, A18 and A19, ..."; otherwise only A10 text was added. The step-9 results, C6, state these changes; the record's summary omitted them.
+  Kind: unsupported as worded (incomplete summary).
+  Effect: changes no result (C6 stays PASS), classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.
+STATUS: IN PROGRESS (header, sections 1 to 24 checked; K-10 from the step-9 re-check; final self-check pending)
 
 2. INDEPENDENT RE-CHECK OF THE STEP-9 RESULTS (C1 to C10; D1 and D2; R1 to R11)
 STATUS: IN PROGRESS

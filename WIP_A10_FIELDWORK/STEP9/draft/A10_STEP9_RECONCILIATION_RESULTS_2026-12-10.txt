@@ -1,0 +1,44 @@
+A10 STEP 9 — RECONCILIATION RESULTS (drafting helper's first draft, 2026-12-10)
+STATUS: IN PROGRESS
+
+SCOPE AND SOURCES
+STATUS: IN PROGRESS
+
+C1. AUDIT result records against the Audit Findings Register's A10 section
+STATUS: IN PROGRESS
+
+C2. ISSUE treatments against the Open Issues Register
+STATUS: IN PROGRESS
+
+C3. KNOWN DEFECTs
+STATUS: IN PROGRESS
+
+C4. The twelve intent questions
+STATUS: IN PROGRESS
+
+C5. STUDY refinements by the AUDIT
+STATUS: IN PROGRESS
+
+C6. Earlier topics' records
+STATUS: IN PROGRESS
+
+C7. Cross-topic handoffs
+STATUS: IN PROGRESS
+
+C8. Topic Completion Register entry A10 and stale wording
+STATUS: IN PROGRESS
+
+C9. The future-system considerations
+STATUS: IN PROGRESS
+
+C10. Open points inside the AUDIT itself
+STATUS: IN PROGRESS
+
+DISCREPANCIES AND POINTS
+STATUS: IN PROGRESS
+
+LIMITS
+STATUS: IN PROGRESS
+
+DRAFTER'S SELF-CHECK
+STATUS: IN PROGRESS

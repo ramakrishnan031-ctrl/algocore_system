@@ -1,6 +1,6 @@
 HEADINGS: record 48 draft 48 identical
 LINES: record 781 draft 781
-CHANGED BLOCKS vs draft: 12 [('replace', 105, 105), ('replace', 146, 146), ('replace', 165, 165), ('replace', 207, 207), ('replace', 272, 272), ('replace', 332, 332), ('replace', 509, 509), ('replace', 530, 530), ('replace', 533, 533), ('replace', 686, 686), ('replace', 696, 696), ('replace', 739, 739)]
+CHANGED BLOCKS vs draft: 13 [('replace', 105, 105), ('replace', 146, 146), ('replace', 165, 165), ('replace', 207, 207), ('replace', 272, 272), ('replace', 284, 284), ('replace', 332, 332), ('replace', 509, 509), ('replace', 530, 530), ('replace', 533, 533), ('replace', 686, 686), ('replace', 696, 696), ('replace', 739, 739)]
 FORBIDDEN email 0 []
 FORBIDDEN ipv4 0 []
 FORBIDDEN abs path 0 []

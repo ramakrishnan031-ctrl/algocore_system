@@ -1,0 +1,13 @@
+No correction needed changing a result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID, so there is no such case to hand over. These are the points left for Claude:
+
+PC-1. The step-9 results file (STEP9/draft/A10_STEP9_RECONCILIATION_RESULTS_2026-12-10.txt) is the drafter's, and I have not edited it. Three of its statements disagree with the committed files: R8 (AS-09 (ii) and AS-15 put under condition (c); in both it is (b) that is not established and (c) fails, AUDIT lines 1298 and 1384), C1 ("267 cells"; there are 270) and C10 ("POINT FOR CLAUDE" 40 occurrences; there are 41, of which 40 are parenthesised; and CD-21 is not among the decisions that the 15.4 rows name). The record no longer depends on any of them: K-09 corrects the R8 wording in the record, and the record states neither count. Whether to correct the results file is for Claude to decide.
+
+PC-2. AE-16, condition (c), second reading: AE-16's result field (AUDIT line 890, the writer's text) says that on the second reading "(c) fails". CD-5 (AUDIT line 2377), which governs, says "(c) ... is not established on the reading that it means delays before `place()`". The record follows CD-5 and quotes it (sections 10 and 22.1, P2). This difference lies inside the AUDIT, and the record does not mention it. A records point for a later AUDIT revision, if any; it changes no disposition (none given, contested).
+
+PC-3. K-08: the AE-36 heading (AUDIT line 898) carries two markers after "(latent; proposed ISSUE)". If Rama chooses P1 option (b), the wording patch that Claude prepares would meet these markers in the AUDIT heading and in the Audit Findings Register's Finding cell. This is for information only; P1's options are unchanged.
+
+PC-4. K-10 goes beyond the step-9 results. It corrects the record's own one-line summary of C6 against the committed register history (62d3e5e to 0899107). Claude may want to confirm that citing commit 62d3e5e through `git show` is acceptable for the record, as the step-9 results already do for C6.
+
+PC-5. The drafter's brief cites an "Appendix A" of the AUDIT, and there is none (step-9 point R3, confirmed). The record does not use the reference.
+
+Nothing in the user's memory was used or needed for this check. No memory item bears on it.

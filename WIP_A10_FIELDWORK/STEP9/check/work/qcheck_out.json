@@ -942,6 +942,22 @@
 [
 165,
 "FOUND",
+"NOT CONFIRMED as an A10 difference",
+[
+"AUDIT"
+]
+],
+[
+165,
+"FOUND",
+"NOT CONFIRMED as a difference",
+[
+"AUDIT"
+]
+],
+[
+165,
+"FOUND",
 "CONFIRMED as fact",
 [
 "AUDIT"
@@ -1442,6 +1458,22 @@
 [
 284,
 "FOUND",
+"Topics not yet opened",
+[
+"TCR"
+]
+],
+[
+284,
+"FOUND",
+"A11 to A17, A20, A18 and A19",
+[
+"TCR"
+]
+],
+[
+284,
+"FOUND",
 "POINT FOR CLAUDE",
 [
 "AUDIT",
@@ -1671,6 +1703,32 @@
 "the finding's result, classification, severity words and latent labels as in the AUDIT",
 [
 "OIR"
+]
+],
+[
+332,
+"FOUND",
+"(Claude's independent check, revised after ChatGPT's step-7 review, CD-7)",
+[
+"AUDIT",
+"AFR"
+]
+],
+[
+332,
+"FOUND",
+"(CD-7)",
+[
+"AUDIT"
+]
+],
+[
+332,
+"FOUND",
+"ISSUE. Part (i): KNOWN DEFECT considered and not given at Claude's independent check (CD-10)",
+[
+"AUDIT",
+"AFR"
 ]
 ],
 [
@@ -3016,6 +3074,14 @@
 ]
 ],
 [
+530,
+"FOUND",
+"No result, classification, severity word, latent label or MATCH / ISSUE / UNKNOWN / NOT ESTABLISHED count changes on the answer; AX-06 stays a MATCH with a recorded conflict, and no treatment applies.",
+[
+"OIR"
+]
+],
+[
 531,
 "FOUND",
 "OPEN. Do not choose Reading 1 or Reading 2 and do not give a KNOWN DEFECT on the basis of this unanswered question.",
@@ -3075,6 +3141,22 @@
 [
 "AUDIT",
 "AFR"
+]
+],
+[
+533,
+"FOUND",
+"its own attribution, ",
+[
+"OIR"
+]
+],
+[
+533,
+"FOUND",
+", is the legacy comment's, HISTORICAL, not a project record",
+[
+"OIR"
 ]
 ],
 [

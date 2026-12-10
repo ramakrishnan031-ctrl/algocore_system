@@ -76,3 +76,9 @@ for k,(n,l) in bul.items():
     kd[t]+=1; det[k]=t
 print(dict(kd)); print([k for k,t in det.items() if t=='?'])
 print('considered list',sorted(k for k,t in det.items() if t in('considered','contested')))
+# summary rows: record, batch and item
+bad=[]
+for k,(b,it,e) in mp.items():
+    s=' | '.join(summ[e])
+    if not (re.search(r'\b'+k+r'\b',s) and f'batch-{b} item {it}' in s): bad.append((e,k,b,it,s[:160]))
+print('summary row record/batch/item mismatches',bad)

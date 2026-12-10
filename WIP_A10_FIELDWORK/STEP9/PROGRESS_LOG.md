@@ -14,3 +14,4 @@
 10-Dec-2026 21:38 IST drafter record: Part C (sections 16-18) written
 10-Dec-2026 21:42 IST drafter record: Part D (sections 19-24) written; all sections drafted, self-check next
 10-Dec-2026 21:51 IST drafter self-check: script written and first run; quotation and citation fixes applied to sections 6, 16, 18, 23, 24
+10-Dec-2026 21:57 IST drafter self-check: all quotations verbatim in cited sources, all IDs found, counts consistent; two truncated considerations (A10-32, A10-35) found and restored in section 18.3; C9 script fixed and re-run (unchanged)

@@ -25,6 +25,12 @@ for f in allfiles:
     if f.startswith("doc/") and f.endswith((".md", ".txt")) and f not in PATHS.values() and not f.startswith(FND) and "A09_RECONCILED" not in f:
         other.append(show(f))
 SRC["OTHER"] = "\n".join(other)
+# working inputs (not committed): allowed only for the step-9 file, which cites them
+import glob
+SRC["BRIEF"] = "\n".join(open(f).read() for f in sorted(glob.glob("/home/claude/a10_fieldwork/STEP9/BRIEF_RTR_*.md")))
+SRC["INPUTS"] = "\n".join(open(f).read() for f in sorted(glob.glob("/home/claude/a10_fieldwork/STEP9/inputs/*")))
+SRC["TCR@62d3e5e"] = show(PATHS["TCR"], "62d3e5e")
+STEP9_ONLY = {"BRIEF", "INPUTS", "TCR@62d3e5e"}
 
 def norm1(s): return re.sub(r"\s+", " ", s)
 def norm2(s):
@@ -59,10 +65,12 @@ CITE = [(r"\bAUDIT\b|\b(?:AE|AS|AL|AX)-M?\d+|\bCD-\d+|\bA10-AP-\d+|\bA10-U-\d+",
         (r"\bP1\b|\bP1-[SM]\d+", "P1"), (r"\bP2\b|\bP2-[SM]\d+", "P2"),
         (r"\bP3A?\b|\bP3A?-[SM]\d+", "P3"), (r"\bP5\b|\bP5-[SM]\d+", "P5"),
         (r"PRIOR|prior-topic|handoffs? file|140-item", "PRIOR"), (r"\bINV\b|inventory", "INV"),
-        (r"Audit Findings Register|\bAFR\b|batch(?:es)? \d", "AFR"),
-        (r"Open Issues Register|\bOIR\b|\bA10-\d\d\b", "OIR"),
-        (r"Topic Completion Register|\bTCR\b", "TCR"),
-        (r"Decision Register|\bDR\b|\bD-\d+", "DR"),
+        (r"(?i:audit findings register)|\bAFR\b|batch(?:es)? \d", "AFR"),
+        (r"(?i:open issues register)|\bOIR\b|\bA10-\d\d\b", "OIR"),
+        (r"(?i:topic completion register)|\bTCR\b", "TCR"),
+        (r"(?i:decision register)|\bDR\b|\bD-\d+", "DR"),
+        (r"\b[Bb]rief", "BRIEF"), (r"STEP9/inputs|(?i:method review)|ChatGPT's instruction", "INPUTS"),
+        (r"62d3e5e", "TCR@62d3e5e"),
         (r"A09(?:'s)? (?:RECONCILED|record)|A09 record|approved A09", "A09REC")]
 def cited_keys(line):
     ks = set()
@@ -73,10 +81,11 @@ def cited_keys(line):
 
 SENT = "\x00"
 NOTATION = {"[refined: ...]", "STUDY 3.4", "AUDIT 5.3, AE-01", "A10-AP-nn", "A10-U-nn", "P1-Snnn", "P2-Snnn", "P3-Snnn",
-            "P3A-Snnn", "P5-Snnn", "Pn-Mnn", "INV-Snn", "IS-", "IC-", "RS-", "CD-n", "A10-nn", "batch n", "##### XX-nn"}
+            "P3A-Snnn", "P5-Snnn", "Pn-Mnn", "INV-Snn", "IS-", "IC-", "RS-", "CD-n", "A10-nn", "batch n", "##### XX-nn", "(AUDIT line N)", "(Lnnn)"}
 def any_found(q, keys):
     return {k: r for k in keys for r in [frag_ok(q, k)] if r is not None}
-def quotes_in_unit(text, ck):
+KEYS = {"STEP9": list(NS), "RECORD": [k for k in NS if k not in STEP9_ONLY]}
+def quotes_in_unit(text, ck, allkeys):
     masked = re.sub(r"`[^`]*`", lambda m: m.group(0).replace('"', SENT), text)
     pos = [i for i, c in enumerate(masked) if c == '"']
     res = []; k = 0
@@ -89,17 +98,17 @@ def quotes_in_unit(text, ck):
         if best is None:
             for m in reversed(cands[1:]):
                 if any_found(span(k, m), ck): best = m; break
-        if best is None and any_found(span(k, k + 1), NS): best = k + 1
+        if best is None and any_found(span(k, k + 1), allkeys): best = k + 1
         if best is None:
             for m in reversed(cands[1:]):
-                if any_found(span(k, m), NS): best = m; break
+                if any_found(span(k, m), allkeys): best = m; break
         if best is None: best = k + 1
         res.append(span(k, best)); k = best + 1
     return res, odd
 
 def units(tname, L):
     """Yield (first line number, text, context) units: record lines; step-9 wrapped lines joined."""
-    heads = []; prev_para = ""
+    heads = []; prev_para = ""; last_nontable = ""; parent_bullet = ""
     if tname == "RECORD":
         in_code = False
         for i, line in enumerate(L, 1):
@@ -107,8 +116,12 @@ def units(tname, L):
             if in_code: continue
             if line.startswith("#"): heads = [h for h in heads if h[0] < line.count("#", 0, line.find(" "))] + [(line.count("#", 0, line.find(" ")), line)]
             ctx = " ".join(h[1] for h in heads)
-            if line.startswith("|") or line.lstrip().startswith("- "): ctx += " " + prev_para
-            elif line.strip(): prev_para = line
+            if line.startswith("|"): ctx += " " + last_nontable
+            elif line.startswith("  - "): ctx += " " + prev_para + " " + parent_bullet
+            elif line.startswith("- "): ctx += " " + prev_para
+            if line.strip() and not line.startswith("|"): last_nontable = line
+            if line.startswith("- "): parent_bullet = line
+            elif line.strip() and not line.startswith(("|", "  - ")): prev_para = line
             yield i, line, ctx
     else:
         cur = None; start = 0; head = ""
@@ -128,12 +141,13 @@ for tname, tpath in TARGETS.items():
     cnt = collections.Counter(); fails = []; uncited = []; oddlines = []; notation = []
     for i, text, ctx in units(tname, L):
         ck = cited_keys(text + " " + ctx)
-        qs, odd = quotes_in_unit(text, ck)
+        ck = ck if tname == "STEP9" else ck - STEP9_ONLY
+        qs, odd = quotes_in_unit(text, ck, KEYS[tname])
         if odd: oddlines.append(i)
         for q in qs:
             if not q.strip(): continue
             if q in NOTATION: notation.append((i, q)); cnt["notation explained (not a quotation)"] += 1; continue
-            hits = any_found(q, NS)
+            hits = any_found(q, KEYS[tname])
             if not hits:
                 fails.append((i, q)); cnt["FAIL"] += 1; continue
             inc = [k for k in hits if k in ck]
@@ -204,9 +218,11 @@ oth = sum(v for (k, _), v in res.items() if k == "other"); mat = sum(match.value
 p("  ISSUE:", iss, dict((pt, v) for (k, pt), v in res.items() if k == "ISSUE"))
 p("  UNKNOWN / NOT ESTABLISHED:", unk, "; other record blocks (not counted):", oth)
 p("  MATCH rows:", mat, dict(match))
-p("  IDs:", iss + unk + oth + mat, "(ISSUE + UNKNOWN + not counted + MATCH)")
-mi = [rid for rid, r in recs.items() if r["fields"].get("Result and classification", (0, ""))[1].startswith("ISSUE") and re.search(r"\\bminor\\b", r["fields"]["Result and classification"][1])]
-la = [rid for rid, r in recs.items() if r["fields"].get("Result and classification", (0, ""))[1].startswith("ISSUE") and re.search(r"\\blatent\\b", r["fields"]["Result and classification"][1])]
+ptr = [c[0] for ln, c in table_rows(AL_, 1, len(AL_)) if re.match(r"^(AE|AS|AL|AX)-\d+ \(a pointer", c[0])]
+p("  pointer rows in the match tables (not counted):", len(ptr), ptr)
+p("  IDs:", iss + unk + oth + mat + len(ptr), "(ISSUE + UNKNOWN + records observation + MATCH + pointer)")
+mi = [rid for rid, r in recs.items() if r["fields"].get("Result and classification", (0, ""))[1].startswith("ISSUE") and re.search(r"\bminor\b", r["fields"]["Result and classification"][1])]
+la = [rid for rid, r in recs.items() if r["fields"].get("Result and classification", (0, ""))[1].startswith("ISSUE") and re.search(r"\blatent\b", r["fields"]["Result and classification"][1])]
 p("  ISSUE result fields using 'minor':", len(mi), "; using 'latent':", len(la), la)
 afr_map = json.load(open(D + "work/afr_map.json")); cons = json.load(open(D + "work/considerations.json"))
 a10_oir = sorted(k for k in oir_entries if re.match(r"^A10-\d+$", k))
@@ -245,6 +261,10 @@ p("  record section 20 table rows:", len(rows_in("## 20.", r"^(A10-\d+|(AE|AS|AL
 p("  record section 12 table rows:", len(rows_in("## 12.", r"^(AE|AS|AL|AX)-\d+")))
 p("  record section 21 table rows:", len(rows_in("## 21.", r"^(AE|AS|AL|AX)-\d+")))
 p("  record section 19 table rows:", len(rows_in("## 19.", r"^A10-\d+")))
+s20, e20 = section_range(RL, "## 20."); r20 = [c for ln, c in table_rows(RL, s20, e20) if re.match(r"^(A10-\d+|(AE|AS|AL|AX)-\d+)", c[0])]
+p("  record section 20 rows naming T3:", sum(1 for c in r20 if "T3" in " ".join(c)), "of", len(r20), "; rows naming T1 or T2:", sum(1 for c in r20 if re.search(r"\bT[12]\b", " ".join(c))))
+s19, e19 = section_range(RL, "## 19."); r19 = [c for ln, c in table_rows(RL, s19, e19) if re.match(r"^A10-\d+", c[0])]
+p("  record section 19 rows whose status cell says OPEN:", sum(1 for c in r19 if "OPEN" in c[2]), "of", len(r19))
 
 # ---------- forbidden content and rules ----------
 p("=" * 70); p("FORBIDDEN CONTENT AND RULES")

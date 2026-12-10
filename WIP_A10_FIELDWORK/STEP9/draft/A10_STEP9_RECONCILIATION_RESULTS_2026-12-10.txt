@@ -44,13 +44,14 @@ C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and
   wording and "latent" in its title) are set out under DISCREPANCIES AND POINTS.
 
 C2. ISSUE TREATMENTS AND THE OPEN ISSUES REGISTER — PASS
-- Each of the 40 ISSUE rows' treatment cell reads "A10 batch N, item M, T3: treatment OPEN (Open Issues Register A10-nn)" and its
-  "Raised with Rama" cell names the same batch, item and entry (script c2_map.py: 40 of 40 consistent). Mapping (row -> entry):
-  batch 1: AE-16 A10-01, AE-36 A10-02, AE-11 A10-03, AE-06 A10-04, AE-12 A10-05, AE-05 A10-06; batch 2: AE-03 A10-07, AE-04 A10-08,
-  AE-02 A10-09, AE-13 A10-10, AE-14 A10-11; batch 3: AE-01 A10-12, AE-07 A10-13, AE-08 A10-14, AE-10 A10-15, AE-09 A10-16; batch 4:
-  AS-01 A10-17, AS-04 A10-18, AS-05 A10-19, AS-12 A10-20, AS-15 A10-21, AL-05 A10-22; batch 5: AS-07 A10-23, AS-06 A10-24, AS-10
-  A10-25, AS-03 A10-26, AX-01 A10-27; batch 6: AS-08 A10-28, AS-02 A10-29, AS-09 A10-30, AS-11 A10-31; batch 7: AL-01 A10-32, AL-02
-  A10-33, AL-03 A10-34, AX-02 A10-35; batch 8: AL-07 A10-36, AL-08 A10-37, AL-04 A10-38, AL-06 A10-39, AL-09 A10-40.
+- Each of the 40 ISSUE rows' treatment cell reads in one form, the batch, item and entry varying (AE-16's: "A10 batch 1, item 1, T3:
+  treatment OPEN (Open Issues Register A10-01)"), and its "Raised with Rama" cell names the same batch, item and entry (script
+  c2_map.py: 40 of 40 consistent). Mapping (row -> entry): batch 1: AE-16 A10-01, AE-36 A10-02, AE-11 A10-03, AE-06 A10-04, AE-12
+  A10-05, AE-05 A10-06; batch 2: AE-03 A10-07, AE-04 A10-08, AE-02 A10-09, AE-13 A10-10, AE-14 A10-11; batch 3: AE-01 A10-12, AE-07
+  A10-13, AE-08 A10-14, AE-10 A10-15, AE-09 A10-16; batch 4: AS-01 A10-17, AS-04 A10-18, AS-05 A10-19, AS-12 A10-20, AS-15 A10-21,
+  AL-05 A10-22; batch 5: AS-07 A10-23, AS-06 A10-24, AS-10 A10-25, AS-03 A10-26, AX-01 A10-27; batch 6: AS-08 A10-28, AS-02 A10-29,
+  AS-09 A10-30, AS-11 A10-31; batch 7: AL-01 A10-32, AL-02 A10-33, AL-03 A10-34, AX-02 A10-35; batch 8: AL-07 A10-36, AL-08 A10-37,
+  AL-04 A10-38, AL-06 A10-39, AL-09 A10-40.
 - Open Issues Register, A10 section (script c2_oir.py): 41 summary rows and 41 entries (A10-01 to A10-41), each ID once; the Source
   line's batch ranges (A10-01 to A10-06 batch 1 ... A10-36 to A10-41 batch 8) agree with the entries. Each entry A10-01 to A10-40
   names in its heading and its question exactly the one row that points to it; each summary row's "AUDIT IDs" cell names the same
@@ -115,12 +116,12 @@ C5. STUDY REFINEMENTS BY THE AUDIT — PASS (point R3 on the brief's reference)
   rows). Dispositions of the 40 points (by script, from the disposition cells): CONFIRMED only 5 (A10-AP-09, -10, -11, -22, -25);
   CONFIRMED; EXTENDED 14 (13 in parts AE, AS, AL and part AX's A10-AP-24); CONFIRMED; NARROWED 5 (A10-AP-07, -15, -33, -37 and part
   AX's A10-AP-26); CONFIRMED with both EXTENDED and NARROWED 2 (A10-AP-14, -23); SPLIT 9 (seven "CONFIRMED; SPLIT" rows, A10-AP-16,
-  -17, -19, -27, -32, -34, -35, and part AX's A10-AP-04 and A10-AP-40, the latter with P5-S088's "(lock; ordered)" reading REJECTED);
-  "CONFIRMED as fact; NOT CONFIRMED as a difference" 5, on points that are interpretations by design (A10-AP-21 AS-23, A10-AP-28
-  AL-14, A10-AP-29 AL-15, A10-AP-36 AL-19, A10-AP-39 AL-18; AUDIT 13, closing note). 5 + 14 + 5 + 2 + 9 + 5 = 40. The 24 UNKNOWN items: AE's
-  five CONFIRMED (A10-U-05 also NARROWED: the second release's effect is code-established, only its occurrence UNKNOWN); the other
-  19 "UNKNOWN / NOT ESTABLISHED" or "covered by" their part's UNKNOWN record (AS-14, AL-10, AX-03). Every one stays UNKNOWN / NOT
-  ESTABLISHED (section 2.3: "Each is runtime or history that no surviving evidence settles").
+  -17, -19, -27, -32, -34, -35, and part AX's A10-AP-04 and A10-AP-40, the latter with P5-S088's "(lock; ordered)" reading
+  REJECTED); "CONFIRMED as fact; NOT CONFIRMED as a difference" 5, on points that are interpretations by design (A10-AP-21 AS-23,
+  A10-AP-28 AL-14, A10-AP-29 AL-15, A10-AP-36 AL-19, A10-AP-39 AL-18; AUDIT 13, closing note). 5 + 14 + 5 + 2 + 9 + 5 = 40. The 24
+  UNKNOWN items: AE's five CONFIRMED (A10-U-05 also NARROWED: the second release's effect is code-established, only its occurrence
+  UNKNOWN); the other 19 "UNKNOWN / NOT ESTABLISHED" or "covered by" their part's UNKNOWN record (AS-14, AL-10, AX-03). Every one
+  stays UNKNOWN / NOT ESTABLISHED (section 2.3: "Each is runtime or history that no surviving evidence settles").
 - AUDIT section 13 lists three STUDY corrections for a later STUDY revision: P2-S066 (completion: the ORDER PLACED body, AS-11),
   P5-S088 (reading rejected: "(lock; ordered)", AX-06 (6)) and A10-U-24 with P5-S077 (precision: R1's OrderStatusChanged at graceful
   shutdown runs off the poll thread, AX-03 point (6)); "None changes a result of this AUDIT"; whether and when a STUDY revision takes
@@ -135,10 +136,11 @@ C6. EARLIER TOPICS' RECORDS AND THE INHERITED ITEMS — PASS
   sections are byte-identical. Open Issues Register: line 5 (the 64th to 71st versions appended) and the A10 section appended (new
   lines 5907 to 6571); the A01 to A09 entries are byte-identical. Decision Register: line 5 (the 30th to 32nd versions appended) and
   D-48, D-49 and D-50 appended (new lines 667 to 708); D-01 to D-47 are byte-identical. Topic Completion Register (not required by
-  the brief; checked): line 5 (the 114th to 124th versions appended), the A10 entry added (lines 179 to 197) and the "Topics not
-  yet opened" line changed from "A10 to A17, ..." to "A11 to A17, ..."; no other entry changed. Version counts at 0899107 (script):
-  Audit Findings Register 67, Open Issues Register 71, Topic Completion Register 124, Decision Register 32. No other repository file
-  outside the A10 topic folder changed between 62d3e5e and 0899107 (git diff --stat: the four registers and the nine A10 files).
+  the brief; checked): line 5 (the 114th to 124th versions appended), the A10 entry added (lines 179 to 197) and the "Topics not yet
+  opened" line changed from "A10 to A17, ..." (at 62d3e5e) to "A11 to A17, ..." (at 0899107); no other entry changed. Version counts
+  at 0899107 (script): Audit Findings Register 67, Open Issues Register 71, Topic Completion Register 124, Decision Register 32. No
+  other repository file outside the A10 topic folder changed between 62d3e5e and 0899107 (git diff --stat: the four registers and
+  the nine A10 files).
 - So every earlier item keeps its ID, owner, classification, treatment and status (D-48 (1)). The 140 inherited items (AUDIT 2.4,
   by script c6_inh.py): 140 rows, 140 distinct IDs; by owner A01 7, A02 9, A03 10, A04 40, A05 12, A06 12, A07 7, A08 4, A09 39 (as
   D-48 (1) and the Topic Completion Register's Scope); by disposition 112 record, 22 pointer, 6 inline (AE 36/0/1, AS 36/5/2, AL
@@ -176,7 +178,7 @@ C8. TOPIC COMPLETION REGISTER ENTRY A10, AND STALE WORDING — PASS on the facts
   raised with Rama": the A10 STUDY holds no questions for Rama (it has no draft-question section; its section 1.8 maps the
   direction's questions to the STUDY sections that answer them), and the twelve questions raised are the AUDIT's, so the sentence is
   accurate but may be read as implying open STUDY questions (the kind of field A09's step 10 corrected, A09 record, revision history,
-  M-01); (d) "RECONCILED TOPIC RECORD: Not started (step 10)." (current at 0899107; to change with the package).
+  M-01); (d) the RECONCILED TOPIC RECORD field reads "Not started (step 10)." (current at 0899107; to change with the package).
 - Open Issues Register A10 entries (Status, Next action, Resolution; script search for stale markers such as "not yet", "continues",
   "later batch", "to be raised"): no stale wording found. Every Next action reads "None in the intent discussion; ... carried into the
   RECONCILED TOPIC RECORD (step 10) as unresolved ..."; A10-01 adds "The KNOWN DEFECT reading is taken up again in the RECONCILED

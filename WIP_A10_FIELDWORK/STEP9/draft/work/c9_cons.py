@@ -16,8 +16,15 @@ def cons(txt):
     src=txt[i+len("Phase 2 consideration ("):j]
     k=j+4
     # consideration ends at '"' followed by space+capital or end, take up to the first '." ' or '"' before ' In ' etc: use the closing quote that is followed by ' ' and an uppercase letter or end of string
-    m=re.compile(r'"(?= [A-Z(]|$|\))').search(txt,k)
-    return src, txt[k:m.start()]
+    # nesting-aware close (fixed 10-Dec-2026 at the self-check: an inner quote followed by ")" ended two texts early)
+    depth=0
+    for j in range(k,len(txt)):
+        if txt[j]!='"': continue
+        prev=txt[j-1]
+        if prev in " (\u2014[": depth+=1
+        elif depth>0: depth-=1
+        else: return src, txt[k:j]
+    return src, txt[k:]
 out={}
 diffs=0
 for rid,(ln,title,txt) in bul.items():

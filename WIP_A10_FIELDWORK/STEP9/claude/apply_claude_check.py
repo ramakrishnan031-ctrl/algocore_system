@@ -39,5 +39,8 @@ rep("(1) the Topic Completion Register's entry A10 (step-9 results, C8 and point
 anchor="- **The method deviation from D-48** (AUDIT 15.3, point 5; D-50):"
 rep(anchor,
  "- **AE-16's condition (c), worded two ways in the AUDIT** (found at check): AE-16's result field says that on the second reading \"(c) fails\" (AUDIT line 890), while CD-5 of Claude's independent check (AUDIT 15.2), which governs, says that (c) \"is not established on the reading that it means delays before `place()`\" (AUDIT line 2377); this record follows CD-5 (section 10; section 22.1, point P2). On neither wording is a KNOWN DEFECT given on that reading. A records point for a later AUDIT revision, if any.\n"+anchor)
+# CC-10 section 14 pointer to P3's evidence
+rep("Whether the four texts are the answer sheets' wording cannot be settled from the committed files (the sheets are not kept, D-17).",
+ "Whether the four texts are the answer sheets' wording cannot be settled from the committed files (the sheets are not kept, D-17); Claude's own batch-1 and batch-2 sheets show that they are (section 22.1, P3).")
 open(OUT,'w',encoding='utf-8').write(s)
 print('ok', s.count('\n')+1)

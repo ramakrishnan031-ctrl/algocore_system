@@ -39,3 +39,15 @@ def blocks():
             cur=None
         if m: cur=m.group(1); start=i
     return out
+
+def oir_entries():
+    """Open Issues Register A10 entries: id -> dict(field -> (line, text)), plus '_head' -> (line, heading)."""
+    O = lines('OIR'); out = {}; cur=None
+    for i,l in enumerate(O,1):
+        m = re.match(r'### (A10-\d+) — ', l)
+        if m: cur=m.group(1); out[cur]={'_head':(i,l)}; continue
+        if l.startswith('## ') or (l.startswith('### ') and not m): cur=None
+        if cur and l.startswith('| ') and not l.startswith('| Field') and not l.startswith('|---'):
+            k = l[2:].split(' | ',1)
+            if len(k)==2: out[cur][k[0].strip()]=(i, k[1].rstrip(' |'))
+    return out

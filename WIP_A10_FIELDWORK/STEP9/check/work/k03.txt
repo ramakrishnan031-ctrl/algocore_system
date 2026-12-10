@@ -1,0 +1,13 @@
+K-03. Section 11, the FACT paragraph after the introduction (draft line 332).
+  Draft: "for 38 of the 40 ISSUE records the result as AUDIT 11 heads it is the opening of the record's own result field. The
+  two exceptions are AE-16 and AE-36: ..."
+  Corrected: "for 38 of the 40 ISSUE records the result as AUDIT 11 heads it agrees with the opening of the record's own result
+  field (for 36 word for word; for AS-08 and AL-04, AUDIT 11 gives the same result and KNOWN DEFECT disposition in a shorter
+  form: AS-08's field reads "(Claude's independent check, revised after ChatGPT's step-7 review, CD-7)" where AUDIT 11 reads
+  "(CD-7)", AUDIT line 1283, and AL-04's field opens "ISSUE. Part (i): KNOWN DEFECT considered and not given at Claude's
+  independent check (CD-10)", AUDIT line 1718). The two exceptions are AE-16 and AE-36: ..." (rest unchanged).
+  Source: AUDIT 11.2 (line 2265) and 11.3 (line 2284) against the result fields of AS-08 (line 1283) and AL-04 (line 1718),
+  compared by the checker's script (work/res38.py): 36 of 40 headings are word-for-word openings, not 38. The draft's
+  "is the opening" was miscounted for AS-08 and AL-04; the substance (same result word, labels and KNOWN DEFECT disposition)
+  holds, so the 38 and the two named exceptions stand.
+  Changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID.

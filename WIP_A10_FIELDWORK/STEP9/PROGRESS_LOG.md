@@ -19,3 +19,4 @@
 10-Dec-2026 22:06 IST Claude: drafter hand-back received (record 780 lines; step-9 file 391 lines); checker brief written
 10-Dec-2026 22:06 IST checker skeleton (HEAD verified 0899107697e614d3838b1e6ec6f341b0ef15ebbb; draft copied unchanged to STEP9/check/; report skeleton created)
 10-Dec-2026 22:12 IST checker: header and sections 1 to 8 (Part A) checked; K-01, K-02 applied in STEP9/check/ record
+10-Dec-2026 22:15 IST checker: Part B (sections 9 to 15) checked by script and reading; K-03 applied

@@ -6,3 +6,5 @@
 - AE-16 and AE-36 headlines in 11.1 contain "(latent; ...)" while sec 14 and CD-11 say no severity word.
 - Avoid writing "AGREED in part" anywhere (brief).
 - Run python with -I -B (no __pycache__; scanner fails on .pyc).
+- Step 9 checks C1-C10 written (21:20 IST). D1 = OIR question wording (A10-03/04/06/07); D2 = AL-M02 not in registers. R1-R8 points.
+- NEXT: the record, section by section. Generate verbatim lists (considerations, questions, IDs) by script from registers.

@@ -6,7 +6,7 @@ the AUDIT and its intent-sources file at c1785df, the Audit Findings Register at
 Completion Register at 60550d9, the Decision Register at c1785df (each file's last commit, read with git show 0899107:<path>). No
 legacy file was opened; no endpoint was contacted; no new finding is made; nothing is fixed. For the checking helper and Claude:
 every check below is re-runnable from the scripts in STEP9/draft/work/ (working material, not kept: D-17).
-STATUS: IN PROGRESS (checks C1 to C10 done; discrepancies and points list continues)
+STATUS: CHECKS C1 TO C10 DONE; the DRAFTER'S SELF-CHECK follows the record's draft
 
 C1. AUDIT RESULT RECORDS AND THE AUDIT FINDINGS REGISTER — PASS (points R1 and R2 recorded below)
 - Record blocks (AUDIT sections 5.3, 6.3, 7.3, 8.3; "##### XX-nn" headings, by script c1_audit.py): 46 = 40 ISSUE + 5 UNKNOWN /
@@ -199,8 +199,8 @@ C9. THE FUTURE-SYSTEM CONSIDERATIONS — PASS
   paragraph (batch 2: 'marked "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only."'; batch 3: the same marking): a
   difference of placement, not of text (no discrepancy).
 - Carry-forward wording by batch, as recorded: batch 1, "carried forward, not approved" with Rama's words "I do NOT approve any of
-  these suggestions as a V2 requirement, design decision, architecture, or implementation instruction now." (no "CARRIED FORWARD -
-  NOT APPROVED" marking recorded for batch 1); batches 2 and 3, ChatGPT's recommendation accepted by Rama, marked "CARRIED FORWARD -
+  these suggestions as a V2 requirement, design decision, architecture, or implementation instruction now." (no "CARRIED FORWARD —
+  NOT APPROVED" marking recorded for batch 1); batches 2 and 3, ChatGPT's recommendation accepted by Rama, marked "CARRIED FORWARD —
   NOT APPROVED; Phase 2 consideration only."; batches 4 to 8 and A10-41, finalised by steps 1 to 4 of Rama's process, accepted for
   carry-forward, marked "CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only." (25 parentheses carry the marking: the 24
   findings of batches 4 to 8 and A10-41). No register text calls a consideration a requirement or approved; the record quotes each
@@ -225,11 +225,90 @@ C10. OPEN POINTS INSIDE THE AUDIT — PASS (all resolved in the AUDIT), with DIS
 - Section 12 (the AUDIT's evidence index) still reads "to be computed at commit" in its SHA-256 column for all eight files (lines
   2312 to 2319) (POINT R7; the record's section 24 gives the hashes at 0899107).
 
-DISCREPANCIES AND POINTS
-STATUS: IN PROGRESS
+DISCREPANCIES AND POINTS (nothing fixed here; Claude decides how each is handled: a separate reviewed register change, or a
+point in the record)
+
+DISCREPANCIES
+- D1. The intent-question wording quoted in four Open Issues Register entries differs from the AUDIT's committed wording, while
+  each entry attributes the quoted text to the AUDIT (C4). The answers (OPEN) are unaffected.
+  (a) A10-03 (OIR line 5993): '(a) intent (the AUDIT's question Q4, section 11.1): "Was a trade record meant to exist for an R:R
+      refusal too, as for every other refusal?"'. AUDIT 5.8 and 11.1 (lines 984 and 2252), Q4 (AE-11): "... Was a trade record
+      meant to exist for a reward-to-risk refusal too?"
+  (b) A10-04 (OIR line 6008): "the AUDIT's question Q3 (section 11.1), presented as two answer fields, its question and source
+      wording unchanged: (a) order behaviour: "When the system could not obtain a current price, was the order meant to proceed
+      without the slippage check, or should the order have been stopped until the check could be completed?"; (b) operator
+      visibility: "When the slippage check could not be completed, was the operator meant to be notified that the check had been
+      skipped?"". AUDIT 5.8 and 11.1 (lines 983 and 2251), Q3 (AE-06): "... Was the order meant to go ahead without the check in
+      that case, and should a skipped check have been visible to you?"
+  (c) A10-06 (OIR line 6038): '(a) intent (the AUDIT's question Q2, section 11.1): "The early build note said the order step should
+      refuse an order with a zero quantity, a zero or negative price, or an unknown intent before writing anything. Was that early
+      check still wanted?"'. AUDIT 5.8 and 11.1 (lines 982 and 2250), Q2 (AE-05): "An early build note for the order placer said it
+      should refuse an order with a zero quantity, a zero or negative price, or an unknown intent before writing anything. The
+      final system writes the trade record first and leaves the checking to the broker connection. Was the early check still
+      wanted?"
+  (d) A10-07 (OIR line 6053): "presented as two answer fields, its question and source wording unchanged: (a) trade record: "Was
+      the trade record meant to show the price actually sent?"; (b) stop, target and size: "Were the stop, target or size meant to
+      follow the new price, or stay as calculated at the signal?"". AUDIT 5.8 and 11.1 (lines 981 and 2249), Q1 (AE-03): "... Was
+      the trade record meant to show the price actually sent, and were the stop, target or size meant to follow the new price, or
+      stay as calculated at the signal?" (a split of one sentence; words otherwise unchanged).
+  Whether the four quoted texts are the answer sheets' plain-English wording cannot be settled from the committed files (the
+  sheets are not kept, D-17). The record quotes the AUDIT's wording (record section 14) and states the register's wording beside it
+  (record section 19).
+- D2. AL-M02 (CD-13): the AUDIT says it is "to be surfaced at step 8 for Rama's awareness, not as a new history question and not
+  re-asking A09-07" and "carried into the A10 RECONCILED TOPIC RECORD" (AUDIT 10, last bullet, line 2221; 15.2, CD-13, line 2385;
+  15.3, point 3, line 2402: "carried as a handoff to A03 and A09 for step 8 (Rama's awareness)"). No text of the A10 sections of the
+  Audit Findings Register or the Open Issues Register, or of the Topic Completion Register's A10 entry beyond its account of the
+  step-7 finding M-03, mentions AL-M02, AL-12, A03 P-07 or P-17, A09 RE-11 or RE-28 or A09-07 (script search), so no committed
+  record shows that it was surfaced at step 8. Whether an answer sheet carried it cannot be settled from the committed files. The
+  record carries the handoff (record section 15.2) and puts its surfacing to Rama with the package (record section 22.1).
+
+POINTS
+- R1. Two disposition-table cells omit a severity word that the record's result field carries: A10-AP-01's record column "AE-01
+  (ISSUE, with MATCH parts)" (AUDIT 2.2, line 105; 5.2.1, line 610) against AE-01's result field "ISSUE (minor), with MATCH parts"
+  (line 682; also 11.1 and the "minor" list of section 14); A10-AP-12's "AE-11 (ISSUE, with MATCH parts)" (lines 116, 619) against
+  AE-11's "ISSUE, with MATCH parts and latent parts" (line 824; section 14's "latent" list). The result word (ISSUE) and every count
+  are the same; the record follows the result fields. A records point for a later AUDIT revision, if any.
+- R2. AE-16 and AE-36: "latent" (the brief's and ChatGPT's point; carried to record section 22.1 for Rama). AE-16: title (line 882)
+  "(latent; with MATCH parts; KNOWN DEFECT contested, not given)" and result field (line 890) "ISSUE (latent), with MATCH parts".
+  AE-36: title (line 898) "(latent; proposed ISSUE)" and result field, headed "Result and classification (proposed at check)" (line
+  904), "ISSUE (latent)". Against: the severity fields (lines 892, 905) "no severity word (Claude's independent check, CD-11 ...)";
+  CD-11 (line 2383) "a delay is not a kind that the definition of "latent" lists (section 1.6); both records carry no severity word,
+  their occurrence UNKNOWN / NOT ESTABLISHED", count effect '"latent" 23 to 21'; section 14's severity table (line 2353) "AE-16 and
+  AE-36 carry no severity word since Claude's independent check, CD-11", latent total 21; section 11.1 (lines 2244, 2245) gives
+  "ISSUE, with MATCH parts (no severity word ...)" and "ISSUE (no severity word ...)" in the result position while repeating each
+  title with "latent". Two further facts the brief and the register's A10 header did not name: AE-36's title also carries "latent"
+  (the register's header, line 1771, says "their result fields, and AE-16's title, say "latent""; the register's own AE-36 Finding
+  cell quotes the title with "(latent; proposed ISSUE)"), and AE-36's title, result-field heading and section 5.6 (line 961,
+  "proposed ISSUE (latent)") still say "proposed", while CD-6 made it a counted ISSUE (section 14). The Audit Findings Register
+  quotes both records as committed and keeps the difference "for the RECONCILED TOPIC RECORD" (line 1771). Not resolved here; no
+  severity chosen.
+- R3. The drafter's brief names "Appendix A (the A10-AP points and their dispositions)" for check C5; the A10 AUDIT has no Appendix
+  (C5). Sections 2.2 and 5.2.1 to 8.2.1 were used.
+- R4. Topic Completion Register entry A10: four fields due for the package-submission update (C8 (a) to (d)).
+- R5. AUDIT section 13's three STUDY corrections and section 15.3, point 7: no STUDY revision exists and no register records a
+  decision on whether or when one takes them; the record applies them as "[refined: ...]" notes in Part A, the STUDY staying as
+  committed (as the A09 record did for its AUDIT's section 17).
+- R6. The Audit Findings Register's A10 Source and Entries lines ("not approved by Rama"; "45, proposed") and the Open Issues
+  Register's A10 Source line ("not approved by Rama") are current for the DRAFT package and fall to the approval-time update, as the
+  A09 section's did (D-47).
+- R7. The AUDIT's own section 12 gives "to be computed at commit" for every SHA-256 (lines 2312 to 2319), and the AUDIT's and the
+  STUDY's Status lines still read "for ChatGPT's review" and "submitted for ChatGPT's step-5 re-review" (AUDIT line 3; STUDY line
+  3), while the Topic Completion Register records both passes. Committed text, carried as it stands; the record's section 24 gives
+  the hashes; any change is approval-time maintenance (Document 07, section 6).
+- R8. Not settled from the committed files (Part D carries them): whether AL-M02 was surfaced on any answer sheet (D2); whether the
+  register's question wordings (D1) are the answer sheets'; every runtime fact (AE-15, AS-14, AL-10, AX-03); the condition (c)
+  readings that turn on the broker's API documentation or status vocabulary (AL-04 (i), CD-10; AS-09 (ii), AS-15), A04's subject.
+STATUS: DONE (as at the end of the checks; the record's preparation may add points, listed under ADDENDUM below)
 
 LIMITS
-STATUS: IN PROGRESS
+- The checks read the committed text at 0899107 only; they re-judge no finding, result, severity word, latent label,
+  classification, KNOWN DEFECT disposition or treatment, and they settle nothing that only legacy code or runtime evidence could
+  settle (no legacy file was opened). Working files named in the registers (answer sheets, answers files, read-backs, ChatGPT's
+  reviews) are not kept (D-17) and were not available; where a check turns on them, it is listed as not settled (R8).
+- STEP9/inputs (ChatGPT's steps 9 and 10 instructions, the method note and ChatGPT's method review) were read as context for C1 and
+  C8 only; they are not project sources and are not cited in the record.
+- The A11-onward handoffs can only be checked when those topics are audited.
+STATUS: DONE
 
 DRAFTER'S SELF-CHECK
 STATUS: IN PROGRESS

@@ -1,0 +1,6 @@
+K-08. Section 9, bullet "The AE-16 and AE-36 severity wording" (draft line 272), and section 22.1, P1, "Evidence, position 1" (draft line 696).
+  Draft (both places): "AE-36's title ends "(latent; proposed ISSUE)" (AUDIT line 898)"
+  Corrected (both places): "AE-36's title, before its two markers (added at check; POINT FOR CLAUDE), ends "(latent; proposed ISSUE)" (AUDIT line 898)"
+  Source: AUDIT 5.3, heading of AE-36 (line 898), which continues after "(latent; proposed ISSUE)" with "(added at check: AE-M01) (POINT FOR CLAUDE, resolved at Claude's independent check, section 15.2: whether it becomes a record, its classification and whether its draft question goes to Rama with Q5)"; the Audit Findings Register's finding cell for AE-36 carries the same markers. (AE-16's title, line 882, does end as the record says.)
+  Kind: wrong (description of committed text).
+  Effect: changes no result, classification, severity word, latent label, KNOWN DEFECT disposition, treatment, status, count or ID; both positions of P1 and its options are unchanged.

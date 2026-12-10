@@ -140,7 +140,7 @@ OPEN FOR RAMA. Rama's answers and treatment choices are recorded in Part C and a
 
 ## 23. Closure position
 
-A10 is IN PROGRESS at commit `0899107` (Topic Completion Register, entry A10, Status); nothing in the topic package is approved ("Approval: None yet.", Topic Completion Register, entry A10). This record is a DRAFT for ChatGPT's package review (Document 04, section 4, step 12); for A09, the Topic Completion Register recorded UNDER REVIEW from the submission of its package (A09 RECONCILED TOPIC RECORD, section 23). A11 may start only after the A10 package has been reviewed by ChatGPT and approved by Rama (D-23; Document 04, section 12).
+A10 is IN PROGRESS at commit `0899107` (Topic Completion Register, entry A10, Status); nothing in the topic package is approved (Topic Completion Register, entry A10, Approval: "None yet."). This record is a DRAFT for ChatGPT's package review (Document 04, section 4, step 12); for A09, the Topic Completion Register recorded UNDER REVIEW from the submission of its package (A09 RECONCILED TOPIC RECORD, section 23). A11 may start only after the A10 package has been reviewed by ChatGPT and approved by Rama (D-23; Document 04, section 12).
 
 Document 04, section 11 (before closure):
 
@@ -160,7 +160,7 @@ Document 05, section 11.2 (closing with unresolved issues; D-24), as it applies 
 
 ## 24. Evidence index
 
-The topic folder is `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/`. The evidence files substantiate the STUDY and the AUDIT; they are not competing narratives (Document 07, section 5). SHA-256 hashes of the files as committed at `0899107`, each computed by `git -C /home/claude/algocore_system show 0899107:<path> | sha256sum`; the six STUDY evidence files' hashes equal those in STUDY 13 (checked by script for this record). This record cannot carry its own hash.
+The topic folder is `doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/`. The evidence files substantiate the STUDY and the AUDIT; they are not competing narratives (Document 07, section 5). SHA-256 hashes of the files as committed at `0899107`, each computed in the repository by `git show 0899107:<path> | sha256sum`; the six STUDY evidence files' hashes equal those in STUDY 13 (checked by script for this record). This record cannot carry its own hash.
 
 | File | Content last changed (first committed) | SHA-256 (at `0899107`) | Lines | What it holds |
 |---|---|---|---:|---|

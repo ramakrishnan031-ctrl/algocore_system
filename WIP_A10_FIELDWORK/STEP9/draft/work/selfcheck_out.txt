@@ -1,0 +1,167 @@
+======================================================================
+QUOTATIONS: RECORD /home/claude/a10_fieldwork/STEP9/draft/A10_RECONCILED_TOPIC_RECORD_2026-12-10.md
+   FAIL : 4
+   OK in cited source (level 0) : 387
+   OK in cited source (level 1) : 1
+   found, but not in a source cited on the line : 16
+  total quotations: 408
+  lines with an odd number of double quotes: [581, 584]
+  FAIL line 19: 'AUDIT 5.3, AE-01'
+  FAIL line 19: 'A10-nn'
+  FAIL line 544: 'A10 batch N, item M, T3: treatment OPEN (Open Issues Register A10-nn)'
+  FAIL line 743: 'Approval: None yet.'
+  UNCITED line 14: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT', 'DOC07', 'STUDY']
+  UNCITED line 19: 'STUDY 3.4' found in ['OTHER']; cited on line: ['AUDIT', 'INV', 'IS', 'OIR', 'P1', 'P2', 'P3', 'P5', 'STUDY']
+  UNCITED line 19: 'P5-Snnn' found in ['PRIOR']; cited on line: ['AUDIT', 'INV', 'IS', 'OIR', 'P1', 'P2', 'P3', 'P5', 'STUDY']
+  UNCITED line 19: 'IS-", "IC-' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT', 'INV', 'IS', 'OIR', 'P1', 'P2', 'P3', 'P5', 'STUDY']
+  UNCITED line 19: 'batch n' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT', 'INV', 'IS', 'OIR', 'P1', 'P2', 'P3', 'P5', 'STUDY']
+  UNCITED line 51: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT', 'STUDY']
+  UNCITED line 74: 'off" (committed "shadow' found in ['OTHER']; cited on line: ['AUDIT', 'IS', 'P1']
+  UNCITED line 88: 'CO_PLUS_TGT" selects the CO protocol, "LIMIT_TRIPLE' found in ['STUDY']; cited on line: ['AUDIT', 'P2']
+  UNCITED line 165: 'CONFIRMED; EXTENDED; NARROWED' found in ['A09REC']; cited on line: ['AUDIT']
+  UNCITED line 165: 'CONFIRMED; NARROWED; EXTENDED' found in ['A09REC']; cited on line: ['AUDIT']
+  UNCITED line 165: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT']
+  UNCITED line 264: 'minor" (whole record or a part) | "latent' found in ['AUDIT']; cited on line: []
+  UNCITED line 513: 'Every ISSUE treatment is T3 — leave the treatment OPEN." and "T3 is intentional: the treatment remains OPEN and must stay visible in the Open Issues Register fo' found in ['AFR']; cited on line: ['AUDIT', 'OIR']
+  UNCITED line 518: 'There are no AUDIT intent questions in Batch 6. No intent answer is required.' found in ['AFR']; cited on line: ['AUDIT', 'OIR']
+  UNCITED line 521: 'Raised with Rama' found in ['A09REC', 'AFR', 'DOC10', 'DR', 'OIR', 'OTHER', 'TCR']; cited on line: ['AUDIT']
+  UNCITED line 733: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: ['AUDIT', 'P2', 'P5', 'STUDY']
+======================================================================
+QUOTATIONS: STEP9 /home/claude/a10_fieldwork/STEP9/draft/A10_STEP9_RECONCILIATION_RESULTS_2026-12-10.txt
+   FAIL : 27
+   OK in cited source (level 0) : 57
+   found, but not in a source cited on the line : 42
+  total quotations: 126
+  lines with an odd number of double quotes: [17, 18, 36, 38, 58, 59, 62, 64, 67, 68, 69, 71, 72, 73, 75, 78, 82, 83, 85, 86, 102, 103, 138, 139, 158, 159, 167, 168, 171, 172, 175, 176, 181, 184, 185, 187, 194, 195, 201, 204, 210, 211, 218, 219, 234, 236, 237, 238, 239, 240, 241, 242, 243, 248, 251, 253, 257, 258, 266, 267, 275, 277]
+  FAIL line 12: '##### XX-nn'
+  FAIL line 32: '(AUDIT line N)'
+  FAIL line 37: '; AE-15, AS-14, AL-10 and AX-03 read '
+  FAIL line 41: 'if accurate for that specific row'
+  FAIL line 42: 'Version B'
+  FAIL line 47: 'A10 batch N, item M, T3: treatment OPEN (Open Issues Register A10-nn)'
+  FAIL line 63: ' for all 41; A10-28 adds '
+  FAIL line 63: '; A10-01 adds '
+  FAIL line 70: '; Open Issues Register A10-28, Status (line 6374): '
+  FAIL line 76: '; Resolution quotes Rama: '
+  FAIL line 77: '; Next action (line 5969): '
+  FAIL line 83: '; AE-36: '
+  FAIL line 83: '; AX-01: '
+  FAIL line 83: '; AL-08: '
+  FAIL line 179: 'RECONCILED TOPIC RECORD: Not started (step 10).'
+  FAIL line 182: '; A10-01 adds '
+  FAIL line 183: ' The Discussion note ends '
+  FAIL line 186: '; Entries: '
+  FAIL line 186: "); the A09 section's corresponding lines were brought to "
+  FAIL line 203: " marking recorded for batch 1); batches 2 and 3, ChatGPT's recommendation accepted by Rama, marked "
+  FAIL line 219: ' (record section 22.1). (2) AL-04 (i) - '
+  FAIL line 235: "'. AUDIT 5.8 and 11.1 (lines 984 and 2252), Q4 (AE-11): "
+  FAIL line 245: "'. AUDIT 5.8 and 11.1 (lines 982 and 2250), Q2 (AE-05): "
+  FAIL line 267: " (AUDIT 2.2, line 105; 5.2.1, line 610) against AE-01's result field "
+  FAIL line 276: ", count effect '"
+  FAIL line 276: " 23 to 21'; section 14's severity table (line 2353) "
+  FAIL line 285: 'Appendix A (the A10-AP points and their dispositions)'
+  UNCITED line 16: 'Result and classification (proposed at check)' found in ['AUDIT']; cited on line: []
+  UNCITED line 16: 'ISSUE (latent)' found in ['A09REC', 'AFR', 'AUDIT', 'IS', 'OIR', 'OTHER']; cited on line: []
+  UNCITED line 25: '\\|' found in ['A09REC', 'AFR', 'AUDIT', 'DOC02', 'DOC05', 'DOC06', 'DOC07', 'DOC10', 'DR', 'INV', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 25: 'Entries' found in ['A09REC', 'AFR', 'OTHER']; cited on line: []
+  UNCITED line 28: 'OPEN QUESTION' found in ['A09REC', 'AFR', 'AUDIT', 'DOC04', 'DOC05', 'DOC08', 'DR', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 28: 'UNKNOWN / NOT ESTABLISHED (no treatment)' found in ['A09REC', 'AFR', 'AUDIT', 'OIR', 'OTHER']; cited on line: []
+  UNCITED line 29: 'None (UNKNOWN / NOT ESTABLISHED items receive no treatment)' found in ['AFR', 'AUDIT', 'OTHER']; cited on line: []
+  UNCITED line 36: 'Raised with Rama' found in ['A09REC', 'AFR', 'DOC10', 'DR', 'OIR', 'OTHER', 'TCR']; cited on line: ['AUDIT']
+  UNCITED line 44: 'latent' found in ['A09REC', 'AFR', 'AUDIT', 'IS', 'OIR', 'OTHER', 'P2', 'P5', 'STUDY']; cited on line: []
+  UNCITED line 48: 'Raised with Rama' found in ['A09REC', 'AFR', 'DOC10', 'DR', 'OIR', 'OTHER', 'TCR']; cited on line: []
+  UNCITED line 56: 'AUDIT IDs' found in ['A09REC', 'OIR', 'OTHER']; cited on line: ['AUDIT']
+  UNCITED line 61: 'a MATCH with a recorded conflict that has no entry in this register' found in ['AFR']; cited on line: []
+  UNCITED line 112: 'Appendix A' found in ['A09REC', 'AFR', 'DR', 'OIR', 'OTHER', 'TCR']; cited on line: ['AUDIT', 'STUDY']
+  UNCITED line 112: 'Appendix' found in ['A09REC', 'AFR', 'DR', 'OIR', 'OTHER', 'TCR']; cited on line: ['AUDIT', 'STUDY']
+  UNCITED line 122: 'covered by' found in ['A09REC', 'AFR', 'OIR', 'OTHER', 'P3', 'P5', 'STUDY']; cited on line: ['AUDIT']
+  UNCITED line 123: 'Each is runtime or history that no surviving evidence settles' found in ['AUDIT', 'OTHER']; cited on line: []
+  UNCITED line 129: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: []
+  UNCITED line 139: ' line changed from ' found in ['OTHER']; cited on line: []
+  UNCITED line 139: ' to ' found in ['A09REC', 'AFR', 'AUDIT', 'DOC01', 'DOC02', 'DOC03', 'DOC04', 'DOC05', 'DOC06', 'DOC07', 'DOC08', 'DOC09', 'DOC10', 'DR', 'INV', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 146: '(Lnnn)' found in ['OTHER']; cited on line: ['AUDIT']
+  UNCITED line 153: 'within A10' found in ['AUDIT', 'OTHER', 'P1']; cited on line: []
+  UNCITED line 174: "The AUDIT's questions are raised with Rama in the issue discussion (step 8)." found in ['TCR']; cited on line: ['AUDIT']
+  UNCITED line 175: 'Issues raised with Rama' found in ['DOC04', 'DOC10', 'OTHER', 'TCR']; cited on line: ['STUDY']
+  UNCITED line 181: 'later batch' found in ['AFR', 'OIR']; cited on line: []
+  UNCITED line 181: 'to be raised' found in ['OIR', 'OTHER', 'TCR']; cited on line: []
+  UNCITED line 186: '; ' found in ['A09REC', 'AFR', 'AUDIT', 'DOC01', 'DOC02', 'DOC03', 'DOC04', 'DOC05', 'DOC06', 'DOC07', 'DOC08', 'DOC09', 'DOC10', 'DR', 'INV', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 188: "Not yet raised (A10's issue discussion continues)" found in ['AFR']; cited on line: []
+  UNCITED line 202: ' (no ' found in ['A09REC', 'AFR', 'AUDIT', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 205: 'CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only.' found in ['AFR', 'OIR']; cited on line: []
+  UNCITED line 210: 'POINT FOR CLAUDE' found in ['AFR', 'AUDIT', 'IS']; cited on line: []
+  UNCITED line 210: '(CONFLICT, ...)' found in ['AUDIT', 'IS']; cited on line: []
+  UNCITED line 211: '; ' found in ['A09REC', 'AFR', 'AUDIT', 'DOC01', 'DOC02', 'DOC03', 'DOC04', 'DOC05', 'DOC06', 'DOC07', 'DOC08', 'DOC09', 'DOC10', 'DR', 'INV', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY', 'TCR']; cited on line: []
+  UNCITED line 250: '; (b) stop, target and size: ' found in ['OIR']; cited on line: []
+  UNCITED line 259: "carried as a handoff to A03 and A09 for step 8 (Rama's awareness)" found in ['AUDIT']; cited on line: []
+  UNCITED line 272: '(latent; with MATCH parts; KNOWN DEFECT contested, not given)' found in ['AFR', 'AUDIT']; cited on line: []
+  UNCITED line 272: 'ISSUE (latent), with MATCH parts' found in ['A09REC', 'AFR', 'AUDIT', 'OIR', 'OTHER']; cited on line: []
+  UNCITED line 278: 'ISSUE, with MATCH parts (no severity word ...)' found in ['AUDIT']; cited on line: []
+  UNCITED line 278: 'ISSUE (no severity word ...)' found in ['AUDIT', 'OTHER']; cited on line: []
+  UNCITED line 280: 'their result fields, and AE-16\'s title, say "latent"' found in ['AFR']; cited on line: ['AUDIT']
+  UNCITED line 283: 'for the RECONCILED TOPIC RECORD' found in ['AFR', 'OTHER']; cited on line: []
+  UNCITED line 289: '[refined: ...]' found in ['A09REC', 'OTHER']; cited on line: ['STUDY']
+  UNCITED line 292: 'not approved by Rama' found in ['AFR', 'AUDIT', 'INV', 'IS', 'OIR', 'OTHER', 'P1', 'P2', 'P3', 'P5', 'PRIOR', 'STUDY']; cited on line: []
+======================================================================
+IDS: RECORD distinct IDs: 525 occurrences: 1921 not found: 3
+  NOT FOUND: AE-17 (looked in AUDIT record or table row)
+  NOT FOUND: AE-20 (looked in AUDIT record or table row)
+  NOT FOUND: AS-21 (looked in AUDIT record or table row)
+======================================================================
+IDS: STEP9 distinct IDs: 148 occurrences: 404 not found: 3
+  NOT FOUND: AE-17 (looked in AUDIT record or table row)
+  NOT FOUND: AE-20 (looked in AUDIT record or table row)
+  NOT FOUND: AS-21 (looked in AUDIT record or table row)
+======================================================================
+COUNTS (computed from the committed files)
+  ISSUE: 40 {'AE': 16, 'AS': 13, 'AL': 9, 'AX': 2}
+  UNKNOWN / NOT ESTABLISHED: 5 ; other record blocks (not counted): 1
+  MATCH rows: 47 {'AE': 15, 'AS': 15, 'AL': 10, 'AX': 7}
+  IDs: 93 (ISSUE + UNKNOWN + not counted + MATCH)
+  severity words in ISSUE results: minor 12 latent 11
+  AFR A10 finding entries: 45 ; OIR A10 entries: 41 A10-01 to A10-41 ; considerations: 41
+  AUDIT section 14 contains 204: True
+  AUDIT section 14 contains 94: True
+  AUDIT section 14 contains 40: True
+  AUDIT section 14 contains 47: True
+  AUDIT section 14 contains 24: True
+  AUDIT section 14 contains 14: True
+  AUDIT section 14 contains 21: True
+  PRIOR contains 140: True
+  record \b(\d+) ISSUE                                                {'40': 17, '16': 1, '13': 1, '9': 1, '2': 1}  consistent
+  record \b(\d+) UNKNOWN                                              {'24': 7, '19': 1, '5': 6}  CHECK: ['19', '24']
+  record \b(\d+) MATCH                                                {'10': 1, '47': 5}  consistent
+  record \b(\d+) (?:accepted )?considerations                         {'2': 2, '40': 1, '41': 1, '6': 1}  CHECK: ['2', '40', '6']
+  record \b(\d+) IDs                                                  {'32': 1, '94': 4}  CHECK: ['32']
+  record \b(\d+) items\b                                              {'140': 4, '204': 6, '49': 5, '24': 2, '92': 1}
+  record \b(\d+) (?:are |carry |with )?(?:\"?minor\"?)                {}  consistent
+  record \b(\d+) (?:are |carry |with )?(?:\"?latent\"?)               {}  consistent
+  record \b(\d+) entries                                              {'13': 1, '40': 1, '41': 1}
+  record \b(\d+) KNOWN DEFECT                                         {}
+  record \b(\d+) findings                                             {}
+  record section 10 KNOWN DEFECT table rows: 25
+  record section 18.3 table rows: 0
+  record section 20 table rows: 40
+  record section 12 table rows: 0
+  record section 21 table rows: 0
+  record section 19 table rows: 14
+======================================================================
+FORBIDDEN CONTENT AND RULES
+  RECORD: AGREED in part 0; STATUS: IN PROGRESS 0; e-mail address 0; IPv4 address 0; absolute machine path 1; key fingerprint 0; secret-like assignment 0; treatment T1 or T2 8; emoji 0
+    path: /home/claude/algocore_system
+    T1/T2 context: Register, A10 section, "Discussion"). - **The treatment options** put to Rama: "T1, agree with the finding and carry it fo
+    T1/T2 context: t to Rama: "T1, agree with the finding and carry it forward as a Phase 2 input; T2, agree with the finding but do not carr
+    T1/T2 context: 3 for each: "All five treatment decisions are T3 / OPEN. Do not convert them to T1 or T2. Keep all five findings visible i
+    T1/T2 context: each: "All five treatment decisions are T3 / OPEN. Do not convert them to T1 or T2. Keep all five findings visible in the 
+    T1/T2 context: g a future-system consideration does not convert a finding treatment from T3 to T1, does not resolve an AUDIT intent quest
+    T1/T2 context: historical intent is being asserted or inferred."; the answers file first "gave T1 for the four findings, and since his wo
+    T1/T2 context: E findings, so each treatment stays OPEN, with no exception; none was agreed as T1 or T2 (Audit Findings Register, A10 tre
+    T1/T2 context: ings, so each treatment stays OPEN, with no exception; none was agreed as T1 or T2 (Audit Findings Register, A10 treatment
+  STEP9: AGREED in part 0; STATUS: IN PROGRESS 1; e-mail address 0; IPv4 address 0; absolute machine path 0; key fingerprint 0; secret-like assignment 0; treatment T1 or T2 0; emoji 0
+  RECORD capitalised words found in no committed source: ['Best', 'Clause', 'Contexts', 'Cross', 'Fills', 'Forty', 'Mnn', 'Non', 'Snn']
+  RECORD backtick spans of four or more words: 0
+  STEP9 capitalised words found in no committed source: []
+  STEP9 backtick spans of four or more words: 0
+  record: 'CARRIED FORWARD — NOT APPROVED; Phase 2 consideration only' occurrences: 38
+  record: 'provisional' near AS-08 (i): 6
+  record: lines naming AE-16 and 'contested': 16

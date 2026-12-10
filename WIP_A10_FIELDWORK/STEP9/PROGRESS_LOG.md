@@ -7,3 +7,4 @@
 10-Dec-2026 21:21 IST drafter record: reading done; writing header and sections 1-2
 10-Dec-2026 21:22 IST drafter record: header and sections 1-2 written
 10-Dec-2026 21:26 IST drafter record: Part A sections 3 and 4.1-4.3 drafted in work file (not yet assembled)
+10-Dec-2026 21:31 IST drafter record: Part A (sections 3-8) written and assembled

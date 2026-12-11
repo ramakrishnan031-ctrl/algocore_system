@@ -800,7 +800,9 @@ STATUS: DONE
   prepass (ORC L833) but not the monitor's own pass, which the poll loop calls after `reconcile_once` returns
   (ORC L666-667) and start-up calls before the first `reconcile_once` (ORC L435-442); no lock is shared by the fill
   path, the exit retry and the monitor (CG L85; CGM L105; ORC L640). The status predicates are those of P5-S090 and
-  P5-S091. INTERPRETATION: the only cross-path guards are the trades close gate and, after the fact, the M2 detector
+  P5-S091. Adoption's "trade already holds an ACTIVE row" test (CGM L224) and its insert (CGM L234) are two separate
+  store calls under no lock that the placer also takes, so a placement for the same trade between them is not
+  excluded by any A11 guard. INTERPRETATION: the only cross-path guards are the trades close gate and, after the fact, the M2 detector
   of two ACTIVE rows (P5-S061), which stops nothing but raises the soft kill. P7 consolidates the races (D16, E20).
 
 ## 8. Tracking and restart (A3, H31, P5 side)

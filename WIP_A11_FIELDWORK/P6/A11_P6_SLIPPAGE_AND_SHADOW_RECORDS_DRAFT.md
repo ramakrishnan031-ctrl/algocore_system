@@ -759,14 +759,14 @@ STATUS: DONE
 - P6-S101 [FACT] (L1-019, P6 side) How the tracker learns that the EOD square-off completed: (1) in the running process,
   from `EodSquareoffComplete`, which `_fire` publishes at step 6 whatever happened to the eod_squareoff_log write of step 8
   (orders/eod_squareoff.py L459-497 then L512-526; P6-S078); (2) after a restart, only from the presence of the day's
-  eod_squareoff_log row (P6-S099). `_fire` updates the row with `update_eod_squareoff_log_complete` (L463-474), whose
-  `UPDATE ... WHERE fired_date = ?` reports no missing row (core/state_store.py L1370-1400, no row-count check; A03's
-  P-01), and falls back to `insert_eod_squareoff_log` only when that UPDATE raises (orders/eod_squareoff.py L475-497).
+  eod_squareoff_log row (P6-S099). `_fire` updates the row with `update_eod_squareoff_log_complete` (L464-475), whose
+  `UPDATE ... WHERE fired_date = ?` reports no missing row (core/state_store.py L1370-1406, no row-count check; A03's
+  P-01), and falls back to `insert_eod_squareoff_log` only when that UPDATE raises (orders/eod_squareoff.py L476-497).
 - P6-S102 [INTERPRETATION] (L1-019, P6 side) A missing row therefore changes nothing for the tracker in the process that
   fired EOD (the event arrives). After a restart the same day with no row, `_eod_fired` stays False, and the cascade
   tests then rely on `is_market_open` and on the EOD module's restart check: with no row, `_check_restart_recovery` fires
   again when the EOD time has passed, it is a trading day and the market has not closed (orders/eod_squareoff.py
-  L1818-1830, L1887), and that fire publishes the event on the main thread (main.py L3866), after the tracker
+  L1819, L1822, L1825, L1887), and that fire publishes the event on the main thread (main.py L3866), after the tracker
   subscribed (P6-S011), so the flag is set before any other publisher starts; after the close `is_market_open` is False
   and no cascade starts. A window remains only if that recovery fire raises before its step 6 (then no event; cascades
   stay possible until the close). Innings open in memory at the time of the earlier process's stop are lost from memory

@@ -155,16 +155,195 @@ statement; corrected rows are named by row number.
 
 ## B. MISSED items
 
-STATUS: IN PROGRESS
+STATUS: DONE (P7-M01 to P7-M02)
 
-## C. Inherited items and M1 records
+- P7-M01 [FACT; INTERPRETATION; occurrence UNKNOWN / NOT ESTABLISHED] (first placement; LIM's leg handling is A10's, the
+  adapter and the limiter are A04's, the hard kill A13's). Where it fits: P7-S091 row 4, P7-S092 and P7-S118 point 5.
+  **The path.** On the first LIMIT_TRIPLE placement (OP L2896-2908), LIM places the SL (LIM L381-391). LIM catches only
+  BrokerError around the TGT placement (LIM L465-490). An exception of any other class from the TGT leg therefore leaves
+  LIM with the SL live at the broker and reaches OP's generic except at L2909. Two such exceptions are possible:
+  - RateLimitAbortedError, a TradingSystemError and not a BrokerError (core/exceptions.py L284). It comes from the
+    acquire, which sits outside the adapter's try (ZA L622, L638), when `_shutdown_event` (shared with the limiter,
+    main.py L2348) is set while the TGT leg waits for a token (broker/rate_limiter.py L236-244).
+  - The adapter's ValueError for a LIMIT price of 0 or less (ZA L2106-2109, called at ZA L560-562). The TGT is computed
+    with no test (OP L2872-2879; PM L113-116), and LIM's band gate turns such a price into SL-only only when circuit data
+    exists (LIM L319-323, L452-463; PM L335-339).
 
-STATUS: IN PROGRESS
+  Neither is an LTP-validation error (OP L3341-3359). So OP logs CRITICAL, runs `_emergency_market_exit` and fires the
+  hard kill (OP L2921-2945). The live SL has no orders row, because rows are written only after LIM returns (OP L2999,
+  L3025), and it has no fill-map entry. As a result:
+  - the emergency exit's resting-exit cancel reads orders rows only (OP L3831-3840) and misses it;
+  - the kill switch's pre-flatten cancel reads orders rows only (KS L1599-1611) and misses it too;
+  - the closing order is then placed (OP L3926-3947).
+
+  INTERPRETATION: if that SL later triggers after the flatten, it opens a position for which the process has no trade.
+  Whether any A12 check finds a broker order with no local row is A12's and is not established here. The draft has the
+  non-LTP route (P7-S091 row 4) but not this live, unrecorded SL. P2-M04 records the same path on the exit retry.
+  **KNOWN DEFECT rule** (A01 AUDIT 1.6, applied to the resting-exit cancel):
+  - (a) holds: OP L3831-3833 and KS L1599-1601 are the mechanism for resting legs before an emergency flatten;
+  - (b) holds: an SL with no orders row is never selected;
+  - (c) is not established: the case needs a shutdown abort between the legs, with the bucket empty, or a TGT of 0 or
+    less with no band; reachability is UNKNOWN (P7-S092);
+  - (d) fails: both docstrings call the cancel best-effort (OP L3833; KS L1601), so not every intent source is
+    contradicted. This is the P2 check's precedent for P2-M04.
+
+  Result: no KNOWN DEFECT; label FACT plus INTERPRETATION.
+- P7-M02 [FACT; INTERPRETATION for the TypeError; occurrence UNKNOWN / NOT ESTABLISHED] (exit retry; A10's code,
+  cross-part failure route). Where it fits: P7-S091 row 6 and P7-S118. P7 does not carry the exit retry's SL-only
+  outcome.
+  **The path.** LIM returns `_partial_sl_only()` (tgt_broker_order_id None, tgt_price None; LIM L433-446) when:
+  - the TGT is unplaceable (L463);
+  - the TGT leg raises a BrokerError (L490);
+  - the TGT broker id is empty.
+
+  FEE passes the result on unchanged (FEE L205-211). The exit retry tests only `is_gtt` (OP L3650-3654); it has no
+  SL-only branch like the first placement's (OP L2955-2975). It builds a TGT OrderInsertSpec with broker_order_id None
+  and price None (OP L3678-3687). `insert_orders_atomic` evaluates `spec.price if spec.price > 0` (OM L387), and
+  `None > 0` raises TypeError (Python semantics, INTERPRETATION). The except at OP L3692-3703 then:
+  - cancels the live SL, with the None TGT id passed along (OP L3698-3701);
+  - fires the hard kill (OP L3702).
+
+  So a position the first placement would keep protected by its SL, flagged for the TGT retry, is unprotected and the
+  whole book is hard-killed. This is the P2 check's D1 (P2-S113 to P2-S115); the synthesis's failure-route table
+  (P7-S091 row 6, which names only the batch loss) and its AUDIT points (P7-S118) leave it out.
+  **KNOWN DEFECT rule:**
+  - (a) fails: the exit retry has no SL-only mechanism; a requirement the code does not implement fails (a), as in the
+    A01 C10e precedent;
+  - (b) holds by Python semantics;
+  - (c) is conditional: an exit retry is queued only after an LTP-validation error, and it must then meet a TGT
+    BrokerError or an unplaceable TGT.
+
+  Result: no KNOWN DEFECT.
+
+## C. Inherited items and M1 records (against ledger Revision 3)
+
+STATUS: DONE
+
+**Method.** Revision 3 is used as given: its SHA-256 matched at the start, b9aa527d...44ad, and nothing gave cause to
+doubt it, so the algocore_system register was not needed. For each L1 item, the draft's title, Original owner,
+Classification and Status/Treatment lines were compared character by character with the ledger entry. For each M1
+record, the header line (topic ID, record/AFR lines, classification, status) and the Owner text were compared the same
+way. The M2 pointers were compared with ledger L1112-1116. Allocation to P7 follows BRIEF_P7 L85-92.
+
+| ID | Ledger line | ID / owner / classification / status / treatment | A11-side facts in the draft |
+|---|---|---|---|
+| L1-002 A01 C14 | L100 | unchanged (ISSUE; AGREED; Group B) | confirmed (P7-S080 to P7-S084; main.py L3960-3977, L2187-2190, L4285-4293) |
+| L1-003 A01 C15 | L107 | unchanged (ISSUE; AGREED; Group B) | confirmed (main.py L3976-3977, L3988-4000) |
+| L1-012 A02 K-12 | L170 | unchanged (ISSUE; AGREED; T5 G3) | confirmed (TRM L78-80, STM L107, SEM L127-134, CG L74-76, SR L104, L109) |
+| L1-013 A02 K-21 | L177 | unchanged (ISSUE; AGREED; T5 G3) | confirmed (SEM L287, L526-528; BEM L248) |
+| L1-028 A03 R-02 (added side; P4 first) | L282 | unchanged (ISSUE; AGREED; TG5) | confirmed (OM L661, SS L2433, OP L3823, SEM L354; OP L3826-3829, SEM L358-363) |
+| L1-054 A04 CG-12 | L464 | unchanged (ISSUE; AGREED; TG27) | confirmed (P7-S097 to P7-S099) |
+| L1-063 A05 FB-01 | L527 | unchanged (ISSUE; AGREED; TG16) | confirmed (P7-S109) |
+| L1-064 A05 FB-02 | L534 | unchanged (ISSUE; AGREED; TG16) | confirmed (P7-S109) |
+| L1-065 A05 FB-07 | L541 | unchanged (UNKNOWN / NOT ESTABLISHED; treatment OPEN) | confirmed; stays UNKNOWN |
+| L1-066 A05 FB-14 | L548 | unchanged (MATCH; n/a) | confirmed (no A11 reader) |
+| L1-067 A05 XC-04 | L555 | unchanged (ISSUE; AGREED; TG17) | confirmed (P7-S100) |
+| L1-085 A09 PD-14 | L681 | unchanged (ISSUE (latent) with MATCH parts; OPEN QUESTION; A09-41) | corrected: the answer's "flows into P&L and records" does not hold for OP's exit fill with a positive entry value (OM L588-611); and +inf is band-clamped on the first placement when circuit data exists (P7-S101, P7-S102) |
+| R-01 A02 T-07 | L1143 | unchanged | confirmed |
+| R-03 A03 H-09 | L1151 | unchanged | confirmed |
+| R-05 A03 R-01 | L1159 | unchanged | confirmed (OP L2494-2502, L3823; SBM, SEM lines) |
+| R-06 A03 R-09 | L1163 | unchanged | minor: the SEM L75-76 tuples are unused; the same sets are inline at L372 and L609 (P7-S111) |
+| R-08 A04 CL-17 | L1171 | unchanged | corrected: the wiring list omits main.py L2974 (STM's adapter) and L3098 (SR's adapter) (P7-S112) |
+| R-11 A04 RD-07 | L1183 | unchanged | confirmed: no A11 caller of `get_open_orders` in any form (P7-S110) |
+| R-12 A04 MO-25 | L1187 | unchanged | confirmed |
+| R-14 A05 IN-09 | L1195 | unchanged (UNKNOWN) | confirmed; stays UNKNOWN |
+| R-16 A10 AL-10 (added side; P4 first) | L1203 | unchanged (UNKNOWN) | confirmed; stays UNKNOWN |
+| R-17 A01 S-28 | L1209 | unchanged (MATCH) | confirmed |
+| R-18 A01 S-29 | L1213 | unchanged (MATCH) | confirmed |
+| R-20 A02 K-47 | L1221 | unchanged (MATCH) | confirmed (SYS L204-206) |
+| R-26 A03 H-28 | L1245 | unchanged (MATCH) | confirmed (pointers only) |
+| R-35 A03 R-25 | L1281 | unchanged (MATCH) | confirmed |
+| R-36 A03 R-42 | L1285 | unchanged (MATCH) | confirmed (TRM L275) |
+| R-39 A04 CS-18 | L1297 | unchanged (MATCH) | confirmed (P7-S112 as corrected, P7-S100) |
+| R-54 A10 AX-10 | L1357 | unchanged (MATCH) | confirmed (pointers) |
+| M2 A05 CA-10 | L1114 | pointer as in ledger | confirmed (main.py L1739, L1753, L1758, L1774, L1788) |
+| M2 A09 PD-03 | L1116 | pointer as in ledger | confirmed (BEM L280, SEM L529, CG L115-116; helpers as in P7-S098) |
+
+**Result.** No inherited-item discrepancy: every ID, owner, classification, status and treatment is unchanged from
+Revision 3, and nothing was reclassified. Three A11-side answer texts are corrected, all as in section A: L1-085,
+R-08 and R-06 (minor).
 
 ## D. Writer's open points
 
-STATUS: IN PROGRESS
+STATUS: DONE (5 points)
+
+- D1. P7-S095 and P7-S091 row 7 (CGM's payload, KNOWN DEFECT test): **CONFIRMED**, no KNOWN DEFECT.
+  - (a) holds: CGM L255-282 is the mechanism that returns None for an unparseable payload, and CGM L193-200 warns and
+    continues.
+  - (b) holds: a truthy non-dict `condition` raises AttributeError at L262, and a non-sized `trigger_values` or
+    `orders` raises TypeError at L265, both before the try at L267.
+  - (c) holds in the writer's sense: the step exists to reject malformed payloads. Whether the broker can send one is
+    A04's.
+  - (d) fails rather than being merely "not established": the outcome contradicts CGM L260, but it meets ORC L695-696,
+    which ORC L704-707 implements. Since one intent source is met, the outcome does not contradict every intent source.
+
+  Addition: the loop has no per-GTT try (CGM L182-200). A persistent bad payload therefore aborts the pass at that GTT
+  on every cycle, and active orphan GTTs listed after it are never adopted. Their carried CNC trades keep lacking the
+  gtt_state row that excludes them from CHECK1 (the C2.1 gap, ORC L692-696). What CHECK1 then does is A12's.
+- D2. P7-S092 and P7-S132 SQ2 (a rate-limit abort during shutdown leads to the emergency exit and the hard kill):
+  **CORRECTED**, as in P7-S092.
+  - RateLimitAbortedError, not a BrokerError (core/exceptions.py L284), does route the first placement to the emergency
+    exit and the hard kill on either leg. On the TGT leg it also leaves the SL live with no row (P7-M01).
+  - BrokerRateLimitError (L243, a BrokerError) on the TGT leg gives SL-only (LIM L475-490), not the emergency route.
+  - broker/rate_limiter.py L191 is the capacity refusal; the wait-limit raise is L214-223.
+  - An abort happens only while the bucket cannot supply the tokens (L204-211, L236-244). Place and cancel share the
+    "order" bucket (ZA L255-256).
+  - The writer is right that static reading cannot settle the bucket state: reachability is UNKNOWN.
+- D3. P7-S101 row 1 (a NaN price on the first placement): **CORRECTED**.
+  - LIM's band gate (LIM L319-367; PM L284-377) runs only when circuit data exists. A NaN passes every comparison and is
+    placed. +inf is clamped to the band edge (PM L342-347): for a LONG SL that gives SLUnplaceableError, then the
+    emergency exit and the hard kill. InvalidOperation in `calc_sl_limit_price` (LIM L375-379) arises only with no band.
+  - The SL trigger goes to the adapter unrounded (LIM L390), and LIM never rounds the TGT (LIM L465-474).
+  - The TGT is recomputed at OP L2872-2879 from `avg_fill_price`, not taken from the fill entry.
+  - The adapter's handling of a NaN is A04's, as the writer says. The adapter validates (ZA L2106-2112, `price <= 0`,
+    which NaN passes) and snaps the price to the tick before the limiter (ZA L567-569); what the snap does with NaN
+    is A04's.
+- D4. P7-S006 row 3 and P7-S119 (exclusive claim: a DELIVERY trade reaches the TGT-only placement only through A12's
+  writers, ORC L3327-3342, L4458-4463): **CONFIRMED**, with one addition. Two routes lead to the TGT-only placement:
+  - TRM, which needs `needs_tgt_retry`. Its only writers are OP L2620 and ORC L4461. OP L2620 is the first placement's
+    SL-only branch, which a DELIVERY trade never reaches: FEE L151 sends it to the GTT and OP L2951 finalises it.
+  - The exit retry's call (OP L3536-3541). It needs no flag, but it does need an active SL row (`get_sl_order_for_trade`,
+    SS L1750-1767).
+
+  For a DELIVERY trade, no A11 or A10 code writes an SL row:
+  - every OP SL-row write comes after an `is_gtt` return, i.e. on a non-GTT branch: L2589, L2651, L2999, L3067, L3669,
+    L3725;
+  - L4683 is the entry persist, which a LIMIT_TRIPLE entry leaves empty;
+  - `_finalize_cnc_gtt` writes no row (OP L2530-2557).
+
+  So the exit-retry route also rests on G5b's A12 insert (ORC L3339-3350). The claim holds. A DELIVERY trade enters the
+  exit-retry queue only if the CG path's error passes the LTP-validation test (code 16418 or the OP L3353 keywords).
+  CG's own messages do not pass it (CG L247-262); a broker or adapter error might, which is A04's. Occurrence is
+  UNKNOWN.
+- D5. Line fixes (P7-S054 row 9: `sl_initial` at OP L2707; P7-S044 row 9: CHECK8 at ORC L4108): **CONFIRMED**.
+  - OP L2707 is `sl_price = float(trade["sl_initial"] or 0.0)`.
+  - ORC L4108 is `broker_open = self._adapter.get_open_orders()` inside CHECK8 (ORC L4104-4108).
+  - Note: in the draft, OP L2707 appears in P7-S055 row 9 (and in P7-S054's re-proved range L2679-2724), not in P7-S054
+    row 9.
 
 ## E. Summary counts
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Statements checked: 133 (P7-S001 to P7-S133), every one with a verdict.
+- Tables: 19 table statements with 231 rows, every row checked. Of these, 12 are CORRECTED: P7-S009, S012, S014, S024,
+  S044, S054, S055, S064, S072, S091, S101, S106. The other 7 are CONFIRMED.
+- Verdicts:
+
+  | Verdict | Count |
+  |---|---|
+  | CONFIRMED | 94 |
+  | CORRECTED | 39 |
+  | NOT SUPPORTED | 0 |
+  | OUT OF SCOPE | 0 |
+
+- MISSED items: 2 (P7-M01, P7-M02).
+- KNOWN DEFECT rule applied to: P7-S032, S043, S053, S063, S095 and S103, P7-M01 and P7-M02, and the certain-failure
+  mechanisms in P7-S101. No statement or item meets all four conditions, and no ISSUE or MATCH classification is made.
+- Inherited items: 12 L1 items, 17 M1 records and 2 M2 pointers checked against Revision 3. Field discrepancies: 0.
+  A11-side answer corrections: 3 (L1-085, R-08, R-06 minor).
+- Writer's open points: D1 CONFIRMED; D2 CORRECTED; D3 CORRECTED; D4 CONFIRMED; D5 CONFIRMED.
+- Saving: 17 logged saves, each followed by a backup that printed SAVED AND VERIFIED. Counting each table row as one
+  statement, every batch was 25 statements or fewer (the largest were P7-S001 to S008, S054 to S058, S064, S080 to S082
+  and S106 to S112, at 25 each). No save was more than 15 minutes after the one before. No deviation.
+- End: 12-Dec-2026, check complete; see the progress log for the final save.

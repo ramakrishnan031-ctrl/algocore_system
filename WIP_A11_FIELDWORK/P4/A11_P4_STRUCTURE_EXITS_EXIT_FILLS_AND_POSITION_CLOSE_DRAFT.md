@@ -1037,7 +1037,7 @@ ESTABLISHED (no production configuration was read; committed values quoted from 
 - P4-S168 [FACT] (L1-078 A08 XW-01, P4 side) The structure exit range-checks none of its keys itself (SEM L127-134 apply
   only `bool`, `float`, `str().upper()`); the loader checks two of the six `structure_exit` fields
   (`min_zone_confidence` by set, `break_strong_close_frac` in [0, 1]; CL L1595-1607) and none of `sl_buffer_pct` or
-  `break_buffer_pct`, so a negative value of either is accepted (effects in P4-S031, P4-S065). Literals in this code that
+  `break_buffer_pct`, so a negative value of either is accepted (effects in P4-S031, P4-S181). Literals in this code that
   stand in for settings: EMERGENCY_EXIT_BUFFER_PCT 0.01 (PM L124), DEFAULT_TICK 0.05 (PM L27), the tag "STRUCT_EXIT"
   (SEM L453) and close_trade's 10x ceiling (OM L592).
 
@@ -1374,7 +1374,132 @@ ledger itself shortens a field with "…", the shortened text is copied); nothin
 - A08 FC-16 (P4): the structure exit reads both zone sides -> P4-S025 (support for LONG, resistance for SHORT).
 
 ## 13. UNKNOWNs (H34) and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S185 to P4-S188. Nothing here is classified (no ISSUE, no MATCH): 13.1 lists
+what static reading cannot establish; 13.2 indexes points for the AUDIT, each resting on the statements it names,
+whose labels stand unchanged. No proposal and no recommendation is made.
+
+### 13.1 What static evidence cannot establish (H34)
+- P4-S185 [UNKNOWN / NOT ESTABLISHED] Static reading at the baseline cannot establish, for this code:
+  (a) the production values of the keys of section 10 (P4-S160 to P4-S167), and so whether the structure exit was ever
+  built or run in production (main.py L3427, L3807; committed false, SYS L634; P4-S010);
+  (b) whether the broker ever answered get_positions with None or an unexpected shape, which the structure exit reads
+  as flat (ZA L1277; SEM L620-632; P4-S042), and whether it applied a default protection to the MARKET flatten (ZA
+  L505, L531-534; P4-S047);
+  (c) whether a status event for a flatten order was ever published before its INSERT committed (SEM L462-501;
+  P4-S052);
+  (d) whether a trade ever had more than one SL row qualifying for the trail's read (SEM L606-611; P4-S060; R-07 stays
+  UNKNOWN);
+  (e) the broker's answer to a modify carrying price 0.0 (ZA L1111-1112; P4-S065) and to a flatten sent after the
+  session's square-off time (SEM L667-672; P4-S148, P4-S149);
+  (f) whether any OrderFilled carried a substituted quantity or price (MON L989-990, L1006-1007; EV L93-107; P4-S096,
+  P4-S097);
+  (g) whether an open trade reaching this path ever lacked entry_actual_price (OP L2323; P4-S101; A10's entry side);
+  (h) whether the cost calculator ever failed on this path, leaving charges 0.0 (OP L2354-2360; OM L613; P4-S102);
+  (i) whether orders rows of exit legs were in fact written COMPLETE with qty_filled 0 and avg_fill_price NULL (OM
+  L148-171; P4-S086, P4-S087);
+  (j) whether an exit leg ever filled after its trade was closed, or after an SL or TGT fill won while an EOD leg was
+  in flight, and whether two flatten orders were ever live for one position (OP L2379-2385, L4510-4528; P4-S123,
+  P4-S131, P4-S149, P4-S152);
+  (k) how often exit legs were partly filled, cancelled, failed, expired or orphaned, and how the broker reported
+  partial fills (MON L86, L762-765, L785-790; P4-S135; R-16 stays UNKNOWN);
+  (l) after a restart, whether the monitor re-tracked rehydrated rows and what became of exit fills that happened while
+  the process was down (OP L773-839; SS L1057-1077; P4-S175, P4-S176; FH-37 is cited only and is P7's);
+  (m) how long broker calls and SQLite writes held the timer and poll threads (broker/rate_limiter.py L202-246; SS
+  L232-237; P4-S171).
+
+### 13.2 Points for the AUDIT (listed, not classified)
+- P4-S186 [FACT] Index of points for the AUDIT, structure exit (reachable only with structure_exit_enabled true,
+  P4-S010; each point restates the statements named and adds nothing):
+  AP-01 the manager and the zone infrastructure are built only when structure_exit_enabled (for the zones, or
+  wait_for_retest_enabled) is true, both false as committed (main.py L3549, L3807; SYS L529, L634) -> P4-S009, P4-S010;
+  AP-02 a raise inside the wiring try after start() would leave the callback registered and the stop skipped (main.py
+  L3833-3837, L1737) -> P4-S008; the census line reads "NEVER-CONSTRUCTED [expected]" whether or not the manager is
+  built (core/effect_telemetry.py L248-256) -> P4-S018, P4-S019;
+  AP-03 the EXITING mark has no from-state predicate and no re-read before it, and SEM reads no kill-switch, session or
+  square-off state (SEM L192, L317, L351-356, L667-672) -> P4-S035, P4-S148, P4-S149;
+  AP-04 the resting-exit cancel's result is not read and CANCELLED is written for each row whatever the broker answered
+  (SEM L365-410, L389) -> P4-S037 to P4-S039, P4-S145;
+  AP-05 a None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is
+  skipped (SEM L420-426, L620-632; ZA L1277) -> P4-S041, P4-S042;
+  AP-06 the flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's (SEM L420, L429)
+  -> P4-S043;
+  AP-07 the flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (SEM L62,
+  L438; PM L124; SYS L206) -> P4-S044, P4-S045;
+  AP-08 the MARKET branch passes no market_protection (ZA L505, L531-534) -> P4-S047;
+  AP-09 the flatten order is tracked before its row is inserted (SEM L462-477, L479-501) -> P4-S052;
+  AP-10 the flatten order is not in the placer's fill map, so its fill closes no trade, releases nothing and publishes
+  no PositionClosed, and the trade stays EXITING until A12's stuck-EXITING check (ORC L1500-1551) -> P4-S050, P4-S051,
+  P4-S139, P4-S140;
+  AP-11 the break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (SEM L330-347) ->
+  P4-S033, P4-S034;
+  AP-12 the trail compares with the stored stop and writes neither the new stop nor an event, so a later, lower zone
+  can lower the broker stop (SEM L531-537, L514-598) -> P4-S059, P4-S070, P4-S071;
+  AP-13 the trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (SEM
+  L606-611; core/schema.sql L343-346, L364) -> P4-S059, P4-S060;
+  AP-14 the trail's limit can come out 0.0 and is not checked before the modify (SEM L565-567; PM L208-210; ZA
+  L1111-1112) -> P4-S064, P4-S065;
+  AP-15 the debounce map is never pruned, and candles without a ts share the key "" (SEM L517-522, L579-581, L658-665)
+  -> P4-S055, P4-S056;
+  AP-16 structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct (SEM L131; SYS L540) -> P4-S058; and
+  neither sl_buffer_pct nor break_buffer_pct is range-checked (SEM L127-134; CL L1595-1607) -> P4-S013, P4-S168,
+  P4-S181;
+  AP-17 synthetic candles are not told apart: they drive the trail, and with a negative break_buffer_pct one could
+  confirm a break (CS L331-347; SEM L281-298) -> P4-S031, P4-S073;
+  AP-18 an open trade whose symbol has no zone set is passed over without a log line, after a restart or once the set
+  has outlived its TTL (SEM L204-206) -> P4-S024, P4-S174.
+- P4-S187 [FACT] Index of points for the AUDIT, exit-leg events, exit fill, close and OCO cancel (each point restates
+  the statements named and adds nothing):
+  AP-19 a get_trade exception escapes the fill dispatch; the monitor skips its untrack, does not publish the fill again,
+  and this path does not close the trade (OP L2314; EV L325-345; MON L623-630, L1252-1262) -> P4-S080;
+  AP-20 the exit-leg branches of the partially-terminated and status handlers remove the entry and log only: no
+  write, re-protection, release or alert (OP L1818-1829, L1948-1959) -> P4-S081, P4-S082, P4-S084, P4-S127 to
+  P4-S129;
+  AP-21 an exit leg that stays PARTIAL meets no timeout, re-placement or alert in the monitor or in this code (MON
+  L943-944, L1085-1086) -> P4-S090;
+  AP-22 a Kite REJECTED exit leg reaches OP as FAILED and a Kite EXPIRED one not at all (MON L782-790) -> P4-S083,
+  P4-S130;
+  AP-23 OM writes an exit leg's row with no status predicate, and a COMPLETE row carries qty_filled 0 and
+  avg_fill_price NULL unless a PARTIAL was seen; nothing writes the fill to that row afterwards (OM L148-171, L741-752)
+  -> P4-S085 to P4-S088;
+  AP-24 OrderFilled does not mark a substituted quantity or price (MON L989-990, L1006-1007; EV L93-107) -> P4-S096,
+  P4-S097;
+  AP-25 the costing call carries no direction, so a SHORT is costed as a buy at the entry price (OP L2346-2353;
+  broker/cost_calculator.py L272-290) -> P4-S098, P4-S099;
+  AP-26 a costing failure is stored as charges 0.0 with a log line only (OP L2354-2360; OM L613) -> P4-S102;
+  AP-27 an entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling (OP L2323; OM L588-593) -> P4-S101;
+  AP-28 one WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the
+  ceiling, the last two leaving the trade open (OP L2379-2385; OM L593-611) -> P4-S106, P4-S107, P4-S179;
+  AP-29 an exit fill smaller than the trade's quantity closes the whole trade, with the WARNING at OM L574-577 as the
+  only trace -> P4-S108, P4-S138;
+  AP-30 a protocol outside the map is costed and released as MIS/INTRADAY with a WARNING (OP L2328-2337) -> P4-S094,
+  P4-S095;
+  AP-31 only TGT_HIT and SL_HIT closes send an alert (OP L2406) -> P4-S110, P4-S111;
+  AP-32 the trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate and a
+  DEBUG-only failure (OP L2493-2506) -> P4-S115, P4-S116;
+  AP-33 `_resolve_adapter` reaches the adapter through private attributes (OP L4568-4574) -> P4-S120;
+  AP-34 the OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel is logged
+  WARNING only (OP L4510, L4521-4528, L4531) -> P4-S121 to P4-S124;
+  AP-35 a fill after the close is logged "already_closed" and its quantity, price and costs are recorded nowhere, and an
+  EOD leg in flight is not cancelled when an SL or TGT fill wins (OP L2379-2385, L4521-4528) -> P4-S131, P4-S152;
+  AP-36 an orphaned exit leg leads to a soft kill and a CRITICAL alert, its map entry and row left as they were (MON
+  L705-709; main.py L820-843) -> P4-S091, P4-S133;
+  AP-37 after a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as
+  EOD_SQUAREOFF, and a resting row marked CANCELLED while live is not rehydrated (OP L773-839; SS L1057-1077) ->
+  P4-S173, P4-S175, P4-S176;
+  AP-38 none of the routes that leave a trade open after its exit leg filled alerts the operator (OP L2314,
+  L2379-2392; SEM L462-501) -> P4-S179;
+  AP-39 the OCO cancels and the exit-fill writes run on the poll thread inside the OrderFilled dispatch (MON L618-630)
+  -> P4-S126, P4-S171.
+- P4-S188 [FACT] Index of points for the AUDIT, comments and line references that do not match the baseline code
+  (intent sources only, BRIEF_COMMON section 6):
+  AP-40 SEM L460-461 says the flatten's fill "flows through to close the trade" -> P4-S051;
+  AP-41 SEM's "mirror" references to kill_switch.py L956-981 and breakeven_manager.py L382-398 (SEM L73-74, L350,
+  L367) -> P4-S150;
+  AP-42 OM L562 points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline ->
+  P4-S107;
+  AP-43 the schema's comment on EXITING names only the kill switch (core/schema.sql L155-156) -> P4-S146;
+  AP-44 `_FillEntry`'s exit-leg protocol and direction are described as "not consulted" (OP L491-492), and the
+  exit-fill handler reads both (OP L2324, L2328, L2437, L2490) -> P4-S077.
 
 ## 14. Boundary pointers met and scope questions
 STATUS: IN PROGRESS

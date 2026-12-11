@@ -482,7 +482,159 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
   comment at L98).
 
 ## 3. BreakevenManager: triggers, values, submission, persistence
-STATUS: IN PROGRESS
+STATUS: DONE (3.1 to 3.5)
+
+Every BEM path below is dormant on the committed wiring (P3-S007, P3-S010): the section records what the code would
+do. Thread names are those of the caller that would run it.
+
+### 3.1 Constructor and state
+
+- P3-S053 FACT (constructor and state): `BreakevenManager.__init__` (BEM L72-98) takes `adapter`, `state_store`,
+  `logger` and the optional `notifier=None` (L77), `modify_max_retries=3`, floored at 1 by `max(1, ...)` (L78, L87),
+  `modify_retry_backoff_sec=2.0` (L79, L88), `sl_limit_offset_pct=DEFAULT_SL_LIMIT_OFFSET_PCT` (L80, L95; 0.005 at
+  orders/price_math.py L159) and `instrument_cache=None` (L81, L91; late binding through `set_instrument_cache`,
+  L100-102). Its state is three in-memory structures: `_tracked` (dict trade_id -> `_TradeInfo`, L96), `_lock` (a
+  `threading.RLock`, L97) and `_consecutive_failures` (dict, L98). `_TradeInfo` (L45-57) holds symbol, direction,
+  entry price, target price, the three percentages, `best_price` (None at start) and the two milestone flags (False
+  at start). BEM creates no thread or executor, has no `start()` or `stop()`, and resolves no effect-telemetry handle
+  (no "effect" or "telemetry" text in BEM). No non-test code constructs it (P3-S007), so OP's `_breakeven_manager` is
+  always None (OP L577 default None, stored at L622).
+
+### 3.2 Registration and unregistration
+
+- P3-S054 FACT (`register_trade`, L116-157): when `abs(target_price - entry_price) < 0.001` it logs WARNING
+  "breakeven_manager.register_skip: target too close to entry" and returns without tracking (L128-133); under
+  `_lock` a second registration of a tracked id returns silently ("idempotent", L134-136); otherwise it stores a
+  `_TradeInfo` with the prices and percentages converted by `float()` (L137-146) and logs INFO
+  "breakeven_manager.registered" (L147-157). `direction` is stored unchecked (L140): every value other than "LONG" is
+  handled as the short side by `_process_trade` (L192, L203-206, L214-217), by `_compute_partial_lock_sl` (L249-252)
+  and by `_advance_sl` (exit side "BUY", L275). The percentages are not range-checked here, and the strategy schema
+  declares the three `trailing_sl_*` percentages with defaults only and no validator (strategies/schema.py L106-108;
+  "trailing_sl" appears nowhere else in that file).
+- P3-S055 FACT (the only caller, OP's entry-fill side): OP's `_handle_entry_fill` (def OP L2089) calls
+  `register_trade` (OP L2184-2193) only when the fill's `order_protocol == "LIMIT_TRIPLE"`, `self._breakeven_manager
+  is not None`, the fill entry has a `strategy_obj` and `getattr(strategy_obj, "trailing_sl_enabled", False)` is
+  truthy (OP L2174-2179), and only when `self._om.get_trade(trade_id)` returns a row (OP L2181-2182). It passes
+  `entry_price=float(event.avg_fill_price)` (L2188), `target_price=float(trade_row.get("tgt_initial", 0) or 0)`
+  (L2189) and the strategy's three percentages (L2190-2192); an exception is logged (`log_exception` and ERROR
+  "order_placer.breakeven_register_failed", L2194-2199) and entry-fill handling continues. No committed strategy file
+  sets `trailing_sl_enabled` (section 7), so the schema default False (strategies/schema.py L105) would also keep this
+  gate shut. Thread: the caller of OP's entry-fill handler (P1's side).
+- P3-S056 INTERPRETATION (a missing or one-sided target): a NULL or 0 `tgt_initial` reaches BEM as 0.0 (OP L2189),
+  so `target_distance` becomes the entry price itself (BEM L209); the 60 % and 80 % milestones then need a move of
+  60 % and 80 % of the entry price, and the partial-lock stop would sit 40 % of the entry price beyond entry
+  (L247-252). Because `target_distance` is an absolute value (L209) and progress is measured only in the trade's
+  favourable direction (L214-217), a target on the wrong side of entry still yields a positive distance and
+  milestones in the favourable direction. How `tgt_initial` is written for a LIMIT_TRIPLE trade is P1's side.
+- P3-S057 FACT (`unregister_trade`, L159-166, and its caller): it deletes the id from `_tracked` under `_lock`, logs
+  INFO "breakeven_manager.unregistered" and returns True, or returns False for an unknown id; it does not remove the
+  id from `_consecutive_failures`, whose entries are removed only by a successful modify (L311). The only non-test
+  caller is OP's `_handle_exit_fill` (def OP L2275) at OP L2517-2526, guarded only by `self._breakeven_manager is not
+  None` (L2518): unlike the STM block before it (OP L2488-2492, which requires `order_protocol == "CO_PLUS_TGT"`), it
+  applies to every exit fill whatever the protocol; an exception is logged (ERROR
+  "order_placer.breakeven_unregister_failed", L2521-2526). `tracked_ids()` (L182-184) has no non-test caller (git
+  grep, D-07 exclusions: the definition is the only hit outside tests/).
+
+### 3.3 The trigger: candle close and the milestone test (D13)
+
+- P3-S058 FACT (`on_candle_close`, L168-180): it copies `_tracked` under `_lock` (L170-171) and then, outside the
+  lock, calls `_process_trade(trade_id, info, candle)` for every tracked trade with the same candle (L173-175); an
+  exception for one trade is logged as ERROR "breakeven_manager.on_candle_close_error" with `str(exc)` and no
+  traceback, and the loop continues (L176-180). Nothing compares the candle's `symbol` or `instrument_token`
+  (data/candle_store.py L27-28) with the trade's symbol, here or in `_process_trade` (L188-242). Nothing registers
+  `on_candle_close` with the candle store (P3-S007); the class docstring's usage line "candle_store fires:
+  mgr.on_candle_close(candle)" (L68) is intent only.
+- P3-S059 INTERPRETATION (the missing instrument filter, if BEM were wired): the candle store calls each callback
+  once for each closed candle of each instrument (data/candle_store.py L353-368), so a registered BEM would fold the
+  high or low of every instrument into the `best_price` of every tracked trade, and a milestone could fire, and a
+  modify be sent for a trade, on another instrument's prices. Not a KNOWN DEFECT: condition (c) fails for every BEM
+  path (P3-S010). Point for the AUDIT (section 11).
+- P3-S060 FACT (`_process_trade`, L188-242): the price is the candle's `high` for a LONG trade and its `low`
+  otherwise, read with `getattr(..., None)`; None returns (L191-194). Under `_lock` it returns if the trade was
+  unregistered, and sets `best_price` to the first extreme seen, or to the max (LONG) or min (other) of the old value
+  and the new one (L196-207). It returns if `target_distance = abs(target - entry)` is not positive (L209-211),
+  computes progress as `(best - entry) / distance * 100` for LONG and `(entry - best) / distance * 100` otherwise
+  (L213-217), and returns if progress is negative (L219-220). Under `_lock` it decides: partial lock when not yet
+  applied and progress >= `partial_lock_trigger_pct`; breakeven when not yet applied, partial lock is not chosen in
+  this pass and progress >= `breakeven_trigger_pct` (L222-235). Partial lock calls `_advance_sl(trade_id, info,
+  _compute_partial_lock_sl(...), "partial_lock")` (L237-239); breakeven calls `_advance_sl(trade_id, info,
+  info.entry_price, "breakeven")` (L240-242).
+- P3-S061 FACT (D13: trigger values and stop values): defaults 60, 80 and 40 percent (BEM L123-125; strategy schema
+  defaults 60.0, 80.0 and 40.0, strategies/schema.py L106-108), all percent of |target - entry| (L18-19, L52-54).
+  The breakeven stop is the entry price exactly (L241), with no allowance for charges or slippage; the partial-lock
+  stop is entry plus (LONG) or minus (other) `partial_lock_sl_pct` percent of the distance (L247-252). A milestone
+  flag is set only after a successful modify (L309-320), and a partial-lock success also sets the breakeven flag
+  (L318-320); each milestone therefore succeeds at most once per registration (BM3, L14). A milestone whose modify
+  fails stays armed and is tried again on each later candle, because `best_price` only moves in the favourable
+  direction (L203-206); nothing limits the number of such passes. When progress reaches the partial-lock threshold
+  before breakeven succeeded, breakeven is skipped (L233).
+- P3-S062 INTERPRETATION (thresholds and pre-fill prices): nothing orders the three percentages (P3-S054): a
+  `partial_lock_sl_pct` at or above `partial_lock_trigger_pct` would put the stop at or beyond the best price, and a
+  partial-lock trigger below the breakeven trigger would make partial lock the first milestone. The first candle
+  processed after registration sets `best_price` from that whole candle's high or low (L201-202), which can include
+  prices traded before the fill.
+
+### 3.4 Submission (`_advance_sl`) and the A04 modify contract
+
+- P3-S063 FACT (`_advance_sl`, L254-385, in execution order): (1) `_get_sl_broker_order_id(trade_id)` (L263; SQL
+  P3-S066); no id -> WARNING "breakeven_manager.no_sl_order" and return, with no failure count and no alert
+  (L264-269). (2) Exit side "SELL" for LONG, "BUY" otherwise (L275). (3) Tick from `_tick_for(info.symbol)` (L279;
+  L104-112: DEFAULT_TICK 0.05, orders/price_math.py L27, when no cache is wired, when the cache returns a falsy or
+  non-positive tick, or when it raises). (4) A09 call site: `round_to_tick(new_sl, tick, mode="nearest")` (L280;
+  orders/price_math.py L30-57) returns `new_trigger`, sent as `trigger_price`. (5) A09 call site:
+  `calc_sl_limit_price(exit_side, new_trigger, self._sl_limit_offset_pct, tick_size=tick)` (L281-283;
+  orders/price_math.py L162-217) returns `new_limit`, sent as `price`. Steps (1) to (5) are outside any `try` in
+  `_advance_sl`; `calc_sl_limit_price` raises ValueError for a trigger <= 0, a negative offset or an unknown side
+  (orders/price_math.py L201-206, L214-217), which would end in `on_candle_close`'s per-trade handler (P3-S058)
+  with the milestone still armed. (6) Up to `modify_max_retries` attempts (L287):
+  `self._adapter.modify_order(broker_order_id, price=new_limit, trigger_price=new_trigger, symbol=info.symbol)`
+  (L289-294); an exception -> ERROR "breakeven_manager.modify_failed", `time.sleep(backoff)` unless it was the last
+  attempt, next attempt (L295-307); `result.success` -> drop the failure count, set the flag(s) under `_lock` only if
+  the trade is still tracked, INFO "breakeven_manager.sl_advanced" with `round(new_sl, 2)`, return (L309-333); a
+  failed result -> ERROR "breakeven_manager.modify_rejected", sleep unless last (L335-346). (7) After the last failed
+  attempt: `_consecutive_failures[trade_id]` += 1 (L349-350), WARNING "breakeven_manager.modify_retries_exhausted"
+  (L352-361) and, when a notifier is set, `notifier.send(severity="WARNING", title=f"Breakeven SL modify failed --
+  {info.symbol}", body=... "Original SL still active at broker", source_module="breakeven_manager")`, whose failure
+  is logged as ERROR (L363-385). The count is never compared with a threshold. The A09 helpers are not re-audited.
+- P3-S064 FACT (A04 contract at the modify): the adapter's `modify_order` takes `symbol` (broker/zerodha_adapter.py
+  L1090) and, when given, snaps a positive price and trigger to the nearest tick from `_resolve_tick` (L1105-1114);
+  live, it calls `self._rl.acquire(_CATEGORY_MAP["modify_order"])` (category "order", L1128, L257) outside its `try`,
+  then `self._kite.modify_order(variety="regular", order_id=..., price=..., quantity=None, trigger_price=...)`
+  (L1130-1137), and turns any exception from that call into `ModifyResult(success=False, reason=str(exc))`
+  (L1141-1147). The rate limiter's BrokerRateLimitError and RateLimitAbortedError (broker/rate_limiter.py
+  L177-L246) therefore reach BEM's `except Exception` (L295) and count as a failed attempt. BEM's comments
+  "modify_order has no symbol, so the adapter cannot snap it" (L89-90) and "modify_order carries no symbol, so the
+  adapter cannot snap this leg" (L277-278) do not match the adapter at the baseline, and the docstring's call form
+  "adapter.modify_order(broker_order_id, trigger_price=new_sl)" (BM8, L20) is not the call made (L289-294). Unlike STM
+  (STM L699-725) BEM classifies no broker reason as terminal: a modify refused because the stop already executed or
+  was cancelled is attempted `modify_max_retries` times like any other failure. Paper: the adapter returns success
+  without a broker call (broker/zerodha_adapter.py L1116-1126); not traced.
+- P3-S065 INTERPRETATION (blocking): the retries sleep on the calling thread (L306, L346): with the defaults, one
+  failing milestone holds that thread for two sleeps of 2 s plus three broker calls, and tracked trades are handled
+  one after another (L173-175). The calling thread would be the candle-store timer thread, which runs every candle
+  callback in turn (data/candle_store.py L353-368) and also drives STM (P3-S013).
+
+### 3.5 The SL-order lookup and persistence
+
+- P3-S066 FACT (`_get_sl_broker_order_id`, L387-419; lead R-07): `SELECT order_id FROM orders WHERE trade_id = ? AND
+  leg = 'SL' AND status NOT IN ('CANCELLED', 'COMPLETE', 'REJECTED', 'FAILED') LIMIT 1` (L406-412), with no ORDER BY
+  and no `superseded_by` predicate; any exception -> ERROR "breakeven_manager.db_lookup_error" and None (L414-419).
+  The `orders.status` CHECK allows PENDING, SUBMITTED, OPEN, PARTIAL, COMPLETE, CANCELLED, FAILED, EXPIRED,
+  UNKNOWN_IN_FLIGHT, TRIGGER_PENDING and 'TRIGGER PENDING' (core/schema.sql L343-346), so the lookup accepts PENDING,
+  SUBMITTED, OPEN, PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT and both trigger-pending spellings, and its 'REJECTED' names a
+  value the CHECK does not allow. The docstring records the column fix (E2), says the status set was kept because
+  orders/structure_exit_manager.py L72-76 mirrors it, and notes that `state_store.get_sl_order_for_trade` also
+  excludes EXPIRED and orders by placed_at (L390-403).
+- P3-S067 INTERPRETATION (which row is modified): with more than one SL row of a trade in an accepted status (a
+  superseded row whose status is still accepted, an EXPIRED row, an UNKNOWN_IN_FLIGHT row beside a live one), the
+  row SQLite returns first is modified; if the broker no longer holds that order, the modify fails and the milestone
+  stays armed (P3-S061).
+- P3-S068 FACT (no persistence): BEM keeps its state in memory only (docstring L17, L27); its only state-store call
+  is the read at L406; it writes no table, has no recovery or start method, and nothing registers trades that are
+  already open when the process starts (the only `register_trade` call is in OP's entry-fill handler, P3-S055).
+- P3-S069 INTERPRETATION (restart): after a restart every `best_price`, milestone flag and failure count is gone,
+  and a trade that reached a milestone before the restart is no longer tracked at all (P3-S068); the stop already
+  moved at the broker stays where it is.
 
 ## 4. SlBreachMonitor: price source and timing, exposed trades, the emergency order, writes, de-duplication
 STATUS: IN PROGRESS

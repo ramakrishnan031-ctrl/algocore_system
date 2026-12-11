@@ -750,7 +750,60 @@ site, inputs, returned value and use only). Thread: the order monitor's poll thr
   no lock other than the fill-map lock and holds no lock across the close (L2294-2296).
 
 ## 6. The OCO sibling cancel (FH-32)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S118 to P4-S126. Code: OP L2427-2444 (the call), OP L4468-4566
+(_cancel_oco_siblings), OP L4568-4574 (_resolve_adapter, at L4501); ZA L1021-1082 (A04 contract). Thread: the order
+monitor's poll thread, inside the OrderFilled dispatch (P4-S076).
+
+- P4-S118 [FACT] The call runs after the close and the alert and before release_used:
+  `self._cancel_oco_siblings(trade_id=trade_id, except_broker_order_id=event.broker_order_id,
+  order_protocol=fill_entry.order_protocol)` inside a try whose except logs `log_exception` and ERROR
+  "order_placer.oco_sibling_cancel_failed" (OP L2433-2444); the comment gives the order's purpose: after close_trade
+  "(which guards against double-exit)" and before release_used, "so a sibling fill racing this cancel still finds the
+  trade CLOSED" (L2427-2432). It is skipped whenever the close was not won (P4-S106).
+- P4-S119 [FACT] `_cancel_oco_siblings` (L4468-4566) reads `rows = self._om.get_orders_for_trade(trade_id)` (L4492;
+  `SELECT * FROM orders WHERE trade_id = ? ORDER BY placed_at`, OM L763-769); an exception logs ERROR
+  "order_placer.oco_get_orders_failed" and returns (L4491-4499). `adapter = self._resolve_adapter()` (L4501); None logs
+  CRITICAL "order_placer.oco_no_adapter CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" and returns (L4502-4508).
+- P4-S120 [FACT] (L1-092 A10 AS-09, P4 side) `_resolve_adapter` (L4568-4574) reaches the adapter through private
+  attributes: `getattr(self._engine, "_co", None)` and its `_adapter`, else `getattr(getattr(self._engine, "_limit",
+  None), "_adapter", None)`. The placer also holds `self._adapter = broker_adapter` (OP L662; main.py L3081), which this
+  method does not use. In the committed wiring both routes reach one object: the engine's `_co` and `_limit` (FEE L64-65;
+  main.py L3040-3042) are the two protocols built with `adapter=broker_adapter` (main.py L3014-3015, L3018-3019), which
+  they store as `self._adapter` (orders/order_protocol_co.py L83; orders/order_protocol_limit.py L159).
+- P4-S121 [FACT] Selection: `terminal = {"COMPLETE", "CANCELLED", "REJECTED", "FAILED"}` (L4510; EXPIRED is not in
+  it); a row with no order_id, or the order that filled, is skipped (L4512-4514); leg and status are upper-cased and
+  `variety = row.get("variety") or "regular"` (L4515-4517); an ENTRY row is taken only when `order_protocol ==
+  "CO_PLUS_TGT"` and `variety == "co"`, whatever its status (L4521-4523; the CO bracket's built-in SL, docstring
+  L4483-4486); any other row is taken only if its leg is SL or TGT and its status is not in `terminal` (L4524-4528). EOD
+  legs (the structure exit's flatten, the emergency exit's leg) and CO or CANCEL legs are never cancelled here.
+- P4-S122 [FACT] (A04 contract) `result = adapter.cancel_order(bid, variety=variety)` (L4531). ZA.cancel_order
+  (L1021-1082) takes the limiter token outside its try (L1058), calls `kite.cancel_order(variety=variety,
+  order_id=...)` (L1061-1064) and turns a Kite exception into `CancelResult(success=False, reason=str(exc))`
+  (L1068-1074); paper mode returns success without a broker call (L1043-1056; not traced). A raised exception (the
+  limiter's BrokerRateLimitError or RateLimitAbortedError) is logged with `log_exception` and WARNING
+  "order_placer.oco_sibling_cancel_raised" (trade, broker id, leg, variety, error) and the loop continues
+  (L4532-4544); success False logs WARNING "order_placer.oco_sibling_cancel_rejected" with the reason (L4546-4556);
+  success logs INFO "order_placer.oco_sibling_cancel_ok" (L4557-4566). There is no database write, no state-machine or
+  monitor call, and no return value; the caller reads nothing (L2434-2438).
+- P4-S123 [INTERPRETATION] (L1-029, L1-043: contrast with the structure exit's helper, P4-S037 to P4-S039) This helper
+  reads the CancelResult and writes no CANCELLED: a sibling's orders row changes only when the monitor reports the
+  cancel (OrderStatusChanged(CANCELLED) to OM, P4-S085), and OP's status handler then removes and logs the sibling
+  (P4-S082). A refused or raised cancel leaves the sibling live at the broker with a WARNING only: no retry, no alert,
+  no kill. If that sibling then fills, its OrderFilled reaches `_handle_exit_fill`, the compare-and-swap is lost and the
+  handler returns at L2379-2385 ("already_closed"), so the position the second fill opens is not handled by this code
+  (A12's reconciliation, section 8).
+- P4-S124 [INTERPRETATION] An EXPIRED SL or TGT row is not terminal here (L4510) and is sent a cancel; a row whose
+  stored status lags the broker (for example still OPEN after the broker cancelled it) is sent a cancel that the broker
+  may refuse, logged WARNING. All qualifying rows are cancelled, in placed_at order (OM L766), so an older SL row left
+  beside a re-placed one is cancelled too (contrast the structure trail's oldest-row read, P4-S060).
+- P4-S125 [FACT] (L1-092, P4 side) The variety comes from each orders row (L4517), defaulting to "regular"; only this
+  helper passes a variety among P4's cancel calls (the structure exit's call passes none, P4-S037). The other
+  exit-side cancel the item names, the one-argument `self._cancel_broker_orders(broker_ids_to_cancel)` at OP L3267,
+  lies in `_place_co_tgt_exit` (OP L3128-3328, FH-07) and is P1's.
+- P4-S126 [INTERPRETATION] The cancels run on the poll thread inside the OrderFilled dispatch; each may wait for a
+  limiter token (ZA L1058; broker/rate_limiter.py L202-246), delaying release_used and PositionClosed for this trade
+  and the monitor's handling of the other orders in that poll cycle. No lock in this code orders the sibling's own fill
+  against its cancel.
 
 ## 7. Later exit-leg events: partial, cancelled, rejected, failed, expired (B7)
 STATUS: IN PROGRESS

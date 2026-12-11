@@ -545,7 +545,87 @@ STATUS: DONE (P7-S054 to P7-S063)
   no statement in this section is labelled KNOWN DEFECT (provisional).
 
 ## 7. Configuration table (H29), with L1-012 and L1-013
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S064 to P7-S071)
+
+A02 keeps every key's definition. "Committed" quotes config/system_config.yaml (SYS) at the baseline; the production
+value of every row is UNKNOWN / NOT ESTABLISHED (no production configuration is in the evidence). CL is
+core/config_loader.py. Search scope for readers: git grep (D-07) of non-test files for the attribute name, `getattr`
+strings and keyword arguments (map: P1 section 7 as corrected by P1-M03 and P1-M04, P2 section 8, P3 section 7, P4
+section 10 as corrected, P5 section 9 with P5-M01, P6 section 8).
+
+### 7.1 The table
+- P7-S064 TABLE (one row per key that reaches A11 code; "unit" is how the consumer applies the value).
+
+  | # | Key | A11 reader (file:line) | Loader default / validator | Consumer default, floor or cast | Unit at the consumer | Committed | Reached | Label |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | capital.sl_limit_offset_pct | main.py L3021 -> LIM (SL legs of the first placement and the exit retry); main.py L3030 -> CG `_gtt_tgt_off` (CG L75, used L118); main.py L3829-3830 -> SEM (`getattr(..., 0.005)`, SEM L125) | 0.005 (CL L346); 0 <= v < 0.10 (CL L357-363) | CG `float()` (CG L75); SEM `float()` (SEM L125); PM raises on v < 0 (PM L205-206, L246-247) | fraction: `trigger * (1 ± v)` (PM L209-212, L249-251) | 0.005 (SYS L204) | yes (SEM row no) | FACT |
+  | 2 | capital.gtt_sl_limit_offset_pct | main.py L3029 -> CG `_gtt_sl_off` (CG L74, used L117) | 0.03 (CL L350); 0 < v < 0.20 (CL L365-372) | `float()` (CG L74) | fraction (PM L249-251) | 0.03 (SYS L205) | yes (DELIVERY) | FACT |
+  | 3 | capital.emergency_exit_buffer_pct | main.py L3084 -> OP L624 -> OP L3905 | 0.01 (CL L351); 0 <= v < 0.10 (CL L374-380) | OP parameter default 0.01 (OP L593; PM L124); PM raises on v < 0 (PM L147-148) | fraction: `ltp * (1 ± v)` (PM L150-152) | 0.01 (SYS L206) | yes | FACT; SEM and SBM use the constant 0.01 instead (SEM L438; map: P4-S166, P3-S096) |
+  | 4 | delivery_enabled | main.py L3031 -> CG L76 (stored, never read in CG; map: P5-S003) | False (CL L2037) | `bool()` (CG L76) | flag | true (SYS L155) | n/a | FACT; its other readers are A01's and A09's (main.py L2695-2698, L3458-3464; map: P5-M01) |
+  | 5 | tgt_retry.enabled | main.py L3153 -> TRM L81 | True (CL L1937) | `bool()` (TRM L81); TRM default True (TRM L64) | flag | true (SYS L487) | yes | FACT |
+  | 6 | tgt_retry.poll_interval_sec | main.py L3150 -> TRM L78 | 30 (CL L1938); >= 1 (CL L1942-1947) | `max(1, int(v))` (TRM L78); TRM default 30 (TRM L61) | seconds | 30 (SYS L488) | yes | FACT |
+  | 7 | tgt_retry.max_attempts | main.py L3151 -> TRM L79 | 5 (CL L1939); >= 1 (CL L1949-1954) | `max(1, int(v))` (TRM L79); default 5 (TRM L62) | count | 5 (SYS L489) | yes | FACT |
+  | 8 | tgt_retry.backoff_base_sec | main.py L3152 -> TRM L80 | 30 (CL L1940); >= 1 (CL L1956-1961) | `max(1, int(v))` (TRM L80); default 30 (TRM L63) | seconds, `base * 2**count` (TRM L244-246) | 30 (SYS L490) | yes | FACT |
+  | 9 | smart_tgt.enabled | OP L1746-1750 (`getattr(..., "enabled", False)`, ORDER PLACED alert text only); A15's display (ops_dashboard/backend/services/capacity.py L127, L304); STM gets the literal `enabled=True` (main.py L2979) | required (CL L1687) | getattr fallback False (OP L1749) | flag | true (SYS L642) | alert text only | FACT (map: P1-M03, P3-S097) |
+  | 10 | smart_tgt.trigger_pct | OP L2230 (registration argument) | required (CL L1688); 0 < v < 1 (CL L1693-1701) | `float()` (STM L274) | fraction: `distance_pct = abs(best - entry) / entry` compared with it; new SL `entry * (1 ± trigger + n*step)` (STM L507-526) | 0.005 (SYS L643) | no (P7-S006 row 12) | FACT |
+  | 11 | smart_tgt.step_pct | OP L2231 | required (CL L1689); 0 < v < 1 | `float()` (STM L275); `step_pct <= 0` returns no trail (STM L515) | fraction (STM L518-526) | 0.003 (SYS L644) | no | FACT |
+  | 12 | smart_tgt.volume_dependent_trails | main.py L2986 -> STM L110 | required (CL L1690) | STM default False (STM L97) | flag | false (SYS L645) | constructed; no trade | FACT |
+  | 13 | smart_tgt.max_modify_failures | main.py L2987 -> STM L107 | 3 (CL L1691), no validator | `max(1, v)` (STM L107); default 3 (STM L98) | count | 3 (SYS L646) | constructed; no trade | FACT |
+  | 14 | structure_exit.structure_exit_enabled | main.py L3426-3427 (`getattr(..., False)`); SEM L127-129 | False (CL L1588) | `bool(getattr(..., False))` | flag | false (SYS L634) | no | FACT |
+  | 15 | structure_exit.sl_buffer_pct | SEM L131 | 0.2 (CL L1589), no validator | `float(getattr(..., 0.2))` | percent: `band * (1 ± v / 100.0)` (SEM L526-528) | 0.2 (SYS L635) | no | FACT (map: P4-S161) |
+  | 16 | structure_exit.break_buffer_pct | SEM L132 | 0.0 (CL L1590), no validator | `float(getattr(..., 0.0))` | percent: `v / 100.0` (SEM L287) | 0.0 (SYS L636) | no | FACT |
+  | 17 | structure_exit.require_strong_close, break_strong_close_frac, min_zone_confidence | SEM L133, L134, L130 | True; 0.6 with 0 <= v <= 1; "HIGH" in {HIGH, MEDIUM, LOW} (CL L1591-1607) | `bool()`, `float()`, `str().upper()` with the same fallbacks | flag; fraction of the candle range; label | true, 0.6, HIGH (SYS L637-639) | no | FACT (map: P4-S163 to P4-S165) |
+  | 18 | shadow_tracker.enabled, max_innings, alert_per_inning | main.py L2945, L2954-2956 -> ST | required; max_innings 1 <= v <= 5 (CL L1139-1150) | ST defaults True, 3, True (ST L129-131) used by no non-test caller | flag; count; flag | false, 3, true (SYS L504-506) | constructed; dormant | FACT (map: P6-S106 to P6-S108) |
+  | 19 | slippage_bands | main.py L3097 -> SR (`list(price_bands or [])`, SR L104, L109) | six labels (CL L2027-2029), no validator | `[]` when None, giving a NULL band (SR L79-80) | price-band labels, not a percentage | six labels (SYS L712-718) | yes | FACT (map: P6-S109) |
+  | 20 | product_map.zerodha | ProductResolver (main.py L2349) at OP L2757, L3664, L3964 | as loaded | resolver raises for an empty code (broker/product_resolver.py L12-13) | product codes | MIS, CNC, CO, "" (SYS L157-162) | yes | FACT (map: P2-S184 (i)) |
+  | 21 | order_reconciler.poll_interval_sec | ORC L663 (A12's loop that runs CGM; cadence every 60 cycles, ORC L335) | required (CL L1008) | none in A11 | seconds | 15 (SYS L469) | yes | FACT; A12's reader |
+  | 22 | order_reconciler.stuck_exiting_timeout_minutes | ORC L1524 (A12's; `int(getattr(..., 30) or 30)`) | 30; >= 1 (CL L1035, L1061-1066) | `or 30` | minutes | 30 (SYS L474) | yes | FACT; A12's reader, ends an A11 EXITING state (P7-S044 row 4) |
+  | 23 | strategy `tgt_risk_reward` (A07's field; strategies/schema.py L95, L229-234) | via `place()` into the ENTRY fill-map entry (OP L887, L1590-1606), then `_resolve_fill_rr` at the first placement (OP L2877-2878) and the exit retry (OP L3570-3571); the TGT retry reads `trades.tgt_risk_reward_applied` (OP L2720-2721) | default 2.0, v > 0 | OP `rr_ratio` fallback 2.0 (OP L571; OP L4153-4178) | ratio | 1.5 in 16 of 16 strategy files (map: P1-M04) | yes | FACT |
+  | 24 | strategy `trailing_sl_*` (four fields) | OP L2178, L2190-2192 (BEM gate) | strategies/schema.py L105-108, no validator | `float()` (OP L2190-2192) | percent of the target distance (BEM L18-19, L52-54, L248) | set by no committed file (map: P3-S095) | no | FACT |
+  | 25 | strategy `smart_tgt_enabled`, `smart_tgt_trail_trigger_pct`, `smart_tgt_trail_step_pct` | no reader outside the schema (map: P3-S095) | strategies/schema.py L99-101, L236-242 | n/a | n/a | 13 true, 3 false; 0.005, 0.003 | n/a | FACT |
+
+### 7.2 L1-012 and L1-013
+- P7-S065 FACT (L1-012: consumer-side floors, casts and fallbacks in A11 code). (a) TRM floors all three numbers with
+  `max(1, int(v))` (TRM L78-80) and casts `enabled` with `bool()` (TRM L81); the loader already refuses values below 1
+  (CL L1942-1961). (b) STM floors `max_modify_failures` with `max(1, v)` (STM L107), which the loader does not
+  validate (CL L1691); STM casts the stored or passed `trigger_pct` and `step_pct` with `float()` (STM L190-191,
+  L274-275) and returns no trail when `step_pct <= 0` (STM L515). (c) SEM replaces any missing attribute with its own
+  fallback and casts each value (SEM L127-134), and main.py passes `getattr(capital, "sl_limit_offset_pct", 0.005)`
+  (main.py L3829-3830). (d) ST takes the three values with no floor of its own; its defaults (ST L129-131) are used by
+  no non-test caller. (e) CG casts both offsets with `float()` and `delivery_enabled` with `bool()` (CG L74-76); the PM
+  helpers raise ValueError on a negative offset or buffer (PM L147-148, L205-206, L246-247). (f) SR turns a None band
+  list into `[]` (SR L104, L109). (g) OP falls back to False for `smart_tgt.enabled` (OP L1749) and to 2.0 for the R:R
+  (OP L4153-4178). (h) A12's reader of `stuck_exiting_timeout_minutes` adds `or 30` (ORC L1524).
+- P7-S066 INTERPRETATION (L1-012: code-effective values on the committed configuration). Every committed value in
+  P7-S064 passes its loader validator, so each floor and cast leaves it unchanged: TRM runs at 30 s, 5 attempts and a
+  30 s base (`30/60/120/240/480`, CL L1934-1935); STM's failure limit is 3; the GTT offsets are 0.03 and 0.005; the
+  emergency buffer is 0.01; the shadow tracker would allow 3 innings but is disabled; SEM's values are 0.2 and 0.0
+  percent but SEM is not built. A floor changes a value only for inputs the loader also refuses (TRM) or does not
+  validate (STM `max_modify_failures` <= 0 becomes 1; SEM's two buffers accept negatives, map: P4-S168). Python's
+  `int()` on a float and `float()` on a string are Python semantics (INTERPRETATION).
+- P7-S067 FACT (L1-013: fraction or percentage at each A11 consumer of a *_pct key). Fractions: `sl_limit_offset_pct`,
+  `gtt_sl_limit_offset_pct`, `emergency_exit_buffer_pct` (PM L150-152, L209-212, L249-251), `smart_tgt.trigger_pct` and
+  `step_pct` (STM L507-526; the loader's message says "0.005 for 0.5%, NOT 5 for 5%", CL L1697-1700),
+  `structure_exit.break_strong_close_frac` (map: P4-S164) and CG's constant `_MIN_TRIGGER_DISTANCE_PCT = 0.0025` (CG
+  L33, L258-261, printed with `:.2%`). Percentages: `structure_exit.sl_buffer_pct` and `break_buffer_pct` (divided by
+  100.0 at SEM L287, L526-528) and the strategy `trailing_sl_*` fields (BEM L248; BEM L18-19). Neither: the
+  `slippage_bands` labels. Each committed value agrees with its consumer's unit as a magnitude (0.005 = 0.5%, 0.03 = 3%,
+  0.01 = 1%, 0.2 = 0.2%); the same suffix carries both units across keys (A02's naming).
+- P7-S068 FACT (a key whose stated intent the code does not apply). `smart_tgt.enabled`'s comments say it makes
+  OrderPlacer skip registration (CL L1687; SYS L642); OP's registration gate does not read it (OP L2204-2208), and the
+  only readers are the alert text (OP L1749) and A15's display (map: P1-M03, P3-S097).
+- P7-S069 FACT (values with no key, consolidated). OP `rr_ratio` 2.0 (OP L571), `_EXIT_RETRY_TTL_SEC` 180.0 (OP
+  L450), `MAX_RETRIES` 3 (OP L469); TRM `market_hours_guard` True, `crash_alert_threshold` 3,
+  `crash_realert_interval_sec` 3600 (TRM L66-68; not passed, main.py L3144-3155); STM `enabled=True` and
+  `async_modify=True` (main.py L2979, L2982), executor `max_workers=2` (STM L144-147); CG
+  `_MIN_TRIGGER_DISTANCE_PCT` 0.0025 (CG L33); CGM GTT caps 50 and 45 (map: P5-S104); A12's monitor cadence 60 cycles
+  (ORC L335); `DEFAULT_TICK` 0.05 (PM L27); `EMERGENCY_EXIT_BUFFER_PCT` 0.01 (PM L124) used by SEM and SBM.
+- P7-S070 INTERPRETATION (what the configuration does not control on the committed wiring). Whether a trade is
+  trailed (STM, BEM), structure-exited or shadowed is decided by construction and the protocol, not by the keys alone:
+  `smart_tgt.enabled` does not gate registration (P7-S068), the trail runs only for CO_PLUS_TGT (P7-S004), BEM is never
+  constructed (P7-S006 row 13), and SEM and ST are off by their flags.
+- P7-S071 UNKNOWN / NOT ESTABLISHED. The production value of every key in P7-S064 and whether any production file
+  differed from the committed one.
 
 ## 8. Locks, threads, callbacks, schedulers and event ordering (H30)
 STATUS: IN PROGRESS

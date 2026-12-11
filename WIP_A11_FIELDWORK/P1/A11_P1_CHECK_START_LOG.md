@@ -19,3 +19,4 @@ file records inputs only; it contains no conclusion about the draft.
   notes are outside /home/user/a11_fieldwork during Round 2.
 
 Checker's own start verification (appended by the checker as its first action):
+11-Dec-2026 13:39 IST P1 checker start: draft SHA-256 b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b MATCH (expected b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b); ledger used inputs/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt, SHA-256 d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba

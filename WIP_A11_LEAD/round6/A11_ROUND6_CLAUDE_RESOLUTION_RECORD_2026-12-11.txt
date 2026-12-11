@@ -1,0 +1,206 @@
+A11 ROUND 6 - CLAUDE'S RESOLUTION RECORD (E4) FOR THE P5 AND P6 CHECKS
+Prepared by Claude, 11-Dec-2026, 21:26-21:36 IST (IST checked against the GitHub server Date header)
+Baseline: legacy clone 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only); algocore_system main 1c164c94082b37d2.
+Every finding below was re-read by Claude from the baseline code; a checker's word is not taken as proof. Semantics
+of Python and its standard library are INTERPRETATION (A01 AUDIT section 1.6); Claude checked them with the standard
+library only (no legacy code was imported or run).
+Abbreviations as in the drafts (P5: OP, OM = orders/order_manager.py, FEE, LIM, CG, CGM, ORC, ZA, SS, SYS; P6: SR, ST,
+OP, SP, ORC, EV, SS, SYS, CL), plus monitor = broker/order_monitor.py.
+
+======================================================================================================================
+1. RETURN CHECKS
+======================================================================================================================
+Run 11, P5 checker: 21:00-21:25 IST. Run 12, P6 checker: 21:00-21:18 IST. Both Claude Opus 5.5 at xhigh effort
+(Rama's card 20:59 IST), launched in parallel with the reviewed prompts R6_PROMPT_P5.txt (1687d30d) and
+R6_PROMPT_P6.txt (58eb6cb3).
+- Start logs: draft, checker brief and ledger Revision 3 SHA-256 all MATCH (3 MATCH lines each).
+- Outputs: P5/A11_P5_CHECK.md f61c0145236930e467bb54208193b712cf4b2eba226a3607bdb9a505c4c1c6ef (224 lines);
+  P6/A11_P6_CHECK.md 2da686b8e632f7c0da4648d865b6442a1c5e18fc44633dab81ed2521493c7704 (293 lines). Both equal the
+  hand-backs' hashes and the copies on wip/a11-fieldwork (remote head 490f2a2).
+- Files written: exactly six (each part's check, start log and PROGRESS_LOG lines). Drafts (738b1ff1, a82ef1bb),
+  briefs (3e8f3bcd, ba2e588b) and ledger Revision 3 (b9aa527d) unchanged. No STATUS: IN PROGRESS left.
+- Verdicts counted mechanically: P5 123 rows, no duplicate, 104 CONFIRMED, 19 CORRECTED, 5 MISSED; P6 143 rows, no
+  duplicate, 131 CONFIRMED, 12 CORRECTED, 3 MISSED. Counts equal the hand-backs.
+- Save cadence: P5 batches 25, 25, 25, 25, 23 (21:07, 21:09, 21:10, 21:12, 21:22 IST; final 21:25); P6 batches of 25
+  or fewer (21:06 to 21:16 IST; final 21:18). No batch over 25 and no 15-minute gap. No deviation in Round 6.
+- Identifier scans of P5/ and P6/: 0 findings. algocore_system main 1c164c9 clean; legacy 970aabf clean, read-only.
+- Independence: neither check names the lead notes, the binding corrections record, BC-01/BC-02 or the H5 points
+  (grep). Each checker had only the writer's own open points.
+
+======================================================================================================================
+2. P5 CHECK: RESOLUTION
+======================================================================================================================
+CORRECTED (19): 18 UPHELD and 1 UPHELD IN PART after reading the code.
+- S007, S095, S098 (start-up order; same point as M04): main.py L3880 runs `order_reconciler.reconcile_once()`
+  synchronously on the main thread (comment L3868-3879, flag L3881, assert L3967-3971) before live_feed.connect
+  (L3947), order_monitor.start (L3960) and order_reconciler.start (L3961). So the first adoption prepass runs at
+  main.py L3880 and ORC L442 is the second; a GTT adopted at L3880 IS checked at the start-up monitor pass (ORC L437).
+  main.py L3894-3899 aborts start-up (return 1) on an active kill switch. `reconcile_once` callers: main.py L3880, ORC
+  L442, L666 only. UPHELD.
+- S010 (same point as M01): extra readers of the switches at main.py L2695-2701 (`_ph3_delivery_active`, bucket split;
+  SYS L197-199 0.70/0.30 with conditional allocation off) and main.py L3458-3464 (config auditor A5 BLOCK,
+  core/config_auditor.py L266-296). A5 does not fire at the committed configuration (12 enabled INTRADAY strategies).
+  Owners A01, A02, A09 (pointers). UPHELD.
+- S013 (intent sources): only CGM L27 says "delivery has traded"; main.py L3105-3106 calls the old false note stale;
+  config/expected_managers.yaml L323, L331 (flip notes L324, L332); core/config_loader.py L756-757 and
+  core/config_auditor.py L253 also say delivery has traded. HISTORICAL intent text only. UPHELD.
+- S014 (same point as M02): OP L2863-2868 returns with a WARNING when qty_filled <= 0; calc_tgt_price and
+  _resolve_fill_rr (OP L2872-2879) run before the try at OP L2896 (FH-36, P1's). UPHELD.
+- S017 (NaN tick; Claude's held point H5-2, raised by the checker): core/instrument_cache.py L147 `float(...)` and
+  L171 `<= 0` only, so a NaN tick passes the cache and ZA L1397; _safe_tick's `t > 0` (CG L232) then falls back to
+  0.05 without any raise. UPHELD, with one precision added by Claude (INTERPRETATION, Decimal semantics, checked with
+  the standard library): an infinite tick passes _safe_tick and then makes round_to_tick raise
+  decimal.InvalidOperation at CG L115 (0 x Infinity) before any broker call; it reaches OP's except Exception like the
+  S027 cases. Whether the instruments file ever carries such a value stays UNKNOWN / NOT ESTABLISHED (A04's).
+- S027 (more exceptions before the broker call): decimal.InvalidOperation from round_to_tick (orders/price_math.py
+  L48-56) for a None, non-numeric or infinite price; a NaN price does not raise there. UPHELD, with one precision by
+  Claude: `int(qty)` (CG L127) raises TypeError for None, ValueError for NaN and OverflowError (not ValueError) for an
+  infinite quantity (standard library check). All reach OP's except Exception (OP L2909, L3202, L3587) or CGM L645.
+- S035 (grep report): the same grep also returns OP L2948 (comment) and FEE L185, L190 (message text, log event
+  name), plus document matches; none is a call. UPHELD.
+- S039 and S121 (SL-row guard; Claude's held point H5-3 for SQ-1): A12's G5b recovery SL is a second writer of SL
+  orders rows (`_g5b_crash_recovery_sl` ORC L3159, insert_order leg "SL" ORC L3339-3342; called at ORC L1003 and
+  L3583). A DELIVERY trade waiting in the exit-retry queue has no ACTIVE gtt_state row, so it is not in the delivery
+  exclusion (ORC L865-870, L978-981), and G5b skips only fills younger than 10 s (ORC L174, L3225). OP L3532-3533's own
+  comment names "a G5b recovery SL placed while this retry waited for a tick". So "never diverts" is too strong; the
+  diversion is taken if G5b (or another writer) has placed an SL row for the trade. Whether G5b fires for such a
+  trade, and with which product, is A12's (pointer). UPHELD.
+- S060 (empty broker answers): the ladder (CGM L486-540) gives the outcomes the checker lists: with holdings and
+  positions empty, every non-review row is finalised "GTT_EXIT" (rung 1 if triggered, else rung 4; active GTTs are
+  deleted first, CGM L519-528); with an empty GTT list and holdings intact, a qty-matched row is recreated in hours or
+  queued (rung 5, CGM L531-539), and a qty-mismatched row goes to rung 3 with no delete and is latched (CGM L515-516,
+  L652-666). UPHELD.
+- S079 and L1-046 (same point as M03): the try covers only CGM L267-275; the reads at CGM L261-266 are outside it.
+  UPHELD (see M03 for the precision).
+- S096 (grep report): adds core/schema.sql L239 (DDL), OP L4228 (docstring), core/migrations.py L72, L129 and
+  reports/daily_trade_review.py L490 (A15's reader); OM L284 is the write (orders/order_manager.py). UPHELD.
+- S105 (threads; same points as M04 and M05): (b) two more callers of the GTT route, OP L697/L1788 -> L1882
+  (OrderPartiallyTerminated) and OP L700/L1914 -> L2032-2072 (OrderStatusChanged fallback, qty_filled > 0 at L1961);
+  (c) the live feed consumer thread data/live_feed.py L142-147 ("live-feed-consumer"), restarted at L648-653,
+  callbacks at L602-606 inside the try at L604-618; chain OP L2912 -> L3408 register_callback -> L3431 -> L3488-3489
+  (the direct evidence ChatGPT asked for is present); (e) the adoption prepass also runs twice on the main thread at
+  start-up. UPHELD. Not carried (Document 08, section 2; Round 2 precedent P2-M03): the two paper-mode sentences
+  ("in paper mode OrderFilled is also published by ZA L2394"; "in paper mode connect() returns before any thread
+  starts").
+- S107 (rate limiter): UPHELD IN PART. The writer's claim holds for Live: every cited acquire (ZA L739, L787, L939,
+  L957, L986, L1266, L1757, L1844) is on the Live branch. The checker's correction lists paper-mode early returns
+  only, which are out of scope (Document 08, section 2; rule 9). Assembly adds "in Live" to the first clause and does
+  not carry the paper list. The notifier part is CONFIRMED with the checker's added detail: CGM L746-748 ->
+  TelegramNotifier.send (alerts/telegram_notifier.py L348-396), an HTTP post with a timeout (L707) on the caller's
+  thread, no queue or thread in that module; returns at L374-382 when Telegram is disabled.
+- S110 (persist failure): CG L140-141 sets the cache before _persist_state (CG L145); a later place_for_fill for the
+  same trade takes the modify branch (CG L124, L131-133), and _persist_state falls back to an INSERT when the UPDATE
+  matches no row (CG L202-216). Only after a restart is adoption the sole binder. UPHELD.
+- S118 (index): CG L9-12 is the "Phase 1 scope" text, not a delivery gate; CG L72 and L111-112 describe a telemetry
+  alarm before the flip; AP-01 and AP-30 must say so (P5-S003 already does). AP-26's stamp is in the INSERT at SS
+  L2338-2342 (L2329-2330 is the docstring). UPHELD.
+- S123 (SQ-3): the persist-failure case IS met by P5 code: the adoption prepass binds a row-less GTT when exactly one
+  OPEN/PARTIAL DELIVERY trade of the symbol has no ACTIVE row, and warns once per GTT id otherwise (CGM L159-253,
+  L304-311); the orphan sweep logs every row-less active GTT (CGM L339-346). The retry-queue case is met by no P5
+  code. ORC's advisory check reads positions only (ORC L756) and skips OPEN/PARTIAL symbols (ORC L768-793). UPHELD.
+
+MISSED (5), all ADOPTED:
+- M01 (selection-gate readers): as S010 above. ADOPTED.
+- M02 (fill-path guards before FEE): as S014 above; the CO path has its own early return (OP L3157-3162). ADOPTED.
+- M03 (unguarded payload reads): ADOPTED with one precision by Claude. A truthy non-dict `condition` or an unsized
+  `trigger_values`/`orders` raises at CGM L262/L265 outside the try; adopt_orphan_gtts has no try at CGM L193, so the
+  adoption prepass ends at ORC L706-707 and its remaining GTTs are not examined. The same shape read at CGM L738
+  (_forensic_log_gtt, reached from CGM L343, L349) is inside the orphan sweep, which reconcile calls at CGM L153 AFTER
+  the per-row ladder (CGM L147-150). So in a monitor pass the rows have already been handled; what is lost is the rest
+  of the sweep (later leaked GTTs are not deleted, later unknown GTTs not logged) and the telemetry count (CGM
+  L155-156); the cap warning (CGM L330-335) has already run. The pass ends at ORC L438 or L688 with an ERROR log.
+- M04 (synchronous start-up reconcile): ADOPTED. The interpretation is narrow and right: at main.py L3880 the threads
+  that run the fill path (order monitor, L3960) and the exit retry (live feed consumer, L3947) have not started.
+- M05 (more callers and a shutdown path): ADOPTED. main.py L4249-4252 -> _shutdown (L1599) -> reconciler stop
+  (L1761-1764) -> order_monitor.cancel_all_entry_orders() (L1768) -> monitor L550-554, L564 _safe_transition(...,
+  "CANCELLED") -> monitor L1322-1342 OrderStatusChanged with qty_filled = entry.filled_qty -> OP L1936-1961, L2071-2072
+  -> FEE's DELIVERY gate -> CG.place_for_fill, on the main thread (the bus calls synchronous handlers in the
+  publisher's thread, core/events.py L321-336). Whether it ever occurred: UNKNOWN / NOT ESTABLISHED. A01's sequence.
+- Citation fix for assembly: the P5 check writes "OM" for broker/order_monitor.py at L1038, L1322-1342, L1334,
+  L550-551, L553-554 and L564 (S105, M05). In P5's abbreviations OM is orders/order_manager.py, so these become
+  "broker/order_monitor.py". Its OM L272-287, L282-287, L284 and L657 are orders/order_manager.py and are right.
+
+Section C (inherited items): 31 IDs and the M2 pointer, 0 copy discrepancies. L1-046 CORRECTED: UPHELD (as M03). The
+precision notes on L1-016, L1-034, L1-088, R-19 and R-10 follow the corrections above and are accepted.
+Section D (open points 1-7): all agree with the code as re-read in Round 5 and above.
+
+======================================================================================================================
+3. P6 CHECK: RESOLUTION
+======================================================================================================================
+CORRECTED (12), all UPHELD after reading the code:
+- S042, S078, S123 (line references): fetch_all is SS L576-586; orders/eod_squareoff.py try L513, publish L514-525,
+  except L526-527.
+- S048: _parse_ts catches only ValueError and TypeError (ST L880); astimezone (ST L877) can raise OverflowError for a
+  timestamp near year 1 (standard library check), so "cannot raise" is too strong. INTERPRETATION.
+- S051: `set_mode(` also matches core/effect_telemetry.py L123 and main.py L2585 (another function); LiveFeedManager.
+  set_mode (data/live_feed.py L206-209) still has no caller. "In Live the bid and ask are 0.0" rests on A05 LF-12:
+  INTERPRETATION at A11's side.
+- S053: inning 3's entry is always a tick LTP (cascade needs "SL" or "TGT", ST L605; EOD closes with "EOD", ST L449).
+- S087: the four table names also occur in comments, docstrings and display text that read nothing (for example
+  main.py L3091, SYS L710, CL L2027, core/schema.sql L205, ops_dashboard/backend/api/analytics.py L4). The conclusion
+  (no other reader; market_execution_context has none) stands.
+- S093 and L1-025 (open point 7): KNOWN DEFECT condition (a) fails as well as (c). The code has no mechanism for a
+  second close of an already closed inning (no still-active test, no predicate in SS L2850-2866, the pop at ST L580
+  unused): a requirement the path omits (A01 AUDIT section 1.6; precedent C10e, reclassified to ISSUE / FACT for
+  this reason). (c) fails at `enabled: false` (SYS L504; precedent C7c). Label unchanged: FACT and INTERPRETATION, no
+  KNOWN DEFECT. The same reading applies to P5-S038/S122 (the P5 checker's note: (a) fails as well as (c)).
+- S102: the no-row recovery fire (orders/eod_squareoff.py L1887) has no try, _fire's steps 2-4 (L380-432) are not
+  wrapped, and post_wire_init (L182-189) runs at main.py L3866 in _main_locked, whose caller has only try/finally
+  (main.py L2187-2192). So a raise there ends start-up; the "window" sentence does not follow. What the process then
+  does is A01's.
+- S104: only main.py L3880 runs before the order monitor starts; the CNC GTT monitor's start-up pass runs inside
+  order_reconciler.start() (ORC L435-439) at main.py L3961, after main.py L3960.
+- S122: ThreadPoolExecutor.submit queues the item and then starts a worker; if Thread.start raises (RuntimeError),
+  submit raises (standard library concurrent/futures/thread.py, _adjust_thread_count). So "only while the process
+  exits" is too strong. Precision by Claude: this applies to a submit made before a worker has been started.
+- S139: AP-28 must read "may be lost at a stop (P6-S103)", keeping P6-S103's qualification.
+
+MISSED (3), all ADOPTED:
+- M01: ST stores bus (L135) and live_feed (L139) and never reads self._bus or self._live_feed; the docstring (L108)
+  says live_feed is the EOD fallback, but the fallback is _last_price, else entry price (L447-448). ADOPTED.
+- M02: the recorder has no duplicate check: the three tables have only an AUTOINCREMENT id and no UNIQUE
+  (core/schema.sql L1050-1140; no UNIQUE index in any .sql or .py), so a repeated event adds rows. ADOPTED.
+- M03: with `enabled: true` the tracker's synchronous handlers run in the publisher's thread (core/events.py
+  L321-328): trades read, the inning-1 INSERT (ST L388) in a BEGIN IMMEDIATE transaction with a 30 s busy timeout,
+  the alert (ST L398; notifier.send ST L737-742), is_market_open (ST L405). ADOPTED, with one line fix: BEGIN
+  IMMEDIATE is SS L531 (the check says L536, which is the ROLLBACK). Not reached at `enabled: false` (SYS L504).
+
+Section C: no discrepancy against Revision 3; L1-019's and L1-025's notes follow S102 and S093. Section D: open
+points 1-6 CONFIRMED; point 7 as S093 above.
+
+======================================================================================================================
+4. CLAUDE'S HELD POINTS (Round 5, held until now so the checkers stayed independent)
+======================================================================================================================
+- H5-1 (P6 SQ-1, P6-S142): ANSWERED BY THE APPROVED INDEX, not a scope question. reports/ is in A15's Paths
+  (MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L183) and scripts/backup_restore_drill.py is A03's (Appendix A,
+  L290). Assembly replaces "recorded here as pointers with no owner" with pointers to A15 (reports/daily_report.py,
+  reports/daily_trade_review.py) and A03 (backup_restore_drill.py). The checker confirmed the cited facts.
+- H5-2 (P5-S017 NaN tick): raised by the checker; UPHELD (section 2).
+- H5-3 (P5 SQ-1 to SQ-3): go to P7 as cross-part items, now with the Round 6 facts: SQ-1's premise corrected (A12's
+  G5b may write the SL row; joins P2's SQ-1 and the A12 handoff); SQ-2 confirmed ((a) and (c) fail); SQ-3 corrected
+  (the persist-failure case is met by the adoption prepass and the sweep's log; the retry-queue case by none).
+- H5-4 (P5-S091): ADDED CORRECTION by Claude. The draft calls scripts/backfill_closure_source_w8.py "A19's"; the index
+  gives it to A12 (Appendix A, L309). The checker confirmed S091 without noticing. Assembly writes "A12's".
+- P5-S105(c) direct evidence (OP L3408, L3431), which ChatGPT required: present in the check (S105 row; open point 3).
+
+======================================================================================================================
+5. CLAUDE'S OWN ERRORS FOUND IN THIS ROUND
+======================================================================================================================
+- BRIEF_P6.md L5 defines "MON orders/order_monitor.py"; the file is broker/order_monitor.py (orders/order_monitor.py
+  does not exist). The P6 draft copies the abbreviation line (draft L7) but uses MON nowhere; the draft and the check
+  cite broker/order_monitor.py in full. No fact is affected. Assembly drops or fixes the abbreviation.
+- Claude's Round 5 notes said of P5-S017 that "the conclusion holds"; the checker rightly found the writer's
+  "falls back only on a raise" incomplete. Not a correction to any sent file: the notes were held, never sent as a
+  finding.
+
+======================================================================================================================
+6. KNOWN DEFECT, LEADS AND ASSEMBLY INPUTS
+======================================================================================================================
+- No statement of P5 or P6 is a KNOWN DEFECT after the checks.
+- Assembly inputs from this round: every verdict above as resolved (P5: 19 corrections, S107 in part, 5 MISSED; P6: 12
+  corrections, 3 MISSED); Claude's precisions (S017 infinite tick, S027 OverflowError, M03 sweep order, P6-M03 L531,
+  P6-S122 first submit); H5-1 pointers; H5-4 correction; the "OM" citation fix; the MON abbreviation fix; the paper-
+  mode sentences of S105 and S107 not carried. These join the Round 2 and Round 4 inputs and BC-01/BC-02 (binding
+  record Rev 1), which the assembler applies text for text.
+- Pointers for P7: P5 SQ-1 to SQ-3 (H5-3); P5-M05 (shutdown placement, A01); P6-M02 (duplicate rows, G28/A4 input);
+  P5-S039/S121 and A12's G5b.

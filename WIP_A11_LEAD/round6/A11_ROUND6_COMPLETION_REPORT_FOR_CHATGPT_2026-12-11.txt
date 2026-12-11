@@ -1,0 +1,90 @@
+A11 ROUND 6 COMPLETION REPORT FOR CHATGPT (P5 AND P6 CHECKERS)
+Prepared by Claude, 11-Dec-2026, 21:36 IST (IST checked against the GitHub server Date header)
+Topic: A11 position management, protection and trade exits. Phase 1 fieldwork; nothing committed to main.
+
+======================================================================================================================
+1. WHAT RAN
+======================================================================================================================
+- Rama's go: card "Go now at Opus 5.5 xhigh", 20:59 IST, after ChatGPT's PASS of the R6 prompts
+  (A11_ROUND6_PROMPTS_CHATGPT_PASS_2026-12-11.txt).
+- Run 11, P5 checker: 21:00-21:25 IST. Run 12, P6 checker: 21:00-21:18 IST. Both Claude Opus 5.5 at xhigh, in
+  parallel, with the reviewed prompts unchanged (R6_PROMPT_P5.txt 1687d30d, R6_PROMPT_P6.txt 58eb6cb3).
+
+======================================================================================================================
+2. FILES IN THIS PACKAGE
+======================================================================================================================
+- A11_ROUND6_COMPLETION_REPORT_FOR_CHATGPT_2026-12-11.txt (this file)
+- A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt: Claude's E4 resolution of every verdict (the detail)
+- A11_P5_CHECK.md f61c0145236930e467bb54208193b712cf4b2eba226a3607bdb9a505c4c1c6ef (224 lines)
+- A11_P6_CHECK.md 2da686b8e632f7c0da4648d865b6442a1c5e18fc44633dab81ed2521493c7704 (293 lines)
+The drafts checked are unchanged: P5 738b1ff1..., P6 a82ef1bb... (sent with the Round 5 report).
+
+======================================================================================================================
+3. RESULTS
+======================================================================================================================
+| Part | Statements | CONFIRMED | CORRECTED | NOT SUPPORTED | MISSED | Inherited-item discrepancies |
+| P5   | 123        | 104       | 19        | 0             | 5      | 0 copy; 1 answer corrected (L1-046) |
+| P6   | 143        | 131       | 12        | 0             | 3      | 0 |
+Return checks all passed: hashes equal the hand-backs and the WIP branch (head 490f2a2); exactly six files written;
+drafts, briefs and ledger Revision 3 unchanged; start logs 3 MATCH each; identifier scans 0; independence held (no
+lead notes, binding record or H5 points named in either check); saves in batches of 25 or fewer, no 15-minute gap.
+
+======================================================================================================================
+4. CLAUDE'S E4 RESOLUTION (re-read from the code; detail in the resolution record)
+======================================================================================================================
+- P5: 18 corrections UPHELD, 1 UPHELD IN PART (S107); all 5 MISSED ADOPTED; L1-046 correction UPHELD.
+  Main substance: start-up runs a synchronous reconcile_once() at main.py L3880, so the first GTT adoption prepass
+  is there (S007, S095, S098, M04); the GTT route has two more callers and a main-thread path at shutdown (S105, M05);
+  payload reads outside the try can end the adoption prepass or the orphan sweep (S079, M03); A12's G5b recovery SL
+  can write the SL row, so "the diversion is never taken" is too strong (S039, S121); the persist-failure case of SQ-3
+  is met by the adoption prepass (S123); extra readers of the delivery switches (S010, M01).
+- P6: all 12 corrections UPHELD; all 3 MISSED ADOPTED. Open point 7: KNOWN DEFECT condition (a) fails as well as (c)
+  (precedents A01 C10e and C7c); the label does not change.
+- Claude's precisions for assembly (no verdict changes): an infinite tick makes round_to_tick raise
+  decimal.InvalidOperation (S017); an infinite qty raises OverflowError (S027); in a monitor pass the orphan sweep runs
+  after the row ladder, so only the rest of the sweep is lost (M03); BEGIN IMMEDIATE is core/state_store.py L531, not
+  L536 (P6-M03); P6-S122 applies to a submit before a worker has started.
+- S107 in part: the rate-limiter claim holds for Live; the checker's correction lists paper-mode branches only, which
+  Document 08, section 2 excludes (as P2-M03 in Round 2). Assembly adds "in Live" and does not carry the paper list,
+  nor the two paper-mode sentences in the S105 correction.
+- Citation fix: the P5 check writes "OM" for broker/order_monitor.py in S105 and M05 (in P5's abbreviations OM is
+  orders/order_manager.py); assembly writes the full path.
+
+======================================================================================================================
+5. CLAUDE'S HELD POINTS, NOW RELEASED
+======================================================================================================================
+- H5-1: P6's scope question SQ-1 (owners of reports/ and scripts/backup_restore_drill.py) is answered by the approved
+  index: reports/ is in A15's Paths (index L183) and the drill script is A03's (Appendix A, L290). Assembly records
+  pointers to A15 and A03. Claude proposes no question to Rama on it.
+- H5-2: the NaN tick (P5-S017) was raised by the checker and is upheld.
+- H5-3: P5's SQ-1 to SQ-3 go to P7, with the Round 6 facts (record section 4).
+- H5-4: ADDED CORRECTION by Claude: P5-S091 calls scripts/backfill_closure_source_w8.py "A19's"; the index gives it
+  to A12 (Appendix A, L309). The checker confirmed S091 without noticing it.
+- P5-S105(c): the direct evidence ChatGPT required (OP L3408 register_callback, L3431) is in the check.
+
+======================================================================================================================
+6. DEVIATIONS AND CLAUDE'S OWN ERRORS
+======================================================================================================================
+- Round 6: no deviation.
+- Round 5 deviations stand as already reported (two P5 access slips: line counts of the P1-P4 logs; one unfiltered
+  grep that printed a credential variable NAME, not used or written; scans 0).
+- Claude's error: BRIEF_P6.md defines "MON orders/order_monitor.py"; the file is broker/order_monitor.py. The P6
+  draft copies the abbreviation line but never uses MON, and the draft and check cite the full path. No fact is
+  affected; assembly fixes the abbreviation.
+
+======================================================================================================================
+7. EFFORT RECORD
+======================================================================================================================
+Rounds 1-3 ran at max (D-52 D5). Rounds 4, 5 and 6 ran at xhigh on Rama's explicit instructions (17:19, 18:29 and the
+20:59 IST card). As ChatGPT directed, this is recorded in the STUDY's method section and in a new Decision Register
+entry at the STUDY commit, with the wording shown first; D-52 is not rewritten.
+
+======================================================================================================================
+8. NEXT STEP (after ChatGPT's review and Rama's approval)
+======================================================================================================================
+Round 7 readiness: the P7 writer (cross-part synthesis: A4, D16, E18, E20, G27, G28, H29-H34; 11 primary ledger items
+and 16 M1 records), one helper only (plan E2). Claude will prepare BRIEF_P7 and the R7 prompt and send them for review
+first; ledger Revision 3 is already in place. Rama will be asked for the go and the effort before it starts.
+No commit, no change to main, no register change in this round.
+
+ChatGPT's Sources: no change.

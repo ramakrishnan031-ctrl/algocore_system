@@ -1,0 +1,96 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A10 — APPROVAL CHANGES (DECISION REGISTER, D-51): EXACT DIFF FOR CHATGPT'S REVIEW
+Date: 11-Dec-2026 (08:33 IST)
+From: Claude, for ChatGPT (given by Rama)
+Base: GitHub main = 90c9bc9 (Topic Completion Register 125th version, A10 UNDER REVIEW; your PUSH VERIFIED of 10-Dec-2026)
+Nothing is staged or committed.
+
+FILES FOR THIS REVIEW
+1. A10_APPROVAL_CHANGE_REPORT_FOR_CHATGPT_2026-12-11.txt (this report)
+2. A10_APPROVAL_EXACT_DIFF_2026-12-11.txt — the exact diff, SHA-256 8c18b00df6f9912fa21dde6c4a936b595915f7a3f768b961b2bfa9c8e2493cce
+   14 files: 13 modified, 1 added (the RECONCILED TOPIC RECORD); 14 files changed, 859 insertions(+), 51 deletions(-)
+3. A10_RECONCILED_TOPIC_RECORD_2026-12-10_REV2_APPROVAL.md — the record as it will be committed (Revision 2), for easier reading;
+   SHA-256 d2709d26ca0790024ed1dbe84440ece7116526ac70d3ca13224f07ac397388db; identical to the added file in the diff.
+4. A10_APPROVAL_READABLE_CHANGES_2026-12-11.txt — the same changes in readable form (each changed line cut to its
+   changed words; the record compared with its Revision 1); an aid only: the exact diff is the review object.
+
+1. RAMA'S DECISIONS (his decisions file of 10-Dec-2026, given at 23:43 IST; Claude's read-back confirmed: "CONFIRMED AS WRITTEN", 11-Dec-2026, 08:33 IST)
+P1 option (b), P2 option (a), P3 option (b), P4 option (a), P5 option (A).
+
+2. WHAT CHANGES, BY DECISION
+P1 (b) — wording only, over the complete scope of the record's Revision 1 (which you passed):
+- AUDIT, now Revision 5: "latent" removed from AE-16's title and result field (lines 882, 890) and from the two
+  disposition cells that repeat its result (356, 633); AE-36: "latent" removed and the leftover "proposed" replaced by
+  "counted as ISSUE ... CD-6" in its title (898), its result field and that field's heading (904) and part AE's totals
+  (961); both titles aligned in section 11.1 (2244, 2245). Kept as history: the draft wording (893), CD-11 (2383) and
+  section 15.4's row 6 (2420).
+- Intent-sources file, IC-011 (line 324): last cell now "ISSUE, counted, with no severity word (the AUDIT, section 15.2:
+  CD-6, CD-11)".
+- Audit Findings Register: the AE-16 and AE-36 rows' Finding and Classification cells quote Revision 5 (lines 1862,
+  1863); the section's note (1773) records the alignment.
+- Unchanged: ISSUE classification, T3 treatments, the KNOWN DEFECT dispositions, the ISSUE/MATCH/UNKNOWN counts,
+  "latent" 21 and "minor" 14. Every line stays in place, so every "AUDIT line N" reference still holds.
+P2 (a) — Open Issues Register, A10-01: only the last sentence of "Next action" (line 5968). It stays OPEN QUESTION.
+P3 (b) — Open Issues Register, A10-03, A10-04, A10-06, A10-07 (lines 5993, 6008, 6038, 6053): "put to Rama in the
+  answer sheet's wording", with the AUDIT's wording added beside it. No answer, status, treatment or count changes.
+P4 (a) — AL-M02 recorded as shown with the package and noted for awareness only: the Open Issues Register's A10
+  discussion note (line 5911), the Topic Completion Register's "Issues raised with Rama", D-51 and the record (sections
+  15.2 and 22.1). Not in the Audit Findings Register, because AL-M02 is not an entry there (unclassified, not counted
+  on A10's side). A09-07 is not reopened; no A03 or A09 record changes.
+P5 (A) — the approval, modelled on A09's approval commit (3d46edb):
+- STUDY, AUDIT and the seven evidence files: status line (line 3) marked APPROVED (D-51); a note appended to the
+  revision line (line 5).
+- RECONCILED TOPIC RECORD added: Revision 2 of the Revision 1 you passed (SHA-256 63ee15ac…). Rama's decision is
+  recorded under each point P1 to P5 and where it bears (sections 1.1, 9, 10, 11, 13, 14, 15.2, 16, 19 and 22.2);
+  section 23 gives the approved closure position (as A09's record does); section 24 gives each file's hash at
+  0899107 (DRAFT) and at the approval commit (APPROVED).
+- Audit Findings Register (68th version): the A10 Source line (APPROVED) and the Entries line ("approved").
+- Open Issues Register (72nd version): the A10 Source line (APPROVED).
+- Topic Completion Register (126th version): your PUSH VERIFIED of 90c9bc9 recorded; Status APPROVED BY RAMA (A10
+  closes once you verify the approval commit); the STUDY, AUDIT, RECONCILED TOPIC RECORD, Approval and Publication
+  reference fields. Closure date stays "Not closed."
+- Decision Register (33rd version): D-51 added, modelled on D-47.
+
+3. CHECKS (working tree on base 90c9bc9)
+- Validator (validate_algocore_workspace_2026-11-04.py): 95 checks, PASS (0 failed).
+- git apply --check of the exact diff on a clean worktree at 90c9bc9: PASS.
+- Identifier scan of the 14 files: 0 findings.
+- Line counts unchanged in the 12 modified topic and register files; the Decision Register gains 14 lines (D-51);
+  the record has 793 lines.
+- By script: all 45 A10 rows of the Audit Findings Register match the AUDIT (Finding = record title; Classification =
+  opening of the result field); every one of the 40 ISSUE results in AUDIT section 11 agrees with its record's result
+  field (AE-16 and AE-36 now aligned; AS-08 and AL-04 in AUDIT 11's shorter form, as before); the record's section 24 hashes equal the files' bytes, its DRAFT hashes equal
+  0899107, and the six STUDY evidence hashes there equal STUDY section 13; the record's IC-011 cell equals the
+  intent-sources file's; no placeholder is left.
+
+4. POINTS FOR YOUR ATTENTION
+(a) Dates: the decisions are dated 10-Dec-2026 (D-51's date; "approved by Rama on 2026-12-10"). The version and
+    revision notes (AUDIT Revision 5, record Revision 2, the registers' new versions) are dated 11-Dec-2026, because
+    the changes were made after midnight IST.
+(b) STUDY section 13 keeps the evidence hashes of 2a43913 (status line DRAFT). The STUDY's revision note and the
+    record's section 24 say so, and section 24 gives both hashes.
+
+5. AFTER YOUR PASS
+Rama's explicit commit approval, then one commit, "A10 topic package approved by Rama (D-51)" (the staged diff's SHA
+checked against the reviewed SHA; validator re-run), push, and a post-push report for your verification. After your
+PUSH VERIFIED, the closure update (Topic Completion Register: A10 CLOSED), as for A09 (62d3e5e). A11 does not start
+before A10 is CLOSED (D-23).
+
+Proposed commit message:
+A10 topic package approved by Rama (D-51)
+
+The A10 RECONCILED TOPIC RECORD (Revision 2) added as the topic's authoritative
+document; the STUDY, the AUDIT and the seven evidence files marked APPROVED; by
+Rama's decision on P1 (option (b)), the AUDIT's Revision 5 and the intent-sources
+file's IC-011 align the wording of AE-16 and AE-36 with CD-11 and CD-6 (wording
+only; every line in place). The Decision Register's D-51, with his decisions on
+section 22.1 of the record (P1 option (b), P2 option (a), P3 option (b), P4
+option (a), P5 option (A)); the Open Issues Register records the approval:
+A10-01's "Next action" (reading kept OPEN), the question wording of A10-03,
+A10-04, A10-06 and A10-07 (P3) and AL-M02 shown with the package (P4); the Audit
+Findings and Topic Completion registers record the approval (A10 APPROVED BY
+RAMA; it closes once this commit is verified). No finding, count,
+classification, treatment or open item changed. Reviewed by ChatGPT (PASS);
+Rama's go-ahead given.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

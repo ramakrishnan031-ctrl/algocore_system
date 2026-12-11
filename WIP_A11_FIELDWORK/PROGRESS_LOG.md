@@ -25,3 +25,7 @@
 - Briefs written in briefs/: BRIEF_COMMON.md, BRIEF_P1.md, BRIEF_P2.md, BRIEF_CHECK_COMMON.md (scan 0). Model: A10 briefs on wip/a10-fieldwork (TOOLS_SNAPSHOT, P1, P2).
 - Next: readiness confirmation for ChatGPT; ask Rama before starting Round 1 (P1, P2 writers; Opus 5.5 max per D-52 D5).
 - 12:02 IST readiness file round1/A11_ROUND1_READINESS_FOR_CHATGPT_2026-12-11.txt (sha 4c67b880...) delivered to /mnt/project-files/a11/round1/; asking Rama (card) before Round 1.
+
+## 11-Dec-2026 12:06 IST - Round 1 started
+- Rama "Proceed" 12:06 IST with ChatGPT A11_ROUND1_AUTHORISATION_TO_CLAUDE_2026-12-11.txt (PASS - READY TO START); card closed (option 0).
+- Launching P1 writer and P2 writer together: Agent general-purpose, model opus (Claude Opus 5.5), effort max (D-52 D5). Briefs: briefs/BRIEF_COMMON.md + BRIEF_P1.md / BRIEF_P2.md.

@@ -1,4 +1,4 @@
-A10-FILES COMPLETENESS SWEEP (Claude, 11-Dec-2026 ~11:00 IST; static parse of source text at 970aabf; nothing imported or run)
+A10-FILES COMPLETENESS SWEEP (Claude, 11-Dec-2026 10:57 IST; static parse of source text at 970aabf; nothing imported or run)
 Why: Rama's caution (11-Dec 10:53 IST): A10 ran at Opus 5.5 high, so A10-derived maps may be less deep; check before relying on them.
 Scope: every function in orders/order_placer.py (47), order_manager.py (16), full_entry_engine.py (4), order_protocol_co.py (4),
 order_protocol_limit.py (7), entry_engine.py (2) = 80, compared with ledger Table L3 (FH-01..FH-37). Script: opening/a10_sweep.py.
@@ -6,8 +6,8 @@ Result:
 - No exit-side function is missing from L3. Functions outside L3 are entry-side or generic helpers.
 - Entry-path branches that touch exit legs (studied by A10 as entry-side; A11 cites, does not re-study) -> proposed FH-38 (cited only):
   OP.place L1563-L1731 (SL/TGT legs registered in _fill_map and the monitor only if the entry engine returns their broker ids;
-  A10 P2-S060); OP._persist_entry_orders L4677-L4698 (SL/TGT rows "normally empty here; kept for safety"); LIM.execute L240-L247
-  and CO.execute L157-L165 (sl/tgt ids returned empty: deferred to place_exits); CO.execute L123-L133 (the CO's built-in SL
+  A10 P2-S060); OP._persist_entry_orders L4677-L4701 (SL/TGT rows "normally empty here; kept for safety"); LIM.execute L239-L248
+  and CO.execute L156-L165 (sl/tgt ids returned empty: deferred to place_exits); CO.execute L123-L133 (the CO's built-in SL
   bracket, trigger_price=sl_price; A10 P2-S027, P2-S032). Parts: P1 (A3, B5), P3 (C9: the CO stop-loss that SmartTgtManager
   modifies).
 - Generic helpers used by exit code, cited at A11 call sites only: OM.insert_order L289-L337 (legs ENTRY|SL|TGT|EOD|CANCEL),
@@ -16,3 +16,5 @@ Records check on models (for Rama): A10 STUDY Opus 5.5 high (D-48); A10 AUDIT ro
 A08 STUDY: 5 of 12 part helpers high (A08_STUDY L50-L56); A09 AUDIT max (A09 RTR L41), A09 RTR drafted at high (L43);
 A01-A07 records name no model.
 To report: in the opening-diff review file for ChatGPT (FH-38 as an addendum; L3 37 -> 38 rows; no new study scope).
+Correction (11:17 IST, Claude's re-check at the baseline): FH-38 ranges are OP L4677-L4701 (was L4698: the TGT spec
+ends at L4701), LIM L239-L248 and CO L156-L165 (whole return statements); OP place L1563-L1731 and CO L123-L133 confirmed.

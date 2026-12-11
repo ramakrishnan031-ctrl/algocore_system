@@ -1,0 +1,103 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A11 OPENING: READ-BACK OF YOUR ANSWERS (D1 TO D5), REVISION 1
+Date: 11-Dec-2026, 11:17 IST
+For: Rama
+Prepared by: Claude
+Revision 1: only the FH-38 line ranges in section 4 are corrected (my own re-check of the code); nothing else
+changed. It replaces A11_OPENING_READBACK_FOR_RAMA_2026-12-11.txt.
+Basis: A11_OPENING_DECISIONS_FOR_RAMA_2026-12-11.txt; ChatGPT's review
+A11_OPENING_PACKAGE_CHATGPT_REVIEW_TO_CLAUDE_2026-12-11.txt (a PASS for your decision stage only: not an approval of
+fieldwork or of any commit); your two points of 10:53 IST; your answer in this chat at 11:06 IST.
+
+Please check that this is what you meant. Nothing has been staged or committed. The exact register change goes to
+ChatGPT for review only after you confirm, and nothing is committed without your approval on a card.
+
+======================================================================
+1. YOUR ANSWER, IN YOUR WORDS
+======================================================================
+
+"Sorry for the interruption, my answer: Select Option A — all five decisions as recommended."
+
+======================================================================
+2. YOUR ANSWERS, AS I WILL RECORD THEM (Decision Register, D-52)
+======================================================================
+
+D1 (a)  A11 studies in full the stop-loss, target, retry and emergency-exit code that sits inside A10's files (about
+        3,000 lines, mostly orders/order_placer.py: Table L3 of the opening ledger). The files stay A10's, and nothing
+        in A10's records changes.
+
+D2 (a)  A11 examines its own side of all 109 inherited items: the 100 items that earlier topics handed to A11 by
+        name, and the 9 that A10 passed on as pointers to A11 (A05 LF-13 and LF-17 among them). Nothing in an
+        earlier topic's record changes.
+
+D3 (a)  A11 examines its own side of the 54 earlier records that name A11 in their Owner text but were never handed
+        to it (16 problems or unknowns and 38 "works as intended" checks), and lists with pointers the 6 other
+        register rows that mention A11. Every record stays with its own topic, and nothing earlier changes.
+
+D4 (a)  The study method as proposed: 7 parts (P1 to P7). For each part, one helper writes and a different helper
+        checks it line by line against the code; then one helper assembles the study, another checks the assembly,
+        and I do my own final check and answer for all of it. At most 2 helpers at a time: 16 helper runs in 10
+        rounds. Helpers only read: nothing in the old system is run, and no broker or other outside system is
+        contacted. Work is saved and backed up to the temporary branch wip/a11-fieldwork (never main) after every
+        section, through the identifier scan; a helper that stops resumes from its last save.
+
+D5 (1)  Opus 5.5 at max effort on 11 and 12 Dec (your one-time permission). For any round that starts on or after
+        13 Dec, you choose max or high before that round starts.
+
+======================================================================
+3. YOUR POINT OF 10:53 IST ON A10'S DEPTH (recorded with D4)
+======================================================================
+
+Your words: "All topics A01-A09 used Opus 5.5 max, But used Opus 5.5 high for A10, so A10 might have slight less
+depth things, suppose if we use A10 as base for A11 so be cautious and act suitably".
+
+Recorded as part of the method: A10's study and audit are used only as leads. Every fact that A11 relies on is
+proved again from the code at the baseline, and each checker re-verifies every reference taken from A10's records.
+
+For accuracy, the records say: A10's STUDY ran at high (D-48); A10's AUDIT ran at high in rounds 1 to 3 and at max in
+rounds 4 to 6 (D-50); A08's STUDY ran 5 of its 12 part-helper runs at high; A09's AUDIT ran at max, and A09's
+RECONCILED TOPIC RECORD was written and checked at high; the A01 to A07 records do not name a model. D-52 will quote
+your words and state these facts as they are, without changing any earlier record.
+
+Already done on that basis: a check of all 80 functions in A10's six order files found no stop-loss, target or exit
+function missing from Table L3.
+
+======================================================================
+4. ONE ADDITION TO TABLE L3 (FH-38), FOR CHATGPT'S SEPARATE REVIEW
+======================================================================
+
+That check found entry-path code that touches the stop-loss and target legs, which A10 studied as entry-side work.
+It is added as one new row, FH-38, "cited only": A11 points to it and does not study it again. Table L3 goes from
+37 to 38 rows. No other count or finding changes.
+
+FH-38 covers, in A10's files at the baseline:
+  orders/order_placer.py         place(), L1563-L1731, and _persist_entry_orders(), L4677-L4701
+  orders/order_protocol_limit.py execute(), L239-L248
+  orders/order_protocol_co.py    execute(), L123-L133 (the cover order's built-in stop-loss) and L156-L165
+
+Corrected in Revision 1: L4677-L4698 is now L4677-L4701 (the earlier range cut off the last three lines of the
+target-order block); L240-L247 is now L239-L248 and L157-L165 is now L156-L165 (each now covers the whole
+statement). Same code, same row; no count or finding changes.
+
+The opening diff shows it as an explicit addition, so that ChatGPT can review it on its own.
+
+======================================================================
+5. YOUR POINT 2 (THE THREAD NAME)
+======================================================================
+
+Done: this thread is now "Discussion -8 (A11 to A11)". It is not a register matter, so nothing is recorded.
+
+======================================================================
+6. WHAT HAPPENS AFTER YOU CONFIRM
+======================================================================
+
+(1) I send ChatGPT the exact opening diff: the Topic Completion Register (128th version: A11 IN PROGRESS) and the
+    Decision Register (34th version: D-52), with a change report, the validator and identifier-scan results and the
+    SHA-256 of the diff.
+(2) ChatGPT reviews it.
+(3) You approve the commit on a card.
+(4) I commit and push; ChatGPT checks the push (PUSH VERIFIED).
+(5) I tell you the helpers are ready and ask whether you would like to say anything.
+(6) Round 1 starts: the writers for P1 and P2, on Opus 5.5 max.
+
+Please reply "CONFIRMED AS WRITTEN", or tell me what to change.

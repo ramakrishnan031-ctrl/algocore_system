@@ -966,7 +966,69 @@ consolidation); here only P2's code is read.
   ESTABLISHED.
 
 ## 8. FH-35 as used, and the configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S179 to P2-S186. FH-35 is the ledger row "OrderPlacer maps and settings used by
+the exit paths: _LEG_TO_EXIT_REASON OP:415-419, _PROTOCOL_TO_PRODUCT OP:425-428, _TERMINAL_ORDER_STATUSES OP:435-437,
+smart_tgt_manager and config, breakeven_manager, emergency_exit_buffer_pct" (ledger L909-912). A02 keeps the key
+definitions; committed values are quoted from config/system_config.yaml; production values are UNKNOWN / NOT
+ESTABLISHED (P2-S185).
+
+### 8.1 FH-35 where P2's code uses it
+- P2-S179 [FACT] _TERMINAL_ORDER_STATUSES (OP L435-437) is read once in P2's code, by the TGT guard at OP L2699 (P2-S051).
+  P2's two other status filters are separate literals: the SL lookup's SQL (SS L1764-1765, the same five values) and
+  _cancel_trade_resting_exits's four-value list (OP L3838, without REJECTED; P2-S132).
+- P2-S180 [FACT] _LEG_TO_EXIT_REASON (OP L415-419) and _PROTOCOL_TO_PRODUCT (OP L425-428) are not read in P2's code; they
+  are read in the exit-fill handler at OP L2299 and L2328 (P4). P2's code writes the fill-map fields they are applied to:
+  leg "TGT" with order_protocol "LIMIT_TRIPLE" (OP L2786-2794); legs "SL" and "TGT" with "LIMIT_TRIPLE" (L3705-3756); leg
+  "EOD" with fill_entry.order_protocol (L3977-3985). Through those maps an emergency-exit fill carries exit reason
+  "EOD_SQUAREOFF", a retried TGT's fill "TGT_HIT", and a "LIMIT_TRIPLE" entry the product "MIS".
+- P2-S181 [INTERPRETATION] The retried TGT's fill-map entry always says "LIMIT_TRIPLE" (P2-S074), and neither
+  retry_tgt_for_trade nor its callers test the trade's protocol (P2-S052; the reconciler's flag write at ORC L4458-4463
+  has no protocol test in the lines read). So a TGT retried for a trade whose ENTRY product is CO or CNC would be placed
+  with the intent derived from that product (OP L2708-2709) but mapped as MIS at the exit-fill handler. The
+  TgtRetryConfig docstring describes the feature as for "A LIMIT_TRIPLE trade whose SL is live" (CL L1931-1932). Whether
+  a non-LIMIT_TRIPLE trade is ever flagged is UNKNOWN / NOT ESTABLISHED (A12 for the flag setter; P3 and P5 for the CO
+  and CNC paths; scope question SQ-1). An emergency exit's fill carries the same exit reason as a scheduled EOD
+  square-off (P4 records what the handler stores).
+- P2-S182 [FACT] smart_tgt_manager, smart_tgt_config and breakeven_manager (OP L575-577, L620-622) are not used in P2's
+  code (grep of OP: their uses are at L1747-1749, L2176-2236 and L2488-2491, outside OP L2660-2823 and L3330-4064).
+  emergency_exit_buffer_pct is the key at P2-S184 (g).
+
+### 8.2 Configuration keys read by P2's code (H29)
+- P2-S183 [FACT] The tgt_retry section: SystemConfig.tgt_retry is optional, built from TgtRetryConfig when absent
+  (Field(default_factory=TgtRetryConfig), CL L2010), and refuses unknown keys (extra="forbid", CL L1936). main.py reads
+  it once, tgt_cfg = app_config.system.tgt_retry (main.py L3143), and passes four values to the manager (L3150-3153).
+- P2-S184 [FACT] Keys, readers, code defaults and committed values:
+  (a) system.tgt_retry.enabled: main.py L3153; default True (CL L1937; TRM L64); committed true (SYS L487). False makes
+      start() return without a thread (P2-S006).
+  (b) system.tgt_retry.poll_interval_sec: main.py L3150; default 30 (CL L1938; TRM L61); loader refuses < 1 (CL
+      L1942-1947); TRM applies max(1, int(v)) (P2-S002); committed 30 (SYS L488).
+  (c) system.tgt_retry.max_attempts: main.py L3151; default 5 (CL L1939; TRM L62); loader refuses < 1 (CL L1949-1954);
+      TRM max(1, int(v)); committed 5 (SYS L489).
+  (d) system.tgt_retry.backoff_base_sec: main.py L3152; default 30 (CL L1940; TRM L63); loader refuses < 1 (CL
+      L1956-1961); TRM max(1, int(v)); committed 30 (SYS L490).
+  (e) TRM's market_hours_guard (default True, TRM L66), crash_alert_threshold (3, L67) and crash_realert_interval_sec
+      (3600, L68) are constructor parameters that main.py does not pass (main.py L3144-3155): code values only, no key.
+  (f) trading_hours.market_open "09:15" and market_close "15:30" (SYS L103-104) and the special sessions (SYS
+      L116-121): not read by TRM, which uses MW's module constants (P2-S014 to P2-S017).
+  (g) capital.emergency_exit_buffer_pct: main.py L3084 -> OP constructor (default EMERGENCY_EXIT_BUFFER_PCT, OP L593;
+      0.01 at price_math L124) -> self._emergency_exit_buffer_pct (OP L624) -> marketable_limit_price at OP L3905;
+      loader default 0.01 (CL L351); loader refuses v < 0 or v >= 0.10 (CL L374-380); committed 0.01 (SYS L206). main.py
+      also passes the key to the kill switch (main.py L2250; A13's).
+  (h) capital.sl_limit_offset_pct: main.py L3021 -> LimitTripleProtocol, used for the SL legs that place_exits builds
+      (P1's; reached from the exit retry, P2-S103); loader default 0.005 (CL L346); loader refuses v < 0 or v >= 0.10 (CL
+      L357-363); committed 0.005 (SYS L204). The TGT-only chain and the emergency exit do not use it.
+  (i) system.product_map.zerodha: read through ProductResolver (main.py L2349) at OP L2757, L3664 and L3964, and by the
+      adapter at ZA L587; committed INTRADAY "MIS", DELIVERY "CNC", COVER_ORDER "CO", BRACKET_ORDER "" (SYS L157-162).
+  (j) OrderPlacer rr_ratio (default 2.0, OP L571): main.py does not pass it (main.py L3061-3087), so 2.0 is the fallback
+      ratio inside _resolve_fill_rr (FH-36, cited only; OP L4153-4178).
+  (k) Code constants that set P2's limits, not keys: _EXIT_RETRY_TTL_SEC = 180.0 (OP L450); _ExitRetryParams.MAX_RETRIES
+      = 3 (OP L469); DEFAULT_TICK = 0.05 (price_math L27); the LTP-validation message tests (OP L3330-3359).
+- P2-S185 [UNKNOWN / NOT ESTABLISHED] The production value of every key in P2-S184. Only the committed file was read;
+  no production configuration or runtime record of the loaded values survives in the evidence read.
+- P2-S186 [FACT] (ledger L1-011, P2 side) The emergency exit takes the configured capital.emergency_exit_buffer_pct
+  (main.py L3084), not the code constant, which is only OP's constructor default (OP L593); it uses no SL-limit offset.
+  The exit retry's SL legs get LIM's configured sl_limit_offset_pct (main.py L3021), inside P1's placement. The TGT-only
+  chain uses neither.
 
 ## 9. Locks, threads, callbacks, restart and errors for this code (H30 to H32), and precision and invalid values (C11)
 STATUS: IN PROGRESS

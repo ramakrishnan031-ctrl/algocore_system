@@ -6,3 +6,4 @@
 11-Dec-2026 12:33 IST P2 writer section 5 done; statements P2-S134-P2-S158 (section 4 forward refs P2-S146 and P2-S150 confirmed)
 11-Dec-2026 12:35 IST P2 writer section 6 done; statements P2-S159-P2-S169
 11-Dec-2026 12:36 IST P2 writer section 7 done; statements P2-S170-P2-S178
+11-Dec-2026 12:38 IST P2 writer section 8 done; statements P2-S179-P2-S186

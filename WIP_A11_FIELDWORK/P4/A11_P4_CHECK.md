@@ -9,7 +9,7 @@
 - Role: P4 checker (read-only). No finding classification (ISSUE / MATCH) is made here.
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P4-S092
+STATUS: IN PROGRESS, continues at P4-S118
 
 Checked at the baseline (legacy clone 970aabf). Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. Every
 verdict below was made by opening the cited lines; no other draft or check was used as evidence.
@@ -107,6 +107,32 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S089 | CONFIRMED | Label right; OM L164-171; OP L1938-1959; MON L1343-1349. |
 | P4-S090 | CONFIRMED | MON L828-829, L911, L943-944, L979, L1085-1086, L1149-1150 (the fill-timeout and price-movement checks are called only from `_handle_open`, L880-881). PARTIAL -> PARTIAL is an allowed OSM transition (broker/order_state_machine.py L104), so OM rewrites the row on every poll that sees PARTIAL. The grep listing is incomplete but not wrong in substance: "PARTIAL" also occurs at OP L2672 (docstring) and L3959 (comment). The range "OP L2275-2574" runs past `_handle_exit_fill` (ends L2526) into FH-34 and FH-13 code; nothing there handles a PARTIAL exit leg either. Writer's open point 9: see section D. |
 | P4-S091 | CONFIRMED | MON L705-709, L716-733, L746-757, L871-875; main.py L820-843, L3005. |
+| P4-S092 | CONFIRMED | OP L2294-2320, L415-419; OM L756-761. |
+| P4-S093 | CONFIRMED | OP L2322-2324; no status read or test in OP L2314-2378. |
+| P4-S094 | CONFIRMED | OP L2326-2338, L425-428, L430; core/constants.py L5-10; core/schema.sql L166. |
+| P4-S095 | CONFIRMED | Label right (INTERPRETATION); OP L830 (rehydrated protocol may be ""). |
+| P4-S096 | CONFIRMED | OP L2340-2341; MON L765, L989-990, L1006-1007. |
+| P4-S097 | CONFIRMED | Label right; EV L93-107 (no substitution marker); MON L284-285. |
+| P4-S098 | CONFIRMED | OP L2345-2360; broker/cost_calculator.py L272-290 (docstring "Combined CostBreakdown for BUY entry + SELL exit", L282), L303-345, L326-327. |
+| P4-S099 | CONFIRMED | Label right (INTERPRETATION); amounts left to A04. |
+| P4-S100 | CONFIRMED | OP L2363-2366. |
+| P4-S101 | CONFIRMED | Label right. OM L588-593 (NULL skips at L590, 0.0 at L593), L613; OP L2323, L2454. |
+| P4-S102 | CONFIRMED | OM L613, L665-670; OP L2355-2360, L2456, L2479; core/schema.sql L147-149, L174-179. |
+| P4-S103 | CONFIRMED | OP L2369-2378; OM L508-520, L544-552, L571-577, L588-613, L628-638, L95-97, L105-109; core/closure_source.py L43-51. |
+| P4-S104 | CONFIRMED | OM L640-707, L530-531; SS L505-543. closure_source/exit_mechanism are trades columns (core/schema.sql L249-250). |
+| P4-S105 | CONFIRMED | Label right; OM L553-570, L661; trades CHECK core/schema.sql L158-161; trigger L291-300. |
+| P4-S106 | CONFIRMED | OP L2379-2392, then L2394-2526. |
+| P4-S107 | CONFIRMED | Label right (INTERPRETATION). OM L550-552, L593-611 (CRITICAL L594-605), L675-694. close_trade's other ValueErrors (exit_reason, L544-548; closure_source, L629-633) cannot arise here: the reason comes from OP L415-419 and maps to OWN_SL/OWN_TGT/OWN_EOD, all in CLOSURE_SOURCES (core/closure_source.py L49-51). OM L562 says "order_placer.py:2249"; OP L2249 is a parameter line of `_format_exit_alert`; the except clause is OP L2379. Writer's open point 8: see section D. |
+| P4-S108 | CONFIRMED | Label right; OM L573-577, L640-673 (no exit quantity column written). |
+| P4-S109 | CONFIRMED | OP L2394; OM L707. |
+| P4-S110 | CONFIRMED | OP L2242-2273, L2404-2425. |
+| P4-S111 | CONFIRMED | Label right; OP L2406. |
+| P4-S112 | CONFIRMED | OP L2448-2468; capital/fund_manager.py L1204-1214 (returns ReleaseResult, not read). |
+| P4-S113 | CONFIRMED | Label right; OP L2379-2392 precede L2449; OM L553-563. |
+| P4-S114 | CONFIRMED | OP L2470-2486; orders/shadow_tracker.py L194, L269; main.py L2946-2958 (bus=event_bus, L2948); orders/slippage_recorder.py L114; main.py L3093-3101; ZA L476-477 (paper only); EV L317-345. |
+| P4-S115 | CONFIRMED | OP L2488-2526; P4-S074 for the None breakeven reference. |
+| P4-S116 | CONFIRMED | Label right; SS L232-237 (`isolation_level=None`), L549-562; core/schema.sql L292. |
+| P4-S117 | CONFIRMED | Label right. Precision: "no lock other than the fill-map lock" holds for Python locks taken in OP L2275-2526; close_trade's `transaction()` takes SQLite's RESERVED lock (BEGIN IMMEDIATE, SS L531) for the UPDATE, and release_used's own locking is A09's. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

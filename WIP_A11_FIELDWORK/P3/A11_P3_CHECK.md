@@ -8,7 +8,7 @@
 - Check started: 11-Dec-2026 17:41 IST
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS (continues at P3-S053)
+STATUS: IN PROGRESS (continues at P3-S070)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
 baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
@@ -68,6 +68,23 @@ leads only.
 | P3-S050 | CONFIRMED | core/state_store.py L215-225, L235-236, L505-543, L564-586; STM store calls only at L173, L283, L316, L548, L646 (grep of `_state_store`). |
 | P3-S051 | CONFIRMED | INTERPRETATION; core/state_store.py L2259-2264, L2286-2291, L2300, L2226-2236. |
 | P3-S052 | CONFIRMED | STM L50 (`math` never used), L64 (`_MAX_CONSECUTIVE_FAILURES` only in the L98 comment), L46, L772-776, L876-880, L779, L883; main.py L2977. |
+| P3-S053 | CONFIRMED | BEM L72-98, L100-102, L45-57 (decorator L45; `_TradeInfo` also holds `trade_id`, L47); orders/price_math.py L159; no thread, executor, start/stop or telemetry text in BEM (grep); OP L577, L622. |
+| P3-S054 | CONFIRMED | BEM L128-157, L140; non-LONG handling L192, L203-206, L214-217, L249-252, L275; strategies/schema.py L105-108 (no validator; "trailing_sl" only at L105-108 in that file). |
+| P3-S055 | CONFIRMED | OP L2089, L2174-2199; `_FillEntry` (OP L479, plain class) declares `__slots__` L498-503 without `strategy_obj`; non-test `strategy_obj` reads on a fill entry only OP L2177-2183 (git grep; other hits are other objects). INTERPRETATION (slots semantics) labelled. strategies/schema.py L105. See section D, point 3. |
+| P3-S056 | CONFIRMED | INTERPRETATION; OP L2189; BEM L209, L214-217, L247-252. Note: `trades.tgt_initial` is NOT NULL (core/schema.sql L133), so from a schema-valid row only the 0 case arises; the `or 0` handles NULL in code. |
+| P3-S057 | CONFIRMED | BEM L159-166, L311; OP L2275, L2488-2492, L2517-2526; `tracked_ids` (BEM L182-184) has no non-test caller (grep). |
+| P3-S058 | CONFIRMED | BEM L168-180, L188-242: no comparison of `candle.symbol` / `candle.instrument_token` (data/candle_store.py L27-28) with the trade; BEM L68 intent only. See section D, point 7. |
+| P3-S059 | CONFIRMED | INTERPRETATION; data/candle_store.py L353-368. KNOWN DEFECT: (c) fails (BEM never constructed or registered); the statement names it. |
+| P3-S060 | CONFIRMED | BEM L188-242 (L191-194, L196-207, L209-211, L213-220, L222-235, L237-242). |
+| P3-S061 | CONFIRMED | BEM L123-125, L18-19, L52-54, L241, L247-252, L309-320, L14, L203-206, L233; strategies/schema.py L106-108. |
+| P3-S062 | CONFIRMED | INTERPRETATION; BEM L128-146, L201-202, L222-235. |
+| P3-S063 | CONFIRMED | BEM L254-385 in the order stated; L104-112; orders/price_math.py L27, L30-57, L162-217 (raises L201-206, L214-217). A09 helpers recorded at call sites only. |
+| P3-S064 | CONFIRMED | ZA L1090, L1105-1114, L1128, L257, L1130-1137, L1141-1147, L1116-1126; broker/rate_limiter.py L177-246; BEM L89-90, L277-278, L20, L289-295; STM L699-725 for contrast. |
+| P3-S065 | CONFIRMED | INTERPRETATION; BEM L287-307, L345-346, L173-175; data/candle_store.py L353-368. |
+| P3-S066 | CONFIRMED | BEM L387-419 (SQL L406-412); core/schema.sql L343-346; docstring L390-403 (it names structure_exit_manager.py:74; the mirror set is at orders/structure_exit_manager.py L72-75). |
+| P3-S067 | CONFIRMED | INTERPRETATION; BEM L406-412 (no ORDER BY, no `superseded_by`), L61 milestone re-arming as P3-S061. |
+| P3-S068 | CONFIRMED | BEM L17, L27; only store call L406; no write, no start/recovery; the only `register_trade` call is OP L2184. |
+| P3-S069 | CONFIRMED | INTERPRETATION; follows from P3-S068. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

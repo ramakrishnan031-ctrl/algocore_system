@@ -1,0 +1,12 @@
+others 98
+unresolved 4
+not covered []
+fh not cited []
+noowner ['PATHS.md', 'docs/SYSTEM_MAP.md', 'docs/audit/check1_product_skip_step1_05aug2026.md', 'docs/audit/flip_push_plan_04aug2026.md', 'docs/incident/2026-09-03_naked_position_ANANTRAJ.md', 'docs/phase_c_cutover_runbook.md', 'docs/report_data_contract.md']
+P1 statements parsed 168
+P2 statements parsed 214
+P3 statements parsed 123
+P4 statements parsed 196
+P5 statements parsed 128
+P6 statements parsed 146
+P7 statements parsed 135

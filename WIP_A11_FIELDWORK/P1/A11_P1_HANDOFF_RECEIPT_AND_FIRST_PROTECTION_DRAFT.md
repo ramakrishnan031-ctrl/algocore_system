@@ -1284,11 +1284,65 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   (P1-S031 to P1-S083), P1-S087. B7 (partial fills, missing, duplicate, rejected or cancelled legs at the first
   placement): P1-S007, P1-S011, P1-S018, P1-S037, P1-S044, P1-S077, P1-S079, P1-S094 to P1-S096, P1-S100, P1-S107 to
   P1-S109, P1-S116. B8 (proof of protection): P1-S084 to P1-S102. C11: P1-S132 to P1-S136 (with P1-S074, P1-S075,
-  P1-S081). H29: P1-S118 to P1-S125. H30: P1-S023, P1-S047, P1-S126 to P1-S128. H31: P1-S117, P1-S129, P1-S130.
+  P1-S081). H29: P1-S118 to P1-S125. H30: P1-S023, P1-S047, P1-S126 to P1-S128, P1-S157. H31: P1-S117, P1-S129, P1-S130.
   H32: P1-S022, P1-S036, P1-S131, P1-S137. H33: section 12. H34: section 11.
 
 ## 11. UNKNOWNs (H34) and points for the AUDIT (no ISSUE or MATCH classification)
-STATUS: IN PROGRESS
+STATUS: DONE (11.1 and 11.2)
+
+### 11.1 What static evidence cannot establish (H34)
+
+- P1-S158 UNKNOWN / NOT ESTABLISHED (runtime facts needed and not available from the code; each stays UNKNOWN):
+  (1) whether route (c) with `qty_filled > 0` occurred (P1-S007); (2) whether route (a) received a double delivery
+  (P1-S018); (3) the duration of the synchronous work on the monitor thread (P1-S023, P1-S128; A10 AL-10 stays
+  UNKNOWN); (4) whether a non-BrokerError from the target call left an accepted SL unrecorded (P1-S037); (5) whether a
+  0.0 fill price reached the protective code (P1-S081, P1-S146); (6) whether any process outside the code watched the
+  CRITICAL log lines (P1-S085); (7) whether protective orders recorded as placed were working at the broker, which the
+  after-check cannot establish (P1-S100, P1-S102); (8) the production values of the keys read (P1-S123); (9) how often
+  the R:R fallback was used (P1-S125); (10) whether a process stop left accepted orders unrecorded (P1-S130); (11)
+  whether R-15's low-trigger case reached the code (P1-S135); (12) the runtime truth of the legacy documents' claims
+  about the verdict column (P1-S101); (13) the prices actually submitted after the adapter's tick snap, which the
+  orders rows do not hold (P1-S100, P1-S132; A04's); (14) what the broker did with each returned order id after
+  `place_order` returned (accepted, rejected later, triggered; A04's contract, P1-S079).
+
+### 11.2 Points for the AUDIT (descriptive; no classification)
+
+- P1-S159 OPEN QUESTION (points the AUDIT may examine; each with its statements):
+  (a) intent texts against code on a target failure: LIM's OPL3 and `place_exits` docstring say raise; the code returns
+  the SL-only result; OP's `_place_limit_triple_exits` docstring says a protocol raise means "NO SL" (P1-S080);
+  (b) the CRITICAL "position has no protection" log and the emergency exit while an SL accepted by the same attempt
+  may stand, unrecorded (P1-S036, P1-S037);
+  (c) the SL-only verdict "SL standing; TGT retry queued" written whatever the helper did (P1-S091), and the CRITICAL
+  level of a log whose detail says "NOT escalating" (P1-S085);
+  (d) the after-check: it reads only the rows just written, from the same values; the docstring's "mirror what was
+  sent to the broker" against the adapter's snap; `tgt_ok` set and never read; the literal tolerance (P1-S096,
+  P1-S097, P1-S100); and the legacy documents' claims on the verdict (P1-S101);
+  (e) failure routes that leave accepted orders unrecorded and uncancelled (resolver None, tracking failure) or
+  fill-map rows without tracking, and the SL-only tracking failure without escalation (P1-S040, P1-S044, P1-S053,
+  P1-S056, P1-S086, P1-S090, P1-S109, P1-S116);
+  (f) the hard-kill helper: the "LIMIT_TRIPLE ... `_place_limit_triple_exits`" label at the CO calls (P1-S058) and its
+  docstring's "callers now run _emergency_market_exit BEFORE this" against nine of P1's ten calls (P1-S137);
+  (g) `_circuit_limits` failing at DEBUG, leaving the legs unclamped and unchecked (P1-S083);
+  (h) the one-argument cancel call at OP L3267 (P1-S055, KNOWN DEFECT (provisional), latent);
+  (i) LIM catching only BrokerError around the adapter calls, so a ValueError or RateLimitAbortedError from the target
+  call leaves after the SL was accepted (P1-S037, P1-S078, P1-S131);
+  (j) configuration texts: `smart_tgt.enabled` described as a gate that no code reads (P1-S124); the "mirrors"
+  comment on `_TERMINAL_ORDER_STATUSES` (P1-S118); the frozen R:R column's "Read at fill by _place_*_exits" against
+  the in-memory read (P1-S114);
+  (k) docstring and class texts: CO's "tgt_order_type" field (P1-S067); ExitLegsResult's "both legs are present" not
+  enforced (P1-S082); `_persist_sl_only_protected`'s "Does NOT ... HARD_KILL" beside its resolver-None hard kill
+  (P1-S086); `_cancel_broker_orders`' "Never raises" beside the call that cannot bind (P1-S055, P1-S103);
+  (l) the retry flag: written through a private attribute, its row count unread, and not selected by the retry query
+  when the trade's status stayed non-OPEN after a record failure (P1-S089);
+  (m) alert texts against the protective state: "ORDER PLACED" tick marks before protection exists, "SL placed" in the
+  PARTIAL FILL alert whatever the outcome (P1-S021, P1-S024, P1-S145);
+  (n) absent input checks before placement: fill price, stop side and sign, target sign, quantity type, existing
+  exits (P1-S019, P1-S032, P1-S079, P1-S133, P1-S134, P1-S136);
+  (o) a 0.0 fill on a LONG trade can be recorded `exits_verified = 1` with a clamp note (P1-S146);
+  (p) after a restart an entry fill gets no first protection from OP because ENTRY rows are not rehydrated (P1-S117;
+  P7's to establish);
+  (q) the exit rows carry a literal protocol and no intent, from which the exit side derives product and intent
+  (P1-S119; P4's consumer).
 
 ## 12. Boundary pointers met (A03, A04, A09, A10, A12, A13; P2 to P7 inside A11) and scope questions
 STATUS: IN PROGRESS

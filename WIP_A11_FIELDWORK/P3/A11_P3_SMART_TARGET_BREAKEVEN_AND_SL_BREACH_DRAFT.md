@@ -1302,7 +1302,87 @@ reclassified. Each answer gives the A11 (P3) side only, with statement numbers.
   OP's token 0 on a cache miss, P3-S014).
 
 ## 11. UNKNOWNs (H34) and points for the AUDIT (no ISSUE or MATCH classification)
-STATUS: IN PROGRESS
+STATUS: DONE (11.1 and 11.2)
+
+### 11.1 What static repository evidence cannot establish (H34)
+
+- P3-S115 UNKNOWN / NOT ESTABLISHED (production state): whether the production database holds `smart_tgt_state` rows
+  that `start()` would recover, and every production configuration value of section 7 (P3-S012, P3-S091, P3-S094).
+  Needs the production database and configuration.
+- P3-S116 UNKNOWN / NOT ESTABLISHED (broker behaviour of the trail): whether a trigger change addressed to the cover
+  order's entry id with variety "regular" moves the cover order's stop; whether that stop has its own order id; the
+  reason texts the broker returns for refused modifies (on which the terminal-keyword test depends); what the broker
+  does with a trigger above the last close (LONG) or below it (SHORT); and how it orders two modifies of one order
+  sent close together (P3-S032, P3-S037, P3-S039, P3-S049, P3-S112). Needs broker evidence (A04's side).
+- P3-S117 UNKNOWN / NOT ESTABLISHED (BEM and SBM at run time): no run-time behaviour of either class is established,
+  because neither is constructed (P3-S010); in particular the broker's answer to a non-positive limit from BEM
+  (P3-S114) and to SBM's emergency LIMIT (P3-S078).
+- P3-S118 UNKNOWN / NOT ESTABLISHED (data shapes): whether the instrument cache can hold a NaN or infinite tick (A05
+  IN-03; P3-S042, P3-S108), whether `get_quote` returns 0.0 for a held symbol in practice (A04 RD-12; P3-S021), and
+  whether a trade can have more than one ENTRY row with variety 'co' or more than one SL row in an accepted status
+  (R-07, A10's multiplicity; P3-S051, P3-S067).
+
+### 11.2 Points for the AUDIT (actual against intended; no classification)
+
+Each point names the code fact and the intent source to compare; KNOWN DEFECT is not proposed for any (condition (c)
+fails for every STM trade path and every BEM and SBM path, P3-S010, P3-S012).
+
+- P3-AP01 `smart_tgt.enabled` gates nothing (literal True, OP gate without the key) against the YAML and model
+  comments that say it skips SmartTgt (P3-S001, P3-S097; L1-004, L1-015).
+- P3-AP02 STM receives no trade on the committed wiring (OP's CO_PLUS_TGT gate, every entry LIMIT_TRIPLE) against the
+  design that CO trades are trailed (CO L42; STM docstrings) (P3-S011, P3-S012; L1-091).
+- P3-AP03 The trail's distance is an absolute value, so an adverse move can produce an advancing stop above entry
+  (LONG) or below entry (SHORT), against "moves this fraction toward target" (config/system_config.yaml L643)
+  (P3-S033).
+- P3-AP04 A trailed stop lands within one step of the best high or low and can sit beyond the candle's close, with no
+  comparison with the close or an LTP (P3-S032).
+- P3-AP05 The reconnect recompute reads up to 390 candles, including candles before registration and synthetic ones
+  (P3-S046; L1-059, L1-060).
+- P3-AP06 Concurrent modifies of one trade (two executor workers, or a worker and the reconnect thread) with
+  last-handled-success-wins in memory and in `smart_tgt_state`; the unlocked `_inflight_futures` list (P3-S049,
+  P3-S100).
+- P3-AP07 Terminal classification by eight reason substrings, including "invalid order", against the reconciler's own
+  markers (P3-S039; L1-044).
+- P3-AP08 Two rate-limiter tokens per trail, and the two wait failures handled differently (P3-S038; L1-047).
+- P3-AP09 The trail goes out with variety "regular" against the cover order's entry id (P3-S037, P3-S112; L1-035).
+- P3-AP10 The start-up LTP check writes and changes nothing and reads a 0.0 price as a price (LONG CRITICAL, SHORT
+  "OK") (P3-S019 to P3-S021; L1-040).
+- P3-AP11 The two rounding docstrings disagree; the code follows L731-732 (P3-S041; L1-053, L1-083).
+- P3-AP12 Memory changes before unwrapped store calls at registration and unregistration; a swallowed persist
+  failure after a trail (P3-S023, P3-S025, P3-S040; L1-026).
+- P3-AP13 `smart_tgt_state` UPDATE and DELETE with no from-state predicate or row-count check; eod_cleanup step 3
+  removes rows of trades not OPEN or PARTIAL while STM keeps trailing (P3-S029, P3-S051; L1-025, L1-031).
+- P3-AP14 The CRITICAL threshold has no wired callback and STM has no notifier: the alert exists only as a log line
+  (P3-S043, P3-S052).
+- P3-AP15 OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback
+  (P3-S014).
+- P3-AP16 BEM: no instrument filter in `on_candle_close` (P3-S058, P3-S059), against BM5 (L16) and the per-trade
+  design.
+- P3-AP17 BEM: the SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a
+  'REJECTED' the CHECK does not allow, and has no ORDER BY (P3-S066, P3-S067; R-07).
+- P3-AP18 BEM: the breakeven stop is the entry price exactly; the thresholds are unordered and unvalidated (P3-S054,
+  P3-S061, P3-S062).
+- P3-AP19 BEM: retries sleep on the calling thread; no terminal classification; comments about the adapter's symbol
+  snapping and the BM8 call form do not match the code (P3-S064, P3-S065).
+- P3-AP20 BEM: the registration gate cannot open (`strategy_obj` is not a `_FillEntry` slot) (P3-S055; L1-094,
+  A10's).
+- P3-AP21 BEM: no persistence and no restore (by its own design text, BM6 and L27) (P3-S068, P3-S069).
+- P3-AP22 SBM: the breach test uses `sl_initial`, not the current stop (P3-S075).
+- P3-AP23 SBM: the docstrings' `reconciliation_status` conditions are not in the SQL; its live-SL status list omits
+  PARTIAL, UNKNOWN_IN_FLIGHT and TRIGGER_PENDING; CO trades and the LIMIT_TRIPLE window before the SL row count as
+  exposed (P3-S073, P3-S074).
+- P3-AP24 SBM: the alert says "fired" at ERROR severity before placement (docstring: CRITICAL), and the order is a
+  marketable LIMIT (docstring: MARKET); the MARKET fallback is unreachable (P3-S077, P3-S079; R-09).
+- P3-AP25 SBM: the writes set exit fields before any fill without a status change, and the orders row records
+  'MARKET' and 'MIS' literals with no price (P3-S080, P3-S081).
+- P3-AP26 SBM: the de-duplication set is permanent for the process and lost on restart; a repeat after restart is
+  possible (P3-S082, P3-S083).
+- P3-AP27 SBM: no coordination with other exit paths, and no token map, so no price even if wired (P3-S072,
+  P3-S087, P3-S088).
+- P3-AP28 The per-strategy `smart_tgt_*` fields are read by no code while the `smart_tgt_state` comments name them as
+  the source (P3-S095, P3-S097; L1-010).
+- P3-AP29 Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES` (P3-S052); OP's `new_trade_id` import
+  (P3-S113, A10's file).
 
 ## 12. Boundary pointers met (A01 to A10, A12, A13; P1, P2, P4 to P7 inside A11) and scope questions
 STATUS: IN PROGRESS

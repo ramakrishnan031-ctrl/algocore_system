@@ -1,0 +1,19 @@
+- P5-M03 (unguarded payload-shape reads in the monitor; affects P5-S079, P5-S108 to P5-S110, L1-046, AP-28). FACT: in
+  `_reconstruct_from_broker_gtt` the reads at CGM L261-266 lie outside the try (CGM L267-275), and `adopt_orphan_gtts`
+  has no try around the call at CGM L193. The orphan sweep's `_forensic_log_gtt` (CGM L738, `(bg.get("condition") or
+  {}).get(...)`) is reached from CGM L343 and L349 inside `reconcile`, again with no try. INTERPRETATION (Python
+  semantics): a truthy non-dict `condition` raises AttributeError (CGM L262/L738), and a truthy unsized
+  `trigger_values` or `orders` raises TypeError at `len()` (CGM L265). The adoption prepass then ends at ORC L706-707
+  (ERROR log) and its remaining GTTs are not examined. The same shape read at CGM L738 (`_forensic_log_gtt`, reached
+  from CGM L343, L349) is inside the orphan sweep, which `reconcile` calls at CGM L153 after the per-row ladder (CGM
+  L147-150): in a monitor pass the rows have already been handled, and what is lost is the rest of the sweep (later
+  leaked GTTs are not deleted, later unknown GTTs not logged) and the telemetry count (CGM L155-156); the cap warning
+  (CGM L330-335) has already run. The pass ends at ORC L438 or L688 with an ERROR log.
+  (added at check: P5 CHECK section B)
+  (corrected at E4: Round 6 record, section 2, MISSED M03, precision by Claude)
+  Resolution (Round 6 record, section 2, MISSED M03): ADOPTED with one precision by Claude: in a monitor pass the sweep
+  runs after the per-row ladder, so the rows have already been handled; what is lost is the rest of the sweep and the
+  telemetry count; the cap warning has already run.
+  Check wording (last sentence):
+  > The adoption prepass then ends at ORC L706-707 and the monitor pass at ORC L438 or L688 (ERROR log only), and the
+  > remaining GTTs and rows of that pass are not handled.

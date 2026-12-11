@@ -6,3 +6,4 @@
 12-Dec-2026 01:40 IST assembler EV-P2 done (210 draft statements carried, 17 corrected, 4 added at check, P2-M03 not adopted, total 214; ledger rows C039-C066 DONE)
 12-Dec-2026 01:43 IST assembler EV-P3 done (118 draft statements carried, 12 corrected incl. BC-01, 5 added at check, total 123; ledger rows C067-C087 DONE; notes N-01 to N-06)
 12-Dec-2026 01:45 IST assembler EV-P4 done (193 draft statements carried, 12 corrected incl. BC-02, 3 added at check, total 196; ledger rows C088-C103 DONE; notes N-07, N-08)
+12-Dec-2026 01:52 IST assembler EV-P5 done (123 draft statements carried, 20 corrected incl. P5-S091 at E4, 5 added at check, total 128; paper sentences of the S105/S107 Check lines removed; L1-046 answer completed; ledger rows C104-C129 and C131 DONE, C130 deferred to EV-HO; notes N-09 to N-12)

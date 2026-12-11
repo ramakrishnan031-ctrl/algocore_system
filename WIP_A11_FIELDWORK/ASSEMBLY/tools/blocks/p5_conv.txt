@@ -1,0 +1,33 @@
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. Every line reference is
+  at the baseline (paths relative to the clone).
+- **Abbreviations:** OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py; LIM
+  orders/order_protocol_limit.py; CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; ORC orders/order_reconciler.py
+  (A12); ZA broker/zerodha_adapter.py; SS core/state_store.py; SYS config/system_config.yaml (committed values;
+  production values UNKNOWN / NOT ESTABLISHED unless stated). broker/order_monitor.py is written in full (the P5 check
+  used "OM" for it at P5-S105 and P5-M05; Round 6 record, section 2, citation fix).
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION,
+  written in brackets after the statement ID. What the code text shows is FACT; a consequence resting only on Python,
+  standard-library or SQLite semantics is INTERPRETATION. No statement in this file carries KNOWN DEFECT (provisional)
+  (Round 6 record, section 6); the KNOWN DEFECT tests the part made (conditions (a) to (d) of A01_AUDIT section 1.6)
+  are kept with the check's notes. An inherited item's own classification is quoted unchanged, whatever it says.
+- **Searches:** every git grep in the clone carried the D-07 exclusions; "non-test code" means every tracked *.py file
+  outside tests/ (ops_dashboard/, scripts/ and reports/ included). A10 records were used as leads only. The thread of
+  each path is named from its caller chain. No finding classification, no V2 proposal, no recommendation.
+- **Live scope:** paper-mode behaviour is out of scope (Document 08, section 2); paper-only code is read only as far as
+  needed to establish Live behaviour.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P5 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line "(corrected at check: P5
+  CHECK A, P5-Snnn)" and/or "(corrected at E4: Round 6 record, <point>)", then the Check line, then, where the record
+  adds to, narrows or departs from the check, "Resolution (<record>, <section or point>): <what it decided>", then
+  "Draft wording:" with the writer's text quoted (for lists, "Draft wording (changed lines):"). A CONFIRMED statement
+  shows the draft text and its Check line. An item that the check found missing carries its check ID and "(added at
+  check: P5 CHECK section B)", then a "Resolution" line from the Round 6 record.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P5_CNC_GTT_PROTECTION_DRAFT.md` (SHA-256
+  `738b1ff17f227a6e0f4efbbafdc0174b9e750c4bca7cf84192b7b73e75aee6c5`), its check `A11_P5_CHECK.md` (SHA-256
+  `f61c0145236930e467bb54208193b712cf4b2eba226a3607bdb9a505c4c1c6ef`) and Claude's
+  `A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt` (SHA-256
+  `2fc0ccf33cfd3cd767dd1592b1a2ffe85ea47f0d61565f1a7a9a1ad138127b44`); the inherited-handoff ledger, Revision 3, as the
+  writer used it.

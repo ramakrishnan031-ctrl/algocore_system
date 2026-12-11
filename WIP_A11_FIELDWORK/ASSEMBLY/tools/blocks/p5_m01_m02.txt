@@ -1,0 +1,22 @@
+- P5-M01 (selection-gate readers missed; affects P5-S010, P5-S102, P5-S119 (a)/(e), R-19). FACT:
+  `system.delivery_enabled` is also read at main.py L2695-2698 (`_ph3_delivery_active`, the capital bucket split).
+  With `conditional_allocation_enabled: false` (SYS L199), `resolve_bucket_allocation` returns the fixed 0.70/0.30
+  split (SYS L197-198; capital/fund_manager.py L138-139), which is passed to FundManager (main.py L2702-2723). It is
+  also read at main.py L3458-3464, where, when it `is True`, the config auditor's A5 BLOCK ends start-up with exit 3
+  if every will-trade strategy is DELIVERY and conditional allocation is off (core/config_auditor.py L266-296).
+  `force_intraday_only` is also read at main.py L2697, L2701, L3169-3172 and L3191; `trade_type` at main.py L2610,
+  L2698, L2700, L3168 and L3193. INTERPRETATION: at the committed configuration the A5 BLOCK does not fire, because
+  twelve enabled INTRADAY strategies will trade. These readers belong to A01, A02 and A09 (pointers only).
+  (added at check: P5 CHECK section B)
+  Resolution (Round 6 record, section 2, S010 and MISSED M01): ADOPTED, as S010: extra readers of the switches at
+  main.py L2695-2701 (`_ph3_delivery_active`, bucket split; SYS L197-199 0.70/0.30 with conditional allocation off) and
+  main.py L3458-3464 (config auditor A5 BLOCK, core/config_auditor.py L266-296). A5 does not fire at the committed
+  configuration (12 enabled INTRADAY strategies). Owners A01, A02, A09 (pointers).
+- P5-M02 (guards on the fill path before the FEE call; affects P5-S014, and P5-S038 for the CO path). FACT:
+  `_place_limit_triple_exits` returns with a WARNING and no placement when `qty_filled <= 0` (OP L2863-2868).
+  `calc_tgt_price` and `_resolve_fill_rr` (OP L2872-2879) run before the try at OP L2896, so an exception there leaves
+  the method without reaching FEE or OP's except (FH-36; P1's). The CO path has its own `qty_filled <= 0` early return
+  (OP L3157-3162).
+  (added at check: P5 CHECK section B)
+  Resolution (Round 6 record, section 2, S014 and MISSED M02): ADOPTED, as S014; the CO path has its own early return
+  (OP L3157-3162).

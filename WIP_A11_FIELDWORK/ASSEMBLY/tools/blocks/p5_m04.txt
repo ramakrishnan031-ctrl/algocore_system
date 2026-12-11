@@ -1,0 +1,15 @@
+- P5-M04 (synchronous start-up reconcile on the main thread; affects P5-S007, P5-S008, P5-S095, P5-S098, P5-S105 (e),
+  P5-S119 (a)/(h)). FACT: main.py L3880 calls `order_reconciler.reconcile_once()` synchronously on the main thread.
+  The comment at main.py L3868-3879 ("BUILD 1 INVARIANT") explains it, the flag is set at L3881 and asserted at
+  L3967-3971. The call runs before `live_feed.connect()` (L3947), `order_monitor.start()` (L3960) and
+  `order_reconciler.start()` (L3961), so the first adoption prepass (ORC L646 -> L833) runs there, before the
+  monitor's start-up pass (ORC L437); ORC L442 is the second start-up prepass. `git grep reconcile_once` (non-test)
+  finds callers main.py L3880, ORC L442 and ORC L666 only. After it, main.py L3887-3893 runs `sweep_stale_orders()`,
+  and main.py L3894-3899 aborts start-up (return 1) if any kill switch is active, before the monitor's start-up pass
+  can run (A01 and A13's side; pointer). INTERPRETATION: a GTT adopted at main.py L3880 is checked by the ladder in
+  the start-up pass. That first prepass cannot race the fill path or the exit retry, because neither thread has
+  started yet.
+  (added at check: P5 CHECK section B)
+  Resolution (Round 6 record, section 2, MISSED M04): ADOPTED. The interpretation is narrow and right: at main.py L3880
+  the threads that run the fill path (order monitor, L3960) and the exit retry (live feed consumer, L3947) have not
+  started.

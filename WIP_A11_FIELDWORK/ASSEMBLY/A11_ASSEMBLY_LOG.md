@@ -123,34 +123,34 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C101 | R4 s.5 (H-4) | P4 draft line 441 | E4 format fix | broken path "broker/" + "rate_limiter.py" joined | DONE — EV-P4 s.3.2 P4-S066 (the statement holding draft line 441; path joined; marker and Resolution line) |
 | C102 | R4 s.3 | P4-S087 | E4 addition (no text change) | Claude takes no position; A04's records checked; candidate point for the AUDIT | DONE — EV-P4 s.4.4 P4-S087 (Resolution line; text unchanged) |
 | C103 | BCR s.2; R4 s.4 | P4-S145 | BC-02 | the binding text, character for character | DONE — EV-P4 s.8.3 P4-S145 |
-| C104 | P5 CHECK A; R6 s.2 | P5-S007 | CORRECTED | main.py L3880 runs the first reconcile_once | PENDING |
-| C105 | P5 CHECK A; R6 s.2 | P5-S010 | CORRECTED | further readers of the switches | PENDING |
-| C106 | P5 CHECK A; R6 s.2 | P5-S013 | CORRECTED | intent-source citations | PENDING |
-| C107 | P5 CHECK A; R6 s.2 | P5-S014 | CORRECTED | the call is conditional (qty_filled <= 0 return; FH-36 calls before the try) | PENDING |
-| C108 | P5 CHECK A; R6 s.2 (H5-2) | P5-S017 | CORRECTED + E4 precision | NaN tick falls back without a raise; precision: an infinite tick makes round_to_tick raise decimal.InvalidOperation at CG L115 before any broker call | PENDING |
-| C109 | P5 CHECK A; R6 s.2 | P5-S027 | CORRECTED + E4 precision | more exceptions before the broker call; precision: int(qty) raises OverflowError (not ValueError) for an infinite quantity | PENDING |
-| C110 | P5 CHECK A; R6 s.2 | P5-S035 | CORRECTED | grep report completed | PENDING |
-| C111 | P5 CHECK A; R6 s.2 (H5-3) | P5-S039 | CORRECTED | "never diverts" too strong (G5b SL row) | PENDING |
-| C112 | P5 CHECK A; R6 s.2 | P5-S060 | CORRECTED | the ladder's outcomes for empty broker answers | PENDING |
-| C113 | P5 CHECK A; R6 s.2 | P5-S079 | CORRECTED | the try covers only CGM L267-275 | PENDING |
-| C114 | P5 CHECK A; R6 s.2 | P5-S095 | CORRECTED | start-up order (main.py L3880) | PENDING |
-| C115 | P5 CHECK A; R6 s.2 | P5-S096 | CORRECTED | grep report completed | PENDING |
-| C116 | P5 CHECK A; R6 s.2 | P5-S098 | CORRECTED | first adoption prepass at main.py L3880 | PENDING |
-| C117 | P5 CHECK A; R6 s.2 | P5-S105 | CORRECTED + E4 removal | (b), (c), (e) corrected; the two paper-mode sentences of the check not carried | PENDING |
-| C118 | P5 CHECK A; R6 s.2 | P5-S107 | CORRECTED (UPHELD IN PART) + E4 removal | "in Live" added to the first clause; the paper list not carried; notifier detail added | PENDING |
-| C119 | P5 CHECK A; R6 s.2 | P5-S110 | CORRECTED | persist failure: later modify branch can bind the GTT | PENDING |
-| C120 | P5 CHECK A; R6 s.2 | P5-S118 | CORRECTED | AP-01, AP-30 (CG L9-12 not a gate); AP-26 line | PENDING |
-| C121 | P5 CHECK A; R6 s.2 (H5-3) | P5-S121 | CORRECTED | the diversion is taken when another writer puts an SL row | PENDING |
-| C122 | P5 CHECK A; R6 s.2 (H5-3) | P5-S123 | CORRECTED | the persist-failure case is met by P5 code | PENDING |
-| C123 | P5 CHECK B; R6 s.2 | P5-M01 | MISSED adopted | selection-gate readers | PENDING |
-| C124 | P5 CHECK B; R6 s.2 | P5-M02 | MISSED adopted | fill-path guards before FEE | PENDING |
-| C125 | P5 CHECK B; R6 s.2 | P5-M03 | MISSED adopted + E4 precision | unguarded payload reads; precision on the sweep order (sweep after the ladder; what is lost) | PENDING |
-| C126 | P5 CHECK B; R6 s.2 | P5-M04 | MISSED adopted | synchronous start-up reconcile | PENDING |
-| C127 | P5 CHECK B; R6 s.2 | P5-M05 | MISSED adopted | more callers and the shutdown path | PENDING |
-| C128 | R6 s.2 (citation fix) | P5-S105, P5-M05 | E4 citation fix | the check's "OM" for monitor lines means broker/order_monitor.py | PENDING |
-| C129 | P5 CHECK C; R6 s.2 | L1-046 answer (P5 s.12.1) | CORRECTED answer | unexpected shapes raise outside the try (P5-M03) | PENDING |
+| C104 | P5 CHECK A; R6 s.2 | P5-S007 | CORRECTED | main.py L3880 runs the first reconcile_once | DONE — EV-P5 s.1.2 P5-S007 |
+| C105 | P5 CHECK A; R6 s.2 | P5-S010 | CORRECTED | further readers of the switches | DONE — EV-P5 s.1.3 P5-S010 |
+| C106 | P5 CHECK A; R6 s.2 | P5-S013 | CORRECTED | intent-source citations | DONE — EV-P5 s.1.3 P5-S013 |
+| C107 | P5 CHECK A; R6 s.2 | P5-S014 | CORRECTED | the call is conditional (qty_filled <= 0 return; FH-36 calls before the try) | DONE — EV-P5 s.1.3 P5-S014 |
+| C108 | P5 CHECK A; R6 s.2 (H5-2) | P5-S017 | CORRECTED + E4 precision | NaN tick falls back without a raise; precision: an infinite tick makes round_to_tick raise decimal.InvalidOperation at CG L115 before any broker call | DONE — EV-P5 s.2.1 P5-S017 |
+| C109 | P5 CHECK A; R6 s.2 | P5-S027 | CORRECTED + E4 precision | more exceptions before the broker call; precision: int(qty) raises OverflowError (not ValueError) for an infinite quantity | DONE — EV-P5 s.2.3 P5-S027 |
+| C110 | P5 CHECK A; R6 s.2 | P5-S035 | CORRECTED | grep report completed | DONE — EV-P5 s.3.1 P5-S035 |
+| C111 | P5 CHECK A; R6 s.2 (H5-3) | P5-S039 | CORRECTED | "never diverts" too strong (G5b SL row) | DONE — EV-P5 s.3.2 P5-S039 |
+| C112 | P5 CHECK A; R6 s.2 | P5-S060 | CORRECTED | the ladder's outcomes for empty broker answers | DONE — EV-P5 s.4.4 P5-S060 |
+| C113 | P5 CHECK A; R6 s.2 | P5-S079 | CORRECTED | the try covers only CGM L267-275 | DONE — EV-P5 s.6.3 P5-S079 |
+| C114 | P5 CHECK A; R6 s.2 | P5-S095 | CORRECTED | start-up order (main.py L3880) | DONE — EV-P5 s.7 P5-S095 |
+| C115 | P5 CHECK A; R6 s.2 | P5-S096 | CORRECTED | grep report completed | DONE — EV-P5 s.8 P5-S096 |
+| C116 | P5 CHECK A; R6 s.2 | P5-S098 | CORRECTED | first adoption prepass at main.py L3880 | DONE — EV-P5 s.8 P5-S098 |
+| C117 | P5 CHECK A; R6 s.2 | P5-S105 | CORRECTED + E4 removal | (b), (c), (e) corrected; the two paper-mode sentences of the check not carried | DONE — EV-P5 s.10.1 P5-S105 |
+| C118 | P5 CHECK A; R6 s.2 | P5-S107 | CORRECTED (UPHELD IN PART) + E4 removal | "in Live" added to the first clause; the paper list not carried; notifier detail added | DONE — EV-P5 s.10.1 P5-S107 |
+| C119 | P5 CHECK A; R6 s.2 | P5-S110 | CORRECTED | persist failure: later modify branch can bind the GTT | DONE — EV-P5 s.10.2 P5-S110 |
+| C120 | P5 CHECK A; R6 s.2 | P5-S118 | CORRECTED | AP-01, AP-30 (CG L9-12 not a gate); AP-26 line | DONE — EV-P5 s.13.2 P5-S118 |
+| C121 | P5 CHECK A; R6 s.2 (H5-3) | P5-S121 | CORRECTED | the diversion is taken when another writer puts an SL row | DONE — EV-P5 s.14.3 P5-S121 |
+| C122 | P5 CHECK A; R6 s.2 (H5-3) | P5-S123 | CORRECTED | the persist-failure case is met by P5 code | DONE — EV-P5 s.14.3 P5-S123 |
+| C123 | P5 CHECK B; R6 s.2 | P5-M01 | MISSED adopted | selection-gate readers | DONE — EV-P5 s.1.3 P5-M01 |
+| C124 | P5 CHECK B; R6 s.2 | P5-M02 | MISSED adopted | fill-path guards before FEE | DONE — EV-P5 s.1.3 P5-M02 |
+| C125 | P5 CHECK B; R6 s.2 | P5-M03 | MISSED adopted + E4 precision | unguarded payload reads; precision on the sweep order (sweep after the ladder; what is lost) | DONE — EV-P5 s.6.3 P5-M03 |
+| C126 | P5 CHECK B; R6 s.2 | P5-M04 | MISSED adopted | synchronous start-up reconcile | DONE — EV-P5 s.8 P5-M04 |
+| C127 | P5 CHECK B; R6 s.2 | P5-M05 | MISSED adopted | more callers and the shutdown path | DONE — EV-P5 s.10.1 P5-M05 |
+| C128 | R6 s.2 (citation fix) | P5-S105, P5-M05 | E4 citation fix | the check's "OM" for monitor lines means broker/order_monitor.py | DONE — EV-P5 s.0 Abbreviations; s.10.1 P5-S105 and P5-M05 (broker/order_monitor.py in the statement text; Check line verbatim; Resolution line) |
+| C129 | P5 CHECK C; R6 s.2 | L1-046 answer (P5 s.12.1) | CORRECTED answer | unexpected shapes raise outside the try (P5-M03) | DONE — EV-P5 s.12.1 L1-046 (answer completed; check note quoted; Resolution line) |
 | C130 | P5 CHECK C; R6 s.2 | L1-016, L1-034, L1-088, R-19, R-10 | E4 (precision notes accepted) | carried in the dispositions (EV-HO) | PENDING |
-| C131 | R6 s.4 (H5-4) | P5-S091 | E4-added correction | scripts/backfill_closure_source_w8.py is "A12's" | PENDING |
+| C131 | R6 s.4 (H5-4) | P5-S091 | E4-added correction | scripts/backfill_closure_source_w8.py is "A12's" | DONE — EV-P5 s.7 P5-S091 |
 | C132 | P6 CHECK A; R6 s.3 | P6-S042 | CORRECTED | fetch_all SS L576-586 | PENDING |
 | C133 | P6 CHECK A; R6 s.3 | P6-S048 | CORRECTED | _parse_ts can raise (OverflowError) | PENDING |
 | C134 | P6 CHECK A; R6 s.3 | P6-S051 | CORRECTED | set_mode grep; "in Live bid and ask 0.0" INTERPRETATION | PENDING |
@@ -269,6 +269,19 @@ decided by the assembler; every item is for Claude.
   P7-S129 to P7-S132).
 - N-08 (P4-M01, monitor lines). The check's item gives MON L1252-1262 for the refused COMPLETE -> COMPLETE; the Round 4
   record gives L1250-1262. The check's text is carried and the record's lines are in the Resolution line.
+- N-09 (P5-S119 (l) and H5-4). The Round 6 record (section 4, H5-4) corrects P5-S091 only: scripts/backfill_closure_source_w8.py
+  is A12's (index, Appendix A, L309), and EV-P5 s.7 P5-S091 now reads "A12's". P5-S119 (l) (EV-P5 s.14.1, CONFIRMED) still
+  lists the same script under "A19 (scripts)". No record changes S119, so it is carried as drafted. Reported to Claude.
+- N-10 (placement of P5's adopted MISSED items; same basis as N-01). P5-M01 and P5-M02 at the end of EV-P5 s.1.3 (the
+  route selection and fill path they affect, P5-S010, P5-S014); P5-M03 at the end of s.6.3 (adoption, P5-S079);
+  P5-M04 at the end of s.8 (the reconciler's calls, P5-S095 to P5-S098); P5-M05 at the end of s.10.1 (threads and
+  callers, P5-S105, P5-S106). The check names the statements each affects, not the section.
+- N-11 (P5-S039, P5-S121, line range). The check gives the G5b SL insert as ORC L3327-3342; the Round 6 record (section 2,
+  S039 and S121; section 4, H5-3) gives ORC L3339-3342 for `insert_order` with leg "SL". The statements use the record's
+  lines; the check's text is kept verbatim in the Check lines (EV-P5 s.3.2 and s.14.3). Same treatment as N-04.
+- N-12 (L1-016, L1-034, L1-088, R-19, R-10: precision notes). The P5 check (section C) adds precision notes to these items
+  and the Round 6 record accepts them (section 2, "Section C"). They change no answer in EV-P5 s.12; they are carried in
+  the dispositions of the handoffs file (EV-HO), ledger row C130.
 
 ## 4. Self-check
 

@@ -1,0 +1,8 @@
+- P5-M02 (guards on the fill path before the FEE call; affects P5-S014, and P5-S038 for the CO path). FACT:
+  `_place_limit_triple_exits` returns with a WARNING and no placement when `qty_filled <= 0` (OP L2863-2868).
+  `calc_tgt_price` and `_resolve_fill_rr` (OP L2872-2879) run before the try at OP L2896, so an exception there leaves
+  the method without reaching FEE or OP's except (FH-36; P1's). The CO path has its own `qty_filled <= 0` early return
+  (OP L3157-3162).
+  (added at check: P5 CHECK section B)
+  Resolution (Round 6 record, section 2, S014 and MISSED M02): ADOPTED, as S014; the CO path has its own early return
+  (OP L3157-3162).

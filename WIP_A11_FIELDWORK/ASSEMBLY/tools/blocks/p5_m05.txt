@@ -1,0 +1,24 @@
+- P5-M05 (further callers and threads of the first GTT placement; affects P5-S105 (b), P5-S106). FACT: besides
+  OrderFilled, `_place_limit_triple_exits` (and so FEE's DELIVERY branch and CG.place_for_fill) is reached from OP's
+  OrderPartiallyTerminated handler (OP L697, L1788 -> L1882) and from its OrderStatusChanged fallback (OP L700, L1914
+  -> L2032-2072). The order monitor publishes both events on its thread (broker/order_monitor.py L1038 in
+  `_handle_terminal`, L1334 in `_safe_transition`). The same fallback is also reached on the MAIN thread at shutdown:
+  main.py L4249-4252 -> `_shutdown` (main.py L1599), which stops the reconciler (L1761-1764) and then calls
+  `order_monitor.cancel_all_entry_orders()` (L1768). That function, for each watched ENTRY-leg entry
+  (broker/order_monitor.py L550-551) whose broker cancel succeeds (L553-554), calls `_safe_transition(...,
+  "CANCELLED", entry=entry)` (L564). A successful transition publishes OrderStatusChanged with
+  `qty_filled=entry.filled_qty` (broker/order_monitor.py L1322-1342). OP's handler then requires a terminal status (OP
+  L1938-1940), a fill-map entry (L1943-1946), the ENTRY leg (L1948) and `qty_filled > 0` (L1961), and takes the
+  LIMIT_TRIPLE branch (L2071-2072). FEE's DELIVERY gate (FEE L151) then sends a DELIVERY trade to the placer.
+  INTERPRETATION: a partly filled DELIVERY entry still watched at shutdown gets its GTT placed on the main thread
+  during shutdown, and an exception there takes OP's emergency-exit and hard-kill branch during shutdown. Whether this
+  ever occurred is UNKNOWN / NOT ESTABLISHED. The shutdown sequence is A01's (pointer).
+  (added at check: P5 CHECK section B)
+  (corrected at E4: Round 6 record, section 2, citation fix)
+  Resolution (Round 6 record, section 2, MISSED M05 and the citation fix): ADOPTED. main.py L4249-4252 -> _shutdown
+  (L1599) -> reconciler stop (L1761-1764) -> order_monitor.cancel_all_entry_orders() (L1768) -> monitor L550-554, L564
+  -> monitor L1322-1342 OrderStatusChanged -> OP L1936-1961, L2071-2072 -> FEE's DELIVERY gate -> CG.place_for_fill, on
+  the main thread (the bus calls synchronous handlers in the publisher's thread, core/events.py L321-336). Whether it
+  ever occurred: UNKNOWN / NOT ESTABLISHED. A01's sequence. The check writes "OM" for broker/order_monitor.py at L1038,
+  L1322-1342, L1334, L550-551, L553-554 and L564; in P5's abbreviations OM is orders/order_manager.py, so the item cites
+  broker/order_monitor.py; no other word changes.

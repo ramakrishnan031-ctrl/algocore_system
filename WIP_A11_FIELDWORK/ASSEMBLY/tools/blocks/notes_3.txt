@@ -1,0 +1,13 @@
+- N-09 (P5-S119 (l) and H5-4). The Round 6 record (section 4, H5-4) corrects P5-S091 only: scripts/backfill_closure_source_w8.py
+  is A12's (index, Appendix A, L309), and EV-P5 s.7 P5-S091 now reads "A12's". P5-S119 (l) (EV-P5 s.14.1, CONFIRMED) still
+  lists the same script under "A19 (scripts)". No record changes S119, so it is carried as drafted. Reported to Claude.
+- N-10 (placement of P5's adopted MISSED items; same basis as N-01). P5-M01 and P5-M02 at the end of EV-P5 s.1.3 (the
+  route selection and fill path they affect, P5-S010, P5-S014); P5-M03 at the end of s.6.3 (adoption, P5-S079);
+  P5-M04 at the end of s.8 (the reconciler's calls, P5-S095 to P5-S098); P5-M05 at the end of s.10.1 (threads and
+  callers, P5-S105, P5-S106). The check names the statements each affects, not the section.
+- N-11 (P5-S039, P5-S121, line range). The check gives the G5b SL insert as ORC L3327-3342; the Round 6 record (section 2,
+  S039 and S121; section 4, H5-3) gives ORC L3339-3342 for `insert_order` with leg "SL". The statements use the record's
+  lines; the check's text is kept verbatim in the Check lines (EV-P5 s.3.2 and s.14.3). Same treatment as N-04.
+- N-12 (L1-016, L1-034, L1-088, R-19, R-10: precision notes). The P5 check (section C) adds precision notes to these items
+  and the Round 6 record accepts them (section 2, "Section C"). They change no answer in EV-P5 s.12; they are carried in
+  the dispositions of the handoffs file (EV-HO), ledger row C130.

@@ -489,4 +489,29 @@ STATUS: DONE (points 1 to 9 and the facts cited for SQ-1 and SQ-2)
 
 ## E. Summary counts
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Statements checked: 210 (P2-S001 to P2-S210, one row each, no gap or duplicate).
+- CONFIRMED 194; CORRECTED 16; NOT SUPPORTED 0; OUT OF SCOPE 0.
+- CORRECTED by kind: line or range only 6 (P2-S027, P2-S060, P2-S064, P2-S103, P2-S203, P2-S209); fact 8 (P2-S044,
+  P2-S093, P2-S129, P2-S140, P2-S141, P2-S149, P2-S193, P2-S208, the last also carrying P2-S114's label); label only 2
+  (P2-S026, P2-S114: a language-semantics clause in a FACT statement is INTERPRETATION, as the draft itself labels
+  P2-S092 and P2-S200).
+- Labels: no runtime claim needed UNKNOWN / NOT ESTABLISHED in place of FACT; no INTERPRETATION was labelled FACT apart
+  from the two clauses above. The draft's own counts (FACT 170, INTERPRETATION 35, HISTORICAL 3, UNKNOWN / NOT
+  ESTABLISHED 2; draft L9-11) are right as tagged. No statement carries KNOWN DEFECT (provisional); the rule (A01 AUDIT
+  1.6) was applied to P2-S085 to P2-S087, P2-S113 to P2-S115, P2-S147, open point 2 and P2-M01, P2-M02, P2-M04: none
+  supported; no ISSUE or MATCH classification made.
+- MISSED items: 5 (P2-M01 to P2-M05).
+- Inherited items: 16 L1/L2 items, 6 M1 records and the M2 pointer checked against Revision 2. Field discrepancy: 1
+  (L1-090: classification, status and treatment are the Revision 1 shifted values; C.3 (1)). Every "ledger" line number
+  in the draft is Revision 1's (C.3 (2)); one owner text elided by the draft (R-49, C.3 (3)). L3 ranges: FH-08 at
+  P2-S103 and P2-S209 (Revision 1's FEE L150-175; Revision 2 L151-177); FH-11's ledger range over-extends (LIM L112-128);
+  FH-21 confirmed (OP L453-472).
+- Writer's open points: 9; CONFIRMED 8 (points 1, 2, 3, 4, 5, 6, 8, 9; point 1 with P2-S114's label correction),
+  CORRECTED in part 1 (point 7, at P2-S141). SQ-1 and SQ-2: the cited facts are right.
+- Pointer outside P2's scope (not counted): P1's call at OP L3267 passes no reason to _cancel_broker_orders, whose
+  reason parameter has no default (OP L4576-4580), so that call would raise TypeError (language semantics: INTERPRETATION) before the hard kill at OP L3268
+  (section A, P2-S169 note).
+- The draft was not edited: SHA-256 at the end of the check 9bdb348787715c30687aaa1c1efa75c1ed2cebfcf605116141e8b37bc5715393,
+  the same as at the start.

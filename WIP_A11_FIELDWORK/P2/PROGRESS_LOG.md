@@ -8,3 +8,4 @@
 11-Dec-2026 12:36 IST P2 writer section 7 done; statements P2-S170-P2-S178
 11-Dec-2026 12:38 IST P2 writer section 8 done; statements P2-S179-P2-S186
 11-Dec-2026 12:41 IST P2 writer section 9 done; statements P2-S187-P2-S201
+11-Dec-2026 12:42 IST P2 writer section 10 done; statements P2-S202-P2-S204 (P2-S196 corrected: OP's own tgt_price <= 0 guard)

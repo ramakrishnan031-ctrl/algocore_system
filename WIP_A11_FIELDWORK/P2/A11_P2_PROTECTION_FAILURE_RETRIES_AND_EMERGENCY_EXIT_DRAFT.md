@@ -1134,7 +1134,24 @@ added facts proved here.
   core/time_authority.py now_ist (L94-99), which returns a tz-aware IST datetime.
 
 ## 10. The cited-only row FH-36 (pointers; any fact relied on, proved)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S202 to P2-S204. FH-36 is cited only (ledger L913-917: "The carve-out calls,
+CITED ONLY from A10 STUDY 5.9 and A10 AL-20 (not re-studied; A09's formulas not re-audited)"). Lead: A10 AL-20, A10
+STUDY 5.9.
+
+- P2-S202 [FACT] (FH-36, cited only) P2's carve-out calls are LIM L560 (clamp_exit_into_band in place_tgt_only), OP L2715
+  with L2720 (calc_tgt_price with _resolve_fill_rr in retry_tgt_for_trade) and OP L3565 with L3570 (the same pair in the
+  exit retry). Their call sites, inputs and use are recorded at P2-S054 (OP L2715, L2720), P2-S060 and P2-S061 (LIM
+  L560) and P2-S103 (OP L3565, L3570). The formulas themselves are A09's and are not re-audited here.
+- P2-S203 [FACT] The facts relied on, proved from the code: calc_tgt_price returns entry ± abs(entry − sl) × rr with no
+  rounding or floor (price_math L100-116); _is_long accepts "LONG" or "BUY" (price_math L79-81), so the exit retry's
+  fill_entry.direction and LIM's entry_side both select the formula's side; _resolve_fill_rr returns the stored ratio
+  when it is above 0 and otherwise self._rr_ratio, 2.0 on the committed wiring, with a WARNING (OP L4153-4178, L571;
+  P2-S184 (j)); clamp_exit_into_band accepts "BUY" or "SELL" as direction (price_math L321), and LIM uses its placeable,
+  price and was_clamped fields (LIM L564-577).
+- P2-S204 [FACT] The two P2 calls differ in their inputs: the TGT-only chain uses the stored entry_actual_price,
+  sl_initial and tgt_risk_reward_applied, falls back to tgt_initial and refuses a price of 0 or less (OP L2706-2734);
+  the exit retry uses the queued avg_fill_price, fill_entry.sl_price and fill_entry.tgt_risk_reward, with no fallback
+  and no positivity test (OP L3559-3586; P2-S196).
 
 ## 11. Inherited items, M1 records and the M2 pointer (ID -> statements)
 STATUS: IN PROGRESS

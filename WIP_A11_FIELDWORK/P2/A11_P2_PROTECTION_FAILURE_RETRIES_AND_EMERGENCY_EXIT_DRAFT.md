@@ -1154,7 +1154,123 @@ STUDY 5.9.
   and no positivity test (OP L3559-3586; P2-S196).
 
 ## 11. Inherited items, M1 records and the M2 pointer (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statement P2-S205 (the M2 pointer's one added fact). Each item's ID, owner, classification,
+status and treatment are copied unchanged from the ledger (Revision 1, line given); a "…" is the ledger's own
+truncation. Each record keeps its topic, ID, owner, classification and status (D-42 form); P2 records A11-side facts
+only, with no ISSUE/MATCH classification of its own.
+
+### 11.1 Primary items (11)
+- L1-001 A01 C11 (ledger L74). Owner: "A01 for `main.py`, `core/market_windows.py` and `utils/holiday_guard.py`; the
+  consumers' constants belong to A04 (token monitor), A11 (TGT retry), A12 (reconciler), A15 (dashboard, watchman), A20
+  (pre-flight)." Classification: ISSUE; FACT, INTERPRETATION, OPEN QUESTION. Status: AGREED in part; OPEN QUESTION in
+  part (A01-09: the exact calendar failure behaviour). Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions);
+  A01-09 (OPEN). -> P2-S014 to P2-S019 (the rules applied, the differences from the shared derivation, the loop outside
+  its window), P2-S184 (f) (trading_hours not read); the kill-switch guard beside it, P2-S011 to P2-S013.
+- L1-006 A01 B-36 (ledger L109). Owner: "A01; the callers' owners (A05 live feed, A06 signal processor and webhook
+  receiver, A10 order placer, A11 shadow tracker, A12 EOD, A18 regime and V3 capture) for their call sites."
+  Classification: ISSUE; FACT. Status: AGREED. Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions). ->
+  P2-S014, P2-S020 (no P2 caller of the MarketWindows class; the manager passes an IST-aware time to the module
+  function), P2-S201.
+- L1-020 A03 P-05 (ledger L207). Owner: "A03 (the setters); A11 (the retry manager); A12 (stuck-EXITING reader); A09
+  (governor windows)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A03 treatment group TG5
+  (AGREED, 11-Nov-2026). -> P2-S030 to P2-S037.
+- L1-090 A09 GA-02 (ledger L697). Owner: "A09 (the two queries); A03 (the column's use as a clock, R-13; the writers'
+  SQL); A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface); A07 (SL-13, the script's day key)."
+  Classification: "FACT (re-read): today's figure sums `gross_pnl` of the strategy's CLOSED and CLOSED_MANUAL rows whose
+  `updated_at` text starts with today's IST date;…". Status: "07-Dec-2026, A09 issue discussion batch 1 (A09-14,
+  A09-Q-01, second part; A09-31, GA-R1; answered OPEN; Open Issues Register); read-back confirmed by…". Treatment: "not
+  established. (AUDIT line 3395)". -> P2-S034, P2-S035, P2-S038, P2-S039; the EXITING writes of P2's other paths,
+  P2-S127, P2-S153.
+- L1-096 A10 AL-09 (ledger L739). Owner: "A10 (the texts); A11 (what the protective methods do on failure)."
+  Classification: "ISSUE (minor). FACT; HISTORICAL. The FIX-028 text describes behaviour differently in a way that
+  changes meaning: its "on final failure, trigger soft_…". Status: OPEN QUESTION. Treatment: "A10 batch 8, item 5, T3:
+  treatment OPEN (Open Issues Register A10-40); its finalised Phase 2 consideration carried forw…". -> P2-S104 to
+  P2-S108 (limits, texts, history), P2-S119 to P2-S124 (the hard kill fired), P2-S134, P2-S146, P2-S150, P2-S151 (the
+  emergency exit and its failure), P2-S032, P2-S033 (the TGT-retry give-up: no kill), P2-S188 (no time-based
+  escalation). Related OIR entry A10-40 (ledger L1078): cited only.
+- L1-100 A10 AX-09 (ledger L767). Owner: "MATCH: the lock use, the synchronous subscription and the transaction rule are
+  as stated. Counted elsewhere: the unlocked sector counters (AE-10); the get-then-pop window (AX-02); the synchronous
+  protective work inside `publish()…". Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN
+  records only). Status: n/a (MATCH). Treatment: n/a (MATCH). -> P2-S079, P2-S090, P2-S092, P2-S190 (the map's lock;
+  the registration's unlocked check-then-set).
+- L2-01 A05 IN-07 (ledger L782). Owner: "A10 (the consumer's code and its classification); A05 (the cache's contract,
+  which the record finds kept)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A05 treatment
+  group TG12 (AGREED, 17-Nov-2026). -> P2-S085 to P2-S087.
+- L2-02 A04 PR-10 (ledger L789). Owner: "A04 (the helper's symbol-net contract); A13 (the kill switch's flatten and retry
+  decisions; boundary); A10 (the emergency exit; boundary)." Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL.
+  Status: AGREED. Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026). -> P2-S137 to P2-S139.
+- L2-03 A04 PR-11 (ledger L796). Owner: "A04 (the helpers; the adapter's unlogged failure classes are parts RD and RL);
+  A13 and A10 (the callers' logs; boundary)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A04
+  treatment group TG25 (AGREED, 13-Nov-2026). -> P2-S140 to P2-S142.
+- L2-08 A05 LF-13 (ledger L831). Owner: "A05." Classification: ISSUE; INTERPRETATION; FACT; HISTORICAL. Status: AGREED.
+  Treatment: A05 treatment group TG3 (AGREED, 17-Nov-2026). -> P2-S090 to P2-S093, P2-S189.
+- L2-09 A05 LF-17 (ledger L838). Owner: "A05 (the feed); A10 (the subscribing caller); A15 (the census)."
+  Classification: ISSUE; FACT; HISTORICAL; INTERPRETATION. Status: AGREED. Treatment: A05 treatment group TG8 (AGREED,
+  17-Nov-2026). -> P2-S084, P2-S088, P2-S089.
+
+### 11.2 P2's added side (5)
+- L1-011 A02 K-07 [P4, P2] (ledger L144). Owner: "A02 (the keys); A12 (EOD, reconciler); A11 (structure exit); A19 (t2
+  script); A13 and A10 (configured consumers)." Classification: ISSUE; FACT. Status: AGREED in part; OPEN QUESTION in
+  part (the SL offset's design details, A02-11; the emergency exit buffer part AGREED, group G2). Treatment: "Two parts:
+  the SL offset decided with Open Issues Register A02-11 (AGREED in part, 08-Nov-2026: the Phase 2 input as re…". ->
+  P2-S145, P2-S148, P2-S184 (g) and (h), P2-S186. P4 answers first.
+- L1-045 A04 CS-10 [P4, P2] (ledger L382). Owner: "A13 (the kill switch's builder) and A10, A11, A12 for their builders'
+  tick sources (boundary); A02 for the buffer key (K-07); A04 for the snap rule (OA-12, OA-36)." Classification: ISSUE;
+  FACT; INTERPRETATION. Status: AGREED. Treatment: A04 treatment group TG18 (AGREED, 13-Nov-2026). -> P2-S144, P2-S145,
+  P2-S148, P2-S149. P4 answers first.
+- L1-084 A09 PD-05 [P5, P2] (ledger L655). Owner: "A09 (the helpers); A10, A11 and A12 (the callers' handling of the
+  result; handoff); A04 (the adapter's refusal of a price of 0 or less, interface)." Classification: "ISSUE (minor,
+  latent). FACT; HISTORICAL; INTERPRETATION. ISSUE parts: the "Raises" omits the negative-buffer error (wording) (…)
+  (AUDIT line 970)". Status: OPEN QUESTION. Treatment: A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register
+  A09-37). -> P2-S145 (the "Raises" text), P2-S146, P2-S147, P2-S197. P5 answers first (the GTT placer).
+- L1-097 A10 AL-15 [P1, P2] (ledger L746). Owner: "MATCH (continuation as the docstring and the BL-4 comment state);
+  failure handling; owner A10 (the continuation); A09 (LR-05, FL-16, FL-07 unchanged: the ledger consequences); A04
+  (CG-02 unchanged; disposed as an A11 pointer unde…". Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE
+  and UNKNOWN records only). Status: n/a (MATCH). Treatment: n/a (MATCH). -> P2 side (protection after a kill fires):
+  P2-S011 to P2-S013 (the TGT retry skips while any kill state is active), P2-S125, P2-S126, P2-S172 (the exit retry
+  and the emergency exit do not check the kill switch). The commit-failure continuation is P1's.
+- L1-099 A10 AL-20 [P1, P2] (ledger L760). Owner: "MATCH (A10's calls against A10's own texts: the fill-based target,
+  the ratio fallback, the fill as the gate reference, the fail-open precondition, `placeable` read everywhere); logic and
+  calculation (inputs and use), flow and sta…". Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and
+  UNKNOWN records only). Status: n/a (MATCH). Treatment: n/a (MATCH). -> P2-S060 to P2-S062, P2-S067, P2-S073,
+  P2-S102, P2-S117, P2-S195, P2-S202 to P2-S204. P1 answers first.
+
+### 11.3 M1 records (D-42 form; A11-side facts only)
+- R-09 A04 OA-16 (ledger L1155): "ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED"; owner text "A04 (the chokepoint's
+  default); A10, A11, A12, A13 (each caller's order type and fallback)". P2 first (P3 and P4 add their sides). ->
+  P2-S150, P2-S152 (the emergency exit's MARKET fallback is sent without the band). Related OIR entry A04-17 (ledger
+  L993): cited only.
+- R-21 A02 K-59 (ledger L1205): "MATCH (AUDIT table; not in AFR)"; "`tgt_retry` (L486; 4)"; owner text "A11". ->
+  P2-S001 to P2-S003, P2-S027, P2-S183, P2-S184 (a) to (d).
+- R-28 A03 P-36 (ledger L1233): "MATCH (AUDIT table; not in AFR)"; "TGT retry reads and SL lookup"; owner text "A03; A10,
+  A11". -> P2-S021, P2-S048 to P2-S051, P2-S100, P2-S101, P2-S179. Related OIR entries A03-33 (ledger L968) and A03-34
+  (ledger L973): cited only; the status sets are at P2-S051, P2-S132 and P2-S179.
+- R-29 A03 P-37 (ledger L1237): "MATCH (AUDIT table; not in AFR)"; "TGT flag setters (contract part)"; owner text "A03;
+  A11". -> P2-S024, P2-S030 to P2-S034.
+- R-38 A04 RD-34 (ledger L1273), added side (P6 first): "MATCH (AUDIT table; not in AFR)"; "`get_quote_raw`: the raw
+  return contract"; owner text "A04 (A10, A11, A13 callers)". -> P2-S143.
+- R-49 A09 PD-19 (ledger L1317), added side (P5 first): "MATCH (AUDIT table; not in AFR)"; "`calc_sl_price`,
+  `calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)"; owner text
+  "MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (…). Owner A09; A10 and A11
+  (the callers, interface). The copies of t…". -> P2 cites the carve-out calls: P2-S054, P2-S103, P2-S195, P2-S202 to
+  P2-S204.
+
+### 11.4 M2 pointer
+- A04 OA-07 (ledger M2, L1092-1094: "a broker 429 on "an exit placed by A11 to A13" is raised once to its caller"). P2's
+  code places and cancels exits, so it touches the subject. -> P2-S065, P2-S105, P2-S150, P2-S161, P2-S193, P2-S205.
+- P2-S205 [FACT] BrokerRateLimitError and BrokerRateLimit429Error are BrokerError subclasses (core/exceptions.py L243,
+  L261); RateLimitAbortedError is not (it derives from TradingSystemError, L284). On P2's paths: LIM's TGT-only placement
+  catches BrokerError and returns placed=False (P2-S065), so a 429 raised as either BrokerError subclass becomes "failed"
+  and a later retry by the manager (P2-S032), while RateLimitAbortedError leaves retry_tgt_for_trade (P2-S193 (b)); the
+  exit retry sends any placement exception that is not an LTP-validation error to the emergency exit and the hard kill
+  (P2-S105); the emergency exit treats any exception from place_order as a failed order (P2-S150); a cancel's rate-limit
+  abort is logged per id (P2-S159, P2-S161). Which exception the adapter raises for a broker 429 is A04's.
+
+### 11.5 Plan questions answered by this part
+- B7 (the failure paths): sections 3.5, 4, 5.4, 6 and 9.4. C10 (the re-placement): P2-S075. D15 (the emergency exit's
+  side): P2-S135, P2-S137 to P2-S141. E19: P2-S025 to P2-S033, P2-S099, P2-S104 to P2-S106, P2-S188. E20 (the retry
+  side): section 7. A3 (the exit-retry map): P2-S076 to P2-S079, P2-S177, P2-S192. C11: section 9.5. H29: section 8.
+  H30: sections 9.1 and 9.2. H31: sections 7.5 and 9.3. H32: section 9.4. H33: section 13. H34: section 12.
 
 ## 12. UNKNOWNs (H34) and points for the AUDIT
 STATUS: IN PROGRESS

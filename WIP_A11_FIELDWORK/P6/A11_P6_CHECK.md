@@ -10,7 +10,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P6-S026)
+STATUS: IN PROGRESS (continues at P6-S051)
 
 Every statement was opened at the cited lines of the legacy clone (commit 970aabf3). "Reference only" in a
 CORRECTED note means the fact stands and only a line reference is wrong. Leads (P1 to P4 drafts and checks) were not
@@ -43,6 +43,31 @@ needed to establish any verdict; every fact below is from the code.
 | P6-S023 | CONFIRMED | SR L40-47, L125-126, L138; broker/order_monitor.py L136-148; core/schema.sql L1062. ("Case-folded" is `.upper()`.) |
 | P6-S024 | CONFIRMED | INTERPRETATION; SR L123-126, L139; broker/order_monitor.py L997, L1010. |
 | P6-S025 | CONFIRMED | SR L150, L154-174. |
+| P6-S026 | CONFIRMED | broker/zerodha_adapter.py L1816-1826, L262; broker/rate_limiter.py L177-246 (capacity raise L191, timeout raise L215, shutdown abort L239); core/exceptions.py L30, L158, L243, L284. |
+| P6-S027 | CONFIRMED | SR L175-182 sits after the quote `try`/`except` (L157-174); `_MEC_COLS` core/state_store.py L2548-2552 includes `recent_range_pct`, which SR never supplies. When the event's fill price was 0.0 and the quote read failed, `ltp` is NULL as well (consistent with "equal to the fill price", which is then `None`). |
+| P6-S028 | CONFIRMED | INTERPRETATION; SR L124, L150, L171-172, L177; the limiter wait is inside `acquire` (broker/rate_limiter.py L177-246). |
+| P6-S029 | CONFIRMED | SR L185-192. |
+| P6-S030 | CONFIRMED | SR L288-299. |
+| P6-S031 | CONFIRMED | SR L194-244; 25 keys, all in `_TSL_COLS` (core/state_store.py L2539-2547). |
+| P6-S032 | CONFIRMED | SR L203-204, L44-47. |
+| P6-S033 | CONFIRMED | SR L205-208, L50-61; OP L415-419 (`_LEG_TO_EXIT_REASON`); core/state_store.py L1813-1815 (`exit_reason = 'MANUAL'`); orders/cnc_gtt_monitor.py L506, L526, L528 pass `reason="GTT_EXIT"` to `mark_trade_closed_gtt` (core/state_store.py L2423-2435). The list is "for example"; orders/eod_squareoff.py L1729 also writes `exit_reason = 'EOD_EXIT_FAILED'` (another value that leaves the stop and target fields NULL). |
+| P6-S034 | CONFIRMED | SR L210-221, L231, L234, L237. |
+| P6-S035 | CONFIRMED | SR L64-73, L241-242; SR imports only core.events and core.time_authority (L24-25). |
+| P6-S036 | CONFIRMED | SR L76-92; SYS L712-718. The NaN remark is correctly marked as INTERPRETATION inside the statement. |
+| P6-S037 | CONFIRMED | INTERPRETATION. git grep of `sl_initial`/`tgt_initial` in non-test code: the only write is the INSERT of orders/order_manager.py L214-262 (columns L218, values L250) fed from OP L1004-1005; no `UPDATE trades` sets either column (git grep of every `UPDATE trades` in non-test code). OP L2711 holds the quoted comment. |
+| P6-S038 | CONFIRMED | broker/order_monitor.py L989-990, L996, L1006-1008, L765, L136-148, L284-285; core/events.py L93-107. Minor: `_ltp_expected_fallback` starts at L316 (def), not L318. |
+| P6-S039 | CONFIRMED | INTERPRETATION; SR L123-126, L139-142; OP L2139-2144; orders/order_manager.py L412-420; OP L2340, L2370-2378. |
+| P6-S040 | CONFIRMED | ST L194-195; core/events.py L317-345; broker/zerodha_adapter.py L476-477 (paper only); git grep of `.subscribe(` in non-test code finds no other subscriber of either type. |
+| P6-S041 | CONFIRMED | ST L147, L213-214, L228-229, L273-274, L426-427, L34. |
+| P6-S042 | CORRECTED | Reference only: `fetch_all` is core/state_store.py L576-586 (its last line `cur.close()` is L586). Facts and label stand: ST L276-289. |
+| P6-S043 | CONFIRMED | ST L291-361, L371, L409; core/schema.sql L122-124, L130, L132-133 (NOT NULL). |
+| P6-S044 | CONFIRMED | ST L327-346, L363, L366, L377, L383. |
+| P6-S045 | CONFIRMED | ST L803-810, L864-881, L884-896. |
+| P6-S046 | CONFIRMED | ST L387-398; core/state_store.py L2796-2834 (isoformat at L2823 and L2827; `1 if inning.is_real else 0` L2832), L505-543; core/schema.sql L761-762. |
+| P6-S047 | CONFIRMED | ST L401-413; core/market_windows.py L132-141. |
+| P6-S048 | CORRECTED | INTERPRETATION stands, one item corrected: "`_parse_ts` cannot raise" is too strong and contradicts P6-S123. `_parse_ts` catches only `ValueError` and `TypeError` (ST L880); an exception of another class from L874-879 (for example an `OverflowError` from `astimezone`, L877, Python semantics) would escape the handler like the other unguarded steps. The rest of the list (ST L280-283, L292-316, L363, L405, and `_start_simulated_inning` outside its try) is right. |
+| P6-S049 | CONFIRMED | ST L221-265. |
+| P6-S050 | CONFIRMED | ST L768-800. |
 
 ## B. MISSED items
 

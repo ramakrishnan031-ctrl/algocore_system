@@ -35,9 +35,10 @@ old_rev_tail = ("A11 is not opened (D-23). No other entry or topic changed.\n")
 new_rev_tail = ("A11 is not opened (D-23). No other entry or topic changed. Hundred-and-twenty-eighth version, 2026-12-11: "
                 "topic A11 opened on ChatGPT's A11 investigation direction of 11-Dec-2026, issued after A10 closed (D-23), "
                 "with Rama's decisions on the opening checkpoint (D-52: the protective and exit code in A10's files; the "
-                "inherited items; the records that name A11; the working method; the helpers' model and effort) and his one "
-                "approval of this opening commit after ChatGPT's review of its exact diff; A11 IN PROGRESS, the STUDY stage. "
-                "No other entry or topic changed.\n")
+                "inherited items; the records that name A11; the working method; the helpers' model and effort), confirmed by "
+                "him at the read-back on 11-Dec-2026; A11 IN PROGRESS, the STUDY stage. This version was submitted for "
+                "ChatGPT's review of its exact diff and for Rama's separate approval of its commit. No other entry or topic "
+                "changed.\n")
 t = once(t, old_rev_tail, new_rev_tail)
 
 scope = (
@@ -74,8 +75,9 @@ status = (
     "IN PROGRESS, since 2026-12-11: opened on ChatGPT's A11 investigation direction (dated 11-Dec-2026; Document 04, "
     "section 4, step 1), issued after A10 closed (D-23); after ChatGPT's review of Claude's opening checkpoint (the "
     "STUDY part plan and the inherited-handoff ledger), Rama decided the study scope inside A10's files, the inherited "
-    "items, the records that name A11, the working method and the helpers' model and effort (D-52), and approved this "
-    "opening with his one approval of the opening commit, after ChatGPT's review of its exact diff. The STUDY stage: "
+    "items, the records that name A11, the working method and the helpers' model and effort, and confirmed Claude's "
+    "read-back of his decisions (D-52); this entry was submitted for ChatGPT's review of its exact diff and for Rama's "
+    "separate approval of its commit. The STUDY stage: "
     "read-only work on the baseline, with read-only helper pairs and backups to the temporary branch "
     "`wip/a11-fieldwork` (D-52); no legacy file is run, imported or tested, and no broker, scanner, webhook or other "
     "endpoint is contacted.")
@@ -188,9 +190,10 @@ rationale = (
     "owner, as for D-39 P2, D-41 P1, D-44 P1 and D-49 Q1.")
 
 evidence = (
-    "ChatGPT's A11 investigation direction (11-Dec-2026); Claude's A11 opening checkpoint with the STUDY part plan, the "
-    "inherited-handoff ledger, the decision sheet given to Rama and the check of A10's files, and ChatGPT's review of "
-    "the checkpoint, all 11-Dec-2026 (not kept as files, D-17); the approved A01 to A10 RECONCILED TOPIC RECORDS, their "
+    "ChatGPT's A11 investigation direction (11-Dec-2026); Claude's A11 opening checkpoint with the STUDY part plan and "
+    "the inherited-handoff ledger (both in their Revision 1), the decision sheet given to Rama, the check of A10's files "
+    "and the read-back of Rama's decisions (Revision 1), and ChatGPT's reviews of the checkpoint and of the read-back, "
+    "all 11-Dec-2026 (not kept as files, D-17); the approved A01 to A10 RECONCILED TOPIC RECORDS, their "
     "A11 owner rows; the A01 to A10 AUDITs and the A10 STUDY; the Audit Findings Register; the Open Issues Register; the "
     "Topic Completion Register, entry A11.")
 
@@ -219,7 +222,9 @@ d52 = "\n".join([
     "| Rama approval | " + approval + " |",
     "| Affected documents | The A11 investigation direction (not kept as a file, D-17); the A11 topic folder (when "
     "created); the Topic Completion Register, entry A11. |",
-    "| Status | APPROVED. Recorded on Rama's approval of this commit after ChatGPT's review of its exact diff. |",
+    "| Status | APPROVED: Rama's decisions of 11-Dec-2026 (D1 to D5), which he confirmed at the read-back the same "
+    "day. Their entry in this register was submitted for ChatGPT's review of its exact diff and for Rama's separate "
+    "approval of its commit. |",
     "",
     "",
 ])

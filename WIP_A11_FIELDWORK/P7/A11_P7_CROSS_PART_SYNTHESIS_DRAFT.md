@@ -1159,7 +1159,60 @@ STATUS: DONE (P7-S109 to P7-S115)
     PM's helpers that call it are used at BEM L281-283, SEM L438 and L565-567, SBM L214-216 and CG L117-118.
 
 ## 14. What static evidence cannot establish (H34) and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S116 to P7-S118)
+
+No ISSUE or MATCH classification is made here; the points are for the AUDIT, where the KNOWN DEFECT test is applied.
+No statement in this draft carries the KNOWN DEFECT (provisional) label (P7-S032, P7-S043, P7-S053, P7-S063, P7-S095,
+P7-S103).
+
+### 14.1 What static evidence cannot establish (H34), consolidated across parts
+- P7-S116 UNKNOWN / NOT ESTABLISHED (cross-part runtime facts; each stays UNKNOWN). (1) The production configuration
+  and whether it equalled the committed one, including the switches of P7-S005 (P7-S008, P7-S071). (2) Whether any
+  DELIVERY entry, LTP-validation error, exit retry, emergency exit or hard kill occurred, and whether
+  `smart_tgt_state` held rows at any start (P7-S008). (3) Whether two paths acted on one trade within the windows of
+  P7-S024 (P7-S033). (4) Whether any event was published twice, and the broker's handling of a repeated or crossing
+  action (P7-S041). (5) Which A12 handoffs of P7-S044 occurred (P7-S052). (6) Whether the broker, the tables and the
+  fill map disagreed for any trade (P7-S062). (7) The duration of the synchronous work on the order monitor's thread
+  and of rate-limiter waits (P7-S078; R-16 A10 AL-10 stays UNKNOWN). (8) Whether a start-up stopped part-way or a
+  shutdown left any item of P7-S087 (P7-S089), and whether an entry fill was processed in the shutdown window of
+  P7-S092. (9) Whether any escaping exception of P7-S091 occurred, whether a broker GTT payload had another shape, and
+  whether the log files were watched (P7-S093, P7-S096). (10) Whether a NaN, infinite or unknown-symbol tick or a
+  non-finite price reached an A11 path (P7-S104). (11) Whether the production database carries the trigger and CHECK
+  constraints that this draft reads from core/schema.sql (section 2's method note, P7-S021; map: P2-S206 (i)).
+- P7-S117 FACT (the parts' own H34 lists stand as their records; cited as the map, not copied). P1-S158; P2-S206 and
+  the HISTORICAL legacy texts of P2-S207; P3-S115 to P3-S118; P4-S185; P5-S117; P6-S137. Nothing in this synthesis
+  turns any of them into a FACT.
+
+### 14.2 Points for the AUDIT (cross-part; listed, not classified)
+- P7-S118 OPEN QUESTION (each point names the P7 statements it rests on; the parts' own indexes stand as well: P1-S159,
+  P2-S208, P3-AP01 onward, P4-S186 and P4-S187, P5-S118, P6-S138 and P6-S139).
+  1. An exception outside the exit-fill handler's tries leaves the trade open with no fill-map entry and no redelivery;
+     the handler's failure policy names a None trade and a double close only (P7-S091 rows 1 and 2, P7-S095).
+  2. One exception in a fired exit retry loses every entry collected in that batch (P7-S091 row 6).
+  3. The emergency exit's price step lies outside its tries; an infinite LTP leaves no emergency order and, on the
+     first-placement route, no hard kill (P7-S091 row 5, P7-S101 row 3, P7-S103).
+  4. CGM's payload reads before the parse step's try abort the whole pass, against "Returns None if unparseable"
+     (P7-S091 row 7, P7-S095).
+  5. Rate-limit errors during shutdown route a first placement to the emergency exit and the hard kill (P7-S092).
+  6. Logged-only handlers raise no operator alert in-process (P7-S093).
+  7. CHECK9's cascade guard counts only EOD MARKET rows, while the emergency exit stores a LIMIT row when it has an LTP
+     (P7-S044 row 8, P7-S048).
+  8. A DELIVERY trade closed by an OP exit leg is costed and released as MIS/INTRADAY (P7-S056).
+  9. GTT closes leave `closure_source` NULL (P7-S057).
+  10. The recovery adopt's TGT flag is cleared by TRM's first attempt ("skipped_no_sl") before G5b places an SL
+      (P7-S049).
+  11. CHECK4 leaves a partially closed trade SL-only (P7-S047); exits placed by A12 close no trade on the A11 side
+      until CHECK1 marks it CLOSED_MANUAL (P7-S046).
+  12. The A11 managers stop before the order monitor and the feed; SR's queued tasks can run after `store.close()`
+      (P7-S086).
+  13. The raw EXITING writes carry no from-state predicate (P7-S009, P7-S021).
+  14. The tick sources differ for NaN, infinite and unknown-symbol ticks, and two rounding implementations coexist
+      (P7-S097 to P7-S099).
+  15. No A11 exit path tests for a non-finite price (P7-S102).
+  16. `smart_tgt.enabled`'s stated intent is not applied (P7-S068).
+  17. Status sets written as literals differ between A11 modules (P7-S111; unreached modules).
+  18. A broker action precedes its local record on every A11 placement, so a stop between them leaves an order the
+      process does not know (P7-S031, P7-S087 row 2).
 
 ## 15. Cross-part scope questions and open points
 STATUS: IN PROGRESS

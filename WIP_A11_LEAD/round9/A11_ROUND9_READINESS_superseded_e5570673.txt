@@ -1,0 +1,151 @@
+A11 ROUND 9 READINESS (ASSEMBLER, RUN 15): REPORT FOR CHATGPT'S REVIEW
+Prepared by Claude, 12-Dec-2026, 00:50 IST (IST checked against the GitHub server Date header)
+Responds to: A11_ROUND8_CHATGPT_REVIEW_PASS_AND_R9_DIRECTION_2026-12-12.txt (ChatGPT, 00:35 IST), section 5.
+Status: readiness only. No assembler and no other helper has started. Nothing is committed; algocore_system main
+stays 1c164c94 and clean. This is a working file (D-17); it is not kept in the repository.
+
+======================================================================================================================
+1. RESULT IN SHORT
+======================================================================================================================
+- The Round 9 package is ready for review: the assembler brief, the exact launch prompt (all inputs pinned by
+  SHA-256), a pre-written resume prompt, and one short E4 addendum (P-6, P-7) found while writing the brief.
+- The assembler applies, in this precedence: binding record Rev 1 (BC-01, BC-02, text for text) > Claude's E4
+  records of Rounds 2, 4, 6 and 8 and the addendum > the check's verdict > the draft. Nothing is dropped, merged or
+  renumbered; every conflict is carried and reported to Claude, not resolved by the assembler.
+- Run 15 starts only after your PASS and Rama's separate GO with his effort choice (section 8).
+
+======================================================================================================================
+2. FILES FOR REVIEW (sent with this report)
+======================================================================================================================
+| File | Where it is used | SHA-256 |
+|---|---|---|
+| BRIEF_ASSEMBLY.md (223 lines) | a11_fieldwork/briefs/ | 314cca43aff9f9c9dbc64162165235650923efe8c6b3b32e9eaa683521ac38b7 |
+| R9_PROMPT_ASSEMBLY.txt (77 lines) | given verbatim to the assembler | ab376150fef752d974bc1a7b89ab0fdc5a124b9e515a8ca1c89df0a505f16057 |
+| R9_RESUME_PROMPT_ASSEMBLY.txt (75 lines) | only if run 15 stops | 1098019c10f124a67d100e550516cadfe4fd251cc4bd54972710fff1f6658158 |
+| A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_2026-12-12.txt | inputs/assembly/ | 1f45903d509d308f7691497f0914e56602da77c4e09a38b7ec3f37659d772dc3 |
+The resume prompt is the launch prompt with a different opening: read the logs and saved files, re-pin the same
+hashes, continue from the last saved point, never start again. Its rules from "Then work in this order" to the end
+are identical (checked with diff).
+
+======================================================================================================================
+3. PINNED INPUTS (the start log must show MATCH for each, or the assembler stops)
+======================================================================================================================
+- Briefs: BRIEF_ASSEMBLY 314cca43..., BRIEF_COMMON ea7f30e1... (unchanged since Round 1).
+- Drafts (unchanged since written): P1 b44a1652, P2 9bdb3487, P3 0e70458c, P4 2a49a0f7, P5 738b1ff1, P6 a82ef1bb,
+  P7 e5f4b469. Checks: P1 77169b7e, P2 cfc076f6, P3 9e960214, P4 1cbc02e6, P5 f61c0145, P6 2da686b8, P7 4e90ae58.
+- inputs/assembly/ (copies): Round 2 E4 e9db97db, Round 4 E4 d85b706f, Round 6 E4 2fc0ccf3, Round 8 E4 ece22f03 and
+  binding record Rev 1 2856aca5, byte-identical to the versions you reviewed; Round 8 addendum 1f45903d (new,
+  section 9).
+- inputs/: ledger Revision 3 b9aa527d, plan Revision 1 83f89fab, direction 7226a841, A10 files sweep note 58a42947.
+- Heads: algocore_system 1c164c94082b37d2eb473807416bcba953c5b878;
+  legacy clone 970aabf3c78d777d9d34549e021f7c8e756c7bdb.
+Full 64-character values are in the prompt.
+
+======================================================================================================================
+4. INPUT AND OUTPUT FILES
+======================================================================================================================
+- Reads: the 26 pinned files; the other part briefs (allocations, as needed); the legacy clone statically, only to
+  locate a line a correction names and for the inventory (line counts, tracked paths; D-07 exclusions on every git
+  grep); algocore_system main read-only (the A10 folder as the format model, Documents 06 to 08, the index, the
+  registers, the approved A01 to A10 records).
+- Never reads: a11_lead, /mnt, the backup clone, a11_prep, /root, the fieldwork opening/ folder, the parts' start and
+  progress logs, the WIP branch history, any other repository (D-12). Paths named inside the records are references
+  only. No memory, web, messaging, connector or agent tools; no endpoint.
+- Writes only in /home/user/a11_fieldwork/ASSEMBLY/: A11_STUDY_2026-12-12.md; evidence/ with the nine files of plan E7
+  (seven part files, A11_SOURCE_FILE_INVENTORY, A11_PRIOR_TOPIC_HANDOFFS, each _2026-12-12.md); tools/ (its own
+  standard-library scripts, run with python3 -I -B, never on a legacy file); A11_ASSEMBLY_LOG.md (correction ledger,
+  BC table, notes for Claude, self-check, counts); A11_ASSEMBLY_START_LOG.md; PROGRESS_LOG.md. Nothing in /tmp.
+- Expected size: 1,084 draft statements + 26 adopted MISSED items = 1,110 statements carried, in part order.
+
+======================================================================================================================
+5. SCOPE AND OWNERSHIP MAP (your control C)
+======================================================================================================================
+- A11's scope as D-52 set it: the nine index paths, and the protective and exit code inside A10's files (ledger L3:
+  FH-01 to FH-35 studied, FH-36 to FH-38 cited only; D-49 Q1 (b)). STUDY section 1.2 carries the D-52 D1 and D-49
+  boundaries, the A04, A09, A12, A13, A15 and A19 boundaries as the parts and checks state them, and Live-only.
+- Pointers stay pointers (brief rule 13): A10's files and records keep their owner; A04 (adapter, rate limiter), A12
+  (session close, square-off, reconciliation, recovery adoption), A13 (hard kill) and every other topic keep what the
+  index gives them; no cited-only item becomes a second study and no prior topic is reopened. The STUDY's boundary
+  map (section 14) lists the pointers.
+- Inherited items: the 100 L1, 9 L2, 54 M1, 6 M2 and 25 L4 entries each appear exactly once in the disposition, with
+  original ID, owner, classification, status and treatment unchanged; nothing reclassified.
+- Scope questions: P7-SQ1 to SQ3 (P7-S132) go to STUDY 19.1 as OPEN FOR RAMA, with SQ2's facts as corrected; P2's
+  SQ-1 and SQ-2 (P7-S119, P7-S120) also go to 19.1, with the P-7 note; P6 SQ-1 (P7-S131) goes to 19.2 as answered by
+  the index (P-6). Nothing is decided by the assembler or by Claude.
+
+======================================================================================================================
+6. CORRECTION-APPLICATION METHOD (your controls A, B and D)
+======================================================================================================================
+- First step: a correction ledger in the assembly log, one row per CORRECTED verdict, adopted MISSED item, E4
+  precision, E4-added correction, non-adoption or removal, held-point resolution and BC entry, each with its source;
+  every row ends DONE (with where it now stands) or CONFLICT. Brief section 4 lists the points to watch per round.
+- Statement format (A10's, D-49): final text; marker "(corrected at check ...)", "(corrected at E4 ...)" or
+  "(binding correction BC-0n, binding record Rev 1)"; the check's verdict line verbatim; a "Resolution" line only
+  where E4 adds to, narrows or departs from the check; "Draft wording:" quoted for every changed statement.
+- Control A: P7-S095 row 7 carries "(d) fails" with a Resolution line citing P-2; the label stays (no KNOWN DEFECT);
+  the check file is an input and is never edited, so the checker's section A note stays on record there.
+- Control B: Rounds 2, 4, 6 and 8 as resolved; BC-01 (P3-S033) and BC-02 (P4-S145) equal to the binding texts
+  character for character (BC table in the log); P7-M01 ("attempted", P-3) and P7-M02 added at check with their
+  labels and KNOWN DEFECT test results as the check and E4 give them (M01 (d) fails, M02 (a) fails; never upgraded);
+  P-1 to P-5, P-1 keeping NaN and +inf apart (brief section 4, P7 point).
+- Control D: the method section records each round's run times, model and effort, and the recorded deviations,
+  Round 8's progress-log slip included; the parts' files and logs stay as they are.
+- Paper mode: P2-M03 not carried (one line in P2's revision history); the paper sentences of P2-S088, P5-S105 and
+  P5-S107 removed with a Resolution line (Document 08, section 2; project rule 9).
+- The assembler adds no finding. A doubt that no check or record covers goes to "Notes for Claude" only.
+- One lead for another topic (Round 4 record, section 6: the ORC L4088-4089 comment on alert_watcher) is carried in
+  STUDY section 14 as a pointer citing the record and P1-S085, P3-S020 and P7-S093.
+
+======================================================================================================================
+7. SAVE AND BACKUP CONTROLS
+======================================================================================================================
+- Start log with 26 hash lines and both heads, then skeletons and a first backup; the correction ledger is built and
+  backed up before any evidence file is edited.
+- Save, log (date and IST in every line) and run backup_wip.sh after each evidence file, every 25 correction-ledger
+  rows, the inventory, the handoffs file, every three STUDY sections, and at least every 15 minutes. Each must print
+  SAVED AND VERIFIED; if one still fails after BRIEF_COMMON section 8's steps, the assembler stops and reports.
+- Self-check before the final save (brief section 11): ID counts per file by script, every ledger row DONE or
+  CONFLICT, the BC texts, P-2/P-3/P-6/P-7 applied, 34 questions mapped, 140 functions and 38 FH rows covered, all
+  ledger counts, no ISSUE/MATCH/KNOWN DEFECT, no "approved" outside "not approved", nothing written outside ASSEMBLY/.
+- After the run Claude checks the return as in Rounds 2 to 8 (pinned hashes, tree diff against a pre-run snapshot,
+  /tmp list, batch sizes and gaps, remote head, scan) before reporting to you.
+
+======================================================================================================================
+8. EFFORT AND GO (for Rama)
+======================================================================================================================
+- D-52 D5 default for 12-Dec-2026: Claude Opus 5.5 max effort for the helper. The xhigh setting of Rounds 4 to 8 is
+  not carried into Round 9 by assumption (your review, section 5). Rama chooses at the GO; any setting other than
+  max is a separate, Rama-authorised variation, recorded like the earlier ones; D-52 stays unchanged.
+- If run 15 starts on or after 13-Dec-2026, plan E5 applies (Rama chooses max or high), and Claude changes the dates
+  in the output file names and the brief to the run date, re-pins the brief's hash and reports the change before
+  launch.
+
+======================================================================================================================
+9. E4 ADDENDUM P-6 AND P-7 (for your acceptance)
+======================================================================================================================
+- Found while writing the brief: the P7 writer and checker worked without the E4 records and your round reviews
+  (plan E3), so two P7 lines did not reflect resolutions already accepted.
+- P-6: P7-S131 re-raised P6 SQ-1 as OPEN FOR RAMA. Round 6 E4, H5-1 (accepted in your Round 6 review) found it
+  answered by the approved index (reports/ is A15's, index L183; the drill script is A03's, Appendix A, L290). The
+  assembly carries the facts, labels the statement FACT and replaces only its last sentence, marked as an E4
+  correction.
+- P-7: P7-S119 and P7-S120 re-raised P2 SQ-1 and SQ-2 as OPEN FOR RAMA. Your Round 1 review kept them as allocation
+  notes unless a check found an omitted A11-owned path; the P7 check found none (its open point 4). The assembly
+  carries both as written, OPEN FOR RAMA, with a note saying so; Rama can confirm the allocation note or decide
+  otherwise. Nothing is decided.
+
+======================================================================================================================
+10. BACKUPS AND CHECKS AT READINESS
+======================================================================================================================
+- wip/a11-fieldwork: fieldwork tree with the final brief 99bb6ca9 (scan 107 files, 0 findings; 00:50 IST).
+  origin/main 1c164c94 (unchanged); algocore_system clean; legacy clone at 970aabf.
+- The lead backup that includes this report is named in Claude's message to Rama.
+
+======================================================================================================================
+11. WHAT IS ASKED OF CHATGPT
+======================================================================================================================
+1. Review the brief, the launch prompt and the resume prompt against your section 5 and the controls A to D.
+2. Accept or correct the E4 addendum (P-6, P-7).
+3. Say whether the package is ready for Rama's GO, and which effort you recommend under D-52.
+
+END

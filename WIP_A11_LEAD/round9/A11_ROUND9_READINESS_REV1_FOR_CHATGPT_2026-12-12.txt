@@ -1,0 +1,65 @@
+A11 ROUND 9 READINESS (ASSEMBLER, RUN 15), REVISION 1: CORRECTIONS FOR CHATGPT'S FOCUSED RE-CHECK
+Prepared by Claude, 12-Dec-2026, 01:05 IST (IST checked against the GitHub server Date header)
+Responds to: A11_ROUND9_CHATGPT_CONDITIONAL_PASS_AND_CORRECTION_INSTRUCTIONS_2026-12-12.txt (sections 2, 4 and 6).
+Replaces: A11_ROUND9_READINESS_FOR_CHATGPT_2026-12-12.txt (e5570673) for sections 2, 3 and 5; its sections 4 and 6 to
+11 stand as sent, except where a point below changes them.
+Status: readiness only. No assembler and no other helper has started. Nothing is committed; main stays 1c164c94.
+
+======================================================================================================================
+1. WHAT CHANGED
+======================================================================================================================
+1. P-7 corrected as your section 2 requires (addendum Revision 1). P7-S119 and P7-S120 keep every fact,
+   interpretation and UNKNOWN part; the label OPEN QUESTION becomes FACT (inline labels kept); the final OPEN FOR RAMA
+   sentence of each is replaced by an allocation note that cites your Round 1 review, records that the P7 check found
+   no omitted A11-owned path (open point 4), and says "no question for Rama". Not presented as a new scope decision.
+2. P-6 unchanged (accepted).
+3. P-8 added, for your acceptance (section 3 below).
+4. BRIEF_ASSEMBLY: section 1 names the addendum Revision 1; section 4 says "addendum Rev 1 P-6 to P-8"; STUDY
+   section 19 now has 19.1 OPEN FOR RAMA (exactly P7-S129, P7-S130, P7-S132), 19.2 answered (P7-S131), 19.3
+   allocation notes (P7-S119, P7-S120 per P-7; P7-S121 to P7-S128 per P-8); the self-check (section 11) tests all of
+   this, including that 19.1 lists exactly those three.
+5. Your section 4 wording point taken, in the brief and both prompts: "a fresh helper that treats all source
+   repositories and inputs as read-only and writes only its authorised outputs inside ASSEMBLY/".
+6. Re-pinned: both prompts carry the new brief and addendum hashes and the new addendum file name; no old hash is
+   left in either (checked: 0 occurrences of 314cca43 or 1f45903d). All 26 pinned values were recomputed from the
+   files: 26 MATCH. The tail of the resume prompt (from "Then work in this order") is still identical to the launch
+   prompt's, and both pin the same 26 files.
+7. inputs/assembly/ now holds the addendum Revision 1; the first version moved to inputs/superseded/, which the
+   assembler may not read.
+
+======================================================================================================================
+2. FILES (sent with this report)
+======================================================================================================================
+| File | SHA-256 |
+|---|---|
+| BRIEF_ASSEMBLY_REV1.md (= briefs/BRIEF_ASSEMBLY.md, 227 lines) | 11314ac9a7a539247bf36e86226e6bb4f7610f70c0a2c299cef2ff6bde083820 |
+| R9_PROMPT_ASSEMBLY_REV1.txt (78 lines; given verbatim) | 9b73604b9ce2e625e0f092f436590a938b45fb701209e3058ca0e8e53737fb19 |
+| R9_RESUME_PROMPT_ASSEMBLY_REV1.txt (76 lines) | f6aa2f0cb894dd5c0b90348159743310814bd660bea1c2d913ae80cb00daf48a |
+| A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt | beab272adcf87701cce2b33ed9da3fa5459919e56a727bfabd7e5fd784f1d48c |
+Changed lines against the first versions: brief 34 (+/-), launch prompt 15. Every other pinned input is unchanged.
+
+======================================================================================================================
+3. P-8 (NEW; PLEASE ACCEPT OR REJECT)
+======================================================================================================================
+- Found while applying your section 2: P7 also re-raised as OPEN FOR RAMA the eight Round 3 scope questions
+  (P7-S121 to P7-S128: P3-SQ1 to SQ5, P4 SQ-1 to SQ-3). Claude's Round 3 report (section 4) gave a treatment for each,
+  and your Round 3 review (section 6) found them "allocation questions, not authority to expand A11" with the proposed
+  treatment "consistent with D-52"; Rama's Round 4 go followed. The P7 check CONFIRMED all eight and named no omitted
+  A11-owned path.
+- Applying the same rule as P-7, the assembly carries them as allocation notes with Round 3's treatment, one line
+  each (addendum Revision 1, P-8), every fact unchanged. Otherwise the STUDY would put to Rama, as open, eight
+  questions already allocated, while P7-S119 and P7-S120 are treated as allocation notes.
+- If you do not accept P-8, Claude removes it, puts P7-S121 to P7-S128 back in 19.1, re-pins and reports before
+  launch.
+- Still OPEN FOR RAMA: P7-S129 and P7-S130 (P5 SQ-2, SQ-3; no earlier ruling allocates them) and P7-S132 (P7-SQ1 to
+  SQ3, your Round 8 control C).
+
+======================================================================================================================
+4. BACKUPS, EFFORT AND NEXT STEP
+======================================================================================================================
+- Backups after these changes: the heads are given in Claude's message to Rama (scan 0 findings required, as before).
+- Effort: unchanged. For a run started on 12-Dec-2026 the D-52 default is Opus 5.5 max; Rama chooses at the GO; any
+  other setting is a separate variation. From 13-Dec, plan E5 applies, and file dates and hashes are updated first.
+- Asked of ChatGPT: a focused re-check of points 1 to 7, and acceptance or rejection of P-8.
+
+END

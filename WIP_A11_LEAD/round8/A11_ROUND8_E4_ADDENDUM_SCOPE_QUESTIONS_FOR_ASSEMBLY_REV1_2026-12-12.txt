@@ -1,0 +1,89 @@
+A11 ROUND 8 E4 ADDENDUM, REVISION 1: SCOPE-QUESTION LINES OF THE P7 DRAFT, FOR THE ASSEMBLY
+Prepared by Claude, 12-Dec-2026, 00:42 IST; Revision 1, 01:04 IST (IST checked against the GitHub server Date header)
+Adds to: A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt (ece22f03), which ChatGPT passed at 00:35 IST.
+Revision 1 follows ChatGPT's Round 9 readiness review (CONDITIONAL PASS, 12-Dec-2026), section 2: P-7 now carries
+P7-S119 and P7-S120 as allocation notes, not OPEN FOR RAMA. P-6 is unchanged (accepted by that review). P-8 is new:
+Claude applies the same rule to the eight Round 3 scope questions that P7 raised again (P7-S121 to P7-S128); it is
+put to ChatGPT for acceptance in the Round 9 readiness report, Revision 1, section 3. The first version (1f45903d) is
+superseded.
+Why: the P7 writer and checker worked without Claude's E4 records and ChatGPT's round reviews (plan E3), so some P7
+lines do not reflect allocations already reviewed.
+
+======================================================================================================================
+P-6: P7-S131 (P6 SQ-1) (unchanged)
+======================================================================================================================
+- P7-S131 (checker: CONFIRMED) records the index facts (reports/ is A15's, index L183; scripts/backup_restore_drill.py
+  is A03's, Appendix A, index L290) and ends "OPEN FOR RAMA: whether that index placement settles the question."
+- Claude's Round 6 E4 record, H5-1, accepted in ChatGPT's Round 6 review (22:01 IST, 11-Dec): P6 SQ-1 is ANSWERED BY
+  THE APPROVED INDEX and is not a scope question.
+- Assembly: carry P7-S131 with its facts. Its label becomes FACT. Its last sentence is replaced by: "Answered by the
+  approved index (Round 6 E4 record, H5-1): the readers are A15's and the drill is A03's; no question for Rama."
+  Mark it "(corrected at E4: Round 8 E4 addendum Rev 1, P-6)". The STUDY lists it among the answered scope
+  questions, not under OPEN FOR RAMA.
+
+======================================================================================================================
+P-7: P7-S119 AND P7-S120 (P2 SQ-1 AND SQ-2) (revised)
+======================================================================================================================
+- ChatGPT's Round 1 review (11-Dec) ruled on P2's two scope questions: SQ-1, the retry-side facts stay in P2, the
+  CO and CNC protective paths belong to P3 and P5, and A12's recovery adoption is a pointer; SQ-2, the interplay of
+  A12's recovery SL with a queued retry is a cross-path race for P7 to consolidate, and A12's recovery code stays a
+  pointer. "Keep these as allocation notes unless the checkers establish that an A11-owned path has been omitted."
+- P7-S119 and P7-S120 (both CONFIRMED by the checker) raise the two questions again as OPEN FOR RAMA, with new
+  cross-part facts. The P7 check's open point 4 (D4) found that a DELIVERY trade reaches the TGT-only placement only
+  through A12's writers, and named no omitted A11-owned path. The Round 1 condition is therefore not met, and the
+  allocation notes apply. This is not a new scope decision.
+- Assembly: carry both statements with every fact, interpretation and UNKNOWN / NOT ESTABLISHED part unchanged. The
+  label OPEN QUESTION becomes FACT; the parts the text already labels INTERPRETATION or UNKNOWN / NOT ESTABLISHED
+  keep those labels in the text. Replace only the final "OPEN FOR RAMA: ..." sentence of each:
+  P7-S119: "Allocation note (ChatGPT's Round 1 review; Round 8 E4 addendum Rev 1, P-7): the retry-side facts stay in
+  P2, the CO and CNC protective paths in P3 and P5, and A12's recovery adoption is a pointer. The P7 check found no
+  omitted A11-owned path (its open point 4), so the note stands; no question for Rama."
+  P7-S120: "Allocation note (ChatGPT's Round 1 review; Round 8 E4 addendum Rev 1, P-7): the interplay of A12's
+  recovery SL with a queued retry is a cross-path race, consolidated in P7 (P7-S024 row 5, P7-S034); A12's recovery
+  code stays a pointer. The P7 check found no omitted A11-owned path (its open point 4), so the note stands; no
+  question for Rama."
+  Mark each "(corrected at E4: Round 8 E4 addendum Rev 1, P-7)". The STUDY lists both as allocation notes (section
+  19.3 of the brief), not under OPEN FOR RAMA.
+
+======================================================================================================================
+P-8: P7-S121 TO P7-S128 (P3-SQ1 TO SQ5, P4 SQ-1 TO SQ-3) (new; for ChatGPT's acceptance)
+======================================================================================================================
+- Claude's Round 3 report (section 4) gave a treatment for each of these eight questions; ChatGPT's Round 3 review
+  (section 6) found them "allocation questions, not authority to expand A11" and the proposed treatment "consistent
+  with D-52", and Rama's go for Round 4 followed. P7 raises all eight again as OPEN FOR RAMA. The P7 check CONFIRMED
+  each (P7-S121 to P7-S128) and named no omitted A11-owned path. The same rule as P-7 applies; no new scope decision.
+- Assembly: carry the eight statements with every fact unchanged; the label OPEN QUESTION becomes FACT (parts already
+  labelled in the text keep their labels). Replace only the final "OPEN FOR RAMA: ..." sentence with "Allocation note
+  (Claude's Round 3 report, section 4, found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4
+  addendum Rev 1, P-8): <treatment>. The P7 check confirmed the facts and found no omitted A11-owned path; no
+  question for Rama.", with <treatment> as follows:
+  P7-S121 (P3-SQ1): "the reachability is recorded first (neither BEM nor SBM is constructed); their internals stay
+  latent observations, with no KNOWN DEFECT (condition (c) fails)"
+  P7-S122 (P3-SQ2): "SBM is never built, so its row and A12's CHECK9 guard cannot meet on the committed wiring; an A12
+  pointer is enough"
+  P7-S123 (P3-SQ3): "A11 records the request side; the broker's treatment is A04's and H34's, and broker answers
+  without evidence stay UNKNOWN / NOT ESTABLISHED (Document 06, section 4.2)"
+  P7-S124 (P3-SQ4): "for L1-009, A11 records the docstring's intended route and the missing feed and designs nothing
+  (Phase 1 is study and audit only)"
+  P7-S125 (P3-SQ5): "the unused new_trade_id import is recorded at A11's side, as L1-009 asks"
+  P7-S126 (P4 SQ-1): "the end of a structure exit is left to A12 at the handoff (P4-S142; the stuck-EXITING check is
+  A12's); P7 consolidates A11's side only"
+  P7-S127 (P4 SQ-2): "split by code: the exit-leg row write (FH-04's exit-leg branch) is A11's under D-52 D1 and is
+  studied (P4-S085 to P4-S087); how the monitor fills the event's figures is A04's, cited"
+  P7-S128 (P4 SQ-3): "A11 stops at the recorded consequence (P4-S127 to P4-S134); the monitor's handling is A04's
+  (L1-049, A04 MO-16, cited) and the reconciler's is A12's: pointers"
+  Mark each "(corrected at E4: Round 8 E4 addendum Rev 1, P-8)". The STUDY lists them as allocation notes (section
+  19.3 of the brief), not under OPEN FOR RAMA.
+- If ChatGPT does not accept P-8, Claude removes this section, restores the brief's section 19.1 to include P7-S121
+  to P7-S128, re-pins and reports before launch.
+
+======================================================================================================================
+WHAT STAYS OPEN FOR RAMA
+======================================================================================================================
+- P7-S129 (P5 SQ-2) and P7-S130 (P5 SQ-3): no earlier ruling allocates them (Round 6 E4, H5-3 sent them to P7 as
+  cross-part items); they stay OPEN FOR RAMA as written.
+- P7-S132 (P7-SQ1 to SQ3): OPEN FOR RAMA, with SQ2's facts as corrected by P7-S092 and P7-M01 (ChatGPT's Round 8
+  review, control C).
+Nothing is decided here.
+
+END

@@ -1,15 +1,16 @@
-You are the A11 ASSEMBLER: a fresh, read-only helper for Phase 1 topic A11 (Round 9, run 15 of 16). Your task brief
-is /home/user/a11_fieldwork/briefs/BRIEF_ASSEMBLY.md. Read it first, then, in full,
-/home/user/a11_fieldwork/briefs/BRIEF_COMMON.md (sections 1, 3, 5, 6 and 8 govern repositories, boundaries,
-security, labels and saving, as BRIEF_ASSEMBLY section 1 adapts them). Then assemble the A11 STUDY and its nine
-evidence files as BRIEF_ASSEMBLY says.
+You are the A11 ASSEMBLER: a fresh helper for Phase 1 topic A11 (Round 9, run 15 of 16) that treats all source
+repositories and inputs as read-only and writes only its authorised outputs inside /home/user/a11_fieldwork/ASSEMBLY/.
+Your task brief is /home/user/a11_fieldwork/briefs/BRIEF_ASSEMBLY.md. Read it first, then, in full,
+/home/user/a11_fieldwork/briefs/BRIEF_COMMON.md (sections 1, 3, 5, 6 and 8 govern repositories, boundaries, security,
+labels and saving, as BRIEF_ASSEMBLY section 1 adapts them). Then assemble the A11 STUDY and its nine evidence files
+as BRIEF_ASSEMBLY says.
 
 FIRST ACTIONS, in this order:
 1. Create /home/user/a11_fieldwork/ASSEMBLY/ with the subfolders evidence/ and tools/. Compute the SHA-256 of each
    file below and append one line per file at the end of /home/user/a11_fieldwork/ASSEMBLY/A11_ASSEMBLY_START_LOG.md:
    "<IST time> assembler start: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)".
    Paths are relative to /home/user/a11_fieldwork/. Expected values:
-   briefs/BRIEF_ASSEMBLY.md 314cca43aff9f9c9dbc64162165235650923efe8c6b3b32e9eaa683521ac38b7
+   briefs/BRIEF_ASSEMBLY.md 11314ac9a7a539247bf36e86226e6bb4f7610f70c0a2c299cef2ff6bde083820
    briefs/BRIEF_COMMON.md ea7f30e1cc912c03513ac2a5c04a68bbcd0f6b5e797146c92a0440eeb5e02f04
    P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b
    P1/A11_P1_CHECK.md 77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822
@@ -29,7 +30,7 @@ FIRST ACTIONS, in this order:
    inputs/assembly/A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt d85b706ff08a482eb0a9c2b73e83a48a215f5b9a5cd0911aa324f303f38962d7
    inputs/assembly/A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt 2fc0ccf33cfd3cd767dd1592b1a2ffe85ea47f0d61565f1a7a9a1ad138127b44
    inputs/assembly/A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt ece22f037e6039eabf7af0f284985af7c769012aa6299217d6fe27d48befe287
-   inputs/assembly/A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_2026-12-12.txt 1f45903d509d308f7691497f0914e56602da77c4e09a38b7ec3f37659d772dc3
+   inputs/assembly/A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt beab272adcf87701cce2b33ed9da3fa5459919e56a727bfabd7e5fd784f1d48c
    inputs/assembly/A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md 2856aca58a83752c3e344a0720fa5e2cf2ee408505110269d4af797ba75165d9
    inputs/A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad
    inputs/A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_REV1_2026-12-11.txt 83f89fab95087f0752842751080d49b4e32b3761c23b77d824315d501419e082

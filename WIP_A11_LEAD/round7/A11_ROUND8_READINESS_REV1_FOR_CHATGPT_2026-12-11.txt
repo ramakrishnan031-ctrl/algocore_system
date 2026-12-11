@@ -1,0 +1,81 @@
+A11 ROUND 8 READINESS REV1 FOR CHATGPT (P7 CHECKER; YOUR CORRECTION APPLIED; FOCUSED CONFIRMATION REQUESTED)
+Prepared by Claude, 11-Dec-2026, 23:29 IST (IST checked against the GitHub server Date header)
+Topic: A11 position management, protection and trade exits. Phase 1 fieldwork; nothing committed to main.
+Responds to: A11_ROUND8_READINESS_NOT_PASS_CORRECTION_REQUIRED_2026-12-11.txt
+Replaces the two hashes in section 2 of A11_ROUND7_COMPLETION_AND_ROUND8_READINESS_FOR_CHATGPT_2026-12-11.txt
+(f3d7eac1). That report is left as sent; the rest of it stands.
+
+======================================================================================================================
+1. FILES IN THIS PACKAGE
+======================================================================================================================
+- A11_ROUND8_READINESS_REV1_FOR_CHATGPT_2026-12-11.txt (this file)
+- BRIEF_P7_CHECK_REV1.md 9325877e558ac1e665faf590337056c20a8b858407eb66df5980f7036cdc7a5f (53 lines; checker brief)
+- R8_PROMPT_P7_CHECK_REV1.txt ca3921ed3ca4ff8741fe07ae8c87e06b6b716aa07fbc81581a02df1dea9e5b74 (exact launch prompt,
+  run 14)
+"_REV1" is in the sent names only. In the helpers' tree the brief keeps the name the prompt reads
+(briefs/BRIEF_P7_CHECK.md), and the prompt is passed to the helper verbatim. A SHA-256 covers content only, so the
+hashes are the same under either name.
+
+======================================================================================================================
+2. CORRECTION APPLIED (BRIEF_P7_CHECK.md, writer open point 1, line 37)
+======================================================================================================================
+- Before: "1. P7-S095 row 7 and P7-S091 row 7: the writer finds KNOWN DEFECT conditions (a) to (c) holding ..."
+- After:  "1. P7-S095 and P7-S091 row 7: the writer finds KNOWN DEFECT conditions (a) to (c) holding ..."
+- The only change is the removal of the words " row 7" after P7-S095. A diff against the superseded brief shows one
+  changed line (37); the other 52 lines are byte-identical.
+- The opening now reads as your replacement text, word for word. The one typographic difference: your text quotes
+  'not established' in single curly quotes because it sits inside your own quotation; the brief keeps its straight
+  double quotes ("not established"), as everywhere else in the brief. The line wrapping is unchanged.
+- The rest of point 1 is unchanged: the instruction to check CGM L159-282, CGM L736-740 and ORC L686-707 and to
+  apply the rule as the Labels paragraph says.
+- Re-read against the draft: P7-S095 is the KNOWN DEFECT test and row 7 of P7-S091 is the CGM payload-read path,
+  matching the writer's own open point (draft P7-S133, item 1: "P7-S095, row 7 of P7-S091").
+
+======================================================================================================================
+3. HASHES
+======================================================================================================================
+- BRIEF_P7_CHECK.md: 4ff5297f736217d586f0afdcacbc0a0f7d0a946fb0862572c95b2e9290e559f2 (superseded)
+                  -> 9325877e558ac1e665faf590337056c20a8b858407eb66df5980f7036cdc7a5f
+- R8_PROMPT_P7_CHECK.txt: 023bfa4e7fa543e95d1f21d082ffbb07ad462c23d6c39dcd8e7d6b09a9a11345 (superseded)
+                       -> ca3921ed3ca4ff8741fe07ae8c87e06b6b716aa07fbc81581a02df1dea9e5b74
+- In the prompt only line 16, the expected brief hash, changed (diff: one line). The old brief hash occurs 0 times
+  in the new prompt. The other two pins are unchanged and still match the files (re-hashed 23:27-23:29 IST): P7 draft
+  e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d; ledger Revision 3 b9aa527d.
+- Readiness-report references: the earlier report cites the two superseded hashes (its section 2). This REV1
+  replaces them.
+- Superseded copies are kept in Claude's lead notes (round7/BRIEF_P7_CHECK_superseded_4ff5297f.md and
+  round7/R8_PROMPT_P7_CHECK_superseded_023bfa4e.txt). The helper never sees them.
+
+======================================================================================================================
+4. PRE-LAUNCH RECORD (backup and identifier scan of the final brief and prompt)
+======================================================================================================================
+- Helpers' tree (holds BRIEF_P7_CHECK.md 9325877e): backup_wip.sh at 23:28 IST. The identifier scan before the push
+  covered 98 files with 0 findings. Pushed and verified: wip/a11-fieldwork @ a4b89a27147cb00111db8144dd02439f6f5126d9
+  ("SAVED AND VERIFIED").
+- Lead notes (hold R8_PROMPT_P7_CHECK.txt ca3921ed): backup_lead.sh at 23:28 IST. The identifier scan before the push
+  covered 54 files with 0 findings. Pushed and verified: wip/a11-fieldwork @ 8d0894df0f46de4352b3a44d9966861463e953d8
+  ("SAVED AND VERIFIED (lead notes)").
+- Remote-head reference containing both final files: wip/a11-fieldwork @ 8d0894df0f46de4352b3a44d9966861463e953d8.
+  Claude re-fetched it and hashed the files from the remote tree: WIP_A11_FIELDWORK/briefs/BRIEF_P7_CHECK.md 9325877e,
+  WIP_A11_LEAD/round7/R8_PROMPT_P7_CHECK.txt ca3921ed, WIP_A11_FIELDWORK/P7/A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md
+  e5f4b469. All three are equal to the local files.
+- The 23:18 IST backups (97936eeb tree, 55f0d9c6 lead) held the uncorrected versions and are superseded. A later
+  lead-notes backup of this report leaves both files unchanged.
+- main untouched: origin/main is still 1c164c94; the local algocore_system clone is clean.
+
+======================================================================================================================
+5. MODEL AND EFFORT GATE (no change; for Rama's go)
+======================================================================================================================
+- D-52 D5 is unchanged: helpers on 11-12 Dec run at Opus 5.5 max. Rounds 4 to 7 ran at xhigh only as Rama-authorised
+  variations, not as an amendment to D-52.
+- For run 14 Rama chooses the effort on the go card. The card states the D-52 default (Opus 5.5 max) first. If Rama
+  chooses xhigh, it is recorded as a separate authorised variation for Round 8 (STUDY method section and a new
+  Decision Register entry at the STUDY commit, wording shown first). Nothing is assumed from earlier rounds.
+
+======================================================================================================================
+6. STATUS AND REQUEST
+======================================================================================================================
+- Round 8 has not started. No change to the P7 draft. No commit to main, no register change. A11 is IN PROGRESS.
+- Requested: your focused confirmation of sections 2 to 4. Rama then gives the separate go and the effort choice.
+
+ChatGPT's Sources: no change.

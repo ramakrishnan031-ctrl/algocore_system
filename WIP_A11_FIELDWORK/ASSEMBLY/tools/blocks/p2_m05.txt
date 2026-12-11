@@ -1,0 +1,19 @@
+- P2-M05 [FACT; occurrence UNKNOWN / NOT ESTABLISHED] (FH-17, FH-20, FH-24, FH-29; the adapter and limiter are A04's)
+  The rate limiter's acquire also raises BrokerRateLimitError, for a request above the bucket's capacity or when
+  max_wait_sec passes without a token (broker/rate_limiter.py L181-184, L190-199, L214-223). It is a BrokerError
+  (core/exceptions.py L243) raised locally, before any broker call, from the acquires outside the adapter's try that
+  P2's paths reach: place_order ZA L622, cancel_order ZA L1058, get_positions ZA L1266, get_quote_raw ZA L1818. The
+  draft names only RateLimitAbortedError from these acquires (P2-S065, P2-S140, P2-S150, P2-S161) and treats
+  BrokerRateLimitError only as a broker-429 class (P2-S205). On P2's paths: the TGT-only placement catches it and
+  returns placed=False, outcome "failed" (LIM L579-599; OP L2741-2744); on the exit retry the SL leg's handler re-raises
+  it (LIM L392-408) and, its text holding neither keyword, the classifier rejects it (OP L3345-3357), so the non-LTP
+  branch runs (OP L3629-3648), while a TGT-leg one is caught (LIM L475-490) and gives the SL-only result of P2-S113 to
+  P2-S115; the emergency exit's place_order treats it as a failed order and returns False (OP L3938-3947); a cancel logs
+  "cancel_raised" (OP L4610-4620); the positions read gives the fallback side and qty (position_helpers L43-45,
+  L62-63); the LTP read gives None and the MARKET branch (OP L4059-4064, L3908-3910). Whether the limiter waits past
+  max_wait_sec at runtime is UNKNOWN / NOT ESTABLISHED.
+  (added at check: P2 CHECK section B)
+  Resolution (Round 2 record, section 7, M05): ADOPTED: broker/rate_limiter.py L190-199 and L214-223 (docstring
+  L183-184); core/exceptions.py L243 (client-side, distinct from BrokerRateLimit429Error at L261; ZA comment
+  L72-73); acquires outside the adapter's try at ZA L622, L1058, L1266, L1818; the classifier matches neither
+  keyword (OP L3330-3359).

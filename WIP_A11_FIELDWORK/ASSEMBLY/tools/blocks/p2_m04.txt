@@ -1,0 +1,27 @@
+- P2-M04 [FACT; INTERPRETATION; occurrence UNKNOWN / NOT ESTABLISHED] (FH-24, FH-28, FH-29; LIM's leg handling is P1's,
+  FH-10) On the exit retry, an exception other than BrokerError from the TGT placement leaves LIM.place_exits with the
+  SL already live: LIM catches only BrokerError around the TGT place_order (LIM L465-490), after the SL was placed (LIM
+  L381-414). Two such exceptions can arise: the adapter's ValueError for a LIMIT price of 0 or less (ZA L2106-2109,
+  raised before the paper branch and the limiter, ZA L555-562), because the exit retry computes the TGT with no
+  positivity test (OP L3563-3586; compare retry_tgt_for_trade OP L2723, L2733-2734) and LIM's band clamp, which turns
+  such a price into an SL-only result, runs only when a band is available (LIM L319-356, L452-463; price_math
+  L335-339); and RateLimitAbortedError from the acquire outside the adapter's try (ZA L622; broker/rate_limiter.py
+  L236-244) when the shutdown event is set while the TGT leg waits for a token. Neither is an LTP-validation error (OP
+  L3341-3359), so OP takes the non-LTP branch: CRITICAL, _emergency_market_exit and the hard kill (OP L3587,
+  L3629-3648). The live SL has no orders row (rows are written only at OP L3690-3691, after a normal return) and no
+  fill-map entry, so the emergency exit's resting-exit cancel, which reads only the orders table (OP L3831-3858), does
+  not cancel it, although its comment gives the purpose as stopping resting SL/TGT that "survive as orphans that later
+  re-fire into a naked position" (OP L3877-3879); the closing order is then placed (OP L3927-3947). Whether the hard
+  kill's own cancellation reaches that SL is A13's. The draft gives the non-LTP branch (P2-S105) and the band clamp's
+  refusal (P2-S196) but not this path with a live, unrecorded SL. KNOWN DEFECT rule for the resting-exit cancel: (a)
+  holds (it is the mechanism for resting legs before an emergency flatten, OP L3832-3833, L3877-3879); (b) holds (an SL
+  with no orders row is never selected); (c) not established (the case needs a TGT of 0 or less with no band, or a
+  shutdown abort between the legs); (d) fails (its docstring calls the cancel "Best-effort", L3833). Not supported.
+  (added at check: P2 CHECK section B)
+  Resolution (Round 2 record, section 7, M04; section 11, C-1): ADOPTED: LIM L465-490 catches only BrokerError, after
+  the SL at L381-414; ValueError at ZA L2106-2109; RateLimitAbortedError from the acquire at ZA L622 (outside the try
+  at L638); OP L3587-3648; the resting-exit cancel reads only orders rows (OP L3831-3858). Claude's cross-reference:
+  the same mechanism answers P1-S037's handoff question for the first placement (OP L2909-2944, emergency exit at
+  L2940): an SL accepted by the failed attempt has no orders row and is not cancelled before the closing order.
+  Recorded once here, with a pointer from P1-S037. KNOWN DEFECT (section 10): (c) not established; (d) fails; not
+  supported.

@@ -1,0 +1,15 @@
+- P2-M01 [FACT; occurrence UNKNOWN / NOT ESTABLISHED] (FH-24) The exit retry's two store reads are outside any try:
+  get_trade_for_tgt_retry (OP L3523; SS L1701-1729) and get_sl_order_for_trade (OP L3536; SS L1750-1770). Both run
+  through StateStore.fetch_one (SS L564-574), which catches nothing. An exception from either leaves
+  _retry_limit_triple_exits before retry_count is incremented (OP L3544) and before any placement, re-queue, emergency
+  exit or hard kill; it then leaves _on_ltp_tick_for_retry (no handler, OP L3431-3489) and is logged CRITICAL by the
+  feed (data/live_feed.py L605-618). The entry was already deleted from the map (OP L3485), so it is not retried, and
+  the batch's remaining collected entries (OP L3486-3489), also deleted, are not attempted. Nothing is written to the
+  store. The draft gives the reads without this path (P2-S100, P2-S101) and lists the escapes from the mapping loop,
+  OP L3541 and OP L3664 but not these two (P2-S187, P2-S193 (c), corrected in section A). Whether such a read error
+  occurs at runtime is UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT rule: (a) fails (no handler for the case on the path:
+  an omission, C10e); not supported.
+  (added at check: P2 CHECK section B)
+  Resolution (Round 2 record, section 7, M01): ADOPTED: OP L3523 and L3536 come before the only try (L3574); the entry
+  was already deleted (OP L3485); L3488-3489 have no try; the feed catches and logs CRITICAL (data/live_feed.py
+  L605-618). KNOWN DEFECT (section 10): (a) fails; not supported.

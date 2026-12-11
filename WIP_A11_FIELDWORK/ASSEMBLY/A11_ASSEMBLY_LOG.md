@@ -58,34 +58,34 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C036 | R2 s.2 (F-1) | P1-S024, P1-S143 | E4 (notes) | the checker's notes carried as it gives them (in the Check lines) | DONE — EV-P1 s.1.5 P1-S024; s.10.1 P1-S143 |
 | C037 | R2 s.7 (M04), s.11 C-1 | P1-S037 | E4 cross-reference | pointer from P1-S037 to P2-M04 (recorded once in P2) | DONE — EV-P1 s.3.1 P1-S037 |
 | C038 | R2 s.5; P1 CHECK C, D 4; ledger Rev 3 | L1-093 (P1 s.10.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's; preamble's "Revision 1" read with Revision 3 | DONE — EV-P1 s.10.1 L1-093 |
-| C039 | P2 CHECK A; R2 s.6 | P2-S026 | CORRECTED | label: naive-datetime TypeError clause INTERPRETATION; SS L1680 | PENDING |
-| C040 | P2 CHECK A; R2 s.6 | P2-S027 | CORRECTED | loader line CL L1934, L1940 | PENDING |
-| C041 | P2 CHECK A; R2 s.6 | P2-S044 | CORRECTED | where the four notifications are sent | PENDING |
-| C042 | P2 CHECK A; R2 s.6 | P2-S060 | CORRECTED | price_math L326, L333 | PENDING |
-| C043 | P2 CHECK A; R2 s.6, s.8; ledger Rev 3 FH-11 | P2-S064 | CORRECTED | TgtOnlyResult LIM L112-128 | PENDING |
-| C044 | P2 CHECK A; R2 s.6 | P2-S093 | CORRECTED | an entry re-queued during the first call can fire twice in one batch | PENDING |
-| C045 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S103 | CORRECTED | FEE L179-180; DELIVERY gate FEE L151-177, comment L146-150 | PENDING |
-| C046 | P2 CHECK A; R2 s.6 | P2-S114 | CORRECTED | label: the None comparison's TypeError is INTERPRETATION | PENDING |
-| C047 | P2 CHECK A; R2 s.6 | P2-S129 | CORRECTED | structure-exit method name _mark_exiting | PENDING |
-| C048 | P2 CHECK A; R2 s.6 | P2-S140 | CORRECTED | except Exception; BrokerRateLimitError from ZA L1266; parse errors after the try | PENDING |
-| C049 | P2 CHECK A; R2 s.6 | P2-S141 | CORRECTED | which payloads read as flat | PENDING |
-| C050 | P2 CHECK A; R2 s.6 | P2-S149 | CORRECTED | one InstrumentCache; ticks differ only for a NaN tick | PENDING |
-| C051 | P2 CHECK A; R2 s.6 | P2-S193 | CORRECTED | (c): the exit retry's store reads also escape (P2-M01) | PENDING |
-| C052 | P2 CHECK A; R2 s.6 | P2-S203 | CORRECTED | price_math L326, L333 | PENDING |
-| C053 | P2 CHECK A; R2 s.6 | P2-S208 | CORRECTED | point 18 (flat payloads) and point 12 (label) | PENDING |
-| C054 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S209 | CORRECTED | (j) FEE L151-177, comment L146-150 | PENDING |
-| C055 | R2 s.6 (added by Claude) | P2-S139 | E4-added correction | "a CNC holding row" -> "a row of another product (for example a CNC row)" | PENDING |
-| C056 | R2 s.6 | P2-S079, P2-S125 | E4 (no change) | Claude's two cosmetic points: no change; the Check notes already state both facts | PENDING |
-| C057 | P2 CHECK B; R2 s.7 | P2-M01 | MISSED adopted | the exit retry's store reads outside any try | PENDING |
-| C058 | P2 CHECK B; R2 s.7, s.9 | P2-M02 | MISSED adopted | the TGT-only route has no DELIVERY gate | PENDING |
-| C059 | P2 CHECK B; R2 s.7 | P2-M03 | E4 non-adoption | NOT carried (paper mode; Document 08 s.2); named in the revision history | PENDING |
-| C060 | R2 s.7 | P2-S088 | E4 removal | the paper note is not carried; removal recorded in the Resolution line | PENDING |
-| C061 | P2 CHECK B; R2 s.7 | P2-M04 | MISSED adopted | non-BrokerError from the TGT leg on the exit retry; SL live and unrecorded (pointer from P1-S037, C037) | PENDING |
-| C062 | P2 CHECK B; R2 s.7 | P2-M05 | MISSED adopted | the limiter's own BrokerRateLimitError | PENDING |
-| C063 | R2 s.8; P2 CHECK C.3 (1); ledger Rev 3 | L1-090 (P2 s.11.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's | PENDING |
-| C064 | R2 s.8; P2 CHECK C.3 (2); BRIEF_ASSEMBLY rule 11 | P2 ss.8, 10, 11 | E4 citation fix | "ledger Lnnn" (Revision 1 lines) -> item IDs or ledger sections | PENDING |
-| C065 | R2 s.8; P2 CHECK C.3 (3) | R-49 (P2 s.11.3) | E4 text restored | owner text: the ledger's parenthesis restored in place of "(…)" | PENDING |
-| C066 | R2 s.8; ledger Rev 3 (1) | P2 s.2 intro (FH-11) | E4 range | TgtOnlyResult LIM L112-128 as Revision 3 gives it | PENDING |
+| C039 | P2 CHECK A; R2 s.6 | P2-S026 | CORRECTED | label: naive-datetime TypeError clause INTERPRETATION; SS L1680 | DONE — EV-P2 s.1.5 P2-S026 |
+| C040 | P2 CHECK A; R2 s.6 | P2-S027 | CORRECTED | loader line CL L1934, L1940 | DONE — EV-P2 s.1.5 P2-S027 |
+| C041 | P2 CHECK A; R2 s.6 | P2-S044 | CORRECTED | where the four notifications are sent | DONE — EV-P2 s.1.7 P2-S044 |
+| C042 | P2 CHECK A; R2 s.6 | P2-S060 | CORRECTED | price_math L326, L333 | DONE — EV-P2 s.2.3 P2-S060 |
+| C043 | P2 CHECK A; R2 s.6, s.8; ledger Rev 3 FH-11 | P2-S064 | CORRECTED | TgtOnlyResult LIM L112-128 | DONE — EV-P2 s.2.3 P2-S064 |
+| C044 | P2 CHECK A; R2 s.6 | P2-S093 | CORRECTED | an entry re-queued during the first call can fire twice in one batch | DONE — EV-P2 s.3.3 P2-S093 |
+| C045 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S103 | CORRECTED | FEE L179-180; DELIVERY gate FEE L151-177, comment L146-150 | DONE — EV-P2 s.3.5 P2-S103 |
+| C046 | P2 CHECK A; R2 s.6 | P2-S114 | CORRECTED | label: the None comparison's TypeError is INTERPRETATION | DONE — EV-P2 s.3.5 P2-S114 |
+| C047 | P2 CHECK A; R2 s.6 | P2-S129 | CORRECTED | structure-exit method name _mark_exiting | DONE — EV-P2 s.4.2 P2-S129 |
+| C048 | P2 CHECK A; R2 s.6 | P2-S140 | CORRECTED | except Exception; BrokerRateLimitError from ZA L1266; parse errors after the try | DONE — EV-P2 s.5.2 P2-S140 |
+| C049 | P2 CHECK A; R2 s.6 | P2-S141 | CORRECTED | which payloads read as flat | DONE — EV-P2 s.5.2 P2-S141 |
+| C050 | P2 CHECK A; R2 s.6 | P2-S149 | CORRECTED | one InstrumentCache; ticks differ only for a NaN tick | DONE — EV-P2 s.5.3 P2-S149 |
+| C051 | P2 CHECK A; R2 s.6 | P2-S193 | CORRECTED | (c): the exit retry's store reads also escape (P2-M01) | DONE — EV-P2 s.9.4 P2-S193 |
+| C052 | P2 CHECK A; R2 s.6 | P2-S203 | CORRECTED | price_math L326, L333 | DONE — EV-P2 s.10 P2-S203 |
+| C053 | P2 CHECK A; R2 s.6 | P2-S208 | CORRECTED | point 18 (flat payloads) and point 12 (label) | DONE — EV-P2 s.12.2 P2-S208 |
+| C054 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S209 | CORRECTED | (j) FEE L151-177, comment L146-150 | DONE — EV-P2 s.13.1 P2-S209 |
+| C055 | R2 s.6 (added by Claude) | P2-S139 | E4-added correction | "a CNC holding row" -> "a row of another product (for example a CNC row)" | DONE — EV-P2 s.5.2 P2-S139 |
+| C056 | R2 s.6 | P2-S079, P2-S125 | E4 (no change) | Claude's two cosmetic points: no change; the Check notes already state both facts | DONE — EV-P2 s.3.1 P2-S079; s.4.1 P2-S125: no change (Round 2 record, section 6); the Check lines carry both facts |
+| C057 | P2 CHECK B; R2 s.7 | P2-M01 | MISSED adopted | the exit retry's store reads outside any try | DONE — EV-P2 s.3.5 P2-M01 |
+| C058 | P2 CHECK B; R2 s.7, s.9 | P2-M02 | MISSED adopted | the TGT-only route has no DELIVERY gate | DONE — EV-P2 s.2.3 P2-M02 |
+| C059 | P2 CHECK B; R2 s.7 | P2-M03 | E4 non-adoption | NOT carried (paper mode; Document 08 s.2); named in the revision history | DONE — not carried; named in EV-P2's revision history (Round 2 record, section 7, M03) |
+| C060 | R2 s.7 | P2-S088 | E4 removal | the paper note is not carried; removal recorded in the Resolution line | DONE — EV-P2 s.3.3 P2-S088 |
+| C061 | P2 CHECK B; R2 s.7 | P2-M04 | MISSED adopted | non-BrokerError from the TGT leg on the exit retry; SL live and unrecorded (pointer from P1-S037, C037) | DONE — EV-P2 s.3.5 P2-M04 |
+| C062 | P2 CHECK B; R2 s.7 | P2-M05 | MISSED adopted | the limiter's own BrokerRateLimitError | DONE — EV-P2 s.9.4 P2-M05 |
+| C063 | R2 s.8; P2 CHECK C.3 (1); ledger Rev 3 | L1-090 (P2 s.11.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's | DONE — EV-P2 s.11.1, item L1-090 (fields replaced; assembly note in the s.11 preamble) |
+| C064 | R2 s.8; P2 CHECK C.3 (2); BRIEF_ASSEMBLY rule 11 | P2 ss.8, 10, 11 | E4 citation fix | "ledger Lnnn" (Revision 1 lines) -> item IDs or ledger sections | DONE — EV-P2 s.8.1 (FH-35), s.10 (FH-36), s.11 (every item, OIR entries A10-40, A03-33, A03-34; M2 pointer): ledger lines replaced by item IDs and ledger tables; s.11 preamble note |
+| C065 | R2 s.8; P2 CHECK C.3 (3) | R-49 (P2 s.11.3) | E4 text restored | owner text: the ledger's parenthesis restored in place of "(…)" | DONE — EV-P2 s.11.3, item R-49 (owner text restored) |
+| C066 | R2 s.8; ledger Rev 3 (1) | P2 s.2 intro (FH-11) | E4 range | TgtOnlyResult LIM L112-128 as Revision 3 gives it | DONE — EV-P2 s.2 intro (FH-11 LIM L112-128) and s.2.3 P2-S064 |
 | C067 | P3 CHECK A; R4 s.2 | P3-S007 | CORRECTED (minor) | manifest L63 is a file list | PENDING |
 | C068 | P3 CHECK A; R4 s.2 | P3-S008 | CORRECTED (minor) | manifest L78 is a file list | PENDING |
 | C069 | P3 CHECK A; R4 s.2 | P3-S014 | CORRECTED (line) | OP comment at L2221 | PENDING |

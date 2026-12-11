@@ -1,0 +1,23 @@
+- P2-M02 [FACT; INTERPRETATION; reachability UNKNOWN / NOT ESTABLISHED] (FH-19; the gate itself is FH-08, P5) The
+  TGT-only route bypasses FEE's DELIVERY gate. FEE.place_deferred_exits sends intent DELIVERY to the GTT placer when
+  one is wired (FEE L151-177), and its comment calls that "the SINGLE centralized gate — all order_placer call sites
+  (full / partial / retry) flow through here" (FEE L146-150). FEE.place_deferred_tgt_only (FEE L213-236), called by
+  retry_tgt_for_trade (OP L2736-2740), goes straight to LIM.place_tgt_only (FEE L232-236) with no intent test. The
+  intent comes from the ENTRY order's product (OP L2708-2709, map from core/constants.py L5-10: CNC and NRML ->
+  DELIVERY), so for such a trade the retried TGT would be a day LIMIT order (LIM L527-622) for which the adapter
+  resolves DELIVERY to "CNC" (ZA L587; SYS L157-162) and which passes the delivery lock at the committed
+  delivery_enabled true and force_intraday_only false (ZA L579-584, L593; SYS L142, L155; main.py L2406, L2410), not a
+  leg of the GTT. Reachability: retry_tgt_for_trade needs a non-terminal SL row first (guard 1, OP L2687-2695), and the
+  GTT path writes no day-leg order rows (_finalize_cnc_gtt docstring, OP L2532-2537), so a DELIVERY trade reaches the
+  placement only if another writer gives it an SL row and the needs_tgt_retry flag (for example the reconciler's
+  recovery adoption, ORC L4458-4463, whose SL comes from G5b: A12's). Whether that happens is UNKNOWN / NOT ESTABLISHED
+  (the subject of SQ-1). Whether "retry" in the FEE comment means only the exit retry, which does pass the gate (OP
+  L3574-3586), is INTERPRETATION. The draft says the TGT-only chain has no protocol test (P2-S057, P2-S181) but not that
+  it has no DELIVERY gate. KNOWN DEFECT rule: (a) fails (a requirement the route omits, C10e); not supported.
+  (added at check: P2 CHECK section B)
+  Resolution (Round 2 record, section 7, M02; section 9): ADOPTED: FEE L213-236 has no intent test, against the gate
+  and its comment at FEE L146-151; intent from the ENTRY product (OP L2708-2709; core/constants.py L5-10); committed
+  force_intraday_only false (SYS L142) and delivery_enabled true (SYS L155), so ZA L579-602 lets a CNC LIMIT through.
+  Reachability UNKNOWN / NOT ESTABLISHED (guard 1 needs a non-terminal SL row, OP L2687-2695). It adds a fact to
+  SQ-1; the agreed allocation notes for SQ-1 are unchanged (P2-M02's route is P2's own ledger row FH-19, so no
+  A11-owned path was omitted). KNOWN DEFECT (section 10): (a) fails; not supported.

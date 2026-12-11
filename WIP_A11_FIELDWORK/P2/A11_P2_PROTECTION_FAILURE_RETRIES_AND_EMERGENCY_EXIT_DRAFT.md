@@ -1299,8 +1299,8 @@ are for the AUDIT, where the KNOWN DEFECT test is applied (no statement in this 
   23-Jun" (P2-S118).
 
 ### 12.2 Points for the AUDIT (static readings; each with its statements)
-- P2-S208 [FACT] The points below are listed for the AUDIT without classification; each is proved at the statements
-  named.
+- P2-S208 [FACT] Index of points for the AUDIT, without classification. Each point carries the labels of the statements
+  it names (FACT or INTERPRETATION there) and adds no new finding.
   1. The manager's kill-switch call passes no intent, so the default "entry" makes it skip under SOFT_KILL as well as
      HARD_KILL, against its docstring (TRM L273-278; KS L510-526; P2-S011 to P2-S013).
   2. The manager's market window uses module constants, with no weekend, holiday or special-session test (TRM L282-290;

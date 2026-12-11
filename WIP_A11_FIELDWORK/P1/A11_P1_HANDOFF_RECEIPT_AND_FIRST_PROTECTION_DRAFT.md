@@ -603,7 +603,7 @@ STATUS: DONE (4.1 to 4.4)
   (OP L2961-2965; P1-S039), with keyword-only trade_id, fill_entry, qty_filled, legs and reason (OP L2554-2557). It is
   reached by LIM's three SL-only results (P1-S077); `_place_co_tgt_exit` makes no such call (P1-S052). The call at
   OP L2962 is not inside a `try` (OP L2947-2975), so an exception leaving the helper leaves `_place_limit_triple_exits`
-  and reaches the handler and the publisher (P1-S022).
+  and reaches the handler and the publisher (P1-S022). (lead: A10 P5-S009)
 - P1-S085 FACT (log, no alert): the helper first logs CRITICAL "order_placer.limit_triple_tgt_unplaced_sl_protected"
   with trade_id, symbol, qty_filled, sl_broker_id, reason and the detail "TGT not placed (e.g. circuit band); position
   protected by the live SL; exits via SL or EOD; NOT escalating" (OP L2567-2577). It makes no notifier call
@@ -673,7 +673,7 @@ STATUS: DONE (4.1 to 4.4)
   OP L3763, is P2's. The method runs only after the persist and the tracking succeeded (OP L3104-3126, L3308-3326): not
   on the GTT, SL-only or failure routes (OP L2909-2953, L2961-2975, L2979-3043, L3090-3102, L3202-3306). The docstring
   states "ALERT-ONLY — never cancels or re-places" and "Ground truth = the persisted exit order rows (which mirror what
-  was sent to the broker)" (OP L4225-4234; intent source).
+  was sent to the broker)" (OP L4225-4234; intent source). (lead: A10 P5-S009)
 - P1-S093 FACT (what it reads): `self._om.get_orders_for_trade(trade_id)` (OP L4248-4249), that is `SELECT * FROM
   orders WHERE trade_id = ? ORDER BY placed_at` (OM L763-769). On any read exception it logs ERROR
   "order_placer.exits_verify_read_failed" and returns (OP L4250-4255), with no verdict written and no alert. It makes no
@@ -707,7 +707,7 @@ STATUS: DONE (4.1 to 4.4)
   instrument's tick. INTERPRETATION: a placed or intended price of 0 always counts as a mismatch; a price stored as NULL
   (a value not > 0, OM L387-388) is read as 0.0 and reported as a problem, never as clamp-explained; the clamp prices
   passed (P1-S092) are LIM's clamp outputs (LIM L350-355), so a clamped leg verifies when its stored price equals that
-  output within the tolerance.
+  output within the tolerance. (lead: A10 P5-S009)
 
 ### 4.4 The verdict, OM.record_exits_verification (FH-16) and what the code treats as protected (B8)
 
@@ -733,7 +733,7 @@ STATUS: DONE (4.1 to 4.4)
   exclusions). The columns are nullable, `exits_verified INTEGER` and `exits_verify_detail TEXT` (core/schema.sql
   L238-239), and OM.create_trade does not set them (the only OM reference is L284), so a trade that took none of these
   routes keeps NULL. INTERPRETATION: each call overwrites the previous verdict (for example a later retry's, OP L3763,
-  P2's), and each moves trades.updated_at.
+  P2's), and each moves trades.updated_at. (lead: A10 P5-S009)
 - P1-S100 INTERPRETATION (what the after-check can and cannot establish): the rows it reads were inserted moments
   earlier by the same method from the same `legs` (P1-S041, P1-S054), on the same thread and with no wait; the order
   monitor cannot update them in between because the check runs on the monitor's own thread (P1-S023), while writes by
@@ -763,9 +763,12 @@ STATUS: DONE (4.1 to 4.4)
   (P5's) `_finalize_cnc_gtt` writes `exits_verified = 1` with "GTT placed (CNC overnight protection); gtt_id=<id>"
   (OP L2546-2552), with no orders row and no after-check. On the CO route only the target is recorded; the stop is the
   entry's bracket (P1-S049). None of these routes writes trades.status (the protective methods of sections 3 and 4
-  contain no status write; OP's own status UPDATE is `_mark_trade_exiting`, OP L3817-3829, P2's). The only non-test
-  readers of the verdict are reports/daily_trade_review.py L489-490 and L550 (git grep, D-07 exclusions): no runtime
-  component reads it to act. INTERPRETATION: what P1's code records is that orders were submitted and their ids
+  contain no status write; OP's own status UPDATE is `_mark_trade_exiting`, OP L3817-3829, P2's). Apart from its
+  writers, the only non-test Python that names the verdict columns is reports/daily_trade_review.py L489-490 and L550
+  (git grep, D-07 exclusions; a reader taking whole rows without naming the columns would not show in that search):
+  no component found reads the verdict to act. Readers of the retry flag besides the scheduling query: the same report
+  (L491) and a pre-flight check (scripts/preflight/checks/state.py L140-152; outside A11). INTERPRETATION: what P1's
+  code records is that orders were submitted and their ids
   stored; nothing on P1's routes establishes that the broker holds working protective orders after the first
   placement; later confirmation rests on the order monitor's polls (A04's; exit events P4's) and on the reconciler
   (A12's; the orders table's `reconciliation_status`, core/schema.sql L358-361). UNKNOWN / NOT ESTABLISHED: whether, at
@@ -776,7 +779,7 @@ STATUS: DONE
 
 - P1-S103 FACT (the method): `_cancel_broker_orders(self, broker_order_ids: List[str], reason: str) -> None`
   (OP L4576-4580): both parameters are required, with no default and no decorator. Its docstring: "OP-BL8d:
-  best-effort cancel each broker order ... Never raises" (OP L4581-4589; intent source).
+  best-effort cancel each broker order ... Never raises" (OP L4581-4589; intent source). (lead: A10 P5-S011)
 - P1-S104 FACT (the adapter it reaches): the adapter is taken from the engine's private attributes,
   `self._engine._co._adapter`, else `self._engine._limit._adapter` (OP L4590-4595; the same lookup as
   `_resolve_adapter`, OP L4568-4574, written out again inline), not from OrderPlacer's own `self._adapter`
@@ -890,7 +893,7 @@ STATUS: DONE (7.1 to 7.3)
   idempotency test (OP L2699; P2's). Its comment says it "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES"
   (OP L432-434); that set is {COMPLETE, CANCELLED, FAILED, EXPIRED}, without REJECTED (orders/order_reconciler.py
   L108-110). The orders table's status CHECK admits no 'REJECTED' value (core/schema.sql L343-346; its comment, L336-338,
-  says the monitor maps the broker's REJECTED to FAILED), so the extra member matches no stored row.
+  says the monitor maps the broker's REJECTED to FAILED), so the extra member matches no stored row. (lead: A10 P5-S012)
 - P1-S119 FACT (`_LEG_TO_EXIT_REASON`, `_PROTOCOL_TO_PRODUCT`): P1's code reads neither map; it writes the values they
   are later keyed on: the exit rows' leg, `_LEG_SL` / `_LEG_TGT` (OP L408-409; used at OP L2639, L3055, L3076, L3283),
   and a literal `order_protocol` ("LIMIT_TRIPLE" at OP L2640, L3056, L3077; "CO_PLUS_TGT" at OP L3284), never

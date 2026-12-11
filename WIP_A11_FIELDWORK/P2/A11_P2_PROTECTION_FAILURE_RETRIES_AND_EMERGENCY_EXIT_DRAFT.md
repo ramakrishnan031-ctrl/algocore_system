@@ -657,7 +657,166 @@ P5-S009.
   section 6 describes what _cancel_broker_orders does.
 
 ## 5. The emergency market exit (quantity, price, order, writes, failures)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S134 to P2-S158. Code: FH-29 OP L3860-4024 (_emergency_market_exit), with
+_tick_for (OP L4026-4034) and _fetch_ltp (OP L4036-4064). The quantity helpers are A04's (call and contract only); the
+price helper is A09's (call site, inputs, returned value and use only); the adapter is A04's. Leads: A10 P5-S054, P5-S056
+(the D-49 items); the code below is my own reading.
+
+### 5.1 Entry, sequence and the guards it does not have
+- P2-S134 [FACT] _emergency_market_exit(trade_id, fill_entry, qty, reason) -> bool (OP L3860-3862). Docstring: "FIX-148
+  (GAP 1): Best-effort emergency MARKET exit when SL placement fails permanently. Returns True if order was successfully
+  placed." and "Does NOT handle capital release" (OP L3864-3868). Its three callers are OP L2940 (P1's
+  _place_limit_triple_exits, non-LTP exception; qty_filled; reason "sl_placement_failed: <type>"), OP L3622 (P2's retry,
+  retries exhausted; reason "sl_retries_exhausted_after_3" via params.MAX_RETRIES) and OP L3643 (P2's retry, non-LTP
+  error; reason "sl_retry_non_ltp_error: <type>") (grep of OP). All three discard the returned bool and call
+  _fire_hard_kill_for_unprotected_position on the next line (OP L2944, L3626, L3647); none wraps the call in a try.
+- P2-S135 [FACT] The order of steps is: effect counter inc (OP L3873); fallback side = the opposite of fill_entry.side
+  (L3875); cancel the trade's resting SL/TGT rows (L3879; P2-S131); positions read through determine_close_direction
+  (L3886-3888); "already flat" exit (L3889-3895); qty = ex_qty (L3896); LTP and tick (L3901-3902); price and order type
+  (L3903-3910); CRITICAL "order_placer.emergency_exit_attempt SL_PLACEMENT_FAILED" with side, qty, order type, price,
+  LTP and reason (L3912-3924); place_order inside a try (L3926-3947); CRITICAL "order_placer.emergency_market_exit_placed"
+  (L3949-3956); mark EXITING (L3960); persist, fill-map registration and order-monitor track inside one try
+  (L3962-3999); the alert (L4010-4022); return True (L4024).
+- P2-S136 [FACT] The method makes no kill-switch call (P2-S125), does not re-read the trade row or its status before it
+  acts, has no in-flight marker or per-trade guard against a second concurrent run for the same trade, and holds no lock
+  across its steps; the only lock taken is _fill_map_lock around the fill-map insert (OP L3976-3985) (OP L3860-4024 read
+  in full). The guard against a second exit is the broker positions read (P2-S137) and, after acceptance, the EXITING
+  status (P2-S153).
+
+### 5.2 The quantity (ledger L2-02, L2-03; A04's helpers, call and contract only)
+- P2-S137 [FACT] (A04 contract) broker_net_qty(adapter, symbol) (broker/position_helpers.py L27-45) returns None when the
+  adapter is None or on any exception (L34-35, L43-45); otherwise it sums int(qty) over every row of adapter.get_positions()
+  whose symbol equals the symbol, with no test of the row's product or exchange, and returns that signed sum (L36-42).
+  determine_close_direction(adapter, symbol, fallback_side, fallback_qty) (L48-68) returns (fallback_side, max(0,
+  int(fallback_qty or 0))) when the net is None (L62-63), ("SELL", net) for a positive net (L64-65), ("BUY", -net) for a
+  negative net (L66-67) and (None, 0) for a zero net (L68). The live get_positions reads kite's "net" list, keeps the
+  rows whose quantity is not zero and gives each row a symbol (tradingsymbol, no exchange), a signed qty and a product
+  (ZA L1266-1288); a payload that is not a dict gives an empty list (ZA L1276-1277).
+- P2-S138 [FACT] The emergency exit calls determine_close_direction(self._adapter, symbol, fallback_side, qty) (OP
+  L3886-3888), where qty is the caller's qty_filled (P2-S134), and then sends side and qty = ex_qty (L3896) with
+  intent=fill_entry.intent (L3935). The quantity sent is therefore the broker's net for the symbol across every product
+  row, not the trade's own filled quantity, and the product is the one the adapter resolves from this trade's intent
+  (ZA L578-587). (Ledger L2-02.)
+- P2-S139 [INTERPRETATION] (L2-02) For a symbol with rows in more than one product (for example a CNC holding row and
+  this trade's MIS row), or with another open position in the same symbol, the net mixes them: the emergency order can
+  exceed or fall short of this trade's quantity, can take the opposite side to this trade's exit, and is sent under this
+  trade's product only, so the other rows can be left or a new position opened in this trade's product. Whether such a
+  symbol overlap occurred in production is UNKNOWN / NOT ESTABLISHED; whether the entry side can admit two open trades in
+  one symbol is A10's (pointer).
+- P2-S140 [FACT] (L2-03) When the positions read fails, broker_net_qty swallows the exception with no log (position_helpers
+  L43-45), and determine_close_direction returns the fallback side and the caller's qty (L62-63). OP cannot tell this
+  result from a broker-confirmed long or short: it receives only (side, ex_qty) (OP L3886-3888) and logs neither the
+  read failure nor the use of the fallback; its attempt log at L3912-3924 shows the side and qty but not their source.
+  The adapter's own live read logs call_start (ZA L1224-1227) and raises a translated broker exception or, from the rate
+  limiter acquire outside the try (ZA L1266), RateLimitAbortedError (broker/rate_limiter.py L236-244); both are caught by
+  the helper's bare except (position_helpers L43).
+- P2-S141 [INTERPRETATION] (L2-03) On the fallback the emergency exit sends the caller's qty in the trade's own exit side
+  without knowing the broker position. If the position was already flat (for example closed by a concurrent flatten),
+  that order opens a reverse position; the helper's docstring states the choice ("callers fall back to their intended exit
+  so the kill switch still errs toward flattening", position_helpers L15-17). In the other direction, an empty or
+  malformed positions payload (ZA L1276-1277) is read as a confirmed flat (net 0, L68), and the method skips its order
+  (P2-S142) although a position may exist. Whether either case happened is UNKNOWN / NOT ESTABLISHED.
+- P2-S142 [FACT] When determine_close_direction returns side None or ex_qty <= 0, the method logs CRITICAL
+  "order_placer.emergency_exit_skipped_already_flat" with trade_id, symbol and reason, calls _mark_trade_exiting(trade_id)
+  and returns True (OP L3889-3895). No order row is written, no fill-map entry is made, no alert is sent, and the resting
+  SL/TGT cancels have already been sent (L3879). The trade is left EXITING with no exit order (P2-S130).
+
+### 5.3 The price (ledger L1-011, L1-045, L1-084; A09's helper: call site, inputs, value, use only)
+- P2-S143 [FACT] (R-38 A04 RD-34 contract, added side) _fetch_ltp(symbol) (OP L4036-4064) returns None when self._adapter
+  is None (L4048-4049); otherwise it calls self._adapter.get_quote_raw([f"NSE:{symbol}"]) (L4051), returns None for an
+  empty result, a missing key or a non-positive last_price (L4052-4058), and returns None on any exception with a DEBUG log
+  "order_placer.fetch_ltp_failed" (L4059-4064). get_quote_raw returns {} in paper mode (ZA L1816-1817); in live it takes a
+  rate-limiter token outside its try (ZA L1818), translates a kite exception (L1819-1824) and returns the raw dict or {}
+  (L1826). So in paper mode the emergency exit always takes the MARKET branch (P2-S145).
+- P2-S144 [FACT] _tick_for(symbol) (OP L4026-4034) returns DEFAULT_TICK (0.05, orders/price_math.py L27) when no
+  instrument cache is set (L4028-4029), when tick_size raises (L4033-4034; tick_size raises InstrumentNotFoundError for an
+  unknown symbol, core/instrument_cache.py L278-285, L230-235) or when the tick is not positive (L4032). main.py sets the
+  cache on OP (main.py L3088 -> OP set_instrument_cache).
+- P2-S145 [FACT] When _fetch_ltp gives a positive LTP, exit_price = marketable_limit_price(side, ltp,
+  self._emergency_exit_buffer_pct, tick) and the order type is LIMIT (OP L3903-3907); otherwise exit_price = 0.0 and the
+  order type is MARKET (L3908-3910). self._emergency_exit_buffer_pct is the constructor argument (OP L624), whose default is
+  EMERGENCY_EXIT_BUFFER_PCT (OP L593; 0.01 at price_math L124) and which main.py passes as
+  app_config.system.capital.emergency_exit_buffer_pct (main.py L3084). (A09 contract) marketable_limit_price(exit_side, ltp,
+  buffer_pct, tick_size) (price_math L127-153) raises ValueError for ltp <= 0 (L145-146) and for buffer_pct < 0
+  (L147-148), returns round_to_tick(ltp * (1 - buffer_pct), tick, mode="down") for SELL (L149-150) and
+  round_to_tick(ltp * (1 + buffer_pct), tick, mode="up") for BUY (L151-152), and raises ValueError for any other side
+  (L153). round_to_tick uses Decimal with ROUND_FLOOR for "down" and ROUND_CEILING for "up" (L48-57), and plain
+  round(price, 2) when the tick is not positive (L46-47). Its "Raises" text names only the side and LTP errors (L141-142).
+- P2-S146 [FACT] The marketable_limit_price call (OP L3904-3906) is outside any try. A ValueError from it would leave the
+  method after the resting cancels (L3879) and before any order, log or EXITING write, and would reach the caller, which
+  has no try around the call (OP L2940, L3622, L3643), so the hard-kill call on the caller's next line would not run
+  (P2-S123). On the committed wiring the three ValueError conditions are not met from this call site: ltp > 0 is tested
+  first (L3903); the side is "SELL" or "BUY" from L3875 or from the helper (position_helpers L63-67); and a negative
+  buffer is refused when the configuration loads (core/config_loader.py L374-380, "must be >= 0 and < 0.10"). The
+  constructor default (OP L593) is not validated by OP itself.
+- P2-S147 [FACT] (L1-084, P2 side) OP does not check the helper's result before placing (OP L3904-3937). For a SELL, the
+  result rounds down to a tick multiple, so an LTP whose (1 - buffer) value is below one tick gives 0.0 (for example LTP
+  0.05, buffer 0.01, tick 0.05: 0.0495 floors to 0.0; price_math L149-150, L56). The adapter refuses a LIMIT with price <=
+  0 with ValueError in _validate_place_order (ZA L2106-2109), called before the tick snap and the rate limiter (ZA
+  L555-562); OP catches it with every other exception at L3938 and returns False (P2-S150). There is no MARKET fallback for
+  a LIMIT that the adapter refuses (the MARKET branch is taken only when no positive LTP was read, L3908-3910). A
+  non-finite LTP or price is not tested by OP (L3903 tests only "ltp and ltp > 0"); A09's PD-14 subject (L1-085) is
+  P7's.
+- P2-S148 [FACT] (L1-045 and L1-011, P2 side) For the emergency exit: the tick source is OP's instrument cache, falling back
+  to DEFAULT_TICK 0.05 (P2-S144); the buffer source is the configured capital.emergency_exit_buffer_pct passed by main.py
+  (P2-S145), not the code constant (the constant is only the constructor default); the rounding is away from the LTP
+  (SELL down, BUY up) by the helper (P2-S145). The adapter then snaps a LIMIT price to the nearest tick of its own tick
+  source (ZA L567-569, L1449-1450), resolved from its instrument cache with a DEFAULT_TICK fallback and a one-time WARNING
+  per symbol (ZA L1383-1407). This path uses no SL-limit offset (sl_limit_offset_pct is LIM's, main.py L3018-3022;
+  section 8).
+- P2-S149 [INTERPRETATION] (L1-045) When OP's tick and the adapter's tick for a symbol are the same, the adapter's nearest
+  snap leaves the helper's away-from-LTP result unchanged. When they differ (for example one side falls back to 0.05 and the
+  other has the instrument's own tick), the nearest snap can move the price back toward the LTP by up to half of the
+  adapter's tick. Whether the two tick sources differed for any symbol at runtime is UNKNOWN / NOT ESTABLISHED.
+
+### 5.4 The order and its failure
+- P2-S150 [FACT] The order is self._adapter.place_order(symbol, side, qty, price=exit_price, order_type=exit_order_type,
+  intent=fill_entry.intent, tag=truncate_tag_for_broker(f"EXIT_{trade_id}")) (OP L3929-3937), through OP's own adapter
+  (OP L662; main.py L3081), with variety left at "regular" (ZA L504) and market_protection left at None, which omits the
+  field (ZA L505, L531-534). On any exception OP logs CRITICAL "order_placer.emergency_market_exit_failed" with trade_id,
+  symbol and the error text, and returns False (OP L3938-3947). On that branch there is no second attempt, no MARKET
+  fallback, no EXITING write, no order row, no fill-map entry, no track and no alert from this method; the trade's resting
+  SL/TGT cancels have already been sent (L3879). The exceptions that can arrive include ValueError from validation (ZA
+  L560-562, L2091-2109), ProductNotSupportedError from the resolver (ZA L587), OrderRejectedError for a refused CNC (ZA
+  L593-602), RateLimitAbortedError from the acquire outside the try (ZA L622) and the translated broker exceptions (ZA
+  L655-661).
+- P2-S151 [INTERPRETATION] After a failed emergency order the position has no exit order from this path and, once the
+  resting cancels are accepted at the broker, no resting SL or TGT either. What remains is the caller's hard kill (P2-S123)
+  and A13's flatten of trades still OPEN, PARTIAL or PENDING_FILL (P2-S122, P2-S124); this trade was not marked EXITING, so
+  it stays in that set. Whether, and how fast, the flatten closed such a position is UNKNOWN / NOT ESTABLISHED (A13).
+- P2-S152 [FACT] (R-09 A04 OA-16, A11 side) The MARKET branch (exit_price 0.0, OP L3908-3910) is placed without
+  market_protection (OP L3929-3937 passes no such argument), so the protection band is omitted on the wire (ZA L505,
+  L531-534, L653); A04's opt-in band is not used by this caller. Whether the broker applied any default protection to such
+  an order is UNKNOWN / NOT ESTABLISHED.
+
+### 5.5 After acceptance: EXITING, persistence, tracking, the alert
+- P2-S153 [FACT] After place_order returns, OP logs CRITICAL "order_placer.emergency_market_exit_placed" with the
+  broker_order_id (OP L3949-3956) and calls _mark_trade_exiting(trade_id) (L3960; P2-S127, P2-S128). The comment gives the
+  purpose: so a concurrent HARD_KILL flatten "does not re-select and double-sell" (L3958-3959).
+- P2-S154 [FACT] In one try (OP L3963-3999): product = self._product_resolver.resolve(fill_entry.intent), or "MIS" when no
+  resolver is set (L3964); self._om.insert_order(trade_id, broker_order_id, leg="EOD", transaction_type=side,
+  order_type, product, variety="regular", qty_requested=qty, price=exit_price) (L3965-3975), which inserts one orders row
+  with status 'PENDING' in its own store transaction and stores a price of 0.0 as NULL (orders/order_manager.py
+  L308-337, L324, L333); a _FillEntry(trade_id, reservation_id, symbol, qty, leg=_LEG_EOD, order_protocol, direction)
+  under _fill_map_lock keyed by placed.internal_order_id (OP L3976-3985); and self._order_monitor.track(...,
+  expected_price=exit_price, leg="EOD") (L3986-3995). Any exception logs ERROR "order_placer.emergency_market_exit_track_failed"
+  (L3996-3999) and the method still returns True. The steps are not atomic with each other: a failure in one leaves the
+  earlier ones in place (for example a row with no fill-map entry or no track).
+- P2-S155 [FACT] The fill-map entry carries leg _LEG_EOD = "EOD" (OP L410, L3982), and _LEG_TO_EXIT_REASON maps "EOD" to
+  "EOD_SQUAREOFF" (OP L415-419). The _FillEntry for the emergency order leaves side, sl_price, tgt_price, intent and
+  tgt_risk_reward at their defaults (OP L3977-3985; defaults L514-518); the class docstring says these fields are "not
+  consulted" on exit legs (L488-492). What the exit-fill handler does with an EOD-leg fill is P4's (pointer).
+- P2-S156 [FACT] For the MARKET branch the expected price passed to track is 0.0 (OP L3992, L3909); the order monitor then
+  takes a fresh LTP as the slippage baseline, falling back to 0.0 on failure (broker/order_monitor.py L271-276, L284-285).
+  track raises ValueError when the internal order id is already watched (order_monitor L289-293); OP catches it at L3996.
+- P2-S157 [FACT] The alert is send_alert_recorded(self._notifier, self._log, severity="CRITICAL", title=f"[{self._mode}]
+  EMERGENCY EXIT -- {symbol}", body naming the trade, the order type, side, qty, the price when non-zero and the reason,
+  source_module="order_placer") (OP L4010-4022); its result is ignored. The helper is documented to never raise and always
+  leave a record (alerts/delivery.py L74-89). The alert is sent only after an accepted order; the "already flat" branch
+  (P2-S142) and the failure branch (P2-S150) send none from this method.
+- P2-S158 [FACT] The method releases no capital, closes no trade, writes no exit reason and clears no TGT-retry flag
+  (docstring OP L3867-3868; body L3860-4024); those follow from the order's fill on the normal exit-fill path (P4) or from
+  A12's handling of a stuck EXITING trade (SS L1468-1508; pointer).
 
 ## 6. Cancels in the failure and retry paths (FH-17, P2 side)
 STATUS: IN PROGRESS

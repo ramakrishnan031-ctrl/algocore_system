@@ -93,14 +93,15 @@ stands as recorded.
 ======================================================================================================================
 5. FILES, HASHES, REPOSITORY STATE AND SOURCES
 ======================================================================================================================
-- A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md            <REC>
+- A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md  be071ed782453f326c1832d3629662edfc9c40583db2a773e21ca842ae5ebb9e
 - P3 draft (unchanged)  0e70458c50677471b364ad0da80382cf5f90c96b59fd6d8e148a51917fac2fa4
 - P4 draft (unchanged)  2a49a0f72a751f26ffdea344e7c681d53518adcbf939e3af6afc1d3a1c41ab27
 - BRIEF_P3_CHECK.md (unchanged)  c963ee86270244b41780f848818353459ad74586ca79d23062c41e7de64edb4b
 - BRIEF_P4_CHECK.md (unchanged)  918db58e8225e1669d103fe225b7021dc1ef918265ac22a17233ed2317444720
 - Ledger REV2 (unchanged)  d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba
 - main: 1c164c94082b37d2eb473807416bcba953c5b878, unchanged. Nothing staged, committed or pushed to main.
-- wip/a11-fieldwork: <WIP> (lead-notes backup with the record; helpers' tree unchanged since 4ff2cf77).
+- wip/a11-fieldwork: lead-notes backup 63bba678 (17:31 IST) holds the record; the helpers' tree is unchanged since
+  4ff2cf77. A further lead-notes backup holds this report.
 - ChatGPT's Sources: no change.
 
 ======================================================================================================================

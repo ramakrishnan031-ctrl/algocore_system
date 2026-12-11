@@ -10,7 +10,7 @@
 
 ## A. Verdict table (statement | verdict | note)
 
-STATUS: IN PROGRESS (continues at P7-S059)
+STATUS: IN PROGRESS (continues at P7-S064)
 
 Legacy paths below are relative to the clone at 970aabf; abbreviations as BRIEF_P7 (OP, OM, FEE, LIM, CO, STM, BEM, SBM, SEM,
 TRM, SR, ST, CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL), and PM orders/price_math.py, LF data/live_feed.py, KS
@@ -77,6 +77,11 @@ statement; corrected rows are named by row number.
 | P7-S056 | CORRECTED | The exclusive "only through ... the emergency exit's EOD leg ... or a rehydrated row" omits the TGT retry. After A12's flag (ORC L4461), `retry_tgt_for_trade` places a day TGT for a DELIVERY trade through LIM. FEE's TGT-only path has no DELIVERY gate (FEE L213-236). It puts the leg in the fill map with `order_protocol="LIMIT_TRIPLE"` (OP L2786-2794), so its fill also reaches `_handle_exit_fill` with product MIS (P7-S024 row 7 correction; open point 4). The rest is right: OP L3964-3985 (product from the resolver, protocol from the fill entry); broker/product_resolver.py L12-13; OP L425-428, L2328, L2338, L2449-2458; CGM L572-587 (CNC L577, DELIVERY L584). |
 | P7-S057 | CONFIRMED | git grep (D-07) of closure_source writers in non-test *.py: OM L657; SS L1788; scripts/backfill_closure_source_w8.py L246 (through `set_trade_closure_axes`), L308; orders/closure_classifier.py L83 builds a verdict. OP L415-419, L2370-2378; OM L105-109, L628; ORC L1340. |
 | P7-S058 | CONFIRMED | The only `exits_verified` write is OM L284 (in OM L272-287). Callers: OP L2547, L2970, L4348. Readers: reports/daily_trade_review.py L489, L550. The other files naming the column are docs, schema, migrations and tests. Master index L183 is A15's paths line (`reports/`). |
+| P7-S059 | CONFIRMED | OP L2825-2831 (`qty_filled` parameter, from the event), L2683, L3560, L3886-3897 (fallback on a broker error, broker/position_helpers.py L61-63); CGM L531-533, L615-621 with `held` from broker holdings and positions (CGM L458-482); OP L2341. |
+| P7-S060 | CORRECTED | Two parts. (b) G5b does not "first trust the broker's open orders". It runs only when the table shows no SL row (ORC L1001-1003). It then re-checks the table for a non-terminal SL row (ORC L3200-3210), and consults the broker's open orders only after that (ORC L3238 -> L3435-3442). (c) CGM corrects gtt_state not only in hours on its cadence (ORC L669-689, which returns when out of hours, L676-681). It also corrects at start-up through `reconcile()` (ORC L435-439, `in_hours` from CGM's own predicate, CGM L108-112). Out of hours that pass queues the recreate instead of placing it (CGM L531-535). Parts (a) and (d) are right: OP L1775-1780; P7-S031. |
+| P7-S061 | CORRECTED | Line fix: the TGT retry reads `entry_actual_price` at OP L2706, not L2705 (L2705 sets `exit_side`). Omission: CGM's GTT close also reads `trades.entry_actual_price` for P&L (CGM L558-560, used at L567-593). The rest is right: OP L2323; OP L2874 and L3561/L3567 (event average price held in memory). |
+| P7-S062 | CONFIRMED | No runtime record is in scope. |
+| P7-S063 | CORRECTED | The label is right: no KNOWN DEFECT. The reachability reason is incomplete. Under the A01_AUDIT section 1.6 rule (L45-L50), the case of P7-S056 (a DELIVERY trade closed by an OP day-leg fill) does not need an emergency exit. It also arises when A12's recovery adoption flags a DELIVERY trade (ORC L4461) and the TGT retry places a day TGT with protocol LIMIT_TRIPLE (OP L2786-2794; FEE L213-236 has no DELIVERY gate; P7-S056 correction), or from a rehydrated row (OP L803-832). With `delivery_enabled: true` committed (SYS L155), (c) is conditional on those routes rather than failing. (b) and (d) for the capital consequence are A09's (pointer), so the label is still withheld. |
 
 ## B. MISSED items
 

@@ -8,7 +8,7 @@
 - Check started: 11-Dec-2026 17:41 IST
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS (continues at P3-S070)
+STATUS: IN PROGRESS (continues at P3-S084)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
 baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
@@ -82,9 +82,23 @@ leads only.
 | P3-S064 | CONFIRMED | ZA L1090, L1105-1114, L1128, L257, L1130-1137, L1141-1147, L1116-1126; broker/rate_limiter.py L177-246; BEM L89-90, L277-278, L20, L289-295; STM L699-725 for contrast. |
 | P3-S065 | CONFIRMED | INTERPRETATION; BEM L287-307, L345-346, L173-175; data/candle_store.py L353-368. |
 | P3-S066 | CONFIRMED | BEM L387-419 (SQL L406-412); core/schema.sql L343-346; docstring L390-403 (it names structure_exit_manager.py:74; the mirror set is at orders/structure_exit_manager.py L72-75). |
-| P3-S067 | CONFIRMED | INTERPRETATION; BEM L406-412 (no ORDER BY, no `superseded_by`), L61 milestone re-arming as P3-S061. |
+| P3-S067 | CONFIRMED | INTERPRETATION; BEM L406-412 (no ORDER BY, no `superseded_by`); a failed modify leaves the milestone armed (BEM L309-320, P3-S061). |
 | P3-S068 | CONFIRMED | BEM L17, L27; only store call L406; no write, no start/recovery; the only `register_trade` call is OP L2184. |
 | P3-S069 | CONFIRMED | INTERPRETATION; follows from P3-S068. |
+| P3-S070 | CONFIRMED | SBM L42-67; orders/price_math.py L124; no thread, start/stop or telemetry text (grep). |
+| P3-S071 | CONFIRMED | SBM L82-100 (precisely: the LTP is cached when the token maps to a truthy symbol, L88-90); data/live_feed.py L142-147; main.py L2963-2971, L3946; no non-test caller of SBM `set_token_map` (git grep; capital/shadow_engine.py has its own `set_token_map`, also not this one). |
+| P3-S072 | CONFIRMED | INTERPRETATION; SBM L85, L88-90, L103, L112-114. |
+| P3-S073 | CONFIRMED | SBM L140-158, L138, L9-10; core/schema.sql L343-346; broker/order_state_machine.py L64-74 (STATES), L101-105 (PARTIAL and UNKNOWN_IN_FLIGHT have outgoing transitions; TERMINAL_STATES L76-81). |
+| P3-S074 | CONFIRMED | INTERPRETATION; OP L4677-4689; CO L159; SBM L147. |
+| P3-S075 | CONFIRMED | SBM L102-131 (L106-107, L110-114, L116-120, L122-131); the only call of `_fire_emergency_exit` is L123 (grep). |
+| P3-S076 | CORRECTED | `trades.sl_initial` and `trades.qty_filled` are both NOT NULL (core/schema.sql L132, L129), and the query's `t.qty_filled > 0` (SBM L148) would exclude a NULL anyway; so the TypeError at L110/L111 needs a row the committed schema does not allow (a production schema that differs is UNKNOWN / NOT ESTABLISHED). The rest is confirmed: a database error raises from L140; no handler in `_check_breaches` or `on_tick`; `_last_check_time` is set first (L99). |
+| P3-S077 | CONFIRMED | SBM L161-248 in the order stated; core/constants.py L5-10; orders/price_math.py L127-153. |
+| P3-S078 | CONFIRMED | ZA L494-506, L560-562, L567-569, L578-584, L587, L593-602, L622 (acquire outside the try), L636-637, L638-661; core/ids.py L104-124; tag "sl_breach_exit" is 14 characters. |
+| P3-S079 | CONFIRMED | INTERPRETATION; SBM L112-114, L128, L171, L186, L191, L213-220, L239-242, L7, L16, L18. (A NaN LTP passes L113 but never breaches, L117-120, so it cannot reach L218 either.) |
+| P3-S080 | CONFIRMED | SBM L250-288; core/state_store.py L505-543; core/schema.sql L146, L291-300, L316-353 (NOT NULL columns without default all supplied), L320-322, L331. See section D, point 4. |
+| P3-S081 | CONFIRMED | INTERPRETATION; SBM L257-283; orders/order_reconciler.py L2884-2891 (guard: `leg = 'EOD' AND order_type = 'MARKET' AND status IN ('PENDING','SUBMITTED','OPEN')`, no product term), whose meaning is A12's. |
+| P3-S082 | CONFIRMED | SBM L67, L171, L106-107, L290-295, L20; `reset_fired` / `fired_count` have no non-test caller (grep). |
+| P3-S083 | CONFIRMED | INTERPRETATION; SBM L140-158, L171. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

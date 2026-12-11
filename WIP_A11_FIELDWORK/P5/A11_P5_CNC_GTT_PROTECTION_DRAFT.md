@@ -997,7 +997,311 @@ STATUS: DONE
   delivery". Whether the script was ever run against the broker is UNKNOWN / NOT ESTABLISHED and is A19's question.
 
 ## 12. Inherited items, M1 records and the M2 pointer (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Each item's ID, title, owner, classification, status, treatment and receiving-side question are copied unchanged from ledger
+Revision 3; nothing is reclassified. The answers cite this draft's statements, which carry the evidence.
+
+### 12.1 Primary items (20) and the added side of L1-040
+- L1-016  A03 H-05 — UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open trade
+  Original owner (AUDIT Owner text): A11 (the flows); A03 (the DDL).
+  Classification: UNKNOWN / NOT ESTABLISHED; FACT
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+  A11 receiving-side question [P5]: UNKNOWN at A03: can CncGttPlacer.place_for_fill or the monitor's _recreate leave more than one ACTIVE gtt_state row for an open trade, and which A11 path writes each GTT status (ACTIVE, TRIGGERED, EXPIRED; REJECTED is never written)? The UNKNOWN stays unless A11 code establishes it.
+  P5 answer (A11 side; the item keeps its UNKNOWN classification): FACT: gtt_state has no uniqueness on trade_id or on
+  (trade_id, status): its only key is `gtt_id INTEGER PRIMARY KEY` and its two indexes, on trade_id and on status, are
+  not unique (core/schema.sql L1220, L1240-1244; a `git grep -i` for `on gtt_state` and for unique indexes in non-test
+  .py and .sql files finds no other). A11 code contains three ways in which a second ACTIVE row for one open trade can
+  be inserted, each needing a particular interleaving or prior state (INTERPRETATION): (a) two place_for_fill calls
+  for the trade that both find no cache entry (P5-S031); (b) adoption's test-then-insert against a placement for the
+  same trade (P5-S095, P5-S078); (c) a place_for_fill for a trade whose ACTIVE row has no cache entry, after adoption
+  (P5-S081) or after a start-up whose hydration failed (CG L173-177; P5-S097). place_for_fill's own fallback insert reuses the
+  modified id (P5-S028), and `_recreate` moves the old row out of ACTIVE before it places (P5-S073), so neither adds a
+  second ACTIVE row by itself. The monitor detects the state after the fact and raises the soft kill on every pass
+  (P5-S061, P5-S087). Status writers (P5-S090, P5-S059, P5-S094): ACTIVE by insert (CG L210-221; CGM L234-240),
+  TRIGGERED by `_reprotect` (CGM L621 -> L631), EXPIRED by the in-hours recreate and the pre-open drain (CGM L533,
+  L687 -> L631), CLEANED by the finalization (CGM L555, L605); CANCELLED and REJECTED are written by no A11 code
+  (CANCELLED only by A19's scripts/t2_cnc_gtt_realtest.py L345). Whether such interleavings occur and whether two
+  ACTIVE rows for one trade ever existed stays UNKNOWN / NOT ESTABLISHED (P7 consolidates the races).
+- L1-022  A03 Q-06 — The GTT exit is a sequence of separate commits: a stop or a failure after the CLOSED gate leaves a closed trade without financials or capital release, which no later pas…
+  Original owner (AUDIT Owner text): A11 (sequence and alert); A09 (capital release); A03 (the separate transactions and the guard predicates); the closure-axis wiring with part P (`set_trade_closure_axes`).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026)
+  A11 receiving-side question [P5]: In the CNC GTT close path, in what order are the CLOSED gate, the financials, the capital release and the 'Capital released.' alert committed, and what does a stop or failure between them leave?
+  P5 answer: commit order and what a stop leaves: P5-S071 (CLOSED gate CGM L552, then A09's release CGM L581-587, the
+  financials CGM L591-593, the PositionClosed publication CGM L597-601, the CLEANED write CGM L605, `forget` CGM L606
+  and the alert CGM L610-612); the gate and its "dup" branch, after which no A11 path performs the release or the
+  financials: P5-S063; costs, release and financials: P5-S067, P5-S068; publication: P5-S069; closing writes and the
+  "Capital released." alert, sent also when the release was skipped or failed: P5-S070; the route writes no closure
+  axis (in non-test code `set_trade_closure_axes` is called only at ORC L1340, A12's, and by A19's
+  backfill script): P5-S091. Whether A12's or A09's code later
+  repairs such a trade is outside P5 (pointer A12, A09).
+- L1-023  A03 Q-07 — The GTT recreate commits the old row's status before the new GTT is placed; a persist failure of the new row is only logged; the failure mark can land on a row the recon…
+  Original owner (AUDIT Owner text): A11; A03 (the separate transactions).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026)
+  A11 receiving-side question [P5]: Trace _recreate: the old row's status write, the new place_gtt, the new row's persist and the failure mark; which row does the next reconcile read?
+  P5 answer: the old row's status write first (CGM L631), then `forget` (CGM L632) and place_for_fill (CGM L633-636),
+  whose new-row persist failure is logged and dropped inside the placer (CG L222-227): P5-S073, P5-S028, P5-S029; the
+  failure mark `needs_review = 1` lands on the OLD row's id (CGM L646): P5-S073; which row the next pass reads in each
+  case (success; place_for_fill raises; the status write raises; the broker accepts but no row is persisted): P5-S074
+  (a) to (d); a late old-status write can turn a CLEANED row back to EXPIRED or TRIGGERED: P5-S092 (b); the quantity
+  used: P5-S075.
+- L1-024  A03 Q-08 — The `needs_review` latch has a clear operation in the API but no code path clears it
+  Original owner (AUDIT Owner text): A11; A03 (the setter).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  A11 receiving-side question [P5]: Which A11 code sets or reads the needs_review latch, and does any A11 path clear it?
+  P5 answer: set to 1 only at CGM L646 (failed recreate, on the old row) and CGM L661 (quantity mismatch); read at CGM
+  L495 (the stand-down rung) and by A15's dashboard query; no A11 path clears it (only the INSERT writes 0): P5-S093,
+  P5-S052, P5-S073, P5-S086; a latch on a row that has already left ACTIVE has no effect on the ladder: P5-S074 (b);
+  hydration ignores the flag and it survives a restart: P5-S097, P5-S100 (f).
+- L1-025  A03 Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's "ACTIVE"…
+  Original owner (AUDIT Owner text): A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  A11 receiving-side question [P5, P6, P3]: For each A11 status setter (GTT state, innings, smart-target state), which from-state predicate or match check exists, and what can a late or repeated call overwrite?
+  P5 answer (the GTT state side): none of the four gtt_state UPDATEs that A11 code calls has a from-state predicate or
+  a check of the row's current values; all match on gtt_id alone: P5-S090 (table), P5-S028 (the leg update, against
+  the docstring's "ACTIVE row"); on trades, the GTT close gate `status IN ('OPEN', 'PARTIAL')` is the route's only
+  from-state predicate, and the financials write requires status CLOSED and exit_reason LIKE 'GTT%': P5-S091, P5-S063,
+  P5-S068; what a late or repeated call can overwrite (CLEANED over any status; a late EXPIRED or TRIGGERED over
+  CLEANED; `touch` on any status; the placer's leg update on a non-ACTIVE row): P5-S092 (a) to (d); cross-path guards:
+  P5-S095. The innings side is P6's and the smart-target state side is P3's; P5 code reaches neither.
+- L1-032  A03 U-28 — UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live database
+  Original owner (AUDIT Owner text): A19 (A11 for the placer).
+  Classification: UNKNOWN / NOT ESTABLISHED
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+  A11 receiving-side question [P5]: UNKNOWN at A03: at the A19 boundary, which store use of CncGttPlacer would scripts/t2_cnc_gtt_realtest.py exercise (static reading only; the script is not run)? The UNKNOWN stays unless A11 code establishes it.
+  P5 answer: the script constructs one CncGttPlacer with a store and calls `hydrate_from_store` and `place_for_fill`
+  (scripts/t2_cnc_gtt_realtest.py L583-592, L377, L492): P5-S114; through those calls the placer uses only the store
+  object it is given, `get_active_gtt_states`, `insert_gtt_state` and `update_gtt_state_legs`, and orders/cnc_gtt.py
+  imports no store or database module and opens no connection (CG L19-28): P5-S115; HISTORICAL framing: P5-S116. Which
+  database the script's store opens is not established from A11's side: the UNKNOWN stays (A19, A03).
+- L1-034  A04 OA-17 — Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s "trigger_id" fallback and `get_gtts`' `list(res or [])` hide a missing answer from the callers' ow…
+  Original owner (AUDIT Owner text): A04 (the conversions); A10, A11 (the callers' checks).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG10 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: How do CncGttPlacer and CncGttMonitor handle a 'None' or missing GTT id and an empty get_gtts answer, against the monitor's own no-data rule?
+  P5 answer: placer: place_gtt returns the string "None" for a dict answer without "trigger_id", and modify_gtt
+  returns the id it was given (P5-S025); the placer checks neither form nor truthiness and caches the raw string
+  (P5-S025, P5-S026); a non-numeric id cannot be stored in the INTEGER PRIMARY KEY, the failed insert is swallowed,
+  and the cache entry and OP's `exits_verified = 1` remain without a row (P5-S029, P5-S028, P5-S040); FEE builds
+  "gtt:<id>" order ids from it (P5-S033). Monitor: `or []` on all three reads; the Y4 no-data rule (CGM L24-26,
+  L435-436) is implemented for exceptions only, and an empty answer is used as data (P5-S046); an element without an
+  id is skipped (P5-S047); what an empty answer does through the ladder (P5-S060); adoption skips non-dicts and a None
+  id, and an empty list adopts nothing (P5-S078). The conversions themselves stay A04's.
+- L1-036  A04 OA-24 — `place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are dropped and a GTT placed under an unknown outcome carries no caller-chosen identifier
+  Original owner (AUDIT Owner text): A04 (the parameter); A11 (the GTT placer and monitor).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG13 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: When place_gtt raises or its outcome is unknown, does CncGttPlacer retry or re-place, and how could a duplicate GTT be told apart without a tag?
+  P5 answer: place_for_fill has no try and no retry; an exception from place_gtt or modify_gtt leaves neither the
+  cache nor a row written (P5-S027); `tag` reaches place_gtt, which does not use it (P5-S025, P5-S032). Re-placement
+  happens only at the callers: on the fill path an exception classified as an LTP-validation error goes to the exit
+  retry, which calls place_for_fill again and, with no cache entry, places a new GTT (P5-S036, P5-S037, P5-S039,
+  P5-S024); any other exception leads to the emergency exit and the hard kill (P5-S036, P5-S039); `_recreate` does not
+  retry and latches the old row (P5-S073). Telling a duplicate apart: no caller-chosen identifier reaches the broker
+  (P5-S025); the only binding of a broker GTT without a row to a trade is adoption by symbol (P5-S078, P5-S081), which
+  refuses when the trade already has an ACTIVE row (CGM L224-231, with a once-per-id warning, P5-S082); the sweep
+  leaves a GTT without any row at the broker with a forensic log only (P5-S083). INTERPRETATION: a GTT that the broker
+  accepted under a call that raised to the placer is therefore either adopted or left standing; whether a raise can
+  follow a broker acceptance is A04's and the broker's (UNKNOWN / NOT ESTABLISHED).
+- L1-037  A04 OA-25 — No validation in the GTT, cancel and modify actions, and no tick snapping in the GTT actions, although FIX-181 calls the snap the net for "ALL placements"
+  Original owner (AUDIT Owner text): A04.
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG13 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: Which rounding and trigger-distance checks does CncGttPlacer apply to the GTT legs before place_gtt (_validate_trigger_distance, _safe_tick)?
+  P5 answer: tick from `_safe_tick` (CG L229-234), positive at the committed wiring (P5-S017); triggers rounded to the
+  nearest tick (CG L115-116; P5-S018); limits from calc_gtt_limit_price, rounded down for SELL and up for BUY (CG
+  L117-118; P5-S019); no positivity check, no limit-against-trigger check and no re-check after rounding (P5-S020);
+  the mandatory fresh LTP (CG L120, L236-248; P5-S021); `_validate_trigger_distance`: the straddle test and the 0.25%
+  distance against the fresh LTP (CG L121, L250-262; P5-S022), long-only in effect (P5-S023). The adapter's GTT
+  actions themselves stay A04's.
+- L1-039  A04 RD-08 — UNKNOWN: the order of the broker's order-history and trades lists, on which "the last element is the latest" rests
+  Original owner (AUDIT Owner text): A04 (part RD); part MO, A11 and A12 for the callers' reading.
+  Classification: UNKNOWN / NOT ESTABLISHED
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+  A11 receiving-side question [P5]: UNKNOWN at A04: where does the CNC GTT monitor rely on the order of the broker's trades or order-history lists ('the last element is the latest')? The broker-side UNKNOWN stays.
+  P5 answer: the monitor relies on the order of the broker's trades list in one place: `_resolve_exit_price` walks
+  `reversed(get_trades())` and takes the first match (CGM L696-701; P5-S065); P5 code reads no order history (P5-S065,
+  search stated there); what the choice rests on: P5-S066. Other list-order reliances in P5 code: a repeated GTT id
+  keeps the last element (P5-S047), and one GTT's triggers and orders are paired by position (P5-S079). The
+  broker-side UNKNOWN stays.
+- L1-040  A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer…
+  Original owner (AUDIT Owner text): A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers' handling (boundary; part CS maps the callers).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG15 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P3, P5]: How do the smart-target manager's start-up check (_startup_ltp_check) and the CNC GTT monitor treat a 0.0 price from get_quote?
+  P5 answer (the added side, the CNC GTT monitor): `_resolve_exit_price` takes the quote's `last_price` only when it
+  is truthy and > 0; a 0.0, None or absent price, or a symbol missing from the answer, falls through to the entry
+  price (CGM L704-712; P5-S065); with no matching trade this makes the gross P&L zero (P5-S066). The placer treats a
+  0.0 or missing LTP as no LTP and raises BrokerError (CG L244-248; P5-S021). The smart-target side
+  (`_startup_ltp_check`) is P3's.
+- L1-041  A04 RD-16 — UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated symbol are passed through as they come
+  Original owner (AUDIT Owner text): A04 (part RD); A11 for the GTT monitor's use.
+  Classification: UNKNOWN / NOT ESTABLISHED
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+  A11 receiving-side question [P5]: UNKNOWN at A04: how does the CNC GTT monitor sum and filter holdings rows (product, sign, repeated symbol)? The broker-side UNKNOWN stays.
+  P5 answer: holdings rows are summed whatever their product or sign, and a repeated symbol is summed; positions count
+  only when their upper-cased product is "CNC", and a negative one adds 0 (CGM L453-482; P5-S048); a negative holdings
+  total lowers `held` (P5-S049) and then reaches the fall-through (P5-S058) or, when the GTT is triggered, the
+  re-protect with that value (P5-S053, P5-S072). The broker-side UNKNOWN stays.
+- L1-042  A04 RD-22 — `get_holdings`: translation and the carried-holdings design
+  Original owner (AUDIT Owner text): A04; A11 (caller)
+  Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+  A11 receiving-side question [P5]: How does the CNC GTT monitor combine get_holdings (carried T+1 holdings) with same-day positions in its reconcile?
+  P5 answer: `held` is the sum of all holdings rows (A04's qty = quantity + t1_quantity) and of the same-day CNC
+  positions' max(0, qty) (CGM L453-482; P5-S048); whether the broker reports the same shares in both on the day after
+  a buy is UNKNOWN / NOT ESTABLISHED, and the comment at CGM L466-481 is intent text (P5-S049); `held` drives the
+  mismatch rung and the recreated quantity (P5-S055, P5-S075).
+- L1-046  A04 CS-12 — `get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parses the broker's schema itself
+  Original owner (AUDIT Owner text): A04 (the GTT reads' untranslated return) and A11 (the monitor's parsing); boundary.
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG17 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: Which fields of the broker's GTT payload does CncGttMonitor parse itself, and what does it do with an unexpected shape?
+  P5 answer: fields parsed by CGM itself: `id` (CGM L449), `status` (CGM L185, L326, L499), and for adoption
+  `condition.tradingsymbol`, `condition.trigger_values`, and each order's `price`, `quantity` and `transaction_type`
+  (CGM L261-273): P5-S047, P5-S050, P5-S059, P5-S079. Unexpected shapes: an element without an id is skipped
+  (P5-S047); a non-dict entry or a missing status reads as status "" in the ladder and in the sweep (P5-S050, P5-S059,
+  P5-S083) and is skipped by adoption (P5-S078); an unreadable payload gives None and a once-per-id warning instead of
+  an adoption (P5-S079, P5-S082). The ladder compares none of the leg prices or quantities of a listed GTT with the
+  row (P5-S050, P5-S051).
+- L1-050  A04 PR-01 — The resolver is declared the single source of product codes, but two A04 order paths act on the literal "CNC": the delivery lock compares it and every OCO-GTT sends it (…
+  Original owner (AUDIT Owner text): A04 (the adapter's lock and GTT default); A02 (the keys, K-06); A11 (`orders/cnc_gtt.py`, which passes no product).
+  Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+  Status: AGREED  |  Treatment: A04 treatment group TG24 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: Which product does each GTT action from orders/cnc_gtt.py carry (none passed, so the adapter's literal 'CNC'), and is it consistent with the trade's product?
+  P5 answer: orders/cnc_gtt.py passes no product, so both GTT actions carry the adapter's default "CNC"
+  (broker/zerodha_adapter.py L713, L768) on both legs (P5-S024, P5-S025); the GTT close passes the literal "CNC" to
+  the cost calculator and maps it to the DELIVERY bucket for the release (P5-S067). Consistency: P5 code never
+  compares the GTT's product with the trade's ENTRY orders row; adoption reads that row's product only to keep CNC or
+  NRML trades (P5-S080); the committed product map's DELIVERY code is "CNC" (SYS L157-160), so at the committed
+  configuration they agree (P5-S024).
+- L1-051  A04 PR-13 — A symbol's broker position is derived by at least four rules: the helper sums every row, end of day keeps the last intraday row's absolute quantity, the reconciler keeps…
+  Original owner (AUDIT Owner text): A04 (the helper's docstring and its role); A13 (`_is_position_flat`, unused; the sweep); A12 (end of day's map; the reconciler's snapshot; the two reconcile scripts' maps); A11 (the CNC GTT monitor).
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5]: How does the CNC GTT monitor derive a symbol's broker position (sum of rows, product filter, upper-casing at cnc_gtt_monitor.py L296, L461)?
+  P5 answer: the monitor sums every holdings row and every CNC position row (negative positions clipped to 0) per
+  symbol; only the product is upper-cased (CGM L461), symbols are used as the broker gives them (P5-S048); `held` is
+  the account's quantity, not the trade's (P5-S049); the open delivery trades are indexed by the exact symbol, with
+  `.upper()` applied to the product only (CGM L296; P5-S080).
+- L1-052  A04 CG-06 — One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never "CNC"; an unknown protocol defaults to "MIS"), the reconc…
+  Original owner (AUDIT Owner text): A10 (the normal path's derivation and default); A12 (the reconciler's pass-through); A11 (the GTT literal); A04 side: one calculator with three input contracts.
+  Classification: ISSUE; FACT; INTERPRETATION
+  Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  A11 receiving-side question [P5, P4]: Which product does the GTT close pass to the cost calculator (literal 'CNC'), how is its exit price resolved, and what product does the exit-fill path in order_placer.py derive (protocol map with a 'MIS' default; D-49 item)?
+  P5 answer (the GTT side): the GTT close passes the literal product "CNC" (CGM L577; P5-S067); its exit price comes
+  from the day's broker trades, else the LTP, else the entry price, with no label of the source (P5-S065, P5-S066).
+  The exit-fill path's derivation in order_placer.py is P4's (P4-S095, confirmed at the P4 check); P5 code does not
+  reach it.
+- L1-055  A04 CG-15 — UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 and GTT closes sometimes on an estimated exit price), never a broker-reporte…
+  Original owner (AUDIT Owner text): A04 (the estimate); A09 and A13 (its use in capital and the daily-loss limit); A12 and A11 (the exit-price resolution and its label).
+  Classification: UNKNOWN / NOT ESTABLISHED; HISTORICAL; OPEN QUESTION
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+  A11 receiving-side question [P5]: UNKNOWN at A04: where does the GTT close take its exit price (a fill or an estimate) and how is the estimated charge stored? The UNKNOWN stays.
+  P5 answer: the exit price is a broker fill price when a matching trade is in the day's list, else the LTP, else the
+  entry price, and which one was used is neither stored nor logged (P5-S065, P5-S066); the charges are the estimate of
+  `round_trip_costs_or_zero` with product "CNC", 0.0 when the calculator fails (P5-S067), stored as `charges`, with
+  `gross_pnl = pnl + charges` and the pass time as exit_time (P5-S067, P5-S068). The UNKNOWN stays (A04).
+- L1-084  A09 PD-05 — `marketable_limit_price`'s "Raises" omits the negative-buffer error, and its result is not checked: a SELL at an LTP of about one tick, like a GTT SELL leg at a trigger…
+  Original owner (AUDIT Owner text): A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff); A04 (the adapter's refusal of a price of 0 or less, interface).
+  Classification: ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISSUE parts: the "Raises" omits the negative-buffer error (wording) (…) (AUDIT line 970)
+  Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)
+  A11 receiving-side question [P5, P2]: How do the GTT placer (_safe_tick; a 0.0 SELL leg, cnc_gtt.py L114-118, L229-234) and the emergency exit (marketable_limit_price at OP L3905; D-49 item) handle a non-positive or invalid helper result?
+  P5 answer (the GTT placer side): `_safe_tick` never yields a non-positive tick (P5-S017); calc_gtt_limit_price's
+  result is not checked: a SELL leg whose `trigger * (1 - offset)` is below one tick becomes 0.0 and is sent as the
+  leg price (INTERPRETATION), and a non-positive trigger makes the helper raise ValueError before any broker call
+  (P5-S019, P5-S020); on the fill path that ValueError leads to the emergency exit and the hard kill (P5-S027,
+  P5-S034, P5-S037). Whether the broker refuses a 0.0 leg is UNKNOWN / NOT ESTABLISHED (A04). The emergency-exit side
+  (marketable_limit_price at OP L3905) is P2's.
+- L1-088  A09 PD-29 — A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's tick function, and the risk engine's private `_max_open`
+  Original owner (AUDIT Owner text): MATCH (A09 side): the private tick function hands the helpers a positive tick, so their contracts hold on this route; the coupling itself is A01's (C36d: ISSUE (minor; a design coupling); group I, AGREED; unchanged); the risk eng…
+  Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+  A11 receiving-side question [P5]: How does CncGttPlacer use the tick function it is given (the adapter's private _resolve_tick, main.py L3034), and what is its fallback?
+  P5 answer: main.py passes `tick_fn=broker_adapter._resolve_tick` (main.py L3034; P5-S001); the placer calls it
+  through `_safe_tick`, keeps a positive result and falls back to `DEFAULT_TICK` (0.05) on a non-positive result or
+  any exception (CG L229-234; orders/price_math.py L27); at the committed wiring the tick used is `_resolve_tick`'s
+  own value (P5-S017). A19's script passes the same private function (P5-S114).
+- L1-089  A09 FL-09 — `release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validation of it…
+  Original owner (AUDIT Owner text): A09 (`release_used`, `_committed_release_margin`); A03 (the store method; Q-18 unchanged); A10 (the placer's 0.0 default and its exit quantity), A11 (the GTT gate; Q-06 unchanged) and A12 (CHECK1, CHECK4), handed off; part LR (th…
+  Classification: ISSUE, with MATCH parts and latent parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (viii) a conflict between sources that the code resolves one…
+  Status: OPEN QUESTION  |  Treatment: A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+  A11 receiving-side question [P5, P4]: Which entry price and quantity do the GTT close (its entry_price > 0 test, cnc_gtt_monitor.py L567) and the exit-fill path (the 0.0 default, OP L2323; D-49 item) use for P&L and release, and what happens with a 0.0 or missing entry price?
+  P5 answer (the GTT close side): entry price `trades.entry_actual_price` (0.0 when NULL or with no row) and quantity
+  `trades.qty_filled` (the row's qty only when no trade row exists) (CGM L560-561; P5-S064); only `if entry_price > 0
+  and qty > 0` (CGM L567) are the costs, the release and the financials run; otherwise P&L stays 0.0, nothing is
+  released, and the trade is still CLOSED, published with realized_pnl 0.0 and alerted as "Capital released."
+  (P5-S067, P5-S069, P5-S070); the release is guarded once per trade only by the close gate (P5-S063, P5-S071). The
+  exit-fill path (the 0.0 default at OP L2323) is P4's.
+
+### 12.2 M1 records (ledger section 7)
+- R-19  A02 K-42 [table L2309; not in AFR] MATCH (AUDIT table; not in AFR)
+  `delivery_enabled` (L155; 1)
+  Owner text: A04, A09, A11
+  A11 side: `delivery_enabled` reaches the placer as a constructor argument (main.py L3031 -> CG L76) and is read
+  nowhere in orders/cnc_gtt.py (P5-S003); its committed value and the readers that gate a DELIVERY trade (A04's,
+  A06's) are listed in P5-S010 and P5-S102. The record keeps its classification.
+- R-27  A03 H-47 [table L1075; not in AFR] MATCH (AUDIT table; not in AFR)
+  Status CHECKs of three newer tables
+  Owner text: A11, A08, A18; A03
+  A11 side: the gtt_state CHECK admits ACTIVE, TRIGGERED, CANCELLED, EXPIRED, REJECTED and CLEANED (core/schema.sql
+  L1229-1231); A11 code writes ACTIVE, TRIGGERED, EXPIRED and CLEANED, and no CANCELLED or REJECTED (P5-S090, P5-S059,
+  P5-S094). The other tables of the record are outside P5. The record keeps its classification.
+- R-31  A03 Q-33 [table L2260; not in AFR] MATCH (AUDIT table; not in AFR)
+  GTT row insert and reads
+  Owner text: A11; A03
+  A11 side: inserts at CG L210-221 (place_for_fill's persist) and CGM L234-240 (adoption) (P5-S028, P5-S078, P5-S090);
+  reads: `get_active_gtt_states` at CGM L128 and CG L174 (P5-S044, P5-S097), `get_active_gtt_for_trade` at CGM L224
+  and L683 (P5-S078, P5-S077), `get_gtt_state_by_id` at CGM L190 and L339 (P5-S078, P5-S083). The record keeps its
+  classification.
+- R-32  A03 Q-34 [table L2261; not in AFR] MATCH (AUDIT table; not in AFR)
+  GTT close gate
+  Owner text: A11; A03
+  A11 side: `mark_trade_closed_gtt` at CGM L552, its `status IN ('OPEN', 'PARTIAL')` predicate and the "dup" branch
+  (P5-S063, P5-S091); the commit order around it (P5-S071). The record keeps its classification.
+- R-33  A03 Q-35 [table L2262; not in AFR] MATCH (AUDIT table; not in AFR)
+  GTT close financials
+  Owner text: A11; A03
+  A11 side: `record_gtt_close_financials` at CGM L591-593, run only when `entry_price > 0 and qty > 0` and inside the
+  release's try, its predicate and its exit_time (P5-S067, P5-S068, P5-S091). The record keeps its classification.
+- R-37  A04 RD-29 [table L2881; not in AFR] MATCH (AUDIT table; not in AFR)
+  `get_trades`: translation of the day's fills
+  Owner text: A04 (A11, A12 callers)
+  A11 side: the one caller in P5 code is `_resolve_exit_price` (CGM L696-701), which matches on symbol, side, a
+  positive quantity and a positive average price and ignores the order id (P5-S065, P5-S066). The record keeps its
+  classification.
+- R-41  A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+  The backstop wiring of `round_trip_costs_or_zero` (E4) and the GTT close's "CNC"
+  Owner text: A04 (the wrapper); A12, A11 (the calls)
+  A11 side: `round_trip_costs_or_zero(..., product="CNC", ...)` at CGM L572-580 with the shared calculator (main.py
+  L3120) (P5-S067); P4 adds the exit-fill side. The record keeps its classification.
+- R-49  A09 PD-19 [table L1156; not in AFR] MATCH (AUDIT table; not in AFR)
+  `calc_sl_price`, `calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)
+  Owner text: MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (the GTT helper's "Raises" is complete, unlike PD-04's and PD-05's). Owner A09; A10 and A11 (the callers, interface). The copies of t…
+  A11 side: CG calls `calc_gtt_limit_price` twice (CG L117-118) with the rounded triggers and the configured offsets,
+  and uses its results unchecked (P5-S019, P5-S020); its ValueError leaves place_for_fill (P5-S027). `calc_tgt_price`
+  feeds the placer's target from the fill path (OP L2872-2879; P5-S018); `calc_sl_price` is not called by P5 code
+  (`grep calc_sl_price`, CG and CGM). P1 and P2 cite the carve-out calls. The record keeps its classification.
+- R-50  A09 XC-10 [table L3807; not in AFR] MATCH (AUDIT table; not in AFR)
+  The three delivery switches `force_intraday_only` (SYSCFG L142, false), `trade_type` (L149, BOTH) and `delivery_enabled` (L155, true) at A09's side (…
+  Owner text: MATCH (A09 side of K-40 to K-42): the switches gate strategies and the broker boundary, as their comments state, and A09 code does not read them; K-05's ISSUE (the readers' predicates and defaults) has no A09 reader amo…
+  A11 side: P5 code reads none of `force_intraday_only`, `trade_type` and `delivery_enabled` as a gate; the placer
+  stores `delivery_enabled` and never reads it (P5-S003, P5-S010, P5-S102). The record keeps its classification.
+- R-10  A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+  `get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no ord…
+  Owner text: A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary).
+  A11 side (P5's added side; P4 first): the monitor turns each read's empty or None answer into a list with `or []`
+  and uses it as data (CGM L437-440; P5-S046); what an empty positions or holdings answer does through the ladder:
+  P5-S060; the CNC positions filter: P5-S048. The record keeps its topic, ID, owner, classification and status.
+
+### 12.3 M2 pointer (plan annex 3)
+- A04 CL-10 (main.py L3034 passes the adapter's private `_resolve_tick` to the placer): pointer to P5-S001 (the wiring), P5-S017 (its use
+  through `_safe_tick` and the fallback) and P5-S114 (A19's script passes the same function); no extra fieldwork.
+
 
 ## 13. UNKNOWNs (H34) and points for the AUDIT
 STATUS: IN PROGRESS

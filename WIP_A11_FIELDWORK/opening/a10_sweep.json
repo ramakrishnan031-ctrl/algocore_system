@@ -1,0 +1,1220 @@
+{
+ "OP": {
+  "file": "orders/order_placer.py",
+  "lines": 4706,
+  "funcs": [
+   {
+    "name": "resolve_slippage_fraction",
+    "a": 251,
+    "b": 276,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 26
+   },
+   {
+    "name": "validate_slippage_overrides",
+    "a": 279,
+    "b": 322,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 44
+   },
+   {
+    "name": "_compute_slippage_tolerance",
+    "a": 325,
+    "b": 361,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "sl",
+     "SL"
+    ],
+    "n": 37
+   },
+   {
+    "name": "_slippage_decision",
+    "a": 364,
+    "b": 390,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "SL"
+    ],
+    "n": 27
+   },
+   {
+    "name": "_FillEntry.__init__",
+    "a": 505,
+    "b": 536,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 32
+   },
+   {
+    "name": "OrderPlacer.__init__",
+    "a": 562,
+    "b": 700,
+    "full": [],
+    "overlap": [
+     "FH-21"
+    ],
+    "hits": [
+     "breakeven_manager",
+     "BreakevenManager",
+     "EOD",
+     "Exit",
+     "exit",
+     "exits",
+     "protection",
+     "retry",
+     "SL",
+     "TGT"
+    ],
+    "n": 139
+   },
+   {
+    "name": "OrderPlacer.set_instrument_cache",
+    "a": 702,
+    "b": 704,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 3
+   },
+   {
+    "name": "OrderPlacer._resolve_trade_sector",
+    "a": 710,
+    "b": 728,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 19
+   },
+   {
+    "name": "OrderPlacer._track_sector_dq",
+    "a": 730,
+    "b": 755,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 26
+   },
+   {
+    "name": "OrderPlacer.get_timeout_recovery_trades",
+    "a": 757,
+    "b": 763,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 7
+   },
+   {
+    "name": "OrderPlacer.remove_from_timeout_recovery",
+    "a": 765,
+    "b": 771,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 7
+   },
+   {
+    "name": "OrderPlacer.rehydrate_fill_map",
+    "a": 773,
+    "b": 839,
+    "full": [
+     "FH-37"
+    ],
+    "overlap": [
+     "FH-37"
+    ],
+    "hits": [
+     "EOD",
+     "exit",
+     "SL",
+     "TGT"
+    ],
+    "n": 67
+   },
+   {
+    "name": "OrderPlacer._format_order_placed_body",
+    "a": 844,
+    "b": 869,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "SL",
+     "TGT"
+    ],
+    "n": 26
+   },
+   {
+    "name": "OrderPlacer.place",
+    "a": 871,
+    "b": 1763,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "EOD",
+     "exit",
+     "exit_side",
+     "protection",
+     "retry",
+     "SL",
+     "sl",
+     "squareoff",
+     "tgt",
+     "TGT"
+    ],
+    "n": 893
+   },
+   {
+    "name": "OrderPlacer._on_order_filled",
+    "a": 1767,
+    "b": 1786,
+    "full": [
+     "FH-02"
+    ],
+    "overlap": [
+     "FH-02"
+    ],
+    "hits": [],
+    "n": 20
+   },
+   {
+    "name": "OrderPlacer._on_order_partially_terminated",
+    "a": 1788,
+    "b": 1912,
+    "full": [],
+    "overlap": [
+     "FH-03"
+    ],
+    "hits": [
+     "Exit",
+     "exit",
+     "exits",
+     "protect",
+     "retry",
+     "SL",
+     "TGT"
+    ],
+    "n": 125
+   },
+   {
+    "name": "OrderPlacer._on_order_status_changed",
+    "a": 1914,
+    "b": 2087,
+    "full": [],
+    "overlap": [
+     "FH-03"
+    ],
+    "hits": [
+     "EOD",
+     "Exit",
+     "exits",
+     "SL",
+     "TGT"
+    ],
+    "n": 174
+   },
+   {
+    "name": "OrderPlacer._handle_entry_fill",
+    "a": 2089,
+    "b": 2239,
+    "full": [],
+    "overlap": [
+     "FH-05"
+    ],
+    "hits": [
+     "breakeven_register_failed",
+     "breakeven_trigger_pct",
+     "BreakevenManager",
+     "exits",
+     "SL",
+     "target_price",
+     "TGT"
+    ],
+    "n": 151
+   },
+   {
+    "name": "OrderPlacer._format_exit_alert",
+    "a": 2243,
+    "b": 2273,
+    "full": [
+     "FH-31"
+    ],
+    "overlap": [
+     "FH-31"
+    ],
+    "hits": [
+     "EOD",
+     "Exit",
+     "exit",
+     "exit_price",
+     "exit_reason",
+     "SL",
+     "TARGET",
+     "TGT"
+    ],
+    "n": 31
+   },
+   {
+    "name": "OrderPlacer._handle_exit_fill",
+    "a": 2275,
+    "b": 2526,
+    "full": [
+     "FH-30"
+    ],
+    "overlap": [
+     "FH-30"
+    ],
+    "hits": [
+     "_cancel_oco_siblings",
+     "breakeven_unregister_failed",
+     "BreakevenManager",
+     "close_trade",
+     "EOD",
+     "exit",
+     "exit_fill",
+     "exit_fill_already_closed",
+     "exit_fill_received",
+     "exit_fill_trade_missing",
+     "exit_fill_unknown_protocol",
+     "exit_price"
+    ],
+    "n": 252
+   },
+   {
+    "name": "OrderPlacer._finalize_cnc_gtt",
+    "a": 2530,
+    "b": 2552,
+    "full": [
+     "FH-34"
+    ],
+    "overlap": [
+     "FH-34"
+    ],
+    "hits": [
+     "exit",
+     "GTT",
+     "gtt_id",
+     "protection"
+    ],
+    "n": 23
+   },
+   {
+    "name": "OrderPlacer._persist_sl_only_protected",
+    "a": 2554,
+    "b": 2658,
+    "full": [
+     "FH-13"
+    ],
+    "overlap": [
+     "FH-13"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "EOD",
+     "exit",
+     "exit_side",
+     "exits",
+     "protected",
+     "protection",
+     "protects",
+     "retry",
+     "SL",
+     "square",
+     "TGT"
+    ],
+    "n": 105
+   },
+   {
+    "name": "OrderPlacer.retry_tgt_for_trade",
+    "a": 2660,
+    "b": 2823,
+    "full": [
+     "FH-18"
+    ],
+    "overlap": [
+     "FH-18"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "exit",
+     "exit_side",
+     "retry",
+     "retry_tgt_for_trade",
+     "retrying",
+     "SL",
+     "TGT"
+    ],
+    "n": 164
+   },
+   {
+    "name": "OrderPlacer._place_limit_triple_exits",
+    "a": 2825,
+    "b": 3126,
+    "full": [
+     "FH-06"
+    ],
+    "overlap": [
+     "FH-06"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "exit",
+     "exit_side",
+     "exited",
+     "exits",
+     "GTT",
+     "protect",
+     "protected",
+     "protection",
+     "retry",
+     "SL",
+     "target"
+    ],
+    "n": 302
+   },
+   {
+    "name": "OrderPlacer._place_co_tgt_exit",
+    "a": 3128,
+    "b": 3326,
+    "full": [
+     "FH-07"
+    ],
+    "overlap": [
+     "FH-07"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "exit",
+     "exit_side",
+     "protect",
+     "protection",
+     "SL",
+     "TGT"
+    ],
+    "n": 199
+   },
+   {
+    "name": "OrderPlacer._is_ltp_validation_error",
+    "a": 3330,
+    "b": 3359,
+    "full": [
+     "FH-25"
+    ],
+    "overlap": [
+     "FH-25"
+    ],
+    "hits": [
+     "exit",
+     "retry",
+     "SL"
+    ],
+    "n": 30
+   },
+   {
+    "name": "OrderPlacer._add_to_exit_retry",
+    "a": 3361,
+    "b": 3429,
+    "full": [
+     "FH-22"
+    ],
+    "overlap": [
+     "FH-22"
+    ],
+    "hits": [
+     "exit",
+     "exit_ltp_validation_error_retry_queued",
+     "exit_retry_subscribe_failed",
+     "exit_retry_subscribed_to_ltp",
+     "exit_retry_symbol_not_in_cache",
+     "retry",
+     "retry_count",
+     "retry_reason",
+     "SL"
+    ],
+    "n": 69
+   },
+   {
+    "name": "OrderPlacer._on_ltp_tick_for_retry",
+    "a": 3431,
+    "b": 3489,
+    "full": [
+     "FH-23"
+    ],
+    "overlap": [
+     "FH-23"
+    ],
+    "hits": [
+     "exit",
+     "exit_retry_first_ltp_received",
+     "retry",
+     "retry_count"
+    ],
+    "n": 59
+   },
+   {
+    "name": "OrderPlacer._retry_limit_triple_exits",
+    "a": 3491,
+    "b": 3776,
+    "full": [
+     "FH-24"
+    ],
+    "overlap": [
+     "FH-24"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "exit",
+     "exit_retry",
+     "exit_retry_attempt",
+     "exit_retry_dropped_stale",
+     "exit_retry_exhausted",
+     "exit_retry_no_product_resolver",
+     "exit_retry_non_ltp_error",
+     "exit_retry_persist_failed",
+     "exit_retry_skipped_closed",
+     "exit_retry_sl_exists_place_tgt_only",
+     "exit_retry_still_failing_ltp"
+    ],
+    "n": 286
+   },
+   {
+    "name": "OrderPlacer._fire_hard_kill_for_unprotected_position",
+    "a": 3780,
+    "b": 3815,
+    "full": [
+     "FH-26"
+    ],
+    "overlap": [
+     "FH-26"
+    ],
+    "hits": [
+     "exit",
+     "exit_rejection_hard_kill_forensics_22jul2026",
+     "exits",
+     "protection"
+    ],
+    "n": 36
+   },
+   {
+    "name": "OrderPlacer._mark_trade_exiting",
+    "a": 3817,
+    "b": 3829,
+    "full": [
+     "FH-27"
+    ],
+    "overlap": [
+     "FH-27"
+    ],
+    "hits": [
+     "EXITING"
+    ],
+    "n": 13
+   },
+   {
+    "name": "OrderPlacer._cancel_trade_resting_exits",
+    "a": 3831,
+    "b": 3858,
+    "full": [
+     "FH-28"
+    ],
+    "overlap": [
+     "FH-28"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "_cancel_trade_resting_exits",
+     "exit",
+     "exits",
+     "SL",
+     "TGT"
+    ],
+    "n": 28
+   },
+   {
+    "name": "OrderPlacer._emergency_market_exit",
+    "a": 3860,
+    "b": 4024,
+    "full": [
+     "FH-29"
+    ],
+    "overlap": [
+     "FH-29"
+    ],
+    "hits": [
+     "_cancel_trade_resting_exits",
+     "EOD",
+     "EXIT",
+     "exit",
+     "EXIT_",
+     "exit_order_type",
+     "exit_price",
+     "EXITING",
+     "SL",
+     "TGT"
+    ],
+    "n": 165
+   },
+   {
+    "name": "OrderPlacer._tick_for",
+    "a": 4026,
+    "b": 4034,
+    "full": [
+     "FH-29"
+    ],
+    "overlap": [
+     "FH-29"
+    ],
+    "hits": [],
+    "n": 9
+   },
+   {
+    "name": "OrderPlacer._fetch_ltp",
+    "a": 4036,
+    "b": 4064,
+    "full": [
+     "FH-29"
+    ],
+    "overlap": [
+     "FH-29"
+    ],
+    "hits": [],
+    "n": 29
+   },
+   {
+    "name": "OrderPlacer._check_liquidity",
+    "a": 4066,
+    "b": 4151,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 86
+   },
+   {
+    "name": "OrderPlacer._resolve_fill_rr",
+    "a": 4153,
+    "b": 4178,
+    "full": [
+     "FH-36"
+    ],
+    "overlap": [
+     "FH-36"
+    ],
+    "hits": [
+     "retry",
+     "TGT"
+    ],
+    "n": 26
+   },
+   {
+    "name": "OrderPlacer._exit_price_mismatch",
+    "a": 4183,
+    "b": 4193,
+    "full": [
+     "FH-15"
+    ],
+    "overlap": [
+     "FH-15"
+    ],
+    "hits": [
+     "exit"
+    ],
+    "n": 11
+   },
+   {
+    "name": "OrderPlacer._explained_by_clamp",
+    "a": 4195,
+    "b": 4211,
+    "full": [
+     "FH-15"
+    ],
+    "overlap": [
+     "FH-15"
+    ],
+    "hits": [
+     "exit"
+    ],
+    "n": 17
+   },
+   {
+    "name": "OrderPlacer._verify_exits_placed",
+    "a": 4213,
+    "b": 4385,
+    "full": [
+     "FH-14"
+    ],
+    "overlap": [
+     "FH-14"
+    ],
+    "hits": [
+     "EXIT",
+     "exit",
+     "exits",
+     "EXITS_AFTERCHECK_SL_MISMATCH",
+     "exits_verified",
+     "exits_verify",
+     "exits_verify_alert_failed",
+     "exits_verify_detail",
+     "exits_verify_mismatch",
+     "exits_verify_read_failed",
+     "exits_verify_record_failed",
+     "protected"
+    ],
+    "n": 173
+   },
+   {
+    "name": "OrderPlacer._verify_exits_placed._live",
+    "a": 4257,
+    "b": 4262,
+    "full": [
+     "FH-14"
+    ],
+    "overlap": [
+     "FH-14"
+    ],
+    "hits": [],
+    "n": 6
+   },
+   {
+    "name": "OrderPlacer._compute_tgt",
+    "a": 4387,
+    "b": 4389,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 3
+   },
+   {
+    "name": "OrderPlacer._handle_placement_failure",
+    "a": 4391,
+    "b": 4466,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "_cancel_broker_orders",
+     "retry"
+    ],
+    "n": 76
+   },
+   {
+    "name": "OrderPlacer._cancel_oco_siblings",
+    "a": 4468,
+    "b": 4566,
+    "full": [
+     "FH-32"
+    ],
+    "overlap": [
+     "FH-32"
+    ],
+    "hits": [
+     "_cancel_oco_siblings",
+     "cancel_order",
+     "exit",
+     "SL",
+     "TGT"
+    ],
+    "n": 99
+   },
+   {
+    "name": "OrderPlacer._resolve_adapter",
+    "a": 4568,
+    "b": 4574,
+    "full": [
+     "FH-32"
+    ],
+    "overlap": [
+     "FH-32"
+    ],
+    "hits": [],
+    "n": 7
+   },
+   {
+    "name": "OrderPlacer._cancel_broker_orders",
+    "a": 4576,
+    "b": 4635,
+    "full": [
+     "FH-17"
+    ],
+    "overlap": [
+     "FH-17"
+    ],
+    "hits": [
+     "_cancel_broker_orders",
+     "cancel_order"
+    ],
+    "n": 60
+   },
+   {
+    "name": "OrderPlacer._persist_entry_orders",
+    "a": 4637,
+    "b": 4706,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "exit_side",
+     "SL",
+     "TGT"
+    ],
+    "n": 70
+   }
+  ]
+ },
+ "OM": {
+  "file": "orders/order_manager.py",
+  "lines": 769,
+  "funcs": [
+   {
+    "name": "OrderManager.__init__",
+    "a": 124,
+    "b": 144,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 21
+   },
+   {
+    "name": "OrderManager._on_order_status_changed",
+    "a": 148,
+    "b": 171,
+    "full": [
+     "FH-04"
+    ],
+    "overlap": [
+     "FH-04"
+    ],
+    "hits": [],
+    "n": 24
+   },
+   {
+    "name": "OrderManager.create_trade",
+    "a": 175,
+    "b": 270,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 96
+   },
+   {
+    "name": "OrderManager.record_exits_verification",
+    "a": 272,
+    "b": 287,
+    "full": [
+     "FH-16"
+    ],
+    "overlap": [
+     "FH-16"
+    ],
+    "hits": [
+     "exits_verified",
+     "exits_verify_detail",
+     "SL",
+     "TGT"
+    ],
+    "n": 16
+   },
+   {
+    "name": "OrderManager.insert_order",
+    "a": 289,
+    "b": 337,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "EOD",
+     "SL",
+     "TGT"
+    ],
+    "n": 49
+   },
+   {
+    "name": "OrderManager.insert_orders_atomic",
+    "a": 339,
+    "b": 391,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 53
+   },
+   {
+    "name": "OrderManager.record_entry_fill",
+    "a": 393,
+    "b": 432,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 40
+   },
+   {
+    "name": "OrderManager._compute_and_store_latency",
+    "a": 434,
+    "b": 506,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 73
+   },
+   {
+    "name": "OrderManager._compute_and_store_latency._parse",
+    "a": 446,
+    "b": 452,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 7
+   },
+   {
+    "name": "OrderManager._compute_and_store_latency._ms",
+    "a": 454,
+    "b": 458,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 5
+   },
+   {
+    "name": "OrderManager.close_trade",
+    "a": 508,
+    "b": 707,
+    "full": [
+     "FH-33"
+    ],
+    "overlap": [
+     "FH-33"
+    ],
+    "hits": [
+     "close_trade",
+     "EOD",
+     "exit",
+     "exit_mechanism",
+     "EXIT_MECHANISMS",
+     "exit_price",
+     "exit_qty",
+     "exit_reason",
+     "exit_time",
+     "EXITING",
+     "SL",
+     "TGT"
+    ],
+    "n": 200
+   },
+   {
+    "name": "OrderManager.update_trade_status",
+    "a": 709,
+    "b": 716,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 8
+   },
+   {
+    "name": "OrderManager.link_signal_trade",
+    "a": 718,
+    "b": 724,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 7
+   },
+   {
+    "name": "OrderManager.update_order_status",
+    "a": 726,
+    "b": 752,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 27
+   },
+   {
+    "name": "OrderManager.get_trade",
+    "a": 756,
+    "b": 761,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 6
+   },
+   {
+    "name": "OrderManager.get_orders_for_trade",
+    "a": 763,
+    "b": 769,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 7
+   }
+  ]
+ },
+ "FEE": {
+  "file": "orders/full_entry_engine.py",
+  "lines": 236,
+  "funcs": [
+   {
+    "name": "FullEntryEngine.__init__",
+    "a": 56,
+    "b": 70,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "GTT"
+    ],
+    "n": 15
+   },
+   {
+    "name": "FullEntryEngine.execute",
+    "a": 72,
+    "b": 119,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 48
+   },
+   {
+    "name": "FullEntryEngine.place_deferred_exits",
+    "a": 121,
+    "b": 211,
+    "full": [
+     "FH-08"
+    ],
+    "overlap": [
+     "FH-08"
+    ],
+    "hits": [
+     "EOD",
+     "exit",
+     "exit_side",
+     "ExitLegsResult",
+     "gtt",
+     "GTT",
+     "gtt_id",
+     "protected",
+     "retry",
+     "SL",
+     "TGT"
+    ],
+    "n": 91
+   },
+   {
+    "name": "FullEntryEngine.place_deferred_tgt_only",
+    "a": 213,
+    "b": 236,
+    "full": [
+     "FH-19"
+    ],
+    "overlap": [
+     "FH-19"
+    ],
+    "hits": [
+     "retry",
+     "SL",
+     "TGT"
+    ],
+    "n": 24
+   }
+  ]
+ },
+ "CO": {
+  "file": "orders/order_protocol_co.py",
+  "lines": 255,
+  "funcs": [
+   {
+    "name": "_exit_side",
+    "a": 61,
+    "b": 62,
+    "full": [
+     "FH-09"
+    ],
+    "overlap": [
+     "FH-09"
+    ],
+    "hits": [],
+    "n": 2
+   },
+   {
+    "name": "CoPlusTgtProtocol.__init__",
+    "a": 78,
+    "b": 87,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 10
+   },
+   {
+    "name": "CoPlusTgtProtocol.execute",
+    "a": 91,
+    "b": 165,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "SL",
+     "TGT"
+    ],
+    "n": 75
+   },
+   {
+    "name": "CoPlusTgtProtocol.place_exits",
+    "a": 169,
+    "b": 255,
+    "full": [
+     "FH-09"
+    ],
+    "overlap": [
+     "FH-09"
+    ],
+    "hits": [
+     "exit_side",
+     "ExitLegsResult",
+     "SL",
+     "tgt",
+     "TGT"
+    ],
+    "n": 87
+   }
+  ]
+ },
+ "LIM": {
+  "file": "orders/order_protocol_limit.py",
+  "lines": 622,
+  "funcs": [
+   {
+    "name": "_exit_side",
+    "a": 135,
+    "b": 137,
+    "full": [
+     "FH-10"
+    ],
+    "overlap": [
+     "FH-10"
+    ],
+    "hits": [],
+    "n": 3
+   },
+   {
+    "name": "LimitTripleProtocol.__init__",
+    "a": 153,
+    "b": 167,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "SL"
+    ],
+    "n": 15
+   },
+   {
+    "name": "LimitTripleProtocol.execute",
+    "a": 171,
+    "b": 248,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "SL",
+     "TGT"
+    ],
+    "n": 78
+   },
+   {
+    "name": "LimitTripleProtocol._circuit_limits",
+    "a": 252,
+    "b": 268,
+    "full": [
+     "FH-12"
+    ],
+    "overlap": [
+     "FH-12"
+    ],
+    "hits": [],
+    "n": 17
+   },
+   {
+    "name": "LimitTripleProtocol.place_exits",
+    "a": 270,
+    "b": 525,
+    "full": [
+     "FH-10"
+    ],
+    "overlap": [
+     "FH-10"
+    ],
+    "hits": [
+     "exit",
+     "exit_price_clamped_to_band",
+     "exit_side",
+     "ExitLegsResult",
+     "protected",
+     "protection",
+     "protective",
+     "protects",
+     "retry",
+     "SL",
+     "TGT"
+    ],
+    "n": 256
+   },
+   {
+    "name": "LimitTripleProtocol.place_exits._partial_sl_only",
+    "a": 433,
+    "b": 446,
+    "full": [
+     "FH-10"
+    ],
+    "overlap": [
+     "FH-10"
+    ],
+    "hits": [
+     "ExitLegsResult",
+     "SL",
+     "TGT"
+    ],
+    "n": 14
+   },
+   {
+    "name": "LimitTripleProtocol.place_tgt_only",
+    "a": 527,
+    "b": 622,
+    "full": [
+     "FH-20"
+    ],
+    "overlap": [
+     "FH-20"
+    ],
+    "hits": [
+     "exit_side",
+     "retry",
+     "SL",
+     "target",
+     "TGT"
+    ],
+    "n": 96
+   }
+  ]
+ },
+ "EE": {
+  "file": "orders/entry_engine.py",
+  "lines": 119,
+  "funcs": [
+   {
+    "name": "EntryResult.__post_init__",
+    "a": 67,
+    "b": 71,
+    "full": [],
+    "overlap": [],
+    "hits": [],
+    "n": 5
+   },
+   {
+    "name": "EntryEngine.execute",
+    "a": 86,
+    "b": 119,
+    "full": [],
+    "overlap": [],
+    "hits": [
+     "Target"
+    ],
+    "n": 34
+   }
+  ]
+ }
+}

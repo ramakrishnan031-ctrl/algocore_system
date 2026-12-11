@@ -149,7 +149,7 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C127 | P5 CHECK B; R6 s.2 | P5-M05 | MISSED adopted | more callers and the shutdown path | DONE — EV-P5 s.10.1 P5-M05 |
 | C128 | R6 s.2 (citation fix) | P5-S105, P5-M05 | E4 citation fix | the check's "OM" for monitor lines means broker/order_monitor.py | DONE — EV-P5 s.0 Abbreviations; s.10.1 P5-S105 and P5-M05 (broker/order_monitor.py in the statement text; Check line verbatim; Resolution line) |
 | C129 | P5 CHECK C; R6 s.2 | L1-046 answer (P5 s.12.1) | CORRECTED answer | unexpected shapes raise outside the try (P5-M03) | DONE — EV-P5 s.12.1 L1-046 (answer completed; check note quoted; Resolution line) |
-| C130 | P5 CHECK C; R6 s.2 | L1-016, L1-034, L1-088, R-19, R-10 | E4 (precision notes accepted) | carried in the dispositions (EV-HO) | PENDING |
+| C130 | P5 CHECK C; R6 s.2 | L1-016, L1-034, L1-088, R-19, R-10 | E4 (precision notes accepted) | carried in the dispositions (EV-HO) | DONE: EV-HO s.2 (L1-016, L1-034, L1-088), s.4 (R-19, R-10), P5 entries, disposition "precision note accepted at E4 (Round 6 record, section 2 ...; ledger row C130)" |
 | C131 | R6 s.4 (H5-4) | P5-S091 | E4-added correction | scripts/backfill_closure_source_w8.py is "A12's" | DONE — EV-P5 s.7 P5-S091 |
 | C132 | P6 CHECK A; R6 s.3 | P6-S042 | CORRECTED | fetch_all SS L576-586 | DONE — EV-P6 s.3.2 P6-S042 |
 | C133 | P6 CHECK A; R6 s.3 | P6-S048 | CORRECTED | _parse_ts can raise (OverflowError) | DONE — EV-P6 s.3.2 P6-S048 |

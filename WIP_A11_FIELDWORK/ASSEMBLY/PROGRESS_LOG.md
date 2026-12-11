@@ -13,3 +13,4 @@
 12-Dec-2026 02:03 IST assembler EV-P7 done (133 draft statements carried, 51 corrected: 39 at check, 12 at E4 only; 2 added at check, total 135; P-1 to P-8 applied; ledger rows C150-C204 DONE; notes N-17 to N-22)
 12-Dec-2026 02:09 IST assembler inventory done (EV-INV: 9 A11 paths, 38 FH rows, 98 other files, 140 functions all covered, 38 FH rows all cited)
 12-Dec-2026 02:18 IST assembler EV-HO builder (tools/build_ho.py; first run: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4; 200 part entries placed, none missing) done
+12-Dec-2026 02:19 IST assembler handoffs done (EV-HO: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4 (a), each once, plus the 4 L4 (b) entries copied apart; 200 part entries placed; check rows found for every entry; D-52 D2/D3 quote verified against the register; ledger row C130 DONE)

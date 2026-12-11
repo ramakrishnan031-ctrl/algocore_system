@@ -173,13 +173,13 @@ def section_of(lines, i):
 
 
 MARK_RES = [
-    r"Fields corrected at check: [^;)]*",
+    r"Fields corrected at check: P\d CHECK section C, (?:C\.3 \(\d\)|L1-\d{3}|L2-\d\d|R-\d\d)",
     r"Answer corrected at check: P\d CHECK section C, (?:L1-\d{3}|L2-\d\d|R-\d\d)",
-    r"(?<!Fields )(?<!Answer )corrected at check: P\d CHECK [^;()]*(?:\([^()]*\))?[^;()]*",
-    r"corrected at E4: [^;()]*(?:\([^()]*\))?[^;()]*",
-    r"reworded at E4: [^;()]*",
-    r"added at check[,:] [^;()]*",
-    r"Owner text restored as ledger Revision 3 gives it: .*?section 8",
+    r"(?<!Fields )(?<!Answer )corrected at check: P\d CHECK A, P\d-[SM]\d{2,3}",
+    r"corrected at E4: Round \d record, section \d+(?:, (?:P-\d|H5-\d|citation fix|S\d{3} and S\d{3}))?(?: \(F-\d\))?",
+    r"reworded at E4: Round \d record, section \d+(?:, inherited items)?",
+    r"added at check, Round \d record, section \d+",
+    r"Owner text restored as ledger Revision 3 gives it: P2 CHECK section C, C\.3 \(3\); Round 2 record, section 8",
 ]
 
 
@@ -362,15 +362,18 @@ def labels_for(sids, holder):
     return [l for l in order if l in labs], ids
 
 
-def disposition(item, e, kind):
+def disposition(item, e, kind, unk=False):
     labs, ids = labels_for(e["sids"], e["holder"])
-    corr_cited = [s for s in ids if s in CORR]
+    corr_cited = []
+    for s_ in ids:
+        if s_ in CORR and s_ not in corr_cited:
+            corr_cited.append(s_)
     t = e["text"]
     if kind == "M2":
         d = "pointer to " + (", ".join(e["sids"]) if e["sids"] else "(no statement)")
         if labs:
             d += " (labels of the statements: %s)" % ", ".join(labs)
-    elif re.search(r"stays? UNKNOWN|remains UNKNOWN|record stays UNKNOWN", t):
+    elif unk or re.search(r"stays? UNKNOWN|remains UNKNOWN|record stays UNKNOWN", t):
         d = "stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: %s)" % (
             ", ".join(labs) or "none")
     else:
@@ -391,6 +394,16 @@ def disposition(item, e, kind):
     return d + ("; " + "; ".join(extra) if extra else "")
 
 
+def is_unk(block, kind):
+    if kind == "M1":
+        return block[0].split("]", 1)[1].strip().startswith("UNKNOWN")
+    for x in block:
+        st = x.strip()
+        if st.startswith("Classification: UNKNOWN") or st.startswith("Status: UNKNOWN"):
+            return True
+    return False
+
+
 def parts_l(block):
     q = [x for x in block if "A11 receiving-side question [" in x]
     if not q:
@@ -403,7 +416,7 @@ REPORT = []
 used = set()
 
 
-def emit_parts(item, ledger_parts, kind, out):
+def emit_parts(item, ledger_parts, kind, out, unk=False):
     ents = ENTRIES.get(item, [])
     found_parts = [e["part"] for e in ents]
     order = ledger_parts + [p for p in found_parts if p not in ledger_parts]
@@ -425,7 +438,7 @@ def emit_parts(item, ledger_parts, kind, out):
             out.append("- %s%s: %s. Statements holding the A11 side: %s." % (
                 p, note, where, ", ".join(([e["holder"]] if e["holder"] else []) + e["sids"]) or "none cited"))
             out.append("  Check (%s CHECK section C): %s" % (p, check_text(p, item)))
-            out.append("  A11-side disposition: %s." % disposition(item, e, kind))
+            out.append("  A11-side disposition: %s." % disposition(item, e, kind, unk))
 
 
 out = []
@@ -440,7 +453,7 @@ for iid, ln, blk in L1:
     out.append("- Ledger: Revision 3 L%d (table L1). Original topic and ID: %s." % (ln, blk[0].split("  ", 1)[1].split(" — ")[0].strip()))
     for x in blk[1:]:
         out.append("- " + x.strip())
-    emit_parts(iid, parts_l(blk), "L1", out)
+    emit_parts(iid, parts_l(blk), "L1", out, is_unk(blk, "L1"))
     out.append("")
 COUNT["L1"] = len(L1)
 # 3. L2
@@ -455,7 +468,7 @@ for iid, ln, blk in L2:
     out.append("- Ledger: Revision 3 L%d (table L2). Original topic and ID: %s." % (ln, blk[0].split("  ", 1)[1].split(" — ")[0].strip()))
     for x in blk[1:]:
         out.append("- " + x.strip())
-    emit_parts(iid, parts_l(blk), "L2", out)
+    emit_parts(iid, parts_l(blk), "L2", out, is_unk(blk, "L2"))
     out.append("")
 COUNT["L2"] = len(L2)
 # 4. M1
@@ -479,7 +492,7 @@ for iid, ln, blk in M1:
     prim, extra_p, extra_txt = M1_PARTS[iid]
     lp = [prim] + [p for p in extra_p if p != prim]
     out.append("- Plan annex 3: %s%s." % (prim, " (%s)" % extra_txt if extra_txt else ""))
-    emit_parts(iid, lp, "M1", out)
+    emit_parts(iid, lp, "M1", out, is_unk(blk, "M1"))
     out.append("")
 COUNT["M1"] = len(M1)
 # 5. M2
@@ -542,7 +555,7 @@ def oir_sites(oid):
             if excl:
                 continue
             if rx.search(x):
-                where = cur or (("entry %s" % curent) if curent else None) or "text"
+                where = cur or (("(entry %s)" % curent) if curent else None) or "(in the section's text)"
                 sites.append("EV-%s s.%s %s" % (p, section_of(lines, i), where))
     seen = []
     for s in sites:
@@ -558,8 +571,8 @@ for iid, ln, blk in L4:
     for x in blk[1:]:
         out.append("- " + x.strip())
     sites = oir_sites(iid)
-    out.append("- A11 side: %s." % ("; ".join(sites) if sites else "no part cites this entry ID; the related record's "
-                                                                      "A11 side is at its own item in sections 2 to 4"))
+    out.append("- A11 side: %s." % ("; ".join(sites) if sites else "no part cites this entry ID (the A11 side of a related "
+                                                                      "item or record, if any, is under that item in sections 2 to 4)"))
     out.append("")
 COUNT["L4"] = len(L4)
 out.append("### Entries of L4 (b), outside the 25 (copied as the ledger gives them, L%d-L%d)" % (s_l4b + 1, s_6 - 2))
@@ -587,6 +600,19 @@ for item, es in ENTRIES.items():
         if (item, e["part"], e["line"]) not in used:
             REPORT.append("evidence entry not placed: %s in EV-%s L%d" % (item, e["part"], e["line"]))
 
+conv = []
+for p in FILES:
+    a, b, lines = CHK_GENERAL[p]
+    conv.append("- %s CHECK section C (%s, L%d-L%d), its text other than the table rows:" % (
+        p, CHECKS[p].replace(BASE + "/", ""), a, a + len(lines) - 1))
+    conv.append("")
+    for x in lines[1:]:
+        if x.startswith("|") or not x.strip():
+            continue
+        conv.append("  > " + x.rstrip())
+    conv.append("")
+with open(BASE + "/ASSEMBLY/tools/blocks/ho_conv_h.md", "w", encoding="utf-8") as f:
+    f.write("\n".join(conv) + "\n")
 with open(OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(out) + "\n")
 print("COUNTS", COUNT)
@@ -596,4 +622,14 @@ print("REPORT", len(REPORT))
 for r in REPORT:
     print("  ", r)
 nochk = [l for l in out if "NO CHECK ROW FOUND" in l]
+import os
+HEAD = BASE + "/ASSEMBLY/tools/blocks/ho_head.md"
+if os.path.exists(HEAD) and "--write" in sys.argv:
+    head = open(HEAD, encoding="utf-8").read()
+    convh = open(BASE + "/ASSEMBLY/tools/blocks/ho_conv_h.md", encoding="utf-8").read()
+    body = open(OUT, encoding="utf-8").read()
+    doc = head.replace("@@CONV_H@@\n", convh) + "\n" + body
+    with open(EV + "A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md", "w", encoding="utf-8") as f:
+        f.write(doc)
+    print("WROTE EV-HO", doc.count("\n"), "lines")
 print("NOCHECK", len(nochk))

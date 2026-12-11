@@ -431,7 +431,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P5 (primary).
 - P5: EV-P5 s.12.1 (L1575). Statements holding the A11 side: P5-S114, P5-S115, P5-S116.
   Check (P5 CHECK section C): row "L1-032" (check L169): Verdict: CONFIRMED; Note: P5-S114 to P5-S116 confirmed; UNKNOWN kept (A19, A03).
-  A11-side disposition: answered (labels of the statements cited: FACT, HISTORICAL).
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT, HISTORICAL).
 
 ### L1-033  A04 OA-12 — The same "SL" limit is rounded past the trigger by `place_order` but to the nearest tick by `modify_order`
 
@@ -522,7 +522,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P5 (primary).
 - P5: EV-P5 s.12.1 (L1625). Statements holding the A11 side: P5-S065, P5-S066, P5-S047, P5-S079.
   Check (P5 CHECK section C): row "L1-039" (check L173): Verdict: CONFIRMED; Note: CGM L696-701, L449-451, L268-269. Broker-side UNKNOWN kept.
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); cited statements corrected at check or at E4: P5-S079.
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT, INTERPRETATION); cited statements corrected at check or at E4: P5-S079.
 
 ### L1-040  A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer…
 
@@ -551,7 +551,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P5 (primary).
 - P5: EV-P5 s.12.1 (L1645). Statements holding the A11 side: P5-S048, P5-S049, P5-S058, P5-S053, P5-S072.
   Check (P5 CHECK section C): row "L1-041" (check L175): Verdict: CONFIRMED; Note: CGM L453-482.
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION).
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT, INTERPRETATION).
 
 ### L1-042  A04 RD-22 — `get_holdings`: translation and the carried-holdings design
 
@@ -742,7 +742,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P5 (primary).
 - P5: EV-P5 s.12.1 (L1712). Statements holding the A11 side: P5-S065, P5-S066, P5-S067, P5-S068.
   Check (P5 CHECK section C): row "L1-055" (check L181): Verdict: CONFIRMED; Note: CGM L567-593, L692-712; SS L2459-2465.
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION).
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT, INTERPRETATION).
 
 ### L1-056  A04 CG-26 — The other "slippage" settings are not this part's modules'
 
@@ -979,7 +979,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P4 (primary).
 - P4: EV-P4 s.12.1 (L1590). Statements holding the A11 side: P4-S024.
   Check (P4 CHECK section C): general verdict (section 1, item (h)); no item-specific qualification
-  A11-side disposition: answered (labels of the statements cited: FACT).
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT).
 
 ### L1-074  A08 FC-06 — Partial and empty results are stored like complete ones: `warm` stores whatever non-empty subset of the intervals came back, and an empty zone set, returning `True`; whe…
 
@@ -1206,7 +1206,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P2 (primary).
 - P2: EV-P2 s.11.1 (L1629). Statements holding the A11 side: P2-S034, P2-S035, P2-S038, P2-S039, P2-S127, P2-S153.
   Check (P2 CHECK section C): row "L1-090 A09 GA-02" (check L331): Rev 2 (draft): L709 (L697); ID, topic: exists, A09; Owner / classification / status / treatment against Revision 2: owner unchanged; classification, status and treatment NOT Revision 2's: C.3 (1); A11-side facts: statements and section A verdicts: P2-S034, P2-S035, P2-S038, P2-S039, P2-S127, P2-S153: CONFIRMED
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); answer text or fields changed: Fields corrected at check: P2 CHECK section C, C.3 (1; corrected at E4: Round 2 record, section 8: ledger Revision 3's values, the same as Revision 2's, in place of the draft's Revision 1 shifted fields. Draft wording of the three fields: Classification: "FACT (re-read): today's figure sums `gross_pnl` of the strategy's CLOSED and CLOSED_MANUAL rows whose `updated_at` text starts with today's IST date.
+  A11-side disposition: stays UNKNOWN (the record keeps its classification; A11-side facts at the statements listed, labels: FACT, INTERPRETATION); answer text or fields changed: Fields corrected at check: P2 CHECK section C, C.3 (1); corrected at E4: Round 2 record, section 8.
 
 ### L1-091  A10 AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's unwired d…
 
@@ -1235,7 +1235,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P1 (primary), P4 (added side).
 - P1: EV-P1 s.10.1 (L1665). Statements holding the A11 side: P1-S144, P1-S108, P1-S110, P1-S104, P1-S105, P1-S106, P1-S107, P1-S055, P1-S012, P1-S042, P1-S088, P1-S103 to P1-S110.
   Check (P1 CHECK section C): row "L1-092 A10 AS-09" (check L260): ID exists, topic: Yes: A10 AUDIT L1289, Owner L1301; AFR L1872; A10; Owner: as Rev2; Classification: as Rev2 (= AFR L1872); Status: as Rev2, "OPEN QUESTION"; Treatment: as Rev2, batch 6 item 3, OIR A10-30; A11-side facts in the draft: P1-S144: facts right; its KNOWN DEFECT wording and the TypeError-as-FACT corrected (P1-S055).
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); answer text or fields changed: corrected at check: P1 CHECK A, P1-S144; cited statements corrected at check or at E4: P1-S144, P1-S108, P1-S055, P1-S108.
+  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); answer text or fields changed: corrected at check: P1 CHECK A, P1-S144; cited statements corrected at check or at E4: P1-S144, P1-S108, P1-S055.
 - P4: EV-P4 s.12.2 (L1682). Statements holding the A11 side: P4-S120, P4-S122, P4-S125.
   Check (P4 CHECK section C): general verdict (section 1, item (h)); no item-specific qualification
   A11-side disposition: answered (labels of the statements cited: FACT).
@@ -1332,7 +1332,7 @@ Ledger Revision 3, section 2 (table L1, from L89); one entry per item, in ledger
 - A11 parts: P1 (primary), P2 (added side).
 - P1: EV-P1 s.10.1 (L1824). Statements holding the A11 side: P1-S151, P1-S072, P1-S131, P1-S075, P1-S073, P1-S077, P1-S082, P1-S092, P1-S097, P1-S041, P1-S043, P1-S033, P1-S114, P1-S071, P1-S083, P1-S081, P1-S049, P1-S125, P1-S071 to P1-S077, P1-S081 to P1-S083.
   Check (P1 CHECK section C): row "L1-099 A10 AL-20" (check L265): ID exists, topic: Yes: A10 AUDIT L1829 (MATCH row); A10; Owner: as Rev2; Classification: MATCH, as Rev2; Status: n/a (MATCH); Treatment: n/a (MATCH); A11-side facts in the draft: P1-S151 right.
-  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); cited statements corrected at check or at E4: P1-S131, P1-S097, P1-S081, P1-S074, P1-S081.
+  A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); cited statements corrected at check or at E4: P1-S131, P1-S097, P1-S081, P1-S074.
 - P2: EV-P2 s.11.2 (L1688). Statements holding the A11 side: P2-S060 to P2-S062, P2-S067, P2-S073, P2-S102, P2-S117, P2-S195, P2-S202 to P2-S204.
   Check (P2 CHECK section C): row "L1-099 A10 AL-20 [P1, P2]" (check L343): Rev 2 (draft): L772 (L760); ID, topic: exists, A10; Owner / classification / status / treatment against Revision 2: unchanged (MATCH; n/a; n/a); A11-side facts: statements and section A verdicts: P2-S061, P2-S062, P2-S067, P2-S073, P2-S102, P2-S117, P2-S195, P2-S202, P2-S204: CONFIRMED; P2-S060 and P2-S203 CORRECTED (price_math L321 is blank; the contract is at L326 and L333)
   A11-side disposition: answered (labels of the statements cited: FACT, INTERPRETATION); cited statements corrected at check or at E4: P2-S060, P2-S203.
@@ -2197,7 +2197,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: H-05 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: A11 (the GTT flows, and whether the fresh-placement path can create a second ACTIVE row); A03 (the DDL).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-17 (OIR L976) — H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schema comments
 
@@ -2205,7 +2205,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: H-06, H-07, H-08, H-10 (A11 owner row)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: H-06: A12 (writer and meaning); A15 (dashboard mapping); A03 (comment and no CHECK); H-07: A12; A03 (comment, no CHECK); part Q (replacement); H-08: …
 - Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-22 (OIR L1051) — P-01 (STUDY question 9, part 2): The completion record when the first write failed
 
@@ -2213,7 +2213,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: P-01 (A11 owner row)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`Shad…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-30 (OIR L1171) — R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check the current status
 
@@ -2221,7 +2221,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: R-02 (A11 owner row)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: R-02: A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-31 (OIR L1186) — R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not protect a filled order
 
@@ -2229,7 +2229,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: R-03 (A11 owner row)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: R-03: A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-33 (OIR L1216) — P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The executed, settled and open trade sets
 
@@ -2237,7 +2237,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: P-17, P-19, P-16, P-24, P-36 (related record R-list)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: P-17: A03; A09; P-19: A03; A09; P-16: A03; A09; P-24: A03; A09; P-36: A03; A10, A11.
 - Status: History: OPEN QUESTION for (b), for (c) and for (d) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in th…
-- A11 side: EV-P2 s.11.3 entry R-28.
+- A11 side: EV-P2 s.11.3 (entry R-28).
 
 ### A03-34 (OIR L1231) — P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finished, and which as still open
 
@@ -2245,7 +2245,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: P-06, R-09 (related record R-list), P-36 (related record R-list)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: P-06: A03 (the SQL sets); A12 (EOD and MIS cancel flows); A04 and A10 (order monitor and placer, the stored vocabulary); R-09: A12, A11, A13, A10 (th…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: EV-P2 s.11.3 entry R-28.
+- A11 side: EV-P2 s.11.3 (entry R-28).
 
 ### A03-36 (OIR L1261) — H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table
 
@@ -2253,7 +2253,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: H-16, Q-22 (related record R-list)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: H-16: A07 and A05 (wiring); part Q (the uncalled methods, point 49); A03 (table); Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation reade…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-37 (OIR L1276) — Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing calls
 
@@ -2261,7 +2261,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: Q-22 (related record R-list), P-21
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader); P-21: A03.
 - Status: History: OPEN QUESTION for (a) and for (b) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-ba…
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A03-38 (OIR L1291) — Q-04 (STUDY question 18): Slippage-recording failures that leave no trace
 
@@ -2269,7 +2269,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: Q-04 (A11 owner row)
 - Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-04: A03 (the store method); A11 (the recorder's use of the result).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A04-17 (OIR L1787) — OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS auto-square-off only, or every MARKET order
 
@@ -2277,7 +2277,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: OA-16 (related record R-list), OA-15
 - Owner field: Rama answers; Claude records. Topic: A04 (the chokepoint's default; the call); A10, A11, A12, A13 (each caller's order type and fallback); A17 (the installed packages).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: EV-P2 s.11.3 entry R-09.
+- A11 side: EV-P2 s.11.3 (entry R-09).
 
 ### A04-19 (OIR L1817) — RD-07 (STUDY question 15): Non-final broker statuses and the open-order list
 
@@ -2285,7 +2285,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: RD-07 (related record R-list)
 - Owner field: Rama answers; Claude records. Topic: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions.
 - Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A04-20 (OIR L1832) — RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape
 
@@ -2293,7 +2293,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: RD-05 (related record R-list), RD-06
 - Owner field: Rama answers; Claude records. Topic: A04 (part RD); A01, A09, A11, A12, A13 and part PR for the consumers' decisions.
 - Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A04-26 (OIR L1922) — OA-22 (STUDY question 34): Trailing a cover order's stop through the smart target manager in Live
 
@@ -2301,7 +2301,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: OA-22 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: A04 (the methods); A10 (cover-order activation; question 28); A11 (the trail).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-02 (OIR L2179) — IN-09, part a (STUDY question 26): One rule for a symbol missing from the instrument cache
 
@@ -2309,7 +2309,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: IN-09 (related record R-list)
 - Owner field: Rama answers; Claude records. Topic: A05 (the cache contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 15-Nov-2026). Treatment: AGREED in part (15-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-12 (OIR L2329) — LF-12 (STUDY question 4, part a): LTP mode only
 
@@ -2317,7 +2317,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: LF-12 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A05-13 (OIR L2344) — LF-12 (STUDY question 4, part b): Which time a tick belongs to
 
@@ -2325,7 +2325,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: LF-12 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A05-14 (OIR L2359) — LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to come from
 
@@ -2333,7 +2333,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: LF-12 (A11 owner row), CA-01 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-20 (OIR L2449) — CA-01 (STUDY question 9): A live candle's volume
 
@@ -2341,7 +2341,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: CA-01 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: CA-01: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-21 (OIR L2464) — CA-05 (STUDY question 10, limits part): How long synthetic candles continue
 
@@ -2349,7 +2349,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: CA-05 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: CA-05: A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-22 (OIR L2479) — CA-11 (STUDY question 11, gap-filling part): The minutes lost during a reconnect
 
@@ -2357,7 +2357,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: CA-11 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: CA-11: A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda).
 - Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A05-55 (OIR L2944) — XC-06 (STUDY question 39, part a): The shadow engine in the Live system
 
@@ -2365,7 +2365,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: XC-06 (A11 owner row)
 - Owner field: Rama answers; Claude records. Topic: XC-06: A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candl…
 - Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
-- A11 side: EV-P3 s.10.6 text.
+- A11 side: EV-P3 s.10.6 (in the section's text).
 
 ### A06-08 (OIR L3120) — STUDY section 17, point 1: The A06-to-A07 hand-over line
 
@@ -2373,7 +2373,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: —
 - Owner field: Rama decides; Claude records. Topic: A06 and A07 (the boundary). The calls before the screening call keep their owners: A07 (the strategy-control logic of `strategy_will_trade(...)`), A01 (the strate…
 - Status: Decision: AGREED (20-Nov-2026, D-38: reading (b); Rama had answered OPEN on 19-Nov-2026). New-system input: AGREED in part (19-Nov-2026: ChatGPT's suggestion, accepted b…
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### A08-22 (OIR L4617) — RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up or anywhere in the upper 60 %
 
@@ -2389,7 +2389,7 @@ Ledger Revision 3, section 5 (table L4 (a), from L961), copied unchanged; each e
 - Related: XW-18 (A11 owner row), FC-11 (A11 owner row), Q-25
 - Owner field: Rama answers; Claude records. Topic: A08 (part XW's question, with part FC's FC-R1); A11's structure exit at the interface only.
 - Status: History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026, both parts). Not a V2 design decision.
-- A11 side: no part cites this entry ID; the related record's A11 side is at its own item in sections 2 to 4.
+- A11 side: no part cites this entry ID (the A11 side of a related item or record, if any, is under that item in sections 2 to 4).
 
 ### Entries of L4 (b), outside the 25 (copied as the ledger gives them, L1088-L1099)
 

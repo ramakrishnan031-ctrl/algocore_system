@@ -10,7 +10,7 @@
 
 ## A. Verdict table (statement | verdict | note)
 
-STATUS: IN PROGRESS (continues at P7-S064)
+STATUS: IN PROGRESS (continues at P7-S065)
 
 Legacy paths below are relative to the clone at 970aabf; abbreviations as BRIEF_P7 (OP, OM, FEE, LIM, CO, STM, BEM, SBM, SEM,
 TRM, SR, ST, CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL), and PM orders/price_math.py, LF data/live_feed.py, KS
@@ -82,6 +82,7 @@ statement; corrected rows are named by row number.
 | P7-S061 | CORRECTED | Line fix: the TGT retry reads `entry_actual_price` at OP L2706, not L2705 (L2705 sets `exit_side`). Omission: CGM's GTT close also reads `trades.entry_actual_price` for P&L (CGM L558-560, used at L567-593). The rest is right: OP L2323; OP L2874 and L3561/L3567 (event average price held in memory). |
 | P7-S062 | CONFIRMED | No runtime record is in scope. |
 | P7-S063 | CORRECTED | The label is right: no KNOWN DEFECT. The reachability reason is incomplete. Under the A01_AUDIT section 1.6 rule (L45-L50), the case of P7-S056 (a DELIVERY trade closed by an OP day-leg fill) does not need an emergency exit. It also arises when A12's recovery adoption flags a DELIVERY trade (ORC L4461) and the TGT retry places a day TGT with protocol LIMIT_TRIPLE (OP L2786-2794; FEE L213-236 has no DELIVERY gate; P7-S056 correction), or from a rehydrated row (OP L803-832). With `delivery_enabled: true` committed (SYS L155), (c) is conditional on those routes rather than failing. (b) and (d) for the capital consequence are A09's (pointer), so the label is still withheld. |
+| P7-S064 | CORRECTED | Table, 25 rows. Row 4 (exclusive claim): "its other readers are A01's and A09's (main.py L2695-2698, L3458-3464)" omits two readers. main.py L2406 passes `delivery_enabled` to the broker adapter as the master delivery lock, A04's; its comment (main.py L2405) says it "refuses real CNC orders/GTTs when false". main.py L3190-3215 reads it for the boot alert. CG L76 stores it and nothing in orders/cnc_gtt.py reads `_delivery_enabled` again, as written. Rows 1-3 and 5-25 are right. Re-proved: main.py L3021, L3029-3031, L3084, L3150-3153, L3829-3830, L2979, L2986-2987, L3426-3427, L2945, L2954-2956, L3097, L2349, L3072; CG L74-76, L117-118; SEM L125-134, L287, L438, L526-528; CL L346, L350-351, L357-380, L1008, L1035, L1061-1066, L1139-1150, L1588-1607, L1687-1701, L1937-1961, L2027-2029, L2037; PM L124, L145-152, L205-212, L244-251; OP L571, L593, L624, L887, L1590-1606, L1746-1750, L2178, L2190-2192, L2204-2208 (STM registration only for CO_PLUS_TGT), L2230-2231, L2720-2721, L2757, L2877-2878, L3570-3571, L3664, L3905, L3964, L4153-4178; TRM L61-64, L78-81, L244-246; STM L97-98, L107, L110, L274-275, L505-527; ST L129-131; SR L76-80, L104-109; ops_dashboard/backend/services/capacity.py L127, L304; ORC L335, L663, L1524; strategies/schema.py L95, L99-101, L105-108, L229-242; BEM L18-19, L52-54, L248; SYS L155, L157-162, L204-206, L469, L474, L487-490, L504-506, L634-639, L642-646, L712-718. The 16 files in config/strategies/ all carry `tgt_risk_reward: 1.5`. `smart_tgt_enabled` is true in 13 and false in the three positional files. Trail values are 0.005 and 0.003 in all 16. None sets a `trailing_sl_*` field. `smart_tgt_enabled` and the two trail fields have no non-test reader outside strategies/schema.py (one docstring mention, CG L11). |
 
 ## B. MISSED items
 

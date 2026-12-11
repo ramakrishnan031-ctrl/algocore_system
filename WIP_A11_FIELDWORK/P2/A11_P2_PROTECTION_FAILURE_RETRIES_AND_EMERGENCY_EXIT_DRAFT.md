@@ -232,7 +232,143 @@ STATUS: DONE (11-Dec-2026). Statements P2-S001 to P2-S046. File: TRM, 394 lines,
   AUDIT.
 
 ## 2. The TGT-only re-placement chain
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S047 to P2-S075. Code: OP.retry_tgt_for_trade OP L2660-2823 (FH-18);
+FEE.place_deferred_tgt_only FEE L213-236 (FH-19); LIM.place_tgt_only LIM L527-622 (FH-20); LIM.TgtOnlyResult LIM
+L113-133 (FH-11, P2 side); LIM._circuit_limits LIM L252-268 at its caller LIM L557 (FH-12, P2 side); FH-36 cited only
+at LIM L560 and OP L2715/L2720. Leads: A10 P5-S008, P5-S009 (pointer table).
+
+### 2.1 Callers and the fresh re-read (OP.retry_tgt_for_trade, FH-18)
+- P2-S047 [FACT] OP.retry_tgt_for_trade(trade_id) -> str (OP L2660-2823). Its non-test callers are the TGT-retry
+  manager (TRM L313, section 1) and the exit-retry path inside _retry_limit_triple_exits (OP L3541, section 3) (git
+  grep of the non-test code). Its docstring lists six return strings: "placed", "skipped_closed", "skipped_no_sl",
+  "skipped_has_tgt", "skipped_unplaceable" and "failed" (OP L2670-2676). (lead: A10 P5-S008)
+- P2-S048 [FACT] It re-reads the trade through store = self._om._store (OP L2678) with get_trade_for_tgt_retry
+  (OP L2679): SELECT trade_id, signal_id, symbol, direction, qty_filled, entry_actual_price, sl_initial, tgt_initial,
+  status, needs_tgt_retry, tgt_retry_count, tgt_risk_reward_applied and o.product FROM trades t LEFT JOIN orders o ON
+  o.trade_id = t.trade_id AND o.leg = 'ENTRY' WHERE t.trade_id = ?, read with fetch_one (SS L1701-1729). The method
+  does not use needs_tgt_retry or tgt_retry_count (OP L2680-2823).
+- P2-S049 [FACT] Its guards, in order: (1) no row, or status not OPEN or PARTIAL: "skipped_closed" (OP L2680-2681);
+  (2) qty = int(qty_filled or 0) <= 0: "skipped_closed" (L2683-2685); (3) store.get_sl_order_for_trade(trade_id) is
+  None: WARNING "order_placer.tgt_retry_skipped_no_sl" and "skipped_no_sl" (L2690-2695); (4) any orders row with leg
+  "TGT" whose status is not in _TERMINAL_ORDER_STATUSES: "skipped_has_tgt" (L2698-2700).
+- P2-S050 [FACT] "SL standing" is read from the local orders table only: get_sl_order_for_trade returns the newest row
+  (ORDER BY placed_at DESC LIMIT 1) WHERE leg = 'SL' AND status NOT IN ('CANCELLED', 'COMPLETE', 'FAILED', 'EXPIRED',
+  'REJECTED') (SS L1750-1770). The guard makes no broker read (order history, positions or GTT), and it does not compare
+  the SL row's quantity or trigger with the trade; it tests only "is None" (OP L2690).
+- P2-S051 [FACT] The TGT guard reads every orders row of the trade (SS L1731-1748) and compares status with
+  _TERMINAL_ORDER_STATUSES = {"COMPLETE", "CANCELLED", "FAILED", "EXPIRED", "REJECTED"} (OP L435-437; FH-35). The SL
+  lookup's SQL set (SS L1764-1765) holds the same five values. Every other status value counts as live, including
+  'PENDING', the status that insert_orders_atomic writes (OM L377).
+- P2-S052 [FACT] The method makes no kill-switch check, no market-hours check and no check of the trade's order protocol
+  (OP L2678-2823). It holds no lock across its guards and the placement; the only lock it takes is _fill_map_lock for the
+  fill-map write (OP L2785).
+
+### 2.2 Side, intent and price (A09's values: call site, inputs, value, use only; FH-36 cited)
+- P2-S053 [FACT] direction = trades.direction or "LONG" (OP L2703); entry_side "BUY" for LONG, else "SELL"; exit_side
+  the other side (L2704-2705); entry_price = float(entry_actual_price or 0.0) and sl_price = float(sl_initial or 0.0)
+  (L2706-2707); product = the ENTRY row's product or "" (L2708); intent = _PRODUCT_TO_INTENT.get(product, "INTRADAY")
+  (L2709), the map being {"MIS": "INTRADAY", "CO": "COVER_ORDER", "CNC": "DELIVERY", "NRML": "DELIVERY"}
+  (core/constants.py L5-10, imported at OP L430). A missing or unknown product gives "INTRADAY".
+- P2-S054 [FACT] (FH-36, cited only: OP L2715 and L2720; A09's formula not re-audited; lead: A10 AL-20, A10 STUDY
+  5.9) When entry_price > 0 and sl_price > 0: tgt_price = calc_tgt_price(direction, entry_price, sl_price,
+  rr_ratio=self._resolve_fill_rr(trade["tgt_risk_reward_applied"], trade_id, symbol)) (OP L2713-2722).
+  _resolve_fill_rr (OP L4153-4178) returns the stored ratio when it is above 0, otherwise logs WARNING
+  "order_placer.rr_fallback_to_default" and returns self._rr_ratio (L4166-4178), whose constructor default is 2.0
+  (OP L571, L616); main.py passes no rr_ratio (main.py L3061-3087). The returned tgt_price is used as it comes: when it
+  is 0 or less, or when entry_price or sl_price is 0 or less, the stored tgt_initial is used (OP L2723-2724); when that
+  is also 0 or less the method returns "skipped_unplaceable" with no broker call (L2733-2734).
+- P2-S055 [FACT] OP's comment records that the earlier per-caller wrong-side clause and the place-then-cancel re-check
+  were removed because the wrong-side invariant "is now enforced inside the placeability gate (clamp_exit_into_band) at
+  the single chokepoint" (OP L2726-2732). OP itself tests only tgt_price > 0 before the call (L2733).
+
+### 2.3 FEE and LIM (FH-19, FH-20, FH-11 and FH-12, P2 side)
+- P2-S056 [FACT] OP calls self._engine.place_deferred_tgt_only(symbol, entry_side, qty, tgt_price, intent, trade_id,
+  tag=trade_id, entry_fill=entry_price) (OP L2736-2740); self._engine is the entry engine given to the constructor (OP
+  L604), the FullEntryEngine built at main.py L3040 and passed at main.py L3062.
+- P2-S057 [FACT] FEE.place_deferred_tgt_only (FEE L213-236) passes every argument to self._limit.place_tgt_only and
+  returns its result (FEE L232-236); self._limit is the LimitTripleProtocol given at construction (FEE L65; built at
+  main.py L3018-3022 with adapter=broker_adapter). It has no protocol test: every TGT retry goes to LIM whatever the
+  trade's protocol; its docstring says "CO_PLUS_TGT is out of scope" (FEE L228-230).
+- P2-S058 [FACT] LIM.place_tgt_only (LIM L527-622) computes order_tag = truncate_tag_for_broker(tag or trade_id) and
+  exit_side = _exit_side(entry_side) (L549-550), where _exit_side returns "SELL" for "BUY" and "BUY" otherwise (LIM
+  L135-137), then upper_c, lower_c = self._circuit_limits(symbol) (L557).
+- P2-S059 [FACT] (FH-12, P2 side: caller LIM L557) _circuit_limits (LIM L252-268) calls self._adapter.get_quote([symbol]),
+  takes quotes.get(symbol), and returns (upper_circuit, lower_circuit) read with getattr and a None default (L255-261);
+  any exception is logged at DEBUG "limit_triple.circuit_limits_fetch_failed" and (None, None) is returned, as it is when
+  no quote comes back (L262-268).
+- P2-S060 [FACT] (FH-36, cited only: LIM L560) Only when upper_c or lower_c is truthy (LIM L559) does LIM call
+  clamp_exit_into_band(tgt_price, leg="TGT", direction=entry_side, entry_fill=entry_fill, upper_circuit=upper_c,
+  lower_circuit=lower_c) (L560-563). The helper accepts "BUY" or "SELL" as direction (orders/price_math.py L321;
+  _is_long accepts "LONG" or "BUY", orders/price_math.py L79-81). Use of the result: placeable False gives WARNING
+  "limit_triple.tgt_retry_unplaceable_wrong_side" and TgtOnlyResult(placed=False, clamped=True, unplaceable=True) with
+  no broker call (LIM L564-575); otherwise tgt_price = res.price and clamped = res.was_clamped (L576-577).
+- P2-S061 [FACT] When both circuit values are missing or falsy (for example after a failed quote read, P2-S059),
+  clamp_exit_into_band is not called (LIM L559): this path then makes no band clamp and no wrong-side test against the
+  fill, and the price computed by OP is sent unchanged (L579-588).
+- P2-S062 [INTERPRETATION] So the "single chokepoint" wrong-side test that OP's comment relies on (P2-S055) runs on the
+  TGT-retry path only when the quote returns at least one circuit limit. Whether a quote read failed at runtime is
+  UNKNOWN / NOT ESTABLISHED. Recorded for the AUDIT.
+- P2-S063 [FACT] The broker call is self._adapter.place_order(symbol, side=exit_side, qty, price=tgt_price,
+  order_type="LIMIT", intent, tag=order_tag) (LIM L579-588), with the adapter's default variety "regular" (ZA L504).
+  A BrokerError is logged as WARNING "limit_triple.tgt_retry_place_failed" plus log_exception and gives
+  TgtOnlyResult(placed=False, clamped=clamped) (LIM L589-599); an empty broker_order_id gives WARNING
+  "limit_triple.tgt_retry_empty_broker_id" and placed=False (L601-606); otherwise INFO "limit_triple.tgt_retry_placed"
+  and TgtOnlyResult(placed=True, tgt_broker_order_id, tgt_internal_id=placed.internal_order_id, tgt_price, clamped)
+  (L608-622).
+- P2-S064 [FACT] (FH-11, P2 side) TgtOnlyResult (LIM L113-133) is a frozen dataclass with placed, tgt_broker_order_id
+  (None), tgt_internal_id (None), tgt_price (None), clamped (False) and unplaceable (False). Its docstring and
+  place_tgt_only's say the method never raises (LIM L118, L544).
+- P2-S065 [FACT] Only BrokerError is caught around place_order (LIM L579-589). The adapter documents ValueError for invalid
+  inputs (ZA L540) and acquires the rate limiter in its live path before its own try (ZA L621-622; the try begins at
+  ZA L638); the limiter raises RateLimitAbortedError when the shutdown event is set (broker/rate_limiter.py L236-244),
+  and that class derives from TradingSystemError, not BrokerError (core/exceptions.py L284). Such an exception, or one
+  from _exit_side, truncate_tag_for_broker or clamp_exit_into_band, leaves place_tgt_only and retry_tgt_for_trade (no
+  try around OP L2736) and reaches the caller: the manager's handler (TRM L314-320, "failed") or the exit-retry path
+  (section 3).
+- P2-S066 [FACT] place_tgt_only makes no SL, kill-switch, market-hours or trade-status check (LIM L527-622); its
+  quantity is the one OP passes, trades.qty_filled (OP L2683).
+
+### 2.4 After placement: persistence and fill-map registration in OP
+- P2-S067 [FACT] result.placed False gives "skipped_unplaceable" when result.unplaceable is True, otherwise "failed" (OP
+  L2741-2744). final_tgt = result.tgt_price (L2748).
+- P2-S068 [FACT] If self._product_resolver is None, the placed TGT is cancelled through
+  _cancel_broker_orders([tgt_broker_order_id], reason="tgt_retry_no_product_resolver") and "failed" is returned (OP
+  L2752-2756). main.py passes product_resolver=product_resolver (main.py L3070; built at main.py L2349), so this branch
+  is not taken on the committed wiring.
+- P2-S069 [FACT] resolved_product = self._product_resolver.resolve(intent) (OP L2757) is outside any try.
+  ProductResolver.resolve raises ValueError for an intent outside its valid set and ProductNotSupportedError for an
+  unmapped or empty code (broker/product_resolver.py L95-125). The intents OP can pass are INTRADAY, COVER_ORDER and
+  DELIVERY (P2-S053), each mapped to a non-empty code in the committed product_map (SYS L157-161), so at the committed
+  values the call does not raise.
+- P2-S070 [INTERPRETATION] If resolve did raise, the exception would leave retry_tgt_for_trade after the TGT was placed
+  at the broker and before any orders row or fill-map entry exists (OP L2736-2769); the manager would count "failed"
+  (TRM L314-320) and the next attempt's TGT guard (OP L2698-2700) would not see the first TGT. Not reachable at the
+  committed product_map (P2-S069).
+- P2-S071 [FACT] Persistence: OrderInsertSpec(broker_order_id=result.tgt_broker_order_id, leg="TGT",
+  transaction_type=exit_side, order_type="LIMIT", product=resolved_product, variety="regular", qty_requested=qty,
+  price=final_tgt) (OP L2758-2767), written by self._om.insert_orders_atomic(trade_id, [spec]) (L2769): one INSERT INTO
+  orders with status 'PENDING', qty_filled 0, the price (NULL when not above 0) and placed_at = updated_at = now, in one
+  store transaction (OM L339-391; status literal OM L377). On an exception: log_exception, CRITICAL
+  "order_placer.tgt_retry_persist_failed", _cancel_broker_orders([tgt_broker_order_id], reason="tgt_retry_persist_failed")
+  (section 6) and "failed" (OP L2770-2779).
+- P2-S072 [FACT] Registration: under _fill_map_lock, _fill_map[result.tgt_internal_id] = _FillEntry(trade_id,
+  reservation_id="", symbol, qty, leg=_LEG_TGT, order_protocol="LIMIT_TRIPLE", direction) (OP L2784-2794); then
+  self._order_monitor.track(internal id, broker id, symbol, side=exit_side, qty, expected_price=final_tgt,
+  placed_at=now_ist(), leg="TGT") (L2795-2804). OrderMonitor.track raises ValueError when the internal id is already
+  watched (broker/order_monitor.py L289-292; A04 contract). An exception in this block is logged (log_exception and
+  CRITICAL "order_placer.tgt_retry_track_failed") and the method still returns "placed" (OP L2805-2813); the comment
+  says "the reconciler is the backstop" and "Treat as placed so the flag clears" (L2811-2813).
+- P2-S073 [FACT] Success: INFO "order_placer.tgt_retry_placed" with tgt_price, qty and clamped, and "placed" (OP
+  L2815-2823). retry_tgt_for_trade writes no trades column (no trades UPDATE in OP L2678-2823); the flag is cleared by
+  the manager (TRM L330).
+- P2-S074 [FACT] The fill-map entry of every retried TGT carries order_protocol "LIMIT_TRIPLE" (OP L2792), whatever the
+  trade's protocol; the ENTRY row's product drives only the intent (OP L2708-2709).
+
+### 2.5 What "re-placement" is on this chain (C10)
+- P2-S075 [FACT] (C10) On the TGT-only chain, re-placement is a new TGT LIMIT order at a price recomputed from the stored
+  entry fill, the stored SL and the stored ratio (or tgt_initial), clamped into the current band when the quote gives one
+  (P2-S054, P2-S060). There is no modify or cancel of an existing TGT (a live one gives "skipped_has_tgt") and no change
+  to the SL (OP L2660-2823; LIM L527-622).
 
 ## 3. The exit-retry mechanism (state, registration, tick callback, retry, LTP-validation errors, verification at L3763)
 STATUS: IN PROGRESS

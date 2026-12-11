@@ -195,16 +195,153 @@ STATUS: DONE (164 statements, P1-S001 to P1-S164, each with one verdict)
 
 ## B. MISSED items
 
-STATUS: IN PROGRESS
+Facts inside P1's scope that the draft does not state (or states only in part). Each is proved at the baseline.
+
+- P1-M01 (A1, H30, H31; affects P1-S002, P1-S007, P1-S023, P1-S126). The shutdown publisher of route (c). FACT:
+  `OrderMonitor.cancel_all_entry_orders` (broker/order_monitor.py L530-566) cancels each tracked ENTRY leg (filter
+  L551, `cancel_order` L554) and on success calls `_safe_transition(entry.internal_order_id, "CANCELLED",
+  entry=entry)` (L564), which publishes OrderStatusChanged with `qty_filled=entry.filled_qty` (L1319-1342). main.py's
+  `_shutdown` calls it at main.py L1768 (comment L1765-1766, FIX-129: "Cancel pending ENTRY orders before stopping the
+  monitor. SL/TGT/EOD legs are preserved — exit protection remains active at the broker."), on the main thread after
+  `_shutdown_event.wait()` returns (main.py L4249-4252), after `smart_tgt.stop()`, `tgt_retry_manager.stop()` and
+  `order_reconciler.stop()` (main.py L1753, L1758, L1762) and before `order_monitor.stop()` (main.py L1774). The rate
+  limiter holds the same event (main.py L2348), and an acquire that has to wait raises RateLimitAbortedError once the
+  event is set (broker/rate_limiter.py L235-244). INTERPRETATION: for an ENTRY leg with `filled_qty > 0` at shutdown,
+  OP's route (c) (P1-S006) runs the first protective placement on the main thread while the poll thread is still
+  running; a rate-limit wait during its SL or TGT placement would raise RateLimitAbortedError and take OP's generic
+  route (CRITICAL, emergency exit, hard kill; P1-S131), and an SL-only result would set a retry flag after the TGT
+  retry manager has stopped. UNKNOWN / NOT ESTABLISHED: whether a partially filled ENTRY was pending at any shutdown.
+- P1-M02 (A1, H32; L1-098's "where such an exception goes"; affects P1-S149). Route (c)'s exception path. FACT:
+  `_safe_transition` publishes OrderStatusChanged inside a `try` (broker/order_monitor.py L1311-1342; comment L1309-1310:
+  a failure "is logged but does not reverse the transition (OSM is authoritative)") whose `except Exception` logs ERROR
+  "order_monitor.status_changed_publish_failed" with internal_order_id, to_state and error, and does not re-raise
+  (L1343-1349); every route (c) publisher (L564, L840, L1064, L1113, L1123, L1198) goes through it. OP's route (c) pops
+  the row before the protective call (OP L1943-1944) and wraps nothing (P1-S022). INTERPRETATION: an exception leaving
+  a route (c) protective call (P1-S148) becomes EventDispatchError in `EventBus.publish` and ends in that ERROR log; the
+  transition stands, the event is not re-published for that order, and no second protective attempt follows. P1-S149
+  gives the consequence for OrderFilled and OrderPartiallyTerminated only; P1-S002 cites L1343-1349 for the log, not
+  for this consequence.
+- P1-M03 (A2, H29; L1-093's question; affects P1-S024, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 (j)).
+  The reader of `smart_tgt.enabled` and the smart-target line of the ORDER PLACED alert. FACT: place()'s alert
+  computes `smart_on = self._smart_tgt_manager is not None and self._smart_tgt_config is not None and
+  getattr(self._smart_tgt_config, "enabled", False)` (OP L1746-1750) and `_format_order_placed_body` ends the body with
+  "Smart TGT monitoring: ACTIVE (FIXED mode)" if `smart_on`, else "Smart TGT monitoring: disabled" (OP L860-863,
+  L868). At the committed wiring both objects are passed (main.py L3071-3072) and `enabled` is true
+  (config/system_config.yaml L642), so the line reads ACTIVE for every placed entry, while OP's registration gate
+  requires `order_protocol == "CO_PLUS_TGT"` (OP L2204-2208), which no entry has on the committed wiring (P1-S012,
+  P1-S028). ops_dashboard/backend/services/capacity.py L127, L304 also reads the key, for a display row. A10 records
+  the alert text as AS-11 part (iii) (A10_AUDIT_2026-12-09.md L1319, L1325-1326). INTERPRETATION (A11 side): the
+  smart-target monitoring that the alert announces corresponds to no SmartTgtManager registration for any trade on the
+  committed wiring; the text is A10's, the unreached registration is A11's side of L1-093.
+- P1-M04 (H29, B6; affects P1-S123, P1-S125, P1-S033). The strategy ratio that `_resolve_fill_rr` returns at the
+  first placement. FACT: the three non-test `place()` calls (signals/signal_processor.py L1446, L2251, L2553) pass
+  `tgt_risk_reward=getattr(strategy_obj, "tgt_risk_reward", None)` (L1459, L2265, L2560); place() takes it (OP L887)
+  into the ENTRY row as `tgt_risk_reward or 0.0` (OP L1606), and the first placement passes the row's value to
+  `_resolve_fill_rr` (OP L2877-2878, L3171-3172). The strategy schema defaults the field to 2.0 and rejects v <= 0
+  (strategies/schema.py L95, L229-234); every committed strategy file sets `tgt_risk_reward: 1.5` (16 of 16,
+  config/strategies/*.yaml). The draft's key table (P1-S123) omits this key and P1-S125 describes only the fallback.
+  INTERPRETATION: on the committed configuration the ratio used for the fill-time target is 1.5 and the 2.0 fallback
+  needs a strategy object without the attribute. Production values: UNKNOWN / NOT ESTABLISHED. (The key and the
+  strategy files are A07's and A02's; recorded here at P1's read only.)
+
+STATUS: DONE (4 MISSED items)
 
 ## C. Inherited items and M1 records
 
-STATUS: IN PROGRESS
+Compared: the draft's section 10 (fields copied, it says, from ledger Revision 1) against ledger Revision 2
+(inputs/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt, table L1 L716-777 and section 7 L1191, L1329, L1341,
+L1345), and, for every item, the register lines the ledger cites in algocore_system at 1c164c9
+(doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md, "AFR";
+A10_AUDIT_2026-12-09.md; A09_AUDIT_2026-12-06.md; OPEN_ISSUES_REGISTER_2026-11-05.md, "OIR"). AFR cells were split
+with escaped pipes respected (the Rev2 method).
+
+| Item | ID exists, topic | Owner | Classification | Status | Treatment | A11-side facts in the draft |
+|---|---|---|---|---|---|---|
+| L1-091 A10 AS-01 | Yes: A10 AUDIT L1175 (record), Owner L1185; AFR L1864; topic A10 | as Rev2 | as Rev2 (= AFR L1864) | as Rev2, "OPEN QUESTION" (= AFR) | as Rev2, A10 batch 4 item 1, OIR A10-17 (= AFR) | P1-S143 right (note: the key is read for the alert line, P1-M03). |
+| L1-092 A10 AS-09 | Yes: A10 AUDIT L1289, Owner L1301; AFR L1872; A10 | as Rev2 | as Rev2 (= AFR L1872) | as Rev2, "OPEN QUESTION" | as Rev2, batch 6 item 3, OIR A10-30 | P1-S144: facts right; its KNOWN DEFECT wording and the TypeError-as-FACT corrected (P1-S055). |
+| L1-093 A10 AS-11 | Yes: A10 AUDIT L1319, Owner L1329; AFR L1874; A10 | as Rev2 (= A10 AUDIT L1329) | DISCREPANCY: the draft gives "TGT: Rs <tgt_price> (tick)", "Smart TGT monitoring (…) (AUDIT line 1324)" (Rev1's shifted field); Rev2 and AFR L1874 (Classification column; A10 AUDIT L1326) give "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…" | DISCREPANCY: the draft gives "minor, basis above. (AUDIT line 1328)" (that is AFR's Severity column); Rev2 and AFR L1874 (Status column) give "OPEN QUESTION" | DISCREPANCY: the draft gives the classification text; Rev2 and AFR L1874 (treatment column) give "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2 consideration carried forw…" (OIR L5945: A10-31, Treatment OPEN QUESTION (T3)) | P1-S145 corrected: the PARTIAL FILL alert omitted from its INTERPRETATION; the smart-target line of the alert, whose announced registration is never reached, not stated (P1-M03). |
+| L1-095 A10 AL-08 | Yes: A10 AUDIT L1767, Owner L1780; AFR L1886; A10 | as Rev2 | as Rev2 (= AFR L1886) | as Rev2, "OPEN QUESTION" | as Rev2, batch 8 item 2, OIR A10-37 | P1-S146 right; the clamp-down case is conditional (P1-S081 corrected). |
+| L1-097 A10 AL-15 | Yes: A10 AUDIT L1824 (MATCH row); not in AFR (MATCH); A10 | as Rev2 | MATCH, as Rev2 | n/a (MATCH) | n/a (MATCH) | P1-S147 right. |
+| L1-098 A10 AL-18 | Yes: A10 AUDIT L1827 (MATCH row); A10 | as Rev2 | MATCH, as Rev2 | n/a (MATCH) | n/a (MATCH) | P1-S148 (one clause relabelled INTERPRETATION), P1-S149 (route (c) consequence missing, P1-M02), P1-S150 right. |
+| L1-099 A10 AL-20 | Yes: A10 AUDIT L1829 (MATCH row); A10 | as Rev2 | MATCH, as Rev2 | n/a (MATCH) | n/a (MATCH) | P1-S151 right. |
+| M1 R-15 A09 PD-04 | Yes: A09 AUDIT L947 (record); AFR L1662; A09 | as Rev2 L1193 | as Rev2 L1191 (= AFR L1662, "ISSUE (minor, latent)...") | "OPEN QUESTION" (= AFR) | not quoted in the draft; AFR L1662: A09 batch 2, group PD-A, T3 (OIR A09-37); unchanged | P1-S152 right. |
+| M1 R-49 A09 PD-19 | Yes: A09 AUDIT table L1156; not in AFR; A09 | as Rev2 L1331 | MATCH, as Rev2 L1329 | n/a | n/a | P1-S153 right (no `calc_sl_price` / `calc_gtt_limit_price` in P1's files). |
+| M1 R-52 A10 AX-04 | Yes: A10 AUDIT table L2095; not in AFR; A10 | as Rev2 L1343 | MATCH, as Rev2 L1341 | n/a | n/a | P1-S154 corrected: `smart_tgt.enabled` is read (OP L1749; ops_dashboard display), only not by the gate; R-52's own owner text assigns the `enabled` half to AL-06 (ii) and AS-11 (iii), consistent with P1-M03. |
+| M1 R-53 A10 AX-07 | Yes: A10 AUDIT table L2098; not in AFR; A10 | as Rev2 L1347 | MATCH, as Rev2 L1345 | n/a | n/a | P1-S155 right. |
+
+Result: every ID exists at the cited line and belongs to the stated topic; no owner, classification, status or treatment
+was changed by the writer. The one inherited-item discrepancy is L1-093 (A10 AS-11): the draft's Classification,
+Status and Treatment are Revision 1's shifted fields; Revision 2 and the register give the values above, and section 10
+must carry those (Owner is right). The plan's answering order quoted in 10.2 (R-15, R-52, R-53: P3 first; R-49: P5
+first) matches annex 3 of the plan. The draft's section 10 preamble says "Revision 1"; with Revision 2 the only change
+for P1's items is L1-093.
+
+STATUS: DONE
 
 ## D. The writer's open points
 
-STATUS: IN PROGRESS
+The six notes of P1-S164 (section 12.3 of the draft).
+
+1. FH-08's DELIVERY range. CONFIRMED. At the baseline the branch is FEE L146-177: comment L146-150, code L151-177
+   (`if intent == "DELIVERY" and self._cnc_gtt is not None:` at L151; the ExitLegsResult return closes at L177). Ledger
+   Revision 2 (revision note (2)) now gives FEE:151-177 with the comment FEE:146-150, superseding the plan's "L150 to
+   L175"; nothing further is open.
+2. FH-03's route (c) exit-leg skip. CONFIRMED. The skip is OP L1948-1959 (docstring OP L1931-1933); the zero-fill path
+   starts at OP L1961 (comments L1961-1962, test L1963) and runs to L2015. Ledger Revision 2 gives the same
+   (OP:1948-1959); the old "OP:1955-1966" is superseded.
+3. FH-38's `_persist_entry_orders` range. CONFIRMED. The method spans OP L4637-4706; OP L4677-4701 are its SL and TGT
+   blocks (comment L4677-4679, `if result.sl_broker_order_id:` L4680, `if result.tgt_broker_order_id:` L4692), as
+   ledger Revision 2 and D-52 describe them; unchanged.
+4. Ledger L1-093's fields. CONFIRMED as a Revision 1 defect, and resolved by Revision 2: the Revision 1 builder split
+   the AFR row on the escaped pipes of its code-path cell ("Fill: Rs <entry_price> \| Qty \| ..."), shifting the
+   fields. The correct values (Revision 2 = AFR L1874; A10_AUDIT_2026-12-09.md L1326; OIR A10-31): Classification
+   "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: ..."; Status "OPEN QUESTION";
+   Treatment "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); ...". The draft's section 10 copy
+   must be replaced by these (section C); the Owner it gives is right.
+5. P1-S055's label. NOT SUPPORTED as KNOWN DEFECT (provisional). Under A01_AUDIT_2026-11-05.md section 1.6: (a) holds
+   (the persist-failure handler, OP L3254-3269, implements cancel then hard kill); (b) holds (a call that cannot bind
+   the required `reason`, OP L3267 against L4576-4580, fails for certain whenever executed, before any cancel, inside an
+   `except` with no enclosing `try`, so L3268 is skipped); (c) FAILS: the case cannot arise under the documented
+   set-up, because a CO_PLUS_TGT fill needs `default_order_protocol="CO_PLUS_TGT"`, which main.py (L3061-3087) does not
+   pass and no documented option, flag or configuration key sets (the strategy files' `order_protocol` is read by no
+   placement code, A10 AS-01; the only callers are OP L1890, L2080, L2165); (d) holds (the CRITICAL text "cancelling
+   leg", OP L3259, and the docstring's "Never raises", OP L4587; no source supports the outcome). Supported label: FACT
+   (the one-argument call, the two-parameter signature, the route's reachability) and INTERPRETATION (the TypeError and
+   its consequences, Python semantics), latent on the committed wiring; the same applies at P1-S108 (third row),
+   P1-S144, P1-S148 and P1-S159 (h). Precedent: A01's C7c, downgraded when (c) failed.
+6. `emergency_exit_buffer_pct` in FH-35. CONFIRMED. OrderPlacer stores it (OP L593, L624) and reads it only in
+   `_emergency_market_exit` (OP L3905; P2's), which P1's generic route calls (OP L2940-2943); P1's own methods do not
+   read it. main.py also passes the same key to the kill switch (main.py L2250; A13's).
+
+STATUS: DONE
 
 ## E. Summary counts
 
-STATUS: IN PROGRESS
+- Statements checked: 164 (P1-S001 to P1-S164), each with one verdict.
+- CONFIRMED: 134. CORRECTED: 30. NOT SUPPORTED: 0. OUT OF SCOPE: 0.
+- CORRECTED, by kind:
+  - label only (an interpretation labelled FACT, or the KNOWN DEFECT label): 6, P1-S029, P1-S055, P1-S108, P1-S131,
+    P1-S144, P1-S148;
+  - a line number or range: P1-S010, P1-S074, P1-S081, P1-S138 (P1-S002, P1-S074 and P1-S081 also carry a fact
+    correction);
+  - a fact or its scope: P1-S002, P1-S015, P1-S021, P1-S023, P1-S074, P1-S081, P1-S097, P1-S100, P1-S102, P1-S115,
+    P1-S116, P1-S120, P1-S123, P1-S124, P1-S126, P1-S132, P1-S136, P1-S145, P1-S154, P1-S159, P1-S160, P1-S164.
+- The corrections that change a substantive answer: the `smart_tgt.enabled` key is read (OP L1749, the ORDER PLACED
+  alert; ops_dashboard display), not "read by no code" (P1-S120, P1-S123, P1-S124, P1-S154, P1-S159; P1-M03); route
+  (c) can also run on the main thread at shutdown (P1-S002, P1-S023, P1-S126; P1-M01); UNKNOWN_IN_FLIGHT is not a
+  possible status at the protective call (P1-S015); the PARTIAL FILL alert is skipped when the protective call raises
+  (P1-S021); and P1-S055's KNOWN DEFECT (provisional) label fails condition (c).
+- Labels: no runtime claim was found stated as FACT; every runtime question is UNKNOWN / NOT ESTABLISHED (P1-S007,
+  P1-S018, P1-S023, P1-S037, P1-S081, P1-S085, P1-S100, P1-S102, P1-S125, P1-S128, P1-S130, P1-S135, P1-S158).
+  Interpretations labelled FACT were found at P1-S029, P1-S055, P1-S108, P1-S131, P1-S144 and P1-S148 (all resting on
+  interpreter semantics), and corrected.
+- KNOWN DEFECT rule: applied to P1-S055 (and its repetitions P1-S108, P1-S144, P1-S148, P1-S159 (h), P1-S164 (5)):
+  (a) holds, (b) holds, (c) fails, (d) holds; supported label FACT and INTERPRETATION, latent. No other statement
+  carries the label; no other certain-failure mechanism was found that meets all four conditions.
+- MISSED items: 4 (P1-M01 to P1-M04).
+- Inherited items and M1 records: 11 checked (7 L1 items, 4 M1 records); 1 discrepancy, L1-093 (A10 AS-11):
+  Classification, Status and Treatment copied from Revision 1's shifted fields (section C).
+- The writer's open points: 6; points 1, 2, 3, 4 and 6 CONFIRMED (4 resolved by ledger Revision 2); point 5 NOT
+  SUPPORTED as KNOWN DEFECT (section D).
+
+STATUS: DONE

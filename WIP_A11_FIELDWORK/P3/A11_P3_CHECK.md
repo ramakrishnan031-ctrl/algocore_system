@@ -136,13 +136,112 @@ leads only.
 | P3-S118 | CONFIRMED | UNKNOWN / NOT ESTABLISHED; correct. |
 
 ## B. MISSED items
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Items in P3's scope that the draft does not record (each proved at the baseline; labels as stated).
+
+- P3-M01 (H31, D16; restart and shutdown windows; INTERPRETATION on FACT): `stop()` clears `_tracked` but leaves
+  `_enabled` True (STM L222-223), and `unregister_trade` returns False for an untracked id before its DELETE (STM
+  L311-313, L316). In `_shutdown`, `smart_tgt.stop()` (main.py L1752-1755) runs before `order_reconciler.stop()`
+  (L1761-1764) and `order_monitor.stop()` (L1773-1776); an exit fill that OP's exit-fill handler processes in that
+  window (OP L2488-2515) copies the trail count but leaves the trade's `smart_tgt_state` row. At start-up the
+  fill-map rehydration (main.py L3955) and `order_monitor.start()` (L3960) come before `smart_tgt.start()` (L3976), so
+  an exit fill of a stored CO trade in that window also finds the trade untracked and leaves its row, which `start()`
+  then recovers with no status check (P3-S018). The draft names only the failed-DELETE route (P3-S018, P3-S025).
+  Reachable only for registered or recovered trades (P3-S012).
+- P3-M02 (C11, precision of the trail arithmetic; INTERPRETATION by float semantics): `_compute_target_sl` works in
+  binary floats with no tolerance and truncates with `int()` (STM L508, L518, L522, L526), so at an exact step
+  multiple the step count can be one short (entry 100.0, best 100.8: steps 0). Section 8.5 records the tick rounding
+  and the NaN / infinity cases but not this (see the P3-S032 correction).
+- P3-M03 (the next consumer of the stored trail; pointer to A12; FACT): the reconciler's check8 (orders/
+  order_reconciler.py L1032-1037, L4081-4158) reads every `smart_tgt_state` row (L4104), takes the CO ENTRY row's id
+  (L4123-4128) and compares the broker's open-order trigger with the row's `current_sl` at a 0.01 tolerance
+  (L4108-4137), logging CRITICAL "CO_SL_DRIFT_DETECTED" (L4139). The states in which the row lags memory and the broker
+  (P3-S040 persist failure, P3-S049 out-of-order success) and the missing row after eod_cleanup step 3 (P3-S029, not
+  compared) therefore meet that check. The draft cites check8 only as a read-only comparison (P3-S085, section 12.1)
+  and does not record it as the next consumer in the Document 08 chain. Its meaning is A12's.
+- P3-M04 (H30; FACT): ST9 says the RLock "guards _tracked and _enabled" (STM L29), but `_enabled` is read without
+  `_lock` at L167, L254, L308, L340 and L363 and written under it only in `disable()` (L230-231), which has no caller.
+  Low materiality.
+- P3-M05 (H33, the reconnect boundary; INTERPRETATION on FACT): `smart_tgt.on_reconnect` runs inside the live feed's
+  `_on_reconnect` before its gap check (data/live_feed.py L413-414, then L416-424). The recompute's synchronous
+  modifies (two rate-limiter waits and a broker call per trade, P3-S038, P3-S045) delay the "feed gap > 10 min"
+  CRITICAL and its `on_critical_failure` call for that attempt, and an exception escaping the chain (P3-S047) leaves
+  `_on_reconnect` before L416, so that attempt's gap check does not run. The draft records the exception leaving
+  `_on_reconnect` (P3-S046, P3-S047) but not what it skips. The gap alert itself is A05's.
 
 ## C. Inherited items and M1 records
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Checked against ledger Revision 2 (SHA-256 d24dceb6...9b0cba, MATCH) and, for the M2 pointer, the A05 AUDIT record.
+
+- Allocation: the ledger's L1 items whose receiving-side question names P3 are exactly the 23 the draft answers (21
+  primary: L1-004, L1-005, L1-009, L1-010, L1-015, L1-026, L1-030, L1-031, L1-035, L1-040, L1-044, L1-047, L1-053,
+  L1-058, L1-059, L1-060, L1-062, L1-068, L1-083, L1-087, L1-094; added side: L1-025 [P5, P6, P3], L1-091 [P1, P3]);
+  no L2 item names P3. Table L3: FH-05 (P1, P3) and FH-38 (P3 cited: "CO:123-133 ... C9") as the draft records.
+- Fields: for every one of the 23 items the ID, the title, the owner text, the classification, the status and the
+  treatment in draft section 10 match Revision 2 word for word (ledger L107-L742 entries); nothing is reclassified,
+  and the topics' own IDs are unchanged.
+- Answers (A11-side facts): all supported by the code as checked in section A, with these qualifications:
+  (i) L1-004: "none of them is a registration condition" is inexact: `_enabled` (STM L254-258) and the duplicate test
+  (L260-264) act at registration; what STM lacks is any selection condition (protocol, CO-ness) at registration.
+  (ii) L1-009: the OP4 part rests on P3-S113, whose interpretation is corrected (OP4's "inside place()" is right about
+  the call chain, OP L996 -> OM L208); the unused import stands.
+  (iii) L1-059 and L1-060: the answers are right ("synthetic gap candles carry the previous close"); the conflicting
+  sentence is in P3-S046 (corrected), and P3-S034's third case cannot occur (corrected).
+  (iv) L1-026, L1-031: add P3-M01 (rows left by an untracked unregistration in the shutdown and start-up windows).
+- M1 records: R-07, R-13, R-15, R-24, R-30, R-40, R-42, R-43, R-44, R-52, R-53 (P3 first) and R-09 (added side)
+  exist in ledger section 7 with the topic, ID, classification, status and owner text the draft copies; the plan's
+  annex allocates them as the brief says (P3 primary count 11). R-07 stays UNKNOWN (multiplicity is A10's); its A11
+  facts (STM's CO-row read, BEM's SL-row read, SBM's product subquery: `LIMIT 1`, no ORDER BY) are right.
+- M2 pointer A05 HA-03: the quoted text is in A05_AUDIT_2026-11-15.md L1557 ("whether a consumer elsewhere did is its
+  owner's (A08, A11, A18)"); the P3 pointer statements are right.
+- Open Issues Register entries cited (A04-26, A05-02, A05-14, A05-20, A05-21, A05-22, A05-55, A09-38, A10-17,
+  A10-39) appear in ledger table L4 with the subjects the draft gives; they stay with their topics.
+- Inherited-item discrepancies: none in IDs, owners, classifications, statuses or treatments.
 
 ## D. Writer's open points
-STATUS: IN PROGRESS
+STATUS: DONE
+
+1. P3-S032, P3-S033 (`abs()` in the distance; adverse move arms the trail): CONFIRMED. STM L508 is
+   `abs(best_price - entry_price) / entry_price`; the guards before it (L500-506) and after it (L511-516, L521-528)
+   and in `_modify_co_sl` (L570-574) compare only with `current_sl`; best_price follows the favourable extreme
+   (L405-413) but the distance has no sign. For a LONG whose highest high since registration is at least trigger_pct
+   below entry, the target is above entry and above every high seen, and is sent. KNOWN DEFECT not supported: (a) and
+   (b) hold, (c) fails (no trade reaches the manager on the committed wiring), (d) not established (ST4 states no
+   sign). Addition: the float step count can fall one step short (P3-S032 corrected; P3-M02).
+2. P3-S037, P3-S112 (variety "regular" against the CO entry id): CONFIRMED. STM L547-560, L596-600 send
+   `broker_order_id=co_row["order_id"]` (the ENTRY row with variety 'co', core/state_store.py L2226-2236; OP
+   L4662-4675) with `trigger_price` and `symbol` only; ZA L1130-1137 sends `variety="regular"`, `price=None`,
+   `quantity=None`. Broker acceptance is UNKNOWN / NOT ESTABLISHED (broker evidence; A04 OA-22).
+3. P3-S055 (`strategy_obj` gate never opens): CONFIRMED. `_FillEntry` (OP L479) is a plain class whose `__slots__`
+   (L498-503) lack `strategy_obj`, so `getattr(fill_entry, "strategy_obj", None)` is None (INTERPRETATION by slots
+   semantics) and OP L2174-2179 is always false; no non-test code sets the attribute (setting would fail anyway).
+4. P3-S080, P3-S081 (SBM's row against check9's guard): CONFIRMED as fact. SBM L276-277 inserts leg 'EOD',
+   order_type 'MARKET', product 'MIS', variety 'regular', status 'PENDING'; the guard at orders/order_reconciler.py
+   L2886-2891 counts rows with `leg = 'EOD' AND order_type = 'MARKET' AND status IN ('PENDING','SUBMITTED','OPEN')`
+   and has no product term, so the row matches. What check9 then does is A12's (P3-SQ2 not answered here).
+5. P3-S097 (`smart_tgt.enabled` does not gate registration): CONFIRMED. OP L2204-2208 tests the protocol, the manager
+   and the config object only; main.py L2979 passes `enabled=True`; the only non-test readers of the key are OP L1749
+   (notification text) and ops_dashboard/backend/services/capacity.py L304 (display) (grep of every form across all
+   non-test files). P1-M03's correction is applied correctly.
+6. P3-S049 (two concurrent modifies of one trade): CONFIRMED. Two executor workers (STM L144-147) can each pop a
+   different target (L465-466) and run `_modify_co_sl` at once; the advance test reads `current_sl` before the
+   unlocked broker call (L563-574, L591-600), and the success handler overwrites `current_sl` without comparison
+   (L623-624); the reconnect path adds a third, synchronous caller (L827-828).
+7. P3-S058, P3-S059 (BEM has no instrument filter): CONFIRMED. BEM L168-180 processes every tracked trade for every
+   candle, and L188-242 compares neither the candle's symbol nor its token with the trade.
+8. P3-S075 (SBM tests `sl_initial`): CONFIRMED. SBM L110 and L117-120 compare the cached LTP with
+   `trades.sl_initial` from the query (L142); no read of an SL row's trigger, `smart_tgt_state` or BEM state.
+9. P3-S041, P3-S107 (rounding direction against the docstring): CONFIRMED. STM L754-757 round LONG with
+   `_round_down_to_tick` (ROUND_FLOOR, broker/slippage_engine.py L161-172) and other directions with
+   `_round_up_to_tick` (ROUND_CEILING, L147-158), as L731-732 say; `_modify_co_sl`'s docstring L542-544 says the
+   reverse. The adapter then snaps to the nearest tick (ZA L1109-1114, `_resolve_tick` L1383-1407) with the same
+   cache object (main.py L2522, L2989), which leaves an on-grid value unchanged (INTERPRETATION).
+
+Scope questions P3-SQ1 to P3-SQ5 (facts only, not answered): the facts cited are right (BEM L394-396; orders/
+order_reconciler.py L2884-2891; P3-S032, P3-S033 as corrected for the float point; P3-S071, P3-S072; OP L21, L232),
+except that P3-SQ5 relies on P3-S113, whose interpretation is corrected (OP4 is right about the call chain).
 
 ## E. Summary counts
 STATUS: IN PROGRESS

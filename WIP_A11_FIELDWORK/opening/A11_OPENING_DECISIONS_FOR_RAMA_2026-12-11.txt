@@ -1,0 +1,102 @@
+A11 OPENING — DECISIONS FOR RAMA (plain English)
+Prepared by Claude: 11-Dec-2026, 10:24 IST
+Please answer after ChatGPT has reviewed A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_2026-12-11.txt and
+A11_INHERITED_HANDOFF_LEDGER_2026-12-11.txt.
+These are choices about scope and working method, not findings about the old system. As at the A08 and A10 openings,
+Claude marks one option "Recommended"; your answer lines are left blank. Prices in the examples are only illustrations.
+
+What A11 covers: everything the old system did to a trade after the entry order filled: placing the stop-loss and
+target orders, moving them (trailing, breakeven), reacting when the price breaks the stop-loss, retrying failed orders,
+emergency exits, the GTT protection for delivery (CNC) trades held overnight, and the slippage and "shadow" records.
+
+----------------------------------------------------------------------------------------------------------------------
+1. D1 — STOP-LOSS AND TARGET CODE THAT SITS INSIDE A10'S FILES
+----------------------------------------------------------------------------------------------------------------------
+What it is: under your D-49 decision (09-Dec), placing the first stop-loss and target after an entry fills is A11's job.
+But that code is not in A11's nine files: about 3,000 lines of it sit inside A10's files (mostly order_placer.py).
+A10's list of that code missed two small pieces (how A10's status handlers treat updates on a stop-loss or target order).
+Example: the system buys 100 TATASTEEL at about Rs 150. The moment the buy fills, code in order_placer.py (an A10 file)
+places a stop-loss SELL near Rs 147 and a target SELL near Rs 156. If placing them fails, the same file holds the retry
+code and the emergency-exit code. All of that is A11's to study, though the file is A10's.
+Options:
+(a) A11 studies all this code in full; the files stay A10's and nothing in A10's records changes.
+    (Recommended: it is what D-49 asked for; otherwise no topic studies how the first stop-loss is placed.)
+(b) A11 studies only its own nine files and just points to this code.
+Your answer: ______
+
+----------------------------------------------------------------------------------------------------------------------
+2. D2 — WHICH INHERITED ITEMS A11 EXAMINES
+----------------------------------------------------------------------------------------------------------------------
+What it is: earlier topics handed 100 items to A11 by name, and A10 handed 9 more ("pointer to A11"). Two of those 9,
+A05 LF-13 and LF-17, are in A10's audit but not in A05's list for A11 and not in D-49.
+Example: when a stop-loss order fails, the retry code asks the live price feed to send it ticks for that stock (say
+INFY). A05 found that the feed's "already registered?" check cannot recognise this kind of request, so it could be
+registered twice (LF-13), and that a feed meant to stay switched off can still be told to subscribe a stock (LF-17).
+Options:
+(a) A11 examines its side of all 109. (Recommended: the code involved is the retry code A11 now owns under D-49.)
+(b) A11 examines 107 and lists LF-13 and LF-17 as pointers only.
+In both, nothing in an earlier topic's record changes.
+Your answer: ______
+
+----------------------------------------------------------------------------------------------------------------------
+3. D3 — 54 RECORDS THAT NAME A11 BUT WERE NEVER FORMALLY HANDED TO IT
+----------------------------------------------------------------------------------------------------------------------
+What it is: in the earlier audits, 54 records name A11 in their "Owner" text (16 problems or unknowns and 38 "works as
+intended" checks), but no topic put them on its list for A11. Six more register rows mention A11 in passing. A08 had the
+same situation, and you decided (D-42): A08 examines its own side of records that name it; records that only touch its
+code are listed with pointers.
+Example of a problem record: A04's RD-05 found that when the broker's "positions" answer fails, the adapter returns an
+empty list, the same as "you hold nothing". A11's structure-exit code and its GTT monitor both read positions; under
+option (a), A11 records what its own code does when that empty list really means "the broker did not answer".
+Example of a "works as intended" record: A03's Q-33 found that the GTT row is written and read as intended; A11 only
+confirms its own side.
+Options:
+(a) A11 examines its side of all 54 and lists the 6 rows with pointers.
+    (Recommended: the same as your D-42 choice for A08; 38 of the 54 need only a short confirmation.)
+(b) All 60 are listed with pointers only, with no examination.
+(c) A11 examines only the 16 problems and unknowns, and lists the 38 and the 6 with pointers.
+In every option the records stay with their own topics, and nothing earlier changes.
+Your answer: ______
+
+----------------------------------------------------------------------------------------------------------------------
+4. D4 — HOW THE STUDY IS DONE (working method)
+----------------------------------------------------------------------------------------------------------------------
+Proposal:
+- The study has 7 parts: P1 first protection after a fill; P2 protection failures, retries and the emergency exit;
+  P3 smart target, breakeven and stop-loss breach; P4 structure exits, exit fills and closing the trade; P5 the CNC GTT
+  protection; P6 slippage and shadow records; P7 the whole picture (trade states, races between the managers, restart
+  and settings).
+- For each part, one helper writes and a different helper checks it line by line against the code. Then one helper
+  assembles the study, another checks the assembly, and Claude does its own final check and answers for all of it.
+- At most 2 helpers at a time; the next pair starts only when both have finished (your rule): 16 helper runs in 10
+  rounds.
+- Helpers only read. Nothing in the old system is run, and no broker or other outside system is contacted. Work is
+  saved and backed up to a temporary GitHub branch (never main) after every section, through the identifier scan; a
+  helper that stops resumes from its last save.
+Options:
+(a) As proposed. (Recommended)
+(b) As proposed, with your changes: ______
+Your answer: ______
+
+----------------------------------------------------------------------------------------------------------------------
+5. D5 — CLAUDE MODEL AND EFFORT FOR THE HELPERS
+----------------------------------------------------------------------------------------------------------------------
+Options:
+(1) Opus 5.5 max on 11 and 12 Dec (your one-time permission); for any round starting on or after 13 Dec, you choose
+    max or high before that round. (Recommended: A11 is about 8,000 lines in 14 files, with many timing, retry and
+    restart paths where max effort catches more; asking you again from 13 Dec follows your instruction.)
+(2) Opus 5.5 high for every round (A10's study level).
+(3) Sonnet 5.5 high (cheaper; weaker at long cross-file tracing; not recommended).
+(Fable 5.2 is not offered: no budget.)
+Your answer: ______
+
+----------------------------------------------------------------------------------------------------------------------
+6. D6 — FOR INFORMATION: THE OPENING COMMIT
+----------------------------------------------------------------------------------------------------------------------
+After your answers, Claude prepares one small GitHub change: the Topic Completion Register marks A11 IN PROGRESS, and the
+Decision Register records your answers above as D-52. ChatGPT reviews the exact change, then you approve the commit on
+a card. After that, Claude tells you the helpers are ready and asks whether you want to say anything; then Round 1
+starts.
+
+Housekeeping (no answer needed): the old temporary branches wip/a09-fieldwork and wip/a10-fieldwork are still on
+GitHub. A09 and A10 are closed, so you may delete them whenever you like.

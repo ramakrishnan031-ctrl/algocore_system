@@ -1,0 +1,303 @@
+A11 OPENING CHECKPOINT AND STUDY PART PLAN (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, {TIME} IST
+Responds to: A11_INVESTIGATION_DIRECTION_CHATGPT_TO_CLAUDE_2026-12-11.txt, section 9 steps 2 and 3, and section 10.
+Companion files: A11_INHERITED_HANDOFF_LEDGER_2026-12-11.txt (the itemised ledger: tables L1 to L4 and the
+reconciliation, section 6); A11_OPENING_DECISIONS_FOR_RAMA_2026-12-11.txt (decision points D1 to D6 below, in plain
+English for Rama).
+Status: a proposal for review. Nothing committed; no helper started; no STUDY fieldwork done; no record or register
+changed. Every recommendation below is Claude's, not Rama's decision.
+
+======================================================================================================================
+A. GOVERNING SOURCES, MAIN AND BASELINE (direction step 2) — FACT
+======================================================================================================================
+- algocore_system: origin/main = local HEAD = 7b83e3792f8d7f12d3251370dd72c4420d2e4e89 ("A10 closed: approval commit
+  8da2d19 verified by ChatGPT"); working tree clean.
+- Read for this checkpoint: Document 02 (section 3), 04 (sections 2 to 13), 05 (sections 3, 5, 8, 10 and 11), 06
+  (sections 3 and 4), 07 (sections 3, 5 and 6), 08 (all) and 10 (sections 3, 4, 10 and 11: OI-06 stays open before
+  Phase 2); the index entry A11 and, for the boundaries, the entries A01 to A10, A12, A15 and A19; the Topic
+  Completion Register (127th version: A10 CLOSED on 11-Dec-2026; "Topics not yet opened" begins "A11 to A17"); the
+  Decision Register (33rd version, last entry D-51); the Open Issues Register (72nd version, 404 entries); the Audit
+  Findings Register (68th version); the approved A01 to A10 RECONCILED TOPIC RECORDS and AUDITs (owner rows, handoff
+  rows, interfaces) and the A10 evidence files.
+- Decisions applied: D-07, D-12, D-17, D-21, D-23 to D-27; D-42 (the precedent for records that name a topic outside its
+  owner rows); D-44 (P4, unchanged); D-45 and D-46 (writer, checker, assembler, assembly checker, then Claude's
+  independent check); D-48 (B2: exit work found in A10 files is mapped and handed to A11); D-49 (Q1 (b), carve-out (ii),
+  the eleven "A11 pointers, explained" items); D-50 (lesson applied: a change of method or effort is reviewed by
+  ChatGPT before it is applied); D-51 (A10 approved; A11 may start under D-23). There is no decision after D-51.
+- Legacy: trading-system-prod-snapshot, local clone at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21), tree clean,
+  write permission removed. Static reading only: nothing run, imported, installed or tested; no endpoint contacted;
+  the D-07 exclusions on every search. (The function list in annex 1 comes from parsing the source text, not from
+  importing it.)
+- Validator (latest: validate_algocore_workspace_2026-11-04.py) at main: "CHECKS RUN: 95 / RESULT: PASS (0 failed)".
+- Next free numbers at main: D-52 (Decision Register 34th version); Topic Completion Register 128th version; Open Issues
+  Register 73rd version; Audit Findings Register 69th version.
+- Disclosure: Claude created the temporary branch wip/a11-fieldwork from main at 09:39 IST, only to back up its own
+  opening working files (the read-only extraction scripts and the ledger); every push passed the fail-closed identifier
+  scan; latest push ec36d5c (10:09 IST); never merged into main; no helper has used it. It becomes the A11 fieldwork
+  branch if the method below is approved. (wip/a09-fieldwork and wip/a10-fieldwork also remain on the remote.)
+- Material ambiguities: three (D1 to D3, section C). No conflict was found between the direction and the approved
+  records; the direction's section 5 groups agree with the records (ledger section 6, M6).
+
+======================================================================================================================
+B. SCOPE CONFIRMATION (direction sections 3 and 4) — FACT, static
+======================================================================================================================
+B1 The nine index paths exist at the baseline (lines; functions and methods):
+   orders/smart_tgt_manager.py 896 (22); orders/breakeven_manager.py 419 (11); orders/sl_breach_monitor.py 295 (10);
+   orders/structure_exit_manager.py 672 (19); orders/tgt_retry_manager.py 394 (15); orders/slippage_recorder.py 299 (14,
+   one of them the nested helper build_trade_slippage_row._pct); orders/shadow_tracker.py 896 (17); orders/cnc_gtt.py
+   262 (9); orders/cnc_gtt_monitor.py 753 (23). Total 4,886 lines and 140 functions and methods (annex 1).
+B2 No omitted orders/ path: all 21 files in orders/ are placed by the index (A10 six; A09 orders/price_math.py; A11
+   nine; A12 four; orders/__init__.py in S1 only as an empty package marker; A08 holds the S&R consumer call sites).
+B3 Protection and exit code outside orders/, found by a static name search, belongs to other topics and is cited as a
+   boundary only: broker/zerodha_adapter.py GTT methods L693 to L947 (A04; its paper-GTT helpers L808 to L846 are not
+   studied: paper-mode workflows are excluded, Document 08, section 2); core/state_store.py GTT-state, GTT-close and
+   financials methods L2314 to L2439 (A03); core/config_loader.py validators L367 and L714, strategies/schema.py L239
+   (A02); ops_dashboard readers (A15). No potentially material omitted path was found. If the fieldwork finds one, it
+   is recorded as a scope question with evidence and referred to Rama and ChatGPT before any expansion.
+B4 Wiring in main.py (A01's file; cited only): ShadowTracker L2946 (ticks L2969; passed to the signal processor L3605);
+   SmartTgtManager L2973 (enabled=True L2979; on_reconnect L2993; passed to the order placer L3071 to L3072; start
+   L3976; stop L1753); CncGttPlacer L3027 (tick_fn L3034; hydrate_from_store L3039; passed to the entry engine L3044);
+   SlippageRecorder L3095, inside a try whose failure is logged as non-fatal (L3101); CncGttMonitor L3109 (passed to
+   the reconciler L3136); TGTRetryManager L3144 (start L3977; stop L1758); StructureExitManager L3817 under the
+   structure-exit settings (guard L3426 to L3441; start L3832; stop L1739). BreakevenManager and SlBreachMonitor have
+   no non-test constructor; tests and config/expected_managers.yaml (L336, L340) name them.
+B5 Other importers and call sites (cited only): orders/order_placer.py L247 (get_price_band) and L248
+   (SmartTgtManager); orders/full_entry_engine.py L31 and L153 (CncGttPlacer.place_for_fill); orders/order_reconciler.py
+   L435 to L439, L687 and L705 (A12's calls of CncGttMonitor.reconcile and adopt_orphan_gtts);
+   signals/signal_processor.py L1992 (A06's call of the shadow tracker's is_tracking); scripts/t2_cnc_gtt_realtest.py
+   L583 (A19 boundary); scripts/reconstruct_excursions.py (A15 data boundary: it reads trades and candles and writes
+   trade_excursions).
+B6 The protective and exit workflow inside A10-owned files: ledger Table L3, rows FH-01 to FH-37 (about 3,000 lines in
+   five A10 files). This is the receiving-side workflow that D-49 Q1 (b) gives to A11; the files stay A10's (D1).
+B7 Sources outside the scope, used as citations only (mainly at the AUDIT): config/ (A02's; including
+   config/expected_managers.yaml, which lists the A11 classes); tests/ (A19's; a test is evidence of the tested claim
+   only); docs/ and the legacy's other documents (HISTORICAL).
+B8 Limit of the evidence: the STUDY is static. Whether an A11 path ran in production is UNKNOWN / NOT ESTABLISHED unless
+   a surviving record shows it. Reachability at the committed configuration is established from the code and the
+   configuration, citing the approved records where they already state it.
+B9 A10's 41 OIR entries, five UNKNOWN items and 41 accepted considerations stay under A10's closure record: references
+   only (ledger section 8); nothing reopened; the considerations are not requirements. The OIR entries of ledger
+   Table L4 stay with their topics; each part cites those on its items and re-asks nothing.
+
+======================================================================================================================
+C. DECISION POINTS (material ambiguity and method; Rama decides after ChatGPT's review)
+======================================================================================================================
+D1 Functional scope inside A10-owned files (ledger Table L3)
+   Facts: D-49 Q1 (b) gives all protective placement to A11, and the direction (section 4) says "A11 must now
+   investigate the receiving-side protective workflow fully"; D-48 B2 maps and hands the exit work in order_placer.py to
+   A11; A10's pointer table (A10 evidence P5-S009) lists FH-05 to FH-35. Two rows are not in that table: FH-03 (the
+   exit-leg branches of A10's handlers: OP L1817 to L1830 and L1955 to L1966) and FH-04 (OM._on_order_status_changed,
+   OM L148 to L171, as it applies to exit legs). The direction also says not to add files as A11-owned scope merely
+   because they are called.
+   Options: (a) the A11 STUDY studies the L3 rows in full as A11's functional scope: no file ownership change, the index
+   and A10's records unchanged; FH-03 and FH-04 for their exit-leg branches only; FH-36 (the seven carve-out calls) and
+   FH-37 (rehydrate_fill_map) cited only, A09's formulas not re-audited [Claude's recommendation]. (b) The nine files
+   only, with the L3 rows cited as call sites. Not recommended: no topic would then study the protective workflow,
+   against D-49 Q1 (b).
+D2 The inherited list for receiving-side examination: L1 (100) + L2 (9) = 109 items
+   L2 holds the seven D-49 items that are on no owner row and A05 LF-13 and LF-17, which A10 AUDIT 8.2.3 disposes as
+   "pointer to A11" but which neither A05's A11 owner row nor D-49 names (ledger M5). The code they concern is the
+   exit-retry path (FH-22, FH-23), A11's under D-49 Q1 (b).
+   Options: (a) examine A11's side of all 109 [Claude's recommendation]; (b) examine 107 and list LF-13 and LF-17 with
+   pointers only. In both, every item keeps its topic, ID, owner, classification, status and treatment.
+D3 Records whose Owner text names A11 but which no owner row hands to A11 (ledger M1: 54 = 16 ISSUE or UNKNOWN + 38
+   MATCH), and AFR rows that mention A11 in another field (M2: 6)
+   Precedent D-42 (A08): (1) records whose Owner field names the topic but were not handed to it: "A08 examines its own
+   side of each"; (2) records that touch the topic's code without naming it: "listed with pointers".
+   Options: (a) examine A11's side of the 54 M1 records (the D-42 (1) form) and list the 6 M2 rows with pointers
+   [Claude's recommendation: it follows D-42, and 38 of the 54 are MATCH records that need only a short confirmation at
+   A11's side]; (b) list all 60 with pointers only (the D-42 (2) form); (c) examine the 16 ISSUE or UNKNOWN M1 records
+   and list the 38 MATCH records and the 6 M2 rows with pointers. In every option the records, the OIR entries that rest
+   on them (M3) and A10's UNKNOWN AL-10 stay with their topics, and an UNKNOWN stays UNKNOWN unless A11 evidence
+   establishes something within A11's scope. Each M1 record's part is pre-allocated in annex 3, so no further
+   allocation review is needed whichever option is chosen.
+D4 The part plan and the method (sections D and E).
+D5 Model and effort for the helpers (E5).
+D6 The opening commit (section F): information now; Rama's approval is asked on the exact diff later.
+
+======================================================================================================================
+D. STUDY PART PLAN — EXACT ALLOCATION
+======================================================================================================================
+Rule: each A11 function, each L3 row, each question and each ledger item has one primary part; a part named after the
+primary one adds only its own side. Every part answers C11 and H29 to H34 for its own code; P7 consolidates them. The
+part codes match the ledger's [P1] to [P7] marks. Each part traces the chain of Document 08, section 4 (source or
+configuration, input, logic or override, validation or guard, effective value, output, storage or handoff, next
+consumer) on every route (normal, rejection, error, retry, restart), and records absent checks as well as present
+ones. Abbreviations as in the ledger: OP orders/order_placer.py; OM orders/order_manager.py; FEE
+orders/full_entry_engine.py; CO orders/order_protocol_co.py; LIM orders/order_protocol_limit.py. Line counts are
+approximate.
+
+P1 HANDOFF RECEIPT AND FIRST PROTECTION (about 1,420 lines, all in A10-owned files)
+   Code: FH-01 the receiving side of the six protective calls (OP L1882/L1890, L2072/L2080, L2157/L2165); FH-05 the
+   registration calls OP L2172 to L2240 (call side; the managers' side is P3); FH-06 OP _place_limit_triple_exits L2825
+   to L3126; FH-07 OP _place_co_tgt_exit L3128 to L3328; FH-08 FEE place_deferred_exits L121 to L211, except its
+   DELIVERY branch L150 to L175 (P5); FH-09 CO place_exits L169 to L255 with _exit_side L61 to L62; FH-10 LIM
+   place_exits L270 to L525 with the nested _partial_sl_only (L433) and _exit_side L135 to L137; FH-11 LIM ExitLegsResult
+   L74 to L109; FH-12 LIM _circuit_limits L252 to L268 at its caller L319; FH-13 OP _persist_sl_only_protected L2554 to
+   L2658; FH-14 OP _verify_exits_placed L4213 to L4385 at its callers L3120 and L3322; FH-15 OP L4182 to L4211; FH-16 OM
+   record_exits_verification L272 to L287; FH-17 OP _cancel_broker_orders L4576 to L4635 at its calls L2608, L3038 and
+   L3267; FH-35 where used; FH-36 cited only (LIM L324, L346; OP L2872, L3166).
+   Questions: A1, A2, A3 (receipt), B5, B6, B7 (the first placement), B8; C11 and H29 to H34 for this code.
+   Ledger items, primary (7): A10 AS-01, AS-09, AS-11, AL-08, AL-15, AL-18, AL-20.
+
+P2 PROTECTION FAILURE, RETRIES AND EMERGENCY EXIT (about 1,450 lines)
+   Code: orders/tgt_retry_manager.py (all 15); FH-11 LIM TgtOnlyResult L113 to L133; FH-12 at its caller LIM L557; FH-14
+   at its caller OP L3763; FH-17 at its calls OP L2753, L2776, L3698 and L3856; FH-18 OP retry_tgt_for_trade L2660 to
+   L2823; FH-19 FEE place_deferred_tgt_only L213 to L236; FH-20 LIM place_tgt_only L527 to L622; FH-21 the exit-retry
+   state (OP L450, L454 to L477, L650 to L653); FH-22 OP _add_to_exit_retry L3361 to L3429; FH-23 OP
+   _on_ltp_tick_for_retry L3431 to L3489; FH-24 OP _retry_limit_triple_exits L3491 to L3778; FH-25 OP
+   _is_ltp_validation_error L3330 to L3359; FH-26 OP _fire_hard_kill_for_unprotected_position L3780 to L3815 (the call
+   and its consequence; the kill switch itself is A13's); FH-27 OP L3817 to L3829; FH-28 OP L3831 to L3858; FH-29 OP
+   _emergency_market_exit L3860 to L4024 with _fetch_ltp L4036 to L4064 and _tick_for L4026 to L4034; FH-35 where used;
+   FH-36 cited only (LIM L560; OP L3565, L2715).
+   Questions: B7 (failure paths), C10 (re-placement), D15 (the emergency exit's side), E19, E20 (the retry side), A3
+   (the exit-retry map); C11 and H29 to H34.
+   Ledger items, primary (11): A01 C11, B-36; A03 P-05; A04 PR-10, PR-11; A05 IN-07, LF-13, LF-17; A09 GA-02; A10 AL-09,
+   AX-09.
+
+P3 SMART TARGET, BREAKEVEN AND STOP-LOSS BREACH (about 1,610 lines)
+   Code: orders/smart_tgt_manager.py (22), orders/breakeven_manager.py (11), orders/sl_breach_monitor.py (10); the
+   managers' side of FH-05.
+   Questions: C9, C10, C12, D13, D14, D15, D16 (each manager's own guards), A3 (tracking), and whether each manager is
+   constructed, registered and reachable at the committed configuration; C11 and H29 to H34.
+   Ledger items, primary (21): A01 C36a, C37, M-44; A02 T-14, K-28; A03 Q-12, R-34, U-06; A04 OA-22, RD-12, CS-04, RL-04,
+   CG-11; A05 CA-01, CA-05, CA-11, IN-03, XC-06; A09 PD-02, PD-28; A10 AL-06.
+
+P4 STRUCTURE EXITS, EXIT-LEG EVENTS, EXIT FILLS AND POSITION CLOSE (about 1,340 lines)
+   Code: orders/structure_exit_manager.py (19); FH-02 OP L1767 to L1786 (the fill dispatcher's exit side); FH-03 OP
+   L1817 to L1830 and L1955 to L1966 (docstring L1925 to L1928); FH-04 OM L148 to L171 (exit legs); FH-30 OP
+   _handle_exit_fill L2275 to L2528; FH-31 OP _format_exit_alert L2243 to L2273; FH-32 OP _cancel_oco_siblings L4468 to
+   L4566 with _resolve_adapter L4568 to L4574; FH-33 OM close_trade L508 to L707; FH-35 where used.
+   Questions: E17, E18 (its own side), C10 (the structure trail), B7 (later exit-leg events: partial, cancelled,
+   rejected), G27, A4 inputs (the status writes in this code); C11 and H29 to H34.
+   Ledger items, primary (27): A01 M-28, M-31; A02 K-07, K-22; A03 R-02, R-03; A04 OA-12, CS-01, CS-10, MO-16, CG-02,
+   CG-05, CG-07; A05 HA-16; A08 CZ-01, CZ-12, FC-05, FC-06, FC-11, VO-11, RT-02, XW-01, XW-02, XW-18, XW-20; A09 PD-20,
+   FL-27.
+
+P5 CNC GTT PROTECTION (about 1,060 lines)
+   Code: orders/cnc_gtt.py (9), orders/cnc_gtt_monitor.py (23); FH-08 the DELIVERY branch FEE L150 to L175; FH-34 OP
+   _finalize_cnc_gtt L2530 to L2552. Cited: main.py L3027 to L3044 and L3109 to L3136; order_reconciler.py L435 to L439
+   and L674 to L707 (A12's calls); the adapter's GTT methods (A04) and the store's GTT methods (A03) at their call sites;
+   scripts/t2_cnc_gtt_realtest.py mapped as A19's behaviour-under-test boundary only (what it calls in A11 code; not
+   production behaviour; not studied further). CncGttMonitor._announce_paper_carry_blind_spot (L362 to L432) is read
+   only as far as needed to establish Live behaviour (Document 08, section 2).
+   Questions: F21 to F25, B6 and B8 for the DELIVERY route, A3 (GTT tracking); C11 and H29 to H34.
+   Ledger items, primary (20): A03 H-05, Q-06, Q-07, Q-08, Q-09, U-28; A04 OA-17, OA-24, OA-25, RD-08, RD-16, RD-22,
+   CS-12, PR-01, PR-13, CG-06, CG-15; A09 PD-05, PD-29, FL-09.
+
+P6 SLIPPAGE AND SHADOW RECORDS (about 1,200 lines)
+   Code: orders/slippage_recorder.py (14), orders/shadow_tracker.py (17). Cited: main.py L2945 to L2969, L3094 to L3101
+   and L3605; order_placer.py L247 and its use of get_price_band; signal_processor.py L1992 (A06); the A15 data boundary
+   of scripts/reconstruct_excursions.py (only whether an A11 record feeds it; not studied).
+   Questions: G26, G28 (their own writes), A3 (shadow tracking); C11 and H29 to H34.
+   Ledger items, primary (12): A03 H-10, H-17, P-01, Q-04, Q-25; A04 RD-01, MO-05, CG-26; A05 LF-12; A06 PQ-12, PQ-13;
+   A09 PD-01.
+
+P7 CROSS-PART SYNTHESIS (written after P1 to P6 are checked; every statement is re-established from the code, with the
+   checked parts used as a map)
+   Content: A4 (the code-defined states and transitions, from the recorded status writes of all A11 paths: trades,
+   orders and gtt_state rows and the in-memory maps; no state model invented); D16 and E18 (races, duplicate actions and
+   sequencing between breakeven, smart target, breach monitor, structure exit, the retries, the emergency exit, the
+   exit-fill handler and the GTT monitor); E20 (idempotency across paths); G27 (the consolidated A12 handoff); G28
+   (sources of truth across position, order, trade and GTT state); H29 (one configuration table: keys, code defaults,
+   committed values; A02 keeps the definitions); H30 (locks, threads, callbacks, schedulers); H31 (restart and recovery,
+   with FH-37 OP rehydrate_fill_map L773 to L839 cited); H32 (errors); H33 (the boundary map with A01 to A10, A12, A13,
+   A15 and A19); H34 (what static evidence cannot establish).
+   Ledger items, primary (11): A01 C14, C15; A02 K-12, K-21; A04 CG-12; A05 FB-01, FB-02, FB-07, FB-14, XC-04; A09 PD-14.
+
+Question map (primary part first): A1 P1 (P4 for the dispatcher's exit side); A2 P1; A3 P1, P2, P3, P5, P6, P7; A4 P7
+(inputs from every part); B5 P1; B6 P1, P5; B7 P1, P2, P4; B8 P1, P5; C9 P3 (P1, P5); C10 P3, P2, P4, P5; C11 every
+part; C12 P3; D13 P3; D14 P3; D15 P3, P2; D16 P7 (P3); E17 P4; E18 P7 (P4); E19 P2; E20 P2, P7; F21 to F25 P5; G26 P6;
+G27 P4, P7; G28 P7 (P6); H29 to H34 every part, consolidated in P7.
+Ledger items by primary part: P1 7, P2 11, P3 21, P4 27, P5 20, P6 12, P7 11 = 109 (each item's receiving-side
+question and part are in the ledger). The M1 records, if D3 (a) or (c) is chosen, follow annex 3. L3 rows: annex 2.
+
+======================================================================================================================
+E. METHOD
+======================================================================================================================
+E1 Helpers: read-only fieldwork helpers (Claude sub-agents). For each part one writer and one checker; then one
+   assembler and one assembly checker: 16 helper runs. At most two run at a time, and the next pair starts only when
+   both have returned (Rama's standing rule).
+E2 Rounds: R1 writers P1 and P2 | R2 checkers P1 and P2 | R3 writers P3 and P4 | R4 checkers P3 and P4 | R5 writers P5
+   and P6 | R6 checkers P5 and P6 | R7 writer P7 | R8 checker P7 | R9 assembler | R10 assembly checker. Rounds 7 to 10
+   run one helper each because each needs the previous output. Then Claude's independent final check (E4).
+   Considered and not recommended: (i) folding P7 into the assembly (14 runs, 8 rounds): the cross-path races, restart
+   and state questions are the topic's highest-risk content and should have their own writer and checker; (ii) running
+   the P7 writer beside an assembler of P1 to P6 (8 rounds): the whole STUDY would then not pass through one assembler
+   and one assembly check (the D-45 and D-46 method).
+E3 Independence: every run is a fresh helper, and no helper checks its own work. A checker receives the part
+   allocation, the common brief, the code, the records and the writer's draft, and none of Claude's conclusions. It
+   checks every statement against the cited lines (CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE, the label
+   included), lists the in-scope material the writer missed (M items with file:line), and checks each inherited-item
+   answer (IDs, owners, classifications, statuses and treatments unchanged; nothing reclassified). Its verdicts govern
+   the assembly. The assembler merges the checked parts into the STUDY and evidence files, applies the verdicts, and
+   builds the coverage matrix (all 140 functions and 37 L3 rows to a part and a STUDY section) and the disposition table
+   of every ledger item. The assembly checker verifies the assembly against the checked parts and, by sample, the code,
+   and verifies both tables for completeness.
+E4 Claude's accountability: Claude writes every brief from this plan; reviews each returned draft and check before the
+   next round (every KNOWN DEFECT-type, UNKNOWN and handoff statement, and at least one in ten of the others, against
+   the code); resolves any writer-checker disagreement by the code and records the resolution; and, after the assembly
+   check, makes an independent final check: all 34 questions answered with file:line; every ledger item (109, plus the
+   M1 records under D3 (a) or (c)) disposed with references; the coverage matrix complete; labels as Document 06,
+   section 4.2 requires (runtime behaviour without surviving evidence is UNKNOWN / NOT ESTABLISHED); no other topic's
+   record, ID, owner, classification, status or treatment changed; no V2 design; the boundaries of direction section 4
+   kept; identifier scan clean; validator PASS. Claude is the STUDY's author and answers for every statement in it.
+E5 Model and effort: Claude Opus 5.5 at max effort on 11 and 12 Dec 2026 (Rama's one-time permission, 11-Dec-2026
+   09:43 IST). For any round that starts on or after 13-Dec-2026, Rama chooses before that round between Opus 5.5 max
+   and Opus 5.5 high (A10's STUDY level under D-48); both are reviewed now, so either choice stays inside the reviewed
+   method (D-50 lesson). Claude Fable 5.2 is not used (Rama's budget rule). Before Round 1, Claude tells Rama that the
+   helpers are ready and asks whether he wants to say anything.
+E6 Safeguards: helpers are read-only on both repositories; the legacy clone has no write permission; nothing in the
+   legacy is run, imported, installed or tested; no endpoint is contacted; every search carries the D-07 exclusions;
+   no credential value, account identifier, personal name other than Rama's, IP or e-mail address (other than the
+   noreply author address) or absolute legacy machine path is written. Each helper writes only under
+   /home/user/a11_fieldwork/<part>/; its first action is a skeleton file; it saves, logs and runs the backup after every
+   sub-section and at least every 15 minutes. The backup script pushes to the temporary branch wip/a11-fieldwork only
+   after the fail-closed identifier scan passes, then checks that the remote head equals the local commit and prints
+   "SAVED AND VERIFIED"; helpers never edit the scanner or its allowlist; a helper's task is not complete until its final
+   save is verified on the remote; after a stop (for example the usage limit) a resumed helper reads its log and saved
+   files and continues from the last save. Copies of the briefs and tools are kept in the project files, so a lost
+   container can be rebuilt. The temporary branch is never merged into main, and no brief, prompt or check file goes into
+   main (D-17).
+E7 STUDY outputs (Document 07, section 5; D-25), in doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/
+   A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/ (the index title, as for A10): A11_STUDY_<date>.md and, in
+   evidence/, A11_SOURCE_FILE_INVENTORY, A11_PRIOR_TOPIC_HANDOFFS (the ledger's content as evidence) and one file per
+   part: A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION, A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT,
+   A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH, A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE, A11_CNC_GTT_PROTECTION,
+   A11_SLIPPAGE_AND_SHADOW_RECORDS, A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP (each _<date>.md). Statement IDs
+   P1-S001 onwards; an A10 statement is always cited with its topic ("A10 P5-S009"). The STUDY classifies nothing as
+   ISSUE or MATCH; points for the AUDIT are listed separately. The AUDIT part plan and intent-source inventory follow
+   ChatGPT's STUDY review (direction step 6).
+
+======================================================================================================================
+F. OPENING COMMIT AND NEXT STEPS
+======================================================================================================================
+1. ChatGPT reviews this plan and the ledger.
+2. Rama decides D1 to D5 (decision sheet).
+3. Claude prepares one exact diff on A10's opening model (ac94171: the TCR entry and D-48): the Topic Completion
+   Register, 128th version (the A11 entry, IN PROGRESS; "Topics not yet opened" from "A11 to A17" to "A12 to A17"), and
+   the Decision Register, 34th version, D-52 (Rama's decisions on D1 to D5); validator, identifier scan and SHA-256.
+4. ChatGPT reviews the exact diff; Rama gives his one commit approval; commit and push; post-push report; ChatGPT
+   verifies the push.
+5. Claude tells Rama the helpers are ready and asks whether he wants to say anything; then Round 1 starts.
+
+======================================================================================================================
+G. WHAT CHATGPT IS ASKED TO REVIEW
+======================================================================================================================
+1. Sections A and B: sources, main, baseline and the scope confirmation (any omitted path).
+2. The ledger: completeness and accuracy of tables L1 to L4, and the reconciliation M1 to M6 (reported, not resolved).
+3. D1 to D3: the facts, the options and Claude's recommendations.
+4. The allocation (section D, annexes 2 and 3): every function, L3 row, question and ledger item allocated once as
+   primary.
+5. The method (section E): helper count and rounds, independence, Claude's final check, model and effort (including the
+   rule for rounds from 13-Dec-2026), and the safeguards.
+6. Anything that should change before Rama decides.
+
+{ANNEX1}
+
+{ANNEX2}
+
+{ANNEX3}
+
+END

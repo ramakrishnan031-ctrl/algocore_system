@@ -903,7 +903,97 @@ Key ownership stays with A02.
   OP L1749 and by the dashboard.)
 
 ## 8. Locks, threads, callbacks, restart and errors (H30 to H32); precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE (8.1 to 8.5)
+
+### 8.1 Threads and locks (H30)
+
+- P3-S098 FACT (STM: which thread runs what): the main thread runs construction, `set_instrument_cache`, `start()`
+  with recovery and the start-up LTP check, and `stop()` (P3-S001, P3-S005, P3-S006, P3-S017, P3-S026); the
+  candle-store timer thread runs `_on_candle_close`, `_process_candle` and `_submit_modify` (P3-S013, P3-S030,
+  P3-S048); the two executor threads with the prefix "smart-tgt-modify" run `_drain_modify` -> `_modify_co_sl`, and
+  from it `unregister_trade` on a terminal reason (P3-S039, P3-S048); the KiteTicker callback thread (data/live_feed.py
+  L151, L522; `_on_reconnect` L378-424) runs `on_reconnect` -> `_recompute_on_reconnect` -> `_modify_co_sl`
+  synchronously (P3-S044, P3-S045); OP's fill-handling threads run `register_trade` (P1's side) and
+  `unregister_trade` (P4's side) (P3-S022, P3-S024).
+- P3-S099 FACT (STM: shared state and locks): `_pending_modify` is guarded by `_pending_lock` (L444-445, L457-458,
+  L465-466); `_inflight_futures` is appended to and rebuilt with no lock by `_submit_modify` on the candle thread
+  (L448-452) and snapshotted and rebuilt with no lock by `_flush_inflight` (L487-492), whose only caller is `stop()`
+  on the main thread (L217). The broker call and the state-store calls of `_modify_co_sl` run outside `_lock`
+  (L591-600, L645-652), and the INSERT of `register_trade` runs after `_lock` is released (L282-295). Each thread
+  uses its own SQLite connection (core/state_store.py L215-225; the comment at L208 names STM's pool of at most 2).
+- P3-S100 INTERPRETATION (STM races, for P7): beside the concurrent modifies of one trade (P3-S049), a future
+  appended on the candle thread while `stop()` rebuilds `_inflight_futures` can be left out of the rebuilt list, so
+  the 5 s wait would not cover it (Python list semantics; reachable only during shutdown with a callback still
+  running, since `stop()` first unregisters the callback, P3-S026).
+- P3-S101 FACT (BEM and SBM, as the code would run): BEM's `on_candle_close`, `_process_trade` and `_advance_sl` (with
+  its sleeps and broker calls) would run on the candle-store timer thread and `register_trade` / `unregister_trade` on
+  OP's fill threads; `_tracked` is accessed under `_lock` (L134-146, L161-164, L170-171, L183-184, L196-207, L223-235,
+  L313-320), `_consecutive_failures` without it (L311, L349-350). SBM's `on_tick` would run on the live-feed consumer
+  thread (P3-S071); `_ltp_cache` is written outside `_lock` (L88-90) and read under it (L112); `_check_breaches` holds
+  `_lock` across the database query, the notifier send, the placement and the database write (L96-100, L103,
+  L183-203, L221-237).
+- P3-S102 INTERPRETATION (blocking, if wired): an SBM pass would hold the live-feed consumer thread through the
+  query, the alert and the placement. The dispatcher calls its subscribers one after another with no handler of its
+  own (main.py L2964-2969), so an exception from SBM would skip the rest of that tick batch for the candle store and
+  the shadow tracker and be logged CRITICAL by the live feed's handler (data/live_feed.py L602-618). BEM's sleeps would
+  hold the candle-store timer thread likewise (P3-S065).
+
+### 8.2 Callbacks and their order
+
+- P3-S103 FACT (callback order): the candle store runs its close callbacks in list order, each in its own `try`
+  (data/candle_store.py L353-368). STM's `_on_candle_close` is appended at STM's construction (STM L150-151; main.py
+  L2973-2988), before `_persist_candle` (main.py L3944), and `start()`'s second registration adds nothing because an
+  equal callable is already listed (data/candle_store.py L197-201). STM selects trades by the candle's
+  `instrument_token` (L366-370); BEM has no such selection (P3-S058). The reconnect lambda builds the tuple
+  `(candle_store.mark_reconnect(ts), smart_tgt.on_reconnect(ts))` (main.py L2993; P3-S003), whose elements Python
+  evaluates left to right (INTERPRETATION by language semantics), so the candle store's reconnect mark comes first.
+
+### 8.3 Restart (H31, P3 side)
+
+- P3-S104 FACT (pointer): stopping is P3-S026 and P3-S027; restore is P3-S089 to P3-S093; the unchecked recovery is
+  P3-S018. P7 consolidates H31 across parts.
+
+### 8.4 Errors (H32): caught, logged, alerted, retried, swallowed or propagated
+
+- P3-S105 FACT (STM error paths, each to its final handler): (a) recovery read or conversion in `start()` (L173,
+  L186-193): not caught in STM; main.py L3976 is unguarded, so the error leaves `main()` (P3-S005, P3-S018). (b)
+  `register_trade`: a duplicate raises ValueError (L260-264); an INSERT failure propagates after the trade was added
+  to `_tracked` (L265-280 before L282-295) and nothing removes it; both reach OP's handler, which logs CRITICAL
+  "order_placer.smart_tgt_register_failed" and continues (OP L2233-2240). (c) `unregister_trade`: see P3-S024 (the
+  caller's handler, OP L2510-2515, logs ERROR). (d) `_on_candle_close` / `_process_candle`: no handler; the candle
+  store's per-callback handler logs ERROR and the remaining trades of that candle are skipped (P3-S030). (e)
+  `_modify_co_sl`: no CO row -> ERROR and failure count without the threshold test (L549-558); rate-limiter exception
+  -> WARNING and skip, no count (L581-589); broker exception -> ERROR with traceback, count, threshold test (L601-615);
+  failed result -> terminal: INFO and unregister (L664-680), otherwise ERROR, count, threshold test (L682-697); state
+  persist failure -> ERROR "SMART_TGT_TRAIL_DB_PERSIST_FAILED", swallowed (L653-662); an exception from the CO-row read
+  or the tick rounding propagates to `_drain_modify`'s catch-all ERROR (L469-478) or, on the reconnect path, as in
+  P3-S047. (f) threshold: CRITICAL log, callback None on the committed wiring (P3-S043). (g) `_submit_modify` after
+  executor shutdown: dropped with no log (L453-458). (h) start-up LTP check: P3-S019 to P3-S021.
+- P3-S106 FACT (BEM and SBM error paths, as the code would run): BEM: `register_trade` / `unregister_trade` raise
+  only into OP's handlers (ERROR, OP L2194-2199, L2521-2526); `on_candle_close` catches every exception per trade
+  (ERROR, no traceback, L176-180), including a ValueError of `calc_sl_limit_price` (P3-S063); the SL lookup turns any
+  exception into ERROR "db_lookup_error" and None, then WARNING "no_sl_order" (L414-419, L264-269); `_tick_for`
+  returns DEFAULT_TICK on any exception, with no log (L111-112); modify exceptions and refusals are logged ERROR and
+  retried, then WARNING and a WARNING alert, a failed alert logged ERROR (P3-S063). SBM: no handler in `on_tick`,
+  `_check_breaches` or `_get_exposed_trades` (P3-S076); `_tick_for` as BEM's (L79-80); a failed alert -> ERROR, the
+  close proceeds (L196-203); every placement exception -> CRITICAL with no traceback and no retry (L238-242,
+  P3-S079); a database write failure -> ERROR, rolled back, swallowed (L284-288).
+
+### 8.5 Precision and invalid values (C11)
+
+- P3-S107 FACT (rounding at P3's call sites): STM rounds the new stop directionally (up for LONG, down for SHORT) to
+  the instrument tick (P3-S041) and passes `symbol`, so the adapter snaps it again to the nearest tick
+  (broker/zerodha_adapter.py L1109-1114); BEM rounds the trigger to the nearest tick and computes the limit with the
+  tick (P3-S063), and the adapter snaps both again; SBM computes a marketable limit with the tick (P3-S077) and the
+  adapter snaps it in `place_order` (L564-569). STM, OP and the adapter receive the same InstrumentCache object
+  (main.py L2522, L2989, L3088); no code gives one to BEM or SBM, whose `_tick_for` then returns DEFAULT_TICK 0.05
+  (BEM L106-107, SBM L74-75). No P3 path sends a quantity in a modify (STM P3-S037; BEM `quantity=None` at the
+  adapter); SBM's emergency order uses the stored `qty_filled` (L111), not a broker position quantity.
+- P3-S108 INTERPRETATION (invalid values; Python float semantics): BEM's and SBM's `_tick_for` map a NaN tick to
+  DEFAULT_TICK (`NaN > 0` is False) but let +inf through (BEM L110, SBM L78). A NaN LTP passes SBM's `ltp <= 0`
+  guards (L85, L113) and then compares False both ways, so no breach is declared (L117-120). A NaN target or entry
+  passes BEM's 0.001 test (L128) and its distance test (L210) and gives a NaN progress that meets no threshold
+  (L219-235), so no milestone fires. STM's NaN and infinity cases are P3-S035 and P3-S042.
 
 ## 9. Cited-only row FH-38 (CO L123-L133; any fact relied on, proved)
 STATUS: IN PROGRESS

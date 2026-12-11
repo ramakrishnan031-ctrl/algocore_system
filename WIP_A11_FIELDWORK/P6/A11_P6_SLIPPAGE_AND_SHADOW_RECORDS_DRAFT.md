@@ -300,7 +300,7 @@ STATUS: DONE
   `qty_filled`) and the exit event's `avg_fill_price` to `close_trade` as `exit_price` (OP L2340, L2370-2378; P4-S096).
 
 ## 3. The shadow tracker
-STATUS: IN PROGRESS, continues at orders/shadow_tracker.py L465 (sub-sections 3.4 onwards)
+STATUS: DONE
 
 ### 3.1 Subscriptions, dispatch and the `enabled` flag
 - P6-S040 [FACT] Both handlers are synchronous subscribers (ST L194-195; P6-S004), so each runs on the thread of the
@@ -389,6 +389,133 @@ STATUS: IN PROGRESS, continues at orders/shadow_tracker.py L465 (sub-sections 3.
   HISTORICAL). Even with `enabled` true, a simulated inning on a symbol that no other path subscribed would receive no
   tick, so it could close only at EOD, at its entry price (P6-S061); whether ticks flowed in production is UNKNOWN /
   NOT ESTABLISHED.
+
+### 3.4 Inning start (innings 2 onwards)
+- P6-S053 [FACT] `_start_simulated_inning(prev_inning, strategy_name, trade_entry, trade_sl, trade_tgt)` (ST L465-532)
+  first calls `self._fx_inning.inc()` (L481), then takes `entry_price = prev_inning.exit_price` (L482), `entry_ts =
+  prev_inning.exit_ts or self._now()` (L483), the direction (L484) and `inning_number = prev_inning.inning_number + 1`
+  (L485). For inning 2 the entry is the `PositionClosed` event's exit price (P6-S044); for inning 3 it is the tick LTP or
+  EOD price at which inning 2 closed (P6-S056).
+- P6-S054 [FACT] It derives `sl_price, tgt_price = self._compute_sl_tgt(entry_price=..., direction=...,
+  strategy_name=..., trade_entry=..., trade_sl=..., trade_tgt=...)` (L488-495; P6-S065) and builds an `Inning` with
+  `is_real=False` and the exit fields `None` (L497-513).
+- P6-S055 [FACT] `self._store.insert_inning(new_inning)` runs inside `try:`; on any exception it logs ERROR "failed to
+  insert inning %d for trade_id=%s: %s" and returns, so the inning is not registered (L516-523). On success it registers
+  the inning under the lock as `self._active_innings[prev_inning.trade_id] = new_inning`, keyed by trade id, replacing
+  any entry for that trade (L526-527), and logs INFO "started inning %d for %s entry=%.2f sl=%.2f tgt=%.2f" (L529-532).
+  Outside the try are the counter increment, `_compute_sl_tgt`, the `Inning` construction and the registration. The
+  method does not test the market hours, the EOD flag or `max_innings`; its two callers do (P6-S047, P6-S059).
+
+### 3.5 Inning close
+- P6-S056 [FACT] `_close_inning(inning, exit_price, exit_reason)` (ST L534-644) takes `now = self._now()` (aware IST) and
+  `now_naive` (L543-544); `pnl_per_share, pnl_pct = _calc_pnl(inning.direction, inning.entry_price, exit_price)`
+  (L546); `duration_sec = max(0, int((now_naive - _make_naive(now_naive, entry_ts)).total_seconds()))`, with `entry_ts`
+  replaced by `now_naive` if `None` (L548-551); and `exit_ts_str = now.isoformat()` (L553). The exit time written is
+  the time of the close call, not a tick or exchange time. Callers pass the tick LTP (L265), or the EOD price (L449).
+- P6-S057 [FACT] Under `self._lock` (L560) it calls `self._store.update_inning_close(trade_id=inning.trade_id,
+  inning_number=inning.inning_number, exit_price=..., exit_ts=exit_ts_str, exit_reason=..., duration_sec=...,
+  pnl_pct=..., pnl_per_share=...)` inside `try:` (L561-571); on any exception it logs ERROR
+  "SHADOW_INNING_CLOSE_DB_FAILED: leaving inning in active set for reconciler recovery ..." and returns without removing
+  the inning and without cascading (L572-579); on success it removes the inning, `self._active_innings.pop(trade_id,
+  None)` (L580). `update_inning_close` runs `UPDATE innings SET exit_price=?, exit_ts=?, exit_reason=?, duration_sec=?,
+  pnl_pct=?, pnl_per_share=? WHERE trade_id = ? AND inning_number = ?` in one transaction (core/state_store.py
+  L2836-2870): no predicate on the row's exit state and no row-count check, and the method returns `None`.
+- P6-S058 [INTERPRETATION] The "reconciler recovery" that the log text and the H-13 comment name (ST L556-559, L574-575)
+  has no counterpart in code: no non-test code outside ST reads or updates `innings` for recovery (git grep of `innings`
+  in non-test code: the store's helpers, reports/daily_report.py L127, ops_dashboard/backend/readers/db_reader.py L956,
+  L1541, scripts/backup_restore_drill.py L58, and comments in orders/order_reconciler.py L2387-2388). An inning whose
+  close failed stays in memory and is retried only if a later tick hits again, or at EOD (P6-S062).
+- P6-S059 [FACT] After a successful close it logs INFO (L582-586), builds `closed_inning` with `exit_ts=now` (aware)
+  by `dc_replace` (L589-597), sends the alert when `alert_per_inning` (L600-601), and cascades when the reason is "SL" or
+  "TGT", `inning.inning_number < self._max_innings`, `not self._eod_fired` (unlocked read) and the market is open
+  (L604-609): it reads `fetch_all("SELECT strategy, entry_actual_price, entry_target_price, sl_initial, tgt_initial FROM
+  trades WHERE trade_id = ?")` outside any try (L611-615), takes `trade_entry` = `entry_actual_price`, else
+  `entry_target_price`, else `None` (L618-622), logs ERROR and does not cascade when the entry, `sl_initial` or
+  `tgt_initial` is `None` (L623-630), and otherwise calls `_start_simulated_inning(prev_inning=closed_inning,
+  strategy_name=t["strategy"], trade_entry=..., trade_sl=float(sl_raw), trade_tgt=float(tgt_raw))` (L631-638); no row:
+  ERROR (L639-644).
+- P6-S060 [INTERPRETATION] A failure of the cascade's trades read (L611-615) leaves `_close_inning` after the update and
+  the removal: the inning is closed in the table and in memory, the next inning is not started, and the exception goes
+  to the caller: from `on_tick` through the dispatcher to the feed's handler, which logs CRITICAL (P6-S006). From
+  `_on_eod_complete` no cascade is attempted (reason "EOD").
+
+### 3.6 The EOD completion
+- P6-S061 [FACT] `_on_eod_complete(event)` (ST L415-461) reads no field of the event (not `fired_date`). It returns when
+  disabled (L426-427); computes `today_iso = self._today_ist()` (L429) and returns with INFO "EOD already fired today
+  (%s), skipping" when `_eod_fired_date == today_iso` (L430-435); under the lock sets `_eod_fired = True`,
+  `_eod_fired_date = today_iso` and copies the active innings (L437-442); for each copy reads, under the lock, `ltp =
+  self._last_price.get(ing.symbol, ing.entry_price)` and calls `self._close_inning(ing, ltp, "EOD")` (L445-450); then
+  clears `_active_innings` under the lock (L455-456) and logs INFO with the count (L458-461). With no tick for the symbol
+  the close price is the inning's own entry price, so `pnl_per_share` and `pnl_pct` are 0.0 (P6-S045).
+- P6-S062 [INTERPRETATION] A failed EOD update (P6-S057) leaves that inning's row open in the table, and the clear at
+  L455-456 then removes it from memory, so this process never closes it (the FIX-023 comment at L452-454 accepts this).
+  An exception escaping `_close_inning` (only its arithmetic is outside a try when the reason is "EOD") would leave the
+  loop before the clear, reach the EOD publisher as `EventDispatchError` (P6-S040; caught there, section 4), and leave
+  the remaining innings in memory with `_eod_fired` already true; a second event the same day is skipped by the date
+  test (L430).
+- P6-S063 [FACT] `_eod_fired` is assigned only at ST L164 (False), L185 and L440 (True); nothing resets it. The cascade
+  tests read `_eod_fired` with no date comparison (L404, L607); only the duplicate-event test compares
+  `_eod_fired_date` with today (L430).
+- P6-S064 [INTERPRETATION] In a process that stays up past midnight after an EOD, `_eod_fired` stays true, so no inning 2
+  or 3 is started on any later day of that process, while a new day's `EodSquareoffComplete` is still handled (its date
+  differs). Whether a Live process ever spans two trading days is A01's (service window) and is not established here.
+
+### 3.7 The stop and target derivation (L1-010 and L1-082, P6 side)
+- P6-S065 [FACT] `_compute_sl_tgt` (ST L648-685): when `self._strategies` is truthy and holds `strategy_name`, it returns
+  `_derive_sl_tgt_from_strategy(entry_price, direction, strategy)` (L666-668). Otherwise it uses the trade's effective
+  percentages: `sl_pct = abs(trade_entry - trade_sl) / trade_entry` and `tgt_pct = abs(trade_tgt - trade_entry) /
+  trade_entry` when `trade_entry` is truthy and positive, else the literals 0.01 and 0.02 (L671-676); then for "LONG"
+  `sl = entry * (1 - sl_pct)`, `tgt = entry * (1 + tgt_pct)` and for any other direction `sl = entry * (1 + sl_pct)`,
+  `tgt = entry * (1 - tgt_pct)` (L678-685). No tick rounding, band clamp or A09 call is made on this path.
+- P6-S066 [FACT] (L1-010, P6 side) On the committed wiring no strategy dict reaches the tracker: main.py passes no
+  `strategies` (L2946-2958), the parameter defaults to `None` (ST L128) and is stored as `None` (L144), and main.py
+  L2946 is the only non-test construction (git grep of `ShadowTracker(`). So the strategy-derived reads are dead on that
+  wiring: the inning-1 test at L327 is false and the row's `tgt_initial` is used (L346); the strategy test at L666 is
+  false and the effective-percentage fallback is used (L670-685). The strategy fields named at those sites
+  (`tgt_method`, `tgt_risk_reward` at L329, L334; `sl_method`, `sl_pct`, `sl_min_pct`, `sl_max_pct`, `tgt_method`,
+  `tgt_pct`, `tgt_risk_reward` at L825-855) are read by no A11 reader on the committed wiring.
+- P6-S067 [FACT] `_derive_sl_tgt_from_strategy(entry_price, direction, strategy)` (ST L813-861), unreachable as P6-S066:
+  maps `sl_method` "ATR" to "FIXED_PCT" (L825-827); for "FIXED_PCT" calls A09's `calc_sl_price(direction, entry_price,
+  float(strategy.sl_pct))` (L829-830), else `sl = entry_price` (L831-832); clamps the stop distance into
+  `[sl_min_pct, sl_max_pct]` of the entry (L835-841); maps `tgt_method` "ATR" to "FIXED_PCT" (L844-846); "FIXED_PCT"
+  gives `entry * (1 ± tgt_pct)` (L848-853), "RISK_REWARD" calls A09's `calc_tgt_price(direction, entry_price, sl,
+  float(strategy.tgt_risk_reward))` (L854-855), and any other method gives twice the stop distance (L856-859). The
+  docstrings name the type `StrategySchema` (ST L113, L660); the strategies model is `StrategyConfig`
+  (strategies/schema.py L42), which declares these fields (L85-95). A09's formulas are not re-audited here.
+- P6-S068 [FACT] (L1-082, P6 side) The tracker's stop and target come from two places: the FIXED_PCT/RISK_REWARD copy in
+  `_derive_sl_tgt_from_strategy` (above) and the effective-percentage fallback in `_compute_sl_tgt` (P6-S065), plus the
+  inning-1 `calc_tgt_price` recalculation (P6-S044). On the committed wiring only the fallback is reachable, and only
+  when `enabled` is true; with the committed `enabled: false` none of them runs (P6-S013).
+
+### 3.8 Alerts and effect telemetry
+- P6-S069 [FACT] `_send_alert(inning)` (ST L689-747) returns when `self._notifier` is `None` (L691-692); otherwise, inside
+  `try:`, it picks the label and emoji from the exit reason (L694-700), reads `fetch_all("SELECT qty_filled FROM trades
+  WHERE trade_id = ?")` inside a nested try that sets the total to `None` on failure (L703-713), formats the title
+  `f"[{self._mode}] {emoji} {reason} — {inning.symbol}"` and a body with exit price, direction, P&L and inning number
+  (L715-736), and calls A14's `self._notifier.send(severity="INFO", title=title, body=body,
+  source_module="shadow_tracker")` (L737-742); `except Exception` logs ERROR "alert failed for inning %d %s: %s"
+  (L743-747). The send runs on the caller's thread: the publisher's (inning 1, P6-S040) or the feed consumer's (tick
+  closes) or the EOD publisher's (EOD closes).
+- P6-S070 [FACT] Effect telemetry (A15's; call and consequence only): `_effect_handle("shadow_tracker")` at
+  construction registers the name as constructed (ST L138; core/effect_telemetry.py L102-114), and `self._fx_inning.inc()`
+  adds 1 to an in-memory counter at every simulated-inning start, before the row write (ST L481;
+  core/effect_telemetry.py L84-87, "Cannot raise"). It changes no trading state. The registry entry
+  (config/expected_managers.yaml L205-211) declares the tracker "expected-dormant" with the texts "ctor: main.py:2524",
+  "effect_point: orders/shadow_tracker.py:461 _start_simulated_inning" and "shadow.enabled=false (yaml:402)"; at the
+  baseline the construction is main.py L2946, the method starts at ST L465 with the increment at L481, and the key is
+  SYS L504 (intent-source line numbers that do not match the baseline).
+
+### 3.9 Time and market-hours reads
+- P6-S071 [FACT] `_now()` returns `time_authority.now_ist()` when the injected object has that attribute, else the module
+  function (ST L751-755); with the module injected (P6-S003) it is `datetime.now(tz=IST)` (core/time_authority.py
+  L94-99). `_today_ist()` likewise returns `today_ist()`, "YYYY-MM-DD" (ST L757-761; core/time_authority.py L107-109).
+  The market-hours read is `self._market_windows.is_market_open(self._now())`, only in the two cascade tests (L405, L608).
+  `_parse_ts` falls back to `now_ist()` (L871-872, L880-881).
+- P6-S072 [INTERPRETATION] The `exit_ts` text differs by path: inning 1's is the naive value from `_parse_ts` or
+  `_now().replace(tzinfo=None)` written by `isoformat()` (no offset; P6-S043, P6-S046), while every later close writes
+  `now.isoformat()` of an aware time (with "+05:30"; P6-S056), and inning 3's `entry_ts` is that aware time (P6-S059).
+  The date prefix is the same, so `get_innings_for_date`'s `substr(entry_ts, 1, 10)` filter (core/state_store.py
+  L2889-2904) is unaffected.
 
 ## 4. Events: publishers reaching these handlers, thread and dispatch mode (G26)
 STATUS: IN PROGRESS

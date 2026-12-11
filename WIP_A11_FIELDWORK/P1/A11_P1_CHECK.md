@@ -15,9 +15,9 @@
 
 Conventions used in this check. Line numbers are at the baseline (legacy clone 970aabf; every cited working-tree file
 was hash-equal to its baseline blob). OP, OM, FEE, CO, LIM as in the draft; "monitor" = broker/order_monitor.py;
-"adapter" = broker/zerodha_adapter.py; "pm" = orders/price_math.py. Label rule applied (A01_AUDIT_2026-11-05.md
-section 1.6, algocore_system doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A01_.../A01_AUDIT_2026-11-05.md
-L48-51): what the code text shows (a call, a signature, a `raise` statement, which `except` clauses exist on a path)
+"adapter" = broker/zerodha_adapter.py; "pm" = orders/price_math.py. Label rule applied (A01_AUDIT_2026-11-05.md section 1.6, in algocore_system
+doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A01_SYSTEM_ORCHESTRATION_STARTUP_RUNTIME_AND_SHUTDOWN/:
+classifications L44, KNOWN DEFECT rule L45-50): what the code text shows (a call, a signature, a `raise` statement, which `except` clauses exist on a path)
 is accepted as FACT; a consequence that rests only on the interpreter's semantics (for example a call that cannot bind
 its arguments raising TypeError, or `float(None)` raising) is INTERPRETATION, and is corrected where the draft labels it
 FACT. A minor range imprecision that changes no fact (for example main.py "L3061-3086", where the arguments end at
@@ -52,7 +52,7 @@ L3086 and the closing parenthesis is L3087) is not counted as a correction.
 | P1-S025 | CONFIRMED | OP L2156-2171, L2173-2199, L2201-2240; routes (b), (c) make none. |
 | P1-S026 | CONFIRMED | OP L2174-2179, `__slots__` L498-503 without strategy_obj, L479-536; uses only at OP L2177, L2178, L2183; main.py passes no `breakeven_manager`; OP L577, L622. |
 | P1-S027 | CONFIRMED | OP L2180-2199; keywords match orders/breakeven_manager.py L116-126. |
-| P1-S028 | CONFIRMED | OP L2204-2208; main.py L3071, L3072, L2973-2988; ValueError OP L597-603 (raise L598-603). |
+| P1-S028 | CONFIRMED | OP L2204-2208; main.py L3071, L3072, L2973-2988; ValueError OP L597-603. |
 | P1-S029 | CORRECTED | Label only. "(L2213; a NULL column would raise TypeError)" is interpreter semantics (`float(None)`), INTERPRETATION, not FACT. All lines verified: OP L2209-2240, L2211-2212, L2213, L2214-2221, L2222-2232, L2230-2231; smart_tgt_manager.py L237-248, L251, L260-262. |
 | P1-S030 | CONFIRMED | OP L121-124 (OP-NS2), L2194-2199, L2233-2240, comment L2202-2203. |
 | P1-S031 | CONFIRMED | OP L2825-2833; reads at L2873-2880, L2899-2906, L3050-3057, L3122; no DB or broker read before L2908. |
@@ -167,7 +167,6 @@ L3086 and the closing parenthesis is L3087) is not counted as a correction.
 | P1-S140 | CONFIRMED | OP L1623-1650 (condition L1624-1628), L1652-1675 (condition L1653); `_persist_entry_orders` OP L4637-4706, SL spec `if` L4680, TGT spec `if` L4692, comment L4677-4679; matches ledger Rev2 FH-38. |
 | P1-S141 | CONFIRMED | CO L123-133, L134-135, L137-142. |
 | P1-S142 | CONFIRMED | OP L1589-1607, L1609-1620, L1676-1731, L1742-1763. Note: place() facts outside FH-38's range (ledger L3: OP L1563-1731), such as OP L961, L964, L1005, L1014, L1064-1070, L1449 and the alert L1742-1763, are cited as A10's where used (P1-S012, P1-S015, P1-S024, P1-S033, P1-S034, P1-S114). |
-
 | P1-S143 | CONFIRMED | OP L2204-2208, L2209-2240; main.py L3071-3072; smart_tgt_manager.py L237. Note: "`smart_tgt.enabled` plays no part" holds for the registration; the key is read for the ORDER PLACED alert's smart-target line (P1-S123 and P1-S124 corrected; P1-M03). |
 | P1-S144 | CORRECTED | Label. The KNOWN DEFECT (provisional) label it repeats is not supported (condition (c) fails; P1-S055), and "raises TypeError ... the TGT placed at the broker is not cancelled, the hard kill at OP L3268 is skipped, and the exception leaves ..." is INTERPRETATION (Python binding semantics), not FACT. The cancel facts (P1-S104 to P1-S107; OP L4531 with a variety, P4's) are right. |
 | P1-S145 | CORRECTED | FACT and INTERPRETATION, two points. (1) The INTERPRETATION "after the fill, an alert only when the after-check finds a mismatch or a P2/A13 path alerts" omits route (b)'s PARTIAL FILL alert, which follows every route (b) protective call that returns (OP L1898-1912; P1-S021 as corrected). (2) The answer omits the ORDER PLACED body's smart-target line: "Smart TGT monitoring: ACTIVE (FIXED mode)" whenever a manager, a config and `smart_tgt.enabled` are set (OP L1746-1750, L860-863, L868), as they are at the committed wiring (main.py L3071-3072; config/system_config.yaml L642), while the registration it announces is never reached for a LIMIT_TRIPLE trade (P1-S028); A10 AS-11 part (iii) records the text (A10_AUDIT_2026-12-09.md L1325-1326); the A11-side fact is the unreached registration (P1-M03). The rest (P1-S024, P1-S098, P1-S100, P1-S139, P1-S140) is right. |
@@ -308,7 +307,8 @@ The six notes of P1-S164 (section 12.3 of the draft).
    leg", OP L3259, and the docstring's "Never raises", OP L4587; no source supports the outcome). Supported label: FACT
    (the one-argument call, the two-parameter signature, the route's reachability) and INTERPRETATION (the TypeError and
    its consequences, Python semantics), latent on the committed wiring; the same applies at P1-S108 (third row),
-   P1-S144, P1-S148 and P1-S159 (h). Precedent: A01's C7c, downgraded when (c) failed.
+   P1-S144, P1-S148 and P1-S159 (h). Precedent: A01's C7c, where (a), (b) and (d) held and (c) failed because no
+   documented option reaches the case, recorded ISSUE / FACT (A01_AUDIT_2026-11-05.md L370, L2617).
 6. `emergency_exit_buffer_pct` in FH-35. CONFIRMED. OrderPlacer stores it (OP L593, L624) and reads it only in
    `_emergency_market_exit` (OP L3905; P2's), which P1's generic route calls (OP L2940-2943); P1's own methods do not
    read it. main.py also passes the same key to the kill switch (main.py L2250; A13's).
@@ -319,11 +319,10 @@ STATUS: DONE
 
 - Statements checked: 164 (P1-S001 to P1-S164), each with one verdict.
 - CONFIRMED: 134. CORRECTED: 30. NOT SUPPORTED: 0. OUT OF SCOPE: 0.
-- CORRECTED, by kind:
+- CORRECTED, by kind (a statement can fall under two kinds):
   - label only (an interpretation labelled FACT, or the KNOWN DEFECT label): 6, P1-S029, P1-S055, P1-S108, P1-S131,
     P1-S144, P1-S148;
-  - a line number or range: P1-S010, P1-S074, P1-S081, P1-S138 (P1-S002, P1-S074 and P1-S081 also carry a fact
-    correction);
+  - a line number or range: P1-S002, P1-S010, P1-S074, P1-S081, P1-S138;
   - a fact or its scope: P1-S002, P1-S015, P1-S021, P1-S023, P1-S074, P1-S081, P1-S097, P1-S100, P1-S102, P1-S115,
     P1-S116, P1-S120, P1-S123, P1-S124, P1-S126, P1-S132, P1-S136, P1-S145, P1-S154, P1-S159, P1-S160, P1-S164.
 - The corrections that change a substantive answer: the `smart_tgt.enabled` key is read (OP L1749, the ORDER PLACED
@@ -337,7 +336,9 @@ STATUS: DONE
   interpreter semantics), and corrected.
 - KNOWN DEFECT rule: applied to P1-S055 (and its repetitions P1-S108, P1-S144, P1-S148, P1-S159 (h), P1-S164 (5)):
   (a) holds, (b) holds, (c) fails, (d) holds; supported label FACT and INTERPRETATION, latent. No other statement
-  carries the label; no other certain-failure mechanism was found that meets all four conditions.
+  carries the label; no other certain-failure mechanism was found that meets all four conditions (the breakeven
+  gate's `strategy_obj` condition, P1-S026, can never hold, but that registration is A10's AL-06 (L1-094, P3's
+  question), no manager is wired and condition (c) fails there as well).
 - MISSED items: 4 (P1-M01 to P1-M04).
 - Inherited items and M1 records: 11 checked (7 L1 items, 4 M1 records); 1 discrepancy, L1-093 (A10 AS-11):
   Classification, Status and Treatment copied from Revision 1's shifted fields (section C).

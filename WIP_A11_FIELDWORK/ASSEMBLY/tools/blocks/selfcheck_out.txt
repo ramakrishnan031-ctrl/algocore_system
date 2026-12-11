@@ -1,0 +1,48 @@
+PASS | IDs P1 | draft 164, carried 164 in draft order, adopted P1-M01,P1-M03,P1-M04,P1-M02, total 168 (expected 168)
+PASS | IDs P2 | draft 210, carried 210 in draft order, adopted P2-M02,P2-M01,P2-M04,P2-M05, total 214 (expected 214)
+PASS | IDs P3 | draft 118, carried 118 in draft order, adopted P3-M05,P3-M04,P3-M01,P3-M02,P3-M03, total 123 (expected 123)
+PASS | IDs P4 | draft 193, carried 193 in draft order, adopted P4-M02,P4-M03,P4-M01, total 196 (expected 196)
+PASS | IDs P5 | draft 123, carried 123 in draft order, adopted P5-M01,P5-M02,P5-M03,P5-M04,P5-M05, total 128 (expected 128)
+PASS | IDs P6 | draft 143, carried 143 in draft order, adopted P6-M01,P6-M02,P6-M03, total 146 (expected 146)
+PASS | IDs P7 | draft 133, carried 133 in draft order, adopted P7-M01,P7-M02, total 135 (expected 135)
+PASS | IDs total | 1110
+PASS | ledger rows DONE or CONFLICT | rows 205, DONE 205, CONFLICT 0
+PASS | BC-01 evidence text = binding text, character for character (line breaks kept) | P3-S033, 973 characters
+PASS | BC-01 STUDY block quote = binding text | STUDY line 304
+PASS | BC-02 evidence text = binding text, character for character (line breaks kept) | P4-S145, 658 characters
+PASS | BC-02 STUDY block quote = binding text | STUDY line 411
+PASS | P7-S095 row 7 '(d) fails' with P-2 | final text has '(d) fails': True
+PASS | P7-M01 'attempted' | 
+PASS | P7-S119 per P-7; no OPEN FOR RAMA in final text | - P7-S119 FACT (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P
+PASS | P7-S120 per P-7; no OPEN FOR RAMA in final text | - P7-S120 FACT (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery
+PASS | P7-S121 per P-8; no OPEN FOR RAMA in final text | - P7-S121 FACT (P3-SQ1). Facts: neither BEM nor SBM is constructed on 
+PASS | P7-S122 per P-8; no OPEN FOR RAMA in final text | - P7-S122 FACT (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET',
+PASS | P7-S123 per P-8; no OPEN FOR RAMA in final text | - P7-S123 FACT (P3-SQ3). Facts: STM sends its trailed stop through the
+PASS | P7-S124 per P-8; no OPEN FOR RAMA in final text | - P7-S124 FACT (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test cal
+PASS | P7-S125 per P-8; no OPEN FOR RAMA in final text | - P7-S125 FACT (P3-SQ5, with P3-S113 as corrected). Facts: OP imports 
+PASS | P7-S126 per P-8; no OPEN FOR RAMA in final text | - P7-S126 FACT (P4 SQ-1). Facts: SEM is not built at the committed con
+PASS | P7-S127 per P-8; no OPEN FOR RAMA in final text | - P7-S127 FACT (P4 SQ-2). Facts: an exit leg's orders row receives its
+PASS | P7-S128 per P-8; no OPEN FOR RAMA in final text | - P7-S128 FACT (P4 SQ-3). Facts: an exit leg the broker reports with a
+PASS | P7-S131 per P-6; no OPEN FOR RAMA in final text | - P7-S131 FACT (P6 SQ-1). Facts from the index (rule 11): reports/ is 
+PASS | STUDY 19.1 = P7-S129, P7-S130, P7-S132 | P7-S129,P7-S130,P7-S132
+PASS | OPEN FOR RAMA in the STUDY only in section 19 (and 1.5's note) | lines [55, 963, 965, 967, 969, 971, 973]; outside 19: [55]
+PASS | 34 questions mapped in 1.8 | 34 rows
+PASS | matrix A: 140 functions, none NOT COVERED | 140 rows
+PASS | matrix B: 38 FH rows | 38 rows
+PASS | handoffs: 100 + 9 + 54 + 6 + 25, each once | [100, 9, 54, 6, 25]
+PASS | handoffs: 200 part entries, each with one disposition | 200 dispositions
+PASS | handoffs: every L4 entry has its A11-side line | 25
+PASS | no statement labelled KNOWN DEFECT | 
+PASS | STUDY: ISSUE or MATCH only in negations or quoted inherited text | lines 66, 724
+INFO | 'approved' in A11_STUDY_2026-12-12.md | 9 occurrences, 2 of them 'not approved'
+INFO | 'approved' in A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_CNC_GTT_PROTECTION_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | 3 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | 6 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SOURCE_FILE_INVENTORY_2026-12-12.md | 1 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | 6 occurrences, 1 of them 'not approved'
+PASS | Status line in the STUDY and the nine evidence files | 
+PASS | every statement ID cited in the STUDY exists | 906 IDs cited; missing: [] (P2-M03 is named only as the item not adopted)

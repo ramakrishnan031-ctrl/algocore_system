@@ -19,3 +19,4 @@
 12-Dec-2026 02:26 IST assembler STUDY sections 9 to 14 (P7 synthesis; H29 to H33; the Round 4 record section 6 lead at the end of section 14; ledger row C205 applied) done
 12-Dec-2026 02:32 IST assembler STUDY sections 17 to 19 (UNKNOWN items A11-U-01 to A11-U-18 with the map of every part item; the 197 AUDIT points copied from the parts' indexes and P7-S118 by tools/gen_s18.py; scope questions by tools/gen_s19.py) done
 12-Dec-2026 02:40 IST assembler STUDY header and sections 1, 2, 15, 16 and 20 (evidence index by tools/gen_s20.py: 1,084 draft statements and 26 adopted items, 1,110) done; STUDY assembled, 20 sections; ledger row C205 DONE
+12-Dec-2026 02:44 IST assembler assembly log completed (BC table; notes N-23 to N-29; self-check 38 PASS, 0 FAIL; counts; deviations D-1 to D-3) done

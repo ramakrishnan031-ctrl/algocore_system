@@ -228,11 +228,41 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 
 ## 2. BC table (binding record, section 4)
 
-STATUS: IN PROGRESS
+STATUS: DONE (12-Dec-2026 02:44 IST)
+
+| Entry | STUDY section | STUDY statement ID | Applied text = section 1 or 2 | Verified by R10 | Claude's final check |
+|---|---|---|---|---|---|
+| BC-01 | 5.2 (block quote after the bullet on P3-S030 to P3-S032; STUDY line 304); evidence: EV-P3 s.2.4, P3-S033 | P3-S033 | YES: equal to section 1 "as it must read after the change", [[ ]] removed, character for character with the record's line breaks (self-check; marker "(binding correction BC-01, binding record Rev 1)") | | |
+| BC-02 | 6.8 (block quote after the bullet on P4-S143, P4-S144 and P4-S146; STUDY line 411); evidence: EV-P4 s.8.3, P4-S145 | P4-S145 | YES: equal to section 2 "as it must read after the change", [[ ]] removed, character for character with the record's line breaks (self-check; marker "(binding correction BC-02, binding record Rev 1)") | | |
+
+Applied text, BC-01 (STUDY 5.2 and EV-P3 P3-S033; in the evidence file the first line carries the prefix "- P3-S033 " and the others a two-space indent):
+
+  > INTERPRETATION (adverse moves): `distance_pct` is an absolute value (L508), so it also grows when price moves
+  > against the trade. For a LONG trade whose highest high since registration is at least trigger_pct below entry
+  > (price fell after the fill and stayed there), the function returns entry x (1 + trigger + steps x step), above entry
+  > and above every high seen; SHORT symmetrically (a lowest low at least trigger_pct above entry yields an SL below
+  > entry). It is submitted only if it passes the existing ratchet comparison with current_sl (L521-528) and still
+  > passes after tick rounding (L570-574); with current_sl on the ordinary protective side of entry, it passes the
+  > comparison. The docstring (ST4, L17-20) states no sign, and the committed yaml comment says "arm trailing once
+  > price moves this fraction toward target" (config/system_config.yaml L643): intent sources for the AUDIT. Reachable
+  > only with a tracked trade (P3-S012), so the KNOWN DEFECT test fails at (c).
+
+Applied text, BC-02 (STUDY 6.8 and EV-P4 P4-S145; same form, prefix "- P4-S145 "):
+
+  > [INTERPRETATION] (L1-029) Of the direct SQL writes in the structure-exit helper, the write in (2) sets
+  > orders.status = 'CANCELLED' without a status predicate and without reading the cancel call's returned result (a
+  > raised exception skips the write). Nothing guards it against overwriting a row that has meanwhile become
+  > COMPLETE or PARTIAL (P4-S039). Separately, the event-driven write in (6) writes the status reported by
+  > OrderStatusChanged, including CANCELLED. The OCO path leaves the row to the monitor's report (P4-S123). Of the
+  > trades status writes, (1) relies on the trigger alone for its from-state, and (4) carries its predicate in the WHERE
+  > clause.
+
+No part checker's verdict changed either statement (P3 CHECK A: CONFIRMED for P3-S033; P4 CHECK A: CONFIRMED for
+P4-S145), so no checker correction meets a binding text; the Resolution lines in EV-P3 and EV-P4 say so.
 
 ## 3. Notes for Claude
 
-STATUS: IN PROGRESS
+STATUS: DONE (N-01 to N-29; 12-Dec-2026 02:44 IST)
 
 Each note: what was found, where (file:line at the time of writing), and what the assembler did. Nothing here is
 decided by the assembler; every item is for Claude.
@@ -316,11 +346,128 @@ decided by the assembler; every item is for Claude.
 - N-22 (OPEN FOR RAMA in replaced statements). In P7-S119 to P7-S128 and P7-S131 the final text holds no "OPEN FOR
   RAMA"; the words remain only inside their "Draft wording" quotes and in the Resolution lines that name the replaced
   sentence.
+- N-23 ("approved" outside "not approved"; BRIEF_ASSEMBLY section 11). Literal occurrences remain: the STUDY's Related
+  documents line names "the approved A01 to A10 records" as BRIEF_ASSEMBLY section 8 requires (STUDY L8); the STUDY
+  section 1.5 notes (L52, L57) and P7-S131 in 19.2 (L978) quote "answered by the approved index" (P-6, H5-1). In the
+  evidence files the occurrences are carried texts (P6-S142, P7-S131 and the P7 revision history, the D-52 quotation
+  and the ledger's texts in EV-HO) and the evidence files' Related documents lines. None says that the STUDY or any
+  evidence file is approved. Counts per file in section 4 (INFO lines). Reported to Claude; also STUDY 1.5.
+- N-24 (STUDY section 17). The A11-U-01 to A11-U-18 numbering and grouping by subject are the assembler's: U-01 to
+  U-11 follow P7-S116 (1) to (11); U-12 to U-18 gather the parts' items P7-S116 does not name; a map at the end of
+  section 17 places every item of P1-S158, P2-S206/S207, P3-S112/S115-S118, P4-S135/S185, P5-S117 and P6-S137. No
+  item is new. Reported to Claude; also STUDY 1.5.
+- N-25 (STUDY section 18). The 197 AUDIT points (P7-S118 18, P1-S159 17, P2-S208 29, P3-AP01 to AP29 29, P4 AP-01 to
+  AP-44 44, P5 AP-01 to AP-30 30, P6 AP-01 to AP-30 30) are copied from their final texts by tools/gen_s18.py under
+  their own IDs, without an A11-AP numbering (A10's STUDY used A10-AP-nn); nothing is merged. Reported to Claude;
+  also STUDY 1.5.
+- N-26 (STUDY 1.8). The statements per question come from P1-S156 (P1's index), EV-P2 s.11.5 (P2's) and, for P3 to
+  P7, the parts' sections whose headings name the question (for A4 the inputs P4 s.8.3, P5 s.7, P6 s.6). The plan's
+  question map gives the parts. Reported to Claude; also STUDY 1.5.
+- N-27 (STUDY sections 2, 15, 16 and the 1.7 table). These are the assembler's summaries of the cited statements;
+  each sentence cites its statements; the 1.7 table's "Result as carried" column summarises the tests in final texts,
+  check notes and Resolution lines. Reported to Claude for the independent check.
+- N-28 (P1-S164 and P7-S133, the writers' open points). Carried as written; listed in STUDY 1.5 and named in the
+  section 19 introduction, not treated as scope questions. Reported to Claude.
+- N-29 (writes outside ASSEMBLY/). A find for files newer than A11_ASSEMBLY_START_LOG.md outside ASSEMBLY/ lists only
+  /home/user/a11_fieldwork/tools/.backup.lock (the backup script's lock) and, in /tmp, the environment's own
+  env-manager logs; /tmp's directory time changed during the run (last about 02:42 IST). The assembler's own commands
+  wrote no file there (its files were written with the Write tool or with small here-documents, which bash 5.2 passes
+  through pipes). Reported to Claude.
 
 ## 4. Self-check
 
-STATUS: IN PROGRESS
+STATUS: DONE (12-Dec-2026 02:44 IST; tools/selfcheck.py, output below, 38 PASS, 0 FAIL)
+
+```
+PASS | IDs P1 | draft 164, carried 164 in draft order, adopted P1-M01,P1-M03,P1-M04,P1-M02, total 168 (expected 168)
+PASS | IDs P2 | draft 210, carried 210 in draft order, adopted P2-M02,P2-M01,P2-M04,P2-M05, total 214 (expected 214)
+PASS | IDs P3 | draft 118, carried 118 in draft order, adopted P3-M05,P3-M04,P3-M01,P3-M02,P3-M03, total 123 (expected 123)
+PASS | IDs P4 | draft 193, carried 193 in draft order, adopted P4-M02,P4-M03,P4-M01, total 196 (expected 196)
+PASS | IDs P5 | draft 123, carried 123 in draft order, adopted P5-M01,P5-M02,P5-M03,P5-M04,P5-M05, total 128 (expected 128)
+PASS | IDs P6 | draft 143, carried 143 in draft order, adopted P6-M01,P6-M02,P6-M03, total 146 (expected 146)
+PASS | IDs P7 | draft 133, carried 133 in draft order, adopted P7-M01,P7-M02, total 135 (expected 135)
+PASS | IDs total | 1110
+PASS | ledger rows DONE or CONFLICT | rows 205, DONE 205, CONFLICT 0
+PASS | BC-01 evidence text = binding text, character for character (line breaks kept) | P3-S033, 973 characters
+PASS | BC-01 STUDY block quote = binding text | STUDY line 304
+PASS | BC-02 evidence text = binding text, character for character (line breaks kept) | P4-S145, 658 characters
+PASS | BC-02 STUDY block quote = binding text | STUDY line 411
+PASS | P7-S095 row 7 '(d) fails' with P-2 | final text has '(d) fails': True
+PASS | P7-M01 'attempted' | 
+PASS | P7-S119 per P-7; no OPEN FOR RAMA in final text | - P7-S119 FACT (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P
+PASS | P7-S120 per P-7; no OPEN FOR RAMA in final text | - P7-S120 FACT (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery
+PASS | P7-S121 per P-8; no OPEN FOR RAMA in final text | - P7-S121 FACT (P3-SQ1). Facts: neither BEM nor SBM is constructed on 
+PASS | P7-S122 per P-8; no OPEN FOR RAMA in final text | - P7-S122 FACT (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET',
+PASS | P7-S123 per P-8; no OPEN FOR RAMA in final text | - P7-S123 FACT (P3-SQ3). Facts: STM sends its trailed stop through the
+PASS | P7-S124 per P-8; no OPEN FOR RAMA in final text | - P7-S124 FACT (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test cal
+PASS | P7-S125 per P-8; no OPEN FOR RAMA in final text | - P7-S125 FACT (P3-SQ5, with P3-S113 as corrected). Facts: OP imports 
+PASS | P7-S126 per P-8; no OPEN FOR RAMA in final text | - P7-S126 FACT (P4 SQ-1). Facts: SEM is not built at the committed con
+PASS | P7-S127 per P-8; no OPEN FOR RAMA in final text | - P7-S127 FACT (P4 SQ-2). Facts: an exit leg's orders row receives its
+PASS | P7-S128 per P-8; no OPEN FOR RAMA in final text | - P7-S128 FACT (P4 SQ-3). Facts: an exit leg the broker reports with a
+PASS | P7-S131 per P-6; no OPEN FOR RAMA in final text | - P7-S131 FACT (P6 SQ-1). Facts from the index (rule 11): reports/ is 
+PASS | STUDY 19.1 = P7-S129, P7-S130, P7-S132 | P7-S129,P7-S130,P7-S132
+PASS | OPEN FOR RAMA in the STUDY only in section 19 (and 1.5's note) | lines [55, 963, 965, 967, 969, 971, 973]; outside 19: [55]
+PASS | 34 questions mapped in 1.8 | 34 rows
+PASS | matrix A: 140 functions, none NOT COVERED | 140 rows
+PASS | matrix B: 38 FH rows | 38 rows
+PASS | handoffs: 100 + 9 + 54 + 6 + 25, each once | [100, 9, 54, 6, 25]
+PASS | handoffs: 200 part entries, each with one disposition | 200 dispositions
+PASS | handoffs: every L4 entry has its A11-side line | 25
+PASS | no statement labelled KNOWN DEFECT | 
+PASS | STUDY: ISSUE or MATCH only in negations or quoted inherited text | lines 66, 724
+INFO | 'approved' in A11_STUDY_2026-12-12.md | 9 occurrences, 2 of them 'not approved'
+INFO | 'approved' in A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_CNC_GTT_PROTECTION_2026-12-12.md | 2 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | 3 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | 6 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_SOURCE_FILE_INVENTORY_2026-12-12.md | 1 occurrences, 1 of them 'not approved'
+INFO | 'approved' in A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md | 6 occurrences, 1 of them 'not approved'
+PASS | Status line in the STUDY and the nine evidence files | 
+PASS | every statement ID cited in the STUDY exists | 906 IDs cited; missing: [] (P2-M03 is named only as the item not adopted)
+```
+
+Not checkable by script and checked by reading: nothing was written outside ASSEMBLY/ by the assembler (N-29); the
+STUDY's ISSUE/MATCH lines 66 and 724 are the negations of sections 1.7 and 18; the OPEN FOR RAMA at STUDY line 55 is
+the 1.5 note on P7-S119 to P7-S128 and P7-S131; the "approved" occurrences are as N-23.
 
 ## 5. Counts
 
-STATUS: IN PROGRESS
+STATUS: DONE (12-Dec-2026 02:44 IST)
+
+| Evidence file | Draft statements carried | As written | Corrected | Added at check (adopted) | Not adopted | Total |
+|---|---|---|---|---|---|---|
+| EV-P1 | 164 | 133 | 31 | 4 (P1-M01 to M04) | 0 | 168 |
+| EV-P2 | 210 | 193 | 17 | 4 (P2-M01, M02, M04, M05) | 1 (P2-M03, paper mode) | 214 |
+| EV-P3 | 118 | 106 | 12 (incl. BC-01) | 5 (P3-M01 to M05) | 0 | 123 |
+| EV-P4 | 193 | 181 | 12 (incl. BC-02) | 3 (P4-M01 to M03) | 0 | 196 |
+| EV-P5 | 123 | 103 | 20 | 5 (P5-M01 to M05) | 0 | 128 |
+| EV-P6 | 143 | 130 | 13 | 3 (P6-M01 to M03) | 0 | 146 |
+| EV-P7 | 133 | 82 | 51 (39 at check, 12 at E4 only) | 2 (P7-M01, M02) | 0 | 135 |
+| Total | 1,084 | 928 | 156 | 26 | 1 | 1,110 |
+
+EV-INV: INV-S01 to INV-S10; 107 legacy files (9 A11 paths, 4,886 lines, 219,589 bytes; 98 others); 38 FH rows; 4
+unresolved names (INV-S06); matrix A 140 functions, 140 covered; matrix B 38 rows, 38 cited.
+EV-HO: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4 (a), each once, and the 4 L4 (b) entries; 200 part entries (P1 11, P2 23,
+P3 36, P4 47, P5 32, P6 20, P7 31): 179 answered, 14 stays UNKNOWN (12 items), 7 pointer to; 15 with answer text or
+fields changed; 5 precision notes (C130).
+Correction ledger: 205 rows, 205 DONE, 0 CONFLICT. BC table: 2 entries applied (section 2).
+STUDY: 20 sections, 1,018 lines; 34 questions mapped (1.8); A11-U-01 to A11-U-18 (section 17); 197 AUDIT points
+(section 18); 19.1 = P7-S129, P7-S130, P7-S132.
+
+## 6. Deviations from the brief and the launch instructions
+
+- D-1 (scripts run only as `python3 -I -B .../tools/<script>.py`). Six stray interpreter invocations ran no code and
+  wrote no file: `python3 -` with empty standard input at about 01:52 IST (without -I -B), and `python3 -I -B -` with
+  an empty here-document at about 01:58, 01:59, 02:07 and 02:27 IST; and, at about 02:43 IST,
+  `python3 -I -B /home/user/a11_fieldwork/ASSEMBLY/show.py`, a path that does not exist (the script is in tools/),
+  which failed without running anything.
+- D-2 (a batch of more than 25 correction-ledger rows between saves). EV-P2: rows C039 to C066 (28) between the saves
+  of 01:35 and 01:40 IST; EV-P5: rows C104 to C129 and C131 (27) between the saves of 01:45 and 01:52 IST. No
+  15-minute gap between saves (PROGRESS_LOG.md).
+- D-3 (reading). Directory listings (`ls`) of P1/ and P7/ printed the names of the parts' start and progress logs, and
+  a listing of /tmp printed the names of files that are not the assembler's; none of those files was opened.
+- No loss of work; no write outside ASSEMBLY/ by the assembler (N-29); no change to any repository; every backup
+  printed SAVED AND VERIFIED (FINDINGS 0).

@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S176)
+STATUS: IN PROGRESS (continues at P2-S201)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -191,6 +191,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S173 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; OP L2620; ORC L4458-4463 (mark at L4461); OP L3532-3535, L2697-2700, L2769. |
 | P2-S174 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; SS L1750-1770. |
 | P2-S175 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; OP L3886, L3960; KS L93; position_helpers L4-7; OP L3622-3626, L3643-3647. |
+| P2-S176 | CONFIRMED | OP L2736, L2769, L2784-2804; TRM L330 (and L348, L356-358 for the other outcomes); OP L3574-3586, L3690-3691, L3705-3756, L3763; P2-S135. |
+| P2-S177 | CONFIRMED | OP L650-653; the map is named only in OP (git grep); no restore code. |
+| P2-S178 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, A12 pointers, as labelled; ORC L4406 onward. |
+| P2-S179 | CONFIRMED | grep: _TERMINAL_ORDER_STATUSES read at OP L2699 and L4261 (the latter outside P2's ranges); SS L1764-1765; OP L3838. |
+| P2-S180 | CONFIRMED | grep: the maps are read only at OP L2299 and L2328; OP L425-428 ("LIMIT_TRIPLE" -> "MIS"); OP L2786-2794, L3705-3756, L3977-3985. |
+| P2-S181 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled; OP L2792, L2708-2709; ORC L4458-4463; CL L1931-1932. |
+| P2-S182 | CONFIRMED | grep of OP: uses at L1747-1749, L2176-2236, L2488-2491; constructor L575-577, L620-622. |
+| P2-S183 | CONFIRMED | CL L2010, L1936; main.py L3143, L3150-3153. |
+| P2-S184 | CONFIRMED | (a) to (k) checked: CL L1937-1940, L1942-1961, L346, L351, L357-363, L374-380; TRM L61-68; main.py L3143-3155, L3084, L3021, L2250, L2349, L3061-3087 (no rr_ratio); SYS L487-490, L204, L206, L157-162, L103-104; OP L571, L593, L624, L3905, L450, L469; price_math L27, L124. Precision on (f): the commented example under special_sessions spans SYS L116-122 (L122 is its last line). |
+| P2-S185 | CONFIRMED | UNKNOWN / NOT ESTABLISHED is the right label. |
+| P2-S186 | CONFIRMED | main.py L3084, L3021; OP L593. |
+| P2-S187 | CONFIRMED | TRM L109-111; data/live_feed.py L602-618 (quoted words L604); main.py L4080. The list of exceptions that leave the callback omits the exit retry's own store reads (P2-M01). |
+| P2-S188 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; OP L3455-3489, L3510-3520 (no timer anywhere in OP for the map). Open point 6, section D. |
+| P2-S189 | CONFIRMED | OP L3407-3409; data/live_feed.py L225-227, L593-606; OP L3444-3446. |
+| P2-S190 | CONFIRMED | TRM L98, L262-267; OP L651, L647; SS L506-541; data/live_feed.py L218, L593-596. Precision: P2's calls also take the feed's lock in subscribe (data/live_feed.py L181-183, from OP L3404) and the order monitor's lock in track (broker/order_monitor.py L289, from OP L2795, L3717, L3738, L3986); the adapter's internal locks are A04's. Neither is held across a broker call by OP. |
+| P2-S191 | CONFIRMED | INTERPRETATION, as labelled. |
+| P2-S192 | CONFIRMED | main.py L3977; OP L650-653, L3387, L3485, L3595 (grep), L773. |
+| P2-S193 | CORRECTED | (c) is incomplete: the exit retry's store reads, get_trade_for_tgt_retry (OP L3523) and get_sl_order_for_trade (OP L3536), are outside any try; an exception there also escapes to the feed (data/live_feed.py L605-618) after the entry was deleted from the map (OP L3485), with no attempt, no emergency exit and no hard kill (P2-M01). The rest of (a) to (e) is right as cited. Label FACT unchanged. |
+| P2-S194 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled. |
+| P2-S195 | CONFIRMED | price_math L113-116; ZA L567-569, L1449-1450, L675; LIM L616-622; OP L2748, L2766, L2795-2804. |
+| P2-S196 | CONFIRMED | price_math L116; OP L2713-2724, L2733-2734, L3565-3586; LIM L559-577 and price_math L335-339 (a band clamp refuses a price of 0 or less). Pointer: on the exit retry with no band, a TGT of 0 or less reaches the adapter's ValueError (ZA L2106-2109) after the SL was placed (LIM L465-490 catches only BrokerError), which is P2-M04's case rather than an SL-only result. |
+| P2-S197 | CONFIRMED | OP L3974, L4018; ZA L567-569; OM L333. |
+| P2-S198 | CONFIRMED | OP L2683-2685, L3560; position_helpers L41, L63; OP L3889; ZA L2097-2100. |
+| P2-S199 | CONFIRMED | OP L4057-4058, L3903-3906; price_math L48-57. |
+| P2-S200 | CONFIRMED | INTERPRETATION is the right label (language rules); occurrence UNKNOWN / NOT ESTABLISHED. |
 
 ## B. MISSED items
 

@@ -91,7 +91,7 @@ STATUS: DONE
 ### 1.4 Order of wiring and reachability at the committed configuration
 - P6-S011 [FACT] Both components are subscribed before any Live publisher of their events can publish in the new
   process: the tracker at main.py L2946-2958 and the recorder at L3093-3101 precede `eod.post_wire_init()` (L3866, the
-  EOD restart-recovery path that can publish `EodSquareoffComplete`, orders/eod_squareoff.py L180-187), the synchronous
+  EOD restart-recovery path that can publish `EodSquareoffComplete`, orders/eod_squareoff.py L182-189), the synchronous
   `order_reconciler.reconcile_once()` (L3880), `order_monitor.start()` (L3960), `order_reconciler.start()` (L3961, which
   runs the CNC GTT monitor's start-up reconcile, orders/order_reconciler.py L435-439) and the EOD scheduler thread
   (main.py L4094-4100).
@@ -518,7 +518,64 @@ STATUS: DONE
   L2889-2904) is unaffected.
 
 ## 4. Events: publishers reaching these handlers, thread and dispatch mode (G26)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Search: git grep of `OrderFilled(`, `PositionClosed(` and `EodSquareoffComplete(` and of every mention of the three class
+names in non-test `.py` files (D-07 exclusions applied); constructions found only at the lines below, plus the
+docstring example at core/events.py L251. The publishers' own logic is their owners' (pointers only).
+
+- P6-S073 [FACT] `OrderFilled`, Live: one publisher, `OrderMonitor._handle_complete` (broker/order_monitor.py
+  L981-1020, publish L999-1012; A04's), called from `_process_order` on a COMPLETE status (L777), from `_poll_cycle`
+  (L624), from `_poll_loop` (L594-600), on the daemon thread "order-monitor" (L508-512). It reaches
+  `SlippageRecorder._on_order_filled` asynchronously (SR L113; P6-S015) and, synchronously, OP's handler (OP L693; A10's,
+  P1's and P4's). The publish in `_handle_complete` is not wrapped in a try; an `EventDispatchError` from a synchronous
+  subscriber reaches `_poll_cycle`'s `except Exception` (L625-630). The recorder's job is already submitted by then
+  (core/events.py L317-319), so nothing of the recorder's depends on that outcome.
+- P6-S074 [FACT] `OrderFilled`, paper only: `broker/zerodha_adapter.py` L2393-2406 (the paper fill synthesiser; A04's).
+  Paper mode is out of scope (Document 08, section 2); not traced.
+- P6-S075 [FACT] `PositionClosed`, publisher 1: `OrderPlacer._handle_exit_fill` (OP L2275), publish at OP L2472-2480
+  inside `try:` with `except Exception` logging `log_exception` and ERROR "order_placer.publish_position_closed_failed"
+  (L2481-2486); fields `source_module="order_placer"`, `symbol`, `trade_id`, `signal_id`, `exit_price` (the event's
+  `avg_fill_price`, L2340) and `realized_pnl` (net). `_handle_exit_fill` is called only from OP's `_on_order_filled`
+  (OP L1786), a synchronous `OrderFilled` subscriber, so this publish runs on the "order-monitor" thread (P6-S073; lead:
+  P4-S114 as checked). It reaches `ShadowTracker._on_position_closed` synchronously on that thread and
+  `SlippageRecorder._on_position_closed` asynchronously. An `EventDispatchError` from the tracker is logged by OP and
+  OP continues with its remaining steps (L2488 onwards; P4's).
+- P6-S076 [FACT] `PositionClosed`, publisher 2: the reconciler's manual-close path `_check1_manual_close`
+  (orders/order_reconciler.py L1194), publish at L1406-1414 inside `try:` with `except Exception` logging
+  `log_exception` and ERROR "reconciler.manual_close_publish_position_closed_failed" (L1416-1421); it publishes only
+  after `release_used` succeeded (the publish is in the `else:` of that try, L1365-1385) and after the attempt to write
+  the exit financials (L1391-1405). `_check1_manual_close` is called from `_reconcile` (L889), `_check_stuck_exiting`
+  (L1542) and `_check4_partial_close` (L2400), all within `reconcile_once` (L633), which runs on the main thread at
+  start-up (main.py L3880; `order_reconciler.start`, orders/order_reconciler.py L442) and on the daemon thread
+  "order_reconciler_poll" (L446-450, `_poll_loop` L660-666). A12's code; pointer only. Reaches the tracker synchronously
+  on that thread and the recorder asynchronously.
+- P6-S077 [FACT] `PositionClosed`, publisher 3: the CNC GTT monitor's `_finalize_gtt_exit` (orders/cnc_gtt_monitor.py
+  L544), publish at L597-601 inside `try:` with `except Exception` logging ERROR "cnc_gtt_monitor: PositionClosed
+  publish failed: %s" (L602-603), called from `_handle_row` (L506, L526, L528) within `reconcile` (L108). `reconcile`
+  runs from `order_reconciler.start` on the main thread at start-up (orders/order_reconciler.py L435-439) and from
+  `_maybe_run_cnc_monitor` (L669-689, call at L687) on the "order_reconciler_poll" thread (L667). P5's and A12's code;
+  pointer only.
+- P6-S078 [FACT] `EodSquareoffComplete`: one publisher, `EodSquareoff._fire` (orders/eod_squareoff.py L326), step 6,
+  publish at L513-524 inside `try:` with `except Exception: log_exception(...)` (L525-526); it runs after the
+  eod_squareoff_log write of step 8 (L459-497), whatever that write's outcome. `_fire` is called by `check_and_fire`
+  (L230) on the "eod_squareoff_poll" thread started by `start_polling` (L290-312; started from the "eod-scheduler"
+  thread, main.py L4094-4100); by `fire_now` (L274), which main.py's daily-loss callback calls (main.py L797) and which
+  FundManager invokes from `release_used` (capital/fund_manager.py L1204, L1356-1361), so on the thread of whichever path
+  released capital; and by `_check_restart_recovery` (L1788, L1887) through `post_wire_init` (L182-189) on the main thread
+  at main.py L3866. It reaches only `ShadowTracker._on_eod_complete`, synchronously (P6-S040). A12's and A13's code;
+  pointer only.
+- P6-S079 [INTERPRETATION] One ordering follows from P6-S078: when an exit fill's `release_used` crosses the daily-loss
+  limit, `fire_now` runs nested on the "order-monitor" thread inside OP's exit-fill handler (OP L2448-2458, P4's) before
+  that handler's own `PositionClosed` publish (L2472), so the tracker would see `EodSquareoffComplete` first and then
+  that trade's `PositionClosed` with `_eod_fired` already true (no cascade). With the committed `enabled: false` neither
+  handler acts (P6-S041).
+- P6-S080 [FACT] Dispatch summary. `OrderFilled` -> SR `_on_order_filled`, asynchronous (own executor). `PositionClosed`
+  -> ST `_on_position_closed`, synchronous on the publisher's thread (order-monitor, main or order_reconciler_poll), and
+  SR `_on_position_closed`, asynchronous (own executor), submitted before the synchronous call (core/events.py
+  L317-336). `EodSquareoffComplete` -> ST `_on_eod_complete`, synchronous on the publisher's thread (eod_squareoff_poll,
+  main, or a `release_used` caller's thread). The recorder does not subscribe to `EodSquareoffComplete` and the tracker
+  does not subscribe to `OrderFilled` (SR L113-114; ST L194-195).
 
 ## 5. Decisions influenced (G26)
 STATUS: IN PROGRESS

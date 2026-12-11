@@ -811,7 +811,8 @@ STATUS: DONE
   the four prices, status, needs_review and timestamps (core/schema.sql L1219-1238; P5-S090); (3) the monitor's
   in-memory pre-open queue keyed by trade_id (CGM L94; P5-S076). The trades row carries the id only as free text in
   `exits_verify_detail` ("GTT placed (CNC overnight protection); gtt_id=<id>", OP L2549), which no A11 code reads back
-  (`git grep exits_verify_detail` in orders/: written at OM L284 only). No orders row, fill-map entry or order-monitor
+  (`git grep exits_verify_detail`, non-test files: the write at OM L284, a docstring at OP L4228, the migration notes
+  core/migrations.py L72, L129 and one reader outside A11, reports/daily_trade_review.py L490; P1-S102). No orders row, fill-map entry or order-monitor
   registration exists for a GTT (P5-S041). The broker's own GTT list is read fresh on every monitor pass and adoption
   prepass and is not stored (CGM L437-451, L174).
 - P5-S097 FACT (boot hydration, `hydrate_from_store`, CG L166-187): with a store it reads `get_active_gtt_states()` in a

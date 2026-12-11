@@ -138,7 +138,148 @@ STATUS: DONE
   next monitor pass (start-up, or the in-hours cadence of P5-S008) protection rests on the returned id alone.
 
 ## 2. The placer: prices, place or modify, validation, broker calls, result, cache and durable state
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 2.1 Inputs, tick and prices (A09's helpers at their call sites)
+- P5-S016 FACT (signature and stated contract): `place_for_fill(self, *, symbol, exit_side, qty, sl_price, tgt_price,
+  trade_id, tag="") -> CncGttResult` (CG L98-108); the docstring says "Place (or modify, if a GTT already exists for
+  this trade) the OCO GTT. Raises BrokerError on a missing LTP or a C8 distance/straddle violation." (CG L109-110).
+  Its first statement increments the effect-telemetry counter `self._fx_place.inc()` (CG L113), so the counter counts
+  calls, including calls that later raise. Callers (exclusive, `git grep place_for_fill` in non-test files): FEE L153
+  (section 3), CGM L633 (`_recreate`, section 6) and scripts/t2_cnc_gtt_realtest.py L377, L492 (A19's, section 11).
+- P5-S017 FACT (the tick): `tick = self._safe_tick(symbol)` (CG L114). `_safe_tick` (CG L229-234) returns
+  `float(self._tick_fn(symbol))` when it is > 0, else `DEFAULT_TICK`, and returns `DEFAULT_TICK` on any exception
+  (`except Exception`, CG L233); `DEFAULT_TICK = 0.05` (orders/price_math.py L27). At the committed wiring `_tick_fn`
+  is the adapter's `_resolve_tick` (main.py L3034), whose contract (A04's) is to return the instrument cache's tick, or
+  `DEFAULT_TICK` with a once-per-symbol WARNING when the cache is unwired, the symbol unknown or the tick
+  non-positive; it never returns a non-positive value (broker/zerodha_adapter.py L1383-1407). INTERPRETATION: on this
+  wiring `_safe_tick`'s own fallbacks are reached only if `_resolve_tick` raises outside its own try (its only
+  unguarded steps are attribute reads and a set operation, broker/zerodha_adapter.py L1391-1406), so the tick used is
+  `_resolve_tick`'s value.
+- P5-S018 FACT (trigger prices): `sl_trigger = round_to_tick(sl_price, tick, mode="nearest")` and
+  `tgt_trigger = round_to_tick(tgt_price, tick, mode="nearest")` (CG L115-116). A09's `round_to_tick`
+  (orders/price_math.py L30-57) quantizes `price / tick` with ROUND_HALF_UP for "nearest" using Decimal on the string
+  forms and returns a float; for `tick <= 0` it returns `round(price, 2)` (L46-47), not reachable here (P5-S017).
+  Inputs: from the fill path, `sl_price=fill_entry.sl_price` (the strategy stop as placed) and
+  `tgt_price=actual_tgt_price` (calc_tgt_price from the fill price, OP L2872-2879, L2902-2903; FH-36, cited only); from
+  the monitor's recreate, the row's stored `sl_trigger` and `tgt_trigger` (CGM L635). No check that `sl_price` or
+  `tgt_price` is positive, finite or on the expected side precedes the rounding (CG L113-116).
+- P5-S019 FACT (limit prices): `sl_limit = calc_gtt_limit_price(exit_side, sl_trigger, self._gtt_sl_off, tick)` and
+  `tgt_limit = calc_gtt_limit_price(exit_side, tgt_trigger, self._gtt_tgt_off, tick)` (CG L117-118). A09's helper
+  (orders/price_math.py L220-252) returns, for "SELL", `round_to_tick(trigger * (1 - offset), tick, mode="down")` and,
+  for "BUY", `round_to_tick(trigger * (1 + offset), tick, mode="up")`, and raises ValueError when `trigger_price <= 0`,
+  `offset_pct < 0` or the side is neither (L243-252). The returned values are used unchanged as the two legs' LIMIT
+  prices (CG L126-130). Offsets at the committed configuration: SL leg `capital.gtt_sl_limit_offset_pct: 0.03`
+  (SYS L205), TGT leg `capital.sl_limit_offset_pct: 0.005` (SYS L204; P5-S001); their validators are A02's
+  (core/config_loader.py L357-372). (lead: A09 PD-19, R-49, section 12)
+- P5-S020 FACT and INTERPRETATION (checks absent on the computed prices): CG checks none of `sl_limit > 0`,
+  `tgt_limit > 0`, `sl_limit <= sl_trigger` or `tgt_limit <= tgt_trigger` (CG L114-121); nothing re-checks the
+  rounding after the helpers return. INTERPRETATION (Decimal ROUND_FLOOR arithmetic): for a SELL leg whose
+  `trigger * (1 - offset)` is below one tick the limit rounds down to 0.0 (for example a 0.05 trigger with the 3%
+  offset gives 0.0485, floored to 0.0 on a 0.05 tick) and is sent as the leg price (ZA L693-700); whether the broker
+  rejects such a leg is A04's and the broker's (UNKNOWN / NOT ESTABLISHED). A non-positive trigger (from a
+  non-positive `sl_price` or `tgt_price` rounded at CG L115-116) makes calc_gtt_limit_price raise ValueError at CG L117
+  or L118, before any broker call; that ValueError is not the BrokerError the docstring names (CG L110).
+  (L1-084, section 12)
+
+### 2.2 The mandatory LTP and the distance validation
+- P5-S021 FACT (fresh LTP): `last_price = self._fresh_ltp(symbol)` (CG L120). `_fresh_ltp` (CG L236-248): when a quote
+  function exists it calls `q = self._quote_fn([symbol]) or {}`, `v = q.get(symbol)`,
+  `ltp = getattr(v, "last_price", None)`, and returns `float(ltp)` only if `ltp and float(ltp) > 0` (CG L238-244); any
+  exception inside is caught (`except Exception`), logged WARNING "cnc_gtt: LTP fetch failed for %s: %s" (CG L245-246)
+  and dropped. In every other case (no quote function, symbol absent from the answer, `last_price` absent, None, 0.0 or
+  negative, or an exception) it raises `BrokerError("cnc_gtt: no LTP for <symbol>; cannot place GTT (last_price is
+  mandatory)")` (CG L247-248). At the committed wiring the quote function is `broker_adapter.get_quote` (main.py L3033);
+  A04's contract: Live calls `kite.quote` after the rate limiter, sets `last_price=float(data.get("last_price", 0.0))`
+  (0.0 when absent) and omits a symbol the broker did not return (broker/zerodha_adapter.py L1757-1806); its errors
+  are translated broker errors, and the rate limiter outside the adapter's try may raise BrokerRateLimitError or
+  RateLimitAbortedError (rule 7) — all caught at CG L245 and converted into the BrokerError of CG L247.
+  (L1-040, section 12)
+- P5-S022 FACT (distance validation, "C8"): `self._validate_trigger_distance(symbol, last_price, sl_trigger,
+  tgt_trigger)` (CG L121; method CG L250-262) raises BrokerError (a) when `not (sl_trigger < ltp < tgt_trigger)`, with
+  the text "cnc_gtt: OCO triggers must straddle LTP for <symbol> (need sl<ltp<tgt); got sl=..., tgt=... (SL/TGT
+  already breached at fill — handle via emergency exit)" (CG L253-257), and (b) when either `abs(ltp - sl_trigger) / ltp`
+  or `abs(tgt_trigger - ltp) / ltp` is below `_MIN_TRIGGER_DISTANCE_PCT = 0.0025` (CG L33, L258-262), with "a trigger
+  is within 0.25% of LTP ... Kite rejects". The threshold is a module literal, not configuration (CG L30-33). The
+  validation uses the rounded triggers (after CG L115-116) and the fresh LTP, not the fill price. It does not look at
+  `exit_side`: it always requires the stop below and the target above the LTP (CG L253).
+- P5-S023 INTERPRETATION (the side the validation admits): for a SHORT entry (exit_side "BUY") a stop above and a
+  target below the LTP fail test (a) (CG L253), so a GTT for a short position is never placed by this code (BrokerError
+  at CG L254). At the committed configuration the three DELIVERY strategies are LONG (`direction: "LONG"`,
+  config/strategies/positional_momentum_long.yaml L9, positional_sector_rotation.yaml L9, positional_swing_long.yaml
+  L9; config/strategy_direction_registry.yaml L99-121), so the SELL exit side is the one reached. (L1-037, section 12)
+
+### 2.3 Place or modify, the broker calls and the result
+- P5-S024 FACT (the decision): under `self._lock` the method reads `existing = self._trade_gtts.get(trade_id)`
+  (CG L123-124) and releases the lock. It builds `common = dict(symbol, exit_side, qty=int(qty), sl_trigger, sl_limit,
+  tgt_trigger, tgt_limit, last_price)` (CG L126-130). If `existing` is truthy it calls
+  `self._adapter.modify_gtt(gtt_id=existing, **common)` and sets `modified = True` (CG L131-135); otherwise it calls
+  `self._adapter.place_gtt(tag=tag, **common)` and sets `modified = False` (CG L136-138). No `product` is passed, so the
+  adapter's default `product: str = "CNC"` applies to both actions (broker/zerodha_adapter.py L713, L768); `tag` is
+  passed to place_gtt only. The modify sends the caller's `qty` as the GTT's new quantity (CG L127): the quantity is
+  replaced, not added (comment CG L132-133 "MODIFIES the existing GTT to the new cumulative qty"). There is no check
+  that the existing GTT is still active at the broker before the modify, and no comparison of the new prices or
+  quantity with the cached or stored ones (CG L123-138). (L1-050, section 12)
+- P5-S025 FACT (A04's contract as relied on): in Live, `place_gtt` acquires the rate limiter outside its try
+  (broker/zerodha_adapter.py L739), calls `kite.place_gtt(trigger_type=<OCO>, tradingsymbol=symbol, exchange="NSE",
+  trigger_values=[sl_trigger, tgt_trigger], last_price=..., orders=legs)` (L740-744), where the legs are two
+  `exit_side` LIMIT orders of `int(qty)` at `sl_limit` and `tgt_limit` with the product (L693-700); it raises the
+  translated broker exception on failure (L745-748) and returns `str(resp.get("trigger_id") if isinstance(resp, dict)
+  else resp)` (L750), so a dict answer without "trigger_id" returns the string "None". `tag` is a parameter
+  (L714) that the method does not use (L726-754). `modify_gtt` acquires the rate limiter outside its try (L787), calls
+  `kite.modify_gtt(trigger_id=int(gtt_id), ...)` inside the try (L789-796; a non-numeric id raises inside the try and
+  is translated) and returns `str(gtt_id)`, the id it was given (L801). Neither method is gated on `delivery_enabled`
+  (L722-725, L773). CG relies on the returned value only; it checks neither its form nor its truthiness (CG L134-141).
+  (L1-034, L1-036, section 12)
+- P5-S026 FACT (after the broker call): under the lock the cache is set `self._trade_gtts[trade_id] = gtt_id`, the raw
+  returned string (CG L140-141); then `_persist_state(...)` (CG L145-149), an INFO log "cnc_gtt.placed" with trade_id,
+  symbol, gtt_id, modified, qty, exit_side, the four prices and last_price (CG L151-160), and
+  `return CncGttResult(gtt_id=str(gtt_id), sl_trigger, sl_limit, tgt_trigger, tgt_limit, modified)` (CG L161-164).
+  CncGttResult is a frozen dataclass with exactly those six fields (CG L36-44).
+- P5-S027 FACT (every exception path out of place_for_fill): place_for_fill has no try of its own (CG L98-164). It can
+  raise (a) ValueError from calc_gtt_limit_price (CG L117-118; P5-S020); (b) BrokerError from `_fresh_ltp` (CG L247)
+  or `_validate_trigger_distance` (CG L254, L260); (c) whatever modify_gtt or place_gtt raise (CG L134, L137): the
+  adapter's translated broker exceptions, and the rate limiter's BrokerRateLimitError or RateLimitAbortedError
+  (rule 7); (d) any exception from the logging call (CG L151). `_safe_tick` and `_persist_state` swallow their own
+  exceptions (CG L233-234, L222-227). Cases (a) and (b) occur before any broker write; in case (c) the cache and
+  gtt_state are not written (they follow the broker call, CG L140-149). What the callers do with each: section 3 (FEE
+  and OP) and section 6 (`_recreate`).
+
+### 2.4 The hot cache and the durable gtt_state writes (A03's store methods at their call sites)
+- P5-S028 FACT (`_persist_state`, CG L190-227): with no store it returns (CG L198-199; not the committed wiring,
+  main.py L3035). It takes `now = now_ist().isoformat()` (CG L200). For a modify it calls
+  `self._store.update_gtt_state_legs(gtt_id=..., qty, sl_trigger, sl_limit, tgt_trigger, tgt_limit, updated_at=now)`
+  (CG L202-206), whose SQL is `UPDATE gtt_state SET qty, sl_trigger, sl_limit, tgt_trigger, tgt_limit, updated_at
+  WHERE gtt_id = ?` in its own transaction, returning the row count (core/state_store.py L2345-2368): the predicate is
+  the gtt_id only, with no `status = 'ACTIVE'` condition, although CG's docstring says "UPDATEs the existing ACTIVE
+  row" (CG L194-195). If no row was affected it calls `insert_gtt_state(...)` (CG L207-215). For a fresh place it calls
+  `insert_gtt_state(gtt_id, trade_id, symbol, exit_side, qty, sl_trigger, sl_limit, tgt_trigger, tgt_limit,
+  created_at=now)` (CG L216-221), whose SQL inserts the row with `status` 'ACTIVE' (the parameter default),
+  `needs_review` 0 and `last_verified_at = created_at = updated_at` in its own transaction (core/state_store.py
+  L2314-2343). Any exception is caught (`except Exception`), logged ERROR "cnc_gtt: gtt_state persist FAILED (broker
+  GTT stands; reconcile heals)" with trade_id, gtt_id, modified and the error text, and dropped (CG L222-227);
+  place_for_fill then returns success (CG L161-164). (R-31, section 12)
+- P5-S029 FACT and INTERPRETATION (what the persist cannot store): `gtt_state.gtt_id` is `INTEGER PRIMARY KEY`
+  (core/schema.sql L1220; A03's DDL) and `trade_id` carries a FOREIGN KEY to trades (L1237). INTERPRETATION (SQLite
+  semantics): an id string that converts to an integer (a numeric broker trigger id) is stored as that integer; a
+  non-numeric id, such as the "None" of P5-S025, cannot be stored in an INTEGER PRIMARY KEY column and the INSERT fails;
+  an id already present fails the primary key. Either failure is swallowed (P5-S028): the broker GTT (if any), the hot
+  cache entry (P5-S026) and OP's `exits_verified = 1` (section 3) then exist with no gtt_state row. What follows for
+  such a trade: the reconciler's delivery exclusion is built from ACTIVE gtt_state rows only (ORC L865-870; A12's,
+  pointer) and the monitor's per-row ladder never sees it (CGM L128, L144-147); the adoption prepass may later insert a
+  row for a broker-active GTT without one (section 6). (L1-016, L1-034, section 12)
+- P5-S030 FACT (the hot cache): `self._trade_gtts` maps a trade_id to the last returned gtt_id string (CG L84, L141).
+  It is read by place_for_fill (CG L123-124) and by `gtt_for` (CG L87-89), which has no non-test caller (`git grep
+  gtt_for(`), and emptied for one trade by `forget` (CG L91-96), called only by CGM L606 (after a GTT exit) and CGM L632
+  (before a recreate). It is filled by place_for_fill (CG L141) and by `hydrate_from_store` (CG L178-185). Nothing
+  removes an entry when a trade closes by any route other than the monitor's GTT exit (no other caller of `forget`).
+- P5-S031 FACT and INTERPRETATION (the lock's scope): `self._lock` is held only for the cache read (CG L123-124), the
+  cache write (CG L140-141), `gtt_for`, `forget` and the hydration loop (CG L179-185); it is not held across the LTP
+  fetch, the validation, the broker call or the persist (CG L120-149). INTERPRETATION: two place_for_fill calls for the
+  same trade that both read no cache entry before either writes one would each call place_gtt; the later cache write
+  wins and each call inserts its own ACTIVE gtt_state row under its own gtt_id. Which callers can overlap (the fill
+  path, the exit retry and the monitor's recreate run on different threads, P5-S014 and section 10) is listed in
+  section 10; P7 consolidates the race. (L1-016, section 12)
 
 ## 3. The hand-back to A10's code: FH-08's DELIVERY branch and FH-34 at their callers
 STATUS: IN PROGRESS

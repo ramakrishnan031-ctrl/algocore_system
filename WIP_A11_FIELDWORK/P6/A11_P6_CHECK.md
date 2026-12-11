@@ -10,7 +10,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P6-S051)
+STATUS: IN PROGRESS (continues at P6-S076)
 
 Every statement was opened at the cited lines of the legacy clone (commit 970aabf3). "Reference only" in a
 CORRECTED note means the fact stands and only a line reference is wrong. Leads (P1 to P4 drafts and checks) were not
@@ -68,6 +68,31 @@ needed to establish any verdict; every fact below is from the code.
 | P6-S048 | CORRECTED | INTERPRETATION stands, one item corrected: "`_parse_ts` cannot raise" is too strong and contradicts P6-S123. `_parse_ts` catches only `ValueError` and `TypeError` (ST L880); an exception of another class from L874-879 (for example an `OverflowError` from `astimezone`, L877, Python semantics) would escape the handler like the other unguarded steps. The rest of the list (ST L280-283, L292-316, L363, L405, and `_start_simulated_inning` outside its try) is right. |
 | P6-S049 | CONFIRMED | ST L221-265. |
 | P6-S050 | CONFIRMED | ST L768-800. |
+| P6-S051 | CORRECTED | Two corrections, conclusion unchanged. (1) Search report: git grep of `set_mode(` in non-test code also matches core/effect_telemetry.py L123 (`def set_mode(is_paper)`) and main.py L2585 (`effect_telemetry.set_mode(is_paper)`), a different function; `LiveFeedManager.set_mode` (data/live_feed.py L206-209) still has no non-test caller. (2) Label: the code facts (data/live_feed.py L191, L283-300, L353; ST L248-249, L789, L795) are FACT; the conclusion "in Live, the tracker's bid and ask are 0.0" rests on A05 LF-12's statement about the SDK's LTP-mode payload, which the A11 code does not show, so it is INTERPRETATION (resting on A05 LF-12). |
+| P6-S052 | CONFIRMED | INTERPRETATION; OP L3404 is the only non-test `LiveFeedManager.subscribe` call (git grep); SYS L494-497 HISTORICAL; UNKNOWN for production is right. Note: OP also registers its own feed callback at OP L3408 on that path. |
+| P6-S053 | CORRECTED | ST L481-485 confirmed; one fact corrected: inning 3's entry is always the tick LTP at which inning 2 closed, never an EOD price, because a cascade needs reason "SL" or "TGT" (ST L605) and the EOD path closes with "EOD" (ST L449), which never cascades (as P6-S060 and P6-S123 themselves say). FACT. |
+| P6-S054 | CONFIRMED | ST L488-513. |
+| P6-S055 | CONFIRMED | ST L516-532; the callers' tests at L401-406 and L604-609. |
+| P6-S056 | CONFIRMED | ST L543-553, L265, L449. |
+| P6-S057 | CONFIRMED | ST L560-580; core/state_store.py L2836-2870 (`WHERE trade_id = ? AND inning_number = ?`, L2863; no rowcount read; returns None). |
+| P6-S058 | CONFIRMED | INTERPRETATION. git grep -w `innings` in non-test, non-doc files also lists core/migrations.py L41, L118 (rebuild list), core/schema.sql, ops_dashboard/backend/api/analytics.py L160 (passes the db_reader count on) and reports/daily_report.py L80, L201, L644 (report use); none reads or updates innings for recovery, so the conclusion stands. orders/order_reconciler.py L2385-2388 is a docstring that names "an inning". |
+| P6-S059 | CONFIRMED | ST L582-644. |
+| P6-S060 | CONFIRMED | INTERPRETATION; ST L604-615; data/live_feed.py L605-618. |
+| P6-S061 | CONFIRMED | ST L415-461. |
+| P6-S062 | CONFIRMED | INTERPRETATION; ST L437-456, L543-553. Minor: besides the arithmetic, `self._now()` (L543), the INFO log and `dc_replace` (L589-597) are also outside a try on the EOD route; the conclusion is unchanged. |
+| P6-S063 | CONFIRMED | grep of ST: `_eod_fired` assigned only at L164, L185, L440; read at L404, L607; `_eod_fired_date` compared only at L430. |
+| P6-S064 | CONFIRMED | INTERPRETATION; ST L404, L430, L440, L607. |
+| P6-S065 | CONFIRMED | ST L648-685. |
+| P6-S066 | CONFIRMED | git grep of `ShadowTracker(` in non-test code: main.py L2946 only; ST L128, L144, L327, L346, L666, L670-685, L825-855. |
+| P6-S067 | CONFIRMED | ST L813-861, L113, L660; strategies/schema.py L42 (`StrategyConfig`), fields L85-95. |
+| P6-S068 | CONFIRMED | ST L327-341, L648-685, L813-861; P6-S013. |
+| P6-S069 | CONFIRMED | ST L689-747. |
+| P6-S070 | CONFIRMED | ST L138, L481; core/effect_telemetry.py L84-87, L102-114; config/expected_managers.yaml L205-211 (texts quoted exactly). |
+| P6-S071 | CONFIRMED | ST L751-761, L405, L608, L871-872, L880-881; core/time_authority.py L94-99, L107-109. |
+| P6-S072 | CONFIRMED | INTERPRETATION; ST L361, L553, L589-597, L483; core/state_store.py L2823, L2827, L2889-2904. |
+| P6-S073 | CONFIRMED | broker/order_monitor.py L981-1020, L777, L624-630, L594-600, L508-512 (only caller chain of `_handle_complete`, grep of the file); OP L693. |
+| P6-S074 | CONFIRMED | broker/zerodha_adapter.py L2393-2406 (paper synthesiser); paper out of scope. |
+| P6-S075 | CONFIRMED | OP L2275, L1786 (only call of `_handle_exit_fill`; OP's `_on_order_filled` is reached only through the subscription at OP L693), L2340, L2472-2486. |
 
 ## B. MISSED items
 

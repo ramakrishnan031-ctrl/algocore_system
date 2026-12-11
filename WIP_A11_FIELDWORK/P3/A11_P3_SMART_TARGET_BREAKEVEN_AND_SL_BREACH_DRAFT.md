@@ -58,7 +58,7 @@ caller chain (Round 1 and 2 rule 4).
 - P3-S006 FACT (stop): `_shutdown` (def main.py L1599; parameter `smart_tgt` L1603) calls `smart_tgt.stop()` in a
   `try` whose `except Exception` logs ERROR "smart_tgt.stop error: %s" (main.py L1752-1755). It runs after
   `entry_gate.stop()` (L1747-1750) and before `tgt_retry_manager.stop()` (L1756-1760), `order_reconciler.stop()`
-  (L1761-1764), the ENTRY-order cancels and `order_monitor.stop()` (L1767-1778), `live_feed.disconnect()`
+  (L1761-1764), the ENTRY-order cancels and `order_monitor.stop()` (L1767-1776), `live_feed.disconnect()`
   (L1787-1790) and `candle_store.stop()` (L1791-1794). main() calls `_shutdown(... smart_tgt=smart_tgt ...)` at
   main.py L4252-4277 (argument L4255) after `_shutdown_event.wait()` (L4249), so `stop()` runs on the main thread.
   What `stop()` does is P3-S021.
@@ -108,12 +108,15 @@ caller chain (Round 1 and 2 rule 4).
   earlier configuration or version (UNKNOWN / NOT ESTABLISHED). The registry describes the manager as
   `expected-dormant`, reason "starved — protocol never assigned ... modify_order 0 ever" (config/expected_managers.yaml
   L184-190; intent source, not proof of runtime).
-- P3-S013 FACT (candle source): the candle store's timer thread "candle-store-timer" (data/candle_store.py L113-119,
-  `_timer_loop` L229-243) closes windows and emits a real candle for each token that had ticks and a synthetic flat
-  candle (O=H=L=C=previous close, volume 0, `is_synthetic=True`) for each mapped token that had no ticks but has
-  history (L245-343); with no candle at all it returns (L345-347). Ticks reach the store only from the live feed's
-  `_tick_dispatcher` (main.py L2964-2971), for subscribed tokens. The live feed subscribes the tokens passed to
-  `subscribe()` (data/live_feed.py L173-197) and re-subscribes that tracked set on connect (L324-353); the only
+- P3-S013 FACT (candle source): the candle store's timer thread "candle-store-timer" (data/candle_store.py
+  L110-118; `_timer_loop` L233-251) calls `_close_candles` (L253-368), which emits a real candle for each token that
+  had ticks (`is_synthetic=False`, L327) and a synthetic flat candle (O=H=L=C=previous close, volume 0,
+  `is_synthetic=True`, L331-347) for each mapped token that had no ticks but has history (L281-287); with no candle at
+  all it returns (L349-351); otherwise it appends to the history and calls every registered callback outside the lock,
+  each in its own `try` whose `except Exception` logs ERROR "CandleStore: callback raised" (L353-368). Ticks reach
+  the store only from the live feed's `_tick_dispatcher` (main.py L2964-2971), for subscribed tokens. The live feed
+  subscribes the tokens passed to `subscribe()` (data/live_feed.py L173-197) and re-subscribes that tracked set on
+  connect (`_on_connect` L324-364, the call at L352); the only
   non-test caller of `subscribe()` outside the live feed is OP L3404, in `_add_to_exit_retry` (P2's; git grep of
   `.subscribe(` in *.py, D-07 exclusions, bus subscriptions set aside). In paper mode `connect()` returns before any
   WebSocket (data/live_feed.py L138-140): paper-only, not traced.

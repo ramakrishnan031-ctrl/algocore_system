@@ -238,7 +238,7 @@ STATUS: DONE (the managers' own side is P3's)
   OP L2202-2203 states that LIMIT_TRIPLE "legs have static SL orders already at the broker" (intent source only).
 
 ## 3. The first protective placement (sub-sections per function, in call order)
-STATUS: IN PROGRESS (3.1 and 3.2 done)
+STATUS: DONE (3.1 to 3.6)
 
 Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or `OP._place_co_tgt_exit`
 (OP L3128-3326) -> `FEE.place_deferred_exits` (OP L2897, L3191; FEE L121-211) -> `LIM.place_exits` (FEE L206-211) or
@@ -415,16 +415,184 @@ STATUS: DONE
   (OP L3795-3801). main.py passes `kill_switch=kill_switch` (main.py L3069).
 
 ### 3.3 FEE.place_deferred_exits (FH-08; DELIVERY branch is P5's)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S059 FACT (signature and callers): keyword-only order_protocol, symbol, entry_side, qty, sl_price, tgt_price,
+  intent, trade_id, `tag=""` and `entry_fill=0.0` (comment "actual entry fill -> LIMIT_TRIPLE placeability gate"),
+  returning ExitLegsResult (FEE L121-134; the class is LIM's, imported at FEE L34). Callers: OP L2897 and L3191 (the
+  first placement) and OP L3575 (P2's exit retry). The docstring states "Raises: ValueError if order_protocol is not
+  LIMIT_TRIPLE or CO_PLUS_TGT. BrokerError on broker-side failure (SL or TGT)." (FEE L142-144). (lead: A10 P5-S007)
+- P1-S060 FACT (the DELIVERY branch: when it is taken and what it hands on; P5 studies it): the first test is
+  `intent == "DELIVERY" and self._cnc_gtt is not None` (FEE L151), made before and independently of `order_protocol`.
+  main.py constructs the engine with `cnc_gtt_placer=cnc_gtt_placer` unconditionally (main.py L3027-3046; the placer's
+  own `delivery_enabled` argument, main.py L3031, is P5's). When taken, the branch derives `exit_side` locally
+  (FEE L152), calls `self._cnc_gtt.place_for_fill(symbol, exit_side, qty, sl_price, tgt_price, trade_id, tag)`
+  (FEE L153-156; `entry_fill` is not passed), logs INFO `full_entry_engine.cnc_gtt_exit` (FEE L157-164) and hands back
+  an ExitLegsResult with `sl_broker_order_id`, `sl_internal_id`, `tgt_broker_order_id` and `tgt_internal_id` all
+  "gtt:<gtt_id>", `sl_order_type` "GTT", `sl_trigger_price=res.sl_trigger`, `sl_price=res.sl_limit`,
+  `tgt_price=res.tgt_trigger`, `tgt_placed=True`, `is_gtt=True` and `gtt_id` (FEE L165-177), which OP routes to
+  `_finalize_cnc_gtt` (P1-S038). The branch spans FEE L146-177 (comment L146-150, code L151-177); the plan's range
+  "L150 to L175" stops two lines before the return statement closes at L177. FEE has no `try` (FEE L121-211), so an
+  exception from `place_for_fill` reaches OP's `except` at OP L2909 (LIMIT_TRIPLE caller) or L3202 (CO caller); what
+  `place_for_fill` raises is P5's.
+- P1-S061 FACT (protocol routing): otherwise `order_protocol == "LIMIT_TRIPLE"` selects `self._limit`, "CO_PLUS_TGT"
+  selects `self._co`, and any other value raises `ValueError("place_deferred_exits only supports LIMIT_TRIPLE or
+  CO_PLUS_TGT, got ...")` (FEE L179-187); both first-placement callers pass literals (OP L2898, L3192). FEE logs INFO
+  `full_entry_engine.place_deferred_exits` with trade_id, symbol, entry_side, qty, sl_price, tgt_price, intent and
+  protocol (FEE L189-196); the CO route calls `place_exits(symbol, entry_side, qty, tgt_price, intent, trade_id, tag)`
+  without sl_price or entry_fill (FEE L199-204); the LIMIT_TRIPLE route calls `place_exits(symbol, entry_side, qty,
+  sl_price, tgt_price, intent, trade_id, tag, entry_fill)` (FEE L205-211). The protocol's result is returned
+  unchanged.
+- P1-S062 FACT (no logic or state in FEE): `place_deferred_exits` has no try/except, no validation of qty, prices,
+  sides or intent, no lock, no database access and no alert (FEE L121-211). Its protocol objects are those built in
+  main.py (`CoPlusTgtProtocol(adapter, logger)`, main.py L3014-3017; `LimitTripleProtocol(adapter, logger,
+  sl_limit_offset_pct=app_config.system.capital.sl_limit_offset_pct)`, main.py L3018-3022) and injected at FEE L56-70.
+  The comment at FEE L146-150 calls the DELIVERY test "the SINGLE centralized gate — all order_placer call sites
+  (full / partial / retry) flow through here".
 
 ### 3.4 CO.place_exits with CO._exit_side (FH-09)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S063 FACT (inputs): keyword-only symbol, entry_side, qty, tgt_price, intent, trade_id and `tag=""` (CO L169-179);
+  no sl_price and no entry_fill. The return annotation is the string "ExitLegsResult"; the class is imported inside
+  the method from orders.full_entry_engine (CO L193), which takes it from LIM (FEE L34).
+- P1-S064 FACT (tag and side): `order_tag = truncate_tag_for_broker(tag or trade_id)` (CO L196), which returns
+  `tag[:16]` (core/ids.py L104-124), that is "trd_" and the first 12 hex characters of the trade id (the id format:
+  core/ids.py L39, L55-57). `exit_side = _exit_side(entry_side)` (CO L197), which returns "SELL" for "BUY" and "BUY"
+  for any other value, including an empty or lower-case value (CO L61-62).
+- P1-S065 FACT (the adapter call; A04's contract): inside `try` (CO L199-208): `self._adapter.place_order(symbol,
+  side=exit_side, qty, price=tgt_price, order_type="LIMIT", intent, tag=order_tag)`; no trigger_price, no variety
+  (adapter default "regular", broker/zerodha_adapter.py L494-505) and no market_protection. CO makes no circuit-band
+  fetch, clamp, placeability or side check and no tick rounding before the call (CO L193-208). The adapter's
+  documented contract: returns a PlacedOrder with internal_order_id and broker_order_id; raises ValueError for invalid
+  inputs and BrokerError subclasses for broker failures (zerodha_adapter.py L494-545; validation L2090-2115). Whether
+  and how the adapter snaps the price to the tick is A04's.
+- P1-S066 FACT (failures): BrokerError -> `log_exception`, CRITICAL "co_plus_tgt.tgt_failed_phase2
+  CO_TGT_PLACEMENT_FAILED" (trade_id, symbol, tgt_price, error) and re-raise (CO L209-220; comment "Propagate to
+  OrderPlacer for hard_kill (position unprotected)"). A non-BrokerError such as the adapter's ValueError propagates
+  without that log (no other `except`). An empty broker_order_id logs CRITICAL "co_plus_tgt.tgt_empty_broker_id_phase2
+  CO_TGT_PLACEMENT_FAILED" and raises `OrderRejectedError("TGT leg returned empty broker_order_id", leg="TGT")`
+  (CO L222-235). All three reach OP's `except` at OP L3202 (P1-S051).
+- P1-S067 FACT (success): INFO "co_plus_tgt.tgt_placed phase2_complete" (CO L237-244); returns
+  `ExitLegsResult(sl_broker_order_id="", sl_internal_id="", sl_order_type="", sl_trigger_price=0.0, sl_price=0.0,
+  tgt_broker_order_id, tgt_internal_id, tgt_price=tgt_price)` (CO L246-255), so `tgt_placed` takes its default True,
+  the clamp flags False and `is_gtt` False (LIM L96, L102-103, L108). The docstring's "tgt_order_type="LIMIT""
+  (CO L187) names a field that ExitLegsResult does not have (LIM L88-109) (an intent source only).
+- P1-S068 FACT (state): `CO.place_exits` has no lock, no database access, no alert and no retry (CO L169-255). It does
+  not read or modify the cover order's bracket stop, which `CO.execute` placed (CO L123-133; FH-38, cited); the
+  bracket's later modification is P3's (SmartTgtManager).
 
 ### 3.5 LIM.place_exits with _partial_sl_only and LIM._exit_side (FH-10)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S069 FACT (inputs): keyword-only symbol, entry_side, qty (comment "the filled qty"), sl_price, tgt_price, intent,
+  trade_id, `tag=""` and `entry_fill=0.0` (comment "0.0 -> fail open, no polarity check") (LIM L270-283). At the first
+  placement: `entry_side=fill_entry.side`, `qty=qty_filled`, `sl_price=fill_entry.sl_price`,
+  `tgt_price=actual_tgt_price`, `entry_fill=avg_fill_price` (OP L2897-2908 through FEE L206-211).
+- P1-S070 FACT (tag and side): `order_tag = truncate_tag_for_broker(tag or trade_id)` (LIM L301; P1-S064);
+  `exit_side = _exit_side(entry_side)` (LIM L302), which returns "SELL" for "BUY" and "BUY" for any other value
+  (LIM L135-137).
+- P1-S071 FACT (the band): `upper_c, lower_c = self._circuit_limits(symbol)` (LIM L319; section 3.6), with the clamp
+  flags set False (LIM L320-322). The clamp block runs only when `upper_c or lower_c` is truthy (LIM L323); otherwise
+  the stop and the target pass unchanged and no placeability check is made.
+- P1-S072 FACT (the stop clamp; FH-36, cited only, LIM L324): `clamp_exit_into_band(sl_price, leg="SL",
+  direction=entry_side, entry_fill=entry_fill, upper_circuit=upper_c, lower_circuit=lower_c)` (LIM L324-327). If not
+  placeable: CRITICAL "limit_triple.sl_unplaceable_wrong_side" (trade_id, symbol, sl_price, entry_fill, the two
+  circuit values, reason, detail) and `raise SLUnplaceableError("SL clamp lands on the wrong side of the entry fill",
+  ...)` (LIM L328-345), before any order is placed. Otherwise `sl_price = sl_res.price` and `sl_was_clamped` (LIM
+  L350-351). (lead: A10 STUDY 5.9)
+- P1-S073 FACT (the target clamp; LIM L346): `clamp_exit_into_band(tgt_price, leg="TGT", ...)` (LIM L346-349);
+  `tgt_unplaceable = not tgt_res.placeable` (LIM L352); when placeable, `tgt_price = tgt_res.price` and
+  `tgt_was_clamped` (LIM L353-355); an unplaceable target keeps the unclamped value, used afterwards only in a log. A
+  WARNING "limit_triple.exit_price_clamped_to_band" is logged when either leg was clamped or the target is unplaceable
+  (LIM L356-367). (lead: A10 STUDY 5.9)
+- P1-S074 FACT (the clamp facts relied on, proved from the cited lines; A09's helper, not re-audited): the clamp
+  returns `placeable=False` for a non-positive price (orders/price_math.py L335-339); clamps into
+  `[lower*(1+margin), upper*(1-margin)]`, tick-snapped, with the defaults margin 0.02 and tick 0.05
+  (price_math.py L341-353, L256, L27); makes the side check only when `entry_fill > 0` ("fail open", L355-357); and
+  raises ValueError only for a leg other than "TGT" or "SL" (L331-332). LIM passes no tick and no margin (LIM L324-327,
+  L346-349), so the defaults apply.
+- P1-S075 FACT (the stop-limit price; A09's helper, cited): `sl_order_type = "SL"` (LIM L374); `sl_limit_price =
+  calc_sl_limit_price(exit_side=exit_side, trigger_price=sl_price, offset_pct=self._sl_limit_offset_pct)`
+  (LIM L375-379), outside any `try`. No `tick_size` is passed, so the helper's default 0.05 applies
+  (price_math.py L162-166, L27); the helper raises ValueError for `trigger_price <= 0` or an exit side other than BUY or
+  SELL (price_math.py L199-216). LIM does not test the returned limit before using it (LIM L375-391).
+  `self._sl_limit_offset_pct` comes from the constructor (default `DEFAULT_SL_LIMIT_OFFSET_PCT` 0.005, LIM L157,
+  price_math.py L159; set from `app_config.system.capital.sl_limit_offset_pct`, main.py L3018-3022).
+- P1-S076 FACT (the stop order; A04's contract): inside `try` (LIM L381-391): `self._adapter.place_order(symbol,
+  side=exit_side, qty, price=sl_limit_price, order_type="SL", intent, tag=order_tag, trigger_price=sl_price)`; no
+  variety (default "regular") and no market_protection. `except BrokerError` logs CRITICAL
+  "limit_triple.sl_failed_position_unprotected" (trade_id, symbol, qty, sl_price, sl_order_type, intent, detail "ENTRY
+  already filled; SL placement failed; TGT not attempted; caller must hard_kill and cancel any live position"), calls
+  `log_exception` and re-raises (LIM L392-408). A non-BrokerError (the adapter's ValueError, zerodha_adapter.py
+  L2090-2115) propagates without that log. An empty SL broker_order_id raises `OrderRejectedError("adapter returned
+  empty broker_order_id for SL order", leg="SL")` with no log in LIM (LIM L410-414). Success logs INFO
+  "limit_triple.sl_placed" (LIM L416-426).
+- P1-S077 FACT (`_partial_sl_only`, nested at LIM L433-446): a closure that returns ExitLegsResult with the SL's broker
+  and internal ids, `sl_order_type`, `sl_trigger_price=sl_price` (the trigger after any clamp),
+  `sl_price=sl_limit_price`, target ids and price None, `tgt_placed=False`, `sl_clamped=sl_was_clamped` and
+  `tgt_clamped=False`. It is returned on three routes: target unplaceable (LIM L452-463; WARNING
+  "limit_triple.tgt_unplaceable_sl_standing"), target BrokerError (LIM L475-490; CRITICAL
+  "limit_triple.tgt_failed_sl_standing" and `log_exception`) and empty target id (LIM L492-502; CRITICAL
+  "limit_triple.tgt_failed_sl_standing"). On none of them does LIM retry, write or alert.
+- P1-S078 FACT (the target order): inside `try` (LIM L465-474): `place_order(symbol, side=exit_side, qty,
+  price=tgt_price, order_type="LIMIT", intent, tag=order_tag)`; no trigger, variety or market_protection. Only
+  BrokerError is caught (LIM L475); a non-BrokerError (for example ValueError for a price <= 0, zerodha_adapter.py
+  L2106-2109) leaves `place_exits` after the SL was accepted (P1-S037). Success logs INFO "limit_triple.tgt_placed"
+  (LIM L504-512) and returns the full ExitLegsResult (LIM L514-525: both legs' ids, `sl_order_type`,
+  `sl_trigger_price=sl_price`, `sl_price=sl_limit_price`, `tgt_price`, `sl_clamped`, `tgt_clamped`; `tgt_placed`
+  default True).
+- P1-S079 FACT (absent): `LIM.place_exits` makes no check of its own on qty (the adapter's is A04's), no check that the
+  stop and the target lie on the correct side of the fill when there is no band data (P1-S071) or when
+  `entry_fill <= 0` (P1-S074), no check of the stop against the current market price, no check for exit orders that
+  already exist for the trade, and takes no lock, writes nothing and sends no alert (LIM L270-525). The two adapter
+  calls are sequential, with no wait for a broker status beyond `place_order`'s return (LIM L382-391, L466-474); the A11
+  side treats a non-empty broker_order_id as placed (LIM L410, L492). What a returned id means at the broker (accepted
+  versus later rejected) is A04's contract.
+- P1-S080 FACT (intent texts beside the code): the method docstring's "Raises: BrokerError on any leg failure ...
+  position has only SL if TGT failed" (LIM L295-298) and the module's OPL3 "If TGT fails after SL: SL still stands;
+  raise" (LIM L33-35) describe a raise on a target failure; the code returns the SL-only result instead
+  (LIM L475-502), as ExitLegsResult's docstring (FIX-190 Bug C, LIM L80-86) states. OP's docstring for
+  `_place_limit_triple_exits` likewise says a protocol raise means "position is live with NO SL" and "If the protocol
+  raises, either nothing or only SL is placed" (OP L2850-2861). (Intent sources only; compared at the AUDIT.)
+- P1-S081 FACT and INTERPRETATION (AL-08: `entry_fill` 0.0): a 0.0 fill price reaches LIM on routes (b) and (c)
+  (P1-S010) and as `entry_fill` (OP L2907). FACT: in `place_exits` `entry_fill` is used only as the clamp's side
+  reference and in logs (LIM L325, L333, L344, L347, L458); with 0.0 the side check is skipped (price_math.py
+  L355-357), so neither the stop nor the target can be found wrong-side. The stop trigger stays `fill_entry.sl_price`
+  (clamped into the band when band data exists) and its limit is computed from it (LIM L375-379): the fill price does
+  not enter the stop. The target was computed in OP from `entry_price` 0.0 (OP L2872-2879), for which `calc_tgt_price`
+  returns `|0 - sl| * rr` for LONG and `-(|0 - sl| * rr)` for SHORT (price_math.py L113-116). INTERPRETATION: for a
+  LONG trade the target is the stop price times the ratio, clamped down to the upper band limit when band data exists
+  (price_math.py L341-346), else sent as it is; for a SHORT trade the target is negative, which the clamp marks
+  unplaceable when band data exists (SL-only result, section 4.1), and which otherwise reaches the adapter as a LIMIT
+  price <= 0 and raises ValueError after the SL was accepted (P1-S037). The after-check compares the placed orders
+  with these same values (section 4.2). UNKNOWN / NOT ESTABLISHED: whether a 0.0 fill price reached this code at
+  runtime. (lead: A10 AL-08; A10 STUDY 5.9)
 
 ### 3.6 LIM.ExitLegsResult (FH-11, P1 side) and LIM._circuit_limits at its caller (FH-12, P1 side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S082 FACT (ExitLegsResult, the P1 side): a frozen dataclass (LIM L73) with required `sl_broker_order_id`,
+  `sl_internal_id`, `sl_order_type`, `sl_trigger_price` and `sl_price` (LIM L88-92) and optional `tgt_broker_order_id`,
+  `tgt_internal_id` and `tgt_price` (None), `tgt_placed` (True), `sl_clamped` and `tgt_clamped` (False), `is_gtt`
+  (False) and `gtt_id` (None) (LIM L93-109). Producers at the first placement: the full LIM result (LIM L514-525),
+  `_partial_sl_only` (LIM L433-446), CO (CO L246-255) and FEE's DELIVERY branch (FEE L165-177). Readers in P1's code:
+  `_place_limit_triple_exits` reads `is_gtt` through `getattr` (OP L2951), `tgt_placed` (OP L2961), the broker and
+  internal ids, `sl_order_type`, `sl_price`, `sl_trigger_price` and `tgt_price` (OP L2996-3089) and the clamp flags
+  (OP L3124-3125); `_place_co_tgt_exit` reads only the target ids and price (OP L3239-3296); `_persist_sl_only_protected`:
+  section 4.1. Because of the defaults, a CO result reports `tgt_placed=True` and `is_gtt=False` (P1-S067). The
+  docstring's "On full success both legs are present" (LIM L78) is not enforced by the class (no validation in
+  LIM L73-109).
+- P1-S083 FACT (`_circuit_limits` at LIM L319): `_circuit_limits(symbol)` (LIM L252-268) calls
+  `self._adapter.get_quote([symbol])` (LIM L256), takes `quotes.get(symbol)` when the dict is truthy (LIM L257), and
+  returns `(getattr(q, "upper_circuit", None), getattr(q, "lower_circuit", None))` when a quote exists (LIM L258-262);
+  any exception is logged at DEBUG "limit_triple.circuit_limits_fetch_failed" and swallowed (LIM L263-267); otherwise
+  it returns `(None, None)` (LIM L268). The adapter's Quote declares both fields Optional with default None, and the
+  live parser sets each from the quote's circuit-limit field when present and truthy, else None
+  (broker/zerodha_adapter.py L209-222, L1796-1797; A04's). INTERPRETATION: when the quote call fails, returns no entry
+  or carries no circuit fields, `place_exits` places the stop and the target unclamped and unchecked (P1-S071), and the
+  failure leaves only a DEBUG log. The quote call is one broker read per first placement, made on the handler's thread
+  (P1-S023); its rate limiting is A04's.
 
 ## 4. Proof of protection: persistence and verification (B8)
 STATUS: IN PROGRESS

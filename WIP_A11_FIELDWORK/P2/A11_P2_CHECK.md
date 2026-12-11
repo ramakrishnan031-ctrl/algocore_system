@@ -72,7 +72,7 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S054 | CONFIRMED | OP L2713-2724, L2733-2734; OP L4153-4178 (L4166-4178); OP L571, L616; main.py L3061-3087 passes no rr_ratio. FH-36 cited only. |
 | P2-S055 | CONFIRMED | OP L2726-2733. |
 | P2-S056 | CONFIRMED | OP L2736-2740, L604; main.py L3040-3045, L3062. |
-| P2-S057 | CONFIRMED | FEE L213-236 (call L232-236), L65; main.py L3018-3022. The "out of scope" text is FEE L229-230. place_deferred_tgt_only also has no DELIVERY gate, unlike place_deferred_exits (FEE L151-177). |
+| P2-S057 | CONFIRMED | FEE L213-236 (call L232-236), L65; main.py L3018-3022. The "out of scope" text is FEE L229-230. place_deferred_tgt_only also has no DELIVERY gate, unlike place_deferred_exits (FEE L151-177): P2-M02. |
 | P2-S058 | CONFIRMED | LIM L549-550, L135-137, L557. |
 | P2-S059 | CONFIRMED | LIM L252-268. |
 | P2-S060 | CORRECTED | Call, inputs and use are right (LIM L559-577). Wrong line for the direction contract: orders/price_math.py L321 is a blank line; clamp_exit_into_band (def L284) documents "direction: "LONG"/"SHORT" (or "BUY"/"SELL")" at L326 and applies _is_long(direction) at L333 (_is_long L79-81). FACT. |
@@ -385,7 +385,107 @@ STATUS: DONE (16 L1/L2 items, 6 M1 records, 1 M2 pointer; one field discrepancy,
 
 ## D. Writer's open points
 
-STATUS: IN PROGRESS
+STATUS: DONE (points 1 to 9 and the facts cited for SQ-1 and SQ-2)
+
+- D1. Point 1 (P2-S113 to P2-S115; exit-retry SL-only result -> insert raises -> cancel and hard kill): CONFIRMED, each
+  step at the baseline; the TypeError step is INTERPRETATION (P2-S114, label corrected in section A). (1) LIM.place_exits
+  returns _partial_sl_only() (LIM L433-446: tgt_broker_order_id None, tgt_price None, tgt_placed False) at L463 (TGT
+  unplaceable), L490 (BrokerError on the TGT) and L502 (empty TGT id). (2) FEE returns it unchanged (FEE L205-211).
+  (3) The exit retry tests is_gtt only (OP L3650-3654); OP's only tgt_placed test is P1's L2961. (4) It builds two
+  OrderInsertSpec rows (OP L3666-3688), the TGT one with broker_order_id None (L3679) and price None (L3686);
+  OrderInsertSpec is a frozen dataclass with no validation, price typed float (OM L66-83, L81). (5) insert_orders_atomic
+  opens the store transaction (OM L361) and executes the SL row first; building the TGT row's parameters evaluates
+  `spec.price if spec.price > 0 else None` (OM L387), which for None raises TypeError in Python 3 (INTERPRETATION).
+  (6) The store rolls back and re-raises (SS L531, L536, L541), so the SL row is not kept. (7) OP catches it (OP L3692):
+  CRITICAL "exit_retry_persist_failed", a cancel of [SL id, None] (L3698-3701) and the hard kill (L3702); no emergency
+  exit on this path. (8) P1's first-placement path instead keeps the SL and owes the TGT to the manager (OP L2955-2975).
+  The live SL is cancelled, leaving the position to the hard kill (A13's). KNOWN DEFECT rule: (a) fails (no SL-only
+  branch on the exit retry: a requirement the path omits, C10e); (b), (c), (d) hold; not supported. The labels as
+  written (INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, at P2-S115) stand. A TGT-leg BrokerRateLimitError also
+  leads here (P2-M05).
+- D2. Point 2 (P2-S011 to P2-S013; TRM's kill guard): CONFIRMED. TRM L272-278 calls self._kill_switch.is_active() with
+  no intent, inside `try ... except Exception: pass` ("fail-open", L277-278). KS.is_active defaults to "entry" (KS
+  L510), which is True for SOFT_KILL or HARD_KILL (L519-520); "exit" would be True only for HARD_KILL (L521-522;
+  docstring L514-516). So the cycle is skipped under SOFT_KILL as well as HARD_KILL, and a read error lets the cycle
+  run. The module docstring's reason, "a flatten is in progress" (TRM L29-30), fits HARD_KILL only (P2-S013,
+  INTERPRETATION, right). KNOWN DEFECT rule: (a) holds (the guard is the mechanism for an active kill); (b) fails (it
+  does what it is coded to do in every state); (c) holds (a soft kill can be set, for example by the feed's failed
+  consumer restart, data/live_feed.py L659-663); (d) fails (TRM L272, "never place TGTs while a kill/flatten is in
+  progress", covers a soft kill); not supported.
+- D3. Point 3 (P2-S146; marketable_limit_price outside any try): CONFIRMED. The call (OP L3904-3906) has no try in
+  _emergency_market_exit (L3860-4024), and each of its three callers calls it outside any try, with the hard kill after
+  it: L2940 (inside P1's except handler opened at L2909; hard kill L2944), L3622 (L3626) and L3643 (L3647). A raise
+  leaves the emergency exit before the order and the caller before the hard kill; on the exit retry it then reaches
+  the feed (P2-S187) and drops the batch's remaining entries (D6). The helper's three ValueError conditions (price_math
+  L141-153) are not met from this call site on the committed wiring: ltp > 0 is tested (OP L3903); the side is "SELL"
+  or "BUY" (position_helpers L63-67; fallback OP L3875); the buffer is validated to [0, 0.10) (CL L374-380; committed
+  0.01, SYS L206; wired main.py L3084). A non-finite LTP does pass L3903 (_fetch_ltp's float() result is only tested
+  for > 0, OP L4057-4058) and fails inside round_to_tick's Decimal arithmetic (price_math L48-56; the exception class
+  is INTERPRETATION, P2-S199, P2-S200), escaping the same way.
+- D4. Point 4 (P2-S147; a SELL near one tick priced 0.0): CONFIRMED. With tick 0.05 and the committed buffer 0.01, an
+  LTP of 0.05 gives round_to_tick(0.0495, 0.05, "down") (price_math L149-150): 0.0495 / 0.05 = 0.99, ROUND_FLOOR to 0,
+  times 0.05 = 0.0 (L48-56; FACT under the code's explicit rounding). OP sends a LIMIT at 0.0 (OP L3904-3907); the
+  adapter raises ValueError for a LIMIT price of 0 or less (ZA L2106-2109) in _validate_place_order (ZA L560), before
+  the tick snap and the limiter; OP treats it as a failed order, CRITICAL and False (OP L3938-3947). MARKET is chosen
+  only when no positive LTP is read (OP L3903, L3908-3910); nothing retries or falls back after the refusal, and the
+  callers fire the hard kill regardless of the result (OP L2944, L3626, L3647). For these values only an LTP of 0.05
+  gives 0.0 (0.10 gives 0.05); a BUY exit rounds up and never gives 0. KNOWN DEFECT rule: (a) fails (OP has no check of
+  the computed price; the adapter's refusal works as designed), (b) holds, (c) not established (whether a one-tick
+  instrument can be traded under the committed set-up is A05's and A10's), (d) holds (price_math L119-123: emergency
+  exits "must FILL"); not supported.
+- D5. Point 5 (P2-S085 to P2-S087; get_by_symbol raises and blocks every pending exit retry): CONFIRMED.
+  InstrumentCache.get_by_symbol raises InstrumentNotFoundError for a symbol not in the cache and never returns None
+  (core/instrument_cache.py L223-236, raise L231-235). An entry for such a symbol is still queued: _add_to_exit_retry
+  adds it before subscribing (OP L3386-3395) and its subscribe handler only logs (L3398-3429). On every batch the tick
+  handler maps every pending entry's symbol under the lock before reading any tick (OP L3444-3453); the unknown one
+  raises (the `if row is not None` at L3452 can never skip it) out of the handler, which has no try (L3431-3489), to
+  the feed's catch (data/live_feed.py L605-618). No entry fires; the unknown entry is never removed (the only removers,
+  L3485 and the TTL test L3511-3520, are reached only after the mapping loop), so the same raise recurs on every batch
+  for the life of the process. The cache is loaded once (main.py L2441) and has no non-test reload caller (git grep),
+  so the symbol cannot appear later. KNOWN DEFECT rule as in section A (P2-S085, P2-S086): (c) not established (whether
+  a traded symbol can be absent from the cache is A05's and A10's); not supported.
+- D6. Point 6 (P2-S097, P2-S099, P2-S188; stale drop only on a tick; collected entries lost): CONFIRMED, both parts.
+  (a) The TTL test (OP L3510-3520) is inside _retry_limit_triple_exits, whose only non-test caller is OP L3489 in the
+  tick handler, which the feed's consumer calls per batch (data/live_feed.py L602-606); an entry fires only for a tick
+  with LTP > 0 for its symbol (OP L3455-3460). Nothing else reads the map on a timer (every access: OP L650, L3387,
+  L3445-3485, L3595), so an entry whose symbol gets no such tick is never tested or dropped (in paper mode no batch is
+  dispatched at all: P2-M03). (b) Entries are deleted as they are collected (OP L3485-3486) and run after the lock is
+  released, with no try (L3488-3489); an exception from one run (D3; P2-M01; OP L3541, L3664) ends the loop, and the
+  remaining collected entries, already deleted, are never attempted and leave no trace beyond the feed's CRITICAL line.
+  An exception in the mapping loop (D5) comes before any deletion and loses nothing (the entries stay, unfired).
+  P2-S188's INTERPRETATION label is right.
+- D7. Point 7 (P2-S141, P2-S142; empty or malformed positions payload reads as flat): CORRECTED in part (P2-S141,
+  section A). The read-failure half is right: a raise gives None (position_helpers L43-45) and the fallback side and
+  qty (L62-63), so the order is placed. The "malformed reads as flat" half is too general. Flat (net 0 -> (None, 0),
+  L68): a payload that is not a dict or has no "net" key (ZA L1277 gives []), an empty "net" list, rows whose quantity
+  is missing or 0 (filtered at ZA L1287), and rows for other tradingsymbols (position_helpers L39-41). Fallback, the
+  order placed: a "net" value that is None or not iterable, a row that is not a dict, a non-numeric quantity or
+  average_price, which raise in ZA L1278-1288, after the adapter's try (L1268-1271), and reach the helper's
+  `except Exception` (L43). P2-S142 is CONFIRMED: on a flat reading OP logs CRITICAL "emergency_exit_skipped_already_flat",
+  marks the trade EXITING and returns True with no order (OP L3889-3895), after the resting-exit cancel has run (L3879).
+  Occurrence UNKNOWN / NOT ESTABLISHED, as labelled.
+- D8. Point 8 (P2-S163, P2-S164; a None id can reach the adapter's cancel): CONFIRMED. P2's four calls of
+  _cancel_broker_orders: OP L2753 and L2776 pass the TGT id of a placed=True result, never empty (LIM L601-606,
+  L616-622); L3856 passes ids filtered by `if r["order_id"]` (L3846-3849); L3698-3701 passes [legs.sl_broker_order_id,
+  legs.tgt_broker_order_id], where the TGT id is None for the SL-only result (D1). A10's call at OP L4442 is filtered
+  (L4440). The helper passes each id as given (OP L4607-4609); ZA cancel_order has no id check: paper mode reports
+  success for any id (ZA L1043-1056), live acquires a token (L1058) and calls the SDK inside its try (L1060-1074), a
+  failure giving success False and OP's "cancel_rejected" CRITICAL (OP L4622-4630). The SDK's and the broker's handling
+  of None are UNKNOWN / NOT ESTABLISHED, as P2-S164 labels them.
+- D9. Point 9 (FH-21, _ExitRetryParams at OP L453-472): CONFIRMED. OP L453 `@dataclass`, L454 the class, L455-462 the
+  docstring, L463-472 the fields (MAX_RETRIES L469, enqueued_at L472); L473-474 blank; L475-477 the next banner.
+  Revision 2 corrects FH-21 to the same range (ledger L16-17); the part plan's "L454 to L477" (part plan L156) is
+  superseded by it.
+- SQ-1 (facts only; the scope question is not answered): right. ORC L4458-4463 sets needs_tgt_retry (L4461, in a try
+  that only logs a WARNING, L4460-4463) with no protocol test; nor is there one earlier in _recovery_adopt_filled (ORC
+  L4406-4457: the product is read at L4417 and only passed on, L4431, L4455). OP derives the intent from the ENTRY
+  product (OP L2708-2709) and writes the retried TGT's fill-map entry as "LIMIT_TRIPLE" (OP L2792). P2-S057, P2-S074
+  and P2-S181 are CONFIRMED. Facts bearing on it that the draft does not cite: guard 1 needs a non-terminal SL row (OP
+  L2687-2695), the GTT path writes none (OP L2532-2537), the ORC comment says the SL "comes from G5b THIS cycle" (ORC
+  L4458-4459), and the TGT-only route has no DELIVERY gate (P2-M02).
+- SQ-2 (facts only): right. The H-3 comment names "a G5b recovery SL placed while this retry waited for a tick" (OP
+  L3532-3535); the SL check is get_sl_order_for_trade (OP L3536), a SELECT on the orders table only (SS L1750-1770).
+  P2-S174 is CONFIRMED.
 
 ## E. Summary counts
 

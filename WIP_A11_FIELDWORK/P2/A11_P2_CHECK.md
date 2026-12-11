@@ -303,7 +303,85 @@ STATUS: DONE (five items, P2-M01 to P2-M05; each is in P2's scope and absent fro
 
 ## C. Inherited items and M1 records
 
-STATUS: IN PROGRESS
+STATUS: DONE (16 L1/L2 items, 6 M1 records, 1 M2 pointer; one field discrepancy, L1-090; line references are Revision 1's)
+
+### C.1 Basis and completeness
+- Ledger Revision 2 (header). P2's allocation: part plan Revision 1, P2 section (L152-165), annex 2 (L386-396) and
+  annex 3 (L399-418), with Revision 2's corrected L3 ranges (ledger L14-17).
+- L1/L2: Revision 2 gives P2 a bracket on 16 items (receiving-side questions at ledger L91, L126, L161, L224, L399,
+  L672, L714, L756, L763, L777, L784, L799, L806, L813, L848, L855): the 11 primary items of the part plan (L164-165)
+  and five added-side items ([P4, P2] L1-011, L1-045; [P5, P2] L1-084; [P1, P2] L1-097, L1-099). The draft lists
+  exactly these 16 (draft section 11.1, 11.2): none missing, none extra.
+- M1: annex 3 gives P2 four primary records, R-09, R-21, R-28, R-29 ("P2 4", L413), and two added sides, R-38 ("P6
+  (P2)") and R-49 ("P5 (P1, P2 cite the carve-out calls)"); M2: A04 OA-07 to P2 (L417). The draft lists exactly these
+  (section 11.3, 11.4).
+- Each item's ID and topic exist in Revision 2 as the draft states them. Owner, classification, status and treatment
+  were compared field by field (whitespace-normalised) with the draft's copies; where Revision 2 was checked against the
+  register it cites (algocore_system doc/00_PROJECT_CONTROL/04_PROJECT_REGISTERS/AUDIT_FINDINGS_REGISTER_2026-11-06.md,
+  split on unescaped pipes), the register agrees with Revision 2: GA-02 (AFR L1748) and OA-16 (AFR L780).
+- The draft reclassifies nothing: no statement carries ISSUE, MATCH or KNOWN DEFECT (provisional) (draft L6-11,
+  L1162-1163, L1279-1280).
+
+### C.2 Item by item (Revision 2 line, with the draft's "ledger" line in brackets)
+| Item | Rev 2 (draft) | ID, topic | Owner / classification / status / treatment against Revision 2 | A11-side facts: statements and section A verdicts |
+|---|---|---|---|---|
+| L1-001 A01 C11 | L86 (L74) | exists, A01 | unchanged | P2-S011 to P2-S019, P2-S184 (f): CONFIRMED |
+| L1-006 A01 B-36 | L121 (L109) | exists, A01 | unchanged | P2-S014, P2-S020, P2-S201: CONFIRMED |
+| L1-020 A03 P-05 | L219 (L207) | exists, A03 | unchanged | P2-S030 to P2-S037: CONFIRMED |
+| L1-090 A09 GA-02 | L709 (L697) | exists, A09 | owner unchanged; classification, status and treatment NOT Revision 2's: C.3 (1) | P2-S034, P2-S035, P2-S038, P2-S039, P2-S127, P2-S153: CONFIRMED |
+| L1-096 A10 AL-09 | L751 (L739) | exists, A10 | unchanged | P2-S032, P2-S033, P2-S104 to P2-S108, P2-S119 to P2-S124, P2-S134, P2-S146, P2-S150, P2-S151, P2-S188: CONFIRMED. Related OIR A10-40: Rev 2 L1090 (draft L1078), cited only |
+| L1-100 A10 AX-09 | L779 (L767) | exists, A10 | unchanged (MATCH; n/a; n/a) | P2-S079, P2-S090, P2-S092, P2-S190: CONFIRMED |
+| L2-01 A05 IN-07 | L794 (L782) | exists, A05 | unchanged | P2-S085 to P2-S087: CONFIRMED; KNOWN DEFECT not supported (section A, section D point 5) |
+| L2-02 A04 PR-10 | L801 (L789) | exists, A04 | unchanged | P2-S137 to P2-S139: CONFIRMED |
+| L2-03 A04 PR-11 | L808 (L796) | exists, A04 | unchanged | P2-S140 CORRECTED (`except Exception`; BrokerRateLimitError; parse errors after the adapter's try); P2-S141 CORRECTED (which payloads read as flat); P2-S142 CONFIRMED |
+| L2-08 A05 LF-13 | L843 (L831) | exists, A05 | unchanged | P2-S090 to P2-S092, P2-S189: CONFIRMED; P2-S093 CORRECTED (an entry re-queued by the first registration can fire twice in one batch) |
+| L2-09 A05 LF-17 | L850 (L838) | exists, A05 | unchanged | P2-S084, P2-S088, P2-S089: CONFIRMED |
+| L1-011 A02 K-07 [P4, P2] | L156 (L144) | exists, A02 | unchanged | P2-S145, P2-S148, P2-S184 (g) (h), P2-S186: CONFIRMED |
+| L1-045 A04 CS-10 [P4, P2] | L394 (L382) | exists, A04 | unchanged | P2-S144, P2-S145, P2-S148: CONFIRMED; P2-S149 CORRECTED (one shared InstrumentCache; OP and the adapter differ only for a NaN tick) |
+| L1-084 A09 PD-05 [P5, P2] | L667 (L655) | exists, A09 | unchanged (the "(…)" in its classification is the ledger's own, L669) | P2-S145 to P2-S147, P2-S197: CONFIRMED; KNOWN DEFECT not supported at P2-S147 |
+| L1-097 A10 AL-15 [P1, P2] | L758 (L746) | exists, A10 | unchanged (MATCH; n/a; n/a) | P2-S011 to P2-S013, P2-S125, P2-S126, P2-S172: CONFIRMED |
+| L1-099 A10 AL-20 [P1, P2] | L772 (L760) | exists, A10 | unchanged (MATCH; n/a; n/a) | P2-S061, P2-S062, P2-S067, P2-S073, P2-S102, P2-S117, P2-S195, P2-S202, P2-S204: CONFIRMED; P2-S060 and P2-S203 CORRECTED (price_math L321 is blank; the contract is at L326 and L333) |
+| M1 R-09 A04 OA-16 | L1167 (L1155) | exists, A04 (record L2283; AFR L780) | "ISSUE; FACT; INTERPRETATION; OPEN QUESTION / AGREED" and owner text unchanged (the AFR row agrees); P2 first (P3, P4), as annex 3 | P2-S150, P2-S152: CONFIRMED ("omits the field" rests on the adapter's comment on kiteconnect, ZA L531-534, L650-652). Related OIR A04-17: Rev 2 L1005 (draft L993), cited only, as M3 provides (Rev 2 L1110-1112) |
+| M1 R-21 A02 K-59 | L1217 (L1205) | exists, A02 | "MATCH (AUDIT table; not in AFR)", "`tgt_retry` (L486; 4)", owner "A11": unchanged | P2-S001 to P2-S003, P2-S183, P2-S184 (a) to (d): CONFIRMED; P2-S027 CORRECTED (CL L1934 and L1940, not L1938) |
+| M1 R-28 A03 P-36 | L1245 (L1233) | exists, A03 | unchanged | P2-S021, P2-S048 to P2-S051, P2-S100, P2-S101, P2-S179: CONFIRMED (P2-S100 and P2-S101 omit the reads' exception path: P2-M01). Related OIR A03-33 Rev 2 L980 (draft L968) and A03-34 Rev 2 L985 (draft L973): cited only, as M3 provides |
+| M1 R-29 A03 P-37 | L1249 (L1237) | exists, A03 | unchanged | P2-S024, P2-S030 to P2-S034: CONFIRMED |
+| M1 R-38 A04 RD-34 (P6 first) | L1285 (L1273) | exists, A04 | unchanged | P2-S143: CONFIRMED |
+| M1 R-49 A09 PD-19 (P5 first) | L1329 (L1317) | exists, A09 | classification and status unchanged; owner text quoted with the draft's own "(…)" for Revision 2's "(the GTT helper's "Raises" is complete, unlike PD-04's and PD-05's)": C.3 (3) | P2-S054, P2-S195, P2-S202, P2-S204: CONFIRMED; P2-S103 CORRECTED (FEE L179-180; DELIVERY gate L151-177, Rev 2 FH-08); P2-S203 CORRECTED (price_math L326, L333) |
+| M2 A04 OA-07 | L1105-1106 (draft "M2, L1092-1094") | in M2 (Rev 2 L1104-1109); P2's pointer (annex 3 L417) | quoted words match Rev 2 L1105-1106 | P2-S065, P2-S105, P2-S150, P2-S161, P2-S205: CONFIRMED; P2-S193 CORRECTED; the limiter's own BrokerRateLimitError is P2-M05 |
+
+### C.3 Discrepancies
+1. L1-090 (draft L1180-1185): the draft's classification, status and treatment are not Revision 2's. Revision 2
+   (L711-712): Classification "UNKNOWN / NOT ESTABLISHED, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. UNKNOWN
+   parts (a) to (f): no source states which P&L, which day key, w…"; Status "UNKNOWN / NOT ESTABLISHED (no
+   treatment)"; Treatment "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)". The register agrees (AFR
+   L1748). The draft's three values are three other cells of that AFR row (the evidence cell "FACT (re-read): …", the
+   discussion cell "07-Dec-2026, A09 issue discussion batch 1 …" and the cell "not established. (AUDIT line 3395)"):
+   the Revision 1 field shift that Revision 2 corrects (ledger L9-13). The owner text matches. The three fields must be
+   replaced by Revision 2's; no A11-side statement rests on them (the six statements cite only the code).
+2. Line references: every "ledger Lnnn" in the draft (section 11; the OIR entries; FH-35 "L909-912" and FH-36
+   "L913-916" at draft L974 and L1140; M2 "L1092-1094" at draft L1262) is a Revision 1 line number, 12 below Revision 2's (for
+   example L1-001 L74 against L86, R-09 L1155 against L1167, FH-36 L913-916 against L925-928). Section 11's STATUS says
+   the fields were copied from "Revision 1" (draft L1161). Apart from L1-090, the copied fields are the same in
+   Revision 2; the line numbers should be Revision 2's.
+3. R-49 (draft L1255-1258): the owner text replaces a parenthesis with "(…)", while section 11's STATUS says a "…" is
+   the ledger's own truncation (draft L1161-1162). Minor; no field changes.
+
+### C.4 L3 rows as P2 uses them (Revision 2, section 4)
+- FH-08: Revision 2 corrects the DELIVERY branch to FEE L151-177 with its comment L146-150; the draft still gives
+  FEE L150-175 and the routing at FEE L178-179 (actual L179-180) at P2-S103 and P2-S209 (j) (draft L516, L1381):
+  corrected in section A.
+- FH-11: Revision 2 keeps "TgtOnlyResult LIM:113-133"; the dataclass is LIM L112-128 (decorator L112, class L113,
+  fields L121-128; L129-133 are blank lines and the "Helpers" banner). The draft follows the ledger (P2-S064,
+  corrected; draft L240). The over-extension is the ledger's own.
+- FH-21: OP L453-472 (decorator L453, class L454, fields L463-472) as Revision 2 corrects it (ledger L16-17); the
+  draft uses this range (P2-S077; draft L377). Open point 9.
+- FH-24: Revision 2 gives OP:3491-3778; the body ends at L3776 (L3777 blank, L3778 a separator comment). The draft's
+  L3491-3777 is equivalent.
+- FH-35 (Rev 2 L921-924) and FH-36 (Rev 2 L925-928): quoted right; line numbers Revision 1's (C.3 (2)). The FH-36
+  calls the draft cites (LIM L560; OP L2715, L2720, L3565, L3570) are the row's (calc_tgt_price OP L2715, L3565;
+  _resolve_fill_rr OP L2720, L3570) and annex 2's P2 list (LIM L560; OP L3565, L2715).
+- FH-12, FH-14 (caller OP L3763), FH-17 (calls OP L2753, L2776, L3698, L3856), FH-18 to FH-20, FH-22, FH-23 and FH-25
+  to FH-29: the draft's ranges match Revision 2.
 
 ## D. Writer's open points
 

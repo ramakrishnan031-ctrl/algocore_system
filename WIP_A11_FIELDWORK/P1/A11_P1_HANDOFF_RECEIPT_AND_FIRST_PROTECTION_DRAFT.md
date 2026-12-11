@@ -772,7 +772,60 @@ STATUS: DONE (4.1 to 4.4)
   runtime, protective orders recorded this way were working at the broker.
 
 ## 5. Cancels at the first protection (FH-17, P1 side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S103 FACT (the method): `_cancel_broker_orders(self, broker_order_ids: List[str], reason: str) -> None`
+  (OP L4576-4580): both parameters are required, with no default and no decorator. Its docstring: "OP-BL8d:
+  best-effort cancel each broker order ... Never raises" (OP L4581-4589; intent source).
+- P1-S104 FACT (the adapter it reaches): the adapter is taken from the engine's private attributes,
+  `self._engine._co._adapter`, else `self._engine._limit._adapter` (OP L4590-4595; the same lookup as
+  `_resolve_adapter`, OP L4568-4574, written out again inline), not from OrderPlacer's own `self._adapter`
+  (OP L662, the `broker_adapter` argument). FEE holds the two protocols as `_co` and `_limit` (FEE L64-65) and each
+  protocol holds its adapter as `_adapter` (CO L83, LIM L159); main.py builds both protocols and OrderPlacer with the
+  same `broker_adapter` (main.py L3014-3022, L3081). With no adapter found it logs CRITICAL "order_placer.cancel_no_adapter
+  CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (broker_order_ids, reason, detail "no adapter reachable from engine;
+  orders likely orphaned") and returns (OP L4596-4605).
+- P1-S105 FACT (per id): for each id, `adapter.cancel_order(bid)` with no variety (OP L4607-4609), so the adapter's
+  default `variety="regular"` applies (broker/zerodha_adapter.py L1021-1025). The first-placement orders were placed
+  with the adapter's default variety too (LIM and CO pass none: P1-S065, P1-S076, P1-S078; zerodha_adapter.py L504),
+  and OP records variety "regular" in their rows (OP L2593, L3003, L3014, L3244). An exception -> `log_exception`,
+  CRITICAL "order_placer.cancel_raised CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (broker_order_id, reason, error) and
+  the next id (OP L4610-4620); a result whose `success` is falsy -> CRITICAL "order_placer.cancel_rejected
+  CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" with broker_reason (OP L4622-4630); otherwise INFO
+  "order_placer.cancel_ok" (OP L4631-4635).
+- P1-S106 FACT (the adapter contract relied on; A04's): `cancel_order(broker_order_id, variety="regular") ->
+  CancelResult` "does not raise on kite-level rejection (returns success=False instead). State machine transition is
+  the CALLER's responsibility" (zerodha_adapter.py L1021-1029); in Live it acquires a rate-limit token outside its
+  `try` (L1058) and turns any exception from the broker call into `success=False` with the error text (L1060-1074).
+  INTERPRETATION: an exception reaching OP's per-id `except` would come from outside that `try`, for example the rate
+  limiter's acquire, which raises RateLimitAbortedError when the shutdown event fires (broker/rate_limiter.py
+  L236-244); OP catches it per id.
+- P1-S107 FACT (what the method does not do): it returns None and reports no outcome to its caller; it writes no
+  orders or trades row, makes no order-monitor call, changes no fill-map row, sends no alert and does not wait for or
+  confirm the cancellation at the broker (OP L4576-4635). INTERPRETATION: at P1's calls the orders concerned were never
+  inserted (their insert is what failed) and never tracked, so after the attempt no row and no tracking record the
+  order or its cancellation; the log lines are the only trace.
+- P1-S108 FACT (the three first-protection calls):
+
+  | Site | Route | ids | reason | Then |
+  |---|---|---|---|---|
+  | OP L2608-2610 | `_persist_sl_only_protected`, SL row insert failed (P1-S088) | `[legs.sl_broker_order_id]` | "sl_only_persist_failed" | hard kill (OP L2611), return |
+  | OP L3038-3041 | `_place_limit_triple_exits`, SL and TGT rows insert failed (P1-S042) | `broker_ids_to_cancel = [legs.sl_broker_order_id, legs.tgt_broker_order_id]` (OP L3020-3022) | f"limit_triple_exits_persist_failed: {type(exc).__name__}" | hard kill (OP L3042), return |
+  | OP L3267 | `_place_co_tgt_exit`, TGT row insert failed | `broker_ids_to_cancel = [legs.tgt_broker_order_id]` (OP L3250) | none (one argument) | TypeError before any cancel; hard kill at OP L3268 not reached (P1-S055) |
+
+  The first two run on the committed wiring when their insert fails; the third is on the CO route, not reached while
+  every `order_protocol` is "LIMIT_TRIPLE" (P1-S012).
+- P1-S109 FACT (no cancel on the other first-protection routes): P1's methods make no cancel call on the generic
+  exception route (OP L2909-2945; the emergency exit's own cancel, `_cancel_trade_resting_exits` at OP L3879, is P2's),
+  the resolver-None routes (OP L2578-2583, L2979-2992, L3223-3233), the tracking-failure routes (OP L2653-2658,
+  L3090-3102, L3297-3306) or after CO's exception route (OP L3202-3220). INTERPRETATION: on those routes an order
+  accepted by this attempt stays at the broker unless another component cancels it; for the SL left by a non-BrokerError
+  from the TGT call, see P1-S037.
+- P1-S110 FACT (boundary; AS-09, P1 side): the other calls of `_cancel_broker_orders` are P2's (OP L2753, L2776,
+  L3698, L3856) and A10's (OP L4442); `_cancel_oco_siblings`, which passes a variety (`adapter.cancel_order(bid,
+  variety=variety)`, OP L4531), is P4's. INTERPRETATION: on P1's routes cancel requests reach the adapter only through
+  `_cancel_broker_orders`, always with the default variety "regular", which is the variety of the orders P1's code
+  places; the one-argument call at OP L3267 never reaches the adapter. (lead: A10 AS-09, P5-S011)
 
 ## 6. Tracking after the first protection (A3, the receipt side)
 STATUS: IN PROGRESS

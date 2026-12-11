@@ -1306,7 +1306,108 @@ Revision 3; nothing is reclassified. The answers cite this draft's statements, w
 
 
 ## 13. UNKNOWNs (H34) and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Statements P5-S117 and P5-S118. Nothing here is classified (no ISSUE, no MATCH): 13.1 lists what static reading cannot
+establish for P5's code; 13.2 indexes points for the AUDIT, each resting on the statements it names, whose labels stand
+unchanged. No proposal and no recommendation is made.
+
+### 13.1 What static evidence cannot establish (H34)
+- P5-S117 UNKNOWN / NOT ESTABLISHED (H34): static reading at the baseline cannot establish, for this code:
+  (a) the production values of the keys of section 9 and of the selection gates, and so whether a DELIVERY trade ever
+  reached the GTT route in production (SYS L155, L204-205; P5-S010 to P5-S013, P5-S102);
+  (b) whether the broker or the SDK ever answered get_gtts, get_holdings or get_positions with an empty or None body
+  while GTTs or positions existed (broker/zerodha_adapter.py L945, L993, L1277; CGM L437-440; P5-S046, P5-S060; A04
+  RD-05 and OA-17 stay A04's);
+  (c) the broker's answer to a GTT leg priced 0.0 or to a non-positive quantity, and whether place_gtt can answer a
+  dict without "trigger_id" (broker/zerodha_adapter.py L693-700, L750; P5-S020, P5-S025, P5-S112);
+  (d) which rejection texts and codes the broker returns for place_gtt and modify_gtt, and so which refusals go to the
+  exit retry rather than to the emergency exit (OP L3345-3357; P5-S037);
+  (e) whether a place_gtt call can raise after the broker accepted the GTT, leaving a GTT that no row records
+  (broker/zerodha_adapter.py L739-750; P5-S027; L1-036);
+  (f) the order of the broker's trades list, on which the exit price's choice rests, and the correspondence of a GTT's
+  `trigger_values` with its `orders` by position (CGM L696-701, L268-269; P5-S066, P5-S079; L1-039 stays UNKNOWN);
+  (g) whether the broker reports the same shares both in holdings (`t1_quantity`) and in the net positions, and whether
+  a holdings row can carry a negative total (CGM L453-482; P5-S049; L1-041 stays UNKNOWN);
+  (h) which GTT statuses other than "active" and "triggered" the broker sends in practice (CGM L499-501; P5-S059);
+  (i) whether the interleavings of section 10 occurred, and so whether two ACTIVE rows for one trade, an overwritten
+  gtt_state status or a stale leg update ever existed (P5-S031, P5-S092, P5-S095; L1-016 stays UNKNOWN);
+  (j) whether a process stop ever fell inside a finalization or a recreate, and how many CLOSED "GTT_EXIT" trades lack
+  financials or a capital release (CGM L552-612, L631-650; P5-S071, P5-S074, P5-S100);
+  (k) which exit price source (a fill, the LTP or the entry price) each recorded GTT close used, since none is stored
+  (CGM L692-712; P5-S065; L1-055 stays UNKNOWN);
+  (l) how long the broker calls and the store writes of P5 code held the order-monitor, live-feed and reconciler
+  threads (P5-S107);
+  (m) whether scripts/t2_cnc_gtt_realtest.py was ever run and which database its store opened (P5-S115, P5-S116;
+  L1-032 stays UNKNOWN, A19 and A03).
+
+### 13.2 Points for the AUDIT (listed, not classified)
+- P5-S118 FACT (index of points for the AUDIT; each point restates the statements named and adds nothing):
+  AP-01 the placer stores `delivery_enabled` and never reads it, while CG L9-12 and L111-112 describe a gate (CG L76)
+  -> P5-S003;
+  AP-02 the TGT leg's limit offset is the intraday stop-limit offset `capital.sl_limit_offset_pct` (main.py L3030)
+  -> P5-S001, P5-S019;
+  AP-03 no positivity or limit-against-trigger check follows calc_gtt_limit_price, so a SELL leg can be sent at 0.0;
+  a non-positive trigger raises ValueError, not the BrokerError the docstring names (CG L109-121) -> P5-S020;
+  AP-04 the straddle test requires sl < LTP < tgt whatever the exit side, so no GTT is placed for a short position
+  (CG L253) -> P5-S022, P5-S023;
+  AP-05 the placer's own refusals and the helper's ValueError are not classified as LTP-validation errors and lead, on
+  the fill path and in the exit retry, to the emergency exit and the hard kill (OP L3345-3357; CG L247-262)
+  -> P5-S036, P5-S037, P5-S039;
+  AP-06 the CO_PLUS_TGT exit path has no `is_gtt` test (OP L3222-3326), not reached at the committed wiring -> P5-S038;
+  AP-07 place_gtt's returned id is not checked; a non-numeric id cannot be persisted, the persist failure is logged
+  only, and `exits_verified = 1` is written regardless (CG L134-149, L222-227; broker/zerodha_adapter.py L750;
+  OP L2546-2552) -> P5-S025, P5-S026, P5-S028, P5-S029, P5-S040;
+  AP-08 the leg update matches on gtt_id only although the docstring says "the existing ACTIVE row" (CG L194-206;
+  core/state_store.py L2345-2368) -> P5-S028, P5-S092;
+  AP-09 the placer's lock covers the cache only; no lock is shared by the fill path, the exit retry, the monitor and
+  the adoption prepass (CG L120-149; CGM L224, L234) -> P5-S031, P5-S095, P5-S106;
+  AP-10 OP's `_finalize_cnc_gtt` drops a failure of the verification write with no log, and its docstring's "lands in
+  Phase 2" is intent text (OP L2536-2552) -> P5-S040, P5-S041;
+  AP-11 the TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for all
+  call sites (FEE L146-150, L213-236; P2-M02) -> P5-S035, P5-S042;
+  AP-12 empty broker answers are used as data although the docstrings state the Y4 no-data rule (CGM L24-26,
+  L435-440) -> P5-S046, P5-S060;
+  AP-13 `held` is the account's quantity of the symbol, not the trade's, and it drives the mismatch rung, the
+  re-protect and the recreated quantity (CGM L453-482) -> P5-S048, P5-S049, P5-S075, P5-S086;
+  AP-14 every broker GTT status other than "active" and "triggered" is treated as a missing GTT: a recreate with the
+  old row marked EXPIRED, or a finalization as "GTT_EXIT" (CGM L500-541, L631) -> P5-S059;
+  AP-15 the ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's status
+  with the row (CGM L486-541) -> P5-S050, P5-S051, P5-S101;
+  AP-16 an external close with a resting GTT is finalised with exit_reason "GTT_EXIT", after a delete whose outcome is
+  not checked (CGM L519-528) -> P5-S056, P5-S062;
+  AP-17 the exit price is the last same-symbol, same-side fill of the day's list, else the LTP, else the entry price,
+  with no source label and with broker errors swallowed unlogged; the exit time is the pass time (CGM L692-712;
+  core/state_store.py L2439-2468) -> P5-S065, P5-S066, P5-S068;
+  AP-18 P&L and release use `trades.qty_filled`, not the GTT's or the fired quantity, and a re-protect books and
+  releases nothing for a part that filled (CGM L561, L615-621) -> P5-S064, P5-S072;
+  AP-19 the close commits the CLOSED gate first and the release, the financials, the publication and the CLEANED
+  write afterwards, each separately; no A11 path completes a trade left after the gate; the "Capital released."
+  alert is sent whatever happened; with a 0.0 entry price nothing is released and P&L is 0.0 (CGM L552-612)
+  -> P5-S063, P5-S067, P5-S069, P5-S070, P5-S071;
+  AP-20 the GTT route writes neither closure axis (core/state_store.py L2432-2433, L2461-2464) -> P5-S091;
+  AP-21 `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retired row,
+  and the trade leaves the monitor and the reconciler's delivery exclusion with only a CRITICAL alert
+  (CGM L631-650) -> P5-S073, P5-S074;
+  AP-22 the pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding
+  (CGM L675-689) -> P5-S077;
+  AP-23 no code clears `needs_review`, while the store's and CGM's texts describe a clear (core/state_store.py L2405;
+  CGM L493-494) -> P5-S093, P5-S052;
+  AP-24 a quantity mismatch deletes the broker GTT, latches the row and leaves it ACTIVE, so the position has no broker
+  GTT and stays excluded from the reconciler's checks (CGM L652-666) -> P5-S086;
+  AP-25 no gtt_state UPDATE carries a from-state predicate (core/state_store.py L2345-2421) -> P5-S090, P5-S092;
+  AP-26 adoption binds a broker GTT to a trade by symbol only, writes no cache entry and stamps `last_verified_at`
+  without a holding comparison (CGM L159-253; core/state_store.py L2329-2330) -> P5-S078, P5-S081;
+  AP-27 the M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch
+  (CGM L134-147, L329-334, L720-728) -> P5-S061, P5-S083, P5-S087;
+  AP-28 an exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the
+  reconciler and no alert (CGM L128-150; ORC L438-439, L688-689) -> P5-S045, P5-S110;
+  AP-29 the hot cache keeps an entry for a trade closed by any route other than the monitor's GTT exit (CG L91-96;
+  CGM L606, L632) -> P5-S030;
+  AP-30 intent texts that differ from the code: CG L9-12 and L111-112 (a delivery gate), CG L109-110 (BrokerError
+  only), CG L194-195 ("ACTIVE row"), OP L2536-2537 ("Phase 2"), CGM L286-287 (at most one open trade per symbol),
+  FEE L146-150 (the single gate), core/state_store.py L2405 and CGM L493-494 (a clear of the latch) -> P5-S003,
+  P5-S020, P5-S028, P5-S041, P5-S080, P5-S035, P5-S093.
 
 ## 14. Boundary pointers met and scope questions
 STATUS: IN PROGRESS

@@ -1,0 +1,57 @@
+You are the A11 P7 WRITER: a fresh, read-only fieldwork helper for Phase 1 topic A11 (Round 7, run 13 of 16).
+Read /home/user/a11_fieldwork/briefs/BRIEF_COMMON.md in full first (it governs security, boundaries, evidence rules,
+inherited items, saving and the hand-back), then your task brief /home/user/a11_fieldwork/briefs/BRIEF_P7.md in
+full (your part's scope, the map of the six checked parts, allocation, rules and output; its "Ledger" section
+overrides BRIEF_COMMON section 2). Then work from the code, with the checked parts as a map, and write your draft as
+those briefs say.
+
+FIRST ACTIONS, in this order:
+1. Create your folder /home/user/a11_fieldwork/P7/ if it does not exist. Compute the SHA-256 of
+   /home/user/a11_fieldwork/briefs/BRIEF_P7.md, of
+   /home/user/a11_fieldwork/inputs/A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt and of the twelve map files that
+   BRIEF_P7 lists (six drafts and six checks under /home/user/a11_fieldwork/P1/ to P6/). Append to
+   /home/user/a11_fieldwork/P7/A11_P7_WRITER_START_LOG.md one line per file:
+   "<IST time> P7 writer start: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)", with these
+   expected values:
+   BRIEF_P7.md bf0da685759678abf4002fec459b0ef50fd1add3d4c7deb77ff1e5a42e3a5f88
+   ledger Revision 3 b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad
+   P1 draft b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b
+   P1 check 77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822
+   P2 draft 9bdb348787715c30687aaa1c1efa75c1ed2cebfcf605116141e8b37bc5715393
+   P2 check cfc076f6e9da6b256045b12763609069ae805d69c37a264888d35b346edbba67
+   P3 draft 0e70458c50677471b364ad0da80382cf5f90c96b59fd6d8e148a51917fac2fa4
+   P3 check 9e960214bc14bb2f2c357ee07b482347791e1db908dae9c2e2319d125f0f8f65
+   P4 draft 2a49a0f72a751f26ffdea344e7c681d53518adcbf939e3af6afc1d3a1c41ab27
+   P4 check 1cbc02e65a77f603c6cde0fe2f095cdc87669b03d67a541c598005536fa43a1c
+   P5 draft 738b1ff17f227a6e0f4efbbafdc0174b9e750c4bca7cf84192b7b73e75aee6c5
+   P5 check f61c0145236930e467bb54208193b712cf4b2eba226a3607bdb9a505c4c1c6ef
+   P6 draft a82ef1bb0f14d5f269d3a046e846ada0e2dbf42a490642e72196ca89c3e9e5f5
+   P6 check 2da686b8e632f7c0da4648d865b6442a1c5e18fc44633dab81ed2521493c7704
+   If any value differs, save, back up and stop, and report it.
+2. Create the skeleton of your draft /home/user/a11_fieldwork/P7/A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md (a header and
+   sections 1 to 15 of your brief's "Output", each with "STATUS: IN PROGRESS"), append "<IST time> P7 writer skeleton
+   created" to P7/PROGRESS_LOG.md, and run bash /home/user/a11_fieldwork/tools/backup_wip.sh "P7 writer skeleton". It
+   must print SAVED AND VERIFIED.
+Then save, log and back up after every section and sub-section, after at most 25 new statements (a hard limit), and at
+least every 15 minutes, as BRIEF_COMMON section 8 and BRIEF_P7 require: check the IST time at each save and never let
+15 minutes pass without one. Write nothing outside your folder, not even a temporary file under /tmp. If a backup
+still does not print SAVED AND VERIFIED after the steps of BRIEF_COMMON section 8 (fix your own file and rerun; for
+another part's file, wait two minutes and rerun, up to three times), stop instead of working on (this replaces
+section 8's "keep working"), report it in your hand-back, and never describe unsaved work as saved.
+
+ACCESS (mandatory, in addition to the briefs):
+- Read only these: the two briefs named above; the four files directly in /home/user/a11_fieldwork/inputs/ (not
+  inputs/superseded/); the legacy clone and the algocore_system repository at the paths BRIEF_COMMON gives (the whole
+  Master System Investigation Index may be read for owners, BRIEF_P7 rule 11); your own folder P7/; and, as the map
+  only, the twelve files listed above (six drafts and six checks). Where a check corrects a statement or adds a MISSED
+  item, the check applies; prove every fact you use again from the code (BRIEF_P7 rule 10). Do not open any other
+  file in P1/ to P6/ (their logs and start logs included).
+- Do not open anything else: not /home/user/a11_fieldwork/opening/ or /home/user/a11_fieldwork/handoff_rows_raw.txt,
+  nothing under /mnt/, /home/user/a11_lead, /home/user/a11_backup_clone, /home/user/a11_prep or /root, and no git log,
+  git show or git diff of the wip/a11-fieldwork branch.
+- Use only file reading, searching and the shell (read-only commands, your own files, the backup script). Do not use
+  memory, messaging, web, connector or agent tools, and contact no endpoint.
+
+Your task is complete only when every section of your draft is finished (no "STATUS: IN PROGRESS" left), every
+inherited item, M1 record and M2 pointer that your brief allocates to P7 is answered, and your final backup prints
+SAVED AND VERIFIED. End with the hand-back of BRIEF_COMMON section 9, adding the SHA-256 of your finished draft.

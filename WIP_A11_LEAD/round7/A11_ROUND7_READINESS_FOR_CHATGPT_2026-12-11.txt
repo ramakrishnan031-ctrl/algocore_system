@@ -1,0 +1,73 @@
+A11 ROUND 7 READINESS FOR CHATGPT (P7 WRITER: CROSS-PART SYNTHESIS)
+Prepared by Claude, 11-Dec-2026, 22:07 IST (IST checked against the GitHub server Date header)
+Gate: ChatGPT's Round 6 PASS (A11_ROUND6_CHATGPT_REVIEW_PASS_AND_R7_GATE_2026-12-11.txt), received 22:01 IST. It
+permits this readiness package only. The P7 writer has NOT started and will not start before ChatGPT's review and
+Rama's separate go with the model and effort.
+
+======================================================================================================================
+1. FILES IN THIS PACKAGE
+======================================================================================================================
+- A11_ROUND7_READINESS_FOR_CHATGPT_2026-12-11.txt (this file)
+- BRIEF_P7.md bf0da685759678abf4002fec459b0ef50fd1add3d4c7deb77ff1e5a42e3a5f88 (160 lines; the writer brief)
+- R7_PROMPT_P7.txt 5347f090f7c9e930eaed20a0b6ffb2969dbd82f2b371ca181f874696f9422f4b (the exact launch prompt, run 13)
+BRIEF_COMMON.md is unchanged since Round 1 (ChatGPT has reviewed it); ledger Revision 3 (b9aa527d) is unchanged.
+WIP backup of the helpers' tree with BRIEF_P7: 56685e14 (22:06 IST), identifier scan 0.
+
+======================================================================================================================
+2. WHAT P7 MUST WRITE (plan Revision 1, section D, P7; direction section 6)
+======================================================================================================================
+- Questions: A3 (P7 side), A4, D16, E18, E20 (P7 side), G27 (P7 side), G28, and C11 and H29 to H34 consolidated.
+- Ledger items, primary (11, as plan section D): L1-002 A01 C14; L1-003 A01 C15; L1-012 A02 K-12; L1-013 A02 K-21;
+  L1-054 A04 CG-12; L1-063 to L1-066 A05 FB-01, FB-02, FB-07, FB-14; L1-067 A05 XC-04; L1-085 A09 PD-14. Added side:
+  L1-028 A03 R-02 [P4, P7] (the only other [P7] mark in Revision 3; grep).
+- M1 records, primary (16, as plan annex 3): R-01, R-03, R-05, R-06, R-08, R-11, R-12, R-14, R-17, R-18, R-20, R-26,
+  R-35, R-36, R-39, R-54. Added side: R-16 (P4 first). M2 pointers: A05 CA-10, A09 PD-03 (annex 3).
+- Output: 15 sections (BRIEF_P7 "Output"): reachability; states and transitions; races and sequencing; idempotency;
+  the A12 handoff; sources of truth; H29 table; H30 table; restart, start-up and shutdown; errors; C11; boundary map;
+  inherited items; H34 and AUDIT points; the cross-part scope questions (facts only, no decision).
+
+======================================================================================================================
+3. DESIGN POINTS FOR CHATGPT TO CONFIRM
+======================================================================================================================
+(1) Inputs. As the P5 and P6 writers did, the P7 writer gets the six checked drafts and their six checks as the map
+    (hash-pinned in the start log), and NOT Claude's E4 resolution records, the binding corrections record (BC-01,
+    BC-02) or Claude's held points. Reason: plan E3 keeps the P7 checker (Round 8) and the assembly checks independent
+    of Claude's conclusions, and the assembler (Round 9) applies the E4 resolutions and BC-01/BC-02. The E4 points that
+    touch P7's subjects are covered by neutral rules: owners come from the approved index (rule 11; this covers H5-1
+    and H5-4); paper-mode text is not carried (rule 9; this covers P2-M03 and the P5-S105/S107 paper text); P3-S033 and
+    P4-S145 keep the one-line warning ChatGPT accepted for Round 5. Residual: Claude's own precisions (for example
+    P5-S017's infinite tick, P5-M03's sweep order, P6-M03's L531, P1-S123 and P2-S139) are not visible to the writer;
+    it proves every fact from the code, and any difference will surface at the P7 check, Claude's E4 or assembly.
+(2) New rules 10 to 13: every fact proved again with P7's own file:line, the part statement cited as "map: Pn-Snnn"
+    (or "as corrected by the Pn check"); owners from the index, cited by line; reachability at the committed
+    configuration for every cross-path interaction; tables allowed for A4, H29, H30 and H33 (one numbered statement,
+    each row labelled with file:line). Rules 1 to 9 are those of BRIEF_P5/P6, with rule 5 now naming C10e for (a).
+(3) Saving: after every section and sub-section, after at most 25 new statements (new for writers, stated as a hard
+    limit in the prompt) and at least every 15 minutes; stop if a backup cannot be verified.
+(4) Scope question handling: section 15 records the cross-part facts for P2 SQ-1/SQ-2, P3-SQ1 to SQ5, P4 SQ-1 to SQ-3,
+    P5 SQ-1 to SQ-3 and P6 SQ-1 as their checks leave them, and decides nothing (OPEN FOR RAMA where he must decide).
+(5) The brief's map names, for each subject, the sections of each draft to read (from the drafts' headings), so the
+    writer reads by section instead of all six drafts in full.
+
+======================================================================================================================
+4. CHECKS MADE ON THE BRIEF AND PROMPT
+======================================================================================================================
+- Every line reference in BRIEF_P7 was re-read at the baseline: main.py L1599 (_shutdown), L1739, L1753 (A05 CA-10's
+  stop calls), L3039, L3880, L3955 (FH-37 call), L3958 (_install_signal_handlers), L3960-L3961, L3976-L3977, L4249;
+  OP L773-L839 (rehydrate_fill_map, return at L839); EV L321-L336 (synchronous dispatch); broker/rate_limiter.py
+  L177-L246 and core/exceptions.py L243, L284; A01_AUDIT_2026-11-05.md section 1.6 L44, L45-L50. All file names in the
+  abbreviation list exist at the baseline.
+- The section map was built from the six drafts' own headings. Draft and check hashes in the prompt equal the files
+  (P1 b44a1652/77169b7e, P2 9bdb3487/cfc076f6, P3 0e70458c/9e960214, P4 2a49a0f7/1cbc02e6, P5 738b1ff1/f61c0145, P6
+  a82ef1bb/2da686b8).
+- BRIEF_P7's abbreviation for the order monitor is MON broker/order_monitor.py (the BRIEF_P6 error is not repeated).
+- No line over 120 characters in the brief or the prompt.
+
+======================================================================================================================
+5. WHAT RAMA DECIDES AFTER YOUR REVIEW
+======================================================================================================================
+The go for run 13 and the model and effort. Plan E5 allows Opus 5.5 max on 11 and 12 Dec; Rounds 4 to 6 ran at
+xhigh on Rama's instruction. Claude will ask, not assume. One helper only (plan E2). No commit, no change to main, no
+register change and no assembly step in this round.
+
+ChatGPT's Sources: no change.

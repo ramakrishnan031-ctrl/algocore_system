@@ -923,7 +923,58 @@ handoff only (ORC L1500-1551; SS L1468-1508; orders/eod_squareoff.py header and 
   are not mentioned there.
 
 ## 9. Sequencing and guards against the other exit paths (E18, its own side)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S147 to P4-S154. Guards present and absent, from this code only; the races
+between paths are consolidated by P7.
+
+### 9.1 The structure exit
+- P4-S147 [FACT] Guards in the structure exit: (a) the lookup predicate, status OPEN or PARTIAL with qty_filled > 0,
+  protocol LIMIT_TRIPLE and an MIS or CO entry (P4-S022), evaluated once per candle; (b) the EXITING mark before the
+  cancels and the flatten, the exit being abandoned for that candle when the write raises (SE5, docstring L36-38; SEM
+  L314-322); (c) the broker position read before the flatten, which skips it when the broker reports the symbol flat
+  ("no double-exit", L420-426); (d) for the trail, the debounce, only-tighten and wrong-side guards (P4-S055, P4-S061,
+  P4-S062); (e) at start-up, the single-SL-owner guard (P4-S002, P4-S074).
+- P4-S148 [FACT] Absent from SEM's text (search of SEM for kill, halt, session, EOD, square-off and time reads): no read
+  of the kill switch's state; no market-session or square-off time check (`_now_fn` serves only timestamps, L667-672);
+  no re-read of the trade's status between the lookup (L192) and the mark (L317); no from-state predicate on the mark
+  (L351-356); no look at other exit orders in flight (the cancel query takes SL and TGT legs only, L369-374, so an EOD
+  leg of the emergency exit, or of its own earlier flatten, is not seen); and no lock shared with any other component
+  (its RLock guards only the debounce map, L520, L580).
+- P4-S149 [INTERPRETATION] On its own side this means: (i) an EXITING mark made by another path (the kill switch, KS
+  L1521; the emergency exit, OP L3817-3829, P2's) between the lookup and the mark does not stop the structure exit: it
+  marks EXITING again, cancels, and flattens unless the broker already reports the symbol flat (P4-S036, P4-S040), so
+  two flatten orders can be live for one position; (ii) when an SL or TGT leg fills while the break is handled, the
+  trade is closed by the exit-fill handler (its compare-and-swap accepts EXITING, P4-S105) while the flatten, sized
+  from the broker quantity read at L420, still goes out if that read came before the fill changed the position: a
+  reverse position that no handler in this code sees (P4-S051); (iii) a flatten can be sent at any time a candle closes,
+  including after the session's square-off time; the broker's answer then is outside static reading.
+- P4-S150 [FACT] SEM's "mirror" comments cite other code by line: the mark "mirror kill_switch.py:956-963" (L350), the
+  cancel "kill_switch.py:971-1017" (L367), the status sets "breakeven_manager.py:382-398" and "kill_switch.py:976-981"
+  (L73-74), the wrong-side check "smart_tgt_manager.py:861-878" (L545) and the tick helper "breakeven_manager.py:104-112"
+  (L648-649). At the baseline the last two match (smart_tgt_manager.py L869-879; breakeven_manager.py L104-112), but
+  kill_switch.py L956-981 lie in the kill-state persistence and breakeven_manager.py L382-398 in a notifier error path;
+  the kill switch's EXITING mark and resting-exit cancel are at KS L1521 and L1598 (P2-S133 as checked). These are stale
+  line references.
+
+### 9.2 The exit-fill handler
+- P4-S151 [FACT] Guards on the exit-fill path: the fill-map removal per internal id (memory, P4-S078, P4-S092), the close
+  compare-and-swap (database, P4-S104) and, after a won close, the OCO cancel of resting SL and TGT legs (P4-S118 to
+  P4-S122). Absent: any read of the trade's status before the costing and the close (P4-S093); any check of the kill
+  switch or of an emergency, structure or EOD exit in flight; any cancel of EOD legs (P4-S121); any lock other than the
+  fill-map lock (P4-S117).
+- P4-S152 [INTERPRETATION] So the first exit fill to reach the handler for an OPEN, PARTIAL or EXITING trade closes it
+  with its own leg's reason, whichever path started the exit (an SL fill closes a trade the structure exit or the kill
+  switch had marked EXITING, as SL_HIT/OWN_SL); a later fill is "already_closed" (P4-S131) or, for an EOD leg outside
+  the map, unhandled (P4-S132); and an EOD leg in flight is not cancelled when an SL or TGT fill wins, so it may fill
+  afterwards and open a reverse position.
+- P4-S153 [INTERPRETATION] Threads: the structure exit runs on "candle-store-timer" (P4-S016); the exit-fill handler and
+  OM on the order monitor's poll thread (P4-S076); the kill switch and the emergency exit on their callers' threads
+  (A13; P2). SQLite serialises their writes (BEGIN IMMEDIATE, SS L527-531; busy timeout 30 s, SS L236), but no
+  application lock orders the structure exit's mark, cancels and flatten against an exit fill handled at the same
+  moment on the poll thread.
+- P4-S154 [INTERPRETATION] The trail does not check whether the SL leg is being cancelled or replaced by another path
+  (P2's protection retry, the kill switch, the EOD square-off): a modify of an order already cancelled at the broker
+  would come back with success False and be logged "structure_exit.modify_failed" (P4-S066, P4-S067), and the next
+  candle reads whichever SL row is then oldest and not excluded (P4-S060).
 
 ## 10. FH-35 as used, and the configuration keys read (H29)
 STATUS: IN PROGRESS

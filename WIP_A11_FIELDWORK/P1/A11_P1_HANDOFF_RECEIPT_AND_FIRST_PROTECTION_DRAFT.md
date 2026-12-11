@@ -1050,7 +1050,42 @@ STATUS: DONE (8.1 to 8.4)
   SHORT at place() (FH-38; P1-S034), so these fall-throughs are not reached on the committed path; no check guards them.
 
 ## 9. The cited-only rows FH-36 and FH-38 (pointers; any fact relied on, proved)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S138 FACT (FH-36, P1's calls; pointers): `calc_tgt_price` at OP L2872-2879 (P1-S033) and OP L3166-3173
+  (P1-S049); `_resolve_fill_rr` at OP L2877 and L3171 (P1-S033); `clamp_exit_into_band` at LIM L324-327 (P1-S072) and
+  LIM L346-349 (P1-S073). For each, the inputs, the returned value and its use are recorded at those statements;
+  A10's caller-side record is A10 STUDY 5.9 and A10 AL-20, not repeated; A09's formulas are not re-audited. Facts
+  relied on, proved from the cited lines: `calc_tgt_price` has no raise and no rounding (orders/price_math.py
+  L100-116; P1-S034, P1-S132); the clamp's placeability, band, side-check and raise facts (price_math.py L331-357;
+  P1-S074); `_resolve_fill_rr`'s fallback (OP L4153-4178; P1-S033). The other FH-36 calls (LIM L560; OP L2715, L3565;
+  `_resolve_fill_rr` at OP L2720, L3570) are P2's. (lead: A10 STUDY 5.9, AL-20, P5-S013)
+- P1-S139 FACT (FH-38, the fact relied on for A3 and B5: the entry protocols return empty SL and TGT ids): place()
+  obtains its EntryResult from `self._engine.execute(...)` (OP L1345); FEE.execute returns the selected protocol's
+  result unchanged (FEE L114); `LIM.execute` has one return, `EntryResult(success=True, entry_broker_order_id=...,
+  sl_broker_order_id="", tgt_broker_order_id="", entry_internal_id=..., sl_internal_id="", tgt_internal_id="",
+  order_protocol="LIMIT_TRIPLE")` (LIM L239-248; comments "deferred to place_exits()"), and `CO.execute` has one,
+  with the same empty SL and TGT fields and `order_protocol="CO_PLUS_TGT"` (CO L156-165; its other exits raise,
+  CO L134-142). (lead: A10 P2-S008, P2-S030, P2-S042)
+- P1-S140 FACT (FH-38, consequence in place() and `_persist_entry_orders`): place()'s SL block runs only when
+  `result.order_protocol != "CO_PLUS_TGT" and result.sl_internal_id and result.sl_broker_order_id` (OP L1624-1628;
+  block to L1650) and its TGT block only when `result.tgt_internal_id and result.tgt_broker_order_id` (OP L1653; block
+  to L1675); with the empty ids of P1-S139 neither runs, so place() registers only the ENTRY row and tracking
+  (OP L1589-1621). `_persist_entry_orders` (OP L4637-4706) adds an SL spec only `if result.sl_broker_order_id`
+  (OP L4680) and a TGT spec only `if result.tgt_broker_order_id` (OP L4692), so it persists only the ENTRY row; its
+  comment says "normally empty here; kept for safety" (OP L4677-4679). The range "OP L4677-L4701" of the ledger and the
+  A10 sweep note is the SL and TGT blocks inside that method (OP L4677-4701), not the whole method. INTERPRETATION:
+  every protective SL or TGT order of a trade is placed by the fill-time code of sections 3 and 4 (or, for DELIVERY,
+  by P5's GTT branch), never at entry; the only stop placed at entry is the CO bracket (P1-S141). (lead: A10 P2-S060,
+  P2-S063, P2-S064, P2-S086)
+- P1-S141 FACT (FH-38, CO.execute's bracket; relied on in P1-S049): the CO entry order is placed with
+  `order_type="SL"`, `trigger_price=sl_price` (comment "built-in SL bracket") and `variety="co"` (CO L123-133); a
+  BrokerError is re-raised (CO L134-135) and an empty id raises OrderRejectedError (CO L137-142). Its later
+  modification is P3's. (lead: A10 P2-S027, P2-S032)
+- P1-S142 FACT (FH-38, the ENTRY row the receipt depends on; relied on in P1-S012 and P1-S024): place() builds the
+  ENTRY `_FillEntry` (OP L1589-1607) and inserts it under the lock before `order_monitor.track` (OP L1609-1620); its
+  failure cleanup (OP L1676-1731) is A10's. The "ORDER PLACED" alert follows at OP L1742-1763 (P1-S024). No other
+  FH-38 fact is relied on.
 
 ## 10. Inherited items and M1 records (ID -> statements)
 STATUS: IN PROGRESS

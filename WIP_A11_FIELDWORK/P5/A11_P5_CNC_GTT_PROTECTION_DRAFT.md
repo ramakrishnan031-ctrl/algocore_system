@@ -853,7 +853,33 @@ STATUS: DONE
   are CLOSED (P5-S051).
 
 ## 9. Configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P5-S102 FACT (the keys that reach P5 code, at their readers; A02 keeps the definitions). Production values: UNKNOWN /
+  NOT ESTABLISHED for every row.
+
+  | Key | Reader (file:line) | Use in P5 code | Code default or fallback | Committed value |
+  |---|---|---|---|---|
+  | system.capital.gtt_sl_limit_offset_pct | main.py L3029 -> CG L74 | SL leg limit offset (CG L117) | 0.03 (core/config_loader.py L350; validator 0 < v < 0.20, L365-372) | 0.03 (SYS L205) |
+  | system.capital.sl_limit_offset_pct | main.py L3030 -> CG L75 | TGT leg limit offset (CG L118) | 0.005 (core/config_loader.py L346; validator 0 <= v < 0.10, L357-363) | 0.005 (SYS L204) |
+  | system.delivery_enabled | main.py L3031 -> CG L76 | none (stored, never read, P5-S003) | False (core/config_loader.py L2037) | true (SYS L155) |
+  | system.order_reconciler.poll_interval_sec | ORC L663 (A12's poll loop) | spacing of the monitor's and prepass's calls (P5-S008) | none (required field, core/config_loader.py L1008) | 15 (SYS L469) |
+
+  The selection gates that decide whether a DELIVERY trade exists (`system.force_intraday_only`, `system.trade_type`,
+  and `delivery_enabled` at the adapter) are read by A06's, A04's and A01's code, not by P5's (P5-S010); each strategy
+  file's `intent`, `enabled`, `order_protocol` and `smart_tgt_enabled` are not read by P5 code (P5-S011, P5-S012).
+  `mode` comes from the command line, not configuration (main.py L2645 -> CGM L84). (R-19, R-50, section 12)
+- P5-S103 FACT (absence of other configuration reads): a `git grep` of `app_config`, `cfg`, `config`, `.get(` and
+  `getattr(` in CG and CGM finds no configuration read: CG reads only its constructor arguments (CG L58-85) and
+  `getattr(adapter, "get_quote", None)` (CG L78), and CGM only its constructor arguments (CGM L58-105); the `getattr`
+  and `.get` calls in CGM read broker payloads, holdings and positions rows (CGM L185-189, L261-273, L326, L449-464,
+  L499, L697-700, L707, L738), not configuration.
+- P5-S104 FACT (fixed values in code, not configurable): `_MIN_TRIGGER_DISTANCE_PCT = 0.0025` (CG L33);
+  `_GTT_CAP_MAX = 50`, `_GTT_CAP_WARN = 45` (CGM L50-51); the monitor cadence divisor 60 (ORC L335; A12's); the default
+  tick 0.05 (orders/price_math.py L27; via CG L28, L79, L232-234); the product "CNC" (the adapter's defaults,
+  broker/zerodha_adapter.py L713, L768; CGM L577 and L584's map lookup); the exchange "NSE" (broker/zerodha_adapter.py
+  L743, L792; A04's); the default market-hours predicate `lambda: True` when none is given (CGM L91; main.py passes
+  one, L3119); the in-hours default of `reconcile` (CGM L111-112).
 
 ## 10. Locks, threads, callbacks and errors (H30, H32); precision and invalid values (C11)
 STATUS: IN PROGRESS

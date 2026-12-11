@@ -343,10 +343,10 @@ STATUS: DONE (P7-S034 to P7-S043)
   | OrderStatusChanged repeated (for example PARTIAL on every poll) | none needed for status: OM writes the same values again (OM L737-752) | the write itself repeats (map: P4-S127 as corrected) | FACT |
   | First protective placement for one entry | the ENTRY's fill-map pop under the lock (OP L1810-1813 route (b), L1943-1946 route (c)); route (a) pops without testing (OP L2099-2100; P7-S028) | no check for exit legs already at the broker or in the orders table before LIM is called (OP L2825-2908; map: P1 section 1.4) | FACT; INTERPRETATION for route (a) |
   | TGT retry, one trade | TRM: one cycle at a time (`_cycle_lock` non-blocking, TRM L260-267); per call the TGT-row guard (OP L2697-2700); the flag cleared on "placed" (TRM L330) | a lock between the two callers (TRM L313, OP L3541); P7-S024 row 3 | FACT; INTERPRETATION for the race |
-  | TGT retry after the broker accepted but the row insert failed | the cancel of the new TGT (OP L2771-2773) and "failed" (OP L2774) | the attempt counter is bumped and the next cycle may place again (TRM L356) if the cancel failed (OP's cancel logs only, OP L4610-4630) | FACT; INTERPRETATION |
+  | TGT retry after the broker accepted but the row insert failed | the cancel of the new TGT (OP L2776-2778) and "failed" (OP L2779), after the insert raised (OP L2768-2775) | the attempt counter is bumped and the next cycle may place again (TRM L356) if the cancel failed (OP's cancel logs only, OP L4610-4630) | FACT; INTERPRETATION |
   | Exit retry, one trade | removal from the map under the lock before the retry runs (OP L3444-3486); the 180 s stale drop (OP L3510-3520); `MAX_RETRIES` (OP L469) | a second registration of the tick callback makes one batch fire a re-queued entry twice (map: P2-S093 as corrected) | FACT; INTERPRETATION |
   | Emergency exit | none: each caller calls it once on its failure branch (OP L2940, L3622, L3643) | no in-flight marker; EXITING is written after the order (OP L3960) | FACT |
-  | GTT placement for one trade | CG's cache: a second call modifies the GTT instead of placing (CG L123-133); the cache is rebuilt from ACTIVE rows at start-up (CG L166-187) | adoption writes no cache entry (P7-S024 row 6); a cache entry lost with a failed persist is rebuilt only from rows (map: P5-S110 as corrected) | FACT; INTERPRETATION |
+  | GTT placement for one trade | CG's cache: a second call modifies the GTT instead of placing (CG L123-135); the cache is rebuilt from ACTIVE rows at start-up (CG L166-187) | adoption writes no cache entry (P7-S024 row 6); a cache entry lost with a failed persist is rebuilt only from rows (map: P5-S110 as corrected) | FACT; INTERPRETATION |
   | GTT exit finalisation | the CAS (SS L2430-2435) and the CLEANED write on the duplicate branch (CGM L552-556) | the alert per pass for anomalies is latched by `needs_review` (CGM L495-496, L646, L661) or by in-memory warn-once sets (CGM L100, L104), which a restart empties | FACT |
   | SmartTgtManager registration | the duplicate test (STM L260-264) and the `smart_tgt_state` primary key on trade_id (core/schema.sql L714) | n/a on the committed wiring | FACT; unreached |
   | `mark_needs_tgt_retry` called again for one trade | none | each call resets `tgt_retry_count` to 0 and restarts the backoff (SS L1646-1652) | FACT; INTERPRETATION: repeated SL-only outcomes or recovery adoptions restart the five-attempt budget |
@@ -371,7 +371,7 @@ STATUS: DONE (P7-S034 to P7-S043)
   writes made atomic across them are the CAS closes (P7-S022 b, c).
 - P7-S039 FACT (what is not idempotent across a restart). The exit-retry queue, CGM's pre-open queue and warn-once
   sets, STM's in-memory consecutive-failure counts (STM L195 resets them to 0 on recovery) and the TGT retry's crash
-  counters (TRM L96-98, L142-181) are not persisted; their counts restart from zero in a new process.
+  counters (TRM L92-94, L142-181) are not persisted; their counts restart from zero in a new process.
 - P7-S040 INTERPRETATION (E20 answer, P7 side). The A11 code makes a trade's close and its capital release
   idempotent across paths (CAS), makes the first protective placement single per ENTRY event (fill-map pop), and keeps
   one GTT per trade within a process (cache); it does not make the TGT retry, the exit retry, the emergency exit or the

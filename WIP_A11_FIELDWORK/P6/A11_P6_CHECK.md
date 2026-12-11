@@ -164,15 +164,112 @@ needed to establish any verdict; every fact below is from the code.
 
 ## B. MISSED items
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P6-M01 [FACT] (construction; L1-017 family, A11 side) The tracker stores `bus` (ST L135) and `live_feed` (ST L139) and never
+  reads `self._bus` or `self._live_feed` again (grep of ST: L135 and L139 only; the subscriptions use the parameter `bus`,
+  L194-195). The class docstring says "live_feed -- used for last-price fallback in EOD handler" (ST L108), while the EOD
+  handler's fallback is the tick-fed `_last_price`, else the inning's entry price (ST L447-448). So main.py's
+  `live_feed=live_feed` argument (main.py L2949) has no effect inside ST. P6-S003 and P6-S004 list the argument and the
+  store of the attribute but not that it is unused, and the docstring difference is not among the comment differences of
+  the L1-017 answer.
+- P6-M02 [FACT; consequence INTERPRETATION] (G28 / A4 input) The recorder has no duplicate or idempotence check: every
+  `OrderFilled` and `PositionClosed` that reaches it inserts new rows (SR L149, L175, L190), the three tables have no
+  UNIQUE key (core/schema.sql L1050-1077, L1083-1115, L1123-1140), and the store's insert has no predicate
+  (core/state_store.py L2554-2571). So a repeated event for one order or trade (for example a fill published again after a
+  restart, the case P6-S103 leaves to FH-37 and P7) adds a second `order_execution_log`, `market_execution_context` or
+  `trade_slippage_log` row, which the readers of P6-S087 then count. The draft records the missing UNIQUE (P6-S090) and the
+  tracker's protection by UNIQUE (P6-S048), but not this consequence for the recorder's own rows.
+- P6-M03 [INTERPRETATION] (H30) The tracker's synchronous handlers delay their publishers' threads. With `enabled` true,
+  `_on_position_closed` runs on the publisher's thread (core/events.py L325-327) the trades read (ST L280-283), the
+  inning-1 INSERT in a `BEGIN IMMEDIATE` transaction that can wait up to the 30 s busy timeout (core/state_store.py L112,
+  L2807; L536 opens the transaction), the alert's trades read and the synchronous `notifier.send` call (ST L705-708,
+  L737-742; what `send` does is A14's), `is_market_open` and possibly the inning-2 INSERT (ST L517). For OP's publish this
+  is the "order-monitor" thread inside `_handle_exit_fill` (P6-S075), so the monitor's poll cycle for every watched order
+  and OP's remaining exit-fill steps (OP L2488 onwards) wait for it; for the reconciler and the CNC GTT monitor it is
+  their reconcile pass. `_on_eod_complete` likewise runs every close's UPDATE (under the tracker's lock) and alert on the
+  EOD publisher's thread, inside FundManager's RLock on the daily-loss path (P6-S120). The draft names the threads
+  (P6-S040, P6-S069, P6-S116) and the waits on the tracker's lock (P6-S120), but not this delay of the publishers. Not
+  reached at the committed `enabled: false` (P6-S013).
 
 ## C. Inherited items and M1 records
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Ledger: inputs/A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt (SHA-256 MATCH). For every item below the ID exists in
+Revision 3, belongs to the stated topic and record, and the draft's owner, classification, status and treatment are
+copied unchanged (compared field by field with the ledger entries for L1-010, L1-017, L1-018, L1-019, L1-021, L1-025,
+L1-027, L1-038, L1-048, L1-056, L1-057, L1-069, L1-070, L1-082 and section 7's R-02, R-04, R-22, R-25, R-34, R-38). Nothing
+is reclassified; L1-027 stays UNKNOWN / NOT ESTABLISHED. No discrepancy with Revision 3 was found, so the A03 to A09
+registers were not consulted.
+
+| Item | Fields vs Revision 3 | A11-side facts cited | Note |
+|---|---|---|---|
+| L1-017 A03 H-10 (item 8) | unchanged | right (P6-S107, P6-S113, P6-S114; P6-S092, P6-S070, P6-S041) | P6-M01 adds one more docstring difference at A11's side (ST L108). |
+| L1-018 A03 H-17 | unchanged | right (P6-S025, P6-S027, P6-S089, P6-S087, P6-S131) | "once per Live `OrderFilled`" holds for each event that reaches a successfully constructed recorder and gets past the row build (SR L127-148); the insert itself is best-effort (P6-S091). |
+| L1-019 A03 P-01 | unchanged | right, with P6-S102's last sentence corrected (section A) | A raise before step 6 on the no-row recovery route ends the start-up (orders/eod_squareoff.py L1887; main.py L3866), so no "window" with a running tracker remains on that route. |
+| L1-021 A03 Q-04 | unchanged | right (P6-S022, P6-S027, P6-S029, P6-S091, P6-S121) | |
+| L1-027 A03 Q-25 | unchanged (UNKNOWN / NOT ESTABLISHED; Treatment OPEN) | right (P6-S099, P6-S100) | The A11 side establishes the code's behaviour only; production rows stay UNKNOWN. |
+| L1-038 A04 RD-01 | unchanged | right (P6-S025, P6-S026, P6-S027, P6-S134, P6-S135) | Open point 1 confirmed (section D). |
+| L1-048 A04 MO-05 [P6, P4] | unchanged | right (P6-S038, P6-S039, P6-S096 item 7) | P4-S096 and P4-S097 are CONFIRMED in P4's check (leads only). |
+| L1-056 A04 CG-26 | unchanged (MATCH) | right (P6-S109, P6-S111, P6-S112, P6-S087, P6-S088) | |
+| L1-057 A05 LF-12 | unchanged | right (P6-S049, P6-S050, P6-S051, P6-S052, P6-S128) | "Always 0.0 in LTP mode" rests on A05 LF-12 (INTERPRETATION at A11's side; P6-S051 correction). |
+| L1-069 A06 PQ-12 | unchanged (MATCH) | right (P6-S081 to P6-S083, P6-S119, P6-S120) | |
+| L1-070 A06 PQ-13 | unchanged (MATCH) | right (P6-S082, P6-S083) | |
+| L1-082 A09 PD-01 | unchanged (OPEN QUESTION; A09-38 stays with A09) | right (P6-S044, P6-S065 to P6-S068) | A09 formulas not re-audited. |
+| L1-010 A02 T-14 [P3, P6] | unchanged | right (P6-S003, P6-S065, P6-S066, P6-S110) | |
+| L1-025 A03 Q-09 [P5, P6, P3] | unchanged | facts right (P6-S048, P6-S057, P6-S090, P6-S092, P6-S093) | KNOWN DEFECT condition analysis corrected: (a) and (c) fail, (b) holds (P6-S093, section A). |
+| R-02 A03 H-03 | unchanged (ISSUE; FACT; INTERPRETATION / AGREED) | right (P6-S090, P6-S018, P6-S020, P6-S022) | |
+| R-04 A03 Q-22 | unchanged (ISSUE; FACT / AGREED) | right (P6-S136, P6-S099) | |
+| R-22 A02 K-60 | unchanged (MATCH) | right (P6-S106 to P6-S108, P6-S115, P6-S012, P6-S013) | |
+| R-25 A02 K-69 | unchanged (MATCH) | right (P6-S109, P6-S115, P6-S036, P6-S084, P6-S085) | |
+| R-34 A03 Q-44 | unchanged (MATCH) | right (P6-S046, P6-S055 to P6-S057, P6-S089 to P6-S093, P6-S099, P6-S100, P6-S113, P6-S114) | |
+| R-38 A04 RD-34 | unchanged (MATCH) | right (P6-S025, P6-S026, P6-S027, P6-S134) | P2-S143 CONFIRMED in P2's check (lead only). |
 
 ## D. Writer's open points
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+1. P6-S134, P6-S135 (429 on the recorder's quote read penalizes "order"): CONFIRMED. broker/zerodha_adapter.py L1818 takes
+   the token with `_CATEGORY_MAP["get_quote"]` ("quote", L262) outside the try; on failure L1822-1824 call
+   `_translate_broker_exception(exc, {...}, "get_quote_raw")`; for a 429, L2053 takes `_CATEGORY_MAP.get("get_quote_raw",
+   "order")`, and the map (L254-269) has no such key, so the "order" attempt counter is incremented (L2054, L2010-2028),
+   the "order" bucket is penalized (L2056) and `BrokerRateLimit429Error` is returned with category "order" (L2071-2077);
+   the "quote" attempts are reset only on success (L1825). SR L154-182 swallows it (L173-174) and still writes the context
+   row. The labels (FACT; INTERPRETATION for the consequence) are right.
+2. P6-S117, P6-S122 (only asynchronous subscriber; `publish` can raise from `submit`): CONFIRMED, with one narrowing.
+   core/events.py L250-351: `async_dispatch` is keyword-only (L272-273) and creates the only executors (L290-296); every
+   non-test bus `subscribe(` call is listed correctly and only SR L113-114 passes `async_dispatch=True`. `publish` calls
+   `executor.submit` at L318-319 with no try, before the synchronous loop (L321-336), so a raise there skips OP's and the
+   tracker's handlers and reaches the publisher's own handler as a `RuntimeError`. INTERPRETATION is the right label (it
+   rests on `ThreadPoolExecutor` semantics). Narrowing (P6-S122 CORRECTED): besides the interpreter-exit and after-shutdown
+   cases, `submit` also raises when no worker exists and the worker thread cannot be started.
+3. P6-S119, P6-S120 (lock held across `update_inning_close`): CONFIRMED. ST L153 creates one RLock; the `with self._lock`
+   blocks are L215, L252, L437, L447, L455, L526, L560; the store call at L562-571 is inside the L560 block, against the
+   comment at L261, which describes only `on_tick`'s loop (L262-265 run after the L252 block). The UPDATE runs in a
+   `BEGIN IMMEDIATE` transaction (core/state_store.py L2853, L505-543) with `busy_timeout = 30000` (L112), so
+   `is_tracking` (L215) can wait about that long: INTERPRETATION, as labelled.
+4. P6-S123, P6-S124 (a tracker exception ends the dispatcher's batch): CONFIRMED. main.py L2964-2969 loops with no try
+   and calls `candle_store.on_tick` before `shadow_tracker.on_tick`; data/live_feed.py L602-618 catches the exception
+   around the whole callback call (L605-607), logs `log_exception` and CRITICAL and goes on with its next callback, so the
+   rest of the batch is lost to both the candle store and the tracker. The dispatcher's own `int(...)` at main.py L2967
+   is a further raise point in the same loop (A01's code).
+5. P6-S113, P6-S114 (innings cap): CONFIRMED. core/config_loader.py L1139-1150 (`max_innings: int`, validated 1 to 5 at
+   L1145-1150); core/schema.sql L738 ("at most 3 innings"), L761 (UNIQUE(trade_id, inning_number)), no CHECK in L743-763;
+   ST L129 (default 3), L403, L606.
+6. P6-S099 (an IN_PROGRESS row sets `_eod_fired`): CONFIRMED. ST L172-191 tests only `log_row is not None`;
+   core/state_store.py L1300-1308 selects with no status condition; the IN_PROGRESS row is written by
+   `insert_eod_squareoff_log_start` (core/state_store.py L1348-1368, status at L1365) from orders/eod_squareoff.py
+   L363-367 at the start of every fire.
+7. P6-S093 (innings close without predicate; KNOWN DEFECT test): facts CONFIRMED (ST L534-644; core/state_store.py
+   L2836-2870; SYS L504) and the resulting label (FACT and INTERPRETATION, no KNOWN DEFECT) CONFIRMED; the condition analysis
+   is CORRECTED. Under A01_AUDIT_2026-11-05.md section 1.6: (a) FAILS: the code implements no mechanism for the case of a
+   second close of an already closed inning (no still-active test, no predicate; the pop result at ST L580 is unused), a
+   requirement the path omits (precedent A01 C10e); (b) holds for the case (the second UPDATE always writes); (c) FAILS:
+   reachable only with `shadow_tracker.enabled: true`, which the committed configuration does not select and no documented
+   option, flag or bypass sets (precedent A01 C7c); (d) not needed.
+
+Scope question SQ-1 (P6-S142): not answered as a scope question. The facts it cites are right (section A, P6-S142).
 
 ## E. Summary counts
 

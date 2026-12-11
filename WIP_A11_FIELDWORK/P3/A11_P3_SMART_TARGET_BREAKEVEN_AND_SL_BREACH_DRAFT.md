@@ -1385,4 +1385,62 @@ fails for every STM trade path and every BEM and SBM path, P3-S010, P3-S012).
   (P3-S113, A10's file).
 
 ## 12. Boundary pointers met (A01 to A10, A12, A13; P1, P2, P4 to P7 inside A11) and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE (12.1 to 12.3)
+
+### 12.1 Other topics (pointers only; their IDs, owners and classifications unchanged)
+
+- A01: STM's construction, cache wiring, reconnect lambda, unguarded start and stop in `_shutdown` (main.py
+  L2973-2994, L3976, L1752-1755); the tick dispatcher with no BEM or SBM (main.py L2964-2971); start-up ordering
+  (L1-002, L1-003, P7's). Statements P3-S001 to P3-S006, P3-S102, P3-S103.
+- A02: the `system.smart_tgt` model and keys (core/config_loader.py L1671-1701), the strategy fields
+  (strategies/schema.py L99-108, L236-242), core/config_auditor.py L217-237 and main.py L3429-3441. Section 7.
+- A03: the STM store helpers (core/state_store.py L2213-2306), transactions and per-thread connections (L215-225,
+  L505-543), the tables and CHECKs (core/schema.sql: trades, the status trigger L291-300, orders L315-368,
+  smart_tgt_state L713-730) and scripts/eod_cleanup.py step 3 (L172-188). P3-S050, P3-S051, P3-S066, P3-S073, P3-S080.
+- A04: `modify_order` (broker/zerodha_adapter.py L1084-1155), `place_order` (L494-689, including the intent coercion
+  and product resolution L578-602), `get_quote`, `_resolve_tick`, the rate limiter (broker/rate_limiter.py L177-246) and
+  the slippage module's private rounding helpers (broker/slippage_engine.py L147-172). P3-S037, P3-S038, P3-S041,
+  P3-S064, P3-S078.
+- A05: the candle store (callbacks, history, synthetic candles, volume), the live feed (reconnect, consumer thread,
+  subscriber handler) and the instrument cache. P3-S013, P3-S034, P3-S045, P3-S046, P3-S071, P3-S103.
+- A06, A08: not met in P3's code.
+- A07: the strategy files' `order_protocol` (R-44 pointer only). P3-S011, P3-S012.
+- A09: orders/price_math.py helpers and constants (call sites only; formulas not re-audited). P3-S063, P3-S077,
+  P3-S096, P3-S114.
+- A10: OP's registration gates and `_FillEntry` (OP L2173-2240, L498-503), the exit-fill unregistrations (OP
+  L2488-2526, P4's inside A11), `_persist_entry_orders` (OP L4655-4701), CO.execute (FH-38) and OM's `new_trade_id`.
+  P3-S011, P3-S055, P3-S057, P3-S109 to P3-S113.
+- A12: the reconciler's read-only M-2 comparison of `smart_tgt_state` (orders/order_reconciler.py L1032-1037,
+  L4083-4104), its check9 guard that counts 'EOD' / 'MARKET' / pending rows (L2884-2891), and the rule behind
+  eod_cleanup step 3. P3-S029, P3-S081, P3-S085.
+- A13: only through R-34's subject (the SQL of the two dormant classes); no A13 code met. P3-S066, P3-S073, P3-S080.
+- Also met (outside the list): the effect-telemetry registry config/expected_managers.yaml (L184-190, L335-342; A15
+  per L1-068's owner text). P3-S007, P3-S008, P3-S012.
+
+### 12.2 Other parts inside A11
+
+- P1: the call side of both registrations (FH-05; OP L2173-2240), how `tgt_initial` is written (P3-S056), and the
+  LIMIT_TRIPLE window before the SL row exists (P3-S074).
+- P2: OP's tick subscriber for the exit retry (OP L3396-3412; P3-S008, P3-S013) and R-09 (first); the shared
+  instrument cache (lead P2-S149; P3-S041).
+- P4: the exit-fill handler's unregistrations and the trail-count copy (P3-S024, P3-S057, P3-S089); the structure
+  exit's candle callback (orders/structure_exit_manager.py L150) and its comments mirroring BEM (L72-76, L647-651);
+  L1-059's structure-exit side; R-07, R-15 and R-43 additions.
+- P5: L1-040's CNC GTT monitor side; L1-025's GTT setters.
+- P6: L1-010's shadow-tracker fields; L1-025's innings.
+- P7: races (P3-S049, P3-S088, P3-S100), restart (section 6, H31), configuration consolidation (section 7) and the
+  SBM / check9 interplay (P3-S081).
+
+### 12.3 Scope questions
+
+- P3-SQ1: BEM and SBM internals are recorded as what the code would do (P3-S010). Should the AUDIT compare their
+  internals with intent at all, given that every path fails condition (c) and BEM states its own latency (BEM
+  L394-396)?
+- P3-SQ2: SBM's 'EOD' / 'MARKET' / 'PENDING' row matches A12's check9 guard (orders/order_reconciler.py L2884-2891):
+  is the interplay A12's or P7's to consolidate (P3-S081)?
+- P3-SQ3: For the trail's trigger beyond the last close (P3-S032) and the adverse-move trail (P3-S033), P3 records the
+  request side only; the broker's treatment is left with A04 (OA-22) and H34 (P3-S116). Is that the intended split?
+- P3-SQ4: L1-009 asks what "would construct and feed" SBM: P3 recorded the docstring's intended route and the absent
+  `set_token_map` call (P3-S071, P3-S072) and designed nothing. Is that the intended depth?
+- P3-SQ5: OP's unused `new_trade_id` import and its OP4 docstring (P3-S113) are in A10's file: is the record at A11's
+  side, as L1-009 asks, enough?

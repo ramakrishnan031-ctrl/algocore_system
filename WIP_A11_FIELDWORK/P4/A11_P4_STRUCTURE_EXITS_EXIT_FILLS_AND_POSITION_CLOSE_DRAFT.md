@@ -987,7 +987,7 @@ ESTABLISHED (no production configuration was read; committed values quoted from 
   (P4-S103). MANUAL_CLOSE is in OM's set but produced by no leg (comment OM L102-104).
 - P4-S156 [FACT] (L1-007, L1-008) `_PROTOCOL_TO_PRODUCT` (OP L425-428) is used at OP L2328 (P4-S094). Its comment says
   "Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT" (L424); at the baseline that name in the reconciler is
-  the shared constant imported as `from core.constants import PRODUCT_TO_INTENT as _PRODUCT_TO_INTENT` (ORC L103), the
+  the shared constant, imported as `PRODUCT_TO_INTENT as _PRODUCT_TO_INTENT` from core.constants (ORC L101-104), the
   same object OP imports at L430 (comment "FIX-166 F17: canonical copy now in core.constants", L429). The two maps are of
   different kinds (protocol -> product; product -> intent); for the exit path the relation that matters is that both
   products OP's map can yield, "CO" and "MIS", are keys of the shared constant (core/constants.py L6-7).
@@ -1042,7 +1042,92 @@ ESTABLISHED (no production configuration was read; committed values quoted from 
   (SEM L453) and close_trade's 10x ceiling (OM L592).
 
 ## 11. Locks, threads, callbacks, restart and errors for this code (H30 to H32), and precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S169 to P4-S182. FH-37 is cited only (one fact proved, P4-S173).
+
+### 11.1 Threads, callbacks and locks (H30)
+- P4-S169 [FACT] Threads: the structure exit's `on_1m_close` runs on the CandleStore timer thread "candle-store-timer"
+  (P4-S016), which calls the callbacks outside the store's lock and catches their exceptions (CS L353-368); its
+  `start` runs on the main thread during start-up (main.py L3832) and `stop` on the main thread in `_shutdown`
+  (P4-S007). OP's order-event handlers, OM's handler, the OCO cancels, release_used and the PositionClosed publication
+  run on the order monitor's poll thread (P4-S076); the shadow tracker's PositionClosed handler runs on that thread
+  too (sync), and the slippage recorder's on its own executor thread, named from "ev_PositionClosed" (EV L290-296).
+- P4-S170 [FACT] Locks on these paths: SEM's RLock, for the debounce map only (L136, L520, L580); the zone cache's RLock
+  inside `get` (sr_detector/zone_cache.py L33, L43-44); OP's `_fill_map_lock`, a `threading.Lock` held only for the
+  get or pop (OP L647, L1775-1776, L2295-2296, L1810-1811, L1943-1944); and SQLite's own locking, with writes in
+  `BEGIN IMMEDIATE` transactions (SS L527-531) and a 30-second busy timeout per connection (SS L236). No lock is held
+  across a broker call or across the close.
+- P4-S171 [INTERPRETATION] Blocking: on the timer thread each broker call of the structure exit (get_quote,
+  get_positions, cancel_order, place_order, modify_order) can wait for a limiter token up to the limiter's maximum
+  (broker/rate_limiter.py L202-246), and each SQLite write up to the busy timeout; while it waits, the other candle-close
+  consumers and the synthetic-candle emission on that thread wait too (CS L233-251, L353-368). On the poll thread the
+  OCO cancels and the store writes of the exit-fill path delay the monitor's handling of the other watched orders in
+  the same cycle (MON L618-630).
+
+### 11.2 Restart and recovery (H31)
+- P4-S172 [FACT] The structure exit keeps nothing across a restart but the database: its debounce map is memory
+  (SE7, docstring L40-42; P4-S055); the zone cache is memory ("In-memory", sr_detector/zone_cache.py L5; `self._store:
+  Dict`, L34) and starts empty; the EXITING mark is durable in trades (P4-S035).
+- P4-S173 [FACT] (FH-37, cited; the one fact relied on) After a restart `rehydrate_fill_map` (OP L773-839) puts into the
+  fill map every SL, TGT or EOD row returned by `get_open_orders_for_rehydration` (OP L803, L818-820): orders with
+  status PENDING, SUBMITTED, OPEN, PARTIAL or TRIGGER_PENDING joined to their trade, with no trade-status filter (SS
+  L1057-1077), keyed by the broker id (OP L815, L824), with the trade's upper-cased protocol (L830). Its docstring
+  says the monitor's own rehydration also uses the broker id as the internal id (OP L784-788).
+- P4-S174 [INTERPRETATION] (L1-075) After a restart an open LIMIT_TRIPLE trade whose symbol has no zone set is passed
+  over on every candle without a log line (SEM L204-206): no trail and no break exit until A08's warmer stores a set
+  for that symbol, which A08 FC-11 describes as fed by signal arrivals and the re-warm of symbols already cached
+  (zone_cache.py L51-56); the same holds whenever a set has outlived the TTL (P4-S024). The resting SL and TGT legs
+  keep protecting the trade meanwhile.
+- P4-S175 [INTERPRETATION] A structure-exit flatten row still 'OPEN' at a restart (unfilled, or written 'OPEN' after
+  its fill, P4-S052) is rehydrated as an EOD leg with protocol LIMIT_TRIPLE (P4-S173); if a fill is then reported under
+  that broker id, `_handle_exit_fill` closes the EXITING trade as EOD_SQUAREOFF/OWN_EOD with MIS costing (P4-S094,
+  P4-S104), unlike the same fill before a restart (P4-S051). Whether the monitor re-tracks the row is FH-37's (P7).
+- P4-S176 [INTERPRETATION] A resting SL or TGT row that the structure exit marked CANCELLED while the order stayed live
+  at the broker (P4-S039) is not rehydrated (CANCELLED is outside the five statuses), so a later fill of that order
+  finds no fill-map entry after a restart (P4-S078). What happens to fills that occurred while the process was down is
+  for the monitor's rehydration (P7) and A12's reconciliation; not established here.
+
+### 11.3 Errors (H32): every exception path in this code, with its end
+- P4-S177 [FACT] Structure exit: anything escaping `_process_close` (for example a TypeError from a None band or candle
+  field in the arithmetic of L214, L286-293, L526-528, or a ValueError from `calc_sl_limit_price`, P4-S065) ends in
+  ERROR "structure_exit_manager.on_close_error" (L179-185), so the CandleStore's handler (CS L365-368) is not reached.
+  Handled inside: trade lookup ERROR -> no action (L237-241); EXITING write ERROR -> exit abandoned for the candle
+  (L358-363, L317-322); resting-exit query WARNING -> no cancels (L375-379); per-row cancel raise WARNING -> no write
+  (L390-395); CANCELLED write failure silently passed (L403-404); get_positions WARNING -> local quantity (L624-628);
+  quote failure -> fallback, silent (L637-645); tick failure -> DEFAULT_TICK, silent (L652-656); flatten place_order
+  CRITICAL -> no order (L454-458); track WARNING (L460-477); EOD row insert WARNING (L500-501); break alert failure
+  silently passed (L346-347); SL lookup ERROR -> no trail (L613-618); modify raise WARNING and modify refusal WARNING
+  (L572-577, L590-598); unsubscribe failure WARNING (L169-170).
+- P4-S178 [FACT] Exit-fill path: `get_trade` raising escapes to the bus and the monitor (P4-S080); trade missing
+  CRITICAL (L2315-2320); unknown protocol WARNING (L2329-2336); costing ERROR -> charges 0.0 (L2354-2360); close
+  ValueError WARNING and other exceptions CRITICAL, both ending the handler (L2379-2392); alert ERROR (L2422-2425); OCO
+  helper ERROR (L2439-2444), with the helper's own ERROR, CRITICAL and WARNING paths (P4-S119, P4-S122); release ERROR
+  (L2459-2468); publish ERROR (L2481-2486); trail-count copy DEBUG (L2503-2506); unregistration ERROR (L2510-2515,
+  L2521-2526). OP's exit-leg branches and OM's handler raise nothing (P4-S089).
+- P4-S179 [INTERPRETATION] Of these, the ones that leave a trade open after its exit leg filled are: the get_trade
+  exception (P4-S080), the missing trade, the ceiling ValueError (P4-S107), any other close exception, and every
+  structure-exit flatten fill (P4-S051); the ones that alert the operator are none of them (the structure exit's break
+  alert is sent before the flatten's outcome is known, P4-S034; the orphan path's alert is main.py's, P4-S091). The
+  others are logs only.
+
+### 11.4 Precision, tick size and invalid values (C11)
+- P4-S180 [FACT] Tick and rounding at this code's call sites: the structure exit's tick is the instrument tick or
+  DEFAULT_TICK 0.05 (SEM L647-656; PM L27); prices are rounded by A09's Decimal helpers: the trailed trigger to the
+  nearest tick (L529), its limit down or up (L565-567), the flatten price down or up from the LTP (L437-438, PM
+  L127-153); the adapter snaps again (ZA L1109-1114 for modify, L1436-1452 for place) (P4-S044, P4-S068). The
+  exit-fill path takes `float(event.avg_fill_price)` and `int(event.filled_qty)` (OP L2340-2341), computes the gross
+  P&L in float without rounding (L2363-2366) and passes the calculator's totals, which the calculator rounds to two
+  decimals per component (broker/cost_calculator.py L291-300); close_trade stores these floats as given (OM L640-673).
+  Two-decimal rounding in SEM is for log fields only (L587).
+- P4-S181 [INTERPRETATION] Invalid values in the structure exit: a NaN candle close or band makes every comparison
+  False, so no break and no trail (L288-295, L540-543); a NaN or non-positive LTP falls back to the candle close or 0.0
+  (L644-645); a None band or candle field raises TypeError into the catch-all (P4-S177); a direction outside the four
+  accepted strings is skipped silently (L195-201); `abs()` hides the sign of a negative broker or local quantity
+  (L428, L631); a negative `sl_buffer_pct` places the trailed stop inside the band and a negative `break_buffer_pct`
+  makes a smaller move count as a break (no validator, P4-S168).
+- P4-S182 [INTERPRETATION] Invalid values on the exit-fill path: a 0.0 or NULL entry price (P4-S101), a substituted
+  quantity or price (P4-S097), a direction other than "LONG" read as SHORT (P4-S100) and an unknown protocol costed as
+  MIS (P4-S095) all reach the stored trade without a check; only close_trade's ceiling tests a value, and only when the
+  entry price is present and positive (P4-S101).
 
 ## 12. Inherited items, M1 records and the M2 pointers (ID -> statements)
 STATUS: IN PROGRESS

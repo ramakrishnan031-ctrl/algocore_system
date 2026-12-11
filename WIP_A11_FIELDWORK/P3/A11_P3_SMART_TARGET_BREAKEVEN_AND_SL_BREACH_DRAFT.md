@@ -984,7 +984,7 @@ STATUS: DONE (8.1 to 8.5)
 
 ### 8.5 Precision and invalid values (C11)
 
-- P3-S107 FACT (rounding at P3's call sites): STM rounds the new stop directionally (up for LONG, down for SHORT) to
+- P3-S107 FACT (rounding at P3's call sites): STM rounds the new stop directionally (down for LONG, up for any other direction) to
   the instrument tick (P3-S041) and passes `symbol`, so the adapter snaps it again to the nearest tick
   (broker/zerodha_adapter.py L1109-1114); BEM rounds the trigger to the nearest tick and computes the limit with the
   tick (P3-S063), and the adapter snaps both again; SBM computes a marketable limit with the tick (P3-S077) and the

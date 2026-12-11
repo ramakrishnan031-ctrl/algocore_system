@@ -996,7 +996,31 @@ STATUS: DONE (8.1 to 8.5)
   (L219-235), so no milestone fires. STM's NaN and infinity cases are P3-S035 and P3-S042.
 
 ## 9. Cited-only row FH-38 (CO L123-L133; any fact relied on, proved)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+FH-38 is cited only (ledger Revision 2, row FH-38: for P3, "CO:123-133: the SL that SmartTgtManager._modify_co_sl
+modifies; C9"). CO.execute is A10's entry-side code and is not studied again; the facts P3 relies on are proved here.
+
+- P3-S109 FACT (the cited lines): inside a `try` (CO L122), `co_placed = self._adapter.place_order(symbol=symbol,
+  side=side, qty=qty, price=entry_price, order_type="SL", intent=intent, tag=order_tag, trigger_price=sl_price,
+  variety="co")` (CO L123-133; comments "CO uses SL order_type" L128 and "built-in SL bracket" L131); a BrokerError is
+  re-raised (L134-135).
+- P3-S110 FACT (facts relied on by P3, proved): (1) the cover order's stop is the `trigger_price=sl_price` of this
+  single placement: CO.execute (CO L94-165) places no other order, and returns `entry_broker_order_id =
+  co_placed.broker_order_id` with `sl_broker_order_id=""` ("OPC5: SL inside CO bracket", L158-159) and
+  `order_protocol="CO_PLUS_TGT"` (L164). (2) OP stores that id as the ENTRY row with `order_type "SL"` and `variety
+  "co"` for CO_PLUS_TGT (OP L4662, L4666-4675) and writes no SL row for an empty id (OP L4680). (3) That ENTRY row is
+  the one STM's lookup selects (`leg = 'ENTRY' AND variety = 'co'`, core/state_store.py L2216-2236) and whose
+  `order_id` STM modifies with `trigger_price` (STM L548, L560, L596-600; P3-S036, P3-S037). (4) With no SL row, a
+  CO trade counts as exposed to SBM (P3-S074).
+- P3-S111 FACT (context, not relied on): `sl_price` is CO.execute's parameter (CO L98), supplied by the entry side
+  (A10's); CO's effect-telemetry comment says CO "is declared by 12/15 YAMLs and discarded at :949 (X6)" (L111-113),
+  and whether CO_PLUS_TGT is reachable is P1's (P3-S012); the module docstring says CO "Does not modify the CO SL after
+  placement (smart_tgt_manager's job)" (L42).
+- P3-S112 UNKNOWN / NOT ESTABLISHED (C9, the broker side): whether a trigger change addressed to the cover order's
+  entry id with variety "regular" (P3-S037) moves the cover order's stop at the broker, and whether the broker gives
+  that stop an order id of its own. Static evidence cannot settle it (broker evidence; lead: A04 OA-22, ledger
+  L1-035).
 
 ## 10. Inherited items, M1 records and the M2 pointer (ID -> statements)
 STATUS: IN PROGRESS

@@ -1,0 +1,121 @@
+A11 ROUND 5 COMPLETION AND ROUND 6 READINESS REPORT (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, 19:41 IST
+Responds to: A11_ROUND5_CHATGPT_READINESS_PASS_2026-12-11.txt (section 6: "launch P5 and P6 in parallel, verify their
+pinned hashes and backups, and return the completed writer package for ChatGPT's next review"; "Do not start Round 6
+checkers until the P5/P6 returns have been checked and the next round's readiness is reviewed and authorised").
+
+1. OUTCOME
+Round 5 is done. Rama gave the go at 18:59 IST (decision card, after the PASS). The P5 and P6 writers ran in parallel
+at Opus 5.5 xhigh from 19:00 to 19:33 IST. Both drafts are finished, saved and verified. Claude's return checks
+passed. Every open point the writers raised agrees with the code. The Round 6 checker briefs are ready below. No
+checker has started; Round 6 waits for your review and Rama's go. Nothing is committed; main is untouched.
+
+2. THE TWO DRAFTS
+P5 (run 9): P5/A11_P5_CNC_GTT_PROTECTION_DRAFT.md
+  SHA-256 738b1ff17f227a6e0f4efbbafdc0174b9e750c4bca7cf84192b7b73e75aee6c5; 1482 lines.
+  123 statements (P5-S001 to P5-S123), 14 sections; 30 points for the AUDIT (AP-01 to AP-30, none classified); 3
+  scope questions (SQ-1 to SQ-3).
+  Labels: 94 FACT, 14 INTERPRETATION, 3 OPEN QUESTION, 1 HISTORICAL, 1 UNKNOWN / NOT ESTABLISHED. The rest are mixed
+  labels such as "FACT and INTERPRETATION".
+  Main reading: at the committed configuration the GTT route is reachable. There are three enabled DELIVERY
+  strategies, with delivery_enabled true, force_intraday_only false and trade_type BOTH (P5-S009 to P5-S013). Claude
+  re-read these facts in the strategy files, system_config.yaml L142, L149, L155-160, and the adapter L578-602.
+  The monitor is wired whatever the configuration.
+P6 (run 10): P6/A11_P6_SLIPPAGE_AND_SHADOW_RECORDS_DRAFT.md
+  SHA-256 a82ef1bb0f14d5f269d3a046e846ada0e2dbf42a490642e72196ca89c3e9e5f5; 1351 lines.
+  143 statements (P6-S001 to P6-S143), 13 sections; AP-01 to AP-30 (none classified); 1 scope question (SQ-1).
+  Labels: 108 FACT, 33 INTERPRETATION, 1 UNKNOWN / NOT ESTABLISHED, 1 OPEN QUESTION.
+  Main reading:
+  - The shadow tracker is constructed with shadow_tracker.enabled false (SYS L504). Every handler and is_tracking
+    returns at once, so it writes nothing and influences no decision as committed (P6-S013).
+  - The slippage recorder subscribes asynchronously on every start and writes after every fill and close. Its four
+    tables are read only by reports, dashboards and a freshness check (P6-S087, P6-S088).
+Neither draft labels any statement KNOWN DEFECT. Where a writer tested the rule (P5 CO_PLUS_TGT + DELIVERY; P6
+innings close, P6-S093), condition (c) fails at the committed configuration (C7c precedent).
+Inherited items: every item and M1 record allocated to each part is answered with statement IDs (P5: 20 primary items,
+L1-040's added side, 9 M1 records first, R-10's added side and the M2 pointer A04 CL-10; P6: 12 primary items, the
+added sides of L1-010 and L1-025, and 6 M1 records). The writers report every owner, classification, status and
+treatment copied unchanged from Revision 3; the Round 6 checkers verify this.
+
+3. CLAUDE'S RETURN CHECKS (all passed)
+- Hashes match the hand-backs. Both start logs say MATCH for the brief and ledger Revision 3.
+- Exactly six files were written (per part: draft, start log, PROGRESS_LOG). Briefs, inputs and every P1 to P4 file
+  are unchanged. Nothing new was written under /tmp.
+- Statement numbering is in order and every internal reference resolves. No "STATUS: IN PROGRESS" remains.
+- Identifier scans: 0 findings. Remote wip/a11-fieldwork @ 41ca9971 holds both drafts at the hashes above.
+- algocore_system main = origin/main = 1c164c9, clean. Legacy clone 970aabf, clean, no writable file.
+- Some draft lines exceed 120 characters (P5 79, P6 58). Drafts have no width rule, and P1 to P4 had such lines too.
+  The assembler formats them.
+
+4. WRITERS' OPEN POINTS: CLAUDE'S RE-READ (all agree with the code; the checkers verify them independently)
+P5:
+- S020: the floor-to-0.0 SELL-leg example.
+- S017: the tick fallback. A NaN tick would pass _resolve_tick, but CG._safe_tick then returns the default.
+- S105(c): the feed consumer thread.
+- S081: the adoption writes no hot-cache entry.
+- S123: the ORC L743-753 docstring.
+P6:
+- S134/S135: a 429 on get_quote_raw falls into the "order" category.
+- S117/S122: publish's unguarded submit. EventBus.shutdown has no non-test caller.
+- S119/S120: the RLock is held across update_inning_close.
+- S113/S114: the innings cap is validated 1-5, against the schema's "at most 3".
+- S099: an IN_PROGRESS row sets _eod_fired.
+- S093: there is no close predicate, and condition (c) fails.
+Held for Claude's E4 after the Round 6 check (not given to any checker):
+- H5-1: P6 SQ-1 asks who owns three readers. The approved index answers it: reports/ is in A15's Paths (Master
+  Index L183) and scripts/backup_restore_drill.py is A03's (Appendix A, L290). Claude will propose resolving it as
+  pointers, not as a scope question.
+- H5-2 (P5-S017): the NaN note, only if the checker raises it.
+- H5-3: P5 SQ-1 to SQ-3 are cross-part items for P7 (SQ-1 with P2's SQ-1; SQ-3 with H31 and the A12 handoff).
+
+5. DEVIATIONS (reported, not corrections)
+- P5, access slip 1: `wc -l` over P1/*.md to P4/*.md read the line counts, not the contents, of the P1 to P4 log
+  files. The prompt allowed only the drafts and checks there.
+- P5, access slip 2: one legacy `git grep -i UNIQUE` had no file filter and printed lines of two legacy docs. The
+  writer says the output included a credential variable NAME. It wrote it nowhere and took no action; it then re-ran
+  the search limited to .py and .sql. Names alone are allowed; nothing was investigated (direction s8, D-07); scans
+  found 0.
+- P6: the legacy AGENTS.md came up in a read and was treated as a legacy document only.
+No save-cadence deviation: the writers' rule is every sub-section and every 15 minutes, and both logs show
+section-by-section saves; the WIP backup commit times match the logged times.
+
+6. ROUND 6 READINESS (P5 and P6 checkers, runs 11 and 12 of 16)
+- BRIEF_P5_CHECK.md, SHA-256 3e8f3bcda1a638d2cbc3b9d8c30cf19d1f90dbbba0751d7f5174eb8c306ec56c.
+- BRIEF_P6_CHECK.md, SHA-256 ba2e588b60e07db908c7ed0427dcac724cba61d38f3ea86407380acc84886a23.
+Both follow BRIEF_P3_CHECK/BRIEF_P4_CHECK. Each holds:
+- the draft and its hash, and ledger Revision 3;
+- the KNOWN DEFECT rule text (A01 AUDIT section 1.6);
+- the writer's own open points only (P5: 7, P6: 7), worded as "the writer says", with lines to check;
+- the instruction to check the facts behind the scope questions, not to answer them.
+New in both, from the Round 3 and Round 4 lessons (ChatGPT's two corrections that the Round 4 checkers missed): an
+explicit instruction to test every statement against the writer's rules 1 to 3. That means absence claims searched in
+every form, exclusive claims checked against every writer or subscriber, and every guard named for a value that is
+sent, written or published. The line reads: "A statement can cite the right lines and still be wrong on one of
+these." The briefs carry no Claude conclusion, no H5 point and not the binding corrections record.
+Launch prompts:
+- a11_lead/round5/R6_PROMPT_P5.txt, SHA-256 1687d30d563728eb...
+- a11_lead/round5/R6_PROMPT_P6.txt, SHA-256 58eb6cb31e742ea5...
+They are built from the Round 4 checker prompts, with these changes:
+- "Round 6, run 11 (12) of 16";
+- draft, brief and Revision 3 hashes pinned;
+- the P1 to P4 drafts and checks allowed as leads where cited (no other file there);
+- the other Round 6 folder forbidden;
+- the 25-statement save rule stated as a hard limit, naming the Round 4 deviation.
+Everything else is unchanged: read-only; no /mnt/, a11_lead, backup clone or WIP history; stop and report if a backup
+cannot be verified.
+Both helper trees are backed up: wip/a11-fieldwork @ 50ea01fb (19:38 IST).
+
+7. MODEL AND EFFORT FOR ROUND 6
+Rounds 4 and 5 ran at Opus 5.5 xhigh on Rama's instructions (17:19 and 18:29 IST), a Rama-authorised variation from
+D-52 D5's max. Claude will ask Rama to confirm the effort for Round 6 on the go card, and proposes xhigh again. The
+variation is recorded as you directed: in the STUDY method section and a new Decision Register entry, with the wording
+shown first; D-52 is not rewritten.
+
+8. NEXT (after your PASS and Rama's go)
+Launch the P5 and P6 checkers. Claude checks their returns and resolves every verdict against the code (E4), then
+reports to you. Then come the P7 writer readiness (ledger Revision 3 is in place), P7, assembly and the final check.
+
+Files for ChatGPT: this report; A11_P5_CNC_GTT_PROTECTION_DRAFT.md; A11_P6_SLIPPAGE_AND_SHADOW_RECORDS_DRAFT.md;
+BRIEF_P5_CHECK.md; BRIEF_P6_CHECK.md. The two R6 prompts are in the project files (a11/round5/) if you want them.
+ChatGPT's Sources: no change.

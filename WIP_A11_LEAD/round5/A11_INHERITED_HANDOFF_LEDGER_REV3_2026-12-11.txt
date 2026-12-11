@@ -1,0 +1,1371 @@
+A11 INHERITED-HANDOFF LEDGER, REVISION 3 (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, 10:08 IST
+Revision 1: 11-Dec-2026, 11:32 IST, after ChatGPT's review of the opening register diff (NOT PASS, point 1):
+Table L3 gains row FH-38 (CITED ONLY), with its line ranges re-verified at the baseline, and the L3 count becomes
+38 rows. Nothing else changes: L1, L2, L4, the reconciliation and every count other than L3's are as in the first
+version. This ledger is a working file for review; it is not kept in the repository (D-17).
+Revision 2: 11-Dec-2026, 12:55 IST, after Claude's check of the Round 1 drafts (P1 and P2 writers):
+(1) Four L1 entries had their Classification, Status and Treatment fields shifted, because their Audit Findings
+Register rows contain escaped pipes ('\|') and the Revision 1 builder split every '|'. Re-read with a pipe-safe split:
+L1-057 (A05 LF-12), L1-062 (A05 IN-03), L1-090 (A09 GA-02) and L1-093 (A10 AS-11). The same check found no other
+effect: the IDs of the owner rows, the 100 L1 and 9 L2 items, the 54 M1 records, the L4 entries and every count are
+unchanged.
+(2) Table L3 line ranges corrected at the baseline: FH-03 the CANCELLED/REJECTED/FAILED/EXPIRED exit-leg skip is
+OP:1948-1959 (docstring OP:1931-1933), not OP:1955-1966 (docstring OP:1925-1928); FH-08 the DELIVERY branch is
+FEE:151-177 with its comment FEE:146-150, not FEE:150-175; FH-21 _ExitRetryParams is OP:453-472 (decorator L453),
+not OP:454-477. The same ranges in the part plan (Revision 1, sections B and D and annex 2) are superseded by these.
+FH-38's OP:4677-4701 are the SL and TGT blocks inside _persist_entry_orders (the method spans OP:4637-4706), as the
+row and D-52 describe them; unchanged.
+Revision 3: 11-Dec-2026, 18:34 IST, the one later revision that the Round 2 report (points M-1 and M-2) and
+ChatGPT's reviews of Rounds 2 and 4 asked for before the P7 writer and the assembler: (1) row FH-11's ranges at the
+baseline, by the briefs' rule that a range starts at the decorator: ExitLegsResult LIM:73-109 (decorator L73, class
+L74; was LIM:74-109) and TgtOnlyResult LIM:112-128 (decorator L112, class L113, last field L126-128; was
+LIM:113-133); (2) row FH-04's part marking: "P4 (studied: exit legs, D-52 D1)" in place of "P4 (cited)", since D-52 D1
+and the part plan (section D, P4; annex 2) put its exit-leg side in A11's study; (3) the status line below. Nothing
+else changes: every L1, L2, M1, M2 and L4 entry, every other L3 row and every count are as in Revision 2.
+Responds to: A11_INVESTIGATION_DIRECTION_CHATGPT_TO_CLAUDE_2026-12-11.txt, section 5 and section 9 step 3.
+Companion file: A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_REV1_2026-12-11.txt (the part plan uses the part codes P1 to P7 below).
+Basis: algocore_system main 7b83e3792f8d7f12d3251370dd72c4420d2e4e89 (read-only); legacy baseline 970aabf (D-21), read-only.
+Status: a working list for review. Nothing committed; no earlier record changed. Rounds 1 to 4 used Revision 2.
+Every item keeps its original topic, ID, owner, classification, status and treatment. The receiving-side questions are
+interface leads for A11's own side, not findings, not proven defects and not new-system requirements.
+
+======================================================================================================================
+0. HOW THE LEDGER WAS BUILT (FACT)
+======================================================================================================================
+- Owner rows: the "| A11 |" row of each approved RECONCILED TOPIC RECORD (A01 section 15; A02 to A10 section 15.2), read by
+  script (opening/extract.py). A07 has no A11 row; its AUDIT says "Topics that receive no handoff from the A07 parts'
+  tables: A11 and A20".
+- Each owner-row ID was then found in its own topic's AUDIT (record heading and Owner bullet, or a MATCH-table row) and in
+  the Audit Findings Register (AFR, AUDIT_FINDINGS_REGISTER_2026-11-06.md, 1,244 rows), and the handoff rows of that AUDIT
+  whose receiving-topic column names A11 were collected (owner_lookup.py, afr_lookup.py, build_ledger.py).
+- A10's own handoff to A11 was read from A10 AUDIT section 2.4 (dispositions "pointer to A11"), section 8.2.3, section 10
+  and the A10 RECONCILED TOPIC RECORD sections 4.4, 5 and 15, with the A10 evidence files (P5-S001 to P5-S013, P5-S054).
+- The Open Issues Register (OIR, 404 entries) was scanned for entries whose Owner field names A11 and for other fields
+  that mention A11.
+- Every AUDIT of A01 to A10 was scanned for records whose Owner text names A11 (record Owner bullets, and MATCH-table
+  cells headed "Owner" or "Result; owner; ...") (owners2.py), to find records that name A11 but are on no A11 owner row.
+- Revision 1: FH-38 comes from Claude's completeness check of all 80 functions of A10's six order files (static
+  parse at the baseline, opening/a10_sweep.py), made on Rama's caution of 11-Dec-2026, 10:53 IST, that A10 ran at
+  high effort; its line ranges were re-read at the baseline by statement boundaries and agree with A10's evidence.
+- Counts were re-derived twice by script; the scripts and their outputs are on the temporary branch wip/a11-fieldwork
+  (never merged into main). The scripts only read files.
+
+======================================================================================================================
+1. SUMMARY AND RECONCILIATION RESULT
+======================================================================================================================
+Table L1  Items in the A11 owner rows of the approved records ................................................. 100
+          A01 9 | A02 6 | A03 17 | A04 24 | A05 12 | A06 2 | A07 0 | A08 11 | A09 9 | A10 10
+          83 are ISSUE or UNKNOWN records in the AFR; 17 are MATCH records (outside the AFR by design).
+          The A10 row equals A10 AUDIT section 10's A11 row and the A10 record's section 15.2 A11 row (10 records).
+Table L2  A10 "pointer to A11" items that are on no A11 owner row ................................................. 9
+          7 of the eleven D-49 items (A05 IN-07; A04 PR-10, PR-11, CG-02, CG-05, CG-07; A09 FL-27). The other four
+          D-49 items (A04 CS-10, CG-06; A09 PD-05, FL-09) are already in L1.
+          2 further A10 dispositions "pointer to A11" (A05 LF-13, LF-17; A10 AUDIT section 8.2.3), not D-49 items.
+          (A10's other two non-D-49 pointers, A03 Q-06 and A04 CG-12, are already in L1.)
+Table L3  The protective and exit workflow inside A10-owned files (functional handoff; D-49 Q1 (b), D-48 B2) ...... 38 rows
+          FH-36, FH-37 and FH-38 are cited only (FH-38 added in Revision 1).
+Table L4  Open Issues Register entries: Owner names A11 ........................................................... 25
+          Other fields mention A11 ............................................................................... 4
+          (one of the 4, A09-10, is a false match: "A11" there is an item label of ChatGPT's guide, not the topic)
+Section 6 Reconciliation (reported, not resolved):
+          M1  54 AUDIT records whose Owner text names A11 but which no owner row hands to A11 (16 ISSUE/UNKNOWN, 38 MATCH)
+          M2  6 AFR rows that name A11 in a cell (not as owner) and are on no A11 owner row
+          M3  8 of the 25 OIR entries whose Owner names A11 rest on M1 records, not on L1 items
+          M4  14 L1 items whose own AUDIT Owner text does not name A11 (the owner row names A11)
+          M5  L2's two non-D-49 pointers (LF-13, LF-17) are named neither in A05's A11 owner row nor in D-49
+          M6  Consistency checks that found no mismatch (listed for completeness)
+Totals proposed for A11 to examine at its own side: L1 100 + L2 9 = 109 items, plus the L3 workflow; L4 entries stay
+with their topics; the M1 and M2 records depend on Rama's decision (checkpoint file, decision point D3).
+
+Part codes used below (detail in the part plan): P1 handoff receipt and first protection; P2 protection failure,
+retries and emergency exit; P3 smart target, breakeven and SL breach; P4 structure exits, exit-leg events, exit fills
+and position close; P5 CNC GTT protection; P6 slippage and shadow records; P7 cross-part synthesis (lifecycle states,
+sequencing and races, restart, configuration and boundary consolidation). The first part named is the one that answers
+the item; any later part adds its side.
+
+======================================================================================================================
+2. TABLE L1 — THE 100 ITEMS IN THE A11 OWNER ROWS (in owner-row order)
+======================================================================================================================
+Source lines: owner rows — A01 RTR L307; A02 L344; A03 L408; A04 L417; A05 L469; A06 L534; A08 L510; A09 L638; A10 L491.
+
+L1-001  A01 C11 — Market-open, holiday, time, token and path rules are repeated with different rules.
+   Original owner (AUDIT Owner text): A01 for `main.py`, `core/market_windows.py` and `utils/holiday_guard.py`; the consumers' constants belong to A04 (token monitor), A11 (TGT retry), A12 (reconciler), A15 (dashboard, watchman), A20 (pre-flight).
+   Classification: ISSUE; FACT, INTERPRETATION, OPEN QUESTION
+   Status: AGREED in part; OPEN QUESTION in part (A01-09: the exact calendar failure behaviour)  |  Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions); A01-09 (OPEN)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L810 (record), Owner L834; AFR L73; A11 handoff text in A01 AUDIT L2158
+   A11 receiving-side question [P2]: Which market-hours, holiday and time rules does orders/tgt_retry_manager.py apply (its own module defaults beside core.market_windows), how do they differ from the shared derivation, and what does the retry loop do outside its window?
+
+L1-002  A01 C14 — The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs the shutdown routine.
+   Original owner (AUDIT Owner text): A01 (A03 for the close semantics; A17 for the unit).
+   Classification: ISSUE; FACT, INTERPRETATION
+   Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L859 (record), Owner L867; AFR L76; A11 handoff text in A01 AUDIT L2161
+   A11 receiving-side question [P7]: Which A11 start-up calls run after the worker threads have started (SmartTgtManager.start, CncGttPlacer.hydrate_from_store, TGTRetryManager.start, StructureExitManager.start, the SlippageRecorder construction), which of them can raise (RateLimitAbortedError included), and what A11 state is left if start-up stops part-way?
+
+L1-003  A01 C15 — The late start-up steps are unguarded; a failure there leaves the workers and the webhook server running.
+   Original owner (AUDIT Owner text): A01 for the orchestration; which calls can raise is for A12, A04, A05, A06, A07, A11 and A15.
+   Classification: ISSUE; FACT, INTERPRETATION
+   Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L870 (record), Owner L878; AFR L77; A11 handoff text in A01 AUDIT L2161
+   A11 receiving-side question [P7]: Same receiving side as C14: which of those late A11 steps are unguarded, and what A11 threads, subscriptions or registrations stay live if a later step fails?
+
+L1-004  A01 C36a — A configuration switch (smart_tgt.enabled) is overridden in code and used by nothing.
+   Original owner (AUDIT Owner text): A01 (L2979 against MAIN8); A10 (the placer never checks the switch) and A11 (the manager).
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Group H (AGREED, 06-Nov-2026, with its exceptions)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L1068 (record), Owner L1076; AFR L94; A11 handoff text in A01 AUDIT L2181
+   A11 receiving-side question [P3]: SmartTgtManager is built with enabled=True whatever smart_tgt.enabled says (main.py L2979): which gates inside the manager decide whether a trade is trailed (registration conditions, CO-only checks, its own enabled flag, disable()), and is any of them reachable on the committed wiring?
+
+L1-005  A01 C37 — A failing optional feature can leave half its wiring in place.
+   Original owner (AUDIT Owner text): A01 wiring; A18, A08, A06, A05 and A11 for the internals.
+   Classification: ISSUE; FACT, INTERPRETATION
+   Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L1101 (record), Owner L1109; AFR L97; A11 handoff text in A01 AUDIT L2184
+   A11 receiving-side question [P3]: The reconnect chain (main.py L2993: candle_store.mark_reconnect, then smart_tgt.on_reconnect): what does on_reconnect do on the A11 side, and what state is the smart-target manager left in if the chain fails part-way?
+
+L1-006  A01 B-36 — The market-calendar search is capped at 30 days, against its specification's 10.
+   Original owner (AUDIT Owner text): A01; the callers' owners (A05 live feed, A06 signal processor and webhook receiver, A10 order placer, A11 shadow tracker, A12 EOD, A18 regime and V3 capture) for their call sites.
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L1222 (record), Owner L1230; AFR L108; A11 handoff text in A01 AUDIT L2193
+   A11 receiving-side question [P2]: Do the A11 callers of MarketWindows (the TGT-retry manager and any other A11 caller found) pass IST-aware 'now' values, as MarketWindows leaves to its callers?
+
+L1-007  A01 M-28 — Unknown product types fall back to "INTRADAY", "" or nothing, depending on the place.
+   Original owner (AUDIT Owner text): A01 (the constant, which defines no fallback); the sites' owners A09, A10, A11, A12, A13 (pointers: each site's posture is the owner's to examine, section 8).
+   Classification: ISSUE; FACT, INTERPRETATION
+   Status: AGREED  |  Treatment: Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the site postures are their owners'
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L1685 (record), Owner L1693; AFR L146; A11 handoff text in A01 AUDIT L2224
+   A11 receiving-side question [P4]: What does each A11 site do with an unknown product (the exit-fill path's protocol-to-product map with its 'MIS' fallback, OP L2328-2337; the SL-breach monitor's PRODUCT_TO_INTENT; the CNC GTT monitor)?
+
+L1-008  A01 M-31 — Stale descriptions of a module's users; an unused import.
+   Original owner (AUDIT Owner text): A01; A10, A11.
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Group I (AGREED, 06-Nov-2026, with its exceptions)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L1718 (record), Owner L1726; AFR L149; A11 handoff text in A01 AUDIT L2227
+   A11 receiving-side question [P4]: Is the 'lockstep' comment beside _PROTOCOL_TO_PRODUCT (OP L421-428), which the exit-fill path uses, accurate for the A11 exit path, and is any unused import named by M-31 in A11 code? (Text facts only.)
+
+L1-009  A01 M-44 — Consumer map (AUDIT flow 14)
+   Original owner (AUDIT Owner text): A01; A11, A10
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A01 RTR (A01_RECONCILED_TOPIC_RECORD_2026-11-06.md) L307 (A11 owner row); A01_AUDIT_2026-11-05.md L597 (MATCH table row); not in AFR (MATCH); A11 handoff text in A01 AUDIT L2231
+   A11 receiving-side question [P3]: Establish from code the status of orders/sl_breach_monitor.py (no non-test importer; what would construct and feed it) and record the unused new_trade_id import (OP4) at A11's side.
+
+L1-010  A02 T-14 — Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)
+   Original owner (AUDIT Owner text): A02 (fields and files); A06, A07, A10, A11 (consumers).
+   Classification: ISSUE; FACT; OPEN QUESTION
+   Status: AGREED  |  Treatment: Batch T3 group G3 (AGREED, 09-Nov-2026)
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L1156 (record), Owner L1166; AFR L267; A11 handoff text in A02 AUDIT L1313, L2440
+   A11 receiving-side question [P3, P6]: For each strategy field an A11 module could read (the three smart_tgt_* fields; the shadow tracker's strategy-derived fields at shadow_tracker.py L144, L327, L666; the BreakevenManager units, T-07), which A11 reader reads it on the committed wiring (main.py L2946-2958 passes no strategies) and what value is used instead?
+
+L1-011  A02 K-07 — `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants
+   Original owner (AUDIT Owner text): A02 (the keys); A12 (EOD, reconciler); A11 (structure exit); A19 (t2 script); A13 and A10 (configured consumers).
+   Classification: ISSUE; FACT
+   Status: AGREED in part; OPEN QUESTION in part (the SL offset's design details, A02-11; the emergency exit buffer part AGREED, group G2)  |  Treatment: Two parts: the SL offset decided with Open Issues Register A02-11 (AGREED in part, 08-Nov-2026: the Phase 2 input as re…
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L1904 (record), Owner L1914; AFR L303; A11 handoff text in A02 AUDIT L2358, L2440
+   A11 receiving-side question [P4, P2]: Which buffer and offset does each A11 exit builder use (the structure-exit flatten, the emergency exit, any SL-limit offset): the configured emergency_exit_buffer_pct / sl_limit_offset_pct or the code constants?
+
+L1-012  A02 K-12 — Consumer-side floors and fallbacks replace values that the loader accepts
+   Original owner (AUDIT Owner text): A02 (keys; the missing loader bounds are part L's, STUDY 13.2 item 7); A06 (receiver, throttle); A11 (smart TGT); A12 (MIS).
+   Classification: ISSUE; INTERPRETATION
+   Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L1974 (record), Owner L1984; AFR L308; A11 handoff text in A02 AUDIT L2362, L2440
+   A11 receiving-side question [P7]: Which A11 consumers apply their own floors, casts or fallbacks to values the loader accepts (TGT-retry, smart-target, structure-exit, shadow-tracker and GTT settings), and what are the code-effective values?
+
+L1-013  A02 K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others
+   Original owner (AUDIT Owner text): A02 (key names); the consumers' owners for unit handling (A08, A11, A10, A12, A18, A04).
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L2100 (record), Owner L2110; AFR L317; A11 handoff text in A02 AUDIT L2370, L2440
+   A11 receiving-side question [P7]: In each A11 consumer of a *_pct key (smart_tgt trigger/step, structure_exit.sl_buffer_pct, emergency_exit_buffer_pct, slippage bands and others found), is the value used as a fraction or as a percentage, and does that agree with the key's committed value?
+
+L1-014  A02 K-22 — The SL-buffer keys: a misnamed path and an untied duplicate
+   Original owner (AUDIT Owner text): A02; A08 (detector, flags, retest); A06 (signal processor); A11 (structure exit).
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L2114 (record), Owner L2124; AFR L318; A11 handoff text in A02 AUDIT L2371, L2440
+   A11 receiving-side question [P4]: Which SL buffer does the structure exit use, from which key, and does anything tie structure_exit.sl_buffer_pct ('match Phase A') to sr_detector.sl_buffer_pct?
+
+L1-015  A02 K-28 — `smart_tgt.enabled`: the required master switch reaches no acting consumer
+   Original owner (AUDIT Owner text): A02 (key); A01 (L2979); A10 (placer); A11 (manager).
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: Batch T5 group G1 (AGREED, 09-Nov-2026)
+   Sources: A02 RTR (A02_RECONCILED_TOPIC_RECORD_2026-11-09.md) L344 (A11 owner row); A02_AUDIT_2026-11-08.md L2198 (record), Owner L2208; AFR L324; A11 handoff text in A02 AUDIT L2375, L2440
+   A11 receiving-side question [P3]: Does any A11 code read smart_tgt.enabled, and what in practice turns the smart-target trail on or off?
+
+L1-016  A03 H-05 — UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open trade
+   Original owner (AUDIT Owner text): A11 (the flows); A03 (the DDL).
+   Classification: UNKNOWN / NOT ESTABLISHED; FACT
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L784 (record), Owner L794; AFR L387; A11 handoff text in A03 AUDIT L1087, L5380
+   A11 receiving-side question [P5]: UNKNOWN at A03: can CncGttPlacer.place_for_fill or the monitor's _recreate leave more than one ACTIVE gtt_state row for an open trade, and which A11 path writes each GTT status (ACTIVE, TRIGGERED, EXPIRED; REJECTED is never written)? The UNKNOWN stays unless A11 code establishes it.
+
+L1-017  A03 H-10 — Comments, banners and defaults that differ from the DDL or from what the writers do
+   Original owner (AUDIT Owner text): A03 (comments); A15 (items 6 and 7), A11 (item 8), A09 or A18 (item 3), A20 (item 5), A01 (item 2, with W-18), A10 and A12 (item 9, the values).
+   Classification: ISSUE; FACT; HISTORICAL
+   Status: AGREED  |  Treatment: A03 treatment group TG13 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L854 (record), Owner L873; AFR L392; A11 handoff text in A03 AUDIT L1087, L5380
+   A11 receiving-side question [P6]: Item 8: where does the shadow tracker take its innings cap from (configuration key, code default), and does that agree with the schema comment?
+
+L1-018  A03 H-17 — Tables written but never read in non-test code
+   Original owner (AUDIT Owner text): A11 (`market_execution_context`), A15 (`trade_journal`, Control Tower), A12 (`eod_broker_reconciliation`), A05 (`fno_ban`); A03 (tables).
+   Classification: ISSUE; FACT
+   Status: AGREED  |  Treatment: A03 treatment group TG7 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L961 (record), Owner L971; AFR L399; A11 handoff text in A03 AUDIT L1087, L5380
+   A11 receiving-side question [P6]: Which A11 code writes market_execution_context, and does any A11 code read it?
+
+L1-019  A03 P-01 — `update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it exists for
+   Original owner (AUDIT Owner text): A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`ShadowTracker`); A15 (freshness).
+   Classification: ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1577 (record), Owner L1587; AFR L423; A11 handoff text in A03 AUDIT L1810, L5380
+   A11 receiving-side question [P6]: How does the shadow tracker learn that the EOD square-off completed (EodSquareoffComplete and the eod_squareoff_log row), and what happens to its open innings when the row is missing (_eod_fired stays False)?
+
+L1-020  A03 P-05 — The TGT-retry flag writes have no status predicate and move `updated_at`, which the stuck-EXITING reader treats as the moment of entering EXITING
+   Original owner (AUDIT Owner text): A03 (the setters); A11 (the retry manager); A12 (stuck-EXITING reader); A09 (governor windows).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1632 (record), Owner L1642; AFR L427; A11 handoff text in A03 AUDIT L1810, L5380
+   A11 receiving-side question [P2]: Which TGT-retry flag writes does the retry manager make (tgt_retry_manager.py L330-358), with which status predicates, and how do they move updated_at that the stuck-EXITING reader treats as the entry into EXITING?
+
+L1-021  A03 Q-04 — `_best_effort_insert` swallows every failure without a trace, and every caller discards its result
+   Original owner (AUDIT Owner text): A03 (the store method); A11 (the recorder's use of the result).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG9 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1941 (record), Owner L1951; AFR L439; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P6]: Does the slippage recorder read the result of the best-effort inserts it makes, and what trace is left when one fails?
+
+L1-022  A03 Q-06 — The GTT exit is a sequence of separate commits: a stop or a failure after the CLOSED gate leaves a closed trade without financials or capital release, which no later pas…
+   Original owner (AUDIT Owner text): A11 (sequence and alert); A09 (capital release); A03 (the separate transactions and the guard predicates); the closure-axis wiring with part P (`set_trade_closure_axes`).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1969 (record), Owner L1979; AFR L441; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P5]: In the CNC GTT close path, in what order are the CLOSED gate, the financials, the capital release and the 'Capital released.' alert committed, and what does a stop or failure between them leave?
+
+L1-023  A03 Q-07 — The GTT recreate commits the old row's status before the new GTT is placed; a persist failure of the new row is only logged; the failure mark can land on a row the recon…
+   Original owner (AUDIT Owner text): A11; A03 (the separate transactions).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1983 (record), Owner L1993; AFR L442; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P5]: Trace _recreate: the old row's status write, the new place_gtt, the new row's persist and the failure mark; which row does the next reconcile read?
+
+L1-024  A03 Q-08 — The `needs_review` latch has a clear operation in the API but no code path clears it
+   Original owner (AUDIT Owner text): A11; A03 (the setter).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L1997 (record), Owner L2007; AFR L443; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P5]: Which A11 code sets or reads the needs_review latch, and does any A11 path clear it?
+
+L1-025  A03 Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's "ACTIVE"…
+   Original owner (AUDIT Owner text): A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2011 (record), Owner L2021; AFR L444; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P5, P6, P3]: For each A11 status setter (GTT state, innings, smart-target state), which from-state predicate or match check exists, and what can a late or repeated call overwrite?
+
+L1-026  A03 Q-12 — Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an unused delete
+   Original owner (AUDIT Owner text): A11 (smart target), A07 (gate); A03 (the methods).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2053 (record), Owner L2063; AFR L447; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P3]: In the smart-target manager, which in-memory changes happen before store calls that can raise, and what is left inconsistent when such a call fails?
+
+L1-027  A03 Q-25 — UNKNOWN: open shadow innings at a restart
+   Original owner (AUDIT Owner text): A11.
+   Classification: UNKNOWN / NOT ESTABLISHED
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2223 (record), Owner L2232; AFR L459; A11 handoff text in A03 AUDIT L2303, L5380
+   A11 receiving-side question [P6]: UNKNOWN at A03: what does the shadow tracker do at start-up with innings left open by an earlier process (load, close or ignore)? The UNKNOWN stays unless A11 code establishes it.
+
+L1-028  A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain poss…
+   Original owner (AUDIT Owner text): A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2420 (record), Owner L2430; AFR L462; A11 handoff text in A03 AUDIT L2663, L5380
+   A11 receiving-side question [P4, P7]: Which raw trades-status writes do the A11 paths make (structure exit, emergency exit, exit fill, GTT close, TGT retry and others), with which from-state predicates, and how does the terminal-state trigger treat each?
+
+L1-029  A03 R-03 — `orders` CANCELLED writes without a terminal guard, beside guarded writes for the same purpose; `orders.status` has no trigger
+   Original owner (AUDIT Owner text): A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2434 (record), Owner L2444; AFR L463; A11 handoff text in A03 AUDIT L2663, L5380
+   A11 receiving-side question [P4]: Which A11 paths write orders.status = CANCELLED (the structure exit's cancel helper, sibling and resting-exit cancels), and does any guard against overwriting a filled order?
+
+L1-030  A03 R-34 — Kill-switch flatten writes and dormant classes
+   Original owner (AUDIT Owner text): A13; A11
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2640 (MATCH table row); not in AFR (MATCH); A11 handoff text in A03 AUDIT L2663, L5380
+   A11 receiving-side question [P3]: Record the SQL in BreakevenManager and SlBreachMonitor and their reachability (no non-test construction).
+
+L1-031  A03 U-06 — `eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal
+   Original owner (AUDIT Owner text): A12 (the rule); A11 (smart-target manager); A03 (the DELETE).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L2825 (record), Owner L2835; AFR L481; A11 handoff text in A03 AUDIT L3180, L5380
+   A11 receiving-side question [P3]: What does the smart-target manager rely on smart_tgt_state rows for (restart recovery), and what happens to a non-terminal trade's trail after eod_cleanup step 3 deletes them?
+
+L1-032  A03 U-28 — UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live database
+   Original owner (AUDIT Owner text): A19 (A11 for the placer).
+   Classification: UNKNOWN / NOT ESTABLISHED
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A03 RTR (A03_RECONCILED_TOPIC_RECORD_2026-11-11.md) L408 (A11 owner row); A03_AUDIT_2026-11-10.md L3123 (record), Owner L3133; AFR L501; A11 handoff text in A03 AUDIT L3180, L5380
+   A11 receiving-side question [P5]: UNKNOWN at A03: at the A19 boundary, which store use of CncGttPlacer would scripts/t2_cnc_gtt_realtest.py exercise (static reading only; the script is not run)? The UNKNOWN stays unless A11 code establishes it.
+
+L1-033  A04 OA-12 — The same "SL" limit is rounded past the trigger by `place_order` but to the nearest tick by `modify_order`
+   Original owner (AUDIT Owner text): A04.
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG13 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2227 (record), Owner L2237; AFR L776; A11 handoff text in A04 AUDIT L2481, L5044
+   A11 receiving-side question [P4]: How does the structure exit snap its trailed SL before modify_order, and how does that meet the adapter's nearest-tick rounding in modify_order (A04 mechanics not re-studied)?
+
+L1-034  A04 OA-17 — Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s "trigger_id" fallback and `get_gtts`' `list(res or [])` hide a missing answer from the callers' ow…
+   Original owner (AUDIT Owner text): A04 (the conversions); A10, A11 (the callers' checks).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG10 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2297 (record), Owner L2307; AFR L781; A11 handoff text in A04 AUDIT L2481, L5044
+   A11 receiving-side question [P5]: How do CncGttPlacer and CncGttMonitor handle a 'None' or missing GTT id and an empty get_gtts answer, against the monitor's own no-data rule?
+
+L1-035  A04 OA-22 — Varieties: `modify_order` always sends "regular" while the design trails a cover order's stop through it; `cancel_order` defaults to "regular" for callers that pass no v…
+   Original owner (AUDIT Owner text): A04 (the methods); A10 (CO activation), A11 (the trail).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG14 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2367 (record), Owner L2377; AFR L786; A11 handoff text in A04 AUDIT L2481, L3208, L5044
+   A11 receiving-side question [P3]: Which variety does the smart-target trail's modify_order send for a cover-order stop, and what does the manager do with the answer?
+
+L1-036  A04 OA-24 — `place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are dropped and a GTT placed under an unknown outcome carries no caller-chosen identifier
+   Original owner (AUDIT Owner text): A04 (the parameter); A11 (the GTT placer and monitor).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG13 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2395 (record), Owner L2405; AFR L788; A11 handoff text in A04 AUDIT L2481, L5044
+   A11 receiving-side question [P5]: When place_gtt raises or its outcome is unknown, does CncGttPlacer retry or re-place, and how could a duplicate GTT be told apart without a tag?
+
+L1-037  A04 OA-25 — No validation in the GTT, cancel and modify actions, and no tick snapping in the GTT actions, although FIX-181 calls the snap the net for "ALL placements"
+   Original owner (AUDIT Owner text): A04.
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG13 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2409 (record), Owner L2419; AFR L789; A11 handoff text in A04 AUDIT L2481, L5044
+   A11 receiving-side question [P5]: Which rounding and trigger-distance checks does CncGttPlacer apply to the GTT legs before place_gtt (_validate_trigger_distance, _safe_tick)?
+
+L1-038  A04 RD-01 — `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the call took
+   Original owner (AUDIT Owner text): A04 (part RD for this read; part OA for the translator's default category, P02-S327; part RL for the freeze and the bucket budget).
+   Classification: ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG11 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2614 (record), Owner L2624; AFR L792; A11 handoff text in A04 AUDIT L2898, L5044
+   A11 receiving-side question [P6]: Where does the slippage recorder call get_quote_raw, and what does it do with a failed or rate-limited read?
+
+L1-039  A04 RD-08 — UNKNOWN: the order of the broker's order-history and trades lists, on which "the last element is the latest" rests
+   Original owner (AUDIT Owner text): A04 (part RD); part MO, A11 and A12 for the callers' reading.
+   Classification: UNKNOWN / NOT ESTABLISHED
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2712 (record), Owner L2722; AFR L799; A11 handoff text in A04 AUDIT L2898, L5044
+   A11 receiving-side question [P5]: UNKNOWN at A04: where does the CNC GTT monitor rely on the order of the broker's trades or order-history lists ('the last element is the latest')? The broker-side UNKNOWN stays.
+
+L1-040  A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer…
+   Original owner (AUDIT Owner text): A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers' handling (boundary; part CS maps the callers).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG15 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2768 (record), Owner L2778; AFR L803; A11 handoff text in A04 AUDIT L2898, L3208, L5044
+   A11 receiving-side question [P3, P5]: How do the smart-target manager's start-up check (_startup_ltp_check) and the CNC GTT monitor treat a 0.0 price from get_quote?
+
+L1-041  A04 RD-16 — UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated symbol are passed through as they come
+   Original owner (AUDIT Owner text): A04 (part RD); A11 for the GTT monitor's use.
+   Classification: UNKNOWN / NOT ESTABLISHED
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2824 (record), Owner L2834; AFR L807; A11 handoff text in A04 AUDIT L2898, L5044
+   A11 receiving-side question [P5]: UNKNOWN at A04: how does the CNC GTT monitor sum and filter holdings rows (product, sign, repeated symbol)? The broker-side UNKNOWN stays.
+
+L1-042  A04 RD-22 — `get_holdings`: translation and the carried-holdings design
+   Original owner (AUDIT Owner text): A04; A11 (caller)
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L2875 (MATCH table row); not in AFR (MATCH); A11 handoff text in A04 AUDIT L2898, L5044
+   A11 receiving-side question [P5]: How does the CNC GTT monitor combine get_holdings (carried T+1 holdings) with same-day positions in its reconcile?
+
+L1-043  A04 CS-01 — Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult`
+   Original owner (AUDIT Owner text): A13 (the kill switch's helper) and A11 (the structure exit manager's helper); boundary issue; A04 for the result contract (OA-20, OA-21).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG17 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3027 (record), Owner L3037; AFR L810; A11 handoff text in A04 AUDIT L3208, L5044
+   A11 receiving-side question [P4]: Does StructureExitManager._cancel_trade_resting_exits read the CancelResult before marking orders CANCELLED, and what follows when a cancel fails?
+
+L1-044  A04 CS-04 — Two callers decide an order's state from substrings of the cancel or modify `reason` text, with lists that differ
+   Original owner (AUDIT Owner text): A12 (the reconciler's markers) and A11 (the smart-target manager's keywords); boundary issue; A04 for the untyped `reason` (OA-20).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG17 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3069 (record), Owner L3079; AFR L813; A11 handoff text in A04 AUDIT L3208, L5044
+   A11 receiving-side question [P3]: How does the smart-target manager classify a modify failure from the reason text (_is_terminal_order_error), and what does each class lead to?
+
+L1-045  A04 CS-10 — The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other callers round away from…
+   Original owner (AUDIT Owner text): A13 (the kill switch's builder) and A10, A11, A12 for their builders' tick sources (boundary); A02 for the buffer key (K-07); A04 for the snap rule (OA-12, OA-36).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG18 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3133 (record), Owner L3143; AFR L817; A11 handoff text in A04 AUDIT L3208, L5044
+   A11 receiving-side question [P4, P2]: How do the structure exit and the emergency exit (order_placer.py, D-49 item) build a marketable exit price: tick source, buffer source and rounding direction?
+
+L1-046  A04 CS-12 — `get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parses the broker's schema itself
+   Original owner (AUDIT Owner text): A04 (the GTT reads' untranslated return) and A11 (the monitor's parsing); boundary.
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG17 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3161 (record), Owner L3171; AFR L819; A11 handoff text in A04 AUDIT L3208, L5044
+   A11 receiving-side question [P5]: Which fields of the broker's GTT payload does CncGttMonitor parse itself, and what does it do with an unexpected shape?
+
+L1-047  A04 RL-04 — The target manager takes its own `order` token before the adapter's `modify_order` takes another: two tokens for one broker request, and the two wait failures are counte…
+   Original owner (AUDIT Owner text): A11 (the manager's own `acquire`); A04 (the bucket's accounting, RL1).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG19 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3421 (record), Owner L3431; AFR L823; A11 handoff text in A04 AUDIT L3612, L5044
+   A11 receiving-side question [P3]: Where does the smart-target manager take its own 'order' rate-limiter token before modify_order, and what happens when that wait fails?
+
+L1-048  A04 MO-05 — On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price
+   Original owner (AUDIT Owner text): A04 (A10 and A11 for the consumers).
+   Classification: ISSUE; FACT; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG20 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3829 (record), Owner L3839; AFR L839; A11 handoff text in A04 AUDIT L5044, L4202
+   A11 receiving-side question [P6, P4]: When the monitor substitutes a zero broker quantity or price on COMPLETE, do the slippage recorder and the exit-fill path receive the substituted figures, and can they tell?
+
+L1-049  A04 MO-16 — The stuck-PARTIAL timeout has three descriptions that disagree with each other and with the code; the six paths test the leg in four different ways
+   Original owner (AUDIT Owner text): A04 (A02 for the configuration comment and schema docstring).
+   Classification: ISSUE; FACT; INTERPRETATION; OPEN QUESTION
+   Status: AGREED  |  Treatment: A04 treatment group TG21 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L3983 (record), Owner L3993; AFR L850; A11 handoff text in A04 AUDIT L5044, L4202
+   A11 receiving-side question [P4]: What does A11 code do with an exit leg (SL or TGT) that stays PARTIAL, which the monitor never cancels: any A11 timeout, re-placement or alert?
+
+L1-050  A04 PR-01 — The resolver is declared the single source of product codes, but two A04 order paths act on the literal "CNC": the delivery lock compares it and every OCO-GTT sends it (…
+   Original owner (AUDIT Owner text): A04 (the adapter's lock and GTT default); A02 (the keys, K-06); A11 (`orders/cnc_gtt.py`, which passes no product).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG24 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4347 (record), Owner L4357; AFR L863; A11 handoff text in A04 AUDIT L4579, L5044
+   A11 receiving-side question [P5]: Which product does each GTT action from orders/cnc_gtt.py carry (none passed, so the adapter's literal 'CNC'), and is it consistent with the trade's product?
+
+L1-051  A04 PR-13 — A symbol's broker position is derived by at least four rules: the helper sums every row, end of day keeps the last intraday row's absolute quantity, the reconciler keeps…
+   Original owner (AUDIT Owner text): A04 (the helper's docstring and its role); A13 (`_is_position_flat`, unused; the sweep); A12 (end of day's map; the reconciler's snapshot; the two reconcile scripts' maps); A11 (the CNC GTT monitor).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4515 (record), Owner L4525; AFR L875; A11 handoff text in A04 AUDIT L4579, L5044
+   A11 receiving-side question [P5]: How does the CNC GTT monitor derive a symbol's broker position (sum of rows, product filter, upper-casing at cnc_gtt_monitor.py L296, L461)?
+
+L1-052  A04 CG-06 — One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never "CNC"; an unknown protocol defaults to "MIS"), the reconc…
+   Original owner (AUDIT Owner text): A10 (the normal path's derivation and default); A12 (the reconciler's pass-through); A11 (the GTT literal); A04 side: one calculator with three input contracts.
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4798 (record), Owner L4808; AFR L883; A11 handoff text in A04 AUDIT L4986, L5044
+   A11 receiving-side question [P5, P4]: Which product does the GTT close pass to the cost calculator (literal 'CNC'), how is its exit price resolved, and what product does the exit-fill path in order_placer.py derive (protocol map with a 'MIS' default; D-49 item)?
+
+L1-053  A04 CG-11 — The slippage module says it "Does not handle live mode", yet its three private rounding helpers are Live order-path code, imported under their underscore names by the sm…
+   Original owner (AUDIT Owner text): A04 (the slippage module); A11 (the smart-target manager's import).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG27 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4868 (record), Owner L4878; AFR L888; A11 handoff text in A04 AUDIT L4986, L5044
+   A11 receiving-side question [P3]: Which private rounding helpers of broker/slippage_engine.py does the smart-target manager import, for which prices and in which direction?
+
+L1-054  A04 CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions and held…
+   Original owner (AUDIT Owner text): A04 (the slippage module's helpers and the adapter's `_resolve_tick`); A09 (`orders/price_math.py`); A10 and A11 (the callers' own tick functions and the literal 0.05); A12 (`DEFAULT_TICK` at end of day and in the reconciler, CS-…
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG27 (AGREED, 13-Nov-2026)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4882 (record), Owner L4892; AFR L889; A11 handoff text in A04 AUDIT L4986, L5044
+   A11 receiving-side question [P7]: For each A11 tick function (the _tick_for copies in the breakeven, SL-breach and structure-exit managers, the GTT placer's _safe_tick and fallback, the smart target's literal 0.05, OrderPlacer._tick_for on the emergency exit), what is the tick source and the fallback?
+
+L1-055  A04 CG-15 — UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 and GTT closes sometimes on an estimated exit price), never a broker-reporte…
+   Original owner (AUDIT Owner text): A04 (the estimate); A09 and A13 (its use in capital and the daily-loss limit); A12 and A11 (the exit-price resolution and its label).
+   Classification: UNKNOWN / NOT ESTABLISHED; HISTORICAL; OPEN QUESTION
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4924 (record), Owner L4934; AFR L892; A11 handoff text in A04 AUDIT L4986, L5044
+   A11 receiving-side question [P5]: UNKNOWN at A04: where does the GTT close take its exit price (a fill or an estimate) and how is the estimated charge stored? The UNKNOWN stays.
+
+L1-056  A04 CG-26 — The other "slippage" settings are not this part's modules'
+   Original owner (AUDIT Owner text): A04 (A10, A11 for their settings)
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A04 RTR (A04_RECONCILED_TOPIC_RECORD_2026-11-14.md) L417 (A11 owner row); A04_AUDIT_2026-11-13.md L4966 (MATCH table row); not in AFR (MATCH); A11 handoff text in A04 AUDIT L4986, L5044
+   A11 receiving-side question [P6]: Record at A11's side the execution-slippage recorder's own settings and tables (a separate raw-data layer).
+
+L1-057  A05 LF-12 — LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the LF6 fallback key matches nothing, the dispatcher substitutes the dispatc…
+   Original owner (AUDIT Owner text): A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG2 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L581 (record), Owner L591; AFR L970; A11 handoff text in A05 AUDIT L732, L3330
+   A11 receiving-side question [P6]: Where does the shadow tracker use bid and ask, and what does it do when they are 0.0 (always, in LTP mode)?
+
+L1-058  A05 CA-01 — Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's "not tracked" and comments that still say "always 0"; in LTP mode every real c…
+   Original owner (AUDIT Owner text): A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG4 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L856 (record), Owner L866; AFR L979; A11 handoff text in A05 AUDIT L1100, L3330
+   A11 receiving-side question [P3]: What does the smart-target manager's volume-dependent trail read, and is it off on the committed wiring (main.py L2986)?
+
+L1-059  A05 CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can push out eve…
+   Original owner (AUDIT Owner text): A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG6 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L912 (record), Owner L922; AFR L983; A11 handoff text in A05 AUDIT L1100, L3330
+   A11 receiving-side question [P3, P4]: Do the smart-target trail and recompute and the structure exit distinguish synthetic candles, and which decisions can synthetic candles drive?
+
+L1-060  A05 CA-11 — Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the gap minutes become synthetic candles and nothing is backfilled, against G…
+   Original owner (AUDIT Owner text): A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG6 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L996 (record), Owner L1006; AFR L989; A11 handoff text in A05 AUDIT L1100, L3330
+   A11 receiving-side question [P3]: What does the smart-target recompute after a reconnect read (390 candles), and what happens when those candles are synthetic?
+
+L1-061  A05 HA-16 — The six-flag build of the closure
+   Original owner (AUDIT Owner text): A05; A01 (wiring); A08, A11, A18 (the consumers)
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L1669 (MATCH table row); not in AFR (MATCH); A11 handoff text in A05 AUDIT L1679, L3330
+   A11 receiving-side question [P4]: Record at the A11 interface where the structure exit's zones come from (the ZoneCache and the structure fetcher, not the committed build values).
+
+L1-062  A05 IN-03 — Other values `load` lets through without notice: negative tokens, any `exchange` text, unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repeated symb…
+   Original owner (AUDIT Owner text): A05 (the load); A04 and A11 (their guard forms); part IR (what the writer can produce).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A05 treatment group TG11 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L1844 (record), Owner L1854; AFR L1018; A11 handoff text in A05 AUDIT L2010, L3330
+   A11 receiving-side question [P3]: How does the smart-target manager guard values from the instrument cache (its '<= 0' form; NaN, inf), and what do the breakeven and SL-breach managers do with the cache?
+
+L1-063  A05 FB-01 — A list for the day can be stored in part with nothing to mark it: a row that fails to store is only logged, and rows the parser skips or a body cut after a complete line…
+   Original owner (AUDIT Owner text): A05 (the script); A03 (the transaction helper, U-24's storage side, interface only).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L2838 (record), Owner L2848; AFR L1054; A11 handoff text in A05 AUDIT L2969, L3330
+   A11 receiving-side question [P7]: Confirm that no A11 entry-side or exit decision reads the F&O ban list at the baseline (FB-01, FB-02, FB-07, FB-14 together).
+
+L1-064  A05 FB-02 — A second successful run on the same date replaces the rows it lists and deletes none, so the stored list can be the union of two lists; a fail-closed sentinel written by…
+   Original owner (AUDIT Owner text): A05 (the script); A03 (the table and key, interface only).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L2852 (record), Owner L2862; AFR L1055; A11 handoff text in A05 AUDIT L2969, L3330
+   A11 receiving-side question [P7]: As FB-01: no A11 exit decision reads the list.
+
+L1-065  A05 FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejects the documented bad bodies; what it does with forms outside that format (a leading byte-o…
+   Original owner (AUDIT Owner text): A05.
+   Classification: UNKNOWN / NOT ESTABLISHED; FACT; INTERPRETATION; HISTORICAL
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L2922 (record), Owner L2932; AFR L1060; A11 handoff text in A05 AUDIT L2969, L3330
+   A11 receiving-side question [P7]: As FB-01 (A05's UNKNOWN stays).
+
+L1-066  A05 FB-14 — Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)
+   Original owner (AUDIT Owner text): A05; A03 (H-17 unchanged); A07, A11 (any future gating)
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L2959 (MATCH table row); not in AFR (MATCH); A11 handoff text in A05 AUDIT L2969, L3330
+   A11 receiving-side question [P7]: As FB-01: record that the A11 readers of the list, if any, are none.
+
+L1-067  A05 XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a key
+   Original owner (AUDIT Owner text): A05 (the cache, the refresh, the daily script, the ban-list parser and the alias tool); A04 (the adapter's keys); A06 (the webhook); A09 (`DEFAULT_TICK`); A10, A11, A12, A13 and A19 (their own keys, literals and fallbacks).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG17 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L3159 (record), Owner L3169; AFR L1065; A11 handoff text in A05 AUDIT L3276, L3330
+   A11 receiving-side question [P7]: Where does A11 code build its own 'NSE:<symbol>' quote keys and tick literals?
+
+L1-068  A05 XC-06 — Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and the breach monitor's docstrings say "on_tick…
+   Original owner (AUDIT Owner text): A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candle store as their producers, interface only).
+   Classification: ISSUE; FACT; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG8 (AGREED, 17-Nov-2026)
+   Sources: A05 RTR (A05_RECONCILED_TOPIC_RECORD_2026-11-17.md) L469 (A11 owner row); A05_AUDIT_2026-11-15.md L3187 (record), Owner L3197; AFR L1067; A11 handoff text in A05 AUDIT L3276, L3330
+   A11 receiving-side question [P3]: What do the SL-breach monitor's and the breakeven manager's docstrings claim about their wiring ('on_tick from live feed', 'Wired into the tick dispatcher'), against the code and the registry's 'expected-absent'?
+
+L1-069  A06 PQ-12 — Worker-side expiry: order of checks, limit, time zone, base
+   Original owner (AUDIT Owner text): MATCH. Owner A06. Not counted here: the two base times and the stored `expires_at` (WA-10, IC-12), the missing lower bound (WA-06), the retry's re-test against the original age (PQ-04), the stale 60 s and 90 s texts (PQ-08); STUD…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A06 RTR (A06_RECONCILED_TOPIC_RECORD_2026-11-20.md) L534 (A11 owner row); A06_AUDIT_2026-11-18.md L3989 (MATCH table row); not in AFR (MATCH); A11 handoff text in A06 AUDIT L4013, L6631
+   A11 receiving-side question [P6]: What does ShadowTracker.is_tracking decide when the signal processor calls it (signals/signal_processor.py L1992), and what state does it read?
+
+L1-070  A06 PQ-13 — Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry rule)
+   Original owner (AUDIT Owner text): MATCH (no age check, as the retest docstring states and the gate docstring's list of checks implies). Owners A07 (gate) and A18 (retest); A06 (the expiry rule). The stale ":607 60s" text is PQ-08 (4); STUDY question 22's resumpti…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A06 RTR (A06_RECONCILED_TOPIC_RECORD_2026-11-20.md) L534 (A11 owner row); A06_AUDIT_2026-11-18.md L3990 (MATCH table row); not in AFR (MATCH); A11 handoff text in A06 AUDIT L4013, L6631
+   A11 receiving-side question [P6]: As PQ-12, on the two resume paths: what does the shadow guard read and return?
+
+L1-071  A08 CZ-01 — HIGH confidence: the "≥2 distinct method-types" condition is always met by two votes that both come from the swing pivots, so a zone is HIGH on swing agreement across ti…
+   Original owner (AUDIT Owner text): A08 (the scorer). The consumers that act on HIGH, at the interface: part VO (the flags), part RT (the divert), A11 (the structure exit), A18 (the V3 records).
+   Classification: ISSUE, with MATCH parts; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L823 (record), Owner L833; AFR L1502; A11 handoff text in A08 AUDIT L1063, L3427
+   A11 receiving-side question [P4]: Which zones does the structure exit select (min_zone_confidence HIGH) and from which confidence values (A08's scoring not re-studied)?
+
+L1-072  A08 CZ-12 — The confidence class: the label meant to say which layer may be trusted is `ANCHOR_ONLY` everywhere and read by no consumer; the zones the live-capital consumers would a…
+   Original owner (AUDIT Owner text): A08 (the class and its default: this part; its assignment in the detector: part VO); part RT (the divert's zone filter), part SC (the export's copy), A11 (the structure exit), A18 (the V3 records and gates), at the interface. Cou…
+   Classification: ISSUE (latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L977 (record), Owner L987; AFR L1513; A11 handoff text in A08 AUDIT L1063, L3427
+   A11 receiving-side question [P4]: As CZ-01: the structure exit reads 'confidence' on zones that carry no confidence class; what does its selection do with them?
+
+L1-073  A08 FC-05 — A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the committed values a set reported at most about 1500 s old can rest on candles about 3000 s ol…
+   Original owner (AUDIT Owner text): A08 (the zone cache, the warmer and the interplay of the two TTLs); A02 (the two keys, interface); part RT and A11 (the readers, interface).
+   Classification: UNKNOWN / NOT ESTABLISHED; FACT; HISTORICAL; INTERPRETATION
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L1319 (record), Owner L1329; AFR L1521; A11 handoff text in A08 AUDIT L1533, L3427
+   A11 receiving-side question [P4]: UNKNOWN at A08: what age check does the structure exit apply to the zone set it reads, and on which timestamp? A08's UNKNOWN stays.
+
+L1-074  A08 FC-06 — Partial and empty results are stored like complete ones: `warm` stores whatever non-empty subset of the intervals came back, and an empty zone set, returning `True`; whe…
+   Original owner (AUDIT Owner text): A08 (the zone builder's choice at L99; `warm`); part VO (the V1 detector's use and row); part CZ (the effect on the scores); A18 (the capture's call without a daily series and its record, interface).
+   Classification: ISSUE (minor), with a MATCH part; KNOWN DEFECT (provisional) for part (i)'s prior-day vote; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 3, group FC-C, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L1333 (record), Owner L1343; AFR L1522; A11 handoff text in A08 AUDIT L1533, L3427
+   A11 receiving-side question [P4]: Does the structure exit check how many intervals a zone set rests on?
+
+L1-075  A08 FC-11 — The zone cache is filled only from signal arrivals: the warmer's only feeds are the dispatcher's hook and its own re-warm scan, and neither reader enqueues, so a positio…
+   Original owner (AUDIT Owner text): A08 (the warmer's feed); A11 (the structure exit's read and fallback, interface); A06 (the dispatcher's hook, interface); A01 (the wiring, interface).
+   Classification: ISSUE (latent), with an UNKNOWN part; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 3, group FC-B, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L1403 (record), Owner L1413; AFR L1527; A11 handoff text in A08 AUDIT L1533, L3427
+   A11 receiving-side question [P4]: What does the structure exit do for an open position whose symbol has no zone set (None), for example after a restart?
+
+L1-076  A08 VO-11 — Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl_buffer_pct` (a loader field with no committed key; 0.3), the V2 structure stop the committ…
+   Original owner (AUDIT Owner text): A08 (the V1 proposal and the comparison: this part); A02 (the keys, K-22); part RT (the V2 values, cited); A11 (the structure exit's use of its key, interface); part XW (A08-Q-23, cited).
+   Classification: ISSUE (minor), with MATCH parts; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 4, group VO-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L1867 (record), Owner L1877; AFR L1544; A11 handoff text in A08 AUDIT L2020, L3427
+   A11 receiving-side question [P4]: As K-22: the structure exit's own structure_exit.sl_buffer_pct with the V1/V2 stop formula; record its use.
+
+L1-077  A08 RT-02 — The strong close: five texts describe the threshold as "the UPPER frac", "the strong `confirm_strong_close_frac`", "the strong 60%" or "the strong N" of the range, which…
+   Original owner (AUDIT Owner text): A08 (the predicate and its texts in A08's file); A02 (the configuration and loader comments, interface); A11 (the reuse, interface).
+   Classification: ISSUE (minor, latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 5, group RT-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L2246 (record), Owner L2256; AFR L1553; A11 handoff text in A08 AUDIT L2555, L3427
+   A11 receiving-side question [P4]: How does the structure exit's break test use the privately imported _strong_close and its break_strong_close_frac?
+
+L1-078  A08 XW-01 — No range or sign check on the `sr_detector` block's numbers: the schema validates three fields by set membership and none of its 38 numeric fields, and the readers only…
+   Original owner (AUDIT Owner text): A02 (the schema and the file, interface); A08 (the readers and the mechanisms that receive the values; the core's side, CZ-11); A11 (the structure exit's checked fraction, interface).
+   Classification: ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 6, group XW, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L3150 (record), Owner L3160; AFR L1584; A11 handoff text in A08 AUDIT L3299, L3427
+   A11 receiving-side question [P4]: Which structure_exit keys does the exit range-check itself, and which does it take unchecked?
+
+L1-079  A08 XW-02 — The four A08 V2 objects never register with the effect telemetry, so the census would print "NEVER-CONSTRUCTED [expected]" for the zone cache, the warmer, the monitor an…
+   Original owner (AUDIT Owner text): A08 (the four classes' missing registration: parts FC's and RT's files; counted here as cross-cutting, the registration wiring, by Claude's decision of 29-Nov-2026); A15 (the telemetry mechanism, interface); A02 (the registry fil…
+   Classification: ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A08 batch 6, group XW, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L3164 (record), Owner L3174; AFR L1585; A11 handoff text in A08 AUDIT L3299, L3427
+   A11 receiving-side question [P4]: Does StructureExitManager register with the effect telemetry, and what would the census report for it?
+
+L1-080  A08 XW-18 — The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled` and `structure_exit_enabled` build and start, and the structure exit al
+   Original owner (AUDIT Owner text): MATCH: each combination builds and starts what the later comments describe, row 4 included. How zones reach a position with no signal in the current process is FC-11's ISSUE (cited); whether the structure exit was meant to be use…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L3278 (MATCH table row); not in AFR (MATCH); A11 handoff text in A08 AUDIT L3299, L3427
+   A11 receiving-side question [P4]: Under which switch combinations is StructureExitManager built and started (main.py L3426-3441, L3806-3837), and can it run without the retest switch?
+
+L1-081  A08 XW-20 — The structure exit's use of A08 objects at the interface: the zone cache, the zone fields and the strong-close predicate (A08-Q-23's consumer half; th
+   Original owner (AUDIT Owner text): MATCH at the interface: the exit receives the zone set, the zone fields and the predicate it expects, and uses the predicate as its comments say. Handed to A11 (section 5): the import of a private A08 name, which the July legacy…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A08 RTR (A08_RECONCILED_TOPIC_RECORD_2026-11-30.md) L510 (A11 owner row); A08_AUDIT_2026-11-29.md L3280 (MATCH table row); not in AFR (MATCH); A11 handoff text in A08 AUDIT L3299, L3427
+   A11 receiving-side question [P4]: Record the structure exit's reads of the zone cache, the zone fields and the strong-close predicate at the interface.
+
+L1-082  A09 PD-01 — The module's "Single source of truth for SL and target price calculations" against the copies: the signal-time stop and targets written inline in the processor, the shad…
+   Original owner (AUDIT Owner text): A09 (the module and its claim; the processor's formulas as A09 decision content, D-44 P1); A11 (the shadow tracker's derivation and its reachability); A13 (the kill switch's formula); A10 (its calls), interface.
+   Classification: ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the docstring's headline, "Single source of truth for SL and target pr…
+   Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L905 (record), Owner L915; AFR L1659; A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P6]: Where does the shadow tracker derive its stop and target (the FIXED_PCT path, shadow_tracker.py L813-861), and is that path reachable on the committed wiring?
+
+L1-083  A09 PD-02 — `DEFAULT_TICK`'s comment confines the constant to the case where "a caller has no cache wired (recovery paths, tests)", while live exit paths whose caller holds an adapt…
+   Original owner (AUDIT Owner text): A09 (the constant and its comment); A10 and A12 (the calls that pass no tick or the constant; handoff); A04 (the snap; OA-36, CG-12).
+   Classification: ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the comment confines the constant to the case where "a caller has no c…
+   Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L919 (record), Owner L929; AFR L1660; A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P3]: When does the smart-target manager fall back to its literal 0.05 tick (smart_tgt_manager.py L747), and for which prices?
+
+L1-084  A09 PD-05 — `marketable_limit_price`'s "Raises" omits the negative-buffer error, and its result is not checked: a SELL at an LTP of about one tick, like a GTT SELL leg at a trigger…
+   Original owner (AUDIT Owner text): A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff); A04 (the adapter's refusal of a price of 0 or less, interface).
+   Classification: ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISSUE parts: the "Raises" omits the negative-buffer error (wording) (…) (AUDIT line 970)
+   Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L961 (record), Owner L971; AFR L1663; A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P5, P2]: How do the GTT placer (_safe_tick; a 0.0 SELL leg, cnc_gtt.py L114-118, L229-234) and the emergency exit (marketable_limit_price at OP L3905; D-49 item) handle a non-positive or invalid helper result?
+
+L1-085  A09 PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 comment's "inva…
+   Original owner (AUDIT Owner text): A09 (the functions); A06 (the receiver and the routing; WA-07 unchanged); A07 (screening, interface); part PS (the sizer's handling, cited); A10, A11 and A12 (the exit callers; handoff).
+   Classification: ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) no A09-side function refuses a non-finite price, and several ret…
+   Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L1087 (record), Owner L1097; AFR L1672; A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P7]: How do the A11 exit paths handle a non-finite (NaN or inf) price from a helper or a quote?
+
+L1-086  A09 PD-20 — The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_OFFSET_PCT` (components of STUDY section 3.1; A02 K-47's `capital` keys a
+   Original owner (AUDIT Owner text): MATCH (A09 side): the constants hold the committed values their comments name, the offset's constant serves the recovery path its comment names, and the helpers take the configured value wherever a caller passes it, as "Overridab…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L1157 (MATCH table row); not in AFR (MATCH); A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P4]: Which buffer does the structure exit use for its flatten (EMERGENCY_EXIT_BUFFER_PCT, structure_exit_manager.py L438) and for its stop-limit (the configured key passed at main.py L3829-3830)?
+
+L1-087  A09 PD-28 — Helper calls inside classes that no non-test code constructs (A09-AP-18)
+   Original owner (AUDIT Owner text): MATCH (A09 side): no A09-side difference arises from these calls; whether the classes were meant to run, and their reachability, are A11's (handoff). Owner A11 (the classes); A09 (the helpers). A09-AP-18; PD-04; PD-05
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L1165 (MATCH table row); not in AFR (MATCH); A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P3]: Reachability of BreakevenManager and SlBreachMonitor (no non-test construction), and whether anything else calls their helper paths.
+
+L1-088  A09 PD-29 — A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's tick function, and the risk engine's private `_max_open`
+   Original owner (AUDIT Owner text): MATCH (A09 side): the private tick function hands the helpers a positive tick, so their contracts hold on this route; the coupling itself is A01's (C36d: ISSUE (minor; a design coupling); group I, AGREED; unchanged); the risk eng…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L1166 (MATCH table row); not in AFR (MATCH); A11 handoff text in A09 AUDIT L1185, L3919
+   A11 receiving-side question [P5]: How does CncGttPlacer use the tick function it is given (the adapter's private _resolve_tick, main.py L3034), and what is its fallback?
+
+L1-089  A09 FL-09 — `release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validation of it…
+   Original owner (AUDIT Owner text): A09 (`release_used`, `_committed_release_margin`); A03 (the store method; Q-18 unchanged); A10 (the placer's 0.0 default and its exit quantity), A11 (the GTT gate; Q-06 unchanged) and A12 (CHECK1, CHECK4), handed off; part LR (th…
+   Classification: ISSUE, with MATCH parts and latent parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (viii) a conflict between sources that the code resolves one…
+   Status: OPEN QUESTION  |  Treatment: A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L2412 (record), Owner L2423; AFR L1716; A11 handoff text in A09 AUDIT L2645, L3919
+   A11 receiving-side question [P5, P4]: Which entry price and quantity do the GTT close (its entry_price > 0 test, cnc_gtt_monitor.py L567) and the exit-fill path (the 0.0 default, OP L2323; D-49 item) use for P&L and release, and what happens with a 0.0 or missing entry price?
+
+L1-090  A09 GA-02 — UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the trades whose `updated_at` falls today, against the mean of the losing dates' gross totals o…
+   Original owner (AUDIT Owner text): A09 (the two queries); A03 (the column's use as a clock, R-13; the writers' SQL); A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface); A07 (SL-13, the script's day key).
+   Classification: UNKNOWN / NOT ESTABLISHED, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. UNKNOWN parts (a) to (f): no source states which P&L, which day key, w…
+   Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+   Sources: A09 RTR (A09_RECONCILED_TOPIC_RECORD_2026-12-08.md) L638 (A11 owner row); A09_AUDIT_2026-12-06.md L3384 (record), Owner L3395; AFR L1748; A11 handoff text in A09 AUDIT L3521, L3919
+   A11 receiving-side question [P2]: Can the TGT-retry flag writes (tgt_retry_manager.py L330-358) run on a closed trade row on a later day and move its updated_at?
+
+L1-091  A10 AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's unwired d…
+   Original owner (AUDIT Owner text): A10 (the selection, OP L961, and the absent reader); A02 (the field's definition, A02 T-14 unchanged); A07 (the field in the strategy files, A07 XS-19 unchanged); A04 (the CO variety at the adapter, OA-22 unchanged); A11 (the sma…
+   Classification: ISSUE. FACT (the wiring and the absent reader); HISTORICAL (the sources); INTERPRETATION (no effect of the strategy field). Basis: the sources confli…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 4, item 1, T3: treatment OPEN (Open Issues Register A10-17); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1175 (record), Owner L1185; AFR L1864; A11 handoff text in A10 AUDIT L1439, L1846, L2214
+   A11 receiving-side question [P1, P3]: Under which conditions does the registration reach SmartTgtManager.register_trade (gated on CO_PLUS_TGT, OP L2204-2208, never reached while every entry is LIMIT_TRIPLE), and what does the manager then do?
+
+L1-092  A10 AS-09 — The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup, beside the injected `self._adapter` that the comment says t…
+   Original owner (AUDIT Owner text): A10 (the placer's holdings, comment and cancel arguments); A04 (the cancel's default, OA-22 unchanged; the injection contract, CS-11 unchanged).
+   Classification: ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one adapter, one through private attributes, against the…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 6, item 3, T3: treatment OPEN (Open Issues Register A10-30); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1289 (record), Owner L1301; AFR L1872; A11 handoff text in A10 AUDIT L1439, L2214
+   A11 receiving-side question [P1, P4]: How do the exit-side cancels reach the adapter (_cancel_oco_siblings passing a variety, OP L4531; the one-argument _cancel_broker_orders call at OP L3267), and what happens at that call?
+
+L1-093  A10 AS-11 — The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a "Fill" price and marks the stop and the target as done when n…
+   Original owner (AUDIT Owner text): A10 (the body and the log); A14 (delivery); A11 (the protective orders and the smart-target registration, unchanged).
+   Classification: ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1319 (record), Owner L1329; AFR L1874; A11 handoff text in A10 AUDIT L1439, L1846, L2214
+   A11 receiving-side question [P1]: When are the protective orders actually placed relative to the 'ORDER PLACED' alert's SL and TGT tick marks, and does any A11 alert report the real protection state?
+
+L1-094  A10 AL-06 — The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold, so it can never be true even with a manager wir…
+   Original owner (AUDIT Owner text): A10 (the guard, the registration conditions, `_FillEntry`); A11 (the managers' behaviour); A01 (the wiring, C36a unchanged); A02 (the key and the strategy fields, K-28 and T-14 unchanged); A05 (token 0, IN-02 unchanged).
+   Classification: ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the breakeven guard's `strategy_obj` condition can never hold, so FIX-13…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 8, item 4, T3: treatment OPEN (Open Issues Register A10-39); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1738 (record), Owner L1748; AFR L1884; A11 handoff text in A10 AUDIT L1841, L1846, L2214
+   A11 receiving-side question [P3]: What do BreakevenManager.register_trade (breakeven_manager.py L116) and SmartTgtManager.register_trade (smart_tgt_manager.py L237-264) do with what they receive, and what do they require?
+
+L1-095  A10 AL-08 — A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and, through it, the fill-time target computation a…
+   Original owner (AUDIT Owner text): A10 (the conversion and the absent check); A04 (the published figures, MO-12 unchanged); A09 (`commit_to_used`, `calc_tgt_price` with 0.0); A11 (the protective legs).
+   Classification: ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. Basis: A10 accepts a price that FIX-013 and the schema describe as the actual fill and, on the fall…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 8, item 2, T3: treatment OPEN (Open Issues Register A10-37); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1767 (record), Owner L1780; AFR L1886; A11 handoff text in A10 AUDIT L1841, L1846, L2214
+   A11 receiving-side question [P1]: What does LimitTripleProtocol.place_exits do when entry_fill is 0.0 (the fail-open default, LIM L281-282), and which protective prices result?
+
+L1-096  A10 AL-09 — The FIX-028 docstring states a retry and a soft_kill for exit-placement failure, against OP-NS5's later-dated hard_kill (ISSUE (minor)) (corrected at check: AL check A.1…
+   Original owner (AUDIT Owner text): A10 (the texts); A11 (what the protective methods do on failure).
+   Classification: ISSUE (minor). FACT; HISTORICAL. The FIX-028 text describes behaviour differently in a way that changes meaning: its "on final failure, trigger soft_…
+   Status: OPEN QUESTION  |  Treatment: A10 batch 8, item 5, T3: treatment OPEN (Open Issues Register A10-40); its finalised Phase 2 consideration carried forw…
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1784 (record), Owner L1796; AFR L1887; A11 handoff text in A10 AUDIT L1841, L1846, L2214
+   A11 receiving-side question [P2]: What do the protective methods actually do on failure (retries, limits, escalation to hard_kill), against the FIX-028 docstring's 'retry up to 4 times ... soft_kill' (OP L1802-1804) and OP-NS5?
+
+L1-097  A10 AL-15 — Failure continuation after a commit or record failure (A10-AP-29; A09 FL-07, FL-16, LR-05: A10 side)
+   Original owner (AUDIT Owner text): MATCH (continuation as the docstring and the BL-4 comment state); failure handling; owner A10 (the continuation); A09 (LR-05, FL-16, FL-07 unchanged: the ledger consequences); A04 (CG-02 unchanged; disposed as an A11 pointer unde…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1824 (MATCH table row); not in AFR (MATCH); A11 handoff text in A10 AUDIT L1841, L2214
+   A11 receiving-side question [P1, P2]: After a commit or record failure the handler continues: does protective placement still run, and what protection is placed after a kill switch fires (A13 owns the kill switch)?
+
+L1-098  A10 AL-18 — The protective-placement handoff point and the synchronous delivery (STUDY 5.8; A10-AP-39; A01 M-08, A04 MO-26: A10 side)
+   Original owner (AUDIT Owner text): MATCH (the handoff where and as OP-NS1 to NS3 state; the synchronous mode as OP:690-691 states); flow and state, failure handling; owner A10 (the call sites); A11 (whether its methods raise; their duration); A04 and A01 (the watc…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1827 (MATCH table row); not in AFR (MATCH); A11 handoff text in A10 AUDIT L1841, L2214
+   A11 receiving-side question [P1]: Can an exception leave _place_limit_triple_exits or _place_co_tgt_exit into A10's handlers, and what work runs synchronously on the publisher's thread (static facts; duration stays UNKNOWN, A10 AL-10)?
+
+L1-099  A10 AL-20 — Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 carve-out (ii)); A09 PD-02, PD-06, PD-07, PD-10, A07 RP-09, RP-16: A10 side
+   Original owner (AUDIT Owner text): MATCH (A10's calls against A10's own texts: the fill-based target, the ratio fallback, the fill as the gate reference, the fail-open precondition, `placeable` read everywhere); logic and calculation (inputs and use), flow and sta…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L1829 (MATCH table row); not in AFR (MATCH); A11 handoff text in A10 AUDIT L1841, L1846, L2214
+   A11 receiving-side question [P1, P2]: With A10's caller-side facts cited (A10 STUDY 5.9; not repeated), what does the protective implementation do with the clamped prices and the 'placeable' results (A09's formulas not re-audited)?
+
+L1-100  A10 AX-09 — Locks and contexts (STUDY 8.1), beyond A10-AP-26
+   Original owner (AUDIT Owner text): MATCH: the lock use, the synchronous subscription and the transaction rule are as stated. Counted elsewhere: the unlocked sector counters (AE-10); the get-then-pop window (AX-02); the synchronous protective work inside `publish()…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A10 RTR (A10_RECONCILED_TOPIC_RECORD_2026-12-10.md) L491 (A11 owner row); A10_AUDIT_2026-12-09.md L2100 (MATCH table row); not in AFR (MATCH); A11 handoff text in A10 AUDIT L2115, L2214
+   A11 receiving-side question [P2]: Is the exit-retry LTP-callback registration (_ltp_callback_registered, OP L3407-3409) protected against a concurrent registration, and what lock covers the exit-retry map?
+
+
+======================================================================================================================
+3. TABLE L2 — A10 "POINTER TO A11" ITEMS ON NO A11 OWNER ROW (9)
+======================================================================================================================
+Basis: D-49 ("A11 pointers, explained": the owner rows stay as approved; the code is exit work that D-48 B2 and Q1 give
+to A11) for L2-01 to L2-07; A10 AUDIT section 8.2.3 dispositions for L2-08 and L2-09 (see M5). Each item stays with its
+owner topic, ID, classification, status and treatment; A11 examines its own side.
+
+L2-01  A05 IN-07 (D-49) — The exit-retry path tests `get_by_symbol(...)` for `None`, which the cache never returns: its "not in cache" branch cannot run, and a queued retry for a missing symbol m…
+   Original owner (AUDIT Owner text): A10 (the consumer's code and its classification); A05 (the cache's contract, which the record finds kept).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A05 treatment group TG12 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L1900 (record), Owner L1910; AFR L1022; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: What does the exit-retry path do for a symbol missing from the instrument cache (its 'is None' test of get_by_symbol)?
+
+L2-02  A04 PR-10 (D-49) — `broker_net_qty` nets every row of a symbol across products (and, having no exchange, across exchanges), while each caller exits under one product's intent; the recorded…
+   Original owner (AUDIT Owner text): A04 (the helper's symbol-net contract); A13 (the kill switch's flatten and retry decisions; boundary); A10 (the emergency exit; boundary).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4473 (record), Owner L4483; AFR L872; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: How does the emergency exit decide the quantity to flatten (broker_net_qty nets across products), and what does that give for a symbol with rows in more than one product?
+
+L2-03  A04 PR-11 (D-49) — The helpers discard a failed positions read without any record, and their fallback result cannot be told from a broker-confirmed one; the reader they replaced logged the…
+   Original owner (AUDIT Owner text): A04 (the helpers; the adapter's unlogged failure classes are parts RD and RL); A13 and A10 (the callers' logs; boundary).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4487 (record), Owner L4497; AFR L873; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: What does the emergency exit do when the positions read fails or returns the helper's fallback result?
+
+L2-04  A04 CG-02 (D-49) — Quantity and price are documented as "must be > 0" but never checked: a zero is costed as zero, a negative as negative charges, a missing value raises an undocumented ex…
+   Original owner (AUDIT Owner text): A04 (the calculator's contract); A10 (the normal exit path's 0.0 default and the gross P&L against it).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4742 (record), Owner L4752; AFR L879; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: In _handle_exit_fill and close_trade, which entry price is used when entry_actual_price is missing (the 'or 0.0' at OP L2323; the skipped ceiling at OM L588-593), and what P&L and charges result?
+
+L2-05  A04 CG-05 (D-49) — Every round trip is costed as a BUY at the entry and a SELL at the exit, so for a SHORT trade the sell-side STT and the buy-side stamp duty fall on the opposite legs
+   Original owner (AUDIT Owner text): A04 (the round-trip contract); A10 and A12 (callers that pass SHORT trades without a direction).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4784 (record), Owner L4794; AFR L882; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: Does the exit-fill cost call pass the trade's direction (OP L2347-2352), and how is a SHORT trade costed?
+
+L2-06  A04 CG-07 (D-49) — The fail-open zero: a costing failure books `charges = 0.0` and a gross `pnl_delta`, as E4's wrapper intends, but against the fund manager's NET-contract text, and the s…
+   Original owner (AUDIT Owner text): A04 (the wrapper and its contract); A10 (the normal path's branch); A09 (the NET contract's readers).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4812 (record), Owner L4822; AFR L884; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: What does the exit-fill path store when costing fails (charges 0.0, gross P&L), and is the failure marked?
+
+L2-07  A09 FL-27 (D-49) — `release_used`'s release and P&L arithmetic (L1264 to L1326, L1376 to L1401); the A09 sides of A04 CG-07 and CG-15
+   Original owner (AUDIT Owner text): MATCH (A09 sides; CG-07 and CG-15 keep their records) for the arithmetic against the code's texts; whether the NET contract was adopted is IC-524, counted as an ISSUE part in FL-09 (viii); owner A09; the cost wording against FM17…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A09_AUDIT_2026-12-06.md L2625 (MATCH table row); not in AFR (MATCH); A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: Where and with which amounts does the exit path call release_used, and what happens on failure (A09 owns the release semantics)?
+
+L2-08  A05 LF-13 (A10 AUDIT pointer) — The callback registry's identity tests cannot match a bound method, so LF5's "register is no-op if already registered" fails for bound methods and a bound method cannot…
+   Original owner (AUDIT Owner text): A05.
+   Classification: ISSUE; INTERPRETATION; FACT; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG3 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L595 (record), Owner L605; AFR L971; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: The exit-retry path registers a bound method (_on_ltp_tick_for_retry) as a LiveFeed callback (OP L3407-3409): can it be registered twice, and can it be removed?
+
+L2-09  A05 LF-17 (A10 AUDIT pointer) — The "deliberately dormant" tick-feed decision against a live code path that can subscribe a token; the tripwire that "ENFORCES" the decision only counts calls and report…
+   Original owner (AUDIT Owner text): A05 (the feed); A10 (the subscribing caller); A15 (the census).
+   Classification: ISSUE; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A05 treatment group TG8 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L651 (record), Owner L661; AFR L975; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: Under which conditions does _add_to_exit_retry subscribe a token to the live feed (OP L3404), and is that path reachable on the committed wiring?
+
+======================================================================================================================
+4. TABLE L3 — THE PROTECTIVE AND EXIT WORKFLOW INSIDE A10-OWNED FILES (functional handoff; files stay A10's)
+======================================================================================================================
+Basis: D-49 Q1 (b) ("protective order construction, broker acceptance or rejection, verification, retry, replacement,
+modification and protection-failure handling belong to A11"), D-48 B2 ("exit-related work found there is mapped and handed
+to A11"), A10 STUDY 5.8 and 6.1, A10 RTR 4.4, A10 evidence P5-S001 to P5-S013 (the P5-S009 pointer table, corrected at
+check). Abbreviations: OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py;
+CO orders/order_protocol_co.py; LIM orders/order_protocol_limit.py. Line ranges are at the baseline and were re-read by
+Claude on 11-Dec-2026 (static; nothing run). "New" marks a row that A10's pointer table does not list.
+
+Row    Code (lines)                                                         A10 source            Part
+FH-01  Receiving side of the six protective calls: OP:1882/1890 (partial-   P5-S001 to P5-S005    P1
+       terminated handler), OP:2072/2080 (status-change fallback),
+       OP:2157/2165 (_handle_entry_fill); arguments trade_id, fill_entry,
+       qty_filled, avg_fill_price, reason; return values unread
+FH-02  Fill dispatcher split OP:1767-1786 (non-ENTRY legs to                P5-S006               P4
+       _handle_exit_fill)
+FH-03  New: the exit-leg branches of A10's handlers: a partially            A10 STUDY 5.3, 5.2    P4
+       terminated SL/TGT/EOD leg is logged and skipped (OP:1817-1830);      (entry side only)
+       a CANCELLED/REJECTED/FAILED/EXPIRED exit leg is logged and skipped
+       (OP:1948-1959; docstring OP:1931-1933)
+FH-04  New: OM._on_order_status_changed (OM:148-171) as it applies to       A10 STUDY 5.5         P4 (studied:
+       exit-leg orders rows (A10 studied it for the entry lifecycle)        (entry side only)     exit legs,
+                                                                                                  D-52 D1)
+FH-05  Manager registrations after the handoff in _handle_entry_fill:       P5-S004               P1, P3
+       BreakevenManager OP:2172-2199; SmartTgtManager OP:2201-2240
+FH-06  OP._place_limit_triple_exits OP:2825-3126                            P5-S009               P1
+FH-07  OP._place_co_tgt_exit OP:3128-3328                                   P5-S009               P1
+FH-08  FEE.place_deferred_exits FEE:121-211 (DELIVERY branch FEE:151-177    P5-S007, P5-S009      P1; P5 (DELIVERY)
+       to cnc_gtt.place_for_fill; its comment FEE:146-150)
+FH-09  CO.place_exits CO:169-255 (with CO._exit_side CO:61-62)              P5-S009               P1
+FH-10  LIM.place_exits LIM:270-525 (with nested _partial_sl_only LIM:433;   P5-S009               P1
+       LIM._exit_side LIM:135-137)
+FH-11  LIM.ExitLegsResult LIM:73-109; TgtOnlyResult LIM:112-128             P5-S009               P1; P2
+FH-12  LIM._circuit_limits LIM:252-268 (callers LIM:319, 557)               P5-S009               P1; P2
+FH-13  OP._persist_sl_only_protected OP:2554-2658                           P5-S009               P1
+FH-14  OP._verify_exits_placed OP:4213-4385 (callers OP:3120, 3322, 3763)   P5-S009               P1; P2
+FH-15  OP._exit_price_mismatch OP:4182-4193; OP._explained_by_clamp         P5-S009               P1
+       OP:4195-4211
+FH-16  OM.record_exits_verification OM:272-287                              P5-S009               P1
+FH-17  OP._cancel_broker_orders OP:4576-4635, its seven exit-side calls:    P5-S011, P2-S079      P1; P2
+       OP:2608, 3038, 3267 (P1 functions) and OP:2753, 2776, 3698, 3856
+       (P2 functions); the entry-side call OP:4442 stays A10's
+FH-18  OP.retry_tgt_for_trade OP:2660-2823                                  P5-S008, P5-S009      P2
+FH-19  FEE.place_deferred_tgt_only FEE:213-236                              P5-S009               P2
+FH-20  LIM.place_tgt_only LIM:527-622                                       P5-S009               P2
+FH-21  OP._ExitRetryParams OP:453-472 and the exit-retry state: map and     P5-S009, P5-S012      P2
+       lock OP:650-651, _live_feed and _ltp_callback_registered
+       OP:652-653, _EXIT_RETRY_TTL_SEC OP:450
+FH-22  OP._add_to_exit_retry OP:3361-3429                                   P5-S009               P2
+FH-23  OP._on_ltp_tick_for_retry OP:3431-3489                               P5-S009               P2
+FH-24  OP._retry_limit_triple_exits OP:3491-3778                            P5-S009               P2
+FH-25  OP._is_ltp_validation_error OP:3330-3359                             P5-S009               P2
+FH-26  OP._fire_hard_kill_for_unprotected_position OP:3780-3815 (13         P5-S009               P2 (call and
+       callers); the kill switch itself is A13's                                                  consequence only)
+FH-27  OP._mark_trade_exiting OP:3817-3829                                  P5-S009               P2
+FH-28  OP._cancel_trade_resting_exits OP:3831-3858                          P5-S009               P2
+FH-29  OP._emergency_market_exit OP:3860-4024, with OP._fetch_ltp           P5-S009               P2
+       OP:4036-4064 and OP._tick_for OP:4026-4034 at its calls OP:3901-3902
+FH-30  OP._handle_exit_fill OP:2275-2528                                    P5-S009               P4
+FH-31  OP._format_exit_alert OP:2243-2273                                   P5-S009               P4
+FH-32  OP._cancel_oco_siblings OP:4468-4566 (with OP._resolve_adapter       P5-S009               P4
+       OP:4568-4574 at OP:4501)
+FH-33  OM.close_trade OM:508-707 (only non-test caller OP:2370)             P5-S009               P4
+FH-34  OP._finalize_cnc_gtt OP:2530-2552                                    P5-S009               P5
+FH-35  OrderPlacer maps and settings used by the exit paths:                P5-S012               where used
+       _LEG_TO_EXIT_REASON OP:415-419, _PROTOCOL_TO_PRODUCT OP:425-428,                           (P1, P2, P4)
+       _TERMINAL_ORDER_STATUSES OP:435-437, smart_tgt_manager and config,
+       breakeven_manager, emergency_exit_buffer_pct
+FH-36  The carve-out calls, CITED ONLY from A10 STUDY 5.9 and A10 AL-20     P5-S013; D-49         P1 (LIM:324, 346;
+       (not re-studied; A09's formulas not re-audited): clamp_exit_into_    carve-out (ii)        OP:2872, 3166);
+       band LIM:324, 346, 560; calc_tgt_price OP:2872, 3166, 3565, 2715;                          P2 (LIM:560;
+       _resolve_fill_rr OP:4153-4178 at OP:2720, 2877, 3171, 3570                                 OP:3565, 2715)
+FH-37  OP.rehydrate_fill_map OP:773-839 (A10's): its SL, TGT and EOD rows   A10 STUDY 8.2         P7 (cited)
+       are the restart source of exit-leg events
+FH-38  New (Revision 1), CITED ONLY: the entry-path branches that touch the P2-S060, P2-S063,     P1 (cited, all of
+       SL and TGT legs, studied by A10 as entry-side work; A11 points to    P2-S064 (place);      it; A3, B5);
+       them and does not study them again. OP.place OP:1563-1731 (fill-map  P2-S086 (persist);    P3 (cited,
+       and order-monitor registration; its SL and TGT blocks OP:1623-1650   P2-S008, P2-S030,     CO:123-133: the SL
+       and OP:1652-1675 run only when the protocol returns their ids, and   P2-S042 (returns);    that SmartTgtManager
+       both protocols return them empty at the baseline);                   P2-S027, P2-S032      ._modify_co_sl
+       OP._persist_entry_orders OP:4677-4701 (the SL and TGT order rows,    (CO entry call)       modifies; C9)
+       "normally empty here; kept for safety"); LIM.execute LIM:239-248 and
+       CO.execute CO:156-165 (the EntryResult returned with empty SL and
+       TGT ids, deferred to place_exits); CO.execute CO:123-133 (the CO
+       entry call with its built-in SL bracket, trigger_price=sl_price)
+
+Size (FACT, line counts at the baseline): FH-06 to FH-34 cover about 3,000 lines in A10-owned files (OP about 2,150,
+LIM about 430, OM about 220, FEE about 115, CO about 90). The nine A11 index files total 4,886 lines.
+FH-36 to FH-38 are cited only and are not in that count.
+
+======================================================================================================================
+5. TABLE L4 — OPEN ISSUES REGISTER ENTRIES NAMING A11 (they stay with their topics; nothing is re-asked)
+======================================================================================================================
+Each entry keeps its ID, owner, history answer, treatment and status. Naming A11 transfers nothing (the A10 rule, A10 RTR
+15.1, applied in the same way). "Related" marks whether the entry's record is in L1 or only in the M1 list (section 6).
+
+(a) Owner field names A11 (25)
+
+A03-03 (OIR L766) — H-05 (STUDY question 8, the GTT part): "At most one ACTIVE GTT row per open trade"
+      Related: H-05 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: A11 (the GTT flows, and whether the fresh-placement path can create a second ACTIVE row); A03 (the DDL).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-17 (OIR L976) — H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schema comments
+      Related: H-06, H-07, H-08, H-10 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: H-06: A12 (writer and meaning); A15 (dashboard mapping); A03 (comment and no CHECK); H-07: A12; A03 (comment, no CHECK); part Q (replacement); H-08: …
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-22 (OIR L1051) — P-01 (STUDY question 9, part 2): The completion record when the first write failed
+      Related: P-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`Shad…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-30 (OIR L1171) — R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check the current status
+      Related: R-02 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: R-02: A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-31 (OIR L1186) — R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not protect a filled order
+      Related: R-03 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: R-03: A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-33 (OIR L1216) — P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The executed, settled and open trade sets
+      Related: P-17, P-19, P-16, P-24, P-36 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-17: A03; A09; P-19: A03; A09; P-16: A03; A09; P-24: A03; A09; P-36: A03; A10, A11.
+      Status: History: OPEN QUESTION for (b), for (c) and for (d) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in th…
+
+A03-34 (OIR L1231) — P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finished, and which as still open
+      Related: P-06, R-09 (related record R-list), P-36 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-06: A03 (the SQL sets); A12 (EOD and MIS cancel flows); A04 and A10 (order monitor and placer, the stored vocabulary); R-09: A12, A11, A13, A10 (th…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-36 (OIR L1261) — H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table
+      Related: H-16, Q-22 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: H-16: A07 and A05 (wiring); part Q (the uncalled methods, point 49); A03 (table); Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation reade…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-37 (OIR L1276) — Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing calls
+      Related: Q-22 (related record R-list), P-21
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader); P-21: A03.
+      Status: History: OPEN QUESTION for (a) and for (b) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-ba…
+
+A03-38 (OIR L1291) — Q-04 (STUDY question 18): Slippage-recording failures that leave no trace
+      Related: Q-04 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-04: A03 (the store method); A11 (the recorder's use of the result).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-17 (OIR L1787) — OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS auto-square-off only, or every MARKET order
+      Related: OA-16 (related record R-list), OA-15
+      Owner field: Rama answers; Claude records. Topic: A04 (the chokepoint's default; the call); A10, A11, A12, A13 (each caller's order type and fallback); A17 (the installed packages).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-19 (OIR L1817) — RD-07 (STUDY question 15): Non-final broker statuses and the open-order list
+      Related: RD-07 (related record R-list)
+      Owner field: Rama answers; Claude records. Topic: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions.
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-20 (OIR L1832) — RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape
+      Related: RD-05 (related record R-list), RD-06
+      Owner field: Rama answers; Claude records. Topic: A04 (part RD); A01, A09, A11, A12, A13 and part PR for the consumers' decisions.
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-26 (OIR L1922) — OA-22 (STUDY question 34): Trailing a cover order's stop through the smart target manager in Live
+      Related: OA-22 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: A04 (the methods); A10 (cover-order activation; question 28); A11 (the trail).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A05-02 (OIR L2179) — IN-09, part a (STUDY question 26): One rule for a symbol missing from the instrument cache
+      Related: IN-09 (related record R-list)
+      Owner field: Rama answers; Claude records. Topic: A05 (the cache contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 15-Nov-2026). Treatment: AGREED in part (15-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A05-12 (OIR L2329) — LF-12 (STUDY question 4, part a): LTP mode only
+      Related: LF-12 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-13 (OIR L2344) — LF-12 (STUDY question 4, part b): Which time a tick belongs to
+      Related: LF-12 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-14 (OIR L2359) — LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to come from
+      Related: LF-12 (A11 owner row), CA-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-20 (OIR L2449) — CA-01 (STUDY question 9): A live candle's volume
+      Related: CA-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-01: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-21 (OIR L2464) — CA-05 (STUDY question 10, limits part): How long synthetic candles continue
+      Related: CA-05 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-05: A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-22 (OIR L2479) — CA-11 (STUDY question 11, gap-filling part): The minutes lost during a reconnect
+      Related: CA-11 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-11: A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-55 (OIR L2944) — XC-06 (STUDY question 39, part a): The shadow engine in the Live system
+      Related: XC-06 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: XC-06: A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candl…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A06-08 (OIR L3120) — STUDY section 17, point 1: The A06-to-A07 hand-over line
+      Related: —
+      Owner field: Rama decides; Claude records. Topic: A06 and A07 (the boundary). The calls before the screening call keep their owners: A07 (the strategy-control logic of `strategy_will_trade(...)`), A01 (the strate…
+      Status: Decision: AGREED (20-Nov-2026, D-38: reading (b); Rama had answered OPEN on 19-Nov-2026). New-system input: AGREED in part (19-Nov-2026: ChatGPT's suggestion, accepted b…
+
+A08-22 (OIR L4617) — RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up or anywhere in the upper 60 %
+      Related: RT-02 (A11 owner row), Q-18
+      Owner field: Rama answers; Claude records. Topic: A08 (`sr_detector/retest_confirm.py`); A11's reuse at the interface only.
+      Status: History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026). Not a V2 design decision.
+
+A08-31 (OIR L4752) — XW-18 and FC-11, A08-Q-25 (FC-R1 merged): the structure exit on its own, and positions open at a restart
+      Related: XW-18 (A11 owner row), FC-11 (A11 owner row), Q-25
+      Owner field: Rama answers; Claude records. Topic: A08 (part XW's question, with part FC's FC-R1); A11's structure exit at the interface only.
+      Status: History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026, both parts). Not a V2 design decision.
+
+(b) Other fields mention A11 (4)
+
+A09-10 (OIR L5052) — "A11: The per-strategy count after a top-up (FL-03)". FALSE MATCH: "A11" is the item label of
+      ChatGPT's guide of 07-Dec-2026 ("ChatGPT's wording in its guide of 07-Dec-2026, item A11"), not topic A11. Not an
+      A11 handoff. Reported so that the count is reproducible.
+A10-34 (OIR L6452) — AL-03, a refused cancel of a partly filled entry leaves the trade waiting, unprotected. Resolution
+      text: the accepted consideration leaves "the mechanics left to A11, A12, A13 and Phase 2". Reference only (AL-03 is
+      not on A10's A11 row); the consideration is a Phase 2 input, not an A11 requirement.
+A10-37 (OIR L6497) — AL-08 (in L1), a missing fill price can be used as 0.0. Evidence text cites A04 CG-02 as "an A11
+      pointer under D-49" (L2-04). Reference only.
+A10-40 (OIR L6542) — AL-09 (in L1), an old description promises a retry and a soft kill that do not happen. Evidence
+      text: "whether the protective methods retry is A11's (pointer)". Reference only.
+
+======================================================================================================================
+6. RECONCILIATION — MISMATCHES REPORTED, NOT RESOLVED
+======================================================================================================================
+M1  54 AUDIT records whose own Owner text names A11 but which no approved owner row hands to A11 (and which are not D-49
+    or A10 pointer items). Examples: A03 R-09 "A12, A11, A13, A10 (the sets)"; A04 RD-07 "A11, A12 and part MO for the
+    callers' decisions"; A10 AL-10 (one of A10's five UNKNOWN items) "A04, A09, A11 for their sides"; A02 K-59 (the
+    tgt_retry configuration block, MATCH) "A11". The first scan (Owner-headed columns only) found 43; widening it to
+    MATCH-table cells headed "Result; owner; ..." found 11 more (A07 XS-19; A08 FC-24, XW-12, XW-15, XW-22; A09 PD-19,
+    XC-10; A10 AS-28, AX-04, AX-07, AX-10). Precedent: D-42 for A08 (16 Owner-field records: "A08 examines its own side
+    of each"; 43 records that touch A08 code without naming A08: "listed with pointers"). The full list is in
+    section 7. Decision for Rama: point D3 of the checkpoint file.
+M2  6 AFR rows that name A11 in a cell other than an owner field and are on no A11 owner row: A04 CL-10 (main.py L3034
+    gives the adapter's private _resolve_tick to CncGttPlacer, "A11"); A04 OA-07 (a broker 429 on "an exit placed by A11
+    to A13" is raised once to its caller); A05 CA-10 ("A11 managers stopped early", main.py L1739, L1753); A05 HA-03
+    (whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18)"); A08 FC-16 (the structure
+    exit reads both zone sides, "A11's"); A09 PD-03 (round_to_tick callers in three A11 files). Proposed: list with
+    pointers (the D-42 (2) form), no extra fieldwork unless a part is silent (point D3).
+M3  8 of the 25 OIR entries in L4 (a) rest on M1 records, not on L1 items: A03-33 (P-36), A03-34 (R-09, P-36), A03-36
+    (Q-22), A03-37 (Q-22), A04-17 (OA-16), A04-19 (RD-07), A04-20 (RD-05), A05-02 (IN-09). They stay with their topics
+    in every option; under D3 option (a) A11 examines its side of the underlying records.
+M4  14 L1 items whose own AUDIT Owner text does not name A11, although the owner row does: A01 C14; A04 MO-16, OA-12,
+    OA-25, RD-01; A05 FB-01, FB-02, FB-07; A06 PQ-12, PQ-13; A08 FC-06; A09 PD-02; A10 AL-20, AS-09. In each, the A11
+    side is stated in the topic's handoff rows (for example A04 L2481: "the structure exit manager's pre-snapped trail
+    (OA-12)"). Informational: as in D-48 for A10, the approved owner rows govern.
+M5  A05 LF-13 and LF-17 (L2-08, L2-09): A10 AUDIT 8.2.3 disposes them as "pointer to A11", but neither A05's A11 owner
+    row nor D-49's eleven names them. Proposed: examine them as A11 handoffs (the code is the exit-retry path, A11's under
+    D-49 Q1 (b)), without changing A05's or A10's records (point D2).
+M6  No mismatch found in these checks:
+    - A07: no A11 owner row, and no A07 record's Owner text names A11 except XS-19's MATCH cell (in M1).
+    - The A10 AX handoff row's "the thirteen pointer items and A04 CG-12 (section 8.2.3)" (A10 AUDIT L2115) agrees with
+      section 2.4: 14 "pointer to A11" dispositions in part AX (13 plus CG-12) and one, A04 CG-02, in part AL (section
+      7.2.3), 15 in all; A10 RTR 4.4 says the same ("ten of the eleven ... in part AX and A04 CG-02 in part AL").
+    - Each RTR's A11 owner row equals the A11 row of its AUDIT's consolidated handoff section.
+    - Every L1 item was found in its owner's AUDIT (83 in the AFR; 17 as MATCH-table rows).
+    - Direction section 5's three receiving-side groups are covered: all protective-leg placement (L3); the eleven D-49
+      items (four in L1, seven in L2); A10 AUDIT section 10 and A10 RTR 15.2 (the ten A10 items in L1).
+
+======================================================================================================================
+7. THE M1 RECORDS (54) — Owner text names A11; on no A11 owner row
+======================================================================================================================
+(a) ISSUE or UNKNOWN records (16)
+
+R-01  A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
+      The `*_pct` unit convention differs inside the schema
+      Owner text: A02 (schema and files); consumers A06, A10, A11.
+
+R-02  A03 H-03 [record L756; AFR L385] ISSUE; FACT; INTERPRETATION | AGREED
+      "All FK relationships are explicit" against identifier columns without a FOREIGN KEY
+      Owner text: A03; A09 (`fm_ledger` meaning), A11 (slippage tables), A20 (pre-flight tables).
+
+R-03  A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
+      The terminal-state trigger covers status UPDATEs only, while its comment claims every writer
+      Owner text: A03; A10, A11, A12 (the transitions).
+
+R-04  A03 Q-22 [record L2183; AFR L456] ISSUE; FACT | AGREED
+      Eight methods without a non-test caller, two of them with docstrings that describe a wiring that does not exist
+      Owner text: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader).
+
+R-05  A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      OrderManager is documented as the owner of all `trades` and `orders` INSERT and UPDATE SQL, while six other runtime modules issue their own, one of t…
+      Owner text: A10 (OrderManager and the order placer); A11, A12, A13 (their raw writers); A03 (storage).
+
+R-06  A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
+      Order and trade status sets are copied as literals in the runtime raw SQL and differ between sites
+      Owner text: A12, A11, A13, A10 (the sets); A03 (the stored vocabulary).
+
+R-07  A03 R-14 [record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without ORDER BY
+      Owner text: A10 (multiplicity); A13, A11.
+
+R-08  A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      No broker-adapter interface: the design's abstract `BrokerBase` was never built, and the callers are bound to the Zerodha adapter
+      Owner text: A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12, A13; A01 for `main.py`).
+
+R-09  A04 OA-16 [record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED
+      The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without it…
+      Owner text: A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback).
+
+R-10  A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+      `get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no ord…
+      Owner text: A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary).
+
+R-11  A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      `get_open_orders` keeps `OPEN` and `TRIGGER PENDING` only, while its own docstring and its callers use it as the list of orders that still exist
+      Owner text: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions (boundary).
+
+R-12  A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      Status vocabularies and sets across files: three vocabularies, four "broker open" sets with three memberships, differing terminal and "still open" se…
+      Owner text: A04 (the monitor's, the state machine's and the adapter's sets; the mapping); A10, A11, A12, A13, A20 (their sets, boundary); A03 (the stored vocabulary).
+
+R-13  A05 CA-14 [record L1038; AFR L992] ISSUE; FACT; HISTORICAL | AGREED
+      Documents and comments about the candle store that do not describe the code: LF11 to LF14, the "always 0" comments, the module's "Single source of tr…
+      Owner text: A05; A15 (the registry's references); A02 and A11 (their comments).
+
+R-14  A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: whether one rule was intended for a symbol missing from the cache; the consumers handle a miss in five different ways and the cache raises n…
+      Owner text: A05 (the contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
+
+R-15  A09 PD-04 [record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISS | OPEN QUESTION
+      `calc_sl_limit_price`'s "Always > 0 for a positive trigger" fails for a SELL trigger below about 0.0503 at the default offset and tick; its "Raises"…
+      Owner text: A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface.
+
+R-16  A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: the runtime of the fill lifecycle: partial fills, cancels by each B1 route and their failures, rejections, fills, events dropped for want of…
+      Owner text: A10 (its handlers' runtime); A04, A09, A11 for their sides.
+
+(b) MATCH records (38)
+
+R-17  A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
+      7 Construction
+      Owner text: A01 (call site); A05, A11
+
+R-18  A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
+      7 Construction
+      Owner text: A01 (call site); A04, A10, A11, A12
+
+R-19  A02 K-42 [table L2309; not in AFR] MATCH (AUDIT table; not in AFR)
+      `delivery_enabled` (L155; 1)
+      Owner text: A04, A09, A11
+
+R-20  A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
+      `capital` (L196; 13)
+      Owner text: A09, A10, A11, A13
+
+R-21  A02 K-59 [table L2326; not in AFR] MATCH (AUDIT table; not in AFR)
+      `tgt_retry` (L486; 4)
+      Owner text: A11
+
+R-22  A02 K-60 [table L2327; not in AFR] MATCH (AUDIT table; not in AFR)
+      `shadow_tracker` (L492; 3)
+      Owner text: A11
+
+R-23  A02 K-66 [table L2333; not in AFR] MATCH (AUDIT table; not in AFR)
+      `structure_exit` (L633; 6)
+      Owner text: A11, A02
+
+R-24  A02 K-67 [table L2334; not in AFR] MATCH (AUDIT table; not in AFR)
+      `smart_tgt` (L641; 5)
+      Owner text: A10, A11
+
+R-25  A02 K-69 [table L2336; not in AFR] MATCH (AUDIT table; not in AFR)
+      `slippage_bands` (L712; 1)
+      Owner text: A10, A11, A15
+
+R-26  A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
+      `trades.status` and the terminal trigger
+      Owner text: A03; A10, A11, A12
+
+R-27  A03 H-47 [table L1075; not in AFR] MATCH (AUDIT table; not in AFR)
+      Status CHECKs of three newer tables
+      Owner text: A11, A08, A18; A03
+
+R-28  A03 P-36 [table L1792; not in AFR] MATCH (AUDIT table; not in AFR)
+      TGT retry reads and SL lookup
+      Owner text: A03; A10, A11
+
+R-29  A03 P-37 [table L1793; not in AFR] MATCH (AUDIT table; not in AFR)
+      TGT flag setters (contract part)
+      Owner text: A03; A11
+
+R-30  A03 Q-32 [table L2259; not in AFR] MATCH (AUDIT table; not in AFR)
+      Smart-target trail persistence and restart
+      Owner text: A11; A03
+
+R-31  A03 Q-33 [table L2260; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT row insert and reads
+      Owner text: A11; A03
+
+R-32  A03 Q-34 [table L2261; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT close gate
+      Owner text: A11; A03
+
+R-33  A03 Q-35 [table L2262; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT close financials
+      Owner text: A11; A03
+
+R-34  A03 Q-44 [table L2271; not in AFR] MATCH (AUDIT table; not in AFR)
+      Innings
+      Owner text: A11; A03
+
+R-35  A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
+      Trigger-abort handling at the raw `trades` status writers
+      Owner text: A10, A11, A12, A13
+
+R-36  A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
+      Runtime reads (trades, orders, ledger, kill state, shadow, slippage, GTT, EOD pre-alert)
+      Owner text: A06, A09, A10, A11, A12, A13
+
+R-37  A04 RD-29 [table L2881; not in AFR] MATCH (AUDIT table; not in AFR)
+      `get_trades`: translation of the day's fills
+      Owner text: A04 (A11, A12 callers)
+
+R-38  A04 RD-34 [table L2886; not in AFR] MATCH (AUDIT table; not in AFR)
+      `get_quote_raw`: the raw return contract
+      Owner text: A04 (A10, A11, A13 callers)
+
+R-39  A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
+      A11's call sites (smart target, CNC GTT placer and monitor, structure exit, slippage recorder)
+      Owner text: A11
+
+R-40  A04 CS-28 [table L3194; not in AFR] MATCH (AUDIT table; not in AFR)
+      Broker calls in the two A11 modules that no non-test code constructs (`orders/breakeven_manager.py`, `orders/sl_breach_monitor.py`)
+      Owner text: A11
+
+R-41  A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+      The backstop wiring of `round_trip_costs_or_zero` (E4) and the GTT close's "CNC"
+      Owner text: A04 (the wrapper); A12, A11 (the calls)
+
+R-42  A04 CG-27 [table L4967; not in AFR] MATCH (AUDIT table; not in AFR)
+      The tick helpers' behaviour on the Live paths (FIX-014, FIX-181)
+      Owner text: A04 (A11 for the smart-target guard)
+
+R-43  A05 CA-25 [table L1092; not in AFR] MATCH (AUDIT table; not in AFR)
+      The read API
+      Owner text: A05; A11 (the caller)
+
+R-44  A07 XS-19 [table L4305; not in AFR] MATCH (AUDIT table; not in AFR)
+      `order_protocol` and A07 (A04 OA-22's A07 side)
+      Owner text: MATCH (A07's side): A07 neither reads nor checks the field, and no source says it should; the placer's use is A04's and A10's (OA-22 not counted again). Owner A07 (the absence); A04, A10, A11 (OA-22's owners). INH A04 O…
+
+R-45  A08 FC-24 [table L1517; not in AFR] MATCH (AUDIT table; not in AFR)
+      The zone cache's store, its TTL test and its readers' fall-through
+      Owner text: MATCH (the store, the TTL test and the fall-through, as the docstrings state). Owner A08 (the cache); part RT and A11 (the readers, interface). The age's clock is FC-02; no eviction FC-03; the re-warm scan FC-04; the "P…
+
+R-46  A08 XW-12 [table L3272; not in AFR] MATCH (AUDIT table; not in AFR)
+      Units at the point of use (A02 K-21's A08 side)
+      Owner text: MATCH (A08 side): within the A08 keys each `_pct` is a percentage and each `_frac` and `_mult` a fraction or multiple, as the comments say; the comment that describes the strong-close fraction as a region ("the strong 6…
+
+R-47  A08 XW-15 [table L3275; not in AFR] MATCH (AUDIT table; not in AFR)
+      The switches, the structure-exit boot guard, the processor's arguments and the structure-exit block at the interface (A01 S-33 and A02 V-22 at A08's…
+      Owner text: MATCH: the switches, the guard and the structure-exit block behave as their comments state; at the committed values the guard and the structure-exit block do not run. A01 S-33, S-35 and A02 V-22 keep their records. Cite…
+
+R-48  A08 XW-22 [table L3282; not in AFR] MATCH (AUDIT table; not in AFR)
+      The consumer interfaces of A08 code as a whole: the importers, the consumers that receive A08 objects or values, and the readers of A08's tables, sta…
+      Owner text: MATCH at the interface: no consumer outside these lists was found, and each receives the A08 object or value that its call names; the consumers' internal logic is their owners' (D-41, P3). Owner the consumers' topics (A…
+
+R-49  A09 PD-19 [table L1156; not in AFR] MATCH (AUDIT table; not in AFR)
+      `calc_sl_price`, `calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)
+      Owner text: MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (the GTT helper's "Raises" is complete, unlike PD-04's and PD-05's). Owner A09; A10 and A11 (the callers, interface). The copies of t…
+
+R-50  A09 XC-10 [table L3807; not in AFR] MATCH (AUDIT table; not in AFR)
+      The three delivery switches `force_intraday_only` (SYSCFG L142, false), `trade_type` (L149, BOTH) and `delivery_enabled` (L155, true) at A09's side (…
+      Owner text: MATCH (A09 side of K-40 to K-42): the switches gate strategies and the broker boundary, as their comments state, and A09 code does not read them; K-05's ISSUE (the readers' predicates and defaults) has no A09 reader amo…
+
+R-51  A10 AS-28 [table L1419; not in AFR] MATCH (AUDIT table; not in AFR)
+      The entry row's product posture for an unknown product (A01 M-28's A10 side)
+      Owner text: MATCH (A10 side: no fallback, as HIGH #7 states); failure handling; owner A10 (the entry site); A01 (M-28 unchanged); A11 (the exit site's "MIS" fallback)
+
+R-52  A10 AX-04 [table L2095; not in AFR] MATCH (AUDIT table; not in AFR)
+      `smart_tgt.trigger_pct` and `step_pct` read without a fallback (OP L2230-L2231; the A10-AP-04 remainder)
+      Owner text: MATCH (the consumer side of the two keys). The `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…
+
+R-53  A10 AX-07 [table L2098; not in AFR] MATCH (AUDIT table; not in AFR)
+      The placer's `breakeven_manager` (A05 XC-06's A10 side)
+      Owner text: MATCH (A10 side of XC-06): the placer's reference stays `None`, as the later "expected-absent" texts and the manager's own comment state; the guard's second unreachable condition (`strategy_obj`, which `_FillEntry` cann…
+
+R-54  A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
+      Restart recovery, entry side (STUDY 8.2), beyond A10-AP-24 and A10-AP-27
+      Owner text: MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part A…
+
+======================================================================================================================
+8. A10 CLOSURE ITEMS RELEVANT TO A11 (references only; governed by A10's closure record)
+======================================================================================================================
+- A10's 41 OIR entries (A10-01 to A10-41), 5 UNKNOWN items (AE-15, AS-13, AS-14, AL-10, AX-03) and 41 accepted
+  considerations stay under A10. Nothing is reopened, re-asked or transferred; the considerations are not requirements.
+- A11-relevant interfaces among them: AL-10 (UNKNOWN; Owner "A04, A09, A11 for their sides": the runtime of partial
+  fills, cancels, rejections and duration; in M1); OIR A10-34, A10-37, A10-40 (L4 (b)); the L1 A10 items' OIR entries;
+  A10 AL-18's note that the protective work's duration is UNKNOWN (AL-10). The five UNKNOWN items stay UNKNOWN unless A11
+  evidence, inside A11's scope, establishes something; any such evidence is recorded at A11's side only.
+
+END OF LEDGER

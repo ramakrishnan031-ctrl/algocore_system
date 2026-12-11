@@ -1,0 +1,101 @@
+A11 ROUND 5 READINESS REPORT (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, 18:45 IST
+Responds to: A11_ROUND4_CHATGPT_REVIEW_PASS_2026-12-11.txt ("Prepare Round 5 readiness materials only: BRIEF_P5.md,
+BRIEF_P6.md and their launch prompts, plus a concise readiness report for review"; "Revise the inherited handoff
+ledger before P7 and the assembler") and Rama's instruction of 18:29 IST ("Please continue from where you left with
+Opus 5.5 with Extra or xhigh including helpers").
+
+1. OUTCOME
+The Round 5 package is ready for review. No helper has started. Round 5 (the P5 and P6 writers, runs 9 and 10 of 16)
+starts only after ChatGPT's PASS and Rama's explicit go. Nothing is committed; main is untouched.
+
+2. LEDGER REVISION 3 (done now, before P7 and the assembler, as asked)
+File: A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt
+(SHA-256 b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad).
+Full diff against Revision 2 (18 changed lines, nothing else):
+(1) Title: REVISION 3.
+(2) A Revision 3 note added to the header.
+(3) Row FH-11: TgtOnlyResult LIM:112-128 (was LIM:113-133), point M-1 of the Round 2 report. ALSO, NOT ASKED FOR:
+    ExitLegsResult LIM:73-109 (was LIM:74-109), because the same rule (a range starts at the decorator) puts its
+    @dataclass at L73. Verified at baseline 970aabf: L73 @dataclass(frozen=True), L74 class ExitLegsResult, L109 last
+    field gtt_id; L112 @dataclass(frozen=True), L113 class TgtOnlyResult, L126-128 the last field and its comment.
+    Please confirm or reject this extra change.
+(4) Row FH-04: part column "P4 (studied: exit legs, D-52 D1)" in place of "P4 (cited)", point M-2.
+(5) Status line: "Nothing committed; no earlier record changed. Rounds 1 to 4 used Revision 2." (the old line said no
+    helper had started, which is no longer true).
+Every L1, L2, M1, M2 and L4 entry, every other L3 row and every count are unchanged. In the helpers' tree, Revision 3
+is now the only ledger in inputs/; Revision 2 has moved to inputs/superseded/ beside Revision 1. The P1 to P4 drafts
+and checks are unchanged and keep their Revision 2 citations by item ID (the IDs did not change).
+
+3. BRIEF_P5.md (P5 CNC GTT PROTECTION; writer, run 9)
+SHA-256 bc06d723345d75df95d7ab3c603abc0bdc352e1176f0b05e31fdf7ab2845e77f; 153 lines.
+Scope (10 items): orders/cnc_gtt.py (CncGttResult and CncGttPlacer's 9 methods) and orders/cnc_gtt_monitor.py
+(CncGttMonitor's 23 methods), each with its baseline range; the main.py wiring (L3027-3036, L3039, L3109-3121); the
+reconciler's calls as A12 pointers (ORC L435-439, L669-689, L691-707); FH-08's DELIVERY branch (FEE L146-177) at
+every caller of place_deferred_exits (OP L2897, L3191, L3575); FH-34 (OP L2530-2552, called at L2952 and L3653);
+selection and reachability of the GTT route; reconciliation within A11's boundary; the A19 boundary
+(scripts/t2_cnc_gtt_realtest.py, what it calls only); tracking and restart; guards; questions F21-F25, B6/B8 (DELIVERY
+route), A3, C11, H29-H34.
+Allocation (from ledger Revision 3 and plan annex 3): 20 primary items (L1-016, 022, 023, 024, 025, 032, 034, 036,
+037, 039, 041, 042, 046, 050, 051, 052, 055, 084, 088, 089); added side L1-040; M1 records R-19, R-27, R-31, R-32,
+R-33, R-37, R-41, R-49, R-50 first, R-10 added side; M2 pointer A04 CL-10.
+Output: P5/A11_P5_CNC_GTT_PROTECTION_DRAFT.md, 14 sections.
+
+4. BRIEF_P6.md (P6 SLIPPAGE AND SHADOW RECORDS; writer, run 10)
+SHA-256 6c03d8aadac702cb50a0606d7d28cc67314cb0c5a6938aa9a45df66d66d16bb0; 150 lines.
+Scope (9 items): orders/slippage_recorder.py (14 functions and methods) and orders/shadow_tracker.py (17), each with
+its baseline range; the main.py wiring (L2945-2958, L2961, L2964-2971, L3093-3101); every publisher of OrderFilled,
+PositionClosed and EodSquareoffComplete that reaches these handlers, with thread and dispatch mode; decisions
+influenced (signals/signal_processor.py L1976-2008, called at L928, L2048, L2405; OP L247 and L989); reachability at the
+committed configuration (system_config.yaml shadow_tracker L492-506 and slippage_bands L712-718, with their
+config_loader models); writes and setters with predicates; tracking and restart; the A15 boundary
+(scripts/reconstruct_excursions.py and other readers as pointers only); questions G26, G28 (own writes), A3, C11,
+H29-H34.
+Allocation: 12 primary items (L1-017, 018, 019, 021, 027, 038, 048, 056, 057, 069, 070, 082); added sides L1-010 and
+L1-025; M1 records R-02, R-04, R-22, R-25, R-34, R-38 (P2 adds); no M2 pointer.
+Output: P6/A11_P6_SLIPPAGE_AND_SHADOW_RECORDS_DRAFT.md, 13 sections.
+
+5. COMMON POINTS IN BOTH BRIEFS
+- Same structure as BRIEF_P3/BRIEF_P4. The "Rules" section carries forward the Round 1 to 4 lessons: absence claims
+  searched in every form; exclusive claims list every writer, event subscribers included; conditional actions name
+  every guard; Python/SQLite semantics are INTERPRETATION; KNOWN DEFECT only with conditions (a)-(d) stated (C7c
+  precedent); threads; exceptions followed to the final handler; full paths at every mention and checked
+  cross-references; paper mode out of scope (Document 08, section 2).
+- Leads: the checked P1 to P4 drafts and their checks, by statement ID; the checks' corrections and MISSED items
+  apply; every fact must be proved again from the code.
+- Range differences from plan annex 1, by the decorator rule: CncGttResult L36 (annex L37); CncGttMonitor.
+  _reconstruct_from_broker_gtt L255 (annex L256); SlippageRecorder.build_trade_slippage_row L194 (annex L195); Inning
+  L64 (annex L65). All other ranges match the annex. Every def line was confirmed by grep at baseline 970aabf.
+- Owners named at call sites: A03 store, A04 adapter and cost calculator, A09 fund manager and price formulas, A12
+  reconciler, A13 kill switch, A14 notifier, A15 effect telemetry and dashboard readers, A19 test script.
+- Independence: neither brief gives Claude's findings on P5 or P6 code; the binding corrections record is not given.
+  One line in each brief says that P3-S033 and P4-S145 "carry reviewer corrections that are applied at assembly: do
+  not rely on their wording", without the corrections' content. Please confirm this line is acceptable; it can be
+  removed if you prefer.
+
+6. LAUNCH PROMPTS
+R5_PROMPT_P5.txt (SHA-256 f49e6016f9511ac0ca665bbb7a59f40a1bc2e4730bd80ed4bc3038a24b6c9885) and R5_PROMPT_P6.txt
+(SHA-256 79d1eb2c7b508e8735b0afd6b81c964dc05216c6343d440c37d057857f3ad5ee), built from the Round 3 writer prompts.
+Changes: "Round 5, run 9 (or 10) of 16"; the brief and ledger Revision 3 SHA-256 values pinned in the start log; the
+four checked drafts of Rounds 1 and 3 and their four checks allowed as leads (no other file in P1/ to P4/); the other
+Round 5 folder forbidden. Unchanged: read-only; nothing under /mnt/, a11_lead, the backup clone, a11_prep, /root or
+opening/; no WIP git history; no memory, web, connector or agent tools; stop and report if a backup cannot be verified.
+
+7. MODEL AND EFFORT
+Claude and both helpers: Opus 5.5 at xhigh (Rama, 18:29 IST). Two helpers in parallel, the limit.
+
+8. CHECKS DONE
+- Line widths: every line of both briefs is 120 characters or less.
+- Identifier scans (briefs, inputs, Claude's Round 5 folder): 0 findings.
+- Helpers' tree backed up: SAVED AND VERIFIED wip/a11-fieldwork @ 6bc58670 (18:41 IST).
+- algocore_system main = origin/main = 1c164c9, clean. Legacy clone 970aabf, clean, no writable file.
+- No new deviation in this step. Round 4's save-cadence deviation stays recorded as a deviation.
+
+9. NEXT (after ChatGPT's PASS and Rama's go)
+Launch the P5 and P6 writers; Claude checks their return (hashes, files written, scans); report to ChatGPT; then the
+Round 6 checker briefs.
+
+Files for ChatGPT: this report; BRIEF_P5.md; BRIEF_P6.md; A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt;
+R5_PROMPT_P5.txt; R5_PROMPT_P6.txt.
+ChatGPT's Sources: no change.

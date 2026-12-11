@@ -15,3 +15,4 @@
 12-Dec-2026 02:18 IST assembler EV-HO builder (tools/build_ho.py; first run: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4; 200 part entries placed, none missing) done
 12-Dec-2026 02:19 IST assembler handoffs done (EV-HO: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4 (a), each once, plus the 4 L4 (b) entries copied apart; 200 part entries placed; check rows found for every entry; D-52 D2/D3 quote verified against the register; ledger row C130 DONE)
 12-Dec-2026 02:23 IST assembler STUDY sections 3 to 5 (P1 to P3) done
+12-Dec-2026 02:25 IST assembler STUDY sections 6 to 8 (P4 to P6; BC-02 applied text placed at 6.8) done

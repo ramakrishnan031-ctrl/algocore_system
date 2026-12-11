@@ -10,7 +10,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P6-S101)
+STATUS: IN PROGRESS (continues at P6-S126)
 
 Every statement was opened at the cited lines of the legacy clone (commit 970aabf3). "Reference only" in a
 CORRECTED note means the fact stands and only a line reference is wrong. Leads (P1 to P4 drafts and checks) were not
@@ -118,6 +118,31 @@ needed to establish any verdict; every fact below is from the code.
 | P6-S098 | CONFIRMED | SR L106-110; core/events.py L291-296. |
 | P6-S099 | CONFIRMED | ST L172-191; core/state_store.py L1300-1308 (no status condition); the IN_PROGRESS row is written by `insert_eod_squareoff_log_start` (core/state_store.py L1348-1368, `'IN_PROGRESS'` at L1365) called at orders/eod_squareoff.py L363-367 (the draft's L360-378 starts in the comment above the try); ST's only innings store calls are L388, L517, L562 (grep). |
 | P6-S100 | CONFIRMED | git grep of `insert_inning`, `update_inning_close`, `UPDATE innings`, `INSERT INTO innings` in non-test code: only ST L388, L517, L562 and the store's own SQL (core/state_store.py L2810, L2856). |
+| P6-S101 | CONFIRMED | orders/eod_squareoff.py L459-497, L463-497 (UPDATE L465-475; fallback only in its `except`, L476-497), L512-527 (step 6); core/state_store.py L1370-1406 (`UPDATE ... WHERE fired_date = ?`, no rowcount read); ST L172-191. |
+| P6-S102 | CORRECTED | INTERPRETATION stands except the last "window" sentence. The no-row recovery fire at orders/eod_squareoff.py L1887 has no try (unlike the IN_PROGRESS branch, L1787-1816), `_fire`'s steps 2 to 4 are not wrapped (L380-432: `soft_kill`, `_cancel_pending_entries`, `_cancel_pending_exit_legs`, `_exit_open_positions`), and `post_wire_init` (L182-189) is called at main.py L3866 at the body level of `_main_locked`, whose caller only has `try/finally` (main.py L2187-2190). So a raise before step 6 on that route ends the start-up itself; no tracker runs in that process, and "cascades stay possible until the close" does not follow (Python semantics; what the process then does is A01's). The rest (L1819, L1822, L1825, L1887; main.py L3866 after the subscriptions) is right. |
+| P6-S103 | CONFIRMED | INTERPRETATION; core/events.py L262-266, L317-319, L347-351; git grep of `bus.shutdown(`, `event_bus.shutdown(`, `_bus.shutdown(` and `EventBus.shutdown` in non-test code: no match. |
+| P6-S104 | CORRECTED | INTERPRETATION; one ordering fact corrected: only the reconciler's synchronous `reconcile_once()` (main.py L3880) runs before the order monitor starts; the CNC GTT monitor's start-up reconcile runs inside `order_reconciler.start()` (orders/order_reconciler.py L435-439), which main.py calls at L3961, just after `order_monitor.start()` (L3960), still on the main thread. The rest (rows for start-up closures; "MANUAL" and "GTT_EXIT" carry no stop or target fill and start no inning) stands. |
+| P6-S105 | CONFIRMED | grep of SR (no match) and ST (L109 docstring, L405, L608) for `environ`, `getenv`, `yaml`, `config`, `open(`; core/config_loader.py L20, L1987-1988, L2441-2442, L2457-2516. |
+| P6-S106 | CONFIRMED | main.py L2945, L2956; core/config_loader.py L1139-1143, L1140, L2011; ST L131, L147, L213, L228, L273, L426; SYS L504. |
+| P6-S107 | CONFIRMED | main.py L2954; core/config_loader.py L1142, L1145-1150; ST L114, L129, L145, L403, L606; SYS L505. |
+| P6-S108 | CONFIRMED | main.py L2955; core/config_loader.py L1143; ST L130, L146, L397, L600; SYS L506. |
+| P6-S109 | CONFIRMED | main.py L3077, L3097; SR L104, L109, L79-80, L190, L228; OP L588, L680, L989; core/config_loader.py L2027-2029 (only occurrence in the loader). |
+| P6-S110 | CONFIRMED | main.py L2645, L2957; ST L132, L148, L730; SR L159, L138-139, L179-180; ST L671-676, L448. |
+| P6-S111 | CONFIRMED | grep of SR and ST for `slippage_control`, `entry_gate`, `slippage_bands`: no match (SR's own parameter is `price_bands`, L104, L109); main.py L3074-3076, L2513-2516 (`SlippageEngine(app_config.slippage, instrument_cache)` at L2515); core/config_loader.py L2445; SYS L648-708. |
+| P6-S112 | CONFIRMED | INTERPRETATION; SYS L695; OP L279-286. |
+| P6-S113 | CONFIRMED | main.py L2954; SYS L505; core/config_loader.py L1145-1150; ST L129; core/schema.sql L735-736, L738, L743-763, L761. |
+| P6-S114 | CONFIRMED | INTERPRETATION (SQLite semantics of UNIQUE); ST L403, L606. |
+| P6-S115 | CONFIRMED | main.py L2954-2956, L3077, L3097; SR L190, L228; ops_dashboard/backend/services/config_view.py L50, L266, L527-528; reports/daily_trade_review.py L1278; ops_dashboard/backend/services/slippage_analytics.py L82-91. The same config view also files the `shadow_tracker` section under "Execution" for display (config_view.py L45). |
+| P6-S116 | CONFIRMED | Summary of the threads in P6-S003 to P6-S083 as checked; the feed thread is "live-feed-consumer-restarted" after a restart (data/live_feed.py L648-651). |
+| P6-S117 | CONFIRMED | core/events.py L268-274, L290-298; git grep of `async_dispatch` in non-test `.py` files outside core/events.py: SR L113-114 only; every non-test bus `.subscribe(` call is at broker/zerodha_adapter.py L477, main.py L3847, L3858, orders/order_manager.py L144, OP L693, L697, L700, ST L194-195, SR L113-114 (data/live_feed.py L190, L352 and OP L3404 are feed subscriptions, not bus ones). |
+| P6-S118 | CONFIRMED | grep of SR: no `threading` or `Lock`; SR L106-110; grep of core/state_store.py: no `Lock(` (only `threading.local`, L192); core/state_store.py L215-225, L505-543, L107-113. |
+| P6-S119 | CONFIRMED | Every `with self._lock` in ST: L215, L252, L437, L447, L455, L526, L560 (grep); the store write at L562-571 is inside the `with` of L560; comments L261 and L555-559; `_close_inning` is never called with the lock held (L262-265 and L449 are outside their `with` blocks). |
+| P6-S120 | CONFIRMED | INTERPRETATION (SQLite busy-wait semantics); core/state_store.py L112 (`busy_timeout = 30000`), L2853; main.py L2964-2969; capital/fund_manager.py L354 (`RLock`), L1261, L1361 (no store transaction is open around the callback in `release_used`). |
+| P6-S121 | CONFIRMED | SR L283-284, L173-174, L298-299, L188-189, L151-152, L191-192; core/state_store.py L2554-2571; core/events.py L354-365. |
+| P6-S122 | CORRECTED | INTERPRETATION stands; the exclusive clause "this can occur only while the process exits" is corrected: `ThreadPoolExecutor.submit` also raises when no worker exists yet and the worker thread cannot be started (a `RuntimeError` from `Thread.start`, Python semantics), whenever the executor has no live worker. The rest (core/events.py L317-319 before L321-336; no `EventBus.shutdown` call; the monitor's `_poll_cycle` catch, broker/order_monitor.py L625-630) is right. |
+| P6-S123 | CORRECTED | Reference only: the EOD publisher's `except Exception: log_exception(...)` is orders/eod_squareoff.py L526-527 (not L525-526). The rest stands: ST L280-283, L304, L315-316, L405, L481-513, L387-394, L743-747, L429, L543-553, L561-579, L605, L235-249, L611-615, L608; OP L2481-2486; orders/order_reconciler.py L1416-1421; orders/cnc_gtt_monitor.py L602-603; data/live_feed.py L602-618; core/events.py L321-345. |
+| P6-S124 | CONFIRMED | INTERPRETATION; main.py L2965-2969 (no try); data/live_feed.py L602-618 (the feed's loop then goes on to its next callback). |
+| P6-S125 | CONFIRMED | SR L136-139, L177-180, L229-242; grep of SR for `tick`: no match. |
 
 ## B. MISSED items
 

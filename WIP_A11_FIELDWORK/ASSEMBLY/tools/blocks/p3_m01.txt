@@ -1,0 +1,15 @@
+- P3-M01 (H31, D16; restart and shutdown windows; INTERPRETATION on FACT): `stop()` clears `_tracked` but leaves
+  `_enabled` True (STM L222-223), and `unregister_trade` returns False for an untracked id before its DELETE (STM
+  L311-313, L316). In `_shutdown`, `smart_tgt.stop()` (main.py L1752-1755) runs before `order_reconciler.stop()`
+  (L1761-1764) and `order_monitor.stop()` (L1773-1776); an exit fill that OP's exit-fill handler processes in that
+  window (OP L2488-2515) copies the trail count but leaves the trade's `smart_tgt_state` row. At start-up the
+  fill-map rehydration (main.py L3955) and `order_monitor.start()` (L3960) come before `smart_tgt.start()` (L3976), so
+  an exit fill of a stored CO trade in that window also finds the trade untracked and leaves its row, which `start()`
+  then recovers with no status check (P3-S018). The draft names only the failed-DELETE route (P3-S018, P3-S025).
+  Reachable only for registered or recovered trades (P3-S012).
+  (added at check: P3 CHECK section B)
+  Resolution (Round 4 record, section 2, MISSED): UPHELD: STM.stop() clears _tracked (L222-223) and unregister_trade
+  returns False for an untracked id before its DELETE (L311-316). Shutdown stops smart_tgt (main.py L1753) before the
+  reconciler (L1762) and the monitor (L1774); start-up rehydrates and starts the monitor (L3952-3960) before
+  smart_tgt.start() (L3976). An exit fill in either window leaves the smart_tgt_state row, recovered later with no
+  status check. Reachable only with a registered or recovered trade (P3-S012). Adds to L1-026 and L1-031.

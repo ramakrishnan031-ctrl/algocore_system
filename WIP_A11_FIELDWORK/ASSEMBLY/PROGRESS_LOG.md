@@ -4,3 +4,4 @@
 12-Dec-2026 01:28 IST assembler EV-P1 corrections C001-C028 applied (in place; ledger statuses updated at the end of P1)
 12-Dec-2026 01:35 IST assembler EV-P1 done (164 draft statements carried, 31 corrected, 4 added at check, total 168; ledger rows C001-C038 DONE)
 12-Dec-2026 01:40 IST assembler EV-P2 done (210 draft statements carried, 17 corrected, 4 added at check, P2-M03 not adopted, total 214; ledger rows C039-C066 DONE)
+12-Dec-2026 01:43 IST assembler EV-P3 done (118 draft statements carried, 12 corrected incl. BC-01, 5 added at check, total 123; ledger rows C067-C087 DONE; notes N-01 to N-06)

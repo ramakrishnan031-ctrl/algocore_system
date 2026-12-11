@@ -1,0 +1,11 @@
+- P3-M03 (the next consumer of the stored trail; pointer to A12; FACT): the reconciler's check8 (orders/
+  order_reconciler.py L1032-1037, L4081-4158) reads every `smart_tgt_state` row (L4104), takes the CO ENTRY row's id
+  (L4123-4128) and compares the broker's open-order trigger with the row's `current_sl` at a 0.01 tolerance
+  (L4108-4137), logging CRITICAL "CO_SL_DRIFT_DETECTED" (L4139). The states in which the row lags memory and the broker
+  (P3-S040 persist failure, P3-S049 out-of-order success) and the missing row after eod_cleanup step 3 (P3-S029, not
+  compared) therefore meet that check. The draft cites check8 only as a read-only comparison (P3-S085, section 12.1)
+  and does not record it as the next consumer in the Document 08 chain. Its meaning is A12's.
+  (added at check: P3 CHECK section B)
+  Resolution (Round 4 record, section 2, MISSED): UPHELD: the reconciler's check8 reads every smart_tgt_state row and
+  compares current_sl with the broker trigger at 0.01 (orders/order_reconciler.py L4100-4140, "CO_SL_DRIFT_DETECTED"):
+  the stored trail's next reader. A12 pointer.

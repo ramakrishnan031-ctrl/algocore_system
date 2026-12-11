@@ -1,0 +1,27 @@
+Each note: what was found, where (file:line at the time of writing), and what the assembler did. Nothing here is
+decided by the assembler; every item is for Claude.
+
+- N-01 (placement of adopted MISSED items; BRIEF_ASSEMBLY rule 2 "where its check places it"). The checks give the
+  affected statements and questions but, except P3-M02 ("Section 8.5"), no section. Placed by subject: P1-M01 at the
+  end of EV-P1 section 1.1 (route (c)'s publishers); P1-M02 at the end of section 8.3 (errors); P1-M03 and P1-M04 at
+  the end of section 7.2 (configuration keys read). P2-M02 at the end of EV-P2 section 2.3 (FH-19); P2-M01 and P2-M04 at
+  the end of section 3.5 (FH-24); P2-M05 at the end of section 9.4 (errors). P3-M05 at the end of EV-P3 section 2.6
+  (reconnect); P3-M04 at the end of 8.1 (locks); P3-M01 at the end of 8.3 (restart); P3-M02 at the end of 8.5; P3-M03
+  at the end of 12.1 (pointer to A12).
+- N-02 (P1-M01, rate-limiter lines). The check's item gives broker/rate_limiter.py L235-244; the Round 2 record's
+  adoption line gives L236-244. At the baseline L235 is the "# FIX-060" comment line and L236 the `if` test. Carried:
+  the check's text, with the record's lines in the item's Resolution line (EV-P1 section 1.1, P1-M01). No conflict of
+  substance.
+- N-03 (P3-M02 and P3-S032). The Round 4 record says of S032 "Merged at assembly with MISSED P3-M02 (same point)" and
+  of P3-M02 "as S032"; BRIEF_ASSEMBLY rule 2 says nothing is merged and every adopted MISSED item is carried under its
+  own ID. Carried both: P3-S032 in corrected form and P3-M02 under its own ID in EV-P3 section 8.5, each pointing to
+  the other. If Claude reads "merged" as "one entry", P3-M02's block can be dropped to a pointer.
+- N-04 (line ranges where the E4 record and the check differ slightly). P2-S044: the check gives the cycle lock's
+  release as TRM L266-267, the Round 2 record L264-267 (try/finally); the record's lines are used. P3-S034: the check
+  gives the synthetic-candle lines as data/candle_store.py L284-287, the Round 4 record L281-287; the record's lines are
+  used, with a Resolution line. Both ranges contain the cited lines.
+- N-05 (P2-S139, exact wording). Claude's correction (Round 2 record, section 6) replaces "a CNC holding row" with "a
+  row of another product (for example a CNC row)". Applied literally, the sentence reads "(for example a row of another
+  product (for example a CNC row) and this trade's MIS row)": two "for example" in one parenthesis. Left as applied.
+- N-06 (P1-S024, P1-S143). Both CONFIRMED with notes; the Round 2 record (section 2) says "notes added as the checker
+  gives them". The notes are in the Check lines; a Resolution line says so. Statement text unchanged.

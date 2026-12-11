@@ -1,0 +1,10 @@
+- P3-M05 (H33, the reconnect boundary; INTERPRETATION on FACT): `smart_tgt.on_reconnect` runs inside the live feed's
+  `_on_reconnect` before its gap check (data/live_feed.py L413-414, then L416-424). The recompute's synchronous
+  modifies (two rate-limiter waits and a broker call per trade, P3-S038, P3-S045) delay the "feed gap > 10 min"
+  CRITICAL and its `on_critical_failure` call for that attempt, and an exception escaping the chain (P3-S047) leaves
+  `_on_reconnect` before L416, so that attempt's gap check does not run. The draft records the exception leaving
+  `_on_reconnect` (P3-S046, P3-S047) but not what it skips. The gap alert itself is A05's.
+  (added at check: P3 CHECK section B)
+  Resolution (Round 4 record, section 2, MISSED): UPHELD: smart_tgt.on_reconnect runs before the live feed's gap check
+  (data/live_feed.py L410-424); its synchronous modifies delay the gap CRITICAL, and an exception skips that attempt's
+  check. The gap alert is A05's.

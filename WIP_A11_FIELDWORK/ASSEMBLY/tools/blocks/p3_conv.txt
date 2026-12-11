@@ -1,0 +1,27 @@
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. All line numbers are at
+  the baseline.
+- **Abbreviations:** OP orders/order_placer.py; OM orders/order_manager.py; CO orders/order_protocol_co.py; STM
+  orders/smart_tgt_manager.py; BEM orders/breakeven_manager.py; SBM orders/sl_breach_monitor.py.
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
+  No statement in this file carries KNOWN DEFECT (provisional) (Round 4 record, section 6: none proposed or supported in
+  P3). Comments, docstrings and names are intent sources, not proof of behaviour.
+- **Fieldwork, not findings:** no finding classification (no ISSUE / MATCH), no V2 proposal, no recommendation. A10
+  records are leads only (A10 statements with their topic); ledger items are cited by ID.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P3 CHECK A): <VERDICT> —
+  <the check's note, verbatim>" (the check's verdicts include "CORRECTED (minor)", "CORRECTED (line)" and "CORRECTED
+  (interpretation)"). A corrected statement shows its final text, the marker line "(corrected at check: P3 CHECK A,
+  P3-Snnn)", "(corrected at E4: Round 4 record, <point>)" or "(binding correction BC-01, binding record Rev 1)", then the
+  Check line, then, where the record adds to, narrows or departs from the check, "Resolution (<record>, <section or
+  point>): <what it decided>", then "Draft wording:" with the writer's text quoted. A CONFIRMED statement shows the draft
+  text and its Check line. An item that the check found missing carries its check ID and "(added at check: P3 CHECK
+  section B)", then a "Resolution" line from the Round 4 record.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P3_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_DRAFT.md` (SHA-256
+  `0e70458c50677471b364ad0da80382cf5f90c96b59fd6d8e148a51917fac2fa4`), its check `A11_P3_CHECK.md` (SHA-256
+  `9e960214bc14bb2f2c357ee07b482347791e1db908dae9c2e2319d125f0f8f65`), Claude's
+  `A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt` (SHA-256
+  `d85b706ff08a482eb0a9c2b73e83a48a215f5b9a5cd0911aa324f303f38962d7`) and `A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md`
+  (SHA-256 `2856aca58a83752c3e344a0720fa5e2cf2ee408505110269d4af797ba75165d9`); the inherited-handoff ledger, Revision 2
+  as the writer used it (Revision 3 changes no P3 entry).

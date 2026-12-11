@@ -1,0 +1,8 @@
+- P3-M02 (C11, precision of the trail arithmetic; INTERPRETATION by float semantics): `_compute_target_sl` works in
+  binary floats with no tolerance and truncates with `int()` (STM L508, L518, L522, L526), so at an exact step
+  multiple the step count can be one short (entry 100.0, best 100.8: steps 0). Section 8.5 records the tick rounding
+  and the NaN / infinity cases but not this (see the P3-S032 correction).
+  (added at check: P3 CHECK section B)
+  Resolution (Round 4 record, section 2, S032 and MISSED): UPHELD "as S032"; the record merges it with the P3-S032
+  correction (same point). Carried here under its own ID (BRIEF_ASSEMBLY section 3, rule 2); the corrected text is at
+  P3-S032.

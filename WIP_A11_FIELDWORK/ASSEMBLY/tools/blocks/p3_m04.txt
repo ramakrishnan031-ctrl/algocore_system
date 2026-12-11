@@ -1,0 +1,6 @@
+- P3-M04 (H30; FACT): ST9 says the RLock "guards _tracked and _enabled" (STM L29), but `_enabled` is read without
+  `_lock` at L167, L254, L308, L340 and L363 and written under it only in `disable()` (L230-231), which has no caller.
+  Low materiality.
+  (added at check: P3 CHECK section B)
+  Resolution (Round 4 record, section 2, MISSED): UPHELD: ST9 says the RLock guards _enabled (STM L29); _enabled is read
+  unlocked (L167, L254, L308, L340, L363). Low materiality.

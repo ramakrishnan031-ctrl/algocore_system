@@ -86,27 +86,27 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C064 | R2 s.8; P2 CHECK C.3 (2); BRIEF_ASSEMBLY rule 11 | P2 ss.8, 10, 11 | E4 citation fix | "ledger Lnnn" (Revision 1 lines) -> item IDs or ledger sections | DONE — EV-P2 s.8.1 (FH-35), s.10 (FH-36), s.11 (every item, OIR entries A10-40, A03-33, A03-34; M2 pointer): ledger lines replaced by item IDs and ledger tables; s.11 preamble note |
 | C065 | R2 s.8; P2 CHECK C.3 (3) | R-49 (P2 s.11.3) | E4 text restored | owner text: the ledger's parenthesis restored in place of "(…)" | DONE — EV-P2 s.11.3, item R-49 (owner text restored) |
 | C066 | R2 s.8; ledger Rev 3 (1) | P2 s.2 intro (FH-11) | E4 range | TgtOnlyResult LIM L112-128 as Revision 3 gives it | DONE — EV-P2 s.2 intro (FH-11 LIM L112-128) and s.2.3 P2-S064 |
-| C067 | P3 CHECK A; R4 s.2 | P3-S007 | CORRECTED (minor) | manifest L63 is a file list | PENDING |
-| C068 | P3 CHECK A; R4 s.2 | P3-S008 | CORRECTED (minor) | manifest L78 is a file list | PENDING |
-| C069 | P3 CHECK A; R4 s.2 | P3-S014 | CORRECTED (line) | OP comment at L2221 | PENDING |
-| C070 | P3 CHECK A; R4 s.2 | P3-S016 | CORRECTED (minor) | the INFO text carries initial_sl, not qty | PENDING |
-| C071 | P3 CHECK A; R4 s.2 | P3-S032 | CORRECTED (minor) + E4 | float arithmetic and int() truncation; SL in [best - step x entry, best]; R4: same point as P3-M02 (cross-reference) | PENDING |
-| C072 | P3 CHECK A; R4 s.2 | P3-S034 | CORRECTED (minor) | the "reconnect recompute that found no candles" case cannot occur | PENDING |
-| C073 | P3 CHECK A; R4 s.2 | P3-S036 | CORRECTED (minor) | second post-rounding test is direction == "SHORT" | PENDING |
-| C074 | P3 CHECK A; R4 s.2 | P3-S046 | CORRECTED | gap minutes are in the history as synthetic flat candles | PENDING |
-| C075 | P3 CHECK A; R4 s.2 | P3-S076 | CORRECTED | NOT NULL columns; the NULL case needs a row the schema does not allow | PENDING |
-| C076 | P3 CHECK A; R4 s.2 | P3-S113 | CORRECTED (interpretation) | OP4 right about the call chain (OP L996 -> OM L208); import unused | PENDING |
-| C077 | P3 CHECK B; R4 s.2 | P3-M01 | MISSED adopted | shutdown and start-up windows leave smart_tgt_state rows | PENDING |
-| C078 | P3 CHECK B; R4 s.2 | P3-M02 | MISSED adopted | float step count one short (same point as P3-S032) | PENDING |
-| C079 | P3 CHECK B; R4 s.2 | P3-M03 | MISSED adopted | check8 as the stored trail's next reader (A12 pointer) | PENDING |
-| C080 | P3 CHECK B; R4 s.2 | P3-M04 | MISSED adopted | _enabled read unlocked | PENDING |
-| C081 | P3 CHECK B; R4 s.2 | P3-M05 | MISSED adopted | on_reconnect runs before the feed's gap check | PENDING |
-| C082 | R4 s.2; P3 CHECK C (i) | L1-004 answer (P3 s.10.2) | E4 rewording | "none of them is a registration condition" -> "none selects which trades register" | PENDING |
-| C083 | R4 s.2; P3 CHECK C (iv) | L1-026, L1-031 answers (P3 s.10.2) | E4 (answers follow corrections) | P3-M01 added to both answers' statements | PENDING |
-| C084 | R4 s.2; P3 CHECK C (ii), (iii) | L1-009, L1-059, L1-060 answers | E4 (answers follow corrections) | no text change; the corrected P3-S113, P3-S046, P3-S034 govern; dispositions say so (EV-HO) | PENDING |
-| C085 | R4 s.5 (H-2) | P3-S018 | E4-added correction | cites P3-S025 (not P3-S026) for the failed-DELETE case | PENDING |
-| C086 | R4 s.2 | P3 open point 1 (s.12.3) | E4 | the unqualified "is sent" is governed by BC-01 | PENDING |
-| C087 | BCR s.1; R4 s.4 | P3-S033 | BC-01 | the binding text, character for character | PENDING |
+| C067 | P3 CHECK A; R4 s.2 | P3-S007 | CORRECTED (minor) | manifest L63 is a file list | DONE — EV-P3 s.1.2 P3-S007 |
+| C068 | P3 CHECK A; R4 s.2 | P3-S008 | CORRECTED (minor) | manifest L78 is a file list | DONE — EV-P3 s.1.2 P3-S008 |
+| C069 | P3 CHECK A; R4 s.2 | P3-S014 | CORRECTED (line) | OP comment at L2221 | DONE — EV-P3 s.1.3 P3-S014 |
+| C070 | P3 CHECK A; R4 s.2 | P3-S016 | CORRECTED (minor) | the INFO text carries initial_sl, not qty | DONE — EV-P3 s.2.1 P3-S016 |
+| C071 | P3 CHECK A; R4 s.2 | P3-S032 | CORRECTED (minor) + E4 | float arithmetic and int() truncation; SL in [best - step x entry, best]; R4: same point as P3-M02 (cross-reference) | DONE — EV-P3 s.2.4 P3-S032 |
+| C072 | P3 CHECK A; R4 s.2 | P3-S034 | CORRECTED (minor) | the "reconnect recompute that found no candles" case cannot occur | DONE — EV-P3 s.2.4 P3-S034 |
+| C073 | P3 CHECK A; R4 s.2 | P3-S036 | CORRECTED (minor) | second post-rounding test is direction == "SHORT" | DONE — EV-P3 s.2.5 P3-S036 |
+| C074 | P3 CHECK A; R4 s.2 | P3-S046 | CORRECTED | gap minutes are in the history as synthetic flat candles | DONE — EV-P3 s.2.6 P3-S046 |
+| C075 | P3 CHECK A; R4 s.2 | P3-S076 | CORRECTED | NOT NULL columns; the NULL case needs a row the schema does not allow | DONE — EV-P3 s.4.2 P3-S076 |
+| C076 | P3 CHECK A; R4 s.2 | P3-S113 | CORRECTED (interpretation) | OP4 right about the call chain (OP L996 -> OM L208); import unused | DONE — EV-P3 s.10.1 P3-S113 |
+| C077 | P3 CHECK B; R4 s.2 | P3-M01 | MISSED adopted | shutdown and start-up windows leave smart_tgt_state rows | DONE — EV-P3 s.8.3 P3-M01 |
+| C078 | P3 CHECK B; R4 s.2 | P3-M02 | MISSED adopted | float step count one short (same point as P3-S032) | DONE — EV-P3 s.8.5 P3-M02 (own ID; cross-referenced from s.2.4 P3-S032; see Notes for Claude, N-03) |
+| C079 | P3 CHECK B; R4 s.2 | P3-M03 | MISSED adopted | check8 as the stored trail's next reader (A12 pointer) | DONE — EV-P3 s.12.1 P3-M03 |
+| C080 | P3 CHECK B; R4 s.2 | P3-M04 | MISSED adopted | _enabled read unlocked | DONE — EV-P3 s.8.1 P3-M04 |
+| C081 | P3 CHECK B; R4 s.2 | P3-M05 | MISSED adopted | on_reconnect runs before the feed's gap check | DONE — EV-P3 s.2.6 P3-M05 |
+| C082 | R4 s.2; P3 CHECK C (i) | L1-004 answer (P3 s.10.2) | E4 rewording | "none of them is a registration condition" -> "none selects which trades register" | DONE — EV-P3 s.10.2, item L1-004 (answer reworded; draft wording kept inline) |
+| C083 | R4 s.2; P3 CHECK C (iv) | L1-026, L1-031 answers (P3 s.10.2) | E4 (answers follow corrections) | P3-M01 added to both answers' statements | DONE — EV-P3 s.10.2, items L1-026 and L1-031 (answers cite P3-M01) |
+| C084 | R4 s.2; P3 CHECK C (ii), (iii) | L1-009, L1-059, L1-060 answers | E4 (answers follow corrections) | no text change; the corrected P3-S113, P3-S046, P3-S034 govern; dispositions say so (EV-HO) | DONE — EV-P3 s.10.2, items L1-009, L1-059, L1-060: answers consistent with the corrected statements; no text change |
+| C085 | R4 s.5 (H-2) | P3-S018 | E4-added correction | cites P3-S025 (not P3-S026) for the failed-DELETE case | DONE — EV-P3 s.2.1 P3-S018 |
+| C086 | R4 s.2 | P3 open point 1 (s.12.3) | E4 | the unqualified "is sent" is governed by BC-01 | DONE — the open point's text is in P3 CHECK section D (not carried in the evidence file; the P3 draft has no open-points section); governed by BC-01 at EV-P3 s.2.4 P3-S033 |
+| C087 | BCR s.1; R4 s.4 | P3-S033 | BC-01 | the binding text, character for character | DONE — EV-P3 s.2.4 P3-S033 |
 | C088 | P4 CHECK A; R4 s.3 | P4-S127 | CORRECTED | PARTIAL -> PARTIAL published on every PARTIAL poll | PENDING |
 | C089 | P4 CHECK A; R4 s.3 | P4-S150 | CORRECTED | breakeven L387-412 near-miss, not unrelated; KS M-C8 guard | PENDING |
 | C090 | P4 CHECK A; R4 s.3 | P4-S159 | CORRECTED | SEM L452 | PENDING |
@@ -233,6 +233,34 @@ STATUS: IN PROGRESS
 ## 3. Notes for Claude
 
 STATUS: IN PROGRESS
+
+Each note: what was found, where (file:line at the time of writing), and what the assembler did. Nothing here is
+decided by the assembler; every item is for Claude.
+
+- N-01 (placement of adopted MISSED items; BRIEF_ASSEMBLY rule 2 "where its check places it"). The checks give the
+  affected statements and questions but, except P3-M02 ("Section 8.5"), no section. Placed by subject: P1-M01 at the
+  end of EV-P1 section 1.1 (route (c)'s publishers); P1-M02 at the end of section 8.3 (errors); P1-M03 and P1-M04 at
+  the end of section 7.2 (configuration keys read). P2-M02 at the end of EV-P2 section 2.3 (FH-19); P2-M01 and P2-M04 at
+  the end of section 3.5 (FH-24); P2-M05 at the end of section 9.4 (errors). P3-M05 at the end of EV-P3 section 2.6
+  (reconnect); P3-M04 at the end of 8.1 (locks); P3-M01 at the end of 8.3 (restart); P3-M02 at the end of 8.5; P3-M03
+  at the end of 12.1 (pointer to A12).
+- N-02 (P1-M01, rate-limiter lines). The check's item gives broker/rate_limiter.py L235-244; the Round 2 record's
+  adoption line gives L236-244. At the baseline L235 is the "# FIX-060" comment line and L236 the `if` test. Carried:
+  the check's text, with the record's lines in the item's Resolution line (EV-P1 section 1.1, P1-M01). No conflict of
+  substance.
+- N-03 (P3-M02 and P3-S032). The Round 4 record says of S032 "Merged at assembly with MISSED P3-M02 (same point)" and
+  of P3-M02 "as S032"; BRIEF_ASSEMBLY rule 2 says nothing is merged and every adopted MISSED item is carried under its
+  own ID. Carried both: P3-S032 in corrected form and P3-M02 under its own ID in EV-P3 section 8.5, each pointing to
+  the other. If Claude reads "merged" as "one entry", P3-M02's block can be dropped to a pointer.
+- N-04 (line ranges where the E4 record and the check differ slightly). P2-S044: the check gives the cycle lock's
+  release as TRM L266-267, the Round 2 record L264-267 (try/finally); the record's lines are used. P3-S034: the check
+  gives the synthetic-candle lines as data/candle_store.py L284-287, the Round 4 record L281-287; the record's lines are
+  used, with a Resolution line. Both ranges contain the cited lines.
+- N-05 (P2-S139, exact wording). Claude's correction (Round 2 record, section 6) replaces "a CNC holding row" with "a
+  row of another product (for example a CNC row)". Applied literally, the sentence reads "(for example a row of another
+  product (for example a CNC row) and this trade's MIS row)": two "for example" in one parenthesis. Left as applied.
+- N-06 (P1-S024, P1-S143). Both CONFIRMED with notes; the Round 2 record (section 2) says "notes added as the checker
+  gives them". The notes are in the Check lines; a Resolution line says so. Statement text unchanged.
 
 ## 4. Self-check
 

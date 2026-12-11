@@ -580,7 +580,81 @@ L3330-3359. Leads: A10 P5-S009, P5-S012 (pointer table), A10 AX-09.
   runtime history is not verified.
 
 ## 4. Protection failure: the hard-kill path, marking the trade exiting, cancelling resting exits
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S119 to P2-S133. Code: FH-26 OP L3780-3815; FH-27 OP L3817-3829; FH-28 OP
+L3831-3858. The kill switch itself is A13's: only the call and its consequence for the position are recorded. Lead: A10
+P5-S009.
+
+### 4.1 The hard-kill helper (FH-26; B7 failure paths)
+- P2-S119 [FACT] _fire_hard_kill_for_unprotected_position(trade_id, exc) (OP L3780-3815): when self._kill_switch is
+  None it logs CRITICAL "order_placer.hard_kill_not_configured LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED" and
+  returns (L3795-3801); otherwise it calls self._kill_switch.hard_kill(reason=f"LIMIT_TRIPLE exits failed after ENTRY
+  filled: {type(exc).__name__}: {exc}", triggered_by="order_placer._place_limit_triple_exits") (L3802-3809); any
+  exception gives log_exception and CRITICAL "order_placer.hard_kill_failed" (L3810-3815). It returns None, never
+  re-raises, takes no lock, writes nothing itself and sends no notification itself. main.py passes kill_switch (main.py
+  L3069), so the None branch is not taken on the committed wiring.
+- P2-S120 [FACT] Its 13 callers are all in OP: L2579 and L2611 (P1's _persist_sl_only_protected, OP L2554), L2944,
+  L2988, L3042 and L3101 (P1's _place_limit_triple_exits, OP L2825), L3219, L3229, L3268 and L3305 (P1's
+  _place_co_tgt_exit, OP L3128), and L3626, L3647 and L3702 (P2's _retry_limit_triple_exits) (grep of OP; no other file
+  calls it). The reason text and triggered_by are the same literal for every caller, the cover-order and SL-only callers
+  included (OP L3804-3808).
+- P2-S121 [FACT] (A13 contract; call only) KillSwitch.hard_kill(reason, triggered_by) (KS L690-754): under the kill
+  switch's lock, when not already HARD_KILL, it persists the state first (KS L725-727; comment "if this raises, abort")
+  and sets the in-memory state (L729-733); it then publishes the event and logs CRITICAL "HARD_KILL ACTIVATED" (L745-751)
+  and runs its cancellation (L753-754). Its docstring says it blocks all orders and attempts to cancel open broker orders
+  (L694), that on the adapter path the flatten is dispatched to a worker and the call returns at once (L700-705), and
+  that a repeat call starts no second flatten worker (L715-717). OP ignores the returned CancellationReport (OP
+  L3803-3809); an exception from hard_kill (for example a persist failure) is caught by OP as "hard_kill_failed" (OP
+  L3810-3815).
+- P2-S122 [FACT] (A13 contract) The kill switch's flatten works on trades whose status is in ("OPEN", "PARTIAL",
+  "PENDING_FILL") (KS L93). A trade that P2's code has marked EXITING is outside that set. What the flatten worker does
+  is A13's subject (pointer).
+- P2-S123 [FACT] In P2's caller, the hard kill is fired after _emergency_market_exit has returned, whatever it returned
+  (the bool is not read; OP L3622-3626, L3643-3647), and on the persistence-failure branch after the cancel of the
+  just-placed legs with no emergency exit (L3698-3702). If _emergency_market_exit raises (P2-S146), the hard-kill call
+  after it is not reached: there is no try around OP L3622 or L3643.
+- P2-S124 [INTERPRETATION] The position-level consequence of the hard kill from P2's code is therefore what A13's flatten
+  does for trades still OPEN, PARTIAL or PENDING_FILL: a trade that the emergency exit marked EXITING is left to its
+  emergency order and to A12's stuck-EXITING handling, while a trade whose emergency exit failed (not marked EXITING,
+  P2-S150) stays in the flatten's set. Runtime outcomes are UNKNOWN / NOT ESTABLISHED.
+- P2-S125 [FACT] P2's exit paths do not consult the kill switch: _on_ltp_tick_for_retry (OP L3431-3489),
+  _retry_limit_triple_exits (L3491-3777), _emergency_market_exit (L3860-4024) and retry_tgt_for_trade (L2660-2823) make
+  no is_active call, and the adapter's place_order has no kill-switch test (a grep of ZA for "kill" finds only comments,
+  ZA L1422 and L2361). Only the TGT-retry manager checks it (TRM L273-278).
+- P2-S126 [INTERPRETATION] So after one trade's failure fires HARD_KILL, another trade's pending exit retry or emergency
+  exit can still place orders while the kill switch's flatten worker runs (P2-S125, P2-S121). Whether this happened is
+  UNKNOWN / NOT ESTABLISHED. P7 consolidates the cross-path races.
+
+### 4.2 Marking the trade EXITING (FH-27)
+- P2-S127 [FACT] _mark_trade_exiting(trade_id) (OP L3817-3829) runs, in one store transaction, UPDATE trades SET status =
+  'EXITING', updated_at = now WHERE trade_id = ? (L3821-3825), with no status predicate; any exception gives WARNING
+  "order_placer: mark EXITING failed" and is swallowed (L3826-3829). Its docstring gives the purpose: "so a concurrent
+  flatten path does not re-select and double-sell it" (L3818-3819).
+- P2-S128 [FACT] (A03 trigger relied on) trg_trades_terminal_status_guard aborts an UPDATE OF status on a trades row
+  whose old status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* when the new status differs (core/schema.sql
+  L291-300); the abort reaches Python as sqlite3.IntegrityError (core/schema.sql L287). So on a closed row
+  _mark_trade_exiting fails and logs the WARNING above; on an OPEN, PARTIAL, PENDING_FILL or EXITING row it writes EXITING
+  and moves updated_at. The trigger is created with IF NOT EXISTS at boot (core/schema.sql L288-291); whether it
+  exists in the production database is UNKNOWN / NOT ESTABLISHED (A03).
+- P2-S129 [FACT] Its callers are _emergency_market_exit only, at OP L3894 (the broker reports flat; nothing placed) and
+  L3960 (after the emergency order was accepted) (grep of OP). The kill switch and the structure-exit manager have their
+  own methods of the same name (KS L1521; orders/structure_exit_manager.py L349, P4), not studied here.
+- P2-S130 [INTERPRETATION] The EXITING write follows the order placement (OP L3929-3960), so between the positions read
+  (L3886) and the write another flatten path that selects OPEN, PARTIAL or PENDING_FILL still sees the trade. On the
+  "already flat" branch the trade becomes EXITING with no exit order from this path (L3889-3895), and its resolution is
+  left to A12's stuck-EXITING reader (SS L1468-1508). Runtime timing is UNKNOWN / NOT ESTABLISHED.
+
+### 4.3 Cancelling the trade's resting exits (FH-28)
+- P2-S131 [FACT] _cancel_trade_resting_exits(trade_id) (OP L3831-3858) reads SELECT order_id FROM orders WHERE trade_id
+  = ? AND leg IN ('SL','TGT') AND status NOT IN ('CANCELLED','FAILED','EXPIRED','COMPLETE') (L3835-3840), keeps the
+  truthy order_id values (L3846-3849) and, when there are any, calls _cancel_broker_orders(ids,
+  reason=f"emergency_exit_cancel_resting:{trade_id}") (L3855-3858); a read exception gives WARNING "order_placer: query
+  resting exits failed" and return (L3850-3854).
+- P2-S132 [FACT] Its exclusion list has four values and omits REJECTED, which _TERMINAL_ORDER_STATUSES (OP L435-437) and
+  the SL lookup's SQL (SS L1764-1765) include, so a row in REJECTED status is sent for cancellation. EOD legs are not
+  read (leg IN ('SL','TGT') only).
+- P2-S133 [FACT] Its only caller is _emergency_market_exit, at OP L3879, before the positions read (grep of OP). The
+  emergency exit does not look at the cancel's outcome before it reads positions and places its order (L3879-3886);
+  section 6 describes what _cancel_broker_orders does.
 
 ## 5. The emergency market exit (quantity, price, order, writes, failures)
 STATUS: IN PROGRESS

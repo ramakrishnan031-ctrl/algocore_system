@@ -1130,7 +1130,248 @@ STATUS: DONE (11-Dec-2026). Statements P4-S169 to P4-S182. FH-37 is cited only (
   entry price is present and positive (P4-S101).
 
 ## 12. Inherited items, M1 records and the M2 pointers (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S183 and P4-S184 (facts recorded for R-43, A05 HA-03 and L1-007); the rest maps each item to
+statements. ID, owner, classification, status and treatment are copied unchanged from ledger Revision 2 (where the
+ledger itself shortens a field with "…", the shortened text is copied); nothing is reclassified.
+
+### 12.0 Facts recorded for this section
+- P4-S183 [FACT] (R-43 A05 CA-25, added side; M2 A05 HA-03) The structure exit uses only the CandleStore's push
+  interface, `register_on_candle_close(self.on_1m_close)` and `unregister_on_candle_close(self.on_1m_close)` (SEM L150,
+  L168; these are the only `_candle_store.` calls in SEM, grep), and calls no candle read method. From each pushed
+  candle it reads `symbol` (L188), `high` and `low` (L214), `close` (L286, L310, L339, L548) and `ts` (L659), and
+  through `_strong_close` `high`, `low` and `close` (sr_detector/retest_confirm.py L133-136); never `open`, `volume`,
+  `instrument_token` or `is_synthetic`. Historical candles reach it only as A08's zone sets (P4-S024); it does not
+  mix them with the pushed candles in any computation of its own.
+- P4-S184 [FACT] (L1-007, pointers to other parts' sites; text only, not studied here) The SL-breach monitor derives
+  `intent = PRODUCT_TO_INTENT.get(product or "", "INTRADAY")` (orders/sl_breach_monitor.py L176; P3); the CNC GTT
+  monitor keeps a row only when `PRODUCT_TO_INTENT.get(product, "")` is "DELIVERY", so an unknown product is skipped
+  (orders/cnc_gtt_monitor.py L296-300), and passes `intent=PRODUCT_TO_INTENT.get("CNC", "DELIVERY")` to release_used
+  (L584) (P5); OP's `retry_tgt_for_trade` uses `_PRODUCT_TO_INTENT.get(product, "INTRADAY")` (OP L2709; P2).
+
+### 12.1 Primary items (27)
+- L1-007  A01 M-28 — Unknown product types fall back to "INTRADAY", "" or nothing, depending on the place.
+  Owner (unchanged): A01 (the constant, which defines no fallback); the sites' owners A09, A10, A11, A12, A13 (pointers: each site's posture is the owner's to examine, section 8).
+  Classification (unchanged): ISSUE; FACT, INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the site postures are their owners'
+  Answer -> P4-S094, P4-S095, P4-S156, P4-S184. The exit-fill path maps the cached protocol to "CO" or "MIS" and, for any other protocol, logs WARNING "order_placer.exit_fill_unknown_protocol" and uses "MIS" (OP L2328-2337), so its intent is COVER_ORDER or INTRADAY and the "INTRADAY" default at OP L2338 is never used. The other sites named are other parts' code; their text is recorded in P4-S184 as pointers (P3, P5, P2).
+- L1-008  A01 M-31 — Stale descriptions of a module's users; an unused import.
+  Owner (unchanged): A01; A10, A11.
+  Classification (unchanged): ISSUE; FACT
+  Status (unchanged): AGREED  |  Treatment (unchanged): Group I (AGREED, 06-Nov-2026, with its exceptions)
+  Answer -> P4-S156, P4-S159. The comment's referent is now the shared constant that OP itself imports, and the two maps are of different kinds; for the exit path both products OP's map can yield are keys of that constant. No import in SEM is unused; the unused import M-31 names is orders/shadow_tracker.py L56 (a P6 file), still unused at the baseline.
+- L1-011  A02 K-07 — `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants
+  Owner (unchanged): A02 (the keys); A12 (EOD, reconciler); A11 (structure exit); A19 (t2 script); A13 and A10 (configured consumers).
+  Classification (unchanged): ISSUE; FACT
+  Status (unchanged): AGREED in part; OPEN QUESTION in part (the SL offset's design details, A02-11; the emergency exit buffer part AGREED, group G2)  |  Treatment (unchanged): Two parts: the SL offset decided with Open Issues Register A02-11 (AGREED in part, 08-Nov-2026: the Phase 2 input as re…
+  Answer -> P4-S044, P4-S045, P4-S064, P4-S166. The structure-exit flatten uses the constant EMERGENCY_EXIT_BUFFER_PCT (0.01) and never reads capital.emergency_exit_buffer_pct; the structure trail's SL-limit offset is the configured capital.sl_limit_offset_pct, passed by main.py with a getattr fallback of 0.005. At the committed values the constant and the key are equal (0.01). The emergency exit is P2's side.
+- L1-014  A02 K-22 — The SL-buffer keys: a misnamed path and an untied duplicate
+  Owner (unchanged): A02; A08 (detector, flags, retest); A06 (signal processor); A11 (structure exit).
+  Classification (unchanged): ISSUE; FACT
+  Status (unchanged): AGREED  |  Treatment (unchanged): Batch T5 group G3 (AGREED, 09-Nov-2026)
+  Answer -> P4-S057, P4-S058, P4-S161. The structure exit uses structure_exit.sl_buffer_pct (SEM L131; percent units, L526-528). Nothing ties it to sr_detector.sl_buffer_pct: "match Phase A" is a comment, and no validator, auditor rule or assignment relates the two.
+- L1-028  A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain poss…
+  Owner (unchanged): A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION; HISTORICAL
+  Status (unchanged): AGREED  |  Treatment (unchanged): A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  Answer -> P4-S035, P4-S036, P4-S104, P4-S105, P4-S143 to P4-S146. P4's raw trades-status writes are the structure exit's EXITING write (SEM L351-356; no from-state predicate; the trigger aborts it from a terminal origin; EXITING -> EXITING passes) and close_trade's CLOSED write (OM L640-673; predicate status IN ('OPEN','PARTIAL','EXITING') in the WHERE clause, so the trigger is never reached). The emergency exit, GTT close and TGT retry writers are other parts' (P2, P5, P2/P3); P7 consolidates.
+- L1-029  A03 R-03 — `orders` CANCELLED writes without a terminal guard, beside guarded writes for the same purpose; `orders.status` has no trigger
+  Owner (unchanged): A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION; HISTORICAL
+  Status (unchanged): AGREED  |  Treatment (unchanged): A03 treatment group TG5 (AGREED, 11-Nov-2026)
+  Answer -> P4-S037 to P4-S039, P4-S088, P4-S123, P4-S143, P4-S145. The structure exit's cancel helper writes orders.status = 'CANCELLED' by order_id, with no status predicate, after any cancel call that did not raise, without reading the result (SEM L388-402); nothing guards against overwriting a row that has become COMPLETE or PARTIAL. The OCO sibling cancel writes no status (OP L4530-4566); OM's event write has no status predicate either (OM L738-752).
+- L1-033  A04 OA-12 — The same "SL" limit is rounded past the trigger by `place_order` but to the nearest tick by `modify_order`
+  Owner (unchanged): A04.
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG13 (AGREED, 13-Nov-2026)
+  Answer -> P4-S057, P4-S064, P4-S068, P4-S069. The manager rounds the trailed trigger to the nearest tick and the limit down (SELL) or up (BUY) on its own tick before the call; modify_order's nearest re-rounding on the same tick leaves both unchanged, the ticks differing only for a NaN tick.
+- L1-043  A04 CS-01 — Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult`
+  Owner (unchanged): A13 (the kill switch's helper) and A11 (the structure exit manager's helper); boundary issue; A04 for the result contract (OA-20, OA-21).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG17 (AGREED, 13-Nov-2026)
+  Answer -> P4-S037, P4-S038, P4-S039. It does not read the CancelResult (SEM L389): a refused cancel is followed by the CANCELLED write and counted; only a raised exception (the limiter's) skips the write; the flatten follows in every case.
+- L1-045  A04 CS-10 — The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other callers round away from…
+  Owner (unchanged): A13 (the kill switch's builder) and A10, A11, A12 for their builders' tick sources (boundary); A02 for the buffer key (K-07); A04 for the snap rule (OA-12, OA-36).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG18 (AGREED, 13-Nov-2026)
+  Answer -> P4-S040, P4-S044, P4-S045. Structure exit: tick from the shared InstrumentCache through _tick_for (DEFAULT_TICK 0.05 fallback); buffer the constant EMERGENCY_EXIT_BUFFER_PCT; rounding away from the LTP (down for SELL, up for BUY) by A09's marketable_limit_price, then the adapter's nearest snap, which leaves a tick multiple unchanged on a common tick; MARKET when no positive LTP is available. The emergency exit is P2's side.
+- L1-049  A04 MO-16 — The stuck-PARTIAL timeout has three descriptions that disagree with each other and with the code; the six paths test the leg in four different ways
+  Owner (unchanged): A04 (A02 for the configuration comment and schema docstring).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION; OPEN QUESTION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG21 (AGREED, 13-Nov-2026)
+  Answer -> P4-S090, P4-S127. Nothing in P4's code: OM writes the row PARTIAL, OP returns, and there is no A11 timeout, re-placement or alert for an exit leg that stays PARTIAL.
+- L1-061  A05 HA-16 — The six-flag build of the closure
+  Owner (unchanged): A05; A01 (wiring); A08, A11, A18 (the consumers)
+  Classification (unchanged): MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status (unchanged): n/a (MATCH)  |  Treatment (unchanged): n/a (MATCH)
+  Answer -> P4-S003, P4-S017, P4-S024. The structure exit reads zones only from the ZoneCache instance main.py passes (main.py L3820), which A08's warmer fills (main.py L3549-3572); it holds no warmer or fetcher reference of its own and reads no committed build values.
+- L1-071  A08 CZ-01 — HIGH confidence: the "≥2 distinct method-types" condition is always met by two votes that both come from the swing pivots, so a zone is HIGH on swing agreement across ti…
+  Owner (unchanged): A08 (the scorer). The consumers that act on HIGH, at the interface: part VO (the flags), part RT (the divert), A11 (the structure exit), A18 (the V3 records).
+  Classification (unchanged): ISSUE, with MATCH parts; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S025, P4-S026, P4-S027. Support zones (LONG) or resistance zones (SHORT) whose `confidence`, upper-cased, equals min_zone_confidence (committed HIGH), beyond the candle's high or low, the nearest one chosen; the confidence values are A08's scorer's, consumed as labels.
+- L1-072  A08 CZ-12 — The confidence class: the label meant to say which layer may be trusted is `ANCHOR_ONLY` everywhere and read by no consumer; the zones the live-capital consumers would a…
+  Owner (unchanged): A08 (the class and its default: this part; its assignment in the detector: part VO); part RT (the divert's zone filter), part SC (the export's copy), A11 (the structure exit), A18 (the V3 records and gates), at the interface. Cou…
+  Classification (unchanged): ISSUE (latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S026, P4-S027. The selection reads ScoredZone.confidence only; confidence_class is a field of the analysis object, which the structure exit never reads, so the class plays no part in its selection.
+- L1-073  A08 FC-05 — A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the committed values a set reported at most about 1500 s old can rest on candles about 3000 s ol…
+  Owner (unchanged): A08 (the zone cache, the warmer and the interplay of the two TTLs); A02 (the two keys, interface); part RT and A11 (the readers, interface).
+  Classification (unchanged): UNKNOWN / NOT ESTABLISHED; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment (unchanged): None (UNKNOWN / NOT ESTABLISHED items receive no treatment)
+  Answer -> P4-S024. None of its own: it relies on ZoneCache.get, which returns None when the set's age, counted from its put, exceeds the TTL; it never reads warmed_at. A08's UNKNOWN stays with A08.
+- L1-074  A08 FC-06 — Partial and empty results are stored like complete ones: `warm` stores whatever non-empty subset of the intervals came back, and an empty zone set, returning `True`; whe…
+  Owner (unchanged): A08 (the zone builder's choice at L99; `warm`); part VO (the V1 detector's use and row); part CZ (the effect on the scores); A18 (the capture's call without a daily series and its record, interface).
+  Classification (unchanged): ISSUE (minor), with a MATCH part; KNOWN DEFECT (provisional) for part (i)'s prior-day vote; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 3, group FC-C, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S024, P4-S027. No: it reads only the support and resistance lists and each zone's confidence and band, with no check of intervals, methods or touches.
+- L1-075  A08 FC-11 — The zone cache is filled only from signal arrivals: the warmer's only feeds are the dispatcher's hook and its own re-warm scan, and neither reader enqueues, so a positio…
+  Owner (unchanged): A08 (the warmer's feed); A11 (the structure exit's read and fallback, interface); A06 (the dispatcher's hook, interface); A01 (the wiring, interface).
+  Classification (unchanged): ISSUE (latent), with an UNKNOWN part; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 3, group FC-B, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S021, P4-S174. It returns for that candle without a log line (SEM L204-206): no trail and no break exit until a set is stored for the symbol; after a restart the cache starts empty; the resting legs keep protecting the trade meanwhile.
+- L1-076  A08 VO-11 — Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl_buffer_pct` (a loader field with no committed key; 0.3), the V2 structure stop the committ…
+  Owner (unchanged): A08 (the V1 proposal and the comparison: this part); A02 (the keys, K-22); part RT (the V2 values, cited); A11 (the structure exit's use of its key, interface); part XW (A08-Q-23, cited).
+  Classification (unchanged): ISSUE (minor), with MATCH parts; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 4, group VO-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S057, P4-S058, P4-S161. Its own key structure_exit.sl_buffer_pct, in percent: LONG band_low x (1 - pct/100), SHORT band_high x (1 + pct/100), rounded to the nearest tick; the same formula shape as the V2 retest stops, under a different key.
+- L1-077  A08 RT-02 — The strong close: five texts describe the threshold as "the UPPER frac", "the strong `confirm_strong_close_frac`", "the strong 60%" or "the strong N" of the range, which…
+  Owner (unchanged): A08 (the predicate and its texts in A08's file); A02 (the configuration and loader comments, interface); A11 (the reuse, interface).
+  Classification (unchanged): ISSUE (minor, latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 5, group RT-A, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S028, P4-S029, P4-S030, P4-S164. Imported privately (SEM L67-70) and called with break_strong_close_frac and the polarity inverted (a LONG break uses is_long False); the fraction is a position within the candle's range; it is required only when require_strong_close is true.
+- L1-078  A08 XW-01 — No range or sign check on the `sr_detector` block's numbers: the schema validates three fields by set membership and none of its 38 numeric fields, and the readers only…
+  Owner (unchanged): A02 (the schema and the file, interface); A08 (the readers and the mechanisms that receive the values; the core's side, CZ-11); A11 (the structure exit's checked fraction, interface).
+  Classification (unchanged): ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 6, group XW, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S013, P4-S168. None itself; the loader checks min_zone_confidence (set) and break_strong_close_frac ([0, 1]); sl_buffer_pct and break_buffer_pct are taken unchecked.
+- L1-079  A08 XW-02 — The four A08 V2 objects never register with the effect telemetry, so the census would print "NEVER-CONSTRUCTED [expected]" for the zone cache, the warmer, the monitor an…
+  Owner (unchanged): A08 (the four classes' missing registration: parts FC's and RT's files; counted here as cross-cutting, the registration wiring, by Claude's decision of 29-Nov-2026); A15 (the telemetry mechanism, interface); A02 (the registry fil…
+  Classification (unchanged): ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A08 batch 6, group XW, T1: carried forward as a Phase 2 input ("A08 treatment decisions", above)
+  Answer -> P4-S018, P4-S019. It does not register with the effect telemetry; the census line for it is the "NEVER-CONSTRUCTED [expected]" form described in P4-S019.
+- L1-080  A08 XW-18 — The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled` and `structure_exit_enabled` build and start, and the structure exit al
+  Owner (unchanged): MATCH: each combination builds and starts what the later comments describe, row 4 included. How zones reach a position with no signal in the current process is FC-11's ISSUE (cited); whether the structure exit was meant to be use…
+  Classification (unchanged): MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status (unchanged): n/a (MATCH)  |  Treatment (unchanged): n/a (MATCH)
+  Answer -> P4-S001 to P4-S006, P4-S010. Built and started only when structure_exit_enabled is true and the zone cache and warmer exist; it can run with wait_for_retest_enabled false (its block starts the warmer itself); at the committed values it is not built.
+- L1-081  A08 XW-20 — The structure exit's use of A08 objects at the interface: the zone cache, the zone fields and the strong-close predicate (A08-Q-23's consumer half; th
+  Owner (unchanged): MATCH at the interface: the exit receives the zone set, the zone fields and the predicate it expects, and uses the predicate as its comments say. Handed to A11 (section 5): the import of a private A08 name, which the July legacy…
+  Classification (unchanged): MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status (unchanged): n/a (MATCH)  |  Treatment (unchanged): n/a (MATCH)
+  Answer -> P4-S024, P4-S025, P4-S026, P4-S029. Reads: ZoneCache.get(symbol); ZoneSet.support and .resistance; ScoredZone.confidence, band_low and band_high; _strong_close(candle, frac, is_long).
+- L1-086  A09 PD-20 — The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_OFFSET_PCT` (components of STUDY section 3.1; A02 K-47's `capital` keys a
+  Owner (unchanged): MATCH (A09 side): the constants hold the committed values their comments name, the offset's constant serves the recovery path its comment names, and the helpers take the configured value wherever a caller passes it, as "Overridab…
+  Classification (unchanged): MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status (unchanged): n/a (MATCH)  |  Treatment (unchanged): n/a (MATCH)
+  Answer -> P4-S044, P4-S045, P4-S064, P4-S166. Flatten: the module constant EMERGENCY_EXIT_BUFFER_PCT (PM L124) at SEM L438. Stop-limit: the configured capital.sl_limit_offset_pct passed at main.py L3829-3830 (getattr fallback 0.005); DEFAULT_SL_LIMIT_OFFSET_PCT is only the constructor's default.
+- L2-04  A04 CG-02 (D-49) — Quantity and price are documented as "must be > 0" but never checked: a zero is costed as zero, a negative as negative charges, a missing value raises an undocumented ex…
+  Owner (unchanged): A04 (the calculator's contract); A10 (the normal exit path's 0.0 default and the gross P&L against it).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  Answer -> P4-S093, P4-S101. With entry_actual_price NULL or 0 the entry price is 0.0 (OP L2323): gross P&L = exit x qty (LONG) or -(exit x qty) (SHORT), the buy side is costed at 0.0, close_trade's ceiling is skipped (NULL at OM L590, 0.0 at L593), and that P&L is written and passed on.
+- L2-05  A04 CG-05 (D-49) — Every round trip is costed as a BUY at the entry and a SELL at the exit, so for a SHORT trade the sell-side STT and the buy-side stamp duty fall on the opposite legs
+  Owner (unchanged): A04 (the round-trip contract); A10 and A12 (callers that pass SHORT trades without a direction).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  Answer -> P4-S098, P4-S099. No: the call passes qty, entry_price, exit_price and product only, and the method has no direction parameter; a SHORT is costed as a buy at the entry price and a sell at the exit price.
+- L2-06  A04 CG-07 (D-49) — The fail-open zero: a costing failure books `charges = 0.0` and a gross `pnl_delta`, as E4's wrapper intends, but against the fund manager's NET-contract text, and the s…
+  Owner (unchanged): A04 (the wrapper and its contract); A10 (the normal path's branch); A09 (the NET contract's readers).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION; HISTORICAL
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  Answer -> P4-S098, P4-S102. charges 0.0, net P&L = gross, and the six cost columns NULL; marked only by the ERROR log line and the NULL cost columns; there is no flag.
+- L2-07  A09 FL-27 (D-49) — `release_used`'s release and P&L arithmetic (L1264 to L1326, L1376 to L1401); the A09 sides of A04 CG-07 and CG-15
+  Owner (unchanged): MATCH (A09 sides; CG-07 and CG-15 keep their records) for the arithmetic against the code's texts; whether the NET contract was adopted is IC-524, counted as an ISSUE part in FL-09 (viii); owner A09; the cost wording against FM17…
+  Classification (unchanged): MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+  Status (unchanged): n/a (MATCH)  |  Treatment (unchanged): n/a (MATCH)
+  Answer -> P4-S112, P4-S113. At OP L2448-2458, only after a won close, with the event's exit price and quantity, the derived intent, the 0.0-defaulted entry price, the trade's direction, the charges and the trade id; a failure is logged ERROR and the handler continues; the result is not read.
+
+### 12.2 P4's added side (5; another part answers first)
+- L1-048  A04 MO-05 — On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price
+  Owner (unchanged): A04 (A10 and A11 for the consumers).
+  Classification (unchanged): ISSUE; FACT; HISTORICAL
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG20 (AGREED, 13-Nov-2026)
+  Answer -> P4-S096, P4-S097. The exit-fill path receives the substituted figures and has no field to tell them apart (the slippage recorder is P6's).
+- L1-052  A04 CG-06 — One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never "CNC"; an unknown protocol defaults to "MIS"), the reconc…
+  Owner (unchanged): A10 (the normal path's derivation and default); A12 (the reconciler's pass-through); A11 (the GTT literal); A04 side: one calculator with three input contracts.
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION
+  Status (unchanged): AGREED  |  Treatment (unchanged): A04 treatment group TG26 (AGREED, 13-Nov-2026)
+  Answer -> P4-S094, P4-S095. The exit-fill path derives "CO" or "MIS" from the cached protocol, defaulting to "MIS" with a WARNING; the GTT close's literal is P5's.
+- L1-059  A05 CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can push out eve…
+  Owner (unchanged): A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
+  Classification (unchanged): ISSUE; FACT; INTERPRETATION; HISTORICAL
+  Status (unchanged): AGREED  |  Treatment (unchanged): A05 treatment group TG6 (AGREED, 17-Nov-2026)
+  Answer -> P4-S031, P4-S073. The structure exit does not distinguish synthetic candles: with break_buffer_pct >= 0 a synthetic flat candle cannot confirm a break, but it can drive the trail. The smart target's side is P3's.
+- L1-089  A09 FL-09 — `release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validation of it…
+  Owner (unchanged): A09 (`release_used`, `_committed_release_margin`); A03 (the store method; Q-18 unchanged); A10 (the placer's 0.0 default and its exit quantity), A11 (the GTT gate; Q-06 unchanged) and A12 (CHECK1, CHECK4), handed off; part LR (th…
+  Classification (unchanged): ISSUE, with MATCH parts and latent parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (viii) a conflict between sources that the code resolves one…
+  Status (unchanged): OPEN QUESTION  |  Treatment (unchanged): A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)
+  Answer -> P4-S093, P4-S101, P4-S112, P4-S113. The exit-fill path uses entry_actual_price with a 0.0 default and the event's filled quantity for P&L and release; with 0.0 the whole exit value becomes gross P&L and 0.0 goes to release_used as entry_price. The GTT close is P5's.
+- L1-092  A10 AS-09 — The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup, beside the injected `self._adapter` that the comment says t…
+  Owner (unchanged): A10 (the placer's holdings, comment and cancel arguments); A04 (the cancel's default, OA-22 unchanged; the injection contract, CS-11 unchanged).
+  Classification (unchanged): ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one adapter, one through private attributes, against the…
+  Status (unchanged): OPEN QUESTION  |  Treatment (unchanged): A10 batch 6, item 3, T3: treatment OPEN (Open Issues Register A10-30); its finalised Phase 2 consideration carried forw…
+  Answer -> P4-S120, P4-S122, P4-S125. The OCO helper reaches the adapter through the engine's protocols' private `_adapter` (the same object as the placer's `self._adapter` in the committed wiring) and passes each row's variety; at the call the limiter can raise outside the adapter's try and a Kite error returns CancelResult(success=False). The one-argument call at OP L3267 is P1's.
+
+### 12.3 M1 records, P4 first (8)
+- R-10  A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+  `get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no ord…
+  Owner text: A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary).
+  A11-side facts -> P4-S041, P4-S042. The structure exit reads [] (from a None or unexpected response) as flat at the broker and skips the flatten after it has marked EXITING and sent the cancels.
+- R-16  A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN / NOT ESTABLISHED (no treatment)
+  UNKNOWN: the runtime of the fill lifecycle: partial fills, cancels by each B1 route and their failures, rejections, fills, events dropped for want of…
+  Owner text: A10 (its handlers' runtime); A04, A09, A11 for their sides.
+  A11-side facts -> P4-S127 to P4-S135. The record stays UNKNOWN / NOT ESTABLISHED; the A11-side static facts for exit legs are these statements, and the runtime is not established (P4-S135).
+- R-23  A02 K-66 [table L2333; not in AFR] MATCH (AUDIT table; not in AFR)
+  `structure_exit` (L633; 6)
+  Owner text: A11, A02
+  A11-side facts -> P4-S160 to P4-S165, P4-S168. The six keys of the block (SYS L633-639) and their readers, defaults and checks.
+- R-45  A08 FC-24 [table L1517; not in AFR] MATCH (AUDIT table; not in AFR)
+  The zone cache's store, its TTL test and its readers' fall-through
+  Owner text: MATCH (the store, the TTL test and the fall-through, as the docstrings state). Owner A08 (the cache); part RT and A11 (the readers, interface). The age's clock is FC-02; no eviction FC-03; the re-warm scan FC-04; the "P…
+  A11-side facts -> P4-S024, P4-S174. The structure exit is one of the readers: it calls get and, on None, returns for that candle without a log line.
+- R-46  A08 XW-12 [table L3272; not in AFR] MATCH (AUDIT table; not in AFR)
+  Units at the point of use (A02 K-21's A08 side)
+  Owner text: MATCH (A08 side): within the A08 keys each `_pct` is a percentage and each `_frac` and `_mult` a fraction or multiple, as the comments say; the comment that describes the strong-close fraction as a region ("the strong 6…
+  A11-side facts -> P4-S029, P4-S057, P4-S161 to P4-S164. At the point of use sl_buffer_pct and break_buffer_pct are percentages (divided by 100) and break_strong_close_frac a fraction of the candle's range.
+- R-47  A08 XW-15 [table L3275; not in AFR] MATCH (AUDIT table; not in AFR)
+  The switches, the structure-exit boot guard, the processor's arguments and the structure-exit block at the interface (A01 S-33 and A02 V-22 at A08's…
+  Owner text: MATCH: the switches, the guard and the structure-exit block behave as their comments state; at the committed values the guard and the structure-exit block do not run. A01 S-33, S-35 and A02 V-22 keep their records. Cite…
+  A11-side facts -> P4-S001 to P4-S010. The switches, the boot guard and the block as read at the call sites; at the committed values neither the guard nor the block runs.
+- R-48  A08 XW-22 [table L3282; not in AFR] MATCH (AUDIT table; not in AFR)
+  The consumer interfaces of A08 code as a whole: the importers, the consumers that receive A08 objects or values, and the readers of A08's tables, sta…
+  Owner text: MATCH at the interface: no consumer outside these lists was found, and each receives the A08 object or value that its call names; the consumers' internal logic is their owners' (D-41, P3). Owner the consumers' topics (A…
+  A11-side facts -> P4-S024 to P4-S029, P4-S183. The structure exit receives the ZoneCache through its constructor, reads only the fields listed and imports _strong_close; its internal logic is recorded in sections 2 and 3.
+- R-51  A10 AS-28 [table L1419; not in AFR] MATCH (AUDIT table; not in AFR)
+  The entry row's product posture for an unknown product (A01 M-28's A10 side)
+  Owner text: MATCH (A10 side: no fallback, as HIGH #7 states); failure handling; owner A10 (the entry site); A01 (M-28 unchanged); A11 (the exit site's "MIS" fallback)
+  A11-side facts -> P4-S094, P4-S095. The exit site falls back to "MIS" with a WARNING for an unknown protocol (OP L2328-2337).
+
+### 12.4 M1 records, P4's added side (5)
+- R-07  A03 R-14 [record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+  UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without ORDER BY
+  Owner text: A10 (multiplicity); A13, A11.
+  A11-side facts -> P4-S022, P4-S023, P4-S060, P4-S124. P4's single-row choices: the trade lookup takes the first of several same-symbol trades under an ORDER BY on symbol only; the SL-leg read is ORDER BY placed_at LIMIT 1; the cancel helper and the OCO helper read every qualifying row. Multiplicity stays A10's; the record stays UNKNOWN / NOT ESTABLISHED.
+- R-09  A04 OA-16 [record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED
+  The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without it…
+  Owner text: A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback).
+  A11-side facts -> P4-S047. The structure exit's MARKET fallback passes no market_protection.
+- R-15  A09 PD-04 [record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISS | OPEN QUESTION
+  `calc_sl_limit_price`'s "Always > 0 for a positive trigger" fails for a SELL trigger below about 0.0503 at the default offset and tick; its "Raises"…
+  Owner text: A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface.
+  A11-side facts -> P4-S065. On the structure trail a LONG stop trailed to about one tick can produce a 0.0 limit, which the manager does not check before modify_order.
+- R-41  A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+  The backstop wiring of `round_trip_costs_or_zero` (E4) and the GTT close's "CNC"
+  Owner text: A04 (the wrapper); A12, A11 (the calls)
+  A11-side facts -> P4-S098, P4-S102. The normal exit path calls round_trip_breakdown directly inside its own fail-open try (charges 0.0), not the E4 wrapper.
+- R-43  A05 CA-25 [table L1092; not in AFR] MATCH (AUDIT table; not in AFR)
+  The read API
+  Owner text: A05; A11 (the caller)
+  A11-side facts -> P4-S015, P4-S016, P4-S183. The structure exit uses only the push registration and no candle read method.
+
+### 12.5 M2 pointers (plan annex 3)
+- A05 HA-03 (P3, P4): whether a consumer mixes live and historical candles -> P4-S183 (the structure exit acts on
+  pushed live candles, real or synthetic, and on A08's zone sets; the smart target is P3's).
+- A08 FC-16 (P4): the structure exit reads both zone sides -> P4-S025 (support for LONG, resistance for SHORT).
 
 ## 13. UNKNOWNs (H34) and points for the AUDIT
 STATUS: IN PROGRESS

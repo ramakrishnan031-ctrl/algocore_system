@@ -1009,7 +1009,7 @@ modifies; C9"). CO.execute is A10's entry-side code and is not studied again; th
   variety="co")` (CO L123-133; comments "CO uses SL order_type" L128 and "built-in SL bracket" L131); a BrokerError is
   re-raised (L134-135).
 - P3-S110 FACT (facts relied on by P3, proved): (1) the cover order's stop is the `trigger_price=sl_price` of this
-  single placement: CO.execute (CO L94-165) places no other order, and returns `entry_broker_order_id =
+  single placement: CO.execute (CO L91-165) places no other order, and returns `entry_broker_order_id =
   co_placed.broker_order_id` with `sl_broker_order_id=""` ("OPC5: SL inside CO bracket", L158-159) and
   `order_protocol="CO_PLUS_TGT"` (L164). (2) OP stores that id as the ENTRY row with `order_type "SL"` and `variety
   "co"` for CO_PLUS_TGT (OP L4662, L4666-4675) and writes no SL row for an empty id (OP L4680). (3) That ENTRY row is

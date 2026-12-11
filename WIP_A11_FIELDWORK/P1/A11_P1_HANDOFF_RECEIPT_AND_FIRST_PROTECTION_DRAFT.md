@@ -673,9 +673,9 @@ STATUS: DONE (4.1 to 4.4)
   `sl_clamp_price=legs.sl_trigger_price if legs.sl_clamped else None`, `tgt_clamp_price=legs.tgt_price if
   legs.tgt_clamped else None`) and OP L3322-3326 (CO_PLUS_TGT: `intended_sl=None`, no clamp prices); the third caller,
   OP L3763, is P2's. The method runs only after the persist and the tracking succeeded (OP L3104-3126, L3308-3326): not
-  on the GTT, SL-only or failure routes (OP L2909-2953, L2961-2975, L2979-3043, L3090-3102, L3202-3306). The docstring
-  states "ALERT-ONLY — never cancels or re-places" and "Ground truth = the persisted exit order rows (which mirror what
-  was sent to the broker)" (OP L4225-4234; intent source). (lead: A10 P5-S009)
+  on the GTT, SL-only or failure routes (OP L2909-2953, L2961-2975, L2979-3043, L3090-3102, L3202-3233, L3254-3269,
+  L3297-3306). The docstring states "ALERT-ONLY — never cancels or re-places" and "Ground truth = the persisted exit
+  order rows (which mirror what was sent to the broker)" (OP L4225-4234; intent source). (lead: A10 P5-S009)
 - P1-S093 FACT (what it reads): `self._om.get_orders_for_trade(trade_id)` (OP L4248-4249), that is `SELECT * FROM
   orders WHERE trade_id = ? ORDER BY placed_at` (OM L763-769). On any read exception it logs ERROR
   "order_placer.exits_verify_read_failed" and returns (OP L4250-4255), with no verdict written and no alert. It makes no
@@ -770,9 +770,9 @@ STATUS: DONE (4.1 to 4.4)
   (git grep, D-07 exclusions; a reader taking whole rows without naming the columns would not show in that search):
   no component found reads the verdict to act. Readers of the retry flag besides the scheduling query: the same report
   (L491) and a pre-flight check (scripts/preflight/checks/state.py L140-152; outside A11). INTERPRETATION: what P1's
-  code records is that orders were submitted and their ids
-  stored; nothing on P1's routes establishes that the broker holds working protective orders after the first
-  placement; later confirmation rests on the order monitor's polls (A04's; exit events P4's) and on the reconciler
+  code records is that orders were submitted and their ids stored; nothing on P1's routes establishes that the broker
+  holds working protective orders after the first placement; later confirmation rests on the order monitor's polls
+  (A04's; exit events P4's) and on the reconciler
   (A12's; the orders table's `reconciliation_status`, core/schema.sql L358-361). UNKNOWN / NOT ESTABLISHED: whether, at
   runtime, protective orders recorded this way were working at the broker.
 
@@ -822,7 +822,7 @@ STATUS: DONE
   every `order_protocol` is "LIMIT_TRIPLE" (P1-S012).
 - P1-S109 FACT (no cancel on the other first-protection routes): P1's methods make no cancel call on the generic
   exception route (OP L2909-2945; the emergency exit's own cancel, `_cancel_trade_resting_exits` at OP L3879, is P2's),
-  the resolver-None routes (OP L2578-2583, L2979-2992, L3223-3233), the tracking-failure routes (OP L2653-2658,
+  the resolver-None routes (OP L2578-2583, L2979-2992, L3223-3233) or the tracking-failure routes (OP L2653-2658,
   L3090-3102, L3297-3306). INTERPRETATION: on those routes an order accepted by this attempt stays at the broker
   unless another component cancels it; for the SL left by a non-BrokerError from the TGT call, see P1-S037. (On CO's
   exception route, OP L3202-3220, CO placed no order of its own that was returned to OP; the entry's bracket stop is
@@ -855,7 +855,7 @@ STATUS: DONE
 - P1-S113 FACT (the durable association): the orders rows inserted at the first placement (trade_id, leg, the broker
   order id as `order_id`, status 'PENDING', prices; P1-S041, P1-S054, P1-S087) are the only durable record linking the
   trade to its protective orders; the trades table has no column naming a protective order (core/schema.sql
-  L117-250). The trades row gains, at most, `needs_tgt_retry = 1` (SL-only route, P1-S089) and the
+  L117-255). The trades row gains, at most, `needs_tgt_retry = 1` (SL-only route, P1-S089) and the
   `exits_verified` / `exits_verify_detail` verdict (P1-S099); its status is not changed by the protective methods
   (P1-S102).
 - P1-S114 FACT (the target on record): the recalculated target is not written to the trades row (P1-S033); the trades
@@ -882,8 +882,9 @@ STATUS: DONE
 - P1-S117 FACT (restart, cited FH-37 fact relied on; P7's): `rehydrate_fill_map` rebuilds only SL, TGT and EOD rows
   from the orders table (OP L818-820) and skips ENTRY rows (docstring OP L790-794); the rebuilt rows carry no
   tgt_risk_reward, side, sl_price, tgt_price or intent (OP L824-832). INTERPRETATION: an entry that fills after a
-  restart finds no ENTRY row, so the handlers return at OP L1778-1780, L1813-1815 or L1945-1946 and none of the six protective calls runs
-  for it (P1-S017 (i)); what protects such a position is outside P1's code (P7, FH-37; A12's reconciler).
+  restart finds no ENTRY row, so the handlers return at OP L1778-1780, L1813-1815 or L1945-1946 and none of the six
+  protective calls runs for it (P1-S017 (i)); what protects such a position is outside P1's code (P7, FH-37; A12's
+  reconciler).
 
 ## 7. FH-35 as used, and the configuration keys read (H29)
 STATUS: DONE (7.1 to 7.3)

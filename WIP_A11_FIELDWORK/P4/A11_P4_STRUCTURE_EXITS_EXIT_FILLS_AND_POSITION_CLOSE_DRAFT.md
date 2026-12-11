@@ -5,6 +5,7 @@ no recommendation. Baselines: legacy clone at 970aabf3c78d777d9d34549e021f7c8e75
 algocore_system main at 1c164c94082b37d2eb473807416bcba953c5b878. Ledger: Revision 2
 (A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt). Abbreviations: OP orders/order_placer.py; OM
 orders/order_manager.py; SEM orders/structure_exit_manager.py.
+Draft status: sections 1 to 14 DONE (11-Dec-2026); statements P4-S001 to P4-S193.
 
 Conventions. Every line reference is at the legacy baseline 970aabf (paths relative to the clone). Further
 abbreviations: SS core/state_store.py; ZA broker/zerodha_adapter.py; MON broker/order_monitor.py; CS
@@ -1502,4 +1503,97 @@ whose labels stand unchanged. No proposal and no recommendation is made.
   exit-fill handler reads both (OP L2324, L2328, L2437, L2490) -> P4-S077.
 
 ## 14. Boundary pointers met and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S189 to P4-S193. Pointers only: nothing on the far side of a boundary is
+studied here, and the scope questions do not expand the study (BRIEF_COMMON section 3).
+
+### 14.1 Boundary pointers met: other topics
+- P4-S189 [FACT] Other topics met by this code, recorded only as far as BRIEF_COMMON section 3 allows (the call, its
+  arguments, the contract or value consumed, the predicate):
+  (a) A01 (main.py, wiring and call sites): the switches and the boot guard (main.py L3421-3443), the zone
+  infrastructure (L3549-3572), the structure-exit block (L3804-3837), its stop in `_shutdown` (L1599, L1617,
+  L1737-1741; call L4252), OM built before OP (L3046-3050, L3061), the protocols' adapter and the engine (L3014-3019,
+  L3040-3042), the placer's own adapter (L3081) and the orphan callback (L820-843) -> P4-S001 to P4-S008, P4-S076,
+  P4-S091, P4-S120;
+  (b) A02 (keys, code defaults, committed values; production UNKNOWN): structure_exit.* (SEM L127-134; CL L1577-1607;
+  SYS L634-639), capital.sl_limit_offset_pct (main.py L3829-3830; CL L346, L357-363; SYS L204),
+  capital.emergency_exit_buffer_pct as not read (CL L351, L374-379; SYS L206), the sr_detector switches (main.py
+  L3421-3427; SYS L509, L529) and, at the A12 handoff, order_reconciler.stuck_exiting_timeout_minutes (SYS L474; CL
+  L1035, L1061-1066) -> P4-S009, P4-S044, P4-S139, P4-S160 to P4-S168;
+  (c) A03 (this code's reads and writes, their order and predicates): get_open_intraday_positions (SS L1207-1250), the
+  EXITING mark (SEM L351-356), the resting-exit read and CANCELLED writes (SEM L369-374, L396-402), the EOD row INSERT
+  (SEM L479-499), the SL-row read (SEM L606-611), close_trade's UPDATE (OM L640-673), FH-04's row update (OM L741-752),
+  the trail-count copy (OP L2499-2502), the rehydration query (SS L1057-1077), and the schema's trigger, CHECK lists and
+  superseded_by as consumed (core/schema.sql L155-161, L291-300, L343-346, L364) -> P4-S035, P4-S037, P4-S049, P4-S059,
+  P4-S085, P4-S104, P4-S115, P4-S143 to P4-S145, P4-S173;
+  (d) A04 (adapter and monitor contracts relied on): place_order (ZA L494-506, L560-562, L567-569), cancel_order (ZA
+  L1021-1082), modify_order (ZA L1084-1155), get_positions (ZA L1266, L1277), the adapter's tick fallback (ZA
+  L1383-1407); the monitor's publications (MON L999-1012, L1037-1051, L1334-1342), status mapping (MON L85-89,
+  L779-790), substitutions (MON L989-990, L1006-1007), exit-leg exemptions (MON L828-829, L911, L943-944, L1085-1086,
+  L1149-1150) and orphan path (MON L705-709, L716-733, L746-757); the rate limiter (broker/rate_limiter.py L202-246);
+  the cost calculator (broker/cost_calculator.py L272-290, L303-345) -> P4-S041, P4-S046, P4-S047, P4-S066, P4-S083,
+  P4-S086, P4-S090, P4-S091, P4-S096, P4-S098, P4-S122, P4-S171;
+  (e) A05 (candles): the push registration and the timer thread (SEM L150, L168; CS L233-251, L353-368) and synthetic
+  flat candles (CS L331-347) -> P4-S015, P4-S016, P4-S031, P4-S073, P4-S183;
+  (f) A06: the signal processor's arrival hook that enqueues the zone warm (signals/signal_processor.py L365-373),
+  cited only -> P4-S003;
+  (g) A07 (strategy files): met only through the boot guard's A4 rule on each enabled strategy's trailing_sl_enabled
+  (core/config_auditor.py L222-239) -> P4-S002;
+  (h) A08 (S&R outputs as consumed, never recomputed): ZoneCache.get and its TTL (sr_detector/zone_cache.py L5, L33,
+  L41-49), the zone fields read, `_strong_close` (sr_detector/retest_confirm.py L130-137) and the warmer (main.py
+  L3549-3572) -> P4-S003, P4-S017, P4-S024 to P4-S031, P4-S174;
+  (i) A09 (call site, inputs, value and use only): DEFAULT_TICK (PM L27), EMERGENCY_EXIT_BUFFER_PCT and
+  marketable_limit_price (PM L124, L127-153), calc_sl_limit_price (PM L162-217), round_to_tick (SEM L529) and
+  release_used (OP L2448-2458; capital/fund_manager.py L1204-1214) -> P4-S044, P4-S057, P4-S064, P4-S065, P4-S112,
+  P4-S113;
+  (j) A10 (entry side; owner of OP and OM): the fill-map writers and the handlers (OP L1767-1959), entry_actual_price
+  as the entry side left it (OP L2323), FH-37 cited with one fact proved (OP L773-839); no answer here relies on FH-36
+  or FH-38 -> P4-S077, P4-S078, P4-S101, P4-S173;
+  (k) A12 (pointer at the handoff): the stuck-EXITING check (ORC L1500-1551; SS L1468-1508) and the EOD square-off
+  (orders/eod_squareoff.py L11-13, L37, L1063) -> P4-S139 to P4-S142;
+  (l) A13 (the call and its consequence): the kill switch's EXITING mark and resting-exit cancel, met as another exit
+  path (KS L1521, L1598), and the soft kill raised by main.py's orphan callback for an exit leg (main.py L820-843) ->
+  P4-S091, P4-S149, P4-S150;
+  (m) also met: the effect census (core/effect_telemetry.py L248-256; A15's mechanism) -> P4-S018, P4-S019; and the
+  alerts' delivery after `notifier.send` (SEM L330-347; OP L2416-2421), outside A11 (the ledger's owner text for
+  L1-093 names A14 for delivery) -> P4-S033, P4-S110.
+
+### 14.2 Pointers inside A11 (P1 to P3, P5 to P7) and the leads named in BRIEF_P4
+- P4-S190 [FACT] Pointers to the other parts, and where the leads were met (every fact used was proved again from the
+  code in the statements named):
+  P1: the first SL and TGT placements and their fill-map writes (OP L2634, L3050, L3071, L3278) and the cancel call at
+  OP L3267 (P1's). Leads: P1-S112 (the legs' monitor registration; their events return to the exit branches) ->
+  P4-S077, P4-S078, P4-S081, P4-S082, P4-S096, P4-S097; P1-S117 (FH-37) -> P4-S173, P4-S175, P4-S176; P1-S119 (the maps
+  read at the exit fill) -> P4-S094, P4-S095, P4-S155, P4-S156; P1-S144 as corrected by the P1 check (P1's cancels; the
+  OCO helper is P4's) -> P4-S118 to P4-S125; P1-S161 (the pointers inside A11) -> this statement.
+  P2: the SL and TGT re-placements and the TGT retry (OP L2786, L3708, L3729; L2699), the emergency exit's EOD leg (OP
+  L3977) and its EXITING mark (OP L3817-3829). Leads: P2-S129 and P2-S133 as checked (SEM's own mark and cancel) ->
+  P4-S035 to P4-S039, P4-S150; P2's side of L1-011 and L1-045 (P2-S144, P2-S145, P2-S148, P2-S149 as checked) ->
+  P4-S044, P4-S045, P4-S064, P4-S166; R-09 (P2-S150, P2-S152) -> P4-S047.
+  P3: the managers' own side of the unregistration (SmartTgtManager, BreakevenManager; OP L2489-2526), the other
+  modify_order callers (P4-S074), the SL-breach monitor's intent (orders/sl_breach_monitor.py L176), and the first
+  answers of L1-059, R-07, R-15 and R-43 -> P4-S074, P4-S115, P4-S183, P4-S184.
+  P5: delivery exits and the CNC GTT path (orders/cnc_gtt_monitor.py L296-300, L584), the first answers of L1-052,
+  L1-089 and R-41, and the added side of R-10 -> P4-S095, P4-S184.
+  P6: the OrderFilled and PositionClosed receivers (orders/slippage_recorder.py L113-114; orders/shadow_tracker.py L194,
+  L269), the shadow tracker's unused import (orders/shadow_tracker.py L56) and the first answer of L1-048 -> P4-S076,
+  P4-S114, P4-S159.
+  P7: FH-37 and the monitor's own rehydration, the races between exit paths, the consolidation of C11 and H29 to H34,
+  and the added sides of R-16 and L1-028 -> P4-S135, P4-S147 to P4-S154, P4-S169 to P4-S182, P4-S185.
+
+### 14.3 Scope questions
+- P4-S191 [OPEN QUESTION] SQ-1 (the end of a structure exit). The flatten order is not in the placer's fill map (SEM
+  L412-510; P4-S050), so in-process its fill reaches no close in A11's code; the trade is finished by A12's stuck-EXITING
+  check after the timeout (ORC L1500-1551, L1540-1545; P4-S139, P4-S140) or, after a restart, by the rehydrated EOD row
+  closing as EOD_SQUAREOFF (OP L773-839; P4-S175), and a resumed OPEN trade may be flattened again while the earlier
+  flatten rests (P4-S140). Is the end-to-end outcome of a structure exit (its closure classification, costs and capital
+  release) to be followed further inside A11 (P7), or left to A12 at the handoff recorded in P4-S142?
+- P4-S192 [OPEN QUESTION] SQ-2 (exit-leg orders rows written from the monitor's figures). FH-04 writes an exit leg's
+  row from the monitor's watch entry, so a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL
+  poll was seen (OM L148-171; MON L895-908, L989-994; P4-S086, P4-S087), and nothing in A11's code writes the fill to
+  that row later. Is the row's content A04's to examine (the monitor's event figures) or A11's (the exit-leg record),
+  given that ledger Revision 2 marks FH-04 "P4 (cited)" and D-52 D1 places its exit-leg branch in A11's study?
+- P4-S193 [OPEN QUESTION] SQ-3 (exit legs that nothing ends). An exit leg the broker reports EXPIRED stays watched with
+  an "unknown_status" log on every poll (MON L785-790), and one that stays PARTIAL is exempt from every monitor timeout
+  and cancel (MON L828-829, L943-944, L1085-1086); no code in A11's scope ends either (P4-S090, P4-S130). Is the
+  eventual end of such a leg (the monitor's, A04; the reconciler's, A12) a path the plan should place, or does A11 stop
+  at the consequence recorded in P4-S127 to P4-S134?

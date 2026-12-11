@@ -1348,4 +1348,67 @@ STATUS: DONE (11.1 and 11.2)
   (P1-S119; P4's consumer).
 
 ## 12. Boundary pointers met (A03, A04, A09, A10, A12, A13; P2 to P7 inside A11) and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE (12.1 to 12.3)
+
+### 12.1 Boundary pointers met (H33, P1's code)
+
+- P1-S160 FACT (pointers to other topics; each crossing recorded at the call site only):
+
+  | Topic | Where P1's code meets it | Statements |
+  |---|---|---|
+  | A01 (main.py wiring) | OrderPlacer, protocols, engine, SmartTgtManager, CncGttPlacer construction (main.py L2973-2988, L3014-3046, L3061-3088) | P1-S012, P1-S026, P1-S028, P1-S060, P1-S062, P1-S104, P1-S120 to P1-S123 |
+  | A02 (configuration) | `capital.sl_limit_offset_pct`, `capital.emergency_exit_buffer_pct`, `smart_tgt.*`, `delivery_enabled` (definitions and validators in core/config_loader.py) | P1-S123, P1-S124 |
+  | A03 (persistence) | the orders INSERT (OM L360-391), the trades UPDATEs (OM L282-287; core/state_store.py L1644-1656), the schema columns read or written (core/schema.sql L198, L238-239, L316-364), the store's `transaction()` | P1-S041, P1-S087, P1-S089, P1-S099, P1-S113, P1-S127 |
+  | A04 (adapter, monitor) | `place_order` (contract broker/zerodha_adapter.py L494-545, validation L2080-2115, tick snap L560-569 and L1383-1463), `cancel_order` (L1021-1082), `get_quote` and Quote (L209-222, L1796-1797), PlacedOrder (L141-154); the monitor's publish sites and poll loop (order_monitor L508-513, L623-631, L989-1012, L1033-1064, L1319-1349) and `track` | P1-S002, P1-S003, P1-S065, P1-S076, P1-S083, P1-S100, P1-S105, P1-S106, P1-S112, P1-S132 to P1-S134, P1-S149 |
+  | A09 (formulas, capital) | `calc_tgt_price`, `clamp_exit_into_band`, `calc_sl_limit_price`, `DEFAULT_TICK` (cited); `commit_to_used` (call only) | P1-S016, P1-S033, P1-S072 to P1-S075, P1-S081, P1-S135, P1-S138, P1-S152, P1-S153 |
+  | A10 (entry side) | the handlers' call sites, place() and `_persist_entry_orders` (FH-38), `record_entry_fill`, `insert_orders_atomic` (helper cited), the cancel call at OP L4442; A10 records used as leads | P1-S004 to P1-S015, P1-S110, P1-S139 to P1-S142 |
+  | A12 (reconciliation, session close) | the reconciler as the later finder of unrecorded or unprotected orders and as another writer of `needs_tgt_retry` (orders/order_reconciler.py L4461); the orders table's `reconciliation_status` | P1-S089, P1-S102, P1-S116, P1-S117, P1-S130 |
+  | A13 (kill switch) | `_fire_hard_kill_for_unprotected_position` -> `kill_switch.hard_kill` (OP L3795-3815): the call and its consequence only | P1-S036, P1-S040, P1-S042, P1-S044, P1-S051, P1-S053, P1-S056, P1-S058, P1-S086, P1-S088, P1-S137, P1-S147 |
+  | A14 (alert delivery; named in AS-11's owner text) | the notifier object wired at main.py L3078, used by the after-check's EXIT CHECK alert | P1-S098, P1-S145 |
+
+- P1-S161 FACT (pointers inside A11): P2: the generic failure route's helpers (`_is_ltp_validation_error`,
+  `_add_to_exit_retry`, `_emergency_market_exit`, `_fire_hard_kill_for_unprotected_position`,
+  `_cancel_trade_resting_exits`), the TGT retry that consumes `needs_tgt_retry`, the after-check's third caller
+  (OP L3763) and the cancels at OP L2753, L2776, L3698, L3856 (P1-S036, P1-S089, P1-S092, P1-S110, P1-S131); P3: what
+  SmartTgtManager and BreakevenManager do with a registration, and the CO bracket's modification (P1-S029, P1-S068,
+  P1-S143); P4: the exit-leg branches of the handlers, `_handle_exit_fill`, the product and intent derived from the exit
+  rows' protocol, and `_cancel_oco_siblings` (P1-S112, P1-S119, P1-S144); P5: FEE's DELIVERY branch,
+  `CncGttPlacer.place_for_fill` and `_finalize_cnc_gtt` (P1-S038, P1-S060, P1-S102); P6: SlippageRecorder's
+  asynchronous OrderFilled subscription (P1-S157); P7: `rehydrate_fill_map` (FH-37) and the consolidation of C11 and H29
+  to H34 (P1-S117, P1-S129, P1-S130).
+- P1-S162 FACT (a cross-pointer to another part's ledger item): L1-090 (A09 GA-02, [P2]) asks whether the TGT-retry
+  flag writes can move a closed trade's `updated_at`. P1's first-protection writes that stamp `trades.updated_at` are
+  `record_exits_verification` (OM L286; calls at OP L2547, L2970, L4348) and `mark_needs_tgt_retry`
+  (core/state_store.py L1651, L1654; call at OP L2620), both without a status predicate (P1-S089, P1-S099); at the
+  first placement the trade has just filled. The item stays P2's.
+
+### 12.2 Scope questions
+
+- P1-S163 OPEN QUESTION (scope): none that requires expanding P1's study. Files outside the nine index files and the
+  FH rows were read only at their call sites or to prove a single fact relied on: core/events.py, core/logger.py,
+  core/exceptions.py, core/ids.py, core/constants.py, core/config_loader.py, core/state_store.py, core/schema.sql,
+  broker/zerodha_adapter.py, broker/order_monitor.py, broker/rate_limiter.py, orders/price_math.py,
+  orders/order_reconciler.py, orders/smart_tgt_manager.py, orders/breakeven_manager.py, orders/slippage_recorder.py,
+  alerts/critical.py, scripts/alert_watcher.py, scripts/preflight/checks/state.py, reports/daily_trade_review.py,
+  main.py and config/system_config.yaml (committed values only). The one candidate considered and not raised: whether
+  CRITICAL log lines reach an operator; the code shows they do not become alerts (P1-S085), and anything outside the
+  code is UNKNOWN (P1-S158 (6)).
+
+### 12.3 Open points for Claude (range and record notes; nothing here changes a record)
+
+- P1-S164 FACT (notes for the lead):
+  (1) FH-08's DELIVERY branch is given as "FEE L150 to L175" in the plan and brief; at the baseline the branch is
+  FEE L146-177 (comment L146-150, code L151-177; the return closes at L177) (P1-S060).
+  (2) FH-03 (P4's row) gives the route (c) exit-leg skip as "OP:1955-1966"; at the baseline that skip is OP L1948-1959,
+  and OP L1961-1968 begin the zero-fill path (P1-S006, P1-S017).
+  (3) The FH-38 range "OP._persist_entry_orders OP:4677-4701" is the SL and TGT blocks inside the method; the method
+  spans OP L4637-4706 (P1-S140).
+  (4) Ledger L1-093 (A10 AS-11): its "Classification" field holds an alert-body fragment ("TGT: Rs <tgt_price>
+  (tick)", "Smart TGT monitoring (…) (AUDIT line 1324)"), its "Status" field "minor, basis above. (AUDIT line 1328)" and
+  its "Treatment" field the classification text; copied unchanged in section 10; the source is A10_AUDIT_2026-12-09.md
+  L1319-1329 per the ledger.
+  (5) P1-S055 carries the label KNOWN DEFECT (provisional) with "latent": the call at OP L3267 cannot bind as written,
+  but its route is unreachable on the committed wiring (P1-S012); the lead may prefer a different label.
+  (6) The ledger's FH-35 settings include `emergency_exit_buffer_pct`, which P1's own methods do not read (only
+  `_emergency_market_exit`, OP L3905, P2's) (P1-S122).
+

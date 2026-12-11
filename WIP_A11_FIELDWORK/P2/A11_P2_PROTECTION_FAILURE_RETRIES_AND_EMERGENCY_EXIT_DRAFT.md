@@ -1360,8 +1360,8 @@ boundary owner's subject is not studied here.
   (c) A03 (store reads and writes, trigger, transaction): SS L506-541, L1468-1508, L1639-1770; core/schema.sql L291-300;
       OM L289-391 (P2-S021 to P2-S026, P2-S034, P2-S048 to P2-S051, P2-S127, P2-S128, P2-S154).
   (d) A04 (adapter and helpers, contracts only): ZA place_order L494-689, cancel_order L1021-1082, get_positions
-      L1221-1288, get_quote_raw L1808-1826, _resolve_tick and _snap_order_to_tick L1383-1463, _validate_place_order
-      L2080-2125; broker/position_helpers.py L27-68; broker/order_monitor.py L252-310; core/exceptions.py. A04 R-10
+      L1221-1295, get_quote_raw L1808-1826, _resolve_tick and _snap_order_to_tick L1383-1463, _validate_place_order
+      L2080-2137; broker/position_helpers.py L27-68; broker/order_monitor.py L252-310; core/exceptions.py. A04 R-10
       (RD-05, P4's record: get_positions gives [] for an unexpected response) bears on P2-S141.
   (e) A05 (feed and cache): data/live_feed.py L211-244, L593-618; core/instrument_cache.py L223-236, L278-285 (P2-S085
       to P2-S094, P2-S189).

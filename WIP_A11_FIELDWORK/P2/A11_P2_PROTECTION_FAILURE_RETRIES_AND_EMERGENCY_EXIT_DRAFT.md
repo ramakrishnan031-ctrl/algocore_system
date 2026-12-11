@@ -1134,7 +1134,7 @@ added facts proved here.
   core/time_authority.py now_ist (L94-99), which returns a tz-aware IST datetime.
 
 ## 10. The cited-only row FH-36 (pointers; any fact relied on, proved)
-STATUS: DONE (11-Dec-2026). Statements P2-S202 to P2-S204. FH-36 is cited only (ledger L913-917: "The carve-out calls,
+STATUS: DONE (11-Dec-2026). Statements P2-S202 to P2-S204. FH-36 is cited only (ledger L913-916: "The carve-out calls,
 CITED ONLY from A10 STUDY 5.9 and A10 AL-20 (not re-studied; A09's formulas not re-audited)"). Lead: A10 AL-20, A10
 STUDY 5.9.
 

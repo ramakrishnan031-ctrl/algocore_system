@@ -964,6 +964,13 @@ STATUS: DONE (8.1 to 8.4)
   read (LIM L256) and up to two order placements (LIM L382-391, L466-474) or one (CO L200-208), plus cancel calls on a
   persist failure (section 5), each of which may wait on the adapter's rate limiter (A04's); the monitor's poll cycle
   does not advance meanwhile (P1-S023). UNKNOWN / NOT ESTABLISHED: the durations (A10 AL-10 stays UNKNOWN).
+- P1-S157 FACT (other subscribers of the same events): `EventBus.publish` first submits the asynchronous subscribers to
+  their executors and then calls the synchronous ones in registration order (core/events.py L298, L317-336).
+  OrderManager subscribes synchronously to OrderStatusChanged (OM L143-144) and is constructed with the bus before
+  OrderPlacer (main.py L3046-3050, L3061), so on route (c)'s event OM's handler runs before OP's (OM's handler is A10's
+  and, for exit legs, P4's FH-04). SlippageRecorder subscribes to OrderFilled with `async_dispatch=True`
+  (orders/slippage_recorder.py L113; constructed at main.py L3095; P6's), so its work runs on its own executor thread,
+  not on the monitor's.
 
 ### 8.2 Restart and recovery (H31)
 

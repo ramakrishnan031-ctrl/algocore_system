@@ -6,6 +6,7 @@ Baselines: legacy clone at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (static read
 Map: P1 to P6 drafts and checks (leads only; every fact below proved again from the code; "map:" cites the lead).
 Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
 No ISSUE or MATCH classification; no V2 proposal; no recommendation.
+Status: all fifteen sections DONE; statements P7-S001 to P7-S133.
 
 ## 1. Inputs used and reachability of every A11 component at the committed configuration
 STATUS: DONE (P7-S001 to P7-S008)
@@ -1249,7 +1250,7 @@ RAMA.
   record.
 - P7-S123 OPEN QUESTION (P3-SQ3). Facts: STM sends its trailed stop through the adapter's `modify_order` (STM L596;
   P7-S112) with the price from its own trail arithmetic (STM L503-526); the broker's treatment of a stop beyond the
-  last price is A04's contract and runtime (P7-S116 (9)). OPEN FOR RAMA: whether the split (request side in A11,
+  last price is A04's contract and runtime (UNKNOWN / NOT ESTABLISHED; map: P3-S116; P7-S117). OPEN FOR RAMA: whether the split (request side in A11,
   broker side in A04 and H34) is the intended one.
 - P7-S124 OPEN QUESTION (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test caller (P7-S006 row 14); SBM defines
   `set_token_map` (SBM L69), and the only non-test `set_token_map(` call is the candle store's (main.py L3946; search:

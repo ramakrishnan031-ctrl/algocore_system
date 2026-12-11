@@ -186,7 +186,56 @@ STATUS: DONE (the protective methods' own behaviour, including whether they rais
   (lead: A10 AS-11)
 
 ## 2. The manager registrations (the call side; FH-05)
-STATUS: IN PROGRESS
+STATUS: DONE (the managers' own side is P3's)
+
+- P1-S025 FACT: both registrations are made only in `_handle_entry_fill` (route (a)) and after its protective call
+  (OP L2156-2171): first BreakevenManager (OP L2173-2199), then SmartTgtManager (OP L2201-2240). Routes (b) and (c)
+  make no registration (OP L1788-1912, L1914-2087). Neither registration reads the protective outcome (P1-S020); each
+  runs whatever the protective call did. (lead: A10 P5-S004)
+- P1-S026 FACT (BreakevenManager gate): four conditions, all required (OP L2174-2179): `fill_entry.order_protocol ==
+  "LIMIT_TRIPLE"`; `self._breakeven_manager is not None`; `getattr(fill_entry, "strategy_obj", None) is not None`;
+  `getattr(fill_entry.strategy_obj, "trailing_sl_enabled", False)`. `_FillEntry` declares `__slots__` without
+  "strategy_obj" (OP L498-503) and defines no such attribute (OP L479-536), so an instance cannot carry it and the
+  third condition is false for every row; no code in the clone sets `strategy_obj` on a fill-map row (git grep, D-07
+  exclusions: the only fill-entry uses are OP L2177, L2178 and L2183). Separately, main.py constructs the OrderPlacer
+  without `breakeven_manager` (main.py L3061-3086), so `self._breakeven_manager` keeps its default None (OP L577, L622).
+  INTERPRETATION: the BreakevenManager registration is not reached on the committed wiring and could not be reached
+  even with a manager wired. (lead: A10 AL-06)
+- P1-S027 FACT (BreakevenManager call, as written): inside `try` (OP L2180-2193): `get_trade(trade_id)` (L2181); a None
+  row skips the registration with no log (L2182, no `else`); otherwise `register_trade(trade_id=trade_id,
+  symbol=fill_entry.symbol, direction=fill_entry.direction, entry_price=float(event.avg_fill_price),
+  target_price=float(trade_row.get("tgt_initial", 0) or 0), breakeven_trigger_pct=float(s.trailing_sl_breakeven_trigger_pct),
+  partial_lock_trigger_pct=float(s.trailing_sl_partial_lock_trigger_pct),
+  partial_lock_sl_pct=float(s.trailing_sl_partial_lock_sl_pct))` with `s = fill_entry.strategy_obj` (L2183-2193); the
+  keywords match `BreakevenManager.register_trade`'s parameters (orders/breakeven_manager.py L116-126). Any exception
+  is logged (`log_exception`, then ERROR `order_placer.breakeven_register_failed` with trade_id and the error text) and
+  not re-raised (L2194-2199); the return value is not read.
+- P1-S028 FACT (SmartTgtManager gate): three conditions (OP L2204-2208): `fill_entry.order_protocol == "CO_PLUS_TGT"`;
+  `self._smart_tgt_manager is not None`; `self._smart_tgt_config is not None`. main.py passes both
+  (`smart_tgt_manager=smart_tgt`, main.py L3071; `smart_tgt_config=app_config.system.smart_tgt`, main.py L3072; the
+  manager is constructed at main.py L2973-2988), and the OrderPlacer constructor raises ValueError if a manager is given
+  without a config (OP L597-603). INTERPRETATION: with every `order_protocol` "LIMIT_TRIPLE" on the committed wiring
+  (P1-S012), the first condition is never met and `SmartTgtManager.register_trade` is not reached from OP.
+  (lead: A10 AS-01, AL-06)
+- P1-S029 FACT (SmartTgtManager call, as written): inside `try` (OP L2209-2232): `get_trade(trade_id)` (L2210); a None
+  row raises `RuntimeError("trade ... vanished before register")` (L2211-2212); `initial_sl =
+  float(trade_row["sl_initial"])` (L2213; a NULL column would raise TypeError); `token = 0`, replaced by
+  `instrument_cache.get_by_symbol(symbol).instrument_token` when a cache is set, any exception there resetting it to 0
+  (L2214-2221, comment "cache miss; smart_tgt tolerates 0"); then `register_trade(trade_id, symbol,
+  instrument_token=token, direction, entry_price=event.avg_fill_price` (unconverted)`, initial_sl,
+  qty=event.filled_qty, trigger_pct=self._smart_tgt_config.trigger_pct, step_pct=self._smart_tgt_config.step_pct)`
+  (L2222-2232), whose keywords match `SmartTgtManager.register_trade`'s parameters (orders/smart_tgt_manager.py
+  L237-248). `trigger_pct` and `step_pct` are read as plain attributes with no fallback (L2230-2231). Any exception,
+  including the RuntimeError above and the ValueError that `register_trade` raises for a trade already registered
+  (smart_tgt_manager.py L251, L260-262), is logged (`log_exception`, then CRITICAL `order_placer.smart_tgt_register_failed`
+  with trade_id, symbol and error) and not re-raised (OP L2233-2240; comment "Do NOT re-raise: trade is open;
+  reconciler + manual ops as backstop"); the return value is not read. (lead: A10 AX-04)
+- P1-S030 FACT (order and failure): route (a) runs commit_to_used -> record_entry_fill -> protective call ->
+  BreakevenManager registration -> SmartTgtManager registration (OP L2117-2240), the order that the module docstring's
+  OP-NS2 states ("commit → record → exits → smart_tgt register", OP L121-124). A registration failure is only logged:
+  no alert, no retry, no change to the protective orders, no trade-row write and no hard_kill (OP L2194-2199,
+  L2233-2240). An exception leaving the protective call would prevent both registrations (P1-S022). The comment at
+  OP L2202-2203 states that LIMIT_TRIPLE "legs have static SL orders already at the broker" (intent source only).
 
 ## 3. The first protective placement (sub-sections per function, in call order)
 STATUS: IN PROGRESS

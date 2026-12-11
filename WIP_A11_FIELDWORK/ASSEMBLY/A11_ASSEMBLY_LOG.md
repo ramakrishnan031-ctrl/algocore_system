@@ -224,7 +224,7 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C202 | R8A P-8 | P7-S127 | E4 (corrected at E4) | allocation note (P4 SQ-2) | DONE — EV-P7 s.15.1 P7-S127 |
 | C203 | R8A P-8 | P7-S128 | E4 (corrected at E4) | allocation note (P4 SQ-3) | DONE — EV-P7 s.15.1 P7-S128 |
 | C204 | P7 CHECK C; R8 s.2 | L1-085, R-08, R-06 answers (P7 s.13.2) | CORRECTED answers | follow P7-S113, P7-S114 | DONE — EV-P7 s.13.2 P7-S113 (L1-085 answer) and P7-S114 (R-08, R-06 A11-side lines) |
-| C205 | R4 s.6 | STUDY s.14 | E4 lead | the ORC L4088-4089 alert_watcher pointer, citing R4 s.6 and P1-S085, P3-S020, P7-S093 | PENDING |
+| C205 | R4 s.6 | STUDY s.14 | E4 lead | the ORC L4088-4089 alert_watcher pointer, citing R4 s.6 and P1-S085, P3-S020, P7-S093 | DONE — STUDY s.14, last bullet ("Lead outside A11 (pointer only; Round 4 record, section 6)"), citing P1-S085, P3-S020 and P7-S093 |
 
 ## 2. BC table (binding record, section 4)
 

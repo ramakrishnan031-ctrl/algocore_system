@@ -17,7 +17,7 @@ def head(t):
 o = []
 o.append("## 19. Scope questions")
 o.append("")
-o.append("The parts' scope questions are consolidated in EV-P7, section 15 (P7-S119 to P7-S131), with the new ones of the synthesis (P7-S132). Under the Round 8 E4 addendum (Rev 1; P-6 to P-8) three stay OPEN FOR RAMA, one is answered and ten are allocation notes. The writers' open points for Claude (P1-S164, P7-S133 and the parts' others) are not scope questions; they are listed in section 1.5.")
+o.append("The parts' scope questions are consolidated in EV-P7, section 15 (P7-S119 to P7-S131), with the new ones of the synthesis (P7-S132). Under the Round 8 E4 addendum (Rev 1; P-6 to P-8) three stay OPEN FOR RAMA, one is answered and ten are allocation notes. The writers' open points for Claude (P1-S164 and P7-S133) are not scope questions; they are listed in section 1.5.")
 o.append("")
 o.append("### 19.1 OPEN FOR RAMA")
 o.append("")

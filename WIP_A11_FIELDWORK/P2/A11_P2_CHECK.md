@@ -66,6 +66,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S048 | CONFIRMED | OP L2678-2679; SS L1701-1729; needs_tgt_retry and tgt_retry_count are not read in OP L2680-2823. |
 | P2-S049 | CONFIRMED | OP L2680-2700. |
 | P2-S050 | CONFIRMED | SS L1750-1770; OP L2690. |
+| P2-S051 | CONFIRMED | SS L1731-1748, L1764-1765; OP L435-437, L2698-2700; OM L377. |
+| P2-S052 | CONFIRMED | OP L2678-2823: no kill-switch, market-hours or protocol test; OP's own lock is _fill_map_lock at L2785 only. |
+| P2-S053 | CONFIRMED | OP L2703-2709, L430; core/constants.py L5-10. |
+| P2-S054 | CONFIRMED | OP L2713-2724, L2733-2734; OP L4153-4178 (L4166-4178); OP L571, L616; main.py L3061-3087 passes no rr_ratio. FH-36 cited only. |
+| P2-S055 | CONFIRMED | OP L2726-2733. |
+| P2-S056 | CONFIRMED | OP L2736-2740, L604; main.py L3040-3045, L3062. |
+| P2-S057 | CONFIRMED | FEE L213-236 (call L232-236), L65; main.py L3018-3022. The "out of scope" text is FEE L229-230. place_deferred_tgt_only also has no DELIVERY gate, unlike place_deferred_exits (FEE L151-177). |
+| P2-S058 | CONFIRMED | LIM L549-550, L135-137, L557. |
+| P2-S059 | CONFIRMED | LIM L252-268. |
+| P2-S060 | CORRECTED | Call, inputs and use are right (LIM L559-577). Wrong line for the direction contract: orders/price_math.py L321 is a blank line; clamp_exit_into_band (def L284) documents "direction: "LONG"/"SHORT" (or "BUY"/"SELL")" at L326 and applies _is_long(direction) at L333 (_is_long L79-81). FACT. |
+| P2-S061 | CONFIRMED | LIM L559, L579-588. |
+| P2-S062 | CONFIRMED | INTERPRETATION; runtime UNKNOWN stated. |
+| P2-S063 | CONFIRMED | LIM L579-622; ZA L504. |
+| P2-S064 | CORRECTED | Fields, defaults and the "NEVER raises" texts are right (LIM L121-128; L118, L544). The range is not: TgtOnlyResult spans LIM L112-128 (decorator L112, class L113, last field L126-128); L129-133 are blank lines and the next "Helpers" banner. The ledger's FH-11 range "LIM:113-133" carries the same over-extension (section C). FACT. |
+| P2-S065 | CONFIRMED | LIM L579-599; ZA L540, L621-622, L638; broker/rate_limiter.py L236-244; core/exceptions.py L284. Note: the limiter's acquire also raises BrokerRateLimitError on a capacity or wait timeout (broker/rate_limiter.py L190-199, L214-223), outside the adapter's try; that one is a BrokerError (core/exceptions.py L243), so LIM catches it and returns placed=False (see P2-M05). |
+| P2-S066 | CONFIRMED | LIM L527-622; OP L2683. |
+| P2-S067 | CONFIRMED | OP L2741-2748. |
+| P2-S068 | CONFIRMED | OP L2752-2756; main.py L3070, L2349. |
+| P2-S069 | CONFIRMED | OP L2757; broker/product_resolver.py L95-125 onward; SYS L157-162. |
+| P2-S070 | CONFIRMED | INTERPRETATION; OP L2736-2769, L2698-2700. |
+| P2-S071 | CONFIRMED | OP L2758-2779; OM L339-391 (L377, L387); OrderInsertSpec is a frozen dataclass with no validation (OM L66-83). |
+| P2-S072 | CONFIRMED | OP L2784-2813; broker/order_monitor.py L289-293. |
+| P2-S073 | CONFIRMED | OP L2815-2823; no trades write in OP L2678-2823 (insert_orders_atomic writes orders only, OM L361-391). |
+| P2-S074 | CONFIRMED | OP L2792, L2708-2709. |
+| P2-S075 | CONFIRMED | OP L2660-2823; LIM L527-622. The ratio is the stored one or, when absent, the 2.0 fallback (OP L4166-4178). |
 
 ## B. MISSED items
 

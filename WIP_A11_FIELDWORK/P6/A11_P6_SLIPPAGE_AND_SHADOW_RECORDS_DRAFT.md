@@ -1012,7 +1012,173 @@ STATUS: DONE
   does with the rows, and whether the reports' figures are right, are their owners' questions.
 
 ## 11. Inherited items and M1 records (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Each entry copies the item's ID, original owner, classification, status and treatment from ledger Revision 3
+unchanged (an ellipsis "…" is the ledger's own); nothing is reclassified. The answers are A11-side facts only.
+
+### 11.1 Statements added for this section
+- P6-S134 [FACT] (L1-038, P6 side) SR L159 is the recorder's only call of `get_quote_raw` (grep of SR), made on the
+  `OrderFilled` executor's worker (P6-S116), inside the quote `try:` (L157-174). A failed read raises out of
+  `get_quote_raw` as the translated exception (broker/zerodha_adapter.py L1821-1824); for a 429 the translator
+  `_translate_broker_exception` (L2035) takes `category = _CATEGORY_MAP.get(operation, "order")` with operation
+  "get_quote_raw" (L1823, L2053), and `_CATEGORY_MAP` (L254-269) has no "get_quote_raw" key, so it penalizes the
+  "order" category (L2054-2056) and returns `BrokerRateLimit429Error` (L2071-2075), while the call had taken its token
+  from the "quote" bucket (L1818) and resets the "quote" attempts only on success (L1825). The recorder catches every
+  such error with `except Exception: pass` (SR L173-174): no log, no retry, and the context row is still written with
+  `bid_price`, `ask_price`, the spreads, the quantities and `volume_traded` NULL (P6-S027). A refusal by the limiter
+  before the call is caught the same way (P6-S026).
+- P6-S135 [INTERPRETATION] (L1-038, P6 side) Because the recorder reads a quote after every Live `OrderFilled`
+  (P6-S025), a broker 429 on that read penalizes the "order" category, which is the category of the order calls
+  (`place_order`, `cancel_order`, `modify_order`, `get_order_history`, `delete_gtt`, broker/zerodha_adapter.py L255-258,
+  L268) that A11's protection and exit paths make. The size and effect of that freeze are A04's (part RL); at A11's side
+  the recorder's post-fill quote is one route by which a rate-limit response to a telemetry read reaches the order
+  category. The recorder sets no limit of its own on these reads (grep of SR: no counter or delay).
+- P6-S136 [FACT] (R-04, A11 side) The store's three innings readers are `get_innings_for_trade` (core/state_store.py
+  L2872-2887), `get_innings_for_date` (L2889-2904) and `get_inning_summary_by_date` (L2906-2942). Search: git grep of
+  the three names over every file except tests (D-07 exclusions; code, ops_dashboard/, scripts/, reports/, docs/). The
+  one non-test call is reports/daily_report.py L127 (`get_innings_for_date`). `get_innings_for_trade` and
+  `get_inning_summary_by_date` occur only at their definitions, in ST's module docstring (L30-31, "SH10 -- 4
+  state_store helpers: insert_inning, update_inning_close, get_innings_for_trade, get_innings_for_date") and in docs/
+  (for example docs/report_data_contract.md L421 and docs/phase_c_cutover_runbook.md L142: "backfillable via
+  `state_store.get_inning_summary_by_date`"). The summary method's docstring names a caller that "pivots this flat list
+  ... (the multi-inning report view — deferred to W13; formerly reports/daily_review.py, retired)" (L2912-2913).
+  Neither SR nor ST calls any of the three (P6-S099).
+
+### 11.2 Primary items (12)
+- L1-017 A03 H-10 — Comments, banners and defaults that differ from the DDL or from what the writers do.
+  Owner: A03 (comments); A15 (items 6 and 7), A11 (item 8), A09 or A18 (item 3), A20 (item 5), A01 (item 2, with
+  W-18), A10 and A12 (item 9, the values). Classification: ISSUE; FACT; HISTORICAL. Status: AGREED. Treatment: A03
+  treatment group TG13 (AGREED, 11-Nov-2026). Question [P6], item 8: the innings cap's source and the schema comment.
+  Answer: P6-S107, P6-S113, P6-S114 (the cap is `shadow_tracker.max_innings`, committed 3, validated 1..5, code default
+  3 unused; the comment "at most 3 innings" matches 3 but not the range, and the UNIQUE constraint does not enforce it);
+  related comment and writer differences at A11's side: P6-S092 ("OPEN" never written), P6-S070 (registry line
+  numbers), P6-S041 (the `enabled` docstring).
+- L1-018 A03 H-17 — Tables written but never read in non-test code. Owner: A11 (`market_execution_context`), A15
+  (`trade_journal`, Control Tower), A12 (`eod_broker_reconciliation`), A05 (`fno_ban`); A03 (tables). Classification:
+  ISSUE; FACT. Status: AGREED. Treatment: A03 treatment group TG7 (AGREED, 11-Nov-2026). Question [P6]: which A11 code
+  writes `market_execution_context`, and does any A11 code read it. Answer: P6-S025, P6-S027, P6-S089 (written only
+  by `SlippageRecorder._record_context`, SR L175-182, through `insert_market_execution_context`, once per Live
+  `OrderFilled`); P6-S087, P6-S131 (no reader in any non-test file, A11's included).
+- L1-019 A03 P-01 — `update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback
+  cannot run on the route it exists for. Owner: A03 (the method's contract and rowcount); A12 (the `_fire` fallback and
+  `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`ShadowTracker`); A15 (freshness). Classification:
+  ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A03 treatment group
+  TG5 (AGREED, 11-Nov-2026). Question [P6]: how the tracker learns that EOD completed, and what happens to its open
+  innings when the row is missing. Answer: P6-S099, P6-S101, P6-S102 (in-process from the event, which `_fire`
+  publishes whatever the log write did; after a restart only from the row, read without a status test; with no row
+  `_eod_fired` stays False; before the close the EOD module's recovery fire publishes the event on the main thread
+  before other publishers start, and after the close `is_market_open` stops any cascade; innings open in the stopped
+  process are lost from memory); P6-S061 to P6-S064, P6-S078, P6-S100.
+- L1-021 A03 Q-04 — `_best_effort_insert` swallows every failure without a trace, and every caller discards its
+  result. Owner: A03 (the store method); A11 (the recorder's use of the result). Classification: ISSUE; FACT;
+  INTERPRETATION. Status: AGREED. Treatment: A03 treatment group TG9 (AGREED, 11-Nov-2026). Question [P6]: does the
+  recorder read the result, and what trace is left when an insert fails. Answer: P6-S022, P6-S027, P6-S029, P6-S091,
+  P6-S121 (the recorder reads none of the three results, SR L149, L175, L190; a failed insert leaves no log, no counter
+  and no row; the recorder's own WARNING lines, SR L151-152 and L191-192, are not reached by an insert failure).
+- L1-027 A03 Q-25 — UNKNOWN: open shadow innings at a restart. Owner: A11. Classification: UNKNOWN / NOT ESTABLISHED.
+  Status: UNKNOWN / NOT ESTABLISHED (no treatment). Treatment: OPEN. Question [P6]: what the tracker does at start-up
+  with innings left open by an earlier process. Answer at A11's side: P6-S099, P6-S100 (A11 code establishes that the
+  tracker neither loads nor closes nor updates them: `__init__` reads only the eod_squareoff_log row, and no non-test
+  code reads `innings` back into the tracker or writes it outside W4 to W6); whether such rows exist in production
+  stays UNKNOWN / NOT ESTABLISHED (P6-S100, section 12). The record's classification and status are unchanged.
+- L1-038 A04 RD-01 — `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the
+  call took. Owner: A04 (part RD for this read; part OA for the translator's default category, P02-S327; part RL for
+  the freeze and the bucket budget). Classification: ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION;
+  HISTORICAL. Status: AGREED. Treatment: A04 treatment group TG11 (AGREED, 13-Nov-2026). Question [P6]: where the
+  recorder calls `get_quote_raw` and what it does with a failed or rate-limited read. Answer: P6-S025, P6-S026,
+  P6-S027, P6-S134, P6-S135.
+- L1-048 A04 MO-05 [P6, P4] — On COMPLETE, a zero broker quantity or price is silently replaced by the requested
+  quantity or the expected price. Owner: A04 (A10 and A11 for the consumers). Classification: ISSUE; FACT;
+  HISTORICAL. Status: AGREED. Treatment: A04 treatment group TG20 (AGREED, 13-Nov-2026). Question [P6, P4]: do the
+  recorder and the exit-fill path receive the substituted figures, and can they tell. Answer (recorder's side; P4
+  answers the exit-fill path, P4-S096, P4-S097): P6-S038, P6-S039 (the recorder receives them and cannot tell; they
+  reach `order_execution_log`, `market_execution_context.ltp` and, through the trades row, `trade_slippage_log`;
+  P6-S096 item 7).
+- L1-056 A04 CG-26 — The other "slippage" settings are not this part's modules'. Owner: A04 (A10, A11 for their
+  settings). Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a
+  (MATCH). Treatment: n/a (MATCH). Question [P6]: the execution-slippage recorder's own settings and tables. Answer:
+  P6-S109, P6-S111, P6-S112 (one key, `slippage_bands`; three tables written and read by no trading code; no
+  `slippage_control`, `entry_gate` or `slippage_model.yaml` setting is read by SR); P6-S087, P6-S088.
+- L1-057 A05 LF-12 — LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the
+  LF6 fallback key matches nothing, the dispatcher substitutes the dispatc…. Owner: A05 (the feed); A01 (the
+  dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of
+  `bid` and `ask`). Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A05 treatment
+  group TG2 (AGREED, 17-Nov-2026). Question [P6]: where the tracker uses bid and ask, and what it does when they are
+  0.0. Answer: P6-S049, P6-S050, P6-S051 (read at ST L248-249, used only for the stop test at L789 and L795; at 0.0 the
+  stop is tested on the LTP for both directions; the close price is the LTP in every case), P6-S052, P6-S128.
+- L1-069 A06 PQ-12 — Worker-side expiry: order of checks, limit, time zone, base. Owner: MATCH. Owner A06. Not
+  counted here: the two base times and the stored `expires_at` (WA-10, IC-12), the missing lower bound (WA-06), the
+  retry's re-test against the original age (PQ-04), the stale 60 s and 90 s texts (PQ-08); STUD…. Classification:
+  MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a (MATCH). Treatment: n/a
+  (MATCH). Question [P6]: what `is_tracking` decides when the signal processor calls it, and what state it reads.
+  Answer: P6-S081, P6-S082, P6-S083 (it reads `_enabled` and, under the lock, `_active_innings` only; False at the
+  committed `enabled: false`; with `enabled` true, True while a simulated inning of that symbol is active), P6-S119,
+  P6-S120 (lock wait).
+- L1-070 A06 PQ-13 — Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry rule). Owner: MATCH
+  (no age check, as the retest docstring states and the gate docstring's list of checks implies). Owners A07 (gate)
+  and A18 (retest); A06 (the expiry rule). The stale ":607 60s" text is PQ-08 (4); STUDY question 22's resumpti….
+  Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a (MATCH).
+  Treatment: n/a (MATCH). Question [P6]: as PQ-12, on the two resume paths. Answer: P6-S082 (calls at SP L2048 in
+  `continue_from_gate` and SP L2405 in `continue_from_retest`, through the same `_reject_if_shadow_inning_active`),
+  P6-S083 (same reads and results as on the main path; the thread is the resume caller's).
+- L1-082 A09 PD-01 — The module's "Single source of truth for SL and target price calculations" against the copies:
+  the signal-time stop and targets written inline in the processor, the shad…. Owner: A09 (the module and its claim;
+  the processor's formulas as A09 decision content, D-44 P1); A11 (the shadow tracker's derivation and its
+  reachability); A13 (the kill switch's formula); A10 (its calls), interface. Classification: ISSUE (minor), with
+  MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the docstring's headline, "Single source of truth for SL
+  and target pr…. Status: OPEN QUESTION. Treatment: A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register
+  A09-38). Question [P6]: where the tracker derives its stop and target, and whether that path is reachable on the
+  committed wiring. Answer: P6-S065, P6-S066, P6-S067, P6-S068 (FIXED_PCT copy at ST L848-853 and A09 calls at L829-830
+  and L854-855 inside `_derive_sl_tgt_from_strategy`, unreachable because no strategies dict is passed; the reachable
+  path is the effective-percentage fallback at L670-685, and only with `enabled` true), P6-S044 (inning 1's
+  `calc_tgt_price` site, also unreachable). A09's formulas are not re-audited. The A09 Open Issues Register entry
+  A09-38 stays with A09.
+
+### 11.3 Added sides (2)
+- L1-010 A02 T-14 [P3, P6] — Strategy fields that are configured and that nothing reads (A02's part of the A07
+  handoff). Owner: A02 (fields and files); A06, A07, A10, A11 (consumers). Classification: ISSUE; FACT; OPEN QUESTION.
+  Status: AGREED. Treatment: Batch T3 group G3 (AGREED, 09-Nov-2026). P6's side (the shadow tracker's strategy-derived
+  fields, ST L144, L327, L666): P6-S066 (no strategy dict reaches the tracker; `tgt_method`, `tgt_risk_reward`,
+  `sl_method`, `sl_pct`, `sl_min_pct`, `sl_max_pct`, `tgt_pct` are read by no A11 reader on the committed wiring; the
+  values used instead are the trade row's `tgt_initial` for inning 1 and the effective percentages, else 0.01 and 0.02,
+  for later innings), P6-S003, P6-S065, P6-S110. P3 answers the smart_tgt fields first.
+- L1-025 A03 Q-09 [P5, P6, P3] — Status setters without a from-state predicate or a match check (GTT, PB-01, retest,
+  innings, order reconciliation), and the GTT legs update against its caller's "ACTIVE"…. Owner: A03 (setters); A11
+  (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status). Classification: ISSUE;
+  FACT; INTERPRETATION. Status: AGREED. Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026). P6's side (innings):
+  P6-S057, P6-S090, P6-S092, P6-S093 (the innings close `update_inning_close` matches `trade_id` and `inning_number`
+  only, with no from-state predicate and no row-count check; a late or repeated close overwrites all six exit fields;
+  the KNOWN DEFECT test fails condition (c) at the committed `enabled: false`); P6-S048 (inning 1's INSERT is protected
+  by the UNIQUE constraint). P5 answers the GTT side and P3 the smart-target side.
+
+### 11.4 M1 records (ledger section 7), P6 first
+- R-02 A03 H-03 [record L756; AFR L385] ISSUE; FACT; INTERPRETATION | AGREED. "All FK relationships are explicit"
+  against identifier columns without a FOREIGN KEY. Owner text: A03; A09 (`fm_ledger` meaning), A11 (slippage tables),
+  A20 (pre-flight tables). A11-side facts: P6-S090 (the three slippage tables have no FOREIGN KEY and no UNIQUE on
+  `parent_trade_id`, `trade_id` or `order_id`; `innings` has its FOREIGN KEY, O1 v26); P6-S018, P6-S020, P6-S022
+  (`order_execution_log.order_id` holds the internal `ord_<hex>` id, not the broker id that `orders.order_id` holds,
+  and `parent_trade_id` is NULL when enrichment misses, so no key the recorder writes is checked against `orders` or
+  `trades`).
+- R-04 A03 Q-22 [record L2183; AFR L456] ISSUE; FACT | AGREED. Eight methods without a non-test caller, two of them
+  with docstrings that describe a wiring that does not exist. Owner text: A03; A07 (screener), A11 (innings), A12
+  (reconciliation readers), A16 (heartbeat reader). A11-side facts: P6-S136 (`get_innings_for_trade` and
+  `get_inning_summary_by_date` have no non-test caller; `get_innings_for_date` is called by reports/daily_report.py
+  L127; neither SR nor ST reads innings back), P6-S099.
+- R-22 A02 K-60 [table L2327; not in AFR] MATCH (AUDIT table; not in AFR). `shadow_tracker` (L492; 3). Owner text: A11.
+  A11-side facts: P6-S106, P6-S107, P6-S108, P6-S115 (three keys, each read at main.py L2954-2956 and used by ST),
+  P6-S012, P6-S013.
+- R-25 A02 K-69 [table L2336; not in AFR] MATCH (AUDIT table; not in AFR). `slippage_bands` (L712; 1). Owner text:
+  A10, A11, A15. A11-side facts: P6-S109, P6-S115 (read at main.py L3097 for SR and L3077 for OP; used at SR L190 and
+  L228), P6-S036 (what each label maps), P6-S084, P6-S085 (OP's use, A10's).
+- R-34 A03 Q-44 [table L2271; not in AFR] MATCH (AUDIT table; not in AFR). Innings. Owner text: A11; A03. A11-side
+  facts: P6-S046, P6-S055, P6-S056, P6-S057 (the three innings writes and their columns), P6-S089 to P6-S093
+  (predicates, results, states), P6-S099, P6-S100 (no read-back at start-up), P6-S113, P6-S114 (DDL and cap).
+- R-38 A04 RD-34 [table L2886; not in AFR] MATCH (AUDIT table; not in AFR). `get_quote_raw`: the raw return contract.
+  Owner text: A04 (A10, A11, A13 callers). A11-side facts for the recorder (P6 answers first): P6-S025, P6-S026 (the
+  call, `[f"NSE:{symbol}"]`, `.get(f"NSE:{symbol}")` of the raw dict or `{}`, `depth.buy[0]` and `depth.sell[0]`
+  `price` and `quantity`, `volume` or `volume_traded`, `last_price` only when no fill price; `{}` in paper), P6-S027,
+  P6-S134. P2 adds OP's `_fetch_ltp` side (P2-S143, as checked).
 
 ## 12. UNKNOWNs (H34) and points for the AUDIT
 STATUS: IN PROGRESS

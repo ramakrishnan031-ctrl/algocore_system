@@ -881,7 +881,67 @@ STATUS: DONE
   for it (P1-S017 (i)); what protects such a position is outside P1's code (P7, FH-37; A12's reconciler).
 
 ## 7. FH-35 as used, and the configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE (7.1 to 7.3)
+
+### 7.1 FH-35 where P1's code uses it
+
+- P1-S118 FACT (`_TERMINAL_ORDER_STATUSES`): the set {COMPLETE, CANCELLED, FAILED, EXPIRED, REJECTED} (OP L435-437).
+  In P1's code it is read only by the after-check's `_live` (OP L4261; P1-S094); its other OP use is the TGT retry's
+  idempotency test (OP L2699; P2's). Its comment says it "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES"
+  (OP L432-434); that set is {COMPLETE, CANCELLED, FAILED, EXPIRED}, without REJECTED (orders/order_reconciler.py
+  L108-110). The orders table's status CHECK admits no 'REJECTED' value (core/schema.sql L343-346; its comment, L336-338,
+  says the monitor maps the broker's REJECTED to FAILED), so the extra member matches no stored row.
+- P1-S119 FACT (`_LEG_TO_EXIT_REASON`, `_PROTOCOL_TO_PRODUCT`): P1's code reads neither map; it writes the values they
+  are later keyed on: the exit rows' leg, `_LEG_SL` / `_LEG_TGT` (OP L408-409; used at OP L2639, L3055, L3076, L3283),
+  and a literal `order_protocol` ("LIMIT_TRIPLE" at OP L2640, L3056, L3077; "CO_PLUS_TGT" at OP L3284), never
+  `fill_entry.intent` (the exit rows' intent stays "", P1-S111). The reader is `_handle_exit_fill` (P4's): leg -> exit
+  reason by `_LEG_TO_EXIT_REASON` (OP L2299; map OP L415-419), protocol -> product by `_PROTOCOL_TO_PRODUCT` with "MIS"
+  and a WARNING for an unknown protocol (OP L2328-2337; map OP L425-428), product -> intent by `_PRODUCT_TO_INTENT`
+  (OP L2338; core/constants.py L5-10). INTERPRETATION: for every exit row written at the first placement the exit side
+  derives product "MIS" and intent "INTRADAY" (LIMIT_TRIPLE) or "CO" and "COVER_ORDER" (CO_PLUS_TGT), whatever the
+  trade's own intent; what follows from that is P4's.
+- P1-S120 FACT (smart_tgt_manager and its config): P1's use is the registration gate and call of P1-S028 and P1-S029
+  (OP L2204-2240): the manager (constructed at main.py L2973-2988, passed at main.py L3071, stored at OP L620) and the
+  config object `app_config.system.smart_tgt` (main.py L3072, stored at OP L621), of which OP reads only `trigger_pct`
+  and `step_pct` (OP L2230-2231, the only `_smart_tgt_config.` reads in OP). The call site is not reached on the
+  committed wiring (P1-S028). (lead: A10 AX-04)
+- P1-S121 FACT (breakeven_manager): constructor parameter default None (OP L577), stored at OP L622, not passed by
+  main.py (main.py L3061-3087); P1's use is the gate of P1-S026, never satisfied. (lead: A10 AX-07)
+- P1-S122 FACT (emergency_exit_buffer_pct): constructor parameter default `EMERGENCY_EXIT_BUFFER_PCT` (OP L593; 0.01 at
+  orders/price_math.py L124), stored at OP L624, passed by main.py from `app_config.system.capital.
+  emergency_exit_buffer_pct` (main.py L3084), and read only in `_emergency_market_exit` (OP L3905; FH-29, P2's), which
+  P1's generic exception route calls (OP L2940-2943). P1's own methods do not read it.
+
+### 7.2 Configuration keys read on P1's routes (H29)
+
+- P1-S123 FACT (the keys; committed values are quoted as committed values only):
+
+  | Key | Reader (file:line) | Code default or fallback | Validation | Committed value | Production value |
+  |---|---|---|---|---|---|
+  | `system.capital.sl_limit_offset_pct` | main.py L3021 -> LIM constructor (LIM L157) -> `calc_sl_limit_price(offset_pct=...)` at LIM L375-379; also main.py L3030 (CncGttPlacer's `gtt_tgt_limit_offset_pct`, P5's) | 0.005 in CapitalConfig (core/config_loader.py L346); LIM's parameter default `DEFAULT_SL_LIMIT_OFFSET_PCT` 0.005 (LIM L157; orders/price_math.py L159) | 0 <= v < 0.10 (core/config_loader.py L357-363); the helper raises ValueError for v < 0 (price_math.py L205-206) | 0.005 (config/system_config.yaml L204) | UNKNOWN / NOT ESTABLISHED |
+  | `system.smart_tgt.trigger_pct` | OP L2230 (object passed at main.py L3072) | none: a required field (core/config_loader.py L1688); no fallback at the read | 0 < v < 1 (core/config_loader.py L1693-1701) | 0.005 (config/system_config.yaml L643) | UNKNOWN / NOT ESTABLISHED; the read site is not reached (P1-S028) |
+  | `system.smart_tgt.step_pct` | OP L2231 | none: a required field (core/config_loader.py L1689) | as above | 0.003 (config/system_config.yaml L644) | UNKNOWN / NOT ESTABLISHED; not reached |
+  | `system.smart_tgt.enabled` | no reader in OP or main.py (git grep of the clone's non-test Python, D-07 exclusions); main.py passes the literal `enabled=True` to SmartTgtManager (main.py L2979) | a required field (core/config_loader.py L1687) | none | true (config/system_config.yaml L642) | UNKNOWN / NOT ESTABLISHED |
+  | `system.capital.emergency_exit_buffer_pct` | main.py L3084 -> OP L624 -> OP L3905 (P2's) | 0.01 (core/config_loader.py L351; OP L593; price_math.py L124) | 0 <= v < 0.10 (core/config_loader.py L374-380) | 0.01 (config/system_config.yaml L206) | UNKNOWN / NOT ESTABLISHED |
+  | `system.delivery_enabled` (P5's; the DELIVERY branch's placer) | main.py L3031 -> CncGttPlacer | False (core/config_loader.py L2037) | not read here | true (config/system_config.yaml L155) | UNKNOWN / NOT ESTABLISHED |
+
+- P1-S124 FACT (an intent text on a key that the code does not apply): the comment on `SmartTgtConfig.enabled` says "if
+  False, OrderPlacer skips register_trade" (core/config_loader.py L1687) and the committed file's comment says "if
+  false, OrderPlacer skips SmartTgt wiring" (config/system_config.yaml L642); OrderPlacer's gate tests the protocol,
+  the manager and the config object only (OP L2204-2208), and no code reads the key (P1-S123). (Intent sources;
+  compared at the AUDIT.)
+
+### 7.3 Code-level settings on P1's routes (not configuration keys)
+
+- P1-S125 FACT: `rr_ratio` default 2.0 (OP L571, stored at OP L616), not passed by main.py (main.py L3061-3087), is the
+  value `_resolve_fill_rr` returns when `fill_entry.tgt_risk_reward` is falsy or not > 0, with a WARNING
+  "order_placer.rr_fallback_to_default" (OP L4153-4178; P1-S033); `default_order_protocol` "LIMIT_TRIPLE" (OP L572,
+  stored at OP L617; P1-S012); `DEFAULT_TICK` 0.05 (orders/price_math.py L27) and `DEFAULT_CIRCUIT_MARGIN_PCT` 0.02
+  (price_math.py L256), applied because LIM passes no tick and no margin to the A09 helpers (P1-S074, P1-S075); the
+  after-check tolerance literals 0.05 and 0.002 (OP L4192; P1-S097); the variety literal "regular" in the rows
+  (OP L2593, L3003, L3014, L3244) and the adapter's default variety for placement and cancel (P1-S105); the broker tag,
+  the first 16 characters of the trade id (core/ids.py L104-124; P1-S064). UNKNOWN / NOT ESTABLISHED: how often, at
+  runtime, the R:R fallback was used (no surviving runtime evidence examined).
 
 ## 8. Locks, threads, callbacks, restart and errors (H30 to H32); precision and invalid values (C11)
 STATUS: IN PROGRESS

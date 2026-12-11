@@ -859,7 +859,48 @@ STATUS: DONE
   P3-S080) are never read back by SBM. Nothing is restored (P3-S083). P7 consolidates H31.
 
 ## 7. Configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Search scope for every row: git grep (D-07 exclusions) of all non-test files, including ops_dashboard/, scripts/ and
+reports/, for the attribute, `getattr` / `hasattr` / `setattr` strings, `.get("key")` / `["key"]`, keyword arguments
+and SQL text. Production values: UNKNOWN / NOT ESTABLISHED for every row (no production configuration is in scope).
+Key ownership stays with A02.
+
+- P3-S094 FACT (system keys, `system.smart_tgt.*`; model core/config_loader.py L1671-1701, required on SystemConfig
+  at L2018, `extra="forbid"` at L1686):
+
+  | Key | Reader (file:line) | Code default or fallback | Committed value (config/system_config.yaml) |
+  |---|---|---|---|
+  | smart_tgt.enabled | OP L1746-1750 (`getattr(self._smart_tgt_config, "enabled", False)`, notification text only); ops_dashboard/backend/services/capacity.py L127, L304 (display, `.get("enabled", False)`); no STM reader (main.py passes the literal `enabled=True`, L2979) | required, no default (L1687); getattr fallback False at OP L1749 | true (L642) |
+  | smart_tgt.trigger_pct | OP L2230 (argument of `register_trade`); capacity.py L305 (display) | required (L1688); validator 0 < v < 1 (L1693-1701) | 0.005 (L643) |
+  | smart_tgt.step_pct | OP L2231; capacity.py L306 (display) | required (L1689); same validator | 0.003 (L644) |
+  | smart_tgt.volume_dependent_trails | main.py L2986 -> STM L110 -> used at STM L397 | required (L1690); STM parameter default False (STM L97) | false (L645) |
+  | smart_tgt.max_modify_failures | main.py L2987 -> STM L107 (`max(1, ...)`) -> used at STM L695, L771-773; capacity.py L307 (display) | 3 (L1691), no validator; STM parameter default 3 (STM L98) | 3 (L646) |
+
+- P3-S095 FACT (strategy fields; strategies/schema.py): `smart_tgt_enabled` (required, L99),
+  `smart_tgt_trail_trigger_pct` (default 0.005, L100) and `smart_tgt_trail_step_pct` (default 0.003, L101), validated
+  0 < v < 1 (L236-242), have no reader outside the schema: the other hits are comments (core/schema.sql L722-723,
+  orders/cnc_gtt.py L11). Committed: 13 of the 16 files in config/strategies/ set `smart_tgt_enabled: true`, 3 set
+  false (positional_momentum_long, positional_sector_rotation, positional_swing_long), and all 16 set 0.005 and 0.003
+  (git grep). `trailing_sl_enabled` (default False, L105), `trailing_sl_breakeven_trigger_pct` (60.0, L106),
+  `trailing_sl_partial_lock_trigger_pct` (80.0, L107) and `trailing_sl_partial_lock_sl_pct` (40.0, L108), with no
+  validator, are read at OP L2178 (`getattr(..., "trailing_sl_enabled", False)`) and OP L2190-2192, and
+  `trailing_sl_enabled` also by core/config_auditor.py L217-237 and the start-up contradiction check at main.py
+  L3429-3441 (both A02's / P6's); no committed strategy file sets any `trailing_sl_*` field (0 hits).
+- P3-S096 FACT (values with no configuration key): STM's `enabled=True` and `async_modify=True` are literals at
+  main.py L2979 and L2982; `_MAX_HISTORY_CANDLES = 390` (STM L65) and the executor's `max_workers=2` (STM L144-147) are
+  constants. BEM's `modify_max_retries` (3), `modify_retry_backoff_sec` (2.0) and `sl_limit_offset_pct` (0.005) and
+  SBM's `mode` ("LIVE"), `check_interval_sec` (5.0) and `emergency_exit_buffer_pct` (0.01) are constructor defaults
+  that no code sets (neither class is constructed, P3-S007, P3-S008). The A09 constants used here are DEFAULT_TICK
+  0.05, DEFAULT_SL_LIMIT_OFFSET_PCT 0.005 and EMERGENCY_EXIT_BUFFER_PCT 0.01 (orders/price_math.py L27, L159, L124).
+- P3-S097 INTERPRETATION (what the keys select on the committed configuration): `smart_tgt.enabled` does not gate
+  STM: OP's registration gate (OP L2204-2208) does not read it and main.py passes `enabled=True` (L2979), so
+  `enabled: false` would change only the order-placed notification text (OP L1746-1750) and the dashboards, although
+  the YAML comment (config/system_config.yaml L642) and the model comment (core/config_loader.py L1687) say it makes
+  OrderPlacer skip SmartTgt. The per-strategy `smart_tgt_*` values are read by no code, and the `smart_tgt_state`
+  column comments name them as the source of `trigger_pct` and `step_pct` (core/schema.sql L722-723) while OP passes
+  the system values (OP L2230-2231). (Correction applied from the P1 check, P1-M03: `smart_tgt.enabled` is read, at
+  OP L1749 and by the dashboard.)
 
 ## 8. Locks, threads, callbacks, restart and errors (H30 to H32); precision and invalid values (C11)
 STATUS: IN PROGRESS

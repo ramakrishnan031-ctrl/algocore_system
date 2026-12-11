@@ -254,6 +254,154 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
   trade is not recovered, so its trail stops while the cover order's stop stays at the broker at its last trigger.
   Which non-terminal statuses the predicate removes is A03 U-06's and A12's subject (the rule is A12's).
 
+### 2.4 Trailing (C12): candle callback, best price and the target SL
+
+- P3-S030 FACT (`_on_candle_close` L358-373 and `_process_candle` L379-423): `_on_candle_close` returns if `_enabled`
+  is false (L363-364), collects under `_lock` the tracked trades whose `instrument_token` equals the candle's
+  (L366-370) and calls `_process_candle` for each outside the lock, with no `try` (L372-373). `_process_candle`, under
+  `_lock` (L387-415): returns if the trade is untracked (L388-390); runs the volume branch `if
+  self._volume_dependent_trails and hasattr(candle, 'volume') and candle.volume > 0: pass` (L397-402), which does
+  nothing; takes `candle.high` for "LONG" and `candle.low` for any other direction (L405-406); sets best_price to it
+  when None, else to the max (LONG) or min (other) of the two (L408-413); computes `target_sl =
+  self._compute_target_sl(info)` (L415). Outside the lock, a non-None target goes to `_submit_modify` when
+  `async_modify` is on and an executor exists (the committed wiring, main.py L2982), else to `_modify_co_sl`
+  synchronously (L417-423). It reads no other candle field (`is_synthetic`, `ts`, `close`, `symbol` are unread).
+  Thread: candle-store-timer (P3-S013). An exception escaping `_process_candle` ends the loop for the remaining trades
+  of that candle and is logged by the candle store as ERROR "CandleStore: callback raised" (data/candle_store.py
+  L365-368); the `with` statement releases `_lock`.
+- P3-S031 FACT (`_compute_target_sl` L494-530): returns None when best_price is None (L500-502), when `entry_price ==
+  0.0` (L504-506), when `distance_pct < trigger_pct` with `distance_pct = abs(best_price - entry_price) / entry_price`
+  (L508-512), or when `step_pct <= 0.0` (L514-516); otherwise `steps_count = int((distance_pct - trigger_pct) /
+  step_pct)` (L518); for "LONG" `new_sl = entry_price * (1.0 + trigger_pct + steps_count * step_pct)`, None if `new_sl
+  <= current_sl` (L521-524); for any other direction `new_sl = entry_price * (1.0 - trigger_pct - steps_count *
+  step_pct)`, None if `new_sl >= current_sl` (L525-528); returns new_sl (L530). It calls no A09 helper: the formula is
+  STM's own, as the docstring's ST4 states it (L17-20). trigger_pct and step_pct are fractions of the entry price (the
+  config validator requires 0 < v < 1, core/config_loader.py L1693-1701; comments L1688-1689).
+- P3-S032 INTERPRETATION (where a trailed SL lands): for a distance d at or above trigger, trigger + steps x step <= d
+  < trigger + (steps + 1) x step, so a LONG trail puts the SL in (best - step x entry, best]: at most one step below the
+  highest high since registration, and equal to it when d is an exact step multiple (at d = trigger the SL is the
+  trigger level the candle's high touched); SHORT symmetrically within one step above the lowest low. Nothing compares
+  the new SL with the candle's close or with an LTP (L494-530, L536-600). So when a candle closes more than one step
+  below its high, a LONG trail asks for a trigger above that close (SHORT: below it). What the broker does with such a
+  trigger is UNKNOWN / NOT ESTABLISHED (broker evidence; A04).
+- P3-S033 INTERPRETATION (adverse moves): `distance_pct` is an absolute value (L508), so it also grows when price moves
+  against the trade. For a LONG trade whose highest high since registration is at least trigger_pct below entry
+  (price fell after the fill and stayed there), the function returns entry x (1 + trigger + steps x step), above entry
+  and above every high seen, and, being above the initial SL, it is sent on; SHORT symmetrically (a lowest low at least
+  trigger_pct above entry yields an SL below entry). The docstring (ST4, L17-20) states no sign, and the committed
+  yaml comment says "arm trailing once price moves this fraction toward target" (config/system_config.yaml L643): intent
+  sources for the AUDIT. Reachable only with a tracked trade (P3-S012), so the KNOWN DEFECT test fails at (c).
+- P3-S034 INTERPRETATION (L1-058 CA-01, L1-059 CA-05; volume and synthetic candles): no decision reads
+  `candle.volume`: the only read is in the empty branch (P3-S030), and `volume_dependent_trails` is false at the
+  committed value (config/system_config.yaml L645). Synthetic candles are not distinguished (no read of `is_synthetic`);
+  their high and low equal the previous close (P3-S013), which a candle already processed for the trade cannot exceed
+  (LONG) or undercut (SHORT), so a synthetic candle changes best_price only while best_price is None (right after
+  registration or recovery with a NULL best_price, or after a reconnect recompute that found no candles, P3-S045), and
+  then the previous close can drive a trail. The intent texts "Currently CandleData.volume is always 0 (LF11)" (STM
+  L109, L384-385) and "volume always 0" are not what the store does now (it sums tick volumes, data/candle_store.py
+  L35, L61-62; A05 CA-01's subject).
+- P3-S035 INTERPRETATION (C11 in the trail; invalid values): the trail tests only None best_price, a zero entry and a
+  non-positive step (L500-516); there is no NaN, infinity or negative test. A NaN entry_price passes `== 0.0`, makes
+  `distance_pct` NaN, `NaN < trigger_pct` is false, and `int(NaN)` at L518 raises ValueError inside `_process_candle`'s
+  `with self._lock` (P3-S030 handler); a NaN high or low from a candle sets best_price to NaN while it is None, after
+  which `max(NaN, x)` keeps NaN and every later candle raises at L518. Where such values could come from is outside STM
+  (OP's fill price; A05's ticks).
+
+### 2.5 The cover order's stop modification (`_modify_co_sl`, ST5) and FH-38's cited CO entry
+
+- P3-S036 FACT (order of operations, L536-697): (1) `co_row = self._state_store.get_co_entry_order_for_trade(trade_id)`
+  (L548): `SELECT * FROM orders WHERE trade_id = ? AND leg = 'ENTRY' AND variety = 'co' LIMIT 1`, no status
+  predicate, no ORDER BY (core/state_store.py L2216-2236); not wrapped. None -> under `_lock` consecutive_failures + 1
+  if tracked, ERROR "no CO entry order for ...; cannot trail SL to ...", return, with no `_maybe_fire_critical` call
+  (L549-558). (2) `co_order_id = co_row["order_id"]` (L560). (3) Under `_lock`: return if untracked; read symbol,
+  direction, current_sl (L563-569). (4) `new_sl = self._round_sl_to_tick(symbol, new_sl, direction)` (L570); return
+  silently if the rounded LONG value is <= current_sl or the rounded value for another direction is >= current_sl
+  (L571-574). (5) With a rate limiter: `self._rl.acquire("order")` in a `try`; any exception -> WARNING "rate limiter
+  acquire raised ... skipping trail" and return, uncounted (L581-589). (6) `self._fx_modify.inc()` (an integer
+  increment that cannot raise, core/effect_telemetry.py L84-87), then `self._adapter.modify_order(
+  broker_order_id=co_order_id, trigger_price=new_sl, symbol=symbol)` outside `_lock` (L592-600). (7) Exception ->
+  ERROR with traceback; under `_lock` failure count + 1 (return if untracked); `_maybe_fire_critical` (L601-615).
+  (8) `result.success` -> P3-S040. (9) Otherwise -> P3-S039. The CO-row lookup is the only CO test in STM: a trade
+  without such a row is never modified, and its counter rises without a CRITICAL from this path.
+- P3-S037 FACT (what is sent, and the A04 contract relied on; L1-035 OA-22): the request carries the ENTRY row's
+  `order_id`, `trigger_price=new_sl` and `symbol`, and no price, qty or variety (L596-600). That ENTRY row is written
+  with `variety = "co"` when the entry result's protocol is CO_PLUS_TGT (OP L4662, L4669-4673; A10's entry-side
+  persistence, cited for this one fact), and the CO entry is the single broker order placed with the built-in stop
+  (FH-38, section 9). The adapter's `modify_order(broker_order_id, price=None, qty=None, trigger_price=None,
+  symbol=None)` (ZA L1084-1091) snaps a positive trigger to the nearest tick of `_resolve_tick(symbol)` (ZA L1109-1114;
+  `_resolve_tick` ZA L1383-1407), takes its own "order" token outside its `try` (ZA L1128; category map ZA L257), and
+  calls `kite.modify_order(variety="regular", order_id=..., price=None, quantity=None, trigger_price=...)` (ZA
+  L1130-1137); any broker exception is logged and returned as `ModifyResult(success=False, reason=str(exc))`, success
+  as `ModifyResult(success=True, reason="")` (ZA L1138-1147; the dataclass ZA L163-167). So every STM trail goes out with
+  variety "regular" against the cover order's entry id. STM relies on `.success` and `.reason` (L617, L666, L694,
+  L697) and on exceptions from before the adapter's `try` (the acquire). UNKNOWN / NOT ESTABLISHED: whether the broker
+  accepts a trigger change addressed that way, and the reason texts it returns (broker evidence; A04 OA-22).
+- P3-S038 FACT (L1-047 RL-04; two tokens): main.py builds one RateLimiter (main.py L2348, with the shutdown event) and
+  passes it to the adapter (main.py L2385) and to STM (main.py L2985). A trail therefore takes STM's "order" token
+  (L583) and then the adapter's (ZA L1128). The limiter's `acquire` raises BrokerRateLimitError (a BrokerError) on
+  capacity or timeout and RateLimitAbortedError (a TradingSystemError, not a BrokerError) once the shutdown event is set
+  (broker/rate_limiter.py L177-246, raises at L191, L215, L239; core/exceptions.py L243, L284). STM's first acquire is
+  caught by `except Exception` -> WARNING, return, no count, no alert (L584-589). The adapter's acquire is outside the
+  adapter's `try`, so its exception leaves `modify_order` and reaches STM's `except Exception` at L601 -> ERROR, count +
+  1, `_maybe_fire_critical` (L601-615). INTERPRETATION: a rate-limit wait failure counts toward the CRITICAL threshold
+  when it happens at the second token and not when it happens at the first.
+- P3-S039 FACT (L1-044 CS-04; `_is_terminal_order_error` L699-725 and its use): empty or None reason -> False
+  (L708-709); otherwise True if the lower-cased reason contains any of "already complete", "already cancelled",
+  "already executed", "order complete", "order cancelled", "order rejected", "order not found", "invalid order"
+  (L711-725). On a failed result: terminal -> under `_lock` read symbol (return if untracked), INFO "SL modification
+  rejected — order already terminal (...), unregistering trade ...", `self.unregister_trade(trade_id)` (P3-S024),
+  return (L664-680); non-terminal -> under `_lock` count + 1 (return if untracked), ERROR "modify_order failed ...
+  (failure n/max)", `_maybe_fire_critical` (L682-697). INTERPRETATION: the class rests on substrings of the broker
+  exception text that the adapter passes through (ZA L1146); any reason containing "invalid order", whatever the
+  cause, stops the trail for the trade and deletes its row; a terminal state whose text contains none of the eight
+  substrings is counted as transient and leads to repeated CRITICAL lines (P3-S043). The terminal path writes neither
+  `trades` nor `orders`, sends no alert and tells no other component. The texts the broker returns are UNKNOWN / NOT
+  ESTABLISHED.
+- P3-S040 FACT (success: memory, then database; ST5 "Ghost SL fix"; L1-026): on `result.success`, under `_lock`
+  (return if untracked: "race: trade unregistered during broker call"): old_sl kept, `current_sl = new_sl`,
+  consecutive_failures 0, trail_count + 1, last_trail_ts = `now_ist_iso()`, symbol and best_price read (L617-630);
+  INFO "trailed SL for ... old -> new (trail #n)" (L632-635); then `update_smart_tgt_state(trade_id, current_sl,
+  trail_count, last_trail_ts, best_price)` (L645-652): `UPDATE smart_tgt_state SET current_sl, trail_count,
+  last_trail_ts, best_price WHERE trade_id = ?` in a transaction (core/state_store.py L2274-2294); its exception is
+  logged ERROR "SMART_TGT_TRAIL_DB_PERSIST_FAILED: memory+broker remain consistent at new_sl; DB still holds old_sl ..."
+  and not re-raised, and memory is not rolled back (L653-662; comment H-6, L636-644). Memory and the row change only
+  after the broker's success, as ST5 states (L21-22). best_price is persisted only here, so the row's best_price is the
+  value at the last successful trail. INTERPRETATION: after a persist failure the row keeps the older trigger, which a
+  restart recovers as current_sl (P3-S017); no other code reads the grep tag (git grep, D-07 exclusions).
+- P3-S041 FACT (L1-053 CG-11, L1-083 PD-02, R-42; `_round_sl_to_tick` L727-765): STM imports `_round_down_to_tick` and
+  `_round_up_to_tick` from broker/slippage_engine.py by their private names (STM L57), a module whose docstring says it
+  "Does not handle live mode" (broker/slippage_engine.py L34-36). The tick: with a cache set, `tick_size(symbol)` in a
+  `try`; a value `<= 0` -> None; any exception -> None (L736-743); None -> the literal 0.05 with WARNING "tick_size
+  unavailable for ... using fallback 0.05" (L745-751). LONG -> `_round_down_to_tick(raw_sl, tick)` (Decimal
+  ROUND_FLOOR, broker/slippage_engine.py L161-172); any other direction -> `_round_up_to_tick` (ROUND_CEILING, L147-158)
+  (STM L754-757); DEBUG with both values (L760-763). Its only caller is `_modify_co_sl` L570, for the new trigger only.
+  `InstrumentCache.tick_size` raises InstrumentNotFoundError for a symbol not in the cache (core/instrument_cache.py
+  L278-285). The literal 0.05 is STM's own (STM imports nothing from orders/price_math.py). INTERPRETATION: the 0.05
+  fallback applies when no cache is wired (not the committed wiring: main.py L2989), when the symbol is not in the
+  cache, when the cached tick is zero or negative, or when the comparison raises (a None tick). The method's docstring
+  says LONG rounds DOWN and SHORT UP "(conservative - less likely to trigger prematurely)" (L731-732), as the code does,
+  while `_modify_co_sl`'s docstring says "ceil for LONG, floor for SHORT ... so tick-snap always tightens SL" (L542-544):
+  the two intent texts disagree and the code follows L731-732, moving the trigger away from price by less than one tick
+  before the "no advance" test (L571-574). The adapter's second, nearest-tick snap (ZA L1113-1114) uses the same cache
+  object (main.py L2989 for STM; the adapter's cache per the P2 check, lead P2-S149) and leaves a value already on that
+  tick grid unchanged (Decimal arithmetic; INTERPRETATION).
+- P3-S042 INTERPRETATION (C11; L1-062 IN-03, the cache's values): the guard `tick_size <= 0` catches zero, negatives
+  and (through TypeError) None, but not NaN or infinity (`NaN <= 0` and `inf <= 0` are false), so such a tick reaches
+  the Decimal helpers. Under the decimal module's default context (not run; semantics only) a NaN tick gives a NaN
+  trigger, which fails both "no advance" tests (L571-574) and is sent; the adapter's `trigger_price > 0` is false for
+  NaN, so it neither snaps nor rejects it (ZA L1113-1114, L1136). An infinite tick makes the Decimal arithmetic raise
+  (zero times infinity is an invalid operation), outside the `try` of `_round_sl_to_tick`, so the exception leaves
+  `_modify_co_sl` (P3-S048 or P3-S046 handlers). Whether such ticks can be in the cache is A05 IN-03's subject.
+- P3-S043 FACT (alerts: `_maybe_fire_critical` L767-783): when `failures >= self._max_modify_failures` (3 at the
+  committed value, floored at 1, P3-S002), CRITICAL "N consecutive modify failures for ... manual intervention
+  required" and, if set, `on_critical_failure(trade_id, reason)` with its exception logged ERROR (L771-783). Its
+  callers are the exception path (L614) and the non-terminal failure path (L697); not the no-CO-row path (L549-558) or
+  the first rate-limit path (L581-589). The counter resets only on a success (L625) or a restart (L195). STM holds no
+  notifier and makes no notifier call (grep of STM: no `notifier`, no `send`). INTERPRETATION: every failure at or
+  beyond the threshold logs CRITICAL again; on the committed wiring (`on_critical_failure` None, P3-S001) the outcome is
+  log lines only: no alert, no kill switch, no exit order, no unregistration; the trade stays tracked and each later
+  qualifying candle tries again. Increments from the no-CO-row path count toward the threshold of a later failure.
+
 ## 3. BreakevenManager: triggers, values, submission, persistence
 STATUS: IN PROGRESS
 

@@ -90,7 +90,8 @@ wording shown to Rama and you first. D-52 is not rewritten, and no register has 
 ======================================================================================================================
 - main: 1c164c94082b37d2eb473807416bcba953c5b878, unchanged; nothing staged, committed or pushed to main.
 - Legacy clone: 970aabf3c78d777d9d34549e021f7c8e756c7bdb, clean, read-only.
-- wip/a11-fieldwork: <WIP> (helpers' work and Claude's lead notes; scanned before every push).
+- wip/a11-fieldwork: helpers' last save 81bef4a7 (18:00 IST); lead-notes backup b061e673 holds the E4 record, the binding
+  record Revision 1 and this report's draft; a further lead-notes backup holds this report. Scanned before every push.
 - ChatGPT's Sources: no change.
 
 ======================================================================================================================

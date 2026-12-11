@@ -633,8 +633,10 @@ STATUS: DONE
   (L1482, L1729, L1791) and reports/daily_trade_review.py (L379, L1442, L1797, L1863-1868); `innings` by
   reports/daily_report.py L127 (through `get_innings_for_date`) and ops_dashboard/backend/readers/db_reader.py
   (L956, L1541), and listed by scripts/backup_restore_drill.py L58; `market_execution_context` by no code at all
-  besides its DDL, the store's insert and the recorder. No module under orders/, signals/, capital/, broker/, core/ or
-  risk/ reads any of the four tables (same search).
+  besides its DDL, the store's insert and the recorder. Apart from these, the four names occur in non-test code only in
+  the store's own methods (core/state_store.py) and in the migration runner's rebuild lists (core/migrations.py L118
+  `innings`, L126 `order_execution_log`), which rebuild a table's definition; no other module in any directory reads
+  them (same search over every non-test `.py`, `.sql`, `.sh`, `.js` and `.html` file).
 - P6-S088 [INTERPRETATION] (G26) The four records this code writes, `order_execution_log`,
   `market_execution_context`, `trade_slippage_log` and `innings`, influence no trading decision: their only readers
   are reports, dashboards and a freshness check (P6-S087). The two influences on decisions are not records: the

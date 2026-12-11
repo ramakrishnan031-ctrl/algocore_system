@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S126)
+STATUS: IN PROGRESS (continues at P2-S151)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -141,6 +141,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S123 | CONFIRMED | OP L3622-3626, L3643-3647, L3698-3702; both emergency-exit calls run inside the handler of the try at L3574, which does not cover its own handler. |
 | P2-S124 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; KS L93; OP L3894, L3960. |
 | P2-S125 | CONFIRMED | grep of OP: is_active only at L1050 and L1335 (entry paths; L39 is the module docstring); ZA "kill" at L1422, L2361 (and L1237 without case), all comments; TRM L273-278. |
+| P2-S126 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; no kill-switch test on these paths (P2-S125). |
+| P2-S127 | CONFIRMED | OP L3817-3829 (docstring L3818-3819, UPDATE L3821-3825, handler L3826-3829). |
+| P2-S128 | CONFIRMED | core/schema.sql L291-300 (trigger), L288-291 (IF NOT EXISTS, re-applied at boot). The IntegrityError class rests on the schema comment L287, an intent source (sqlite3 behaviour is INTERPRETATION under the A01 AUDIT 1.6 convention); the outcome does not depend on the class, since OP L3826 catches any Exception. |
+| P2-S129 | CORRECTED | Minor: the structure-exit manager's method is named _mark_exiting (orders/structure_exit_manager.py L349, docstring "Mark the trade EXITING"), not _mark_trade_exiting; only the kill switch has a method of the same name (KS L1521). The rest is right: OP's method is called only at OP L3894 and L3960 (git grep). Label FACT unchanged. |
+| P2-S130 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; OP L3886-3895, L3929-3960; SS L1468-1508. |
+| P2-S131 | CONFIRMED | OP L3831-3858. |
+| P2-S132 | CONFIRMED | OP L3837-3838 against L435-437 and SS L1764-1765. |
+| P2-S133 | CONFIRMED | git grep: in OP only L3879; KS and the structure-exit manager have their own _cancel_trade_resting_exits (KS L1598; orders/structure_exit_manager.py L365), which do not call OP's. OP L3879-3888. |
+| P2-S134 | CONFIRMED | OP L3860-3868; callers L2940 (inside the handler that starts at L2909), L3622, L3643; next lines L2944, L3626, L3647. |
+| P2-S135 | CONFIRMED | OP L3873-4024 (the try at L3963, comment L3962). |
+| P2-S136 | CONFIRMED | OP L3860-4024. Precision: the only OP lock is _fill_map_lock (L3976); the store writes it calls (L3960, L3965) each take a database write lock for their own transaction (SS L531), and the adapter's internal locks are A04's. |
+| P2-S137 | CONFIRMED | broker/position_helpers.py L27-68; ZA L1221-1295 (acquire L1266, try L1268-1271, "net" L1277, rows L1278-1288). The parsing at ZA L1277-1288 runs after the adapter's try, so a malformed payload can raise there (P2-S141). |
+| P2-S138 | CONFIRMED | OP L3886-3888, L3896, L3935; ZA L578-587 (force_intraday coercion L578-584, resolve L587). |
+| P2-S139 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, A10 pointer, as labelled; position_helpers L39-41 (no product or exchange test). |
+| P2-S140 | CORRECTED | (1) position_helpers L43 is `except Exception:`, not a bare except. (2) Besides RateLimitAbortedError, the acquire outside the adapter's try (ZA L1266) raises BrokerRateLimitError on a capacity or wait timeout (broker/rate_limiter.py L190-199, L214-223; P2-M05). (3) Errors from parsing a malformed payload after the try (ZA L1277-1288: a "net" value that is not iterable, a row that is not a dict, a non-numeric quantity or average price) also reach L43 and give the fallback. Each is caught by L43, so the draft's outcome (fallback with no log in OP) stands. Label FACT unchanged; the rest is right (L43-45, L62-63; OP L3886-3888, L3912-3924; ZA L1224-1227). |
+| P2-S141 | CORRECTED | Correct fact (open point 7): only some malformed payloads read as flat. Flat (net 0, position_helpers L68; skip at OP L3889-3895): a payload that is not a dict or has no "net" key (ZA L1277), an empty "net" list, and rows with no quantity (int(0), filtered at ZA L1287) or no matching tradingsymbol. Fallback instead (helper returns None at position_helpers L43-45; the order is placed): a "net" value that is None or not iterable, a row that is not a dict, or a non-numeric quantity or average price, which raise at ZA L1277-1288. The first half (fallback when the read fails; docstring L15-17) is right. Label INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, unchanged. |
+| P2-S142 | CONFIRMED | OP L3889-3895, L3879. |
+| P2-S143 | CONFIRMED | OP L4036-4064; ZA L1808-1826 (paper L1816-1817, acquire L1818, translation L1819-1824, return L1826). |
+| P2-S144 | CONFIRMED | OP L4026-4034; price_math L27; core/instrument_cache.py L278-285; main.py L3088, OP L702-704. |
+| P2-S145 | CONFIRMED | OP L3903-3910, L593, L624; main.py L3084; price_math L124, L127-153, L30-57 (L46-47, L48-57); docstring Raises L141-142. |
+| P2-S146 | CONFIRMED | OP L3903-3906 (no try), callers L2940, L3622, L3643 (none in a try); position_helpers L63-67; OP L3875; core/config_loader.py L374-380. A non-finite LTP also passes L3903 (OP L4057-4058 returns +inf) and fails inside the helper's rounding (P2-S199, P2-S200), escaping the same way. Open point 3, section D. |
+| P2-S147 | CONFIRMED | price_math L149-150, L56 (floor on the tick grid); ZA L2106-2109 via L555-562; OP L3938-3947, L3908-3910, L3903. KNOWN DEFECT rule (A01 AUDIT 1.6): (a) fails: OP has no check for a computed price of zero (the comment at OP L3898-3900 gives MARKET only for no positive LTP), and the adapter's refusal is a working check; (b) holds (arithmetic under the code's ROUND_FLOOR, certain whenever LTP x (1 - buffer) is below one tick, i.e. an LTP of one tick); (c) not established (whether an instrument trading at one tick can be traded under the committed set-up is A10's and A05's); (d) holds (price_math L120-123: emergency exits "must FILL"). KNOWN DEFECT is not supported; FACT as written. Open point 4, section D. |
+| P2-S148 | CONFIRMED | OP L4026-4034, L3903-3907; main.py L3084; ZA L567-569, L1383-1407, L1449-1450; main.py L3018-3022 (offset at L3021). |
+| P2-S149 | CORRECTED | Correct fact (label INTERPRETATION unchanged): on the committed wiring OP and the adapter hold the same InstrumentCache object (main.py L2441, set on the single adapter at L2522 and on OP at L3088; the adapter is built once at L2383; no non-test caller of InstrumentCache.reload) and fall back alike (OP L4026-4034; ZA L1383-1407), so the draft's example (one side on 0.05, the other on the instrument's tick) cannot arise. The two ticks differ only for a NaN tick_size, which OP replaces with 0.05 (L4032) and the adapter keeps (ZA L1397, `tick <= 0` is False for NaN), the A05 IN-03 class (ledger L1-062, P3's). Whether a NaN tick ever loaded is UNKNOWN / NOT ESTABLISHED. |
+| P2-S150 | CONFIRMED | OP L3927-3947, L662; main.py L3081; ZA L504-505, L531-534, L560-562, L2091-2109, L587, L593-602, L622, L655-661. The list says "include": it does not name BrokerRateLimitError from the acquire at ZA L622 (P2-M05). That None "omits the field" is the adapter's own comment on kiteconnect (ZA L531-534, L650-652), a library outside the admitted repository. |
 
 ## B. MISSED items
 

@@ -5,7 +5,7 @@
 - Ledger used: inputs/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt, SHA-256 d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba
 - Checker start: 11-Dec-2026 13:39 IST
 - Baselines: legacy clone 970aabf3c78d777d9d34549e021f7c8e756c7bdb (paths below are relative to it); algocore_system main 1c164c94082b37d2eb473807416bcba953c5b878
-- Abbreviations: OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py; LIM orders/order_protocol_limit.py; TRM orders/tgt_retry_manager.py; ZA broker/zerodha_adapter.py
+- Abbreviations: OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py; LIM orders/order_protocol_limit.py; TRM orders/tgt_retry_manager.py; ZA broker/zerodha_adapter.py; SS core/state_store.py; MW core/market_windows.py; KS capital/kill_switch.py; CL core/config_loader.py; SYS config/system_config.yaml; ORC orders/order_reconciler.py (as in the draft)
 
 ## A. Verdict table
 
@@ -229,7 +229,77 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 
 ## B. MISSED items
 
-STATUS: IN PROGRESS
+STATUS: DONE (five items, P2-M01 to P2-M05; each is in P2's scope and absent from the draft)
+
+- P2-M01 [FACT; occurrence UNKNOWN / NOT ESTABLISHED] (FH-24) The exit retry's two store reads are outside any try:
+  get_trade_for_tgt_retry (OP L3523; SS L1701-1729) and get_sl_order_for_trade (OP L3536; SS L1750-1770). Both run
+  through StateStore.fetch_one (SS L564-574), which catches nothing. An exception from either leaves
+  _retry_limit_triple_exits before retry_count is incremented (OP L3544) and before any placement, re-queue, emergency
+  exit or hard kill; it then leaves _on_ltp_tick_for_retry (no handler, OP L3431-3489) and is logged CRITICAL by the
+  feed (data/live_feed.py L605-618). The entry was already deleted from the map (OP L3485), so it is not retried, and
+  the batch's remaining collected entries (OP L3486-3489), also deleted, are not attempted. Nothing is written to the
+  store. The draft gives the reads without this path (P2-S100, P2-S101) and lists the escapes from the mapping loop,
+  OP L3541 and OP L3664 but not these two (P2-S187, P2-S193 (c), corrected in section A). Whether such a read error
+  occurs at runtime is UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT rule: (a) fails (no handler for the case on the path:
+  an omission, C10e); not supported.
+- P2-M02 [FACT; INTERPRETATION; reachability UNKNOWN / NOT ESTABLISHED] (FH-19; the gate itself is FH-08, P5) The
+  TGT-only route bypasses FEE's DELIVERY gate. FEE.place_deferred_exits sends intent DELIVERY to the GTT placer when
+  one is wired (FEE L151-177), and its comment calls that "the SINGLE centralized gate — all order_placer call sites
+  (full / partial / retry) flow through here" (FEE L146-150). FEE.place_deferred_tgt_only (FEE L213-236), called by
+  retry_tgt_for_trade (OP L2736-2740), goes straight to LIM.place_tgt_only (FEE L232-236) with no intent test. The
+  intent comes from the ENTRY order's product (OP L2708-2709, map from core/constants.py L5-10: CNC and NRML ->
+  DELIVERY), so for such a trade the retried TGT would be a day LIMIT order (LIM L527-622) for which the adapter
+  resolves DELIVERY to "CNC" (ZA L587; SYS L157-162) and which passes the delivery lock at the committed
+  delivery_enabled true and force_intraday_only false (ZA L579-584, L593; SYS L142, L155; main.py L2406, L2410), not a
+  leg of the GTT. Reachability: retry_tgt_for_trade needs a non-terminal SL row first (guard 1, OP L2687-2695), and the
+  GTT path writes no day-leg order rows (_finalize_cnc_gtt docstring, OP L2532-2537), so a DELIVERY trade reaches the
+  placement only if another writer gives it an SL row and the needs_tgt_retry flag (for example the reconciler's
+  recovery adoption, ORC L4458-4463, whose SL comes from G5b: A12's). Whether that happens is UNKNOWN / NOT ESTABLISHED
+  (the subject of SQ-1). Whether "retry" in the FEE comment means only the exit retry, which does pass the gate (OP
+  L3574-3586), is INTERPRETATION. The draft says the TGT-only chain has no protocol test (P2-S057, P2-S181) but not that
+  it has no DELIVERY gate. KNOWN DEFECT rule: (a) fails (a requirement the route omits, C10e); not supported.
+- P2-M03 [FACT; INTERPRETATION] (FH-22 to FH-24) In paper mode the exit-retry queue is never serviced. main.py builds
+  the feed with paper_mode=is_paper (main.py L2934); connect() returns before it starts the consumer thread in paper
+  mode (data/live_feed.py L136-140), and the consumer health check returns while no consumer thread exists (L635-636),
+  so no registered callback, _on_ltp_tick_for_retry included (registered at OP L3408), is ever called. An entry queued
+  in paper mode would stay in the map with no attempt, stale drop, escalation or further log. The adapter's own paper
+  order branch (ZA L608-619; _paper_place_order ZA L2139-2200) contains no raise, so it gives OP no LTP-validation
+  error to queue; whether another paper-mode path can queue one (for example the GTT placer behind the DELIVERY gate,
+  P5's) was not examined. The draft records paper-mode behaviour for the manager (P2-S004), the emergency exit's quote
+  (P2-S143) and the cancel (P2-S161, P2-S164), but not for the exit retry (P2-S083 to P2-S106).
+- P2-M04 [FACT; INTERPRETATION; occurrence UNKNOWN / NOT ESTABLISHED] (FH-24, FH-28, FH-29; LIM's leg handling is P1's,
+  FH-10) On the exit retry, an exception other than BrokerError from the TGT placement leaves LIM.place_exits with the
+  SL already live: LIM catches only BrokerError around the TGT place_order (LIM L465-490), after the SL was placed (LIM
+  L381-414). Two such exceptions can arise: the adapter's ValueError for a LIMIT price of 0 or less (ZA L2106-2109,
+  raised before the paper branch and the limiter, ZA L555-562), because the exit retry computes the TGT with no
+  positivity test (OP L3563-3586; compare retry_tgt_for_trade OP L2723, L2733-2734) and LIM's band clamp, which turns
+  such a price into an SL-only result, runs only when a band is available (LIM L319-356, L452-463; price_math
+  L335-339); and RateLimitAbortedError from the acquire outside the adapter's try (ZA L622; broker/rate_limiter.py
+  L236-244) when the shutdown event is set while the TGT leg waits for a token. Neither is an LTP-validation error (OP
+  L3341-3359), so OP takes the non-LTP branch: CRITICAL, _emergency_market_exit and the hard kill (OP L3587,
+  L3629-3648). The live SL has no orders row (rows are written only at OP L3690-3691, after a normal return) and no
+  fill-map entry, so the emergency exit's resting-exit cancel, which reads only the orders table (OP L3831-3858), does
+  not cancel it, although its comment gives the purpose as stopping resting SL/TGT that "survive as orphans that later
+  re-fire into a naked position" (OP L3877-3879); the closing order is then placed (OP L3927-3947). Whether the hard
+  kill's own cancellation reaches that SL is A13's. The draft gives the non-LTP branch (P2-S105) and the band clamp's
+  refusal (P2-S196) but not this path with a live, unrecorded SL. KNOWN DEFECT rule for the resting-exit cancel: (a)
+  holds (it is the mechanism for resting legs before an emergency flatten, OP L3832-3833, L3877-3879); (b) holds (an SL
+  with no orders row is never selected); (c) not established (the case needs a TGT of 0 or less with no band, or a
+  shutdown abort between the legs); (d) fails (its docstring calls the cancel "Best-effort", L3833). Not supported.
+- P2-M05 [FACT; occurrence UNKNOWN / NOT ESTABLISHED] (FH-17, FH-20, FH-24, FH-29; the adapter and limiter are A04's)
+  The rate limiter's acquire also raises BrokerRateLimitError, for a request above the bucket's capacity or when
+  max_wait_sec passes without a token (broker/rate_limiter.py L181-184, L190-199, L214-223). It is a BrokerError
+  (core/exceptions.py L243) raised locally, before any broker call, from the acquires outside the adapter's try that
+  P2's paths reach: place_order ZA L622, cancel_order ZA L1058, get_positions ZA L1266, get_quote_raw ZA L1818. The
+  draft names only RateLimitAbortedError from these acquires (P2-S065, P2-S140, P2-S150, P2-S161) and treats
+  BrokerRateLimitError only as a broker-429 class (P2-S205). On P2's paths: the TGT-only placement catches it and
+  returns placed=False, outcome "failed" (LIM L579-599; OP L2741-2744); on the exit retry the SL leg's handler re-raises
+  it (LIM L392-408) and, its text holding neither keyword, the classifier rejects it (OP L3345-3357), so the non-LTP
+  branch runs (OP L3629-3648), while a TGT-leg one is caught (LIM L475-490) and gives the SL-only result of P2-S113 to
+  P2-S115; the emergency exit's place_order treats it as a failed order and returns False (OP L3938-3947); a cancel logs
+  "cancel_raised" (OP L4610-4620); the positions read gives the fallback side and qty (position_helpers L43-45,
+  L62-63); the LTP read gives None and the MARKET branch (OP L4059-4064, L3908-3910). Whether the limiter waits past
+  max_wait_sec at runtime is UNKNOWN / NOT ESTABLISHED.
 
 ## C. Inherited items and M1 records
 

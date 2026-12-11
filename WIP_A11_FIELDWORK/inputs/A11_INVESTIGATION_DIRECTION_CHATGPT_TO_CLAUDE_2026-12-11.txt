@@ -1,0 +1,357 @@
+TRADING_SYSTEM-v2_redesign (algocore_system) A11 INVESTIGATION DIRECTION
+— POSITION MANAGEMENT, PROTECTION AND TRADE EXITS Prepared by ChatGPT |
+11-Dec-2026 Status: Investigation direction for Rama’s review; not a
+finding, design, or implementation approval.
+
+1.  WHY A11 CAN NOW START
+
+A10 is CLOSED. ChatGPT verified closure commit
+7b83e3792f8d7f12d3251370dd72c4420d2e4e89 on algocore_system main. The
+current Topic Completion Register records A10 CLOSED on 11-Dec-2026 and
+lists A11 as the next unopened topic (127th version). D-23 and Document
+04 section 12 permit the next topic to start only after the previous
+topic package has been reviewed by ChatGPT and approved by Rama. Those
+conditions are now met for A10.
+
+Current Phase 1 position: proceed topic by topic. A11 is the next topic,
+order P5. This direction does not open A12 or any later topic.
+
+2.  GOVERNING MATERIAL AND DECISIONS
+
+Read and apply before fieldwork: - Document 04 — Topic Investigation
+Workflow & AI Continuity Protocol, APPROVED Revision 6; mandatory
+opening rule, sections 2–4, whole-system audit sections 5.1–5.5,
+evidence classification section 6, evidence standard section 7,
+continuity section 8, closure section 11 and next-topic handover section
+12. - Document 05 — Project Governance & Decision Control, especially
+sections 3, 5, 8, 10 and 11. - Document 06 — Technical Environment,
+Tools & Research Sources, especially the read-only legacy-study rules
+and evidence limitations. - Document 07 — Repository, Documentation &
+Record Management, especially sections 3, 5 and 6. - Document 08 —
+Legacy Study & Audit Methodology, especially whole-system coverage,
+evidence, issue and defect tests. - Document 10 — Master Project Index &
+Control Registers, especially sections 3–7 and 11. - The approved Master
+System Investigation Index, A11 entry and its Appendix A references. -
+Current Topic Completion Register, Decision Register, Open Issues
+Register and Audit Findings Register at the latest verified main
+commit. - Approved A08, A09 and A10 RECONCILED TOPIC RECORDS and their
+AUDITs, as needed for interfaces and inherited handoffs.
+
+Relevant approved decisions include D-07 (security restriction), D-17
+(repository records only), D-21 (fixed legacy baseline), D-23 (topic
+sequence and handover), D-24 (unresolved issues and closure), D-25
+(topic document types), D-26 (foundation document revisions), D-27
+(Phase 1 authorisation), D-44 where applicable, and D-48/D-49 where they
+define the A10-to-A11 boundary. Read the full current Decision Register
+and identify any later decision relevant to A11; this list is not
+exhaustive.
+
+3.  APPROVED INDEX SCOPE — DO NOT EXPAND OR ALTER
+
+Topic: A11 — Position management, protection and trade exits. Order: P5.
+Document 08 coverage: items 11 and 12 (position and exit side).
+Prerequisites: A08, A09 and A10 — all CLOSED.
+
+Approved scope: - Open-position lifecycle. - Stop-loss and target
+management. - Breakeven. - Stop-loss breach handling. - Structure
+exits. - Retries. - CNC GTT protection. - Post-entry trade state.
+
+Approved paths: - orders/smart_tgt_manager.py -
+orders/breakeven_manager.py - orders/sl_breach_monitor.py -
+orders/structure_exit_manager.py - orders/tgt_retry_manager.py -
+orders/slippage_recorder.py - orders/shadow_tracker.py -
+orders/cnc_gtt.py - orders/cnc_gtt_monitor.py
+
+The approved index is the scope authority. Do not add other files or
+scripts as A11-owned scope merely because they are referenced or called.
+If fieldwork discovers a potentially material omitted path, record it as
+a scope question with evidence and refer it to Rama and ChatGPT before
+expanding scope.
+
+4.  OWNERSHIP BOUNDARIES — STRICT
+
+A11 owns per-position protection and exit decisions. Apply these
+boundaries:
+
+-   A10: entry-order construction, placement and entry lifecycle up to
+    accepted, working or filled entry order and its handoff. A11 starts
+    at the receiving side of that handoff.
+-   D-49, A10 Q1 (b): all protective stop-loss and target placement,
+    including the first protective orders placed immediately after an
+    entry fills, belongs to A11. A10 recorded only the handoff point.
+    A11 must now investigate the receiving-side protective workflow
+    fully.
+-   D-49 carve-out: the seven post-fill calls of clamp_exit_into_band
+    and fill-time calc_tgt_price were limited to caller-side facts in
+    A10. Do not reopen A09-owned formulas or recast that carve-out as
+    A10 ownership of protective implementation.
+-   A09: entry price, stop/target/R:R formulas, sizing, risk and capital
+    decisions. A11 may establish the values it receives and how it
+    consumes them, but must not re-audit A09-owned calculations or
+    change A09 decisions.
+-   A08: production/calculation of S&R information. A11 may inspect and
+    evidence its own use of S&R outputs, but not re-investigate A08’s
+    calculations.
+-   A04: broker adapter, broker protocol and broker-state mapping. A11
+    must study its own caller-side interactions, requests, responses
+    consumed and position/protection decisions, without duplicating
+    A04’s adapter investigation.
+-   A03: database schema and persistence design. A11 may trace its own
+    reads/writes, records, state transitions and persistence outcomes,
+    but not take over schema ownership.
+-   A02: configuration definitions and schema. A11 may identify keys
+    read, defaults and effective values at its own consumers; do not
+    redesign or re-audit the configuration loader.
+-   A01: general main.py orchestration. Cite relevant entry points and
+    call sites only where needed to trace A11’s lifecycle.
+-   A12: session close, square-off orchestration, closure classification
+    and reconciliation. A11 must stop at its per-position exit
+    decision/execution boundary and hand off
+    session-close/reconciliation behaviour.
+-   A15: scripts/reconstruct_excursions.py is a trade-management data
+    boundary only.
+-   A19: scripts/t2_cnc_gtt_realtest.py is a CNC GTT
+    behaviour-under-test boundary only.
+
+Do not alter any other topic’s records, ownership, IDs, classifications,
+treatments or statuses. A finding inside another topic’s code is a
+handoff, not an A11 finding, unless the approved index assigns that
+behaviour to A11.
+
+5.  INHERITED HANDOFFS AND OPEN ITEMS
+
+A10’s approved record and AUDIT explicitly state that A11 receives: -
+All protective-leg placement, including the first protective stop-loss
+and target orders after an entry fill. - Exit work identified in
+orders/order_placer.py, including the eleven inherited exit-code items
+explained in A10’s record under D-49. - The A11 receiving-side entries
+identified in A10 AUDIT section 10 and the A10 record’s cross-topic
+handoff sections.
+
+These are interface leads, not pre-proven defects and not automatic
+new-system requirements. Before fieldwork, extract every A11-directed
+handoff from the approved A01–A10 records, the current registers and
+their evidence. Build an itemised handoff ledger with exact source
+topic, finding/issue ID, original owner, classification, status,
+treatment, source reference and the A11 receiving-side question.
+Reconcile the list across source records and registers; report any
+mismatch instead of silently resolving it.
+
+A10’s 41 open entries, five UNKNOWN / NOT ESTABLISHED items and 41
+accepted considerations remain governed by A10’s closure record. Carry
+forward only the A11-relevant interfaces and references. Do not reopen
+A10’s questions or decisions, do not transfer ownership, and do not
+treat its 41 considerations as V2 requirements. The five UNKNOWN items
+remain unknown unless A11 evidence independently establishes something
+within A11 scope.
+
+6.  STUDY — REQUIRED INVESTIGATION QUESTIONS
+
+Claude must investigate the actual code and answer these questions with
+exact paths, functions/classes and baseline line references. The
+questions guide coverage; they do not limit discovery.
+
+A. Position lifecycle and entry handoff 1. What exact event, caller,
+function and data/state hand off a newly filled entry from A10 to A11?
+2. What position/trade identity and status does A11 receive? What
+validations, guards, deduplication or ownership checks occur before
+management begins? 3. How are open positions discovered, loaded, tracked
+and associated with their protective orders across the lifecycle? 4.
+What are the actual states and transitions from newly filled/open
+through protected, modified, partially exited, fully exited, failed or
+unknown? Establish the code-defined states; do not invent a state model.
+
+B. Initial protective orders 5. What exact trigger initiates the first
+protective stop-loss and target placement after entry fill? 6. Trace
+each path for constructing and submitting the protective legs: inputs,
+values consumed, protocol/call, order types, quantities, prices,
+tags/IDs, validation, returned results and state updates. 7. How are
+partial fills, delayed acknowledgements, missing or duplicate orders,
+rejected/cancelled orders, and inconsistent broker/system states
+handled? 8. What proves that the position is protected, and where is
+that state recorded? If the code does not establish protection, record
+UNKNOWN / NOT ESTABLISHED.
+
+C. Ongoing stop-loss and target management 9. How are live stop-loss and
+target values obtained and tracked after entry? 10. What causes a target
+or stop-loss to be recalculated, moved, modified, cancelled or replaced?
+Trace each trigger and its guards. 11. How are price/quantity precision,
+tick sizes, exchange/broker constraints and invalid values handled at
+A11 call sites? Keep broker mechanics with A04 and A09 formula ownership
+intact. 12. How do smart target management and any trailing/stepwise
+target logic operate, and how do their states interact with the
+stop-loss and position state?
+
+D. Breakeven and stop-loss breach 13. What conditions trigger breakeven,
+what exact values are changed, and how is the change persisted and
+submitted? 14. What detects a stop-loss breach, on which price/data
+source and timing, and what action follows? 15. What happens when a
+breach is detected while a protective order is pending, rejected,
+cancelled, partially filled or already executing? 16. What race,
+duplicate-action or stale-state guards exist between breach detection,
+target management, breakeven and exit execution?
+
+E. Structure exits and retry behaviour 17. What structure/S&R conditions
+trigger an exit, what source values are consumed, and what decision does
+A11 make? 18. How are structure exits sequenced against stop-loss,
+target, breakeven and other exit triggers? 19. What exactly is retried
+by tgt_retry_manager.py, under which conditions, with what
+limits/backoff/state checks, and how are exhausted retries handled? 20.
+Are retries idempotent? Can concurrent callbacks, restarts or repeated
+market events submit duplicate modifications/exits? Establish from code;
+do not infer runtime guarantees.
+
+F. CNC GTT protection 21. Trace the CNC GTT lifecycle across cnc_gtt.py
+and cnc_gtt_monitor.py: creation, mapping, submission call sites,
+monitoring, state transitions, modification/cancellation and cleanup.
+22. What conditions select CNC GTT versus other protective mechanisms?
+Identify the exact decision source and effective configuration. 23. How
+are GTT identifiers, broker status, local records, quantity,
+trigger/limit prices and position state reconciled within A11’s
+boundary? 24. What happens on missing, stale, rejected, triggered,
+partially executed or unknown GTT states? Which behaviour belongs to A04
+or A12? 25. Identify the A19 test-script boundary without treating that
+script as production behaviour or expanding A11 scope into A19.
+
+G. Trade state, slippage and shadow records 26. What is the role of
+slippage_recorder.py and shadow_tracker.py in the A11 lifecycle? What
+events invoke them, what data do they consume and persist, and what
+decisions do they influence (if any)? 27. How is partial exit versus
+full exit represented? What closes the position/trade state, and what is
+handed to A12 for session-close/reconciliation? 28. Are position, order
+and trade states kept consistent across all A11 paths? Identify sources
+of truth and any divergent updates.
+
+H. Cross-cutting operation and recovery 29. Trace every A11 path’s
+configuration keys, code defaults and effective values without changing
+A02 ownership. 30. Trace locks, threads, callbacks, schedulers, event
+ordering and concurrent access across the A11 files. 31. What happens on
+process restart or recovery while a position is open, a protective order
+is pending, a GTT exists, a retry is queued or an exit is in progress?
+32. What errors are caught, logged, alerted, retried, swallowed or
+allowed to propagate? Trace failure paths and recovery. 33. What calls,
+data, state and decisions cross boundaries with A01–A10, A12, A15 and
+A19? 34. What is not established from static repository evidence and
+would require runtime, broker or exchange evidence? State the limitation
+precisely.
+
+7.  AUDIT — WHOLE TOPIC, ACTUAL AGAINST INTENDED
+
+After ChatGPT reviews the STUDY, Claude prepares a separate AUDIT part
+plan for review before the AUDIT fieldwork starts. The AUDIT must cover
+the whole A11 topic and every relevant flow, not just the questions
+above or one example.
+
+Compare actual code behaviour against every available intended-behaviour
+source: relevant configuration values by key, technical records,
+approved topic records, manuals, comments/docstrings, function/variable
+names, log/alert text, prior decisions and Rama’s statements. Record
+matches as well as issues. Look for at least: - Configured values
+ignored, overridden, hardcoded or defaulted silently. - Different
+stop-loss/target or position-state logic across routes. - Incorrect
+ordering, units, signs, rounding, tick handling or time assumptions. -
+Missing/uneven guards and validation. - Duplicate, lost or stale
+position/order/exit events. - Concurrency and idempotency problems. -
+Broker/system state disagreement at A11’s interface. - Retry loops,
+swallowed errors, unsafe failure or restart recovery. - Incorrect or
+missing alerts/logging where within A11 scope. - Behaviour described but
+not implemented, and implemented behaviour with no intent source. -
+Every cross-topic handoff and inherited issue assigned to A11 for
+receiving-side examination.
+
+Use the project’s evidence labels exactly: FACT; UNKNOWN / NOT
+ESTABLISHED; INTERPRETATION; HISTORICAL; KNOWN DEFECT; OPEN QUESTION.
+Apply the approved KNOWN DEFECT test; do not upgrade a suspicion or
+static possibility into a KNOWN DEFECT. Never silently correct legacy
+behaviour in the record.
+
+8.  EVIDENCE AND REPOSITORY SAFEGUARDS
+
+-   Legacy source: trading-system-prod-snapshot, branch main, fixed
+    baseline commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21),
+    unless the current authoritative records explicitly require
+    otherwise. Confirm the baseline before starting.
+-   Legacy is DEAD / REFERENCE ONLY. Use a local read-only clone and
+    static inspection only. Do not run, import, test, install, modify,
+    repair, tune or revive legacy code.
+-   Do not contact Zerodha, broker APIs, scanners, webhooks or any other
+    live endpoint.
+-   Do not open, print, copy, expose, validate or investigate
+    credentials/secrets. Apply D-07 exclusions exactly. Do not create
+    GitHub issues, discussions, comments, warnings or register entries
+    about suspected credential/security leaks, and do not start a
+    separate credential-leak investigation.
+-   Keep work in algocore_system. Do not inspect or use ignored
+    repositories. Do not create V2 design, requirements, architecture,
+    implementation or deployment instructions in Phase 1.
+-   Keep repository records to project knowledge and evidence only
+    (D-17). Prompts, helper briefs, discussions and intermediate reviews
+    do not belong in the repository.
+-   Record exact source paths, commit, functions/classes, line
+    references, inputs/outputs, caller/callee, validations,
+    configuration keys, state transitions, persistence and handoffs.
+-   Preserve original evidence and provenance. Do not silently rewrite
+    previous topic records or registers.
+-   Before any commit, Claude reports the exact proposed diff and
+    SHA-256 for ChatGPT review; Rama’s explicit approval is required
+    before commit/push. ChatGPT verifies the pushed commit.
+-   If a proposed scope change, method change or material ambiguity
+    arises, stop and refer it to Rama and ChatGPT before proceeding.
+
+9.  REQUIRED DELIVERABLES AND SEQUENCE
+
+Follow Document 04, section 4 exactly: 1. ChatGPT issues this
+investigation direction and focused questions. 2. Claude confirms the
+governing sources, current main, baseline and scope; identifies any
+material ambiguity before fieldwork. 3. Claude prepares an A11 STUDY
+part plan and inherited-handoff ledger, with exact allocations, paths
+and boundaries, for ChatGPT review before helpers begin. 4. After the
+plan is accepted, Claude performs read-only STUDY fieldwork and prepares
+the STUDY plus evidence/ files. 5. ChatGPT independently reviews and
+challenges every STUDY file. Gaps return to Claude. 6. After STUDY
+passes, Claude prepares the A11 AUDIT part plan and intent-source
+inventory for ChatGPT review. 7. Claude performs the whole-topic AUDIT
+and prepares AUDIT plus evidence/ files. 8. ChatGPT independently
+reviews and challenges every AUDIT file. 9. Every finding and intent
+question is presented to Rama with no preselected answer. Rama decides
+its treatment or leaves it OPEN; UNKNOWN items remain distinct and
+receive no treatment. Recommendations are clearly identified as Claude’s
+and ChatGPT’s, not Rama’s decisions. 10. Reconcile all findings with
+evidence. 11. Prepare the authoritative RECONCILED TOPIC RECORD,
+retaining distinct STUDY and AUDIT sections, the inherited handoffs,
+decisions, unresolved issues and unknowns. 12. Prepare the complete
+topic package. ChatGPT reviews every file and reports the result to
+Rama. 13. Rama approves or rejects the package. A rejected package is
+reworked, reviewed again and approved before proceeding. 14. Only after
+approval, commit and push under Document 07 section 6; ChatGPT verifies
+the push; update the Topic Completion Register and close A11 only when
+Document 04 section 11 is satisfied.
+
+10. ITEMS TO CONFIRM BEFORE FIELDWORK
+
+Do not assume the A10-specific helper method, number of helpers, model,
+effort or part count automatically applies to A11. Claude should first
+provide a concise proposed A11 STUDY part plan and proposed method,
+including: - proposed part breakdown and exact allocation of
+paths/questions/handoffs; - helper count and writer/checker
+independence; - model and effort; - backup/temporary branch and
+identifier-scan safeguards; - how Claude will retain overall
+accountability and perform an independent final check.
+
+Rama decides any material method variation. ChatGPT reviews the plan. No
+helper or STUDY fieldwork starts until this checkpoint is settled.
+
+11. CURRENT STATUS AND AUTHORITY
+
+This document is the investigation direction only. It is not: - Rama’s
+approval of a STUDY part plan or working method; - a decision on any A11
+finding or treatment; - approval of any legacy behaviour for V2; - V2
+design or implementation authority; - permission to alter the Master
+System Investigation Index or other topic ownership.
+
+OI-06 remains an open item before Phase 2 (Document 10, section 11). It
+does not authorise skipping Phase 1 controls and must be carried forward
+as recorded. A11 is the next Phase 1 topic; A12 remains unopened until
+A11 is reviewed and approved by Rama under D-23.
+
+END

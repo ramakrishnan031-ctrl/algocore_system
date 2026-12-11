@@ -17,3 +17,10 @@
 - Post-push report: /mnt/project-files/a11/opening/A11_OPENING_COMMIT_POST_PUSH_REPORT_2026-12-11.txt
 - Sources copies: /mnt/project-files/a11/sources_refresh/TOPIC_COMPLETION_REGISTER_AT_1c164c9.md, DECISION_REGISTER_AT_1c164c9.md (replace the _AT_7b83e37 copies after PUSH VERIFIED).
 - Next: ChatGPT PUSH VERIFIED -> tell Rama Round 1 (P1, P2 writers) is ready, ask if he wants to say anything, wait.
+
+## 11-Dec-2026 11:53-12:01 IST - ChatGPT PUSH VERIFIED; Round 1 preparation
+- 11:53 IST Rama shared ChatGPT's A11_PUSH_VERIFIED_AND_NEXT_STEPS_TO_CLAUDE_2026-12-11.txt (PUSH VERIFIED PASS on 1c164c9; wait for Rama's instruction before Round 1). Copy: /mnt/project-files/a11/chatgpt/.
+- Re-checked main 1c164c9: TCR A11 entry IN PROGRESS (L198), Topics not yet opened A12 to A17..., DR D-52 (L723), revision sentences present. Legacy clone 970aabf clean, read-only.
+- Inputs copied to inputs/ (direction, plan REV1 83f89fab, ledger REV1 64a916d1, sweep note); scan 0.
+- Briefs written in briefs/: BRIEF_COMMON.md, BRIEF_P1.md, BRIEF_P2.md, BRIEF_CHECK_COMMON.md (scan 0). Model: A10 briefs on wip/a10-fieldwork (TOOLS_SNAPSHOT, P1, P2).
+- Next: readiness confirmation for ChatGPT; ask Rama before starting Round 1 (P1, P2 writers; Opus 5.5 max per D-52 D5).

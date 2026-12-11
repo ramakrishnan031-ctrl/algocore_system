@@ -250,7 +250,7 @@ structure_exit_enabled true (P4-S010). Thread: "candle-store-timer" (P4-S016).
   `pass` (comment "broker cancel is what matters; reconciler finalizes DB", L403-404), and the row is counted (L405); an
   INFO line gives the count when it is above zero (L406-410). The module constants `_SL_LIVE_EXCLUDE` and
   `_RESTING_EXIT_EXCLUDE` (L75-76) are not referenced anywhere (git grep of non-test code); the SQL repeats literals.
-- P4-S038 [FACT] (L1-043, L1-029, R-07 added side) The cancel's return value is neither assigned nor read (L389).
+- P4-S038 [FACT] (L1-043, L1-029) The cancel's return value is neither assigned nor read (L389).
   ZA.cancel_order returns CancelResult(success=False, reason=str(exc)) instead of raising when the Kite call fails
   (ZA L1026-1030, L1060-1074); only its rate-limit acquire, outside that try, can raise (ZA L1058; BrokerRateLimitError
   or RateLimitAbortedError, broker/rate_limiter.py L177-246). So a refused or failed cancel is followed by the CANCELLED
@@ -346,7 +346,70 @@ structure_exit_enabled true (P4-S010). Thread: "candle-store-timer" (P4-S016).
   flatten the fallback is 0.0, which selects MARKET (L436-442).
 
 ## 3. The structure trail of the stop-loss (C10)
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at SEM L564 (sub-section 3.2). Statements so far P4-S054 to P4-S063. Code: SEM
+L514-598 (_trail_sl), L602-618 (_get_sl_leg), L634-665 (_ltp, _tick_for, _candle_ts); PM L30-57, L162-216 (A09, call
+site only); ZA L1084-1155 (A04 contract). Reachable only with structure_exit_enabled true (P4-S010). Thread:
+"candle-store-timer" (P4-S016).
+
+### 3.1 When the trail runs, the new stop, the stop it is compared with, and the guards
+- P4-S054 [FACT] `_trail_sl(trade, candle, zone, is_long)` (SEM L514-598) has one caller, `_process_close` (L225; git
+  grep of "_trail_sl" in non-test code finds only L225 and the def, L514). It runs for a candle for which the trade, the
+  zone set and a zone were found and `_is_confirmed_break` returned False (L215-225), so it receives the zone selected
+  with ref = the candle's high (LONG) or low (SHORT) (L214-215; P4-S025). A candle that closed through the band without
+  a strong close is not a confirmed break (L294-298) and reaches the trail too.
+- P4-S055 [FACT] Debounce (SE6; docstring L25, L39): under `self._lock` (an RLock, L136) the method returns when
+  `self._last_sl_move_candle_ts.get(trade_id) == candle_ts` (L519-522); `candle_ts` is `candle.ts.isoformat()`,
+  `str(candle.ts)` when isoformat raises, or "" when the candle has no ts (L517, L658-665). The map is written only
+  after a successful modify (L579-581) and is never pruned or cleared: its only uses in SEM are L138, L521 and L581
+  (git grep), and it lives in memory only (SE7, docstring L40-42).
+- P4-S056 [INTERPRETATION] The debounce skips a trail only for a candle whose timestamp string equals that of the last
+  successful move for the trade; a modify that failed or raised leaves it unset (comment L591), so the next candle
+  retries. As the trail runs once per candle callback on one thread (P4-S016), it acts only when the same candle is
+  delivered again; candles without a ts share the key "", so after one successful move on such a candle every later
+  one for that trade would be skipped. Entries for closed trades stay until the process ends.
+- P4-S057 [FACT] (L1-014, L1-076) The new stop: `tick = self._tick_for(symbol)` (L524; tick source P4-S044); LONG
+  `new_sl_raw = zone.band_low * (1.0 - self._sl_buffer_pct / 100.0)` (L526), SHORT `zone.band_high * (1.0 +
+  self._sl_buffer_pct / 100.0)` (L528); `new_sl = round_to_tick(new_sl_raw, tick, mode="nearest")` (L529). A09's helper
+  quantizes `Decimal(str(price)) / Decimal(str(tick))` with ROUND_HALF_UP and multiplies back (PM L48-57); its `round(
+  price, 2)` branch for tick <= 0 (PM L46-47) is never taken here, since `_tick_for` returns a positive tick or
+  DEFAULT_TICK (SEM L650-656). The buffer is `structure_exit.sl_buffer_pct`, used as a percentage (divided by 100):
+  constructor `float(getattr(config, "sl_buffer_pct", 0.2))` (L131), loader field default 0.2 with no validator (CL
+  L1589; the class's two validators are L1595-1607), committed 0.2 (SYS L635).
+- P4-S058 [FACT] (L1-014, L1-076) Nothing ties `structure_exit.sl_buffer_pct` to `sr_detector.sl_buffer_pct`
+  (committed 0.2, SYS L540; loader field CL L1211). A git grep for "sl_buffer_pct" in all non-test *.py and YAML files
+  finds: the structure-exit key read only at SEM L131 (logged at L158); the sr_detector key passed by main.py as
+  `retest_sl_buffer_pct=_sr_cfg.sl_buffer_pct` to the signal processor (main.py L3610; signal_processor L188, L232,
+  L2438-2441) and read by the retest monitor's own `getattr(config, "sl_buffer_pct", 0.2)` with `config=_sr_cfg`
+  (screening/retest_monitor.py L297, L356-358; main.py L3791); and A08's V1 proposal field `retest_sl_buffer_pct`
+  (CL L1182, default 0.3; sr_detector/flags.py L42, L180-185; sr_detector/zone_builder.py L74). No validator, auditor
+  rule or assignment relates the structure-exit key to the others; "match Phase A" is a comment (SYS L635; CL L1589).
+  The formula shape at SEM L526-528 is the same as at retest_monitor L356-358 and signal_processor L2438-2441.
+- P4-S059 [FACT] The stop it is compared with comes from the database: `sl_row = self._get_sl_leg(trade_id)` (L531).
+  `_get_sl_leg` (L602-618) runs, through `fetch_one` on the timer thread's own connection and outside any transaction
+  (SS L564-574, L215-225), `SELECT order_id, trigger_price, price FROM orders WHERE trade_id = ? AND leg = 'SL' AND
+  status NOT IN ('CANCELLED','COMPLETE','REJECTED','FAILED') ORDER BY placed_at LIMIT 1` (L606-611); an exception logs
+  ERROR "structure_exit.sl_lookup_failed" and returns None (L613-618). None returns silently (L532-533); the modify
+  target is the row's `order_id`, the broker id (L534; docstring L603-604); `current_sl = float(sl_row["trigger_price"]
+  or sl_row["price"] or 0.0)` (L535), and a value <= 0 returns silently (L536-537).
+- P4-S060 [INTERPRETATION] (R-07 A03 R-14, added side) The SL row is chosen with an ORDER BY: the oldest `placed_at`
+  among the trade's SL rows outside the four excluded statuses. Rows in EXPIRED, PENDING, SUBMITTED, OPEN, PARTIAL,
+  UNKNOWN_IN_FLIGHT, TRIGGER_PENDING or 'TRIGGER PENDING' all qualify (orders status CHECK, core/schema.sql L343-346),
+  and `superseded_by` (core/schema.sql L364) is not read. With more than one qualifying SL row for a trade (for example
+  an older row left EXPIRED or UNKNOWN_IN_FLIGHT beside a re-placed SL), the oldest is read and becomes the modify
+  target; rows with equal `placed_at` are not ordered further by the SQL text. Whether a trade can have more than one
+  such row is A10's multiplicity question (R-14 owner text); at runtime UNKNOWN / NOT ESTABLISHED.
+- P4-S061 [FACT] Only-tighten (SE6): LONG returns unless `new_sl > current_sl` (L540-541), SHORT unless `new_sl <
+  current_sl` (L542-543); an equal value returns; both returns are silent.
+- P4-S062 [FACT] Wrong-side guard: `ltp = self._ltp(symbol, fallback=float(candle.close))` (L548; `_ltp` P4-S053);
+  LONG with `ltp <= new_sl`, or SHORT with `ltp >= new_sl`, logs WARNING "structure_exit.skip_wrong_side" with trade,
+  symbol, side, ltp and new_sl and returns (L549-562). The comment names smart_tgt_manager.py:861-878 as its model
+  (L545-547).
+- P4-S063 [INTERPRETATION] A candle that closed through the band without a strong close (P4-S054) leads the trail to
+  propose a stop just beyond that same band; for LONG the proposal lies below band_low by sl_buffer_pct, which may be
+  above the close. It is the wrong-side guard, with the quote or, when the quote fails, is missing or is not positive,
+  the candle's close, that stops such a modify; on a candle that did not cross the band at committed values (break
+  buffer 0.0 below the stop buffer 0.2) the close is already beyond the proposed stop apart from the half tick of the
+  nearest rounding.
 
 ## 4. The exit-fill dispatcher and the exit-leg branches (FH-02, FH-03, FH-04)
 STATUS: IN PROGRESS

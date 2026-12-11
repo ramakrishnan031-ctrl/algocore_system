@@ -1273,7 +1273,80 @@ only, with no ISSUE/MATCH classification of its own.
   H30: sections 9.1 and 9.2. H31: sections 7.5 and 9.3. H32: section 9.4. H33: section 13. H34: section 12.
 
 ## 12. UNKNOWNs (H34) and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S206 to P2-S208. No ISSUE or MATCH classification is made here; the points
+are for the AUDIT, where the KNOWN DEFECT test is applied (no statement in this draft carries that label).
+
+### 12.1 What static evidence cannot establish (H34)
+- P2-S206 [UNKNOWN / NOT ESTABLISHED] Runtime facts this reading cannot establish, each recorded where it arises:
+  (a) the production values of every configuration key (P2-S185);
+  (b) whether the process ran across days or on non-trading days, and so whether TGT retries ran then (P2-S019,
+      P2-S039);
+  (c) whether a TGT-retry flag write landed on an EXITING or CLOSED row (P2-S037, P2-S039);
+  (d) whether any exit retry was queued, fired, dropped as stale, lost after an exception or left without a tick
+      (P2-S087, P2-S097, P2-S099, P2-S188), or registered twice (P2-S092);
+  (e) whether the SL-only result reached the exit retry's persist step (P2-S115);
+  (f) whether the emergency exit ran, and with what result: a netted quantity (P2-S139), the fallback (P2-S141), a
+      failed order (P2-S151), a tick mismatch (P2-S149), a zero or non-finite price (P2-S147, P2-S200);
+  (g) what the SDK and the broker do with a None cancel id (P2-S164), and whether any cancel failed and left a live
+      leg (P2-S166, P2-S167);
+  (h) whether two paths ever acted on one trade at once (P2-S126, P2-S173 to P2-S175);
+  (i) whether the terminal-status trigger exists in the production database (P2-S128);
+  (j) whether the broker applied any protection to a MARKET order sent without the band (P2-S152);
+  (k) how long the consumer thread was held by a retry (P2-S098), and whether the log lines were watched (P2-S194).
+- P2-S207 [HISTORICAL] Legacy texts about runtime, not verified: the emergency exit's telemetry comment says the
+  "FIX-148/181 emergency path has 0 executions ever (audit P5.2)" (OP L3870-3872); OP-NS5 cites live hard-kill firings on
+  15, 16 and 19 June (OP L151-155; P2-S108); the comment at OP L3758-3762 says the exit-retry path "was itself dead until
+  23-Jun" (P2-S118).
+
+### 12.2 Points for the AUDIT (static readings; each with its statements)
+- P2-S208 [FACT] The points below are listed for the AUDIT without classification; each is proved at the statements
+  named.
+  1. The manager's kill-switch call passes no intent, so the default "entry" makes it skip under SOFT_KILL as well as
+     HARD_KILL, against its docstring (TRM L273-278; KS L510-526; P2-S011 to P2-S013).
+  2. The manager's market window uses module constants, with no weekend, holiday or special-session test (TRM L282-290;
+     P2-S017).
+  3. A failed candidate read is a "clean" cycle and never reaches the crash-loop alert (TRM L292-299; P2-S022,
+     P2-S046).
+  4. The flag writes have no status predicate and move updated_at (SS L1658-1685; P2-S034 to P2-S037).
+  5. The wrong-side test of the TGT retry runs only when the quote returns a band (LIM L559; P2-S061, P2-S062).
+  6. place_tgt_only's docstring says "NEVER raises"; it catches only BrokerError (LIM L544, L589; P2-S065).
+  7. A queued exit retry whose symbol is missing from the cache blocks every queued exit retry (OP L3449-3453; P2-S085
+     to P2-S087).
+  8. The tick-callback registration is an unlocked check-then-set, and the feed cannot de-duplicate or remove a bound
+     method (OP L3407-3409; P2-S090 to P2-S093).
+  9. The exit retry has no timer: the 180 s drop runs only when a tick fires, without escalation (OP L3510-3520;
+     P2-S099, P2-S188).
+  10. An exception in a fired retry loses the other collected entries (OP L3485-3489; P2-S097).
+  11. The SL-exists branch discards retry_tgt_for_trade's result (OP L3536-3542; P2-S101, P2-S102).
+  12. An SL-only result in the exit retry reaches insert_orders_atomic with price None, raises TypeError, and the
+      persist-failure branch cancels the live SL and fires the hard kill (OP L3686, L3692-3702; OM L387; P2-S113 to
+      P2-S115).
+  13. The soft_kill texts against the hard kill in the code (OP L1802-1804, L3496-3497; P2-S107).
+  14. The exit retry and the emergency exit make no kill-switch check (P2-S125, P2-S126).
+  15. EXITING is written after the emergency order; on the "already flat" branch the trade becomes EXITING with no exit
+      order (OP L3889-3895, L3960; P2-S130, P2-S142).
+  16. The resting-exit cancel query omits REJECTED (OP L3838; P2-S132).
+  17. The emergency quantity is the symbol's net across products, sent under the trade's intent (OP L3886-3896,
+      L3935; position_helpers L36-42; P2-S138, P2-S139).
+  18. A failed positions read gives an unlogged fallback, and an empty or malformed payload reads as flat (position_helpers
+      L43-45, L62-68; ZA L1276-1277; P2-S140, P2-S141).
+  19. The price helper is called outside any try, so an exception from it skips the caller's hard kill (OP L3904-3906;
+      P2-S146, P2-S200).
+  20. A SELL near one tick gives 0.0, which the adapter refuses, and no MARKET fallback follows (OP L3903-3947;
+      price_math L149-150; ZA L2106-2109; P2-S147).
+  21. The MARKET fallback is sent without the protection band (OP L3929-3937; ZA L505, L531-534; P2-S152).
+  22. The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" (OP L3982, L415-419; P2-S155,
+      P2-S180).
+  23. A failed emergency order sends no alert from P2's code (OP L3938-3947; P2-S150, P2-S194).
+  24. _cancel_broker_orders passes a None id through, and no caller gets an outcome (OP L3698-3701, L4607-4609;
+      P2-S162 to P2-S167).
+  25. Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table read (TRM L313;
+      OP L3541, L2698-2700; P2-S173).
+  26. Every retried TGT's fill-map entry says "LIMIT_TRIPLE" (OP L2792; P2-S074, P2-S181).
+  27. The stored TGT and emergency prices are the values before the adapter's tick snap (P2-S195, P2-S197).
+  28. A restart loses the exit-retry queue with no database trace (OP L650-653, L3361-3429; P2-S177, P2-S178).
+  29. resolve() is called outside a try on both retry paths after the broker placement (OP L2757, L3664; P2-S069,
+      P2-S070, P2-S111); not reachable at the committed product_map.
 
 ## 13. Boundary pointers met and scope questions
 STATUS: IN PROGRESS

@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S151)
+STATUS: IN PROGRESS (continues at P2-S176)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -104,7 +104,7 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S086 | CONFIRMED | OP L3444-3453 (mapping under the lock opened at L3444); no handler in L3431-3489; data/live_feed.py L602-618 (the CRITICAL call spans L613-618). KNOWN DEFECT rule (S086-S087): (a) holds (the `if row is not None` check at OP L3452 is a mechanism for a symbol with no row); (b) holds (get_by_symbol raises instead, so the check can never skip the entry and nothing in the method catches); (d) holds (no pending exit retry fires and the TTL never drops, against the FIX-061 docstring OP L458-461 and the H-3 comment L444-449); (c) not established (as P2-S085). KNOWN DEFECT is not supported; the labels as written are. |
 | P2-S087 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled. OP L3450-3453; the only TTL test is L3511-3520, reached only through L3488-3489. KNOWN DEFECT test: P2-S086 note. |
 | P2-S088 | CONFIRMED | OP L2909-2912, L3398, L3401-3402; main.py L3080, L2927-2938, L3947, L3088, L2439-2449. Note: in paper mode connect() returns before it starts the consumer thread (data/live_feed.py L138-140), so a queued entry never fires there. |
-| P2-S089 | CONFIRMED | data/live_feed.py L173-197 (comment L178-179, increment L180), L324-353 (re-subscribe L350-352); grep of OP: no unsubscribe and no unregister_callback. |
+| P2-S089 | CONFIRMED | data/live_feed.py L173-197 (comment L178-179, increment L180), L324-353 (re-subscribe L352-353); grep of OP: no unsubscribe and no unregister_callback. |
 | P2-S090 | CONFIRMED | OP L3386-3395, L3407-3409; the flag appears at L653, L3407, L3409 only (grep). |
 | P2-S091 | CONFIRMED | data/live_feed.py L211-232 (lock L218, identity test L220-222, WeakMethod L225-227), L234-244 (test L242). |
 | P2-S092 | CONFIRMED | INTERPRETATION (Python bound-method semantics are INTERPRETATION under the A01 AUDIT 1.6 convention). A05's record: A05_RECONCILED_TOPIC_RECORD_2026-11-17.md L313 (TG3: LF-13 to LF-15, the identity test cannot match a bound method). |
@@ -166,6 +166,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S148 | CONFIRMED | OP L4026-4034, L3903-3907; main.py L3084; ZA L567-569, L1383-1407, L1449-1450; main.py L3018-3022 (offset at L3021). |
 | P2-S149 | CORRECTED | Correct fact (label INTERPRETATION unchanged): on the committed wiring OP and the adapter hold the same InstrumentCache object (main.py L2441, set on the single adapter at L2522 and on OP at L3088; the adapter is built once at L2383; no non-test caller of InstrumentCache.reload) and fall back alike (OP L4026-4034; ZA L1383-1407), so the draft's example (one side on 0.05, the other on the instrument's tick) cannot arise. The two ticks differ only for a NaN tick_size, which OP replaces with 0.05 (L4032) and the adapter keeps (ZA L1397, `tick <= 0` is False for NaN), the A05 IN-03 class (ledger L1-062, P3's). Whether a NaN tick ever loaded is UNKNOWN / NOT ESTABLISHED. |
 | P2-S150 | CONFIRMED | OP L3927-3947, L662; main.py L3081; ZA L504-505, L531-534, L560-562, L2091-2109, L587, L593-602, L622, L655-661. The list says "include": it does not name BrokerRateLimitError from the acquire at ZA L622 (P2-M05). That None "omits the field" is the adapter's own comment on kiteconnect (ZA L531-534, L650-652), a library outside the admitted repository. |
+| P2-S151 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; OP L3938-3947 (no EXITING write on failure); KS L93. |
+| P2-S152 | CONFIRMED | OP L3908-3910, L3929-3937; ZA L505, L653. That a None market_protection "omits the field on the wire" is the adapter's own comment on kiteconnect (ZA L531-534, L650-652), a library outside the admitted repository; the draft keeps the broker side UNKNOWN / NOT ESTABLISHED. |
+| P2-S153 | CONFIRMED | OP L3949-3956, L3958-3960. |
+| P2-S154 | CONFIRMED | OP L3962-3999; OM L289-337 (transaction L309, 'PENDING' L324, price to NULL L333). |
+| P2-S155 | CONFIRMED | OP L410, L3982, L415-419; _FillEntry defaults L514-518, docstring L488-492; the call L3977-3985 sets none of the defaulted fields. |
+| P2-S156 | CONFIRMED | OP L3909, L3992; broker/order_monitor.py L271-276, L284-285 (fallback L316 onward), L289-293; OP L3996. |
+| P2-S157 | CONFIRMED | OP L4001-4024 (call L4010-4022); alerts/delivery.py L74-89. |
+| P2-S158 | CONFIRMED | OP L3867-3868, L3860-4024. |
+| P2-S159 | CONFIRMED | OP L4576-4635 (docstring "Never raises" L4587; adapter lookup L4590-4595; no-adapter L4596-4605; loop L4607-4609; raised L4610-4620; rejected L4622-4630; ok L4631-4635). |
+| P2-S160 | CONFIRMED | main.py L3014-3022, L3040-3045; orders/order_protocol_co.py L83; LIM L159; FEE L64-65; OP L662; main.py L3081. |
+| P2-S161 | CONFIRMED | ZA L1021-1082 (docstring L1027-1029, paper L1043-1056, acquire L1058, try L1060-1074). The acquire at L1058 can also raise BrokerRateLimitError (P2-M05), likewise caught at OP L4610. |
+| P2-S162 | CONFIRMED | OP L2752-2756, L2776-2779, L3698-3702, L3855-3858; the helper returns None (L4580). |
+| P2-S163 | CONFIRMED | OP L2741-2744; LIM L601-606, L616-622; OP L3846-3849, L4440; OP L3698-3701 (no filter), L4607-4609. Open point 8, section D. |
+| P2-S164 | CONFIRMED | INTERPRETATION, SDK and broker side UNKNOWN / NOT ESTABLISHED, as labelled; ZA L1043-1056, L1058-1074; OP L4622-4630. |
+| P2-S165 | CONFIRMED | OP L4576-4635; OP L2784-2804, L3705-3756. |
+| P2-S166 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled. |
+| P2-S167 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; OP L3879-3888. |
+| P2-S168 | CONFIRMED | OP L4609; ZA L1024, L504; "variety" does not occur in LIM (grep count 0); OP L3673, L3684, L3835-3840. |
+| P2-S169 | CONFIRMED | grep of OP: calls at L2608, L2753, L2776, L3038, L3267, L3698, L3856, L4442. Pointer for P1 (not P2's scope): the call at OP L3267 passes only the id list, while the helper's reason parameter has no default (OP L4576-4580), so that call itself would raise TypeError inside the handler, before the hard kill at L3268. |
+| P2-S170 | CONFIRMED | TRM L102-120 (thread L109-111), L129-138, L313; OP L3441-3489, L3541, L3622, L3643, L3698; OP L2940 (P1, pointer). |
+| P2-S171 | CONFIRMED | References as cited. Precision on (c): with a double registration a re-queued entry can run twice on one batch (P2-S093, corrected); one queueing still starts one retry. |
+| P2-S172 | CONFIRMED | OP L3361-3429, L3536-3586, L3860-4024, L3407-3409; TRM L313; OP L3541. |
+| P2-S173 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; OP L2620; ORC L4458-4463 (mark at L4461); OP L3532-3535, L2697-2700, L2769. |
+| P2-S174 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; SS L1750-1770. |
+| P2-S175 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; OP L3886, L3960; KS L93; position_helpers L4-7; OP L3622-3626, L3643-3647. |
 
 ## B. MISSED items
 

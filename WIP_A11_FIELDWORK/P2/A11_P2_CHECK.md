@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S101)
+STATUS: IN PROGRESS (continues at P2-S126)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -41,7 +41,7 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S023 | CONFIRMED | TRM L301-306, L282. |
 | P2-S024 | CONFIRMED | SS L1639-1656; OP L2614-2629 (mark at L2620, WARNING L2625-2629); ORC L4458-4463 (call L4461). git grep: these two are the only non-test callers. TRM writes only L330, L348, L356, L358. |
 | P2-S025 | CONFIRMED | TRM L244-258; L257 is outside the try (L253-256). |
-| P2-S026 | CONFIRMED | SS L67, L70-74, L1650 with L1654; for bump_tgt_retry the parameters are at SS L1680 (L1679 is the closing quotes). core/schema.sql L200. The only other non-test mention, core/migrations.py L49-51, is a table rebuild that copies existing values and gives the new column its DEFAULT (NULL); it writes no new value. |
+| P2-S026 | CORRECTED | Label only; the facts are right: SS L67, L70-74, L1650 with L1654; for bump_tgt_retry the parameters are at SS L1680 (L1679 is the closing quotes); core/schema.sql L200. The only other non-test mention, core/migrations.py L49-51, is a table rebuild that copies existing values and gives the new column its DEFAULT (NULL); it writes no new value. The clause on a naive stored value (TypeError at TRM L257) is a hypothetical resting on Python datetime semantics: INTERPRETATION under the A01 AUDIT 1.6 convention, as the draft itself labels P2-S092 and P2-S200; the rest is FACT. |
 | P2-S027 | CORRECTED | The schedule is right (SS L1649-1650, L1673-1680; TRM L244-258, L356-358; attempts due 30, 60, 120, 240 and 480 s after the previous stamp; the fifth counted attempt gives up). The cited loader line is wrong: CL L1938 is `poll_interval_sec: int = 30`; the "30/60/120/240/480" text is at CL L1934 (docstring) and CL L1940 (comment). TRM L26-27 and SYS L490 are right. Label FACT stands. |
 | P2-S028 | CONFIRMED | TRM L312-322; core/effect_telemetry.py L84-87. |
 | P2-S029 | CONFIRMED | TRM L273-307; no protocol, product, quantity, position or order-state test in TRM. |
@@ -116,6 +116,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S098 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled; data/live_feed.py L526-529, L602-606. The hard kill, when fired, also runs on this thread (OP L3626, L3647, L3702). |
 | P2-S099 | CONFIRMED | OP L3510-3520, L3394, L3594-3595. Open point 6, section D. |
 | P2-S100 | CONFIRMED | OP L3523-3530; SS L1701-1729. |
+| P2-S101 | CONFIRMED | OP L3532-3542 (comment L3532-3535, test L3536, INFO L3537-3540, call L3541, return L3542); SS L1750-1770 (excludes CANCELLED, COMPLETE, FAILED, EXPIRED, REJECTED). The flag's only writers are OP L2620 and ORC L4461 (grep). |
+| P2-S102 | CONFIRMED | INTERPRETATION. No try around OP L3541; retry_tgt_for_trade sets no needs_tgt_retry (writers OP L2620, ORC L4461 only). |
+| P2-S103 | CORRECTED | Line references: FEE selects LIM for LIMIT_TRIPLE at FEE L179-180 (L178 is blank) and calls place_exits at L205-211; the DELIVERY gate is FEE L151-177 with its comment L146-150 (ledger Revision 2, FH-08, which corrects the Revision 1 range the draft uses). Label FACT unchanged; the rest is right: OP L3544, L3548-3556, L3560, L3564-3572, L3574-3586; the same price is the verify target at L3765. |
+| P2-S104 | CONFIRMED | OP L3587-3606 (re-add of the same object L3594-3595; WARNING L3597-3605). |
+| P2-S105 | CONFIRMED | OP L3607-3627 (reason built from MAX_RETRIES, L3624), L3629-3648. |
+| P2-S106 | CONFIRMED | OP L3544, L3592, L3510-3520, L3455-3489. A fire that finds an SL standing (L3536-3542) returns before the count and uses no attempt. |
+| P2-S107 | CONFIRMED | OP L3496-3497, L1802-1804, L141-145, L146-160; grep of OP: "soft_kill" only at L1324, L1803, L3497, all comments or docstrings. |
+| P2-S108 | CONFIRMED | HISTORICAL; the quoted words are at OP L152-155, inside the cited L151-155. |
+| P2-S109 | CONFIRMED | OP L3650-3654; FEE L151-177 (is_gtt=True at L175); ExitLegsResult.is_gtt defaults False (LIM L108). |
+| P2-S110 | CONFIRMED | OP L3656-3662; main.py L3070 (resolver built at main.py L2349). |
+| P2-S111 | CONFIRMED | OP L3664-3691; broker/product_resolver.py L95-125 (raises ValueError or ProductNotSupportedError). |
+| P2-S112 | CONFIRMED | OP L3692-3703. |
+| P2-S113 | CONFIRMED | grep: OP L2961 is the only tgt_placed test in OP; LIM L73-110 (docstring L75-87), L433-446, L463, L490, L502; FEE L205-211. Precision: "not placed" is a BrokerError from the TGT placement (LIM L465-490) or an empty broker id (L492-502); any other exception from the TGT placement propagates with the SL live (P2-M04). Open point 1, section D. |
+| P2-S114 | CORRECTED | Label only; the facts are right: OP L3679 and L3686 (TGT broker id and price None); OM L361-391 (the SL row is executed first; the TGT row's parameters, evaluated at L387, fail before its execute); SS L505-541 (BEGIN IMMEDIATE L531, ROLLBACK L534-541, re-raise L541); OP L3692-3703. The clause "for None this comparison raises TypeError in Python 3" is language semantics: INTERPRETATION under the A01 AUDIT 1.6 convention, as the draft itself labels P2-S092 and P2-S200; the rest is FACT. KNOWN DEFECT test: P2-S115 note. |
+| P2-S115 | CONFIRMED | INTERPRETATION, occurrence UNKNOWN / NOT ESTABLISHED, as labelled; OP L2955-2975; LIM L79-86. KNOWN DEFECT rule (A01 AUDIT 1.6): (a) fails: the exit-retry path has no handler, check or branch for an SL-only result (no tgt_placed test in OP L3650-3777); FIX-190's mechanism is in LIM (L428-446) and P1's caller (OP L2955-2975), and the path omits it, which the A01 AUDIT treats as a requirement the path omits, not a failing mechanism (C10e). (Taking OM L387's comparison as the mechanism instead, (c) fails: OrderInsertSpec.price is typed float, OM L81.) (b) holds for the consequence (certain for a None price); (c) holds (LIM L79-86, L428-432, L447-450: made for a rejected or unplaceable TGT, which needs only broker or market conditions); (d) holds on the sources that name the case (LIM L79-86, L428-432; OP L2955-2960). KNOWN DEFECT is not supported. Open point 1, section D. |
+| P2-S116 | CONFIRMED | OP L3705-3756, L3771-3776. |
+| P2-S117 | CONFIRMED | OP L3763-3769, L4213-4224, L4225-4229, L3771-3776. |
+| P2-S118 | CONFIRMED | HISTORICAL; OP L3758-3762. |
+| P2-S119 | CONFIRMED | OP L3780-3815; main.py L3069. |
+| P2-S120 | CONFIRMED | git grep: the 13 calls listed, none outside OP in non-test code; enclosing methods OP L2554, L2825, L3128, L3491; literal at OP L3804-3808. |
+| P2-S121 | CONFIRMED | KS L690-754 (lock L721, persist L725-727, state L729-733, publish and CRITICAL L745-751, _run_cancel L753-754; docstring L694, L700-705, L715-717); OP L3803-3815. |
+| P2-S122 | CONFIRMED | KS L93 (A13; pointer only). |
+| P2-S123 | CONFIRMED | OP L3622-3626, L3643-3647, L3698-3702; both emergency-exit calls run inside the handler of the try at L3574, which does not cover its own handler. |
+| P2-S124 | CONFIRMED | INTERPRETATION, runtime UNKNOWN / NOT ESTABLISHED, as labelled; KS L93; OP L3894, L3960. |
+| P2-S125 | CONFIRMED | grep of OP: is_active only at L1050 and L1335 (entry paths; L39 is the module docstring); ZA "kill" at L1422, L2361 (and L1237 without case), all comments; TRM L273-278. |
 
 ## B. MISSED items
 

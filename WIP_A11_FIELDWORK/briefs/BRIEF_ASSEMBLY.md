@@ -1,11 +1,12 @@
 # A11 ASSEMBLER — BRIEF (Round 9, run 15; read in full before starting)
 
-You are the A11 ASSEMBLER: a fresh, read-only helper. You assemble the A11 STUDY and its evidence files from the seven
-checked parts (D-52 D4, D-45's method as D-49 applied it to A10). You do no new fieldwork and you decide nothing: where
-a check corrects or adds, the check governs as Claude's E4 records resolved it, and every conflict you meet is carried
-and reported to Claude. Claude answers for the STUDY; a second helper checks your assembly (Round 10); Claude then
-checks it independently. Abbreviations as in BRIEF_P7.md line 5 (OP, OM, FEE, LIM, CO, STM, BEM, SBM, SEM, TRM, SR, ST,
-CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL).
+You are the A11 ASSEMBLER: a fresh helper that treats all source repositories and inputs as read-only and writes only
+its authorised outputs inside ASSEMBLY/ (section 9). You assemble the A11 STUDY and its evidence files from the seven
+checked parts (D-52 D4, D-45's method as D-49 applied it to A10). You do no new fieldwork and you decide nothing:
+where a check corrects or adds, the check governs as Claude's E4 records resolved it, and every conflict you meet is
+carried and reported to Claude. Claude answers for the STUDY; a second helper checks your assembly (Round 10); Claude
+then checks it independently. Abbreviations as in BRIEF_P7.md line 5 (OP, OM, FEE, LIM, CO, STM, BEM, SBM, SEM, TRM,
+SR, ST, CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL).
 
 ## 1. What governs (read first)
 - BRIEF_COMMON.md sections 1 (repositories, read-only), 3 (boundaries), 5 (security), 6 (labels and evidence rules)
@@ -17,7 +18,7 @@ CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL).
 - inputs/assembly/ (Claude's resolutions; they govern the assembly):
   A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt (P1, P2), A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt (P3,
   P4), A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt (P5, P6), A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt
-  and A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_2026-12-12.txt (P7), and
+  and A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt (P7), and
   A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md (BC-01, BC-02).
 - Format model: the approved A10 STUDY and its evidence files in algocore_system
   (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A10_ORDER_CREATION_PLACEMENT_AND_ENTRY_PROTOCOLS/);
@@ -96,12 +97,13 @@ checks' sections A and B list the verdicts. Points to watch:
   P5-S027 OverflowError, P5-M03 sweep order, P6-M03 SS L531, P6-S122 first submit only); H5-1 (P6-S142 pointers to A15
   and A03); H5-4 (P5-S091 "A12's"); the "OM" citation fix in the P5 check (S105, M05 mean broker/order_monitor.py);
   the MON abbreviation line in the P6 draft fixed to broker/order_monitor.py.
-- P7 (Round 8): 39 corrections, P7-M01 and P7-M02 adopted, precisions P-1 to P-5, addendum P-6 and P-7. P7-S095 row
-  7: condition (d) FAILS (P-2), carried as the resolved outcome with a "Resolution" line citing P-2; the check file
-  itself stays as it is. P7-M01: the closing order "is then attempted" (P-3). P7-M01 and P7-M02 keep the labels and
-  KNOWN DEFECT test results that the check and the Round 8 record give them (FACT for the code; INTERPRETATION for the
-  outcome; occurrence UNKNOWN / NOT ESTABLISHED; M01 (d) fails, M02 (a) fails; no KNOWN DEFECT): never upgraded. P-1
-  keeps NaN and +inf apart, with the band gate and the LONG/SHORT difference; the adapter's NaN handling stays A04's.
+- P7 (Round 8): 39 corrections, P7-M01 and P7-M02 adopted, precisions P-1 to P-5, addendum Rev 1 P-6 to P-8. P7-S095
+  row 7: condition (d) FAILS (P-2), carried as the resolved outcome with a "Resolution" line citing P-2; the check
+  file itself stays as it is. P7-M01: the closing order "is then attempted" (P-3). P7-M01 and P7-M02 keep the labels
+  and KNOWN DEFECT test results that the check and the Round 8 record give them (FACT for the code; INTERPRETATION for
+  the outcome; occurrence UNKNOWN / NOT ESTABLISHED; M01 (d) fails, M02 (a) fails; no KNOWN DEFECT): never upgraded.
+  P-1 keeps NaN and +inf apart, with the band gate and the LONG/SHORT difference; the adapter's NaN handling stays
+  A04's.
 - BC-01 and BC-02: fill the binding record's section 4 table in the assembly log (entry, evidence file, section,
   statement, the applied text quoted); the applied text must equal the record's text character for character.
 
@@ -164,8 +166,9 @@ the statement-ID key (which evidence file holds which IDs) and the abbreviations
 16 Intent sources (as the parts record them; no comparison).
 17 UNKNOWN / NOT ESTABLISHED (consolidated, IDs A11-U-01 onward, each with its statements; H34).
 18 Points for the AUDIT (consolidated from every part's AUDIT-point list and P7-S118 as corrected; no classification).
-19 Scope questions: 19.1 OPEN FOR RAMA (P7 section 15 as corrected and resolved, with P-7's note under P7-S119 and
-  P7-S120); 19.2 answered (P7-S131 per P-6, and any other that a record answers), each with its reference.
+19 Scope questions: 19.1 OPEN FOR RAMA: P7-S129, P7-S130 and P7-S132 (P7-SQ1 to SQ3, SQ2 as corrected), nothing
+  else; 19.2 answered: P7-S131 per P-6; 19.3 allocation notes (not questions for Rama): P7-S119 and P7-S120 per P-7,
+  P7-S121 to P7-S128 per P-8, each with its allocation note and reference.
 20 Evidence index (the nine evidence files: statement ranges, counts, lines and SHA-256 at assembly).
 Every factual sentence of the STUDY cites the statements it rests on and says nothing they do not; where the STUDY
 summarises a corrected statement, it follows the corrected form.
@@ -211,7 +214,8 @@ summarises a corrected statement, it follows the corrected form.
   adopted MISSED items (a script count).
 - Every correction-ledger row DONE or CONFLICT; BC-01 and BC-02 equal to the binding texts character for character.
 - P7-S095 row 7 carries (d) FAILS with the P-2 reference; P7-M01 says "attempted"; P7-S131 per P-6; P7-S119 and
-  P7-S120 carry P-7's note.
+  P7-S120 per P-7 and P7-S121 to P7-S128 per P-8 (label FACT, allocation note in place of the OPEN FOR RAMA line); no
+  OPEN FOR RAMA line left in P7-S119 to P7-S128 or P7-S131; STUDY 19.1 lists exactly P7-S129, P7-S130, P7-S132.
 - All 34 questions mapped in STUDY 1.8; all 140 functions and 38 FH rows in the coverage matrices; 100 + 9 + 54 + 6 +
   25 items each disposed once.
 - No ISSUE or MATCH classification, no KNOWN DEFECT label, no "approved" outside "not approved"; nothing written

@@ -108,7 +108,7 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
 
   | Writer (file:line) | To | From-state predicate in the SQL | Thread (caller chain) | Reached | Terminal trigger | Label |
   |---|---|---|---|---|---|---|
-  | OM `close_trade` (OM L641-665), only caller on an A11 path OP `_handle_exit_fill` L2370 | CLOSED, with exit_time, exit_price, exit_reason, gross_pnl, charges, net_pnl, cost columns, closure_source, exit_mechanism | `status IN ('OPEN','PARTIAL','EXITING')` (OM L663); rowcount read (OM L672), 0 rows raises ValueError (OM L686-690) | order-monitor (OrderFilled published at MON L999-1000); main at shutdown only through route (c) events (map: P1-M01) | yes | never met: the WHERE excludes every terminal from-state (comment OM L557-563) | FACT |
+  | OM `close_trade` (UPDATE OM L640-672), only caller on an A11 path OP `_handle_exit_fill` L2370 | CLOSED, with exit_time, exit_price, exit_reason, gross_pnl, charges, net_pnl, cost columns, closure_source, exit_mechanism | `status IN ('OPEN','PARTIAL','EXITING')` (OM L661); rowcount read (OM L674), 0 rows logs WARNING and raises ValueError (OM L675-694) | order-monitor (OrderFilled published at MON L999-1000); main at shutdown only through route (c) events (map: P1-M01) | yes | never met: the WHERE excludes every terminal from-state (comment OM L557-563) | FACT |
   | OP `_mark_trade_exiting` (OP L3817-3829), callers OP L3894 (already flat) and L3960 (after the emergency order is accepted) | EXITING | none: `WHERE trade_id = ?` (OP L3823) | the caller of `_emergency_market_exit`: fill path (order-monitor; main at shutdown), exit retry (live-feed-consumer, OP L3622, L3643) | yes | can be met: on a CLOSED/terminal row the UPDATE changes status, so the trigger raises; caught by `except Exception` and logged WARNING (OP L3826-3829) | FACT; the raise is INTERPRETATION (SQLite trigger semantics) |
   | SS `mark_trade_closed_gtt` (SS L2423-2437), caller CGM `_finalize_gtt_exit` L552 | CLOSED with exit_reason "GTT_EXIT" | `status IN ('OPEN','PARTIAL')` (SS L2433); returns rowcount > 0 | the reconciler's threads: main (ORC.start L437, from main.py L3961) and "order_reconciler_poll" (ORC L446-451, L687) | yes (P7-S006 rows 3, 5) | never met (predicate excludes terminal rows); an EXITING row is also excluded, so a GTT exit of an EXITING trade returns False and only cleans the gtt_state row (CGM L552-556) | FACT; consequence INTERPRETATION |
   | SEM `_mark_exiting` (SEM L349-363), caller `_exit_on_break` | EXITING | none: `WHERE trade_id = ?` (SEM L354) | candle-store-timer (SEM registers on the candle store, SEM L150) | no (SYS L634) | can be met as for OP; caught, ERROR, returns False (SEM L358-363) | FACT; unreached path |
@@ -129,10 +129,10 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   closure_source only, and scripts/check_vm_state.py L137, a manual tool; neither runs in the trading process).
 - P7-S011 INTERPRETATION (the code-defined trade states on A11 paths). From P7-S009 and P7-S010, the transitions the
   code can write on a trade after the entry fill are: OPEN/PARTIAL -> EXITING (OP L3823, KS L1539, and SEM when
-  enabled); OPEN/PARTIAL/EXITING -> CLOSED (OM L641-665); OPEN/PARTIAL -> CLOSED with a GTT exit reason (SS L2430-2435);
+  enabled); OPEN/PARTIAL/EXITING -> CLOSED (OM L640-674); OPEN/PARTIAL -> CLOSED with a GTT exit reason (SS L2430-2435);
   OPEN/PARTIAL/EXITING -> CLOSED_MANUAL and EXITING -> OPEN (A12, SS L1813-1820, L1524-1529). No A11 writer sets PARTIAL
   on a trade, and no A11 writer records a partial exit as a state: `close_trade` writes CLOSED even when
-  `exit_qty != qty_filled`, logging WARNING "close_trade: partial exit" (OM L574-578). A protected, modified or
+  `exit_qty != qty_filled`, logging WARNING "close_trade: partial exit" (OM L573-577). A protected, modified or
   SL-only trade has no status of its own: it stays OPEN/PARTIAL and is distinguished only by flags (P7-S012) and by
   orders rows (2.3). (map: P4-S120 to P4-S126, P1-S102)
 
@@ -141,7 +141,7 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
 
   | Column(s) | Writer (file:line) | Predicate | Thread | Reached | Label |
   |---|---|---|---|---|---|
-  | needs_tgt_retry=1, tgt_retry_count=0, tgt_last_retry_at=now | SS `mark_needs_tgt_retry` (SS L1639-1656) from OP L2620 (`_persist_sl_only_protected`); also A12 ORC L4461 | none (`WHERE trade_id = ?`, SS L1653) | fill path (OP); reconciler (ORC) | yes | FACT |
+  | needs_tgt_retry=1, tgt_retry_count=0, tgt_last_retry_at=now | SS `mark_needs_tgt_retry` (SS L1639-1656) from OP L2620 (`_persist_sl_only_protected`); also A12 ORC L4461 | none (`WHERE trade_id = ?`, SS L1652) | fill path (OP); reconciler (ORC) | yes | FACT |
   | needs_tgt_retry=0 | SS `clear_needs_tgt_retry` (SS L1658-1666) from TRM L330 (placed), L348 (skipped_*), L358 (gave up) | none | tgt-retry-manager | yes | FACT |
   | tgt_retry_count+1, tgt_last_retry_at=now | SS `bump_tgt_retry` (SS L1668-1686) from TRM L356 | none | tgt-retry-manager | yes | FACT |
   | exits_verified, exits_verify_detail | OM `record_exits_verification` (OM L272-287) from OP L2547 (GTT), L2970 (SL-only), L4348 (after-check) | none (`WHERE trade_id = ?`) | fill path; live-feed-consumer for the exit retry's after-check (OP L3763 -> L4348) | yes | FACT |
@@ -150,12 +150,93 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | exit_reason 'EMERGENCY_SL_TICK', exit_price, exit_time | SBM L257-269 | `status IN ('OPEN','PARTIAL')` | none wired | no | FACT; unreached |
 
 - P7-S013 FACT and INTERPRETATION (what the flags mean as written). FACT: the TGT-retry scheduler reads only trades with
-  `needs_tgt_retry = 1 AND status IN ('OPEN','PARTIAL')` (SS L1688-1700); a trade that leaves OPEN/PARTIAL keeps its
+  `needs_tgt_retry = 1 AND status IN ('OPEN','PARTIAL')` (SS L1687-1699); a trade that leaves OPEN/PARTIAL keeps its
   flag at 1 until a cycle that never selects it, so no TRM write clears it. INTERPRETATION: on a CLOSED trade the flag
   stays 1 with no reader in the trading process apart from the report and pre-flight counts (scripts/preflight/checks/
   state.py L146-152 counts every row with the flag, whatever the status). `exits_verified` is written three ways with
   no predicate and no reader on an A11 decision path (map: P1-S102 as corrected, P5-S096 as corrected; readers are A15's
   reports/daily_trade_review.py L489-491 and SS `get_trade_for_tgt_retry` L1718).
+
+### 2.3 orders rows of the exit legs
+- P7-S014 TABLE (writes of exit-leg orders rows on A11 paths).
+
+  | Write | Writer (file:line) | Status written / predicate | Thread | Reached | Label |
+  |---|---|---|---|---|---|
+  | INSERT SL and TGT rows | OM `insert_orders_atomic` (OM L339-391, literal 'PENDING' L377) from OP L3025 (first placement), L2600 (SL-only persist), L3691 (exit retry), L3253 (CO TGT) | 'PENDING'; no ON CONFLICT clause | fill path; live-feed-consumer for L3691 | yes (L3253 not reached, P7-S004) | FACT |
+  | INSERT TGT row | OM `insert_orders_atomic` from OP L2769 (`retry_tgt_for_trade`) | 'PENDING' | tgt-retry-manager (TRM L313) or live-feed-consumer (OP L3541) | yes | FACT |
+  | INSERT EOD row (emergency exit) | OM `insert_order` (OM L289-337, 'PENDING' L323) from OP L3965 | 'PENDING' | caller of `_emergency_market_exit` | yes | FACT |
+  | UPDATE status, qty_filled, avg_fill_price | OM `_on_order_status_changed` (OM L148-171) -> `update_order_status` (OM L726-752), subscribed to OrderStatusChanged (OM L144) | broker status from MON; `WHERE order_id = ?` only (OM L750), no from-state predicate, rowcount not read | the publisher's thread: order-monitor (MON `_safe_transition` L1334-1342) | yes, for every tracked leg (OP's track calls OP L2643, L2795, L3059, L3080, L3717, L3738, L3986) | FACT |
+  | INSERT OR IGNORE EOD row 'OPEN' | SEM L483-501 | 'OPEN' | candle-store-timer | no (SYS L634) | FACT; unreached |
+  | UPDATE status 'CANCELLED' | SEM L396-402 | `WHERE order_id = ?` only | candle-store-timer | no | FACT; unreached |
+  | INSERT EOD row 'PENDING' | SBM L271-283 | 'PENDING' | none wired | no | FACT; unreached |
+
+- P7-S015 FACT (the A11 cancels write no orders row). OP `_cancel_broker_orders` (OP L4576-4635) and OP
+  `_cancel_oco_siblings` (OP L4468-4566) call only `adapter.cancel_order` and log; neither writes the orders table (no
+  store call in either range). A cancelled exit leg's row therefore changes only when the order monitor, polling a
+  tracked leg, transitions it and publishes OrderStatusChanged (MON L1211, L1334-1342) for OM to write (OM L148-171).
+  The other writers of exit-leg rows are other topics' (pointers): A13 KS L1651 (CANCELLED with a non-terminal
+  predicate, KS L1642-1659), A12 ORC L507, L1775 and SS L1125 (called by A12), A12 orders/eod_squareoff.py L902, L997
+  and its INSERT OR IGNORE sites L1220, L1336, L1686, A12 ORC L4593 (`update_order_status`), and the scripts
+  scripts/eod_cleanup.py L149, L161 and scripts/check_vm_state.py L163 (outside the trading process). Search: git grep
+  (D-07) of "UPDATE orders", "INTO orders" and "update_order_status(" in non-test *.py.
+- P7-S016 FACT and INTERPRETATION (event order on an exit-leg COMPLETE). FACT: MON `_handle_complete` first calls
+  `_safe_transition(..., "COMPLETE")` (MON L992), which publishes OrderStatusChanged (MON L1334-1342), and only then
+  publishes OrderFilled (MON L999-1012) and untracks the leg (MON L1020); it returns without publishing when the
+  transition is refused (MON L993-994). OrderStatusChanged's synchronous subscribers are OM (OM L144) and OP (OP L700);
+  OrderFilled's are OP (OP L693) and, asynchronously, SR (SR L113). INTERPRETATION: when OM's write succeeds, the filled
+  leg's row is COMPLETE before OP's `_handle_exit_fill` closes the trade and runs the OCO cancel; OM swallows its own
+  write failure (OM L164-171), so a failed write leaves the row at its earlier status while the close proceeds.
+  (map: P4-S085 to P4-S090)
+
+### 2.4 gtt_state rows (GTT route; P5)
+- P7-S017 TABLE (every gtt_state write in the trading process).
+
+  | Transition | Writer (file:line) | Predicate | Thread | Label |
+  |---|---|---|---|---|
+  | (none) -> ACTIVE, last_verified_at = created_at | SS `insert_gtt_state` (SS L2314-2343) from CG `_persist_state` L210, L217 (placement) and CGM L234 (adoption of an orphan GTT) | INSERT; gtt_id is the PRIMARY KEY (core/schema.sql L1220) | CG: fill path, live-feed-consumer (exit retry, OP L3575) or reconciler (CGM `_recreate` L633); CGM L234: reconciler | FACT |
+  | ACTIVE row legs and qty updated | SS `update_gtt_state_legs` (SS L2345-2368) from CG L203 (modify branch) | `WHERE gtt_id = ?` only, no status term (SS L2365); rowcount 0 falls back to INSERT (CG L208-215) | as above | FACT |
+  | ACTIVE -> CLEANED | SS `set_gtt_state_status` (SS L2394-2402) from CGM L555 (trade already terminal) and CGM L605 (after a finalised GTT exit) | `WHERE gtt_id = ?` only (SS L2399) | reconciler | FACT |
+  | ACTIVE -> EXPIRED or TRIGGERED, then a new ACTIVE row | CGM `_recreate` L631 (old status "EXPIRED" from rung 5 L536 and the pre-open drain L687; "TRIGGERED" from `_reprotect` L621), then CG `place_for_fill` (CGM L633) | none | reconciler | FACT |
+  | needs_review 0 -> 1 | SS `set_gtt_state_needs_review` from CGM L646 (recreate failed) and L661 (qty mismatch) | none; no A11 writer sets it back to 0 (git grep (D-07): the two calls pass 1) | reconciler | FACT |
+  | last_verified_at stamped | SS `touch_gtt_state_verified` from CGM L511 (rung 2, healthy) | none | reconciler | FACT |
+  | -> CANCELLED | scripts/t2_cnc_gtt_realtest.py L345 only (A19's test script, not the trading process) | none | n/a | FACT (boundary) |
+
+- P7-S018 INTERPRETATION (gtt_state as a state machine). The code writes ACTIVE, TRIGGERED, EXPIRED and CLEANED in the
+  trading process; REJECTED is in the CHECK (core/schema.sql L1230-1231) but no non-test code writes it, and CANCELLED
+  only the A19 script. No status write carries a from-state predicate, and only ACTIVE rows are read back by the
+  placer's hydration and the monitor's pass (SS L2379-2382, CG L174, CGM L128). The `needs_review` latch is a one-way
+  stand-down for the monitor (CGM L495-496) that the code never clears. (map: P5-S090 to P5-S097 as corrected)
+
+### 2.5 In-memory state (A3)
+- P7-S019 TABLE (in-memory maps and sets that hold A11 state; none survives a restart except as noted).
+
+  | Map (file:line) | Added by | Removed by | Lock | Rebuilt at start-up from | Label |
+  |---|---|---|---|---|---|
+  | OP `_fill_map` internal id -> _FillEntry (OP L646) | entry legs OP L1590, L1630, L1655 (FH-38, A10's); exit legs OP L2634, L2786, L3050, L3071, L3278, L3708, L3729, L3977; restart OP L824 (FH-37) | pops OP L1695, L1811, L1944, L2100 (A10's), L2296 (exit fill) | `_fill_map_lock`, a threading.Lock (OP L647) | stored orders rows, `rehydrate_fill_map` (OP L773-839; main.py L3955; FH-37 cited only) | FACT |
+  | OP `_pending_exit_retry` trade id -> _ExitRetryParams (OP L650) | OP L3387; re-queued OP L3595 | OP L3485 (collected for a tick); entries older than `_EXIT_RETRY_TTL_SEC` are dropped when next collected (OP L3510-3520) | `_pending_exit_retry_lock` (OP L651) | nothing (no reader of a stored source) | FACT |
+  | CG `_trade_gtts` trade id -> gtt id (CG L84) | CG L140-141; hydration CG L180-185 | CG `forget` L91-96 (from CGM L606, L632) | CG `_lock` (CG L85) | ACTIVE gtt_state rows (CG L166-187; main.py L3039) | FACT |
+  | CGM `_preopen_queue` (CGM L94) | CGM L668-673 | CGM L675-689 (drain clears all) | CGM `_lock` (CGM L105) | nothing | FACT |
+  | STM `_tracked` (STM L122) and `_pending_modify` (STM L141) | `register_trade` (STM L237-300); `start()` recovery (STM L173-196) | `unregister_trade` (STM L302-318); `stop()` clears `_tracked` (STM L222-223) | STM `_lock` RLock (STM L123); `_pending_lock` (STM L142) | `smart_tgt_state` rows (STM L173) | FACT; no registration on the committed wiring (P7-S006 row 12) |
+  | TRM: no map; state is the trades flags (P7-S012) | | | `_cycle_lock` (TRM L98) | trades rows (SS L1687-1699) | FACT |
+  | BEM `_tracked` (BEM L96), SBM `_fired_trade_ids` (SBM L67), SEM `_last_sl_move_candle_ts` (SEM L138), ST `_active_innings` (ST L152) | their register or handler paths | their unregister or close paths | their own locks | ST: no rebuild of innings; others: none | FACT; dormant at the committed configuration (P7-S006 rows 13 to 15, 17) |
+
+- P7-S020 INTERPRETATION (what is recorded where, A3). A protected LIMIT_TRIPLE trade is known to the process through
+  three structures that no single writer keeps together: its trades row (status and flags), its orders rows (legs and
+  their broker status, as last published by the monitor) and OP's fill map (the exit legs whose fill closes the trade);
+  a DELIVERY trade instead through its trades row, its ACTIVE gtt_state row and CG's cache. Only the fill map and CG's
+  cache are rebuilt from the store at start-up; the exit-retry queue and CGM's pre-open queue are not (section 9).
+
+### 2.6 What the terminal-state trigger does on A11 paths (A3's schema, as consumed)
+- P7-S021 INTERPRETATION (per writer). Of the A11 status writers, only the two raw EXITING writes without a from-state
+  predicate, OP L3823 and SEM L354, can reach the trigger: on a row already CLOSED (for example closed by the exit-fill
+  handler or by the reconciler between the emergency-exit decision and the write) the trigger aborts the statement and
+  sqlite3 raises IntegrityError (SQLite semantics), which OP catches and logs at WARNING "mark EXITING failed" (OP
+  L3826-3829) and SEM at ERROR (SEM L358-362), and the row keeps its terminal status. `close_trade` and
+  `mark_trade_closed_gtt` exclude terminal rows in their WHERE clauses (OM L661; SS L2433) and so never meet the
+  trigger; the flag, exit-column and financial writes do not write `status` and are outside the trigger's `UPDATE OF
+  status` scope (core/schema.sql L292). The two raw EXITING writes can, however, move a non-terminal row from a state
+  that is not OPEN or PARTIAL (for example PENDING_FILL) to EXITING, which the trigger allows. (map: P4-S116, P2-S129 as
+  corrected; ledger L1-028, R-03)
 
 ## 3. Races, duplicate actions and sequencing between the paths (D16, E18)
 STATUS: IN PROGRESS

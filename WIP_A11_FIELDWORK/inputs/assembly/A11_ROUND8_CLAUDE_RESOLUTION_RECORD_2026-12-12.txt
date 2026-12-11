@@ -1,0 +1,122 @@
+A11 ROUND 8 CLAUDE RESOLUTION RECORD (E4): P7 CHECK OF THE CROSS-PART SYNTHESIS
+Prepared by Claude, 12-Dec-2026, 00:30 IST (IST checked against the GitHub server Date header)
+Topic: A11 position management, protection and trade exits. Phase 1 fieldwork; nothing committed to main.
+Inputs: P7 draft A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md
+  e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d;
+P7 check A11_P7_CHECK.md (run 14)
+  4e90ae588e95324069edb4c86aa378e68d0f90efd0b40d7e468ae14daf1a67d3.
+Legacy clone at 970aabf, read-only; no legacy file was run. Paths are relative to the clone; abbreviations as
+BRIEF_P7.
+
+======================================================================================================================
+1. RUN AND RETURN CHECKS
+======================================================================================================================
+- Rama's go: his message at 23:37 IST on 11-Dec ("Approved with Opy 5.5 xhigh or extra including helpers"), after
+  ChatGPT's focused readiness PASS. Run 14 ran from 23:38 to 00:25 IST at Opus 5.5 xhigh, one helper, with the exact
+  reviewed prompt (R8_PROMPT_P7_CHECK.txt ca3921ed). This is a separate Rama-authorised Round 8 variation from the
+  D-52 D5 default (Opus 5.5 max). D-52 is unchanged.
+- Start log: 3 lines, all MATCH (draft, brief 9325877e, ledger Revision 3 b9aa527d), one start (23:38).
+- Files: only P7/A11_P7_CHECK.md and P7/A11_P7_CHECK_START_LOG.md are new. P7/PROGRESS_LOG.md was appended to only
+  (its earlier bytes are unchanged). Every other file in the helpers' tree has the same hash as before the run, the
+  draft included. /tmp is unchanged.
+- Saving: 18 verified backups (skeleton, 16 batches, final), 23:38-00:25 IST. Counting each table row as one
+  statement, the largest batch is 25 and the longest gap is 5 minutes. Remote head
+  ab80a78f2b769d541ca630eede2cf64c68052bc9 holds the final check (hash equal). Identifier scan of P7/: 0 findings.
+  main untouched (1c164c94).
+- Coverage: 133 verdicts, P7-S001 to P7-S133, each once (94 CONFIRMED, 39 CORRECTED, 0 NOT SUPPORTED, 0 OUT OF SCOPE).
+  19 tables (231 rows) checked; 12 tables CORRECTED. MISSED: P7-M01, P7-M02. Sections A to E DONE.
+- Independence: the check names no lead note, /mnt path, binding record, E4 record or held point.
+- Deviations: none. One cosmetic slip: from 23:52 IST the progress-log lines give the time without the date and "IST".
+
+======================================================================================================================
+2. RESOLUTION OF THE 39 CORRECTIONS: ALL UPHELD
+======================================================================================================================
+Claude re-read the code behind each correction. All 39 are upheld. The assembler applies the check's corrected
+wording, with the precisions in section 5.
+- Corrected tables (12): P7-S009 row 1 (close_trade runs on the order-monitor thread only: OP L2370 is its one
+  caller; main's shutdown route cancels ENTRY legs only, MON L530-566 with the leg filter at L551); S012 row 5 (line
+  fix); S014 row 3 (OM L324); S024 rows 3 and 7 (the exit retry's TGT-only call needs no flag, OP L3536-3541; the
+  rehydration has no product filter, OP L803-832); S044 rows 4, 6 and 8 (G5b guards ORC L3191-3192, L3211-3214; CHECK9
+  skip ORC L2899); S054 row 1 (the TGT is recomputed at OP L2872-2879); S055 rows 1, 4, 5, 6 and 8 (KS writes EXITING
+  only, KS L1539-1541; KS L1651; SS L1599-1608; CGM L233-245; ORC L2466-2471); S064 row 4 (main.py L2406, L3190);
+  S072 rows 1 and 7; S091 rows 1, 4 and 7; S101 rows 1, 4 and 5; S106 rows 3, 14 and 18.
+- Corrected prose (27): S010 (OM `record_entry_fill`, OM L409-421, callers OP L1867, L2057, L2139); S013 (SS L1718
+  selects `needs_tgt_retry`); S015 (SS L1125 is inside the paper-only `cancel_stale_paper_orders`, SS L1113, called
+  under `if is_paper:` at main.py L3948-3949; ORC also inserts at L3095 and L3339); S023 (store read at OP L3879 ->
+  L3835-3840); S029 (OP L3889-3895: EXITING with no order when flat); S035 (tags OP L2906, L3584; L3936); S037 (schema
+  L158-161; ORC L494-496); S038 (SR async handlers SR L113-114; start-up on main, main.py L3960-3961, ORC L435-442);
+  S043; S047 (OP L3536-3541); S050 (ORC L926-937); S051 (ORC L4179, L4261 -> OP `_timeout_recovery_lock`); S053;
+  S056 (FEE L213-236 has no DELIVERY test; OP L2786-2794 puts LIMIT_TRIPLE); S060 (ORC L1001-1003; start-up pass
+  ORC L435-439); S061 (OP L2706; CGM L558-560); S063; S081 (main.py L3504-3797); S090 (LIM `except BrokerError` at
+  L392 and L475; main.py L4288-4293); S092 (broker/rate_limiter.py L190-191 capacity refusal, L214-223 wait limit,
+  L236-244 abort; ZA L622 acquire before the try; ZA L255-256 shared "order" bucket); S094 (prepass in every
+  reconcile cycle, ORC L686-707, L833; no per-GTT try, CGM L182-200); S102; S111 (SEM L75-76 unreferenced); S112
+  (main.py L2974, L3098); S113 (L1-085 answer); S114 (R-08, R-06); S118 (points 5 and 11).
+- The 94 CONFIRMED verdicts are accepted. Claude's spot re-reads (P7-S095, S101 rows 2-3, S106 rows 1-2, S110, S119)
+  agree.
+
+======================================================================================================================
+3. MISSED ITEMS: BOTH ADOPTED
+======================================================================================================================
+- P7-M01 ADOPTED (with precision P-3). On the first LIMIT_TRIPLE placement, LIM catches only BrokerError around the
+  TGT placement (LIM L465-490). A non-BrokerError from the TGT leg (RateLimitAbortedError, core/exceptions.py L284,
+  raised by the acquire at ZA L622 outside the try at L638; or the adapter's ValueError for a LIMIT price <= 0, ZA
+  L2106-2109) leaves LIM with the SL live and reaches OP L2909. It is not an LTP-validation error (OP L3341-3359), so
+  OP runs the emergency exit and the hard kill (OP L2921-2945). The SL has no orders row (rows are written after LIM
+  returns, OP L2999-3025) and no fill-map entry, so both resting-exit cancels, which read orders rows only (OP
+  L3831-3840; KS L1598-1611), miss it. KNOWN DEFECT test as the check gives it: (a) holds, (b) holds, (c) not
+  established, (d) fails (both cancels are documented as best-effort, OP L3833, KS L1601; P2-M04 precedent). No
+  KNOWN DEFECT. Labels: FACT for the code; INTERPRETATION for the outcome; occurrence UNKNOWN / NOT ESTABLISHED.
+- P7-M02 ADOPTED. The exit retry has no SL-only branch (OP L3650-3654 tests only `is_gtt`). An SL-only result builds
+  a TGT OrderInsertSpec with price None (OP L3678-3687). `spec.price if spec.price > 0` (OM L387) raises TypeError for
+  None, so OP L3692-3703 cancels the live SL and fires the hard kill. This is the P2 check's D1 (P2-S113 to P2-S115),
+  which P7's failure-route table (P7-S091 row 6) and AUDIT points (P7-S118) leave out. (a) fails (no mechanism;
+  A01 C10e precedent). No KNOWN DEFECT.
+
+======================================================================================================================
+4. WRITER'S OPEN POINTS (check section D)
+======================================================================================================================
+- D1 (P7-S095 and P7-S091 row 7, CGM payload): CONFIRMED, no KNOWN DEFECT; (d) FAILS (precision P-2). The addition
+  is adopted as INTERPRETATION: one persistent bad payload stops the adoption pass at that GTT on every cycle, so GTTs
+  listed after it are not adopted; what CHECK1 then does is A12's.
+- D2 (P7-S092, P7-SQ2): CORRECTED as in P7-S092 and P7-M01. Reachability stays UNKNOWN / NOT ESTABLISHED.
+- D3 (P7-S101 row 1, NaN on the first placement): CORRECTED, with precision P-1. The adapter's NaN handling is A04's.
+- D4 (DELIVERY reaches the TGT-only route only through A12's writers): CONFIRMED. Both routes (TRM's flag; the exit
+  retry's SL-row test, SS L1750-1767) rest on A12's writers (ORC L4461; G5b ORC L3339-3350) for a DELIVERY trade.
+- D5 (the writer's two line fixes): CONFIRMED, with precision P-4.
+
+======================================================================================================================
+5. CLAUDE'S PRECISIONS (the assembler applies these with the corrections)
+======================================================================================================================
+- P-1 (P7-S101 row 1, P7-S102 (1), P7-S113, D3). "When circuit data exists" is not exact for +inf. The gate runs
+  when either limit exists (LIM L320). A LONG SL at +inf is on the wrong side of the fill whether or not it is
+  clamped (PM L363), so it is unplaceable: SLUnplaceableError. A SHORT SL at +inf is clamped to the upper edge only
+  when an upper limit is present (PM L342-347). With a lower limit only, it stays +inf, passes the wrong-side test,
+  and reaches `calc_sl_limit_price` (InvalidOperation). A NaN passes the gate in every case, as the check says.
+- P-2 (P7-S095 row 7). The check is inconsistent with itself. Its section A note says (d) is "not established"; its
+  section D, point 1, says (d) "fails". Claude upholds section D. Under the rule (A01 AUDIT section 1.6), (d) needs
+  the outcome to contradict every intent source found. ORC L695-696 is met through ORC L704-707, so (d) fails. The
+  assembly writes "(d) fails" for row 7; the label is unchanged (no KNOWN DEFECT). Claude formed the same view before
+  the check (held point H7-1, never given to the checker); it is now released.
+- P-3 (P7-M01). "The closing order is then placed (OP L3926-3947)" becomes "is then attempted". In the shutdown-abort
+  case the emergency exit's own order goes through the same limiter. If that is aborted too, OP L3938 catches it and
+  returns False (OP L3947). The hard kill fires either way (OP L2944).
+- P-4 (D5). OP L2707 is cited in P7-S055 row 9, not P7-S054 row 9, as the check notes. The "P7-S054 row 9" label came
+  from the writer's hand-back. Claude carried it into BRIEF_P7_CHECK point 5 and its notes (held point H7-2, now
+  released). This is a label slip only; the line fix itself is right.
+- P-5 (P7-S015). S015's exclusive list drops SS L1125 as paper-only (rule 9; Document 08, section 2). The assembly
+  names it in one line as paper-only and does not trace it.
+
+======================================================================================================================
+6. FOR THE ASSEMBLY (Round 9) AND FOR RAMA
+======================================================================================================================
+- The Round 9 assembler applies every resolved verdict of Rounds 2, 4, 6 and 8 (this record: the 39 corrections, the
+  2 MISSED items, the D1 addition and P-1 to P-5), and BC-01/BC-02 (binding record Rev 1) text for text.
+- Scope questions for Rama, unchanged in substance: P7-SQ1 to SQ3 (P7-S132), with SQ2's facts as corrected by
+  P7-S092 and P7-M01. They go into the STUDY as OPEN FOR RAMA. Nothing is decided here.
+- No KNOWN DEFECT label results from Round 8.
+- Effort record: runs 13 and 14 (and Rounds 4 to 6) ran at xhigh as Rama-authorised variations. They are recorded in
+  the STUDY method section and in a new Decision Register entry at the STUDY commit, with the wording shown first.
+  D-52 is not rewritten.
+
+END

@@ -1,0 +1,137 @@
+A11 ROUND 4 - CLAUDE'S RESOLUTION RECORD (E4) FOR THE P3 AND P4 CHECKS
+Prepared by Claude, 11-Dec-2026, 18:02-18:07 IST (IST checked against the GitHub server Date header)
+Baseline: legacy clone 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only); algocore_system main 1c164c94082b37d2.
+Every finding below was re-read by Claude from the baseline code; a checker's word is not taken as proof.
+
+======================================================================================================================
+1. RETURN CHECKS
+======================================================================================================================
+Run 7, P3 checker: 17:40-17:55 IST, Claude Opus 5.5 at xhigh effort. Run 8, P4 checker: 17:40-18:00 IST, same.
+- Start logs: draft, brief and ledger Revision 2 SHA-256 all MATCH (P3/A11_P3_CHECK_START_LOG.md 17:40 IST;
+  P4/A11_P4_CHECK_START_LOG.md 17:40:53 IST).
+- Outputs: P3/A11_P3_CHECK.md 9e960214bc14bb2f2c357ee07b482347791e1db908dae9c2e2319d125f0f8f65 (264 lines);
+  P4/A11_P4_CHECK.md 1cbc02e65a77f603c6cde0fe2f095cdc87669b03d67a541c598005536fa43a1c (250 lines). Both equal the
+  hand-backs' hashes and the copies on wip/a11-fieldwork.
+- Files written since 4ff2cf77: exactly six (each part's check, start log and PROGRESS_LOG). Drafts, briefs and ledger
+  unchanged (0e70458c, 2a49a0f7, c963ee86, 918db58e, d24dceb6).
+- Verdicts counted mechanically: P3 118 rows, no duplicate, 108 CONFIRMED, 10 CORRECTED; P4 193 rows, no duplicate,
+  187 CONFIRMED, 6 CORRECTED. Counts equal the hand-backs.
+- Backups: 19 helper commits; last P3 4df2850a (17:55 IST), last P4 81bef4a7 (18:00 IST) = remote head. Identifier
+  scan of the helpers' tree: 0 findings.
+- Independence: neither check file names the lead notes, the binding corrections record, BC-01/BC-02, N-1/N-2 or any
+  path under /mnt/ (grep). The P3 checker opened no lead draft; the P4 checker used only what its prompt allowed.
+- Process deviation (save cadence): the 25-statement save rule was exceeded by both checkers. P3: S026-S052 (27),
+  S053-S083 (31), S084-S118 (35); P4: S026-S064 (39), S065-S091 (27), S092-S117 (26), S118-S159 (42). No 15-minute
+  window passed without a verified save. P4 reported this itself; P3 did not. Nothing was lost.
+- The P3 checker reports that its command output once showed a production cron path; it was written to no file (scan
+  0). The P4 checker met the legacy AGENTS.md and treated it as a legacy document, not as instructions.
+
+======================================================================================================================
+2. P3 CHECK: RESOLUTION
+======================================================================================================================
+CORRECTED (10), all UPHELD after reading the code:
+- S007, S008 (minor): core/evidence_artefact_manifest.txt L63 (BEM) and L78 (SBM) are plain file-list entries; the
+  "not constructed / no importer" conclusions stand.
+- S014 (line): the OP comment "cache miss; smart_tgt tolerates 0 ..." is OP L2221, not L2220.
+- S016 (minor): the INFO text (STM L296-300) carries initial_sl ("sl=") but not qty.
+- S032 (precision): float arithmetic and int() truncation (STM L508, L518): with the committed 0.005/0.003, entry
+  100.0 and best 100.8 give distance 0.007999999999999972 and 0 steps (Claude re-ran the arithmetic), so the SL lies
+  in [best - step x entry, best]. Merged at assembly with MISSED P3-M02 (same point).
+- S034 (minor): the "reconnect recompute that found no candles" case cannot occur as written: get_candles returns []
+  only for a token with no history (data/candle_store.py L211-217), and synthetic candles are made only for tokens
+  with history (L281-287).
+- S036 (minor): the second post-rounding test is direction == "SHORT" (STM L573); rounding treats every non-LONG
+  value as SHORT (L754-757).
+- S046 (fact): the gap minutes ARE in the history as synthetic flat candles for every mapped token with history: the
+  timer thread closes candles whatever the feed does (data/candle_store.py L233-251, L281-287, L331-359; the H-9 guard
+  at L288-307 only logs a WARNING), and main.py L3946 maps the whole instrument cache. What is missing is real prices.
+- S076 (premise): trades.sl_initial and qty_filled are NOT NULL (core/schema.sql L129, L132) and the query requires
+  qty_filled > 0 (SBM L148); the NULL case needs a row the committed schema does not allow.
+- S113 (interpretation): place() gets the id from create_trade (OP L996), which calls new_trade_id() (OM L208); OP4's
+  text is right about the call chain; the import in OP stays unused.
+MISSED (5), all UPHELD:
+- P3-M01: STM.stop() clears _tracked (L222-223) and unregister_trade returns False for an untracked id before its
+  DELETE (L311-316). Shutdown stops smart_tgt (main.py L1753) before the reconciler (L1762) and the monitor (L1774);
+  start-up rehydrates and starts the monitor (L3952-3960) before smart_tgt.start() (L3976). An exit fill in either
+  window leaves the smart_tgt_state row, recovered later with no status check. Reachable only with a registered or
+  recovered trade (P3-S012). Adds to L1-026 and L1-031.
+- P3-M02: as S032.
+- P3-M03: the reconciler's check8 reads every smart_tgt_state row and compares current_sl with the broker trigger at
+  0.01 (orders/order_reconciler.py L4100-4140, "CO_SL_DRIFT_DETECTED"): the stored trail's next reader. A12 pointer.
+- P3-M04: ST9 says the RLock guards _enabled (STM L29); _enabled is read unlocked (L167, L254, L308, L340, L363).
+  Low materiality.
+- P3-M05: smart_tgt.on_reconnect runs before the live feed's gap check (data/live_feed.py L410-424); its synchronous
+  modifies delay the gap CRITICAL, and an exception skips that attempt's check. The gap alert is A05's.
+Inherited items (23) and M1 records (12): no discrepancy, UPHELD. The L1-004 answer's "none of them is a registration
+condition" is inexact (`_enabled` and the duplicate test act in register_trade, STM L254-264): reword at assembly to
+"none selects which trades register". L1-009, L1-059, L1-060, L1-026, L1-031 follow the corrections above.
+Writer's open points: 9 of 9 CONFIRMED; Claude agrees. Open point 1's text ("... and is sent") does not qualify the
+send; BC-01 governs that sentence at assembly (section 4).
+
+======================================================================================================================
+3. P4 CHECK: RESOLUTION
+======================================================================================================================
+CORRECTED (6), all UPHELD:
+- S127: PARTIAL -> PARTIAL is a valid transition (broker/order_state_machine.py L104), so OrderStatusChanged(PARTIAL)
+  is published on every PARTIAL poll (MON L908, L1334-1342), not only on a change.
+- S150: breakeven_manager.py L379-385 is the notifier error path; L387-412 is _get_sl_broker_order_id, whose query
+  (L406-412) uses the same four-status exclusion, so SEM's L73 reference is near-miss, not unrelated.
+- S159, S168 (line): the STRUCT_EXIT tag is SEM L452, not L453.
+- S181: a NaN candle close does not stop the trail: zone selection uses the high/low (SEM L214-215), the trail uses
+  the band and the stored stop (L526-543), and only a failed quote makes the LTP fall back to the close (L548,
+  L634-645); a NaN fallback passes both wrong-side tests and the modify is sent (L549-571). A NaN close still
+  prevents a break (L288-295).
+- S188: AP-41's kill-switch span is KS L956-1017 (SEM L350, L367, L74 cite 956-963, 971-1017, 976-981).
+MISSED (3), all UPHELD:
+- P4-M01: after the S080 dispatch error, MON L1020 (untrack) is skipped; every later poll refuses COMPLETE -> COMPLETE
+  with a DEBUG line (MON L1250-1262) and returns (L992-994), and the force-close and shutdown cancels skip exit legs
+  (L827-828, L550-551): the leg stays watched and polled each cycle until a restart.
+- P4-M02: the kill switch's resting-exit cancel, which SEM says it mirrors (SEM L367), writes CANCELLED only where the
+  status is not terminal, with the "M-C8" comment naming the overwrite of a filled exit as the harm (capital/
+  kill_switch.py L1600-1603, L1642-1659); SEM's UPDATE (L396-402) has no such guard. An intent source for P4-S039,
+  P4-S145, AP-04 and condition (d); condition (c) still fails (structure_exit_enabled false as committed). Consistent
+  with BC-02's "without a status predicate".
+- P4-M03: P4-S077's list of _fill_map writers omits OP.place's SL and TGT blocks (OP L1624-1631, L1653-1656; ledger
+  FH-38, cited only). Completeness only; no answer relies on them. This revises Claude's held point H-3, which judged
+  the draft complete: a pointer to the FH-38 sites is added to P4-S077 at assembly.
+Inherited items (32) and M1 records (13): no discrepancy, UPHELD; FH-04 checked as study statements (D-52 D1).
+Writer's open points: 9 of 9 CONFIRMED (point 6 with the L452 line); Claude agrees. Point 9: the grep list in S090
+also misses OP L2672 and L3959 comment sites (minor; add at assembly).
+P4-S087 (CONFIRMED): facts verified (MON L988-993, L896, L1322-1326): an exit leg that completes without a PARTIAL
+poll is written COMPLETE with qty_filled 0 and avg NULL. The checker found KNOWN DEFECT conditions (a) to (c) hold and
+(d) not shown. The mechanism is in A04's file (broker/order_monitor.py). Claude takes no position now: A04's records
+are checked for an existing finding, and the case goes to the AUDIT stage as a candidate point.
+
+======================================================================================================================
+4. THE BINDING CORRECTIONS (BC-01, BC-02) AND THE CHECKS
+======================================================================================================================
+- Neither checker changed P3-S033 or P4-S145 (both CONFIRMED), so no checker correction conflicts with the binding
+  record. BC-01 and BC-02 apply at assembly in the record's Revision 1 wording (Rama's decision of 17:40 IST adopting
+  N-1 and N-2; record SHA-256 in the Round 4 report).
+- Candidly: neither checker raised ChatGPT's two points, and the P3 checker's open-point note repeats the unqualified
+  "is sent". The reviewer layer caught what two independent passes did not.
+
+======================================================================================================================
+5. CLAUDE'S HELD POINTS (Round 3, held until now so the checkers stayed independent)
+======================================================================================================================
+- H-2 (cosmetic): P3-S018 cites P3-S026 for the failed-DELETE case; it is P3-S025 (the P3 checker's own M01 cites
+  P3-S025 for it). Correction added for assembly.
+- H-3: revised by P4-M03 (above).
+- H-4 (cosmetic): P4-S026 "models.py" and P4-S174 "zone_cache.py" without their directory; the path broken at draft
+  line 441 ("broker/" + "rate_limiter.py"). Format fixes at assembly.
+- H-1: withdrawn in Round 3.
+
+======================================================================================================================
+6. KNOWN DEFECT, LEADS AND ASSEMBLY INPUTS
+======================================================================================================================
+- KNOWN DEFECT: none proposed or supported in P3 or P4; P4-S087 is the one case where (a) to (c) hold (section 3).
+- Lead outside A11 (pointer only): orders/order_reconciler.py L4088-4089 says alert_watcher relays CRITICAL log lines
+  to Telegram; scripts/alert_watcher.py relays sentinel files written by alerts/critical.py (L60-67), not log lines.
+  For the topic that owns alerting.
+- Assembly inputs from Round 4: P3 10 corrections + 5 MISSED + L1-004 rewording + H-2; P4 6 corrections + 3 MISSED +
+  S090 grep sites + H-4; BC-01 and BC-02 from the binding record.
+- Model and effort, truthful sequence: Rounds 1-3 ran at max (D-52 D5). Rama's instruction 17:19 IST; Claude's own
+  session moved to xhigh at 17:21 IST, before ChatGPT's review; ChatGPT approved xhigh for Round 4 in its PASS
+  (received 17:39 IST); Rama's go 17:39 IST; both Round 4 checkers then ran at xhigh (17:40-18:00 IST).
+
+End of record.

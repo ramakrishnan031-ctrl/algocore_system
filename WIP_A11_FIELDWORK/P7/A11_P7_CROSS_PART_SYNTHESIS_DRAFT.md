@@ -691,7 +691,116 @@ STATUS: DONE (P7-S072 to P7-S079)
   L92-94, L142-181, read by `health_snapshot` on another thread, TRM L215-238) are read and written without a lock.
 
 ## 9. Restart, recovery, start-up and shutdown order (H31), with L1-002 and L1-003
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S080 to P7-S089)
+
+The orchestration is A01's (main.py, master index L57); the fill-map rehydration is A10's (FH-37, cited only: OP
+L773-839, called at main.py L3955); A12's start-up steps are pointers.
+
+### 9.1 Start-up order, as it touches A11
+- P7-S080 TABLE (main.py start-up steps in order; all on the main thread; "guard" is the try around the call site).
+
+  | # | main.py line | Step | A11 effect | Guard at the call | Label |
+  |---|---|---|---|---|---|
+  | 1 | L2945-2957 | ShadowTracker built | subscribes PositionClosed and EodSquareoffComplete (ST L194-195) | none | FACT |
+  | 2 | L2964-2971 | `_tick_dispatcher` registered with the feed | ST `on_tick` on every tick batch once the feed runs | none | FACT |
+  | 3 | L2973-2988, L2992-2994 | SmartTgtManager built | candle-close callback registered (STM L150-151); executor created (STM L144-147); reconnect lambda | none | FACT |
+  | 4 | L3027-3036, L3039 | CncGttPlacer built; `hydrate_from_store()` | cache rebuilt from ACTIVE gtt_state rows (CG L166-187; read in a try, CG L173-177) | none at the call; the method's own try | FACT |
+  | 5 | L3046-3050, L3061-3087 | OrderManager, OrderPlacer built | OM and OP bus subscriptions (OM L144; OP L693-700) | none | FACT |
+  | 6 | L3093-3101 | SlippageRecorder built | async subscriptions (SR L113-114) | try; failure logged WARNING, non-fatal | FACT |
+  | 7 | L3109-3121, L3133-3136 | CncGttMonitor built and passed to the reconciler | none until the reconciler runs | none | FACT |
+  | 8 | L3143-3155 | TGTRetryManager built | none until `start()` | none | FACT |
+  | 9 | L3357, L3380 | A12's MIS notifier and auto-square-off threads started | A12 may cancel A11 legs from now on (P7-S044 row 12) | none | FACT (pointer) |
+  | 10 | L3807-3837 | StructureExitManager block (flag false) | not built (SYS L634) | try, logs ERROR, sets None (L3812, L3835-3837) | FACT |
+  | 11 | L3866 | `eod.post_wire_init()` | A12's restart-recovery fire may run the whole square-off now (eod L182-189, L1736-1887): it cancels SL/TGT legs and exits positions before the order monitor runs | none (map: P6-S102 as corrected) | FACT (pointer) |
+  | 12 | L3880 | `order_reconciler.reconcile_once()` | adoption prepass (CGM), recovery adopt with the TGT flag, CHECK1 to CHECK9, G5b, duplicate exits (P7-S044) | inside `reconcile_once` (ORC L652-654) | FACT |
+  | 13 | L3886-3893 | `sweep_stale_orders()` | non-terminal rows of terminal trades -> CANCELLED (P7-S037) | try, logs ERROR | FACT |
+  | 14 | L3894-3899 | kill-switch abort | `return 1`: no `_shutdown` (main.py L2187-2190 only releases the lock) | n/a | FACT |
+  | 15 | L3922, L3947 | candle store started; feed connected | "candle-store-timer", "live-feed-consumer", watchdog threads (data/candle_store.py L113-116; LF L142-147, L687-692) | none | FACT |
+  | 16 | L3952, L3955 | MON `rehydrate_from_store` (A04's); OP `rehydrate_fill_map` (FH-37) | non-terminal exit legs back in the fill map | none | FACT; FH-37 cited only |
+  | 17 | L3958 | `_install_signal_handlers()` (L1570-1579) | from here SIGINT/SIGTERM set `_shutdown_event` | none | FACT |
+  | 18 | L3960, L3961 | MON started; ORC `start()` | exit fills processed from now on; ORC runs `_check_cnc_overnight_positions` (ORC L428), CGM's start pass (L435-439), a second `reconcile_once` (L442), then the poll thread (L446-451), all but the last on main | ORC L436-439 for CGM; none at main.py | FACT |
+  | 19 | L3974, L3975 | signal processor and entry gate started (A06, A07) | new entries possible from now on | none | FACT (pointer) |
+  | 20 | L3976 | `smart_tgt.start()` | candle callback re-registered (STM L171); `smart_tgt_state` read (STM L173) and rows recovered (STM L175-196); a guarded LTP check per row (STM L203-204, L854-863) | none | FACT |
+  | 21 | L3977 | `tgt_retry_manager.start()` | "tgt-retry-manager" thread (TRM L102-112) | none | FACT |
+  | 22 | L3988-4000, L4094-4100 | webhook thread; EOD scheduler thread (A12) | A12's EOD fire on its schedule (P7-S044 row 11) | none | FACT |
+  | 23 | L4249, L4252-4277 | wait; `_shutdown` | section 9.3 | n/a | FACT |
+
+### 9.2 L1-002 and L1-003 (A11 receiving side)
+- P7-S081 FACT (L1-002: which A11 start-up calls run after worker threads have started). Threads started before the
+  A11 calls: A12's MIS threads at main.py L3357 and L3380, and, from step 10 on, the threads started at main.py
+  L3504-3816 where their flags are on (A08, A18; A01's count); then the candle-store timer and the feed threads
+  (L3922, L3947), the order monitor (L3960) and the reconciler's poll thread (L3961, ORC L446-451). A11 calls after
+  them: `smart_tgt.start()` (L3976) and `tgt_retry_manager.start()` (L3977) run after the order monitor, the
+  reconciler, the signal processor and the entry gate have started and after the signal handlers (L3958);
+  StructureExitManager's construction and `start()` (L3817-3832) run after the A12 threads and before the feed (not
+  reached at the committed configuration); `cnc_gtt_placer.hydrate_from_store()` (L3039) and the SlippageRecorder
+  construction (L3093-3101) run before every `start()` in this list (git grep of main.py for `.start()`, `start_polling(`
+  and `threading.Thread(` between L2180 and L3101: none).
+- P7-S082 FACT (L1-002: which of them can raise). `hydrate_from_store` catches its store read (CG L173-177) and does
+  nothing else that calls out; the SlippageRecorder construction is in a try (main.py L3093-3101); `TGTRetryManager.start`
+  only starts a thread (TRM L102-112). `SmartTgtManager.start` has no try around its store read
+  (`get_all_smart_tgt_states`, STM L173) or the `float()` and `int()` casts of each stored row (STM L186-195); its LTP
+  check catches every Exception (STM L854-863). RateLimitAbortedError is an Exception (core/exceptions.py L30, L284)
+  raised by the rate limiter only while it waits for tokens and `_shutdown_event` is set (broker/rate_limiter.py
+  L236-245; the limiter is built with that event, main.py L2348); the only rate-limited call among these A11 steps is
+  STM's LTP check, which catches it. INTERPRETATION: on the committed wiring `smart_tgt.start()` raises only on a store
+  error or a stored row with a NULL or non-numeric value (Python semantics); `tgt_retry_manager.start()` only if a
+  thread cannot be started.
+- P7-S083 FACT (L1-002 and L1-003: what happens after a raise in a late step). Nothing in `_main_locked` catches it: the
+  exception leaves `main()` through its try/finally, which releases the instance lock only (main.py L2187-2190), and
+  the `__main__` block logs CRITICAL and calls `sys.exit(1)` for a TradingSystemError or `sys.exit(2)` otherwise (main.py
+  L4285-4293). `_shutdown` (main.py L1599) is not called on this route. Every A11 thread is a daemon ("tgt-retry-manager",
+  TRM L110-111) or an executor worker (STM L144-147; EV L290-296), and so are the order monitor, the feed and the
+  candle store threads (MON L508-511; LF L142-147; data/candle_store.py L113-116).
+- P7-S084 INTERPRETATION (L1-003: what stays live, and what A11 state is left). If `smart_tgt.start()` raises, TRM's
+  thread, the webhook and the EOD scheduler are never started (main.py L3977-4100) while the order monitor, the
+  reconciler and the signal processor are already running; the process then exits through `sys.exit` and the daemon
+  threads end with the interpreter (Python semantics; whether any non-daemon thread of another topic keeps it alive is
+  A01's). Left behind: in memory nothing survives the exit (fill map, exit-retry queue, STM's tracked set, CGM's queue);
+  durable state is what the start-up steps already wrote (A12's closes, G5b SL rows, the adoption's TGT flags, CGM's
+  gtt_state changes, the sweep's CANCELLED rows) and every order already at the broker (G5b SLs, recreated GTTs, A12's
+  square-off orders), with no `cancel_all_entry_orders`, `live_feed.disconnect` or `store.close` (main.py L1768-1828 not
+  reached). Bus subscriptions and the STM and tick callbacks (rows 1 to 6 of P7-S080) stay registered until the
+  process ends; none is unregistered on this route.
+
+### 9.3 Shutdown order, as it touches A11
+- P7-S085 FACT (`_shutdown`, main.py L1599-1831; every step in its own try that logs ERROR). In order: the kill
+  switch's flatten drain (L1643-1656); the webhook and the signal processor (L1686, L1690); A08 and A18 runners; the
+  structure exit (L1737-1741; None at the committed configuration); the zone warmer (L1742-1745); the entry gate
+  (L1748); SmartTgtManager (L1752-1755); TGTRetryManager (L1756-1760); the reconciler (L1761-1764); the order
+  monitor's `cancel_all_entry_orders()` (L1767-1772) and `stop()` (L1773-1776); the clock probe and token monitor; the
+  feed's `disconnect()` (L1787-1790); the candle store (L1791-1794); `store.close()` (L1828). The EventBus's executors
+  are not shut down here (no bus argument, main.py L4252-4277).
+- P7-S086 INTERPRETATION (the shutdown window across parts; M2 A05 CA-10). The A11 managers stop before the order
+  monitor: STM at L1753 and TRM at L1758 (and SEM at L1739 when built), while the monitor keeps polling until L1774
+  and the feed delivers ticks until L1788. Exit fills in that window are still closed by OP (its handlers are not
+  stopped), the exit retry still runs on ticks, but a TGT flag set in the window (route (c), P7-S027) waits for the
+  next process, and A12's reconciler is already stopped (L1762), so a G5b SL is not placed for an adoption in the
+  window. SR's queued executor tasks can run after `store.close()` (L1828); its inserts then fail and return False
+  (SS L2554-2571; map: P6 section 9).
+
+### 9.4 Restart and recovery per A11 state
+- P7-S087 TABLE (what a new process finds, per item; "next start" means the steps of P7-S080).
+
+  | # | Item at the stop | Durable form | What the next start does with it | Label |
+  |---|---|---|---|---|
+  | 1 | Open LIMIT_TRIPLE position with resting SL/TGT | trades OPEN; orders rows SL/TGT | A12's checks at L3880 against broker positions; rows not terminal go back in the fill map (FH-37) and to the monitor (L3952); G5b places an SL if no SL row exists | FACT |
+  | 2 | Protective order accepted by the broker, row not yet written | none (P7-S031) | no fill-map entry and no row: its fill closes nothing on the A11 side; A12's G5b sees it only through the broker's open orders (ORC L3435-3442) | INTERPRETATION |
+  | 3 | GTT of a DELIVERY trade | gtt_state ACTIVE | CG cache rebuilt (L3039); adoption prepass at L3880; CGM's start pass at L3961 (ORC L437) | FACT |
+  | 4 | Queued exit retry | none (OP L650, memory) | lost; the trade has no SL or TGT row (the first placement failed); A12's G5b may place an SL; no TGT flag is set on this route | INTERPRETATION (map: P2 section 9) |
+  | 5 | Emergency exit in flight | trades EXITING; orders 'EOD' row | the EOD row returns to the fill map if not terminal (FH-37) and its fill closes the trade; otherwise A12's stuck-EXITING check after 30 minutes (P7-S044 row 4) | FACT |
+  | 6 | TGT retry flag | trades `needs_tgt_retry`, count, last attempt (SS L1639-1686) | TRM resumes at L3977 with the stored count and backoff | FACT |
+  | 7 | CGM pre-open queue; warn-once sets | none (CGM L94, L100, L104) | lost; a missing GTT is found again on the next in-hours pass (CGM L530-537); the alerts fire once more | INTERPRETATION |
+  | 8 | `needs_review` latch | gtt_state column | kept; the row stays stood down (CGM L495-496) | FACT |
+  | 9 | STM registration | `smart_tgt_state` rows | recovered at L3976 (none written on the committed wiring) | FACT |
+  | 10 | Exit-fill handler stopped between the close and the capital release | trades CLOSED | no A11 code repeats the release; capital rehydration at start is A09's (main.py L2815) | INTERPRETATION (pointer) |
+  | 11 | SR task queued but not run | none | lost (map: P6 section 9) | INTERPRETATION |
+
+- P7-S088 FACT (FH-37, the only fact relied on). The rehydration selects orders rows by status only and puts SL, TGT
+  and EOD legs into the fill map with the trade's protocol (OP L773-839; SS L1057-1077), after A12's sweep (P7-S037).
+  The rest of FH-37 is A10's (cited only).
+- P7-S089 UNKNOWN / NOT ESTABLISHED. Whether any start-up stopped part-way or any shutdown left an item of P7-S087 in
+  production.
 
 ## 10. Errors: escaping exceptions and their final handlers (H32)
 STATUS: IN PROGRESS

@@ -110,3 +110,17 @@
   Option A recorded; placement for ChatGPT to confirm; N-1/N-2 for its view; effort xhigh as execution/method update
   (draft wording for a new DR entry at the STUDY commit; no register change now). Next: ChatGPT re-review via Rama, then
   a Round 4 go card (P3, P4 checkers, Opus 5.5 xhigh).
+- 11-Dec-2026 17:39 IST: Rama "Approved, But use Opus 5.5 with Extra or xhigh including helpers" (Round 4 go) with
+  ChatGPT's PASS for Round 4 readiness (copy /mnt/project-files/a11/chatgpt/
+  A11_ROUND3_REVIEW_PASS_AND_ROUND4_INSTRUCTIONS_TO_CLAUDE_2026-12-11.txt, 9f2a8b5a...): placement BC-01/BC-02 confirmed;
+  recommends N-1 and N-2 for Rama's decision (record unchanged until he decides); xhigh approved for Round 4; Claude's
+  own change at 17:21 IST preceded its review (record truthfully). Rama also asked for a ChatGPT new-chat handover file
+  with the upcoming files. 17:40 IST: N-1/N-2 decision card posted. Hashes re-verified (drafts, briefs, ledger, prompts).
+- 17:40 IST: launching P3 checker (run 7) and P4 checker (run 8) together, general-purpose helpers, Claude Opus 5.5,
+  Agent effort xhigh (Rama's instruction; ChatGPT PASS), prompts round4/R4_PROMPT_P3.txt (ebb87330), R4_PROMPT_P4.txt
+  (aa49589a).
+- 17:40-18:00 IST: Round 4 ran (P3 checker 17:40-17:55, 108/10, 5 MISSED; P4 checker 17:40-18:00, 187/6, 3 MISSED).
+  17:40 IST Rama adopted N-1 and N-2 (card); binding record Revision 1 (18:01 IST). 18:02-18:07 IST: return checks
+  (all pass; save-cadence deviation: batches over 25 statements, no 15-minute gap), E4 record round4/
+  A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt (all 24 findings upheld; H-2, H-4 released; H-3 revised by
+  P4-M03; P4-S087 candidate AUDIT point), Round 4 report and ChatGPT handover 3 written.

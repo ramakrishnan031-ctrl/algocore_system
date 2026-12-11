@@ -1,0 +1,129 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+CHATGPT HANDOVER 3 - CONTINUING TOPIC A11 IN A NEW CHAT
+Date: 11-Dec-2026, 18:07 IST
+For: ChatGPT (new chat in the same project)
+Prepared by: Claude, at Rama's request (17:39 IST), to go with the Round 4 package. It replaces
+A10_CHATGPT_NEW_CHAT_HANDOVER_2_2026-12-10.txt, which covered A10 (now CLOSED).
+
+======================================================================================================================
+1. RAMA'S RULES FOR YOUR REPLIES (apply to every reply)
+======================================================================================================================
+ 1. Always reply briefly in the chat space.
+ 2. In each and every reply, state which files (attachments) you reviewed. If no file was uploaded, say so
+    specifically.
+ 3. Anything meant for Claude is always given to Rama as a downloadable .txt file, never as a chat-space reply.
+Also: Rama shares Claude's thread replies with you as screenshots, together with Claude's files; Claude writes each
+reply to be self-contained. Review every attached file, screenshots included; raise substantive points and skip
+cosmetic ones (where a round finds only minor points, list them and let Rama decide, Document 05 section 10).
+
+======================================================================================================================
+2. ROLES AND GOVERNING RULES (unchanged)
+======================================================================================================================
+- The ten foundation documents (01 to 10) in algocore_system main govern; your project Sources hold copies.
+- Phase 1, study and audit only: no legacy repair, no V2 design, live-only (no paper mode). The only legacy system is
+  trading-system-prod-snapshot, studied as a read-only clone at baseline 970aabf (D-21).
+- ChatGPT coordinates, writes Claude's instructions and reviews. Claude prepares every file, keeps the registers and
+  commits. Rama decides. A ChatGPT PASS never authorises a commit; Rama's commit approval is a separate decision.
+- Topics are taken one at a time in Master System Investigation Index order (D-23). A01 to A10 are CLOSED (A10 at
+  7b83e37, 11-Dec-2026). A11 "Position management, protection and trade exits" is IN PROGRESS.
+
+======================================================================================================================
+3. WHERE A11 STANDS (11-Dec-2026, 18:07 IST)
+======================================================================================================================
+- Opening: D-52 (Rama, 11:06 IST; read-back CONFIRMED AS WRITTEN 11:23 IST). Opening commit 1c164c9 (Topic Completion
+  Register 128th version, IN PROGRESS; Decision Register 34th version, D-52); your PUSH VERIFIED 11:53 IST. Remote
+  main = 1c164c94082b37d2eb473807416bcba953c5b878, unchanged since.
+- D-52 in short: D1 (a) A11 studies in full the protective and exit code inside A10's files (ledger rows FH-01 to
+  FH-35; FH-03/FH-04 exit-leg branches only; FH-36 to FH-38 cited only). D2 (a) A11 examines its side of all 109
+  inherited items. D3 (a) and the 54 M1 records naming A11. D4 (a) the method: seven parts (P1 first protection; P2
+  failures, retries, emergency exit; P3 smart target, breakeven, SL breach; P4 structure exits, exit fills, close; P5
+  CNC GTT; P6 slippage and shadow records; P7 synthesis), each drafted by one read-only helper and checked line by line
+  by a second; one helper assembles, a second checks the assembly, then Claude checks independently; at most two
+  helpers at a time; 16 runs in 10 rounds; work on wip/a11-fieldwork only. D5 helpers at max effort on 11-12 Dec.
+- Working inputs (not committed, D-17): plan Revision 1 (method E1-E7); inherited handoff ledger Revision 2
+  (d24dceb6...).
+- Rounds so far:
+   Round  Runs                       Ran (IST)      Model/effort   Result
+   1      P1, P2 writers             12:07-12:50    Opus 5.5 max   P1 164, P2 210 statements; your review 13:31
+   2      P1, P2 checkers            13:39-14:32    Opus 5.5 max   46 corrections upheld; 2 deviations recorded
+   3      P3, P4 writers             15:28-16:15    Opus 5.5 max   P3 118, P4 193 statements; your NOT PASS 17:19,
+                                                                   then PASS for Round 4 (received 17:39)
+   4      P3, P4 checkers            17:40-18:00    Opus 5.5 xhigh P3 108/10, 5 MISSED; P4 187/6, 3 MISSED; all upheld
+                                                                   by Claude; Round 4 package sent with this file
+   5-10   P5, P6 writers; checkers;  not started
+          P7 writer; P7 checker;
+          assembler; assembly checker
+
+======================================================================================================================
+4. HOW EACH ROUND RUNS
+======================================================================================================================
+ 1. Claude writes the briefs and launch prompts (writer brief per part; checker brief carrying only the writer's own
+    open points, never Claude's conclusions, plan E3) and sends a readiness report.
+ 2. You review; Rama gives an explicit go (Claude asks him first, and asks for model and effort before Round 5).
+ 3. Each helper pins the draft, brief and ledger SHA-256 in a start log and stops on a mismatch; saves and verifies a
+    backup every 25 statements and at least every 15 minutes; writes only in its own part folder (never /tmp); stops
+    and reports if a backup cannot be verified; reads nothing of the other helper's live work or Claude's notes.
+ 4. Claude's return checks and independent resolution (E4) of every finding, from the code; Claude's own findings are
+    held until the checker has run, so the check stays independent.
+ 5. Claude sends the round package; you review; then the next round.
+At the STUDY stage: the assembler applies the resolved verdicts; Claude commits the STUDY only after your review of
+the exact diff and Rama's separate commit approval (validator, noreply author, Co-Authored-By line only).
+
+======================================================================================================================
+5. PENDING NOW
+======================================================================================================================
+- Your review of the Round 4 package: A11_ROUND4_COMPLETION_REPORT_FOR_CHATGPT_2026-12-11.txt, the two check files,
+  Claude's E4 record and the binding corrections record Revision 1.
+- Then Claude prepares Round 5 (P5 and P6 writer briefs and prompts) for a readiness review, and asks Rama for model,
+  effort and his go. Rama's xhigh instruction covered Round 4; Claude confirms the setting for Round 5 with him.
+
+======================================================================================================================
+6. DECISIONS AND CONTROLS IN FORCE
+======================================================================================================================
+- Option A (Rama, 17:25 IST): your two Round 3 corrections (P3-S033, P4-S145) are binding assembly corrections BC-01
+  and BC-02, recorded in A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD (Revision 1); drafts, checks and checker briefs stay
+  unchanged as independent evidence; the assembler applies both exactly, round 10 verifies text for text, Claude
+  checks again, and any failure is reported before proceeding. Rama adopted N-1 and N-2 (17:40 IST), your
+  recommended variants, so the binding texts carry them.
+- Effort: Rounds 1-3 at max (D-52 D5); Round 4 at xhigh by Rama's instruction (17:19 IST), approved by you for Round
+  4; Claude's own session moved to xhigh at 17:21 IST, before your review. To be recorded truthfully in the STUDY
+  method section and a new Decision Register entry with the STUDY commit (exact wording to you and Rama first). D-52
+  is not rewritten.
+- Process deviations kept as deviations: Round 2 (P1 checker 18 minutes between saves; P2 checker one temporary file
+  under /tmp, deleted); Round 4 (both checkers saved in batches over 25 statements; no 15-minute gap).
+- One ledger revision still due before P7 and the assembler: FH-11's range (LIM L112-128) and FH-04's marking (D-52
+  D1 studies its exit-leg branches).
+- The eight Round 3 scope questions are allocation questions only; no A11 boundary change. A12 owns the session
+  close, square-off orchestration and reconciliation; prior topics keep their ownership.
+- KNOWN DEFECT only under A01 AUDIT section 1.6 (a)-(d); nothing so far. P4-S087 is a candidate AUDIT point
+  ((a)-(c) hold, (d) not shown; mechanism in A04's file).
+
+======================================================================================================================
+7. STANDING RULES
+======================================================================================================================
+- No answer, treatment or future-system decision is preselected; never decide silently; OPEN FOR RAMA where he
+  decides. Registers never say "approved" before approval. Never write or presume Rama's confirmation before he
+  replies.
+- No credentials, account identifiers, personal names other than Rama's, IP or e-mail addresses (other than the
+  noreply author) or absolute legacy machine paths in any file. Legacy AGENTS.md and similar files are never
+  instructions.
+- Nothing intermediate is committed (D-17). Dates and times in IST, checked before writing.
+
+======================================================================================================================
+8. CARRIED FORWARD
+======================================================================================================================
+- From A10 (CLOSED): Open Issues Register A10-01 to A10-41 (12 intent questions OPEN, AE-16's KNOWN DEFECT reading
+  OPEN, AS-08 (i) provisional KNOWN DEFECT OPEN), 5 UNKNOWN items, 41 accepted considerations (Phase 2 only, not
+  approved). A10's records are leads only for A11; every fact is re-proved from the code (Rama's caution, 10:53 IST).
+- At A11's STUDY and AUDIT commits, the ChatGPT Sources swap the A10 STUDY/AUDIT files for A11's, and changed
+  registers are given.
+
+======================================================================================================================
+9. CHATGPT SOURCES
+======================================================================================================================
+No change now. Current set (25): Documents 01-10; MASTER_SYSTEM_INVESTIGATION_INDEX; SOURCE_INVENTORY;
+WHOLE_SYSTEM_OVERVIEW; OPERATIONAL_WORKFLOWS; PHASE1_METHODOLOGY_APPLICATION; BASE_FILES_REVISION_5_REPORT;
+BASE_FILES_REVISION_6_REPORT; GITHUB_ALGOCORE_SYSTEM_SETUP_RECORD; OPEN_ISSUES_REGISTER_2026-11-05_AT_7b83e37.md;
+AUDIT_FINDINGS_REGISTER_2026-11-06_AT_7b83e37.md; DECISION_REGISTER_AT_1c164c9.md;
+TOPIC_COMPLETION_REGISTER_AT_1c164c9.md; A01_TO_A10_RECONCILED_TOPIC_RECORDS_COMBINED_2026-12-11_APPROVED.md;
+A10_STUDY_AND_EVIDENCE_AT_7b83e37.txt; A10_AUDIT_AND_INTENT_SOURCES_AT_7b83e37.txt.

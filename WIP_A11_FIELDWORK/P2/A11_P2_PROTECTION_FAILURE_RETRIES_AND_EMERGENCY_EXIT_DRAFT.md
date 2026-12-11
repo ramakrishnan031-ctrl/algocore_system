@@ -1106,11 +1106,13 @@ added facts proved here.
   expected price (OP L2748, L2766, L2795-2804). The stored TGT price can therefore differ from the price sent by up to
   half a tick.
 - P2-S196 [FACT] (non-positive TGT) For a SHORT trade calc_tgt_price gives entry − risk × rr (price_math L116), which is
-  0 or less when risk × rr ≥ entry. Without a band LIM places it unchanged (P2-S061); the adapter refuses a LIMIT price of
-  0 or less with ValueError before taking a rate-limiter token (ZA L555-562, L2106-2109); LIM catches only BrokerError
-  (P2-S065). On the manager's path TRM records "failed" (TRM L310-320) and retries until max_attempts; on the exit retry's
-  SL-exists path the error escapes to the feed (P2-S102). Whether such inputs occur is UNKNOWN / NOT ESTABLISHED; what
-  the clamp returns for them is A09's.
+  0 or less when risk × rr ≥ entry. On the TGT-only chain OP replaces a result of 0 or less with the stored tgt_initial
+  and returns "skipped_unplaceable" with no broker call when that is also 0 or less (OP L2713-2724, L2733-2734;
+  P2-S054), so no price of 0 or less reaches the adapter from that chain; a positive price on the wrong side of the
+  fill is refused only by the clamp, which runs only when a band is returned (P2-S060 to P2-S062). On the exit retry,
+  actual_tgt_price (OP L3565-3572) goes to place_exits with no positivity test in OP (L3574-3586); what LIM does with
+  it is P1's (pointer), and an SL-only result then follows P2-S113 to P2-S115. Whether such inputs occur is UNKNOWN /
+  NOT ESTABLISHED.
 - P2-S197 [FACT] (emergency price) The price is rounded away from the LTP on OP's tick (P2-S145, P2-S148); a SELL at about
   one tick can give 0.0, which the adapter refuses (P2-S147). The orders row and the alert carry exit_price before the
   adapter's snap (OP L3974, L4018; ZA L567-569), and a 0.0 price is stored as NULL (OM L333).

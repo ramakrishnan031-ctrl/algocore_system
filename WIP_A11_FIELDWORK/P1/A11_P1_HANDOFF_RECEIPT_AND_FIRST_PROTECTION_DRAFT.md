@@ -1088,7 +1088,197 @@ STATUS: DONE
   FH-38 fact is relied on.
 
 ## 10. Inherited items and M1 records (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE (10.1 to 10.3)
+
+Each item's ID, owner, classification, status and treatment are copied unchanged from the ledger (Revision 1, table
+L1 and section 7, including the ledger's own truncation marks); nothing is reclassified. The answers give P1's side
+only.
+
+### 10.1 Primary items (7)
+
+**L1-091 A10 AS-01** (ledger L1-091). Owner: "A10 (the selection, OP L961, and the absent reader); A02 (the field's
+definition, A02 T-14 unchanged); A07 (the field in the strategy files, A07 XS-19 unchanged); A04 (the CO variety at the
+adapter, OA-22 unchanged); A11 (the sma…". Classification: "ISSUE. FACT (the wiring and the absent reader); HISTORICAL
+(the sources); INTERPRETATION (no effect of the strategy field). Basis: the sources confli…". Status: "OPEN QUESTION".
+Treatment: "A10 batch 4, item 1, T3: treatment OPEN (Open Issues Register A10-17); its finalised Phase 2 consideration
+carried forw…". Question [P1, P3]: under which conditions does the registration reach SmartTgtManager.register_trade,
+and what does the manager then do?
+- P1-S143 FACT (answer, P1 side): the registration is reached only on route (a), after the protective call and
+  whatever its outcome (P1-S025, P1-S030), when all three conditions hold: `fill_entry.order_protocol == "CO_PLUS_TGT"`,
+  a manager and a config wired (OP L2204-2208; P1-S028). main.py wires both (main.py L3071-3072), but every
+  `order_protocol` is "LIMIT_TRIPLE" on the committed wiring (P1-S012), so the call is not reached; the key
+  `smart_tgt.enabled` plays no part (P1-S123, P1-S124). As written, the call passes trade_id, symbol, the instrument
+  token (0 on a cache miss), direction, the unconverted fill price, `sl_initial` from the trades row, the filled qty and
+  the config's `trigger_pct` and `step_pct`, and any failure is logged CRITICAL and not re-raised (P1-S029). What the
+  manager then does is P3's (orders/smart_tgt_manager.py L237 onwards). Statements: P1-S012, P1-S025, P1-S028, P1-S029,
+  P1-S030, P1-S120, P1-S123, P1-S124.
+
+**L1-092 A10 AS-09** (ledger L1-092). Owner: "A10 (the placer's holdings, comment and cancel arguments); A04 (the
+cancel's default, OA-22 unchanged; the injection contract, CS-11 unchanged).". Classification: "ISSUE (minor, with a
+latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one adapter, one through private attributes,
+against the…". Status: "OPEN QUESTION". Treatment: "A10 batch 6, item 3, T3: treatment OPEN (Open Issues Register
+A10-30); its finalised Phase 2 consideration carried forw…". Question [P1, P4]: how do the exit-side cancels reach the
+adapter (`_cancel_oco_siblings` passing a variety, OP L4531; the one-argument `_cancel_broker_orders` call at
+OP L3267), and what happens at that call?
+- P1-S144 FACT (answer, P1 side): P1's cancels go through `_cancel_broker_orders` only (P1-S108, P1-S110), which
+  reaches the adapter through the engine's private protocol attributes, not the injected `self._adapter` (P1-S104), and
+  calls `cancel_order(bid)` with the adapter's default variety "regular", the variety of the orders P1 places
+  (P1-S105, P1-S106); it reports no outcome and writes nothing (P1-S107). At OP L3267 the one-argument call cannot
+  bind the required `reason`, so if executed it raises TypeError before any cancel, inside an `except` block with no
+  enclosing `try`: the TGT placed at the broker is not cancelled, the hard kill at OP L3268 is skipped, and the
+  exception leaves `_place_co_tgt_exit` into the handler and the publisher (P1-S055, labelled KNOWN DEFECT
+  (provisional), latent: the CO route is not reached while every entry is LIMIT_TRIPLE, P1-S012). `_cancel_oco_siblings`
+  (OP L4531, with a variety) is P4's. Statements: P1-S042, P1-S055, P1-S088, P1-S103 to P1-S110.
+
+**L1-093 A10 AS-11** (ledger L1-093). Owner: "A10 (the body and the log); A14 (delivery); A11 (the protective orders and
+the smart-target registration, unchanged).". Classification: "TGT: Rs <tgt_price> (tick)", "Smart TGT monitoring (…)
+(AUDIT line 1324)". Status: "minor, basis above. (AUDIT line 1328)". Treatment: "ISSUE (minor), with a MATCH part.
+FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at s…". (Copied as the ledger gives
+them; see the open point in section 12.) Question [P1]: when are the protective orders actually placed relative to the
+"ORDER PLACED" alert's SL and TGT tick marks, and does any A11 alert report the real protection state?
+- P1-S145 FACT and INTERPRETATION (answer): the alert is sent at the end of place(), after the entry order is placed
+  and before any fill (P1-S024); the entry protocols return no SL or TGT id (P1-S139, P1-S140), so the protective orders
+  are placed only later, in the fill handlers (P1-S004 to P1-S008, section 3); the tick marks come from place()'s
+  planned values (P1-S024). Within P1's code no alert reports the protection actually placed on success: the methods
+  of sections 3 and 4 make one notifier call, the after-check's "EXIT CHECK" alert, sent only on a mismatch and judged
+  from the orders rows just written, not from the broker (P1-S098, P1-S100); the SL-only state and the failure routes
+  produce CRITICAL log lines without a notifier call (P1-S045, P1-S085, P1-S091); route (b)'s PARTIAL FILL alert says
+  "SL placed" whatever happened (P1-S021); alerts from the emergency exit and the hard kill are P2's and A13's.
+  INTERPRETATION: on the committed wiring an operator receives the "ORDER PLACED" tick marks before protection exists
+  and, after the fill, an alert only when the after-check finds a mismatch or a P2/A13 path alerts. Statements:
+  P1-S021, P1-S024, P1-S045, P1-S085, P1-S091, P1-S098, P1-S100, P1-S102, P1-S139, P1-S140.
+
+**L1-095 A10 AL-08** (ledger L1-095). Owner: "A10 (the conversion and the absent check); A04 (the published figures, MO-12
+unchanged); A09 (`commit_to_used`, `calc_tgt_price` with 0.0); A11 (the protective legs).". Classification: "ISSUE
+(latent). FACT; HISTORICAL; INTERPRETATION. Basis: A10 accepts a price that FIX-013 and the schema describe as the actual
+fill and, on the fall…". Status: "OPEN QUESTION". Treatment: "A10 batch 8, item 2, T3: treatment OPEN (Open Issues
+Register A10-37); its finalised Phase 2 consideration carried forw…". Question [P1]: what does
+LimitTripleProtocol.place_exits do when entry_fill is 0.0, and which protective prices result?
+- P1-S146 FACT and INTERPRETATION (answer): 0.0 reaches the protective call on routes (b) and (c), and on route (a)
+  only if the tracked expected price was 0.0 (P1-S010); no handler or protective method tests it (P1-S019, P1-S032).
+  In `place_exits` 0.0 disables the clamp's side check for both legs (P1-S074, P1-S081); the stop keeps
+  `fill_entry.sl_price` (clamped into the band when band data exists) and its limit follows from it (P1-S075, P1-S081).
+  The target, recomputed in OP from 0.0, is the stop times the ratio for LONG and its negative for SHORT (P1-S081).
+  INTERPRETATION: LONG: the target is sent unclamped without band data, or clamped down into the band, in which case
+  the after-check treats the difference as clamp-explained and records `exits_verified = 1` with a note and no alert
+  (P1-S097, P1-S098); SHORT: with band data the target is unplaceable and the SL-only route follows (section 4.1),
+  without band data the adapter's ValueError leaves `place_exits` after the SL was accepted and OP runs the emergency
+  exit and the hard kill while that SL may stand unrecorded (P1-S037). Statements: P1-S010, P1-S019, P1-S032, P1-S037,
+  P1-S074, P1-S075, P1-S081, P1-S097, P1-S098.
+
+**L1-097 A10 AL-15** (ledger L1-097). Owner: "MATCH (continuation as the docstring and the BL-4 comment state); failure
+handling; owner A10 (the continuation); A09 (LR-05, FL-16, FL-07 unchanged: the ledger consequences); A04 (CG-02
+unchanged; disposed as an A11 pointer unde…". Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and
+UNKNOWN records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)". Question [P1, P2]: after a commit or record
+failure the handler continues: does protective placement still run, and what protection is placed after a kill switch
+fires?
+- P1-S147 FACT and INTERPRETATION (answer, P1 side): yes; a `commit_to_used` or `record_entry_fill` exception is logged
+  and swallowed and the protective call follows on all three routes (P1-S015, P1-S016). Neither the handlers nor the
+  protective methods read the kill switch (P1-S016, P1-S019; the only kill-switch references in OP L2554-3330 are the
+  docstring lines OP L2853 and L3150 and the hard-kill helper calls, P1-S137), and the adapter's `place_order` contains
+  no kill-switch test (broker/zerodha_adapter.py L494-692). INTERPRETATION: after a kill switch fires (for example the
+  hard kill that the comments at OP L1863 and L2129-2135 attribute to `commit_to_used`), P1's code places the same
+  protection as otherwise (section 3); what the kill switch does to the position and to those orders is A13's. When
+  `record_entry_fill` failed, the row keeps its earlier status, so an SL-only trade's retry flag is not selected by the
+  retry query (P1-S089). P2's side (the failure handling) is P2's. Statements: P1-S015, P1-S016, P1-S019, P1-S089,
+  P1-S137.
+
+**L1-098 A10 AL-18** (ledger L1-098). Owner: "MATCH (the handoff where and as OP-NS1 to NS3 state; the synchronous mode as
+OP:690-691 states); flow and state, failure handling; owner A10 (the call sites); A11 (whether its methods raise; their
+duration); A04 and A01 (the watc…". Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN
+records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)". Question [P1]: can an exception leave
+`_place_limit_triple_exits` or `_place_co_tgt_exit` into A10's handlers, and what work runs synchronously on the
+publisher's thread?
+- P1-S148 FACT (answer: exceptions): yes. From `_place_limit_triple_exits`: the target recalculation and its log before
+  the `try` (only from operand types, P1-S034); exceptions raised by the helpers called inside its `except` (P2's, with
+  `_emergency_market_exit`'s calls outside its own `try` blocks, P1-S131); `resolve` (OP L2994, P1-S041); and, through
+  `_persist_sl_only_protected` (called outside any `try`), its `resolve` at OP L2584 (P1-S084, P1-S087). The
+  after-check's read, record and alert are wrapped (P1-S093, P1-S098). From `_place_co_tgt_exit`: the recalculation
+  (P1-S049), `resolve` at OP L3235 (P1-S054) and, certainly when executed, the TypeError at OP L3267 (P1-S055). No
+  handler catches them (P1-S022).
+- P1-S149 FACT and INTERPRETATION (answer: where such an exception goes; A04's lines cited at the publish sites only):
+  `EventBus.publish` logs it and raises EventDispatchError after the other subscribers (P1-S001). The OrderFilled and
+  OrderPartiallyTerminated publish calls have no `try` around them (order_monitor L999-1012, L1037-1051), so the
+  "order_monitor.complete" log and the `untrack` (L1014-1020), or the terminal transition (L1064), are skipped; the poll
+  cycle catches the exception per order and logs it (order_monitor L623-631). INTERPRETATION: a re-published
+  OrderPartiallyTerminated on a later poll finds no fill-map row, because the row was popped before the protective
+  call (P1-S017 (v)), so no second protective placement follows from that re-publication; on route (a) the
+  registrations do not run (P1-S022).
+- P1-S150 FACT (answer: synchronous work; durations UNKNOWN, A10 AL-10): on the publisher's thread, in order:
+  commit_to_used and record_entry_fill (P1-S004 to P1-S006); the target recalculation; one quote read; the SL and TGT
+  placements (or the CO TGT); the orders-row insert; the fill-map writes and `track` calls; the after-check's read and
+  record (and alert on a mismatch); on failure routes, the cancels, the emergency exit and the hard kill (P2's, A13's);
+  then, on route (a), the registrations (P1-S023, P1-S126 to P1-S128). Statements: P1-S001, P1-S017, P1-S022, P1-S023,
+  P1-S034, P1-S041, P1-S049, P1-S054, P1-S055, P1-S084, P1-S087, P1-S093, P1-S098, P1-S126 to P1-S128, P1-S131.
+
+**L1-099 A10 AL-20** (ledger L1-099). Owner: "MATCH (A10's calls against A10's own texts: the fill-based target, the ratio
+fallback, the fill as the gate reference, the fail-open precondition, `placeable` read everywhere); logic and calculation
+(inputs and use), flow and sta…". Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN
+records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)". Question [P1, P2]: with A10's caller-side facts cited
+(A10 STUDY 5.9), what does the protective implementation do with the clamped prices and the "placeable" results?
+- P1-S151 FACT (answer, P1 side; A09's formulas not re-audited): stop unplaceable -> SLUnplaceableError before any
+  order, then OP's generic route (emergency exit, hard kill) (P1-S072, P1-S131); stop placeable -> the clamped price
+  replaces the stop, becomes the SL trigger and the base of the SL limit (P1-S072, P1-S075); target unplaceable -> the
+  SL-only result (P1-S073, P1-S077), persisted with a retry flag and verdict 0 (section 4.1); target placeable -> the
+  clamped price replaces the target (P1-S073). The clamp flags travel in ExitLegsResult to the after-check as the clamp
+  prices that can excuse a mismatch (P1-S082, P1-S092, P1-S097); the clamped prices are stored in the orders rows and
+  given to `track` as expected prices (P1-S041, P1-S043), and are not written to the trades row (P1-S033, P1-S114).
+  Without band data no clamp and no placeability check run (P1-S071, P1-S083); with a 0.0 fill the side check is
+  skipped (P1-S081). The fill-based target and the ratio fallback: P1-S033, P1-S049, P1-S125. P2's calls (LIM L560;
+  OP L2715, L3565) are P2's. Statements: P1-S033, P1-S041, P1-S043, P1-S049, P1-S071 to P1-S077, P1-S081 to P1-S083,
+  P1-S092, P1-S097, P1-S114, P1-S125, P1-S131.
+
+### 10.2 M1 records, P1's added side (4)
+
+**R-15 A09 PD-04** (ledger section 7): "[record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL;
+INTERPRETATION. ISS | OPEN QUESTION"; "`calc_sl_limit_price`'s "Always > 0 for a positive trigger" fails for a SELL
+trigger below about 0.0503 at the default offset and tick; its "Raises"…"; Owner text: "A09 (the helpers); A02 (the
+loader's caps), A10, A11 and A12 (the callers), interface." P3 answers first.
+- P1-S152 FACT (A11 side at P1's call site): LIM calls the helper with no tick (default 0.05) and the configured offset
+  (P1-S075; key and cap 0 <= v < 0.10 at P1-S123), outside any `try`, and does not test the returned limit; a limit
+  <= 0 makes the adapter raise ValueError before the SL is placed, and OP's generic route follows (P1-S135, P1-S131).
+  The record keeps its topic, ID, owner, classification and status. Statements: P1-S075, P1-S123, P1-S131, P1-S135.
+
+**R-49 A09 PD-19** (ledger section 7): "[table L1156; not in AFR] MATCH (AUDIT table; not in AFR)"; "`calc_sl_price`,
+`calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)"; Owner text:
+"MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (the GTT helper's "Raises" is
+complete, unlike PD-04's and PD-05's). Owner A09; A10 and A11 (the callers, interface). The copies of t…". P5 answers
+first; P1 cites the carve-out calls.
+- P1-S153 FACT (A11 side, P1's calls): P1's code calls `calc_tgt_price` at OP L2872 and L3166 with the fill price, the
+  stored stop and the resolved ratio, and uses the result as the target to place and to verify (P1-S033, P1-S049); the
+  helper has no raise (P1-S034) and, with a 0.0 fill, yields the values of P1-S081. P1's files (OP, LIM, CO, FEE, OM)
+  contain no call of `calc_sl_price` or `calc_gtt_limit_price` (grep). The record keeps its topic, ID, owner,
+  classification and status. Statements: P1-S033, P1-S034, P1-S049, P1-S081, P1-S138.
+
+**R-52 A10 AX-04** (ledger section 7): "[table L2095; not in AFR] MATCH (AUDIT table; not in AFR)"; "`smart_tgt.trigger_pct`
+and `step_pct` read without a fallback (OP L2230-L2231; the A10-AP-04 remainder)"; Owner text: "MATCH (the consumer side
+of the two keys). The `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and
+AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…". P3 answers first.
+- P1-S154 FACT (A11 side): the two keys are read as plain attributes with no fallback at OP L2230-2231 (P1-S029); the
+  config model makes them required, with no code default, and validates 0 < v < 1; committed values 0.005 and 0.003;
+  production values UNKNOWN / NOT ESTABLISHED (P1-S123); the read site is not reached on the committed wiring
+  (P1-S028); `smart_tgt.enabled` is read by no code (P1-S123, P1-S124). The record keeps its topic, ID, owner,
+  classification and status. Statements: P1-S028, P1-S029, P1-S120, P1-S123, P1-S124.
+
+**R-53 A10 AX-07** (ledger section 7): "[table L2098; not in AFR] MATCH (AUDIT table; not in AFR)"; "The placer's
+`breakeven_manager` (A05 XC-06's A10 side)"; Owner text: "MATCH (A10 side of XC-06): the placer's reference stays
+`None`, as the later "expected-absent" texts and the manager's own comment state; the guard's second unreachable
+condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
+- P1-S155 FACT (A11 side): `breakeven_manager` defaults to None and main.py passes none (P1-S121); the registration
+  gate also requires a `strategy_obj` that `_FillEntry`'s `__slots__` cannot hold, so it cannot be met even with a
+  manager wired (P1-S026); the call as written and its failure handling: P1-S027. The record keeps its topic, ID,
+  owner, classification and status. Statements: P1-S026, P1-S027, P1-S121.
+
+### 10.3 Direction questions for P1's code -> statements
+
+- P1-S156 FACT (index): A1 (the handoff): P1-S001 to P1-S013. A2 (identity, status, guards): P1-S014 to P1-S019,
+  P1-S026 to P1-S029. A3 (association with protective orders, receipt side): P1-S111 to P1-S117, P1-S139 to P1-S142.
+  B5 (the trigger): P1-S004 to P1-S013, P1-S031 to P1-S035. B6 (construction and submission): section 3
+  (P1-S031 to P1-S083), P1-S087. B7 (partial fills, missing, duplicate, rejected or cancelled legs at the first
+  placement): P1-S007, P1-S011, P1-S018, P1-S037, P1-S044, P1-S077, P1-S079, P1-S094 to P1-S096, P1-S100, P1-S107 to
+  P1-S109, P1-S116. B8 (proof of protection): P1-S084 to P1-S102. C11: P1-S132 to P1-S136 (with P1-S074, P1-S075,
+  P1-S081). H29: P1-S118 to P1-S125. H30: P1-S023, P1-S047, P1-S126 to P1-S128. H31: P1-S117, P1-S129, P1-S130.
+  H32: P1-S022, P1-S036, P1-S131, P1-S137. H33: section 12. H34: section 11.
 
 ## 11. UNKNOWNs (H34) and points for the AUDIT (no ISSUE or MATCH classification)
 STATUS: IN PROGRESS

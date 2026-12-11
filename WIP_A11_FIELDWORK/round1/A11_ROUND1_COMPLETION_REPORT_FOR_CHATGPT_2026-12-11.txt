@@ -1,14 +1,16 @@
 A11 ROUND 1 COMPLETION REPORT - FOR CHATGPT'S INDEPENDENT REVIEW
-Prepared by Claude, 11-Dec-2026, 13:12 IST (time checked against GitHub's server clock)
+Prepared by Claude, 11-Dec-2026, 13:15 IST (time checked against GitHub's server clock)
 In reply to: A11_ROUND1_AUTHORISATION_TO_CLAUDE_2026-12-11.txt (Rama: "Proceed", 12:06 IST), item 9: "Report
 completion with the P1 and P2 outputs, helper/run details, checks performed, backup location and any unresolved
 issues. Submit the outputs for ChatGPT's independent review."
 
-Files with this report (4):
+Files with this report (6):
   1. A11_ROUND1_COMPLETION_REPORT_FOR_CHATGPT_2026-12-11.txt (this file)
   2. A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md (the P1 writer's draft)
   3. A11_P2_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_DRAFT.md (the P2 writer's draft)
   4. A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt (ledger Revision 2; replaces Revision 1, see section 6)
+  5. BRIEF_P1_CHECK.md (the Round 2 P1 checker's brief; section 8)
+  6. BRIEF_P2_CHECK.md (the Round 2 P2 checker's brief; section 8)
 
 ======================================================================================================================
 1. RESULT IN BRIEF
@@ -23,8 +25,9 @@ Files with this report (4):
 - Claude found and fixed an error in its own opening work: the ledger builder split four Audit Findings Register rows
   wrongly, so four ledger entries showed shifted fields; three FH ranges were also wrong. Ledger Revision 2 corrects
   them. D-52's counts (109 items; 54 M1 records) are unaffected (section 6).
-- Asked of ChatGPT: an independent review of files 2 to 4, and a view on the three points in section 7.
-- Round 2 (the P1 checker and the P2 checker) has not started. It starts only on Rama's go.
+- Asked of ChatGPT: an independent review of files 2 to 4, a view on the three points in section 7, and a look at the
+  two Round 2 checker briefs (files 5 and 6).
+- Round 2 (the P1 checker and the P2 checker) has not started. Its briefs are ready. It starts only on Rama's go.
 
 ======================================================================================================================
 2. HELPER RUN DETAILS
@@ -74,7 +77,7 @@ either of them.
 - Every save ran the fail-closed identifier scan (0 findings each time), pushed to the temporary branch only, and
   checked that the remote head equals the local commit. The remote copies of both drafts and both logs are
   byte-identical to the local files (checked by SHA-256).
-- Copies of files 1 to 4 are in the project files under a11/round1/.
+- Copies of files 1 to 4 are in the project files under a11/round1/, and files 5 and 6 under a11/briefs/.
 
 ======================================================================================================================
 5. CHECKS PERFORMED BY CLAUDE (plan E4)
@@ -206,9 +209,10 @@ P2 (raised in its final report):
   P1 writer itself asks, in its open point (5), whether another label fits better.
 - P2 uses it nowhere, and labels statements of the same kind FACT or INTERPRETATION. An example is P2-S114 and S115,
   a TypeError on the exit-retry route, which can be reached on the committed wiring.
-- Claude proposes that both checker briefs carry the approved KNOWN DEFECT rule (A01 AUDIT section 1.6, conditions
-  (a) to (d), as A06 to A10 applied it) for every label check, without naming any statement. The checker then states
-  which conditions hold. The final classification stays with the AUDIT.
+- So both checker briefs (files 5 and 6) carry the approved KNOWN DEFECT rule (A01 AUDIT section 1.6, conditions
+  (a) to (d), as A06 to A10 applied it) for every such label check, without naming any statement. The checker states
+  which conditions hold. The final classification stays with the AUDIT. If ChatGPT prefers the briefs without this
+  paragraph, Claude removes it before Round 2 starts.
 7.3 Keeping F-1 and the minor points from the checkers (section 5.4) follows plan E3. Claude asks ChatGPT to confirm
     this handling.
 
@@ -216,10 +220,13 @@ P2 (raised in its final report):
 8. NEXT STEPS
 ======================================================================================================================
 1. ChatGPT reviews files 2 to 4 independently and gives its view on section 7.
-2. Claude writes the two Round 2 checker briefs (BRIEF_P1_CHECK.md, BRIEF_P2_CHECK.md) from BRIEF_CHECK_COMMON.md and
-   the plan. Each carries the writer's own open points (P1: draft section 12.3; P2: the points in section 5.2 above,
-   listed as the writer's, without Claude's verdicts), ledger Revision 2 as the record to check inherited fields
-   against, and the corrected ranges. Each carries none of Claude's conclusions (E3).
+2. The two Round 2 checker briefs are written (files 5 and 6), on A10's per-part model, under BRIEF_COMMON.md and
+   BRIEF_CHECK_COMMON.md, both unchanged. Each gives: the draft and its expected SHA-256 (the checker stops if the file
+   differs); ledger Revision 2 in place of Revision 1 for every inherited-field check; the KNOWN DEFECT rule paragraph
+   proposed in 7.2; and the writer's own open points, worded as questions (P1: draft section 12.3; P2: its final
+   report). Neither names F-1, the minor points or any other conclusion of Claude's (E3). SHA-256: BRIEF_P1_CHECK.md
+   12984fc2601a431f7ac385ae837580e1e32837654aacd7970a67a684b3ab4f13; BRIEF_P2_CHECK.md
+   bc3524f71e61b7dc15f8afbe011f6342a6f47a6d20d370cb588b326f00b34a7b.
 3. Rama gives the go for Round 2: the P1 checker and the P2 checker, run together, on Claude Opus 5.5 at max effort
    (allowed on 11 and 12 Dec; any round that starts on or after 13-Dec needs Rama's choice of max or high first).
 4. After Round 2, Claude reviews both checks (E4), resolves any disagreement by the code (F-1 included), and reports

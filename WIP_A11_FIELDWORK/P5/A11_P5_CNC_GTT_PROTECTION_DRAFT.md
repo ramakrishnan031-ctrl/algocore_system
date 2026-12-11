@@ -314,6 +314,8 @@ STATUS: DONE
   exit retry); the other matches are the definition (FEE L121) and comments or docstrings (OP L117, L490, L2852,
   L3149). No getattr form with the name as a string exists (same search). The TGT-only retry goes through
   `place_deferred_tgt_only` (FEE L213-236), which has no DELIVERY gate (P2-M02, P2's check; pointer to P2 and SQ-1).
+  The comment above the gate calls it "the SINGLE centralized gate — all order_placer call sites (full / partial /
+  retry) flow through here" (FEE L146-150); it is intent text, and the TGT-only route does not pass through the gate.
 
 ### 3.2 What each caller does with an `is_gtt` result and with an exception
 - P5-S036 FACT (caller 1, the fill path, OP L2896-2953): on success, `if getattr(legs, "is_gtt", False):` calls

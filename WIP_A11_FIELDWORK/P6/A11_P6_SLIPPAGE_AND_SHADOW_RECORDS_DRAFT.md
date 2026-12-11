@@ -980,7 +980,34 @@ STATUS: DONE
   is A05's and A04's; not established here.
 
 ## 10. The A15 boundary
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P6-S130 [FACT] scripts/reconstruct_excursions.py (538 lines; boundary only, not studied): it reads `trades`
+  (`SELECT trade_id, symbol, direction, entry_actual_price, entry_time, exit_time FROM trades WHERE status IN
+  ('CLOSED','CLOSED_MANUAL') ...`, L244-252) and `candles` (L105, L128, L323), and its header names its output
+  "INSERT OR REPLACE trade_excursions" (L11). The file contains none of `innings`, `order_execution_log`,
+  `trade_slippage_log`, `market_execution_context` or `slippage` (grep of the file). So no record of the recorder or
+  the tracker feeds it; the `trades` rows it reads are written by A11's other parts (the close path, P4's), and OP's
+  comment names the script as the place where MFE/MAE are reconstructed after EOD (OP L2396-2402).
+- P6-S131 [FACT] Other non-test readers of the four tables (re-searched with a recursive grep over `.py`, `.sh`, `.sql`
+  and `.js` files, D-07 exclusions, non-test paths; P6-S087), as pointers, not studied:
+  (1) ops/control_tower/freshness.py L99-103: count and latest fill time of `order_execution_log` (A15, Control Tower;
+  the L1-018 and L1-019 owner texts name A15 for the Control Tower and freshness);
+  (2) ops_dashboard/backend/readers/db_reader.py: `order_execution_log` (L1497, L2256, L2441, L3053, L3599, L3643),
+  `trade_slippage_log` (L1482, L1729, L1791), `innings` (L956, L1541) (A15: "ops_dashboard readers (A15)", study plan
+  B3); the dashboard's services ops_dashboard/backend/services/execution_analytics.py, slippage_analytics.py and
+  ops_dashboard/backend/api/analytics.py name the tables only in comments and strings;
+  (3) reports/daily_report.py L127 (`innings`, through `get_innings_for_date`) and reports/daily_trade_review.py L379,
+  L1442, L1797, L1863-1868 (`trade_slippage_log`): the owner is not named in the P6 inputs;
+  (4) scripts/backup_restore_drill.py L58: `innings` in a table list; the owner is not named in the P6 inputs;
+  (5) the order reconciler (ORC, A12's): no read; only its docstring at orders/order_reconciler.py L2385-2388 names the
+  recorder and the tracker as `PositionClosed` subscribers.
+  `market_execution_context` has no reader at all (P6-S087).
+- P6-S132 [FACT] The tracker's one call into A15's code is the effect-telemetry handle (ST L138, L481; P6-S070), whose
+  registry entry is config/expected_managers.yaml L205-211 (A15's); the recorder makes no such call (grep of SR for
+  `effect`: no match).
+- P6-S133 [INTERPRETATION] None of the readers in P6-S130 and P6-S131 feeds a trading decision (P6-S088); what each
+  does with the rows, and whether the reports' figures are right, are their owners' questions.
 
 ## 11. Inherited items and M1 records (ID -> statements)
 STATUS: IN PROGRESS

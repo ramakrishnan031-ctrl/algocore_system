@@ -804,7 +804,52 @@ STATUS: DONE
   of two ACTIVE rows (P5-S061), which stops nothing but raises the soft kill. P7 consolidates the races (D16, E20).
 
 ## 8. Tracking and restart (A3, H31, P5 side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P5-S096 FACT (A3: what associates a trade with its GTT): (1) the placer's in-memory map trade_id -> gtt_id string
+  (CG L84; P5-S030); (2) the durable gtt_state rows, one per broker GTT id, carrying trade_id, symbol, exit side, qty,
+  the four prices, status, needs_review and timestamps (core/schema.sql L1219-1238; P5-S090); (3) the monitor's
+  in-memory pre-open queue keyed by trade_id (CGM L94; P5-S076). The trades row carries the id only as free text in
+  `exits_verify_detail` ("GTT placed (CNC overnight protection); gtt_id=<id>", OP L2549), which no A11 code reads back
+  (`git grep exits_verify_detail` in orders/: written at OM L284 only). No orders row, fill-map entry or order-monitor
+  registration exists for a GTT (P5-S041). The broker's own GTT list is read fresh on every monitor pass and adoption
+  prepass and is not stored (CGM L437-451, L174).
+- P5-S097 FACT (boot hydration, `hydrate_from_store`, CG L166-187): with a store it reads `get_active_gtt_states()` in a
+  try (an exception is logged ERROR "cnc_gtt: hydrate_from_store failed" and 0 returned, CG L173-177) and, under the
+  lock, sets `self._trade_gtts[str(tid)] = str(gid)` for every row whose trade_id is truthy and gtt_id is not None
+  (CG L178-185), logs INFO "cnc_gtt.hydrated" with the count and returns it (CG L186-187). It hydrates rows flagged
+  `needs_review` like any other ACTIVE row, consults no broker and does not compare rows with each other.
+  INTERPRETATION: the SELECT has no ORDER BY (core/state_store.py L2382), so with two ACTIVE rows for one trade the
+  row SQLite returns last wins the cache entry, an order SQLite does not define.
+- P5-S098 FACT (start-up order on the main thread): main.py hydrates the cache (main.py L3039) before it constructs the
+  OrderPlacer (main.py L3061-3087), so no fill path of this process can call place_for_fill before hydration; it then
+  starts the reconciler at main.py L3961, whose `start()` runs `_check_cnc_overnight_positions()` (ORC L428, L743-;
+  A12's advisory check), the monitor's start-up pass (ORC L435-439), the first `reconcile_once()` with the adoption
+  prepass at its top (ORC L442, L833) and then the poll thread (ORC L446-451). INTERPRETATION: at start-up the monitor's
+  ladder runs before the adoption prepass, so a GTT adopted by that first prepass is first checked by the ladder at
+  the next monitor pass (the first in-hours poll, P5-S007).
+- P5-S099 FACT (what a restart loses): the pre-open queue (CGM L94), the warn-once sets (CGM L100, L104) and the hot
+  cache (CG L84) are memory only; the cache is rebuilt from ACTIVE rows (P5-S097), the queue is not rebuilt as such but
+  re-derived by the next pass's rung 5 (CGM L531-539), and the warn-once alerts fire once again. A trade whose GTT
+  exists at the broker without an ACTIVE row (persist failure, P5-S029) has no cache entry after a restart, so a later
+  place_for_fill for it would place a second GTT rather than modify (CG L123-138), and only the adoption prepass can
+  bind the existing GTT to it (P5-S078).
+- P5-S100 INTERPRETATION (H31, restart cases on the P5 side; P7 consolidates): (a) GTT active, row ACTIVE: hydrated;
+  the start-up pass finds it healthy, or, if the GTT fired while the process was down and nothing is held, finalises it
+  with the exit price from the day's trades, normally absent for an earlier trigger, so the LTP or the entry price
+  (P5-S066); (b) GTT placed, row missing (stop between the broker call and the insert, CG L134-149, or a failed
+  insert): no cache entry, no ladder; the adoption prepass adopts it if exactly one open delivery trade of the symbol
+  has no ACTIVE row (P5-S078), and until then the trade is outside the reconciler's delivery exclusion (ORC L865-870;
+  A12's); (c) stop inside a finalization: P5-S071; (d) stop inside a recreate after the old row's status write and
+  before the new GTT's insert: the trade has no ACTIVE row and drops out of the monitor (P5-S074 (b)); a broker GTT
+  placed in that window is case (b); (e) a DELIVERY trade waiting in OP's exit-retry queue (P2's, memory) when the
+  process stops has no GTT and no row: P5 code has nothing that finds it (the monitor reads gtt_state rows and the
+  prepass reads broker GTTs) — the later finder, if any, is A12's (pointer); (f) a row latched `needs_review`
+  survives the restart and keeps standing down (P5-S052, P5-S093); (g) a trade in the M2 state (two ACTIVE rows)
+  raises the soft kill again at the first pass after the restart (P5-S061).
+- P5-S101 FACT (what the restart path does not re-verify): neither hydration nor the start-up pass re-reads the trades
+  row's status before acting on a row (CG L166-187; CGM L486-541), and hydration does not drop rows of trades that
+  are CLOSED (P5-S051).
 
 ## 9. Configuration keys read (H29)
 STATUS: IN PROGRESS

@@ -889,7 +889,7 @@ Key ownership stays with A02.
   `trailing_sl_partial_lock_trigger_pct` (80.0, L107) and `trailing_sl_partial_lock_sl_pct` (40.0, L108), with no
   validator, are read at OP L2178 (`getattr(..., "trailing_sl_enabled", False)`) and OP L2190-2192, and
   `trailing_sl_enabled` also by core/config_auditor.py L217-237 and the start-up contradiction check at main.py
-  L3429-3441 (both A02's / P6's); no committed strategy file sets any `trailing_sl_*` field (0 hits).
+  L3429-3441 (A02's; the structure exit they protect is P4's); no committed strategy file sets any `trailing_sl_*` field (0 hits).
 - P3-S096 FACT (values with no configuration key): STM's `enabled=True` and `async_modify=True` are literals at
   main.py L2979 and L2982; `_MAX_HISTORY_CANDLES = 390` (STM L65) and the executor's `max_workers=2` (STM L144-147) are
   constants. BEM's `modify_max_retries` (3), `modify_retry_backoff_sec` (2.0) and `sl_limit_offset_pct` (0.005) and
@@ -1198,8 +1198,9 @@ reclassified. Each answer gives the A11 (P3) side only, with statement numbers.
   their reachability, are A11's (handoff). Owner A11 (the classes); A09 (the helpers). A09-AP-18; PD-04; PD-05.
   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a (MATCH).
   Treatment: n/a (MATCH).
-  Answer [P3]: neither class is constructed or reached by any dynamic route; their helper paths (BEM `round_to_tick`
-  and `calc_sl_limit_price`, SBM `marketable_limit_price`) have no other caller in them, and their public extras
+  Answer [P3]: neither class is constructed or reached by any dynamic route; their A09 helper calls (BEM
+  `round_to_tick` and `calc_sl_limit_price` at L280-283, SBM `marketable_limit_price` at L214-216) are reachable only
+  through those classes, and their public extras
   (`tracked_ids`, `set_token_map`, `fired_count`, `reset_fired`) have no non-test caller; orders/structure_exit_manager.py
   only mirrors BEM in comments: P3-S007, P3-S008, P3-S009, P3-S010, P3-S057, P3-S063, P3-S066, P3-S071, P3-S077,
   P3-S082.

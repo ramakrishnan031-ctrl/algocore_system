@@ -10,7 +10,7 @@
 
 ## A. Verdict table (statement | verdict | note)
 
-STATUS: IN PROGRESS (continues at P7-S080)
+STATUS: IN PROGRESS (continues at P7-S083)
 
 Legacy paths below are relative to the clone at 970aabf; abbreviations as BRIEF_P7 (OP, OM, FEE, LIM, CO, STM, BEM, SBM, SEM,
 TRM, SR, ST, CG, CGM, ORC, ZA, MON, EV, SS, SYS, CL), and PM orders/price_math.py, LF data/live_feed.py, KS
@@ -98,6 +98,9 @@ statement; corrected rows are named by row number.
 | P7-S077 | CONFIRMED | OP L3441-3489; CG L123-141 (the broker call at L134/L137 is outside the lock); CGM L669, L678; TRM L262-267; `run_once` is called only from TRM's loop (TRM L133; regime/runner.py L82 is another class's method). ORC L3452-3455. Note: ORC also calls OP methods that take OP's `_timeout_recovery_lock` internally (P7-S051 correction). That is a call into OP, not ORC using OP's lock object. |
 | P7-S078 | CONFIRMED | Consistent with P7-S072 rows 1, 7 and 8. |
 | P7-S079 | CONFIRMED | CGM L100, L104; OP L3407-3409 (outside `_pending_exit_retry_lock`, which ends at L3395); STM L143, L448-451, L487; TRM L92-94, L216-240, read through main.py L4080. |
+| P7-S080 | CONFIRMED | Table, 23 rows, all right. Re-proved: main.py L2945-2957, L2964-2971, L2973-2988, L2992-2994; STM L144-147, L150-151; main.py L3027-3036, L3039; CG L166-187 (read in try L173-177); main.py L3046-3050, L3061-3087; OM L144; OP L693-700; main.py L3093-3101 (warning on failure); SR L113-114; main.py L3109-3121, L3133-3136, L3143-3155, L3357, L3380; main.py L3807-3837 (ERROR log at L3809 and L3836, None at L3837); main.py L3866; eod L182-189 (`_check_restart_recovery`, which can call `_fire(now, recovery_fire=True)`); main.py L3880; ORC L652-654; main.py L3890-3893, L3894-3899 (`store.close()` then `return 1`), L2183-2190; main.py L3922, L3947; data/candle_store.py L113-117; LF L142-147, L687-692; main.py L3952, L3955; main.py L1570-1579, L3958, L3960-3961; ORC L428, L435-442, L446-451; main.py L3974-3977; STM L171, L173, L175-196, L203-204, L834-863; TRM L102-112; main.py L3988-4000, L4094-4100, L4249, L4252. |
+| P7-S081 | CORRECTED | Minor ordering wording: the threads at main.py L3504-3797 (sr_detector, market_regime_runner, portfolio_allocator, v3_chain_runner, pb01 workers, zone_warmer, retest_monitor) start between step 9 (L3380) and step 10 (L3807). They do not start "from step 10 on"; only L3816 (zone_warmer, again) and L3832 (SEM) are inside step 10. The rest is right. The literal grep holds: main.py L2180-3101 has no `.start()`, `start_polling(` or `threading.Thread(`. Order: L3922, L3947, L3958, L3960, L3961, L3974-3977. |
+| P7-S082 | CONFIRMED | CG L173-177 (the rest of `hydrate_from_store` is dict work under CG's lock, L179-185); main.py L3093-3101; TRM L102-112; STM L173 with no try, casts L186-195, LTP check try L854-863. core/exceptions.py L30 (`TradingSystemError(Exception)`), L284 (`RateLimitAbortedError(TradingSystemError)`, not a BrokerError). broker/rate_limiter.py L236-245 (raised only inside the wait branch, after `try_acquire` failed at L205); main.py L2348. |
 
 ## B. MISSED items
 

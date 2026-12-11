@@ -930,7 +930,7 @@ between paths are consolidated by P7.
 - P4-S147 [FACT] Guards in the structure exit: (a) the lookup predicate, status OPEN or PARTIAL with qty_filled > 0,
   protocol LIMIT_TRIPLE and an MIS or CO entry (P4-S022), evaluated once per candle; (b) the EXITING mark before the
   cancels and the flatten, the exit being abandoned for that candle when the write raises (SE5, docstring L36-38; SEM
-  L314-322); (c) the broker position read before the flatten, which skips it when the broker reports the symbol flat
+  L317-322; comment L315-316); (c) the broker position read before the flatten, which skips it when the broker reports the symbol flat
   ("no double-exit", L420-426); (d) for the trail, the debounce, only-tighten and wrong-side guards (P4-S055, P4-S061,
   P4-S062); (e) at start-up, the single-SL-owner guard (P4-S002, P4-S074).
 - P4-S148 [FACT] Absent from SEM's text (search of SEM for kill, halt, session, EOD, square-off and time reads): no read

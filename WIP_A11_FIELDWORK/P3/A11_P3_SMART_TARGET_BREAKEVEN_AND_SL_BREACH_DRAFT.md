@@ -517,9 +517,12 @@ do. Thread names are those of the caller that would run it.
   truthy (OP L2174-2179), and only when `self._om.get_trade(trade_id)` returns a row (OP L2181-2182). It passes
   `entry_price=float(event.avg_fill_price)` (L2188), `target_price=float(trade_row.get("tgt_initial", 0) or 0)`
   (L2189) and the strategy's three percentages (L2190-2192); an exception is logged (`log_exception` and ERROR
-  "order_placer.breakeven_register_failed", L2194-2199) and entry-fill handling continues. No committed strategy file
-  sets `trailing_sl_enabled` (section 7), so the schema default False (strategies/schema.py L105) would also keep this
-  gate shut. Thread: the caller of OP's entry-fill handler (P1's side).
+  "order_placer.breakeven_register_failed", L2194-2199) and entry-fill handling continues. `_FillEntry` declares
+  `__slots__` without `strategy_obj` (OP L498-503), and outside tests the only `strategy_obj` reads on a fill entry are
+  OP L2177-2183 (git grep, D-07 exclusions); INTERPRETATION (slots semantics): `getattr(fill_entry, "strategy_obj",
+  None)` is always None, so this gate cannot open even with a wired manager (lead: A10 AL-06, ledger L1-094). No
+  committed strategy file sets `trailing_sl_enabled` (section 7), so the schema default False (strategies/schema.py
+  L105) would also keep it shut. Thread: the caller of OP's entry-fill handler (P1's side).
 - P3-S056 INTERPRETATION (a missing or one-sided target): a NULL or 0 `tgt_initial` reaches BEM as 0.0 (OP L2189),
   so `target_distance` becomes the entry price itself (BEM L209); the 60 % and 80 % milestones then need a move of
   60 % and 80 % of the entry price, and the partial-lock stop would sit 40 % of the entry price beyond entry

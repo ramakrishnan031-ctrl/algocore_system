@@ -9,7 +9,7 @@
 - Role: P4 checker (read-only). No finding classification (ISSUE / MATCH) is made here.
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P4-S065
+STATUS: IN PROGRESS, continues at P4-S092
 
 Checked at the baseline (legacy clone 970aabf). Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. Every
 verdict below was made by opening the cited lines; no other draft or check was used as evidence.
@@ -65,7 +65,7 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S047 | CONFIRMED | ZA L505, L531-534, L647-653 (price None for MARKET, market_protection passed as None); the "omits" rests on the adapter comment, as stated; broker behaviour UNKNOWN as stated. |
 | P4-S048 | CONFIRMED | SEM L460-477; MON L284-285, L289-293. |
 | P4-S049 | CONFIRMED | SEM L479-510. |
-| P4-S050 | CONFIRMED | Writes to `_fill_map` in non-test code are all inside OP (OP L824 rehydration; placements L1590, L1630, L1655, L2634, L2786, L3050, L3071, L3278, L3708; pops L1695, L1811, L1944, L2100, L2296); no other module writes it (git grep). SEM holds no placer reference (L97-125). OP L1774-1780; comment OP L403-404. |
+| P4-S050 | CONFIRMED | Writes to `_fill_map` in non-test code are all inside OP (OP L824 rehydration; placements L1590, L1630, L1655, L2634, L2786, L3050, L3071, L3278, L3708, L3729, L3977; pops L1695, L1811, L1944, L2100, L2296); no other module writes it (git grep). SEM holds no placer reference (L97-125). OP L1774-1780; comment OP L403-404. |
 | P4-S051 | CONFIRMED | Label right (INTERPRETATION). OrderFilled published at MON L999-1012 with the adapter's internal id; sync subscriber OP L693 returns (OP L1778-1780); the only other subscriber, the slippage recorder (orders/slippage_recorder.py L113, async), only writes execution-log rows. Stuck-EXITING resolution is ORC's (orders/order_reconciler.py L948-951, L1502-1518; A12). |
 | P4-S052 | CONFIRMED | Label right (INTERPRETATION). SEM L462-477 then L479-501; OM L148-171, L737-752 (`WHERE order_id = ?`, no row matched raises nothing); SS L1074-1075. |
 | P4-S053 | CONFIRMED | SEM L634-645; ZA L1774. |
@@ -80,6 +80,33 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S062 | CONFIRMED | SEM L545-562. |
 | P4-S063 | CONFIRMED | Label right (INTERPRETATION). The last clause reads awkwardly: for a candle whose close stayed at or above band_low (LONG), the close lies above the proposed stop band_low x 0.998 except within the half tick of nearest rounding, so the close fallback alone passes the wrong-side guard; that is what the code gives (SEM L526-529, L548-555). |
 | P4-S064 | CONFIRMED | SEM L564-567, L125; PM L162-217; main.py L3829-3830; CL L346, L357-363; SYS L204. |
+| P4-S065 | CONFIRMED | Label right (INTERPRETATION). PM L201-217; SEM L536-543, L556-562, L564-567; ZA L1109-1114 (snap only for `price > 0`), L1131-1137 (price passed as given). Arithmetic checked: SELL limit for trigger 0.05 at offset 0.005, tick 0.05 = floor(0.04975/0.05) x 0.05 = 0.0. Writer's open point 5: see section D. |
+| P4-S066 | CONFIRMED | SEM L568-577; ZA L1084-1155 (snap L1109-1114 before the paper branch L1116-1126; acquire outside the try L1128; Kite call L1131-1137; success=False on a Kite exception L1141-1147); broker/rate_limiter.py L191, L215, L239; core/exceptions.py L243, L284. |
+| P4-S067 | CONFIRMED | SEM L579-598; no notifier call in L514-598. |
+| P4-S068 | CONFIRMED | SEM L529, L565-567; ZA L1105-1114, L1438-1447. |
+| P4-S069 | CONFIRMED | Label right. main.py L2441, L2522, L3824; SEM L650-656; ZA L1397-1406; broker/slippage_engine.py L175-186. |
+| P4-S070 | CONFIRMED | My git grep of non-test *.py for "UPDATE ... orders" (case-insensitive, any spacing) gives exactly the twelve sites listed (SS L1125, L3186; OM L740; SEM L399; capital/kill_switch.py L1651; orders/eod_squareoff.py L902, L997; ORC L507, L1775; scripts/check_vm_state.py L163; scripts/eod_cleanup.py L149, L161); none sets trigger_price or price; no "INSERT OR REPLACE"/"ON CONFLICT" on orders. core/schema.sql L132, L183; sl_trail_count's only non-test writer is OP L2499-2502. |
+| P4-S071 | CONFIRMED | Label right (INTERPRETATION). Proved from SEM L263-270 (a support whose band_low is above the candle high is excluded), L531-543 (compare with the stored row), L569-571 (modify), and the absence of any orders trigger/price write (P4-S070). Writer's open point 3: see section D. |
+| P4-S072 | CONFIRMED | Label right; SEM L535-537; PM L208-210. |
+| P4-S073 | CONFIRMED | Label right; CS L331-347; SEM L517-522, L548. |
+| P4-S074 | CONFIRMED | git grep ".modify_order(" in non-test code: breakeven_manager.py L289, smart_tgt_manager.py L596, SEM L569, ZA L1131; "BreakevenManager(" only at breakeven_manager.py L65 (docstring); main.py has no "breakeven" (grep -i); OP L577, L622, L2174-2179, L2204-2208; config_auditor L222-239. |
+| P4-S075 | CONFIRMED | git grep of the three names followed by "(" in non-test code: MON L1000, L1038, L1334, ZA L2394, plus the class definitions and a docstring example (core/events.py L82, L111, L196, L251). |
+| P4-S076 | CONFIRMED | OM L143-144; OP L693, L697, L700 (in `__init__`); slippage_recorder L113 (async); main.py L3046-3050 then L3061; EV L290-298, L317-327; MON L594-631; MON L551, L564 (shutdown cancel publishes for ENTRY/"" legs only). |
+| P4-S077 | CONFIRMED | OP fill-map writes: L2634, L3050, L3071, L3278, L2786, L3708, L3729, L3977 (functions as stated), L824 (rehydration). Not listed: OP.place L1630 (SL) and L1655 (TGT) — FH-38 blocks, cited only (ledger FH-38: run only when the protocol returns their ids). OP L403-404, L411, L491-492, L520-524; reads at L2324, L2328, L2437, L2490. |
+| P4-S078 | CONFIRMED | OP L1767-1786, L645-647, L2294-2296. |
+| P4-S079 | CONFIRMED | Label right (INTERPRETATION); MON L992-994, L1020. |
+| P4-S080 | CONFIRMED | Label acceptable (the path is read from code). OP L2314 is the only store call outside a try in OP L2294-2393 (OM L756-761); EV L325-345; MON L999-1012 (no try), L1014-1020 skipped, L623-630; OSM: COMPLETE has no allowed transition (broker/order_state_machine.py L106, L201-209), and MON L1252-1262 returns False, so L993-994 returns. Not stated: because `untrack` (L1020) never runs, the order stays in `_watched` and is polled (one get_order_history call) every cycle for the rest of the process. Writer's open point 2: see section D. |
+| P4-S081 | CONFIRMED | OP L1788-1829; ledger Revision 2 FH-03 gives OP:1817-1830 (L1817 comment, L1830 blank). |
+| P4-S082 | CONFIRMED | OP L1914-1959 (statements L1938-1959; docstring L1931-1933). |
+| P4-S083 | CONFIRMED | MON L85-89, L779-790; all monitor transition targets (MON L564, L780, L783, L840, L879, L908, L930, L968, L992, L1064, L1113, L1123, L1198) are OPEN, PARTIAL, COMPLETE, CANCELLED or FAILED. |
+| P4-S084 | CONFIRMED | Label right (INTERPRETATION); OP L1818-1829, L1948-1959. |
+| P4-S085 | CONFIRMED | OM L148-171, L726-752. |
+| P4-S086 | CONFIRMED | MON L67-68, L895-897 (only writes of the entry's fill fields in MON, grep), L989-990, L992, L999-1012, L1322-1326. |
+| P4-S087 | CONFIRMED | Label right (INTERPRETATION). OP L2275-2526 has no orders write (its writes: close_trade, and the trades UPDATE at L2499-2502); `_cancel_oco_siblings` (L4468-4566) makes none either. |
+| P4-S088 | CONFIRMED | Label right; OM L738-752; MON L1252-1262. |
+| P4-S089 | CONFIRMED | Label right; OM L164-171; OP L1938-1959; MON L1343-1349. |
+| P4-S090 | CONFIRMED | MON L828-829, L911, L943-944, L979, L1085-1086, L1149-1150 (the fill-timeout and price-movement checks are called only from `_handle_open`, L880-881). PARTIAL -> PARTIAL is an allowed OSM transition (broker/order_state_machine.py L104), so OM rewrites the row on every poll that sees PARTIAL. The grep listing is incomplete but not wrong in substance: "PARTIAL" also occurs at OP L2672 (docstring) and L3959 (comment). The range "OP L2275-2574" runs past `_handle_exit_fill` (ends L2526) into FH-34 and FH-13 code; nothing there handles a PARTIAL exit leg either. Writer's open point 9: see section D. |
+| P4-S091 | CONFIRMED | MON L705-709, L716-733, L746-757, L871-875; main.py L820-843, L3005. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

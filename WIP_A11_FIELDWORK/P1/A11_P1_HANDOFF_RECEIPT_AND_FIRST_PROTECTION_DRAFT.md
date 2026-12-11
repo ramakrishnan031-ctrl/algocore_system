@@ -993,7 +993,7 @@ STATUS: DONE (8.1 to 8.4)
   | `_circuit_limits` (LIM L256-267) | any | DEBUG log, swallowed | unclamped, unchecked placement (P1-S083) |
   | clamp of the stop (LIM L324-345) | SLUnplaceableError | OP generic route (`_is_ltp_validation_error` returns False for it, OP L3341-3342) | emergency exit + hard kill |
   | `calc_sl_limit_price` (LIM L375-379; price_math.py L199-216) | ValueError (trigger <= 0; the side is always BUY or SELL, LIM L135-137) | outside LIM's `try`; OP generic route | emergency exit + hard kill |
-  | SL `place_order` (LIM L381-408) | BrokerError family (core/exceptions.py L158-261) | LIM: CRITICAL log, re-raise; OP generic route | LTP-type errors (OP L3344-3357) -> exit retry (P2's); others -> emergency exit + hard kill |
+  | SL `place_order` (LIM L381-408) | BrokerError and its subclasses (core/exceptions.py L158, L166, L180, L203, L215, L228, L243, L261, L301) | LIM: CRITICAL log, re-raise; OP generic route | LTP-type errors (OP L3344-3357) -> exit retry (P2's); others -> emergency exit + hard kill |
   | SL `place_order` | ValueError (zerodha_adapter.py L2090-2115); RateLimitAbortedError, a TradingSystemError raised by the limiter on shutdown (core/exceptions.py L284; broker/rate_limiter.py L236-244; the acquire at zerodha_adapter.py L622 is outside the adapter's `try` at L638) | not caught by LIM; OP generic route (not LTP-type, OP L3345, L3359) | emergency exit + hard kill |
   | empty SL id (LIM L410-414) | OrderRejectedError | OP generic route | as above |
   | TGT `place_order` (LIM L465-502) | BrokerError, or an empty id | converted to the SL-only result (P1-S077) | `_persist_sl_only_protected` (section 4.1) |
@@ -1008,6 +1008,13 @@ STATUS: DONE (8.1 to 8.4)
   | after-check read (OP L4248-4255); alert send (OP L4370-4385) | any | ERROR, return / ERROR | no verdict / no alert |
   | `cancel_order` per id (OP L4607-4635) | any | CRITICAL, next id | no confirmation (P1-S107) |
   | hard-kill call (OP L3795-3815; P2's helper) | any from hard_kill | logged (OP L3810-3815) | the kill's outcome is A13's |
+
+- P1-S137 FACT (the escalation order at P1's call sites): P1's methods hold 10 of the 13 calls of
+  `_fire_hard_kill_for_unprotected_position` (OP L2579, L2611, L2944, L2988, L3042, L3101, L3219, L3229, L3268, L3305;
+  the others, OP L3626, L3647, L3702, are P2's). Only the call at OP L2944 is preceded by `_emergency_market_exit`
+  (OP L2940-2943); the other nine fire the hard kill with no emergency exit of P1's own. The helper's docstring says
+  "callers now run _emergency_market_exit BEFORE this, so at kill time the position is normally already flat"
+  (OP L3788-3793; intent source). What the hard kill does with the position is A13's (FH-26 is P2's for the helper).
 
 ### 8.4 Precision, tick size and invalid values (C11)
 
@@ -1036,8 +1043,8 @@ STATUS: DONE (8.1 to 8.4)
   <= 0 (broker/zerodha_adapter.py L2106-2109) before any order is placed; LIM does not catch it and OP takes the generic
   route (CRITICAL, emergency exit, hard kill; P1-S036). INTERPRETATION: on P1's route that case yields no protective
   order, not a stop with a zero limit. UNKNOWN / NOT ESTABLISHED: whether such a trigger reached this code at runtime.
-- P1-S136 FACT (side and direction values): the exit side is derived from `fill_entry.side` in four places with the same
-  rule, "SELL" for "BUY", else "BUY" (OP L2585, L2995, L3236; LIM L135-137; CO L61-62), so an empty or lower-case side
+- P1-S136 FACT (side and direction values): the exit side is derived from the entry side in six places with the same
+  rule, "SELL" for "BUY", else "BUY" (OP L2585, L2995, L3236, L3273; LIM L135-137; CO L61-62), so an empty or lower-case side
   yields "BUY"; the direction used by `calc_tgt_price` treats any value other than LONG or BUY as SHORT
   (price_math.py L79-82). INTERPRETATION: the code-defined sources set side to BUY or SELL and direction to LONG or
   SHORT at place() (FH-38; P1-S034), so these fall-throughs are not reached on the committed path; no check guards them.

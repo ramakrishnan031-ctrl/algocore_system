@@ -1,10 +1,230 @@
 # A11 ASSEMBLY LOG (working file; not part of the STUDY)
 
-STATUS: IN PROGRESS
+Round 9, run 15 of 16. Assembler: one read-only helper (Claude Opus 5.5). Written only inside
+/home/user/a11_fieldwork/ASSEMBLY/. Inputs as listed, with their SHA-256, in A11_ASSEMBLY_START_LOG.md (all MATCH).
+Record abbreviations used below: R2 = inputs/assembly/A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt; R4 =
+A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt; R6 = A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt; R8 =
+A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt; R8A = A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt;
+BCR = A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md. "Pn CHECK A/B/C/D" = the section of Pn/A11_Pn_CHECK.md.
+Evidence files (ASSEMBLY/evidence/): EV-P1 A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md; EV-P2
+A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md; EV-P3 A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md;
+EV-P4 A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md; EV-P5 A11_CNC_GTT_PROTECTION_2026-12-12.md; EV-P6
+A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md; EV-P7 A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md; EV-HO
+A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md; EV-INV A11_SOURCE_FILE_INVENTORY_2026-12-12.md.
 
 ## 1. Correction ledger
 
-STATUS: IN PROGRESS
+One row per CORRECTED verdict, adopted MISSED item, E4 precision, E4-added correction, E4 non-adoption or removal,
+held-point resolution and BC entry (BRIEF_ASSEMBLY section 4). Status: PENDING until applied; then DONE with the
+evidence file, section and statement where it now stands, or CONFLICT (listed in section 3).
+
+| Row | Source | Target | Kind | What is applied | Status |
+|---|---|---|---|---|---|
+| C001 | P1 CHECK A; R2 s.3 | P1-S002 | CORRECTED + E4 precision | thread of route (c) (main thread at shutdown); poll-loop lines with Claude's precision (_process_order called at monitor L624 inside the try at L623, except L625-630; L620 is the lock of the skip test; other route (c) publishers reached only from _poll_cycle) | PENDING |
+| C002 | P1 CHECK A; R2 s.3 | P1-S010 | CORRECTED | route (b)'s price published at monitor L1045 | PENDING |
+| C003 | P1 CHECK A; R2 s.3 | P1-S015 | CORRECTED | UNKNOWN_IN_FLIGHT cannot be the status at the protective call | PENDING |
+| C004 | P1 CHECK A; R2 s.3 | P1-S021 | CORRECTED | scope of the PARTIAL FILL alert (sent only when the protective call returns); body's first line | PENDING |
+| C005 | P1 CHECK A; R2 s.3 | P1-S023 | CORRECTED | thread exception (shutdown cancel on the main thread) | PENDING |
+| C006 | P1 CHECK A; R2 s.3 | P1-S029 | CORRECTED | label: the NULL-column TypeError clause is INTERPRETATION | PENDING |
+| C007 | P1 CHECK A; P1 CHECK D 5; R2 s.3, s.10 | P1-S055 | CORRECTED | KNOWN DEFECT (provisional) not supported ((c) fails); FACT and INTERPRETATION, latent | PENDING |
+| C008 | P1 CHECK A; R2 s.3 | P1-S074 | CORRECTED | side check at pm L358; in-band price returned unsnapped | PENDING |
+| C009 | P1 CHECK A; R2 s.3 | P1-S081 | CORRECTED | pm L358; the clamp-down is conditional | PENDING |
+| C010 | P1 CHECK A; R2 s.3 | P1-S097 | CORRECTED | second caller of _exit_price_mismatch; SL NULL-trigger reading | PENDING |
+| C011 | P1 CHECK A; R2 s.3 | P1-S100 | CORRECTED | INTERPRETATION narrowed (older non-terminal row of the same leg) | PENDING |
+| C012 | P1 CHECK A; R2 s.3 | P1-S102 | CORRECTED + E4 precision | get_trade_for_tgt_retry reads the flag; precision: neither caller uses the field | PENDING |
+| C013 | P1 CHECK A; R2 s.3 | P1-S108 | CORRECTED | label of the third row (INTERPRETATION) | PENDING |
+| C014 | P1 CHECK A; R2 s.3 | P1-S115 | CORRECTED | "only by" removed: written L3387, re-written L3595, deleted L3485 | PENDING |
+| C015 | P1 CHECK A; R2 s.3 | P1-S116 | CORRECTED | no cancel attempted on the CO persist route | PENDING |
+| C016 | P1 CHECK A; R2 s.2 (F-1) | P1-S120 | CORRECTED | OP also reads enabled at L1749 (ORDER PLACED alert) | PENDING |
+| C017 | P1 CHECK A; R2 s.2 (F-1) | P1-S123 | CORRECTED | row system.smart_tgt.enabled: readers OP L1749 and capacity.py L127, L304; not the registration gate; main.py L2979 literal | PENDING |
+| C018 | R2 s.3 (added by Claude) | P1-S123 | E4-added correction | row system.delivery_enabled: also read by the adapter (main.py L2406 -> ZA L420; ZA L593-602, A04's) | PENDING |
+| C019 | P1 CHECK A; R2 s.2 (F-1) | P1-S124 | CORRECTED | "no code reads the key" replaced by the readers; the gate does not test it | PENDING |
+| C020 | P1 CHECK A; R2 s.3 | P1-S126 | CORRECTED | thread clause (main thread at shutdown) | PENDING |
+| C021 | P1 CHECK A; R2 s.3 | P1-S131 | CORRECTED | label of two cells (INTERPRETATION) | PENDING |
+| C022 | P1 CHECK A; R2 s.3 | P1-S132 | CORRECTED | "snapped only when the clamp runs" corrected | PENDING |
+| C023 | P1 CHECK A; R2 s.3 | P1-S136 | CORRECTED | the rule's other places (FEE L152; OP L1574, L2705, L3665, L3875, L4656) | PENDING |
+| C024 | P1 CHECK A; R2 s.3 | P1-S138 | CORRECTED | range pm L331-373 | PENDING |
+| C025 | P1 CHECK A; R2 s.3 | P1-S144 | CORRECTED | KNOWN DEFECT label not supported; TypeError clauses INTERPRETATION | PENDING |
+| C026 | P1 CHECK A; R2 s.2 (F-1) | P1-S145 | CORRECTED | INTERPRETATION gains the PARTIAL FILL alert and the ORDER PLACED smart-target line | PENDING |
+| C027 | P1 CHECK A; R2 s.3 | P1-S148 | CORRECTED | label of one clause (INTERPRETATION) | PENDING |
+| C028 | P1 CHECK A; R2 s.2 (F-1) | P1-S154 | CORRECTED | enabled is read (alert; display), not by the gate | PENDING |
+| C029 | P1 CHECK A; R2 s.2, s.3 | P1-S159 | CORRECTED | (h) KNOWN DEFECT not supported; (j) enabled is read, not by the gate | PENDING |
+| C030 | P1 CHECK A; R2 s.3 | P1-S160 | CORRECTED | pointer to A05 added (instrument-cache read) | PENDING |
+| C031 | P1 CHECK A; R2 s.3 | P1-S164 | CORRECTED | item (4) resolved by the ledger revision; item (5) follows P1-S055 | PENDING |
+| C032 | P1 CHECK B; R2 s.4 | P1-M01 | MISSED adopted | route (c) on the main thread at shutdown | PENDING |
+| C033 | P1 CHECK B; R2 s.4 | P1-M02 | MISSED adopted + E4 precision | route (c)'s exception path; precision: the bus logs its own ERROR per failed subscriber (core/events.py L329-335) before EventDispatchError, then the monitor's ERROR; two ERROR lines, no re-raise | PENDING |
+| C034 | P1 CHECK B; R2 s.2, s.4 | P1-M03 | MISSED adopted + E4 precision | the reader of smart_tgt.enabled; precision: OP makes no registration for any trade placed on the committed wiring; SmartTgtManager.start() restores from its own stored state (P3's) | PENDING |
+| C035 | P1 CHECK B; R2 s.4 | P1-M04 | MISSED adopted | the strategies' tgt_risk_reward 1.5 at the first placement | PENDING |
+| C036 | R2 s.2 (F-1) | P1-S024, P1-S143 | E4 (notes) | the checker's notes carried as it gives them (in the Check lines) | PENDING |
+| C037 | R2 s.7 (M04), s.11 C-1 | P1-S037 | E4 cross-reference | pointer from P1-S037 to P2-M04 (recorded once in P2) | PENDING |
+| C038 | R2 s.5; P1 CHECK C, D 4; ledger Rev 3 | L1-093 (P1 s.10.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's; preamble's "Revision 1" read with Revision 3 | PENDING |
+| C039 | P2 CHECK A; R2 s.6 | P2-S026 | CORRECTED | label: naive-datetime TypeError clause INTERPRETATION; SS L1680 | PENDING |
+| C040 | P2 CHECK A; R2 s.6 | P2-S027 | CORRECTED | loader line CL L1934, L1940 | PENDING |
+| C041 | P2 CHECK A; R2 s.6 | P2-S044 | CORRECTED | where the four notifications are sent | PENDING |
+| C042 | P2 CHECK A; R2 s.6 | P2-S060 | CORRECTED | price_math L326, L333 | PENDING |
+| C043 | P2 CHECK A; R2 s.6, s.8; ledger Rev 3 FH-11 | P2-S064 | CORRECTED | TgtOnlyResult LIM L112-128 | PENDING |
+| C044 | P2 CHECK A; R2 s.6 | P2-S093 | CORRECTED | an entry re-queued during the first call can fire twice in one batch | PENDING |
+| C045 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S103 | CORRECTED | FEE L179-180; DELIVERY gate FEE L151-177, comment L146-150 | PENDING |
+| C046 | P2 CHECK A; R2 s.6 | P2-S114 | CORRECTED | label: the None comparison's TypeError is INTERPRETATION | PENDING |
+| C047 | P2 CHECK A; R2 s.6 | P2-S129 | CORRECTED | structure-exit method name _mark_exiting | PENDING |
+| C048 | P2 CHECK A; R2 s.6 | P2-S140 | CORRECTED | except Exception; BrokerRateLimitError from ZA L1266; parse errors after the try | PENDING |
+| C049 | P2 CHECK A; R2 s.6 | P2-S141 | CORRECTED | which payloads read as flat | PENDING |
+| C050 | P2 CHECK A; R2 s.6 | P2-S149 | CORRECTED | one InstrumentCache; ticks differ only for a NaN tick | PENDING |
+| C051 | P2 CHECK A; R2 s.6 | P2-S193 | CORRECTED | (c): the exit retry's store reads also escape (P2-M01) | PENDING |
+| C052 | P2 CHECK A; R2 s.6 | P2-S203 | CORRECTED | price_math L326, L333 | PENDING |
+| C053 | P2 CHECK A; R2 s.6 | P2-S208 | CORRECTED | point 18 (flat payloads) and point 12 (label) | PENDING |
+| C054 | P2 CHECK A; R2 s.6, s.8 (FH-08) | P2-S209 | CORRECTED | (j) FEE L151-177, comment L146-150 | PENDING |
+| C055 | R2 s.6 (added by Claude) | P2-S139 | E4-added correction | "a CNC holding row" -> "a row of another product (for example a CNC row)" | PENDING |
+| C056 | R2 s.6 | P2-S079, P2-S125 | E4 (no change) | Claude's two cosmetic points: no change; the Check notes already state both facts | PENDING |
+| C057 | P2 CHECK B; R2 s.7 | P2-M01 | MISSED adopted | the exit retry's store reads outside any try | PENDING |
+| C058 | P2 CHECK B; R2 s.7, s.9 | P2-M02 | MISSED adopted | the TGT-only route has no DELIVERY gate | PENDING |
+| C059 | P2 CHECK B; R2 s.7 | P2-M03 | E4 non-adoption | NOT carried (paper mode; Document 08 s.2); named in the revision history | PENDING |
+| C060 | R2 s.7 | P2-S088 | E4 removal | the paper note is not carried; removal recorded in the Resolution line | PENDING |
+| C061 | P2 CHECK B; R2 s.7 | P2-M04 | MISSED adopted | non-BrokerError from the TGT leg on the exit retry; SL live and unrecorded (pointer from P1-S037, C037) | PENDING |
+| C062 | P2 CHECK B; R2 s.7 | P2-M05 | MISSED adopted | the limiter's own BrokerRateLimitError | PENDING |
+| C063 | R2 s.8; P2 CHECK C.3 (1); ledger Rev 3 | L1-090 (P2 s.11.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's | PENDING |
+| C064 | R2 s.8; P2 CHECK C.3 (2); BRIEF_ASSEMBLY rule 11 | P2 ss.8, 10, 11 | E4 citation fix | "ledger Lnnn" (Revision 1 lines) -> item IDs or ledger sections | PENDING |
+| C065 | R2 s.8; P2 CHECK C.3 (3) | R-49 (P2 s.11.3) | E4 text restored | owner text: the ledger's parenthesis restored in place of "(…)" | PENDING |
+| C066 | R2 s.8; ledger Rev 3 (1) | P2 s.2 intro (FH-11) | E4 range | TgtOnlyResult LIM L112-128 as Revision 3 gives it | PENDING |
+| C067 | P3 CHECK A; R4 s.2 | P3-S007 | CORRECTED (minor) | manifest L63 is a file list | PENDING |
+| C068 | P3 CHECK A; R4 s.2 | P3-S008 | CORRECTED (minor) | manifest L78 is a file list | PENDING |
+| C069 | P3 CHECK A; R4 s.2 | P3-S014 | CORRECTED (line) | OP comment at L2221 | PENDING |
+| C070 | P3 CHECK A; R4 s.2 | P3-S016 | CORRECTED (minor) | the INFO text carries initial_sl, not qty | PENDING |
+| C071 | P3 CHECK A; R4 s.2 | P3-S032 | CORRECTED (minor) + E4 | float arithmetic and int() truncation; SL in [best - step x entry, best]; R4: same point as P3-M02 (cross-reference) | PENDING |
+| C072 | P3 CHECK A; R4 s.2 | P3-S034 | CORRECTED (minor) | the "reconnect recompute that found no candles" case cannot occur | PENDING |
+| C073 | P3 CHECK A; R4 s.2 | P3-S036 | CORRECTED (minor) | second post-rounding test is direction == "SHORT" | PENDING |
+| C074 | P3 CHECK A; R4 s.2 | P3-S046 | CORRECTED | gap minutes are in the history as synthetic flat candles | PENDING |
+| C075 | P3 CHECK A; R4 s.2 | P3-S076 | CORRECTED | NOT NULL columns; the NULL case needs a row the schema does not allow | PENDING |
+| C076 | P3 CHECK A; R4 s.2 | P3-S113 | CORRECTED (interpretation) | OP4 right about the call chain (OP L996 -> OM L208); import unused | PENDING |
+| C077 | P3 CHECK B; R4 s.2 | P3-M01 | MISSED adopted | shutdown and start-up windows leave smart_tgt_state rows | PENDING |
+| C078 | P3 CHECK B; R4 s.2 | P3-M02 | MISSED adopted | float step count one short (same point as P3-S032) | PENDING |
+| C079 | P3 CHECK B; R4 s.2 | P3-M03 | MISSED adopted | check8 as the stored trail's next reader (A12 pointer) | PENDING |
+| C080 | P3 CHECK B; R4 s.2 | P3-M04 | MISSED adopted | _enabled read unlocked | PENDING |
+| C081 | P3 CHECK B; R4 s.2 | P3-M05 | MISSED adopted | on_reconnect runs before the feed's gap check | PENDING |
+| C082 | R4 s.2; P3 CHECK C (i) | L1-004 answer (P3 s.10.2) | E4 rewording | "none of them is a registration condition" -> "none selects which trades register" | PENDING |
+| C083 | R4 s.2; P3 CHECK C (iv) | L1-026, L1-031 answers (P3 s.10.2) | E4 (answers follow corrections) | P3-M01 added to both answers' statements | PENDING |
+| C084 | R4 s.2; P3 CHECK C (ii), (iii) | L1-009, L1-059, L1-060 answers | E4 (answers follow corrections) | no text change; the corrected P3-S113, P3-S046, P3-S034 govern; dispositions say so (EV-HO) | PENDING |
+| C085 | R4 s.5 (H-2) | P3-S018 | E4-added correction | cites P3-S025 (not P3-S026) for the failed-DELETE case | PENDING |
+| C086 | R4 s.2 | P3 open point 1 (s.12.3) | E4 | the unqualified "is sent" is governed by BC-01 | PENDING |
+| C087 | BCR s.1; R4 s.4 | P3-S033 | BC-01 | the binding text, character for character | PENDING |
+| C088 | P4 CHECK A; R4 s.3 | P4-S127 | CORRECTED | PARTIAL -> PARTIAL published on every PARTIAL poll | PENDING |
+| C089 | P4 CHECK A; R4 s.3 | P4-S150 | CORRECTED | breakeven L387-412 near-miss, not unrelated; KS M-C8 guard | PENDING |
+| C090 | P4 CHECK A; R4 s.3 | P4-S159 | CORRECTED | SEM L452 | PENDING |
+| C091 | P4 CHECK A; R4 s.3 | P4-S168 | CORRECTED | SEM L452 | PENDING |
+| C092 | P4 CHECK A; R4 s.3 | P4-S181 | CORRECTED | a NaN close does not stop the trail | PENDING |
+| C093 | P4 CHECK A; R4 s.3 | P4-S188 | CORRECTED | AP-41's span KS L956-1017 | PENDING |
+| C094 | P4 CHECK B; R4 s.3 | P4-M01 | MISSED adopted | the leg stays watched after the dispatch error | PENDING |
+| C095 | P4 CHECK B; R4 s.3 | P4-M02 | MISSED adopted | the kill switch's guarded CANCELLED write (M-C8) | PENDING |
+| C096 | P4 CHECK B; R4 s.3 | P4-M03 | MISSED adopted | OP.place's SL and TGT fill-map writers (FH-38) | PENDING |
+| C097 | R4 s.3 (P4-M03; H-3 revised) | P4-S077 | E4-added pointer | pointer to the FH-38 sites (OP L1624-1631, L1653-1656) | PENDING |
+| C098 | R4 s.3 (open point 9) | P4-S090 | E4-added correction | grep list adds OP L2672 and L3959 comment sites | PENDING |
+| C099 | R4 s.5 (H-4) | P4-S026 | E4 format fix | "models.py" with its directory | PENDING |
+| C100 | R4 s.5 (H-4) | P4-S174 | E4 format fix | "zone_cache.py" with its directory | PENDING |
+| C101 | R4 s.5 (H-4) | P4 draft line 441 | E4 format fix | broken path "broker/" + "rate_limiter.py" joined | PENDING |
+| C102 | R4 s.3 | P4-S087 | E4 addition (no text change) | Claude takes no position; A04's records checked; candidate point for the AUDIT | PENDING |
+| C103 | BCR s.2; R4 s.4 | P4-S145 | BC-02 | the binding text, character for character | PENDING |
+| C104 | P5 CHECK A; R6 s.2 | P5-S007 | CORRECTED | main.py L3880 runs the first reconcile_once | PENDING |
+| C105 | P5 CHECK A; R6 s.2 | P5-S010 | CORRECTED | further readers of the switches | PENDING |
+| C106 | P5 CHECK A; R6 s.2 | P5-S013 | CORRECTED | intent-source citations | PENDING |
+| C107 | P5 CHECK A; R6 s.2 | P5-S014 | CORRECTED | the call is conditional (qty_filled <= 0 return; FH-36 calls before the try) | PENDING |
+| C108 | P5 CHECK A; R6 s.2 (H5-2) | P5-S017 | CORRECTED + E4 precision | NaN tick falls back without a raise; precision: an infinite tick makes round_to_tick raise decimal.InvalidOperation at CG L115 before any broker call | PENDING |
+| C109 | P5 CHECK A; R6 s.2 | P5-S027 | CORRECTED + E4 precision | more exceptions before the broker call; precision: int(qty) raises OverflowError (not ValueError) for an infinite quantity | PENDING |
+| C110 | P5 CHECK A; R6 s.2 | P5-S035 | CORRECTED | grep report completed | PENDING |
+| C111 | P5 CHECK A; R6 s.2 (H5-3) | P5-S039 | CORRECTED | "never diverts" too strong (G5b SL row) | PENDING |
+| C112 | P5 CHECK A; R6 s.2 | P5-S060 | CORRECTED | the ladder's outcomes for empty broker answers | PENDING |
+| C113 | P5 CHECK A; R6 s.2 | P5-S079 | CORRECTED | the try covers only CGM L267-275 | PENDING |
+| C114 | P5 CHECK A; R6 s.2 | P5-S095 | CORRECTED | start-up order (main.py L3880) | PENDING |
+| C115 | P5 CHECK A; R6 s.2 | P5-S096 | CORRECTED | grep report completed | PENDING |
+| C116 | P5 CHECK A; R6 s.2 | P5-S098 | CORRECTED | first adoption prepass at main.py L3880 | PENDING |
+| C117 | P5 CHECK A; R6 s.2 | P5-S105 | CORRECTED + E4 removal | (b), (c), (e) corrected; the two paper-mode sentences of the check not carried | PENDING |
+| C118 | P5 CHECK A; R6 s.2 | P5-S107 | CORRECTED (UPHELD IN PART) + E4 removal | "in Live" added to the first clause; the paper list not carried; notifier detail added | PENDING |
+| C119 | P5 CHECK A; R6 s.2 | P5-S110 | CORRECTED | persist failure: later modify branch can bind the GTT | PENDING |
+| C120 | P5 CHECK A; R6 s.2 | P5-S118 | CORRECTED | AP-01, AP-30 (CG L9-12 not a gate); AP-26 line | PENDING |
+| C121 | P5 CHECK A; R6 s.2 (H5-3) | P5-S121 | CORRECTED | the diversion is taken when another writer puts an SL row | PENDING |
+| C122 | P5 CHECK A; R6 s.2 (H5-3) | P5-S123 | CORRECTED | the persist-failure case is met by P5 code | PENDING |
+| C123 | P5 CHECK B; R6 s.2 | P5-M01 | MISSED adopted | selection-gate readers | PENDING |
+| C124 | P5 CHECK B; R6 s.2 | P5-M02 | MISSED adopted | fill-path guards before FEE | PENDING |
+| C125 | P5 CHECK B; R6 s.2 | P5-M03 | MISSED adopted + E4 precision | unguarded payload reads; precision on the sweep order (sweep after the ladder; what is lost) | PENDING |
+| C126 | P5 CHECK B; R6 s.2 | P5-M04 | MISSED adopted | synchronous start-up reconcile | PENDING |
+| C127 | P5 CHECK B; R6 s.2 | P5-M05 | MISSED adopted | more callers and the shutdown path | PENDING |
+| C128 | R6 s.2 (citation fix) | P5-S105, P5-M05 | E4 citation fix | the check's "OM" for monitor lines means broker/order_monitor.py | PENDING |
+| C129 | P5 CHECK C; R6 s.2 | L1-046 answer (P5 s.12.1) | CORRECTED answer | unexpected shapes raise outside the try (P5-M03) | PENDING |
+| C130 | P5 CHECK C; R6 s.2 | L1-016, L1-034, L1-088, R-19, R-10 | E4 (precision notes accepted) | carried in the dispositions (EV-HO) | PENDING |
+| C131 | R6 s.4 (H5-4) | P5-S091 | E4-added correction | scripts/backfill_closure_source_w8.py is "A12's" | PENDING |
+| C132 | P6 CHECK A; R6 s.3 | P6-S042 | CORRECTED | fetch_all SS L576-586 | PENDING |
+| C133 | P6 CHECK A; R6 s.3 | P6-S048 | CORRECTED | _parse_ts can raise (OverflowError) | PENDING |
+| C134 | P6 CHECK A; R6 s.3 | P6-S051 | CORRECTED | set_mode grep; "in Live bid and ask 0.0" INTERPRETATION | PENDING |
+| C135 | P6 CHECK A; R6 s.3 | P6-S053 | CORRECTED | inning 3's entry is always a tick LTP | PENDING |
+| C136 | P6 CHECK A; R6 s.3 | P6-S078 | CORRECTED | eod_squareoff try L513, publish L514-525, except L526-527 | PENDING |
+| C137 | P6 CHECK A; R6 s.3 | P6-S087 | CORRECTED | names also in comments and display text | PENDING |
+| C138 | P6 CHECK A; P6 CHECK D 7; R6 s.3 | P6-S093 | CORRECTED | KNOWN DEFECT test: (a) fails as well as (c) | PENDING |
+| C139 | P6 CHECK A; R6 s.3 | P6-S102 | CORRECTED | a raise on the no-row recovery route ends start-up | PENDING |
+| C140 | P6 CHECK A; R6 s.3 | P6-S104 | CORRECTED | only main.py L3880 runs before the monitor starts | PENDING |
+| C141 | P6 CHECK A; R6 s.3 | P6-S122 | CORRECTED + E4 precision | submit can raise outside process exit; precision: a submit made before a worker has been started | PENDING |
+| C142 | P6 CHECK A; R6 s.3 | P6-S123 | CORRECTED | except L526-527 | PENDING |
+| C143 | P6 CHECK A; R6 s.3 | P6-S139 | CORRECTED | AP-28 "may be lost at a stop (P6-S103)" | PENDING |
+| C144 | P6 CHECK B; R6 s.3 | P6-M01 | MISSED adopted | bus and live_feed stored, never read | PENDING |
+| C145 | P6 CHECK B; R6 s.3 | P6-M02 | MISSED adopted | recorder has no duplicate check | PENDING |
+| C146 | P6 CHECK B; R6 s.3 | P6-M03 | MISSED adopted + E4 line fix | synchronous handlers delay their publishers; BEGIN IMMEDIATE is SS L531 | PENDING |
+| C147 | R6 s.4 (H5-1) | P6-S142 | E4-added correction | pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and A03 (backup_restore_drill.py) | PENDING |
+| C148 | R6 s.5 | P6 abbreviations (EV-P6 s.0) | E4 fix | MON = broker/order_monitor.py | PENDING |
+| C149 | R6 s.3 | L1-019, L1-025 answers (P6 s.11) | E4 (answers follow corrections) | follow P6-S102 and P6-S093 | PENDING |
+| C150 | P7 CHECK A; R8 s.2 | P7-S009 | CORRECTED (table) | row 1: close_trade on the order-monitor thread only | PENDING |
+| C151 | P7 CHECK A; R8 s.2 | P7-S010 | CORRECTED | OM record_entry_fill omitted | PENDING |
+| C152 | P7 CHECK A; R8 s.2 | P7-S012 | CORRECTED (table) | row 5 line fix OP L2494-2502 | PENDING |
+| C153 | P7 CHECK A; R8 s.2 | P7-S013 | CORRECTED | SS L1718 selects needs_tgt_retry; "no decision reader" | PENDING |
+| C154 | P7 CHECK A; R8 s.2 | P7-S014 | CORRECTED (table) | row 3 OM L324 | PENDING |
+| C155 | P7 CHECK A; R8 s.2, s.5 (P-5) | P7-S015 | CORRECTED + E4 precision | SS L1125 paper-only (one line, not traced); ORC L3095, L3339 inserts | PENDING |
+| C156 | P7 CHECK A; R8 s.2 | P7-S023 | CORRECTED | store read before the order (OP L3879 -> L3835-3840) | PENDING |
+| C157 | P7 CHECK A; R8 s.2 | P7-S024 | CORRECTED (table) | rows 3 and 7 | PENDING |
+| C158 | P7 CHECK A; R8 s.2 | P7-S029 | CORRECTED | EXITING with no order when flat (OP L3889-3895) | PENDING |
+| C159 | P7 CHECK A; R8 s.2 | P7-S035 | CORRECTED | tags OP L2906, L3584; L3936 | PENDING |
+| C160 | P7 CHECK A; R8 s.2 | P7-S037 | CORRECTED | schema L158-161; ORC L494-496 | PENDING |
+| C161 | P7 CHECK A; R8 s.2 | P7-S038 | CORRECTED | SR async handlers; start-up on main | PENDING |
+| C162 | P7 CHECK A; R8 s.2 | P7-S043 | CORRECTED | KNOWN DEFECT reasons for two rows | PENDING |
+| C163 | P7 CHECK A; R8 s.2 | P7-S044 | CORRECTED (table) | rows 4, 6 and 8 (G5b guards; CHECK9 skip) | PENDING |
+| C164 | P7 CHECK A; R8 s.2 | P7-S047 | CORRECTED | exit retry's TGT-only call needs no flag | PENDING |
+| C165 | P7 CHECK A; R8 s.2 | P7-S050 | CORRECTED | CHECK2 works on broker positions (ORC L926-937) | PENDING |
+| C166 | P7 CHECK A; R8 s.2 | P7-S051 | CORRECTED | OP _timeout_recovery_lock; CGM and CG locks | PENDING |
+| C167 | P7 CHECK A; R8 s.2 | P7-S053 | CORRECTED | KNOWN DEFECT reasons for P7-S046, P7-S047 | PENDING |
+| C168 | P7 CHECK A; R8 s.2 | P7-S054 | CORRECTED (table) | row 1 TGT recomputed (OP L2872-2879) | PENDING |
+| C169 | P7 CHECK A; R8 s.2 | P7-S055 | CORRECTED (table) | rows 1, 4, 5, 6 and 8 | PENDING |
+| C170 | P7 CHECK A; R8 s.2 | P7-S056 | CORRECTED | the TGT retry route (FEE L213-236; OP L2786-2794) | PENDING |
+| C171 | P7 CHECK A; R8 s.2 | P7-S060 | CORRECTED | (b) G5b order of checks; (c) CGM start-up correction | PENDING |
+| C172 | P7 CHECK A; R8 s.2 | P7-S061 | CORRECTED | OP L2706; CGM L558-560 | PENDING |
+| C173 | P7 CHECK A; R8 s.2 | P7-S063 | CORRECTED | reachability reason completed | PENDING |
+| C174 | P7 CHECK A; R8 s.2 | P7-S064 | CORRECTED (table) | row 4: main.py L2406, L3190 | PENDING |
+| C175 | P7 CHECK A; R8 s.2 | P7-S072 | CORRECTED (table) | rows 1 and 7 | PENDING |
+| C176 | P7 CHECK A; R8 s.2 | P7-S081 | CORRECTED | main.py L3504-3797 threads start between steps 9 and 10 | PENDING |
+| C177 | P7 CHECK A; R8 s.2 | P7-S090 | CORRECTED | LIM except BrokerError class tests; main.py L4288-4293 | PENDING |
+| C178 | P7 CHECK A; R8 s.2 | P7-S091 | CORRECTED (table) | rows 1, 4 and 7 | PENDING |
+| C179 | P7 CHECK A; P7 CHECK D 2; R8 s.2 | P7-S092 | CORRECTED | rate_limiter L190-191 capacity, L214-223 wait, L236-244 abort; ZA L622; ZA L255-256 | PENDING |
+| C180 | P7 CHECK A; R8 s.2 | P7-S094 | CORRECTED (table) | row 7 backstop (every reconcile cycle; no per-GTT try) | PENDING |
+| C181 | P7 CHECK A; P7 CHECK D 3; R8 s.2, s.5 (P-1) | P7-S101 | CORRECTED (table) + E4 precision | row 1 band gate; P-1 (NaN and +inf apart; LONG/SHORT; the adapter's NaN handling stays A04's) | PENDING |
+| C182 | P7 CHECK A; R8 s.2, s.5 (P-1) | P7-S102 | CORRECTED + E4 precision | (1) +inf per P-1; (2) OM ceiling | PENDING |
+| C183 | P7 CHECK A; R8 s.2 | P7-S106 | CORRECTED (table) | rows 3, 14 and 18 | PENDING |
+| C184 | P7 CHECK A; R8 s.2 | P7-S111 | CORRECTED | SEM L75-76 unreferenced | PENDING |
+| C185 | P7 CHECK A; R8 s.2 | P7-S112 | CORRECTED | main.py L2974, L3098 | PENDING |
+| C186 | P7 CHECK A; P7 CHECK C; R8 s.2, s.5 (P-1) | P7-S113 | CORRECTED + E4 precision | L1-085 answer; +inf per P-1 | PENDING |
+| C187 | P7 CHECK A; P7 CHECK C; R8 s.2 | P7-S114 | CORRECTED | R-08, R-06 answers | PENDING |
+| C188 | P7 CHECK A; R8 s.2 | P7-S118 | CORRECTED | points 5 and 11 | PENDING |
+| C189 | P7 CHECK B; R8 s.3, s.5 (P-3) | P7-M01 | MISSED adopted + E4 precision | the closing order "is then attempted"; labels and KNOWN DEFECT test as given (no KNOWN DEFECT) | PENDING |
+| C190 | P7 CHECK B; R8 s.3 | P7-M02 | MISSED adopted | the exit retry's SL-only result (P2 check D1); (a) fails; no KNOWN DEFECT | PENDING |
+| C191 | P7 CHECK D 1; R8 s.4, s.5 (P-2) | P7-S095 row 7 | E4 precision + addition | condition (d) FAILS; the D1 addition adopted as INTERPRETATION | PENDING |
+| C192 | R8 s.5 (P-4); P7 CHECK D 5 | P7 open points (s.15.3) | E4 label fix | "P7-S054 row 9" -> "P7-S055 row 9" (the line fix itself right) | PENDING |
+| C193 | R8A P-6 | P7-S131 | E4 (corrected at E4) | label FACT; last sentence replaced by the given text | PENDING |
+| C194 | R8A P-7 | P7-S119 | E4 (corrected at E4) | label FACT; final OPEN FOR RAMA sentence replaced by the given allocation note | PENDING |
+| C195 | R8A P-7 | P7-S120 | E4 (corrected at E4) | as C194, with the P7-S120 text | PENDING |
+| C196 | R8A P-8 | P7-S121 | E4 (corrected at E4) | allocation note (P3-SQ1) | PENDING |
+| C197 | R8A P-8 | P7-S122 | E4 (corrected at E4) | allocation note (P3-SQ2) | PENDING |
+| C198 | R8A P-8 | P7-S123 | E4 (corrected at E4) | allocation note (P3-SQ3) | PENDING |
+| C199 | R8A P-8 | P7-S124 | E4 (corrected at E4) | allocation note (P3-SQ4) | PENDING |
+| C200 | R8A P-8 | P7-S125 | E4 (corrected at E4) | allocation note (P3-SQ5) | PENDING |
+| C201 | R8A P-8 | P7-S126 | E4 (corrected at E4) | allocation note (P4 SQ-1) | PENDING |
+| C202 | R8A P-8 | P7-S127 | E4 (corrected at E4) | allocation note (P4 SQ-2) | PENDING |
+| C203 | R8A P-8 | P7-S128 | E4 (corrected at E4) | allocation note (P4 SQ-3) | PENDING |
+| C204 | P7 CHECK C; R8 s.2 | L1-085, R-08, R-06 answers (P7 s.13.2) | CORRECTED answers | follow P7-S113, P7-S114 | PENDING |
+| C205 | R4 s.6 | STUDY s.14 | E4 lead | the ORC L4088-4089 alert_watcher pointer, citing R4 s.6 and P1-S085, P3-S020, P7-S093 | PENDING |
 
 ## 2. BC table (binding record, section 4)
 
@@ -21,4 +241,3 @@ STATUS: IN PROGRESS
 ## 5. Counts
 
 STATUS: IN PROGRESS
-

@@ -742,7 +742,7 @@ STATUS: DONE (4.1 to 4.4)
   other threads (for example A12's reconciler) are not excluded by any lock. The stored SL trigger, SL limit and TGT
   price are the protocol's values, not the submitted ones: LIM keeps only the ids from the adapter's PlacedOrder
   (LIM L410, L435-436, L492, L515-521), whose `price` and `trigger_price` fields it does not read
-  (broker/zerodha_adapter.py L141-154), while the adapter snaps price and trigger to the tick after validation
+  (broker/zerodha_adapter.py L141-153), while the adapter snaps price and trigger to the tick after validation
   (broker/zerodha_adapter.py L560-569, L1409-1463; A04's). On the first placement the check can therefore detect a
   duplicate or extra non-terminal row of the same leg (for example from an earlier attempt), a price stored as NULL, a
   clamped price that does not match the band output, and a quantity difference (not expected here, since the row's
@@ -1057,8 +1057,8 @@ STATUS: DONE (8.1 to 8.4)
   route (CRITICAL, emergency exit, hard kill; P1-S036). INTERPRETATION: on P1's route that case yields no protective
   order, not a stop with a zero limit. UNKNOWN / NOT ESTABLISHED: whether such a trigger reached this code at runtime.
 - P1-S136 FACT (side and direction values): the exit side is derived from the entry side in six places with the same
-  rule, "SELL" for "BUY", else "BUY" (OP L2585, L2995, L3236, L3273; LIM L135-137; CO L61-62), so an empty or lower-case side
-  yields "BUY"; the direction used by `calc_tgt_price` treats any value other than LONG or BUY as SHORT
+  rule, "SELL" for "BUY", else "BUY" (OP L2585, L2995, L3236, L3273; LIM L135-137; CO L61-62), so an empty or
+  lower-case side yields "BUY"; the direction used by `calc_tgt_price` treats any value other than LONG or BUY as SHORT
   (price_math.py L79-82). INTERPRETATION: the code-defined sources set side to BUY or SELL and direction to LONG or
   SHORT at place() (FH-38; P1-S034), so these fall-throughs are not reached on the committed path; no check guards them.
 
@@ -1088,9 +1088,9 @@ STATUS: DONE
   (OP L4680) and a TGT spec only `if result.tgt_broker_order_id` (OP L4692), so it persists only the ENTRY row; its
   comment says "normally empty here; kept for safety" (OP L4677-4679). The range "OP L4677-L4701" of the ledger and the
   A10 sweep note is the SL and TGT blocks inside that method (OP L4677-4701), not the whole method. INTERPRETATION:
-  every protective SL or TGT order of a trade is placed by the fill-time code of sections 3 and 4 (or, for DELIVERY,
-  by P5's GTT branch), never at entry; the only stop placed at entry is the CO bracket (P1-S141). (lead: A10 P2-S060,
-  P2-S063, P2-S064, P2-S086)
+  a trade's first protective SL and TGT orders are placed by the fill-time code of sections 3 and 4 (or, for DELIVERY,
+  by P5's GTT branch), never at entry (later re-placements are P2's); the only stop placed at entry is the CO bracket
+  (P1-S141). (lead: A10 P2-S060, P2-S063, P2-S064, P2-S086)
 - P1-S141 FACT (FH-38, CO.execute's bracket; relied on in P1-S049): the CO entry order is placed with
   `order_type="SL"`, `trigger_price=sl_price` (comment "built-in SL bracket") and `variety="co"` (CO L123-133); a
   BrokerError is re-raised (CO L134-135) and an empty id raises OrderRejectedError (CO L137-142). Its later
@@ -1359,10 +1359,10 @@ STATUS: DONE (12.1 to 12.3)
 
   | Topic | Where P1's code meets it | Statements |
   |---|---|---|
-  | A01 (main.py wiring) | OrderPlacer, protocols, engine, SmartTgtManager, CncGttPlacer construction (main.py L2973-2988, L3014-3046, L3061-3088) | P1-S012, P1-S026, P1-S028, P1-S060, P1-S062, P1-S104, P1-S120 to P1-S123 |
+  | A01 (main.py wiring) | OrderPlacer, protocols, engine, SmartTgtManager, CncGttPlacer construction (main.py L2973-2988, L3014-3045, L3061-3088) | P1-S012, P1-S026, P1-S028, P1-S060, P1-S062, P1-S104, P1-S120 to P1-S123 |
   | A02 (configuration) | `capital.sl_limit_offset_pct`, `capital.emergency_exit_buffer_pct`, `smart_tgt.*`, `delivery_enabled` (definitions and validators in core/config_loader.py) | P1-S123, P1-S124 |
   | A03 (persistence) | the orders INSERT (OM L360-391), the trades UPDATEs (OM L282-287; core/state_store.py L1644-1656), the schema columns read or written (core/schema.sql L198, L238-239, L316-364), the store's `transaction()` | P1-S041, P1-S087, P1-S089, P1-S099, P1-S113, P1-S127 |
-  | A04 (adapter, monitor) | `place_order` (contract broker/zerodha_adapter.py L494-545, validation L2080-2115, tick snap L560-569 and L1383-1463), `cancel_order` (L1021-1082), `get_quote` and Quote (L209-222, L1796-1797), PlacedOrder (L141-154); the monitor's publish sites and poll loop (order_monitor L508-513, L623-631, L989-1012, L1033-1064, L1319-1349) and `track` | P1-S002, P1-S003, P1-S065, P1-S076, P1-S083, P1-S100, P1-S105, P1-S106, P1-S112, P1-S132 to P1-S134, P1-S149 |
+  | A04 (adapter, monitor) | `place_order` (contract broker/zerodha_adapter.py L494-545, validation L2090-2115, tick snap L560-569 and L1383-1463), `cancel_order` (L1021-1082), `get_quote` and Quote (L209-222, L1796-1797), PlacedOrder (L141-153); the monitor's publish sites and poll loop (order_monitor L508-513, L623-631, L989-1012, L1033-1064, L1319-1349) and `track` | P1-S002, P1-S003, P1-S065, P1-S076, P1-S083, P1-S100, P1-S105, P1-S106, P1-S112, P1-S132 to P1-S134, P1-S149 |
   | A09 (formulas, capital) | `calc_tgt_price`, `clamp_exit_into_band`, `calc_sl_limit_price`, `DEFAULT_TICK` (cited); `commit_to_used` (call only) | P1-S016, P1-S033, P1-S072 to P1-S075, P1-S081, P1-S135, P1-S138, P1-S152, P1-S153 |
   | A10 (entry side) | the handlers' call sites, place() and `_persist_entry_orders` (FH-38), `record_entry_fill`, `insert_orders_atomic` (helper cited), the cancel call at OP L4442; A10 records used as leads | P1-S004 to P1-S015, P1-S110, P1-S139 to P1-S142 |
   | A12 (reconciliation, session close) | the reconciler as the later finder of unrecorded or unprotected orders and as another writer of `needs_tgt_retry` (orders/order_reconciler.py L4461); the orders table's `reconciliation_status` | P1-S089, P1-S102, P1-S116, P1-S117, P1-S130 |

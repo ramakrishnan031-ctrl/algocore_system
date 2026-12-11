@@ -16,3 +16,4 @@
 11-Dec-2026 12:45 IST P1 writer sections 4, 5, 7 amended (A10 leads added; P1-S102 readers wording)
 11-Dec-2026 12:45 IST P1 writer section 12 done; statements P1-S160-P1-S164
 11-Dec-2026 12:46 IST P1 writer read-through sections 4 to 7 (corrections only)
+11-Dec-2026 12:50 IST P1 writer final read-through done (sections 8 to 12; three line ranges corrected in 3.x/4.4 and 12.1); draft complete; statements P1-S001-P1-S164

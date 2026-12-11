@@ -106,7 +106,7 @@
   /mnt/project-files/a11/chatgpt/, cfa0bdeb...). 17:27-17:31 IST: binding record assembly/
   A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md (be071ed7...): BC-01 P3-S033, BC-02 P4-S145 in ChatGPT's exact wording;
   N-1/N-2 not applied. NOT PASS notes section 2 marked superseded. Checks re-run (mech same; scans 0). Backup 63bba678.
-- 17:32-17:40 IST: change report finalised (round3/A11_ROUND3_CORRECTIONS_CHANGE_REPORT_FOR_CHATGPT_2026-12-11.txt):
+- 17:30-17:31 IST: change report finalised (round3/A11_ROUND3_CORRECTIONS_CHANGE_REPORT_FOR_CHATGPT_2026-12-11.txt):
   Option A recorded; placement for ChatGPT to confirm; N-1/N-2 for its view; effort xhigh as execution/method update
   (draft wording for a new DR entry at the STUDY commit; no register change now). Next: ChatGPT re-review via Rama, then
   a Round 4 go card (P3, P4 checkers, Opus 5.5 xhigh).

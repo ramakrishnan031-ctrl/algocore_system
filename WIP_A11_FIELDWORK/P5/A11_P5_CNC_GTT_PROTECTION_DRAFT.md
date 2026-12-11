@@ -745,7 +745,63 @@ STATUS: DONE
   monitor store write.
 
 ## 7. Guards and status writes in this code (from-state predicates; A4 input)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P5-S090 FACT (every gtt_state write made by A11 code, with its predicate; exclusive claim): a `git grep -i` for
+  `INSERT INTO gtt_state`, `UPDATE gtt_state` and `DELETE FROM gtt_state` over all non-test files (D-07 exclusions;
+  scripts/, ops_dashboard/ and reports/ included) finds only the five store methods at core/state_store.py L2334,
+  L2361, L2399, L2409 and L2418 (no DELETE anywhere); their non-test callers are CG and CGM only (plus A19's script,
+  section 11). In execution terms:
+
+  | Write (A03's method) | SQL predicate | A11 call sites | Value written |
+  |---|---|---|---|
+  | insert_gtt_state (SS L2314-2343) | none (INSERT; PRIMARY KEY on gtt_id) | CG L210-215, L217-221; CGM L234-240 | status 'ACTIVE', needs_review 0 |
+  | update_gtt_state_legs (SS L2345-2368) | `WHERE gtt_id = ?` | CG L203-206 | qty, four prices, updated_at |
+  | set_gtt_state_status (SS L2394-2402) | `WHERE gtt_id = ?` | CGM L555, L605 ('CLEANED'); CGM L631 (old_status 'EXPIRED' or 'TRIGGERED') | status |
+  | set_gtt_state_needs_review (SS L2404-2412) | `WHERE gtt_id = ?` | CGM L646, L661 | 1 |
+  | touch_gtt_state_verified (SS L2414-2421) | `WHERE gtt_id = ?` | CGM L511 | last_verified_at, updated_at |
+
+  None of the four UPDATEs has a from-state (status) predicate or a check of the row's current values; each runs in
+  its own transaction. The gtt_state CHECK constraint admits ACTIVE, TRIGGERED, CANCELLED, EXPIRED, REJECTED and
+  CLEANED (core/schema.sql L1229-1231; A03's DDL). (L1-025, R-27, R-31, section 12)
+- P5-S091 FACT (trades writes made on the GTT route, with predicates): OP's `_finalize_cnc_gtt` through
+  `record_exits_verification` (`WHERE trade_id = ?`, no status predicate; OM L282-287); the monitor's close gate
+  `mark_trade_closed_gtt` (`WHERE trade_id = ? AND status IN ('OPEN', 'PARTIAL')`, core/state_store.py L2429-2437) and
+  the financials `record_gtt_close_financials` (`WHERE trade_id = ? AND status = 'CLOSED' AND exit_reason LIKE 'GTT%'`,
+  core/state_store.py L2458-2467). The close gate is the only from-state predicate on the GTT route (CGM L544-613;
+  CG L98-227; OP L2530-2552). (R-32, R-33, section 12)
+- P5-S092 INTERPRETATION (what a late or repeated call can overwrite; L1-025): because the gtt_state UPDATEs match on
+  the id alone (P5-S090), (a) the finalization's CLEANED write (CGM L555, L605) overwrites whatever status the row has,
+  including a TRIGGERED or EXPIRED set by a concurrent recreate; (b) `_recreate`'s old-status write (CGM L631)
+  overwrites a CLEANED row back to EXPIRED or TRIGGERED if it runs late on a row read earlier; (c) `touch` (CGM L511)
+  stamps `last_verified_at` on a row whatever its status; (d) the placer's leg update (CG L203-206) rewrites the qty and
+  prices of a row whatever its status when the hot cache still names that gtt_id (for example after the monitor marked
+  it EXPIRED or TRIGGERED in another thread but before its `forget` ran) and then does not insert, because a row was
+  affected (CG L207). Each case needs two paths to act on the same row in an interleaving; which interleavings the
+  threads of section 10 allow is P7's consolidation. The close gate (P5-S091) is the one guard against a double
+  capital release by this path: a second finalization reaches the "dup" branch (P5-S063).
+- P5-S093 FACT (the needs_review latch; L1-024): the latch is set to 1 only at CGM L646 (failed recreate) and CGM L661
+  (quantity mismatch), and set to 0 only by the INSERT (core/state_store.py L2338); `git grep` of
+  `set_gtt_state_needs_review` and of `needs_review` over all non-test files finds no call with 0 and no other UPDATE
+  of the column; its readers are CGM L495 (the stand-down rung) and the dashboard's read-only query
+  (ops_dashboard/backend/readers/db_reader.py L972; A15's, pointer). No A11 path clears it; the store's docstring
+  "latch (1) / clear (0)" (core/state_store.py L2405) and CGM's comment "until the operator clears it" (CGM L493-494)
+  are intent text. (L1-024, section 12)
+- P5-S094 FACT (the code-defined states on this route, for P7's A4; no model invented): gtt_state.status values written
+  by A11: ACTIVE (insert), TRIGGERED (re-protect's old row), EXPIRED (recreate's old row), CLEANED (finalization,
+  either branch) (P5-S090); CANCELLED and REJECTED are admitted by the DDL and written by no A11 code (P5-S059).
+  gtt_state.needs_review: 0 at insert, 1 on a failed recreate or a mismatch, never back to 0 (P5-S093). trades on this
+  route: OPEN or PARTIAL (left by the fill path) with `exits_verified = 1` (P5-S040), then CLOSED with exit_reason
+  "GTT_EXIT" and financials (P5-S063, P5-S068). In memory: the placer's trade-to-gtt map (P5-S030), the pre-open queue
+  (P5-S076) and the monitor's two warn-once sets (P5-S006, P5-S082).
+- P5-S095 FACT and INTERPRETATION (guards between paths acting on one trade's GTT; F24, H30): FACT: the placer's lock
+  covers the cache read and write only (P5-S031); the monitor's lock covers the pre-open queue only (CGM L669-673,
+  L678-680); the reconciler's non-blocking lock wraps `reconcile_once` (ORC L640-656), so it covers the adoption
+  prepass (ORC L833) but not the monitor's own pass, which the poll loop calls after `reconcile_once` returns
+  (ORC L666-667) and start-up calls before the first `reconcile_once` (ORC L435-442); no lock is shared by the fill
+  path, the exit retry and the monitor (CG L85; CGM L105; ORC L640). The status predicates are those of P5-S090 and
+  P5-S091. INTERPRETATION: the only cross-path guards are the trades close gate and, after the fact, the M2 detector
+  of two ACTIVE rows (P5-S061), which stops nothing but raises the soft kill. P7 consolidates the races (D16, E20).
 
 ## 8. Tracking and restart (A3, H31, P5 side)
 STATUS: IN PROGRESS

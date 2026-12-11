@@ -893,7 +893,77 @@ only). P1's calls and A10's entry-side call are pointers (P2-S169).
   OP: eight call lines, the four of P2-S162 included). Those calls are not studied here.
 
 ## 7. Duplicate-action and ordering guards inside P2's code (E20)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S170 to P2-S178. This section brings together the guards proved in sections 1
+to 6, and adds the facts needed to show which are absent. Cross-path races with other parts and topics are P7's (E20
+consolidation); here only P2's code is read.
+
+### 7.1 Where P2's code runs
+- P2-S170 [FACT] P2's code runs on: the TGT-retry manager's daemon thread (TRM L102-120, L129-138; P2-S005 to P2-S007),
+  which calls retry_tgt_for_trade at TRM L313; the live feed's single consumer thread, which runs
+  _on_ltp_tick_for_retry and, after the map lock is released, _retry_limit_triple_exits for each collected entry (OP
+  L3441-3489; P2-S094), and with it the TGT-only call at OP L3541, the emergency exit at L3622 and L3643, the cancels
+  at L3698 and the hard-kill calls; and the thread that runs P1's _place_limit_triple_exits, for the emergency exit at OP
+  L2940 (P1's subject; pointer).
+
+### 7.2 Guards present
+- P2-S171 [FACT] The guards in P2's code, with their scope:
+  (a) TRM: one cycle at a time per manager (_cycle_lock taken without blocking, P2-S010), and candidates handled one by
+      one in that cycle (TRM L301-322); the kill-switch skip (P2-S011) and the market-hours window (P2-S014 to P2-S017).
+  (b) retry_tgt_for_trade: status OPEN or PARTIAL and qty_filled > 0 (P2-S049 (1) and (2)); an SL row standing
+      (P2-S050); no live TGT row (P2-S051). All are reads of the local database; no lock is held from these reads to the
+      insert of the new TGT row (P2-S052).
+  (c) Exit retry: each queued entry is removed from the map under _pending_exit_retry_lock before it runs, so one queued
+      entry starts one retry (OP L3444-3486); the 180 s stale drop (P2-S099); status OPEN or PARTIAL (P2-S100); an SL row
+      standing sends the trade to the TGT-only call instead of a second SL (P2-S101; the H-3 comment, OP L3532-3535).
+  (d) Emergency exit: the broker positions read sets side and qty and skips the order on a confirmed flat (P2-S137 to
+      P2-S142); the resting SL/TGT cancels are sent first (P2-S133); after acceptance the trade is marked EXITING, which
+      takes it out of A13's flatten set (P2-S153, P2-S122).
+
+### 7.3 Guards absent, and what that leaves open
+- P2-S172 [FACT] Absent from P2's code (read in full at the lines cited): a lock or in-flight marker shared by the two
+  callers of retry_tgt_for_trade, which run on different threads (TRM L313; OP L3541; P2-S052); a lock or marker held
+  from the exit retry's SL check to its placement (OP L3536-3586); an in-flight marker or per-trade lock in the emergency
+  exit, whose EXITING write follows the order (P2-S136, P2-S130); a kill-switch check outside TRM (P2-S125); a check of the
+  cancels' outcome before the emergency order (P2-S133, P2-S162); a lock around the tick-callback registration's
+  check-then-set (P2-S090). _add_to_exit_retry writes nothing to the store (OP L3361-3429), so the queue is not visible to
+  any database reader.
+- P2-S173 [INTERPRETATION] (E20, duplicate TGT) needs_tgt_retry is set at OP L2620 (P1) and by the reconciler's recovery
+  adoption (ORC L4458-4463, A12), and the H-3 comment names a recovery SL placed while an exit retry waits (OP
+  L3532-3535); so one trade can be reachable by both callers of retry_tgt_for_trade. Two concurrent calls for one trade can
+  both pass the TGT guard, a read of the orders table (OP L2698-2700), before either inserts its TGT row (L2769), because
+  the quote read and the placement lie between them (P2-S059, P2-S063); each would then place a TGT. Whether the two
+  threads ever overlapped on one trade is UNKNOWN / NOT ESTABLISHED.
+- P2-S174 [INTERPRETATION] (E20, duplicate SL) The exit retry's SL check reads only the orders table (P2-S101, P2-S050). An
+  SL that is live at the broker with no orders row (for example one that a failed cancel left, P2-S167, or one accepted
+  before P1's placement raised, P1's subject) is not seen, and the retry places a new SL and TGT. Whether this happened is
+  UNKNOWN / NOT ESTABLISHED.
+- P2-S175 [INTERPRETATION] (E20, emergency exit and other flatten paths) Between the emergency exit's positions read (OP
+  L3886) and its EXITING write (L3960), A13's flatten (OPEN, PARTIAL and PENDING_FILL trades, KS L93) or any other flatten
+  path for the same symbol can read the same broker position and place its own exit. Each reverse-aware read is a
+  point-in-time read, so two paths that both read before either order fills can both exit the same quantity; the helper
+  module's docstring describes that case (position_helpers L4-7). On P2's own paths the hard kill is fired after the
+  emergency exit returns (P2-S123), so P2's emergency order precedes the kill it fires; other paths and other trades are
+  not ordered with it. Runtime: UNKNOWN / NOT ESTABLISHED; P7 consolidates.
+
+### 7.4 Order of broker action and local record
+- P2-S176 [FACT] In each P2 path the broker action comes before the local record: TGT-only chain, placement (OP L2736),
+  then the orders row (L2769), then the fill-map entry and track (L2784-2804), then the manager's flag write (TRM L330);
+  exit retry, placement (OP L3574-3586), then two orders rows (L3690-3691), then fill-map entries and tracks (L3705-3756),
+  then the verify call (L3763); emergency exit, cancels, positions read, order, EXITING, orders row, fill-map entry,
+  track, alert (P2-S135). A failure or a stop between the two leaves a broker order with no local row (P2-S070, P2-S110,
+  P2-S154, P2-S165).
+
+### 7.5 Restart
+- P2-S177 [FACT] What survives a restart: the TGT-retry state is in the trades table (needs_tgt_retry, tgt_retry_count,
+  tgt_last_retry_at; P2-S024, P2-S026), and the manager reads it again on its next cycle (P2-S021). The exit-retry map and
+  _ltp_callback_registered are instance attributes only (OP L650-653; P2-S078) and are lost, with no database record of
+  the queued trades (P2-S172). The emergency exit keeps no in-flight state, and its orders row follows the EXITING write
+  (P2-S135). The fill map's rebuild at boot is FH-37 (P7; pointer).
+- P2-S178 [INTERPRETATION] A restart while a trade is queued for exit retry leaves it with no SL, no TGT and no retry
+  pending in P2's code; whatever recovers it after the restart (for example the reconciler's recovery adoption, ORC
+  L4406 onward) is A12's subject (pointer). A stop after the emergency order is accepted and before its orders row is
+  written leaves a broker order with no local row; finding it is A12's subject (pointer). Runtime: UNKNOWN / NOT
+  ESTABLISHED.
 
 ## 8. FH-35 as used, and the configuration keys read (H29)
 STATUS: IN PROGRESS

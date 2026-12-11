@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S201)
+STATUS: DONE (P2-S001 to P2-S210, every statement has a verdict)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -216,6 +216,16 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S198 | CONFIRMED | OP L2683-2685, L3560; position_helpers L41, L63; OP L3889; ZA L2097-2100. |
 | P2-S199 | CONFIRMED | OP L4057-4058, L3903-3906; price_math L48-57. |
 | P2-S200 | CONFIRMED | INTERPRETATION is the right label (language rules); occurrence UNKNOWN / NOT ESTABLISHED. |
+| P2-S201 | CONFIRMED | OP L236 (import), L3394, L3510-3520; core/time_authority.py L58-59, L94-99. |
+| P2-S202 | CONFIRMED | LIM L560; OP L2715, L2720, L3565, L3570. |
+| P2-S203 | CORRECTED | Wrong line, as at P2-S060: orders/price_math.py L321 is a blank docstring line; clamp_exit_into_band (def L284) states the direction contract at L326 ("LONG"/"SHORT" (or "BUY"/"SELL")) and applies _is_long(direction) at L333. The rest is right: price_math L100-116, L79-81; OP L4153-4178, L571; LIM L564-577. Label FACT unchanged. |
+| P2-S204 | CONFIRMED | OP L2706-2734, L3559-3586. |
+| P2-S205 | CONFIRMED | core/exceptions.py L158, L243, L261, L284. Precision: on the exit retry a BrokerError on the TGT leg (a 429 included) is caught inside LIM (L475-490) and becomes the SL-only result of P2-S113 to P2-S115, not an exception at OP L3587; the limiter's own BrokerRateLimitError is P2-M05. |
+| P2-S206 | CONFIRMED | UNKNOWN / NOT ESTABLISHED is the right label; each item points to the statement where it arises. |
+| P2-S207 | CONFIRMED | HISTORICAL; OP L3870-3872, L151-155 (quoted words L152-155), L3758-3762. |
+| P2-S208 | CORRECTED | Point 18 repeats the over-general reading corrected at P2-S141: only a non-dict payload, a missing or empty "net" list and rows lacking a quantity or the matching tradingsymbol read as flat; other malformed payloads raise at ZA L1277-1288 and give the fallback. Point 12 carries P2-S114's label (its TypeError step is INTERPRETATION). The other 27 points match their statements and lines. Label FACT (an index) unchanged. |
+| P2-S209 | CORRECTED | (j): FEE's DELIVERY gate is FEE L151-177 with its comment L146-150 (ledger Revision 2, FH-08), not L150-175. The rest is right: main.py L3143-3155, L3014-3045, L3061-3088, L2250, L3977, L4080, L4252-4277; SS L506-541, L1468-1508, L1639-1770; core/schema.sql L291-300; OM L289-391; the ZA ranges in (d); R-10 is A04 RD-05, allocated to P4 (ledger L1171; part plan L404); data/live_feed.py L211-244, L593-618; core/instrument_cache.py L223-236, L278-285; OP L1076-1077, L4436-4446; ORC L1500, L4406-4470; KS L93, L510-526, L690-754. |
+| P2-S210 | CONFIRMED | SS L1658-1685; OP L3817-3829, L2769, L3690-3691, L3965-3975, L2784-2804, L3705-3756, L3976-3995, L3386-3395. Precision for P7's map: P2's calls also reach trades.exits_verified and exits_verify_detail through _finalize_cnc_gtt (OP L3653 -> L2546-2553) and _verify_exits_placed (OP L3763; docstring L4225-4229), whose bodies are P5's and P1's (OM L272-284). |
 
 ## B. MISSED items
 

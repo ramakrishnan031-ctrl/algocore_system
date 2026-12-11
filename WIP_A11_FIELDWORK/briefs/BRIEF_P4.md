@@ -26,8 +26,9 @@ items by their IDs (L1-nnn, L2-nn, FH-nn, R-nn), never by ledger line numbers. R
 2. The exit side of A10's handlers (A10-owned code, studied for its exit legs only): FH-02 the fill dispatcher's split
    of non-ENTRY legs to _handle_exit_fill (OP L1767-L1786); FH-03 the exit-leg branches: a partially terminated
    SL/TGT/EOD leg logged and skipped (OP L1817-L1829) and a CANCELLED/REJECTED/FAILED/EXPIRED exit leg logged and
-   skipped (OP L1948-L1959; docstring OP L1931-L1933); FH-04 OM._on_order_status_changed (OM L148-L171) as it applies
-   to exit-leg order rows (cited; A10 studied the entry side).
+   skipped (OP L1948-L1959; docstring OP L1931-L1933); FH-04 OM._on_order_status_changed (OM L148-L171), studied for
+   exit-leg order rows only (A10 studied it for the entry lifecycle). D-52 D1 places FH-03 and FH-04 in A11's study
+   for their exit-leg branches; where ledger Revision 2 marks FH-04 "P4 (cited)", D-52 D1 governs.
 3. The exit fill and the trade close: FH-30 OP._handle_exit_fill L2275-L2528; FH-31 OP._format_exit_alert L2243-L2273;
    FH-32 OP._cancel_oco_siblings L4468-L4566 with OP._resolve_adapter L4568-L4574 at its call L4501; FH-33
    OM.close_trade L508-L707 (its only non-test caller OP L2370). Record: the event and the thread that deliver an

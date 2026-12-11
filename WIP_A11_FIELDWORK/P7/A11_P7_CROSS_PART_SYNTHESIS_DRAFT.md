@@ -411,7 +411,7 @@ files. Every row below is a pointer at the point of handoff; what A12 decides th
   | 6 | G5b crash-recovery SL (ORC L1000-1005 -> L3159-3407): for an OPEN/PARTIAL non-delivery trade with no non-terminal SL row (SS L1750-1770); price from `trades.sl_initial` (ORC L3186); skips on an existing SL row (ORC L3200-3210), a fill younger than 10 s (ORC L174, L3224-3231), a live SL at the broker or in OP's fill map (ORC L3238-3243 -> L3425-3466; fill-map fallback under OP's `_fill_map_lock`, ORC L3447-3464), a flat broker position (ORC L3247-3255) or no LTP (ORC L3281-3285); places (ORC L3328) and inserts the SL row (ORC L3339-3342) | orders SL rows; OP's `_fill_map` (read only); `trades.sl_initial` | order_reconciler_poll; main at start | the G5b SL is not tracked by the order monitor and not put in OP's fill map (ORC holds no `order_monitor` or `track(`: git grep of ORC) | FACT; INTERPRETATION in P7-S046 |
   | 7 | Duplicate-exit invariant (ORC L1011-1016 -> L3472-3620): for each OPEN/PARTIAL non-delivery trade, SL (not for a CO trade) and TGT rows outside CANCELLED, COMPLETE, REJECTED, FAILED, EXPIRED (ORC L3470, L3517-3521); keeps the earliest-placed, cancels the others at the broker and writes CANCELLED locally (ORC L3536-3555); re-places an SL through G5b if none remains (ORC L3560-3584) | SL/TGT orders rows written by LIM, the TGT retry (OP L2769) and the exit retry (OP L3691) | order_reconciler_poll; main at start | a second TGT or SL from the races of P7-S024 rows 3 and 5 is cancelled by A12 within a cycle when both rows are live | FACT; INTERPRETATION for the effect |
   | 8 | CHECK9 missing exits (ORC L984-997 -> L2774-2962): SL row whose broker id is not in the open-order list, no completed SL/TGT/EOD row, trade still OPEN/PARTIAL (ORC L2802-2852); after a naked confirmation (ORC L2860) a soft kill and, unless an EOD MARKET row is PENDING/SUBMITTED/OPEN (ORC L2884-2892), an emergency close (ORC L2915) | orders rows of A11's legs; the EOD leg of OP's emergency exit | order_reconciler_poll; main at start | OP's emergency exit stores its leg with `order_type` LIMIT whenever an LTP is positive (OP L3903-3910, insert L3965-3975), so the guard counts it only on its MARKET fallback (map: P3-S081 for SBM's MARKET row, unreached) | FACT; INTERPRETATION in P7-S048 |
-  | 9 | CHECK8 CO SL drift (ORC L1032-1047 -> L4081-4168): reads `smart_tgt_state` (ORC L4104; SS L2304) and the broker open orders (ORC L4107), alert only | STM's table | order_reconciler_poll; main at start | returns at once when the table is empty (ORC L4105-4106); rows exist only from an earlier configuration (P7-S006 row 12) | FACT |
+  | 9 | CHECK8 CO SL drift (ORC L1032-1047 -> L4081-4168): reads `smart_tgt_state` (ORC L4104; SS L2304) and the broker open orders (ORC L4108), alert only | STM's table | order_reconciler_poll; main at start | returns at once when the table is empty (ORC L4105-4106); rows exist only from an earlier configuration (P7-S006 row 12) | FACT |
   | 10 | In-flight entry recovery, adopt (ORC L844-845 -> L4406-4481): `adopt_recovery_trade_to_open` (ORC L4436; SS L1534-1581, predicate L1577), then `mark_needs_tgt_retry` (ORC L4461; SS L1639-1656) | trades flags read by TRM (SS L1687-1699) | order_reconciler_poll; main at start | A11's TRM receives the trade; the SL is to come from G5b in the same cycle (comment ORC L4458-4459) | FACT; INTERPRETATION in P7-S049 |
   | 11 | EOD square-off (`_fire`, eod L326-570; thread "eod_squareoff_poll", eod L308, started from main.py L4094-4100; also `fire_now` from the daily-loss callback, main.py L796-799): cancels SL/TGT rows of OPEN/PARTIAL MIS/CO trades (eod L407, L947-1025; SS L1135-1168, leg filter L1164) with a local CANCELLED write (eod L997); exits OPEN/PARTIAL MIS/CO trades with qty > 0 (eod L1027-1426; SS L1207-1250) by an order tagged "EOD_SQUAREOFF" (eod L1300-1308), tracked by the order monitor with leg EOD (eod L1312-1322) and recorded as an 'EOD' row (eod L1331-1349); runs the stale-order sweep (eod L442-444) | SL/TGT rows; trades selected by status | eod_squareoff_poll (or the daily-loss caller's thread) | DELIVERY is not touched (eod L23-24); EXITING trades are not selected; eod writes no OP fill-map entry (OP comment L403-404; grep of eod_squareoff.py for `_fill_map`: none) | FACT; INTERPRETATION in P7-S046 |
   | 12 | MIS auto-square-off (built main.py L3359-3379, started L3380; thread "mis_autosquareoff_poll", mis_autosquareoff.py L410-411): per symbol, cancels SL/TGT legs of OPEN/PARTIAL MIS trades (mis_autosquareoff.py L815, L825-839; SS L1170-1201) at the broker only, places the exit (L869), and on a failed cancel re-places the SL leg (`_restore_protection`, L917; place L1035) | SL/TGT rows (read) | mis_autosquareoff_poll | it writes no orders or trades row and tracks nothing (grep of mis_autosquareoff.py for `track(`, `insert_order`, `transaction()`, `order_monitor`: none); the cancelled legs' rows change when the order monitor reports the cancel | FACT |
@@ -979,7 +979,7 @@ script (index L282).
   | 2 | A02 (L66) | out: configuration keys and loader validation | the readers of P7-S064; core/config_loader.py L374-379 bounds the emergency buffer | config/system_config.yaml; config/strategies/; core/config_loader.py | P7-S064 to P7-S071 | FACT |
   | 3 | A03 (L75) | out: every durable A11 state (trades and orders rows, gtt_state, smart_tgt_state, the slippage and market-context tables) through store methods; in: the restore drill lists `smart_tgt_state` (scripts/backup_restore_drill.py L57, index L290) | sections 2, 4 and 6 | core/state_store.py; core/schema.sql | P7-S009 to P7-S021, P7-S034 to P7-S043, P7-S054 to P7-S063 | FACT |
   | 4 | A04 (L84) | out: broker orders, GTT actions and quotes through the adapter; the tick resolver (main.py L3034); the close-direction helper (OP L3886-3889; broker/position_helpers.py L48-68); A04's rounding helpers (STM L57); the cost helper (CGM L44); in: the order monitor's events (MON L999-1012, L1037-1051, L1334-1342) and the rate limiter's errors | P7-S091, P7-S092, P7-S097 to P7-S101 | broker/zerodha_adapter.py, broker/order_monitor.py, broker/rate_limiter.py, broker/position_helpers.py, broker/slippage_engine.py, broker/cost_calculator.py | sections 8, 10 and 11 | FACT |
-  | 5 | A05 (L93) | in: tick callbacks (the exit retry, OP L3408; the tick dispatcher, main.py L2964-2971) and candle callbacks (STM L150-151); out: instrument ticks (main.py L2441, L2522, L2989, L3088) | P7-S075, P7-S086 (M2 A05 CA-10), P7-S097 | data/live_feed.py, data/candle_store.py, core/instrument_cache.py | sections 8, 9 and 11; the F&O ban list has no A11 reader (P7-S111) | FACT |
+  | 5 | A05 (L93) | in: tick callbacks (the exit retry, OP L3408; the tick dispatcher, main.py L2964-2971) and candle callbacks (STM L150-151); out: instrument ticks (main.py L2441, L2522, L2989, L3088) | P7-S075, P7-S086 (M2 A05 CA-10), P7-S097 | data/live_feed.py, data/candle_store.py, core/instrument_cache.py | sections 8, 9 and 11; the F&O ban list has no A11 reader (P7-S109) | FACT |
   | 6 | A06 (L102) | none direct: A11 receives a trade only through A10's fill handling; the signal processor and the webhook start after the A11 start-up calls except STM and TRM (main.py L3974, L3988-4000) | main.py L3974-4000 | signals/ | P7-S080 | FACT |
   | 7 | A07 (L111) | none direct: the entry gate starts at main.py L3975 | main.py L3975 | screening/entry_gate.py | P7-S080 | FACT |
   | 8 | A08 (L120) | out: SEM imports `_strong_close` from sr_detector/retest_confirm.py (SEM L70) and consumes zones (dormant, P7-S006 row 15); index L120 keeps the owning logic with A11 where it is an exit manager | SEM L70 | sr_detector/ | P7-S006 | FACT |
@@ -1003,7 +1003,160 @@ script (index L282).
   index's Paths lines or Appendix A (rows 1 to 19); none was found without one.
 
 ## 13. Inherited items, M1 records and M2 pointers (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S109 to P7-S115)
+
+### 13.1 New facts needed for the items
+- P7-S109 FACT (L1-063 to L1-066: readers of the F&O ban list). Search: `git grep` (D-07), case-insensitive, of `fno`
+  and `banned` in the nine A11 files and in OP, OM, FEE and LIM: no match; repository-wide (non-test *.py and *.sql)
+  `fno_ban` occurs only in the loader's model (core/config_loader.py L2025), the table (core/schema.sql L988-999), the
+  dashboard's configuration view (ops_dashboard/backend/services/config_view.py L34, L257), the restore drill's table
+  list (scripts/backup_restore_drill.py L67) and A05's script, whose `is_symbol_fno_banned` (scripts/fetch_fno_ban.py
+  L220-234) has no non-test caller (its docstring says so, L31). No A11 entry-side or exit decision reads the list.
+- P7-S110 FACT (R-11: `get_open_orders`). Search: `git grep` (D-07) of `open_orders`, `broker_orders_fn` and the
+  quoted name in the nine A11 files: no match; in OP the only hit is the store's `get_open_orders_for_rehydration`
+  (OP L803, FH-37). The non-test callers of the adapter's `get_open_orders` are A04's monitor (MON L122) and A12's code:
+  `mis_autosquareoff.py` L628 and L999, ORC L4108 (CHECK8), and ORC's `broker_orders_fn` (wired at main.py L3134; called
+  at ORC L1999, L2611, L2792, L3437, the last being G5b's SL test, P7-S044 row 6). The opening's finding stands: no A11
+  caller.
+- P7-S111 FACT (R-03, R-05, R-06, R-12: raw SQL and status sets in A11 files). Search: `git grep` (D-07) of
+  `.execute(`, `transaction(`, `fetch_one(`, `fetch_all(` and of INSERT, UPDATE and DELETE text in the nine A11 files.
+  Raw writes: SBM `_update_trade_exit` (UPDATE trades, SBM L258-269; INSERT INTO orders, SBM L271-283) and SEM
+  (UPDATE trades status EXITING, SEM L352-356; UPDATE orders CANCELLED, SEM L397-402; INSERT OR IGNORE INTO orders, SEM
+  L483-499): both modules are not reached at the committed configuration (P7-S006 rows 14, 15). Raw reads on reached
+  paths: CGM L558 and SR L266, L275, L292; on unreached paths: BEM L406, SBM L140, SEM L369, L606, ST L280, L611, L705.
+  No A11 file inserts a trades row. Status sets written as literals: BEM L409 `NOT IN ('CANCELLED','COMPLETE',
+  'REJECTED','FAILED')`; SEM L75 (the same four) and L76 `('CANCELLED','FAILED','EXPIRED','COMPLETE')`, used at SEM L372
+  and L609; SBM L147 and L266 trades `IN ('OPEN','PARTIAL')` and SBM L153 orders `IN ('OPEN','TRIGGER PENDING',
+  'SUBMITTED','PENDING')`; CGM compares broker GTT statuses in lower case ("active" CGM L185, L326; "triggered" and
+  "active" CGM L500-501). The reached A11 status writes go through store methods (P7-S009, P7-S017).
+- P7-S112 FACT (R-08, R-39: the adapter at A11's call sites). The A11 constructors take the adapter untyped (`Any`;
+  comments name the Zerodha adapter at BEM L74 and SEM L100), and main.py passes the one Zerodha adapter (main.py
+  L3028, L3111, and to STM through `quote_fn` at L2978). Adapter methods called (git grep (D-07) of `self._adapter.` and
+  the injected functions in the nine files): STM `modify_order` (STM L596) and `quote_fn` (STM L855); CG `modify_gtt`
+  (CG L134), `place_gtt` (CG L137), `quote_fn` (CG L240), `tick_fn` (CG L231); CGM `get_gtts` (CGM L174, L438),
+  `get_holdings` (L439), `get_positions` (L440), `get_trades` (L696), `get_quote` (L705), `delete_gtt` (L716); SR
+  `get_quote_raw` (SR L159); SEM `place_order` (L445), `cancel_order` (L389), `modify_order` (L569), `get_positions`
+  (L625), `get_quote` (L638); BEM `modify_order` (BEM L289); SBM `place_order` (SBM L221); TRM and ST none.
+
+### 13.2 Answers (fields copied unchanged from ledger Revision 3; nothing reclassified)
+- P7-S113 FACT (primary items and the added side).
+  - L1-002  A01 C14 — The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs the shutdown routine.
+    Original owner (AUDIT Owner text): A01 (A03 for the close semantics; A17 for the unit).
+    Classification: ISSUE; FACT, INTERPRETATION
+    Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
+    Answer (P7): P7-S080, P7-S081, P7-S082, P7-S083, P7-S084. `smart_tgt.start()` and `tgt_retry_manager.start()` run after the order monitor, the reconciler, the signal processor and the entry gate have started (main.py L3960-3977); `hydrate_from_store()` and the SlippageRecorder construction run before any `start()`; StructureExitManager is not built at the committed configuration. `SmartTgtManager.start` can raise from its store read and casts (STM L173, L186-195); RateLimitAbortedError can reach only STM's LTP check, which catches it (STM L854-863). A raise ends the process through `__main__` without `_shutdown` (main.py L2187-2190, L4285-4293), leaving no in-memory A11 state and the durable writes of P7-S084.
+  - L1-003  A01 C15 — The late start-up steps are unguarded; a failure there leaves the workers and the webhook server running.
+    Original owner (AUDIT Owner text): A01 for the orchestration; which calls can raise is for A12, A04, A05, A06, A07, A11 and A15.
+    Classification: ISSUE; FACT, INTERPRETATION
+    Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
+    Answer (P7): P7-S082, P7-S083, P7-S084, P7-S091 row 12. Unguarded late A11 steps: main.py L3976 and L3977. If L3976 raises, TRM's thread, the webhook and the EOD scheduler are never started, while the order monitor, the reconciler and the signal processor already run until the process exits; the bus subscriptions and the STM and tick callbacks stay registered until then.
+  - L1-012  A02 K-12 — Consumer-side floors and fallbacks replace values that the loader accepts
+    Original owner (AUDIT Owner text): A02 (keys; the missing loader bounds are part L's, STUDY 13.2 item 7); A06 (receiver, throttle); A11 (smart TGT); A12 (MIS).
+    Classification: ISSUE; INTERPRETATION
+    Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
+    Answer (P7): P7-S064, P7-S065, P7-S066. Floors and casts: TRM `max(1, int(v))` (TRM L78-80); STM `max(1, v)` (STM L107); SEM `getattr` fallbacks and casts (SEM L127-134); CG `float()` (CG L74-76); SR `[]` for None (SR L104, L109); OP's parameter defaults; ORC's `or 30` (A12's). At the committed values the code-effective values equal the committed ones (P7-S066).
+  - L1-013  A02 K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others
+    Original owner (AUDIT Owner text): A02 (key names); the consumers' owners for unit handling (A08, A11, A10, A12, A18, A04).
+    Classification: ISSUE; FACT
+    Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
+    Answer (P7): P7-S064, P7-S067. Fractions: `sl_limit_offset_pct`, `gtt_sl_limit_offset_pct`, `emergency_exit_buffer_pct`, `smart_tgt.trigger_pct` and `step_pct`, `break_strong_close_frac`, CG's `_MIN_TRIGGER_DISTANCE_PCT`; percentages: `structure_exit.sl_buffer_pct` and `break_buffer_pct` (divided by 100, SEM L287, L526-528) and the strategy `trailing_sl_*` fields (BEM L248); `slippage_bands` are labels. Each agrees with its committed value's form (P7-S067).
+  - L1-028  A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain poss…
+    Original owner (AUDIT Owner text): A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
+    Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+    Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
+    Answer (P7): P7 side (P4 answers first): P7-S009, P7-S010, P7-S011, P7-S021. A11-path trades-status writes: OM `close_trade` (predicate OPEN/PARTIAL/EXITING, OM L661), SS `mark_trade_closed_gtt` (OPEN/PARTIAL, SS L2433), and the raw EXITING writes OP L3823 and SEM L354 with no from-state predicate; only the two raw writes can meet the terminal trigger, which aborts them on a terminal row (caught and logged, OP L3826-3829, SEM L358-363).
+  - L1-054  A04 CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions and held…
+    Original owner (AUDIT Owner text): A04 (the slippage module's helpers and the adapter's `_resolve_tick`); A09 (`orders/price_math.py`); A10 and A11 (the callers' own tick functions and the literal 0.05); A12 (`DEFAULT_TICK` at end of day and in the reconciler, CS-…
+    Classification: ISSUE; FACT; INTERPRETATION
+    Status: AGREED  |  Treatment: A04 treatment group TG27 (AGREED, 13-Nov-2026)
+    Answer (P7): P7-S097, P7-S098, P7-S099. Tick sources and fallbacks per function in P7-S097; rounding helpers in P7-S098; the sources differ only for an unknown symbol (logging), a NaN tick and an infinite tick (P7-S099).
+  - L1-063  A05 FB-01 — A list for the day can be stored in part with nothing to mark it: a row that fails to store is only logged, and rows the parser skips or a body cut after a complete line…
+    Original owner (AUDIT Owner text): A05 (the script); A03 (the transaction helper, U-24's storage side, interface only).
+    Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+    Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
+    Answer (P7): P7-S109: no A11 entry-side or exit decision reads the F&O ban list at the baseline.
+  - L1-064  A05 FB-02 — A second successful run on the same date replaces the rows it lists and deletes none, so the stored list can be the union of two lists; a fail-closed sentinel written by…
+    Original owner (AUDIT Owner text): A05 (the script); A03 (the table and key, interface only).
+    Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+    Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
+    Answer (P7): P7-S109: no A11 exit decision reads the list.
+  - L1-065  A05 FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejects the documented bad bodies; what it does with forms outside that format (a leading byte-o…
+    Original owner (AUDIT Owner text): A05.
+    Classification: UNKNOWN / NOT ESTABLISHED; FACT; INTERPRETATION; HISTORICAL
+    Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
+    Answer (P7): P7-S109: as FB-01; A05's UNKNOWN stays UNKNOWN / NOT ESTABLISHED.
+  - L1-066  A05 FB-14 — Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)
+    Original owner (AUDIT Owner text): A05; A03 (H-17 unchanged); A07, A11 (any future gating)
+    Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+    Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+    Answer (P7): P7-S109: the A11 readers of the list are none.
+  - L1-067  A05 XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a key
+    Original owner (AUDIT Owner text): A05 (the cache, the refresh, the daily script, the ban-list parser and the alias tool); A04 (the adapter's keys); A06 (the webhook); A09 (`DEFAULT_TICK`); A10, A11, A12, A13 and A19 (their own keys, literals and fallbacks).
+    Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+    Status: AGREED  |  Treatment: A05 treatment group TG17 (AGREED, 17-Nov-2026)
+    Answer (P7): P7-S100. A11 builds `NSE:<symbol>` keys only in SR (SR L159) and, on the A11 path in OP, in the emergency exit's `_fetch_ltp` (OP L4051, L4054); every other A11 quote read passes the bare symbol to the adapter; the only tick literal is STM's 0.05 (STM L747), the rest use DEFAULT_TICK.
+  - L1-085  A09 PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 comment's "inva…
+    Original owner (AUDIT Owner text): A09 (the functions); A06 (the receiver and the routing; WA-07 unchanged); A07 (screening, interface); part PS (the sizer's handling, cited); A10, A11 and A12 (the exit callers; handoff).
+    Classification: ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) no A09-side function refuses a non-finite price, and several ret…
+    Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)
+    Answer (P7): P7-S101, P7-S102, P7-S103, P7-S091 row 5. No A11 exit path tests for a non-finite value; `> 0` tests drop a NaN and keep +inf; an infinite price raises InvalidOperation in Decimal rounding (routed to the emergency exit on the first placement, escaping the emergency exit itself) or flows into P&L and records.
+- P7-S114 FACT (M1 records allocated to P7; each keeps its topic, ID, owner, classification and status).
+  - R-01  A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
+    Owner text: A02 (schema and files); consumers A06, A10, A11.
+    A11 side (P7): P7-S064, P7-S067: at each A11 consumer the `_pct` value's unit (fraction or percentage), with the dividing line (SEM L287, L526-528; BEM L248).
+  - R-03  A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
+    Owner text: A03; A10, A11, A12 (the transitions).
+    A11 side (P7): P7-S009, P7-S021, P7-S111: the A11 paths insert no trades row (P7-S111); of their status UPDATEs only the raw EXITING writes OP L3823 and SEM L354 can meet the trigger.
+  - R-05  A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+    Owner text: A10 (OrderManager and the order placer); A11, A12, A13 (their raw writers); A03 (storage).
+    A11 side (P7): P7-S111, P7-S009: raw `trades` and `orders` SQL in the nine A11 files is in SBM (L258-283) and SEM (L352-356, L397-402, L483-499), both not reached at the committed configuration; on the A11 path in OP the raw writes are `_mark_trade_exiting` (OP L3823) and the CO-only trail-count copy (OP L2494-2502).
+  - R-06  A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
+    Owner text: A12, A11, A13, A10 (the sets); A03 (the stored vocabulary).
+    A11 side (P7): P7-S111: the status sets written as literals in A11 raw SQL (BEM L409; SBM L147, L153, L266; SEM L75-76, L372, L609) differ from one another; all are on paths not reached at the committed configuration.
+  - R-08  A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+    Owner text: A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12, A13; A01 for `main.py`).
+    A11 side (P7): P7-S112: A11 constructors type the adapter as `Any` with comments naming the Zerodha adapter (BEM L74, SEM L100); main.py passes the one Zerodha adapter (main.py L3028, L3111).
+  - R-11  A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+    Owner text: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions (boundary).
+    A11 side (P7): P7-S110: no A11 file calls `get_open_orders` in any form; the A12 callers that act on A11 trades are named there.
+  - R-12  A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+    Owner text: A04 (the monitor's, the state machine's and the adapter's sets; the mapping); A10, A11, A12, A13, A20 (their sets, boundary); A03 (the stored vocabulary).
+    A11 side (P7): P7-S111: A11's own sets (as R-06) and CGM's broker GTT status words in lower case (CGM L185, L326, L500-501); the trades, orders and gtt_state sets A11 writes are listed in P7-S009, P7-S014 and P7-S017.
+  - R-14  A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+    Owner text: A05 (the contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
+    A11 side (P7): P7-S097, P7-S099: for a symbol missing from the cache every A11 tick function falls back to 0.05, with different logging (ZA once per symbol; STM every time; OP, BEM, SBM, SEM and CG none). The record stays UNKNOWN / NOT ESTABLISHED; this is A11-side evidence only.
+  - R-16  A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN / NOT ESTABLISHED (no treatment)
+    Owner text: A10 (its handlers' runtime); A04, A09, A11 for their sides.
+    A11 side (P7): P7 side (P4 first): stays UNKNOWN / NOT ESTABLISHED. A11-side code facts on the fill lifecycle's failure routes: P7-S091 rows 1 to 3 (an exception in a fill or status handler, what is lost); runtime occurrence: P7-S033, P7-S041, P7-S096.
+  - R-17  A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A01 (call site); A05, A11
+    A11 side (P7): P7-S080 rows 1 to 4, P7-S006: the A11 constructions on the A05 side (ShadowTracker and the tick dispatcher, main.py L2945-2971; SmartTgtManager with the candle store, L2973-2994).
+  - R-18  A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A01 (call site); A04, A10, A11, A12
+    A11 side (P7): P7-S080 rows 4 to 10, P7-S006: CncGttPlacer with the adapter (main.py L3027-3039), CncGttMonitor and its hand-over to the reconciler (L3109-3136), TGTRetryManager with the placer (L3143-3155), StructureExitManager (L3807-3837).
+  - R-20  A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A09, A10, A11, A13
+    A11 side (P7): P7-S064 rows 1 to 3: the A11 readers of `capital` keys are `sl_limit_offset_pct`, `gtt_sl_limit_offset_pct` and `emergency_exit_buffer_pct` (SYS L204-206).
+  - R-26  A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A03; A10, A11, A12
+    A11 side (P7): P7-S009, P7-S011, P7-S021.
+  - R-35  A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A10, A11, A12, A13
+    A11 side (P7): P7-S009 rows 2 and 4, P7-S021: OP catches the abort and logs WARNING (OP L3826-3829); SEM catches it and logs ERROR (SEM L358-363).
+  - R-36  A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A06, A09, A10, A11, A12, A13
+    A11 side (P7): P7-S054 (every A11 decision's reads), P7-S106 row 12 (TRM's kill-state read, TRM L275).
+  - R-39  A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: A11
+    A11 side (P7): P7-S112, P7-S100: the adapter methods each A11 file calls, with lines.
+  - R-54  A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
+    Owner text: MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part A…
+    A11 side (P7): P7-S087, P7-S088, P7-S037: what a restart finds per A11 state, and A12's sweep before the fill-map rehydration (FH-37 cited only).
+- P7-S115 FACT (M2 pointers, plan annex 3).
+  - A05 CA-10 (A11 managers stopped early; main.py L1739, L1753): P7-S085, P7-S086, P7-S027. SEM stops at main.py
+    L1739 (when built), STM at L1753 and TRM at L1758, before the order monitor at L1774 and the feed at L1788.
+  - A09 PD-03 (round_to_tick callers in three A11 files): P7-S098. BEM L280, SEM L529, CG L115-116 call it directly;
+    PM's helpers that call it are used at BEM L281-283, SEM L438 and L565-567, SBM L214-216 and CG L117-118.
 
 ## 14. What static evidence cannot establish (H34) and points for the AUDIT
 STATUS: IN PROGRESS

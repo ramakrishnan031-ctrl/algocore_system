@@ -1,0 +1,34 @@
+A11 ROUND 8 E4 ADDENDUM: TWO SCOPE-QUESTION LINES OF THE P7 DRAFT, FOR THE ASSEMBLY
+Prepared by Claude, 12-Dec-2026, 00:42 IST (IST checked against the GitHub server Date header)
+Adds to: A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt (ece22f03), which ChatGPT passed at 00:35 IST.
+Found while preparing the Round 9 assembler brief. The P7 writer and checker worked without Claude's E4 records and
+ChatGPT's round reviews (plan E3), so two P7 lines do not reflect resolutions already accepted. Nothing else changes.
+
+======================================================================================================================
+P-6: P7-S131 (P6 SQ-1)
+======================================================================================================================
+- P7-S131 (checker: CONFIRMED) records the index facts (reports/ is A15's, index L183; scripts/backup_restore_drill.py
+  is A03's, Appendix A, index L290) and ends "OPEN FOR RAMA: whether that index placement settles the question."
+- Claude's Round 6 E4 record, H5-1, accepted in ChatGPT's Round 6 review (22:01 IST, 11-Dec): P6 SQ-1 is ANSWERED BY
+  THE APPROVED INDEX and is not a scope question.
+- Assembly: carry P7-S131 with its facts. Its label becomes FACT. Its last sentence is replaced by: "Answered by the
+  approved index (Round 6 E4 record, H5-1): the readers are A15's and the drill is A03's; no question for Rama."
+  Mark it "(corrected at E4: Round 8 E4 addendum, P-6)". The STUDY lists it among the answered scope questions, not
+  under OPEN FOR RAMA.
+
+======================================================================================================================
+P-7: P7-S119 AND P7-S120 (P2 SQ-1 AND SQ-2)
+======================================================================================================================
+- ChatGPT's Round 1 review (11-Dec) ruled on P2's two scope questions: SQ-1, the retry-side facts stay in P2, the
+  CO and CNC protective paths belong to P3 and P5, and A12's recovery adoption is a pointer; SQ-2, the interplay of
+  A12's recovery SL with a queued retry is a cross-path race for P7 to consolidate, and A12's recovery code stays a
+  pointer. "Keep these as allocation notes unless the checkers establish that an A11-owned path has been omitted."
+- P7-S119 and P7-S120 (both CONFIRMED by the checker) raise the two questions again as OPEN FOR RAMA, with new
+  cross-part facts. The P7 check's open point 4 (D4) found that a DELIVERY trade reaches the TGT-only placement only
+  through A12's writers, and named no omitted A11-owned path.
+- Assembly: carry both statements as written, with their OPEN FOR RAMA lines, and add under each one: "Note (Round 8
+  E4 addendum, P-7): ChatGPT's Round 1 review kept this question as an allocation note unless a check established an
+  omitted A11-owned path. The P7 check found none (its open point 4). Rama can confirm the allocation note or decide
+  otherwise." The STUDY lists both under OPEN FOR RAMA with this note. Nothing is decided here.
+
+END

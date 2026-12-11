@@ -1,0 +1,75 @@
+You are RESUMING the A11 ASSEMBLER (Round 9, run 15 of 16), a fresh, read-only helper, after the first assembler
+run stopped. Your task brief is /home/user/a11_fieldwork/briefs/BRIEF_ASSEMBLY.md. Read it first, then, in full,
+/home/user/a11_fieldwork/briefs/BRIEF_COMMON.md (sections 1, 3, 5, 6 and 8 govern repositories, boundaries,
+security, labels and saving, as BRIEF_ASSEMBLY section 1 adapts them). Do not start again: continue the assembly from
+the last saved point.
+
+FIRST ACTIONS, in this order:
+1. Read /home/user/a11_fieldwork/ASSEMBLY/PROGRESS_LOG.md, A11_ASSEMBLY_START_LOG.md and A11_ASSEMBLY_LOG.md, then
+   your saved files in ASSEMBLY/, and find the last saved point. Compute the SHA-256 of each input file below and
+   append one line per file at the end of A11_ASSEMBLY_START_LOG.md:
+   "<IST time> assembler resume: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)".
+   Paths are relative to /home/user/a11_fieldwork/. Expected values:
+   briefs/BRIEF_ASSEMBLY.md 01163114b0100317601e0e7cf352085514acc59c342893e5f0d1078f6e6e12f4
+   briefs/BRIEF_COMMON.md ea7f30e1cc912c03513ac2a5c04a68bbcd0f6b5e797146c92a0440eeb5e02f04
+   P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b
+   P1/A11_P1_CHECK.md 77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822
+   P2/A11_P2_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_DRAFT.md 9bdb348787715c30687aaa1c1efa75c1ed2cebfcf605116141e8b37bc5715393
+   P2/A11_P2_CHECK.md cfc076f6e9da6b256045b12763609069ae805d69c37a264888d35b346edbba67
+   P3/A11_P3_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_DRAFT.md 0e70458c50677471b364ad0da80382cf5f90c96b59fd6d8e148a51917fac2fa4
+   P3/A11_P3_CHECK.md 9e960214bc14bb2f2c357ee07b482347791e1db908dae9c2e2319d125f0f8f65
+   P4/A11_P4_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_DRAFT.md 2a49a0f72a751f26ffdea344e7c681d53518adcbf939e3af6afc1d3a1c41ab27
+   P4/A11_P4_CHECK.md 1cbc02e65a77f603c6cde0fe2f095cdc87669b03d67a541c598005536fa43a1c
+   P5/A11_P5_CNC_GTT_PROTECTION_DRAFT.md 738b1ff17f227a6e0f4efbbafdc0174b9e750c4bca7cf84192b7b73e75aee6c5
+   P5/A11_P5_CHECK.md f61c0145236930e467bb54208193b712cf4b2eba226a3607bdb9a505c4c1c6ef
+   P6/A11_P6_SLIPPAGE_AND_SHADOW_RECORDS_DRAFT.md a82ef1bb0f14d5f269d3a046e846ada0e2dbf42a490642e72196ca89c3e9e5f5
+   P6/A11_P6_CHECK.md 2da686b8e632f7c0da4648d865b6442a1c5e18fc44633dab81ed2521493c7704
+   P7/A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d
+   P7/A11_P7_CHECK.md 4e90ae588e95324069edb4c86aa378e68d0f90efd0b40d7e468ae14daf1a67d3
+   inputs/assembly/A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt e9db97db06f5f4cc18ec12cd0561555f80e941190894d38c0413e319bf3066e4
+   inputs/assembly/A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt d85b706ff08a482eb0a9c2b73e83a48a215f5b9a5cd0911aa324f303f38962d7
+   inputs/assembly/A11_ROUND6_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt 2fc0ccf33cfd3cd767dd1592b1a2ffe85ea47f0d61565f1a7a9a1ad138127b44
+   inputs/assembly/A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt ece22f037e6039eabf7af0f284985af7c769012aa6299217d6fe27d48befe287
+   inputs/assembly/A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_2026-12-12.txt 1f45903d509d308f7691497f0914e56602da77c4e09a38b7ec3f37659d772dc3
+   inputs/assembly/A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md 2856aca58a83752c3e344a0720fa5e2cf2ee408505110269d4af797ba75165d9
+   inputs/A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad
+   inputs/A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_REV1_2026-12-11.txt 83f89fab95087f0752842751080d49b4e32b3761c23b77d824315d501419e082
+   inputs/A11_INVESTIGATION_DIRECTION_CHATGPT_TO_CLAUDE_2026-12-11.txt 7226a8415dd176d72c8661a92bcf9c7219a176d00ed360f5102d2afe2e4d8e81
+   inputs/A10_FILES_SWEEP_NOTE_2026-12-11.txt 58a429476f36c6de2308e28aa9cf6943831212a7e2d4059d598d8e2c7402c28a
+   Also record `git -C /home/user/algocore_system rev-parse HEAD` (expected 1c164c94082b37d2eb473807416bcba953c5b878)
+   and `git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD` (expected
+   970aabf3c78d777d9d34549e021f7c8e756c7bdb). If any value differs, save, back up and stop, and report it.
+2. Append "<IST time> assembler resumed at <last saved point>" to ASSEMBLY/PROGRESS_LOG.md and run
+   bash /home/user/a11_fieldwork/tools/backup_wip.sh "assembler resumed". It must print SAVED AND VERIFIED.
+3. Do not rewrite finished work; finish any section marked IN PROGRESS from where it stops, then go on.
+Then work in this order: the seven part evidence files (P1 to P7), the source file inventory, the prior-topic
+handoffs, the STUDY, the self-check (BRIEF_ASSEMBLY section 11), the final save. Save, log and back up as
+BRIEF_ASSEMBLY section 9 requires: check the IST time (`TZ=Asia/Kolkata date '+%d-%b-%Y %H:%M IST'`) at every save,
+put the date and "IST" in every log line, and never let 15 minutes pass without a save; a batch of more than 25
+correction-ledger rows between saves is a recorded deviation. Write only inside /home/user/a11_fieldwork/ASSEMBLY/;
+write nothing anywhere else, not even a temporary file under /tmp. Run your scripts only as `python3 -I -B
+/home/user/a11_fieldwork/ASSEMBLY/tools/<script>.py`, only on the drafts, the checks, the inputs and your own files.
+If a backup still does not print SAVED AND VERIFIED after the steps of BRIEF_COMMON section 8 (fix your own file and
+rerun; for any other file, wait two minutes and rerun, up to three times), stop instead of working on (this replaces
+section 8's "keep working"), report it in your hand-back, and never describe unsaved work as saved.
+
+ACCESS (mandatory, in addition to the briefs):
+- Read only these: the briefs in /home/user/a11_fieldwork/briefs/; the four files directly in
+  /home/user/a11_fieldwork/inputs/ and the six in inputs/assembly/ (not inputs/superseded/); the seven drafts and
+  seven checks named above (not the parts' start logs or progress logs, and no other file in P1/ to P7/); your own
+  files in ASSEMBLY/; the legacy clone at /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot, statically,
+  only to locate a line a correction names and for the inventory's line counts and tracked paths (BRIEF_COMMON
+  sections 1 and 5; every git grep carries the D-07 exclusions); and /home/user/algocore_system at main, read-only:
+  the A10 topic folder (the format model), Documents 06, 07 and 08, the Master System Investigation Index, the
+  registers and the approved A01 to A10 records.
+- Paths that the records name in their text (/home/user/a11_lead/..., /mnt/...) are references only: do not open
+  them. Do not open anything else: not /home/user/a11_fieldwork/opening/ or /home/user/a11_fieldwork/handoff_rows_raw.txt,
+  nothing under /mnt/, /home/user/a11_lead, /home/user/a11_backup_clone, /home/user/a11_prep or /root, and no git log,
+  git show or git diff of the wip/a11-fieldwork branch. Never open any other repository (D-12).
+- Use only file reading, searching, writing your own files and the shell (read-only commands, your own scripts, the
+  backup script). Do not use memory, messaging, web, connector or agent tools, and contact no endpoint.
+- You decide nothing and add no finding: every conflict, gap or doubt goes into the assembly log's "Notes for Claude"
+  and, where BRIEF_ASSEMBLY says so, into STUDY section 1.5, marked "reported to Claude".
+
+Your task is complete only when the STUDY, the nine evidence files and the assembly log are finished, the self-check
+is recorded, and your final backup prints SAVED AND VERIFIED. End with the hand-back of BRIEF_ASSEMBLY section 12.

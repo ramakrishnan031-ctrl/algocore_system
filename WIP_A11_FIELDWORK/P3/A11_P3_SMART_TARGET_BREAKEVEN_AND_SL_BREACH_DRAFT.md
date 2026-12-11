@@ -1026,7 +1026,279 @@ modifies; C9"). CO.execute is A10's entry-side code and is not studied again; th
   L1-035).
 
 ## 10. Inherited items, M1 records and the M2 pointer (ID -> statements)
-STATUS: IN PROGRESS
+STATUS: DONE (10.1 to 10.6)
+
+Fields copied unchanged from ledger Revision 2 (ID, title, owner, classification, status, treatment); nothing is
+reclassified. Each answer gives the A11 (P3) side only, with statement numbers.
+
+### 10.1 New statements needed for the items
+
+- P3-S113 FACT (L1-009, the OP4 import): OP imports `from core.ids import new_trade_id, truncate_tag_for_broker`
+  (OP L232); the only other occurrence of `new_trade_id` in OP is the OP4 docstring line "trade_id assigned via
+  core.ids.new_trade_id() inside place()" (OP L21) (grep of OP for every form). The trade id is assigned by
+  OrderManager: `trade_id = new_trade_id()` (orders/order_manager.py L208; import L54; docstring OMgr2 L200).
+  INTERPRETATION: the name is imported and not used in OP, and OP's OP4 docstring does not describe where the id is
+  assigned. (OP is A10's file; recorded at A11's side as the item asks.)
+- P3-S114 FACT and INTERPRETATION (R-15, A11 side): among P3's files only BEM calls `calc_sl_limit_price` (BEM
+  L281-283; STM imports nothing from orders/price_math.py, P3-S041; SBM imports `marketable_limit_price`, SBM L32-36).
+  BEM sends the result as the modify's `price` with no check that it is positive (L281-294); the adapter snaps only a
+  positive price (broker/zerodha_adapter.py L1111-1112) and passes any other value to the broker call (L1131-1137).
+  INTERPRETATION: a non-positive limit from the helper (A09 PD-04's case) would be sent as it is; the broker's answer is
+  UNKNOWN / NOT ESTABLISHED. BEM is dormant (P3-S010).
+
+### 10.2 Primary items (21)
+
+- L1-004 A01 C36a — A configuration switch (smart_tgt.enabled) is overridden in code and used by nothing.
+  Owner: A01 (L2979 against MAIN8); A10 (the placer never checks the switch) and A11 (the manager). Classification:
+  ISSUE; FACT. Status: AGREED. Treatment: Group H (AGREED, 06-Nov-2026, with its exceptions).
+  Answer [P3]: STM's own gates are `_enabled` (the literal True from main.py L2979; tested in `start`, `register_trade`,
+  `on_reconnect` and `_on_candle_close`), `disable()` (no non-test caller), the duplicate check of `register_trade`,
+  the selection of tracked trades by the candle's `instrument_token`, the trigger arming of `_compute_target_sl` and,
+  at modify time, the CO-row lookup (`leg = 'ENTRY' AND variety = 'co'`), which is STM's only CO-only check; none of
+  them is a registration condition. On the committed wiring `_enabled` stays True and the deciding gate is OP's
+  CO_PLUS_TGT registration gate, which no entry reaches: P3-S001, P3-S011, P3-S012, P3-S017, P3-S022, P3-S028,
+  P3-S030, P3-S031, P3-S044, P3-S084, P3-S097.
+- L1-005 A01 C37 — A failing optional feature can leave half its wiring in place.
+  Owner: A01 wiring; A18, A08, A06, A05 and A11 for the internals. Classification: ISSUE; FACT, INTERPRETATION.
+  Status: AGREED. Treatment: Group B (AGREED, 06-Nov-2026).
+  Answer [P3]: `on_reconnect` snapshots the tracked ids and runs `_recompute_on_reconnect` for each, which recomputes
+  best_price from up to 390 closed candles and may send a modify synchronously on the KiteTicker thread; a failure
+  part-way leaves the earlier trades recomputed, the failing one partly, the rest untouched, with nothing recorded and
+  no second run for that disconnect: P3-S003, P3-S044, P3-S045, P3-S046, P3-S047, P3-S103.
+- L1-009 A01 M-44 — Consumer map (AUDIT flow 14)
+  Owner: A01; A11, A10. Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only).
+  Status: n/a (MATCH). Treatment: n/a (MATCH).
+  Answer [P3]: SBM has no non-test importer or constructor; nothing registers its `on_tick` with the live feed or the
+  tick dispatcher and nothing calls `set_token_map`, so even a constructed instance would cache no LTP; its docstring's
+  "Wired into the tick dispatcher" is intent only: P3-S008, P3-S009, P3-S010, P3-S071, P3-S072. The unused
+  `new_trade_id` import: P3-S113.
+- L1-010 A02 T-14 — Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)
+  Owner: A02 (fields and files); A06, A07, A10, A11 (consumers). Classification: ISSUE; FACT; OPEN QUESTION. Status:
+  AGREED. Treatment: Batch T3 group G3 (AGREED, 09-Nov-2026).
+  Answer [P3 side; P6 answers the shadow tracker's fields]: the three `smart_tgt_*` strategy fields have no reader;
+  STM receives the system values `smart_tgt.trigger_pct` and `step_pct` through OP L2230-2231 instead, and its
+  `enabled` is the literal True. BEM's units (`trailing_sl_*`, percent of the target distance, divided by 100 or
+  compared with a percentage inside BEM) are read only at OP L2178 and L2190-2192, behind a gate that cannot open:
+  P3-S054, P3-S055, P3-S061, P3-S094, P3-S095, P3-S097.
+- L1-015 A02 K-28 — `smart_tgt.enabled`: the required master switch reaches no acting consumer
+  Owner: A02 (key); A01 (L2979); A10 (placer); A11 (manager). Classification: ISSUE; FACT. Status: AGREED. Treatment:
+  Batch T5 group G1 (AGREED, 09-Nov-2026).
+  Answer [P3]: no A11 module reads `smart_tgt.enabled`; its readers are OP L1749 (A10's file; notification text only)
+  and the dashboard (display). In practice the trail is on for a trade registered through OP's CO_PLUS_TGT gate
+  (never reached on the committed wiring) or recovered from `smart_tgt_state`, and nothing turns it off (`disable()`
+  has no caller): P3-S001, P3-S011, P3-S012, P3-S017, P3-S028, P3-S094, P3-S097 (P1-M03 correction applied).
+- L1-026 A03 Q-12 — Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an
+  unused delete
+  Owner: A11 (smart target), A07 (gate); A03 (the methods). Classification: ISSUE; FACT; INTERPRETATION. Status:
+  AGREED. Treatment: A03 treatment group TG2 (AGREED, 11-Nov-2026).
+  Answer [P3]: `register_trade` adds the trade to `_tracked` before an unwrapped INSERT (a failure leaves the trade
+  trailed in memory with no row); `unregister_trade` removes it from memory before an unwrapped DELETE (a failure
+  leaves a row that the next restart recovers); a successful trail changes memory before the UPDATE, whose failure is
+  logged and swallowed (memory ahead of the row): P3-S022, P3-S023, P3-S024, P3-S025, P3-S040, P3-S105.
+- L1-030 A03 R-34 — Kill-switch flatten writes and dormant classes
+  Owner: A13; A11. Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status:
+  n/a (MATCH). Treatment: n/a (MATCH).
+  Answer [P3]: BEM's SQL is one SELECT of the SL order id (P3-S066); SBM's are the exposed-trades SELECT (P3-S073) and,
+  in one transaction, an UPDATE of `trades` and an INSERT into `orders` (P3-S080). Neither class is constructed by
+  non-test code: P3-S007, P3-S008, P3-S010.
+- L1-031 A03 U-06 — `eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal
+  Owner: A12 (the rule); A11 (smart-target manager); A03 (the DELETE). Classification: ISSUE; FACT; INTERPRETATION.
+  Status: AGREED. Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026).
+  Answer [P3]: STM relies on the rows only for restart recovery; after the delete a running STM keeps trailing in
+  memory, its UPDATEs and DELETE match nothing, and after a restart the trade is not recovered, so its trail stops:
+  P3-S017, P3-S029, P3-S051, P3-S089, P3-S090, P3-S091.
+- L1-035 A04 OA-22 — Varieties: `modify_order` always sends "regular" while the design trails a cover order's stop
+  through it; `cancel_order` defaults to "regular" for callers that pass no v…
+  Owner: A04 (the methods); A10 (CO activation), A11 (the trail). Classification: ISSUE; FACT; INTERPRETATION. Status:
+  AGREED. Treatment: A04 treatment group TG14 (AGREED, 13-Nov-2026).
+  Answer [P3]: the trail sends no variety; the adapter sends "regular" against the cover order's entry id; STM uses
+  `.success` (memory, then `smart_tgt_state`) and `.reason` (terminal keywords -> unregister; otherwise a failure
+  count and, at the threshold, a CRITICAL log); whether the broker accepts it is UNKNOWN: P3-S037, P3-S039, P3-S040,
+  P3-S043, P3-S105, P3-S110, P3-S112.
+- L1-040 A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some
+  callers read the 0.0 as a price; a requested symbol missing from the answer…
+  Owner: A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers'
+  handling (boundary; part CS maps the callers). Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED.
+  Treatment: A04 treatment group TG15 (AGREED, 13-Nov-2026).
+  Answer [P3 side; P5 answers the CNC GTT monitor]: `_startup_ltp_check` reads the quote's price with no test for
+  0.0; a 0.0 price makes every LONG trade's stop look breached (CRITICAL) and every SHORT trade's "OK"; it writes
+  nothing either way: P3-S019, P3-S020, P3-S021.
+- L1-044 A04 CS-04 — Two callers decide an order's state from substrings of the cancel or modify `reason` text, with
+  lists that differ
+  Owner: A12 (the reconciler's markers) and A11 (the smart-target manager's keywords); boundary issue; A04 for the
+  untyped `reason` (OA-20). Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A04 treatment
+  group TG17 (AGREED, 13-Nov-2026).
+  Answer [P3]: eight case-insensitive substrings ("already complete", "already cancelled", "already executed", "order
+  complete", "order cancelled", "order rejected", "order not found", "invalid order") mark a refusal as terminal and
+  unregister the trade; any other refusal is a counted failure; BEM classifies nothing: P3-S039, P3-S064, P3-S084,
+  P3-S105.
+- L1-047 A04 RL-04 — The target manager takes its own `order` token before the adapter's `modify_order` takes another:
+  two tokens for one broker request, and the two wait failures are counte…
+  Owner: A11 (the manager's own `acquire`); A04 (the bucket's accounting, RL1). Classification: ISSUE; FACT;
+  INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A04 treatment group TG19 (AGREED, 13-Nov-2026).
+  Answer [P3]: STM acquires "order" at L583 before the broker call; a failed wait (either exception class) is a WARNING
+  and a skipped trail with no failure count, while the adapter's own failed wait inside the call is counted as a
+  failure: P3-S038, P3-S084, P3-S105.
+- L1-053 A04 CG-11 — The slippage module says it "Does not handle live mode", yet its three private rounding helpers
+  are Live order-path code, imported under their underscore names by the sm…
+  Owner: A04 (the slippage module); A11 (the smart-target manager's import). Classification: ISSUE; FACT;
+  INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A04 treatment group TG27 (AGREED, 13-Nov-2026).
+  Answer [P3]: STM imports `_round_down_to_tick` (used for LONG) and `_round_up_to_tick` (any other direction), for the
+  new trail trigger only: P3-S041, P3-S107.
+- L1-058 A05 CA-01 — Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's "not
+  tracked" and comments that still say "always 0"; in LTP mode every real c…
+  Owner: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail,
+  switched off); A18 (PB-01's choice). Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL. Status: AGREED.
+  Treatment: A05 treatment group TG4 (AGREED, 17-Nov-2026).
+  Answer [P3]: the volume branch reads `candle.volume` and does nothing; the switch is false at the committed value;
+  no trail decision reads volume: P3-S030, P3-S034, P3-S094.
+- L1-059 A05 CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no
+  session check, stay in the 500-candle history until they can push out eve…
+  Owner: A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
+  Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A05 treatment group TG6 (AGREED,
+  17-Nov-2026).
+  Answer [P3 side; P4 answers the structure exit]: neither the trail nor the recompute reads `is_synthetic`; a
+  synthetic candle can move best_price only while it is None, and the recompute's 390 candles can be synthetic or
+  older than the registration; BEM would not distinguish them either: P3-S030, P3-S034, P3-S046, P3-S060.
+- L1-060 A05 CA-11 — Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the
+  gap minutes become synthetic candles and nothing is backfilled, against G…
+  Owner: A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda). Classification: ISSUE; FACT;
+  INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A05 treatment group TG6 (AGREED, 17-Nov-2026).
+  Answer [P3]: the recompute reads up to 390 closed candles of the trade's token from the store's history and takes
+  their extreme as best_price, whatever their origin; synthetic gap candles carry the previous close: P3-S034,
+  P3-S045, P3-S046.
+- L1-062 A05 IN-03 — Other values `load` lets through without notice: negative tokens, any `exchange` text,
+  unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repeated symb…
+  Owner: A05 (the load); A04 and A11 (their guard forms); part IR (what the writer can produce). Classification: ISSUE;
+  FACT; INTERPRETATION. Status: AGREED. Treatment: A05 treatment group TG11 (AGREED, 17-Nov-2026).
+  Answer [P3]: STM's guard is `tick_size <= 0` -> fallback 0.05, which NaN and infinity pass; BEM's and SBM's guard is
+  `tick and tick > 0` -> DEFAULT_TICK, which NaN fails and +inf passes; no code gives BEM or SBM a cache: P3-S041,
+  P3-S042, P3-S063, P3-S107, P3-S108.
+- L1-068 A05 XC-06 — Three consumers are documented as fed by the live feed or its candles, but nothing constructs
+  them: the shadow engine's and the breach monitor's docstrings say "on_tick…
+  Owner: A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15
+  (the registry); A05 (the feed and the candle store as their producers, interface only). Classification: ISSUE; FACT;
+  HISTORICAL. Status: AGREED. Treatment: A05 treatment group TG8 (AGREED, 17-Nov-2026).
+  Answer [P3]: SBM's docstring says "Wired into the tick dispatcher in main.py" (SBM L13) and BEM's usage text says
+  "candle_store fires: mgr.on_candle_close(candle)" (BEM L68); the code constructs neither and registers neither, the
+  dispatcher calls only the candle store and the shadow tracker, and the registry marks both `expected-absent`, which
+  matches the code and BEM's own "LATENT" note (BEM L394-396): P3-S007, P3-S008, P3-S010, P3-S015, P3-S058, P3-S071.
+- L1-083 A09 PD-02 — `DEFAULT_TICK`'s comment confines the constant to the case where "a caller has no cache wired
+  (recovery paths, tests)", while live exit paths whose caller holds an adapt…
+  Owner: A09 (the constant and its comment); A10 and A12 (the calls that pass no tick or the constant; handoff); A04
+  (the snap; OA-36, CG-12). Classification: ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE
+  part: the comment confines the constant to the case where "a caller has no c… Status: OPEN QUESTION. Treatment: A09
+  batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38).
+  Answer [P3]: STM's literal 0.05 (its own, not DEFAULT_TICK) applies when no cache is wired, the symbol is missing,
+  the cached tick is zero or negative, or the comparison raises, and only for the new trail trigger; BEM and SBM fall
+  back to DEFAULT_TICK in the same cases plus a NaN tick, for the modify's trigger and limit (BEM) and the emergency
+  limit (SBM): P3-S041, P3-S063, P3-S077, P3-S107.
+- L1-087 A09 PD-28 — Helper calls inside classes that no non-test code constructs (A09-AP-18)
+  Owner: MATCH (A09 side): no A09-side difference arises from these calls; whether the classes were meant to run, and
+  their reachability, are A11's (handoff). Owner A11 (the classes); A09 (the helpers). A09-AP-18; PD-04; PD-05.
+  Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a (MATCH).
+  Treatment: n/a (MATCH).
+  Answer [P3]: neither class is constructed or reached by any dynamic route; their helper paths (BEM `round_to_tick`
+  and `calc_sl_limit_price`, SBM `marketable_limit_price`) have no other caller in them, and their public extras
+  (`tracked_ids`, `set_token_map`, `fired_count`, `reset_fired`) have no non-test caller; orders/structure_exit_manager.py
+  only mirrors BEM in comments: P3-S007, P3-S008, P3-S009, P3-S010, P3-S057, P3-S063, P3-S066, P3-S071, P3-S077,
+  P3-S082.
+- L1-094 A10 AL-06 — The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that
+  `_FillEntry` cannot hold, so it can never be true even with a manager wir…
+  Owner: A10 (the guard, the registration conditions, `_FillEntry`); A11 (the managers' behaviour); A01 (the wiring,
+  C36a unchanged); A02 (the key and the strategy fields, K-28 and T-14 unchanged); A05 (token 0, IN-02 unchanged).
+  Classification: ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the breakeven guard's
+  `strategy_obj` condition can never hold, so FIX-13… Status: OPEN QUESTION. Treatment: A10 batch 8, item 4, T3:
+  treatment OPEN (Open Issues Register A10-39); its finalised Phase 2 consideration carried forw…
+  Answer [P3]: BEM.register_trade skips a target within 0.001 of entry, ignores a repeat, and stores the values
+  unchecked (direction, percentages); STM.register_trade raises on a repeat, stores the values unchecked (token 0
+  included) and inserts the row; neither checks the protocol: P3-S014, P3-S022, P3-S023, P3-S054, P3-S055, P3-S056.
+
+### 10.3 Added side only (another part answers first)
+
+- L1-025 A03 Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order
+  reconciliation), and the GTT legs update against its caller's "ACTIVE"…
+  Owner: A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation
+  status). Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A03 treatment group TG5 (AGREED,
+  11-Nov-2026).
+  P3 side [P5, P6 first]: STM's UPDATE and DELETE of `smart_tgt_state` match on trade_id only, with no from-state
+  predicate or row-count check, so a late trail can overwrite a more advanced stored stop or write nothing after a
+  removal; SBM's trades UPDATE has a status predicate (OPEN, PARTIAL) but no row-count check: P3-S049, P3-S050,
+  P3-S051, P3-S080, P3-S081.
+- L1-091 A10 AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but
+  read by no placement code; every entry takes the OrderPlacer's unwired d…
+  Owner: A10 (the selection, OP L961, and the absent reader); A02 (the field's definition, A02 T-14 unchanged); A07
+  (the field in the strategy files, A07 XS-19 unchanged); A04 (the CO variety at the adapter, OA-22 unchanged); A11
+  (the sma… Classification: ISSUE. FACT (the wiring and the absent reader); HISTORICAL (the sources); INTERPRETATION
+  (no effect of the strategy field). Basis: the sources confli… Status: OPEN QUESTION. Treatment: A10 batch 4, item
+  1, T3: treatment OPEN (Open Issues Register A10-17); its finalised Phase 2 consideration carried forw…
+  P3 side [P1 first]: what the manager then does: registration (P3-S022, P3-S023), trailing and the modify (P3-S030 to
+  P3-S043), reconnect (P3-S044 to P3-S047), guards (P3-S084, P3-S085); on the committed wiring no trade arrives
+  (P3-S011, P3-S012).
+
+### 10.4 Table L3 row with a P3 side
+
+- FH-05 (P1, P3): manager registrations after the handoff in `_handle_entry_fill` (BEM OP:2172-2199; STM
+  OP:2201-2240). P3 side (what the managers do with the registrations): P3-S022, P3-S023, P3-S054, P3-S055, P3-S056.
+  FH-38 (cited only): section 9 (P3-S109 to P3-S112).
+
+### 10.5 M1 records (each keeps its topic, ID, owner, classification and status)
+
+- R-07 A03 R-14 — UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment). "UNKNOWN: `LIMIT 1` and
+  single-row reads of a trade's ENTRY or SL order without ORDER BY". Owner text: A10 (multiplicity); A13, A11.
+  A11 side (P4 adds): STM's CO-row read (P3-S051), BEM's SL-row read (P3-S066, P3-S067) and SBM's product subquery
+  (P3-S073) each take `LIMIT 1` with no ORDER BY. The record stays UNKNOWN: whether a trade can have several such rows
+  is A10's multiplicity question.
+- R-13 A05 CA-14 — ISSUE; FACT; HISTORICAL | AGREED. "Documents and comments about the candle store that do not
+  describe the code: LF11 to LF14, the "always 0" comments, the module's "Single source of tr…". Owner text: A05; A15
+  (the registry's references); A02 and A11 (their comments). A11 side: STM's comments "Currently CandleData.volume is
+  always 0 (LF11)" (STM L109, L384-385) against the store's summed volume: P3-S034.
+- R-15 A09 PD-04 — ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISS | OPEN QUESTION. "`calc_sl_limit_price`'s
+  "Always > 0 for a positive trigger" fails for a SELL trigger below about 0.0503 at the default offset and tick; its
+  "Raises"…". Owner text: A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface. A11
+  side (P4, P1 add): P3-S063, P3-S114.
+- R-24 A02 K-67 — MATCH (AUDIT table; not in AFR). "`smart_tgt` (L641; 5)". Owner text: A10, A11. A11 side: the five
+  keys, their readers and values: P3-S094, P3-S097.
+- R-30 A03 Q-32 — MATCH (AUDIT table; not in AFR). "Smart-target trail persistence and restart". Owner text: A11; A03.
+  A11 side: P3-S017, P3-S018, P3-S040, P3-S050, P3-S089, P3-S090, P3-S091.
+- R-40 A04 CS-28 — MATCH (AUDIT table; not in AFR). "Broker calls in the two A11 modules that no non-test code
+  constructs (`orders/breakeven_manager.py`, `orders/sl_breach_monitor.py`)". Owner text: A11. A11 side: BEM's
+  `modify_order` (P3-S063, P3-S064) and SBM's `place_order` (P3-S077, P3-S078); both dormant (P3-S010).
+- R-42 A04 CG-27 — MATCH (AUDIT table; not in AFR). "The tick helpers' behaviour on the Live paths (FIX-014,
+  FIX-181)". Owner text: A04 (A11 for the smart-target guard). A11 side: P3-S041, P3-S042, P3-S107.
+- R-43 A05 CA-25 — MATCH (AUDIT table; not in AFR). "The read API". Owner text: A05; A11 (the caller). A11 side (P4
+  adds): STM's registration of its close callback and its history read for the recompute: P3-S002, P3-S045, P3-S046,
+  P3-S103.
+- R-44 A07 XS-19 — MATCH (AUDIT table; not in AFR). "`order_protocol` and A07 (A04 OA-22's A07 side)". Owner text:
+  MATCH (A07's side): A07 neither reads nor checks the field, and no source says it should; the placer's use is A04's
+  and A10's (OA-22 not counted again). Owner A07 (the absence); A04, A10, A11 (OA-22's owners). INH A04 O… A11 side:
+  STM is reached only through OP's CO_PLUS_TGT gate, which no entry reaches; the trail's variety is P3-S037:
+  P3-S011, P3-S012, P3-S037.
+- R-52 A10 AX-04 — MATCH (AUDIT table; not in AFR). "`smart_tgt.trigger_pct` and `step_pct` read without a fallback
+  (OP L2230-L2231; the A10-AP-04 remainder)". Owner text: MATCH (the consumer side of the two keys). The
+  `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and AS-11 (iii); the
+  liquidity and drift half by AE-12. Categories examined: inte… A11 side (P1 adds): STM stores the two values
+  unchecked and arms and steps the trail with them: P3-S022, P3-S031, P3-S094.
+- R-53 A10 AX-07 — MATCH (AUDIT table; not in AFR). "The placer's `breakeven_manager` (A05 XC-06's A10 side)". Owner
+  text: MATCH (A10 side of XC-06): the placer's reference stays `None`, as the later "expected-absent" texts and the
+  manager's own comment state; the guard's second unreachable condition (`strategy_obj`, which `_FillEntry` cann… A11
+  side (P1 adds): P3-S007, P3-S053, P3-S055.
+- R-09 A04 OA-16 (added side; P2 first) — ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED. "The protection band
+  is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the
+  adapter without it…". Owner text: A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and
+  fallback). P3 side: SBM's emergency order passes no `market_protection` and is a marketable LIMIT; its MARKET
+  fallback is unreachable; STM and BEM send modifies only: P3-S077, P3-S078, P3-S079.
+
+### 10.6 M2 pointer and Open Issues Register entries met
+
+- M2, A05 HA-03 (whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18)"): STM reads only
+  the candle store's own closed candles (live and synthetic), through its close callback and its history read for the
+  recompute; it reads no broker historical candles; BEM would read the callback's candle only: P3-S013, P3-S030,
+  P3-S045, P3-S046, P3-S058.
+- Open Issues Register entries met (cited only; they stay with their topics): A04-26 (OA-22; L1-035), A05-14 and A05-20
+  (CA-01; L1-058), A05-21 (CA-05; L1-059), A05-22 (CA-11; L1-060), A05-55 (XC-06; L1-068), A09-38 (PD-02; L1-083),
+  A10-17 (AS-01; L1-091), A10-39 (AL-06; L1-094), A05-02 (IN-09: the tick fallback for a missing symbol, P3-S041, and
+  OP's token 0 on a cache miss, P3-S014).
 
 ## 11. UNKNOWNs (H34) and points for the AUDIT (no ISSUE or MATCH classification)
 STATUS: IN PROGRESS

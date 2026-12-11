@@ -9,7 +9,7 @@
 - Role: P4 checker (read-only). No finding classification (ISSUE / MATCH) is made here.
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P4-S160
+STATUS: IN PROGRESS, continues at P4-S183
 
 Checked at the baseline (legacy clone 970aabf). Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. Every
 verdict below was made by opening the cited lines; no other draft or check was used as evidence.
@@ -175,6 +175,29 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S157 | CONFIRMED | git grep in OP: L435 (def), L2699, L4261 only; OP L4510. |
 | P4-S158 | CONFIRMED | OP L620-624; main.py L3071-3072, L3084; `_smart_tgt_config` read only at OP L1748-1749, L2207, L2230-2231 (none on the exit path); `_emergency_exit_buffer_pct` read only at OP L3905. |
 | P4-S159 | CORRECTED | One line wrong: `truncate_tag_for_broker` is used at SEM L452 (`tag=...`), not L453 (the closing parenthesis). The rest holds: every name imported at SEM L55-70 is used (threading L136; Dict L138; Optional L112, L229; Any throughout; DEFAULT_SL_LIMIT_OFFSET_PCT L111; DEFAULT_TICK L651, L654, L656; EMERGENCY_EXIT_BUFFER_PCT and marketable_limit_price L438; calc_sl_limit_price L565; round_to_tick L529; _strong_close L290, L293). A01 M-31's unused import is orders/shadow_tracker.py L56 (A01_AUDIT_2026-11-05.md L1723: "imports PRODUCT_TO_INTENT and never uses it"); grep of shadow_tracker.py finds the name only at L56. Writer's open point 6: see section D. |
+| P4-S160 | CONFIRMED | main.py L3427; SEM L127-129; main.py L3817-3831 (no `enabled=`); CL L1588; SYS L634. |
+| P4-S161 | CONFIRMED | SEM L131, L526-528; CL L1589; SYS L635. |
+| P4-S162 | CONFIRMED | SEM L132, L287; CL L1590; SYS L636. |
+| P4-S163 | CONFIRMED | SEM L133; CL L1591; SYS L637. |
+| P4-S164 | CONFIRMED | SEM L134; CL L1592, L1602-1607; SYS L638. |
+| P4-S165 | CONFIRMED | SEM L130; CL L1593, L1595-1600; SYS L639. |
+| P4-S166 | CONFIRMED | main.py L3829-3830; PM L159; SEM L111, L125, L565-567; CL L346, L351, L357-363, L374-379; SYS L204, L206; PM L124; SEM L62, L438. |
+| P4-S167 | CONFIRMED | main.py L3422-3423, L3557-3558; CL L1208 (1800.0); SYS L537; ORC L1524; CL L1035, L1061-1066; SYS L468, L474. |
+| P4-S168 | CORRECTED | One line wrong: the tag "STRUCT_EXIT" is at SEM L452, not L453. The rest holds (SEM L127-134; CL L1595-1607; PM L27, L124; OM L592). |
+| P4-S169 | CONFIRMED | CS L353-368; main.py L3832, L1737-1741; EV L290-296 (`thread_name_prefix=f"ev_{event_type.__name__}"`). |
+| P4-S170 | CONFIRMED | SEM L136, L520, L580; zone_cache.py L33, L43-44; OP L647, L1775-1776, L1810-1811, L1943-1944, L2295-2296; SS L236, L527-531. |
+| P4-S171 | CONFIRMED | Label right; broker/rate_limiter.py L202-246; CS L363-368; MON L618-630. |
+| P4-S172 | CONFIRMED | SEM L40-42, L138; zone_cache.py L5, L34. |
+| P4-S173 | CONFIRMED | OP L773-839 (L803, L813-833, L784-788); SS L1057-1077 (no trades-status filter). Called at main.py L3955, after the monitor's own `rehydrate_from_store` (L3952) and before `order_monitor.start()` (L3960). |
+| P4-S174 | CONFIRMED | Label right; SEM L204-206; zone_cache.py L51-56. |
+| P4-S175 | CONFIRMED | Label right (INTERPRETATION). The one FH-37 fact is proved from OP L815-832 and SS L1074-1075; the close follows from OP L1776-1786, L2299 (EOD -> EOD_SQUAREOFF), L2328 (LIMIT_TRIPLE -> MIS), OM L661 (EXITING accepted), OM L105-109 (OWN_EOD). The re-tracking is the monitor's (MON L386-482, keyed on the broker id, L423, L463-475), cited only, as the writer says. Writer's open point 7: see section D. |
+| P4-S176 | CONFIRMED | Label right; SS L1074-1075; OP L1778-1780. |
+| P4-S177 | CONFIRMED | SEM L179-185 and each handled path at the lines given; CS L365-368. |
+| P4-S178 | CONFIRMED | OP L2314-2526 at the lines given; P4-S089. |
+| P4-S179 | CONFIRMED | Label right. No logging handler in non-test code turns a CRITICAL log into an alert (core/logger.py L33 "Does not send alerts"; no `logging.Handler` subclass found by git grep). |
+| P4-S180 | CONFIRMED | SEM L529, L565-567, L437-438, L587, L647-656; PM L27, L127-153; ZA L1109-1114, L1436-1452; OP L2340-2341, L2363-2366; broker/cost_calculator.py L291-300; OM L640-673. |
+| P4-S181 | CORRECTED | A NaN candle close does not stop the trail. The zone is selected on the candle's high (LONG) or low (SHORT) (SEM L214-215) and the proposal and the only-tighten test use the band and the stored stop (L526-543); the wrong-side test uses the LTP, and when the quote fails or is not positive its fallback is `float(candle.close)` (L548), a NaN for which both `ltp <= new_sl` and `ltp >= new_sl` are False (Python float semantics: INTERPRETATION), so the guard passes and the modify is sent (L549-571). A NaN close does prevent a break (L289, L292). A NaN band is never selected (L266, L273), so no break and no trail. The other clauses (L644-645, L195-201, L428, L631, negative buffers) are right. |
+| P4-S182 | CONFIRMED | Label right. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

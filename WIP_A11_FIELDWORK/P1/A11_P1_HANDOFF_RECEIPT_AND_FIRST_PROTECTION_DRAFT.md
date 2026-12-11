@@ -944,7 +944,103 @@ STATUS: DONE (7.1 to 7.3)
   runtime, the R:R fallback was used (no surviving runtime evidence examined).
 
 ## 8. Locks, threads, callbacks, restart and errors (H30 to H32); precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE (8.1 to 8.4)
+
+### 8.1 Locks, threads and callbacks (H30)
+
+- P1-S126 FACT (thread and callbacks): all of P1's code runs synchronously on the thread that published the fill event
+  (P1-S001, P1-S023), in Live the order monitor's "order-monitor" daemon thread (order_monitor L508-513). P1's methods
+  start no thread, timer or scheduler and register no callback (OP L2554-2658, L2825-3326, L4182-4385, L4576-4635;
+  FEE L121-211; CO L169-255; LIM L252-525); the LTP-validation route hands the work to `_add_to_exit_retry`
+  (OP L2912-2918), whose LTP-tick subscription is P2's (OP L3361-3429).
+- P1-S127 FACT (locks): the only OrderPlacer lock P1's code takes is `_fill_map_lock` (a `threading.Lock`, OP L647),
+  each time around one dict assignment (OP L2633-2642, L3049-3058, L3070-3079, L3277-3286; P1-S047). No OrderPlacer
+  lock is held across a broker call, a database write or the after-check. The database writes run inside the
+  StateStore's `transaction()` (OM L282, L361; core/state_store.py L1644; the store's locking is A03's); the adapter's
+  rate limiter is acquired inside `place_order` and `cancel_order` (broker/zerodha_adapter.py L622, L1058; A04's).
+  Other writers of `_fill_map` take the same lock: place() (OP L1609-1620; FH-38), `rehydrate_fill_map` (OP L813;
+  FH-37) and the handlers' pops (OP L1810-1811, L1943-1944, L2099-2100).
+- P1-S128 INTERPRETATION (blocking on the monitor thread): one first placement makes, on the monitor's thread, one quote
+  read (LIM L256) and up to two order placements (LIM L382-391, L466-474) or one (CO L200-208), plus cancel calls on a
+  persist failure (section 5), each of which may wait on the adapter's rate limiter (A04's); the monitor's poll cycle
+  does not advance meanwhile (P1-S023). UNKNOWN / NOT ESTABLISHED: the durations (A10 AL-10 stays UNKNOWN).
+
+### 8.2 Restart and recovery (H31)
+
+- P1-S129 FACT (what survives a restart): durable writes of the first protection are the orders rows (P1-S113),
+  `trades.needs_tgt_retry` (P1-S089; the schema comment says it "Survives restart (read from DB each retry cycle)",
+  core/schema.sql L193-197) and `trades.exits_verified` / `exits_verify_detail` (P1-S099); in memory only are the
+  fill-map rows (OP L646) and the monitor's tracking (A04's). At restart the exit rows of the fill map are rebuilt from
+  the orders rows by `rehydrate_fill_map`, and ENTRY rows are not (P1-S117; FH-37, P7's).
+- P1-S130 FACT and INTERPRETATION (no recovery logic in P1's code): P1's methods contain no check, before placing, for
+  exit orders that already exist at the broker or in the orders table (P1-S019, P1-S032, P1-S079), and no idempotency
+  key other than the broker tag, which is the same 16-character trade-id prefix for every order of the trade (P1-S064).
+  INTERPRETATION: a process stop after the adapter accepted an order and before its row was inserted (between LIM
+  L382 / L466 and OP L3025, L3253 or L2600) leaves an order at the broker that no orders row, fill-map row or tracking
+  records, and the restart sources of P7 (the orders rows) do not contain it; what later finds it is outside P1 (A12's
+  reconciler; P7). UNKNOWN / NOT ESTABLISHED: whether such a stop occurred at runtime.
+
+### 8.3 Errors (H32)
+
+- P1-S131 FACT (the error catalogue of the first protection; "generic route" = OP L2909-2945: LTP test, then either the
+  exit retry or CRITICAL + emergency exit + hard kill, never re-raised):
+
+  | Source (file:line) | Raised | Caught / handled | Consequence |
+  |---|---|---|---|
+  | commit_to_used, record_entry_fill (OP L2117-2150 and the route (b)/(c) equivalents) | any | logged, swallowed (P1-S015, P1-S016) | protection proceeds |
+  | target recalculation and its log (OP L2872-2894; CO route L3166-3188) | only from operand types (P1-S034) | not caught | leaves the protective method, the handler and `publish` (EventDispatchError, P1-S022) |
+  | FEE routing (FEE L185-187) | ValueError for another protocol | n/a | unreachable: literal protocols (P1-S061) |
+  | `_circuit_limits` (LIM L256-267) | any | DEBUG log, swallowed | unclamped, unchecked placement (P1-S083) |
+  | clamp of the stop (LIM L324-345) | SLUnplaceableError | OP generic route (`_is_ltp_validation_error` returns False for it, OP L3341-3342) | emergency exit + hard kill |
+  | `calc_sl_limit_price` (LIM L375-379; price_math.py L199-216) | ValueError (trigger <= 0; the side is always BUY or SELL, LIM L135-137) | outside LIM's `try`; OP generic route | emergency exit + hard kill |
+  | SL `place_order` (LIM L381-408) | BrokerError family (core/exceptions.py L158-261) | LIM: CRITICAL log, re-raise; OP generic route | LTP-type errors (OP L3344-3357) -> exit retry (P2's); others -> emergency exit + hard kill |
+  | SL `place_order` | ValueError (zerodha_adapter.py L2090-2115); RateLimitAbortedError, a TradingSystemError raised by the limiter on shutdown (core/exceptions.py L284; broker/rate_limiter.py L236-244; the acquire at zerodha_adapter.py L622 is outside the adapter's `try` at L638) | not caught by LIM; OP generic route (not LTP-type, OP L3345, L3359) | emergency exit + hard kill |
+  | empty SL id (LIM L410-414) | OrderRejectedError | OP generic route | as above |
+  | TGT `place_order` (LIM L465-502) | BrokerError, or an empty id | converted to the SL-only result (P1-S077) | `_persist_sl_only_protected` (section 4.1) |
+  | TGT `place_order` | non-BrokerError (ValueError, RateLimitAbortedError) | not caught by LIM; OP generic route | the accepted SL is unknown to OP (P1-S037) |
+  | CO TGT `place_order` (CO L199-235) | BrokerError (logged, re-raised), other exceptions, empty id (OrderRejectedError) | OP L3202-3220 | CRITICAL + hard kill; no retry, no emergency exit (P1-S051) |
+  | handlers of the generic route: `_add_to_exit_retry`, `_emergency_market_exit`, `_fire_hard_kill_for_unprotected_position` (P2's) | whatever they let out | raised inside OP's `except`, which has no enclosing `try` | would leave the protective method; `_emergency_market_exit` makes calls outside its own `try` blocks (OP L3879, L3886-3888, L3901-3906), and an exception there would skip the hard kill at OP L2944 (P2's to establish, FH-29) |
+  | `self._product_resolver.resolve` (OP L2584, L2994, L3235) | whatever the resolver raises (A04's) | not caught | leaves the method and the handler; accepted orders unrecorded and untracked, no hard kill |
+  | `insert_orders_atomic` (OP L2600, L3025, L3253) | any (for example a duplicate `order_id`, core/schema.sql L316) | persist-failure routes | cancel + hard kill (P1-S042, P1-S088); TypeError on the CO route (P1-S055) |
+  | fill map + `track` (OP L3048-3102, L3275-3306, L2632-2658) | any | CRITICAL; hard kill on the full and CO routes only | rows not cleaned up (P1-S044, P1-S056, P1-S090) |
+  | `mark_needs_tgt_retry` (OP L2619-2629) | any | WARNING, continue | no retry flag (P1-S089) |
+  | `record_exits_verification` (OP L2547, L2970, L4348) | any | swallowed silently (OP L2551-2552, L2973-2974) or ERROR (OP L4349-4353) | verdict column unchanged |
+  | after-check read (OP L4248-4255); alert send (OP L4370-4385) | any | ERROR, return / ERROR | no verdict / no alert |
+  | `cancel_order` per id (OP L4607-4635) | any | CRITICAL, next id | no confirmation (P1-S107) |
+  | hard-kill call (OP L3795-3815; P2's helper) | any from hard_kill | logged (OP L3810-3815) | the kill's outcome is A13's |
+
+### 8.4 Precision, tick size and invalid values (C11)
+
+- P1-S132 FACT (tick): P1's code itself rounds no price to the instrument's tick. The target from `calc_tgt_price` is
+  unrounded (orders/price_math.py L113-116); the stop trigger is `fill_entry.sl_price` as received, snapped only when
+  the clamp runs, and then to `DEFAULT_TICK` 0.05, not the instrument's tick (P1-S074); the SL limit is rounded by
+  `calc_sl_limit_price` to 0.05, directionally (price_math.py L208-213; LIM passes no tick, P1-S075). The adapter snaps
+  price and trigger to the instrument tick (fallback 0.05) after its validation and before submission
+  (broker/zerodha_adapter.py L560-569, L1383-1463; A04's), which OP's comment names "the sole snap point" (OP L928-931).
+  The orders rows store the pre-snap values (P1-S100).
+- P1-S133 FACT (quantity): the adapter requires `isinstance(qty, int)` and qty > 0 (broker/zerodha_adapter.py
+  L2097-2100). Route (a) passes `int(event.filled_qty)`; routes (b) and (c) pass the event's value unconverted
+  (P1-S008), annotated `int` in the event dataclasses (core/events.py L111-133, L196-223), which Python does not
+  enforce; the value is the monitor's `entry.filled_qty` (A04's). INTERPRETATION: a non-int value there would make the
+  adapter raise ValueError at the SL, before any order is placed, and the generic route would follow (P1-S131).
+- P1-S134 FACT (prices): the adapter requires price > 0 for LIMIT and SL orders and trigger > 0 for SL orders
+  (broker/zerodha_adapter.py L2106-2115). P1's code checks neither the stop, nor the SL limit, nor the target before the
+  call (P1-S032, P1-S075, P1-S079); the clamp rejects a non-positive price only when band data exists
+  (price_math.py L335-339; LIM L323). Consequences proved above: a 0.0 fill price (P1-S081, AL-08); a non-positive stop
+  (`calc_sl_limit_price` ValueError or SLUnplaceableError, P1-S131); a non-positive target (SL-only result with band
+  data, else the adapter's ValueError after the SL was accepted, P1-S037).
+- P1-S135 FACT and INTERPRETATION (R-15 at P1's call site): `calc_sl_limit_price`'s docstring says the limit is "Always
+  > 0 for a positive trigger" (price_math.py L188-190); R-15 (A09 PD-04) records that this fails for a SELL trigger
+  below about 0.0503 at the default offset and tick (A09's finding, not re-audited). At LIM L375-379 the returned limit
+  is not tested (P1-S075) and goes to the adapter as the SL price; the adapter's check raises ValueError for a price
+  <= 0 (broker/zerodha_adapter.py L2106-2109) before any order is placed; LIM does not catch it and OP takes the generic
+  route (CRITICAL, emergency exit, hard kill; P1-S036). INTERPRETATION: on P1's route that case yields no protective
+  order, not a stop with a zero limit. UNKNOWN / NOT ESTABLISHED: whether such a trigger reached this code at runtime.
+- P1-S136 FACT (side and direction values): the exit side is derived from `fill_entry.side` in four places with the same
+  rule, "SELL" for "BUY", else "BUY" (OP L2585, L2995, L3236; LIM L135-137; CO L61-62), so an empty or lower-case side
+  yields "BUY"; the direction used by `calc_tgt_price` treats any value other than LONG or BUY as SHORT
+  (price_math.py L79-82). INTERPRETATION: the code-defined sources set side to BUY or SELL and direction to LONG or
+  SHORT at place() (FH-38; P1-S034), so these fall-throughs are not reached on the committed path; no check guards them.
 
 ## 9. The cited-only rows FH-36 and FH-38 (pointers; any fact relied on, proved)
 STATUS: IN PROGRESS

@@ -8,6 +8,8 @@ CO orders/order_protocol_co.py; LIM orders/order_protocol_limit.py. All line num
 Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
 A10 records are leads only ("lead: A10 <ID>"); every fact below is proved from the baseline code.
 No ISSUE / MATCH classification, no V2 design, no recommendation, no fix.
+Statement numbers are unique (P1-S001 to P1-S164). Two stand out of sequence because they were added after later
+sections had been numbered: P1-S137 (section 8.3) and P1-S157 (section 8.1).
 
 ## 1. The handoff receipt (the six calls; A1, A2)
 STATUS: DONE (the protective methods' own behaviour, including whether they raise, is in section 3; cross-referenced)

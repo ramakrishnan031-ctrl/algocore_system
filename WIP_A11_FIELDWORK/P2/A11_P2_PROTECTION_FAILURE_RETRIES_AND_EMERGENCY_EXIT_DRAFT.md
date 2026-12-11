@@ -6,6 +6,9 @@ Baseline: legacy clone at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (static readi
 Labels: FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
 A10 records are leads only ("lead: A10 <ID>"); every fact is proved from the baseline with file:line.
 No ISSUE / MATCH classification, no V2 design, no recommendation, no fix.
+Draft status: COMPLETE, all 13 sections DONE (11-Dec-2026). 210 statements, P2-S001 to P2-S210: FACT 170,
+INTERPRETATION 35, HISTORICAL 3, UNKNOWN / NOT ESTABLISHED 2; no statement carries KNOWN DEFECT (provisional) or OPEN
+QUESTION. Scope questions: SQ-1 and SQ-2 (section 13.2).
 
 Conventions. Paths are at the baseline, relative to the legacy repository root. Abbreviations: TRM
 orders/tgt_retry_manager.py; OP orders/order_placer.py; FEE orders/full_entry_engine.py; LIM
@@ -1076,7 +1079,7 @@ added facts proved here.
 - P2-S193 [FACT] What each P2 path catches and what escapes:
   (a) TRM cycle: a candidate-read error gives ERROR and an empty, "clean" cycle (P2-S022, P2-S046); an exception from
       retry_tgt_for_trade gives ERROR "tgt_retry_manager.retry_raised" with the traceback and the outcome "failed" (TRM
-      L310-320); an exception from _apply_outcome leaves the cycle and counts as a cycle failure (P2-S040 to P2-S042).
+      L309-320); an exception from _apply_outcome leaves the cycle and counts as a cycle failure (P2-S040 to P2-S042).
   (b) retry_tgt_for_trade: a BrokerError from the TGT placement is caught in LIM (P2-S065); a quote failure gives no band
       (P2-S059); a ValueError or RateLimitAbortedError from the adapter, an error from the guards' reads, and an error
       from resolve (P2-S069) escape to the caller; a persist error is caught and the TGT cancelled (P2-S071); a

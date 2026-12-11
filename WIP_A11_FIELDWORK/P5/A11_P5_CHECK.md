@@ -9,7 +9,7 @@ Baselines: legacy clone at 970aabf3c78d777d9d34549e021f7c8e756c7bdb; algocore_sy
 Abbreviations: as BRIEF_P5 (OP, OM, FEE, LIM, CG, CGM, ORC, ZA, SS, SYS).
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P5-S051
+STATUS: IN PROGRESS, continues at P5-S076
 
 Legend: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Every fact
 below was re-read at the legacy baseline 970aabf; A10, P1 to P4 texts were used as leads only. Paths as BRIEF_P5's
@@ -67,6 +67,31 @@ abbreviations; "SS" core/state_store.py.
 | P5-S048 | CONFIRMED | CGM L453-482 (L455-458 holdings, L459-462 product filter, L463-464, L482 `max(0, int(qty))`); ZA L992-1002 (total = quantity + t1_quantity, 0 dropped, product default "CNC"), L1277-1288 (net list, 0 dropped, product default ""). |
 | P5-S049 | CONFIRMED | INTERPRETATION and UNKNOWN correctly labelled; CGM L453-482, comment L466-481 intent text; ZA L995 drops only 0. |
 | P5-S050 | CONFIRMED | CGM L488-491, L498-499 (status "" also when `bg` is falsy, e.g. an empty dict), L510, L515, L519, L531; nothing else of the payload, the trades row or the cache is read in CGM L486-541. |
+| P5-S051 | CONFIRMED | INTERPRETATION from CGM L486-541 (trades status read only at CGM L552 inside `_finalize_gtt_exit`). |
+| P5-S052 | CONFIRMED | CGM L495-496 precedes L498-501; flagged rows still enter `by_trade` (CGM L135-142) and `active_ids` (CGM L323); no clear in A11 code (see P5-S093). |
+| P5-S053 | CONFIRMED | CGM L500, L504-507; the payload's leg or order result is not read (CGM L498-507). |
+| P5-S054 | CONFIRMED | CGM L501, L510-512; SS L2414-2421. |
+| P5-S055 | CONFIRMED | CGM L515-516 (reached only when not triggered, rung 1 having returned). |
+| P5-S056 | CONFIRMED | CGM L519-528, L523-525; `_safe_delete_gtt` swallows (CGM L714-718); finalization regardless. |
+| P5-S057 | CONFIRMED | CGM L531-539. |
+| P5-S058 | CONFIRMED | CGM L541; the INTERPRETATION re-derived from rungs 1-5 (a positive `held` is always taken by rung 2, 3 or 5; zero by rung 4; negative reaches `noop` unless it equals `row_qty`); CG L127. |
+| P5-S059 | CONFIRMED | CGM L500-501, L185, L326; ZA L813 (comment in the paper record); CGM L531-534, L527-528, L631; status writes CGM L555, L605, L631 (via L533, L687, L621), inserts CG L210-221, CGM L234-240; `git grep set_gtt_state_status` (non-test): CGM L555, L605, L631 and scripts/t2_cnc_gtt_realtest.py L345 (CANCELLED) only. |
+| P5-S060 | CORRECTED | The INTERPRETATION over-generalises. Empty holdings and positions with GTTs listed: rows flagged `needs_review` stand down (CGM L495-496) and rows of an M2 trade are skipped (CGM L144-146); of the others, a triggered GTT goes to rung 1 and an active, absent or other-status GTT to rung 4, so every such row is finalised as "GTT_EXIT", and only the active ones are first deleted at the broker (CGM L504-506, L519-528). Empty GTT list with holdings intact: only rows whose `held` equals the row's qty reach rung 5, and only in hours recreate (a second GTT if the first still stands); out of hours they are queued (CGM L531-539); a row whose `held` differs goes to rung 3 with no delete (no GTT present) and is latched (CGM L515-516, L652-666). INTERPRETATION; the UNKNOWN on the broker's empty answers stands (A04 RD-05, OA-17). |
+| P5-S061 | CONFIRMED | CGM L134-147, L138-142, L144-146, L720-728; no latch for this case (`_adopt_warned` and `_paper_carry_warned` are other cases). |
+| P5-S062 | CONFIRMED | `git grep _finalize_gtt_exit` (non-test): definition CGM L544, calls CGM L506, L526, L528, other hits comments/docstrings (CGM L371, L472); CGM L13-14, L521-524, L547-548. |
+| P5-S063 | CONFIRMED | CGM L552-556; SS L2423-2437. EXITING writers exist as stated (OP `_mark_trade_exiting` OP L3817, called OP L3894, L3960, P2's FH-29; also A13's capital/kill_switch.py L1521 and SS L1602, A12/A13's). |
+| P5-S064 | CONFIRMED | CGM L558-563; the INTERPRETATION follows from CGM L561, L583 and `_reprotect`/`_recreate` writing no trades column (CGM L615-650). |
+| P5-S065 | CONFIRMED | CGM L692-712; ZA L1828-1862 (`kite.trades()` translated; paper `[]` L1841-1842); CGM L607-609 log and SS L2461-2464 carry the price only; grep of CG and CGM for `history`, `get_order`, `get_orders`, `.orders(`: none; `get_trades`: CGM L696 call and L372 docstring only. Added text (end of run) checked: correct. |
+| P5-S066 | CONFIRMED | INTERPRETATION from CGM L696-701 (no order-id, quantity or time match) and CGM L704-712; A04 RD-08, RD-12 pointers right. |
+| P5-S067 | CONFIRMED | CGM L566-596 (L572-580 product "CNC", L581-593 one try, L594-596); core/constants.py L5-10; broker/cost_calculator.py L331-337, L338-353 (0.0 with ERROR when None or raising); main.py L3120; release_used ValueError raise at capital/fund_manager.py L1257 and its docstring L1252-1254 (CapitalInvariantViolation per docstring; A09's contract, call site only); return of `record_gtt_close_financials` unused. |
+| P5-S068 | CONFIRMED | SS L2439-2468 (`_now_ist_iso()` at L2456 when no exit_time); CGM L591-593 passes none. INTERPRETATION right. |
+| P5-S069 | CONFIRMED | CGM L597-603; core/events.py L300-345 (async L317-319, sync L321-337, EventDispatchError L338-345); subscribers (`git grep PositionClosed`, non-test): orders/shadow_tracker.py L194 (sync; built main.py L2946), orders/slippage_recorder.py L114 (async; built main.py L3095 inside a try, L3093-3101), ZA L476-477 (paper only). |
+| P5-S070 | CONFIRMED | CGM L605-613; SS L2394-2402; no close_trade, cancel or unregister in CGM L544-613. |
+| P5-S071 | CONFIRMED | Order re-traced (CGM L552, L558-564, L572-580, L581-593, L597-603, L605, L606, L610-612). INTERPRETATION sound; also the unguarded `fetch_one` (CGM L558-559) between (1) and (2) is one source of such an exception, after which the next pass reaches the dup branch (CGM L552-556). |
+| P5-S072 | CONFIRMED | CGM L615-621; no close, booking or release; `held` passed unchanged (CGM L621, L634). |
+| P5-S073 | CONFIRMED | CGM L623-650 (L631, L632, L633-636, L637-639, L640-643, L644, L645-650; L646 outside any try); CG L131-138, L216-221, L114-121. |
+| P5-S074 | CONFIRMED | INTERPRETATION (a)-(d) re-derived from CGM L128, L631-650, CG L222-227, SS L2379-2382, ORC L865-870, CGM L336-346, L159-253. |
+| P5-S075 | CONFIRMED | CGM L533, L621, L634, L687. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

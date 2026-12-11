@@ -533,7 +533,7 @@ this study); MON (A04: the publications and their content only). Thread: the ord
   publish in `_handle_complete` is not inside a try (MON L999-1012), so the monitor's INFO line and `untrack` (L1014-1020)
   are skipped and the poll cycle's handler logs "order_monitor.process_order_failed" (MON L623-630). The fill-map entry
   was already removed (L2294-2296), the trade is not closed, and on the next poll the transition COMPLETE -> COMPLETE
-  returns False (MON L1286-1287), so `_handle_complete` returns before publishing again (L992-994): the close is not
+  returns False (both states terminal, MON L1252-1262), so `_handle_complete` returns before publishing again (L992-994): the close is not
   retried by this path (A12's reconciliation is the remaining route, section 8).
 
 ### 4.3 FH-03: the exit-leg branches of A10's handlers

@@ -637,7 +637,142 @@ do. Thread names are those of the caller that would run it.
   moved at the broker stays where it is.
 
 ## 4. SlBreachMonitor: price source and timing, exposed trades, the emergency order, writes, de-duplication
-STATUS: IN PROGRESS
+STATUS: DONE (4.1 to 4.5)
+
+Every SBM path below is dormant on the committed wiring (P3-S008, P3-S010): the section records what the code would
+do. The thread named is the one the module docstring intends (SBM L13).
+
+### 4.1 Constructor, state, price source and timing
+
+- P3-S070 FACT (constructor and state): `SlBreachMonitor.__init__` (SBM L42-67) takes `state_store` and the
+  optional `adapter=None` (L45), `instrument_cache=None` (L46), `logger` (default
+  `logging.getLogger("sl_breach_monitor")`, L56), `notifier=None` (L48), `mode="LIVE"` (L49),
+  `check_interval_sec=5.0` (L50) and `emergency_exit_buffer_pct=EMERGENCY_EXIT_BUFFER_PCT` (L51; 0.01 at
+  orders/price_math.py L124). Its state: `_token_map` (empty dict, L63), `_last_check_time` (0.0, L64), `_lock` (a
+  `threading.Lock`, L65), `_ltp_cache` (dict symbol -> LTP, L66) and `_fired_trade_ids` (set, L67). It creates no
+  thread, has no `start()` or `stop()`, resolves no effect-telemetry handle (no "effect" or "telemetry" text in SBM)
+  and is constructed by no non-test code (P3-S008).
+- P3-S071 FACT (price source and timing, `on_tick`, L82-100): it reads `instrument_token` and `last_price` (default
+  0.0) from the tick dict and returns when the token is None or `ltp <= 0` (L83-86); it caches the LTP under the
+  symbol only when the token is in `_token_map` (L88-90), outside the lock; then a `time.monotonic()` throttle
+  returns when less than `check_interval_sec` has passed since the last check (L92-94), re-tests under `_lock`, sets
+  `_last_check_time` and runs `_check_breaches()` while holding `_lock` (L96-100). The check is started by a tick of
+  any instrument and covers every exposed trade with that trade's last cached LTP; `_ltp_cache` entries are never
+  removed or aged. The intended thread is the live feed's consumer thread "live-feed-consumer" (data/live_feed.py
+  L142-147) through the tick dispatcher (SBM L13; main.py L2963-2971), which does not call SBM (P3-S008).
+  `set_token_map` (L69-70) has no non-test caller: the `set_token_map` calls in main.py are the candle store's
+  (main.py L3946) (git grep, D-07 exclusions).
+- P3-S072 INTERPRETATION (price source on the committed code): even with `on_tick` wired, `_token_map` would stay
+  empty (P3-S071), no LTP would be cached (L88-90), and `_check_breaches` would skip every trade at L112-114 while
+  still querying the database every 5 s (L103). A tick whose `last_price` is None would raise TypeError at `ltp <= 0`
+  (L85) into the caller. A cached LTP can be as old as the symbol's last tick, so after an unsubscribe or a stall of
+  that symbol the decision would use an old price. These rest on Python semantics and the code text above.
+
+### 4.2 Exposed trades and the breach test
+
+- P3-S073 FACT (`_get_exposed_trades`, L133-159): one `fetch_all` (outside a transaction, core/state_store.py
+  L564-586): `SELECT t.trade_id, t.symbol, t.direction, t.sl_initial, t.qty_filled, (SELECT o2.product FROM orders
+  o2 WHERE o2.trade_id = t.trade_id AND o2.leg IN ('ENTRY','CO') LIMIT 1) AS product FROM trades t WHERE t.status
+  IN ('OPEN', 'PARTIAL') AND t.qty_filled > 0 AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.trade_id = t.trade_id
+  AND o.leg = 'SL' AND o.status IN ('OPEN', 'TRIGGER PENDING', 'SUBMITTED', 'PENDING') AND o.superseded_by IS NULL)`
+  (L140-158). The product subquery has no ORDER BY. No `reconciliation_status` column is read, although the method
+  docstring names "reconciliation_status = 'SL_MISSING'" (L138) and the module docstring says the monitor does not
+  fire when "reconciliation_status = 'OK' or SL order in non-terminal status" (L9-10). The status list omits PARTIAL,
+  UNKNOWN_IN_FLIGHT and the underscore spelling TRIGGER_PENDING, which the orders CHECK allows (core/schema.sql
+  L343-346); PARTIAL and UNKNOWN_IN_FLIGHT are non-terminal states of the order state machine
+  (broker/order_state_machine.py L65-73, L101-105).
+- P3-S074 INTERPRETATION (which trades count as exposed): a trade with a filled quantity in OPEN or PARTIAL counts as
+  exposed when its SL rows are all PARTIAL, UNKNOWN_IN_FLIGHT, TRIGGER_PENDING (underscore), EXPIRED, CANCELLED,
+  FAILED or COMPLETE, or superseded, or when it has no SL row at all. That includes a LIMIT_TRIPLE trade between its
+  entry fill and the insertion of its SL row (OP defers the SL to its exit placement, comment OP L4677-4679; P1's
+  side), every CO trade, whose stop lives inside the bracket (CO L159 `sl_broker_order_id=""`; OP L4680-4689 inserts
+  an SL row only for a non-empty id), and a trade whose SL executed (COMPLETE) before its exit fill reached `trades`.
+  Trades in EXITING or any other status are never examined (L147).
+- P3-S075 FACT (`_check_breaches`, L102-131): for each exposed trade it skips an id in `_fired_trade_ids`
+  (L106-107), takes `float(trade["sl_initial"])` and `int(trade["qty_filled"])` (L110-111), skips a missing or
+  non-positive cached LTP (L112-114), and declares a breach when direction is "LONG" and `ltp <= sl_initial` or
+  "SHORT" and `ltp >= sl_initial` (L116-120); any other direction never breaches. On a breach it calls
+  `_fire_emergency_exit(...)` with the query's product (L122-131), the method's only caller (git grep). The test uses
+  `sl_initial`; SBM reads no SL row's trigger price, no `smart_tgt_state.current_sl` and nothing of BEM, so a stop
+  moved by a trail or a milestone is not the one compared.
+- P3-S076 INTERPRETATION (errors in the pass): a NULL `sl_initial` or `qty_filled` would raise TypeError at L110 or
+  L111, and a database error would raise from L140; each ends the pass for every remaining trade and propagates
+  through `on_tick` (no handler in SBM) to the tick caller, while `_last_check_time` is already set (L99), so the next
+  attempt comes 5 s later.
+
+### 4.3 The emergency order
+
+- P3-S077 FACT (`_fire_emergency_exit`, L161-248, in execution order): (1) the trade id is added to
+  `_fired_trade_ids` (L171) before anything else; (2) exit side "SELL" for LONG, "BUY" otherwise (L172); (3)
+  `intent = PRODUCT_TO_INTENT.get(product or "", "INTRADAY")` (L176; core/constants.py L5-10: MIS -> INTRADAY, CO
+  -> COVER_ORDER, CNC and NRML -> DELIVERY); (4) CRITICAL "sl_breach_monitor.EMERGENCY_SL: ..." (L178-181); (5) when a
+  notifier is set, `send(severity="ERROR", title=f"[{self._mode}] EMERGENCY SL -- {symbol}", body=... "Broker SL
+  order MISSING. Emergency {exit_side} fired." ..., source_module="sl_breach_monitor")` before any placement; a send
+  failure is logged as ERROR and the close proceeds (L183-203); (6) when `mode == "LIVE"` and an adapter is set
+  (L205): tick from `_tick_for` (L212; L72-80, DEFAULT_TICK fallback as in BEM), A09 call site
+  `marketable_limit_price(exit_side, ltp, self._emergency_exit_buffer_pct, tick)` (orders/price_math.py L127-153)
+  -> price, order type "LIMIT" when `ltp > 0` (L213-217), else price 0.0 and "MARKET" (L218-220);
+  `self._adapter.place_order(symbol=..., side=exit_side, qty=qty, price=exit_price, order_type=exit_order_type,
+  intent=intent, tag=truncate_tag_for_broker("sl_breach_exit"))` (L221-229); an empty broker id raises RuntimeError
+  (L230-232); success -> CRITICAL "sl_breach_monitor.emergency_order_placed" (L233-236) and `_update_trade_exit(trade_id,
+  ltp, broker_order_id, exit_side, qty)` (L237); any exception in this block -> CRITICAL
+  "sl_breach_monitor.emergency_order_FAILED: <symbol> error=<exc>" with no traceback (L238-242). (7) Otherwise (mode
+  not "LIVE" or no adapter): INFO "paper_mode_skip" and `_update_trade_exit(trade_id, ltp, None, ...)` (L243-248);
+  paper, not traced.
+- P3-S078 FACT (A04 contract at the placement): `place_order` (broker/zerodha_adapter.py L494-506) receives no
+  `trigger_price` (default 0.0), no `variety` (default "regular") and no `market_protection` (default None). Before
+  the broker call the adapter validates (L560-562), snaps price to tick (L567-569), may coerce a non-INTRADAY intent
+  to INTRADAY under `force_intraday_only` (L578-584), resolves the product (L587) and refuses a CNC product when
+  delivery is disabled with OrderRejectedError (L593-602); live, it acquires the rate limiter outside its `try` (L622)
+  and translates any broker exception (L638-661). Every one of these exceptions, and the rate limiter's
+  BrokerRateLimitError and RateLimitAbortedError (broker/rate_limiter.py L177-L246), ends in SBM's handler at L238.
+  The tag "sl_breach_exit" has 14 characters, so `truncate_tag_for_broker` (`tag[:16]`, core/ids.py L104-124) and the
+  adapter's own truncation (L636-637) leave it unchanged; it carries no trade id. The product resolution and the
+  coercion are A04's.
+- P3-S079 INTERPRETATION (unreachable branch, failure and alert wording): the MARKET branch (L218-220) cannot be
+  reached, because the only caller passes an LTP it has already required to be positive (L112-114, L128). After a
+  failed placement the trade stays in `_fired_trade_ids` (L171), so no later pass of the same process tries again,
+  and the operator has received a message saying the emergency exit "fired" (L191), with the failure only in a
+  CRITICAL log line (L239-242). The docstring's "Telegram CRITICAL alert on every emergency exit" (L18) is an
+  ERROR-severity send (L186) sent before placement, and its "emergency MARKET exit" (L16) is a marketable LIMIT
+  (L213-217).
+
+### 4.4 Writes
+
+- P3-S080 FACT (`_update_trade_exit`, L250-288): one `self._store.transaction()` (L257) runs `UPDATE trades SET
+  exit_reason = 'EMERGENCY_SL_TICK', exit_price = ?, exit_time = ?, updated_at = ? WHERE trade_id = ? AND status IN
+  ('OPEN', 'PARTIAL')` (L258-269), with `exit_price` = the LTP at detection (L237, L248) and both times
+  `now_ist().isoformat()` (L255), and then, when a broker id exists, `INSERT INTO orders (order_id, trade_id, leg,
+  transaction_type, order_type, product, variety, qty_requested, status, placed_at, updated_at) VALUES (?, ?, 'EOD',
+  ?, 'MARKET', 'MIS', 'regular', ?, 'PENDING', ?, ?)` (L270-283). An exception is logged as ERROR
+  "sl_breach_monitor.db_update_failed" with no traceback (L284-288); the store's transaction rolls both statements
+  back and re-raises into that handler (core/state_store.py L505-543). The UPDATE leaves `status` unchanged and its
+  row count is not checked; `trades.exit_reason` has no CHECK (core/schema.sql L146), and the terminal-status trigger
+  fires only on an UPDATE OF status (core/schema.sql L291-300). The INSERT supplies every NOT NULL column without a
+  default (core/schema.sql L316-353) and leg 'EOD' is allowed (L320-322); it writes no `price` (NULL, L331) although
+  a LIMIT price was sent, and writes order_type 'MARKET' and product 'MIS' as literals, whatever order type and
+  product were used.
+- P3-S081 INTERPRETATION (what the writes leave): after a placed emergency order the trade keeps status OPEN or
+  PARTIAL with `exit_reason`, `exit_price` and `exit_time` set before any fill, and `exit_price` is the detection LTP,
+  not a fill price. If the UPDATE matched no row (the trade left OPEN or PARTIAL in between), the INSERT still adds
+  the order row; if the transaction fails, the broker order exists with no `orders` row. SBM does not hand the order
+  to OP's fill handling or to the order monitor, does not cancel the trade's resting exit orders (TGT, any SL) and
+  does not change the trade's status. How other components treat the 'EOD' / 'MARKET' / 'PENDING' row (A12's check9
+  guard counts exactly such rows, orders/order_reconciler.py L2884-2891) and an OPEN trade with exit fields set is
+  outside P3 (section 12).
+
+### 4.5 De-duplication
+
+- P3-S082 FACT (`_fired_trade_ids`): a set (L67), added to before the alert and the order (L171), tested in
+  `_check_breaches` (L106-107), never pruned when a trade closes and cleared only by `reset_fired()` (L294-295);
+  `reset_fired` and `fired_count` (L290-292) have no non-test caller (git grep, D-07 exclusions). The docstring's
+  "Cooldown per trade_id to prevent duplicate emergency exits" (L20) is a permanent mark for the life of the process;
+  the set is not persisted.
+- P3-S083 INTERPRETATION (restart and duplicates): after a restart the set is empty; a trade already handled keeps
+  status OPEN or PARTIAL (P3-S080) and, unless an SL row in the accepted set exists by then, is exposed again, since
+  the query reads neither `exit_reason` nor the 'EOD' row (L140-158); a second emergency order could then be placed
+  for the same position. Within one process at most one emergency order is attempted per trade id, whatever its
+  outcome.
 
 ## 5. Guards against pending, rejected, cancelled, partially filled or executing protection and against other exit paths (D15, D16, each manager's own side)
 STATUS: IN PROGRESS

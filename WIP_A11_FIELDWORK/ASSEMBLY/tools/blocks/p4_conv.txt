@@ -1,0 +1,33 @@
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. Every line reference is
+  at the baseline (paths relative to the clone).
+- **Abbreviations:** OP orders/order_placer.py; OM orders/order_manager.py; SEM orders/structure_exit_manager.py; SS
+  core/state_store.py; ZA broker/zerodha_adapter.py; MON broker/order_monitor.py; CS data/candle_store.py; PM
+  orders/price_math.py (A09); CL core/config_loader.py (A02); SYS config/system_config.yaml (committed values;
+  production values UNKNOWN / NOT ESTABLISHED unless stated); EV core/events.py; ORC orders/order_reconciler.py (A12).
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION,
+  written in brackets after the statement ID. What the code text shows is FACT; a consequence resting only on Python,
+  standard-library or SQLite semantics is INTERPRETATION. No statement in this file carries KNOWN DEFECT (provisional)
+  (Round 4 record, section 6; P4-S087 goes to the AUDIT stage as a candidate point). An inherited item's own
+  classification is quoted unchanged, whatever it says.
+- **Searches:** every git grep in the clone carried the D-07 exclusions; "non-test code" means every tracked *.py file
+  outside tests/ (ops_dashboard/, scripts/ and reports/ included). A10 records were used as leads only. The thread of
+  each path is named from its caller chain. No finding classification, no V2 proposal, no recommendation.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P4 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line "(corrected at check: P4
+  CHECK A, P4-Snnn)", "(corrected at E4: Round 4 record, <point>)" or "(binding correction BC-02, binding record Rev 1)",
+  then the Check line, then, where the record adds to, narrows or departs from the check, "Resolution (<record>,
+  <section or point>): <what it decided>", then "Draft wording:" with the writer's text quoted (for lists, "Draft
+  wording (changed lines):"). A CONFIRMED statement shows the draft text and its Check line. An item that the check
+  found missing carries its check ID and "(added at check: P4 CHECK section B)", then a "Resolution" line from the
+  Round 4 record.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P4_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_DRAFT.md` (SHA-256
+  `2a49a0f72a751f26ffdea344e7c681d53518adcbf939e3af6afc1d3a1c41ab27`), its check `A11_P4_CHECK.md` (SHA-256
+  `1cbc02e65a77f603c6cde0fe2f095cdc87669b03d67a541c598005536fa43a1c`), Claude's
+  `A11_ROUND4_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt` (SHA-256
+  `d85b706ff08a482eb0a9c2b73e83a48a215f5b9a5cd0911aa324f303f38962d7`) and `A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD_REV1.md`
+  (SHA-256 `2856aca58a83752c3e344a0720fa5e2cf2ee408505110269d4af797ba75165d9`); the inherited-handoff ledger, Revision 2
+  as the writer used it (Revision 3 changes row FH-04's part marking to "P4 (studied: exit legs, D-52 D1)" and nothing
+  else of P4's).

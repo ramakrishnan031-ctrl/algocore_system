@@ -1,0 +1,13 @@
+- P4-M02 [FACT] (intent source for P4-S039, P4-S145, AP-04 and the KNOWN DEFECT test (d) there) The kill switch's
+  `_cancel_trade_resting_exits`, which SEM's comment says it mirrors (SEM L367), writes CANCELLED only `WHERE order_id
+  = ? AND status NOT IN (<terminal set>)` and logs INFO when the write is a no-op, with a comment ("M-C8") that names
+  the overwrite of a filled exit as the outcome to avoid (capital/kill_switch.py L1602-1603, L1642-1659). SEM's UPDATE
+  has no such predicate (SEM L396-402). Like SEM, the kill switch does not read the cancel's result (KS L1634-1640);
+  only the status guard differs. The draft cites KS L1651 only in a grep list (draft L466) and does not record this
+  contrast.
+  (added at check: P4 CHECK section B)
+  Resolution (Round 4 record, section 3, MISSED): UPHELD: the kill switch's resting-exit cancel, which SEM says it
+  mirrors (SEM L367), writes CANCELLED only where the status is not terminal, with the "M-C8" comment naming the
+  overwrite of a filled exit as the harm (capital/kill_switch.py L1600-1603, L1642-1659); SEM's UPDATE (L396-402) has no
+  such guard. An intent source for P4-S039, P4-S145, AP-04 and condition (d); condition (c) still fails
+  (structure_exit_enabled false as committed). Consistent with BC-02's "without a status predicate".

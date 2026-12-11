@@ -1,0 +1,12 @@
+- P4-M01 [INTERPRETATION] (adds to P4-S080 and AP-19) When the OrderFilled dispatch for an exit leg raises (the
+  get_trade case of P4-S080), the monitor's `untrack` at MON L1020 is skipped, and no other in-process path untracks a
+  COMPLETE exit leg: the force-close and shutdown cancels skip exit legs (MON L827-828, L550-551), and on every later
+  poll `_handle_complete` returns at MON L992-994 after `_safe_transition` refuses COMPLETE -> COMPLETE with a DEBUG
+  line only (MON L1252-1262). So the leg stays in `_watched` and costs one `get_order_history` broker call per poll
+  cycle until a restart, with no WARNING after the first cycle's "order_monitor.process_order_failed" (MON L623-630).
+  The draft says the close is not retried but not that the leg stays watched.
+  (added at check: P4 CHECK section B)
+  Resolution (Round 4 record, section 3, MISSED): UPHELD: after the P4-S080 dispatch error, MON L1020 (untrack) is
+  skipped; every later poll refuses COMPLETE -> COMPLETE with a DEBUG line (MON L1250-1262) and returns (L992-994), and
+  the force-close and shutdown cancels skip exit legs (L827-828, L550-551): the leg stays watched and polled each cycle
+  until a restart.

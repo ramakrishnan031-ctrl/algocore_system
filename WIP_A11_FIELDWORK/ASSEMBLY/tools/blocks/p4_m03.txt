@@ -1,0 +1,10 @@
+- P4-M03 [FACT] (adds to P4-S077) The list of `_fill_map` writers omits OP.place's SL and TGT blocks, OP L1630 (leg
+  SL, not for CO_PLUS_TGT, L1624-1628) and OP L1655 (leg TGT, L1653), inside `place` (OP L871). Ledger Revision 2
+  cites them under FH-38 (OP:1623-1650, OP:1652-1675, "run only when the protocol returns their ids, and both
+  protocols return them empty at the baseline"); that last point is the ledger's lead and was not proved in this
+  check. No answer in the draft relies on them (P4-S190), so the omission is a completeness point only.
+  (added at check: P4 CHECK section B)
+  Resolution (Round 4 record, section 3, MISSED; section 5, H-3): UPHELD: P4-S077's list of _fill_map writers omits
+  OP.place's SL and TGT blocks (OP L1624-1631, L1653-1656; ledger FH-38, cited only). Completeness only; no answer
+  relies on them. This revises Claude's held point H-3: a pointer to the FH-38 sites is added to P4-S077 at assembly
+  (done there).

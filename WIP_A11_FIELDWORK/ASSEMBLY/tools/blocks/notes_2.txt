@@ -1,0 +1,8 @@
+- N-07 (P4-S192, SQ-2, and ledger Revision 3). P4-S192 (OPEN QUESTION, EV-P4 section 14.3) asks about FH-04 "given
+  that ledger Revision 2 marks FH-04 'P4 (cited)' and D-52 D1 places its exit-leg branch in A11's study". Ledger
+  Revision 3 (its revision note (2)) changed FH-04's marking to "P4 (studied: exit legs, D-52 D1)". No E4 record
+  resolves P4-S192 itself; carried unchanged (the Round 4 record, section 3, says only "FH-04 checked as study
+  statements (D-52 D1)"). Whether P4-S192 stays a scope question is for Claude (P7's consolidated scope questions are
+  P7-S129 to P7-S132).
+- N-08 (P4-M01, monitor lines). The check's item gives MON L1252-1262 for the refused COMPLETE -> COMPLETE; the Round 4
+  record gives L1250-1262. The check's text is carried and the record's lines are in the Resolution line.

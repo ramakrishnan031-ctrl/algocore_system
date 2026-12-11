@@ -107,22 +107,22 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C085 | R4 s.5 (H-2) | P3-S018 | E4-added correction | cites P3-S025 (not P3-S026) for the failed-DELETE case | DONE — EV-P3 s.2.1 P3-S018 |
 | C086 | R4 s.2 | P3 open point 1 (s.12.3) | E4 | the unqualified "is sent" is governed by BC-01 | DONE — the open point's text is in P3 CHECK section D (not carried in the evidence file; the P3 draft has no open-points section); governed by BC-01 at EV-P3 s.2.4 P3-S033 |
 | C087 | BCR s.1; R4 s.4 | P3-S033 | BC-01 | the binding text, character for character | DONE — EV-P3 s.2.4 P3-S033 |
-| C088 | P4 CHECK A; R4 s.3 | P4-S127 | CORRECTED | PARTIAL -> PARTIAL published on every PARTIAL poll | PENDING |
-| C089 | P4 CHECK A; R4 s.3 | P4-S150 | CORRECTED | breakeven L387-412 near-miss, not unrelated; KS M-C8 guard | PENDING |
-| C090 | P4 CHECK A; R4 s.3 | P4-S159 | CORRECTED | SEM L452 | PENDING |
-| C091 | P4 CHECK A; R4 s.3 | P4-S168 | CORRECTED | SEM L452 | PENDING |
-| C092 | P4 CHECK A; R4 s.3 | P4-S181 | CORRECTED | a NaN close does not stop the trail | PENDING |
-| C093 | P4 CHECK A; R4 s.3 | P4-S188 | CORRECTED | AP-41's span KS L956-1017 | PENDING |
-| C094 | P4 CHECK B; R4 s.3 | P4-M01 | MISSED adopted | the leg stays watched after the dispatch error | PENDING |
-| C095 | P4 CHECK B; R4 s.3 | P4-M02 | MISSED adopted | the kill switch's guarded CANCELLED write (M-C8) | PENDING |
-| C096 | P4 CHECK B; R4 s.3 | P4-M03 | MISSED adopted | OP.place's SL and TGT fill-map writers (FH-38) | PENDING |
-| C097 | R4 s.3 (P4-M03; H-3 revised) | P4-S077 | E4-added pointer | pointer to the FH-38 sites (OP L1624-1631, L1653-1656) | PENDING |
-| C098 | R4 s.3 (open point 9) | P4-S090 | E4-added correction | grep list adds OP L2672 and L3959 comment sites | PENDING |
-| C099 | R4 s.5 (H-4) | P4-S026 | E4 format fix | "models.py" with its directory | PENDING |
-| C100 | R4 s.5 (H-4) | P4-S174 | E4 format fix | "zone_cache.py" with its directory | PENDING |
-| C101 | R4 s.5 (H-4) | P4 draft line 441 | E4 format fix | broken path "broker/" + "rate_limiter.py" joined | PENDING |
-| C102 | R4 s.3 | P4-S087 | E4 addition (no text change) | Claude takes no position; A04's records checked; candidate point for the AUDIT | PENDING |
-| C103 | BCR s.2; R4 s.4 | P4-S145 | BC-02 | the binding text, character for character | PENDING |
+| C088 | P4 CHECK A; R4 s.3 | P4-S127 | CORRECTED | PARTIAL -> PARTIAL published on every PARTIAL poll | DONE — EV-P4 s.7 P4-S127 |
+| C089 | P4 CHECK A; R4 s.3 | P4-S150 | CORRECTED | breakeven L387-412 near-miss, not unrelated; KS M-C8 guard | DONE — EV-P4 s.9.1 P4-S150 |
+| C090 | P4 CHECK A; R4 s.3 | P4-S159 | CORRECTED | SEM L452 | DONE — EV-P4 s.10.1 P4-S159 |
+| C091 | P4 CHECK A; R4 s.3 | P4-S168 | CORRECTED | SEM L452 | DONE — EV-P4 s.10.2 P4-S168 |
+| C092 | P4 CHECK A; R4 s.3 | P4-S181 | CORRECTED | a NaN close does not stop the trail | DONE — EV-P4 s.11.4 P4-S181 |
+| C093 | P4 CHECK A; R4 s.3 | P4-S188 | CORRECTED | AP-41's span KS L956-1017 | DONE — EV-P4 s.13.2 P4-S188 |
+| C094 | P4 CHECK B; R4 s.3 | P4-M01 | MISSED adopted | the leg stays watched after the dispatch error | DONE — EV-P4 s.4.2 P4-M01 |
+| C095 | P4 CHECK B; R4 s.3 | P4-M02 | MISSED adopted | the kill switch's guarded CANCELLED write (M-C8) | DONE — EV-P4 s.2.4 P4-M02 |
+| C096 | P4 CHECK B; R4 s.3 | P4-M03 | MISSED adopted | OP.place's SL and TGT fill-map writers (FH-38) | DONE — EV-P4 s.4.1 P4-M03 |
+| C097 | R4 s.3 (P4-M03; H-3 revised) | P4-S077 | E4-added pointer | pointer to the FH-38 sites (OP L1624-1631, L1653-1656) | DONE — EV-P4 s.4.1 P4-S077 |
+| C098 | R4 s.3 (open point 9) | P4-S090 | E4-added correction | grep list adds OP L2672 and L3959 comment sites | DONE — EV-P4 s.4.4 P4-S090 |
+| C099 | R4 s.5 (H-4) | P4-S026 | E4 format fix | "models.py" with its directory | DONE — EV-P4 s.2.2 P4-S026 |
+| C100 | R4 s.5 (H-4) | P4-S174 | E4 format fix | "zone_cache.py" with its directory | DONE — EV-P4 s.11.2 P4-S174 |
+| C101 | R4 s.5 (H-4) | P4 draft line 441 | E4 format fix | broken path "broker/" + "rate_limiter.py" joined | DONE — EV-P4 s.3.2 P4-S066 (the statement holding draft line 441; path joined; marker and Resolution line) |
+| C102 | R4 s.3 | P4-S087 | E4 addition (no text change) | Claude takes no position; A04's records checked; candidate point for the AUDIT | DONE — EV-P4 s.4.4 P4-S087 (Resolution line; text unchanged) |
+| C103 | BCR s.2; R4 s.4 | P4-S145 | BC-02 | the binding text, character for character | DONE — EV-P4 s.8.3 P4-S145 |
 | C104 | P5 CHECK A; R6 s.2 | P5-S007 | CORRECTED | main.py L3880 runs the first reconcile_once | PENDING |
 | C105 | P5 CHECK A; R6 s.2 | P5-S010 | CORRECTED | further readers of the switches | PENDING |
 | C106 | P5 CHECK A; R6 s.2 | P5-S013 | CORRECTED | intent-source citations | PENDING |
@@ -261,6 +261,14 @@ decided by the assembler; every item is for Claude.
   product (for example a CNC row) and this trade's MIS row)": two "for example" in one parenthesis. Left as applied.
 - N-06 (P1-S024, P1-S143). Both CONFIRMED with notes; the Round 2 record (section 2) says "notes added as the checker
   gives them". The notes are in the Check lines; a Resolution line says so. Statement text unchanged.
+- N-07 (P4-S192, SQ-2, and ledger Revision 3). P4-S192 (OPEN QUESTION, EV-P4 section 14.3) asks about FH-04 "given
+  that ledger Revision 2 marks FH-04 'P4 (cited)' and D-52 D1 places its exit-leg branch in A11's study". Ledger
+  Revision 3 (its revision note (2)) changed FH-04's marking to "P4 (studied: exit legs, D-52 D1)". No E4 record
+  resolves P4-S192 itself; carried unchanged (the Round 4 record, section 3, says only "FH-04 checked as study
+  statements (D-52 D1)"). Whether P4-S192 stays a scope question is for Claude (P7's consolidated scope questions are
+  P7-S129 to P7-S132).
+- N-08 (P4-M01, monitor lines). The check's item gives MON L1252-1262 for the refused COMPLETE -> COMPLETE; the Round 4
+  record gives L1250-1262. The check's text is carried and the record's lines are in the Resolution line.
 
 ## 4. Self-check
 

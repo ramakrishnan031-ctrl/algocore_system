@@ -491,7 +491,116 @@ site only); ZA L1084-1155 (A04 contract). Reachable only with structure_exit_ena
   manager's state, and its lock guards only the debounce map (L520, L580).
 
 ## 4. The exit-fill dispatcher and the exit-leg branches (FH-02, FH-03, FH-04)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S075 to P4-S091. Code: OP L1767-1786 (FH-02), OP L1788-1829 and
+L1914-1959 (FH-03, exit-leg branches only), OM L143-171 with OM L726-752 (FH-04, exit-leg rows; D-52 D1 places it in
+this study); MON (A04: the publications and their content only). Thread: the order monitor's poll thread.
+
+### 4.1 The events that carry an exit leg, their subscribers and their thread
+- P4-S075 [FACT] In non-test code the order events are constructed only by the order monitor: OrderFilled (MON
+  L999-1012, in `_handle_complete`), OrderPartiallyTerminated (MON L1037-1051, in `_handle_terminal`) and
+  OrderStatusChanged (MON L1334-1342, in `_safe_transition`), plus the paper fill synthesiser's OrderFilled (ZA L2394;
+  paper only, not traced) (git grep of the three class names followed by "(" in non-test code).
+- P4-S076 [FACT] Subscribers (git grep of `subscribe(` with these classes in non-test code): OrderStatusChanged — OM
+  (OM L143-144) and OP (OP L700); OrderFilled — OP (OP L693) and the slippage recorder with `async_dispatch=True`
+  (orders/slippage_recorder.py L113); OrderPartiallyTerminated — OP only (OP L697). main.py builds OM (main.py
+  L3046-3050) before OP (L3061), so OM's handler is registered, and called, first; sync handlers run in registration
+  order on the publishing thread and an async one on its own single-thread executor (EV L290-298, L317-327). The sync
+  handlers studied here therefore run on the order monitor's poll thread (MON L596-631; OP docstring L1771-1772). The
+  one main-thread publication, at shutdown, concerns ENTRY legs only (P1-M01 as checked; MON L564).
+- P4-S077 [FACT] An exit leg reaches OP's handlers only if OP's `_fill_map` holds its internal id. The map is written
+  for SL and TGT legs by OP's own exit placements (OP L2634, L3050, L3071, L3278: P1's functions; L2786, L3708, L3729:
+  P2's), for the emergency exit's EOD leg (OP L3977, P2's), and after a restart by `rehydrate_fill_map` keyed by the
+  broker id (OP L815-824; FH-37, cited); never by the structure exit (P4-S050) or the EOD square-off (OP L403-404).
+  `_FillEntry` raises ValueError for a leg outside `_VALID_LEGS` = {ENTRY, SL, TGT, EOD} (OP L411, L520-524), and its
+  exit-leg `order_protocol` and `direction` fields are described as "populated for symmetry but not consulted" (OP
+  L491-492), though `_handle_exit_fill` reads both (OP L2324, L2328, L2437, L2490).
+
+### 4.2 FH-02: the fill dispatcher
+- P4-S078 [FACT] `_on_order_filled(event)` (OP L1767-1786) takes `event.internal_order_id` (L1774), and under
+  `_fill_map_lock` (a `threading.Lock`, OP L645-647) gets the entry without removing it (L1775-1776); with no entry it
+  returns silently (L1778-1780); an ENTRY leg goes to `_handle_entry_fill` (L1783-1784, A10's) and every other leg to
+  `_handle_exit_fill(event, fill_entry)` (L1785-1786), which removes the entry under a second acquisition of the lock
+  (L2294-2296). An OrderFilled whose internal id is not in the map, such as the structure exit's flatten (P4-S050),
+  produces no action and no log line in OP.
+- P4-S079 [INTERPRETATION] Between the get (L1776) and the pop (L2296) the entry stays in the map. All three OP
+  handlers run on the single poll thread (P4-S076), and the monitor publishes OrderFilled once per transition to
+  COMPLETE and untracks afterwards (MON L992-994, L1020), so a second OrderFilled for one internal id is not produced by
+  the monitor's normal path; a re-delivered one would find no entry and return.
+- P4-S080 [INTERPRETATION] In `_handle_exit_fill` the store read `self._om.get_trade(trade_id)` (L2314; OM L756-761) is
+  the one call outside a try that can raise from the database (the KeyError of L2299 needs a leg outside
+  `_LEG_TO_EXIT_REASON`, which `_VALID_LEGS` excludes for non-ENTRY legs). Such an exception leaves `_on_order_filled`;
+  EventBus.publish logs it, calls the remaining sync subscribers and raises EventDispatchError (EV L325-345); the
+  publish in `_handle_complete` is not inside a try (MON L999-1012), so the monitor's INFO line and `untrack` (L1014-1020)
+  are skipped and the poll cycle's handler logs "order_monitor.process_order_failed" (MON L623-630). The fill-map entry
+  was already removed (L2294-2296), the trade is not closed, and on the next poll the transition COMPLETE -> COMPLETE
+  returns False (MON L1286-1287), so `_handle_complete` returns before publishing again (L992-994): the close is not
+  retried by this path (A12's reconciliation is the remaining route, section 8).
+
+### 4.3 FH-03: the exit-leg branches of A10's handlers
+- P4-S081 [FACT] `_on_order_partially_terminated(event)` (OP L1788-1829) removes the entry under the lock (L1809-1811),
+  returns silently if there is none (L1813-1815), and for any leg other than ENTRY logs WARNING
+  "order_placer.partial_terminated_exit_leg_skipped" with internal id, trade_id, leg, `event.reason` and
+  `event.filled_qty`, and returns (L1818-1829; comment L1817). FH-03's range OP:1817-1830 in ledger Revision 2 starts at
+  the comment and ends at a blank line; the branch's statements are L1818-1829.
+- P4-S082 [FACT] `_on_order_status_changed(event)` (OP L1914-1959) upper-cases `event.status` (L1938) and returns unless
+  it is CANCELLED, REJECTED, FAILED or EXPIRED (L1939-1940); otherwise it removes the entry under the lock (L1942-1944),
+  returns if there is none (L1945-1946), and for a non-ENTRY leg logs WARNING "order_placer.terminal_status_exit_leg_skipped"
+  with internal id, trade_id, leg, status and `event.qty_filled`, and returns (L1948-1959). The docstring gives the
+  reason: exit legs "have different capital accounting (release_used, not commit/release reservation) and are outside
+  scope of FIX-017 / FIX-028" (L1931-1933).
+- P4-S083 [FACT] Of the four statuses tested at L1939, the monitor publishes only CANCELLED and FAILED for an exit leg:
+  a Kite CANCELLED goes to `_handle_terminal(entry, "CANCELLED")` and a Kite REJECTED to `_handle_terminal(entry,
+  "FAILED")` (MON L779-783); EXPIRED is in none of the monitor's Kite status sets (MON L85-89), so a Kite EXPIRED is
+  logged as "order_monitor.unknown_status" with no transition and no event (MON L785-790). OP's REJECTED and EXPIRED
+  branches are reached by no live publication.
+- P4-S084 [INTERPRETATION] For an exit leg both branches end the placer's handling of that leg: the entry leaves the
+  map, nothing is written by OP, the trade row is not touched, no capital is released, no protection is placed again
+  for any quantity still open, and no alert is sent (L1818-1829, L1948-1959 contain only the log call). A partially
+  filled exit leg that then terminates therefore leaves the filled part recorded only in the leg's orders row (through
+  FH-04, P4-S086) and the trade OPEN or PARTIAL with its entry quantity (section 7).
+
+### 4.4 FH-04: OM._on_order_status_changed for exit-leg orders rows
+- P4-S085 [FACT] OM's handler (OM L148-171) computes `filled_at = now_ist().isoformat()` only for status "COMPLETE"
+  (L155) and calls `update_order_status(broker_order_id=event.broker_order_id, status=event.status,
+  qty_filled=event.qty_filled, avg_fill_price=event.avg_fill_price, rejection_reason=getattr(event, "rejection_reason",
+  None), filled_at=filled_at)` (L156-163); any exception logs ERROR "order_manager.on_order_status_changed_failed" with
+  internal id, broker id, status and error, and is not re-raised (L164-171; docstring L151-152). `update_order_status`
+  (OM L726-752) runs, in one store transaction, `UPDATE orders SET status = ?, qty_filled = ?, avg_fill_price = ?,
+  rejection_reason = COALESCE(?, rejection_reason), filled_at = COALESCE(?, filled_at), updated_at = ? WHERE order_id =
+  ?` (L738-752): no status predicate, and the row count is not read.
+- P4-S086 [FACT] (A04 content, consumed) The event's values come from the monitor's watch entry: `qty_filled =
+  entry.filled_qty` and `avg_fill_price = entry.avg_fill_price if > 0.0 else None` (MON L1322-1326); the entry's fill
+  fields default to 0 and 0.0 (MON L67-68) and are updated only in `_handle_partial` (MON L895-897). `_handle_complete`
+  computes `final_qty`/`final_price` for OrderFilled (MON L989-990) but does not store them on the entry before its
+  transition publishes OrderStatusChanged (L992), and the transition's event precedes OrderFilled (L992, then
+  L999-1012).
+- P4-S087 [INTERPRETATION] So the orders row of an exit leg that filled without a PARTIAL poll being seen is written
+  COMPLETE with qty_filled 0 and avg_fill_price NULL (filled_at set), and one seen PARTIAL first keeps the last partial
+  figures. Nothing in the exit-fill path writes the leg's fill to its orders row afterwards: `_handle_exit_fill` writes
+  only the trades row (through close_trade, OM L640-673) and makes no orders write (OP L2275-2526). Rows reach the
+  states OPEN (MON L879), PARTIAL (L908), COMPLETE (L992), CANCELLED or FAILED (L1064) from these events; the monitor
+  never writes EXPIRED, and REJECTED is not a storable value (core/schema.sql L343-346).
+- P4-S088 [INTERPRETATION] With no status predicate, an event overwrites whatever the row holds: a CANCELLED written by
+  the structure exit's cancel helper (P4-S037) is replaced by COMPLETE if the leg in fact filled, and a later CANCELLED
+  or FAILED event replaces COMPLETE only if the monitor transitions again, which its terminal-to-terminal rule prevents
+  (MON L1252-1262). An event for an order with no row (for example the flatten's EOD row before its INSERT commits,
+  P4-S052) changes nothing and is not reported.
+- P4-S089 [INTERPRETATION] For exit legs neither OrderStatusChanged handler raises: OM swallows (L164-171) and OP only
+  logs (L1948-1959) or returns (L1939-1940, L1945-1946). The path that ends in "order_monitor.status_changed_publish_failed"
+  (MON L1343-1349; P1-M02 as checked) is therefore not reached through these handlers for an exit leg; it remains for a
+  failure inside the publish itself.
+- P4-S090 [FACT] (L1-049 A04 MO-16, A11 side) An exit leg that stays PARTIAL is never cancelled by the monitor: the
+  immediate partial cancel is for ENTRY (MON L911), the stuck-PARTIAL timeout excludes SL, TGT and EOD (MON L943-944),
+  the fill timeout returns for them (MON L1085-1086), the price-movement cancel is for ENTRY (MON L1149-1150) and the
+  force close skips them (MON L828-829). In P4's code an OrderStatusChanged(PARTIAL) reaches OM, which writes the row
+  PARTIAL with the cumulative quantity (P4-S085), and OP, which returns at L1939-1940; no OrderFilled is published for
+  PARTIAL (MON L979). P4's code (SEM; OP L1767-1959 exit branches, L2275-2574, L4468-4574; OM L148-171, L508-752) has
+  no timeout, re-placement or alert for such a leg (git grep of "PARTIAL" in OP, OM, SEM and the smart-target manager
+  finds only trade-status tests and an entry alert title: OM L661, OP L1907, L2680, L3524, SEM L230).
+- P4-S091 [FACT] An exit leg whose order history the monitor finds empty past its threshold is "orphan confirmed":
+  `_fire_orphan` calls the orphan callback and untracks it (MON L747-757, L871-875); main.py's callback logs CRITICAL,
+  calls `kill_switch.soft_kill(reason="orphan_order:...")` and sends a CRITICAL alert (main.py L820-843, wired at
+  L3005). No order event is published on this path, so OP's map entry for the leg stays and OM's row is not updated.
 
 ## 5. The exit-fill handler and the trade close (FH-30, FH-33, FH-31)
 STATUS: IN PROGRESS

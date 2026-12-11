@@ -18,3 +18,8 @@
 11-Dec-2026 12:46 IST P1 writer read-through sections 4 to 7 (corrections only)
 11-Dec-2026 12:50 IST P1 writer final read-through done (sections 8 to 12; three line ranges corrected in 3.x/4.4 and 12.1); draft complete; statements P1-S001-P1-S164
 11-Dec-2026 13:40 IST P1 checker skeleton created
+11-Dec-2026 13:58 IST P1 checker statements 001-025 done
+11-Dec-2026 13:58 IST P1 checker statements 026-050 done
+11-Dec-2026 13:58 IST P1 checker statements 051-075 done
+11-Dec-2026 13:58 IST P1 checker statements 076-100 done
+11-Dec-2026 13:58 IST P1 checker statements 101-110 done

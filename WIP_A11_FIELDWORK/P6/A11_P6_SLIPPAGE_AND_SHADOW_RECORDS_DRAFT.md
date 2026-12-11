@@ -646,7 +646,86 @@ STATUS: DONE
   tracker's is a post-close simulation, disabled as committed (P6-S013).
 
 ## 6. Writes and status setters, predicates and sources of written figures (G28 input; A4 input)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 6.1 Every write, in execution order per path
+- P6-S089 [FACT] The code writes six things, all through A03's store (call sites only); no other SQL write is issued
+  from SR or ST (grep of both files: no `execute(`; the only store calls are those below plus the reads of sections 2
+  and 3):
+  (W1) `insert_order_execution_log(row)` (SR L149), an INSERT of the supplied whitelisted columns (core/state_store.py
+  L2573-2574, L2554-2571); (W2) `insert_market_execution_context({...})` (SR L175-182; L2579-2580); (W3)
+  `insert_trade_slippage_log(row)` (SR L190; L2576-2577); (W4) `insert_inning(inning1)` (ST L388; L2796-2834); (W5)
+  `insert_inning(new_inning)` (ST L517); (W6) `update_inning_close(...)` (ST L562-571; L2836-2870). Order on the
+  `OrderFilled` path: W1 then W2, on the recorder's OrderFilled worker (P6-S022, P6-S027). On the `PositionClosed`
+  path: W3 on the recorder's PositionClosed worker, and, independently, on the publisher's thread, W4 and, when the
+  cascade conditions hold, W5 (P6-S046, P6-S047). On a tick: W6 and, on a cascade, W5 (P6-S049, P6-S059). At EOD: W6
+  for each active inning (P6-S061).
+- P6-S090 [FACT] Predicates and match checks. W1 to W5 are plain INSERTs with no predicate. W1, W2 and W3's tables
+  have no UNIQUE constraint and no FOREIGN KEY on their trade or order columns (core/schema.sql TABLES 31 to 33;
+  `parent_trade_id`, `trade_id`, `order_id` are plain TEXT); `leg` and `symbol` of W1, `trade_date`, `symbol`,
+  `strategy_name` and `side` of W3, and `symbol` of W2 are NOT NULL, which the recorder's literals "UNKNOWN", "?" and
+  the date fallback satisfy (SR L133, L225-227). W4 and W5 meet `UNIQUE(trade_id, inning_number)` and `FOREIGN KEY
+  (trade_id) REFERENCES trades(trade_id)` with `PRAGMA foreign_keys = ON` (core/state_store.py L107-113). W6 matches the
+  natural key `trade_id = ? AND inning_number = ?` only, with no test of the row's current exit fields and no row-count
+  check (P6-S057).
+- P6-S091 [FACT] Results and failures. W1, W2 and W3 go through `_best_effort_insert`, which returns False on any
+  exception without a log (core/state_store.py L2554-2571); the recorder reads none of the three results (SR L149, L175,
+  L190). W4 and W5 raise on failure and the tracker catches it, logs ERROR and returns (ST L387-394, L516-523). W6
+  raises on failure and the tracker catches it, logs ERROR and keeps the inning in memory (ST L561-579).
+
+### 6.2 Status setters on innings (L1-025, P6 side; A4 input)
+- P6-S092 [FACT] The innings table has no status column; an inning's state is carried by its exit fields (DDL
+  `exit_reason TEXT -- SL | TGT | EOD | OPEN; null until closed`, core/schema.sql TABLE 16). The tracker writes:
+  inning 1 already closed, with `exit_reason` "SL", "TGT" or "EOD" from the mapping (P6-S043); innings 2 and later open,
+  with the six exit fields NULL (ST L506-511); and, at close, "SL" or "TGT" from `_check_hit` or "EOD" from the EOD
+  handler (ST L265, L449). It never writes "OPEN" (grep of ST: the literal occurs nowhere). In memory an open inning is
+  an entry of `_active_innings` (P6-S081).
+- P6-S093 [INTERPRETATION] (L1-025, innings side) The close setter W6 has neither a from-state predicate nor a match
+  check: a repeated or late call for the same trade and inning number overwrites all six exit fields of a row that is
+  already closed. Two such callers exist: the tick path (`on_tick`, feed consumer thread, ST L262-265, which calls
+  `_close_inning` outside the lock for innings copied under it) and the EOD path (`_on_eod_complete`, EOD publisher's
+  thread, ST L445-449, for innings copied at L442). Each call updates and then pops under the lock (L560-580) without
+  testing whether the inning is still active, so when both reach the same inning the later write wins: an "SL" or "TGT"
+  close can be replaced by "EOD" at the fallback price, or the reverse. A tick close that passed its cascade test
+  before the EOD handler set `_eod_fired` can register a new inning after the EOD copy was taken; if it registers before
+  the clear at L455-456 it is dropped from memory while its row stays open, and if after, it stays active after EOD.
+  The insert setters W4 and W5 cannot overwrite (UNIQUE). KNOWN DEFECT test (A01_AUDIT section 1.6): (a) holds (the
+  close mechanism: update and pop under the lock, ST L560-580); (b) holds for the case "both callers reach the same
+  inning", since the second UPDATE has no predicate and always writes; (c) fails: every path needs `enabled` true, which
+  the committed configuration does not select (SYS L504) and no documented option sets (precedent A01 C7c); (d) is not
+  examined further once (c) fails (the H-13 comment, ST L556-559, addresses only the failed-write case). So FACT and
+  INTERPRETATION only.
+
+### 6.3 Sources of each written figure, and where two sources can disagree (G28 input)
+- P6-S094 [FACT] W1 `order_execution_log`: event (internal order id, symbol, side, expected and fill prices, monitor's
+  slippage percentage, filled quantity, fill time), `orders` row (leg, order type, requested quantity, placed time, trade
+  id fallback), `trades` row (signal id fallback, strategy, tolerance fields), and the recorder's own arithmetic
+  (`slippage_rs`, `is_partial`) and literals (`status` "COMPLETE", `leg` "UNKNOWN") (P6-S022). W2
+  `market_execution_context`: the enrichment (trade id, leg), the event (symbol, fill price as `ltp`), the broker quote
+  (bid, ask, quantities, volume, `ltp` only when the fill price is missing) and the clock (`captured_at`) (P6-S025,
+  P6-S027). W3 `trade_slippage_log`: the `trades` row only, plus the bands and, for a missing `created_at`, the clock
+  (P6-S031).
+- P6-S095 [FACT] W4 inning 1: the `trades` row (direction, symbol, entry price, `sl_initial`, `tgt_initial`,
+  `exit_reason`, `entry_time` or `created_at`, `exit_time`), the `PositionClosed` event (`exit_price`), and the clock
+  when `exit_time` is empty (P6-S043, P6-S044). W5 inning 2 or later: the previous inning (entry price and time) and
+  the `trades` row's entry, stop and target through the effective percentages (P6-S053 to P6-S055, P6-S065). W6: the tick
+  `last_price` (tick close) or `_last_price`, else the inning's entry price (EOD close), and the clock for `exit_ts` and
+  `duration_sec` (P6-S049, P6-S056, P6-S061).
+- P6-S096 [INTERPRETATION] Pairs of sources that can disagree (P7 consolidates G28):
+  (1) exit price: inning 1 takes the event's `exit_price` while the roll-up takes `trades.exit_price`. OP writes the
+  same float to both (OP L2340, L2370-2378, L2472-2480); the reconciler publishes even when its financials write failed
+  (orders/order_reconciler.py L1391-1405, then L1406), and the GTT close publishes even when its release and financials
+  failed (orders/cnc_gtt_monitor.py L581-596, then L597), leaving `trades.exit_price` NULL while the event carries a
+  price, so the roll-up then has NULL exit figures and `actual_rr` while inning 1 has a price.
+  (2) stop and target: both records use `sl_initial` and `tgt_initial` (P6-S037, P6-S044), which can differ from the
+  stop in force at exit and from the target leg recomputed from the fill (FH-36; P1, P2).
+  (3) exit reason: the roll-up stores `trades.exit_reason` as written ("SL_HIT", "EOD_SQUAREOFF", "MANUAL",
+  "GTT_EXIT", ...), the inning maps every value other than "SL_HIT" and "TGT_HIT" to "EOD" (P6-S043).
+  (4) trade and signal ids on W1: the event's value wins over the `orders` and `trades` rows (SR L130, L272-273).
+  (5) times: W1's `fill_timestamp` is the monitor's poll time, W2's `captured_at` the recorder's insert time, inning
+  1's `exit_ts` the trade's `exit_time` (P6-S024, P6-S028, P6-S043).
+  (6) price band: the roll-up's label from `entry_target_price` against OP's from the signal trigger price (P6-S085).
+  (7) quantities and prices substituted by the monitor reach W1, W3 and W4 unmarked (P6-S039).
 
 ## 7. Tracking and restart (A3, H31, P6 side)
 STATUS: IN PROGRESS

@@ -976,10 +976,10 @@ STATUS: DONE
   (CG L1-262). Which database the script's store object opens, and whether any module the script imports opens the live
   database, is not established from A11's side: A03 U-28's UNKNOWN stays with A19 (and A03) (UNKNOWN / NOT
   ESTABLISHED).
-- P5-S116 FACT (the boundary as the script's own text frames it; intent text, HISTORICAL): the script's docstring calls
-  itself a market-hours real-API proof (scripts/t2_cnc_gtt_realtest.py L3) and the CG and placer docs describe it as
-  the gate before enabling delivery (CG L14-17 does not name it; the repository map PATHS.md L359 does). Whether the
-  script was ever run against the broker is UNKNOWN / NOT ESTABLISHED and is A19's question.
+- P5-S116 HISTORICAL (the boundary as the legacy texts frame it; intent text only): the script's first docstring line
+  calls it "SLICE2.5-P1 T2: REAL-API proof (MARKET HOURS ONLY)" (scripts/t2_cnc_gtt_realtest.py L3), and the
+  repository map PATHS.md L359 lists it as the "market-hours real-API/TPIN proof — the blocker before enabling
+  delivery". Whether the script was ever run against the broker is UNKNOWN / NOT ESTABLISHED and is A19's question.
 
 ## 12. Inherited items, M1 records and the M2 pointer (ID -> statements)
 STATUS: IN PROGRESS

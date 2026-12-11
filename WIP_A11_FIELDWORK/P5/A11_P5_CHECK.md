@@ -9,7 +9,7 @@ Baselines: legacy clone at 970aabf3c78d777d9d34549e021f7c8e756c7bdb; algocore_sy
 Abbreviations: as BRIEF_P5 (OP, OM, FEE, LIM, CG, CGM, ORC, ZA, SS, SYS).
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P5-S076
+STATUS: IN PROGRESS, continues at P5-S101
 
 Legend: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Every fact
 below was re-read at the legacy baseline 970aabf; A10, P1 to P4 texts were used as leads only. Paths as BRIEF_P5's
@@ -92,6 +92,31 @@ abbreviations; "SS" core/state_store.py.
 | P5-S073 | CONFIRMED | CGM L623-650 (L631, L632, L633-636, L637-639, L640-643, L644, L645-650; L646 outside any try); CG L131-138, L216-221, L114-121. |
 | P5-S074 | CONFIRMED | INTERPRETATION (a)-(d) re-derived from CGM L128, L631-650, CG L222-227, SS L2379-2382, ORC L865-870, CGM L336-346, L159-253. |
 | P5-S075 | CONFIRMED | CGM L533, L621, L634, L687. |
+| P5-S076 | CONFIRMED | CGM L668-673, L94, L535-538; INTERPRETATION from ORC L677-687 (poll path passes `in_hours=True` only when the predicate is true) and ORC L437. |
+| P5-S077 | CONFIRMED | CGM L675-689 (L678-680, L683 unguarded, SS L2370-2377, L684-688); gather follows at CGM L122. INTERPRETATION sound (sweep CGM L336-357 deletes the old still-active GTT whose row is now EXPIRED). Precision: a lost queue entry is re-detected by the next pass that reaches rung 5, which in hours recreates directly (CGM L531-534), not only by a start-up pass. |
+| P5-S078 | CONFIRMED | CGM L173-177, L183-191 (SS L2384-2392 int conversion), L193-200, L203-205, L207-231, L233-245 (SS L2338-2342 stamps `last_verified_at = created_at`), L246-252; reads at CGM L190, L224 unguarded -> ORC L704-707; no delete or modify in CGM L159-253. One more unguarded route: see P5-S079's correction. |
+| P5-S079 | CORRECTED | CGM L255-282 as described for a dict-shaped `condition`, but the try covers only CGM L267-275. The reads at CGM L261-266 are outside it: a truthy `condition` that is not a dict raises AttributeError at `cond.get` (CGM L262), and a truthy non-sized `trigger_values` or `orders` raises TypeError at `len()` (CGM L265). These escape `_reconstruct_from_broker_gtt` and `adopt_orphan_gtts` (no try at CGM L193) to ORC L706-707 (ERROR log), and the remaining GTTs of that prepass are not examined. FACT (the try's extent); INTERPRETATION (the exception classes, Python semantics). The orphan sweep's `_forensic_log_gtt` has the same unguarded shape read (CGM L738, `(bg.get("condition") or {}).get(...)`), reached from CGM L343, L349 inside `reconcile` with no try, so such a payload ends that monitor pass at ORC L438/L688. See P5-M03. The unchecked fields listed (product, exchange, trigger type, side/qty agreement, ordering) are right. |
+| P5-S080 | CONFIRMED | CGM L284-302; SS L1432-1466 (LEFT JOIN on `o.leg = 'ENTRY'`); core/constants.py L5-10; docstring CGM L286-287 intent text. INTERPRETATION to add (SQL join semantics): a trade with more than one ENTRY orders row is returned once per row and would count as several candidates (CGM L214-220, "ambiguous", no adoption); whether that occurs is A10's/A03's. |
+| P5-S081 | CONFIRMED | Open point 5 (section D). Extended text checked: CGM uses the placer only at CGM L75 (assignment), L606, L632-633 (`grep _placer`); adoption writes no cache entry. INTERPRETATION holds for any later place_for_fill call for the adopted trade (CG L123-138, L216-221; M2 at CGM L134-142). Citation detail: the `last_verified_at` stamp is the INSERT's values at SS L2338-2342; SS L2329-2330 is its docstring. |
+| P5-S082 | CONFIRMED | CGM L304-311, L100, L308-310, L246; no persistence. |
+| P5-S083 | CONFIRMED | CGM L314-358 (L323, L324-327, L329-334 with L49-51, L336-346, L347-357; L339 unguarded); alert L353-355 precedes the delete L356. |
+| P5-S084 | CONFIRMED | INTERPRETATION from CGM L128, L150, L323, L438-451 (gather before the ladder). |
+| P5-S085 | CONFIRMED | CGM L714-718; callers CGM L356, L525, L660 only (grep); ZA L957-965 (limiter L957 outside try, `int(gtt_id)` L959 inside). |
+| P5-S086 | CONFIRMED | CGM L652-666; INTERPRETATION with ORC L865-883, L975-981 sound. |
+| P5-S087 | CONFIRMED | CGM L720-728; capital/kill_switch.py L563-584 (docstring L565-570; no-op L573-577; HARD_KILL ignored L578-584); only caller CGM L140. |
+| P5-S088 | CONFIRMED | CGM L742-750; every `_alert(` call in CGM (L310, L332, L353, L428, L443, L536, L610, L618, L641, L647, L662, L727) is listed with the right severity; CG sends none. |
+| P5-S089 | CONFIRMED | CGM L730-740, L752-753; no DB write in those methods. |
+| P5-S090 | CONFIRMED | `git grep -i` for INSERT/UPDATE/DELETE on gtt_state (non-test): SS L2334, L2361, L2399, L2409, L2418 only (plus a document quoting the INSERT, docs/audit/check1_product_skip_step1_05aug2026.md L197, not a writer); callers CG L203, L210, L217, CGM L234, L511, L555, L605, L631, L646, L661 and scripts/t2_cnc_gtt_realtest.py L345; table rows and core/schema.sql L1229-1231 right. |
+| P5-S091 | CONFIRMED | OM L282-287; SS L2429-2437, L2458-2467. Extended text checked: `grep -i closure` over CG, CGM, FEE and OP L2525-2556 returns nothing; SS L2432-2433, L2461-2464 set only the quoted columns; `git grep set_trade_closure_axes` (non-test .py): definition SS L1772, ORC L1340, scripts/backfill_closure_source_w8.py L246. (The other closure_source writer, OM L657 inside close_trade, is not on this route.) |
+| P5-S092 | CONFIRMED | INTERPRETATION (a)-(d) re-derived from SS L2394-2421, L2345-2368, CG L202-207, CGM L555, L605, L631, L511. |
+| P5-S093 | CONFIRMED | Writers CGM L646, L661 (value 1); INSERT literal 0 SS L2338; `git grep needs_review` (non-test, docs excluded): no other UPDATE, no call with 0; readers CGM L495 and ops_dashboard/backend/readers/db_reader.py L971-972 (A15's: master index A15 covers `ops_dashboard/`); texts SS L2405, CGM L493-494 quoted correctly. |
+| P5-S094 | CONFIRMED | Summary consistent with P5-S030, S040, S059, S063, S068, S076, S082, S090, S093. |
+| P5-S095 | CONFIRMED | CG L85, L123-124, L140-141; CGM L105, L669-673, L678-680; ORC L640-656 (non-blocking lock around `_reconcile`), L666-667, L435-442, L833. Extended text checked: CGM L224 and L234 are separate store calls with nothing held between them. INTERPRETATION labelled. |
+| P5-S096 | CORRECTED | (1)-(3) and the no-orders-row fact are right (CG L84; core/schema.sql L1219-1238; CGM L94; OP L2549). The stated `git grep exits_verify_detail` result omits core/schema.sql L239 (the column's DDL) and document matches (docs/*.md); with those added the conclusion (no A11 code reads the detail back) stands: the other code hits are OM L284 (write), OP L4228 (docstring), core/migrations.py L72, L129 and reports/daily_trade_review.py L490 (A15's reader). CGM L437-451, L174 right. |
+| P5-S097 | CONFIRMED | CG L166-187 (L171-177, L178-185 under the lock, L186-187); no needs_review filter; INTERPRETATION: SS L2382 has no ORDER BY, so row order is unspecified (SQLite). |
+| P5-S098 | CONFIRMED | main.py L3039 < L3061-3087 < L3961; ORC L428, L743, L435-439, L442, L833, L446-451. INTERPRETATION sound. Precision: main.py L3960 starts the order monitor (the fill path's thread) immediately before `order_reconciler.start()` (main.py L3961), so the start-up monitor pass on the main thread can overlap a fill-path placement. |
+| P5-S099 | CONFIRMED | CGM L94, L100, L104; CG L84; re-derivation by rung 5 CGM L531-539; CG L123-138; adoption P5-S078. |
+| P5-S100 | CONFIRMED | INTERPRETATION (a)-(g) consistent with the confirmed statements cited; (e) pointer to A12 right (the advisory check reads positions only, ORC L756, and skips symbols of OPEN/PARTIAL trades, ORC L768, L775, L793). |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

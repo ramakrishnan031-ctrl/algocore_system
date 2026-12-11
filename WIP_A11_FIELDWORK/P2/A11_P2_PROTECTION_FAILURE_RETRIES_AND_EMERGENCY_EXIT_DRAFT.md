@@ -890,7 +890,7 @@ only). P1's calls and A10's entry-side call are pointers (P2-S169).
   (P2-S134); the query itself does not filter by variety or protocol (OP L3835-3840).
 - P2-S169 [FACT] (pointers) The same helper is called by P1 at OP L2608 (_persist_sl_only_protected), L3038
   (_place_limit_triple_exits) and L3267 (_place_co_tgt_exit), and by A10's placement-failure handler at OP L4442 (grep of
-  OP: nine call lines with the four of P2-S162). Those calls are not studied here.
+  OP: eight call lines, the four of P2-S162 included). Those calls are not studied here.
 
 ## 7. Duplicate-action and ordering guards inside P2's code (E20)
 STATUS: IN PROGRESS

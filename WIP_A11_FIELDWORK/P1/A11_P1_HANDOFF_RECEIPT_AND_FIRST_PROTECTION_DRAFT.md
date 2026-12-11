@@ -829,7 +829,56 @@ STATUS: DONE
   places; the one-argument call at OP L3267 never reaches the adapter. (lead: A10 AS-09, P5-S011)
 
 ## 6. Tracking after the first protection (A3, the receipt side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S111 FACT (the in-memory association): `_fill_map` is a dict from internal order id to `_FillEntry`, guarded by
+  `_fill_map_lock` (OP L645-647). The handler has already removed the ENTRY row before the protective call (route (a)
+  OP L2098-2100; routes (b) and (c) OP L1810-1811, L1943-1944). The first placement then adds, keyed by the protocol's
+  internal order ids: SL and TGT rows on the LIMIT_TRIPLE full result (OP L3049-3058, L3070-3079); one SL row on the
+  SL-only route (OP L2632-2642); one TGT row on the CO route (OP L3277-3286). Each row carries trade_id,
+  reservation_id, symbol, `qty=qty_filled`, leg, a literal order_protocol ("LIMIT_TRIPLE" or "CO_PLUS_TGT") and
+  direction; side, sl_price, tgt_price, intent and tgt_risk_reward keep their defaults "", 0.0, 0.0, "" and 0.0
+  (OP L514-518). The link from these rows to the position is their `trade_id` field; OP keeps no in-memory index from a
+  trade to its exit rows (OP L604-689).
+- P1-S112 FACT (the monitor registration): each leg is passed to `order_monitor.track(internal_order_id,
+  broker_order_id, symbol, side=exit_side, qty=qty_filled, expected_price, placed_at=now, leg)` with `expected_price`
+  = `legs.sl_trigger_price` for the SL and `legs.tgt_price` for the TGT (OP L3059-3068, L3080-3089, L2643-2652,
+  L3287-3296). What `track` stores and how the monitor polls are A04's. The monitor substitutes the tracked expected
+  price when the broker reports no average price on a complete fill (order_monitor L990; P1-S003), so for an SL leg the
+  substitute is the trigger price; its use at the exit fill is P4's. Events for these ids return to OP's handlers,
+  whose non-ENTRY branches are P4's (OP L1785-1786, L1817-1829, L1948-1959).
+- P1-S113 FACT (the durable association): the orders rows inserted at the first placement (trade_id, leg, the broker
+  order id as `order_id`, status 'PENDING', prices; P1-S041, P1-S054, P1-S087) are the only durable record linking the
+  trade to its protective orders; the trades table has no column naming a protective order (core/schema.sql
+  L117-250). The trades row gains, at most, `needs_tgt_retry = 1` (SL-only route, P1-S089) and the
+  `exits_verified` / `exits_verify_detail` verdict (P1-S099); its status is not changed by the protective methods
+  (P1-S102).
+- P1-S114 FACT (the target on record): the recalculated target is not written to the trades row (P1-S033); the trades
+  row keeps `tgt_initial`, written at creation from place()'s value (OP L1005), while the TGT orders row holds
+  `legs.tgt_price`, the protocol's (possibly clamped) price (OP L3016, L3246). The frozen R:R column
+  `tgt_risk_reward_applied` (written at creation, OP L1014; core/schema.sql L227-232, whose comment says it is "Read at
+  fill by _place_*_exits") is not read by the first placement, which reads `fill_entry.tgt_risk_reward` (OP L2878,
+  L3172); the column's readers in OP are the TGT retry (OP L2721; P2's). INTERPRETATION: after the first placement the
+  trade's target exists in three places that can differ: trades.tgt_initial (placement time), the TGT orders row (fill
+  time, after the clamp) and the logs. (lead: A10 STUDY 5.9)
+- P1-S115 FACT (registrations): no manager registration is reached on the committed wiring (P1-S026, P1-S028); no
+  exit-retry entry is made on a successful placement (`_pending_exit_retry` is written only by `_add_to_exit_retry`,
+  OP L3361-3429, P2's, reached from the LTP-validation route, P1-S036); the LIMIT_TRIPLE route keeps no GTT state (the
+  GTT route is P5's).
+- P1-S116 FACT and INTERPRETATION (partial associations on the failure routes): resolver None (OP L2578-2583,
+  L2979-2992, L3223-3233): no orders row, no fill-map row, no tracking for orders that were accepted; persist failure
+  (OP L2601-2612, L3026-3043, L3254-3269): no orders row, a cancel attempted (section 5); tracking failure
+  (OP L3090-3102, L3297-3306, L2653-2658): the orders rows exist and, depending on where the exception arose inside the
+  `try` (OP L3048-3089), a fill-map row may exist without monitor tracking, and rows already inserted are not removed
+  (P1-S044, P1-S056, P1-S090); the LIM non-BrokerError case: an accepted SL with no row, fill-map row or tracking
+  (P1-S037). INTERPRETATION: a fill-map row without tracking receives no monitor event for its order, and the orders
+  row of an untracked order is updated by no monitor poll; what later finds such orders is outside P1 (A12's
+  reconciler; P7 for restart).
+- P1-S117 FACT (restart, cited FH-37 fact relied on; P7's): `rehydrate_fill_map` rebuilds only SL, TGT and EOD rows
+  from the orders table (OP L818-820) and skips ENTRY rows (docstring OP L790-794); the rebuilt rows carry no
+  tgt_risk_reward, side, sl_price, tgt_price or intent (OP L824-832). INTERPRETATION: an entry that fills after a
+  restart finds no ENTRY row, so the handlers return at OP L1778-1780, L1813-1815 or L1945-1946 and none of the six protective calls runs
+  for it (P1-S017 (i)); what protects such a position is outside P1's code (P7, FH-37; A12's reconciler).
 
 ## 7. FH-35 as used, and the configuration keys read (H29)
 STATUS: IN PROGRESS

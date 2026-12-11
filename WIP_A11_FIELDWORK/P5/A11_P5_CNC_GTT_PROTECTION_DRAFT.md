@@ -630,8 +630,8 @@ STATUS: DONE
   (ORC L865-870; A12's, pointer), and only the CRITICAL alert remains; (c) the status write itself raises (step 1):
   the except latches `needs_review` on the still-ACTIVE row (if that write succeeds), so later passes stand down on it
   (P5-S052); (d) the broker accepts the new GTT but its row is not persisted (P5-S028, P5-S029): `_recreate` reports
-  success, the trade has no ACTIVE row, the orphan sweep logs the new GTT as an unknown GTT and leaves it (P5-S080), and
-  the adoption prepass may adopt it (P5-S077).
+  success, the trade has no ACTIVE row, the orphan sweep logs the new GTT as an unknown GTT and leaves it (P5-S083), and
+  the adoption prepass may adopt it (P5-S078).
 - P5-S075 INTERPRETATION (the quantity recreated): the new GTT's quantity is `held`, the account's quantity of the
   symbol (P5-S049), passed unchanged (CGM L533, L621, L634, L687), not the trade's `qty_filled`.
 

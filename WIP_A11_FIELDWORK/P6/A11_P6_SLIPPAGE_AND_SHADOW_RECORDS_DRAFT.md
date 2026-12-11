@@ -347,8 +347,8 @@ STATUS: IN PROGRESS, continues at orders/shadow_tracker.py L465 (sub-sections 3.
 - P6-S046 [FACT] Persist and alert: `self._store.insert_inning(inning1)` inside `try:`; on any exception ERROR "failed to
   insert inning 1 for trade_id=%s: %s" and return, so no alert and no cascade follow (L387-394). `insert_inning`
   (core/state_store.py L2796-2834) runs one `INSERT INTO innings` of all 15 fields in a `BEGIN IMMEDIATE` transaction
-  (L506-543), writing `entry_ts` and `exit_ts` by `isoformat()` and `is_real` as 1/0; its docstring says it "Raises
-  sqlite3.IntegrityError on UNIQUE(trade_id, inning_number) violation" (L2802-2804; DDL `UNIQUE(trade_id,
+  (core/state_store.py L505-543), writing `entry_ts` and `exit_ts` by `isoformat()` and `is_real` as 1/0; its docstring says it "Raises
+  sqlite3.IntegrityError on UNIQUE(trade_id, inning_number) violation" (L2803-2805; DDL `UNIQUE(trade_id,
   inning_number)` and `FOREIGN KEY (trade_id) REFERENCES trades(trade_id)`, core/schema.sql TABLE 16). With
   `alert_per_inning` true, `_send_alert(inning1)` follows (L397-398).
 - P6-S047 [FACT] Cascade to inning 2 (L401-413) only when all four hold, tested in this order: the mapped reason is "SL"

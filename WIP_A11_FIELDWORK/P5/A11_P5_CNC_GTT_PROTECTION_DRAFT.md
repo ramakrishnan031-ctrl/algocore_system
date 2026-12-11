@@ -220,7 +220,10 @@ STATUS: DONE
   passed to place_gtt only. The modify sends the caller's `qty` as the GTT's new quantity (CG L127): the quantity is
   replaced, not added (comment CG L132-133 "MODIFIES the existing GTT to the new cumulative qty"). There is no check
   that the existing GTT is still active at the broker before the modify, and no comparison of the new prices or
-  quantity with the cached or stored ones (CG L123-138). (L1-050, section 12)
+  quantity with the cached or stored ones (CG L123-138). The committed product map's DELIVERY code is "CNC"
+  (SYS L157-160; the resolver that reads it is A04's broker/product_resolver.py, pointer); no P5 code compares the
+  GTT's product with the trade's ENTRY orders row (CG L98-164; CGM L486-541). INTERPRETATION: at the committed
+  configuration the GTT's default "CNC" and the map's DELIVERY code agree. (L1-050, section 12)
 - P5-S025 FACT (A04's contract as relied on): in Live, `place_gtt` acquires the rate limiter outside its try
   (broker/zerodha_adapter.py L739), calls `kite.place_gtt(trigger_type=<OCO>, tradingsymbol=symbol, exchange="NSE",
   trigger_values=[sl_trigger, tgt_trigger], last_price=..., orders=legs)` (L740-744), where the legs are two
@@ -544,7 +547,9 @@ STATUS: DONE
   (CGM L712). Each broker step's exceptions are swallowed with `except Exception: pass` (CGM L702-703, L710-711), with
   no log. A04's `get_trades` returns the day's trades from `kite.trades()` translated to dicts (broker/zerodha_adapter.py
   L1828-1862), and `[]` in paper (L1841-1842). No label of the source used is stored or logged (the log at CGM
-  L607-609 and the trades row carry only the price). (R-37, L1-039, L1-055, section 12)
+  L607-609 and the trades row carry only the price). A `grep` of CG and CGM for `history`, `get_order`,
+  `get_orders` and `.orders(` finds no order-history read; CGM L696 is the only read of the broker's trades list in
+  P5 code (`grep get_trades`, CG and CGM; CGM L372 is a docstring). (R-37, L1-039, L1-055, section 12)
 - P5-S066 INTERPRETATION (what the exit price can be): the trade match ignores the order id, the quantity and the time,
   so the chosen fill is the last same-symbol, same-side fill in the list's order — possibly another order's (for
   example a same-day intraday SELL of the same symbol); "last in the list is the latest" rests on the broker's
@@ -691,6 +696,10 @@ STATUS: DONE
   the system for a symbol in which the system has exactly one open delivery trade without an ACTIVE row is adopted
   as that trade's protection and from then on managed by the ladder (deleted on a flat holding, recreated, finalised).
   The insert stamps `last_verified_at` although no holding was compared (core/state_store.py L2329-2330).
+  FACT: adoption writes no entry in the placer's hot cache (CGM uses the placer only at L606 and L632-633;
+  `grep _placer`, CGM). INTERPRETATION: until a restart's hydration (P5-S097), a later place_for_fill for the adopted
+  trade (from the fill path or the exit retry) finds no cache entry, places a new GTT and inserts a second ACTIVE row
+  (CG L123-138, L216-221), which the next pass reports through the M2 soft kill (P5-S061). (L1-016, section 12)
 - P5-S082 FACT (`_warn_adopt_once`, CGM L304-311): the WARNING alert (source "cnc_gtt_adoption") is sent once per gtt
   id per process (in-memory set `_adopt_warned`, CGM L100, L308-310); the label is returned every time (CGM L311). The
   checks themselves rerun on every prepass; only the alert is latched. The set is emptied for a gid only on adoption
@@ -769,7 +778,11 @@ STATUS: DONE
   `mark_trade_closed_gtt` (`WHERE trade_id = ? AND status IN ('OPEN', 'PARTIAL')`, core/state_store.py L2429-2437) and
   the financials `record_gtt_close_financials` (`WHERE trade_id = ? AND status = 'CLOSED' AND exit_reason LIKE 'GTT%'`,
   core/state_store.py L2458-2467). The close gate is the only from-state predicate on the GTT route (CGM L544-613;
-  CG L98-227; OP L2530-2552). (R-32, R-33, section 12)
+  CG L98-227; OP L2530-2552). Neither closure axis is written on this route: `grep -i closure` over CG, CGM and FEE
+  and over OP L2525-2556 finds nothing, the two trades UPDATEs of the monitor set only the columns quoted above
+  (core/state_store.py L2432-2433, L2461-2464), and `git grep set_trade_closure_axes` in non-test Python files finds
+  only the reconciler's CHECK1 call (ORC L1340; A12's) and A19's scripts/backfill_closure_source_w8.py L246.
+  (R-32, R-33, L1-022, section 12)
 - P5-S092 INTERPRETATION (what a late or repeated call can overwrite; L1-025): because the gtt_state UPDATEs match on
   the id alone (P5-S090), (a) the finalization's CLEANED write (CGM L555, L605) overwrites whatever status the row has,
   including a TRIGGERED or EXPIRED set by a concurrent recreate; (b) `_recreate`'s old-status write (CGM L631)

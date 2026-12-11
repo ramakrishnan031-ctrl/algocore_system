@@ -81,3 +81,24 @@
 - Launch prompts: ChatGPT's point 6.D added (stop and report if a backup cannot be verified): template 554bcd73..., P3 prompt
   e83a0f39..., P4 prompt a605ba7a....
 - Next: Rama's Round 3 go (decision card); then the P3 and P4 writers together on Opus 5.5 max.
+
+## 11-Dec-2026 15:26 IST - Round 3 started (Rama's go)
+- 15:26 Rama chose "Start now; fix ledger later" (card cmsg_017NEqp8H71QAt8oUMDxyZhr7AZYZL2aw7P82DzpFsF4Xw).
+- 15:27 pre-start: BRIEF_COMMON ea7f30e1, BRIEF_P3 bbcdf4f2, BRIEF_P4 8bf48bbf, ledger REV2 d24dceb6; P1/P2 drafts and checks
+  unchanged; P3/ and P4/ absent; legacy 970aabf clean, no writable file; algocore 1c164c9 clean; WIP remote 018373e3.
+- Launching P3 writer (run 5) and P4 writer (run 6) together, general-purpose helpers, Opus 5.5 max (D-52 D5), prompts
+  round3/R3_PROMPT_P3.txt (e83a0f39) and R3_PROMPT_P4.txt (a605ba7a).
+
+## 11-Dec-2026 16:07-16:34 IST - Round 3 returned; Claude's E4 review; Round 4 readiness
+- P3 writer (run 5) final save b754f4cd (16:07 IST): A11_P3_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_DRAFT.md 0e70458c...
+  (1,446 lines; P3-S001 to S118; AP01-AP29; SQ1-SQ5). P4 writer (run 6) final save debe3d7e (16:15 IST):
+  A11_P4_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_DRAFT.md 2a49a0f7... (1,599 lines; P4-S001 to S193; AP-01-AP-44;
+  SQ-1-SQ-3). 18 and 16 verified saves; gaps at most 9 and 8 minutes; no stray writes; repositories untouched.
+- E4 review: round3/R3_CLAUDE_CHECK_NOTES.md (writers' open points all agree with the code; samples P3 42, P4 94; held
+  points: P3-S018 cross-reference, P4 short file names and one broken path (cosmetic), P4 hand-back fill-map list
+  (minor); first H-1 withdrawn, P3-S080 covers it). No KNOWN DEFECT candidate (condition (c) fails throughout).
+- Round 4 readiness: briefs/BRIEF_P3_CHECK.md c963ee86..., briefs/BRIEF_P4_CHECK.md 918db58e...; prompts
+  round4/R4_PROMPT_P3.txt (run 7), R4_PROMPT_P4.txt (run 8) from round4/R4_LAUNCH_PROMPT_TEMPLATE.md. WIP save 4ff2cf77
+  (16:32 IST). No held point appears in any brief or prompt (grep).
+- Report: round3/A11_ROUND3_COMPLETION_AND_ROUND4_READINESS_FOR_CHATGPT_2026-12-11.txt (b96b340a...), with Claude's view
+  on P3-SQ1-SQ5 and P4-SQ-1-SQ-3. Next: Rama shares the package with ChatGPT; after its PASS, Rama's Round 4 go (card).

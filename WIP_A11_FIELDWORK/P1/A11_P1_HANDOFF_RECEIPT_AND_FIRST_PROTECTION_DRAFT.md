@@ -595,7 +595,181 @@ STATUS: DONE
   (P1-S023); its rate limiting is A04's.
 
 ## 4. Proof of protection: persistence and verification (B8)
-STATUS: IN PROGRESS
+STATUS: DONE (4.1 to 4.4)
+
+### 4.1 OP._persist_sl_only_protected (FH-13)
+
+- P1-S084 FACT (caller and inputs): one caller in the clone, `_place_limit_triple_exits` when `not legs.tgt_placed`
+  (OP L2961-2965; P1-S039), with keyword-only trade_id, fill_entry, qty_filled, legs and reason (OP L2554-2557). It is
+  reached by LIM's three SL-only results (P1-S077); `_place_co_tgt_exit` makes no such call (P1-S052). The call at
+  OP L2962 is not inside a `try` (OP L2947-2975), so an exception leaving the helper leaves `_place_limit_triple_exits`
+  and reaches the handler and the publisher (P1-S022).
+- P1-S085 FACT (log, no alert): the helper first logs CRITICAL "order_placer.limit_triple_tgt_unplaced_sl_protected"
+  with trade_id, symbol, qty_filled, sl_broker_id, reason and the detail "TGT not placed (e.g. circuit band); position
+  protected by the live SL; exits via SL or EOD; NOT escalating" (OP L2567-2577). It makes no notifier call
+  (OP L2554-2658), and the caller's comment says "No fresh alert" (OP L2966-2968). The logging module states that it
+  "Does not send alerts" (core/logger.py L33); the root logger's handlers are a queue to the file handlers and stdout
+  (core/logger.py L431-452); the only other `addHandler` in non-test Python is the alert watcher's own log file
+  (scripts/alert_watcher.py L479), and the watcher delivers sentinel files written through alerts/critical.py, not log
+  lines (scripts/alert_watcher.py L5-9; alerts/critical.py L10, "Pure sentinel writer"). No non-test code outside OP
+  names these log tags (git grep, D-07 exclusions; documents and tests excluded). INTERPRETATION: within the code the
+  SL-only state yields log lines and the trade-row verdict (P1-S091), not an alert. UNKNOWN / NOT ESTABLISHED: whether
+  any process outside the code watched these log lines at runtime.
+- P1-S086 FACT (no product resolver): if `self._product_resolver is None` the helper calls
+  `_fire_hard_kill_for_unprotected_position(trade_id, RuntimeError("product_resolver missing; cannot persist SL"))` and
+  returns (OP L2578-2583): no cancel, no orders row, no retry flag and no tracking, so the accepted SL stays at the
+  broker unrecorded. main.py passes a resolver (main.py L3070). The docstring's "Does NOT emergency-exit or HARD_KILL"
+  (OP L2561-2562) speaks of the missing target, not of this branch (intent source only).
+- P1-S087 FACT (the SL row): `product = self._product_resolver.resolve(fill_entry.intent)` (OP L2584) and
+  `exit_side = "SELL" if fill_entry.side == "BUY" else "BUY"` (OP L2585) run outside any `try`; one `OrderInsertSpec`
+  (`broker_order_id=legs.sl_broker_order_id`, leg "SL", `transaction_type=exit_side`, `order_type=legs.sl_order_type`,
+  product, variety "regular", `qty_requested=qty_filled`, `price=legs.sl_price` (the stop-limit price),
+  `trigger_price=legs.sl_trigger_price`) (OP L2586-2598) is inserted by `insert_orders_atomic(trade_id, specs)` inside
+  `try` (OP L2599-2600): the same INSERT as P1-S041 (status 'PENDING', `qty_filled` 0, `avg_fill_price` NULL, a price
+  or trigger not > 0 stored as NULL; OM L360-391). `orders.order_id` is the table's primary key and receives the
+  broker order id (core/schema.sql L316; OM L382).
+- P1-S088 FACT (persist failure): any exception from the insert -> `log_exception`; CRITICAL
+  "order_placer.sl_only_persist_failed LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED" with trade_id and error
+  (OP L2601-2607); `_cancel_broker_orders([legs.sl_broker_order_id], reason="sl_only_persist_failed")` (OP L2608-2610;
+  section 5); `_fire_hard_kill_for_unprotected_position(trade_id, exc)` (OP L2611); return (OP L2612). No emergency
+  exit runs on this route (contrast OP L2940-2943), and no retry flag or tracking is written. INTERPRETATION: after a
+  successful cancel the filled position has no protective order until another component acts (the hard kill's
+  consequence is A13's), as on the full-result persist failure (P1-S042).
+- P1-S089 FACT (the TGT-retry flag): after a successful insert, inside `try`, `self._om._store.mark_needs_tgt_retry(
+  trade_id)` (OP L2619-2620) reaches through OrderManager's private `_store` attribute to the StateStore method, which
+  runs `UPDATE trades SET needs_tgt_retry = 1, tgt_retry_count = 0, tgt_last_retry_at = ?, updated_at = ? WHERE
+  trade_id = ?` with no status predicate and returns `cur.rowcount > 0` (core/state_store.py L1639-1656); OP does not
+  read that value and logs INFO "order_placer.tgt_retry_flagged" (OP L2621-2624). Any exception is logged WARNING
+  "order_placer.tgt_retry_flag_failed" and the helper continues (OP L2625-2629; comment "Best-effort", OP L2614-2618).
+  The column is `needs_tgt_retry INTEGER NOT NULL DEFAULT 0` (core/schema.sql L198). Its scheduling query selects only
+  rows with `needs_tgt_retry = 1 AND status IN ('OPEN', 'PARTIAL')` (core/state_store.py L1687-1699; the TGT retry is
+  P2's). INTERPRETATION: a zero-row update is still logged as flagged; and when `record_entry_fill` failed before the
+  protective call (P1-S015), the flagged row keeps a status outside ('OPEN', 'PARTIAL') and that query does not select
+  it. Another writer of the flag is the reconciler (orders/order_reconciler.py L4461; A12's).
+- P1-S090 FACT (tracking): `now = now_ist()` (OP L2631); inside `try`, under `_fill_map_lock`,
+  `_fill_map[legs.sl_internal_id] = _FillEntry(trade_id, reservation_id=fill_entry.reservation_id, symbol,
+  qty=qty_filled, leg=_LEG_SL, order_protocol="LIMIT_TRIPLE", direction)` (OP L2632-2642), then
+  `order_monitor.track(internal_order_id=legs.sl_internal_id, broker_order_id=legs.sl_broker_order_id, symbol,
+  side=exit_side, qty=qty_filled, expected_price=legs.sl_trigger_price, placed_at=now, leg="SL")` (OP L2643-2652). On
+  any exception: `log_exception` and CRITICAL "order_placer.sl_only_track_failed" (trade_id, error) only
+  (OP L2653-2658): no hard kill, no cancel and no fill-map cleanup, unlike the full-result route (P1-S044, OP L3101).
+  The helper returns None on every route; nothing is created for the missing target (no TGT row, fill-map row or
+  tracking).
+- P1-S091 FACT and INTERPRETATION (the verdict written by the caller): after the helper returns, the caller writes
+  `record_exits_verification(trade_id, 0, "TGT unplaced (SL standing; TGT retry queued)")` inside `try ... except
+  Exception: pass` (OP L2969-2974) whatever the helper did, since the helper returns None and the caller does not
+  distinguish its routes. No after-check runs on this route (OP L2961-2975). INTERPRETATION: on the resolver-None route
+  (P1-S086) and the persist-failure route (P1-S088) the text "SL standing" is written after the SL was left unrecorded
+  or a cancel of it was attempted, and after a flag failure (P1-S089) "TGT retry queued" is written although no flag
+  was set; on those routes the column disagrees with the helper's own outcome.
+
+### 4.2 OP._verify_exits_placed at its first-placement callers (FH-14, P1 side)
+
+- P1-S092 FACT (callers and inputs): keyword-only trade_id, symbol, protocol, intended_sl (Optional), intended_tgt,
+  qty_filled, and `sl_clamp_price` / `tgt_clamp_price` defaulting to None (OP L4213-4224). First-placement calls:
+  OP L3120-3126 (LIMIT_TRIPLE full result: `intended_sl=fill_entry.sl_price`, `intended_tgt=actual_tgt_price`,
+  `sl_clamp_price=legs.sl_trigger_price if legs.sl_clamped else None`, `tgt_clamp_price=legs.tgt_price if
+  legs.tgt_clamped else None`) and OP L3322-3326 (CO_PLUS_TGT: `intended_sl=None`, no clamp prices); the third caller,
+  OP L3763, is P2's. The method runs only after the persist and the tracking succeeded (OP L3104-3126, L3308-3326): not
+  on the GTT, SL-only or failure routes (OP L2909-2953, L2961-2975, L2979-3043, L3090-3102, L3202-3306). The docstring
+  states "ALERT-ONLY — never cancels or re-places" and "Ground truth = the persisted exit order rows (which mirror what
+  was sent to the broker)" (OP L4225-4234; intent source).
+- P1-S093 FACT (what it reads): `self._om.get_orders_for_trade(trade_id)` (OP L4248-4249), that is `SELECT * FROM
+  orders WHERE trade_id = ? ORDER BY placed_at` (OM L763-769). On any read exception it logs ERROR
+  "order_placer.exits_verify_read_failed" and returns (OP L4250-4255), with no verdict written and no alert. It makes no
+  broker, adapter or order-monitor call (OP L4213-4385).
+- P1-S094 FACT (`_live`): a row is live for a leg when `o.get("leg") == leg` and `o.get("status") not in
+  _TERMINAL_ORDER_STATUSES` (OP L4257-4262), the set {COMPLETE, CANCELLED, FAILED, EXPIRED, REJECTED} (OP L435-437).
+  The rows just inserted carry 'PENDING' (OM L377) and count as live; so does any other non-terminal row of the same
+  trade and leg, including 'UNKNOWN_IN_FLIGHT' and 'TRIGGER_PENDING', which the orders table admits
+  (core/schema.sql L343-346).
+- P1-S095 FACT (the SL check; LIMIT_TRIPLE only): when `protocol == "LIMIT_TRIPLE" and intended_sl is not None`
+  (OP L4272): no live SL row -> problem "SL MISSING (no live SL order)" and `sl_ok = False` (OP L4273-4276); more than
+  one -> "DUPLICATE_SL (<n> live SL orders)", `sl_ok = False` (OP L4278-4284); the first row in placed_at order supplies
+  `placed_sl = float(trigger_price or price or 0.0)` (OP L4285-4286); a price mismatch is a note when the clamp explains
+  it, otherwise the problem "SL trigger <placed> != intended <intended>" with `sl_ok = False` (OP L4287-4295);
+  `int(qty_requested or 0) != int(qty_filled)` -> "SL qty ... != filled ...", `sl_ok = False` (OP L4296-4298). For
+  CO_PLUS_TGT no SL check is made (`intended_sl=None`, OP L3324; comment OP L4270-4271: the stop is in the broker's CO
+  bracket).
+- P1-S096 FACT (the TGT check; both protocols): no live TGT row -> "TGT MISSING (no live TGT order)" (OP L4302-4305);
+  more than one -> "DUPLICATE_TGT (<n> live TGT orders)" (OP L4307-4310); `placed_tgt = float(price or 0.0)` of the
+  first row (OP L4311-4312); a mismatch -> a note or the problem "TGT <placed> != intended <intended>"
+  (OP L4313-4321); a quantity mismatch -> a problem (OP L4322-4324). Each TGT problem sets `tgt_ok = False`, a value not
+  read afterwards (OP L4301-4385).
+
+### 4.3 OP._exit_price_mismatch and OP._explained_by_clamp (FH-15)
+
+- P1-S097 FACT: `_exit_price_mismatch(placed, intended)` returns True when either value is falsy (0, 0.0 or None),
+  else whether `abs(placed - intended) > max(0.05, abs(intended) * 0.002)` (OP L4182-4193). `_explained_by_clamp(placed,
+  clamp_price)` returns False when `clamp_price is None` or `placed` is falsy, else `not _exit_price_mismatch(placed,
+  clamp_price)` (OP L4195-4211). Both are called only from `_verify_exits_placed` (OP L4211, L4287-4288, L4313-4314;
+  grep of orders/). The tolerance 0.05 and the fraction 0.002 are literals (OP L4192), not configuration and not the
+  instrument's tick. INTERPRETATION: a placed or intended price of 0 always counts as a mismatch; a price stored as NULL
+  (a value not > 0, OM L387-388) is read as 0.0 and reported as a problem, never as clamp-explained; the clamp prices
+  passed (P1-S092) are LIM's clamp outputs (LIM L350-355), so a clamped leg verifies when its stored price equals that
+  output within the tolerance.
+
+### 4.4 The verdict, OM.record_exits_verification (FH-16) and what the code treats as protected (B8)
+
+- P1-S098 FACT (verdict, record, alert): `verified = 1` when there is no problem, else 0; `detail` is the problems
+  joined by "; ", else the notes, else "ok" (OP L4326-4332); INFO "order_placer.exits_verify" with protocol, verified,
+  detail, qty_filled and the intended, placed and clamp prices of both legs (OP L4334-4344);
+  `self._om.record_exits_verification(trade_id, verified, detail)` inside `try`, a failure logged ERROR
+  "order_placer.exits_verify_record_failed" (OP L4346-4353); when verified, return (OP L4355-4356). Otherwise severity
+  is "CRITICAL" if `not sl_ok` else "WARNING" (OP L4359), logged as CRITICAL "order_placer.exits_verify_mismatch
+  EXITS_AFTERCHECK_SL_MISMATCH" or WARNING "order_placer.exits_verify_mismatch" (OP L4360-4369); then, when a notifier
+  is wired (main.py passes one, main.py L3078), `notifier.send(severity=severity, title=f"[{self._mode}] EXIT CHECK —
+  {symbol}", body="SL/TGT after-check FAILED (<protocol>) for trade <trade_id>:\n<detail>", source_module="order_placer")`,
+  a send failure logged ERROR "order_placer.exits_verify_alert_failed" (OP L4370-4385). Nothing is cancelled,
+  re-placed, retried or escalated, and no trades.status is written (OP L4213-4385). Within P1's methods (sections 3
+  and 4) this is the only notifier call (P1-S045, P1-S085); route (b)'s PARTIAL FILL alert is sent by the handler
+  whatever the outcome (P1-S021); alerts from the emergency exit and the hard kill are P2's and A13's.
+- P1-S099 FACT (FH-16): `record_exits_verification(self, trade_id, verified: int, detail: str) -> None` (OM L272-274)
+  runs, inside `self._store.transaction()`, `UPDATE trades SET exits_verified = ?, exits_verify_detail = ?, updated_at =
+  ? WHERE trade_id = ?` with `int(verified)`, detail and `now_ist().isoformat()` (OM L282-287): no status predicate, no
+  row-count check and no `try` of its own (the docstring's "Best-effort UPDATE" rests on the callers, OM L280-281).
+  Callers: OP L2547 (GTT route; `except Exception: pass`, OP L2551-2552), OP L2970 (SL-only route; `except Exception:
+  pass`, OP L2973-2974) and OP L4348 (the after-check; ERROR log); no other caller in the clone (git grep, D-07
+  exclusions). The columns are nullable, `exits_verified INTEGER` and `exits_verify_detail TEXT` (core/schema.sql
+  L238-239), and OM.create_trade does not set them (the only OM reference is L284), so a trade that took none of these
+  routes keeps NULL. INTERPRETATION: each call overwrites the previous verdict (for example a later retry's, OP L3763,
+  P2's), and each moves trades.updated_at.
+- P1-S100 INTERPRETATION (what the after-check can and cannot establish): the rows it reads were inserted moments
+  earlier by the same method from the same `legs` (P1-S041, P1-S054), on the same thread and with no wait; the order
+  monitor cannot update them in between because the check runs on the monitor's own thread (P1-S023), while writes by
+  other threads (for example A12's reconciler) are not excluded by any lock. The stored SL trigger, SL limit and TGT
+  price are the protocol's values, not the submitted ones: LIM keeps only the ids from the adapter's PlacedOrder
+  (LIM L410, L435-436, L492, L515-521), whose `price` and `trigger_price` fields it does not read
+  (broker/zerodha_adapter.py L141-154), while the adapter snaps price and trigger to the tick after validation
+  (broker/zerodha_adapter.py L560-569, L1409-1463; A04's). On the first placement the check can therefore detect a
+  duplicate or extra non-terminal row of the same leg (for example from an earlier attempt), a price stored as NULL, a
+  clamped price that does not match the band output, and a quantity difference (not expected here, since the row's
+  qty is `qty_filled` itself). It cannot establish whether the broker accepted, rejected, triggered or cancelled the
+  orders, the prices submitted after the snap, or the state at any later time. The docstring's "mirror what was sent
+  to the broker" (OP L4231-4232) holds for ids, sides and quantities, not for the snapped prices.
+- P1-S101 HISTORICAL (documentary claims in the legacy repository; not runtime proof): docs/SYSTEM_MAP.md L1407
+  records an after-check mismatch caused by a circuit-band clamp, before the clamp-aware comparison was added; and
+  docs/incident/2026-09-03_naked_position_ANANTRAJ.md L177-200 records a trade row with `exits_verified = 1` and
+  `exits_verify_detail = ok` for a trade that, per that note, was without working exits for a period. Neither claim is
+  verified here against runtime data (UNKNOWN / NOT ESTABLISHED); both are leads for the AUDIT on what the verdict
+  column proves.
+- P1-S102 FACT and INTERPRETATION (B8: what the code treats as protected and where it is recorded). FACT: on the
+  full-result route a non-empty broker order id returned by the adapter is treated as a placed leg (LIM L410, L492;
+  P1-S079); each leg is recorded as an orders row with status 'PENDING' (P1-S041), entered in the fill map and tracked
+  by the order monitor (P1-S043), and the after-check's verdict is written to trades.exits_verified /
+  exits_verify_detail (P1-S098, P1-S099). On the SL-only route the SL's id alone is treated as protection ("the SL is
+  live, so the position IS protected", OP L2558-2559): one orders row, its tracking, `needs_tgt_retry = 1` and
+  `exits_verified = 0` with "TGT unplaced (SL standing; TGT retry queued)" (P1-S087 to P1-S091). On the GTT route
+  (P5's) `_finalize_cnc_gtt` writes `exits_verified = 1` with "GTT placed (CNC overnight protection); gtt_id=<id>"
+  (OP L2546-2552), with no orders row and no after-check. On the CO route only the target is recorded; the stop is the
+  entry's bracket (P1-S049). None of these routes writes trades.status (the protective methods of sections 3 and 4
+  contain no status write; OP's own status UPDATE is `_mark_trade_exiting`, OP L3817-3829, P2's). The only non-test
+  readers of the verdict are reports/daily_trade_review.py L489-490 and L550 (git grep, D-07 exclusions): no runtime
+  component reads it to act. INTERPRETATION: what P1's code records is that orders were submitted and their ids
+  stored; nothing on P1's routes establishes that the broker holds working protective orders after the first
+  placement; later confirmation rests on the order monitor's polls (A04's; exit events P4's) and on the reconciler
+  (A12's; the orders table's `reconciliation_status`, core/schema.sql L358-361). UNKNOWN / NOT ESTABLISHED: whether, at
+  runtime, protective orders recorded this way were working at the broker.
 
 ## 5. Cancels at the first protection (FH-17, P1 side)
 STATUS: IN PROGRESS

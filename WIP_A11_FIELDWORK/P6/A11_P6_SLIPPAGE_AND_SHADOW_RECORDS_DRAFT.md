@@ -1181,7 +1181,104 @@ unchanged (an ellipsis "…" is the ledger's own); nothing is reclassified. The 
   P6-S134. P2 adds OP's `_fetch_ltp` side (P2-S143, as checked).
 
 ## 12. UNKNOWNs (H34) and points for the AUDIT
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Nothing here is classified (no ISSUE, no MATCH). 12.1 lists what static reading cannot establish; 12.2 indexes points
+for the AUDIT, each resting on the statements it names, whose labels stand unchanged. No proposal and no
+recommendation is made.
+
+### 12.1 What static evidence cannot establish (H34)
+- P6-S137 [UNKNOWN / NOT ESTABLISHED] Static reading at the baseline cannot establish, for this code:
+  (a) the production values of `shadow_tracker.enabled`, `max_innings`, `alert_per_inning` and `slippage_bands`
+  (committed SYS L504-506, L712-718; P6-S106 to P6-S109), and so whether the tracker ran in production after the
+  committed disable;
+  (b) whether any tick reached the tracker in production and which tokens the feed subscribed (data/live_feed.py L191;
+  OP L3404; P6-S052); the committed comment says none did (SYS L494-497, HISTORICAL);
+  (c) whether innings left open by an earlier process (inning 2 or later with NULL exit fields) exist in the production
+  database (P6-S100); L1-027 stays UNKNOWN / NOT ESTABLISHED on that point;
+  (d) whether a Live process ever spans two trading days (P6-S064);
+  (e) how the Live process stops, whether events still queued in the recorder's executors are then run or lost, and
+  whether a publish can happen during the interpreter's exit (core/events.py L317-319, L347-351; P6-S103, P6-S122);
+  (f) the content of an LTP-mode tick as the SDK delivers it (A05's; P6-S051);
+  (g) whether broker tick or order data can carry NaN, negative or other invalid prices (P6-S129);
+  (h) whether any `OrderFilled` carried a substituted quantity or price (broker/order_monitor.py L989-990, L1006-1007;
+  P6-S039);
+  (i) whether the recorder's construction ever failed at a production start (main.py L3100-3101; P6-S008) and whether any
+  best-effort insert failed, since neither leaves a durable trace (P6-S121);
+  (j) whether the recorder's quote reads ever received a 429 or a limiter refusal (P6-S134, P6-S135);
+  (k) whether an `OrderFilled` is published again after a restart for a fill completed while the process was down
+  (P6-S103; FH-37, P7);
+  (l) the counts in the committed comment (141 simulated innings and the rest, SYS L497-502; P6-S012, HISTORICAL);
+  (m) whether a same-day restart with no eod_squareoff_log row ever happened, and whether a recovery fire ever raised
+  before its publish (P6-S102).
+
+### 12.2 Points for the AUDIT (listed, not classified)
+- P6-S138 [FACT] Index of points for the AUDIT, shadow tracker (every point needs `enabled` true, false as committed,
+  P6-S013; each point restates the statements named and adds nothing):
+  AP-01 the tracker is built and subscribed and reads the EOD log on every start whatever `enabled` says, against the
+  docstring "enabled=False: all public methods are no-ops" (ST L34, L172-195) -> P6-S004, P6-S041;
+  AP-02 the innings cap is the configuration value alone; the schema comment says "at most 3 innings" (core/schema.sql
+  L738) while the loader accepts 1 to 5 (core/config_loader.py L1145-1150) -> P6-S113, P6-S114 (L1-017 item 8);
+  AP-03 the schema lists an exit reason "OPEN" (core/schema.sql L755) that the tracker never writes -> P6-S092;
+  AP-04 the innings close has no from-state predicate and no row-count check, so a late or repeated close overwrites a
+  closed row (ST L560-580; core/state_store.py L2836-2870); the KNOWN DEFECT test fails condition (c) -> P6-S057,
+  P6-S093 (L1-025);
+  AP-05 the close holds the tracker's lock across the innings UPDATE, while the comment at ST L261 says hits are
+  processed outside the lock to avoid that (ST L555-580) -> P6-S119, P6-S120;
+  AP-06 a failed close keeps the inning in memory "for reconciler recovery" (ST L556-559, L574-575), which no code
+  performs, and the EOD clear then drops it with its row still open -> P6-S058, P6-S062;
+  AP-07 an inning with no tick closes at EOD at its entry price (ST L448), the mechanism the committed comment gives for
+  the disabled component's rows (SYS L497-502, HISTORICAL) -> P6-S061, P6-S052;
+  AP-08 `_eod_fired` is never reset, so after midnight in the same process no inning cascades (ST L164, L185, L440, L607)
+  -> P6-S063, P6-S064;
+  AP-09 at start-up an IN_PROGRESS eod_squareoff_log row sets `_eod_fired` as a COMPLETE row does (ST L172-191;
+  core/state_store.py L1300-1308) -> P6-S099;
+  AP-10 innings left open by an earlier process are neither loaded, closed nor updated (ST L119-195) -> P6-S100
+  (L1-027);
+  AP-11 the tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask are
+  always 0.0 (ST L248-249, L262-265, L789, L795; data/live_feed.py L191, L283-300) -> P6-S049, P6-S051 (L1-057);
+  AP-12 an exception in the tracker's tick path ends the dispatcher's batch for the candle store too (main.py
+  L2964-2969; data/live_feed.py L602-618) -> P6-S123, P6-S124;
+  AP-13 exceptions in the tracker's `PositionClosed` handler outside its insert and alert tries reach the publishers as
+  `EventDispatchError` (ST L280-283, L304, L315-316, L405; core/events.py L321-345) -> P6-S048, P6-S123;
+  AP-14 the strategy-derived stop and target (the FIXED_PCT copy and the two A09 calls) are unreachable on the committed
+  wiring, and the docstrings name a `StrategySchema` type (ST L113, L660, L813-861) -> P6-S066 to P6-S068 (L1-010,
+  L1-082);
+  AP-15 the effect-telemetry registry entry carries line numbers that do not match the baseline
+  (config/expected_managers.yaml L205-211) -> P6-S070;
+  AP-16 simulated stops and targets are neither rounded nor snapped to the tick (ST L678-683) -> P6-S126.
+- P6-S139 [FACT] Index of points for the AUDIT, slippage recorder (always constructed, P6-S013):
+  AP-17 four silent failure routes: the enrichment reads (SR L283-284), the quote read (L173-174), the trade read
+  (L298-299) and the three best-effort inserts, whose results are not read (SR L149, L175, L190; core/state_store.py
+  L2554-2571) -> P6-S019, P6-S026, P6-S030, P6-S091, P6-S121 (L1-021);
+  AP-18 a 429 on the recorder's post-fill quote penalizes the "order" category (SR L159; broker/zerodha_adapter.py L1818,
+  L2053-2056) -> P6-S134, P6-S135 (L1-038);
+  AP-19 a `slippage_pct` of 0.0 is stored as NULL and zero figures are read as absent (SR L123-126, L139, L141) ->
+  P6-S024, P6-S127;
+  AP-20 the `ltp` column holds the fill price, `captured_at` is the insert time, and `recent_range_pct` and
+  `exchange_timestamp` are never written (SR L150, L171, L177; core/state_store.py L2536, L2548-2552) -> P6-S022,
+  P6-S027, P6-S028;
+  AP-21 the enrichment docstring "all None on any miss — never raises" against the values kept after a partial miss
+  (SR L250, L270-273) -> P6-S020;
+  AP-22 substituted fill figures reach the recorder unmarked (broker/order_monitor.py L989-990, L1006-1007;
+  core/events.py L93-107) -> P6-S038, P6-S039 (L1-048);
+  AP-23 the roll-up measures stop and target slippage against `sl_initial` and `tgt_initial`, not the stop or target in
+  force at the exit (SR L199, L205-208) -> P6-S033, P6-S037;
+  AP-24 sources that can disagree: the roll-up's exit price from the trades row against inning 1's from the event, and
+  the roll-up's band from `entry_target_price` against OP's from the trigger price (SR L198-200, L228; ST L277; OP
+  L983-991) -> P6-S085, P6-S096;
+  AP-25 the three slippage tables have no FOREIGN KEY and no UNIQUE, and `order_execution_log.order_id` holds the
+  internal id (core/schema.sql TABLES 31 to 33; SR L119) -> P6-S018, P6-S090 (R-02);
+  AP-26 `market_execution_context` is written on every Live fill and read by no code (SR L175-182) -> P6-S087,
+  P6-S131 (L1-018);
+  AP-27 `publish` submits to the recorder's executors with no try, so a `RuntimeError` at interpreter exit would come
+  before the synchronous handlers (core/events.py L317-319) -> P6-S122;
+  AP-28 events queued in the recorder's executors are lost at a stop, and nothing calls `EventBus.shutdown` (core/events.py
+  L347-351) -> P6-S103;
+  AP-29 a failure of the recorder's construction is logged as non-fatal and the process runs on with no slippage records
+  (main.py L3093-3101) -> P6-S008;
+  AP-30 two of the store's innings readers have no non-test caller (core/state_store.py L2872-2887, L2906-2942) ->
+  P6-S136 (R-04).
 
 ## 13. Boundary pointers met and scope questions
 STATUS: IN PROGRESS

@@ -603,7 +603,151 @@ this study); MON (A04: the publications and their content only). Thread: the ord
   L3005). No order event is published on this path, so OP's map entry for the leg stays and OM's row is not updated.
 
 ## 5. The exit-fill handler and the trade close (FH-30, FH-33, FH-31)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S092 to P4-S117. Code: OP L2275-2526 (FH-30), OP L2242-2273 (FH-31), OM
+L508-707 (FH-33; its only non-test caller OP L2370); the cost calculator and release_used as called (A04, A09: call
+site, inputs, returned value and use only). Thread: the order monitor's poll thread (P4-S076).
+
+### 5.1 The handler's start, the trade read, and the product and intent (FH-35 as used)
+- P4-S092 [FACT] `_handle_exit_fill(event, fill_entry)` (OP L2275-2526) removes the fill-map entry under the lock
+  (L2294-2296); `exit_reason = _LEG_TO_EXIT_REASON[fill_entry.leg]` (L2299), i.e. SL -> "SL_HIT", TGT -> "TGT_HIT",
+  EOD -> "EOD_SQUAREOFF" (OP L415-419); logs INFO "order_placer.exit_fill_received" with trade, internal and broker
+  ids, leg, reason, avg fill price and filled qty (L2301-2312); reads `trade_row = self._om.get_trade(trade_id)`
+  (L2314; `SELECT * FROM trades WHERE trade_id = ?`, OM L756-761); with no row it logs CRITICAL
+  "order_placer.exit_fill_trade_missing" and returns (L2315-2320), with the map entry already gone.
+- P4-S093 [FACT] From the trade row: `signal_id = trade_row.get("signal_id") or ""` (L2322); `entry_price =
+  float(trade_row.get("entry_actual_price") or 0.0)` (L2323); `direction = trade_row.get("direction") or
+  fill_entry.direction` (L2324). The handler does not read or test the trade's status; any row goes on to the costing
+  and close_trade (L2314-2378).
+- P4-S094 [FACT] (L1-007, L1-052, R-51; FH-35) `product = _PROTOCOL_TO_PRODUCT.get(fill_entry.order_protocol, "")`
+  (L2328), with CO_PLUS_TGT -> "CO" and LIMIT_TRIPLE -> "MIS" (L425-428); an empty result logs WARNING
+  "order_placer.exit_fill_unknown_protocol" with trade and protocol and sets "MIS" ("safe default: intraday")
+  (L2329-2337); `intent = _PRODUCT_TO_INTENT.get(product, "INTRADAY")` (L2338) on the shared map MIS -> INTRADAY, CO ->
+  COVER_ORDER, CNC -> DELIVERY, NRML -> DELIVERY (core/constants.py L5-10; imported OP L430). The trades table has
+  `order_protocol TEXT NOT NULL` (core/schema.sql L166) and no product column, as the comment at OP L2326-2327 says.
+- P4-S095 [INTERPRETATION] (L1-007, L1-052) The product here is only "CO" or "MIS", never "CNC" or "NRML", so the intent
+  is COVER_ORDER or INTRADAY and the "INTRADAY" default at L2338 is never used. Any protocol other than the two keys
+  (for instance one added later, or an empty string from a rehydrated row, OP L830) is costed and released as
+  MIS/INTRADAY with one WARNING per fill. Whether a delivery trade's exit can reach this handler is P5's subject
+  (FH-08, FH-34).
+
+### 5.2 The values consumed for P&L and charges
+- P4-S096 [FACT] (L1-048, P4 side) `exit_price = float(event.avg_fill_price)` and `exit_qty = int(event.filled_qty)`
+  (L2340-2341) are the monitor's OrderFilled figures: `final_qty = filled_qty if filled_qty > 0 else entry.qty` and
+  `final_price = avg_price if avg_price > 0 else entry.expected_price` (MON L989-990, L1006-1007), with a missing broker
+  avg price read as 0.0 (MON L765).
+- P4-S097 [INTERPRETATION] (L1-048 A04 MO-05, P4 side) The handler cannot tell a substituted figure: OrderFilled has no
+  field that marks it (EV L93-107), and the handler reads neither `expected_price` nor `slippage_pct`. A zero broker
+  quantity becomes the leg's requested quantity and a zero price the price expected at track time (for a leg tracked
+  with no price, the LTP fetched then, MON L284-285), and these flow into the costs, the gross P&L, the closed row,
+  release_used and PositionClosed.
+- P4-S098 [FACT] (L2-05, L2-06, R-41 added side) `cost_breakdown = self._cost_calculator.round_trip_breakdown(qty=
+  exit_qty, entry_price=entry_price, exit_price=exit_price, product=product)` and `charges = cost_breakdown.total`
+  (L2346-2353). The method has no direction parameter (broker/cost_calculator.py L272-281) and computes "BUY entry +
+  SELL exit" (L282-290); the call passes no direction. Any exception: `log_exception`, ERROR
+  "order_placer.cost_calc_failed" with trade and product, `charges = 0.0`, and `cost_breakdown` stays None (L2345,
+  L2354-2360). This path does not call the E4 wrapper `round_trip_costs_or_zero` (cost_calculator L303-345), whose
+  docstring says it "Mirrors order_placer.py's existing policy on the normal exit path deliberately" (L326-327).
+- P4-S099 [INTERPRETATION] (L2-05) A SHORT trade (entry SELL, exit BUY) is therefore costed as a buy at the entry price
+  and a sell at the exit price; the charges that depend on the side (A04 CG-05: sell-side STT, buy-side stamp duty)
+  fall on the opposite prices. The amount of the difference is A04's.
+- P4-S100 [FACT] Gross P&L: `(exit_price - entry_price) * exit_qty` when `direction == "LONG"`, else `(entry_price -
+  exit_price) * exit_qty` (L2363-2366): any direction other than exactly "LONG" is computed as SHORT.
+- P4-S101 [INTERPRETATION] (L2-04, L1-089 P4 side) With `entry_actual_price` NULL or 0, entry_price is 0.0: a LONG's
+  gross P&L becomes exit_price x qty and a SHORT's -(exit_price x qty); the buy side is costed at 0.0 (A04 CG-02); and
+  close_trade's 10x ceiling does not apply, since it runs only when `entry_actual_price is not None and qty_filled > 0`
+  (OM L588-590) and then only when `entry_value > 0` (L593): NULL skips it at L590 and 0.0 at L593. The whole exit
+  value is written as gross P&L, net = gross - charges (OM L613), and the same 0.0 is passed to release_used as
+  `entry_price` (OP L2454; the release arithmetic is A09's, FL-09). Whether an open trade can lack entry_actual_price:
+  UNKNOWN / NOT ESTABLISHED here (A10's entry side).
+- P4-S102 [FACT] (L2-06) A costing failure is stored as `charges` 0.0, `net_pnl = gross_pnl - 0.0` (OM L613) and the
+  six cost columns NULL (`cb.x if cb else None`, OM L665-670). Its marks are the ERROR line with log_exception's
+  record (OP L2355-2359) and those NULL columns; the trades table has no failure flag (gross_pnl, charges, net_pnl at
+  core/schema.sql L147-149; cost columns L174-179). The same 0.0 goes to release_used as `costs` (OP L2456) and the
+  gross figure, as net, to PositionClosed (L2479).
+
+### 5.3 The close (FH-33) and the double fire
+- P4-S103 [FACT] The call `self._om.close_trade(trade_id=..., exit_price=..., exit_qty=..., exit_reason=...,
+  gross_pnl=..., charges=..., cost_breakdown=...)` (OP L2369-2378) passes no closure_source or exit_mechanism (both
+  default None, OM L518-519). close_trade (OM L508-707): ValueError for an exit_reason outside {TGT_HIT, SL_HIT,
+  MANUAL_CLOSE, EOD_SQUAREOFF} (L544-548; L95-97); `existing = self.get_trade(trade_id)` and ValueError when None
+  (L550-552); `prior_status` kept for the log (L571); `exit_qty != qty_filled` logs WARNING "close_trade: partial exit
+  (exit_qty=%d, entry_qty=%d)" and changes nothing else (L573-577); the ceiling (L588-611); `net_pnl = gross_pnl -
+  charges` (L613); `resolved_source = closure_source or _EXIT_REASON_TO_CLOSURE_SOURCE.get(exit_reason)` with SL_HIT ->
+  OWN_SL, TGT_HIT -> OWN_TGT, EOD_SQUAREOFF -> OWN_EOD (L628; L105-109; core/closure_source.py L43-45), validated
+  against CLOSURE_SOURCES (L629-633); exit_mechanism None is not validated (L634).
+- P4-S104 [FACT] (L1-028, P4 side; A4 input) In one store transaction: `UPDATE trades SET status = 'CLOSED', exit_time,
+  exit_price, exit_reason, gross_pnl, charges, net_pnl, cost_brokerage, cost_stt, cost_exchange_txn, cost_sebi,
+  cost_gst, cost_stamp_duty, closure_source, exit_mechanism, updated_at WHERE trade_id = ? AND status IN ('OPEN',
+  'PARTIAL', 'EXITING')` (L640-673); `won = cur.rowcount == 1` (L674); not won: WARNING "close_trade.cas_no_op" with
+  prior_status and reason, then ValueError "... not in a closeable state ... refusing to double-close" (L675-694); won:
+  INFO "trade_closed" (L695-706) and `return self.get_trade(trade_id)` (L707). exit_mechanism is written NULL on this
+  path. No exit quantity is stored: the UPDATE has no quantity column and the docstring says the schema "stores
+  qty_filled from entry, not from exit" (L530-531).
+- P4-S105 [INTERPRETATION] (L1-028) The from-state predicate sits in the UPDATE itself (a compare-and-swap; comment
+  L553-570): OPEN, PARTIAL and EXITING trades are closed; CLOSED, CLOSED_MANUAL, FAILED, CANCELLED, REJECTED*,
+  PENDING, PENDING_FILL and UNKNOWN_IN_FLIGHT rows are not updated, so the terminal-state trigger, `BEFORE UPDATE OF
+  status` (core/schema.sql L291-300), is never tripped from here. An EXITING trade (structure exit, kill switch,
+  emergency exit) is closed by whichever exit leg's fill reaches the handler, with that leg's reason.
+- P4-S106 [FACT] The handler's reactions (OP L2379-2392): ValueError -> WARNING "order_placer.exit_fill_already_closed"
+  with the error text and return; any other exception -> `log_exception` and CRITICAL "order_placer.close_trade_failed"
+  with trade and reason, and return. Both returns come before the alert, the OCO cancel, release_used, PositionClosed
+  and the unregistrations (L2394-2526).
+- P4-S107 [INTERPRETATION] The ValueError branch takes three causes under one WARNING: a lost compare-and-swap (the
+  double fire the docstring names, "e.g. OCO SL+TGT race", L2288-2289, or a trade already closed by another path), a
+  trade not found by close_trade's own read, and the ceiling (OM L593-611, logged CRITICAL by close_trade first). In
+  the ceiling case the trade stays OPEN, PARTIAL or EXITING although its exit leg filled; nothing is released, no
+  sibling is cancelled, and the placer's log line says "already_closed". The comment at OM L562 points to
+  "order_placer.py:2249" for this mapping; at the baseline the except clause is OP L2379 (a stale line reference).
+- P4-S108 [INTERPRETATION] (G27) An exit fill smaller than the trade's qty_filled (a leg placed for fewer shares than
+  the trade holds) closes the whole trade: status CLOSED with P&L for exit_qty only; any remainder held at the broker
+  then has no open trade row in this code, and the OCO cancel (section 6) removes its other resting leg; the WARNING at
+  OM L574-577 is the only trace in this path. Whether legs are sized below the trade's quantity is P1's and P2's
+  (placement).
+
+### 5.4 After the close: alert, release, publication and unregistration (the OCO cancel is section 6)
+- P4-S109 [FACT] `net_pnl = (closed_row or {}).get("net_pnl", gross_pnl - charges)` (L2394): the read-back row's value.
+- P4-S110 [FACT] (FH-31) The alert is sent only with a notifier and `exit_reason in ("TGT_HIT", "SL_HIT")` (L2406;
+  "EOD exits are intentionally excluded — covered by EOD DAILY SUMMARY", L2404-2405). `_format_exit_alert` is a
+  staticmethod (decorator OP L2242, body L2243-2273; FH-31's range starts after the decorator): label "TARGET HIT" for
+  TGT_HIT and "STOP LOSS HIT" for anything else (L2263-2266), sign from `float(net_pnl) >= 0` (L2267), title
+  "[{mode}] {emoji} {title_word} — {symbol}" (L2268), body with the exit price, the direction and the absolute net
+  P&L to two decimals (L2269-2272). `notifier.send(severity="INFO", title, body, source_module="order_placer")`
+  (L2416-2421); an exception logs ERROR "order_placer: exit_fill notifier.send failed: %s" (L2422-2425).
+- P4-S111 [INTERPRETATION] So EOD-leg closes (the emergency exit's EOD leg, P2-S180, and a rehydrated EOD row, which
+  after a restart may include the structure exit's flatten, section 11) send no alert from this path; a stop that the
+  structure trail moved closes as SL_HIT/OWN_SL like any other, with no record of the trail (P4-S070).
+- P4-S112 [FACT] (L2-07, L1-089 P4 side) `self._fm.release_used(symbol=fill_entry.symbol, exit_price=exit_price,
+  exit_qty=exit_qty, intent=intent, entry_price=entry_price, direction=direction, costs=charges, trade_id=trade_id)`
+  (L2448-2458; signature capital/fund_manager.py L1204-1214); the returned ReleaseResult is not read; an exception logs
+  `log_exception` and ERROR "order_placer.release_used_failed" with trade, symbol, intent and direction, and the
+  handler continues ("reconciler's CAPITAL_DRIFT check is the backstop", L2459-2468). The release semantics are A09's.
+- P4-S113 [INTERPRETATION] release_used runs only after a won close (the returns at L2385 and L2392 precede it), so on
+  this path the close's compare-and-swap makes the release happen once per trade (OM comment L553-563); release_used
+  has no exactly-once guard of its own (A09 FL-09, cited). Its inputs are the event's figures (possibly substituted,
+  P4-S097), the possibly 0.0 entry price (P4-S101) and the possibly 0.0 costs (P4-S102).
+- P4-S114 [FACT] `self._bus.publish(PositionClosed(source_module="order_placer", symbol=fill_entry.symbol,
+  trade_id=trade_id, signal_id=signal_id, exit_price=exit_price, realized_pnl=float(net_pnl)))` (L2472-2480); an
+  exception logs ERROR "order_placer.publish_position_closed_failed" (L2481-2486). Receivers in non-test code:
+  ShadowTracker, sync (orders/shadow_tracker.py L194, handler L269; built main.py L2946-2958), SlippageRecorder, async
+  (orders/slippage_recorder.py L114; built main.py L3095-3099), and the adapter's paper-only handler (ZA L476-477; not
+  traced). Their handling is P6's. A sync receiver's exception arrives here as EventDispatchError after all sync
+  receivers ran (EV L325-345); the async one only submits to its executor (EV L317-319).
+- P4-S115 [FACT] Unregistration, call side (the managers' side is P3's): for CO_PLUS_TGT with a SmartTgtManager
+  (L2489-2492), `self._om._store.fetch_one("SELECT trail_count FROM smart_tgt_state WHERE trade_id = ?")` and, if a row
+  exists, `self._om._store.execute("UPDATE trades SET sl_trail_count = ? WHERE trade_id = ?")` (L2493-2502), any
+  exception logged at DEBUG only (L2503-2506); then `self._smart_tgt_manager.unregister_trade(trade_id)`, an exception
+  logging ERROR "order_placer.smart_tgt_unregister_failed" (L2508-2515). `self._breakeven_manager.unregister_trade` runs
+  only when that manager is not None (L2517-2526), which the committed wiring never provides (P4-S074). Nothing is
+  unregistered from the structure exit, which keeps no registry and finds trades by query (P4-S022).
+- P4-S116 [INTERPRETATION] The trail-count copy reaches into OM's private `_store`, runs outside `transaction()` (SS
+  `execute`, L549-562, on a connection opened with `isolation_level=None`, L232-237, so the single UPDATE commits on its
+  own), has no status predicate, and runs after the close; the terminal-state trigger fires only on `UPDATE OF status`
+  (core/schema.sql L292), so this write to a CLOSED row is not blocked. A failure leaves sl_trail_count at its default
+  with a DEBUG line only.
+- P4-S117 [INTERPRETATION] (E18 own side, A4 input) The handler's writes in order: the fill-map removal (memory, L2296);
+  the trades close (OM L640-673, predicate status IN OPEN/PARTIAL/EXITING); for CO_PLUS_TGT the sl_trail_count UPDATE
+  (L2499-2502, no predicate); A09's release (L2449) and the managers' own writes (P3's) are outside this list. It takes
+  no lock other than the fill-map lock and holds no lock across the close (L2294-2296).
 
 ## 6. The OCO sibling cancel (FH-32)
 STATUS: IN PROGRESS

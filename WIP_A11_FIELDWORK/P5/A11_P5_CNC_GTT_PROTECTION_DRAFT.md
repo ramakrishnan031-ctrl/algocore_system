@@ -153,9 +153,10 @@ STATUS: DONE
   is the adapter's `_resolve_tick` (main.py L3034), whose contract (A04's) is to return the instrument cache's tick, or
   `DEFAULT_TICK` with a once-per-symbol WARNING when the cache is unwired, the symbol unknown or the tick
   non-positive; it never returns a non-positive value (broker/zerodha_adapter.py L1383-1407). INTERPRETATION: on this
-  wiring `_safe_tick`'s own fallbacks are reached only if `_resolve_tick` raises outside its own try (its only
-  unguarded steps are attribute reads and a set operation, broker/zerodha_adapter.py L1391-1406), so the tick used is
-  `_resolve_tick`'s value.
+  wiring `_safe_tick`'s own fallbacks are reached only if `_resolve_tick` raises outside its own try (its
+  unguarded steps are the comparison `tick <= 0`, a set operation and a log call, broker/zerodha_adapter.py
+  L1397-1406; the comparison would raise TypeError only for a non-numeric tick from the instrument cache), so the
+  tick used is `_resolve_tick`'s value.
 - P5-S018 FACT (trigger prices): `sl_trigger = round_to_tick(sl_price, tick, mode="nearest")` and
   `tgt_trigger = round_to_tick(tgt_price, tick, mode="nearest")` (CG L115-116). A09's `round_to_tick`
   (orders/price_math.py L30-57) quantizes `price / tick` with ROUND_HALF_UP for "nearest" using Decimal on the string

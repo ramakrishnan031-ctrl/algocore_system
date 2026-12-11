@@ -8,7 +8,7 @@
 - Check started: 11-Dec-2026 17:41 IST
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS (all 118 rows entered; final review pending)
+STATUS: DONE (118 of 118)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
 baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
@@ -244,4 +244,21 @@ order_reconciler.py L2884-2891; P3-S032, P3-S033 as corrected for the float poin
 except that P3-SQ5 relies on P3-S113, whose interpretation is corrected (OP4 is right about the call chain).
 
 ## E. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- Statements checked: 118 (P3-S001 to P3-S118), every one with a verdict.
+- CONFIRMED: 108.
+- CORRECTED: 10 (P3-S007, P3-S008, P3-S014, P3-S016, P3-S032, P3-S034, P3-S036, P3-S046, P3-S076, P3-S113); of these
+  P3-S046 (gap minutes are in the history as synthetic candles) and P3-S076 (the NULL premise is excluded by the
+  schema) correct a stated fact or premise; P3-S113 corrects an interpretation; the other seven are minor or line
+  corrections that leave the conclusions standing.
+- NOT SUPPORTED: 0.
+- OUT OF SCOPE: 0.
+- MISSED items: 5 (P3-M01 to P3-M05).
+- Labels: no FACT / INTERPRETATION mislabel found; no KNOWN DEFECT proposed by the draft, and none is supported
+  (condition (c) fails for every STM trade path and every BEM and SBM path; for P3-S033, (a) and (b) hold, (c) fails
+  and (d) is not established).
+- Writer's open points: 9 of 9 CONFIRMED (section D).
+- Inherited items and M1 records: 23 items, FH-05, FH-38, 12 M1 records and the M2 pointer checked; no discrepancy in
+  IDs, owners, classifications, statuses or treatments; one inexact answer phrase (L1-004).
+- Check finished: 11-Dec-2026 17:55 IST.

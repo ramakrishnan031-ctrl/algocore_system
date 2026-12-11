@@ -513,7 +513,91 @@ STATUS: DONE
   section 6).
 
 ## 5. The GTT exit finalization: close, price, financials, capital release, publication, writes
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P5-S062 FACT (callers and reason): `_finalize_gtt_exit(r, *, reason)` (CGM L544-613) is called only from
+  `_handle_row`: rung 1 (triggered, nothing held, CGM L506) and rung 4 (nothing held, GTT active, CGM L526; GTT not
+  active, CGM L528), each with `reason="GTT_EXIT"` (`git grep _finalize_gtt_exit`, non-test files). INTERPRETATION:
+  a position closed outside the system while its GTT still rests (the "external close" of CGM L521-524) is recorded with
+  the same exit reason "GTT_EXIT" as a GTT that fired; the docstring calls the GTT exit "SYSTEM-OWNED (not human)"
+  (CGM L13-14, L547-548).
+- P5-S063 FACT (the close gate): first `self._store.mark_trade_closed_gtt(trade_id, exit_reason=reason)` (CGM L552):
+  `UPDATE trades SET status = 'CLOSED', exit_reason = ?, updated_at = ? WHERE trade_id = ? AND status IN ('OPEN',
+  'PARTIAL')` in its own transaction, returning `rowcount > 0` (core/state_store.py L2423-2437). If it returns False
+  the method writes `set_gtt_state_status(r["gtt_id"], "CLEANED", now)` and returns `f"gtt_exit_dup:{symbol}"`
+  (CGM L552-556): no exit price, no financials, no release, no publication, no `forget`, no alert. Neither call is in a
+  try (P5-S045). INTERPRETATION: a trade in any status other than OPEN or PARTIAL (for example EXITING, written by
+  P2's `_mark_trade_exiting`, or already CLOSED or CLOSED_MANUAL by another path) takes the "dup" branch, and its
+  ACTIVE row is retired as CLEANED without any capital step on this path. (R-32, L1-022, section 12)
+- P5-S064 FACT (the inputs read back): `trade = self._store.fetch_one("SELECT * FROM trades WHERE trade_id = ?",
+  (trade_id,))` (CGM L558-559); `entry_price = float(trade["entry_actual_price"] or 0.0)` or 0.0 without a row
+  (CGM L560); `qty = int(trade["qty_filled"] or 0)`, or `int(r["qty"])` without a row (CGM L561);
+  `direction = (trade["direction"] if trade else "LONG") or "LONG"` (CGM L562); `exit_side = r["exit_side"]` (CGM L563).
+  INTERPRETATION: the quantity used for P&L and release is the trade's `qty_filled`, not the gtt_state row's qty nor
+  the quantity that fired; after a re-protect for a smaller remainder (section 6), the final close releases and books
+  the whole `qty_filled` at one exit price, and the earlier partly filled leg has no release of its own on this path.
+  (L1-089, section 12)
+- P5-S065 FACT (the exit price, `_resolve_exit_price`, CGM L692-712): (1) it walks `reversed(self._adapter.get_trades()
+  or [])` and returns `float(t["average_price"])` for the first trade with `tradingsymbol == symbol`,
+  `transaction_type == exit_side`, `float(quantity) > 0` and `float(average_price) > 0` (CGM L695-701); (2) failing
+  that, `get_quote([symbol])`'s `last_price` when truthy and > 0 (CGM L704-709); (3) else `float(entry_price or 0.0)`
+  (CGM L712). Each broker step's exceptions are swallowed with `except Exception: pass` (CGM L702-703, L710-711), with
+  no log. A04's `get_trades` returns the day's trades from `kite.trades()` translated to dicts (broker/zerodha_adapter.py
+  L1828-1862), and `[]` in paper (L1841-1842). No label of the source used is stored or logged (the log at CGM
+  L607-609 and the trades row carry only the price). (R-37, L1-039, L1-055, section 12)
+- P5-S066 INTERPRETATION (what the exit price can be): the trade match ignores the order id, the quantity and the time,
+  so the chosen fill is the last same-symbol, same-side fill in the list's order — possibly another order's (for
+  example a same-day intraday SELL of the same symbol); "last in the list is the latest" rests on the broker's
+  ordering (A04 RD-08: UNKNOWN / NOT ESTABLISHED). A GTT that fired on an earlier day (for example while the process was
+  down) is not in the day's trades, so the price falls back to the current LTP, or to the entry price when the quote
+  fails or gives 0.0 (A04 RD-12's 0.0 convention), which makes the gross P&L zero.
+- P5-S067 FACT (costs, release and financials): `pnl = 0.0` (CGM L566); only `if entry_price > 0 and qty > 0`
+  (CGM L567): `charges = round_trip_costs_or_zero(self._cost_calculator, qty=qty, entry_price=..., exit_price=...,
+  product="CNC", logger=self._log, context=f"gtt_exit trade_id={trade_id}")` (CGM L572-580) — the product is the
+  literal "CNC" (comment CGM L568-571) — then, inside one try, `rr = self._fm.release_used(symbol=symbol,
+  exit_price=float(exit_price), exit_qty=qty, intent=PRODUCT_TO_INTENT.get("CNC", "DELIVERY"),
+  entry_price=float(entry_price), direction=direction, costs=charges, trade_id=trade_id)` (CGM L581-587; the map gives
+  "DELIVERY", core/constants.py L5-10), `pnl = float(rr.pnl_delta)` (CGM L588) and
+  `self._store.record_gtt_close_financials(trade_id=trade_id, exit_price=float(exit_price), net_pnl=pnl,
+  gross_pnl=pnl + charges, charges=charges)` (CGM L591-593). Any exception in that try is logged ERROR
+  "cnc_gtt_monitor: capital release failed for %s: %s" and dropped (CGM L594-596). With a 0.0 or missing entry price,
+  or a zero quantity, no cost, release or financials step runs and `pnl` stays 0.0 (CGM L566-567). A04's wrapper
+  returns 0.0 and logs ERROR when the calculator is None or raises (broker/cost_calculator.py L303-353); the committed
+  wiring passes the shared calculator (main.py L3120). A09's `release_used` raises ValueError for a direction other
+  than LONG or SHORT and CapitalInvariantViolation on its own invariant, and returns a ReleaseResult with `pnl_delta`
+  (capital/fund_manager.py L1204-1260; call site only). The return value of `record_gtt_close_financials` is not read.
+  (R-33, R-41, L1-052, L1-055, L1-089, section 12)
+- P5-S068 FACT (the financials write): `UPDATE trades SET exit_price = ?, exit_time = COALESCE(exit_time, ?),
+  gross_pnl = ?, charges = ?, net_pnl = ?, updated_at = ? WHERE trade_id = ? AND status = 'CLOSED' AND exit_reason LIKE
+  'GTT%'` in its own transaction, with the time `_now_ist_iso()` when no exit_time is passed (core/state_store.py
+  L2439-2468); CGM passes none (CGM L591-593). INTERPRETATION: the exit time recorded is the monitor pass's time, not
+  the trigger or fill time.
+- P5-S069 FACT (publication): inside `try ... except Exception` the method publishes `PositionClosed(source_module=
+  "cnc_gtt_monitor", symbol=symbol, trade_id=trade_id, signal_id=(trade["signal_id"] if trade else "") or "",
+  exit_price=float(exit_price), realized_pnl=pnl)` (CGM L597-601); an exception is logged ERROR "PositionClosed publish
+  failed" (CGM L602-603). It publishes whether or not the release succeeded and with `realized_pnl` 0.0 when the
+  release was skipped or failed. EventBus.publish submits async subscribers and runs sync subscribers in the caller's
+  thread, collecting their errors into one EventDispatchError (core/events.py L300-345). The non-test subscribers of
+  PositionClosed are the ShadowTracker (sync, orders/shadow_tracker.py L194; built at main.py L2946), the
+  SlippageRecorder (async, orders/slippage_recorder.py L114; built at main.py L3095) and, in paper only, the adapter
+  (broker/zerodha_adapter.py L476-477) (`git grep PositionClosed`, non-test files); what they do is P6's.
+- P5-S070 FACT (the closing writes and the alert): after the publication, `self._store.set_gtt_state_status(r["gtt_id"],
+  "CLEANED", self._now())` (CGM L605; no try; `UPDATE gtt_state SET status = ?, updated_at = ? WHERE gtt_id = ?`,
+  core/state_store.py L2394-2402), `self._placer.forget(trade_id)` (CGM L606), an INFO log "cnc_gtt_monitor.gtt_exit"
+  with trade_id, symbol, gtt_id, exit_price, pnl and reason (CGM L607-609), a WARNING alert "GTT exit — <symbol>" whose
+  body ends "Capital released." (CGM L610-612) — sent also when the release was skipped or failed — and
+  `return f"gtt_exit:{symbol}"` (CGM L613). The finalization does not call OM.close_trade (FH-33), cancel any order
+  or unregister any manager (CGM L544-613).
+- P5-S071 FACT and INTERPRETATION (the commit order and what a stop leaves; L1-022): in execution order the path makes
+  (1) the trades CLOSED gate (own transaction, CGM L552), (2) A09's release (its own persistence; A09's), (3) the trades
+  financials (own transaction, CGM L591-593), (4) the PositionClosed publication and its sync subscribers' writes
+  (CGM L598-601), (5) the gtt_state CLEANED write (own transaction, CGM L605), (6) the cache `forget` (CGM L606) and
+  (7) the alert (CGM L610-612). INTERPRETATION: once (1) has committed, any later pass takes the "dup" branch
+  (P5-S063), which writes only CLEANED; so a process stop or an exception between (1) and (3) leaves a CLOSED trade
+  without financials and, if before (2), without capital release, and no A11 path performs them later; a failure of
+  (2) or (3) is logged only (CGM L594-596) and the alert still says "Capital released."; an exception at (5) leaves the
+  row ACTIVE, and the next pass reaches the "dup" branch and cleans it. Whether A12's or A09's code later repairs such a
+  trade is outside P5 (pointer). (L1-022, R-32, R-33, section 12)
 
 ## 6. Recreate, re-protect, pre-open queue, adoption of orphan GTTs, orphan sweep and cap, soft kill and alerts
 STATUS: IN PROGRESS

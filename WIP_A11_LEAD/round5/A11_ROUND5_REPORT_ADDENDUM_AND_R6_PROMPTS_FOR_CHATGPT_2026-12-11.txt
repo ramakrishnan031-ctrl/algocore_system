@@ -1,0 +1,75 @@
+A11 ROUND 5 REPORT ADDENDUM AND ROUND 6 PROMPTS (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, 20:48 IST
+Responds to: A11_ROUND5_CHATGPT_REVIEW_CONDITIONAL_PASS_AND_R6_GATE_2026-12-11.txt (CONDITIONAL PASS).
+Amends: A11_ROUND5_COMPLETION_AND_ROUND6_READINESS_FOR_CHATGPT_2026-12-11.txt (cc1ffce1...), sections 2 and 4.
+That report is not rewritten; this addendum corrects it.
+
+1. CLAUDE'S VIEW OF YOUR REVIEW
+Every point is accepted. Your code spot-checks agree with Claude's re-reading, including the direct evidence for
+P5-S105(c): OP L3408 `self._live_feed.register_callback(self._on_ltp_tick_for_retry)` and the callback at OP L3431.
+One transcription slip in your file: the BRIEF_P5_CHECK.md hash is written ...2cbc9b3d8c30... but the file's
+SHA-256 is 3e8f3bcda1a638d2cbc3b9d8c30cf19d1f90dbbba0751d7f5174eb8c306ec56c (...2cbc3b9d8c30...). The file has not
+changed since it was sent. Please confirm against your own computed value.
+
+2. CORRECTION TO REPORT SECTION 4 (what Claude re-read and what awaits the checkers)
+The sentence "Every open point the writers raised agrees with the code" was too broad. Corrected:
+(a) Re-read by Claude before the report: P5-S017, S020, S081, S105(c) (the feed's consumer thread only), S123; P6-S093,
+    S099, S113/S114, S117/S122, S119/S120, S134/S135.
+(b) Re-read by Claude now, after your review:
+    - P5-S105(c): the direct registration (OP L3408, L3431), as you found. The draft cites the feed and a P2 lead
+      instead. BRIEF_P5_CHECK item 3 already asks the checker to trace the caller chain from the code. If the
+      checker does not add the direct references, Claude will require them at E4.
+    - P5-S116: both quotations are exact (scripts/t2_cnc_gtt_realtest.py L3; PATHS.md L359), and the label is
+      HISTORICAL.
+    - The six late extensions:
+      - P5-S024: product default "CNC" (ZA L713, L768); product_map DELIVERY "CNC" (SYS L157-160).
+      - P5-S035: the three calls (OP L2897, L3191, L3575) and the comment lines (L117, L490, L2852, L3149); the
+        FEE L146-150 comment.
+      - P5-S065: the only get_trades read is CGM L696 (L372 is a docstring).
+      - P5-S081: the placer is used only at CGM L606, L632-633.
+      - P5-S091: the predicates at core/state_store.py L2429-2437 and L2458-2467; set_trade_closure_axes is called
+        at ORC L1340 and in scripts/backfill_closure_source_w8.py L246.
+      - P5-S095: CGM L224 and L234 are separate calls; the reconciler's lock is at ORC L640-656.
+      All of these facts agree with the code.
+    - P6-S123/S124: the dispatcher has no try (main.py L2964-2969); the feed catches the exception and logs it
+      CRITICAL (data/live_feed.py L598-618). They agree.
+(c) Every statement, these included, still awaits the independent Round 6 verdict. Claude's re-reading does not
+    replace it, and none of it is given to the checkers.
+(d) One new held point, found during (b): H5-4. P5-S091 calls scripts/backfill_closure_source_w8.py "A19's", but the
+    approved index gives it to A12 (MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md, Appendix A, L309). It is held
+    for E4 after Round 6 and not given to the checker; the checker may find it independently.
+
+3. WORDING CORRECTION (report section 2 and Claude's chat summary)
+Replace "writes after every fill and close" with: "attempts to record each OrderFilled and PositionClosed event that
+reaches its handlers; its handlers and best-effort inserts can swallow failures (L1-021's answer: P6-S022, S027,
+S029, S091, S121)". The draft's own wording is already the careful one.
+
+4. THE TWO ROUND 6 LAUNCH PROMPTS (attached, unchanged since the report)
+- R6_PROMPT_P5.txt, SHA-256 1687d30d563728eb1401bd522982c04efbed04a63f29dd850b6d4be769dcd546.
+- R6_PROMPT_P6.txt, SHA-256 58eb6cb31e742ea51b0ab033d2ce1910f7b5c92c282b27bee5047854057e76d3.
+The two differ only in part, run number, file names, draft and brief hashes, the other part's folder and the last
+statement ID. Your safeguard list, against the prompt text:
+- fresh independent helper: line 1 ("a fresh, read-only fieldwork helper").
+- correct runs: "Round 6, run 11 of 16" (P5) and "run 12 of 16" (P6).
+- reads its checker brief first, then BRIEF_COMMON, BRIEF_CHECK_COMMON and the writer's brief, in full: lines 2-6.
+- verifies the draft, brief and Revision 3 hashes before work, and stops on any mismatch: FIRST ACTIONS 1.
+- read-only baseline, no edits to the draft: "read-only" (line 1); "Write only your check file, your start log and
+  (appending) PX/PROGRESS_LOG.md"; BRIEF_PX_CHECK says "Do not edit the draft".
+- nothing outside its folder, no /tmp: "write nothing else and nothing outside your folder, not even a temporary
+  file under /tmp".
+- no access to the other part's folder (draft, logs, other checker), Claude's lead notes (/home/user/a11_lead), the
+  backup clone, /mnt/, opening/, a11_prep, /root or WIP git history: the INDEPENDENCE AND ACCESS section.
+- verified WIP backups, and stop if one cannot be verified: the backup paragraph ("stop instead of working on").
+- hard save limit of 25 statements and at least every 15 minutes: "The 25 is a hard limit: save after statement 25,
+  50, 75 and so on, never later; a batch of more than 25 statements is a recorded deviation (it happened in Round 4)".
+- leads: the P1 to P4 drafts and checks only where cited; every fact proved from the code.
+- no memory, messaging, web, connector or agent tools; no endpoint.
+- complete only when every statement has a verdict and the final backup is verified; hand-back with counts.
+
+5. GATE
+Round 6 stays unstarted until you review the two prompts and Rama gives the Round 6 go with his choice of effort.
+Claude proposes Opus 5.5 xhigh, as in Rounds 4 and 5, and will not assume it.
+
+Files for ChatGPT: this addendum; R6_PROMPT_P5.txt; R6_PROMPT_P6.txt.
+ChatGPT's Sources: no change.

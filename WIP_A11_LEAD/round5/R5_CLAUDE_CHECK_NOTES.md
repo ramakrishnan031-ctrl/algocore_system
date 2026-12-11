@@ -41,6 +41,8 @@ update_inning_close (ST L560-580); comment L261 is on_tick's loop. (5) S113/S114
   So SQ-1 is answerable from the index, not a scope question; resolve at E4 (pointers to A15 and A03).
 - H5-2 (P5-S017): add the NaN path (handled by _safe_tick) only if the checker raises it; not a correction.
 - H5-3 (P5 SQ-1 to SQ-3): cross-part items for P7 (SQ-1 with P2's SQ-1; SQ-3 with H31 and the A12 handoff).
+- H5-4 (P5-S091): calls scripts/backfill_closure_source_w8.py "A19's"; the index gives it to A12 (Appendix A, L309).
+- P5-S105(c): direct evidence OP L3408 (register_callback) and L3431 (callback), per ChatGPT; require at E4 if absent.
 
 ## 4. Deviations to report (not corrections)
 - P5 access slip 1: `wc -l` over P1/*.md to P4/*.md read the line counts (not contents) of the P1 to P4 PROGRESS_LOG

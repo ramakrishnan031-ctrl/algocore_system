@@ -319,7 +319,7 @@ STATUS: DONE (P7-S022 to P7-S033)
   NOT ESTABLISHED).
 - P7-S031 FACT (sequencing of broker action and local record, all A11 paths). In every A11 placement the broker call
   precedes the orders row and the fill-map entry: first placement (LIM legs, then OP L3025, L3049-3080), TGT retry (OP
-  L2736, L2769, L2786-2795), exit retry (OP L3574-3586, L3691, L3708-3738), emergency exit (OP L3927, L3960-3986), GTT
+  L2736, L2769, L2786-2795), exit retry (OP L3574-3586, L3691, L3708-3738), emergency exit (OP L3929, L3960-3986), GTT
   (CG L134-145). A stop or an exception between them leaves a broker order with no local row (map: P2-S176).
 - P7-S032 INTERPRETATION (KNOWN DEFECT test, consolidated for section 3). No pair above is labelled KNOWN DEFECT
   (provisional): for the reached pairs (rows 1 to 9) condition (b) is not established, because each outcome needs a
@@ -337,7 +337,7 @@ STATUS: DONE (P7-S034 to P7-S043)
   | Repetition | Deduplicated by | Not deduplicated | Label |
   |---|---|---|---|
   | OrderFilled for one exit leg, in one process | the order monitor's refusal of COMPLETE -> COMPLETE (MON L992-994) and the untrack (MON L1020); OP's fill-map pop (OP L2295-2296) so a second event returns at OP L1776-1780 | nothing further on the A11 side | FACT |
-  | OrderFilled for an exit leg after a restart | FH-37 (cited only): `rehydrate_fill_map` re-adds every leg whose orders row is PENDING, SUBMITTED, OPEN, PARTIAL or TRIGGER_PENDING, with no trade-status filter (SS L1057-1077; main.py L3955); then the close CAS (OM L661, L674-694) | the exit-fill handler's steps before the close: the trade read, the costing (OP L2314-2366), and the async recorder's rows (P6-M02) | FACT; INTERPRETATION: a leg whose fill was already processed before the stop but whose row stayed non-terminal is closed again only up to the CAS, which refuses it |
+  | OrderFilled for an exit leg after a restart | FH-37 (cited only): `rehydrate_fill_map` re-adds every leg whose orders row is PENDING, SUBMITTED, OPEN, PARTIAL or TRIGGER_PENDING, with no trade-status filter (SS L1057-1077; main.py L3955), after A12's start-up sweep has marked CANCELLED every non-terminal orders row of a CLOSED, CLOSED_MANUAL, CANCELLED or FAILED trade (main.py L3886-3893; ORC L472-516, filter L487-491); then the close CAS (OM L661, L674-694) | the exit-fill handler's steps before the close: the trade read, the costing (OP L2314-2366), and the async recorder's rows (P6-M02) | FACT; INTERPRETATION: a leg whose fill was already processed before the stop but whose row stayed non-terminal is swept before the rehydration; if the sweep failed (P7-S037), a repeated fill is processed again only up to the CAS, which refuses it |
   | Two closes of one trade by different paths (exit fill, GTT finaliser, A12's CLOSED_MANUAL) | each close is a CAS from a live set to a terminal status (OM L661; SS L2433; SS L1818); only the winner releases capital and publishes PositionClosed (OP L2379-2385 return before L2434-2486; CGM L552-556 before L567-603) | none on the A11 side | FACT; INTERPRETATION: at most one PositionClosed per trade from these three paths, because all three write a terminal status that the other two predicates exclude |
   | PositionClosed delivered to subscribers | ST: UNIQUE(trade_id, inning_number) (core/schema.sql L761; map: P6-S048), dormant | SR: no UNIQUE key and no check; every delivery inserts a `trade_slippage_log` row (SR L185-192, L190; map: P6-M02) | FACT |
   | OrderStatusChanged repeated (for example PARTIAL on every poll) | none needed for status: OM writes the same values again (OM L737-752) | the write itself repeats (map: P4-S127 as corrected) | FACT |
@@ -362,9 +362,14 @@ STATUS: DONE (P7-S034 to P7-S043)
   only. `bump_tgt_retry` (SS L1668-1686) and the recorder's inserts are not idempotent by value.
 - P7-S037 FACT (restart and repeated events, the boundary of FH-37). The fill-map rehydration is A10's (FH-37, cited
   only); the one fact relied on here is that it selects by order status only (SS L1074-1075), so an exit leg of a trade
-  already CLOSED but whose orders row stayed non-terminal is put back in the map (map: P4-S173, P4 check D7).
-  INTERPRETATION: a later fill of such a leg reaches `close_trade`, whose CAS refuses it and logs
-  "exit_fill_already_closed" (OP L2379-2385); nothing is released twice.
+  already terminal but whose orders row stayed non-terminal would be put back in the map (map: P4-S173, P4 check D7).
+  Before it, on the main thread, A12's sweep marks CANCELLED every non-terminal orders row whose trade is CLOSED,
+  CLOSED_MANUAL, CANCELLED or FAILED (main.py L3886-3893, before L3955; ORC L472-516, filter L487-491, UPDATE with a
+  non-terminal predicate L506-510); the sweep logs and returns 0 when its read or its update raises (ORC L493-496,
+  L514-516), and main.py logs any raise (main.py L3892-3893). INTERPRETATION: such a leg reaches the map only when the
+  sweep failed or the trade's status is outside the sweep's list (a REJECTED* or UNKNOWN_IN_FLIGHT trade, core/schema.sql
+  L157-160); a later fill of a leg of a CLOSED trade reaches `close_trade`, whose CAS refuses it, and OP logs
+  "exit_fill_already_closed" and returns (OP L2379-2385); nothing is released twice.
 - P7-S038 INTERPRETATION (concurrent callbacks). The callbacks that can run at once on one trade are listed in P7-S024;
   E20's "concurrent callbacks" in A11 are the order monitor's poll thread (exit fills), the live-feed consumer (exit
   retry), the TRM thread, the reconciler's threads (CGM) and, at shutdown, the main thread (route (c)). The only
@@ -386,7 +391,83 @@ STATUS: DONE (P7-S034 to P7-S043)
   (provisional).
 
 ## 5. The consolidated handoff to A12 (G27)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S044 to P7-S053)
+
+A12's files, per the master index (algocore_system doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/
+MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md L156): orders/eod_squareoff.py, orders/mis_autosquareoff.py,
+orders/order_reconciler.py (ORC), orders/closure_classifier.py, core/closure_source.py and two core timing and blocklist
+files. Every row below is a pointer at the point of handoff; what A12 decides there is A12's.
+
+### 5.1 Every point where A12 code acts on A11 state, or A11 code hands a trade, an order or a GTT to A12
+- P7-S044 TABLE (handoff points; thread named per row; "A11 state" is what A11 code wrote or reads).
+
+  | # | A12 code (pointer) | A11 state read or written | Thread | What the A11 side sees | Label |
+  |---|---|---|---|---|---|
+  | 1 | ORC calls CGM (A11's): `reconcile()` at start (ORC L435-439), the adoption prepass at the top of every `_reconcile` (ORC L833, L691-707), `reconcile(in_hours=True)` from the poll (ORC L669-689) | gtt_state rows, CG cache, delivery trades (P5) | main (main.py L3880, then `order_reconciler.start()` L3961 runs ORC L428-442 on main); afterwards order_reconciler_poll (ORC L446-451, L660-667) | CGM runs only inside A12's cycle; each call is wrapped and logged (ORC L438-439, L688-689, L706-707) | FACT (map: P5-S007 as corrected, P5-M04) |
+  | 2 | ORC's delivery exclusion: ACTIVE gtt_state rows read (ORC L865-870; SS L2379-2382); their trades skipped in checks 1, 3, 4, 5 (ORC L882-883) and in CHECK9, G5b and the duplicate-exit check (ORC L978-981); their symbols skipped in CHECK2 (ORC L927) | gtt_state.status = 'ACTIVE' (written by CG L203-217 and CGM L234) | order_reconciler_poll; main at start | a DELIVERY trade with no ACTIVE row (a failed recreate, or a placed GTT whose row was not persisted) is not excluded (map: P5-S074 (b), (d)); `_check_stuck_exiting` (ORC L955, L1500-1551) has no delivery exclusion | FACT; INTERPRETATION for the consequence |
+  | 3 | CHECK1 manual close (ORC L888-889 -> L1194-1499): CAS to CLOSED_MANUAL (SS L1794-1821, predicate L1818; call ORC L1231); cancel of non-terminal SL and TGT rows at the broker (ORC L1275 -> L1671-1763, SELECT L1696-1699) with a local CANCELLED write (ORC L1765-1786, non-terminal predicate); closure axes (ORC L1340; SS L1772-1792, COALESCE); capital release (ORC L1366); PositionClosed (ORC L1407) | trades status of an A11 trade; its SL/TGT orders rows | order_reconciler_poll; main at start | OP's fill-map entries of the cancelled legs leave the map only when the order monitor reports the cancel (OP L1942-1959); EOD legs are not in the SELECT; ORC holds no STM, CG or fill-map write (grep of ORC for `smart_tgt`, `unregister`, `.forget(`, `_fill_map`: only CHECK8's read and the G5b fallback read, row 6) | FACT |
+  | 4 | Stuck-EXITING check (ORC L955 -> L1500-1551): trades EXITING with `updated_at` older than `stuck_exiting_timeout_minutes` (ORC L1522-1527; SYS L474 = 30; SS L1468-1508); broker flat -> CHECK1 (ORC L1540-1542); held -> `revert_exiting_to_open` (ORC L1553-1566; SS L1510-1532, predicate L1528) | the EXITING status written by OP `_mark_trade_exiting` (OP L3817-3829, after the emergency order, OP L3960) and by SEM `_mark_exiting` (SEM L349-363; unreached) | order_reconciler_poll; main at start | an EXITING trade left by the emergency exit is finished by its exit fill (OM L661 accepts EXITING) or by this check, not earlier than 30 minutes after the mark (map: P4-S139, P4-S140) | FACT |
+  | 5 | CHECK4 partial close (ORC L911-912 -> L2351-2544): `qty_filled` CAS (ORC L2412-2416), cancel of SL/TGT rows (ORC L2506 -> L1671), no PositionClosed (docstring ORC L2385-2389) | trades.qty_filled; SL/TGT legs | order_reconciler_poll | no `needs_tgt_retry` write (git grep (D-07) of `mark_needs_tgt_retry` in ORC: L4461 only) | FACT; INTERPRETATION in P7-S047 |
+  | 6 | G5b crash-recovery SL (ORC L1000-1005 -> L3159-3407): for an OPEN/PARTIAL non-delivery trade with no non-terminal SL row (SS L1750-1770); price from `trades.sl_initial` (ORC L3186); skips on an existing SL row (ORC L3200-3210), a fill younger than 10 s (ORC L174, L3224-3231), a live SL at the broker or in OP's fill map (ORC L3238-3243 -> L3425-3466; fill-map fallback under OP's `_fill_map_lock`, ORC L3447-3464), a flat broker position (ORC L3247-3255) or no LTP (ORC L3281-3285); places (ORC L3328) and inserts the SL row (ORC L3339-3342) | orders SL rows; OP's `_fill_map` (read only); `trades.sl_initial` | order_reconciler_poll; main at start | the G5b SL is not tracked by the order monitor and not put in OP's fill map (ORC holds no `order_monitor` or `track(`: git grep of ORC) | FACT; INTERPRETATION in P7-S046 |
+  | 7 | Duplicate-exit invariant (ORC L1011-1016 -> L3472-3620): for each OPEN/PARTIAL non-delivery trade, SL (not for a CO trade) and TGT rows outside CANCELLED, COMPLETE, REJECTED, FAILED, EXPIRED (ORC L3470, L3517-3521); keeps the earliest-placed, cancels the others at the broker and writes CANCELLED locally (ORC L3536-3555); re-places an SL through G5b if none remains (ORC L3560-3584) | SL/TGT orders rows written by LIM, the TGT retry (OP L2769) and the exit retry (OP L3691) | order_reconciler_poll; main at start | a second TGT or SL from the races of P7-S024 rows 3 and 5 is cancelled by A12 within a cycle when both rows are live | FACT; INTERPRETATION for the effect |
+  | 8 | CHECK9 missing exits (ORC L984-997 -> L2774-2962): SL row whose broker id is not in the open-order list, no completed SL/TGT/EOD row, trade still OPEN/PARTIAL (ORC L2802-2852); after a naked confirmation (ORC L2860) a soft kill and, unless an EOD MARKET row is PENDING/SUBMITTED/OPEN (ORC L2884-2892), an emergency close (ORC L2915) | orders rows of A11's legs; the EOD leg of OP's emergency exit | order_reconciler_poll; main at start | OP's emergency exit stores its leg with `order_type` LIMIT whenever an LTP is positive (OP L3903-3910, insert L3965-3975), so the guard counts it only on its MARKET fallback (map: P3-S081 for SBM's MARKET row, unreached) | FACT; INTERPRETATION in P7-S048 |
+  | 9 | CHECK8 CO SL drift (ORC L1032-1047 -> L4081-4168): reads `smart_tgt_state` (ORC L4104; SS L2304) and the broker open orders (ORC L4107), alert only | STM's table | order_reconciler_poll; main at start | returns at once when the table is empty (ORC L4105-4106); rows exist only from an earlier configuration (P7-S006 row 12) | FACT |
+  | 10 | In-flight entry recovery, adopt (ORC L844-845 -> L4406-4481): `adopt_recovery_trade_to_open` (ORC L4436; SS L1534-1581, predicate L1577), then `mark_needs_tgt_retry` (ORC L4461; SS L1639-1656) | trades flags read by TRM (SS L1687-1699) | order_reconciler_poll; main at start | A11's TRM receives the trade; the SL is to come from G5b in the same cycle (comment ORC L4458-4459) | FACT; INTERPRETATION in P7-S049 |
+  | 11 | EOD square-off (`_fire`, eod L326-570; thread "eod_squareoff_poll", eod L308, started from main.py L4094-4100; also `fire_now` from the daily-loss callback, main.py L796-799): cancels SL/TGT rows of OPEN/PARTIAL MIS/CO trades (eod L407, L947-1025; SS L1135-1168, leg filter L1164) with a local CANCELLED write (eod L997); exits OPEN/PARTIAL MIS/CO trades with qty > 0 (eod L1027-1426; SS L1207-1250) by an order tagged "EOD_SQUAREOFF" (eod L1300-1308), tracked by the order monitor with leg EOD (eod L1312-1322) and recorded as an 'EOD' row (eod L1331-1349); runs the stale-order sweep (eod L442-444) | SL/TGT rows; trades selected by status | eod_squareoff_poll (or the daily-loss caller's thread) | DELIVERY is not touched (eod L23-24); EXITING trades are not selected; eod writes no OP fill-map entry (OP comment L403-404; grep of eod_squareoff.py for `_fill_map`: none) | FACT; INTERPRETATION in P7-S046 |
+  | 12 | MIS auto-square-off (built main.py L3359-3379, started L3380; thread "mis_autosquareoff_poll", mis_autosquareoff.py L410-411): per symbol, cancels SL/TGT legs of OPEN/PARTIAL MIS trades (mis_autosquareoff.py L815, L825-839; SS L1170-1201) at the broker only, places the exit (L869), and on a failed cancel re-places the SL leg (`_restore_protection`, L917; place L1035) | SL/TGT rows (read) | mis_autosquareoff_poll | it writes no orders or trades row and tracks nothing (grep of mis_autosquareoff.py for `track(`, `insert_order`, `transaction()`, `order_monitor`: none); the cancelled legs' rows change when the order monitor reports the cancel | FACT |
+  | 13 | Stale-order sweep (ORC L472-537; main.py L3886-3893 at start, eod L442-444 at EOD) | non-terminal orders rows of CLOSED, CLOSED_MANUAL, CANCELLED, FAILED trades -> CANCELLED (local only) | main; eod_squareoff_poll | runs before the fill-map rehydration at start (P7-S037) | FACT |
+  | 14 | Closure classification: OM `close_trade` derives `closure_source` from the A11 exit reason (OM L105-109, L628) and validates it (OM L629-633); A12's CHECK1 writes its own (ORC L1340) | trades.closure_source | order-monitor (OP's close); order_reconciler_poll | OP passes no `closure_source` (OP L2370-2378), so the mapping decides (SL_HIT, TGT_HIT, EOD_SQUAREOFF) | FACT |
+
+### 5.2 What the handoff means for the A11 side
+- P7-S045 FACT (no code cancels an emergency exit's EOD leg). Search: git grep (D-07) of `cancel_order(` and
+  `_cancel_broker_orders(` in non-test *.py, and each caller's row source read: MON L554 (ENTRY only, L550-551), L831
+  (skips SL, TGT, EOD, L828-829), L922 (ENTRY, L911), L960 (exit legs exempt, L944), L1107 (exit legs exempt), L1192
+  (ENTRY only); broker/position_helpers.py L98 (a CO entry); KS L1634 (SL/TGT, KS L1608); eod L885 (pending entries),
+  L982 (SL/TGT, SS L1164), L1645 (eod's own phase-1 LIMITs); mis_autosquareoff.py L654 (its own PASS_1 order), L830
+  (SL/TGT, SS L1200); OP L2608, L2753, L2776, L3038, L3267, L3698, L4442 (orders just placed by the same call), L3856
+  (SL/TGT, OP L3836-3838), L4531 (OCO: SL/TGT and a CO entry, OP L4521-4528); ORC L1715 (SL/TGT, L1698), L3541 (SL/TGT
+  duplicates); SEM L389 (SL/TGT, SEM L369-374). INTERPRETATION: an EOD leg placed by OP's emergency exit (OP L3929,
+  row L3965-3975) stays at the broker until it fills or the broker ends it; locally only the stale-order sweep marks
+  its row CANCELLED once the trade is terminal (P7-S044 row 13). (map: P4-S152, P7-S026)
+- P7-S046 INTERPRETATION (exits placed by A12 close no trade on the A11 side in the same process). OP's
+  `_on_order_filled` returns when the internal id is not in the fill map (OP L1775-1780). The EOD square-off's order is
+  tracked by the monitor but not in the fill map (P7-S044 row 11), the G5b SL is neither tracked nor in the map (row 6),
+  and the MIS auto-square-off's exit and restored SL are neither (row 12). Their fills therefore reach no A11 close;
+  the trade stays OPEN until A12's CHECK1 finds the broker flat and writes CLOSED_MANUAL with A12's classification (ORC
+  L888-889, L1231, L1340). After a restart, a non-terminal row of such a leg (an EOD row of eod_squareoff, or a G5b SL
+  row) is selected by the fill-map rehydration (FH-37, cited only; SS L1057-1077) and its later fill closes the trade
+  through OP with the leg's exit reason (OP L415-419). Whether A12 intends this is A12's (OPEN QUESTION for A12).
+- P7-S047 INTERPRETATION (after a partial close by A12). CHECK4 cancels the trade's SL and TGT legs and leaves G5b to
+  re-place the SL at the reduced quantity on a later cycle (ORC L2355-2356 docstring; L2506); it sets no
+  `needs_tgt_retry`, and TRM acts only on flagged trades (SS L1687-1699). No A11 path then places a TGT for that
+  trade: the trade continues SL-only until its SL fills, A12's square-off or CHECK1. (pointer; A12's decision)
+- P7-S048 INTERPRETATION (CHECK9's cascade guard and the emergency exit). CHECK9 reaches a trade only while it is
+  OPEN/PARTIAL (ORC L2842-2852), and the emergency exit writes EXITING after its order (OP L3960). The guard at ORC
+  L2884-2892 therefore matters for an emergency LIMIT leg only in the window between OP L3929 and L3960, or when the
+  EXITING write failed (OP L3826-3829 logs only); in that case the guard does not count the LIMIT row and CHECK9 may
+  send A12's own emergency close for the same position (ORC L2915). CHECK9 also needs an SL row whose broker id is not
+  open (ORC L2802-2818), which the emergency exit's callers (a failed first placement or exit retry, OP L2940, L3622,
+  L3643) do not always leave. Occurrence UNKNOWN / NOT ESTABLISHED.
+- P7-S049 INTERPRETATION (the adopt flag and TRM's first attempt). `mark_needs_tgt_retry` sets `tgt_retry_count` 0 and
+  `tgt_last_retry_at` now (SS L1647-1652), so TRM finds the trade due after `backoff_base_sec * 2**0` = 30 s (TRM
+  L244-257; SYS L490). If G5b has not inserted the SL row by then (any skip of row 6), `retry_tgt_for_trade` returns
+  "skipped_no_sl" (OP L2689-2695) and TRM clears the flag (TRM L346-353); a G5b SL placed on a later cycle then
+  leaves the trade SL-only, as in P7-S047. Occurrence UNKNOWN / NOT ESTABLISHED.
+- P7-S050 FACT (A12 paths that do not select an A11 trade in EXITING). The EOD square-off's position and exit-leg
+  reads take OPEN/PARTIAL only (SS L1135-1168, L1207-1250), the MIS auto-square-off's leg read likewise (SS
+  L1170-1201), and ORC's checks 1 to 5, CHECK9, G5b and the duplicate-exit check work on `get_all_open_trades`
+  (OPEN/PARTIAL, SS L1432-1466). An EXITING trade is handled by A12 only through the stuck-EXITING check (row 4).
+  INTERPRETATION: an emergency exit in flight at the square-off time is not squared off again by A12 unless its
+  EXITING write failed.
+- P7-S051 FACT (threads at the boundary). A12 acts on A11 state from order_reconciler_poll (ORC L446-451), from main at
+  start-up (main.py L3880, L3886-3893, L3961), from eod_squareoff_poll (eod L308) or the daily-loss caller's thread
+  (main.py L796-799), and from mis_autosquareoff_poll (mis_autosquareoff.py L410-411); none of them takes an A11 lock
+  except ORC's fallback read under OP's `_fill_map_lock` (ORC L3452-3455).
+- P7-S052 UNKNOWN / NOT ESTABLISHED. Which of these handoffs occurred in production, and the broker's handling of a
+  leg cancelled by A12 while it fills.
+- P7-S053 FACT (KNOWN DEFECT test for section 5). The decisions in rows 1 to 14 are A12's (pointers); no A11 statement
+  in this section is labelled KNOWN DEFECT (provisional): condition (b) is not established for P7-S046 to P7-S049
+  (each needs a runtime sequence), and A12's intent is not A11's to judge.
 
 ## 6. Sources of truth and divergent updates (G28)
 STATUS: IN PROGRESS

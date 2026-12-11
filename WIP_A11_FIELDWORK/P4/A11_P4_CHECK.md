@@ -9,7 +9,7 @@
 - Role: P4 checker (read-only). No finding classification (ISSUE / MATCH) is made here.
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P4-S118
+STATUS: IN PROGRESS, continues at P4-S160
 
 Checked at the baseline (legacy clone 970aabf). Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. Every
 verdict below was made by opening the cited lines; no other draft or check was used as evidence.
@@ -66,7 +66,7 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S048 | CONFIRMED | SEM L460-477; MON L284-285, L289-293. |
 | P4-S049 | CONFIRMED | SEM L479-510. |
 | P4-S050 | CONFIRMED | Writes to `_fill_map` in non-test code are all inside OP (OP L824 rehydration; placements L1590, L1630, L1655, L2634, L2786, L3050, L3071, L3278, L3708, L3729, L3977; pops L1695, L1811, L1944, L2100, L2296); no other module writes it (git grep). SEM holds no placer reference (L97-125). OP L1774-1780; comment OP L403-404. |
-| P4-S051 | CONFIRMED | Label right (INTERPRETATION). OrderFilled published at MON L999-1012 with the adapter's internal id; sync subscriber OP L693 returns (OP L1778-1780); the only other subscriber, the slippage recorder (orders/slippage_recorder.py L113, async), only writes execution-log rows. Stuck-EXITING resolution is ORC's (orders/order_reconciler.py L948-951, L1502-1518; A12). |
+| P4-S051 | CONFIRMED | Label right (INTERPRETATION). OrderFilled published at MON L999-1012 with the adapter's internal id; sync subscriber OP L693 returns (OP L1778-1780); the only other subscriber, the slippage recorder (orders/slippage_recorder.py L113, async), only writes execution-log rows. Stuck-EXITING resolution is ORC's (orders/order_reconciler.py L948-951, L1502-1518; A12). KNOWN DEFECT rule (A01_AUDIT section 1.6): (a) holds (a hand-off mechanism, `track(..., leg="EOD")`, SEM L460-477, whose comment says the fill closes the trade); (b) holds (the OrderFilled internal id is never in `_fill_map`, so OP returns at L1778-1780 every time); (c) fails (reachable only with structure_exit_enabled true, not selected by the committed configuration, SYS L634; precedent A01 C7c); (d) holds (SEM L460-461 comment). So INTERPRETATION is the supported label. Writer's open point 1: see section D. |
 | P4-S052 | CONFIRMED | Label right (INTERPRETATION). SEM L462-477 then L479-501; OM L148-171, L737-752 (`WHERE order_id = ?`, no row matched raises nothing); SS L1074-1075. |
 | P4-S053 | CONFIRMED | SEM L634-645; ZA L1774. |
 | P4-S054 | CONFIRMED | git grep "_trail_sl" in non-test code: SEM L225 and L514 only. SEM L214-225, L294-298. |
@@ -102,7 +102,7 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S084 | CONFIRMED | Label right (INTERPRETATION); OP L1818-1829, L1948-1959. |
 | P4-S085 | CONFIRMED | OM L148-171, L726-752. |
 | P4-S086 | CONFIRMED | MON L67-68, L895-897 (only writes of the entry's fill fields in MON, grep), L989-990, L992, L999-1012, L1322-1326. |
-| P4-S087 | CONFIRMED | Label right (INTERPRETATION). OP L2275-2526 has no orders write (its writes: close_trade, and the trades UPDATE at L2499-2502); `_cancel_oco_siblings` (L4468-4566) makes none either. |
+| P4-S087 | CONFIRMED | Label right (INTERPRETATION). OP L2275-2526 has no orders write (its writes: close_trade, and the trades UPDATE at L2499-2502); `_cancel_oco_siblings` (L4468-4566) makes none either. KNOWN DEFECT rule considered (the write happens at the committed configuration): (a) holds (a snapshot write of the fill figures, OM L148-163; MON L988 "Update fill data with final values"); (b) holds (`entry.filled_qty` is assigned only at MON L896, so a direct COMPLETE always publishes 0 and avg None, MON L1322-1326); (c) holds (any exit leg that fills between two polls, committed wiring); (d) not shown: MON's own BL-12 docstring says the figures are "pulled from `entry`" (MON L1221-1225), which is what happens, so not every intent source is contradicted. The mechanism is A04's (MON); INTERPRETATION stands, and the case is worth an AUDIT point. |
 | P4-S088 | CONFIRMED | Label right; OM L738-752; MON L1252-1262. |
 | P4-S089 | CONFIRMED | Label right; OM L164-171; OP L1938-1959; MON L1343-1349. |
 | P4-S090 | CONFIRMED | MON L828-829, L911, L943-944, L979, L1085-1086, L1149-1150 (the fill-timeout and price-movement checks are called only from `_handle_open`, L880-881). PARTIAL -> PARTIAL is an allowed OSM transition (broker/order_state_machine.py L104), so OM rewrites the row on every poll that sees PARTIAL. The grep listing is incomplete but not wrong in substance: "PARTIAL" also occurs at OP L2672 (docstring) and L3959 (comment). The range "OP L2275-2574" runs past `_handle_exit_fill` (ends L2526) into FH-34 and FH-13 code; nothing there handles a PARTIAL exit leg either. Writer's open point 9: see section D. |
@@ -133,6 +133,48 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S115 | CONFIRMED | OP L2488-2526; P4-S074 for the None breakeven reference. |
 | P4-S116 | CONFIRMED | Label right; SS L232-237 (`isolation_level=None`), L549-562; core/schema.sql L292. |
 | P4-S117 | CONFIRMED | Label right. Precision: "no lock other than the fill-map lock" holds for Python locks taken in OP L2275-2526; close_trade's `transaction()` takes SQLite's RESERVED lock (BEGIN IMMEDIATE, SS L531) for the UPDATE, and release_used's own locking is A09's. |
+| P4-S118 | CONFIRMED | OP L2427-2444 (after the alert L2404-2425, before release_used L2446-2468); P4-S106 returns precede it. |
+| P4-S119 | CONFIRMED | OP L4491-4508; OM L763-769. |
+| P4-S120 | CONFIRMED | OP L4568-4574, L662; main.py L3014-3022, L3040-3045 (FEE built from them; OP gets `entry_engine=full_engine`, L3062), L3081; FEE L64-65; CO L83; LIM L159. |
+| P4-S121 | CONFIRMED | OP L4510-4528. |
+| P4-S122 | CONFIRMED | OP L4530-4566; ZA L1021-1082 (acquire L1058; Kite call L1061-1064; CancelResult L1068-1074). |
+| P4-S123 | CONFIRMED | Label right (INTERPRETATION); OP L4530-4566 (no write), L2379-2385. |
+| P4-S124 | CONFIRMED | Label right; OP L4510, L4527-4528; OM L766. |
+| P4-S125 | CONFIRMED | OP L4517, L4531; SEM L389; OP L3267 inside `_place_co_tgt_exit` (OP L3128-3328). |
+| P4-S126 | CONFIRMED | Label right; ZA L1058; broker/rate_limiter.py L202-246. |
+| P4-S127 | CORRECTED | The monitor does not publish OrderStatusChanged(PARTIAL) only "when the state changes": PARTIAL -> PARTIAL is an allowed OSM transition (broker/order_state_machine.py L104), so `_safe_transition(..., "PARTIAL")` (MON L908) succeeds and publishes (MON L1334-1342) on every poll that reads PARTIAL, and OM rewrites the row each time. Label INTERPRETATION stays; the rest (MON L895-908, L979; OP L1939-1940; P4-S090) is right. |
+| P4-S128 | CONFIRMED | Label right; MON L1033-1051, L1064; OP L1809-1829, L1945-1946. |
+| P4-S129 | CONFIRMED | Label right; OP L1938-1959. |
+| P4-S130 | CONFIRMED | MON L85-89, L782-790; no transition, so the order stays watched (untrack only in L1067, L1070, L1114, L1124, L1020, L875). |
+| P4-S131 | CONFIRMED | Label right; OP L1778-1780, L2379-2385. |
+| P4-S132 | CONFIRMED | Label right; OP L1778-1780, L1813-1815, L1945-1946 return for an id not in the map; OP L3977. |
+| P4-S133 | CONFIRMED | Label right; MON L871-875. |
+| P4-S134 | CONFIRMED | Label right. |
+| P4-S135 | CONFIRMED | Label right (UNKNOWN / NOT ESTABLISHED); MON L86, L762-765, L773-774. |
+| P4-S136 | CONFIRMED | git grep "close_trade(" in non-test code: OM L508 (def), OM L89 (comment), OP L2370 only. |
+| P4-S137 | CONFIRMED | Label right. |
+| P4-S138 | CONFIRMED | Label right; core/schema.sql L152-161. |
+| P4-S139 | CONFIRMED | ORC L1500-1551 (L1524, L1527, L1540-1545, docstring L1504-1511); SS L1468-1508 (L1503-1504); SYS L468, L474; CL L1035, L1061-1066. |
+| P4-S140 | CONFIRMED | Label right; SEM L351-356 sets updated_at; no later trades write in SEM; SS L1504; ORC L1540-1545; SEM L369-374. |
+| P4-S141 | CONFIRMED | orders/eod_squareoff.py L11-13, L37, L1063; OP L403-404; SS L1244. |
+| P4-S142 | CONFIRMED | Label right (pointer list). |
+| P4-S143 | CONFIRMED | SEM L351-356, L396-402, L479-499; core/schema.sql L291-300. |
+| P4-S144 | CONFIRMED | OM L640-694, L738-752; OP L2499-2502. |
+| P4-S145 | CONFIRMED | Label right. KNOWN DEFECT rule applied to the refused-cancel CANCELLED write (SEM L388-405): (a) holds (a cancel helper whose except clause skips the write when the cancel fails, L390-395); (b) holds (ZA returns success=False instead of raising, ZA L1068-1074, and the result is never read, so a refused cancel is always written CANCELLED); (c) fails (reachable only with structure_exit_enabled true, which the committed configuration does not select, SYS L634; precedent A01 C7c); (d) holds (the docstring's intent "cancel the trade's resting SL + TGT", L366). FACT/INTERPRETATION is the right label. |
+| P4-S146 | CONFIRMED | core/schema.sql L155-157; OM L565-567, L661. |
+| P4-S147 | CONFIRMED | SEM L36-38, L315-322, L420-426; SS L1244-1246. |
+| P4-S148 | CONFIRMED | SEM L1-672 read in full: no kill-switch, session or square-off read; `_now_fn` only at L669; L192, L317, L351-356, L369-374, L520, L580. |
+| P4-S149 | CONFIRMED | Label right. capital/kill_switch.py L1521-1545 (its mark is conditional on the live set, L1539-1543); OP L3817-3829 (unconditional); SEM L420. |
+| P4-S150 | CORRECTED | The kill_switch references are right: KS L956-981 lie in `_persist_state`'s kill-state write (L959-1002); the mark and cancel are at KS L1521 and L1598. The breakeven one is not "in a notifier error path" as a whole: breakeven_manager.py L379-385 is that error path, but L387-398 open `_get_sl_broker_order_id` (docstring to L404), whose SL query with the same four-status exclusion is at L406-412; so SEM's L73 reference is about 10-25 lines off, not unrelated. smart_tgt_manager.py's wrong-side test is L869-879 (cited L861-878 overlaps it); breakeven_manager.py L104-112 matches. Not stated: the kill switch's cancel helper conditions its CANCELLED write on a non-terminal status (KS L1642-1651, "M-C8"), which SEM's "mirror" (L367, L398-402) does not. |
+| P4-S151 | CONFIRMED | OP L2294-2296, L2369-2392, L4521-4528. |
+| P4-S152 | CONFIRMED | Label right; OM L661; OP L4525-4526. |
+| P4-S153 | CONFIRMED | Label right; SS L231-236, L527-531. |
+| P4-S154 | CONFIRMED | Label right; ZA L1141-1147; SEM L590-598, L606-611. |
+| P4-S155 | CONFIRMED | OP L414-419, L2299; OM L95-97, L102-109. |
+| P4-S156 | CONFIRMED | OP L424-430; ORC L99-104; core/constants.py L5-10. |
+| P4-S157 | CONFIRMED | git grep in OP: L435 (def), L2699, L4261 only; OP L4510. |
+| P4-S158 | CONFIRMED | OP L620-624; main.py L3071-3072, L3084; `_smart_tgt_config` read only at OP L1748-1749, L2207, L2230-2231 (none on the exit path); `_emergency_exit_buffer_pct` read only at OP L3905. |
+| P4-S159 | CORRECTED | One line wrong: `truncate_tag_for_broker` is used at SEM L452 (`tag=...`), not L453 (the closing parenthesis). The rest holds: every name imported at SEM L55-70 is used (threading L136; Dict L138; Optional L112, L229; Any throughout; DEFAULT_SL_LIMIT_OFFSET_PCT L111; DEFAULT_TICK L651, L654, L656; EMERGENCY_EXIT_BUFFER_PCT and marketable_limit_price L438; calc_sl_limit_price L565; round_to_tick L529; _strong_close L290, L293). A01 M-31's unused import is orders/shadow_tracker.py L56 (A01_AUDIT_2026-11-05.md L1723: "imports PRODUCT_TO_INTENT and never uses it"); grep of shadow_tracker.py finds the name only at L56. Writer's open point 6: see section D. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

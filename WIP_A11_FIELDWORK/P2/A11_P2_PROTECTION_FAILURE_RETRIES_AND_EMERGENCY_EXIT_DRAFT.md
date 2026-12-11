@@ -819,7 +819,78 @@ price helper is A09's (call site, inputs, returned value and use only); the adap
   A12's handling of a stuck EXITING trade (SS L1468-1508; pointer).
 
 ## 6. Cancels in the failure and retry paths (FH-17, P2 side)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S159 to P2-S169. Code: OP._cancel_broker_orders (OP L4576-4635) at P2's four
+calls, OP L2753-2755, L2776-2778, L3698-3701 and L3856-3858. The adapter's cancel_order is A04's (call and contract
+only). P1's calls and A10's entry-side call are pointers (P2-S169).
+
+### 6.1 The helper and the adapter call
+- P2-S159 [FACT] _cancel_broker_orders(broker_order_ids, reason) -> None (OP L4576-4635) takes the adapter from
+  self._engine._co._adapter, else self._engine._limit._adapter (L4590-4595); with none it logs CRITICAL
+  "order_placer.cancel_no_adapter CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" and returns (L4596-4605). Otherwise, for
+  each id in list order, it calls adapter.cancel_order(bid) with no variety argument (L4607-4609); an exception gives
+  log_exception and CRITICAL "order_placer.cancel_raised CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" and the loop goes on
+  (L4610-4620); a result whose success is falsy gives CRITICAL "order_placer.cancel_rejected
+  CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" with the broker reason (L4622-4630); otherwise INFO "order_placer.cancel_ok"
+  (L4631-4635). Its docstring says it "Never raises" (L4587). It returns nothing, writes nothing to the store, sends no
+  notification, and does not wait for or re-read the broker's order state.
+- P2-S160 [FACT] On the committed wiring the engine's two protocols hold the same broker_adapter (main.py L3014-3022,
+  passed to FullEntryEngine at L3040-3045; stored as self._adapter at orders/order_protocol_co.py L83 and LIM L159), the
+  object OP also holds as self._adapter for its own placements (OP L662; main.py L3081). The no-adapter branch is not
+  taken on the committed wiring.
+- P2-S161 [FACT] (A04 contract, call only) ZerodhaAdapter.cancel_order(broker_order_id, variety="regular") -> CancelResult
+  (ZA L1021-1082). Docstring: it "does not raise on kite-level rejection (returns success=False instead). State machine
+  transition is the CALLER's responsibility" (L1027-1029). In paper mode it marks a known paper order CANCELLED and
+  returns success=True for any id, known or not (L1043-1056). In live mode it takes a rate-limiter token outside its try
+  (L1058), so a rate-limiter abort reaches OP as an exception (caught at OP L4610); an exception from kite.cancel_order
+  is logged and returned as success=False with the error text (ZA L1060-1074). It does not check the id it is given.
+
+### 6.2 P2's four calls
+- P2-S162 [FACT] The four calls and what the caller does next:
+  (a) OP L2753-2755, retry_tgt_for_trade with no product resolver: [result.tgt_broker_order_id],
+      reason "tgt_retry_no_product_resolver", then "failed" (L2756); not reached on the committed wiring (P2-S068).
+  (b) OP L2776-2778, retry_tgt_for_trade after the TGT row's persist failed: [result.tgt_broker_order_id], reason
+      "tgt_retry_persist_failed", then "failed" (L2779).
+  (c) OP L3698-3701, the exit retry after the SL and TGT rows' persist failed: [legs.sl_broker_order_id,
+      legs.tgt_broker_order_id], reason "exit_retry_persist_failed: <type>", then the hard-kill helper (L3702).
+  (d) OP L3856-3858, _cancel_trade_resting_exits: the trade's SL/TGT order ids not in four terminal statuses (P2-S131,
+      P2-S132), reason "emergency_exit_cancel_resting:<trade_id>", then the emergency exit goes on to its positions read
+      (P2-S133).
+  No caller receives an outcome (the helper returns None), so each continues the same way whether the cancels succeeded,
+  were rejected or raised.
+- P2-S163 [FACT] (None ids) The ids at (a) and (b) are truthy: both calls follow the result.placed test (OP L2741-2744),
+  and LIM returns placed=True only with a truthy broker id (LIM L601-606, L616-622). The ids at (d) are filtered to truthy
+  values (OP L3846-3849), as are A10's at OP L4440. The list at (c) is built from the placement result with no filter; on
+  the SL-only result of P2-S113 and P2-S114 its second element is None, and the helper passes it to cancel_order as given
+  (OP L4607-4609).
+- P2-S164 [INTERPRETATION] For that None: in paper mode the adapter reports success (ZA L1043-1056) and OP logs
+  "cancel_ok"; in live mode the adapter spends a rate-limiter token and passes order_id=None to the SDK (ZA L1058-1064).
+  What the SDK and the broker do with it is UNKNOWN / NOT ESTABLISHED; an exception there returns success=False, which
+  OP logs as "cancel_rejected ... CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (OP L4622-4630), a manual-intervention tag
+  for an order that does not exist. The SL's id is first in the list, so the SL's cancel is attempted before the None.
+- P2-S165 [FACT] No orders row is touched by the helper (OP L4576-4635). The legs cancelled at (a), (b) and (c) have no
+  orders row (the persist was not reached, or was rolled back: P2-S068, P2-S071, P2-S112, P2-S114) and no fill-map entry
+  or track (registration follows persistence: OP L2784-2804, L3705-3756). At (d) the rows exist and keep their stored
+  status after the cancel call; their later status update is the order monitor's and the reconciler's (A04, A12;
+  pointer).
+- P2-S166 [INTERPRETATION] (E20) If a cancel at (a) or (b) fails, a TGT stays live at the broker that the local store
+  does not record (P2-S165). retry_tgt_for_trade returns "failed", the manager bumps the count and retries after the
+  backoff (P2-S032), and the next attempt's TGT guard reads only the orders table (P2-S050, P2-S051), so a second TGT can
+  be placed for the same trade. How a fill of an order with no fill-map entry is handled is P3's, P4's and A12's subject
+  (pointer). Whether this happened is UNKNOWN / NOT ESTABLISHED.
+- P2-S167 [INTERPRETATION] (E20) If a cancel at (c) fails, the just-placed SL or TGT stays live with no orders row while
+  the hard kill's flatten runs for the trade (P2-S122). If a cancel at (d) fails, or a resting leg fills while its cancel
+  is in flight, the emergency exit's positions read (OP L3886) sees only the position at that moment: a leg still live
+  can fill after the emergency order, and the two exits together can exceed the position. The emergency exit does not
+  wait for or confirm the cancels (P2-S133). In each case the only trace is the CRITICAL log line (P2-S159). Whether this
+  happened is UNKNOWN / NOT ESTABLISHED.
+- P2-S168 [FACT] The helper always cancels with the adapter's default variety "regular" (OP L4609; ZA L1024). The legs
+  P2's paths cancel were placed with the regular variety: LIM passes no variety to place_order (no "variety" in
+  orders/order_protocol_limit.py; ZA L504 default), and the exit-retry rows record variety "regular" (OP L3673, L3684).
+  At (d) the rows read are those of trades that reached the emergency exit, whose callers are the LIMIT_TRIPLE paths
+  (P2-S134); the query itself does not filter by variety or protocol (OP L3835-3840).
+- P2-S169 [FACT] (pointers) The same helper is called by P1 at OP L2608 (_persist_sl_only_protected), L3038
+  (_place_limit_triple_exits) and L3267 (_place_co_tgt_exit), and by A10's placement-failure handler at OP L4442 (grep of
+  OP: nine call lines with the four of P2-S162). Those calls are not studied here.
 
 ## 7. Duplicate-action and ordering guards inside P2's code (E20)
 STATUS: IN PROGRESS

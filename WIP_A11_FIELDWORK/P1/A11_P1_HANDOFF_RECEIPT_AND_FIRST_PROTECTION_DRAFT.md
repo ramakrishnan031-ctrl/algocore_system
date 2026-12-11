@@ -818,9 +818,10 @@ STATUS: DONE
 - P1-S109 FACT (no cancel on the other first-protection routes): P1's methods make no cancel call on the generic
   exception route (OP L2909-2945; the emergency exit's own cancel, `_cancel_trade_resting_exits` at OP L3879, is P2's),
   the resolver-None routes (OP L2578-2583, L2979-2992, L3223-3233), the tracking-failure routes (OP L2653-2658,
-  L3090-3102, L3297-3306) or after CO's exception route (OP L3202-3220). INTERPRETATION: on those routes an order
-  accepted by this attempt stays at the broker unless another component cancels it; for the SL left by a non-BrokerError
-  from the TGT call, see P1-S037.
+  L3090-3102, L3297-3306). INTERPRETATION: on those routes an order accepted by this attempt stays at the broker
+  unless another component cancels it; for the SL left by a non-BrokerError from the TGT call, see P1-S037. (On CO's
+  exception route, OP L3202-3220, CO placed no order of its own that was returned to OP; the entry's bracket stop is
+  untouched, P1-S068.)
 - P1-S110 FACT (boundary; AS-09, P1 side): the other calls of `_cancel_broker_orders` are P2's (OP L2753, L2776,
   L3698, L3856) and A10's (OP L4442); `_cancel_oco_siblings`, which passes a variety (`adapter.cancel_order(bid,
   variety=variety)`, OP L4531), is P4's. INTERPRETATION: on P1's routes cancel requests reach the adapter only through

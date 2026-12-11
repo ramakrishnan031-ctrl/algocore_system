@@ -39,3 +39,47 @@ HISTORICAL and handoff statement, the writers' defect-type statements, and a ran
 - P1: S012 (LIMIT_TRIPLE on committed wiring: OP L572/L617/L961; main.py L3061-3086 passes no protocol), S028,
   S037/S078 (LIM catches only BrokerError, L392/L475), S055 (signature), S085, S100, S101, S117, S118, S124, S128,
   S137, S158, S159, S163, S164: CONFIRMED.
+- P1 (continued, 12:59-13:08 IST): S131, S143-S156 (all handoff answers), S160-S164: key facts re-read in the code.
+  CONFIRMED except the smart_tgt.enabled point below. Checked on the way: S144 (OP L3267 one-argument call inside the
+  except at L3254, no enclosing try; L3190 try closes at L3220); S148 (resolve at OP L2994 and L3235 outside any try;
+  _persist_sl_only_protected called at L2962 before the try at L2969); S149 (broker/order_monitor.py L999-1012,
+  L1037-1051 publish with no try; poll cycle catches per order L623-631; core/events.py L325-345 collect-all then
+  EventDispatchError); S151/S152 (LIM L341 SLUnplaceableError before any order; L350 clamped stop; L375-379
+  calc_sl_limit_price with no tick, outside the try at L381; ZA L2106-2109 refuses price <= 0 with ValueError);
+  S153 (calc_tgt_price at OP L2872 and L3166 are P1's; L2715 and L3565 are P2's; L4389 _compute_tgt, called from
+  place() at L935, is A10's entry planning; no calc_sl_price or calc_gtt_limit_price in OP, LIM, CO, FEE, OM);
+  S155 (_FillEntry __slots__ OP L498-503 has no strategy_obj; main.py passes no breakeven_manager).
+- P1 FINDING (substantive, FACT error): `SmartTgtConfig.enabled` IS read by code: OP L1746-1750, in place(), sets
+  smart_on = manager is not None and config is not None and getattr(self._smart_tgt_config, "enabled", False); the
+  ORDER PLACED body then says "Smart TGT monitoring: ACTIVE (FIXED mode)" or "... disabled" (OP L860-863, L1751-1755).
+  main.py passes the manager (L3071), the config (L3072) and the notifier (L3078); committed enabled: true (SYS L642).
+  So on the committed wiring every ORDER PLACED alert says monitoring ACTIVE, while no LIMIT_TRIPLE trade is registered
+  with the manager (P1-S028). This is the only non-test read (git grep of "enabled" with smart: OP L1749 only). The
+  registration gate (OP L2204-2208) still does not test the key. Affected P1 statements: S120 ("OP reads only
+  trigger_pct and step_pct"), S123 (table row "no reader in OP or main.py"), S124 ("no code reads the key"),
+  S154 ("read by no code"), S159 (j); S145 omits the alert's monitoring line. Cause: the writer's grep looked for
+  attribute reads ("_smart_tgt_config.") and missed the getattr string read. -> P1 checker brief (Round 2).
+- Similar absence claims re-checked with fuller searches (getattr strings included): P1 L41 ("EXPIRED" no caller:
+  order_monitor L780, L783, L930, L968 pass CANCELLED/FAILED only), P1 L734 (record_exits_verification callers OP L2547,
+  L2970, L4348 only), P1 L1324 (tgt_ok assigned at OP L4301-4324, never read), P2-S010 (run_once caller TRM L133 only),
+  P2-S120 (13 callers of the hard-kill helper, all in OP). All CONFIRMED.
+- Minor, for the checkers only (not substantive): P2-S129 names the structure-exit manager's method as the "same name";
+  it is `_mark_exiting` (orders/structure_exit_manager.py L349). P2-S139's example "a CNC holding row": Kite's positions
+  "net" list carries one row per margin product, and "Equity positions carried overnight move to the holdings portfolio
+  the next day" (kite.trade/docs/connect/v3/portfolio), so the example should be a same-day CNC position row; the point
+  (the net mixes product rows, ZA L1277-1288; position_helpers L39-41) stands. P1-S123's delivery_enabled row lists only
+  the CncGttPlacer reader; the adapter also reads it (main.py L2406 -> ZA L420, L593: CNC refused when false).
+  Cosmetic, no action: P2-S079 (docs/ files also name _pending_exit_retry; the statement is about code); P2-S125 (a
+  case-insensitive grep also finds a comment at ZA L1237).
+- P2 (continued, 12:59-13:08 IST): every remaining planned statement checked: interpretations S037, S039, S041, S046,
+  S062, S070, S082, S093, S102, S126, S130, S139, S149, S151, S164, S166, S167, S173-S175, S178, S181, S191, S194, S200;
+  defect-type S199; random S017, S025, S045, S051, S054, S063, S078, S079, S090, S091, S095, S112, S116, S117, S158,
+  S161; handoff S205; and the facts they rest on (S010, S036, S040, S061, S069, S081, S101, S125, S129, S138, S148,
+  S150, S165). All CONFIRMED (minor notes above). S200's language rule was also confirmed by running Python's decimal
+  module alone (not legacy code): quantize of Infinity raises InvalidOperation, whose MRO is DecimalException,
+  ArithmeticError (not ValueError).
+
+## D. Result of the sample check
+- Planned sample: P1 47 statements, P2 72 statements (r1_sample_plan.json), plus the statements they rest on.
+- P2: no error found. P1: one substantive FACT error (smart_tgt.enabled read at OP L1746-1750), carried into five
+  statements (S145 omits the alert line); three minor wording points. Both go to the Round 2 checker briefs.

@@ -15,3 +15,4 @@
 11-Dec-2026 19:25 IST P5 writer section 12 done; statements none new (answers cite P5-S001-P5-S116)
 11-Dec-2026 19:28 IST P5 writer section 13 done; statements P5-S117-P5-S118 (also P5-S035 extended)
 11-Dec-2026 19:29 IST P5 writer section 14 done; statements P5-S119-P5-S123
+11-Dec-2026 19:29 IST P5 writer draft complete (sections 1-14 DONE); statements P5-S001-P5-S123; draft SHA-256 738b1ff17f227a6e0f4efbbafdc0174b9e750c4bca7cf84192b7b73e75aee6c5

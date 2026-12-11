@@ -775,7 +775,63 @@ do. The thread named is the one the module docstring intends (SBM L13).
   outcome.
 
 ## 5. Guards against pending, rejected, cancelled, partially filled or executing protection and against other exit paths (D15, D16, each manager's own side)
-STATUS: IN PROGRESS
+STATUS: DONE (5.1 to 5.4)
+
+Guards present and absent in P3's code only; the races across parts are P7's.
+
+### 5.1 SmartTgtManager
+
+- P3-S084 FACT (STM's guards before a modify): (a) the trade must be in `_tracked` (under `_lock`, STM L563-566);
+  (b) a CO entry row must exist (L548-558): `get_co_entry_order_for_trade` selects `leg = 'ENTRY' AND variety = 'co'
+  LIMIT 1` with no status predicate (core/state_store.py L2216-2236); (c) the tick-rounded new stop must still be an
+  advance over the in-memory `current_sl` (L570-574); (d) a rate-limiter token (L581-589). STM reads no
+  `trades.status`, no status, quantity or filled quantity of the CO row, no exit order (TGT, EOD) and no state of
+  another exit path, and keeps no per-trade in-flight mark (P3-S049). Its only order-state guard is reactive: after
+  the broker refuses a modify, a reason containing "already complete", "already cancelled", "already executed",
+  "order complete", "order cancelled", "order rejected", "order not found" or "invalid order" (case-insensitive,
+  L699-725) unregisters the trade (L664-680); any other refusal or an exception counts as a failure (L601-615,
+  L682-697; P3-S039, P3-S043).
+- P3-S085 FACT (other exit paths and STM): the non-test callers that end STM's tracking are OP's exit-fill handler
+  (OP L2488-2515, for a CO_PLUS_TGT fill entry) and STM's own terminal path (L679); scripts/eod_cleanup.py deletes
+  `smart_tgt_state` rows only (P3-S029). No other exit path (end-of-day square-off, structure exit, exit retry,
+  reconciler) calls STM: outside STM, OP and main.py the non-test references to "smart_tgt" are configuration,
+  state-store helpers, dashboards, comments, the reconciler's read-only M-2 comparison (orders/order_reconciler.py
+  L4083-4104, A12's) and a backup-drill table list (git grep, D-07 exclusions).
+
+### 5.2 BreakevenManager
+
+- P3-S086 FACT (BEM's guards): its order-state guard is the lookup's status filter (P3-S066): an SL row that is
+  PENDING, SUBMITTED, OPEN, PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT or trigger-pending is modified; a CANCELLED, COMPLETE
+  or FAILED row, or no row, stops the move with a WARNING (L264-269). Other guards: `_tracked` membership (L196-198,
+  L223-226, L313-315) and the milestone flags (L227-235). BEM reads no `trades.status`, no quantity of the SL row, no
+  exit order and no state of another exit path; the only path that ends its tracking is OP's exit-fill handler, for
+  every protocol (P3-S057).
+
+### 5.3 SlBreachMonitor
+
+- P3-S087 FACT (SBM's guards): a trade is examined only in status OPEN or PARTIAL with `qty_filled > 0`; an SL row
+  in OPEN, 'TRIGGER PENDING', SUBMITTED or PENDING with no `superseded_by` excludes it (P3-S073); a trade id already
+  in `_fired_trade_ids` is skipped (P3-S082); only "LONG" and "SHORT" can breach (P3-S075). SBM reads no
+  `exit_reason`, no `reconciliation_status`, no TGT or EOD order row and no state of another exit path (exit retry,
+  end-of-day square-off, structure exit, the reconciler's emergency close); its `_lock` is private to the instance
+  (L65) and serialises only its own passes.
+
+### 5.4 The five protection conditions (D15) and other exit paths (D16), by manager
+
+- P3-S088 INTERPRETATION (summary from P3-S084 to P3-S087; for BEM and SBM, what the code would do):
+
+  | Condition | STM (modifies the CO stop) | BEM (modifies the SL row) | SBM (places an emergency exit) |
+  |---|---|---|---|
+  | protection pending (PENDING, SUBMITTED) | no status read; modify sent | row accepted; modify sent | counted as live; no exit |
+  | protection rejected or failed | no status read; broker reason decides (P3-S084) | FAILED row skipped; 'REJECTED' is not a CHECK value | FAILED row counts as missing; exit placed |
+  | protection cancelled | no status read; reason "already cancelled" / "order cancelled" unregisters | row skipped | counts as missing; exit placed |
+  | protection partially filled (PARTIAL) | no quantity read | row accepted; modify sent with no quantity | counts as missing; exit for the whole `qty_filled` |
+  | protection executing or executed (COMPLETE) | reason "already complete" / "already executed" unregisters | row skipped | counts as missing while the trade is OPEN or PARTIAL; exit placed |
+  | another path closing the trade | no check; tracking ends only at the exit fill | no check; tracking ends only at the exit fill | EXITING trades not examined; an OPEN or PARTIAL trade with a resting exit is |
+
+  No manager reads another's state: STM does not read BEM or SBM, BEM does not read `smart_tgt_state`, and SBM
+  compares with `sl_initial` only (P3-S075). The registration gates keep STM (CO_PLUS_TGT) and BEM (LIMIT_TRIPLE) on
+  different trades (OP L2174-2175, L2201-2240; P1's side); SBM's query has no protocol test (L140-158).
 
 ## 6. Tracking and restore (A3, P3 side)
 STATUS: IN PROGRESS

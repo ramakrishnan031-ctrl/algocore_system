@@ -875,9 +875,11 @@ STATUS: DONE
   `release_used` caller (daily-loss `fire_now`) (P6-S078). ST `on_tick`: "live-feed-consumer" (data/live_feed.py
   L142-147; P6-S006). ST `is_tracking`: the signal processor's caller threads (P6-S083). ST `__init__` and
   `set_instrument_cache`: the main thread at start-up (P6-S003, P6-S005). SR `__init__`: the main thread (P6-S008).
-- P6-S117 [FACT] SR is the only asynchronous subscriber in the code base: git grep of `async_dispatch` in non-test `.py`
-  files outside core/events.py finds SR L113-114 only. So the recorder's two executors are the only threads the bus
-  creates (core/events.py L291-295).
+- P6-S117 [FACT] SR is the only asynchronous subscriber in the code base: `async_dispatch` is keyword-only
+  (core/events.py L268-274), git grep of `async_dispatch` in non-test `.py` files outside core/events.py finds SR
+  L113-114 only, and every non-test bus `.subscribe(` call (broker/zerodha_adapter.py L477, main.py L3847, L3858,
+  orders/order_manager.py L144, OP L693, L697, L700, ST L194-195, SR L113-114) passes no other `async_dispatch`. So
+  the recorder's two executors are the only threads the bus creates (core/events.py L291-295).
 
 ### 9.2 Locks (H30)
 - P6-S118 [FACT] SR has no lock (grep of SR: no `threading` or `Lock`); its instance state, `_store`, `_bus`, `_log`,

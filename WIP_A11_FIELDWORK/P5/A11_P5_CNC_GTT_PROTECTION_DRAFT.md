@@ -1410,4 +1410,73 @@ unchanged. No proposal and no recommendation is made.
   P5-S020, P5-S028, P5-S041, P5-S080, P5-S035, P5-S093.
 
 ## 14. Boundary pointers met and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Statements P5-S119 to P5-S123. Pointers only: nothing on the far side of a boundary is studied here, and the scope
+questions do not widen the study (BRIEF_COMMON section 3).
+
+### 14.1 Boundary pointers met: other topics
+- P5-S119 FACT (other topics met by P5's code, recorded only as the call, its arguments, the contract or value
+  consumed and the predicate):
+  (a) A01 (main.py wiring): the placer's construction and hydration (main.py L3027-3039), the engine (L3040-3045), the
+  market-hours predicate and the monitor (L3107-3121), the reconciler with the monitor (L3124-3139), `mode_label`
+  (L2645) and the reconciler's start (L3961) -> P5-S001, P5-S004, P5-S005, P5-S098;
+  (b) A02 (keys, defaults, committed values; production UNKNOWN): SYS L155, L157-160, L204-205, L469;
+  core/config_loader.py L346, L350, L357-372, L1008, L2037 -> P5-S010, P5-S102;
+  (c) A03 (store methods and DDL): core/state_store.py L1432-1466 and L2314-2468; core/schema.sql L1219-1244
+  -> P5-S028, P5-S029, P5-S044, P5-S054, P5-S063, P5-S068, P5-S077, P5-S080, P5-S090, P5-S091, P5-S093;
+  (d) A04 (the adapter and its helpers): place_gtt and modify_gtt (broker/zerodha_adapter.py L702-801), get_gtts
+  (L932-945), delete_gtt (L947-965), get_holdings (L967-1002), get_positions (L1221-1288), `_resolve_tick`
+  (L1383-1407), get_quote (L1730-1806), get_trades (L1828-1862); the rate limiter (broker/rate_limiter.py L177-246);
+  `round_trip_costs_or_zero` (broker/cost_calculator.py L303-353); the product resolver
+  (broker/product_resolver.py) -> P5-S017, P5-S021, P5-S024, P5-S025, P5-S046 to P5-S048, P5-S065, P5-S067, P5-S085;
+  (e) A06 (selection of a DELIVERY trade): signals/signal_processor.py L959-963, L1446-1452; strategies/loader.py
+  L134-149; strategies/control.py L76-116 -> P5-S009 to P5-S011;
+  (f) A09 (helpers at their call sites): orders/price_math.py L27, L30-57, L220-252; `release_used`
+  (capital/fund_manager.py L1204-1260); calc_tgt_price upstream (FH-36, cited) -> P5-S017 to P5-S020, P5-S067;
+  (g) A10 (files of A10's scope, examined as A11's hand-back): FEE L121-236 (FH-08), OP L2530-2552 (FH-34) and the
+  three placement callers (OP L2896-2953, L3190-3326, L3491-3654) -> section 3;
+  (h) A12 (the reconciler): the start-up and in-hours calls (ORC L428-451, L633-707), the delivery exclusion (ORC
+  L860-883, L975-981), the advisory `_check_cnc_overnight_positions` (ORC L743) and CHECK1's closure axes (ORC L1340)
+  -> P5-S007, P5-S008, P5-S042, P5-S074, P5-S091, P5-S098, P5-S100;
+  (i) A13 (kill switch): `soft_kill` (capital/kill_switch.py L563-584) at CGM L722-726, and the hard kill reached
+  through OP (FH-26) -> P5-S087, P5-S036;
+  (j) A14 (notifier): `send` at CGM L746-750 -> P5-S088;
+  (k) A15 (dashboard): the read-only query of `needs_review` (ops_dashboard/backend/readers/db_reader.py L972)
+  -> P5-S093;
+  (l) A19 (scripts): scripts/t2_cnc_gtt_realtest.py L377, L492, L583-592 and scripts/backfill_closure_source_w8.py
+  L246 -> P5-S114 to P5-S116, P5-S091.
+
+### 14.2 Pointers inside A11 (P1 to P4, P6, P7) and the leads named in BRIEF_P5
+- P5-S120 FACT (pointers inside A11; each lead was proved again from the code where used):
+  (a) P1: the fill path's call of FEE and its hand-back (P1-S060), OP's routing of `is_gtt` (P1-S038), the
+  verification row (P1-S102), the thread of the fill path (P1-S023) and the configuration row of `delivery_enabled`
+  (P1-S115) -> P5-S014, P5-S032, P5-S036, P5-S040, P5-S042, P5-S105;
+  (b) P2: the exit retry and its call of `_finalize_cnc_gtt` (P2-S109, OP L3650-3654), its thread (P2-S094), the
+  emergency exit (FH-29), the hard kill (FH-26), the TGT-only route without a DELIVERY gate (P2-M02) and SQ-1; P2
+  answers the emergency-exit side of L1-084 -> P5-S035, P5-S037, P5-S039, P5-S105, P5-S121;
+  (c) P3: the smart-target side of L1-040 and L1-025; the smart target is registered only for "CO_PLUS_TGT"
+  (OP L2204-2205) -> P5-S042;
+  (d) P4: the exit-fill path and `close_trade` (FH-30, FH-33), which a GTT trade does not reach; P4 answers first
+  L1-052, L1-089, R-41 and R-10 (P4-S095, P4-S184) -> P5-S042, P5-S062, P5-S070;
+  (e) P6: the PositionClosed subscribers of the GTT close (orders/shadow_tracker.py L194; orders/slippage_recorder.py
+  L114) and the innings side of L1-025 -> P5-S069;
+  (f) P7: the races between the paths (P5-S031, P5-S092, P5-S095, section 10), the restart cases (P5-S100) and the
+  code-defined states (P5-S094).
+
+### 14.3 Scope questions
+- P5-S121 OPEN QUESTION (SQ-1, P5's side): the GTT route writes no SL orders row (P5-S041), so for a GTT-protected
+  DELIVERY trade the exit retry's diversion to the TGT retry (OP L3532-3542) is never taken (P5-S039); the TGT-only
+  route itself (FEE L213-236) has no DELIVERY gate (P2-M02), and FEE's comment calls the DELIVERY gate the single one
+  for all call sites (FEE L146-150; P5-S035). Is this P5 side enough for SQ-1, or is a DELIVERY trade that holds an
+  SL orders row by another route (one P5 code does not see) to be followed further by P2 or P7?
+- P5-S122 OPEN QUESTION (SQ-2, the CO_PLUS_TGT exit path with a GTT result): `_place_co_tgt_exit` has no `is_gtt`
+  test and would record a GTT as a TGT orders row "gtt:<id>" (OP L3222-3326); it needs a DELIVERY trade with protocol
+  CO_PLUS_TGT, which the committed wiring does not produce (OP L961; P5-S012, P5-S038). Is the recording as FACT and
+  INTERPRETATION with condition (c) failed sufficient, or should the plan place a check (A06, A10) of whether any
+  documented option can set that protocol for a DELIVERY strategy?
+- P5-S123 OPEN QUESTION (SQ-3, B8's gaps that P5 code does not find): a DELIVERY trade waiting in OP's in-memory
+  exit-retry queue when the process stops, and a trade whose GTT was placed but whose row was not persisted, are found
+  by no P5 code (P5-S100 (b), (e)); the reconciler's advisory `_check_cnc_overnight_positions` (ORC L743) and its
+  delivery exclusion (ORC L860-883) are A12's. Is whether A12's code finds such a position to be examined at A12 at
+  the handoff, or consolidated by P7 inside A11?

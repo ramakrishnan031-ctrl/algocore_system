@@ -9,7 +9,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P2-S026)
+STATUS: IN PROGRESS (continues at P2-S101)
 
 Verdicts: CONFIRMED / CORRECTED (correct fact, label and file:line given) / NOT SUPPORTED / OUT OF SCOPE. Each cited
 line was opened at the baseline. "Note" on a CONFIRMED row records a line precision that does not change the fact.
@@ -91,6 +91,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S073 | CONFIRMED | OP L2815-2823; no trades write in OP L2678-2823 (insert_orders_atomic writes orders only, OM L361-391). |
 | P2-S074 | CONFIRMED | OP L2792, L2708-2709. |
 | P2-S075 | CONFIRMED | OP L2660-2823; LIM L527-622. The ratio is the stored one or, when absent, the 2.0 fallback (OP L4166-4178). |
+| P2-S076 | CONFIRMED | OP L450 (module constant); comment L444-449, quoted text at L446-448. Only OP and tests name it (git grep); it is no configuration key. |
+| P2-S077 | CONFIRMED | OP L453 (@dataclass), L454 (class), docstring L455-462 (quoted text L460-461), fields L463-472 (MAX_RETRIES L469, enqueued_at L472); L473-474 blank, L475-477 the "Internal fill-map entry" banner. Open point 9, section D. |
+| P2-S078 | CONFIRMED | OP L650-653; main.py L3080. The feed is built at main.py L2927-2938 (the closing parenthesis is L2938, not L2937). The map is named only in OP (git grep), so nothing persists or rehydrates it. |
+| P2-S079 | CONFIRMED | git grep: _pending_exit_retry at OP L650, L3387, L3445, L3450, L3466, L3471, L3485, L3595; its lock at L651, L3386, L3444, L3594; all other hits are docs and tests. |
+| P2-S080 | CONFIRMED | OP L3330-3359; core/exceptions.py L47-49. |
+| P2-S081 | CONFIRMED | OP L2909-2919 (test L2911, call L2912-2918, return L2919) and L3590; _add_to_exit_retry is called only at OP L2912 (git grep). |
+| P2-S082 | CONFIRMED | INTERPRETATION, with UNKNOWN / NOT ESTABLISHED for the broker side, as labelled. OP L2921-2944 (log_exception L2922, CRITICAL L2923-2938, emergency exit L2940-2943, hard kill L2944). |
+| P2-S083 | CONFIRMED | OP L3377-3384, L3386-3395. |
+| P2-S084 | CONFIRMED | OP L3398-3429. |
+| P2-S085 | CONFIRMED | core/instrument_cache.py L223-236 (raise at L231-235 when the lookup gives None; it never returns None). KNOWN DEFECT rule (A01 AUDIT 1.6) for the dead else branch: (a) holds (L3419-3423), (b) holds, (c) not established (whether a symbol absent from the cache can be queued is UNKNOWN, A05/A10), (d) fails (the handler L3424-3429 leaves the state the else branch would have left: entry queued, nothing subscribed; only the log event differs). FACT is the supported label. Open point 5, section D. |
+| P2-S086 | CONFIRMED | OP L3444-3453 (mapping under the lock opened at L3444); no handler in L3431-3489; data/live_feed.py L602-618 (the CRITICAL call spans L613-618). KNOWN DEFECT rule (S086-S087): (a) holds (the `if row is not None` check at OP L3452 is a mechanism for a symbol with no row); (b) holds (get_by_symbol raises instead, so the check can never skip the entry and nothing in the method catches); (d) holds (no pending exit retry fires and the TTL never drops, against the FIX-061 docstring OP L458-461 and the H-3 comment L444-449); (c) not established (as P2-S085). KNOWN DEFECT is not supported; the labels as written are. |
+| P2-S087 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled. OP L3450-3453; the only TTL test is L3511-3520, reached only through L3488-3489. KNOWN DEFECT test: P2-S086 note. |
+| P2-S088 | CONFIRMED | OP L2909-2912, L3398, L3401-3402; main.py L3080, L2927-2938, L3947, L3088, L2439-2449. Note: in paper mode connect() returns before it starts the consumer thread (data/live_feed.py L138-140), so a queued entry never fires there. |
+| P2-S089 | CONFIRMED | data/live_feed.py L173-197 (comment L178-179, increment L180), L324-353 (re-subscribe L350-352); grep of OP: no unsubscribe and no unregister_callback. |
+| P2-S090 | CONFIRMED | OP L3386-3395, L3407-3409; the flag appears at L653, L3407, L3409 only (grep). |
+| P2-S091 | CONFIRMED | data/live_feed.py L211-232 (lock L218, identity test L220-222, WeakMethod L225-227), L234-244 (test L242). |
+| P2-S092 | CONFIRMED | INTERPRETATION (Python bound-method semantics are INTERPRETATION under the A01 AUDIT 1.6 convention). A05's record: A05_RECONCILED_TOPIC_RECORD_2026-11-17.md L313 (TG3: LF-13 to LF-15, the identity test cannot match a bound method). |
+| P2-S093 | CORRECTED | Correct fact (INTERPRETATION; whether a double registration occurred is UNKNOWN / NOT ESTABLISHED): the consumer would call the method twice per batch, one call after the other (data/live_feed.py L602-606), and the first call runs its collected retries before it returns (OP L3488-3489). An entry whose retry fails again with an LTP-validation error at retry_count < 3 is put back in the map at once (OP L3590-3595), so the second call, on the same batch, maps and fires it again (L3448-3489). One batch can therefore fire such an entry twice, using two of its three attempts; the draft's "at most once" holds only for entries that are not re-queued. |
+| P2-S094 | CONFIRMED | data/live_feed.py L526-545 (docstring: one consumer thread), L576-590 (filter: token present, last_price neither None nor 0.0), L593-606; OP L3438-3439, L3444-3446. A dead consumer is restarted by the health check (data/live_feed.py L626-664), still one consumer at a time. |
+| P2-S095 | CONFIRMED | OP L3441-3489 (mapping L3448-3453, tick loop L3455-3460, collection L3464-3486, INFO L3475-3483, delete L3485, append L3486, retries L3488-3489). |
+| P2-S096 | CONFIRMED | OP L3558-3586, L3449-3460. |
+| P2-S097 | CONFIRMED | OP L3431-3489 has no try; data/live_feed.py L605-618. Open point 6, section D. |
+| P2-S098 | CONFIRMED | INTERPRETATION with UNKNOWN / NOT ESTABLISHED, as labelled; data/live_feed.py L526-529, L602-606. The hard kill, when fired, also runs on this thread (OP L3626, L3647, L3702). |
+| P2-S099 | CONFIRMED | OP L3510-3520, L3394, L3594-3595. Open point 6, section D. |
+| P2-S100 | CONFIRMED | OP L3523-3530; SS L1701-1729. |
 
 ## B. MISSED items
 

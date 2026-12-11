@@ -29,3 +29,15 @@
 ## 11-Dec-2026 12:06 IST - Round 1 started
 - Rama "Proceed" 12:06 IST with ChatGPT A11_ROUND1_AUTHORISATION_TO_CLAUDE_2026-12-11.txt (PASS - READY TO START); card closed (option 0).
 - Launching P1 writer and P2 writer together: Agent general-purpose, model opus (Claude Opus 5.5), effort max (D-52 D5). Briefs: briefs/BRIEF_COMMON.md + BRIEF_P1.md / BRIEF_P2.md.
+
+## 11-Dec-2026 12:46-13:15 IST - Round 1 complete; Claude's E4 check; completion report
+- 12:46 P2 writer final (9d341f2); 12:50 P1 writer final (e50c562). Both verified on wip/a11-fieldwork; remote copies byte-identical.
+- 12:51-13:08 Claude's checks (claude_checks/R1_CLAUDE_CHECK_NOTES.md): mechanical pass; writers' open points confirmed;
+  sample 47 P1 + 72 P2 planned statements: P2 no error; P1 finding F-1 (smart_tgt.enabled read at OP L1746-1750 for the
+  ORDER PLACED alert; P1-S120, S123 row, S124, S154, S159 (j); S145 omits it). F-1 and three minor points held by Claude
+  (plan E3), resolved after Round 2 (E4).
+- 12:55 ledger REV2 (d24dceb6...): 4 escaped-pipe field shifts (L1-057, L1-062, L1-090, L1-093) and FH-03/FH-08/FH-21 ranges.
+- 13:12 completion report round1/A11_ROUND1_COMPLETION_REPORT_FOR_CHATGPT_2026-12-11.txt; copied with both drafts and
+  ledger REV2 to /mnt/project-files/a11/round1/ (checksums verified). Main untouched at 1c164c9.
+- Next: post report to Rama for ChatGPT; card for Round 2 go (P1 checker + P2 checker, Opus 5.5 max); write
+  BRIEF_P1_CHECK.md / BRIEF_P2_CHECK.md (writer's open points only; none of Claude's conclusions; ledger REV2).

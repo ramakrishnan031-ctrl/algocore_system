@@ -58,12 +58,14 @@ HISTORICAL and handoff statement, the writers' defect-type statements, and a ran
   registration gate (OP L2204-2208) still does not test the key. Affected P1 statements: S120 ("OP reads only
   trigger_pct and step_pct"), S123 (table row "no reader in OP or main.py"), S124 ("no code reads the key"),
   S154 ("read by no code"), S159 (j); S145 omits the alert's monitoring line. Cause: the writer's grep looked for
-  attribute reads ("_smart_tgt_config.") and missed the getattr string read. -> P1 checker brief (Round 2).
+  attribute reads ("_smart_tgt_config.") and missed the getattr string read. Held by Claude (plan E3: a checker
+  receives none of Claude's conclusions); after the P1 check Claude compares it with the checker's verdicts and records
+  the resolution by the code (plan E4).
 - Similar absence claims re-checked with fuller searches (getattr strings included): P1 L41 ("EXPIRED" no caller:
   order_monitor L780, L783, L930, L968 pass CANCELLED/FAILED only), P1 L734 (record_exits_verification callers OP L2547,
   L2970, L4348 only), P1 L1324 (tgt_ok assigned at OP L4301-4324, never read), P2-S010 (run_once caller TRM L133 only),
   P2-S120 (13 callers of the hard-kill helper, all in OP). All CONFIRMED.
-- Minor, for the checkers only (not substantive): P2-S129 names the structure-exit manager's method as the "same name";
+- Minor (not substantive; held by Claude for the E4 resolution, not given to the checkers): P2-S129 names the structure-exit manager's method as the "same name";
   it is `_mark_exiting` (orders/structure_exit_manager.py L349). P2-S139's example "a CNC holding row": Kite's positions
   "net" list carries one row per margin product, and "Equity positions carried overnight move to the holdings portfolio
   the next day" (kite.trade/docs/connect/v3/portfolio), so the example should be a same-day CNC position row; the point
@@ -82,4 +84,5 @@ HISTORICAL and handoff statement, the writers' defect-type statements, and a ran
 ## D. Result of the sample check
 - Planned sample: P1 47 statements, P2 72 statements (r1_sample_plan.json), plus the statements they rest on.
 - P2: no error found. P1: one substantive FACT error (smart_tgt.enabled read at OP L1746-1750), carried into five
-  statements (S145 omits the alert line); three minor wording points. Both go to the Round 2 checker briefs.
+  statements (S145 omits the alert line); three minor wording points. Both are held by Claude, not given to the
+  checkers (E3), and resolved after Round 2 (E4).

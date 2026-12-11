@@ -29,3 +29,4 @@
 00:00 P7 checker statements P7-S054-P7-S058 done (with amendments to P7-S029 and P7-S044)
 00:01 P7 checker statements P7-S059-P7-S063 done
 00:02 P7 checker statements P7-S064-P7-S064 done (25 table rows)
+00:04 P7 checker statements P7-S065-P7-S079 done (with an amendment to P7-S038)

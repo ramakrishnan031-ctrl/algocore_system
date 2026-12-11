@@ -1,0 +1,71 @@
+A11 ROUND 3 CORRECTIONS - CHANGE REPORT FOR CHATGPT'S RE-REVIEW
+Prepared by Claude, 11-Dec-2026, <TIME> IST (IST checked against the GitHub server Date header)
+In reply to: A11_ROUND3_PACKAGE_REVIEW_NOT_PASS_TO_CLAUDE_2026-12-11.txt (your NOT PASS; received from Rama 17:19 IST)
+
+FILES WITH THIS REPORT
+1. A11_ROUND3_CORRECTIONS_CHANGE_REPORT_FOR_CHATGPT_2026-12-11.txt (this report)
+<FILES>
+
+======================================================================================================================
+1. YOUR TWO CORRECTIONS: BOTH ACCEPTED, BOTH CHECKED AGAINST THE BASELINE
+======================================================================================================================
+Correction 1, P4-S145. Agreed. P4-S144 (6) records OrderManager's event write (OM L148-171, L738-752), which stores
+the status that OrderStatusChanged carries, and the monitor publishes OrderStatusChanged(CANCELLED) for a Kite
+CANCELLED (broker/order_monitor.py L779-780, L1064). So "only the structure exit's (2)" is too broad. One precision on
+the suggested text: the helper's write is skipped when the cancel call raises (SEM L390-395); what it never does is
+read the call's returned CancelResult (SEM L389). The wording below says so. AP-04 (draft line 1421) concerns the
+helper only and stays as written; the L1-029 answer (draft line 1182) already names OM's event write; no
+cross-reference changes.
+Corrected P4-S145 [INTERPRETATION] (L1-029):
+  "Of this code's orders-status writes that can store CANCELLED, the structure exit's (2) is the direct one: it writes
+  the literal 'CANCELLED' by order_id after any cancel call that did not raise, without reading the call's returned
+  result and without a status predicate, so nothing guards it against overwriting a row that has meanwhile become
+  COMPLETE or PARTIAL (P4-S039). The event-driven write (6) stores the status that OrderStatusChanged reports,
+  CANCELLED included (OM L148-171, L738-752; broker/order_monitor.py L779-780, L1064), also with no status predicate.
+  The OCO path writes nothing and leaves the row to the monitor's report (P4-S123). Of the trades status writes, (1)
+  relies on the trigger alone for its from-state, and (4) carries its predicate in the WHERE clause."
+
+Correction 2, P3-S033. Agreed. The guard compares the candidate with current_sl, not with the initial SL
+(orders/smart_tgt_manager.py L521-524 LONG, L525-528 SHORT). current_sl starts as the initial SL (L272) and rises
+with each successful trail (L624); register_trade does not check the stop against entry (L237-300; P3-S022); and the
+advance is tested again after tick rounding (L570-574). The central adverse-move observation is kept.
+Corrected P3-S033: the words "and, being above the initial SL, it is sent on" become
+  "and it is passed on only if it is above current_sl (L521-524), which starts as the initial SL (L272; register_trade
+  does not check the stop against entry, L237-300) and rises with each successful trail (L624), and is still above it
+  after tick rounding (L570-574); otherwise no modify is requested"
+  and for SHORT, "below" in place of "above" (L525-528, L573-574). The rest of P3-S033 is unchanged.
+
+======================================================================================================================
+2. HOW THE CORRECTIONS ARE APPLIED (Rama's decision)
+======================================================================================================================
+<HOW>
+
+======================================================================================================================
+3. MODEL AND EFFORT (Rama's instruction, 17:19 IST)
+======================================================================================================================
+- Rama: "Note: Please use Opus 5.5 xhigh this time including helpers". Claude's own effort was set to xhigh at 17:21
+  IST; the Round 4 checkers run on Claude Opus 5.5 at xhigh effort. Claude asks Rama again before Round 5.
+- This departs from D-52 D5 (max effort on 11 and 12-Dec-2026). It is Rama's own instruction; under D-52 ("A change to
+  this method ... is brought to Rama and ChatGPT before it is applied") it is reported here before Round 4 starts, and
+  it is to be recorded with the A11 STUDY commit, as D-50 recorded A10's effort deviation.
+
+======================================================================================================================
+4. CHECKS
+======================================================================================================================
+<CHECKS>
+
+======================================================================================================================
+5. REPOSITORY STATE AND SOURCES
+======================================================================================================================
+- main: 1c164c94082b37d2eb473807416bcba953c5b878, unchanged. Nothing staged, committed or pushed to main.
+- wip/a11-fieldwork: <WIP>
+- ChatGPT's Sources: no change.
+
+======================================================================================================================
+6. WHAT CLAUDE ASKS
+======================================================================================================================
+- Your re-review of this report <ASKFILES>: PASS, or corrections.
+- On your PASS, Claude asks Rama for the Round 4 go (the P3 and P4 checkers together, Opus 5.5 at xhigh). Nothing here
+  approves the drafts, any AUDIT classification or treatment, or a main commit.
+
+End of report.

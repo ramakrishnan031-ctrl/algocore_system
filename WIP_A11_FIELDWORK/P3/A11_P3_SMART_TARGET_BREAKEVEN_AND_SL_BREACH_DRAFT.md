@@ -137,7 +137,7 @@ caller chain (Round 1 and 2 rule 4).
   registry, not with BEM L68 or SBM L13-14 (P3-S007, P3-S008). Comments and docstrings are intent sources only.
 
 ## 2. SmartTgtManager: state, start-up recovery, registration, trailing, the CO stop modification, reconnect, alerts
-STATUS: IN PROGRESS, continues at 2.4 (STM L358 onwards)
+STATUS: DONE (2.1 to 2.8)
 
 Scope note: everything in this section is what STM's code does; on the committed wiring no trade reaches
 `register_trade` (P3-S012), so the trade-level paths below run only for trades recovered from `smart_tgt_state`
@@ -298,8 +298,9 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
   (LONG) or undercut (SHORT), so a synthetic candle changes best_price only while best_price is None (right after
   registration or recovery with a NULL best_price, or after a reconnect recompute that found no candles, P3-S045), and
   then the previous close can drive a trail. The intent texts "Currently CandleData.volume is always 0 (LF11)" (STM
-  L109, L384-385) and "volume always 0" are not what the store does now (it sums tick volumes, data/candle_store.py
-  L35, L61-62; A05 CA-01's subject).
+  L109, L384-385) are not what the store does now: it sums each tick's volume argument into the candle
+  (data/candle_store.py L33, L48, L63, L190, L324; main.py L2967-2968 passes `int(t.get("volume") or 0)`; A05 CA-01's
+  subject).
 - P3-S035 INTERPRETATION (C11 in the trail; invalid values): the trail tests only None best_price, a zero entry and a
   non-positive step (L500-516); there is no NaN, infinity or negative test. A NaN entry_price passes `== 0.0`, makes
   `distance_pct` NaN, `NaN < trigger_pct` is false, and `int(NaN)` at L518 raises ValueError inside `_process_candle`'s
@@ -401,6 +402,84 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
   beyond the threshold logs CRITICAL again; on the committed wiring (`on_critical_failure` None, P3-S001) the outcome is
   log lines only: no alert, no kill switch, no exit order, no unregistration; the trade stays tracked and each later
   qualifying candle tries again. Increments from the no-CO-row path count toward the threshold of a later failure.
+
+### 2.6 Reconnect (ST7, ST13)
+
+- P3-S044 FACT (`on_reconnect` L334-352): returns if `_enabled` is false (L340-341); snapshots the tracked ids under
+  `_lock` (L343-344); logs WARNING "on_reconnect at ...: recomputing trail for N trade(s)" (L346-349); calls
+  `_recompute_on_reconnect` for each id, with no `try` (L351-352). Thread: the live feed's reconnect callback (P3-S003).
+- P3-S045 FACT (`_recompute_on_reconnect` L789-828): under `_lock`: return if untracked; read the token and direction;
+  set best_price to None (L795-802). Then `self._candle_store.get_candles(token, n=_MAX_HISTORY_CANDLES)` with
+  `_MAX_HISTORY_CANDLES = 390` (L65, L804), which returns up to the last 390 closed candles of that token from the
+  store's in-memory history (at most 500 per token), oldest first, with no time filter (data/candle_store.py L77,
+  L211-217). No candles -> WARNING "no closed candles ... after reconnect; skipping recompute" and return, best_price
+  left None (L806-811). Otherwise, under `_lock` (return if untracked): best = max of `c.high` for LONG, min of `c.low`
+  otherwise, over all returned candles (L814-823), then `_compute_target_sl` (L825); outside the lock a non-None target
+  goes to `_modify_co_sl` directly (L827-828), not through `_submit_modify`, although `async_modify` is on.
+- P3-S046 INTERPRETATION (L1-060 CA-11, L1-059 CA-05; what the recompute reads): the candles are filtered neither by
+  the trade's registration time (`registered_at` is written to the row, L294, but not kept in `_tracked`, L265-280)
+  nor by `is_synthetic`. After a reconnect, best_price can therefore come from candles that closed before the trade was
+  registered (the token's history spans up to 390 minutes), for example an earlier high of the day for a LONG trade,
+  and the trail can then move the stop toward a level the trade never saw, within the rules of P3-S031 to P3-S033.
+  Synthetic candles in the history carry the previous close as high and low and add no new extreme; the gap minutes
+  are not in the history at all (the store discards partial candles at `mark_reconnect`, data/candle_store.py
+  L219-227, and backfills nothing; A05's). The modify on this path runs synchronously on the live feed's callback
+  thread, and any exception from it ends the loop for the remaining trades and leaves the live feed's `_on_reconnect`
+  (data/live_feed.py L413-414).
+- P3-S047 INTERPRETATION (L1-005 C37; a chain that fails part-way): if `mark_reconnect` raises, `on_reconnect` is not
+  called and every tracked trade keeps its pre-gap best_price. If an unwrapped call raises during one trade's recompute
+  (the CO-row read, L548; the Decimal rounding, P3-S042; the database helpers are the ones that can raise), the trades
+  already processed keep their recomputed best_price and any accepted new trigger, the failing trade keeps best_price
+  None or the recomputed value, and the remaining trades keep their old best_price. Nothing records the interruption,
+  and since the live feed's `_reconnect_notified` stays True until the next `_on_connect` (data/live_feed.py L338,
+  L411-412), the chain does not run again for that disconnect. Adapter-side failures do not interrupt it: they come
+  back as a failed ModifyResult or are caught at L601.
+
+### 2.7 Asynchronous modify (B.4): executor and coalescing
+
+- P3-S048 FACT (`_submit_modify` L425-458, `_drain_modify` L460-478, `_flush_inflight` L480-492): `_submit_modify`
+  stores the newest target in `_pending_modify[trade_id]` under `_pending_lock` (L444-445), submits
+  `_drain_modify(trade_id)` to the executor, appends the future to `_inflight_futures` and rebuilds that list without
+  completed futures, outside any lock (L446-452); a RuntimeError from `submit` (executor shut down) pops the pending
+  target and drops the request with no log (L453-458). `_drain_modify` pops the pending target under `_pending_lock`
+  (L465-466); None -> return (L467-468); else `_modify_co_sl` in a `try` whose `except Exception` logs ERROR
+  "_drain_modify: unhandled error for ..." with the traceback (L469-478). `_flush_inflight` waits for a snapshot of the
+  futures with a timeout and rebuilds the list (L486-492). Threads: submission on candle-store-timer; work on the
+  executor's two threads named with the prefix "smart-tgt-modify" (L145-147).
+- P3-S049 INTERPRETATION (concurrent modifies of one trade): nothing marks a trade as having a modify in flight.
+  Two executor workers can run `_modify_co_sl` for the same trade at once (a newer target arrives and is popped by
+  the second worker while the first worker's broker call runs), and the reconnect path calls `_modify_co_sl` on the
+  live feed's thread while a worker may be doing the same. Each call re-reads current_sl and tests the advance before
+  its broker call (L563-574), but `_lock` is released for the call (L591-600), and the success handler sets current_sl
+  to its own new_sl without comparing it with the value now in memory (L623-624). Memory and `smart_tgt_state` can
+  therefore end on whichever success was handled last, which need not be the more advanced trigger or the one the
+  broker applied last. How the broker orders two modifies of one order is UNKNOWN / NOT ESTABLISHED.
+
+### 2.8 Database accesses in execution order (A03: the call, its order and its predicate), and the alerts
+
+- P3-S050 FACT (every STM database access): each thread uses its own SQLite connection (core/state_store.py L215-225,
+  `check_same_thread=True` L235, `timeout=30` L236); writes run in `BEGIN IMMEDIATE ... COMMIT`, rolled back and
+  re-raised on error (L505-543); reads use `fetch_one` / `fetch_all` outside a transaction (L564-586).
+  (a) `start()`: `SELECT * FROM smart_tgt_state` (no predicate) -> memory (main thread). (b) `register_trade`: memory
+  add -> `INSERT INTO smart_tgt_state (...)` (caller's thread: OP's entry-fill handler, P1's). (c) `unregister_trade`:
+  memory delete -> `DELETE FROM smart_tgt_state WHERE trade_id = ?` (caller's thread: OP's exit-fill handler, P4's; or
+  STM's terminal path on an executor or live-feed thread). (d) `_modify_co_sl`: `SELECT * FROM orders WHERE trade_id = ?
+  AND leg = 'ENTRY' AND variety = 'co' LIMIT 1` -> [broker modify] -> memory update -> `UPDATE smart_tgt_state SET
+  current_sl, trail_count, last_trail_ts, best_price WHERE trade_id = ?` (executor or live-feed thread). No STM path
+  reads `trades`, and none writes `trades`, `orders` or any other table (STM L1-896; the only store calls are L173,
+  L283, L316, L548, L646).
+- P3-S051 INTERPRETATION (L1-025 Q-09, P3's added side; the setters' predicates): the UPDATE and the DELETE match on
+  `trade_id` only, with no from-state predicate and no rowcount check, and the INSERT's only duplicate check is the
+  PRIMARY KEY (core/state_store.py L2259-2264, L2286-2291, L2300). A late successful trail after another path removed
+  the row (eod_cleanup step 3, P3-S029; OP's exit path through `unregister_trade`) writes nothing and says nothing;
+  a late success with a less advanced trigger overwrites a more advanced stored one (P3-S049); and the CO-row read
+  takes whichever ENTRY row with variety 'co' SQLite returns first, with no ORDER BY (R-07's subject; section 10).
+- P3-S052 FACT (what STM emits): log lines only (INFO, WARNING, ERROR, CRITICAL, DEBUG through its logger, main.py
+  L2977) and the optional `on_critical_failure` callback (two call sites, L779 and L883), which main.py does not wire
+  (P3-S001). CRITICAL lines: L772-776 (threshold) and L876-880 (start-up wrong side). STM has no notifier, publishes no
+  event (the module docstring says "Does not subscribe to EventBus", L46; no bus call in STM) and changes no trade
+  state. Unused at module level: `import math` (L50) and `_MAX_CONSECUTIVE_FAILURES = 3` (L64; mentioned only in the
+  comment at L98).
 
 ## 3. BreakevenManager: triggers, values, submission, persistence
 STATUS: IN PROGRESS

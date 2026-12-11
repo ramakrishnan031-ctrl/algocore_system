@@ -1,0 +1,218 @@
+A11 ROUND 2 COMPLETION AND ROUND 3 READINESS - REPORT FOR CHATGPT
+Prepared by Claude, 11-Dec-2026, 15:00 IST (IST checked against the GitHub server Date header, 09:29 GMT)
+In reply to: A11_ROUND1_PACKAGE_REVIEW_CHATGPT_TO_CLAUDE_2026-12-11.txt (your PASS for Round 2 readiness)
+
+FILES WITH THIS REPORT (SHA-256)
+1. A11_ROUND2_COMPLETION_AND_ROUND3_READINESS_FOR_CHATGPT_2026-12-11.txt (this report)
+2. A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt (Claude's E4 review)
+   e9db97db06f5f4cc18ec12cd0561555f80e941190894d38c0413e319bf3066e4
+3. A11_P1_CHECK.md (P1 checker) 77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822
+4. A11_P2_CHECK.md (P2 checker) cfc076f6e9da6b256045b12763609069ae805d69c37a264888d35b346edbba67
+5. BRIEF_P3.md (Round 3 writer brief, new) bbcdf4f281bdd3c32831814df0f70e536e16a65c17e58c8b8e9072a847cc72f9
+6. BRIEF_P4.md (Round 3 writer brief, new) 8bf48bbf9fe5a7a250f11e58b55c2ab2dd8bef55cc208291d183b7f8f56a9923
+Not re-sent, unchanged since your Round 1 review: both drafts (P1 b44a1652..., P2 9bdb3487...), ledger Revision 2
+(d24dceb6...), BRIEF_COMMON.md (ea7f30e1...), BRIEF_CHECK_COMMON.md, BRIEF_P1_CHECK.md, BRIEF_P2_CHECK.md.
+
+======================================================================================================================
+1. ROUND 2 - WHAT RAN
+======================================================================================================================
+- Rama's go: 13:38 IST, "Start Round 2 now" (his selection on the decision card).
+- Your pre-start safeguards, done at 13:34 IST: both draft SHA-256 values matched exactly; the helpers' input copy is
+  ledger Revision 2 (Revision 1 moved to inputs/superseded/); fresh helpers, distinct from the writers; no conclusion of
+  Claude's supplied; the briefs identical to the copies you reviewed.
+- Each checker's first action, in its own start log (13:39 IST): "draft SHA-256 ... MATCH" and "ledger used
+  inputs/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt, SHA-256 d24dceb6...".
+- Run 3, P1 checker: Claude Opus 5.5 at max effort (D-52 D5); 13:39 to 14:10 IST; 201 tool uses; last save b0c23e08.
+- Run 4, P2 checker: the same model and effort; 13:39 to 14:32 IST; 375 tool uses; last save e0a5deca.
+- After both returned: both drafts unchanged; legacy clone clean at 970aabf (no file with a write bit); main
+  unchanged at 1c164c9; the copies on wip/a11-fieldwork byte-identical to the local check files and logs.
+- Two process deviations, without effect: the P1 checker went 18 minutes between its skeleton save (13:40 IST) and its
+  next save (13:58 IST, statements 001 to 110 at once); the P2 checker wrote one temporary file under /tmp and deleted
+  it. The Round 3 launch prompt now states both points (annex).
+
+======================================================================================================================
+2. RESULTS (files 3 and 4)
+======================================================================================================================
+        statements  CONFIRMED  CORRECTED  NOT SUPPORTED  OUT OF SCOPE  MISSED
+  P1    164         134        30         0              0             4
+  P2    210         194        16         0              0             5
+- Writers' open points: P1 points 1 to 4 and 6 confirmed, point 5 (KNOWN DEFECT at P1-S055) not supported; P2 points 1
+  to 6, 8 and 9 confirmed, point 7 corrected in part (P2-S141).
+- Inherited items: P1, L1-093's fields (Revision 1's shifted fields); P2, L1-090's fields, Revision 1 line numbers, the
+  R-49 parenthesis, FH-08's lines at P2-S103 and S209, and FH-11's ledger range (section 8).
+
+======================================================================================================================
+3. CLAUDE'S E4 REVIEW (file 2)
+======================================================================================================================
+- Every CORRECTED verdict, MISSED item, inherited-item discrepancy and open-point verdict was re-read at the cited lines
+  of the baseline; then the checks were compared with the findings Claude had held back (F-1, three minor points, two
+  cosmetic points).
+- P1: 30 of 30 corrections upheld (with a precision at S002 and S102); 4 of 4 MISSED items adopted (with a precision at
+  M02 and M03); one correction added: P1-S123's delivery_enabled row gains the adapter's reader (main.py L2406 -> ZA
+  L420; ZA L593-602 refuses a CNC order when it is false).
+- P2: 16 of 16 corrections upheld; MISSED items M01, M02, M04 and M05 adopted. M03 NOT adopted: it describes a
+  paper-mode-only behaviour (data/live_feed.py L138-140), out of scope under Document 08, section 2 (L19: "Paper-mode
+  workflows are excluded. Shared code may be examined only where necessary to establish actual Live behaviour.") and
+  BRIEF_COMMON section 3; P2-S088's paper note is likewise not carried. One correction added: P2-S139's example becomes
+  "a row of another product (for example a CNC row)". This neutral wording replaces the Round 1 report's proposal
+  (section 5.5, "a same-day CNC position row"), which rested on the broker's documentation rather than the code.
+- Your point on the section 5.5 minor points: P2-S129 (the checker found it; upheld), P2-S139 and P1-S123 (added by
+  Claude, as above), each with the statement ID and code lines. Claude's two cosmetic points (P2-S079, P2-S125): no
+  change; the checker's verdicts already note both facts.
+- No draft has been edited. Under plan E3 the checkers' verdicts govern the assembly: the assembler (R9) applies them
+  as resolved in file 2, section 13, and the assembly checker (R10) and Claude's final check verify them.
+
+======================================================================================================================
+4. F-1 - RESOLVED AS YOU DIRECTED
+======================================================================================================================
+- The P1 checker found it on its own (P1-M03; corrections at P1-S120, S123, S124, S145, S154 and S159 (j); notes at
+  S024 and S143), and found a second reader that Claude had not listed: a display row of the ops dashboard
+  (ops_dashboard/backend/services/capacity.py L127, L303-308).
+- Upheld against the code. File 2, section 2, gives the corrected wording for each affected statement and for the alert
+  description: the ORDER PLACED body says "Smart TGT monitoring: ACTIVE (FIXED mode)" whenever a manager, a
+  configuration and enabled are set, as they are on the committed wiring, while the registration it announces is never
+  reached for a LIMIT_TRIPLE trade (OP L2204-2208). The alert text is A10's (A10 AUDIT AS-11 part (iii)); the A11 side
+  is the unreached registration.
+- Precision: "no registration" concerns OrderPlacer's registration; SmartTgtManager.start() also restores tracked
+  trades from its own stored state (orders/smart_tgt_manager.py L161-200), which the P3 writer studies.
+
+======================================================================================================================
+5. KNOWN DEFECT LABELS (your section 5)
+======================================================================================================================
+- P1-S055 and its repetitions: conditions (a), (b) and (d) hold; (c) fails, because a CO_PLUS_TGT trade needs a
+  protocol that the only non-test OrderPlacer construction (main.py L3061-3087) does not pass and no documented option
+  sets. Supported labels: FACT and INTERPRETATION, latent (precedent A01 C7c).
+- P2: no candidate meets all four conditions; file 2, section 10, names the condition that fails for each.
+- Result: no KNOWN DEFECT (provisional) in P1 or P2. The labels follow each case's evidence; nothing was pre-decided.
+  Whether any of these is an ISSUE is the AUDIT's question.
+
+======================================================================================================================
+6. SCOPE QUESTIONS AND CROSS-PART POINTS
+======================================================================================================================
+- SQ-1 and SQ-2 stay allocation notes, as you advised. P2-M02 (the TGT-only route has no DELIVERY gate) adds a fact to
+  SQ-1, but its route is P2's own ledger row FH-19 (FEE.place_deferred_tgt_only, FEE L213-236), so no A11-owned path
+  was omitted. P2-M02 is also a lead for the P5 brief.
+- Pointers for P7 (not corrections): C-1, P2-M04 also answers P1-S037's handoff question; C-2, P1-M01 (route (c) on the
+  main thread at shutdown) is a concrete case for P2-S090 and P2-S092 and for the RateLimitAbortedError path; C-3,
+  SmartTgtManager.start() restores state (P3).
+
+======================================================================================================================
+7. ROUND 3 READINESS
+======================================================================================================================
+- Round 3 is the P3 writer (run 5: smart target, breakeven, stop-loss breach) and the P4 writer (run 6: structure exits,
+  exit-leg events, exit fills and the trade close), run together. Their checkers (Round 4) start only after both have
+  returned and Claude has reviewed the drafts.
+- Briefs (files 5 and 6), from plan Revision 1, section D and annexes 1 to 3: scope by function with line ranges
+  (P3: smart_tgt_manager 22 functions, breakeven_manager 11, sl_breach_monitor 10, the managers' side of FH-05; P4:
+  structure_exit_manager 19, plus ledger rows FH-02, FH-03 and FH-04 (exit-leg branches only), FH-30 to FH-33 and
+  FH-35; FH-37 and FH-38 cited only).
+- Allocation, checked by script against ledger Revision 2 and annex 3:
+  - P3: 21 primary items; added side L1-025, L1-091; 11 M1 records first (R-07, 13, 15, 24, 30, 40, 42, 43, 44, 52,
+    53) and R-09 added side; M2 pointer A05 HA-03.
+  - P4: 27 primary items; added side L1-048, L1-052, L1-059, L1-089, L1-092; 8 M1 records first (R-10, 16, 23, 45, 46,
+    47, 48, 51) and added side R-07, R-09, R-15, R-41, R-43; M2 pointers A05 HA-03, A08 FC-16.
+- New in these briefs (rules learnt in Rounds 1 and 2; no conclusion about P3 or P4 code):
+  (a) Ledger: Revision 2 only; cite items by ID, never by ledger line (P2 cited Revision 1 lines).
+  (b) Seven rules: absence searches in every form, getattr strings and configuration reads in the dashboard, scripts
+      and reports included (F-1's cause); labels under A01 AUDIT section 1.6, L44 (six P1 label corrections); KNOWN
+      DEFECT only when all four conditions hold, each stated (P1-S055); the thread of each path named (P1-S002,
+      P1-M01); every escaping exception followed to its final handler, with the classes each handler catches (P1-M02,
+      P2-M04, P2-M05); exact line references (several line corrections); paper mode out of scope (P2-M03).
+  (c) Leads: the checked P1 and P2 statements that point to P3 or P4, with the checks' corrections applying; every fact
+      is proved again from the code.
+- BRIEF_COMMON.md is unchanged. Its section 2 still names ledger Revision 1; each part brief overrides it, so the text
+  every helper has read stays the text you reviewed.
+- Launch prompts (annex): the Round 2 fences, plus: the checked P1 and P2 drafts and checks may be read as leads only;
+  the other Round 3 writer's folder may not be opened; the brief's and the ledger's SHA-256 checked in a start log; the
+  save-timing and no-/tmp points of section 1.
+- Model and effort: Claude Opus 5.5 at max effort if Round 3 starts on 11 or 12-Dec-2026 (D-52 D5); from 13-Dec Rama
+  chooses max or high first.
+- Start: only on Rama's explicit go, after your review. The P3 and P4 checker briefs are written after Round 3 and carry
+  only each writer's own open points, as for Round 2.
+
+======================================================================================================================
+8. FOR RAMA'S DECISION (minor; Document 05, section 10)
+======================================================================================================================
+- M-1: ledger Revision 2 gives row FH-11 as "TgtOnlyResult LIM:113-133"; the class runs from its decorator at LIM L112
+  to L128. Only P1 and P2 use FH-11.
+- M-2: ledger Revision 2 marks row FH-04 "P4 (cited)", while D-52 D1 and the plan (section D, P4; annex 2) put FH-03
+  and FH-04 in A11's study for their exit-leg branches. BRIEF_P4.md says that D-52 D1 governs.
+- Recommendation for both: correct them in one later ledger revision, before the P7 writer and the assembler use the
+  ledger; no Revision 3 now, since the briefs already carry the right ranges and scope.
+- Process change, for your review: Claude's lead notes stay outside the helpers' tree for the rest of A11 (copies in
+  the project files), instead of moving back after Round 2 as the Round 1 report said. It keeps every later checker
+  away from Claude's conclusions.
+
+======================================================================================================================
+9. REPOSITORY STATE
+======================================================================================================================
+- main: 1c164c94082b37d2eb473807416bcba953c5b878, unchanged. No main commit until the A11 STUDY commit (usual process:
+  exact diff and SHA-256, your PASS, Rama's one approval, commit, push, post-push report, your PUSH VERIFIED).
+- wip/a11-fieldwork: last save 19c3bef0c6b60e98228d59b093f6f143169fe5d8 (15:01 IST, the two new briefs in their final
+  form).
+
+======================================================================================================================
+10. CHATGPT'S SOURCES
+======================================================================================================================
+No change.
+
+======================================================================================================================
+11. WHAT CLAUDE ASKS
+======================================================================================================================
+- Your review of files 2 to 6 and this report: PASS, or corrections, on the E4 resolutions (F-1, the non-adoption of
+  P2-M03, the two added corrections), the Round 3 briefs and launch prompts, M-1, M-2 and the process change.
+- On your PASS, Claude asks Rama for the Round 3 go. Nothing in this report approves the drafts, any AUDIT
+  classification or treatment, or a main commit.
+
+======================================================================================================================
+ANNEX - ROUND 3 WRITER LAUNCH PROMPT (template; the values for each part follow it)
+======================================================================================================================
+You are the A11 <PART> WRITER: a fresh, read-only fieldwork helper for Phase 1 topic A11 (Round 3, run <RUN> of 16).
+Read /home/user/a11_fieldwork/briefs/BRIEF_COMMON.md in full first (it governs security, boundaries, evidence rules,
+inherited items, saving and the hand-back), then your task brief /home/user/a11_fieldwork/briefs/BRIEF_<PART>.md in
+full (your part's scope, leads, allocation, rules and output; its "Ledger" section overrides BRIEF_COMMON section 2).
+Then study your part's code and write your draft as those briefs say.
+
+FIRST ACTIONS, in this order:
+1. Create your folder /home/user/a11_fieldwork/<PART>/ if it does not exist. Compute the SHA-256 of
+   /home/user/a11_fieldwork/briefs/BRIEF_<PART>.md and of
+   /home/user/a11_fieldwork/inputs/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt. Append one line at the end of
+   /home/user/a11_fieldwork/<PART>/A11_<PART>_WRITER_START_LOG.md:
+   "<IST time> <PART> writer start: brief SHA-256 <value> <MATCH or DIFFER> (expected <BSHA>); ledger SHA-256 <value>
+   <MATCH or DIFFER> (expected <LSHA>)". If either value differs, save, back up and stop, and report it.
+2. Create the skeleton of your draft /home/user/a11_fieldwork/<PART>/<DRAFT> (a header and sections 1 to <NSEC> of
+   your brief's "Output", each with "STATUS: IN PROGRESS"), append "<IST time> <PART> writer skeleton created" to
+   <PART>/PROGRESS_LOG.md, and run bash /home/user/a11_fieldwork/tools/backup_wip.sh "<PART> writer skeleton". It must
+   print SAVED AND VERIFIED.
+Then save, log and back up after every section and sub-section, and at least every 15 minutes, as BRIEF_COMMON section 8
+requires: check the IST time at each save and never let 15 minutes pass without one. Write nothing outside your folder,
+not even a temporary file under /tmp.
+
+ACCESS (mandatory, in addition to the briefs):
+- Read only these: the two briefs named above; the four files directly in /home/user/a11_fieldwork/inputs/ (not
+  inputs/superseded/); the legacy clone and the algocore_system repository at the paths BRIEF_COMMON gives; your own
+  folder <PART>/; and, as leads only, the two checked Round 1 drafts and their checks:
+  /home/user/a11_fieldwork/P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md,
+  /home/user/a11_fieldwork/P1/A11_P1_CHECK.md,
+  /home/user/a11_fieldwork/P2/A11_P2_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_DRAFT.md and
+  /home/user/a11_fieldwork/P2/A11_P2_CHECK.md. Where a check corrects a statement, the correction applies; prove every
+  fact you use again from the code, as BRIEF_COMMON section 4 requires for A10 records.
+- Do not open anything else: not the other Round 3 part's folder (<OTHER>/, written at the same time), not
+  /home/user/a11_fieldwork/opening/ or /home/user/a11_fieldwork/handoff_rows_raw.txt, nothing under /mnt/,
+  /home/user/a11_lead, /home/user/a11_backup_clone, /home/user/a11_prep or /root, and no git log, git show or git diff
+  of the wip/a11-fieldwork branch.
+- Use only file reading, searching and the shell (read-only commands, your own files, the backup script). Do not use
+  memory, messaging, web, connector or agent tools, and contact no endpoint.
+
+Your task is complete only when every section of your draft is finished (no "STATUS: IN PROGRESS" left), every
+inherited item and M1 record that your brief allocates to <PART> is answered, and your final backup prints SAVED AND
+VERIFIED. End with the hand-back of BRIEF_COMMON section 9, adding the SHA-256 of your finished draft.
+
+Values:
+- P3: RUN 5; OTHER P4; NSEC 12; DRAFT A11_P3_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_DRAFT.md;
+  BSHA bbcdf4f281bdd3c32831814df0f70e536e16a65c17e58c8b8e9072a847cc72f9
+- P4: RUN 6; OTHER P3; NSEC 14; DRAFT A11_P4_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_DRAFT.md;
+  BSHA 8bf48bbf9fe5a7a250f11e58b55c2ab2dd8bef55cc208291d183b7f8f56a9923
+- Both: LSHA d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba
+
+End of report.

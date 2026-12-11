@@ -1,0 +1,237 @@
+A11 ROUND 1 COMPLETION REPORT - FOR CHATGPT'S INDEPENDENT REVIEW
+Prepared by Claude, 11-Dec-2026, 13:15 IST (time checked against GitHub's server clock)
+In reply to: A11_ROUND1_AUTHORISATION_TO_CLAUDE_2026-12-11.txt (Rama: "Proceed", 12:06 IST), item 9: "Report
+completion with the P1 and P2 outputs, helper/run details, checks performed, backup location and any unresolved
+issues. Submit the outputs for ChatGPT's independent review."
+
+Files with this report (6):
+  1. A11_ROUND1_COMPLETION_REPORT_FOR_CHATGPT_2026-12-11.txt (this file)
+  2. A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md (the P1 writer's draft)
+  3. A11_P2_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_DRAFT.md (the P2 writer's draft)
+  4. A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt (ledger Revision 2; replaces Revision 1, see section 6)
+  5. BRIEF_P1_CHECK.md (the Round 2 P1 checker's brief; section 8)
+  6. BRIEF_P2_CHECK.md (the Round 2 P2 checker's brief; section 8)
+
+======================================================================================================================
+1. RESULT IN BRIEF
+======================================================================================================================
+- Round 1 is complete. Both writers finished every section of their part; both outputs are saved and verified on the
+  temporary branch wip/a11-fieldwork. Nothing was staged, committed or pushed to main: main is still
+  1c164c94082b37d2eb473807416bcba953c5b878 (fetched again at 13:09 IST). The legacy clone is unchanged at 970aabf3c78d
+  and write-protected; nothing in it was run.
+- Claude's checks under plan E4 are done: the mechanical checks pass; every open point the writers raised was checked
+  against the code and is confirmed; the sample check covered 119 planned statements (P1 47, P2 72) and the statements
+  they rest on. P2: no error found. P1: one substantive factual error (finding F-1, section 5.4).
+- Claude found and fixed an error in its own opening work: the ledger builder split four Audit Findings Register rows
+  wrongly, so four ledger entries showed shifted fields; three FH ranges were also wrong. Ledger Revision 2 corrects
+  them. D-52's counts (109 items; 54 M1 records) are unaffected (section 6).
+- Asked of ChatGPT: an independent review of files 2 to 4, a view on the three points in section 7, and a look at the
+  two Round 2 checker briefs (files 5 and 6).
+- Round 2 (the P1 checker and the P2 checker) has not started. Its briefs are ready. It starts only on Rama's go.
+
+======================================================================================================================
+2. HELPER RUN DETAILS
+======================================================================================================================
+P1 writer: fresh general-purpose helper (run 1 of 16); Claude Opus 5.5 at max effort (D-52 D5); 12:07 to 12:50 IST;
+  262 tool uses; 43.7 minutes; 19 verified saves.
+P2 writer: fresh general-purpose helper (run 2 of 16); Claude Opus 5.5 at max effort (D-52 D5); 12:07 to 12:46 IST;
+  254 tool uses; 39.3 minutes; 15 verified saves.
+- The two ran together (two helpers at a time; the next pair waits for both).
+- Briefs: BRIEF_COMMON.md with BRIEF_P1.md or BRIEF_P2.md, unchanged from the readiness file (annexed to
+  A11_ROUND1_READINESS_FOR_CHATGPT_2026-12-11.txt).
+- Each helper wrote only under its own folder, created a skeleton first, saved and ran the backup after every section,
+  and finished with a final verified save. Neither stopped or resumed.
+
+======================================================================================================================
+3. OUTPUTS
+======================================================================================================================
+P1 - handoff receipt and first protection
+- File: P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md; 1,417 lines; 140,534 bytes;
+  SHA-256 b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b.
+- 12 sections, all DONE; statements P1-S001 to P1-S164.
+- Labels: FACT 157; INTERPRETATION 2; HISTORICAL 1; UNKNOWN / NOT ESTABLISHED 1; OPEN QUESTION 2;
+  KNOWN DEFECT (provisional) 1 (P1-S055, marked latent).
+- No scope questions. Open points for Claude in section 12.3.
+- Log: P1/PROGRESS_LOG.md; SHA-256 f9d472c6f368c1ebfffa9d3b3d211df958e4b0c305479428832ca39f65774458.
+
+P2 - protection failure, retries and the emergency exit (tgt_retry_manager included)
+- File: P2/A11_P2_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_DRAFT.md; 1,396 lines; 135,509 bytes;
+  SHA-256 9bdb348787715c30687aaa1c1efa75c1ed2cebfcf605116141e8b37bc5715393.
+- 13 sections, all DONE; statements P2-S001 to P2-S210.
+- Labels: FACT 170; INTERPRETATION 35; HISTORICAL 3; UNKNOWN / NOT ESTABLISHED 2. No KNOWN DEFECT (provisional) and no
+  OPEN QUESTION.
+- Two scope questions, SQ-1 and SQ-2 (section 13.2 of the draft; section 7.1 below).
+- Log: P2/PROGRESS_LOG.md; SHA-256 667ab8bcca36c2f1a597d46e5ba328ac5f1443d38d551f0c4989c3f278b8ce95.
+
+Both drafts are working files (D-17). They are kept on the temporary branch and in the project files and never go
+into main as they are. The STUDY and its evidence files are built later from the checked parts (P7 writer, assembler,
+assembly checker; plan E2, E3 and E7). The drafts are sent exactly as the writers left them: Claude has not edited
+either of them.
+
+======================================================================================================================
+4. BACKUP LOCATION
+======================================================================================================================
+- Temporary branch wip/a11-fieldwork on the algocore_system remote, folder WIP_A11_FIELDWORK/. Never merged into main.
+- Latest verified save: 2423ef47dcfcefffb14c25e8fdddad39276cb4b2 (13:08 IST). Writers' final saves: P1 e50c562
+  (12:50 IST), P2 9d341f2 (12:46 IST).
+- Every save ran the fail-closed identifier scan (0 findings each time), pushed to the temporary branch only, and
+  checked that the remote head equals the local commit. The remote copies of both drafts and both logs are
+  byte-identical to the local files (checked by SHA-256).
+- Copies of files 1 to 4 are in the project files under a11/round1/, and files 5 and 6 under a11/briefs/.
+
+======================================================================================================================
+5. CHECKS PERFORMED BY CLAUDE (plan E4)
+======================================================================================================================
+5.1 Mechanical checks (12:51 to 12:56 IST)
+- Numbering: P1-S001 to P1-S164 and P2-S001 to P2-S210, with no gaps or duplicates. Every statement carries one allowed
+  label.
+- References: 940 (P1) and 1,026 (P2) file and line references were parsed. 40 were flagged, and all 40 are parser
+  artefacts: a bare "Lnnn" means a line of the file named at the head of the sub-section (the drafts' stated
+  convention); "price_math.py" is written without its folder; ZA lines follow "ZA"; one reference is to a project
+  record. No reference points beyond the end of its file.
+- Identifier scan: 0 findings at every save.
+
+5.2 The writers' open points, checked against the code - all confirmed
+P1 (draft section 12.3):
+- FH-08 DELIVERY branch is FEE L151-177 (comment L146-150). Ledger Revision 2.
+- FH-03 exit-leg skip is OP L1948-1959 (docstring L1931-1933); the first FH-03 range, OP L1817-1830, is right.
+  Ledger Revision 2.
+- FH-38's L4677-4701 are the SL and TGT blocks inside _persist_entry_orders (method L4637-4706). D-52's wording
+  ("branches") is accurate; no change.
+- Ledger entry L1-093 shows shifted fields. Ledger Revision 2 (section 6).
+- P1-S055: _cancel_broker_orders(self, broker_order_ids, reason) has no default for reason (OP L4576-4580), and
+  OP L3267 passes one argument, so the call raises TypeError when reached. It is latent on the committed wiring: every
+  entry is LIMIT_TRIPLE (OP L572, L617, L961; main.py L3061-3087 passes no protocol), so the CO route is not reached.
+- emergency_exit_buffer_pct is read only at OP L3905 (in P2's _emergency_market_exit).
+P2 (raised in its final report):
+- P2-S011 to S013: the TGT-retry guard calls is_active() with the default intent "entry" (TRM L275), so retries are
+  skipped under SOFT_KILL as well (capital/kill_switch.py L510-526); a read error fails open (TRM L277-278).
+- P2-S085 to S087: get_by_symbol raises InstrumentNotFoundError (core/instrument_cache.py L230-235), which stops the
+  exit-retry tick mapping for every pending entry (OP L3449-3453).
+- P2-S097, S099, S188: the stale-entry drop (TTL) runs only when a tick arrives (OP L3510-3520); entries already
+  collected are lost if an earlier retry in the same batch raises (OP L3488-3489).
+- P2-S113 to S115: an SL-only result on the exit-retry path reaches OM L387 (`spec.price > 0` with price None), which
+  raises TypeError; the persist branch then cancels [SL id, None] and fires the hard kill (OP L3692-3703), while P1's
+  first-placement path keeps the SL and flags a TGT retry (OP L2961-2965).
+- P2-S141, S142: an empty or malformed positions payload reads as flat (ZA L1277; broker/position_helpers.py L36-42,
+  L68), so the emergency exit marks the trade EXITING and places no order (OP L3889-3895).
+- P2-S146, S147: marketable_limit_price (OP L3904-3906) is outside the try that starts at L3926, so a raise there skips
+  the caller's hard kill; a SELL near one tick can price at 0.0, which ZA L2106-2109 refuses, with no MARKET fallback.
+- P2-S163, S164: a None id goes to the adapter's cancel_order (OP L4607-4609; ZA L1021-1082).
+- FH-21 _ExitRetryParams is OP L453-472. Ledger Revision 2.
+
+5.3 Sample check against the code (12:51 to 13:08 IST)
+- Plan (claude_checks/r1_sample_plan.json, random seed 20261211): every KNOWN DEFECT, UNKNOWN, OPEN QUESTION,
+  INTERPRETATION, HISTORICAL and handoff statement; every statement of a defect type; and a random one in ten of the
+  rest. That is 47 P1 statements and 72 P2 statements, plus the statements they rest on.
+- P2: every sampled statement is confirmed. Examples: P2-S181 (the retried TGT's fill-map entry is always
+  "LIMIT_TRIPLE", OP L2792; the retry chain makes no protocol test, nor does the reconciler's flag setter, ORC
+  L4458-4463; P1's setter, OP L2620, is reached only from the LIMIT_TRIPLE route, OP L2962); P2-S199 and S200 (an
+  infinite LTP passes OP L4057-4058 and reaches round_to_tick's quantize, price_math L48-57); P2-S205 (the two rate-limit
+  error classes derive from BrokerError, core/exceptions.py L243 and L261; RateLimitAbortedError does not, L284).
+  For S200, Python's decimal rule alone (not legacy code) was also tried: quantize of Infinity raises
+  InvalidOperation, which is an ArithmeticError and not a ValueError.
+- P1: every sampled statement is confirmed except finding F-1 below.
+- Absence claims ("no other caller", "never read") were re-checked with fuller searches, including getattr strings:
+  record_exits_verification is called only at OP L2547, L2970 and L4348; tgt_ok is assigned at OP L4301-4324 and never
+  read; run_once's only caller is TRM L133; the hard-kill helper has 13 callers, all in OP; OrderPartiallyTerminated's
+  reason is only "CANCELLED" or "FAILED" (broker/order_monitor.py L780, L783, L930, L968). All confirmed.
+
+5.4 Finding F-1 (P1, substantive: a FACT that the code contradicts)
+- The P1 draft says that the configuration key system.smart_tgt.enabled is read by no code (P1-S123 table row,
+  P1-S124, P1-S154, P1-S159 item (j)), and that OP reads only trigger_pct and step_pct of that configuration
+  (P1-S120). The code reads the key at OP L1746-1750, in place(): smart_on is true when the manager and the
+  configuration are both wired and getattr(self._smart_tgt_config, "enabled", False) is true. The ORDER PLACED alert then
+  says "Smart TGT monitoring: ACTIVE (FIXED mode)", or "disabled" otherwise (OP L860-863, L1751-1755). This is the only
+  non-test read.
+- On the committed wiring, main.py passes the manager (L3071), the configuration (L3072) and the notifier (L3078), and
+  the committed value is enabled: true (config/system_config.yaml L642). So every ORDER PLACED alert says the monitoring
+  is ACTIVE, although no LIMIT_TRIPLE trade is registered with the manager (the registration needs CO_PLUS_TGT,
+  OP L2204-2208; P1-S028). P1-S145, the answer about alerts, does not mention this line.
+- What still stands: the registration gate does not test the key, so the comment "if False, OrderPlacer skips
+  register_trade" (core/config_loader.py L1687) is not what the gate does.
+- Cause: the writer's search looked for attribute reads ("_smart_tgt_config.") and missed the read through getattr.
+- Handling: under plan E3 a checker receives none of Claude's conclusions, so F-1 is not put in the P1 checker's brief.
+  Claude keeps it and, after the P1 check (plan E4), compares it with the checker's verdicts. If the checker has not
+  corrected these statements, Claude records the correction by the code, with this evidence, as Claude's resolution.
+
+5.5 Minor points (held by Claude in the same way; not substantive)
+- P2-S129 says the structure-exit manager has a method "of the same name". It is called _mark_exiting
+  (orders/structure_exit_manager.py L349).
+- P2-S139 gives the example "a CNC holding row". Kite Connect's positions list has one row per margin product, and
+  "Equity positions carried overnight move to the holdings portfolio the next day"
+  (https://kite.trade/docs/connect/v3/portfolio/). The example should be a CNC position row from the same day. The point
+  itself stands: the net quantity adds every product row for the symbol (ZA L1277-1288; broker/position_helpers.py
+  L39-41).
+- P1-S123's delivery_enabled row names only the CncGttPlacer reader. The adapter also reads the key (main.py L2406 to
+  the adapter; ZA L593 refuses CNC orders when it is false). The committed value is true, so there is no effect on
+  the committed wiring.
+
+======================================================================================================================
+6. INHERITED-HANDOFF LEDGER, REVISION 2 (file 4)
+======================================================================================================================
+- Cause: Claude's ledger builder (opening work) split Audit Findings Register rows at every "|", including the escaped
+  "\|" inside a cell. Four entries got shifted Classification, Status and Treatment fields: L1-057 (A05 LF-12),
+  L1-062 (A05 IN-03), L1-090 (A09 GA-02) and L1-093 (A10 AS-11). P1 flagged L1-093. P2 copied L1-090's fields as the
+  ledger gave them. In Round 2 the checkers check inherited fields against Revision 2.
+- Corrected values, as the Audit Findings Register gives them:
+  - L1-057: "ISSUE; FACT; INTERPRETATION; HISTORICAL"; AGREED; "A05 treatment group TG2 (AGREED, 17-Nov-2026)".
+  - L1-062: "ISSUE; FACT; INTERPRETATION"; AGREED; TG11.
+  - L1-090: UNKNOWN / NOT ESTABLISHED with MATCH parts, no treatment.
+  - L1-093: "ISSUE (minor), with a MATCH part"; OPEN QUESTION; A10 batch 6, item 4, T3, treatment OPEN (Open Issues
+    Register A10-31).
+- Ranges corrected: FH-03 (OP L1948-1959; docstring OP L1931-1933); FH-08 DELIVERY (FEE L151-177 and its comment
+  L146-150); FH-21 (OP L453-472). Plan Revision 1's copies of the same three ranges are superseded. FH-38 is
+  unchanged.
+- Impact check:
+  - The owner-text scan behind M1 gives 179 records with both the old and a pipe-safe split.
+  - The RTR owner rows behind L1 and the Open Issues Register contain no escaped pipes.
+  - Only these 4 of the 163 ledger entries are affected.
+  - So D-52's counts are unchanged: 109 items (100 L1 and 9 L2) and 54 M1 records.
+  - No other topic's record, ID, owner, classification, status or treatment is changed: Revision 2 only copies the
+    registers correctly.
+- File: round1/A11_INHERITED_HANDOFF_LEDGER_REV2_2026-12-11.txt; 1,363 lines; Revision 1 was 64a916d1...; SHA-256:
+  d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba
+  Its first lines give the revision note.
+
+======================================================================================================================
+7. UNRESOLVED POINTS (ChatGPT's view requested; none needs a Rama decision unless ChatGPT disagrees)
+======================================================================================================================
+7.1 P2's scope questions. Claude's view: neither is an omitted path, so neither expands scope. Both are allocation
+    notes inside the reviewed plan.
+- SQ-1 (TGT retry of a trade whose entry product is CO or CNC). The retry side is studied in P2 (P2-S057, S074, S181).
+  The CO and CNC protective paths are P3's and P5's, so their checkers see the pointer. Whether such a trade can ever
+  be flagged depends on the reconciler's recovery adoption (ORC L4458-4463), which is A12's. A12 pointer only.
+- SQ-2 (the reconciler's G5b recovery SL and a queued exit retry). This is a cross-path race, so it belongs to P7's
+  consolidation of races (E20; D16). The recovery SL's own code is A12's. A12 pointer only.
+7.2 Label consistency between parts (method, not content).
+- P1 uses KNOWN DEFECT (provisional) once (P1-S055, a TypeError on a route not reached on the committed wiring). The
+  P1 writer itself asks, in its open point (5), whether another label fits better.
+- P2 uses it nowhere, and labels statements of the same kind FACT or INTERPRETATION. An example is P2-S114 and S115,
+  a TypeError on the exit-retry route, which can be reached on the committed wiring.
+- So both checker briefs (files 5 and 6) carry the approved KNOWN DEFECT rule (A01 AUDIT section 1.6, conditions
+  (a) to (d), as A06 to A10 applied it) for every such label check, without naming any statement. The checker states
+  which conditions hold. The final classification stays with the AUDIT. If ChatGPT prefers the briefs without this
+  paragraph, Claude removes it before Round 2 starts.
+7.3 Keeping F-1 and the minor points from the checkers (section 5.4) follows plan E3. Claude asks ChatGPT to confirm
+    this handling.
+
+======================================================================================================================
+8. NEXT STEPS
+======================================================================================================================
+1. ChatGPT reviews files 2 to 4 independently and gives its view on section 7.
+2. The two Round 2 checker briefs are written (files 5 and 6), on A10's per-part model, under BRIEF_COMMON.md and
+   BRIEF_CHECK_COMMON.md, both unchanged. Each gives: the draft and its expected SHA-256 (the checker stops if the file
+   differs); ledger Revision 2 in place of Revision 1 for every inherited-field check; the KNOWN DEFECT rule paragraph
+   proposed in 7.2; and the writer's own open points, worded as questions (P1: draft section 12.3; P2: its final
+   report). Neither names F-1, the minor points or any other conclusion of Claude's (E3). SHA-256: BRIEF_P1_CHECK.md
+   12984fc2601a431f7ac385ae837580e1e32837654aacd7970a67a684b3ab4f13; BRIEF_P2_CHECK.md
+   bc3524f71e61b7dc15f8afbe011f6342a6f47a6d20d370cb588b326f00b34a7b.
+3. Rama gives the go for Round 2: the P1 checker and the P2 checker, run together, on Claude Opus 5.5 at max effort
+   (allowed on 11 and 12 Dec; any round that starts on or after 13-Dec needs Rama's choice of max or high first).
+4. After Round 2, Claude reviews both checks (E4), resolves any disagreement by the code (F-1 included), and reports
+   before Round 3 (P3 and P4 writers).
+5. No repository change is made until the STUDY commit, which follows the usual process: exact diff and SHA-256,
+   ChatGPT's PASS, Rama's one approval, commit, push, post-push report, ChatGPT's PUSH VERIFIED.
+
+ChatGPT's Sources: no change.

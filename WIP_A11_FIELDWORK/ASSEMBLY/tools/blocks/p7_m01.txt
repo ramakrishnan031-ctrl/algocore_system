@@ -1,0 +1,42 @@
+- P7-M01 [FACT; INTERPRETATION; occurrence UNKNOWN / NOT ESTABLISHED] (first placement; LIM's leg handling is A10's, the
+  adapter and the limiter are A04's, the hard kill A13's). Where it fits: P7-S091 row 4, P7-S092 and P7-S118 point 5.
+  **The path.** On the first LIMIT_TRIPLE placement (OP L2896-2908), LIM places the SL (LIM L381-391). LIM catches only
+  BrokerError around the TGT placement (LIM L465-490). An exception of any other class from the TGT leg therefore leaves
+  LIM with the SL live at the broker and reaches OP's generic except at L2909. Two such exceptions are possible:
+  - RateLimitAbortedError, a TradingSystemError and not a BrokerError (core/exceptions.py L284). It comes from the
+    acquire, which sits outside the adapter's try (ZA L622, L638), when `_shutdown_event` (shared with the limiter,
+    main.py L2348) is set while the TGT leg waits for a token (broker/rate_limiter.py L236-244).
+  - The adapter's ValueError for a LIMIT price of 0 or less (ZA L2106-2109, called at ZA L560-562). The TGT is computed
+    with no test (OP L2872-2879; PM L113-116), and LIM's band gate turns such a price into SL-only only when circuit data
+    exists (LIM L319-323, L452-463; PM L335-339).
+
+  Neither is an LTP-validation error (OP L3341-3359). So OP logs CRITICAL, runs `_emergency_market_exit` and fires the
+  hard kill (OP L2921-2945). The live SL has no orders row, because rows are written only after LIM returns (OP L2999,
+  L3025), and it has no fill-map entry. As a result:
+  - the emergency exit's resting-exit cancel reads orders rows only (OP L3831-3840) and misses it;
+  - the kill switch's pre-flatten cancel reads orders rows only (KS L1599-1611) and misses it too;
+  - the closing order is then attempted (OP L3926-3947).
+
+  INTERPRETATION: if that SL later triggers after the flatten, it opens a position for which the process has no trade.
+  Whether any A12 check finds a broker order with no local row is A12's and is not established here. The draft has the
+  non-LTP route (P7-S091 row 4) but not this live, unrecorded SL. P2-M04 records the same path on the exit retry.
+  **KNOWN DEFECT rule** (A01 AUDIT 1.6, applied to the resting-exit cancel):
+  - (a) holds: OP L3831-3833 and KS L1599-1601 are the mechanism for resting legs before an emergency flatten;
+  - (b) holds: an SL with no orders row is never selected;
+  - (c) is not established: the case needs a shutdown abort between the legs, with the bucket empty, or a TGT of 0 or
+    less with no band; reachability is UNKNOWN (P7-S092);
+  - (d) fails: both docstrings call the cancel best-effort (OP L3833; KS L1601), so not every intent source is
+    contradicted. This is the P2 check's precedent for P2-M04.
+
+  Result: no KNOWN DEFECT; label FACT plus INTERPRETATION.
+  (added at check: P7 CHECK section B)
+  (corrected at E4: Round 8 record, section 5, P-3)
+  Resolution (Round 8 record, section 3, P7-M01; section 5, P-3): ADOPTED, with precision P-3: "The closing order is
+  then placed (OP L3926-3947)" becomes "is then attempted". In the shutdown-abort case the emergency exit's own order
+  goes through the same limiter. If that is aborted too, OP L3938 catches it and returns False (OP L3947). The hard
+  kill fires either way (OP L2944). KNOWN DEFECT test as the check gives it: (a) holds, (b) holds, (c) not
+  established, (d) fails (both cancels are documented as best-effort, OP L3833, KS L1601; P2-M04 precedent). No KNOWN
+  DEFECT. Labels: FACT for the code; INTERPRETATION for the outcome; occurrence UNKNOWN / NOT ESTABLISHED.
+  Check wording (changed line):
+  > - the closing order is then placed (OP L3926-3947).
+

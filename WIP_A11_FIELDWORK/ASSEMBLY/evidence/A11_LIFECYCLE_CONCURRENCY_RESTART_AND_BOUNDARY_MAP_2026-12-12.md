@@ -1,8 +1,55 @@
-<<HEADER>>
+# A11 evidence: lifecycle, concurrency, restart and the boundary map (part P7)
+
+**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
+**Date:** 2026-12-12
+**Revision history:** First version, 2026-12-12: assembled from part P7 (the cross-part synthesis) of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 7, run 13, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 8, run 14, 11 to 12-Dec-2026); Claude's Round 8 E4 resolution record and its addendum (Revision 1, scope-question lines) resolved the check. 133 draft statements are carried with their original IDs, in part order, each followed by the check's verdict and note: 82 as written; 51 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows; for lists, only the changed lines): the 39 statements with a CORRECTED verdict carry the marker "(corrected at check: P7 CHECK A, P7-Snnn)", and P7-S015 (precision P-5) and P7-S101, P7-S102 and P7-S113 (precision P-1) also carry "(corrected at E4: Round 8 record, section 5, P-n)"; 12 statements that the check confirmed are changed at E4 only: P7-S095 (row 7, condition (d) fails, and the D1 addition: "(corrected at E4: Round 8 record, section 4, D1; section 5, P-2)"), P7-S119 and P7-S120 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-7)"), P7-S121 to P7-S128 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-8)") and P7-S131 (answered by the approved index, "(corrected at E4: Round 8 E4 addendum Rev 1, P-6)"); each of these takes the label FACT in place of OPEN QUESTION, and only its final OPEN FOR RAMA sentence is replaced by the addendum's text. P7-S132 and P7-S133 (confirmed, unchanged) carry Resolution lines. 2 items that the check found missing, adopted by the Round 8 record, are carried under their own IDs in section 10.1, marked "(added at check: P7 CHECK section B)" (P7-M01, with precision P-3, "is then attempted"; P7-M02). The L1-085, R-08 and R-06 answers in section 13.2 are corrected inside P7-S113 and P7-S114. No MISSED item of P7 is left unadopted and no sentence is removed. Total: 135 statements. Nothing dropped, merged or renumbered.
+**Purpose and scope:** Part P7 of the A11 STUDY fieldwork (part plan, section D, P7), written after P1 to P6 were checked; every statement is re-established from the code, with the checked parts used as a map. Content: A4 (the code-defined states and transitions, from the recorded status writes of all A11 paths: trades, orders and gtt_state rows and the in-memory maps; no state model invented); D16 and E18 (races, duplicate actions and sequencing between breakeven, smart target, breach monitor, structure exit, the retries, the emergency exit, the exit-fill handler and the GTT monitor); E20 (idempotency across paths); G27 (the consolidated A12 handoff); G28 (sources of truth across position, order, trade and GTT state); H29 (one configuration table: keys, code defaults, committed values; A02 keeps the definitions); H30 (locks, threads, callbacks, schedulers); H31 (restart and recovery, with FH-37 OP `rehydrate_fill_map` L773-839 cited); H32 (errors); H33 (the boundary map with A01 to A10, A12, A13, A15 and A19); H34 (what static evidence cannot establish). Ledger items, primary (11): A01 C14, C15; A02 K-12, K-21; A04 CG-12; A05 FB-01, FB-02, FB-07, FB-14, XC-04; A09 PD-14.
+**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+**Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), which this part uses as its map: `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md` (P3), `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` (P4), `A11_CNC_GTT_PROTECTION_2026-12-12.md` (P5), `A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md` (P6), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-44 P4, D-45, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A01 to A13, A15 and A19; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
 
 ## 0. Conventions
 
-<<CONVENTIONS>>
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. Every line reference is
+  at the baseline (paths relative to the clone).
+- **Abbreviations** (the draft's "as BRIEF_P7", written out): OP orders/order_placer.py; OM orders/order_manager.py; FEE
+  orders/full_entry_engine.py; LIM orders/order_protocol_limit.py; CO orders/order_protocol_co.py; STM
+  orders/smart_tgt_manager.py; BEM orders/breakeven_manager.py; SBM orders/sl_breach_monitor.py; SEM
+  orders/structure_exit_manager.py; TRM orders/tgt_retry_manager.py; SR orders/slippage_recorder.py; ST
+  orders/shadow_tracker.py; CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; ORC orders/order_reconciler.py (A12);
+  ZA broker/zerodha_adapter.py (A04); MON broker/order_monitor.py (A04); EV core/events.py; SS core/state_store.py
+  (A03); SYS config/system_config.yaml (committed values; production values UNKNOWN / NOT ESTABLISHED unless stated); CL
+  core/config_loader.py (A02); the draft adds PM orders/price_math.py (A09), KS capital/kill_switch.py (A13) and LF
+  data/live_feed.py (A05); "eod" is orders/eod_squareoff.py (A12).
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION,
+  written after the statement ID (the part writes them without brackets). What the code text shows is FACT; a
+  consequence resting only on Python, standard-library or SQLite semantics is INTERPRETATION. No statement in this file
+  carries KNOWN DEFECT (provisional) (Round 8 record, section 6); the KNOWN DEFECT tests the part made (conditions (a)
+  to (d) of A01_AUDIT section 1.6) are kept as corrected. OPEN FOR RAMA remains only in P7-S129, P7-S130 and P7-S132.
+  An inherited item's own classification is quoted unchanged, whatever it says.
+- **Searches:** every git grep in the clone carried the D-07 exclusions; "non-test" sets aside tests/ and
+  ops_dashboard/tests/. "map: Pn-Sxxx" names the part statement that led to a fact; the fact itself is proved from the
+  cited code. No finding classification, no V2 proposal, no recommendation.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P7 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line "(corrected at check: P7
+  CHECK A, P7-Snnn)" and/or "(corrected at E4: <record>, <point>)", then the Check line, then, where the record adds to,
+  narrows or departs from the check, "Resolution (<record>, <section or point>): <what it decided>", then "Draft
+  wording:" with the writer's text quoted (for tables, "Draft wording (rows n, m):" with only the changed rows; for
+  lists, "Draft wording (changed lines):"). A CONFIRMED statement shows the draft text and its Check line. An item that
+  the check found missing carries its check ID and "(added at check: P7 CHECK section B)", then a "Resolution" line
+  from the Round 8 record. The Round 8 record (section 2) directs the assembler to apply the check's corrected wording,
+  with Claude's precisions P-1 to P-5; the line ranges the record's section 2 lists in summary are not used where the
+  check gives the wording.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md` (SHA-256
+  `e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d`), its check `A11_P7_CHECK.md` (SHA-256
+  `4e90ae588e95324069edb4c86aa378e68d0f90efd0b40d7e468ae14daf1a67d3`), Claude's
+  `A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt` (SHA-256
+  `ece22f037e6039eabf7af0f284985af7c769012aa6299217d6fe27d48befe287`) and
+  `A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt` (SHA-256
+  `beab272adcf87701cce2b33ed9da3fa5459919e56a727bfabd7e5fd784f1d48c`); the inherited-handoff ledger, Revision 3, as the
+  writer used it.
 
 ## 1. Inputs used and reachability of every A11 component at the committed configuration
 
@@ -118,16 +165,8 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | SBM `_update_trade_exit` (SBM L250-288) | no status write: sets exit_reason 'EMERGENCY_SL_TICK', exit_price, exit_time | `status IN ('OPEN','PARTIAL')` (SBM L267) | live-feed-consumer if it were wired (it is not) | no (P7-S006 row 14) | not met (no status column written) | FACT; unreached path |
   (corrected at check: P7 CHECK A, P7-S009)
   Check (P7 CHECK A): CORRECTED — Row 1 (thread): `close_trade` runs on the order-monitor thread only. Its one caller is OP L2370 in `_handle_exit_fill`, reached only from `_on_order_filled` (OP L1786), and in a Live process OrderFilled is published only by MON `_handle_complete` (MON L999-1012), called only from `_process_order` (MON L777) on the poll thread. The shutdown route (c) on main publishes OrderStatusChanged for ENTRY legs (MON L551, L564) and leads to a first placement (OP L2071-2072), never to a close. The correct fact is FACT: order-monitor (MON L508-511, L777, L999-1012). Rows 2 to 5 confirmed: OP L3817-3829 (callers L3894, L3960); SS L2423-2437, CGM L552-556; SEM L349-363, L150; SBM L250-288. The trigger reading is right (core/schema.sql L291-299).
-  Draft wording:
-  > - P7-S009 TABLE (trades.status writes made by A11 paths; A4).
-  >
-  > | Writer (file:line) | To | From-state predicate in the SQL | Thread (caller chain) | Reached | Terminal trigger | Label |
-  > |---|---|---|---|---|---|---|
+  Draft wording (rows 1):
   > | OM `close_trade` (UPDATE OM L640-672), only caller on an A11 path OP `_handle_exit_fill` L2370 | CLOSED, with exit_time, exit_price, exit_reason, gross_pnl, charges, net_pnl, cost columns, closure_source, exit_mechanism | `status IN ('OPEN','PARTIAL','EXITING')` (OM L661); rowcount read (OM L674), 0 rows logs WARNING and raises ValueError (OM L675-694) | order-monitor (OrderFilled published at MON L999-1000); main at shutdown only through route (c) events (map: P1-M01) | yes | never met: the WHERE excludes every terminal from-state (comment OM L557-563) | FACT |
-  > | OP `_mark_trade_exiting` (OP L3817-3829), callers OP L3894 (already flat) and L3960 (after the emergency order is accepted) | EXITING | none: `WHERE trade_id = ?` (OP L3823) | the caller of `_emergency_market_exit`: fill path (order-monitor; main at shutdown), exit retry (live-feed-consumer, OP L3622, L3643) | yes | can be met: on a CLOSED/terminal row the UPDATE changes status, so the trigger raises; caught by `except Exception` and logged WARNING (OP L3826-3829) | FACT; the raise is INTERPRETATION (SQLite trigger semantics) |
-  > | SS `mark_trade_closed_gtt` (SS L2423-2437), caller CGM `_finalize_gtt_exit` L552 | CLOSED with exit_reason "GTT_EXIT" | `status IN ('OPEN','PARTIAL')` (SS L2433); returns rowcount > 0 | the reconciler's threads: main (ORC.start L437, from main.py L3961) and "order_reconciler_poll" (ORC L446-451, L687) | yes (P7-S006 rows 3, 5) | never met (predicate excludes terminal rows); an EXITING row is also excluded, so a GTT exit of an EXITING trade returns False and only cleans the gtt_state row (CGM L552-556) | FACT; consequence INTERPRETATION |
-  > | SEM `_mark_exiting` (SEM L349-363), caller `_exit_on_break` | EXITING | none: `WHERE trade_id = ?` (SEM L354) | candle-store-timer (SEM registers on the candle store, SEM L150) | no (SYS L634) | can be met as for OP; caught, ERROR, returns False (SEM L358-363) | FACT; unreached path |
-  > | SBM `_update_trade_exit` (SBM L250-288) | no status write: sets exit_reason 'EMERGENCY_SL_TICK', exit_price, exit_time | `status IN ('OPEN','PARTIAL')` (SBM L267) | live-feed-consumer if it were wired (it is not) | no (P7-S006 row 14) | not met (no status column written) | FACT; unreached path |
 
 - P7-S010 FACT (the other topics' writers of trades.status that act on A11 trades; pointers only, their logic is
   theirs; rule 2's exclusive list for section 3). A12 `orders/order_reconciler.py`: `mark_trade_manually_closed`
@@ -184,18 +223,8 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | exit_reason 'EMERGENCY_SL_TICK', exit_price, exit_time | SBM L257-269 | `status IN ('OPEN','PARTIAL')` | none wired | no | FACT; unreached |
   (corrected at check: P7 CHECK A, P7-S012)
   Check (P7 CHECK A): CORRECTED — Row 5, minor line fix: the `sl_trail_count` copy is OP L2494-2502 (SELECT L2494-2497, UPDATE L2499-2502; the gate is L2489-2492), not L2496-2504. P7-S113 (R-05) cites L2494-2502 correctly. Rows 1 to 4, 6 and 7 confirmed: SS L1639-1656 (no predicate L1652; callers OP L2620, ORC L4461); SS L1658-1666 (TRM L330, L348, L358); SS L1668-1686 (TRM L356); OM L272-287 (OP L2547, L2970, L4348); SS L2439-2468 (CGM L591; predicate L2464); SBM L257-269.
-  Draft wording:
-  > - P7-S012 TABLE (non-status trades columns written by A11 paths).
-  >
-  > | Column(s) | Writer (file:line) | Predicate | Thread | Reached | Label |
-  > |---|---|---|---|---|---|
-  > | needs_tgt_retry=1, tgt_retry_count=0, tgt_last_retry_at=now | SS `mark_needs_tgt_retry` (SS L1639-1656) from OP L2620 (`_persist_sl_only_protected`); also A12 ORC L4461 | none (`WHERE trade_id = ?`, SS L1652) | fill path (OP); reconciler (ORC) | yes | FACT |
-  > | needs_tgt_retry=0 | SS `clear_needs_tgt_retry` (SS L1658-1666) from TRM L330 (placed), L348 (skipped_*), L358 (gave up) | none | tgt-retry-manager | yes | FACT |
-  > | tgt_retry_count+1, tgt_last_retry_at=now | SS `bump_tgt_retry` (SS L1668-1686) from TRM L356 | none | tgt-retry-manager | yes | FACT |
-  > | exits_verified, exits_verify_detail | OM `record_exits_verification` (OM L272-287) from OP L2547 (GTT), L2970 (SL-only), L4348 (after-check) | none (`WHERE trade_id = ?`) | fill path; live-feed-consumer for the exit retry's after-check (OP L3763 -> L4348) | yes | FACT |
+  Draft wording (rows 5):
   > | sl_trail_count | OP L2496-2504 (copied from smart_tgt_state) | none | order-monitor | only for a CO_PLUS_TGT fill-map entry (OP L2489-2492) | FACT; unreached for new trades (P7-S004) |
-  > | exit_price, exit_time, gross_pnl, charges, net_pnl | SS `record_gtt_close_financials` (SS L2439-2468) from CGM L591 | `status = 'CLOSED' AND exit_reason LIKE 'GTT%'` (SS L2464) | reconciler threads | yes | FACT |
-  > | exit_reason 'EMERGENCY_SL_TICK', exit_price, exit_time | SBM L257-269 | `status IN ('OPEN','PARTIAL')` | none wired | no | FACT; unreached |
 
 - P7-S013 FACT and INTERPRETATION (what the flags mean as written). FACT: the TGT-retry scheduler reads only trades with
   `needs_tgt_retry = 1 AND status IN ('OPEN','PARTIAL')` (SS L1687-1699); a trade that leaves OPEN/PARTIAL keeps its
@@ -230,18 +259,8 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | INSERT EOD row 'PENDING' | SBM L271-283 | 'PENDING' | none wired | no | FACT; unreached |
   (corrected at check: P7 CHECK A, P7-S014)
   Check (P7 CHECK A): CORRECTED — Row 3, minor line fix: the 'PENDING' literal of OM `insert_order` is at OM L324, not L323. The other rows are confirmed: OM L339-391 (literal L377), called from OP L3025, L2600, L3691, L3253; OP L2769; OM L148-171 -> L726-752 (WHERE L747, rowcount not read), subscribed at OM L144; the track calls listed exist (the CO track call OP L3287 is unreached); SEM L483-501 'OPEN'; SEM L396-402; SBM L271-283 'PENDING'.
-  Draft wording:
-  > - P7-S014 TABLE (writes of exit-leg orders rows on A11 paths).
-  >
-  > | Write | Writer (file:line) | Status written / predicate | Thread | Reached | Label |
-  > |---|---|---|---|---|---|
-  > | INSERT SL and TGT rows | OM `insert_orders_atomic` (OM L339-391, literal 'PENDING' L377) from OP L3025 (first placement), L2600 (SL-only persist), L3691 (exit retry), L3253 (CO TGT) | 'PENDING'; no ON CONFLICT clause | fill path; live-feed-consumer for L3691 | yes (L3253 not reached, P7-S004) | FACT |
-  > | INSERT TGT row | OM `insert_orders_atomic` from OP L2769 (`retry_tgt_for_trade`) | 'PENDING' | tgt-retry-manager (TRM L313) or live-feed-consumer (OP L3541) | yes | FACT |
+  Draft wording (rows 3):
   > | INSERT EOD row (emergency exit) | OM `insert_order` (OM L289-337, 'PENDING' L323) from OP L3965 | 'PENDING' | caller of `_emergency_market_exit` | yes | FACT |
-  > | UPDATE status, qty_filled, avg_fill_price | OM `_on_order_status_changed` (OM L148-171) -> `update_order_status` (OM L726-752), subscribed to OrderStatusChanged (OM L144) | broker status from MON; `WHERE order_id = ?` only (OM L747), no from-state predicate, rowcount not read | the publisher's thread: order-monitor (MON `_safe_transition` L1334-1342) | yes, for every tracked leg (OP's track calls OP L2643, L2795, L3059, L3080, L3717, L3738, L3986) | FACT |
-  > | INSERT OR IGNORE EOD row 'OPEN' | SEM L483-501 | 'OPEN' | candle-store-timer | no (SYS L634) | FACT; unreached |
-  > | UPDATE status 'CANCELLED' | SEM L396-402 (UPDATE L399) | `WHERE order_id = ?` only | candle-store-timer | no | FACT; unreached |
-  > | INSERT EOD row 'PENDING' | SBM L271-283 | 'PENDING' | none wired | no | FACT; unreached |
 
 - P7-S015 FACT (the A11 cancels write no orders row). OP `_cancel_broker_orders` (OP L4576-4635) and OP
   `_cancel_oco_siblings` (OP L4468-4566) call only `adapter.cancel_order` and log; neither writes the orders table (no
@@ -388,24 +407,9 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | 12 | BEM or SBM vs any other exit path | trades, orders, broker | candle-store-timer; live-feed-consumer | as P3 section 5 (map) | no (not constructed) | FACT for non-construction; the rest unreached |
   (corrected at check: P7 CHECK A, P7-S024)
   Check (P7 CHECK A): CORRECTED — Table, 12 rows. Row 3 (reachability condition): the exit retry's TGT-only call (OP L3536-3541) needs a queued exit retry and an SL row, not the flag. Neither `get_trade_for_tgt_retry` (SS L1701-1729; it only selects `needs_tgt_retry` as a column, L1718) nor `retry_tgt_for_trade` (OP L2678-2700) tests the flag; only TRM's candidate query does (SS L1695). Correct: "conditional: TRM needs the flag (OP L2620 or A12 ORC L4461); the exit retry needs a queued entry and an SL row (OP L3536)". Row 7 (reachability): "a DELIVERY trade with a day-leg in the fill map exists only after an emergency exit" is too narrow. A day-leg of a DELIVERY trade also enters the fill map through the TGT retry's put (OP L2786, after A12's flag ORC L4461, P7-S119) and through restart rehydration of every non-terminal SL/TGT/EOD row with no product test (OP L803-832; e.g. a G5b SL persisted at ORC L3339-3350). "Conditional" stands. Rows 1, 2, 4, 5, 6, 8, 9, 10, 11 and 12 are right as written. Re-proved: OCO filter OP L4510, L4521-4528; G5b place ORC L3328-3337, insert ORC L3339-3350; H-3 comment OP L3532-3535; KS conditional EXITING KS L1535-1546; revert predicate SS L1528; CLOSED_MANUAL SS L1818; SEM guards SEM L317-322, L420-426, unguarded mark SEM L354; SYS L634 false; STM advance test STM L563-574; unregister OP L2509. Row 2 note: after a restart the consumer thread is named "live-feed-consumer-restarted" (data/live_feed.py L648-653).
-  Draft wording:
-  > - P7-S024 TABLE (each pair: shared state, threads, guards present and absent, reachability at the committed
-  > configuration; what the code would do on an unreached path is labelled so).
-  >
-  > | # | Pair | Shared state | Threads | Guards present / absent | Reached | Label |
-  > |---|---|---|---|---|---|---|
-  > | 1 | Exit-fill handler (SL leg) vs exit-fill handler (TGT leg) of one trade (OCO double fill) | trades row; fill map; broker position | both order-monitor (same thread, serial) | present: CAS (P7-S022 b); OCO cancel after a won close (OP L2434-2438) skips terminal rows (set OP L4510, test L4527) and every leg other than SL/TGT and a CO entry (OP L4521-4526). Absent: nothing stops the broker filling both before the cancel lands | yes | FACT for guards; INTERPRETATION: the second fill is logged "exit_fill_already_closed" and returns (OP L2379-2385), and the position it opens at the broker is seen by no A11 handler |
-  > | 2 | Exit-fill handler vs emergency exit, one trade | trades row; orders rows; broker position | order-monitor vs the placement thread (order-monitor, live-feed-consumer for the exit retry, main at shutdown) | present: emergency exit's resting-leg cancel by orders rows (OP L3831-3858) and broker positions read (OP L3886-3895); CAS on close accepts EXITING (OM L661). Absent: a status read in the emergency exit; a check of the cancels' outcome before its order (P7-S023) | yes (the emergency exit runs only after a failed protective placement, so resting legs exist only when a leg was placed, P2-M04) | INTERPRETATION: an SL that fills between the positions read and the emergency order fill leaves two closing orders for one position; the first fill closes the trade, the second is "already closed" |
+  Draft wording (rows 3, 7):
   > | 3 | TRM `retry_tgt_for_trade` vs exit retry's TGT-only call, one trade | orders rows (TGT guard); broker | tgt-retry-manager vs live-feed-consumer (OP L3541) | present: TGT-row guard (OP L2697-2700). Absent: any lock from the guard to the TGT row insert (OP L2769), which follows the broker placement (OP L2736-2740) | conditional: both need the trade flagged (OP L2620 or A12 ORC L4461) and an SL row (P2-M02; map: P2-S173) | INTERPRETATION: both calls can pass the guard and each place a TGT; occurrence UNKNOWN / NOT ESTABLISHED |
-  > | 4 | TRM / exit retry vs exit-fill handler, one trade | trades status; orders rows | tgt-retry-manager or live-feed-consumer vs order-monitor | present: status re-read (P7-S023). Absent: a lock from the re-read to the placement; a status re-read after placement | yes | INTERPRETATION: if the SL fills after the re-read, the OCO cancel (OP L2434) runs before the new TGT row exists, the TGT stays live at the broker, and its later fill meets the CAS as "already closed" |
-  > | 5 | Exit retry vs A12's G5b recovery SL | orders rows (SL guard) | live-feed-consumer vs order_reconciler_poll | present: SL-row check (OP L3536); G5b persists its SL row after placing (place ORC L3328, insert L3339). Absent: a lock between the check and the exit retry's placement (OP L3574-3586) | conditional (A12's G5b conditions) | INTERPRETATION: a G5b SL placed after the check and before the exit retry's placement gives two SL orders (the H-3 comment names this class, OP L3532-3535); occurrence UNKNOWN |
-  > | 6 | First GTT placement (CG) vs CGM adoption prepass, one DELIVERY trade | gtt_state rows (gtt_id PRIMARY KEY); CG cache | fill path vs reconciler (main at L3880; then order_reconciler_poll) | present: adoption skips a GTT whose id has a row (CGM L190) and a trade with an ACTIVE row (CGM L224); the PRIMARY KEY (core/schema.sql L1220). Absent: a lock between CG's broker call (CG L137) and its persist (CG L145) | yes (P7-S006 rows 3, 5) | INTERPRETATION: whichever INSERT is second fails on the key and is logged (CG L222-227 or CGM's own except); one row results; adoption writes no CG cache entry (CGM uses the placer only at L75, L606, L632-633), so a later `place_for_fill` for that trade places a second GTT (map: P5-S081, P5 check D5) |
   > | 7 | GTT exit finalisation (CGM) vs exit-fill handler, one DELIVERY trade | trades status | reconciler vs order-monitor | present: both CAS (SS L2433; OM L661). Note: `mark_trade_closed_gtt` excludes EXITING, `close_trade` accepts it | conditional (a DELIVERY trade with a day-leg in the fill map exists only after an emergency exit, OP L3977) | INTERPRETATION: whichever close is first wins; the loser releases no capital (OP L2379-2385; CGM L552-556) |
-  > | 8 | Emergency exit or exit-fill handler vs A13's hard-kill flatten | trades status; broker position | caller thread vs the kill switch's flatten worker (A13's) | present: OP marks EXITING after its order (OP L3960); KS's own EXITING write is conditional (KS L1537-1543, set KS L93); KS's flatten selects OPEN/PARTIAL/PENDING_FILL. Absent in A11: any read of the kill state in OP's exit paths | yes (OP fires the hard kill after its emergency exit, OP L2940-2944, L3622-3626, L3643-3647) | FACT for the calls; what the flatten does is A13's (pointer) |
-  > | 9 | A11 exits vs A12's reconciler closures (CLOSED_MANUAL, stuck-EXITING revert) | trades status | order_reconciler_poll vs order-monitor | present: CAS on both sides (SS L1818; OM L661); revert only from EXITING (SS L1528) | yes | FACT; the reconciler's decisions are A12's (section 5) |
-  > | 10 | Structure exit vs exit-fill handler, emergency exit or kill switch | trades status; orders; broker position | candle-store-timer vs the others | present: SEM's own guards (SEM L317-322, L420-426). Absent: status re-read before its mark; from-state predicate on its mark (SEM L354); any look at EOD legs in flight (map: P4-S148, P4-S149) | no (SYS L634) | INTERPRETATION on an unreached path: two flatten orders can be live for one position |
-  > | 11 | SmartTgtManager modify vs exit-fill handler, OCO cancel or the reconciler (CO trades) | CO entry order at the broker; smart_tgt_state | smart-tgt-modify workers, live-feed reconnect thread vs order-monitor | present: STM's advance test against `current_sl` (STM L563-574); unregister on exit fill (OP L2509). Absent: a status read; a lock across the broker modify (map: P3-S049, P3 check D6) | no for new trades (P7-S004); only for rows recovered at `start()` | INTERPRETATION on an unreached path |
-  > | 12 | BEM or SBM vs any other exit path | trades, orders, broker | candle-store-timer; live-feed-consumer | as P3 section 5 (map) | no (not constructed) | FACT for non-construction; the rest unreached |
 
 - P7-S025 INTERPRETATION (sequencing among the exit triggers, E18). At the committed configuration the exit of a
   LIMIT_TRIPLE trade is decided by whichever of these reaches the broker first: its SL leg, its TGT leg (both resting
@@ -612,25 +616,10 @@ files. Every row below is a pointer at the point of handoff; what A12 decides th
   | 14 | Closure classification: OM `close_trade` derives `closure_source` from the A11 exit reason (OM L105-109, L628) and validates it (OM L629-633); A12's CHECK1 writes its own (ORC L1340) | trades.closure_source | order-monitor (OP's close); order_reconciler_poll | OP passes no `closure_source` (OP L2370-2378), so the mapping decides (SL_HIT, TGT_HIT, EOD_SQUAREOFF) | FACT |
   (corrected at check: P7 CHECK A, P7-S044)
   Check (P7 CHECK A): CORRECTED — Table, 14 rows. Row 6 (guards not all named): G5b also returns without placing when `qty <= 0` or `sl_initial` is None or <= 0 (ORC L3191-3192). When the quote call raises, it returns a failed action without placing (ORC L3266-3279). When the existing-SL query itself raises, it proceeds (ORC L3211-3214). The other skips are right: ORC L3200-3210, L174 with L3224-3231, L3238-3243 -> L3425-3466 (fill-map fallback under `_fill_map_lock` L3449-3457), L3247-3255, L3281-3285; place ORC L3328-3337, insert ORC L3339-3350. Row 8 (a guard omitted): between the naked confirmation (ORC L2860) and the emergency close, CHECK9 also skips when the trade is in `_emergency_exit_blocked` (ORC L2899-2913). The emergency close (ORC L2915) comes before the soft kill (ORC L2917-2924). Rows 1-5, 7 and 9-14 are right. Re-proved: ORC L428-455, L660-667, L669-689, L691-707, L833, L844-845; ORC L858, L865-870, L881-883, L927, L955, L978-981; SS L2379-2382; CG L203-217 and SS L2314-2338 (status 'ACTIVE' by default); CGM L233-245; ORC L1231, L1275, L1671, L1696-1699, L1765-1784, L1340, L1366, L1407; the grep of ORC for `smart_tgt`, `unregister`, `.forget(`, `_fill_map`, `order_monitor`, `track(` finds only comments, the CHECK8 read (L4104) and the fallback read (L3449-3457); ORC L1500-1551, L1524-1527, L1553-1566; SYS L474; ORC L2351, L2385-2389, L2412-2418, L2506; `mark_needs_tgt_retry` in ORC only at L4461; ORC L3470, L3472-3507, L3518-3521, L3536-3555, L3563-3583; ORC L2798-2852, L2884-2892; OP L3903-3910; ORC L4104-4108; SS L2304-2306; ORC L4406, L4436, L4458-4463; SS L1577; eod L23-24, L308, L326, L407, L442-444, L947, L997, L1027, L1300-1322, L1331-1336; OP L403-404; no `_fill_map` in eod; main.py L796-799, L3359-3380, L4094-4100; SS L1135-1168, L1170-1201, L1207-1250; mis_autosquareoff.py L410-411, L654, L815, L830, L869, L917, L1035, with no `track(`, `insert_order`, `transaction()` or `order_monitor`; OM L105-109, L628-633; OP L2370-2378. Row 4 addition: OP also writes EXITING with no order when the broker is flat (OP L3889-3895), so such a trade is not finished by an exit fill, only by this check (P7-S029 correction).
-  Draft wording:
-  > - P7-S044 TABLE (handoff points; thread named per row; "A11 state" is what A11 code wrote or reads).
-  >
-  > | # | A12 code (pointer) | A11 state read or written | Thread | What the A11 side sees | Label |
-  > |---|---|---|---|---|---|
-  > | 1 | ORC calls CGM (A11's): `reconcile()` at start (ORC L435-439), the adoption prepass at the top of every `_reconcile` (ORC L833, L691-707), `reconcile(in_hours=True)` from the poll (ORC L669-689) | gtt_state rows, CG cache, delivery trades (P5) | main (main.py L3880, then `order_reconciler.start()` L3961 runs ORC L428-442 on main); afterwards order_reconciler_poll (ORC L446-451, L660-667) | CGM runs only inside A12's cycle; each call is wrapped and logged (ORC L438-439, L688-689, L706-707) | FACT (map: P5-S007 as corrected, P5-M04) |
-  > | 2 | ORC's delivery exclusion: ACTIVE gtt_state rows read (ORC L865-870; SS L2379-2382); their trades skipped in checks 1, 3, 4, 5 (ORC L882-883) and in CHECK9, G5b and the duplicate-exit check (ORC L978-981); their symbols skipped in CHECK2 (ORC L927) | gtt_state.status = 'ACTIVE' (written by CG L203-217 and CGM L234) | order_reconciler_poll; main at start | a DELIVERY trade with no ACTIVE row (a failed recreate, or a placed GTT whose row was not persisted) is not excluded (map: P5-S074 (b), (d)); `_check_stuck_exiting` (ORC L955, L1500-1551) has no delivery exclusion | FACT; INTERPRETATION for the consequence |
-  > | 3 | CHECK1 manual close (ORC L888-889 -> L1194-1499): CAS to CLOSED_MANUAL (SS L1794-1821, predicate L1818; call ORC L1231); cancel of non-terminal SL and TGT rows at the broker (ORC L1275 -> L1671-1763, SELECT L1696-1699) with a local CANCELLED write (ORC L1765-1786, non-terminal predicate); closure axes (ORC L1340; SS L1772-1792, COALESCE); capital release (ORC L1366); PositionClosed (ORC L1407) | trades status of an A11 trade; its SL/TGT orders rows | order_reconciler_poll; main at start | OP's fill-map entries of the cancelled legs leave the map only when the order monitor reports the cancel (OP L1942-1959); EOD legs are not in the SELECT; ORC holds no STM, CG or fill-map write (grep of ORC for `smart_tgt`, `unregister`, `.forget(`, `_fill_map`: only CHECK8's read and the G5b fallback read, row 6) | FACT |
+  Draft wording (rows 4, 6, 8):
   > | 4 | Stuck-EXITING check (ORC L955 -> L1500-1551): trades EXITING with `updated_at` older than `stuck_exiting_timeout_minutes` (ORC L1522-1527; SYS L474 = 30; SS L1468-1508); broker flat -> CHECK1 (ORC L1540-1542); held -> `revert_exiting_to_open` (ORC L1553-1566; SS L1510-1532, predicate L1528) | the EXITING status written by OP `_mark_trade_exiting` (OP L3817-3829, after the emergency order, OP L3960) and by SEM `_mark_exiting` (SEM L349-363; unreached) | order_reconciler_poll; main at start | an EXITING trade left by the emergency exit is finished by its exit fill (OM L661 accepts EXITING) or by this check, not earlier than 30 minutes after the mark (map: P4-S139, P4-S140) | FACT |
-  > | 5 | CHECK4 partial close (ORC L911-912 -> L2351-2544): `qty_filled` CAS (ORC L2412-2416), cancel of SL/TGT rows (ORC L2506 -> L1671), no PositionClosed (docstring ORC L2385-2389) | trades.qty_filled; SL/TGT legs | order_reconciler_poll | no `needs_tgt_retry` write (git grep (D-07) of `mark_needs_tgt_retry` in ORC: L4461 only) | FACT; INTERPRETATION in P7-S047 |
   > | 6 | G5b crash-recovery SL (ORC L1000-1005 -> L3159-3407): for an OPEN/PARTIAL non-delivery trade with no non-terminal SL row (SS L1750-1770); price from `trades.sl_initial` (ORC L3186); skips on an existing SL row (ORC L3200-3210), a fill younger than 10 s (ORC L174, L3224-3231), a live SL at the broker or in OP's fill map (ORC L3238-3243 -> L3425-3466; fill-map fallback under OP's `_fill_map_lock`, ORC L3447-3464), a flat broker position (ORC L3247-3255) or no LTP (ORC L3281-3285); places (ORC L3328) and inserts the SL row (ORC L3339-3342) | orders SL rows; OP's `_fill_map` (read only); `trades.sl_initial` | order_reconciler_poll; main at start | the G5b SL is not tracked by the order monitor and not put in OP's fill map (ORC holds no `order_monitor` or `track(`: git grep of ORC) | FACT; INTERPRETATION in P7-S046 |
-  > | 7 | Duplicate-exit invariant (ORC L1011-1016 -> L3472-3620): for each OPEN/PARTIAL non-delivery trade, SL (not for a CO trade) and TGT rows outside CANCELLED, COMPLETE, REJECTED, FAILED, EXPIRED (ORC L3470, L3517-3521); keeps the earliest-placed, cancels the others at the broker and writes CANCELLED locally (ORC L3536-3555); re-places an SL through G5b if none remains (ORC L3560-3584) | SL/TGT orders rows written by LIM, the TGT retry (OP L2769) and the exit retry (OP L3691) | order_reconciler_poll; main at start | a second TGT or SL from the races of P7-S024 rows 3 and 5 is cancelled by A12 within a cycle when both rows are live | FACT; INTERPRETATION for the effect |
   > | 8 | CHECK9 missing exits (ORC L984-997 -> L2774-2962): SL row whose broker id is not in the open-order list, no completed SL/TGT/EOD row, trade still OPEN/PARTIAL (ORC L2802-2852); after a naked confirmation (ORC L2860) a soft kill and, unless an EOD MARKET row is PENDING/SUBMITTED/OPEN (ORC L2884-2892), an emergency close (ORC L2915) | orders rows of A11's legs; the EOD leg of OP's emergency exit | order_reconciler_poll; main at start | OP's emergency exit stores its leg with `order_type` LIMIT whenever an LTP is positive (OP L3903-3910, insert L3965-3975), so the guard counts it only on its MARKET fallback (map: P3-S081 for SBM's MARKET row, unreached) | FACT; INTERPRETATION in P7-S048 |
-  > | 9 | CHECK8 CO SL drift (ORC L1032-1047 -> L4081-4168): reads `smart_tgt_state` (ORC L4104; SS L2304) and the broker open orders (ORC L4108), alert only | STM's table | order_reconciler_poll; main at start | returns at once when the table is empty (ORC L4105-4106); rows exist only from an earlier configuration (P7-S006 row 12) | FACT |
-  > | 10 | In-flight entry recovery, adopt (ORC L844-845 -> L4406-4481): `adopt_recovery_trade_to_open` (ORC L4436; SS L1534-1581, predicate L1577), then `mark_needs_tgt_retry` (ORC L4461; SS L1639-1656) | trades flags read by TRM (SS L1687-1699) | order_reconciler_poll; main at start | A11's TRM receives the trade; the SL is to come from G5b in the same cycle (comment ORC L4458-4459) | FACT; INTERPRETATION in P7-S049 |
-  > | 11 | EOD square-off (`_fire`, eod L326-570; thread "eod_squareoff_poll", eod L308, started from main.py L4094-4100; also `fire_now` from the daily-loss callback, main.py L796-799): cancels SL/TGT rows of OPEN/PARTIAL MIS/CO trades (eod L407, L947-1025; SS L1135-1168, leg filter L1164) with a local CANCELLED write (eod L997); exits OPEN/PARTIAL MIS/CO trades with qty > 0 (eod L1027-1426; SS L1207-1250) by an order tagged "EOD_SQUAREOFF" (eod L1300-1308), tracked by the order monitor with leg EOD (eod L1312-1322) and recorded as an 'EOD' row (eod L1331-1349); runs the stale-order sweep (eod L442-444) | SL/TGT rows; trades selected by status | eod_squareoff_poll (or the daily-loss caller's thread) | DELIVERY is not touched (eod L23-24); EXITING trades are not selected; eod writes no OP fill-map entry (OP comment L403-404; grep of eod_squareoff.py for `_fill_map`: none) | FACT; INTERPRETATION in P7-S046 |
-  > | 12 | MIS auto-square-off (built main.py L3359-3379, started L3380; thread "mis_autosquareoff_poll", mis_autosquareoff.py L410-411): per symbol, cancels SL/TGT legs of OPEN/PARTIAL MIS trades (mis_autosquareoff.py L815, L825-839; SS L1170-1201) at the broker only, places the exit (L869), and on a failed cancel re-places the SL leg (`_restore_protection`, L917; place L1035) | SL/TGT rows (read) | mis_autosquareoff_poll | it writes no orders or trades row and tracks nothing (grep of mis_autosquareoff.py for `track(`, `insert_order`, `transaction()`, `order_monitor`: none); the cancelled legs' rows change when the order monitor reports the cancel | FACT |
-  > | 13 | Stale-order sweep (ORC L472-537; main.py L3886-3893 at start, eod L442-444 at EOD) | non-terminal orders rows of CLOSED, CLOSED_MANUAL, CANCELLED, FAILED trades -> CANCELLED (local only) | main; eod_squareoff_poll | runs before the fill-map rehydration at start (P7-S037) | FACT |
-  > | 14 | Closure classification: OM `close_trade` derives `closure_source` from the A11 exit reason (OM L105-109, L628) and validates it (OM L629-633); A12's CHECK1 writes its own (ORC L1340) | trades.closure_source | order-monitor (OP's close); order_reconciler_poll | OP passes no `closure_source` (OP L2370-2378), so the mapping decides (SL_HIT, TGT_HIT, EOD_SQUAREOFF) | FACT |
 
 ### 5.2 What the handoff means for the A11 side
 - P7-S045 FACT (no code cancels an emergency exit's EOD leg). Search: git grep (D-07) of `cancel_order(` and
@@ -752,25 +741,8 @@ files. Every row below is a pointer at the point of handoff; what A12 decides th
   | 13 | BEM, SBM, SEM, ST (not reached) | as P3, P4, P6 (map) | | | | FACT for non-reach (P7-S006) |
   (corrected at check: P7 CHECK A, P7-S054)
   Check (P7 CHECK A): CORRECTED — Table, 13 rows. Row 1 (price source): the TGT is not taken from the fill-map entry. It is recomputed from the event's `avg_fill_price`, the entry's SL and the entry's R:R (`calc_tgt_price` OP L2872-2879; `_resolve_fill_rr` OP L4153-4178 falls back to `self._rr_ratio` when no R:R is carried). The entry's own `tgt_price` is only logged as "theoretical_tgt" (OP L2880-2894). Correct: "event `avg_fill_price`; SL from the fill-map entry; TGT recomputed from both with the entry's R:R (OP L2872-2879)". Rows 2 to 13 are right. Re-proved: CG L114-124 (fresh LTP L120, straddle check L121), CG L236-262; FEE L151-156; OP L2314-2341; OP L4510-4528; OP L2679-2724 (sl_initial L2707, product L2708); SS L1687-1699; OP L3457-3459, L3522-3581; OP L3836-3838, L3886-3897; broker/position_helpers.py L48-68; OP L4036-4058 (`get_quote_raw`, L4051); LIM L252-268 (`get_quote`, L256); CGM L128, L174, L437-440, L692-712; SR L117, L158-159, L187, L288; STM L171-196 (read at L173).
-  Draft wording:
-  > - P7-S054 TABLE (per A11 decision: the store, memory or broker answer it reads; "event" means the order monitor's
-  > event payload, itself from the broker poll, A04's).
-  >
-  > | # | Decision (reached?) | Trade state from | Order state from | Position / quantity from | Price from | Label |
-  > |---|---|---|---|---|---|---|
+  Draft wording (rows 1):
   > | 1 | First protective placement, LIMIT_TRIPLE (reached) | fill-map entry, memory (OP L1810-1811, L1943-1944) | none read before placing | event `qty_filled` (OP L2830-2831) | event `avg_fill_price`; SL and TGT from the fill-map entry (OP L2872-2880); LIM's placeability gate reads a broker quote (LIM L256) | FACT |
-  > | 2 | GTT placement (reached for DELIVERY) | CG cache, memory (CG L123-124) | none | the quantity passed by FEE (FEE L152-155) | triggers passed by FEE from the fill entry; a fresh broker LTP (CG L120, L236-249) for the straddle check (CG L121, L250-257) | FACT |
-  > | 3 | Exit-fill close (reached) | trades row (OP L2314-2324) | fill-map entry (leg, protocol) | event `filled_qty` (OP L2341) | event `avg_fill_price` (OP L2340); entry price from the trades row (OP L2323) | FACT |
-  > | 4 | OCO cancel (reached) | none | orders rows of the trade (OP L4510-4528) | none | none | FACT |
-  > | 5 | TGT retry (reached) | trades row via `get_trade_for_tgt_retry` (OP L2679-2684) | orders rows: SL (OP L2690), TGT (OP L2698-2700) | `trades.qty_filled` (OP L2683) | `entry_actual_price`, `sl_initial`, `tgt_risk_reward_applied`, `tgt_initial` from the trades row (OP L2705-2723) | FACT |
-  > | 6 | TRM candidate choice (reached) | trades flags (SS L1687-1699) | none | none | none | FACT |
-  > | 7 | Exit retry (reached) | trades row re-read (OP L3522-3530) | SL row (OP L3536) | queued `qty_filled` (OP L3560) | the tick's `last_price` as trigger only (OP L3457); placement from queued fill price and fill-entry SL (OP L3561-3581) | FACT |
-  > | 8 | Emergency exit (reached) | none (P7-S023) | orders rows for the resting-leg cancel (OP L3836-3838) | broker net position via `determine_close_direction` (OP L3886-3897; broker/position_helpers.py L48, A04's) | broker LTP via `get_quote_raw` (OP L3901, L4036-4058) | FACT |
-  > | 9 | CGM reconcile (reached) | ACTIVE gtt_state rows (CGM L128) and trades rows | broker GTT list (CGM L438) | broker holdings and positions (CGM L439-440; map: P5-S049) | exit price: broker trades, then LTP, then entry price (CGM L693-712) | FACT |
-  > | 10 | CGM adoption (reached) | trades rows; gtt_state | broker GTT list (CGM L174) | none | the broker GTT's own fields (map: P5-S078) | FACT |
-  > | 11 | SR rows (reached) | trades row on PositionClosed (SR L187, L288) | event payload on OrderFilled (SR L117) | none | broker quote for market context (SR L158-159) | FACT |
-  > | 12 | STM trail (no new trade) | `smart_tgt_state` (STM L171-196) | broker CO order (modify) | stored qty | candles and `quote_fn` (map: P3 section 3) | FACT; unreached for new trades |
-  > | 13 | BEM, SBM, SEM, ST (not reached) | as P3, P4, P6 (map) | | | | FACT for non-reach (P7-S006) |
 
 ### 6.2 State updated by more than one path, from different sources
 - P7-S055 TABLE (divergent updates; each row: the state, its writers and their sources).
@@ -788,20 +760,12 @@ files. Every row below is a pointer at the point of handoff; what A12 decides th
   | 9 | Protective SL price | first placement and exit retry from the fill-map entry (OP L2875, L3580); TGT retry and G5b from `trades.sl_initial` (OP L2707; ORC L3186); CGM recreate from `gtt_state.sl_trigger` (CGM L635) | none needed while no trail runs | FACT; INTERPRETATION: on the committed wiring nothing moves a stop (STM holds no new trade, BEM not built, P7-S006), so these sources agree unless an earlier configuration's rows differ |
   (corrected at check: P7 CHECK A, P7-S055)
   Check (P7 CHECK A): CORRECTED — Table, 9 rows. Row 1: KS and the stuck-EXITING revert are writers of trades.status but not of a terminal status. KS writes only EXITING (KS L1535-1543, the only `UPDATE trades` in capital/kill_switch.py), and the revert writes OPEN (SS L1524-1528). The terminal writes on a live trade are exactly OM L643-661, SS L2432-2433 and SS L1813-1818. OP (OP L3823) and SEM (SEM L354, unreached) also write EXITING with no from-state predicate. Row 4: the writers omit A13's local CANCELLED write after the kill-switch cancel (KS L1649-1654, non-terminal predicate). Row 5: the writers omit A12's recovery-under-kill write of `qty_filled` (SS L1599-1608, in the method at SS L1583-1614). Row 6: the writers omit CGM's adoption insert, which creates an ACTIVE row (CGM L233-245; SS L2314-2338, default 'ACTIVE' L2327). Row 8: the writers omit A12's CHECK4 partial release of capital for the closed portion (ORC L2470; docstring L2358-2365). It is guarded by CHECK4's `qty_filled` CAS (ORC L2412-2418), not by the close CAS. Rows 2, 3, 7 and 9 are right: OP L2340-2366; CGM L692-712; SS L2459-2466; ORC L1298, L1392; OM L105-109, L628, L657; SS L1786-1792; scripts/backfill_closure_source_w8.py L246, L308; OM L737-752; ORC L1775-1777; eod L997-998; ORC L506-510; SEM L396-402; ORC L2412-2416; CG L203-217; CGM L555, L605, L631; scripts/t2_cnc_gtt_realtest.py L345; ORC L3447-3464; OP L2449-2458, L2328-2338; CGM L582-588; ORC L1366; OP L2875, L3580, L2707; ORC L3186; CGM L635.
-  Draft wording:
-  > - P7-S055 TABLE (divergent updates; each row: the state, its writers and their sources).
-  >
-  > | # | State | Writers and the source each acts on | Guard between them | Label |
-  > |---|---|---|---|---|
+  Draft wording (rows 1, 4, 5, 6, 8):
   > | 1 | trades.status terminal | OP close from an exit-leg fill event (OM L661); CGM from the broker GTT list and holdings (SS L2433); A12 CHECK1 from broker positions (SS L1818); A12 stuck-EXITING revert (SS L1528); KS (A13's) | CAS on each terminal write (P7-S022 b, c) | FACT |
-  > | 2 | trades exit price and P&L | OP from the fill event (OP L2340-2366); CGM from broker trades, LTP or entry price (CGM L693-712), written only under `exit_reason LIKE 'GTT%'` (SS L2464); A12 CHECK1 (ORC L1298, L1392) | only the CAS winner writes | FACT |
-  > | 3 | trades.closure_source | OM `close_trade` from the A11 exit reason (OM L105-109, L628, L657); A12's classifier verdict through `set_trade_closure_axes` (ORC L1340; SS L1786-1789, COALESCE); the A12 backfill script (scripts/backfill_closure_source_w8.py L246, L308); no writer on the GTT close (SS L2430-2435, L2459-2465 set no closure_source) | COALESCE on A12's write only | FACT; INTERPRETATION: a GTT-closed trade keeps closure_source NULL unless the backfill script sets it |
   > | 4 | orders.status of an exit leg | OM from each OrderStatusChanged, no status predicate (OM L737-752); A12 local CANCELLED after a broker cancel: ORC L1775-1777 (non-terminal predicate), eod L997-998 (no predicate); the sweep with no broker read (ORC L506-510, non-terminal predicate); SEM L396-402 (no predicate; unreached) | none between OM and the others | FACT; INTERPRETATION: a row written CANCELLED locally is overwritten by a later monitor report for the same broker id, and eod's write can overwrite any status |
   > | 5 | trades.qty_filled | A10's entry fill; A12 CHECK4 from broker positions (ORC L2412-2416); A12 recovery adoption (SS L1534-1581) | CHECK4's CAS on the old value (ORC L2414-2416) | FACT; A11 reads it in the TGT retry (OP L2683) and G5b reads it (ORC L3187) |
   > | 6 | gtt_state status | CG at placement (CG L203-217); CGM from the broker list (CGM L555, L605, L631); A19 script L345 (scripts/t2_cnc_gtt_realtest.py, on its own database per its text L487) | none (map: P5-S090) | FACT |
-  > | 7 | OP fill map vs orders table | puts and pops in memory (P7-S019); rows in SQLite; rebuilt from rows at start (FH-37, cited only); read by A12's G5b fallback (ORC L3447-3464) | the lock for memory only | FACT |
   > | 8 | Capital release for one trade | OP (OP L2449-2458, intent from the protocol, OP L2328-2338); CGM (CGM L582-588, intent DELIVERY); A12 CHECK1 (ORC L1366) | the close CAS decides which runs (P7-S022) | FACT; the ledger is A09's |
-  > | 9 | Protective SL price | first placement and exit retry from the fill-map entry (OP L2875, L3580); TGT retry and G5b from `trades.sl_initial` (OP L2707; ORC L3186); CGM recreate from `gtt_state.sl_trigger` (CGM L635) | none needed while no trail runs | FACT; INTERPRETATION: on the committed wiring nothing moves a stop (STM holds no new trade, BEM not built, P7-S006), so these sources agree unless an earlier configuration's rows differ |
 
 - P7-S056 INTERPRETATION (a DELIVERY trade closed by an OP exit leg). A DELIVERY trade reaches OP's exit-fill handler
   only through a leg in the fill map: the emergency exit's EOD leg (put at OP L3976-3984 with the entry's
@@ -925,36 +889,8 @@ section 10 as corrected, P5 section 9 with P5-M01, P6 section 8).
   | 25 | strategy `smart_tgt_enabled`, `smart_tgt_trail_trigger_pct`, `smart_tgt_trail_step_pct` | no reader outside the schema (map: P3-S095) | strategies/schema.py L99-101, L236-242 | n/a | n/a | 13 true, 3 false; 0.005, 0.003 | n/a | FACT |
   (corrected at check: P7 CHECK A, P7-S064)
   Check (P7 CHECK A): CORRECTED — Table, 25 rows. Row 4 (exclusive claim): "its other readers are A01's and A09's (main.py L2695-2698, L3458-3464)" omits two readers. main.py L2406 passes `delivery_enabled` to the broker adapter as the master delivery lock, A04's; its comment (main.py L2405) says it "refuses real CNC orders/GTTs when false". main.py L3190-3215 reads it for the boot alert. CG L76 stores it and nothing in orders/cnc_gtt.py reads `_delivery_enabled` again, as written. Rows 1-3 and 5-25 are right. Re-proved: main.py L3021, L3029-3031, L3084, L3150-3153, L3829-3830, L2979, L2986-2987, L3426-3427, L2945, L2954-2956, L3097, L2349, L3072; CG L74-76, L117-118; SEM L125-134, L287, L438, L526-528; CL L346, L350-351, L357-380, L1008, L1035, L1061-1066, L1139-1150, L1588-1607, L1687-1701, L1937-1961, L2027-2029, L2037; PM L124, L145-152, L205-212, L244-251; OP L571, L593, L624, L887, L1590-1606, L1746-1750, L2178, L2190-2192, L2204-2208 (STM registration only for CO_PLUS_TGT), L2230-2231, L2720-2721, L2757, L2877-2878, L3570-3571, L3664, L3905, L3964, L4153-4178; TRM L61-64, L78-81, L244-246; STM L97-98, L107, L110, L274-275, L505-527; ST L129-131; SR L76-80, L104-109; ops_dashboard/backend/services/capacity.py L127, L304; ORC L335, L663, L1524; strategies/schema.py L95, L99-101, L105-108, L229-242; BEM L18-19, L52-54, L248; SYS L155, L157-162, L204-206, L469, L474, L487-490, L504-506, L634-639, L642-646, L712-718. The 16 files in config/strategies/ all carry `tgt_risk_reward: 1.5`. `smart_tgt_enabled` is true in 13 and false in the three positional files. Trail values are 0.005 and 0.003 in all 16. None sets a `trailing_sl_*` field. `smart_tgt_enabled` and the two trail fields have no non-test reader outside strategies/schema.py (one docstring mention, CG L11).
-  Draft wording:
-  > - P7-S064 TABLE (one row per key that reaches A11 code; "unit" is how the consumer applies the value).
-  >
-  > | # | Key | A11 reader (file:line) | Loader default / validator | Consumer default, floor or cast | Unit at the consumer | Committed | Reached | Label |
-  > |---|---|---|---|---|---|---|---|---|
-  > | 1 | capital.sl_limit_offset_pct | main.py L3021 -> LIM (SL legs of the first placement and the exit retry); main.py L3030 -> CG `_gtt_tgt_off` (CG L75, used L118); main.py L3829-3830 -> SEM (`getattr(..., 0.005)`, SEM L125) | 0.005 (CL L346); 0 <= v < 0.10 (CL L357-363) | CG `float()` (CG L75); SEM `float()` (SEM L125); PM raises on v < 0 (PM L205-206, L246-247) | fraction: `trigger * (1 ± v)` (PM L209-212, L249-251) | 0.005 (SYS L204) | yes (SEM row no) | FACT |
-  > | 2 | capital.gtt_sl_limit_offset_pct | main.py L3029 -> CG `_gtt_sl_off` (CG L74, used L117) | 0.03 (CL L350); 0 < v < 0.20 (CL L365-372) | `float()` (CG L74) | fraction (PM L249-251) | 0.03 (SYS L205) | yes (DELIVERY) | FACT |
-  > | 3 | capital.emergency_exit_buffer_pct | main.py L3084 -> OP L624 -> OP L3905 | 0.01 (CL L351); 0 <= v < 0.10 (CL L374-380) | OP parameter default 0.01 (OP L593; PM L124); PM raises on v < 0 (PM L147-148) | fraction: `ltp * (1 ± v)` (PM L150-152) | 0.01 (SYS L206) | yes | FACT; SEM and SBM use the constant 0.01 instead (SEM L438; map: P4-S166, P3-S096) |
+  Draft wording (rows 4):
   > | 4 | delivery_enabled | main.py L3031 -> CG L76 (stored, never read in CG; map: P5-S003) | False (CL L2037) | `bool()` (CG L76) | flag | true (SYS L155) | n/a | FACT; its other readers are A01's and A09's (main.py L2695-2698, L3458-3464; map: P5-M01) |
-  > | 5 | tgt_retry.enabled | main.py L3153 -> TRM L81 | True (CL L1937) | `bool()` (TRM L81); TRM default True (TRM L64) | flag | true (SYS L487) | yes | FACT |
-  > | 6 | tgt_retry.poll_interval_sec | main.py L3150 -> TRM L78 | 30 (CL L1938); >= 1 (CL L1942-1947) | `max(1, int(v))` (TRM L78); TRM default 30 (TRM L61) | seconds | 30 (SYS L488) | yes | FACT |
-  > | 7 | tgt_retry.max_attempts | main.py L3151 -> TRM L79 | 5 (CL L1939); >= 1 (CL L1949-1954) | `max(1, int(v))` (TRM L79); default 5 (TRM L62) | count | 5 (SYS L489) | yes | FACT |
-  > | 8 | tgt_retry.backoff_base_sec | main.py L3152 -> TRM L80 | 30 (CL L1940); >= 1 (CL L1956-1961) | `max(1, int(v))` (TRM L80); default 30 (TRM L63) | seconds, `base * 2**count` (TRM L244-246) | 30 (SYS L490) | yes | FACT |
-  > | 9 | smart_tgt.enabled | OP L1746-1750 (`getattr(..., "enabled", False)`, ORDER PLACED alert text only); A15's display (ops_dashboard/backend/services/capacity.py L127, L304); STM gets the literal `enabled=True` (main.py L2979) | required (CL L1687) | getattr fallback False (OP L1749) | flag | true (SYS L642) | alert text only | FACT (map: P1-M03, P3-S097) |
-  > | 10 | smart_tgt.trigger_pct | OP L2230 (registration argument) | required (CL L1688); 0 < v < 1 (CL L1693-1701) | `float()` (STM L274) | fraction: `distance_pct = abs(best - entry) / entry` compared with it; new SL `entry * (1 ± trigger + n*step)` (STM L507-526) | 0.005 (SYS L643) | no (P7-S006 row 12) | FACT |
-  > | 11 | smart_tgt.step_pct | OP L2231 | required (CL L1689); 0 < v < 1 | `float()` (STM L275); `step_pct <= 0` returns no trail (STM L515) | fraction (STM L518-526) | 0.003 (SYS L644) | no | FACT |
-  > | 12 | smart_tgt.volume_dependent_trails | main.py L2986 -> STM L110 | required (CL L1690) | STM default False (STM L97) | flag | false (SYS L645) | constructed; no trade | FACT |
-  > | 13 | smart_tgt.max_modify_failures | main.py L2987 -> STM L107 | 3 (CL L1691), no validator | `max(1, v)` (STM L107); default 3 (STM L98) | count | 3 (SYS L646) | constructed; no trade | FACT |
-  > | 14 | structure_exit.structure_exit_enabled | main.py L3426-3427 (`getattr(..., False)`); SEM L127-129 | False (CL L1588) | `bool(getattr(..., False))` | flag | false (SYS L634) | no | FACT |
-  > | 15 | structure_exit.sl_buffer_pct | SEM L131 | 0.2 (CL L1589), no validator | `float(getattr(..., 0.2))` | percent: `band * (1 ± v / 100.0)` (SEM L526-528) | 0.2 (SYS L635) | no | FACT (map: P4-S161) |
-  > | 16 | structure_exit.break_buffer_pct | SEM L132 | 0.0 (CL L1590), no validator | `float(getattr(..., 0.0))` | percent: `v / 100.0` (SEM L287) | 0.0 (SYS L636) | no | FACT |
-  > | 17 | structure_exit.require_strong_close, break_strong_close_frac, min_zone_confidence | SEM L133, L134, L130 | True; 0.6 with 0 <= v <= 1; "HIGH" in {HIGH, MEDIUM, LOW} (CL L1591-1607) | `bool()`, `float()`, `str().upper()` with the same fallbacks | flag; fraction of the candle range; label | true, 0.6, HIGH (SYS L637-639) | no | FACT (map: P4-S163 to P4-S165) |
-  > | 18 | shadow_tracker.enabled, max_innings, alert_per_inning | main.py L2945, L2954-2956 -> ST | required; max_innings 1 <= v <= 5 (CL L1139-1150) | ST defaults True, 3, True (ST L129-131) used by no non-test caller | flag; count; flag | false, 3, true (SYS L504-506) | constructed; dormant | FACT (map: P6-S106 to P6-S108) |
-  > | 19 | slippage_bands | main.py L3097 -> SR (`list(price_bands or [])`, SR L104, L109) | six labels (CL L2027-2029), no validator | `[]` when None, giving a NULL band (SR L79-80) | price-band labels, not a percentage | six labels (SYS L712-718) | yes | FACT (map: P6-S109) |
-  > | 20 | product_map.zerodha | ProductResolver (main.py L2349) at OP L2757, L3664, L3964 | as loaded | resolver raises for an empty code (broker/product_resolver.py L12-13) | product codes | MIS, CNC, CO, "" (SYS L157-162) | yes | FACT (map: P2-S184 (i)) |
-  > | 21 | order_reconciler.poll_interval_sec | ORC L663 (A12's loop that runs CGM; cadence every 60 cycles, ORC L335) | required (CL L1008) | none in A11 | seconds | 15 (SYS L469) | yes | FACT; A12's reader |
-  > | 22 | order_reconciler.stuck_exiting_timeout_minutes | ORC L1524 (A12's; `int(getattr(..., 30) or 30)`) | 30; >= 1 (CL L1035, L1061-1066) | `or 30` | minutes | 30 (SYS L474) | yes | FACT; A12's reader, ends an A11 EXITING state (P7-S044 row 4) |
-  > | 23 | strategy `tgt_risk_reward` (A07's field; strategies/schema.py L95, L229-234) | via `place()` into the ENTRY fill-map entry (OP L887, L1590-1606), then `_resolve_fill_rr` at the first placement (OP L2877-2878) and the exit retry (OP L3570-3571); the TGT retry reads `trades.tgt_risk_reward_applied` (OP L2720-2721) | default 2.0, v > 0 | OP `rr_ratio` fallback 2.0 (OP L571; OP L4153-4178) | ratio | 1.5 in 16 of 16 strategy files (map: P1-M04) | yes | FACT |
-  > | 24 | strategy `trailing_sl_*` (four fields) | OP L2178, L2190-2192 (BEM gate) | strategies/schema.py L105-108, no validator | `float()` (OP L2190-2192) | percent of the target distance (BEM L18-19, L52-54, L248) | set by no committed file (map: P3-S095) | no | FACT |
-  > | 25 | strategy `smart_tgt_enabled`, `smart_tgt_trail_trigger_pct`, `smart_tgt_trail_step_pct` | no reader outside the schema (map: P3-S095) | strategies/schema.py L99-101, L236-242 | n/a | n/a | 13 true, 3 false; 0.005, 0.003 | n/a | FACT |
 
 ### 7.2 L1-012 and L1-013
 - P7-S065 FACT (L1-012: consumer-side floors, casts and fallbacks in A11 code). (a) TRM floors all three numbers with
@@ -1025,21 +961,9 @@ section 10 as corrected, P5 section 9 with P5-M01, P6 section 8).
   | 10 | A12's "eod_squareoff_poll" (eod L308) and "mis_autosquareoff_poll" (mis_autosquareoff.py L410-411); A13's flatten worker | A12 and A13 actions on A11 rows and broker legs (P7-S044 rows 11, 12; P7-S024 row 8) | none of A11's | yes | FACT (pointers) |
   (corrected at check: P7 CHECK A, P7-S072)
   Check (P7 CHECK A): CORRECTED — Table, 10 rows. Row 1: the A11 work on "order-monitor" omits OM's synchronous OrderStatusChanged handler (OM L144, L148-171), which writes the orders row before OP's handler runs. The locks omit CG's `_lock` (CG L123-124, L140-141), taken on the GTT route of the first placement. STM's `unregister_trade` lock is taken only on the CO_PLUS_TGT branch (OP L2489-2492, L2508-2509), so it is not reached. Row 7: the A11 locks taken on "order_reconciler_poll" omit OP's `_fill_map_lock` (G5b's fallback read, ORC L3449-3457) and OP's `_timeout_recovery_lock` (OP L762, L770, through ORC L4179, L4261). Rows 2-6 and 8-10 are right: MON L508-511; OP L693-700, L1767-1788, L1914, L3386, L3408, L3431-3489, L3541, L3622, L3643; LF L142-147, L648-653, L378-414; main.py L2964-2971, L2992-2994; data/candle_store.py L113-117; STM L123, L142-147, L150-151; TRM L98, L108-112, L262-267, L313; ORC L337, L446-451, L640, L669-707; CGM L105; CG L85; EV L290-296; SR L113-114; main.py L1599, L3039, L3880, L3890-3893, L3961, L3976, L3977.
-  Draft wording:
-  > - P7-S072 TABLE (threads that run A11 code in a Live process; "reached" per P7-S006).
-  >
-  > | # | Thread (name, where created) | A11 work on it | Locks taken (A11's) | Reached | Label |
-  > |---|---|---|---|---|---|
+  Draft wording (rows 1, 7):
   > | 1 | "order-monitor" (MON L508-511; A04's) | OrderFilled -> OP `_on_order_filled` (OP L693, L1767-1786): first placement (GTT route included) and `_handle_exit_fill` (close, OCO cancel, capital release, PositionClosed publication); OrderPartiallyTerminated (OP L697, L1788) and OrderStatusChanged (OP L700, L1914) routes; PositionClosed's synchronous subscribers (ST L194) | `_fill_map_lock` around each get, put and pop (OP L647); `_pending_exit_retry_lock` when queuing a retry (OP L3386) | yes | FACT (map: P1-S126, P4 section 11) |
-  > | 2 | "live-feed-consumer" (LF L142-147; "live-feed-consumer-restarted", LF L648-653; A05's) | OP `_on_ltp_tick_for_retry` and `_retry_limit_triple_exits` (OP L3408, L3431-3489), the TGT-only call from it (OP L3541) and an emergency exit on its failure (OP L3622, L3643); `_tick_dispatcher` -> ST `on_tick` (main.py L2964-2971; ST dormant) | `_pending_exit_retry_lock` (OP L3444-3486), `_fill_map_lock` | yes (when a retry is queued) | FACT (map: P2-S094, P5 check item 3) |
-  > | 3 | KiteTicker callback thread (LF L378-414; A05's) | STM `on_reconnect` through the lambda (main.py L2992-2994) | STM `_lock` (STM L123) | constructed; no registered trade | FACT (map: P3-S098) |
-  > | 4 | "candle-store-timer" (data/candle_store.py L113-116; A05's) | STM `_on_candle_close` (STM L150-151); SEM, BEM would run here (not built) | STM `_lock`, `_pending_lock` (STM L123, L142) | constructed; no registered trade | FACT |
-  > | 5 | "smart-tgt-modify" executor, 2 workers (STM L144-147) | STM `_drain_modify` -> `_modify_co_sl` | STM `_pending_lock` | no trade | FACT |
-  > | 6 | "tgt-retry-manager" (TRM L108-112, daemon) | `run_once` -> OP `retry_tgt_for_trade` (TRM L313) | `_cycle_lock` non-blocking (TRM L98, L262-267); OP `_fill_map_lock` inside the retry | yes | FACT |
   > | 7 | "order_reconciler_poll" (ORC L446-451, daemon; A12's) | CGM `adopt_orphan_gtts` and `reconcile(in_hours=True)` (ORC L691-707, L669-689), CG `place_for_fill` from CGM's recreate; A12's actions on A11 state (P7-S044) | CGM `_lock` (CGM L105) for the pre-open queue; CG `_lock` (CG L85) for the cache; ORC's non-blocking `_lock` (ORC L337, L640) covers `reconcile_once` only | yes | FACT (map: P5-S105, P5-S106 as corrected) |
-  > | 8 | "ev_OrderFilled" and "ev_PositionClosed" executors, one worker each (EV L290-296; SR's async subscriptions SR L113-114) | SR `_on_order_filled`, `_on_position_closed` | none (A03's transaction only) | yes | FACT (map: P6 section 9) |
-  > | 9 | main | start-up: CG hydration (main.py L3039), the synchronous `reconcile_once` with the adoption prepass (main.py L3880), the sweep (L3886-3893), ORC `start()` with CGM's start pass (L3961; ORC L428-442), STM `start()` recovery (L3976), TRM `start()` (L3977); shutdown: `_shutdown` (main.py L1599) including route (c) through MON `cancel_all_entry_orders` (P7-S027) | as the code called | yes | FACT |
-  > | 10 | A12's "eod_squareoff_poll" (eod L308) and "mis_autosquareoff_poll" (mis_autosquareoff.py L410-411); A13's flatten worker | A12 and A13 actions on A11 rows and broker legs (P7-S044 rows 11, 12; P7-S024 row 8) | none of A11's | yes | FACT (pointers) |
 
 ### 8.2 Callbacks, schedulers and dispatch mode
 - P7-S073 FACT (dispatch mode). EventBus runs synchronous subscribers on the publisher's thread in registration order
@@ -1273,26 +1197,10 @@ L773-839, called at main.py L3955); A12's start-up steps are pointers.
   | 14 | A12's reconcile cycle (pointer) | `reconcile_once` | ORC L652-654 (main at start-up; order_reconciler_poll) | the rest of that cycle | FACT (pointer) |
   (corrected at check: P7 CHECK A, P7-S091)
   Check (P7 CHECK A): CORRECTED — Table, 14 rows. Row 4 ("Lost on the way"): the protective legs are not always simply lost. LIM catches only BrokerError around the TGT placement (LIM L465-490). If the SL was placed (LIM L381-414) and the TGT placement then raises anything else, the exception reaches OP L2909 with the SL live at the broker. Examples: RateLimitAbortedError, core/exceptions.py L284, from the acquire at ZA L622 outside the adapter's try; or the adapter's ValueError for a non-positive LIMIT price (P2-M04). OP then runs the emergency exit and the hard kill. The live SL has no orders row (OP writes rows only after LIM returns, OP L3024-3025) and no fill-map entry, so the emergency exit's resting-exit cancel, which reads orders rows only (OP L3835-3840), does not cancel it. This is P2-M04's path on the first placement (P7-M01). Row 7: line fix, `int(qty)` in `_gather` is at CGM L458, not L457 (also L482). Row 1: "the STM unregister" is not lost on a reached path, since it runs only on the CO_PLUS_TGT branch (OP L2489-2492, L2508-2509). Rows 2, 3, 5, 6 and 8-14 are right. Re-proved: OP L2295-2299, L2314, L2323, L2340-2341; EV L325-345; MON L992-994, L999-1012, L1020, L1037-1051, L623-630, L1334-1349, L553-584; OP L2346-2360, L2369-2392, L2433-2444, L2448-2468 (comment L2468), L2472-2486, L2508-2526; OM L148-171; OP L1939-1959; OP L2909-2945; OP L3904, L3926-3947, L3963-3996 (`_tick_for` and `_fetch_ltp` have their own tries, OP L4026-4034, L4050-4064); OP L3523, L3536, L3541, L3574-3586, L3485, L3488-3489; LF L602-618; CGM L144-150, L193, L255-282 (try L267-275), L736-740; ORC L436-439, L686-689, L705-707; TRM L129-138, L292-322; EV L319, L354-365; OP L2472-2486, CGM L597-603, ORC L1406-1417, eod L513-527; data/candle_store.py L364-368; STM L460-478; main.py L2187-2190, L4285-4293; ORC L652-654.
-  Draft wording:
-  > - P7-S091 TABLE (each place where an exception leaves an A11 step, the handler that finally catches it, the thread, and
-  > what is lost on the way; "reached" as in P7-S006).
-  >
-  > | # | Raised at (reached?) | Route | Final handler (thread) | Lost on the way | Label |
-  > |---|---|---|---|---|---|
+  Draft wording (rows 1, 4, 7):
   > | 1 | Exit-fill handler, steps outside its tries: `_LEG_TO_EXIT_REASON[...]` (OP L2299), `get_trade` (OP L2314), the casts at OP L2323 and L2340-2341 (reached for every exit-leg fill) | OP `_on_order_filled` (OP L1767-1786) is a synchronous subscriber; EV logs and collects the error (EV L325-336) and raises EventDispatchError (EV L338-345); MON's `_handle_complete` publishes OrderFilled outside a try (MON L999-1012) | MON poll loop's per-order except, "order_monitor.process_order_failed" (MON L623-630) (order-monitor) | the fill-map entry, already popped (OP L2295-2296); the close, the capital release, PositionClosed and the STM unregister; MON's `untrack` (MON L1020) is skipped, and later polls return at MON L993-994 because the transition to COMPLETE already happened (MON L992), so the fill is not delivered again | FACT (map: P4-M01, P4-S080) |
-  > | 2 | Exit-fill handler, guarded steps: cost (OP L2346-2360), `close_trade` (OP L2369-2392), OCO sibling cancel (OP L2433-2444), `release_used` (OP L2448-2468), PositionClosed (OP L2472-2486), STM and BEM unregister (OP L2508-2526) | the step's own try | OP itself (order-monitor): each step logs and continues, except `close_trade`: a ValueError returns at OP L2385 ("order_placer.exit_fill_already_closed"), any other exception returns at OP L2392 ("order_placer.close_trade_failed", CRITICAL) | cost failure: charges 0.0 (OP L2360); close failure: no sibling cancel, release or PositionClosed, and the fill-map entry is gone; release failure: capital stays used (the comment at OP L2468 names the reconciler's capital-drift check as the backstop) | FACT |
-  > | 3 | OrderStatusChanged subscribers: OM `_on_order_status_changed` (OM L148-171), OP `_on_order_status_changed` (OP L1914-2088, A10's) (reached on every MON transition) | OM catches its own (OM L154-171); an OP raise goes through EV (L338-345) | MON `_safe_transition`'s except, "order_monitor.status_changed_publish_failed", ERROR (MON L1343-1349) (order-monitor; main during `cancel_all_entry_orders` at shutdown, MON L553-584) | OM: that event's orders-row status write; OP, for an exit leg: only the pop and log at OP L1944-1959 | FACT (map: P1-M02) |
   > | 4 | First protective placement: anything FEE, LIM or CG raises (reached for every entry fill) | `_place_limit_triple_exits`' `except Exception` (OP L2909) | OP itself: an LTP-validation error goes to the exit-retry queue (OP L2911-2919); every other exception logs CRITICAL, runs the emergency exit and fires the hard kill (OP L2921-2945); nothing is re-raised (order-monitor; main for route (c) at shutdown) | the protective legs; the emergency exit and the kill (A13's kill switch) replace them | FACT |
-  > | 5 | Emergency exit's price step: `marketable_limit_price` (OP L3904) lies before the exit's two tries (place OP L3926-3947; insert OP L3963-3996) (reached only through row 4 and the exit retry's failure branches, OP L3622, L3643) | leaves `_emergency_market_exit`; from row 4 it leaves the except block, so the hard kill at OP L2944 is not fired; from the exit retry it reaches row 6's handler | for row 4: the handler of the event that called the placement: MON L623-630 for OrderFilled and OrderPartiallyTerminated (MON L999-1012, L1037-1051), MON L1343-1349 for OrderStatusChanged (order-monitor; main at shutdown) | the emergency exit and the hard kill for that trade | FACT for the structure; INTERPRETATION for what can raise there (P7-S101 row 3) |
-  > | 6 | Exit retry: the store reads at OP L3523 and L3536 and the TGT-only call at OP L3541 lie outside a try (its placement is inside one, OP L3574-3586) (reached after an LTP-validation error) | `_retry_limit_triple_exits` called from `_on_ltp_tick_for_retry` (OP L3488-3489), a feed callback (OP L3408) | LF's per-callback except, CRITICAL (LF L605-618) (live-feed-consumer) | the entry being retried and every later entry collected in the same batch: each was deleted from the queue at OP L3485 before the loop at OP L3488-3489 | FACT (map: P2-M01) |
   > | 7 | CGM payload-shape reads: `cond.get` and `len(...)` at CGM L262-265 (before the try at CGM L267-275; called at CGM L193), `(bg.get("condition") or {}).get` at CGM L738, `int(qty)` at CGM L457; `_handle_row` per row with no per-row try (CGM L144-147) (reached: CGM wired) | `adopt_orphan_gtts`, `reconcile` | ORC's excepts at L705-707 (prepass inside `reconcile_once`), L686-689 (in-hours) and L436-439 (start), each ERROR (order_reconciler_poll; main at start-up, main.py L3880 and L3961) | the rest of that pass: the later broker GTTs or gtt_state rows and the orphan sweep (CGM L150) | FACT (map: P5-M03); INTERPRETATION that the next pass repeats the work |
-  > | 8 | TRM cycle: the casts and `_is_due` (TRM L304-306) and `_apply_outcome` (TRM L322) lie outside the per-trade try (TRM L309-320), which turns a placer raise into "failed" (reached) | `run_once` | `_loop`'s except: `_record_cycle_failure` logs ERROR and, past the threshold, a throttled CRITICAL alert (TRM L129-138, L164-181) (tgt-retry-manager) | the later candidates of that cycle, until the next interval (TRM L138) | FACT |
-  > | 9 | SR handlers (reached) | EV async dispatch (EV L319) | `_run_async_handler` logs ERROR (EV L354-365) (EV executor threads "ev_OrderFilled", "ev_PositionClosed", EV L290-296) | that event's slippage row; no retry | FACT |
-  > | 10 | ST handlers (dormant) | synchronous subscribers of PositionClosed and EodSquareoffComplete (ST L194-195) | each publisher wraps its publish: OP L2472-2486, CGM L597-603, ORC L1406-1421 (A12's), eod L513-527 (A12's) (publisher's thread) | nothing at the committed configuration (ST returns while disabled, P7-S006 row 17) | FACT |
-  > | 11 | STM (reached only for recovered rows) | candle callback; modify worker | the candle store's per-callback except (data/candle_store.py L364-367) (candle-store-timer); `_drain_modify`'s except (STM L469-478) (STM executor) | that candle's evaluation; that modify | FACT |
-  > | 12 | Start-up: `smart_tgt.start()`, `tgt_retry_manager.start()` (main.py L3976-3977) | `main()`'s try/finally (main.py L2187-2190) | `__main__` (main.py L4285-4293) (main) | `_shutdown` is not run (P7-S083, P7-S084) | FACT |
-  > | 13 | Shutdown steps (P7-S085) | each step's own try | `_shutdown` (main.py L1599-1831) (main) | that step only | FACT |
-  > | 14 | A12's reconcile cycle (pointer) | `reconcile_once` | ORC L652-654 (main at start-up; order_reconciler_poll) | the rest of that cycle | FACT (pointer) |
 
 - P7-S092 INTERPRETATION (rate-limit errors on the first placement and the exit retry). The rate limiter raises
   BrokerRateLimitError for a request above the bucket's capacity (an immediate refusal, broker/rate_limiter.py L190-191)
@@ -1330,6 +1238,78 @@ L773-839, called at main.py L3955); A12's start-up steps are pointers.
   TRM's crash alert through its notifier (TRM L194-204, L385-394).
   Whether anything outside the process watches the log files is UNKNOWN / NOT ESTABLISHED (A15's and ops', pointer).
   Check (P7 CHECK A): CONFIRMED — core/logger.py L436-452; git grep (D-07) of `logging.Handler)` and `addHandler(` in non-test *.py: core/logger.py L452 and scripts/alert_watcher.py L479 only. TRM L194-204, L385-394.
+- P7-M01 [FACT; INTERPRETATION; occurrence UNKNOWN / NOT ESTABLISHED] (first placement; LIM's leg handling is A10's, the
+  adapter and the limiter are A04's, the hard kill A13's). Where it fits: P7-S091 row 4, P7-S092 and P7-S118 point 5.
+  **The path.** On the first LIMIT_TRIPLE placement (OP L2896-2908), LIM places the SL (LIM L381-391). LIM catches only
+  BrokerError around the TGT placement (LIM L465-490). An exception of any other class from the TGT leg therefore leaves
+  LIM with the SL live at the broker and reaches OP's generic except at L2909. Two such exceptions are possible:
+  - RateLimitAbortedError, a TradingSystemError and not a BrokerError (core/exceptions.py L284). It comes from the
+    acquire, which sits outside the adapter's try (ZA L622, L638), when `_shutdown_event` (shared with the limiter,
+    main.py L2348) is set while the TGT leg waits for a token (broker/rate_limiter.py L236-244).
+  - The adapter's ValueError for a LIMIT price of 0 or less (ZA L2106-2109, called at ZA L560-562). The TGT is computed
+    with no test (OP L2872-2879; PM L113-116), and LIM's band gate turns such a price into SL-only only when circuit data
+    exists (LIM L319-323, L452-463; PM L335-339).
+
+  Neither is an LTP-validation error (OP L3341-3359). So OP logs CRITICAL, runs `_emergency_market_exit` and fires the
+  hard kill (OP L2921-2945). The live SL has no orders row, because rows are written only after LIM returns (OP L2999,
+  L3025), and it has no fill-map entry. As a result:
+  - the emergency exit's resting-exit cancel reads orders rows only (OP L3831-3840) and misses it;
+  - the kill switch's pre-flatten cancel reads orders rows only (KS L1599-1611) and misses it too;
+  - the closing order is then attempted (OP L3926-3947).
+
+  INTERPRETATION: if that SL later triggers after the flatten, it opens a position for which the process has no trade.
+  Whether any A12 check finds a broker order with no local row is A12's and is not established here. The draft has the
+  non-LTP route (P7-S091 row 4) but not this live, unrecorded SL. P2-M04 records the same path on the exit retry.
+  **KNOWN DEFECT rule** (A01 AUDIT 1.6, applied to the resting-exit cancel):
+  - (a) holds: OP L3831-3833 and KS L1599-1601 are the mechanism for resting legs before an emergency flatten;
+  - (b) holds: an SL with no orders row is never selected;
+  - (c) is not established: the case needs a shutdown abort between the legs, with the bucket empty, or a TGT of 0 or
+    less with no band; reachability is UNKNOWN (P7-S092);
+  - (d) fails: both docstrings call the cancel best-effort (OP L3833; KS L1601), so not every intent source is
+    contradicted. This is the P2 check's precedent for P2-M04.
+
+  Result: no KNOWN DEFECT; label FACT plus INTERPRETATION.
+  (added at check: P7 CHECK section B)
+  (corrected at E4: Round 8 record, section 5, P-3)
+  Resolution (Round 8 record, section 3, P7-M01; section 5, P-3): ADOPTED, with precision P-3: "The closing order is
+  then placed (OP L3926-3947)" becomes "is then attempted". In the shutdown-abort case the emergency exit's own order
+  goes through the same limiter. If that is aborted too, OP L3938 catches it and returns False (OP L3947). The hard
+  kill fires either way (OP L2944). KNOWN DEFECT test as the check gives it: (a) holds, (b) holds, (c) not
+  established, (d) fails (both cancels are documented as best-effort, OP L3833, KS L1601; P2-M04 precedent). No KNOWN
+  DEFECT. Labels: FACT for the code; INTERPRETATION for the outcome; occurrence UNKNOWN / NOT ESTABLISHED.
+  Check wording (changed line):
+  > - the closing order is then placed (OP L3926-3947).
+
+- P7-M02 [FACT; INTERPRETATION for the TypeError; occurrence UNKNOWN / NOT ESTABLISHED] (exit retry; A10's code,
+  cross-part failure route). Where it fits: P7-S091 row 6 and P7-S118. P7 does not carry the exit retry's SL-only
+  outcome.
+  **The path.** LIM returns `_partial_sl_only()` (tgt_broker_order_id None, tgt_price None; LIM L433-446) when:
+  - the TGT is unplaceable (L463);
+  - the TGT leg raises a BrokerError (L490);
+  - the TGT broker id is empty.
+
+  FEE passes the result on unchanged (FEE L205-211). The exit retry tests only `is_gtt` (OP L3650-3654); it has no
+  SL-only branch like the first placement's (OP L2955-2975). It builds a TGT OrderInsertSpec with broker_order_id None
+  and price None (OP L3678-3687). `insert_orders_atomic` evaluates `spec.price if spec.price > 0` (OM L387), and
+  `None > 0` raises TypeError (Python semantics, INTERPRETATION). The except at OP L3692-3703 then:
+  - cancels the live SL, with the None TGT id passed along (OP L3698-3701);
+  - fires the hard kill (OP L3702).
+
+  So a position the first placement would keep protected by its SL, flagged for the TGT retry, is unprotected and the
+  whole book is hard-killed. This is the P2 check's D1 (P2-S113 to P2-S115); the synthesis's failure-route table
+  (P7-S091 row 6, which names only the batch loss) and its AUDIT points (P7-S118) leave it out.
+  **KNOWN DEFECT rule:**
+  - (a) fails: the exit retry has no SL-only mechanism; a requirement the code does not implement fails (a), as in the
+    A01 C10e precedent;
+  - (b) holds by Python semantics;
+  - (c) is conditional: an exit retry is queued only after an LTP-validation error, and it must then meet a TGT
+    BrokerError or an unplaceable TGT.
+
+  Result: no KNOWN DEFECT.
+  (added at check: P7 CHECK section B)
+  Resolution (Round 8 record, section 3, P7-M02): ADOPTED. This is the P2 check's D1 (P2-S113 to P2-S115), which P7's
+  failure-route table (P7-S091 row 6) and AUDIT points (P7-S118) leave out. (a) fails (no mechanism; A01 C10e
+  precedent). No KNOWN DEFECT.
 
 ### 10.2 Backstops for the losses
 - P7-S094 INTERPRETATION (what repairs each loss, as the code stands). Row 1: the trade stays OPEN with no fill-map
@@ -1468,23 +1448,12 @@ adapter and broker/slippage_engine.py are A04's (index L84).
   is clamped to the upper edge only when an upper limit is present (PM L342-347). With a lower limit only, it stays
   +inf, passes the wrong-side test, and reaches calc_sl_limit_price (InvalidOperation). A NaN passes the gate in every
   case, as the check says. The adapter's NaN handling is A04's.
-  Draft wording:
-  > - P7-S101 TABLE (how each A11 exit path treats a NaN or +inf price from a helper or a quote; outcome columns are
-  > INTERPRETATION, Python float and Decimal semantics; search: `git grep` (D-07) of `isfinite`, `isnan`, `isinf` and
-  > `math.` in the nine A11 files, OP, FEE, LIM and PM finds none; STM imports `math` at STM L50 and uses no `math.`
-  > name).
-  >
-  > | # | Path (reached?) | Where the price comes from and its test | NaN | +inf | Label |
-  > |---|---|---|---|---|---|
+  Draft wording (rows 1, 4, 5):
   > | 1 | First protective placement, LIMIT_TRIPLE (reached) | SL and TGT from the fill entry (A10's; derived by A09, PD-14); LIM computes the SL limit with PM's `calc_sl_limit_price` (LIM L375-377), which tests only `trigger_price <= 0` and `offset_pct < 0` (PM L201-206) | passes PM's tests; `round_to_tick` returns NaN (PM L46-57); what the adapter does with it is A04's | `round_to_tick` raises InvalidOperation; caught at OP L2909 and, not being an LTP-validation error, routed to the emergency exit and the hard kill (P7-S091 row 4) | FACT for the tests; INTERPRETATION for the outcomes |
-  > | 2 | GTT placement, CG `place_for_fill` (reached for DELIVERY) | SL and TGT rounded at CG L115-118; LTP from `_fresh_ltp`, kept only if `ltp and float(ltp) > 0` (CG L243), else BrokerError (CG L247); straddle and distance tests (CG L250-261) | a NaN price fails the straddle test (CG L253) and a NaN LTP fails CG L243: BrokerError either way | an infinite price raises InvalidOperation at CG L115 or L116; an infinite LTP passes CG L243 and fails the straddle test (CG L253) | FACT for the tests; INTERPRETATION for the outcomes (map: P5-S112, P5-S027 as corrected). Each raise reaches OP L2909; none matches the LTP-validation keywords (OP L3353-3357), so row 4 of P7-S091 applies |
-  > | 3 | Emergency exit (reached) | LTP from `_fetch_ltp`, kept only if `float(last_price) > 0` (OP L4057-4058); then `if ltp and ltp > 0` (OP L3903) | `_fetch_ltp` returns None: a MARKET order at price 0.0 (OP L3908-3910) | passes both tests; `marketable_limit_price` (OP L3904-3906) raises InvalidOperation in `round_to_tick`, outside the exit's tries (P7-S091 row 5): no emergency order, and on the first-placement route no hard kill | FACT for the tests; INTERPRETATION for the outcomes (map: P2-S199, P2-S200, P2-S146 as confirmed) |
   > | 4 | Exit fill, OP `_handle_exit_fill` (reached) | `avg_fill_price` from the monitor, which substitutes the expected price unless `avg_price > 0` (MON L990, A04's); OP casts it (OP L2340) and tests nothing | replaced by the expected price at MON L990 | kept: gross P&L infinite (OP L2363-2366), passed to `close_trade`, the cost calculator and `release_used` (A10's, A04's and A09's) | FACT for the tests; INTERPRETATION for the outcomes |
   > | 5 | TGT retry, OP `retry_tgt_for_trade` (reached) | stored entry price and `sl_initial` (OP L2706-2707), used only if both `> 0` (OP L2714); `calc_tgt_price` has no test (PM L100-116); `tgt_price <= 0` gives "skipped_unplaceable" (OP L2733-2734) | a stored NaN is not usable (SQLite stores a NaN REAL as NULL, which `or 0.0` turns into 0.0): no TGT price from it | an infinite stored price passes and gives an infinite TGT sent to FEE's TGT-only placement (OP L2736-2740; A10's); a raise there is caught by TRM's per-trade try (TRM L309-320) or reaches LF from the exit retry (P7-S091 row 6) | FACT for the tests; INTERPRETATION for SQLite and the outcomes |
-  > | 6 | GTT exit, CGM `_resolve_exit_price` (reached for DELIVERY) | broker trade price and LTP kept only if `> 0` (CGM L699-700, L708); else the entry price with no test (CGM L712) | skipped; falls to the next source | kept and used as the exit price for the P&L and PositionClosed (CGM L597-601) | FACT for the tests; INTERPRETATION for the outcomes |
-  > | 7 | GTT adoption, CGM `_reconstruct_from_broker_gtt` (reached) | `float()` of each broker trigger and leg price (CGM L268-271); no finite test | accepted; the sort by trigger (CGM L268) then has no defined order | accepted into the adopted gtt_state row | FACT for the code; INTERPRETATION for the outcomes |
-  > | 8 | SR records (reached) | event values and quote depth; only `bid > 0` is tested (SR L168) | stored as received (SQLite NULL for NaN) | stored as received | INTERPRETATION (map: P6-S129) |
-  > | 9 | STM, BEM, SBM, SEM (dormant or recovered rows only) | candle, LTP and stored values | no action or a raise inside the manager's handler | a raise in Decimal rounding | INTERPRETATION (map: P3-S035, P3-S042, P3-S108, P4-S181 as corrected) |
+  Draft wording (other lines):
+  > `math.` in the nine A11 files, OP, FEE, LIM and PM finds none; STM imports `math` at STM L50 and uses no `math.`
 
 - P7-S102 INTERPRETATION (L1-085 answer). No A11 exit path tests for a non-finite value (search in P7-S101). The `> 0`
   tests (OP L3903, L4058; CG L243; CGM L699-700, L708; MON L990) drop a NaN but keep +inf; the `<= 0` tests (PM L46,
@@ -1563,32 +1532,10 @@ script (index L282).
   | 19 | A20 (L210) | in: scripts/preflight/checks/state.py L140-152 counts trades with `needs_tgt_retry = 1` (index L358) | TRM's flag | scripts/preflight/checks/state.py | section 2 | FACT |
   (corrected at check: P7 CHECK A, P7-S106)
   Check (P7 CHECK A): CORRECTED — All 19 rows checked against the index: topic headers at L53, L62, L71, L80, L89, L98, L107, L116, L125, L134, L152, L161, L170, L179, L188, L197, L215, L224 and L206 (A20). Each row's Paths line matches the cited line, A11's nine files are at L147, and "A11 owns none" is at L282. Rows 1, 2, 4-13, 15-17 and 19 are confirmed against the code: main.py L1629, L1752-1760, L3976-3977, construction L2946-3155 and L3807-3837; core/config_loader.py L374-380; OP L3886-3889 and broker/position_helpers.py L48-68; CGM L44; MON L999-1012, L1037-1051, L1334-1342; OP L3407-3409; main.py L2964-2971, L2441, L2522, L2989, L3088; STM L150-151; main.py L3974-3977 and L3988-4000; SEM L70; OP L2448-2468 and CGM L581-588; FEE L151-153; OP L247-248; scripts/eod_cleanup.py L185 (index L311); OP L3780; CGM L720-728; main.py L3114, L3148; TRM L275; main.py L1643-1656; OP L2406-2425; TRM L385-394; CGM L742-750; main.py L2628; main.py L1700-1717 between L1690 and L1737-1741; scripts/preflight/checks/state.py L139-152 (index L358). Corrected rows: **Row 3 (minor).** The restore drill's table list also includes `innings`, ST's table (scripts/backup_restore_drill.py L58), next to `smart_tgt_state` (L57). **Row 14.** The list of A15 readers of A11 state is incomplete, and the statement claims to list every crossing. Readers it omits: SR's `trade_slippage_log` (written by SR L190 via `insert_trade_slippage_log`) is read by reports/daily_trade_review.py L379, L1442, L1797, L1863-1868 and by ops_dashboard/backend/readers/db_reader.py L1482, L1729, L1791. SR's `order_execution_log` (SR L149) is read by ops/control_tower/freshness.py L100-103. ST's `innings` (written only through ST L388, L517, L562) is read by reports/daily_report.py L127 (`get_innings_for_date`) and db_reader.py L956, L1541. All these paths are A15's (index L183). **Row 18 (minor).** scripts/t2_cnc_gtt_realtest.py L583 is the import; the CncGttPlacer is built at L586. The `place_for_fill` calls are at L377 and L492, as stated.
-  Draft wording:
-  > - P7-S106 TABLE (the boundary map: every call, datum, state or decision that crosses between A11 code and another
-  > topic's code on the paths of this synthesis; "in" means the other topic acts on A11, "out" that A11 calls or reads the
-  > other topic).
-  >
-  > | # | Topic (index line) | Direction and crossing | A11-side evidence | Other side | Where in this draft | Label |
-  > |---|---|---|---|---|---|---|
-  > | 1 | A01 (L57) | in: construction, start, stop, the shutdown event; out: the event bus and the exception classes | main.py L2945-3155 and L3807-3837 build A11 objects; L3976-3977 start STM and TRM; L1752-1760 stop them; L1629 sets `_shutdown_event` | main.py; core/events.py (EV L290-345, L354-365); core/exceptions.py | P7-S073, P7-S080 to P7-S086, P7-S090 | FACT |
-  > | 2 | A02 (L66) | out: configuration keys and loader validation | the readers of P7-S064; core/config_loader.py L374-379 bounds the emergency buffer | config/system_config.yaml; config/strategies/; core/config_loader.py | P7-S064 to P7-S071 | FACT |
+  Draft wording (rows 3, 14, 18):
   > | 3 | A03 (L75) | out: every durable A11 state (trades and orders rows, gtt_state, smart_tgt_state, the slippage and market-context tables) through store methods; in: the restore drill lists `smart_tgt_state` (scripts/backup_restore_drill.py L57, index L290) | sections 2, 4 and 6 | core/state_store.py; core/schema.sql | P7-S009 to P7-S021, P7-S034 to P7-S043, P7-S054 to P7-S063 | FACT |
-  > | 4 | A04 (L84) | out: broker orders, GTT actions and quotes through the adapter; the tick resolver (main.py L3034); the close-direction helper (OP L3886-3889; broker/position_helpers.py L48-68); A04's rounding helpers (STM L57); the cost helper (CGM L44); in: the order monitor's events (MON L999-1012, L1037-1051, L1334-1342) and the rate limiter's errors | P7-S091, P7-S092, P7-S097 to P7-S101 | broker/zerodha_adapter.py, broker/order_monitor.py, broker/rate_limiter.py, broker/position_helpers.py, broker/slippage_engine.py, broker/cost_calculator.py | sections 8, 10 and 11 | FACT |
-  > | 5 | A05 (L93) | in: tick callbacks (the exit retry, OP L3408; the tick dispatcher, main.py L2964-2971) and candle callbacks (STM L150-151); out: instrument ticks (main.py L2441, L2522, L2989, L3088) | P7-S075, P7-S086 (M2 A05 CA-10), P7-S097 | data/live_feed.py, data/candle_store.py, core/instrument_cache.py | sections 8, 9 and 11; the F&O ban list has no A11 reader (P7-S109) | FACT |
-  > | 6 | A06 (L102) | none direct: A11 receives a trade only through A10's fill handling; the signal processor and the webhook start after the A11 start-up calls except STM and TRM (main.py L3974, L3988-4000) | main.py L3974-4000 | signals/ | P7-S080 | FACT |
-  > | 7 | A07 (L111) | none direct: the entry gate starts at main.py L3975 | main.py L3975 | screening/entry_gate.py | P7-S080 | FACT |
-  > | 8 | A08 (L120) | out: SEM imports `_strong_close` from sr_detector/retest_confirm.py (SEM L70) and consumes zones (dormant, P7-S006 row 15); index L120 keeps the owning logic with A11 where it is an exit manager | SEM L70 | sr_detector/ | P7-S006 | FACT |
-  > | 9 | A09 (L129) | out: PM's rounding and price helpers (P7-S098); the fund manager's `release_used` (OP L2448-2468; CGM L582-587); in: the SL and TGT prices A09 derives (PD-14) | P7-S056, P7-S098, P7-S101 | orders/price_math.py; capital/fund_manager.py | sections 6 and 11 | FACT |
-  > | 10 | A10 (L138) | in and out: the receiving side of the handoff: OP's fill map and handlers, first placement, exit retry, emergency exit, TGT retry and exit-fill close; OM's `close_trade`; FEE's GTT branch (FEE L151-153) and LIM; OP imports SR's `get_price_band` and STM (OP L247-248); FH-36, FH-37 and FH-38 cited only | sections 1 to 6 | orders/order_placer.py, orders/order_manager.py, orders/full_entry_engine.py, orders/order_protocol_limit.py | throughout | FACT |
-  > | 11 | A12 (L156) | in: the fourteen handoff points of P7-S044; `scripts/eod_cleanup.py` deletes `smart_tgt_state` rows whose trade is not OPEN or PARTIAL (scripts/eod_cleanup.py L185; index L311) | P7-S044 | orders/order_reconciler.py, orders/eod_squareoff.py, orders/mis_autosquareoff.py, core/closure_source.py, scripts/eod_cleanup.py | section 5 | FACT |
-  > | 12 | A13 (L165) | out: OP's hard kill (OP L3780-3815), CGM's soft kill (CGM L720-728; wired main.py L3114), TRM's kill-switch check (TRM L275; wired main.py L3148); in: the flatten drain at shutdown (main.py L1643-1656) | P7-S091 row 4, P7-S092 | capital/kill_switch.py | sections 9 and 10 | FACT |
-  > | 13 | A14 (L174) | out: notifier sends: OP's exit alert (OP L2406-2425), TRM's `_notify` (TRM L385-394), CGM's `_alert` (CGM L742-750); the notifier is a TelegramNotifier (main.py L2628) | P7-S093 | alerts/telegram_notifier.py | section 10 | FACT |
   > | 14 | A15 (L183) | out: logging (core/logger.py L435-452) and effect telemetry (STM L58, TRM L46, ST L52, CG L25, CGM L42); in: readers of A11 state: reports/daily_trade_review.py L489-492 (`exits_verified`, `needs_tgt_retry`), the ops dashboard's gtt_state reader (ops_dashboard/backend/readers/db_reader.py L966-975), and scripts/reconstruct_excursions.py, named at OP L2395-2402 (index L150, L331) | P7-S058, P7-S093 | reports/, ops_dashboard/, core/logger.py, core/effect_telemetry.py | sections 6 and 10 | FACT |
-  > | 15 | A16 (L192) | none found: A11 owns no script, so no A11 file is scheduled (index L282) | - | - | - | FACT |
-  > | 16 | A17 (L201) | none found on these paths | - | - | - | FACT |
-  > | 17 | A18 (L219) | none direct; its runners are stopped before STM at shutdown (P7-S085) | main.py L1700-1717 (the regime runner, the portfolio allocator and the V3 chain, stopped after the signal processor at L1690 and before the structure exit at L1737-1741) | regime/, v3_chain/, allocation/ | P7-S085 | FACT (pointer) |
   > | 18 | A19 (L228) | in: scripts/t2_cnc_gtt_realtest.py builds a CncGttPlacer (L583) and calls `place_for_fill` (L377, L492) (index L150, L231, L371); tests are not used as evidence here | CG L98-164 | scripts/t2_cnc_gtt_realtest.py | P7-S006 row 3 | FACT |
-  > | 19 | A20 (L210) | in: scripts/preflight/checks/state.py L140-152 counts trades with `needs_tgt_retry = 1` (index L358) | TRM's flag | scripts/preflight/checks/state.py | section 2 | FACT |
 
 - P7-S107 FACT (inbound importers of A11 modules, the scope of rows 10, 18 and 1). `git grep` (D-07) of `from orders.<m>
   import` and `import orders.<m>` for the nine A11 modules in non-test *.py finds: main.py L75-77, L84-85, L3094,
@@ -1730,67 +1677,7 @@ script (index L282).
   Check (P7 CHECK A): CORRECTED — Fields: for all 12 items (L1-002, L1-003, L1-012, L1-013, L1-028, L1-054, L1-063 to L1-067, L1-085), a line-by-line comparison of the title, Original owner, Classification and Status/Treatment lines with ledger Revision 3 (L100, L107, L170, L177, L282, L464 and the entries that follow) finds them identical (section C). The answers' facts are re-proved: main.py L3039 and L3093-3100 run before the first `start()` (L3504); L3960-3977; L2187-2190; L4285-4293; TRM L78-80; STM L107; SEM L127-134, L287, L526-528; CG L74-76; SR L104, L109; BEM L248 (the schema's `trailing_sl_partial_lock_sl_pct`, strategies/schema.py L108); OM L661; SS L2433; OP L3823, L3826-3829; SEM L354, L358-363. Correction, L1-085's answer only: "or flows into P&L and records" overstates the case for the exit fill. With a positive entry value, `close_trade`'s ceiling refuses an infinite exit price (OM L588-611; OP L2379-2385). And +inf on the first placement is clamped by LIM's band gate when circuit data exists (P7-S101 rows 1 and 4, P7-S102).
   Resolution (Round 8 record, section 2, S113; section 5, P-1): UPHELD; the +inf case of the first placement in the
   L1-085 answer is written per P-1 (see P7-S101).
-  Draft wording:
-  > - P7-S113 FACT (primary items and the added side).
-  > - L1-002  A01 C14 — The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs the shutdown routine.
-  > Original owner (AUDIT Owner text): A01 (A03 for the close semantics; A17 for the unit).
-  > Classification: ISSUE; FACT, INTERPRETATION
-  > Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
-  > Answer (P7): P7-S080, P7-S081, P7-S082, P7-S083, P7-S084. `smart_tgt.start()` and `tgt_retry_manager.start()` run after the order monitor, the reconciler, the signal processor and the entry gate have started (main.py L3960-3977); `hydrate_from_store()` and the SlippageRecorder construction run before any `start()`; StructureExitManager is not built at the committed configuration. `SmartTgtManager.start` can raise from its store read and casts (STM L173, L186-195); RateLimitAbortedError can reach only STM's LTP check, which catches it (STM L854-863). A raise ends the process through `__main__` without `_shutdown` (main.py L2187-2190, L4285-4293), leaving no in-memory A11 state and the durable writes of P7-S084.
-  > - L1-003  A01 C15 — The late start-up steps are unguarded; a failure there leaves the workers and the webhook server running.
-  > Original owner (AUDIT Owner text): A01 for the orchestration; which calls can raise is for A12, A04, A05, A06, A07, A11 and A15.
-  > Classification: ISSUE; FACT, INTERPRETATION
-  > Status: AGREED  |  Treatment: Group B (AGREED, 06-Nov-2026)
-  > Answer (P7): P7-S082, P7-S083, P7-S084, P7-S091 row 12. Unguarded late A11 steps: main.py L3976 and L3977. If L3976 raises, TRM's thread, the webhook and the EOD scheduler are never started, while the order monitor, the reconciler and the signal processor already run until the process exits; the bus subscriptions and the STM and tick callbacks stay registered until then.
-  > - L1-012  A02 K-12 — Consumer-side floors and fallbacks replace values that the loader accepts
-  > Original owner (AUDIT Owner text): A02 (keys; the missing loader bounds are part L's, STUDY 13.2 item 7); A06 (receiver, throttle); A11 (smart TGT); A12 (MIS).
-  > Classification: ISSUE; INTERPRETATION
-  > Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
-  > Answer (P7): P7-S064, P7-S065, P7-S066. Floors and casts: TRM `max(1, int(v))` (TRM L78-80); STM `max(1, v)` (STM L107); SEM `getattr` fallbacks and casts (SEM L127-134); CG `float()` (CG L74-76); SR `[]` for None (SR L104, L109); OP's parameter defaults; ORC's `or 30` (A12's). At the committed values the code-effective values equal the committed ones (P7-S066).
-  > - L1-013  A02 K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others
-  > Original owner (AUDIT Owner text): A02 (key names); the consumers' owners for unit handling (A08, A11, A10, A12, A18, A04).
-  > Classification: ISSUE; FACT
-  > Status: AGREED  |  Treatment: Batch T5 group G3 (AGREED, 09-Nov-2026)
-  > Answer (P7): P7-S064, P7-S067. Fractions: `sl_limit_offset_pct`, `gtt_sl_limit_offset_pct`, `emergency_exit_buffer_pct`, `smart_tgt.trigger_pct` and `step_pct`, `break_strong_close_frac`, CG's `_MIN_TRIGGER_DISTANCE_PCT`; percentages: `structure_exit.sl_buffer_pct` and `break_buffer_pct` (divided by 100, SEM L287, L526-528) and the strategy `trailing_sl_*` fields (BEM L248); `slippage_bands` are labels. Each agrees with its committed value's form (P7-S067).
-  > - L1-028  A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain poss…
-  > Original owner (AUDIT Owner text): A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
-  > Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
-  > Status: AGREED  |  Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026)
-  > Answer (P7): P7 side (P4 answers first): P7-S009, P7-S010, P7-S011, P7-S021. A11-path trades-status writes: OM `close_trade` (predicate OPEN/PARTIAL/EXITING, OM L661), SS `mark_trade_closed_gtt` (OPEN/PARTIAL, SS L2433), and the raw EXITING writes OP L3823 and SEM L354 with no from-state predicate; only the two raw writes can meet the terminal trigger, which aborts them on a terminal row (caught and logged, OP L3826-3829, SEM L358-363).
-  > - L1-054  A04 CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions and held…
-  > Original owner (AUDIT Owner text): A04 (the slippage module's helpers and the adapter's `_resolve_tick`); A09 (`orders/price_math.py`); A10 and A11 (the callers' own tick functions and the literal 0.05); A12 (`DEFAULT_TICK` at end of day and in the reconciler, CS-…
-  > Classification: ISSUE; FACT; INTERPRETATION
-  > Status: AGREED  |  Treatment: A04 treatment group TG27 (AGREED, 13-Nov-2026)
-  > Answer (P7): P7-S097, P7-S098, P7-S099. Tick sources and fallbacks per function in P7-S097; rounding helpers in P7-S098; the sources differ only for an unknown symbol (logging), a NaN tick and an infinite tick (P7-S099).
-  > - L1-063  A05 FB-01 — A list for the day can be stored in part with nothing to mark it: a row that fails to store is only logged, and rows the parser skips or a body cut after a complete line…
-  > Original owner (AUDIT Owner text): A05 (the script); A03 (the transaction helper, U-24's storage side, interface only).
-  > Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
-  > Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
-  > Answer (P7): P7-S109: no A11 entry-side or exit decision reads the F&O ban list at the baseline.
-  > - L1-064  A05 FB-02 — A second successful run on the same date replaces the rows it lists and deletes none, so the stored list can be the union of two lists; a fail-closed sentinel written by…
-  > Original owner (AUDIT Owner text): A05 (the script); A03 (the table and key, interface only).
-  > Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
-  > Status: AGREED  |  Treatment: A05 treatment group TG16 (AGREED, 17-Nov-2026)
-  > Answer (P7): P7-S109: no A11 exit decision reads the list.
-  > - L1-065  A05 FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejects the documented bad bodies; what it does with forms outside that format (a leading byte-o…
-  > Original owner (AUDIT Owner text): A05.
-  > Classification: UNKNOWN / NOT ESTABLISHED; FACT; INTERPRETATION; HISTORICAL
-  > Status: UNKNOWN / NOT ESTABLISHED (no treatment)  |  Treatment: OPEN
-  > Answer (P7): P7-S109: as FB-01; A05's UNKNOWN stays UNKNOWN / NOT ESTABLISHED.
-  > - L1-066  A05 FB-14 — Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)
-  > Original owner (AUDIT Owner text): A05; A03 (H-17 unchanged); A07, A11 (any future gating)
-  > Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
-  > Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
-  > Answer (P7): P7-S109: the A11 readers of the list are none.
-  > - L1-067  A05 XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a key
-  > Original owner (AUDIT Owner text): A05 (the cache, the refresh, the daily script, the ban-list parser and the alias tool); A04 (the adapter's keys); A06 (the webhook); A09 (`DEFAULT_TICK`); A10, A11, A12, A13 and A19 (their own keys, literals and fallbacks).
-  > Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
-  > Status: AGREED  |  Treatment: A05 treatment group TG17 (AGREED, 17-Nov-2026)
-  > Answer (P7): P7-S100. A11 builds `NSE:<symbol>` keys only in SR (SR L159) and, on the A11 path in OP, in the emergency exit's `_fetch_ltp` (OP L4051, L4054); every other A11 quote read passes the bare symbol to the adapter; the only tick literal is STM's 0.05 (STM L747), the rest use DEFAULT_TICK.
-  > - L1-085  A09 PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 comment's "inva…
-  > Original owner (AUDIT Owner text): A09 (the functions); A06 (the receiver and the routing; WA-07 unchanged); A07 (screening, interface); part PS (the sizer's handling, cited); A10, A11 and A12 (the exit callers; handoff).
-  > Classification: ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) no A09-side function refuses a non-finite price, and several ret…
-  > Status: OPEN QUESTION  |  Treatment: A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)
+  Draft wording (changed lines):
   > Answer (P7): P7-S101, P7-S102, P7-S103, P7-S091 row 5. No A11 exit path tests for a non-finite value; `> 0` tests drop a NaN and keep +inf; an infinite price raises InvalidOperation in Decimal rounding (routed to the emergency exit on the first placement, escaping the emergency exit itself) or flows into P&L and records.
 - P7-S114 FACT (M1 records allocated to P7; each keeps its topic, ID, owner, classification and status).
   - R-01  A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
@@ -1846,59 +1733,9 @@ script (index L282).
     A11 side (P7): P7-S087, P7-S088, P7-S037: what a restart finds per A11 state, and A12's sweep before the fill-map rehydration (FH-37 cited only).
   (corrected at check: P7 CHECK A, P7-S114)
   Check (P7 CHECK A): CORRECTED — All 17 M1 headers (ID, topic record, record/AFR lines, classification, status) and Owner texts match ledger Revision 3, section 7 (L1143-L1357), exactly (section C). A11-side facts re-proved: OP L2488-2502 (the CO-only `sl_trail_count` copy, the only other raw SQL in OP besides L3822-3823); CGM L185, L326, L500-501; main.py L2945-2994, L3027-3039, L3109-3136, L3143-3155, L3807-3837; TRM L275; OP L3826-3829 and SEM L358-363. Corrections, A11 side only: R-08 repeats P7-S112's incomplete wiring list (STM also gets the adapter at main.py L2974; SR at L3098). R-06's SEM L75-76 tuples are unused constants, and their sets are repeated inline at L372 and L609 (P7-S111). No field changes.
-  Draft wording:
-  > - P7-S114 FACT (M1 records allocated to P7; each keeps its topic, ID, owner, classification and status).
-  > - R-01  A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
-  > Owner text: A02 (schema and files); consumers A06, A10, A11.
-  > A11 side (P7): P7-S064, P7-S067: at each A11 consumer the `_pct` value's unit (fraction or percentage), with the dividing line (SEM L287, L526-528; BEM L248).
-  > - R-03  A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
-  > Owner text: A03; A10, A11, A12 (the transitions).
-  > A11 side (P7): P7-S009, P7-S021, P7-S111: the A11 paths insert no trades row (P7-S111); of their status UPDATEs only the raw EXITING writes OP L3823 and SEM L354 can meet the trigger.
-  > - R-05  A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
-  > Owner text: A10 (OrderManager and the order placer); A11, A12, A13 (their raw writers); A03 (storage).
-  > A11 side (P7): P7-S111, P7-S009: raw `trades` and `orders` SQL in the nine A11 files is in SBM (L258-283) and SEM (L352-356, L397-402, L483-499), both not reached at the committed configuration; on the A11 path in OP the raw writes are `_mark_trade_exiting` (OP L3823) and the CO-only trail-count copy (OP L2494-2502).
-  > - R-06  A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
-  > Owner text: A12, A11, A13, A10 (the sets); A03 (the stored vocabulary).
+  Draft wording (changed lines):
   > A11 side (P7): P7-S111: the status sets written as literals in A11 raw SQL (BEM L409; SBM L147, L153, L266; SEM L75-76, L372, L609) differ from one another; all are on paths not reached at the committed configuration.
-  > - R-08  A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
-  > Owner text: A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12, A13; A01 for `main.py`).
   > A11 side (P7): P7-S112: A11 constructors type the adapter as `Any` with comments naming the Zerodha adapter (BEM L74, SEM L100); main.py passes the one Zerodha adapter (main.py L3028, L3111).
-  > - R-11  A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
-  > Owner text: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions (boundary).
-  > A11 side (P7): P7-S110: no A11 file calls `get_open_orders` in any form; the A12 callers that act on A11 trades are named there.
-  > - R-12  A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
-  > Owner text: A04 (the monitor's, the state machine's and the adapter's sets; the mapping); A10, A11, A12, A13, A20 (their sets, boundary); A03 (the stored vocabulary).
-  > A11 side (P7): P7-S111: A11's own sets (as R-06) and CGM's broker GTT status words in lower case (CGM L185, L326, L500-501); the trades, orders and gtt_state sets A11 writes are listed in P7-S009, P7-S014 and P7-S017.
-  > - R-14  A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
-  > Owner text: A05 (the contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
-  > A11 side (P7): P7-S097, P7-S099: for a symbol missing from the cache every A11 tick function falls back to 0.05, with different logging (ZA once per symbol; STM every time; OP, BEM, SBM, SEM and CG none). The record stays UNKNOWN / NOT ESTABLISHED; this is A11-side evidence only.
-  > - R-16  A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN / NOT ESTABLISHED (no treatment)
-  > Owner text: A10 (its handlers' runtime); A04, A09, A11 for their sides.
-  > A11 side (P7): P7 side (P4 first): stays UNKNOWN / NOT ESTABLISHED. A11-side code facts on the fill lifecycle's failure routes: P7-S091 rows 1 to 3 (an exception in a fill or status handler, what is lost); runtime occurrence: P7-S033, P7-S041, P7-S096.
-  > - R-17  A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A01 (call site); A05, A11
-  > A11 side (P7): P7-S080 rows 1 to 4, P7-S006: the A11 constructions on the A05 side (ShadowTracker and the tick dispatcher, main.py L2945-2971; SmartTgtManager with the candle store, L2973-2994).
-  > - R-18  A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A01 (call site); A04, A10, A11, A12
-  > A11 side (P7): P7-S080 rows 4 to 10, P7-S006: CncGttPlacer with the adapter (main.py L3027-3039), CncGttMonitor and its hand-over to the reconciler (L3109-3136), TGTRetryManager with the placer (L3143-3155), StructureExitManager (L3807-3837).
-  > - R-20  A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A09, A10, A11, A13
-  > A11 side (P7): P7-S064 rows 1 to 3: the A11 readers of `capital` keys are `sl_limit_offset_pct`, `gtt_sl_limit_offset_pct` and `emergency_exit_buffer_pct` (SYS L204-206).
-  > - R-26  A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A03; A10, A11, A12
-  > A11 side (P7): P7-S009, P7-S011, P7-S021.
-  > - R-35  A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A10, A11, A12, A13
-  > A11 side (P7): P7-S009 rows 2 and 4, P7-S021: OP catches the abort and logs WARNING (OP L3826-3829); SEM catches it and logs ERROR (SEM L358-363).
-  > - R-36  A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A06, A09, A10, A11, A12, A13
-  > A11 side (P7): P7-S054 (every A11 decision's reads), P7-S106 row 12 (TRM's kill-state read, TRM L275).
-  > - R-39  A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: A11
-  > A11 side (P7): P7-S112, P7-S100: the adapter methods each A11 file calls, with lines.
-  > - R-54  A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
-  > Owner text: MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part A…
-  > A11 side (P7): P7-S087, P7-S088, P7-S037: what a restart finds per A11 state, and A12's sweep before the fill-map rehydration (FH-37 cited only).
 - P7-S115 FACT (M2 pointers, plan annex 3).
   - A05 CA-10 (A11 managers stopped early; main.py L1739, L1753): P7-S085, P7-S086, P7-S027. SEM stops at main.py
     L1739 (when built), STM at L1753 and TRM at L1758, before the order monitor at L1774 and the feed at L1788.
@@ -1967,36 +1804,9 @@ P7-S103).
       process does not know (P7-S031, P7-S087 row 2).
   (corrected at check: P7 CHECK A, P7-S118)
   Check (P7 CHECK A): CORRECTED — The 18 points rest on the named statements. Two follow earlier corrections. Point 5: per P7-S092, a BrokerRateLimitError on the TGT leg is caught by LIM and gives SL-only (LIM L475-490), not the emergency route. The emergency route follows from the SL leg's errors and from RateLimitAbortedError on either leg, and on the TGT leg that also leaves a live SL with no row (P7-M01). Point 11: per P7-S047, the exit retry's TGT-only call (OP L3536-3541) can still place a TGT for the trade while an exit-retry entry is queued. The cited statements exist: P1-S159; P2-S208; P3-AP01 onward; P4-S186, P4-S187; P5-S118; P6-S138, P6-S139.
-  Draft wording:
-  > - P7-S118 OPEN QUESTION (each point names the P7 statements it rests on; the parts' own indexes stand as well: P1-S159,
-  > P2-S208, P3-AP01 onward, P4-S186 and P4-S187, P5-S118, P6-S138 and P6-S139).
-  > 1. An exception outside the exit-fill handler's tries leaves the trade open with no fill-map entry and no redelivery;
-  > the handler's failure policy names a None trade and a double close only (P7-S091 rows 1 and 2, P7-S095).
-  > 2. One exception in a fired exit retry loses every entry collected in that batch (P7-S091 row 6).
-  > 3. The emergency exit's price step lies outside its tries; an infinite LTP leaves no emergency order and, on the
-  > first-placement route, no hard kill (P7-S091 row 5, P7-S101 row 3, P7-S103).
-  > 4. CGM's payload reads before the parse step's try abort the whole pass, against "Returns None if unparseable"
-  > (P7-S091 row 7, P7-S095).
+  Draft wording (changed lines):
   > 5. Rate-limit errors during shutdown route a first placement to the emergency exit and the hard kill (P7-S092).
-  > 6. Logged-only handlers raise no operator alert in-process (P7-S093).
-  > 7. CHECK9's cascade guard counts only EOD MARKET rows, while the emergency exit stores a LIMIT row when it has an LTP
-  > (P7-S044 row 8, P7-S048).
-  > 8. A DELIVERY trade closed by an OP exit leg is costed and released as MIS/INTRADAY (P7-S056).
-  > 9. GTT closes leave `closure_source` NULL (P7-S057).
-  > 10. The recovery adopt's TGT flag is cleared by TRM's first attempt ("skipped_no_sl") before G5b places an SL
-  > (P7-S049).
   > 11. CHECK4 leaves a partially closed trade SL-only (P7-S047); exits placed by A12 close no trade on the A11 side
-  > until CHECK1 marks it CLOSED_MANUAL (P7-S046).
-  > 12. The A11 managers stop before the order monitor and the feed; SR's queued tasks can run after `store.close()`
-  > (P7-S086).
-  > 13. The raw EXITING writes carry no from-state predicate (P7-S009, P7-S021).
-  > 14. The tick sources differ for NaN, infinite and unknown-symbol ticks, and two rounding implementations coexist
-  > (P7-S097 to P7-S099).
-  > 15. No A11 exit path tests for a non-finite price (P7-S102).
-  > 16. `smart_tgt.enabled`'s stated intent is not applied (P7-S068).
-  > 17. Status sets written as literals differ between A11 modules (P7-S111; unreached modules).
-  > 18. A broker action precedes its local record on every A11 placement, so a stop between them leaves an order the
-  > process does not know (P7-S031, P7-S087 row 2).
 
 ## 15. Cross-part scope questions and open points
 
@@ -2005,7 +1815,7 @@ from the code, and answers none of them: every decision stays open, and where Ra
 RAMA.
 
 ### 15.1 The parts' scope questions
-- P7-S119 OPEN QUESTION (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P5 check; one route). Facts: the TGT-only
+- P7-S119 FACT (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P5 check; one route). Facts: the TGT-only
   chain has no protocol and no DELIVERY test (FEE `place_deferred_tgt_only`, FEE L213-236, call L232-236; called from
   OP L2736-2740), while FEE's comment calls its DELIVERY branch "the SINGLE centralized gate" for "full / partial /
   retry" (FEE L146-151). `retry_tgt_for_trade` takes the intent from the stored ENTRY product (OP L2708-2709) and
@@ -2015,10 +1825,17 @@ RAMA.
   the exit-retry queue has no ACTIVE gtt_state row, so it is outside A12's delivery exclusion (ORC L865-870, L978-981),
   and the exit retry's SL test reads only the orders table (OP L3536). INTERPRETATION: a DELIVERY trade reaches the
   TGT-only placement, as a day LIMIT order, only through those A12 writers; whether it did is UNKNOWN / NOT
-  ESTABLISHED. The route touches P2, P5 and A12 (P7-S044 rows 6 and 10, P7-S049). OPEN FOR RAMA: which part or topic
-  follows a DELIVERY trade into the TGT-only route.
-  (corrected at E4: TODO)
+  ESTABLISHED. The route touches P2, P5 and A12 (P7-S044 rows 6 and 10, P7-S049). Allocation note (ChatGPT's Round 1
+  review; Round 8 E4 addendum Rev 1, P-7): the retry-side facts stay in P2, the CO and CNC protective paths in P3 and
+  P5, and A12's recovery adoption is a pointer. The P7 check found no omitted A11-owned path (its open point 4), so
+  the note stands; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-7)
   Check (P7 CHECK A): CONFIRMED — FEE L146-151 (comment) and L213-236 (no protocol or DELIVERY test; call L232-236); OP L2736-2740, L2708-2709, L2687-2695 (`get_sl_order_for_trade`, SS L1750-1767: leg 'SL', non-terminal), L2786-2794; OP L2530-2557 (`_finalize_cnc_gtt` writes no orders row); ORC L3327-3342 (G5b place L3328-3337; the insert runs on to L3350); ORC L4458-4463; ORC L865-870, L978-981; OP L3536. The exclusive INTERPRETATION is checked in section D, open point 4.
+  Resolution (Round 8 E4 addendum Rev 1, P-7): ChatGPT's Round 1 review kept P2's SQ-1 and SQ-2 as allocation notes
+  "unless the checkers establish that an A11-owned path has been omitted"; the P7 check (open point 4) named no omitted
+  A11-owned path, so the allocation note applies. Not a new scope decision. The label OPEN QUESTION becomes FACT; every
+  fact, interpretation and UNKNOWN / NOT ESTABLISHED part is unchanged; only the final OPEN FOR RAMA sentence is
+  replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN FOR RAMA.
   Draft wording:
   > - P7-S119 OPEN QUESTION (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P5 check; one route). Facts: the TGT-only
   > chain has no protocol and no DELIVERY test (FEE `place_deferred_tgt_only`, FEE L213-236, call L232-236; called from
@@ -2032,82 +1849,133 @@ RAMA.
   > TGT-only placement, as a day LIMIT order, only through those A12 writers; whether it did is UNKNOWN / NOT
   > ESTABLISHED. The route touches P2, P5 and A12 (P7-S044 rows 6 and 10, P7-S049). OPEN FOR RAMA: which part or topic
   > follows a DELIVERY trade into the TGT-only route.
-- P7-S120 OPEN QUESTION (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery SL placed while this retry waited for
+- P7-S120 FACT (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery SL placed while this retry waited for
   a tick" (OP L3532-3535); the exit retry's test is `get_sl_order_for_trade` (OP L3536), a read of the orders table;
   G5b writes its SL row after placing it and registers no fill-map entry (P7-S044 row 6). P7 has consolidated the
-  interplay as a pair in P7-S024 row 5 and in P7-S034; G5b's own decision stays A12's. OPEN FOR RAMA: whether that
-  consolidation is enough or A12's study takes the G5b side further.
-  (corrected at E4: TODO)
+  interplay as a pair in P7-S024 row 5 and in P7-S034; G5b's own decision stays A12's. Allocation note (ChatGPT's
+  Round 1 review; Round 8 E4 addendum Rev 1, P-7): the interplay of A12's recovery SL with a queued retry is a
+  cross-path race, consolidated in P7 (P7-S024 row 5, P7-S034); A12's recovery code stays a pointer. The P7 check
+  found no omitted A11-owned path (its open point 4), so the note stands; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-7)
   Check (P7 CHECK A): CONFIRMED — OP L3532-3535 (H-3 comment), L3536; G5b insert after place (ORC L3328-3350) with no fill-map put (P7-S044 row 6).
+  Resolution (Round 8 E4 addendum Rev 1, P-7): ChatGPT's Round 1 review kept P2's SQ-1 and SQ-2 as allocation notes
+  "unless the checkers establish that an A11-owned path has been omitted"; the P7 check (open point 4) named no omitted
+  A11-owned path, so the allocation note applies. Not a new scope decision. The label OPEN QUESTION becomes FACT; every
+  fact, interpretation and UNKNOWN / NOT ESTABLISHED part is unchanged; only the final OPEN FOR RAMA sentence is
+  replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN FOR RAMA.
   Draft wording:
   > - P7-S120 OPEN QUESTION (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery SL placed while this retry waited for
   > a tick" (OP L3532-3535); the exit retry's test is `get_sl_order_for_trade` (OP L3536), a read of the orders table;
   > G5b writes its SL row after placing it and registers no fill-map entry (P7-S044 row 6). P7 has consolidated the
   > interplay as a pair in P7-S024 row 5 and in P7-S034; G5b's own decision stays A12's. OPEN FOR RAMA: whether that
   > consolidation is enough or A12's study takes the G5b side further.
-- P7-S121 OPEN QUESTION (P3-SQ1). Facts: neither BEM nor SBM is constructed on the committed wiring (P7-S006 rows 13
+- P7-S121 FACT (P3-SQ1). Facts: neither BEM nor SBM is constructed on the committed wiring (P7-S006 rows 13
   and 14), and BEM's own docstring says so (BEM L394-396); every BEM and SBM path fails KNOWN DEFECT condition (c)
-  (P7-S007). OPEN FOR RAMA: whether the AUDIT compares their internals with intent.
-  (corrected at E4: TODO)
+  (P7-S007). Allocation note (Claude's Round 3 report, section 4, found consistent with D-52 in ChatGPT's Round 3
+  review, section 6; Round 8 E4 addendum Rev 1, P-8): the reachability is recorded first (neither BEM nor SBM is
+  constructed); their internals stay latent observations, with no KNOWN DEFECT (condition (c) fails). The P7 check
+  confirmed the facts and found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — BEM L394-396 ("LATENT: main.py never constructs a BreakevenManager"); P7-S006 rows 13 and 14; P7-S007.
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S121 OPEN QUESTION (P3-SQ1). Facts: neither BEM nor SBM is constructed on the committed wiring (P7-S006 rows 13
   > and 14), and BEM's own docstring says so (BEM L394-396); every BEM and SBM path fails KNOWN DEFECT condition (c)
   > (P7-S007). OPEN FOR RAMA: whether the AUDIT compares their internals with intent.
-- P7-S122 OPEN QUESTION (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET', status 'PENDING' (SBM L276-277), which
+- P7-S122 FACT (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET', status 'PENDING' (SBM L276-277), which
   CHECK9's cascade guard counts (ORC L2886-2891); OP's emergency row is a LIMIT when an LTP is found (OP L3903-3910,
   stored at OP L3965-3975), which the guard does not count (P7-S044 row 8, P7-S048). P7 has recorded the cross-part
-  facts; what CHECK9 then does is A12's. OPEN FOR RAMA: whether the interplay is A12's to examine or stays in P7's
-  record.
-  (corrected at E4: TODO)
+  facts; what CHECK9 then does is A12's. Allocation note (Claude's Round 3 report, section 4, found consistent with
+  D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum Rev 1, P-8): SBM is never built, so its row and
+  A12's CHECK9 guard cannot meet on the committed wiring; an A12 pointer is enough. The P7 check confirmed the facts
+  and found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — SBM L276-277 ('EOD', 'MARKET', 'PENDING'); ORC L2886-2891 (leg 'EOD' AND order_type 'MARKET'); OP L3903-3910, L3965-3975 (leg 'EOD', `order_type=exit_order_type`).
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S122 OPEN QUESTION (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET', status 'PENDING' (SBM L276-277), which
   > CHECK9's cascade guard counts (ORC L2886-2891); OP's emergency row is a LIMIT when an LTP is found (OP L3903-3910,
   > stored at OP L3965-3975), which the guard does not count (P7-S044 row 8, P7-S048). P7 has recorded the cross-part
   > facts; what CHECK9 then does is A12's. OPEN FOR RAMA: whether the interplay is A12's to examine or stays in P7's
   > record.
-- P7-S123 OPEN QUESTION (P3-SQ3). Facts: STM sends its trailed stop through the adapter's `modify_order` (STM L596;
+- P7-S123 FACT (P3-SQ3). Facts: STM sends its trailed stop through the adapter's `modify_order` (STM L596;
   P7-S112) with the price from its own trail arithmetic (STM L503-526); the broker's treatment of a stop beyond the
-  last price is A04's contract and runtime (UNKNOWN / NOT ESTABLISHED; map: P3-S116; P7-S117). OPEN FOR RAMA: whether the split (request side in A11,
-  broker side in A04 and H34) is the intended one.
-  (corrected at E4: TODO)
+  last price is A04's contract and runtime (UNKNOWN / NOT ESTABLISHED; map: P3-S116; P7-S117). Allocation note
+  (Claude's Round 3 report, section 4, found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4
+  addendum Rev 1, P-8): A11 records the request side; the broker's treatment is A04's and H34's, and broker answers
+  without evidence stay UNKNOWN / NOT ESTABLISHED (Document 06, section 4.2). The P7 check confirmed the facts and
+  found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — STM L596 (`self._adapter.modify_order`), the trail arithmetic STM L503-526; the broker side is A04's.
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S123 OPEN QUESTION (P3-SQ3). Facts: STM sends its trailed stop through the adapter's `modify_order` (STM L596;
   > P7-S112) with the price from its own trail arithmetic (STM L503-526); the broker's treatment of a stop beyond the
   > last price is A04's contract and runtime (UNKNOWN / NOT ESTABLISHED; map: P3-S116; P7-S117). OPEN FOR RAMA: whether the split (request side in A11,
   > broker side in A04 and H34) is the intended one.
-- P7-S124 OPEN QUESTION (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test caller (P7-S006 row 14); SBM defines
+- P7-S124 FACT (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test caller (P7-S006 row 14); SBM defines
   `set_token_map` (SBM L69), and the only non-test `set_token_map(` call is the candle store's (main.py L3946; search:
-  `git grep` (D-07) in non-test *.py). OPEN FOR RAMA: whether recording the docstring's route without designing one is
-  the intended depth.
-  (corrected at E4: TODO)
+  `git grep` (D-07) in non-test *.py). Allocation note (Claude's Round 3 report, section 4, found consistent with D-52
+  in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum Rev 1, P-8): for L1-009, A11 records the docstring's
+  intended route and the missing feed and designs nothing (Phase 1 is study and audit only). The P7 check confirmed
+  the facts and found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — A `git grep` of `set_token_map` in non-test *.py finds the definitions SBM L69, data/candle_store.py L128 and capital/shadow_engine.py L84, a docstring (core/instrument_cache.py L291), and the only call, main.py L3946 (the candle store).
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S124 OPEN QUESTION (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test caller (P7-S006 row 14); SBM defines
   > `set_token_map` (SBM L69), and the only non-test `set_token_map(` call is the candle store's (main.py L3946; search:
   > `git grep` (D-07) in non-test *.py). OPEN FOR RAMA: whether recording the docstring's route without designing one is
   > the intended depth.
-- P7-S125 OPEN QUESTION (P3-SQ5, with P3-S113 as corrected). Facts: OP imports `new_trade_id` (OP L232) and uses it
+- P7-S125 FACT (P3-SQ5, with P3-S113 as corrected). Facts: OP imports `new_trade_id` (OP L232) and uses it
   nowhere else in OP; OP4's text (OP L21) is right about the chain, because `place()` gets the id from OM
-  `create_trade`, which assigns `new_trade_id()` (OM L200, L208). OP is A10's (index L138). OPEN FOR RAMA: whether a
-  record at A11's side is enough for L1-009.
-  (corrected at E4: TODO)
+  `create_trade`, which assigns `new_trade_id()` (OM L200, L208). OP is A10's (index L138). Allocation note (Claude's
+  Round 3 report, section 4, found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum
+  Rev 1, P-8): the unused new_trade_id import is recorded at A11's side, as L1-009 asks. The P7 check confirmed the
+  facts and found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — OP L232 is the import. No other `new_trade_id` occurs in OP; OP L21 is OP4's text. OP L996 calls `self._om.create_trade`, which assigns `new_trade_id()` at OM L208 (docstring L200). OP is A10's (index L138).
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S125 OPEN QUESTION (P3-SQ5, with P3-S113 as corrected). Facts: OP imports `new_trade_id` (OP L232) and uses it
   > nowhere else in OP; OP4's text (OP L21) is right about the chain, because `place()` gets the id from OM
   > `create_trade`, which assigns `new_trade_id()` (OM L200, L208). OP is A10's (index L138). OPEN FOR RAMA: whether a
   > record at A11's side is enough for L1-009.
-- P7-S126 OPEN QUESTION (P4 SQ-1). Facts: SEM is not built at the committed configuration (SYS L634; P7-S006 row 15);
+- P7-S126 FACT (P4 SQ-1). Facts: SEM is not built at the committed configuration (SYS L634; P7-S006 row 15);
   its flatten order goes to the adapter directly (SEM L445) and SEM never touches OP's fill map (search: `git grep`
   (D-07) of `fill_map`, `order_placer` and `_placer` in SEM: no match), so in-process its fill closes no trade in A11
   code; A12's stuck-EXITING check ends the EXITING state (ORC L1500-1566; P7-S044 row 4), and after a restart the
-  rehydration may return the EOD row to the fill map (FH-37, cited only). OPEN FOR RAMA: whether the end-to-end outcome
-  of a structure exit is followed inside A11 or left to A12.
-  (corrected at E4: TODO)
+  rehydration may return the EOD row to the fill map (FH-37, cited only). Allocation note (Claude's Round 3 report,
+  section 4, found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum Rev 1, P-8): the
+  end of a structure exit is left to A12 at the handoff (P4-S142; the stuck-EXITING check is A12's); P7 consolidates
+  A11's side only. The P7 check confirmed the facts and found no omitted A11-owned path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — SYS L634 `structure_exit_enabled: false`; SEM L445; a grep of `fill_map`, `order_placer` and `_placer` in SEM finds nothing (rc 1); ORC L1500-1566.
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S126 OPEN QUESTION (P4 SQ-1). Facts: SEM is not built at the committed configuration (SYS L634; P7-S006 row 15);
   > its flatten order goes to the adapter directly (SEM L445) and SEM never touches OP's fill map (search: `git grep`
@@ -2115,23 +1983,41 @@ RAMA.
   > code; A12's stuck-EXITING check ends the EXITING state (ORC L1500-1566; P7-S044 row 4), and after a restart the
   > rehydration may return the EOD row to the fill map (FH-37, cited only). OPEN FOR RAMA: whether the end-to-end outcome
   > of a structure exit is followed inside A11 or left to A12.
-- P7-S127 OPEN QUESTION (P4 SQ-2). Facts: an exit leg's orders row receives its fill figures only from OM's
+- P7-S127 FACT (P4 SQ-2). Facts: an exit leg's orders row receives its fill figures only from OM's
   OrderStatusChanged handler, which copies the event's `qty_filled` and `avg_fill_price` (OM L154-163); MON uses its
   final figures for OrderFilled only (MON L989-1012); OP's exit-fill handler writes the trades row, not the orders row
-  (P7-S009). MON is A04's (index L84), OM A10's (index L138). OPEN FOR RAMA: whose examination the row's content is.
-  (corrected at E4: TODO)
+  (P7-S009). MON is A04's (index L84), OM A10's (index L138). Allocation note (Claude's Round 3 report, section 4,
+  found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum Rev 1, P-8): split by code:
+  the exit-leg row write (FH-04's exit-leg branch) is A11's under D-52 D1 and is studied (P4-S085 to P4-S087); how the
+  monitor fills the event's figures is A04's, cited. The P7 check confirmed the facts and found no omitted A11-owned
+  path; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — OM L148-171: the copy of `qty_filled` and `avg_fill_price` is at L156-163. MON L989-1012 uses the final figures for OrderFilled only.
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S127 OPEN QUESTION (P4 SQ-2). Facts: an exit leg's orders row receives its fill figures only from OM's
   > OrderStatusChanged handler, which copies the event's `qty_filled` and `avg_fill_price` (OM L154-163); MON uses its
   > final figures for OrderFilled only (MON L989-1012); OP's exit-fill handler writes the trades row, not the orders row
   > (P7-S009). MON is A04's (index L84), OM A10's (index L138). OPEN FOR RAMA: whose examination the row's content is.
-- P7-S128 OPEN QUESTION (P4 SQ-3). Facts: an exit leg the broker reports with an unmapped status stays watched with a
+- P7-S128 FACT (P4 SQ-3). Facts: an exit leg the broker reports with an unmapped status stays watched with a
   WARNING on each poll (MON L785-790); SL, TGT and EOD legs are skipped by the monitor's force-close pass (MON
-  L827-829), its stuck-PARTIAL fallback (MON L943-944) and its fill timeout (MON L1085-1086); A12's start-up sweep cancels non-terminal rows only for terminal trades (P7-S037). OPEN FOR RAMA: whether
-  the plan places the end of such a leg (A04, A12) or A11 stops at the recorded consequence.
-  (corrected at E4: TODO)
+  L827-829), its stuck-PARTIAL fallback (MON L943-944) and its fill timeout (MON L1085-1086); A12's start-up sweep
+  cancels non-terminal rows only for terminal trades (P7-S037). Allocation note (Claude's Round 3 report, section 4,
+  found consistent with D-52 in ChatGPT's Round 3 review, section 6; Round 8 E4 addendum Rev 1, P-8): A11 stops at the
+  recorded consequence (P4-S127 to P4-S134); the monitor's handling is A04's (L1-049, A04 MO-16, cited) and the
+  reconciler's is A12's: pointers. The P7 check confirmed the facts and found no omitted A11-owned path; no question
+  for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-8)
   Check (P7 CHECK A): CONFIRMED — MON L785-790, L827-829, L943-944, L1085-1086; P7-S037 as corrected (line fixes only).
+  Resolution (Round 8 E4 addendum Rev 1, P-8): Claude's Round 3 report (section 4) gave a treatment for this question,
+  which ChatGPT's Round 3 review (section 6) found consistent with D-52; the P7 check confirmed the facts and named no
+  omitted A11-owned path. Not a new scope decision. The label OPEN QUESTION becomes FACT; every fact is unchanged; only
+  the final OPEN FOR RAMA sentence is replaced. The STUDY lists it as an allocation note (section 19.3), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S128 OPEN QUESTION (P4 SQ-3). Facts: an exit leg the broker reports with an unmapped status stays watched with a
   > WARNING on each poll (MON L785-790); SL, TGT and EOD legs are skipped by the monitor's force-close pass (MON
@@ -2148,13 +2034,17 @@ RAMA.
   `_check_cnc_overnight_positions` reads broker positions only (ORC L755-756). OPEN FOR RAMA: whether A12 examines the
   first case at the handoff or P7's record is enough.
   Check (P7 CHECK A): CONFIRMED — OP L650 (`_pending_exit_retry` dict, memory only); CGM L159-253, L339-346; ORC L743-760 (`get_positions` at L756).
-- P7-S131 OPEN QUESTION (P6 SQ-1). Facts from the index (rule 11): reports/ is A15's (index L183) and
+- P7-S131 FACT (P6 SQ-1). Facts from the index (rule 11): reports/ is A15's (index L183) and
   scripts/backup_restore_drill.py is A03's (Appendix A, index L290). The readers named are reports/daily_report.py and
   reports/daily_trade_review.py (map: P6-S142 as confirmed; P7-S106 row 14) and the drill's table list (P7-S106 row 3).
-  None feeds a trading decision (map: P6-S088, P6-S133). OPEN FOR RAMA: whether that index placement settles the
-  question.
-  (corrected at E4: TODO)
+  None feeds a trading decision (map: P6-S088, P6-S133). Answered by the approved index (Round 6 E4 record, H5-1): the
+  readers are A15's and the drill is A03's; no question for Rama.
+  (corrected at E4: Round 8 E4 addendum Rev 1, P-6)
   Check (P7 CHECK A): CONFIRMED — Index L183 (reports/) and L290 (backup_restore_drill.py, A03). Note: P7-S106 row 14 as drafted does not name reports/daily_report.py; the correction to that row adds it (L127).
+  Resolution (Round 8 E4 addendum Rev 1, P-6): Claude's Round 6 E4 record, H5-1, accepted in ChatGPT's Round 6 review:
+  P6 SQ-1 is answered by the approved index and is not a scope question. The label becomes FACT and the last sentence is
+  replaced by the addendum's text. The STUDY lists it among the answered scope questions (section 19.2), not under OPEN
+  FOR RAMA.
   Draft wording:
   > - P7-S131 OPEN QUESTION (P6 SQ-1). Facts from the index (rule 11): reports/ is A15's (index L183) and
   > scripts/backup_restore_drill.py is A03's (Appendix A, index L290). The readers named are reports/daily_report.py and
@@ -2174,6 +2064,9 @@ RAMA.
     again (P7-S091 row 1; MON L992-994, L1020). OPEN FOR RAMA: whether the loss of redelivery is examined at A04, A10 or
     A11.
   Check (P7 CHECK A): CONFIRMED — SQ1: OP L1775-1780; P7-S046. SQ2: main.py L1629, L1773-1776, L2348 (the limiter shares `_shutdown_event`). An abort routes the placement to the emergency exit and hard kill on either leg; on the TGT leg it also leaves a live SL with no row (P7-M01; section D, open point 2). SQ3: MON L992-994, L1020. The scope questions are not answered here.
+  Resolution (Round 8 record, section 6; Round 8 E4 addendum Rev 1, "What stays open for Rama"): P7-SQ1 to SQ3 stay OPEN
+  FOR RAMA, unchanged in substance, with SQ2's facts as corrected by P7-S092 and P7-M01 (on the TGT leg the abort also
+  leaves a live SL with no row). Nothing is decided. The STUDY lists them in section 19.1.
 
 ### 15.3 Open points for Claude
 - P7-S133 OPEN QUESTION (points this writer could not settle from static reading).
@@ -2186,3 +2079,7 @@ RAMA.
      P7.
   4. P7-S006 row 3 and P7-S119: whether any DELIVERY trade reached the TGT-only route (A12's writers) is UNKNOWN.
   Check (P7 CHECK A): CONFIRMED — The cited facts exist: CGM L261-267; ORC L691-707; broker/rate_limiter.py L225-245 (the wait and the abort at L236-244 happen only while the bucket cannot supply tokens, L204-211). The adapter's NaN handling is A04's. Verdicts on the points are in section D.
+  Resolution (Round 8 record, section 4): point 1 (D1) CONFIRMED, no KNOWN DEFECT, and (d) fails (precision P-2; P7-S095
+  row 7); point 2 (D2) CORRECTED as in P7-S092 and P7-M01, reachability UNKNOWN / NOT ESTABLISHED; point 3 (D3)
+  CORRECTED, with precision P-1 (P7-S101 row 1), the adapter's NaN handling A04's; point 4 (D4) CONFIRMED: both routes
+  to the TGT-only placement rest on A12's writers for a DELIVERY trade. The writer's open points are carried as written.

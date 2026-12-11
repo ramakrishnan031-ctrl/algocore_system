@@ -1,0 +1,31 @@
+- P7-M02 [FACT; INTERPRETATION for the TypeError; occurrence UNKNOWN / NOT ESTABLISHED] (exit retry; A10's code,
+  cross-part failure route). Where it fits: P7-S091 row 6 and P7-S118. P7 does not carry the exit retry's SL-only
+  outcome.
+  **The path.** LIM returns `_partial_sl_only()` (tgt_broker_order_id None, tgt_price None; LIM L433-446) when:
+  - the TGT is unplaceable (L463);
+  - the TGT leg raises a BrokerError (L490);
+  - the TGT broker id is empty.
+
+  FEE passes the result on unchanged (FEE L205-211). The exit retry tests only `is_gtt` (OP L3650-3654); it has no
+  SL-only branch like the first placement's (OP L2955-2975). It builds a TGT OrderInsertSpec with broker_order_id None
+  and price None (OP L3678-3687). `insert_orders_atomic` evaluates `spec.price if spec.price > 0` (OM L387), and
+  `None > 0` raises TypeError (Python semantics, INTERPRETATION). The except at OP L3692-3703 then:
+  - cancels the live SL, with the None TGT id passed along (OP L3698-3701);
+  - fires the hard kill (OP L3702).
+
+  So a position the first placement would keep protected by its SL, flagged for the TGT retry, is unprotected and the
+  whole book is hard-killed. This is the P2 check's D1 (P2-S113 to P2-S115); the synthesis's failure-route table
+  (P7-S091 row 6, which names only the batch loss) and its AUDIT points (P7-S118) leave it out.
+  **KNOWN DEFECT rule:**
+  - (a) fails: the exit retry has no SL-only mechanism; a requirement the code does not implement fails (a), as in the
+    A01 C10e precedent;
+  - (b) holds by Python semantics;
+  - (c) is conditional: an exit retry is queued only after an LTP-validation error, and it must then meet a TGT
+    BrokerError or an unplaceable TGT.
+
+  Result: no KNOWN DEFECT.
+  (added at check: P7 CHECK section B)
+  Resolution (Round 8 record, section 3, P7-M02): ADOPTED. This is the P2 check's D1 (P2-S113 to P2-S115), which P7's
+  failure-route table (P7-S091 row 6) and AUDIT points (P7-S118) leave out. (a) fails (no mechanism; A01 C10e
+  precedent). No KNOWN DEFECT.
+

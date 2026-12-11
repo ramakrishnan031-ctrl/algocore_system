@@ -1,0 +1,41 @@
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. Every line reference is
+  at the baseline (paths relative to the clone).
+- **Abbreviations** (the draft's "as BRIEF_P7", written out): OP orders/order_placer.py; OM orders/order_manager.py; FEE
+  orders/full_entry_engine.py; LIM orders/order_protocol_limit.py; CO orders/order_protocol_co.py; STM
+  orders/smart_tgt_manager.py; BEM orders/breakeven_manager.py; SBM orders/sl_breach_monitor.py; SEM
+  orders/structure_exit_manager.py; TRM orders/tgt_retry_manager.py; SR orders/slippage_recorder.py; ST
+  orders/shadow_tracker.py; CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; ORC orders/order_reconciler.py (A12);
+  ZA broker/zerodha_adapter.py (A04); MON broker/order_monitor.py (A04); EV core/events.py; SS core/state_store.py
+  (A03); SYS config/system_config.yaml (committed values; production values UNKNOWN / NOT ESTABLISHED unless stated); CL
+  core/config_loader.py (A02); the draft adds PM orders/price_math.py (A09), KS capital/kill_switch.py (A13) and LF
+  data/live_feed.py (A05); "eod" is orders/eod_squareoff.py (A12).
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION,
+  written after the statement ID (the part writes them without brackets). What the code text shows is FACT; a
+  consequence resting only on Python, standard-library or SQLite semantics is INTERPRETATION. No statement in this file
+  carries KNOWN DEFECT (provisional) (Round 8 record, section 6); the KNOWN DEFECT tests the part made (conditions (a)
+  to (d) of A01_AUDIT section 1.6) are kept as corrected. OPEN FOR RAMA remains only in P7-S129, P7-S130 and P7-S132.
+  An inherited item's own classification is quoted unchanged, whatever it says.
+- **Searches:** every git grep in the clone carried the D-07 exclusions; "non-test" sets aside tests/ and
+  ops_dashboard/tests/. "map: Pn-Sxxx" names the part statement that led to a fact; the fact itself is proved from the
+  cited code. No finding classification, no V2 proposal, no recommendation.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P7 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line "(corrected at check: P7
+  CHECK A, P7-Snnn)" and/or "(corrected at E4: <record>, <point>)", then the Check line, then, where the record adds to,
+  narrows or departs from the check, "Resolution (<record>, <section or point>): <what it decided>", then "Draft
+  wording:" with the writer's text quoted (for tables, "Draft wording (rows n, m):" with only the changed rows; for
+  lists, "Draft wording (changed lines):"). A CONFIRMED statement shows the draft text and its Check line. An item that
+  the check found missing carries its check ID and "(added at check: P7 CHECK section B)", then a "Resolution" line
+  from the Round 8 record. The Round 8 record (section 2) directs the assembler to apply the check's corrected wording,
+  with Claude's precisions P-1 to P-5; the line ranges the record's section 2 lists in summary are not used where the
+  check gives the wording.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P7_CROSS_PART_SYNTHESIS_DRAFT.md` (SHA-256
+  `e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d`), its check `A11_P7_CHECK.md` (SHA-256
+  `4e90ae588e95324069edb4c86aa378e68d0f90efd0b40d7e468ae14daf1a67d3`), Claude's
+  `A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt` (SHA-256
+  `ece22f037e6039eabf7af0f284985af7c769012aa6299217d6fe27d48befe287`) and
+  `A11_ROUND8_E4_ADDENDUM_SCOPE_QUESTIONS_FOR_ASSEMBLY_REV1_2026-12-12.txt` (SHA-256
+  `beab272adcf87701cce2b33ed9da3fa5459919e56a727bfabd7e5fd784f1d48c`); the inherited-handoff ledger, Revision 3, as the
+  writer used it.

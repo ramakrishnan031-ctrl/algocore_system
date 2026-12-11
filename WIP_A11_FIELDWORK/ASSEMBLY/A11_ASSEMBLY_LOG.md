@@ -169,61 +169,61 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C147 | R6 s.4 (H5-1) | P6-S142 | E4-added correction | pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and A03 (backup_restore_drill.py) | DONE — EV-P6 s.13.3 P6-S142 |
 | C148 | R6 s.5 | P6 abbreviations (EV-P6 s.0) | E4 fix | MON = broker/order_monitor.py | DONE — EV-P6 s.0 Abbreviations (MON not carried; broker/order_monitor.py in full) and header |
 | C149 | R6 s.3 | L1-019, L1-025 answers (P6 s.11) | E4 (answers follow corrections) | follow P6-S102 and P6-S093 | DONE — EV-P6 s.11.2 L1-019 and L1-025 (answers follow P6-S102 and P6-S093; check notes quoted; Resolution lines) |
-| C150 | P7 CHECK A; R8 s.2 | P7-S009 | CORRECTED (table) | row 1: close_trade on the order-monitor thread only | PENDING |
-| C151 | P7 CHECK A; R8 s.2 | P7-S010 | CORRECTED | OM record_entry_fill omitted | PENDING |
-| C152 | P7 CHECK A; R8 s.2 | P7-S012 | CORRECTED (table) | row 5 line fix OP L2494-2502 | PENDING |
-| C153 | P7 CHECK A; R8 s.2 | P7-S013 | CORRECTED | SS L1718 selects needs_tgt_retry; "no decision reader" | PENDING |
-| C154 | P7 CHECK A; R8 s.2 | P7-S014 | CORRECTED (table) | row 3 OM L324 | PENDING |
-| C155 | P7 CHECK A; R8 s.2, s.5 (P-5) | P7-S015 | CORRECTED + E4 precision | SS L1125 paper-only (one line, not traced); ORC L3095, L3339 inserts | PENDING |
-| C156 | P7 CHECK A; R8 s.2 | P7-S023 | CORRECTED | store read before the order (OP L3879 -> L3835-3840) | PENDING |
-| C157 | P7 CHECK A; R8 s.2 | P7-S024 | CORRECTED (table) | rows 3 and 7 | PENDING |
-| C158 | P7 CHECK A; R8 s.2 | P7-S029 | CORRECTED | EXITING with no order when flat (OP L3889-3895) | PENDING |
-| C159 | P7 CHECK A; R8 s.2 | P7-S035 | CORRECTED | tags OP L2906, L3584; L3936 | PENDING |
-| C160 | P7 CHECK A; R8 s.2 | P7-S037 | CORRECTED | schema L158-161; ORC L494-496 | PENDING |
-| C161 | P7 CHECK A; R8 s.2 | P7-S038 | CORRECTED | SR async handlers; start-up on main | PENDING |
-| C162 | P7 CHECK A; R8 s.2 | P7-S043 | CORRECTED | KNOWN DEFECT reasons for two rows | PENDING |
-| C163 | P7 CHECK A; R8 s.2 | P7-S044 | CORRECTED (table) | rows 4, 6 and 8 (G5b guards; CHECK9 skip) | PENDING |
-| C164 | P7 CHECK A; R8 s.2 | P7-S047 | CORRECTED | exit retry's TGT-only call needs no flag | PENDING |
-| C165 | P7 CHECK A; R8 s.2 | P7-S050 | CORRECTED | CHECK2 works on broker positions (ORC L926-937) | PENDING |
-| C166 | P7 CHECK A; R8 s.2 | P7-S051 | CORRECTED | OP _timeout_recovery_lock; CGM and CG locks | PENDING |
-| C167 | P7 CHECK A; R8 s.2 | P7-S053 | CORRECTED | KNOWN DEFECT reasons for P7-S046, P7-S047 | PENDING |
-| C168 | P7 CHECK A; R8 s.2 | P7-S054 | CORRECTED (table) | row 1 TGT recomputed (OP L2872-2879) | PENDING |
-| C169 | P7 CHECK A; R8 s.2 | P7-S055 | CORRECTED (table) | rows 1, 4, 5, 6 and 8 | PENDING |
-| C170 | P7 CHECK A; R8 s.2 | P7-S056 | CORRECTED | the TGT retry route (FEE L213-236; OP L2786-2794) | PENDING |
-| C171 | P7 CHECK A; R8 s.2 | P7-S060 | CORRECTED | (b) G5b order of checks; (c) CGM start-up correction | PENDING |
-| C172 | P7 CHECK A; R8 s.2 | P7-S061 | CORRECTED | OP L2706; CGM L558-560 | PENDING |
-| C173 | P7 CHECK A; R8 s.2 | P7-S063 | CORRECTED | reachability reason completed | PENDING |
-| C174 | P7 CHECK A; R8 s.2 | P7-S064 | CORRECTED (table) | row 4: main.py L2406, L3190 | PENDING |
-| C175 | P7 CHECK A; R8 s.2 | P7-S072 | CORRECTED (table) | rows 1 and 7 | PENDING |
-| C176 | P7 CHECK A; R8 s.2 | P7-S081 | CORRECTED | main.py L3504-3797 threads start between steps 9 and 10 | PENDING |
-| C177 | P7 CHECK A; R8 s.2 | P7-S090 | CORRECTED | LIM except BrokerError class tests; main.py L4288-4293 | PENDING |
-| C178 | P7 CHECK A; R8 s.2 | P7-S091 | CORRECTED (table) | rows 1, 4 and 7 | PENDING |
-| C179 | P7 CHECK A; P7 CHECK D 2; R8 s.2 | P7-S092 | CORRECTED | rate_limiter L190-191 capacity, L214-223 wait, L236-244 abort; ZA L622; ZA L255-256 | PENDING |
-| C180 | P7 CHECK A; R8 s.2 | P7-S094 | CORRECTED (table) | row 7 backstop (every reconcile cycle; no per-GTT try) | PENDING |
-| C181 | P7 CHECK A; P7 CHECK D 3; R8 s.2, s.5 (P-1) | P7-S101 | CORRECTED (table) + E4 precision | row 1 band gate; P-1 (NaN and +inf apart; LONG/SHORT; the adapter's NaN handling stays A04's) | PENDING |
-| C182 | P7 CHECK A; R8 s.2, s.5 (P-1) | P7-S102 | CORRECTED + E4 precision | (1) +inf per P-1; (2) OM ceiling | PENDING |
-| C183 | P7 CHECK A; R8 s.2 | P7-S106 | CORRECTED (table) | rows 3, 14 and 18 | PENDING |
-| C184 | P7 CHECK A; R8 s.2 | P7-S111 | CORRECTED | SEM L75-76 unreferenced | PENDING |
-| C185 | P7 CHECK A; R8 s.2 | P7-S112 | CORRECTED | main.py L2974, L3098 | PENDING |
-| C186 | P7 CHECK A; P7 CHECK C; R8 s.2, s.5 (P-1) | P7-S113 | CORRECTED + E4 precision | L1-085 answer; +inf per P-1 | PENDING |
-| C187 | P7 CHECK A; P7 CHECK C; R8 s.2 | P7-S114 | CORRECTED | R-08, R-06 answers | PENDING |
-| C188 | P7 CHECK A; R8 s.2 | P7-S118 | CORRECTED | points 5 and 11 | PENDING |
-| C189 | P7 CHECK B; R8 s.3, s.5 (P-3) | P7-M01 | MISSED adopted + E4 precision | the closing order "is then attempted"; labels and KNOWN DEFECT test as given (no KNOWN DEFECT) | PENDING |
-| C190 | P7 CHECK B; R8 s.3 | P7-M02 | MISSED adopted | the exit retry's SL-only result (P2 check D1); (a) fails; no KNOWN DEFECT | PENDING |
-| C191 | P7 CHECK D 1; R8 s.4, s.5 (P-2) | P7-S095 row 7 | E4 precision + addition | condition (d) FAILS; the D1 addition adopted as INTERPRETATION | PENDING |
-| C192 | R8 s.5 (P-4); P7 CHECK D 5 | P7 open points (s.15.3) | E4 label fix | "P7-S054 row 9" -> "P7-S055 row 9" (the line fix itself right) | PENDING |
-| C193 | R8A P-6 | P7-S131 | E4 (corrected at E4) | label FACT; last sentence replaced by the given text | PENDING |
-| C194 | R8A P-7 | P7-S119 | E4 (corrected at E4) | label FACT; final OPEN FOR RAMA sentence replaced by the given allocation note | PENDING |
-| C195 | R8A P-7 | P7-S120 | E4 (corrected at E4) | as C194, with the P7-S120 text | PENDING |
-| C196 | R8A P-8 | P7-S121 | E4 (corrected at E4) | allocation note (P3-SQ1) | PENDING |
-| C197 | R8A P-8 | P7-S122 | E4 (corrected at E4) | allocation note (P3-SQ2) | PENDING |
-| C198 | R8A P-8 | P7-S123 | E4 (corrected at E4) | allocation note (P3-SQ3) | PENDING |
-| C199 | R8A P-8 | P7-S124 | E4 (corrected at E4) | allocation note (P3-SQ4) | PENDING |
-| C200 | R8A P-8 | P7-S125 | E4 (corrected at E4) | allocation note (P3-SQ5) | PENDING |
-| C201 | R8A P-8 | P7-S126 | E4 (corrected at E4) | allocation note (P4 SQ-1) | PENDING |
-| C202 | R8A P-8 | P7-S127 | E4 (corrected at E4) | allocation note (P4 SQ-2) | PENDING |
-| C203 | R8A P-8 | P7-S128 | E4 (corrected at E4) | allocation note (P4 SQ-3) | PENDING |
-| C204 | P7 CHECK C; R8 s.2 | L1-085, R-08, R-06 answers (P7 s.13.2) | CORRECTED answers | follow P7-S113, P7-S114 | PENDING |
+| C150 | P7 CHECK A; R8 s.2 | P7-S009 | CORRECTED (table) | row 1: close_trade on the order-monitor thread only | DONE — EV-P7 s.2.1 P7-S009 |
+| C151 | P7 CHECK A; R8 s.2 | P7-S010 | CORRECTED | OM record_entry_fill omitted | DONE — EV-P7 s.2.1 P7-S010 |
+| C152 | P7 CHECK A; R8 s.2 | P7-S012 | CORRECTED (table) | row 5 line fix OP L2494-2502 | DONE — EV-P7 s.2.2 P7-S012 |
+| C153 | P7 CHECK A; R8 s.2 | P7-S013 | CORRECTED | SS L1718 selects needs_tgt_retry; "no decision reader" | DONE — EV-P7 s.2.2 P7-S013 |
+| C154 | P7 CHECK A; R8 s.2 | P7-S014 | CORRECTED (table) | row 3 OM L324 | DONE — EV-P7 s.2.3 P7-S014 |
+| C155 | P7 CHECK A; R8 s.2, s.5 (P-5) | P7-S015 | CORRECTED + E4 precision | SS L1125 paper-only (one line, not traced); ORC L3095, L3339 inserts | DONE — EV-P7 s.2.3 P7-S015 |
+| C156 | P7 CHECK A; R8 s.2 | P7-S023 | CORRECTED | store read before the order (OP L3879 -> L3835-3840) | DONE — EV-P7 s.3.1 P7-S023 |
+| C157 | P7 CHECK A; R8 s.2 | P7-S024 | CORRECTED (table) | rows 3 and 7 | DONE — EV-P7 s.3.2 P7-S024 |
+| C158 | P7 CHECK A; R8 s.2 | P7-S029 | CORRECTED | EXITING with no order when flat (OP L3889-3895) | DONE — EV-P7 s.3.3 P7-S029 |
+| C159 | P7 CHECK A; R8 s.2 | P7-S035 | CORRECTED | tags OP L2906, L3584; L3936 | DONE — EV-P7 s.4 P7-S035 |
+| C160 | P7 CHECK A; R8 s.2 | P7-S037 | CORRECTED | schema L158-161; ORC L494-496 | DONE — EV-P7 s.4 P7-S037 |
+| C161 | P7 CHECK A; R8 s.2 | P7-S038 | CORRECTED | SR async handlers; start-up on main | DONE — EV-P7 s.4 P7-S038 |
+| C162 | P7 CHECK A; R8 s.2 | P7-S043 | CORRECTED | KNOWN DEFECT reasons for two rows | DONE — EV-P7 s.4 P7-S043 |
+| C163 | P7 CHECK A; R8 s.2 | P7-S044 | CORRECTED (table) | rows 4, 6 and 8 (G5b guards; CHECK9 skip) | DONE — EV-P7 s.5.1 P7-S044 |
+| C164 | P7 CHECK A; R8 s.2 | P7-S047 | CORRECTED | exit retry's TGT-only call needs no flag | DONE — EV-P7 s.5.2 P7-S047 |
+| C165 | P7 CHECK A; R8 s.2 | P7-S050 | CORRECTED | CHECK2 works on broker positions (ORC L926-937) | DONE — EV-P7 s.5.2 P7-S050 |
+| C166 | P7 CHECK A; R8 s.2 | P7-S051 | CORRECTED | OP _timeout_recovery_lock; CGM and CG locks | DONE — EV-P7 s.5.2 P7-S051 |
+| C167 | P7 CHECK A; R8 s.2 | P7-S053 | CORRECTED | KNOWN DEFECT reasons for P7-S046, P7-S047 | DONE — EV-P7 s.5.2 P7-S053 |
+| C168 | P7 CHECK A; R8 s.2 | P7-S054 | CORRECTED (table) | row 1 TGT recomputed (OP L2872-2879) | DONE — EV-P7 s.6.1 P7-S054 |
+| C169 | P7 CHECK A; R8 s.2 | P7-S055 | CORRECTED (table) | rows 1, 4, 5, 6 and 8 | DONE — EV-P7 s.6.2 P7-S055 |
+| C170 | P7 CHECK A; R8 s.2 | P7-S056 | CORRECTED | the TGT retry route (FEE L213-236; OP L2786-2794) | DONE — EV-P7 s.6.2 P7-S056 |
+| C171 | P7 CHECK A; R8 s.2 | P7-S060 | CORRECTED | (b) G5b order of checks; (c) CGM start-up correction | DONE — EV-P7 s.6.2 P7-S060 |
+| C172 | P7 CHECK A; R8 s.2 | P7-S061 | CORRECTED | OP L2706; CGM L558-560 | DONE — EV-P7 s.6.2 P7-S061 |
+| C173 | P7 CHECK A; R8 s.2 | P7-S063 | CORRECTED | reachability reason completed | DONE — EV-P7 s.6.2 P7-S063 |
+| C174 | P7 CHECK A; R8 s.2 | P7-S064 | CORRECTED (table) | row 4: main.py L2406, L3190 | DONE — EV-P7 s.7.1 P7-S064 |
+| C175 | P7 CHECK A; R8 s.2 | P7-S072 | CORRECTED (table) | rows 1 and 7 | DONE — EV-P7 s.8.1 P7-S072 |
+| C176 | P7 CHECK A; R8 s.2 | P7-S081 | CORRECTED | main.py L3504-3797 threads start between steps 9 and 10 | DONE — EV-P7 s.9.2 P7-S081 |
+| C177 | P7 CHECK A; R8 s.2 | P7-S090 | CORRECTED | LIM except BrokerError class tests; main.py L4288-4293 | DONE — EV-P7 s.10.1 P7-S090 |
+| C178 | P7 CHECK A; R8 s.2 | P7-S091 | CORRECTED (table) | rows 1, 4 and 7 | DONE — EV-P7 s.10.1 P7-S091 |
+| C179 | P7 CHECK A; P7 CHECK D 2; R8 s.2 | P7-S092 | CORRECTED | rate_limiter L190-191 capacity, L214-223 wait, L236-244 abort; ZA L622; ZA L255-256 | DONE — EV-P7 s.10.1 P7-S092 |
+| C180 | P7 CHECK A; R8 s.2 | P7-S094 | CORRECTED (table) | row 7 backstop (every reconcile cycle; no per-GTT try) | DONE — EV-P7 s.10.2 P7-S094 |
+| C181 | P7 CHECK A; P7 CHECK D 3; R8 s.2, s.5 (P-1) | P7-S101 | CORRECTED (table) + E4 precision | row 1 band gate; P-1 (NaN and +inf apart; LONG/SHORT; the adapter's NaN handling stays A04's) | DONE — EV-P7 s.11.3 P7-S101 |
+| C182 | P7 CHECK A; R8 s.2, s.5 (P-1) | P7-S102 | CORRECTED + E4 precision | (1) +inf per P-1; (2) OM ceiling | DONE — EV-P7 s.11.3 P7-S102 |
+| C183 | P7 CHECK A; R8 s.2 | P7-S106 | CORRECTED (table) | rows 3, 14 and 18 | DONE — EV-P7 s.12 P7-S106 |
+| C184 | P7 CHECK A; R8 s.2 | P7-S111 | CORRECTED | SEM L75-76 unreferenced | DONE — EV-P7 s.13.1 P7-S111 |
+| C185 | P7 CHECK A; R8 s.2 | P7-S112 | CORRECTED | main.py L2974, L3098 | DONE — EV-P7 s.13.1 P7-S112 |
+| C186 | P7 CHECK A; P7 CHECK C; R8 s.2, s.5 (P-1) | P7-S113 | CORRECTED + E4 precision | L1-085 answer; +inf per P-1 | DONE — EV-P7 s.13.2 P7-S113 |
+| C187 | P7 CHECK A; P7 CHECK C; R8 s.2 | P7-S114 | CORRECTED | R-08, R-06 answers | DONE — EV-P7 s.13.2 P7-S114 |
+| C188 | P7 CHECK A; R8 s.2 | P7-S118 | CORRECTED | points 5 and 11 | DONE — EV-P7 s.14.2 P7-S118 |
+| C189 | P7 CHECK B; R8 s.3, s.5 (P-3) | P7-M01 | MISSED adopted + E4 precision | the closing order "is then attempted"; labels and KNOWN DEFECT test as given (no KNOWN DEFECT) | DONE — EV-P7 s.10.1 P7-M01 |
+| C190 | P7 CHECK B; R8 s.3 | P7-M02 | MISSED adopted | the exit retry's SL-only result (P2 check D1); (a) fails; no KNOWN DEFECT | DONE — EV-P7 s.10.1 P7-M02 |
+| C191 | P7 CHECK D 1; R8 s.4, s.5 (P-2) | P7-S095 row 7 | E4 precision + addition | condition (d) FAILS; the D1 addition adopted as INTERPRETATION | DONE — EV-P7 s.10.3 P7-S095 row 7: (d) fails, citing P-2; D1 addition as INTERPRETATION; Resolution line |
+| C192 | R8 s.5 (P-4); P7 CHECK D 5 | P7 open points (s.15.3) | E4 label fix | "P7-S054 row 9" -> "P7-S055 row 9" (the line fix itself right) | DONE — no text in the P7 draft carries the label "P7-S054 row 9" (it is in the P7 check, section D5, and in the writer's hand-back; the draft cites OP L2707 in P7-S055 row 9); EV-P7 unchanged; recorded in the log (N-19) and in the P7-S133 Resolution line context |
+| C193 | R8A P-6 | P7-S131 | E4 (corrected at E4) | label FACT; last sentence replaced by the given text | DONE — EV-P7 s.15.1 P7-S131 |
+| C194 | R8A P-7 | P7-S119 | E4 (corrected at E4) | label FACT; final OPEN FOR RAMA sentence replaced by the given allocation note | DONE — EV-P7 s.15.1 P7-S119 |
+| C195 | R8A P-7 | P7-S120 | E4 (corrected at E4) | as C194, with the P7-S120 text | DONE — EV-P7 s.15.1 P7-S120 |
+| C196 | R8A P-8 | P7-S121 | E4 (corrected at E4) | allocation note (P3-SQ1) | DONE — EV-P7 s.15.1 P7-S121 |
+| C197 | R8A P-8 | P7-S122 | E4 (corrected at E4) | allocation note (P3-SQ2) | DONE — EV-P7 s.15.1 P7-S122 |
+| C198 | R8A P-8 | P7-S123 | E4 (corrected at E4) | allocation note (P3-SQ3) | DONE — EV-P7 s.15.1 P7-S123 |
+| C199 | R8A P-8 | P7-S124 | E4 (corrected at E4) | allocation note (P3-SQ4) | DONE — EV-P7 s.15.1 P7-S124 |
+| C200 | R8A P-8 | P7-S125 | E4 (corrected at E4) | allocation note (P3-SQ5) | DONE — EV-P7 s.15.1 P7-S125 |
+| C201 | R8A P-8 | P7-S126 | E4 (corrected at E4) | allocation note (P4 SQ-1) | DONE — EV-P7 s.15.1 P7-S126 |
+| C202 | R8A P-8 | P7-S127 | E4 (corrected at E4) | allocation note (P4 SQ-2) | DONE — EV-P7 s.15.1 P7-S127 |
+| C203 | R8A P-8 | P7-S128 | E4 (corrected at E4) | allocation note (P4 SQ-3) | DONE — EV-P7 s.15.1 P7-S128 |
+| C204 | P7 CHECK C; R8 s.2 | L1-085, R-08, R-06 answers (P7 s.13.2) | CORRECTED answers | follow P7-S113, P7-S114 | DONE — EV-P7 s.13.2 P7-S113 (L1-085 answer) and P7-S114 (R-08, R-06 A11-side lines) |
 | C205 | R4 s.6 | STUDY s.14 | E4 lead | the ORC L4088-4089 alert_watcher pointer, citing R4 s.6 and P1-S085, P3-S020, P7-S093 | PENDING |
 
 ## 2. BC table (binding record, section 4)
@@ -294,6 +294,28 @@ decided by the assembler; every item is for Claude.
 - N-16 (P6-S048, P6-S087). The corrected texts follow the check's wording; the record's added detail (P6-S048: "for a
   timestamp near year 1"; P6-S087: its five examples, used in the corrected sentence with "the check lists the others")
   is in the Resolution lines.
+- N-17 (placement of P7's adopted MISSED items; same basis as N-01). The check says P7-M01 fits "P7-S091 row 4, P7-S092
+  and P7-S118 point 5" and P7-M02 "P7-S091 row 6 and P7-S118"; both are carried at the end of EV-P7 s.10.1 (escaping
+  paths), after P7-S092.
+- N-18 (Round 8 record, section 2, summary ranges). The Round 8 record directs the assembler to apply the check's
+  corrected wording with precisions P-1 to P-5. Its section 2 summary gives some ranges that differ slightly from the
+  check's notes: P7-S055 row 1 KS L1539-1541 (check: KS L1535-1543, the UPDATE at L1539-1543), row 4 KS L1651 (check: KS
+  L1649-1654), row 8 ORC L2466-2471 (check: ORC L2470); P7-S094 ORC L686-707, L833 and CGM L182-200 (check: ORC L833,
+  L660-667). The check's ranges are used. Not a conflict in substance; recorded for Claude.
+- N-19 (precision P-4). No text in the P7 draft carries the label "P7-S054 row 9": it occurs in the P7 check (section D,
+  point D5) and, per the record, in the writer's hand-back and BRIEF_P7_CHECK; the draft already cites OP L2707 in
+  P7-S055 row 9. EV-P7 is unchanged on this point (ledger row C192).
+- N-20 (precision P-8 and its acceptance). The addendum (Revision 1) says P-8 "is put to ChatGPT for acceptance in the
+  Round 9 readiness report, Revision 1, section 3" and that, if not accepted, Claude removes the section and restores
+  P7-S121 to P7-S128 to section 19.1. The assembler applied P-8 as the pinned addendum and BRIEF_ASSEMBLY direct; the
+  acceptance itself is not among the assembler's inputs. Reported to Claude.
+- N-21 (P7-S133, point 1). The writer's open point says condition (d) "was judged not established ... the judgement on
+  (d) is for the AUDIT". The statement is carried as written (CONFIRMED; it records the writer's open points), with a
+  Resolution line giving the Round 8 outcome ((d) fails, P-2). Reported to Claude in case the open-point text should
+  also change.
+- N-22 (OPEN FOR RAMA in replaced statements). In P7-S119 to P7-S128 and P7-S131 the final text holds no "OPEN FOR
+  RAMA"; the words remain only inside their "Draft wording" quotes and in the Resolution lines that name the replaced
+  sentence.
 
 ## 4. Self-check
 

@@ -1,0 +1,22 @@
+- N-17 (placement of P7's adopted MISSED items; same basis as N-01). The check says P7-M01 fits "P7-S091 row 4, P7-S092
+  and P7-S118 point 5" and P7-M02 "P7-S091 row 6 and P7-S118"; both are carried at the end of EV-P7 s.10.1 (escaping
+  paths), after P7-S092.
+- N-18 (Round 8 record, section 2, summary ranges). The Round 8 record directs the assembler to apply the check's
+  corrected wording with precisions P-1 to P-5. Its section 2 summary gives some ranges that differ slightly from the
+  check's notes: P7-S055 row 1 KS L1539-1541 (check: KS L1535-1543, the UPDATE at L1539-1543), row 4 KS L1651 (check: KS
+  L1649-1654), row 8 ORC L2466-2471 (check: ORC L2470); P7-S094 ORC L686-707, L833 and CGM L182-200 (check: ORC L833,
+  L660-667). The check's ranges are used. Not a conflict in substance; recorded for Claude.
+- N-19 (precision P-4). No text in the P7 draft carries the label "P7-S054 row 9": it occurs in the P7 check (section D,
+  point D5) and, per the record, in the writer's hand-back and BRIEF_P7_CHECK; the draft already cites OP L2707 in
+  P7-S055 row 9. EV-P7 is unchanged on this point (ledger row C192).
+- N-20 (precision P-8 and its acceptance). The addendum (Revision 1) says P-8 "is put to ChatGPT for acceptance in the
+  Round 9 readiness report, Revision 1, section 3" and that, if not accepted, Claude removes the section and restores
+  P7-S121 to P7-S128 to section 19.1. The assembler applied P-8 as the pinned addendum and BRIEF_ASSEMBLY direct; the
+  acceptance itself is not among the assembler's inputs. Reported to Claude.
+- N-21 (P7-S133, point 1). The writer's open point says condition (d) "was judged not established ... the judgement on
+  (d) is for the AUDIT". The statement is carried as written (CONFIRMED; it records the writer's open points), with a
+  Resolution line giving the Round 8 outcome ((d) fails, P-2). Reported to Claude in case the open-point text should
+  also change.
+- N-22 (OPEN FOR RAMA in replaced statements). In P7-S119 to P7-S128 and P7-S131 the final text holds no "OPEN FOR
+  RAMA"; the words remain only inside their "Draft wording" quotes and in the Resolution lines that name the replaced
+  sentence.

@@ -10,3 +10,4 @@
 12-Dec-2026 01:55 IST assembler EV-P6 done (143 draft statements carried, 13 corrected incl. P6-S142 at E4, 3 added at check, total 146; L1-019 and L1-025 answers follow the corrections; MON abbreviation not carried; ledger rows C132-C149 DONE; notes N-13 to N-16)
 12-Dec-2026 01:57 IST assembler EV-P7 corrections P7-S009 to P7-S053 (18 statements, ledger rows C150-C167 applied, not yet marked) done
 12-Dec-2026 02:01 IST assembler EV-P7 corrections P7-S054 to P7-S118 (21 statements, ledger rows C168-C188, and P7-S095 row 7 per P-2) done
+12-Dec-2026 02:03 IST assembler EV-P7 done (133 draft statements carried, 51 corrected: 39 at check, 12 at E4 only; 2 added at check, total 135; P-1 to P-8 applied; ledger rows C150-C204 DONE; notes N-17 to N-22)

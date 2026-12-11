@@ -387,7 +387,129 @@ STATUS: DONE
   not excluded. Each consequence beyond these pointers belongs to the part or topic named.
 
 ## 4. The monitor: each reconcile pass, gathering, matching and every outcome (F21, F23, F24)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 4.1 One reconcile pass, in execution order
+- P5-S043 FACT (entry and the in-hours flag): `reconcile(self, *, in_hours=None) -> List[str]` (CGM L108). With
+  `in_hours` None it calls `bool(self._in_hours())` (CGM L111-112), the market-hours predicate of main.py L3108
+  (`market_windows.is_market_open(now)`; A01's); the start-up call passes nothing (ORC L437) and the poll call passes
+  `in_hours=True` (ORC L687). CGM does not guard the predicate: an exception there leaves reconcile and is caught by
+  ORC L438 (start-up), which logs ERROR and skips the whole pass.
+- P5-S044 FACT (the order of a pass): (1) if `in_hours` and the pre-open queue is not empty, `_drain_preopen()` runs
+  first, before any broker read (CGM L119-120; section 6); (2) `_gather()` (CGM L122); if it returns None the pass
+  returns `[*actions, "deferred:broker_unavailable"]` with nothing else done (CGM L123-125); (3)
+  `rows = self._store.get_active_gtt_states()` (CGM L128; `SELECT * FROM gtt_state WHERE status = 'ACTIVE'`,
+  core/state_store.py L2379-2382), not inside a try; (4) `_announce_paper_carry_blind_spot(rows)` (CGM L132), which
+  returns `[]` at once unless `self._mode == "PAPER"` (CGM L393-394), so in Live it does nothing (the rest of that
+  method is paper-only and is not traced, rule 9); (5) the rows are grouped by trade_id and every trade with more than
+  one ACTIVE row gets `_soft_kill(...)` (CGM L135-142); (6) every row of a trade with exactly one ACTIVE row goes to
+  `_handle_row(r, broker_gtts, held_qty, in_hours)` (CGM L144-147); (7) `_orphan_sweep_and_cap(broker_gtts, rows)`
+  (CGM L150; section 6); (8) the effect counter adds `len(actions)` if any (CGM L154-155), and the list is returned
+  (CGM L156). Neither caller reads the returned list (ORC L437, L687).
+- P5-S045 FACT (exceptions inside a pass): there is no try around steps (3) to (7) (CGM L128-150) and none per row
+  (CGM L144-147). An exception from the ACTIVE-row read, from a store write inside `_handle_row` that is not itself
+  guarded (for example `touch_gtt_state_verified` at CGM L511, `set_gtt_state_needs_review` at CGM L661, the store
+  calls of `_finalize_gtt_exit` outside its try, section 5) or from the orphan sweep's row read (CGM L339) leaves
+  reconcile; the later rows of that pass are not handled, the orphan sweep and the counter are skipped, and the
+  reconciler's catch logs ERROR "cnc_gtt_monitor startup reconcile failed" (ORC L438-439) or "cnc_gtt_monitor.reconcile
+  failed" (ORC L688-689); no alert is sent by either catch. The next pass starts again from step (1).
+
+### 4.2 Gathering (A04's reads at their call sites)
+- P5-S046 FACT (`_gather`, CGM L434-483): inside one try it calls `self._adapter.get_gtts() or []`,
+  `self._adapter.get_holdings() or []` and `self._adapter.get_positions() or []` (CGM L437-440); any exception
+  (`except Exception`) is logged ERROR "cnc_gtt_monitor: broker gather failed", alerted WARNING "GTT reconcile
+  deferred" and turned into a None return (CGM L441-445), so one failed read defers the whole pass. The rate limiter's
+  errors (rule 7) are caught here too. A04's contracts as relied on: `get_gtts` returns `list(res or [])`
+  (broker/zerodha_adapter.py L945), so a None SDK answer is an empty list; `get_holdings` iterates `raw or []`
+  (L993) and `get_positions` takes `raw.get("net", [])` only when the answer is a dict, else `[]` (L1277). The Y4 rule
+  in the docstrings ("never treat no-data as no-positions", CGM L24-26, L435-436) is implemented for exceptions only;
+  an empty list from any of the three reads is used as the broker's answer (CGM L437-440). (L1-034, R-10, section 12)
+- P5-S047 FACT (the broker-GTT map): for each element `g`, `gid = g.get("id")` when `g` is a dict, else
+  `getattr(g, "id", None)`; when `gid` is not None the map gets `broker_gtts[str(gid)] = g` (CGM L447-451). An element
+  without an id is skipped silently; a repeated id keeps the last element. The GTT payload is the SDK's own dict,
+  not translated by the adapter (broker/zerodha_adapter.py L941-945; A04 CS-12). (L1-046, section 12)
+- P5-S048 FACT (the held quantity per symbol): for every holdings row `sym = getattr(h, "symbol", None) or
+  h.get("symbol")` (dict only) and `qty = getattr(h, "qty", 0) or h.get("qty", 0)` (dict only), and when `sym` is
+  truthy `held[sym] = held.get(sym, 0) + int(qty)` (CGM L453-458): every row counts, whatever its product or sign,
+  and repeated symbols are summed. For every positions row whose `str(product).upper()` is "CNC" (CGM L459-462),
+  `held[sym] += max(0, int(qty))` (CGM L463-482): a negative (sold) same-day CNC position adds 0, a positive one adds its
+  quantity; non-CNC positions are ignored. Only the product is upper-cased; symbols are used as the broker gives them
+  (CGM L455, L463). A04's Live rows: Holding objects with `qty = quantity + t1_quantity`, rows whose total is 0 dropped,
+  product as given (default "CNC") (broker/zerodha_adapter.py L992-1002); Position objects from the "net" list with
+  quantity 0 dropped and product as given (L1277-1288). (L1-041, L1-042, L1-051, section 12)
+- P5-S049 INTERPRETATION and UNKNOWN (what the held figure means): `held` is the account's whole quantity of the
+  symbol (all holdings rows plus same-day CNC buys), not the trade's: shares of the same symbol held for any other
+  reason (a human holding, another trade) are included (CGM L453-482). Whether the broker can report the same shares
+  both in holdings (`t1_quantity`) and in the net positions on the day after a buy, which this sum would count twice,
+  is the broker's behaviour: UNKNOWN / NOT ESTABLISHED (A04; the comment at CGM L466-481 describes one T+1 case as
+  intent text). A negative holdings total is not dropped by the adapter (it drops only 0, L995) nor by the monitor, and
+  would lower `held` (A04 RD-16's UNKNOWN stays).
+
+### 4.3 Matching a gtt_state row with the broker (F23)
+- P5-S050 FACT (keys compared): a row is matched with the broker GTT by `str(r["gtt_id"])` against the map's string
+  keys (CGM L488, L498), with the held quantity by the exact symbol string `r["symbol"]` (CGM L489, L491), and its
+  quantity `int(r["qty"])` is compared with `held` by equality (CGM L490, L510, L515, L531). The broker GTT's status is
+  read as `str(bg.get("status", "")).lower()` when the entry is a dict, else "" (CGM L499). `_handle_row` does not read
+  or compare the broker GTT's trigger values, leg prices, leg quantities, transaction type or exchange
+  (CGM L486-541), does not read the trades row (status, qty_filled, direction) and does not compare the row with the
+  placer's hot cache. (L1-046, section 12)
+- P5-S051 INTERPRETATION (what the matching cannot see): a GTT whose prices or leg quantity were changed at the broker
+  (for example by hand) is "healthy" if it is active and the account holds exactly the row's quantity (CGM L510-512);
+  a trade whose status is no longer OPEN or PARTIAL but whose gtt_state row is still ACTIVE is handled by the same
+  ladder (the trade status is tested only inside `_finalize_gtt_exit`, section 5).
+
+### 4.4 Every outcome of `_handle_row` (F21, F24), in the order of the code
+- P5-S052 FACT (rows flagged for review): `if r["needs_review"]: return f"needs_review:{symbol}"` (CGM L495-496) runs
+  before any broker comparison: no action, no alert, no write. Such a row still counts in the M2 grouping (CGM
+  L135-142) and in the orphan sweep's set of ACTIVE ids (CGM L323), so its broker GTT is neither recreated nor
+  swept. No A11 code clears the flag (section 7, P5-S093).
+- P5-S053 FACT (rung 1, the broker reports "triggered"): `triggered = bg is not None and bg_status == "triggered"`
+  (CGM L500). If triggered and `held == 0`: `_finalize_gtt_exit(r, reason="GTT_EXIT")` (CGM L504-506; section 5); if
+  triggered and `held != 0` (including a negative `held`): `_reprotect(r, held, why="F6: GTT triggered but holding
+  still > 0")` (CGM L507; section 6). The code does not read which leg fired or the result of the leg's order in the
+  payload (CGM L498-507).
+- P5-S054 FACT (rung 2, healthy): if the broker reports "active" (CGM L501) and `held == row_qty`:
+  `self._store.touch_gtt_state_verified(r["gtt_id"], self._now())` (`UPDATE gtt_state SET last_verified_at = ?,
+  updated_at = ? WHERE gtt_id = ?`, core/state_store.py L2414-2421) and `return f"healthy:{symbol}"` (CGM L510-512).
+- P5-S055 FACT (rung 3, quantity mismatch): if `held > 0 and held != row_qty` (whatever the broker status, except
+  "triggered", which rung 1 took): `_qty_mismatch(r, held, gtt_present=present_active)` (CGM L515-516; section 6).
+- P5-S056 FACT (rung 4, nothing held): if `held == 0`: when the GTT is active, a forensic log
+  "orphan_active_gtt_flat" (CGM L523-524), `_safe_delete_gtt(r["gtt_id"])` (CGM L525) and `_finalize_gtt_exit(r,
+  reason="GTT_EXIT")` (CGM L526); otherwise (GTT absent or in any status other than active or triggered)
+  `_finalize_gtt_exit(r, reason="GTT_EXIT")` (CGM L527-528). The finalization runs whether or not the delete succeeded
+  (`_safe_delete_gtt` swallows its errors, CGM L714-718).
+- P5-S057 FACT (rung 5, GTT not active or triggered and the holding equals the row): if `held == row_qty`: in hours,
+  `_recreate(r, held, old_status="EXPIRED", why="GTT missing; holding intact")` (CGM L531-534); out of hours,
+  `_queue_preopen(r, held)`, a WARNING alert "GTT missing pre-open — <symbol>" and `return f"queued_preopen:{symbol}"`
+  (CGM L535-539) (section 6).
+- P5-S058 FACT (fall-through): any other case returns `f"noop:{symbol}"` (CGM L541) with no action. INTERPRETATION:
+  after rungs 1 to 5 this is reached only when `held < 0` and the GTT is not triggered (with `held < 0`, rungs 2 to 5
+  all fail: `held` cannot equal a stored positive qty... unless the row's qty is itself negative or zero, which
+  place_for_fill does not prevent (CG L127; section 10)); `held` can be negative only through a negative holdings row
+  (P5-S049).
+- P5-S059 FACT (the broker statuses the code names, and the others): `_handle_row` names only "triggered" and "active"
+  (CGM L500-501); `adopt_orphan_gtts` and the orphan sweep name only "active" (CGM L185, L326). Every other value the
+  broker may send (for example "cancelled", "expired", "rejected", "deleted" or "disabled"; A04's paper record lists
+  "active|triggered|cancelled|expired|rejected|deleted", broker/zerodha_adapter.py L813), an empty or missing status,
+  a non-dict entry and a GTT absent from the list are all treated alike, as "neither active nor triggered": rung 3,
+  4 or 5 then decides on `held` alone. Consequences in the code: a broker-cancelled or broker-rejected GTT with the
+  holding intact is recreated in hours and its old row marked "EXPIRED" (CGM L531-534, L631); with nothing held the
+  trade is finalised as "GTT_EXIT" (CGM L527-528). The gtt_state statuses that A11 code writes are TRIGGERED, EXPIRED
+  and CLEANED (CGM L555, L605, L621, L631-L633, L687) and ACTIVE by insert (CG L210-221; CGM L234-240); `git grep` of
+  `set_gtt_state_status` in non-test files finds no production write of CANCELLED or REJECTED (the only CANCELLED write
+  is A19's script, scripts/t2_cnc_gtt_realtest.py L345). (L1-016, R-27, section 12)
+- P5-S060 INTERPRETATION (empty answers through the ladder): because an empty `get_gtts`, `get_holdings` or
+  `get_positions` answer is used as data (P5-S046), an empty holdings-and-positions answer while the GTTs are listed
+  would send every ACTIVE row to rung 4: an active GTT would be deleted at the broker and the trade finalised as
+  "GTT_EXIT" (CGM L519-526); an empty GTT list with the holdings intact would send every row to rung 5 and place a
+  second GTT while the first may still stand at the broker (CGM L531-534; section 6). Whether the broker or SDK ever
+  answers a successful call with an empty or None body while positions exist is UNKNOWN / NOT ESTABLISHED (A04 RD-05 and
+  OA-17 stay with A04).
+- P5-S061 FACT (more than one ACTIVE row for a trade, "M2"): for every trade_id with more than one ACTIVE row the pass
+  calls `_soft_kill(">1 ACTIVE GTT for trade <id> (gtt_ids=[...]) — ownership ambiguity")` (CGM L138-142) and skips
+  those rows in the ladder (CGM L144-146): no broker comparison, no delete, no status write. The soft kill and its
+  CRITICAL alert repeat on every pass while the rows stay ACTIVE (no once-latch for this case, CGM L134-147, L720-728;
+  section 6).
 
 ## 5. The GTT exit finalization: close, price, financials, capital release, publication, writes
 STATUS: IN PROGRESS

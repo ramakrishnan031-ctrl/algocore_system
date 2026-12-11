@@ -8,7 +8,7 @@
 - Check started: 11-Dec-2026 17:41 IST
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS (continues at P3-S084)
+STATUS: IN PROGRESS (all 118 rows entered; final review pending)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
 baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
@@ -99,6 +99,41 @@ leads only.
 | P3-S081 | CONFIRMED | INTERPRETATION; SBM L257-283; orders/order_reconciler.py L2884-2891 (guard: `leg = 'EOD' AND order_type = 'MARKET' AND status IN ('PENDING','SUBMITTED','OPEN')`, no product term), whose meaning is A12's. |
 | P3-S082 | CONFIRMED | SBM L67, L171, L106-107, L290-295, L20; `reset_fired` / `fired_count` have no non-test caller (grep). |
 | P3-S083 | CONFIRMED | INTERPRETATION; SBM L140-158, L171. |
+| P3-S084 | CONFIRMED | STM L563-566, L548-558, L570-574, L581-589, L699-725, L664-680, L601-615, L682-697; core/state_store.py L2216-2236. Note: guard (c) applies to "LONG" and "SHORT" only (see P3-S036). |
+| P3-S085 | CONFIRMED | OP L2488-2515; STM L679; scripts/eod_cleanup.py L185; orders/order_reconciler.py L4081-4158 (check8 reads `smart_tgt_state` and the CO row and only logs; no write or modify). The grep also shows core/migrations.py L40, L117 (table lists), config/expected_managers.yaml L184-190, core/evidence_artefact_manifest.txt L80 and ops_dashboard logger/label lists; none calls STM. `stop()` (STM L222-223) also clears tracking, at shutdown. |
+| P3-S086 | CONFIRMED | BEM L406-412, L264-269, L196-198, L223-235, L313-315; OP L2517-2526. |
+| P3-S087 | CONFIRMED | SBM L140-158, L106-107, L116-120, L65, L96-100. |
+| P3-S088 | CONFIRMED | INTERPRETATION summary consistent with P3-S084 to P3-S087 as checked; OP L2174-2175, L2204-2208; SBM L140-158. |
+| P3-S089 | CONFIRMED | STM L265-280, L141-143, L283, L646, L316, L560, L597; scripts/eod_cleanup.py L185; OP L2488-2506; core/schema.sql L183. |
+| P3-S090 | CONFIRMED | STM L173-204, L195; L789-828. |
+| P3-S091 | CONFIRMED | INTERPRETATION / UNKNOWN; STM L596-646, L636-644. |
+| P3-S092 | CONFIRMED | BEM L96-98, L387-419; no store write. |
+| P3-S093 | CONFIRMED | SBM L63-67, L133-159, L250-288; no read of `exit_reason` or the 'EOD' row. |
+| P3-S094 | CONFIRMED | core/config_loader.py L1671-1701, L1686, L1687-1691, L2018; config/system_config.yaml L641-646; OP L1746-1750; ops_dashboard/backend/services/capacity.py L127, L303-307; main.py L2986-2987; STM L97-98, L107, L110, L397, L695, L771-773. Search (all non-test files, every form) also finds only section labels in ops_dashboard/backend/services/audit.py L81 and config_view.py L48 (display grouping, no key read). |
+| P3-S095 | CONFIRMED | strategies/schema.py L99-101, L105-108, L236-242; comments core/schema.sql L722-723, orders/cnc_gtt.py L11; config/strategies/: 16 files, 13 `smart_tgt_enabled: true`, 3 false (the three named), all 16 at 0.005 / 0.003, no `trailing_sl` key; readers OP L2178, L2190-2192, core/config_auditor.py L217-237, main.py L3429-3441. |
+| P3-S096 | CONFIRMED | main.py L2979, L2982; STM L65, L144-147; BEM L78-80; SBM L49-51; orders/price_math.py L27, L124, L159. |
+| P3-S097 | CONFIRMED | INTERPRETATION; OP L2204-2208 (no `enabled` term), main.py L2979; every non-test reader of the key: OP L1749 (getattr, notification text) and ops_dashboard/backend/services/capacity.py L304 (display); none in STM, BEM, SBM, main.py or scripts (grep, all forms). Comments config/system_config.yaml L642, core/config_loader.py L1687; core/schema.sql L722-723; OP L2230-2231. See section D, point 5. |
+| P3-S098 | CONFIRMED | Thread attribution from the caller chains: main.py L2973-2989, L3976, L1752-1755; data/candle_store.py L113-117; STM L145-147; data/live_feed.py L151, L522, L378-424. |
+| P3-S099 | CONFIRMED | STM L444-445, L457-458, L465-466, L224-225, L448-452, L487-492, L217 (the only non-test caller of `_flush_inflight`), L548, L591-600, L645-652, L282-295; core/state_store.py L208, L215-225. |
+| P3-S100 | CONFIRMED | INTERPRETATION (list semantics); STM L215, L448-452, L487-492. |
+| P3-S101 | CONFIRMED | BEM L134-146, L161-164, L170-171, L183-184, L196-207, L223-235, L313-320, L311, L349-350; SBM L88-90, L96-100, L112, L103, L183-203, L221-237. |
+| P3-S102 | CONFIRMED | INTERPRETATION; main.py L2964-2969; data/live_feed.py L602-618. |
+| P3-S103 | CONFIRMED | data/candle_store.py L197-201, L353-368; STM L150-151, L171; main.py L2973-2988, L3944, L2993; STM L366-370. |
+| P3-S104 | CONFIRMED | Pointer only. |
+| P3-S105 | CONFIRMED | Each path checked: STM L173, L186-193, L260-264, L265-295, L316, L372-373, L549-558, L581-589, L601-615, L664-697, L653-662, L469-478, L453-458; OP L2233-2240, L2510-2515; main.py L3976. (The terminal path's unregister DELETE, L679 -> L316, also propagates, as in (c).) |
+| P3-S106 | CONFIRMED | BEM L176-180, L414-419, L264-269, L111-112, L295-385; OP L2194-2199, L2521-2526; SBM L82-159 (no handler), L79-80, L196-203, L238-242, L284-288. |
+| P3-S107 | CONFIRMED | STM L754-757; ZA L1109-1114, L564-569; BEM L279-294; SBM L212-216; main.py L2522, L2989, L3088; BEM L106-107, SBM L74-75; ZA L1135 (`quantity=None` when qty not given); SBM L111. See section D, point 9. |
+| P3-S108 | CONFIRMED | INTERPRETATION (float semantics); BEM L110, L128, L210, L219-235; SBM L78, L85, L113, L117-120. |
+| P3-S109 | CONFIRMED | CO L122-135 (L128, L131). |
+| P3-S110 | CONFIRMED | CO L91-165 (one placement; L158-159, L164); OP L4662, L4666-4675, L4680; core/state_store.py L2216-2236; STM L548, L560, L596-600; SBM L149-155. |
+| P3-S111 | CONFIRMED | CO L98, L111-113, L42. |
+| P3-S112 | CONFIRMED | UNKNOWN / NOT ESTABLISHED is the right label: ZA L1131-1137 shows the request only. |
+| P3-S113 | CORRECTED (interpretation) | FACT parts confirmed: OP L232 (import), L21 (OP4 text), no other `new_trade_id` in OP; OM L54, L200, L208. The INTERPRETATION overstates: `place()` (OP L871) obtains the id from `self._om.create_trade(...)` (OP L996), whose body assigns `trade_id = new_trade_id()` (OM L175, L208); so OP4's "assigned via core.ids.new_trade_id() inside place()" is right about the function and the outer call, and only omits that OM makes the call. The import is unused in OP (FACT). |
+| P3-S114 | CONFIRMED | BEM L281-294; STM imports (L50-59); SBM L32-36; ZA L1111-1112, L1131-1137; orders/price_math.py L208-210 (a SELL limit can round down to 0.0). UNKNOWN for the broker's answer. |
+| P3-S115 | CONFIRMED | UNKNOWN / NOT ESTABLISHED; correct. |
+| P3-S116 | CONFIRMED | UNKNOWN / NOT ESTABLISHED; correct. |
+| P3-S117 | CONFIRMED | UNKNOWN / NOT ESTABLISHED; correct. |
+| P3-S118 | CONFIRMED | UNKNOWN / NOT ESTABLISHED; correct. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

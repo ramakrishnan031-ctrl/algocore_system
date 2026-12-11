@@ -1,0 +1,62 @@
+L2-01  A05 IN-07 (D-49) — The exit-retry path tests `get_by_symbol(...)` for `None`, which the cache never returns: its "not in cache" branch cannot run, and a queued retry for a missing symbol m…
+   Original owner (AUDIT Owner text): A10 (the consumer's code and its classification); A05 (the cache's contract, which the record finds kept).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A05 treatment group TG12 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L1900 (record), Owner L1910; AFR L1022; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: What does the exit-retry path do for a symbol missing from the instrument cache (its 'is None' test of get_by_symbol)?
+
+L2-02  A04 PR-10 (D-49) — `broker_net_qty` nets every row of a symbol across products (and, having no exchange, across exchanges), while each caller exits under one product's intent; the recorded…
+   Original owner (AUDIT Owner text): A04 (the helper's symbol-net contract); A13 (the kill switch's flatten and retry decisions; boundary); A10 (the emergency exit; boundary).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4473 (record), Owner L4483; AFR L872; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: How does the emergency exit decide the quantity to flatten (broker_net_qty nets across products), and what does that give for a symbol with rows in more than one product?
+
+L2-03  A04 PR-11 (D-49) — The helpers discard a failed positions read without any record, and their fallback result cannot be told from a broker-confirmed one; the reader they replaced logged the…
+   Original owner (AUDIT Owner text): A04 (the helpers; the adapter's unlogged failure classes are parts RD and RL); A13 and A10 (the callers' logs; boundary).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4487 (record), Owner L4497; AFR L873; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: What does the emergency exit do when the positions read fails or returns the helper's fallback result?
+
+L2-04  A04 CG-02 (D-49) — Quantity and price are documented as "must be > 0" but never checked: a zero is costed as zero, a negative as negative charges, a missing value raises an undocumented ex…
+   Original owner (AUDIT Owner text): A04 (the calculator's contract); A10 (the normal exit path's 0.0 default and the gross P&L against it).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4742 (record), Owner L4752; AFR L879; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: In _handle_exit_fill and close_trade, which entry price is used when entry_actual_price is missing (the 'or 0.0' at OP L2323; the skipped ceiling at OM L588-593), and what P&L and charges result?
+
+L2-05  A04 CG-05 (D-49) — Every round trip is costed as a BUY at the entry and a SELL at the exit, so for a SHORT trade the sell-side STT and the buy-side stamp duty fall on the opposite legs
+   Original owner (AUDIT Owner text): A04 (the round-trip contract); A10 and A12 (callers that pass SHORT trades without a direction).
+   Classification: ISSUE; FACT; INTERPRETATION
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4784 (record), Owner L4794; AFR L882; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: Does the exit-fill cost call pass the trade's direction (OP L2347-2352), and how is a SHORT trade costed?
+
+L2-06  A04 CG-07 (D-49) — The fail-open zero: a costing failure books `charges = 0.0` and a gross `pnl_delta`, as E4's wrapper intends, but against the fund manager's NET-contract text, and the s…
+   Original owner (AUDIT Owner text): A04 (the wrapper and its contract); A10 (the normal path's branch); A09 (the NET contract's readers).
+   Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL
+   Status: AGREED  |  Treatment: A04 treatment group TG26 (AGREED, 13-Nov-2026)
+   Sources: A04_AUDIT_2026-11-13.md L4812 (record), Owner L4822; AFR L884; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: What does the exit-fill path store when costing fails (charges 0.0, gross P&L), and is the failure marked?
+
+L2-07  A09 FL-27 (D-49) — `release_used`'s release and P&L arithmetic (L1264 to L1326, L1376 to L1401); the A09 sides of A04 CG-07 and CG-15
+   Original owner (AUDIT Owner text): MATCH (A09 sides; CG-07 and CG-15 keep their records) for the arithmetic against the code's texts; whether the NET contract was adopted is IC-524, counted as an ISSUE part in FL-09 (viii); owner A09; the cost wording against FM17…
+   Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)
+   Status: n/a (MATCH)  |  Treatment: n/a (MATCH)
+   Sources: A09_AUDIT_2026-12-06.md L2625 (MATCH table row); not in AFR (MATCH); A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P4]: Where and with which amounts does the exit path call release_used, and what happens on failure (A09 owns the release semantics)?
+
+L2-08  A05 LF-13 (A10 AUDIT pointer) — The callback registry's identity tests cannot match a bound method, so LF5's "register is no-op if already registered" fails for bound methods and a bound method cannot…
+   Original owner (AUDIT Owner text): A05.
+   Classification: ISSUE; INTERPRETATION; FACT; HISTORICAL
+   Status: AGREED  |  Treatment: A05 treatment group TG3 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L595 (record), Owner L605; AFR L971; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: The exit-retry path registers a bound method (_on_ltp_tick_for_retry) as a LiveFeed callback (OP L3407-3409): can it be registered twice, and can it be removed?
+
+L2-09  A05 LF-17 (A10 AUDIT pointer) — The "deliberately dormant" tick-feed decision against a live code path that can subscribe a token; the tripwire that "ENFORCES" the decision only counts calls and report…
+   Original owner (AUDIT Owner text): A05 (the feed); A10 (the subscribing caller); A15 (the census).
+   Classification: ISSUE; FACT; HISTORICAL; INTERPRETATION
+   Status: AGREED  |  Treatment: A05 treatment group TG8 (AGREED, 17-Nov-2026)
+   Sources: A05_AUDIT_2026-11-15.md L651 (record), Owner L661; AFR L975; A10 AUDIT section 2.4 / 8.2.3 disposition 'pointer to A11'; A10 evidence A10_PRIOR_TOPIC_HANDOFFS_2026-12-09.md (P5-S054/S056)
+   A11 receiving-side question [P2]: Under which conditions does _add_to_exit_retry subscribe a token to the live feed (OP L3404), and is that path reachable on the committed wiring?

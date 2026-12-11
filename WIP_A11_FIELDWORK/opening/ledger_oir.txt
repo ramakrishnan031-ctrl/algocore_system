@@ -1,0 +1,124 @@
+A03-03 (OIR L766) — H-05 (STUDY question 8, the GTT part): "At most one ACTIVE GTT row per open trade"
+      Related: H-05 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: A11 (the GTT flows, and whether the fresh-placement path can create a second ACTIVE row); A03 (the DDL).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-17 (OIR L976) — H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schema comments
+      Related: H-06, H-07, H-08, H-10 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: H-06: A12 (writer and meaning); A15 (dashboard mapping); A03 (comment and no CHECK); H-07: A12; A03 (comment, no CHECK); part Q (replacement); H-08: …
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-22 (OIR L1051) — P-01 (STUDY question 9, part 2): The completion record when the first write failed
+      Related: P-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`Shad…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-30 (OIR L1171) — R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check the current status
+      Related: R-02 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: R-02: A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-31 (OIR L1186) — R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not protect a filled order
+      Related: R-03 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: R-03: A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-33 (OIR L1216) — P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The executed, settled and open trade sets
+      Related: P-17, P-19, P-16, P-24, P-36 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-17: A03; A09; P-19: A03; A09; P-16: A03; A09; P-24: A03; A09; P-36: A03; A10, A11.
+      Status: History: OPEN QUESTION for (b), for (c) and for (d) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in th…
+
+A03-34 (OIR L1231) — P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finished, and which as still open
+      Related: P-06, R-09 (related record R-list), P-36 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: P-06: A03 (the SQL sets); A12 (EOD and MIS cancel flows); A04 and A10 (order monitor and placer, the stored vocabulary); R-09: A12, A11, A13, A10 (th…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-36 (OIR L1261) — H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table
+      Related: H-16, Q-22 (related record R-list)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: H-16: A07 and A05 (wiring); part Q (the uncalled methods, point 49); A03 (table); Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation reade…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A03-37 (OIR L1276) — Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing calls
+      Related: Q-22 (related record R-list), P-21
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader); P-21: A03.
+      Status: History: OPEN QUESTION for (a) and for (b) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-ba…
+
+A03-38 (OIR L1291) — Q-04 (STUDY question 18): Slippage-recording failures that leave no trace
+      Related: Q-04 (A11 owner row)
+      Owner field: Rama answers; Claude records. AUDIT Owner fields: Q-04: A03 (the store method); A11 (the recorder's use of the result).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-17 (OIR L1787) — OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS auto-square-off only, or every MARKET order
+      Related: OA-16 (related record R-list), OA-15
+      Owner field: Rama answers; Claude records. Topic: A04 (the chokepoint's default; the call); A10, A11, A12, A13 (each caller's order type and fallback); A17 (the installed packages).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-19 (OIR L1817) — RD-07 (STUDY question 15): Non-final broker statuses and the open-order list
+      Related: RD-07 (related record R-list)
+      Owner field: Rama answers; Claude records. Topic: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions.
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-20 (OIR L1832) — RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape
+      Related: RD-05 (related record R-list), RD-06
+      Owner field: Rama answers; Claude records. Topic: A04 (part RD); A01, A09, A11, A12, A13 and part PR for the consumers' decisions.
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A04-26 (OIR L1922) — OA-22 (STUDY question 34): Trailing a cover order's stop through the smart target manager in Live
+      Related: OA-22 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: A04 (the methods); A10 (cover-order activation; question 28); A11 (the trail).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A05-02 (OIR L2179) — IN-09, part a (STUDY question 26): One rule for a symbol missing from the instrument cache
+      Related: IN-09 (related record R-list)
+      Owner field: Rama answers; Claude records. Topic: A05 (the cache contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 15-Nov-2026). Treatment: AGREED in part (15-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately …
+
+A05-12 (OIR L2329) — LF-12 (STUDY question 4, part a): LTP mode only
+      Related: LF-12 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-13 (OIR L2344) — LF-12 (STUDY question 4, part b): Which time a tick belongs to
+      Related: LF-12 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-14 (OIR L2359) — LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to come from
+      Related: LF-12 (A11 owner row), CA-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `a…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-20 (OIR L2449) — CA-01 (STUDY question 9): A live candle's volume
+      Related: CA-01 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-01: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-21 (OIR L2464) — CA-05 (STUDY question 10, limits part): How long synthetic candles continue
+      Related: CA-05 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-05: A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-22 (OIR L2479) — CA-11 (STUDY question 11, gap-filling part): The minutes lost during a reconnect
+      Related: CA-11 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: CA-11: A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda).
+      Status: History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A05-55 (OIR L2944) — XC-06 (STUDY question 39, part a): The shadow engine in the Live system
+      Related: XC-06 (A11 owner row)
+      Owner field: Rama answers; Claude records. Topic: XC-06: A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candl…
+      Status: History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and conf…
+
+A06-08 (OIR L3120) — STUDY section 17, point 1: The A06-to-A07 hand-over line
+      Related: —
+      Owner field: Rama decides; Claude records. Topic: A06 and A07 (the boundary). The calls before the screening call keep their owners: A07 (the strategy-control logic of `strategy_will_trade(...)`), A01 (the strate…
+      Status: Decision: AGREED (20-Nov-2026, D-38: reading (b); Rama had answered OPEN on 19-Nov-2026). New-system input: AGREED in part (19-Nov-2026: ChatGPT's suggestion, accepted b…
+
+A08-22 (OIR L4617) — RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up or anywhere in the upper 60 %
+      Related: RT-02 (A11 owner row), Q-18
+      Owner field: Rama answers; Claude records. Topic: A08 (`sr_detector/retest_confirm.py`); A11's reuse at the interface only.
+      Status: History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026). Not a V2 design decision.
+
+A08-31 (OIR L4752) — XW-18 and FC-11, A08-Q-25 (FC-R1 merged): the structure exit on its own, and positions open at a restart
+      Related: XW-18 (A11 owner row), FC-11 (A11 owner row), Q-25
+      Owner field: Rama answers; Claude records. Topic: A08 (part XW's question, with part FC's FC-R1); A11's structure exit at the interface only.
+      Status: History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026, both parts). Not a V2 design decision.

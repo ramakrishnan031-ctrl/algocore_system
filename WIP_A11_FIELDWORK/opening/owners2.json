@@ -1,0 +1,1704 @@
+[
+ {
+  "topic": "A01",
+  "id": "C11",
+  "kind": "table",
+  "line": 382,
+  "head_line": null,
+  "title": "Parallel derivations of the same quantity",
+  "header": "Owner",
+  "owner": "A01; A04, A11, A12, A15, A20 for consumers' constants"
+ },
+ {
+  "topic": "A01",
+  "id": "C15",
+  "kind": "table",
+  "line": 386,
+  "head_line": null,
+  "title": "Unguarded steps late in the boot",
+  "header": "Owner",
+  "owner": "A01 (A12, A04, A05, A06, A07, A11, A15 for what can raise)"
+ },
+ {
+  "topic": "A01",
+  "id": "C36a",
+  "kind": "table",
+  "line": 413,
+  "head_line": null,
+  "title": "`SmartTgtManager(enabled=True)` overrides the configured master switch",
+  "header": "Owner",
+  "owner": "A01 (L2979 against MAIN8); A10, A11 (the switch's effect)"
+ },
+ {
+  "topic": "A01",
+  "id": "C37",
+  "kind": "table",
+  "line": 418,
+  "head_line": null,
+  "title": "Optional-feature failures and broad catches",
+  "header": "Owner",
+  "owner": "A01; A18, A08, A06, A05, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "S-28",
+  "kind": "table",
+  "line": 521,
+  "head_line": null,
+  "title": "7 Construction",
+  "header": "Owner",
+  "owner": "A01 (call site); A05, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "S-29",
+  "kind": "table",
+  "line": 522,
+  "head_line": null,
+  "title": "7 Construction",
+  "header": "Owner",
+  "owner": "A01 (call site); A04, A10, A11, A12"
+ },
+ {
+  "topic": "A01",
+  "id": "M-28",
+  "kind": "table",
+  "line": 581,
+  "head_line": null,
+  "title": "13 Constants",
+  "header": "Owner",
+  "owner": "A01; A09, A10, A11, A12, A13"
+ },
+ {
+  "topic": "A01",
+  "id": "M-31",
+  "kind": "table",
+  "line": 584,
+  "head_line": null,
+  "title": "13 Constants",
+  "header": "Owner",
+  "owner": "A01; A10, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "M-44",
+  "kind": "table",
+  "line": 597,
+  "head_line": null,
+  "title": "13 Consumers",
+  "header": "Owner",
+  "owner": "A01; A11, A10"
+ },
+ {
+  "topic": "A01",
+  "id": "C11",
+  "kind": "record",
+  "line": 834,
+  "head_line": 810,
+  "title": "Parallel derivations of the same quantity",
+  "owner": "A01 for `main.py`, `core/market_windows.py` and `utils/holiday_guard.py`; the consumers' constants belong to A04 (token monitor), A11 (TGT retry), A12 (reconciler), A15 (dashboard, watchman), A20 (pre-flight)."
+ },
+ {
+  "topic": "A01",
+  "id": "C15",
+  "kind": "record",
+  "line": 878,
+  "head_line": 870,
+  "title": "Unguarded steps late in the boot",
+  "owner": "A01 for the orchestration; which calls can raise is for A12, A04, A05, A06, A07, A11 and A15."
+ },
+ {
+  "topic": "A01",
+  "id": "C36a",
+  "kind": "record",
+  "line": 1076,
+  "head_line": 1068,
+  "title": "`SmartTgtManager(enabled=True)` overrides the configured master switch",
+  "owner": "A01 (L2979 against MAIN8); A10 (the placer never checks the switch) and A11 (the manager)."
+ },
+ {
+  "topic": "A01",
+  "id": "C37",
+  "kind": "record",
+  "line": 1109,
+  "head_line": 1101,
+  "title": "Optional-feature failures and broad catches",
+  "owner": "A01 wiring; A18, A08, A06, A05 and A11 for the internals."
+ },
+ {
+  "topic": "A01",
+  "id": "B-36",
+  "kind": "record",
+  "line": 1230,
+  "head_line": 1222,
+  "title": "`core/market_windows.py`: the `MarketWindows` class",
+  "owner": "A01; the callers' owners (A05 live feed, A06 signal processor and webhook receiver, A10 order placer, A11 shadow tracker, A12 EOD, A18 regime and V3 capture) for their call sites."
+ },
+ {
+  "topic": "A01",
+  "id": "M-28",
+  "kind": "record",
+  "line": 1693,
+  "head_line": 1685,
+  "title": "Different fallbacks for an unknown product",
+  "owner": "A01 (the constant, which defines no fallback); the sites' owners A09, A10, A11, A12, A13 (pointers: each site's posture is the owner's to examine, section 8)."
+ },
+ {
+  "topic": "A01",
+  "id": "M-31",
+  "kind": "record",
+  "line": 1726,
+  "head_line": 1718,
+  "title": "Claims about the constants' consumers",
+  "owner": "A01; A10, A11."
+ },
+ {
+  "topic": "A01",
+  "id": "C11",
+  "kind": "table",
+  "line": 2158,
+  "head_line": null,
+  "title": "A04, A07, A11, A12, A15, A20",
+  "header": "Owner topic",
+  "owner": "A04, A07, A11, A12, A15, A20"
+ },
+ {
+  "topic": "A01",
+  "id": "C36a",
+  "kind": "table",
+  "line": 2181,
+  "head_line": null,
+  "title": "A10, A11",
+  "header": "Owner topic",
+  "owner": "A10, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "C37",
+  "kind": "table",
+  "line": 2184,
+  "head_line": null,
+  "title": "A18, A08, A06, A05, A11",
+  "header": "Owner topic",
+  "owner": "A18, A08, A06, A05, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "B-36",
+  "kind": "table",
+  "line": 2193,
+  "head_line": null,
+  "title": "A05, A06, A10, A11, A12, A18",
+  "header": "Owner topic",
+  "owner": "A05, A06, A10, A11, A12, A18"
+ },
+ {
+  "topic": "A01",
+  "id": "M-28",
+  "kind": "table",
+  "line": 2224,
+  "head_line": null,
+  "title": "A09, A10, A11, A12, A13",
+  "header": "Owner topic",
+  "owner": "A09, A10, A11, A12, A13"
+ },
+ {
+  "topic": "A01",
+  "id": "M-31",
+  "kind": "table",
+  "line": 2227,
+  "head_line": null,
+  "title": "A10, A11",
+  "header": "Owner topic",
+  "owner": "A10, A11"
+ },
+ {
+  "topic": "A01",
+  "id": "M-44",
+  "kind": "table",
+  "line": 2231,
+  "head_line": null,
+  "title": "A10, A11",
+  "header": "Owner topic",
+  "owner": "A10, A11"
+ },
+ {
+  "topic": "A02",
+  "id": "T-07",
+  "kind": "record",
+  "line": 1068,
+  "head_line": 1058,
+  "title": "The `*_pct` unit convention differs inside the schema",
+  "owner": "A02 (schema and files); consumers A06, A10, A11."
+ },
+ {
+  "topic": "A02",
+  "id": "T-14",
+  "kind": "record",
+  "line": 1166,
+  "head_line": 1156,
+  "title": "Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)",
+  "owner": "A02 (fields and files); A06, A07, A10, A11 (consumers)."
+ },
+ {
+  "topic": "A02",
+  "id": "T-14",
+  "kind": "table",
+  "line": 1313,
+  "head_line": null,
+  "title": "A11",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-07",
+  "kind": "record",
+  "line": 1914,
+  "head_line": 1904,
+  "title": "`emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants",
+  "owner": "A02 (the keys); A12 (EOD, reconciler); A11 (structure exit); A19 (t2 script); A13 and A10 (configured consumers)."
+ },
+ {
+  "topic": "A02",
+  "id": "K-12",
+  "kind": "record",
+  "line": 1984,
+  "head_line": 1974,
+  "title": "Consumer-side floors and fallbacks replace values that the loader accepts",
+  "owner": "A02 (keys; the missing loader bounds are part L's, STUDY 13.2 item 7); A06 (receiver, throttle); A11 (smart TGT); A12 (MIS)."
+ },
+ {
+  "topic": "A02",
+  "id": "K-21",
+  "kind": "record",
+  "line": 2110,
+  "head_line": 2100,
+  "title": "The `_pct` suffix means a fraction in some keys and a percentage in others",
+  "owner": "A02 (key names); the consumers' owners for unit handling (A08, A11, A10, A12, A18, A04)."
+ },
+ {
+  "topic": "A02",
+  "id": "K-22",
+  "kind": "record",
+  "line": 2124,
+  "head_line": 2114,
+  "title": "The SL-buffer keys: a misnamed path and an untied duplicate",
+  "owner": "A02; A08 (detector, flags, retest); A06 (signal processor); A11 (structure exit)."
+ },
+ {
+  "topic": "A02",
+  "id": "K-28",
+  "kind": "record",
+  "line": 2208,
+  "head_line": 2198,
+  "title": "`smart_tgt.enabled`: the required master switch reaches no acting consumer",
+  "owner": "A02 (key); A01 (L2979); A10 (placer); A11 (manager)."
+ },
+ {
+  "topic": "A02",
+  "id": "K-42",
+  "kind": "table",
+  "line": 2309,
+  "head_line": null,
+  "title": "`delivery_enabled` (L155; 1)",
+  "header": "Owner",
+  "owner": "A04, A09, A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-47",
+  "kind": "table",
+  "line": 2314,
+  "head_line": null,
+  "title": "`capital` (L196; 13)",
+  "header": "Owner",
+  "owner": "A09, A10, A11, A13"
+ },
+ {
+  "topic": "A02",
+  "id": "K-59",
+  "kind": "table",
+  "line": 2326,
+  "head_line": null,
+  "title": "`tgt_retry` (L486; 4)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-60",
+  "kind": "table",
+  "line": 2327,
+  "head_line": null,
+  "title": "`shadow_tracker` (L492; 3)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-66",
+  "kind": "table",
+  "line": 2333,
+  "head_line": null,
+  "title": "`structure_exit` (L633; 6)",
+  "header": "Owner",
+  "owner": "A11, A02"
+ },
+ {
+  "topic": "A02",
+  "id": "K-67",
+  "kind": "table",
+  "line": 2334,
+  "head_line": null,
+  "title": "`smart_tgt` (L641; 5)",
+  "header": "Owner",
+  "owner": "A10, A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-69",
+  "kind": "table",
+  "line": 2336,
+  "head_line": null,
+  "title": "`slippage_bands` (L712; 1)",
+  "header": "Owner",
+  "owner": "A10, A11, A15"
+ },
+ {
+  "topic": "A02",
+  "id": "K-07",
+  "kind": "table",
+  "line": 2358,
+  "head_line": null,
+  "title": "A12, A11, A19",
+  "header": "Owner",
+  "owner": "A12, A11, A19"
+ },
+ {
+  "topic": "A02",
+  "id": "K-12",
+  "kind": "table",
+  "line": 2362,
+  "head_line": null,
+  "title": "A06, A11, A12",
+  "header": "Owner",
+  "owner": "A06, A11, A12"
+ },
+ {
+  "topic": "A02",
+  "id": "K-21",
+  "kind": "table",
+  "line": 2370,
+  "head_line": null,
+  "title": "A08, A11, A10, A12, A18, A04",
+  "header": "Owner",
+  "owner": "A08, A11, A10, A12, A18, A04"
+ },
+ {
+  "topic": "A02",
+  "id": "K-22",
+  "kind": "table",
+  "line": 2371,
+  "head_line": null,
+  "title": "A08, A06, A11",
+  "header": "Owner",
+  "owner": "A08, A06, A11"
+ },
+ {
+  "topic": "A02",
+  "id": "K-28",
+  "kind": "table",
+  "line": 2375,
+  "head_line": null,
+  "title": "A10, A11 (A01 C36a)",
+  "header": "Owner",
+  "owner": "A10, A11 (A01 C36a)"
+ },
+ {
+  "topic": "A02",
+  "id": "A11",
+  "kind": "table",
+  "line": 2440,
+  "head_line": null,
+  "title": "T-14, K-07, K-12, K-21, K-22, K-28",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "H-03",
+  "kind": "record",
+  "line": 766,
+  "head_line": 756,
+  "title": "\"All FK relationships are explicit\" against identifier columns without a FOREIGN KEY",
+  "owner": "A03; A09 (`fm_ledger` meaning), A11 (slippage tables), A20 (pre-flight tables)."
+ },
+ {
+  "topic": "A03",
+  "id": "H-05",
+  "kind": "record",
+  "line": 794,
+  "head_line": 784,
+  "title": "UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open trade",
+  "owner": "A11 (the flows); A03 (the DDL)."
+ },
+ {
+  "topic": "A03",
+  "id": "H-09",
+  "kind": "record",
+  "line": 850,
+  "head_line": 840,
+  "title": "The terminal-state trigger covers status UPDATEs only, while its comment claims every writer",
+  "owner": "A03; A10, A11, A12 (the transitions)."
+ },
+ {
+  "topic": "A03",
+  "id": "H-10",
+  "kind": "record",
+  "line": 873,
+  "head_line": 854,
+  "title": "Comments, banners and defaults that differ from the DDL or from what the writers do",
+  "owner": "A03 (comments); A15 (items 6 and 7), A11 (item 8), A09 or A18 (item 3), A20 (item 5), A01 (item 2, with W-18), A10 and A12 (item 9, the values)."
+ },
+ {
+  "topic": "A03",
+  "id": "H-17",
+  "kind": "record",
+  "line": 971,
+  "head_line": 961,
+  "title": "Tables written but never read in non-test code",
+  "owner": "A11 (`market_execution_context`), A15 (`trade_journal`, Control Tower), A12 (`eod_broker_reconciliation`), A05 (`fno_ban`); A03 (tables)."
+ },
+ {
+  "topic": "A03",
+  "id": "H-28",
+  "kind": "table",
+  "line": 1056,
+  "head_line": null,
+  "title": "`trades.status` and the terminal trigger",
+  "header": "Owner",
+  "owner": "A03; A10, A11, A12"
+ },
+ {
+  "topic": "A03",
+  "id": "H-47",
+  "kind": "table",
+  "line": 1075,
+  "head_line": null,
+  "title": "Status CHECKs of three newer tables",
+  "header": "Owner",
+  "owner": "A11, A08, A18; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 1087,
+  "head_line": null,
+  "title": "the one-ACTIVE-row rule for `gtt_state` and the place path without a check (H-05); REJECTED never written; TRIGGERED and EXPIRED are written by `_recreate` on t",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "P-01",
+  "kind": "record",
+  "line": 1587,
+  "head_line": 1577,
+  "title": "`update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it exists for",
+  "owner": "A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`ShadowTracker`); A15 (freshness)."
+ },
+ {
+  "topic": "A03",
+  "id": "P-05",
+  "kind": "record",
+  "line": 1642,
+  "head_line": 1632,
+  "title": "The TGT-retry flag writes have no status predicate and move `updated_at`, which the stuck-EXITING reader treats as the moment of entering EXITING",
+  "owner": "A03 (the setters); A11 (the retry manager); A12 (stuck-EXITING reader); A09 (governor windows)."
+ },
+ {
+  "topic": "A03",
+  "id": "P-36",
+  "kind": "table",
+  "line": 1792,
+  "head_line": null,
+  "title": "TGT retry reads and SL lookup",
+  "header": "Owner",
+  "owner": "A03; A10, A11"
+ },
+ {
+  "topic": "A03",
+  "id": "P-37",
+  "kind": "table",
+  "line": 1793,
+  "head_line": null,
+  "title": "TGT flag setters (contract part)",
+  "header": "Owner",
+  "owner": "A03; A11"
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 1810,
+  "head_line": null,
+  "title": "P-05 (retry manager); P-01 (`ShadowTracker` relies on the row; a missing row leaves `_eod_fired` False).",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "Q-04",
+  "kind": "record",
+  "line": 1951,
+  "head_line": 1941,
+  "title": "`_best_effort_insert` swallows every failure without a trace, and every caller discards its result",
+  "owner": "A03 (the store method); A11 (the recorder's use of the result)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-06",
+  "kind": "record",
+  "line": 1979,
+  "head_line": 1969,
+  "title": "The GTT exit is a sequence of separate commits: a stop or a failure after the CLOSED gate leaves a closed trade without financials or capital release, which no ",
+  "owner": "A11 (sequence and alert); A09 (capital release); A03 (the separate transactions and the guard predicates); the closure-axis wiring with part P (`set_trade_closure_axes`)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-07",
+  "kind": "record",
+  "line": 1993,
+  "head_line": 1983,
+  "title": "The GTT recreate commits the old row's status before the new GTT is placed; a persist failure of the new row is only logged; the failure mark can land on a row ",
+  "owner": "A11; A03 (the separate transactions)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-08",
+  "kind": "record",
+  "line": 2007,
+  "head_line": 1997,
+  "title": "The `needs_review` latch has a clear operation in the API but no code path clears it",
+  "owner": "A11; A03 (the setter)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-09",
+  "kind": "record",
+  "line": 2021,
+  "head_line": 2011,
+  "title": "Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's",
+  "owner": "A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-12",
+  "kind": "record",
+  "line": 2063,
+  "head_line": 2053,
+  "title": "Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an unused delete",
+  "owner": "A11 (smart target), A07 (gate); A03 (the methods)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-22",
+  "kind": "record",
+  "line": 2193,
+  "head_line": 2183,
+  "title": "Eight methods without a non-test caller, two of them with docstrings that describe a wiring that does not exist",
+  "owner": "A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader)."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-25",
+  "kind": "record",
+  "line": 2232,
+  "head_line": 2223,
+  "title": "UNKNOWN: open shadow innings at a restart",
+  "owner": "A11."
+ },
+ {
+  "topic": "A03",
+  "id": "Q-32",
+  "kind": "table",
+  "line": 2259,
+  "head_line": null,
+  "title": "Smart-target trail persistence and restart",
+  "header": "Owner",
+  "owner": "A11; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "Q-33",
+  "kind": "table",
+  "line": 2260,
+  "head_line": null,
+  "title": "GTT row insert and reads",
+  "header": "Owner",
+  "owner": "A11; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "Q-34",
+  "kind": "table",
+  "line": 2261,
+  "head_line": null,
+  "title": "GTT close gate",
+  "header": "Owner",
+  "owner": "A11; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "Q-35",
+  "kind": "table",
+  "line": 2262,
+  "head_line": null,
+  "title": "GTT close financials",
+  "header": "Owner",
+  "owner": "A11; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "Q-44",
+  "kind": "table",
+  "line": 2271,
+  "head_line": null,
+  "title": "Innings",
+  "header": "Owner",
+  "owner": "A11; A03"
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 2303,
+  "head_line": null,
+  "title": "Q-06, Q-07, Q-08, Q-09 (GTT, innings, smart target), Q-12 (smart target), Q-25 (open innings at restart), Q-04 (the recorder's use of the bool); the \"Capital re",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "R-01",
+  "kind": "record",
+  "line": 2416,
+  "head_line": 2406,
+  "title": "OrderManager is documented as the owner of all `trades` and `orders` INSERT and UPDATE SQL, while six other runtime modules issue their own, one of them through",
+  "owner": "A10 (OrderManager and the order placer); A11, A12, A13 (their raw writers); A03 (storage)."
+ },
+ {
+  "topic": "A03",
+  "id": "R-02",
+  "kind": "record",
+  "line": 2430,
+  "head_line": 2420,
+  "title": "Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map re",
+  "owner": "A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL)."
+ },
+ {
+  "topic": "A03",
+  "id": "R-03",
+  "kind": "record",
+  "line": 2444,
+  "head_line": 2434,
+  "title": "`orders` CANCELLED writes without a terminal guard, beside guarded writes for the same purpose; `orders.status` has no trigger",
+  "owner": "A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`)."
+ },
+ {
+  "topic": "A03",
+  "id": "R-09",
+  "kind": "record",
+  "line": 2528,
+  "head_line": 2518,
+  "title": "Order and trade status sets are copied as literals in the runtime raw SQL and differ between sites",
+  "owner": "A12, A11, A13, A10 (the sets); A03 (the stored vocabulary)."
+ },
+ {
+  "topic": "A03",
+  "id": "R-14",
+  "kind": "record",
+  "line": 2595,
+  "head_line": 2587,
+  "title": "UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without ORDER BY",
+  "owner": "A10 (multiplicity); A13, A11."
+ },
+ {
+  "topic": "A03",
+  "id": "R-25",
+  "kind": "table",
+  "line": 2631,
+  "head_line": null,
+  "title": "Trigger-abort handling at the raw `trades` status writers",
+  "header": "Owner",
+  "owner": "A10, A11, A12, A13"
+ },
+ {
+  "topic": "A03",
+  "id": "R-34",
+  "kind": "table",
+  "line": 2640,
+  "head_line": null,
+  "title": "Kill-switch flatten writes and dormant classes",
+  "header": "Owner",
+  "owner": "A13; A11"
+ },
+ {
+  "topic": "A03",
+  "id": "R-42",
+  "kind": "table",
+  "line": 2648,
+  "head_line": null,
+  "title": "Runtime reads (trades, orders, ledger, kill state, shadow, slippage, GTT, EOD pre-alert)",
+  "header": "Owner",
+  "owner": "A06, A09, A10, A11, A12, A13"
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 2663,
+  "head_line": null,
+  "title": "structure-exit unguarded writes if the manager is ever enabled (R-02, R-03); dormant SL-breach and breakeven SQL (R-34)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "U-06",
+  "kind": "record",
+  "line": 2835,
+  "head_line": 2825,
+  "title": "`eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal",
+  "owner": "A12 (the rule); A11 (smart-target manager); A03 (the DELETE)."
+ },
+ {
+  "topic": "A03",
+  "id": "U-28",
+  "kind": "record",
+  "line": 3133,
+  "head_line": 3123,
+  "title": "UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live database",
+  "owner": "A19 (A11 for the placer)."
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 3180,
+  "head_line": null,
+  "title": "smart-target state lost for non-terminal CO trades (U-06); `CncGttPlacer` store use in the T2 proof (U-28)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A03",
+  "id": "A11",
+  "kind": "table",
+  "line": 5380,
+  "head_line": null,
+  "title": "H-05, H-10, H-17, P-01, P-05, Q-04, Q-06, Q-07, Q-08, Q-09, Q-12, Q-25, R-02, R-03, R-34, U-06, U-28",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "CL-17",
+  "kind": "record",
+  "line": 742,
+  "head_line": 732,
+  "title": "No broker-adapter interface: the design's abstract `BrokerBase` was never built, and the callers are bound to the Zerodha adapter",
+  "owner": "A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12, A13; A01 for `main.py`)."
+ },
+ {
+  "topic": "A04",
+  "id": "OA-16",
+  "kind": "record",
+  "line": 2293,
+  "head_line": 2283,
+  "title": "The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without it, although ",
+  "owner": "A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback)."
+ },
+ {
+  "topic": "A04",
+  "id": "OA-17",
+  "kind": "record",
+  "line": 2307,
+  "head_line": 2297,
+  "title": "Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s \"trigger_id\" fallback and `get_gtts`' `list(res or [])` hide a missing answer from the ca",
+  "owner": "A04 (the conversions); A10, A11 (the callers' checks)."
+ },
+ {
+  "topic": "A04",
+  "id": "OA-22",
+  "kind": "record",
+  "line": 2377,
+  "head_line": 2367,
+  "title": "Varieties: `modify_order` always sends \"regular\" while the design trails a cover order's stop through it; `cancel_order` defaults to \"regular\" for callers that ",
+  "owner": "A04 (the methods); A10 (CO activation), A11 (the trail)."
+ },
+ {
+  "topic": "A04",
+  "id": "OA-24",
+  "kind": "record",
+  "line": 2405,
+  "head_line": 2395,
+  "title": "`place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are dropped and a GTT placed under an unknown outcome carries no caller-chosen identifier",
+  "owner": "A04 (the parameter); A11 (the GTT placer and monitor)."
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 2481,
+  "head_line": null,
+  "title": "`CncGttPlacer`: the dropped tag and a re-placement after an unknown `place_gtt` outcome (OA-24), a \"None\" GTT id (OA-17), the legs' rounding and distance check ",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "RD-05",
+  "kind": "record",
+  "line": 2680,
+  "head_line": 2670,
+  "title": "`get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as \"no positions\" or \"no orders\"",
+  "owner": "A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary)."
+ },
+ {
+  "topic": "A04",
+  "id": "RD-07",
+  "kind": "record",
+  "line": 2708,
+  "head_line": 2698,
+  "title": "`get_open_orders` keeps `OPEN` and `TRIGGER PENDING` only, while its own docstring and its callers use it as the list of orders that still exist",
+  "owner": "A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions (boundary)."
+ },
+ {
+  "topic": "A04",
+  "id": "RD-08",
+  "kind": "record",
+  "line": 2722,
+  "head_line": 2712,
+  "title": "UNKNOWN: the order of the broker's order-history and trades lists, on which \"the last element is the latest\" rests",
+  "owner": "A04 (part RD); part MO, A11 and A12 for the callers' reading."
+ },
+ {
+  "topic": "A04",
+  "id": "RD-12",
+  "kind": "record",
+  "line": 2778,
+  "head_line": 2768,
+  "title": "`get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from t",
+  "owner": "A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers' handling (boundary; part CS maps the callers)."
+ },
+ {
+  "topic": "A04",
+  "id": "RD-16",
+  "kind": "record",
+  "line": 2834,
+  "head_line": 2824,
+  "title": "UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated symbol are passed through as they come",
+  "owner": "A04 (part RD); A11 for the GTT monitor's use."
+ },
+ {
+  "topic": "A04",
+  "id": "RD-22",
+  "kind": "table",
+  "line": 2875,
+  "head_line": null,
+  "title": "`get_holdings`: translation and the carried-holdings design",
+  "header": "Owner",
+  "owner": "A04; A11 (caller)"
+ },
+ {
+  "topic": "A04",
+  "id": "RD-29",
+  "kind": "table",
+  "line": 2881,
+  "head_line": null,
+  "title": "`get_trades`: translation of the day's fills",
+  "header": "Owner",
+  "owner": "A04 (A11, A12 callers)"
+ },
+ {
+  "topic": "A04",
+  "id": "RD-34",
+  "kind": "table",
+  "line": 2886,
+  "head_line": null,
+  "title": "`get_quote_raw`: the raw return contract",
+  "header": "Owner",
+  "owner": "A04 (A10, A11, A13 callers)"
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 2898,
+  "head_line": null,
+  "title": "the CNC GTT monitor's holdings sum and its trades and quote reads (RD-16, RD-22, RD-08, RD-12); the smart-target manager's start-up check on a 0.0 price (RD-12)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "CS-01",
+  "kind": "record",
+  "line": 3037,
+  "head_line": 3027,
+  "title": "Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult`",
+  "owner": "A13 (the kill switch's helper) and A11 (the structure exit manager's helper); boundary issue; A04 for the result contract (OA-20, OA-21)."
+ },
+ {
+  "topic": "A04",
+  "id": "CS-04",
+  "kind": "record",
+  "line": 3079,
+  "head_line": 3069,
+  "title": "Two callers decide an order's state from substrings of the cancel or modify `reason` text, with lists that differ",
+  "owner": "A12 (the reconciler's markers) and A11 (the smart-target manager's keywords); boundary issue; A04 for the untyped `reason` (OA-20)."
+ },
+ {
+  "topic": "A04",
+  "id": "CS-10",
+  "kind": "record",
+  "line": 3143,
+  "head_line": 3133,
+  "title": "The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other callers round ",
+  "owner": "A13 (the kill switch's builder) and A10, A11, A12 for their builders' tick sources (boundary); A02 for the buffer key (K-07); A04 for the snap rule (OA-12, OA-36)."
+ },
+ {
+  "topic": "A04",
+  "id": "CS-12",
+  "kind": "record",
+  "line": 3171,
+  "head_line": 3161,
+  "title": "`get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parses the broker's schema itself",
+  "owner": "A04 (the GTT reads' untranslated return) and A11 (the monitor's parsing); boundary."
+ },
+ {
+  "topic": "A04",
+  "id": "CS-18",
+  "kind": "table",
+  "line": 3184,
+  "head_line": null,
+  "title": "A11's call sites (smart target, CNC GTT placer and monitor, structure exit, slippage recorder)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "CS-28",
+  "kind": "table",
+  "line": 3194,
+  "head_line": null,
+  "title": "Broker calls in the two A11 modules that no non-test code constructs (`orders/breakeven_manager.py`, `orders/sl_breach_monitor.py`)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 3208,
+  "head_line": null,
+  "title": "the structure exit's cancel helper that ignores the `CancelResult` (CS-01); the smart-target keyword classifier (CS-04), the CO trail through a \"regular\" modify",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "RL-04",
+  "kind": "record",
+  "line": 3431,
+  "head_line": 3421,
+  "title": "The target manager takes its own `order` token before the adapter's `modify_order` takes another: two tokens for one broker request, and the two wait failures a",
+  "owner": "A11 (the manager's own `acquire`); A04 (the bucket's accounting, RL1)."
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 3612,
+  "head_line": null,
+  "title": "the target manager's own `order` token (RL-04)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "MO-05",
+  "kind": "record",
+  "line": 3839,
+  "head_line": 3829,
+  "title": "On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price",
+  "owner": "A04 (A10 and A11 for the consumers)."
+ },
+ {
+  "topic": "A04",
+  "id": "MO-25",
+  "kind": "record",
+  "line": 4109,
+  "head_line": 4099,
+  "title": "Status vocabularies and sets across files: three vocabularies, four \"broker open\" sets with three memberships, differing terminal and \"still open\" sets, and eac",
+  "owner": "A04 (the monitor's, the state machine's and the adapter's sets; the mapping); A10, A11, A12, A13, A20 (their sets, boundary); A03 (the stored vocabulary)."
+ },
+ {
+  "topic": "A04",
+  "id": "PR-01",
+  "kind": "record",
+  "line": 4357,
+  "head_line": 4347,
+  "title": "The resolver is declared the single source of product codes, but two A04 order paths act on the literal \"CNC\": the delivery lock compares it and every OCO-GTT s",
+  "owner": "A04 (the adapter's lock and GTT default); A02 (the keys, K-06); A11 (`orders/cnc_gtt.py`, which passes no product)."
+ },
+ {
+  "topic": "A04",
+  "id": "PR-13",
+  "kind": "record",
+  "line": 4525,
+  "head_line": 4515,
+  "title": "A symbol's broker position is derived by at least four rules: the helper sums every row, end of day keeps the last intraday row's absolute quantity, the reconci",
+  "owner": "A04 (the helper's docstring and its role); A13 (`_is_position_flat`, unused; the sweep); A12 (end of day's map; the reconciler's snapshot; the two reconcile scripts' maps); A11 (the CNC GTT monitor)."
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 4579,
+  "head_line": null,
+  "title": "`orders/cnc_gtt.py` passes no product to the GTT actions, so the adapter's literal \"CNC\" is used (PR-01); the CNC GTT monitor's per-symbol sum (PR-13); its uppe",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "CG-06",
+  "kind": "record",
+  "line": 4808,
+  "head_line": 4798,
+  "title": "One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never \"CNC\"; an unknown protocol defaults to \"MIS\"), t",
+  "owner": "A10 (the normal path's derivation and default); A12 (the reconciler's pass-through); A11 (the GTT literal); A04 side: one calculator with three input contracts."
+ },
+ {
+  "topic": "A04",
+  "id": "CG-11",
+  "kind": "record",
+  "line": 4878,
+  "head_line": 4868,
+  "title": "The slippage module says it \"Does not handle live mode\", yet its three private rounding helpers are Live order-path code, imported under their underscore names ",
+  "owner": "A04 (the slippage module); A11 (the smart-target manager's import)."
+ },
+ {
+  "topic": "A04",
+  "id": "CG-12",
+  "kind": "record",
+  "line": 4892,
+  "head_line": 4882,
+  "title": "Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions",
+  "owner": "A04 (the slippage module's helpers and the adapter's `_resolve_tick`); A09 (`orders/price_math.py`); A10 and A11 (the callers' own tick functions and the literal 0.05); A12 (`DEFAULT_TICK` at end of day and in the reconciler, CS-10)."
+ },
+ {
+  "topic": "A04",
+  "id": "CG-15",
+  "kind": "record",
+  "line": 4934,
+  "head_line": 4924,
+  "title": "UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 and GTT closes sometimes on an estimated exit price), never a broke",
+  "owner": "A04 (the estimate); A09 and A13 (its use in capital and the daily-loss limit); A12 and A11 (the exit-price resolution and its label)."
+ },
+ {
+  "topic": "A04",
+  "id": "CG-23",
+  "kind": "table",
+  "line": 4963,
+  "head_line": null,
+  "title": "The backstop wiring of `round_trip_costs_or_zero` (E4) and the GTT close's \"CNC\"",
+  "header": "Owner",
+  "owner": "A04 (the wrapper); A12, A11 (the calls)"
+ },
+ {
+  "topic": "A04",
+  "id": "CG-26",
+  "kind": "table",
+  "line": 4966,
+  "head_line": null,
+  "title": "The other \"slippage\" settings are not this part's modules'",
+  "header": "Owner",
+  "owner": "A04 (A10, A11 for their settings)"
+ },
+ {
+  "topic": "A04",
+  "id": "CG-27",
+  "kind": "table",
+  "line": 4967,
+  "head_line": null,
+  "title": "The tick helpers' behaviour on the Live paths (FIX-014, FIX-181)",
+  "header": "Owner",
+  "owner": "A04 (A11 for the smart-target guard)"
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 4986,
+  "head_line": null,
+  "title": "The GTT close's literal \"CNC\" and its exit-price resolver, which also swallows exceptions without a log line (CG-06, CG-15); the smart-target manager's import o",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A04",
+  "id": "A11",
+  "kind": "table",
+  "line": 5044,
+  "head_line": null,
+  "title": "OA-12, OA-17, OA-22, OA-24, OA-25, RD-01, RD-08, RD-12, RD-16, RD-22, CS-01, CS-04, CS-10, CS-12, RL-04, MO-05, MO-16, PR-01, PR-13, CG-06, CG-11, CG-12, CG-15,",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A05",
+  "id": "LF-12",
+  "kind": "record",
+  "line": 591,
+  "head_line": 581,
+  "title": "LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the LF6 fallback key matches nothing, the dispatcher substitutes th",
+  "owner": "A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`)."
+ },
+ {
+  "topic": "A05",
+  "id": "A11",
+  "kind": "table",
+  "line": 732,
+  "head_line": null,
+  "title": "the shadow tracker's `bid` and `ask`, always 0.0 in LTP mode (LF-12)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A05",
+  "id": "CA-01",
+  "kind": "record",
+  "line": 866,
+  "head_line": 856,
+  "title": "Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's \"not tracked\" and comments that still say \"always 0\"; in LTP mode eve",
+  "owner": "A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice)."
+ },
+ {
+  "topic": "A05",
+  "id": "CA-05",
+  "kind": "record",
+  "line": 922,
+  "head_line": 912,
+  "title": "Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can pus",
+  "owner": "A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length)."
+ },
+ {
+  "topic": "A05",
+  "id": "CA-11",
+  "kind": "record",
+  "line": 1006,
+  "head_line": 996,
+  "title": "Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the gap minutes become synthetic candles and nothing is backfilled, ",
+  "owner": "A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda)."
+ },
+ {
+  "topic": "A05",
+  "id": "CA-14",
+  "kind": "record",
+  "line": 1048,
+  "head_line": 1038,
+  "title": "Documents and comments about the candle store that do not describe the code: LF11 to LF14, the \"always 0\" comments, the module's \"Single source of truth\", the r",
+  "owner": "A05; A15 (the registry's references); A02 and A11 (their comments)."
+ },
+ {
+  "topic": "A05",
+  "id": "CA-25",
+  "kind": "table",
+  "line": 1092,
+  "head_line": null,
+  "title": "The read API",
+  "header": "Owner",
+  "owner": "A05; A11 (the caller)"
+ },
+ {
+  "topic": "A05",
+  "id": "A11",
+  "kind": "table",
+  "line": 1100,
+  "head_line": null,
+  "title": "synthetic candles reach the smart-target trail and recompute and the structure exit unmarked; the recompute reads 390 candles that can be all synthetic (CA-05, ",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A05",
+  "id": "HA-16",
+  "kind": "table",
+  "line": 1669,
+  "head_line": null,
+  "title": "The six-flag build of the closure",
+  "header": "Owner",
+  "owner": "A05; A01 (wiring); A08, A11, A18 (the consumers)"
+ },
+ {
+  "topic": "A05",
+  "id": "A11",
+  "kind": "table",
+  "line": 1679,
+  "head_line": null,
+  "title": "the structure-exit manager's zones come from the structure fetcher, not built at the committed values (HA-16)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A05",
+  "id": "IN-03",
+  "kind": "record",
+  "line": 1854,
+  "head_line": 1844,
+  "title": "Other values `load` lets through without notice: negative tokens, any `exchange` text, unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repe",
+  "owner": "A05 (the load); A04 and A11 (their guard forms); part IR (what the writer can produce)."
+ },
+ {
+  "topic": "A05",
+  "id": "IN-09",
+  "kind": "record",
+  "line": 1938,
+  "head_line": 1928,
+  "title": "UNKNOWN: whether one rule was intended for a symbol missing from the cache; the consumers handle a miss in five different ways and the cache raises no alert",
+  "owner": "A05 (the contract); the consumers' owners (A04, A06, A08, A09, A10, A11)."
+ },
+ {
+  "topic": "A05",
+  "id": "A11",
+  "kind": "table",
+  "line": 2010,
+  "head_line": null,
+  "title": "the smart-target manager's `<= 0` guard form (IN-03); the two managers that use the cache but are not constructed (P05 point 17)",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A05",
+  "id": "FB-14",
+  "kind": "table",
+  "line": 2959,
+  "head_line": null,
+  "title": "Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)",
+  "header": "Owner",
+  "owner": "A05; A03 (H-17 unchanged); A07, A11 (any future gating)"
+ },
+ {
+  "topic": "A05",
+  "id": "XC-04",
+  "kind": "record",
+  "line": 3169,
+  "head_line": 3159,
+  "title": "Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a",
+  "owner": "A05 (the cache, the refresh, the daily script, the ban-list parser and the alias tool); A04 (the adapter's keys); A06 (the webhook); A09 (`DEFAULT_TICK`); A10, A11, A12, A13 and A19 (their own keys, literals and fallbacks)."
+ },
+ {
+  "topic": "A05",
+  "id": "XC-06",
+  "kind": "record",
+  "line": 3197,
+  "head_line": 3187,
+  "title": "Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and the breach monitor's docstrings say ",
+  "owner": "A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candle store as their producers, interface only)."
+ },
+ {
+  "topic": "A05",
+  "id": "A11",
+  "kind": "table",
+  "line": 3330,
+  "head_line": null,
+  "title": "LF-12, CA-01, CA-05, CA-11, HA-16, IN-03, FB-01, FB-02, FB-07, FB-14, XC-04, XC-06",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A06",
+  "id": "A11",
+  "kind": "table",
+  "line": 6631,
+  "head_line": null,
+  "title": "PQ-12, PQ-13",
+  "header": "Owner",
+  "owner": "A11"
+ },
+ {
+  "topic": "A07",
+  "id": "XS-19",
+  "kind": "table",
+  "line": 4305,
+  "head_line": null,
+  "title": "`order_protocol` and A07 (A04 OA-22's A07 side)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A07's side): A07 neither reads nor checks the field, and no source says it should; the placer's use is A04's and A10's (OA-22 not counted again). Owner A07 (the absence); A04, A10, A11 (OA-22's owners). INH A04 OA-22; A07-SP-09"
+ },
+ {
+  "topic": "A08",
+  "id": "CZ-01",
+  "kind": "record",
+  "line": 833,
+  "head_line": 823,
+  "title": "HIGH confidence: the \"≥2 distinct method-types\" condition is always met by two votes that both come from the swing pivots, so a zone is HIGH on swing agreement ",
+  "owner": "A08 (the scorer). The consumers that act on HIGH, at the interface: part VO (the flags), part RT (the divert), A11 (the structure exit), A18 (the V3 records)."
+ },
+ {
+  "topic": "A08",
+  "id": "CZ-12",
+  "kind": "record",
+  "line": 987,
+  "head_line": 977,
+  "title": "The confidence class: the label meant to say which layer may be trusted is `ANCHOR_ONLY` everywhere and read by no consumer; the zones the live-capital consumer",
+  "owner": "A08 (the class and its default: this part; its assignment in the detector: part VO); part RT (the divert's zone filter), part SC (the export's copy), A11 (the structure exit), A18 (the V3 records and gates), at the interface. Counted here because the class and its stated purpose are in this part's file (Claude's decision of 27-Nov-2026)."
+ },
+ {
+  "topic": "A08",
+  "id": "FC-05",
+  "kind": "record",
+  "line": 1329,
+  "head_line": 1319,
+  "title": "A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the committed values a set reported at most about 1500 s old can rest on candles about ",
+  "owner": "A08 (the zone cache, the warmer and the interplay of the two TTLs); A02 (the two keys, interface); part RT and A11 (the readers, interface)."
+ },
+ {
+  "topic": "A08",
+  "id": "FC-11",
+  "kind": "record",
+  "line": 1413,
+  "head_line": 1403,
+  "title": "The zone cache is filled only from signal arrivals: the warmer's only feeds are the dispatcher's hook and its own re-warm scan, and neither reader enqueues, so ",
+  "owner": "A08 (the warmer's feed); A11 (the structure exit's read and fallback, interface); A06 (the dispatcher's hook, interface); A01 (the wiring, interface)."
+ },
+ {
+  "topic": "A08",
+  "id": "FC-24",
+  "kind": "table",
+  "line": 1517,
+  "head_line": null,
+  "title": "The zone cache's store, its TTL test and its readers' fall-through",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (the store, the TTL test and the fall-through, as the docstrings state). Owner A08 (the cache); part RT and A11 (the readers, interface). The age's clock is FC-02; no eviction FC-03; the re-warm scan FC-04; the \"Phase B will read support\" text FC-16 (a)"
+ },
+ {
+  "topic": "A08",
+  "id": "VO-11",
+  "kind": "record",
+  "line": 1877,
+  "head_line": 1867,
+  "title": "Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl_buffer_pct` (a loader field with no committed key; 0.3), the V2 structure stop th",
+  "owner": "A08 (the V1 proposal and the comparison: this part); A02 (the keys, K-22); part RT (the V2 values, cited); A11 (the structure exit's use of its key, interface); part XW (A08-Q-23, cited)."
+ },
+ {
+  "topic": "A08",
+  "id": "RT-02",
+  "kind": "record",
+  "line": 2256,
+  "head_line": 2246,
+  "title": "The strong close: five texts describe the threshold as \"the UPPER frac\", \"the strong `confirm_strong_close_frac`\", \"the strong 60%\" or \"the strong N\" of the ran",
+  "owner": "A08 (the predicate and its texts in A08's file); A02 (the configuration and loader comments, interface); A11 (the reuse, interface)."
+ },
+ {
+  "topic": "A08",
+  "id": "XW-01",
+  "kind": "record",
+  "line": 3160,
+  "head_line": 3150,
+  "title": "No range or sign check on the `sr_detector` block's numbers: the schema validates three fields by set membership and none of its 38 numeric fields, and the read",
+  "owner": "A02 (the schema and the file, interface); A08 (the readers and the mechanisms that receive the values; the core's side, CZ-11); A11 (the structure exit's checked fraction, interface)."
+ },
+ {
+  "topic": "A08",
+  "id": "XW-02",
+  "kind": "record",
+  "line": 3174,
+  "head_line": 3164,
+  "title": "The four A08 V2 objects never register with the effect telemetry, so the census would print \"NEVER-CONSTRUCTED [expected]\" for the zone cache, the warmer, the m",
+  "owner": "A08 (the four classes' missing registration: parts FC's and RT's files; counted here as cross-cutting, the registration wiring, by Claude's decision of 29-Nov-2026); A15 (the telemetry mechanism, interface); A02 (the registry file, interface); A01 (the composition root, interface); A11 (`StructureExitManager`, interface)."
+ },
+ {
+  "topic": "A08",
+  "id": "XW-12",
+  "kind": "table",
+  "line": 3272,
+  "head_line": null,
+  "title": "Units at the point of use (A02 K-21's A08 side)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A08 side): within the A08 keys each `_pct` is a percentage and each `_frac` and `_mult` a fraction or multiple, as the comments say; the comment that describes the strong-close fraction as a region (\"the strong 60%\") is RT-02's (cited). A02 K-21 keeps A02's record (the suffix across the system). Owner A08 (the uses); A02 (the key names); A11 (its keys, interface)"
+ },
+ {
+  "topic": "A08",
+  "id": "XW-15",
+  "kind": "table",
+  "line": 3275,
+  "head_line": null,
+  "title": "The switches, the structure-exit boot guard, the processor's arguments and the structure-exit block at the interface (A01 S-33 and A02 V-22 at A08's side; the A",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH: the switches, the guard and the structure-exit block behave as their comments state; at the committed values the guard and the structure-exit block do not run. A01 S-33, S-35 and A02 V-22 keep their records. Cited: RT-34 (the V2 wiring), VO-21 and VO-22 (the V1 construction and start). Owner A01 (the wiring); A02 (rule A4); A11 (the manager, interface)"
+ },
+ {
+  "topic": "A08",
+  "id": "XW-18",
+  "kind": "table",
+  "line": 3278,
+  "head_line": null,
+  "title": "The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled` and `structure_exit_enabled` build and start, and the structure exit alone (switc",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH: each combination builds and starts what the later comments describe, row 4 included. How zones reach a position with no signal in the current process is FC-11's ISSUE (cited); whether the structure exit was meant to be used alone is A08-Q-25, with FC-R1 (OPEN FOR RAMA; section 8). A03 R-34 and A06 PQ-09 keep their records; the warmer's enablement in production is XW-04, point (1). Owner A01 (the wiring); A08 (the objects); A11 (the manager, interface)"
+ },
+ {
+  "topic": "A08",
+  "id": "XW-20",
+  "kind": "table",
+  "line": 3280,
+  "head_line": null,
+  "title": "The structure exit's use of A08 objects at the interface: the zone cache, the zone fields and the strong-close predicate (A08-Q-23's consumer half; the private ",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH at the interface: the exit receives the zone set, the zone fields and the predicate it expects, and uses the predicate as its comments say. Handed to A11 (section 5): the import of a private A08 name, which the July legacy audit proposed to make public or inject (IS-590; HISTORICAL; not done at the baseline). Cited, not counted: the three stop-buffer settings (VO-11; A08-Q-23, section 8), the strong-close wording (RT-02), the warmer's feed (FC-11), the one predicate's checked and unchecked fractions (XW-01). Owner A11 (the exit); A08 (the objects it reads)"
+ },
+ {
+  "topic": "A08",
+  "id": "XW-22",
+  "kind": "table",
+  "line": 3282,
+  "head_line": null,
+  "title": "The consumer interfaces of A08 code as a whole: the importers, the consumers that receive A08 objects or values, and the readers of A08's tables, statuses and f",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH at the interface: no consumer outside these lists was found, and each receives the A08 object or value that its call names; the consumers' internal logic is their owners' (D-41, P3). Owner the consumers' topics (A01, A03, A05, A06, A07, A10, A11, A12, A15, A16, A18); A08 (the objects called)"
+ },
+ {
+  "topic": "A09",
+  "id": "PD-01",
+  "kind": "record",
+  "line": 915,
+  "head_line": 905,
+  "title": "The module's \"Single source of truth for SL and target price calculations\" against the copies: the signal-time stop and targets written inline in the processor,",
+  "owner": "A09 (the module and its claim; the processor's formulas as A09 decision content, D-44 P1); A11 (the shadow tracker's derivation and its reachability); A13 (the kill switch's formula); A10 (its calls), interface."
+ },
+ {
+  "topic": "A09",
+  "id": "PD-04",
+  "kind": "record",
+  "line": 957,
+  "head_line": 947,
+  "title": "`calc_sl_limit_price`'s \"Always > 0 for a positive trigger\" fails for a SELL trigger below about 0.0503 at the default offset and tick; its \"Raises\" omits the n",
+  "owner": "A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface."
+ },
+ {
+  "topic": "A09",
+  "id": "PD-05",
+  "kind": "record",
+  "line": 971,
+  "head_line": 961,
+  "title": "`marketable_limit_price`'s \"Raises\" omits the negative-buffer error, and its result is not checked: a SELL at an LTP of about one tick, like a GTT SELL leg at a",
+  "owner": "A09 (the helpers); A10, A11 and A12 (the callers' handling of the result; handoff); A04 (the adapter's refusal of a price of 0 or less, interface)."
+ },
+ {
+  "topic": "A09",
+  "id": "PD-14",
+  "kind": "record",
+  "line": 1097,
+  "head_line": 1087,
+  "title": "Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 commen",
+  "owner": "A09 (the functions); A06 (the receiver and the routing; WA-07 unchanged); A07 (screening, interface); part PS (the sizer's handling, cited); A10, A11 and A12 (the exit callers; handoff)."
+ },
+ {
+  "topic": "A09",
+  "id": "PD-19",
+  "kind": "table",
+  "line": 1156,
+  "head_line": null,
+  "title": "`calc_sl_price`, `calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (the GTT helper's \"Raises\" is complete, unlike PD-04's and PD-05's). Owner A09; A10 and A11 (the callers, interface). The copies of the formulas PD-01; the missing upper bound PD-04; the GTT helper's zero result PD-05"
+ },
+ {
+  "topic": "A09",
+  "id": "PD-20",
+  "kind": "table",
+  "line": 1157,
+  "head_line": null,
+  "title": "The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_OFFSET_PCT` (components of STUDY section 3.1; A02 K-47's `capital` keys at A09's si",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A09 side): the constants hold the committed values their comments name, the offset's constant serves the recovery path its comment names, and the helpers take the configured value wherever a caller passes it, as \"Overridable\" says; the callers that use the constants instead are A11's and A12's (A02 K-07 and A04 CS-10 unchanged; A02-11 OPEN, not re-asked; handoff). Owner A09 (the constants); A02, A11, A12 (the keys and the calls). PD-04; PD-17"
+ },
+ {
+  "topic": "A09",
+  "id": "PD-28",
+  "kind": "table",
+  "line": 1165,
+  "head_line": null,
+  "title": "Helper calls inside classes that no non-test code constructs (A09-AP-18)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A09 side): no A09-side difference arises from these calls; whether the classes were meant to run, and their reachability, are A11's (handoff). Owner A11 (the classes); A09 (the helpers). A09-AP-18; PD-04; PD-05"
+ },
+ {
+  "topic": "A09",
+  "id": "PD-29",
+  "kind": "table",
+  "line": 1166,
+  "head_line": null,
+  "title": "A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's tick function, and the risk engine's private `_max_open`",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A09 side): the private tick function hands the helpers a positive tick, so their contracts hold on this route; the coupling itself is A01's (C36d: ISSUE (minor; a design coupling); group I, AGREED; unchanged); the risk engine's attribute is part RE's; the `_max_open` read (`main.py` L3639, A01's wiring for A18's `PortfolioAllocator`, built at the committed `allocator_mode: \"shadow\"`, `config/system_config.yaml` L565, `main.py` L3633): the attribute exists (RENG L194) and carries the committed `max_open_positions: 5` (`config/system_config.yaml` L271; `main.py` L2899), the same value as the default 5, so the read gives the committed cap (MATCH at A09's side, as GA-16 for the processor's reads); the rename risk is A01 C36d's (unchanged); RE-08 point (7) cites it. Owner A01 (the wiring); A04 (`_resolve_tick`); A11 (`CncGttPlacer`); A09 (the helpers; the engine, part RE). INH A01 C36d; PD-21"
+ },
+ {
+  "topic": "A09",
+  "id": "FL-09",
+  "kind": "record",
+  "line": 2423,
+  "head_line": 2412,
+  "title": "`release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validat",
+  "owner": "A09 (`release_used`, `_committed_release_margin`); A03 (the store method; Q-18 unchanged); A10 (the placer's 0.0 default and its exit quantity), A11 (the GTT gate; Q-06 unchanged) and A12 (CHECK1, CHECK4), handed off; part LR (the invariant's treatment of non-finite values)."
+ },
+ {
+  "topic": "A09",
+  "id": "GA-02",
+  "kind": "record",
+  "line": 3395,
+  "head_line": 3384,
+  "title": "UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the trades whose `updated_at` falls today, against the mean of the losing dates' gross",
+  "owner": "A09 (the two queries); A03 (the column's use as a clock, R-13; the writers' SQL); A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface); A07 (SL-13, the script's day key)."
+ },
+ {
+  "topic": "A09",
+  "id": "XC-10",
+  "kind": "table",
+  "line": 3807,
+  "head_line": null,
+  "title": "The three delivery switches `force_intraday_only` (SYSCFG L142, false), `trade_type` (L149, BOTH) and `delivery_enabled` (L155, true) at A09's side (A02 K-40, K",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A09 side of K-40 to K-42): the switches gate strategies and the broker boundary, as their comments state, and A09 code does not read them; K-05's ISSUE (the readers' predicates and defaults) has no A09 reader among those it lists; K-05's recorded conflict (the `main.py` comment \"force_intraday_only=true (current state)\", L2692, replaced by the later NI-3 statement) is A02's and is not counted again. Owner: A09 (no reader; the split function FL-15, FL-30); A02 (the keys, K-05); A07 (strategy control); A04 and A11 (the broker boundary and the GTT placer, interface); A01 (the predicate). Cross-reference: FL-15, FL-30; the engine's stale clause at L312 to L315: RE-01 point 20 (the cross-part check)"
+ },
+ {
+  "topic": "A10",
+  "id": "AS-01",
+  "kind": "record",
+  "line": 1185,
+  "head_line": 1175,
+  "title": "Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's ",
+  "owner": "A10 (the selection, OP L961, and the absent reader); A02 (the field's definition, A02 T-14 unchanged); A07 (the field in the strategy files, A07 XS-19 unchanged); A04 (the CO variety at the adapter, OA-22 unchanged); A11 (the smart-target registration, RL-04's A10 side)."
+ },
+ {
+  "topic": "A10",
+  "id": "AS-11",
+  "kind": "record",
+  "line": 1329,
+  "head_line": 1319,
+  "title": "The \"ORDER PLACED\" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a \"Fill\" price and marks the stop and the target as do",
+  "owner": "A10 (the body and the log); A14 (delivery); A11 (the protective orders and the smart-target registration, unchanged)."
+ },
+ {
+  "topic": "A10",
+  "id": "AS-28",
+  "kind": "table",
+  "line": 1419,
+  "head_line": null,
+  "title": "The entry row's product posture for an unknown product (A01 M-28's A10 side)",
+  "header": "Result; categories; owner; cross-reference",
+  "owner": "MATCH (A10 side: no fallback, as HIGH #7 states); failure handling; owner A10 (the entry site); A01 (M-28 unchanged); A11 (the exit site's \"MIS\" fallback)"
+ },
+ {
+  "topic": "A10",
+  "id": "AL-06",
+  "kind": "record",
+  "line": 1748,
+  "head_line": 1738,
+  "title": "The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold, so it can never be true even with a ma",
+  "owner": "A10 (the guard, the registration conditions, `_FillEntry`); A11 (the managers' behaviour); A01 (the wiring, C36a unchanged); A02 (the key and the strategy fields, K-28 and T-14 unchanged); A05 (token 0, IN-02 unchanged)."
+ },
+ {
+  "topic": "A10",
+  "id": "AL-08",
+  "kind": "record",
+  "line": 1780,
+  "head_line": 1767,
+  "title": "A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and, through it, the fill-time target comp",
+  "owner": "A10 (the conversion and the absent check); A04 (the published figures, MO-12 unchanged); A09 (`commit_to_used`, `calc_tgt_price` with 0.0); A11 (the protective legs)."
+ },
+ {
+  "topic": "A10",
+  "id": "AL-09",
+  "kind": "record",
+  "line": 1796,
+  "head_line": 1784,
+  "title": "The FIX-028 docstring states a retry and a soft_kill for exit-placement failure, against OP-NS5's later-dated hard_kill (ISSUE (minor)) (corrected at check: AL ",
+  "owner": "A10 (the texts); A11 (what the protective methods do on failure)."
+ },
+ {
+  "topic": "A10",
+  "id": "AL-10",
+  "kind": "record",
+  "line": 1810,
+  "head_line": 1800,
+  "title": "UNKNOWN: the runtime of the fill lifecycle: partial fills, cancels by each B1 route and their failures, rejections, fills, events dropped for want of a fill-map",
+  "owner": "A10 (its handlers' runtime); A04, A09, A11 for their sides."
+ },
+ {
+  "topic": "A10",
+  "id": "AL-15",
+  "kind": "table",
+  "line": 1824,
+  "head_line": null,
+  "title": "Failure continuation after a commit or record failure (A10-AP-29; A09 FL-07, FL-16, LR-05: A10 side)",
+  "header": "Result; categories; owner; cross-reference",
+  "owner": "MATCH (continuation as the docstring and the BL-4 comment state); failure handling; owner A10 (the continuation); A09 (LR-05, FL-16, FL-07 unchanged: the ledger consequences); A04 (CG-02 unchanged; disposed as an A11 pointer under D-49 in section 7.2.3); A13 and A11 (the kill and the protection after it)"
+ },
+ {
+  "topic": "A10",
+  "id": "AL-18",
+  "kind": "table",
+  "line": 1827,
+  "head_line": null,
+  "title": "The protective-placement handoff point and the synchronous delivery (STUDY 5.8; A10-AP-39; A01 M-08, A04 MO-26: A10 side)",
+  "header": "Result; categories; owner; cross-reference",
+  "owner": "MATCH (the handoff where and as OP-NS1 to NS3 state; the synchronous mode as OP:690-691 states); flow and state, failure handling; owner A10 (the call sites); A11 (whether its methods raise; their duration); A04 and A01 (the watch-list consequences, MO-26 and M-08 unchanged); the duration is UNKNOWN (AL-10)"
+ },
+ {
+  "topic": "A10",
+  "id": "AX-04",
+  "kind": "table",
+  "line": 2095,
+  "head_line": null,
+  "title": "`smart_tgt.trigger_pct` and `step_pct` read without a fallback (OP L2230-L2231; the A10-AP-04 remainder)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (the consumer side of the two keys). The `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: intended against actual, failure handling, logic (units). Owner A10; A02 (keys); A11 (the manager)"
+ },
+ {
+  "topic": "A10",
+  "id": "AX-07",
+  "kind": "table",
+  "line": 2098,
+  "head_line": null,
+  "title": "The placer's `breakeven_manager` (A05 XC-06's A10 side)",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH (A10 side of XC-06): the placer's reference stays `None`, as the later \"expected-absent\" texts and the manager's own comment state; the guard's second unreachable condition (`strategy_obj`, which `_FillEntry` cannot hold) and the schema's `trailing_sl_*` fields are A10-AP-34's (part AL: AL-06 (i)), not counted here. Categories examined: intended against actual, consistency. Owner A10; A11 (the manager); A05 (XC-06 unchanged)"
+ },
+ {
+  "topic": "A10",
+  "id": "AX-09",
+  "kind": "table",
+  "line": 2100,
+  "head_line": null,
+  "title": "Locks and contexts (STUDY 8.1), beyond A10-AP-26",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH: the lock use, the synchronous subscription and the transaction rule are as stated. Counted elsewhere: the unlocked sector counters (AE-10); the get-then-pop window (AX-02); the synchronous protective work inside `publish()` (A10-AP-39, part AL: AL-18); the `_ltp_callback_registered` flag (A11 pointer). Categories examined: flow and state (concurrency), consistency, weakness. Owner A10 (CONFLICT, resolved at Claude's independent check, section 15.2: AL-11 (part AL) counts as a MATCH the same lock-guarded fill-map accesses, OP8, and the three synchronous subscriptions with OrderManager's handler first)"
+ },
+ {
+  "topic": "A10",
+  "id": "AX-10",
+  "kind": "table",
+  "line": 2101,
+  "head_line": null,
+  "title": "Restart recovery, entry side (STUDY 8.2), beyond A10-AP-24 and A10-AP-27",
+  "header": "Result; owner; cross-reference",
+  "owner": "MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part AL: AL-01; the timeout part in AX-01); how the exit handler uses the defaulted fields (A11 pointer). Categories examined: intended against actual, flow and state, failure handling. Owner A10; A04 (monitor rehydration), A09 (capital), A12 (reconcile) as call sites"
+ }
+]

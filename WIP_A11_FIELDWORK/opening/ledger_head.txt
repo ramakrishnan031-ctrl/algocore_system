@@ -1,0 +1,65 @@
+A11 INHERITED-HANDOFF LEDGER (for ChatGPT's review)
+Topic A11 — Position management, protection and trade exits
+Prepared by Claude: 11-Dec-2026, {TIME} IST
+Responds to: A11_INVESTIGATION_DIRECTION_CHATGPT_TO_CLAUDE_2026-12-11.txt, section 5 and section 9 step 3.
+Companion file: A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_2026-12-11.txt (the part plan uses the part codes P1 to P7 below).
+Basis: algocore_system main 7b83e3792f8d7f12d3251370dd72c4420d2e4e89 (read-only); legacy baseline 970aabf (D-21), read-only.
+Status: a working list for review. Nothing committed; no helper or STUDY fieldwork started; no earlier record changed.
+Every item keeps its original topic, ID, owner, classification, status and treatment. The receiving-side questions are
+interface leads for A11's own side, not findings, not proven defects and not new-system requirements.
+
+======================================================================================================================
+0. HOW THE LEDGER WAS BUILT (FACT)
+======================================================================================================================
+- Owner rows: the "| A11 |" row of each approved RECONCILED TOPIC RECORD (A01 section 15; A02 to A10 section 15.2), read by
+  script (opening/extract.py). A07 has no A11 row; its AUDIT says "Topics that receive no handoff from the A07 parts'
+  tables: A11 and A20".
+- Each owner-row ID was then found in its own topic's AUDIT (record heading and Owner bullet, or a MATCH-table row) and in
+  the Audit Findings Register (AFR, AUDIT_FINDINGS_REGISTER_2026-11-06.md, 1,244 rows), and the handoff rows of that AUDIT
+  whose receiving-topic column names A11 were collected (owner_lookup.py, afr_lookup.py, build_ledger.py).
+- A10's own handoff to A11 was read from A10 AUDIT section 2.4 (dispositions "pointer to A11"), section 8.2.3, section 10
+  and the A10 RECONCILED TOPIC RECORD sections 4.4, 5 and 15, with the A10 evidence files (P5-S001 to P5-S013, P5-S054).
+- The Open Issues Register (OIR, 404 entries) was scanned for entries whose Owner field names A11 and for other fields
+  that mention A11.
+- Every AUDIT of A01 to A10 was scanned for records whose Owner text names A11 (record Owner bullets, and MATCH-table
+  cells headed "Owner" or "Result; owner; ...") (owners2.py), to find records that name A11 but are on no A11 owner row.
+- Counts were re-derived twice by script; the scripts and their outputs are on the temporary branch wip/a11-fieldwork
+  (never merged into main). The scripts only read files.
+
+======================================================================================================================
+1. SUMMARY AND RECONCILIATION RESULT
+======================================================================================================================
+Table L1  Items in the A11 owner rows of the approved records ................................................. 100
+          A01 9 | A02 6 | A03 17 | A04 24 | A05 12 | A06 2 | A07 0 | A08 11 | A09 9 | A10 10
+          83 are ISSUE or UNKNOWN records in the AFR; 17 are MATCH records (outside the AFR by design).
+          The A10 row equals A10 AUDIT section 10's A11 row and the A10 record's section 15.2 A11 row (10 records).
+Table L2  A10 "pointer to A11" items that are on no A11 owner row ................................................. 9
+          7 of the eleven D-49 items (A05 IN-07; A04 PR-10, PR-11, CG-02, CG-05, CG-07; A09 FL-27). The other four
+          D-49 items (A04 CS-10, CG-06; A09 PD-05, FL-09) are already in L1.
+          2 further A10 dispositions "pointer to A11" (A05 LF-13, LF-17; A10 AUDIT section 8.2.3), not D-49 items.
+          (A10's other two non-D-49 pointers, A03 Q-06 and A04 CG-12, are already in L1.)
+Table L3  The protective and exit workflow inside A10-owned files (functional handoff; D-49 Q1 (b), D-48 B2) ...... 36 rows
+Table L4  Open Issues Register entries: Owner names A11 ........................................................... 25
+          Other fields mention A11 ............................................................................... 4
+          (one of the 4, A09-10, is a false match: "A11" there is an item label of ChatGPT's guide, not the topic)
+Section 6 Reconciliation (reported, not resolved):
+          M1  54 AUDIT records whose Owner text names A11 but which no owner row hands to A11 (16 ISSUE/UNKNOWN, 38 MATCH)
+          M2  6 AFR rows that name A11 in a cell (not as owner) and are on no A11 owner row
+          M3  8 of the 25 OIR entries whose Owner names A11 rest on M1 records, not on L1 items
+          M4  14 L1 items whose own AUDIT Owner text does not name A11 (the owner row names A11)
+          M5  L2's two non-D-49 pointers (LF-13, LF-17) are named neither in A05's A11 owner row nor in D-49
+          M6  Consistency checks that found no mismatch (listed for completeness)
+Totals proposed for A11 to examine at its own side: L1 100 + L2 9 = 109 items, plus the L3 workflow; L4 entries stay
+with their topics; the M1 and M2 records depend on Rama's decision (checkpoint file, decision point D3).
+
+Part codes used below (detail in the part plan): P1 handoff receipt and first protection; P2 protection failure,
+retries and emergency exit; P3 smart target, breakeven and SL breach; P4 structure exits, exit-leg events, exit fills
+and position close; P5 CNC GTT protection; P6 slippage and shadow records; P7 cross-part synthesis (lifecycle states,
+sequencing and races, restart, configuration and boundary consolidation). The first part named is the one that answers
+the item; any later part adds its side.
+
+======================================================================================================================
+2. TABLE L1 — THE 100 ITEMS IN THE A11 OWNER ROWS (in owner-row order)
+======================================================================================================================
+Source lines: owner rows — A01 RTR L307; A02 L344; A03 L408; A04 L417; A05 L469; A06 L534; A08 L510; A09 L638; A10 L491.
+

@@ -1,0 +1,219 @@
+(a) ISSUE or UNKNOWN records (16)
+
+R-01  A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
+      The `*_pct` unit convention differs inside the schema
+      Owner text: A02 (schema and files); consumers A06, A10, A11.
+
+R-02  A03 H-03 [record L756; AFR L385] ISSUE; FACT; INTERPRETATION | AGREED
+      "All FK relationships are explicit" against identifier columns without a FOREIGN KEY
+      Owner text: A03; A09 (`fm_ledger` meaning), A11 (slippage tables), A20 (pre-flight tables).
+
+R-03  A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
+      The terminal-state trigger covers status UPDATEs only, while its comment claims every writer
+      Owner text: A03; A10, A11, A12 (the transitions).
+
+R-04  A03 Q-22 [record L2183; AFR L456] ISSUE; FACT | AGREED
+      Eight methods without a non-test caller, two of them with docstrings that describe a wiring that does not exist
+      Owner text: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader).
+
+R-05  A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      OrderManager is documented as the owner of all `trades` and `orders` INSERT and UPDATE SQL, while six other runtime modules issue their own, one of t…
+      Owner text: A10 (OrderManager and the order placer); A11, A12, A13 (their raw writers); A03 (storage).
+
+R-06  A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
+      Order and trade status sets are copied as literals in the runtime raw SQL and differ between sites
+      Owner text: A12, A11, A13, A10 (the sets); A03 (the stored vocabulary).
+
+R-07  A03 R-14 [record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without ORDER BY
+      Owner text: A10 (multiplicity); A13, A11.
+
+R-08  A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      No broker-adapter interface: the design's abstract `BrokerBase` was never built, and the callers are bound to the Zerodha adapter
+      Owner text: A04 (the adapter contract); the consumers' owners for their annotations and branches (A10, A11, A12, A13; A01 for `main.py`).
+
+R-09  A04 OA-16 [record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED
+      The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without it…
+      Owner text: A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback).
+
+R-10  A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+      `get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no ord…
+      Owner text: A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary).
+
+R-11  A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      `get_open_orders` keeps `OPEN` and `TRIGGER PENDING` only, while its own docstring and its callers use it as the list of orders that still exist
+      Owner text: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions (boundary).
+
+R-12  A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+      Status vocabularies and sets across files: three vocabularies, four "broker open" sets with three memberships, differing terminal and "still open" se…
+      Owner text: A04 (the monitor's, the state machine's and the adapter's sets; the mapping); A10, A11, A12, A13, A20 (their sets, boundary); A03 (the stored vocabulary).
+
+R-13  A05 CA-14 [record L1038; AFR L992] ISSUE; FACT; HISTORICAL | AGREED
+      Documents and comments about the candle store that do not describe the code: LF11 to LF14, the "always 0" comments, the module's "Single source of tr…
+      Owner text: A05; A15 (the registry's references); A02 and A11 (their comments).
+
+R-14  A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: whether one rule was intended for a symbol missing from the cache; the consumers handle a miss in five different ways and the cache raises n…
+      Owner text: A05 (the contract); the consumers' owners (A04, A06, A08, A09, A10, A11).
+
+R-15  A09 PD-04 [record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISS | OPEN QUESTION
+      `calc_sl_limit_price`'s "Always > 0 for a positive trigger" fails for a SELL trigger below about 0.0503 at the default offset and tick; its "Raises"…
+      Owner text: A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface.
+
+R-16  A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN / NOT ESTABLISHED (no treatment)
+      UNKNOWN: the runtime of the fill lifecycle: partial fills, cancels by each B1 route and their failures, rejections, fills, events dropped for want of…
+      Owner text: A10 (its handlers' runtime); A04, A09, A11 for their sides.
+
+(b) MATCH records (38)
+
+R-17  A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
+      7 Construction
+      Owner text: A01 (call site); A05, A11
+
+R-18  A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
+      7 Construction
+      Owner text: A01 (call site); A04, A10, A11, A12
+
+R-19  A02 K-42 [table L2309; not in AFR] MATCH (AUDIT table; not in AFR)
+      `delivery_enabled` (L155; 1)
+      Owner text: A04, A09, A11
+
+R-20  A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
+      `capital` (L196; 13)
+      Owner text: A09, A10, A11, A13
+
+R-21  A02 K-59 [table L2326; not in AFR] MATCH (AUDIT table; not in AFR)
+      `tgt_retry` (L486; 4)
+      Owner text: A11
+
+R-22  A02 K-60 [table L2327; not in AFR] MATCH (AUDIT table; not in AFR)
+      `shadow_tracker` (L492; 3)
+      Owner text: A11
+
+R-23  A02 K-66 [table L2333; not in AFR] MATCH (AUDIT table; not in AFR)
+      `structure_exit` (L633; 6)
+      Owner text: A11, A02
+
+R-24  A02 K-67 [table L2334; not in AFR] MATCH (AUDIT table; not in AFR)
+      `smart_tgt` (L641; 5)
+      Owner text: A10, A11
+
+R-25  A02 K-69 [table L2336; not in AFR] MATCH (AUDIT table; not in AFR)
+      `slippage_bands` (L712; 1)
+      Owner text: A10, A11, A15
+
+R-26  A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
+      `trades.status` and the terminal trigger
+      Owner text: A03; A10, A11, A12
+
+R-27  A03 H-47 [table L1075; not in AFR] MATCH (AUDIT table; not in AFR)
+      Status CHECKs of three newer tables
+      Owner text: A11, A08, A18; A03
+
+R-28  A03 P-36 [table L1792; not in AFR] MATCH (AUDIT table; not in AFR)
+      TGT retry reads and SL lookup
+      Owner text: A03; A10, A11
+
+R-29  A03 P-37 [table L1793; not in AFR] MATCH (AUDIT table; not in AFR)
+      TGT flag setters (contract part)
+      Owner text: A03; A11
+
+R-30  A03 Q-32 [table L2259; not in AFR] MATCH (AUDIT table; not in AFR)
+      Smart-target trail persistence and restart
+      Owner text: A11; A03
+
+R-31  A03 Q-33 [table L2260; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT row insert and reads
+      Owner text: A11; A03
+
+R-32  A03 Q-34 [table L2261; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT close gate
+      Owner text: A11; A03
+
+R-33  A03 Q-35 [table L2262; not in AFR] MATCH (AUDIT table; not in AFR)
+      GTT close financials
+      Owner text: A11; A03
+
+R-34  A03 Q-44 [table L2271; not in AFR] MATCH (AUDIT table; not in AFR)
+      Innings
+      Owner text: A11; A03
+
+R-35  A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
+      Trigger-abort handling at the raw `trades` status writers
+      Owner text: A10, A11, A12, A13
+
+R-36  A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
+      Runtime reads (trades, orders, ledger, kill state, shadow, slippage, GTT, EOD pre-alert)
+      Owner text: A06, A09, A10, A11, A12, A13
+
+R-37  A04 RD-29 [table L2881; not in AFR] MATCH (AUDIT table; not in AFR)
+      `get_trades`: translation of the day's fills
+      Owner text: A04 (A11, A12 callers)
+
+R-38  A04 RD-34 [table L2886; not in AFR] MATCH (AUDIT table; not in AFR)
+      `get_quote_raw`: the raw return contract
+      Owner text: A04 (A10, A11, A13 callers)
+
+R-39  A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
+      A11's call sites (smart target, CNC GTT placer and monitor, structure exit, slippage recorder)
+      Owner text: A11
+
+R-40  A04 CS-28 [table L3194; not in AFR] MATCH (AUDIT table; not in AFR)
+      Broker calls in the two A11 modules that no non-test code constructs (`orders/breakeven_manager.py`, `orders/sl_breach_monitor.py`)
+      Owner text: A11
+
+R-41  A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+      The backstop wiring of `round_trip_costs_or_zero` (E4) and the GTT close's "CNC"
+      Owner text: A04 (the wrapper); A12, A11 (the calls)
+
+R-42  A04 CG-27 [table L4967; not in AFR] MATCH (AUDIT table; not in AFR)
+      The tick helpers' behaviour on the Live paths (FIX-014, FIX-181)
+      Owner text: A04 (A11 for the smart-target guard)
+
+R-43  A05 CA-25 [table L1092; not in AFR] MATCH (AUDIT table; not in AFR)
+      The read API
+      Owner text: A05; A11 (the caller)
+
+R-44  A07 XS-19 [table L4305; not in AFR] MATCH (AUDIT table; not in AFR)
+      `order_protocol` and A07 (A04 OA-22's A07 side)
+      Owner text: MATCH (A07's side): A07 neither reads nor checks the field, and no source says it should; the placer's use is A04's and A10's (OA-22 not counted again). Owner A07 (the absence); A04, A10, A11 (OA-22's owners). INH A04 O…
+
+R-45  A08 FC-24 [table L1517; not in AFR] MATCH (AUDIT table; not in AFR)
+      The zone cache's store, its TTL test and its readers' fall-through
+      Owner text: MATCH (the store, the TTL test and the fall-through, as the docstrings state). Owner A08 (the cache); part RT and A11 (the readers, interface). The age's clock is FC-02; no eviction FC-03; the re-warm scan FC-04; the "P…
+
+R-46  A08 XW-12 [table L3272; not in AFR] MATCH (AUDIT table; not in AFR)
+      Units at the point of use (A02 K-21's A08 side)
+      Owner text: MATCH (A08 side): within the A08 keys each `_pct` is a percentage and each `_frac` and `_mult` a fraction or multiple, as the comments say; the comment that describes the strong-close fraction as a region ("the strong 6…
+
+R-47  A08 XW-15 [table L3275; not in AFR] MATCH (AUDIT table; not in AFR)
+      The switches, the structure-exit boot guard, the processor's arguments and the structure-exit block at the interface (A01 S-33 and A02 V-22 at A08's…
+      Owner text: MATCH: the switches, the guard and the structure-exit block behave as their comments state; at the committed values the guard and the structure-exit block do not run. A01 S-33, S-35 and A02 V-22 keep their records. Cite…
+
+R-48  A08 XW-22 [table L3282; not in AFR] MATCH (AUDIT table; not in AFR)
+      The consumer interfaces of A08 code as a whole: the importers, the consumers that receive A08 objects or values, and the readers of A08's tables, sta…
+      Owner text: MATCH at the interface: no consumer outside these lists was found, and each receives the A08 object or value that its call names; the consumers' internal logic is their owners' (D-41, P3). Owner the consumers' topics (A…
+
+R-49  A09 PD-19 [table L1156; not in AFR] MATCH (AUDIT table; not in AFR)
+      `calc_sl_price`, `calc_tgt_price` and `calc_gtt_limit_price`: formulas and contracts (components of STUDY section 3.1)
+      Owner text: MATCH: the formulas and the GTT helper's contract are coded as their docstrings state (the GTT helper's "Raises" is complete, unlike PD-04's and PD-05's). Owner A09; A10 and A11 (the callers, interface). The copies of t…
+
+R-50  A09 XC-10 [table L3807; not in AFR] MATCH (AUDIT table; not in AFR)
+      The three delivery switches `force_intraday_only` (SYSCFG L142, false), `trade_type` (L149, BOTH) and `delivery_enabled` (L155, true) at A09's side (…
+      Owner text: MATCH (A09 side of K-40 to K-42): the switches gate strategies and the broker boundary, as their comments state, and A09 code does not read them; K-05's ISSUE (the readers' predicates and defaults) has no A09 reader amo…
+
+R-51  A10 AS-28 [table L1419; not in AFR] MATCH (AUDIT table; not in AFR)
+      The entry row's product posture for an unknown product (A01 M-28's A10 side)
+      Owner text: MATCH (A10 side: no fallback, as HIGH #7 states); failure handling; owner A10 (the entry site); A01 (M-28 unchanged); A11 (the exit site's "MIS" fallback)
+
+R-52  A10 AX-04 [table L2095; not in AFR] MATCH (AUDIT table; not in AFR)
+      `smart_tgt.trigger_pct` and `step_pct` read without a fallback (OP L2230-L2231; the A10-AP-04 remainder)
+      Owner text: MATCH (the consumer side of the two keys). The `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…
+
+R-53  A10 AX-07 [table L2098; not in AFR] MATCH (AUDIT table; not in AFR)
+      The placer's `breakeven_manager` (A05 XC-06's A10 side)
+      Owner text: MATCH (A10 side of XC-06): the placer's reference stays `None`, as the later "expected-absent" texts and the manager's own comment state; the guard's second unreachable condition (`strategy_obj`, which `_FillEntry` cann…
+
+R-54  A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
+      Restart recovery, entry side (STUDY 8.2), beyond A10-AP-24 and A10-AP-27
+      Owner text: MATCH: the rebuild does what its docstring states, in the stated order. Counted elsewhere: the dropped post-restart entry events and the PENDING_FILL / UNKNOWN_IN_FLIGHT trades no start-up query reads (A10-AP-27, part A…

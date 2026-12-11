@@ -1,0 +1,153 @@
+
+======================================================================================================================
+4. TABLE L3 — THE PROTECTIVE AND EXIT WORKFLOW INSIDE A10-OWNED FILES (functional handoff; files stay A10's)
+======================================================================================================================
+Basis: D-49 Q1 (b) ("protective order construction, broker acceptance or rejection, verification, retry, replacement,
+modification and protection-failure handling belong to A11"), D-48 B2 ("exit-related work found there is mapped and handed
+to A11"), A10 STUDY 5.8 and 6.1, A10 RTR 4.4, A10 evidence P5-S001 to P5-S013 (the P5-S009 pointer table, corrected at
+check). Abbreviations: OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py;
+CO orders/order_protocol_co.py; LIM orders/order_protocol_limit.py. Line ranges are at the baseline and were re-read by
+Claude on 11-Dec-2026 (static; nothing run). "New" marks a row that A10's pointer table does not list.
+
+Row    Code (lines)                                                         A10 source            Part
+FH-01  Receiving side of the six protective calls: OP:1882/1890 (partial-   P5-S001 to P5-S005    P1
+       terminated handler), OP:2072/2080 (status-change fallback),
+       OP:2157/2165 (_handle_entry_fill); arguments trade_id, fill_entry,
+       qty_filled, avg_fill_price, reason; return values unread
+FH-02  Fill dispatcher split OP:1767-1786 (non-ENTRY legs to                P5-S006               P4
+       _handle_exit_fill)
+FH-03  New: the exit-leg branches of A10's handlers: a partially            A10 STUDY 5.3, 5.2    P4
+       terminated SL/TGT/EOD leg is logged and skipped (OP:1817-1830);      (entry side only)
+       a CANCELLED/REJECTED/FAILED/EXPIRED exit leg is logged and skipped
+       (OP:1955-1966; docstring OP:1925-1928)
+FH-04  New: OM._on_order_status_changed (OM:148-171) as it applies to       A10 STUDY 5.5         P4 (cited)
+       exit-leg orders rows (A10 studied it for the entry lifecycle)        (entry side only)
+FH-05  Manager registrations after the handoff in _handle_entry_fill:       P5-S004               P1, P3
+       BreakevenManager OP:2172-2199; SmartTgtManager OP:2201-2240
+FH-06  OP._place_limit_triple_exits OP:2825-3126                            P5-S009               P1
+FH-07  OP._place_co_tgt_exit OP:3128-3328                                   P5-S009               P1
+FH-08  FEE.place_deferred_exits FEE:121-211 (DELIVERY branch FEE:150-175    P5-S007, P5-S009      P1; P5 (DELIVERY)
+       to cnc_gtt.place_for_fill)
+FH-09  CO.place_exits CO:169-255 (with CO._exit_side CO:61-62)              P5-S009               P1
+FH-10  LIM.place_exits LIM:270-525 (with nested _partial_sl_only LIM:433;   P5-S009               P1
+       LIM._exit_side LIM:135-137)
+FH-11  LIM.ExitLegsResult LIM:74-109; TgtOnlyResult LIM:113-133             P5-S009               P1; P2
+FH-12  LIM._circuit_limits LIM:252-268 (callers LIM:319, 557)               P5-S009               P1; P2
+FH-13  OP._persist_sl_only_protected OP:2554-2658                           P5-S009               P1
+FH-14  OP._verify_exits_placed OP:4213-4385 (callers OP:3120, 3322, 3763)   P5-S009               P1; P2
+FH-15  OP._exit_price_mismatch OP:4182-4193; OP._explained_by_clamp         P5-S009               P1
+       OP:4195-4211
+FH-16  OM.record_exits_verification OM:272-287                              P5-S009               P1
+FH-17  OP._cancel_broker_orders OP:4576-4635, its seven exit-side calls:    P5-S011, P2-S079      P1; P2
+       OP:2608, 3038, 3267 (P1 functions) and OP:2753, 2776, 3698, 3856
+       (P2 functions); the entry-side call OP:4442 stays A10's
+FH-18  OP.retry_tgt_for_trade OP:2660-2823                                  P5-S008, P5-S009      P2
+FH-19  FEE.place_deferred_tgt_only FEE:213-236                              P5-S009               P2
+FH-20  LIM.place_tgt_only LIM:527-622                                       P5-S009               P2
+FH-21  OP._ExitRetryParams OP:454-477 and the exit-retry state: map and     P5-S009, P5-S012      P2
+       lock OP:650-651, _live_feed and _ltp_callback_registered
+       OP:652-653, _EXIT_RETRY_TTL_SEC OP:450
+FH-22  OP._add_to_exit_retry OP:3361-3429                                   P5-S009               P2
+FH-23  OP._on_ltp_tick_for_retry OP:3431-3489                               P5-S009               P2
+FH-24  OP._retry_limit_triple_exits OP:3491-3778                            P5-S009               P2
+FH-25  OP._is_ltp_validation_error OP:3330-3359                             P5-S009               P2
+FH-26  OP._fire_hard_kill_for_unprotected_position OP:3780-3815 (13         P5-S009               P2 (call and
+       callers); the kill switch itself is A13's                                                  consequence only)
+FH-27  OP._mark_trade_exiting OP:3817-3829                                  P5-S009               P2
+FH-28  OP._cancel_trade_resting_exits OP:3831-3858                          P5-S009               P2
+FH-29  OP._emergency_market_exit OP:3860-4024, with OP._fetch_ltp           P5-S009               P2
+       OP:4036-4064 and OP._tick_for OP:4026-4034 at its calls OP:3901-3902
+FH-30  OP._handle_exit_fill OP:2275-2528                                    P5-S009               P4
+FH-31  OP._format_exit_alert OP:2243-2273                                   P5-S009               P4
+FH-32  OP._cancel_oco_siblings OP:4468-4566 (with OP._resolve_adapter       P5-S009               P4
+       OP:4568-4574 at OP:4501)
+FH-33  OM.close_trade OM:508-707 (only non-test caller OP:2370)             P5-S009               P4
+FH-34  OP._finalize_cnc_gtt OP:2530-2552                                    P5-S009               P5
+FH-35  OrderPlacer maps and settings used by the exit paths:                P5-S012               where used
+       _LEG_TO_EXIT_REASON OP:415-419, _PROTOCOL_TO_PRODUCT OP:425-428,                           (P1, P2, P4)
+       _TERMINAL_ORDER_STATUSES OP:435-437, smart_tgt_manager and config,
+       breakeven_manager, emergency_exit_buffer_pct
+FH-36  The carve-out calls, CITED ONLY from A10 STUDY 5.9 and A10 AL-20     P5-S013; D-49         P1 (LIM:324, 346;
+       (not re-studied; A09's formulas not re-audited): clamp_exit_into_    carve-out (ii)        OP:2872, 3166);
+       band LIM:324, 346, 560; calc_tgt_price OP:2872, 3166, 3565, 2715;                          P2 (LIM:560;
+       _resolve_fill_rr OP:4153-4178 at OP:2720, 2877, 3171, 3570                                 OP:3565, 2715)
+FH-37  OP.rehydrate_fill_map OP:773-839 (A10's): its SL, TGT and EOD rows   A10 STUDY 8.2         P7 (cited)
+       are the restart source of exit-leg events
+
+Size (FACT, line counts at the baseline): FH-06 to FH-34 cover about 3,000 lines in A10-owned files (OP about 2,150,
+LIM about 430, OM about 220, FEE about 115, CO about 90). The nine A11 index files total 4,886 lines.
+
+======================================================================================================================
+5. TABLE L4 — OPEN ISSUES REGISTER ENTRIES NAMING A11 (they stay with their topics; nothing is re-asked)
+======================================================================================================================
+Each entry keeps its ID, owner, history answer, treatment and status. Naming A11 transfers nothing (the A10 rule, A10 RTR
+15.1, applied in the same way). "Related" marks whether the entry's record is in L1 or only in the M1 list (section 6).
+
+(a) Owner field names A11 (25)
+
+{OIR}
+(b) Other fields mention A11 (4)
+
+A09-10 (OIR L5052) — "A11: The per-strategy count after a top-up (FL-03)". FALSE MATCH: "A11" is the item label of
+      ChatGPT's guide of 07-Dec-2026 ("ChatGPT's wording in its guide of 07-Dec-2026, item A11"), not topic A11. Not an
+      A11 handoff. Reported so that the count is reproducible.
+A10-34 (OIR L6452) — AL-03, a refused cancel of a partly filled entry leaves the trade waiting, unprotected. Resolution
+      text: the accepted consideration leaves "the mechanics left to A11, A12, A13 and Phase 2". Reference only (AL-03 is
+      not on A10's A11 row); the consideration is a Phase 2 input, not an A11 requirement.
+A10-37 (OIR L6497) — AL-08 (in L1), a missing fill price can be used as 0.0. Evidence text cites A04 CG-02 as "an A11
+      pointer under D-49" (L2-04). Reference only.
+A10-40 (OIR L6542) — AL-09 (in L1), an old description promises a retry and a soft kill that do not happen. Evidence
+      text: "whether the protective methods retry is A11's (pointer)". Reference only.
+
+======================================================================================================================
+6. RECONCILIATION — MISMATCHES REPORTED, NOT RESOLVED
+======================================================================================================================
+M1  54 AUDIT records whose own Owner text names A11 but which no approved owner row hands to A11 (and which are not D-49
+    or A10 pointer items). Examples: A03 R-09 "A12, A11, A13, A10 (the sets)"; A04 RD-07 "A11, A12 and part MO for the
+    callers' decisions"; A10 AL-10 (one of A10's five UNKNOWN items) "A04, A09, A11 for their sides"; A02 K-59 (the
+    tgt_retry configuration block, MATCH) "A11". The first scan (Owner-headed columns only) found 43; widening it to
+    MATCH-table cells headed "Result; owner; ..." found 11 more (A07 XS-19; A08 FC-24, XW-12, XW-15, XW-22; A09 PD-19,
+    XC-10; A10 AS-28, AX-04, AX-07, AX-10). Precedent: D-42 for A08 (16 Owner-field records: "A08 examines its own side
+    of each"; 43 records that touch A08 code without naming A08: "listed with pointers"). The full list is in
+    section 7. Decision for Rama: point D3 of the checkpoint file.
+M2  6 AFR rows that name A11 in a cell other than an owner field and are on no A11 owner row: A04 CL-10 (main.py L3034
+    gives the adapter's private _resolve_tick to CncGttPlacer, "A11"); A04 OA-07 (a broker 429 on "an exit placed by A11
+    to A13" is raised once to its caller); A05 CA-10 ("A11 managers stopped early", main.py L1739, L1753); A05 HA-03
+    (whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18)"); A08 FC-16 (the structure
+    exit reads both zone sides, "A11's"); A09 PD-03 (round_to_tick callers in three A11 files). Proposed: list with
+    pointers (the D-42 (2) form), no extra fieldwork unless a part is silent (point D3).
+M3  8 of the 25 OIR entries in L4 (a) rest on M1 records, not on L1 items: A03-33 (P-36), A03-34 (R-09, P-36), A03-36
+    (Q-22), A03-37 (Q-22), A04-17 (OA-16), A04-19 (RD-07), A04-20 (RD-05), A05-02 (IN-09). They stay with their topics
+    in every option; under D3 option (a) A11 examines its side of the underlying records.
+M4  14 L1 items whose own AUDIT Owner text does not name A11, although the owner row does: A01 C14; A04 MO-16, OA-12,
+    OA-25, RD-01; A05 FB-01, FB-02, FB-07; A06 PQ-12, PQ-13; A08 FC-06; A09 PD-02; A10 AL-20, AS-09. In each, the A11
+    side is stated in the topic's handoff rows (for example A04 L2481: "the structure exit manager's pre-snapped trail
+    (OA-12)"). Informational: as in D-48 for A10, the approved owner rows govern.
+M5  A05 LF-13 and LF-17 (L2-08, L2-09): A10 AUDIT 8.2.3 disposes them as "pointer to A11", but neither A05's A11 owner
+    row nor D-49's eleven names them. Proposed: examine them as A11 handoffs (the code is the exit-retry path, A11's under
+    D-49 Q1 (b)), without changing A05's or A10's records (point D2).
+M6  No mismatch found in these checks:
+    - A07: no A11 owner row, and no A07 record's Owner text names A11 except XS-19's MATCH cell (in M1).
+    - The A10 AX handoff row's "the thirteen pointer items and A04 CG-12 (section 8.2.3)" (A10 AUDIT L2115) agrees with
+      section 2.4: 14 "pointer to A11" dispositions in part AX (13 plus CG-12) and one, A04 CG-02, in part AL (section
+      7.2.3), 15 in all; A10 RTR 4.4 says the same ("ten of the eleven ... in part AX and A04 CG-02 in part AL").
+    - Each RTR's A11 owner row equals the A11 row of its AUDIT's consolidated handoff section.
+    - Every L1 item was found in its owner's AUDIT (83 in the AFR; 17 as MATCH-table rows).
+    - Direction section 5's three receiving-side groups are covered: all protective-leg placement (L3); the eleven D-49
+      items (four in L1, seven in L2); A10 AUDIT section 10 and A10 RTR 15.2 (the ten A10 items in L1).
+
+======================================================================================================================
+7. THE M1 RECORDS (54) — Owner text names A11; on no A11 owner row
+======================================================================================================================
+{REL}
+======================================================================================================================
+8. A10 CLOSURE ITEMS RELEVANT TO A11 (references only; governed by A10's closure record)
+======================================================================================================================
+- A10's 41 OIR entries (A10-01 to A10-41), 5 UNKNOWN items (AE-15, AS-13, AS-14, AL-10, AX-03) and 41 accepted
+  considerations stay under A10. Nothing is reopened, re-asked or transferred; the considerations are not requirements.
+- A11-relevant interfaces among them: AL-10 (UNKNOWN; Owner "A04, A09, A11 for their sides": the runtime of partial
+  fills, cancels, rejections and duration; in M1); OIR A10-34, A10-37, A10-40 (L4 (b)); the L1 A10 items' OIR entries;
+  A10 AL-18's note that the protective work's duration is UNKNOWN (AL-10). The five UNKNOWN items stay UNKNOWN unless A11
+  evidence, inside A11's scope, establishes something; any such evidence is recorded at A11's side only.
+
+END OF LEDGER

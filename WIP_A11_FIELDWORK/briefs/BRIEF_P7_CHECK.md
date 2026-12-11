@@ -34,7 +34,7 @@ be read as leads only; where a check corrected that statement, the corrected fac
 code, never from a draft or a check. A wrong "map:" citation with a right fact is a minor correction.
 
 Writer's open points to check (the writer's own, from its hand-back and draft section 15.3; give a verdict on each):
-1. P7-S095 row 7 and P7-S091 row 7: the writer finds KNOWN DEFECT conditions (a) to (c) holding for CGM's payload
+1. P7-S095 and P7-S091 row 7: the writer finds KNOWN DEFECT conditions (a) to (c) holding for CGM's payload
    reads before the parse try (CGM L261-267) and condition (d) "not established", because the reconciler's stated
    intent for a prepass failure is met (ORC L691-707). Check CGM L159-282, CGM L736-740, ORC L686-707 and apply the
    rule as the Labels paragraph says.

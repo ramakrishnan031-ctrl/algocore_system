@@ -1,0 +1,2878 @@
+{
+ "T1": [
+  {
+   "topic": "A01",
+   "id": "C11",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT, INTERPRETATION, OPEN QUESTION",
+   "raised": "05-Nov-2026 (A01-09); 06-Nov-2026 (treatment round, group D)",
+   "treatment": "Group D (AGREED, 06-Nov-2026, with its exceptions); A01-09 (OPEN)",
+   "status": "AGREED in part; OPEN QUESTION in part (A01-09: the exact calendar failure behaviour)",
+   "finding": "Market-open, holiday, time, token and path rules are repeated with different rules.",
+   "component": "`main.py`",
+   "afr_line": 73,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 810,
+   "audit_text": "#### C11 — Parallel derivations of the same quantity",
+   "handoff_rows": [
+    2158
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "C14",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT, INTERPRETATION",
+   "raised": "06-Nov-2026 (treatment round, group B)",
+   "treatment": "Group B (AGREED, 06-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The stop-signal handlers are set only after 7 to 12 threads have started; no failed start runs the shutdown routine.",
+   "component": "`main.py`",
+   "afr_line": 76,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 859,
+   "audit_text": "#### C14 — Late signal handlers and no cleanup on a failed start (W-01 and W-02 merged)",
+   "handoff_rows": [
+    2161
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "C15",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT, INTERPRETATION",
+   "raised": "06-Nov-2026 (treatment round, group B)",
+   "treatment": "Group B (AGREED, 06-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The late start-up steps are unguarded; a failure there leaves the workers and the webhook server running.",
+   "component": "`main.py`",
+   "afr_line": 77,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 870,
+   "audit_text": "#### C15 — Unguarded steps late in the boot",
+   "handoff_rows": [
+    2161
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "C36a",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "06-Nov-2026 (treatment round, group H)",
+   "treatment": "Group H (AGREED, 06-Nov-2026, with its exceptions)",
+   "status": "AGREED",
+   "finding": "A configuration switch (smart_tgt.enabled) is overridden in code and used by nothing.",
+   "component": "`main.py`",
+   "afr_line": 94,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 1068,
+   "audit_text": "#### C36a — `SmartTgtManager(enabled=True)` overrides the configured master switch",
+   "handoff_rows": [
+    2181
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "C37",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT, INTERPRETATION",
+   "raised": "06-Nov-2026 (treatment round, group B)",
+   "treatment": "Group B (AGREED, 06-Nov-2026)",
+   "status": "AGREED",
+   "finding": "A failing optional feature can leave half its wiring in place.",
+   "component": "`main.py`",
+   "afr_line": 97,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 1101,
+   "audit_text": "#### C37 — Optional-feature failures and broad catches",
+   "handoff_rows": [
+    2184
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "B-36",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "06-Nov-2026 (treatment round, group D)",
+   "treatment": "Group D (AGREED, 06-Nov-2026, with its exceptions)",
+   "status": "AGREED",
+   "finding": "The market-calendar search is capped at 30 days, against its specification's 10.",
+   "component": "`core/market_windows.py`",
+   "afr_line": 108,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 1222,
+   "audit_text": "#### B-36 — `core/market_windows.py`: the `MarketWindows` class",
+   "handoff_rows": [
+    2193
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "M-28",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT, INTERPRETATION",
+   "raised": "06-Nov-2026 (treatment round, group I)",
+   "treatment": "Group I (AGREED, 06-Nov-2026, with its exceptions); A01's part only; the site postures are their owners'",
+   "status": "AGREED",
+   "finding": "Unknown product types fall back to \"INTRADAY\", \"\" or nothing, depending on the place.",
+   "component": "`core/constants.py`",
+   "afr_line": 146,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 1685,
+   "audit_text": "#### M-28 — Different fallbacks for an unknown product",
+   "handoff_rows": [
+    2224
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "M-31",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "06-Nov-2026 (treatment round, group I)",
+   "treatment": "Group I (AGREED, 06-Nov-2026, with its exceptions)",
+   "status": "AGREED",
+   "finding": "Stale descriptions of a module's users; an unused import.",
+   "component": "`core/constants.py`",
+   "afr_line": 149,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "record heading",
+   "audit_line": 1718,
+   "audit_text": "#### M-31 — Claims about the constants' consumers",
+   "handoff_rows": [
+    2227
+   ]
+  },
+  {
+   "topic": "A01",
+   "id": "M-44",
+   "record": "A01_RECONCILED_TOPIC_RECORD_2026-11-06.md",
+   "record_line": 307,
+   "in_afr": false,
+   "audit": "A01_AUDIT_2026-11-05.md",
+   "audit_kind": "table row",
+   "audit_line": 597,
+   "audit_text": "| M-44 | 13 Consumers | Consumer map (AUDIT flow 14) | MATCH | FACT | A01; A11, A10 | importer scan |",
+   "handoff_rows": [
+    2231
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "T-14",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; OPEN QUESTION",
+   "raised": "09-Nov-2026 (treatment round, batch T3, group G3); Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Batch T3 group G3 (AGREED, 09-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)",
+   "component": "`strategies/schema.py`",
+   "afr_line": 267,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 1156,
+   "audit_text": "##### T-14 — Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)",
+   "handoff_rows": [
+    1313,
+    2440
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "K-07",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "08-Nov-2026, batch 2: the intent question (Open Issues Register A02-11; history OPEN); the treatment in two parts (treatment round, batch T5): the SL-offset part decided with A02-11 (confirmed by Rama on 09-Nov-2026); the emergency exit buffer part in group G2, Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Two parts: the SL offset decided with Open Issues Register A02-11 (AGREED in part, 08-Nov-2026: the Phase 2 input as recorded); the emergency exit buffer: Batch T5 group G2 (AGREED, 09-Nov-2026)",
+   "status": "AGREED in part; OPEN QUESTION in part (the SL offset's design details, A02-11; the emergency exit buffer part AGREED, group G2)",
+   "finding": "`emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 303,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 1904,
+   "audit_text": "##### K-07 — `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants",
+   "handoff_rows": [
+    2358,
+    2440
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "K-12",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; INTERPRETATION",
+   "raised": "09-Nov-2026 (treatment round, batch T5, group G3); Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Batch T5 group G3 (AGREED, 09-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Consumer-side floors and fallbacks replace values that the loader accepts",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 308,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 1974,
+   "audit_text": "##### K-12 — Consumer-side floors and fallbacks replace values that the loader accepts",
+   "handoff_rows": [
+    2362,
+    2440
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "K-21",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "09-Nov-2026 (treatment round, batch T5, group G3); Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Batch T5 group G3 (AGREED, 09-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The `_pct` suffix means a fraction in some keys and a percentage in others",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 317,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 2100,
+   "audit_text": "##### K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others",
+   "handoff_rows": [
+    2370,
+    2440
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "K-22",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "09-Nov-2026 (treatment round, batch T5, group G3); Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Batch T5 group G3 (AGREED, 09-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The SL-buffer keys: a misnamed path and an untied duplicate",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 318,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 2114,
+   "audit_text": "##### K-22 — The SL-buffer keys: a misnamed path and an untied duplicate",
+   "handoff_rows": [
+    2371,
+    2440
+   ]
+  },
+  {
+   "topic": "A02",
+   "id": "K-28",
+   "record": "A02_RECONCILED_TOPIC_RECORD_2026-11-09.md",
+   "record_line": 344,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "09-Nov-2026 (treatment round, batch T5, group G1); Rama's choice of 09-Nov-2026, read-back confirmed the same day",
+   "treatment": "Batch T5 group G1 (AGREED, 09-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`smart_tgt.enabled`: the required master switch reaches no acting consumer",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 324,
+   "audit": "A02_AUDIT_2026-11-08.md",
+   "audit_kind": "record heading",
+   "audit_line": 2198,
+   "audit_text": "##### K-28 — `smart_tgt.enabled`: the required master switch reaches no acting consumer",
+   "handoff_rows": [
+    2375,
+    2440
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "H-05",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED; FACT",
+   "raised": "10-Nov-2026, A03 batch 1 (Open Issues Register A03-03): history OPEN (Rama's answer); new-system input recorded (AGREED in part); read-back confirmed by Rama on 10-Nov-2026 (\"Part A confirmed, proceed\"); the finding stays UNKNOWN / NOT ESTABLISHED",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open trade",
+   "component": "`core/schema.sql`",
+   "afr_line": 387,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 784,
+   "audit_text": "##### H-05 — UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open trade",
+   "handoff_rows": [
+    1087,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "H-10",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; HISTORICAL",
+   "raised": "10-Nov-2026, A03 batch 2 (Open Issues Register A03-17): intent question raised, history OPEN (Rama's answer); new-system input recorded; read-back confirmed by Rama on 10-Nov-2026 (\"Part A confirmed\"); treatment to be decided in the treatment round",
+   "treatment": "A03 treatment group TG13 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Comments, banners and defaults that differ from the DDL or from what the writers do",
+   "component": "`core/schema.sql`",
+   "afr_line": 392,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 854,
+   "audit_text": "##### H-10 — Comments, banners and defaults that differ from the DDL or from what the writers do",
+   "handoff_rows": [
+    1087,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "H-17",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG7 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Tables written but never read in non-test code",
+   "component": "`orders/slippage_recorder.py`",
+   "afr_line": 399,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 961,
+   "audit_text": "##### H-17 — Tables written but never read in non-test code",
+   "handoff_rows": [
+    1087,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "P-01",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL",
+   "raised": "10-Nov-2026, A03 batch 2 (Open Issues Register A03-22): intent question raised, history OPEN (Rama's answer); new-system input recorded; read-back confirmed by Rama on 10-Nov-2026 (\"Part A confirmed\"); treatment to be decided in the treatment round",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it exists for",
+   "component": "`core/state_store.py`",
+   "afr_line": 423,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1577,
+   "audit_text": "##### P-01 — `update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it exists for",
+   "handoff_rows": [
+    1810,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "P-05",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The TGT-retry flag writes have no status predicate and move `updated_at`, which the stuck-EXITING reader treats as the moment of entering EXITING",
+   "component": "`core/state_store.py`",
+   "afr_line": 427,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1632,
+   "audit_text": "##### P-05 — The TGT-retry flag writes have no status predicate and move `updated_at`, which the stuck-EXITING reader treats as the moment of entering EXITING",
+   "handoff_rows": [
+    1810,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-04",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "11-Nov-2026, A03 batch 3 (Open Issues Register A03-38): intent question raised, history OPEN (Rama's answer); new-system input recorded; read-back confirmed by Rama on 11-Nov-2026 (\"Part A confirmed\"); treatment to be decided in the treatment round",
+   "treatment": "A03 treatment group TG9 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`_best_effort_insert` swallows every failure without a trace, and every caller discards its result",
+   "component": "`orders/slippage_recorder.py`",
+   "afr_line": 439,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1941,
+   "audit_text": "##### Q-04 — `_best_effort_insert` swallows every failure without a trace, and every caller discards its result",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-06",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG2 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The GTT exit is a sequence of separate commits: a stop or a failure after the CLOSED gate leaves a closed trade without financials or capital release, which no later pass repairs",
+   "component": "`orders/cnc_gtt_monitor.py`",
+   "afr_line": 441,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1969,
+   "audit_text": "##### Q-06 — The GTT exit is a sequence of separate commits: a stop or a failure after the CLOSED gate leaves a closed trade without financials or capital release, which no later pass repairs",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-07",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG2 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The GTT recreate commits the old row's status before the new GTT is placed; a persist failure of the new row is only logged; the failure mark can land on a row the reconcile no longer reads",
+   "component": "`orders/cnc_gtt_monitor.py`",
+   "afr_line": 442,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1983,
+   "audit_text": "##### Q-07 — The GTT recreate commits the old row's status before the new GTT is placed; a persist failure of the new row is only logged; the failure mark can land on a row the reconcile no longer reads",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-08",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The `needs_review` latch has a clear operation in the API but no code path clears it",
+   "component": "`orders/cnc_gtt_monitor.py`",
+   "afr_line": 443,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 1997,
+   "audit_text": "##### Q-08 — The `needs_review` latch has a clear operation in the API but no code path clears it",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-09",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's \"ACTIVE\" comment",
+   "component": "`orders/cnc_gtt_monitor.py`",
+   "afr_line": 444,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2011,
+   "audit_text": "##### Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's \"ACTIVE\" comment",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-12",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG2 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an unused delete",
+   "component": "`orders/smart_tgt_manager.py`",
+   "afr_line": 447,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2053,
+   "audit_text": "##### Q-12 — Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an unused delete",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "Q-25",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: open shadow innings at a restart",
+   "component": "`orders/shadow_tracker.py`",
+   "afr_line": 459,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2223,
+   "audit_text": "##### Q-25 — UNKNOWN: open shadow innings at a restart",
+   "handoff_rows": [
+    2303,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "R-02",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "11-Nov-2026, A03 batch 3 (Open Issues Register A03-30): intent question raised, history OPEN (Rama's answer); new-system input recorded; read-back confirmed by Rama on 11-Nov-2026 (\"Part A confirmed\"); treatment to be decided in the treatment round",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain possible under races",
+   "component": "`orders/order_manager.py`",
+   "afr_line": 462,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2420,
+   "audit_text": "##### R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops only terminal origins, by design, so edges outside the documented transition map remain possible under races",
+   "handoff_rows": [
+    2663,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "R-03",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "11-Nov-2026, A03 batch 3 (Open Issues Register A03-31): intent question raised, history OPEN (Rama's answer); new-system input recorded; read-back confirmed by Rama on 11-Nov-2026 (\"Part A confirmed\"); treatment to be decided in the treatment round",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`orders` CANCELLED writes without a terminal guard, beside guarded writes for the same purpose; `orders.status` has no trigger",
+   "component": "`orders/eod_squareoff.py`",
+   "afr_line": 463,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2434,
+   "audit_text": "##### R-03 — `orders` CANCELLED writes without a terminal guard, beside guarded writes for the same purpose; `orders.status` has no trigger",
+   "handoff_rows": [
+    2663,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "R-34",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": false,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "table row",
+   "audit_line": 2640,
+   "audit_text": "| R-34 | Kill-switch flatten writes and dormant classes | M-C8 (L89 to L98, L1526 to L1534, L1642 to L1648); `config/expected_managers.yaml` L335 to L346: BreakevenManager, SlBreachMonitor and StructureExitManager expected-absent | `capital/kill_switch.py` L1537 to L1661; `orders/breakeven_manager.p",
+   "handoff_rows": [
+    2663,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "U-06",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A03 treatment group TG5 (AGREED, 11-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal",
+   "component": "`config/system_config.yaml`",
+   "afr_line": 481,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 2825,
+   "audit_text": "##### U-06 — `eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal",
+   "handoff_rows": [
+    3180,
+    5380
+   ]
+  },
+  {
+   "topic": "A03",
+   "id": "U-28",
+   "record": "A03_RECONCILED_TOPIC_RECORD_2026-11-11.md",
+   "record_line": 408,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live database",
+   "component": "`scripts/t2_cnc_gtt_realtest.py`",
+   "afr_line": 501,
+   "audit": "A03_AUDIT_2026-11-10.md",
+   "audit_kind": "record heading",
+   "audit_line": 3123,
+   "audit_text": "##### U-28 — UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live database",
+   "handoff_rows": [
+    3180,
+    5380
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "OA-12",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG13 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The same \"SL\" limit is rounded past the trigger by `place_order` but to the nearest tick by `modify_order`",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 776,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2227,
+   "audit_text": "##### OA-12 — The same \"SL\" limit is rounded past the trigger by `place_order` but to the nearest tick by `modify_order`",
+   "handoff_rows": [
+    2481,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "OA-17",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG10 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s \"trigger_id\" fallback and `get_gtts`' `list(res or [])` hide a missing answer from the callers' own checks",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 781,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2297,
+   "audit_text": "##### OA-17 — Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s \"trigger_id\" fallback and `get_gtts`' `list(res or [])` hide a missing answer from the callers' own checks",
+   "handoff_rows": [
+    2481,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "OA-22",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "13-Nov-2026, batch 3 (Open Issues Register A04-26): history OPEN; new-system input recorded there; read-back confirmed by Rama on 13-Nov-2026",
+   "treatment": "A04 treatment group TG14 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Varieties: `modify_order` always sends \"regular\" while the design trails a cover order's stop through it; `cancel_order` defaults to \"regular\" for callers that pass no variety",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 786,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2367,
+   "audit_text": "##### OA-22 — Varieties: `modify_order` always sends \"regular\" while the design trails a cover order's stop through it; `cancel_order` defaults to \"regular\" for callers that pass no variety",
+   "handoff_rows": [
+    2481,
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "OA-24",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG13 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are dropped and a GTT placed under an unknown outcome carries no caller-chosen identifier",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 788,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2395,
+   "audit_text": "##### OA-24 — `place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are dropped and a GTT placed under an unknown outcome carries no caller-chosen identifier",
+   "handoff_rows": [
+    2481,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "OA-25",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG13 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "No validation in the GTT, cancel and modify actions, and no tick snapping in the GTT actions, although FIX-181 calls the snap the net for \"ALL placements\"",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 789,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2409,
+   "audit_text": "##### OA-25 — No validation in the GTT, cancel and modify actions, and no tick snapping in the GTT actions, although FIX-181 calls the snap the net for \"ALL placements\"",
+   "handoff_rows": [
+    2481,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RD-01",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG11 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the call took",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 792,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2614,
+   "audit_text": "##### RD-01 — `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the call took",
+   "handoff_rows": [
+    2898,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RD-08",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: the order of the broker's order-history and trades lists, on which \"the last element is the latest\" rests",
+   "component": "`broker/order_monitor.py`",
+   "afr_line": 799,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2712,
+   "audit_text": "##### RD-08 — UNKNOWN: the order of the broker's order-history and trades lists, on which \"the last element is the latest\" rests",
+   "handoff_rows": [
+    2898,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RD-12",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG15 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer is dropped without a signal",
+   "component": "`orders/smart_tgt_manager.py`",
+   "afr_line": 803,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2768,
+   "audit_text": "##### RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer is dropped without a signal",
+   "handoff_rows": [
+    2898,
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RD-16",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated symbol are passed through as they come",
+   "component": "`orders/cnc_gtt_monitor.py`",
+   "afr_line": 807,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 2824,
+   "audit_text": "##### RD-16 — UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated symbol are passed through as they come",
+   "handoff_rows": [
+    2898,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RD-22",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": false,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "table row",
+   "audit_line": 2875,
+   "audit_text": "| RD-22 | `get_holdings`: translation and the carried-holdings design | docstring L968 to L971 (2026-06-25, `023eb47`): \"Carried (T+1+) CNC delivery holdings. qty = settled + t1 (everything owned). The Phase-2 reconcile uses this (plus same-day CNC positions from get_positions)\"; the class comment L",
+   "handoff_rows": [
+    2898,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CS-01",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG17 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult`",
+   "component": "`capital/kill_switch.py`",
+   "afr_line": 810,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3027,
+   "audit_text": "##### CS-01 — Two cancel helpers mark resting exits CANCELLED without reading the `CancelResult`",
+   "handoff_rows": [
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CS-04",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG17 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Two callers decide an order's state from substrings of the cancel or modify `reason` text, with lists that differ",
+   "component": "`orders/order_reconciler.py`",
+   "afr_line": 813,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3069,
+   "audit_text": "##### CS-04 — Two callers decide an order's state from substrings of the cancel or modify `reason` text, with lists that differ",
+   "handoff_rows": [
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CS-10",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG18 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other callers round away from the touch; three tick sources and two buffer sources",
+   "component": "`orders/price_math.py`",
+   "afr_line": 817,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3133,
+   "audit_text": "##### CS-10 — The marketable-exit price is built in two ways for one gesture: the kill switch leaves the rounding to the adapter's nearest-tick snap, the other callers round away from the touch; three tick sources and two buffer sources",
+   "handoff_rows": [
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CS-12",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG17 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "`get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parses the broker's schema itself",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 819,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3161,
+   "audit_text": "##### CS-12 — `get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parses the broker's schema itself",
+   "handoff_rows": [
+    3208,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "RL-04",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG19 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The target manager takes its own `order` token before the adapter's `modify_order` takes another: two tokens for one broker request, and the two wait failures are counted differently",
+   "component": "`orders/smart_tgt_manager.py`",
+   "afr_line": 823,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3421,
+   "audit_text": "##### RL-04 — The target manager takes its own `order` token before the adapter's `modify_order` takes another: two tokens for one broker request, and the two wait failures are counted differently",
+   "handoff_rows": [
+    3612,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "MO-05",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG20 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price",
+   "component": "`broker/order_monitor.py`",
+   "afr_line": 839,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3829,
+   "audit_text": "##### MO-05 — On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price",
+   "handoff_rows": [
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "MO-16",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; OPEN QUESTION",
+   "raised": "13-Nov-2026, batch 3 (Open Issues Register A04-22): history OPEN; new-system input recorded there; read-back confirmed by Rama on 13-Nov-2026",
+   "treatment": "A04 treatment group TG21 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The stuck-PARTIAL timeout has three descriptions that disagree with each other and with the code; the six paths test the leg in four different ways",
+   "component": "`broker/order_monitor.py`",
+   "afr_line": 850,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 3983,
+   "audit_text": "##### MO-16 — The stuck-PARTIAL timeout has three descriptions that disagree with each other and with the code; the six paths test the leg in four different ways",
+   "handoff_rows": [
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "PR-01",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG24 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The resolver is declared the single source of product codes, but two A04 order paths act on the literal \"CNC\": the delivery lock compares it and every OCO-GTT sends it (A02 K-06, A04 side)",
+   "component": "`broker/zerodha_adapter.py`",
+   "afr_line": 863,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4347,
+   "audit_text": "##### PR-01 — The resolver is declared the single source of product codes, but two A04 order paths act on the literal \"CNC\": the delivery lock compares it and every OCO-GTT sends it (A02 K-06, A04 side)",
+   "handoff_rows": [
+    4579,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "PR-13",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG25 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "A symbol's broker position is derived by at least four rules: the helper sums every row, end of day keeps the last intraday row's absolute quantity, the reconciler keeps the last row, and the kill switch's `_is_position_flat` reads the first row only, is unused, and is still named by the helper's docstring as the rule it matches",
+   "component": "`broker/position_helpers.py`",
+   "afr_line": 875,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4515,
+   "audit_text": "##### PR-13 — A symbol's broker position is derived by at least four rules: the helper sums every row, end of day keeps the last intraday row's absolute quantity, the reconciler keeps the last row, and the kill switch's `_is_position_flat` reads the first row only, is unused, and is still named by t",
+   "handoff_rows": [
+    4579,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CG-06",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG26 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never \"CNC\"; an unknown protocol defaults to \"MIS\"), the reconciler passes the entry order's product and refuses to default, and the GTT close passes the literal \"CNC\"",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 883,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4798,
+   "audit_text": "##### CG-06 — One calculator, three sources for its `product`: the normal exit path derives it from the order protocol (never \"CNC\"; an unknown protocol defaults to \"MIS\"), the reconciler passes the entry order's product and refuses to default, and the GTT close passes the literal \"CNC\"",
+   "handoff_rows": [
+    4986,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CG-11",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG27 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "The slippage module says it \"Does not handle live mode\", yet its three private rounding helpers are Live order-path code, imported under their underscore names by the smart-target manager and the adapter",
+   "component": "`broker/slippage_engine.py`",
+   "afr_line": 888,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4868,
+   "audit_text": "##### CG-11 — The slippage module says it \"Does not handle live mode\", yet its three private rounding helpers are Live order-path code, imported under their underscore names by the smart-target manager and the adapter",
+   "handoff_rows": [
+    4986,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CG-12",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A04 treatment group TG27 (AGREED, 13-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions and held both as `DEFAULT_TICK` and as a literal, against the stated \"one source of truth per fact\"",
+   "component": "`broker/slippage_engine.py`",
+   "afr_line": 889,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4882,
+   "audit_text": "##### CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_math.round_to_tick`), the 0.05 fallback is resolved by seven separate tick functions and held both as `DEFAULT_TICK` and as a literal, against the stated \"one source of truth per fact\"",
+   "handoff_rows": [
+    4986,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CG-15",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED; HISTORICAL; OPEN QUESTION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 and GTT closes sometimes on an estimated exit price), never a broker-reported figure, and it enters the net P&L that the daily-loss limit and available capital use; whether the estimates agreed with the broker's charges is not established (Open Issues Register A02-12, A04 side)",
+   "component": "`main.py`",
+   "afr_line": 892,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "record heading",
+   "audit_line": 4924,
+   "audit_text": "##### CG-15 — UNKNOWN: in Live every stored charge is an estimate from configured rates (on CHECK1, CHECK4 and GTT closes sometimes on an estimated exit price), never a broker-reported figure, and it enters the net P&L that the daily-loss limit and available capital use; whether the estimates agreed",
+   "handoff_rows": [
+    4986,
+    5044
+   ]
+  },
+  {
+   "topic": "A04",
+   "id": "CG-26",
+   "record": "A04_RECONCILED_TOPIC_RECORD_2026-11-14.md",
+   "record_line": 417,
+   "in_afr": false,
+   "audit": "A04_AUDIT_2026-11-13.md",
+   "audit_kind": "table row",
+   "audit_line": 4966,
+   "audit_text": "| CG-26 | The other \"slippage\" settings are not this part's modules' | CC1 L1166 (2026-04-17): slippage \"handled separately by slippage_model.yaml consumers\"; `docs/slippage_intelligence.md` L1 to L16 and L79 (2026-06-20): the execution-slippage recorder is a separate raw-data layer configured by `s",
+   "handoff_rows": [
+    4986,
+    5044
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "LF-12",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "16-Nov-2026, batch 2 (Open Issues Register A05-12, A05-13 and A05-14): history OPEN; new-system input recorded there; read-back confirmed by Rama on 16-Nov-2026",
+   "treatment": "A05 treatment group TG2 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the LF6 fallback key matches nothing, the dispatcher substitutes the dispatch time, and the bid and ask meant for the shadow tracker stay 0.0",
+   "component": "`data/live_feed.py`",
+   "afr_line": 970,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 581,
+   "audit_text": "##### LF-12 — LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the LF6 fallback key matches nothing, the dispatcher substitutes the dispatch time, and the bid and ask meant for the shadow tracker stay 0.0",
+   "handoff_rows": [
+    732,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "CA-01",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "16-Nov-2026, batch 2 (Open Issues Register A05-14 and A05-20): history OPEN; new-system input recorded there; read-back confirmed by Rama on 16-Nov-2026",
+   "treatment": "A05 treatment group TG4 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's \"not tracked\" and comments that still say \"always 0\"; in LTP mode every real candle has volume 0, and for quote or full ticks the sum of a day figure would be neither the minute's volume nor the day's",
+   "component": "`main.py`",
+   "afr_line": 979,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 856,
+   "audit_text": "##### CA-01 — Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's \"not tracked\" and comments that still say \"always 0\"; in LTP mode every real candle has volume 0, and for quote or full ticks the sum of a day figure would be neither the minute's volume nor the ",
+   "handoff_rows": [
+    1100,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "CA-05",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "16-Nov-2026, batch 2 (Open Issues Register A05-21): history OPEN; new-system input recorded there; read-back confirmed by Rama on 16-Nov-2026",
+   "treatment": "A05 treatment group TG6 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can push out every real candle, and reach every consumer and the table unmarked except by `is_synthetic`, which no in-memory consumer reads",
+   "component": "`data/candle_store.py`",
+   "afr_line": 983,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 912,
+   "audit_text": "##### CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can push out every real candle, and reach every consumer and the table unmarked except by `is_synthetic`, which no in-memory consumer",
+   "handoff_rows": [
+    1100,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "CA-11",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "16-Nov-2026, batch 2 (Open Issues Register A05-22): history OPEN; new-system input recorded there; read-back confirmed by Rama on 16-Nov-2026",
+   "treatment": "A05 treatment group TG6 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the gap minutes become synthetic candles and nothing is backfilled, against G6's \"Backfill the cache via REST historical API for missed minutes\"; the next real candle may be partial and is not marked",
+   "component": "`data/candle_store.py`",
+   "afr_line": 989,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 996,
+   "audit_text": "##### CA-11 — Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the gap minutes become synthetic candles and nothing is backfilled, against G6's \"Backfill the cache via REST historical API for missed minutes\"; the next real candle may be partial and is not m",
+   "handoff_rows": [
+    1100,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "HA-16",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": false,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "table row",
+   "audit_line": 1669,
+   "audit_text": "| HA-16 | The six-flag build of the closure | the comments of the later flags, `main.py` L3424 to L3425 (27-Jun-2026, `5257ed0`): structure exit \"Shares the ZoneCache/ZoneWarmer infra\"; L3466 to L3467 (12-Jul-2026, `536172c`): the regime engine \"Shares the same rate-limited OHLC fetch closure (reuse",
+   "handoff_rows": [
+    1679,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "IN-03",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A05 treatment group TG11 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Other values `load` lets through without notice: negative tokens, any `exchange` text, unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repeated symbols or tokens (\"later row wins\")",
+   "component": "`core/instrument_cache.py`",
+   "afr_line": 1018,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 1844,
+   "audit_text": "##### IN-03 — Other values `load` lets through without notice: negative tokens, any `exchange` text, unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repeated symbols or tokens (\"later row wins\")",
+   "handoff_rows": [
+    2010,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "FB-01",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A05 treatment group TG16 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "A list for the day can be stored in part with nothing to mark it: a row that fails to store is only logged, and rows the parser skips or a body cut after a complete line are not detected; the run ends with exit 0 and no sentinel, even with `fail_closed` on (A03 U-24's A05 side)",
+   "component": "`scripts/fetch_fno_ban.py`",
+   "afr_line": 1054,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 2838,
+   "audit_text": "##### FB-01 — A list for the day can be stored in part with nothing to mark it: a row that fails to store is only logged, and rows the parser skips or a body cut after a complete line are not detected; the run ends with exit 0 and no sentinel, even with `fail_closed` on (A03 U-24's A05 side)",
+   "handoff_rows": [
+    2969,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "FB-02",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A05 treatment group TG16 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "A second successful run on the same date replaces the rows it lists and deletes none, so the stored list can be the union of two lists; a fail-closed sentinel written by an earlier failed run that day stays after a later success and keeps every symbol banned for the date",
+   "component": "`scripts/fetch_fno_ban.py`",
+   "afr_line": 1055,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 2852,
+   "audit_text": "##### FB-02 — A second successful run on the same date replaces the rows it lists and deletes none, so the stored list can be the union of two lists; a fail-closed sentinel written by an earlier failed run that day stays after a later success and keeps every symbol banned for the date",
+   "handoff_rows": [
+    2969,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "FB-07",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "OPEN",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN, with a MATCH part: the parser handles the documented format and rejects the documented bad bodies; what it does with forms outside that format (a leading byte-order mark, quoted fields, impossible dates, repeated or unknown symbols) matters only if NSE's file took those forms, which is not established",
+   "component": "`scripts/fetch_fno_ban.py`",
+   "afr_line": 1060,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 2922,
+   "audit_text": "##### FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejects the documented bad bodies; what it does with forms outside that format (a leading byte-order mark, quoted fields, impossible dates, repeated or unknown symbols) matters only if NSE's file took those forms,",
+   "handoff_rows": [
+    2969,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "FB-14",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": false,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "table row",
+   "audit_line": 2959,
+   "audit_text": "| FB-14 | Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side) | docstring L7 to L8 and L30 to L32 (22-Jun-2026, `5057425`): \"Cash equity (NSE-EQ) trades are unaffected\"; the list \"currently has NO runtime consumer that gates NSE-EQ entries (is_symbol_fno_banned() is referenced o",
+   "handoff_rows": [
+    2969,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "XC-04",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "raised": "Not yet: after ChatGPT's review of the AUDIT (Document 04, section 4, steps 7 and 8)",
+   "treatment": "A05 treatment group TG17 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a key",
+   "component": "`core/instrument_cache.py`",
+   "afr_line": 1065,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 3159,
+   "audit_text": "##### XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each handled separately at several sites; no shared helper normalises a symbol or builds a key",
+   "handoff_rows": [
+    3276,
+    3330
+   ]
+  },
+  {
+   "topic": "A05",
+   "id": "XC-06",
+   "record": "A05_RECONCILED_TOPIC_RECORD_2026-11-17.md",
+   "record_line": 469,
+   "in_afr": true,
+   "classification": "ISSUE; FACT; HISTORICAL",
+   "raised": "17-Nov-2026, batch 4 (Open Issues Register A05-55): history OPEN; new-system input recorded there; read-back confirmed by Rama on 17-Nov-2026",
+   "treatment": "A05 treatment group TG8 (AGREED, 17-Nov-2026)",
+   "status": "AGREED",
+   "finding": "Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and the breach monitor's docstrings say \"on_tick from live feed\" and \"Wired into the tick dispatcher\"; the later registry calls the two `orders/` managers \"expected-absent\"",
+   "component": "`main.py`",
+   "afr_line": 1067,
+   "audit": "A05_AUDIT_2026-11-15.md",
+   "audit_kind": "record heading",
+   "audit_line": 3187,
+   "audit_text": "##### XC-06 — Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and the breach monitor's docstrings say \"on_tick from live feed\" and \"Wired into the tick dispatcher\"; the later registry calls the two `orders/` managers \"expected-a",
+   "handoff_rows": [
+    3276,
+    3330
+   ]
+  },
+  {
+   "topic": "A06",
+   "id": "PQ-12",
+   "record": "A06_RECONCILED_TOPIC_RECORD_2026-11-20.md",
+   "record_line": 534,
+   "in_afr": false,
+   "audit": "A06_AUDIT_2026-11-18.md",
+   "audit_kind": "table row",
+   "audit_line": 3989,
+   "audit_text": "| PQ-12 | Worker-side expiry: order of checks, limit, time zone, base | M20 SP6 step 1, L65 to L70: pre-flight in order: kill switch, entry window, then \"signal age > expiry -> reject \"EXPIRED\" (defense-in-depth; receiver also checks)\"; processor comment L914 (2026-04-17) (IS-74); SP9 L136 to L140: ",
+   "handoff_rows": [
+    4013,
+    6631
+   ]
+  },
+  {
+   "topic": "A06",
+   "id": "PQ-13",
+   "record": "A06_RECONCILED_TOPIC_RECORD_2026-11-20.md",
+   "record_line": 534,
+   "in_afr": false,
+   "audit": "A06_AUDIT_2026-11-18.md",
+   "audit_kind": "table row",
+   "audit_line": 3990,
+   "audit_text": "| PQ-13 | Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry rule) | `continue_from_retest` docstring L2376 to L2384 and comment L2396 (`9f56b07`, 2026-06-27): re-checks kill switch, window, strategy control and governor, \"NOT the :607 60s expiry -- this is a park-and-res",
+   "handoff_rows": [
+    4013,
+    6631
+   ]
+  },
+  {
+   "topic": "A07",
+   "id": null,
+   "record": "A07_RECONCILED_TOPIC_RECORD_2026-11-25.md",
+   "record_line": null,
+   "note": "no A11 owner row"
+  },
+  {
+   "topic": "A08",
+   "id": "CZ-01",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE, with MATCH parts; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "29-Nov-2026, A08 issue discussion batch 2 (treatment decision, group CZ-A); read-back confirmed by Rama on 29-Nov-2026",
+   "treatment": "A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "HIGH confidence: the \"≥2 distinct method-types\" condition is always met by two votes that both come from the swing pivots, so a zone is HIGH on swing agreement across timeframes alone, against \"Confidence is NEVER a single method\"",
+   "component": "`sr_detector/confluence.py`",
+   "afr_line": 1502,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 823,
+   "audit_text": "##### CZ-01 — HIGH confidence: the \"≥2 distinct method-types\" condition is always met by two votes that both come from the swing pivots, so a zone is HIGH on swing agreement across timeframes alone, against \"Confidence is NEVER a single method\"",
+   "handoff_rows": [
+    1063,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "CZ-12",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "29-Nov-2026, A08 issue discussion batch 2 (treatment decision, group CZ-A); read-back confirmed by Rama on 29-Nov-2026",
+   "treatment": "A08 batch 2, group CZ-A, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "The confidence class: the label meant to say which layer may be trusted is `ANCHOR_ONLY` everywhere and read by no consumer; the zones the live-capital consumers would act on carry no class, and the V3 shadow R:R gate takes swing-derived edges (latent)",
+   "component": "`sr_detector/models.py`",
+   "afr_line": 1513,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 977,
+   "audit_text": "##### CZ-12 — The confidence class: the label meant to say which layer may be trusted is `ANCHOR_ONLY` everywhere and read by no consumer; the zones the live-capital consumers would act on carry no class, and the V3 shadow R:R gate takes swing-derived edges (latent)",
+   "handoff_rows": [
+    1063,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "FC-05",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "29-Nov-2026, A08 issue discussion batch 1 (A08-Q-07; answered C, OPEN; Open Issues Register A08-05); read-back confirmed by Rama on 29-Nov-2026",
+   "treatment": "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the committed values a set reported at most about 1500 s old can rest on candles about 3000 s old, and 3600 s at the extreme; no source states a limit on the age of the data behind a zone",
+   "component": "`sr_detector/zone_cache.py`",
+   "afr_line": 1521,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 1319,
+   "audit_text": "##### FC-05 — A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the committed values a set reported at most about 1500 s old can rest on candles about 3000 s old, and 3600 s at the extreme; no source states a limit on the age of the data behind a zone",
+   "handoff_rows": [
+    1533,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "FC-06",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (minor), with a MATCH part; KNOWN DEFECT (provisional) for part (i)'s prior-day vote; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "30-Nov-2026, A08 issue discussion batch 3 (treatment decision, group FC-C); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 3, group FC-C, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "Partial and empty results are stored like complete ones: `warm` stores whatever non-empty subset of the intervals came back, and an empty zone set, returning `True`; when the daily series is missing, `scored_zones_from_candles` takes the \"prior-day\" levels and the volume nodes from the first intraday series, silently, while `build_anchor_payload` gives no prior day",
+   "component": "`sr_detector/zone_builder.py`",
+   "afr_line": 1522,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 1333,
+   "audit_text": "##### FC-06 — Partial and empty results are stored like complete ones: `warm` stores whatever non-empty subset of the intervals came back, and an empty zone set, returning `True`; when the daily series is missing, `scored_zones_from_candles` takes the \"prior-day\" levels and the volume nodes from the",
+   "handoff_rows": [
+    1533,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "FC-11",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (latent), with an UNKNOWN part; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "30-Nov-2026, A08 issue discussion batch 3 (treatment decision, group FC-B); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 3, group FC-B, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "The zone cache is filled only from signal arrivals: the warmer's only feeds are the dispatcher's hook and its own re-warm scan, and neither reader enqueues, so a position whose symbol has had no signal in the current process (one carried across a restart) has no zones, and the structure exit then leaves its stop where it is",
+   "component": "`sr_detector/zone_warmer.py`",
+   "afr_line": 1527,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 1403,
+   "audit_text": "##### FC-11 — The zone cache is filled only from signal arrivals: the warmer's only feeds are the dispatcher's hook and its own re-warm scan, and neither reader enqueues, so a position whose symbol has had no signal in the current process (one carried across a restart) has no zones, and the structur",
+   "handoff_rows": [
+    1533,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "VO-11",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (minor), with MATCH parts; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "30-Nov-2026, A08 issue discussion batch 4 (treatment decision, group VO-A); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 4, group VO-A, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl_buffer_pct` (a loader field with no committed key; 0.3), the V2 structure stop the committed `sr_detector.sl_buffer_pct` (0.2) and the structure exit its own committed `structure_exit.sl_buffer_pct` (0.2, \"match Phase A\"); for one zone the two rows of the same table propose stops 0.1 per cent of the band edge apart, and nothing ties the two 0.2 keys (A02 K-22's A08 side; the three-key comparison counted here once)",
+   "component": "`sr_detector/flags.py`",
+   "afr_line": 1544,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 1867,
+   "audit_text": "##### VO-11 — Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl_buffer_pct` (a loader field with no committed key; 0.3), the V2 structure stop the committed `sr_detector.sl_buffer_pct` (0.2) and the structure exit its own committed `structure_exit.sl_buffer_pct` (0.2, \"m",
+   "handoff_rows": [
+    2020,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "RT-02",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (minor, latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION",
+   "raised": "30-Nov-2026, A08 issue discussion batch 5 (treatment decision, group RT-A); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 5, group RT-A, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "The strong close: five texts describe the threshold as \"the UPPER frac\", \"the strong `confirm_strong_close_frac`\", \"the strong 60%\" or \"the strong N\" of the range, which read as a region admit a close 40 % of the way up; the field comment and the code require a position of at least the fraction (with 0.6, the top 40 %): the sources of one commit conflict, and the code follows one",
+   "component": "`sr_detector/retest_confirm.py`",
+   "afr_line": 1553,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 2246,
+   "audit_text": "##### RT-02 — The strong close: five texts describe the threshold as \"the UPPER frac\", \"the strong `confirm_strong_close_frac`\", \"the strong 60%\" or \"the strong N\" of the range, which read as a region admit a close 40 % of the way up; the field comment and the code require a position of at least the",
+   "handoff_rows": [
+    2555,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "XW-01",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION",
+   "raised": "30-Nov-2026, A08 issue discussion batch 6 (treatment decision, group XW); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 6, group XW, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "No range or sign check on the `sr_detector` block's numbers: the schema validates three fields by set membership and none of its 38 numeric fields, and the readers only cast, so a value outside what a reading assumes loads without error and reaches the mechanism; the neighbouring sections' schemas check some of their numbers (ranges and orderings, as their messages state), among them `structure_exit.break_strong_close_frac` \"must be in [0, 1]\", the second fraction given to the same strong-close predicate that the unchecked `sr_detector.confirm_strong_close_frac` feeds (A08-AP-86)",
+   "component": "`core/config_loader.py`",
+   "afr_line": 1584,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 3150,
+   "audit_text": "##### XW-01 — No range or sign check on the `sr_detector` block's numbers: the schema validates three fields by set membership and none of its 38 numeric fields, and the readers only cast, so a value outside what a reading assumes loads without error and reaches the mechanism; the neighbouring secti",
+   "handoff_rows": [
+    3299,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "XW-02",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": true,
+   "classification": "ISSUE (minor, latent); FACT; HISTORICAL; INTERPRETATION",
+   "raised": "29-Nov-2026, A08 issue discussion batch 1 (KNOWN DEFECT reading (3); answered C, OPEN; Open Issues Register A08-03); read-back confirmed by Rama on 29-Nov-2026; 30-Nov-2026, A08 issue discussion batch 6 (treatment decision, group XW); read-back confirmed by Rama on 30-Nov-2026",
+   "treatment": "A08 batch 6, group XW, T1: carried forward as a Phase 2 input (\"A08 treatment decisions\", above)",
+   "status": "AGREED",
+   "finding": "The four A08 V2 objects never register with the effect telemetry, so the census would print \"NEVER-CONSTRUCTED [expected]\" for the zone cache, the warmer, the monitor and the diverter whether or not they were built, and neither the census's class (iii) nor the boot's composition alert for \"expected-absent but CONSTRUCTED\" can fire for them; the registry's premise that the resume path's \"awakening surfaces at entry_gate/retest units\" does not hold for the retest units, and the census account of 05-Aug-2026 is no evidence that they were not built",
+   "component": "`core/effect_telemetry.py`",
+   "afr_line": 1585,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "record heading",
+   "audit_line": 3164,
+   "audit_text": "##### XW-02 — The four A08 V2 objects never register with the effect telemetry, so the census would print \"NEVER-CONSTRUCTED [expected]\" for the zone cache, the warmer, the monitor and the diverter whether or not they were built, and neither the census's class (iii) nor the boot's composition alert ",
+   "handoff_rows": [
+    3299,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "XW-18",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": false,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "table row",
+   "audit_line": 3278,
+   "audit_text": "| XW-18 | The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled` and `structure_exit_enabled` build and start, and the structure exit alone (switch row 4) (A08-AP-34's switch half; A06 PQ-09's code side; A03 R-34 at A08's side) | IS-531: Phase B \"Shares the ZoneCache/ZoneWarm",
+   "handoff_rows": [
+    3299,
+    3427
+   ]
+  },
+  {
+   "topic": "A08",
+   "id": "XW-20",
+   "record": "A08_RECONCILED_TOPIC_RECORD_2026-11-30.md",
+   "record_line": 510,
+   "in_afr": false,
+   "audit": "A08_AUDIT_2026-11-29.md",
+   "audit_kind": "table row",
+   "audit_line": 3280,
+   "audit_text": "| XW-20 | The structure exit's use of A08 objects at the interface: the zone cache, the zone fields and the strong-close predicate (A08-Q-23's consumer half; the private import) | IS-589: the exit \"Needs the same warmed ZoneCache\" and \"reads the warmed ZoneCache (LONG->support / SHORT->resistance, H",
+   "handoff_rows": [
+    3299,
+    3427
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-01",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the docstring's headline, \"Single source of truth for SL and target price calculations\", is not what the code implements: the prices that size (…) (AUDIT line 914)",
+   "raised": "07-Dec-2026, A09 issue discussion batch 2 (treatment decision, group PD-B); read-back confirmed by Rama on 07-Dec-2026",
+   "treatment": "A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)",
+   "status": "OPEN QUESTION",
+   "finding": "The module's \"Single source of truth for SL and target price calculations\" against the copies: the signal-time stop and targets written inline in the processor, the shadow tracker's FIXED_PCT target and third derivation (not reached), and the kill switch's own marketable-exit formula",
+   "component": "`orders/price_math.py`",
+   "afr_line": 1659,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 905,
+   "audit_text": "##### PD-01 — The module's \"Single source of truth for SL and target price calculations\" against the copies: the signal-time stop and targets written inline in the processor, the shadow tracker's FIXED_PCT target and third derivation (not reached), and the kill switch's own marketable-exit formula",
+   "handoff_rows": [
+    1179,
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-02",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the comment confines the constant to the case where \"a caller has no cache wired (recovery paths, tests)\" and says \"Always prefer the instrument's real tick\" (…) (AUDIT line 928)",
+   "raised": "07-Dec-2026, A09 issue discussion batch 2 (treatment decision, group PD-B); read-back confirmed by Rama on 07-Dec-2026",
+   "treatment": "A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)",
+   "status": "OPEN QUESTION",
+   "finding": "`DEFAULT_TICK`'s comment confines the constant to the case where \"a caller has no cache wired (recovery paths, tests)\", while live exit paths whose caller holds an adapter with a cache use it, by default or explicitly (with the MATCH parts of A04 OA-36's and A05 XC-04's A09 side)",
+   "component": "`orders/price_math.py`",
+   "afr_line": 1660,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 919,
+   "audit_text": "##### PD-02 — `DEFAULT_TICK`'s comment confines the constant to the case where \"a caller has no cache wired (recovery paths, tests)\", while live exit paths whose caller holds an adapter with a cache use it, by default or explicitly (with the MATCH parts of A04 OA-36's and A05 XC-04's A09 side)",
+   "handoff_rows": [
+    1179,
+    1180,
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-05",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISSUE parts: the \"Raises\" omits the negative-buffer error (wording) (…) (AUDIT line 970)",
+   "raised": "07-Dec-2026, A09 issue discussion batch 2 (treatment decision, group PD-A); read-back confirmed by Rama on 07-Dec-2026",
+   "treatment": "A09 batch 2, group PD-A, T3: treatment OPEN (Open Issues Register A09-37)",
+   "status": "OPEN QUESTION",
+   "finding": "`marketable_limit_price`'s \"Raises\" omits the negative-buffer error, and its result is not checked: a SELL at an LTP of about one tick, like a GTT SELL leg at a trigger of about one tick, returns 0.0 without an error (latent)",
+   "component": "`orders/price_math.py`",
+   "afr_line": 1663,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 961,
+   "audit_text": "##### PD-05 — `marketable_limit_price`'s \"Raises\" omits the negative-buffer error, and its result is not checked: a SELL at an LTP of about one tick, like a GTT SELL leg at a trigger of about one tick, returns 0.0 without an error (latent)",
+   "handoff_rows": [
+    1179,
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-14",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "ISSUE (latent), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) no A09-side function refuses a non-finite price, and several return one silently: `_derive_prices` (NaN or infinity past its `<= 0` reject) (…) (AUDIT line 1096)",
+   "raised": "07-Dec-2026, A09 issue discussion batch 1 (A09-03, KNOWN DEFECT reading (conditions (a), (c), (d)); answered OPEN; Open Issues Register); read-back confirmed by Rama on 07-Dec-2026; 07-Dec-2026, A09 issue discussion batch 2 (treatment decision, group PD-E); read-back confirmed by Rama on 07-Dec-2026",
+   "treatment": "A09 batch 2, group PD-E, T3: treatment OPEN (Open Issues Register A09-41)",
+   "status": "OPEN QUESTION",
+   "finding": "Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 comment's \"invalid derived input is a rejection\", and the signal ends `PLACEMENT_FAILED` at the sizer; `_derive_target` returns NaN past its guard; the clamp returns a NaN price placeable (latent; with MATCH parts; KNOWN DEFECT considered and not given)",
+   "component": "`signals/signal_processor.py`",
+   "afr_line": 1672,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 1087,
+   "audit_text": "##### PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_derive_prices` returns NaN or infinity past its `<= 0` reject, against the M-4 comment's \"invalid derived input is a rejection\", and the signal ends `PLACEMENT_FAILED` at the sizer; `_derive_target` returns NaN ",
+   "handoff_rows": [
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-20",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": false,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "table row",
+   "audit_line": 1157,
+   "audit_text": "| PD-20 | The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_OFFSET_PCT` (components of STUDY section 3.1; A02 K-47's `capital` keys at A09's side, cited by part XC) | PM L119 to L124 (IS-516; STATES): FIX-181, \"Overridable via capital.emergency_exit_buffer_pct\"; PM L156 to",
+   "handoff_rows": [
+    1179,
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-28",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": false,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "table row",
+   "audit_line": 1165,
+   "audit_text": "| PD-28 | Helper calls inside classes that no non-test code constructs (A09-AP-18) | `orders/breakeven_manager.py` L394 to L396 (A11's comment): \"main.py never constructs a BreakevenManager, so order_placer's reference is always None and register_trade() is never called — this changes nothing at run",
+   "handoff_rows": [
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "PD-29",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": false,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "table row",
+   "audit_line": 1166,
+   "audit_text": "| PD-29 | A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's tick function, and the risk engine's private `_max_open` | A01 C36d: \"intended behaviour not established (no source addresses cross-owner private access)\"; `_resolve_tick`'s docstring (FIX-170, as A04 OA-36 reco",
+   "handoff_rows": [
+    1179,
+    1185,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "FL-09",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "ISSUE, with MATCH parts and latent parts. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (viii) a conflict between sources that the code resolves one way (IC-524: the NET contract adopted in the code, held open by the later decision record) (…) (AUDIT line 2421)",
+   "raised": "08-Dec-2026, A09 issue discussion batch 5 (treatment decision, group FL-D); read-back confirmed by Rama on 08-Dec-2026",
+   "treatment": "A09 batch 5, group FL-D, T3: treatment OPEN (Open Issues Register A09-54)",
+   "status": "OPEN QUESTION",
+   "finding": "`release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validation of its prices, quantity or costs: a wrong-bucket release is caught only when the wrong bucket's `used` falls below −1.0; an exit quantity above the committed one frees more than was committed; a 0.0 entry price defaulted by the placer books the whole exit value as profit; a NaN stops at the ledger write with an `IntegrityError`, but an infinite profit passes the global identity; the recompute fallback is silent when `trade_id` is `None`; a database error in the committed-margin read escapes, against \"A release must never raise here\"; a net loss beyond the released margin and the free availability ends in a violation and a hard kill; and the code adopts the NET P&L contract that a later decision record holds open (IC-524) (with MATCH parts and latent parts)",
+   "component": "`capital/fund_manager.py`",
+   "afr_line": 1716,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 2412,
+   "audit_text": "##### FL-09 — `release_used` frees the committed margin of the caller's bucket and quantity, with no check against the commit, no exactly-once guard of its own and no validation of its prices, quantity or costs: a wrong-bucket release is caught only when the wrong bucket's `used` falls below −1.0; a",
+   "handoff_rows": [
+    2645,
+    3919
+   ]
+  },
+  {
+   "topic": "A09",
+   "id": "GA-02",
+   "record": "A09_RECONCILED_TOPIC_RECORD_2026-12-08.md",
+   "record_line": 638,
+   "in_afr": true,
+   "classification": "UNKNOWN / NOT ESTABLISHED, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. UNKNOWN parts (a) to (f): no source states which P&L, which day key, which window or which population the governor was meant to use (half (b) section 6.1; A03 R-13; A07 SL-13 (…) (AUDIT line 3393)",
+   "raised": "07-Dec-2026, A09 issue discussion batch 1 (A09-14, A09-Q-01, second part; A09-31, GA-R1; answered OPEN; Open Issues Register); read-back confirmed by Rama on 07-Dec-2026; no treatment (UNKNOWN / NOT ESTABLISHED)",
+   "treatment": "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)",
+   "finding": "UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the trades whose `updated_at` falls today, against the mean of the losing dates' gross totals over ten calendar dates, with no mode, intent or open-position term): no source states which P&L, which day key, which window or which population was meant, and the code demonstrates no defect of its own on these points (with MATCH parts: the losing-dates mean as its docstring states; one gross basis across the three close writers; A03 P-05's same-day moves)",
+   "component": "`capital/strategy_governor.py`",
+   "afr_line": 1748,
+   "audit": "A09_AUDIT_2026-12-06.md",
+   "audit_kind": "record heading",
+   "audit_line": 3384,
+   "audit_text": "##### GA-02 — UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the trades whose `updated_at` falls today, against the mean of the losing dates' gross totals over ten calendar dates, with no mode, intent or open-position term): no source states which P&L, which day key, which",
+   "handoff_rows": [
+    3521,
+    3919
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AS-01",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE. FACT (the wiring and the absent reader); HISTORICAL (the sources); INTERPRETATION (no effect of the strategy field). Basis: the sources conflict — group (1) intends per-strategy selection with CO as default; group (2) (…) (AUDIT line 1183)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 4, item 1 (the intent question AS-Q1 and the treatment; AS-Q1 answered OPEN, T3; Open Issues Register A10-17); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 4, item 1, T3: treatment OPEN (Open Issues Register A10-17); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's unwired default LIMIT_TRIPLE; the sources conflict on which protocol was meant, and OP9's \"determined by intent\" has no intent branch",
+   "component": "`orders/full_entry_engine.py`",
+   "afr_line": 1864,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1175,
+   "audit_text": "##### AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's unwired default LIMIT_TRIPLE; the sources conflict on which protocol was meant, and OP9's \"determined by intent\" has no intent",
+   "handoff_rows": [
+    1439,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AS-09",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one adapter, one through private attributes, against the H-3 comment's \"No cross-module private attribute access\" read as a file-wide rule (INTERPRETATION) (…) (AUDIT line 1298)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 6, item 3 (the treatment, with no intent question in the AUDIT; T3; Open Issues Register A10-30); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 6, item 3, T3: treatment OPEN (Open Issues Register A10-30); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup, beside the injected `self._adapter` that the comment says the placer does not hold, and they pass no variety, so a cover-order entry would be cancelled as \"regular\" (latent)",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 1872,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1289,
+   "audit_text": "##### AS-09 — The entry-failure cancels reach the adapter through the protocols' private attributes by a duplicated lookup, beside the injected `self._adapter` that the comment says the placer does not hold, and they pass no variety, so a cover-order entry would be cancelled as \"regular\" (latent)",
+   "handoff_rows": [
+    1439,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AS-11",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, \"ORDER PLACED\"), as OP2 and M21 OP7 intend. ISSUE parts: (i) \"Fill\" for an unfilled order, against the state; (ii) (…) (AUDIT line 1327)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 6, item 4 (the treatment, with no intent question in the AUDIT; T3; Open Issues Register A10-31); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "The \"ORDER PLACED\" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a \"Fill\" price and marks the stop and the target as done when nothing has filled and no protective order exists (exits are deferred to the fill), and states the smart-target monitoring as active on configuration alone; the LIMIT protocol logs the entry price for a MARKET order sent at 0.0 (latent)",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 1874,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1319,
+   "audit_text": "##### AS-11 — The \"ORDER PLACED\" alert: sent on acceptance, as OP2's synchronous placement intends, but its body states a \"Fill\" price and marks the stop and the target as done when nothing has filled and no protective order exists (exits are deferred to the fill), and states the smart-target monito",
+   "handoff_rows": [
+    1439,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-06",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the breakeven guard's `strategy_obj` condition can never hold, so FIX-132 Item 8's registration cannot run even if a manager were wired and a strategy enabled it (logic (…) (AUDIT line 1746)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 8, item 4 (the treatment, with no intent question in the AUDIT; T3; Open Issues Register A10-39); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 8, item 4, T3: treatment OPEN (Open Issues Register A10-39); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold, so it can never be true even with a manager wired, against FIX-132 Item 8's stated purpose; the smart-target registration does not test `smart_tgt.enabled`, against the schema and YAML comments that say OrderPlacer skips it when the switch is off; at the committed wiring neither runs (ISSUE, with a MATCH part: the CO-only smart-target gate as BL-7d states)",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 1884,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1738,
+   "audit_text": "##### AL-06 — The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold, so it can never be true even with a manager wired, against FIX-132 Item 8's stated purpose; the smart-target registration does not test `smart_tgt.enabled`, against",
+   "handoff_rows": [
+    1841,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-08",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. Basis: A10 accepts a price that FIX-013 and the schema describe as the actual fill and, on the fallback, manufactures 0.0 itself; the protocol's own text says 0.0 disables the polarity check (…) (AUDIT line 1775)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 8, item 2 (the treatment, with no intent question in the AUDIT; T3; Open Issues Register A10-37); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 8, item 2, T3: treatment OPEN (Open Issues Register A10-37); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and, through it, the fill-time target computation and the stop clamp's `entry_fill`, where 0.0 turns the polarity check off: on the status-change fallback A10 itself converts a missing price to 0.0 (OP:2024), and on the primary partial path it passes the monitor's 0.0 unchecked (ISSUE (latent))",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 1886,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1767,
+   "audit_text": "##### AL-08 — A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry_actual_price`), the protective handoff and, through it, the fill-time target computation and the stop clamp's `entry_fill`, where 0.0 turns the polarity check off: on the status-change fallback A10 itself co",
+   "handoff_rows": [
+    1841,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-09",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": true,
+   "classification": "ISSUE (minor). FACT; HISTORICAL. The FIX-028 text describes behaviour differently in a way that changes meaning: its \"on final failure, trigger soft_kill (not hard_kill)\" (OP:1802-1804) conflicts with OP-NS5 (OP:141-160) (…) (AUDIT line 1793)",
+   "raised": "10-Dec-2026, A10 issue discussion batch 8, item 5 (the treatment, with no intent question in the AUDIT; T3; Open Issues Register A10-40); read-back confirmed by Rama on 10-Dec-2026",
+   "treatment": "A10 batch 8, item 5, T3: treatment OPEN (Open Issues Register A10-40); its finalised Phase 2 consideration carried forward, not approved (\"A10 treatment decisions\", above)",
+   "status": "OPEN QUESTION",
+   "finding": "The FIX-028 docstring states a retry and a soft_kill for exit-placement failure, against OP-NS5's later-dated hard_kill (ISSUE (minor)) (corrected at check: AL check A.1, AL-09: narrowed to one text)",
+   "component": "`orders/order_placer.py`",
+   "afr_line": 1887,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "record heading",
+   "audit_line": 1784,
+   "audit_text": "##### AL-09 — The FIX-028 docstring states a retry and a soft_kill for exit-placement failure, against OP-NS5's later-dated hard_kill (ISSUE (minor)) (corrected at check: AL check A.1, AL-09: narrowed to one text)",
+   "handoff_rows": [
+    1841,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-15",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": false,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "table row",
+   "audit_line": 1824,
+   "audit_text": "| AL-15 | Failure continuation after a commit or record failure (A10-AP-29; A09 FL-07, FL-16, LR-05: A10 side) | the handler docstring OP:2094-2096: \"Exceptions in commit_to_used / record_entry_fill are logged but not re-raised: the trade is open at the broker; the reconciler is the backstop for cap",
+   "handoff_rows": [
+    1841,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-18",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": false,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "table row",
+   "audit_line": 1827,
+   "audit_text": "| AL-18 | The protective-placement handoff point and the synchronous delivery (STUDY 5.8; A10-AP-39; A01 M-08, A04 MO-26: A10 side) | OP-NS1 to OP-NS3 (OP:116-130); FIX-016 (OP:2152-2155): exits \"DEFERRED to fill time and placed at the ACTUAL filled qty\"; OP:690-691: synchronous subscription; OP-NS5",
+   "handoff_rows": [
+    1841,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AL-20",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": false,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "table row",
+   "audit_line": 1829,
+   "audit_text": "| AL-20 | Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 carve-out (ii)); A09 PD-02, PD-06, PD-07, PD-10, A07 RP-09, RP-16: A10 side | FIX-013 (OP:2870-2871): \"Recalculate TGT from actual fill price to preserve R:R. SL stays anchored to original strategy level\"; Slice 1 (OP",
+   "handoff_rows": [
+    1841,
+    1846,
+    2214
+   ]
+  },
+  {
+   "topic": "A10",
+   "id": "AX-09",
+   "record": "A10_RECONCILED_TOPIC_RECORD_2026-12-10.md",
+   "record_line": 491,
+   "in_afr": false,
+   "audit": "A10_AUDIT_2026-12-09.md",
+   "audit_kind": "table row",
+   "audit_line": 2100,
+   "audit_text": "| AX-09 | Locks and contexts (STUDY 8.1), beyond A10-AP-26 | OP8 (OP L30); OP6 subscription comment OP L690-L691: \"synchronous; no deadlock risk — the paper-synth lock is released before bus.publish() is called\"; OMgr11 and the `insert_orders_atomic` docstring (OM L38-L40, L355-L356): \"callers must ",
+   "handoff_rows": [
+    2115,
+    2214
+   ]
+  }
+ ],
+ "HROWS": [
+  {
+   "topic": "A08",
+   "line": 1063,
+   "section": "5.5 Handoffs to other topics",
+   "text": "| A11 (structure exit) | it chooses zones by `confidence` (committed `min_zone_confidence: HIGH`) among swing-derived zones that carry no confidence class (CZ-12), and HIGH can arise from swing agreement across timeframes alone (CZ-01); switch committed off | CZ-01, CZ-12 |"
+  },
+  {
+   "topic": "A08",
+   "line": 1533,
+   "section": "6.5 Handoffs to other topics",
+   "text": "| A11 (structure exit) | the cache holds zones only for symbols whose signals reached the dispatcher in the current process, so after a restart the open positions' reads give `None` until a new signal arrives (FC-11); a set's reported age is not its candles' age (FC-05); a set may rest on fewer intervals than configured (FC-06) | FC-05, FC-06, FC-11 |"
+  },
+  {
+   "topic": "A08",
+   "line": 2020,
+   "section": "7.5 Handoffs to other topics",
+   "text": "| A11 (exit managers; added in the check) | the structure exit reads its own `structure_exit.sl_buffer_pct` (committed 0.2, \"match Phase A\"; master switch committed off) with the formula of the V1 and V2 stops; nothing ties it to `sr_detector.sl_buffer_pct` (A02 K-22 unchanged; IC-506) | VO-11 |"
+  },
+  {
+   "topic": "A08",
+   "line": 2555,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 (structure exit) | it reuses `_strong_close` through a private import, so the strong-close wording question reaches its break test (RT-02; IS-590) | RT-02 |"
+  },
+  {
+   "topic": "A08",
+   "line": 3299,
+   "section": "10.5 Handoffs to other topics",
+   "text": "| A11 (the structure exit) | the import of the private name `_strong_close` from `sr_detector.retest_confirm`; the exit's checked `break_strong_close_frac` beside A08's unchecked `confirm_strong_close_frac` for the same predicate; `StructureExitManager` registers nothing with the telemetry although the registry expects it absent; built only under its switch (R-34 unchanged) | XW-01, XW-02, XW-18, XW-20 |"
+  },
+  {
+   "topic": "A08",
+   "line": 3427,
+   "section": "12. Cross-topic ownership and handoffs",
+   "text": "| A11 (exit managers; the structure exit) | Zones chosen by `confidence` among swing-derived zones without a class, HIGH arising from swings alone; the cache filled only from signal arrivals, so open positions after a restart read `None`; a set's age is not its candles' age; sets on fewer intervals; `structure_exit.sl_buffer_pct` (\"match Phase A\") untied to `sr_detector.sl_buffer_pct` (K-22; IC-506); the private import of `_strong_close`, carrying the strong-close wording question into its break test (IS-590); its checked `break_strong_close_frac` beside A08's unchecked fraction; `StructureExitManager` registers nothing with the telemetry; built only under its switch (R-34 unchanged) | CZ-01, CZ-12; FC-05, FC-06, FC-11; VO-11; RT-02; XW-01, XW-02, XW-18, XW-20 | CZ, FC, VO, RT, XW |"
+  },
+  {
+   "topic": "A02",
+   "line": 1313,
+   "section": "7.5 Handoffs to other topics",
+   "text": "| T-14 | A11 | the three `smart_tgt_*` strategy fields unread (the placer uses `system.smart_tgt`, `main.py` L3072); `orders/shadow_tracker.py` reads strategy fields only when constructed with `strategies` (L144, L327, L666), and `main.py` L2946 to L2958 does not pass them; `BreakevenManager` units (T-07) |"
+  },
+  {
+   "topic": "A02",
+   "line": 2358,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| K-07 | A12, A11, A19 | the EOD residual, reconciler flatten, structure-exit flatten and crash-recovery SL using constants |"
+  },
+  {
+   "topic": "A02",
+   "line": 2362,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| K-12 | A06, A11, A12 | the consumer floors and the MIS `int()` |"
+  },
+  {
+   "topic": "A02",
+   "line": 2370,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| K-21 | A08, A11, A10, A12, A18, A04 | unit handling in each consumer |"
+  },
+  {
+   "topic": "A02",
+   "line": 2371,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| K-22 | A08, A06, A11 | the V1 flag buffer 0.3 % against the Phase A 0.2 % |"
+  },
+  {
+   "topic": "A02",
+   "line": 2375,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| K-28 | A10, A11 (A01 C36a) | the switch never checked; the per-strategy `smart_tgt_enabled` field is part T's |"
+  },
+  {
+   "topic": "A02",
+   "line": 2440,
+   "section": "10. Cross-topic ownership and handoffs",
+   "text": "| A11 | T-14, K-07, K-12, K-21, K-22, K-28 |"
+  },
+  {
+   "topic": "A03",
+   "line": 1087,
+   "section": "6.5 Handoffs to other topics",
+   "text": "| A11 | the one-ACTIVE-row rule for `gtt_state` and the place path without a check (H-05); REJECTED never written; TRIGGERED and EXPIRED are written by `_recreate` on the old row (H-05); `market_execution_context` has no reader (H-17); the innings cap lives in configuration (H-10 item 8) |"
+  },
+  {
+   "topic": "A03",
+   "line": 1810,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 | P-05 (retry manager); P-01 (`ShadowTracker` relies on the row; a missing row leaves `_eod_fired` False). |"
+  },
+  {
+   "topic": "A03",
+   "line": 2303,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| A11 | Q-06, Q-07, Q-08, Q-09 (GTT, innings, smart target), Q-12 (smart target), Q-25 (open innings at restart), Q-04 (the recorder's use of the bool); the \"Capital released.\" alert sent whatever the release outcome (Q-06) |"
+  },
+  {
+   "topic": "A03",
+   "line": 2663,
+   "section": "10.5 Handoffs to other topics",
+   "text": "| A11 | structure-exit unguarded writes if the manager is ever enabled (R-02, R-03); dormant SL-breach and breakeven SQL (R-34) |"
+  },
+  {
+   "topic": "A03",
+   "line": 3180,
+   "section": "11.5 Handoffs to other topics",
+   "text": "| A11 | smart-target state lost for non-terminal CO trades (U-06); `CncGttPlacer` store use in the T2 proof (U-28) |"
+  },
+  {
+   "topic": "A03",
+   "line": 5380,
+   "section": "17. Cross-topic ownership and handoffs",
+   "text": "| A11 | H-05, H-10, H-17, P-01, P-05, Q-04, Q-06, Q-07, Q-08, Q-09, Q-12, Q-25, R-02, R-03, R-34, U-06, U-28 |"
+  },
+  {
+   "topic": "A10",
+   "line": 1439,
+   "section": "6.5 Handoffs to other topics",
+   "text": "| A11 (protective orders, smart target) | the smart-target registration gated on CO_PLUS_TGT (OP L2204 to L2208), never reached while every entry is LIMIT_TRIPLE; the \"ORDER PLACED\" body's tick marks after SL and TGT before any protective order exists; `_cancel_oco_siblings`, which passes a variety (OP L4531); the exit-side `_cancel_broker_orders` call with one argument (OP L3267, P2-S079), noted in passing | AS-01, AS-09, AS-11 |"
+  },
+  {
+   "topic": "A10",
+   "line": 1841,
+   "section": "7.5 Handoffs to other topics",
+   "text": "| A11 (protective orders) | whether an exception can leave `_place_limit_triple_exits` / `_place_co_tgt_exit` (OP:2825, 3128) into A10's handlers (OP-NS5 says it must not); their retry and escalation on failure against the FIX-028 docstring's \"retry up to 4 times ... soft_kill\" (OP:1802-1804) and OP-NS5's `hard_kill`; `place_exits` with `entry_fill` 0.0 (OPL:281-282); the SL-only route, `SLUnplaceableError` handling and the target-retry scheduling after an unplaceable result (OPL:328-345, 452-463, 564-575; OP:3341); the managers' behaviour behind the registrations (`orders/breakeven_manager.py` L116; `orders/smart_tgt_manager.py` L237-264); the protective placement after a `hard_kill` (with A13) | AL-06, AL-08, AL-09, AL-15, AL-18, AL-20 |"
+  },
+  {
+   "topic": "A10",
+   "line": 1846,
+   "section": "7.5 Handoffs to other topics",
+   "text": "| Other A10 parts | part AE: AE-08 holds the method facts of `update_order_status` and `record_entry_fill` (cited in AL-07, AL-19, not re-counted); AE-03 the drift top-up (A09 FL-02's A10 computation); **AE-11 (ii) can rely on AL-20 as follows:** at the first protective placement the target sent is not the signal-time target that the R:R gate tested; A10 recomputes it after the fill as `calc_tgt_price(direction, entry_price = the fill price the handler passes, sl_price = the stop carried on the fill entry (place()'s `sl_price` at the insert, OP:1601), rr_ratio = the trade's `tgt_risk_reward` when positive, else 2.0 with a WARNING)` (OP:2872-2879; P3A-S004, P3A-S005); the caller makes no R:R or minimum-ratio test, no sign, finiteness or side check and no rounding of the result (P3A-S008), and does not write it back (`trades.tgt_initial` keeps the signal-time target, P3A-S009); the result is clamped, or found unplaceable (SL-only or no target), only when band data exist (P3A-S013 to P3A-S019); the CO call (OP:3166) is not reached at the committed wiring; a 0.0 fill price can reach the call on two paths (AL-08); what the formula returns, and whether formula A or B was meant to govern, are A09's (PD-10, Rama OPEN, A09-23). Precisions (added at check: AL check A.2.4): (1) \"the caller makes no R:R or minimum-ratio test\" rests on the code (OP:2863-2907 contains no ratio test), P3A-S008 covering only sign, finiteness, side and rounding; (2) \"the target sent is not the signal-time target that the R:R gate tested\" means a separate computation from the fill (OP:2872-2879) whose value equals the gate-tested target only when the fill price, the carried stop and the ratio reproduce it; the gate tests the placement-time target (OP:933-958, AE-11); (3) at the committed files the fill-time ratio is 1.5 (every one of the 16 strategy files sets `tgt_method: \"RISK_REWARD\"` and `tgt_risk_reward: 1.5`; `strategies/schema.py` L95, L229-233), so `_resolve_fill_rr`'s 2.0 fallback is reached only for a trade with no stored ratio (OP:4156-4164); (4) the target retry's `entry_fill` input (AL-20). Part AS: AS-01 (protocol selection), AS-11 (iii) (the ORDER PLACED alert text), AS-12 (the protocol recorded on the fill entry), AS-17 (the engine's refusal of an unknown protocol), AS-24 (one ENTRY row per trade). Part AX: A10-AP-04 (`smart_tgt.enabled` and `trigger_pct` / `step_pct` consumption: AX-04, with AL-06 (ii) holding the registration), A10-AP-24 (the timeout queue; A04 CS-08's count: AX-01 (iv)), A10-AP-26 (idempotency texts, the get-then-pop window; A09 FL-06's double-processing side: AX-02), A10-AP-40 (LD P11b's force-exit: AX-06), and ten of the eleven D-49 items (A04 CG-02, the eleventh, is disposed here in section 7.2.3 as an A11 pointer, explained) | AL-05, AL-06, AL-07, AL-09, AL-12, AL-14, AL-19, AL-20 |"
+  },
+  {
+   "topic": "A10",
+   "line": 2115,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 (protection, exits) | the thirteen pointer items and A04 CG-12 (section 8.2.3), owner rows unchanged; for CG-06: the `_FillEntry` carries both `order_protocol` (LIMIT_TRIPLE on the committed wiring) and `intent` (OP L498-L503), and the exit path derives the product from the protocol (OP L2328-L2338); the `_ltp_callback_registered` flag set without a lock (OP L3407-L3409) | section 8.2.3; AX-09 |"
+  },
+  {
+   "topic": "A10",
+   "line": 2214,
+   "section": "10. Cross-topic ownership and handoffs (consolidated, by owner topic)",
+   "text": "| A11 | AS (AS-01, AS-09, AS-11); AL (AL-06, AL-08, AL-09, AL-15, AL-18, AL-20); AX (AX-09) | — |"
+  },
+  {
+   "topic": "A05",
+   "line": 732,
+   "section": "5.5 Handoffs to other topics",
+   "text": "| A11 | the shadow tracker's `bid` and `ask`, always 0.0 in LTP mode (LF-12) |"
+  },
+  {
+   "topic": "A05",
+   "line": 1100,
+   "section": "6.5 Handoffs to other topics",
+   "text": "| A11 | synthetic candles reach the smart-target trail and recompute and the structure exit unmarked; the recompute reads 390 candles that can be all synthetic (CA-05, CA-11); the volume-dependent trail switched off (CA-01); the breach monitor's docstring (part XC) |"
+  },
+  {
+   "topic": "A05",
+   "line": 1679,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 | the structure-exit manager's zones come from the structure fetcher, not built at the committed values (HA-16) |"
+  },
+  {
+   "topic": "A05",
+   "line": 2010,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| A11 | the smart-target manager's `<= 0` guard form (IN-03); the two managers that use the cache but are not constructed (P05 point 17) |"
+  },
+  {
+   "topic": "A05",
+   "line": 2969,
+   "section": "12.5 Handoffs to other topics",
+   "text": "| A07, A11 | the list gates no entry or exit at the baseline; any future F&O gating would meet FB-01, FB-02, FB-07 and the exact-text query (FB-14) |"
+  },
+  {
+   "topic": "A05",
+   "line": 3276,
+   "section": "13.5 Handoffs to other topics",
+   "text": "| A10, A11, A13, A19 | their own `NSE:<symbol>` keys and tick literals (XC-04); the breach monitor's and breakeven manager's docstrings against the registry's \"expected-absent\" (XC-06, A11) |"
+  },
+  {
+   "topic": "A05",
+   "line": 3330,
+   "section": "14. Cross-topic ownership and handoffs",
+   "text": "| A11 | LF-12, CA-01, CA-05, CA-11, HA-16, IN-03, FB-01, FB-02, FB-07, FB-14, XC-04, XC-06 |"
+  },
+  {
+   "topic": "A04",
+   "line": 2481,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 | `CncGttPlacer`: the dropped tag and a re-placement after an unknown `place_gtt` outcome (OA-24), a \"None\" GTT id (OA-17), the legs' rounding and distance check that the adapter leaves to it (OA-25); the GTT monitor's `or []` against its own no-data rule (OA-17); the smart-target CO trail sent with variety \"regular\" (OA-22); the structure exit manager's pre-snapped trail (OA-12); the breakeven manager's repeated modifications (P02-S133) |"
+  },
+  {
+   "topic": "A04",
+   "line": 2898,
+   "section": "9.5 Handoffs to other topics",
+   "text": "| A11 | the CNC GTT monitor's holdings sum and its trades and quote reads (RD-16, RD-22, RD-08, RD-12); the smart-target manager's start-up check on a 0.0 price (RD-12); the slippage recorder's raw quote (RD-01) |"
+  },
+  {
+   "topic": "A04",
+   "line": 3208,
+   "section": "10.5 Handoffs to other topics",
+   "text": "| A11 | the structure exit's cancel helper that ignores the `CancelResult` (CS-01); the smart-target keyword classifier (CS-04), the CO trail through a \"regular\" modify (OA-22) and the start-up check on a 0.0 price (RD-12); the CNC GTT monitor's parsing of the broker's GTT schema (CS-12); the structure exit's builder and tick (CS-10) |"
+  },
+  {
+   "topic": "A04",
+   "line": 3612,
+   "section": "11.5 Handoffs to other topics",
+   "text": "| A11 | the target manager's own `order` token (RL-04) |"
+  },
+  {
+   "topic": "A04",
+   "line": 4579,
+   "section": "13.5 Handoffs to other topics",
+   "text": "| A11 | `orders/cnc_gtt.py` passes no product to the GTT actions, so the adapter's literal \"CNC\" is used (PR-01); the CNC GTT monitor's per-symbol sum (PR-13); its upper-casing of the product (`orders/cnc_gtt_monitor.py` L296, L461) beside the exact comparisons elsewhere (A02 K-06, kept). |"
+  },
+  {
+   "topic": "A04",
+   "line": 4986,
+   "section": "14.5 Handoffs to other topics",
+   "text": "| A11 | The GTT close's literal \"CNC\" and its exit-price resolver, which also swallows exceptions without a log line (CG-06, CG-15); the smart-target manager's import of the slippage module's private helpers and its literal 0.05 (CG-11, CG-12); the breakeven, SL-breach and structure-exit managers' `_tick_for` copies and the GTT placer's fallback (CG-12); the execution-slippage recorder (CG-26). |"
+  },
+  {
+   "topic": "A04",
+   "line": 5044,
+   "section": "15. Cross-topic ownership and handoffs",
+   "text": "| A11 | OA-12, OA-17, OA-22, OA-24, OA-25, RD-01, RD-08, RD-12, RD-16, RD-22, CS-01, CS-04, CS-10, CS-12, RL-04, MO-05, MO-16, PR-01, PR-13, CG-06, CG-11, CG-12, CG-15, CG-26 |"
+  },
+  {
+   "topic": "A09",
+   "line": 1179,
+   "section": "5.5 Handoffs to other topics",
+   "text": "| A04 (broker adapter) | the adapter's snap of every submitted price (`broker/zerodha_adapter.py` L1436 to L1452), with the instrument tick or 0.05 and one WARNING per symbol (A04 OA-36 unchanged): a stop-limit's limit is re-rounded in its own direction, a target or a clamped price to the nearest tick, so a price the clamp put at a 0.05-snapped safe edge can move by up to half a coarser instrument tick (PD-02, PD-06); the submitted entry and stop are snapped while A09 sizes and reserves on the unrounded prices (PD-13); `get_quote`'s answer (missing, failed, non-positive or NaN) is the input of the re-anchor and of the retest estimate (PD-11, PD-12; A06 EV-22 and its RD-14 part unchanged); the slippage engine's rounding helpers that `round_to_tick` mirrors (A04 CG-12 unchanged; PD-21); `_resolve_tick` always returns a positive tick (L1391 to L1407; PD-29); the marketable-exit price built two ways (A04 CS-10 unchanged; PD-01, PD-20); a 0.0 stop-limit limit (PD-04) or marketable-exit limit (PD-05) reaches `_validate_place_order`, which refuses a LIMIT or SL price of 0 or less (`broker/zerodha_adapter.py` L2106 to L2109); what each caller then does is its own (A10, A11, A12) | PD-01, PD-02, PD-04, PD-05, PD-06, PD-11, PD-12, PD-13, PD-20, PD-21, PD-29 |"
+  },
+  {
+   "topic": "A09",
+   "line": 1180,
+   "section": "5.5 Handoffs to other topics",
+   "text": "| A05 (market data, instruments, reference data) | the instrument ticks met in production and how often the 0.05 fallback applied (A09-U-07; PD-16 point 7); the separate literal 0.05 tick fallbacks that A05 XC-04 lists (`orders/smart_tgt_manager.py` L747, A11's; `scripts/refresh_instruments.py` L181) (A05 XC-04 unchanged; PD-02); the circuit limits the quote carries, which decide whether the clamp's crossed-edge case can arise (A07 HG-22 unchanged; PD-06) | PD-02, PD-06, PD-16 |"
+  },
+  {
+   "topic": "A09",
+   "line": 1185,
+   "section": "5.5 Handoffs to other topics",
+   "text": "| A11 (exit managers) | the shadow tracker's FIXED_PCT target and third derivation and their reachability (`orders/shadow_tracker.py` L813 to L861; A02 T-14) (PD-01; A09-AP-20); `BreakevenManager` and `SlBreachMonitor`, which no non-test code constructs (PD-28); the smart target manager's literal 0.05 fallback (`orders/smart_tgt_manager.py` L747; A05 XC-04) (PD-02); the structure exit's use of `EMERGENCY_EXIT_BUFFER_PCT` (`orders/structure_exit_manager.py` L438) beside the configured key it receives for its stop-limit (`main.py` L3829 to L3830) (PD-20); the GTT placer's `_safe_tick` and its handling of a 0.0 SELL leg (`orders/cnc_gtt.py` L114 to L118, L229 to L234) (PD-05, PD-29); the handling of a non-finite exit price (PD-14) | PD-01, PD-02, PD-05, PD-14, PD-20, PD-28, PD-29 |"
+  },
+  {
+   "topic": "A09",
+   "line": 2645,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 (GTT monitor) | no new point: A03 Q-06 unchanged; the GTT close's `entry_price > 0` test (`orders/cnc_gtt_monitor.py` L567) is recorded as the guard that the placer's exit path lacks | FL-09 |"
+  },
+  {
+   "topic": "A09",
+   "line": 3521,
+   "section": "10.5 Handoffs to other topics",
+   "text": "| A10, A11, A12 and A13 (the writers of `trades` rows) | the statements that can stamp `updated_at` on a closed row without changing its status: the exits-verified flag (`orders/order_manager.py` L284 to L286, A10), `EOD_EXIT_FAILED` (`orders/eod_squareoff.py` L1729 to L1731, A12), the quantity correction (`orders/order_reconciler.py` L2414 to L2416, A12) and the callers of the TGT-retry flags (A10, `orders/order_placer.py` L2620; A11, `orders/tgt_retry_manager.py` L330 to L358; A12, `orders/order_reconciler.py` L4461; A03 P-05 unchanged): whether any runs on a closed row on a later day, which would move the trade's whole gross P&L into the governor's figure for that day | GA-02 |"
+  },
+  {
+   "topic": "A09",
+   "line": 3919,
+   "section": "13. Cross-topic ownership and handoffs",
+   "text": "| A11 | PD (PD-01, PD-02, PD-05, PD-14, PD-20, PD-28, PD-29); FL (FL-09); GA (GA-02) | — |"
+  },
+  {
+   "topic": "A01",
+   "line": 2158,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| C11 | A04, A07, A11, A12, A15, A20 | parallel derivations of market hours, holidays, time parsing, token reads, strategies and the NTP check | A04: token-monitor market hours; A11: TGT-retry module defaults; A12: reconciler market hours; A15: dashboard clock and watchman constants; A20: the pre-flight NTP check; A07: strategy loading with and without `force_intraday_only` |"
+  },
+  {
+   "topic": "A01",
+   "line": 2161,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| C14, C15 | A04, A05, A06, A07, A11, A12, A15 | late handlers; unguarded late steps; no cleanup on a failed start | which late calls can raise; how each owner treats `RateLimitAbortedError` during startup |"
+  },
+  {
+   "topic": "A01",
+   "line": 2181,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| C36a | A10, A11 | L2979 overrides MAIN8's mechanism | the placer's missing `enabled` check against BL-7b, and the system-level classification (A10); the manager's gates (A11) |"
+  },
+  {
+   "topic": "A01",
+   "line": 2184,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| C37 | A18, A08, A06, A05, A11 | partial wiring after an optional-feature failure | the PB-01 capture worker's ownership (A18, A06); the retest diverter and the EOD reference (A08); per-tick isolation (A05); the reconnect chain (A11) |"
+  },
+  {
+   "topic": "A01",
+   "line": 2193,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| B-36 | A05, A06, A10, A11, A12, A18 | `MarketWindows` leaves the IST contract of `now` to its callers, by design (a MATCH) | that their `now` arguments stay IST |"
+  },
+  {
+   "topic": "A01",
+   "line": 2224,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| M-28 | A09, A10, A11, A12, A13 | three different fallbacks for an unknown product | each site's fallback posture |"
+  },
+  {
+   "topic": "A01",
+   "line": 2227,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| M-31 | A10, A11 | an unused import; a stale lockstep comment | none beyond the text |"
+  },
+  {
+   "topic": "A01",
+   "line": 2231,
+   "section": "8. Cross-topic ownership and handoffs",
+   "text": "| M-44 | A10, A11 | `orders/sl_breach_monitor.py` unreachable; an unused `new_trade_id` import | the module's status; OP4 |"
+  },
+  {
+   "topic": "A06",
+   "line": 4013,
+   "section": "8.5 Handoffs to other topics",
+   "text": "| A11 (shadow tracker) | the shadow guard runs after the age check and before the strategy lookup, and on both resume paths (PQ-12, PQ-13; P04-S029) | PQ-12, PQ-13 |"
+  },
+  {
+   "topic": "A06",
+   "line": 6631,
+   "section": "14. Cross-topic ownership and handoffs",
+   "text": "| A11 | PQ-12, PQ-13 |"
+  }
+ ],
+ "AFR_A11": [
+  {
+   "topic": "A03",
+   "id": "Q-06",
+   "line": 441,
+   "cells": [
+    "severity"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A03",
+   "id": "Q-07",
+   "line": 442,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A03",
+   "id": "Q-25",
+   "line": 459,
+   "cells": [
+    "intended"
+   ],
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)"
+  },
+  {
+   "topic": "A03",
+   "id": "U-28",
+   "line": 501,
+   "cells": [
+    "actual"
+   ],
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)"
+  },
+  {
+   "topic": "A04",
+   "id": "CL-10",
+   "line": 705,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A04",
+   "id": "OA-07",
+   "line": 771,
+   "cells": [
+    "actual",
+    "finding"
+   ],
+   "classification": "ISSUE; FACT; HISTORICAL",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A04",
+   "id": "OA-24",
+   "line": 788,
+   "cells": [
+    "severity"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A04",
+   "id": "RD-16",
+   "line": 807,
+   "cells": [
+    "area"
+   ],
+   "classification": "UNKNOWN / NOT ESTABLISHED",
+   "status": "UNKNOWN / NOT ESTABLISHED (no treatment)"
+  },
+  {
+   "topic": "A04",
+   "id": "CS-01",
+   "line": 810,
+   "cells": [
+    "area"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A04",
+   "id": "CS-12",
+   "line": 819,
+   "cells": [
+    "area"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A05",
+   "id": "CA-10",
+   "line": 988,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A05",
+   "id": "CA-11",
+   "line": 989,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A05",
+   "id": "HA-03",
+   "line": 1008,
+   "cells": [
+    "severity"
+   ],
+   "classification": "ISSUE; FACT; INTERPRETATION; HISTORICAL",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A08",
+   "id": "FC-11",
+   "line": 1527,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE (latent), with an UNKNOWN part; FACT; HISTORICAL; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A08",
+   "id": "FC-16",
+   "line": 1532,
+   "cells": [
+    "intended",
+    "path"
+   ],
+   "classification": "ISSUE (minor); FACT; HISTORICAL",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A08",
+   "id": "RT-02",
+   "line": 1553,
+   "cells": [
+    "area",
+    "path"
+   ],
+   "classification": "ISSUE (minor, latent), with a MATCH part; FACT; HISTORICAL; INTERPRETATION",
+   "status": "AGREED"
+  },
+  {
+   "topic": "A09",
+   "id": "PD-01",
+   "line": 1659,
+   "cells": [
+    "area"
+   ],
+   "classification": "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the docstring's headline, \"Single source of truth for SL and target price calculations\", is not what the code implements: the prices that size (…) (AUDIT line 914)",
+   "status": "OPEN QUESTION"
+  },
+  {
+   "topic": "A09",
+   "id": "PD-03",
+   "line": 1661,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. Basis: a weakness the code itself demonstrates (Document 04, section 5.3: missing validation (…) (AUDIT line 942)",
+   "status": "OPEN QUESTION"
+  },
+  {
+   "topic": "A10",
+   "id": "AS-09",
+   "line": 1872,
+   "cells": [
+    "path"
+   ],
+   "classification": "ISSUE (minor, with a latent part). FACT; HISTORICAL; INTERPRETATION. Part (i): two routes to one adapter, one through private attributes, against the H-3 comment's \"No cross-module private attribute access\" read as a file-wide rule (INTERPRETATION) (…) (AUDIT line 1298)",
+   "status": "OPEN QUESTION"
+  },
+  {
+   "topic": "A10",
+   "id": "AS-11",
+   "line": 1874,
+   "cells": [
+    "actual"
+   ],
+   "classification": "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, \"ORDER PLACED\"), as OP2 and M21 OP7 intend. ISSUE parts: (i) \"Fill\" for an unfilled order, against the state; (ii) (…) (AUDIT line 1327)",
+   "status": "OPEN QUESTION"
+  },
+  {
+   "topic": "A10",
+   "id": "AL-09",
+   "line": 1887,
+   "cells": [
+    "actual"
+   ],
+   "classification": "ISSUE (minor). FACT; HISTORICAL. The FIX-028 text describes behaviour differently in a way that changes meaning: its \"on final failure, trigger soft_kill (not hard_kill)\" (OP:1802-1804) conflicts with OP-NS5 (OP:141-160) (…) (AUDIT line 1793)",
+   "status": "OPEN QUESTION"
+  }
+ ],
+ "OIR_OWNER": [
+  {
+   "id": "A03-03",
+   "title": "H-05 (STUDY question 8, the GTT part): \"At most one ACTIVE GTT row per open trade\"",
+   "line": 766,
+   "owner": "Rama answers; Claude records. Topic: A11 (the GTT flows, and whether the fresh-placement path can create a second ACTIVE row); A03 (the DDL).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-17",
+   "title": "H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schema comments",
+   "line": 976,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: H-06: A12 (writer and meaning); A15 (dashboard mapping); A03 (comment and no CHECK); H-07: A12; A03 (comment, no CHECK); part Q (replacement); H-08: A16 (helper and readers); A03 (comment); H-10: A03 (comments); A15 (items 6 and 7), A11 (item 8), A09 or A18 (item 3), A20 (item 5), A01 (item 2, with W-18), A10 and A12 (item 9, the values).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-22",
+   "title": "P-01 (STUDY question 9, part 2): The completion record when the first write failed",
+   "line": 1051,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: P-01: A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`ShadowTracker`); A15 (freshness).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 10-Nov-2026). Treatment: AGREED in part (10-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-30",
+   "title": "R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check the current status",
+   "line": 1171,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: R-02: A10, A11, A12 (the writers); A03 (the trigger's storage scope; part H owns its DDL).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-31",
+   "title": "R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not protect a filled order",
+   "line": 1186,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: R-03: A12 (EOD); A11 (structure exit); A03 (no trigger or guard on `orders.status`).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-33",
+   "title": "P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The executed, settled and open trade sets",
+   "line": 1216,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: P-17: A03; A09; P-19: A03; A09; P-16: A03; A09; P-24: A03; A09; P-36: A03; A10, A11.",
+   "status": "History: OPEN QUESTION for (b), for (c) and for (d) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-34",
+   "title": "P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finished, and which as still open",
+   "line": 1231,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: P-06: A03 (the SQL sets); A12 (EOD and MIS cancel flows); A04 and A10 (order monitor and placer, the stored vocabulary); R-09: A12, A11, A13, A10 (the sets); A03 (the stored vocabulary); P-36: A03; A10, A11.",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-36",
+   "title": "H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table",
+   "line": 1261,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: H-16: A07 and A05 (wiring); part Q (the uncalled methods, point 49); A03 (table); Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-37",
+   "title": "Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing calls",
+   "line": 1276,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: Q-22: A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader); P-21: A03.",
+   "status": "History: OPEN QUESTION for (a) and for (b) (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A03-38",
+   "title": "Q-04 (STUDY question 18): Slippage-recording failures that leave no trace",
+   "line": 1291,
+   "owner": "Rama answers; Claude records. AUDIT Owner fields: Q-04: A03 (the store method); A11 (the recorder's use of the result).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 11-Nov-2026). Treatment: AGREED in part (11-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A03"
+  },
+  {
+   "id": "A04-17",
+   "title": "OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS auto-square-off only, or every MARKET order",
+   "line": 1787,
+   "owner": "Rama answers; Claude records. Topic: A04 (the chokepoint's default; the call); A10, A11, A12, A13 (each caller's order type and fallback); A17 (the installed packages).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input, in its full wording); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision, treatment, architecture or implementation.",
+   "topic": "A04"
+  },
+  {
+   "id": "A04-19",
+   "title": "RD-07 (STUDY question 15): Non-final broker statuses and the open-order list",
+   "line": 1817,
+   "owner": "Rama answers; Claude records. Topic: A04 (part RD, the filter); A11, A12 and part MO for the callers' decisions.",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input, in its full wording); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision, treatment, architecture or implementation.",
+   "topic": "A04"
+  },
+  {
+   "id": "A04-20",
+   "title": "RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape",
+   "line": 1832,
+   "owner": "Rama answers; Claude records. Topic: A04 (part RD); A01, A09, A11, A12, A13 and part PR for the consumers' decisions.",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input, in its full wording); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision, treatment, architecture or implementation.",
+   "topic": "A04"
+  },
+  {
+   "id": "A04-26",
+   "title": "OA-22 (STUDY question 34): Trailing a cover order's stop through the smart target manager in Live",
+   "line": 1922,
+   "owner": "Rama answers; Claude records. Topic: A04 (the methods); A10 (cover-order activation; question 28); A11 (the trail).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 13-Nov-2026). Treatment: AGREED in part (13-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input, in its full wording); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision, treatment, architecture or implementation.",
+   "topic": "A04"
+  },
+  {
+   "id": "A05-02",
+   "title": "IN-09, part a (STUDY question 26): One rule for a symbol missing from the instrument cache",
+   "line": 2179,
+   "owner": "Rama answers; Claude records. Topic: A05 (the cache contract); the consumers' owners (A04, A06, A08, A09, A10, A11).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 15-Nov-2026). Treatment: AGREED in part (15-Nov-2026: Rama's new-system input, confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-12",
+   "title": "LF-12 (STUDY question 4, part a): LTP mode only",
+   "line": 2329,
+   "owner": "Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-13",
+   "title": "LF-12 (STUDY question 4, part b): Which time a tick belongs to",
+   "line": 2344,
+   "owner": "Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-14",
+   "title": "LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to come from",
+   "line": 2359,
+   "owner": "Rama answers; Claude records. Topic: LF-12: A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`); CA-01: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-20",
+   "title": "CA-01 (STUDY question 9): A live candle's volume",
+   "line": 2449,
+   "owner": "Rama answers; Claude records. Topic: CA-01: A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-21",
+   "title": "CA-05 (STUDY question 10, limits part): How long synthetic candles continue",
+   "line": 2464,
+   "owner": "Rama answers; Claude records. Topic: CA-05: A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-22",
+   "title": "CA-11 (STUDY question 11, gap-filling part): The minutes lost during a reconnect",
+   "line": 2479,
+   "owner": "Rama answers; Claude records. Topic: CA-11: A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 16-Nov-2026). Treatment: AGREED in part (16-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A05-55",
+   "title": "XC-06 (STUDY question 39, part a): The shadow engine in the Live system",
+   "line": 2944,
+   "owner": "Rama answers; Claude records. Topic: XC-06: A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candle store as their producers, interface only).",
+   "status": "History: OPEN QUESTION (Rama answered OPEN on 17-Nov-2026). Treatment: AGREED in part (17-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A05"
+  },
+  {
+   "id": "A06-08",
+   "title": "STUDY section 17, point 1: The A06-to-A07 hand-over line",
+   "line": 3120,
+   "owner": "Rama decides; Claude records. Topic: A06 and A07 (the boundary). The calls before the screening call keep their owners: A07 (the strategy-control logic of `strategy_will_trade(...)`), A01 (the strategy's entry window) and A09 (the strategy governor); this list is not exhaustive, and every other interface, A11's and A13's among them, keeps the owner that the Master System Investigation Index and A06's approved interface map give it (D-38).",
+   "status": "Decision: AGREED (20-Nov-2026, D-38: reading (b); Rama had answered OPEN on 19-Nov-2026). New-system input: AGREED in part (19-Nov-2026: ChatGPT's suggestion, accepted by Rama as a new-system input and confirmed in the read-back as an accurately recorded Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not an approved V2 design decision.",
+   "topic": "A06"
+  },
+  {
+   "id": "A08-22",
+   "title": "RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up or anywhere in the upper 60 %",
+   "line": 4617,
+   "owner": "Rama answers; Claude records. Topic: A08 (`sr_detector/retest_confirm.py`); A11's reuse at the interface only.",
+   "status": "History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026). Not a V2 design decision.",
+   "topic": "A08"
+  },
+  {
+   "id": "A08-31",
+   "title": "XW-18 and FC-11, A08-Q-25 (FC-R1 merged): the structure exit on its own, and positions open at a restart",
+   "line": 4752,
+   "owner": "Rama answers; Claude records. Topic: A08 (part XW's question, with part FC's FC-R1); A11's structure exit at the interface only.",
+   "status": "History: OPEN QUESTION (Rama answered OPEN / not established, on 30-Nov-2026, both parts). Not a V2 design decision.",
+   "topic": "A08"
+  }
+ ],
+ "OIR_OTHER": [
+  {
+   "id": "A09-10",
+   "title": "A11: The per-strategy count after a top-up (FL-03)",
+   "line": 5052,
+   "fields": [
+    "Resolution"
+   ],
+   "status": "KNOWN DEFECT reading: OPEN QUESTION (Rama answered OPEN on 07-Dec-2026); no KNOWN DEFECT given; the record's result, classification and counts unchanged; FL-03's treatment T3, OPEN (A09 batch 5, group FL-C; Open Issues Register A09-53). New-system input: AGREED in part (ChatGPT's future-system consideration, accepted by Rama as a Phase 2 input); OPEN QUESTION in part (its design details, left for Phase 2). Not a V2 design decision."
+  },
+  {
+   "id": "A10-34",
+   "title": "Batch 7, item 3: a refused cancel of a partly filled entry leaves the trade waiting, unprotected (AL-03)",
+   "line": 6452,
+   "fields": [
+    "Resolution"
+   ],
+   "status": "History: OPEN QUESTION (Rama answered the intent question Q2 OPEN on 10-Dec-2026, for both of its cases, this one included; the historical intent stays NOT ESTABLISHED). Treatment: OPEN QUESTION (Rama chose T3 on 10-Dec-2026). Phase 2 consideration: carried forward, not approved. Not a V2 design decision."
+  },
+  {
+   "id": "A10-37",
+   "title": "Batch 8, item 2: a missing fill price can be used as 0.0 (AL-08)",
+   "line": 6497,
+   "fields": [
+    "Evidence"
+   ],
+   "status": "History: not asked (the AUDIT has no intent question for AL-08). Treatment: OPEN QUESTION (Rama chose T3 on 10-Dec-2026). Phase 2 consideration: carried forward, not approved. Not a V2 design decision."
+  },
+  {
+   "id": "A10-40",
+   "title": "Batch 8, item 5: an old description promises a retry and a soft kill that do not happen (AL-09)",
+   "line": 6542,
+   "fields": [
+    "Evidence"
+   ],
+   "status": "History: not asked (the AUDIT has no intent question for AL-09). Treatment: OPEN QUESTION (Rama chose T3 on 10-Dec-2026). Phase 2 consideration: carried forward, not approved. Not a V2 design decision."
+  }
+ ],
+ "OIR_COUNT": 404,
+ "AFR_COUNT": 1244
+}

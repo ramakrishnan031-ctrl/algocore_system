@@ -273,4 +273,21 @@ Scope question SQ-1 (P6-S142): not answered as a scope question. The facts it ci
 
 ## E. Summary counts
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+| Count | Value |
+|---|---|
+| Statements checked (P6-S001 to P6-S143) | 143 |
+| CONFIRMED | 131 |
+| CORRECTED | 12 (P6-S042, P6-S048, P6-S051, P6-S053, P6-S078, P6-S087, P6-S093, P6-S102, P6-S104, P6-S122, P6-S123, P6-S139) |
+| NOT SUPPORTED | 0 |
+| OUT OF SCOPE | 0 |
+| MISSED items (section B) | 3 (P6-M01 to P6-M03) |
+| Inherited-item or M1 discrepancies against ledger Revision 3 (section C) | 0 |
+| Writer's open points (section D) | 7: points 1 to 6 CONFIRMED (point 2 with the P6-S122 narrowing); point 7 facts and label CONFIRMED, condition analysis CORRECTED ((a) fails as well as (c)); SQ-1 facts right, not answered as a scope question |
+
+Of the 12 CORRECTED, 3 change only a line reference (P6-S042, P6-S078, P6-S123); the substantive corrections are
+P6-S048, P6-S051, P6-S053, P6-S087, P6-S093 (condition analysis only), P6-S102, P6-S104, P6-S122 and P6-S139. No
+statement was classified as ISSUE or MATCH.
+
+Check ended 11-Dec-2026 21:18 IST.

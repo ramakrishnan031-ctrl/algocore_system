@@ -10,7 +10,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P6-S076)
+STATUS: IN PROGRESS (continues at P6-S101)
 
 Every statement was opened at the cited lines of the legacy clone (commit 970aabf3). "Reference only" in a
 CORRECTED note means the fact stands and only a line reference is wrong. Leads (P1 to P4 drafts and checks) were not
@@ -93,6 +93,31 @@ needed to establish any verdict; every fact below is from the code.
 | P6-S073 | CONFIRMED | broker/order_monitor.py L981-1020, L777, L624-630, L594-600, L508-512 (only caller chain of `_handle_complete`, grep of the file); OP L693. |
 | P6-S074 | CONFIRMED | broker/zerodha_adapter.py L2393-2406 (paper synthesiser); paper out of scope. |
 | P6-S075 | CONFIRMED | OP L2275, L1786 (only call of `_handle_exit_fill`; OP's `_on_order_filled` is reached only through the subscription at OP L693), L2340, L2472-2486. |
+| P6-S076 | CONFIRMED | orders/order_reconciler.py L1194, L1365-1385 (publish in the `else:` of the `release_used` try), L1391-1405, L1406-1421, callers L889, L1542, L2400 (the latter two reached from `_reconcile` L955 and L912), `reconcile_once` L633-656, `start` L442 and L446-450, `_poll_loop` L660-666; main.py L3880. |
+| P6-S077 | CONFIRMED | orders/cnc_gtt_monitor.py L544, L597-603; `_finalize_gtt_exit` is called only at L506, L526, L528 inside `_handle_row` (L486), which only `reconcile` calls (L147; def L108); `reconcile` is called only at orders/order_reconciler.py L437 (inside `start`, L435-439) and L687 (inside `_maybe_run_cnc_monitor`, L669-689, called at L667). `adopt_orphan_gtts` (L159; called at orders/order_reconciler.py L705) does not reach the publish. |
+| P6-S078 | CORRECTED | Reference only: in orders/eod_squareoff.py the `try:` is L513, the publish L514-525 and `except Exception as exc: log_exception(...)` L526-527 (the draft gives publish L513-524 and except L525-526). The rest stands: `_fire` L326; step 8 L459-497 precedes it; `check_and_fire` L230; `start_polling` L290-312 ("eod_squareoff_poll", L308); `fire_now` L274 (only non-test caller main.py L797); `_check_restart_recovery` L1788, L1887 via `post_wire_init` L182-189; main.py L3866, L4094-4100; capital/fund_manager.py L1204, L1356-1361. |
+| P6-S079 | CONFIRMED | INTERPRETATION; OP L2448-2458 (`release_used`) precedes OP L2472 (publish); capital/fund_manager.py L1361 calls the breach callback inside `with self._lock:` (L1261); main.py L797. |
+| P6-S080 | CONFIRMED | Summary of P6-S073 to P6-S078; core/events.py L317-336; SR L113-114; ST L194-195. |
+| P6-S081 | CONFIRMED | ST L203-219, L526-527, L580, L455-456. |
+| P6-S082 | CONFIRMED | main.py L3605; SP L185, L228, L1976-2008; calls SP L928 (`_process_one` L867), L2048 (`continue_from_gate` L2010), L2405 (`continue_from_retest` L2375). |
+| P6-S083 | CONFIRMED | INTERPRETATION; ST L213-219, L560-580; SP L1991-2008. |
+| P6-S084 | CONFIRMED | OP L247, L983-991, L251-276; main.py L3077; OP L588, L680. Not named: `resolve_slippage_fraction` consults the three maps only when `overrides.enabled` is truthy (OP L266); committed `true` (SYS L690-691). The only non-test call of `get_price_band` outside SR is OP L989 (git grep). |
+| P6-S085 | CONFIRMED | INTERPRETATION; SYS L669-670, L691, L697, L701, L706; OP L264-276, L986-988; SR L228. |
+| P6-S086 | CONFIRMED | git grep (non-test, docs/ excluded): imports only at main.py L75, L3094 and OP L247; the SR function names and ST method names appear elsewhere only in comments and docstrings; no `_active_innings`, `_last_price` or `_eod_fired` outside ST (any form). |
+| P6-S087 | CORRECTED | The reader lists are right (ops/control_tower/freshness.py L100-103; ops_dashboard/backend/readers/db_reader.py L1482, L1497, L1729, L1791, L2256, L2441, L3053, L3599, L3643, L956, L1541; reports/daily_trade_review.py L379, L1442, L1797, L1863-1868; reports/daily_report.py L127; scripts/backup_restore_drill.py L58), but "Apart from these, the four names occur in non-test code only in the store's own methods ... and in the migration runner's rebuild lists" is too strong: the names also occur in comments, docstrings and display strings that read nothing (for example main.py L3091; config/system_config.yaml L710; core/config_loader.py L2027; core/schema.sql L205; core/migrations.py L41, L53, L58; ops_dashboard/backend/api/analytics.py L4; ops_dashboard/backend/services/execution_analytics.py L29-31, L102, L755; ops_dashboard/backend/services/slippage_analytics.py L84; ops_dashboard/frontend/templates/execution.html L25 and trade_explorer.html L1074; reports/daily_trade_review.py L14, L1733, L1752, L1795). The conclusion that no other module reads the tables, and that `market_execution_context` has no reader, stands. FACT. |
+| P6-S088 | CONFIRMED | INTERPRETATION; rests on P6-S081 to P6-S087. |
+| P6-S089 | CONFIRMED | grep of SR and ST: no `execute(`; the only store calls are SR L149, L175, L190, L266, L275, L292 and ST L174, L280, L388, L517, L562, L611, L705; core/state_store.py L2554-2580, L2796-2870. |
+| P6-S090 | CONFIRMED | core/schema.sql L1050-1077, L1083-1115, L1123-1140 (no UNIQUE, no FOREIGN KEY; NOT NULL at L1055, L1057, L1086-1089, L1127), L761-762; core/state_store.py L107-113. W3's `symbol` has no recorder fallback; it is satisfied by `trades.symbol NOT NULL` (core/schema.sql L122). |
+| P6-S091 | CONFIRMED | core/state_store.py L2554-2571; SR L149, L175, L190; ST L387-394, L516-523, L561-579. |
+| P6-S092 | CONFIRMED | core/schema.sql L755; ST L350-355, L506-511, L265, L449; grep of ST: no "OPEN" literal. |
+| P6-S093 | CORRECTED | Facts and final label (FACT and INTERPRETATION, no KNOWN DEFECT) confirmed: `_close_inning` is called only at ST L265 and L449; the UPDATE (core/state_store.py L2856-2863) has no from-state predicate and no rowcount read; the pop result at ST L580 is not tested; the register-after-copy race (L437-442, L455-456, L526-527) is as described. KNOWN DEFECT test corrected: (a) FAILS as well: the code implements no mechanism for the case "a second close of an inning already closed" (no still-active test before the UPDATE, no predicate); the lock and pop only keep one close's write and removal together; this is a requirement the path omits (A01 AUDIT section 1.6 last paragraph; precedent A01 C10e). (b) holds for the case (the second UPDATE always writes). (c) fails as the writer says: every route needs `shadow_tracker.enabled: true`, which the committed configuration does not select (SYS L504) and no documented option, flag or bypass sets (BRIEF_P6 rule 5; precedent A01 C7c). (d) not needed. |
+| P6-S094 | CONFIRMED | P6-S022, P6-S025, P6-S027, P6-S031 as checked. |
+| P6-S095 | CONFIRMED | P6-S043, P6-S044, P6-S053 to P6-S056, P6-S061, P6-S065 as checked. |
+| P6-S096 | CONFIRMED | INTERPRETATION; OP L2340, L2370-2378, L2472-2480; orders/order_reconciler.py L1391-1406 (the CLOSED_MANUAL update, core/state_store.py L1813-1818, writes no `exit_price`); orders/cnc_gtt_monitor.py L552, L567-603 (`mark_trade_closed_gtt` writes no `exit_price`; the financials are also skipped when `entry_price <= 0` or `qty <= 0`, L567); SR L198-201, L212-217; ST L277, L347-355. |
+| P6-S097 | CONFIRMED | ST L152-165, L201, L215, L252-253, L437, L447-448, L455, L526, L560, L404, L430, L607; `_last_price` is written only at L253 and read only at L448 (grep). `_instrument_cache` is written and read without the lock (L201, L232). |
+| P6-S098 | CONFIRMED | SR L106-110; core/events.py L291-296. |
+| P6-S099 | CONFIRMED | ST L172-191; core/state_store.py L1300-1308 (no status condition); the IN_PROGRESS row is written by `insert_eod_squareoff_log_start` (core/state_store.py L1348-1368, `'IN_PROGRESS'` at L1365) called at orders/eod_squareoff.py L363-367 (the draft's L360-378 starts in the comment above the try); ST's only innings store calls are L388, L517, L562 (grep). |
+| P6-S100 | CONFIRMED | git grep of `insert_inning`, `update_inning_close`, `UPDATE innings`, `INSERT INTO innings` in non-test code: only ST L388, L517, L562 and the store's own SQL (core/state_store.py L2810, L2856). |
 
 ## B. MISSED items
 

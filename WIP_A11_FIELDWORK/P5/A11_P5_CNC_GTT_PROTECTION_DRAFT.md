@@ -873,7 +873,8 @@ STATUS: DONE
   `getattr(` in CG and CGM finds no configuration read: CG reads only its constructor arguments (CG L58-85) and
   `getattr(adapter, "get_quote", None)` (CG L78), and CGM only its constructor arguments (CGM L58-105); the `getattr`
   and `.get` calls in CGM read broker payloads, holdings and positions rows (CGM L185-189, L261-273, L326, L449-464,
-  L499, L697-700, L707, L738), not configuration.
+  L499, L697-700, L706-707, L738), the monitor's own in-memory maps (CGM L145, L205, L491, L498) and the constant map
+  PRODUCT_TO_INTENT (CGM L299, L584; core/constants.py L5-10), not configuration.
 - P5-S104 FACT (fixed values in code, not configurable): `_MIN_TRIGGER_DISTANCE_PCT = 0.0025` (CG L33);
   `_GTT_CAP_MAX = 50`, `_GTT_CAP_WARN = 45` (CGM L50-51); the monitor cadence divisor 60 (ORC L335; A12's); the default
   tick 0.05 (orders/price_math.py L27; via CG L28, L79, L232-234); the product "CNC" (the adapter's defaults,
@@ -882,7 +883,76 @@ STATUS: DONE
   one, L3119); the in-hours default of `reconcile` (CGM L111-112).
 
 ## 10. Locks, threads, callbacks and errors (H30, H32); precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 10.1 Threads and locks (H30)
+- P5-S105 FACT (the threads that run P5 code): (a) hydration: the main thread at start-up (main.py L3039); (b) the
+  first GTT placement: the thread that publishes the fill, in Live the order monitor's daemon thread "order-monitor"
+  (broker/order_monitor.py L508-511), through OP's synchronous OrderFilled subscription (OP L693) and the protective
+  call chain (P1-S023; P5-S014); (c) the exit retry's placement: the live feed's single tick-consumer thread
+  (data/live_feed.py L526-535; P2-S094); (d) the monitor's start-up pass: the thread that calls
+  `order_reconciler.start()` (main.py L3961), the main thread at start-up (ORC L435-439); (e) the monitor's in-hours
+  passes, the recreate they call and the adoption prepass: the reconciler's daemon thread "order_reconciler_poll"
+  (ORC L446-451, L660-707); (f) PositionClosed sync subscribers run on the monitor's thread, async ones on their
+  executors (core/events.py L317-327; P5-S069). No P5 method starts a thread or registers a callback (CG L1-262;
+  CGM L1-753).
+- P5-S106 FACT (the locks): CG `_lock` (CG L85) guards the hot cache only (P5-S031); CGM `_lock` (CGM L105) guards the
+  pre-open queue only (CGM L669-673, L678-680); `_adopt_warned` and `_paper_carry_warned` are read and written without a
+  lock (CGM L246, L308-309, L405-407). The reconciler's non-blocking `_lock` covers `reconcile_once` and so the
+  adoption prepass, not the monitor's pass (ORC L640-656, L666-667; P5-S095). No P5 lock is held across a broker call,
+  a store write or an alert (CG L120-149; CGM L119-156). INTERPRETATION: the two monitor entry points cannot overlap with
+  each other on the poll thread (one thread runs them in sequence, ORC L666-667, L833), but the start-up pass (main
+  thread) ends before the poll thread starts (ORC L437-451); the fill path (b), the exit retry (c) and a monitor
+  recreate (e) can run place_for_fill at the same time for different or the same trade (P5-S031); P7 consolidates.
+- P5-S107 FACT (blocking calls on these threads): every broker read or write of P5 code acquires the rate limiter
+  inside the adapter (broker/zerodha_adapter.py L739, L787, L939, L957, L986, L1266, L1757, L1844) and every alert goes
+  through the notifier on the calling thread (CGM L746-748), so a pass or a placement waits on them; their limits and
+  timeouts are A04's and A14's. The durations are UNKNOWN / NOT ESTABLISHED (no surviving runtime evidence).
+
+### 10.2 Errors (H32): every except clause of P5 code and every unguarded call
+- P5-S108 FACT (caught and converted or dropped): CG L175-177 (hydration read: ERROR, returns 0); CG L222-227 (persist:
+  ERROR, dropped, placement reported successful); CG L233-234 (tick: silent fallback to 0.05); CG L245-246 (LTP:
+  WARNING, then the BrokerError of CG L247); CGM L175-177 (adoption's get_gtts: ERROR, label, no alert); CGM L241-245
+  (adoption insert: ERROR, label); CGM L274-275 (payload parse: None, silent); CGM L291-293 (open trades: ERROR, empty
+  index); CGM L297-298 (product key: "" silently); CGM L441-445 (gather: ERROR plus WARNING alert, pass deferred);
+  CGM L594-596 (release or financials: ERROR only); CGM L602-603 (publication: ERROR only); CGM L645-650 (recreate:
+  needs_review plus CRITICAL alert); CGM L702-703 and L710-711 (exit-price sources: silent); CGM L717-718 (delete:
+  ERROR); CGM L725-726 (soft kill: ERROR); CGM L749-750 (notifier: ERROR). OP L2551-2552 drops a failed verification
+  write silently (P5-S040).
+- P5-S109 FACT (raised to the caller): place_for_fill raises as listed in P5-S027, to FEE (no try, P5-S034) and then to
+  OP's except clauses (OP L2909, L3202, L3587; P5-S036 to P5-S039) or to `_recreate`'s except (CGM L645). Inside the
+  monitor, the unguarded store calls of P5-S045 and the unguarded row reads at CGM L190, L224, L339, L683 raise out of
+  `reconcile` or `adopt_orphan_gtts` to the reconciler's catches (ORC L438, L688, L706), which log ERROR and send no
+  alert. RateLimitAbortedError (not a BrokerError, rule 7) is caught wherever P5 code uses `except Exception`
+  (CG L245; CGM L175, L441) and passes through `_is_ltp_validation_error` as "not LTP" (P5-S037).
+- P5-S110 INTERPRETATION (what is lost on the way): a monitor pass that raises loses the rest of its rows, the orphan
+  sweep and the effect counter for that pass, and the reconciler's catch adds only an ERROR log (P5-S045); a failed
+  release or financials write is never retried by this code (P5-S071); a failed delete is retried only by a later
+  orphan sweep, and only when the row is non-ACTIVE (P5-S083); a failed persist leaves a broker GTT that only the
+  adoption prepass can bind (P5-S029, P5-S078).
+
+### 10.3 Precision, tick size and invalid values at P5 call sites (C11)
+- P5-S111 FACT (rounding and types): triggers and limits are rounded by A09's helpers (P5-S018, P5-S019) to the tick
+  from `_resolve_tick` (P5-S017); place_for_fill converts the quantity with `int(qty)` (CG L127, L147) and passes
+  prices as floats; the adapter converts them again with `float(...)`/`int(...)` (broker/zerodha_adapter.py L693-700,
+  L727, L744). The gtt_id is a string in the cache and the result (CG L141, L162), an INTEGER in gtt_state (core/schema.sql
+  L1220), compared as strings by the monitor (CGM L323, L451, L488) and converted to int by the store's lookup
+  (core/state_store.py L2388-2391) and by the adapter's modify and delete (broker/zerodha_adapter.py L791, L959).
+  The monitor converts quantities with `int()` (CGM L456-458, L464, L482, L490-491, L561) and prices with `float()`
+  (CGM L268-271, L560, L699-701, L708-709).
+- P5-S112 FACT and INTERPRETATION (invalid values): no P5 code checks that `qty` is positive (CG L98-164; CGM L623-650),
+  that `sl_price` or `tgt_price` is positive or finite (CG L113-116), or that a computed limit is positive
+  (P5-S020). INTERPRETATION (Python and Decimal semantics): a fractional quantity is truncated by `int()`; a zero or
+  negative quantity reaches place_gtt or modify_gtt as the legs' quantity (the broker's answer is UNKNOWN / NOT
+  ESTABLISHED); a NaN price survives the Decimal rounding as NaN and is then refused by the straddle test (a comparison
+  with NaN is false, CG L253), giving the BrokerError of CG L254; an infinite price makes Decimal's quantize raise
+  InvalidOperation (an ArithmeticError, not a BrokerError) inside round_to_tick, which OP treats as a non-LTP error
+  (P5-S037). The 0.25% distance test divides by the LTP, which `_fresh_ltp` guarantees positive (CG L243-244, L258).
+  The monitor's `int(r["qty"])` (CGM L490) and `float(r["sl_trigger"])` (CGM L635, L672) read NOT NULL columns
+  (core/schema.sql L1224-1228).
+- P5-S113 FACT (precision of the comparisons): the straddle and distance tests compare floats directly (CG L253,
+  L258-259); the monitor compares integer quantities by equality (CGM L505, L510, L515, L519, L531); trigger values from
+  the broker payload are `float()`-converted and sorted (CGM L268). No tolerance or tick-based comparison is used.
 
 ## 11. The A19 boundary (F25)
 STATUS: IN PROGRESS

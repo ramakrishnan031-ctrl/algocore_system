@@ -578,7 +578,70 @@ docstring example at core/events.py L251. The publishers' own logic is their own
   does not subscribe to `OrderFilled` (SR L113-114; ST L194-195).
 
 ## 5. Decisions influenced (G26)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 5.1 `is_tracking` at the signal processor (L1-069, L1-070)
+- P6-S081 [FACT] `is_tracking(symbol)` (ST L203-219) returns False when `enabled` is false, without taking the lock
+  (L213-214); otherwise, under `self._lock`, returns True if any value of `_active_innings` has `ing.symbol == symbol`
+  (exact string equality) and False otherwise (L215-219). It reads only `_enabled` and `_active_innings`: no store,
+  broker or clock read. `_active_innings` holds only simulated innings (2 and later), registered at ST L526-527 after a
+  successful insert and removed at L580 (successful close) and L455-456 (EOD clear); inning 1 is never in it.
+- P6-S082 [FACT] The caller: main.py passes the tracker as `shadow_tracker=shadow_tracker` to `SignalProcessor`
+  (main.py L3605); SP stores it (SP L185, L228). `_reject_if_shadow_inning_active(symbol)` (SP L1976-2008) returns when
+  no tracker is set (L1988-1990), raises `_PipelineReject("SHADOW_INNING_ACTIVE", ...)` when `tracker.is_tracking(symbol)`
+  is True (L1991-1997), re-raises `_PipelineReject` (L1998-1999), and turns any other exception into an ERROR log and
+  `_PipelineReject("SHADOW_TRACKER_ERROR", ...)` (L2000-2008). It is called at SP L928 in `_process_one` (L867), at SP
+  L2048 in `continue_from_gate` (L2010) and at SP L2405 in `continue_from_retest` (L2375). The gate's own logic, its
+  position in each pipeline and what a reject does are A06's and A07's (and A18's for the retest path).
+- P6-S083 [INTERPRETATION] (L1-069, L1-070, P6 side) At the committed `enabled: false`, `is_tracking` returns False on
+  all three entry paths and cannot raise, so the shadow guard never rejects a signal. With `enabled` true, it would
+  reject a new entry on a symbol while a simulated inning of an earlier, closed trade on that symbol is active; it would
+  also wait for the tracker's lock while `_close_inning` holds it during the innings UPDATE (ST L560-580), and an
+  exception (none is raised inside `is_tracking` itself) would reject with SHADOW_TRACKER_ERROR. The thread is the
+  caller's: the processor's worker for `_process_one`, and the gate-release and retest callers for the resume paths
+  (A06's, A07's, A18's).
+
+### 5.2 `get_price_band` at the order placer
+- P6-S084 [FACT] OP imports `get_price_band` from SR (OP L247) and calls `get_price_band(_band_price,
+  self._slippage_bands)` (OP L989) only when the slippage control is set, `enabled` and in mode "sl_fraction" (OP
+  L983-985), with `_band_price = signal_trigger_price` when positive, else `entry_price` (L986-988), and passes the
+  label to `resolve_slippage_fraction(_scfg0, symbol, strategy, _band0)` (L990-991). OP's bands are the same key as the
+  recorder's: `slippage_bands=app_config.system.slippage_bands` (main.py L3077; stored at OP L680). The function
+  returns the first matching label or `None` (P6-S036). `resolve_slippage_fraction` uses the band only as the third
+  override level, `by_price_band`, after `by_symbol` and `by_strategy`, and returns the global `max_slippage_fraction`
+  with source "global" when nothing matches (OP L251-276). OP's use of the fraction is A10's.
+- P6-S085 [INTERPRETATION] At the committed values the band influences no fraction: the control is enabled in mode
+  `sl_fraction` (SYS L669-670), so `get_price_band` runs on every entry, but `overrides.by_price_band`, `by_strategy`
+  and `by_symbol` are all `{}` (SYS L697, L701, L706), so `resolve_slippage_fraction` returns the global value whatever
+  the label. A non-empty `by_price_band` in production would make the label decide the entry-slippage tolerance;
+  production values are UNKNOWN / NOT ESTABLISHED. The roll-up's own `price_band` (P6-S031) is computed from
+  `entry_target_price`, while OP's input is the signal trigger price when positive (L986-988), so the two labels for
+  one trade can differ.
+
+### 5.3 Other readers, and the records that influence no decision
+- P6-S086 [FACT] Search (git grep, non-test files, D-07 exclusions): no module other than main.py (construction, the
+  dispatcher, the SP argument) and OP L247 imports from `orders.slippage_recorder` or `orders.shadow_tracker`; none of
+  SR's other functions (`adverse_entry_slip`, `adverse_sl_slip`, `favorable_tgt_slip`, `calc_rr_damage_pct`,
+  `build_trade_slippage_row`) and none of ST's methods other than `is_tracking`, `on_tick` and `set_instrument_cache` is
+  called outside its file (the names appear elsewhere only in comments or docstrings: PATHS.md L600,
+  ops_dashboard/backend/services/slippage_analytics.py L45, reports/daily_trade_review.py L1755,
+  ops_dashboard/backend/readers/db_reader.py L1763, orders/price_math.py L7). No attribute of the tracker
+  (`_active_innings`, `_last_price`, `_eod_fired`) is read outside ST (git grep).
+- P6-S087 [FACT] The tables written by this code are read in non-test code only by reporting and dashboard modules:
+  `order_execution_log` by ops/control_tower/freshness.py L100-103 and ops_dashboard/backend/readers/db_reader.py
+  (L1497, L2256, L2441, L3053, L3599, L3643); `trade_slippage_log` by ops_dashboard/backend/readers/db_reader.py
+  (L1482, L1729, L1791) and reports/daily_trade_review.py (L379, L1442, L1797, L1863-1868); `innings` by
+  reports/daily_report.py L127 (through `get_innings_for_date`) and ops_dashboard/backend/readers/db_reader.py
+  (L956, L1541), and listed by scripts/backup_restore_drill.py L58; `market_execution_context` by no code at all
+  besides its DDL, the store's insert and the recorder. No module under orders/, signals/, capital/, broker/, core/ or
+  risk/ reads any of the four tables (same search).
+- P6-S088 [INTERPRETATION] (G26) The four records this code writes, `order_execution_log`,
+  `market_execution_context`, `trade_slippage_log` and `innings`, influence no trading decision: their only readers
+  are reports, dashboards and a freshness check (P6-S087). The two influences on decisions are not records: the
+  tracker's in-memory `_active_innings` through `is_tracking` (P6-S081 to P6-S083; inert at the committed `enabled:
+  false`) and the pure function `get_price_band` at OP (P6-S084, P6-S085; inert at the committed empty override maps).
+  The recorder's role in the A11 lifecycle is a raw-data layer written after fills and closes (sections 2 and 4); the
+  tracker's is a post-close simulation, disabled as committed (P6-S013).
 
 ## 6. Writes and status setters, predicates and sources of written figures (G28 input; A4 input)
 STATUS: IN PROGRESS

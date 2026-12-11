@@ -10,7 +10,7 @@
 
 ## A. Verdict table
 
-STATUS: IN PROGRESS (continues at P6-S126)
+STATUS: DONE (P6-S001 to P6-S143)
 
 Every statement was opened at the cited lines of the legacy clone (commit 970aabf3). "Reference only" in a
 CORRECTED note means the fact stands and only a line reference is wrong. Leads (P1 to P4 drafts and checks) were not
@@ -143,6 +143,24 @@ needed to establish any verdict; every fact below is from the code.
 | P6-S123 | CORRECTED | Reference only: the EOD publisher's `except Exception: log_exception(...)` is orders/eod_squareoff.py L526-527 (not L525-526). The rest stands: ST L280-283, L304, L315-316, L405, L481-513, L387-394, L743-747, L429, L543-553, L561-579, L605, L235-249, L611-615, L608; OP L2481-2486; orders/order_reconciler.py L1416-1421; orders/cnc_gtt_monitor.py L602-603; data/live_feed.py L602-618; core/events.py L321-345. |
 | P6-S124 | CONFIRMED | INTERPRETATION; main.py L2965-2969 (no try); data/live_feed.py L602-618 (the feed's loop then goes on to its next callback). |
 | P6-S125 | CONFIRMED | SR L136-139, L177-180, L229-242; grep of SR for `tick`: no match. |
+| P6-S126 | CONFIRMED | grep of ST for `round(` and `tick_size`: no match; ST L482, L678-683, L803-810, L530-531, L583-585, L717, L721, L725; comparisons at L790-799 (L784-786 is the docstring). |
+| P6-S127 | CONFIRMED | SR L123-126, L139, L141, L203-217, L204, L210-211, L238, L64-73, L40-41, L227, L90-91. |
+| P6-S128 | CONFIRMED | ST L788-799, L805-809, L671-683, L864-881, L363, L551, L248-249, L789, L795; data/live_feed.py L577-586. ("Not a number" holds for NaN; a non-numeric string would raise at L248-249, which P6-S123 (3) already lists as uncaught.) |
+| P6-S129 | CONFIRMED | INTERPRETATION (Python and SQLite semantics); ST L253, L448; SR L139. |
+| P6-S130 | CONFIRMED | scripts/reconstruct_excursions.py is 538 lines; `SELECT {cols} FROM trades WHERE status IN ('CLOSED','CLOSED_MANUAL') ...` at L244-252; `candles` reads L105, L128, L323; header L11; grep of the file for the four table names and `slippage`: no match; OP L2396-2402. |
+| P6-S131 | CONFIRMED | ops/control_tower/freshness.py L99-103; db_reader lines as listed; reports/daily_report.py L127; reports/daily_trade_review.py L379, L1442, L1797, L1863-1868; scripts/backup_restore_drill.py L58; orders/order_reconciler.py L2385-2388 (docstring). The plan's B3 names "ops_dashboard readers (A15)" (plan L56-60); the L1-018 and L1-019 owner texts name A15 as stated (ledger Revision 3). |
+| P6-S132 | CONFIRMED | ST L52, L138, L481; grep of SR for `effect`: no match; config/expected_managers.yaml L205-211. |
+| P6-S133 | CONFIRMED | INTERPRETATION; rests on P6-S087, P6-S088, P6-S130, P6-S131. |
+| P6-S134 | CONFIRMED | SR L157-174 (only `get_quote_raw` call, L159; grep of SR); broker/zerodha_adapter.py L1818, L1821-1825, L2035-2077, L2053 (`_CATEGORY_MAP.get(operation, "order")` with operation "get_quote_raw"), L2054 (`_compute_429_backoff_delay` also increments the "order" attempt counter, L2010-2028), L2056 (`penalize`), L2071-2077; `_CATEGORY_MAP` L254-269 has no "get_quote_raw" key. Writer's open point 1: see section D. |
+| P6-S135 | CONFIRMED | INTERPRETATION; broker/zerodha_adapter.py L255-258, L268; grep of SR: no counter or delay. |
+| P6-S136 | CONFIRMED | core/state_store.py L2872-2887, L2889-2904, L2906-2942, L2912-2913; git grep (tests excluded, docs included): only call reports/daily_report.py L127; ST L30-31; docs/report_data_contract.md L421; docs/phase_c_cutover_runbook.md L142; also older specs under docs/web_claude/ name the methods (no caller). |
+| P6-S137 | CONFIRMED | UNKNOWN / NOT ESTABLISHED is the right label for every item (a) to (m); references checked. Item (m)'s second half is narrowed by the correction to P6-S102 (a raise before step 6 on the no-row route ends the start-up). |
+| P6-S138 | CONFIRMED | Index only; each AP-01 to AP-16 points to the statements named and cites the right lines. Apply the corrections of P6-S048, P6-S053, P6-S093 (AP-04: condition (a) fails as well as (c)) and P6-S051 (AP-11's "always 0.0" rests on A05 LF-12, INTERPRETATION) when the points are used. |
+| P6-S139 | CORRECTED | Index; AP-17 to AP-27, AP-29 and AP-30 restate their statements correctly. AP-28 does not: "events queued in the recorder's executors are lost at a stop" drops P6-S103's qualification; P6-S103 says they are lost unless the interpreter's exit handling runs them (Python's executor exit hook drains and joins the workers at a normal interpreter exit; INTERPRETATION). AP-28 should read "may be lost at a stop (P6-S103)". AP-27 rests on P6-S122 as corrected. |
+| P6-S140 | CONFIRMED | Pointers checked; get_quote_raw's other callers are capital/kill_switch.py L1355 and OP L4051, L4078 (git grep). Minor: the EOD publish is orders/eod_squareoff.py L513-527 (see P6-S078). |
+| P6-S141 | CONFIRMED | Leads read only where cited: P1-S157 (CONFIRMED in P1/A11_P1_CHECK.md L184), P2-S143 (CONFIRMED, P2 check L161), P4-S076, P4-S096, P4-S097, P4-S114 (CONFIRMED) and P4-S159 (CORRECTED on an unrelated line; its shadow_tracker.py L56 fact holds); every fact P6 relies on was re-proved from the code above. |
+| P6-S142 | CONFIRMED | OPEN QUESTION (scope question; not answered here, as the checker brief says). Cited facts checked: reports/daily_report.py L127; reports/daily_trade_review.py L379, L1442, L1797, L1863-1868; scripts/backup_restore_drill.py L58; the four input files and BRIEF_P6 name no owner for reports/ or that script (grep). |
+| P6-S143 | CONFIRMED | No potentially material omitted path found by this check either; the MISSED items of section B lie inside the plan's files. |
 
 ## B. MISSED items
 

@@ -505,7 +505,7 @@ STATUS: DONE (P7-S054 to P7-S063)
   | 6 | gtt_state status | CG at placement (CG L203-217); CGM from the broker list (CGM L555, L605, L631); A19 script L345 (scripts/t2_cnc_gtt_realtest.py, on its own database per its text L487) | none (map: P5-S090) | FACT |
   | 7 | OP fill map vs orders table | puts and pops in memory (P7-S019); rows in SQLite; rebuilt from rows at start (FH-37, cited only); read by A12's G5b fallback (ORC L3447-3464) | the lock for memory only | FACT |
   | 8 | Capital release for one trade | OP (OP L2449-2458, intent from the protocol, OP L2328-2338); CGM (CGM L582-588, intent DELIVERY); A12 CHECK1 (ORC L1366) | the close CAS decides which runs (P7-S022) | FACT; the ledger is A09's |
-  | 9 | Protective SL price | first placement and exit retry from the fill-map entry (OP L2875, L3580); TGT retry and G5b from `trades.sl_initial` (OP L2706; ORC L3186); CGM recreate from `gtt_state.sl_trigger` (CGM L635) | none needed while no trail runs | FACT; INTERPRETATION: on the committed wiring nothing moves a stop (STM holds no new trade, BEM not built, P7-S006), so these sources agree unless an earlier configuration's rows differ |
+  | 9 | Protective SL price | first placement and exit retry from the fill-map entry (OP L2875, L3580); TGT retry and G5b from `trades.sl_initial` (OP L2707; ORC L3186); CGM recreate from `gtt_state.sl_trigger` (CGM L635) | none needed while no trail runs | FACT; INTERPRETATION: on the committed wiring nothing moves a stop (STM holds no new trade, BEM not built, P7-S006), so these sources agree unless an earlier configuration's rows differ |
 
 - P7-S056 INTERPRETATION (a DELIVERY trade closed by an OP exit leg). A DELIVERY trade reaches OP's exit-fill handler
   only through a leg in the fill map: the emergency exit's EOD leg (put at OP L3976-3984 with the entry's
@@ -822,7 +822,7 @@ STATUS: DONE (P7-S090 to P7-S096)
   | 2 | Exit-fill handler, guarded steps: cost (OP L2346-2360), `close_trade` (OP L2369-2392), OCO sibling cancel (OP L2433-2444), `release_used` (OP L2448-2468), PositionClosed (OP L2472-2486), STM and BEM unregister (OP L2508-2526) | the step's own try | OP itself (order-monitor): each step logs and continues, except `close_trade`: a ValueError returns at OP L2385 ("order_placer.exit_fill_already_closed"), any other exception returns at OP L2392 ("order_placer.close_trade_failed", CRITICAL) | cost failure: charges 0.0 (OP L2360); close failure: no sibling cancel, release or PositionClosed, and the fill-map entry is gone; release failure: capital stays used (the comment at OP L2468 names the reconciler's capital-drift check as the backstop) | FACT |
   | 3 | OrderStatusChanged subscribers: OM `_on_order_status_changed` (OM L148-171), OP `_on_order_status_changed` (OP L1914-2088, A10's) (reached on every MON transition) | OM catches its own (OM L154-171); an OP raise goes through EV (L338-345) | MON `_safe_transition`'s except, "order_monitor.status_changed_publish_failed", ERROR (MON L1343-1349) (order-monitor; main during `cancel_all_entry_orders` at shutdown, MON L553-584) | OM: that event's orders-row status write; OP, for an exit leg: only the pop and log at OP L1944-1959 | FACT (map: P1-M02) |
   | 4 | First protective placement: anything FEE, LIM or CG raises (reached for every entry fill) | `_place_limit_triple_exits`' `except Exception` (OP L2909) | OP itself: an LTP-validation error goes to the exit-retry queue (OP L2911-2919); every other exception logs CRITICAL, runs the emergency exit and fires the hard kill (OP L2921-2945); nothing is re-raised (order-monitor; main for route (c) at shutdown) | the protective legs; the emergency exit and the kill (A13's kill switch) replace them | FACT |
-  | 5 | Emergency exit's price step: `marketable_limit_price` (OP L3904) lies before the exit's two tries (place OP L3926-3947; insert OP L3963-3996) (reached only through row 4 and the exit retry's failure branches, OP L3622, L3643) | leaves `_emergency_market_exit`; from row 4 it leaves the except block, so the hard kill at OP L2944 is not fired; from the exit retry it reaches row 6's handler | for row 4: the handler of the event that called the placement: MON L623-630 for OrderFilled and OrderPartiallyTerminated (MON L999-1012, L1037-1051), MON L1343-1349 for OrderStatusChanged (order-monitor; main at shutdown) | the emergency exit and the hard kill for that trade | FACT for the structure; INTERPRETATION for what can raise there (P7-S10x of section 11) |
+  | 5 | Emergency exit's price step: `marketable_limit_price` (OP L3904) lies before the exit's two tries (place OP L3926-3947; insert OP L3963-3996) (reached only through row 4 and the exit retry's failure branches, OP L3622, L3643) | leaves `_emergency_market_exit`; from row 4 it leaves the except block, so the hard kill at OP L2944 is not fired; from the exit retry it reaches row 6's handler | for row 4: the handler of the event that called the placement: MON L623-630 for OrderFilled and OrderPartiallyTerminated (MON L999-1012, L1037-1051), MON L1343-1349 for OrderStatusChanged (order-monitor; main at shutdown) | the emergency exit and the hard kill for that trade | FACT for the structure; INTERPRETATION for what can raise there (P7-S101 row 3) |
   | 6 | Exit retry: the store reads at OP L3523 and L3536 and the TGT-only call at OP L3541 lie outside a try (its placement is inside one, OP L3574-3586) (reached after an LTP-validation error) | `_retry_limit_triple_exits` called from `_on_ltp_tick_for_retry` (OP L3488-3489), a feed callback (OP L3408) | LF's per-callback except, CRITICAL (LF L605-618) (live-feed-consumer) | the entry being retried and every later entry collected in the same batch: each was deleted from the queue at OP L3485 before the loop at OP L3488-3489 | FACT (map: P2-M01) |
   | 7 | CGM payload-shape reads: `cond.get` and `len(...)` at CGM L262-265 (before the try at CGM L267-275; called at CGM L193), `(bg.get("condition") or {}).get` at CGM L738, `int(qty)` at CGM L457; `_handle_row` per row with no per-row try (CGM L144-147) (reached: CGM wired) | `adopt_orphan_gtts`, `reconcile` | ORC's excepts at L705-707 (prepass inside `reconcile_once`), L686-689 (in-hours) and L436-439 (start), each ERROR (order_reconciler_poll; main at start-up, main.py L3880 and L3961) | the rest of that pass: the later broker GTTs or gtt_state rows and the orphan sweep (CGM L150) | FACT (map: P5-M03); INTERPRETATION that the next pass repeats the work |
   | 8 | TRM cycle: the casts and `_is_due` (TRM L304-306) and `_apply_outcome` (TRM L322) lie outside the per-trade try (TRM L309-320), which turns a placer raise into "failed" (reached) | `run_once` | `_loop`'s except: `_record_cycle_failure` logs ERROR and, past the threshold, a throttled CRITICAL alert (TRM L129-138, L164-181) (tgt-retry-manager) | the later candidates of that cycle, until the next interval (TRM L138) | FACT |
@@ -865,13 +865,101 @@ STATUS: DONE (P7-S090 to P7-S096)
   and continues, CGM L194-200); (b) holds by Python semantics (a truthy non-dict `condition` raises AttributeError at
   CGM L262, before the try at L267); (c) holds for a malformed payload, which that step exists to reject; (d) is not
   established, because the reconciler's stated intent for a prepass failure ("a prepass failure must not stop the
-  reconcile's own safety checks", ORC L691-707) is what happens. Row 5 is section 11's (P7-S10x). No statement in this
+  reconcile's own safety checks", ORC L691-707) is what happens. Row 5 is tested in P7-S103. No statement in this
   section is labelled KNOWN DEFECT (provisional).
 - P7-S096 UNKNOWN / NOT ESTABLISHED. Whether any of rows 1 to 9 raised in production, whether a broker GTT payload
   ever had a non-dict `condition`, and whether log files were watched.
 
 ## 11. Precision, tick sources, quote keys and invalid or non-finite values (C11), with L1-054, L1-067 and L1-085
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S097 to P7-S105)
+
+The instrument cache (core/instrument_cache.py, A05's, master index L93) is loaded once (main.py L2441) and the same
+object is given to the adapter (main.py L2522), STM (main.py L2989) and OP (main.py L3088); its `tick_size` returns the
+stored value or raises InstrumentNotFoundError (core/instrument_cache.py L278-285). PM is A09's (index L129); the
+adapter and broker/slippage_engine.py are A04's (index L84).
+
+### 11.1 Tick sources and fallbacks (L1-054)
+- P7-S097 TABLE (every tick function on an A11 path; NaN and +inf columns are INTERPRETATION, Python float semantics).
+
+  | # | Function (reached?) | Source | Fallback and when | NaN tick | +inf tick | Label |
+  |---|---|---|---|---|---|---|
+  | 1 | OP `_tick_for` (OP L4026-4034), used by the emergency exit (OP L3902) (reached) | OP's cache, `tick_size` (OP L4031) | DEFAULT_TICK (PM L27) when no cache, on any exception, or unless `tick and tick > 0` (OP L4028-4034); no log | DEFAULT_TICK | kept | FACT; NaN and inf columns INTERPRETATION |
+  | 2 | CG `_safe_tick` (CG L229-234) (reached for DELIVERY) | `tick_fn` = ZA `_resolve_tick` (main.py L3034; ZA L1383-1407): the cache value, else DEFAULT_TICK when no cache, on an exception, or when the value is None or `<= 0`, with one WARN per symbol (ZA L1397-1406) | CG: DEFAULT_TICK unless `float(t) > 0`, and on any exception (CG L231-234); default `tick_fn` returns DEFAULT_TICK (CG L79) | ZA keeps it, CG turns it into DEFAULT_TICK | kept | FACT; NaN and inf columns INTERPRETATION (map: P5-S017 as corrected) |
+  | 3 | STM `_round_sl_to_tick` (STM L727-765) (reached only for recovered rows) | STM's cache (STM L737-739) | the literal 0.05 with a WARNING each time (STM L746-751) when no cache, on an exception, or when `tick_size <= 0` (STM L740) | kept | kept | FACT; NaN and inf columns INTERPRETATION (map: P3-S041, P3-S042) |
+  | 4 | BEM `_tick_for` (BEM L104-112) (not constructed) | BEM's cache | DEFAULT_TICK as row 1 (BEM L106-112) | DEFAULT_TICK | kept | FACT (map: P3-S108) |
+  | 5 | SBM `_tick_for` (SBM L72-80) (not constructed) | SBM's cache | DEFAULT_TICK as row 1 (SBM L74-80) | DEFAULT_TICK | kept | FACT (map: P3-S108) |
+  | 6 | SEM `_tick_for` (SEM L647-656) (dormant; given the cache at main.py L3824 when built) | SEM's cache | DEFAULT_TICK as row 1 (SEM L650-656) | DEFAULT_TICK | kept | FACT (map: P4-S045) |
+  | 7 | TRM, SR, ST, CGM | none of their own (git grep (D-07) of `tick_size`, `DEFAULT_TICK`, `_tick_for`, `round_to_tick` and `0.05` in the four files: no match); CGM re-places a GTT through CG (CGM L633), so row 2 applies; the TGT retry's prices go through FEE and LIM (A10's) | - | - | - | FACT |
+
+- P7-S098 FACT (rounding helpers and precision; M2 A09 PD-03). A11 files round prices with PM's `round_to_tick` (PM L30-57:
+  `Decimal(str(price))` divided by `Decimal(str(tick))`, quantized with ROUND_CEILING, ROUND_FLOOR or ROUND_HALF_UP and
+  returned as a float; a tick `<= 0` falls back to `round(price, 2)`, PM L46-47) at BEM L280, SEM L529 and CG L115-116,
+  and through PM's `calc_sl_limit_price` (BEM L281-283, SEM L565-567), `calc_gtt_limit_price` (CG L117-118) and
+  `marketable_limit_price` (SBM L214-216, SEM L438). These are the round_to_tick callers in the three A11 files named by
+  A09 PD-03 (git grep (D-07) of `round_to_tick`, `calc_sl_limit_price`, `calc_gtt_limit_price` and
+  `marketable_limit_price` in the nine A11 files: BEM, SEM and CG call `round_to_tick` directly; SBM only
+  `marketable_limit_price`). STM instead imports A04's `_round_down_to_tick` and `_round_up_to_tick` under their
+  underscore names (STM L57; broker/slippage_engine.py L147-172), the same Decimal method with ROUND_FLOOR and
+  ROUND_CEILING but no fallback for a tick `<= 0`. OP's emergency exit uses PM's `marketable_limit_price` (OP L3904).
+  INTERPRETATION: for a finite positive tick both implementations give the same result for the same mode; each returns
+  a binary float, so the value sent is the nearest float to the tick multiple (Python semantics).
+- P7-S099 INTERPRETATION (L1-054 answer: where the sources differ). For a finite positive cache tick every A11 function
+  returns the same tick. They differ for a symbol the cache does not hold (all fall back to 0.05; ZA warns once per
+  symbol, STM warns each time, OP, BEM, SBM, SEM and CG do not log), for a NaN tick (STM and ZA keep it; OP, BEM, SBM,
+  SEM and CG fall back) and for +inf (all keep it, and the Decimal rounding of P7-S098 then raises InvalidOperation:
+  zero times infinity). Whether the cache can hold a NaN or infinite tick is A05's IN-03 (L1-062, not an A11 item):
+  UNKNOWN / NOT ESTABLISHED here.
+
+### 11.2 Quote keys and tick literals (L1-067)
+- P7-S100 FACT (L1-067 answer). Search: `git grep` (D-07) of `NSE:`, `"NSE"` and `'NSE'` in the nine A11 files and OP.
+  In the nine A11 files the only built key is SR's `f"NSE:{symbol}"`, used for the request and the lookup on one line
+  (SR L159). On the A11 path in OP (A10's file, index L138) the emergency exit's `_fetch_ltp` builds it twice (OP L4051
+  request, L4054 lookup); OP L4078 and L4081 are `_check_liquidity`, an entry-side check (A10's). Every other A11 quote
+  read passes the bare symbol to the adapter, which builds the key itself (A04's): CG L240 (`quote_fn` =
+  `broker_adapter.get_quote`, main.py L3033), CGM L705, STM L855 (main.py L2978) and SEM L638. No A11 code normalises a
+  symbol before building a key. Tick literals: STM L747 is the only `0.05` used as a tick in the nine files (the other
+  matches, STM L734 and L745, are a docstring and a comment); BEM, SBM, SEM and CG import DEFAULT_TICK from PM (BEM L39,
+  SBM L33, SEM L61, CG L28), and OP uses it in `_tick_for` (OP L4029-4034).
+
+### 11.3 Non-finite prices on the A11 exit paths (L1-085)
+- P7-S101 TABLE (how each A11 exit path treats a NaN or +inf price from a helper or a quote; outcome columns are
+  INTERPRETATION, Python float and Decimal semantics; search: `git grep` (D-07) of `isfinite`, `isnan`, `isinf` and
+  `math.` in the nine A11 files, OP, FEE, LIM and PM finds none; STM imports `math` at STM L50 and uses no `math.`
+  name).
+
+  | # | Path (reached?) | Where the price comes from and its test | NaN | +inf | Label |
+  |---|---|---|---|---|---|
+  | 1 | First protective placement, LIMIT_TRIPLE (reached) | SL and TGT from the fill entry (A10's; derived by A09, PD-14); LIM computes the SL limit with PM's `calc_sl_limit_price` (LIM L375-377), which tests only `trigger_price <= 0` and `offset_pct < 0` (PM L201-206) | passes PM's tests; `round_to_tick` returns NaN (PM L46-57); what the adapter does with it is A04's | `round_to_tick` raises InvalidOperation; caught at OP L2909 and, not being an LTP-validation error, routed to the emergency exit and the hard kill (P7-S091 row 4) | FACT for the tests; INTERPRETATION for the outcomes |
+  | 2 | GTT placement, CG `place_for_fill` (reached for DELIVERY) | SL and TGT rounded at CG L115-118; LTP from `_fresh_ltp`, kept only if `ltp and float(ltp) > 0` (CG L243), else BrokerError (CG L247); straddle and distance tests (CG L250-261) | a NaN price fails the straddle test (CG L253) and a NaN LTP fails CG L243: BrokerError either way | an infinite price raises InvalidOperation at CG L115 or L116; an infinite LTP passes CG L243 and fails the straddle test (CG L253) | FACT for the tests; INTERPRETATION for the outcomes (map: P5-S112, P5-S027 as corrected). Each raise reaches OP L2909; none matches the LTP-validation keywords (OP L3353-3357), so row 4 of P7-S091 applies |
+  | 3 | Emergency exit (reached) | LTP from `_fetch_ltp`, kept only if `float(last_price) > 0` (OP L4057-4058); then `if ltp and ltp > 0` (OP L3903) | `_fetch_ltp` returns None: a MARKET order at price 0.0 (OP L3908-3910) | passes both tests; `marketable_limit_price` (OP L3904-3906) raises InvalidOperation in `round_to_tick`, outside the exit's tries (P7-S091 row 5): no emergency order, and on the first-placement route no hard kill | FACT for the tests; INTERPRETATION for the outcomes (map: P2-S199, P2-S200, P2-S146 as confirmed) |
+  | 4 | Exit fill, OP `_handle_exit_fill` (reached) | `avg_fill_price` from the monitor, which substitutes the expected price unless `avg_price > 0` (MON L990, A04's); OP casts it (OP L2340) and tests nothing | replaced by the expected price at MON L990 | kept: gross P&L infinite (OP L2363-2366), passed to `close_trade`, the cost calculator and `release_used` (A10's, A04's and A09's) | FACT for the tests; INTERPRETATION for the outcomes |
+  | 5 | TGT retry, OP `retry_tgt_for_trade` (reached) | stored entry price and `sl_initial` (OP L2706-2707), used only if both `> 0` (OP L2714); `calc_tgt_price` has no test (PM L100-116); `tgt_price <= 0` gives "skipped_unplaceable" (OP L2733-2734) | a stored NaN is not usable (SQLite stores a NaN REAL as NULL, which `or 0.0` turns into 0.0): no TGT price from it | an infinite stored price passes and gives an infinite TGT sent to FEE's TGT-only placement (OP L2736-2740; A10's); a raise there is caught by TRM's per-trade try (TRM L309-320) or reaches LF from the exit retry (P7-S091 row 6) | FACT for the tests; INTERPRETATION for SQLite and the outcomes |
+  | 6 | GTT exit, CGM `_resolve_exit_price` (reached for DELIVERY) | broker trade price and LTP kept only if `> 0` (CGM L699-700, L708); else the entry price with no test (CGM L712) | skipped; falls to the next source | kept and used as the exit price for the P&L and PositionClosed (CGM L597-601) | FACT for the tests; INTERPRETATION for the outcomes |
+  | 7 | GTT adoption, CGM `_reconstruct_from_broker_gtt` (reached) | `float()` of each broker trigger and leg price (CGM L268-271); no finite test | accepted; the sort by trigger (CGM L268) then has no defined order | accepted into the adopted gtt_state row | FACT for the code; INTERPRETATION for the outcomes |
+  | 8 | SR records (reached) | event values and quote depth; only `bid > 0` is tested (SR L168) | stored as received (SQLite NULL for NaN) | stored as received | INTERPRETATION (map: P6-S129) |
+  | 9 | STM, BEM, SBM, SEM (dormant or recovered rows only) | candle, LTP and stored values | no action or a raise inside the manager's handler | a raise in Decimal rounding | INTERPRETATION (map: P3-S035, P3-S042, P3-S108, P4-S181 as corrected) |
+
+- P7-S102 INTERPRETATION (L1-085 answer). No A11 exit path tests for a non-finite value (search in P7-S101). The `> 0`
+  tests (OP L3903, L4058; CG L243; CGM L699-700, L708; MON L990) drop a NaN but keep +inf; the `<= 0` tests (PM L46,
+  L201, L244; STM L740) keep both. So a NaN mostly becomes "no price" (a MARKET exit, a BrokerError, a skipped source),
+  while +inf either raises InvalidOperation in Decimal rounding, which OP's first-placement handler turns into the
+  emergency route (rows 1 and 2) and which escapes the emergency exit itself (row 3), or flows into P&L, capital and
+  records (rows 4 to 8). Whether any broker quote, fill or A09 helper produced a non-finite value is A04's and A09's
+  (L1-085 is A09's PD-14).
+
+### 11.4 Tests and limits
+- P7-S103 FACT (KNOWN DEFECT test for section 11 and P7-S091 row 5). Row 3 of P7-S101: (a) holds (the `> 0` tests at
+  OP L4058 and L3903 decide between LIMIT and MARKET); (b) holds by Decimal semantics for +inf; (c) fails: the tests
+  exist to reject non-positive prices, and no validation step on the path exists to reject an infinite quote, which
+  the A01 rule excludes (an input that no validation exists for). Rows 1, 2, 4 and 5 fail (c) the same way; rows 6 to
+  8 fail (a) for a non-finite value (no mechanism); row 9 also fails (c) as unreached (P7-S007). No statement in this
+  section is labelled KNOWN DEFECT (provisional).
+- P7-S104 UNKNOWN / NOT ESTABLISHED. Whether the cache held a NaN, infinite or unknown-symbol tick for any traded
+  symbol, whether any quote, fill or stored price was non-finite, and the adapter's handling of a NaN price (A04's).
+- P7-S105 FACT (precision of stored values, for the AUDIT). The A11 paths store prices as Python floats (for example the
+  GTT triggers and limits, CG L145-149; the exit price and P&L, OP L2369-2378), so a stored price is the float nearest
+  to the rounded Decimal (P7-S098); no A11 path stores a Decimal or a string price (search: `git grep` (D-07) of
+  `Decimal` in the nine A11 files finds none; the Decimal work is in PM and broker/slippage_engine.py).
 
 ## 12. The boundary map (H33)
 STATUS: IN PROGRESS

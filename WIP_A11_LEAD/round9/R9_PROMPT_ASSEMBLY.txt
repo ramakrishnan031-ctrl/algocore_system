@@ -9,7 +9,7 @@ FIRST ACTIONS, in this order:
    file below and append one line per file at the end of /home/user/a11_fieldwork/ASSEMBLY/A11_ASSEMBLY_START_LOG.md:
    "<IST time> assembler start: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)".
    Paths are relative to /home/user/a11_fieldwork/. Expected values:
-   briefs/BRIEF_ASSEMBLY.md 01163114b0100317601e0e7cf352085514acc59c342893e5f0d1078f6e6e12f4
+   briefs/BRIEF_ASSEMBLY.md 314cca43aff9f9c9dbc64162165235650923efe8c6b3b32e9eaa683521ac38b7
    briefs/BRIEF_COMMON.md ea7f30e1cc912c03513ac2a5c04a68bbcd0f6b5e797146c92a0440eeb5e02f04
    P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b
    P1/A11_P1_CHECK.md 77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822

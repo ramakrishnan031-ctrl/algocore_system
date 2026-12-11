@@ -211,13 +211,40 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S193 | CONFIRMED | Scope question: not answered. Cited facts hold: MON L785-790 (unknown_status WARNING, no transition), L828-829, L943-944, L1085-1086 (exit-leg exemptions). |
 
 ## B. MISSED items
-STATUS: IN PROGRESS
+STATUS: DONE (3 items)
+- P4-M01 [INTERPRETATION] (adds to P4-S080 and AP-19) When the OrderFilled dispatch for an exit leg raises (the get_trade case of P4-S080), the monitor's `untrack` at MON L1020 is skipped, and no other in-process path untracks a COMPLETE exit leg: the force-close and shutdown cancels skip exit legs (MON L827-828, L550-551), and on every later poll `_handle_complete` returns at MON L992-994 after `_safe_transition` refuses COMPLETE -> COMPLETE with a DEBUG line only (MON L1252-1262). So the leg stays in `_watched` and costs one `get_order_history` broker call per poll cycle until a restart, with no WARNING after the first cycle's "order_monitor.process_order_failed" (MON L623-630). The draft says the close is not retried but not that the leg stays watched.
+- P4-M02 [FACT] (intent source for P4-S039, P4-S145, AP-04 and the KNOWN DEFECT test (d) there) The kill switch's `_cancel_trade_resting_exits`, which SEM's comment says it mirrors (SEM L367), writes CANCELLED only `WHERE order_id = ? AND status NOT IN (<terminal set>)` and logs INFO when the write is a no-op, with a comment ("M-C8") that names the overwrite of a filled exit as the outcome to avoid (capital/kill_switch.py L1602-1603, L1642-1659). SEM's UPDATE has no such predicate (SEM L396-402). Like SEM, the kill switch does not read the cancel's result (KS L1634-1640); only the status guard differs. The draft cites KS L1651 only in a grep list (draft L466) and does not record this contrast.
+- P4-M03 [FACT] (adds to P4-S077) The list of `_fill_map` writers omits OP.place's SL and TGT blocks, OP L1630 (leg SL, not for CO_PLUS_TGT, L1624-1628) and OP L1655 (leg TGT, L1653), inside `place` (OP L871). Ledger Revision 2 cites them under FH-38 (OP:1623-1650, OP:1652-1675, "run only when the protocol returns their ids, and both protocols return them empty at the baseline"); that last point is the ledger's lead and was not proved in this check. No answer in the draft relies on them (P4-S190), so the omission is a completeness point only.
 
 ## C. Inherited items and M1 records check
-STATUS: IN PROGRESS
+STATUS: DONE (no discrepancy)
+- Primary items (27; draft 12.1): L1-007, L1-008, L1-011, L1-014, L1-028, L1-029, L1-033, L1-043, L1-045, L1-049, L1-061, L1-071 to L1-081, L1-086, L2-04 to L2-07. Added side (5; draft 12.2): L1-048, L1-052, L1-059, L1-089, L1-092. Each title, original owner text, classification, status and treatment in the draft matches ledger Revision 2 exactly (compared line by line), and the set matches BRIEF_P4's allocation (L64-73), including the part tags of the shared items ([P4, P2] on L1-011 and L1-045, [P4, P7] on L1-028).
+- M1 records (13; draft 12.3 and 12.4): P4 first R-10, R-16, R-23, R-45, R-46, R-47, R-48, R-51; added side R-07, R-09, R-15, R-41, R-43. Header lines, summaries and owner text match ledger Revision 2 exactly. R-07 and R-16 stay UNKNOWN (P4-S060, P4-S135, P4-S185 (d) and (k)); the A11-side facts recorded for each record were checked under the statements the draft names (P4-S183 and P4-S184 confirmed here).
+- FH items: FH-02 (P4-S078, P4-S079) and FH-03 (P4-S081 to P4-S084; the draft uses the ledger's corrected ranges OP:1817-1830 and OP:1948-1959, docstring OP:1931-1933) confirmed. FH-04 was checked as study statements (D-52 D1 governs despite the ledger's "P4 (cited)", BRIEF_P4 L30-31): P4-S085 to P4-S088 confirmed against OM L148-171 and L741-752 and MON L895-908, L989-994. FH-37 is cited with one fact proved (OP L773-839; P4-S173 confirmed); FH-36 and FH-38 are not relied on (see P4-M03 for an omitted FH-38 site).
+- M2 pointers A05 HA-03 (P4-S183) and A08 FC-16 are present (draft 12.5).
+- Discrepancies with ledger Revision 2: none found.
 
 ## D. Writer's open points
-STATUS: IN PROGRESS
+STATUS: DONE (all 9 confirmed; point 6 with a line correction)
+1. P4-S050/P4-S051, AP-10 (flatten not in the fill map): CONFIRMED. SEM never writes `_fill_map` (no reference in SEM); `_on_order_filled` returns when the internal id has no entry (OP L1776-1780); the only other OrderFilled subscriber is slippage_recorder.py L113 (async, log rows only). The EOD square-off likewise does not write the map (OP L403-404). The comment at SEM L460-461 is not borne out. The KNOWN DEFECT test for P4-S051: (a), (b), (d) hold; (c) fails, as structure_exit_enabled is false as committed (SYS L634; main.py L3807), so the label stays as the draft gives it.
+2. P4-S080, AP-19 (get_trade exception): CONFIRMED. OP L2314 is the only store call outside a try in `_handle_exit_fill`; EventBus collects and raises EventDispatchError (EV L325-345); MON L999-1012 is not in a try, so L1014-1020 is skipped and MON L623-630 logs it; the next poll's COMPLETE -> COMPLETE returns False (MON L1252-1262) and `_handle_complete` returns at L993-994. Addition: the leg then stays watched and polled each cycle (P4-M01).
+3. P4-S059/P4-S070/P4-S071, AP-12 (trail compares the stored stop): CONFIRMED. SEM L531-543 compare with the row read by `_get_sl_leg`; none of the non-test `UPDATE orders` sites sets trigger_price or price, and the trail writes nothing; a later zone whose candidate stop lies between the stored and the broker stop passes the tighten test against the stored stop and lowers the broker stop. Not a KNOWN DEFECT: (c) fails (switch false as committed).
+4. P4-S052, AP-09 (track before insert): CONFIRMED. `track` at SEM L462-477 precedes the INSERT at L479-501; OM's UPDATE ... WHERE order_id = ? (OM L741-752) matches no row and does nothing if the status event arrives first, and the later INSERT writes 'OPEN', which rehydration would read (SS L1057-1077). Timing UNKNOWN, as P4-S185 (c) says.
+5. P4-S064/P4-S065, AP-14 (limit 0.0): CONFIRMED. For a SELL stop at trigger 0.05 with offset 0.005 and tick 0.05, 0.05 x 0.995 = 0.04975 rounds down to 0.0 (PM L208-210); SEM L565-571 does not check it; ZA snaps price only when price > 0 (ZA L1111-1112), so 0.0 is sent. The broker's answer is UNKNOWN (P4-S185 (e)).
+6. P4-S159, L1-008 (unused import): CONFIRMED with a line correction: `truncate_tag_for_broker` is used at SEM L452, not L453 (see P4-S159, P4-S168). The import and use facts otherwise hold; orders/shadow_tracker.py L56 `PRODUCT_TO_INTENT` is the unused import A01 M-31 names.
+7. P4-S173/P4-S175/P4-S176, AP-37 (restart rehydration): CONFIRMED. `rehydrate_fill_map` (OP L773-839) reads rows with no trade-status filter, keys by broker id, and maps a structure-exit EOD row to exit reason EOD_SQUAREOFF; close_trade accepts EXITING (OM L661); main.py calls the monitor's rehydrate (L3952) and then the fill-map rehydrate (L3955) before start (L3960); rows marked CANCELLED are not selected (SS L1057-1077).
+8. P4-S106/P4-S107, AP-28/AP-42 (one WARNING, OM L562 reference): CONFIRMED. ValueError comes from the not-found branch (OM L550-552), the ceiling (OM L593-611) and the lost compare-and-swap (OM L675-694), all caught at OP L2379-2385 under "order_placer.exit_fill_already_closed"; the exit_reason and closure_source ValueErrors are unreachable from this caller. OM L562's "order_placer.py:2249" is stale (OP L2249 is a parameter of `_format_exit_alert`); the mapping is OP L2379.
+9. P4-S090, AP-21 (PARTIAL exit leg): CONFIRMED. The exit-leg exemptions are MON L828-829, L911, L943-944, L1085-1086, L1149-1150 (the fill-timeout and price-move checks are reached only from `_handle_open`, MON L880-881); nothing in P4's code handles a leg that stays PARTIAL. P4-S090's grep list of comment sites is incomplete (OP L2672, L3959 not listed), which does not change the answer.
 
 ## E. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE
+- Statements checked: 193 (P4-S001 to P4-S193).
+- CONFIRMED: 187.
+- CORRECTED: 6 (P4-S127, P4-S150, P4-S159, P4-S168, P4-S181, P4-S188).
+- NOT SUPPORTED: 0.
+- OUT OF SCOPE: 0.
+- MISSED items: 3 (P4-M01 to P4-M03).
+- Writer's open points: 9 of 9 confirmed (point 6 with the line correction L452).
+- Inherited items and M1 records: 32 items and 13 M1 records checked against ledger Revision 2; no discrepancy.
+- KNOWN DEFECT tests (A01_AUDIT section 1.6): P4-S051 and the AP-12 mechanism fail condition (c) (structure_exit_enabled false as committed); P4-S145's refused-cancel write fails (c) likewise; P4-S087 holds (a) to (c) but (d) is not shown (MON L1221-1225), so INTERPRETATION stands. No label was raised to KNOWN DEFECT.
+- Check finished: 11-Dec-2026 17:59 IST

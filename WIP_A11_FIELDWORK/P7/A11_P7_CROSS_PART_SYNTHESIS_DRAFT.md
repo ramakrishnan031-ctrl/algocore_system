@@ -1215,4 +1215,98 @@ P7-S103).
       process does not know (P7-S031, P7-S087 row 2).
 
 ## 15. Cross-part scope questions and open points
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S119 to P7-S133)
+
+Each scope question is taken as its part's check leaves it. P7 records the cross-part facts it needs, proved again
+from the code, and answers none of them: every decision stays open, and where Rama must decide the line says OPEN FOR
+RAMA.
+
+### 15.1 The parts' scope questions
+- P7-S119 OPEN QUESTION (P2 SQ-1, with P2-M02 and P5 SQ-1 as corrected by the P5 check; one route). Facts: the TGT-only
+  chain has no protocol and no DELIVERY test (FEE `place_deferred_tgt_only`, FEE L213-236, call L232-236; called from
+  OP L2736-2740), while FEE's comment calls its DELIVERY branch "the SINGLE centralized gate" for "full / partial /
+  retry" (FEE L146-151). `retry_tgt_for_trade` takes the intent from the stored ENTRY product (OP L2708-2709) and
+  registers the retried TGT as "LIMIT_TRIPLE" (OP L2788-2794); its guard 1 needs a non-terminal SL row (OP L2687-2695),
+  and the GTT route writes no day-leg row (OP L2530-2537). A DELIVERY trade can get an SL row from A12's G5b (ORC
+  L3327-3342) and the TGT flag from A12's recovery adoption, which makes no protocol test (ORC L4458-4463); a trade in
+  the exit-retry queue has no ACTIVE gtt_state row, so it is outside A12's delivery exclusion (ORC L865-870, L978-981),
+  and the exit retry's SL test reads only the orders table (OP L3536). INTERPRETATION: a DELIVERY trade reaches the
+  TGT-only placement, as a day LIMIT order, only through those A12 writers; whether it did is UNKNOWN / NOT
+  ESTABLISHED. The route touches P2, P5 and A12 (P7-S044 rows 6 and 10, P7-S049). OPEN FOR RAMA: which part or topic
+  follows a DELIVERY trade into the TGT-only route.
+- P7-S120 OPEN QUESTION (P2 SQ-2). Facts: the H-3 comment names "a G5b recovery SL placed while this retry waited for
+  a tick" (OP L3532-3535); the exit retry's test is `get_sl_order_for_trade` (OP L3536), a read of the orders table;
+  G5b writes its SL row after placing it and registers no fill-map entry (P7-S044 row 6). P7 has consolidated the
+  interplay as a pair in P7-S024 row 5 and in P7-S034; G5b's own decision stays A12's. OPEN FOR RAMA: whether that
+  consolidation is enough or A12's study takes the G5b side further.
+- P7-S121 OPEN QUESTION (P3-SQ1). Facts: neither BEM nor SBM is constructed on the committed wiring (P7-S006 rows 13
+  and 14), and BEM's own docstring says so (BEM L394-396); every BEM and SBM path fails KNOWN DEFECT condition (c)
+  (P7-S007). OPEN FOR RAMA: whether the AUDIT compares their internals with intent.
+- P7-S122 OPEN QUESTION (P3-SQ2). Facts: SBM's row is leg 'EOD', type 'MARKET', status 'PENDING' (SBM L276-277), which
+  CHECK9's cascade guard counts (ORC L2886-2891); OP's emergency row is a LIMIT when an LTP is found (OP L3903-3910,
+  stored at OP L3965-3975), which the guard does not count (P7-S044 row 8, P7-S048). P7 has recorded the cross-part
+  facts; what CHECK9 then does is A12's. OPEN FOR RAMA: whether the interplay is A12's to examine or stays in P7's
+  record.
+- P7-S123 OPEN QUESTION (P3-SQ3). Facts: STM sends its trailed stop through the adapter's `modify_order` (STM L596;
+  P7-S112) with the price from its own trail arithmetic (STM L503-526); the broker's treatment of a stop beyond the
+  last price is A04's contract and runtime (P7-S116 (9)). OPEN FOR RAMA: whether the split (request side in A11,
+  broker side in A04 and H34) is the intended one.
+- P7-S124 OPEN QUESTION (P3-SQ4). Facts: `SlBreachMonitor(` has no non-test caller (P7-S006 row 14); SBM defines
+  `set_token_map` (SBM L69), and the only non-test `set_token_map(` call is the candle store's (main.py L3946; search:
+  `git grep` (D-07) in non-test *.py). OPEN FOR RAMA: whether recording the docstring's route without designing one is
+  the intended depth.
+- P7-S125 OPEN QUESTION (P3-SQ5, with P3-S113 as corrected). Facts: OP imports `new_trade_id` (OP L232) and uses it
+  nowhere else in OP; OP4's text (OP L21) is right about the chain, because `place()` gets the id from OM
+  `create_trade`, which assigns `new_trade_id()` (OM L200, L208). OP is A10's (index L138). OPEN FOR RAMA: whether a
+  record at A11's side is enough for L1-009.
+- P7-S126 OPEN QUESTION (P4 SQ-1). Facts: SEM is not built at the committed configuration (SYS L634; P7-S006 row 15);
+  its flatten order goes to the adapter directly (SEM L445) and SEM never touches OP's fill map (search: `git grep`
+  (D-07) of `fill_map`, `order_placer` and `_placer` in SEM: no match), so in-process its fill closes no trade in A11
+  code; A12's stuck-EXITING check ends the EXITING state (ORC L1500-1566; P7-S044 row 4), and after a restart the
+  rehydration may return the EOD row to the fill map (FH-37, cited only). OPEN FOR RAMA: whether the end-to-end outcome
+  of a structure exit is followed inside A11 or left to A12.
+- P7-S127 OPEN QUESTION (P4 SQ-2). Facts: an exit leg's orders row receives its fill figures only from OM's
+  OrderStatusChanged handler, which copies the event's `qty_filled` and `avg_fill_price` (OM L154-163); MON uses its
+  final figures for OrderFilled only (MON L989-1012); OP's exit-fill handler writes the trades row, not the orders row
+  (P7-S009). MON is A04's (index L84), OM A10's (index L138). OPEN FOR RAMA: whose examination the row's content is.
+- P7-S128 OPEN QUESTION (P4 SQ-3). Facts: an exit leg the broker reports with an unmapped status stays watched with a
+  WARNING on each poll (MON L785-790); SL, TGT and EOD legs are skipped by the monitor's force-close pass (MON
+  L827-829), its stuck-PARTIAL fallback (MON L943-944) and its fill timeout (MON L1085-1086); A12's start-up sweep cancels non-terminal rows only for terminal trades (P7-S037). OPEN FOR RAMA: whether
+  the plan places the end of such a leg (A04, A12) or A11 stops at the recorded consequence.
+- P7-S129 OPEN QUESTION (P5 SQ-2). Facts: OP tests `is_gtt` on the first placement and the exit retry (OP L2951,
+  L3652) but not in `_place_co_tgt_exit` (OP L3128 onward), which a new trade never reaches (P7-S004); KNOWN DEFECT
+  conditions (a) and (c) fail (map: P5-S122 as confirmed, P5-S038). OPEN FOR RAMA: whether the plan places a check of
+  whether any documented option can set CO_PLUS_TGT for a DELIVERY strategy.
+- P7-S130 OPEN QUESTION (P5 SQ-3, as corrected by the P5 check). Facts: the exit-retry queue is memory only (OP L650),
+  so a DELIVERY trade queued at a stop is found by no A11 code (P7-S087 row 4); a GTT placed without its gtt_state row
+  is met by CGM's adoption prepass (CGM L159-253) and logged by the orphan sweep (CGM L339-346); A12's
+  `_check_cnc_overnight_positions` reads broker positions only (ORC L755-756). OPEN FOR RAMA: whether A12 examines the
+  first case at the handoff or P7's record is enough.
+- P7-S131 OPEN QUESTION (P6 SQ-1). Facts from the index (rule 11): reports/ is A15's (index L183) and
+  scripts/backup_restore_drill.py is A03's (Appendix A, index L290). The readers named are reports/daily_report.py and
+  reports/daily_trade_review.py (map: P6-S142 as confirmed; P7-S106 row 14) and the drill's table list (P7-S106 row 3).
+  None feeds a trading decision (map: P6-S088, P6-S133). OPEN FOR RAMA: whether that index placement settles the
+  question.
+
+### 15.2 New scope questions from the synthesis
+- P7-S132 OPEN QUESTION (new; facts only).
+  - P7-SQ1: exits that A12 places (EOD square-off, MIS auto-square-off, G5b-adjacent closes) close an A11 trade only
+    through CHECK1 as CLOSED_MANUAL (P7-S046; OP L1775-1780). OPEN FOR RAMA: whether the closure classification,
+    costs and capital release of such trades are followed in A11 or in A12.
+  - P7-SQ2: between `_shutdown_event.set()` (main.py L1629) and the monitor's stop (main.py L1773-1776) a first
+    placement can be routed to the emergency exit and the hard kill by a rate-limit abort (P7-S092); the path crosses
+    A01, A04, A10, A11 and A13. OPEN FOR RAMA: which topic examines it.
+  - P7-SQ3: an exception escaping the exit-fill handler ends in A04's monitor loop, which does not deliver the fill
+    again (P7-S091 row 1; MON L992-994, L1020). OPEN FOR RAMA: whether the loss of redelivery is examined at A04, A10 or
+    A11.
+
+### 15.3 Open points for Claude
+- P7-S133 OPEN QUESTION (points this writer could not settle from static reading).
+  1. P7-S095, row 7 of P7-S091: KNOWN DEFECT conditions (a) to (c) hold for CGM's payload read before the parse try
+     (CGM L261-267), and (d) was judged not established because the reconciler's stated intent for a prepass failure
+     is met (ORC L691-707); the judgement on (d) is for the AUDIT.
+  2. P7-S092: whether a placement waits for tokens during shutdown depends on the order bucket's state
+     (broker/rate_limiter.py L225-245), which static reading cannot settle.
+  3. P7-S101 row 1: the adapter's handling of a NaN price on the first placement (A04's place path) was not traced in
+     P7.
+  4. P7-S006 row 3 and P7-S119: whether any DELIVERY trade reached the TGT-only route (A12's writers) is UNKNOWN.

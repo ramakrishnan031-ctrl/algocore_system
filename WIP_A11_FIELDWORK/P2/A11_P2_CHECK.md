@@ -41,6 +41,31 @@ line was opened at the baseline. "Note" on a CONFIRMED row records a line precis
 | P2-S023 | CONFIRMED | TRM L301-306, L282. |
 | P2-S024 | CONFIRMED | SS L1639-1656; OP L2614-2629 (mark at L2620, WARNING L2625-2629); ORC L4458-4463 (call L4461). git grep: these two are the only non-test callers. TRM writes only L330, L348, L356, L358. |
 | P2-S025 | CONFIRMED | TRM L244-258; L257 is outside the try (L253-256). |
+| P2-S026 | CONFIRMED | SS L67, L70-74, L1650 with L1654; for bump_tgt_retry the parameters are at SS L1680 (L1679 is the closing quotes). core/schema.sql L200. The only other non-test mention, core/migrations.py L49-51, is a table rebuild that copies existing values and gives the new column its DEFAULT (NULL); it writes no new value. |
+| P2-S027 | CORRECTED | The schedule is right (SS L1649-1650, L1673-1680; TRM L244-258, L356-358; attempts due 30, 60, 120, 240 and 480 s after the previous stamp; the fifth counted attempt gives up). The cited loader line is wrong: CL L1938 is `poll_interval_sec: int = 30`; the "30/60/120/240/480" text is at CL L1934 (docstring) and CL L1940 (comment). TRM L26-27 and SYS L490 are right. Label FACT stands. |
+| P2-S028 | CONFIRMED | TRM L312-322; core/effect_telemetry.py L84-87. |
+| P2-S029 | CONFIRMED | TRM L273-307; no protocol, product, quantity, position or order-state test in TRM. |
+| P2-S030 | CONFIRMED | TRM L329-344. |
+| P2-S031 | CONFIRMED | TRM L346-353. |
+| P2-S032 | CONFIRMED | TRM L355-383. |
+| P2-S033 | CONFIRMED | SS L1658-1666, L1695, L1649; TRM L356-374. |
+| P2-S034 | CONFIRMED | SS L1661-1666 (SQL at L1663), L1671-1685. |
+| P2-S035 | CONFIRMED | OP L2679-2685; SS L1663. "Hard-kill path writes EXITING" is A13's flatten (KS L1521), not OP's helper (OP L3780-3815 writes nothing); as a summary of other threads' writers it stands. |
+| P2-S036 | CONFIRMED | SS L1468-1508 (predicate L1503-1504; docstring L1470-1471); ORC L1500, L1527. |
+| P2-S037 | CONFIRMED | INTERPRETATION; runtime UNKNOWN stated. |
+| P2-S038 | CONFIRMED | SS L1695-1696; TRM L301-322. On a later day the row's updated_at moves only when the candidate is due and an outcome write runs (TRM L306). |
+| P2-S039 | CONFIRMED | INTERPRETATION; TRM L260-324 has no timeout. |
+| P2-S040 | CONFIRMED | TRM L309-322 (try covers L312-313 only), L264-267, L134-135. |
+| P2-S041 | CONFIRMED | INTERPRETATION. bump_tgt_retry's UPDATE and SELECT are one transaction (SS L1671-1685), so a raise rolls the increment back as well. |
+| P2-S042 | CONFIRMED | TRM L164-214. |
+| P2-S043 | CONFIRMED | TRM L142-162, L263, L276, L290, L299. |
+| P2-S044 | CORRECTED | _notify and the four notifications are as stated (TRM L385-394; L151, L204, L336, L366). Not all are "inside the cycle": "placed" (L336) and "gave up" (L366) are sent inside _run_once_locked under _cycle_lock; "crash-looping" (L204) and "recovered" (L151) are sent from _loop's _record_cycle_failure / _record_cycle_success (TRM L135, L137) after run_once has returned and released the lock (L266-267). All four run on the manager thread. FACT. |
+| P2-S045 | CONFIRMED | TRM L216-240; scripts/healthcheck_server.py L99-104, L120 (a provider exception is stored as ok False, L103-104). |
+| P2-S046 | CONFIRMED | INTERPRETATION. |
+| P2-S047 | CONFIRMED | OP L2660-2677; git grep: callers TRM L313 and OP L3541 only. |
+| P2-S048 | CONFIRMED | OP L2678-2679; SS L1701-1729; needs_tgt_retry and tgt_retry_count are not read in OP L2680-2823. |
+| P2-S049 | CONFIRMED | OP L2680-2700. |
+| P2-S050 | CONFIRMED | SS L1750-1770; OP L2690. |
 
 ## B. MISSED items
 

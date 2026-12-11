@@ -628,7 +628,67 @@ section 10 as corrected, P5 section 9 with P5-M01, P6 section 8).
   differed from the committed one.
 
 ## 8. Locks, threads, callbacks, schedulers and event ordering (H30)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S072 to P7-S079)
+
+### 8.1 Threads, the A11 work each runs, and the locks taken
+- P7-S072 TABLE (threads that run A11 code in a Live process; "reached" per P7-S006).
+
+  | # | Thread (name, where created) | A11 work on it | Locks taken (A11's) | Reached | Label |
+  |---|---|---|---|---|---|
+  | 1 | "order-monitor" (MON L508-511; A04's) | OrderFilled -> OP `_on_order_filled` (OP L693, L1767-1786): first placement (GTT route included) and `_handle_exit_fill` (close, OCO cancel, capital release, PositionClosed publication); OrderPartiallyTerminated (OP L697, L1788) and OrderStatusChanged (OP L700, L1914) routes; PositionClosed's synchronous subscribers (ST L194) | `_fill_map_lock` around each get, put and pop (OP L647); `_pending_exit_retry_lock` when queuing a retry (OP L3386) | yes | FACT (map: P1-S126, P4 section 11) |
+  | 2 | "live-feed-consumer" (LF L142-147; "live-feed-consumer-restarted", LF L648-653; A05's) | OP `_on_ltp_tick_for_retry` and `_retry_limit_triple_exits` (OP L3408, L3431-3489), the TGT-only call from it (OP L3541) and an emergency exit on its failure (OP L3622, L3643); `_tick_dispatcher` -> ST `on_tick` (main.py L2964-2971; ST dormant) | `_pending_exit_retry_lock` (OP L3444-3486), `_fill_map_lock` | yes (when a retry is queued) | FACT (map: P2-S094, P5 check item 3) |
+  | 3 | KiteTicker callback thread (LF L378-414; A05's) | STM `on_reconnect` through the lambda (main.py L2992-2994) | STM `_lock` (STM L123) | constructed; no registered trade | FACT (map: P3-S098) |
+  | 4 | "candle-store-timer" (data/candle_store.py L113-116; A05's) | STM `_on_candle_close` (STM L150-151); SEM, BEM would run here (not built) | STM `_lock`, `_pending_lock` (STM L123, L142) | constructed; no registered trade | FACT |
+  | 5 | "smart-tgt-modify" executor, 2 workers (STM L144-147) | STM `_drain_modify` -> `_modify_co_sl` | STM `_pending_lock` | no trade | FACT |
+  | 6 | "tgt-retry-manager" (TRM L108-112, daemon) | `run_once` -> OP `retry_tgt_for_trade` (TRM L313) | `_cycle_lock` non-blocking (TRM L98, L262-267); OP `_fill_map_lock` inside the retry | yes | FACT |
+  | 7 | "order_reconciler_poll" (ORC L446-451, daemon; A12's) | CGM `adopt_orphan_gtts` and `reconcile(in_hours=True)` (ORC L691-707, L669-689), CG `place_for_fill` from CGM's recreate; A12's actions on A11 state (P7-S044) | CGM `_lock` (CGM L105) for the pre-open queue; CG `_lock` (CG L85) for the cache; ORC's non-blocking `_lock` (ORC L337, L640) covers `reconcile_once` only | yes | FACT (map: P5-S105, P5-S106 as corrected) |
+  | 8 | "ev_OrderFilled" and "ev_PositionClosed" executors, one worker each (EV L290-296; SR's async subscriptions SR L113-114) | SR `_on_order_filled`, `_on_position_closed` | none (A03's transaction only) | yes | FACT (map: P6 section 9) |
+  | 9 | main | start-up: CG hydration (main.py L3039), the synchronous `reconcile_once` with the adoption prepass (main.py L3880), the sweep (L3886-3893), ORC `start()` with CGM's start pass (L3961; ORC L428-442), STM `start()` recovery (L3976), TRM `start()` (L3977); shutdown: `_shutdown` (main.py L1599) including route (c) through MON `cancel_all_entry_orders` (P7-S027) | as the code called | yes | FACT |
+  | 10 | A12's "eod_squareoff_poll" (eod L308) and "mis_autosquareoff_poll" (mis_autosquareoff.py L410-411); A13's flatten worker | A12 and A13 actions on A11 rows and broker legs (P7-S044 rows 11, 12; P7-S024 row 8) | none of A11's | yes | FACT (pointers) |
+
+### 8.2 Callbacks, schedulers and dispatch mode
+- P7-S073 FACT (dispatch mode). EventBus runs synchronous subscribers on the publisher's thread in registration order
+  and submits asynchronous ones first to their own one-worker executors (EV L290-296, L300-338); a synchronous
+  subscriber's exception is collected and re-raised to the publisher as EventDispatchError after all ran (EV L325-341).
+  A11's subscriptions: OP to OrderFilled, OrderPartiallyTerminated and OrderStatusChanged, synchronous (OP L693, L697,
+  L700); ST to PositionClosed and EodSquareoffComplete, synchronous (ST L194-195); SR to OrderFilled and PositionClosed,
+  asynchronous (SR L113-114). The other subscribers of these events: OM to OrderStatusChanged, synchronous (OM L144),
+  and the paper adapter to PositionClosed (broker/zerodha_adapter.py L477; paper only, one line per the brief).
+  Search: git grep (D-07) of `subscribe(` for these five event types, non-test.
+- P7-S074 FACT (event order on one thread). For OrderStatusChanged OM's handler runs before OP's, because OM is
+  constructed with the bus before OP (main.py L3046-3050, L3061-3087; map: P1-S157). For OrderFilled SR's work is submitted
+  before OP's synchronous handler runs, so SR's row and OP's close proceed in parallel. For PositionClosed published
+  by OP (OP L2473), CGM (CGM L598) or A12's CHECK1 (ORC L1407), SR's roll-up is submitted first and ST's handler then
+  runs on the publisher's thread (order-monitor, order_reconciler_poll or main). INTERPRETATION: SR's roll-up reads the
+  trade row (SR L187) on its own thread with no ordering against the publisher's later writes (for OP, the OCO cancel
+  and release follow the close, OP L2434-2458, and the publication is after them, OP L2473), so the row SR reads is the
+  closed row.
+- P7-S075 FACT (callbacks outside the bus). The live feed calls every registered tick callback in turn, each inside its
+  own try that logs CRITICAL and continues (LF L602-618); OP registers `_on_ltp_tick_for_retry` once per process behind
+  an unlocked flag (OP L3407-3409; map: P2-S093 as corrected); main.py registers `_tick_dispatcher` (main.py L2971).
+  The candle store calls its close callbacks in a loop with a per-callback except (data/candle_store.py L364-367);
+  STM registers at construction when enabled (STM L150-151). The reconnect callback is a single function (LF L248,
+  L413-414) that main.py sets to a lambda calling the candle store and STM in sequence (main.py L2992-2994).
+- P7-S076 FACT (schedulers that drive A11 work). TRM's loop (`_stop_event.wait(poll_interval)`, 30 s committed); A12's
+  reconciler loop every `poll_interval_sec` (ORC L660-667; 15 s committed) running CGM's adoption on every cycle and
+  CGM's reconcile on the first in-hours cycle and every 60th cycle after (ORC L669-689, L335); the order monitor's poll
+  (A04's) for exit fills; the live feed for the exit retry; the candle store's timer for STM. No A11 module owns a
+  cron entry or a timer of its own besides TRM's thread (map: P2 section 9, P5-S105).
+
+### 8.3 What the locks do and do not cover
+- P7-S077 FACT (lock scope). No A11 lock is held across a broker call: OP takes `_fill_map_lock` around single dict
+  operations only (map: P1-S127), the exit-retry lock is released before the retries run (OP L3443-3489, "collect work
+  under lock, execute retries outside lock", L3441-3442), CG and CGM hold their locks only for the cache and the queue
+  (map: P5-S106), STM's broker call runs outside `_lock` (map: P3-S099), and TRM's `_cycle_lock` spans one whole cycle
+  including broker calls but is taken by TRM alone (TRM L262-267). The one cross-module lock use is A12's read of OP's
+  fill map under OP's own lock (ORC L3452-3455).
+- P7-S078 INTERPRETATION (blocking). A first placement, an exit-fill close and a PositionClosed publication run on the
+  order monitor's poll thread, so broker calls and rate-limiter waits inside them delay the monitor's next poll (map:
+  P1-S128); a GTT recreate or an adoption delays A12's reconciler cycle; SR's work is off the publisher's thread.
+  Durations: UNKNOWN / NOT ESTABLISHED (R-16 A10 AL-10 stays UNKNOWN).
+- P7-S079 FACT (shared state with no lock). CGM's `_adopt_warned` and `_paper_carry_warned` (map: P5-S106), OP's
+  `_ltp_callback_registered` (OP L3407-3409), STM's `_inflight_futures` (map: P3-S099) and TRM's crash counters (TRM
+  L92-94, L142-181, read by `health_snapshot` on another thread, TRM L215-238) are read and written without a lock.
 
 ## 9. Restart, recovery, start-up and shutdown order (H31), with L1-002 and L1-003
 STATUS: IN PROGRESS

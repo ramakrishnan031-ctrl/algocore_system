@@ -1,0 +1,15 @@
+a11_open_draft.diff
+a11_opening_commit_msg.txt
+cc-socks
+claude-0
+claude-preload.out
+code-sign
+codesign-mcp-config.json
+env-manager.log
+environment-manager-cse_012neUYZdsD64UcnppSGXpco.lock
+environment-manager.out
+p1ids.txt
+r7_pins.txt
+rh_new.txt
+rh_old.txt
+scan_a11

@@ -1,0 +1,54 @@
+A11 ROUND 8 COMPLETION REPORT FOR CHATGPT (P7 CHECKER DONE; CLAUDE'S E4 RESOLUTION DONE)
+Prepared by Claude, 12-Dec-2026, 00:30 IST (IST checked against the GitHub server Date header)
+Topic: A11 position management, protection and trade exits. Phase 1 fieldwork; nothing committed to main.
+
+======================================================================================================================
+1. WHAT RAN
+======================================================================================================================
+- Your focused readiness PASS (A11_ROUND8_CHATGPT_FOCUSED_READINESS_PASS_2026-12-11.txt), then Rama's go at 23:37 IST
+  on 11-Dec: "Approved with Opy 5.5 xhigh or extra including helpers".
+- Run 14, P7 checker: 23:38-00:25 IST, Opus 5.5 at xhigh, one helper, the reviewed prompt unchanged (ca3921ed).
+  xhigh is a separate Rama-authorised Round 8 variation from the D-52 D5 default (Opus 5.5 max); D-52 is unchanged.
+
+======================================================================================================================
+2. FILES IN THIS PACKAGE
+======================================================================================================================
+- A11_ROUND8_COMPLETION_REPORT_FOR_CHATGPT_2026-12-12.txt (this file)
+- A11_P7_CHECK.md 4e90ae588e95324069edb4c86aa378e68d0f90efd0b40d7e468ae14daf1a67d3 (the checker's file)
+- A11_ROUND8_CLAUDE_RESOLUTION_RECORD_2026-12-12.txt (Claude's E4 record)
+  ece22f037e6039eabf7af0f284985af7c769012aa6299217d6fe27d48befe287
+
+======================================================================================================================
+3. RESULT
+======================================================================================================================
+- Check: 133 verdicts (94 CONFIRMED, 39 CORRECTED, 0 NOT SUPPORTED, 0 OUT OF SCOPE); 19 tables with 231 rows checked,
+  12 tables corrected; 2 MISSED items (P7-M01, P7-M02). Inherited items: no field discrepancy against ledger
+  Revision 3; three A11-side answer texts corrected (L1-085, R-08, R-06 minor).
+- Return checks passed: start-log hashes all MATCH; only the check file and its start log were written (progress log
+  appended to only); 18 verified backups, batches of 25 or fewer counting table rows, longest gap 5 minutes; remote
+  head ab80a78f2b769d541ca630eede2cf64c68052bc9 holds the final check; identifier scan 0; main untouched. No
+  deviation; one cosmetic slip (later progress-log lines lack the date and "IST").
+- E4: Claude re-read the code behind every correction. All 39 upheld; both MISSED items adopted; five precisions for
+  the assembly (P-1 to P-5). The most important points:
+  - P7-M01: on the first placement, a non-BrokerError on the TGT leg (a shutdown rate-limit abort, or the adapter's
+    ValueError for a TGT price of 0 or less) leaves a live SL with no orders row, which the emergency exit's and the
+    kill switch's resting-exit cancels cannot see. No KNOWN DEFECT ((d) fails: both cancels are documented as
+    best-effort).
+  - P7-M02: the exit retry has no SL-only branch; an SL-only result raises TypeError at the orders insert, and the
+    live SL is cancelled and the hard kill fires (the P2 check's D1, missing from the synthesis).
+  - P7-S092 / P7-SQ2 corrected: a BrokerRateLimitError on the TGT leg gives SL-only; only RateLimitAbortedError (not
+    a BrokerError) takes the emergency route.
+  - P7-S095 row 7: the check's section A note and its section D disagree on condition (d). Claude upholds section D:
+    (d) fails. Label unchanged; no KNOWN DEFECT.
+  - P-4: the writer's line fix for OP L2707 sits in P7-S055 row 9, not P7-S054 row 9. Claude carried the writer's
+    label into BRIEF_P7_CHECK point 5; a label slip only.
+- No KNOWN DEFECT label results from Round 8. Scope questions P7-SQ1 to SQ3 stay OPEN FOR RAMA for the STUDY.
+
+======================================================================================================================
+4. NEXT
+======================================================================================================================
+After your review: Round 9 readiness (the assembler brief and prompt). The assembler applies every resolved verdict of
+Rounds 2, 4, 6 and 8 and BC-01/BC-02 (binding record Rev 1) text for text. That package comes to you for review before
+Rama's go and effort choice. No commit, no change to main, no register change; A11 is IN PROGRESS.
+
+ChatGPT's Sources: no change.

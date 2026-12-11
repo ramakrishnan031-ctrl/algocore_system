@@ -13,7 +13,7 @@ FIRST ACTIONS, in this order:
    "<IST time> P7 checker start: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)", with these
    expected values:
    draft e5f4b469a252346390f7b2f6fb5416765abf56fc0e6b031facd76a1697b5a43d
-   brief 4ff5297f736217d586f0afdcacbc0a0f7d0a946fb0862572c95b2e9290e559f2
+   brief 9325877e558ac1e665faf590337056c20a8b858407eb66df5980f7036cdc7a5f
    ledger Revision 3 b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad
    If any value differs, save, back up and stop, and report it.
 2. Create the skeleton of /home/user/a11_fieldwork/P7/A11_P7_CHECK.md (header and sections A to E, each with

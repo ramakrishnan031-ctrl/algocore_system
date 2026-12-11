@@ -371,7 +371,213 @@ at LIM L560 and OP L2715/L2720. Leads: A10 P5-S008, P5-S009 (pointer table).
   to the SL (OP L2660-2823; LIM L527-622).
 
 ## 3. The exit-retry mechanism (state, registration, tick callback, retry, LTP-validation errors, verification at L3763)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S076 to P2-S118. Code: FH-21 (OP L450, L453-472, L650-653), FH-22 OP
+_add_to_exit_retry L3361-3429, FH-23 OP _on_ltp_tick_for_retry L3431-3489, FH-24 OP _retry_limit_triple_exits
+L3491-3777 with _verify_exits_placed at its caller L3763 (FH-14, P2 side), FH-25 OP _is_ltp_validation_error
+L3330-3359. Leads: A10 P5-S009, P5-S012 (pointer table), A10 AX-09.
+
+### 3.1 The exit-retry state (FH-21; A3, the exit-retry map)
+- P2-S076 [FACT] _EXIT_RETRY_TTL_SEC = 180.0 (OP L450) is a module constant, not a configuration key. Its comment gives
+  the intent: a fire delayed past it "means the feed was silent for minutes, by when G5b (~15-30s recovery SL) + the
+  reconciler duplicate-exit/CHECK defense have already protected the position — so a stale entry is dropped, not placed"
+  (OP L444-449; an intent source; A12's G5b is not studied here).
+- P2-S077 [FACT] _ExitRetryParams (OP L453-472; the brief's range L454-477 includes the next banner) is a dataclass with
+  trade_id, fill_entry (a _FillEntry), qty_filled, avg_fill_price, reason, retry_count = 0, MAX_RETRIES = 3 and
+  enqueued_at = None (L463-472). MAX_RETRIES is an annotated field with a default, so it is a per-instance value fixed
+  in code, not a configuration key. The docstring says "On first valid tick (LTP > 0), we retry placement up to
+  MAX_RETRIES times" (L460-461).
+- P2-S078 [FACT] The state lives in the OrderPlacer instance only: _pending_exit_retry, a dict trade_id ->
+  _ExitRetryParams (OP L650), guarded by _pending_exit_retry_lock, a threading.Lock (L651); _live_feed, the
+  LiveFeedManager passed at construction (L652; main.py L3080, built at main.py L2927-2937); and
+  _ltp_callback_registered = False (L653). Nothing in it is written to the database (OP L3361-3777 has no store write
+  for the map), so a restart loses every pending entry (H31).
+- P2-S079 [FACT] Writers of the map: _add_to_exit_retry under the lock (OP L3386-3395); _on_ltp_tick_for_retry deletes
+  under the lock (L3444-3486, delete at L3485); _retry_limit_triple_exits re-adds under the lock (L3594-3595). No other
+  OP code reads or writes _pending_exit_retry (grep of OP: L650, L651, L3386-3387, L3444-3450, L3466-3471, L3485,
+  L3594-3595) and no other file names it (git grep of the non-test code).
+
+### 3.2 Which errors enter the exit retry (FH-25)
+- P2-S080 [FACT] _is_ltp_validation_error(exc) (OP L3330-3359) returns False for SLUnplaceableError (L3341-3342); for a
+  BrokerError or OrderRejectedError it returns True when exc.context["kite_status_code"] == 16418 (L3345-3348), or when
+  the lower-cased message contains "trigger price" or "ltp cannot be validated" (L3352-3355), or when
+  context["rejection_reason"] contains one of them (L3351, L3356-3357); every other exception gives False (L3359).
+  context is the dict that TradingSystemError stores at raise time (core/exceptions.py L47-49); what A04 puts into it is
+  A04's contract.
+- P2-S081 [FACT] Callers: OP L2911 in P1's _place_limit_triple_exits (FH-06), where True sends the trade to
+  _add_to_exit_retry and returns (OP L2909-2919), and OP L3590 in _retry_limit_triple_exits (section 3.5). The only
+  caller of _add_to_exit_retry is OP L2912 (grep of OP; no other file names it).
+- P2-S082 [INTERPRETATION] The test keys on message text and one numeric code; a rejection of the same kind phrased
+  differently would take the other branch (emergency exit and hard kill, OP L2921-2944). What the broker sends at
+  runtime is UNKNOWN / NOT ESTABLISHED (A04).
+
+### 3.3 Queueing, subscription and callback registration (FH-22; ledger L2-01, L2-08, L2-09, L1-100)
+- P2-S083 [FACT] _add_to_exit_retry (OP L3361-3429) logs WARNING "order_placer.exit_ltp_validation_error_retry_queued"
+  (L3377-3384), then under _pending_exit_retry_lock stores _ExitRetryParams(trade_id, fill_entry, qty_filled,
+  avg_fill_price, reason, retry_count=0, enqueued_at=now_ist()) at key trade_id, replacing any earlier entry for that
+  trade (L3386-3395).
+- P2-S084 [FACT] It subscribes only when self._live_feed is not None and self._instrument_cache is not None (OP L3398):
+  row = self._instrument_cache.get_by_symbol(symbol) (L3401); when row is not None it calls
+  self._live_feed.subscribe([row.instrument_token]) (L3402-3404), registers the callback if not yet registered (L3407-3409)
+  and logs INFO "order_placer.exit_retry_subscribed_to_ltp" (L3411-3418); otherwise ERROR
+  "order_placer.exit_retry_symbol_not_in_cache" (L3419-3423). Any exception in L3400-3423 is caught: log_exception and
+  ERROR "order_placer.exit_retry_subscribe_failed" (L3424-3429). The queued entry is not removed on any of these
+  branches.
+- P2-S085 [FACT] (ledger L2-01) InstrumentCache.get_by_symbol returns the row or raises InstrumentNotFoundError; it never
+  returns None (core/instrument_cache.py L223-236; A05 contract). So the "not in cache" branch (OP L3419-3423) cannot
+  run: for a symbol missing from the cache, get_by_symbol raises at L3401, the handler at L3424-3429 logs
+  "exit_retry_subscribe_failed", nothing is subscribed and, on a first add, the callback is not registered; the entry
+  stays in the map (L3386-3395).
+- P2-S086 [FACT] (ledger L2-01) The same call is made inside the tick callback for every pending entry, under the lock,
+  before any tick is matched (OP L3449-3453). An entry whose symbol is missing from the cache makes get_by_symbol raise
+  there, so _on_ltp_tick_for_retry raises before it removes or collects any entry (L3455-3486 not reached); the
+  exception reaches the feed's consumer loop, which logs it as CRITICAL and continues (data/live_feed.py L602-617). The
+  same happens at every later tick batch while that entry is in the map, and the only remover of an entry is L3485, which
+  is not reached.
+- P2-S087 [INTERPRETATION] (ledger L2-01) While one such entry is queued, no other pending exit retry can fire either
+  (all entries are mapped in the same loop, L3450-3453), and the 180 s TTL cannot drop it because the TTL is tested only
+  inside _retry_limit_triple_exits (L3511-3520), which is not reached. The entry stays until the process stops. Whether a
+  symbol absent from the cache can reach this path at runtime is UNKNOWN / NOT ESTABLISHED (A05, A10).
+- P2-S088 [FACT] (ledger L2-09) The subscription at OP L3404 is reached only when (a) P1's placement raised an exception
+  that _is_ltp_validation_error accepts (OP L2909-2912), (b) the placer has a live feed and an instrument cache (L3398),
+  and (c) the symbol is in the cache (L3401-3402). On the committed wiring the placer is built with live_feed=live_feed
+  (main.py L3080), the feed is constructed unconditionally (main.py L2927-2937) and connected at main.py L3947, and the
+  cache is set at main.py L3088 from InstrumentCache.load, which leaves it None only if loading raised (main.py
+  L2439-2449). Condition (a) is a broker response, so whether the path ran at runtime is UNKNOWN / NOT ESTABLISHED.
+- P2-S089 [FACT] (ledger L2-09; A05 contract) LiveFeedManager.subscribe increments its dormancy counter, whose comment
+  names the exit retry as the "only latent caller" (data/live_feed.py L179-180), records the tokens and, when connected,
+  subscribes the new ones in LTP mode (L181-197); the recorded set is re-subscribed at every connect (L324-352). OP never
+  calls unsubscribe (grep of OP), so a token subscribed for an exit retry stays subscribed for the life of the process.
+- P2-S090 [FACT] (ledger L1-100, L2-08) Registration: if not self._ltp_callback_registered, OP calls
+  self._live_feed.register_callback(self._on_ltp_tick_for_retry) and then sets the flag to True (OP L3407-3409). This
+  check-then-set runs after the `with self._pending_exit_retry_lock` block has ended (L3386-3395) and under no other OP
+  lock. The flag is never reset and OP never calls unregister_callback (grep of OP: the flag appears at L653, L3407,
+  L3409 only).
+- P2-S091 [FACT] (ledger L2-08; A05 contract) register_callback holds the feed's own lock and skips a callable only when
+  an existing weak reference dereferences to the same object (`weak_cb() is fn`, data/live_feed.py L218-222); a bound
+  method is stored as a WeakMethod (L224-227). unregister_callback uses the same identity test (L241-244).
+- P2-S092 [INTERPRETATION] (ledger L2-08, L1-100) Each access to self._on_ltp_tick_for_retry creates a new bound-method
+  object and a WeakMethod dereference creates another, so the feed's identity test does not match the same bound method
+  (A05 LF-13 records this for the registry); OP's own flag is therefore the only guard against a second registration,
+  and that flag is not protected against two _add_to_exit_retry calls running at once (P2-S090). If two such calls
+  overlapped on different threads, both could register. The callback also cannot be removed through
+  unregister_callback, and OP never tries. Whether two calls ever overlapped is UNKNOWN / NOT ESTABLISHED; which threads
+  run P1's caller is P1's subject (A10 AL-18: synchronous delivery on the publisher's thread).
+- P2-S093 [INTERPRETATION] A double registration would make the consumer call the method twice for each tick batch, one
+  call after the other on the consumer thread (data/live_feed.py L593-605); the second call finds the entries already
+  deleted by the first (OP L3485), so one batch fires each entry at most once.
+
+### 3.4 The tick callback (FH-23)
+- P2-S094 [FACT] _on_ltp_tick_for_retry(ticks) (OP L3431-3489) runs on the feed's single consumer thread, which calls
+  each registered callback with the batch of ticks that have a token and a non-zero last_price (data/live_feed.py
+  L526-545, L576-605). It returns at once for an empty batch (L3438-3439) and, under the lock, when the map is empty
+  (L3444-3446).
+- P2-S095 [FACT] Under the lock it maps instrument_token -> symbol for every pending entry (only when the cache is not
+  None, L3448-3453), then for each tick with a mapped token and last_price > 0 (L3455-3460) collects every pending entry
+  of that symbol, logs INFO "order_placer.exit_retry_first_ltp_received" with the LTP and retry_count, deletes the entry
+  from the map and appends it to a local list (L3462-3486). After the lock is released it calls
+  _retry_limit_triple_exits(params) for each collected entry, one after the other, on the consumer thread (L3488-3489);
+  the comment says "collect work under lock, execute retries outside lock" (L3441-3442).
+- P2-S096 [FACT] The tick's price is not passed on: the retry uses the queued fill_entry.sl_price, avg_fill_price and
+  qty_filled (OP L3559-3586). The tick only triggers the attempt. When the cache is None, no token is mapped and no
+  entry ever fires (L3449-3453).
+- P2-S097 [FACT] No exception handling exists in _on_ltp_tick_for_retry (OP L3431-3489): an exception from the mapping
+  loop or from _retry_limit_triple_exits leaves the method, and the consumer loop catches it, logs CRITICAL and goes on
+  (data/live_feed.py L602-617). Entries collected after the one that raised are not processed in that call and are no
+  longer in the map (deleted at L3485), so they are not retried.
+- P2-S098 [INTERPRETATION] Each fired entry runs broker calls (placement, and on failure the emergency exit's positions
+  read, quote and order, section 5) on the feed's consumer thread, so while it runs no other tick consumer registered on
+  the feed is served (single consumer thread, data/live_feed.py L526-535). The duration is UNKNOWN / NOT ESTABLISHED.
+
+### 3.5 The retry (FH-24, OP L3491-3777)
+- P2-S099 [FACT] Stale drop: when enqueued_at is set and (now_ist() - enqueued_at) > 180 s, WARNING
+  "order_placer.exit_retry_dropped_stale" and return (OP L3510-3520): no placement, no emergency exit, no hard kill, no
+  notification, no database write. enqueued_at is set once when the trade is queued (L3394) and is not refreshed when the
+  entry is re-queued (L3594-3595 re-adds the same object), so the 180 s run from the first queueing.
+- P2-S100 [FACT] Fresh re-read: get_trade_for_tgt_retry (OP L3523; SS L1701-1729); no row or status not OPEN or PARTIAL:
+  WARNING "order_placer.exit_retry_skipped_closed" and return (L3524-3530).
+- P2-S101 [FACT] SL already standing: when get_sl_order_for_trade(trade_id) is not None (any non-terminal SL row,
+  SS L1750-1770), INFO "order_placer.exit_retry_sl_exists_place_tgt_only", a call to self.retry_tgt_for_trade(trade_id)
+  and return (OP L3536-3542). The return value of retry_tgt_for_trade is discarded, and the path sets no needs_tgt_retry
+  flag.
+- P2-S102 [INTERPRETATION] So when the SL exists but retry_tgt_for_trade does not place the TGT ("failed" or
+  "skipped_unplaceable"), nothing in this path arranges another TGT attempt; the TGT-retry manager picks the trade up only
+  if some other path set needs_tgt_retry (P2-S024). An exception from retry_tgt_for_trade here (P2-S065) leaves the
+  callback (P2-S097).
+- P2-S103 [FACT] Otherwise: retry_count += 1 (OP L3544) and INFO "order_placer.exit_retry_attempt" (L3548-3556); the
+  quantity is the queued qty_filled, not re-read (L3560); (FH-36 cited only, OP L3565 and L3570) actual_tgt_price =
+  calc_tgt_price(direction=fill_entry.direction, entry_price=avg_fill_price, sl_price=fill_entry.sl_price,
+  rr_ratio=_resolve_fill_rr(fill_entry.tgt_risk_reward, ...)) (L3564-3572), used as the TGT price and as the verify
+  target; then self._engine.place_deferred_exits(order_protocol="LIMIT_TRIPLE", symbol, entry_side=fill_entry.side,
+  qty=qty_filled, sl_price=fill_entry.sl_price, tgt_price=actual_tgt_price, intent=fill_entry.intent, trade_id,
+  tag=trade_id, entry_fill=avg_fill_price) (L3574-3586). FEE routes a LIMIT_TRIPLE request to LIM.place_exits (FEE
+  L178-179, L205-211) unless its DELIVERY gate takes it (FEE L150-175; P5). The placement itself is P1's (FH-08, FH-10).
+- P2-S104 [FACT] On an exception that is an LTP-validation error with retry_count < MAX_RETRIES (3): the same params
+  object is re-added under the lock and WARNING "order_placer.exit_retry_still_failing_ltp" (OP L3590-3606).
+- P2-S105 [FACT] On an LTP-validation error with retry_count >= 3: log_exception, CRITICAL
+  "order_placer.exit_retry_exhausted LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED", then
+  _emergency_market_exit(trade_id, fill_entry, qty_filled, reason="sl_retries_exhausted_after_3") and
+  _fire_hard_kill_for_unprotected_position(trade_id, exc) (OP L3607-3627). On any other exception: log_exception,
+  CRITICAL "order_placer.exit_retry_non_ltp_error LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED", the same two calls
+  with reason "sl_retry_non_ltp_error: <type>" (L3629-3648). Sections 4 and 5 describe the two calls.
+- P2-S106 [FACT] (E19 limits) The exit retry therefore makes at most three placement attempts after the first failed
+  placement (retry_count 1 and 2 re-queue, 3 escalates; OP L3544, L3592), each started by a tick with LTP > 0 for the
+  symbol, and only within 180 s of the first queueing (P2-S099). There is no backoff between attempts other than the
+  arrival of the next qualifying tick (L3455-3489).
+- P2-S107 [FACT] (ledger L1-096) Texts: the method's docstring says "After MAX_RETRIES: triggers soft_kill and logs
+  CRITICAL" (OP L3496-3497); the FIX-028 docstring says "retry up to 4 times with backoff; on final failure, trigger
+  soft_kill (not hard_kill)" (OP L1802-1804); OP-NS5 says to fire kill_switch.hard_kill (OP L141-145) and, in its
+  22-Jul-2026 update, that the hard kill is retained as an anomaly circuit-breaker after the FIX-148 emergency exit (OP
+  L146-160). The code calls no soft_kill anywhere in OP (grep of OP: "soft_kill" appears only in comments and
+  docstrings, OP L1324, L1803, L3497); the exhausted and non-LTP branches call the emergency exit and the hard-kill
+  helper (P2-S105).
+- P2-S108 [HISTORICAL] OP-NS5's update records that the hard kill was retained by "Rama, Decision 7, 22-Jul" and cites
+  live firings on 15, 16 and 19 June (OP L151-155). Legacy text; not verified here.
+- P2-S109 [FACT] Success with a GTT result: when legs.is_gtt is True, _finalize_cnc_gtt(trade_id, fill_entry,
+  qty_filled, legs, "exit_retry") and return (OP L3650-3654; P5's FH-34).
+- P2-S110 [FACT] With no product resolver: CRITICAL "order_placer.exit_retry_no_product_resolver" and return (OP
+  L3657-3662), leaving the legs just placed at the broker with no orders row, no fill-map entry and no tracking. Not
+  taken on the committed wiring (main.py L3070).
+- P2-S111 [FACT] Otherwise product = self._product_resolver.resolve(fill_entry.intent) (OP L3664, outside any try) and
+  two OrderInsertSpec rows: SL (broker id legs.sl_broker_order_id, order_type legs.sl_order_type, price legs.sl_price,
+  trigger legs.sl_trigger_price) and TGT (broker id legs.tgt_broker_order_id, "LIMIT", price legs.tgt_price), both with
+  qty_requested = qty_filled and variety "regular" (L3665-3688), written by insert_orders_atomic (L3690-3691).
+- P2-S112 [FACT] On a persistence exception: log_exception, CRITICAL "order_placer.exit_retry_persist_failed",
+  _cancel_broker_orders([legs.sl_broker_order_id, legs.tgt_broker_order_id], reason="exit_retry_persist_failed: <type>")
+  and _fire_hard_kill_for_unprotected_position(trade_id, persist_exc), then return (OP L3692-3703). No emergency exit is
+  called on this branch: the position is left with its just-placed legs cancelled (section 6) and the hard kill fired
+  (section 4).
+- P2-S113 [FACT] The success path does not test legs.tgt_placed (OP L3650-3777; the only test of tgt_placed in OP is
+  at L2961, in P1's _place_limit_triple_exits, which sends an SL-only result to _persist_sl_only_protected,
+  OP L2961-2965). LIM.place_exits returns an SL-only result with tgt_placed=False and tgt_broker_order_id,
+  tgt_internal_id and tgt_price all None when the TGT is unplaceable or not placed (LIM L433-446, returned at L463, L490
+  and L502), and FEE returns that result unchanged (FEE L205-211).
+- P2-S114 [FACT] For such a result the TGT spec carries price=None (OP L3686). insert_orders_atomic evaluates
+  `spec.price if spec.price > 0 else None` for each row (OM L387); for None this comparison raises TypeError in Python 3.
+  The SL row was inserted first in the same transaction (OM L361-391), and the store transaction rolls back on any
+  exception and re-raises (SS L506-541, ROLLBACK at L534-541). The exception is caught at OP L3692, so the persistence
+  branch of P2-S112 runs: the call cancels [the live SL's broker id, None] and fires the hard-kill helper.
+- P2-S115 [INTERPRETATION] So on the exit-retry path an SL-only placement result (SL live, TGT not placed) ends with the
+  live SL being cancelled and the hard kill fired, where P1's first-placement path keeps the SL and flags the TGT retry
+  (OP L2955-2975, FIX-190 Bug C; LIM L79-85 says the caller "must NOT treat this as POSITION_UNPROTECTED"). What the
+  cancel does with the None id is in section 6. This is a static reading of the code; whether it occurred is UNKNOWN /
+  NOT ESTABLISHED. Point for the AUDIT, where the KNOWN DEFECT test is applied; not labelled KNOWN DEFECT here.
+- P2-S116 [FACT] Registration after a full success: under _fill_map_lock the SL entry (reservation_id from fill_entry,
+  leg SL, order_protocol "LIMIT_TRIPLE"), then track(SL, expected_price=legs.sl_trigger_price); then the TGT entry and
+  track(TGT, expected_price=legs.tgt_price); INFO "order_placer.exit_retry_success" (OP L3705-3756). Any exception in
+  this block is caught: log_exception and CRITICAL "order_placer.exit_retry_track_failed" (L3771-3776), with no cancel,
+  no hard kill and no emergency exit.
+
+### 3.6 The verification call at OP L3763 (FH-14, P2 side)
+- P2-S117 [FACT] After the registrations, inside the same try, the path calls _verify_exits_placed(trade_id,
+  symbol=fill_entry.symbol, protocol="LIMIT_TRIPLE", intended_sl=fill_entry.sl_price, intended_tgt=actual_tgt_price,
+  qty_filled, sl_clamp_price=(legs.sl_trigger_price if legs.sl_clamped else None), tgt_clamp_price=(legs.tgt_price if
+  legs.tgt_clamped else None)) (OP L3763-3769). The keywords match the method's signature (OP L4213-4224). It returns
+  None and the caller uses nothing from it; its docstring says it is "ALERT-ONLY — never cancels or re-places" and
+  records the verdict on the trade (OP L4225-4229). An exception from it is caught by the same handler as the
+  registrations (L3771-3776). Its body (reads, the verdict write, alerts) is P1's (FH-14, FH-15, FH-16).
+- P2-S118 [HISTORICAL] The comment at OP L3758-3762 records that the call previously passed a `legs=legs` keyword the
+  method does not accept, "masked because this retry path was itself dead until 23-Jun; fixed here". Legacy text; the
+  runtime history is not verified.
 
 ## 4. Protection failure: the hard-kill path, marking the trade exiting, cancelling resting exits
 STATUS: IN PROGRESS

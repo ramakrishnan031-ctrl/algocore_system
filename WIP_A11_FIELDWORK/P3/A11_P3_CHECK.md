@@ -11,8 +11,8 @@
 STATUS: DONE (118 of 118)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
-baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
-leads only.
+baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were not needed
+and were not opened (the draft's leads to them were proved from the code instead).
 
 | Statement | Verdict | Note |
 |---|---|---|

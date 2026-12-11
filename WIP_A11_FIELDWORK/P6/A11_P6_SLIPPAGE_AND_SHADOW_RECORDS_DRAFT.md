@@ -1281,4 +1281,71 @@ recommendation is made.
   P6-S136 (R-04).
 
 ## 13. Boundary pointers met and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 13.1 Boundary pointers met: other topics (call sites only; not studied)
+- P6-S140 [FACT] Pointers, by topic:
+  A01 (main.py wiring and the process): the tracker's construction, cache and tick dispatcher (main.py L2945-2971),
+  the recorder's construction in its try (L3093-3101), the signal processor argument (L3605), the order of start-up
+  calls (L3866, L3880, L3960-3961, L4094-4100), the daily-loss callback (L797), how the process stops (no
+  `EventBus.shutdown` call) -> P6-S003, P6-S005 to P6-S008, P6-S011, P6-S103, P6-S122.
+  A02 (configuration): `ShadowTrackerConfig` and `slippage_bands` (core/config_loader.py L1139-1150, L2011,
+  L2027-2029), committed SYS L492-506 and L712-718, the strategy fields (L1-010) -> P6-S012, P6-S066, P6-S105 to
+  P6-S115.
+  A03 (store and schema): `_best_effort_insert` and the three insert wrappers (core/state_store.py L2554-2580),
+  `insert_inning` (L2796-2834), `update_inning_close` (L2836-2870), the innings readers (L2872-2942),
+  `get_eod_squareoff_log_for_date` (L1300-1308), `update_eod_squareoff_log_complete` (L1370-1406), `transaction`
+  (L505-543), the pragmas (L107-113); core/schema.sql TABLE 16 (L733-769) and TABLES 31 to 33 (L1049 onwards) ->
+  P6-S046, P6-S057, P6-S089 to P6-S093, P6-S099, P6-S101, P6-S136.
+  A04 (broker): the monitor's `_handle_complete` and its substitution (broker/order_monitor.py L981-1020, L989-990,
+  L1006-1007), `get_quote_raw` (broker/zerodha_adapter.py L1808-1826), the translator (L2035-2075), the category map
+  (L254-269), the rate limiter (broker/rate_limiter.py L177-246); other `get_quote_raw` callers, not studied:
+  capital/kill_switch.py L1355 (A13's), OP L4051 and L4078 (P2's) -> P6-S018, P6-S026, P6-S038, P6-S073, P6-S134,
+  P6-S135.
+  A05 (live feed): the consumer thread, LTP mode, the parser's bid and ask, the hollow-tick filter and the callback
+  guard (data/live_feed.py L142-147, L191, L283-300, L353, L577-586, L602-618) -> P6-S006, P6-S051, P6-S123,
+  P6-S128.
+  A06, A07, A18 (the signal processor's shadow guard): SP L1976-2008, called at L928 (`_process_one`, A06), L2048
+  (`continue_from_gate`, A07) and L2405 (`continue_from_retest`, A18) -> P6-S082, P6-S083.
+  A08: not met by this code (no S&R read in SR or ST).
+  A09 (price math): `calc_sl_price` and `calc_tgt_price` imported at ST L57 and called at L329-341, L829-830 and
+  L854-855 -> P6-S044, P6-S067, P6-S068 (formulas not re-audited).
+  A10 (order placer and order manager): OP's `get_price_band` import and use (OP L247, L983-991), the override
+  resolution and validator (OP L251-286), OP's `OrderFilled` handler and exit-fill `PositionClosed` publish (OP L693,
+  L1786, L2275, L2472-2486), the entry-slippage settings (main.py L3074-3077), the trades writes the roll-up reads
+  (orders/order_manager.py L214-218, L412-420) -> P6-S037, P6-S039, P6-S075, P6-S084, P6-S085, P6-S111, P6-S112.
+  A12 (reconciliation and square-off): the reconciler's manual-close publish (orders/order_reconciler.py L1194,
+  L1406-1421) and its docstring (L2385-2388); the EOD `_fire`, its log write and publish and its restart recovery
+  (orders/eod_squareoff.py L326, L459-497, L513-526, L1788-1887); the CNC GTT monitor's publish (orders/cnc_gtt_monitor.py
+  L544, L597-603, with P5) -> P6-S076 to P6-S078, P6-S101, P6-S102, P6-S131.
+  A13 (capital): `release_used` and its daily-loss callback under FundManager's lock (capital/fund_manager.py L1204,
+  L1261, L1356-1361) -> P6-S078, P6-S079, P6-S120.
+  A14 (alerts): `notifier.send(severity="INFO", ...)` (ST L737-742) -> P6-S069.
+  A15 (telemetry and data readers): core/effect_telemetry.py L84-87 and L102-114, config/expected_managers.yaml
+  L205-211, ops/control_tower/freshness.py L99-103, ops_dashboard/backend/readers/db_reader.py,
+  scripts/reconstruct_excursions.py (boundary only) -> P6-S070, P6-S130 to P6-S133.
+  A16, A19, A20: named in the owner texts of R-04 and R-02 or in BRIEF_COMMON; not met by this code.
+
+### 13.2 Pointers inside A11 (P1 to P5, P7) and the leads named in BRIEF_P6
+- P6-S141 [FACT] P1: the bus's dispatch order and the recorder's executor thread; lead P1-S157 as checked agrees
+  (P6-S015, P6-S016). P2: OP's `_fetch_ltp` side of R-38 (P2-S143 as checked, not repeated here) and OP's exit-retry
+  feed subscription, the only non-test `LiveFeedManager.subscribe` call (OP L3404) (P6-S052, P6-S140). P3: the stop
+  moves that the roll-up does not see (P6-S037) and the smart_tgt side of L1-010 and L1-025. P4: the exit-fill path and
+  its `PositionClosed` publish (P6-S075; leads P4-S076, P4-S114 as checked agree), the exit-fill side of L1-048
+  (P4-S096, P4-S097 as checked agree with P6-S039), and the unused import at ST L56 (L1-008; P4-S159 as corrected by
+  P4's check; P6-S002). P5: the CNC GTT monitor's `PositionClosed` publish (P6-S077) and the GTT side of L1-025. P7:
+  the consolidation of G28 (P6-S094 to P6-S096), of H31 (P6-S097 to P6-S104) and the fill-map rehydration after a
+  restart (FH-37, P6-S103). No lead was found to differ from the code at the points used here.
+
+### 13.3 Scope questions
+- P6-S142 [OPEN QUESTION] SQ-1 (owners of report readers of A11 records). Besides the A15 readers that the plan names
+  (ops_dashboard/ and the Control Tower, study plan B3; P6-S131), two report modules read A11's records:
+  reports/daily_report.py L127 (`innings`, through `get_innings_for_date`) and reports/daily_trade_review.py L379,
+  L1442, L1797, L1863-1868 (`trade_slippage_log`); scripts/backup_restore_drill.py L58 lists `innings`. The plan and
+  BRIEF_P6 name no owner for reports/ or for that script, so they are recorded here as pointers with no owner. Which
+  topic holds them? None of them feeds a trading decision (P6-S088, P6-S133), so this is a question of placement, not
+  of material omitted behaviour.
+- P6-S143 [FACT] Apart from SQ-1, no potentially material path that the plan omitted was found: every publisher of the
+  three events (section 4), every non-test reader of the recorder's and tracker's functions, methods and tables
+  (P6-S086, P6-S087, P6-S131) and every configuration reader (P6-S106 to P6-S115) lies in a file the plan places in
+  A11's study or names as another topic's boundary.

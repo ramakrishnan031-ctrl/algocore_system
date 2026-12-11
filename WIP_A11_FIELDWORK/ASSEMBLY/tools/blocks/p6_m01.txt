@@ -1,0 +1,12 @@
+- P6-M01 [FACT] (construction; L1-017 family, A11 side) The tracker stores `bus` (ST L135) and `live_feed` (ST L139) and never
+  reads `self._bus` or `self._live_feed` again (grep of ST: L135 and L139 only; the subscriptions use the parameter `bus`,
+  L194-195). The class docstring says "live_feed -- used for last-price fallback in EOD handler" (ST L108), while the EOD
+  handler's fallback is the tick-fed `_last_price`, else the inning's entry price (ST L447-448). So main.py's
+  `live_feed=live_feed` argument (main.py L2949) has no effect inside ST. P6-S003 and P6-S004 list the argument and the
+  store of the attribute but not that it is unused, and the docstring difference is not among the comment differences of
+  the L1-017 answer.
+  (added at check: P6 CHECK section B)
+  Resolution (Round 6 record, section 3, MISSED M01): ADOPTED. ST stores bus (L135) and live_feed (L139) and never reads
+  self._bus or self._live_feed; the docstring (L108) says live_feed is the EOD fallback, but the fallback is _last_price,
+  else entry price (L447-448).
+

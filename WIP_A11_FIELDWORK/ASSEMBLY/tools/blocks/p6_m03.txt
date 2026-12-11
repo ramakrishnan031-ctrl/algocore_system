@@ -1,0 +1,18 @@
+- P6-M03 [INTERPRETATION] (H30) The tracker's synchronous handlers delay their publishers' threads. With `enabled` true,
+  `_on_position_closed` runs on the publisher's thread (core/events.py L325-327) the trades read (ST L280-283), the
+  inning-1 INSERT in a `BEGIN IMMEDIATE` transaction that can wait up to the 30 s busy timeout (core/state_store.py L112,
+  L2807; L531 opens the transaction), the alert's trades read and the synchronous `notifier.send` call (ST L705-708,
+  L737-742; what `send` does is A14's), `is_market_open` and possibly the inning-2 INSERT (ST L517). For OP's publish this
+  is the "order-monitor" thread inside `_handle_exit_fill` (P6-S075), so the monitor's poll cycle for every watched order
+  and OP's remaining exit-fill steps (OP L2488 onwards) wait for it; for the reconciler and the CNC GTT monitor it is
+  their reconcile pass. `_on_eod_complete` likewise runs every close's UPDATE (under the tracker's lock) and alert on the
+  EOD publisher's thread, inside FundManager's RLock on the daily-loss path (P6-S120). The draft names the threads
+  (P6-S040, P6-S069, P6-S116) and the waits on the tracker's lock (P6-S120), but not this delay of the publishers. Not
+  reached at the committed `enabled: false` (P6-S013).
+  (added at check: P6 CHECK section B)
+  (corrected at E4: Round 6 record, section 3, MISSED M03, line fix)
+  Resolution (Round 6 record, section 3, MISSED M03): ADOPTED, with one line fix: BEGIN IMMEDIATE is SS L531 (the check
+  says L536, which is the ROLLBACK). Not reached at `enabled: false` (SYS L504).
+  Check wording (changed text):
+  > L2807; L536 opens the transaction), the alert's trades read and the synchronous `notifier.send` call (ST L705-708,
+

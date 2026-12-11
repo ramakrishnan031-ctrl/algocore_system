@@ -151,24 +151,24 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 | C129 | P5 CHECK C; R6 s.2 | L1-046 answer (P5 s.12.1) | CORRECTED answer | unexpected shapes raise outside the try (P5-M03) | DONE — EV-P5 s.12.1 L1-046 (answer completed; check note quoted; Resolution line) |
 | C130 | P5 CHECK C; R6 s.2 | L1-016, L1-034, L1-088, R-19, R-10 | E4 (precision notes accepted) | carried in the dispositions (EV-HO) | PENDING |
 | C131 | R6 s.4 (H5-4) | P5-S091 | E4-added correction | scripts/backfill_closure_source_w8.py is "A12's" | DONE — EV-P5 s.7 P5-S091 |
-| C132 | P6 CHECK A; R6 s.3 | P6-S042 | CORRECTED | fetch_all SS L576-586 | PENDING |
-| C133 | P6 CHECK A; R6 s.3 | P6-S048 | CORRECTED | _parse_ts can raise (OverflowError) | PENDING |
-| C134 | P6 CHECK A; R6 s.3 | P6-S051 | CORRECTED | set_mode grep; "in Live bid and ask 0.0" INTERPRETATION | PENDING |
-| C135 | P6 CHECK A; R6 s.3 | P6-S053 | CORRECTED | inning 3's entry is always a tick LTP | PENDING |
-| C136 | P6 CHECK A; R6 s.3 | P6-S078 | CORRECTED | eod_squareoff try L513, publish L514-525, except L526-527 | PENDING |
-| C137 | P6 CHECK A; R6 s.3 | P6-S087 | CORRECTED | names also in comments and display text | PENDING |
-| C138 | P6 CHECK A; P6 CHECK D 7; R6 s.3 | P6-S093 | CORRECTED | KNOWN DEFECT test: (a) fails as well as (c) | PENDING |
-| C139 | P6 CHECK A; R6 s.3 | P6-S102 | CORRECTED | a raise on the no-row recovery route ends start-up | PENDING |
-| C140 | P6 CHECK A; R6 s.3 | P6-S104 | CORRECTED | only main.py L3880 runs before the monitor starts | PENDING |
-| C141 | P6 CHECK A; R6 s.3 | P6-S122 | CORRECTED + E4 precision | submit can raise outside process exit; precision: a submit made before a worker has been started | PENDING |
-| C142 | P6 CHECK A; R6 s.3 | P6-S123 | CORRECTED | except L526-527 | PENDING |
-| C143 | P6 CHECK A; R6 s.3 | P6-S139 | CORRECTED | AP-28 "may be lost at a stop (P6-S103)" | PENDING |
-| C144 | P6 CHECK B; R6 s.3 | P6-M01 | MISSED adopted | bus and live_feed stored, never read | PENDING |
-| C145 | P6 CHECK B; R6 s.3 | P6-M02 | MISSED adopted | recorder has no duplicate check | PENDING |
-| C146 | P6 CHECK B; R6 s.3 | P6-M03 | MISSED adopted + E4 line fix | synchronous handlers delay their publishers; BEGIN IMMEDIATE is SS L531 | PENDING |
-| C147 | R6 s.4 (H5-1) | P6-S142 | E4-added correction | pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and A03 (backup_restore_drill.py) | PENDING |
-| C148 | R6 s.5 | P6 abbreviations (EV-P6 s.0) | E4 fix | MON = broker/order_monitor.py | PENDING |
-| C149 | R6 s.3 | L1-019, L1-025 answers (P6 s.11) | E4 (answers follow corrections) | follow P6-S102 and P6-S093 | PENDING |
+| C132 | P6 CHECK A; R6 s.3 | P6-S042 | CORRECTED | fetch_all SS L576-586 | DONE — EV-P6 s.3.2 P6-S042 |
+| C133 | P6 CHECK A; R6 s.3 | P6-S048 | CORRECTED | _parse_ts can raise (OverflowError) | DONE — EV-P6 s.3.2 P6-S048 |
+| C134 | P6 CHECK A; R6 s.3 | P6-S051 | CORRECTED | set_mode grep; "in Live bid and ask 0.0" INTERPRETATION | DONE — EV-P6 s.3.3 P6-S051 |
+| C135 | P6 CHECK A; R6 s.3 | P6-S053 | CORRECTED | inning 3's entry is always a tick LTP | DONE — EV-P6 s.3.4 P6-S053 |
+| C136 | P6 CHECK A; R6 s.3 | P6-S078 | CORRECTED | eod_squareoff try L513, publish L514-525, except L526-527 | DONE — EV-P6 s.4 P6-S078 |
+| C137 | P6 CHECK A; R6 s.3 | P6-S087 | CORRECTED | names also in comments and display text | DONE — EV-P6 s.5.3 P6-S087 |
+| C138 | P6 CHECK A; P6 CHECK D 7; R6 s.3 | P6-S093 | CORRECTED | KNOWN DEFECT test: (a) fails as well as (c) | DONE — EV-P6 s.6.2 P6-S093 |
+| C139 | P6 CHECK A; R6 s.3 | P6-S102 | CORRECTED | a raise on the no-row recovery route ends start-up | DONE — EV-P6 s.7.2 P6-S102 |
+| C140 | P6 CHECK A; R6 s.3 | P6-S104 | CORRECTED | only main.py L3880 runs before the monitor starts | DONE — EV-P6 s.7.3 P6-S104 |
+| C141 | P6 CHECK A; R6 s.3 | P6-S122 | CORRECTED + E4 precision | submit can raise outside process exit; precision: a submit made before a worker has been started | DONE — EV-P6 s.9.3 P6-S122 |
+| C142 | P6 CHECK A; R6 s.3 | P6-S123 | CORRECTED | except L526-527 | DONE — EV-P6 s.9.3 P6-S123 |
+| C143 | P6 CHECK A; R6 s.3 | P6-S139 | CORRECTED | AP-28 "may be lost at a stop (P6-S103)" | DONE — EV-P6 s.12.2 P6-S139 |
+| C144 | P6 CHECK B; R6 s.3 | P6-M01 | MISSED adopted | bus and live_feed stored, never read | DONE — EV-P6 s.1.2 P6-M01 |
+| C145 | P6 CHECK B; R6 s.3 | P6-M02 | MISSED adopted | recorder has no duplicate check | DONE — EV-P6 s.6.3 P6-M02 |
+| C146 | P6 CHECK B; R6 s.3 | P6-M03 | MISSED adopted + E4 line fix | synchronous handlers delay their publishers; BEGIN IMMEDIATE is SS L531 | DONE — EV-P6 s.9.1 P6-M03 |
+| C147 | R6 s.4 (H5-1) | P6-S142 | E4-added correction | pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and A03 (backup_restore_drill.py) | DONE — EV-P6 s.13.3 P6-S142 |
+| C148 | R6 s.5 | P6 abbreviations (EV-P6 s.0) | E4 fix | MON = broker/order_monitor.py | DONE — EV-P6 s.0 Abbreviations (MON not carried; broker/order_monitor.py in full) and header |
+| C149 | R6 s.3 | L1-019, L1-025 answers (P6 s.11) | E4 (answers follow corrections) | follow P6-S102 and P6-S093 | DONE — EV-P6 s.11.2 L1-019 and L1-025 (answers follow P6-S102 and P6-S093; check notes quoted; Resolution lines) |
 | C150 | P7 CHECK A; R8 s.2 | P7-S009 | CORRECTED (table) | row 1: close_trade on the order-monitor thread only | PENDING |
 | C151 | P7 CHECK A; R8 s.2 | P7-S010 | CORRECTED | OM record_entry_fill omitted | PENDING |
 | C152 | P7 CHECK A; R8 s.2 | P7-S012 | CORRECTED (table) | row 5 line fix OP L2494-2502 | PENDING |
@@ -282,6 +282,18 @@ decided by the assembler; every item is for Claude.
 - N-12 (L1-016, L1-034, L1-088, R-19, R-10: precision notes). The P5 check (section C) adds precision notes to these items
   and the Round 6 record accepts them (section 2, "Section C"). They change no answer in EV-P5 s.12; they are carried in
   the dispositions of the handoffs file (EV-HO), ledger row C130.
+- N-13 (P6-S142, label after H5-1). The Round 6 record (section 4, H5-1) says SQ-1 is "ANSWERED BY THE APPROVED INDEX,
+  not a scope question" and directs one replacement only ("recorded here as pointers with no owner" -> pointers to A15
+  and A03). EV-P6 s.13.3 P6-S142 applies that replacement and keeps the label [OPEN QUESTION] and the sentence "Which
+  topic holds them?" as drafted, since no record changes them. Whether the label should change is for Claude. Reported
+  to Claude.
+- N-14 (placement of P6's adopted MISSED items; same basis as N-01). P6-M01 at the end of EV-P6 s.1.2 (construction,
+  P6-S003, P6-S004); P6-M02 at the end of s.6.3 (G28 / A4 input); P6-M03 at the end of s.9.1 (threads, H30).
+- N-15 (P6-S102, line range; same treatment as N-04). The check gives the caller's try/finally as main.py L2187-2190; the
+  Round 6 record gives L2187-2192 (L2191-2192 are blank lines at the baseline). The statement uses the record's lines.
+- N-16 (P6-S048, P6-S087). The corrected texts follow the check's wording; the record's added detail (P6-S048: "for a
+  timestamp near year 1"; P6-S087: its five examples, used in the corrected sentence with "the check lists the others")
+  is in the Resolution lines.
 
 ## 4. Self-check
 

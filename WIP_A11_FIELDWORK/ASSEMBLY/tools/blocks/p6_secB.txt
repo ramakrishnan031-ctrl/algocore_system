@@ -1,0 +1,31 @@
+## B. MISSED items
+
+STATUS: DONE
+
+- P6-M01 [FACT] (construction; L1-017 family, A11 side) The tracker stores `bus` (ST L135) and `live_feed` (ST L139) and never
+  reads `self._bus` or `self._live_feed` again (grep of ST: L135 and L139 only; the subscriptions use the parameter `bus`,
+  L194-195). The class docstring says "live_feed -- used for last-price fallback in EOD handler" (ST L108), while the EOD
+  handler's fallback is the tick-fed `_last_price`, else the inning's entry price (ST L447-448). So main.py's
+  `live_feed=live_feed` argument (main.py L2949) has no effect inside ST. P6-S003 and P6-S004 list the argument and the
+  store of the attribute but not that it is unused, and the docstring difference is not among the comment differences of
+  the L1-017 answer.
+- P6-M02 [FACT; consequence INTERPRETATION] (G28 / A4 input) The recorder has no duplicate or idempotence check: every
+  `OrderFilled` and `PositionClosed` that reaches it inserts new rows (SR L149, L175, L190), the three tables have no
+  UNIQUE key (core/schema.sql L1050-1077, L1083-1115, L1123-1140), and the store's insert has no predicate
+  (core/state_store.py L2554-2571). So a repeated event for one order or trade (for example a fill published again after a
+  restart, the case P6-S103 leaves to FH-37 and P7) adds a second `order_execution_log`, `market_execution_context` or
+  `trade_slippage_log` row, which the readers of P6-S087 then count. The draft records the missing UNIQUE (P6-S090) and the
+  tracker's protection by UNIQUE (P6-S048), but not this consequence for the recorder's own rows.
+- P6-M03 [INTERPRETATION] (H30) The tracker's synchronous handlers delay their publishers' threads. With `enabled` true,
+  `_on_position_closed` runs on the publisher's thread (core/events.py L325-327) the trades read (ST L280-283), the
+  inning-1 INSERT in a `BEGIN IMMEDIATE` transaction that can wait up to the 30 s busy timeout (core/state_store.py L112,
+  L2807; L536 opens the transaction), the alert's trades read and the synchronous `notifier.send` call (ST L705-708,
+  L737-742; what `send` does is A14's), `is_market_open` and possibly the inning-2 INSERT (ST L517). For OP's publish this
+  is the "order-monitor" thread inside `_handle_exit_fill` (P6-S075), so the monitor's poll cycle for every watched order
+  and OP's remaining exit-fill steps (OP L2488 onwards) wait for it; for the reconciler and the CNC GTT monitor it is
+  their reconcile pass. `_on_eod_complete` likewise runs every close's UPDATE (under the tracker's lock) and alert on the
+  EOD publisher's thread, inside FundManager's RLock on the daily-loss path (P6-S120). The draft names the threads
+  (P6-S040, P6-S069, P6-S116) and the waits on the tracker's lock (P6-S120), but not this delay of the publishers. Not
+  reached at the committed `enabled: false` (P6-S013).
+
+## C. Inherited items and M1 records

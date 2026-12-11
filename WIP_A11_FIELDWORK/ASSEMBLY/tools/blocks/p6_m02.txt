@@ -1,0 +1,11 @@
+- P6-M02 [FACT; consequence INTERPRETATION] (G28 / A4 input) The recorder has no duplicate or idempotence check: every
+  `OrderFilled` and `PositionClosed` that reaches it inserts new rows (SR L149, L175, L190), the three tables have no
+  UNIQUE key (core/schema.sql L1050-1077, L1083-1115, L1123-1140), and the store's insert has no predicate
+  (core/state_store.py L2554-2571). So a repeated event for one order or trade (for example a fill published again after a
+  restart, the case P6-S103 leaves to FH-37 and P7) adds a second `order_execution_log`, `market_execution_context` or
+  `trade_slippage_log` row, which the readers of P6-S087 then count. The draft records the missing UNIQUE (P6-S090) and the
+  tracker's protection by UNIQUE (P6-S048), but not this consequence for the recorder's own rows.
+  (added at check: P6 CHECK section B)
+  Resolution (Round 6 record, section 3, MISSED M02): ADOPTED. The three tables have only an AUTOINCREMENT id and no
+  UNIQUE (core/schema.sql L1050-1140; no UNIQUE index in any .sql or .py), so a repeated event adds rows.
+

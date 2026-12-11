@@ -1,0 +1,12 @@
+- N-13 (P6-S142, label after H5-1). The Round 6 record (section 4, H5-1) says SQ-1 is "ANSWERED BY THE APPROVED INDEX,
+  not a scope question" and directs one replacement only ("recorded here as pointers with no owner" -> pointers to A15
+  and A03). EV-P6 s.13.3 P6-S142 applies that replacement and keeps the label [OPEN QUESTION] and the sentence "Which
+  topic holds them?" as drafted, since no record changes them. Whether the label should change is for Claude. Reported
+  to Claude.
+- N-14 (placement of P6's adopted MISSED items; same basis as N-01). P6-M01 at the end of EV-P6 s.1.2 (construction,
+  P6-S003, P6-S004); P6-M02 at the end of s.6.3 (G28 / A4 input); P6-M03 at the end of s.9.1 (threads, H30).
+- N-15 (P6-S102, line range; same treatment as N-04). The check gives the caller's try/finally as main.py L2187-2190; the
+  Round 6 record gives L2187-2192 (L2191-2192 are blank lines at the baseline). The statement uses the record's lines.
+- N-16 (P6-S048, P6-S087). The corrected texts follow the check's wording; the record's added detail (P6-S048: "for a
+  timestamp near year 1"; P6-S087: its five examples, used in the corrected sentence with "the check lists the others")
+  is in the Resolution lines.

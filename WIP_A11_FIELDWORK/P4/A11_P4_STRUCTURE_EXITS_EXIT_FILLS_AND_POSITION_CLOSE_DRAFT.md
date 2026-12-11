@@ -346,8 +346,8 @@ structure_exit_enabled true (P4-S010). Thread: "candle-store-timer" (P4-S016).
   flatten the fallback is 0.0, which selects MARKET (L436-442).
 
 ## 3. The structure trail of the stop-loss (C10)
-STATUS: IN PROGRESS, continues at SEM L564 (sub-section 3.2). Statements so far P4-S054 to P4-S063. Code: SEM
-L514-598 (_trail_sl), L602-618 (_get_sl_leg), L634-665 (_ltp, _tick_for, _candle_ts); PM L30-57, L162-216 (A09, call
+STATUS: DONE (11-Dec-2026). Statements P4-S054 to P4-S074. Code: SEM
+L514-598 (_trail_sl), L602-618 (_get_sl_leg), L634-665 (_ltp, _tick_for, _candle_ts); PM L30-57, L162-217 (A09, call
 site only); ZA L1084-1155 (A04 contract). Reachable only with structure_exit_enabled true (P4-S010). Thread:
 "candle-store-timer" (P4-S016).
 
@@ -407,9 +407,88 @@ site only); ZA L1084-1155 (A04 contract). Reachable only with structure_exit_ena
 - P4-S063 [INTERPRETATION] A candle that closed through the band without a strong close (P4-S054) leads the trail to
   propose a stop just beyond that same band; for LONG the proposal lies below band_low by sl_buffer_pct, which may be
   above the close. It is the wrong-side guard, with the quote or, when the quote fails, is missing or is not positive,
-  the candle's close, that stops such a modify; on a candle that did not cross the band at committed values (break
-  buffer 0.0 below the stop buffer 0.2) the close is already beyond the proposed stop apart from the half tick of the
+  the candle's close, that stops such a modify; on a candle that did not cross the band at committed values (break_buffer_pct
+  0.0, smaller than sl_buffer_pct 0.2) the close is already beyond the proposed stop apart from the half tick of the
   nearest rounding.
+
+### 3.2 The modification, its rounding, its result, and what is recorded
+- P4-S064 [FACT] The limit: the order side is "SELL" for LONG and "BUY" for SHORT (L564); `new_limit =
+  calc_sl_limit_price(exit_side, new_sl, self._sl_limit_offset_pct, tick_size=tick)` (L565-567) is computed before, and
+  outside, the try that guards the modify. A09's helper (PM L162-217) raises ValueError for `trigger_price <= 0`
+  (L201-204), `offset_pct < 0` (L205-206) and a side other than BUY or SELL (L214-217); SELL returns `round_to_tick(
+  trigger * (1.0 - offset), tick, mode="down")` (L208-210) and BUY `round_to_tick(trigger * (1.0 + offset), tick,
+  mode="up")` (L211-213). The offset is a fraction: main.py passes `getattr(app_config.system.capital,
+  "sl_limit_offset_pct", 0.005)` (main.py L3829-3830), stored with `float()` (SEM L125); loader default 0.005 with the
+  validator `v < 0 or v >= 0.10` raising (CL L346, L357-363); committed 0.005 (SYS L204).
+- P4-S065 [INTERPRETATION] (R-15 A09 PD-04, added side) On this path the helper's ValueError branches are not reached
+  with ordinary values: the side is always SELL or BUY (L564); the configured offset is validated >= 0; a LONG new_sl
+  exceeds a positive current stop (L536-541); and a SHORT new_sl <= 0 is stopped first by the wrong-side guard whenever
+  the LTP or the fallback close is >= new_sl (L556-562). Were one raised, it would leave `_trail_sl` and
+  `_process_close` and end in on_1m_close's handler (ERROR "structure_exit_manager.on_close_error", L179-185). PD-04's
+  case does reach this caller: a LONG stop trailed to a trigger below about 0.0503 at the default offset and tick (one
+  0.05 tick: 0.05 x 0.995 = 0.04975, floored to 0.0) gives `new_limit` 0.0, possible only when the stored stop is
+  positive and lower still (L536-541); the manager does not check the returned limit, and the adapter snaps only a
+  price > 0 (ZA L1111-1112), so the modify would carry price 0.0. The broker's answer to that: UNKNOWN / NOT
+  ESTABLISHED.
+- P4-S066 [FACT] (A04 contract) The modify: `self._adapter.modify_order(order_id, price=new_limit,
+  trigger_price=new_sl, symbol=symbol)` (L569-571) inside `try/except Exception` that logs WARNING
+  "structure_exit.modify_raised" with the error text and returns (L568-577). ZA.modify_order (L1084-1155): with a
+  symbol, it snaps a positive price and a positive trigger to the nearest tick of `_resolve_tick(symbol)` (L1109-1114)
+  before the paper branch (L1116-1126: success without a broker call; paper only, not traced); Live acquires a limiter
+  token outside its try (L1128) and calls `kite.modify_order(variety="regular", order_id=..., price=..., quantity=None,
+  trigger_price=...)` (L1130-1137); a Kite exception is logged and returned as `ModifyResult(success=False,
+  reason=str(exc))` (L1141-1147). So the limiter's BrokerRateLimitError and RateLimitAbortedError (broker/
+  rate_limiter.py L191, L215, L239; core/exceptions.py L243, L284) are what reaches the manager's handler at L572,
+  after up to the limiter's wait on the timer thread (rate_limiter L202-246), and a broker refusal arrives as success
+  False.
+- P4-S067 [FACT] The result: when `getattr(result, "success", False)` is true the debounce for (trade, candle) is set
+  under the lock (L579-581) and INFO "structure_exit.sl_trailed" is logged with trade, symbol, direction and the old and
+  new stop rounded to two decimals (L582-589); otherwise WARNING "structure_exit.modify_failed" with new_sl and
+  `getattr(result, "reason", "")` (L590-598), leaving the prior stop (comment L591). No alert is sent on any trail
+  outcome (no notifier call in L514-598).
+- P4-S068 [FACT] (L1-033) Rounding before and inside the modify: the manager sends a trigger rounded to the nearest tick
+  (L529) and a limit rounded down (SELL) or up (BUY) from trigger x (1 -/+ offset) (L565-567), both on the tick from
+  `_tick_for`; the adapter's modify rounds both again to the nearest tick of its own tick source (ZA L1109-1114),
+  commented "Nearest-tick — modify carries no order_type/side, and place_order also rounds the SL trigger to nearest"
+  (ZA L1105-1108), while place_order rounds an SL limit directionally and the trigger to the nearest tick (ZA
+  L1438-1447).
+- P4-S069 [INTERPRETATION] (L1-033) The manager's tick and the adapter's come from the same InstrumentCache object
+  (main.py L3824 and L2522, both `instrument_cache` from L2441) and fall back to the same DEFAULT_TICK (SEM L650-656;
+  ZA L1397-1406); a price already on a multiple of that tick is unchanged by the adapter's nearest rounding (Decimal
+  ROUND_HALF_UP of a whole quotient, broker/slippage_engine.py L175-186). So the adapter's nearest re-rounding leaves
+  the manager's directional limit as it is, and A04's asymmetry (OA-12) does not change what this caller sends; the
+  two ticks differ only for a NaN tick (SEM L654; ZA L1397; P4-S045), where the adapter's result is not traced
+  (A04, A09).
+- P4-S070 [FACT] No database write and no event on the trail: `_trail_sl` makes one read (`_get_sl_leg`) and calls
+  only `_ltp`, `calc_sl_limit_price`, `modify_order` and the logger (L514-598). The orders row keeps the trigger_price
+  and price written at placement: every "UPDATE orders" in non-test code sets status, fill fields or
+  reconciliation_status only (git grep: SS L1125, L3186; OM L740; SEM L399; capital/kill_switch.py L1651;
+  orders/eod_squareoff.py L902, L997; ORC L507, L1775; scripts/check_vm_state.py L163; scripts/eod_cleanup.py L149,
+  L161). The trades table has no current-stop column (sl_initial, core/schema.sql L132; sl_trail_count, L183), and the
+  only non-test writer of sl_trail_count is OP L2499-2502, on the CO_PLUS_TGT close path (section 5).
+- P4-S071 [INTERPRETATION] Because the stop compared with is the database row (P4-S059) and the trail never writes it,
+  each later candle compares its proposal with the placement-time stop, not with the stop last sent to the broker. A
+  LONG trail that moved the broker stop up to one zone can, on a later candle whose high lies below that zone's
+  band_low (so a lower zone is selected, L263-270), propose a lower stop that is still above the stored one; it passes
+  the only-tighten test (L540-541) and the modify would lower the broker's stop (SHORT symmetric). The "never widens
+  risk" intent (docstring L39) thus holds against the stored stop, not against the broker's current stop after a
+  trail, and the INFO line's "old_sl" is the stored value. Whether this occurred: UNKNOWN / NOT ESTABLISHED (the manager
+  is not constructed at the committed configuration, P4-S010).
+- P4-S072 [INTERPRETATION] (C11) `current_sl` falls back to the row's limit `price` when trigger_price is NULL or 0
+  (L535): for a SELL stop the limit lies below the trigger by the offset, so the only-tighten test would then compare
+  with a value lower than the real trigger. Both NULL or 0 gives 0.0 and a silent return (L536-537).
+- P4-S073 [INTERPRETATION] (L1-059, P4 side) Synthetic candles drive the trail like real ones (P4-S031): each carries its
+  own minute timestamp, so it passes the debounce, and with high = low = close = the previous close it selects a zone
+  and proposes a stop; the wrong-side guard then uses the quote, or the synthetic close as fallback.
+- P4-S074 [FACT] (SE4, single SL owner; E18 own side, section 9) The other non-test callers of `modify_order` are
+  BreakevenManager (orders/breakeven_manager.py L289) and SmartTgtManager (orders/smart_tgt_manager.py L596) (git grep
+  of ".modify_order(" in non-test code; ZA L1131 is the adapter's own Kite call). No non-test code constructs
+  BreakevenManager (git grep "BreakevenManager(" finds only its docstring, L65; main.py contains no "breakeven"), and
+  OP's reference defaults to None (OP L577, L622); OP registers trades with SmartTgtManager only for protocol
+  CO_PLUS_TGT (OP L2204-2208), while the structure exit acts only on LIMIT_TRIPLE (SEM L242-246). The boot guard blocks
+  the start when an enabled strategy has `trailing_sl_enabled` true (P4-S002; core/config_auditor.py L222-239), the
+  flag OP's breakeven registration needs (OP L2174-2179). The manager checks none of this at run time: it reads no other
+  manager's state, and its lock guards only the debounce map (L520, L580).
 
 ## 4. The exit-fill dispatcher and the exit-leg branches (FH-02, FH-03, FH-04)
 STATUS: IN PROGRESS

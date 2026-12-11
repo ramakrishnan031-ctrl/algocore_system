@@ -789,7 +789,7 @@ monitor's poll thread, inside the OrderFilled dispatch (P4-S076).
   reads the CancelResult and writes no CANCELLED: a sibling's orders row changes only when the monitor reports the
   cancel (OrderStatusChanged(CANCELLED) to OM, P4-S085), and OP's status handler then removes and logs the sibling
   (P4-S082). A refused or raised cancel leaves the sibling live at the broker with a WARNING only: no retry, no alert,
-  no kill. If that sibling then fills, its OrderFilled reaches `_handle_exit_fill`, the compare-and-swap is lost and the
+  no kill. If that sibling then fills and is in the fill map (P4-S077), its OrderFilled reaches `_handle_exit_fill`, the compare-and-swap is lost and the
   handler returns at L2379-2385 ("already_closed"), so the position the second fill opens is not handled by this code
   (A12's reconciliation, section 8).
 - P4-S124 [INTERPRETATION] An EXPIRED SL or TGT row is not terminal here (L4510) and is sent a cancel; a row whose
@@ -806,7 +806,51 @@ monitor's poll thread, inside the OrderFilled dispatch (P4-S076).
   against its cancel.
 
 ## 7. Later exit-leg events: partial, cancelled, rejected, failed, expired (B7)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S127 to P4-S135. Code: as sections 4 to 6; MON (A04) for what is published.
+"Exit leg" means an SL, TGT or EOD order after its placement (placement-time rejection is P1's and P2's). Thread: the
+order monitor's poll thread.
+
+- P4-S127 [INTERPRETATION] A partial fill of a working exit leg: the monitor stores the cumulative quantity and price on
+  its watch entry and publishes OrderStatusChanged(PARTIAL) when the state changes (MON L895-908); OM writes the orders
+  row PARTIAL with that quantity (P4-S085); OP returns (L1939-1940); no OrderFilled is published (MON L979) and no
+  timeout, cancel or alert follows (P4-S090). The trades row keeps its status and entry qty_filled, no P&L is booked and
+  no capital is released for the exited part; the other resting leg (the OCO sibling) stays for its full quantity. If
+  the leg later completes, the normal close follows with the full fill (section 5).
+- P4-S128 [INTERPRETATION] A partial fill followed by a terminal state (Kite CANCELLED, or REJECTED mapped to FAILED):
+  the monitor publishes OrderPartiallyTerminated first (MON L1033-1051), which OP takes for an exit leg by removing the
+  entry and logging WARNING "order_placer.partial_terminated_exit_leg_skipped" (P4-S081); then OrderStatusChanged with
+  the terminal status and the partial quantity (MON L1064), which OM writes to the row (P4-S085) and OP's status
+  handler ignores because the entry is gone (OP L1945-1946). Nothing records the exited part on the trade (no close,
+  no P&L, no release), nothing protects the quantity that remains, and no alert is sent.
+- P4-S129 [INTERPRETATION] A zero-fill CANCELLED or FAILED exit leg: OM writes the row (P4-S085) and OP removes the
+  entry and logs WARNING "order_placer.terminal_status_exit_leg_skipped" (P4-S082). This one branch serves the
+  expected cancels (the structure exit's resting-exit cancel, P4-S037; the OCO sibling cancel, P4-S122; other paths'
+  cancels) and an unexpected loss of protection alike: the code does not distinguish them, places no new leg and sends
+  no alert. Whether another part re-protects a trade whose resting leg was cancelled or rejected by the broker is
+  outside P4's code (P2 protection failure; P7 consolidation).
+- P4-S130 [FACT] A REJECTED or EXPIRED exit leg as such never reaches OP: the monitor maps a Kite REJECTED to FAILED
+  (MON L782-783) and has no mapping for EXPIRED, which it logs as "order_monitor.unknown_status" on every poll with no
+  transition (MON L785-790), keeping the order watched; the exit-leg exemptions keep any timeout from ending that
+  watch (P4-S090). OP's map entry and OM's row stay as they were.
+- P4-S131 [INTERPRETATION] An exit leg that fills after its trade was already closed (the OCO sibling that was not
+  cancelled in time, P4-S123; or a fill after another path closed the trade) reaches `_handle_exit_fill` only if still
+  in the map, loses the compare-and-swap and is logged as "order_placer.exit_fill_already_closed" (OP L2379-2385); the
+  second fill's quantity, price and costs are recorded nowhere on the trade, and no capital or reverse-position
+  handling follows in this code.
+- P4-S132 [INTERPRETATION] The structure exit's EOD leg is not in OP's map (P4-S050): its partial, terminal and fill
+  events update only its orders row through OM (when the row exists, P4-S052); a failed, cancelled or partly filled
+  flatten leaves the trade EXITING with no further action from this code (section 8). The emergency exit's EOD leg
+  (P2's, OP L3977) is in the map and follows P4-S127 to P4-S131 like an SL or TGT leg.
+- P4-S133 [INTERPRETATION] An exit leg whose history comes back empty is handled as an orphan with a soft kill and a
+  CRITICAL alert and is untracked (P4-S091); no event reaches OP or OM, so its map entry stays and its row keeps its
+  last status.
+- P4-S134 [INTERPRETATION] What stays unrecorded in this code after these events: the quantity of a partially filled
+  exit leg on the trade (trades has no exit-quantity column, P4-S104; the orders row carries it, P4-S085, but a COMPLETE
+  row may carry 0, P4-S087); the P&L and capital of any exit that does not end in a won close; the loss of a resting
+  leg; and an EXPIRED status.
+- P4-S135 [UNKNOWN / NOT ESTABLISHED] (R-16 A10 AL-10, A11 side) How often any of P4-S127 to P4-S133 occurred in
+  production, and how the broker reported partial fills of exit legs (the monitor reads a status "PARTIAL", MON L86,
+  L773-774, and takes the fill figures from the last history entry, MON L762-765): static reading cannot establish it.
 
 ## 8. Partial versus full exit, the close and the handoff to A12 (G27); the status writes in this code (A4 input)
 STATUS: IN PROGRESS

@@ -839,7 +839,7 @@ STATUS: DONE
 - P3-S089 FACT (STM: what ties a trade to the manager and to its protective order): in memory, `_tracked`
   (P3-S016), `_pending_modify` and `_inflight_futures` (P3-S048); stored, one `smart_tgt_state` row per tracked trade,
   inserted at registration, updated after each successful trail and deleted at unregistration (P3-S050), and removed
-  for all trades by scripts/eod_cleanup.py step 3 (P3-S029). No order id is stored: each modify looks up the CO entry
+  by scripts/eod_cleanup.py step 3 when the trade is not OPEN or PARTIAL (P3-S029). No order id is stored: each modify looks up the CO entry
   row by trade_id (P3-S084 (b)) and modifies that row's `order_id` (STM L560, L597). At the exit fill OP copies the
   stored `trail_count` into `trades.sl_trail_count` before unregistering (OP L2488-2506; core/schema.sql L183).
 - P3-S090 FACT (STM restore): the only restore is `start()` reading every `smart_tgt_state` row into `_tracked`, with
@@ -847,7 +847,7 @@ STATUS: DONE
   targets, in-flight futures and failure counts are not stored and not restored. The reconnect recompute (P3-S045) is
   not a restore: it works on trades already in `_tracked`.
 - P3-S091 INTERPRETATION (STM restore on the committed wiring): no registration writes rows (P3-S012) and step 3 of
-  eod_cleanup deletes any rows daily (P3-S029), so a restart normally restores nothing; whether the production
+  eod_cleanup deletes the rows of trades not OPEN or PARTIAL (P3-S029), so a restart normally restores nothing; whether the production
   database holds `smart_tgt_state` rows is UNKNOWN / NOT ESTABLISHED. For a restored trade, a modify that the broker
   applied but whose success was not stored (the process stopped between L596 and L646) leaves the older stop in the
   row; the code's own comment says the effect is at worst one wasted modify (L636-644).

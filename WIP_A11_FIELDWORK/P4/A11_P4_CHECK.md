@@ -9,7 +9,7 @@
 - Role: P4 checker (read-only). No finding classification (ISSUE / MATCH) is made here.
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS, continues at P4-S026
+STATUS: IN PROGRESS, continues at P4-S065
 
 Checked at the baseline (legacy clone 970aabf). Verdicts: CONFIRMED / CORRECTED / NOT SUPPORTED / OUT OF SCOPE. Every
 verdict below was made by opening the cited lines; no other draft or check was used as evidence.
@@ -41,6 +41,45 @@ verdict below was made by opening the cited lines; no other draft or check was u
 | P4-S023 | CONFIRMED | Label right (INTERPRETATION); SS L1240-1248 (inner JOIN on ENTRY, ORDER BY t.symbol only). |
 | P4-S024 | CONFIRMED | sr_detector/zone_cache.py L36-39, L41-49, L75-76; SEM reads only support/resistance, confidence, band_low, band_high (L264-277, L289-292, L311, L341, L526-528); SYS L537 = 1800. |
 | P4-S025 | CONFIRMED | SEM L256-277. |
+| P4-S026 | CONFIRMED | SEM L266, L273; sr_detector/models.py L87-101 (confidence L96); `confidence_class` is a field of SRAnalysis (models.py L189-207, L207; constant L175), not of ScoredZone; CL L1595-1600. |
+| P4-S027 | CONFIRMED | Label right (INTERPRETATION). |
+| P4-S028 | CONFIRMED | SEM L281-298. |
+| P4-S029 | CONFIRMED | Import SEM L70 (comment L67-69); sr_detector/retest_confirm.py L130-137 as stated. |
+| P4-S030 | CONFIRMED | Label right. For LONG (is_long=False) `pos = (high - close)/rng >= 0.6`, i.e. the close in the lowest 40% of the range; the ledger names RT-02 (L1-077) and OIR A08-22 on this reading. |
+| P4-S031 | CONFIRMED | Label right (INTERPRETATION). CS L331-347 (flat synthetic candle, ts = close_ts); SEM L266, L289 (for band_low >= 0 and buf >= 0, `close < band_low*(1-buf)` cannot hold when `band_low < close`); degenerate branch retest_confirm.py L134-135. |
+| P4-S032 | CONFIRMED | SEM L281-298, L219-225. |
+| P4-S033 | CONFIRMED | SEM L300-347. |
+| P4-S034 | CONFIRMED | Label right; SEM L330-347 (`except Exception: pass`, no log). |
+| P4-S035 | CONFIRMED | SEM L349-363; SS L505-543 (BEGIN IMMEDIATE L531, COMMIT L533, ROLLBACK L536, re-raise L541). |
+| P4-S036 | CONFIRMED | Label right. core/schema.sql L291-300 (RAISE(ABORT) only when NEW.status <> OLD.status from a terminal OLD); EXITING is in the trades CHECK (core/schema.sql L159). |
+| P4-S037 | CONFIRMED | SEM L365-410; ZA L1021-1025 default variety "regular". My git grep (all tracked files) finds `_SL_LIVE_EXCLUDE`/`_RESTING_EXIT_EXCLUDE` only at SEM L75-76 plus comments/docs (orders/breakeven_manager.py L399 comment, a docs/audit file, a test). |
+| P4-S038 | CONFIRMED | ZA L1026-1030 (docstring), L1058 (acquire outside the try), L1060-1074 (CancelResult success=False); core/schema.sql L291-300 (only trigger on a status), L343-346 (orders CHECK has no REJECTED); MON L782-783. |
+| P4-S039 | CONFIRMED | Label right (INTERPRETATION). |
+| P4-S040 | CONFIRMED | SEM L412-442. |
+| P4-S041 | CONFIRMED | SEM L620-632; ZA L1266 (acquire outside try), L1268-1271, L1276-1288. Not stated: the int()/float() conversions of each row (ZA L1278-1288) are outside the try too, so a malformed row raises out of get_positions; SEM's L626 catches it and returns None (the local-quantity flatten). |
+| P4-S042 | CONFIRMED | Label right (INTERPRETATION); ZA L1277; SEM L629-632, L421-426, L317-325. |
+| P4-S043 | CONFIRMED | Label right; SEM L429, L629-631; SS L1247-1248. |
+| P4-S044 | CONFIRMED | SEM L647-656, L62, L438; PM L27, L124, L127-153; SYS L206; CL L351, L374-379; ZA L567-569, L1383-1407, L1436-1452; main.py L3824. |
+| P4-S045 | CONFIRMED | Label right. Same InstrumentCache object proved from code: main.py L2441 (load), L2522 (`broker_adapter.set_instrument_cache(instrument_cache)`), L3824; broker/slippage_engine.py L175-186; NaN case SEM L654, ZA L1397. |
+| P4-S046 | CONFIRMED | SEM L444-458; ZA L494-506 (defaults), L560-562, L587, L622, L655-661; core/ids.py L104-124 (`tag[:16]`). |
+| P4-S047 | CONFIRMED | ZA L505, L531-534, L647-653 (price None for MARKET, market_protection passed as None); the "omits" rests on the adapter comment, as stated; broker behaviour UNKNOWN as stated. |
+| P4-S048 | CONFIRMED | SEM L460-477; MON L284-285, L289-293. |
+| P4-S049 | CONFIRMED | SEM L479-510. |
+| P4-S050 | CONFIRMED | Writes to `_fill_map` in non-test code are all inside OP (OP L824 rehydration; placements L1590, L1630, L1655, L2634, L2786, L3050, L3071, L3278, L3708; pops L1695, L1811, L1944, L2100, L2296); no other module writes it (git grep). SEM holds no placer reference (L97-125). OP L1774-1780; comment OP L403-404. |
+| P4-S051 | CONFIRMED | Label right (INTERPRETATION). OrderFilled published at MON L999-1012 with the adapter's internal id; sync subscriber OP L693 returns (OP L1778-1780); the only other subscriber, the slippage recorder (orders/slippage_recorder.py L113, async), only writes execution-log rows. Stuck-EXITING resolution is ORC's (orders/order_reconciler.py L948-951, L1502-1518; A12). |
+| P4-S052 | CONFIRMED | Label right (INTERPRETATION). SEM L462-477 then L479-501; OM L148-171, L737-752 (`WHERE order_id = ?`, no row matched raises nothing); SS L1074-1075. |
+| P4-S053 | CONFIRMED | SEM L634-645; ZA L1774. |
+| P4-S054 | CONFIRMED | git grep "_trail_sl" in non-test code: SEM L225 and L514 only. SEM L214-225, L294-298. |
+| P4-S055 | CONFIRMED | SEM L136, L517-522, L579-581, L658-665; uses of `_last_sl_move_candle_ts` in non-test code: L138, L521, L581 only (git grep). |
+| P4-S056 | CONFIRMED | Label right (INTERPRETATION). Note: every CandleData from the store carries `ts=close_ts` (CS L325, L343), so the "" key arises only for a candle object without ts (a test double). |
+| P4-S057 | CONFIRMED | SEM L524-529, L131, L650-656; PM L46-57; CL L1589, L1595-1607; SYS L635. |
+| P4-S058 | CONFIRMED | My grep matches. Precision: the reader at screening/retest_monitor.py L297 is `RetestDiverter.__init__` (class at L264), built at main.py L3789-3792 with `config=_sr_cfg` (L3791), not the RetestMonitor class; the reference given is right. |
+| P4-S059 | CONFIRMED | SEM L531-537, L602-618; SS L564-574 (fetch_one, no transaction), L215-225. |
+| P4-S060 | CONFIRMED | Label right (INTERPRETATION); core/schema.sql L343-346, L364; SEM L606-611. |
+| P4-S061 | CONFIRMED | SEM L540-543. |
+| P4-S062 | CONFIRMED | SEM L545-562. |
+| P4-S063 | CONFIRMED | Label right (INTERPRETATION). The last clause reads awkwardly: for a candle whose close stayed at or above band_low (LONG), the close lies above the proposed stop band_low x 0.998 except within the half tick of nearest rounding, so the close fallback alone passes the wrong-side guard; that is what the code gives (SEM L526-529, L548-555). |
+| P4-S064 | CONFIRMED | SEM L564-567, L125; PM L162-217; main.py L3829-3830; CL L346, L357-363; SYS L204. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

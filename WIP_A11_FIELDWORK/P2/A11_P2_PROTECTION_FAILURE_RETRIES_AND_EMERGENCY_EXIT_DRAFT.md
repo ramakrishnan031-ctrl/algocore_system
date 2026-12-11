@@ -1031,7 +1031,105 @@ ESTABLISHED (P2-S185).
   chain uses neither.
 
 ## 9. Locks, threads, callbacks, restart and errors for this code (H30 to H32), and precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S187 to P2-S201. Mostly a consolidation of sections 1 to 8 for P7, with the
+added facts proved here.
+
+### 9.1 Threads, callbacks and schedules (H30)
+- P2-S187 [FACT] The manager's thread is named "tgt-retry-manager" and is a daemon (TRM L109-111); it wakes every
+  poll_interval_sec (P2-S007). The feed's consumer thread calls each registered callback inside a try that logs CRITICAL
+  and does not re-raise, so that "consumer thread must be immortal" (data/live_feed.py L602-618). An exception that
+  leaves _on_ltp_tick_for_retry (P2-S097, P2-S102, P2-S111, P2-S146) therefore ends OP's handling of that batch and is
+  logged by the feed, not by OP. The healthcheck reads the manager's health_snapshot as a provider (main.py L4080;
+  P2-S045). P1's fill handling runs the emergency exit at OP L2940 (pointer).
+- P2-S188 [INTERPRETATION] (E19) The exit retry has no timer: it fires only on a tick with LTP > 0 for the queued symbol
+  (P2-S095, P2-S106), and the 180 s stale test runs only when an entry fires (P2-S099). An entry whose symbol receives no
+  qualifying tick is never retried, dropped or escalated, and stays in the map until the process ends; the position
+  then has no SL and no TGT from this path. Whether that occurred is UNKNOWN / NOT ESTABLISHED.
+- P2-S189 [FACT] The callback: the bound method _on_ltp_tick_for_retry is registered once per OP instance through the
+  flag (P2-S090), held by the feed as a WeakMethod (data/live_feed.py L224-227) and never removed (P2-S090). The feed
+  calls it with every validated batch, whatever the symbols (L593-606); OP returns at once when its map is empty (OP
+  L3444-3446).
+
+### 9.2 Locks (H30)
+- P2-S190 [FACT] The locks P2's code takes: TRM _cycle_lock (TRM L96-98; taken without blocking, L260-267); OP
+  _pending_exit_retry_lock (threading.Lock, OP L651) for the map's three writers and the tick mapping (OP L3386-3395,
+  L3444-3486, L3594-3595); OP _fill_map_lock (threading.Lock, OP L647) for fill-map inserts only (OP L2785-2794,
+  L3976-3985, and the exit retry's inserts in L3705-3756); each store write's transaction, which begins with BEGIN
+  IMMEDIATE and rolls back and re-raises on error (SS L506-541); the feed's lock in register_callback and in the dispatch
+  snapshot (data/live_feed.py L218, L593-596); the kill switch's lock inside hard_kill (A13). OP holds none of its own
+  locks during a broker call: the retries run after the map lock is released (OP L3488-3489), and the fill-map lock
+  covers only the dict insert. The map lock is held while instrument_cache.get_by_symbol runs for every pending entry
+  (OP L3449-3453; P2-S086).
+- P2-S191 [INTERPRETATION] No lock spans a whole P2 action on a trade (guards, broker call, local records), so each guard
+  in section 7 is a check-then-act across broker calls (P2-S172). P2's code does not nest two of OP's locks in the lines
+  read, so it shows no lock-order cycle among them; a store transaction can wait on another writer (BEGIN IMMEDIATE; the
+  busy behaviour is A03's, pointer).
+
+### 9.3 Restart and recovery (H31)
+- P2-S192 [FACT] At boot main.py starts the manager (main.py L3977); its first cycle reads every flagged OPEN or PARTIAL
+  trade (P2-S021), with the backoff measured from the stored tgt_last_retry_at (P2-S025, P2-S026), so the TGT retry
+  carries across a restart. The exit-retry map and the registration flag start empty (OP L650-653), and OP has no code
+  that refills them: the map is written only at OP L3387, L3485 and L3595 (grep of OP). P2-S177 and P2-S178 give what is
+  lost. The fill map's rebuild at boot is FH-37 (rehydrate_fill_map, OP L773; P7, cited).
+
+### 9.4 Errors (H32)
+- P2-S193 [FACT] What each P2 path catches and what escapes:
+  (a) TRM cycle: a candidate-read error gives ERROR and an empty, "clean" cycle (P2-S022, P2-S046); an exception from
+      retry_tgt_for_trade gives ERROR "tgt_retry_manager.retry_raised" with the traceback and the outcome "failed" (TRM
+      L310-320); an exception from _apply_outcome leaves the cycle and counts as a cycle failure (P2-S040 to P2-S042).
+  (b) retry_tgt_for_trade: a BrokerError from the TGT placement is caught in LIM (P2-S065); a quote failure gives no band
+      (P2-S059); a ValueError or RateLimitAbortedError from the adapter, an error from the guards' reads, and an error
+      from resolve (P2-S069) escape to the caller; a persist error is caught and the TGT cancelled (P2-S071); a
+      registration error is caught and the result is still "placed" (P2-S072).
+  (c) Exit retry: placement errors are split into LTP-validation (re-queue or escalate) and other (escalate) (P2-S104,
+      P2-S105); persist errors give a cancel and the hard kill (P2-S112); registration and verify errors give CRITICAL
+      only (P2-S116, P2-S117); errors in the mapping loop, from retry_tgt_for_trade at OP L3541 or from resolve at L3664
+      escape to the feed (P2-S097, P2-S102, P2-S111, P2-S187).
+  (d) Emergency exit: positions-read, LTP and tick errors become fallbacks (P2-S140, P2-S143, P2-S144); the price
+      helper's errors escape (P2-S146); an order error gives CRITICAL and False (P2-S150); persist, registration and
+      track errors give ERROR and True (P2-S154); the alert never raises (P2-S157); the resting-exit read error gives
+      WARNING and no cancel (P2-S131); each cancel error gives CRITICAL (P2-S159); the EXITING write error gives WARNING
+      (P2-S127).
+  (e) Hard-kill helper: every exception is caught (P2-S119).
+- P2-S194 [INTERPRETATION] (H32) P2's code sends a notification for a TGT-retry success or give-up (P2-S030, P2-S032) and
+  for an accepted emergency order (P2-S157). It sends none for a failed emergency order (P2-S150), an exit-retry entry
+  dropped as stale (P2-S099), collected entries lost after an exception (P2-S097), a failed cancel (P2-S159), an "already
+  flat" skip (P2-S142) or a failed candidate read (P2-S022); those leave log lines only, most of them CRITICAL. What the
+  kill switch notifies is A13's. Whether the log lines were watched is UNKNOWN / NOT ESTABLISHED.
+
+### 9.5 Precision and invalid values (C11)
+- P2-S195 [FACT] (TGT price) calc_tgt_price returns entry ± risk × rr with no rounding and no floor (price_math
+  L113-116). With a band, LIM places the value clamp_exit_into_band returns (A09's, cited only; P2-S060); without one, the
+  unrounded value (P2-S061). The adapter snaps a LIMIT price to the nearest tick of its own tick source before sending
+  (ZA L567-569, L1449-1450; A04's rule) and returns the snapped price as PlacedOrder.price (ZA L675). LIM returns its own
+  tgt_price, not placed.price (LIM L616-622), and OP stores that value in the orders row and passes it to track as the
+  expected price (OP L2748, L2766, L2795-2804). The stored TGT price can therefore differ from the price sent by up to
+  half a tick.
+- P2-S196 [FACT] (non-positive TGT) For a SHORT trade calc_tgt_price gives entry − risk × rr (price_math L116), which is
+  0 or less when risk × rr ≥ entry. Without a band LIM places it unchanged (P2-S061); the adapter refuses a LIMIT price of
+  0 or less with ValueError before taking a rate-limiter token (ZA L555-562, L2106-2109); LIM catches only BrokerError
+  (P2-S065). On the manager's path TRM records "failed" (TRM L310-320) and retries until max_attempts; on the exit retry's
+  SL-exists path the error escapes to the feed (P2-S102). Whether such inputs occur is UNKNOWN / NOT ESTABLISHED; what
+  the clamp returns for them is A09's.
+- P2-S197 [FACT] (emergency price) The price is rounded away from the LTP on OP's tick (P2-S145, P2-S148); a SELL at about
+  one tick can give 0.0, which the adapter refuses (P2-S147). The orders row and the alert carry exit_price before the
+  adapter's snap (OP L3974, L4018; ZA L567-569), and a 0.0 price is stored as NULL (OM L333).
+- P2-S198 [FACT] (quantities) retry_tgt_for_trade uses int(qty_filled or 0) and skips 0 or less (OP L2683-2685); the exit
+  retry sends the queued qty_filled, not re-read and not converted (P2-S103); the emergency exit sends the helper's int
+  net or max(0, int(fallback_qty or 0)) and skips 0 or less (position_helpers L41, L63; OP L3889). The adapter refuses a
+  qty that is not a positive int with ValueError (ZA L2097-2100), which the emergency exit treats as a failed order
+  (P2-S150).
+- P2-S199 [FACT] (non-finite values; pointer for P7's L1-085) _fetch_ltp keeps an LTP only when float(last_price) > 0 (OP
+  L4057-4058): a NaN fails the test and gives None (the MARKET branch), while +inf passes and reaches
+  marketable_limit_price (OP L3903-3906), whose round_to_tick converts it with Decimal(str(price)) and calls quantize
+  (price_math L48-57).
+- P2-S200 [INTERPRETATION] In Python's default decimal context, quantize of an infinite value raises InvalidOperation, which
+  is not a ValueError; it would leave the emergency exit through the unguarded helper call (P2-S146), and the caller's
+  hard kill would not run. This is a reading of the language's rules, not an executed test. Whether a quote can carry an
+  infinite last_price is UNKNOWN / NOT ESTABLISHED.
+- P2-S201 [FACT] (time values) The manager compares tz-aware IST times and stores ISO strings with +05:30 (P2-S014,
+  P2-S026). The exit retry's age test subtracts enqueued_at = now_ist() from now_ist() (OP L3394, L3510-3520), both from
+  core/time_authority.py now_ist (L94-99), which returns a tz-aware IST datetime.
 
 ## 10. The cited-only row FH-36 (pointers; any fact relied on, proved)
 STATUS: IN PROGRESS

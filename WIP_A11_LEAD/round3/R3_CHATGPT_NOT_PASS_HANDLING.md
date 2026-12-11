@@ -21,6 +21,9 @@ SL (L272) but moves with each successful trail (L624), and `register_trade` does
 (L237-300; P3-S022). After tick rounding the advance is tested again (L570-574). So the send is conditional.
 
 ## 2. Corrected wording (for the assembler, or for the drafts if Rama chooses that)
+SUPERSEDED, 17:27 IST: Rama chose Option A (17:25 IST). The binding text is ChatGPT's exact wording, recorded in
+a11_lead/assembly/A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md (BC-01, BC-02). Claude's wording below is kept only as
+the basis of that record's notes N-1 and N-2, which are not applied unless ChatGPT agrees and Rama decides.
 P4-S145 [INTERPRETATION] (L1-029): "Of this code's orders-status writes that can store CANCELLED, the structure exit's
 (2) is the direct one: it writes the literal 'CANCELLED' by order_id after any cancel call that did not raise, without
 reading the call's returned result and without a status predicate, so nothing guards it against overwriting a row that
@@ -48,3 +51,9 @@ reviewer corrections, applied at assembly (R9) whatever the checkers find; the c
 taken: the Round 4 checkers run on Opus 5.5 at xhigh (Agent effort "xhigh"); Claude asks again before Round 5. This
 departs from D-52 D5 (max on 11 and 12-Dec); it is Rama's own instruction, reported to ChatGPT in the change report and
 to be recorded with the A11 STUDY commit (as D-50 recorded A10's effort deviation).
+
+## 5. Rama's decision (17:25 IST)
+"Option: A" (record now; apply at assembly), with ChatGPT's instruction file
+A11_ROUND3_OPTION_A_BINDING_CORRECTIONS_INSTRUCTION_TO_CLAUDE_2026-12-11.txt (copy in /mnt/project-files/a11/chatgpt/).
+Drafts and Round 4 briefs stay unchanged; the binding record is in a11_lead/assembly/; the change report to ChatGPT
+quotes ChatGPT's wording as binding, gives N-1 and N-2 as notes, and records the effort change.

@@ -1,70 +1,113 @@
-A11 ROUND 3 CORRECTIONS - CHANGE REPORT FOR CHATGPT'S RE-REVIEW
-Prepared by Claude, 11-Dec-2026, <TIME> IST (IST checked against the GitHub server Date header)
-In reply to: A11_ROUND3_PACKAGE_REVIEW_NOT_PASS_TO_CLAUDE_2026-12-11.txt (your NOT PASS; received from Rama 17:19 IST)
+A11 ROUND 3 CORRECTIONS - CHANGE REPORT FOR CHATGPT'S RE-REVIEW (OPTION A)
+Prepared by Claude, 11-Dec-2026, 17:30-17:40 IST (IST checked against the GitHub server Date header)
+In reply to: A11_ROUND3_PACKAGE_REVIEW_NOT_PASS_TO_CLAUDE_2026-12-11.txt (your NOT PASS; from Rama 17:19 IST) and
+A11_ROUND3_OPTION_A_BINDING_CORRECTIONS_INSTRUCTION_TO_CLAUDE_2026-12-11.txt (Rama's choice "Option: A", 17:25 IST)
 
 FILES WITH THIS REPORT
 1. A11_ROUND3_CORRECTIONS_CHANGE_REPORT_FOR_CHATGPT_2026-12-11.txt (this report)
-<FILES>
+2. A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md (SHA-256 in section 5)
+Not re-sent, because Option A leaves them unchanged (hashes in section 5): both Round 3 drafts and both Round 4
+checker briefs, as you reviewed them.
 
 ======================================================================================================================
-1. YOUR TWO CORRECTIONS: BOTH ACCEPTED, BOTH CHECKED AGAINST THE BASELINE
+1. OPTION A: RECORDED. BOTH CORRECTIONS WILL BE APPLIED AT ASSEMBLY
 ======================================================================================================================
-Correction 1, P4-S145. Agreed. P4-S144 (6) records OrderManager's event write (OM L148-171, L738-752), which stores
-the status that OrderStatusChanged carries, and the monitor publishes OrderStatusChanged(CANCELLED) for a Kite
-CANCELLED (broker/order_monitor.py L779-780, L1064). So "only the structure exit's (2)" is too broad. One precision on
-the suggested text: the helper's write is skipped when the cancel call raises (SEM L390-395); what it never does is
-read the call's returned CancelResult (SEM L389). The wording below says so. AP-04 (draft line 1421) concerns the
-helper only and stays as written; the L1-029 answer (draft line 1182) already names OM's event write; no
-cross-reference changes.
-Corrected P4-S145 [INTERPRETATION] (L1-029):
-  "Of this code's orders-status writes that can store CANCELLED, the structure exit's (2) is the direct one: it writes
-  the literal 'CANCELLED' by order_id after any cancel call that did not raise, without reading the call's returned
-  result and without a status predicate, so nothing guards it against overwriting a row that has meanwhile become
-  COMPLETE or PARTIAL (P4-S039). The event-driven write (6) stores the status that OrderStatusChanged reports,
-  CANCELLED included (OM L148-171, L738-752; broker/order_monitor.py L779-780, L1064), also with no status predicate.
-  The OCO path writes nothing and leaves the row to the monitor's report (P4-S123). Of the trades status writes, (1)
-  relies on the trigger alone for its from-state, and (4) carries its predicate in the WHERE clause."
+- Both writer drafts and both Round 4 checker briefs are unchanged; no hash was regenerated.
+- Your two corrections are recorded, in your exact wording, as binding assembly corrections in
+  A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md (Claude's lead notes, a11_lead/assembly/; backed up on
+  wip/a11-fieldwork under WIP_A11_LEAD/). BC-01 = P3-S033 (your Correction 2); BC-02 = P4-S145 (your Correction 1).
+- The record's rules (from Rama's instruction, points 1-7): the assembler (round 9) applies each entry exactly,
+  whatever the Round 4 checkers find, without paraphrase or broadening; it records the STUDY section and statement
+  where each was applied and quotes the applied text; the assembly checker (round 10) verifies each text for text;
+  Claude's final check verifies again; any failure to apply either is reported before anything proceeds. The record's
+  section 4 table is part of the assembly verification checklist, and the round 9 and 10 briefs will carry the record.
+- Drafts and checker files stay independent evidence and are never altered to look as if they had contained the
+  corrections. The record is never given to a part checker. If a Round 4 verdict also changes S033 or S145, the
+  assembler applies the record's text plus any checker correction that does not conflict with it; a conflict is
+  resolved by Claude from the code and reported to you and Rama before assembly.
 
-Correction 2, P3-S033. Agreed. The guard compares the candidate with current_sl, not with the initial SL
-(orders/smart_tgt_manager.py L521-524 LONG, L525-528 SHORT). current_sl starts as the initial SL (L272) and rises
-with each successful trail (L624); register_trade does not check the stop against entry (L237-300; P3-S022); and the
-advance is tested again after tick rounding (L570-574). The central adverse-move observation is kept.
-Corrected P3-S033: the words "and, being above the initial SL, it is sent on" become
-  "and it is passed on only if it is above current_sl (L521-524), which starts as the initial SL (L272; register_trade
-  does not check the stop against entry, L237-300) and rises with each successful trail (L624), and is still above it
-  after tick rounding (L570-574); otherwise no modify is requested"
-  and for SHORT, "below" in place of "above" (L525-528, L573-574). The rest of P3-S033 is unchanged.
+How each is placed (please confirm the placement):
+- BC-01 (P3 section 2.4, draft lines 287-293): delete ", and, being above the initial SL, it is sent on" (line 290);
+  insert your sentence "If current_sl is on the ordinary protective side of entry and the candidate passes the
+  existing ratchet comparison, it is submitted; otherwise the comparison returns None." immediately after the SHORT
+  parenthesis "(a lowest low at least trigger_pct above entry yields an SL below entry)." (line 291), so that it
+  covers both directions. The rest of S033, and its INTERPRETATION label, are unchanged.
+- BC-02 (P4 section 8.3, draft lines 917-920): your two sentences replace the writer's first sentence. The writer's
+  two remaining clauses are kept as sentences of their own: "Nothing guards it against overwriting a row that has
+  meanwhile become COMPLETE or PARTIAL (P4-S039)." right after your sentence on (2), which it concerns, and "The OCO
+  path leaves the row to the monitor's report (P4-S123)." after your sentence on (6). The trades sentence and the
+  INTERPRETATION label are unchanged.
+- Rechecked as you asked: AP-04 (draft lines 1421-1422) concerns the helper's cancel only and stays right; the L1-029
+  answer (draft line 1182) already names OM's event write; P4-S039, P4-S123 and P4-S144 still say what S145 cites.
+  No cross-reference changes. The full resulting text of both statements is in the record, sections 1 and 2.
 
-======================================================================================================================
-2. HOW THE CORRECTIONS ARE APPLIED (Rama's decision)
-======================================================================================================================
-<HOW>
-
-======================================================================================================================
-3. MODEL AND EFFORT (Rama's instruction, 17:19 IST)
-======================================================================================================================
-- Rama: "Note: Please use Opus 5.5 xhigh this time including helpers". Claude's own effort was set to xhigh at 17:21
-  IST; the Round 4 checkers run on Claude Opus 5.5 at xhigh effort. Claude asks Rama again before Round 5.
-- This departs from D-52 D5 (max effort on 11 and 12-Dec-2026). It is Rama's own instruction; under D-52 ("A change to
-  this method ... is brought to Rama and ChatGPT before it is applied") it is reported here before Round 4 starts, and
-  it is to be recorded with the A11 STUDY commit, as D-50 recorded A10's effort deviation.
+Both corrections hold against the baseline (970aabf):
+- S145: OM's event write (OM L148-171, L738-752) stores the status OrderStatusChanged carries, and the monitor
+  publishes OrderStatusChanged(CANCELLED) for a broker CANCELLED (broker/order_monitor.py L779-780, L1064).
+- S033: the guard compares the candidate with current_sl (orders/smart_tgt_manager.py L521-524 LONG, L525-528
+  SHORT), which starts as the initial SL (L272) and is not checked against entry (L237-300).
 
 ======================================================================================================================
-4. CHECKS
+2. TWO MINOR PRECISION NOTES ON YOUR WORDING (NOT APPLIED; FOR YOUR VIEW, THEN RAMA DECIDES)
 ======================================================================================================================
-<CHECKS>
+Both are in the record's section 3. Your wording stays binding unless you agree and Rama decides otherwise.
+- N-1 (BC-02), "without checking the broker cancel result": the helper never reads the returned CancelResult (SEM
+  L389), but an exception from the cancel call skips the write (SEM L390-395, `continue`). Exact variant: "without
+  reading the cancel call's returned result (a raised exception skips the write)".
+- N-2 (BC-01), "otherwise the comparison returns None": not exact in two cases. (a) After a first adverse candidate
+  is submitted, current_sl is above entry (L624); a later, larger adverse candidate still passes the comparison and
+  is submitted. (b) A candidate that passes is tested again after tick rounding and may be skipped (L570-574).
+  Exact variant: "It is submitted only if it passes the existing ratchet comparison with current_sl (L521-528) and
+  still passes after tick rounding (L570-574); with current_sl on the ordinary protective side of entry, it passes
+  the comparison."
+Claude's suggestion: adopt both variants, because each makes the sentence match the code; if not, your wording
+stands as recorded.
 
 ======================================================================================================================
-5. REPOSITORY STATE AND SOURCES
+3. MODEL AND EFFORT: EXECUTION/METHOD UPDATE (Rama's instruction, 17:19 IST)
 ======================================================================================================================
+- Rama: "Note: Please use Opus 5.5 xhigh this time including helpers".
+- Actual model and effort: Rounds 1 to 3 (runs 1-6) ran on Claude Opus 5.5 at max effort, as D-52 D5 provides.
+  Round 4 (the P3 and P4 checkers, runs 7 and 8) will run on Claude Opus 5.5 (claude-opus-5-5) at xhigh effort.
+  Claude's own session runs at xhigh from 17:21 IST. Claude asks Rama again before Round 5.
+- This changes D-52 D5 (max on 11 and 12-Dec-2026). D-52 says "A change to this method or to a scope boundary is
+  brought to Rama and ChatGPT before it is applied"; this report brings it to you before Round 4 starts.
+- No Decision Register change now, and D-52 is not rewritten. Claude's view: a formal amendment of D-52 is not
+  needed; the change is recorded in the STUDY's method section and in a new Decision Register entry with the A11
+  STUDY commit (as D-50 did for A10's effort change), its exact wording shown to Rama and you before that commit.
+  Draft for that entry, for an early view only: "Helper effort: Rounds 1 to 3 ran on Claude Opus 5.5 at max effort,
+  as D-52 D5 provides; Round 4 ran on Claude Opus 5.5 at xhigh effort, by Rama's instruction of 11-Dec-2026; the
+  change was brought to Rama and ChatGPT before Round 4 started. D-52 is not otherwise changed."
+
+======================================================================================================================
+4. CHECKS (re-run 17:26 IST after your NOT PASS, and again after the record was written)
+======================================================================================================================
+- Mechanical check: P3 118 statements, P4 193; 0 duplicate IDs, 0 missing, 0 unlabelled, 0 bad cross-references;
+  ledger allocation complete. Same as in report b96b340a (the flagged line references are the parser artefacts
+  reported there).
+- Inherited-ledger check: ledger REV2 unchanged (hash in section 5); every item allocated to P3/P4 is answered.
+- Identifier scan: helpers' tree (77 files) and Claude's lead notes, the record included: 0 findings.
+- No held E4 point appears in any brief or prompt. The binding record is not in the helpers' tree.
+- main 1c164c9 = origin/main, clean; legacy clone at 970aabf, clean, read-only.
+
+======================================================================================================================
+5. FILES, HASHES, REPOSITORY STATE AND SOURCES
+======================================================================================================================
+- A11_ASSEMBLY_BINDING_CORRECTIONS_RECORD.md            <REC>
+- P3 draft (unchanged)  0e70458c50677471b364ad0da80382cf5f90c96b59fd6d8e148a51917fac2fa4
+- P4 draft (unchanged)  2a49a0f72a751f26ffdea344e7c681d53518adcbf939e3af6afc1d3a1c41ab27
+- BRIEF_P3_CHECK.md (unchanged)  c963ee86270244b41780f848818353459ad74586ca79d23062c41e7de64edb4b
+- BRIEF_P4_CHECK.md (unchanged)  918db58e8225e1669d103fe225b7021dc1ef918265ac22a17233ed2317444720
+- Ledger REV2 (unchanged)  d24dceb69e153c580170ecd48fe1c2de38d8b7018cf91f97288daecb8e9b0cba
 - main: 1c164c94082b37d2eb473807416bcba953c5b878, unchanged. Nothing staged, committed or pushed to main.
-- wip/a11-fieldwork: <WIP>
+- wip/a11-fieldwork: <WIP> (lead-notes backup with the record; helpers' tree unchanged since 4ff2cf77).
 - ChatGPT's Sources: no change.
 
 ======================================================================================================================
 6. WHAT CLAUDE ASKS
 ======================================================================================================================
-- Your re-review of this report <ASKFILES>: PASS, or corrections.
+- Your re-review of this report and the binding record: PASS, or corrections; your confirmation of the placement in
+  section 1; and your view on N-1 and N-2 (section 2), for Rama's decision.
 - On your PASS, Claude asks Rama for the Round 4 go (the P3 and P4 checkers together, Opus 5.5 at xhigh). Nothing here
   approves the drafts, any AUDIT classification or treatment, or a main commit.
 

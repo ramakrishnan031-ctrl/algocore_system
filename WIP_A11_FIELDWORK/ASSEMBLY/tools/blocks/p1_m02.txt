@@ -1,0 +1,21 @@
+- P1-M02 FACT and INTERPRETATION (route (c)'s exception path; A1, H32; L1-098's "where such an exception goes";
+  affects P1-S149). FACT: `_safe_transition` publishes OrderStatusChanged inside a `try` (broker/order_monitor.py
+  L1311-1342; comment L1309-1310: a failure "is logged but does not reverse the transition (OSM is authoritative)")
+  whose `except Exception` logs ERROR "order_monitor.status_changed_publish_failed" with internal_order_id, to_state and
+  error, and does not re-raise (L1343-1349); every route (c) publisher (L564, L840, L1064, L1113, L1123, L1198) goes
+  through it. OP's route (c) pops the row before the protective call (OP L1943-1944) and wraps nothing (P1-S022).
+  Before EventDispatchError (core/events.py L338-345), the bus logs its own ERROR for each failed subscriber
+  (core/events.py L329-335). INTERPRETATION: an exception leaving a route (c) protective call (P1-S148) is logged by
+  the bus at ERROR, becomes EventDispatchError in `EventBus.publish` and ends in the monitor's ERROR log: two ERROR
+  lines, no re-raise; the transition stands, the event is not re-published for that order, and no second protective
+  attempt follows. P1-S149 gives the consequence for OrderFilled and OrderPartiallyTerminated only; P1-S002 cites
+  L1343-1349 for the log, not for this consequence.
+  (added at check: P1 CHECK section B)
+  (corrected at E4: Round 2 record, section 4, M02)
+  Resolution (Round 2 record, section 4, M02): ADOPTED, with a precision: before EventDispatchError (core/events.py
+  L338-345) the bus logs its own ERROR for each failed subscriber (L329-335); the monitor then logs
+  "order_monitor.status_changed_publish_failed" (monitor L1343-1349). Two ERROR lines, no re-raise.
+  Check wording (INTERPRETATION sentence):
+  > INTERPRETATION: an exception leaving a route (c) protective call (P1-S148) becomes EventDispatchError in
+  > `EventBus.publish` and ends in that ERROR log; the transition stands, the event is not re-published for that order,
+  > and no second protective attempt follows.

@@ -1,0 +1,32 @@
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. All line numbers are at
+  the baseline.
+- **Abbreviations:** OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py; CO
+  orders/order_protocol_co.py; LIM orders/order_protocol_limit.py.
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
+  No statement in this file carries KNOWN DEFECT (provisional) after the check and Claude's E4 record (P1-S055: condition
+  (c) fails). Comments, docstrings and names are intent sources, not proof of behaviour.
+- **A10 records** are leads only ("lead: A10 <ID>"); every fact is proved from the baseline code. A10's files keep their
+  owner; A11 studies the protective and exit code in them under D-52 D1 (FH-01 to FH-35); FH-36 to FH-38 stay cited only.
+- **No classification:** no ISSUE / MATCH classification, no V2 design, no recommendation, no fix; points for the AUDIT
+  are descriptive (section 11.2).
+- **Numbering:** statement numbers are unique (P1-S001 to P1-S164). Two stand out of sequence because the writer added
+  them after later sections had been numbered: P1-S137 (section 8.3) and P1-S157 (section 8.1). Items added at check
+  carry the check's IDs (P1-M01 to P1-M04). Ledger items are cited by ID (L1-nnn, L2-nn, FH-nn, R-nn); A10 statements
+  with their topic.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P1 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line(s) "(corrected at check:
+  P1 CHECK A, P1-Snnn)" and, where Claude's Round 2 E4 record changed it, "(corrected at E4: Round 2 record, <point>)",
+  then the Check line, then, where the record adds to, narrows or departs from the check, "Resolution (Round 2 record,
+  <section or point>): <what it decided>", then "Draft wording:" with the writer's text quoted (for tables, "Draft
+  wording (row n):" with the changed rows only). A CONFIRMED statement shows the draft text and its Check line. An item
+  that the check found missing carries its check ID and "(added at check: P1 CHECK section B)", then a "Resolution" line
+  from the Round 2 record.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md` (SHA-256
+  `b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b`), its check `A11_P1_CHECK.md` (SHA-256
+  `77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822`) and Claude's
+  `A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt` (SHA-256
+  `e9db97db06f5f4cc18ec12cd0561555f80e941190894d38c0413e319bf3066e4`); the inherited-handoff ledger, Revision 3
+  (`A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt`).

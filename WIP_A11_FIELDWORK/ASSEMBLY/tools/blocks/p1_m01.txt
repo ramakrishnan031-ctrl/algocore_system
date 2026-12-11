@@ -1,0 +1,19 @@
+- P1-M01 FACT, INTERPRETATION and UNKNOWN / NOT ESTABLISHED (the shutdown publisher of route (c); A1, H30, H31;
+  affects P1-S002, P1-S007, P1-S023, P1-S126). FACT: `OrderMonitor.cancel_all_entry_orders` (broker/order_monitor.py
+  L530-566) cancels each tracked ENTRY leg (filter L551, `cancel_order` L554) and on success calls
+  `_safe_transition(entry.internal_order_id, "CANCELLED", entry=entry)` (L564), which publishes OrderStatusChanged
+  with `qty_filled=entry.filled_qty` (L1319-1342). main.py's `_shutdown` calls it at main.py L1768 (comment
+  L1765-1766, FIX-129: "Cancel pending ENTRY orders before stopping the monitor. SL/TGT/EOD legs are preserved — exit
+  protection remains active at the broker."), on the main thread after `_shutdown_event.wait()` returns (main.py
+  L4249-4252), after `smart_tgt.stop()`, `tgt_retry_manager.stop()` and `order_reconciler.stop()` (main.py L1753,
+  L1758, L1762) and before `order_monitor.stop()` (main.py L1774). The rate limiter holds the same event (main.py
+  L2348), and an acquire that has to wait raises RateLimitAbortedError once the event is set (broker/rate_limiter.py
+  L235-244). INTERPRETATION: for an ENTRY leg with `filled_qty > 0` at shutdown, OP's route (c) (P1-S006) runs the
+  first protective placement on the main thread while the poll thread is still running; a rate-limit wait during its
+  SL or TGT placement would raise RateLimitAbortedError and take OP's generic route (CRITICAL, emergency exit, hard
+  kill; P1-S131), and an SL-only result would set a retry flag after the TGT retry manager has stopped. UNKNOWN / NOT
+  ESTABLISHED: whether a partially filled ENTRY was pending at any shutdown.
+  (added at check: P1 CHECK section B)
+  Resolution (Round 2 record, section 4, M01): ADOPTED, with the lines monitor L530-566 (ENTRY filter L551, transition
+  L564); main.py L1753, L1758, L1762, L1768, L1774, L4249-4252; main.py L2348; broker/rate_limiter.py L236-244 (the
+  check's L235 is the comment line above the test); occurrence UNKNOWN / NOT ESTABLISHED.

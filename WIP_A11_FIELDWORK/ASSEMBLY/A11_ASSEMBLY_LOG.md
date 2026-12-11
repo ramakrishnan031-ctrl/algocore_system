@@ -20,44 +20,44 @@ evidence file, section and statement where it now stands, or CONFLICT (listed in
 
 | Row | Source | Target | Kind | What is applied | Status |
 |---|---|---|---|---|---|
-| C001 | P1 CHECK A; R2 s.3 | P1-S002 | CORRECTED + E4 precision | thread of route (c) (main thread at shutdown); poll-loop lines with Claude's precision (_process_order called at monitor L624 inside the try at L623, except L625-630; L620 is the lock of the skip test; other route (c) publishers reached only from _poll_cycle) | PENDING |
-| C002 | P1 CHECK A; R2 s.3 | P1-S010 | CORRECTED | route (b)'s price published at monitor L1045 | PENDING |
-| C003 | P1 CHECK A; R2 s.3 | P1-S015 | CORRECTED | UNKNOWN_IN_FLIGHT cannot be the status at the protective call | PENDING |
-| C004 | P1 CHECK A; R2 s.3 | P1-S021 | CORRECTED | scope of the PARTIAL FILL alert (sent only when the protective call returns); body's first line | PENDING |
-| C005 | P1 CHECK A; R2 s.3 | P1-S023 | CORRECTED | thread exception (shutdown cancel on the main thread) | PENDING |
-| C006 | P1 CHECK A; R2 s.3 | P1-S029 | CORRECTED | label: the NULL-column TypeError clause is INTERPRETATION | PENDING |
-| C007 | P1 CHECK A; P1 CHECK D 5; R2 s.3, s.10 | P1-S055 | CORRECTED | KNOWN DEFECT (provisional) not supported ((c) fails); FACT and INTERPRETATION, latent | PENDING |
-| C008 | P1 CHECK A; R2 s.3 | P1-S074 | CORRECTED | side check at pm L358; in-band price returned unsnapped | PENDING |
-| C009 | P1 CHECK A; R2 s.3 | P1-S081 | CORRECTED | pm L358; the clamp-down is conditional | PENDING |
-| C010 | P1 CHECK A; R2 s.3 | P1-S097 | CORRECTED | second caller of _exit_price_mismatch; SL NULL-trigger reading | PENDING |
-| C011 | P1 CHECK A; R2 s.3 | P1-S100 | CORRECTED | INTERPRETATION narrowed (older non-terminal row of the same leg) | PENDING |
-| C012 | P1 CHECK A; R2 s.3 | P1-S102 | CORRECTED + E4 precision | get_trade_for_tgt_retry reads the flag; precision: neither caller uses the field | PENDING |
-| C013 | P1 CHECK A; R2 s.3 | P1-S108 | CORRECTED | label of the third row (INTERPRETATION) | PENDING |
-| C014 | P1 CHECK A; R2 s.3 | P1-S115 | CORRECTED | "only by" removed: written L3387, re-written L3595, deleted L3485 | PENDING |
-| C015 | P1 CHECK A; R2 s.3 | P1-S116 | CORRECTED | no cancel attempted on the CO persist route | PENDING |
-| C016 | P1 CHECK A; R2 s.2 (F-1) | P1-S120 | CORRECTED | OP also reads enabled at L1749 (ORDER PLACED alert) | PENDING |
-| C017 | P1 CHECK A; R2 s.2 (F-1) | P1-S123 | CORRECTED | row system.smart_tgt.enabled: readers OP L1749 and capacity.py L127, L304; not the registration gate; main.py L2979 literal | PENDING |
-| C018 | R2 s.3 (added by Claude) | P1-S123 | E4-added correction | row system.delivery_enabled: also read by the adapter (main.py L2406 -> ZA L420; ZA L593-602, A04's) | PENDING |
-| C019 | P1 CHECK A; R2 s.2 (F-1) | P1-S124 | CORRECTED | "no code reads the key" replaced by the readers; the gate does not test it | PENDING |
-| C020 | P1 CHECK A; R2 s.3 | P1-S126 | CORRECTED | thread clause (main thread at shutdown) | PENDING |
-| C021 | P1 CHECK A; R2 s.3 | P1-S131 | CORRECTED | label of two cells (INTERPRETATION) | PENDING |
-| C022 | P1 CHECK A; R2 s.3 | P1-S132 | CORRECTED | "snapped only when the clamp runs" corrected | PENDING |
-| C023 | P1 CHECK A; R2 s.3 | P1-S136 | CORRECTED | the rule's other places (FEE L152; OP L1574, L2705, L3665, L3875, L4656) | PENDING |
-| C024 | P1 CHECK A; R2 s.3 | P1-S138 | CORRECTED | range pm L331-373 | PENDING |
-| C025 | P1 CHECK A; R2 s.3 | P1-S144 | CORRECTED | KNOWN DEFECT label not supported; TypeError clauses INTERPRETATION | PENDING |
-| C026 | P1 CHECK A; R2 s.2 (F-1) | P1-S145 | CORRECTED | INTERPRETATION gains the PARTIAL FILL alert and the ORDER PLACED smart-target line | PENDING |
-| C027 | P1 CHECK A; R2 s.3 | P1-S148 | CORRECTED | label of one clause (INTERPRETATION) | PENDING |
-| C028 | P1 CHECK A; R2 s.2 (F-1) | P1-S154 | CORRECTED | enabled is read (alert; display), not by the gate | PENDING |
-| C029 | P1 CHECK A; R2 s.2, s.3 | P1-S159 | CORRECTED | (h) KNOWN DEFECT not supported; (j) enabled is read, not by the gate | PENDING |
-| C030 | P1 CHECK A; R2 s.3 | P1-S160 | CORRECTED | pointer to A05 added (instrument-cache read) | PENDING |
-| C031 | P1 CHECK A; R2 s.3 | P1-S164 | CORRECTED | item (4) resolved by the ledger revision; item (5) follows P1-S055 | PENDING |
-| C032 | P1 CHECK B; R2 s.4 | P1-M01 | MISSED adopted | route (c) on the main thread at shutdown | PENDING |
-| C033 | P1 CHECK B; R2 s.4 | P1-M02 | MISSED adopted + E4 precision | route (c)'s exception path; precision: the bus logs its own ERROR per failed subscriber (core/events.py L329-335) before EventDispatchError, then the monitor's ERROR; two ERROR lines, no re-raise | PENDING |
-| C034 | P1 CHECK B; R2 s.2, s.4 | P1-M03 | MISSED adopted + E4 precision | the reader of smart_tgt.enabled; precision: OP makes no registration for any trade placed on the committed wiring; SmartTgtManager.start() restores from its own stored state (P3's) | PENDING |
-| C035 | P1 CHECK B; R2 s.4 | P1-M04 | MISSED adopted | the strategies' tgt_risk_reward 1.5 at the first placement | PENDING |
-| C036 | R2 s.2 (F-1) | P1-S024, P1-S143 | E4 (notes) | the checker's notes carried as it gives them (in the Check lines) | PENDING |
-| C037 | R2 s.7 (M04), s.11 C-1 | P1-S037 | E4 cross-reference | pointer from P1-S037 to P2-M04 (recorded once in P2) | PENDING |
-| C038 | R2 s.5; P1 CHECK C, D 4; ledger Rev 3 | L1-093 (P1 s.10.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's; preamble's "Revision 1" read with Revision 3 | PENDING |
+| C001 | P1 CHECK A; R2 s.3 | P1-S002 | CORRECTED + E4 precision | thread of route (c) (main thread at shutdown); poll-loop lines with Claude's precision (_process_order called at monitor L624 inside the try at L623, except L625-630; L620 is the lock of the skip test; other route (c) publishers reached only from _poll_cycle) | DONE — EV-P1 s.1.1 P1-S002 |
+| C002 | P1 CHECK A; R2 s.3 | P1-S010 | CORRECTED | route (b)'s price published at monitor L1045 | DONE — EV-P1 s.1.2 P1-S010 |
+| C003 | P1 CHECK A; R2 s.3 | P1-S015 | CORRECTED | UNKNOWN_IN_FLIGHT cannot be the status at the protective call | DONE — EV-P1 s.1.3 P1-S015 |
+| C004 | P1 CHECK A; R2 s.3 | P1-S021 | CORRECTED | scope of the PARTIAL FILL alert (sent only when the protective call returns); body's first line | DONE — EV-P1 s.1.5 P1-S021 |
+| C005 | P1 CHECK A; R2 s.3 | P1-S023 | CORRECTED | thread exception (shutdown cancel on the main thread) | DONE — EV-P1 s.1.5 P1-S023 |
+| C006 | P1 CHECK A; R2 s.3 | P1-S029 | CORRECTED | label: the NULL-column TypeError clause is INTERPRETATION | DONE — EV-P1 s.2 P1-S029 |
+| C007 | P1 CHECK A; P1 CHECK D 5; R2 s.3, s.10 | P1-S055 | CORRECTED | KNOWN DEFECT (provisional) not supported ((c) fails); FACT and INTERPRETATION, latent | DONE — EV-P1 s.3.2 P1-S055 |
+| C008 | P1 CHECK A; R2 s.3 | P1-S074 | CORRECTED | side check at pm L358; in-band price returned unsnapped | DONE — EV-P1 s.3.5 P1-S074 |
+| C009 | P1 CHECK A; R2 s.3 | P1-S081 | CORRECTED | pm L358; the clamp-down is conditional | DONE — EV-P1 s.3.5 P1-S081 |
+| C010 | P1 CHECK A; R2 s.3 | P1-S097 | CORRECTED | second caller of _exit_price_mismatch; SL NULL-trigger reading | DONE — EV-P1 s.4.3 P1-S097 |
+| C011 | P1 CHECK A; R2 s.3 | P1-S100 | CORRECTED | INTERPRETATION narrowed (older non-terminal row of the same leg) | DONE — EV-P1 s.4.4 P1-S100 |
+| C012 | P1 CHECK A; R2 s.3 | P1-S102 | CORRECTED + E4 precision | get_trade_for_tgt_retry reads the flag; precision: neither caller uses the field | DONE — EV-P1 s.4.4 P1-S102 |
+| C013 | P1 CHECK A; R2 s.3 | P1-S108 | CORRECTED | label of the third row (INTERPRETATION) | DONE — EV-P1 s.5 P1-S108 |
+| C014 | P1 CHECK A; R2 s.3 | P1-S115 | CORRECTED | "only by" removed: written L3387, re-written L3595, deleted L3485 | DONE — EV-P1 s.6 P1-S115 |
+| C015 | P1 CHECK A; R2 s.3 | P1-S116 | CORRECTED | no cancel attempted on the CO persist route | DONE — EV-P1 s.6 P1-S116 |
+| C016 | P1 CHECK A; R2 s.2 (F-1) | P1-S120 | CORRECTED | OP also reads enabled at L1749 (ORDER PLACED alert) | DONE — EV-P1 s.7.1 P1-S120 |
+| C017 | P1 CHECK A; R2 s.2 (F-1) | P1-S123 | CORRECTED | row system.smart_tgt.enabled: readers OP L1749 and capacity.py L127, L304; not the registration gate; main.py L2979 literal | DONE — EV-P1 s.7.2 P1-S123 |
+| C018 | R2 s.3 (added by Claude) | P1-S123 | E4-added correction | row system.delivery_enabled: also read by the adapter (main.py L2406 -> ZA L420; ZA L593-602, A04's) | DONE — EV-P1 s.7.2 P1-S123 |
+| C019 | P1 CHECK A; R2 s.2 (F-1) | P1-S124 | CORRECTED | "no code reads the key" replaced by the readers; the gate does not test it | DONE — EV-P1 s.7.2 P1-S124 |
+| C020 | P1 CHECK A; R2 s.3 | P1-S126 | CORRECTED | thread clause (main thread at shutdown) | DONE — EV-P1 s.8.1 P1-S126 |
+| C021 | P1 CHECK A; R2 s.3 | P1-S131 | CORRECTED | label of two cells (INTERPRETATION) | DONE — EV-P1 s.8.3 P1-S131 |
+| C022 | P1 CHECK A; R2 s.3 | P1-S132 | CORRECTED | "snapped only when the clamp runs" corrected | DONE — EV-P1 s.8.4 P1-S132 |
+| C023 | P1 CHECK A; R2 s.3 | P1-S136 | CORRECTED | the rule's other places (FEE L152; OP L1574, L2705, L3665, L3875, L4656) | DONE — EV-P1 s.8.4 P1-S136 |
+| C024 | P1 CHECK A; R2 s.3 | P1-S138 | CORRECTED | range pm L331-373 | DONE — EV-P1 s.9 P1-S138 |
+| C025 | P1 CHECK A; R2 s.3 | P1-S144 | CORRECTED | KNOWN DEFECT label not supported; TypeError clauses INTERPRETATION | DONE — EV-P1 s.10.1 P1-S144 |
+| C026 | P1 CHECK A; R2 s.2 (F-1) | P1-S145 | CORRECTED | INTERPRETATION gains the PARTIAL FILL alert and the ORDER PLACED smart-target line | DONE — EV-P1 s.10.1 P1-S145 |
+| C027 | P1 CHECK A; R2 s.3 | P1-S148 | CORRECTED | label of one clause (INTERPRETATION) | DONE — EV-P1 s.10.1 P1-S148 |
+| C028 | P1 CHECK A; R2 s.2 (F-1) | P1-S154 | CORRECTED | enabled is read (alert; display), not by the gate | DONE — EV-P1 s.10.2 P1-S154 |
+| C029 | P1 CHECK A; R2 s.2, s.3 | P1-S159 | CORRECTED | (h) KNOWN DEFECT not supported; (j) enabled is read, not by the gate | DONE — EV-P1 s.11.2 P1-S159 |
+| C030 | P1 CHECK A; R2 s.3 | P1-S160 | CORRECTED | pointer to A05 added (instrument-cache read) | DONE — EV-P1 s.12.1 P1-S160 |
+| C031 | P1 CHECK A; R2 s.3 | P1-S164 | CORRECTED | item (4) resolved by the ledger revision; item (5) follows P1-S055 | DONE — EV-P1 s.12.3 P1-S164 |
+| C032 | P1 CHECK B; R2 s.4 | P1-M01 | MISSED adopted | route (c) on the main thread at shutdown | DONE — EV-P1 s.1.1 P1-M01 |
+| C033 | P1 CHECK B; R2 s.4 | P1-M02 | MISSED adopted + E4 precision | route (c)'s exception path; precision: the bus logs its own ERROR per failed subscriber (core/events.py L329-335) before EventDispatchError, then the monitor's ERROR; two ERROR lines, no re-raise | DONE — EV-P1 s.8.3 P1-M02 |
+| C034 | P1 CHECK B; R2 s.2, s.4 | P1-M03 | MISSED adopted + E4 precision | the reader of smart_tgt.enabled; precision: OP makes no registration for any trade placed on the committed wiring; SmartTgtManager.start() restores from its own stored state (P3's) | DONE — EV-P1 s.7.2 P1-M03 |
+| C035 | P1 CHECK B; R2 s.4 | P1-M04 | MISSED adopted | the strategies' tgt_risk_reward 1.5 at the first placement | DONE — EV-P1 s.7.2 P1-M04 |
+| C036 | R2 s.2 (F-1) | P1-S024, P1-S143 | E4 (notes) | the checker's notes carried as it gives them (in the Check lines) | DONE — EV-P1 s.1.5 P1-S024; s.10.1 P1-S143 |
+| C037 | R2 s.7 (M04), s.11 C-1 | P1-S037 | E4 cross-reference | pointer from P1-S037 to P2-M04 (recorded once in P2) | DONE — EV-P1 s.3.1 P1-S037 |
+| C038 | R2 s.5; P1 CHECK C, D 4; ledger Rev 3 | L1-093 (P1 s.10.1) | E4 field replacement | Classification, Status and Treatment replaced by Revision 3's; preamble's "Revision 1" read with Revision 3 | DONE — EV-P1 s.10.1 L1-093 |
 | C039 | P2 CHECK A; R2 s.6 | P2-S026 | CORRECTED | label: naive-datetime TypeError clause INTERPRETATION; SS L1680 | PENDING |
 | C040 | P2 CHECK A; R2 s.6 | P2-S027 | CORRECTED | loader line CL L1934, L1940 | PENDING |
 | C041 | P2 CHECK A; R2 s.6 | P2-S044 | CORRECTED | where the four notifications are sent | PENDING |

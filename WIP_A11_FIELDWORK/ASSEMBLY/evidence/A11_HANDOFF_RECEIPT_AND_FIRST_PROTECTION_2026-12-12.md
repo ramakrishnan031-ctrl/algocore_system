@@ -1,8 +1,46 @@
-<<HEADER>>
+# A11 evidence: handoff receipt and first protection (part P1)
+
+**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
+**Date:** 2026-12-12
+**Revision history:** First version, 2026-12-12: assembled from part P1 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 1, run 1, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 2, run 3, 11-Dec-2026); Claude's Round 2 E4 resolution record resolved the check. 164 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 133 as written; 31 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows). The 30 statements with a CORRECTED verdict carry the marker "(corrected at check: P1 CHECK A, P1-Snnn)"; where the Round 2 record adds a precision, a correction or a pointer, the statement also carries "(corrected at E4: Round 2 record, <point>)" and a "Resolution" line (P1-S002, P1-S100, P1-S102, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159, P1-S164); P1-S037 is changed at E4 only (its pointer to P2-M04). 4 items that the check found missing, all adopted by the Round 2 record, are carried under their own IDs in the section they belong to, marked "(added at check: P1 CHECK section B)" (P1-M01, P1-M02, P1-M03, P1-M04; P1-M02 and P1-M03 with the record's precisions). Ledger item L1-093's Classification, Status and Treatment fields in section 10 are replaced by ledger Revision 3's (Round 2 record, section 5). No MISSED item of P1 is left unadopted and no sentence is removed. Total: 168 statements. Nothing dropped, merged or renumbered.
+**Purpose and scope:** Part P1 of the A11 STUDY fieldwork (part plan, section D, P1; D-52 D1): the receiving side of the six protective calls after an entry fill (FH-01: OP L1882/L1890, L2072/L2080, L2157/L2165); the registration calls OP L2172-2240 (FH-05, call side; the managers' side is P3's); the first protective placement: OP `_place_limit_triple_exits` (FH-06), OP `_place_co_tgt_exit` (FH-07), FEE `place_deferred_exits` (FH-08, except its DELIVERY branch, P5's), CO `place_exits` with `_exit_side` (FH-09), LIM `place_exits` with `_partial_sl_only` and `_exit_side` (FH-10), LIM ExitLegsResult (FH-11, P1 side) and LIM `_circuit_limits` at its caller (FH-12, P1 side); the proof of protection: OP `_persist_sl_only_protected` (FH-13), OP `_verify_exits_placed` at its first-placement callers (FH-14), OP L4182-4211 (FH-15), OM `record_exits_verification` (FH-16); OP `_cancel_broker_orders` at its first-protection calls (FH-17); FH-35 where used; FH-36 and FH-38 cited only. Questions A1, A2, A3 (receipt), B5, B6, B7 (the first placement), B8; C11 and H29 to H34 for this code. Ledger items, primary (7): A10 AS-01, AS-09, AS-11, AL-08, AL-15, AL-18, AL-20.
+**Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+**Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-44 P4, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A10 to A13; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
 
 ## 0. Conventions
 
-<<CONVENTIONS>>
+- **Legacy baseline:** `trading-system-prod-snapshot` at commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (local read-only
+  clone). DEAD / REFERENCE ONLY: static reading only; nothing run, imported, tested or installed. All line numbers are at
+  the baseline.
+- **Abbreviations:** OP orders/order_placer.py; OM orders/order_manager.py; FEE orders/full_entry_engine.py; CO
+  orders/order_protocol_co.py; LIM orders/order_protocol_limit.py.
+- **Labels:** FACT, INTERPRETATION, UNKNOWN / NOT ESTABLISHED, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION.
+  No statement in this file carries KNOWN DEFECT (provisional) after the check and Claude's E4 record (P1-S055: condition
+  (c) fails). Comments, docstrings and names are intent sources, not proof of behaviour.
+- **A10 records** are leads only ("lead: A10 <ID>"); every fact is proved from the baseline code. A10's files keep their
+  owner; A11 studies the protective and exit code in them under D-52 D1 (FH-01 to FH-35); FH-36 to FH-38 stay cited only.
+- **No classification:** no ISSUE / MATCH classification, no V2 design, no recommendation, no fix; points for the AUDIT
+  are descriptive (section 11.2).
+- **Numbering:** statement numbers are unique (P1-S001 to P1-S164). Two stand out of sequence because the writer added
+  them after later sections had been numbered: P1-S137 (section 8.3) and P1-S157 (section 8.1). Items added at check
+  carry the check's IDs (P1-M01 to P1-M04). Ledger items are cited by ID (L1-nnn, L2-nn, FH-nn, R-nn); A10 statements
+  with their topic.
+- **How the check is shown (statement format):** every draft statement is followed by "Check (P1 CHECK A): <VERDICT> —
+  <the check's note, verbatim>". A corrected statement shows its final text, the marker line(s) "(corrected at check:
+  P1 CHECK A, P1-Snnn)" and, where Claude's Round 2 E4 record changed it, "(corrected at E4: Round 2 record, <point>)",
+  then the Check line, then, where the record adds to, narrows or departs from the check, "Resolution (Round 2 record,
+  <section or point>): <what it decided>", then "Draft wording:" with the writer's text quoted (for tables, "Draft
+  wording (row n):" with the changed rows only). A CONFIRMED statement shows the draft text and its Check line. An item
+  that the check found missing carries its check ID and "(added at check: P1 CHECK section B)", then a "Resolution" line
+  from the Round 2 record.
+- **Security:** no credential value, account identifier, personal name other than Rama's, IP address, e-mail address, key
+  fingerprint or absolute legacy machine path is written; credential variables by name only (D-07).
+- **Working sources (not kept, D-17):** `A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md` (SHA-256
+  `b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b`), its check `A11_P1_CHECK.md` (SHA-256
+  `77169b7e5d89d92b4136edb7ee7a37ec0d256de0ed054572b5ff8a6b1cc17822`) and Claude's
+  `A11_ROUND2_CLAUDE_RESOLUTION_RECORD_2026-12-11.txt` (SHA-256
+  `e9db97db06f5f4cc18ec12cd0561555f80e941190894d38c0413e319bf3066e4`); the inherited-handoff ledger, Revision 3
+  (`A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt`).
 
 ## 1. The handoff receipt (the six calls; A1, A2)
 (the protective methods' own behaviour, including whether they raise, is in section 3; cross-referenced.)
@@ -60,6 +98,25 @@
   types: core/events.py L82-107 (`filled_qty: int`, `avg_fill_price: float`), L111-133 (`reason: str`), L196-223
   (`qty_filled: int`, `avg_fill_price: Optional[float]`).
   Check (P1 CHECK A): CONFIRMED — monitor L765, L989-990, L1038-1050 (callers L780, L930, L968, L783; comment L1049), L1319-1326; core/events.py L82-107, L111-133, L196-223.
+- P1-M01 FACT, INTERPRETATION and UNKNOWN / NOT ESTABLISHED (the shutdown publisher of route (c); A1, H30, H31;
+  affects P1-S002, P1-S007, P1-S023, P1-S126). FACT: `OrderMonitor.cancel_all_entry_orders` (broker/order_monitor.py
+  L530-566) cancels each tracked ENTRY leg (filter L551, `cancel_order` L554) and on success calls
+  `_safe_transition(entry.internal_order_id, "CANCELLED", entry=entry)` (L564), which publishes OrderStatusChanged
+  with `qty_filled=entry.filled_qty` (L1319-1342). main.py's `_shutdown` calls it at main.py L1768 (comment
+  L1765-1766, FIX-129: "Cancel pending ENTRY orders before stopping the monitor. SL/TGT/EOD legs are preserved — exit
+  protection remains active at the broker."), on the main thread after `_shutdown_event.wait()` returns (main.py
+  L4249-4252), after `smart_tgt.stop()`, `tgt_retry_manager.stop()` and `order_reconciler.stop()` (main.py L1753,
+  L1758, L1762) and before `order_monitor.stop()` (main.py L1774). The rate limiter holds the same event (main.py
+  L2348), and an acquire that has to wait raises RateLimitAbortedError once the event is set (broker/rate_limiter.py
+  L235-244). INTERPRETATION: for an ENTRY leg with `filled_qty > 0` at shutdown, OP's route (c) (P1-S006) runs the
+  first protective placement on the main thread while the poll thread is still running; a rate-limit wait during its
+  SL or TGT placement would raise RateLimitAbortedError and take OP's generic route (CRITICAL, emergency exit, hard
+  kill; P1-S131), and an SL-only result would set a retry flag after the TGT retry manager has stopped. UNKNOWN / NOT
+  ESTABLISHED: whether a partially filled ENTRY was pending at any shutdown.
+  (added at check: P1 CHECK section B)
+  Resolution (Round 2 record, section 4, M01): ADOPTED, with the lines monitor L530-566 (ENTRY filter L551, transition
+  L564); main.py L1753, L1758, L1762, L1768, L1774, L4249-4252; main.py L2348; broker/rate_limiter.py L236-244 (the
+  check's L235 is the comment line above the test); occurrence UNKNOWN / NOT ESTABLISHED.
 
 ### 1.2 The caller chains and the six calls (A1)
 
@@ -266,6 +323,8 @@
   placed protection. Which A11 alerts report the actual protective outcome: section 3 and section 10 (L1-093).
   (lead: A10 AS-11)
   Check (P1 CHECK A): CONFIRMED — OP L1742-1763, L1588-1621, L844-869, L866-867; INTERPRETATION correctly labelled (entry protocols return no SL/TGT id, P1-S139). Not wrong but incomplete: the body's last line is "Smart TGT monitoring: ACTIVE (FIXED mode)" or "... disabled" (OP L860-863, L868), from `smart_on` = manager wired and config wired and `smart_tgt.enabled` (OP L1746-1750); see P1-M03.
+  Resolution (Round 2 record, section 2 (F-1)): the statement stands as written; the check's note above is added as
+  the checker gives it (the alert's smart-target line: P1-M03).
 
 ## 2. The manager registrations (the call side; FH-05)
 (the managers' own side is P3's.)
@@ -1112,17 +1171,8 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
   every `order_protocol` is "LIMIT_TRIPLE" (P1-S012).
   (corrected at check: P1 CHECK A, P1-S108)
   Check (P1 CHECK A): CORRECTED — Label of the third row only: "TypeError before any cancel; hard kill at OP L3268 not reached" is INTERPRETATION (Python binding semantics), see P1-S055; sites, ids, reasons and the first two rows are FACT and right (OP L2608-2611, L3020-3022, L3038-3042, L3250, L3267-3268).
-  Draft wording:
-  > - P1-S108 FACT (the three first-protection calls):
-  >
-  > | Site | Route | ids | reason | Then |
-  > |---|---|---|---|---|
-  > | OP L2608-2610 | `_persist_sl_only_protected`, SL row insert failed (P1-S088) | `[legs.sl_broker_order_id]` | "sl_only_persist_failed" | hard kill (OP L2611), return |
-  > | OP L3038-3041 | `_place_limit_triple_exits`, SL and TGT rows insert failed (P1-S042) | `broker_ids_to_cancel = [legs.sl_broker_order_id, legs.tgt_broker_order_id]` (OP L3020-3022) | f"limit_triple_exits_persist_failed: {type(exc).__name__}" | hard kill (OP L3042), return |
+  Draft wording (row 3):
   > | OP L3267 | `_place_co_tgt_exit`, TGT row insert failed | `broker_ids_to_cancel = [legs.tgt_broker_order_id]` (OP L3250) | none (one argument) | TypeError before any cancel; hard kill at OP L3268 not reached (P1-S055) |
-  >
-  > The first two run on the committed wiring when their insert fails; the third is on the CO route, not reached while
-  > every `order_protocol` is "LIMIT_TRIPLE" (P1-S012).
 - P1-S109 FACT (no cancel on the other first-protection routes): P1's methods make no cancel call on the generic
   exception route (OP L2909-2945; the emergency exit's own cancel, `_cancel_trade_resting_exits` at OP L3879, is P2's),
   the resolver-None routes (OP L2578-2583, L2979-2992, L3223-3233) or the tracking-failure routes (OP L2653-2658,
@@ -1279,16 +1329,8 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
   (corrected at check: P1 CHECK A, P1-S123)
   (corrected at E4: Round 2 record, section 2 (F-1), row system.smart_tgt.enabled; section 3, row system.delivery_enabled)
   Check (P1 CHECK A): CORRECTED — FACT, the `system.smart_tgt.enabled` row: "no reader in OP or main.py" is wrong. OP L1749 reads it (getattr, default False) for the ORDER PLACED alert's smart-target line (OP L1746-1750); ops_dashboard/backend/services/capacity.py L127 and L304 read it for a display row. No reader applies it to the registration gate (OP L2204-2208), and main.py passes the literal `enabled=True` (main.py L2979). The other rows are right (main.py L3021, L3030, L3031, L3084; core/config_loader.py L346, L351, L357-363, L374-380, L1687-1701, L2037; config/system_config.yaml L155, L204, L206, L642-644; LIM L157; pm L124, L159, L205-206).
-  Draft wording:
-  > - P1-S123 FACT (the keys; committed values are quoted as committed values only):
-  >
-  > | Key | Reader (file:line) | Code default or fallback | Validation | Committed value | Production value |
-  > |---|---|---|---|---|---|
-  > | `system.capital.sl_limit_offset_pct` | main.py L3021 -> LIM constructor (LIM L157) -> `calc_sl_limit_price(offset_pct=...)` at LIM L375-379; also main.py L3030 (CncGttPlacer's `gtt_tgt_limit_offset_pct`, P5's) | 0.005 in CapitalConfig (core/config_loader.py L346); LIM's parameter default `DEFAULT_SL_LIMIT_OFFSET_PCT` 0.005 (LIM L157; orders/price_math.py L159) | 0 <= v < 0.10 (core/config_loader.py L357-363); the helper raises ValueError for v < 0 (price_math.py L205-206) | 0.005 (config/system_config.yaml L204) | UNKNOWN / NOT ESTABLISHED |
-  > | `system.smart_tgt.trigger_pct` | OP L2230 (object passed at main.py L3072) | none: a required field (core/config_loader.py L1688); no fallback at the read | 0 < v < 1 (core/config_loader.py L1693-1701) | 0.005 (config/system_config.yaml L643) | UNKNOWN / NOT ESTABLISHED; the read site is not reached (P1-S028) |
-  > | `system.smart_tgt.step_pct` | OP L2231 | none: a required field (core/config_loader.py L1689) | as above | 0.003 (config/system_config.yaml L644) | UNKNOWN / NOT ESTABLISHED; not reached |
+  Draft wording (rows 4, 6):
   > | `system.smart_tgt.enabled` | no reader in OP or main.py (git grep of the clone's non-test Python, D-07 exclusions); main.py passes the literal `enabled=True` to SmartTgtManager (main.py L2979) | a required field (core/config_loader.py L1687) | none | true (config/system_config.yaml L642) | UNKNOWN / NOT ESTABLISHED |
-  > | `system.capital.emergency_exit_buffer_pct` | main.py L3084 -> OP L624 -> OP L3905 (P2's) | 0.01 (core/config_loader.py L351; OP L593; price_math.py L124) | 0 <= v < 0.10 (core/config_loader.py L374-380) | 0.01 (config/system_config.yaml L206) | UNKNOWN / NOT ESTABLISHED |
   > | `system.delivery_enabled` (P5's; the DELIVERY branch's placer) | main.py L3031 -> CncGttPlacer | False (core/config_loader.py L2037) | not read here | true (config/system_config.yaml L155) | UNKNOWN / NOT ESTABLISHED |
 
 - P1-S124 FACT (an intent text on a key that the code does not apply): the comment on `SmartTgtConfig.enabled` says "if
@@ -1306,6 +1348,44 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
   > false, OrderPlacer skips SmartTgt wiring" (config/system_config.yaml L642); OrderPlacer's gate tests the protocol,
   > the manager and the config object only (OP L2204-2208), and no code reads the key (P1-S123). (Intent sources;
   > compared at the AUDIT.)
+- P1-M03 FACT and INTERPRETATION (the reader of `smart_tgt.enabled` and the smart-target line of the ORDER PLACED
+  alert; A2, H29; L1-093's question; affects P1-S024, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 (j)). FACT:
+  place()'s alert computes `smart_on = self._smart_tgt_manager is not None and self._smart_tgt_config is not None and
+  getattr(self._smart_tgt_config, "enabled", False)` (OP L1746-1750) and `_format_order_placed_body` ends the body
+  with "Smart TGT monitoring: ACTIVE (FIXED mode)" if `smart_on`, else "Smart TGT monitoring: disabled" (OP L860-863,
+  L868). At the committed wiring both objects are passed (main.py L3071-3072) and `enabled` is true
+  (config/system_config.yaml L642), so the line reads ACTIVE for every placed entry, while OP's registration gate
+  requires `order_protocol == "CO_PLUS_TGT"` (OP L2204-2208), which no entry has on the committed wiring (P1-S012,
+  P1-S028). ops_dashboard/backend/services/capacity.py L127, L304 also reads the key, for a display row. A10 records
+  the alert text as AS-11 part (iii) (A10_AUDIT_2026-12-09.md L1319, L1325-1326). INTERPRETATION (A11 side): the
+  smart-target monitoring that the alert announces corresponds to no SmartTgtManager registration that OP makes for
+  any trade placed on the committed wiring (OP L2204-2208); SmartTgtManager.start() also restores tracked trades from
+  its own stored state (orders/smart_tgt_manager.py L161-200), which is P3's subject; the text is A10's, the
+  unreached registration is A11's side of L1-093.
+  (added at check: P1 CHECK section B)
+  (corrected at E4: Round 2 record, section 2 (F-1); section 4, M03)
+  Resolution (Round 2 record, section 2 (F-1) and section 4, M03): ADOPTED as a statement, with Claude's precision:
+  "no registration" means that OP makes none for any trade placed on the committed wiring (OP L2204-2208);
+  SmartTgtManager.start() also restores tracked trades from its own stored state (orders/smart_tgt_manager.py
+  L161-200), which is P3's subject.
+  Check wording (INTERPRETATION sentence):
+  > INTERPRETATION (A11 side): the smart-target monitoring that the alert announces corresponds to no SmartTgtManager
+  > registration for any trade on the committed wiring; the text is A10's, the unreached registration is A11's side of
+  > L1-093.
+- P1-M04 FACT, INTERPRETATION and UNKNOWN / NOT ESTABLISHED (the strategy ratio that `_resolve_fill_rr` returns at
+  the first placement; H29, B6; affects P1-S123, P1-S125, P1-S033). FACT: the three non-test `place()` calls
+  (signals/signal_processor.py L1446, L2251, L2553) pass `tgt_risk_reward=getattr(strategy_obj, "tgt_risk_reward",
+  None)` (L1459, L2265, L2560); place() takes it (OP L887) into the ENTRY row as `tgt_risk_reward or 0.0` (OP L1606),
+  and the first placement passes the row's value to `_resolve_fill_rr` (OP L2877-2878, L3171-3172). The strategy schema
+  defaults the field to 2.0 and rejects v <= 0 (strategies/schema.py L95, L229-234); every committed strategy file sets
+  `tgt_risk_reward: 1.5` (16 of 16, config/strategies/*.yaml). The draft's key table (P1-S123) omits this key and
+  P1-S125 describes only the fallback. INTERPRETATION: on the committed configuration the ratio used for the
+  fill-time target is 1.5 and the 2.0 fallback needs a strategy object without the attribute. Production values:
+  UNKNOWN / NOT ESTABLISHED. (The key and the strategy files are A07's and A02's; recorded here at P1's read only.)
+  (added at check: P1 CHECK section B)
+  Resolution (Round 2 record, section 4, M04): ADOPTED: signals/signal_processor.py L1459, L2265, L2560; OP L887,
+  L1606; strategies/schema.py L95, L229-234; all 16 committed strategy files set tgt_risk_reward: 1.5 (git grep, 16 of
+  16).
 
 ### 7.3 Code-level settings on P1's routes (not configuration keys)
 
@@ -1408,33 +1488,9 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
   | hard-kill call (OP L3795-3815; P2's helper) | any from hard_kill | logged (OP L3810-3815) | the kill's outcome is A13's |
   (corrected at check: P1 CHECK A, P1-S131)
   Check (P1 CHECK A): CORRECTED — Label of two cells only. The FACT table carries two consequences that rest on interpreter semantics: "TypeError on the CO route (P1-S055)" (insert row) and "only from operand types ... leaves ... (EventDispatchError)" (recalculation row); both are INTERPRETATION (the draft itself so labels them at P1-S034, P1-S022). Every source line and handler is right, including core/exceptions.py L158, L166, L180, L203, L215, L228, L243, L261, L301 (all BrokerError subclasses, InvalidTransitionError at L301 included), L284 (RateLimitAbortedError, a TradingSystemError); rate_limiter L236-244; adapter L622 outside the `try` at L638; OP L3341-3342, L3344-3359.
-  Draft wording:
-  > - P1-S131 FACT (the error catalogue of the first protection; "generic route" = OP L2909-2945: LTP test, then either the
-  > exit retry or CRITICAL + emergency exit + hard kill, never re-raised):
-  >
-  > | Source (file:line) | Raised | Caught / handled | Consequence |
-  > |---|---|---|---|
-  > | commit_to_used, record_entry_fill (OP L2117-2150 and the route (b)/(c) equivalents) | any | logged, swallowed (P1-S015, P1-S016) | protection proceeds |
+  Draft wording (rows 2, 15):
   > | target recalculation and its log (OP L2872-2894; CO route L3166-3188) | only from operand types (P1-S034) | not caught | leaves the protective method, the handler and `publish` (EventDispatchError, P1-S022) |
-  > | FEE routing (FEE L185-187) | ValueError for another protocol | n/a | unreachable: literal protocols (P1-S061) |
-  > | `_circuit_limits` (LIM L256-267) | any | DEBUG log, swallowed | unclamped, unchecked placement (P1-S083) |
-  > | clamp of the stop (LIM L324-345) | SLUnplaceableError | OP generic route (`_is_ltp_validation_error` returns False for it, OP L3341-3342) | emergency exit + hard kill |
-  > | `calc_sl_limit_price` (LIM L375-379; price_math.py L199-216) | ValueError (trigger <= 0; the side is always BUY or SELL, LIM L135-137) | outside LIM's `try`; OP generic route | emergency exit + hard kill |
-  > | SL `place_order` (LIM L381-408) | BrokerError and its subclasses (core/exceptions.py L158, L166, L180, L203, L215, L228, L243, L261, L301) | LIM: CRITICAL log, re-raise; OP generic route | LTP-type errors (OP L3344-3357) -> exit retry (P2's); others -> emergency exit + hard kill |
-  > | SL `place_order` | ValueError (zerodha_adapter.py L2090-2115); RateLimitAbortedError, a TradingSystemError raised by the limiter on shutdown (core/exceptions.py L284; broker/rate_limiter.py L236-244; the acquire at zerodha_adapter.py L622 is outside the adapter's `try` at L638) | not caught by LIM; OP generic route (not LTP-type, OP L3345, L3359) | emergency exit + hard kill |
-  > | empty SL id (LIM L410-414) | OrderRejectedError | OP generic route | as above |
-  > | TGT `place_order` (LIM L465-502) | BrokerError, or an empty id | converted to the SL-only result (P1-S077) | `_persist_sl_only_protected` (section 4.1) |
-  > | TGT `place_order` | non-BrokerError (ValueError, RateLimitAbortedError) | not caught by LIM; OP generic route | the accepted SL is unknown to OP (P1-S037) |
-  > | CO TGT `place_order` (CO L199-235) | BrokerError (logged, re-raised), other exceptions, empty id (OrderRejectedError) | OP L3202-3220 | CRITICAL + hard kill; no retry, no emergency exit (P1-S051) |
-  > | handlers of the generic route: `_add_to_exit_retry`, `_emergency_market_exit`, `_fire_hard_kill_for_unprotected_position` (P2's) | whatever they let out | raised inside OP's `except`, which has no enclosing `try` | would leave the protective method; `_emergency_market_exit` makes calls outside its own `try` blocks (OP L3879, L3886-3888, L3901-3906), and an exception there would skip the hard kill at OP L2944 (P2's to establish, FH-29) |
-  > | `self._product_resolver.resolve` (OP L2584, L2994, L3235) | whatever the resolver raises (A04's) | not caught | leaves the method and the handler; accepted orders unrecorded and untracked, no hard kill |
   > | `insert_orders_atomic` (OP L2600, L3025, L3253) | any (for example a duplicate `order_id`, core/schema.sql L316) | persist-failure routes | cancel + hard kill (P1-S042, P1-S088); TypeError on the CO route (P1-S055) |
-  > | fill map + `track` (OP L3048-3102, L3275-3306, L2632-2658) | any | CRITICAL; hard kill on the full and CO routes only | rows not cleaned up (P1-S044, P1-S056, P1-S090) |
-  > | `mark_needs_tgt_retry` (OP L2619-2629) | any | WARNING, continue | no retry flag (P1-S089) |
-  > | `record_exits_verification` (OP L2547, L2970, L4348) | any | swallowed silently (OP L2551-2552, L2973-2974) or ERROR (OP L4349-4353) | verdict column unchanged |
-  > | after-check read (OP L4248-4255); alert send (OP L4370-4385) | any | ERROR, return / ERROR | no verdict / no alert |
-  > | `cancel_order` per id (OP L4607-4635) | any | CRITICAL, next id | no confirmation (P1-S107) |
-  > | hard-kill call (OP L3795-3815; P2's helper) | any from hard_kill | logged (OP L3810-3815) | the kill's outcome is A13's |
 
 - P1-S137 FACT (the escalation order at P1's call sites): P1's methods hold 10 of the 13 calls of
   `_fire_hard_kill_for_unprotected_position` (OP L2579, L2611, L2944, L2988, L3042, L3101, L3219, L3229, L3268, L3305;
@@ -1443,6 +1499,27 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
   "callers now run _emergency_market_exit BEFORE this, so at kill time the position is normally already flat"
   (OP L3788-3793; intent source). What the hard kill does with the position is A13's (FH-26 is P2's for the helper).
   Check (P1 CHECK A): CONFIRMED — Thirteen calls (OP L2579, L2611, L2944, L2988, L3042, L3101, L3219, L3229, L3268, L3305; P2's L3626, L3647, L3702); only L2944 follows `_emergency_market_exit` (L2940-2943); docstring OP L3788-3793.
+- P1-M02 FACT and INTERPRETATION (route (c)'s exception path; A1, H32; L1-098's "where such an exception goes";
+  affects P1-S149). FACT: `_safe_transition` publishes OrderStatusChanged inside a `try` (broker/order_monitor.py
+  L1311-1342; comment L1309-1310: a failure "is logged but does not reverse the transition (OSM is authoritative)")
+  whose `except Exception` logs ERROR "order_monitor.status_changed_publish_failed" with internal_order_id, to_state and
+  error, and does not re-raise (L1343-1349); every route (c) publisher (L564, L840, L1064, L1113, L1123, L1198) goes
+  through it. OP's route (c) pops the row before the protective call (OP L1943-1944) and wraps nothing (P1-S022).
+  Before EventDispatchError (core/events.py L338-345), the bus logs its own ERROR for each failed subscriber
+  (core/events.py L329-335). INTERPRETATION: an exception leaving a route (c) protective call (P1-S148) is logged by
+  the bus at ERROR, becomes EventDispatchError in `EventBus.publish` and ends in the monitor's ERROR log: two ERROR
+  lines, no re-raise; the transition stands, the event is not re-published for that order, and no second protective
+  attempt follows. P1-S149 gives the consequence for OrderFilled and OrderPartiallyTerminated only; P1-S002 cites
+  L1343-1349 for the log, not for this consequence.
+  (added at check: P1 CHECK section B)
+  (corrected at E4: Round 2 record, section 4, M02)
+  Resolution (Round 2 record, section 4, M02): ADOPTED, with a precision: before EventDispatchError (core/events.py
+  L338-345) the bus logs its own ERROR for each failed subscriber (L329-335); the monitor then logs
+  "order_monitor.status_changed_publish_failed" (monitor L1343-1349). Two ERROR lines, no re-raise.
+  Check wording (INTERPRETATION sentence):
+  > INTERPRETATION: an exception leaving a route (c) protective call (P1-S148) becomes EventDispatchError in
+  > `EventBus.publish` and ends in that ERROR log; the transition stands, the event is not re-published for that order,
+  > and no second protective attempt follows.
 
 ### 8.4 Precision, tick size and invalid values (C11)
 
@@ -1556,9 +1633,12 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or 
 
 ## 10. Inherited items and M1 records (ID -> statements)
 
-Each item's ID, owner, classification, status and treatment are copied unchanged from the ledger (Revision 1, table
+Each item's ID, owner, classification, status and treatment are copied unchanged from the ledger (Revision 3, table
 L1 and section 7, including the ledger's own truncation marks); nothing is reclassified. The answers give P1's side
-only.
+only. (Assembly note: the writer copied Revision 1; Revision 3 gives the same values for these items except L1-093's
+Classification, Status and Treatment, which are replaced by Revision 3's: P1 CHECK section C; Round 2 record,
+section 5. Draft wording: "copied unchanged from the ledger (Revision 1, table L1 and section 7, including the
+ledger's own truncation marks)".)
 
 ### 10.1 Primary items (7)
 
@@ -1579,6 +1659,8 @@ and what does the manager then do?
   manager then does is P3's (orders/smart_tgt_manager.py L237 onwards). Statements: P1-S012, P1-S025, P1-S028, P1-S029,
   P1-S030, P1-S120, P1-S123, P1-S124.
   Check (P1 CHECK A): CONFIRMED — OP L2204-2208, L2209-2240; main.py L3071-3072; smart_tgt_manager.py L237. Note: "`smart_tgt.enabled` plays no part" holds for the registration; the key is read for the ORDER PLACED alert's smart-target line (P1-S123 and P1-S124 corrected; P1-M03).
+  Resolution (Round 2 record, section 2 (F-1)): the statement stands as written; the check's note above is added as
+  the checker gives it ("plays no part" holds for the registration; the key's readers: P1-S123, P1-S124, P1-M03).
 
 **L1-092 A10 AS-09** (ledger L1-092). Owner: "A10 (the placer's holdings, comment and cancel arguments); A04 (the
 cancel's default, OA-22 unchanged; the injection contract, CS-11 unchanged).". Classification: "ISSUE (minor, with a
@@ -1613,11 +1695,20 @@ OP L3267), and what happens at that call?
   > (OP L4531, with a variety) is P4's. Statements: P1-S042, P1-S055, P1-S088, P1-S103 to P1-S110.
 
 **L1-093 A10 AS-11** (ledger L1-093). Owner: "A10 (the body and the log); A14 (delivery); A11 (the protective orders and
-the smart-target registration, unchanged).". Classification: "TGT: Rs <tgt_price> (tick)", "Smart TGT monitoring (…)
-(AUDIT line 1324)". Status: "minor, basis above. (AUDIT line 1328)". Treatment: "ISSUE (minor), with a MATCH part.
-FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at s…". (Copied as the ledger gives
-them; see the open point in section 12.) Question [P1]: when are the protective orders actually placed relative to the
-"ORDER PLACED" alert's SL and TGT tick marks, and does any A11 alert report the real protection state?
+the smart-target registration, unchanged).". Classification: "ISSUE (minor), with a MATCH part. FACT; HISTORICAL;
+INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…". Status: "OPEN
+QUESTION". Treatment: "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2
+consideration carried forw…". (Copied as ledger Revision 3 gives them, the same as Revision 2.) (Fields corrected at
+check: P1 CHECK section C, L1-093; corrected at E4: Round 2 record, section 5.) Question [P1]: when are the protective
+orders actually placed relative to the "ORDER PLACED" alert's SL and TGT tick marks, and does any A11 alert report the
+real protection state?
+
+Draft wording of the three fields:
+
+> Classification: "TGT: Rs <tgt_price> (tick)", "Smart TGT monitoring (…) (AUDIT line 1324)". Status: "minor, basis
+> above. (AUDIT line 1328)". Treatment: "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH
+> part: the alert's timing and title (sent at s…". (Copied as the ledger gives them; see the open point in section 12.)
+
 - P1-S145 FACT and INTERPRETATION (answer): the alert is sent at the end of place(), after the entry order is placed
   and before any fill (P1-S024); the entry protocols return no SL or TGT id (P1-S139, P1-S140), so the protective orders
   are placed only later, in the fill handlers (P1-S004 to P1-S008, section 3); the tick marks come from place()'s
@@ -1779,9 +1870,12 @@ AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…
 - P1-S154 FACT (A11 side): the two keys are read as plain attributes with no fallback at OP L2230-2231 (P1-S029); the
   config model makes them required, with no code default, and validates 0 < v < 1; committed values 0.005 and 0.003;
   production values UNKNOWN / NOT ESTABLISHED (P1-S123); the read site is not reached on the committed wiring
-  (P1-S028); `smart_tgt.enabled` is read by no code (P1-S123, P1-S124). The record keeps its topic, ID, owner,
-  classification and status. Statements: P1-S028, P1-S029, P1-S120, P1-S123, P1-S124.
+  (P1-S028); `smart_tgt.enabled` is read at OP L1749 for the alert line and by
+  ops_dashboard/backend/services/capacity.py L127, L304 for display, not by the registration gate (OP L2204-2208)
+  (P1-S123, P1-S124). The record keeps its topic, ID, owner, classification and status. Statements: P1-S028, P1-S029,
+  P1-S120, P1-S123, P1-S124.
   (corrected at check: P1 CHECK A, P1-S154)
+  (corrected at E4: Round 2 record, section 2 (F-1))
   Check (P1 CHECK A): CORRECTED — FACT: "`smart_tgt.enabled` is read by no code" is wrong (OP L1749 for the alert line; ops_dashboard/backend/services/capacity.py L127, L304 for display); it is not read by the registration gate (OP L2204-2208). The rest is right (OP L2230-2231; core/config_loader.py L1688-1689, L1693-1701; config/system_config.yaml L643-644).
   Draft wording:
   > - P1-S154 FACT (A11 side): the two keys are read as plain attributes with no fallback at OP L2230-2231 (P1-S029); the
@@ -1848,10 +1942,12 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   (f) the hard-kill helper: the "LIMIT_TRIPLE ... `_place_limit_triple_exits`" label at the CO calls (P1-S058) and its
   docstring's "callers now run _emergency_market_exit BEFORE this" against nine of P1's ten calls (P1-S137);
   (g) `_circuit_limits` failing at DEBUG, leaving the legs unclamped and unchecked (P1-S083);
-  (h) the one-argument cancel call at OP L3267 (P1-S055, KNOWN DEFECT (provisional), latent);
+  (h) the one-argument cancel call at OP L3267 (P1-S055; the KNOWN DEFECT (provisional) label is not supported,
+  condition (c) fails; latent);
   (i) LIM catching only BrokerError around the adapter calls, so a ValueError or RateLimitAbortedError from the target
   call leaves after the SL was accepted (P1-S037, P1-S078, P1-S131);
-  (j) configuration texts: `smart_tgt.enabled` described as a gate that no code reads (P1-S124); the "mirrors"
+  (j) configuration texts: `smart_tgt.enabled` described as a gate, read for the alert text (OP L1749) and the
+  ops_dashboard display but not by the registration gate (P1-S124); the "mirrors"
   comment on `_TERMINAL_ORDER_STATUSES` (P1-S118); the frozen R:R column's "Read at fill by _place_*_exits" against
   the in-memory read (P1-S114);
   (k) docstring and class texts: CO's "tgt_order_type" field (P1-S067); ExitLegsResult's "both legs are present" not
@@ -1869,6 +1965,7 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   (q) the exit rows carry a literal protocol and no intent, from which the exit side derives product and intent
   (P1-S119; P4's consumer).
   (corrected at check: P1 CHECK A, P1-S159)
+  (corrected at E4: Round 2 record, section 2 (F-1); section 3, P1-S055)
   Check (P1 CHECK A): CORRECTED — (h): the KNOWN DEFECT (provisional) label is not supported (P1-S055; condition (c) fails). (j): `smart_tgt.enabled` is read (OP L1749, alert text; ops_dashboard display), only not by the registration gate. The other points stand as descriptive OPEN QUESTION items, subject to the corrections at P1-S021, P1-S081, P1-S097 and P1-S100.
   Draft wording:
   > - P1-S159 OPEN QUESTION (points the AUDIT may examine; each with its statements):
@@ -1920,6 +2017,7 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   | A02 (configuration) | `capital.sl_limit_offset_pct`, `capital.emergency_exit_buffer_pct`, `smart_tgt.*`, `delivery_enabled` (definitions and validators in core/config_loader.py) | P1-S123, P1-S124 |
   | A03 (persistence) | the orders INSERT (OM L360-391), the trades UPDATEs (OM L282-287; core/state_store.py L1644-1656), the schema columns read or written (core/schema.sql L198, L238-239, L316-364), the store's `transaction()` | P1-S041, P1-S087, P1-S089, P1-S099, P1-S113, P1-S127 |
   | A04 (adapter, monitor) | `place_order` (contract broker/zerodha_adapter.py L494-545, validation L2090-2115, tick snap L560-569 and L1383-1463), `cancel_order` (L1021-1082), `get_quote` and Quote (L209-222, L1796-1797), PlacedOrder (L141-153); the monitor's publish sites and poll loop (order_monitor L508-513, L623-631, L989-1012, L1033-1064, L1319-1349) and `track` | P1-S002, P1-S003, P1-S065, P1-S076, P1-S083, P1-S100, P1-S105, P1-S106, P1-S112, P1-S132 to P1-S134, P1-S149 |
+  | A05 (instruments) | the SmartTgt registration call reads `self._instrument_cache.get_by_symbol(symbol).instrument_token` (OP L2215-2221; cache wired by `set_instrument_cache`, OP L702-704, main.py L3088); the token-0 case is A05's (ledger L1-094 owner text "A05 (token 0, IN-02 unchanged)") | P1-S029 |
   | A09 (formulas, capital) | `calc_tgt_price`, `clamp_exit_into_band`, `calc_sl_limit_price`, `DEFAULT_TICK` (cited); `commit_to_used` (call only) | P1-S016, P1-S033, P1-S072 to P1-S075, P1-S081, P1-S135, P1-S138, P1-S152, P1-S153 |
   | A10 (entry side) | the handlers' call sites, place() and `_persist_entry_orders` (FH-38), `record_entry_fill`, `insert_orders_atomic` (helper cited), the cancel call at OP L4442; A10 records used as leads | P1-S004 to P1-S015, P1-S110, P1-S139 to P1-S142 |
   | A12 (reconciliation, session close) | the reconciler as the later finder of unrecorded or unprotected orders and as another writer of `needs_tgt_retry` (orders/order_reconciler.py L4461); the orders table's `reconciliation_status` | P1-S089, P1-S102, P1-S116, P1-S117, P1-S130 |
@@ -1927,20 +2025,8 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   | A14 (alert delivery; named in AS-11's owner text) | the notifier object wired at main.py L3078, used by the after-check's EXIT CHECK alert | P1-S098, P1-S145 |
   (corrected at check: P1 CHECK A, P1-S160)
   Check (P1 CHECK A): CORRECTED — FACT, one missing pointer: A05 (instruments). The SmartTgt registration call reads `self._instrument_cache.get_by_symbol(symbol).instrument_token` (OP L2215-2221; cache wired by `set_instrument_cache`, OP L702-704, main.py L3088; P1-S029), and the token-0 case is A05's (ledger L1-094 owner text "A05 (token 0, IN-02 unchanged)"). The other rows are right (PlacedOrder: decorator adapter L140, class L141-153).
-  Draft wording:
-  > - P1-S160 FACT (pointers to other topics; each crossing recorded at the call site only):
-  >
-  > | Topic | Where P1's code meets it | Statements |
-  > |---|---|---|
-  > | A01 (main.py wiring) | OrderPlacer, protocols, engine, SmartTgtManager, CncGttPlacer construction (main.py L2973-2988, L3014-3045, L3061-3088) | P1-S012, P1-S026, P1-S028, P1-S060, P1-S062, P1-S104, P1-S120 to P1-S123 |
-  > | A02 (configuration) | `capital.sl_limit_offset_pct`, `capital.emergency_exit_buffer_pct`, `smart_tgt.*`, `delivery_enabled` (definitions and validators in core/config_loader.py) | P1-S123, P1-S124 |
-  > | A03 (persistence) | the orders INSERT (OM L360-391), the trades UPDATEs (OM L282-287; core/state_store.py L1644-1656), the schema columns read or written (core/schema.sql L198, L238-239, L316-364), the store's `transaction()` | P1-S041, P1-S087, P1-S089, P1-S099, P1-S113, P1-S127 |
-  > | A04 (adapter, monitor) | `place_order` (contract broker/zerodha_adapter.py L494-545, validation L2090-2115, tick snap L560-569 and L1383-1463), `cancel_order` (L1021-1082), `get_quote` and Quote (L209-222, L1796-1797), PlacedOrder (L141-153); the monitor's publish sites and poll loop (order_monitor L508-513, L623-631, L989-1012, L1033-1064, L1319-1349) and `track` | P1-S002, P1-S003, P1-S065, P1-S076, P1-S083, P1-S100, P1-S105, P1-S106, P1-S112, P1-S132 to P1-S134, P1-S149 |
-  > | A09 (formulas, capital) | `calc_tgt_price`, `clamp_exit_into_band`, `calc_sl_limit_price`, `DEFAULT_TICK` (cited); `commit_to_used` (call only) | P1-S016, P1-S033, P1-S072 to P1-S075, P1-S081, P1-S135, P1-S138, P1-S152, P1-S153 |
-  > | A10 (entry side) | the handlers' call sites, place() and `_persist_entry_orders` (FH-38), `record_entry_fill`, `insert_orders_atomic` (helper cited), the cancel call at OP L4442; A10 records used as leads | P1-S004 to P1-S015, P1-S110, P1-S139 to P1-S142 |
-  > | A12 (reconciliation, session close) | the reconciler as the later finder of unrecorded or unprotected orders and as another writer of `needs_tgt_retry` (orders/order_reconciler.py L4461); the orders table's `reconciliation_status` | P1-S089, P1-S102, P1-S116, P1-S117, P1-S130 |
-  > | A13 (kill switch) | `_fire_hard_kill_for_unprotected_position` -> `kill_switch.hard_kill` (OP L3795-3815): the call and its consequence only | P1-S036, P1-S040, P1-S042, P1-S044, P1-S051, P1-S053, P1-S056, P1-S058, P1-S086, P1-S088, P1-S137, P1-S147 |
-  > | A14 (alert delivery; named in AS-11's owner text) | the notifier object wired at main.py L3078, used by the after-check's EXIT CHECK alert | P1-S098, P1-S145 |
+  Draft wording: the table as drafted had no A05 row (the row above is added at assembly); every other row is
+  unchanged.
 
 - P1-S161 FACT (pointers inside A11): P2: the generic failure route's helpers (`_is_ltp_validation_error`,
   `_add_to_exit_retry`, `_emergency_market_exit`, `_fire_hard_kill_for_unprotected_position`,
@@ -1982,15 +2068,19 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
   and OP L1961-1968 begin the zero-fill path (P1-S006, P1-S017).
   (3) The FH-38 range "OP._persist_entry_orders OP:4677-4701" is the SL and TGT blocks inside the method; the method
   spans OP L4637-4706 (P1-S140).
-  (4) Ledger L1-093 (A10 AS-11): its "Classification" field holds an alert-body fragment ("TGT: Rs <tgt_price>
-  (tick)", "Smart TGT monitoring (…) (AUDIT line 1324)"), its "Status" field "minor, basis above. (AUDIT line 1328)" and
-  its "Treatment" field the classification text; copied unchanged in section 10; the source is A10_AUDIT_2026-12-09.md
-  L1319-1329 per the ledger.
-  (5) P1-S055 carries the label KNOWN DEFECT (provisional) with "latent": the call at OP L3267 cannot bind as written,
-  but its route is unreachable on the committed wiring (P1-S012); the lead may prefer a different label.
+  (4) Ledger L1-093 (A10 AS-11): superseded by the ledger revision. Ledger Revision 2 (its revision note (1), the
+  pipe-safe re-read), unchanged in Revision 3, gives L1-093 Classification "ISSUE (minor), with a MATCH part. FACT;
+  HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…",
+  Status "OPEN QUESTION" and Treatment "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its
+  finalised Phase 2 consideration carried forw…", matching AFR L1874 and A10_AUDIT_2026-12-09.md L1326; section 10
+  carries these values.
+  (5) P1-S055: the KNOWN DEFECT (provisional) label is not supported (condition (c) fails); P1-S055 carries FACT and
+  INTERPRETATION (latent): the call at OP L3267 cannot bind as written, but its route is unreachable on the committed
+  wiring (P1-S012).
   (6) The ledger's FH-35 settings include `emergency_exit_buffer_pct`, which P1's own methods do not read (only
   `_emergency_market_exit`, OP L3905, P2's) (P1-S122).
   (corrected at check: P1 CHECK A, P1-S164)
+  (corrected at E4: Round 2 record, section 3, S164; section 5)
   Check (P1 CHECK A): CORRECTED — Item (4) is superseded: ledger Rev2 (its revision note (1), the pipe-safe re-read) gives L1-093 Classification "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…", Status "OPEN QUESTION" and Treatment "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2 consideration carried forw…", matching AFR L1874 and A10_AUDIT_2026-12-09.md L1326 (section C). Items (1), (2), (3) and (6) are right, and (1) to (3) now match ledger Rev2's corrected L3 ranges; item (5): see P1-S055 (label not supported).
   Draft wording:
   > - P1-S164 FACT (notes for the lead):

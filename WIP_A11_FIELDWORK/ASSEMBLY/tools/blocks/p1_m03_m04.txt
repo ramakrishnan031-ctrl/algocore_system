@@ -1,0 +1,38 @@
+- P1-M03 FACT and INTERPRETATION (the reader of `smart_tgt.enabled` and the smart-target line of the ORDER PLACED
+  alert; A2, H29; L1-093's question; affects P1-S024, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 (j)). FACT:
+  place()'s alert computes `smart_on = self._smart_tgt_manager is not None and self._smart_tgt_config is not None and
+  getattr(self._smart_tgt_config, "enabled", False)` (OP L1746-1750) and `_format_order_placed_body` ends the body
+  with "Smart TGT monitoring: ACTIVE (FIXED mode)" if `smart_on`, else "Smart TGT monitoring: disabled" (OP L860-863,
+  L868). At the committed wiring both objects are passed (main.py L3071-3072) and `enabled` is true
+  (config/system_config.yaml L642), so the line reads ACTIVE for every placed entry, while OP's registration gate
+  requires `order_protocol == "CO_PLUS_TGT"` (OP L2204-2208), which no entry has on the committed wiring (P1-S012,
+  P1-S028). ops_dashboard/backend/services/capacity.py L127, L304 also reads the key, for a display row. A10 records
+  the alert text as AS-11 part (iii) (A10_AUDIT_2026-12-09.md L1319, L1325-1326). INTERPRETATION (A11 side): the
+  smart-target monitoring that the alert announces corresponds to no SmartTgtManager registration that OP makes for
+  any trade placed on the committed wiring (OP L2204-2208); SmartTgtManager.start() also restores tracked trades from
+  its own stored state (orders/smart_tgt_manager.py L161-200), which is P3's subject; the text is A10's, the
+  unreached registration is A11's side of L1-093.
+  (added at check: P1 CHECK section B)
+  (corrected at E4: Round 2 record, section 2 (F-1); section 4, M03)
+  Resolution (Round 2 record, section 2 (F-1) and section 4, M03): ADOPTED as a statement, with Claude's precision:
+  "no registration" means that OP makes none for any trade placed on the committed wiring (OP L2204-2208);
+  SmartTgtManager.start() also restores tracked trades from its own stored state (orders/smart_tgt_manager.py
+  L161-200), which is P3's subject.
+  Check wording (INTERPRETATION sentence):
+  > INTERPRETATION (A11 side): the smart-target monitoring that the alert announces corresponds to no SmartTgtManager
+  > registration for any trade on the committed wiring; the text is A10's, the unreached registration is A11's side of
+  > L1-093.
+- P1-M04 FACT, INTERPRETATION and UNKNOWN / NOT ESTABLISHED (the strategy ratio that `_resolve_fill_rr` returns at
+  the first placement; H29, B6; affects P1-S123, P1-S125, P1-S033). FACT: the three non-test `place()` calls
+  (signals/signal_processor.py L1446, L2251, L2553) pass `tgt_risk_reward=getattr(strategy_obj, "tgt_risk_reward",
+  None)` (L1459, L2265, L2560); place() takes it (OP L887) into the ENTRY row as `tgt_risk_reward or 0.0` (OP L1606),
+  and the first placement passes the row's value to `_resolve_fill_rr` (OP L2877-2878, L3171-3172). The strategy schema
+  defaults the field to 2.0 and rejects v <= 0 (strategies/schema.py L95, L229-234); every committed strategy file sets
+  `tgt_risk_reward: 1.5` (16 of 16, config/strategies/*.yaml). The draft's key table (P1-S123) omits this key and
+  P1-S125 describes only the fallback. INTERPRETATION: on the committed configuration the ratio used for the
+  fill-time target is 1.5 and the 2.0 fallback needs a strategy object without the attribute. Production values:
+  UNKNOWN / NOT ESTABLISHED. (The key and the strategy files are A07's and A02's; recorded here at P1's read only.)
+  (added at check: P1 CHECK section B)
+  Resolution (Round 2 record, section 4, M04): ADOPTED: signals/signal_processor.py L1459, L2265, L2560; OP L887,
+  L1606; strategies/schema.py L95, L229-234; all 16 committed strategy files set tgt_risk_reward: 1.5 (git grep, 16 of
+  16).

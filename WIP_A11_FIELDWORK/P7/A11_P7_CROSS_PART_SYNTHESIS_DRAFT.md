@@ -470,7 +470,79 @@ files. Every row below is a pointer at the point of handoff; what A12 decides th
   (each needs a runtime sequence), and A12's intent is not A11's to judge.
 
 ## 6. Sources of truth and divergent updates (G28)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S054 to P7-S063)
+
+### 6.1 What each A11 decision reads
+- P7-S054 TABLE (per A11 decision: the store, memory or broker answer it reads; "event" means the order monitor's
+  event payload, itself from the broker poll, A04's).
+
+  | # | Decision (reached?) | Trade state from | Order state from | Position / quantity from | Price from | Label |
+  |---|---|---|---|---|---|---|
+  | 1 | First protective placement, LIMIT_TRIPLE (reached) | fill-map entry, memory (OP L1810-1811, L1943-1944) | none read before placing | event `qty_filled` (OP L2830-2831) | event `avg_fill_price`; SL and TGT from the fill-map entry (OP L2872-2880); LIM's placeability gate reads a broker quote (LIM L256) | FACT |
+  | 2 | GTT placement (reached for DELIVERY) | CG cache, memory (CG L123-124) | none | the quantity passed by FEE (FEE L152-155) | triggers passed by FEE from the fill entry; a fresh broker LTP (CG L120, L236-249) for the straddle check (CG L121, L250-257) | FACT |
+  | 3 | Exit-fill close (reached) | trades row (OP L2314-2324) | fill-map entry (leg, protocol) | event `filled_qty` (OP L2341) | event `avg_fill_price` (OP L2340); entry price from the trades row (OP L2323) | FACT |
+  | 4 | OCO cancel (reached) | none | orders rows of the trade (OP L4510-4528) | none | none | FACT |
+  | 5 | TGT retry (reached) | trades row via `get_trade_for_tgt_retry` (OP L2679-2684) | orders rows: SL (OP L2690), TGT (OP L2698-2700) | `trades.qty_filled` (OP L2683) | `entry_actual_price`, `sl_initial`, `tgt_risk_reward_applied`, `tgt_initial` from the trades row (OP L2705-2723) | FACT |
+  | 6 | TRM candidate choice (reached) | trades flags (SS L1687-1699) | none | none | none | FACT |
+  | 7 | Exit retry (reached) | trades row re-read (OP L3522-3530) | SL row (OP L3536) | queued `qty_filled` (OP L3560) | the tick's `last_price` as trigger only (OP L3457); placement from queued fill price and fill-entry SL (OP L3561-3581) | FACT |
+  | 8 | Emergency exit (reached) | none (P7-S023) | orders rows for the resting-leg cancel (OP L3836-3838) | broker net position via `determine_close_direction` (OP L3886-3897; broker/position_helpers.py L48, A04's) | broker LTP via `get_quote_raw` (OP L3901, L4036-4058) | FACT |
+  | 9 | CGM reconcile (reached) | ACTIVE gtt_state rows (CGM L128) and trades rows | broker GTT list (CGM L438) | broker holdings and positions (CGM L439-440; map: P5-S049) | exit price: broker trades, then LTP, then entry price (CGM L693-712) | FACT |
+  | 10 | CGM adoption (reached) | trades rows; gtt_state | broker GTT list (CGM L174) | none | the broker GTT's own fields (map: P5-S078) | FACT |
+  | 11 | SR rows (reached) | trades row on PositionClosed (SR L187, L288) | event payload on OrderFilled (SR L117) | none | broker quote for market context (SR L158-159) | FACT |
+  | 12 | STM trail (no new trade) | `smart_tgt_state` (STM L171-196) | broker CO order (modify) | stored qty | candles and `quote_fn` (map: P3 section 3) | FACT; unreached for new trades |
+  | 13 | BEM, SBM, SEM, ST (not reached) | as P3, P4, P6 (map) | | | | FACT for non-reach (P7-S006) |
+
+### 6.2 State updated by more than one path, from different sources
+- P7-S055 TABLE (divergent updates; each row: the state, its writers and their sources).
+
+  | # | State | Writers and the source each acts on | Guard between them | Label |
+  |---|---|---|---|---|
+  | 1 | trades.status terminal | OP close from an exit-leg fill event (OM L661); CGM from the broker GTT list and holdings (SS L2433); A12 CHECK1 from broker positions (SS L1818); A12 stuck-EXITING revert (SS L1528); KS (A13's) | CAS on each terminal write (P7-S022 b, c) | FACT |
+  | 2 | trades exit price and P&L | OP from the fill event (OP L2340-2366); CGM from broker trades, LTP or entry price (CGM L693-712), written only under `exit_reason LIKE 'GTT%'` (SS L2464); A12 CHECK1 (ORC L1298, L1392) | only the CAS winner writes | FACT |
+  | 3 | trades.closure_source | OM `close_trade` from the A11 exit reason (OM L105-109, L628, L657); A12's classifier verdict through `set_trade_closure_axes` (ORC L1340; SS L1786-1789, COALESCE); the A12 backfill script (scripts/backfill_closure_source_w8.py L246, L308); no writer on the GTT close (SS L2430-2435, L2459-2465 set no closure_source) | COALESCE on A12's write only | FACT; INTERPRETATION: a GTT-closed trade keeps closure_source NULL unless the backfill script sets it |
+  | 4 | orders.status of an exit leg | OM from each OrderStatusChanged, no status predicate (OM L737-752); A12 local CANCELLED after a broker cancel: ORC L1775-1777 (non-terminal predicate), eod L997-998 (no predicate); the sweep with no broker read (ORC L506-510, non-terminal predicate); SEM L396-402 (no predicate; unreached) | none between OM and the others | FACT; INTERPRETATION: a row written CANCELLED locally is overwritten by a later monitor report for the same broker id, and eod's write can overwrite any status |
+  | 5 | trades.qty_filled | A10's entry fill; A12 CHECK4 from broker positions (ORC L2412-2416); A12 recovery adoption (SS L1534-1581) | CHECK4's CAS on the old value (ORC L2414-2416) | FACT; A11 reads it in the TGT retry (OP L2683) and G5b reads it (ORC L3187) |
+  | 6 | gtt_state status | CG at placement (CG L203-217); CGM from the broker list (CGM L555, L605, L631); A19 script L345 (scripts/t2_cnc_gtt_realtest.py, on its own database per its text L487) | none (map: P5-S090) | FACT |
+  | 7 | OP fill map vs orders table | puts and pops in memory (P7-S019); rows in SQLite; rebuilt from rows at start (FH-37, cited only); read by A12's G5b fallback (ORC L3447-3464) | the lock for memory only | FACT |
+  | 8 | Capital release for one trade | OP (OP L2449-2458, intent from the protocol, OP L2328-2338); CGM (CGM L582-588, intent DELIVERY); A12 CHECK1 (ORC L1366) | the close CAS decides which runs (P7-S022) | FACT; the ledger is A09's |
+  | 9 | Protective SL price | first placement and exit retry from the fill-map entry (OP L2875, L3580); TGT retry and G5b from `trades.sl_initial` (OP L2706; ORC L3186); CGM recreate from `gtt_state.sl_trigger` (CGM L635) | none needed while no trail runs | FACT; INTERPRETATION: on the committed wiring nothing moves a stop (STM holds no new trade, BEM not built, P7-S006), so these sources agree unless an earlier configuration's rows differ |
+
+- P7-S056 INTERPRETATION (a DELIVERY trade closed by an OP exit leg). A DELIVERY trade reaches OP's exit-fill handler
+  only through a leg in the fill map: the emergency exit's EOD leg (put at OP L3976-3984 with the entry's
+  `order_protocol`) or a rehydrated row (FH-37). Its orders row carries the product the resolver gives for the
+  DELIVERY intent (OP L3964; broker/product_resolver.py L12-13, "DELIVERY->CNC"), but the handler derives product
+  "MIS" from the protocol LIMIT_TRIPLE (OP L425-428, L2328) and costs and releases the close as INTRADAY (OP L2338,
+  L2347-2351, L2449-2458), while CGM's close of the same kind of trade uses CNC and DELIVERY (CGM L572-587). Whether
+  the intent changes the release is A09's (pointer). (map: P4-S094, P4-S095, P5-S037)
+- P7-S057 FACT (closure_source per close path, consolidated). OP's closes write OWN_SL, OWN_TGT or OWN_EOD from the leg
+  (OP L415-419; OM L105-109, L628); OP passes no explicit value (OP L2370-2378). CGM's GTT close writes none (P7-S055
+  row 3). A12's CHECK1 writes its verdict (ORC L1340). Search: git grep (D-07) of `closure_source` writers in non-test
+  *.py: OM L657, SS L1788, scripts/backfill_closure_source_w8.py L246, L308 (orders/closure_classifier.py L83 builds a
+  verdict, A12's).
+- P7-S058 FACT (exits_verified). `trades.exits_verified` is written only by OM `record_exits_verification` (OM
+  L272-287; callers OP L2547, L2970, L4348) and read only by reports/daily_trade_review.py L489, L550 (A15's per the
+  master index L183); no A11 decision reads it (git grep (D-07), non-test).
+- P7-S059 FACT (quantity sources, consolidated). The first placement sizes from the fill event (OP L2830-2831); the TGT
+  retry from `trades.qty_filled` (OP L2683); the exit retry from the queued quantity (OP L3560); the emergency exit
+  from the broker net position, falling back to its argument on a broker error (OP L3886-3897); CGM's recreate from
+  the account's held quantity, not the trade's (map: P5-S075; CGM L533, L621); the exit-fill close from the fill event
+  (OP L2341), closing the whole trade (map: P4-S108).
+- P7-S060 INTERPRETATION (where the sources can disagree on one trade). (a) Broker position vs `trades.qty_filled`:
+  after A12's CHECK4 or an external partial close the emergency exit and CGM follow the broker while the TGT retry
+  follows the row; (b) order status in the table vs the broker: the TGT and exit retries trust the table's SL row
+  (P7-S054 rows 5, 7) while G5b first trusts the broker's open orders (ORC L3435-3442); (c) gtt_state vs the broker
+  GTT list: corrected by CGM only in hours and on its cadence (ORC L669-689), and not for a trade without an ACTIVE row
+  (P7-S044 row 2); (d) the fill map vs the table: the map is the only route from a fill to a close (OP L1775-1780),
+  and after a restart it is rebuilt from the table (FH-37), so an exit leg with no row (P7-S031) is closed by no A11
+  code.
+- P7-S061 FACT (the entry price used for P&L). The exit-fill close and the TGT retry read `trades.entry_actual_price`
+  (OP L2323, L2705); the first placement and the exit retry use the entry fill event's average price held in memory
+  (OP L2874, L3561). The entry row's value is written by A10's entry-fill handling (pointer).
+- P7-S062 UNKNOWN / NOT ESTABLISHED. Whether the broker, the table and the fill map disagreed for any trade in
+  production, and the broker's answer for an order cancelled and filled at once.
+- P7-S063 FACT (KNOWN DEFECT test for section 6). P7-S056 fails condition (c) unless a DELIVERY trade's emergency exit
+  ran (it needs a GTT refusal on the fill path, map: P5-S037), and condition (b) for the capital consequence is A09's;
+  no statement in this section is labelled KNOWN DEFECT (provisional).
 
 ## 7. Configuration table (H29), with L1-012 and L1-013
 STATUS: IN PROGRESS

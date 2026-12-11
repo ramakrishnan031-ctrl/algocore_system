@@ -8,7 +8,7 @@
 - Check started: 11-Dec-2026 17:41 IST
 
 ## A. Verdict table (statement | verdict | note)
-STATUS: IN PROGRESS (continues at P3-S026)
+STATUS: IN PROGRESS (continues at P3-S053)
 
 Abbreviations as in the draft (OP, OM, CO, STM, BEM, SBM; ZA broker/zerodha_adapter.py). All references at the
 baseline. Every fact below was re-read from the code by the checker; the P1, P2 and P4 drafts and checks were used as
@@ -41,6 +41,33 @@ leads only.
 | P3-S023 | CONFIRMED | INTERPRETATION. core/state_store.py L110 (`PRAGMA foreign_keys = ON`), L236; OP L2233-2240; the reconciler's reader is check8 (orders/order_reconciler.py L4104). |
 | P3-S024 | CONFIRMED | STM L308-309, L311-314, L316-318; core/state_store.py L2296-2302; OP L2488-2515 (the trail-count copy failure is logged at DEBUG, OP L2503-2506). |
 | P3-S025 | CONFIRMED | INTERPRETATION; STM L548-566 (ERROR at L554-557 with no count when untracked). |
+| P3-S026 | CONFIRMED | STM L206-226 (L215, L216-221, L222-225, L226), L480-492; data/candle_store.py L203-209. |
+| P3-S027 | CONFIRMED | INTERPRETATION (stdlib executor semantics); STM L619-622; data/candle_store.py L360. |
+| P3-S028 | CONFIRMED | STM L228-231, L320-328; grep of all non-test *.py for `.disable(`, `tracked_trade_ids`, `.size()` and the names as strings: only the definitions. Early returns L167, L254, L308, L340, L363; no flag test in L379-478, L536-697. INTERPRETATION fair; the instrument-token selection of `_on_candle_close` (L366-370) is a further gate on which trades are processed (listed in the draft's L1-004 answer). |
+| P3-S029 | CONFIRMED | scripts/eod_cleanup.py L91-93, L172-189 (DELETE L185; the dry-run branch L175-181 only counts); deploy/cron/trading-system.cron L99-100 (15:50, Mon-Fri); core/state_store.py L2283-2294. INTERPRETATION labelled. |
+| P3-S030 | CONFIRMED | STM L358-373, L379-423 (L387-415, L397-402, L405-413, L415, L417-423); data/candle_store.py L365-368. |
+| P3-S031 | CONFIRMED | STM L494-530; ST4 L17-20; core/config_loader.py L1693-1701 (comments L1688-1689). |
+| P3-S032 | CONFIRMED | INTERPRETATION (arithmetic): with d >= trigger, steps = floor((d - trigger)/step) gives trigger + steps x step in (d - step, d], so the LONG SL is in (best - step x entry, best]; no comparison with a close or LTP in L494-530 or L536-600. Broker treatment UNKNOWN, correctly labelled. |
+| P3-S033 | CONFIRMED | INTERPRETATION. Formula L508 with abs(); guards before (L500-506, L511-516) and after (L521-528; `_modify_co_sl` L570-574) compare only with current_sl, which an above-entry LONG target always beats; direction handling L405-413, L519-528. KNOWN DEFECT conditions: (a) holds (the arming comparison L508-512); (b) holds (by arithmetic the case always yields a stop above entry, LONG; below entry, SHORT); (c) fails (needs a tracked trade; the committed wiring registers none, P3-S012, and no documented option selects CO_PLUS_TGT); (d) not established (ST4, STM L17-20, states `dist` with no sign and "Only advance SL", which the outcome satisfies; only config/system_config.yaml L643 says "toward target"). Label INTERPRETATION is the one the evidence supports. See section D, point 1. |
+| P3-S034 | CORRECTED (minor) | Facts confirmed (STM L109, L384-385, L397-402; config/system_config.yaml L645; data/candle_store.py L33, L48, L63, L190, L324; main.py L2967-2968). Correction to the parenthesis: "after a reconnect recompute that found no candles" cannot lead to a synthetic candle setting best_price: the recompute finds no candles only when the token has no history (data/candle_store.py L211-217), and a synthetic candle is made only for a token with history (L284-287), so the next candle for that token is a real one (INTERPRETATION). The registration and recovery cases stand. |
+| P3-S035 | CONFIRMED | INTERPRETATION (float semantics: `max(nan, x)` returns nan; `int(nan)` raises ValueError); STM L408-413, L500-518. |
+| P3-S036 | CORRECTED (minor) | Step (4): the second test is `direction == "SHORT"` (STM L573), not "another direction"; a direction other than "LONG" or "SHORT" is rounded up (L756-757) and passes neither L571 nor L573, so no advance test applies to it after rounding (FACT; `_compute_target_sl` treats it as SHORT, L525-528). Steps (1)-(3), (5)-(9) confirmed: core/state_store.py L2216-2236; STM L548-560, L563-569, L581-589, L592-600 (`inc()` is inside the try, L595; core/effect_telemetry.py L84-87), L601-615. |
+| P3-S037 | CONFIRMED | STM L596-600; OP L4662, L4669-4673; ZA L1084-1091, L1109-1114, L1128, L257, L1130-1137, L1138-1147, L163-167; STM reads `.success` L617 and `.reason` L666, L694, L697. UNKNOWN correctly kept for the broker side. See section D, point 2. |
+| P3-S038 | CONFIRMED | main.py L2348, L2385, L2985; STM L583-589; ZA L1128; broker/rate_limiter.py L191, L215, L239; core/exceptions.py L158, L243, L284; STM L601-615. |
+| P3-S039 | CONFIRMED | STM L699-725, L664-680, L682-697; ZA L1146. INTERPRETATION and UNKNOWN labelled. |
+| P3-S040 | CONFIRMED | STM L617-662 (comment H-6 L636-644); core/state_store.py L2274-2294; ST5 L21-22. Grep tag read by no other non-test code. |
+| P3-S041 | CONFIRMED | STM L57, L736-757, L760-763, L570; broker/slippage_engine.py L34-36, L147-158 (ROUND_CEILING), L161-172 (ROUND_FLOOR); core/instrument_cache.py L278-285. The adapter's cache is the same object, proved: main.py L2522 (adapter) and L2989 (STM) both pass `instrument_cache`; `_resolve_tick` ZA L1383-1407. See section D, point 9. |
+| P3-S042 | CONFIRMED | INTERPRETATION (decimal semantics: a quiet NaN propagates; 0 x Infinity raises InvalidOperation); STM L740, L755-757, L571-574; ZA L1109-1114. The handlers are P3-S048 (`_drain_modify`) and P3-S047 (reconnect), not P3-S046; trivial cross-reference slip. |
+| P3-S043 | CONFIRMED | STM L767-783, L614, L697, L549-558, L581-589, L625, L195; no notifier, `send` or bus call in STM (grep). |
+| P3-S044 | CONFIRMED | STM L334-352. |
+| P3-S045 | CONFIRMED | STM L789-828, L65; data/candle_store.py L77, L211-217, L358 (deque maxlen 500). |
+| P3-S046 | CORRECTED | "the gap minutes are not in the history at all" is wrong for a token with history: the timer thread keeps closing candles during a disconnect and emits a synthetic flat candle for every token in the store's token map that has history (data/candle_store.py L233-251, L281-287, L331-347, L353-359), and main.py L3946 maps every instrument-cache token; the gap minutes are therefore in the history as synthetic candles (as ledger L1-060's title says), and what the history lacks is the gap's real prices (FACT). The rest is confirmed: `registered_at` written (STM L294) but not kept (L265-280); no `is_synthetic` filter; synchronous modify on the live feed's thread (L827-828); an exception ends the loop (L351-352) and leaves `_on_reconnect` (data/live_feed.py L413-414). |
+| P3-S047 | CONFIRMED | INTERPRETATION; main.py L2993; STM L351-352, L548, L570, L679 (the terminal path's unwrapped DELETE is a further raiser); data/live_feed.py L338, L411-414. |
+| P3-S048 | CONFIRMED | STM L425-492 (L444-458, L465-478, L486-492), L145-147. |
+| P3-S049 | CONFIRMED | INTERPRETATION; STM L144-147, L425-478, L563-574, L591-600, L617-630 (no comparison with the value now in memory at L623-624). See section D, point 6. |
+| P3-S050 | CONFIRMED | core/state_store.py L215-225, L235-236, L505-543, L564-586; STM store calls only at L173, L283, L316, L548, L646 (grep of `_state_store`). |
+| P3-S051 | CONFIRMED | INTERPRETATION; core/state_store.py L2259-2264, L2286-2291, L2300, L2226-2236. |
+| P3-S052 | CONFIRMED | STM L50 (`math` never used), L64 (`_MAX_CONSECUTIVE_FAILURES` only in the L98 comment), L46, L772-776, L876-880, L779, L883; main.py L2977. |
 
 ## B. MISSED items
 STATUS: IN PROGRESS

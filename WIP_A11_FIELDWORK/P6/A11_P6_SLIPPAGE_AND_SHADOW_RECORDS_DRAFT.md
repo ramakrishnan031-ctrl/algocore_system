@@ -728,7 +728,62 @@ STATUS: DONE
   (7) quantities and prices substituted by the monitor reach W1, W3 and W4 unmarked (P6-S039).
 
 ## 7. Tracking and restart (A3, H31, P6 side)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 7.1 In-memory and durable state
+- P6-S097 [FACT] Tracker, in memory only: `_active_innings` (dict trade id -> simulated `Inning`, ST L152),
+  `_last_price` (dict symbol -> last tick LTP, L156; written at L253, never pruned: no `pop`, `del` or `clear` of it in
+  ST), `_eod_fired` and `_eod_fired_date` (L164-165), `_instrument_cache` (L201), all guarded by one `threading.RLock`
+  (L153) where they are touched under it (L215, L252, L437, L447, L455, L526, L560), except the unlocked reads of
+  `_eod_fired` (L404, L607) and of `_eod_fired_date` (L430). Durable: the `innings` rows (W4 to W6, P6-S089).
+- P6-S098 [FACT] Recorder, in memory only: the bands list (SR L109) and the events waiting in its two executors'
+  queues (P6-S016); nothing is persisted before a handler runs, and no handler keeps state between events. Durable: the
+  three slippage tables (W1 to W3).
+
+### 7.2 What start-up restores (H31)
+- P6-S099 [FACT] The tracker's constructor restores exactly one thing: `_eod_fired` and `_eod_fired_date` from
+  `get_eod_squareoff_log_for_date(today)` (ST L172-191), which is `SELECT * FROM eod_squareoff_log WHERE fired_date = ?`
+  with no status condition (core/state_store.py L1300-1308), so a row in status IN_PROGRESS (the write-ahead row of a
+  fire that did not finish, orders/eod_squareoff.py L360-378) sets the flag as a COMPLETE row does. A failed read leaves
+  the flag False with an ERROR log (P6-S004). It reads no `innings` row: neither ST nor any store method it calls
+  selects from `innings` (grep of ST: the only innings store calls are `insert_inning` and `update_inning_close`), so
+  `_active_innings` and `_last_price` start empty.
+- P6-S100 [FACT] (L1-027, P6 side) Innings left open by an earlier process (rows of innings 2 or later whose exit
+  fields are NULL) are neither loaded nor closed nor updated by a new process: `__init__` does not read them (P6-S099),
+  `is_tracking` and `on_tick` see only `_active_innings` (P6-S081, P6-S049), the EOD handler closes only
+  `_active_innings` (P6-S061), and no other non-test code writes `innings` (the only writers are W4 to W6; git grep of
+  `insert_inning`, `update_inning_close`, `UPDATE innings`, `INSERT INTO innings`). A later `PositionClosed` for the same
+  trade cannot reopen the sequence, because inning 1 already exists (P6-S048). Such rows therefore stay open for good,
+  and `is_tracking` returns False for their symbols. Whether such rows exist in production is UNKNOWN / NOT
+  ESTABLISHED; at the committed `enabled: false` no new open row is written (P6-S013).
+- P6-S101 [FACT] (L1-019, P6 side) How the tracker learns that the EOD square-off completed: (1) in the running process,
+  from `EodSquareoffComplete`, which `_fire` publishes at step 6 whatever happened to the eod_squareoff_log write of step 8
+  (orders/eod_squareoff.py L459-497 then L512-526; P6-S078); (2) after a restart, only from the presence of the day's
+  eod_squareoff_log row (P6-S099). `_fire` updates the row with `update_eod_squareoff_log_complete` (L463-474), whose
+  `UPDATE ... WHERE fired_date = ?` reports no missing row (core/state_store.py L1370-1400, no row-count check; A03's
+  P-01), and falls back to `insert_eod_squareoff_log` only when that UPDATE raises (orders/eod_squareoff.py L475-497).
+- P6-S102 [INTERPRETATION] (L1-019, P6 side) A missing row therefore changes nothing for the tracker in the process that
+  fired EOD (the event arrives). After a restart the same day with no row, `_eod_fired` stays False, and the cascade
+  tests then rely on `is_market_open` and on the EOD module's restart check: with no row, `_check_restart_recovery` fires
+  again when the EOD time has passed, it is a trading day and the market has not closed (orders/eod_squareoff.py
+  L1818-1830, L1887), and that fire publishes the event on the main thread (main.py L3866), after the tracker
+  subscribed (P6-S011), so the flag is set before any other publisher starts; after the close `is_market_open` is False
+  and no cascade starts. A window remains only if that recovery fire raises before its step 6 (then no event; cascades
+  stay possible until the close). Innings open in memory at the time of the earlier process's stop are lost from memory
+  in any case (P6-S100). All of this applies only with `enabled` true.
+
+### 7.3 Lost and repeated events across a stop (H31)
+- P6-S103 [INTERPRETATION] The bus has no durable queue (core/events.py L262-266, L317-319) and no non-test code calls
+  `EventBus.shutdown` (git grep of `bus.shutdown`, `event_bus.shutdown`, `_bus.shutdown`: no match), so events still
+  waiting in the recorder's executors when the process stops are lost with the process unless the interpreter's exit
+  runs them (Python's `concurrent.futures` exit handling; how the Live process stops is A01's). Nothing re-publishes a
+  `PositionClosed` for a trade already closed, so a roll-up lost this way is not written later; whether an `OrderFilled`
+  is published again after a restart for a fill that completed while the process was down depends on the monitor's
+  re-tracking and OP's fill-map rehydration (FH-37, cited only; P7).
+- P6-S104 [INTERPRETATION] The start-up reconcile can publish `PositionClosed` on the main thread before the order
+  monitor starts (P6-S011, P6-S076, P6-S077), so a restart can produce roll-up rows (and, if enabled, inning-1 rows) for
+  trades the reconciler or the GTT monitor closes at start-up; with exit reasons "MANUAL" and "GTT_EXIT" these carry no
+  stop or target fill (P6-S033) and start no simulated inning (P6-S043, P6-S047).
 
 ## 8. Configuration keys read (H29)
 STATUS: IN PROGRESS

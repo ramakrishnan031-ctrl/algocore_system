@@ -239,7 +239,94 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   corrected; ledger L1-028, R-03)
 
 ## 3. Races, duplicate actions and sequencing between the paths (D16, E18)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S022 to P7-S033)
+
+### 3.1 The shared guards that exist
+- P7-S022 FACT (the only cross-path guards in the code). (a) OP's `_fill_map_lock` around each fill-map get, put and
+  pop (OP L647; L1775-1776, L1810-1811, L1943-1944, L2099-2100, L2295-2296), with every exit leg put in the map before
+  the monitor is told to track it (OP comment L3045-3046 "OP-AR1"; put L3049-3050 before track L3059; also L3070-3080,
+  L3708-3717, L3729-3738, L3976-3986). (b) The close compare-and-swap: `close_trade` writes CLOSED only from
+  OPEN/PARTIAL/EXITING and raises ValueError on 0 rows (OM L661, L674-694), which OP maps to "already closed" and a
+  return before the OCO cancel, the capital release and the PositionClosed publication (OP L2379-2385). (c) The GTT
+  close compare-and-swap (SS L2430-2435) with CGM's duplicate branch (CGM L552-556). (d) SQLite's serialisation of each
+  write transaction (BEGIN IMMEDIATE, SS L531). (e) Path-local guards listed in P7-S023. No application lock, in-flight
+  marker or per-trade mutex is shared between two A11 components: the managers' locks (STM L123, L142; TRM L98; CG L85;
+  CGM L105; OP L647, L651) each guard their own structures only (map: P2-S171, P2-S172, P4-S151).
+- P7-S023 FACT (path-local re-reads before a broker action). `retry_tgt_for_trade` re-reads status OPEN/PARTIAL and
+  qty > 0, an SL row not in the terminal set, and no live TGT row (OP L2678-2700); the exit retry re-reads status
+  OPEN/PARTIAL and an SL row (OP L3522-3542) after its 180 s stale test (OP L3510-3520); the emergency exit reads the
+  broker's net position for the symbol and skips on flat (OP L3886-3895) but reads no trade status (OP L3860-3947 holds
+  no store read before the order); the exit-fill handler reads the trade row (OP L2314) but tests no status before the
+  close (OP L2314-2366). Each re-read is a point-in-time read of the database or the broker, with no lock held until the
+  broker call.
+
+### 3.2 Pairs of paths (D16, E18)
+- P7-S024 TABLE (each pair: shared state, threads, guards present and absent, reachability at the committed
+  configuration; what the code would do on an unreached path is labelled so).
+
+  | # | Pair | Shared state | Threads | Guards present / absent | Reached | Label |
+  |---|---|---|---|---|---|---|
+  | 1 | Exit-fill handler (SL leg) vs exit-fill handler (TGT leg) of one trade (OCO double fill) | trades row; fill map; broker position | both order-monitor (same thread, serial) | present: CAS (P7-S022 b); OCO cancel after a won close (OP L2434-2438) skips terminal rows and EOD legs (OP L4503-4515). Absent: nothing stops the broker filling both before the cancel lands | yes | FACT for guards; INTERPRETATION: the second fill is logged "exit_fill_already_closed" and returns (OP L2379-2385), and the position it opens at the broker is seen by no A11 handler |
+  | 2 | Exit-fill handler vs emergency exit, one trade | trades row; orders rows; broker position | order-monitor vs the placement thread (order-monitor, live-feed-consumer for the exit retry, main at shutdown) | present: emergency exit's resting-leg cancel by orders rows (OP L3831-3858) and broker positions read (OP L3886-3895); CAS on close accepts EXITING (OM L661). Absent: a status read in the emergency exit; a check of the cancels' outcome before its order (P7-S023) | yes (the emergency exit runs only after a failed protective placement, so resting legs exist only when a leg was placed, P2-M04) | INTERPRETATION: an SL that fills between the positions read and the emergency order fill leaves two closing orders for one position; the first fill closes the trade, the second is "already closed" |
+  | 3 | TRM `retry_tgt_for_trade` vs exit retry's TGT-only call, one trade | orders rows (TGT guard); broker | tgt-retry-manager vs live-feed-consumer (OP L3541) | present: TGT-row guard (OP L2697-2700). Absent: any lock from the guard to the TGT row insert (OP L2769), which follows the broker placement (OP L2736-2740) | conditional: both need the trade flagged (OP L2620 or A12 ORC L4461) and an SL row (P2-M02; map: P2-S173) | INTERPRETATION: both calls can pass the guard and each place a TGT; occurrence UNKNOWN / NOT ESTABLISHED |
+  | 4 | TRM / exit retry vs exit-fill handler, one trade | trades status; orders rows | tgt-retry-manager or live-feed-consumer vs order-monitor | present: status re-read (P7-S023). Absent: a lock from the re-read to the placement; a status re-read after placement | yes | INTERPRETATION: if the SL fills after the re-read, the OCO cancel (OP L2434) runs before the new TGT row exists, the TGT stays live at the broker, and its later fill meets the CAS as "already closed" |
+  | 5 | Exit retry vs A12's G5b recovery SL | orders rows (SL guard) | live-feed-consumer vs order_reconciler_poll | present: SL-row check (OP L3536); G5b persists its SL row after placing (ORC L3327-3346). Absent: a lock between the check and the exit retry's placement (OP L3574-3586) | conditional (A12's G5b conditions) | INTERPRETATION: a G5b SL placed after the check and before the exit retry's placement gives two SL orders (the H-3 comment names this class, OP L3532-3535); occurrence UNKNOWN |
+  | 6 | First GTT placement (CG) vs CGM adoption prepass, one DELIVERY trade | gtt_state rows (gtt_id PRIMARY KEY); CG cache | fill path vs reconciler (main at L3880; then order_reconciler_poll) | present: adoption skips a GTT whose id has a row (CGM L190) and a trade with an ACTIVE row (CGM L224); the PRIMARY KEY (core/schema.sql L1220). Absent: a lock between CG's broker call (CG L137) and its persist (CG L145) | yes (P7-S006 rows 3, 5) | INTERPRETATION: whichever INSERT is second fails on the key and is logged (CG L222-227 or CGM's own except); one row results; adoption writes no CG cache entry (CGM uses the placer only at L75, L606, L632-633), so a later `place_for_fill` for that trade places a second GTT (map: P5-S081, P5 check D5) |
+  | 7 | GTT exit finalisation (CGM) vs exit-fill handler, one DELIVERY trade | trades status | reconciler vs order-monitor | present: both CAS (SS L2433; OM L661). Note: `mark_trade_closed_gtt` excludes EXITING, `close_trade` accepts it | conditional (a DELIVERY trade with a day-leg in the fill map exists only after an emergency exit, OP L3977) | INTERPRETATION: whichever close is first wins; the loser releases no capital (OP L2379-2385; CGM L552-556) |
+  | 8 | Emergency exit or exit-fill handler vs A13's hard-kill flatten | trades status; broker position | caller thread vs the kill switch's flatten worker (A13's) | present: OP marks EXITING after its order (OP L3960); KS's own EXITING write is conditional (KS L1536-1541, set KS L93); KS's flatten selects OPEN/PARTIAL/PENDING_FILL. Absent in A11: any read of the kill state in OP's exit paths | yes (OP fires the hard kill after its emergency exit, OP L2940-2944, L3622-3626, L3643-3647) | FACT for the calls; what the flatten does is A13's (pointer) |
+  | 9 | A11 exits vs A12's reconciler closures (CLOSED_MANUAL, stuck-EXITING revert) | trades status | order_reconciler_poll vs order-monitor | present: CAS on both sides (SS L1818; OM L661); revert only from EXITING (SS L1528) | yes | FACT; the reconciler's decisions are A12's (section 5) |
+  | 10 | Structure exit vs exit-fill handler, emergency exit or kill switch | trades status; orders; broker position | candle-store-timer vs the others | present: SEM's own guards (SEM L317-322, L420-426). Absent: status re-read before its mark; from-state predicate on its mark (SEM L354); any look at EOD legs in flight (map: P4-S148, P4-S149) | no (SYS L634) | INTERPRETATION on an unreached path: two flatten orders can be live for one position |
+  | 11 | SmartTgtManager modify vs exit-fill handler, OCO cancel or the reconciler (CO trades) | CO entry order at the broker; smart_tgt_state | smart-tgt-modify workers, live-feed reconnect thread vs order-monitor | present: STM's advance test against `current_sl` (STM L563-574); unregister on exit fill (OP L2506-2508). Absent: a status read; a lock across the broker modify (map: P3-S049, P3 check D6) | no for new trades (P7-S004); only for rows recovered at `start()` | INTERPRETATION on an unreached path |
+  | 12 | BEM or SBM vs any other exit path | trades, orders, broker | candle-store-timer; live-feed-consumer | as P3 section 5 (map) | no (not constructed) | FACT for non-construction; the rest unreached |
+
+- P7-S025 INTERPRETATION (sequencing among the exit triggers, E18). At the committed configuration the exit of a
+  LIMIT_TRIPLE trade is decided by whichever of these reaches the broker first: its SL leg, its TGT leg (both resting
+  orders), an emergency exit after a failed placement, A13's hard-kill flatten, and A12's end-of-day and reconciler
+  paths (pointers, section 5). The code does not order them: the first fill to reach OP's handler closes the trade
+  with its own leg's reason (`_LEG_TO_EXIT_REASON`, OP L415-419; an EOD leg gives EOD_SQUAREOFF), and every later
+  close attempt on the trade meets a compare-and-swap. Structure exit, breakeven and the breach monitor would add three
+  more triggers with the same lack of ordering, but none is constructed at the committed configuration (P7-S006).
+  (map: P4-S152, P3 section 5.4)
+- P7-S026 FACT (EOD legs and the OCO cancel). The OCO cancel skips every row whose leg is not SL or TGT (OP L4512-4515),
+  and the exit-fill handler cancels nothing else (OP L2275-2528). An EOD leg placed by the emergency exit (OP L3965-3973)
+  therefore stays live at the broker when an SL or TGT fill closes the trade first. INTERPRETATION: such a leg can
+  fill afterwards; its fill-map entry leads to `_handle_exit_fill`, whose close meets the CAS (OP L2379-2385), and the
+  position change at the broker is handled by no A11 code. (map: P4-S121, P4-S152)
+- P7-S027 FACT (the shutdown window, P1-M01 and P5-M05 re-proved). `_shutdown` stops SmartTgtManager (main.py L1753),
+  TRM (L1758) and the reconciler (L1762) before `order_monitor.cancel_all_entry_orders()` (L1768) and
+  `order_monitor.stop()` (L1774); MON's cancel transitions each cancelled ENTRY leg through `_safe_transition` (MON L564),
+  which publishes OrderStatusChanged on the main thread (MON L1334-1342). OP's route (c) handler pops the entry under the
+  fill-map lock (OP L1943-1944) and, for `qty_filled > 0`, runs the first protective placement (OP L2071-2072) on the
+  main thread while the poll thread still runs. INTERPRETATION: an SL-only outcome then sets `needs_tgt_retry` after TRM
+  has stopped, and an LTP-validation error queues an exit retry whose consumer thread is stopped at L1788 shortly after;
+  both are left to the next process (section 9). Occurrence UNKNOWN / NOT ESTABLISHED.
+- P7-S028 INTERPRETATION (get-then-pop on OrderFilled). `_on_order_filled` reads the fill-map entry with `get` (OP
+  L1775-1776) and the entry handler pops it later without testing the result (OP L2099-2100), while route (b) and route
+  (c) pop and test (OP L1810-1813, L1943-1946). On the order monitor's single poll thread these events are serial; only
+  the shutdown route (c) on the main thread (P7-S027) runs concurrently with the poll thread, and then the order state
+  machine's refusal of a second terminal transition (MON L992-994 for COMPLETE; A04's OSM) is the guard between them.
+  Whether both a COMPLETE and a CANCELLED transition can be accepted for one ENTRY is A04's (pointer).
+
+### 3.3 What D16 and E18 leave to the AUDIT
+- P7-S029 FACT (absent guards, consolidated). Across A11 there is no per-trade lock or in-flight exit marker shared by
+  the exit-fill handler, the emergency exit, the TGT retry, the exit retry and the GTT monitor; the only cross-path
+  marker is the EXITING status, written after the emergency order (OP L3960) and not read by OP's other paths (git grep
+  (D-07) of "EXITING" in OP: the mark L3824 and comments only), by TRM or by CGM (CGM's close predicate excludes it, SS
+  L2433).
+- P7-S030 INTERPRETATION (duplicate broker actions that the code permits). From P7-S024 rows 1 to 6 and P7-S026: a
+  second TGT (row 3), a second SL (row 5), a second GTT (row 6), a closing order beside a filled leg (rows 2 and 4) and an
+  EOD leg left live after a close (P7-S026). Each rests on a timing window; none is shown to have occurred (UNKNOWN /
+  NOT ESTABLISHED).
+- P7-S031 FACT (sequencing of broker action and local record, all A11 paths). In every A11 placement the broker call
+  precedes the orders row and the fill-map entry: first placement (LIM legs, then OP L3025, L3049-3080), TGT retry (OP
+  L2736, L2769, L2786-2795), exit retry (OP L3574-3586, L3691, L3708-3738), emergency exit (OP L3927, L3960-3986), GTT
+  (CG L134-145). A stop or an exception between them leaves a broker order with no local row (map: P2-S176).
+- P7-S032 INTERPRETATION (KNOWN DEFECT test, consolidated for section 3). No pair above is labelled KNOWN DEFECT
+  (provisional): for the reached pairs (rows 1 to 9) condition (b) is not established, because each outcome needs a
+  timing window whose occurrence static evidence cannot show; for rows 10 to 12 condition (c) fails (unreached at the
+  committed configuration; precedent A01 C7c).
+- P7-S033 UNKNOWN / NOT ESTABLISHED. How often two of these threads acted on one trade within the windows above, the
+  broker's handling of two closing orders for one position, and the duration of each window.
 
 ## 4. Idempotency across paths (E20)
 STATUS: IN PROGRESS

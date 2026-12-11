@@ -24,3 +24,4 @@
 - Inputs copied to inputs/ (direction, plan REV1 83f89fab, ledger REV1 64a916d1, sweep note); scan 0.
 - Briefs written in briefs/: BRIEF_COMMON.md, BRIEF_P1.md, BRIEF_P2.md, BRIEF_CHECK_COMMON.md (scan 0). Model: A10 briefs on wip/a10-fieldwork (TOOLS_SNAPSHOT, P1, P2).
 - Next: readiness confirmation for ChatGPT; ask Rama before starting Round 1 (P1, P2 writers; Opus 5.5 max per D-52 D5).
+- 12:02 IST readiness file round1/A11_ROUND1_READINESS_FOR_CHATGPT_2026-12-11.txt (sha 4c67b880...) delivered to /mnt/project-files/a11/round1/; asking Rama (card) before Round 1.

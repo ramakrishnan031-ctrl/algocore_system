@@ -1,3 +1,4 @@
 11-Dec-2026 12:07 IST P1 writer section 0 (skeleton) done; statements none
 11-Dec-2026 12:13 IST P1 writer section 1 done; statements P1-S001-P1-S024
 11-Dec-2026 12:14 IST P1 writer section 2 done; statements P1-S025-P1-S030
+11-Dec-2026 12:20 IST P1 writer section 3.1 and 3.2 done; statements P1-S031-P1-S058

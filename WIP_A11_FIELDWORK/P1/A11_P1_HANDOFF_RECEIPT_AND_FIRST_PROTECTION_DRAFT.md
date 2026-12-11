@@ -238,13 +238,181 @@ STATUS: DONE (the managers' own side is P3's)
   OP L2202-2203 states that LIMIT_TRIPLE "legs have static SL orders already at the broker" (intent source only).
 
 ## 3. The first protective placement (sub-sections per function, in call order)
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (3.1 and 3.2 done)
+
+Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or `OP._place_co_tgt_exit`
+(OP L3128-3326) -> `FEE.place_deferred_exits` (OP L2897, L3191; FEE L121-211) -> `LIM.place_exits` (FEE L206-211) or
+`CO.place_exits` (FEE L200-204), or, for intent "DELIVERY" with a CNC GTT placer, `CncGttPlacer.place_for_fill`
+(FEE L151-156; P5's). The sub-sections follow that order. (lead: A10 P5-S007)
 
 ### 3.1 OP._place_limit_triple_exits (FH-06)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S031 FACT (inputs and sources): keyword-only inputs trade_id, fill_entry, qty_filled, avg_fill_price and reason
+  (OP L2825-2833), supplied by the three handlers (P1-S008). From `fill_entry` the method reads direction, sl_price,
+  tgt_price, tgt_risk_reward, trade_id, symbol, side, intent and reservation_id (OP L2873-2880, L2899-2906, L3050-3057,
+  L3122). It reads no database row and makes no broker read of its own before the placement call (OP L2863-2908).
+- P1-S032 FACT (guard present; guards absent): `qty_filled <= 0` logs WARNING
+  `order_placer.limit_triple_exits_skipped_zero_qty` and returns, with no alert and no state write (OP L2863-2868).
+  There is no other input check before the placement: none of `avg_fill_price > 0`, `sl_price > 0`, the stop being on
+  the protective side of the fill, the direction, side or intent values, the trade's status, or protective orders
+  already existing for the trade (OP L2863-2908).
+- P1-S033 FACT (the carve-out values; FH-36, cited only): the target is recalculated at OP L2872-2879 by
+  `calc_tgt_price(direction=fill_entry.direction, entry_price=avg_fill_price, sl_price=fill_entry.sl_price,
+  rr_ratio=self._resolve_fill_rr(fill_entry.tgt_risk_reward, fill_entry.trade_id, fill_entry.symbol))`.
+  `_resolve_fill_rr` (OP L4153-4178) returns `float(tgt_risk_reward)` when it is truthy and > 0, else logs WARNING
+  `order_placer.rr_fallback_to_default` and returns `self._rr_ratio` (constructor default 2.0, OP L571; main.py passes
+  no `rr_ratio`, main.py L3061-3086). The returned `actual_tgt_price` is (i) logged with the placement-time target
+  `fill_entry.tgt_price` and the difference (OP L2880-2894), (ii) passed as `tgt_price` to `place_deferred_exits`
+  (OP L2903) and (iii) passed as `intended_tgt` to `_verify_exits_placed` (OP L3123). The stop is not recalculated:
+  `fill_entry.sl_price` is passed as `sl_price` (OP L2902) and as `intended_sl` (OP L3122). Nothing in OP L2825-3126
+  writes `actual_tgt_price` to the trades row (`tgt_initial` is written only at trade creation, OP L1005). A09's formula
+  is not re-audited; A10's caller-side facts: A10 STUDY 5.9. (lead: A10 STUDY 5.9)
+- P1-S034 FACT: the target recalculation (OP L2872-2879) and its log (OP L2883-2894) run before the `try` at OP L2896.
+  `calc_tgt_price` contains no raise statement (orders/price_math.py L100-116) and `_resolve_fill_rr` none
+  (OP L4153-4178). INTERPRETATION: an exception there could arise only from operand types; the code-defined sources
+  are floats and strings (`_FillEntry` defaults OP L514-518; `direction` set to "LONG"/"SHORT" in place(), OP L964;
+  the fill price, P1-S010); if one did arise it would leave the method unhandled (P1-S022).
+- P1-S035 FACT (the placement call): inside `try` (OP L2896-2908):
+  `self._engine.place_deferred_exits(order_protocol="LIMIT_TRIPLE", symbol=fill_entry.symbol,
+  entry_side=fill_entry.side, qty=qty_filled, sl_price=fill_entry.sl_price, tgt_price=actual_tgt_price,
+  intent=fill_entry.intent, trade_id=trade_id, tag=trade_id, entry_fill=avg_fill_price)`. `order_protocol` is the
+  literal "LIMIT_TRIPLE", not `fill_entry.order_protocol`. The result is held as `legs`. (lead: A10 P5-S007)
+- P1-S036 FACT (the exception route): `except Exception as exc` (OP L2909) catches everything raised below, including
+  BrokerError and its subclasses SLUnplaceableError and OrderRejectedError (core/exceptions.py L158, L166, L180) and
+  ValueError (the adapter's input validation, A04: broker/zerodha_adapter.py L2090-2115; `calc_sl_limit_price`,
+  orders/price_math.py L199-216). If `self._is_ltp_validation_error(exc)` (OP L2911; FH-25, P2's) is true, it calls
+  `_add_to_exit_retry(trade_id, fill_entry, qty_filled, avg_fill_price, reason)` (OP L2912-2918; FH-22, P2's) and
+  returns (OP L2919), with no log, alert or state write at this level. Otherwise it calls `log_exception` and logs
+  CRITICAL "order_placer.limit_triple_exits_failed LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED: ENTRY filled but
+  SL/TGT placement raised; position has no protection" with trade_id, symbol, qty_filled, sl_price, the placement-time
+  `fill_entry.tgt_price` (not `actual_tgt_price`), intent, reason, error and error_type (OP L2922-2938); then
+  `_emergency_market_exit(trade_id, fill_entry, qty_filled, reason=f"sl_placement_failed: {type(exc).__name__}")`
+  (OP L2940-2943; FH-29, P2's) and `_fire_hard_kill_for_unprotected_position(trade_id, exc)` (OP L2944; FH-26, P2's;
+  the kill switch is A13's); then returns (OP L2945). The exception is not re-raised. (lead: A10 P5-S009)
+- P1-S037 FACT and INTERPRETATION (where the exception arose is not distinguished): LIM.place_exits places the SL
+  before the TGT (LIM L381-426, then L465-474) and catches only BrokerError around each adapter call (LIM L392,
+  L475). FACT: a non-BrokerError raised by the TGT adapter call (for example the adapter's ValueError for a LIMIT
+  price <= 0, broker/zerodha_adapter.py L2106-2109) leaves `place_exits` after the SL order was accepted
+  (LIM L410-426), and the SL's ids never reach OP. INTERPRETATION: OP then logs "position has no protection"
+  (OP L2923-2926) and runs the emergency exit and the hard kill while the SL order placed by this attempt may stand at
+  the broker, absent from the orders table and the fill map; a TGT price <= 0 reaches the adapter only when no circuit
+  data was obtained (LIM L319-323; the clamp marks a non-positive price unplaceable, orders/price_math.py L335-339) and
+  the recalculated target is not positive (for example a SHORT trade with a 0.0 fill price, section 3.5). Whether the
+  emergency exit cancels such an order is P2's (FH-28, FH-29). UNKNOWN / NOT ESTABLISHED: whether this occurred at
+  runtime.
+- P1-S038 FACT (the DELIVERY result): if `getattr(legs, "is_gtt", False)` (OP L2951), the method calls
+  `_finalize_cnc_gtt(trade_id, fill_entry, qty_filled, legs, reason)` (OP L2952; FH-34, P5's) and returns (OP L2953):
+  no orders-table insert, no fill-map rows, no monitor tracking and no after-check on this route (comment
+  OP L2947-2950). FEE sets `is_gtt=True` only on its DELIVERY branch (FEE L165-177; section 3.3).
+- P1-S039 FACT (the SL-only result): if `not legs.tgt_placed` (OP L2961), the method calls
+  `_persist_sl_only_protected(trade_id, fill_entry, qty_filled, legs, reason)` (OP L2962-2965; FH-13, section 4.1),
+  then `record_exits_verification(trade_id, 0, "TGT unplaced (SL standing; TGT retry queued)")` inside `try ... except
+  Exception: pass` (OP L2969-2974), and returns (OP L2975); the comment says "No fresh alert" (OP L2966-2968). No
+  after-check runs on this route.
+- P1-S040 FACT (no product resolver): if `self._product_resolver is None` (OP L2979), it logs CRITICAL
+  "order_placer.limit_triple_exits_no_product_resolver LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED" and calls
+  `_fire_hard_kill_for_unprotected_position(trade_id, RuntimeError("product_resolver missing; cannot persist exit
+  legs"))`, then returns (OP L2983-2992): the accepted SL and TGT orders are not persisted, tracked or cancelled on
+  this route. main.py passes `product_resolver=product_resolver` (main.py L3070).
+- P1-S041 FACT (the order rows): `product = self._product_resolver.resolve(fill_entry.intent)` (OP L2994; outside any
+  `try`; A04's resolver) and `exit_side = "SELL" if fill_entry.side == "BUY" else "BUY"` (OP L2995). Two
+  `OrderInsertSpec` rows (OP L2996-3018): SL with `broker_order_id=legs.sl_broker_order_id`, leg "SL",
+  `transaction_type=exit_side`, `order_type=legs.sl_order_type`, product, variety "regular", `qty_requested=qty_filled`,
+  `price=legs.sl_price` (the stop-limit price) and `trigger_price=legs.sl_trigger_price`; TGT with
+  `broker_order_id=legs.tgt_broker_order_id`, leg "TGT", exit_side, order_type "LIMIT", product, variety "regular",
+  `qty_requested=qty_filled` and `price=legs.tgt_price`. Then `self._om.insert_orders_atomic(trade_id, specs)`
+  (OP L3024-3025), which inserts both rows in one transaction with status 'PENDING', `qty_filled` 0, `avg_fill_price`
+  NULL, and a price or trigger that is not > 0 stored as NULL (OM L339-392; A10's helper, cited at this call site).
+- P1-S042 FACT (persist failure): on any exception (OP L3026) the method calls `log_exception`, logs CRITICAL
+  "order_placer.limit_triple_exits_persist_failed LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED: SL/TGT placed at
+  broker but DB persist failed; cancelling legs" (OP L3027-3037), calls `_cancel_broker_orders([sl id, tgt id],
+  reason=f"limit_triple_exits_persist_failed: {type(exc).__name__}")` (OP L3038-3041; section 5) and
+  `_fire_hard_kill_for_unprotected_position(trade_id, exc)` (OP L3042), and returns (OP L3043). INTERPRETATION: no
+  emergency exit runs on this route, so after successful cancels the filled position has no protective order until
+  another component acts (the hard kill's flatten is A13's).
+- P1-S043 FACT (registration for tracking): after the persist, under `_fill_map_lock`,
+  `_fill_map[legs.sl_internal_id] = _FillEntry(trade_id, reservation_id=fill_entry.reservation_id, symbol,
+  qty=qty_filled, leg "SL", order_protocol "LIMIT_TRIPLE", direction)` (OP L3049-3058), then
+  `order_monitor.track(internal_order_id=legs.sl_internal_id, broker_order_id=legs.sl_broker_order_id, symbol,
+  side=exit_side, qty=qty_filled, expected_price=legs.sl_trigger_price, placed_at=now, leg="SL")` (OP L3059-3068);
+  then the same for the TGT (OP L3070-3089; `expected_price=legs.tgt_price`, leg "TGT"); the comment cites OP-AR1
+  (row before track, OP L3045-3046). The exit rows leave side, sl_price, tgt_price, intent and tgt_risk_reward at their
+  defaults (OP L514-518).
+- P1-S044 FACT (tracking failure): on any exception in that block (OP L3090) the method calls `log_exception`, logs
+  CRITICAL "order_placer.limit_triple_exits_track_failed LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED: SL/TGT
+  persisted but track() failed; exits may not update DB on fill" (OP L3091-3097), cancels nothing (comment
+  OP L3098-3100: "reconciler will catch any monitor coverage gap"), calls `_fire_hard_kill_for_unprotected_position`
+  (OP L3101) and returns (OP L3102). Rows already inserted into `_fill_map` are not removed on this route (no pop in
+  OP L3090-3102), unlike place()'s cleanup (OP L1693-1695).
+- P1-S045 FACT (success): INFO "order_placer.limit_triple_exits_placed" with trade_id, symbol, qty_filled,
+  sl_broker_id, sl_order_type, tgt_broker_id and reason (OP L3104-3115); then `_verify_exits_placed(trade_id, symbol,
+  protocol="LIMIT_TRIPLE", intended_sl=fill_entry.sl_price, intended_tgt=actual_tgt_price, qty_filled,
+  sl_clamp_price=legs.sl_trigger_price if legs.sl_clamped else None, tgt_clamp_price=legs.tgt_price if
+  legs.tgt_clamped else None)` (OP L3120-3126; section 4.2). The method contains no notifier or alert call on any route
+  (no `_notifier` or `send_alert` in OP L2825-3328); alerts, if any, come from the helpers it calls (P2's, section 4).
+- P1-S046 FACT (writes in execution order, success route): (1) the SL and TGT orders rows in one transaction
+  (OP L3025); (2) the fill-map rows and monitor tracking (OP L3049-3089); (3) the after-check's writes (section 4.2).
+  The method itself writes nothing to the trades row on this route.
+- P1-S047 FACT (locks and thread; H30): the method takes `_fill_map_lock` twice, each time only around one dict
+  assignment (OP L3049-3058, L3070-3079); the broker calls below it run with no OrderPlacer lock held; everything runs
+  on the handler's thread (P1-S023).
 
 ### 3.2 OP._place_co_tgt_exit (FH-07)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P1-S048 FACT (inputs and guard): the same keyword-only inputs (OP L3128-3136). `qty_filled <= 0` logs WARNING
+  `order_placer.co_tgt_exit_skipped_zero_qty` and returns (OP L3157-3162); no other input check before the placement
+  (OP L3157-3201).
+- P1-S049 FACT (the carve-out value; FH-36, cited only): the target is recalculated at OP L3166-3173 with the same
+  inputs as at OP L2872 and is logged with the placement-time target (OP L3174-3188), passed as `tgt_price`
+  (OP L3197) and as `intended_tgt` (OP L3325). The method places no stop: the cover order's stop is the bracket placed
+  at entry (`CO.execute`, `trigger_price=sl_price`, `variety="co"`, CO L123-133; FH-38, cited). (lead: A10 STUDY 5.9)
+- P1-S050 FACT (the placement call): inside `try` (OP L3190-3201): `place_deferred_exits(order_protocol="CO_PLUS_TGT",
+  symbol, entry_side=fill_entry.side, qty=qty_filled, sl_price=fill_entry.sl_price` (comment "Not used by CO protocol,
+  but required by signature")`, tgt_price=actual_tgt_price, intent=fill_entry.intent, trade_id, tag=trade_id)`; no
+  `entry_fill` is passed (FEE default 0.0, FEE L133; FEE's CO route does not use it, FEE L199-204).
+- P1-S051 FACT (the exception route): `except Exception` (OP L3202): `log_exception`; CRITICAL
+  "order_placer.co_tgt_exit_failed CO_TGT_FAILED_POSITION_UNPROTECTED: CO ENTRY filled but TGT placement raised;
+  position has no take-profit protection" (OP L3203-3218); `_fire_hard_kill_for_unprotected_position(trade_id, exc)`
+  (OP L3219); return (OP L3220). This route has no LTP-validation test, no exit retry and no emergency exit (contrast
+  OP L2911-2943).
+- P1-S052 FACT (no GTT test): the method tests neither `legs.is_gtt` nor `legs.tgt_placed` (OP L3190-3326), while
+  FEE's DELIVERY branch does not test `order_protocol` (FEE L151) and returns `tgt_broker_order_id` and
+  `tgt_internal_id` "gtt:<id>" (FEE L165-177). INTERPRETATION: a CO_PLUS_TGT trade with intent "DELIVERY" would have its
+  GTT persisted as a TGT orders row and tracked by the order monitor as a TGT leg (OP L3237-3296); with every
+  `order_protocol` "LIMIT_TRIPLE" on the committed wiring (P1-S012) this route is not reached.
+- P1-S053 FACT (no product resolver): OP L3223-3233 repeat the pattern of P1-S040 (CRITICAL with the
+  CO_TGT_FAILED_POSITION_UNPROTECTED tag; hard kill with `RuntimeError("product_resolver missing; cannot persist TGT
+  leg")`; return): the accepted TGT stays at the broker unpersisted and untracked.
+- P1-S054 FACT (the order row): `product = resolve(fill_entry.intent)` (OP L3235), `exit_side` (OP L3236), one
+  `OrderInsertSpec` (`broker_order_id=legs.tgt_broker_order_id`, leg "TGT", exit_side, "LIMIT", product, variety
+  "regular", `qty_requested=qty_filled`, `price=legs.tgt_price`; OP L3237-3248) and
+  `insert_orders_atomic(trade_id, specs)` (OP L3252-3253).
+- P1-S055 KNOWN DEFECT (provisional) (latent): on a persist failure (OP L3254) the method logs CRITICAL
+  "order_placer.co_tgt_exit_persist_failed CO_TGT_FAILED_POSITION_UNPROTECTED: TGT placed at broker but DB persist
+  failed; cancelling leg" (OP L3255-3266) and then calls `self._cancel_broker_orders(broker_ids_to_cancel)` with one
+  argument (OP L3267), while the method's signature requires `broker_order_ids` and `reason`, with no default and no
+  decorator (OP L4576-4580). FACT: the call as written cannot bind its required `reason` parameter, so if executed it
+  raises TypeError before any cancel is attempted; the TypeError is raised inside the `except` block, which has no
+  enclosing `try`, so the hard kill at OP L3268 is not reached and the exception leaves `_place_co_tgt_exit` into the
+  handler and `EventBus.publish` (P1-S022). Latent: the route is not reached while every `order_protocol` is
+  "LIMIT_TRIPLE" (P1-S012). (lead: A10 P5-S011, P2-S079)
+- P1-S056 FACT (tracking and its failure): under `_fill_map_lock`, `_fill_map[legs.tgt_internal_id] =
+  _FillEntry(trade_id, reservation_id, symbol, qty=qty_filled, leg "TGT", order_protocol "CO_PLUS_TGT", direction)`
+  (OP L3277-3286), then `order_monitor.track(... expected_price=legs.tgt_price, leg="TGT")` (OP L3287-3296); on any
+  exception: `log_exception`, CRITICAL "order_placer.co_tgt_exit_track_failed CO_TGT_FAILED_POSITION_UNPROTECTED: TGT
+  persisted but track() failed; exit may not update DB on fill", hard kill and return (OP L3297-3306); no cancel and
+  no fill-map cleanup.
+- P1-S057 FACT (success): INFO "order_placer.co_tgt_exit_placed" with trade_id, symbol, qty_filled, tgt_broker_id,
+  tgt_price and reason (OP L3308-3318); then `_verify_exits_placed(trade_id, symbol, protocol="CO_PLUS_TGT",
+  intended_sl=None, intended_tgt=actual_tgt_price, qty_filled)` with no clamp prices (OP L3322-3326; section 4.2).
+  No notifier call (P1-S045).
+- P1-S058 FACT (the hard-kill label at the CO calls): `_fire_hard_kill_for_unprotected_position` (FH-26, P2's) builds
+  the reason "LIMIT_TRIPLE exits failed after ENTRY filled: ..." and `triggered_by="order_placer._place_limit_triple_exits"`
+  for every caller (OP L3803-3809), including the four CO calls (OP L3219, L3229, L3268, L3305); its hard_kill call is
+  wrapped and a failure is logged (OP L3802-3815), and with no kill switch it logs CRITICAL and returns
+  (OP L3795-3801). main.py passes `kill_switch=kill_switch` (main.py L3069).
 
 ### 3.3 FEE.place_deferred_exits (FH-08; DELIVERY branch is P5's)
 STATUS: IN PROGRESS

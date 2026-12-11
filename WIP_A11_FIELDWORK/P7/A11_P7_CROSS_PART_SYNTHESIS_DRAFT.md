@@ -962,7 +962,45 @@ adapter and broker/slippage_engine.py are A04's (index L84).
   `Decimal` in the nine A11 files finds none; the Decimal work is in PM and broker/slippage_engine.py).
 
 ## 12. The boundary map (H33)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S106 to P7-S108)
+
+Owners are taken from the approved Master System Investigation Index
+(doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md in
+algocore_system; "index Lnn" is that file's line). A11's own files are the nine named at index L147; A11 owns no
+script (index L282).
+
+- P7-S106 TABLE (the boundary map: every call, datum, state or decision that crosses between A11 code and another
+  topic's code on the paths of this synthesis; "in" means the other topic acts on A11, "out" that A11 calls or reads the
+  other topic).
+
+  | # | Topic (index line) | Direction and crossing | A11-side evidence | Other side | Where in this draft | Label |
+  |---|---|---|---|---|---|---|
+  | 1 | A01 (L57) | in: construction, start, stop, the shutdown event; out: the event bus and the exception classes | main.py L2945-3155 and L3807-3837 build A11 objects; L3976-3977 start STM and TRM; L1752-1760 stop them; L1629 sets `_shutdown_event` | main.py; core/events.py (EV L290-345, L354-365); core/exceptions.py | P7-S073, P7-S080 to P7-S086, P7-S090 | FACT |
+  | 2 | A02 (L66) | out: configuration keys and loader validation | the readers of P7-S064; core/config_loader.py L374-379 bounds the emergency buffer | config/system_config.yaml; config/strategies/; core/config_loader.py | P7-S064 to P7-S071 | FACT |
+  | 3 | A03 (L75) | out: every durable A11 state (trades and orders rows, gtt_state, smart_tgt_state, the slippage and market-context tables) through store methods; in: the restore drill lists `smart_tgt_state` (scripts/backup_restore_drill.py L57, index L290) | sections 2, 4 and 6 | core/state_store.py; core/schema.sql | P7-S009 to P7-S021, P7-S034 to P7-S043, P7-S054 to P7-S063 | FACT |
+  | 4 | A04 (L84) | out: broker orders, GTT actions and quotes through the adapter; the tick resolver (main.py L3034); the close-direction helper (OP L3886-3889; broker/position_helpers.py L48-68); A04's rounding helpers (STM L57); the cost helper (CGM L44); in: the order monitor's events (MON L999-1012, L1037-1051, L1334-1342) and the rate limiter's errors | P7-S091, P7-S092, P7-S097 to P7-S101 | broker/zerodha_adapter.py, broker/order_monitor.py, broker/rate_limiter.py, broker/position_helpers.py, broker/slippage_engine.py, broker/cost_calculator.py | sections 8, 10 and 11 | FACT |
+  | 5 | A05 (L93) | in: tick callbacks (the exit retry, OP L3408; the tick dispatcher, main.py L2964-2971) and candle callbacks (STM L150-151); out: instrument ticks (main.py L2441, L2522, L2989, L3088) | P7-S075, P7-S086 (M2 A05 CA-10), P7-S097 | data/live_feed.py, data/candle_store.py, core/instrument_cache.py | sections 8, 9 and 11; the F&O ban list has no A11 reader (P7-S111) | FACT |
+  | 6 | A06 (L102) | none direct: A11 receives a trade only through A10's fill handling; the signal processor and the webhook start after the A11 start-up calls except STM and TRM (main.py L3974, L3988-4000) | main.py L3974-4000 | signals/ | P7-S080 | FACT |
+  | 7 | A07 (L111) | none direct: the entry gate starts at main.py L3975 | main.py L3975 | screening/entry_gate.py | P7-S080 | FACT |
+  | 8 | A08 (L120) | out: SEM imports `_strong_close` from sr_detector/retest_confirm.py (SEM L70) and consumes zones (dormant, P7-S006 row 15); index L120 keeps the owning logic with A11 where it is an exit manager | SEM L70 | sr_detector/ | P7-S006 | FACT |
+  | 9 | A09 (L129) | out: PM's rounding and price helpers (P7-S098); the fund manager's `release_used` (OP L2448-2468; CGM L582-587); in: the SL and TGT prices A09 derives (PD-14) | P7-S056, P7-S098, P7-S101 | orders/price_math.py; capital/fund_manager.py | sections 6 and 11 | FACT |
+  | 10 | A10 (L138) | in and out: the receiving side of the handoff: OP's fill map and handlers, first placement, exit retry, emergency exit, TGT retry and exit-fill close; OM's `close_trade`; FEE's GTT branch (FEE L151-153) and LIM; OP imports SR's `get_price_band` and STM (OP L247-248); FH-36, FH-37 and FH-38 cited only | sections 1 to 6 | orders/order_placer.py, orders/order_manager.py, orders/full_entry_engine.py, orders/order_protocol_limit.py | throughout | FACT |
+  | 11 | A12 (L156) | in: the fourteen handoff points of P7-S044; `scripts/eod_cleanup.py` deletes `smart_tgt_state` rows whose trade is not OPEN or PARTIAL (scripts/eod_cleanup.py L185; index L311) | P7-S044 | orders/order_reconciler.py, orders/eod_squareoff.py, orders/mis_autosquareoff.py, core/closure_source.py, scripts/eod_cleanup.py | section 5 | FACT |
+  | 12 | A13 (L165) | out: OP's hard kill (OP L3780-3815), CGM's soft kill (CGM L720-728; wired main.py L3114), TRM's kill-switch check (TRM L275; wired main.py L3148); in: the flatten drain at shutdown (main.py L1643-1656) | P7-S091 row 4, P7-S092 | capital/kill_switch.py | sections 9 and 10 | FACT |
+  | 13 | A14 (L174) | out: notifier sends: OP's exit alert (OP L2406-2425), TRM's `_notify` (TRM L385-394), CGM's `_alert` (CGM L742-750); the notifier is a TelegramNotifier (main.py L2628) | P7-S093 | alerts/telegram_notifier.py | section 10 | FACT |
+  | 14 | A15 (L183) | out: logging (core/logger.py L435-452) and effect telemetry (STM L58, TRM L46, ST L52, CG L25, CGM L42); in: readers of A11 state: reports/daily_trade_review.py L489-492 (`exits_verified`, `needs_tgt_retry`), the ops dashboard's gtt_state reader (ops_dashboard/backend/readers/db_reader.py L966-975), and scripts/reconstruct_excursions.py, named at OP L2395-2402 (index L150, L331) | P7-S058, P7-S093 | reports/, ops_dashboard/, core/logger.py, core/effect_telemetry.py | sections 6 and 10 | FACT |
+  | 15 | A16 (L192) | none found: A11 owns no script, so no A11 file is scheduled (index L282) | - | - | - | FACT |
+  | 16 | A17 (L201) | none found on these paths | - | - | - | FACT |
+  | 17 | A18 (L219) | none direct; its runners are stopped before STM at shutdown (P7-S085) | main.py L1700-1717 (the regime runner, the portfolio allocator and the V3 chain, stopped after the signal processor at L1690 and before the structure exit at L1737-1741) | regime/, v3_chain/, allocation/ | P7-S085 | FACT (pointer) |
+  | 18 | A19 (L228) | in: scripts/t2_cnc_gtt_realtest.py builds a CncGttPlacer (L583) and calls `place_for_fill` (L377, L492) (index L150, L231, L371); tests are not used as evidence here | CG L98-164 | scripts/t2_cnc_gtt_realtest.py | P7-S006 row 3 | FACT |
+  | 19 | A20 (L210) | in: scripts/preflight/checks/state.py L140-152 counts trades with `needs_tgt_retry = 1` (index L358) | TRM's flag | scripts/preflight/checks/state.py | section 2 | FACT |
+
+- P7-S107 FACT (inbound importers of A11 modules, the scope of rows 10, 18 and 1). `git grep` (D-07) of `from orders.<m>
+  import` and `import orders.<m>` for the nine A11 modules in non-test *.py finds: main.py L75-77, L84-85, L3094,
+  L3813 (A01); orders/full_entry_engine.py L31 and orders/order_placer.py L247-248 (A10); scripts/t2_cnc_gtt_realtest.py
+  L583 (A19); no other topic imports an A11 module.
+- P7-S108 FACT (where the index names no owner). Every file met on the paths of this synthesis has an owner in the
+  index's Paths lines or Appendix A (rows 1 to 19); none was found without one.
 
 ## 13. Inherited items, M1 records and M2 pointers (ID -> statements)
 STATUS: IN PROGRESS

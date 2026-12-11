@@ -72,6 +72,11 @@ and progress logs are not inputs.
 11. Cross-references: part statements by ID (P3-S033, P7-M01); A10 statements always with the topic ("A10 P5-S009");
     ledger items by ID (L1-nnn, L2-nn, FH-nn, R-nn), never by ledger line; files by full path on first mention.
 12. Security (BRIEF_COMMON section 5) applies to everything you write, quoted draft text included.
+13. Ownership: A10's files and records keep their owner; A11 studies the protective and exit code in them under D-52
+    D1 (FH-01 to FH-35), and FH-36 to FH-38 stay cited only. A04 (adapter, rate limiter), A12 (session close,
+    square-off, reconciliation, recovery adoption), A13 (hard kill) and every other topic keep what the index gives
+    them: their code is carried as pointers, as the parts state it. No cited-only item becomes a second study; no
+    prior topic is reopened.
 
 ## 4. Resolutions to apply (build the correction ledger from the records themselves)
 Before editing, build in the assembly log a correction ledger: one row per CORRECTED verdict, adopted MISSED item, E4
@@ -93,7 +98,10 @@ checks' sections A and B list the verdicts. Points to watch:
   the MON abbreviation line in the P6 draft fixed to broker/order_monitor.py.
 - P7 (Round 8): 39 corrections, P7-M01 and P7-M02 adopted, precisions P-1 to P-5, addendum P-6 and P-7. P7-S095 row
   7: condition (d) FAILS (P-2), carried as the resolved outcome with a "Resolution" line citing P-2; the check file
-  itself stays as it is. P7-M01: the closing order "is then attempted" (P-3).
+  itself stays as it is. P7-M01: the closing order "is then attempted" (P-3). P7-M01 and P7-M02 keep the labels and
+  KNOWN DEFECT test results that the check and the Round 8 record give them (FACT for the code; INTERPRETATION for the
+  outcome; occurrence UNKNOWN / NOT ESTABLISHED; M01 (d) fails, M02 (a) fails; no KNOWN DEFECT): never upgraded. P-1
+  keeps NaN and +inf apart, with the band gate and the LONG/SHORT difference; the adapter's NaN handling stays A04's.
 - BC-01 and BC-02: fill the binding record's section 4 table in the assembly log (entry, evidence file, section,
   statement, the applied text quoted); the applied text must equal the record's text character for character.
 

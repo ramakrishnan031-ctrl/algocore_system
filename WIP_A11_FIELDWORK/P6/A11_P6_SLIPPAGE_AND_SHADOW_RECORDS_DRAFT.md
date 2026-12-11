@@ -864,7 +864,120 @@ STATUS: DONE
   bands (ops_dashboard/backend/services/slippage_analytics.py L82-91).
 
 ## 9. Locks, threads, callbacks and errors (H30, H32); precision and invalid values (C11)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 9.1 Threads per path (H30)
+- P6-S116 [FACT] Summary of the threads named in sections 2 to 5. SR `_on_order_filled`: the single worker of the
+  `OrderFilled` executor (core/events.py L290-296, prefix "ev_OrderFilled"). SR `_on_position_closed`: the single worker
+  of the `PositionClosed` executor (prefix "ev_PositionClosed"). ST `_on_position_closed`: the publisher's thread,
+  "order-monitor" (OP), the main thread or "order_reconciler_poll" (reconciler and CNC GTT monitor) (P6-S075 to
+  P6-S077). ST `_on_eod_complete`: "eod_squareoff_poll", the main thread (restart recovery) or the thread of a
+  `release_used` caller (daily-loss `fire_now`) (P6-S078). ST `on_tick`: "live-feed-consumer" (data/live_feed.py
+  L142-147; P6-S006). ST `is_tracking`: the signal processor's caller threads (P6-S083). ST `__init__` and
+  `set_instrument_cache`: the main thread at start-up (P6-S003, P6-S005). SR `__init__`: the main thread (P6-S008).
+- P6-S117 [FACT] SR is the only asynchronous subscriber in the code base: git grep of `async_dispatch` in non-test `.py`
+  files outside core/events.py finds SR L113-114 only. So the recorder's two executors are the only threads the bus
+  creates (core/events.py L291-295).
+
+### 9.2 Locks (H30)
+- P6-S118 [FACT] SR has no lock (grep of SR: no `threading` or `Lock`); its instance state, `_store`, `_bus`, `_log`,
+  `_bands` and `_adapter`, is assigned only in `__init__` (SR L106-110) and only read afterwards. Each handler runs on
+  one worker (P6-S015), so no two executions of the same handler overlap. The store has no Python lock (grep of
+  core/state_store.py: no `Lock()`); each thread uses its own SQLite connection (L215-225), writes run in `BEGIN
+  IMMEDIATE` transactions (L505-543), and every connection sets `busy_timeout = 30000` (L107-113).
+- P6-S119 [FACT] ST has one `threading.RLock` (ST L153), taken at L215 (`is_tracking`), L252 (`on_tick`), L437, L447
+  and L455 (`_on_eod_complete`), L526 (`_start_simulated_inning`) and L560 (`_close_inning`). Under it the code reads or
+  changes only the in-memory dicts and flags, except at L560-580, where it calls `self._store.update_inning_close(...)`
+  (L562-571, a write in a `BEGIN IMMEDIATE` transaction, core/state_store.py L2836-2870) with the lock held (comment
+  L555-559 "Update DB + remove from active under lock"). The comment at L261, "Process hits outside lock to avoid
+  holding lock during DB writes", describes only `on_tick`'s loop, which calls `_close_inning` after releasing the lock
+  of L252. Not under the lock: `insert_inning` (L387-394, L516-523), the trade reads (L280-283, L611-615), the alert's
+  read and `notifier.send` (L705-708, L737-742) and `is_market_open` (L405, L608).
+- P6-S120 [INTERPRETATION] With `enabled` true, a thread in `update_inning_close` can hold the tracker's lock for as long
+  as SQLite waits for the database write lock, up to the 30 s busy timeout, and every other thread that needs the lock
+  waits with it: the signal processor's `is_tracking` (P6-S083), the feed consumer's `on_tick` (and with it the candle
+  store's next ticks, since both share the dispatcher, main.py L2964-2969) and the EOD handler. No lock-order cycle is
+  visible from ST: under its lock it takes no other Python lock and calls nothing that calls back into ST. The EOD
+  handler can be entered with FundManager's RLock held, because the daily-loss callback runs inside `with self._lock:`
+  of `release_used` (capital/fund_manager.py L1261, L1356-1361; A13's), so that path takes FundManager's lock and then
+  the tracker's; nothing under the tracker's lock calls FundManager. At the committed `enabled: false` the lock is never
+  taken after start-up (P6-S013).
+
+### 9.3 Exceptions and their final handlers (H32)
+- P6-S121 [FACT] Recorder, by failure: (1) enrichment reads: `except Exception: pass` (SR L283-284), no trace; (2) the
+  quote read, including a rate-limit error: `except Exception: pass` (L173-174), no trace (P6-S026); (3) the three
+  inserts: `_best_effort_insert` returns False without a log (core/state_store.py L2554-2571), result unread (P6-S091);
+  (4) the trade read of the roll-up: `except Exception: return None` (SR L298-299), then a silent return (L188-189);
+  (5) anything else in either handler body: WARNING "slippage_recorder: order-filled record failed: %s" (L151-152) or
+  "slippage_recorder: position-closed roll-up failed: %s" (L191-192); (6) an exception escaping a handler (none can
+  escape the two `try` blocks above except one raised by the WARNING call itself): `_run_async_handler` logs ERROR and
+  drops it (core/events.py L354-365). No path of the recorder raises into a publisher.
+- P6-S122 [INTERPRETATION] One recorder-related exception can reach publishers: `publish` submits to the recorder's
+  executors with no try (core/events.py L317-319) before it runs the synchronous subscribers (L321-336). Python's
+  `ThreadPoolExecutor.submit` raises `RuntimeError` after its executor is shut down or once the interpreter's exit
+  sequence has begun. No non-test code calls `EventBus.shutdown` (P6-S103), so in the committed code this can occur
+  only while the process exits with daemon threads still running; then a `publish(OrderFilled)` or
+  `publish(PositionClosed)` raises before OP's or the tracker's synchronous handler runs, and the publisher's handler
+  receives a `RuntimeError` instead of an `EventDispatchError` (for the monitor, `_poll_cycle`'s `except Exception`,
+  broker/order_monitor.py L625-630). Whether a fill can be published in that window is A01's (how the Live process
+  stops) and A04's.
+- P6-S123 [FACT] Tracker, by entry point (handlers at their final level): (1) `_on_position_closed`: the trades read
+  (ST L280-283), the `float` conversions (L304, L315-316), `_parse_ts`'s non-`ValueError`/`TypeError` failures, the
+  cascade's `is_market_open` (L405) and anything raised in `_start_simulated_inning` outside its insert try (L481-513)
+  are not caught in ST; they reach the bus, which logs ERROR and raises `EventDispatchError` to the publisher
+  (core/events.py L321-345), whose handlers are OP L2481-2486, orders/order_reconciler.py L1416-1421 and
+  orders/cnc_gtt_monitor.py L602-603 (P6-S075 to P6-S077); the inning-1 insert and the alert are caught in ST (L387-394,
+  L743-747). (2) `_on_eod_complete`: `_today_ist` (L429) and `_close_inning`'s steps before its update try (L543-553)
+  are not caught; the update (L561-579) and the alert are; "EOD" never cascades (L605); an escaping exception reaches
+  the EOD publisher's `except Exception: log_exception(...)` (orders/eod_squareoff.py L525-526). (3) `on_tick`: an
+  unknown token is caught (WARNING, L235-243); `float(tick["last_price"])` (L245), `float` of `bid`/`ask` (L248-249),
+  and in `_close_inning` the cascade's `fetch_all` (L611-615), `is_market_open` (L608) and `_start_simulated_inning`
+  outside its insert try are not caught; they leave `on_tick`, then the dispatcher (no try, main.py L2964-2969), and
+  are caught by the feed's callback guard, which logs `log_exception` and CRITICAL "LiveFeedManager: subscriber callback
+  raised exception and was caught to protect consumer thread" (data/live_feed.py L602-618; A05's). (4) `is_tracking`
+  raises nothing of its own; the signal processor turns any exception into SHADOW_TRACKER_ERROR (P6-S082). (5)
+  Construction: the EOD-log read is caught (L173-182); anything else raised in `__init__` reaches main.py, which has no
+  try there (P6-S003; A01's).
+- P6-S124 [INTERPRETATION] Consequence of P6-S123 (3): an exception from the tracker for one tick ends the dispatcher's
+  loop for the rest of that batch, so neither the candle store nor the tracker receives the remaining ticks of the batch
+  (main.py L2965-2969). This requires `enabled` true (false as committed, P6-S013) and ticks reaching the tracker
+  (UNKNOWN / NOT ESTABLISHED in production, P6-S052).
+
+### 9.4 Precision (C11)
+- P6-S125 [FACT] Recorder: prices are stored as received, unrounded: `intended_price`, `actual_price` (SR L136-137),
+  `ltp`, `bid_price`, `ask_price` (L177-178), and in the roll-up the trade's own `entry_signal_price`,
+  `entry_fill_price`, `sl_trigger_price`, `sl_fill_price`, `tgt_price`, `tgt_fill_price` (L229-235). Derived figures
+  are rounded to 4 places: `slippage_rs`, `slippage_pct` (L138-139), `spread_rs`, `spread_pct` (L179-180), the roll-up's
+  slippage amounts and percentages, `planned_sl_distance`, `planned_rr`, `actual_rr` and `rr_damage_pct` (L230-242).
+  No tick-size value is read or applied (grep of SR for `tick`: no match).
+- P6-S126 [FACT] Tracker: no figure is rounded or snapped (grep of ST for `round(` and `tick_size`: no match). Inning 1
+  takes the trade row's floats and the event's `exit_price` (P6-S043, P6-S044); a simulated inning's entry is the
+  previous inning's exit price (ST L482), its stop and target are `entry * (1 ± pct)` (L678-683), so in general not on
+  the instrument's tick grid; `pnl_per_share` and `pnl_pct` are unrounded (L803-810); only the log and alert texts format
+  2 places (L530-531, L583-585, L717, L721, L725). `_check_hit` compares with `<=` and `>=`, an equal price counting as a
+  hit (L784-799).
+
+### 9.5 Invalid and missing values (C11)
+- P6-S127 [FACT] Recorder: a zero or missing figure is treated as absent through `or None` or a truthiness test:
+  `expected_price` 0 gives `intended_price` NULL and no slippage (L123, L125-126); `slippage_pct` 0 gives NULL (L139);
+  `filled_qty` 0 gives NULL (L141); in the roll-up a 0.0 `entry_target_price`, `entry_actual_price`, `sl_initial`,
+  `tgt_initial` or `exit_price` suppresses every figure that needs it (L203-217), and an `entry_target_price` equal to
+  `sl_initial` gives `planned_sl_distance`, `planned_rr` and `rr_damage_pct` NULL (L204, L210-211, L238, L64-73). A side
+  other than "LONG" or "BUY" (case-folded) is computed as short (L40-41), so an empty or unknown side is not rejected;
+  the roll-up stores an empty direction as "?" (L227). No check rejects a negative price. A band label that does not
+  parse is skipped (L90-91; P6-S036).
+- P6-S128 [FACT] Tracker: a direction other than "LONG" is handled as SHORT in `_check_hit` (L788-799), `_calc_pnl`
+  (L805-808) and `_compute_sl_tgt` (L678-683); `_calc_pnl` returns `pnl_pct` 0.0 for a falsy entry (L809);
+  `_compute_sl_tgt` falls back to 0.01 and 0.02 for a falsy or non-positive trade entry (L671-676); `_parse_ts` returns
+  the current time for an empty or unparseable timestamp, without a log (L864-881); durations are clamped at 0 (L363,
+  L551); bid or ask that is 0.0, `None`, negative or not a number falls back to the LTP because the test is `bid > 0.0`
+  or `ask > 0.0` (L248-249, L789, L795). The feed discards a tick whose `last_price` is `None` or 0.0 before dispatch
+  (data/live_feed.py L577-586) and checks nothing else; ST checks nothing further on `last_price`.
+- P6-S129 [INTERPRETATION] A NaN `last_price` would pass both checks: every comparison with NaN is false, so
+  `_check_hit` returns no hit, while the value is stored in `_last_price` (L253) and would become an inning's EOD close
+  price (L448), with NaN profit figures; SQLite stores a NaN bound as a double as NULL. A NaN `slippage_pct` from the
+  monitor is truthy and would be written the same way (SR L139). Whether the broker's tick or order data can carry NaN
+  is A05's and A04's; not established here.
 
 ## 10. The A15 boundary
 STATUS: IN PROGRESS

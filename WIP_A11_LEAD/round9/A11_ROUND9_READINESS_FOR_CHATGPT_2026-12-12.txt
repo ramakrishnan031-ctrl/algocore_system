@@ -137,8 +137,8 @@ Full 64-character values are in the prompt.
 ======================================================================================================================
 10. BACKUPS AND CHECKS AT READINESS
 ======================================================================================================================
-- wip/a11-fieldwork: fieldwork tree 6a8bb0d0 (scan 107 files, 0 findings; 00:48 IST); lead notes 55f3a5d7 (scan 63
-  files, 0 findings; 00:48 IST). origin/main 1c164c94 (unchanged); algocore_system clean; legacy clone at 970aabf.
+- wip/a11-fieldwork: fieldwork tree with the final brief 99bb6ca9 (scan 107 files, 0 findings; 00:50 IST).
+  origin/main 1c164c94 (unchanged); algocore_system clean; legacy clone at 970aabf.
 - The lead backup that includes this report is named in Claude's message to Rama.
 
 ======================================================================================================================

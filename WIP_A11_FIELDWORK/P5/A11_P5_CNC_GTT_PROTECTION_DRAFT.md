@@ -955,7 +955,31 @@ STATUS: DONE
   the broker payload are `float()`-converted and sorted (CGM L268). No tolerance or tick-based comparison is used.
 
 ## 11. The A19 boundary (F25)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+- P5-S114 FACT (what the script constructs and calls in A11 code; mapped only, not studied, not run): a `git grep` of
+  scripts/t2_cnc_gtt_realtest.py for A11 names (CncGttPlacer, CncGttMonitor, place_for_fill, hydrate_from_store,
+  gtt_for, forget, place_deferred_exits, _finalize_cnc_gtt, full_entry_engine, order_placer) finds: the import
+  `from orders.cnc_gtt import CncGttPlacer` (L583); one construction `CncGttPlacer(adapter, gtt_sl_limit_offset_pct=...,
+  gtt_tgt_limit_offset_pct=..., delivery_enabled=True, logger=log, quote_fn=adapter.get_quote,
+  tick_fn=adapter._resolve_tick, store=store)` (L586-591); one `gtt_placer.hydrate_from_store()` (L592); and two
+  `gtt_placer.place_for_fill(symbol=..., exit_side="SELL", qty=...` calls (L377, L492). It names no other A11 class or
+  method (no CncGttMonitor, no FEE or OP method); its only other `orders` import is A09's `orders.price_math` (L265).
+  The script's own steps, its adapter and its store are A19's and are not described here. The script is a test
+  script, not production behaviour (BRIEF_COMMON section 3).
+- P5-S115 FACT (the store use those calls make, from A11's side; L1-032): constructed with a store, the placer touches
+  the database only through that object: `hydrate_from_store` calls `store.get_active_gtt_states()` (CG L174), and
+  `place_for_fill` calls, through `_persist_state`, `store.insert_gtt_state(...)` on a fresh place or
+  `store.update_gtt_state_legs(...)` (then possibly `insert_gtt_state`) on a modify (CG L202-221). orders/cnc_gtt.py
+  imports no store or database module: its imports are `threading`, `dataclasses`, `typing`, `core.effect_telemetry`,
+  `core.exceptions`, `core.time_authority` and `orders.price_math` (CG L19-28), and it opens no connection itself
+  (CG L1-262). Which database the script's store object opens, and whether any module the script imports opens the live
+  database, is not established from A11's side: A03 U-28's UNKNOWN stays with A19 (and A03) (UNKNOWN / NOT
+  ESTABLISHED).
+- P5-S116 FACT (the boundary as the script's own text frames it; intent text, HISTORICAL): the script's docstring calls
+  itself a market-hours real-API proof (scripts/t2_cnc_gtt_realtest.py L3) and the CG and placer docs describe it as
+  the gate before enabling delivery (CG L14-17 does not name it; the repository map PATHS.md L359 does). Whether the
+  script was ever run against the broker is UNKNOWN / NOT ESTABLISHED and is A19's question.
 
 ## 12. Inherited items, M1 records and the M2 pointer (ID -> statements)
 STATUS: IN PROGRESS

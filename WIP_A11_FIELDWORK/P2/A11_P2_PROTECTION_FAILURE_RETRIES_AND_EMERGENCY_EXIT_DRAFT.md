@@ -1349,4 +1349,45 @@ are for the AUDIT, where the KNOWN DEFECT test is applied (no statement in this 
       P2-S070, P2-S111); not reachable at the committed product_map.
 
 ## 13. Boundary pointers met and scope questions
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P2-S209 to P2-S210, and scope questions SQ-1 and SQ-2. Pointers only; each
+boundary owner's subject is not studied here.
+
+### 13.1 Boundary pointers met (H33)
+- P2-S209 [FACT] Topics met by P2's code, with where:
+  (a) A01 (wiring, call sites): main.py L3143-3155 (the manager), L3014-3045 (protocols and engine), L3061-3088 (the
+      placer), L2250 (the kill switch's buffer), L3977 (start), L4080 (health provider), L4252-4277 (shutdown).
+  (b) A02 (keys): section 8.
+  (c) A03 (store reads and writes, trigger, transaction): SS L506-541, L1468-1508, L1639-1770; core/schema.sql L291-300;
+      OM L289-391 (P2-S021 to P2-S026, P2-S034, P2-S048 to P2-S051, P2-S127, P2-S128, P2-S154).
+  (d) A04 (adapter and helpers, contracts only): ZA place_order L494-689, cancel_order L1021-1082, get_positions
+      L1221-1288, get_quote_raw L1808-1826, _resolve_tick and _snap_order_to_tick L1383-1463, _validate_place_order
+      L2080-2125; broker/position_helpers.py L27-68; broker/order_monitor.py L252-310; core/exceptions.py. A04 R-10
+      (RD-05, P4's record: get_positions gives [] for an unexpected response) bears on P2-S141.
+  (e) A05 (feed and cache): data/live_feed.py L211-244, L593-618; core/instrument_cache.py L223-236, L278-285 (P2-S085
+      to P2-S094, P2-S189).
+  (f) A09 (formulas, call site and use only): price_math calc_tgt_price L100-116, marketable_limit_price L127-153,
+      round_to_tick L30-57, clamp_exit_into_band at LIM L560 (sections 2, 5, 10).
+  (g) A10 (entry side; leads used): OP L1076-1077, L4436-4446; leads A10 AL-09, AL-15, AL-18, AL-20, AX-09, P5-S008,
+      P5-S009, P5-S054, P5-S056.
+  (h) A12: the stuck-EXITING reader (SS L1468-1508; ORC L1500, L1527), the recovery adoption that flags a TGT retry (ORC
+      L4406-4470) and the "G5b recovery SL" the H-3 comment names (OP L3532-3535); finding broker orders with no local
+      row (P2-S165, P2-S176, P2-S178).
+  (i) A13: KillSwitch.is_active, hard_kill and the flatten set (KS L93, L510-526, L690-754); its notifications.
+  (j) Parts: P1 (the first placement, OP L2825-3126 and L2554-2658; the thread for OP L2940; LIM.place_exits; the verify
+      body); P3 (the CO path; SQ-1); P4 (the exit-fill handler, OP L2299, L2328; first answers to L1-011 and L1-045); P5
+      (FEE's DELIVERY gate L150-175, _finalize_cnc_gtt; first answers to L1-084 and R-49); P6 (first answer to R-38); P7
+      (E20 and H29 to H34 consolidation; FH-37; L1-085, for which P2-S199 and P2-S200 give the emergency exit's facts).
+- P2-S210 [FACT] Writes by P2's code, for P7's source-of-truth map: trades.needs_tgt_retry, tgt_retry_count,
+  tgt_last_retry_at and updated_at (TRM via SS L1658-1685); trades.status = 'EXITING' and updated_at (OP L3817-3829);
+  orders rows inserted 'PENDING' (OP L2769, L3690-3691, L3965-3975); the in-memory fill map, order-monitor watch list and
+  exit-retry map (OP L2784-2804, L3705-3756, L3976-3995, L3386-3395). It writes no trades exit fields, no capital
+  record and no GTT state.
+
+### 13.2 Scope questions
+- SQ-1 (P2-S181; P2-S057, P2-S074) The TGT-only chain makes no protocol test, and the reconciler's recovery adoption
+  sets needs_tgt_retry with no protocol test in the lines read (ORC L4458-4463). Is the TGT retry of a trade whose ENTRY
+  product is CO or CNC (intent from the ENTRY product, OP L2708-2709; fill-map entry "LIMIT_TRIPLE", OP L2792) in A11's
+  scope, and for which part (P2, P3 or P5), or is the reachability question A12's?
+- SQ-2 (P2-S174) The H-3 comment names a "G5b recovery SL placed while this retry waited for a tick" (OP L3532-3535).
+  The interaction between the reconciler's recovery SL and a queued exit retry (the exit retry's SL check reads only the
+  orders table) involves A12's code: record it as an A12 pointer only, or study it in A11 under P7's E20 consolidation?

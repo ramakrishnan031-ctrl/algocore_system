@@ -803,7 +803,72 @@ L773-839, called at main.py L3955); A12's start-up steps are pointers.
   production.
 
 ## 10. Errors: escaping exceptions and their final handlers (H32)
-STATUS: IN PROGRESS
+STATUS: DONE (P7-S090 to P7-S096)
+
+### 10.1 Escaping paths and what each loses
+- P7-S090 FACT (the classes the handlers catch). Every final handler named in P7-S091 is an `except Exception` clause,
+  except OP's `except ValueError` for a double close (OP L2379-2385). BrokerError (core/exceptions.py L158),
+  OrderRejectedError (L166), SLUnplaceableError (L180) and BrokerRateLimitError (L243) are TradingSystemErrors through
+  BrokerError; RateLimitAbortedError (L284) is a TradingSystemError and not a BrokerError; TradingSystemError subclasses
+  Exception (L30). So each of these classes is caught by every handler in P7-S091; the only class test on an A11 path is
+  OP's LTP-validation test, which matches a BrokerError or OrderRejectedError with code 16418 or the words "trigger
+  price" or "ltp cannot be validated" and never an SLUnplaceableError (OP L3330-3359).
+- P7-S091 TABLE (each place where an exception leaves an A11 step, the handler that finally catches it, the thread, and
+  what is lost on the way; "reached" as in P7-S006).
+
+  | # | Raised at (reached?) | Route | Final handler (thread) | Lost on the way | Label |
+  |---|---|---|---|---|---|
+  | 1 | Exit-fill handler, steps outside its tries: `_LEG_TO_EXIT_REASON[...]` (OP L2299), `get_trade` (OP L2314), the casts at OP L2323 and L2340-2341 (reached for every exit-leg fill) | OP `_on_order_filled` (OP L1767-1786) is a synchronous subscriber; EV logs and collects the error (EV L325-336) and raises EventDispatchError (EV L338-345); MON's `_handle_complete` publishes OrderFilled outside a try (MON L999-1012) | MON poll loop's per-order except, "order_monitor.process_order_failed" (MON L623-630) (order-monitor) | the fill-map entry, already popped (OP L2295-2296); the close, the capital release, PositionClosed and the STM unregister; MON's `untrack` (MON L1020) is skipped, and later polls return at MON L993-994 because the transition to COMPLETE already happened (MON L992), so the fill is not delivered again | FACT (map: P4-M01, P4-S080) |
+  | 2 | Exit-fill handler, guarded steps: cost (OP L2346-2360), `close_trade` (OP L2369-2392), OCO sibling cancel (OP L2433-2444), `release_used` (OP L2448-2468), PositionClosed (OP L2472-2486), STM and BEM unregister (OP L2508-2526) | the step's own try | OP itself (order-monitor): each step logs and continues, except `close_trade`: a ValueError returns at OP L2385 ("order_placer.exit_fill_already_closed"), any other exception returns at OP L2392 ("order_placer.close_trade_failed", CRITICAL) | cost failure: charges 0.0 (OP L2360); close failure: no sibling cancel, release or PositionClosed, and the fill-map entry is gone; release failure: capital stays used (the comment at OP L2468 names the reconciler's capital-drift check as the backstop) | FACT |
+  | 3 | OrderStatusChanged subscribers: OM `_on_order_status_changed` (OM L148-171), OP `_on_order_status_changed` (OP L1914-2088, A10's) (reached on every MON transition) | OM catches its own (OM L154-171); an OP raise goes through EV (L338-345) | MON `_safe_transition`'s except, "order_monitor.status_changed_publish_failed", ERROR (MON L1343-1349) (order-monitor; main during `cancel_all_entry_orders` at shutdown, MON L553-584) | OM: that event's orders-row status write; OP, for an exit leg: only the pop and log at OP L1944-1959 | FACT (map: P1-M02) |
+  | 4 | First protective placement: anything FEE, LIM or CG raises (reached for every entry fill) | `_place_limit_triple_exits`' `except Exception` (OP L2909) | OP itself: an LTP-validation error goes to the exit-retry queue (OP L2911-2919); every other exception logs CRITICAL, runs the emergency exit and fires the hard kill (OP L2921-2945); nothing is re-raised (order-monitor; main for route (c) at shutdown) | the protective legs; the emergency exit and the kill (A13's kill switch) replace them | FACT |
+  | 5 | Emergency exit's price step: `marketable_limit_price` (OP L3904) lies before the exit's two tries (place OP L3926-3947; insert OP L3963-3996) (reached only through row 4 and the exit retry's failure branches, OP L3622, L3643) | leaves `_emergency_market_exit`; from row 4 it leaves the except block, so the hard kill at OP L2944 is not fired; from the exit retry it reaches row 6's handler | for row 4: the handler of the event that called the placement: MON L623-630 for OrderFilled and OrderPartiallyTerminated (MON L999-1012, L1037-1051), MON L1343-1349 for OrderStatusChanged (order-monitor; main at shutdown) | the emergency exit and the hard kill for that trade | FACT for the structure; INTERPRETATION for what can raise there (P7-S10x of section 11) |
+  | 6 | Exit retry: the store reads at OP L3523 and L3536 and the TGT-only call at OP L3541 lie outside a try (its placement is inside one, OP L3574-3586) (reached after an LTP-validation error) | `_retry_limit_triple_exits` called from `_on_ltp_tick_for_retry` (OP L3488-3489), a feed callback (OP L3408) | LF's per-callback except, CRITICAL (LF L605-618) (live-feed-consumer) | the entry being retried and every later entry collected in the same batch: each was deleted from the queue at OP L3485 before the loop at OP L3488-3489 | FACT (map: P2-M01) |
+  | 7 | CGM payload-shape reads: `cond.get` and `len(...)` at CGM L262-265 (before the try at CGM L267-275; called at CGM L193), `(bg.get("condition") or {}).get` at CGM L738, `int(qty)` at CGM L457; `_handle_row` per row with no per-row try (CGM L144-147) (reached: CGM wired) | `adopt_orphan_gtts`, `reconcile` | ORC's excepts at L705-707 (prepass inside `reconcile_once`), L686-689 (in-hours) and L436-439 (start), each ERROR (order_reconciler_poll; main at start-up, main.py L3880 and L3961) | the rest of that pass: the later broker GTTs or gtt_state rows and the orphan sweep (CGM L150) | FACT (map: P5-M03); INTERPRETATION that the next pass repeats the work |
+  | 8 | TRM cycle: the casts and `_is_due` (TRM L304-306) and `_apply_outcome` (TRM L322) lie outside the per-trade try (TRM L309-320), which turns a placer raise into "failed" (reached) | `run_once` | `_loop`'s except: `_record_cycle_failure` logs ERROR and, past the threshold, a throttled CRITICAL alert (TRM L129-138, L164-181) (tgt-retry-manager) | the later candidates of that cycle, until the next interval (TRM L138) | FACT |
+  | 9 | SR handlers (reached) | EV async dispatch (EV L319) | `_run_async_handler` logs ERROR (EV L354-365) (EV executor threads "ev_OrderFilled", "ev_PositionClosed", EV L290-296) | that event's slippage row; no retry | FACT |
+  | 10 | ST handlers (dormant) | synchronous subscribers of PositionClosed and EodSquareoffComplete (ST L194-195) | each publisher wraps its publish: OP L2472-2486, CGM L597-603, ORC L1406-1421 (A12's), eod L513-527 (A12's) (publisher's thread) | nothing at the committed configuration (ST returns while disabled, P7-S006 row 17) | FACT |
+  | 11 | STM (reached only for recovered rows) | candle callback; modify worker | the candle store's per-callback except (data/candle_store.py L364-367) (candle-store-timer); `_drain_modify`'s except (STM L469-478) (STM executor) | that candle's evaluation; that modify | FACT |
+  | 12 | Start-up: `smart_tgt.start()`, `tgt_retry_manager.start()` (main.py L3976-3977) | `main()`'s try/finally (main.py L2187-2190) | `__main__` (main.py L4285-4293) (main) | `_shutdown` is not run (P7-S083, P7-S084) | FACT |
+  | 13 | Shutdown steps (P7-S085) | each step's own try | `_shutdown` (main.py L1599-1831) (main) | that step only | FACT |
+  | 14 | A12's reconcile cycle (pointer) | `reconcile_once` | ORC L652-654 (main at start-up; order_reconciler_poll) | the rest of that cycle | FACT (pointer) |
+
+- P7-S092 INTERPRETATION (rate-limit errors on the first placement and the exit retry). The rate limiter raises
+  BrokerRateLimitError when its wait limit passes (broker/rate_limiter.py L191, L215) and RateLimitAbortedError when
+  `_shutdown_event` is set while it waits (broker/rate_limiter.py L236-245); `_shutdown` sets that event first
+  (main.py L1629), before the order monitor stops (main.py L1773-1776). Neither matches OP's LTP-validation test unless
+  its text carries the keywords (P7-S090), so on the first placement either one takes row 4's emergency-exit and
+  hard-kill route, and on the exit retry the failure branch (OP L3587 onward). An entry fill processed between L1629 and
+  L1776 whose placement has to wait for tokens therefore ends in an emergency exit (whose own placement can abort the
+  same way and return False, OP L3938-3947) and a hard kill during shutdown. Reached only if the order bucket is empty
+  at that moment (UNKNOWN / NOT ESTABLISHED); the limiter is A04's and the kill switch A13's (pointers).
+- P7-S093 FACT (no in-process alert from a log line). The root logger's handlers are a queue to four file handlers and
+  stdout (core/logger.py L435-452); `git grep` (D-07) of `logging.Handler)` and `addHandler(` in non-test *.py finds only
+  core/logger.py L452 and scripts/alert_watcher.py L479 (its own log file). So the handlers of rows 1, 3, 5, 6, 7 and 9
+  write log records and send no notifier message; row 4 fires A13's hard kill (its alerting is A13's) and row 8 sends
+  TRM's crash alert through its notifier (TRM L194-204, L385-394).
+  Whether anything outside the process watches the log files is UNKNOWN / NOT ESTABLISHED (A15's and ops', pointer).
+
+### 10.2 Backstops for the losses
+- P7-S094 INTERPRETATION (what repairs each loss, as the code stands). Row 1: the trade stays OPEN with no fill-map
+  entry; A12's CHECK1 is the path that closes it once the broker position is flat (P7-S044 row 3; P7-S046). Row 2 close
+  failure: the same. Row 6: the lost retry leaves the trade with no SL or TGT row; A12's G5b may place an SL, and no TGT
+  flag is set on this route (P7-S087 row 4). Row 7: the next CGM pass (in-hours cadence, ORC L682-689). Row 8: the
+  next TRM cycle. Row 9: none (no retry, no durable queue). Row 5: none on the A11 side; the position stays without
+  protection or kill until A12's checks or an operator act.
+
+### 10.3 Tests and limits
+- P7-S095 FACT (KNOWN DEFECT test for section 10). Row 1: OP's failure policy names a `get_trade` result of None and a
+  close ValueError (OP L2284-2292) but no mechanism for a raise from `get_trade` or the casts, so condition (a) fails.
+  Row 6: the retry has a mechanism for placement failure only (OP L3574-3587, try and except), so (a) fails for the store reads. Row 7:
+  (a) holds (`_reconstruct_from_broker_gtt` returns None for an unparseable payload, CGM L255-282, and the caller warns
+  and continues, CGM L194-200); (b) holds by Python semantics (a truthy non-dict `condition` raises AttributeError at
+  CGM L262, before the try at L267); (c) holds for a malformed payload, which that step exists to reject; (d) is not
+  established, because the reconciler's stated intent for a prepass failure ("a prepass failure must not stop the
+  reconcile's own safety checks", ORC L691-707) is what happens. Row 5 is section 11's (P7-S10x). No statement in this
+  section is labelled KNOWN DEFECT (provisional).
+- P7-S096 UNKNOWN / NOT ESTABLISHED. Whether any of rows 1 to 9 raised in production, whether a broker GTT payload
+  ever had a non-dict `condition`, and whether log files were watched.
 
 ## 11. Precision, tick sources, quote keys and invalid or non-finite values (C11), with L1-054, L1-067 and L1-085
 STATUS: IN PROGRESS

@@ -92,7 +92,7 @@ synchronous subscribers on the publisher's thread (EV L321-336).
   at any start, cannot be established from the repository (Document 06, section 4.2).
 
 ## 2. States and transitions (A3, A4)
-STATUS: IN PROGRESS, continues at 2.3 (orders rows)
+STATUS: DONE (P7-S009 to P7-S021)
 
 Method. Only states and transitions that the code writes are listed. Each row gives the writer (file:line), the
 from-state predicate in the SQL (or its absence), the thread from the caller chain, and the reachability of P7-S006.
@@ -165,9 +165,9 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | INSERT SL and TGT rows | OM `insert_orders_atomic` (OM L339-391, literal 'PENDING' L377) from OP L3025 (first placement), L2600 (SL-only persist), L3691 (exit retry), L3253 (CO TGT) | 'PENDING'; no ON CONFLICT clause | fill path; live-feed-consumer for L3691 | yes (L3253 not reached, P7-S004) | FACT |
   | INSERT TGT row | OM `insert_orders_atomic` from OP L2769 (`retry_tgt_for_trade`) | 'PENDING' | tgt-retry-manager (TRM L313) or live-feed-consumer (OP L3541) | yes | FACT |
   | INSERT EOD row (emergency exit) | OM `insert_order` (OM L289-337, 'PENDING' L323) from OP L3965 | 'PENDING' | caller of `_emergency_market_exit` | yes | FACT |
-  | UPDATE status, qty_filled, avg_fill_price | OM `_on_order_status_changed` (OM L148-171) -> `update_order_status` (OM L726-752), subscribed to OrderStatusChanged (OM L144) | broker status from MON; `WHERE order_id = ?` only (OM L750), no from-state predicate, rowcount not read | the publisher's thread: order-monitor (MON `_safe_transition` L1334-1342) | yes, for every tracked leg (OP's track calls OP L2643, L2795, L3059, L3080, L3717, L3738, L3986) | FACT |
+  | UPDATE status, qty_filled, avg_fill_price | OM `_on_order_status_changed` (OM L148-171) -> `update_order_status` (OM L726-752), subscribed to OrderStatusChanged (OM L144) | broker status from MON; `WHERE order_id = ?` only (OM L747), no from-state predicate, rowcount not read | the publisher's thread: order-monitor (MON `_safe_transition` L1334-1342) | yes, for every tracked leg (OP's track calls OP L2643, L2795, L3059, L3080, L3717, L3738, L3986) | FACT |
   | INSERT OR IGNORE EOD row 'OPEN' | SEM L483-501 | 'OPEN' | candle-store-timer | no (SYS L634) | FACT; unreached |
-  | UPDATE status 'CANCELLED' | SEM L396-402 | `WHERE order_id = ?` only | candle-store-timer | no | FACT; unreached |
+  | UPDATE status 'CANCELLED' | SEM L396-402 (UPDATE L399) | `WHERE order_id = ?` only | candle-store-timer | no | FACT; unreached |
   | INSERT EOD row 'PENDING' | SBM L271-283 | 'PENDING' | none wired | no | FACT; unreached |
 
 - P7-S015 FACT (the A11 cancels write no orders row). OP `_cancel_broker_orders` (OP L4576-4635) and OP
@@ -194,9 +194,9 @@ status when OLD.status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* 
   | Transition | Writer (file:line) | Predicate | Thread | Label |
   |---|---|---|---|---|
   | (none) -> ACTIVE, last_verified_at = created_at | SS `insert_gtt_state` (SS L2314-2343) from CG `_persist_state` L210, L217 (placement) and CGM L234 (adoption of an orphan GTT) | INSERT; gtt_id is the PRIMARY KEY (core/schema.sql L1220) | CG: fill path, live-feed-consumer (exit retry, OP L3575) or reconciler (CGM `_recreate` L633); CGM L234: reconciler | FACT |
-  | ACTIVE row legs and qty updated | SS `update_gtt_state_legs` (SS L2345-2368) from CG L203 (modify branch) | `WHERE gtt_id = ?` only, no status term (SS L2365); rowcount 0 falls back to INSERT (CG L208-215) | as above | FACT |
+  | ACTIVE row legs and qty updated | SS `update_gtt_state_legs` (SS L2345-2368) from CG L203 (modify branch) | `WHERE gtt_id = ?` only, no status term (SS L2364); rowcount 0 falls back to INSERT (CG L208-215) | as above | FACT |
   | ACTIVE -> CLEANED | SS `set_gtt_state_status` (SS L2394-2402) from CGM L555 (trade already terminal) and CGM L605 (after a finalised GTT exit) | `WHERE gtt_id = ?` only (SS L2399) | reconciler | FACT |
-  | ACTIVE -> EXPIRED or TRIGGERED, then a new ACTIVE row | CGM `_recreate` L631 (old status "EXPIRED" from rung 5 L536 and the pre-open drain L687; "TRIGGERED" from `_reprotect` L621), then CG `place_for_fill` (CGM L633) | none | reconciler | FACT |
+  | ACTIVE -> EXPIRED or TRIGGERED, then a new ACTIVE row | CGM `_recreate` L631 (old status "EXPIRED" from rung 5 L533 and the pre-open drain L687; "TRIGGERED" from `_reprotect` L621), then CG `place_for_fill` (CGM L633) | none | reconciler | FACT |
   | needs_review 0 -> 1 | SS `set_gtt_state_needs_review` from CGM L646 (recreate failed) and L661 (qty mismatch) | none; no A11 writer sets it back to 0 (git grep (D-07): the two calls pass 1) | reconciler | FACT |
   | last_verified_at stamped | SS `touch_gtt_state_verified` from CGM L511 (rung 2, healthy) | none | reconciler | FACT |
   | -> CANCELLED | scripts/t2_cnc_gtt_realtest.py L345 only (A19's test script, not the trading process) | none | n/a | FACT (boundary) |

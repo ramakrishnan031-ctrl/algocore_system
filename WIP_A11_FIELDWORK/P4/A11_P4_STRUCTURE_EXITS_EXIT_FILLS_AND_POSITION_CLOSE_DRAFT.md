@@ -597,8 +597,9 @@ this study); MON (A04: the publications and their content only). Thread: the ord
   PARTIAL (MON L979). P4's code (SEM; OP L1767-1959 exit branches, L2275-2574, L4468-4574; OM L148-171, L508-752) has
   no timeout, re-placement or alert for such a leg (git grep of "PARTIAL" in OP, OM, SEM and the smart-target manager
   finds only trade-status tests and an entry alert title: OM L661, OP L1907, L2680, L3524, SEM L230).
-- P4-S091 [FACT] An exit leg whose order history the monitor finds empty past its threshold is "orphan confirmed":
-  `_fire_orphan` calls the orphan callback and untracks it (MON L747-757, L871-875); main.py's callback logs CRITICAL,
+- P4-S091 [FACT] An exit leg whose order history the monitor finds empty three times running (MON L705-709) is passed
+  to `_fire_orphan` when the second source is unavailable or does not list it (MON L716-733, L746-757), which calls the
+  orphan callback and untracks it (MON L871-875); main.py's callback logs CRITICAL,
   calls `kill_switch.soft_kill(reason="orphan_order:...")` and sends a CRITICAL alert (main.py L820-843, wired at
   L3005). No order event is published on this path, so OP's map entry for the leg stays and OM's row is not updated.
 
@@ -853,7 +854,73 @@ order monitor's poll thread.
   L773-774, and takes the fill figures from the last history entry, MON L762-765): static reading cannot establish it.
 
 ## 8. Partial versus full exit, the close and the handoff to A12 (G27); the status writes in this code (A4 input)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S136 to P4-S146. Code: as sections 2 to 7; A12 code cited at the point of
+handoff only (ORC L1500-1551; SS L1468-1508; orders/eod_squareoff.py header and L1063).
+
+### 8.1 How a full and a partial exit are represented, and what closes the trade
+- P4-S136 [FACT] The only non-test caller of `close_trade` is OP L2370 (git grep of ".close_trade(" in non-test code),
+  so within A11 a trade reaches CLOSED through an exit leg's OrderFilled handled by `_handle_exit_fill` (section 5).
+  The structure exit never closes a trade: it marks EXITING (P4-S035) and its flatten fill reaches no closing handler
+  in the same process (P4-S050, P4-S051).
+- P4-S137 [INTERPRETATION] (G27) A full exit through a mapped leg leaves: the trades row CLOSED with exit time, price,
+  reason, gross and net P&L, charges, cost columns and closure_source (P4-S104); the filled leg's orders row COMPLETE,
+  with qty_filled 0 and avg NULL unless a PARTIAL poll was seen (P4-S087); the sibling legs cancelled at the broker and
+  their rows changed only when the monitor reports it (P4-S123); in memory, the fill-map entry gone and, for
+  CO_PLUS_TGT, the smart-target registration ended (P4-S115).
+- P4-S138 [INTERPRETATION] (G27) A partial exit has no representation on the trade: the trades status values are
+  entry-side and terminal states (CHECK list, core/schema.sql L158-161, with PARTIAL describing the entry) and no
+  column holds an exited quantity (P4-S104). A working partial leg changes only its orders row (P4-S127); a partial
+  leg that then terminates leaves the trade as it was (P4-S128); an exit fill smaller than the trade's quantity closes
+  the whole trade with P&L for the exit quantity (P4-S108).
+
+### 8.2 The handoff to A12 (pointers at the point of handoff)
+- P4-S139 [FACT] (A12 pointer) An EXITING trade is resolved by the reconciler's stuck-EXITING check: `_check_stuck_exiting`
+  (ORC L1500-1551) reads `stuck_exiting_timeout_minutes` (L1524; committed 30, SYS L474; loader default 30 and
+  validator >= 1, CL L1035, L1061-1066) and `get_stuck_exiting_trades(cutoff)` (L1527; SS L1468-1508: `WHERE t.status =
+  'EXITING' AND t.updated_at <= ?`, L1503-1504); per trade, a broker quantity of 0 leads to `_check1_manual_close`
+  (L1540-1542; docstring "CLOSED_MANUAL + release capital + cancel orphan SL/TGT", L1510-1511) and a held position to
+  `_resume_exiting_to_open` (L1543-1545, L1553). Its docstring names HARD_KILL and the emergency flatten as the EXITING
+  writers (L1504-1505); the structure exit also writes EXITING (P4-S035). How A12 classifies, costs and releases these
+  closes is A12's.
+- P4-S140 [INTERPRETATION] For a structure exit this check is the route that finishes the trade: after a filled
+  flatten the trade stays EXITING, with `updated_at` from `_mark_exiting`, until it is at least the timeout old (30
+  minutes at the committed value) and the reconciler finds the broker flat; the close is then A12's manual-close
+  classification, not an exit reason of the structure exit, and the capital stays committed until then. With the
+  position still held (a flatten skipped, P4-S042, failed, P4-S046, or resting unfilled), the trade returns to OPEN; the
+  structure exit then sees it again on the next candle (its lookup takes OPEN and PARTIAL, P4-S022) and may mark,
+  cancel and flatten again, while its earlier EOD flatten order, if still resting, is not cancelled by it (its cancel
+  reads only SL and TGT legs, SEM L369-374).
+- P4-S141 [FACT] (A12 pointer) The EOD square-off's header says it exits filled positions and "Publishes PositionClosed
+  via order_monitor fill flow (not directly)" (orders/eod_squareoff.py L11-13) and "Does NOT call fund_manager on exit
+  fills (order_monitor's flow)" (L37), while OP's own comment says eod_squareoff "does not currently populate
+  _fill_map" (OP L403-404); its open-position read at L1063 is `get_open_intraday_positions()`, whose SQL selects
+  OPEN and PARTIAL trades only (SS L1207-1250). Whether an EXITING trade, or an EOD fill, is closed by A12's own path is
+  A12's.
+- P4-S142 [INTERPRETATION] What this code hands to A12 at the boundary: every EXITING trade left by the structure exit
+  (P4-S051), every trade whose exit fill did not win the close or was never delivered (P4-S080, P4-S107), any second
+  fill after a close (P4-S131), orders rows whose stored status lags the broker (P4-S039, P4-S087, P4-S130), and the
+  capital of every exit that is not released here (P4-S113).
+
+### 8.3 Status writes in this code, in execution order (input to A4)
+- P4-S143 [FACT] (L1-028, L1-029; A4) The structure exit, in `_exit_on_break` order: (1) `UPDATE trades SET status =
+  'EXITING', updated_at WHERE trade_id = ?` (SEM L351-356; no from-state predicate; the trades trigger aborts it from a
+  terminal origin, core/schema.sql L291-300); (2) per resting SL/TGT row, after the broker cancel call, `UPDATE orders SET
+  status = 'CANCELLED', updated_at WHERE order_id = ?` (SEM L396-402; no predicate; no trigger on orders.status); (3)
+  `INSERT OR IGNORE INTO orders (...) VALUES (..., 'EOD', ..., 'OPEN', 0, NULL, ...)` for the flatten (SEM L479-499; an
+  existing row with that order_id is left unchanged). The trail writes nothing (P4-S070).
+- P4-S144 [FACT] (A4) The exit-fill path: (4) `UPDATE trades SET status = 'CLOSED', ... WHERE trade_id = ? AND status IN
+  ('OPEN', 'PARTIAL', 'EXITING')` (OM L640-673, compare-and-swap on the row count, L674-694); (5) for CO_PLUS_TGT,
+  `UPDATE trades SET sl_trail_count = ? WHERE trade_id = ?` (OP L2499-2502; not a status write; no predicate). The
+  event path: (6) `UPDATE orders SET status = ?, qty_filled = ?, avg_fill_price = ?, ... WHERE order_id = ?` from each
+  OrderStatusChanged (OM L738-752; no status predicate). The OCO cancel writes nothing (P4-S122).
+- P4-S145 [INTERPRETATION] (L1-029) Of the orders CANCELLED writes, only the structure exit's (2) is made by this code,
+  and nothing guards it against overwriting a row that has meanwhile become COMPLETE or PARTIAL (P4-S039); the OCO
+  path leaves the row to the monitor's report (P4-S123). Of the trades status writes, (1) relies on the trigger alone
+  for its from-state, and (4) carries its predicate in the WHERE clause.
+- P4-S146 [FACT] The schema's comment on EXITING names only the kill switch: "FIX-179 (v29): EXITING — transitional state
+  set by kill_switch hard_kill while a MARKET exit is in flight" (core/schema.sql L155-156); the structure exit's write
+  (SEM L351-356) and close_trade's acceptance of EXITING (OM L661; comment L565-567, "an emergency/HARD_KILL flatten")
+  are not mentioned there.
 
 ## 9. Sequencing and guards against the other exit paths (E18, its own side)
 STATUS: IN PROGRESS

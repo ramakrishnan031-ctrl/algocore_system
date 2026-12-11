@@ -283,7 +283,108 @@ STATUS: DONE
   section 10; P7 consolidates the race. (L1-016, section 12)
 
 ## 3. The hand-back to A10's code: FH-08's DELIVERY branch and FH-34 at their callers
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 3.1 FH-08's DELIVERY branch (FEE L146-177; the file stays A10's)
+- P5-S032 FACT (what place_for_fill receives there): when `intent == "DELIVERY" and self._cnc_gtt is not None`
+  (FEE L151), FEE sets `exit_side = "SELL" if entry_side == "BUY" else "BUY"` (FEE L152; any other `entry_side` value
+  gives "BUY") and calls `self._cnc_gtt.place_for_fill(symbol=symbol, exit_side=exit_side, qty=qty,
+  sl_price=sl_price, tgt_price=tgt_price, trade_id=trade_id, tag=tag)` (FEE L153-156). `order_protocol` and
+  `entry_fill` (FEE L124, L133) are not passed; `qty`, `sl_price` and `tgt_price` are passed as received, with no check
+  in FEE. Every OP caller passes `tag=trade_id` (OP L2906, L3200, L3584), which place_for_fill forwards to place_gtt
+  (CG L137), where it is not used (P5-S025). (lead: A10 P5-S007; P1-S060, CONFIRMED at check)
+- P5-S033 FACT (what it returns there): FEE logs INFO "full_entry_engine.cnc_gtt_exit" with trade_id, symbol,
+  `res.gtt_id`, `res.modified`, qty, exit_side, `res.sl_trigger`, `res.tgt_trigger` (FEE L157-164) and returns
+  `ExitLegsResult(sl_broker_order_id=f"gtt:{res.gtt_id}", sl_internal_id=f"gtt:{res.gtt_id}", sl_order_type="GTT",
+  sl_trigger_price=res.sl_trigger, sl_price=res.sl_limit, tgt_broker_order_id=f"gtt:{res.gtt_id}",
+  tgt_internal_id=f"gtt:{res.gtt_id}", tgt_price=res.tgt_trigger, tgt_placed=True, is_gtt=True, gtt_id=res.gtt_id)`
+  (FEE L165-177). `sl_clamped` and `tgt_clamped` keep their default False (LIM L102-103); `res.tgt_limit` and
+  `res.modified` are not carried into the result (FEE L165-177). The ExitLegsResult fields `is_gtt` and `gtt_id` are
+  declared at LIM L104-109 (FH-11, P1's).
+- P5-S034 FACT (exceptions at FEE): FEE.place_deferred_exits has no try (FEE L121-211), so every exception of
+  place_for_fill (P5-S027) leaves FEE unchanged and reaches the OP caller's except clause. The FEE docstring names only
+  ValueError (bad protocol) and BrokerError (FEE L142-144); the GTT branch can also pass on calc_gtt_limit_price's
+  ValueError and the rate limiter's RateLimitAbortedError (P5-S027). (P1-S060)
+- P5-S035 FACT (the callers; exclusive claim): `git grep place_deferred_exits` over all non-test files (D-07
+  exclusions; scripts/, ops_dashboard/ and reports/ included) finds three calls, OP L2897 (`_place_limit_triple_exits`,
+  the fill path), OP L3191 (`_place_co_tgt_exit`, the CO_PLUS_TGT path) and OP L3575 (`_retry_limit_triple_exits`, the
+  exit retry); the other matches are the definition (FEE L121) and comments or docstrings (OP L117, L490, L2852,
+  L3149). No getattr form with the name as a string exists (same search). The TGT-only retry goes through
+  `place_deferred_tgt_only` (FEE L213-236), which has no DELIVERY gate (P2-M02, P2's check; pointer to P2 and SQ-1).
+
+### 3.2 What each caller does with an `is_gtt` result and with an exception
+- P5-S036 FACT (caller 1, the fill path, OP L2896-2953): on success, `if getattr(legs, "is_gtt", False):` calls
+  `self._finalize_cnc_gtt(trade_id, fill_entry, qty_filled, legs, reason)` and returns (OP L2951-2953): no orders row,
+  no fill-map entry, no order-monitor tracking, no after-check on this route (comment OP L2947-2950; P1-S038). On any
+  exception (`except Exception`, OP L2909): if `self._is_ltp_validation_error(exc)` it calls `_add_to_exit_retry(...)`
+  and returns (OP L2911-2919; P2's FH-22); otherwise it logs the exception and CRITICAL
+  "LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED" with the trade's intent (OP L2922-2938), calls
+  `_emergency_market_exit(trade_id, fill_entry, qty_filled, reason=f"sl_placement_failed: {type(exc).__name__}")`
+  (OP L2940-2943; P2's FH-29) and `_fire_hard_kill_for_unprotected_position(trade_id, exc)` (OP L2944; P2's FH-26;
+  A13's kill switch), and returns (OP L2945). Nothing is re-raised.
+- P5-S037 FACT and INTERPRETATION (how the placer's own exceptions are classified there): `_is_ltp_validation_error`
+  (OP L3330-3359) returns True only for a BrokerError or OrderRejectedError whose `context["kite_status_code"]` is 16418,
+  or whose lower-cased message or `context["rejection_reason"]` contains "trigger price" or "ltp cannot be validated"
+  (OP L3345-3357); `BrokerError(message)` built with no keyword arguments has an empty context (core/exceptions.py
+  L47-49, L158). FACT from the literals: the placer's three BrokerError texts ("cnc_gtt: no LTP for ...", "cnc_gtt: OCO
+  triggers must straddle LTP ...", "cnc_gtt: a trigger is within ... of LTP ...", CG L247-248, L254-257, L260-262)
+  contain neither phrase, so they return False; calc_gtt_limit_price's ValueError and RateLimitAbortedError are not
+  BrokerError or OrderRejectedError and return False. INTERPRETATION: on the fill path a DELIVERY fill whose GTT is
+  refused by the placer's own checks (no LTP, triggers not straddling the LTP, a trigger within 0.25%) or whose prices
+  make the helper raise is followed by the emergency market exit and the hard kill, as the straddle message itself
+  says ("handle via emergency exit", CG L257); a broker rejection from place_gtt or modify_gtt goes to the exit retry
+  only if its translated context or text matches (which texts the broker returns is A04's and the broker's: UNKNOWN /
+  NOT ESTABLISHED). What the emergency exit sends for a DELIVERY trade (its product from `fill_entry.intent`,
+  OP L3935, L3964) is P2's (FH-29).
+- P5-S038 FACT and INTERPRETATION (caller 2, `_place_co_tgt_exit`, OP L3190-3326): on any exception it logs CRITICAL
+  "CO_TGT_FAILED_POSITION_UNPROTECTED", calls `_fire_hard_kill_for_unprotected_position` and returns (OP L3202-3220): no
+  emergency exit and no retry. On success it has no `is_gtt` test (OP L3222-3326): a GTT result would be persisted as a
+  TGT orders row with `broker_order_id=legs.tgt_broker_order_id` ("gtt:<id>"), order type LIMIT, the product resolved
+  from the intent and `price=legs.tgt_price` (the TGT trigger) (OP L3235-3253), registered in the fill map under
+  `legs.tgt_internal_id` ("gtt:<id>") (OP L3277-3286), tracked by the order monitor with broker id "gtt:<id>"
+  (OP L3287-3296) and passed to the after-check (OP L3322-3326). INTERPRETATION (what the code would do): this
+  combination needs a DELIVERY trade whose `fill_entry.order_protocol` is "CO_PLUS_TGT"; at the committed wiring every
+  trade's protocol is "LIMIT_TRIPLE" (P5-S012), so it is not reached. KNOWN DEFECT test: (c) fails (no committed or
+  documented option sets a per-trade CO_PLUS_TGT protocol in OP.place, OP L961); recorded as FACT and INTERPRETATION.
+- P5-S039 FACT (caller 3, the exit retry, OP L3491-3654): before the FEE call the retry drops a queue entry older than
+  `_EXIT_RETRY_TTL_SEC` (OP L3510-3520), skips a trade whose status is not OPEN or PARTIAL (OP L3522-3530) and, when
+  `store.get_sl_order_for_trade(trade_id)` finds an SL orders row, calls `retry_tgt_for_trade` instead and returns
+  (OP L3532-3542) (P2's FH-24). It then calls FEE with `intent=fill_entry.intent` (OP L3575-3586). With an `is_gtt`
+  result it calls `self._finalize_cnc_gtt(trade_id, fill_entry, qty_filled, legs, "exit_retry")` and returns
+  (OP L3650-3654; P2-S109). On an exception: an LTP-validation error with retries left re-queues (OP L3590-3606); an
+  LTP-validation error with retries exhausted, or any other error, runs the emergency exit and the hard kill
+  (OP L3607-3648). The classification of the placer's exceptions is as in P5-S037. INTERPRETATION: on the GTT route
+  the SL-row guard at OP L3536 never diverts, because the GTT route writes no SL orders row (P5-S041); for a
+  DELIVERY trade the exit retry is entered only after a first attempt that raised an LTP-validation error (OP
+  L2911-2919), which by P5-S037 can come only from the broker's answer, not from the placer's own checks.
+
+### 3.3 FH-34: OP._finalize_cnc_gtt (OP L2530-2552) at its calls OP L2952 and OP L3653
+- P5-S040 FACT (what it logs and writes): `_finalize_cnc_gtt(trade_id, fill_entry, qty_filled, legs, reason)` logs
+  INFO "order_placer.cnc_gtt_placed" with trade_id, `fill_entry.symbol`, `legs.gtt_id`, qty_filled, `legs.sl_trigger_price`
+  as sl_trigger, `legs.sl_price` as sl_limit, `legs.tgt_price` as tgt_trigger and reason (OP L2538-2545), then calls
+  `self._om.record_exits_verification(trade_id, 1, f"GTT placed (CNC overnight protection); gtt_id={legs.gtt_id}")`
+  inside `try ... except Exception: pass` (OP L2546-2552): a failure of that write is dropped with no log. OM's method
+  runs `UPDATE trades SET exits_verified = ?, exits_verify_detail = ?, updated_at = ? WHERE trade_id = ?` in its own
+  transaction, with no status predicate (OM L272-287; FH-16, P1's, as consumed). The two calls pass `reason` (the fill
+  path's "entry_fill" or the partial path's reason, OP L2952) and the literal "exit_retry" (OP L3653). It reads no
+  state and checks nothing about `legs.gtt_id` (OP L2530-2552). (lead: A10 P5-S009; P1-S102)
+- P5-S041 FACT (what it does not do): it inserts no orders row (no `insert_orders_atomic`), adds no fill-map entry,
+  calls no `order_monitor.track`, runs no `_verify_exits_placed`, registers no manager and writes no trades.status or
+  gtt_state (OP L2530-2552); its docstring says so (OP L2532-2537). The docstring's "DURABLE gtt_id persistence
+  (carry-state columns) lands in Phase 2 — P1 is schema-neutral" (OP L2536-2537) is intent text: the durable mirror is
+  written by the placer itself (P5-S028), not by OP. After it returns the trade stays in the status the fill path left
+  (OPEN or PARTIAL; P1's) with `exits_verified = 1` and no SL, TGT or EOD orders rows.
+- P5-S042 INTERPRETATION (what this means for the later paths; pointers only): (a) P4's exit-fill path
+  (`_handle_exit_fill`, OP L2275-2528, FH-30) is driven by fill-map entries of exit legs; a GTT trade has none, so the
+  order the broker creates when a GTT triggers is not dispatched by OP, and the trade is closed by the monitor's GTT
+  exit instead (section 5), not by OM.close_trade (FH-33); (b) P2's exit retry and TGT retry read SL orders rows
+  (OP L3536; OP L2687-2695 per P2-M02), which the GTT route never writes (P2-M02, SQ-1); (c) P1's after-check never runs
+  for a GTT result (P1-S038, P1-S102); (d) the manager registrations in `_handle_entry_fill` (OP L2172-2240, FH-05) follow the placement call and do not
+  look at the GTT result; their own conditions (a breakeven manager and a strategy object, OP L2174-2179; protocol
+  "CO_PLUS_TGT" for the smart target, OP L2204-2205) decide, and P1-S115 records that none is reached on the committed
+  wiring (P1's and P3's); (e) the reconciler excludes a trade with an ACTIVE gtt_state row from its
+  position, SL and exit checks (ORC L860-883, L975-981; A12's), so a trade whose gtt_state persist failed (P5-S029) is
+  not excluded. Each consequence beyond these pointers belongs to the part or topic named.
 
 ## 4. The monitor: each reconcile pass, gathering, matching and every outcome (F21, F23, F24)
 STATUS: IN PROGRESS

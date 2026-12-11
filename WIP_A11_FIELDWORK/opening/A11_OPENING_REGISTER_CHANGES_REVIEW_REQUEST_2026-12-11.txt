@@ -1,0 +1,111 @@
+TRADING_SYSTEM-v2_redesign (algocore_system)
+A11 OPENING: PROPOSED REGISTER CHANGES (TOPIC COMPLETION REGISTER: A11 IN PROGRESS; DECISION REGISTER: D-52),
+FOR CHATGPT'S REVIEW
+Date: 11-Dec-2026, 11:23 IST
+For: ChatGPT
+Prepared by: Claude
+
+1. WHAT IS SUBMITTED
+Diff file: A11_OPENING_REGISTER_CHANGES_DIFF_2026-12-11.txt
+  SHA-256 31400a5e7cdec678e22ab245688a1f5b5ba3868a162bcc98653624e379ad1e26
+Base: algocore_system main 7b83e37 (confirmed as the remote main at 11:23 IST). The changes are in the working
+tree only: not staged, not committed. At commit time Claude will stage them and confirm that the staged diff is byte
+for byte this one.
+Basis: your A11 investigation direction (11-Dec-2026); your review of the opening package (a PASS for Rama's decision
+stage, not an approval of fieldwork or of any commit); Rama's answer in the Claude chat (11:06 IST): "Select Option
+A — all five decisions as recommended." (D1 (a), D2 (a), D3 (a), D4 (a), D5 (1)); his point of 10:53 IST on A10's
+depth; and his confirmation of the read-back, Revision 1 ("CONFIRMED AS WRITTEN", 11-Dec-2026, 11:23 IST). The
+confirmation time was written only after that reply.
+Resulting files (SHA-256):
+  DECISION_REGISTER_2026-11-04.md            20b689377062dee2bfd33a281bfff6bcf7288e08f240f169a619f418ed527734
+  TOPIC_COMPLETION_REGISTER_2026-11-04.md    3857845dd2b39d9570893fa4e92ca218477e5079e1332b9a079bc3ac7a29dc68
+
+2. CHANGES
+Topic Completion Register (hundred-and-twenty-eighth version; +21 / -2 lines)
+  - Revision history: the 128th-version entry (A11 opened, D-52, A11 IN PROGRESS, the STUDY stage).
+  - New entry "A11 — Position management, protection and trade exits", with the fourteen fields in the order of the
+    A10 opening entry (commit ac94171):
+    Scope: the index's scope and nine paths, no script (A15 and A19 scripts citable); coverage items 11 and 12 (for
+      item 12, the position and exit side); prerequisites A08, A09 and A10, all CLOSED; the baseline (D-21); the
+      index's boundary statements that name A11 (entries A11, A10, A08 and A04); D-49 Q1; D-52's D1 to D3 in brief.
+    Status: IN PROGRESS since 2026-12-11, the STUDY stage, read-only helper pairs, wip/a11-fieldwork (D-52).
+    STUDY, AUDIT, RECONCILED TOPIC RECORD: not started; topic folder
+      A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS (D-28), not yet created.
+    Open issues: none yet for A11; the 25 Open Issues Register entries whose Owner field names A11 and the 3 that
+      mention A11 in other fields stay under their topics, unchanged.
+  - "Topics not yet opened": "A11 to A17, A20, A18 and A19" becomes "A12 to A17, A20, A18 and A19".
+Decision Register (thirty-fourth version; +15 / -1 lines)
+  - Revision history: the 34th-version entry.
+  - D-52, with the nine fields of Document 10, section 5: Exact decision (D1) to (D5) as Rama decided, with his
+    10:53 caution recorded under D4 (A10's STUDY, AUDIT and evidence are leads only; every fact is proved again from
+    the baseline code; each checker re-verifies every reference taken from A10's records); Rationale; Evidence (not
+    kept as files, D-17); Rama approval (his words of 11:06, 10:53 and 09:43 IST quoted, and the read-back
+    confirmation); Affected documents; Status APPROVED, recorded on his approval of this commit after your review.
+
+3. FH-38: ONE ADDITION TO TABLE L3 OF THE OPENING LEDGER (for your separate review, as you asked)
+Why: Rama's caution of 10:53 IST (A10 ran at high effort). Claude parsed all 80 functions of A10's six order files at
+the baseline (order_placer.py 47, order_manager.py 16, full_entry_engine.py 4, order_protocol_co.py 4,
+order_protocol_limit.py 7, entry_engine.py 2) and compared them with Table L3. Result: no protective or exit
+function is missing from L3. The check found entry-path code that touches the stop-loss and target legs, which A10
+studied as entry-side work. It becomes one row, FH-38, CITED ONLY (A11 points to it and does not study it again):
+  orders/order_placer.py place() L1563-L1731: the SL and TGT legs are registered in the fill map and with the order
+    monitor only when the entry engine returns their broker ids (A10 evidence P2-S060).
+  orders/order_placer.py _persist_entry_orders() L4677-L4701: the SL and TGT order rows ("normally empty here; kept
+    for safety").
+  orders/order_protocol_limit.py execute() L239-L248 and orders/order_protocol_co.py execute() L156-L165: the entry
+    result returns empty SL and TGT ids (deferred to place_exits).
+  orders/order_protocol_co.py execute() L123-L133: the cover order's built-in stop-loss bracket (trigger_price =
+    sl_price; A10 evidence P2-S027, P2-S032).
+Parts that cite it: P1 (questions A3 and B5) and P3 (question C9: the cover-order stop-loss that the smart target
+manager modifies).
+Effect: Table L3 goes from 37 to 38 rows. No study scope is added, and no other row, count, finding, allocation or
+decision option changes. The generic order-manager helpers used by the exit code (insert_order L289-L337,
+update_order_status L726-L752, update_trade_status L709-L716) are cited at A11's call sites only and are not rows.
+In the diff: D-52 (D1) names FH-38 with its line ranges; the TCR Scope names the cited branches without line numbers.
+Line ranges: re-read by Claude at the baseline; the read-back's first version had three short ranges (L4677-L4698,
+L240-L247, L157-L165), corrected in its Revision 1, which Rama confirmed.
+
+4. THE MODEL AND EFFORT RECORDS STATED IN D-52 (Rationale)
+Rama said A01 to A09 used max and A10 high. The records say: A10 STUDY high (D-48); A10 AUDIT high in rounds 1 to 3
+and max in rounds 4 to 6 (D-50), so your summary "A10 AUDIT: Max" holds for rounds 4 to 6 only; A08 STUDY 5 of its 12
+part-helper runs high (A08 STUDY 1.5: the P07, P01 and P06 writers and the P04 and P05 checkers); A08 AUDIT max (A08
+AUDIT 1.5); A09 AUDIT max (A09 AUDIT 1.5; A09 record section 2); A09 RECONCILED TOPIC RECORD written and checked at
+high (A09 record section 2); the A01 to A07 records and the A09 STUDY name no model. D-52 quotes Rama's words and
+states the A10, A08 STUDY, A09 and A01 to A07 facts as the read-back gave them; no earlier record changes.
+
+5. COUNTS (from the ledger's scripts on main 7b83e37; the Open Issues Register scan re-run today)
+  - 100 owner-row items (A01 9, A02 6, A03 17, A04 24, A05 12, A06 2, A07 none, A08 11, A09 9, A10 10) and 9 A10
+    pointer items (A05 IN-07; A04 PR-10, PR-11, CG-02, CG-05, CG-07; A09 FL-27; A05 LF-13, LF-17): 109.
+  - 54 records whose Owner text names A11 without an owner-row handoff: A01 2, A02 8, A03 17, A04 11, A05 3, A07 1,
+    A08 4, A09 3, A10 5 (16 ISSUE or UNKNOWN, 38 MATCH). 6 AFR rows naming A11 in another field: A04 CL-10, OA-07;
+    A05 CA-10, HA-03; A08 FC-16; A09 PD-03.
+  - Open Issues Register (404 entries): Owner field names A11: 25. Other fields mention A11: 4, of which A09-10 is a
+    false match ("A11" there is the item label of your guide of 07-Dec-2026, in its heading and Resolution), so the
+    TCR lists 3: A10-34, A10-37 and A10-40.
+
+6. VALIDATION
+  - CHECKS RUN: 95; RESULT: PASS (0 failed) (validate_algocore_workspace_2026-11-04.py on the changed tree).
+  - Identifier scan of the diff file (e-mail, IP, client-style ID, absolute path, fingerprint, secret assignment,
+    long token): 0 findings.
+  - Lines removed: only the two revision-history lines and the "Topics not yet opened" line (3 in all).
+  - git apply --check of the diff on a clean 7b83e37 worktree passes, and applying it reproduces the two file SHAs
+    above.
+  - Tables: the A11 entry has the fourteen fields of Document 10, section 3; D-52 has the nine fields of Document 10,
+    section 5; every added table row has exactly two cells; backticks balance on every added line.
+  - No other file, entry, topic, finding, classification, status or count changes. The Open Issues Register, the Audit
+    Findings Register and the index are untouched.
+
+7. REQUEST
+Please return PASS or NOT PASS on this exact diff (SHA-256 31400a5e7cde...), with FH-38 reviewed on its own.
+After a PASS, Claude asks Rama for his one explicit approval on a card, then stages, re-checks (staged diff = this
+SHA-256), commits and pushes, and sends you the post-push report for PUSH VERIFIED. No helper starts before that.
+Proposed commit message (then a blank line and the Co-Authored-By line only; no session link):
+  A11 opened: Topic Completion Register (IN PROGRESS) and D-52
+
+  Topic Completion Register: the A11 entry (IN PROGRESS, the STUDY stage),
+  opened on ChatGPT's A11 investigation direction of 11-Dec-2026 after A10
+  closed. Decision Register: D-52, Rama's decisions of 11-Dec-2026 on the
+  protective and exit code in A10's files, the inherited items, the records
+  that name A11, the A11 working method and the helpers' model and effort.
+  Rama's one approval of this commit after ChatGPT's review of the exact
+  diff. No other file changed.

@@ -1,0 +1,100 @@
+A11 ROUND 9 (ASSEMBLER, RUN 15): COMPLETION REPORT FOR CHATGPT
+Prepared by Claude, 12-Dec-2026, 02:46 IST (IST checked against the GitHub server Date header)
+Responds to: A11_ROUND9_CHATGPT_READINESS_PASS_2026-12-12.txt (P-8 accepted) and Rama's GO of 01:15 IST.
+Status: working report (D-17). Nothing is committed; algocore_system main stays 1c164c94. The assembled STUDY and
+evidence files are DRAFTS for the Round 10 assembly check and Claude's independent final check; not approved.
+
+======================================================================================================================
+1. THE RUN
+======================================================================================================================
+- GO: Rama, in words, 01:15 IST: "Proceed with Opus 5.5 xhigh or extra" after your readiness PASS. Run 15 therefore
+  ran at Opus 5.5 xhigh, a separate Rama-authorised variation from D-52 D5 (default max, which you recommended);
+  D-52 is unchanged. It joins the Round 4 to 8 variations for the Decision Register entry at the STUDY commit.
+- One fresh helper, launch prompt R9_PROMPT_ASSEMBLY_REV1 (9b73604b) given verbatim. Ran 01:17 to 02:44 IST, 12-Dec.
+- Outputs in /home/user/a11_fieldwork/ASSEMBLY/ (SHA-256 at the final save, re-computed by Claude: all equal):
+  A11_STUDY_2026-12-12.md 17c8b7b2 (1,018 lines, 20 sections); evidence/ EV-P1 b8c11031, EV-P2 167415d6, EV-P3
+  5df2f4a5, EV-P4 405a56df, EV-P5 3762db7b, EV-P6 c9097f27, EV-P7 876800a9, A11_SOURCE_FILE_INVENTORY 5652332d,
+  A11_PRIOR_TOPIC_HANDOFFS 42ef74a9; A11_ASSEMBLY_LOG.md 334c5c18 (correction ledger, BC table, notes, self-check,
+  counts, deviations).
+
+======================================================================================================================
+2. CLAUDE'S RETURN CHECKS (all passed)
+======================================================================================================================
+- Start log: 26 pinned inputs and both heads, 28 MATCH, 0 DIFFER.
+- Tree: against Claude's pre-run snapshot (108 files), nothing outside ASSEMBLY/ changed (diff empty); 151 new files,
+  all in ASSEMBLY/. /tmp: no new file (only the environment's own logs changed). tools/.backup.lock touched by the
+  backup script, as in every round.
+- Saves: 22 backups, 01:18 to 02:44 IST; largest gap 9 minutes; every progress-log line carries date and IST.
+  Remote wip/a11-fieldwork = local = 56a54951 (git ls-remote); main 1c164c94. Scan of ASSEMBLY/: 151 files, 0
+  findings.
+- Spot checks by Claude's own script: BC-01 (P3-S033) and BC-02 (P4-S145) equal the binding record's texts
+  (whitespace-normalised, [[ ]] removed): both TRUE. Status line present once in all ten files. STUDY 19.1 holds
+  exactly P7-S129, P7-S130, P7-S132; 19.2 P7-S131; 19.3 P7-S119 to P7-S128. P7-S095 row 7 reads "(d) fails" with the
+  P-2 Resolution line; P7-S133 keeps the writer's open-point text with a Resolution line giving "(d) fails".
+
+======================================================================================================================
+3. WHAT THE ASSEMBLER REPORTS
+======================================================================================================================
+| File | Draft carried | As written | Corrected | Added at check | Not adopted | Total |
+|---|---|---|---|---|---|---|
+| EV-P1 | 164 | 133 | 31 | 4 | 0 | 168 |
+| EV-P2 | 210 | 193 | 17 | 4 | 1 (P2-M03, paper) | 214 |
+| EV-P3 | 118 | 106 | 12 (incl. BC-01) | 5 | 0 | 123 |
+| EV-P4 | 193 | 181 | 12 (incl. BC-02) | 3 | 0 | 196 |
+| EV-P5 | 123 | 103 | 20 | 5 | 0 | 128 |
+| EV-P6 | 143 | 130 | 13 | 3 | 0 | 146 |
+| EV-P7 | 133 | 82 | 51 (39 at check, 12 at E4 only) | 2 | 0 | 135 |
+| Sum | 1,084 | 928 | 156 | 26 | 1 | 1,110 |
+- Correction ledger 205 rows: 205 DONE, 0 CONFLICT. Self-check 38 PASS, 0 FAIL.
+- Inventory: 9 A11 paths (4,886 lines) + 98 other legacy files; matrix A 140/140 functions; matrix B 38/38 FH rows.
+- Handoffs: 100 L1, 9 L2, 54 M1, 6 M2, 25 L4 entries, each once; nothing reclassified.
+- STUDY: 34 questions mapped (section 1.8); UNKNOWN items A11-U-01 to U-18 (section 17); 197 AUDIT points under the
+  parts' own IDs (section 18); no KNOWN DEFECT label; no ISSUE or MATCH.
+
+======================================================================================================================
+4. DEVIATIONS (recorded by the assembler; Claude's view)
+======================================================================================================================
+- D-1: six stray interpreter calls that ran no code and wrote nothing (one `python3 -` without -I -B, empty input,
+  ~01:52 IST; four `python3 -I -B -` with empty input; one call to a non-existent path). Minor; no effect.
+- D-2: two save batches above 25 correction-ledger rows (28 rows, 01:35-01:40; 27 rows, 01:45-01:52 IST); no
+  15-minute gap. Minor, as in Round 4.
+- D-3: `ls` of P1/, P7/ and /tmp printed names of files outside the read list; none opened. Minor.
+- No loss of work; no change to any repository.
+
+======================================================================================================================
+5. THE ASSEMBLER'S 29 NOTES FOR CLAUDE (log section 3; STUDY 1.5)
+======================================================================================================================
+Under plan E4 and the A10 precedent (STUDY 1.5, "resolved at Claude's independent check"), Claude resolves them at
+the independent final check after Round 10, by the code and the records, and reports each. Claude's first reading:
+- Placement of adopted MISSED items by subject (N-01, N-10, N-14, N-17) and small line-range differences between a
+  record and a check (N-02, N-04, N-08, N-11, N-15, N-18); no conflict of substance reported.
+- Others (N-05, N-06, N-12, N-16, N-19 to N-22, N-28, N-29): wording applied literally, record-only detail carried
+  in Check or Resolution lines, and confirmations (P-4's label, P-8 applied, OPEN FOR RAMA only in quoted draft
+  wording, no write outside ASSEMBLY/); none changes a fact.
+- Three gaps in Claude's own E4 records that the assembler rightly did not fill:
+  N-09: P5-S119 (l) still lists scripts/backfill_closure_source_w8.py under A19; H5-4 corrected only P5-S091 (the
+  index gives it to A12).
+  N-13: P6-S142 keeps the label OPEN QUESTION and "Which topic holds them?" after H5-1 changed its pointers; H5-1 and
+  P-6 answer that question.
+  N-07: P4-S192 (P4's own SQ-2) rests on ledger Revision 2's FH-04 marking, which Revision 3 changed.
+  Claude will resolve these at the final check, with the same treatment as P-6 / P-8 where the record supports it,
+  and list them for your review. Other parts' own scope-question statements (P2, P3, P4, P5) are carried with their
+  checks' verdicts; their consolidated treatment is in STUDY section 19 (P7).
+- N-03 (P3-M02 carried beside P3-S032, which the Round 4 record calls "merged"): both kept, each pointing to the
+  other; Claude will confirm.
+- N-23: the literal test for "approved" cannot pass because the brief itself requires "the approved A01 to A10
+  records" and carried text quotes "the approved index"; nothing says the STUDY or an evidence file is approved.
+- N-24 to N-27: the STUDY's own numbering and summaries (A11-U-nn, sections 2, 15, 16, 1.7, 1.8) are the assembler's
+  and are what the assembly check and Claude's final check examine most closely.
+
+======================================================================================================================
+6. NEXT
+======================================================================================================================
+- Round 10 readiness (the assembly checker's brief and exact prompt, pinned to the hashes above) follows as a
+  separate package for your review. Plan E3: the assembly checker verifies the assembly against the checked parts,
+  the records and, by sample, the code, and verifies both tables for completeness.
+- Effort for Round 10: a run started on 12-Dec defaults to Opus 5.5 max under D-52; Rama chooses at the GO.
+- Files for this review: this report, A11_STUDY_2026-12-12.md and A11_ASSEMBLY_LOG.md (all three sent). The nine
+  evidence files are in the project files (a11/round9/assembly/) and can be sent on request.
+
+END

@@ -113,7 +113,190 @@ STATUS: DONE
   configuration matched the committed one is UNKNOWN / NOT ESTABLISHED.
 
 ## 2. The slippage recorder
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 2.1 Subscriptions and dispatch
+- P6-S015 [FACT] `EventBus.publish` first submits each asynchronous subscriber of the event's type to that subscriber's
+  executor, `executor.submit(_run_async_handler, handler, event)` (core/events.py L317-319), and only then calls the
+  synchronous subscribers in a loop that collects their exceptions and raises `EventDispatchError` after all ran
+  (L321-345). `_run_async_handler` calls the handler and, on any `Exception`, logs ERROR "Async subscriber %s failed for
+  event %s(id=%s): %r" without re-raising (L354-365). The recorder's two handlers therefore run on two single-worker
+  executors of their own, never on the publisher's thread, and no exception of theirs reaches a publisher (lead:
+  P1-S157 as checked; P4-S076, P4-S114).
+- P6-S016 [INTERPRETATION] Python's `ThreadPoolExecutor` names its worker `<prefix>_<n>`, so the recorder's work runs on
+  threads named like "ev_OrderFilled_0" and "ev_PositionClosed_0" (prefix from core/events.py L293). Within one event
+  type the single worker handles events in submission order (`max_workers=1`, L292); between the two types nothing
+  orders them, so a trade's exit-leg `OrderFilled` record and its `PositionClosed` roll-up can be written in either order.
+  Neither handler reads what the other writes (P6-S017 to P6-S030), so the order changes no written figure. The
+  executor's queue has no bound in the code (core/events.py L291-294); a slow handler (a rate-limiter wait, P6-S026, or
+  a locked database, section 9) delays later records of the same type without affecting the publisher.
+
+### 2.2 The OrderFilled path: event fields, enrichment reads, the row written
+- P6-S017 [FACT] `_on_order_filled(ev)` (SR L117-152) wraps its whole body in `try:` (L118) with `except Exception as
+  exc:` logging WARNING "slippage_recorder: order-filled record failed: %s" (L151-152). Event fields read:
+  `internal_order_id`, `order_id` (L119), `broker_order_id`, `order_id`, `trade_id` (L121-122), `expected_price` (L123),
+  `avg_fill_price` (L124), `side` (L125, L135), `signal_id` (L130), `symbol` (L131, L150), `slippage_pct` (L139),
+  `filled_qty` (L141-142), `filled_at` (L145). `source_module`, `fill_price` and `ts` are not read.
+- P6-S018 [FACT] The one Live publisher of `OrderFilled` (section 4), the order monitor's `_handle_complete`, sets
+  `source_module`, `internal_order_id`, `broker_order_id`, `symbol`, `side`, `filled_qty`, `avg_fill_price`,
+  `expected_price`, `slippage_pct` and `filled_at` (broker/order_monitor.py L999-1012) and leaves the legacy fields
+  `order_id`, `trade_id`, `signal_id` and `fill_price` at their defaults "" and 0.0 (core/events.py L103-107). So, on
+  that route, `order_id = ev.internal_order_id or ev.order_id or None` (SR L119) is the internal `ord_<hex>` id
+  (core/events.py L94 comment), the enrichment key `ev.broker_order_id or ev.order_id` (L122) is the broker order id, and
+  `ev.trade_id` and `ev.signal_id` are empty.
+- P6-S019 [FACT] `_enrich_order(broker_order_id, trade_id)` (SR L247-286) sets `trade_id = trade_id or None` (L263) and,
+  inside one `try:` (L264), (1) when `broker_order_id` is truthy, reads `self._store.fetch_one("SELECT leg, order_type,
+  qty_requested, placed_at, trade_id FROM orders WHERE order_id=?", (str(broker_order_id),))` (L265-268) and on a row
+  takes `leg`, `order_type`, `qty_requested`, `placed_at` and, only if the event gave none, the row's `trade_id`
+  (L269-273); (2) when a trade id is then known, reads `fetch_one("SELECT signal_id, strategy, tolerance_fraction_used,
+  tolerance_source FROM trades WHERE trade_id=?", (trade_id,))` (L274-277) and takes the four values (L278-282). `except
+  Exception: pass` (L283-284) swallows any failure without a log, and the method returns the nine values (L285-286).
+  `fetch_one` is a plain `SELECT` on the calling thread's own connection (core/state_store.py L564-574, L215-225).
+  `orders.order_id` is the broker-assigned primary key (core/schema.sql, `orders` table, `order_id TEXT PRIMARY KEY --
+  broker-assigned ID`).
+- P6-S020 [INTERPRETATION] The docstring says "all None on any miss — never raises" (SR L250); the code keeps the values
+  already read when the second read fails (the assignments at L270-273 happen before the trades read), so a failure of
+  the trades read leaves `leg`, `order_type`, `qty_requested` and `placed_at` filled and the strategy and tolerance fields
+  `None`. A miss of the orders row (no row for that broker id) leaves `leg` `None`, and, with the monitor's empty
+  `ev.trade_id` (P6-S018), the trade id `None` too, so the trades read does not run.
+- P6-S021 [FACT] For OP's own placements the `orders` row is committed before the order is handed to the monitor, so it
+  exists before any `OrderFilled` for it: `_persist_entry_orders` (OP L1525) precedes `track` (OP L1609, L1640, L1665),
+  and `insert_orders_atomic` precedes `track` at OP L2600/L2643, L2769/L2795, L3025/L3059, L3253/L3287, L3691/L3717 and
+  `insert_order` at OP L3965/L3986 (OP is A10's file; these are pointers). Other code also hands exit orders to the
+  monitor (orders/eod_squareoff.py L1314, L1562, L1673; orders/structure_exit_manager.py L464); whether an `orders` row
+  exists for each of those at enrichment time is not traced here (P4 and A12; P7).
+- P6-S022 [FACT] The row passed to `self._store.insert_order_execution_log(row)` (SR L149) has 20 keys (L127-148):
+  `order_id` (event internal id, P6-S018); `parent_trade_id` (event trade id, else the orders row's); `signal_id`
+  (`ev.signal_id or` the trades row's); `symbol` (`ev.symbol`); `strategy_name` (trades); `leg` (orders row's, else
+  the literal "UNKNOWN", L33, L133); `order_type` (orders); `side` (`ev.side or None`); `intended_price`
+  (`ev.expected_price or None`); `actual_price` (`ev.avg_fill_price or None`); `slippage_rs` (P6-S023); `slippage_pct`
+  (`round(ev.slippage_pct, 4) if ev.slippage_pct else None`, L139); `qty` (orders `qty_requested`); `filled_qty`
+  (`ev.filled_qty or None`); `is_partial` (`1 if (qty_req and ev.filled_qty and ev.filled_qty < qty_req) else 0`,
+  L142); `status` (the literal "COMPLETE", L143); `order_timestamp` (orders `placed_at`); `fill_timestamp`
+  (`ev.filled_at or None`); `tolerance_fraction_used` and `tolerance_source` (trades). The table's other columns get
+  their DDL defaults: `retry_count` 0, `exchange_timestamp` NULL, `created_at` CURRENT_TIMESTAMP (core/schema.sql,
+  TABLE 31). The return value of the insert is not read (L149).
+- P6-S023 [FACT] `slip_rs = adverse_entry_slip(ev.side, intended, actual) if (intended and actual) else None`
+  (SR L125-126), stored as `round(slip_rs, 4)` (L138). `adverse_entry_slip` returns `actual - intended` when
+  `_is_long(side)` and `intended - actual` otherwise (L44-47), and `_is_long` is true for "LONG" or "BUY", case-folded,
+  with `None` read as "" (L40-41). The monitor's `side` is the order's "BUY" or "SELL" (core/events.py L97), so for every
+  leg, entry or exit, a positive `slippage_rs` means a worse fill for that order's own side (a BUY filled higher, a SELL
+  filled lower), which matches the sign of the monitor's `slippage_pct` (broker/order_monitor.py L136-148) and the DDL
+  comment "adverse = positive (paid worse)" (core/schema.sql, TABLE 31).
+- P6-S024 [INTERPRETATION] Two figures lose information on the way: `ev.slippage_pct` of exactly 0.0 is stored as NULL
+  (the test at SR L139 is truthiness), so a zero-slippage fill and a missing figure look the same in the table; and an
+  `expected_price` or `avg_fill_price` of 0.0 makes `intended_price` or `actual_price` NULL (L123-124) and
+  `slippage_rs` NULL (L125-126). `fill_timestamp` is the monitor's `now_ist()` at the poll that saw COMPLETE
+  (broker/order_monitor.py L997, L1010), not an exchange time; `order_id` holds the internal id while `orders` is keyed
+  by the broker id (P6-S018, P6-S019).
+
+### 2.3 The quote read and the market-context row
+- P6-S025 [FACT] After the execution-log insert, `_on_order_filled` calls `self._record_context(trade_id, order_id,
+  ev.symbol, leg, actual)` (SR L150): the enriched trade id, the internal order id, the symbol, the enriched `leg`
+  (NOT the "UNKNOWN" substitute; `None` when enrichment missed) and the fill price as `ltp`. `_record_context`
+  (L154-182) sets the seven context values to `None` (L156) and, inside `try:` (L157), when the adapter is not `None` and
+  has `get_quote_raw` (L158), calls `self._adapter.get_quote_raw([f"NSE:{symbol}"])` and takes `.get(f"NSE:{symbol}")`
+  of the result or of `{}` (L159). The exchange prefix is the literal "NSE". From a truthy quote it reads `depth.buy[0]`
+  `price` and `quantity` as bid and bid quantity, `depth.sell[0]` as ask and ask quantity (L161-166), `volume` or
+  else `volume_traded` (L167), computes `spread_rs = ask - bid` and `spread_pct = spread_rs / bid * 100.0` only when
+  bid and ask are truthy and `bid > 0` (L168-170), and replaces `ltp` with the quote's `last_price` only when `ltp` is
+  `None` (L171-172). `except Exception: pass` (L173-174) swallows every failure of the quote block without a log.
+- P6-S026 [FACT] A04's contract relied on (call site only): in Live, `get_quote_raw` takes a token from the rate
+  limiter's "quote" bucket outside its try (broker/zerodha_adapter.py L1818, `_CATEGORY_MAP["get_quote"]` = "quote",
+  L262), calls `self._kite.quote(*instrument_keys)` (L1820), raises the translated exception on failure (L1821-1824),
+  resets the quote bucket's 429 attempts on success (L1825) and returns the raw dict or `{}` (L1826); in paper mode it
+  returns `{}` (L1816-1817). The limiter's `acquire` raises `BrokerRateLimitError` (a `BrokerError`) on capacity or
+  timeout and `RateLimitAbortedError` (a `TradingSystemError`) once shutdown is set (broker/rate_limiter.py L177-246;
+  core/exceptions.py L243, L284); both subclass `Exception` (core/exceptions.py L30, L158), so the recorder's
+  `except Exception` (SR L173) catches them, as it catches the translated broker errors.
+- P6-S027 [FACT] The market-context insert is outside the quote try: `self._store.insert_market_execution_context({...})`
+  (SR L175-182) always runs once `_record_context` is reached, with `trade_id` (`or None`), `order_id`, `symbol`, `leg`,
+  `captured_at` (`now_ist().isoformat()` at the time of the insert, L177), `ltp`, `bid_price`, `ask_price`, `spread_rs`
+  and `spread_pct` (each rounded to 4 places when not `None`), `bid_qty`, `ask_qty` and `volume_traded`; the table's
+  `recent_range_pct` is never supplied (core/state_store.py L2548-2552 lists it; SR L175-182 omits it). The return value
+  is not read. A failed or rate-limited quote read therefore still writes a row, with NULL bid, ask, spread and volume
+  and with `ltp` equal to the fill price.
+- P6-S028 [INTERPRETATION] The column named `ltp` holds the order's average fill price whenever the event carried one
+  (SR L124, L150, L171), not a market last price; `captured_at` is the time the recorder's worker reached the insert,
+  after any wait for a rate-limiter token, not the fill time.
+
+### 2.4 The PositionClosed roll-up
+- P6-S029 [FACT] `_on_position_closed(ev)` (SR L185-192), inside `try:` (L186): `t = self._fetch_trade(ev.trade_id)`
+  (L187); `if not t: return` with no log (L188-189); otherwise
+  `self._store.insert_trade_slippage_log(self.build_trade_slippage_row(t, self._bands))` (L190), whose return value is
+  not read; `except Exception as exc:` logs WARNING "slippage_recorder: position-closed roll-up failed: %s"
+  (L191-192). The only event field read is `trade_id`; `exit_price`, `realized_pnl`, `symbol` and `signal_id` of the
+  event are not read.
+- P6-S030 [FACT] `_fetch_trade(trade_id)` (SR L288-299) returns `None` for an empty id (L289-290); otherwise it reads
+  `fetch_one("SELECT trade_id, symbol, strategy, direction, qty_filled, created_at, entry_target_price,
+  entry_actual_price, sl_initial, tgt_initial, exit_price, exit_reason, net_pnl FROM trades WHERE trade_id=?",
+  (trade_id,))` and returns `dict(r)` or `None` (L291-297); `except Exception: return None` (L298-299). A failed trades
+  read and a missing trade row therefore both end the roll-up silently (P6-S029).
+- P6-S031 [FACT] `build_trade_slippage_row(t, bands)` (SR L194-244) is a static method that reads only the trades-row
+  dict and the bands (and `now_ist()` for one fallback). From the row: `side = direction or ""` (L197); `e_sig =
+  entry_target_price`, `e_fill = entry_actual_price` (L198); `sl0 = sl_initial`, `tgt0 = tgt_initial` (L199); `exit_px =
+  exit_price`, `exit_reason = exit_reason or ""` (L200); `net = net_pnl` (L201). It returns a dict of 25 keys (L223-244),
+  all in the store's `_TSL_COLS` whitelist (core/state_store.py L2539-2547): `trade_id`; `trade_date` = the first 10
+  characters of `created_at`, else today's IST date (L225); `symbol`; `strategy_name` = `strategy or "?"`; `side` =
+  `side or "?"`; `qty` = `qty_filled`; `price_band` = `get_price_band(e_sig, bands)` when `e_sig` is truthy (L228); the
+  entry, stop and target prices, fills, slippages and percentages; `planned_sl_distance`, `planned_rr`, `actual_rr`,
+  `rr_damage_pct`; `trade_result`; and `exit_reason or None` (L243).
+
+### 2.5 The arithmetic (sign conventions, price band, reward-to-risk damage)
+- P6-S032 [FACT] Entry: `entry_slip = adverse_entry_slip(side, e_sig, e_fill)` when both are truthy (SR L203); with
+  `side` the trade's "LONG" or "SHORT", this is `e_fill - e_sig` for LONG and `e_sig - e_fill` for SHORT (L44-47).
+  `planned_dist = abs(e_sig - sl0)` when both are truthy (L204).
+- P6-S033 [FACT] Exit: `sl_fill = exit_px` only when `exit_reason == "SL_HIT"` and `tgt_fill = exit_px` only when
+  `exit_reason == "TGT_HIT"` (SR L205-206). `sl_slip = adverse_sl_slip(side, sl0, sl_fill)` = `sl0 - fill` for LONG and
+  `fill - sl0` for SHORT (L50-54, L207), positive when the stop filled worse than `sl_initial`; `tgt_slip =
+  favorable_tgt_slip(side, tgt0, tgt_fill)` = `fill - tgt0` for LONG and `tgt0 - fill` for SHORT (L57-61, L208),
+  positive when the target filled better than `tgt_initial`. For every other `exit_reason` (for example "EOD_SQUAREOFF"
+  from OP's exit-fill handler, OP L415-419; "MANUAL" from the reconciler's manual-close setter,
+  core/state_store.py L1813-1815; "GTT_EXIT" from the GTT close, orders/cnc_gtt_monitor.py L506-528,
+  core/state_store.py L2423-2435) the stop and target fill and slippage fields are NULL.
+- P6-S034 [FACT] Ratios: `planned_rr = abs(tgt0 - e_sig) / planned_dist` (SR L210-211); `actual_rr = move / risk` with
+  `risk = abs(e_fill - sl0)` and `move = exit_px - e_fill` (LONG) or `e_fill - exit_px` (SHORT), only when `e_fill`,
+  `sl0` and `exit_px` are truthy and `risk` is non-zero (L212-217). `trade_result` is "WIN" for `net > 0`, "LOSS" for
+  `net < 0`, "BREAKEVEN" for 0, and `None` when `net_pnl` is NULL (L218). `_pct(rs, base)` = `round(rs / base * 100.0,
+  4)` when `rs` is not `None` and `base` is truthy (L220-221), applied as entry slippage over `e_sig`, stop slippage over
+  `sl0` and target slippage over `tgt0` (L231, L234, L237).
+- P6-S035 [FACT] `calc_rr_damage_pct(entry_slip, sl_slip, tgt_slip, planned_dist)` (SR L64-73) returns `None` when the
+  distance is falsy and otherwise `((entry or 0) + (sl or 0) - (tgt or 0)) / planned_dist * 100.0`; the roll-up rounds it
+  to 4 places (L241-242). A positive value is the share of the planned stop distance lost to execution; a favourable
+  target fill reduces it. This is the recorder's own formula, not one of A09's (A09's `calc_sl_price` and
+  `calc_tgt_price` are not called in SR; grep of SR: no `price_math` import, SR L20-25).
+- P6-S036 [FACT] `get_price_band(price, bands)` (SR L76-92) returns `None` when `bands` is empty or `price` is `None`
+  (L79-80); otherwise, in list order, a label ending in "+" matches `price >= float(label[:-1])` (L83-85) and any other
+  label is split once on "-" into `lo` and `hi` and matches `float(lo) <= price < float(hi)` (L87-89); a label that
+  raises `ValueError` or `AttributeError` is skipped (L90-91); no match returns `None` (L92). With the committed six
+  labels (SYS L712-718): a price below 0 gives `None`; 0 to below 100 "0-100"; 100 to below 200 "100-200"; 200 to below
+  300 "200-300"; 300 to below 500 "300-500"; 500 to below 1000 "500-1000"; 1000 and above "1000+"; a NaN price matches
+  nothing (every comparison with NaN is false; INTERPRETATION, Python semantics). The first matching label wins, so
+  overlapping labels resolve by list order.
+- P6-S037 [INTERPRETATION] The roll-up's stop and target references are the trade's initial values: no runtime code
+  rewrites `trades.sl_initial` or `trades.tgt_initial` after `create_trade` inserts them (git grep of both names in
+  non-test runtime code: writes only in the INSERT, orders/order_manager.py L214-218, from OP L1004-1005). A stop moved
+  later (breakeven, smart-target or structure trail; P3, P4) or a target recomputed from the actual fill (the fill-time
+  `calc_tgt_price` calls, FH-36, cited only; the retry path's comment "Recompute the TGT the way the original placement
+  did (preserve R:R from the actual fill)", OP L2711-2724, P2's) is not what `sl_slippage_*` and `tgt_slippage_*` compare
+  with; the resting leg's own price is in `orders.price` or `orders.trigger_price`, which the roll-up does not read.
+
+### 2.6 The substituted-fill case (L1-048, P6 side)
+- P6-S038 [FACT] On COMPLETE the monitor publishes `filled_qty = filled_qty if filled_qty > 0 else entry.qty` and
+  `avg_fill_price = avg_price if avg_price > 0 else entry.expected_price` (broker/order_monitor.py L989-990,
+  L1006-1007), with a missing broker average read as 0.0 (L765) and `slippage_pct` computed from the substituted price
+  (L996, L136-148). `OrderFilled` has no field that marks a substitution (core/events.py L93-107).
+  (The monitor's `final_qty`/`final_price` are passed at L1006-1007; `expected_price` unchanged at L1008.) For an order tracked
+  with no price the monitor's `expected_price` is the LTP fetched at track time, or 0.0 when that fetch fails
+  (broker/order_monitor.py L284-285, L318-338).
+- P6-S039 [INTERPRETATION] (L1-048, P6 side) The recorder receives the substituted figures and cannot tell them: when the
+  broker price was 0, `actual_price` equals `intended_price`, `slippage_rs` is 0.0 and `slippage_pct` NULL (P6-S024);
+  when the expected price was also 0.0, both prices and `slippage_rs` are NULL; when the broker quantity was 0,
+  `filled_qty` is the tracked quantity and `is_partial` is 0 unless that quantity is below `orders.qty_requested`. The
+  recorder reads no broker status, quantity or price of its own besides the optional quote (P6-S025). The roll-up
+  inherits the same figures through the trades row: OP passes the event's `avg_fill_price` and `filled_qty` to
+  `record_entry_fill` (OP L2139-2144; orders/order_manager.py L412-420 writes `entry_actual_price`, `entry_time`,
+  `qty_filled`) and the exit event's `avg_fill_price` to `close_trade` as `exit_price` (OP L2340, L2370-2378; P4-S096).
 
 ## 3. The shadow tracker
 STATUS: IN PROGRESS

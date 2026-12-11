@@ -482,11 +482,11 @@ STATUS: DONE
   `_recreate(r, held, old_status="EXPIRED", why="GTT missing; holding intact")` (CGM L531-534); out of hours,
   `_queue_preopen(r, held)`, a WARNING alert "GTT missing pre-open — <symbol>" and `return f"queued_preopen:{symbol}"`
   (CGM L535-539) (section 6).
-- P5-S058 FACT (fall-through): any other case returns `f"noop:{symbol}"` (CGM L541) with no action. INTERPRETATION:
-  after rungs 1 to 5 this is reached only when `held < 0` and the GTT is not triggered (with `held < 0`, rungs 2 to 5
-  all fail: `held` cannot equal a stored positive qty... unless the row's qty is itself negative or zero, which
-  place_for_fill does not prevent (CG L127; section 10)); `held` can be negative only through a negative holdings row
-  (P5-S049).
+- P5-S058 FACT (fall-through): any other case returns `f"noop:{symbol}"` (CGM L541) with no action. INTERPRETATION
+  (from the five conditions): it is reached only when the GTT is not triggered, `held < 0` and `held != row_qty`
+  (a positive `held` is taken by rung 2, 3 or 5, a zero `held` by rung 4); `held` can be negative only through a
+  negative holdings row (P5-S049). A row whose stored qty is zero or negative is not prevented by place_for_fill
+  (CG L127 applies `int(qty)` only; section 10).
 - P5-S059 FACT (the broker statuses the code names, and the others): `_handle_row` names only "triggered" and "active"
   (CGM L500-501); `adopt_orphan_gtts` and the orphan sweep name only "active" (CGM L185, L326). Every other value the
   broker may send (for example "cancelled", "expired", "rejected", "deleted" or "disabled"; A04's paper record lists
@@ -494,8 +494,9 @@ STATUS: DONE
   a non-dict entry and a GTT absent from the list are all treated alike, as "neither active nor triggered": rung 3,
   4 or 5 then decides on `held` alone. Consequences in the code: a broker-cancelled or broker-rejected GTT with the
   holding intact is recreated in hours and its old row marked "EXPIRED" (CGM L531-534, L631); with nothing held the
-  trade is finalised as "GTT_EXIT" (CGM L527-528). The gtt_state statuses that A11 code writes are TRIGGERED, EXPIRED
-  and CLEANED (CGM L555, L605, L621, L631-L633, L687) and ACTIVE by insert (CG L210-221; CGM L234-240); `git grep` of
+  trade is finalised as "GTT_EXIT" (CGM L527-528). The gtt_state statuses that A11 code writes are CLEANED (CGM L555, L605),
+  EXPIRED and TRIGGERED (CGM L631, with `old_status` "EXPIRED" from CGM L533 and L687, "TRIGGERED" from CGM L621) and
+  ACTIVE by insert (CG L210-221; CGM L234-240); `git grep` of
   `set_gtt_state_status` in non-test files finds no production write of CANCELLED or REJECTED (the only CANCELLED write
   is A19's script, scripts/t2_cnc_gtt_realtest.py L345). (L1-016, R-27, section 12)
 - P5-S060 INTERPRETATION (empty answers through the ladder): because an empty `get_gtts`, `get_holdings` or

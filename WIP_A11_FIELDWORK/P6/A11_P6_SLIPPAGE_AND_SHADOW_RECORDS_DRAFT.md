@@ -786,7 +786,82 @@ STATUS: DONE
   stop or target fill (P6-S033) and start no simulated inning (P6-S043, P6-S047).
 
 ## 8. Configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 8.1 How the keys reach the two components
+- P6-S105 [FACT] Neither SR nor ST reads a configuration file, an environment variable or the config object itself
+  (grep of both files for `environ`, `getenv`, `yaml`, `config`, `open(`: only ST docstring L109 and the
+  `is_market_open` calls L405, L608 match). Every key reaches them as a constructor argument from main.py (P6-S003,
+  P6-S008). The source is `config/system_config.yaml`, loaded by `load_all` with `yaml.safe_load` and validated against
+  `SystemConfig` (core/config_loader.py L2441-2442, L2457-2516; "No env-var interpolation, no includes", L20).
+  `SystemConfig` has `extra="forbid"` (L1987-1988).
+
+### 8.2 The keys, one row each (reader file:line; code default or fallback; committed value; production value)
+- P6-S106 [FACT] `shadow_tracker.enabled`: read at main.py L2956 (through `sh_cfg = app_config.system.shadow_tracker`,
+  L2945) into ST `enabled` (stored L147). Model: `ShadowTrackerConfig.enabled: bool`, required, no default
+  (core/config_loader.py L1139-1143, `extra="forbid"` L1140); the section itself is required
+  (`shadow_tracker: ShadowTrackerConfig` with no default, L2011). Code default: ST `enabled: bool = True` (ST L131),
+  used only by a caller that omits the argument; main.py L2946-2958, the only non-test construction (P6-S066), passes
+  it. Used at ST L213, L228, L273, L426 (P6-S013); not in the constructor's EOD-log read or subscriptions (P6-S004,
+  P6-S005). Committed: `false` (SYS L504). Production: UNKNOWN / NOT ESTABLISHED.
+- P6-S107 [FACT] `shadow_tracker.max_innings`: read at main.py L2954 into ST `max_innings` (stored L145). Model:
+  `max_innings: int`, required (core/config_loader.py L1142), validated `1 <= v <= 5` else `ValueError("max_innings must
+  be between 1 and 5 inclusive")` (L1145-1150). Code default: ST `max_innings: int = 3` (ST L129; docstring "int 1–5
+  (default 3)", L114), not used on the committed wiring. Used at ST L403 (inning 1 cascades only when `1 <
+  self._max_innings`) and L606 (a closed inning cascades only when `inning.inning_number < self._max_innings`).
+  Committed: `3` (SYS L505, comment "total innings (1 real + up to 2 simulated)"). Production: UNKNOWN / NOT
+  ESTABLISHED.
+- P6-S108 [FACT] `shadow_tracker.alert_per_inning`: read at main.py L2955 into ST `alert_per_inning` (stored L146).
+  Model: `alert_per_inning: bool`, required (core/config_loader.py L1143). Code default: ST `True` (L130), not used on
+  the committed wiring. Used at ST L397 and L600 (an alert per inning close, P6-S069). Committed: `true` (SYS L506).
+  Production: UNKNOWN / NOT ESTABLISHED.
+- P6-S109 [FACT] `slippage_bands` (top-level system key): read at main.py L3097 into SR `price_bands` (stored as
+  `list(price_bands or [])`, SR L104, L109), and at main.py L3077 into OP `slippage_bands` (OP L588, L680; A10's reader,
+  used at OP L989, P6-S084). Model: `slippage_bands: list[str]` with `default_factory` returning the same six labels as
+  the committed file (core/config_loader.py L2027-2029); no validator on the labels' form (grep of the loader:
+  `slippage_bands` at L2027 only). Code fallback: SR `price_bands=None` gives `[]` (SR L104, L109), and with `[]`
+  `get_price_band` returns `None` (SR L79-80), so the roll-up's `price_band` would be NULL; on the committed wiring the
+  argument is passed. Used in SR only at L190 (passed to `build_trade_slippage_row`) and L228 (`get_price_band(e_sig,
+  bands)`). Committed: "0-100", "100-200", "200-300", "300-500", "500-1000", "1000+" (SYS L712-718). Production:
+  UNKNOWN / NOT ESTABLISHED.
+- P6-S110 [FACT] Non-key inputs that act as settings, for completeness: the run mode label (`mode=mode_label`, main.py
+  L2957, from the command line, main.py L2645; ST default "LIVE", L132; used only in the alert title, L730); the
+  `strategies` dict (never passed, P6-S066); and the recorder's `adapter` (main.py L3098, P6-S008). Literal values that no
+  key controls: the "NSE:" quote prefix (P6-S025), the 4-place rounding (P6-S034, P6-S035), the stop and target fallback
+  percentages 0.01 and 0.02 (ST L671-676, P6-S065) and the EOD fallback to the entry price (P6-S061).
+
+### 8.3 Settings these modules do not read (L1-056, A11 side)
+- P6-S111 [FACT] SR and ST read no `entry_gate` or `slippage_control` key (grep of both files for `slippage_control`,
+  `entry_gate`, `slippage_bands`: SR L109 `price_bands` only; ST none). The entry-slippage settings (`entry_gate.
+  slippage_buffer`, `max_entry_slippage_pct`, `slippage_control` with its `overrides`, main.py L3074-3076; SYS L648-708)
+  go to OP (A10's); the cost-model file `slippage_model.yaml` (`SlippageConfig`, core/config_loader.py L2445) goes to
+  `SlippageEngine` (main.py L2515) and is not passed to SR or ST. The recorder has no `enabled` key of its own: it is
+  constructed whenever the try at main.py L3093-3101 succeeds (P6-S013).
+- P6-S112 [INTERPRETATION] (L1-056, A11 side) The execution-slippage recorder's own settings and tables are therefore one
+  key, `slippage_bands` (P6-S109), and three tables, `order_execution_log`, `market_execution_context` and
+  `trade_slippage_log`, which it writes and no trading code reads (P6-S087, P6-S088). It is a raw-data layer separate
+  from the entry-slippage control that OP applies; the one shared input is the band list, which OP also reads (main.py
+  L3077) and uses through the same `get_price_band` function (OP L247, L989). The cross-check of an override key against
+  the band labels (SYS L695 "Price-band keys MUST match a label in `slippage_bands`") is not made by
+  `validate_slippage_overrides`, whose parameters are the overrides, symbols and strategies (OP L279-286); that check is
+  A10's (pointer only).
+
+### 8.4 The schema comment against the innings cap (L1-017 item 8)
+- P6-S113 [FACT] (L1-017 item 8) The tracker takes its innings cap from `shadow_tracker.max_innings` (main.py L2954;
+  committed 3, SYS L505), validated to 1..5 (core/config_loader.py L1145-1150); its code default 3 (ST L129) is not used
+  on the committed wiring (P6-S107). The schema says "UNIQUE(trade_id, inning_number): each trade can have at most 3
+  innings." (core/schema.sql L738) and "Innings 2 and 3 are simulated" (L735-736). The DDL has `UNIQUE(trade_id,
+  inning_number)` (L761) and no CHECK on `inning_number` (L743-763).
+- P6-S114 [INTERPRETATION] (L1-017 item 8) The comment agrees with the committed value and with the code default (3),
+  but not with the validated range: with `max_innings` 4 or 5 the tracker would cascade to innings 4 and 5 (ST L606),
+  and the table would accept them, since a UNIQUE constraint only forbids a second row with the same pair (SQLite
+  semantics). The constraint does not enforce "at most 3"; the cap is the configuration value alone.
+- P6-S115 [FACT] (R-22, R-25, A11 side) `shadow_tracker` (SYS L492, three keys): all three keys are read (main.py
+  L2954-2956) and each is used by ST (P6-S106 to P6-S108). `slippage_bands` (SYS L712, one key): read at main.py L3097
+  (SR) and L3077 (OP), used by SR at L190 and L228 (P6-S109). Other non-test readers of the YAML key, for display only:
+  ops_dashboard/backend/services/config_view.py L50, L266, L527-528 and reports/daily_trade_review.py L1278 (A15's,
+  pointer); the dashboard's slippage panel uses five buckets of its own and says that they are not the configured
+  bands (ops_dashboard/backend/services/slippage_analytics.py L82-91).
 
 ## 9. Locks, threads, callbacks and errors (H30, H32); precision and invalid values (C11)
 STATUS: IN PROGRESS

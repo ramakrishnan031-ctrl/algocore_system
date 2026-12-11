@@ -137,7 +137,122 @@ caller chain (Round 1 and 2 rule 4).
   registry, not with BEM L68 or SBM L13-14 (P3-S007, P3-S008). Comments and docstrings are intent sources only.
 
 ## 2. SmartTgtManager: state, start-up recovery, registration, trailing, the CO stop modification, reconnect, alerts
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at 2.4 (STM L358 onwards)
+
+Scope note: everything in this section is what STM's code does; on the committed wiring no trade reaches
+`register_trade` (P3-S012), so the trade-level paths below run only for trades recovered from `smart_tgt_state`
+(P3-S017) or registered under another wiring. Labels follow that: FACT for the code text, INTERPRETATION for
+consequences, UNKNOWN / NOT ESTABLISHED for runtime.
+
+### 2.1 State and lifecycle
+
+- P3-S016 FACT (state held): `_tracked` maps a trade_id to a dict with the keys trade_id, symbol, instrument_token,
+  direction, entry_price, initial_sl, current_sl, qty, trigger_pct, step_pct, best_price, trail_count,
+  last_trail_ts and consecutive_failures (STM L265-280; the same keys at recovery, L181-196). Other state: `_enabled`
+  (L105), `_pending_modify` (trade_id -> newest target SL, L141), `_inflight_futures` (L143). `qty` and `initial_sl`
+  are stored (L271-273, L187-189, L289-291) and read by no STM logic (grep of STM: their only other use is the INFO
+  text, L298). The `smart_tgt_state` row (core/schema.sql L713-730) holds the same fields except consecutive_failures,
+  plus `registered_at`; `trade_id` is its PRIMARY KEY and references trades(trade_id) (L714, L729).
+- P3-S017 FACT (start(), recovery): `start()` returns at once if `_enabled` is false (STM L167-168; never on the
+  committed wiring, P3-S001). It re-registers the candle callback (L171), reads every row with
+  `get_all_smart_tgt_states()` (L173), which is `SELECT * FROM smart_tgt_state` with no predicate, no ORDER BY and no
+  join to `trades` (core/state_store.py L2304-2306), and under `_lock` adds each row whose trade_id is not already
+  tracked (L175-196), converting entry_price, initial_sl, current_sl, trigger_pct and step_pct with `float()`, qty and
+  trail_count with `int()`, best_price with `float()` unless NULL, and setting consecutive_failures to 0 (L181-196). It
+  logs INFO "recovered N trade(s)" when rows exist (L198-201), then calls `_startup_ltp_check` for every row read,
+  including rows that were already tracked (L203-204). Thread: the main thread (P3-S005).
+- P3-S018 FACT and INTERPRETATION (what recovery does not check): no test of the trade's status in `trades`, of the
+  CO order's state, of `direction`, or of the stored values (L161-204); neither the store read (L173) nor the
+  conversions (L186-193) are wrapped. INTERPRETATION: a row left behind for a trade that has since closed (for
+  example after an unregistration whose DELETE failed, P3-S026) is recovered and processed like an open trade; and an
+  exception from the read or a conversion leaves `start()` and then `main()` (main.py L3976 unguarded, P3-S005).
+
+### 2.2 Start-up LTP check (ST8)
+
+- P3-S019 FACT (`_startup_ltp_check`, STM L834-896): with no `quote_fn` it logs WARNING and returns (L839-844;
+  main.py passes `broker_adapter.get_quote`, main.py L2978). Under `_lock` it reads symbol, current_sl and direction,
+  returning if the trade is no longer tracked (L846-852). In a `try` it calls `self._quote_fn([symbol])`, takes
+  `quotes.get(symbol)` (None -> WARNING "no quote for ... on startup LTP check", return) and `ltp =
+  float(quote.last_price)`; any exception -> WARNING "startup LTP fetch failed", return (L854-867). `wrong_side` is
+  `direction == "LONG" and ltp <= current_sl` or `direction == "SHORT" and ltp >= current_sl` (L870-873). Wrong side
+  -> CRITICAL "... LTP=... is past current_sl=... on wrong side; flagging for reconciler review -- NOT modifying CO"
+  (L875-880) and, if set, `on_critical_failure(trade_id, text)` with its exception logged ERROR (L881-891); otherwise
+  INFO "startup check OK ... resuming trail" (L892-896).
+- P3-S020 FACT (what follows the check): the method writes nothing and keeps the trade in `_tracked` in every
+  outcome: no flag, no database write, no unregistration, no order action, no notifier (L834-896); "flagging for
+  reconciler review" names no mechanism in the code. With `on_critical_failure` None on the committed wiring
+  (P3-S001), a wrong-side finding ends in the CRITICAL log line; no handler turns log lines into alerts (core/logger.py
+  L33, L431-452; lead: P1-S085 as checked).
+- P3-S021 FACT and INTERPRETATION (L1-040, the 0.0 price): `get_quote` builds `last_price=float(data.get("last_price",
+  0.0))` (broker/zerodha_adapter.py, hereafter ZA, L1787), omits a symbol that the broker's answer lacks (ZA
+  L1773-1798), and takes its "quote" rate-limit token outside its `try` (ZA L1757); broker errors are translated and
+  raised (ZA L1761-1766). The check has no test for a zero or negative LTP (L862-873). INTERPRETATION: a 0.0 price
+  makes a LONG trade "wrong side" (0.0 <= current_sl) and yields the CRITICAL line; for a SHORT trade 0.0 >= current_sl
+  is false, so the check logs "startup check OK ... resuming trail"; a symbol missing from the answer yields a WARNING
+  and no check; every exception from `get_quote`, including BrokerRateLimitError and RateLimitAbortedError, is caught by
+  the `except Exception` at L863. In no case does the outcome change what the manager does next (P3-S020).
+
+### 2.3 Registration, unregistration, stop and disable
+
+- P3-S022 FACT (`register_trade`, L237-300): parameters trade_id, symbol, instrument_token, direction, entry_price,
+  initial_sl, qty, trigger_pct, step_pct (L237-248). `_enabled` false -> DEBUG "disabled; ... ignored" and return
+  (L254-258). Under `_lock`: a trade already tracked -> `ValueError("... already registered ...")` (L260-264);
+  otherwise the dict of P3-S016 with current_sl = initial_sl, best_price None, trail_count 0 and consecutive_failures 0
+  (L265-280). After the lock: `insert_smart_tgt_state(...)` with `registered_at=now_ist_iso()` (L282-295): one INSERT
+  of 14 columns inside `BEGIN IMMEDIATE ... COMMIT`, rolled back and re-raised on any exception (core/state_store.py
+  L2238-2272, L505-543); then INFO (L296-300). No validation of direction, prices, qty, token, trigger_pct or step_pct
+  (L237-300), and no protocol parameter: STM itself has no CO-only test; the CO restriction is OP's gate (OP L2204-2208)
+  and the CO-row lookup in `_modify_co_sl` (P3-S036). The only non-test caller is OP L2222 (P3-S011), which passes
+  `fill_entry.direction` ("LONG" or "SHORT", set at OP L964 and stored at OP L1597) and the config's trigger_pct and
+  step_pct (OP L2230-2231). (lead: A10 AL-06)
+- P3-S023 INTERPRETATION (L1-026 Q-12, registration): the trade enters memory before the INSERT, and the INSERT is not
+  wrapped (L282-295). If it raises (an existing row with the same PRIMARY KEY, a foreign-key failure under `PRAGMA
+  foreign_keys = ON`, core/state_store.py L110, or a lock timeout, timeout=30 at L236), the exception leaves
+  `register_trade` with the trade still in `_tracked`; OP's caller logs CRITICAL "order_placer.smart_tgt_register_failed"
+  and does not re-raise (OP L2233-2240; P1-S029). The trade is then trailed from memory without a row, so a restart does
+  not recover it and the reconciler's reader of the table does not see it; a second `register_trade` for it raises
+  ValueError.
+- P3-S024 FACT (`unregister_trade`, L302-318): `_enabled` false -> return False with no memory or database change
+  (L308-309); under `_lock`: untracked -> False (L311-313); else `del self._tracked[trade_id]` (L314); after the lock,
+  `delete_smart_tgt_state(trade_id)` (L316): `DELETE FROM smart_tgt_state WHERE trade_id = ?` in a transaction
+  (core/state_store.py L2296-2302), not wrapped; INFO and return True (L317-318). It does not touch `_pending_modify`.
+  Callers: STM's terminal-error path (L679, P3-S039) and OP's exit-fill handler (OP L2509, inside a `try` that logs
+  ERROR "order_placer.smart_tgt_unregister_failed", OP L2508-2515; P4's), which first copies
+  `smart_tgt_state.trail_count` into `trades.sl_trail_count` by direct SQL (OP L2488-2506; P4's).
+- P3-S025 INTERPRETATION (L1-026 Q-12, unregistration): memory changes before the unwrapped DELETE; if the DELETE
+  raises, the trade is gone from memory but its row stays, and the next `start()` recovers it with no status check
+  (P3-S018). A target already queued in `_pending_modify` is not cleared; when its worker runs, `_modify_co_sl` first
+  reads the CO row, then finds the trade untracked and returns before any broker call (L548-566), or, if no CO row
+  exists, logs ERROR "no CO entry order" without counting (L549-558).
+- P3-S026 FACT (`stop()`, L206-226): unregisters the candle callback (L215; a no-op if absent, data/candle_store.py
+  L203-209); if an executor exists, waits up to 5.0 s for the futures in `_inflight_futures` (`_flush_inflight`,
+  L480-492, `concurrent.futures.wait(..., timeout=...)`), then `shutdown(wait=False, cancel_futures=True)` in a `try`
+  whose `except Exception: pass` swallows any error (L216-221); clears `_tracked` (L222-223) and `_pending_modify`
+  (L224-225); logs INFO "SmartTgtManager stopped" (L226). It writes nothing to `smart_tgt_state` (docstring L209; no
+  store call) and does not change `_enabled`. Thread: the main thread (P3-S006).
+- P3-S027 INTERPRETATION (stop with work in flight): a modify still running after the 5 s wait continues on its worker
+  thread; on success it finds the trade untracked and returns before the database update (L619-622), so the broker can
+  hold a newer trigger than `smart_tgt_state`; queued tasks are cancelled; and a callback the candle store had already
+  snapshotted (data/candle_store.py L360) can still run once after `stop()`, finding `_tracked` empty.
+- P3-S028 FACT (`disable()`, `tracked_trade_ids()`, `size()`): `disable()` sets `_enabled = False` under `_lock`
+  (L228-231); `tracked_trade_ids()` and `size()` return a snapshot list and a count under `_lock` (L320-328). No
+  non-test code calls any of the three (git grep of *.py, D-07 exclusions, for the method names as attributes and as
+  strings). With `_enabled` false, `register_trade`, `unregister_trade`, `on_reconnect`, `_on_candle_close` and
+  `start()` return early (L254, L308, L340, L363, L167), while `_process_candle`, `_drain_modify` and `_modify_co_sl`
+  do not test the flag (L379-478, L536-697). INTERPRETATION (L1-004): the gates inside STM that decide whether a trade
+  is trailed are `_enabled` (fixed True by main.py, P3-S001; `disable()` unreachable), the duplicate test in
+  `register_trade`, the guards of `_compute_target_sl` (P3-S031) and of `_modify_co_sl` (P3-S036); of these only the
+  last two act on a tracked trade, and STM has no CO-only check or `smart_tgt.enabled` read of its own (P3-S022;
+  section 7).
+- P3-S029 FACT and INTERPRETATION (L1-031 U-06; the EOD delete): scripts/eod_cleanup.py step 3 runs `DELETE FROM
+  smart_tgt_state WHERE trade_id NOT IN (SELECT trade_id FROM trades WHERE status IN ('OPEN', 'PARTIAL'))`
+  (scripts/eod_cleanup.py L172-188, the DELETE at L185); the committed cron entry runs the script at 15:50 on weekdays
+  (deploy/cron/trading-system.cron L99-100; schedule quoted, path not reproduced). STM relies on the rows only for
+  restart recovery (P3-S017). INTERPRETATION: a running STM is not affected in memory: the trade stays tracked and
+  trailing continues; a later successful trail's UPDATE matches no row and writes nothing (WHERE trade_id = ? only, no
+  rowcount check, core/state_store.py L2283-2294), and a later unregistration deletes nothing; after a restart the
+  trade is not recovered, so its trail stops while the cover order's stop stays at the broker at its last trigger.
+  Which non-terminal statuses the predicate removes is A03 U-06's and A12's subject (the rule is A12's).
 
 ## 3. BreakevenManager: triggers, values, submission, persistence
 STATUS: IN PROGRESS

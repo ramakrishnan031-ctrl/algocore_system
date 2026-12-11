@@ -139,7 +139,211 @@ STATUS: DONE (11-Dec-2026). Statements P4-S001 to P4-S019. Code: SEM L1-140 (mod
   committed configuration the line is also true (P4-S010). The census mechanism is A15's (boundary).
 
 ## 2. The break decision and the structure exit (marking, resting-exit cancel, flatten) (E17)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S020 to P4-S053. Code: SEM L175-347 (callback, trade lookup, zone selection,
+break test, exit), L349-510 (marking, cancel, flatten), L620-656 (broker reads, tick). Reachable only with
+structure_exit_enabled true (P4-S010). Thread: "candle-store-timer" (P4-S016).
+
+### 2.1 The 1-minute close and the trade it acts on
+- P4-S020 [FACT] `on_1m_close(candle)` (SEM L175-185) returns unless `_enabled and _running` (L177-178), then calls
+  `_process_close(candle)` inside `try/except Exception` that logs ERROR "structure_exit_manager.on_close_error" with
+  the candle's symbol and the error text and does not re-raise (L179-185; docstring "NEVER raises", L176). Every
+  exception that leaves the code below and is not caught earlier ends here.
+- P4-S021 [FACT] `_process_close` (L187-225): returns if the candle has no symbol (L188-190); looks up the trade
+  (L192) and returns if None (L193-194); maps `str(trade["direction"] or "").upper()` to LONG for "LONG"/"BUY" and
+  SHORT for "SHORT"/"SELL" and returns for any other value (L195-201; tuples L78-79); reads the zone set and returns if
+  None (L204-206); sets the reference price to `float(candle.high)` for LONG and `float(candle.low)` for SHORT
+  (L214; rationale L208-213); selects a zone and returns if None (L215-217); if `_is_confirmed_break` is true it calls
+  `_exit_on_break` and returns (L220-222), otherwise `_trail_sl` (L225). Each early return is silent (no log).
+- P4-S022 [FACT] `_find_open_limit_triple_trade(symbol)` (L229-254) calls `self._store.get_open_intraday_positions()`
+  inside a try; an exception logs ERROR "structure_exit.trade_lookup_failed" and returns None (L237-241). It keeps rows
+  whose `symbol` equals the candle's and whose upper-cased `order_protocol` is "LIMIT_TRIPLE" (L242-246); none gives
+  None (L247-248); more than one logs WARNING "structure_exit: %d open LIMIT_TRIPLE trades for %s; using first" and
+  returns the first (L249-254). The store method (A03's; SS L1207-1250) selects trades with `status IN ('OPEN',
+  'PARTIAL') AND qty_filled > 0` joined to their ENTRY order with `product IN ('MIS','CO')`, `GROUP BY t.trade_id ORDER
+  BY t.symbol`, returning trade_id, signal_id, symbol, direction, qty_filled, order_protocol, entry_broker_order_id and
+  entry_variety. The read runs on the timer thread's own SQLite connection (SS L215-225, L576-586).
+- P4-S023 [INTERPRETATION] The trades the manager ignores: any status other than OPEN or PARTIAL (PENDING_FILL,
+  EXITING, CLOSED and the rest), qty_filled 0, an ENTRY product other than MIS or CO (a CNC or NRML trade), protocol
+  CO_PLUS_TGT, a trade with no ENTRY orders row (inner join), a direction outside the four accepted strings, and every
+  LIMIT_TRIPLE trade on the same symbol after the first (the ORDER BY sorts by symbol only, so which same-symbol trade
+  is "first" is not fixed by the SQL text). One store read of all open intraday trades is made for every candle of
+  every symbol the candle store emits.
+
+### 2.2 The S&R values consumed and the zone selection (A08 outputs as consumed)
+- P4-S024 [FACT] (L1-073, L1-074, L1-081, R-45, R-48, P4 side) The zone set comes from `ZoneCache.get(symbol)` (A08;
+  sr_detector/zone_cache.py L41-49), which returns the stored ZoneSet, or None on a miss or when its age exceeds the TTL;
+  the age is `now - warmed_at`, the time of the `put` (L36-39, L75-76). The manager applies no age, completeness or
+  interval-count check of its own and reads only `zs.support`, `zs.resistance` and each zone's `confidence`,
+  `band_low` and `band_high` (SEM L264-277, L289-292, L311, L341, L526-528); it never reads `warmed_at`, `score`,
+  `touches`, `timeframes`, `evidence`, `kind` or `last_touch_ts` (search of SEM text). The TTL is
+  `sr_detector.zone_cache_ttl_sec` (main.py L3557-3558; committed 1800, SYS L537). A08's UNKNOWN on the age's
+  meaning (FC-05) stays with A08.
+- P4-S025 [FACT] `_select_zone(zone_set, is_long, ref)` (L256-277): LONG takes the support zones whose
+  `str(z.confidence).upper()` equals the configured class and whose `band_low < ref` (ref = candle high), returns None
+  if there are none, else the one with the highest `band_high` (L263-270); SHORT takes the resistance zones with the
+  class and `band_high > ref` (ref = candle low) and returns the one with the lowest `band_low` (L271-277). Both sides
+  of the cache are consumed: support for LONG, resistance for SHORT (A08 FC-16, M2 pointer).
+- P4-S026 [FACT] (L1-071, L1-072) The class test is equality with `_conf` (committed HIGH, SYS L639) on
+  `ScoredZone.confidence`, a string documented as "HIGH" | "MEDIUM" | "LOW" (sr_detector/models.py L87-101, L96). A
+  zone of any other class is never a candidate, so with MEDIUM or LOW configured (both valid, CL L1595-1600) only zones
+  of exactly that class qualify. ScoredZone carries no confidence-class field; `confidence_class` (default
+  "ANCHOR_ONLY") is a field of the analysis object (models.py L169-175, L207), which the manager never reads.
+- P4-S027 [INTERPRETATION] The manager's trail and break therefore act on whichever zones A08's scorer labelled with
+  the configured class (A08 CZ-01's account of how HIGH is reached is not re-studied here), with no further test of
+  the number of intervals, methods or touches behind the zone (L1-074).
+
+### 2.3 The break decision (E17)
+- P4-S028 [FACT] `_is_confirmed_break(candle, zone, is_long)` (L281-298): `close = float(candle.close)` and `buf =
+  self._break_buffer_pct / 100.0` (L286-287); LONG: `broke = close < zone.band_low * (1.0 - buf)` and `strong =
+  _strong_close(candle, self._break_frac, is_long=False)` (L288-290); SHORT: `broke = close > zone.band_high * (1.0 +
+  buf)` and `strong = _strong_close(candle, self._break_frac, is_long=True)` (L291-293); False if not broke (L294-295);
+  False if `_require_strong` and not strong (L296-297); else True (L298).
+- P4-S029 [FACT] (L1-077, R-46, P4 side) `_strong_close` is a private A08 name imported directly (SEM L67-70: "reuse
+  Phase A's pure strong-close predicate"); its contract (sr_detector/retest_confirm.py L130-137): `rng = c.high -
+  c.low`; for `rng <= 0` it returns `c.close >= c.high` (is_long) or `c.close <= c.low`; otherwise `pos = (c.close -
+  c.low) / rng` (is_long) or `(c.high - c.close) / rng`, and returns `pos >= frac`. The manager passes
+  `break_strong_close_frac` (committed 0.6) with the polarity inverted (LONG break -> is_long False; docstring L282-285).
+- P4-S030 [INTERPRETATION] At the committed 0.6 a LONG break needs the close at least 60% of the way down from the
+  candle's high (the lowest 40% of the range), and a SHORT break the close at least 60% of the way up from its low; the
+  "frac" is used as a position within the range, which is the reading A08 RT-02 and OIR A08-22 discuss (A08's).
+- P4-S031 [INTERPRETATION] (L1-059, P4 side) The manager never reads `CandleData.is_synthetic` (no occurrence in SEM
+  text). For a synthetic flat candle (open = high = low = close = previous close, CS L331-347) the zone is selected
+  with ref = that close and `band_low < close` (LONG), so `close < band_low * (1 - buf)` cannot hold for buf >= 0 (the
+  committed 0.0): a synthetic candle cannot confirm a break at committed values (symmetrically for SHORT). With a
+  negative break_buffer_pct (unchecked, P4-S013) it could, and `_strong_close` would then return True through its
+  degenerate-bar branch. A synthetic candle can still drive the trail (section 3): it selects a zone and carries a
+  new candle timestamp past the debounce.
+- P4-S032 [INTERPRETATION] (E17) The decision consumes: the candle's close (break), high and low (selection and strong
+  close), the selected zone's band and class, and three configured values (break_buffer_pct, require_strong_close,
+  break_strong_close_frac). It does not consume the LTP, volume, the trade's SL, target or entry price, the time of
+  day or the position's P&L (SEM L281-298), and it is evaluated before the trail on every candle (L219-225).
+
+### 2.4 The exit: EXITING, the resting-exit cancel, the flatten and the alert
+- P4-S033 [FACT] `_exit_on_break(trade, candle, zone, is_long)` (L300-347) logs WARNING "structure_exit.confirmed_break"
+  with trade, symbol, direction, close and band (L305-313); step 1: if `_mark_exiting(trade_id)` is False it logs ERROR
+  "structure_exit.exit_aborted_no_exiting_mark" and returns (L317-322); step 2: `_cancel_trade_resting_exits(trade_id)`
+  (L325); step 3: `_flatten_one(trade, symbol, is_long)` (L328); then, with a notifier, `notifier.send(severity=
+  "WARNING", title=f"[{mode}] STRUCTURE BREAK EXIT — {symbol}", body=<trade, direction, close, band, "EXITING → cancel
+  SL/TGT → marketable flatten">, source_module="structure_exit_manager")` inside `try/except Exception: pass`
+  (L330-347). Steps 2 and 3 return None; nothing after step 1 is checked.
+- P4-S034 [INTERPRETATION] The alert is sent after every exit that passed step 1, including when the flatten was
+  skipped (broker flat, no quantity) or its order failed; the body does not distinguish these, and a failed send leaves
+  no log line (L346-347).
+- P4-S035 [FACT] (L1-028, P4 side) `_mark_exiting` (L349-363): in one store transaction, `UPDATE trades SET status = ?,
+  updated_at = ? WHERE trade_id = ?` with ("EXITING", `_now_iso()`, trade_id) (L351-356); returns True; any exception
+  logs ERROR "structure_exit.mark_exiting_failed" and returns False (L358-363). No from-state predicate; the row count
+  is not read. The transaction is `BEGIN IMMEDIATE` ... `COMMIT`, with ROLLBACK and re-raise on an exception (SS
+  L506-543).
+- P4-S036 [INTERPRETATION] (L1-028) The trigger `trg_trades_terminal_status_guard` aborts a status UPDATE whose old
+  status is CLOSED, CLOSED_MANUAL, FAILED, CANCELLED or REJECTED* and whose new status differs (core/schema.sql
+  L291-300). So, between the lookup (OPEN or PARTIAL) and this UPDATE: a trade closed meanwhile makes the UPDATE raise,
+  and the manager aborts this candle (L317-322) and finds no open trade on the next; a trade marked EXITING by another
+  path (kill switch, emergency exit) is updated EXITING -> EXITING without error and the manager goes on to cancel and
+  flatten; a trade_id with no row updates nothing and returns True.
+- P4-S037 [FACT] `_cancel_trade_resting_exits` (L365-410): `fetch_all("SELECT order_id, leg FROM orders WHERE trade_id
+  = ? AND leg IN ('SL','TGT') AND status NOT IN ('CANCELLED','FAILED','EXPIRED','COMPLETE')")` (L369-374); a read
+  exception logs WARNING "could not query resting exits" and returns (L375-379). Per row: the order_id is read with
+  KeyError/IndexError/TypeError skipped (L382-385) and an empty id skipped (L386-387); `self._adapter.cancel_order(oid)`
+  is called with one argument, so variety "regular" (ZA L1021-1025) (L388-389); an exception logs WARNING "cancel
+  resting %s order %s failed" and continues with no DB write (L390-395); otherwise a new transaction runs `UPDATE
+  orders SET status = 'CANCELLED', updated_at = ? WHERE order_id = ?` (L396-402), any exception there is swallowed with
+  `pass` (comment "broker cancel is what matters; reconciler finalizes DB", L403-404), and the row is counted (L405); an
+  INFO line gives the count when it is above zero (L406-410). The module constants `_SL_LIVE_EXCLUDE` and
+  `_RESTING_EXIT_EXCLUDE` (L75-76) are not referenced anywhere (git grep of non-test code); the SQL repeats literals.
+- P4-S038 [FACT] (L1-043, L1-029, R-07 added side) The cancel's return value is neither assigned nor read (L389).
+  ZA.cancel_order returns CancelResult(success=False, reason=str(exc)) instead of raising when the Kite call fails
+  (ZA L1026-1030, L1060-1074); only its rate-limit acquire, outside that try, can raise (ZA L1058; BrokerRateLimitError
+  or RateLimitAbortedError, broker/rate_limiter.py L177-246). So a refused or failed cancel is followed by the CANCELLED
+  write and counted as cancelled; only a raised exception skips the write. The UPDATE has no status predicate
+  (L398-401) and `orders.status` has no trigger (core/schema.sql: the only trigger on status is the trades one,
+  L291-300). The status exclusion list has four values; REJECTED cannot be stored in `orders.status` (CHECK list,
+  core/schema.sql L343-346; the monitor maps a Kite REJECTED to FAILED, MON L782-783).
+- P4-S039 [INTERPRETATION] After a refused cancel the row says CANCELLED while the leg may still be live at the
+  broker, and a leg that filled (COMPLETE) or part-filled (PARTIAL) between the SELECT and the UPDATE is overwritten to
+  CANCELLED; the flatten follows (step 3), so a leg left live could fill after the flatten and open a reverse position,
+  the outcome the comment at L324 names. A live order with no orders row is not selected at all. Whether any of this
+  happened at runtime: UNKNOWN / NOT ESTABLISHED.
+- P4-S040 [FACT] `_flatten_one(trade, symbol, is_long)` (L412-510): `held_qty = _broker_mis_qty(symbol)` (L420); if
+  held_qty is 0 it logs INFO "%s already flat at broker — skipping flatten (no double-exit)" and returns (L421-426);
+  `local_qty = abs(int(trade["qty_filled"] or 0))` (L428); `use_qty` is held_qty when not None and > 0, else local_qty
+  (L429); use_qty <= 0 logs WARNING "no qty to flatten" and returns (L430-432); the side is "SELL" for LONG and "BUY"
+  for SHORT (L434); `tick = _tick_for(symbol)` (L435); `ltp = _ltp(symbol, fallback=0.0)` (L436); with a positive LTP,
+  `price = marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)` and LIMIT, otherwise 0.0 and MARKET
+  (L437-442).
+- P4-S041 [FACT] (A04 contract) `_broker_mis_qty` (L620-632) calls `adapter.get_positions()` inside a try; an exception
+  logs WARNING "get_positions failed (flatten gate)" and returns None (L624-628); it returns `abs(int(p.qty or 0))` for
+  the first position whose symbol matches and whose product is "MIS" (L629-631), else 0 (L632). ZA.get_positions in
+  Live acquires a limiter token outside its try (ZA L1266), raises translated Kite errors (L1268-1271), and returns one
+  Position per kite "net" row with non-zero quantity (signed qty, product as the broker string), or [] when the response
+  is not a dict (L1276-1288).
+- P4-S042 [INTERPRETATION] (R-10 A04 RD-05, A11 side) A None or unexpected positions response becomes [] (ZA L1277),
+  which the manager reads as "flat at broker" (L632), so the flatten is skipped (L421-426) after the trade was already
+  marked EXITING and its resting SL/TGT cancels sent (L317-325): the position would be left with no exit order from this
+  path and, where the cancels took effect, no resting legs. A broker position under a product string other than "MIS"
+  is likewise read as flat. Only an exception from get_positions leads to the local-quantity flatten. Whether such a
+  response occurred: UNKNOWN / NOT ESTABLISHED. The EXITING trade's later resolution is A12's (section 8).
+- P4-S043 [INTERPRETATION] The broker quantity is per symbol and product, not per trade: with two open LIMIT_TRIPLE
+  trades on one symbol (P4-S022 picks the first) the flatten would use the symbol's whole net MIS quantity while only
+  the first trade is marked EXITING; and the broker quantity is preferred to the trade's qty_filled even when larger
+  (L429).
+- P4-S044 [FACT] (L1-045, L1-011, L1-086, P4 side; C11) The flatten price: the tick is `_tick_for` (L647-656):
+  DEFAULT_TICK 0.05 (PM L27) with no instrument cache, when `tick_size` raises, or when the tick is falsy or not > 0;
+  main.py passes the shared `instrument_cache` (main.py L3824). The buffer is the module constant
+  EMERGENCY_EXIT_BUFFER_PCT (PM L124: 0.01), imported at SEM L62 and used at L438; the manager never reads
+  `capital.emergency_exit_buffer_pct` (SYS L206: 0.01; CL L351, validator L374-379): the constructor has no buffer
+  argument (L97-113) and SEM text has no other buffer read. The rounding is A09's `marketable_limit_price` (PM
+  L127-153): `round_to_tick(ltp * (1 - buffer), tick, mode="down")` for SELL and `mode="up"` with `(1 + buffer)` for
+  BUY, away from the LTP. The adapter then snaps a LIMIT price to the nearest tick of its own tick source (ZA L567-569,
+  L1436-1452), with DEFAULT_TICK for a missing or non-positive tick (ZA L1383-1407).
+- P4-S045 [INTERPRETATION] At the committed values the constant equals the configured buffer (both 0.01), so the
+  difference has no effect; a configured value other than 0.01 would not reach this path. The manager and the adapter
+  read the same InstrumentCache object (main.py L3824; P2-S149 as corrected by the P2 check), and on a common tick the
+  adapter's nearest snap of an exact tick multiple leaves it unchanged (Decimal rounding, broker/slippage_engine.py
+  L175-186); they differ only where the manager falls back to 0.05 and the adapter does not, a NaN tick (SEM's `t and t
+  > 0` is False for NaN, the adapter's `tick <= 0` is also False for NaN, ZA L1397).
+- P4-S046 [FACT] The order: `adapter.place_order(symbol=symbol, side=exit_side, qty=use_qty, price=price,
+  order_type=order_type, intent="INTRADAY", tag=truncate_tag_for_broker("STRUCT_EXIT"))` (L444-453), so variety
+  "regular", trigger 0.0 and market_protection None (ZA L494-506). The tag is the fixed 11-character "STRUCT_EXIT"
+  (cut at 16 characters, core/ids.py L104-124), carrying no trade identity. Any exception logs CRITICAL "structure_exit:
+  flatten place_order failed for %s: %s" and returns (L454-458): no retry, no MARKET fallback after a failed LIMIT, no
+  orders row, no track, and no alert from `_flatten_one` (the caller's alert still follows, P4-S033). The exceptions
+  that can arrive include ValueError from validation (ZA L560-562), ProductNotSupportedError (ZA L587), the limiter's
+  BrokerRateLimitError and RateLimitAbortedError (ZA L622) and the translated Kite errors (ZA L655-661).
+- P4-S047 [FACT] (R-09 A04 OA-16, added side) The MARKET branch (price 0.0) passes no `market_protection`, so the
+  adapter omits the field (ZA L505, L531-534, L653; "omits" rests on the adapter's comment on kiteconnect, as the P2
+  check notes); A04's opt-in band is not used by this caller. Whether the broker applied a default protection:
+  UNKNOWN / NOT ESTABLISHED.
+- P4-S048 [FACT] After acceptance, with an order monitor set, `order_monitor.track(internal_order_id=
+  placed.internal_order_id, broker_order_id=placed.broker_order_id, symbol=symbol, side=exit_side, qty=use_qty,
+  expected_price=placed.price, placed_at=placed.ts, leg="EOD")` runs inside a try that logs WARNING "order_monitor.track
+  failed" (L460-477). MON.track (A04) replaces an expected price <= 0 (the MARKET branch) with an LTP fetched at that
+  moment (MON L284-285) and raises ValueError for an internal id already watched (MON L289-293).
+- P4-S049 [FACT] Then, in one transaction, `INSERT OR IGNORE INTO orders (order_id, trade_id, leg, leg_index,
+  transaction_type, order_type, product, variety, qty_requested, price, trigger_price, status, qty_filled,
+  avg_fill_price, placed_at, updated_at) VALUES (<broker id>, trade_id, 'EOD', 0, exit_side, order_type, 'MIS',
+  'regular', use_qty, db_price, NULL, 'OPEN', 0, NULL, ts_iso, ts_iso)` with db_price = the manager's price for LIMIT
+  and NULL for MARKET, and ts_iso from `placed.ts` (L479-499); an exception logs WARNING "EOD leg insert failed"
+  (L500-501). A WARNING "structure_exit.flattened" with trade, symbol, side, qty, type, price and broker id closes the
+  method (L503-510).
+- P4-S050 [FACT] The manager never writes to OrderPlacer's `_fill_map`: it holds no reference to the placer
+  (constructor L97-113); the map is filled by the placer's own placements and its restart rehydration (OP L645-647;
+  OP.rehydrate_fill_map L773-839, FH-37, cited); and `OP._on_order_filled` returns without action for an internal id not
+  in the map (OP L1774-1780). OP's own comment says the same of the EOD square-off: "EOD is reserved for
+  eod_squareoff-originated tracks ... even though eod_squareoff does not currently populate _fill_map" (OP L403-404).
+- P4-S051 [INTERPRETATION] So the comment at SEM L460-461 ("so the fill flows through to close the trade") is not
+  borne out within the same process: the flatten's OrderFilled (MON L999-1012) reaches no handler that closes the
+  trade, release_used is not called and PositionClosed is not published; the order monitor's status event updates the
+  EOD row (section 4) and the trade stays EXITING until A12's stuck-EXITING check acts (section 8). After a restart the
+  row may be rehydrated into the placer's map (section 11).
+- P4-S052 [INTERPRETATION] `track` precedes the INSERT (L462-477, then L479-501): a status event for the order
+  published by the poll thread before the INSERT commits updates no row (OM's `UPDATE orders ... WHERE order_id = ?`,
+  OM L741-752), and the INSERT then writes status 'OPEN' and qty 0 for an order that may already be filled; the
+  store's rehydration query would later select such a row as open (SS L1074-1075). Runtime timing: UNKNOWN / NOT
+  ESTABLISHED.
+- P4-S053 [FACT] `_ltp(symbol, fallback)` (L634-645) calls `adapter.get_quote([symbol])`; any exception returns the
+  fallback (L637-640); it reads `quotes.get(symbol)` (ZA returns keys with the "NSE:" prefix stripped, ZA L1774) and
+  returns the fallback when it is missing (L641-643) or when `float(last_price or 0.0)` is not > 0 (L644-645). For the
+  flatten the fallback is 0.0, which selects MARKET (L436-442).
 
 ## 3. The structure trail of the stop-loss (C10)
 STATUS: IN PROGRESS

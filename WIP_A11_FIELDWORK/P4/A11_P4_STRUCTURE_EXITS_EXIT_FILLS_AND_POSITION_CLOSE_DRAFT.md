@@ -977,7 +977,69 @@ between paths are consolidated by P7.
   candle reads whichever SL row is then oldest and not excluded (P4-S060).
 
 ## 10. FH-35 as used, and the configuration keys read (H29)
-STATUS: IN PROGRESS
+STATUS: DONE (11-Dec-2026). Statements P4-S155 to P4-S168. For every key the production value is UNKNOWN / NOT
+ESTABLISHED (no production configuration was read; committed values quoted from SYS at the baseline).
+
+### 10.1 FH-35: the placer's maps and settings where this code uses them
+- P4-S155 [FACT] `_LEG_TO_EXIT_REASON` (OP L415-419; comment "Must match orders.order_manager._VALID_EXIT_REASONS",
+  L414) is used at OP L2299; its three values are members of OM's `_VALID_EXIT_REASONS` (OM L95-97) and keys of
+  `_EXIT_REASON_TO_CLOSURE_SOURCE` (OM L105-109), so close_trade's two validations cannot fail for a mapped leg
+  (P4-S103). MANUAL_CLOSE is in OM's set but produced by no leg (comment OM L102-104).
+- P4-S156 [FACT] (L1-007, L1-008) `_PROTOCOL_TO_PRODUCT` (OP L425-428) is used at OP L2328 (P4-S094). Its comment says
+  "Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT" (L424); at the baseline that name in the reconciler is
+  the shared constant imported as `from core.constants import PRODUCT_TO_INTENT as _PRODUCT_TO_INTENT` (ORC L103), the
+  same object OP imports at L430 (comment "FIX-166 F17: canonical copy now in core.constants", L429). The two maps are of
+  different kinds (protocol -> product; product -> intent); for the exit path the relation that matters is that both
+  products OP's map can yield, "CO" and "MIS", are keys of the shared constant (core/constants.py L6-7).
+- P4-S157 [FACT] `_TERMINAL_ORDER_STATUSES` (OP L435-437: COMPLETE, CANCELLED, FAILED, EXPIRED, REJECTED) is not used in
+  P4's code: its uses are OP L2699 (`retry_tgt_for_trade`, P2's) and L4261 (`_verify_exits_placed`, P1's) (git grep).
+  The OCO helper defines its own set without EXPIRED (L4510; P4-S121), and the structure exit's SQL lists its own
+  statuses (P4-S037, P4-S059).
+- P4-S158 [FACT] FH-35's other settings in this code: `self._smart_tgt_manager` (OP L620; main.py L3071) gates the
+  trail-count copy and the unregistration (L2489-2515); `self._breakeven_manager` (OP L622) is None in the committed
+  wiring (P4-S074); `smart_tgt_config` (OP L621) is not read on the exit path; `emergency_exit_buffer_pct` (OP L624;
+  main.py L3084) is not read by P4's code (it is P2's emergency exit's).
+- P4-S159 [FACT] (L1-008, unused import) No import in SEM is unused: each name imported at SEM L55-70 is used
+  (threading L136; Any, Dict, Optional in signatures; truncate_tag_for_broker L453; DEFAULT_SL_LIMIT_OFFSET_PCT L111;
+  DEFAULT_TICK L651-656; EMERGENCY_EXIT_BUFFER_PCT L438; calc_sl_limit_price L565; marketable_limit_price L438;
+  round_to_tick L529; _strong_close L290, L293). The unused import that A01 M-31 names is in orders/shadow_tracker.py
+  L56 (`PRODUCT_TO_INTENT as _PRODUCT_TO_INTENT`, still the file's only occurrence of the name, git grep), a P6 file.
+
+### 10.2 H29: the configuration keys this code reads
+- P4-S160 [FACT] `structure_exit.structure_exit_enabled`: read by main.py L3427 (`getattr(..., False)`) and by the
+  constructor `getattr(config, "structure_exit_enabled", False)` unless `enabled` is passed (SEM L127-129; main.py
+  passes none, P4-S004); loader default False (CL L1588); committed false (SYS L634); production UNKNOWN / NOT
+  ESTABLISHED.
+- P4-S161 [FACT] `structure_exit.sl_buffer_pct`: SEM L131, fallback 0.2, percent units (L526-528); loader default 0.2,
+  no validator (CL L1589); committed 0.2 (SYS L635); production UNKNOWN / NOT ESTABLISHED.
+- P4-S162 [FACT] `structure_exit.break_buffer_pct`: SEM L132, fallback 0.0, percent units (L287); loader default 0.0, no
+  validator (CL L1590); committed 0.0 (SYS L636); production UNKNOWN / NOT ESTABLISHED.
+- P4-S163 [FACT] `structure_exit.require_strong_close`: SEM L133, `bool(...)`, fallback True; loader default True (CL
+  L1591); committed true (SYS L637); production UNKNOWN / NOT ESTABLISHED.
+- P4-S164 [FACT] `structure_exit.break_strong_close_frac`: SEM L134, fallback 0.6, a fraction of the candle range
+  (P4-S029); loader default 0.6 with validator `0.0 <= v <= 1.0` (CL L1592, L1602-1607); committed 0.6 (SYS L638);
+  production UNKNOWN / NOT ESTABLISHED.
+- P4-S165 [FACT] `structure_exit.min_zone_confidence`: SEM L130, `str(...).upper()`, fallback "HIGH"; loader default
+  "HIGH" with validator {HIGH, MEDIUM, LOW} (CL L1593, L1595-1600); committed HIGH (SYS L639); production UNKNOWN / NOT
+  ESTABLISHED.
+- P4-S166 [FACT] (L1-011, L1-086) `capital.sl_limit_offset_pct`: read at main.py L3829-3830 with `getattr(...,
+  0.005)` and passed to the constructor (default DEFAULT_SL_LIMIT_OFFSET_PCT 0.005, PM L159; SEM L111, L125), used as
+  a fraction at L565-567; loader default 0.005 with validator `0 <= v < 0.10` (CL L346, L357-363); committed 0.005 (SYS
+  L204); production UNKNOWN / NOT ESTABLISHED. `capital.emergency_exit_buffer_pct` (loader default 0.01, CL L351,
+  validator L374-379; committed 0.01, SYS L206) is not read by the structure exit: its flatten uses the constant
+  EMERGENCY_EXIT_BUFFER_PCT = 0.01 (PM L124; SEM L62, L438) (P4-S044, P4-S045).
+- P4-S167 [FACT] Keys read on the way to this code and named for the boundary: `sr_detector.enabled`,
+  `sr_detector.wait_for_retest_enabled` (main.py L3422-3423; section 1) and `sr_detector.zone_cache_ttl_sec` (main.py
+  L3557-3558; loader default 1800.0, CL L1208; committed 1800, SYS L537), A08's cache TTL that bounds the zone sets the
+  structure exit reads (P4-S024); `order_reconciler.stuck_exiting_timeout_minutes` (ORC L1524 with fallback 30; loader
+  default 30, validator >= 1, CL L1035, L1061-1066; committed 30, SYS L474; section header SYS L468), A12's timer that
+  ends a structure exit's EXITING state (P4-S139). Production values UNKNOWN / NOT ESTABLISHED.
+- P4-S168 [FACT] (L1-078 A08 XW-01, P4 side) The structure exit range-checks none of its keys itself (SEM L127-134 apply
+  only `bool`, `float`, `str().upper()`); the loader checks two of the six `structure_exit` fields
+  (`min_zone_confidence` by set, `break_strong_close_frac` in [0, 1]; CL L1595-1607) and none of `sl_buffer_pct` or
+  `break_buffer_pct`, so a negative value of either is accepted (effects in P4-S031, P4-S065). Literals in this code that
+  stand in for settings: EMERGENCY_EXIT_BUFFER_PCT 0.01 (PM L124), DEFAULT_TICK 0.05 (PM L27), the tag "STRUCT_EXIT"
+  (SEM L453) and close_trade's 10x ceiling (OM L592).
 
 ## 11. Locks, threads, callbacks, restart and errors for this code (H30 to H32), and precision and invalid values (C11)
 STATUS: IN PROGRESS

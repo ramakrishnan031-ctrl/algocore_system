@@ -59,8 +59,9 @@ STATUS: DONE
   `shadow_tracker.on_tick(t)` with the whole tick dict (L2969); it has no try. It is registered by
   `live_feed.register_callback(_tick_dispatcher)` (L2971); the feed stores a plain function as `weakref.ref(fn)`
   (data/live_feed.py L211-232) and calls each live callback with the validated batch inside a try that logs and swallows
-  any exception (data/live_feed.py L603-617), on the feed's consumer thread "live-feed-consumer" (data/live_feed.py
-  L142-145; "live-feed-consumer-restarted" after a restart, L648-651). The feed itself is A05's.
+  any exception (data/live_feed.py L602-618), after dropping ticks with no token or a `last_price` of `None` or 0.0
+  (L577-586), on the feed's consumer thread "live-feed-consumer" (data/live_feed.py L142-147;
+  "live-feed-consumer-restarted" after a restart, L648-651). The feed itself is A05's.
 - P6-S007 [INTERPRETATION] Because the dispatcher has no try, an exception raised by `candle_store.on_tick` for one tick
   skips `shadow_tracker.on_tick` for that tick and every later tick of the same batch, and an exception raised by
   `on_tick` skips the later ticks of the batch; the feed's handler catches it (P6-S006). The weak reference to the nested
@@ -299,7 +300,95 @@ STATUS: DONE
   `qty_filled`) and the exit event's `avg_fill_price` to `close_trade` as `exit_price` (OP L2340, L2370-2378; P4-S096).
 
 ## 3. The shadow tracker
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at orders/shadow_tracker.py L465 (sub-sections 3.4 onwards)
+
+### 3.1 Subscriptions, dispatch and the `enabled` flag
+- P6-S040 [FACT] Both handlers are synchronous subscribers (ST L194-195; P6-S004), so each runs on the thread of the
+  publisher's `publish` call, after the bus has submitted the asynchronous subscribers (core/events.py L317-327). An
+  exception escaping either handler is logged ERROR by the bus "Subscriber %s failed for event %s(id=%s): %r", collected,
+  and raised to the publisher as one `EventDispatchError` after every synchronous subscriber ran (L321-345). In Live the
+  tracker is the only synchronous subscriber of `PositionClosed` and of `EodSquareoffComplete` (the adapter's
+  `PositionClosed` subscription exists only in paper mode, broker/zerodha_adapter.py L476-477; git grep of `.subscribe(`
+  in non-test code lists no other subscriber of either type). Where each publisher catches that error: section 4.
+- P6-S041 [FACT] What `enabled` does (ST L147 stores it): `is_tracking` returns False without taking the lock
+  (L213-214); `on_tick` returns before resolving the symbol (L228-229); `_on_position_closed` returns before any read
+  (L273-274); `_on_eod_complete` returns before the date test (L426-427). `__init__` (P6-S004), `set_instrument_cache`
+  (L199-201), `_now` and `_today_ist` do not test it, and the private methods `_start_simulated_inning`, `_close_inning`,
+  `_compute_sl_tgt` and `_send_alert` do not test it either; they are reached only from the four guarded entry points
+  (P6-S013). The docstring's "enabled=False: all public methods are no-ops" (ST L34, SH13) is met by the four entry
+  points; the constructor's EOD-log read and subscriptions still run.
+
+### 3.2 The PositionClosed path (inning 1)
+- P6-S042 [FACT] Event fields read: `trade_id` and `exit_price` (ST L276-277); `symbol`, `signal_id`, `realized_pnl`
+  and `source_module` are not read. Store read, outside any try: `self._store.fetch_all("SELECT * FROM trades WHERE
+  trade_id = ?", (trade_id,))` (L280-283; core/state_store.py L576-585). No row: ERROR "trade_id=%s not found in DB for
+  PositionClosed" and return (L284-289).
+- P6-S043 [FACT] From the trade row (`rows[0]`, L291): `direction` (L292); `entry_actual_price` and `entry_target_price`
+  (L296-297), with ERROR and return when both are falsy (L298-303) and `entry_price = float(entry_actual)` if truthy,
+  else `float(entry_target)` (L304); `sl_initial` and `tgt_initial` (L306-307), with ERROR and return when either is
+  `None` (L308-314), then `float` of each (L315-316); `strategy` when the row has that key, else "" (L320-326);
+  `exit_reason or "EOD"` (L347), mapped by `{"SL_HIT": "SL", "TGT_HIT": "TGT", "EOD": "EOD"}` with default "EOD"
+  (L350-355); `entry_time or created_at` parsed by `_parse_ts` (L358-359); `exit_time` parsed, or, when empty,
+  `self._now().replace(tzinfo=None)` (L360-361); `symbol` (L371, L409 uses `trade["strategy"]`). The DDL makes
+  `sl_initial`, `tgt_initial`, `entry_target_price`, `direction`, `symbol` and `strategy` NOT NULL (core/schema.sql,
+  `trades` table), so the `None` test at L308 cannot fire for a stored row; a 0.0 value passes it.
+- P6-S044 [FACT] Inning 1's figures: `entry_price` as P6-S043; `sl_price = sl_initial`; `tgt_price` = `tgt_initial` from
+  the row, or, only when a strategy dict is wired and holds the trade's strategy with `tgt_method == "RISK_REWARD"`, A09's
+  `calc_tgt_price(direction=direction, entry_price=entry_price, sl_price=sl_initial,
+  rr_ratio=float(strategy.tgt_risk_reward))` (L327-341; on the committed wiring `self._strategies` is `None`, P6-S003,
+  so L346 applies); `exit_price` = the EVENT's `exit_price` (L277, L377), not `trades.exit_price`; `exit_reason` as
+  mapped; `duration_sec = max(0, int((exit_ts - entry_ts).total_seconds()))` (L363); `pnl_per_share, pnl_pct =
+  _calc_pnl(direction, entry_price, exit_price)` (L366); `is_real=True` (L383).
+- P6-S045 [FACT] `_calc_pnl(direction, entry, exit_p)` (ST L803-810): `exit_p - entry` for "LONG", `entry - exit_p` for
+  anything else, and `pnl_pct = pnl_per_share / entry * 100.0` when `entry` is truthy, else 0.0. `_parse_ts(ts_str)`
+  (L864-881) returns `now_ist()` without tzinfo for an empty string or on `ValueError`/`TypeError` (silently, no log);
+  otherwise `datetime.fromisoformat`, converted to IST when aware, with tzinfo removed. `_make_naive(now, ts)`
+  (L884-896) converts an aware `ts` to IST and strips tzinfo, and returns a naive `ts` unchanged.
+- P6-S046 [FACT] Persist and alert: `self._store.insert_inning(inning1)` inside `try:`; on any exception ERROR "failed to
+  insert inning 1 for trade_id=%s: %s" and return, so no alert and no cascade follow (L387-394). `insert_inning`
+  (core/state_store.py L2796-2834) runs one `INSERT INTO innings` of all 15 fields in a `BEGIN IMMEDIATE` transaction
+  (L506-543), writing `entry_ts` and `exit_ts` by `isoformat()` and `is_real` as 1/0; its docstring says it "Raises
+  sqlite3.IntegrityError on UNIQUE(trade_id, inning_number) violation" (L2802-2804; DDL `UNIQUE(trade_id,
+  inning_number)` and `FOREIGN KEY (trade_id) REFERENCES trades(trade_id)`, core/schema.sql TABLE 16). With
+  `alert_per_inning` true, `_send_alert(inning1)` follows (L397-398).
+- P6-S047 [FACT] Cascade to inning 2 (L401-413) only when all four hold, tested in this order: the mapped reason is "SL"
+  or "TGT"; `1 < self._max_innings`; `not self._eod_fired` (read without the lock); and
+  `self._market_windows.is_market_open(self._now())` (core/market_windows.py L132-141: not a trading holiday and the
+  time within the effective open and close of the day). Then `_start_simulated_inning(prev_inning=inning1,
+  strategy_name=trade["strategy"], trade_entry=entry_price, trade_sl=sl_initial, trade_tgt=tgt_initial)`.
+- P6-S048 [INTERPRETATION] A repeated `PositionClosed` for a trade that already has inning 1 cannot add a second inning
+  1: the INSERT violates the UNIQUE constraint, the error is logged and the handler returns (P6-S046). The handler has
+  no other idempotence check. The only exceptions that leave the handler (and reach the publisher as
+  `EventDispatchError`, P6-S040) are those raised outside its try blocks: the trades read (L280-283), the row and float
+  conversions (L292-316), `_parse_ts` cannot raise, the timestamp subtraction (L363, both naive by P6-S045),
+  `is_market_open` (L405) and the parts of `_start_simulated_inning` outside its try (P6-S055).
+
+### 3.3 Ticks, the hit test and the price used (L1-057, P6 side)
+- P6-S049 [FACT] `on_tick(tick)` (ST L221-265): returns when disabled (L228-229) or when no instrument cache is set
+  (L232-234, silently); resolves `cache.get_by_token(tick["instrument_token"]).symbol` inside `try:` and, on any
+  exception, logs WARNING "shadow_tracker.on_tick: unknown instrument_token=%s" and returns (L235-243); then, outside any
+  try, `ltp = float(tick["last_price"])` (L245), `bid = float(tick.get("bid", 0.0) or 0.0)` and the same for `ask`
+  (L248-249). Under `self._lock` it stores `self._last_price[symbol] = ltp` and copies the active innings whose symbol
+  matches (L252-259); outside the lock it calls `_check_hit(ing, ltp, bid=bid, ask=ask)` for each and, on a hit,
+  `self._close_inning(ing, ltp, hit)` (L262-265). The close price is the tick's `last_price` even when the stop was
+  detected on the bid or ask.
+- P6-S050 [FACT] `_check_hit` (ST L768-800): for `direction == "LONG"`, `sl_ref = bid if bid > 0.0 else ltp`; "SL" when
+  `sl_ref <= sl_price`, else "TGT" when `ltp >= tgt_price` (L788-793); for any other direction (treated as SHORT),
+  `sl_ref = ask if ask > 0.0 else ltp`; "SL" when `sl_ref >= sl_price`, else "TGT" when `ltp <= tgt_price` (L794-799);
+  else `None` (L800). The stop is tested first, so a tick that satisfies both returns "SL"; equality counts as a hit.
+- P6-S051 [FACT] (L1-057) The bid and ask come from the feed's parser, which sets both to 0.0 unless the raw tick has a
+  `depth` with buy or sell levels (data/live_feed.py L283-300). The feed subscribes every token in `KiteTicker.MODE_LTP`
+  (data/live_feed.py L191) and sets MODE_LTP again on reconnect (L353); its `set_mode` wrapper (L206-209) has no non-test
+  caller (git grep of `set_mode(` in non-test code: data/live_feed.py L191, L206, L209, L353 only). A05 LF-12 records that
+  an LTP-mode tick carries no depth (A05's statement; the SDK's payload is outside A11). So, in Live, the tracker's bid
+  and ask are 0.0 and `_check_hit` tests the stop on the LTP for both directions (the "falls back to LTP" branch,
+  ST L789, L795, documented at L781-782).
+- P6-S052 [INTERPRETATION] Which tokens produce ticks at all is outside the tracker: the only non-test caller of
+  `LiveFeedManager.subscribe` is OP's exit-retry path (OP L3404, P2's; git grep of `live_feed.subscribe(` and
+  `.subscribe([`), and the committed comment says no token was ever subscribed in production (SYS L494-497,
+  HISTORICAL). Even with `enabled` true, a simulated inning on a symbol that no other path subscribed would receive no
+  tick, so it could close only at EOD, at its entry price (P6-S061); whether ticks flowed in production is UNKNOWN /
+  NOT ESTABLISHED.
 
 ## 4. Events: publishers reaching these handlers, thread and dispatch mode (G26)
 STATUS: IN PROGRESS

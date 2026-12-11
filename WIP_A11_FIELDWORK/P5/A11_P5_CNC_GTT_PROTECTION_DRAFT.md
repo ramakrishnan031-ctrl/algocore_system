@@ -600,7 +600,149 @@ STATUS: DONE
   trade is outside P5 (pointer). (L1-022, R-32, R-33, section 12)
 
 ## 6. Recreate, re-protect, pre-open queue, adoption of orphan GTTs, orphan sweep and cap, soft kill and alerts
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 6.1 Re-protect and recreate
+- P5-S072 FACT (`_reprotect`, CGM L615-621): sends a CRITICAL alert "GTT partial/no-fill re-protect — <symbol>" with
+  the reason, `held`, the row's qty and the trade id (CGM L618-620), then returns `self._recreate(r, held,
+  old_status="TRIGGERED", why=why, critical=True)` (CGM L621). It does not close the trade, book a partial P&L or
+  release any capital for a part that may have filled (CGM L615-621). `held` here is any non-zero value, negative
+  included (P5-S053), and is passed on as the new quantity with no sign check (CGM L621, L634).
+- P5-S073 FACT (`_recreate`, CGM L623-650): inside one try it (1) writes the OLD row's status
+  `set_gtt_state_status(r["gtt_id"], old_status, now)` (CGM L631; own transaction, no from-state predicate), (2) calls
+  `self._placer.forget(trade_id)` (CGM L632), (3) calls `self._placer.place_for_fill(symbol=symbol,
+  exit_side=r["exit_side"], qty=held, sl_price=float(r["sl_trigger"]), tgt_price=float(r["tgt_trigger"]),
+  trade_id=trade_id, tag="recreate")` (CGM L633-636), (4) logs INFO "cnc_gtt_monitor.recreated" with the new gtt_id
+  (CGM L637-639) and (5) unless `critical`, alerts WARNING "GTT recreated — <symbol>" (CGM L640-643), returning
+  `f"recreated:{symbol}"` (CGM L644). On any exception (`except Exception`, CGM L645) it writes
+  `set_gtt_state_needs_review(r["gtt_id"], 1, now)` on the OLD row's id (CGM L646; not inside a try), alerts CRITICAL
+  "GTT re-protect FAILED — <symbol>" ending "Manual intervention required." (CGM L647-649) and returns
+  `f"recreate_failed:{symbol}"` (CGM L650). Because `forget` emptied the cache, place_for_fill takes the place_gtt
+  branch and, through `_persist_state`, inserts a NEW ACTIVE row under the new gtt_id (CG L131-138, L216-221). The new
+  GTT reuses the stored triggers (re-rounded, P5-S018), recomputes both limits with the current offsets and tick,
+  fetches a fresh LTP and re-runs the distance validation (CG L114-121). (L1-023, section 12)
+- P5-S074 INTERPRETATION (which row the next pass reads; L1-023): (a) success: the old row is TRIGGERED or EXPIRED, the
+  new row ACTIVE, and the next pass's `get_active_gtt_states` returns the new row (core/state_store.py L2379-2382);
+  (b) place_for_fill raises (for example the stored stop is now above the LTP after a gap, or no LTP, P5-S021,
+  P5-S022): the old row has already left ACTIVE (step 1 committed in its own transaction) and receives
+  `needs_review = 1`, but the next pass reads ACTIVE rows only, so the latch on a non-ACTIVE row has no effect on the
+  ladder: the trade has no ACTIVE row, drops out of the monitor's ladder and out of the reconciler's delivery exclusion
+  (ORC L865-870; A12's, pointer), and only the CRITICAL alert remains; (c) the status write itself raises (step 1):
+  the except latches `needs_review` on the still-ACTIVE row (if that write succeeds), so later passes stand down on it
+  (P5-S052); (d) the broker accepts the new GTT but its row is not persisted (P5-S028, P5-S029): `_recreate` reports
+  success, the trade has no ACTIVE row, the orphan sweep logs the new GTT as an unknown GTT and leaves it (P5-S080), and
+  the adoption prepass may adopt it (P5-S077).
+- P5-S075 INTERPRETATION (the quantity recreated): the new GTT's quantity is `held`, the account's quantity of the
+  symbol (P5-S049), passed unchanged (CGM L533, L621, L634, L687), not the trade's `qty_filled`.
+
+### 6.2 The pre-open queue
+- P5-S076 FACT (`_queue_preopen`, CGM L668-673): under `self._lock` it stores `self._preopen_queue[r["trade_id"]] =
+  {"gtt_id", "symbol", "exit_side", "sl_trigger", "tgt_trigger", "qty": held}` (a later entry for the same trade
+  replaces the earlier); the queue lives in memory only (CGM L94). It is reached from rung 5 when `in_hours` is false
+  (CGM L535), together with a WARNING alert "GTT missing pre-open — <symbol>" (CGM L536-538). INTERPRETATION: since the
+  poll path calls the monitor only in hours and with `in_hours=True` (ORC L677-687), this branch is reached only from
+  the start-up pass when the market-hours predicate is false (P5-S043).
+- P5-S077 FACT (`_drain_preopen`, CGM L675-689): run first in a pass when `in_hours` is true and the queue is not
+  empty (CGM L119-120); under the lock it copies and clears the queue (CGM L678-680); for each entry it reads
+  `get_active_gtt_for_trade(trade_id)` (CGM L683; `... WHERE trade_id = ? AND status = 'ACTIVE' ORDER BY created_at
+  DESC LIMIT 1`, core/state_store.py L2370-2377; not in a try) and, when a row exists, calls `_recreate(r,
+  int(spec["qty"]), old_status="EXPIRED", why="Y1 pre-open queue drain")` (CGM L687-688), else records
+  `preopen_skip:<symbol>` (CGM L684-686). It does not re-read the broker before recreating: the GTT list and the
+  holding are not re-checked (the gather follows the drain, CGM L119-122), and the quantity is the queued one.
+  INTERPRETATION: an exception from the row read leaves the pass after the queue was cleared, so the remaining queued
+  entries are lost for this process (the next start-up pass re-detects, section 8); if the GTT had in fact reappeared,
+  the drain still places a new GTT and the same pass's orphan sweep then finds the old GTT active with a non-ACTIVE
+  row and deletes it as a leak (CGM L336-357).
+
+### 6.3 Adoption of orphan GTTs (FIX-183 prepass)
+- P5-S078 FACT (`adopt_orphan_gtts`, CGM L159-253): `gtts = self._adapter.get_gtts() or []` in a try; an exception is
+  logged ERROR "cnc_gtt_adoption: get_gtts failed" and the method returns `["adopt_deferred:broker_unavailable"]`
+  without an alert (CGM L173-177). For each element it skips non-dicts (CGM L183-184), statuses other than "active"
+  (CGM L185-186) and a None id (CGM L187-189), and skips any GTT that has a gtt_state row in any status
+  (`get_gtt_state_by_id(gid)`, CGM L190-191; the store converts the id to int when it can, core/state_store.py
+  L2384-2392). It then reconstructs the GTT (CGM L193; P5-S079), finds the open delivery trades of its symbol
+  (CGM L203-205; P5-S080) and warns once instead of adopting when the GTT is unreadable (CGM L194-200), has no
+  candidate trade (CGM L207-213), more than one (CGM L214-220), or a candidate that already has an ACTIVE row
+  (`get_active_gtt_for_trade`, CGM L222-231). Otherwise it inserts an ACTIVE row with the reconstructed fields,
+  `trade_id` of the one candidate and `created_at=now` (CGM L233-240; core/state_store.py L2314-2343, which sets
+  `last_verified_at = created_at`); an insert failure is logged ERROR and labelled `adopt_insert_failed` (CGM
+  L241-245); on success it clears the gid's warn latch, logs INFO "cnc_gtt_adoption.adopted" and returns
+  `adopted:<symbol>` (CGM L246-252). The row reads at CGM L190 and L224 are not in a try: an exception leaves the method
+  and is caught by ORC L706-707 (ERROR log). Adoption never deletes or modifies a broker GTT (CGM L159-253).
+- P5-S079 FACT (`_reconstruct_from_broker_gtt`, CGM L255-282; a staticmethod, decorator L255): it reads
+  `g["condition"]["tradingsymbol"]`, `g["condition"]["trigger_values"]` and `g["orders"]` (CGM L261-264) and returns
+  None unless there is a symbol, at least two trigger values and at least two orders (CGM L265-266); it pairs triggers
+  with orders by position, sorts by trigger value, takes the lowest as the SL leg and the highest as the TGT leg
+  (CGM L268-269), reads each leg's `price` as its limit, the quantity from the SL leg or else the TGT leg, and the
+  transaction type likewise (CGM L270-273); TypeError, ValueError or AttributeError give None (CGM L274-275), as do an
+  empty side or a quantity <= 0 (CGM L276-277). It does not check the legs' product, the exchange, the trigger type,
+  that both legs share one side and one quantity, or that the SL is below and the TGT above any price (CGM L255-282).
+  These are the broker payload fields that A11 parses itself (A04 CS-12). (L1-046, section 12)
+- P5-S080 FACT (`_delivery_open_trades_by_symbol`, CGM L284-302): `self._store.get_all_open_trades() or []` in a try;
+  an exception is logged ERROR and an empty index returned (CGM L289-293), so every orphan GTT then reads as "no
+  trade". The store returns OPEN and PARTIAL trades with the ENTRY orders row's `product` through a LEFT JOIN
+  (core/state_store.py L1432-1466). A row is kept when `PRODUCT_TO_INTENT.get(str(t["product"] or "").upper(), "")` is
+  "DELIVERY" (CGM L295-300), that is product "CNC" or "NRML" (core/constants.py L5-10); a trade with no ENTRY row
+  (product None) is dropped. Trades are indexed by the exact symbol string (CGM L301). The docstring's "DUPLICATE_SYMBOL
+  guarantees ≤1 open trade per symbol" (CGM L286-287) is intent text (A06/A09's gate; not verified here).
+  (L1-051, L1-052, section 12)
+- P5-S081 INTERPRETATION (what adoption can bind): the match is by symbol only; the GTT's quantity, side and trigger
+  levels are not compared with the trade's `qty_filled`, direction, stop or target (CGM L201-240). A GTT placed outside
+  the system for a symbol in which the system has exactly one open delivery trade without an ACTIVE row is adopted
+  as that trade's protection and from then on managed by the ladder (deleted on a flat holding, recreated, finalised).
+  The insert stamps `last_verified_at` although no holding was compared (core/state_store.py L2329-2330).
+- P5-S082 FACT (`_warn_adopt_once`, CGM L304-311): the WARNING alert (source "cnc_gtt_adoption") is sent once per gtt
+  id per process (in-memory set `_adopt_warned`, CGM L100, L308-310); the label is returned every time (CGM L311). The
+  checks themselves rerun on every prepass; only the alert is latched. The set is emptied for a gid only on adoption
+  (CGM L246) and is lost on restart.
+
+### 6.4 The orphan sweep and the 50-GTT cap
+- P5-S083 FACT (`_orphan_sweep_and_cap`, CGM L314-358): `active_ids = {str(r["gtt_id"]) for r in active_rows}`, the
+  ACTIVE rows read at the start of the same pass (CGM L128, L150, L323); `active_broker` = broker entries whose status is
+  "active" (CGM L324-327). If their number `n >= _GTT_CAP_WARN` (45) it alerts WARNING, or CRITICAL when
+  `n >= _GTT_CAP_MAX` (50), "GTT count approaching broker cap" on every such pass, with no once-latch (CGM L49-51,
+  L329-334); both limits are module literals. For each active broker GTT whose id is not in `active_ids` it reads
+  `get_gtt_state_by_id(gid)` (CGM L339; not in a try): with no row it logs forensic "unknown_gtt_left_alone" and
+  records `unknown_gtt:<gid>`, with no alert and no delete (CGM L340-346); with a row in any non-ACTIVE status it logs
+  forensic "orphan_gtt_leak", alerts WARNING "Orphan GTT cleaned — <symbol>" stating "-> deleted", calls
+  `_safe_delete_gtt(gid)` and records `orphan_deleted:<gid>` (CGM L347-357); the alert precedes the delete and does not
+  depend on its outcome.
+- P5-S084 INTERPRETATION (the sweep's snapshot): because `active_ids` comes from the rows read before the ladder ran,
+  a row that the ladder moved out of ACTIVE in the same pass still protects its old GTT from the sweep in that pass;
+  the next pass sweeps it if it is still active at the broker. GTTs placed during the pass are not in `broker_gtts`
+  (gathered earlier) and are not examined until the next pass.
+
+### 6.5 Deletion, quantity mismatch, soft kill, alerts and forensic logs
+- P5-S085 FACT (`_safe_delete_gtt`, CGM L714-718): `self._adapter.delete_gtt(gtt_id)` in a try; any exception is logged
+  ERROR "delete_gtt(%s) failed" and dropped. Callers: rung 4 (CGM L525), the sweep (CGM L356) and the quantity mismatch
+  (CGM L660); none checks the outcome. A04's Live contract: the rate limiter outside its try, then
+  `kite.delete_gtt(trigger_id=int(gtt_id))`, errors translated (broker/zerodha_adapter.py L957-965).
+- P5-S086 FACT (`_qty_mismatch`, CGM L652-666): a forensic log "qty_mismatch" (CGM L657-658); if the GTT is active at
+  the broker, `_safe_delete_gtt(r["gtt_id"])` (CGM L659-660); `set_gtt_state_needs_review(r["gtt_id"], 1, now)`
+  (CGM L661; not in a try); a CRITICAL alert "GTT qty mismatch — <symbol>" whose body says "Wrong-qty GTT cancelled;
+  flagged for manual review. NO auto-recreate, intraday unaffected." (CGM L662-665), sent also when no GTT was present
+  or the delete failed; it returns `qty_mismatch:<symbol>`. The row stays ACTIVE with the latch set. INTERPRETATION:
+  after a mismatch the position has no broker GTT (deleted when present) and the row is skipped by every later pass
+  (P5-S052); because the row stays ACTIVE the reconciler keeps excluding the trade from its own SL checks (ORC
+  L865-883, L975-981; A12's); any extra holding of the same symbol (P5-S049) is enough to trigger this branch.
+- P5-S087 FACT (`_soft_kill`, CGM L720-728): logs CRITICAL "cnc_gtt_monitor SOFT_KILL: %s" (CGM L721), calls
+  `self._ks.soft_kill(reason=f"cnc_gtt_monitor: {reason}", triggered_by="cnc_gtt_monitor")` in a try whose exception is
+  logged ERROR (CGM L722-726), alerts CRITICAL "GTT ownership ambiguity — SOFT_KILL" (CGM L727; sent even if the call
+  raised) and returns `f"soft_kill:{reason[:40]}"` (CGM L728). A13's contract at the call: SOFT_KILL blocks new entry
+  orders and allows exits and monitoring; it is a no-op when already SOFT_KILL and is ignored under HARD_KILL
+  (capital/kill_switch.py L563-584). Consequence for the position (INTERPRETATION): the trade's rows and broker GTTs are
+  left as they are (P5-S061); the monitor never clears the soft kill. Its only caller is the M2 check (CGM L140).
+- P5-S088 FACT (`_alert`, CGM L742-750): with no notifier it returns silently (CGM L744-745); otherwise it calls
+  `self._notifier.send(severity=..., title=f"[{self._mode}] {title}", body=..., source_module=source)` in a try whose
+  exception is logged ERROR (CGM L746-750) (A14's notifier: the call only). The monitor's alerts: WARNING "GTT reconcile
+  deferred" (CGM L443), "GTT missing pre-open" (L536), "GTT recreated" (L641), "GTT exit" (L610), "Orphan GTT cleaned"
+  (L353), the cap at 45 (L331-333) and the adoption warnings (L310); CRITICAL "GTT partial/no-fill re-protect" (L618),
+  "GTT re-protect FAILED" (L647), "GTT qty mismatch" (L662), "GTT ownership ambiguity — SOFT_KILL" (L727) and the cap at
+  50 (L331-333); the paper-only CRITICAL (L428) is out of scope (rule 9). The placer sends no alert (CG L1-262).
+- P5-S089 FACT (forensic logs and time): `_forensic_log` and `_forensic_log_gtt` write WARNING log records
+  "cnc_gtt_monitor.forensic" with the event, ids, symbol and detail, and nothing else (CGM L730-740); no forensic
+  record is written to the database. `_now()` returns `now_ist().isoformat()` (CGM L752-753), the timestamp of every
+  monitor store write.
 
 ## 7. Guards and status writes in this code (from-state predicates; A4 input)
 STATUS: IN PROGRESS

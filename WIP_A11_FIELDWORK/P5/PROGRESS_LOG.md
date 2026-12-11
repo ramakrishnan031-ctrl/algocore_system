@@ -21,3 +21,4 @@
 11-Dec-2026 21:09 IST P5 checker statements P5-S026-P5-S050 done
 11-Dec-2026 21:10 IST P5 checker statements P5-S051-P5-S075 done
 11-Dec-2026 21:12 IST P5 checker statements P5-S076-P5-S100 done
+11-Dec-2026 21:22 IST P5 checker statements P5-S101-P5-S123 done (and P5-S007, P5-S008, P5-S095, P5-S098 revised for main.py L3880)

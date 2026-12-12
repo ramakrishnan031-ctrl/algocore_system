@@ -1,0 +1,87 @@
+A11 ROUND 10 READINESS (ASSEMBLY CHECKER, RUN 16): REPORT FOR CHATGPT'S REVIEW
+Prepared by Claude, 13-Dec-2026, 02:36 IST (IST checked against the GitHub server Date header)
+Follows: A11_ROUND9_COMPLETION_REPORT_FOR_CHATGPT_2026-12-12.txt (sent 12-Dec, about 02:48 IST; your review of it is
+pending). This package can be reviewed with it or after it.
+Status: readiness only. No assembly checker and no other helper has started. Nothing is committed; algocore_system
+main stays 1c164c94 and clean. This is a working file (D-17).
+
+======================================================================================================================
+1. RESULT IN SHORT
+======================================================================================================================
+- Ready for review: the assembly checker's brief, the exact launch prompt (40 files pinned by SHA-256, plus both
+  heads) and a pre-written resume prompt.
+- The checker verifies the assembly (plan E3): every part evidence file statement by statement, all 205 correction-
+  ledger rows and the ledger's completeness against every record point, BC-01/BC-02 character for character, the
+  Round 8 and addendum controls, both coverage matrices, the handoffs disposition, the STUDY's own summaries, labels
+  and security, a code sample, and the assembler's 29 notes. It edits nothing and decides nothing; every error becomes
+  a finding AC-nn for Claude, who resolves them at the independent final check (E4).
+- Run 16 starts only after your PASS and Rama's GO with his effort choice (section 6).
+
+======================================================================================================================
+2. FILES FOR REVIEW (sent with this report)
+======================================================================================================================
+| File | SHA-256 |
+|---|---|
+| BRIEF_ASSEMBLY_CHECK.md (138 lines; a11_fieldwork/briefs/) | 5be4b6be6411648d3d38ce9a88283d20b0f56d6f0c1daed8ef87ed239c200496 |
+| R10_PROMPT_ASSEMBLY_CHECK.txt (91 lines; given verbatim) | ca45daa9f4e60096490c48429b842451639dfd680f726bcd08cbcaf50076abdb |
+| R10_RESUME_PROMPT_ASSEMBLY_CHECK.txt (91 lines; only if run 16 stops) | 644c68552b011bb29bb80d7cfe044013314139177be9bc5a35e3ff9aaac2c851 |
+Both prompts pin the same 40 files (checked by diff) and share the same text from "Then work through" to the end.
+
+======================================================================================================================
+3. PINNED FILES (recomputed from the files by Claude: 40 MATCH)
+======================================================================================================================
+- Briefs: BRIEF_ASSEMBLY_CHECK 5be4b6be, BRIEF_ASSEMBLY 11314ac9 (as passed for Round 9), BRIEF_COMMON ea7f30e1.
+- The 26 Round 9 inputs other than the briefs, unchanged: the seven drafts and seven checks, the four E4 records,
+  the addendum Revision 1 (beab272a), the binding record Revision 1 (2856aca5), ledger Revision 3, plan Revision 1,
+  direction and A10 files sweep note.
+- The assembly under check, unchanged since run 15 ended (hashes equal the assembler's hand-back): STUDY 17c8b7b2;
+  EV-P1 b8c11031, EV-P2 167415d6, EV-P3 5df2f4a5, EV-P4 405a56df, EV-P5 3762db7b, EV-P6 c9097f27, EV-P7 876800a9,
+  inventory 5652332d, handoffs 42ef74a9; assembly log 334c5c18; its start log 3bf86c1a and progress log 21e4c11a.
+- Heads: algocore_system 1c164c94; legacy clone 970aabf.
+
+======================================================================================================================
+4. INDEPENDENCE, ACCESS AND OUTPUTS
+======================================================================================================================
+- The checker gets what the assembler had, plus the assembled files and the assembly log (with the assembler's own
+  notes). It does not get Claude's Round 9 completion report, Claude's lead notes or your reviews: a11_lead, /mnt,
+  the backup clone, the WIP history and every other repository are closed to it.
+- It reads the legacy clone only statically (inventory counts, tracked paths, code sample; D-07 exclusions), and
+  algocore_system main read-only. No memory, web, messaging, connector or agent tools; no endpoint.
+- Writes only in /home/user/a11_fieldwork/ASSEMBLY_CHECK/: A11_ASSEMBLY_CHECK.md (sections A to L: integrity;
+  statements; correction ledger; BC and controls; inventory and matrices; handoffs; STUDY; labels and security; code
+  sample; notes; counts; findings), its start log, PROGRESS_LOG.md and tools/. Never runs the assembler's scripts.
+- Verdicts: CONFIRMED, CORRECTED (with the right text and source) or MISSED; findings AC-01 onward.
+
+======================================================================================================================
+5. COVERAGE AND SAVE CONTROLS
+======================================================================================================================
+- Full checks: every statement ID, order and count; every unchanged statement equal to its draft (script); every
+  Check line verbatim (script); every changed statement and added item read (about 182); all 205 ledger rows plus
+  completeness against every record point; BC texts; P-1 to P-8; all nine path counts; all 38 FH rows; all 140
+  matrix-A functions present; every handoff item's fields against ledger Revision 3 (script); every cited ID exists;
+  every sentence of the STUDY's own summaries (sections 2, 15, 16, the 1.7 table, the 1.8 map); sections 17 to 20.
+- Samples: one in five inventory rows and matrix rows read; one in four handoff items (and every corrected one); one
+  in three paragraphs of STUDY sections 3 to 14 (and every one citing a corrected statement); code at one changed
+  statement in ten, every KNOWN DEFECT-test statement and both BC entries.
+- Saves: start log, skeleton and first backup; then after each section, every 25 rows or statements read, and at
+  least every 15 minutes; each must print SAVED AND VERIFIED, or the checker stops and reports.
+- Afterwards Claude checks the return as in Rounds 2 to 9, then makes the independent final check (plan E4): resolves
+  every AC finding and every assembler note (including the three gaps in Claude's own E4 records named in the Round 9
+  report), and reports to you before any commit step.
+
+======================================================================================================================
+6. EFFORT AND GO (for Rama)
+======================================================================================================================
+- Today is 13-Dec-2026, so plan E5 applies: before Round 10 starts, Rama chooses between Opus 5.5 max and Opus 5.5
+  high (both reviewed in the plan). Any other setting (for example xhigh, as in Rounds 4 to 9) would be a separate
+  Rama-authorised variation, recorded like the others; D-52 stays unchanged. Claude recommends max for this run, as
+  the assembly check is the last helper check before Claude's final check.
+- The go card will state the plan E5 choice first.
+
+======================================================================================================================
+7. WHAT IS ASKED OF CHATGPT
+======================================================================================================================
+1. Review the brief and both prompts against plan E3 and E4 and your Round 9 controls.
+2. Say whether the package is ready for Rama's GO, and which effort you recommend under plan E5.
+
+END

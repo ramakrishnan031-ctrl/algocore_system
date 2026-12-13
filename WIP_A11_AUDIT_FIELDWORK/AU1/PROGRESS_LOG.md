@@ -1,1 +1,6 @@
 13-Dec-2026 19:30 IST AU1 writer skeleton created
+13-Dec-2026 19:30 IST AU1 writer backup after skeleton: SAVED AND VERIFIED wip/a11-fieldwork @ 1a91d25d7a376afe768b03c359af3bd6731bc77f
+13-Dec-2026 19:32 IST AU1 writer: inputs read (briefs, direction, plan REV1, manifest REV2 slice, STUDY sections 1-3, 10-19, EV-P1 in full P1-S001..P1-S164, P1-M01..M04); next: D-54 and decisions, EV-INV FH rows, EV-HO entries, A10/A09 records
+13-Dec-2026 19:34 IST AU1 writer: read D-48 to D-54, D-44, D-07; Doc 04 s.5-6; Doc 08 s.6-11; EV-INV FH rows; EV-HO entries L1-091..099, R-15/49/52/53; A10 AUDIT s.1.6-1.7 and AS-01, AS-09, AS-11, AL-04, AL-08, AL-11..AL-20 rows, AX-04, AX-07; A09 PD-04, PD-19. Next: code re-proof at 970aabf
+13-Dec-2026 19:37 IST AU1 writer: code re-proof at 970aabf in progress (OP L1-2100 read; PARTIAL FILL alert severity omission verified against alerts/telegram_notifier.py L348-356); next OP L2100-2240, L2554-3328
+13-Dec-2026 19:39 IST AU1 writer: code re-proof at 970aabf: OP L1808-2240, L2554-2660, L2825-3330, L3780-3870, L4150-4390, L4576-4640; LIM L25-140, L150-527; CO L58-64, L169-256; FEE L119-212; OM L270-395, L763-770; price_math L95-218; adapter L600-645, L2085-2118; rate_limiter L230-248; core/exceptions hierarchy. Next: draft section 1

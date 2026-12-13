@@ -1,1 +1,5 @@
 13-Dec-2026 19:30 IST AU2 writer skeleton created
+13-Dec-2026 19:30 IST AU2 writer backup after skeleton: SAVED AND VERIFIED wip/a11-fieldwork @ 603df494b27103d31a6ad8f64313307acbf7135a; all 19 pins MATCH and checks (i)-(v) MATCH
+13-Dec-2026 19:32 IST AU2 writer: inputs read (briefs, direction, plan REV1, manifest REV2 structure and AU2 slice, D-52/D-53/D-54, STUDY sections 1, 2, 4, EV-P2 in full: 214 statements P2-S001..S210, P2-M01, M02, M04, M05); next EV-HO entries, EV-INV, STUDY 17-19, then code
+13-Dec-2026 19:32 IST AU2 writer: EV-HO entries (16 primary, 7 added side), EV-INV FH rows, STUDY 17-19, P7-S092/M01/M02, A10 AUDIT record form read; starting code re-proof at 970aabf (TRM first)
+13-Dec-2026 19:41 IST AU2 writer: resumed after context compaction; tool pins re-checked (both MATCH); code re-proof continued (SS L1460-1770, OM L268-395, KS L80-100/L690-754/L1518-1630, SEM L362-395, OP L2600-2700/L3491-4064, LIM L73-130/L430-505, position_helpers L1-70, price_math L95-160, CL L1925-1965, system_config.yaml, main.py wiring); section 1 IN PROGRESS, continues at draft section 1

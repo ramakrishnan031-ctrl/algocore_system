@@ -13,3 +13,4 @@
 13-Dec-2026 12:36 IST assembly checker section C rows C001-C025 read; completeness and mechanical tests run (tools/c_ledger.py) done
 13-Dec-2026 12:37 IST assembly checker section C rows C026-C050 read done
 13-Dec-2026 12:37 IST assembly checker section C rows C051-C066 read (Round 2 record sections 2-9, 13 compared) done
+13-Dec-2026 12:37 IST assembly checker section C rows C067-C091 read (Round 4 record sections 2-6 compared) done

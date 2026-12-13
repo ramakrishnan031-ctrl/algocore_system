@@ -1205,7 +1205,21 @@ STATUS: DONE
 P7-S129 and P7-S130: no AU1 record depends on them. All other records: "Depends on: none".
 
 ## 11. Records observations (not counted)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+No record is changed by these observations; they are for the assembler and Claude. EV-P1 =
+evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md (algocore_system at 5537631, read-only).
+
+| # | Record and place | Observation | Basis at 970aabf | Effect on AU1 |
+|---|---|---|---|---|
+| RO-01 | EV-P1 P1-S021 (EV-P1 L283-288, as corrected at check) and P1-S145 (EV-P1 L1723-1731) | Wrong at the baseline on one point: both say route (b) "sends" the PARTIAL FILL alert when a notifier is wired (P1-S145: the alert "says "SL placed" whenever the protective call returns"). With the wired notifier the call cannot bind: it passes `title`, `body` and `source_module` by keyword and no `severity` (OP L1906-1910), while `TelegramNotifier.send(self, severity, title, body, source_module, ...)` requires it (alerts/telegram_notifier.py L348-356; notifier built at main.py L2628 and passed at L3078). The TypeError is caught and logged at ERROR (OP L1911-1912), so the alert is never sent. A10 AL-04 part (i) already records this; the STUDY's statements, including the check's correction, do not reflect it. | OP L1898-1912; alerts/telegram_notifier.py L348-356; main.py L2628, L3078 | FP-13 records the A11 side; 2.1 A-031 (P1-S159 (m)) is dispositioned CONFIRMED and EXTENDED on this ground |
+| RO-02 | EV-P1 P1-S080 (EV-P1 L799-805) and P1-S159 (a) (EV-P1 L1948-1949) | Source omission: the statement lists the earlier intent texts that say "raise" (OPL3 LIM L32-35; LIM L295-298; OP L2850-2861) and FIX-190's ExitLegsResult docstring, but not the later-dated texts that name the earlier rule and replace it for the TGT leg: docs/locked_decisions.yaml L669-675 ("[SUPERSEDED 2026-07-22, doc-only] … it does NOT "raise"") and OP-LM3's module text OP L45-52 ("[REFINED 2026-07-22, doc-only.]"), nor the tests that pin the behaviour (tests/unit/test_order_placer.py L565-581; tests/integration/test_fix190_incident_replay.py L80-95). EV-P1 has no citation of docs/locked_decisions.yaml at all. What P1-S080 states is correct. | AU1-IS-004, AU1-IS-042, AU1-IS-037 | FP-20 is "MATCH with a recorded conflict" on these sources |
+| RO-03 | EV-P1 P1-S117 (EV-P1 L1264-1269) | Incomplete INTERPRETATION: it states that after a restart the handlers return for an entry with no ENTRY fill-map row, but does not cite why the fill event reaches the handlers at all: the monitor's rehydration (main.py L3952, before the fill-map rebuild at L3955) re-tracks every non-terminal orders row with no leg predicate (core/state_store.py L1057-1078; broker/order_monitor.py L386-440, A04's), ENTRY rows included. What P1-S117 states is correct. | main.py L3952, L3955; core/state_store.py L1057-1078; broker/order_monitor.py L386-440 | FP-16 cites the re-tracking; 2.1 A-034 (P1-S159 (p)) is dispositioned CONFIRMED and EXTENDED |
+| RO-04 | Existing legacy technical record 02_REPOSITORY_AND_FILE_MAP.md (algocore_system doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/), L1896, the order_placer entry | Incomplete: it lists OP line 1906 among "Telegram sends via notifier.send" without noting that this call omits the required `severity` argument and so never sends (RO-01). Descriptive record; no intent source taken from it. | OP L1906-1912; alerts/telegram_notifier.py L348-356 | none (scope note SN-01 on these records) |
+
+Statements without a source: none found in the 168 statements read beyond RO-02's omission; every other statement
+used by an AU1 record carried a file:line that was re-proved at 970aabf (corrections made at the STUDY's check were
+taken as corrected).
 
 ## 12. Scope notes and open points for Claude
 STATUS: IN PROGRESS

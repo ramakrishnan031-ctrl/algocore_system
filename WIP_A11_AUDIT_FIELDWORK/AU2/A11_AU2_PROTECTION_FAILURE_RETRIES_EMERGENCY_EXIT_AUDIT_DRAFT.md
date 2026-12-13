@@ -8,7 +8,7 @@
   checking and assembly; it decides nothing for the project.
 
 ## 1. Scope, method and intent-source search record
-STATUS: DONE (start checks; the end checks are added in 1.1 at the close)
+STATUS: DONE (start and end checks in 1.1)
 
 Abbreviations (BRIEF_AU2): TRM orders/tgt_retry_manager.py; OP orders/order_placer.py; FEE orders/full_entry_engine.py;
 LIM orders/order_protocol_limit.py; OM orders/order_manager.py; SS core/state_store.py; KS capital/kill_switch.py;
@@ -30,7 +30,15 @@ Clone checks at start (13-Dec-2026 19:30 IST, AU2/START_LOG.md):
 | 19 pinned files (briefs, inputs, tools, STUDY, nine evidence files, Decision Register), SHA-256 | as pinned | as pinned | MATCH (all 19) |
 | Tool pins re-checked on resume (19:37 IST) | as pinned | as pinned | MATCH |
 
-Clone checks at end: section 1.1, "End checks" (added at the close).
+End checks (13-Dec-2026 20:26 IST, AU2/START_LOG.md):
+| Check | Expected | Found | Result |
+|---|---|---|---|
+| (i) algocore_system HEAD | 5537631d1fcfc732617cc02c9da02064518fbf51 | same | MATCH |
+| (ii) algocore_system `git --no-optional-locks status --short` | empty | empty | MATCH |
+| (iii) legacy clone HEAD | 970aabf3c78d777d9d34549e021f7c8e756c7bdb | same | MATCH |
+| (iv) legacy clone status | empty | empty | MATCH |
+| (v) legacy clone writable files | none | none | MATCH |
+| 19 pinned files, SHA-256 (tool pins included; also re-checked on the resumes at 19:37 and 20:03 IST) | as pinned | as pinned | MATCH (all 19) |
 
 Inputs read: BRIEF_AUDIT_COMMON.md and BRIEF_AU2.md (in full); the investigation direction (FOCUSED AUDIT QUESTIONS 1 to 8;
 EVIDENCE AND OUTPUT REQUIREMENTS); the AUDIT plan checkpoint Revision 1; the allocation manifest Revision 2 (structure
@@ -46,7 +54,13 @@ L505-526, L690-754, L1518-1630; SEM L362-395 (comparison only); SS L500-575, L14
 L1-70; PM L30-57, L79-81, L95-160, L284-340; MW L1-30, L70-145, L255-268; CL L1925-1965, L2005-2015; SYS L140-210,
 L486-490; core/schema.sql L280-300; main.py L1599-1640, L1745-1780, L2349, L3014-3092, L3138-3160, L3972-3980,
 L4076-4084, L4250-4280; ORC L4440-4470 (pointer only); ZA, LF, IC, broker/rate_limiter.py, core/exceptions.py at the
-lines each record cites.
+lines each record cites. Added while writing sections 3 to 12: OP L2290-2470 (the exit-fill handler's product and
+intent, for RQ-25's consequence only), L2604-2630, L2950-2996; broker/product_resolver.py L95-137; core/constants.py
+L1-14; core/time_authority.py L94-104; broker/order_monitor.py L779-784; main.py L2345-2352, L2504-2525, L2995-3044;
+core/config_loader.py L370-380, L1930-1962, L2010; ZA L555-680, L1383-1465, L2091-2110; broker/rate_limiter.py
+L200-246; config/expected_managers.yaml L191-197; tests/unit/test_tgt_retry.py (test names and L225-232);
+docs/SYSTEM_MAP.md L1370-1416, L1860-1880; docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L34-72,
+L125-142, L250-266; alerts/delivery.py (definition line of send_alert_recorded only).
 
 Searches run (every `git grep` in the legacy clone with the four D-07 exclusions ':(exclude)config/accounts.csv'
 ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'; no recursive grep was used):
@@ -114,7 +128,7 @@ L193 ("ctor: main.py:2722") against main.py L3144 (section 11).
 | Q8 (AU2 keys) Definition, schema, loader, default, validation, read sites, overrides, fallbacks, effectiveness | MATCH RQ-32 (`tgt_retry`, four keys, R-21), RQ-41 (`capital.emergency_exit_buffer_pct`, L1-011 added side); RQ-02 (no key for the market window); section 1.3 row 1 |
 
 ## 2. Disposition of every allocated item
-STATUS: DONE (record IDs re-verified against sections 3 and 4 at the close)
+STATUS: DONE (record IDs re-verified against sections 3 and 4 at the close, 20:26 IST)
 
 Slice counts (inputs/allocation/AU2_ALLOCATION.txt): A 29, B 16, C 0, D 0, E 15, F 18, G 14, H 1 (93 lines); every line
 below once. Added-side items (7) and the part-level H34 list (12) are listed as BRIEF_AU2 section 1 asks; they are not

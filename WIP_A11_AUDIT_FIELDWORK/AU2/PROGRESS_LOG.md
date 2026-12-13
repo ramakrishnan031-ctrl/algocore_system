@@ -38,3 +38,5 @@
 13-Dec-2026 20:24 IST AU2 writer section 9 done; records none (AU2-IS-001 to AU2-IS-071 listed with quotes)
 13-Dec-2026 20:25 IST AU2 writer sections 10 and 11 done; records none (A-051 row marked NARROWED in effect)
 13-Dec-2026 20:26 IST AU2 writer section 12 done; records none (scope notes, deviations a to c)
+13-Dec-2026 20:26 IST AU2 writer end checks: (i) to (v) MATCH; 19 pins MATCH (tool pins included); logged in START_LOG.md
+13-Dec-2026 20:27 IST AU2 writer draft complete: sections 1 to 12 DONE; records RQ-01-RQ-49 (31 ISSUE, 0 UNKNOWN, 18 MATCH); slice lines 93 of 93 dispositioned; final backup follows

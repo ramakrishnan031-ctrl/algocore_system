@@ -22,3 +22,9 @@
 13-Dec-2026 19:30 IST AU2 writer start: (iii) git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
 13-Dec-2026 19:30 IST AU2 writer start: (iv) git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short = MATCH (empty) (expected: nothing)
 13-Dec-2026 19:30 IST AU2 writer start: (v) find legacy clone ! -type l -perm /222 -print -quit = MATCH (no output) (expected: no output)
+13-Dec-2026 20:26 IST AU2 writer end: 19 pinned files (briefs, inputs, tools, STUDY, nine evidence files, Decision Register) SHA-256 re-computed = MATCH (all 19, including tools/backup_wip_audit.sh and tools/scan_identifiers.py)
+13-Dec-2026 20:26 IST AU2 writer end: (i) git -C /home/user/algocore_system rev-parse HEAD = 5537631d1fcfc732617cc02c9da02064518fbf51 MATCH
+13-Dec-2026 20:26 IST AU2 writer end: (ii) git --no-optional-locks -C /home/user/algocore_system status --short = MATCH (empty)
+13-Dec-2026 20:26 IST AU2 writer end: (iii) git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH
+13-Dec-2026 20:26 IST AU2 writer end: (iv) git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short = MATCH (empty)
+13-Dec-2026 20:26 IST AU2 writer end: (v) find legacy clone ! -type l -perm /222 -print -quit = MATCH (no output)

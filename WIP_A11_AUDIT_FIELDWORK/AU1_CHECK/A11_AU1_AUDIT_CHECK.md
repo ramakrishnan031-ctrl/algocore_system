@@ -5,7 +5,7 @@
   746fd9847deb6c56fe4e5efa42100717db4912ef765c8498c51690a20e207704 (MATCH with the pinned value).
 - Baseline (legacy, DEAD / REFERENCE ONLY): trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (5537631).
-- Started: 13-Dec-2026 21:00 IST. Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU1.md, BRIEF_AU1_CHECK.md.
+- Started: 13-Dec-2026 21:00 IST. Finished: 13-Dec-2026 21:48 IST (sections A to I DONE). Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU1.md, BRIEF_AU1_CHECK.md.
 
 ## Section A — Record verdicts
 STATUS: DONE (13-Dec-2026 21:30 IST)

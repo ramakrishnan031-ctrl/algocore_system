@@ -56,3 +56,12 @@ for n, name, id_ in left:
     if not ok: final.append((n, name, id_))
 print('pairs with no in-range reference attributable to the function\'s own file:', len(final))
 for f in final: print('  L%d %s | %s' % f)
+print('\n=== ranges and in-range numbers for the pairs left by the third pass')
+for n, name, id_ in final:
+    ab, a, b, part = FUNCS[name]
+    t = e_mat.EV[id_]
+    hs = []
+    for m in re.finditer(r'L(\d+)(?:-(\d+))?', t):
+        x, y = int(m.group(1)), int(m.group(2) or m.group(1))
+        if x <= b and y >= a: hs.append(t[max(0, m.start() - 45):m.end()])
+    print('L%d %s (%s L%d-%d) | %s | %s' % (n, name, ab, a, b, id_, ' || '.join(hs) or 'no in-range number'))

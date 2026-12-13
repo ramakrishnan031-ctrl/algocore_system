@@ -1573,7 +1573,59 @@ with the addendum's text. Verdict: CONFIRMED.
 D.9 Counts: CONFIRMED 8 (D.1, D.2, D.3, D.4, D.5, D.6, D.7, D.8); CORRECTED 0; MISSED 0.
 
 ## E. Source file inventory and coverage matrices
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 12:48 IST)
+
+Method: static reading of the legacy clone at 970aabf only (git ls-tree -r --name-only 970aabf; git show 970aabf:<path>
+piped to wc -l and wc -c); config/accounts.csv, listed in EV-INV as "not opened (D-07)", was checked for presence in
+the tree listing only and not opened. tools/e_inv.py compares the counts with EV-INV sections 1 and 3; tools/e_fh.py
+compares section 2 with ledger Revision 3 section 4 (fixed-width columns joined); tools/e_mat.py and e_mat2.py compare
+matrix A with plan annex 1 and test each (function, statement) pair against the convention EV-INV section 0 states
+(the final text names the function, or cites a line inside its range in its file), with three passes and the pairs
+left read in full; tools/e_matb.py does the same for matrix B. Owners were read against the index's Paths lines and
+Appendix A (algocore_system main, MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md).
+
+E.1 The nine A11 paths (EV-INV L37-L45): lines and bytes equal the baseline for all nine; totals 4,886 lines (plan
+annex 1: 4,886) and 219,589 bytes (INV-S02). Verdict: CONFIRMED 9.
+
+E.2 FH-01 to FH-38 (EV-INV L52-L92): code text, A10 source and part equal ledger Revision 3 section 4 (L875 onward)
+for all 38 rows (the two script differences, FH-36 "clamp_exit_into_ band" and FH-38 "SmartTgtManager ._modify_co_sl",
+are the ledger's own line wraps, which EV-INV joins correctly). Verdict: CONFIRMED 38.
+
+E.3 Other cited files (EV-INV L100-L197, 98 rows): every path is tracked at 970aabf and every line count and byte
+count equals the baseline (config/accounts.csv: tracked, "not opened (D-07)", as the row says). Owners read against
+the index: 97 right (Paths lines L22, L57, L66, L75, L84, L93, L102, L111, L120, L129, L138, L156, L165, L174, L183,
+L192; Appendix A rows L290, L299, L309, L311, L316, L319, L328, L331, L358, L371). No row is marked unresolved.
+- CORRECTED (AC-07): EV-INV L173, regime/runner.py, owner "A07 (index L111)". Index L111 (A07) names only "the
+  relevant regime/ and v3_chain/ integration call sites"; the folder regime/ is in A18's Paths line (index L219,
+  "### A18 — V3, shadow and allocation extensions", Paths: `regime/`; `v3_chain/`; `allocation/`). By EV-INV's own
+  rule (the topic whose Paths line names the file or its folder) the owner is A18 (index L219). The file is cited
+  only in a Check line (EV-P2 L99) and a P7 Check line; no statement text depends on the owner.
+Verdict: CONFIRMED 97, CORRECTED 1.
+
+E.4 Coverage matrices.
+- Matrix A (EV-INV L214-L353): 140 rows, one per function of plan annex 1, in annex order, with the annex's names,
+  ranges and parts (no row missing, none twice); every cited statement ID exists in the evidence files. Of the
+  statement-function pairs, all but 21 meet EV-INV's own convention. CORRECTED (AC-08): 21 pairs in 17 rows cite a
+  statement whose only line number inside the function's range belongs to another file (the range test was applied
+  without the file): L218 STM.disable - P7-S106 (index L228, L231); L220 STM.unregister_trade - P3-S094
+  (capacity.py L304-L307); L230 STM._modify_co_sl - P3-S034 (config/system_config.yaml L645); L231
+  STM._is_terminal_order_error - P3-S016, P7-S034 (core/schema.sql L713-730, L714); L232 STM._round_sl_to_tick -
+  P3-S016 (core/schema.sql L729); L245 BEM._advance_sl - P3-S066 (core/schema.sql L343-346); L249 SBM._tick_for -
+  P3-S008 (core/evidence_artefact_manifest.txt L78); L257 SEM.__init__ - P4-S150 (breakeven_manager.py L104-112),
+  P7-S106 (index and other files' lines); L264 SEM._is_confirmed_break - P4-S143 (core/schema.sql L291-300); L305
+  ST.__init__ - P6-S136 (reports/daily_report.py L127, a docs line); L307 ST.is_tracking - P6-S132, P6-S138
+  (config/expected_managers.yaml L205-211); L310 ST._on_eod_complete - P6-S136 (docs/report_data_contract.md L421);
+  L314 ST._send_alert - P6-S138 (core/schema.sql L738); L316 ST._today_ist - P7-S034 (core/schema.sql L761); L322
+  CG.__init__ - P7-S099 (ledger item "L1-062" read as lines 1-62); L325 CG.place_for_fill - P5-S023
+  (config/strategy_direction_registry.yaml L99-121); L337 CGM._orphan_sweep_and_cap - P5-S007 (ORC L335,
+  config/expected_managers.yaml L325-329), P7-S055 (a script's L345). None of these statements names the function.
+  Right text: drop those 21 IDs from the 17 rows; every row keeps other statements, so INV-S08 (140 covered, 0 not
+  covered) still holds.
+- Matrix B (EV-INV L363-L400): 38 rows, FH-01 to FH-38 once each; all 432 cited IDs exist; every pair names the row
+  ID, a name the row gives, or a line inside the row's range in its file (8 pairs checked by reading: P4-S076, P4-S084,
+  P4-S089, P3-S007, P1-S132, P1-S136, P1-S160, P2-S195). Verdict: CONFIRMED.
+
+E.5 Counts: CONFIRMED 9 + 38 + 97 + 1 (matrix B) + 1 (matrix A structure) = 146; CORRECTED 2 (AC-07, AC-08); MISSED 0.
 
 ## F. Prior-topic handoffs
 STATUS: IN PROGRESS

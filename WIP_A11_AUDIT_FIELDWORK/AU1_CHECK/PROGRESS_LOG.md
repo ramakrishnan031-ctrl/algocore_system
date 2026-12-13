@@ -14,3 +14,4 @@
 13-Dec-2026 21:32 IST AU1 checker: section C DONE (proposed FP-40 ISSUE, proposed FP-41 ISSUE; other missed items placed in record corrections)
 13-Dec-2026 21:34 IST AU1 checker: section D re-search under way; FP-03 revised to CORRECTED (tgt_retry.enabled latent part), FP-36 note extended (M-C8 texts neutral), FP-40 intent extended (reconciler STATE_UNKNOWN classifier, T2 test)
 13-Dec-2026 21:38 IST AU1 checker: section D DONE (10 families; AU1C-IS-001 to AU1C-IS-012 added; corrections to AU1-IS-004/005/007/014/037/038/042/043/047); section status lines aligned (top lines of A to D now DONE; D's draft time 21:40 corrected to 21:38)
+13-Dec-2026 21:41 IST AU1 checker: section E DONE (11 rows: 7 inherited, 4 added-side; CONFIRMED 10, CORRECTED 1: B-097 A11-side record FP-36 result; A10 AL-15 unchanged)

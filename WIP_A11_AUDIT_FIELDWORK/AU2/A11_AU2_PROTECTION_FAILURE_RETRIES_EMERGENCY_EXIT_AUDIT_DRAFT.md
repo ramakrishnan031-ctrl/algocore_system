@@ -1565,4 +1565,48 @@ STATUS: DONE
 | 5 | EV-P2's index of points (P2-S208) | it does not list two subjects that its own statements state as FACT: the "(DEBUG only)" comment over an INFO log (P2-S031, RQ-30) and the shared triggered_by literal (P2-S120, RQ-31) | recorded as AU2 records; see section 12, point 4 |
 
 ## 12. Scope notes and open points for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+AU2 decides nothing for the project; each point below is for Claude.
+
+1. Q7 (AU2 share): sources of truth and divergence points on the failure paths.
+   - TGT-retry state: the trades table (flag, count, last stamp) is the source of truth and survives a restart
+     (RQ-33, RQ-34); its writes carry no status predicate (RQ-04).
+   - "SL standing" and "TGT live": read from the local orders table only, never from the broker (Guard 1, Guard 2,
+     the exit retry's SL-exists check, the resting-exit cancel). Divergence arises when a leg is live but unrecorded
+     (RQ-28, RQ-29), when a cancel's outcome is unknown (RQ-23), when two threads race (RQ-24), or when A12's G5b SL
+     lands (H-3's accepted residual; RQ-40).
+   - Exit-retry queue: memory only; lost at a restart (RQ-27).
+   - Emergency exit: the broker's net position decides side and quantity (RQ-49), but across products (RQ-16) and
+     with a silent fallback (RQ-17); EXITING is written after the order with no predicate (RQ-14); the close is stored
+     as EOD_SQUAREOFF (RQ-21).
+   - Kill state: A13's. P2's exit paths do not read it (RQ-13); the kill record names the wrong trigger for P2's
+     calls (RQ-31).
+   - Stored values: the TGT price is pre-snap (RQ-26); the fill-map protocol label overrides the ENTRY product at the
+     exit fill (RQ-25).
+2. SQ-1 and SQ-2 stay P7-S119 and P7-S120, allocation notes, unchanged. RQ-25 records the A11 facts of SQ-1's
+   subject (no protocol or DELIVERY test on the TGT-only chain; P2-M02 as adopted); RQ-10 and RQ-40 meet SQ-2's
+   subject (the G5b recovery SL against a queued exit retry). Neither is a question for Rama.
+3. RQ-07: KNOWN DEFECT (provisional) is given, where EV-P2's check of P2-S085 to P2-S087 left condition (c) not
+   established. Evidence for (c): the adapter's _resolve_tick keeps unknown symbols placeable (ZA L1383-1390,
+   AU2-IS-052), the 23-Jun record shows silver/ETF names absent from instruments.csv being traded (docs/SYSTEM_MAP.md
+   L1415, AU2-IS-064), and LIMIT_TRIPLE, the only protocol with this queue, is the placer's default (OP L555, L961).
+   For Claude: keep or withdraw the classification.
+4. Records beyond the 29 points: RQ-30 (from P2-S031) and RQ-31 (from P2-S119 and P2-S120) are AUDIT findings on
+   facts the STUDY states but does not index; the MATCH records RQ-32 to RQ-49 cover statements and inherited items.
+5. Contested KNOWN DEFECT readings, no classification given: RQ-06 (condition (d): "NEVER raises" absolute or scoped)
+   and RQ-26 (condition (d): "gate-approved (clamped) price" against "actually placed at the broker").
+6. Reachability-dependent records: RQ-25 (whether A12's recovery adoption flags a CO or CNC trade), RQ-29 (inputs or a
+   shutdown abort), RQ-28 (a non-committed product_map). Their severity is "latent" on that basis.
+7. Deviations, recorded in PROGRESS_LOG.md:
+   - (a) The planned MATCH IDs were shifted by one (RQ-31 to RQ-48 became RQ-32 to RQ-49) when RQ-31 was found. No
+     MATCH record had been written; only forward references in sections 1 to 3 moved, consistently, and backups
+     before 20:14 IST carry the old forward references. BRIEF_AUDIT_COMMON section 6 says "no ID reused or
+     renumbered": for Claude to accept or have the IDs restored.
+   - (b) One python3 -I -B helper was run from standard input rather than from AU2/tools/, on this part's own draft
+     only (19:46 IST).
+   - (c) The backup-result lines for 19:51 to 20:01 IST were appended to the progress log together at 20:03 IST; each
+     backup had printed SAVED AND VERIFIED at the time.
+8. Draft Rama questions D-01 to D-05 (section 8) are drafts only; nothing was raised.
+9. Boundaries kept: FH-36 cited only; A04 contract only; A09 call, inputs, value and use only; A13 call and
+   consequence; A12 pointers; live branch only. No credential, account or exposure subject was examined (D-07).

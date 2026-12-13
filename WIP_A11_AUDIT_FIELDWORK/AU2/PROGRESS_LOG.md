@@ -37,3 +37,4 @@
 13-Dec-2026 20:22 IST AU2 writer section 9 IN PROGRESS; records none (section 1.3 aligned with the intent-source IDs: AU2-IS-045 narrowed to L1408-1409; 046 gains L68; 048, 052, 057, 060, 064 to 071 added; continues at section 9)
 13-Dec-2026 20:24 IST AU2 writer section 9 done; records none (AU2-IS-001 to AU2-IS-071 listed with quotes)
 13-Dec-2026 20:25 IST AU2 writer sections 10 and 11 done; records none (A-051 row marked NARROWED in effect)
+13-Dec-2026 20:26 IST AU2 writer section 12 done; records none (scope notes, deviations a to c)

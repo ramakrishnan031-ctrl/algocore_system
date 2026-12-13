@@ -730,6 +730,118 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Depends on:** none.
 - **Rama:** not needed.
 
+##### FP-13 — Alert texts against the protective state: the ORDER PLACED body marks the stop and target as done before any protective order exists, and the PARTIAL FILL body says "SL placed" whatever the placement did; the PARTIAL FILL call omits the required `severity`, so it is never sent (ISSUE)
+
+- **Area and flow:** (1) ORDER PLACED (OP L1733-1763, body OP L844-869, tick marks at L867; FH-38, cited only) sent on
+  acceptance of the entry, before the fill; P1's success route then sends no alert (OP L3104-3126: INFO log, and the
+  after-check alerts only on a mismatch, OP L4358-4385). (2) PARTIAL FILL (OP L1898-1912): after the protective call
+  on route (b) (OP L1880-1896), whose result is None and unread, the body says "SL placed for {qty_filled} shares |
+  unfilled portion cancelled" (OP L1901-1904); the call `self._notifier.send(title=..., body=..., source_module=...)`
+  (OP L1905-1909) has no `severity`, which `TelegramNotifier.send` requires (alerts/telegram_notifier.py L348-356; the
+  notifier is built at main.py L2628 and passed at L3078), so a TypeError is raised, caught and logged ERROR (OP
+  L1910-1912).
+- **Issue category:** Intended against actual (alert content against state); Failure handling (an alert that cannot be
+  sent). Examined also: consistency across components (no alert reports the result of the first protection).
+- **Intended behaviour and source:** AU1-IS-024 (the alert texts as statements of state: OP L867 tick marks after SL and
+  TGT; OP L1903 "SL placed for {qty_filled} shares"); AU1-IS-051 (OP L1898: "FIX-130 (Item 16): Telegram alert for
+  partial fill"); AU1-IS-026 (OP-NS1, OP L116-120: SL and TGT "DEFERRED to fill time"); A10 AS-11's sources, notably
+  docs/audit/audit_05jul2026.md L695 as A10 records it ("Make the ORDER PLACED alert honest"); a contradictory source:
+  OP L213 ("Does not send Telegram alerts (alerts/ module's job)", AU1-IS-050; stale). HISTORICAL.
+- **Actual code path:** OP L844-869, L1733-1763, L1880-1912, L3104-3126, L4358-4385; alerts/telegram_notifier.py
+  L348-356; main.py L2628, L3078.
+- **Actual behaviour and effective value:** FACT: at ORDER PLACED time no stop or target order exists; on P1's success
+  route no alert reports the placed protection. FACT: the PARTIAL FILL text is built after a call whose outcome is not
+  read, so it would say "SL placed" also after the generic route (emergency exit, hard kill), the SL-only failure routes
+  or a zero-quantity skip; with the wired notifier it is never sent (A10 AL-04 part (i), not re-decided here).
+- **Evidence and reasoning:** P1-S021, P1-S024, P1-S145, P1-M03 (lead: A10 AS-11, A10 AL-04). Records observation RO-01
+  (section 11): P1-S021 and P1-S145 say the PARTIAL FILL alert is sent.
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: alert texts that state a protective
+  state the code has not established (intended against actual for the texts' own claims), on the A11 side of A10
+  AS-11 and A10 AL-04. KNOWN DEFECT: for the texts, not considered: (a) fails (no mechanism); for the delivery, A10
+  AL-04's consideration stands (a prior topic's KNOWN DEFECT consideration keeps that topic's record).
+- **Severity or impact:** not minor: the operator's view of whether a position is protected is affected.
+- **Owner:** A10 (the bodies and the PARTIAL FILL call: AS-11, AL-04 unchanged); A11 (the protective state the texts
+  report; no A11 alert on the success route); A14 (delivery, cited).
+- **Cross-reference:** P1-S159 (m); A10 AS-11 (L1-093); A10 AL-04; FP-10 part (i) (the smart-target line); FP-04.
+- **Depends on:** none.
+- **Rama:** not needed for the record (A10-31's treatment stays OPEN, unchanged).
+
+##### FP-14 — Absent input checks before the first placement: fill price, stop side and sign, target sign, quantity type, existing exits (ISSUE, latent)
+
+- **Area and flow:** the three handlers (OP L1808-1912, L1936-2087, L2089-2171) and the protective methods, whose only
+  guard is `qty_filled <= 0` (OP L2863-2868, L3157-3162); LIM.place_exits (LIM L270-525), whose only price tests are
+  inside the band clamp (LIM L323-367; FH-36, cited only).
+- **Issue category:** Weakness (missing validation); Logic and calculation (a sentinel used as a price); Failure
+  handling. Examined also: intended against actual (FIX-013's "actual fill price"), flow and state.
+- **Intended behaviour and source:** AU1-IS-041 (OP L2870-2871: "Recalculate TGT from actual fill price to preserve
+  R:R"); AU1-IS-005 (OP L2842-2845: "qty_filled is the ACTUAL filled qty"); AU1-IS-052 (LIM L281-282: `entry_fill`
+  "0.0 -> fail open, no polarity check", which states the side check's fail-open, not a price for the target);
+  AU1-IS-033 (the NOCIL gate: a stop on the wrong side "cannot be stopped"). No source found states that a missing price
+  may be used as 0.0 (as A10 AL-08 records). HISTORICAL.
+- **Actual code path:** OP L1831-1833 (route (b): event values unconverted), L2023-2024 (route (c): `float(
+  event.avg_fill_price or 0.0)`), L2160-2161 (route (a): `int()`, `float()`); OP L2863-2868; orders/price_math.py
+  L201-204 (`calc_sl_limit_price` ValueError for a trigger <= 0); broker/zerodha_adapter.py L2097-2100 (qty must be
+  an int > 0), L2106-2115 (price and trigger > 0; A04's); orders/price_math.py L356-358 (side check only with
+  `entry_fill > 0`; FH-36, cited only).
+- **Actual behaviour and effective value:** FACT: (1) no `avg_fill_price > 0` test on any route; 0.0 reaches the
+  target computation and `entry_fill` on routes (b) and (c) (FP-15 for LONG; SHORT: SL-only with band data, else FP-01).
+  (2) No test that the stop lies on the protective side of the fill unless band data exists and the fill is positive; a
+  non-positive stop raises in `calc_sl_limit_price` before any order (generic route: emergency exit, hard kill). (3) No
+  target-sign test (FP-01 when there is no band data). (4) No quantity-type conversion on routes (b) and (c): a non-int
+  makes the adapter raise ValueError at the SL, before any order (generic route). (5) No test for protective orders
+  already existing for the trade; duplicates are prevented only by the fill-map pop (FP-22) and detected after the
+  fact by the after-check's DUPLICATE test (OP L4278-4284). INTERPRETATION: the code-defined sources set side, direction
+  and integer quantities at place() (FH-38, cited only), so (3) for a positive fill and (4) are not reached on the
+  committed path; (1) depends on the monitor's figures (A04's).
+- **Evidence and reasoning:** P1-S010, P1-S019, P1-S032, P1-S079, P1-S133, P1-S134, P1-S136 (lead: P1-S019).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a weakness the code demonstrates,
+  with consequences shown in FP-01 and FP-15: inputs that the code's own texts treat as actual fill values are used
+  unchecked. KNOWN DEFECT: not considered for the absent checks: (a) fails (no mechanism); the consequences are
+  considered in FP-01 and FP-15.
+- **Severity or impact:** latent (needs a 0.0 or non-int figure from the monitor, a server answer whose form is not
+  established, or a stop on the wrong side from the entry path). Not minor (protective orders and the detection of an
+  unprotected position are affected when reached).
+- **Owner:** A11 (the absent checks on P1's routes; files A10's); A10 (the values at the handoff, AL-08 unchanged);
+  A04 (the monitor's figures and the adapter's checks, cited); A09 (formulas, cited only).
+- **Cross-reference:** P1-S159 (n); FP-01; FP-15; FP-22; FP-08; A09 PD-04 (R-15, added side); A10 AL-08 (L1-095).
+- **Depends on:** none.
+- **Rama:** not needed.
+
+##### FP-15 — A 0.0 fill price on a LONG entry gives a target of the stop times the ratio, and the after-check records `exits_verified = 1` ("ok", or a clamp note) (ISSUE, latent; KNOWN DEFECT considered, not given)
+
+- **Area and flow:** route (b) OP L1833 → L1882-1888, or route (c) OP L2024 → L2072-2078 → `_place_limit_triple_exits(
+  avg_fill_price=0.0)` → `calc_tgt_price` at OP L2872-2879 (FH-36, cited only: for LONG `entry + |entry - sl| x rr`,
+  orders/price_math.py L113-116) → `place_deferred_exits(..., entry_fill=0.0)` (OP L2907) → LIM: side checks off
+  (orders/price_math.py L356-358, cited only); with band data the target is clamped down only if above the band → rows
+  (OP L2996-3025) → after-check (OP L3120-3126): intended target = the unclamped value; clamp price = `legs.tgt_price`
+  if clamped.
+- **Issue category:** Logic and calculation (a sentinel used as a fill price); Intended against actual (verification).
+  Examined also: flow and state (the stored verdict), weakness.
+- **Intended behaviour and source:** AU1-IS-041 (FIX-013, OP L2870-2871); AU1-IS-014 (OP L4225-4226: "verify the
+  just-placed SL/TGT exits landed at the intended price + qty"); AU1-IS-052 (LIM L281-282: "0.0 -> fail open, no
+  polarity check", the side check only). HISTORICAL.
+- **Actual code path:** OP L1831-1833, L1880-1888, L2023-2024, L2070-2078, L2872-2879, L2896-2908, L2996-3025,
+  L3120-3126, L4182-4211, L4300-4331.
+- **Actual behaviour and effective value:** FACT: for a LONG entry with a 0.0 fill the target is `|sl| x rr` (with the
+  committed `tgt_risk_reward` 1.5 in the strategy files, 1.5 times the stop price; FACT about the files); without band
+  data it is sent as computed and the after-check compares the row with the same value: verdict 1, "ok"; with band
+  data and a target above the band it is clamped and the difference is clamp-explained: verdict 1, a clamp note, no
+  alert. INTERPRETATION: the verdict records verified for a target derived from a non-price. Occurrence: UNKNOWN /
+  NOT ESTABLISHED (P1-S158 (5)).
+- **Evidence and reasoning:** P1-S010, P1-S074, P1-S081, P1-S097, P1-S098, P1-S146 (lead: P1-S146; A10 AL-08).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: intended against actual (FIX-013's
+  fill-based target and the after-check's verification against a target from 0.0 recorded as verified). KNOWN DEFECT
+  considered: (a) holds; (b) holds (with 0.0 the target and the verdict follow by arithmetic, certain); (c) not
+  established (a 0.0 average on a fill event is a server answer whose form is not established; A10 AL-08 is latent on
+  the same ground); (d) holds (LIM's fail-open text covers the side check only). Not given.
+- **Severity or impact:** latent (needs the monitor to publish a 0.0 average with a positive quantity). Not minor
+  (a protective order far from the market and a verdict that asserts protection).
+- **Owner:** A11 (the protective legs and the verdict); A10 (AL-08: the conversion, unchanged); A04 (the published
+  figures, cited); A09 (`calc_tgt_price` with 0.0, cited only).
+- **Cross-reference:** P1-S159 (o); FP-04; FP-14; FP-01 (the SHORT case); A10 AL-08 (L1-095); A09 PD-19 (R-49).
+- **Depends on:** none.
+- **Rama:** not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

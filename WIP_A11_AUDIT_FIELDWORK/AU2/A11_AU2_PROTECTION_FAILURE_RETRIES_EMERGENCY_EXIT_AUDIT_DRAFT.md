@@ -114,7 +114,184 @@ L193 ("ctor: main.py:2722") against main.py L3144 (section 11).
 | Q8 (AU2 keys) Definition, schema, loader, default, validation, read sites, overrides, fallbacks, effectiveness | MATCH RQ-31 (`tgt_retry`, four keys, R-21), RQ-40 (`capital.emergency_exit_buffer_pct`, L1-011 added side); RQ-02 (no key for the market window); section 1.3 row 1 |
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS
+STATUS: DONE (record IDs re-verified against sections 3 and 4 at the close)
+
+Slice counts (inputs/allocation/AU2_ALLOCATION.txt): A 29, B 16, C 0, D 0, E 15, F 18, G 14, H 1 (93 lines); every line
+below once. Added-side items (7) and the part-level H34 list (12) are listed as BRIEF_AU2 section 1 asks; they are not
+slice lines.
+
+### 2.1 Points for the AUDIT (slice A, 29 lines)
+| Item | Subject in brief | Disposition | Record(s) |
+|---|---|---|---|
+| A-036 (P2-S208 point 1) | Kill-switch call passes no intent; skips under SOFT_KILL too | CONFIRMED (TRM L273-278; KS L510-526); EXTENDED: TRM's own guard comment (L272) and design note (L29-30) give the reason "a kill/flatten is in progress", which SOFT_KILL does not start | RQ-01 |
+| A-037 (point 2) | Market window from module constants; no weekend, holiday or special session | CONFIRMED (TRM L282-290; MW L263-266); EXTENDED: the window is closed at 15:30 inclusive where MW.is_market_open is half-open | RQ-02 |
+| A-038 (point 3) | Failed candidate read is a clean cycle; no crash-loop alert | CONFIRMED (TRM L292-299, L309-324, L129-162) | RQ-03 |
+| A-039 (point 4) | Flag writes: no status predicate; move updated_at | CONFIRMED (SS L1658-1685; TRM L329-383) | RQ-04 |
+| A-040 (point 5) | Wrong-side test only when the quote returns a band | NARROWED: without a band the formula target is on the profit side of the stored entry by construction (PM L100-116 with positive inputs), so the missing test matters for the tgt_initial fallback (OP L2723-2724) | RQ-05 |
+| A-041 (point 6) | place_tgt_only "NEVER raises"; catches only BrokerError | CONFIRMED (LIM L114-120, L543-546, L589); EXTENDED: TRM counts an escape as "failed" (TRM L309-322); on the exit retry's SL-exists route an escape leaves the tick callback (RQ-09) | RQ-06 |
+| A-042 (point 7) | Missing symbol blocks every queued exit retry | CONFIRMED (OP L3444-3453; IC L223-236) | RQ-07 |
+| A-043 (point 8) | Unlocked check-then-set registration; bound method cannot be de-duplicated or removed | CONFIRMED (OP L3398-3423; LF L211-244) | RQ-08 |
+| A-044 (point 9) | No timer: 180 s drop only when a tick fires, no escalation | CONFIRMED as fact; the drop is what the H-3 intent states (OP L444-450, L3499-3504; SYSTEM_MAP L1375), relying on A12's G5b (pointer) | RQ-39 |
+| A-045 (point 10) | Exception in a fired retry loses the other collected entries | CONFIRMED (OP L3485-3489); EXTENDED with P2-M01 (two store reads before the only try, OP L3523, L3536) | RQ-09 |
+| A-046 (point 11) | SL-exists branch discards retry_tgt_for_trade's result | CONFIRMED (OP L3536-3542) | RQ-10 |
+| A-047 (point 12) | SL-only result reaches insert_orders_atomic with price None; TypeError; live SL cancelled; hard kill | CONFIRMED (OP L3664-3703; OM L387; the TypeError step is INTERPRETATION, language semantics) | RQ-11 |
+| A-048 (point 13) | soft_kill texts against the hard kill in the code | CONFIRMED (OP L1802-1804, L3496; OP L141-160) | RQ-12 |
+| A-049 (point 14) | No kill-switch check in the exit retry and the emergency exit | CONFIRMED (OP L3431-3778, L3860-4024) | RQ-13 |
+| A-050 (point 15) | EXITING after the emergency order; "already flat" leaves EXITING with no order | CONFIRMED (OP L3889-3895, L3958-3960); EXTENDED: OP's write has no status predicate, against KS's M-C8 twin (KS L1521-1545); an accepted order that does not fill leaves the trade outside the kill-switch flatten set (KS L93) | RQ-14 |
+| A-051 (point 16) | Resting-exit cancel omits REJECTED | CONFIRMED (OP L3835-3840); EXTENDED: KS (L98, L1604-1611) and SEM (L370-371) use the same four values; OP's own terminal set has five (OP L431-437) | RQ-15 |
+| A-052 (point 17) | Emergency quantity is the symbol's net across products, under the trade's intent | CONFIRMED (OP L3886-3896, L3935; PH L36-42) | RQ-16 |
+| A-053 (point 18) | Failed positions read gives an unlogged fallback; which payloads read as flat | CONFIRMED as corrected at P2 CHECK A (PH L43-45, L62-68; ZA L1266-1288) | RQ-17 |
+| A-054 (point 19) | Price helper outside any try; an exception skips the caller's hard kill | CONFIRMED (OP L3901-3910; callers L3622-3626, L3643-3647) | RQ-18 |
+| A-055 (point 20) | SELL near one tick gives 0.0; adapter refuses; no MARKET fallback | CONFIRMED (PM L148-149, L30-57; OP L3903-3947; ZA L2106-2109) | RQ-19 |
+| A-056 (point 21) | MARKET fallback without the protection band | CONFIRMED (OP L3908-3910, L3929-3937; ZA L505, L531-534) | RQ-20 |
+| A-057 (point 22) | Emergency order recorded with leg "EOD" (exit reason EOD_SQUAREOFF) | CONFIRMED (OP L3963-3985, L415-419, L2299) | RQ-21 |
+| A-058 (point 23) | Failed emergency order sends no alert | CONFIRMED (OP L3938-3947; contrast L4001-4022) | RQ-22 |
+| A-059 (point 24) | _cancel_broker_orders passes a None id; no caller gets an outcome | CONFIRMED (OP L4576-4635; L3698-3701) | RQ-23 |
+| A-060 (point 25) | Two callers of retry_tgt_for_trade on different threads; only the orders-table read guards | CONFIRMED (TRM L313; OP L3541, L2697-2700) | RQ-24 |
+| A-061 (point 26) | Every retried TGT's fill-map entry says "LIMIT_TRIPLE" | CONFIRMED (OP L2784-2793); EXTENDED with P2-M02 (no DELIVERY gate, FEE L213-236), the exit-fill handler's product from the protocol (OP L2326-2337) and ORC L4458-4463 (pointer) | RQ-25 |
+| A-062 (point 27) | Stored TGT and emergency prices are the pre-snap values | CONFIRMED (OP L2746-2769, L3963-3975; ZA L1383-1463 at L628-636, contract only) | RQ-26 |
+| A-063 (point 28) | Restart loses the exit-retry queue with no database trace | CONFIRMED (OP L650-653, L3361-3429) | RQ-27 |
+| A-064 (point 29) | resolve() outside a try on both retry paths; unreachable at the committed product_map | CONFIRMED (OP L2757, L3664; SYS L157-162); EXTENDED: the exit retry's no-resolver branch fires no hard kill (OP L3657-3662), where P1's twin does (OP L2979-2990) | RQ-28 |
+
+### 2.2 UNKNOWN items allocated (none) and the part-level H34 list (STUDY section 17 map)
+No consolidated UNKNOWN item and no Open Issues Register entry is allocated to AU2 (slice C and D: 0 lines).
+| H34 item (P2-S206 / P2-S207) | A11-U map | Static side checked | Result kept | Separate static record |
+|---|---|---|---|---|
+| (a) production values of every key | U-01 | committed values SYS L486-490, L206; loader CL L1931-1960; wiring main.py L3143-3154, L3084 | UNKNOWN / NOT ESTABLISHED | none (MATCH RQ-31, RQ-40 on the committed values) |
+| (b) process across days or on non-trading days | U-02 | TRM window has no calendar test (TRM L282-290) | UNKNOWN / NOT ESTABLISHED | RQ-02 |
+| (c) a flag write on an EXITING or CLOSED row | U-03 | no status predicate (SS L1658-1685) | UNKNOWN / NOT ESTABLISHED | RQ-04 |
+| (d) exit retries queued, fired, dropped, lost, unticked or registered twice | U-02 | OP L3361-3489, L3510-3520 | UNKNOWN / NOT ESTABLISHED | RQ-07, RQ-08, RQ-09 (MATCH RQ-39) |
+| (e) the SL-only result at the exit retry's persist step | U-02 | OP L3650-3703; OM L387 | UNKNOWN / NOT ESTABLISHED | RQ-11 |
+| (f) emergency exit run and result (netted qty, fallback, failed order, tick mismatch, zero or non-finite price) | U-02 and U-10 | OP L3860-4024; PH L27-68; PM L127-153 | UNKNOWN / NOT ESTABLISHED | RQ-16, RQ-17, RQ-18, RQ-19, RQ-22, RQ-26 |
+| (g) SDK and broker on a None cancel id; a failed cancel leaving a live leg | U-14 | OP L4607-4635 | UNKNOWN / NOT ESTABLISHED | RQ-23 |
+| (h) two paths acting on one trade at once | U-03 | no kill-switch test, no in-flight marker (OP L3431-4024) | UNKNOWN / NOT ESTABLISHED | RQ-13, RQ-24 |
+| (i) the terminal-status trigger in the production database | U-11 | core/schema.sql L287-300 (A03) | UNKNOWN / NOT ESTABLISHED | none (cited in RQ-04, RQ-14) |
+| (j) broker protection on a MARKET order sent without the band | U-14 | OP L3929-3937; ZA L505, L531-534 | UNKNOWN / NOT ESTABLISHED | RQ-20 |
+| (k) consumer thread held by a retry; log lines watched | U-07 and U-09 | OP L3488-3489 (retries run on the feed's consumer thread); alert paths | UNKNOWN / NOT ESTABLISHED | RQ-22 (no alert on failure), RQ-09 |
+| P2-S207 HISTORICAL legacy runtime texts (OP L3870-3872; OP L151-155; OP L3758-3762) | U-18 | quoted words re-read at 970aabf | HISTORICAL; runtime UNKNOWN / NOT ESTABLISHED | none (cited in RQ-37, RQ-41, RQ-47) |
+
+### 2.3 Inherited items and records (slice B, 16 lines; fields quoted unchanged from EV-HO, ledger Revision 3; "…" is the ledger's own truncation)
+| Item | Original topic and ID; owner; classification; status; treatment (unchanged) | A11's side | Record(s) |
+|---|---|---|---|
+| B-001 L1-001 | A01 C11. Owner: "A01 for `main.py`, `core/market_windows.py` and `utils/holiday_guard.py`; the consumers' constants belong to A04 (token monitor), A11 (TGT retry), A12 (reconciler), A15 (dashboard, watchman), A20 (pre-flight)." Classification: ISSUE; FACT, INTERPRETATION, OPEN QUESTION. Status: AGREED in part; OPEN QUESTION in part (A01-09: the exact calendar failure behaviour). Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions); A01-09 (OPEN). | TRM uses its own module constants and the inclusive helper, with no weekend, holiday or special-session test; outside the window a cycle is a clean no-op | RQ-02; the kill-switch guard beside it RQ-01 |
+| B-006 L1-006 | A01 B-36. Owner: "A01; the callers' owners (A05 live feed, A06 signal processor and webhook receiver, A10 order placer, A11 shadow tracker, A12 EOD, A18 regime and V3 capture) for their call sites." Classification: ISSUE; FACT. Status: AGREED. Treatment: Group D (AGREED, 06-Nov-2026, with its exceptions). | No P2 caller of the MarketWindows class; TRM passes an IST-aware time to the module function | RQ-42 |
+| B-020 L1-020 | A03 P-05. Owner: "A03 (the setters); A11 (the retry manager); A12 (stuck-EXITING reader); A09 (governor windows)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A03 treatment group TG5 (AGREED, 11-Nov-2026). | TRM's three flag writes and their callers; no status predicate; updated_at moved | RQ-04 |
+| B-090 L1-090 | A09 GA-02. Owner: "A09 (the two queries); A03 (the column's use as a clock, R-13; the writers' SQL); A10, A11, A12 and A13 (the callers that stamp `updated_at`, interface); A07 (SL-13, the script's day key)." Classification: "UNKNOWN / NOT ESTABLISHED, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. UNKNOWN parts (a) to (f): no source states which P&L, which day key, w…". Status: "UNKNOWN / NOT ESTABLISHED (no treatment)". Treatment: "None (UNKNOWN / NOT ESTABLISHED items receive no treatment)". | The TGT flag writes can move a closed row's updated_at on a later day only if a flag stays set on a non-live row (the candidate read selects OPEN or PARTIAL rows, SS L1694-1696; a flag set before the close stays set); the EXITING writes of OP L3817-3829 also move updated_at. The governor's measure stays A09's UNKNOWN | RQ-04, RQ-14 |
+| B-096 L1-096 | A10 AL-09. Owner: "A10 (the texts); A11 (what the protective methods do on failure)." Classification: "ISSUE (minor). FACT; HISTORICAL. The FIX-028 text describes behaviour differently in a way that changes meaning: its "on final failure, trigger soft_…". Status: OPEN QUESTION. Treatment: "A10 batch 8, item 5, T3: treatment OPEN (Open Issues Register A10-40); its finalised Phase 2 consideration carried forw…". | What P2's protective methods do on failure: three LTP retries, then the emergency exit and the hard kill; no soft_kill call anywhere in P2's code; TGT-retry give-up fires no kill | RQ-12 (texts), RQ-37 (behaviour); OIR A10-40 cited only |
+| B-100 L1-100 | A10 AX-09. Owner: "MATCH: the lock use, the synchronous subscription and the transaction rule are as stated. Counted elsewhere: the unlocked sector counters (AE-10); the get-then-pop window (AX-02); the synchronous protective work inside `publish()…". Classification: MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only). Status: n/a (MATCH). Treatment: n/a (MATCH). | The exit-retry map is read and written under its lock; the registration flag is an unlocked check-then-set | RQ-44 (MATCH), RQ-08 (ISSUE) |
+| B-101 L2-01 | A05 IN-07 (D-49). Owner: "A10 (the consumer's code and its classification); A05 (the cache's contract, which the record finds kept)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A05 treatment group TG12 (AGREED, 17-Nov-2026). | The "is None" test cannot run; the raise escapes the tick callback | RQ-07 |
+| B-102 L2-02 | A04 PR-10 (D-49). Owner: "A04 (the helper's symbol-net contract); A13 (the kill switch's flatten and retry decisions; boundary); A10 (the emergency exit; boundary)." Classification: ISSUE; FACT; INTERPRETATION; HISTORICAL. Status: AGREED. Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026). | The emergency exit flattens the symbol's net across products under the trade's intent | RQ-16 |
+| B-103 L2-03 | A04 PR-11 (D-49). Owner: "A04 (the helpers; the adapter's unlogged failure classes are parts RD and RL); A13 and A10 (the callers' logs; boundary)." Classification: ISSUE; FACT; INTERPRETATION. Status: AGREED. Treatment: A04 treatment group TG25 (AGREED, 13-Nov-2026). | The emergency exit logs neither a failed read nor the fallback; a malformed-but-empty payload reads as flat | RQ-17 |
+| B-108 L2-08 | A05 LF-13 (A10 AUDIT pointer). Owner: "A05." Classification: ISSUE; INTERPRETATION; FACT; HISTORICAL. Status: AGREED. Treatment: A05 treatment group TG3 (AGREED, 17-Nov-2026). | OP registers a bound method once per OrderPlacer behind an unlocked flag; never removed | RQ-08 |
+| B-109 L2-09 | A05 LF-17 (A10 AUDIT pointer). Owner: "A05 (the feed); A10 (the subscribing caller); A15 (the census)." Classification: ISSUE; FACT; HISTORICAL; INTERPRETATION. Status: AGREED. Treatment: A05 treatment group TG8 (AGREED, 17-Nov-2026). | The exit retry subscribes a token when the feed and the cache are wired, which the committed wiring does (main.py L3080, L3088) | RQ-43 |
+| B-118 R-09 | A04 OA-16 [record L2283; AFR L780]. Classification and status: ISSUE; FACT; INTERPRETATION; OPEN QUESTION / AGREED. Owner text: "A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback)." AU3 and AU4 add their sides later. | The emergency exit's MARKET fallback passes no market_protection | RQ-20; OIR A04-17 cited only |
+| B-130 R-21 | A02 K-59 [table L2326; not in AFR]. MATCH (AUDIT table; not in AFR). "`tgt_retry` (L486; 4)". Owner text: "A11". | The four keys: definition, loader, defaults, validation, read site, effect | RQ-31 |
+| B-137 R-28 | A03 P-36 [table L1792; not in AFR]. MATCH (AUDIT table; not in AFR). "TGT retry reads and SL lookup". Owner text: "A03; A10, A11". | The candidate, context and SL reads used by TRM and OP; their exception path on the exit retry | RQ-33 (MATCH); RQ-09 (exception path); RQ-15 (SL lookup's five statuses against the cancel's four); OIR A03-33, A03-34 cited only |
+| B-138 R-29 | A03 P-37 [table L1793; not in AFR]. MATCH (AUDIT table; not in AFR). "TGT flag setters (contract part)". Owner text: "A03; A11". | The setters' contract as TRM and OP use it | RQ-34 (MATCH, contract part); RQ-04 (predicate) |
+| B-165 M2 A04 OA-07 | "a broker 429 on "an exit placed by A11 to A13" is raised once to its caller" (pointer, D-42 (2) form; no extra fieldwork) | P2's code meets the subject: TGT-only placement catches a BrokerError as "failed"; the exit retry's TGT leg gives the SL-only result; its SL leg reaches the non-LTP branch; a failed emergency order returns False | pointer to RQ-06, RQ-11, RQ-22, RQ-29 |
+
+Items for which AU2 is an added side (manifest "also: AU2"; not slice lines):
+| Item | Original topic and ID (fields unchanged in EV-HO) | AU2's A11-side facts | Record(s) | Disposition |
+|---|---|---|---|---|
+| L1-011 | A02 K-07, ISSUE; FACT; AGREED in part; OPEN QUESTION in part | The emergency exit reads the configured `capital.emergency_exit_buffer_pct` (main.py L3084 -> OP L593, L624, L3905); no constant bypass in P2's code | RQ-40 | disposition in AU4 |
+| L1-045 | A04 CS-10, ISSUE; FACT; INTERPRETATION; AGREED | Tick from IC.tick_size with DEFAULT_TICK fallback (OP L4026-4034); rounding away from the LTP (PM L148-151); the adapter snaps again (contract) | RQ-40, RQ-26 | disposition in AU4 |
+| L1-084 | A09 PD-05, ISSUE (minor, latent); OPEN QUESTION | The emergency exit neither checks a 0.0 result nor wraps the helper | RQ-19, RQ-18 | disposition in AU5 |
+| L1-097 | A10 AL-15, MATCH | Protection after a kill fires: the TGT retry skips under any kill state; the exit retry and the emergency exit do not check the kill switch | RQ-01, RQ-13 | disposition in AU1 |
+| L1-099 | A10 AL-20, MATCH | P2's uses of the clamped price and `placeable` (LIM L559-577; OP L2741-2748); FH-36 cited only | RQ-05, RQ-26 | disposition in AU1 |
+| R-38 | A04 RD-34, MATCH | _fetch_ltp reads `get_quote_raw` with the "NSE:" key and keeps a positive last_price (OP L4036-4064) | RQ-40 | disposition in AU6 |
+| R-49 | A09 PD-19, MATCH | calc_tgt_price at OP L2715 (positivity test and tgt_initial fallback) and OP L3565 (no test; P2-M04): call site and use only | RQ-05, RQ-29 | disposition in AU5 |
+
+### 2.4 Function coverage (slice E, 15 lines)
+| E-ID | Function (TRM) | Outcome |
+|---|---|---|
+| E-063 | `__init__` L53-98 | RQ-31 (key clamps), RQ-35 |
+| E-064 | `start` L102-120 | RQ-35 |
+| E-065 | `stop` L122-127 | RQ-35 |
+| E-066 | `_loop` L129-138 | RQ-35, RQ-03 |
+| E-067 | `_record_cycle_success` L142-162 | RQ-35, RQ-03 |
+| E-068 | `_record_cycle_failure` L164-181 | RQ-35 |
+| E-069 | `_crash_alert_due` L183-192 | RQ-35 |
+| E-070 | `_fire_crash_alert` L194-214 | RQ-35 |
+| E-071 | `health_snapshot` L216-240 | RQ-35 |
+| E-072 | `_backoff_for` L244-246 | RQ-32 |
+| E-073 | `_is_due` L248-258 | RQ-32 |
+| E-074 | `run_once` L260-267 | RQ-35 |
+| E-075 | `_run_once_locked` L269-324 | RQ-01, RQ-02, RQ-03, RQ-36, RQ-33, RQ-24, RQ-06 |
+| E-076 | `_apply_outcome` L326-383 | RQ-34, RQ-32, RQ-04, RQ-30 |
+| E-077 | `_notify` L385-394 | RQ-32, RQ-34 |
+
+### 2.5 FH coverage (slice F, 18 lines; P2's branches)
+| FH row | Branch (P2 side) | Outcome |
+|---|---|---|
+| FH-11 | TgtOnlyResult LIM L112-128: fields read by OP (placed, unplaceable, ids, tgt_price) | RQ-34, RQ-45; docstring "NEVER raises" RQ-06 |
+| FH-11 | ExitLegsResult LIM L73-109 on the exit retry: tgt_placed not read | RQ-11 |
+| FH-12 | _circuit_limits at its P2 caller LIM L557 (fail-open; band gate only when a band exists) | RQ-05 |
+| FH-14 | _verify_exits_placed at its P2 caller OP L3763 (keywords) | RQ-41 |
+| FH-17 | call OP L2753 (no-resolver cancel of the retried TGT) | RQ-28 |
+| FH-17 | call OP L2776 (persist-failure cancel of the retried TGT) | RQ-45 |
+| FH-17 | call OP L3698 (exit-retry persist-failure cancel of [SL, TGT]) | RQ-11, RQ-23 |
+| FH-17 | call OP L3856 (resting-exit cancel) | RQ-15, RQ-23 |
+| FH-17 | body OP L4576-4635 (P2 side) | RQ-23 |
+| FH-18 | guards (closed, qty, SL standing, live TGT) | RQ-34, RQ-24 |
+| FH-18 | side and intent from the ENTRY product | RQ-25 |
+| FH-18 | TGT computation and tgt_initial fallback (FH-36 cited only) | RQ-05 |
+| FH-18 | placement result handling | RQ-06, RQ-34 |
+| FH-18 | no-resolver branch; resolve() outside a try | RQ-28 |
+| FH-18 | persist, persist failure, fill map, track | RQ-45, RQ-26, RQ-25 |
+| FH-19 | FEE.place_deferred_tgt_only: no intent or DELIVERY test | RQ-25 |
+| FH-20 | band gate | RQ-05 |
+| FH-20 | place_order and its except | RQ-06 |
+| FH-20 | empty id; success | RQ-34, RQ-26 |
+| FH-21 | map and lock | RQ-44 |
+| FH-21 | _live_feed, _ltp_callback_registered | RQ-08 |
+| FH-21 | _EXIT_RETRY_TTL_SEC; _ExitRetryParams (MAX_RETRIES 3, enqueued_at) | RQ-39, RQ-12, RQ-27 |
+| FH-22 | queue under the lock | RQ-44 |
+| FH-22 | subscription conditions | RQ-43 |
+| FH-22 | registration; dead "not in cache" branch; except | RQ-08, RQ-07 |
+| FH-22 | memory-only state | RQ-27 |
+| FH-23 | mapping loop under the lock | RQ-07 |
+| FH-23 | tick filter (ltp <= 0) | RQ-39 |
+| FH-23 | delete, then retries outside the lock with no try | RQ-09 |
+| FH-24 | stale drop; trade re-read; SL-exists branch | RQ-39, RQ-10, RQ-09 |
+| FH-24 | LTP re-queue; exhaustion; non-LTP branch | RQ-37, RQ-12, RQ-29 |
+| FH-24 | is_gtt branch (to P5's _finalize_cnc_gtt; pointer) | RQ-27 (P7-S130 dependency noted); body P5's |
+| FH-24 | no-resolver; resolve() | RQ-28 |
+| FH-24 | persist and persist failure | RQ-11, RQ-46 |
+| FH-24 | registration, verification, track failure | RQ-46, RQ-41 |
+| FH-25 | _is_ltp_validation_error | RQ-37 |
+| FH-26 | hard-kill helper: call and consequence | RQ-38, RQ-13 |
+| FH-27 | _mark_trade_exiting | RQ-14 |
+| FH-28 | _cancel_trade_resting_exits | RQ-15, RQ-29 |
+| FH-29 | resting cancel; positions read; "already flat" | RQ-15, RQ-16, RQ-17, RQ-48, RQ-14 |
+| FH-29 | LTP, tick and price (with _fetch_ltp, _tick_for) | RQ-40, RQ-18, RQ-19 |
+| FH-29 | order, failure, MARKET branch | RQ-20, RQ-22 |
+| FH-29 | EXITING, persist (leg EOD), fill map, track | RQ-14, RQ-21, RQ-26 |
+| FH-29 | alert after acceptance | RQ-47 |
+| FH-35 | _LEG_TO_EXIT_REASON (EOD leg) | RQ-21 |
+| FH-35 | _PROTOCOL_TO_PRODUCT (at the exit fill of a retried TGT, OP L2328) | RQ-25 |
+| FH-35 | _TERMINAL_ORDER_STATUSES (Guard 2) | RQ-34, RQ-15 |
+| FH-35 | emergency_exit_buffer_pct | RQ-40 |
+| FH-35 | smart_tgt_manager and config, breakeven_manager | not used by P2's code (OP L2660-2823, L3330-4064 read in full) |
+| FH-36 | LIM L560; OP L2715 (with L2720); OP L3565 (with L3570) | cited only (D-49, D-52 D1); citing records RQ-05 (LIM L560, OP L2715), RQ-29 and RQ-11 (OP L3565) |
+
+### 2.6 STUDY coverage (slice G, 14 lines) and the section 19 line (slice H, 1 line)
+| Slice line | Records |
+|---|---|
+| G STUDY 4.1 The TGT-retry manager | RQ-01, RQ-02, RQ-03, RQ-04, RQ-30; MATCH RQ-31 to RQ-36 |
+| G STUDY 4.2 The TGT-only re-placement chain (FH-18 to FH-20) | RQ-05, RQ-06, RQ-25, RQ-26, RQ-28; MATCH RQ-34, RQ-45 |
+| G STUDY 4.3 The exit-retry mechanism (FH-21 to FH-25) | RQ-07 to RQ-12, RQ-27, RQ-29; MATCH RQ-37, RQ-39, RQ-41, RQ-43, RQ-44, RQ-46 |
+| G STUDY 4.4 The hard kill, the EXITING mark and the resting-exit cancel (FH-26 to FH-28) | RQ-13, RQ-14, RQ-15; MATCH RQ-38 |
+| G STUDY 4.5 The emergency market exit | RQ-16 to RQ-22, RQ-26; MATCH RQ-40, RQ-47, RQ-48 |
+| G STUDY 4.6 Cancels in the failure and retry paths (FH-17, P2 side) | RQ-23, RQ-15, RQ-11, RQ-28; MATCH RQ-45 |
+| G STUDY 4.7 Duplicate-action and ordering guards (E20) | RQ-24, RQ-13, RQ-08, RQ-10, RQ-14 |
+| G STUDY 4.8 FH-35 as used, and the configuration keys read (H29) | RQ-21, RQ-25, RQ-15; MATCH RQ-31, RQ-40 |
+| G STUDY 4.9 Threads, locks, restart, errors and precision (H30 to H32; C11) | RQ-09, RQ-22, RQ-26, RQ-27; MATCH RQ-35, RQ-42, RQ-44 |
+| G STUDY 4.10 The cited-only row FH-36 | cited only (D-49, D-52 D1): RQ-05, RQ-11, RQ-29 cite it |
+| G STUDY 4.11 Inherited items, M1 records and the M2 pointer (P2 side) | section 2.3 |
+| G STUDY 4.12 UNKNOWNs and points for the AUDIT | sections 2.1 and 2.2 |
+| G STUDY 4.13 Boundary pointers and scope questions | section 5 (pointers); SQ-1 and SQ-2 stay P7-S119 and P7-S120, allocation notes, unchanged (section 12) |
+| G statements line (214 statements) | read in full: P2-S001 to P2-S210, P2-M01, P2-M02, P2-M04, P2-M05 (P2-M03 not adopted); statements found wrong or stale at the baseline: section 11 |
+| H P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; P7-S129: no AU2 record (AU5); P7-S130: RQ-27; P7-S132 SQ2: RQ-29 and RQ-06 (shutdown part); section 10 |
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: IN PROGRESS

@@ -1258,7 +1258,265 @@ B.9 Verdict table, one row per statement (1,110 rows).
 - Total rows: 1110
 
 ## C. The correction ledger
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 12:41 IST)
+
+Method: tools/c_ledger.py parses the 205 rows of the assembly log's section 1 (L23-L227). "complete" tests every
+CORRECTED-type verdict of the seven checks' sections A and every M item against the rows; "mech" tests, for every row,
+that each target statement exists, sits in the evidence section the Status names, and carries the marker its source
+requires; "rows" prints each row with its target's markers and Resolution lines. Every row was then read against its
+source (the check and the record point) and its target, in eight batches of at most 25 rows (PROGRESS_LOG.md). The
+records' assembly sections were read in full: Round 2 sections 2-9 and 13; Round 4 sections 2-6; Round 6 sections 2-6;
+Round 8 sections 2-6; addendum P-6 to P-8; binding record sections 1-4.
+
+C.1 Rows. C001 to C205 in sequence, every Status DONE; every named target statement is in the evidence section the
+Status gives; every CHECK A row has its "(corrected at check: ...)" marker, every CHECK B row its "(added at check: ...)"
+marker, every R8A row its addendum marker and both BC rows their binding marker. Rows whose record simply upholds
+the check carry no E4 marker or Resolution line, as rule 3 allows. Non-statement targets read as the rows say: L1-093
+(EV-P1 s.10.1), L1-090 and R-49 (EV-P2 s.11; R-49's owner text equals ledger Revision 3 L1337-1339), the ledger-line
+citations of EV-P2 (no "ledger Lnnn" line number remains outside verbatim Check lines), FH-11 LIM L112-128 (ledger
+Revision 3 L897), the L1-004 rewording and the P3-M01 citations in L1-026 and L1-031 (EV-P3 L1383-1384, L1417-1440),
+the MON abbreviation (EV-P6 L18-19), C192 (no "P7-S054 row 9" in the P7 draft or EV-P7; STUDY L53 reports it) and
+C205 (STUDY L661). Verdicts: CONFIRMED 200; CORRECTED 5:
+- C032 (P1-M01), C094 (P4-M01), C095 (P4-M02): kind "MISSED adopted" with no E4 precision, and the target text keeps
+  the check's lines, although the records make them exact (R2 section 4, M01: broker/rate_limiter.py L236-244; R4
+  section 3: MON L1250-1262; KS L1600-1603). See AC-01.
+- C041 (P2-S044): the row records a check correction only; the target uses R2 section 6's L264-267 (check L266-267)
+  with no E4 marker or Resolution line. See AC-03.
+- C147 (P6-S142): the row says pointers to A15 and A03 replace one phrase; the target also inserts an index clause
+  that the record does not give. See AC-04.
+C018 (P1-S123, delivery_enabled): the target text reads as the row says (CONFIRMED), but the statement has no
+Resolution line, although the record adds to the check (AC-02).
+
+C.2 Completeness.
+- Check sections A: every CORRECTED-type verdict has a CHECK A row (P1 30, P2 16, P3 10, P4 6, P5 19, P6 12, P7 39;
+  132), and no CHECK A row names a statement the check confirmed. CONFIRMED.
+- Adopted MISSED items: all 26 M items have a row; P2-M03 (not adopted) has C059. CONFIRMED.
+- Statements with a marker, a Draft wording or a Resolution line but no row naming them: P4-S066 (covered by C101,
+  whose target is given as "P4 draft line 441"; CONFIRMED), P7-S132 and P7-S133 (see below).
+- Record points: Round 2 sections 2-9 and 13, Round 4 sections 2-6, the Round 6 corrections, MISSED items, held
+  points, citation fix and MON fix, the Round 8 corrections, MISSED items, D1, D2, D3, D5 and P-1 to P-5, addendum
+  P-6 to P-8 and binding record sections 1-4 (C087, C103; section 3's N-1 and N-2 are inside the binding texts;
+  section 4 is the log's BC table) each have a row. Four points have none (MISSED, AC-06):
+  (1) Round 6 section 3, S093: "The same reading applies to P5-S038/S122 (the P5 checker's note: (a) fails as well as
+      (c))". No row; the Check lines carry the checker's note verbatim (EV-P5 L567, L2075), so no text is affected.
+  (2) Round 8 section 4, D4 (CONFIRMED), and the D1-D4 summary carried as P7-S133's Resolution line (EV-P7 L2072):
+      no row (C192 mentions that Resolution line only as context).
+  (3) Round 8 section 6 and the addendum's "What stays open for Rama": P7-SQ1 to SQ3 stay OPEN FOR RAMA, carried as
+      P7-S132's Resolution line (EV-P7 L2056) and STUDY 19.1: no row.
+  (4) Round 8 section 6, effort record ("recorded in the STUDY method section"): no row (the STUDY's 1.4 placeholder
+      is taken up in section J).
+
+C.3 Verdict table (one line per ledger row).
+
+| Row | Log line | Target | Verdict | Note |
+|---|---|---|---|---|
+| C001 | L23 | P1-S002 | CONFIRMED | - |
+| C002 | L24 | P1-S010 | CONFIRMED | - |
+| C003 | L25 | P1-S015 | CONFIRMED | - |
+| C004 | L26 | P1-S021 | CONFIRMED | - |
+| C005 | L27 | P1-S023 | CONFIRMED | - |
+| C006 | L28 | P1-S029 | CONFIRMED | - |
+| C007 | L29 | P1-S055 | CONFIRMED | - |
+| C008 | L30 | P1-S074 | CONFIRMED | - |
+| C009 | L31 | P1-S081 | CONFIRMED | - |
+| C010 | L32 | P1-S097 | CONFIRMED | - |
+| C011 | L33 | P1-S100 | CONFIRMED | - |
+| C012 | L34 | P1-S102 | CONFIRMED | - |
+| C013 | L35 | P1-S108 | CONFIRMED | - |
+| C014 | L36 | P1-S115 | CONFIRMED | - |
+| C015 | L37 | P1-S116 | CONFIRMED | - |
+| C016 | L38 | P1-S120 | CONFIRMED | - |
+| C017 | L39 | P1-S123 | CONFIRMED | - |
+| C018 | L40 | P1-S123 | CONFIRMED | target text right; Resolution line missing, AC-02 |
+| C019 | L41 | P1-S124 | CONFIRMED | - |
+| C020 | L42 | P1-S126 | CONFIRMED | - |
+| C021 | L43 | P1-S131 | CONFIRMED | - |
+| C022 | L44 | P1-S132 | CONFIRMED | - |
+| C023 | L45 | P1-S136 | CONFIRMED | - |
+| C024 | L46 | P1-S138 | CONFIRMED | - |
+| C025 | L47 | P1-S144 | CONFIRMED | - |
+| C026 | L48 | P1-S145 | CONFIRMED | - |
+| C027 | L49 | P1-S148 | CONFIRMED | - |
+| C028 | L50 | P1-S154 | CONFIRMED | - |
+| C029 | L51 | P1-S159 | CONFIRMED | - |
+| C030 | L52 | P1-S160 | CONFIRMED | - |
+| C031 | L53 | P1-S164 | CONFIRMED | - |
+| C032 | L54 | P1-M01 | CORRECTED | AC-01 |
+| C033 | L55 | P1-M02 | CONFIRMED | - |
+| C034 | L56 | P1-M03 | CONFIRMED | - |
+| C035 | L57 | P1-M04 | CONFIRMED | - |
+| C036 | L58 | P1-S024, P1-S143 | CONFIRMED | - |
+| C037 | L59 | P1-S037 | CONFIRMED | - |
+| C038 | L60 | L1-093 (P1 s.10.1) | CONFIRMED | - |
+| C039 | L61 | P2-S026 | CONFIRMED | - |
+| C040 | L62 | P2-S027 | CONFIRMED | - |
+| C041 | L63 | P2-S044 | CORRECTED | AC-03 |
+| C042 | L64 | P2-S060 | CONFIRMED | - |
+| C043 | L65 | P2-S064 | CONFIRMED | - |
+| C044 | L66 | P2-S093 | CONFIRMED | - |
+| C045 | L67 | P2-S103 | CONFIRMED | - |
+| C046 | L68 | P2-S114 | CONFIRMED | - |
+| C047 | L69 | P2-S129 | CONFIRMED | - |
+| C048 | L70 | P2-S140 | CONFIRMED | - |
+| C049 | L71 | P2-S141 | CONFIRMED | - |
+| C050 | L72 | P2-S149 | CONFIRMED | - |
+| C051 | L73 | P2-S193 | CONFIRMED | - |
+| C052 | L74 | P2-S203 | CONFIRMED | - |
+| C053 | L75 | P2-S208 | CONFIRMED | - |
+| C054 | L76 | P2-S209 | CONFIRMED | - |
+| C055 | L77 | P2-S139 | CONFIRMED | - |
+| C056 | L78 | P2-S079, P2-S125 | CONFIRMED | - |
+| C057 | L79 | P2-M01 | CONFIRMED | - |
+| C058 | L80 | P2-M02 | CONFIRMED | - |
+| C059 | L81 | P2-M03 | CONFIRMED | - |
+| C060 | L82 | P2-S088 | CONFIRMED | - |
+| C061 | L83 | P2-M04 | CONFIRMED | - |
+| C062 | L84 | P2-M05 | CONFIRMED | - |
+| C063 | L85 | L1-090 (P2 s.11.1) | CONFIRMED | - |
+| C064 | L86 | P2 ss.8, 10, 11 | CONFIRMED | - |
+| C065 | L87 | R-49 (P2 s.11.3) | CONFIRMED | - |
+| C066 | L88 | P2 s.2 intro (FH-11) | CONFIRMED | - |
+| C067 | L89 | P3-S007 | CONFIRMED | - |
+| C068 | L90 | P3-S008 | CONFIRMED | - |
+| C069 | L91 | P3-S014 | CONFIRMED | - |
+| C070 | L92 | P3-S016 | CONFIRMED | - |
+| C071 | L93 | P3-S032 | CONFIRMED | - |
+| C072 | L94 | P3-S034 | CONFIRMED | - |
+| C073 | L95 | P3-S036 | CONFIRMED | - |
+| C074 | L96 | P3-S046 | CONFIRMED | - |
+| C075 | L97 | P3-S076 | CONFIRMED | - |
+| C076 | L98 | P3-S113 | CONFIRMED | - |
+| C077 | L99 | P3-M01 | CONFIRMED | - |
+| C078 | L100 | P3-M02 | CONFIRMED | - |
+| C079 | L101 | P3-M03 | CONFIRMED | - |
+| C080 | L102 | P3-M04 | CONFIRMED | - |
+| C081 | L103 | P3-M05 | CONFIRMED | - |
+| C082 | L104 | L1-004 answer (P3 s.10.2) | CONFIRMED | - |
+| C083 | L105 | L1-026, L1-031 answers (P3 s.10.2) | CONFIRMED | - |
+| C084 | L106 | L1-009, L1-059, L1-060 answers | CONFIRMED | - |
+| C085 | L107 | P3-S018 | CONFIRMED | - |
+| C086 | L108 | P3 open point 1 (s.12.3) | CONFIRMED | - |
+| C087 | L109 | P3-S033 | CONFIRMED | - |
+| C088 | L110 | P4-S127 | CONFIRMED | - |
+| C089 | L111 | P4-S150 | CONFIRMED | - |
+| C090 | L112 | P4-S159 | CONFIRMED | - |
+| C091 | L113 | P4-S168 | CONFIRMED | - |
+| C092 | L114 | P4-S181 | CONFIRMED | - |
+| C093 | L115 | P4-S188 | CONFIRMED | - |
+| C094 | L116 | P4-M01 | CORRECTED | AC-01 |
+| C095 | L117 | P4-M02 | CORRECTED | AC-01 |
+| C096 | L118 | P4-M03 | CONFIRMED | - |
+| C097 | L119 | P4-S077 | CONFIRMED | - |
+| C098 | L120 | P4-S090 | CONFIRMED | - |
+| C099 | L121 | P4-S026 | CONFIRMED | - |
+| C100 | L122 | P4-S174 | CONFIRMED | - |
+| C101 | L123 | P4 draft line 441 | CONFIRMED | - |
+| C102 | L124 | P4-S087 | CONFIRMED | - |
+| C103 | L125 | P4-S145 | CONFIRMED | - |
+| C104 | L126 | P5-S007 | CONFIRMED | - |
+| C105 | L127 | P5-S010 | CONFIRMED | - |
+| C106 | L128 | P5-S013 | CONFIRMED | - |
+| C107 | L129 | P5-S014 | CONFIRMED | - |
+| C108 | L130 | P5-S017 | CONFIRMED | - |
+| C109 | L131 | P5-S027 | CONFIRMED | - |
+| C110 | L132 | P5-S035 | CONFIRMED | - |
+| C111 | L133 | P5-S039 | CONFIRMED | - |
+| C112 | L134 | P5-S060 | CONFIRMED | - |
+| C113 | L135 | P5-S079 | CONFIRMED | - |
+| C114 | L136 | P5-S095 | CONFIRMED | - |
+| C115 | L137 | P5-S096 | CONFIRMED | - |
+| C116 | L138 | P5-S098 | CONFIRMED | - |
+| C117 | L139 | P5-S105 | CONFIRMED | - |
+| C118 | L140 | P5-S107 | CONFIRMED | - |
+| C119 | L141 | P5-S110 | CONFIRMED | - |
+| C120 | L142 | P5-S118 | CONFIRMED | - |
+| C121 | L143 | P5-S121 | CONFIRMED | - |
+| C122 | L144 | P5-S123 | CONFIRMED | - |
+| C123 | L145 | P5-M01 | CONFIRMED | - |
+| C124 | L146 | P5-M02 | CONFIRMED | - |
+| C125 | L147 | P5-M03 | CONFIRMED | - |
+| C126 | L148 | P5-M04 | CONFIRMED | - |
+| C127 | L149 | P5-M05 | CONFIRMED | - |
+| C128 | L150 | P5-S105, P5-M05 | CONFIRMED | - |
+| C129 | L151 | L1-046 answer (P5 s.12.1) | CONFIRMED | - |
+| C130 | L152 | L1-016, L1-034, L1-088, R-19, R-10 | CONFIRMED | - |
+| C131 | L153 | P5-S091 | CONFIRMED | - |
+| C132 | L154 | P6-S042 | CONFIRMED | - |
+| C133 | L155 | P6-S048 | CONFIRMED | - |
+| C134 | L156 | P6-S051 | CONFIRMED | - |
+| C135 | L157 | P6-S053 | CONFIRMED | - |
+| C136 | L158 | P6-S078 | CONFIRMED | - |
+| C137 | L159 | P6-S087 | CONFIRMED | - |
+| C138 | L160 | P6-S093 | CONFIRMED | - |
+| C139 | L161 | P6-S102 | CONFIRMED | - |
+| C140 | L162 | P6-S104 | CONFIRMED | - |
+| C141 | L163 | P6-S122 | CONFIRMED | - |
+| C142 | L164 | P6-S123 | CONFIRMED | - |
+| C143 | L165 | P6-S139 | CONFIRMED | - |
+| C144 | L166 | P6-M01 | CONFIRMED | - |
+| C145 | L167 | P6-M02 | CONFIRMED | - |
+| C146 | L168 | P6-M03 | CONFIRMED | - |
+| C147 | L169 | P6-S142 | CORRECTED | AC-04 |
+| C148 | L170 | P6 abbreviations (EV-P6 s.0) | CONFIRMED | - |
+| C149 | L171 | L1-019, L1-025 answers (P6 s.11) | CONFIRMED | - |
+| C150 | L172 | P7-S009 | CONFIRMED | - |
+| C151 | L173 | P7-S010 | CONFIRMED | - |
+| C152 | L174 | P7-S012 | CONFIRMED | - |
+| C153 | L175 | P7-S013 | CONFIRMED | - |
+| C154 | L176 | P7-S014 | CONFIRMED | - |
+| C155 | L177 | P7-S015 | CONFIRMED | - |
+| C156 | L178 | P7-S023 | CONFIRMED | - |
+| C157 | L179 | P7-S024 | CONFIRMED | - |
+| C158 | L180 | P7-S029 | CONFIRMED | - |
+| C159 | L181 | P7-S035 | CONFIRMED | - |
+| C160 | L182 | P7-S037 | CONFIRMED | - |
+| C161 | L183 | P7-S038 | CONFIRMED | - |
+| C162 | L184 | P7-S043 | CONFIRMED | - |
+| C163 | L185 | P7-S044 | CONFIRMED | - |
+| C164 | L186 | P7-S047 | CONFIRMED | - |
+| C165 | L187 | P7-S050 | CONFIRMED | - |
+| C166 | L188 | P7-S051 | CONFIRMED | - |
+| C167 | L189 | P7-S053 | CONFIRMED | - |
+| C168 | L190 | P7-S054 | CONFIRMED | - |
+| C169 | L191 | P7-S055 | CONFIRMED | - |
+| C170 | L192 | P7-S056 | CONFIRMED | - |
+| C171 | L193 | P7-S060 | CONFIRMED | - |
+| C172 | L194 | P7-S061 | CONFIRMED | - |
+| C173 | L195 | P7-S063 | CONFIRMED | - |
+| C174 | L196 | P7-S064 | CONFIRMED | - |
+| C175 | L197 | P7-S072 | CONFIRMED | - |
+| C176 | L198 | P7-S081 | CONFIRMED | - |
+| C177 | L199 | P7-S090 | CONFIRMED | - |
+| C178 | L200 | P7-S091 | CONFIRMED | - |
+| C179 | L201 | P7-S092 | CONFIRMED | - |
+| C180 | L202 | P7-S094 | CONFIRMED | - |
+| C181 | L203 | P7-S101 | CONFIRMED | - |
+| C182 | L204 | P7-S102 | CONFIRMED | - |
+| C183 | L205 | P7-S106 | CONFIRMED | - |
+| C184 | L206 | P7-S111 | CONFIRMED | - |
+| C185 | L207 | P7-S112 | CONFIRMED | - |
+| C186 | L208 | P7-S113 | CONFIRMED | - |
+| C187 | L209 | P7-S114 | CONFIRMED | - |
+| C188 | L210 | P7-S118 | CONFIRMED | - |
+| C189 | L211 | P7-M01 | CONFIRMED | - |
+| C190 | L212 | P7-M02 | CONFIRMED | - |
+| C191 | L213 | P7-S095 row 7 | CONFIRMED | - |
+| C192 | L214 | P7 open points (s.15.3) | CONFIRMED | - |
+| C193 | L215 | P7-S131 | CONFIRMED | - |
+| C194 | L216 | P7-S119 | CONFIRMED | - |
+| C195 | L217 | P7-S120 | CONFIRMED | - |
+| C196 | L218 | P7-S121 | CONFIRMED | - |
+| C197 | L219 | P7-S122 | CONFIRMED | - |
+| C198 | L220 | P7-S123 | CONFIRMED | - |
+| C199 | L221 | P7-S124 | CONFIRMED | - |
+| C200 | L222 | P7-S125 | CONFIRMED | - |
+| C201 | L223 | P7-S126 | CONFIRMED | - |
+| C202 | L224 | P7-S127 | CONFIRMED | - |
+| C203 | L225 | P7-S128 | CONFIRMED | - |
+| C204 | L226 | L1-085, R-08, R-06 answers (P7 s.13.2) | CONFIRMED | - |
+| C205 | L227 | STUDY s.14 | CONFIRMED | - |
+
+Counts: CONFIRMED 200, CORRECTED 5; rows 205
 
 ## D. BC-01, BC-02 and the Round 8 and addendum controls
 STATUS: IN PROGRESS

@@ -29,3 +29,5 @@
 13-Dec-2026 21:52 IST AU2 checker section A revised: RQ-08, RQ-10, RQ-31 CONFIRMED -> CORRECTED and RQ-09 item (3), RQ-29 item (2), RQ-13 note added (latent basis: the exit retry is entered only after a broker LTP-validation reject, consistent with RQ-07, RQ-11, RQ-24 and the writer's RQ-27 basis); own wording on the exit-retry entry and method name fixed; counts now 26 CONFIRMED / 23 CORRECTED
 13-Dec-2026 21:52 IST AU2 checker backup 'section A revision (latent consistency)': SAVED AND VERIFIED wip/a11-fieldwork @ 025fddc7
 13-Dec-2026 21:54 IST AU2 checker section F DONE (127 items: 109 CONFIRMED, 18 CORRECTED; totals recomputed: KNOWN DEFECT given 0; latent 15; results unchanged); D.3 AU2-IS-012 line reference corrected to L156-158; tools/is_citations.py added (read-only, draft only)
+13-Dec-2026 21:54 IST AU2 checker backup 'section F done': SAVED AND VERIFIED wip/a11-fieldwork @ 1b07a56b
+13-Dec-2026 21:56 IST AU2 checker section G DONE (11 open points: 1 NOT SUPPORTED as KNOWN DEFECT; 2, 4, 5, 8, 10, 11 CONFIRMED; 3 CONFIRMED with two exceptions; 6, 7, 9 CORRECTED)

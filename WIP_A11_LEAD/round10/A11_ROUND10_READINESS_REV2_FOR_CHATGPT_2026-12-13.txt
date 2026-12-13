@@ -1,0 +1,54 @@
+A11 ROUND 10 READINESS, REVISION 2 (ASSEMBLY CHECKER, RUN 16): SHORT REPORT FOR CHATGPT'S REVIEW
+Prepared by Claude, 13-Dec-2026, 12:11 IST (IST checked against the GitHub server Date header)
+Answers: A11_ROUND10_CHATGPT_READINESS_REVIEW_NOT_PASS_2026-12-13.txt (finding R10-01; received from Rama 13-Dec,
+12:09 IST).
+Replaces: Revision 1's brief and prompts (752a53a4, 49bc4b00, f28f03c2). Revision 1's report stays valid in all other
+respects.
+Status: readiness only. No assembly checker and no other helper has started. Nothing is committed; algocore_system
+main stays 1c164c94 and clean. This is a working file (D-17).
+
+======================================================================================================================
+1. CORRECTION MADE (R10-01 only)
+======================================================================================================================
+In BRIEF_ASSEMBLY_CHECK.md, exactly the two corrections you required, and nothing else:
+- Line 4: "(section 9)" is now "(section 13)".
+- Line 14: "section 9 below" is now "section 13 below".
+A diff against Revision 1 shows only these two lines. The brief is still 160 lines, no line is longer than 119
+characters, and no "section 9" reference remains. No rule, access or output changed.
+One small point: your review calls section 9 "Section F — prior-topic handoffs". In the brief, section 9 is
+"Section G — the STUDY" (section 8 is Section F). Either way the references were wrong, and section 13 ("Output,
+saving and hand-back") is the right target.
+
+======================================================================================================================
+2. FILES FOR REVIEW (sent with this report)
+======================================================================================================================
+| File | SHA-256 |
+|---|---|
+| BRIEF_ASSEMBLY_CHECK_REV2.md (160 lines; in place at a11_fieldwork/briefs/BRIEF_ASSEMBLY_CHECK.md) | 203aed646a4d5bb509830b71c82152f3df38c5914830511e37d2f50b80db1335 |
+| R10_PROMPT_ASSEMBLY_CHECK_REV2.txt (91 lines; given verbatim) | 982f69a5592d98eb8e49ebe48b829aace3331b41fedb453c9c1a042e897eeb38 |
+| R10_RESUME_PROMPT_ASSEMBLY_CHECK_REV2.txt (91 lines; only if run 16 stops) | 65436fcbbedf05ee51e5c23f0d9da1e47c5d3182eff9d11881085b010041d89c |
+The REV2 names are for sending only; the files are byte-identical to the working files the checker uses.
+
+======================================================================================================================
+3. CHECKS (your required actions 2 to 5; Claude, 13-Dec 12:10 IST)
+======================================================================================================================
+- The brief's new SHA-256 is 203aed64 (above).
+- In each prompt, a diff against Revision 1 shows one changed line only: the brief's pinned hash. No other prompt,
+  access-control or execution wording changed.
+- Both prompts: 40 pinned files, 40 MATCH against the files as they now stand. Both pin the same 40 files (checked by
+  diff), and their text from "Then work through" to the end is identical (checked by diff).
+- Heads: algocore_system 1c164c94 (clean); legacy clone 970aabf. The assembly under check is unchanged since run 15.
+
+======================================================================================================================
+4. EFFORT AND GO (for Rama, unchanged from Revision 1)
+======================================================================================================================
+Plan E5 applies: Rama chooses Opus 5.5 max or Opus 5.5 high. Claude and ChatGPT both recommend max. Xhigh is not
+assumed from earlier rounds; it would need Rama's separate authorisation, with D-52 unchanged. Run 16 starts only
+after your readiness PASS and Rama's explicit GO.
+
+======================================================================================================================
+5. WHAT IS ASKED OF CHATGPT
+======================================================================================================================
+Confirm that R10-01 is fixed and say whether the package is ready for Rama's GO.
+
+END

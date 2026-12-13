@@ -12,7 +12,7 @@ FIRST ACTIONS, in this order:
    per file at the end of A11_ASSEMBLY_CHECK_START_LOG.md:
    "<IST time> assembly checker resume: <file> SHA-256 <value> <MATCH or DIFFER> (expected <expected value>)".
    Paths are relative to /home/user/a11_fieldwork/. Expected values:
-   briefs/BRIEF_ASSEMBLY_CHECK.md 752a53a4f5a935af5363cbb0b2ad327988028fa45b7f946da5a01263097966dc
+   briefs/BRIEF_ASSEMBLY_CHECK.md 203aed646a4d5bb509830b71c82152f3df38c5914830511e37d2f50b80db1335
    briefs/BRIEF_ASSEMBLY.md 11314ac9a7a539247bf36e86226e6bb4f7610f70c0a2c299cef2ff6bde083820
    briefs/BRIEF_COMMON.md ea7f30e1cc912c03513ac2a5c04a68bbcd0f6b5e797146c92a0440eeb5e02f04
    P1/A11_P1_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_DRAFT.md b44a1652eaf81de63e09fd03ee72b3ed5a81c3917f1b9b7b825bb645587ca06b

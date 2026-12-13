@@ -57,9 +57,10 @@ classification stand.
 | FP-38 | CONFIRMED | `grep` over OP: `_LEG_TO_EXIT_REASON` read only at L2299 and `_PROTOCOL_TO_PRODUCT` only at L2328 (both `_handle_exit_fill`, P4's); `_TERMINAL_ORDER_STATUSES` read at L2699 (TGT retry, P2's) and L4261 (P1's `_live`); `_emergency_exit_buffer_pct` read only at L3905 (emergency exit, P2's); leg taxonomy comment L393-405 and constants L407-411 as cited; exit fill-map rows as in FP-17. |
 | FP-39 | CONFIRMED | OP L2909-2919 (comment L2910 quoted exactly; `_add_to_exit_retry(...)` then `return`, no CRITICAL, emergency exit or kill); `_is_ltp_validation_error` L3330-3359 (SLUnplaceableError excluded L3341-3342; code 16418, then "trigger price" / "ltp cannot be validated" in the message or `rejection_reason`, tested only for BrokerError/OrderRejectedError instances L3345); docstring/comment L3332-3340; forensics L121-128. Precision (not a correction): by LIM's order such an error can reach OP only from the SL call (a target rejection is caught at LIM L475 and gives SL-only), so on this route the position has neither leg until the retry (P2's). |
 
-Section A totals: 39 records; CONFIRMED 25 (FP-02, FP-03, FP-08, FP-10, FP-12, FP-13, FP-14, FP-15, FP-17, FP-18,
-FP-21, FP-23, FP-25, FP-26, FP-27, FP-29 to FP-35, FP-37, FP-38, FP-39); CORRECTED 14 (FP-01, FP-04, FP-05, FP-06,
-FP-07, FP-09, FP-11, FP-16, FP-19, FP-20, FP-22, FP-24, FP-28, FP-36); NOT SUPPORTED 0; OUT OF SCOPE 0. Result
+Section A totals: 39 records; CONFIRMED 24 (FP-02, FP-08, FP-10, FP-12, FP-13, FP-14, FP-15, FP-17, FP-18,
+FP-21, FP-23, FP-25, FP-26, FP-27, FP-29 to FP-35, FP-37, FP-38, FP-39); CORRECTED 15 (FP-01, FP-03, FP-04, FP-05,
+FP-06, FP-07, FP-09, FP-11, FP-16, FP-19, FP-20, FP-22, FP-24, FP-28, FP-36); NOT SUPPORTED 0; OUT OF SCOPE 0. FP-03
+was revised from CONFIRMED to CORRECTED during the section D re-search (the `tgt_retry.enabled` read site). Result
 changes: 1 (FP-36: MATCH → ISSUE). Every record carries all fields of BRIEF_AUDIT_COMMON section 6 (section 3 blocks:
 twelve fields each; section 4 rows: area, intent, code, evidence, result with categories, owner and
 cross-reference; their Severity, Depends on and Rama are implicit as "none / not needed" for MATCH rows, which the

@@ -12,3 +12,4 @@
 13-Dec-2026 21:30 IST AU1 checker: section A marked DONE (25 CONFIRMED, 14 CORRECTED, 1 result change FP-36); section B A and B lines written (24 of 54)
 13-Dec-2026 21:31 IST AU1 checker: section B DONE (54 lines: 43 CONFIRMED, 11 CORRECTED; draft 2.2 row (2) CORRECTED)
 13-Dec-2026 21:32 IST AU1 checker: section C DONE (proposed FP-40 ISSUE, proposed FP-41 ISSUE; other missed items placed in record corrections)
+13-Dec-2026 21:34 IST AU1 checker: section D re-search under way; FP-03 revised to CORRECTED (tgt_retry.enabled latent part), FP-36 note extended (M-C8 texts neutral), FP-40 intent extended (reconciler STATE_UNKNOWN classifier, T2 test)

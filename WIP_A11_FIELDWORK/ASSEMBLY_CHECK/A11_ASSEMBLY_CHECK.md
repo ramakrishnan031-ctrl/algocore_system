@@ -1573,7 +1573,7 @@ with the addendum's text. Verdict: CONFIRMED.
 D.9 Counts: CONFIRMED 8 (D.1, D.2, D.3, D.4, D.5, D.6, D.7, D.8); CORRECTED 0; MISSED 0.
 
 ## E. Source file inventory and coverage matrices
-STATUS: DONE (13-Dec-2026 12:48 IST)
+STATUS: DONE (13-Dec-2026 12:47 IST)
 
 Method: static reading of the legacy clone at 970aabf only (git ls-tree -r --name-only 970aabf; git show 970aabf:<path>
 piped to wc -l and wc -c); config/accounts.csv, listed in EV-INV as "not opened (D-07)", was checked for presence in
@@ -1628,7 +1628,46 @@ E.4 Coverage matrices.
 E.5 Counts: CONFIRMED 9 + 38 + 97 + 1 (matrix B) + 1 (matrix A structure) = 146; CORRECTED 2 (AC-07, AC-08); MISSED 0.
 
 ## F. Prior-topic handoffs
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 12:53 IST)
+
+Method: tools/f_ho.py parses ledger Revision 3 (table L1 from L93, L2 from L801, L4 from L961, section 7 from L1141)
+and EV-HO (sections 2 to 6), and compares, for every entry, the header (ID, original topic and ID, title or record
+header), every ledger field line (owner text, classification, status, treatment, sources, receiving-side question;
+status and treatment split at the ledger's "  |  "), and the "Ledger: Revision 3 Lnnn" line. It then tests every
+"Statements holding the A11 side" list against the evidence files and against the part's own inherited-item entry
+(final text only), the disposition kind against the ledger classification and status, the labels listed against the
+cited statements, and the "cited statements corrected at check or at E4" list against the statements' marker lines.
+Entries the script flagged were read.
+
+F.1 Counts: L1 100 (EV-HO section 2), L2 9 (section 3), M1 54 (section 4), M2 6 (section 5: A04 CL-10, A04 OA-07,
+A05 CA-10, A05 HA-03, A08 FC-16, A09 PD-03, as the ledger's M2 note gives them), L4 (a) 25 (section 6); each once, in
+ledger order within each table. The four L4 (b) entries (A09-10, A10-34, A10-37, A10-40) are quoted after the 25 as
+the ledger gives them (EV-HO L2595-L2606 = ledger L1088-L1099), as conventions (b) explain. Verdict: CONFIRMED.
+
+F.2 Fields: for all 188 L1, L2, M1 and L4 (a) entries, the header, every field line and the ledger line equal ledger
+Revision 3 (0 differences); M2 headers equal the ledger's M2 wording. Nothing is reclassified. Verdict: CONFIRMED.
+
+F.3 A11 side and disposition:
+- All 982 cited statement IDs exist in the evidence files.
+- For all 200 part blocks, the cited statements are exactly the IDs of the part's inherited-item entry (final text;
+  for P1 with its answering statements; for P7 the holding statement first), as conventions (e) say.
+- Dispositions: answered 179, stays UNKNOWN 14 (items L1-016, L1-027, L1-032, L1-039, L1-041, L1-055, L1-065, L1-073,
+  L1-090, R-07, R-14, R-16, whose ledger classification or status is UNKNOWN), pointer to 7 (the M2 entries). No item
+  whose ledger classification or status is UNKNOWN / NOT ESTABLISHED is "answered"; L1-075 ("ISSUE (latent), with an
+  UNKNOWN part") is "answered", which conventions (g) allow.
+- Every label listed in a disposition occurs in the cited statements, and every cited statement's leading label is
+  listed (0 differences).
+- The "cited statements corrected at check or at E4" lists equal the cited statements carrying a check or E4 marker.
+  Observation (not a finding): five dispositions do not name cited statements that carry the other two marker kinds:
+  P3-M01 ("added at check") under L1-026 (EV-HO L543) and L1-031 (L611), P4-S145 (BC-02) under L1-028 (L569) and
+  L1-029 (L585), and P3-S033 (BC-01) under L1-091 (L1412). Conventions (g) name only check and E4 corrections, so
+  the lists follow the stated rule; Claude may wish to have additions and binding corrections named as well.
+- Whether the cited statements hold the A11 side rests on the parts' entries and the checks' section C rows, which
+  EV-HO copies cell for cell (P1, P2, P5, P6, P7) or quotes (P3, P4, conventions (h)); the copies were compared as part
+  of F.2's line test where they repeat ledger text, and the check rows were not re-derived.
+Verdict: CONFIRMED.
+
+F.4 Counts: CONFIRMED 3 (F.1, F.2, F.3); CORRECTED 0; MISSED 0.
 
 ## G. The STUDY
 STATUS: IN PROGRESS

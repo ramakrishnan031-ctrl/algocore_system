@@ -22,3 +22,4 @@
 13-Dec-2026 12:41 IST assembly checker section D done
 13-Dec-2026 12:45 IST assembly checker section E: E.1-E.3 and matrix A function list checked (tools/e_inv.py, e_fh.py, e_mat.py, e_mat2.py) done
 13-Dec-2026 12:47 IST assembly checker section E done
+13-Dec-2026 12:50 IST assembly checker section F done (tools/f_ho.py; 194 entries compared by script)

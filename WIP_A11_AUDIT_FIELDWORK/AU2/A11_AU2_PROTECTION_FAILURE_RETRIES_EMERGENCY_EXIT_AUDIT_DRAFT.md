@@ -1449,7 +1449,17 @@ ESTABLISHED and is recorded where it arises.
 | 15 | Whether the hard kill's own cancellation reaches an SL with no orders row | A13's code and runtime | RQ-29 (pointer to A13) |
 
 ## 8. Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Drafts only, for Claude: nothing is raised at this stage. None of them changes a classification above; each would
+settle intent where the legacy sources are silent or conflict.
+| ID | Draft question | Records | Sources found and why they do not settle it |
+|---|---|---|---|
+| D-01 | Should the TGT retry place targets while a SOFT_KILL is active (new entries blocked, exits allowed), or skip under any kill state as the code does? | RQ-01 | TRM L29-30 says "Skips while the kill switch is active (a flatten is in progress, not a target)"; KS L514-515 says SOFT_KILL "allows exits"; SYSTEM_MAP L1860-1880 is unqualified (AU2-IS-002, AU2-IS-008, AU2-IS-043) |
+| D-02 | Which calendar should the TGT retry follow on weekends, holidays and special sessions: the shared market-window and holiday rules, or its own constants? | RQ-02 | TRM states only "outside market hours"; A01 C11 is AGREED in part and A01-09 (the calendar failure behaviour) is OPEN |
+| D-03 | Should protective exit orders (the exit retry's SL and TGT re-placement, the emergency exit) still be placed while HARD_KILL is active and its flatten runs, or should they stop? | RQ-13 | KS L694-698: HARD_KILL blocks all orders; OP-NS5 and Decision 7 keep the hard kill as a circuit-breaker after the emergency flatten; no source addresses another trade's pending exit during a kill (AU2-IS-009, AU2-IS-012) |
+| D-04 | Should an emergency exit close the trade's own product quantity, or the symbol's whole net position across products? | RQ-16 | PH L28 states a symbol net as the helper's contract; A04 PR-10 (AGREED) records the netting; no source states the emergency exit's intended scope (AU2-IS-037) |
+| D-05 | Was the exit-retry queue meant to survive a restart (as the TGT retry's state does), or is G5b's recovery after a restart the intended backstop? | RQ-27 | TRM L24-25 designs restart survival for the TGT retry only; SYSTEM_MAP L1388 treats a memory-only per-trade map as a gap for the GTT path; nothing states it for the exit retry (AU2-IS-002, AU2-IS-048); P7-S130 asks only which topic examines the DELIVERY case |
 
 ## 9. Intent sources cited
 STATUS: IN PROGRESS

@@ -33,3 +33,4 @@
 13-Dec-2026 20:19 IST AU2 writer section 5 done; records none (handoff table cites RQ-01-RQ-49)
 13-Dec-2026 20:20 IST AU2 writer section 6 done; records none (totals over RQ-01-RQ-49)
 13-Dec-2026 20:20 IST AU2 writer section 7 done; records none (RQ-48 evidence cell gained the HISTORICAL telemetry text, AU2-IS-054)
+13-Dec-2026 20:21 IST AU2 writer section 8 done; records none (D-01 to D-05 for RQ-01, RQ-02, RQ-13, RQ-16, RQ-27)

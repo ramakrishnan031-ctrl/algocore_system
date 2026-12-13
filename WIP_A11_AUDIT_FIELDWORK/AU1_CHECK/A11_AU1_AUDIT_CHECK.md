@@ -64,7 +64,7 @@ changes: 1 (FP-36: MATCH → ISSUE). Every record carries all fields of BRIEF_AU
 twelve fields each; section 4 rows: area, intent, code, evidence, result with categories, owner and
 cross-reference; their Severity, Depends on and Rama are implicit as "none / not needed" for MATCH rows, which the
 writer's section 6 states).
-STATUS: DONE (13-Dec-2026 21:31 IST)
+STATUS: DONE (13-Dec-2026 21:30 IST)
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
 STATUS: IN PROGRESS
@@ -99,6 +99,51 @@ L1329, L1780, L1824) and the Open Issues Register (OPEN_ISSUES_REGISTER_2026-11-
 | B-097 | L1-097 A10 AL-15 | CORRECTED | Quotes exact (EV-HO L1498-1500; A10 AUDIT L1824). The A11-side facts are right (placement runs after a commit or record failure; no kill-state read; the retry query misses the record-failure case), but the disposition "FP-36 (MATCH)" changes: FP-36 RESULT CHANGES TO ISSUE (with a MATCH part), because the adjacent comment OP L2129-2135 ("nothing new can be placed") and the kill's own texts (capital/kill_switch.py L512-516, L694-698) state that no exit order can be placed under HARD_KILL, while P1 places both legs (see FP-36). A10's AL-15 classification (MATCH, A10's continuation) is not changed. |
 | B-098 | L1-098 A10 AL-18 | CONFIRMED | Quotes as EV-HO L1512-1517; raise points verified (before the `try`: OP L2872-2894, L3166-3188; `resolve` L2994, L3235; L3267); bus EventDispatchError (core/events.py L338-345). |
 | B-099 | L1-099 A10 AL-20 | CONFIRMED | Quotes as EV-HO L1525-1530; `placeable` read at LIM L328, L352; SL-unplaceable to the generic route (OP L3341-3342), TGT-unplaceable to SL-only (LIM L452-463). |
+| F | FH-01 | CORRECTED | The six calls and their routes are right (OP L2157, L2165; L1882, L1890; L2072, L2080; results unread; exceptions into the handlers: FP-21, FP-05, FP-09, FP-14). Missing outcome for the receiving side's lookup-miss branches (OP L1778-1780, L1813-1815, L1945-1946: return with no log): proposed FP-41 (static part of FP-16). Route (a)'s guard is the `get` (L1775-1780), not a pop (see FP-22, A-034). |
+| F | FH-05 | CONFIRMED | Breakeven OP L2173-2199 and SmartTgt OP L2201-2240 call side → FP-35 (managers' side AU3); FP-18, FP-10. |
+| F | FH-06 | CORRECTED | Every branch has an outcome and the cited-only target recalculation is marked "cited only (D-49, D-52 D1)" with FP-15. Missing: the BrokerTimeoutError sub-cases of the placement call (generic route for an SL timeout; SL-only route for a target timeout) → proposed FP-40; the SL-only branch outcome FP-20 is narrowed accordingly. |
+| F | FH-07 | CONFIRMED | Guard FP-23; L3166 cited only (FP-19); exception route FP-19; resolver None FP-05; persist failure FP-09 and FP-28; tracking FP-06; after-check FP-04. (A target timeout on the CO route takes FP-19's route; noted in proposed FP-40 as a latent sub-case.) |
+| F | FH-08 | CONFIRMED | FEE L179-211 → FP-30; DELIVERY branch FEE L146-177 AU5's, the gate L151 relied on in FP-17. |
+| F | FH-09 | CONFIRMED | CO L169-255, L61-62 → FP-31, FP-19, FP-11, FP-26. |
+| F | FH-10 | CORRECTED | Band and clamps FP-27, FP-08; SL leg FP-24, FP-25; TGT leg FP-20, FP-01, FP-02; full result FP-37, FP-26. Missing: a BrokerTimeoutError at either leg (the `except BrokerError` at LIM L392 and L475 treats it as a rejection) → proposed FP-40. |
+| F | FH-11 | CONFIRMED | LIM L73-109 → FP-37, FP-11. |
+| F | FH-12 | CONFIRMED | LIM L252-268 at L319 → FP-08. |
+| F | FH-13 | CONFIRMED | OP L2554-2658 → FP-20 (MATCH part), FP-03, FP-05, FP-06, FP-11, FP-12. |
+| F | FH-14 | CONFIRMED | OP L4213-4385 at L3120 and L3322 → FP-04, FP-15. |
+| F | FH-15 | CONFIRMED | OP L4182-4211 → FP-32. |
+| F | FH-16 | CONFIRMED | OM L272-287 → FP-33. |
+| F | FH-17 | CONFIRMED | Calls L2608, L3038 → FP-34; call L3267 → FP-09. |
+| F | FH-35 | CONFIRMED | Uses by P1 → FP-38, FP-10, FP-35 (grep-verified, FP-38). |
+| F | FH-36 | CONFIRMED | "cited only (D-49, D-52 D1)" with citing records FP-27, FP-15, FP-19 (LIM L324, L346; OP L2872, L3166). |
+| F | FH-38 | CONFIRMED | "cited only (D-49, D-52 D1)" with citing records FP-18 and FP-13; the range "_persist_entry_orders L4677-4701" is the ledger's (the SL and TGT blocks inside the method L4637-4706, as EV-P1 L1628-1629 and L1633 record). |
+| G | STUDY 3.1 | CORRECTED | Records listed are right; add proposed FP-41 (the receiving side's silent lookup miss after a restart) and note FP-36's result change (the receipt after a commit failure under a hard kill). |
+| G | STUDY 3.2 | CONFIRMED | FP-35, FP-10, FP-18. |
+| G | STUDY 3.3 | CORRECTED | Records listed are right; add proposed FP-40 (BrokerTimeoutError at a protective leg). |
+| G | STUDY 3.4 | CONFIRMED | FP-03, FP-04, FP-15, FP-32, FP-33. |
+| G | STUDY 3.5 | CONFIRMED | FP-34, FP-09, FP-28. |
+| G | STUDY 3.6 | CONFIRMED | FP-29, FP-06, FP-17. |
+| G | STUDY 3.7 | CONFIRMED | FP-38, FP-10, FP-25, FP-35. |
+| G | STUDY 3.8 | CORRECTED | Records listed are right; add proposed FP-40 (errors: the timeout class) and FP-41 (restart), and FP-36 (threads: P1's placement concurrent with the kill's flatten thread, ISSUE after correction). |
+| G | STUDY 3.9 | CONFIRMED | Cited only (2.5), as FH-36 and FH-38 above. |
+| G | STUDY 3.10 | CORRECTED | Section 2.3 is right except B-097's disposition (FP-36 now ISSUE). |
+| G | STUDY 3.11 | CONFIRMED | Sections 2.1 and 2.2 cover P1-S158 (1) to (14) and P1-S159 (a) to (q); the corrections to A-019, A-020, A-034 and to 2.2 row (2) are given in this section and below. |
+| G | STUDY 3.12 | CONFIRMED | Section 5 (handoffs) and section 12 (scope notes) carry the boundary pointers; see section F for item verdicts. |
+| G | P1-S001..P1-S164 + P1-M01..P1-M04 (168) | CONFIRMED (with a note) | The writer's claim "read in full" cannot be re-proved from the draft; the checker read the statements the records and dispositions cite (among them P1-S004, P1-S017, P1-S018, P1-S117, P1-S147 and the section 10.1 L1-0xx blocks) and checked RO-01 to RO-04 (section F). No further statement found wrong at 970aabf; P1-S147's INTERPRETATION (protection placed after a kill as otherwise) is right as fact, and its classification consequence is FP-36's correction (section I). |
+
+Draft section 2.2 (part-level H34 list, P1-S158 (1) to (14)): rows (1), (3) to (14) CONFIRMED. Row (2) CORRECTED: the
+static side "the pop under the lock makes a second delivery return (OP L2098-2100; L1810-1815; L1942-1946)" mis-states
+route (a): its guard is the `get` at OP L1775-1780 and the pop at L2098-2100 is untested (P1-S018), so a second
+delivery returns only if it arrives after the first `_handle_entry_fill` popped the row; the item stays UNKNOWN / NOT
+ESTABLISHED (FP-22's correction).
+
+E-ID check: none allocated (slice section E: 0 lines); the draft's 2.4 "None allocated" is right. FH check: the 17 FH
+lines each have an outcome; FH-36 and FH-38 are "cited only (D-49, D-52 D1)" with citing records; FH-37 (not a slice
+line of AU1) is cited only in FP-16 (OP L818-820). Missing outcomes: FH-01 (FP-41), FH-06 and FH-10 (FP-40), above.
+
+Section B totals: 54 slice lines; CONFIRMED 43, CORRECTED 11 — A lines 14 / 3 (A-019, A-020, A-034); B lines 6 / 1
+(B-097); F lines 14 / 3 (FH-01, FH-06, FH-10); G lines 9 / 4 (STUDY 3.1, 3.3, 3.8, 3.10). Draft 2.2 row (2) CORRECTED
+(not a slice line).
+STATUS: DONE (13-Dec-2026 21:31 IST)
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

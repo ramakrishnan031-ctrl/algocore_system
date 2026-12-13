@@ -1,0 +1,110 @@
+AU2 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (29 lines)
+A-036 | P2-S208 point 1 | AU2 | The manager's kill-switch call passes no intent, so the default "entry" makes it skip under SOFT_KILL as well as HARD_KILL, against its docstring (TRM...
+A-037 | P2-S208 point 2 | AU2 | The manager's market window uses module constants, with no weekend, holiday or special-session test (TRM L282-290; P2-S017).
+A-038 | P2-S208 point 3 | AU2 | A failed candidate read is a "clean" cycle and never reaches the crash-loop alert (TRM L292-299; P2-S022, P2-S046).
+A-039 | P2-S208 point 4 | AU2 | The flag writes have no status predicate and move updated_at (SS L1658-1685; P2-S034 to P2-S037).
+A-040 | P2-S208 point 5 | AU2 | The wrong-side test of the TGT retry runs only when the quote returns a band (LIM L559; P2-S061, P2-S062).
+A-041 | P2-S208 point 6 | AU2 | place_tgt_only's docstring says "NEVER raises"; it catches only BrokerError (LIM L544, L589; P2-S065).
+A-042 | P2-S208 point 7 | AU2 | A queued exit retry whose symbol is missing from the cache blocks every queued exit retry (OP L3449-3453; P2-S085 to P2-S087).
+A-043 | P2-S208 point 8 | AU2 | The tick-callback registration is an unlocked check-then-set, and the feed cannot de-duplicate or remove a bound method (OP L3407-3409; P2-S090 to P2-...
+A-044 | P2-S208 point 9 | AU2 | The exit retry has no timer: the 180 s drop runs only when a tick fires, without escalation (OP L3510-3520; P2-S099, P2-S188).
+A-045 | P2-S208 point 10 | AU2 | An exception in a fired retry loses the other collected entries (OP L3485-3489; P2-S097).
+A-046 | P2-S208 point 11 | AU2 | The SL-exists branch discards retry_tgt_for_trade's result (OP L3536-3542; P2-S101, P2-S102).
+A-047 | P2-S208 point 12 | AU2 | An SL-only result in the exit retry reaches insert_orders_atomic with price None, raises TypeError (INTERPRETATION, P2-S114), and the persist-failure ...
+A-048 | P2-S208 point 13 | AU2 | The soft_kill texts against the hard kill in the code (OP L1802-1804, L3496-3497; P2-S107).
+A-049 | P2-S208 point 14 | AU2 | The exit retry and the emergency exit make no kill-switch check (P2-S125, P2-S126).
+A-050 | P2-S208 point 15 | AU2 | EXITING is written after the emergency order; on the "already flat" branch the trade becomes EXITING with no exit order (OP L3889-3895, L3960; P2-S130...
+A-051 | P2-S208 point 16 | AU2 | The resting-exit cancel query omits REJECTED (OP L3838; P2-S132).
+A-052 | P2-S208 point 17 | AU2 | The emergency quantity is the symbol's net across products, sent under the trade's intent (OP L3886-3896, L3935; position_helpers L36-42; P2-S138, P2-...
+A-053 | P2-S208 point 18 | AU2 | A failed positions read gives an unlogged fallback; only a non-dict payload, a missing or empty "net" list and rows lacking a quantity or the matching...
+A-054 | P2-S208 point 19 | AU2 | The price helper is called outside any try, so an exception from it skips the caller's hard kill (OP L3904-3906; P2-S146, P2-S200).
+A-055 | P2-S208 point 20 | AU2 | A SELL near one tick gives 0.0, which the adapter refuses, and no MARKET fallback follows (OP L3903-3947; price_math L149-150; ZA L2106-2109; P2-S147)...
+A-056 | P2-S208 point 21 | AU2 | The MARKET fallback is sent without the protection band (OP L3929-3937; ZA L505, L531-534; P2-S152).
+A-057 | P2-S208 point 22 | AU2 | The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" (OP L3982, L415-419; P2-S155, P2-S180).
+A-058 | P2-S208 point 23 | AU2 | A failed emergency order sends no alert from P2's code (OP L3938-3947; P2-S150, P2-S194).
+A-059 | P2-S208 point 24 | AU2 | _cancel_broker_orders passes a None id through, and no caller gets an outcome (OP L3698-3701, L4607-4609; P2-S162 to P2-S167).
+A-060 | P2-S208 point 25 | AU2 | Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table read (TRM L313; OP L3541, L2698-2700; P2-S173).
+A-061 | P2-S208 point 26 | AU2 | Every retried TGT's fill-map entry says "LIMIT_TRIPLE" (OP L2792; P2-S074, P2-S181).
+A-062 | P2-S208 point 27 | AU2 | The stored TGT and emergency prices are the values before the adapter's tick snap (P2-S195, P2-S197).
+A-063 | P2-S208 point 28 | AU2 | A restart loses the exit-retry queue with no database trace (OP L650-653, L3361-3429; P2-S177, P2-S178).
+A-064 | P2-S208 point 29 | AU2 | resolve() is called outside a try on both retry paths after the broker placement (OP L2757, L3664; P2-S069, P2-S070, P2-S111); not reachable at the co...
+
+## B. Inherited items and records (primary part) (16 lines)
+B-001 | L1 | L1-001 | AU2 | also: - | A01 C11 — Market-open, holiday, time, token and path rules are repeated with different rul
+B-006 | L1 | L1-006 | AU2 | also: - | A01 B-36 — The market-calendar search is capped at 30 days, against its specification's 10
+B-020 | L1 | L1-020 | AU2 | also: - | A03 P-05 — The TGT-retry flag writes have no status predicate and move `updated_at`, which
+B-090 | L1 | L1-090 | AU2 | also: - | A09 GA-02 — UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the 
+B-096 | L1 | L1-096 | AU2 | also: - | A10 AL-09 — The FIX-028 docstring states a retry and a soft_kill for exit-placement failur
+B-100 | L1 | L1-100 | AU2 | also: - | A10 AX-09 — Locks and contexts (STUDY 8.1), beyond A10-AP-26
+B-101 | L2 | L2-01 | AU2 | also: - | A05 IN-07 (D-49) — The exit-retry path tests `get_by_symbol(...)` for `None`, which the ca
+B-102 | L2 | L2-02 | AU2 | also: - | A04 PR-10 (D-49) — `broker_net_qty` nets every row of a symbol across products (and, havin
+B-103 | L2 | L2-03 | AU2 | also: - | A04 PR-11 (D-49) — The helpers discard a failed positions read without any record, and the
+B-108 | L2 | L2-08 | AU2 | also: - | A05 LF-13 (A10 AUDIT pointer) — The callback registry's identity tests cannot match a boun
+B-109 | L2 | L2-09 | AU2 | also: - | A05 LF-17 (A10 AUDIT pointer) — The "deliberately dormant" tick-feed decision against a li
+B-118 | M1 | R-09 | AU2 | also: AU3,AU4 | A04 OA-16 [record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED
+B-130 | M1 | R-21 | AU2 | also: - | A02 K-59 [table L2326; not in AFR] MATCH (AUDIT table; not in AFR)
+B-137 | M1 | R-28 | AU2 | also: - | A03 P-36 [table L1792; not in AFR] MATCH (AUDIT table; not in AFR)
+B-138 | M1 | R-29 | AU2 | also: - | A03 P-37 [table L1793; not in AFR] MATCH (AUDIT table; not in AFR)
+B-165 | M2 | A04 | AU2 | also: - | OA-07 (a broker 429 on "an exit placed by A11 to A13" is raised once to its caller)
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (0 lines)
+
+## E. Functions and methods (15 lines)
+E-063 | TRM | `TGTRetryManager.__init__` (L53-98) | AU2
+E-064 | TRM | `TGTRetryManager.start` (L102-120) | AU2
+E-065 | TRM | `TGTRetryManager.stop` (L122-127) | AU2
+E-066 | TRM | `TGTRetryManager._loop` (L129-138) | AU2
+E-067 | TRM | `TGTRetryManager._record_cycle_success` (L142-162) | AU2
+E-068 | TRM | `TGTRetryManager._record_cycle_failure` (L164-181) | AU2
+E-069 | TRM | `TGTRetryManager._crash_alert_due` (L183-192) | AU2
+E-070 | TRM | `TGTRetryManager._fire_crash_alert` (L194-214) | AU2
+E-071 | TRM | `TGTRetryManager.health_snapshot` (L216-240) | AU2
+E-072 | TRM | `TGTRetryManager._backoff_for` (L244-246) | AU2
+E-073 | TRM | `TGTRetryManager._is_due` (L248-258) | AU2
+E-074 | TRM | `TGTRetryManager.run_once` (L260-267) | AU2
+E-075 | TRM | `TGTRetryManager._run_once_locked` (L269-324) | AU2
+E-076 | TRM | `TGTRetryManager._apply_outcome` (L326-383) | AU2
+E-077 | TRM | `TGTRetryManager._notify` (L385-394) | AU2
+
+## F. FH rows (branches as the STUDY gives them) (18 lines)
+F | FH-11 | AU1, AU2 | study part cell: P1; P2
+F | FH-12 | AU1, AU2 | study part cell: P1; P2
+F | FH-14 | AU1, AU2 | study part cell: P1; P2
+F | FH-17 | AU1, AU2 | study part cell: P1; P2
+F | FH-18 | AU2 | study part cell: P2
+F | FH-19 | AU2 | study part cell: P2
+F | FH-20 | AU2 | study part cell: P2
+F | FH-21 | AU2 | study part cell: P2
+F | FH-22 | AU2 | study part cell: P2
+F | FH-23 | AU2 | study part cell: P2
+F | FH-24 | AU2 | study part cell: P2
+F | FH-25 | AU2 | study part cell: P2
+F | FH-26 | AU2 | study part cell: P2 (call and consequence only)
+F | FH-27 | AU2 | study part cell: P2
+F | FH-28 | AU2 | study part cell: P2
+F | FH-29 | AU2 | study part cell: P2
+F | FH-35 | AU1, AU2, AU4 | study part cell: where used (P1, P2, P4)
+F | FH-36 | AU1, AU2 | study part cell: P1 (LIM:324, 346; OP:2872, 3166); P2 (LIM:560; OP:3565, 2715)
+
+## G. Areas, flows and statements (14 lines)
+G | STUDY 4.1 | AU2 | The TGT-retry manager (construction, thread, guards, selection, retry, outcomes, errors)
+G | STUDY 4.2 | AU2 | The TGT-only re-placement chain (FH-18 to FH-20)
+G | STUDY 4.3 | AU2 | The exit-retry mechanism (FH-21 to FH-25)
+G | STUDY 4.4 | AU2 | The hard kill, the EXITING mark and the resting-exit cancel (FH-26 to FH-28)
+G | STUDY 4.5 | AU2 | The emergency market exit
+G | STUDY 4.6 | AU2 | Cancels in the failure and retry paths (FH-17, P2 side)
+G | STUDY 4.7 | AU2 | Duplicate-action and ordering guards (E20)
+G | STUDY 4.8 | AU2 | FH-35 as used, and the configuration keys read (H29)
+G | STUDY 4.9 | AU2 | Threads, locks, restart, errors and precision (H30 to H32; C11)
+G | STUDY 4.10 | AU2 | The cited-only row FH-36
+G | STUDY 4.11 | AU2 | Inherited items, M1 records and the M2 pointer (P2 side)
+G | STUDY 4.12 | AU2 | UNKNOWNs and points for the AUDIT
+G | STUDY 4.13 | AU2 | Boundary pointers and scope questions
+G | P2-S001..P2-S210 (210) + P2-M01, P2-M02, P2-M04 and P2-M05 (4) = 214 statements in A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md (P2-M03 is named in the file but was not adopted: STUDY section 20 statement totals, P2 4 added) | AU2 reads every statement
+
+## H. STUDY section 19 (1 lines)
+H | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; static facts audited in AU5 (S129), AU2 and AU5 (S130) and AU2/AU4/AU7 (S132), their scope questions not answered | AU7 records the dependency

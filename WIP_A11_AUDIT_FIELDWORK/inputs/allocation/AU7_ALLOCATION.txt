@@ -1,0 +1,125 @@
+AU7 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (18 lines)
+A-001 | P7-S118 point 1 | AU7 | An exception outside the exit-fill handler's tries leaves the trade open with no fill-map entry and no redelivery; the handler's failure policy names ...
+A-002 | P7-S118 point 2 | AU7 | One exception in a fired exit retry loses every entry collected in that batch (P7-S091 row 6).
+A-003 | P7-S118 point 3 | AU7 | The emergency exit's price step lies outside its tries; an infinite LTP leaves no emergency order and, on the first-placement route, no hard kill (P7-...
+A-004 | P7-S118 point 4 | AU7 | CGM's payload reads before the parse step's try abort the whole pass, against "Returns None if unparseable" (P7-S091 row 7, P7-S095).
+A-005 | P7-S118 point 5 | AU7 | Rate-limit errors during shutdown route a first placement to the emergency exit and the hard kill when they come from the SL leg, or as RateLimitAbort...
+A-006 | P7-S118 point 6 | AU7 | Logged-only handlers raise no operator alert in-process (P7-S093).
+A-007 | P7-S118 point 7 | AU7 | CHECK9's cascade guard counts only EOD MARKET rows, while the emergency exit stores a LIMIT row when it has an LTP (P7-S044 row 8, P7-S048).
+A-008 | P7-S118 point 8 | AU7 | A DELIVERY trade closed by an OP exit leg is costed and released as MIS/INTRADAY (P7-S056).
+A-009 | P7-S118 point 9 | AU7 | GTT closes leave `closure_source` NULL (P7-S057).
+A-010 | P7-S118 point 10 | AU7 | The recovery adopt's TGT flag is cleared by TRM's first attempt ("skipped_no_sl") before G5b places an SL (P7-S049).
+A-011 | P7-S118 point 11 | AU7 | CHECK4 leaves a partially closed trade SL-only (P7-S047), unless the exit retry's TGT-only call (OP L3536-3541) places a TGT while an exit-retry entry...
+A-012 | P7-S118 point 12 | AU7 | The A11 managers stop before the order monitor and the feed; SR's queued tasks can run after `store.close()` (P7-S086).
+A-013 | P7-S118 point 13 | AU7 | The raw EXITING writes carry no from-state predicate (P7-S009, P7-S021).
+A-014 | P7-S118 point 14 | AU7 | The tick sources differ for NaN, infinite and unknown-symbol ticks, and two rounding implementations coexist (P7-S097 to P7-S099).
+A-015 | P7-S118 point 15 | AU7 | No A11 exit path tests for a non-finite price (P7-S102).
+A-016 | P7-S118 point 16 | AU7 | `smart_tgt.enabled`'s stated intent is not applied (P7-S068).
+A-017 | P7-S118 point 17 | AU7 | Status sets written as literals differ between A11 modules (P7-S111; unreached modules).
+A-018 | P7-S118 point 18 | AU7 | A broker action precedes its local record on every A11 placement, so a stop between them leaves an order the process does not know (P7-S031, P7-S087 r...
+
+## B. Inherited items and records (primary part) (29 lines)
+B-002 | L1 | L1-002 | AU7 | also: - | A01 C14 — The stop-signal handlers are set only after 7 to 12 threads have started; no fai
+B-003 | L1 | L1-003 | AU7 | also: - | A01 C15 — The late start-up steps are unguarded; a failure there leaves the workers and th
+B-012 | L1 | L1-012 | AU7 | also: - | A02 K-12 — Consumer-side floors and fallbacks replace values that the loader accepts
+B-013 | L1 | L1-013 | AU7 | also: - | A02 K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others
+B-054 | L1 | L1-054 | AU7 | also: - | A04 CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_ma
+B-063 | L1 | L1-063 | AU7 | also: - | A05 FB-01 — A list for the day can be stored in part with nothing to mark it: a row that f
+B-064 | L1 | L1-064 | AU7 | also: - | A05 FB-02 — A second successful run on the same date replaces the rows it lists and delete
+B-065 | L1 | L1-065 | AU7 | also: - | A05 FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejec
+B-066 | L1 | L1-066 | AU7 | also: - | A05 FB-14 — Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)
+B-067 | L1 | L1-067 | AU7 | also: - | A05 XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each han
+B-085 | L1 | L1-085 | AU7 | also: - | A09 PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_der
+B-110 | M1 | R-01 | AU7 | also: - | A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
+B-112 | M1 | R-03 | AU7 | also: - | A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
+B-114 | M1 | R-05 | AU7 | also: - | A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-115 | M1 | R-06 | AU7 | also: - | A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
+B-117 | M1 | R-08 | AU7 | also: - | A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-120 | M1 | R-11 | AU7 | also: - | A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-121 | M1 | R-12 | AU7 | also: - | A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-123 | M1 | R-14 | AU7 | also: - | A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED 
+B-126 | M1 | R-17 | AU7 | also: - | A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
+B-127 | M1 | R-18 | AU7 | also: - | A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
+B-129 | M1 | R-20 | AU7 | also: - | A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
+B-135 | M1 | R-26 | AU7 | also: - | A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
+B-144 | M1 | R-35 | AU7 | also: - | A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
+B-145 | M1 | R-36 | AU7 | also: - | A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
+B-148 | M1 | R-39 | AU7 | also: - | A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
+B-163 | M1 | R-54 | AU7 | also: - | A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
+B-166 | M2 | A05 | AU7 | also: - | CA-10 ("A11 managers stopped early", main.py L1739, L1753)
+B-169 | M2 | A09 | AU7 | also: - | PD-03 (round_to_tick callers in three A11 files)
+
+## C. Open Issues Register entries (29 lines)
+C-01 | A03-03 | AU7 | (OIR L766) — H-05 (STUDY question 8, the GTT part): "At most one ACTIVE GTT row per open t
+C-02 | A03-17 | AU7 | (OIR L976) — H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schem
+C-03 | A03-22 | AU7 | (OIR L1051) — P-01 (STUDY question 9, part 2): The completion record when the first write 
+C-04 | A03-30 | AU7 | (OIR L1171) — R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check t
+C-05 | A03-31 | AU7 | (OIR L1186) — R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not prot
+C-06 | A03-33 | AU7 | (OIR L1216) — P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The execut
+C-07 | A03-34 | AU7 | (OIR L1231) — P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finis
+C-08 | A03-36 | AU7 | (OIR L1261) — H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table
+C-09 | A03-37 | AU7 | (OIR L1276) — Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing call
+C-10 | A03-38 | AU7 | (OIR L1291) — Q-04 (STUDY question 18): Slippage-recording failures that leave no trace
+C-11 | A04-17 | AU7 | (OIR L1787) — OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS aut
+C-12 | A04-19 | AU7 | (OIR L1817) — RD-07 (STUDY question 15): Non-final broker statuses and the open-order list
+C-13 | A04-20 | AU7 | (OIR L1832) — RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape
+C-14 | A04-26 | AU7 | (OIR L1922) — OA-22 (STUDY question 34): Trailing a cover order's stop through the smart t
+C-15 | A05-02 | AU7 | (OIR L2179) — IN-09, part a (STUDY question 26): One rule for a symbol missing from the in
+C-16 | A05-12 | AU7 | (OIR L2329) — LF-12 (STUDY question 4, part a): LTP mode only
+C-17 | A05-13 | AU7 | (OIR L2344) — LF-12 (STUDY question 4, part b): Which time a tick belongs to
+C-18 | A05-14 | AU7 | (OIR L2359) — LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to
+C-19 | A05-20 | AU7 | (OIR L2449) — CA-01 (STUDY question 9): A live candle's volume
+C-20 | A05-21 | AU7 | (OIR L2464) — CA-05 (STUDY question 10, limits part): How long synthetic candles continue
+C-21 | A05-22 | AU7 | (OIR L2479) — CA-11 (STUDY question 11, gap-filling part): The minutes lost during a recon
+C-22 | A05-55 | AU7 | (OIR L2944) — XC-06 (STUDY question 39, part a): The shadow engine in the Live system
+C-23 | A06-08 | AU7 | (OIR L3120) — STUDY section 17, point 1: The A06-to-A07 hand-over line
+C-24 | A08-22 | AU7 | (OIR L4617) — RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up 
+C-25 | A08-31 | AU7 | (OIR L4752) — XW-18 and FC-11, A08-Q-25 (FC-R1 merged): the structure exit on its own, and
+C-b1 | A09-10 (false match; not an A11 handoff) | AU7 listing only (no disposition beyond 'reference only')
+C-b2 | A10-34 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+C-b3 | A10-37 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+C-b4 | A10-40 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+
+## D. Consolidated UNKNOWN items (14 lines)
+D-U-01 | A11-U-01 | AU7 | the production configuration and whether it equalled the committed one, including the switches of P7-S005 (P7-S116 (1); P7-S008, P7-S071); the product...
+D-U-02 | A11-U-02 | AU7 | whether particular A11 paths occurred in production: any DELIVERY entry, LTP-validation error, exit retry, emergency exit or hard kill, and whether `s...
+D-U-03 | A11-U-03 | AU7 | interleavings: whether two paths acted on one trade within the windows of P7-S024 (P7-S116 (3); P7-S033; P2-S206 (h)); whether a TGT-retry flag write ...
+D-U-04 | A11-U-04 | AU7 | repeated events and crossing actions: whether any event was published twice, and the broker's handling of a repeated or crossing action (P7-S116 (4); ...
+D-U-05 | A11-U-05 | AU7 | which A12 handoffs of P7-S044 occurred (P7-S116 (5); P7-S052)....
+D-U-06 | A11-U-06 | AU7 | disagreement between the broker, the tables and the fill map: whether they disagreed for any trade (P7-S116 (6); P7-S062); whether protective orders r...
+D-U-07 | A11-U-07 | AU7 | duration: the synchronous work on the order monitor's thread and the rate-limiter waits (P7-S116 (7); P7-S078; R-16 A10 AL-10 stays UNKNOWN; P1-S158 (...
+D-U-08 | A11-U-08 | AU7 | start-up, shutdown and restart: whether a start-up stopped part-way or a shutdown left any item of P7-S087, and whether an entry fill was processed in...
+D-U-09 | A11-U-09 | AU7 | escaping exceptions, payload shapes and log watching: whether any escaping exception of P7-S091 occurred, whether a broker GTT payload had another sha...
+D-U-10 | A11-U-10 | AU7 | non-finite, zero and missing values: whether a NaN, infinite or unknown-symbol tick or a non-finite price reached an A11 path (P7-S116 (10); P7-S104);...
+D-U-11 | A11-U-11 | AU7 | whether the production database carries the trigger and CHECK constraints read from `core/schema.sql` (P7-S116 (11); P7-S021; P2-S206 (i), P2-S128)....
+D-U-14 | A11-U-14 | AU7 | broker and SDK answers on the protection and exit paths: what the broker did with each returned order id after `place_order` returned (P1-S158 (14), P...
+D-U-17 | A11-U-17 | AU7 | row multiplicity: whether a trade can have more than one ENTRY row with variety 'co' or more than one SL row in an accepted status (P3-S118; P3-S051, ...
+D-U-18 | A11-U-18 | AU7 | legacy and test material at run time: the runtime truth of the legacy documents' claims about the verdict column (P1-S158 (12), P1-S101); the HISTORIC...
+
+## E. Functions and methods (0 lines)
+
+## F. FH rows (branches as the STUDY gives them) (1 lines)
+F | FH-37 | AU7 | study part cell: P7 (cited)
+
+## G. Areas, flows and statements (14 lines)
+G | STUDY 9.1 | AU7 | Inputs and reachability at the committed configuration
+G | STUDY 9.2 | AU7 | States and transitions (A3, A4)
+G | STUDY 9.3 | AU7 | Races, duplicate actions and sequencing between the paths (D16, E18)
+G | STUDY 9.4 | AU7 | Idempotency across paths (E20)
+G | STUDY 9.5 | AU7 | The consolidated handoff to A12 (G27)
+G | STUDY 9.6 | AU7 | Sources of truth and divergent updates (G28)
+G | STUDY 9.7 | AU7 | Precision, tick sources, quote keys and non-finite values (C11; L1-054, L1-067, L1-085)
+G | STUDY section 10 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Configuration consumed (H29)
+G | STUDY section 11 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Locks, threads, callbacks, schedulers and event ordering (H30)
+G | STUDY section 12 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Restart, recovery, start-up and shutdown order (H31; L1-002, L1-003)
+G | STUDY section 13 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Errors: escaping exceptions and their final handlers (H32)
+G | STUDY section 14 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | The boundary map (H33)
+G | P7-S001..P7-S133 (133) + P7-M01..P7-M02 (2) = 135 statements in A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | AU7 reads every statement
+G | EV-HO (A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md): each part reads the entries allocated to it; AU7 reads all. EV-INV (A11_SOURCE_FILE_INVENTORY_2026-12-12.md): every part, for its paths and FH rows.
+
+## H. STUDY section 19 (3 lines)
+H | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; static facts audited in AU5 (S129), AU2 and AU5 (S130) and AU2/AU4/AU7 (S132), their scope questions not answered | AU7 records the dependency
+H | P7-S131 | answered (STUDY 19.2), carried unchanged | AU7
+H | P7-S119 to P7-S128 | allocation notes (STUDY 19.3), carried unchanged | AU7

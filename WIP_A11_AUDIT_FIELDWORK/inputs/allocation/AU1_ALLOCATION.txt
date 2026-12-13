@@ -1,0 +1,71 @@
+AU1 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (17 lines)
+A-019 | P1-S159 (a) | AU1 | intent texts against code on a target failure: LIM's OPL3 and `place_exits` docstring say raise; the code returns the SL-only result; OP's `_place_lim...
+A-020 | P1-S159 (b) | AU1 | the CRITICAL "position has no protection" log and the emergency exit while an SL accepted by the same attempt may stand, unrecorded (P1-S036, P1-S037)
+A-021 | P1-S159 (c) | AU1 | the SL-only verdict "SL standing; TGT retry queued" written whatever the helper did (P1-S091), and the CRITICAL level of a log whose detail says "NOT ...
+A-022 | P1-S159 (d) | AU1 | the after-check: it reads only the rows just written, from the same values; the docstring's "mirror what was sent to the broker" against the adapter's...
+A-023 | P1-S159 (e) | AU1 | failure routes that leave accepted orders unrecorded and uncancelled (resolver None, tracking failure) or fill-map rows without tracking, and the SL-o...
+A-024 | P1-S159 (f) | AU1 | the hard-kill helper: the "LIMIT_TRIPLE ... `_place_limit_triple_exits`" label at the CO calls (P1-S058) and its docstring's "callers now run _emergen...
+A-025 | P1-S159 (g) | AU1 | `_circuit_limits` failing at DEBUG, leaving the legs unclamped and unchecked (P1-S083)
+A-026 | P1-S159 (h) | AU1 | the one-argument cancel call at OP L3267 (P1-S055; the KNOWN DEFECT (provisional) label is not supported, condition (c) fails; latent)
+A-027 | P1-S159 (i) | AU1 | LIM catching only BrokerError around the adapter calls, so a ValueError or RateLimitAbortedError from the target call leaves after the SL was accepted...
+A-028 | P1-S159 (j) | AU1 | configuration texts: `smart_tgt.enabled` described as a gate, read for the alert text (OP L1749) and the ops_dashboard display but not by the registra...
+A-029 | P1-S159 (k) | AU1 | docstring and class texts: CO's "tgt_order_type" field (P1-S067); ExitLegsResult's "both legs are present" not enforced (P1-S082); `_persist_sl_only_p...
+A-030 | P1-S159 (l) | AU1 | the retry flag: written through a private attribute, its row count unread, and not selected by the retry query when the trade's status stayed non-OPEN...
+A-031 | P1-S159 (m) | AU1 | alert texts against the protective state: "ORDER PLACED" tick marks before protection exists, "SL placed" in the PARTIAL FILL alert whatever the outco...
+A-032 | P1-S159 (n) | AU1 | absent input checks before placement: fill price, stop side and sign, target sign, quantity type, existing exits (P1-S019, P1-S032, P1-S079, P1-S133, ...
+A-033 | P1-S159 (o) | AU1 | a 0.0 fill on a LONG trade can be recorded `exits_verified = 1` with a clamp note (P1-S146)
+A-034 | P1-S159 (p) | AU1 | after a restart an entry fill gets no first protection from OP because ENTRY rows are not rehydrated (P1-S117; P7's to establish)
+A-035 | P1-S159 (q) | AU1 | the exit rows carry a literal protocol and no intent, from which the exit side derives product and intent (P1-S119; P4's consumer).
+
+## B. Inherited items and records (primary part) (7 lines)
+B-091 | L1 | L1-091 | AU1 | also: AU3 | A10 AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT
+B-092 | L1 | L1-092 | AU1 | also: AU4 | A10 AS-09 — The entry-failure cancels reach the adapter through the protocols' private att
+B-093 | L1 | L1-093 | AU1 | also: - | A10 AS-11 — The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement i
+B-095 | L1 | L1-095 | AU1 | also: - | A10 AL-08 — A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry
+B-097 | L1 | L1-097 | AU1 | also: AU2 | A10 AL-15 — Failure continuation after a commit or record failure (A10-AP-29; A09 FL-07, F
+B-098 | L1 | L1-098 | AU1 | also: - | A10 AL-18 — The protective-placement handoff point and the synchronous delivery (STUDY 5.8
+B-099 | L1 | L1-099 | AU1 | also: AU2 | A10 AL-20 — Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 carve
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (0 lines)
+
+## E. Functions and methods (0 lines)
+
+## F. FH rows (branches as the STUDY gives them) (17 lines)
+F | FH-01 | AU1 | study part cell: P1
+F | FH-05 | AU1, AU3 | study part cell: P1, P3
+F | FH-06 | AU1 | study part cell: P1
+F | FH-07 | AU1 | study part cell: P1
+F | FH-08 | AU1, AU5 | study part cell: P1; P5 (DELIVERY)
+F | FH-09 | AU1 | study part cell: P1
+F | FH-10 | AU1 | study part cell: P1
+F | FH-11 | AU1, AU2 | study part cell: P1; P2
+F | FH-12 | AU1, AU2 | study part cell: P1; P2
+F | FH-13 | AU1 | study part cell: P1
+F | FH-14 | AU1, AU2 | study part cell: P1; P2
+F | FH-15 | AU1 | study part cell: P1
+F | FH-16 | AU1 | study part cell: P1
+F | FH-17 | AU1, AU2 | study part cell: P1; P2
+F | FH-35 | AU1, AU2, AU4 | study part cell: where used (P1, P2, P4)
+F | FH-36 | AU1, AU2 | study part cell: P1 (LIM:324, 346; OP:2872, 3166); P2 (LIM:560; OP:3565, 2715)
+F | FH-38 | AU1, AU3 | study part cell: P1 (cited, all of it; A3, B5); P3 (cited, CO:123-133: the SL that SmartTgtManager._modify_co_sl modifies; C9)
+
+## G. Areas, flows and statements (13 lines)
+G | STUDY 3.1 | AU1 | The handoff receipt (A1, A2)
+G | STUDY 3.2 | AU1 | The manager registrations (call side; FH-05)
+G | STUDY 3.3 | AU1 | The first protective placement (FH-06 to FH-12)
+G | STUDY 3.4 | AU1 | Proof of protection: persistence and verification (B8)
+G | STUDY 3.5 | AU1 | Cancels at the first protection (FH-17, P1 side)
+G | STUDY 3.6 | AU1 | Tracking after the first protection (A3, receipt side)
+G | STUDY 3.7 | AU1 | FH-35 as used, and the configuration keys read (H29)
+G | STUDY 3.8 | AU1 | Locks, threads, restart, errors and precision (H30 to H32; C11)
+G | STUDY 3.9 | AU1 | Cited-only rows FH-36 and FH-38
+G | STUDY 3.10 | AU1 | Inherited items and M1 records (P1 side)
+G | STUDY 3.11 | AU1 | UNKNOWNs and points for the AUDIT
+G | STUDY 3.12 | AU1 | Boundary pointers and scope questions
+G | P1-S001..P1-S164 (164) + P1-M01..P1-M04 (4) = 168 statements in A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md | AU1 reads every statement
+
+## H. STUDY section 19 (0 lines)

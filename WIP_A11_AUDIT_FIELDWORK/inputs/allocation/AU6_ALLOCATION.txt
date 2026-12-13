@@ -1,0 +1,111 @@
+AU6 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (30 lines)
+A-168 | P6 AP-01 | AU6 | the tracker is built and subscribed and reads the EOD log on every start whatever `enabled` says, against the docstring "enabled=False: all public met...
+A-169 | P6 AP-02 | AU6 | the innings cap is the configuration value alone; the schema comment says "at most 3 innings" (core/schema.sql L738) while the loader accepts 1 to 5 (...
+A-170 | P6 AP-03 | AU6 | the schema lists an exit reason "OPEN" (core/schema.sql L755) that the tracker never writes -> P6-S092
+A-171 | P6 AP-04 | AU6 | the innings close has no from-state predicate and no row-count check, so a late or repeated close overwrites a closed row (ST L560-580; core/state_sto...
+A-172 | P6 AP-05 | AU6 | the close holds the tracker's lock across the innings UPDATE, while the comment at ST L261 says hits are processed outside the lock to avoid that (ST ...
+A-173 | P6 AP-06 | AU6 | a failed close keeps the inning in memory "for reconciler recovery" (ST L556-559, L574-575), which no code performs, and the EOD clear then drops it w...
+A-174 | P6 AP-07 | AU6 | an inning with no tick closes at EOD at its entry price (ST L448), the mechanism the committed comment gives for the disabled component's rows (SYS L4...
+A-175 | P6 AP-08 | AU6 | `_eod_fired` is never reset, so after midnight in the same process no inning cascades (ST L164, L185, L440, L607) -> P6-S063, P6-S064
+A-176 | P6 AP-09 | AU6 | at start-up an IN_PROGRESS eod_squareoff_log row sets `_eod_fired` as a COMPLETE row does (ST L172-191; core/state_store.py L1300-1308) -> P6-S099
+A-177 | P6 AP-10 | AU6 | innings left open by an earlier process are neither loaded, closed nor updated (ST L119-195) -> P6-S100 (L1-027)
+A-178 | P6 AP-11 | AU6 | the tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask are always 0.0 (ST L248-249, L262-265, L789, L...
+A-179 | P6 AP-12 | AU6 | an exception in the tracker's tick path ends the dispatcher's batch for the candle store too (main.py L2964-2969; data/live_feed.py L602-618) -> P6-S1...
+A-180 | P6 AP-13 | AU6 | exceptions in the tracker's `PositionClosed` handler outside its insert and alert tries reach the publishers as `EventDispatchError` (ST L280-283, L30...
+A-181 | P6 AP-14 | AU6 | the strategy-derived stop and target (the FIXED_PCT copy and the two A09 calls) are unreachable on the committed wiring, and the docstrings name a `St...
+A-182 | P6 AP-15 | AU6 | the effect-telemetry registry entry carries line numbers that do not match the baseline (config/expected_managers.yaml L205-211) -> P6-S070
+A-183 | P6 AP-16 | AU6 | simulated stops and targets are neither rounded nor snapped to the tick (ST L678-683) -> P6-S126.
+A-184 | P6 AP-17 | AU6 | four silent failure routes: the enrichment reads (SR L283-284), the quote read (L173-174), the trade read (L298-299) and the three best-effort inserts...
+A-185 | P6 AP-18 | AU6 | a 429 on the recorder's post-fill quote penalizes the "order" category (SR L159; broker/zerodha_adapter.py L1818, L2053-2056) -> P6-S134, P6-S135 (L1-...
+A-186 | P6 AP-19 | AU6 | a `slippage_pct` of 0.0 is stored as NULL and zero figures are read as absent (SR L123-126, L139, L141) -> P6-S024, P6-S127
+A-187 | P6 AP-20 | AU6 | the `ltp` column holds the fill price, `captured_at` is the insert time, and `recent_range_pct` and `exchange_timestamp` are never written (SR L150, L...
+A-188 | P6 AP-21 | AU6 | the enrichment docstring "all None on any miss — never raises" against the values kept after a partial miss (SR L250, L270-273) -> P6-S020
+A-189 | P6 AP-22 | AU6 | substituted fill figures reach the recorder unmarked (broker/order_monitor.py L989-990, L1006-1007; core/events.py L93-107) -> P6-S038, P6-S039 (L1-04...
+A-190 | P6 AP-23 | AU6 | the roll-up measures stop and target slippage against `sl_initial` and `tgt_initial`, not the stop or target in force at the exit (SR L199, L205-208) ...
+A-191 | P6 AP-24 | AU6 | sources that can disagree: the roll-up's exit price from the trades row against inning 1's from the event, and the roll-up's band from `entry_target_p...
+A-192 | P6 AP-25 | AU6 | the three slippage tables have no FOREIGN KEY and no UNIQUE, and `order_execution_log.order_id` holds the internal id (core/schema.sql TABLES 31 to 33...
+A-193 | P6 AP-26 | AU6 | `market_execution_context` is written on every Live fill and read by no code (SR L175-182) -> P6-S087, P6-S131 (L1-018)
+A-194 | P6 AP-27 | AU6 | `publish` submits to the recorder's executors with no try, so a `RuntimeError` at interpreter exit would come before the synchronous handlers (core/ev...
+A-195 | P6 AP-28 | AU6 | events queued in the recorder's executors may be lost at a stop (P6-S103), and nothing calls `EventBus.shutdown` (core/events.py L347-351) -> P6-S103
+A-196 | P6 AP-29 | AU6 | a failure of the recorder's construction is logged as non-fatal and the process runs on with no slippage records (main.py L3093-3101) -> P6-S008
+A-197 | P6 AP-30 | AU6 | two of the store's innings readers have no non-test caller (core/state_store.py L2872-2887, L2906-2942) -> P6-S136 (R-04).
+
+## B. Inherited items and records (primary part) (18 lines)
+B-017 | L1 | L1-017 | AU6 | also: - | A03 H-10 — Comments, banners and defaults that differ from the DDL or from what the writer
+B-018 | L1 | L1-018 | AU6 | also: - | A03 H-17 — Tables written but never read in non-test code
+B-019 | L1 | L1-019 | AU6 | also: - | A03 P-01 — `update_eod_squareoff_log_complete` does not signal a missing row, so the docum
+B-021 | L1 | L1-021 | AU6 | also: - | A03 Q-04 — `_best_effort_insert` swallows every failure without a trace, and every caller 
+B-027 | L1 | L1-027 | AU6 | also: - | A03 Q-25 — UNKNOWN: open shadow innings at a restart
+B-038 | L1 | L1-038 | AU6 | also: - | A04 RD-01 — `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `
+B-048 | L1 | L1-048 | AU6 | also: AU4 | A04 MO-05 — On COMPLETE, a zero broker quantity or price is silently replaced by the reque
+B-056 | L1 | L1-056 | AU6 | also: - | A04 CG-26 — The other "slippage" settings are not this part's modules'
+B-057 | L1 | L1-057 | AU6 | also: - | A05 LF-12 — LTP mode only: in the published parser an LTP tick has no exchange time, volum
+B-069 | L1 | L1-069 | AU6 | also: - | A06 PQ-12 — Worker-side expiry: order of checks, limit, time zone, base
+B-070 | L1 | L1-070 | AU6 | also: - | A06 PQ-13 — Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry
+B-082 | L1 | L1-082 | AU6 | also: - | A09 PD-01 — The module's "Single source of truth for SL and target price calculations" aga
+B-111 | M1 | R-02 | AU6 | also: - | A03 H-03 [record L756; AFR L385] ISSUE; FACT; INTERPRETATION | AGREED
+B-113 | M1 | R-04 | AU6 | also: - | A03 Q-22 [record L2183; AFR L456] ISSUE; FACT | AGREED
+B-131 | M1 | R-22 | AU6 | also: - | A02 K-60 [table L2327; not in AFR] MATCH (AUDIT table; not in AFR)
+B-134 | M1 | R-25 | AU6 | also: - | A02 K-69 [table L2336; not in AFR] MATCH (AUDIT table; not in AFR)
+B-143 | M1 | R-34 | AU6 | also: - | A03 Q-44 [table L2271; not in AFR] MATCH (AUDIT table; not in AFR)
+B-147 | M1 | R-38 | AU6 | also: AU2 | A04 RD-34 [table L2886; not in AFR] MATCH (AUDIT table; not in AFR)
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (1 lines)
+D-U-15 | A11-U-15 | AU6 | the shadow tracker and slippage recorder at run time: whether any tick reached the tracker in production and which tokens the feed subscribed (P6-S137...
+
+## E. Functions and methods (31 lines)
+E-078 | SR | `_is_long` (L40-41) | AU6
+E-079 | SR | `adverse_entry_slip` (L44-47) | AU6
+E-080 | SR | `adverse_sl_slip` (L50-54) | AU6
+E-081 | SR | `favorable_tgt_slip` (L57-61) | AU6
+E-082 | SR | `calc_rr_damage_pct` (L64-73) | AU6
+E-083 | SR | `get_price_band` (L76-92) | AU6
+E-084 | SR | `SlippageRecorder.__init__` (L103-114) | AU6
+E-085 | SR | `SlippageRecorder._on_order_filled` (L117-152) | AU6
+E-086 | SR | `SlippageRecorder._record_context` (L154-182) | AU6
+E-087 | SR | `SlippageRecorder._on_position_closed` (L185-192) | AU6
+E-088 | SR | `SlippageRecorder.build_trade_slippage_row` (L195-244) | AU6
+E-089 | SR | `SlippageRecorder.build_trade_slippage_row._pct` (L220-221) | AU6
+E-090 | SR | `SlippageRecorder._enrich_order` (L247-286) | AU6
+E-091 | SR | `SlippageRecorder._fetch_trade` (L288-299) | AU6
+E-092 | ST | `ShadowTracker.__init__` (L119-195) | AU6
+E-093 | ST | `ShadowTracker.set_instrument_cache` (L199-201) | AU6
+E-094 | ST | `ShadowTracker.is_tracking` (L203-219) | AU6
+E-095 | ST | `ShadowTracker.on_tick` (L221-265) | AU6
+E-096 | ST | `ShadowTracker._on_position_closed` (L269-413) | AU6
+E-097 | ST | `ShadowTracker._on_eod_complete` (L415-461) | AU6
+E-098 | ST | `ShadowTracker._start_simulated_inning` (L465-532) | AU6
+E-099 | ST | `ShadowTracker._close_inning` (L534-644) | AU6
+E-100 | ST | `ShadowTracker._compute_sl_tgt` (L648-685) | AU6
+E-101 | ST | `ShadowTracker._send_alert` (L689-747) | AU6
+E-102 | ST | `ShadowTracker._now` (L751-755) | AU6
+E-103 | ST | `ShadowTracker._today_ist` (L757-761) | AU6
+E-104 | ST | `_check_hit` (L768-800) | AU6
+E-105 | ST | `_calc_pnl` (L803-810) | AU6
+E-106 | ST | `_derive_sl_tgt_from_strategy` (L813-861) | AU6
+E-107 | ST | `_parse_ts` (L864-881) | AU6
+E-108 | ST | `_make_naive` (L884-896) | AU6
+
+## F. FH rows (branches as the STUDY gives them) (0 lines)
+
+## G. Areas, flows and statements (14 lines)
+G | STUDY 8.1 | AU6 | Construction, wiring and reachability
+G | STUDY 8.2 | AU6 | The slippage recorder
+G | STUDY 8.3 | AU6 | The shadow tracker
+G | STUDY 8.4 | AU6 | Events: publishers, thread and dispatch mode (G26)
+G | STUDY 8.5 | AU6 | Decisions influenced (G26)
+G | STUDY 8.6 | AU6 | Writes, status setters and sources of written figures (G28 and A4 input)
+G | STUDY 8.7 | AU6 | Tracking and restart (A3, H31)
+G | STUDY 8.8 | AU6 | Configuration keys read (H29)
+G | STUDY 8.9 | AU6 | Threads, locks, errors and precision (H30, H32, C11)
+G | STUDY 8.10 | AU6 | The A15 boundary
+G | STUDY 8.11 | AU6 | Inherited items and M1 records (P6 side)
+G | STUDY 8.12 | AU6 | UNKNOWNs and points for the AUDIT
+G | STUDY 8.13 | AU6 | Boundary pointers and scope questions
+G | P6-S001..P6-S143 (143) + P6-M01..P6-M03 (3) = 146 statements in A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | AU6 reads every statement
+
+## H. STUDY section 19 (0 lines)

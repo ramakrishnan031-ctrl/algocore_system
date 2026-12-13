@@ -1,0 +1,339 @@
+A11_AUDIT_PLAN_CHECKPOINT_REV1_FOR_CHATGPT_2026-12-13.txt
+Trading_System-v2_redesign (algocore_system)
+Prepared by Claude for ChatGPT's review (via Rama)
+Phase 1 — A11: Position management, protection and trade exits
+Answer to: A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt (Document 04, section 4, steps 6 and 7)
+Date and time: 13-Dec-2026, 15:50 IST (REV0); REV1 16:15 IST
+Revision: REV1 makes only the changes required by ChatGPT's CONDITIONAL PASS of 13-Dec-2026 (R10-01 manifest pin;
+R10-02 function and FH-row accountability, sections 3.3, 3.5, 4.3, 7.6; R10-03 severity, section 6.5 and P-1; R-2
+sequence and R-4 removed, section 9). Nothing else changed.
+Companion file (pinned): A11_AUDIT_ALLOCATION_MANIFEST_REV1_2026-12-13.txt, SHA-256
+  d2a83b3bc95d6355d649d52d99adfcd0ebe0b1f0f95a4c3e5e8f1b1ccab9d6dc
+  (built by script from the committed STUDY and evidence). The REV0 manifest (3a95c632...) is superseded and kept
+  only in a superseded folder; it is not an input to anything. No brief, prompt or helper input exists yet: the
+  Round 1 readiness package (section 7.4) will pin the REV1 manifest by this name and hash, and every later round's
+  prompts will do the same, so nothing can resolve to REV0.
+
+NO FIELDWORK HAS STARTED. No helper has run, no legacy clone has been made for the AUDIT, no AUDIT file has been
+written and nothing has been committed or pushed since 5b97a5a. This file is a plan for review only.
+
+=====================================================================================================================
+1. CURRENT AUTHORITATIVE POSITION (verified 13-Dec-2026, 15:43 IST)
+=====================================================================================================================
+
+1.1 GitHub main of ramakrishnan031-ctrl/algocore_system is at 5b97a5ae52bf6c86372fcd2a1f0c85c49aae4b4c (5b97a5a,
+    "A11: STUDY and evidence committed as DRAFT; D-53; TCR"), checked by git fetch; parent 1c164c9; ChatGPT's PUSH
+    VERIFIED of 13-Dec-2026 received. Local clone equal to origin/main, working tree clean.
+1.2 A11 is IN PROGRESS (Topic Completion Register, entry A11, 129th version). The STUDY
+    (A11_STUDY_2026-12-12.md, SHA-256 fc61ea519f8a12e940900a04d0942d2252052ef4658b63b104251932ff0e7026) and its nine
+    evidence files are DRAFT, not approved. The TCR's AUDIT field reads "Not started (step 6)". The RECONCILED TOPIC
+    RECORD has not started. No A11 issue has been raised with Rama. The Audit Findings Register and the Open Issues
+    Register hold no A11 section (only other topics' records that name A11).
+1.3 Legacy baseline: trading-system-prod-snapshot, main, 970aabf3c78d777d9d34549e021f7c8e756c7bdb (D-21). DEAD /
+    REFERENCE ONLY. No legacy clone exists in the current container; after the go-ahead a fresh clone will be made,
+    checked out at 970aabf, verified, and made read-only (chmod a-w) before any helper reads it.
+1.4 Re-read for this plan: Document 04 (sections 2 to 7 and 10 to 13), Document 05 (section 11.1, register update
+    timing), Document 07 (sections 4 to 6), Document 08 (sections 6 to 11), the Decision Register entries D-07, D-17,
+    D-21, D-25, D-28, D-42, D-44, D-45, D-48, D-49, D-50, D-52 and D-53 (all present, all APPROVED; D-52 and D-53 read in
+    full), the TCR entry A11, the AFR and OIR (no A11 section), the A10 AUDIT's method sections 1.5 to 1.10 (precedent),
+    and the A11 STUDY sections 1, 14 to 20 with all nine evidence files' structure.
+1.5 Point to note: D-52 D4 sets the A11 working method for the STUDY only ("the STUDY is done in seven parts ...");
+    no decision yet sets the A11 AUDIT method. As for A10 (D-50), the AUDIT method below needs ChatGPT's review and
+    Rama's explicit approval before any fieldwork (section 9, decision R-2).
+
+=====================================================================================================================
+2. PROPOSED AUDIT PART STRUCTURE
+=====================================================================================================================
+
+2.1 Seven AUDIT parts, one for each STUDY part, so that every STUDY statement, point and allocated item has exactly one
+    auditing part and each part writer works from one evidence file:
+
+    Part | STUDY part / sections | Evidence file read in full                                   | Record prefix
+    AU1  | P1 / section 3        | A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md       | FP-nn
+    AU2  | P2 / section 4        | A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md | RQ-nn
+    AU3  | P3 / section 5        | A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md       | SB-nn
+    AU4  | P4 / section 6        | A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | XF-nn
+    AU5  | P5 / section 7        | A11_CNC_GTT_PROTECTION_2026-12-12.md                         | GT-nn
+    AU6  | P6 / section 8        | A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md                | SH-nn
+    AU7  | P7 / sections 9 to 14 | A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md | LC-nn
+         | (cross-part synthesis, plus the consolidated configuration, threads, restart, errors and boundary map)
+
+    Every part also reads EV-HO (A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md) for its allocated entries (AU7 reads all of it)
+    and EV-INV (A11_SOURCE_FILE_INVENTORY_2026-12-12.md) for its paths, functions and FH rows. The prefixes collide
+    with no record ID in the AFR, the OIR or the A01 to A10 AUDITs (checked by grep).
+
+2.2 Why seven and not A10's four: the load. The items to disposition per part are 24, 45, 64, 81, 60, 49 and 86
+    (manifest section I). Grouping as A10 did (for example AU3+AU4 and AU5+AU6) would give parts of 145 and 109 items
+    plus 319 and 274 STUDY statements, too large for one writer to re-prove line by line. Seven parts keep each part
+    near the size of the STUDY's own checked parts. The alternative (four parts) is offered to Rama (R-1).
+
+2.3 AUDIT output (Document 07, section 5; D-25): A11_AUDIT_<date>.md in the topic folder, plus one new evidence file
+    evidence/A11_AUDIT_INTENT_SOURCES_<date>.md (IS / IC / RS numbers, as A10). <date> is the assembly date. Proposed
+    outline, following the A10 AUDIT:
+    1 purpose, scope, boundaries, baseline, method, results and the KNOWN DEFECT rule, record fields and IDs, runtime
+      limit, security; 2 coverage matrix (by part; the 197 points; the 18 UNKNOWN items; the 169 inherited items; the
+      OIR entries; the STUDY areas and flows, FH rows and 140 functions; the eight focused questions); 3 intent sources
+      and conflicts (summary); 4 inherited items and the register entries (A11's side; what stays as recorded);
+      5 to 11 parts AU1 to AU7, each with n.1 scope and intent-source search record, n.2 disposition of every allocated
+      item, n.3 ISSUE and UNKNOWN records, n.4 MATCH records, n.5 handoffs to other topics, n.6 totals, n.7 could not
+      establish, n.8 draft questions about intent for Rama (not asked), n.9 intent sources cited; 12 the three OPEN FOR
+      RAMA items and the audit work that depends on them; 13 cross-topic handoffs; 14 counts (by script); 15 Claude's
+      independent check; 16 evidence index.
+
+=====================================================================================================================
+3. FULL COVERAGE MAP (allocation by script; detail in the manifest)
+=====================================================================================================================
+
+3.1 Items to disposition, each allocated to exactly one AUDIT part before fieldwork (manifest section I):
+
+    Kind                                   | AU1 | AU2 | AU3 | AU4 | AU5 | AU6 | AU7 | Total
+    Points for the AUDIT (STUDY 18)        |  17 |  29 |  29 |  44 |  30 |  30 |  18 |  197
+    Inherited L1 (owner rows, D-52 D2)     |   7 |   6 |  21 |  23 |  20 |  12 |  11 |  100
+    Inherited L2 (A10 pointers, D-52 D2)   |   0 |   5 |   0 |   4 |   0 |   0 |   0 |    9
+    M1 records (Owner text, D-52 D3)       |   0 |   4 |  11 |   8 |   9 |   6 |  16 |   54
+    M2 pointers (other fields, D-52 D3)    |   0 |   1 |   1 |   1 |   1 |   0 |   2 |    6
+    UNKNOWN items A11-U-01..U-18 (STUDY 17)|   0 |   0 |   2 |   1 |   0 |   1 |  14 |   18
+    OIR entries, L4 (a) (EV-HO section 6)  |   0 |   0 |   0 |   0 |   0 |   0 |  25 |   25
+    Total                                  |  24 |  45 |  64 |  81 |  60 |  49 |  86 |  409
+
+    Plus, listed in AU7 as references only (no disposition beyond "reference only", as EV-HO section 6 records them):
+    the 4 OIR entries of L4 (b): A09-10 (a false match, not an A11 handoff), A10-34, A10-37, A10-40.
+
+3.2 The inherited items' part is the PRIMARY part named in EV-HO's "A11 parts:" line for each entry (the STUDY's own
+    allocation); other parts that cite the item are listed in the manifest and cross-refer to the primary part's
+    disposition, so each item is counted once.
+
+3.3 Whole-topic coverage beyond the item lists (direction, A and C), also allocated in the manifest:
+    (a) all 1,110 STUDY statements: each part reads every statement of its evidence file (P1 168, P2 214, P3 123,
+        P4 196, P5 128, P6 146, P7 135; computed by script: 1,084 S-statements + 26 M-statements; P2-M03 is named in its
+        file but was not adopted, as the STUDY's statement totals record) and checks that each relevant claim has a
+        source; a statement found without a source, or wrong at the baseline, becomes a records observation (not
+        counted; the STUDY is not edited silently);
+    (b) every STUDY subsection of sections 3 to 9 (one part each) and sections 10 to 14 (consolidated in AU7; each part
+        audits its own n.x subsection of the same subject: configuration H29, threads and locks H30, restart H31,
+        errors H32, boundary pointers H33);
+    (c) the 140 functions and methods of the nine A11 paths (EV-INV section 4): AU2 15, AU3 43, AU4 19, AU5 32, AU6 31;
+    (d) the 38 rows FH-01 to FH-38 of the protective and exit code in A10's files (EV-INV section 5): each audited in
+        the part(s) the STUDY gave it, a split row by branch (for example FH-08: AU1, and AU5 for the DELIVERY branch;
+        FH-35: where used, AU1/AU2/AU4); FH-36, FH-37 and FH-38 stay cited only (D-49, D-52 D1), their A10/A09 facts
+        not re-audited;
+    (e) every flow on every route (normal, rejection, exception, retry, timeout, restart, shutdown, flag branches), by
+        the eight-step method (section 6.2), with MATCH records where the code does what the sources intend, so that
+        coverage is visible and no area, route, branch or boundary is left without a disposition.
+
+3.5 Function and FH-row accountability (R10-02). The 409 count (section 3.1) is the count of disposition items and
+    keeps that definition; function and FH-row coverage is counted and reported separately. Every one of the 140
+    E-IDs (manifest section E) and every FH row of manifest section F, branch by branch where a row is split between
+    parts (for example FH-08 non-DELIVERY in AU1 and DELIVERY in AU5; FH-35 in each part that uses it), receives an
+    explicit outcome in its part's coverage table: the AUDIT record ID(s) that cover it (a function or row may share a
+    record with other items and needs no record of its own), or, for FH-36, FH-37 and FH-38, "cited only (D-49,
+    D-52 D1)" with the citing record. Each part checker verifies every entry against the code; the assembler and the
+    assembly checker run a script that proves every E-ID and FH row/branch has an outcome, none is omitted, and any
+    entry appearing twice is explained (for example a row shared by two parts' branches). The AUDIT's coverage matrix
+    (its section 2) shows the result as two separate tables: 140 functions and 38 FH rows with their branches.
+
+3.4 The eight focused questions of the direction:
+    Q1 entry-fill handoff and first protection -> AU1 (A10/A11 boundary side consolidated in AU7)
+    Q2 protection failure, retries, emergency exit -> AU2 (snapping of recorded prices also AU1)
+    Q3 smart target, breakeven, SL breach -> AU3
+    Q4 structure exits, exit fills, position close -> AU4
+    Q5 CNC GTT protection -> AU5
+    Q6 slippage and shadow records -> AU6
+    Q7 cross-part and cross-topic lifecycle -> AU7
+    Q8 configuration and intended behaviour -> every part for its own keys (definition, schema, loader, default,
+       validation, read sites, overrides, hardcoded fallbacks, effective or not), consolidated per key in AU7 (STUDY
+       section 10); stale or contradictory intent sources named explicitly.
+    Each part's section n.1 states which sub-questions it answers and where; the coverage matrix (section 2) maps
+    every sub-question to records.
+
+=====================================================================================================================
+4. EVERY POINT, ITEM AND RECORD WILL BE DISPOSITIONED
+=====================================================================================================================
+
+4.1 Confirmed: all 197 points of STUDY section 18 (P7-S118 18; P1-S159 17; P2-S208 29; P3-AP01 to P3-AP29 29;
+    P4 AP-01 to AP-44 44; P5 AP-01 to AP-30 30; P6 AP-01 to AP-30 30; extracted and counted by script, 197 distinct
+    IDs) will each receive a disposition in the coverage matrix and in its part's n.2, under its original ID: never
+    merged, dropped, renumbered or narrowed. A point may lead to one record, share a record with other points (the
+    record names every point), or be a MATCH; no point is pre-classified, and no point is a KNOWN DEFECT because it
+    appears in an index (direction, B and G).
+4.2 Confirmed: all 169 inherited items and records (100 L1, 9 L2, 54 M1, 6 M2), the 25 OIR entries of L4 (a) and the 4
+    references of L4 (b) will be dispositioned on A11's side only: original topic, ID, owner, classification, status
+    and treatment quoted unchanged (D-52 D2, D3); earlier topics' OIR entries stay with their topics; nothing is
+    re-asked; A11 records its own side and cross-references the owner.
+4.3 A disposition is one of: a record ID of this AUDIT (ISSUE, UNKNOWN or MATCH); a pointer to another part's record
+    (counted once there); "not applicable" with its evidence; or, for L4 (b), "reference only". No silent omission:
+    the assembler and the assembly checker reconcile every manifest ID against the dispositions by script, the 140
+    E-IDs and the FH rows and branches included (section 3.5).
+
+=====================================================================================================================
+5. TREATMENT OF A11-U-01 TO A11-U-18, OF STUDY SECTION 19, AND OF F-17
+=====================================================================================================================
+
+5.1 UNKNOWN items. Each of the 18 consolidated items is dispositioned once: A11-U-12 (broker behaviour on the trail)
+    and U-13 (BEM and SBM at run time) in AU3; U-16 (exit-leg events and fill reports) in AU4; U-15 (shadow tracker and
+    slippage recorder at run time) in AU6; the other fourteen, which span several parts, in AU7. Each part also
+    re-examines the static side of its own part-level H34 list (P1-S158; P2-S206, P2-S207; P3-S112, S115 to S118;
+    P4-S135, P4-S185; P5-S117; P6-S137; P7-S116, P7-S117) and records what the code shows. No item is upgraded to FACT
+    without new admissible evidence (Document 06, section 4.2; Document 08, section 10): both legacy machines are
+    terminated and no production database, log, broker record or crontab survives, so each item stays UNKNOWN / NOT
+    ESTABLISHED; where the static code itself demonstrates a defect, that is recorded as a separate ISSUE with the
+    runtime part kept UNKNOWN. Legacy texts that state runtime facts stay HISTORICAL.
+
+5.2 OPEN FOR RAMA: P7-S129, P7-S130 and P7-S132 are preserved exactly as OPEN FOR RAMA. They are not answered,
+    relabelled, converted into allocation notes or used to narrow the audit. They have not been raised with Rama, and
+    the plan proposes to raise them at step 8 with the AUDIT's issues (R-3). What is audited factually, without
+    deciding the scope question:
+    - P7-S129 (P5 SQ-2): AU5 audits the facts of the is_gtt tests (OP L2951, L3652) and the absence of a test in
+      _place_co_tgt_exit (OP L3128 onward) and their reachability; it does not decide whether the plan checks
+      whether any documented option can set CO_PLUS_TGT for a DELIVERY strategy.
+    - P7-S130 (P5 SQ-3): AU2 and AU5 audit the memory-only exit-retry queue for a DELIVERY trade, CGM's adoption
+      prepass and the orphan sweep; A12's _check_cnc_overnight_positions stays a pointer; whether A12 examines the case
+      is not decided.
+    - P7-S132 (SQ1 to SQ3): AU4 and AU7 audit the A11-side facts of CHECK1's CLOSED_MANUAL closure of A11 trades (SQ1);
+      AU2 and AU7 the shutdown-window rate-limit route to the emergency exit and the hard kill (SQ2); AU4 the
+      exception escaping the exit-fill handler (SQ3). Which topic follows each is not decided.
+    Every record whose disposition depends on one of these answers carries "Depends on: P7-S129 / S130 / S132 (OPEN
+    FOR RAMA)"; section 12 of the AUDIT lists them, so Rama's later answer can be applied without re-auditing.
+5.3 P7-S131 stays answered (STUDY 19.2) and P7-S119 to P7-S128 stay allocation notes (STUDY 19.3), carried
+    unchanged.
+5.4 F-17, accepted at the STUDY review: P4-S191, P4-S193 and P5-S121 stay allocation notes, carried unchanged in AU4
+    and AU5; not reopened without new evidence or a clear contradiction, which would be reported, not acted on.
+
+=====================================================================================================================
+6. METHOD
+=====================================================================================================================
+
+6.1 Governing rules: Document 04, section 5 (sources 5.1, categories 5.3, fields 5.4) and Document 08, section 6, with
+    the A10 AUDIT's section 1.6 conventions as precedent: results MATCH, ISSUE, UNKNOWN / NOT ESTABLISHED; "MATCH
+    with a recorded conflict"; records observations (not counted); an item with a MATCH part and an ISSUE part counts
+    as ISSUE; labels FACT, INTERPRETATION, HISTORICAL, KNOWN DEFECT (provisional), OPEN QUESTION, UNKNOWN / NOT
+    ESTABLISHED; OPEN FOR RAMA for anything Rama must decide. A lack of intent evidence alone does not make an ISSUE;
+    where no intent source exists, the code is still audited for defects of its own, the basis named.
+6.2 The eight-step method in every part, for every allocated item and every component and flow of its STUDY sections:
+    (1) start from the STUDY statements; (2) seek intended behaviour in every Document 04 section 5.1 family
+    (configuration by key, environment variables by name only, strategy files, documents and legacy technical
+    records, comments and docstrings, names, log and alert texts, earlier approved records, Rama's recorded intent),
+    keeping intent apart from evidence of behaviour; (3) find every place each value is read, set, overridden or
+    defaulted (git grep with the four D-07 exclusions); (4) trace each flow on every route; (5) check defaults,
+    fallbacks, constants, units, rounding, ticks, time and precedence; (6) consider every section 5.3 category and
+    name those examined; (7) record each result with every section 5.4 field; (8) re-prove at 970aabf every code fact
+    relied on: the STUDY and earlier topics' records are leads, not proof (the D-52 D4 caution kept).
+6.3 Record fields (each record): unique ID and the STUDY point and statement IDs; area and flow; issue category and
+    categories examined; intended behaviour and its source (file, key, passage and lines, or dated Rama statement, or
+    "not established"); actual code path (file, function or class, lines at 970aabf); actual behaviour and effective
+    value (committed value FACT about the file; production value UNKNOWN / NOT ESTABLISHED); evidence and reasoning;
+    result and classification; severity only where its basis is stated; owner topic and cross-reference; whether it
+    needs Rama, with no record marked "raised" until it has been discussed and read back.
+6.4 KNOWN DEFECT: the A01 AUDIT section 1.6 rule, as applied in A09 and A10: (a) a mechanism exists for the case;
+    (b) by language or library semantics it fails for certain whenever the case occurs; (c) the case is one the code or
+    an intent source says it handles, and it can arise under the documented set-up; (d) the outcome contradicts every
+    intent source found. Each record that considers it states which conditions hold and which fail; every KNOWN
+    DEFECT is provisional until ChatGPT's review and the issue discussion; contested readings are stated, not chosen;
+    a prior topic's KNOWN DEFECT keeps that topic's record.
+6.5 Severity words, only with their basis stated: "latent" as in A10 (needs an input, configuration value, switch
+    setting, wiring or server answer other than the committed or established ones). "Minor", adapted to A11's subject
+    (A10's wording speaks of admission, size and capital): only where the evidence shows that the case changes no
+    protective order, exit, close, stored status or capital figure at the committed values, AND that it has no other
+    material operational or control impact (R10-03). In particular, a finding that affects operator alerts or
+    awareness, the detection of an unprotected position, recovery or restart, or the integrity of the audit trail is
+    not called minor merely because the listed trade-state fields do not change. "Minor" is never a substitute for
+    uncertainty or low confidence; each use states its evidence and basis.
+6.6 Intent-source completeness at three levels (as D-50): the writer searches every 5.1 family and records how (n.1);
+    the checker re-searches every family and adds any missed source; the assembler collects every source into the
+    intent-sources file with IS/IC/RS numbers and a family-coverage table; the assembly checker checks it for omitted,
+    duplicated, misattributed or mischaracterised sources.
+6.7 Boundaries (direction, SCOPE; STUDY section 14): A11 owns per-position protection and exit decisions; A10 ends at
+    the accepted, working or filled order and its handoff; A12 owns session close, square-off orchestration and
+    reconciliation; A04 owns broker protocol and broker-state mapping; the other boundaries follow the index and D-52
+    (A01, A02, A03, A05, A08, A09, A13, A14, A15, A19 as in STUDY section 14). A crossing flow is audited on its A11
+    side and cross-referenced to the owner; no other topic's record is changed.
+6.8 Registers: no AFR, OIR or other register change during fieldwork. As for A10, AFR and OIR entries are added at the
+    step 8 issue discussion (Document 05, section 11.1, timing 5 and 6; Document 08, section 6, step 7). The AUDIT is
+    committed as DRAFT only after the validator passes and, as in the STUDY, after ChatGPT's review of its exact
+    commit package and Rama's approval of the commit.
+
+=====================================================================================================================
+7. HELPERS, CHECKERS, MODEL AND EFFORT
+=====================================================================================================================
+
+7.1 The STUDY's arrangement (D-52 D4), applied to the AUDIT: 16 runs in 10 rounds, read-only helpers on both
+    repositories, at most two at a time, the next round only after both helpers of the current round have returned:
+      Round 1  AU1 writer + AU2 writer          Round 6  AU5 checker + AU6 checker
+      Round 2  AU1 checker + AU2 checker        Round 7  AU7 writer (reads the six checked parts)
+      Round 3  AU3 writer + AU4 writer          Round 8  AU7 checker
+      Round 4  AU3 checker + AU4 checker        Round 9  assembler (the AUDIT and the intent-sources file)
+      Round 5  AU5 writer + AU6 writer          Round 10 assembly checker
+    then Claude's independent check (every record and disposition re-opened at the baseline as needed; corrections
+    only with evidence; Claude remains accountable for the AUDIT).
+7.2 Independence: each checker is a different, fresh helper from its writer, gets the writer's draft and the inputs but
+    not the writer's notes, and checks every record and disposition statement by statement against the baseline
+    code and the cited sources, re-verifying every line reference (CONFIRMED / CORRECTED / ADDED, with missed issues
+    proposed as new records). The assembly follows D-45's method as D-46 and D-50 applied it: carried with IDs,
+    results and fields unchanged, check corrections applied and marked, nothing dropped, merged or renumbered; counts
+    recomputed by script.
+7.3 Model and effort: Claude Opus 5.5 at high effort for Claude and every helper, under D-53 clause (5), Rama's
+    standing instruction of 13-Dec-2026, "unless otherwise I specifically mentioned". No max or xhigh is assumed and
+    no earlier one-time permission is carried forward. Rama's go is obtained before each helper round, and Rama is told
+    before any helper starts.
+7.4 Readiness and reporting: before Round 1, Claude sends ChatGPT a readiness package (common brief, AU1 and AU2
+    briefs, the exact prompts, input hashes); after each round, a completion report with return-check results and the
+    next round's briefs and prompts, for ChatGPT's review before Rama's go. Briefs and prompts are working material,
+    not committed (D-17).
+7.5 Saves and backups: helpers work in a dedicated working tree outside the repositories and save after each record
+    block or section and at least every 15 minutes; a stopped helper resumes from its last save. Claude backs up the
+    working tree to the temporary branch wip/a11-fieldwork of algocore_system (current head 7e435e0a), never main,
+    after an identifier scan of every file before each push, and keeps copies in the project's shared files.
+7.6 Return checks after each run (as in the STUDY): pinned input hashes unchanged; legacy clone still at 970aabf,
+    read-only, clean; D-07 exclusions present in every repository-wide search; identifier scan 0; every allocated
+    manifest ID dispositioned (script); every allocated E-ID and FH row/branch given an outcome (script, section 3.5);
+    the REV1 manifest hash as pinned; counts recomputed; no file outside the working tree written.
+7.7 Safety: the legacy repository is never edited, run, imported, installed or tested; no broker, scanner, webhook or
+    other endpoint is contacted; config/accounts.csv, **/.env*, **/*.local.yaml and **/*token*.json are never opened;
+    no credential value, account identifier, personal name other than Rama, e-mail address, IP address, key
+    fingerprint or absolute machine path is written; no GitHub issue, discussion, comment or warning is created; no V2
+    design and no requirement is written.
+
+=====================================================================================================================
+8. POINTS FOR CHATGPT'S REVIEW (method details; not Rama decisions unless ChatGPT thinks so)
+=====================================================================================================================
+
+P-1 The "minor" wording adapted to A11 (section 6.5), with ChatGPT's qualification R10-03 now written in.
+P-2 The UNKNOWN allocation (section 5.1): four items to their single part, fourteen to AU7.
+P-3 The 25 OIR entries of L4 (a) disposed of in AU7 (as A10's section 4.2 did), each cross-referenced to the part that
+    disposes of the related L1 or M1 item; the 4 L4 (b) entries as references only.
+P-4 The record prefixes FP, RQ, SB, XF, GT, SH, LC (no collision found).
+P-5 Readiness review before Round 1 and a combined completion-and-next-readiness review after each round (section 7.4).
+
+=====================================================================================================================
+9. MATERIAL AMBIGUITIES FOR RAMA'S DECISION (with recommendations)
+=====================================================================================================================
+
+R-1 Part structure. (a) Recommended: seven parts AU1 to AU7, 16 runs in 10 rounds (sections 2 and 7). (b) Four parts in
+    A10's form, 10 runs in 6 rounds: fewer rounds, but parts of up to about 145 items and 320 statements each, which
+    weakens the line-by-line re-proof and the independent check.
+R-2 Approval and recording of the AUDIT method. No decision yet covers the A11 AUDIT method (section 1.5). (a)
+    Recommended: Rama approves this plan (as revised after ChatGPT's review) with a read-back, and the method is then
+    recorded as D-54 promptly (Document 05, section 11.1, timing 1: "immediately after each explicit decision"):
+    the exact D-54 diff goes to ChatGPT for review, and it is committed only after that review and Rama's separate
+    approval of the commit, and pushed and verified, BEFORE Round 1 (ChatGPT's recommendation). No helper starts
+    before both the method approval and Rama's explicit Round 1 go. (b) As A10 did with D-50: record D-54 with the
+    AUDIT commit.
+R-3 When the three OPEN FOR RAMA items (P7-S129, P7-S130, P7-S132) go to Rama. (a) Recommended: at step 8 with the
+    AUDIT's issues; the AUDIT audits every A11-side fact meanwhile and marks the dependent records (section 5.2), so
+    nothing waits and nothing is decided silently. (b) Raise them now, before Round 1, so that their answers fix the
+    examination scope first; this delays the fieldwork until Rama answers.
+Effort is not a decision here (R-4 of REV0 removed): D-53 clause (5) already records Rama's standing instruction,
+Opus 5.5 at high effort for Claude and all helpers, no budget limit, unless he expressly specifies otherwise
+(section 7.3). Rama is not asked to re-select model or effort; his explicit go is still obtained before each round.
+
+=====================================================================================================================
+10. STATEMENT
+=====================================================================================================================
+
+No AUDIT fieldwork has started: no helper has run, no legacy repository has been cloned or read for the AUDIT, no
+AUDIT document, record or evidence file exists, no register has been changed, and nothing has been committed or pushed
+after 5b97a5a. Work starts only after ChatGPT's review of this plan and Rama's explicit go-ahead.
+
+Files for ChatGPT with this plan: A11_AUDIT_ALLOCATION_MANIFEST_REV1_2026-12-13.txt (SHA-256 d2a83b3bc95d6355...; the full
+item-by-item allocation, its counts and the SHA-256 of every input file; built by script from the STUDY and evidence at
+5b97a5a).

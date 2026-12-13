@@ -1,0 +1,128 @@
+AU5 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (30 lines)
+A-138 | P5 AP-01 | AU5 | the placer stores `delivery_enabled` and never reads it (CG L76); its texts tied to the flip, CG L72 and L111-112, describe a telemetry alarm before t...
+A-139 | P5 AP-02 | AU5 | the TGT leg's limit offset is the intraday stop-limit offset `capital.sl_limit_offset_pct` (main.py L3030) -> P5-S001, P5-S019
+A-140 | P5 AP-03 | AU5 | no positivity or limit-against-trigger check follows calc_gtt_limit_price, so a SELL leg can be sent at 0.0; a non-positive trigger raises ValueError,...
+A-141 | P5 AP-04 | AU5 | the straddle test requires sl < LTP < tgt whatever the exit side, so no GTT is placed for a short position (CG L253) -> P5-S022, P5-S023
+A-142 | P5 AP-05 | AU5 | the placer's own refusals and the helper's ValueError are not classified as LTP-validation errors and lead, on the fill path and in the exit retry, to...
+A-143 | P5 AP-06 | AU5 | the CO_PLUS_TGT exit path has no `is_gtt` test (OP L3222-3326), not reached at the committed wiring -> P5-S038
+A-144 | P5 AP-07 | AU5 | place_gtt's returned id is not checked; a non-numeric id cannot be persisted, the persist failure is logged only, and `exits_verified = 1` is written ...
+A-145 | P5 AP-08 | AU5 | the leg update matches on gtt_id only although the docstring says "the existing ACTIVE row" (CG L194-206; core/state_store.py L2345-2368) -> P5-S028, ...
+A-146 | P5 AP-09 | AU5 | the placer's lock covers the cache only; no lock is shared by the fill path, the exit retry, the monitor and the adoption prepass (CG L120-149; CGM L2...
+A-147 | P5 AP-10 | AU5 | OP's `_finalize_cnc_gtt` drops a failure of the verification write with no log, and its docstring's "lands in Phase 2" is intent text (OP L2536-2552) ...
+A-148 | P5 AP-11 | AU5 | the TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for all call sites (FEE L146-150, L213-236; P2-M02)...
+A-149 | P5 AP-12 | AU5 | empty broker answers are used as data although the docstrings state the Y4 no-data rule (CGM L24-26, L435-440) -> P5-S046, P5-S060
+A-150 | P5 AP-13 | AU5 | `held` is the account's quantity of the symbol, not the trade's, and it drives the mismatch rung, the re-protect and the recreated quantity (CGM L453-...
+A-151 | P5 AP-14 | AU5 | every broker GTT status other than "active" and "triggered" is treated as a missing GTT: a recreate with the old row marked EXPIRED, or a finalization...
+A-152 | P5 AP-15 | AU5 | the ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's status with the row (CGM L486-541) -> P5-S050, P5-...
+A-153 | P5 AP-16 | AU5 | an external close with a resting GTT is finalised with exit_reason "GTT_EXIT", after a delete whose outcome is not checked (CGM L519-528) -> P5-S056, ...
+A-154 | P5 AP-17 | AU5 | the exit price is the last same-symbol, same-side fill of the day's list, else the LTP, else the entry price, with no source label and with broker err...
+A-155 | P5 AP-18 | AU5 | P&L and release use `trades.qty_filled`, not the GTT's or the fired quantity, and a re-protect books and releases nothing for a part that filled (CGM ...
+A-156 | P5 AP-19 | AU5 | the close commits the CLOSED gate first and the release, the financials, the publication and the CLEANED write afterwards, each separately; no A11 pat...
+A-157 | P5 AP-20 | AU5 | the GTT route writes neither closure axis (core/state_store.py L2432-2433, L2461-2464) -> P5-S091
+A-158 | P5 AP-21 | AU5 | `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retired row, and the trade leaves the monitor and the...
+A-159 | P5 AP-22 | AU5 | the pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding (CGM L675-689) -> P5-S077
+A-160 | P5 AP-23 | AU5 | no code clears `needs_review`, while the store's and CGM's texts describe a clear (core/state_store.py L2405; CGM L493-494) -> P5-S093, P5-S052
+A-161 | P5 AP-24 | AU5 | a quantity mismatch deletes the broker GTT, latches the row and leaves it ACTIVE, so the position has no broker GTT and stays excluded from the reconc...
+A-162 | P5 AP-25 | AU5 | no gtt_state UPDATE carries a from-state predicate (core/state_store.py L2345-2421) -> P5-S090, P5-S092
+A-163 | P5 AP-26 | AU5 | adoption binds a broker GTT to a trade by symbol only, writes no cache entry and stamps `last_verified_at` without a holding comparison (CGM L159-253;...
+A-164 | P5 AP-27 | AU5 | the M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch (CGM L134-147, L329-334, L720-728) -> P5...
+A-165 | P5 AP-28 | AU5 | an exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the reconciler and no alert (CGM L128-150; ORC L438...
+A-166 | P5 AP-29 | AU5 | the hot cache keeps an entry for a trade closed by any route other than the monitor's GTT exit (CG L91-96; CGM L606, L632) -> P5-S030
+A-167 | P5 AP-30 | AU5 | intent texts that differ from the code: CG L72 and L111-112 (a telemetry alarm before the flip; CG L9-12 is the "Phase 1 scope" text), CG L109-110 (Br...
+
+## B. Inherited items and records (primary part) (30 lines)
+B-016 | L1 | L1-016 | AU5 | also: - | A03 H-05 — UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open tra
+B-022 | L1 | L1-022 | AU5 | also: - | A03 Q-06 — The GTT exit is a sequence of separate commits: a stop or a failure after the C
+B-023 | L1 | L1-023 | AU5 | also: - | A03 Q-07 — The GTT recreate commits the old row's status before the new GTT is placed; a p
+B-024 | L1 | L1-024 | AU5 | also: - | A03 Q-08 — The `needs_review` latch has a clear operation in the API but no code path clea
+B-025 | L1 | L1-025 | AU5 | also: AU3,AU6 | A03 Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-01, ret
+B-032 | L1 | L1-032 | AU5 | also: - | A03 U-28 — UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live dat
+B-034 | L1 | L1-034 | AU5 | also: - | A04 OA-17 — Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s "trigge
+B-036 | L1 | L1-036 | AU5 | also: - | A04 OA-24 — `place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are drop
+B-037 | L1 | L1-037 | AU5 | also: - | A04 OA-25 — No validation in the GTT, cancel and modify actions, and no tick snapping in t
+B-039 | L1 | L1-039 | AU5 | also: - | A04 RD-08 — UNKNOWN: the order of the broker's order-history and trades lists, on which "t
+B-041 | L1 | L1-041 | AU5 | also: - | A04 RD-16 — UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated 
+B-042 | L1 | L1-042 | AU5 | also: - | A04 RD-22 — `get_holdings`: translation and the carried-holdings design
+B-046 | L1 | L1-046 | AU5 | also: - | A04 CS-12 — `get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parse
+B-050 | L1 | L1-050 | AU5 | also: - | A04 PR-01 — The resolver is declared the single source of product codes, but two A04 order
+B-051 | L1 | L1-051 | AU5 | also: - | A04 PR-13 — A symbol's broker position is derived by at least four rules: the helper sums 
+B-052 | L1 | L1-052 | AU5 | also: AU4 | A04 CG-06 — One calculator, three sources for its `product`: the normal exit path derives 
+B-055 | L1 | L1-055 | AU5 | also: - | A04 CG-15 — UNKNOWN: in Live every stored charge is an estimate from configured rates (on 
+B-084 | L1 | L1-084 | AU5 | also: AU2 | A09 PD-05 — `marketable_limit_price`'s "Raises" omits the negative-buffer error, and its r
+B-088 | L1 | L1-088 | AU5 | also: - | A09 PD-29 — A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's
+B-089 | L1 | L1-089 | AU5 | also: AU4 | A09 FL-09 — `release_used` frees the committed margin of the caller's bucket and quantity,
+B-128 | M1 | R-19 | AU5 | also: - | A02 K-42 [table L2309; not in AFR] MATCH (AUDIT table; not in AFR)
+B-136 | M1 | R-27 | AU5 | also: - | A03 H-47 [table L1075; not in AFR] MATCH (AUDIT table; not in AFR)
+B-140 | M1 | R-31 | AU5 | also: - | A03 Q-33 [table L2260; not in AFR] MATCH (AUDIT table; not in AFR)
+B-141 | M1 | R-32 | AU5 | also: - | A03 Q-34 [table L2261; not in AFR] MATCH (AUDIT table; not in AFR)
+B-142 | M1 | R-33 | AU5 | also: - | A03 Q-35 [table L2262; not in AFR] MATCH (AUDIT table; not in AFR)
+B-146 | M1 | R-37 | AU5 | also: - | A04 RD-29 [table L2881; not in AFR] MATCH (AUDIT table; not in AFR)
+B-150 | M1 | R-41 | AU5 | also: AU4 | A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+B-158 | M1 | R-49 | AU5 | also: AU1,AU2 | A09 PD-19 [table L1156; not in AFR] MATCH (AUDIT table; not in AFR)
+B-159 | M1 | R-50 | AU5 | also: - | A09 XC-10 [table L3807; not in AFR] MATCH (AUDIT table; not in AFR)
+B-164 | M2 | A04 | AU5 | also: - | CL-10 (main.py L3034 gives the adapter's private _resolve_tick to CncGttPlacer, "A11")
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (0 lines)
+
+## E. Functions and methods (32 lines)
+E-109 | CG | `CncGttPlacer.__init__` (L58-85) | AU5
+E-110 | CG | `CncGttPlacer.gtt_for` (L87-89) | AU5
+E-111 | CG | `CncGttPlacer.forget` (L91-96) | AU5
+E-112 | CG | `CncGttPlacer.place_for_fill` (L98-164) | AU5
+E-113 | CG | `CncGttPlacer.hydrate_from_store` (L166-187) | AU5
+E-114 | CG | `CncGttPlacer._persist_state` (L190-227) | AU5
+E-115 | CG | `CncGttPlacer._safe_tick` (L229-234) | AU5
+E-116 | CG | `CncGttPlacer._fresh_ltp` (L236-248) | AU5
+E-117 | CG | `CncGttPlacer._validate_trigger_distance` (L250-262) | AU5
+E-118 | CGM | `CncGttMonitor.__init__` (L58-105) | AU5
+E-119 | CGM | `CncGttMonitor.reconcile` (L108-156) | AU5
+E-120 | CGM | `CncGttMonitor.adopt_orphan_gtts` (L159-253) | AU5
+E-121 | CGM | `CncGttMonitor._reconstruct_from_broker_gtt` (L256-282) | AU5
+E-122 | CGM | `CncGttMonitor._delivery_open_trades_by_symbol` (L284-302) | AU5
+E-123 | CGM | `CncGttMonitor._warn_adopt_once` (L304-311) | AU5
+E-124 | CGM | `CncGttMonitor._orphan_sweep_and_cap` (L314-358) | AU5
+E-125 | CGM | `CncGttMonitor._announce_paper_carry_blind_spot` (L362-432) | AU5
+E-126 | CGM | `CncGttMonitor._gather` (L434-483) | AU5
+E-127 | CGM | `CncGttMonitor._handle_row` (L486-541) | AU5
+E-128 | CGM | `CncGttMonitor._finalize_gtt_exit` (L544-613) | AU5
+E-129 | CGM | `CncGttMonitor._reprotect` (L615-621) | AU5
+E-130 | CGM | `CncGttMonitor._recreate` (L623-650) | AU5
+E-131 | CGM | `CncGttMonitor._qty_mismatch` (L652-666) | AU5
+E-132 | CGM | `CncGttMonitor._queue_preopen` (L668-673) | AU5
+E-133 | CGM | `CncGttMonitor._drain_preopen` (L675-689) | AU5
+E-134 | CGM | `CncGttMonitor._resolve_exit_price` (L692-712) | AU5
+E-135 | CGM | `CncGttMonitor._safe_delete_gtt` (L714-718) | AU5
+E-136 | CGM | `CncGttMonitor._soft_kill` (L720-728) | AU5
+E-137 | CGM | `CncGttMonitor._forensic_log` (L730-734) | AU5
+E-138 | CGM | `CncGttMonitor._forensic_log_gtt` (L736-740) | AU5
+E-139 | CGM | `CncGttMonitor._alert` (L742-750) | AU5
+E-140 | CGM | `CncGttMonitor._now` (L752-753) | AU5
+
+## F. FH rows (branches as the STUDY gives them) (2 lines)
+F | FH-08 | AU1, AU5 | study part cell: P1; P5 (DELIVERY)
+F | FH-34 | AU5 | study part cell: P5
+
+## G. Areas, flows and statements (15 lines)
+G | STUDY 7.1 | AU5 | Construction, wiring, reachability and selection of the GTT route (F22)
+G | STUDY 7.2 | AU5 | The placer: prices, validation, broker calls, result, cache and durable state
+G | STUDY 7.3 | AU5 | The hand-back to A10's code: FH-08's DELIVERY branch and FH-34
+G | STUDY 7.4 | AU5 | The monitor: each reconcile pass (F21, F23, F24)
+G | STUDY 7.5 | AU5 | The GTT exit finalization
+G | STUDY 7.6 | AU5 | Recreate, re-protect, pre-open queue, adoption, sweep and cap, soft kill
+G | STUDY 7.7 | AU5 | Guards and status writes (A4 input)
+G | STUDY 7.8 | AU5 | Tracking and restart (A3, H31, P5 side)
+G | STUDY 7.9 | AU5 | Configuration keys read (H29)
+G | STUDY 7.10 | AU5 | Threads, locks, errors and precision (H30, H32, C11)
+G | STUDY 7.11 | AU5 | The A19 boundary (F25)
+G | STUDY 7.12 | AU5 | Inherited items, M1 records and the M2 pointer (P5 side)
+G | STUDY 7.13 | AU5 | UNKNOWNs and points for the AUDIT
+G | STUDY 7.14 | AU5 | Boundary pointers and scope questions
+G | P5-S001..P5-S123 (123) + P5-M01..P5-M05 (5) = 128 statements in A11_CNC_GTT_PROTECTION_2026-12-12.md | AU5 reads every statement
+
+## H. STUDY section 19 (2 lines)
+H | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; static facts audited in AU5 (S129), AU2 and AU5 (S130) and AU2/AU4/AU7 (S132), their scope questions not answered | AU7 records the dependency
+H | P4-S191, P4-S193, P5-S121 | allocation notes accepted at the STUDY review (F-17), carried unchanged | AU4, AU4, AU5

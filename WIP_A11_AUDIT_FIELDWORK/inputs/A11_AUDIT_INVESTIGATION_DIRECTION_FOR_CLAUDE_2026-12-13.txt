@@ -1,0 +1,164 @@
+A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt
+Trading_System-v2_redesign (algocore_system)
+Prepared by ChatGPT for Claude
+Phase 1 — A11: Position management, protection and trade exits
+Document 04, section 4, step 1
+
+PURPOSE
+Prepare and conduct the A11 technical AUDIT after the A11 STUDY passed ChatGPT's step-5 review and was committed as DRAFT. This direction is the investigation brief for Document 04, section 4, steps 6 and 7. It does not approve the STUDY, close A11, authorise V2 design, or authorise any legacy-system change.
+
+AUTHORITATIVE POSITION AND INPUTS
+1. Project repository: ramakrishnan031-ctrl/algocore_system, branch main. The latest verified project commit in the supplied context is 5b97a5a (full SHA recorded in GitHub). GitHub main is the source of truth.
+2. A11 remains IN PROGRESS. The A11 STUDY is DRAFT, not approved. The AUDIT has not started. The RECONCILED TOPIC RECORD has not started. No A11 issues have yet been raised with Rama.
+3. Legacy study baseline: trading-system-prod-snapshot, branch main, commit 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf). This repository is DEAD / REFERENCE ONLY and may be inspected only under the approved read-only methodology.
+4. Primary input: doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/TOPIC_WISE_DOCUMENTATION/A11_POSITION_MANAGEMENT_PROTECTION_AND_TRADE_EXITS/A11_STUDY_2026-12-12.md
+5. Its nine evidence files are in that topic folder's evidence/ subfolder and are listed with SHA-256 values in STUDY section 20. Read and use all nine; do not rely on the STUDY narrative alone.
+6. Governing procedure: Document 04 — Topic Investigation Workflow & AI Continuity Protocol, Revision 6, especially sections 2–7, 10–13. Also review the relevant requirements in Documents 05, 06, 07 and 08, the Master System Investigation Index, current Decision Register, Open Issues Register, Audit Findings Register, and Topic Completion Register.
+7. Relevant A11 decisions include D-07, D-17, D-21, D-25, D-28, D-42, D-44 (P4), D-45, D-48 (B1/B2), D-49, D-52 (D1–D5) and D-53. Confirm the current text and status in the authoritative register before relying on any item.
+
+SCOPE
+Audit the whole A11-owned topic, not merely the named examples. The scope is:
+- Open-position lifecycle and post-entry trade state.
+- Handoff receipt and first protection after entry fills.
+- Stop-loss and target placement, verification, protection failures and emergency exits.
+- Target retries, stop-loss retries, retry queues, retry persistence, stale entries and exception handling.
+- Smart target, breakeven and stop-loss breach management.
+- Structure exits, exit-leg events, exit fills, trade close and associated state updates.
+- CNC GTT protection and its monitor.
+- Slippage recorder and shadow tracker.
+- Cross-cutting states and transitions, event/order sequencing, races, concurrency, idempotency, sources of truth, configuration, threads and locks, restart/recovery, errors, alerts and boundary/handoff behaviour.
+- A11's own side of the inherited items and records allocated by D-52. Preserve original IDs, owners, classifications, statuses and treatments; A11 records its side only.
+
+A11 owns per-position protection and exit decisions. A10 ends at the accepted, working or filled order and its handoff to position management. A12 owns session close, square-off orchestration and reconciliation. A04 owns broker protocol and broker-state mapping. Other topic boundaries must follow the approved index and D-52. Do not absorb another topic's ownership merely because a flow crosses the boundary; record the A11 side and cross-reference the owner topic.
+
+AUDIT METHOD
+Apply Document 04, section 5, and Document 08's approved audit methodology:
+- Compare actual code behaviour with every applicable source of intended behaviour: configuration, documents, comments/docstrings, names, logs/alerts, earlier records and Rama's recorded statements.
+- Audit all relevant paths and flows end to end, including cross-topic boundaries.
+- Check inputs, validations, guards, calculations, ordering, state transitions, persistence, outputs, storage, retries, failures, recovery and component consistency.
+- Include matches as well as issues and UNKNOWN / NOT ESTABLISHED results, so coverage is visible.
+- Do not infer intended behaviour from code alone where intent is not established. Where no intent source exists, still audit the code for defects of its own.
+- Do not silently repair, normalise, reconcile or reinterpret legacy behaviour. Record the actual behaviour and the discrepancy.
+- No issue is a KNOWN DEFECT merely because it appears in a STUDY audit-point index. Apply the governing KNOWN DEFECT test and support any such classification with the required evidence. Otherwise use ISSUE or UNKNOWN / NOT ESTABLISHED as appropriate.
+- Keep FACT, UNKNOWN / NOT ESTABLISHED, INTERPRETATION, HISTORICAL, KNOWN DEFECT and OPEN QUESTION distinct.
+- Runtime facts not established by the read-only static evidence must remain UNKNOWN / NOT ESTABLISHED. Do not claim that a path did or did not execute in production without the required evidence.
+
+MANDATORY STUDY COVERAGE
+A. Read all 1,110 STUDY statements and the nine evidence files, not only the consolidated AUDIT points. Verify that each relevant claim has a source and that the audit's coverage does not omit an area, route, branch, boundary or inherited item.
+B. STUDY section 18 contains 197 points for the AUDIT, copied under their original IDs. Preserve every point and its identifier; do not merge, drop, renumber or silently narrow any:
+   - P7-S118: 18 cross-part points.
+   - P1-S159: 17 points.
+   - P2-S208: 29 points.
+   - P3-AP01 to P3-AP29: 29 points.
+   - P4 AP-01 to AP-44: 44 points.
+   - P5 AP-01 to AP-30: 30 points.
+   - P6 AP-01 to AP-30: 30 points.
+C. Check the whole-topic flows in addition to these 197 points. A point index is not a substitute for independent whole-topic coverage.
+D. Review STUDY section 17's 18 consolidated UNKNOWN / NOT ESTABLISHED items (A11-U-01 to A11-U-18) and their mappings. Do not upgrade them to FACT without new admissible evidence.
+E. Review STUDY section 19 carefully. Exactly three items remain OPEN FOR RAMA: P7-S129, P7-S130 and P7-S132. They have not yet been raised with Rama. Do not answer them, relabel them as settled, or silently turn them into allocation notes. Preserve their status and identify any audit work that depends on them without exceeding the approved scope.
+F. F-17 was accepted at the STUDY review: P4-S191, P4-S193 and P5-S121 are carried as allocation notes. Preserve that accepted treatment; do not reopen it without new evidence or a clear contradiction.
+G. The STUDY itself makes no classifications and uses no KNOWN DEFECT label. Do not treat its OPEN QUESTION labels or point indexes as pre-decided audit outcomes.
+
+FOCUSED AUDIT QUESTIONS
+For each question, provide exact code evidence and compare with the relevant intent source. These are investigation prompts, not assumed findings.
+
+1. Entry-fill handoff and first protection
+   - Is every entry-fill route delivered to the correct A11 handler exactly as intended?
+   - Are first SL and target legs placed, verified and recorded consistently across every relevant order/product/strategy route?
+   - Can an accepted broker-side leg exist without a corresponding local record, or can local verification report success without independently verifying broker state?
+   - What happens on partial fills, duplicate fills, zero/invalid values, exceptions and process interruption at each step?
+   - Are order protocol, product and intent inferred consistently and correctly at the A10/A11 boundary?
+
+2. Protection failure, retries and emergency exits
+   - For every failure branch, what protection can remain live at the broker, what is persisted locally, and what can the emergency exit or kill switch observe?
+   - Are retry eligibility, queueing, persistence, delivery, cancellation and stale-item handling consistent across SL and target paths?
+   - Can an exception lose a batch, suppress later retry entries, prevent a retry from being delivered again, or leave an untracked order?
+   - Are soft-kill and hard-kill routes, intent arguments, rate limits, shutdown and emergency-exit paths consistent with their documented intent?
+   - Are prices and quantities recorded before or after broker adapter snapping, and is the recorded value the effective broker order value?
+
+3. Smart target, breakeven and SL-breach managers
+   - Are configuration keys and strategy-specific values actually read and enforced at the call sites?
+   - Are managers constructed, subscribed, invoked and supplied with the expected trade data on every intended path?
+   - Are long/short arithmetic, sign, units, tick handling, price bounds and adverse/favourable movement correct?
+   - Are state, deduplication, locks and coordination with other exit paths durable and safe across restart?
+   - Can two managers or exit paths act on the same position concurrently or issue conflicting exits?
+
+4. Structure exits, exit fills and position close
+   - Are construction and activation gates consistent with configuration and intended behaviour?
+   - Are structure-exit signals, locks, callbacks, order placement, fill processing and close transitions sequenced safely?
+   - Does every exit-fill route update the correct trade and position state exactly once?
+   - What happens when a callback, fill handler, database write or downstream close step raises?
+   - Are manual, broker-triggered, structure, target, stop-loss, kill-switch and other exit paths classified and closed consistently, without claiming A12-owned behaviour as A11-owned?
+
+5. CNC GTT protection
+   - Are CNC selection, eligibility gates, SL/TGT construction, GTT placement, state persistence and monitoring aligned with their intent sources?
+   - Can a GTT exist at the broker without a local state row, or vice versa? How does adoption/orphan handling behave?
+   - Are modify/cancel/trigger/reconcile paths safe under duplicate events, partial failures, restart and concurrent exits?
+   - Are product-specific values, tick snapping, offsets and configuration sources consistent?
+
+6. Slippage and shadow records
+   - Are recorder/tracker construction, enable flags, event subscriptions and no-op guarantees consistent with documented intent?
+   - Can executor queues, shutdown, exceptions or non-fatal construction failures cause records to be lost?
+   - Are records attributable to the correct trade/order and are their sources of truth clear?
+   - Keep any production execution claims UNKNOWN unless supported by approved evidence.
+
+7. Cross-part and cross-topic lifecycle
+   - Trace the full state progression from entry fill through first protection, management, exit intent, broker order, exit fill, local close and handoff.
+   - Identify every competing source of truth and every point where broker state and local state can diverge.
+   - Audit idempotency, concurrency, restart, duplicate/lost events and shutdown races across all relevant A11-owned routes.
+   - For A10/A11, A11/A12, and A11's other named boundaries, record the exact ownership boundary and handoff contract. Cross-reference other topics rather than changing their records.
+
+8. Configuration and intended behaviour
+   - For each relevant key, identify definition, schema, loader, default, validation, runtime read sites, overrides, hardcoded fallbacks and whether the key is actually effective.
+   - Compare comments/docstrings, YAML, manuals, logs and earlier records with code. Explicitly identify stale or contradictory intent sources.
+   - Do not use secrets or credential-bearing files. Continue all D-07 exclusions exactly.
+
+EVIDENCE AND OUTPUT REQUIREMENTS
+For every checked item, record:
+- Unique audit ID and STUDY point/statement IDs where applicable.
+- Area and flow.
+- Intended behaviour and its source (exact file/key/passage/line or dated Rama statement).
+- Actual code path: exact file, function/class, line references and baseline commit.
+- Actual behaviour, including effective value where applicable.
+- Evidence and reasoning.
+- Result: MATCH, ISSUE or UNKNOWN / NOT ESTABLISHED, with the correct classification.
+- Cross-topic owner and reference where applicable.
+- Whether it needs to be raised with Rama; do not mark it as raised until it has actually been discussed and read back.
+
+Use the AUDIT document and its supporting evidence file(s) as specified by Document 07, section 5. Include a visible coverage matrix mapping every one of the 197 points, all inherited items/records allocated to A11, the 18 UNKNOWNs and the full set of A11 areas/flows to an audit disposition. Explain any exclusion or non-applicability with evidence; do not silently omit it.
+
+The AUDIT must be independently checked against the actual baseline code and source evidence. Preserve exact provenance, commit identity, line references and the distinction between static facts and runtime unknowns. Update the Audit Findings Register and Open Issues Register only at the appropriate workflow stage and under the governing procedures; preserve original owners and IDs. Do not create GitHub issues, discussions, comments or warnings.
+
+SAFETY, REPOSITORY AND METHOD RESTRICTIONS
+- Legacy repository is read-only, reference-only. Do not edit, repair, tune, run, import, install, test or revive any legacy code.
+- Do not contact Zerodha, broker APIs, scanners, webhooks, production services or other endpoints.
+- Maintain D-07 exclusions: do not open or inspect config/accounts.csv, **/.env*, **/*.local.yaml or **/*token*.json; do not expose credentials or secrets.
+- Work only in the authorised algocore_system project workflow and permitted temporary working branch/backups. Do not commit to main unless the applicable approval and Document 07 process expressly permits it.
+- Do not design V2, convert legacy behaviour into requirements, or begin development during Phase 1.
+- Do not change approved decisions or governing documents. Refer material ambiguity to Rama.
+
+EFFORT AND HELPERS
+D-53 records Rama's standing instruction dated 13-Dec-2026: use Claude Opus 5.5 high, including helpers, unless Rama specifically says otherwise; no budget constraint. Follow the exact wording and scope of D-53 in the current Decision Register. Do not silently substitute max/xhigh or carry forward a one-time earlier permission. Any helper use must also comply with the currently approved A11 method and applicable decisions. Helpers are read-only for repository inspection; preserve the approved independent checking and saved-progress controls. Do not start a run or helper work until Rama has given the required go-ahead for the proposed AUDIT plan/method where the governing workflow requires it.
+
+WORK SEQUENCE
+1. Confirm you have re-read Document 04 and the relevant approved documents, decisions and registers, and verify the current main head and A11 status.
+2. Prepare an AUDIT plan/checkpoint for ChatGPT review before fieldwork: parts/work packages, exact coverage, evidence mapping, helper/checker arrangement, saves/backups, and how every 197 point, inherited item, UNKNOWN and boundary will be disposed of.
+3. Include a clear treatment plan for P7-S129, P7-S130 and P7-S132: preserve them as OPEN FOR RAMA and state what can be audited factually without deciding their scope questions.
+4. Submit the AUDIT plan to ChatGPT for independent review. Do not start the AUDIT fieldwork until the required review and Rama's explicit go-ahead are obtained.
+5. After authorisation, conduct the audit exactly within the approved plan. Keep progress and evidence auditable; do not batch beyond the approved save/check limits.
+6. Claude independently checks the completed AUDIT and resolves any findings from the check with evidence.
+7. Submit the complete AUDIT draft and every supporting evidence file to ChatGPT for Document 04, section 4, step 7 review. Correct and resubmit any findings.
+8. Only after the AUDIT review passes, proceed to the Rama issue-discussion stage (step 8). Do not jump to reconciliation or topic package approval.
+
+EXPECTED FIRST RESPONSE FROM CLAUDE
+Before any AUDIT fieldwork, return:
+- confirmation of current authoritative source/commit/status;
+- the proposed AUDIT part structure and full coverage map;
+- a statement confirming all 197 points and all allocated inherited items/records will be dispositioned;
+- the proposed treatment of A11-U-01 to A11-U-18;
+- explicit preservation of P7-S129, P7-S130 and P7-S132 as OPEN FOR RAMA;
+- helper/checker and backup method, model/effort per D-53;
+- any material ambiguity requiring Rama's decision;
+- a clear statement that no fieldwork has started.
+
+This is an investigation direction, not a V2 design brief and not permission to start work. Rama remains the Project Owner and final decision maker.

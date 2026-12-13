@@ -1,0 +1,142 @@
+AU4 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (44 lines)
+A-094 | P4 AP-01 | AU4 | the manager and the zone infrastructure are built only when structure_exit_enabled (for the zones, or wait_for_retest_enabled) is true, both false as ...
+A-095 | P4 AP-02 | AU4 | a raise inside the wiring try after start() would leave the callback registered and the stop skipped (main.py L3833-3837, L1737) -> P4-S008; the censu...
+A-096 | P4 AP-03 | AU4 | the EXITING mark has no from-state predicate and no re-read before it, and SEM reads no kill-switch, session or square-off state (SEM L192, L317, L351...
+A-097 | P4 AP-04 | AU4 | the resting-exit cancel's result is not read and CANCELLED is written for each row whatever the broker answered (SEM L365-410, L389) -> P4-S037 to P4-...
+A-098 | P4 AP-05 | AU4 | a None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is skipped (SEM L420-426, L620-632; ZA L1277) ...
+A-099 | P4 AP-06 | AU4 | the flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's (SEM L420, L429) -> P4-S043
+A-100 | P4 AP-07 | AU4 | the flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (SEM L62, L438; PM L124; SYS L206) -> P4-S044, P4...
+A-101 | P4 AP-08 | AU4 | the MARKET branch passes no market_protection (ZA L505, L531-534) -> P4-S047
+A-102 | P4 AP-09 | AU4 | the flatten order is tracked before its row is inserted (SEM L462-477, L479-501) -> P4-S052
+A-103 | P4 AP-10 | AU4 | the flatten order is not in the placer's fill map, so its fill closes no trade, releases nothing and publishes no PositionClosed, and the trade stays ...
+A-104 | P4 AP-11 | AU4 | the break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (SEM L330-347) -> P4-S033, P4-S034
+A-105 | P4 AP-12 | AU4 | the trail compares with the stored stop and writes neither the new stop nor an event, so a later, lower zone can lower the broker stop (SEM L531-537, ...
+A-106 | P4 AP-13 | AU4 | the trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (SEM L606-611; core/schema.sql L343-346, L364) -> ...
+A-107 | P4 AP-14 | AU4 | the trail's limit can come out 0.0 and is not checked before the modify (SEM L565-567; PM L208-210; ZA L1111-1112) -> P4-S064, P4-S065
+A-108 | P4 AP-15 | AU4 | the debounce map is never pruned, and candles without a ts share the key "" (SEM L517-522, L579-581, L658-665) -> P4-S055, P4-S056
+A-109 | P4 AP-16 | AU4 | structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct (SEM L131; SYS L540) -> P4-S058; and neither sl_buffer_pct nor break_buffer_pct ...
+A-110 | P4 AP-17 | AU4 | synthetic candles are not told apart: they drive the trail, and with a negative break_buffer_pct one could confirm a break (CS L331-347; SEM L281-298)...
+A-111 | P4 AP-18 | AU4 | an open trade whose symbol has no zone set is passed over without a log line, after a restart or once the set has outlived its TTL (SEM L204-206) -> P...
+A-112 | P4 AP-19 | AU4 | a get_trade exception escapes the fill dispatch; the monitor skips its untrack, does not publish the fill again, and this path does not close the trad...
+A-113 | P4 AP-20 | AU4 | the exit-leg branches of the partially-terminated and status handlers remove the entry and log only: no write, re-protection, release or alert (OP L18...
+A-114 | P4 AP-21 | AU4 | an exit leg that stays PARTIAL meets no timeout, re-placement or alert in the monitor or in this code (MON L943-944, L1085-1086) -> P4-S090
+A-115 | P4 AP-22 | AU4 | a Kite REJECTED exit leg reaches OP as FAILED and a Kite EXPIRED one not at all (MON L782-790) -> P4-S083, P4-S130
+A-116 | P4 AP-23 | AU4 | OM writes an exit leg's row with no status predicate, and a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL was seen; nothi...
+A-117 | P4 AP-24 | AU4 | OrderFilled does not mark a substituted quantity or price (MON L989-990, L1006-1007; EV L93-107) -> P4-S096, P4-S097
+A-118 | P4 AP-25 | AU4 | the costing call carries no direction, so a SHORT is costed as a buy at the entry price (OP L2346-2353; broker/cost_calculator.py L272-290) -> P4-S098...
+A-119 | P4 AP-26 | AU4 | a costing failure is stored as charges 0.0 with a log line only (OP L2354-2360; OM L613) -> P4-S102
+A-120 | P4 AP-27 | AU4 | an entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling (OP L2323; OM L588-593) -> P4-S101
+A-121 | P4 AP-28 | AU4 | one WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the ceiling, the last two leaving the trade op...
+A-122 | P4 AP-29 | AU4 | an exit fill smaller than the trade's quantity closes the whole trade, with the WARNING at OM L574-577 as the only trace -> P4-S108, P4-S138
+A-123 | P4 AP-30 | AU4 | a protocol outside the map is costed and released as MIS/INTRADAY with a WARNING (OP L2328-2337) -> P4-S094, P4-S095
+A-124 | P4 AP-31 | AU4 | only TGT_HIT and SL_HIT closes send an alert (OP L2406) -> P4-S110, P4-S111
+A-125 | P4 AP-32 | AU4 | the trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate and a DEBUG-only failure (OP L2493-2506) -> P4-S115, ...
+A-126 | P4 AP-33 | AU4 | `_resolve_adapter` reaches the adapter through private attributes (OP L4568-4574) -> P4-S120
+A-127 | P4 AP-34 | AU4 | the OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel is logged WARNING only (OP L4510, L4521-4528, L...
+A-128 | P4 AP-35 | AU4 | a fill after the close is logged "already_closed" and its quantity, price and costs are recorded nowhere, and an EOD leg in flight is not cancelled wh...
+A-129 | P4 AP-36 | AU4 | an orphaned exit leg leads to a soft kill and a CRITICAL alert, its map entry and row left as they were (MON L705-709; main.py L820-843) -> P4-S091, P...
+A-130 | P4 AP-37 | AU4 | after a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as EOD_SQUAREOFF, and a resting row marked CANCELL...
+A-131 | P4 AP-38 | AU4 | none of the routes that leave a trade open after its exit leg filled alerts the operator (OP L2314, L2379-2392; SEM L462-501) -> P4-S179
+A-132 | P4 AP-39 | AU4 | the OCO cancels and the exit-fill writes run on the poll thread inside the OrderFilled dispatch (MON L618-630) -> P4-S126, P4-S171.
+A-133 | P4 AP-40 | AU4 | SEM L460-461 says the flatten's fill "flows through to close the trade" -> P4-S051
+A-134 | P4 AP-41 | AU4 | SEM's "mirror" references to kill_switch.py L956-1017 and breakeven_manager.py L382-398 (SEM L73-74, L350, L367) -> P4-S150
+A-135 | P4 AP-42 | AU4 | OM L562 points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline -> P4-S107
+A-136 | P4 AP-43 | AU4 | the schema's comment on EXITING names only the kill switch (core/schema.sql L155-156) -> P4-S146
+A-137 | P4 AP-44 | AU4 | `_FillEntry`'s exit-leg protocol and direction are described as "not consulted" (OP L491-492), and the exit-fill handler reads both (OP L2324, L2328, ...
+
+## B. Inherited items and records (primary part) (36 lines)
+B-007 | L1 | L1-007 | AU4 | also: - | A01 M-28 — Unknown product types fall back to "INTRADAY", "" or nothing, depending on the 
+B-008 | L1 | L1-008 | AU4 | also: - | A01 M-31 — Stale descriptions of a module's users; an unused import.
+B-011 | L1 | L1-011 | AU4 | also: AU2 | A02 K-07 — `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants
+B-014 | L1 | L1-014 | AU4 | also: - | A02 K-22 — The SL-buffer keys: a misnamed path and an untied duplicate
+B-028 | L1 | L1-028 | AU4 | also: AU7 | A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops on
+B-029 | L1 | L1-029 | AU4 | also: - | A03 R-03 — `orders` CANCELLED writes without a terminal guard, beside guarded writes for t
+B-033 | L1 | L1-033 | AU4 | also: - | A04 OA-12 — The same "SL" limit is rounded past the trigger by `place_order` but to the ne
+B-043 | L1 | L1-043 | AU4 | also: - | A04 CS-01 — Two cancel helpers mark resting exits CANCELLED without reading the `CancelRes
+B-045 | L1 | L1-045 | AU4 | also: AU2 | A04 CS-10 — The marketable-exit price is built in two ways for one gesture: the kill switc
+B-049 | L1 | L1-049 | AU4 | also: - | A04 MO-16 — The stuck-PARTIAL timeout has three descriptions that disagree with each other
+B-061 | L1 | L1-061 | AU4 | also: - | A05 HA-16 — The six-flag build of the closure
+B-071 | L1 | L1-071 | AU4 | also: - | A08 CZ-01 — HIGH confidence: the "≥2 distinct method-types" condition is always met by two
+B-072 | L1 | L1-072 | AU4 | also: - | A08 CZ-12 — The confidence class: the label meant to say which layer may be trusted is `AN
+B-073 | L1 | L1-073 | AU4 | also: - | A08 FC-05 — A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the c
+B-074 | L1 | L1-074 | AU4 | also: - | A08 FC-06 — Partial and empty results are stored like complete ones: `warm` stores whateve
+B-075 | L1 | L1-075 | AU4 | also: - | A08 FC-11 — The zone cache is filled only from signal arrivals: the warmer's only feeds ar
+B-076 | L1 | L1-076 | AU4 | also: - | A08 VO-11 — Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl
+B-077 | L1 | L1-077 | AU4 | also: - | A08 RT-02 — The strong close: five texts describe the threshold as "the UPPER frac", "the 
+B-078 | L1 | L1-078 | AU4 | also: - | A08 XW-01 — No range or sign check on the `sr_detector` block's numbers: the schema valida
+B-079 | L1 | L1-079 | AU4 | also: - | A08 XW-02 — The four A08 V2 objects never register with the effect telemetry, so the censu
+B-080 | L1 | L1-080 | AU4 | also: - | A08 XW-18 — The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled`
+B-081 | L1 | L1-081 | AU4 | also: - | A08 XW-20 — The structure exit's use of A08 objects at the interface: the zone cache, the 
+B-086 | L1 | L1-086 | AU4 | also: - | A09 PD-20 — The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_O
+B-104 | L2 | L2-04 | AU4 | also: - | A04 CG-02 (D-49) — Quantity and price are documented as "must be > 0" but never checked: a
+B-105 | L2 | L2-05 | AU4 | also: - | A04 CG-05 (D-49) — Every round trip is costed as a BUY at the entry and a SELL at the exit
+B-106 | L2 | L2-06 | AU4 | also: - | A04 CG-07 (D-49) — The fail-open zero: a costing failure books `charges = 0.0` and a gross
+B-107 | L2 | L2-07 | AU4 | also: - | A09 FL-27 (D-49) — `release_used`'s release and P&L arithmetic (L1264 to L1326, L1376 to L
+B-119 | M1 | R-10 | AU4 | also: AU5 | A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+B-125 | M1 | R-16 | AU4 | also: AU7 | A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN
+B-132 | M1 | R-23 | AU4 | also: - | A02 K-66 [table L2333; not in AFR] MATCH (AUDIT table; not in AFR)
+B-154 | M1 | R-45 | AU4 | also: - | A08 FC-24 [table L1517; not in AFR] MATCH (AUDIT table; not in AFR)
+B-155 | M1 | R-46 | AU4 | also: - | A08 XW-12 [table L3272; not in AFR] MATCH (AUDIT table; not in AFR)
+B-156 | M1 | R-47 | AU4 | also: - | A08 XW-15 [table L3275; not in AFR] MATCH (AUDIT table; not in AFR)
+B-157 | M1 | R-48 | AU4 | also: - | A08 XW-22 [table L3282; not in AFR] MATCH (AUDIT table; not in AFR)
+B-160 | M1 | R-51 | AU4 | also: - | A10 AS-28 [table L1419; not in AFR] MATCH (AUDIT table; not in AFR)
+B-168 | M2 | A08 | AU4 | also: - | FC-16 (the structure exit reads both zone sides, "A11's")
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (1 lines)
+D-U-16 | A11-U-16 | AU4 | exit-leg events and fill reports: how often the outcomes of P4-S127 to P4-S133 occurred in production and how the broker reported partial fills of exi...
+
+## E. Functions and methods (19 lines)
+E-044 | SEM | `StructureExitManager.__init__` (L97-140) | AU4
+E-045 | SEM | `StructureExitManager.start` (L144-161) | AU4
+E-046 | SEM | `StructureExitManager.stop` (L163-171) | AU4
+E-047 | SEM | `StructureExitManager.on_1m_close` (L175-185) | AU4
+E-048 | SEM | `StructureExitManager._process_close` (L187-225) | AU4
+E-049 | SEM | `StructureExitManager._find_open_limit_triple_trade` (L229-254) | AU4
+E-050 | SEM | `StructureExitManager._select_zone` (L256-277) | AU4
+E-051 | SEM | `StructureExitManager._is_confirmed_break` (L281-298) | AU4
+E-052 | SEM | `StructureExitManager._exit_on_break` (L300-347) | AU4
+E-053 | SEM | `StructureExitManager._mark_exiting` (L349-363) | AU4
+E-054 | SEM | `StructureExitManager._cancel_trade_resting_exits` (L365-410) | AU4
+E-055 | SEM | `StructureExitManager._flatten_one` (L412-510) | AU4
+E-056 | SEM | `StructureExitManager._trail_sl` (L514-598) | AU4
+E-057 | SEM | `StructureExitManager._get_sl_leg` (L602-618) | AU4
+E-058 | SEM | `StructureExitManager._broker_mis_qty` (L620-632) | AU4
+E-059 | SEM | `StructureExitManager._ltp` (L634-645) | AU4
+E-060 | SEM | `StructureExitManager._tick_for` (L647-656) | AU4
+E-061 | SEM | `StructureExitManager._candle_ts` (L658-665) | AU4
+E-062 | SEM | `StructureExitManager._now_iso` (L667-672) | AU4
+
+## F. FH rows (branches as the STUDY gives them) (8 lines)
+F | FH-02 | AU4 | study part cell: P4
+F | FH-03 | AU4 | study part cell: P4
+F | FH-04 | AU4 | study part cell: P4 (studied: exit legs, D-52 D1)
+F | FH-30 | AU4 | study part cell: P4
+F | FH-31 | AU4 | study part cell: P4
+F | FH-32 | AU4 | study part cell: P4
+F | FH-33 | AU4 | study part cell: P4
+F | FH-35 | AU1, AU2, AU4 | study part cell: where used (P1, P2, P4)
+
+## G. Areas, flows and statements (15 lines)
+G | STUDY 6.1 | AU4 | The structure-exit manager: construction, wiring, reachability
+G | STUDY 6.2 | AU4 | The break decision and the structure exit (E17)
+G | STUDY 6.3 | AU4 | The structure trail of the stop-loss (C10)
+G | STUDY 6.4 | AU4 | The exit-fill dispatcher and the exit-leg branches (FH-02 to FH-04)
+G | STUDY 6.5 | AU4 | The exit-fill handler and the close (FH-30, FH-31, FH-33)
+G | STUDY 6.6 | AU4 | The OCO sibling cancel (FH-32)
+G | STUDY 6.7 | AU4 | Later exit-leg events: partial, cancelled, rejected, failed, expired (B7)
+G | STUDY 6.8 | AU4 | Partial versus full exit, the close and the handoff to A12 (G27); status writes (A4 input)
+G | STUDY 6.9 | AU4 | Sequencing and guards against the other exit paths (E18, its own side)
+G | STUDY 6.10 | AU4 | FH-35 as used, and the configuration keys read (H29)
+G | STUDY 6.11 | AU4 | Threads, restart, errors and precision (H30 to H32; C11)
+G | STUDY 6.12 | AU4 | Inherited items, M1 records and the M2 pointers (P4 side)
+G | STUDY 6.13 | AU4 | UNKNOWNs and points for the AUDIT
+G | STUDY 6.14 | AU4 | Boundary pointers and scope questions
+G | P4-S001..P4-S193 (193) + P4-M01..P4-M03 (3) = 196 statements in A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md | AU4 reads every statement
+
+## H. STUDY section 19 (2 lines)
+H | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; static facts audited in AU5 (S129), AU2 and AU5 (S130) and AU2/AU4/AU7 (S132), their scope questions not answered | AU7 records the dependency
+H | P4-S191, P4-S193, P5-S121 | allocation notes accepted at the STUDY review (F-17), carried unchanged | AU4, AU4, AU5

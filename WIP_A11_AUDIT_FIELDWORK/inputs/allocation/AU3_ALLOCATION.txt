@@ -1,0 +1,139 @@
+AU3 ALLOCATION SLICE — copied verbatim by script from A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt
+
+## A. Points for the AUDIT (STUDY section 18) (29 lines)
+A-065 | P3-AP01 | AU3 | `smart_tgt.enabled` gates nothing (literal True, OP gate without the key) against the YAML and model comments that say it skips SmartTgt (P3-S001, P3-...
+A-066 | P3-AP02 | AU3 | STM receives no trade on the committed wiring (OP's CO_PLUS_TGT gate, every entry LIMIT_TRIPLE) against the design that CO trades are trailed (CO L42;...
+A-067 | P3-AP03 | AU3 | The trail's distance is an absolute value, so an adverse move can produce an advancing stop above entry (LONG) or below entry (SHORT), against "moves ...
+A-068 | P3-AP04 | AU3 | A trailed stop lands within one step of the best high or low and can sit beyond the candle's close, with no comparison with the close or an LTP (P3-S0...
+A-069 | P3-AP05 | AU3 | The reconnect recompute reads up to 390 candles, including candles before registration and synthetic ones (P3-S046; L1-059, L1-060).
+A-070 | P3-AP06 | AU3 | Concurrent modifies of one trade (two executor workers, or a worker and the reconnect thread) with last-handled-success-wins in memory and in `smart_t...
+A-071 | P3-AP07 | AU3 | Terminal classification by eight reason substrings, including "invalid order", against the reconciler's own markers (P3-S039; L1-044).
+A-072 | P3-AP08 | AU3 | Two rate-limiter tokens per trail, and the two wait failures handled differently (P3-S038; L1-047).
+A-073 | P3-AP09 | AU3 | The trail goes out with variety "regular" against the cover order's entry id (P3-S037, P3-S112; L1-035).
+A-074 | P3-AP10 | AU3 | The start-up LTP check writes and changes nothing and reads a 0.0 price as a price (LONG CRITICAL, SHORT "OK") (P3-S019 to P3-S021; L1-040).
+A-075 | P3-AP11 | AU3 | The two rounding docstrings disagree; the code follows L731-732 (P3-S041; L1-053, L1-083).
+A-076 | P3-AP12 | AU3 | Memory changes before unwrapped store calls at registration and unregistration; a swallowed persist failure after a trail (P3-S023, P3-S025, P3-S040; ...
+A-077 | P3-AP13 | AU3 | `smart_tgt_state` UPDATE and DELETE with no from-state predicate or row-count check; eod_cleanup step 3 removes rows of trades not OPEN or PARTIAL whi...
+A-078 | P3-AP14 | AU3 | The CRITICAL threshold has no wired callback and STM has no notifier: the alert exists only as a log line (P3-S043, P3-S052).
+A-079 | P3-AP15 | AU3 | OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback (P3-S014).
+A-080 | P3-AP16 | AU3 | BEM: no instrument filter in `on_candle_close` (P3-S058, P3-S059), against BM5 (L16) and the per-trade design.
+A-081 | P3-AP17 | AU3 | BEM: the SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a 'REJECTED' the CHECK does not allow, and has no...
+A-082 | P3-AP18 | AU3 | BEM: the breakeven stop is the entry price exactly; the thresholds are unordered and unvalidated (P3-S054, P3-S061, P3-S062).
+A-083 | P3-AP19 | AU3 | BEM: retries sleep on the calling thread; no terminal classification; comments about the adapter's symbol snapping and the BM8 call form do not match ...
+A-084 | P3-AP20 | AU3 | BEM: the registration gate cannot open (`strategy_obj` is not a `_FillEntry` slot) (P3-S055; L1-094, A10's).
+A-085 | P3-AP21 | AU3 | BEM: no persistence and no restore (by its own design text, BM6 and L27) (P3-S068, P3-S069).
+A-086 | P3-AP22 | AU3 | SBM: the breach test uses `sl_initial`, not the current stop (P3-S075).
+A-087 | P3-AP23 | AU3 | SBM: the docstrings' `reconciliation_status` conditions are not in the SQL; its live-SL status list omits PARTIAL, UNKNOWN_IN_FLIGHT and TRIGGER_PENDI...
+A-088 | P3-AP24 | AU3 | SBM: the alert says "fired" at ERROR severity before placement (docstring: CRITICAL), and the order is a marketable LIMIT (docstring: MARKET); the MAR...
+A-089 | P3-AP25 | AU3 | SBM: the writes set exit fields before any fill without a status change, and the orders row records 'MARKET' and 'MIS' literals with no price (P3-S080...
+A-090 | P3-AP26 | AU3 | SBM: the de-duplication set is permanent for the process and lost on restart; a repeat after restart is possible (P3-S082, P3-S083).
+A-091 | P3-AP27 | AU3 | SBM: no coordination with other exit paths, and no token map, so no price even if wired (P3-S072, P3-S087, P3-S088).
+A-092 | P3-AP28 | AU3 | The per-strategy `smart_tgt_*` fields are read by no code while the `smart_tgt_state` comments name them as the source (P3-S095, P3-S097; L1-010).
+A-093 | P3-AP29 | AU3 | Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES` (P3-S052); OP's `new_trade_id` import (P3-S113, A10's file).
+
+## B. Inherited items and records (primary part) (33 lines)
+B-004 | L1 | L1-004 | AU3 | also: - | A01 C36a — A configuration switch (smart_tgt.enabled) is overridden in code and used by no
+B-005 | L1 | L1-005 | AU3 | also: - | A01 C37 — A failing optional feature can leave half its wiring in place.
+B-009 | L1 | L1-009 | AU3 | also: - | A01 M-44 — Consumer map (AUDIT flow 14)
+B-010 | L1 | L1-010 | AU3 | also: AU6 | A02 T-14 — Strategy fields that are configured and that nothing reads (A02's part of the A
+B-015 | L1 | L1-015 | AU3 | also: - | A02 K-28 — `smart_tgt.enabled`: the required master switch reaches no acting consumer
+B-026 | L1 | L1-026 | AU3 | also: - | A03 Q-12 — Memory changes before unwrapped store calls (smart target), a memory-only remov
+B-030 | L1 | L1-030 | AU3 | also: - | A03 R-34 — Kill-switch flatten writes and dormant classes
+B-031 | L1 | L1-031 | AU3 | also: - | A03 U-06 — `eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not t
+B-035 | L1 | L1-035 | AU3 | also: - | A04 OA-22 — Varieties: `modify_order` always sends "regular" while the design trails a cov
+B-040 | L1 | L1-040 | AU3 | also: AU5 | A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become `
+B-044 | L1 | L1-044 | AU3 | also: - | A04 CS-04 — Two callers decide an order's state from substrings of the cancel or modify `r
+B-047 | L1 | L1-047 | AU3 | also: - | A04 RL-04 — The target manager takes its own `order` token before the adapter's `modify_or
+B-053 | L1 | L1-053 | AU3 | also: - | A04 CG-11 — The slippage module says it "Does not handle live mode", yet its three private
+B-058 | L1 | L1-058 | AU3 | also: - | A05 CA-01 — Live candle volume: the store sums each tick's `volume` argument (FIX-135), ag
+B-059 | L1 | L1-059 | AU3 | also: AU4 | A05 CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue without 
+B-060 | L1 | L1-060 | AU3 | also: - | A05 CA-11 — Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 a
+B-062 | L1 | L1-062 | AU3 | also: - | A05 IN-03 — Other values `load` lets through without notice: negative tokens, any `exchang
+B-068 | L1 | L1-068 | AU3 | also: - | A05 XC-06 — Three consumers are documented as fed by the live feed or its candles, but not
+B-083 | L1 | L1-083 | AU3 | also: - | A09 PD-02 — `DEFAULT_TICK`'s comment confines the constant to the case where "a caller has
+B-087 | L1 | L1-087 | AU3 | also: - | A09 PD-28 — Helper calls inside classes that no non-test code constructs (A09-AP-18)
+B-094 | L1 | L1-094 | AU3 | also: - | A10 AL-06 — The two post-fill registrations: the breakeven registration's guard reads a `s
+B-116 | M1 | R-07 | AU3 | also: AU4 | A03 R-14 [record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (n
+B-122 | M1 | R-13 | AU3 | also: - | A05 CA-14 [record L1038; AFR L992] ISSUE; FACT; HISTORICAL | AGREED
+B-124 | M1 | R-15 | AU3 | also: AU1,AU4 | A09 PD-04 [record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION
+B-133 | M1 | R-24 | AU3 | also: - | A02 K-67 [table L2334; not in AFR] MATCH (AUDIT table; not in AFR)
+B-139 | M1 | R-30 | AU3 | also: - | A03 Q-32 [table L2259; not in AFR] MATCH (AUDIT table; not in AFR)
+B-149 | M1 | R-40 | AU3 | also: - | A04 CS-28 [table L3194; not in AFR] MATCH (AUDIT table; not in AFR)
+B-151 | M1 | R-42 | AU3 | also: - | A04 CG-27 [table L4967; not in AFR] MATCH (AUDIT table; not in AFR)
+B-152 | M1 | R-43 | AU3 | also: AU4 | A05 CA-25 [table L1092; not in AFR] MATCH (AUDIT table; not in AFR)
+B-153 | M1 | R-44 | AU3 | also: - | A07 XS-19 [table L4305; not in AFR] MATCH (AUDIT table; not in AFR)
+B-161 | M1 | R-52 | AU3 | also: AU1 | A10 AX-04 [table L2095; not in AFR] MATCH (AUDIT table; not in AFR)
+B-162 | M1 | R-53 | AU3 | also: AU1 | A10 AX-07 [table L2098; not in AFR] MATCH (AUDIT table; not in AFR)
+B-167 | M2 | A05 | AU3 | also: AU4 | HA-03 (whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18
+
+## C. Open Issues Register entries (0 lines)
+
+## D. Consolidated UNKNOWN items (2 lines)
+D-U-12 | A11-U-12 | AU3 | the broker's behaviour on the smart-target trail: whether a trigger change addressed to the cover order's entry id with variety "regular" moves the co...
+D-U-13 | A11-U-13 | AU3 | BEM and SBM at run time: no run-time behaviour of either class is established, because neither is constructed, including the broker's answer to a non-...
+
+## E. Functions and methods (43 lines)
+E-001 | STM | `SmartTgtManager.__init__` (L86-151) | AU3
+E-002 | STM | `SmartTgtManager.set_instrument_cache` (L153-155) | AU3
+E-003 | STM | `SmartTgtManager.start` (L161-204) | AU3
+E-004 | STM | `SmartTgtManager.stop` (L206-226) | AU3
+E-005 | STM | `SmartTgtManager.disable` (L228-231) | AU3
+E-006 | STM | `SmartTgtManager.register_trade` (L237-300) | AU3
+E-007 | STM | `SmartTgtManager.unregister_trade` (L302-318) | AU3
+E-008 | STM | `SmartTgtManager.tracked_trade_ids` (L320-323) | AU3
+E-009 | STM | `SmartTgtManager.size` (L325-328) | AU3
+E-010 | STM | `SmartTgtManager.on_reconnect` (L334-352) | AU3
+E-011 | STM | `SmartTgtManager._on_candle_close` (L358-373) | AU3
+E-012 | STM | `SmartTgtManager._process_candle` (L379-423) | AU3
+E-013 | STM | `SmartTgtManager._submit_modify` (L425-458) | AU3
+E-014 | STM | `SmartTgtManager._drain_modify` (L460-478) | AU3
+E-015 | STM | `SmartTgtManager._flush_inflight` (L480-492) | AU3
+E-016 | STM | `SmartTgtManager._compute_target_sl` (L494-530) | AU3
+E-017 | STM | `SmartTgtManager._modify_co_sl` (L536-697) | AU3
+E-018 | STM | `SmartTgtManager._is_terminal_order_error` (L699-725) | AU3
+E-019 | STM | `SmartTgtManager._round_sl_to_tick` (L727-765) | AU3
+E-020 | STM | `SmartTgtManager._maybe_fire_critical` (L767-783) | AU3
+E-021 | STM | `SmartTgtManager._recompute_on_reconnect` (L789-828) | AU3
+E-022 | STM | `SmartTgtManager._startup_ltp_check` (L834-896) | AU3
+E-023 | BEM | `BreakevenManager.__init__` (L72-98) | AU3
+E-024 | BEM | `BreakevenManager.set_instrument_cache` (L100-102) | AU3
+E-025 | BEM | `BreakevenManager._tick_for` (L104-112) | AU3
+E-026 | BEM | `BreakevenManager.register_trade` (L116-157) | AU3
+E-027 | BEM | `BreakevenManager.unregister_trade` (L159-166) | AU3
+E-028 | BEM | `BreakevenManager.on_candle_close` (L168-180) | AU3
+E-029 | BEM | `BreakevenManager.tracked_ids` (L182-184) | AU3
+E-030 | BEM | `BreakevenManager._process_trade` (L188-242) | AU3
+E-031 | BEM | `BreakevenManager._compute_partial_lock_sl` (L244-252) | AU3
+E-032 | BEM | `BreakevenManager._advance_sl` (L254-385) | AU3
+E-033 | BEM | `BreakevenManager._get_sl_broker_order_id` (L387-419) | AU3
+E-034 | SBM | `SlBreachMonitor.__init__` (L42-67) | AU3
+E-035 | SBM | `SlBreachMonitor.set_token_map` (L69-70) | AU3
+E-036 | SBM | `SlBreachMonitor._tick_for` (L72-80) | AU3
+E-037 | SBM | `SlBreachMonitor.on_tick` (L82-100) | AU3
+E-038 | SBM | `SlBreachMonitor._check_breaches` (L102-131) | AU3
+E-039 | SBM | `SlBreachMonitor._get_exposed_trades` (L133-159) | AU3
+E-040 | SBM | `SlBreachMonitor._fire_emergency_exit` (L161-248) | AU3
+E-041 | SBM | `SlBreachMonitor._update_trade_exit` (L250-288) | AU3
+E-042 | SBM | `SlBreachMonitor.fired_count` (L291-292) | AU3
+E-043 | SBM | `SlBreachMonitor.reset_fired` (L294-295) | AU3
+
+## F. FH rows (branches as the STUDY gives them) (2 lines)
+F | FH-05 | AU1, AU3 | study part cell: P1, P3
+F | FH-38 | AU1, AU3 | study part cell: P1 (cited, all of it; A3, B5); P3 (cited, CO:123-133: the SL that SmartTgtManager._modify_co_sl modifies; C9)
+
+## G. Areas, flows and statements (13 lines)
+G | STUDY 5.1 | AU3 | Construction, wiring and reachability
+G | STUDY 5.2 | AU3 | SmartTgtManager: state, recovery, registration, trailing, the CO stop modification, reconnect, asynchronous mo
+G | STUDY 5.3 | AU3 | BreakevenManager (dormant)
+G | STUDY 5.4 | AU3 | SlBreachMonitor (dormant)
+G | STUDY 5.5 | AU3 | Guards against pending, rejected, cancelled, partial or executing protection (D15, D16)
+G | STUDY 5.6 | AU3 | Tracking and restore (A3, P3 side)
+G | STUDY 5.7 | AU3 | Configuration keys read (H29)
+G | STUDY 5.8 | AU3 | Threads, locks, callbacks, restart, errors and precision (H30 to H32; C11)
+G | STUDY 5.9 | AU3 | Cited-only row FH-38
+G | STUDY 5.10 | AU3 | Inherited items, M1 records and the M2 pointer (P3 side)
+G | STUDY 5.11 | AU3 | UNKNOWNs and points for the AUDIT
+G | STUDY 5.12 | AU3 | Boundary pointers and scope questions
+G | P3-S001..P3-S118 (118) + P3-M01..P3-M05 (5) = 123 statements in A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md | AU3 reads every statement
+
+## H. STUDY section 19 (0 lines)

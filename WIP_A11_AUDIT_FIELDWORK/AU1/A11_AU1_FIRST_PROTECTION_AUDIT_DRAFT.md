@@ -7,7 +7,7 @@ algocore_system at 5537631 (5537631d1fcfc732617cc02c9da02064518fbf51), read-only
 Draft started: 13-Dec-2026 19:30 IST. This draft decides nothing for the project; points for Claude are in section 12.
 
 ## 1. Scope, method and intent-source search record
-STATUS: DONE (section 1.1 end-of-run clone checks added at the end of the run)
+STATUS: DONE (end-of-run clone checks recorded in 1.1)
 
 ### 1.1 Clone checks, inputs read, code read, searches run
 
@@ -15,7 +15,7 @@ Clone checks at start (13-Dec-2026 19:30 IST; START_LOG.md): (i) algocore_system
 5537631d1fcfc732617cc02c9da02064518fbf51, MATCH; (ii) algocore_system `git status --porcelain` empty, MATCH; (iii)
 legacy HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb, MATCH; (iv) legacy `git status --porcelain` empty, MATCH; (v)
 legacy read-only check (`find ... ! -type l -perm /222 -print -quit` printed nothing), MATCH. All 19 pinned input
-SHA-256 values and the two tool pins MATCH (START_LOG.md). Clone checks at the end: see the last paragraph of 1.1.
+SHA-256 values and the two tool pins MATCH (START_LOG.md). Clone checks at the end: last paragraph of 1.1 (all MATCH).
 
 Inputs read: briefs/BRIEF_AUDIT_COMMON.md and briefs/BRIEF_AU1.md (in full, in that order); the direction (SCOPE,
 AUDIT METHOD, MANDATORY STUDY COVERAGE A to G, FOCUSED AUDIT QUESTIONS 1 to 8, EVIDENCE AND OUTPUT REQUIREMENTS,
@@ -64,8 +64,12 @@ named files): the STUDY, EV-P1, the A10, A09 and A04 records, the Open Issues Re
 legacy technical records (grep for `place_exits`, `order_placer`, `protective`, `SL-only`, `hard kill`,
 `order_protocol_limit`, `first protection`, `exit legs`).
 
-Clone checks at the end: recorded at the end of the run in PROGRESS_LOG.md and START_LOG.md (see the final line of
-this paragraph once written).
+Clone checks at the end (13-Dec-2026 20:17 IST; START_LOG.md and PROGRESS_LOG.md): (i) algocore_system HEAD
+5537631d1fcfc732617cc02c9da02064518fbf51, MATCH; (ii) algocore_system `git --no-optional-locks status --short` empty,
+MATCH; (iii) legacy HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb, MATCH; (iv) legacy `git --no-optional-locks status
+--short` empty, MATCH; (v) legacy read-only check printed nothing, MATCH. Tool pins (backup_wip_audit.sh,
+scan_identifiers.py) MATCH. The first end status check was run as `git status --porcelain` without
+`--no-optional-locks`; both `.git/index` modification times predate this run's start, so no index was written.
 
 ### 1.2 Method as applied
 

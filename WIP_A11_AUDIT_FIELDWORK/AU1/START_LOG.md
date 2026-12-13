@@ -22,3 +22,10 @@
 13-Dec-2026 19:30 IST AU1 writer start: (iii) git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
 13-Dec-2026 19:30 IST AU1 writer start: (iv) git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short: MATCH (empty) (expected: nothing)
 13-Dec-2026 19:30 IST AU1 writer start: (v) find legacy clone ! -type l -perm /222 -print -quit: MATCH (no output) (expected: no output)
+13-Dec-2026 20:17 IST AU1 writer end: (i) git -C /home/user/algocore_system rev-parse HEAD = 5537631d1fcfc732617cc02c9da02064518fbf51 MATCH (expected 5537631d1fcfc732617cc02c9da02064518fbf51)
+13-Dec-2026 20:17 IST AU1 writer end: (ii) git --no-optional-locks -C /home/user/algocore_system status --short: MATCH (empty) (expected: nothing); also git status --porcelain: empty
+13-Dec-2026 20:17 IST AU1 writer end: (iii) git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
+13-Dec-2026 20:17 IST AU1 writer end: (iv) git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short: MATCH (empty) (expected: nothing); also git status --porcelain: empty
+13-Dec-2026 20:17 IST AU1 writer end: (v) find legacy clone ! -type l -perm /222 -print -quit: MATCH (no output) (expected: no output)
+13-Dec-2026 20:17 IST AU1 writer end: note: the first end-of-run status check was run as git status --porcelain without --no-optional-locks; both .git/index modification times (algocore_system 11:05 UTC, legacy 12:08 UTC, 13-Dec-2026) predate this run's start, so no index was written
+13-Dec-2026 20:17 IST AU1 writer end: tool pins: tools/backup_wip_audit.sh SHA-256 7bc3c0fa06ddd59f6fb875073ee8affd785ee4373c9aa695b85ec0f3569db024 MATCH; tools/scan_identifiers.py SHA-256 085afe6c92da93b1550bc838c9ad7c305455ea7fdf29849bfceb1c7413867667 MATCH

@@ -594,6 +594,101 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed.
 
+##### RQ-10 — The exit retry's SL-exists branch discards retry_tgt_for_trade's result (ISSUE)
+- Area and flow: A11, exit retry (STUDY 4.3, 4.7): OP._retry_limit_triple_exits (FH-24), H-3 branch, calling
+  OP.retry_tgt_for_trade (FH-18).
+- Issue category: failure handling; consistency across components (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: "place only the genuinely-missing TGT via retry_tgt_for_trade, which re-guards
+  status/SL/idempotency and no-ops if a TGT already exists" (OP L3532-3535, AU2-IS-015); the TGT retry exists because a
+  TGT left unplaced "was then never re-attempted" (TRM L6-11, AU2-IS-001; docs/SYSTEM_MAP.md L1860-1880 "closes the 'TGT
+  fails forever' gap", AU2-IS-043); retry_tgt_for_trade documents "failed" and "skipped_unplaceable" as "keep retrying"
+  (OP L2669-2676, AU2-IS-017). HISTORICAL.
+- Actual code path: OP L3536-3542: when get_sl_order_for_trade returns a row, INFO
+  "order_placer.exit_retry_sl_exists_place_tgt_only", `self.retry_tgt_for_trade(trade_id)` with the result unused, and
+  return. This branch sets no needs_tgt_retry flag (its only writers are OP L2620 in P1's SL-only path and ORC L4461,
+  pointer) and does not re-queue the entry, which was deleted at L3485.
+- Actual behaviour and effective value: FACT: on "placed" the TGT is placed and registered (as intended); on "failed" or
+  "skipped_unplaceable" the TGT is not retried by any path unless another writer had already flagged the trade, and the
+  position stays SL-only to its SL or the EOD square-off; the only trace is LIM's warning and this INFO line. Occurrence
+  UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S101, P2-S102, P2-S208 point 11. P1's SL-only path flags the trade for the manager (OP
+  L2614-2628); this branch, which reaches the same state, does not.
+- Result and classification: ISSUE (failure handling; consistency with P1's SL-only path and TRM's purpose). FACT;
+  HISTORICAL. KNOWN DEFECT: not considered: (a) fails (no mechanism handles a non-"placed" result on this branch).
+- Severity or impact: not minor: a protective TGT order is not placed for the rest of the session. The case needs a
+  TGT-only failure on this branch.
+- Owner: A11 (OP's exit retry, A10's file).
+- Cross-reference: A-046; RQ-24 (two callers); RQ-06 (an escape from the same call); RQ-39.
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-11 — An SL-only result on the exit retry fails the persist, cancels the live SL and fires the hard kill (ISSUE)
+- Area and flow: A11, exit retry (STUDY 4.3, 4.6): OP._retry_limit_triple_exits success path and persist branch
+  (FH-24), with LIM.ExitLegsResult (FH-11, P2 side), OM.insert_orders_atomic (A10's, contract), the cancel at OP L3698
+  (FH-17) and the hard-kill helper (FH-26).
+- Issue category: intended against actual; consistency across components; failure handling (examined: intended against
+  actual; logic; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "if the SL is placed but the TGT is rejected ... It returns a partial result with
+  ``tgt_placed=False`` ... The caller keeps the SL and must NOT treat this as POSITION_UNPROTECTED (raising used to make
+  the caller HARD_KILL the whole book — the 19-Jun incident)" (LIM L80-86, AU2-IS-031); P1's caller: "persist the SL
+  only and DO NOT escalate ... A missing TGT is an opportunity cost, not a protection breach" (OP L2955-2961,
+  AU2-IS-065); the failure ladder: SL-only "and do NOT kill" (exit_rejection_hard_kill_forensics_22jul2026.md L134-137,
+  AU2-IS-046). HISTORICAL.
+- Actual code path: the exit retry has no tgt_placed test (OP L3650-3777; the only test in OP is P1's at L2962). LIM
+  returns the SL-only result on a TGT BrokerError, an empty TGT id or an unplaceable TGT (LIM L433-446, L452-502). OP
+  L3677-3687 builds the TGT spec with broker id None and price None; insert_orders_atomic evaluates `spec.price if
+  spec.price > 0 else None` (OM L387), which raises TypeError for None (INTERPRETATION, language semantics), so the
+  transaction rolls back; OP L3692-3703 logs CRITICAL "order_placer.exit_retry_persist_failed", cancels [the live SL's
+  id, None] (L3698-3701) and calls the hard-kill helper (L3702). No emergency exit runs on this branch.
+- Actual behaviour and effective value: FACT (with the TypeError step INTERPRETATION): a position that had a live SL and
+  only lacked a TGT ends with no order rows, its SL cancelled at the broker (if the cancel succeeds) and HARD_KILL
+  persisted and published, which halts the trading day and leaves the position to A13's flatten (pointer). Occurrence
+  UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S112 to P2-S115, P2-S208 point 12. FIX-190 Bug C's mechanism lives in LIM and in P1's
+  caller; the exit retry, which calls the same place_exits, omits it.
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) fails (the exit retry
+  has no mechanism for an SL-only result; the persist-failure handler is a mechanism for a different case, an omission
+  as EV-P2's check records); not given.
+- Severity or impact: not minor: a live protective SL is cancelled and the day is halted. Not latent: an SL-only result
+  follows from ordinary broker answers (a TGT reject or a band-unplaceable TGT), which the forensics document calls "the
+  single most common single-position failure" (L134-137) for the first placement; on this path it also needs the SL
+  retry to succeed after an LTP reject.
+- Owner: A11 (OP's exit retry, A10's file); A10 (OM's insert, contract); A13 (the kill switch, consequence).
+- Cross-reference: A-047; RQ-23 (the None id in the cancel); RQ-29 (the non-BrokerError TGT-leg case); RQ-38; FH-11;
+  P2-S206 (e).
+- Depends on: none.
+- Rama: not needed for the classification (the sources agree).
+
+##### RQ-12 — The soft_kill texts against the hard kill in the code (ISSUE (minor), with a MATCH part)
+- Area and flow: A11, exit retry (STUDY 4.3): the docstring of OP._retry_limit_triple_exits (FH-24) and the A10 text at
+  OP L1802-1804; the escalation the code performs (FH-24, FH-26).
+- Issue category: intended against actual; stale intent source (examined: intended against actual; flow and state;
+  failure handling; consistency across components).
+- Intended behaviour and source: "Exit placement uses the retry mechanism from FIX-012: retry up to 4 times with backoff;
+  on final failure, trigger soft_kill (not hard_kill) to allow manual intervention while preventing new trades." (OP
+  L1802-1804, AU2-IS-013); "After MAX_RETRIES: triggers soft_kill and logs CRITICAL." (OP L3496-3497, AU2-IS-014); the
+  later-dated OP-NS5 rationale (updated 22-Jul-2026, "Rama, Decision 7"): the hard kill "is RETAINED ... as an ANOMALY
+  CIRCUIT-BREAKER that halts the trading day" after the emergency flatten (OP L141-160, AU2-IS-012; forensics document
+  L49-56, AU2-IS-046). HISTORICAL.
+- Actual code path: MAX_RETRIES = 3 (OP L469); an LTP reject re-queues for the next tick until retry_count reaches 3 (OP
+  L3590-3606); exhaustion and any non-LTP error run _emergency_market_exit and then the hard-kill helper (OP L3607-3648);
+  no soft_kill call exists in P2's code (git grep of OP, TRM, LIM, FEE: "soft_kill" only in comments at OP L1324, L1803,
+  L3497).
+- Actual behaviour and effective value: FACT: three tick-driven attempts with no backoff, then the emergency exit and
+  HARD_KILL; the TGT-retry give-up fires no kill (TRM L355-371).
+- Evidence and reasoning: lead P2-S104 to P2-S108, P2-S208 point 13. The behaviour is what the later-dated OP-NS5 and
+  Decision 7 state (MATCH with a recorded conflict); the two soft_kill texts are stale. The FIX-061 text at L3497 is in
+  A11's audited function; the FIX-028 text at L1802-1804 is A10's (A10 AL-09).
+- Result and classification: ISSUE (minor) for the stale texts, with a MATCH part (the escalation, MATCH with a recorded
+  conflict). FACT; HISTORICAL. KNOWN DEFECT: not considered: (a) fails (no mechanism; wording).
+- Severity or impact: minor, basis: the code's escalation is as the later source states; the texts change no protective
+  order, exit, close, stored status or capital figure, and no alert or detection reads them.
+- Owner: A11 (the FIX-061 docstring in FH-24 and the behaviour); A10 (the FIX-028 text, AL-09).
+- Cross-reference: A-048; L1-096 (A10 AL-09; OIR A10-40 cited only); RQ-37 (the escalation, MATCH); RQ-38.
+- Depends on: none.
+- Rama: not needed (OP-NS5 records Rama's Decision 7 of 22-Jul-2026); A10-40's treatment stays OPEN in A10.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

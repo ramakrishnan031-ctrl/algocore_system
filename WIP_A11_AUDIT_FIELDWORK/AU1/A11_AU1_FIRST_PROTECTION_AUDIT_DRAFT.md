@@ -701,7 +701,7 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
   status predicate; returns `cur.rowcount > 0`) → INFO "order_placer.tgt_retry_flagged" (OP L2621-2624) whatever the
   return; WARNING on an exception (OP L2625-2629) → scheduler query core/state_store.py L1687-1699 (`needs_tgt_retry =
   1 AND status IN ('OPEN', 'PARTIAL')`; TGTRetryManager is P2's). Earlier on the same route: `record_entry_fill` (OM
-  L393-432, sets status OPEN) failed and was logged and swallowed (OP L2138-2150; L1864-1876; L2052-2066).
+  L393-432, sets status OPEN) failed and was logged and swallowed (OP L2138-2150; L1866-1878; L2056-2068).
 - **Issue category:** Flow and state (a flag whose effect is not checked); Failure handling; Weakness. Examined also:
   consistency across components (writing through a private attribute of OrderManager).
 - **Intended behaviour and source:** AU1-IS-013 (OP L2614-2618: "Flag it for TGTRetryManager to re-attempt the TGT on a

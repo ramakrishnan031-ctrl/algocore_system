@@ -1187,7 +1187,7 @@ STATUS: DONE (31 records, RQ-01 to RQ-31: 31 ISSUE, 0 UNKNOWN / NOT ESTABLISHED)
   pointer).
 - Cross-reference: A-063; FH-21; FH-22; FH-24 (is_gtt branch, pointer); FH-37 (P7, pointer); RQ-40.
 - Depends on: P7-S130 (OPEN FOR RAMA), for which topic examines the DELIVERY trade queued at a stop.
-- Rama: draft question D-05 (section 8, not asked): was the exit-retry queue meant to survive a restart?
+- Rama: Rama's intent would be needed on whether the exit-retry queue should survive a restart (section 8, D-05).
 
 ##### RQ-28 — resolve() runs outside a try after the broker placement on both retry paths, and the exit retry's no-resolver branch neither cancels nor kills (ISSUE, latent)
 - Area and flow: A11, TGT-only re-placement (STUDY 4.2; FH-18; FH-17 call L2753) and exit retry (STUDY 4.3; FH-24):
@@ -1383,7 +1383,47 @@ main.py call sites; A05 feed and cache).
 | A15 | the TGT retry's health snapshot as an endpoint input; reports that read the stored exit reason and the orders rows' prices; effect telemetry counters (TRM L312, OP L3873) | RQ-21, RQ-26, RQ-36 | pointer |
 
 ## 6. Totals
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### 6.1 Records by result (49 records, RQ-01 to RQ-49)
+| Result | Count | Records |
+|---|---|---|
+| ISSUE (including "ISSUE with MATCH parts") | 31 | RQ-01 to RQ-31; with MATCH parts: RQ-05, RQ-06, RQ-12, RQ-26, RQ-30 |
+| UNKNOWN / NOT ESTABLISHED | 0 | none (runtime gaps are recorded inside the records and in section 7) |
+| MATCH (including "MATCH with a recorded conflict") | 18 | RQ-32 to RQ-49; a recorded conflict as a MATCH part inside an ISSUE record: RQ-12 (OP-NS5 and Decision 7 replace the soft_kill texts) |
+
+### 6.2 KNOWN DEFECT (provisional) and the conditions
+- Given: RQ-07 (all four conditions hold; this differs from EV-P2's check, which left (c) not established: section
+  12, point 3).
+- Contested, no classification given: RQ-06 (on (d)); RQ-26 (on (d)).
+- Considered and not given: RQ-01 ((d) fails); RQ-02 ((a) fails for the calendar case); RQ-03 ((c) not established);
+  RQ-05 ((b) fails); RQ-08 ((b) fails); RQ-11 ((a) fails); RQ-14 ((b) fails); RQ-15 ((c) not established, (d) fails);
+  RQ-16 ((c) not established, (d) fails); RQ-17 ((b) fails in part, (c) not established); RQ-19 ((a) fails); RQ-20
+  ((b) fails, (c) not established); RQ-21 ((d) fails); RQ-23 ((b) fails); RQ-24 ((b) fails); RQ-28 ((c) fails); RQ-29
+  ((c) not established, (d) fails); RQ-31 ((a) not established).
+- Not considered, (a) fails (no mechanism): RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30.
+
+### 6.3 Severity words used
+- latent: RQ-02, RQ-05, RQ-18, RQ-19, RQ-25, RQ-27, RQ-28, RQ-29 (each names the non-committed input, value, wiring or
+  server answer it needs).
+- minor: RQ-12, RQ-30 (no protective order, exit, close, stored status or capital figure changes, and no alert,
+  detection, recovery or audit-trail effect).
+- no severity word: RQ-15 (no effect shown at the committed code).
+- not minor: every other ISSUE record (RQ-01, RQ-03, RQ-04, RQ-06 to RQ-11, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20 to
+  RQ-24, RQ-26, RQ-31); RQ-01 and RQ-11 are stated "not latent".
+
+### 6.4 Slice lines dispositioned (equal to the slice counts)
+| Kind | Slice count | Dispositioned | Where |
+|---|---|---|---|
+| A (points for the AUDIT) | 29 | 29 | section 2.1 (A-036 to A-064) |
+| B (inherited items, primary) | 16 | 16 | section 2.3 (plus 7 added-side items, not slice lines) |
+| C | 0 | 0 | none allocated |
+| D | 0 | 0 | none allocated (the part-level H34 list is in section 2.2) |
+| E (functions) | 15 | 15 | section 2.4 (E-063 to E-077) |
+| F (FH rows) | 18 | 18 | section 2.5 (FH-11, FH-12, FH-14, FH-17 to FH-29, FH-35, FH-36 cited only) |
+| G (STUDY coverage) | 14 | 14 | section 2.6 (4.1 to 4.13 and the statements line) |
+| H (section 19 line) | 1 | 1 | section 2.6 and section 10 |
+| Total | 93 | 93 | |
 
 ## 7. Could not establish
 STATUS: IN PROGRESS

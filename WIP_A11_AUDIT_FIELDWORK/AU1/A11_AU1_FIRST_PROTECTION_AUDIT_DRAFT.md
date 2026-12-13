@@ -1196,7 +1196,13 @@ Quotes are exact except for "…" (omitted words). Abbreviations as in 1.1. The 
 | AU1-IS-055 | OP L392-405 (leg taxonomy, BL-7a) | "The `leg` field on _FillEntry routes OrderFilled events to the correct handler inside _on_order_filled: ENTRY → _handle_entry_fill (commit capital, open position) / SL/TGT/EOD → _handle_exit_fill (release capital, close position)" | FP-38 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
-STATUS: IN PROGRESS
+STATUS: DONE
+
+| Record | Depends on | What depends on it |
+|---|---|---|
+| FP-02 | P7-S132 (OPEN FOR RAMA) | Whether an entry fill can be handled while the shutdown event is set and the rate limiter waits (KNOWN DEFECT condition (c), not established), and which topic follows that route. The A11-side facts (LIM catches only BrokerError; RateLimitAbortedError is not a BrokerError, core/exceptions.py L285; OP's generic route then runs the emergency exit and the hard kill with the SL unrecorded) do not depend on it. |
+
+P7-S129 and P7-S130: no AU1 record depends on them. All other records: "Depends on: none".
 
 ## 11. Records observations (not counted)
 STATUS: IN PROGRESS

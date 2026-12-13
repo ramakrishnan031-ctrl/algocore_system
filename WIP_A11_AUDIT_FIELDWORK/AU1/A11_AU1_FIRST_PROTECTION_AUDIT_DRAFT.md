@@ -1091,7 +1091,27 @@ R-52 (A10 AX-04), R-53 (A10 AX-07); A11-side facts in 2.3, disposition in AU3 (R
   GTT result and the FH-08 DELIVERY branch are AU5's (not audited here).
 
 ## 7. Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Static reading of the legacy clone at 970aabf cannot decide the points below. Each stays UNKNOWN / NOT ESTABLISHED; no
+runtime source, production configuration, log, database or broker was read or contacted (D-07, D-54; BRIEF_AUDIT_COMMON
+section 7).
+
+| # | What could not be established | Why static evidence cannot decide it | Record(s) |
+|---|---|---|---|
+| CE-01 | Whether any route occurred in production: route (c) with a positive filled quantity, a double delivery on route (a), a non-BrokerError after an accepted SL, a 0.0 fill reaching P1, a process stop leaving accepted orders unrecorded, R-15's low-trigger case, the R:R fallback (P1-S158 (1), (2), (4), (5), (9), (10), (11)) | The code shows only that each route is reachable; occurrence needs runtime logs or stored rows, which are out of scope | FP-22, FP-01, FP-02, FP-14, FP-15, FP-05; 2.2 |
+| CE-02 | Production values of the keys P1 reads (`sl_limit_offset_pct`, `smart_tgt.enabled`, `trigger_pct`, `step_pct`) (P1-S158 (8)) | Only the committed file values are FACT (config/system_config.yaml); any local overlay is excluded from reading (BRIEF_AUDIT_COMMON section 7) | FP-25, FP-10, FP-35 |
+| CE-03 | Whether the DEBUG record of a failed band fetch is emitted, and so whether any record exists | The effective logger level is set at runtime; the committed code logs at DEBUG (LIM L263-268) | FP-08 |
+| CE-04 | The prices the adapter actually submitted after its tick snap, and what the broker did with each returned id (P1-S158 (7), (13), (14)) | The snap is inside the adapter (A04's, broker/zerodha_adapter.py L564-569) and its result is not written back to the rows; broker-side state needs the broker | FP-04 |
+| CE-05 | Whether a non-BrokerError can follow an accepted SL under the documented set-up (KNOWN DEFECT condition (c)) | It rests on the form of a server answer (a 0.0 average price published by the monitor, A04's; A10 AL-08) or on an adapter-internal failure, neither established statically | FP-01, FP-14, FP-15 |
+| CE-06 | Whether an entry fill can be handled while the shutdown event is set and the limiter waits | The documented shutdown sequence is P7-S132, OPEN FOR RAMA | FP-02 |
+| CE-07 | Whether `track` can fail on P1's routes under the documented set-up | `track` raises only on a duplicate order id (order_monitor L281-293); whether the broker or a replay can present a duplicate id is not established | FP-06, FP-29 |
+| CE-08 | Whether a database persist or record failure arises at the points P1 handles | The handlers exist; the conditions for a SQLite failure at those points are runtime facts | FP-03 (route (ii)), FP-12 |
+| CE-09 | What protects an entry that fills after a restart | P1's code places nothing for it (OP L2098-2100 return on no fill-map entry); a protection by the reconciler's adoption is A12's code and P7's to establish | FP-16 |
+| CE-10 | Whether any process outside the code watched the CRITICAL-only routes (P1-S158 (6)) | Operations outside the repository are not visible in the code | FP-03, FP-06 |
+| CE-11 | The duration of the synchronous protective work on the publisher's thread (P1-S158 (3)) | Duration is a runtime measure (core/events.py L300-340 shows only that it is synchronous) | FP-21 |
+| CE-12 | The runtime truth of the legacy claims about the verdict column (P1-S158 (12)) | The claims are HISTORICAL texts (docs/SYSTEM_MAP.md L1407; the incident note L184-185, L196-198) | FP-04 |
+| CE-13 | Rama's intent for: a raise after an accepted SL; what the verdict was meant to prove; a tracking failure and a kill without an emergency exit; post-restart entry protection; a missing CO target (OP-LM3's CO reading is contested, two readings) | No source decides these; the sources found conflict or are silent (section 8, NOT asked) | FP-01, FP-04, FP-06, FP-07, FP-16, FP-19 |
 
 ## 8. Draft questions about intent for Rama (NOT asked)
 STATUS: IN PROGRESS

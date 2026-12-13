@@ -260,7 +260,7 @@ STATUS: DONE (13-Dec-2026 21:32 IST)
 - **Owner:** A11 (the receiving side; files A10's); A04 (the monitor's rehydration, fact relied on); A10 (FH-37, cited
   only); A12 (the reconciler, cited); AU7 consolidates restart (Q7).
 - **Cross-reference:** FP-16 (UNKNOWN stands); FP-22; Q1 (a), (d); Q7; STUDY 3.1, 3.8.
-- **Depends on:** none.
+- **Depends on:** none. (The same lookup, OP L1775-1780, is the subject of P7-S132 P7-SQ1 for exits that A12 places, where the comment's "another component" is accurate; FP-41 concerns OP's own ENTRY row after a restart, a different case, and does not depend on that question, which stays OPEN FOR RAMA and is not answered here.)
 - **Rama:** covered by the draft's Q-04 (what was meant to protect a post-restart entry fill); no new question.
 
 Missed items without a new record (each placed in an existing record's correction): the DUPLICATE_SL/DUPLICATE_TGT

@@ -348,7 +348,45 @@ the exclusions was opened. Project records were read in /home/user/algocore_syst
 | SYS L151-155 | Not cited; its comment is stale against its value (AU2C-IS-012) and should be named among the stale sources of draft 1.3 | RQ-25, RQ-16 |
 
 ## Section E — Inherited and added-side items check
-STATUS: IN PROGRESS
+STATUS: DONE (16 inherited items, all CONFIRMED; 7 added-side items, all CONFIRMED)
+
+Inherited items: the topic, ID, owner, classification, status and treatment quoted in draft section 2.3 were compared
+with the EV-HO blocks (ledger Revision 3) by tools/check_inherited.py (read-only; 44 of 44 fields of the 11 L1/L2 items
+verbatim after whitespace and back-tick normalisation, the ledger's own "…" kept) and by reading, for the M1/M2 lines,
+the EV-HO entries and the original AUDIT tables in /home/user/algocore_system at 5537631. Added-side items: the manifest
+(inputs/A11_AUDIT_ALLOCATION_MANIFEST_REV2_2026-12-13.txt L223, L257, L296, L309, L311, L359, L370) lists exactly seven
+lines with "also: AU2"; each is marked "disposition in AU<k>" with the right primary part.
+
+### E.1 Inherited items (slice B; fields unchanged)
+| Item | Fields check | A11-side facts and records | Verdict |
+|---|---|---|---|
+| B-001 L1-001 A01 C11 | Owner, classification, status, treatment verbatim (EV-HO L206-211; A01 AUDIT L834) | TRM L282-290 own constants and inclusive helper; no calendar test (MW L93-106 not called); RQ-02, RQ-01 | CONFIRMED |
+| B-006 L1-006 A01 B-36 | Verbatim (EV-HO L271) | No P2 caller of the MarketWindows class; TRM L41 imports module functions and constants; RQ-43 | CONFIRMED |
+| B-020 L1-020 A03 P-05 | Verbatim (EV-HO L459; A03 AUDIT L1642) | TRM's three flag writes (SS L1658-1685, WHERE trade_id only); RQ-04 | CONFIRMED |
+| B-090 L1-090 A09 GA-02 | Verbatim including the ledger's "…" (EV-HO L1399; A09 AUDIT L3395) | Candidate read OPEN/PARTIAL only (SS L1694-1696); OP L3817-3829 moves updated_at; A09's UNKNOWN unchanged; RQ-04, RQ-14 | CONFIRMED |
+| B-096 L1-096 A10 AL-09 | Verbatim (EV-HO L1483; A10 AUDIT L1796) | No `soft_kill(` call in OP, TRM, LIM or FEE (grep); three LTP retries then emergency exit and hard kill (OP L3607-3648); TGT-retry give-up fires no kill (TRM L355-371); RQ-12, RQ-38; OIR A10-40 cited only | CONFIRMED |
+| B-100 L1-100 A10 AX-09 | Verbatim (EV-HO L1541) | Map under lock (OP L3386-3395, L3449-3489); unlocked flag (OP L3398-3409); RQ-45, RQ-08 | CONFIRMED |
+| B-101 L2-01 A05 IN-07 | Verbatim (EV-HO L1558; A05 AUDIT L1910) | OP L3401-3402, L3449-3453; IC L223-236; RQ-07 (whose KNOWN DEFECT this check finds not supported; the inherited fields are not affected) | CONFIRMED |
+| B-102 L2-02 A04 PR-10 | Verbatim (EV-HO L1571; A04 AUDIT L4483) | OP L3886-3896 with PH L27-45; RQ-16 | CONFIRMED |
+| B-103 L2-03 A04 PR-11 | Verbatim (EV-HO L1584; A04 AUDIT L4497) | PH L36-45, L62-63; ZA L1277; RQ-17 | CONFIRMED |
+| B-108 L2-08 A05 LF-13 | Verbatim (EV-HO L1649; A05 AUDIT L605) | OP L3398-3409; LF L211-232; RQ-08 | CONFIRMED |
+| B-109 L2-09 A05 LF-17 | Verbatim (EV-HO L1662; A05 AUDIT L661) | OP L3404 subscribe; main.py L3080, L3088 wiring; RQ-44 | CONFIRMED |
+| B-118 R-09 A04 OA-16 | Header, classification, status and owner text as EV-HO L1781-1785; A04 AUDIT L2283, AFR L780; "AU3 and AU4 add their sides later" matches the manifest's "also: AU3,AU4" (AU2_ALLOCATION.txt L46) | OP L3901-3937, ZA L531-534; RQ-20; OIR A04-17 cited only | CONFIRMED |
+| B-130 R-21 A02 K-59 | As EV-HO L1931-1935; A02 AUDIT L2326 | SYS L486-490; CL TgtRetryConfig; RQ-32 | CONFIRMED |
+| B-137 R-28 A03 P-36 | As EV-HO L2008-2012; A03 AUDIT L1792 | SS L1687-1729, L1750-1770; RQ-34, RQ-09, RQ-15; OIR A03-33, A03-34 cited only | CONFIRMED |
+| B-138 R-29 A03 P-37 | As EV-HO L2019-2023; A03 AUDIT L1793 | SS L1658-1685; RQ-35, RQ-04 | CONFIRMED |
+| B-165 M2 A04 OA-07 | Pointer form as EV-HO L2345-2350 (A04 AUDIT L2157) | LIM L589-599; core/exceptions.py L243, L261; OP L3938-3947; RQ-06, RQ-11, RQ-22, RQ-29 | CONFIRMED |
+
+### E.2 Added-side items ("also: AU2"; not slice lines)
+| Item | Original fields (draft short form against EV-HO) | AU2's A11-side facts (checked at 970aabf) | Disposition marker | Verdict |
+|---|---|---|---|---|
+| L1-011 A02 K-07 | "ISSUE; FACT; AGREED in part; OPEN QUESTION in part" as EV-HO L343-344 | main.py L3084 passes `app_config.system.capital.emergency_exit_buffer_pct`; OP L593 (constructor default), L624 (stored), L3905 (used); no constant bypass in P2's code; RQ-41 | "disposition in AU4" (manifest L223: AU4) | CONFIRMED |
+| L1-045 A04 CS-10 | "ISSUE; FACT; INTERPRETATION; AGREED" as EV-HO L800-801 | OP L4026-4034 `_tick_for` (IC tick_size, DEFAULT_TICK fallback on None, non-positive or raise); PM L149-152 (SELL rounded down, BUY rounded up, i.e. away from the LTP); RQ-41, RQ-26 | "disposition in AU4" (manifest L257: AU4) | CONFIRMED |
+| L1-084 A09 PD-05 | "ISSUE (minor, latent); OPEN QUESTION" as EV-HO L1319-1320 | OP L3903-3910 (no test of a 0.0 result; the helper call is outside any try of the method, its raise reaching the caller's except-path call, RQ-18); RQ-19, RQ-18 | "disposition in AU5" (manifest L296: AU5) | CONFIRMED |
+| L1-097 A10 AL-15 | "MATCH" as EV-HO L1500-1501 | TRM L273-278 skips under SOFT_KILL or HARD_KILL (KS L519-520); exit retry and emergency exit do not call `is_active` (OP L1050, L1335 only); RQ-01, RQ-13 | "disposition in AU1" (manifest L309: AU1) | CONFIRMED |
+| L1-099 A10 AL-20 | "MATCH" as EV-HO L1529-1530 | LIM L559-577 (`res.placeable` read L564, clamped price L576); OP L2741-2748 (`result.unplaceable`, `result.tgt_price` as the placed price); FH-36 cited only; RQ-05, RQ-26 | "disposition in AU1" (manifest L311: AU1) | CONFIRMED |
+| R-38 A04 RD-34 | "MATCH" as EV-HO L2118 | OP L4036-4064: `get_quote_raw([f"NSE:{symbol}"])`, positive `last_price` kept (L4057-4058), any error gives None; RQ-41 | "disposition in AU6" (manifest L359: AU6) | CONFIRMED |
+| R-49 A09 PD-19 | "MATCH" as EV-HO L2248 | OP L2715 (positivity tests on the inputs OP L2714 and on the result OP L2723, tgt_initial fallback OP L2724) and OP L3565 (no test; P2-M04); call site and use only; RQ-05, RQ-29 | "disposition in AU5" (manifest L370: AU5, also AU1, AU2) | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12; recomputed totals
 STATUS: IN PROGRESS

@@ -1877,7 +1877,93 @@ I.5 Counts: CONFIRMED 27 (BC-01, BC-02, 8 P7 KNOWN DEFECT statements, 4 part KNO
 changed statements beyond those counted above); CORRECTED 0; MISSED 0.
 
 ## J. The assembler's notes, deviations and limitations
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 13:10 IST)
+
+Sources: ASSEMBLY/A11_ASSEMBLY_LOG.md section 3 (N-01 to N-29, L263-L376) and section 6 (D-1 to D-3, L460-L473);
+ASSEMBLY/PROGRESS_LOG.md (22 lines, 01:18 to 02:44 IST, 12-Dec-2026); the evidence files, inputs and the index. I resolve
+no note. "Held" = no governing input resolves it; it stays for Claude's final check.
+
+J.1 The notes (fact verified | handling against BRIEF_ASSEMBLY | governing input or held):
+- N-01, N-10, N-14, N-17 (placement of adopted MISSED items). tools/j_place.py: every M item sits at the end of the
+  section the note names (for example P1-M01 EV-P1 L101 end of 1.1; P3-M02 L1303 end of 8.5; P5-M04 L1272 end of 8;
+  P7-M01/M02 L1241/L1283 end of 10.1). Rule 2 ("where its check places it") cannot be met where the check names no
+  section; placement by subject is reasonable. Held (form only). Gap: P4-M01, P4-M02, P4-M03 (EV-P4 L706 end of 4.2,
+  L438 end of 2.4, L672 end of 4.1) are placed the same way, but no note records their placement, and STUDY 1.5 (L45)
+  lists every part's M items except P4's (P4 CHECK section B, L215-217, names no section). Finding AC-12 (MISSED).
+- N-02, N-08 (P1-M01 L235-244 vs R2 L236-244; P4-M01 MON L1252-1262 vs R4 L1250-1262). Facts right (baseline: section
+  I.4). Handling: the check's lines in the text, the record's in the Resolution line; rule 3 and the precedence rule
+  give the record's lines; N-04, N-11, N-15 treat the same case the other way. P4-M02 (KS L1602-1603 vs L1600-1603,
+  EV-P4 L441-449) is the same case and has no note. Governing input: R2 section 4 M01 and R4 section 3 give the lines;
+  finding AC-01.
+- N-03 (P3-M02 and P3-S032). Fact right: R4 section 2 says "merged at assembly"; both carried; P3-S032's Resolution
+  line (EV-P3 L391 block) and P3-M02 (L1303) point to each other. Rule 2 (nothing merged) followed. Held (whether
+  "merged" means one entry).
+- N-04 (P2-S044, P3-S034 record lines used). Fact right. Handling followed precedence, but P2-S044 has no E4 marker or
+  Resolution line (finding AC-03). Governing input: R2 section 6 and R4 section 2 give the lines.
+- N-05 (P2-S139 two "for example"). Fact right (EV-P2 L1003). Applied literally as rule 5 says. Held (wording only).
+- N-06, N-16 (record notes in Check and Resolution lines: P1-S024, P1-S143, P6-S048, P6-S087). Fact right. Followed
+  rule 3. Resolved by R2 section 2 and R6 section 2 (notes added as given); no further action needed unless Claude
+  wants the detail in the text.
+- N-07 (P4-S192). Fact right: P4-S192 (EV-P4 L1972) rests on Revision 2's "P4 (cited)"; ledger Revision 3 L24 (revision
+  note (2)) and L885 mark FH-04 "P4 (studied: exit legs, D-52 D1)"; R4 section 3 says only that FH-04 was checked as
+  study statements. Carried unchanged (rule 6/7). Held: P4-S192's premise is out of date under Revision 3.
+- N-09 (P5-S119 (l)). Fact right: EV-P5 L1999 lists scripts/backfill_closure_source_w8.py under "A19 (scripts)";
+  P5-S091 (corrected, R6 section 4 H5-4) says A12's; the index L309 gives it to A12 (read). Carried as drafted (rule 7).
+  Held (the R6 correction reaches P5-S091 only).
+- N-11, N-15 (P5-S039, P5-S121 ORC L3339-3342; P6-S102 main.py L2187-2192). Facts right; main.py L2191-2192 are blank
+  at the baseline (read). Record lines used, as precedence gives. Resolved by R6 section 2 and section 4 (H5-3).
+- N-12 (P5 precision notes on L1-016, L1-034, L1-088, R-19, R-10). Fact right (EV-HO dispositions; ledger row C130;
+  STUDY L670). Resolved by R6 section 2 ("Section C" accepted).
+- N-13 (P6-S142). Fact right: EV-P6 L1698 keeps [OPEN QUESTION] and "Which topic holds them?" after the one H5-1
+  replacement. R6 H5-1 says SQ-1 is "answered by the approved index, not a scope question"; the addendum P-6 changes
+  the label of the same question to FACT in P7-S131 only (addendum L13-L21). The assembler also inserted an index
+  clause the record does not give (finding AC-04). Held: label and closing question of P6-S142 against H5-1 and P-6.
+- N-18 (R8 section 2 summary ranges for P7-S055 rows 1, 4, 8 and P7-S094). Fact right; the check's ranges used because
+  the record gives them only in a summary. Consistent with STUDY 1.5 (L48). Held (form only).
+- N-19 (P-4). Fact right: no "P7-S054 row 9" in the P7 draft or EV-P7 (section C, C192). Resolved by R8 section 5 (P-4
+  needs no text change in the draft).
+- N-20 (P-8). Fact right: P7-S119 to P7-S128 equal the addendum Revision 1 texts exactly and carry their references
+  (section D). The acceptance by ChatGPT (addendum L5-L8) is not among the inputs. Held: if P-8 is not accepted, the
+  addendum's own fallback applies (Claude restores the statements to 19.1).
+- N-21 (P7-S133). Fact right: the final text (EV-P7 L2072) keeps the writer's point 1, "(d) was judged not established
+  ... the judgement on (d) is for the AUDIT", and the Resolution line gives "(d) fails (precision P-2; P7-S095 row 7)".
+  Read alone, the final text contradicts P-2 and P7-S095 row 7; read with its Resolution line, the outcome is stated
+  and the text is the writer's open point as recorded. No record changes the open-point text (R8 section 4, D1
+  CONFIRMED). Held for Claude.
+- N-22 (OPEN FOR RAMA). Fact right: none in the final texts of P7-S119 to S128 and S131; it remains in P7-S129, S130,
+  S132 (19.1). Resolved by addendum P-6 and P-8.
+- N-23 ("approved"). Fact right (section H.1). Followed BRIEF_ASSEMBLY section 8/11. Nothing to resolve.
+- N-24, N-25, N-26, N-27 (STUDY 17, 18, 1.8 and the summaries). Facts right (section G); N-25's counts equal the
+  sources. Held for Claude's independent check, as the notes ask; two corrections in G (AC-09, AC-10).
+- N-28 (P1-S164 and P7-S133 carried as written). Fact right. Held (with N-21).
+- N-29 (no writes outside ASSEMBLY/). Not verifiable within my access (I may not open /tmp or list outside the allowed
+  paths); nothing in the allowed paths contradicts it.
+
+J.2 STUDY 1.4. L36 ends with the exact placeholder "[Round 9 and 10 effort: completed by Claude at the independent
+check]", as BRIEF_ASSEMBLY section 10 requires. The assembler's deviations D-1 to D-3 appear nowhere in the STUDY
+(searches for D-1, D-2, D-3, "stray", "Round 9" and "deviation" find only L37, which lists the Round 2, 4, 5 and 8
+deviations that section 10 gives). This follows section 10 as written; Claude will need to add the Round 9 and Round
+10 deviations with the effort line.
+
+J.3 Deviations D-1 to D-3 against ASSEMBLY/PROGRESS_LOG.md and the assembly log.
+- Gaps between log lines: 5, 3, 2, 7, 5, 3, 2, 7, 3, 2, 4, 2, 6, 9, 1, 4, 2, 1, 6, 8, 4 minutes; largest 9 (02:09 to
+  02:18). No 15-minute gap: CONFIRMED.
+- D-2: EV-P2 rows C039-C066 (28) between 01:35 and 01:40, and EV-P5 rows C104-C129 and C131 (27) between 01:45 and
+  01:52: consistent with the log lines. CONFIRMED. The other parts stay at 25 rows or fewer between log lines (EV-P1
+  C011-C028 18, C029-C038 10; EV-P3 21; EV-P4 16; EV-P6 18; EV-P7 18, 21, 16).
+- D-1 and D-3 cannot be checked from the files (they concern commands, not written results); nothing in the files
+  contradicts them.
+- Not recorded by the assembly (finding AC-13, MISSED): (1) BRIEF_ASSEMBLY section 9 requires a save after every
+  three STUDY sections; the 02:26 save covers six sections (9 to 14) and the 02:40 save five or more (header, 1, 2,
+  15, 16, 20); (2) three progress-log lines do not end with "done" (01:18 "skeleton created", 01:26 "in progress",
+  01:28 "... at the end of P1)"); (3) as found in H.2, the paper-mode sentences carried in six statements are not
+  among the Notes for Claude (AC-11); (4) the placement of P4-M01 to P4-M03 is not noted (AC-12). Item (3) and (4)
+  are findings in their own right; (1) and (2) are deviations of form only.
+
+J.4 Counts: CONFIRMED 24 (the 29 notes' facts, less N-29 unverifiable, grouped as above: N-01/10/14/17 placement facts,
+N-02/08, N-03, N-04, N-05, N-06/16, N-07, N-09, N-11/15, N-12, N-13, N-18, N-19, N-20, N-21, N-22, N-23, N-24 to N-27,
+N-28; the 1.4 placeholder; D-2; the gaps); CORRECTED 0 here (the related corrections are AC-01, AC-03, AC-04); MISSED 2
+(AC-12, AC-13). Not checked: N-29, D-1, D-3 (outside the files I may read).
 
 ## K. Summary counts
 STATUS: IN PROGRESS

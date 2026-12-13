@@ -57,8 +57,48 @@ classification stand.
 | FP-38 | CONFIRMED | `grep` over OP: `_LEG_TO_EXIT_REASON` read only at L2299 and `_PROTOCOL_TO_PRODUCT` only at L2328 (both `_handle_exit_fill`, P4's); `_TERMINAL_ORDER_STATUSES` read at L2699 (TGT retry, P2's) and L4261 (P1's `_live`); `_emergency_exit_buffer_pct` read only at L3905 (emergency exit, P2's); leg taxonomy comment L393-405 and constants L407-411 as cited; exit fill-map rows as in FP-17. |
 | FP-39 | CONFIRMED | OP L2909-2919 (comment L2910 quoted exactly; `_add_to_exit_retry(...)` then `return`, no CRITICAL, emergency exit or kill); `_is_ltp_validation_error` L3330-3359 (SLUnplaceableError excluded L3341-3342; code 16418, then "trigger price" / "ltp cannot be validated" in the message or `rejection_reason`, tested only for BrokerError/OrderRejectedError instances L3345); docstring/comment L3332-3340; forensics L121-128. Precision (not a correction): by LIM's order such an error can reach OP only from the SL call (a target rejection is caught at LIM L475 and gives SL-only), so on this route the position has neither leg until the retry (P2's). |
 
+Section A totals: 39 records; CONFIRMED 25 (FP-02, FP-03, FP-08, FP-10, FP-12, FP-13, FP-14, FP-15, FP-17, FP-18,
+FP-21, FP-23, FP-25, FP-26, FP-27, FP-29 to FP-35, FP-37, FP-38, FP-39); CORRECTED 14 (FP-01, FP-04, FP-05, FP-06,
+FP-07, FP-09, FP-11, FP-16, FP-19, FP-20, FP-22, FP-24, FP-28, FP-36); NOT SUPPORTED 0; OUT OF SCOPE 0. Result
+changes: 1 (FP-36: MATCH → ISSUE). Every record carries all fields of BRIEF_AUDIT_COMMON section 6 (section 3 blocks:
+twelve fields each; section 4 rows: area, intent, code, evidence, result with categories, owner and
+cross-reference; their Severity, Depends on and Rama are implicit as "none / not needed" for MATCH rows, which the
+writer's section 6 states).
+STATUS: DONE (13-Dec-2026 21:31 IST)
+
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
 STATUS: IN PROGRESS
+
+Checked against the draft's section 2, the records as verified in section A, the code at 970aabf, EV-HO
+(evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md L1412-1530), the A10 AUDIT (A10_AUDIT_2026-12-09.md L1185, L1301,
+L1329, L1780, L1824) and the Open Issues Register (OPEN_ISSUES_REGISTER_2026-11-05.md L5931, L5944, L5945, L5951).
+
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| A-019 | P1-S159 (a) | CORRECTED | Disposition word (CONFIRMED with an EXTENDED part) and record FP-20 stand, but the stated basis is wrong in part: docs/locked_decisions.yaml L669-675 and OP L48-52 (both 2026-07-22) name OP-LM3, not LIM's OPL3 (L32-35) or the `place_exits` docstring (L295-298), which are undated; the replacement of those two texts rests on LIM L80-86 (FIX-190 Bug C: "the protocol no longer raises ... raising used to ...") and the subject identity (see FP-20, G-3). NARROWED: the BrokerTimeoutError sub-case of a target failure is proposed FP-40. OP's "NO SL" text (OP L2852-2853) still describes the SL-leg raise and is not replaced. |
+| A-020 | P1-S159 (b) | CORRECTED | The finding and FP-01 stand (the two resting-exit cancels select orders rows: OP L3831-3858; capital/kill_switch.py L1598-1669). EXTENDED by proposed FP-40: a BrokerTimeoutError at the SL call takes the same generic route (CRITICAL "position has no protection", emergency exit, kill) while the SL's broker state is unknown and it has no row. Line note: FP-01's intent cite is OP L2852-2859 (see FP-01). |
+| A-021 | P1-S159 (c) | CONFIRMED | FP-03 verified line by line (OP L2554-2658, L2961-2975; OM L272-287). |
+| A-022 | P1-S159 (d) | CONFIRMED | Disposition words right; FP-04's line corrections (docstring L4243-4246; price_math L208-213) and the omitted DUPLICATE test (OP L4278-4284, L4307-4310) do not change the disposition. |
+| A-023 | P1-S159 (e) | CONFIRMED | NARROWED for the resolver-None routes (main.py L2349, L3070) right. Record corrections: AU1-IS-005's sentence is OP L2860-2861 (FP-05, FP-06); `resolve` also raises ProductNotSupportedError (FP-05); missed entry-side sources OP-EF2a to OP-EF2c for FP-06. |
+| A-024 | P1-S159 (f) | CONFIRMED | Count re-proved by git grep (one of P1's ten calls, L2944, follows an emergency exit, L2940). FP-07's "six of ten" for the misattributed label is corrected to the four CO calls (the SL-only helper's calls name the right protocol and the helper's only caller, OP L2962). |
+| A-025 | P1-S159 (g) | CONFIRMED | LIM L252-268, L319-323; fail-open intended (L253-254, L317-318). |
+| A-026 | P1-S159 (h) | CONFIRMED | OP L3267 against L4576-4580; (a), (b), (d) hold, (c) fails; latent (G-1). |
+| A-027 | P1-S159 (i) | CONFIRMED | Split right: ValueError and other non-BrokerError exceptions FP-01; RateLimitAbortedError FP-02 (P7-S132). The converse of the same catch — a BrokerTimeoutError (a BrokerError) treated as a target rejection — is not in the STUDY point; it is proposed FP-40. |
+| A-028 | P1-S159 (j) | CONFIRMED | FP-10 verified; main.py L2979 hardcodes the manager's own `enabled=True` (precision). |
+| A-029 | P1-S159 (k) | CONFIRMED | FP-11 verified; its "LIM L94-97" is L93-96 (record line only). |
+| A-030 | P1-S159 (l) | CONFIRMED | FP-12 verified (core/state_store.py L1639-1656, L1687-1699). |
+| A-031 | P1-S159 (m) | CONFIRMED | EXTENDED part verified (G-2): `send` requires `severity` (alerts/telegram_notifier.py L348-356); the call OP L1906-1910 omits it; notifier always built (main.py L2628-2642). |
+| A-032 | P1-S159 (n) | CONFIRMED | FP-14 verified. |
+| A-033 | P1-S159 (o) | CONFIRMED | FP-15 verified (price_math L113-115; strategy files' 1.5; OP L3120-3126). |
+| A-034 | P1-S159 (p) | CORRECTED | "dropped at the pop (OP L1778-1780)": route (a) has no pop at that point; it reads with `get` (OP L1775-1776) and returns at L1778-1780 (routes (b) and (c) return after their pops at L1813-1815, L1945-1946). The EXTENDED facts (monitor re-tracks non-terminal ENTRY rows; state_store L1041-1078, no leg predicate) stand. The silent drop with a comment that does not describe this case is a static ISSUE separated as proposed FP-41; FP-16's UNKNOWN stands for what then protects the position (G-5). |
+| A-035 | P1-S159 (q) | CONFIRMED | NARROWED right (FEE L151; main.py L3027-3039, L3044). |
+| B-091 | L1-091 A10 AS-01 | CONFIRMED | Owner, classification, status and treatment quoted exactly as EV-HO L1414-1416 (A10 AUDIT Owner L1185; OIR L5931 A10-17: History OPEN QUESTION (AS-Q1), Treatment OPEN QUESTION (T3)); A11 side right (FP-18; FP-35; FP-10; FP-09, FP-19 latent); "also AU3" kept. |
+| B-092 | L1-092 A10 AS-09 | CONFIRMED | Quotes exact (EV-HO L1430-1432; A10 AUDIT L1301; OIR L5944 A10-30); P1's lookup OP L4592-4595, default variety (adapter L1024) and "regular" exit rows verified; L3267 cannot bind (FP-09). |
+| B-093 | L1-093 A10 AS-11 | CONFIRMED | Quotes exact as EV-HO L1446-1448 (the corrected fields; A10 AUDIT L1329; OIR L5945 A10-31); A11 side right (no protective order at ORDER PLACED; no A11 alert on the success route; the smart-target line, OP L860-863, announces a registration not reached on LIMIT_TRIPLE). |
+| B-095 | L1-095 A10 AL-08 | CONFIRMED | Quotes exact (EV-HO L1472-1474; A10 AUDIT L1780; OIR L5951 A10-37); A11 side verified (FP-15, FP-14, FP-01). |
+| B-097 | L1-097 A10 AL-15 | CORRECTED | Quotes exact (EV-HO L1498-1500; A10 AUDIT L1824). The A11-side facts are right (placement runs after a commit or record failure; no kill-state read; the retry query misses the record-failure case), but the disposition "FP-36 (MATCH)" changes: FP-36 RESULT CHANGES TO ISSUE (with a MATCH part), because the adjacent comment OP L2129-2135 ("nothing new can be placed") and the kill's own texts (capital/kill_switch.py L512-516, L694-698) state that no exit order can be placed under HARD_KILL, while P1 places both legs (see FP-36). A10's AL-15 classification (MATCH, A10's continuation) is not changed. |
+| B-098 | L1-098 A10 AL-18 | CONFIRMED | Quotes as EV-HO L1512-1517; raise points verified (before the `try`: OP L2872-2894, L3166-3188; `resolve` L2994, L3235; L3267); bus EventDispatchError (core/events.py L338-345). |
+| B-099 | L1-099 A10 AL-20 | CONFIRMED | Quotes as EV-HO L1525-1530; `placeable` read at LIM L328, L352; SL-unplaceable to the generic route (OP L3341-3342), TGT-unplaceable to SL-only (LIM L452-463). |
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

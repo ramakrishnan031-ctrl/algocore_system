@@ -23,3 +23,4 @@
 13-Dec-2026 20:11 IST AU2 writer section 3 done; records RQ-28-RQ-30 (section 3 holds RQ-01-RQ-30)
 13-Dec-2026 20:11 IST AU2 writer backup (RQ-25-RQ-27, 20:09): SAVED AND VERIFIED wip/a11-fieldwork @ 2db1d4b177cd476a8471747e8ad7bd96cc5481e5
 13-Dec-2026 20:11 IST AU2 writer backup (section 3, 20:11): SAVED AND VERIFIED wip/a11-fieldwork @ 72d1ee81a6e6f80f136671ca270ea35740d1a73d
+13-Dec-2026 20:14 IST AU2 writer section 3 done (reopened and closed); records RQ-31-RQ-31 (new ISSUE: the persisted hard-kill trigger label at P2's three calls); the planned MATCH IDs were shifted by one throughout the draft (now RQ-32 to RQ-49), and the rows of sections 1.4 and 2 citing them moved with them

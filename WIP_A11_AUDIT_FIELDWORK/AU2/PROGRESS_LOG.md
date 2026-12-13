@@ -21,3 +21,5 @@
 13-Dec-2026 20:03 IST AU2 writer: resumed after a second context compaction; tool pins re-checked (both MATCH)
 13-Dec-2026 20:09 IST AU2 writer section 3 IN PROGRESS; records RQ-25-RQ-27 (continues at the end of section 3)
 13-Dec-2026 20:11 IST AU2 writer section 3 done; records RQ-28-RQ-30 (section 3 holds RQ-01-RQ-30)
+13-Dec-2026 20:11 IST AU2 writer backup (RQ-25-RQ-27, 20:09): SAVED AND VERIFIED wip/a11-fieldwork @ 2db1d4b177cd476a8471747e8ad7bd96cc5481e5
+13-Dec-2026 20:11 IST AU2 writer backup (section 3, 20:11): SAVED AND VERIFIED wip/a11-fieldwork @ 72d1ee81a6e6f80f136671ca270ea35740d1a73d

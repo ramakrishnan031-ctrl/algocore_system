@@ -979,6 +979,94 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed for the classification.
 
+##### RQ-22 — A failed emergency order, and an "already flat" skip, send no alert from P2's code (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5, 4.9): OP._emergency_market_exit (FH-29) at its failure branch and its
+  "already flat" branch; A14's send_alert_recorded (contract) and A13's kill notifications (pointer).
+- Issue category: failure handling (alerts and operator awareness) (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: "ALERT DELIVERY CONTRACT ... a notification failure cannot cost the exit -- but it CAN
+  cost Rama's only notice that an SL died and a market order replaced it." (OP L4001-4009, AU2-IS-025); the TGT retry
+  notifies its give-up and its crash loop (TRM L360-370, L201-214). No source states that a failed emergency order should
+  be silent. HISTORICAL.
+- Actual code path: OP L3938-3947: on any exception from place_order, CRITICAL "order_placer.emergency_market_exit_failed"
+  and return False, before the alert at L4010-4022; OP L3889-3895: on the "already flat" branch, CRITICAL
+  "emergency_exit_skipped_already_flat", EXITING, return True, also before the alert. No logging handler that forwards log
+  records to an alert channel was found (git grep for logging.Handler subclasses in non-test code: none).
+- Actual behaviour and effective value: FACT: the alert that the contract calls Rama's only notice that an SL died is sent
+  only when the emergency order was accepted; when it failed (no SL, resting exits cancelled, no closing order) or was
+  skipped as flat, P2's code leaves log lines only, and the operator's notice depends on what A13's hard kill notifies
+  (pointer). Whether the log lines were watched is UNKNOWN / NOT ESTABLISHED (U-07, U-09).
+- Evidence and reasoning: lead P2-S150, P2-S151, P2-S194, P2-S208 point 23.
+- Result and classification: ISSUE (failure handling; alerts). FACT; HISTORICAL. KNOWN DEFECT: not considered: (a) fails
+  (no alert mechanism on these branches).
+- Severity or impact: not minor: it affects operator awareness of an unprotected position at the moment the last-resort
+  exit failed.
+- Owner: A11 (the emergency exit, in A10's file); A14 (alert delivery, contract); A13 (the kill switch's notice,
+  pointer).
+- Cross-reference: A-058; RQ-14; RQ-19; RQ-20; RQ-47 (the alert after acceptance, MATCH); P2-S206 (k).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### RQ-23 — _cancel_broker_orders passes a None id through, and no caller learns whether a cancel failed (ISSUE)
+- Area and flow: A11, cancels in the failure and retry paths (STUDY 4.6): OP._cancel_broker_orders (FH-17 body, P2 side)
+  at its P2 calls OP L2753, L2776, L3698 and L3856; A04's cancel_order (contract only).
+- Issue category: failure handling; weakness (untracked orders) (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: "best-effort cancel each broker order. On adapter rejection (CancelResult.success=False)
+  or unexpected exception, log CRITICAL with the grep-friendly tag ``CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED`` and
+  continue to the next ID. Never raises" (OP L4582-4588, AU2-IS-029); the resting-exit cancel's purpose, that legs "don't
+  survive as orphans that later re-fire into a naked position" (OP L3877-3878, AU2-IS-023); "Guard 2: idempotency — never
+  place a second TGT if one is already live." (OP L2697, AU2-IS-018). HISTORICAL.
+- Actual code path: OP L4607-4635 loops over every id with no None filter and calls adapter.cancel_order(bid) with the
+  default variety; the adapter acquires a limiter token and calls the SDK with order_id=bid, turning any SDK error into
+  success=False (ZA L1056-1071); OP logs CRITICAL on failure and returns None to every caller. A None id reaches it only
+  from OP L3698 (an SL-only result, RQ-11). At L2753 and L2776 the retried TGT has no orders row yet when the cancel is
+  sent; at L3698 the rows were rolled back.
+- Actual behaviour and effective value: FACT and INTERPRETATION: what the SDK and broker do with a None id is UNKNOWN /
+  NOT ESTABLISHED (U-14 (g)); the adapter reports it as a failed cancel, so a manual-intervention CRITICAL is logged for
+  an order that never existed. When a real cancel fails, the order stays live with no orders row and no fill-map entry:
+  after L2753 or L2776, retry_tgt_for_trade returns "failed" and the next attempt's Guard 2, which reads only orders rows
+  (OP L2698-2700), cannot see it, so a second TGT can be placed; after L3698, an SL can stay live without a row while the
+  hard kill's flatten closes the position. Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S159 to P2-S167, P2-S208 point 24.
+- Result and classification: ISSUE (failure handling; untracked orders). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT
+  considered: (a) holds (the cancel helper); (b) fails (a failed cancel is a broker answer, not certain; the None id's
+  outcome depends on the SDK and broker); not given.
+- Severity or impact: not minor: a live order can be left untracked (an orphan SL, or a second TGT), and a false
+  manual-intervention CRITICAL can be logged. The case needs a failed cancel or an SL-only result on the exit retry.
+- Owner: A11 (OP's helper and its P2 calls, A10's file); A04 (cancel_order, contract); A12 (finding broker orders with no
+  local row, pointer).
+- Cross-reference: A-059; FH-17; RQ-11; RQ-15; RQ-24; RQ-28; RQ-45; P2-S206 (g).
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-24 — Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table read (ISSUE)
+- Area and flow: A11, TGT retry and exit retry (STUDY 4.7): OP.retry_tgt_for_trade (FH-18) called from TRM L313 (the
+  manager's thread, E-075) and from OP L3541 (the feed's consumer thread, FH-24).
+- Issue category: flow and state (concurrency, duplicate action) (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: "NEVER touches the SL and NEVER places a second TGT (OrderPlacer guards)" (TRM L28,
+  AU2-IS-002); "Guard 2: idempotency — never place a second TGT if one is already live." (OP L2697, AU2-IS-018); the H-3
+  record names the local-table check's "~40ms TOCTOU vs broker truth" for the SL as an accepted residual (docs/SYSTEM_MAP.md
+  L1375, AU2-IS-044). HISTORICAL.
+- Actual code path: OP L2697-2700 reads the trade's orders rows; the TGT is placed at L2736-2740 and its row inserted at
+  L2758-2769; no lock, in-flight marker or database predicate spans the read and the insert. TRM's cycle lock (TRM L98,
+  L262) serialises only the manager's own cycles.
+- Actual behaviour and effective value: FACT and INTERPRETATION: if both callers act on one trade at the same time, both
+  can pass Guard 2 before either row exists and both can place a TGT; both rows are then persisted and registered. The
+  case needs a trade that is both flagged for the manager and queued in the exit retry with an SL row, for example a
+  recovery-adopted trade (ORC L4458-4463, pointer); whether that combination arises is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S170 to P2-S173, P2-S208 point 25.
+- Result and classification: ISSUE (a race the code leaves open against "NEVER places a second TGT"). FACT; HISTORICAL;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (Guard 2); (b) fails (the duplicate needs overlapping calls, not
+  certain); not given.
+- Severity or impact: not minor: a second TGT order could be live for one position. The case needs overlapping calls for
+  one trade from the two threads.
+- Owner: A11 (both callers and the guard, TRM and A10's file).
+- Cross-reference: A-060; RQ-10; RQ-13; RQ-23; P2-S206 (h).
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

@@ -19,3 +19,5 @@
 13-Dec-2026 21:33 IST AU2 checker section B DONE (93 slice lines with verdicts; E-ID and FH check)
 13-Dec-2026 21:33 IST AU2 checker backup 'section B done': SAVED AND VERIFIED wip/a11-fieldwork @ 68367778
 13-Dec-2026 21:34 IST AU2 checker section C DONE (proposed RQ-50, RQ-51; one missed item)
+13-Dec-2026 21:34 IST AU2 checker backup 'section C done': SAVED AND VERIFIED wip/a11-fieldwork @ 7f89e47b
+13-Dec-2026 21:37 IST AU2 checker section D in progress; RQ-20 verdict revised to CORRECTED (later-dated intent sources added); proposed RQ-50/RQ-51 source IDs aligned with the writer's AU2-IS list

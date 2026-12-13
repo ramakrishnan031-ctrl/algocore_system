@@ -198,9 +198,11 @@ STATUS: IN PROGRESS
 - **Evidence and reasoning:** code lines above; A04 RTR L60 (OA-08, OA-20); FP-01 (the same orphan mechanism for a
   non-BrokerError); FP-20, FP-24 (the MATCH routes this narrows).
 - **Result and classification:** ISSUE. FACT (the catch, the routes, the selects); HISTORICAL (sources);
-  INTERPRETATION (the possibly working order's effect). Basis: intended against actual: the code's own entry-path
-  source treats a placement timeout as an unknown outcome to be resolved against the broker, while the exit legs treat
-  it as a rejection; the SL-only verdict and the "no protection" CRITICAL state outcomes the code has not established;
+  INTERPRETATION (the possibly working order's effect). Basis: a conflict between sources that the code resolves one
+  way on the exit legs: the later-dated texts (FIX-068, 16-May-2026 as A04-16 records it; the reconciler classifier and
+  the T2 test, 03-Sep-2026) treat a placement timeout as an unknown outcome to be resolved against the broker, while
+  LIM's catch (FIX-190 Bug C, which speaks of a "rejected" target and does not name timeouts) treats it as a rejection;
+  no later source names and replaces the "unknown" texts, so this is not a recorded-conflict MATCH; the SL-only verdict and the "no protection" CRITICAL state outcomes the code has not established;
   Bug E's stated purpose (no orphan exit after a flatten) is not met if the SL reached the broker. KNOWN DEFECT
   considered: (a) holds for the SL sub-case (the Bug E cancels are the mechanism against orphan exits) and fails for
   the target sub-case (no mechanism treats an unknown-state target differently from a rejection); (b) fails (whether a
@@ -216,8 +218,11 @@ STATUS: IN PROGRESS
 - **Cross-reference:** FP-01; FP-20 (narrowed); FP-24 (narrowed); FP-03 (verdict); FP-19 (the CO route); A04 OA-08,
   OA-20 (RTR L60); STUDY 3.3, 3.8.
 - **Depends on:** none (not a shutdown route; P7-S132 does not apply).
-- **Rama:** intent on how an exit leg whose placement timed out was meant to be handled (unknown broker state) would be
-  needed (draft question; not asked).
+- **Rama:** A04's intent question on a timed-out placement (Open Issues Register A04-16, OA-08: "was the order's own
+  record meant to say "failed", or "unknown until checked with the broker"?"; History: OPEN QUESTION, Rama answered
+  OPEN on 13-Nov-2026) is A04's and is not answered, changed or relied on here; the A04 AUDIT records that the sources
+  conflict and the code follows the earliest. Intent on how the exit legs were meant to treat a timeout would be needed
+  (draft question; not asked).
 
 ##### proposed FP-41 — The receiving side drops a fill of OP's own ENTRY row after a restart without any record, under a comment that describes the branch as "Not our trade ... or already handled" (ISSUE)
 
@@ -266,6 +271,54 @@ STATUS: DONE (13-Dec-2026 21:32 IST)
 
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS
+
+All legacy searches by `git grep` with the four D-07 exclusions (`':(exclude)config/accounts.csv'
+':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'`) or by `awk`/`sed` on
+named files; no recursive grep in the legacy clone; algocore_system read by `grep`/`sed` on named files only.
+
+| Family (Document 04 section 5.1) | How searched (checker) | What was found | Sources added |
+|---|---|---|---|
+| Configuration by key | `git grep -n -i 'timeout\|tgt_retry\|exit_retry\|circuit\|protocol\|kill'` over config/system_config.yaml; P1's keys by name in core/config_loader.py (L344-363, L1686-1701), core/schema.sql (L227-232, L334-346), main.py (L3018-3045, L3061-3087, L3143-3155) | As the writer found, plus: `tgt_retry.enabled` (L486-487, committed `true`, comment "re-place a TGT left unplaced by FIX-190 Bug C (SL still protects)"; `max_attempts` "give up after 5 (position stays SL-protected)") is read only by TGTRetryManager (main.py L3153), not by P1, whose SL-only verdict says "TGT retry queued" (FP-03 latent part). `circuit_proximity_reject_enabled` (L661, NOCIL entry gate) is A10's entry side, not a P1 read. No key selects the exit-leg treatment of a timeout. | AU1C-IS-009 |
+| Environment variables (by name) | `git grep -n 'os\.environ\|getenv'` over OP, LIM, CO, FEE, OM, price_math, core/events.py, broker/product_resolver.py | None (as the writer found). | — |
+| Strategy files | `git grep` of `tgt_risk_reward` and `order_protocol` over config/strategies/ | 16 files `tgt_risk_reward: 1.5`; 13 declare CO_PLUS_TGT (as the writer and A10 AS-01 record). | — |
+| Documents and the five existing legacy technical records | `git grep -n -i` over docs/ for `BrokerTimeoutError\|state_unknown\|may have landed`, `post-restart.*entry\|rehydrate_fill_map`, `nothing new can be placed\|fill/commit path`, `hard.kill.*block`; docs/locked_decisions.yaml L660-702; forensics document L119-143; docs/audit/mc8_async_hardkill_16jul2026.md L20-37; docs/audit/full_system_audit_04july2026.md L49-53; algocore_system 00_EXISTING_LEGACY_TECHNICAL_RECORDS/*.md by grep (`place_exits`, `protective`, `SL-only`, `hard.kill`, `after-check`, `exits_verified`, `BrokerTimeout`, `rehydrate_fill_map`) and 02_REPOSITORY_AND_FILE_MAP.md L1659, L1884-1900 | Docs: the "A-2 ambiguity class" (a placement timeout may mean the order is live) is a recurring legacy concept (docs/audit/secondary_filtration_execution_pipeline_audit.md L315; docs/audit/full_system_audit_04july2026.md L51, about the kill's retry), applied to the entry path only; forensics L140-143 (kill "not the immediate response to any rejection") bears on FP-19 and FP-06; M-C8 texts are about the caller thread (FP-36, neutral). Existing technical records: descriptive only (as SN-01); 02_REPOSITORY_AND_FILE_MAP.md L1659 describes the kill switch as "the last-mile gate before any order" whose importers "call is_active(intent) ... to block entries/exits" (descriptive; consistent with FP-36's correction; not used as intent). RO-04 verified: L1896 lists OP 1906 among "Telegram sends via notifier.send" (see section F). | AU1C-IS-011 |
+| Comments and docstrings | OP module docstring L1-214 (BL-8, EF-2, AR-1, NS blocks), CO L25-38, LIM L20-43, ExitLegsResult/EntryResult docstrings, P1 method docstrings and inline comments re-read; capital/kill_switch.py L1-40, L510-526, L690-720; orders/order_reconciler.py L2728-2772 (A12's) | Missed: OPC4 (CO L30-35); OP-BL8f (OP L82-86) and OP-BL8e's CO sentence (L79-80) for FP-19; OP-EF2a to OP-EF2c (OP L175-199) for FP-06; FIX-068 (OP L1433-1437) for FP-40; the after-check's LAYER 4 comments (OP L4278-4284, L4307-4310) for FP-04; the handlers' "Not our trade" comments (OP L1779, L1814) for FP-41; the kill switch's KS6/HARD_KILL texts (A13's) for FP-36; the reconciler's STATE_UNKNOWN classifier (A12's) for FP-40. | AU1C-IS-001 to AU1C-IS-008, AU1C-IS-012 |
+| Function and variable names | P1's names re-read with the exception classes: `limit_triple.tgt_failed_sl_standing`, `_partial_sl_only`, `_is_ltp_validation_error`, `_fire_hard_kill_for_unprotected_position`, `BrokerTimeoutError` | "unprotected position" names the helper on CO calls where the bracket stop protects (FP-19, FP-07); the target catch's log name and "TGT rejected" detail apply to timeouts too (FP-40). | — |
+| Log and alert texts | Re-read every log/alert on P1's routes incl. LIM L394-405, L476-499 and OP L1779 (none) | Added: the target-failure CRITICAL "TGT rejected" for a timeout (FP-40); no log at all on the post-restart lookup miss (FP-41). | — |
+| Tests (stated expectations only; never run) | `git grep -l` over tests/ for `_persist_sl_only_protected\|_verify_exits_placed\|place_deferred_exits\|tgt_failed_sl_standing\|BrokerTimeoutError`; read tests/unit/test_t2_broker_error_classification.py L1-112, tests/unit/test_order_placer.py L3677-3712, tests/unit/test_order_placer_fix061.py L418-432, tests/integration/test_fix190_incident_replay.py L80-86 | Added: T2 (03-Sep-2026) "A timeout on a PLACEMENT may mean the order landed. Retrying blind is the double-sell path" (L103-112) for FP-40; test_order_placer L3677-3712 states the entry-side FIX-068 expectation (timeout → UNKNOWN_IN_FLIGHT); no test states an exit-leg timeout expectation. AU1-IS-037 misquoted (below). | AU1C-IS-007 (with the classifier) |
+| Earlier approved records | A10 AUDIT L1185, L1301, L1329, L1780, L1824, L1843; A10 RTR L101, L197; A04 RTR L60; Open Issues Register A04-16 (L1772-1784), A04-18 (L1526), A10-17/-30/-31/-37 (L5931-L5951) | A10 AL-15 hands "whether the hard kill blocks the protective placement that follows" to A11 and A13 (A10 AUDIT L1824, L1843) (FP-36); A04-16 records Rama's OPEN answer on the timed-out placement's record and that the sources conflict (FP-40, cited, not answered). | — (records cited, not intent sources) |
+| Rama's recorded intent (Decision Register, Open Issues Register answers) | `grep -n -i 'timeout\|hard kill\|hard_kill\|first protection'` over DECISION_REGISTER_2026-11-04.md; OIR rows above | No Decision Register entry on P1's protective behaviour, timeouts or placement under a kill (as the writer found). A04-16 and A04-18: History OPEN QUESTION (Rama answered OPEN) — A04's, unchanged. | — |
+
+Sources added (checker's IDs; all HISTORICAL legacy texts):
+
+| ID | File:lines | Quoted words | Records affected |
+|---|---|---|---|
+| AU1C-IS-001 | orders/order_protocol_co.py L30-35 (OPC4) | "If CO placement fails: raise immediately, do not place TGT. If TGT fails after CO: log ERROR (position at risk, no TGT); return success=False surfacing the CO broker_order_id via entry_broker_order_id so the caller (OrderPlacer, BL-8) can cancel the live CO before marking the trade FAILED. Reconciler is the backstop, not the primary recovery path." (entry-time rule; stale since FIX-016 moved the target to the fill, CO L155-163) | FP-19 (G-4) |
+| AU1C-IS-002 | orders/order_placer.py L77-86 (OP-BL8e, OP-BL8f; BL-8 "locked 2026-04-19") | L77-81: "hard_kill ONLY fires when DB persist fails AFTER broker accepted orders. Protocol-only failures (broker rejected cleanly) and CoPlusTgt soft failures (CO live, TGT dead) do NOT fire hard_kill: the protocol or place() already cancelled the broker side, so capital tracking is intact."; L82-86: "CoPlusTgt soft-failure path (success=False with CO live) now passes the live broker_order_ids to _handle_placement_failure so the CO is cancelled." (entry-side; AU1-IS-043 already cites L77-81 for FP-05) | FP-19, FP-07 (G-9) |
+| AU1C-IS-003 | orders/order_placer.py L175-199 (OP-EF2a to OP-EF2c, "EF-2 (locked 2026-04-19, Phase E.6)") | L182-187: "1. Pop any _fill_map entries this trade added pre-raise. 2. untrack() every successfully-tracked leg (idempotent). 3. Emit CRITICAL log ... 4. Delegate to _handle_placement_failure (BL-8 helper): cancel broker orders + mark trade FAILED + release reservation."; L189-192: "Does NOT fire kill_switch.hard_kill. ... This is "protocol-only failure" class per OP-BL8e; hard_kill is reserved for DB/broker drift scenarios"; L195-196: "Trigger today is near-impossible (new_order_id uses UUID4, collision probability ~0)." (entry-side) | FP-06 |
+| AU1C-IS-004 | orders/order_placer.py L1433-1437 (FIX-068, entry path) | "FIX-068: Timeout during place_order -- we don't know if the order reached the broker. Do NOT mark FAILED, do NOT release capital. Transition to UNKNOWN_IN_FLIGHT and let reconciler poll the broker to determine actual state." | proposed FP-40; FP-20, FP-24 (narrowed) |
+| AU1C-IS-005 | core/exceptions.py L215-218 (BrokerTimeoutError docstring) | "Broker API call did not respond within the configured timeout window. Caller should apply the G7 backoff sequence (1s / 5s / 30s / soft_kill)." | proposed FP-40 |
+| AU1C-IS-006 | capital/kill_switch.py L6, L512-516, L694-698 (A13's file) | L6: "HARD_KILL (block ALL orders, attempt broker cancellation)"; L514-516: "intent="entry" -> True for SOFT_KILL or HARD_KILL / intent="exit" -> True only for HARD_KILL (soft_kill allows exits)"; L694-698: "Activate HARD_KILL: block ALL orders, attempt to cancel open broker orders. The kill STATE is tripped synchronously before this returns, so is_active() blocks new orders the instant the caller regains control" | FP-36 (result change) |
+| AU1C-IS-007 | orders/order_reconciler.py L2745-2755, L2768-2770 (A12's file); tests/unit/test_t2_broker_error_classification.py L103-112 ("T2, 03-Sep-2026", file header L2) | L2748-2752: "STATE_UNKNOWN -- the submission may or may not have reached the broker. Retrying BLIND risks a double sell, so it is not retried here either."; L2768: "A timeout on a PLACEMENT is ambiguous: the order may have landed."; test L104-105: "A timeout on a PLACEMENT may mean the order landed. Retrying blind is the double-sell path" | proposed FP-40 |
+| AU1C-IS-008 | orders/order_placer.py L4278-4284, L4307-4310 (after-check, "LAYER 4 (RAMCOIND fix, 25-Jun)") | ">1 live SL = a same-path double place. ... this is the cheap placement-time guard."; ">1 live TGT = a same-path double place." | FP-04 (MATCH part) |
+| AU1C-IS-009 | config/system_config.yaml L486-490 (`tgt_retry`); main.py L3153 | "standalone TGT retry — re-place a TGT left unplaced by FIX-190 Bug C (SL still protects)"; "give up after 5 (position stays SL-protected)"; `enabled=tgt_cfg.enabled` | FP-03 (latent part), FP-12 |
+| AU1C-IS-010 | orders/order_manager.py L277 (record_exits_verification docstring) | "verified = 1 (SL+TGT landed ok)" | FP-04, FP-33 |
+| AU1C-IS-011 | docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L140-143 (the document is AU1-IS-009; these lines are not cited) | "HARD_KILL is now the terminal for the genuinely-unprotectable case (SL cannot be placed) and for DB/broker-drift — not the immediate response to any rejection." | FP-19, FP-06, FP-07 |
+| AU1C-IS-012 | orders/order_placer.py L1779, L1814 | "Not our trade (could be from another component or already handled)"; "Not our trade or already handled" | proposed FP-41 |
+
+Corrections to cited sources (writer's IDs):
+
+| Writer's ID | Problem | Correct reading |
+|---|---|---|
+| AU1-IS-005 | Misplaced lines in the records: FP-01 cites "OP L2850-2857" (and "L2856-2857" in (c)) for the "only SL" sentence; FP-05, FP-06, FP-28 cite "L2858-2860" for the persist/track sentence; section 9 gives "L2858-2860" for "TGT succeeded after SL failure is not possible". Mischaracterised in FP-20 as "earlier, replaced". | "only SL" sentence OP L2857-2859; persist/track sentence OP L2860-2861 (section 9's own second range is right); the BrokerError bullet L2852-2856. The text is not replaced: it still describes the SL-leg raise and any raise. |
+| AU1-IS-004, AU1-IS-042 | Characterised in A-019 and FP-20 as later-dated sources that "name" OPL3 and the place_exits docstring | Both name OP-LM3 (docs/locked_decisions.yaml L669 "the decision below" = OP-LM3 L676; OP L51 "See locked_decisions.yaml OP-LM3"); OP L48-52 covers the empty-id case only. OPL3/L295-298 are replaced by LIM L80-86 (FIX-190) and subject identity (G-3). |
+| AU1-IS-014 | FP-04 cites the docstring's severity paragraph as "L4244-4247" | L4243-4246 (section 9's entry is right). |
+| AU1-IS-037 | Quote of tests/integration/test_fix190_incident_replay.py L83-84 omits the leading words without an ellipsis | L83: "No circuit data to clamp -> TGT rejected -> PARTIAL (SL stands), no raise"; the omitted words state the test's condition (no band data). |
+| AU1-IS-038 | Selective quote of OP L2129-2135 in FP-36 | In full the comment says the system "is halting new orders and cancelling in-flight ones" and "nothing new can be placed" before "DB recording of the fill still proceeds"; the omitted words contradict FP-36's MATCH (FP-36 result change). |
+| AU1-IS-043 | Used for FP-05 only; its CO sentence (L79-80) bears on FP-19 | See AU1C-IS-002; SN-02 (G-9). |
+| AU1-IS-047 | FP-05 cites "OP L2980-2983" | L2980-2982 (section 9's entry is right). |
+| AU1-IS-007 | Not used for FP-19 | OP-NS5's update OP L152-157 (kill retained "as an ANOMALY CIRCUIT-BREAKER" on "an exit-placement rejection") supports the CO kill on a target rejection, against AU1C-IS-011; neither names the CO route. |
+STATUS: DONE (13-Dec-2026 21:40 IST)
 
 ## Section E — Inherited and added-side items check
 STATUS: IN PROGRESS

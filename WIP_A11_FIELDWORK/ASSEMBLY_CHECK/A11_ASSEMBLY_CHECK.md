@@ -1519,7 +1519,58 @@ C.3 Verdict table (one line per ledger row).
 Counts: CONFIRMED 200, CORRECTED 5; rows 205
 
 ## D. BC-01, BC-02 and the Round 8 and addendum controls
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 12:44 IST)
+
+Method: tools/d_bc.py extracts the binding record's "as it must read after the change" texts (section 1 from L43,
+section 2 from L69), removes the [[ ]] marks, and compares them with the evidence statements (the "- P3-S033 " /
+"- P4-S145 " prefix and the two-space indent removed) and with every STUDY block quote that holds them, both with the
+record's line breaks and whitespace-joined. tools/d_p7.py builds P7-S119 to P7-S128 and P7-S131 from the P7 draft by
+changing only the label and the final "OPEN FOR RAMA: ..." sentence to the addendum Revision 1's text (parsed from the
+addendum itself) and compares the result with EV-P7. tools/d_q19.py compares the STUDY 19.1 and 19.2 quotes with
+EV-P7. P7-S095, P7-M01, P7-M02, P7-S101, P7-S102 and P7-S113 were read against the Round 8 record.
+
+D.1 BC-01 (P3-S033): EV-P3 L414, 973 characters, equal to the binding text character for character with the record's
+line breaks; STUDY L304-312 (section 5.2) block quote equal character for character. Marker "(binding correction
+BC-01, binding record Rev 1)" present; label INTERPRETATION unchanged. Verdict: CONFIRMED.
+
+D.2 BC-02 (P4-S145): EV-P4 L1187, 658 characters, equal character for character; STUDY L411-417 (section 6.8) equal.
+Marker present; label [INTERPRETATION] unchanged. Verdict: CONFIRMED.
+
+D.3 BC table (assembly log L229-262): the sections (5.2 and 6.8), STUDY lines (304, 411), statement IDs, evidence
+locations and applied texts are right; the "Verified by R10" and "Claude's final check" columns are left empty, as
+they should be. Other STUDY lines citing the two statements (L38, L76, L79, L302, L409, L805, L840, L1010, L1011)
+do not restate the binding texts; the 1.7 table rows (L76, L79) and the AUDIT points (L805, L840) are checked in
+section G. Verdict: CONFIRMED.
+
+D.4 P7-S095 (EV-P7 L1336): row 7 reads "(d) fails, because the reconciler's stated intent ... is met through ORC
+L704-707, so not every intent source is contradicted (precision P-2)"; the D1 addition is an INTERPRETATION sentence;
+marker "(corrected at E4: Round 8 record, section 4, D1; section 5, P-2)"; Resolution line cites P-2; label FACT
+unchanged; no statement is labelled KNOWN DEFECT. Verdict: CONFIRMED.
+
+D.5 P7-M01 (EV-P7 L1241): "the closing order is then attempted (OP L3926-3947)" (P-3), with the check's changed line
+quoted; labels FACT, INTERPRETATION and occurrence UNKNOWN / NOT ESTABLISHED and the KNOWN DEFECT test ((a) holds,
+(b) holds, (c) not established, (d) fails; no KNOWN DEFECT) as the check gives them and R8 section 3 restates.
+P7-M02 (EV-P7 L1283): text equal to the check's section B item (section B.5); (a) fails; no KNOWN DEFECT. Verdict:
+CONFIRMED.
+
+D.6 P-1, P-4, P-5. P-1: P7-S101 row 1 (EV-P7 L1433) keeps NaN (passes the gate in every case) and +inf apart, with
+the LONG case (SLUnplaceableError), the SHORT case clamped only with an upper limit, the lower-limit-only case reaching
+calc_sl_limit_price, and the no-band case; P7-S102 (L1459-1466) and the L1-085 answer in P7-S113 (L1674) say the same;
+markers and Resolution lines cite P-1. P-4: no text in the P7 draft or EV-P7 carries "P7-S054 row 9"; nothing to
+change (ledger C192; STUDY L53). P-5: P7-S015 names SS L1125 in one line as paper-only and does not trace it (EV-P7
+L265). Verdict: CONFIRMED.
+
+D.7 P-6, P-7, P-8 (addendum Revision 1). For all eleven statements (P7-S119 to P7-S128, P7-S131) the final text
+equals the draft text with only two changes: the label OPEN QUESTION becomes FACT, and the final "OPEN FOR RAMA: ..."
+sentence becomes the addendum's text (for P-8, the template with each statement's treatment). No "OPEN FOR RAMA" is
+left in them; inline INTERPRETATION and UNKNOWN / NOT ESTABLISHED labels are kept (P7-S119, P7-S123); each carries its
+marker "(corrected at E4: Round 8 E4 addendum Rev 1, P-6 / P-7 / P-8)". Verdict: CONFIRMED.
+
+D.8 STUDY section 19. 19.1 (L965) lists exactly P7-S129, P7-S130 and P7-S132, each equal to its EV-P7 final text;
+19.2 (L976) lists P7-S131 (its final text, plus a parenthesis naming P-6); 19.3 (L980) lists P7-S119 to P7-S128, each
+with the addendum's text. Verdict: CONFIRMED.
+
+D.9 Counts: CONFIRMED 8 (D.1, D.2, D.3, D.4, D.5, D.6, D.7, D.8); CORRECTED 0; MISSED 0.
 
 ## E. Source file inventory and coverage matrices
 STATUS: IN PROGRESS

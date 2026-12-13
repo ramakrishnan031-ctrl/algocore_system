@@ -9,7 +9,7 @@
 - Abbreviations as the draft: TRM orders/tgt_retry_manager.py; OP orders/order_placer.py; FEE orders/full_entry_engine.py; LIM orders/order_protocol_limit.py.
 
 ## Section A — Record verdicts (RQ-01 onward)
-STATUS: IN PROGRESS (continues at RQ-35)
+STATUS: IN PROGRESS (continues at RQ-40)
 
 Every cited file:line was opened at 970aabf (legacy clone, read statically; every repository-wide `git grep` with the four
 D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D). Line numbers are at 970aabf.
@@ -50,6 +50,11 @@ D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D
 | RQ-32 | CONFIRMED | SYS L486-490 quoted correctly (AU2-IS-040); CL L1931-1960 TgtRetryConfig (extra forbidden, defaults True/30/5/30, three validators >= 1), docstring L1931-1935 quoted correctly (AU2-IS-041); SystemConfig field CL L2010; docs/CONFIG_GUIDE.md L418-423 quoted correctly (AU2-IS-042); main.py L3143-3153 passes all four; TRM L78-81 clamps; TRM L102-105 "disabled" and no thread; uses at TRM L138, L246, L357. |
 | RQ-33 | CONFIRMED | TRM L20-21, L26-27 and SS L1641-1642 quoted correctly; SS L1644-1655 count 0 and stamp now; TRM L244-258 (`base * 2**count`; missing or unparseable stamp is due, L249-250); TRM L356-383; TRM L385-394. With the mark stamping count 0, the waits are 30, 60, 120, 240 and 480 s and the fifth failure gives up, as the record says (each due attempt runs at the first 30 s poll at or after its due time, subject to the kill-switch and market-hours guards; INTERPRETATION, not a change). |
 | RQ-34 | CONFIRMED | TRM L24-25 and SS L1688-1690 quoted correctly (AU2-IS-002, AU2-IS-050); SS L1687-1699 (needs_tgt_retry = 1 AND status IN ('OPEN','PARTIAL') ORDER BY tgt_last_retry_at); TRM L292-293; SS L1701-1729; OP L2679-2685; SS L1750-1770 SL lookup excluding CANCELLED, COMPLETE, FAILED, EXPIRED, REJECTED. |
+| RQ-35 | CONFIRMED | OP L2670-2676 docstring table and L2687-2689 quoted correctly (AU2-IS-017, AU2-IS-018); the returns are exactly at OP L2681, L2685, L2695, L2700, L2734, L2744, L2756, L2779, L2823 (six distinct strings); TRM L329-344 ("placed": clear, INFO log, INFO notification), L346-353, L355-383; SS L1659-1660 quoted correctly; setters: mark only at OP L2620 and ORC L4461, clear only at TRM L330, L348, L358, bump only at TRM L356 (git grep of non-test *.py). |
+| RQ-36 | CONFIRMED | TRM L102-120 (disabled return; no double thread; daemon "tgt-retry-manager"), main.py L3977 start; TRM L122-127 join 5.0 s, main.py L1756-1760 inside a try; TRM L129-138 `_loop`; TRM L260-267; TRM L142-214 (threshold and re-alert defaults TRM L67-68, not passed by main.py L3143-3155); TRM L216-240, wired at main.py L4080; TRM L84-89, L143, L217-220 and docs/SYSTEM_MAP.md L1408 quoted correctly. |
+| RQ-37 | CONFIRMED | TRM L272-278 (try around `is_active()`; True returns empty; except: pass); main.py L3148 passes the kill switch; quotes TRM L272, L278 correct. |
+| RQ-38 | CONFIRMED | OP L146-160 and L3788-3793 quoted correctly (AU2-IS-012, AU2-IS-030); OP L3337-3340; forensics L262-265 quoted correctly (AU2-IS-046); MAX_RETRIES 3 (OP L469), retry_count incremented before placement (L3544), so re-queue at counts 1 and 2 (L3592-3606) and exhaustion at 3 (L3607-3627); non-LTP route L3629-3648; classifier L3341-3342; the emergency exit's bool is not read. Note (for RQ-14): OP L158-159 itself names "the reverse-aware kill-flatten sweep" as part of the designed protection, which supports the sweep correction made at RQ-14 and RQ-17. |
+| RQ-39 | CONFIRMED | OP L3784-3786 and KS L696-698 quoted correctly; OP L3795-3801 (no switch: CRITICAL, return; main.py L3069 passes one); OP L3802-3815 (call; any exception CRITICAL "order_placer.hard_kill_failed"; report not read); KS L721-754 (persist first L727, state set, event and CRITICAL L745-751); KS L93 flatten set. |
 
 ## Section B — Disposition verdicts (every slice line), E-ID and FH outcome check
 STATUS: IN PROGRESS

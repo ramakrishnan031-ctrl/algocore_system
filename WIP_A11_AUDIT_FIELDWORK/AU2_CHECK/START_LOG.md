@@ -26,3 +26,11 @@
 13-Dec-2026 21:00 IST AU2 checker start: (iii) git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
 13-Dec-2026 21:00 IST AU2 checker start: (iv) git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short = '' MATCH (expected: nothing)
 13-Dec-2026 21:00 IST AU2 checker start: (v) find legacy clone ! -type l -perm /222 -print -quit = '' MATCH (expected: no output)
+
+## Clone checks at the end (13-Dec-2026 21:57 IST)
+- (i) algocore_system HEAD: 5537631d1fcfc732617cc02c9da02064518fbf51 — MATCH
+- (ii) algocore_system `git --no-optional-locks status --short`: empty — MATCH
+- (iii) legacy clone HEAD: 970aabf3c78d777d9d34549e021f7c8e756c7bdb — MATCH
+- (iv) legacy clone `git --no-optional-locks status --short`: empty — MATCH
+- (v) legacy clone writable non-link files (`find ! -type l -perm /222 -print -quit`): none — MATCH
+- Draft SHA-256 at the end: 09d9f2de712acd586f61549093cec01850d28da83dd7c7245c9379cc483c0ff8 — MATCH (unchanged since start)

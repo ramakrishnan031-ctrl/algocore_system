@@ -33,3 +33,6 @@
 13-Dec-2026 21:56 IST AU2 checker section G DONE (11 open points: 1 NOT SUPPORTED as KNOWN DEFECT; 2, 4, 5, 8, 10, 11 CONFIRMED; 3 CONFIRMED with two exceptions; 6, 7, 9 CORRECTED)
 13-Dec-2026 21:56 IST AU2 checker backup 'section G done': SAVED AND VERIFIED wip/a11-fieldwork @ 1bb18582
 13-Dec-2026 21:56 IST AU2 checker section I DONE (7 observations; nothing found wrong in STUDY statements or approved records)
+13-Dec-2026 21:57 IST AU2 checker backup 'section I done': SAVED AND VERIFIED wip/a11-fieldwork @ 07227127
+13-Dec-2026 21:57 IST AU2 checker clone checks at the end (i) to (v) all MATCH; draft SHA-256 unchanged (recorded in START_LOG.md)
+13-Dec-2026 21:58 IST AU2 checker section H DONE (counts: records 26 CONFIRMED / 23 CORRECTED / 0 NOT SUPPORTED / 0 OUT OF SCOPE; no result changes; RQ-07 KNOWN DEFECT not supported; latent added to 7 records; slice lines 80/13; 2 proposed records; 17 sources added; scope notes H-1 to H-11); checker end time set; all sections A to I DONE

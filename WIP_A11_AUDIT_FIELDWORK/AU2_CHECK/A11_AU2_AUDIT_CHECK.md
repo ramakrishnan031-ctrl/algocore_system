@@ -4,7 +4,7 @@
 - Draft checked (read only): /home/user/a11_audit_fieldwork/AU2/A11_AU2_PROTECTION_FAILURE_RETRIES_EMERGENCY_EXIT_AUDIT_DRAFT.md
   SHA-256 at checker start: 09d9f2de712acd586f61549093cec01850d28da83dd7c7245c9379cc483c0ff8 (MATCH with the pinned value).
 - Baseline: legacy clone trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf); project records algocore_system at 5537631d1fcfc732617cc02c9da02064518fbf51 (5537631).
-- Checker start: 13-Dec-2026 21:00 IST. Checker end: (pending).
+- Checker start: 13-Dec-2026 21:00 IST. Checker end: 13-Dec-2026 21:59 IST.
 - Governing briefs: briefs/BRIEF_AUDIT_COMMON.md, briefs/BRIEF_AUDIT_CHECK_COMMON.md, briefs/BRIEF_AU2.md, briefs/BRIEF_AU2_CHECK.md (all SHA-256 MATCH; START_LOG.md).
 - Abbreviations as the draft: TRM orders/tgt_retry_manager.py; OP orders/order_placer.py; FEE orders/full_entry_engine.py; LIM orders/order_protocol_limit.py.
 
@@ -39,7 +39,7 @@ D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D
 | RQ-21 | CORRECTED | Facts confirmed: OP L403-404 quoted correctly (AU2-IS-026); OP L413-419 `_LEG_TO_EXIT_REASON` (EOD → "EOD_SQUAREOFF" L418); OP L3963-3975 insert with leg "EOD", L3976-3985 fill map `_LEG_EOD` with the FIX-165h comment (L3982), L3986-3995 track leg "EOD"; OP L2299 `exit_reason = _LEG_TO_EXIT_REASON[fill_entry.leg]`; OM L95-97 four exit reasons; OP L3835-3840 the resting-exit cancel reads SL and TGT legs only. Change (evidence; RESULT STAYS ISSUE): add AU2C-IS-007, docs/audit/system_audit_14jun2026.md L36 ("FIX-165h \| F09 \| P1 \| order_placer.py \| Emergency exit uses _LEG_SL instead of _LEG_EOD in fill_map") and L111-113 ("F09 — FIX-165h: Emergency exit wrong leg label (P1 BUG — FIXED) ... Used `_LEG_SL` in fill_map but `"EOD"` in DB/monitor → exit_reason would be `SL_HIT` instead of `EOD_SQUAREOFF`."), HISTORICAL, dated 14-Jun-2026. This dated record names the stored exit reason EOD_SQUAREOFF as the intended outcome of the fix, not only the leg label, so KNOWN DEFECT (d) fails on a record that states the outcome, not only on "the FIX-165h comment supports the label". The conflict with OP L403-404 ("reserved for eod_squareoff-originated tracks") stays unresolved: neither source is shown to be later-dated than the other (the BL-7d comment is undated in the file) and neither names the other, so "MATCH with a recorded conflict" is not available and ISSUE (consistency; the conflict) stands. The "no emergency value in the taxonomy" point is a FACT about OM L95-97 but, against AU2C-IS-007, it is not itself intent evidence for a different value. Scope note H-3. |
 | RQ-22 | CORRECTED | Facts confirmed: OP L3938-3947 (CRITICAL "order_placer.emergency_market_exit_failed", return False before the alert); OP L3889-3896 (CRITICAL "emergency_exit_skipped_already_flat", EXITING, return True before the alert); OP L4001-4009 quoted correctly (AU2-IS-025); alert only at OP L4010-4022; TRM L360-370 and L201-214 notify; the hard kill fires after the emergency exit in every caller whatever it returns (OP L2940-2944, L3622-3626, L3643-3647). Change (evidence wording; RESULT STAYS ISSUE): the search result "git grep for logging.Handler subclasses in non-test code: none" is inexact: one subclass exists, core/logger.py L431-433 `_PassthroughQueueHandler(logging.handlers.QueueHandler)`, which feeds only the file handlers through the QueueListener (core/logger.py L439-452); the module docstring states "Does not send alerts (handled by alerts/telegram_notifier.py)" (core/logger.py L33). The only other non-test addHandler is scripts/alert_watcher.py L479 (its own log file); that watcher delivers sentinel files written by alerts/critical.py (scripts/alert_watcher.py L5-9), not log records. So the conclusion (no handler forwards these log lines to an alert channel) stands, on a corrected search statement. |
 | RQ-23 | CORRECTED | Change (line only; RESULT STAYS ISSUE): the adapter's cancel is ZA L1058-1074 (limiter acquire L1058 outside the try; SDK call L1060-1067; any exception turned into success=False L1068-1074), not "ZA L1056-1071" (L1056 is the paper branch's return; the range stops before `success=False`, L1072). Facts confirmed: OP L4576-4635 (no None filter; adapter reached through the engine L4590-4595; CRITICAL "CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" on a raise L4610-4620 or success False L4622-4630; returns None); docstring L4582-4588 quoted correctly (AU2-IS-029); ZA L1021-1033 cancel_order(broker_order_id, variety="regular"); an acquire raise propagates and is caught by OP L4610; P2 calls OP L2753, L2776 (TGT not yet persisted), L3698 (atomic insert rolled back, L3690-3703) and L3856; Guard 2 reads only orders rows (OP L2697-2700). Note: the None id needs the exit retry's SL-only result (RQ-11), whose path needs an LTP-validation reject (see RQ-07, RQ-11); the TGT-retry branches (L2753, L2776) need no such answer, so "not minor" without "latent" holds for the record as a whole. |
-| RQ-24 | CORRECTED | Facts confirmed: TRM L98 cycle lock, L262-267 non-blocking acquire; TRM L313 and OP L3541 the two callers; OP L2697-2700 Guard 2 read; OP L2736-2740 placement; OP L2757-2769 spec and insert; no lock, marker or predicate spans them; ORC L4458-4463 recovery adopt marks the flag (L4461). Change (severity; RESULT STAYS ISSUE; heading becomes "ISSUE (latent)"): the OP L3541 caller runs only inside `_retry_limit_triple_exits` (OP L3491), which runs only for an entry queued by `_add_to_exit_retry` (OP L2912) or re-queued after a repeated LTP-validation reject (OP L3590-3595), i.e. only after a broker LTP-validation reject; that answer's form is not established (A04 OA-04, A04 AUDIT L2115-2127; AU2C-IS-004 exit_path_design L164), so the race needs a server answer other than the established ones: add "latent" with that basis, as for RQ-07 and RQ-11; "not minor" stays (a second live TGT). Section 12 severity counts change (section F). |
+| RQ-24 | CORRECTED | Facts confirmed: TRM L98 cycle lock, L262-267 non-blocking acquire; TRM L313 and OP L3541 the two callers; OP L2697-2700 Guard 2 read; OP L2736-2740 placement; OP L2757-2769 spec and insert; no lock, marker or predicate spans them; ORC L4458-4463 recovery adopt marks the flag (L4461). Change (severity; RESULT STAYS ISSUE; heading becomes "ISSUE (latent)"): the OP L3541 caller runs only inside `_retry_limit_triple_exits` (OP L3491), which runs only for an entry queued by `_add_to_exit_retry` (OP L2912) or re-queued after a repeated LTP-validation reject (OP L3590-3595), i.e. only after a broker LTP-validation reject; that answer's form is not established (A04 OA-04, A04 AUDIT L2115-2127; AU2C-IS-004 exit_path_design L164), so the race needs a server answer other than the established ones: add "latent" with that basis, as for RQ-07 and RQ-11; "not minor" stays (a second live TGT). Section 6.3 severity lists and section 12 point 6 change (section F). |
 | RQ-25 | CONFIRMED | OP L2708-2709 (`_PRODUCT_TO_INTENT.get(product, "INTRADAY")` on the ENTRY row's product); SS L1701-1729 (LEFT JOIN orders on leg 'ENTRY'); core/constants.py L5-10 (MIS, CO, CNC, NRML); FEE L213-236 straight to `self._limit.place_tgt_only` (docstring L225-231 quoted correctly, AU2-IS-036), the DELIVERY gate FEE L146-177 not on this route; OP L2784-2793 fill-map entry with order_protocol "LIMIT_TRIPLE"; OP L2326-2338 product from `_PROTOCOL_TO_PRODUCT` with "MIS" default and intent; cost calculator L2343-2351, release_used L2449-2453; ZA L575-602 (force_intraday_only coercion, CNC refused only when delivery_enabled is false); SYS L142, L155; OP L2614-2628 flag only after the SL-only persist; OP L2961-2965; main.py L3027-3044 (CncGttPlacer wired into FullEntryEngine). The reachability reasoning (a CO or CNC trade flagged only by a writer other than P1) and the latent basis are supported; no intent source found that admits a non-LIMIT_TRIPLE trade on this route. |
 | RQ-26 | CONFIRMED | Facts confirmed: PM L113-116 no rounding; LIM L557-577; ZA L563-569 (the snap call at L567-569, so A-062's corrected reference is right), ZA L1409-1463 `_snap_order_to_tick` (LIMIT to nearest tick, L1448-1450), ZA L675 PlacedOrder.price is the snapped value; LIM L616-622 returns `tgt_price=tgt_price` (L620) (its own value, not `placed.price`); OP L2748, L2757-2766, L2801; OP L3901-3910 and `_tick_for` L4026-4034 against ZA `_resolve_tick` L1383-1407 (same cache, same DEFAULT_TICK); OM L333 and L387 store a price of 0 or less as NULL; forensics L69 quoted correctly. Open point 2 (both readings checked; added sources AU2C-IS-008): OP L4183-4193 `_exit_price_mismatch`, "Tolerance = max(₹0.05, 0.2% of intended): absorbs tick rounding while still catching a real clamp" (L4186-4187), and OP L4203-4204, "the clamp's computed band output, not the read-back order row", both treat the persisted row as a read-back of what was placed, as OP L4231 (AU2-IS-028) does. These favour the "actually placed at the broker" (post-snap) reading. They do not state that a stored value must equal the broker's snapped value when the two differ, and the phrase "the gate-approved (clamped) price" (OP L2746) still names the gate output; the tolerance also absorbs a half-tick gap, so the verification itself does not fail on it. No uncited source settles condition (d); "contested" stays tenable, and no classification is given. The balance of sources is set out for Claude (scope note H-4). |
 | RQ-27 | CORRECTED | Facts confirmed: OP L649-653 (map, lock, feed, flag as instance attributes); the map is written only at L3387 and L3595 and deleted only at L3485 (grep of OP); no persistence or rebuild; TRM L24-25 and docs/SYSTEM_MAP.md L1388 quoted correctly (the latter is the P1 GTT map, an analog); TTL OP L450, checked at L3510-3520. Change (evidence; RESULT STAYS ISSUE (latent)): the record says "no legacy text states whether the exit-retry queue should survive a restart" but does not weigh the H-3 TTL rationale it cites elsewhere (AU2-IS-015): "a fire delayed past it means the feed was silent for minutes, by when G5b (~15-30s recovery SL) + the reconciler duplicate-exit/CHECK defense have already protected the position — so a stale entry is dropped, not placed." (OP L444-449). By that design an unserviced queue entry is backed by G5b's recovery SL (A12, pointer), so the record should state that the designed backstop for a dropped entry is outside A11 and that the remaining basis of the weakness is the absence of any database trace of the pending step (for recovery code or an operator); "Rama's intent would be needed" stays apt. The source does not say the queue should survive a restart, so the weakness basis still stands. |
@@ -519,7 +519,75 @@ STATUS: DONE (11 open points, each with a verdict)
 | 11 | E-063 to E-077 | CONFIRMED (15 of 15) | Each outcome and its records right (section B.3): E-063 RQ-32, RQ-36 (TRM L53-98); E-064 to E-071 RQ-36 (and RQ-03 for E-066, E-067; clean path TRM L136-137); E-072, E-073 RQ-33 (and RQ-43); E-074 RQ-36 (TRM L260-267, non-blocking acquire L262-267); E-075 RQ-01, RQ-02, RQ-03, RQ-37, RQ-34, RQ-24, RQ-06 (TRM L269-324); E-076 RQ-35, RQ-33, RQ-04, RQ-30 (TRM L326-383); E-077 RQ-33, RQ-35 (TRM L385-394). |
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### H.1 Summary counts
+| Count | Value |
+|---|---|
+| Records checked | 49 (RQ-01 to RQ-49) |
+| CONFIRMED | 26 (RQ-02, RQ-12, RQ-16, RQ-18, RQ-19, RQ-25, RQ-26, RQ-28, RQ-30, RQ-32 to RQ-47, RQ-49) |
+| CORRECTED | 23 (RQ-01, RQ-03, RQ-04, RQ-05, RQ-06, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-13, RQ-14, RQ-15, RQ-17, RQ-20, RQ-21, RQ-22, RQ-23, RQ-24, RQ-27, RQ-29, RQ-31, RQ-48) |
+| NOT SUPPORTED | 0 |
+| OUT OF SCOPE | 0 |
+| Results that change | none (31 ISSUE, 0 UNKNOWN, 18 MATCH as the writer) |
+| KNOWN DEFECT verdicts | RQ-07: KNOWN DEFECT (provisional) NOT SUPPORTED, (c) not established (the only one the writer gave; the record stays ISSUE, now "latent"). RQ-06 and RQ-26: "contested", none given, CONFIRMED. RQ-15: (c) "fails", not "not established" (not given unchanged). RQ-29: (d) at most contested, not "fails" (not given unchanged). RQ-21: (d) fails on a dated record naming the outcome (AU2C-IS-007). RQ-01: (d) fails also because the sources conflict. All other considerations confirmed. After the check: 0 given, 2 contested, 19 considered and not given, 10 not considered. |
+| Severity corrections | "latent" added to 7 records: RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-24, RQ-31 (exit-retry reachability: a broker LTP-validation reject whose form is not established, A04 OA-04); RQ-11's "not latent" withdrawn; latent basis widened for RQ-05 and completed for RQ-29. No "minor" changed. After the check: latent 15, minor 2, none 1, not minor (no other word) 13. |
+| Slice lines (93) | CONFIRMED 80, CORRECTED 13 (A-036, A-040, A-045, A-048, A-050; FH-25, FH-29, FH-36; STUDY 4.3, 4.5, 4.10, statements line; H line) |
+| Inherited and added-side items | 23 rows (16 inherited, 7 added-side), all CONFIRMED (section E) |
+| Writer's sections 5 to 12 | 127 items (3 missing items included): 109 CONFIRMED, 18 CORRECTED (section F) |
+| Open points of BRIEF_AU2_CHECK | 11: point 1 NOT SUPPORTED (as a KNOWN DEFECT); points 2, 4, 5, 8, 10, 11 CONFIRMED; point 3 CONFIRMED with two exceptions (FH-36, STUDY 4.10); points 6, 7, 9 CORRECTED (section G) |
+| Proposed new records | 2: proposed RQ-50 (ISSUE, not minor: an accepted emergency order whose persist, registration or track step fails is logged at ERROR only and left partly or wholly unrecorded while the trade is EXITING, OP L3962-3999); proposed RQ-51 (UNKNOWN / NOT ESTABLISHED with a MATCH part: the classifier's 16418 test reads `kite_status_code`, which A04 OA-04 records as the HTTP status, OP L3345-3348). Missed items not proposed as records: 1 (RQ-42 note). |
+| Sources added | 17 (AU2C-IS-001 to AU2C-IS-019; AU2C-IS-011 and AU2C-IS-015 withdrawn as duplicates of AU2-IS-059 and AU2-IS-068) |
+| Corrections to cited sources | 8 rows (section D.3) |
+
+### H.2 Clone checks at the end (13-Dec-2026 21:57 IST; also in START_LOG.md)
+| Check | Result |
+|---|---|
+| (i) algocore_system HEAD | 5537631d1fcfc732617cc02c9da02064518fbf51 — MATCH |
+| (ii) algocore_system `git --no-optional-locks status --short` | empty — MATCH |
+| (iii) legacy clone HEAD | 970aabf3c78d777d9d34549e021f7c8e756c7bdb — MATCH |
+| (iv) legacy clone `git --no-optional-locks status --short` | empty — MATCH |
+| (v) legacy clone, writable non-link files | none — MATCH |
+| Draft SHA-256 at the end | 09d9f2de712acd586f61549093cec01850d28da83dd7c7245c9379cc483c0ff8 — MATCH (unchanged) |
+
+### H.3 Scope notes for Claude (the checker decides nothing for the project)
+- H-1 (RQ-07; writer's section 12, point 3). This check finds the KNOWN DEFECT (provisional) not supported: condition
+  (c) is not established, because the case needs a broker LTP-validation reject whose form is not established (A04
+  OA-04) and, for any effect on other entries, a tick for an earlier subscribed entry, while no boot path subscribes a
+  token (AU2C-IS-005). If Claude treats the HISTORICAL accounts (AU2C-IS-003 L35; AU2C-IS-005) as enough to establish
+  the reject, two readings would remain, and the most the record could carry is "contested", not a KNOWN DEFECT.
+- H-2 (RQ-01). The result stays ISSUE as a conflict between sources that the code resolves one way (KS L514-515 and the
+  uncited KS L565 against the literal TRM L29-30, L272 and SYSTEM_MAP L1872-1873); "SOFT_KILL does not start" what TRM
+  L272 names is INTERPRETATION. Draft question D-01 should carry KS L565.
+- H-3 (RQ-21). The conflict between OP L403-404 ("EOD is reserved for eod_squareoff-originated tracks") and the FIX-165h
+  record that names EOD_SQUAREOFF as the intended exit reason of the emergency fill (AU2C-IS-007, 14-Jun-2026) is
+  unresolved (neither later-dated nor naming the other). A draft Rama question (D-06, section F.4) is offered for
+  Claude's decision; nothing is raised.
+- H-4 (RQ-26). "Contested" stays tenable. The uncited verification docstrings (OP L4183-4193, L4203-4204, AU2C-IS-008)
+  and OP L4231 favour the post-snap reading of "actually placed at the broker", but none states that the stored value
+  must equal the broker's snapped value; Claude may weigh the balance.
+- H-5 (latent basis, across parts). This check treats a broker LTP-validation reject as a server answer whose form is
+  not established (A04 OA-04; AU2C-IS-004 L164), so every case reachable only through the exit retry is "latent"
+  (RQ-07 to RQ-11, RQ-24, RQ-31; RQ-27 already so). The same basis would apply to any other part's record on the first
+  placement's LTP-validation branch (OP L2911-2919, P1's side); Claude may want one rule across AU1 and AU2.
+- H-6 (writer's section 12, point 7 (a)). The renumbering of the MATCH IDs left the draft internally consistent except
+  FH-36 and STUDY 4.10 (RQ-11 named instead of RQ-26); whether the shifted IDs are accepted or restored is Claude's
+  decision under BRIEF_AUDIT_COMMON section 6.
+- H-7 (proposed records). Proposed RQ-50 covers a failure branch (OP L3996-3999) no AU2 record covers (FH-29; P2-S154).
+  Proposed RQ-51 takes the A11 side of the 16418 half of the classifier (FH-25); A04 OA-04 and A10 AS-13 (analog)
+  already hold the field question, so Claude may prefer a pointer instead of a record. Their final IDs are Claude's.
+- H-8 (OPEN FOR RAMA). RQ-06's "Depends on: P7-S132" should read "none" (its abort reaches neither the emergency exit
+  nor the hard kill). RQ-07 and RQ-09 can leave a DELIVERY trade's queued entry unserviced without a restart, a case
+  next to P7-S130's restart case; as P7-S130 is worded, no marker is required. No answer, owner topic or relabelling
+  of P7-S129, P7-S130 or P7-S132 is given here.
+- H-9 (A13 pointer). RQ-14, RQ-17 and A-050 treat the hard kill's flatten as its trade pass only; the broker-position
+  sweep (KS L1911-2010, AU2C-IS-014) acts on an EXITING trade's position too. Whether an unfilled emergency LIMIT and
+  the sweep's order can both fill (a double exit) is A13's (call and consequence); the section 5 A13 row should name it.
+- H-10 (missed item). The exit retry's verification runs inside its registration try (OP L3706-3776); no raise source
+  was shown, so no record is proposed; noted at RQ-42 for Claude's information.
+- H-11 (this check's own revision). After the section F review, RQ-08, RQ-10 and RQ-31 were moved from CONFIRMED to
+  CORRECTED, and RQ-09 and RQ-29 given a further change, so that the latent basis is applied consistently (logged in
+  PROGRESS_LOG.md at 21:52 IST); the section B and C verdicts were not affected.
 
 ## Section I — Records observations (not counted; nothing changed)
 STATUS: DONE (7 observations; no STUDY statement or approved record found wrong)

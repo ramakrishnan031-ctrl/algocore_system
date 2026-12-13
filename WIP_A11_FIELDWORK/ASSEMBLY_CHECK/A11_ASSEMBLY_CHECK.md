@@ -1767,7 +1767,53 @@ G.8 Counts: CONFIRMED 12 (G.1, G.2, section 2, section 15, section 16, 1.7, G.4 
 18, G.6, 1.4, 1.5 form); CORRECTED 2 (AC-09, AC-10); MISSED 0.
 
 ## H. Labels, prohibitions, scope and security
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 13:04 IST)
+
+The ten files: the STUDY and the nine evidence files.
+
+H.1 Labels and classification.
+- No statement or item in the ten files carries the label KNOWN DEFECT (provisional): a search for the label in the
+  label position of every statement line (- Pn-Snnn / Pn-Mnn / INV-Snn followed by its label) finds 0. Every other
+  occurrence is a test that ends without the label (section G, 1.7) or a copied earlier-topic classification.
+  Verdict: CONFIRMED.
+- ISSUE and MATCH (tools/h_class.py): outside EV-HO and the parts' inherited-item sections, the only occurrences are
+  negations ("no ISSUE or MATCH"), checksum or start-log "MATCH" words (P7-S001, EV-P7 L67) and the ledger's L1-093
+  classification quoted in P1-S164 item (4) (EV-P1 L2072-L2084). Inside EV-HO and the inherited-item sections they
+  are the ledger's classifications copied unchanged. A11 classifies nothing. Verdict: CONFIRMED.
+- "approved": every occurrence outside "not approved" names the A01 to A10 records, the Master System Investigation
+  Index ("answered by the approved index", P6-S142, P7-S131, EV-P7 L1503, L2040, L2045, EV-P6 L1709), or quotes D-52 or
+  the ledger in EV-HO (L17, L1556, L1679, L2619); none describes an A11 file as approved. Verdict: CONFIRMED.
+- Status line: all ten files carry "**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and
+  Claude's independent check; not reviewed by ChatGPT; not approved." (line 3 or 4 of each). Verdict: CONFIRMED.
+
+H.2 Paper mode (tools/h_paper.py: 93 occurrences of "paper", any case, in the ten files: STUDY 5, EV-P1 4, EV-P2 16,
+EV-P3 7, EV-P4 8, EV-P5 24, EV-P6 9, EV-P7 13, EV-INV 1, EV-HO 0). Read one by one:
+- The Live-only rule and scope lines: STUDY L25; EV-P5 L28.
+- Recorded removals: EV-P2 L5 and the P2-S088 Resolution line (L621-622); EV-P5 L5 and the P5-S105 and P5-S107
+  Resolution lines (L1348, L1380-1381); P2-M03 not carried (EV-P2 L5, STUDY L1018); P7-S015's one-line naming of SS
+  L1125 (P-5; EV-P7 L273-280; STUDY L595). As BRIEF_ASSEMBLY rule 8 and the E4 records require.
+- One-line namings of a paper-only path, not traced: P1-S002 (EV-P1 L75 and its draft quote L90), P3-S013, P3-S077,
+  P4-S066, P4-S075, P4-S114, P4-S122, P5-S006, P5-S044, P5-S059, P5-S069, P5-S088, P5-S106, P6-S040, P6-S074, P7-S006
+  row (map P2-M03), P7-S073, P7-S079, the Check lines that cite paper line numbers, EV-INV L338 (a function name),
+  P2-S004 and P3-S001 ("no paper/live branch"), P2-M04 ("before the paper branch"), STUDY L544.
+- Not in either class: three final texts describe paper-mode behaviour as a result: P2-S143 (EV-P2 L1071-1073: "So in
+  paper mode the emergency exit always takes the MARKET branch (P2-S145)"), P2-S161 (EV-P2 L1213: "In paper mode it
+  marks a known paper order CANCELLED and returns success=True for any id"), P2-S164 (EV-P2 L1239, INTERPRETATION: "in
+  paper mode the adapter reports success ... and OP logs "cancel_ok""); and three state the paper branch's return
+  value in a parenthesis: P3-S064 (EV-P3 L847), P5-S065 (EV-P5 L825), P6-S026 (EV-P6 L276). They come from the drafts,
+  the checks confirmed them and no E4 record removes them, so the assembler was right to carry them (rule 8 removes
+  only what the records say); but the assembly log's Notes for Claude do not report them (rule 7). Verdict: MISSED
+  (finding AC-11; for Claude: whether these sentences stand under Document 08, section 2).
+
+H.3 Scope. The STUDY studies the nine paths and FH-01 to FH-35 and cites FH-36 to FH-38 only (section 1.2; no FH
+above 38 occurs); no earlier topic's ID, owner, classification, status or treatment is changed (section F); no V2
+design, repair or recommendation occurs in the STUDY's text (a search for recommend, should, V2, proposal finds the
+scope line L26 and "V2" as the configuration switch name at L366 only). Verdict: CONFIRMED.
+
+H.4 Security. `python3 -I /home/user/a11_fieldwork/tools/scan_identifiers.py /home/user/a11_fieldwork/ASSEMBLY`:
+"SCANNED 151 files; FINDINGS 0". Verdict: CONFIRMED.
+
+H.5 Counts: CONFIRMED 7 (H.1 four, H.3, H.4, and H.2 for the removals and namings); CORRECTED 0; MISSED 1 (AC-11).
 
 ## I. Code sample
 STATUS: IN PROGRESS

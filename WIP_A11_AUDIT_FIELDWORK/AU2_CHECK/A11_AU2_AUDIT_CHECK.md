@@ -340,7 +340,7 @@ the exclusions was opened. Project records were read in /home/user/algocore_syst
 |---|---|---|
 | AU2-IS-046 (forensics L257-261, "LATENT, narrow") | Stale on the broker rule against two later-dated texts (AU2C-IS-004, 03-Sep-2026; AU2C-IS-017, 10-Sep-2026); the legacy word "LATENT" is not this project's severity term | RQ-20 |
 | AU2-IS-026 (OP L400-405) against OP L3982 | The conflict stays unresolved (neither dated later nor naming the other), but the FIX-165h side is a dated record that names the exit reason (AU2C-IS-007), not only a code comment | RQ-21 |
-| AU2-IS-012 (OP L141-160) | Its L158-159 names "the reverse-aware kill-flatten sweep" as part of the designed protection; the writer's RQ-14 and RQ-17 treat the flatten as the trade pass only | RQ-14, RQ-17 |
+| AU2-IS-012 (OP L141-160) | Its L156-158 ("NOT as protection for a naked position (which FIX-148 + the reverse-aware kill-flatten sweep already handle)") names "the reverse-aware kill-flatten sweep" as part of the designed protection; the writer's RQ-14 and RQ-17 treat the flatten as the trade pass only | RQ-14, RQ-17 |
 | AU2-IS-015 (OP L444-450) | Cited for RQ-07, RQ-10, RQ-40 but not weighed in RQ-27, where its G5b backstop bears on the weakness basis | RQ-27 |
 | AU2-IS-068 (OP L2781-2783, L2811-2813) | The quoted words omit "a track failure means a fill may not auto-update the DB, but the reconciler is the backstop" (L2811-2812), which bears on proposed RQ-50 | proposed RQ-50 |
 | AU2-IS-054 (OP L3870-3872) | Right; RQ-48 and section 7 item 6 cite it as "L3871-3872" | RQ-48; section F |
@@ -389,7 +389,117 @@ lines with "also: AU2"; each is marked "disposition in AU<k>" with the right pri
 | R-49 A09 PD-19 | "MATCH" as EV-HO L2248 | OP L2715 (positivity tests on the inputs OP L2714 and on the result OP L2723, tgt_initial fallback OP L2724) and OP L3565 (no test; P2-M04); call site and use only; RQ-05, RQ-29 | "disposition in AU5" (manifest L370: AU5, also AU1, AU2) | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12; recomputed totals
-STATUS: IN PROGRESS
+STATUS: DONE (sections 5 to 12 item by item: 127 items including 3 missing items, 109 CONFIRMED, 18 CORRECTED; totals recomputed in F.9)
+
+Method: every file:line in sections 5 to 12 was re-read at 970aabf; the 71 intent sources of section 9 were checked by
+re-reading each cited range and finding each quoted fragment in it (116 fragments; every one present once line wraps and
+the source's own bold or back-tick markup are allowed for); the "Cited in" column of section 9 was compared with the
+records' own citations by tools/is_citations.py (read-only, on the draft only). Counts of F.1 to F.8: section 5, 11 rows;
+section 6, 4 subsections; section 7, 15 rows plus 1 missing item; section 8, 5 rows plus 1 missing item; section 9, 71
+rows; section 10, 4 items; section 11, 5 rows plus 1 missing item; section 12, 9 points (the missing items are counted
+as CORRECTED against the section that omits them).
+
+### F.1 Section 5 (handoffs; 11 rows)
+| Row | Verdict | Note |
+|---|---|---|
+| A01 | CORRECTED | Call sites right: TRM constructed main.py L3143-3155 (kill switch L3148), started L3977, stopped L1756-1760, health L4080; holiday guard L2098-2102; FIX-060 L1628-1629. Change: the form "P7-S132 SQ2 open" attaches to RQ-29's shutdown part only; RQ-06's shutdown part is a TGT-only abort that reaches neither the emergency exit nor the hard kill (section A, RQ-06 (3); section G, point 7), so it stays a pointer without the open-question form. |
+| A02 | CONFIRMED | No key for the exit retry's TTL or MAX_RETRIES, the emergency order type or the TGT retry's window (git grep of config/**/*.yaml and CL; section D, family 1). |
+| A03 | CONFIRMED | RQ-04, RQ-14, RQ-15, RQ-34, RQ-35; L1-090 stays A09's UNKNOWN. |
+| A04 | CORRECTED | Subjects right (ZA L567-569, L1383-1463; validation; limiter; cancel; positions; R-09; R-38; OA-07). Change: add A04 OA-04 (AU2C-IS-002): what `kite_status_code` holds decides whether the LTP-validation classifier's numeric half can match (OP L3345-3348) and so the reachability basis of the exit-retry records (RQ-07 to RQ-11, RQ-24, RQ-29, RQ-31; section A) and proposed RQ-51; contract only. |
+| A05 | CONFIRMED | RQ-07, RQ-08, RQ-44, RQ-45. |
+| A09 | CONFIRMED | FH-36 cited only (LIM L560, OP L2715, OP L3565); L1-084 and R-49 to AU5. |
+| A10 | CONFIRMED | OM L387 (`spec.price > 0` on None), OM L95-97 (four exit reasons), FIX-028 texts (OIR A10-40 cited only). |
+| A12 | CONFIRMED | ORC L4458-4463; the stuck-EXITING reader (ORC L1500-1523). Note: if proposed RQ-50 is adopted, the same reader is the only backstop for an accepted emergency order left with no orders row or fill-map entry (ORC L1503-1515, AU2C-IS-010), within the subject already named. |
+| A13 | CORRECTED | Subjects right as far as they go. Change: add the hard kill's broker-position sweep (KS L1911-2010; AU2C-IS-014), which acts on a non-zero broker position of a symbol not handled in the trade pass, whatever the local status, i.e. on an EXITING trade's position (section A, RQ-14, RQ-17), and add RQ-17 to the records (its severity names "the flatten set"). Call and consequence only. |
+| A14 | CONFIRMED | alerts/delivery.py L74 `send_alert_recorded`; RQ-22, RQ-48. |
+| A15 | CONFIRMED | Health snapshot (TRM L216-240); effect counters TRM L312 and OP L3873. |
+
+### F.2 Section 6 (totals; 4 subsections)
+| Item | Verdict | Note |
+|---|---|---|
+| 6.1 Records by result | CONFIRMED | 31 ISSUE (RQ-01 to RQ-31), 0 UNKNOWN, 18 MATCH (RQ-32 to RQ-49); "with MATCH parts" RQ-05, RQ-06, RQ-12, RQ-26, RQ-30 as the records' result lines state (draft L471, L503, L697, L1160, L1309). No result changes in this check. Note: the headings of RQ-06 and RQ-26 say "(ISSUE)" while their result lines carry the MATCH part. |
+| 6.2 KNOWN DEFECT | CORRECTED | Each list matches the records' own texts at the draft, but: (1) RQ-07's KNOWN DEFECT is not supported ((c) not established; section A), so "Given" becomes none and RQ-07 moves to "Considered and not given ((c) not established)"; (2) RQ-15: "(c) fails, (d) fails", not "(c) not established" (section A); (3) RQ-29: "(c) not established; (d) at most contested" (section A); (4) RQ-21's (d) fails on a dated record naming the exit reason (AU2C-IS-007), not only on the FIX-165h comment; RQ-01's (d) fails also because the sources conflict (section A). |
+| 6.3 Severity words | CORRECTED | "latent" must be added to RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-24 and RQ-31 (each case needs a broker LTP-validation reject, a server answer whose form is not established, A04 OA-04; the writer's own RQ-27 basis, draft L1198); RQ-11's "not latent" is not supported; only RQ-01 stays "not latent". "minor" (RQ-12, RQ-30), "no severity word" (RQ-15) and "not minor" for the rest are right. Recomputed lists in F.9. |
+| 6.4 Slice lines | CONFIRMED | 93 of 93 (A 29, B 16, C 0, D 0, E 15, F 18, G 14, H 1) as AU2_ALLOCATION.txt; this check's verdicts on them: 80 CONFIRMED, 13 CORRECTED (section B). |
+
+### F.3 Section 7 (could not establish; 15 rows)
+| # | Verdict | Note |
+|---|---|---|
+| 1 | CONFIRMED | P2-S185; SYS L486-490, L206. |
+| 2 | CONFIRMED | RQ-02. |
+| 3 | CONFIRMED | RQ-04; core/schema.sql L291-300. |
+| 4 | CONFIRMED | RQ-07, RQ-08, RQ-09, RQ-27. |
+| 5 | CONFIRMED | RQ-11. |
+| 6 | CORRECTED | Line only: the HISTORICAL comment "0 executions ever" is OP L3870-3871 (the comment runs L3870-3872; AU2-IS-054 cites L3870-3872 correctly), not "OP L3871-3872". |
+| 7 to 15 | CONFIRMED | Each row's reason and records right (RQ-23; RQ-13, RQ-24; RQ-20 with OIR A04-17 OPEN; RQ-09, RQ-22; RQ-25; RQ-26; RQ-29 with P2-M05 and P7-S092; RQ-15; RQ-29 to A13). (9 rows.) |
+| missing 16 | CORRECTED | Add: whether a broker LTP-validation reject reaches the classifier, and in which form (`kite_status_code` holding the HTTP status or Kite's code; the message text): A04 OA-04 (AU2C-IS-002), A04 OA-27; static reading cannot settle it; bears on RQ-07 to RQ-11, RQ-24, RQ-29, RQ-31 and proposed RQ-51. |
+
+### F.4 Section 8 (draft Rama questions; 5 rows)
+| ID | Verdict | Note |
+|---|---|---|
+| D-01 | CORRECTED | Question right; sources incomplete: add KS L565 "Activate SOFT_KILL: block new entry orders; allow exits and monitoring." (AU2C-IS-001) beside KS L514-515, and TRM L272 "never place TGTs while a kill/flatten is in progress" (AU2-IS-062) beside TRM L29-30. |
+| D-02 | CONFIRMED | TRM L29-30, L280-290; A01 C11 and OIR A01-09 as quoted. |
+| D-03 | CONFIRMED | KS L694-698; OP-NS5 and Decision 7. Note: KS L1911-1915 (AU2C-IS-014) states the kill's flatten purpose ("must leave NO live broker position") but, like the others, does not address another trade's pending exit order during a kill, so the question still stands as worded. |
+| D-04 | CONFIRMED | PH L28; A04 PR-10. |
+| D-05 | CORRECTED | Question right; sources incomplete: the H-3 TTL comment (OP L444-449, AU2-IS-015, already cited in RQ-40) names G5b's recovery SL and the reconciler as the protection for an unserviced exit-retry entry ("so a stale entry is dropped, not placed"), which bears on the question's second half; it says nothing of a restart, so the question stays open (section A, RQ-27). |
+| missing D-06 | CORRECTED | RQ-21 rests on a conflict the code resolves one way and that no later or naming source settles (OP L403-404 against FIX-165h, AU2C-IS-007), the case section 8 says it serves; a draft question is missing, for Claude: "Should the fill of an emergency exit be stored with the exit reason EOD_SQUAREOFF, as FIX-165h records, or with a value of its own, given that the EOD leg is described as reserved for EOD square-off?" (scope note H-3). |
+
+### F.5 Section 9 (intent sources; 71 rows)
+| ID(s) | Verdict | Note |
+|---|---|---|
+| AU2-IS-001 to AU2-IS-011, AU2-IS-013 to AU2-IS-045, AU2-IS-047 to AU2-IS-067, AU2-IS-069 to AU2-IS-071 (68 rows) | CONFIRMED | File, lines and quoted words found as cited at 970aabf (fragment check above); kinds and dates as the sources give them; "Cited in" matches the records' citations (tools/is_citations.py). Notes, not changes: AU2-IS-052 is cited in RQ-07 by its lines (ZA L1383-1390) without the ID; AU2-IS-063 is listed for RQ-36, whose row cites the code range TRM L164-214 that holds the quoted docstring, not the quoted words; AU2-IS-056 is listed as context only. |
+| AU2-IS-012 | CORRECTED | Quotes right. Characterisation incomplete: L156-158 says the naked-position protection is "FIX-148 + the reverse-aware kill-flatten sweep", which bears on RQ-14 and RQ-17 (not listed in "Cited in"; section D.3). |
+| AU2-IS-046 | CORRECTED | Quotes right (L49, L68, L130-131, L257, L262). Characterisation: on the MARKET-without-protection point (L257-261, "LATENT, narrow") it is the earlier text, superseded in date by AU2C-IS-004 (03-Sep-2026) and AU2C-IS-017 (10-Sep-2026); "LATENT" is the legacy record's word, not this project's severity term (section D.3; RQ-20). |
+| AU2-IS-068 | CORRECTED | Quotes right but incomplete for the use made of it: the same comment says "a track failure means a fill may not auto-update the DB, but the reconciler is the backstop" (OP L2811-2812), which bears on proposed RQ-50 as well as RQ-46. |
+
+### F.6 Section 10 (records depending on P7-S129, P7-S130, P7-S132; 4 items)
+| Item | Verdict | Note |
+|---|---|---|
+| P7-S129 none | CONFIRMED | STUDY L971 (P5 SQ-2; the CO TGT exit's `is_gtt` test) is not met by P2's code. |
+| P7-S130: RQ-27 | CONFIRMED | STUDY L973; the DELIVERY trade queued at a stop. |
+| P7-S132 SQ2: RQ-29; RQ-06 (shutdown part) | CORRECTED | RQ-29 right (its shutdown abort on the TGT leg ends in the emergency exit and the hard kill with a live SL unrecorded, the route and outcome of STUDY L975 with P7-S092 and P7-M01). RQ-06 is to be removed: its abort is in a TGT-only placement and ends as a "failed" count (TRM L314-320) or in the exit retry's SL-exists branch, reaching neither the emergency exit nor the hard kill (section A, RQ-06 (3)). |
+| "Not dependencies" paragraph | CONFIRMED | P7-S131 answered (STUDY L980); P7-S119 to P7-S128 allocation notes (STUDY L965, L984-1000); RQ-25, RQ-10 and RQ-40 meet SQ-1's and SQ-2's subjects without changing the notes. |
+
+### F.7 Section 11 (records observations; 5 rows)
+| # | Verdict | Note |
+|---|---|---|
+| 1 | CONFIRMED | config/expected_managers.yaml L193 "main.py:2722"; TGTRetryManager is constructed at main.py L3144. |
+| 2 | CONFIRMED | L195 "tgt_retry_manager.py:306"; TRM L306 is the `_is_due` test, L312 the counter, L313 the call. |
+| 3 | CONFIRMED | Guard 2's comment is OP L2697; code L2698-2700. |
+| 4 | CONFIRMED | No EV-P2 statement was found wrong in this check either (section I). |
+| 5 | CONFIRMED | P2-S208 (EV-P2 L1800 onward) does not index P2-S031's or P2-S120's subject. |
+| missing 6 | CORRECTED | Add: the same census file's emergency row, config/expected_managers.yaml L310-316 (AU2C-IS-016), has stale line references too ("main.py:2639", actual OrderPlacer construction main.py L3061; effect point "order_placer.py:3849", actual method start OP L3860, counter L3873); and the SLICE2.5-P1 comment over `delivery_enabled` (SYS L151-155, AU2C-IS-012) is stale against the committed value `true`. No effect on any record. |
+
+### F.8 Section 12 (scope notes and open points; 9 points)
+| Point | Verdict | Note |
+|---|---|---|
+| 1 (Q7) | CORRECTED | Each statement and record reference right (trades table RQ-33, RQ-34, RQ-04; orders-table reads only: Guard 1 SS `get_sl_order_for_trade`, Guard 2 OP L2697-2700, the exit retry's SL read OP L3536, the resting cancel OP L3835-3840; RQ-28, RQ-29, RQ-23, RQ-24, RQ-40; RQ-27; RQ-49, RQ-16, RQ-17, RQ-14, RQ-21; RQ-13, RQ-31; RQ-26, RQ-25). Incomplete: (a) a further divergence point, an accepted emergency order whose persist, registration or track step fails, leaving the order without an orders row or fill-map entry while the trade is EXITING (proposed RQ-50); (b) on the emergency exit, the hard kill's broker-position sweep acts on the same symbol whatever the local status (KS L1911-2010; section A, RQ-14, RQ-17); (c) "Kill state ... P2's exit paths do not read it" is right for the exit retry and the emergency exit, while the TGT retry reads it with the entry default (RQ-01). Section G, point 9. |
+| 2 | CONFIRMED | SQ-1 and SQ-2 stay P7-S119 and P7-S120 (STUDY L984, L986). |
+| 3 | CORRECTED | KNOWN DEFECT for RQ-07 is not supported: (c) not established (section A, RQ-07; section G, point 1). The evidence named shows that a symbol missing from the cache can be placed (ZA L1383-1390; SYSTEM_MAP L1415), but the case needs a broker LTP-validation reject whose form is not established (A04 OA-04) and, for any effect on other entries, a tick for an earlier subscribed entry; "the placer's default (OP L555, L961)" should cite the constructor default OP L572 (stored L617, used L961; L555 is the class docstring's example). |
+| 4 | CONFIRMED | RQ-30 (P2-S031) and RQ-31 (P2-S119, P2-S120) checked (section G, point 4). |
+| 5 | CONFIRMED | Both readings checked; "contested" stands for RQ-06 and RQ-26 (section G, point 2). |
+| 6 | CORRECTED | The list names RQ-25, RQ-29 and RQ-28 only; add the exit-retry records whose reachability rests on a broker LTP-validation reject (RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-24, RQ-31; RQ-27 already states it). |
+| 7 | CONFIRMED | (a) the IDs as they stand are consistent: every reference in sections 1, 2 and 5 to 12 points to the record with that subject except FH-36 and STUDY 4.10 (section G, point 3); the renumbering itself is for Claude (scope note H-6). (b), (c): the progress log is outside this check's read set (AU2/PROGRESS_LOG.md not opened); recorded as the writer states. |
+| 8 | CONFIRMED | D-01 to D-05 drafts only; F.4 adds D-06 for Claude and corrects D-01 and D-05 sources. |
+| 9 | CONFIRMED | Boundaries kept in the records checked; no credential, account or exposure subject examined. |
+
+### F.9 Recomputed totals (after this check; proposed records shown separately)
+| Total | Writer | After this check | If proposed RQ-50 and RQ-51 are adopted |
+|---|---|---|---|
+| ISSUE | 31 | 31 (no result changes) | 32 (+ RQ-50) |
+| UNKNOWN / NOT ESTABLISHED | 0 | 0 | 1 (+ RQ-51, with a MATCH part) |
+| MATCH | 18 | 18 | 18 |
+| Records | 49 | 49 | 51 |
+| KNOWN DEFECT (provisional) given | 1 (RQ-07) | 0 | 0 |
+| KNOWN DEFECT contested, none given | 2 (RQ-06, RQ-26) | 2 (RQ-06, RQ-26) | 2 |
+| KNOWN DEFECT considered, not given | 18 | 19 (RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31) | 20 (+ RQ-50: (a) holds, (b) fails); RQ-51 "not considered" in A04 OA-04's form |
+| KNOWN DEFECT not considered, (a) fails | 10 | 10 (RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30) | 10 |
+| latent | 8 (RQ-02, RQ-05, RQ-18, RQ-19, RQ-25, RQ-27, RQ-28, RQ-29) | 15 (RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31) | 15 |
+| minor | 2 (RQ-12, RQ-30) | 2 | 2 |
+| no severity word | 1 (RQ-15) | 1 | 1 (+ RQ-51 "not established") |
+| not minor, no other word | 20 | 13 (RQ-01, RQ-03, RQ-04, RQ-06, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20, RQ-21, RQ-22, RQ-23, RQ-26) | 14 (+ RQ-50) |
+| stated "not latent" | RQ-01, RQ-11 | RQ-01 | RQ-01 |
+| Slice lines dispositioned | 93 / 93 | 93 / 93 (80 CONFIRMED, 13 CORRECTED) | 93 / 93 |
 
 ## Section G — Open points of the checker brief
 STATUS: IN PROGRESS

@@ -27,3 +27,4 @@
 13-Dec-2026 12:55 IST assembly checker section G: sections 17 and 18 tested by script (tools/g_sec1718.py, g_sec17b.py) done
 13-Dec-2026 12:56 IST assembly checker section G: 1.7 table (18 rows, 25 statements read) and 1.8 table (34 rows, tools/g_q.py) checked done
 13-Dec-2026 12:57 IST assembly checker section G: sections 2, 15 and 16 read against cited statements (about 45 statement contexts) done
+13-Dec-2026 12:59 IST assembly checker section G: sections 3 and 4 read; token test of sections 3-14 (tools/g_tok.py); about 30 statement contexts done

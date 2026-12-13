@@ -1107,14 +1107,25 @@ section 7).
 | CE-06 | Whether an entry fill can be handled while the shutdown event is set and the limiter waits | The documented shutdown sequence is P7-S132, OPEN FOR RAMA | FP-02 |
 | CE-07 | Whether `track` can fail on P1's routes under the documented set-up | `track` raises only on a duplicate order id (order_monitor L281-293); whether the broker or a replay can present a duplicate id is not established | FP-06, FP-29 |
 | CE-08 | Whether a database persist or record failure arises at the points P1 handles | The handlers exist; the conditions for a SQLite failure at those points are runtime facts | FP-03 (route (ii)), FP-12 |
-| CE-09 | What protects an entry that fills after a restart | P1's code places nothing for it (OP L2098-2100 return on no fill-map entry); a protection by the reconciler's adoption is A12's code and P7's to establish | FP-16 |
+| CE-09 | What protects an entry that fills after a restart | P1's code places nothing for it (the fill-map lookups return on no entry: OP L1776-1780, L1813-1815, L1945-1946); a protection by the reconciler's adoption is A12's code and P7's to establish | FP-16 |
 | CE-10 | Whether any process outside the code watched the CRITICAL-only routes (P1-S158 (6)) | Operations outside the repository are not visible in the code | FP-03, FP-06 |
 | CE-11 | The duration of the synchronous protective work on the publisher's thread (P1-S158 (3)) | Duration is a runtime measure (core/events.py L300-340 shows only that it is synchronous) | FP-21 |
 | CE-12 | The runtime truth of the legacy claims about the verdict column (P1-S158 (12)) | The claims are HISTORICAL texts (docs/SYSTEM_MAP.md L1407; the incident note L184-185, L196-198) | FP-04 |
 | CE-13 | Rama's intent for: a raise after an accepted SL; what the verdict was meant to prove; a tracking failure and a kill without an emergency exit; post-restart entry protection; a missing CO target (OP-LM3's CO reading is contested, two readings) | No source decides these; the sources found conflict or are silent (section 8, NOT asked) | FP-01, FP-04, FP-06, FP-07, FP-16, FP-19 |
 
 ## 8. Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Draft wording only. None of these has been asked; nothing is raised at this stage. Each is tied to the record that
+would use the answer. Existing open items (P7-S132; A10-17; A10-31) are not repeated here.
+
+| # | Draft question (plain wording) | Record(s) |
+|---|---|---|
+| Q-01 | When the stop-loss order has been accepted by the broker and the target order then fails with an unexpected error (not a broker rejection), was the system meant to treat the position as unprotected, flatten it at market and stop trading, or to keep the accepted stop-loss and only retry the target? If it flattens, was the accepted stop-loss meant to be cancelled first? | FP-01 (and FP-02 for the same case during shutdown) |
+| Q-02 | The "exits verified" mark on a trade: was it meant to prove that the stop-loss and target are actually working at the broker, or only that the system recorded the orders it sent, with the values it meant to send? | FP-04 (also FP-15, FP-03) |
+| Q-03 | When the stop-loss and target are placed but the system cannot start watching them (tracking fails), what was meant to happen: cancel both and stop trading, keep them working and only alert, or something else? And when the system stops trading because the protective orders could not be recorded or watched, was it meant to flatten the position at market first? | FP-06, FP-07 |
+| Q-04 | After a restart, if an entry order that was still working before the restart then fills, what was meant to place its stop-loss and target? | FP-16 |
+| Q-05 | On the cover-order route, if the target order fails while the cover order's own stop-loss is working, was that meant to be treated as a breach (stop trading at once) or, as on the limit route after the September fix, as a missed target with the stop still protecting? | FP-19 |
 
 ## 9. Intent sources cited
 STATUS: IN PROGRESS

@@ -1030,7 +1030,7 @@ hands to the topic or cites from it, and the AU1 records concerned. Other parts 
 | A03 | (columns) | The verdict column and the retry flag columns and query (state_store L1639-1656, L1687-1699); A11 records only its own writes | FP-03, FP-10, FP-12, FP-28, FP-33 |
 | A14 | (delivery) | Telegram delivery of the texts named in FP-13 (alerts/telegram_notifier.py L348-356: the send signature the PARTIAL FILL call does not meet) stays A14's | FP-13 |
 | A15 | (display) | The dashboard's read of `smart_tgt.enabled` (ops_dashboard/backend/services/capacity.py L127, L304) is A15's; cited only | FP-10 |
-| AU2 (this AUDIT) | P2 | The exit retry manager, the emergency exit's own body and its limiter use during shutdown, LIM L557, the hard-kill calls at OP L3626, L3647, L3702 and L3763, and `TgtOnlyResult` | FP-02, FP-07, FP-08, FP-12, FP-37, FP-39 |
+| AU2 (this AUDIT) | P2 | The exit retry manager, the emergency exit's own body and its limiter use during shutdown, LIM L557, the hard-kill calls at OP L3626, L3647 and L3702, the after-check caller at OP L3763 (FH-14), and `TgtOnlyResult` | FP-02, FP-07, FP-08, FP-12, FP-37, FP-39 |
 | AU3 (this AUDIT) | P3 | The managers (breakeven, smart target) and the added-side records R-15, R-52 and R-53 | FP-10, FP-35, FP-14 |
 | AU4 (this AUDIT) | P4 | Exit fills and the consumer of the exit rows' literal protocol and absent intent | FP-17, FP-38 |
 | AU5 (this AUDIT) | P5 | The DELIVERY and GTT branch, and the added-side record R-49 | FP-30, FP-15, FP-04 |

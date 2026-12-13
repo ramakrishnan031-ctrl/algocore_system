@@ -26,3 +26,4 @@
 13-Dec-2026 20:14 IST AU2 writer section 3 done (reopened and closed); records RQ-31-RQ-31 (new ISSUE: the persisted hard-kill trigger label at P2's three calls); the planned MATCH IDs were shifted by one throughout the draft (now RQ-32 to RQ-49), and the rows of sections 1.4 and 2 citing them moved with them
 13-Dec-2026 20:15 IST AU2 writer section 4 IN PROGRESS; records RQ-32-RQ-34 (continues at the end of the section 4 table)
 13-Dec-2026 20:16 IST AU2 writer section 4 IN PROGRESS; records RQ-35-RQ-37 (continues at the end of the section 4 table)
+13-Dec-2026 20:16 IST AU2 writer section 4 IN PROGRESS; records RQ-38-RQ-40 (continues at the end of the section 4 table)

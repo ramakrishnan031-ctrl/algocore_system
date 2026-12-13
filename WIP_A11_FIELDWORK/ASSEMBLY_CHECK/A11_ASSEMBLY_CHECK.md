@@ -65,14 +65,15 @@ BRIEF_P1.md to BRIEF_P7.md, which BRIEF_ASSEMBLY section 1 lists as "read as nee
 A.3 Counts: CONFIRMED 43 (40 files, 2 heads, the assembler's start log); CORRECTED 0; MISSED 0.
 
 ## B. The seven part evidence files, statement by statement
-STATUS: IN PROGRESS, continues at EV-P6 (saved 13-Dec-2026 12:28 IST)
+STATUS: IN PROGRESS, continues at EV-P7 (saved 13-Dec-2026 12:28 IST)
 
 Working notes (to be replaced by the final section):
 - Mechanical tests (tools/b_mech.py) run on all seven parts: IDs, order, Check lines, unchanged texts, Draft wording quotes.
-- Read so far: EV-P1 35; EV-P2 21; EV-P3 17; EV-P4 15; EV-P5 20 changed + 5 added (25).
-  Candidate findings: E4 line precisions on adopted MISSED items kept only in Resolution lines (P1-M01 rate limiter
-  L235 vs R2 L236; P4-M01 MON L1252 vs R4 L1250; P4-M02 KS L1602 vs R4 L1600); P2-S044 follows R2's L264-267 without
-  an E4 marker or Resolution line. Observation: P3-M03 path broken across EV-P3 L1750-1751 (check text).
+- Read so far: EV-P1 35; EV-P2 21; EV-P3 17; EV-P4 15; EV-P5 25; EV-P6 13 changed + 3 added (16).
+  Candidate findings: E4 line precisions on adopted MISSED items kept only in Resolution lines (P1-M01, P4-M01,
+  P4-M02); P2-S044 follows R2's L264-267 without an E4 marker or Resolution line; P6-S142 (N-13): label OPEN QUESTION
+  and "Which topic holds them?" kept although R6 H5-1 says not a scope question; inserted clause beyond the one phrase
+  the record names, while its Resolution line says only that phrase changed. Observation: P3-M03 path broken.
 
 ## C. The correction ledger
 STATUS: IN PROGRESS

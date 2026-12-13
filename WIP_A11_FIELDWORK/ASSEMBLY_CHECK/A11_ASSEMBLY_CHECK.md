@@ -1816,7 +1816,65 @@ H.4 Security. `python3 -I /home/user/a11_fieldwork/tools/scan_identifiers.py /ho
 H.5 Counts: CONFIRMED 7 (H.1 four, H.3, H.4, and H.2 for the removals and namings); CORRECTED 0; MISSED 1 (AC-11).
 
 ## I. Code sample
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 13:07 IST)
+
+Method: static reading at the baseline only, `git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot show
+970aabf:<path>` with line selection, and two `git grep` searches at 970aabf with the D-07 exclusions. Nothing in the
+legacy repository was run or imported. For each statement the clauses that carry a line, a quoted text or a
+condition were compared with the code.
+
+I.1 Binding corrections.
+- BC-01 (P3-S033, EV-P3 L414): STM L508 `distance_pct = abs(best_price - entry_price) / entry_price`; L511-516 the
+  guards; L521-528 LONG `entry_price * (1.0 + trigger_pct + steps_count * step_pct)` compared only with current_sl
+  (SHORT symmetric); L570-574 the comparison after tick rounding; ST4 docstring L17-20 states no sign; SYS L643 "arm
+  trailing once price moves this fraction toward target (0.5%)". CONFIRMED.
+- BC-02 (P4-S145, EV-P4 L1187): SEM L365-405: the cancel's return value is not read (L389), a raised exception skips
+  the write (L390-395), and the write is `UPDATE orders SET status = 'CANCELLED' ... WHERE order_id = ?` with no
+  status predicate (L399-401); the docstring "Cancel the trade's resting SL + TGT before flatten" (L366). CONFIRMED.
+
+I.2 KNOWN DEFECT test statements (final text against the code).
+- P7-S032: OM L659-661 (`AND status IN ('OPEN', 'PARTIAL', 'EXITING')`), OP L2697-2700 (the second-TGT guard), OP
+  L3536 (the SL-exists test), schema L1220, SS L2433 (`AND status IN ('OPEN', 'PARTIAL')`). CONFIRMED.
+- P7-S043: SS L1640-1643 "Resets the retry counter" (the (d) intent source). CONFIRMED.
+- P7-S053: OP L1778-1780 (`if fill_entry is None: ... return`); ORC L2355-2356 names only the SL/TGT cancel and the
+  G5b re-placement. CONFIRMED.
+- P7-S063: SYS L155 `delivery_enabled: true`; FEE L213-236 (`place_deferred_tgt_only`) has no DELIVERY test, while
+  FEE L150-151 has it on the main route; OP L2786-2794 writes protocol "LIMIT_TRIPLE". CONFIRMED.
+- P7-S095: CGM L260 "Returns None if unparseable"; L261-265 the reads before the try at L267; ORC L695-696 "Never
+  raises — a prepass failure must not stop the reconcile's own safety checks" and L704-707 the try. Row 7 (d) fails as
+  P-2 gives it. CONFIRMED.
+- P7-S103: OP L4058 `return ltp if ltp > 0 else None`, OP L3903 `if ltp and ltp > 0`; OM L588-611 the 10x ceiling
+  and L579-587 its comment. CONFIRMED.
+- P7-M01: OP L3832-3833 "Best-effort."; KS L1601 "Best-effort; broker truth > DB."; OP L3926-3947 (the closing order,
+  failure returns False at L3947); OP L2939-2944 (emergency exit, then hard kill). CONFIRMED.
+- P7-M02: OP L3678-3691 (the TGT spec with `price=legs.tgt_price`, then `insert_orders_atomic` in a try);
+  OM L387 `spec.price if spec.price > 0 else None` (a None price raises TypeError); OP L3692-3700 the persist-failure
+  branch cancels both legs. CONFIRMED.
+- Part statements: P1-S055 (OP L3267 one-argument call; OP L4576-4580 `reason: str` required); P2-S085
+  (core/instrument_cache.py L223-236 raises, never returns None); P4-S087 (MON L988-993: final_qty falls back to
+  entry.qty, then the COMPLETE transition); P6-S093 (SS L2853-2866: the innings UPDATE has no from-state predicate);
+  P3-S033 under BC-01 above. CONFIRMED.
+
+I.3 Changed statements (18 of 156, at least two in every part): P1-S021 (OP L1898-1912 alert, L1902-1904 body,
+L1907 title; route (c) returns at L2087); P1-S081 (PM L356-358, the side check skipped for entry_fill <= 0); P2-S027
+(SYS L486-490; SS L1649-1650; TRM L356-358); P2-S060 (LIM L558-563; PM L79-81, L326, L333); P2-S093 (LF L600-607, each
+callback called in turn with the same batch); P3-S018 (STM L173 unwrapped read; L186-193 conversions); P3-S034 (SYS
+L645 `volume_dependent_trails: false`); P4-S127 (state machine L104 PARTIAL -> PARTIAL; MON L979 "No OrderFilled on
+PARTIAL"); P4-S150 (SEM L73-74, L350, L545, L648-649; KS L956-963 is the kill-state persistence); P5-S039 (OP
+L3510-3542, L3650-3654); P5-S091 (SS L2429-2437); P6-S093 (above); P6-S102 (main.py L3866 `eod.post_wire_init()`,
+which calls `_check_restart_recovery`, orders/eod_squareoff.py L182-189); P7-S043, P7-S053, P7-S063 (above); P7-S101
+(no isfinite/isnan/isinf in OP, FEE, LIM, PM: git grep, 0 hits; STM L50 imports math and uses no `math.` name).
+All CONFIRMED.
+
+I.4 The line ranges of finding AC-01 at the baseline: broker/rate_limiter.py L235-244 (the FIX-060 comment at L235, the
+shutdown wait and the RateLimitAbortedError raise at L236-244); MON L1250-1262 (the FIX-052 comment at L1250-1251,
+the terminal-to-terminal test and return at L1252-1262); KS L1600-1603 and L1602-1603 (both inside the docstring and
+the M-C8 comment of `_cancel_trade_resting_exits`, L1598-1611). Both the record's and the check's ranges contain the
+cited code; the difference is only the opening comment line(s), so AC-01 concerns rule 3 (which source's lines are
+used), not the code.
+
+I.5 Counts: CONFIRMED 30 (BC-01, BC-02, 8 P7 KNOWN DEFECT statements, 4 part KNOWN DEFECT statements, 16 further
+changed statements beyond those counted above); CORRECTED 0; MISSED 0.
 
 ## J. The assembler's notes, deviations and limitations
 STATUS: IN PROGRESS

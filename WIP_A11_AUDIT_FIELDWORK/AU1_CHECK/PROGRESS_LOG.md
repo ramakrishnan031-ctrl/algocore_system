@@ -3,3 +3,4 @@
 13-Dec-2026 21:12 IST AU1 checker: code verification for FP-01 to FP-20 and FP-39 under way (OP, LIM, CO, FEE, OM, price_math, adapter, exceptions, events, kill_switch, main.py, config); no verdict written to the check file yet. Process note: one read-only `git log -1 --format=%ci -- docs/locked_decisions.yaml` was run in the legacy clone (not among the brief's listed static tools; not the banned wip/a11-fieldwork branch); its result is not relied on; recorded for section H
 13-Dec-2026 21:15 IST AU1 checker section A: FP-01 to FP-05 written (FP-01 CORRECTED, FP-02 CONFIRMED, FP-03 CONFIRMED, FP-04 CORRECTED, FP-05 CORRECTED; no result change)
 13-Dec-2026 21:17 IST AU1 checker section A: FP-06 to FP-10 written (FP-06 CORRECTED, FP-07 CORRECTED incl. severity nuance, FP-08 CONFIRMED, FP-09 CORRECTED, FP-10 CONFIRMED; no result change)
+13-Dec-2026 21:20 IST AU1 checker section A: FP-11 to FP-15 written (FP-11 CORRECTED, FP-12 to FP-15 CONFIRMED; no result change)

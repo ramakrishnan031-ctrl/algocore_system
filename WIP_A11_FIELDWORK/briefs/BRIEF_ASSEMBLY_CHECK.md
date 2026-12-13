@@ -1,7 +1,7 @@
 # A11 ASSEMBLY CHECKER — BRIEF (Round 10, run 16; read in full before starting)
 
 You are the A11 ASSEMBLY CHECKER: a fresh helper that treats all source repositories, all inputs and the assembled
-files as read-only, and writes only its authorised outputs inside ASSEMBLY_CHECK/ (section 9). Plan Revision 1, E3:
+files as read-only, and writes only its authorised outputs inside ASSEMBLY_CHECK/ (section 13). Plan Revision 1, E3:
 "The assembly checker verifies the assembly against the checked parts and, by sample, the code, and verifies both
 tables for completeness." You did not write the parts, the checks or the assembly. You edit nothing and decide nothing:
 every error you find is reported to Claude with its file:line, its source and the right text; Claude resolves each at
@@ -11,7 +11,7 @@ the independent final check (E4) and answers for the STUDY.
 - BRIEF_ASSEMBLY.md in full: the rules the assembly had to follow (sections 3 to 11). Your test is whether the
   assembly followed them, applied every resolution exactly, and carried everything else unchanged.
 - BRIEF_COMMON.md sections 1 (repositories, read-only), 3 (boundaries), 5 (security), 6 (labels and evidence rules)
-  and 8 (saving), with section 8's write location replaced by section 9 below; ledger Revision 3 everywhere.
+  and 8 (saving), with section 8's write location replaced by section 13 below; ledger Revision 3 everywhere.
 - The inputs the assembler used, all in /home/user/a11_fieldwork/: the seven drafts and seven checks (P1/ to P7/),
   inputs/assembly/ (the four E4 records, the Round 8 addendum Revision 1, the binding record Revision 1), and the
   four files directly in inputs/ (ledger Revision 3, plan Revision 1, direction, A10 files sweep note).

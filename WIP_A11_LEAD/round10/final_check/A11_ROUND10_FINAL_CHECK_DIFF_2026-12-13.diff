@@ -1,0 +1,903 @@
+diff --git a/A11_STUDY_2026-12-12.md b/A11_STUDY_2026-12-12.md
+index db4e461..35aaf95 100644
+--- a/A11_STUDY_2026-12-12.md
++++ b/A11_STUDY_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 — STUDY: Position management, protection and trade exits
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled at Round 9 (run 15) from the seven checked parts P1 to P7 and their nine evidence files (section 20), under D-52 D4. Each part was written by one read-only helper and checked statement by statement against the baseline by a second; Claude resolved each round's check in an E4 resolution record (Rounds 2, 4, 6 and 8, with the Round 8 addendum, Revision 1); the binding corrections BC-01 and BC-02 are applied text for text (section 1.4). Precedence at assembly: the binding record, then the E4 records, then the check's verdict and note, then the draft. 1,084 draft statements are carried with their IDs and labels in part order, 156 of them in corrected form, and 26 items that the checks found missing and the E4 records adopted are carried under their own IDs (P2-M03 was not adopted); total 1,110. Items a record or check left in conflict, and the assembler's other notes, are carried unchanged and reported to Claude (section 1.5). Nothing is dropped, merged or renumbered. No finding is classified; every factual sentence cites the statements it rests on.
++**Revision history:** First version, 2026-12-12: assembled at Round 9 (run 15) from the seven checked parts P1 to P7 and their nine evidence files (section 20), under D-52 D4. Each part was written by one read-only helper and checked statement by statement against the baseline by a second; Claude resolved each round's check in an E4 resolution record (Rounds 2, 4, 6 and 8, with the Round 8 addendum, Revision 1); the binding corrections BC-01 and BC-02 are applied text for text (section 1.4). Precedence at assembly: the binding record, then the E4 records, then the check's verdict and note, then the draft. 1,084 draft statements are carried with their IDs and labels in part order, 156 of them in corrected form, and 26 items that the checks found missing and the E4 records adopted are carried under their own IDs (P2-M03 was not adopted); total 1,110. Items a record or check left in conflict, and the assembler's other notes, are carried unchanged and reported to Claude (section 1.5). Nothing is dropped, merged or renumbered. No finding is classified; every factual sentence cites the statements it rests on. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): Claude resolved the assembly check's 13 findings (AC-01 to AC-13), the assembler's 29 notes and the eight items of ChatGPT's Round 9 review against the code and the governing records (Claude's Round 10 final check record, points F-01 to F-22; a working file, not kept, D-17). The corrections are listed in section 1.5 and marked where they were applied; sections 1.4, 1.5, 1.8, 3.7, 4.13, 5.12, 6.14, 7.14, 8.13, 19 and 20 are updated. 1,110 statements: 920 draft statements as written, 164 in corrected form, 26 added.
+ **Purpose and scope:** The factual study of the legacy open-position lifecycle at the fixed baseline (Master System Investigation Index, entry A11: the open-position lifecycle, stop-loss and target management, breakeven, stop-loss breach handling, structure exits, retries, CNC GTT protection and post-entry trade state), together with the protective and exit work inside A10's files that D-52 D1 gives A11 to study (ledger table L3, rows FH-01 to FH-35): the handoff receipt and the first protection after an entry fill; protection failure, the TGT and exit retries and the emergency exit; the smart target, breakeven and stop-loss breach managers; structure exits, exit-leg events, exit fills and the close; CNC GTT protection; the slippage and shadow records; and, across them, states and transitions, races and sequencing, idempotency, the A12 handoff, sources of truth, configuration, threads and locks, restart, errors and the boundary map; the A11 side of the 109 inherited items and 54 records (D-52 D2, D3); intent sources; UNKNOWNs; and points for the AUDIT.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11 and 12-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** Documents 04, 05, 06, 07 and 08; the Master System Investigation Index, entries A10, A11, A12, A13, A15 and A19; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-44 (P4), D-45, D-48 (B1 and B2), D-49 and D-52 (D1 to D5); ChatGPT's A11 investigation direction and Claude's A11 opening checkpoint and STUDY part plan, Revision 1, with the inherited-handoff ledger, Revision 3 (11-Dec-2026; working files, not kept, D-17); the approved A01 to A10 records (cited by ID); the Topic Completion Register (entry A11), the Open Issues Register and the Audit Findings Register; the nine A11 evidence files listed in section 20.
+@@ -32,30 +32,32 @@ trading-system-prod-snapshot at `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (D-21
+ ### 1.4 Method
+ 
+ - D-52 D4: the STUDY was done in seven parts, each written by one read-only helper and checked statement by statement by a second, in eight rounds of at most two helpers (runs 1 to 14). After each round Claude checked the returns and resolved every checker verdict by the code (E4 records), ChatGPT reviewed each round, and Rama gave the go for the next.
+-- Runs (11-Dec-2026 unless stated; IST): Round 1, runs 1 and 2, the P1 and P2 writers, 12:06 to 12:50; Round 2, runs 3 and 4, the P1 and P2 checkers, 13:39 to 14:32; Round 3, runs 5 and 6, the P3 and P4 writers, 15:28 to 16:15; Round 4, runs 7 and 8, the P3 and P4 checkers, 17:40 to 18:00; Round 5, runs 9 and 10, the P5 and P6 writers, 19:00 to 19:33; Round 6, runs 11 and 12, the P5 and P6 checkers, 21:00 to 21:25; Round 7, run 13, the P7 writer, 22:19 to 23:13; Round 8, run 14, the P7 checker, 23:38 (11-Dec) to 00:25 (12-Dec); Round 9, run 15, this assembly; Round 10, run 16, the assembly check; then Claude's independent check.
+-- Model and effort: Claude Opus 5.5 throughout. D-52 D5 set max effort for helpers on 11 and 12 December 2026; Rounds 1 to 3 ran at max. Rounds 4 to 8 ran at xhigh effort, each authorised by Rama before the round as a separate variation from D-52 D5 (11-Dec-2026: Round 4 at 17:19 and 17:39 IST; Round 5 at 18:29; Round 6 at 20:59; Round 7 at 22:19; Round 8 at 23:37). D-52 is unchanged, and the variations are recorded in a new Decision Register entry with this STUDY's commit. [Round 9 and 10 effort: completed by Claude at the independent check]
+-- Recorded deviations: in Round 2, the P1 checker had an 18-minute gap between saves, and the P2 checker wrote a file under /tmp (deleted); in Round 4, both checkers saved in batches larger than 25 statements (with no 15-minute gap); in Round 5, the P5 writer made two access slips (it read the line counts of other parts' progress logs, and one unfiltered search printed lines of two legacy documents); in Round 8, from 23:52 IST the P7 checker's progress-log lines omit the date and "IST". No loss of work and no change to main followed from any of them.
++- Runs (11-Dec-2026 unless stated; IST): Round 1, runs 1 and 2, the P1 and P2 writers, 12:06 to 12:50; Round 2, runs 3 and 4, the P1 and P2 checkers, 13:39 to 14:32; Round 3, runs 5 and 6, the P3 and P4 writers, 15:28 to 16:15; Round 4, runs 7 and 8, the P3 and P4 checkers, 17:40 to 18:00; Round 5, runs 9 and 10, the P5 and P6 writers, 19:00 to 19:33; Round 6, runs 11 and 12, the P5 and P6 checkers, 21:00 to 21:25; Round 7, run 13, the P7 writer, 22:19 to 23:13; Round 8, run 14, the P7 checker, 23:38 (11-Dec) to 00:25 (12-Dec); Round 9, run 15, the assembly, 01:17 to 02:44 (12-Dec); Round 10, run 16, the assembly check, 12:21 to 13:13 (13-Dec); then Claude's independent final check (13-Dec).
++- Model and effort: Claude Opus 5.5 throughout. D-52 D5 set max effort for helpers on 11 and 12 December 2026 and, for a round that starts on or after 13 December, max or high at Rama's choice before the round; Rounds 1 to 3 ran at max. Rounds 4 to 9 ran at xhigh effort, each authorised by Rama before the round as a separate variation from D-52 D5 (11-Dec-2026: Round 4 at 17:19 and 17:39 IST; Round 5 at 18:29; Round 6 at 20:59; Round 7 at 22:19; Round 8 at 23:37; 12-Dec-2026: Round 9 at 01:15, Rama's go "Proceed with Opus 5.5 xhigh or extra"). Round 10 ran at high, which Rama chose under D-52 D5 with his go at 12:20 IST on 13-Dec-2026, so it is not a variation. D-52 is unchanged, and the variations are recorded in a new Decision Register entry with this STUDY's commit.
++- Recorded deviations: in Round 2, the P1 checker had an 18-minute gap between saves, and the P2 checker wrote a file under /tmp (deleted); in Round 4, both checkers saved in batches larger than 25 statements (with no 15-minute gap); in Round 5, the P5 writer made two access slips (it read the line counts of other parts' progress logs, and one unfiltered search printed lines of two legacy documents); in Round 8, from 23:52 IST the P7 checker's progress-log lines omit the date and "IST"; in Round 9, the assembler made six stray empty or failed interpreter calls (no code ran and no file was written), saved the correction ledger in two batches of 28 and 27 rows (no 15-minute gap), let directory listings print file names (no file outside its read list was opened), saved the STUDY twice after more than three of its sections (02:26 and 02:40 IST, 12-Dec), and wrote three progress-log lines without the closing "done"; in Round 10, the assembly checker read batches of more than 25 items between saves four times (no 15-minute gap), one of its interpreter runs without the -I -B flags left a cache folder in its own tools folder, which failed one backup's identifier scan until it was deleted, it made empty interpreter calls that ran no code, two of its actions (a read in the environment's tool-output area and a command with a write under /tmp) were blocked by the environment before anything was read or written, it created and deleted one temporary file in its own folder, and one backup failed the identifier scan because a log line named a closed folder, until the line was rewritten. No loss of work and no change to main followed from any of them.
+ - Binding corrections: on ChatGPT's Round 3 review and Rama's decision (Option A, 11-Dec-2026 17:25 IST), the drafts stayed unchanged and two corrections (BC-01 to P3-S033, BC-02 to P4-S145, with the variants N-1 and N-2 that Rama adopted at 17:40 IST) are applied at assembly text for text (sections 5.2 and 6.8).
+ - Assembly (Round 9): every draft statement is carried with its ID and label in part order; a corrected statement is carried in its corrected form with its draft wording kept; the items the checks found missing and the E4 records adopted are carried under their own IDs; nothing is dropped, merged or renumbered. Precedence: the binding record, then the E4 records (the Round 8 addendum included), then the check's verdict and note, then the draft. Every correction is listed in the assembly's correction ledger (a working file, not kept, D-17) and marked where it was applied (section 20).
+-
+-### 1.5 Assembly notes (each reported to Claude)
+-
+-No correction-ledger row ended in CONFLICT, and no function of plan annex 1 is NOT COVERED (INV-S08); no ledger table L3 row is uncited (INV-S10). The notes below record what the assembler found and did; each is reported to Claude, and none decides anything.
+-
+-- Placement of the adopted MISSED items: the checks name the statements each item affects but, except P3-M02 ("Section 8.5"), not the section; each is placed at the end of the section of the statements it affects (P1-M01 to P1-M04, P2-M01, P2-M02, P2-M04, P2-M05, P3-M01 to P3-M05, P5-M01 to P5-M05, P6-M01 to P6-M03, P7-M01, P7-M02) (reported to Claude).
+-- P3-M02 and P3-S032: the Round 4 record says S032 was "merged at assembly" with P3-M02; nothing is merged, so both are carried, each pointing to the other (EV-P3 sections 2.4 and 8.5) (reported to Claude).
+-- Line ranges where an E4 record and a check differ slightly (P1-M01, P2-S044, P3-S034, P4-M01, P5-S039, P5-S121, P6-S102, and the Round 8 record's summary ranges for P7-S055 and P7-S094): the record's lines are used where it states them for the statement, otherwise the check's; both ranges contain the cited lines; none differs in substance (reported to Claude).
+-- P2-S139: Claude's correction applied literally gives two "for example" in one parenthesis; left as applied (reported to Claude).
+-- P1-S024, P1-S143, P6-S048, P6-S087: the record's added notes or detail are carried in the Check and Resolution lines; the statement texts follow the check (reported to Claude).
+-- P4-S192 (SQ-2) asks about FH-04's "P4 (cited)" marking in ledger Revision 2; Revision 3 marks FH-04 "P4 (studied: exit legs, D-52 D1)"; no E4 record resolves P4-S192 itself, so it is carried unchanged (reported to Claude).
+-- P5-S119 (l) still lists `scripts/backfill_closure_source_w8.py` under "A19 (scripts)", while the Round 6 record (H5-4) corrects P5-S091 to "A12's"; no record changes P5-S119, so it is carried as drafted (reported to Claude).
+-- P6-S142: after H5-1 ("answered by the approved index, not a scope question") the one replacement is applied; the label OPEN QUESTION and the sentence "Which topic holds them?" stay as drafted, since no record changes them (reported to Claude).
+-- P7, precision P-4: no text in the P7 draft carries the label "P7-S054 row 9"; EV-P7 is unchanged on this point (reported to Claude).
+-- P7, precision P-8: the addendum puts P-8 to ChatGPT for acceptance in the Round 9 readiness report; the assembler applied P-8 as the addendum and BRIEF_ASSEMBLY direct, and the acceptance is not among the assembler's inputs (section 19.3) (reported to Claude).
+-- In P7-S119 to P7-S128 and P7-S131 the final text holds no "OPEN FOR RAMA"; the words remain only inside their quoted draft wording and in the Resolution lines that name the replaced sentence (reported to Claude).
+-- The writers' open points for the lead, carried as written: P1-S164 (six notes: FH-08's range, FH-03's range, FH-38's range, L1-093's fields, P1-S055's label, `emergency_exit_buffer_pct` in FH-35), all as corrected at check and at E4; P7-S133 (four points: P7-S095 row 7's condition (d), now resolved as "(d) fails" by the Round 8 record, P-2, in its Resolution line; the bucket state during shutdown; the adapter's NaN handling, A04's; whether any DELIVERY trade reached the TGT-only route) (reported to Claude).
+-- The word "approved" outside "not approved": the Related documents line names the approved A01 to A10 records, as BRIEF_ASSEMBLY section 8 requires; the other occurrences are in carried texts (for example P6-S142 and P7-S131, "answered by the approved index", and the D-52 quotation in evidence file 9); none says that this STUDY or its evidence is approved (reported to Claude).
+-- Sections 2, 15 to 18 and 1.8 are the assembler's summaries of the cited statements: the A11-U numbering of section 17 groups the parts' H34 items by subject, with a full map; section 18 copies the 197 AUDIT points under their own IDs, without a new A11-AP numbering; section 1.8 takes its statements from P1-S156, EV-P2 section 11.5 and the parts' sections that name each question (reported to Claude).
++- Assembly check (Round 10) and Claude's final check: a fresh helper checked the assembly against the checked parts, the E4 records and the binding record, and the code by sample: every statement, table row, correction-ledger row and assembler's note; it raised 13 findings (AC-01 to AC-13), none of which changed a fact about the code. Claude then made the independent final check (D-52 D4): it resolved each finding, each assembler's note and the eight items of ChatGPT's Round 9 review against the code and the governing records, and applied the corrections the evidence supports, each marked "(corrected at final check: Claude's Round 10 final check record, F-nn)" with a Resolution line (section 1.5).
++
++### 1.5 Assembly notes and their resolution at Claude's final check
++
++No correction-ledger row ended in CONFLICT, and no function of plan annex 1 is NOT COVERED (INV-S08); no ledger table L3 row is uncited (INV-S10). The notes below record what the assembler found and did, each with its resolution at Claude's independent final check after the assembly check (Round 10). "F-nn" is the point of Claude's Round 10 final check record (a working file, not kept, D-17) and "AC-nn" the assembly check's finding.
++
++- Placement of the adopted MISSED items: the checks name the statements each item affects but, except P3-M02 ("Section 8.5"), not the section; each is placed at the end of the section of the statements it affects (P1-M01 to P1-M04, P2-M01, P2-M02, P2-M04, P2-M05, P3-M01 to P3-M05, P4-M01 to P4-M03, P5-M01 to P5-M05, P6-M01 to P6-M03, P7-M01, P7-M02). Resolution: accepted; P4's three items, placed the same way, were missing from this list (AC-12; F-12).
++- P3-M02 and P3-S032: the Round 4 record says S032 was "merged at assembly" with P3-M02; nothing is merged, so both are carried, each pointing to the other (EV-P3 sections 2.4 and 8.5). Resolution: both kept under their own IDs (F-18).
++- Line ranges where an E4 record and a check differ slightly (P1-M01, P2-S044, P3-S034, P4-M01, P4-M02, P5-S039, P5-S121, P6-S102, and the Round 8 record's summary ranges for P7-S055 and P7-S094): both ranges contain the cited lines and none differs in substance. Resolution: the record's lines are used in the text wherever the record states them for the statement, now also in P1-M01, P4-M01 and P4-M02 (AC-01; F-01); the check's ranges stay for P7-S055 and P7-S094, where the record only summarises; the E4 markers missing at P2-S044, P3-S034, P3-S036, P3-S046, P6-S087 and P6-S102, and P2-S044's Resolution line, are added (AC-03; F-03); P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 and P1-S164 gain the Resolution lines that EV-P1's revision history names (AC-02; F-02).
++- P2-S139: Claude's correction applied literally gives two "for example" in one parenthesis. Resolution: wording only; left as applied (F-22).
++- P1-S024, P1-S143, P6-S048, P6-S087: the record's added notes or detail are carried in the Check and Resolution lines; the statement texts follow the check. Resolution: accepted.
++- The parts' scope-question statements. P4-S192 (SQ-2) asked about FH-04's "P4 (cited)" marking in ledger Revision 2, which Revision 3 changed to "P4 (studied: exit legs, D-52 D1)"; P6-S142 kept its label OPEN QUESTION and its question after H5-1. Resolution: P4-S192 is answered by D-52 D1 and ledger Revision 3 and is now an allocation note, label FACT, as P7-S127 (F-14); P6-S142 is answered by the approved index (Round 6 record, section 4, H5-1): label FACT, its question removed (AC-04; F-04). For consistency, P4-S191, P4-S193 and P5-S121 are aligned with their allocation notes P7-S126, P7-S128 and P7-S119, and the unnumbered scope-question lists of EV-P2 section 13.2 and EV-P3 section 12.3 gain a treatment line (F-17). P5-S122 and P5-S123 stay open; they are consolidated in P7-S129 and P7-S130 (section 19.1).
++- P5-S119 (l) listed `scripts/backfill_closure_source_w8.py` under "A19 (scripts)", while the Round 6 record (H5-4) corrects P5-S091 to "A12's". Resolution: corrected to A12 (index, Appendix A, L309) (F-15).
++- P7, precision P-4: no text in the P7 draft carries the label "P7-S054 row 9"; EV-P7 is unchanged on this point. Resolution: accepted.
++- P7, precision P-8: the addendum put P-8 to ChatGPT for acceptance; the acceptance was not among the assembler's inputs. Resolution: ChatGPT accepted P-8 in its Round 9 readiness review (12-Dec-2026), and its Round 9 review keeps it; P7-S121 to P7-S128 stay allocation notes (F-19).
++- In P7-S119 to P7-S128 and P7-S131 the final text holds no "OPEN FOR RAMA"; the words remain only inside their quoted draft wording and in the Resolution lines that name the replaced sentence. Resolution: accepted.
++- The writers' open points for the lead: P1-S164 (six notes: FH-08's range, FH-03's range, FH-38's range, L1-093's fields, P1-S055's label, `emergency_exit_buffer_pct` in FH-35), all as corrected at check and at E4; P7-S133 (four points: P7-S095 row 7's condition (d); the bucket state during shutdown; the adapter's NaN handling, A04's; whether any DELIVERY trade reached the TGT-only route). Resolution: P1-S164 stands, with its Resolution line (F-02); P7-S133 now states each point's outcome, consistent with P-2 on condition (d) ("(d) fails"), with the writer's wording kept (F-16).
++- The word "approved" outside "not approved": the Related documents line names the approved A01 to A10 records, as BRIEF_ASSEMBLY section 8 requires; the other occurrences are in carried texts (for example P6-S142 and P7-S131, "answered by the approved index", and the D-52 quotation in evidence file 9); none says that this STUDY or its evidence is approved. Resolution: accepted.
++- Sections 2, 15 to 18 and 1.8 are the assembler's summaries of the cited statements: the A11-U numbering of section 17 groups the parts' H34 items by subject, with a full map; section 18 copies the 197 AUDIT points under their own IDs, without a new A11-AP numbering; section 1.8 takes its statements from P1-S156, EV-P2 section 11.5 and the parts' sections that name each question. Resolution: accepted; checked with the assembly check, which led to two corrections: the "STUDY sections" column of four rows of the 1.8 table (AC-09; F-09) and the reader of `smart_tgt.enabled` in section 3.7 (AC-10; F-10).
++- Paper mode (AC-11): six statements carried paper-mode text that no record removed. Resolution: the paper-mode conclusions in P2-S143, P2-S161 and P2-S164 are not carried (Live-only; F-11); the one-line namings of a paper branch in P3-S064, P5-S065 and P6-S026 stay, as section 1.2 allows.
++- Other assembly-check findings. Resolution: EV-INV gives regime/runner.py to A18 (index L219), not A07 (AC-07; F-07); 21 statement IDs whose only in-range line belongs to another file are removed from 17 rows of matrix A, with the STUDY sections they alone supported, and INV-S08 still holds (AC-08; F-08); EV-P7's revision history no longer counts P7-S095 as a label change (AC-05; F-05). The four record points that had no correction-ledger row were each applied: the Round 6 note on P5-S038 and P5-S122 is in their Check lines, P7-S133 and P7-S132 carry the Round 8 Resolution lines, and the Round 8 effort record is completed in section 1.4 (AC-06; F-06). The assembler's unrecorded deviations are in section 1.4 (AC-13; F-13).
+ 
+ ### 1.6 Runtime evidence limit
+ 
+@@ -102,7 +104,7 @@ Parts as the plan's question map gives them (primary first); the STUDY sections
+ | B8 What proves protection and where it is recorded | P1, P5 | 3.4; 7.1 to 7.3, 7.14 | P1-S084 to P1-S102 (P1-S156); P5-S001 to P5-S042, P5-S123 |
+ | C9 How live SL and TGT values are obtained and tracked | P3 (P1, P5) | 5.2; 3.6; 7.2, 7.4 | P3-S016 to P3-S052, P3-S112; P1-S111 to P1-S117; P5-S016 to P5-S031, P5-S043 to P5-S061 |
+ | C10 What recalculates, moves, modifies, cancels or replaces a TGT or SL | P3, P2, P4, P5 | 5.2, 5.3; 4.2; 6.3; 7.6 | P3-S030 to P3-S049, P3-S053 to P3-S069; P2-S075 (EV-P2 section 11.5); P4-S054 to P4-S074; P5-S072 to P5-S089 |
+-| C11 Precision, tick sizes, constraints and invalid values at A11 call sites | every part | 3.8, 4.9, 5.8, 6.11, 7.10, 8.9, 9.7 | P1-S132 to P1-S136, with P1-S074, P1-S075, P1-S081 (P1-S156); P2-S195 to P2-S201; P3-S107, P3-S108, P3-M02; P4-S180 to P4-S182; P5-S111 to P5-S113; P6-S125 to P6-S129; P7-S097 to P7-S105 |
++| C11 Precision, tick sizes, constraints and invalid values at A11 call sites | every part | 3.3, 3.8, 4.9, 5.8, 6.11, 7.10, 8.9, 9.7 | P1-S132 to P1-S136, with P1-S074, P1-S075, P1-S081 (P1-S156); P2-S195 to P2-S201; P3-S107, P3-S108, P3-M02; P4-S180 to P4-S182; P5-S111 to P5-S113; P6-S125 to P6-S129; P7-S097 to P7-S105 |
+ | C12 Smart-target and trailing logic and their interaction with the SL and position state | P3 | 5.1, 5.2 | P3-S001 to P3-S052 (trailing: P3-S030 to P3-S035) |
+ | D13 Breakeven: trigger, values changed, persistence and submission | P3 | 5.3 | P3-S053 to P3-S069 (trigger: P3-S058 to P3-S062) |
+ | D14 SL breach: detection, price source, timing and action | P3 | 5.4 | P3-S070 to P3-S083 |
+@@ -121,9 +123,9 @@ Parts as the plan's question map gives them (primary first); the STUDY sections
+ | G27 Partial against full exit; what closes the trade; the handoff to A12 | P4, P7 | 6.8; 9.5 | P4-S136 to P4-S142; P7-S044 to P7-S053 |
+ | G28 Sources of truth and divergent updates | P7 (P6) | 9.6; 8.6 | P7-S054 to P7-S063; P6-S089 to P6-S096, P6-M02 |
+ | H29 Configuration keys, code defaults and effective values | every part, consolidated in P7 | 10; 3.7, 4.8, 5.7, 6.10, 7.9, 8.8 | P7-S064 to P7-S071; P1-S118 to P1-S125, P1-M03, P1-M04; P2-S179 to P2-S186; P3-S094 to P3-S097; P4-S155 to P4-S168; P5-S102 to P5-S104; P6-S105 to P6-S115 |
+-| H30 Locks, threads, callbacks, schedulers and event ordering | every part, consolidated in P7 | 11; 3.8, 4.9, 5.8, 6.11, 7.10, 8.9 | P7-S072 to P7-S079; P1-S023, P1-S047, P1-S126 to P1-S128, P1-S157; P2-S187 to P2-S191; P3-S098 to P3-S103, P3-M04; P4-S169 to P4-S171; P5-S105 to P5-S107, P5-M05; P6-S116 to P6-S120, P6-M03 |
+-| H31 Restart and recovery | every part, consolidated in P7 | 12; 3.8, 4.7, 4.9, 5.8, 6.11, 7.8, 8.7 | P7-S080 to P7-S089; P1-S117, P1-S129, P1-S130; P2-S177, P2-S178, P2-S192; P3-S104, P3-M01; P4-S172 to P4-S176; P5-S096 to P5-S101, P5-M04; P6-S097 to P6-S104 |
+-| H32 Errors caught, logged, alerted, retried, swallowed or propagated | every part, consolidated in P7 | 13; 3.8, 4.9, 5.8, 6.11, 7.10, 8.9 | P7-S090 to P7-S096, P7-M01, P7-M02; P1-S022, P1-S036, P1-S131, P1-S137, P1-M02; P2-S193, P2-S194, P2-M05; P3-S105, P3-S106; P4-S177 to P4-S179; P5-S108 to P5-S110; P6-S121 to P6-S124 |
++| H30 Locks, threads, callbacks, schedulers and event ordering | every part, consolidated in P7 | 11; 3.1, 3.3, 3.8, 4.9, 5.8, 6.11, 7.10, 8.9 | P7-S072 to P7-S079; P1-S023, P1-S047, P1-S126 to P1-S128, P1-S157; P2-S187 to P2-S191; P3-S098 to P3-S103, P3-M04; P4-S169 to P4-S171; P5-S105 to P5-S107, P5-M05; P6-S116 to P6-S120, P6-M03 |
++| H31 Restart and recovery | every part, consolidated in P7 | 12; 3.6, 3.8, 4.7, 4.9, 5.8, 6.11, 7.8, 8.7 | P7-S080 to P7-S089; P1-S117, P1-S129, P1-S130; P2-S177, P2-S178, P2-S192; P3-S104, P3-M01; P4-S172 to P4-S176; P5-S096 to P5-S101, P5-M04; P6-S097 to P6-S104 |
++| H32 Errors caught, logged, alerted, retried, swallowed or propagated | every part, consolidated in P7 | 13; 3.1, 3.3, 3.8, 4.9, 5.8, 6.11, 7.10, 8.9 | P7-S090 to P7-S096, P7-M01, P7-M02; P1-S022, P1-S036, P1-S131, P1-S137, P1-M02; P2-S193, P2-S194, P2-M05; P3-S105, P3-S106; P4-S177 to P4-S179; P5-S108 to P5-S110; P6-S121 to P6-S124 |
+ | H33 Calls, data, state and decisions crossing boundaries | every part, consolidated in P7 | 14; 3.12, 4.13, 5.12, 6.14, 7.14, 8.13 | P7-S106 to P7-S108; P1-S160 to P1-S162; P2-S209, P2-S210; P3-M03 (EV-P3 section 12.1); P4-S189, P4-S190; P5-S119, P5-S120; P6-S140, P6-S141 |
+ | H34 What static repository evidence cannot establish | every part, consolidated in P7 | 17; 3.11, 4.12, 5.11, 6.13, 7.13, 8.12 | P7-S116, P7-S117; P1-S158; P2-S206, P2-S207; P3-S112, P3-S115 to P3-S118; P4-S135, P4-S185; P5-S117; P6-S137 |
+ 
+@@ -184,7 +186,7 @@ Part P1 studies the receipt of the entry fill in A10's three handlers (call side
+ 
+ ### 3.7 FH-35 as used, and the configuration keys read (H29)
+ 
+-- FACT: `_TERMINAL_ORDER_STATUSES` is read only by the after-check; the leg and product maps are not read by P1's code; the manager references and `emergency_exit_buffer_pct` are at P1-S118 to P1-S122. The keys read on P1's routes, with committed values only, are at P1-S123; production values are UNKNOWN / NOT ESTABLISHED. The comment on `smart_tgt.enabled` says OrderPlacer skips registration when it is False, which the code does not apply (P1-S124); the key's reader is the ORDER PLACED alert line (P1-M03). The strategy ratio at the first placement and the code default `rr_ratio` 2.0 are at P1-M04 and P1-S125.
++- FACT: `_TERMINAL_ORDER_STATUSES` is read only by the after-check; the leg and product maps are not read by P1's code; the manager references and `emergency_exit_buffer_pct` are at P1-S118 to P1-S122. The keys read on P1's routes, with committed values only, are at P1-S123; production values are UNKNOWN / NOT ESTABLISHED. The comment on `smart_tgt.enabled` says OrderPlacer skips registration when it is False, which the code does not apply (P1-S124); OP reads the key only for the ORDER PLACED alert line (OP L1749), and ops_dashboard/backend/services/capacity.py L127, L304 also reads it for a display row (P1-M03). The strategy ratio at the first placement and the code default `rr_ratio` 2.0 are at P1-M04 and P1-S125.
+ 
+ ### 3.8 Locks, threads, restart, errors and precision (H30 to H32; C11)
+ 
+@@ -283,7 +285,7 @@ Part P2 studies the TGT-retry manager (`orders/tgt_retry_manager.py`), the TGT-o
+ 
+ ### 4.13 Boundary pointers and scope questions
+ 
+-- P2-S209 and P2-S210 are carried in sections 14 and 19.
++- P2-S209 and P2-S210 are carried in section 14; the part's scope questions (EV-P2 section 13.2) are allocation notes, consolidated as P7-S119 and P7-S120 (section 19.3; F-17).
+ 
+ ## 5. Smart target, breakeven and SL breach (P3)
+ 
+@@ -355,7 +357,7 @@ Part P3 studies `orders/smart_tgt_manager.py` (STM), `orders/breakeven_manager.p
+ 
+ ### 5.12 Boundary pointers and scope questions
+ 
+-- EV-P3 section 12 (pointers) and P3-M03 (added at check) are carried in sections 14 and 19.
++- EV-P3 section 12 (pointers) and P3-M03 (added at check) are carried in section 14; the part's scope questions (EV-P3 section 12.3) are allocation notes, consolidated as P7-S121 to P7-S125 (section 19.3; F-17).
+ 
+ ## 6. Structure exits, exit-leg events, exit fills and position close (P4)
+ 
+@@ -439,7 +441,7 @@ Part P4 studies `orders/structure_exit_manager.py` (SEM), the exit-fill dispatch
+ 
+ ### 6.14 Boundary pointers and scope questions
+ 
+-- P4-S189 to P4-S193 are carried in sections 14 and 19.
++- P4-S189 and P4-S190 are carried in section 14; the scope questions P4-S191 to P4-S193 are allocation notes since the final check, as P7-S126 to P7-S128 (section 19.3; F-14, F-17).
+ 
+ ## 7. CNC GTT protection (P5)
+ 
+@@ -510,7 +512,7 @@ Part P5 studies `orders/cnc_gtt_placer.py` (CG) and `orders/cnc_gtt_monitor.py`
+ 
+ ### 7.14 Boundary pointers and scope questions
+ 
+-- P5-S119 to P5-S123 are carried in sections 14 and 19 (P5-S121 as corrected at E4: Round 6 record, section 2).
++- P5-S119 and P5-S120 are carried in section 14 (P5-S119 (l) as corrected at the final check, F-15); P5-S121 (as corrected at E4: Round 6 record, section 2) is an allocation note since the final check, as P7-S119 (F-17); P5-S122 and P5-S123 are consolidated in P7-S129 and P7-S130 (section 19.1).
+ 
+ ## 8. Slippage and shadow records (P6)
+ 
+@@ -577,7 +579,7 @@ Part P6 studies `orders/slippage_recorder.py` (SR) and `orders/shadow_tracker.py
+ 
+ ### 8.13 Boundary pointers and scope questions
+ 
+-- P6-S140 to P6-S143 are carried in sections 14 and 19 (P6-S142 as corrected at E4: Round 6 record, section 4, H5-1).
++- P6-S140, P6-S141 and P6-S143 are carried in section 14; P6-S142 is answered by the approved index (Round 6 record, section 4, H5-1; label FACT since the final check, F-04), as P7-S131 (section 19.2).
+ 
+ ## 9. The cross-part synthesis (P7): reachability, states, races, idempotency, the A12 handoff, sources of truth, precision
+ 
+@@ -960,7 +962,7 @@ P6-S139 — [FACT] Index of points for the AUDIT, slippage recorder (always cons
+ 
+ ## 19. Scope questions
+ 
+-The parts' scope questions are consolidated in EV-P7, section 15 (P7-S119 to P7-S131), with the new ones of the synthesis (P7-S132). Under the Round 8 E4 addendum (Rev 1; P-6 to P-8) three stay OPEN FOR RAMA, one is answered and ten are allocation notes. The writers' open points for Claude (P1-S164 and P7-S133) are not scope questions; they are listed in section 1.5.
++The parts' scope questions are consolidated in EV-P7, section 15 (P7-S119 to P7-S131), with the new ones of the synthesis (P7-S132). Under the Round 8 E4 addendum (Rev 1; P-6 to P-8) three stay OPEN FOR RAMA, one is answered and ten are allocation notes. Since Claude's final check the parts' own scope-question statements say the same: P6-S142 is answered (F-04), and P4-S191 to P4-S193 and P5-S121 are allocation notes (F-14, F-17); P5-S122 and P5-S123 are consolidated in P7-S129 and P7-S130. The writers' open points for Claude (P1-S164 and P7-S133) are not scope questions; they are listed in section 1.5.
+ 
+ ### 19.1 OPEN FOR RAMA
+ 
+@@ -1001,18 +1003,18 @@ Exactly three statements, quoted from their final text (nothing else in this STU
+ 
+ ## 20. Evidence index
+ 
+-The nine evidence files, in `evidence/` beside this STUDY. Statement ranges and counts by script (each ID counted once at its statement line); lines and SHA-256 as assembled at Round 9.
++The nine evidence files, in `evidence/` beside this STUDY. Statement ranges and counts by script (each ID counted once at its statement line); lines and SHA-256 of the files as corrected at Claude's final check (13-Dec-2026).
+ 
+ | File | Content | Statements | Lines | SHA-256 |
+ |---|---|---|---|---|
+-| `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` | P1: handoff receipt and first protection (STUDY section 3) | P1-S001 to P1-S164 (164) + P1-M01, P1-M02, P1-M03, P1-M04 (4) = 168 | 2100 | b8c110312b78f0e81fb13dd03fcacfc35569788d7514421e267503ddfa3bbd2d |
+-| `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` | P2: protection failure, the TGT and exit retries, the emergency exit (section 4) | P2-S001 to P2-S210 (210) + P2-M01, P2-M02, P2-M04, P2-M05 (4) = 214 | 1867 | 167415d65c76134566cc74d8703c83ad4a1913f784539f38b54d449a3ef90eed |
+-| `A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md` | P3: smart target, breakeven and SL breach; BC-01 at P3-S033 (section 5) | P3-S001 to P3-S118 (118) + P3-M01, P3-M02, P3-M03, P3-M04, P3-M05 (5) = 123; AUDIT points P3-AP01 to P3-AP29 (section 11.2) | 1788 | 5df2f4a5404cc37a1460dfeff4f2b6815de450969bac246b6818fb6526c8f78d |
+-| `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` | P4: structure exits, exit-leg events, exit fills and the close; BC-02 at P4-S145 (section 6) | P4-S001 to P4-S193 (193) + P4-M01, P4-M02, P4-M03 (3) = 196 | 1983 | 405a56df9e7a170eb88df781594211e7f069e49a9702246a88bda024be01aab9 |
+-| `A11_CNC_GTT_PROTECTION_2026-12-12.md` | P5: CNC GTT protection (section 7) | P5-S001 to P5-S123 (123) + P5-M01, P5-M02, P5-M03, P5-M04, P5-M05 (5) = 128 | 2096 | 3762db7b1790b5c69a1c2e2ab945181506c6943e2a6e30b03be5b43d0f2f83fa |
+-| `A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md` | P6: slippage and shadow records (section 8) | P6-S001 to P6-S143 (143) + P6-M01, P6-M02, P6-M03 (3) = 146 | 1725 | c9097f277d790b8a9e743712334cacbaa5ef426bb314068fcc7f210b3076936a |
+-| `A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md` | P7: the cross-part synthesis, configuration, threads, restart, errors, boundary map, inherited items (P7 side), UNKNOWNs, AUDIT points and scope questions (sections 9 to 14, 17 to 19) | P7-S001 to P7-S133 (133) + P7-M01, P7-M02 (2) = 135 | 2085 | 876800a9be3c5fecd9d332d849a0625e6abb583dd199e5c6ceafd323e5dac4b0 |
+-| `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` | the 107 legacy files cited (9 A11 paths, 98 others), the FH rows, coverage matrices A (140 functions) and B (38 FH rows) | INV-S01 to INV-S10 (10) | 402 | 5652332d27dca70e0e41c2ea7e1ccaf6fca177c319a1cf4b18850d8f31ee568d |
+-| `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md` | the ledger's 100 L1 items, 9 L2 items, 54 M1 records, 6 M2 pointers and 25 L4 entries, with the A11-side dispositions (section 15) | no statements of its own; 194 entries (100 + 9 + 54 + 6 + 25) and the 4 L4 (b) entries | 2640 | 42ef74a92543750a9cf0d7a0987735f4c192b8437296aa7de0f8ef1f6ad71c49 |
+-
+-Statement totals: 1084 draft statements carried (P1 164, P2 210, P3 118, P4 193, P5 123, P6 143, P7 133) and 26 items added at check and adopted at E4 (P1 4, P2 4, P3 5, P4 3, P5 5, P6 3, P7 2): 1110. Of the draft statements, 156 are carried in corrected form (P1 31, P2 17, P3 12, P4 12, P5 20, P6 13, P7 51); P2-M03 (paper mode) was not adopted (Round 2 record) and is not carried as a statement. Inventory: INV-S01 to INV-S10.
++| `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` | P1: handoff receipt and first protection (STUDY section 3) | P1-S001 to P1-S164 (164) + P1-M01, P1-M02, P1-M03, P1-M04 (4) = 168 | 2123 | 1da6457cfb4172cb628eb3876de49d500a84f8ca08cc8c020b0594503cb388af |
++| `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` | P2: protection failure, the TGT and exit retries, the emergency exit (section 4) | P2-S001 to P2-S210 (210) + P2-M01, P2-M02, P2-M04, P2-M05 (4) = 214 | 1907 | 89b6dad658f7181a4dc97f65774d12e342f515ecd6150c422832474c476859a4 |
++| `A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md` | P3: smart target, breakeven and SL breach; BC-01 at P3-S033 (section 5) | P3-S001 to P3-S118 (118) + P3-M01, P3-M02, P3-M03, P3-M04, P3-M05 (5) = 123; AUDIT points P3-AP01 to P3-AP29 (section 11.2) | 1794 | 88c976d29393e23d3f55bb41467b75a44e6ff96346ca49524fc704666c14ce45 |
++| `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` | P4: structure exits, exit-leg events, exit fills and the close; BC-02 at P4-S145 (section 6) | P4-S001 to P4-S193 (193) + P4-M01, P4-M02, P4-M03 (3) = 196 | 2025 | b5e40992669394c71e73174522b79c118724a788873c3dba3ffd5fdd0b698555 |
++| `A11_CNC_GTT_PROTECTION_2026-12-12.md` | P5: CNC GTT protection (section 7) | P5-S001 to P5-S123 (123) + P5-M01, P5-M02, P5-M03, P5-M04, P5-M05 (5) = 128 | 2112 | 443a50e52bda451f9e5e71875438911259b1017da79ca0337645f136bc88a9ae |
++| `A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md` | P6: slippage and shadow records (section 8) | P6-S001 to P6-S143 (143) + P6-M01, P6-M02, P6-M03 (3) = 146 | 1734 | baa1a988ebda4578672437cf2a03fc04ad80ebdf607a1a5a56dace8caf81049f |
++| `A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md` | P7: the cross-part synthesis, configuration, threads, restart, errors, boundary map, inherited items (P7 side), UNKNOWNs, AUDIT points and scope questions (sections 9 to 14, 17 to 19) | P7-S001 to P7-S133 (133) + P7-M01, P7-M02 (2) = 135 | 2106 | e4ac2bd18311e99c48abd953d42703326b527e290d9231ecda139e286519d3c9 |
++| `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` | the 107 legacy files cited (9 A11 paths, 98 others), the FH rows, coverage matrices A (140 functions) and B (38 FH rows) | INV-S01 to INV-S10 (10) | 402 | 1a90301c1c7091ccb304b37f79a3fcd8b98fb6eaefb01554af7c82c2f4a224b1 |
++| `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md` | the ledger's 100 L1 items, 9 L2 items, 54 M1 records, 6 M2 pointers and 25 L4 entries, with the A11-side dispositions (section 15) | no statements of its own; 194 entries (100 + 9 + 54 + 6 + 25) and the 4 L4 (b) entries | 2640 | 5b412e3356df4d18aa076e2205d371e8c83aa03099bebef8f8ac17d5b119c634 |
++
++Statement totals: 1084 draft statements carried (P1 164, P2 210, P3 118, P4 193, P5 123, P6 143, P7 133) and 26 items added at check and adopted at E4 (P1 4, P2 4, P3 5, P4 3, P5 5, P6 3, P7 2): 1110. Of the draft statements, 164 are carried in corrected form (P1 31, P2 20, P3 12, P4 15, P5 21, P6 13, P7 52), 8 of them corrected first at Claude's final check (P2-S143, P2-S161, P2-S164, P4-S191, P4-S192, P4-S193, P5-S119, P7-S133); P2-M03 (paper mode) was not adopted (Round 2 record) and is not carried as a statement. Inventory: INV-S01 to INV-S10.
+diff --git a/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md b/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md
+index 55a4fcd..ae51f55 100644
+--- a/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md
++++ b/evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: CNC GTT protection (part P5)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P5 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 5, run 9, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 6, run 11, 11-Dec-2026); Claude's Round 6 E4 resolution record resolved the check. 123 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 103 as written; 20 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 19 statements with a CORRECTED verdict carry the marker "(corrected at check: P5 CHECK A, P5-Snnn)" (P5-S107 corrected in part, Round 6 record, section 2); where the Round 6 record adds a precision, the statement also carries "(corrected at E4: Round 6 record, <point>)" and a "Resolution" line (P5-S017, P5-S027, P5-S039, P5-S121); P5-S091 is changed at E4 only (the H5-4 owner correction; the check had confirmed it). P5-S079, P5-S105, P5-S107 and P5-S123 carry Resolution lines from the record. 5 items that the check found missing, all adopted by the Round 6 record, are carried under their own IDs in the section they belong to, marked "(added at check: P5 CHECK section B)" (P5-M01 to P5-M05; P5-M03 with the record's sweep-order precision; P5-M05 with the record's citation fix, its "OM" read as broker/order_monitor.py). The L1-046 answer in section 12.1 is completed as the check's section C gives it (upheld by the Round 6 record, section 2). Removed: the check's paper-mode sentences in the Check lines of P5-S105 and P5-S107 (Round 6 record, sections 2 and 6; Document 08, section 2); the statements' Live text is kept. No MISSED item of P5 is left unadopted. Total: 128 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P5 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 5, run 9, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 6, run 11, 11-Dec-2026); Claude's Round 6 E4 resolution record resolved the check. 123 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 103 as written; 20 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 19 statements with a CORRECTED verdict carry the marker "(corrected at check: P5 CHECK A, P5-Snnn)" (P5-S107 corrected in part, Round 6 record, section 2); where the Round 6 record adds a precision, the statement also carries "(corrected at E4: Round 6 record, <point>)" and a "Resolution" line (P5-S017, P5-S027, P5-S039, P5-S121); P5-S091 is changed at E4 only (the H5-4 owner correction; the check had confirmed it). P5-S079, P5-S105, P5-S107 and P5-S123 carry Resolution lines from the record. 5 items that the check found missing, all adopted by the Round 6 record, are carried under their own IDs in the section they belong to, marked "(added at check: P5 CHECK section B)" (P5-M01 to P5-M05; P5-M03 with the record's sweep-order precision; P5-M05 with the record's citation fix, its "OM" read as broker/order_monitor.py). The L1-046 answer in section 12.1 is completed as the check's section C gives it (upheld by the Round 6 record, section 2). Removed: the check's paper-mode sentences in the Check lines of P5-S105 and P5-S107 (Round 6 record, sections 2 and 6; Document 08, section 2); the statements' Live text is kept. No MISSED item of P5 is left unadopted. Total: 128 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P5-S119 item (l) gives scripts/backfill_closure_source_w8.py to A12, as P5-S091 reads (F-15); P5-S121 becomes an allocation note, label FACT, as P7-S119 (F-17). Now 102 as written and 21 in corrected form; 128 statements.
+ **Purpose and scope:** Part P5 of the A11 STUDY fieldwork (part plan, section D, P5): orders/cnc_gtt.py (9 functions) and orders/cnc_gtt_monitor.py (23 functions); FH-08 the DELIVERY branch FEE L150-175; FH-34 OP `_finalize_cnc_gtt` L2530-2552. Cited: main.py L3027-3044 and L3109-3136; orders/order_reconciler.py L435-439 and L674-707 (A12's calls); the adapter's GTT methods (A04) and the store's GTT methods (A03) at their call sites; scripts/t2_cnc_gtt_realtest.py mapped as A19's behaviour-under-test boundary only (not production behaviour; not studied further). `CncGttMonitor._announce_paper_carry_blind_spot` (L362-432) is read only as far as needed to establish Live behaviour (Document 08, section 2). Questions F21 to F25, B6 and B8 for the DELIVERY route, A3 (GTT tracking); C11 and H29 to H34. Ledger items, primary (20): A03 H-05, Q-06, Q-07, Q-08, Q-09, U-28; A04 OA-17, OA-24, OA-25, RD-08, RD-16, RD-22, CS-12, PR-01, PR-13, CG-06, CG-15; A09 PD-05, PD-29, FL-09.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md` (P7), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A03, A04, A09, A10 to A13 and A19; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -2024,9 +2024,19 @@ questions do not widen the study (BRIEF_COMMON section 3).
+   (j) A14 (notifier): `send` at CGM L746-750 -> P5-S088;
+   (k) A15 (dashboard): the read-only query of `needs_review` (ops_dashboard/backend/readers/db_reader.py L972)
+   -> P5-S093;
+-  (l) A19 (scripts): scripts/t2_cnc_gtt_realtest.py L377, L492, L583-592 and scripts/backfill_closure_source_w8.py
+-  L246 -> P5-S114 to P5-S116, P5-S091.
++  (l) A19 (scripts): scripts/t2_cnc_gtt_realtest.py L377, L492, L583-592 -> P5-S114 to P5-S116; A12 (scripts):
++  scripts/backfill_closure_source_w8.py L246 (index, Appendix A, L309; as P5-S091 reads since the Round 6 record,
++  section 4, H5-4) -> P5-S091.
++  (corrected at final check: Claude's Round 10 final check record, F-15)
+   Check (P5 CHECK A): CONFIRMED — Pointer lines spot-checked: main.py L3107-3121, L3123-3140; ZA L702, L756, L932, L947, L967, L1221, L1383, L1730, L1828; broker/rate_limiter.py L177; broker/cost_calculator.py L303; capital/fund_manager.py L1204; capital/kill_switch.py L563; ops_dashboard/backend/readers/db_reader.py L972; ORC L1340. Precision: (a) and (h) omit the synchronous start-up `reconcile_once` at main.py L3880 (P5-M04); (a) omits the shutdown path main.py L1599-1772 (P5-M05); (a) and (e) omit the readers listed in P5-M01.
++  Resolution (Claude's Round 10 final check record, F-15; ChatGPT's Round 9 review, item 2; assembler's note N-09):
++  the Round 6 record (section 4, H5-4) corrected P5-S091: scripts/backfill_closure_source_w8.py is A12's (Master
++  System Investigation Index, Appendix A, L309, read at final check). Item (l) still listed it under A19 and is
++  corrected the same way; scripts/t2_cnc_gtt_realtest.py stays A19's (index, Appendix A, L371). No earlier topic's
++  ownership changes: the index already gives both owners.
++  Draft wording (item (l)):
++  > (l) A19 (scripts): scripts/t2_cnc_gtt_realtest.py L377, L492, L583-592 and scripts/backfill_closure_source_w8.py
++  > L246 -> P5-S114 to P5-S116, P5-S091.
+ 
+ ### 14.2 Pointers inside A11 (P1 to P4, P6, P7) and the leads named in BRIEF_P5
+ - P5-S120 FACT (pointers inside A11; each lead was proved again from the code where used):
+@@ -2047,20 +2057,26 @@ questions do not widen the study (BRIEF_COMMON section 3).
+   Check (P5 CHECK A): CONFIRMED — OP L3650-3654, L2204-2205; orders/shadow_tracker.py L194; orders/slippage_recorder.py L114. The leads are cited as leads.
+ 
+ ### 14.3 Scope questions
+-- P5-S121 OPEN QUESTION (SQ-1, P5's side): the GTT route writes no SL orders row (P5-S041), but the exit retry's
++- P5-S121 FACT (SQ-1, P5's side): the GTT route writes no SL orders row (P5-S041), but the exit retry's
+   diversion to the TGT retry (OP L3536-3542) is taken whenever another writer has put an SL orders row for the
+   DELIVERY trade: A12's G5b recovery SL is such a writer (ORC L3159; `insert_order` with leg "SL", ORC L3339-3342;
+   called at ORC L1003 and L3583), a trade waiting in the retry queue has no ACTIVE gtt_state row and so is not in the
+   delivery exclusion (ORC L865-870, L978-981), and OP L3532-3533's own comment names "a G5b recovery SL placed while
+   this retry waited for a tick"; whether G5b fires for such a trade is conditional and A12's (P5-S039); the TGT-only
+   route itself (FEE L213-236) has no DELIVERY gate (P2-M02), and FEE's comment calls the DELIVERY gate the single one
+-  for all call sites (FEE L146-150; P5-S035). Is this P5 side enough for SQ-1, or is a DELIVERY trade that holds an
+-  SL orders row by another route (one P5 code does not see) to be followed further by P2 or P7?
++  for all call sites (FEE L146-150; P5-S035). Allocation note (P7-S119; ChatGPT's Round 1 review; Round 8 E4
++  addendum Rev 1, P-7): the retry-side facts stay in P2, the CO and CNC protective paths in P3 and P5, and A12's
++  recovery adoption is a pointer; the route is consolidated in P7-S119. Not a question for Rama (STUDY section 19.3).
+   (corrected at check: P5 CHECK A, P5-S121)
+   (corrected at E4: Round 6 record, section 2, S039 and S121; section 4, H5-3)
++  (corrected at final check: Claude's Round 10 final check record, F-17)
+   Check (P5 CHECK A): CORRECTED — The premise "the diversion ... is never taken (P5-S039)" is too strong (see the P5-S039 correction). The diversion at OP L3536-3542 is taken whenever another writer has put an SL orders row for the DELIVERY trade. A12's G5b recovery SL is such a writer (ORC L3159; `insert_order(... leg="SL" ...)` ORC L3327-3342; called at ORC L1003 and L3583). A trade waiting in the retry queue has no ACTIVE gtt_state row, so it is not in the delivery exclusion (ORC L865-870, L978-981). OP L3532-3533's own comment names "a G5b recovery SL placed while this retry waited for a tick". Whether G5b fires for such a trade is conditional and A12's. The question is otherwise well formed, and its second branch is the live one.
+   Resolution (Round 6 record, section 2, S039 and S121; section 4, H5-3): UPHELD; SQ-1's premise is corrected (A12's G5b
+   may write the SL row; it joins P2's SQ-1 and the A12 handoff); SQ-1 to SQ-3 go to P7 as cross-part items.
++  Resolution (Claude's Round 10 final check record, F-17): aligned with P7-S119, the allocation note for this question
++  (Round 8 E4 addendum Rev 1, P-7, accepted by ChatGPT in its Round 9 readiness review): the label OPEN QUESTION
++  becomes FACT; every fact is unchanged; the question sentence is replaced by the allocation note. Not a new scope
++  decision.
+   Draft wording:
+   > - P5-S121 OPEN QUESTION (SQ-1, P5's side): the GTT route writes no SL orders row (P5-S041), so for a GTT-protected
+   > DELIVERY trade the exit retry's diversion to the TGT retry (OP L3532-3542) is never taken (P5-S039); the TGT-only
+diff --git a/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md b/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md
+index e68d276..951a879 100644
+--- a/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md
++++ b/evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: handoff receipt and first protection (part P1)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P1 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 1, run 1, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 2, run 3, 11-Dec-2026); Claude's Round 2 E4 resolution record resolved the check. 164 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 133 as written; 31 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows). The 30 statements with a CORRECTED verdict carry the marker "(corrected at check: P1 CHECK A, P1-Snnn)"; where the Round 2 record adds a precision, a correction or a pointer, the statement also carries "(corrected at E4: Round 2 record, <point>)" and a "Resolution" line (P1-S002, P1-S100, P1-S102, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159, P1-S164); P1-S037 is changed at E4 only (its pointer to P2-M04). 4 items that the check found missing, all adopted by the Round 2 record, are carried under their own IDs in the section they belong to, marked "(added at check: P1 CHECK section B)" (P1-M01, P1-M02, P1-M03, P1-M04; P1-M02 and P1-M03 with the record's precisions). Ledger item L1-093's Classification, Status and Treatment fields in section 10 are replaced by ledger Revision 3's (Round 2 record, section 5). No MISSED item of P1 is left unadopted and no sentence is removed. Total: 168 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P1 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 1, run 1, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 2, run 3, 11-Dec-2026); Claude's Round 2 E4 resolution record resolved the check. 164 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 133 as written; 31 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows). The 30 statements with a CORRECTED verdict carry the marker "(corrected at check: P1 CHECK A, P1-Snnn)"; where the Round 2 record adds a precision, a correction or a pointer, the statement also carries "(corrected at E4: Round 2 record, <point>)" and a "Resolution" line (P1-S002, P1-S100, P1-S102, P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159, P1-S164); P1-S037 is changed at E4 only (its pointer to P2-M04). 4 items that the check found missing, all adopted by the Round 2 record, are carried under their own IDs in the section they belong to, marked "(added at check: P1 CHECK section B)" (P1-M01, P1-M02, P1-M03, P1-M04; P1-M02 and P1-M03 with the record's precisions). Ledger item L1-093's Classification, Status and Treatment fields in section 10 are replaced by ledger Revision 3's (Round 2 record, section 5). No MISSED item of P1 is left unadopted and no sentence is removed. Total: 168 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P1-M01 takes the Round 2 record's lines in its text (F-01); P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 and P1-S164 gain the Resolution lines this history names (F-02). No statement text changes otherwise; 168 statements.
+ **Purpose and scope:** Part P1 of the A11 STUDY fieldwork (part plan, section D, P1; D-52 D1): the receiving side of the six protective calls after an entry fill (FH-01: OP L1882/L1890, L2072/L2080, L2157/L2165); the registration calls OP L2172-2240 (FH-05, call side; the managers' side is P3's); the first protective placement: OP `_place_limit_triple_exits` (FH-06), OP `_place_co_tgt_exit` (FH-07), FEE `place_deferred_exits` (FH-08, except its DELIVERY branch, P5's), CO `place_exits` with `_exit_side` (FH-09), LIM `place_exits` with `_partial_sl_only` and `_exit_side` (FH-10), LIM ExitLegsResult (FH-11, P1 side) and LIM `_circuit_limits` at its caller (FH-12, P1 side); the proof of protection: OP `_persist_sl_only_protected` (FH-13), OP `_verify_exits_placed` at its first-placement callers (FH-14), OP L4182-4211 (FH-15), OM `record_exits_verification` (FH-16); OP `_cancel_broker_orders` at its first-protection calls (FH-17); FH-35 where used; FH-36 and FH-38 cited only. Questions A1, A2, A3 (receipt), B5, B6, B7 (the first placement), B8; C11 and H29 to H34 for this code. Ledger items, primary (7): A10 AS-01, AS-09, AS-11, AL-08, AL-15, AL-18, AL-20.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-44 P4, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A10 to A13; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -108,12 +108,13 @@
+   L4249-4252), after `smart_tgt.stop()`, `tgt_retry_manager.stop()` and `order_reconciler.stop()` (main.py L1753,
+   L1758, L1762) and before `order_monitor.stop()` (main.py L1774). The rate limiter holds the same event (main.py
+   L2348), and an acquire that has to wait raises RateLimitAbortedError once the event is set (broker/rate_limiter.py
+-  L235-244). INTERPRETATION: for an ENTRY leg with `filled_qty > 0` at shutdown, OP's route (c) (P1-S006) runs the
++  L236-244). INTERPRETATION: for an ENTRY leg with `filled_qty > 0` at shutdown, OP's route (c) (P1-S006) runs the
+   first protective placement on the main thread while the poll thread is still running; a rate-limit wait during its
+   SL or TGT placement would raise RateLimitAbortedError and take OP's generic route (CRITICAL, emergency exit, hard
+   kill; P1-S131), and an SL-only result would set a retry flag after the TGT retry manager has stopped. UNKNOWN / NOT
+   ESTABLISHED: whether a partially filled ENTRY was pending at any shutdown.
+   (added at check: P1 CHECK section B)
++  (corrected at E4: Round 2 record, section 4, M01; applied in the text at final check, F-01)
+   Resolution (Round 2 record, section 4, M01): ADOPTED, with the lines monitor L530-566 (ENTRY filter L551, transition
+   L564); main.py L1753, L1758, L1762, L1768, L1774, L4249-4252; main.py L2348; broker/rate_limiter.py L236-244 (the
+   check's L235 is the comment line above the test); occurrence UNKNOWN / NOT ESTABLISHED.
+@@ -1299,6 +1300,10 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or
+   (corrected at check: P1 CHECK A, P1-S120)
+   (corrected at E4: Round 2 record, section 2 (F-1))
+   Check (P1 CHECK A): CORRECTED — FACT: OP also reads the config object's `enabled`, through `getattr(self._smart_tgt_config, "enabled", False)` at OP L1749 in place()'s ORDER PLACED alert (`smart_on`, OP L1746-1750, giving "Smart TGT monitoring: ACTIVE (FIXED mode)" or "... disabled", OP L860-863, L868; recorded by A10 AS-11 part (iii)). `trigger_pct` and `step_pct` (OP L2230-2231) are the only reads in P1's code, not the only `_smart_tgt_config` reads in OP. The rest (OP L620, L621; main.py L2973-2988, L3071-3072) is right.
++  Resolution (Round 2 record, section 2 (F-1)): UPHELD: the check's correction stands as applied:
++  `system.smart_tgt.enabled` is read (OP L1749, the ORDER PLACED alert line;
++  ops_dashboard/backend/services/capacity.py L127, L304, a display row) but not by the registration gate (OP
++  L2204-2208). (Line added at final check, F-02.)
+   Draft wording:
+   > - P1-S120 FACT (smart_tgt_manager and its config): P1's use is the registration gate and call of P1-S028 and P1-S029
+   > (OP L2204-2240): the manager (constructed at main.py L2973-2988, passed at main.py L3071, stored at OP L620) and the
+@@ -1317,6 +1322,10 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or
+ ### 7.2 Configuration keys read on P1's routes (H29)
+ 
+ - P1-S123 FACT (the keys; committed values are quoted as committed values only):
++  Resolution (Round 2 record, section 2 (F-1), row system.smart_tgt.enabled; section 3, row system.delivery_enabled):
++  the enabled row: UPHELD as the check gives it. The delivery_enabled row: a correction added by Claude (the checker
++  called the row right): the adapter also reads the key (main.py L2406 -> ZA L420), and ZA L593-602 refuses a real CNC
++  order with OrderRejectedError when it is false (A04's). (Line added at final check, F-02.)
+ 
+   | Key | Reader (file:line) | Code default or fallback | Validation | Committed value | Production value |
+   |---|---|---|---|---|---|
+@@ -1342,6 +1351,8 @@ Call order (FACT): handler -> `OP._place_limit_triple_exits` (OP L2825-3126) or
+   (corrected at check: P1 CHECK A, P1-S124)
+   (corrected at E4: Round 2 record, section 2 (F-1))
+   Check (P1 CHECK A): CORRECTED — FACT: "no code reads the key" is wrong (OP L1749 for the alert text; ops_dashboard capacity.py L127, L304 for display; see P1-S123). What holds: OrderPlacer's registration gate does not test it (OP L2204-2208). The two intent texts (core/config_loader.py L1687; config/system_config.yaml L642) are quoted correctly.
++  Resolution (Round 2 record, section 2 (F-1)): UPHELD: "no code reads the key" is replaced by the readers given in
++  P1-S123; what holds is that the registration gate does not test it. (Line added at final check, F-02.)
+   Draft wording:
+   > - P1-S124 FACT (an intent text on a key that the code does not apply): the comment on `SmartTgtConfig.enabled` says "if
+   > False, OrderPlacer skips register_trade" (core/config_loader.py L1687) and the committed file's comment says "if
+@@ -1730,6 +1741,11 @@ Draft wording of the three fields:
+   (corrected at check: P1 CHECK A, P1-S145)
+   (corrected at E4: Round 2 record, section 2 (F-1))
+   Check (P1 CHECK A): CORRECTED — FACT and INTERPRETATION, two points. (1) The INTERPRETATION "after the fill, an alert only when the after-check finds a mismatch or a P2/A13 path alerts" omits route (b)'s PARTIAL FILL alert, which follows every route (b) protective call that returns (OP L1898-1912; P1-S021 as corrected). (2) The answer omits the ORDER PLACED body's smart-target line: "Smart TGT monitoring: ACTIVE (FIXED mode)" whenever a manager, a config and `smart_tgt.enabled` are set (OP L1746-1750, L860-863, L868), as they are at the committed wiring (main.py L3071-3072; config/system_config.yaml L642), while the registration it announces is never reached for a LIMIT_TRIPLE trade (P1-S028); A10 AS-11 part (iii) records the text (A10_AUDIT_2026-12-09.md L1325-1326); the A11-side fact is the unreached registration (P1-M03). The rest (P1-S024, P1-S098, P1-S100, P1-S139, P1-S140) is right.
++  Resolution (Round 2 record, section 2 (F-1)): UPHELD: the INTERPRETATION gains route (b)'s PARTIAL FILL alert, sent
++  when the protective call returns (OP L1898-1912; P1-S021 as corrected), and the ORDER PLACED body's line "Smart TGT
++  monitoring: ACTIVE (FIXED mode)", shown whenever a manager, a config and enabled are set, as they are on the
++  committed wiring, while the registration it announces is never reached for a LIMIT_TRIPLE trade (P1-S028). (Line
++  added at final check, F-02.)
+   Draft wording:
+   > - P1-S145 FACT and INTERPRETATION (answer): the alert is sent at the end of place(), after the entry order is placed
+   > and before any fill (P1-S024); the entry protocols return no SL or TGT id (P1-S139, P1-S140), so the protective orders
+@@ -1877,6 +1893,8 @@ AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…
+   (corrected at check: P1 CHECK A, P1-S154)
+   (corrected at E4: Round 2 record, section 2 (F-1))
+   Check (P1 CHECK A): CORRECTED — FACT: "`smart_tgt.enabled` is read by no code" is wrong (OP L1749 for the alert line; ops_dashboard/backend/services/capacity.py L127, L304 for display); it is not read by the registration gate (OP L2204-2208). The rest is right (OP L2230-2231; core/config_loader.py L1688-1689, L1693-1701; config/system_config.yaml L643-644).
++  Resolution (Round 2 record, section 2 (F-1)): UPHELD: "no code reads the key" is replaced by the readers given in
++  P1-S123; what holds is that the registration gate does not test it. (Line added at final check, F-02.)
+   Draft wording:
+   > - P1-S154 FACT (A11 side): the two keys are read as plain attributes with no fallback at OP L2230-2231 (P1-S029); the
+   > config model makes them required, with no code default, and validates 0 < v < 1; committed values 0.005 and 0.003;
+@@ -1967,6 +1985,9 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
+   (corrected at check: P1 CHECK A, P1-S159)
+   (corrected at E4: Round 2 record, section 2 (F-1); section 3, P1-S055)
+   Check (P1 CHECK A): CORRECTED — (h): the KNOWN DEFECT (provisional) label is not supported (P1-S055; condition (c) fails). (j): `smart_tgt.enabled` is read (OP L1749, alert text; ops_dashboard display), only not by the registration gate. The other points stand as descriptive OPEN QUESTION items, subject to the corrections at P1-S021, P1-S081, P1-S097 and P1-S100.
++  Resolution (Round 2 record, section 2 (F-1); section 3, P1-S055): UPHELD: in (j), enabled is read (alert text;
++  dashboard display), not by the registration gate; in (h), the label follows P1-S055 (condition (c) fails; no KNOWN
++  DEFECT). (Line added at final check, F-02.)
+   Draft wording:
+   > - P1-S159 OPEN QUESTION (points the AUDIT may examine; each with its statements):
+   > (a) intent texts against code on a target failure: LIM's OPL3 and `place_exits` docstring say raise; the code returns
+@@ -2082,6 +2103,8 @@ condition (`strategy_obj`, which `_FillEntry` cann…". P3 answers first.
+   (corrected at check: P1 CHECK A, P1-S164)
+   (corrected at E4: Round 2 record, section 3, S164; section 5)
+   Check (P1 CHECK A): CORRECTED — Item (4) is superseded: ledger Rev2 (its revision note (1), the pipe-safe re-read) gives L1-093 Classification "ISSUE (minor), with a MATCH part. FACT; HISTORICAL; INTERPRETATION. MATCH part: the alert's timing and title (sent at successful dispatch, "ORDER PLA…", Status "OPEN QUESTION" and Treatment "A10 batch 6, item 4, T3: treatment OPEN (Open Issues Register A10-31); its finalised Phase 2 consideration carried forw…", matching AFR L1874 and A10_AUDIT_2026-12-09.md L1326 (section C). Items (1), (2), (3) and (6) are right, and (1) to (3) now match ledger Rev2's corrected L3 ranges; item (5): see P1-S055 (label not supported).
++  Resolution (Round 2 record, section 3, S164; section 5): UPHELD: item (4) is resolved by ledger Revision 2; item (5)
++  follows P1-S055. (Line added at final check, F-02.)
+   Draft wording:
+   > - P1-S164 FACT (notes for the lead):
+   > (1) FH-08's DELIVERY branch is given as "FEE L150 to L175" in the plan and brief; at the baseline the branch is
+diff --git a/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md b/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md
+index 83ee614..5077c67 100644
+--- a/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md
++++ b/evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: lifecycle, concurrency, restart and the boundary map (part P7)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P7 (the cross-part synthesis) of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 7, run 13, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 8, run 14, 11 to 12-Dec-2026); Claude's Round 8 E4 resolution record and its addendum (Revision 1, scope-question lines) resolved the check. 133 draft statements are carried with their original IDs, in part order, each followed by the check's verdict and note: 82 as written; 51 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows; for lists, only the changed lines): the 39 statements with a CORRECTED verdict carry the marker "(corrected at check: P7 CHECK A, P7-Snnn)", and P7-S015 (precision P-5) and P7-S101, P7-S102 and P7-S113 (precision P-1) also carry "(corrected at E4: Round 8 record, section 5, P-n)"; 12 statements that the check confirmed are changed at E4 only: P7-S095 (row 7, condition (d) fails, and the D1 addition: "(corrected at E4: Round 8 record, section 4, D1; section 5, P-2)"), P7-S119 and P7-S120 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-7)"), P7-S121 to P7-S128 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-8)") and P7-S131 (answered by the approved index, "(corrected at E4: Round 8 E4 addendum Rev 1, P-6)"); each of these takes the label FACT in place of OPEN QUESTION, and only its final OPEN FOR RAMA sentence is replaced by the addendum's text. P7-S132 and P7-S133 (confirmed, unchanged) carry Resolution lines. 2 items that the check found missing, adopted by the Round 8 record, are carried under their own IDs in section 10.1, marked "(added at check: P7 CHECK section B)" (P7-M01, with precision P-3, "is then attempted"; P7-M02). The L1-085, R-08 and R-06 answers in section 13.2 are corrected inside P7-S113 and P7-S114. No MISSED item of P7 is left unadopted and no sentence is removed. Total: 135 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P7 (the cross-part synthesis) of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 7, run 13, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 8, run 14, 11 to 12-Dec-2026); Claude's Round 8 E4 resolution record and its addendum (Revision 1, scope-question lines) resolved the check. 133 draft statements are carried with their original IDs, in part order, each followed by the check's verdict and note: 82 as written; 51 in corrected form, with the draft wording kept below as "Draft wording:" (for tables, only the changed rows; for lists, only the changed lines): the 39 statements with a CORRECTED verdict carry the marker "(corrected at check: P7 CHECK A, P7-Snnn)", and P7-S015 (precision P-5) and P7-S101, P7-S102 and P7-S113 (precision P-1) also carry "(corrected at E4: Round 8 record, section 5, P-n)"; 12 statements that the check confirmed are changed at E4 only: P7-S095 (row 7, condition (d) fails, and the D1 addition: "(corrected at E4: Round 8 record, section 4, D1; section 5, P-2)"), P7-S119 and P7-S120 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-7)"), P7-S121 to P7-S128 (allocation notes, "(corrected at E4: Round 8 E4 addendum Rev 1, P-8)") and P7-S131 (answered by the approved index, "(corrected at E4: Round 8 E4 addendum Rev 1, P-6)"); P7-S119 to P7-S128 and P7-S131 take the label FACT in place of OPEN QUESTION, and in each only the final OPEN FOR RAMA sentence is replaced by the addendum's text (P7-S095 keeps its label FACT). P7-S132 and P7-S133 (confirmed, unchanged) carry Resolution lines. 2 items that the check found missing, adopted by the Round 8 record, are carried under their own IDs in section 10.1, marked "(added at check: P7 CHECK section B)" (P7-M01, with precision P-3, "is then attempted"; P7-M02). The L1-085, R-08 and R-06 answers in section 13.2 are corrected inside P7-S113 and P7-S114. No MISSED item of P7 is left unadopted and no sentence is removed. Total: 135 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): this history's sentence on the label changes no longer counts P7-S095, which was always FACT (F-05); P7-S133 states each open point's outcome, consistent with P-2, label FACT (F-16). Now 81 as written and 52 in corrected form; 135 statements.
+ **Purpose and scope:** Part P7 of the A11 STUDY fieldwork (part plan, section D, P7), written after P1 to P6 were checked; every statement is re-established from the code, with the checked parts used as a map. Content: A4 (the code-defined states and transitions, from the recorded status writes of all A11 paths: trades, orders and gtt_state rows and the in-memory maps; no state model invented); D16 and E18 (races, duplicate actions and sequencing between breakeven, smart target, breach monitor, structure exit, the retries, the emergency exit, the exit-fill handler and the GTT monitor); E20 (idempotency across paths); G27 (the consolidated A12 handoff); G28 (sources of truth across position, order, trade and GTT state); H29 (one configuration table: keys, code defaults, committed values; A02 keeps the definitions); H30 (locks, threads, callbacks, schedulers); H31 (restart and recovery, with FH-37 OP `rehydrate_fill_map` L773-839 cited); H32 (errors); H33 (the boundary map with A01 to A10, A12, A13, A15 and A19); H34 (what static evidence cannot establish). Ledger items, primary (11): A01 C14, C15; A02 K-12, K-21; A04 CG-12; A05 FB-01, FB-02, FB-07, FB-14, XC-04; A09 PD-14.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), which this part uses as its map: `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md` (P3), `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` (P4), `A11_CNC_GTT_PROTECTION_2026-12-12.md` (P5), `A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md` (P6), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-44 P4, D-45, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A01 to A13, A15 and A19; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -2069,17 +2069,38 @@ RAMA.
+   leaves a live SL with no row). Nothing is decided. The STUDY lists them in section 19.1.
+ 
+ ### 15.3 Open points for Claude
+-- P7-S133 OPEN QUESTION (points this writer could not settle from static reading).
++- P7-S133 FACT (the points this writer could not settle from static reading, each with its outcome at the P7 check
++  and in the Round 8 record).
+   1. P7-S095, row 7 of P7-S091: KNOWN DEFECT conditions (a) to (c) hold for CGM's payload read before the parse try
+-     (CGM L261-267), and (d) was judged not established because the reconciler's stated intent for a prepass failure
+-     is met (ORC L691-707); the judgement on (d) is for the AUDIT.
+-  2. P7-S092: whether a placement waits for tokens during shutdown depends on the order bucket's state
+-     (broker/rate_limiter.py L225-245), which static reading cannot settle.
+-  3. P7-S101 row 1: the adapter's handling of a NaN price on the first placement (A04's place path) was not traced in
+-     P7.
+-  4. P7-S006 row 3 and P7-S119: whether any DELIVERY trade reached the TGT-only route (A12's writers) is UNKNOWN.
++     (CGM L261-267), and (d) fails, because the reconciler's stated intent for a prepass failure is met (ORC
++     L691-707): no KNOWN DEFECT (P7-S095 row 7; Round 8 record, section 4, D1, and section 5, P-2). The writer had
++     judged (d) not established and left it for the AUDIT.
++  2. P7-S092: a placement during shutdown waits for tokens, and can be aborted, only while the order bucket cannot
++     supply them (broker/rate_limiter.py L204-211, L225-245); whether that happened at any shutdown is UNKNOWN / NOT
++     ESTABLISHED (P7-S092 and P7-M01 as corrected; Round 8 record, section 4, D2).
++  3. P7-S101 row 1: the adapter's handling of a NaN price on the first placement is A04's and is not traced in A11
++     (P7-S101 row 1 as corrected, precision P-1; Round 8 record, section 4, D3).
++  4. P7-S006 row 3 and P7-S119: a DELIVERY trade reaches the TGT-only route only through A12's writers; whether any
++     did is UNKNOWN / NOT ESTABLISHED (Round 8 record, section 4, D4).
++  (corrected at final check: Claude's Round 10 final check record, F-16)
+   Check (P7 CHECK A): CONFIRMED — The cited facts exist: CGM L261-267; ORC L691-707; broker/rate_limiter.py L225-245 (the wait and the abort at L236-244 happen only while the bucket cannot supply tokens, L204-211). The adapter's NaN handling is A04's. Verdicts on the points are in section D.
+   Resolution (Round 8 record, section 4): point 1 (D1) CONFIRMED, no KNOWN DEFECT, and (d) fails (precision P-2; P7-S095
+   row 7); point 2 (D2) CORRECTED as in P7-S092 and P7-M01, reachability UNKNOWN / NOT ESTABLISHED; point 3 (D3)
+   CORRECTED, with precision P-1 (P7-S101 row 1), the adapter's NaN handling A04's; point 4 (D4) CONFIRMED: both routes
+-  to the TGT-only placement rest on A12's writers for a DELIVERY trade. The writer's open points are carried as written.
++  to the TGT-only placement rest on A12's writers for a DELIVERY trade.
++  For the writer's open points, see the final check's Resolution line below.
++  Resolution (Claude's Round 10 final check record, F-16; ChatGPT's Round 9 review, item 7; assembler's note N-21):
++  the writer's open points were carried as written, so point 1 still said that (d) was "not established" while the
++  Round 8 record (P-2) holds that (d) fails. The final text now states each point's outcome as the P7 check and the
++  Round 8 record give it, so it no longer contradicts P-2; the writer's wording is kept below. The label OPEN QUESTION
++  becomes FACT, with the inline UNKNOWN / NOT ESTABLISHED parts kept; nothing here is open for Rama.
++  Draft wording:
++  > - P7-S133 OPEN QUESTION (points this writer could not settle from static reading).
++  > 1. P7-S095, row 7 of P7-S091: KNOWN DEFECT conditions (a) to (c) hold for CGM's payload read before the parse try
++  > (CGM L261-267), and (d) was judged not established because the reconciler's stated intent for a prepass failure
++  > is met (ORC L691-707); the judgement on (d) is for the AUDIT.
++  > 2. P7-S092: whether a placement waits for tokens during shutdown depends on the order bucket's state
++  > (broker/rate_limiter.py L225-245), which static reading cannot settle.
++  > 3. P7-S101 row 1: the adapter's handling of a NaN price on the first placement (A04's place path) was not traced in
++  > P7.
++  > 4. P7-S006 row 3 and P7-S119: whether any DELIVERY trade reached the TGT-only route (A12's writers) is UNKNOWN.
+diff --git a/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md b/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md
+index 15b1b0c..56dda0b 100644
+--- a/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md
++++ b/evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: prior-topic handoffs, M1 records and pointers
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: built at assembly (D-52 D4) from ledger Revision 3, the inherited-item entries of the seven assembled A11 part evidence files (each holding its part's draft text, its check's notes and the E4 corrections) and the checks' sections C. Nothing is reclassified, and no item is answered here that its part did not answer.
++**Revision history:** First version, 2026-12-12: built at assembly (D-52 D4) from ledger Revision 3, the inherited-item entries of the seven assembled A11 part evidence files (each holding its part's draft text, its check's notes and the E4 corrections) and the checks' sections C. Nothing is reclassified, and no item is answered here that its part did not answer. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): checked at the assembly check and at Claude's final check; no change.
+ **Purpose and scope:** Gives, once for each, the 100 L1 items, the 9 L2 items, the 54 M1 records, the 6 M2 pointers and the 25 Open Issues Register entries of ledger table L4 (a), with the ledger's own fields, the A11 parts and statements that hold A11's side, the check's verdict on that side and the A11-side disposition; then the ledger's reconciliation notes M3 to M6 and its section 8, as facts. Every item keeps its original topic, ID, owner, classification, status and treatment (D-52 D2 and D3).
+ **Source:** ledger Revision 3 (`/home/user/a11_fieldwork/inputs/A11_INHERITED_HANDOFF_LEDGER_REV3_2026-12-11.txt`, SHA-256 b9aa527d2631f7759d87b3512cfe06709f3947c00c2179dcf954b990f22344ad); the seven A11 part evidence files in this folder; the seven checks' sections C (`P1/A11_P1_CHECK.md` to `P7/A11_P7_CHECK.md` under `/home/user/a11_fieldwork/`); Claude's E4 records of Rounds 2, 4, 6 and 8 and the Round 8 addendum (`/home/user/a11_fieldwork/inputs/assembly/`); the part plan's annex 3 (`/home/user/a11_fieldwork/inputs/A11_OPENING_CHECKPOINT_AND_STUDY_PART_PLAN_REV1_2026-12-11.txt`, from L399). Legacy code is cited only as the parts cite it (baseline `970aabf`, D-21).
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`, section 15); the seven A11 part evidence files (EV-P1 to EV-P7, listed in the STUDY, section 20); `A11_SOURCE_FILE_INVENTORY_2026-12-12.md`; the Decision Register, D-42, D-48, D-49, D-52 (D2, D3); the approved A01 to A10 RECONCILED TOPIC RECORDS (their A11 owner rows); the Audit Findings Register and the Open Issues Register (the items' and entries' own records).
+diff --git a/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md b/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md
+index b128999..162ddc9 100644
+--- a/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md
++++ b/evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: protection failure, retries and emergency exit (part P2)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P2 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 1, run 2, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 2, run 4, 11-Dec-2026); Claude's Round 2 E4 resolution record resolved the check. 210 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 193 as written; 17 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 16 statements with a CORRECTED verdict carry the marker "(corrected at check: P2 CHECK A, P2-Snnn)", and P2-S139 carries "(corrected at E4: Round 2 record, section 6, S139, correction added by Claude)" (the check had confirmed it). 4 items that the check found missing, adopted by the Round 2 record, are carried under their own IDs in the section they belong to, marked "(added at check: P2 CHECK section B)" (P2-M01, P2-M02, P2-M04, P2-M05). Not adopted: P2-M03 (the exit-retry queue in paper mode), not carried: paper mode is out of scope (Round 2 record, section 7, M03; Document 08, section 2). Removed: the check's paper-mode note at P2-S088 (its Check line; Round 2 record, section 7); the statement is unchanged. Section 11's ledger citations by Revision 1 line are replaced by item IDs and ledger tables, L1-090's Classification, Status and Treatment and R-49's owner text are ledger Revision 3's, and the FH-11 range is Revision 3's (Round 2 record, sections 6 and 8). Total: 214 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P2 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 1, run 2, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 2, run 4, 11-Dec-2026); Claude's Round 2 E4 resolution record resolved the check. 210 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 193 as written; 17 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 16 statements with a CORRECTED verdict carry the marker "(corrected at check: P2 CHECK A, P2-Snnn)", and P2-S139 carries "(corrected at E4: Round 2 record, section 6, S139, correction added by Claude)" (the check had confirmed it). 4 items that the check found missing, adopted by the Round 2 record, are carried under their own IDs in the section they belong to, marked "(added at check: P2 CHECK section B)" (P2-M01, P2-M02, P2-M04, P2-M05). Not adopted: P2-M03 (the exit-retry queue in paper mode), not carried: paper mode is out of scope (Round 2 record, section 7, M03; Document 08, section 2). Removed: the check's paper-mode note at P2-S088 (its Check line; Round 2 record, section 7); the statement is unchanged. Section 11's ledger citations by Revision 1 line are replaced by item IDs and ledger tables, L1-090's Classification, Status and Treatment and R-49's owner text are ledger Revision 3's, and the FH-11 range is Revision 3's (Round 2 record, sections 6 and 8). Total: 214 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P2-S044 gains its E4 marker and Resolution line (F-03); the paper-mode sentences of P2-S143, P2-S161 and P2-S164 are not carried (Live-only; F-11), each with a Resolution line and its draft wording; section 13.2 gains a treatment line for SQ-1 and SQ-2 (F-17). Now 190 as written and 20 in corrected form; 214 statements.
+ **Purpose and scope:** Part P2 of the A11 STUDY fieldwork (part plan, section D, P2; D-52 D1): orders/tgt_retry_manager.py (all 15 functions); LIM TgtOnlyResult (FH-11, P2 side) and LIM `_circuit_limits` at its caller LIM L557 (FH-12, P2 side); OP `_verify_exits_placed` at its caller OP L3763 (FH-14, P2 side); OP `_cancel_broker_orders` at its calls OP L2753, L2776, L3698 and L3856 (FH-17, P2 side); OP `retry_tgt_for_trade` (FH-18); FEE `place_deferred_tgt_only` (FH-19); LIM `place_tgt_only` (FH-20); the exit-retry state (FH-21); OP `_add_to_exit_retry` (FH-22), `_on_ltp_tick_for_retry` (FH-23), `_retry_limit_triple_exits` (FH-24), `_is_ltp_validation_error` (FH-25); OP `_fire_hard_kill_for_unprotected_position` (FH-26: the call and its consequence; the kill switch itself is A13's); OP L3817-3829 (FH-27) and L3831-3858 (FH-28); OP `_emergency_market_exit` with `_fetch_ltp` and `_tick_for` (FH-29); FH-35 where used; FH-36 cited only. Questions B7 (failure paths), C10 (re-placement), D15 (the emergency exit's side), E19, E20 (the retry side), A3 (the exit-retry map); C11 and H29 to H34. Ledger items, primary (11): A01 C11, B-36; A03 P-05; A04 PR-10, PR-11; A05 IN-07, LF-13, LF-17; A09 GA-02; A10 AL-09, AX-09.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A04, A05, A10 to A13; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -306,7 +306,12 @@ Statements P2-S001 to P2-S046. File: TRM, 394 lines, 15 functions (plan annex 1)
+   the cycle lock (L264-267); all four on the manager thread; none for a single failed attempt
+   (INFO log only, L376-383) or a cleared flag (L349-352).
+   (corrected at check: P2 CHECK A, P2-S044)
++  (corrected at E4: Round 2 record, section 6, S044; marker added at final check, F-03)
+   Check (P2 CHECK A): CORRECTED — _notify and the four notifications are as stated (TRM L385-394; L151, L204, L336, L366). Not all are "inside the cycle": "placed" (L336) and "gave up" (L366) are sent inside _run_once_locked under _cycle_lock; "crash-looping" (L204) and "recovered" (L151) are sent from _loop's _record_cycle_failure / _record_cycle_success (TRM L135, L137) after run_once has returned and released the lock (L266-267). All four run on the manager thread. FACT.
++  Resolution (Round 2 record, section 6, S044): UPHELD: "crash-looping" (TRM L204) and "recovered" (TRM L151) are sent
++  from _loop's _record_cycle_failure / _record_cycle_success (L135, L137), after run_once has released the cycle lock;
++  the record gives the release as L264-267 (the try/finally), which the text uses in place of the check's L266-267;
++  all four on the manager thread. (Line added at final check, F-03.)
+   Draft wording:
+   > - P2-S044 [FACT] _notify (TRM L385-394) does nothing when notifier is None; otherwise it calls notifier.send(severity,
+   > title, body, source_module="tgt_retry_manager") on the manager thread, inside the cycle, and logs any exception as
+@@ -1068,10 +1073,22 @@ price helper is A09's (call site, inputs, returned value and use only); the adap
+ - P2-S143 [FACT] (R-38 A04 RD-34 contract, added side) _fetch_ltp(symbol) (OP L4036-4064) returns None when self._adapter
+   is None (L4048-4049); otherwise it calls self._adapter.get_quote_raw([f"NSE:{symbol}"]) (L4051), returns None for an
+   empty result, a missing key or a non-positive last_price (L4052-4058), and returns None on any exception with a DEBUG log
+-  "order_placer.fetch_ltp_failed" (L4059-4064). get_quote_raw returns {} in paper mode (ZA L1816-1817); in live it takes a
++  "order_placer.fetch_ltp_failed" (L4059-4064). In Live, get_quote_raw takes a
+   rate-limiter token outside its try (ZA L1818), translates a kite exception (L1819-1824) and returns the raw dict or {}
+-  (L1826). So in paper mode the emergency exit always takes the MARKET branch (P2-S145).
++  (L1826).
++  (corrected at final check: Claude's Round 10 final check record, F-11)
+   Check (P2 CHECK A): CONFIRMED — OP L4036-4064; ZA L1808-1826 (paper L1816-1817, acquire L1818, translation L1819-1824, return L1826).
++  Resolution (Claude's Round 10 final check record, F-11; assembly check AC-11): Live-only (Document 08, section 2;
++  BRIEF_COMMON section 3): the paper-mode clause and the paper-mode conclusion ("So in paper mode ... MARKET branch")
++  are not carried, as the Round 2 record did for the paper note at P2-S088 (section 7, M03); the Live facts are
++  unchanged.
++  Draft wording:
++  > - P2-S143 [FACT] (R-38 A04 RD-34 contract, added side) _fetch_ltp(symbol) (OP L4036-4064) returns None when self._adapter
++  > is None (L4048-4049); otherwise it calls self._adapter.get_quote_raw([f"NSE:{symbol}"]) (L4051), returns None for an
++  > empty result, a missing key or a non-positive last_price (L4052-4058), and returns None on any exception with a DEBUG log
++  > "order_placer.fetch_ltp_failed" (L4059-4064). get_quote_raw returns {} in paper mode (ZA L1816-1817); in live it takes a
++  > rate-limiter token outside its try (ZA L1818), translates a kite exception (L1819-1824) and returns the raw dict or {}
++  > (L1826). So in paper mode the emergency exit always takes the MARKET branch (P2-S145).
+ - P2-S144 [FACT] _tick_for(symbol) (OP L4026-4034) returns DEFAULT_TICK (0.05, orders/price_math.py L27) when no
+   instrument cache is set (L4028-4029), when tick_size raises (L4033-4034; tick_size raises InstrumentNotFoundError for an
+   unknown symbol, core/instrument_cache.py L278-285, L230-235) or when the tick is not positive (L4032). main.py sets the
+@@ -1210,11 +1227,21 @@ only). P1's calls and A10's entry-side call are pointers (P2-S169).
+   Check (P2 CHECK A): CONFIRMED — main.py L3014-3022, L3040-3045; orders/order_protocol_co.py L83; LIM L159; FEE L64-65; OP L662; main.py L3081.
+ - P2-S161 [FACT] (A04 contract, call only) ZerodhaAdapter.cancel_order(broker_order_id, variety="regular") -> CancelResult
+   (ZA L1021-1082). Docstring: it "does not raise on kite-level rejection (returns success=False instead). State machine
+-  transition is the CALLER's responsibility" (L1027-1029). In paper mode it marks a known paper order CANCELLED and
+-  returns success=True for any id, known or not (L1043-1056). In live mode it takes a rate-limiter token outside its try
++  transition is the CALLER's responsibility" (L1027-1029). In Live it takes a rate-limiter token outside its try
+   (L1058), so a rate-limiter abort reaches OP as an exception (caught at OP L4610); an exception from kite.cancel_order
+   is logged and returned as success=False with the error text (ZA L1060-1074). It does not check the id it is given.
++  (corrected at final check: Claude's Round 10 final check record, F-11)
+   Check (P2 CHECK A): CONFIRMED — ZA L1021-1082 (docstring L1027-1029, paper L1043-1056, acquire L1058, try L1060-1074). The acquire at L1058 can also raise BrokerRateLimitError (P2-M05), likewise caught at OP L4610.
++  Resolution (Claude's Round 10 final check record, F-11; assembly check AC-11): Live-only (Document 08, section 2;
++  BRIEF_COMMON section 3): the paper-mode sentence is not carried, as the Round 2 record did for the paper note at
++  P2-S088 (section 7, M03); the Live facts are unchanged.
++  Draft wording:
++  > - P2-S161 [FACT] (A04 contract, call only) ZerodhaAdapter.cancel_order(broker_order_id, variety="regular") -> CancelResult
++  > (ZA L1021-1082). Docstring: it "does not raise on kite-level rejection (returns success=False instead). State machine
++  > transition is the CALLER's responsibility" (L1027-1029). In paper mode it marks a known paper order CANCELLED and
++  > returns success=True for any id, known or not (L1043-1056). In live mode it takes a rate-limiter token outside its try
++  > (L1058), so a rate-limiter abort reaches OP as an exception (caught at OP L4610); an exception from kite.cancel_order
++  > is logged and returned as success=False with the error text (ZA L1060-1074). It does not check the id it is given.
+ 
+ ### 6.2 P2's four calls
+ - P2-S162 [FACT] The four calls and what the caller does next:
+@@ -1236,12 +1263,22 @@ only). P1's calls and A10's entry-side call are pointers (P2-S169).
+   the SL-only result of P2-S113 and P2-S114 its second element is None, and the helper passes it to cancel_order as given
+   (OP L4607-4609).
+   Check (P2 CHECK A): CONFIRMED — OP L2741-2744; LIM L601-606, L616-622; OP L3846-3849, L4440; OP L3698-3701 (no filter), L4607-4609. Open point 8, section D.
+-- P2-S164 [INTERPRETATION] For that None: in paper mode the adapter reports success (ZA L1043-1056) and OP logs
+-  "cancel_ok"; in live mode the adapter spends a rate-limiter token and passes order_id=None to the SDK (ZA L1058-1064).
++- P2-S164 [INTERPRETATION] For that None: in Live the adapter spends a rate-limiter token and passes order_id=None
++  to the SDK (ZA L1058-1064).
+   What the SDK and the broker do with it is UNKNOWN / NOT ESTABLISHED; an exception there returns success=False, which
+   OP logs as "cancel_rejected ... CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (OP L4622-4630), a manual-intervention tag
+   for an order that does not exist. The SL's id is first in the list, so the SL's cancel is attempted before the None.
++  (corrected at final check: Claude's Round 10 final check record, F-11)
+   Check (P2 CHECK A): CONFIRMED — INTERPRETATION, SDK and broker side UNKNOWN / NOT ESTABLISHED, as labelled; ZA L1043-1056, L1058-1074; OP L4622-4630.
++  Resolution (Claude's Round 10 final check record, F-11; assembly check AC-11): Live-only (Document 08, section 2;
++  BRIEF_COMMON section 3): the paper-mode clause is not carried, as the Round 2 record did for the paper note at
++  P2-S088 (section 7, M03); the Live facts are unchanged.
++  Draft wording:
++  > - P2-S164 [INTERPRETATION] For that None: in paper mode the adapter reports success (ZA L1043-1056) and OP logs
++  > "cancel_ok"; in live mode the adapter spends a rate-limiter token and passes order_id=None to the SDK (ZA L1058-1064).
++  > What the SDK and the broker do with it is UNKNOWN / NOT ESTABLISHED; an exception there returns success=False, which
++  > OP logs as "cancel_rejected ... CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (OP L4622-4630), a manual-intervention tag
++  > for an order that does not exist. The SL's id is first in the list, so the SL's cancel is attempted before the None.
+ - P2-S165 [FACT] No orders row is touched by the helper (OP L4576-4635). The legs cancelled at (a), (b) and (c) have no
+   orders row (the persist was not reached, or was rolled back: P2-S068, P2-S071, P2-S112, P2-S114) and no fill-map entry
+   or track (registration follows persistence: OP L2784-2804, L3705-3756). At (d) the rows exist and keep their stored
+@@ -1865,3 +1902,6 @@ boundary owner's subject is not studied here.
+ - SQ-2 (P2-S174) The H-3 comment names a "G5b recovery SL placed while this retry waited for a tick" (OP L3532-3535).
+   The interaction between the reconciler's recovery SL and a queued exit retry (the exit retry's SL check reads only the
+   orders table) involves A12's code: record it as an A12 pointer only, or study it in A11 under P7's E20 consolidation?
++- Treatment (Claude's Round 10 final check record, F-17): SQ-1 and SQ-2 are consolidated as P7-S119 and P7-S120,
++  allocation notes under ChatGPT's Round 1 review (Round 8 E4 addendum Rev 1, P-7; STUDY section 19.3); neither is a
++  question for Rama.
+diff --git a/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md b/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md
+index 0a53c00..30cd2c0 100644
+--- a/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md
++++ b/evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: slippage and shadow records (part P6)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P6 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 5, run 10, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 6, run 12, 11-Dec-2026); Claude's Round 6 E4 resolution record resolved the check. 143 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 130 as written; 13 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 12 statements with a CORRECTED verdict carry the marker "(corrected at check: P6 CHECK A, P6-Snnn)"; P6-S122 also carries "(corrected at E4: Round 6 record, section 3, S122, precision by Claude)"; P6-S142 is changed at E4 only ("(corrected at E4: Round 6 record, section 4, H5-1)": pointers to A15 and A03 in place of "pointers with no owner"; the check had confirmed it). P6-S048, P6-S087, P6-S093, P6-S102, P6-S122 and P6-S142 carry Resolution lines from the record. 3 items that the check found missing, all adopted by the Round 6 record, are carried under their own IDs in the section they belong to, marked "(added at check: P6 CHECK section B)" (P6-M01, P6-M02, P6-M03; P6-M03 with the record's line fix, BEGIN IMMEDIATE at core/state_store.py L531). The L1-019 and L1-025 answers in section 11.2 follow the P6-S102 and P6-S093 corrections (check section C; Round 6 record, section 3). The draft's abbreviation "MON orders/order_monitor.py" is not carried: that file does not exist and broker/order_monitor.py is written in full (Round 6 record, section 5). No MISSED item of P6 is left unadopted and no sentence is removed. Total: 146 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P6 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 5, run 10, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 6, run 12, 11-Dec-2026); Claude's Round 6 E4 resolution record resolved the check. 143 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 130 as written; 13 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 12 statements with a CORRECTED verdict carry the marker "(corrected at check: P6 CHECK A, P6-Snnn)"; P6-S122 also carries "(corrected at E4: Round 6 record, section 3, S122, precision by Claude)"; P6-S142 is changed at E4 only ("(corrected at E4: Round 6 record, section 4, H5-1)": pointers to A15 and A03 in place of "pointers with no owner"; the check had confirmed it). P6-S048, P6-S087, P6-S093, P6-S102, P6-S122 and P6-S142 carry Resolution lines from the record. 3 items that the check found missing, all adopted by the Round 6 record, are carried under their own IDs in the section they belong to, marked "(added at check: P6 CHECK section B)" (P6-M01, P6-M02, P6-M03; P6-M03 with the record's line fix, BEGIN IMMEDIATE at core/state_store.py L531). The L1-019 and L1-025 answers in section 11.2 follow the P6-S102 and P6-S093 corrections (check section C; Round 6 record, section 3). The draft's abbreviation "MON orders/order_monitor.py" is not carried: that file does not exist and broker/order_monitor.py is written in full (Round 6 record, section 5). No MISSED item of P6 is left unadopted and no sentence is removed. Total: 146 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P6-S087 and P6-S102 gain their E4 markers (F-03); P6-S142 is answered by the approved index: label FACT, its question removed (F-04). 146 statements.
+ **Purpose and scope:** Part P6 of the A11 STUDY fieldwork (part plan, section D, P6): orders/slippage_recorder.py (14 functions) and orders/shadow_tracker.py (17 functions). Cited: main.py L2945-2969, L3094-3101 and L3605; orders/order_placer.py L247 and its use of `get_price_band`; signals/signal_processor.py L1992 (A06); the A15 data boundary of scripts/reconstruct_excursions.py (only whether an A11 record feeds it; not studied). Questions G26, G28 (their own writes), A3 (shadow tracking); C11 and H29 to H34. Ledger items, primary (12): A03 H-10, H-17, P-01, Q-04, Q-25; A04 RD-01, MO-05, CG-26; A05 LF-12; A06 PQ-12, PQ-13; A09 PD-01.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` (P4), `A11_CNC_GTT_PROTECTION_2026-12-12.md` (P5), `A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md` (P7), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A03 to A06, A09, A10 to A13 and A15; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -812,6 +812,7 @@ docstring example at core/events.py L251. The publishers' own logic is their own
+   core/schema.sql L205, ops_dashboard/backend/api/analytics.py L4; the check lists the others); no other module in any directory reads
+   them (same search over every non-test `.py`, `.sql`, `.sh`, `.js` and `.html` file).
+   (corrected at check: P6 CHECK A, P6-S087)
++  (corrected at E4: Round 6 record, section 3, S087; marker added at final check, F-03)
+   Check (P6 CHECK A): CORRECTED — The reader lists are right (ops/control_tower/freshness.py L100-103; ops_dashboard/backend/readers/db_reader.py L1482, L1497, L1729, L1791, L2256, L2441, L3053, L3599, L3643, L956, L1541; reports/daily_trade_review.py L379, L1442, L1797, L1863-1868; reports/daily_report.py L127; scripts/backup_restore_drill.py L58), but "Apart from these, the four names occur in non-test code only in the store's own methods ... and in the migration runner's rebuild lists" is too strong: the names also occur in comments, docstrings and display strings that read nothing (for example main.py L3091; config/system_config.yaml L710; core/config_loader.py L2027; core/schema.sql L205; core/migrations.py L41, L53, L58; ops_dashboard/backend/api/analytics.py L4; ops_dashboard/backend/services/execution_analytics.py L29-31, L102, L755; ops_dashboard/backend/services/slippage_analytics.py L84; ops_dashboard/frontend/templates/execution.html L25 and trade_explorer.html L1074; reports/daily_trade_review.py L14, L1733, L1752, L1795). The conclusion that no other module reads the tables, and that `market_execution_context` has no reader, stands. FACT.
+   Resolution (Round 6 record, section 3, S087): UPHELD; the record names the examples used in the corrected sentence
+   (main.py L3091, SYS L710, CL L2027, core/schema.sql L205, ops_dashboard/backend/api/analytics.py L4); the conclusion
+@@ -1009,6 +1010,7 @@ docstring example at core/events.py L251. The publishers' own logic is their own
+   runs in that process (Python semantics; what the process then does is A01's). Innings open in memory at the time of the earlier process's stop are lost from memory
+   in any case (P6-S100). All of this applies only with `enabled` true.
+   (corrected at check: P6 CHECK A, P6-S102)
++  (corrected at E4: Round 6 record, section 3, S102; marker added at final check, F-03)
+   Check (P6 CHECK A): CORRECTED — INTERPRETATION stands except the last "window" sentence. The no-row recovery fire at orders/eod_squareoff.py L1887 has no try (unlike the IN_PROGRESS branch, L1787-1816), `_fire`'s steps 2 to 4 are not wrapped (L380-432: `soft_kill`, `_cancel_pending_entries`, `_cancel_pending_exit_legs`, `_exit_open_positions`), and `post_wire_init` (L182-189) is called at main.py L3866 at the body level of `_main_locked`, whose caller only has `try/finally` (main.py L2187-2190). So a raise before step 6 on that route ends the start-up itself; no tracker runs in that process, and "cascades stay possible until the close" does not follow (Python semantics; what the process then does is A01's). The rest (L1819, L1822, L1825, L1887; main.py L3866 after the subscriptions) is right.
+   Resolution (Round 6 record, section 3, S102): UPHELD; the record gives the caller's try/finally as main.py L2187-2192
+   (the check: L2187-2190); the statement uses the record's lines. A raise there ends start-up; the "window" sentence
+@@ -1695,21 +1697,28 @@ recommendation is made.
+   Check (P6 CHECK A): CONFIRMED — Leads read only where cited: P1-S157 (CONFIRMED in P1/A11_P1_CHECK.md L184), P2-S143 (CONFIRMED, P2 check L161), P4-S076, P4-S096, P4-S097, P4-S114 (CONFIRMED) and P4-S159 (CORRECTED on an unrelated line; its shadow_tracker.py L56 fact holds); every fact P6 relies on was re-proved from the code above.
+ 
+ ### 13.3 Scope questions
+-- P6-S142 [OPEN QUESTION] SQ-1 (owners of report readers of A11 records). Besides the A15 readers that the plan names
++- P6-S142 [FACT] SQ-1 (owners of report readers of A11 records). Besides the A15 readers that the plan names
+   (ops_dashboard/ and the Control Tower, study plan B3; P6-S131), two report modules read A11's records:
+   reports/daily_report.py L127 (`innings`, through `get_innings_for_date`) and reports/daily_trade_review.py L379,
+   L1442, L1797, L1863-1868 (`trade_slippage_log`); scripts/backup_restore_drill.py L58 lists `innings`. The plan and
+   BRIEF_P6 name no owner for reports/ or for that script; the Master System Investigation Index gives reports/ to A15
+   (Paths, index L183) and scripts/backup_restore_drill.py to A03 (Appendix A, L290), so they are recorded here as
+-  pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and to A03 (scripts/backup_restore_drill.py). Which
+-  topic holds them? None of them feeds a trading decision (P6-S088, P6-S133), so this is a question of placement, not
+-  of material omitted behaviour.
++  pointers to A15 (reports/daily_report.py, reports/daily_trade_review.py) and to A03 (scripts/backup_restore_drill.py).
++  None of them feeds a trading decision (P6-S088, P6-S133). Answered by the approved index (Round 6 record, section 4,
++  H5-1; P7-S131; STUDY section 19.2): not a scope question and not a question for Rama.
+   (corrected at E4: Round 6 record, section 4, H5-1)
++  (corrected at final check: Claude's Round 10 final check record, F-04)
+   Check (P6 CHECK A): CONFIRMED — OPEN QUESTION (scope question; not answered here, as the checker brief says). Cited facts checked: reports/daily_report.py L127; reports/daily_trade_review.py L379, L1442, L1797, L1863-1868; scripts/backup_restore_drill.py L58; the four input files and BRIEF_P6 name no owner for reports/ or that script (grep).
+   Resolution (Round 6 record, section 4, H5-1): answered by the approved index, not a scope question: reports/ is in
+   A15's Paths (index L183) and scripts/backup_restore_drill.py is A03's (Appendix A, L290). Assembly replaces "recorded
+-  here as pointers with no owner" with pointers to A15 and A03, as the record directs. The record changes only that
+-  phrase, so the label and the question sentence are carried as drafted (reported to Claude).
++  here as pointers with no owner" with pointers to A15 and A03, as the record directs. For the label and the question
++  sentence, see the final check's Resolution line below.
++  Resolution (Claude's Round 10 final check record, F-04; ChatGPT's Round 9 review, item 3; assembly check AC-04):
++  H5-1 answers SQ-1 by the approved index, so the statement no longer presents it as open: the label OPEN QUESTION
++  becomes FACT, the question "Which topic holds them?" and the closing words "so this is a question of placement, not
++  of material omitted behaviour" are removed, and the answer is stated. The index clause that the assembly added gives
++  H5-1's own grounds (index L183 and Appendix A, L290, both read at final check) and is kept under this correction.
++  Every fact is unchanged; no owner, classification or status of another topic changes.
+   Draft wording:
+   > - P6-S142 [OPEN QUESTION] SQ-1 (owners of report readers of A11 records). Besides the A15 readers that the plan names
+   > (ops_dashboard/ and the Control Tower, study plan B3; P6-S131), two report modules read A11's records:
+diff --git a/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md b/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md
+index 21c86e4..da89b18 100644
+--- a/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md
++++ b/evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: smart target, breakeven and stop-loss breach (part P3)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P3 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 3, run 5, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 4, run 7, 11-Dec-2026); Claude's Round 4 E4 resolution record resolved the check, and the binding corrections record (Revision 1) governs P3-S033. 118 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 106 as written; 12 in corrected form, with the draft wording kept below as "Draft wording:": the 10 statements with a CORRECTED verdict carry the marker "(corrected at check: P3 CHECK A, P3-Snnn)"; P3-S018 carries "(corrected at E4: Round 4 record, section 5, H-2)"; P3-S033 carries "(binding correction BC-01, binding record Rev 1)" and reads exactly as the binding record's section 1 text. 5 items that the check found missing, adopted by the Round 4 record, are carried under their own IDs in the section they belong to, marked "(added at check: P3 CHECK section B)" (P3-M01 to P3-M05; P3-M02 is the same point as the P3-S032 correction and is cross-referenced there). The L1-004 answer is reworded and the L1-026 and L1-031 answers cite P3-M01 (Round 4 record, section 2). No MISSED item of P3 is left unadopted and no sentence is removed. Total: 123 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P3 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 3, run 5, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 4, run 7, 11-Dec-2026); Claude's Round 4 E4 resolution record resolved the check, and the binding corrections record (Revision 1) governs P3-S033. 118 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 106 as written; 12 in corrected form, with the draft wording kept below as "Draft wording:": the 10 statements with a CORRECTED verdict carry the marker "(corrected at check: P3 CHECK A, P3-Snnn)"; P3-S018 carries "(corrected at E4: Round 4 record, section 5, H-2)"; P3-S033 carries "(binding correction BC-01, binding record Rev 1)" and reads exactly as the binding record's section 1 text. 5 items that the check found missing, adopted by the Round 4 record, are carried under their own IDs in the section they belong to, marked "(added at check: P3 CHECK section B)" (P3-M01 to P3-M05; P3-M02 is the same point as the P3-S032 correction and is cross-referenced there). The L1-004 answer is reworded and the L1-026 and L1-031 answers cite P3-M01 (Round 4 record, section 2). No MISSED item of P3 is left unadopted and no sentence is removed. Total: 123 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P3-S034, P3-S036 and P3-S046 gain their E4 markers (F-03); one line of P3-S036 is re-wrapped so that a comparison sign does not begin a line (F-21); section 12.3 gains a treatment line for P3-SQ1 to P3-SQ5 (F-17). No statement text changes; 123 statements.
+ **Purpose and scope:** Part P3 of the A11 STUDY fieldwork (part plan, section D, P3; D-52 D1): orders/smart_tgt_manager.py (22 functions), orders/breakeven_manager.py (11) and orders/sl_breach_monitor.py (10); the managers' side of FH-05; FH-38 cited only (CO execute L123-133: the cover order's built-in stop-loss, which SmartTgtManager._modify_co_sl modifies; question C9). Questions C9, C10, C12, D13, D14, D15, D16 (each manager's own guards), A3 (tracking), and whether each manager is constructed, registered and reachable at the committed configuration; C11 and H29 to H34. Ledger items, primary (21): A01 C36a, C37, M-44; A02 T-14, K-28; A03 Q-12, R-34, U-06; A04 OA-22, RD-12, CS-04, RL-04, CG-11; A05 CA-01, CA-05, CA-11, IN-03, XC-06; A09 PD-02, PD-28; A10 AL-06.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md` (P4), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A04, A05, A10 to A13; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -447,6 +447,7 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
+   (data/candle_store.py L33, L48, L63, L190, L324; main.py L2967-2968 passes `int(t.get("volume") or 0)`; A05 CA-01's
+   subject).
+   (corrected at check: P3 CHECK A, P3-S034)
++  (corrected at E4: Round 4 record, section 2; marker added at final check, F-03)
+   Check (P3 CHECK A): CORRECTED (minor) — Facts confirmed (STM L109, L384-385, L397-402; config/system_config.yaml L645; data/candle_store.py L33, L48, L63, L190, L324; main.py L2967-2968). Correction to the parenthesis: "after a reconnect recompute that found no candles" cannot lead to a synthetic candle setting best_price: the recompute finds no candles only when the token has no history (data/candle_store.py L211-217), and a synthetic candle is made only for a token with history (L284-287), so the next candle for that token is a real one (INTERPRETATION). The registration and recovery cases stand.
+   Resolution (Round 4 record, section 2): UPHELD; the record gives the synthetic-candle lines as data/candle_store.py
+   L281-287 (the check: L284-287); the record's lines are used.
+@@ -477,8 +478,8 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
+   if tracked, ERROR "no CO entry order for ...; cannot trail SL to ...", return, with no `_maybe_fire_critical` call
+   (L549-558). (2) `co_order_id = co_row["order_id"]` (L560). (3) Under `_lock`: return if untracked; read symbol,
+   direction, current_sl (L563-569). (4) `new_sl = self._round_sl_to_tick(symbol, new_sl, direction)` (L570); return
+-  silently if the rounded LONG value is <= current_sl or, for `direction == "SHORT"` (L573), the rounded value is
+-  >= current_sl (L571-574); a direction other than "LONG" or "SHORT" is rounded up (L756-757; rounding treats every
++  silently if the rounded LONG value is <= current_sl or, for `direction == "SHORT"` (L573), the rounded value
++  is >= current_sl (L571-574); a direction other than "LONG" or "SHORT" is rounded up (L756-757; rounding treats every
+   non-LONG value as SHORT, L754-757) and passes neither L571 nor L573, so no advance test applies to it after rounding
+   (`_compute_target_sl` treats it as SHORT, L525-528). (5) With a rate limiter: `self._rl.acquire("order")` in a `try`; any exception -> WARNING "rate limiter
+   acquire raised ... skipping trail" and return, uncounted (L581-589). (6) `self._fx_modify.inc()` (an integer
+@@ -488,6 +489,7 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
+   (8) `result.success` -> P3-S040. (9) Otherwise -> P3-S039. The CO-row lookup is the only CO test in STM: a trade
+   without such a row is never modified, and its counter rises without a CRITICAL from this path.
+   (corrected at check: P3 CHECK A, P3-S036)
++  (corrected at E4: Round 4 record, section 2; marker added at final check, F-03)
+   Check (P3 CHECK A): CORRECTED (minor) — Step (4): the second test is `direction == "SHORT"` (STM L573), not "another direction"; a direction other than "LONG" or "SHORT" is rounded up (L756-757) and passes neither L571 nor L573, so no advance test applies to it after rounding (FACT; `_compute_target_sl` treats it as SHORT, L525-528). Steps (1)-(3), (5)-(9) confirmed: core/state_store.py L2216-2236; STM L548-560, L563-569, L581-589, L592-600 (`inc()` is inside the try, L595; core/effect_telemetry.py L84-87), L601-615.
+   Resolution (Round 4 record, section 2): UPHELD; the record adds that rounding treats every non-LONG value as SHORT
+   (STM L754-757).
+@@ -620,6 +622,7 @@ consequences, UNKNOWN / NOT ESTABLISHED for runtime.
+   thread, and any exception from it ends the loop for the remaining trades and leaves the live feed's `_on_reconnect`
+   (data/live_feed.py L413-414).
+   (corrected at check: P3 CHECK A, P3-S046)
++  (corrected at E4: Round 4 record, section 2; marker added at final check, F-03)
+   Check (P3 CHECK A): CORRECTED — "the gap minutes are not in the history at all" is wrong for a token with history: the timer thread keeps closing candles during a disconnect and emits a synthetic flat candle for every token in the store's token map that has history (data/candle_store.py L233-251, L281-287, L331-347, L353-359), and main.py L3946 maps every instrument-cache token; the gap minutes are therefore in the history as synthetic candles (as ledger L1-060's title says), and what the history lacks is the gap's real prices (FACT). The rest is confirmed: `registered_at` written (STM L294) but not kept (L265-280); no `is_synthetic` filter; synchronous modify on the live feed's thread (L827-828); an exception ends the loop (L351-352) and leaves `_on_reconnect` (data/live_feed.py L413-414).
+   Resolution (Round 4 record, section 2): UPHELD; the record adds that the H-9 guard at data/candle_store.py L288-307
+   only logs a WARNING and that main.py L3946 maps the whole instrument cache.
+@@ -1786,3 +1789,6 @@ fails for every STM trade path and every BEM and SBM path, P3-S010, P3-S012).
+   `set_token_map` call (P3-S071, P3-S072) and designed nothing. Is that the intended depth?
+ - P3-SQ5: OP's unused `new_trade_id` import and its OP4 docstring (P3-S113) are in A10's file: is the record at A11's
+   side, as L1-009 asks, enough?
++- Treatment (Claude's Round 10 final check record, F-17): P3-SQ1 to P3-SQ5 are consolidated as P7-S121 to P7-S125,
++  allocation notes (Round 8 E4 addendum Rev 1, P-8, accepted by ChatGPT; STUDY section 19.3); none is a question for
++  Rama.
+diff --git a/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md b/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md
+index 40a2c9e..42c79b9 100644
+--- a/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md
++++ b/evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: the legacy source files cited by the A11 STUDY fieldwork, with the coverage matrices
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: built at assembly (D-52 D4) from the file references in the seven assembled A11 evidence files (P1 to P7, each holding its part's draft text, its check's notes and the E4 corrections): every legacy path cited, resolved against `git ls-tree -r --name-only 970aabf` of the baseline clone (a bare file name was resolved only where exactly one tracked file has it), with line counts and bytes from `git show 970aabf:<path>`; the owner of each file from the Master System Investigation Index; ledger table L3 (FH-01 to FH-38) from the inherited-handoff ledger, Revision 3; coverage matrix A over the 140 functions and methods of the part plan's annex 1 and coverage matrix B over FH-01 to FH-38. No part statement is carried here; entries are numbered INV-S01 onward.
++**Revision history:** First version, 2026-12-12: built at assembly (D-52 D4) from the file references in the seven assembled A11 evidence files (P1 to P7, each holding its part's draft text, its check's notes and the E4 corrections): every legacy path cited, resolved against `git ls-tree -r --name-only 970aabf` of the baseline clone (a bare file name was resolved only where exactly one tracked file has it), with line counts and bytes from `git show 970aabf:<path>`; the owner of each file from the Master System Investigation Index; ledger table L3 (FH-01 to FH-38) from the inherited-handoff ledger, Revision 3; coverage matrix A over the 140 functions and methods of the part plan's annex 1 and coverage matrix B over FH-01 to FH-38. No part statement is carried here; entries are numbered INV-S01 onward. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): the owner of regime/runner.py is A18 (index L219), not A07 (F-07); 21 statement IDs whose only in-range line belongs to another file are removed from 17 rows of matrix A, with the STUDY sections that they alone supported (F-08); INV-S08 is unchanged (140 functions, 140 covered).
+ **Purpose and scope:** Identifies the legacy files the A11 STUDY cites, which A11 parts cite each and which topic owns each, the A10-owned protective and exit code that A11 studies under D-52 D1 (ledger table L3), and where each function of the nine A11 files and each L3 row is studied. Files cited only as intent sources (docs/, PATHS.md) are legacy documents, not instructions.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 12-Dec-2026 from the local read-only clone with `git ls-tree` and `git show` only; the listing excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only: the Master System Investigation Index (`doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md`).
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the seven A11 part evidence files (listed in the STUDY, section 20); `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A01 to A20 and Appendix A.
+@@ -170,7 +170,7 @@
+ | `orders/order_protocol_limit.py` | 622 | 28685 | A10 (index L138) | P1, P2, P4, P5, P7 |
+ | `orders/order_reconciler.py` | 4621 | 229305 | A12 (index L156) | P1, P2, P3, P4, P5, P6, P7 |
+ | `orders/price_math.py` | 377 | 14798 | A09 (index L129) | P1, P2, P3, P4, P5, P6, P7 |
+-| `regime/runner.py` | 118 | 4433 | A07 (index L111) | P2, P7 |
++| `regime/runner.py` | 118 | 4433 | A18 (index L219) | P2, P7 |
+ | `reports/daily_report.py` | 1946 | 84776 | A15 (index L183) | P6, P7 |
+ | `reports/daily_trade_review.py` | 2924 | 151981 | A15 (index L183) | P1, P5, P6, P7 |
+ | `screening/entry_gate.py` | 537 | 21303 | A07 (index L111) | P7 |
+@@ -215,9 +215,9 @@
+ | 2 | STM | `SmartTgtManager.set_instrument_cache` (L153-155) | P3 | P3-S001, P3-S050 | 5.1, 5.2 |
+ | 3 | STM | `SmartTgtManager.start` (L161-204) | P3 | P3-S005, P3-S007, P3-S011, P3-S012, P3-S014, P3-S016, P3-S017, P3-S018, P3-S025, P3-S028, P3-S043, P3-S050, P3-M04, P3-S105, P7-S006, P7-S019, P7-S039, P7-S054, P7-S065, P7-S080, P7-S082, P7-S113 | 5.1, 5.2, 5.8, 9.1, 9.2, 9.4, 9.6, 10, 12, 15 |
+ | 4 | STM | `SmartTgtManager.stop` (L206-226) | P3 | P3-S006, P3-S026, P3-S027, P3-S050, P3-S099, P3-M01, P7-S019 | 5.1, 5.2, 5.8, 9.2 |
+-| 5 | STM | `SmartTgtManager.disable` (L228-231) | P3 | P3-S028, P3-S050, P3-M04, P7-S106 | 5.2, 5.8, 14 |
++| 5 | STM | `SmartTgtManager.disable` (L228-231) | P3 | P3-S028, P3-S050, P3-M04 | 5.2, 5.8 |
+ | 6 | STM | `SmartTgtManager.register_trade` (L237-300) | P3 | P3-S011, P3-S012, P3-S014, P3-S015, P3-S016, P3-S022, P3-S023, P3-S028, P3-S046, P3-S050, P3-S099, P3-M04, P3-S105, P7-S019, P7-S034, P7-S064, P7-S065 | 5.1, 5.2, 5.8, 9.2, 9.4, 10 |
+-| 7 | STM | `SmartTgtManager.unregister_trade` (L302-318) | P3 | P3-S024, P3-S028, P3-S050, P3-S051, P3-S094, P3-M04, P3-M01, P7-S019 | 5.2, 5.7, 5.8, 9.2 |
++| 7 | STM | `SmartTgtManager.unregister_trade` (L302-318) | P3 | P3-S024, P3-S028, P3-S050, P3-S051, P3-M04, P3-M01, P7-S019 | 5.2, 5.8, 9.2 |
+ | 8 | STM | `SmartTgtManager.tracked_trade_ids` (L320-323) | P3 | P3-S028, P3-S050 | 5.2 |
+ | 9 | STM | `SmartTgtManager.size` (L325-328) | P3 | P3-S028, P3-S050 | 5.2 |
+ | 10 | STM | `SmartTgtManager.on_reconnect` (L334-352) | P3 | P3-S003, P3-S028, P3-S044, P3-S047, P3-S050, P3-S098, P3-M04, P7-S072 | 5.1, 5.2, 5.8, 11 |
+@@ -227,9 +227,9 @@
+ | 14 | STM | `SmartTgtManager._drain_modify` (L460-478) | P3 | P3-S028, P3-S048, P3-S050, P3-S098, P3-S099, P3-S105, P7-S072, P7-S091 | 5.2, 5.8, 11, 13 |
+ | 15 | STM | `SmartTgtManager._flush_inflight` (L480-492) | P3 | P3-S026, P3-S048, P3-S050, P3-S099 | 5.2, 5.8 |
+ | 16 | STM | `SmartTgtManager._compute_target_sl` (L494-530) | P3 | P3-S028, P3-S031, P3-S032, P3-S033, P3-S035, P3-S036, P3-S045, P3-S050, P3-M02, P7-S064, P7-S065, P7-S067, P7-S123 | 5.2, 5.8, 10, 19 |
+-| 17 | STM | `SmartTgtManager._modify_co_sl` (L536-697) | P3 | P3-S022, P3-S024, P3-S025, P3-S027, P3-S028, P3-S030, P3-S032, P3-S033, P3-S034, P3-S036, P3-S037, P3-S038, P3-S039, P3-S040, P3-S041, P3-S042, P3-S043, P3-S045, P3-S048, P3-S049, P3-S050, P3-S084, P3-S085, P3-S089, P3-S091, P3-S094, P3-S098, P3-S099, P3-S105, P3-S110, P7-S024, P7-S072, P7-S112, P7-S123 | 5.2, 5.5, 5.6, 5.7, 5.8, 5.9, 9.3, 11, 15, 19 |
+-| 18 | STM | `SmartTgtManager._is_terminal_order_error` (L699-725) | P3 | P3-S016, P3-S039, P3-S050, P3-S064, P7-S034 | 5.2, 5.3, 9.4 |
+-| 19 | STM | `SmartTgtManager._round_sl_to_tick` (L727-765) | P3 | P3-S016, P3-S041, P3-S042, P3-S050, P7-S097, P7-S100, P7-S102, P7-S113 | 5.2, 9.7, 15 |
++| 17 | STM | `SmartTgtManager._modify_co_sl` (L536-697) | P3 | P3-S022, P3-S024, P3-S025, P3-S027, P3-S028, P3-S030, P3-S032, P3-S033, P3-S036, P3-S037, P3-S038, P3-S039, P3-S040, P3-S041, P3-S042, P3-S043, P3-S045, P3-S048, P3-S049, P3-S050, P3-S084, P3-S085, P3-S089, P3-S091, P3-S094, P3-S098, P3-S099, P3-S105, P3-S110, P7-S024, P7-S072, P7-S112, P7-S123 | 5.2, 5.5, 5.6, 5.7, 5.8, 5.9, 9.3, 11, 15, 19 |
++| 18 | STM | `SmartTgtManager._is_terminal_order_error` (L699-725) | P3 | P3-S039, P3-S050, P3-S064 | 5.2, 5.3 |
++| 19 | STM | `SmartTgtManager._round_sl_to_tick` (L727-765) | P3 | P3-S041, P3-S042, P3-S050, P7-S097, P7-S100, P7-S102, P7-S113 | 5.2, 9.7, 15 |
+ | 20 | STM | `SmartTgtManager._maybe_fire_critical` (L767-783) | P3 | P3-S036, P3-S038, P3-S039, P3-S043, P3-S050, P3-S052, P3-S094 | 5.2, 5.7 |
+ | 21 | STM | `SmartTgtManager._recompute_on_reconnect` (L789-828) | P3 | P3-S014, P3-S044, P3-S045, P3-S050, P3-S098 | 5.1, 5.2, 5.8 |
+ | 22 | STM | `SmartTgtManager._startup_ltp_check` (L834-896) | P3 | P3-S017, P3-S019, P3-S020, P3-S050, P3-S052, P7-S080, P7-S082, P7-S100, P7-S112, P7-S113 | 5.2, 9.7, 12, 15 |
+@@ -242,11 +242,11 @@
+ | 29 | BEM | `BreakevenManager.tracked_ids` (L182-184) | P3 | P3-S057 | 5.3 |
+ | 30 | BEM | `BreakevenManager._process_trade` (L188-242) | P3 | P3-S054, P3-S056, P3-S058, P3-S060, P3-S062, P3-S086, P3-S101, P3-S106, P3-S108 | 5.3, 5.5, 5.8 |
+ | 31 | BEM | `BreakevenManager._compute_partial_lock_sl` (L244-252) | P3 | P3-S054, P3-S056, P3-S060, P7-S064, P7-S067, P7-S113, P7-S114 | 5.3, 10, 15 |
+-| 32 | BEM | `BreakevenManager._advance_sl` (L254-385) | P3 | P3-S054, P3-S057, P3-S060, P3-S063, P3-S064, P3-S065, P3-S066, P3-S086, P3-S101, P3-S106, P3-S114, P7-S098, P7-S112, P7-S115 | 5.3, 5.5, 5.8, 5.10, 9.7, 15 |
++| 32 | BEM | `BreakevenManager._advance_sl` (L254-385) | P3 | P3-S054, P3-S057, P3-S060, P3-S063, P3-S064, P3-S065, P3-S086, P3-S101, P3-S106, P3-S114, P7-S098, P7-S112, P7-S115 | 5.3, 5.5, 5.8, 5.10, 9.7, 15 |
+ | 33 | BEM | `BreakevenManager._get_sl_broker_order_id` (L387-419) | P3 | P3-S015, P3-S063, P3-S066, P3-S068, P7-S111, P7-S114, P7-S121 | 5.1, 5.3, 15, 19 |
+ | 34 | SBM | `SlBreachMonitor.__init__` (L42-67) | P3 | P3-S015, P3-S070, P3-S082, P3-S087, P7-S019 | 5.1, 5.4, 5.5, 9.2 |
+ | 35 | SBM | `SlBreachMonitor.set_token_map` (L69-70) | P3 | P3-S008, P3-S071, P7-S124 | 5.1, 5.4, 19 |
+-| 36 | SBM | `SlBreachMonitor._tick_for` (L72-80) | P3 | P3-S008, P3-S077, P3-S107, P3-S108, P7-S097 | 5.1, 5.4, 5.8, 9.7 |
++| 36 | SBM | `SlBreachMonitor._tick_for` (L72-80) | P3 | P3-S077, P3-S107, P3-S108, P7-S097 | 5.4, 5.8, 9.7 |
+ | 37 | SBM | `SlBreachMonitor.on_tick` (L82-100) | P3 | P3-S008, P3-S071, P3-S072, P3-S076, P3-S101, P3-S108 | 5.1, 5.4, 5.8 |
+ | 38 | SBM | `SlBreachMonitor._check_breaches` (L102-131) | P3 | P3-S071, P3-S072, P3-S075, P3-S076, P3-S079, P3-S082, P3-S101, P3-S106, P3-S107, P3-S108 | 5.4, 5.8 |
+ | 39 | SBM | `SlBreachMonitor._get_exposed_trades` (L133-159) | P3 | P3-S073, P3-S076, P3-S083, P3-S088, P3-S106, P7-S111, P7-S114 | 5.4, 5.5, 5.8, 15 |
+@@ -254,14 +254,14 @@
+ | 41 | SBM | `SlBreachMonitor._update_trade_exit` (L250-288) | P3 | P3-S077, P3-S080, P7-S009, P7-S012, P7-S014, P7-S111, P7-S114, P7-S122 | 5.4, 9.2, 15, 19 |
+ | 42 | SBM | `SlBreachMonitor.fired_count` (L291-292) | P3 | P3-S082 | 5.4 |
+ | 43 | SBM | `SlBreachMonitor.reset_fired` (L294-295) | P3 | P3-S082 | 5.4 |
+-| 44 | SEM | `StructureExitManager.__init__` (L97-140) | P4 | P4-S012, P4-S013, P4-S014, P4-S017, P4-S055, P4-S057, P4-S058, P4-S064, P4-S150, P4-S159, P4-S160, P4-S161, P4-S162, P4-S163, P4-S164, P4-S165, P4-S166, P4-S168, P4-S170, P4-S186, P4-S189, P7-S019, P7-S064, P7-S065, P7-S106, P7-S112, P7-S113, P7-S114 | 6.1, 6.3, 6.9, 6.10, 6.11, 6.13, 6.14, 9.2, 10, 14, 15 |
++| 44 | SEM | `StructureExitManager.__init__` (L97-140) | P4 | P4-S012, P4-S013, P4-S014, P4-S017, P4-S055, P4-S057, P4-S058, P4-S064, P4-S159, P4-S160, P4-S161, P4-S162, P4-S163, P4-S164, P4-S165, P4-S166, P4-S168, P4-S170, P4-S186, P4-S189, P7-S019, P7-S064, P7-S065, P7-S112, P7-S113, P7-S114 | 6.1, 6.3, 6.10, 6.11, 6.13, 6.14, 9.2, 10, 14, 15 |
+ | 45 | SEM | `StructureExitManager.start` (L144-161) | P4 | P4-S015, P4-S017, P4-S058, P4-S183, P4-S189, P7-S009 | 6.1, 6.3, 6.12, 6.14, 9.2 |
+ | 46 | SEM | `StructureExitManager.stop` (L163-171) | P4 | P4-S015, P4-S017, P4-S183, P4-S189 | 6.1, 6.12, 6.14 |
+ | 47 | SEM | `StructureExitManager.on_1m_close` (L175-185) | P4 | P4-S016, P4-S017, P4-S020, P4-S065, P4-S169 | 6.1, 6.2, 6.3, 6.11 |
+ | 48 | SEM | `StructureExitManager._process_close` (L187-225) | P4 | P4-S017, P4-S020, P4-S021, P4-S032, P4-S054, P4-S058, P4-S065, P4-S148, P4-S174, P4-S177, P4-S183, P4-S186 | 6.1, 6.2, 6.3, 6.9, 6.11, 6.12, 6.13 |
+ | 49 | SEM | `StructureExitManager._find_open_limit_triple_trade` (L229-254) | P4 | P4-S017, P4-S022, P4-S058, P4-S074, P4-S090 | 6.1, 6.2, 6.3, 6.4 |
+ | 50 | SEM | `StructureExitManager._select_zone` (L256-277) | P4 | P4-S017, P4-S024, P4-S025 | 6.1, 6.2 |
+-| 51 | SEM | `StructureExitManager._is_confirmed_break` (L281-298) | P4 | P4-S017, P4-S021, P4-S024, P4-S028, P4-S032, P4-S054, P4-S143, P4-S159, P4-S162, P4-S183, P4-S186, P7-S064, P7-S067, P7-S113, P7-S114 | 6.1, 6.2, 6.3, 6.8, 6.10, 6.12, 6.13, 10, 15 |
++| 51 | SEM | `StructureExitManager._is_confirmed_break` (L281-298) | P4 | P4-S017, P4-S021, P4-S024, P4-S028, P4-S032, P4-S054, P4-S159, P4-S162, P4-S183, P4-S186, P7-S064, P7-S067, P7-S113, P7-S114 | 6.1, 6.2, 6.3, 6.10, 6.12, 6.13, 10, 15 |
+ | 52 | SEM | `StructureExitManager._exit_on_break` (L300-347) | P4 | P4-S017, P4-S021, P4-S024, P4-S033, P4-S143, P4-S147, P4-S148, P4-S183, P4-S186, P4-S189, P7-S009, P7-S024 | 6.1, 6.2, 6.8, 6.9, 6.12, 6.13, 6.14, 9.2, 9.3 |
+ | 53 | SEM | `StructureExitManager._mark_exiting` (L349-363) | P4 | P4-S017, P4-S033, P4-S035, P4-S058, P4-S140, P4-S143, P4-S146, P4-S148, P4-S150, P4-S186, P4-S188, P4-S189, P7-S009, P7-S021, P7-S024, P7-S044, P7-S055, P7-S111, P7-S113, P7-S114 | 6.1, 6.2, 6.3, 6.8, 6.9, 6.13, 6.14, 9.2, 9.3, 9.5, 9.6, 15 |
+ | 54 | SEM | `StructureExitManager._cancel_trade_resting_exits` (L365-410) | P4 | P4-S017, P4-S033, P4-S037, P4-M02, P4-S070, P4-S140, P4-S143, P4-S148, P4-S150, P4-S186, P4-S188, P4-S189, P7-S014, P7-S023, P7-S045, P7-S055, P7-S111, P7-S112, P7-S114 | 6.1, 6.2, 6.3, 6.8, 6.9, 6.13, 6.14, 9.2, 9.3, 9.5, 9.6, 15 |
+@@ -302,27 +302,27 @@
+ | 89 | SR | `SlippageRecorder.build_trade_slippage_row._pct` (L220-221) | P6 | P6-S001, P6-S031, P6-S034, P7-S067, P7-S113, P7-S114 | 8.1, 8.2, 10, 15 |
+ | 90 | SR | `SlippageRecorder._enrich_order` (L247-286) | P6 | P6-S001, P6-S019, P6-S020, P6-S096, P6-S121, P6-S139, P7-S111 | 8.1, 8.2, 8.6, 8.9, 8.12, 15 |
+ | 91 | SR | `SlippageRecorder._fetch_trade` (L288-299) | P6 | P6-S001, P6-S030, P6-S121, P6-S139, P7-S054, P7-S111 | 8.1, 8.2, 8.9, 8.12, 9.6, 15 |
+-| 92 | ST | `ShadowTracker.__init__` (L119-195) | P6 | P6-S002, P6-S003, P6-S004, P6-S005, P6-M01, P6-S040, P6-S041, P6-S063, P6-S066, P6-S070, P6-S080, P6-S097, P6-S099, P6-S106, P6-S107, P6-S108, P6-S110, P6-S113, P6-S117, P6-S119, P6-S132, P6-S136, P6-S138, P7-S006, P7-S019, P7-S064, P7-S065, P7-S072, P7-S073, P7-S080, P7-S091 | 8.1, 8.3, 8.4, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 9.1, 9.2, 10, 11, 12, 13 |
++| 92 | ST | `ShadowTracker.__init__` (L119-195) | P6 | P6-S002, P6-S003, P6-S004, P6-S005, P6-M01, P6-S040, P6-S041, P6-S063, P6-S066, P6-S070, P6-S080, P6-S097, P6-S099, P6-S106, P6-S107, P6-S108, P6-S110, P6-S113, P6-S117, P6-S119, P6-S132, P6-S138, P7-S006, P7-S019, P7-S064, P7-S065, P7-S072, P7-S073, P7-S080, P7-S091 | 8.1, 8.3, 8.4, 8.7, 8.8, 8.9, 8.10, 8.12, 9.1, 9.2, 10, 11, 12, 13 |
+ | 93 | ST | `ShadowTracker.set_instrument_cache` (L199-201) | P6 | P6-S002, P6-S005, P6-S041, P6-S097 | 8.1, 8.3, 8.7 |
+-| 94 | ST | `ShadowTracker.is_tracking` (L203-219) | P6 | P6-S002, P6-S013, P6-S041, P6-S081, P6-S083, P6-S086, P6-S088, P6-S097, P6-S100, P6-S106, P6-S116, P6-S119, P6-S120, P6-S123, P6-S132, P6-S138, P7-S006 | 8.1, 8.3, 8.5, 8.7, 8.8, 8.9, 8.10, 8.12, 9.1 |
++| 94 | ST | `ShadowTracker.is_tracking` (L203-219) | P6 | P6-S002, P6-S013, P6-S041, P6-S081, P6-S083, P6-S086, P6-S088, P6-S097, P6-S100, P6-S106, P6-S116, P6-S119, P6-S120, P6-S123, P7-S006 | 8.1, 8.3, 8.5, 8.7, 8.8, 8.9, 9.1 |
+ | 95 | ST | `ShadowTracker.on_tick` (L221-265) | P6 | P6-S002, P6-S005, P6-S007, P6-S013, P6-S041, P6-S049, P6-S056, P6-S060, P6-S092, P6-S093, P6-S097, P6-S106, P6-S119, P6-S138, P7-S006 | 8.1, 8.3, 8.6, 8.7, 8.8, 8.9, 8.12, 9.1 |
+ | 96 | ST | `ShadowTracker._on_position_closed` (L269-413) | P6 | P6-S002, P6-S004, P6-S013, P6-S041, P6-S042, P6-S043, P6-S044, P6-S046, P6-S047, P6-S048, P6-S063, P6-S066, P6-S075, P6-S089, P6-S091, P6-S097, P6-S105, P6-S106, P6-S107, P6-S108, P6-M03, P6-S123, P6-S138, P6-S139, P6-S140, P7-S006, P7-S106, P7-S111 | 8.1, 8.3, 8.4, 8.6, 8.7, 8.8, 8.9, 8.12, 8.13, 9.1, 14, 15 |
+-| 97 | ST | `ShadowTracker._on_eod_complete` (L415-461) | P6 | P6-S002, P6-S004, P6-M01, P6-S013, P6-S041, P6-S053, P6-S056, P6-S060, P6-S061, P6-S062, P6-S063, P6-S078, P6-S080, P6-S081, P6-S092, P6-S093, P6-S097, P6-S106, P6-S116, P6-M03, P6-S119, P6-S123, P6-S136, P6-S138, P7-S006 | 8.1, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.11, 8.12, 9.1 |
++| 97 | ST | `ShadowTracker._on_eod_complete` (L415-461) | P6 | P6-S002, P6-S004, P6-M01, P6-S013, P6-S041, P6-S053, P6-S056, P6-S060, P6-S061, P6-S062, P6-S063, P6-S078, P6-S080, P6-S081, P6-S092, P6-S093, P6-S097, P6-S106, P6-S116, P6-M03, P6-S119, P6-S123, P6-S138, P7-S006 | 8.1, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.12, 9.1 |
+ | 98 | ST | `ShadowTracker._start_simulated_inning` (L465-532) | P6 | P6-S002, P6-S013, P6-S041, P6-S047, P6-S048, P6-S053, P6-S054, P6-S055, P6-S059, P6-S070, P6-S081, P6-S089, P6-S091, P6-S092, P6-S097, P6-M03, P6-S119, P6-S123, P6-S126, P6-S132, P7-S106 | 8.1, 8.3, 8.5, 8.6, 8.7, 8.9, 8.10, 14 |
+ | 99 | ST | `ShadowTracker._close_inning` (L534-644) | P6 | P6-S002, P6-S013, P6-S041, P6-S053, P6-S056, P6-S057, P6-S058, P6-S059, P6-S060, P6-S062, P6-S063, P6-S081, P6-S083, P6-S086, P6-S089, P6-S091, P6-S093, P6-S097, P6-S105, P6-S107, P6-S108, P6-S114, P6-S119, P6-S123, P6-S126, P6-S138, P7-S106, P7-S111 | 8.1, 8.3, 8.5, 8.6, 8.7, 8.8, 8.9, 8.12, 14, 15 |
+ | 100 | ST | `ShadowTracker._compute_sl_tgt` (L648-685) | P6 | P6-S002, P6-S013, P6-S041, P6-S055, P6-S065, P6-S066, P6-S067, P6-S068, P6-S110, P6-S126, P6-S128, P6-S138 | 8.1, 8.3, 8.8, 8.9, 8.12 |
+-| 101 | ST | `ShadowTracker._send_alert` (L689-747) | P6 | P6-S002, P6-S013, P6-S041, P6-S046, P6-S069, P6-S110, P6-S113, P6-M03, P6-S123, P6-S126, P6-S138, P6-S140, P7-S111 | 8.1, 8.3, 8.8, 8.9, 8.12, 8.13, 15 |
++| 101 | ST | `ShadowTracker._send_alert` (L689-747) | P6 | P6-S002, P6-S013, P6-S041, P6-S046, P6-S069, P6-S110, P6-S113, P6-M03, P6-S123, P6-S126, P6-S140, P7-S111 | 8.1, 8.3, 8.8, 8.9, 8.13, 15 |
+ | 102 | ST | `ShadowTracker._now` (L751-755) | P6 | P6-S002, P6-S041, P6-S071, P6-S072, P6-S113 | 8.1, 8.3, 8.8 |
+-| 103 | ST | `ShadowTracker._today_ist` (L757-761) | P6 | P6-S002, P6-S041, P6-S071, P6-S113, P6-S123, P7-S034 | 8.1, 8.3, 8.8, 8.9, 9.4 |
++| 103 | ST | `ShadowTracker._today_ist` (L757-761) | P6 | P6-S002, P6-S041, P6-S071, P6-S113, P6-S123 | 8.1, 8.3, 8.8, 8.9 |
+ | 104 | ST | `_check_hit` (L768-800) | P6 | P6-S002, P6-S049, P6-S050, P6-S051, P6-S092, P6-S126, P6-S128, P6-S129, P6-S138 | 8.1, 8.3, 8.6, 8.9, 8.12 |
+ | 105 | ST | `_calc_pnl` (L803-810) | P6 | P6-S002, P6-S044, P6-S045, P6-S056, P6-S126, P6-S128 | 8.1, 8.3, 8.9 |
+ | 106 | ST | `_derive_sl_tgt_from_strategy` (L813-861) | P6 | P6-S002, P6-S065, P6-S066, P6-S067, P6-S068, P6-S138, P6-S140 | 8.1, 8.3, 8.12, 8.13 |
+ | 107 | ST | `_parse_ts` (L864-881) | P6 | P6-S002, P6-S043, P6-S045, P6-S048, P6-S071, P6-S072, P6-S123, P6-S128 | 8.1, 8.3, 8.9 |
+ | 108 | ST | `_make_naive` (L884-896) | P6 | P6-S002, P6-S045, P6-S056 | 8.1, 8.3 |
+-| 109 | CG | `CncGttPlacer.__init__` (L58-85) | P5 | P5-S002, P5-S003, P5-S020, P5-S030, P5-S088, P5-S095, P5-S096, P5-S099, P5-S102, P5-S103, P5-S104, P5-S105, P5-S106, P5-S115, P5-S118, P7-S019, P7-S022, P7-S064, P7-S065, P7-S072, P7-S097, P7-S099, P7-S113 | 7.1, 7.2, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.13, 9.2, 9.3, 9.7, 10, 11, 15 |
++| 109 | CG | `CncGttPlacer.__init__` (L58-85) | P5 | P5-S002, P5-S003, P5-S020, P5-S030, P5-S088, P5-S095, P5-S096, P5-S099, P5-S102, P5-S103, P5-S104, P5-S105, P5-S106, P5-S115, P5-S118, P7-S019, P7-S022, P7-S064, P7-S065, P7-S072, P7-S097, P7-S113 | 7.1, 7.2, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.13, 9.2, 9.3, 9.7, 10, 11, 15 |
+ | 110 | CG | `CncGttPlacer.gtt_for` (L87-89) | P5 | P5-S030, P5-S031, P5-S088, P5-S105, P5-S114, P5-S115, P7-S051 | 7.2, 7.6, 7.10, 7.11, 9.5 |
+ | 111 | CG | `CncGttPlacer.forget` (L91-96) | P5 | P5-S030, P5-S031, P5-S063, P5-S071, P5-S073, P5-S088, P5-S092, P5-S105, P5-S114, P5-S115, P5-S118, P7-S019, P7-S051 | 7.2, 7.5, 7.6, 7.7, 7.10, 7.11, 7.13, 9.2, 9.5 |
+-| 112 | CG | `CncGttPlacer.place_for_fill` (L98-164) | P5 | P5-S003, P5-S015, P5-S016, P5-S017, P5-S018, P5-S019, P5-S020, P5-S021, P5-S022, P5-S023, P5-S024, P5-S025, P5-S026, P5-S027, P5-S028, P5-S030, P5-S031, P5-S032, P5-S034, P5-S058, P5-S073, P5-S074, P5-S081, P5-S088, P5-S091, P5-S098, P5-S099, P5-S100, P5-S102, P5-S105, P5-S106, P5-S109, P5-S110, P5-S111, P5-S112, P5-S114, P5-S115, P5-S118, P7-S006, P7-S017, P7-S019, P7-S024, P7-S031, P7-S034, P7-S035, P7-S051, P7-S054, P7-S064, P7-S072, P7-S098, P7-S101, P7-S105, P7-S106, P7-S112, P7-S115 | 7.1, 7.2, 7.3, 7.4, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.13, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 10, 11, 14, 15 |
++| 112 | CG | `CncGttPlacer.place_for_fill` (L98-164) | P5 | P5-S003, P5-S015, P5-S016, P5-S017, P5-S018, P5-S019, P5-S020, P5-S021, P5-S022, P5-S024, P5-S025, P5-S026, P5-S027, P5-S028, P5-S030, P5-S031, P5-S032, P5-S034, P5-S058, P5-S073, P5-S074, P5-S081, P5-S088, P5-S091, P5-S098, P5-S099, P5-S100, P5-S102, P5-S105, P5-S106, P5-S109, P5-S110, P5-S111, P5-S112, P5-S114, P5-S115, P5-S118, P7-S006, P7-S017, P7-S019, P7-S024, P7-S031, P7-S034, P7-S035, P7-S051, P7-S054, P7-S064, P7-S072, P7-S098, P7-S101, P7-S105, P7-S106, P7-S112, P7-S115 | 7.1, 7.2, 7.3, 7.4, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.13, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 10, 11, 14, 15 |
+ | 113 | CG | `CncGttPlacer.hydrate_from_store` (L166-187) | P5 | P5-S004, P5-S030, P5-S031, P5-S088, P5-S091, P5-S097, P5-S101, P5-S105, P5-S108, P5-S110, P5-S114, P5-S115, P7-S006, P7-S018, P7-S019, P7-S034, P7-S080, P7-S082, P7-S113 | 7.1, 7.2, 7.6, 7.7, 7.8, 7.10, 7.11, 9.1, 9.2, 9.4, 12, 15 |
+ | 114 | CG | `CncGttPlacer._persist_state` (L190-227) | P5 | P5-S015, P5-S026, P5-S027, P5-S028, P5-S059, P5-S073, P5-S081, P5-S088, P5-S090, P5-S091, P5-S092, P5-S105, P5-S108, P5-S110, P5-S115, P5-S118, P7-S017, P7-S024, P7-S044, P7-S055 | 7.1, 7.2, 7.4, 7.6, 7.7, 7.10, 7.11, 7.13, 9.2, 9.3, 9.5, 9.6 |
+ | 115 | CG | `CncGttPlacer._safe_tick` (L229-234) | P5 | P5-S017, P5-S027, P5-S088, P5-S104, P5-S105, P5-S108, P5-S115, P7-S097, P7-S112 | 7.2, 7.6, 7.9, 7.10, 7.11, 9.7, 15 |
+@@ -334,7 +334,7 @@
+ | 121 | CGM | `CncGttMonitor._reconstruct_from_broker_gtt` (L256-282) | P5 | P5-S079, P5-M03, P5-S103, P5-S105, P5-S108, P5-S111, P5-S113, P5-S117, P7-S090, P7-S091, P7-S095, P7-S101, P7-S133 | 7.6, 7.9, 7.10, 7.13, 9.7, 13, 19 |
+ | 122 | CGM | `CncGttMonitor._delivery_open_trades_by_symbol` (L284-302) | P5 | P5-S080, P5-S103, P5-S105, P5-S108, P5-S118 | 7.6, 7.9, 7.10, 7.13 |
+ | 123 | CGM | `CncGttMonitor._warn_adopt_once` (L304-311) | P5 | P5-S082, P5-S088, P5-S105, P5-S106, P5-S123 | 7.6, 7.10, 7.14 |
+-| 124 | CGM | `CncGttMonitor._orphan_sweep_and_cap` (L314-358) | P5 | P5-S007, P5-S044, P5-S045, P5-S052, P5-S059, P5-S077, P5-S079, P5-M03, P5-S083, P5-S085, P5-S088, P5-S103, P5-S105, P5-S109, P5-S111, P5-S118, P5-S123, P7-S055, P7-S111, P7-S114, P7-S130 | 7.1, 7.4, 7.6, 7.9, 7.10, 7.13, 7.14, 9.6, 15, 19 |
++| 124 | CGM | `CncGttMonitor._orphan_sweep_and_cap` (L314-358) | P5 | P5-S044, P5-S045, P5-S052, P5-S059, P5-S077, P5-S079, P5-M03, P5-S083, P5-S085, P5-S088, P5-S103, P5-S105, P5-S109, P5-S111, P5-S118, P5-S123, P7-S111, P7-S114, P7-S130 | 7.4, 7.6, 7.9, 7.10, 7.13, 7.14, 15, 19 |
+ | 125 | CGM | `CncGttMonitor._announce_paper_carry_blind_spot` (L362-432) | P5 | P5-S044, P5-S065, P5-S088, P5-S105, P5-S106 | 7.4, 7.5, 7.6, 7.10 |
+ | 126 | CGM | `CncGttMonitor._gather` (L434-483) | P5 | P5-S044, P5-S046, P5-S047, P5-S048, P5-S049, P5-S088, P5-S096, P5-S103, P5-S105, P5-S108, P5-S109, P5-S111, P5-S117, P5-S118, P7-S054, P7-S080, P7-S091, P7-S112 | 7.4, 7.6, 7.8, 7.9, 7.10, 7.13, 9.6, 12, 13, 15 |
+ | 127 | CGM | `CncGttMonitor._handle_row` (L486-541) | P5 | P5-S015, P5-S024, P5-S044, P5-S045, P5-S050, P5-S051, P5-S052, P5-S053, P5-S054, P5-S055, P5-S056, P5-S057, P5-S058, P5-S059, P5-S060, P5-S062, P5-S075, P5-S076, P5-S085, P5-S088, P5-S090, P5-S092, P5-S093, P5-S099, P5-S101, P5-S103, P5-S105, P5-S111, P5-S112, P5-S113, P5-S117, P5-S118, P7-S017, P7-S018, P7-S034, P7-S059, P7-S060, P7-S087, P7-S091, P7-S111, P7-S114 | 7.1, 7.2, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.13, 9.2, 9.4, 9.6, 12, 13, 15 |
+diff --git a/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md b/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md
+index 79b9111..7cf6ff8 100644
+--- a/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md
++++ b/evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md
+@@ -1,8 +1,8 @@
+ # A11 evidence: structure exits, exit-leg events, exit fills and position close (part P4)
+ 
+-**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and Claude's independent check; not reviewed by ChatGPT; not approved.
++**Status:** DRAFT — assembled at Round 9 (run 15), checked at Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not approved.
+ **Date:** 2026-12-12
+-**Revision history:** First version, 2026-12-12: assembled from part P4 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 3, run 6, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 4, run 8, 11-Dec-2026); Claude's Round 4 E4 resolution record resolved the check, and the binding corrections record (Revision 1) governs P4-S145. 193 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 181 as written; 12 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 6 statements with a CORRECTED verdict carry the marker "(corrected at check: P4 CHECK A, P4-Snnn)"; P4-S026, P4-S066 and P4-S174 carry "(corrected at E4: Round 4 record, section 5, H-4)" (paths), P4-S077 "(corrected at E4: Round 4 record, section 3, P4-M03; section 5, H-3)" (a pointer to the FH-38 sites) and P4-S090 "(corrected at E4: Round 4 record, section 3, writer's open point 9)" (two grep sites); P4-S145 carries "(binding correction BC-02, binding record Rev 1)" and reads exactly as the binding record's section 2 text. P4-S087 (CONFIRMED) carries a Resolution line from the Round 4 record (section 3), its text unchanged. 3 items that the check found missing, adopted by the Round 4 record, are carried under their own IDs in the section they belong to, marked "(added at check: P4 CHECK section B)" (P4-M01, P4-M02, P4-M03). No MISSED item of P4 is left unadopted and no sentence is removed. Total: 196 statements. Nothing dropped, merged or renumbered.
++**Revision history:** First version, 2026-12-12: assembled from part P4 of the A11 fieldwork under D-52 D4. The part was written by one read-only helper (Round 3, run 6, 11-Dec-2026) and checked statement by statement against the baseline by a second read-only helper (Round 4, run 8, 11-Dec-2026); Claude's Round 4 E4 resolution record resolved the check, and the binding corrections record (Revision 1) governs P4-S145. 193 draft statements are carried with their original IDs and labels, in part order, each followed by the check's verdict and note: 181 as written; 12 in corrected form, with the draft wording kept below as "Draft wording:" (for lists, only the changed lines): the 6 statements with a CORRECTED verdict carry the marker "(corrected at check: P4 CHECK A, P4-Snnn)"; P4-S026, P4-S066 and P4-S174 carry "(corrected at E4: Round 4 record, section 5, H-4)" (paths), P4-S077 "(corrected at E4: Round 4 record, section 3, P4-M03; section 5, H-3)" (a pointer to the FH-38 sites) and P4-S090 "(corrected at E4: Round 4 record, section 3, writer's open point 9)" (two grep sites); P4-S145 carries "(binding correction BC-02, binding record Rev 1)" and reads exactly as the binding record's section 2 text. P4-S087 (CONFIRMED) carries a Resolution line from the Round 4 record (section 3), its text unchanged. 3 items that the check found missing, adopted by the Round 4 record, are carried under their own IDs in the section they belong to, marked "(added at check: P4 CHECK section B)" (P4-M01, P4-M02, P4-M03). No MISSED item of P4 is left unadopted and no sentence is removed. Total: 196 statements. Nothing dropped, merged or renumbered. Second version, 2026-12-13, at Claude's independent final check after the assembly check (Round 10, run 16); each change is marked with its point in Claude's Round 10 final check record (F-nn): P4-M01 and P4-M02 take the Round 4 record's lines in their text (F-01); the scope questions P4-S191, P4-S192 and P4-S193 become allocation notes, label FACT, as P7-S126 to P7-S128 (F-14 for P4-S192, whose premise rested on ledger Revision 2; F-17 for the other two), each with a Resolution line and its draft wording. Now 178 as written and 15 in corrected form; 196 statements.
+ **Purpose and scope:** Part P4 of the A11 STUDY fieldwork (part plan, section D, P4; D-52 D1): orders/structure_exit_manager.py (19 functions); FH-02 OP L1767-1786 (the fill dispatcher's exit side); FH-03 the exit-leg branches of A10's handlers; FH-04 OM's exit-leg status handling (studied for its exit legs, D-52 D1; ledger Revision 3 marking); FH-30 OP `_handle_exit_fill`; FH-31 OP `_format_exit_alert`; FH-32 OP `_cancel_oco_siblings` with `_resolve_adapter`; FH-33 OM `close_trade`; FH-35 where used. Questions E17, E18 (its own side), C10 (the structure trail), B7 (later exit-leg events: partial, cancelled, rejected), G27, A4 inputs (the status writes in this code); C11 and H29 to H34. Ledger items, primary (27): A01 M-28, M-31; A02 K-07, K-22; A03 R-02, R-03; A04 OA-12, CS-01, CS-10, MO-16, CG-02, CG-05, CG-07; A05 HA-16; A08 CZ-01, CZ-12, FC-05, FC-06, FC-11, VO-11, RT-02, XW-01, XW-02, XW-18, XW-20; A09 PD-20, FL-27.
+ **Source:** trading-system-prod-snapshot, branch `main`, commit `970aabf3c78d777d9d34549e021f7c8e756c7bdb` (baseline, D-21; written `970aabf`), read on 11-Dec-2026 from the local read-only clone by static reading only; every repository-wide search excluded `config/accounts.csv`, `**/.env*`, `**/*.local.yaml` and `**/*token*.json` (D-07), none of which was opened. Nothing in the clone was written, run, imported, tested or installed, and no broker, scanner, webhook or other endpoint was contacted. Project records: algocore_system `main` at `1c164c94082b37d2eb473807416bcba953c5b878` (written `1c164c9`), read only.
+ **Related documents:** the A11 STUDY (`A11_STUDY_2026-12-12.md`); the other A11 evidence files (listed in the STUDY, section 20), in particular `A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md` (P1), `A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md` (P2), `A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md` (P7), `A11_SOURCE_FILE_INVENTORY_2026-12-12.md` and `A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md`; the Decision Register, D-07, D-17, D-21, D-25, D-42, D-48 B1/B2, D-49, D-52 (D1 to D5); the Master System Investigation Index, entries A04, A05, A08, A10 to A13; Documents 06, 07 and 08; the approved A01 to A10 records (cited by ID).
+@@ -438,11 +438,12 @@ structure_exit_enabled true (P4-S010). Thread: "candle-store-timer" (P4-S016).
+ - P4-M02 [FACT] (intent source for P4-S039, P4-S145, AP-04 and the KNOWN DEFECT test (d) there) The kill switch's
+   `_cancel_trade_resting_exits`, which SEM's comment says it mirrors (SEM L367), writes CANCELLED only `WHERE order_id
+   = ? AND status NOT IN (<terminal set>)` and logs INFO when the write is a no-op, with a comment ("M-C8") that names
+-  the overwrite of a filled exit as the outcome to avoid (capital/kill_switch.py L1602-1603, L1642-1659). SEM's UPDATE
++  the overwrite of a filled exit as the outcome to avoid (capital/kill_switch.py L1600-1603, L1642-1659). SEM's UPDATE
+   has no such predicate (SEM L396-402). Like SEM, the kill switch does not read the cancel's result (KS L1634-1640);
+   only the status guard differs. The draft cites KS L1651 only in a grep list (draft L466) and does not record this
+   contrast.
+   (added at check: P4 CHECK section B)
++  (corrected at E4: Round 4 record, section 3, MISSED; applied in the text at final check, F-01)
+   Resolution (Round 4 record, section 3, MISSED): UPHELD: the kill switch's resting-exit cancel, which SEM says it
+   mirrors (SEM L367), writes CANCELLED only where the status is not terminal, with the "M-C8" comment naming the
+   overwrite of a filled exit as the harm (capital/kill_switch.py L1600-1603, L1642-1659); SEM's UPDATE (L396-402) has no
+@@ -707,10 +708,11 @@ this study); MON (A04: the publications and their content only). Thread: the ord
+   get_trade case of P4-S080), the monitor's `untrack` at MON L1020 is skipped, and no other in-process path untracks a
+   COMPLETE exit leg: the force-close and shutdown cancels skip exit legs (MON L827-828, L550-551), and on every later
+   poll `_handle_complete` returns at MON L992-994 after `_safe_transition` refuses COMPLETE -> COMPLETE with a DEBUG
+-  line only (MON L1252-1262). So the leg stays in `_watched` and costs one `get_order_history` broker call per poll
++  line only (MON L1250-1262). So the leg stays in `_watched` and costs one `get_order_history` broker call per poll
+   cycle until a restart, with no WARNING after the first cycle's "order_monitor.process_order_failed" (MON L623-630).
+   The draft says the close is not retried but not that the leg stays watched.
+   (added at check: P4 CHECK section B)
++  (corrected at E4: Round 4 record, section 3, MISSED; applied in the text at final check, F-01)
+   Resolution (Round 4 record, section 3, MISSED): UPHELD: after the P4-S080 dispatch error, MON L1020 (untrack) is
+   skipped; every later poll refuses COMPLETE -> COMPLETE with a DEBUG line (MON L1250-1262) and returns (L992-994), and
+   the force-close and shutdown cancels skip exit legs (L827-828, L550-551): the leg stays watched and polled each cycle
+@@ -1962,22 +1964,62 @@ studied here, and the scope questions do not expand the study (BRIEF_COMMON sect
+   Check (P4 CHECK A): CONFIRMED — OP L2634, L2786, L3050, L3071, L3278, L3708, L3729, L3977 (fill-map writes), L3267 (`_cancel_broker_orders` call), L2699 (inside `retry_tgt_for_trade`, L2660), L3817-3829 (OP `_mark_trade_exiting`), L2489-2526; slippage_recorder.py L113-114; shadow_tracker.py L56, L194, L269 read as stated. The leads named exist with the subjects given (P1-S112, P1-S117, P1-S119, P1-S144, P1-S161; P2-S129, P2-S133, P2-S144, P2-S145, P2-S148 to P2-S150, P2-S152).
+ 
+ ### 14.3 Scope questions
+-- P4-S191 [OPEN QUESTION] SQ-1 (the end of a structure exit). The flatten order is not in the placer's fill map (SEM
++- P4-S191 [FACT] SQ-1 (the end of a structure exit). The flatten order is not in the placer's fill map (SEM
+   L412-510; P4-S050), so in-process its fill reaches no close in A11's code; the trade is finished by A12's stuck-EXITING
+   check after the timeout (ORC L1500-1551, L1540-1545; P4-S139, P4-S140) or, after a restart, by the rehydrated EOD row
+   closing as EOD_SQUAREOFF (OP L773-839; P4-S175), and a resumed OPEN trade may be flattened again while the earlier
+-  flatten rests (P4-S140). Is the end-to-end outcome of a structure exit (its closure classification, costs and capital
+-  release) to be followed further inside A11 (P7), or left to A12 at the handoff recorded in P4-S142?
++  flatten rests (P4-S140). Allocation note (P7-S126; Round 8 E4 addendum Rev 1, P-8): the end of a structure exit (its
++  closure classification, costs and capital release) is left to A12 at the handoff recorded in P4-S142 (the
++  stuck-EXITING check is A12's); P7 consolidates A11's side only. Not a question for Rama (STUDY section 19.3).
++  (corrected at final check: Claude's Round 10 final check record, F-17)
+   Check (P4 CHECK A): CONFIRMED — Scope question: not answered (brief). Cited facts hold: `_flatten_one` SEM L412-510; ORC L1500-1551 with the flat/holding split at L1540-1545; OP L773-839; P4-S050, P4-S139, P4-S140, P4-S175 confirmed.
+-- P4-S192 [OPEN QUESTION] SQ-2 (exit-leg orders rows written from the monitor's figures). FH-04 writes an exit leg's
++  Resolution (Claude's Round 10 final check record, F-17): aligned with P7-S126, the allocation note for this question
++  (Round 8 E4 addendum Rev 1, P-8, accepted by ChatGPT in its Round 9 readiness review): the label OPEN QUESTION
++  becomes FACT; every fact is unchanged; the question sentence is replaced by the allocation note. Not a new scope
++  decision.
++  Draft wording:
++  > - P4-S191 [OPEN QUESTION] SQ-1 (the end of a structure exit). The flatten order is not in the placer's fill map (SEM
++  > L412-510; P4-S050), so in-process its fill reaches no close in A11's code; the trade is finished by A12's stuck-EXITING
++  > check after the timeout (ORC L1500-1551, L1540-1545; P4-S139, P4-S140) or, after a restart, by the rehydrated EOD row
++  > closing as EOD_SQUAREOFF (OP L773-839; P4-S175), and a resumed OPEN trade may be flattened again while the earlier
++  > flatten rests (P4-S140). Is the end-to-end outcome of a structure exit (its closure classification, costs and capital
++  > release) to be followed further inside A11 (P7), or left to A12 at the handoff recorded in P4-S142?
++- P4-S192 [FACT] SQ-2 (exit-leg orders rows written from the monitor's figures). FH-04 writes an exit leg's
+   row from the monitor's watch entry, so a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL
+   poll was seen (OM L148-171; MON L895-908, L989-994; P4-S086, P4-S087), and nothing in A11's code writes the fill to
+-  that row later. Is the row's content A04's to examine (the monitor's event figures) or A11's (the exit-leg record),
+-  given that ledger Revision 2 marks FH-04 "P4 (cited)" and D-52 D1 places its exit-leg branch in A11's study?
++  that row later. Ledger Revision 3 marks FH-04 "P4 (studied: exit legs, D-52 D1)" (Revision 2 had "P4 (cited)").
++  Allocation note (D-52 D1; ledger Revision 3, row FH-04; P7-S127; Round 8 E4 addendum Rev 1, P-8): split by code:
++  the exit-leg row write (FH-04's exit-leg branch) is A11's and is studied here (P4-S085 to P4-S087); how the monitor
++  fills the event's figures is A04's, cited. Not a question for Rama (STUDY section 19.3).
++  (corrected at final check: Claude's Round 10 final check record, F-14)
+   Check (P4 CHECK A): CONFIRMED — Scope question: not answered. Cited facts hold: OM L148-171; MON L895-908 (avg and qty kept only when a PARTIAL poll raises filled_qty) and L989-994 (final figures used for the event only); ledger Revision 2 marks FH-04 "P4 (cited)"; BRIEF_P4 L30-31 records that D-52 D1 governs.
+-- P4-S193 [OPEN QUESTION] SQ-3 (exit legs that nothing ends). An exit leg the broker reports EXPIRED stays watched with
++  Resolution (Claude's Round 10 final check record, F-14; ChatGPT's Round 9 review, item 1; assembler's note N-07):
++  the question rested on ledger Revision 2's marking "P4 (cited)". Ledger Revision 3 (revision note (2)) marks FH-04
++  "P4 (studied: exit legs, D-52 D1)", and D-52 D1 puts FH-04's exit-leg branch in A11's study, so the question is
++  answered by D-52 D1 and ledger Revision 3, as P7-S127 already records (allocation note under P-8, accepted by
++  ChatGPT). The label OPEN QUESTION becomes FACT; every fact is unchanged; the question sentence is replaced by the
++  allocation note. Not a new scope decision.
++  Draft wording:
++  > - P4-S192 [OPEN QUESTION] SQ-2 (exit-leg orders rows written from the monitor's figures). FH-04 writes an exit leg's
++  > row from the monitor's watch entry, so a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL
++  > poll was seen (OM L148-171; MON L895-908, L989-994; P4-S086, P4-S087), and nothing in A11's code writes the fill to
++  > that row later. Is the row's content A04's to examine (the monitor's event figures) or A11's (the exit-leg record),
++  > given that ledger Revision 2 marks FH-04 "P4 (cited)" and D-52 D1 places its exit-leg branch in A11's study?
++- P4-S193 [FACT] SQ-3 (exit legs that nothing ends). An exit leg the broker reports EXPIRED stays watched with
+   an "unknown_status" log on every poll (MON L785-790), and one that stays PARTIAL is exempt from every monitor timeout
+-  and cancel (MON L828-829, L943-944, L1085-1086); no code in A11's scope ends either (P4-S090, P4-S130). Is the
+-  eventual end of such a leg (the monitor's, A04; the reconciler's, A12) a path the plan should place, or does A11 stop
+-  at the consequence recorded in P4-S127 to P4-S134?
++  and cancel (MON L828-829, L943-944, L1085-1086); no code in A11's scope ends either (P4-S090, P4-S130).
++  Allocation note (P7-S128; Round 8 E4 addendum Rev 1, P-8): A11 stops at the consequence recorded in P4-S127 to
++  P4-S134; the leg's eventual end is the monitor's (A04; L1-049, A04 MO-16, cited) and the reconciler's (A12):
++  pointers. Not a question for Rama (STUDY section 19.3).
++  (corrected at final check: Claude's Round 10 final check record, F-17)
+   Check (P4 CHECK A): CONFIRMED — Scope question: not answered. Cited facts hold: MON L785-790 (unknown_status WARNING, no transition), L828-829, L943-944, L1085-1086 (exit-leg exemptions).
++  Resolution (Claude's Round 10 final check record, F-17): aligned with P7-S128, the allocation note for this question
++  (Round 8 E4 addendum Rev 1, P-8, accepted by ChatGPT in its Round 9 readiness review): the label OPEN QUESTION
++  becomes FACT; every fact is unchanged; the question sentence is replaced by the allocation note. Not a new scope
++  decision.
++  Draft wording:
++  > - P4-S193 [OPEN QUESTION] SQ-3 (exit legs that nothing ends). An exit leg the broker reports EXPIRED stays watched with
++  > an "unknown_status" log on every poll (MON L785-790), and one that stays PARTIAL is exempt from every monitor timeout
++  > and cancel (MON L828-829, L943-944, L1085-1086); no code in A11's scope ends either (P4-S090, P4-S130). Is the
++  > eventual end of such a leg (the monitor's, A04; the reconciler's, A12) a path the plan should place, or does A11 stop
++  > at the consequence recorded in P4-S127 to P4-S134?

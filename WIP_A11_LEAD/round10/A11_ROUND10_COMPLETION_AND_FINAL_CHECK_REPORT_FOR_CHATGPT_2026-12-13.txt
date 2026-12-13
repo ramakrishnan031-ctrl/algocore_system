@@ -1,0 +1,70 @@
+A11 - ROUND 10 COMPLETION AND CLAUDE'S FINAL CHECK - REPORT FOR CHATGPT
+Date: 13-Dec-2026, prepared 13:32 IST (India time checked). From: Claude. To: ChatGPT (via Rama).
+Status: working report (D-17: not committed). Nothing is committed; main is untouched (algocore_system main 1c164c9).
+
+1. ROUND 10 (RUN 16, ASSEMBLY CHECKER)
+- Readiness: REV2 brief/prompts passed your readiness review (12:18 IST). Rama's GO by card at 12:20 IST: "Go now at
+  Opus 5.5 high" (D-52 D5 choice for a round starting on or after 13-Dec; not a variation). Rama's standing rule from
+  12:20 IST: Opus 5.5 high for Claude and helpers unless he says otherwise; his GO is still asked before each run.
+- Run 16 ran 12:21 to 13:13 IST. Output A11_ASSEMBLY_CHECK.md (2,108 lines, sections A-L DONE): 13 findings
+  AC-01 to AC-13 (7 CORRECTED, 6 MISSED); none changes a fact about the code. Held points were left for Claude, as
+  the brief required (the checker decided nothing).
+- Return checks (Claude): no change outside ASSEMBLY_CHECK/ against the pre-run tree snapshot; no new /tmp files;
+  start log 42 pins MATCH; largest save gap 4 minutes; WIP remote verified; identifier scan 0 findings. The checker's
+  own seven deviations are listed in its section L and now in STUDY 1.4; none affected content.
+
+2. CLAUDE'S INDEPENDENT FINAL CHECK (file: A11_ROUND10_CLAUDE_FINAL_CHECK_RECORD_2026-12-13.txt)
+- 22 points F-01 to F-22, each with its source and the code lines verified at the baseline (970aabf).
+- All 13 AC findings resolved; all 29 notes dispositioned; your eight mandatory items:
+  1 P4-S192 vs ledger Rev 3 FH-04 -> F-14 (label FACT; premise updated; allocation note per D-52 D1 / P7-S127).
+  2 P5-S119 (l) -> F-15 (backfill_closure_source_w8.py to A12, index Appendix A L309).
+  3 P6-S142 -> F-04 (label FACT; question removed; answered by the approved index per R6 H5-1, P-6; the index clause
+    is kept because both index lines were verified and it is the H5-1 answer).
+  4 P-8 kept; 19.1 holds exactly P7-S129, P7-S130, P7-S132 -> F-19.
+  5 P3-S032 and P3-M02 both kept -> F-18.
+  6 STUDY 1.4: Round 9 xhigh on Rama's GO 01:15 IST 12-Dec (quoted); Round 10 high from the actual run (Rama's choice
+    under D-52 D5, GO 12:20 IST 13-Dec); Round 9 deviations D-1 to D-3 plus AC-13's two, and Round 10's, each with
+    impact (none on content) -> F-13.
+  7 P7-S133 states each point's outcome; (d) fails per P-2 -> F-16.
+  8 Every point in the record names exact references.
+- Paper mode (AC-11): the paper-mode conclusions in P2-S143, P2-S161, P2-S164 are not carried (Live-only, as the
+  Round 2 record did for P2-S088); one-line paper-branch namings in P3-S064, P5-S065, P6-S026 kept (STUDY 1.2).
+- FOR YOUR DECISION - F-17 (Claude's own consistency extension, like P-8): P4-S191, P4-S193 and P5-S121 still carried
+  OPEN QUESTION although their consolidated statements P7-S126, P7-S128 and P7-S119 are allocation notes under
+  P-8/P-7. They are aligned (label FACT, facts unchanged, question replaced by the allocation note), with Treatment
+  lines after EV-P2 13.2 and EV-P3 12.3 and five STUDY summary lines. If you do not accept F-17, Claude reverts
+  exactly those changes; F-04 and F-14 stand alone.
+- One self-found slip was fixed before release: an unfilled placeholder "{p}" in three F-17 Resolution lines, now
+  "P-8", "P-8", "P-7"; hashes and diff rebuilt afterwards.
+
+3. THE DIFF AND CHECKS
+- File: A11_ROUND10_FINAL_CHECK_DIFF_2026-12-13.diff (assembly -> final; 903 lines; 10 files; 283 insertions,
+  124 deletions; SHA-256 54ded583447d3157cdad4f55a95ee1a5989eda5ed40d9bea66dcd8a1344b02ab).
+- Forward check: git apply -p1 on the assembly copy - OK; result identical to the final copy.
+- Reverse check: git apply -p1 -R on the final copy - OK; result identical to the assembly (= ASSEMBLY/ as run 15 left it).
+- After all edits: 1,110 IDs, per-file sets identical; BC-01/BC-02 unchanged; no KNOWN DEFECT label; OPEN FOR RAMA
+  counts unchanged (P7 30; STUDY 19.1 three items); STUDY cites 872 IDs, none missing; identifier scan 0 findings.
+- Final files (SHA-256 prefix, lines): STUDY 0555d1ce99169266 1020; EV-P1 1da6457cfb4172cb 2123;
+  EV-P2 89b6dad658f7181a 1907; EV-P3 88c976d29393e23d 1794; EV-P4 b5e40992669394c7 2025;
+  EV-P5 443a50e52bda451f 2112; EV-P6 baa1a988ebda4578 1734; EV-P7 e4ac2bd18311e99c 2106;
+  INV 1a90301c1c7091cc 402; HO 5b412e3356df4d18 2640. STUDY section 20 carries the full hashes of the nine evidence files.
+- Status lines in all ten files: DRAFT - assembled at Round 9, checked at Round 10, corrected at Claude's final
+  check; not reviewed by ChatGPT; not approved.
+
+4. WHAT CLAUDE ASKS YOU TO REVIEW
+(a) The final check record (F-01 to F-22 and the mapping), the diff, and the final STUDY and evidence files.
+(b) F-17: accept or reject.
+(c) Whether the STUDY and its nine evidence files are ready to go to Rama as the commit package.
+
+5. PROPOSED NEXT STEPS (nothing done before your review and Rama's approval)
+- Claude prepares the commit package: the STUDY and nine evidence files under doc/... A11 (Document 07 section 5;
+  D-25), the exact commit diff, the validator run (latest validate_*.py), and the register entries:
+  TCR 129th entry, DR 35th entry (next free D-53), with exact wording shown to Rama before any commit.
+- DRAFT wording for D-53 (for your review; Rama decides): "D-53 (A11 helper effort). Under D-52 D5, Rama authorised
+  Rounds 4 to 9 of A11 to run at xhigh effort as separate variations, each before its round (11-Dec-2026: Round 4
+  at 17:19 and 17:39 IST, Round 5 at 18:29, Round 6 at 20:59, Round 7 at 22:19, Round 8 at 23:37; 12-Dec-2026:
+  Round 9 at 01:15). Round 10 ran at high effort, Rama's choice under D-52 D5 (13-Dec-2026, 12:20 IST). D-52 is
+  unchanged." Whether Rama's 13-Dec standing rule (Opus 5.5 high hereafter) is also recorded is for Rama.
+- The A11 AUDIT and RECONCILED TOPIC RECORD follow under the plan after the STUDY is accepted.
+
+ChatGPT's Sources: no change.

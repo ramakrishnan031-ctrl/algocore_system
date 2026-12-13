@@ -1,0 +1,177 @@
+A11 - ROUND 10: CLAUDE'S INDEPENDENT FINAL CHECK RECORD
+Date: 13-Dec-2026 (IST). Prepared by Claude (Opus 5.5, high effort, per Rama's standing rule of 12:20 IST 13-Dec-2026).
+Status: working record (D-17: not committed). For ChatGPT's review and Rama's decision. Nothing here is approved.
+
+0. WHAT THIS RECORD DOES
+- Plan step after run 16 (D-52 D4): Claude independently resolves the assembly check's findings (AC-01 to AC-13), the
+  assembler's notes (N-01 to N-29) and the eight mandatory items of ChatGPT's Round 9 review, against the legacy code
+  (trading-system-prod-snapshot at 970aabf, read-only clone) and the governing records (Round 2/4/6/8 E4 records,
+  Round 8 addendum Rev 1, binding record Rev 1, ledger Rev 3, the approved Master System Investigation Index).
+- Precedence used: binding record Rev 1 > E4 records and addendum Rev 1 > check verdicts > drafts. A final-check
+  correction never overrides a higher record; where it touches one, it applies it.
+- Corrections were made to a copy: /home/user/a11_lead/final/ (STUDY + nine evidence files), copied from
+  /home/user/a11_fieldwork/ASSEMBLY/ (untouched). Each correction is marked in the text
+  "(corrected at final check: Claude's Round 10 final check record, F-nn)" with a line
+  "Resolution (Claude's Round 10 final check record, F-nn): ..." and the "Draft wording:" quote kept or added.
+  Where an E4 correction was already applied but unmarked, the marker reads
+  "(corrected at E4: <record>, <point>; marker added at final check, F-nn)" or "...; applied in the text at final check, F-nn".
+- No statement ID is added, dropped, merged or renumbered (1,110 IDs, identical sets per file, checked). No label
+  becomes KNOWN DEFECT. BC-01 (P3-S033) and BC-02 (P4-S145) blocks are byte-identical to the assembly.
+
+1. FINAL-CHECK POINTS F-01 TO F-22
+F-01 (AC-01; notes N-02, N-08). Record lines put in the text of three adopted items, as precedence requires and as
+  the assembler already did for P2-S044, P3-S034, P5-S039, P5-S121, P6-S102:
+  P1-M01 broker/rate_limiter.py L236-244 (R2 section 4, M01; was the check's L235-244, L235 being the comment line);
+  P4-M01 MON L1250-1262 and P4-M02 KS L1600-1603 (R4 section 3; were L1252-1262 and L1602-1603).
+  Verified at the baseline: both ranges contain the cited code; the difference is the opening comment line(s) only.
+  Each item gains "(corrected at E4: ...; applied in the text at final check, F-01)". STUDY 1.5 now says so.
+F-02 (AC-02). Resolution lines added to P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159, P1-S164, which EV-P1's
+  revision history said carry them. Content taken from R2 section 2 (F-1), section 3 (P1-S055, S164, row
+  system.delivery_enabled, Claude's added correction) and section 5. Texts unchanged (already as corrected).
+  Verified: main.py L2406 -> ZA L420 reads delivery_enabled; ZA L593-602 refuses a real CNC order when false (A04's).
+F-03 (AC-03; note N-04). E4 markers added where the record's lines/corrections were applied without one: P2-S044
+  (plus a Resolution line from R2 section 6: TRM L264-267 is the try/finally release), P3-S034, P3-S036, P3-S046
+  (R4 section 2), P6-S087, P6-S102 (R6 section 3). Texts unchanged.
+F-04 (AC-04; note N-13; ChatGPT item 3). P6-S142: label OPEN QUESTION -> FACT; the question sentences "Which topic
+  holds them?" and "so this is a question of placement ..." are removed and replaced by "Answered by the approved
+  index (Round 6 record, section 4, H5-1; P7-S131; STUDY section 19.2) ...". R6 H5-1 says SQ-1 is "answered by the
+  approved index, not a scope question"; addendum P-6 gives FACT to the same question in P7-S131. The assembler's
+  inserted index clause (reports/ to A15, index L183; scripts/backup_restore_drill.py to A03, Appendix A L290) is
+  KEPT: both index lines were read at final check and are right, and the clause is the content of the H5-1 answer.
+  The assembler's Resolution sentence (which said only one phrase changed) now points to the final check's Resolution.
+F-05 (AC-05). EV-P7 revision history no longer counts P7-S095 among statements whose label changed to FACT
+  (P7-S095 was FACT in the draft and stays FACT).
+F-06 (AC-06). No file change. The four record points without a correction-ledger row were each verified as applied:
+  (1) R6 section 3 S093 note on P5-S038/P5-S122 is in their Check lines (EV-P5); (2) R8 section 4 D1-D4 is P7-S133's
+  Round 8 Resolution line; (3) R8 section 6 / addendum "what stays open for Rama" is P7-S132's Resolution line and
+  STUDY 19.1; (4) the R8 section 6 effort record is completed in STUDY 1.4 (F-13). The ledger is a working file (D-17).
+F-07 (AC-07). EV-INV regime/runner.py owner "A07 (index L111)" -> "A18 (index L219)". Index read: L219 A18 Paths
+  regime/, v3_chain/, allocation/; L111 (A07) names only integration call sites. No statement text depended on it.
+F-08 (AC-08). EV-INV matrix A: the 21 statement IDs (checker's section E.4 list) whose only in-range line belongs to
+  another file are dropped from 17 rows; the "STUDY sections" cells lose sections that only those IDs supported.
+  Method validated: re-deriving the column from the remaining IDs reproduces the assembler's sections except "15".
+  Every row keeps at least one statement; INV-S08 (140 functions covered, none NOT COVERED) still holds.
+F-09 (AC-09). STUDY 1.8 "STUDY sections" column: C11 +3.3; H30 +3.1, 3.3; H31 +3.6; H32 +3.1, 3.3 (the sections
+  where the rows' P1 statements are given: P1-S074/S075/S081, P1-S023, P1-S047, P1-S117, P1-S022, P1-S036).
+F-10 (AC-10). STUDY 3.7: "OP reads the key only for the ORDER PLACED alert line (OP L1749), and
+  ops_dashboard/backend/services/capacity.py L127, L304 also reads it for a display row (P1-M03)", as STUDY 10 says.
+F-11 (AC-11). Live-only (Document 08, section 2; BRIEF_COMMON section 3; project rule 9). The paper-mode clause and
+  conclusion are not carried in P2-S143 ("get_quote_raw returns {} in paper mode ... So in paper mode the emergency
+  exit always takes the MARKET branch"), P2-S161 (the paper-order CANCELLED/success=True sentence) and P2-S164 (the
+  INTERPRETATION on paper mode), as the Round 2 record did for P2-S088 (section 7, M03). Each has marker, Resolution
+  and Draft wording; the Live facts are unchanged. The one-line namings of a paper branch in P3-S064, P5-S065 and
+  P6-S026 are kept: they only name the branch to bound the Live reading, which STUDY 1.2 allows.
+F-12 (AC-12). STUDY 1.5 placement list gains P4-M01 to P4-M03 (placed by subject: EV-P4 end of 4.2, 2.4, 4.1).
+F-13 (AC-13; ChatGPT item 6). STUDY 1.4 completed and the placeholder removed:
+  - Runs line: Round 9, run 15, 01:17 to 02:44 (12-Dec); Round 10, run 16, 12:21 to 13:13 (13-Dec); then Claude's
+    final check (13-Dec).
+  - Effort: Rounds 1-3 max (D-52 D5); Rounds 4-9 xhigh, each a separate variation authorised by Rama before the
+    round (Round 9: 01:15 IST 12-Dec, "Proceed with Opus 5.5 xhigh or extra"); Round 10 high, Rama's choice under
+    D-52 D5 (GO 12:20 IST 13-Dec), not a variation. D-52 unchanged; variations to be recorded in a new DR entry.
+  - Deviations: Round 9 D-1 (stray empty/failed interpreter calls), D-2 (ledger batches of 28 and 27 rows), D-3
+    (directory listings printed names), plus AC-13's two (STUDY saves at 02:26 and 02:40 after more than three
+    sections; three progress-log lines without "done"); Round 10 checker's own seven deviations (batches > 25; one
+    run without -I -B leaving a cache folder that failed one backup scan; empty interpreter calls; two actions
+    blocked by the environment before anything was read or written; a temporary file in its own folder; a backup
+    scan failure from a log line naming a closed folder, rewritten). Impact of each: none on content; no loss of
+    work; main untouched; no 15-minute save gap.
+  - New bullet "Assembly check (Round 10) and Claude's final check".
+F-14 (N-07; ChatGPT item 1). P4-S192 (SQ-2): its premise rested on ledger Revision 2's FH-04 marking "P4 (cited)";
+  ledger Revision 3 (revision note (2), L24; row L885) marks FH-04 "P4 (studied: exit legs, D-52 D1)". Label OPEN
+  QUESTION -> FACT; the out-of-date premise is replaced by the Revision 3 marking and an allocation note (D-52 D1;
+  consolidated in P7-S127, itself an allocation note under P-8). Draft wording kept.
+F-15 (N-09; ChatGPT item 2). P5-S119 (l): scripts/backfill_closure_source_w8.py moved from "A19 (scripts)" to
+  "A12 (scripts)" (index, Appendix A, L309, read), as P5-S091 already reads since R6 section 4, H5-4.
+  scripts/t2_cnc_gtt_realtest.py stays A19 (index L371). Draft wording (item (l)) added.
+F-16 (N-21, N-28; ChatGPT item 7). P7-S133: carried as written, point 1 still said (d) "was judged not established
+  ... the judgement on (d) is for the AUDIT", contradicting P-2 and P7-S095 row 7. Rewritten so that each of the four
+  points states its outcome as the P7 check and R8 section 4 (D1-D4) give it: (1) (d) fails, no KNOWN DEFECT (P-2);
+  (2) the wait/abort happens only while the bucket cannot supply tokens (rate_limiter L204-211, L225-245), occurrence
+  UNKNOWN / NOT ESTABLISHED; (3) NaN handling is A04's, not traced in A11 (P-1); (4) a DELIVERY trade reaches the
+  TGT-only route only through A12's writers, occurrence UNKNOWN / NOT ESTABLISHED. Label OPEN QUESTION -> FACT with
+  the inline UNKNOWN parts kept; nothing is open for Rama. The Round 8 Resolution's last sentence ("carried as
+  written") now points to the final check's Resolution. Writer's wording kept as Draft wording. Verified at baseline:
+  CGM L261-267, ORC L691-707, rate_limiter L204-211 and L236-244.
+F-17 (CLAUDE'S OWN CONSISTENCY EXTENSION - NEEDS CHATGPT ACCEPTANCE, as P-8 did). The parts' own scope-question
+  statements whose consolidated P7 statements are allocation notes under P-7/P-8 still carried OPEN QUESTION:
+  P4-S191 (-> P7-S126), P4-S193 (-> P7-S128), P5-S121 (-> P7-S119). Each now: label FACT, facts unchanged, question
+  sentence replaced by the allocation note, Resolution naming P-7 or P-8 and ChatGPT's acceptance. The unnumbered
+  scope-question lists of EV-P2 section 13.2 and EV-P3 section 12.3 gain a "Treatment (F-17)" line pointing to
+  P7-S119/S120 and P7-S121 to S125. STUDY 4.13, 5.12, 6.14, 7.14, 8.13 and the section 19 intro follow; 7.14 no
+  longer says OPEN FOR RAMA. P5-S122 and P5-S123 stay open (they are P7-S129 and P7-S130, OPEN FOR RAMA, 19.1).
+  FALLBACK if ChatGPT does not accept F-17: revert these three statements, the two Treatment lines and the five STUDY
+  summary lines to the assembled text; F-04 (P6-S142, under H5-1/P-6) and F-14 (P4-S192, ChatGPT item 1) stand alone.
+F-18 (N-03; ChatGPT item 5). No change: P3-S032 and P3-M02 both kept under their own IDs, pointing to each other.
+  "Merged at assembly" (R4 section 2) is read as "treated together", since BRIEF_ASSEMBLY rule 2 forbids merging IDs.
+F-19 (N-20; ChatGPT item 4). No change: P-8 kept (accepted in ChatGPT's Round 9 readiness review, ~01:15 IST 12-Dec,
+  and kept in its Round 9 review). STUDY 19.1 holds exactly P7-S129, P7-S130, P7-S132 OPEN FOR RAMA. Recorded in 1.5.
+F-20. STUDY 1.5 rewritten as "Assembly notes and their resolution at Claude's final check": each note keeps the
+  assembler's finding and gains a Resolution with its F/AC numbers; new bullets for paper mode and the other findings.
+F-21. Format only: one P3-S036 line beginning ">=" rewrapped (it would render as a quote).
+F-22 (N-05). No change: P2-S139's two "for example" left as applied (wording only).
+
+Self-found slip, fixed before this record: three F-17 Resolution lines (P4-S191, P4-S193, P5-S121) held an unfilled
+script placeholder "{p}" in place of the addendum point. Fixed to "P-8", "P-8" and "P-7" (same length, no rewrap);
+section 20 hashes recomputed; diff rebuilt and both apply checks rerun after the fix.
+
+Status line and revision history: all ten files carry "**Status:** DRAFT - assembled at Round 9 (run 15), checked at
+Round 10 (run 16) and corrected at Claude's independent final check (13-Dec-2026); not reviewed by ChatGPT; not
+approved." and a "Second version, 2026-12-13" sentence with that file's changes and counts. STUDY section 20: totals
+164 corrected (8 first at final check: P2-S143, P2-S161, P2-S164, P4-S191, P4-S192, P4-S193, P5-S119, P7-S133),
+920 as written, 26 added = 1,110; file rows recomputed.
+
+2. MAPPING
+2.1 Assembly check findings: AC-01 F-01 (+1.5); AC-02 F-02; AC-03 F-03; AC-04 F-04; AC-05 F-05; AC-06 F-06 (no file
+  change); AC-07 F-07; AC-08 F-08; AC-09 F-09; AC-10 F-10; AC-11 F-11; AC-12 F-12; AC-13 F-13. All 13 resolved;
+  none changes a fact about the code.
+2.2 Assembler's notes:
+  N-01, N-10, N-14, N-17 placement - accepted (F-12 adds P4). N-02, N-08 - F-01. N-03 - F-18. N-04 - F-03.
+  N-05 - F-22. N-06, N-16 - accepted (record notes in Check/Resolution lines; R2 section 2, R6 section 2).
+  N-07 - F-14. N-09 - F-15. N-11, N-15 - accepted (record lines used; main.py L2191-2192 blank at baseline).
+  N-12 - accepted (R6 section 2). N-13 - F-04. N-18 - accepted (check's ranges kept where R8 only summarises).
+  N-19 - accepted (no "P7-S054 row 9" anywhere; P-4 needs no text change). N-20 - F-19. N-21 - F-16.
+  N-22 - accepted. N-23 - accepted (no "approved" about this STUDY). N-24 to N-27 - checked with section G;
+  corrections F-09, F-10; otherwise accepted. N-28 - P1-S164 stands (F-02 Resolution); P7-S133 F-16.
+  N-29 - accepted: run 15 return checks (12-Dec) found no writes outside ASSEMBLY/ and no new /tmp files.
+2.3 ChatGPT's Round 9 review, mandatory items:
+  1 N-07 P4-S192 vs ledger Rev 3 FH-04 -> F-14.  2 N-09 P5-S119 (l) A19 -> A12 -> F-15.
+  3 N-13 P6-S142 OPEN QUESTION vs H5-1 -> F-04.  4 N-20 keep P-8; only S129/S130/S132 OPEN FOR RAMA -> F-19.
+  5 N-03 keep P3-S032 and P3-M02 -> F-18.  6 STUDY 1.4 effort and deviations -> F-13.
+  7 N-21 P7-S133 unambiguous per P-2 -> F-16.  8 checker decides nothing; Claude documents each with exact refs ->
+  this record (every point names its source and the lines verified).
+2.4 Checker's observations without a finding:
+  - Section F: five dispositions do not name additions (P3-M01) or binding corrections (P3-S033 BC-01, P4-S145
+    BC-02) among cited statements. No change: EV-HO convention (g) names only check and E4 corrections; the
+    binding corrections are marked in their own statements and in STUDY 5.2/6.8.
+  - P3-M03 path split by line wrap (EV-P3 "orders/" + "order_reconciler.py") and P7-S013's long joined line:
+    rendering only; no change.
+  - STUDY L220 gives the backoff as backoff_base * 2 ** retry_count; P2-S025 has max(0, int(retry_count)). Summary
+    simplification, the statement is cited; no change.
+  - STUDY L501/L503 cites "index L371" from EV-INV: index L371 read, A19 t2_cnc_gtt_realtest.py; right; no change.
+
+3. VERIFICATION AFTER ALL EDITS (final copy)
+- 1,110 statement/item IDs; per-file ID sets identical to the assembly.
+- BC-01 and BC-02 blocks unchanged. No KNOWN DEFECT label. OPEN FOR RAMA counts per evidence file unchanged (P7 30);
+  STUDY OPEN FOR RAMA only in 1.5 (note line) and section 19.1 (P7-S129, S130, S132).
+- STUDY cites 872 statement IDs; none missing from the evidence files. Placeholder in 1.4 removed.
+- Identifier scan of /home/user/a11_lead/final: 10 files, 0 findings.
+- Diff A11_ROUND10_FINAL_CHECK_DIFF_2026-12-13.diff (assembly -> final): 903 lines, 10 files, 283 insertions,
+  124 deletions, SHA-256 54ded583447d3157cdad4f55a95ee1a5989eda5ed40d9bea66dcd8a1344b02ab.
+  git apply -p1 forward on the assembly copy: OK, result identical to the final copy.
+  git apply -p1 -R reverse on the final copy: OK, result identical to the assembly (which equals ASSEMBLY/).
+- Files (SHA-256 prefix, lines): assembly -> final
+  A11_STUDY_2026-12-12.md                         17c8b7b29c140d6f 1018 -> 0555d1ce99169266 1020
+  EV-P1 HANDOFF_RECEIPT_AND_FIRST_PROTECTION      b8c110312b78f0e8 2100 -> 1da6457cfb4172cb 2123
+  EV-P2 PROTECTION_FAILURE_RETRIES_...            167415d65c761345 1867 -> 89b6dad658f7181a 1907
+  EV-P3 SMART_TARGET_BREAKEVEN_AND_SL_BREACH      5df2f4a5404cc37a 1788 -> 88c976d29393e23d 1794
+  EV-P4 STRUCTURE_EXITS_EXIT_FILLS_...            405a56df9e7a170e 1983 -> b5e40992669394c7 2025
+  EV-P5 CNC_GTT_PROTECTION                        3762db7b1790b5c6 2096 -> 443a50e52bda451f 2112
+  EV-P6 SLIPPAGE_AND_SHADOW_RECORDS               c9097f277d790b8a 1725 -> baa1a988ebda4578 1734
+  EV-P7 LIFECYCLE_CONCURRENCY_RESTART_...         876800a9be3c5fec 2085 -> e4ac2bd18311e99c 2106
+  INV SOURCE_FILE_INVENTORY                       5652332d27dca70e  402 -> 1a90301c1c7091cc  402
+  HO PRIOR_TOPIC_HANDOFFS                         42ef74a92543750a 2640 -> 5b412e3356df4d18 2640
+
+4. OPEN FOR CHATGPT / RAMA
+- ChatGPT: accept or reject F-17 (fallback in F-17). Review the whole diff.
+- Rama (later, with the commit package): STUDY 19.1 items P7-S129, P7-S130, P7-S132 (OPEN FOR RAMA); the new DR entry
+  recording the effort variations (Rounds 4-9 xhigh) and Round 10 at high under D-52 D5.

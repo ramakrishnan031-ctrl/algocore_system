@@ -689,6 +689,109 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed (OP-NS5 records Rama's Decision 7 of 22-Jul-2026); A10-40's treatment stays OPEN in A10.
 
+##### RQ-13 — The exit retry and the emergency exit make no kill-switch check (ISSUE)
+- Area and flow: A11, exit retry and emergency exit (STUDY 4.3, 4.4, 4.7): OP._on_ltp_tick_for_retry (FH-23),
+  OP._retry_limit_triple_exits (FH-24), OP._emergency_market_exit (FH-29), OP.retry_tgt_for_trade (FH-18) on the exit
+  retry's route; A13's kill switch (call and consequence only).
+- Issue category: intended against actual; consistency across components; duplicate action (examined: intended against
+  actual; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: hard_kill: "Activate HARD_KILL: block ALL orders, attempt to cancel open broker orders.
+  The kill STATE is tripped synchronously before this returns, so is_active() blocks new orders the instant the caller
+  regains control" (KS L694-698, AU2-IS-009); is_active: "intent="exit" -> True only for HARD_KILL" (KS L514-515,
+  AU2-IS-008); OP-NS5: the kill "halts the trading day" (OP L141-160, AU2-IS-012). HISTORICAL.
+- Actual code path: OP calls is_active only at L1050 and L1335 (entry paths; git grep of OP); none of OP L2660-2823,
+  L3361-3778 or L3860-4024 calls it; the adapter's place_order has no kill-switch test (lead: P2-S125); only TRM checks
+  (TRM L273-278).
+- Actual behaviour and effective value: FACT: after one trade's failure fires HARD_KILL (OP L3626, L3647, L3702), another
+  trade's queued exit retry still fires on its next tick and places SL and TGT orders (or the emergency exit, or a TGT
+  through retry_tgt_for_trade), and a running emergency exit still places its closing order, while A13's flatten worker
+  places its own exits (KS L700-705). Both actors read broker positions (PH L48-68; A13's loop), and the emergency exit
+  marks EXITING only after its order (RQ-14), so two closing orders for one position are possible (INTERPRETATION).
+  Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S125, P2-S126, P2-S208 point 14.
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no
+  kill-switch mechanism on these paths).
+- Severity or impact: not minor: orders are placed after the kill that the kill switch's contract says blocks all orders,
+  with a double-exit possibility. The case needs a HARD_KILL while another trade's exit retry is queued or an emergency
+  exit is running.
+- Owner: A11 (P2's paths, in A10's file); A13 (the kill switch's contract and flatten, consequence only).
+- Cross-reference: A-049; L1-097 (added side, disposition in AU1); RQ-01 (the TGT retry's guard); RQ-14; RQ-24;
+  P2-S206 (h).
+- Depends on: none.
+- Rama: Rama's intent would be needed on whether protective exit orders (SL and TGT re-placement, emergency exits) should
+  continue under HARD_KILL alongside the flatten (section 8, D-03).
+
+##### RQ-14 — The emergency exit's EXITING write: after the order, with no status predicate, and on the "already flat" branch with no order (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.4, 4.5): OP._mark_trade_exiting (FH-27) at its two calls in
+  OP._emergency_market_exit (FH-29); A13's flatten set and A12's stuck-EXITING reader (pointers).
+- Issue category: flow and state (ordering); consistency across components (examined: intended against actual; flow and
+  state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "mark a trade EXITING (best-effort) so a concurrent flatten path does not re-select and
+  double-sell it" (OP L3818-3819, AU2-IS-022; also OP L3958-3959); KS's twin: "Marking BEFORE/right-after placing the
+  flatten keeps a concurrent flatten path ... from re-selecting" and "M-C8: the write is CONDITIONAL on the trade still
+  being live ... An unconditional write would clobber whatever the fill thread had already advanced the trade to (e.g.
+  CLOSED) and resurrect a finished trade as EXITING" (KS L1522-1531, AU2-IS-010); EXITING "is meant to be transient
+  (EXITING -> CLOSED/CLOSED_MANUAL)" (SS L1475-1477, AU2-IS-051). HISTORICAL.
+- Actual code path: OP L3821-3825: UPDATE trades SET status = 'EXITING', updated_at = now WHERE trade_id = ?, no status
+  predicate; exceptions give WARNING (L3826-3829). Calls: L3894 on the "already flat" branch (side None or quantity 0
+  from determine_close_direction, L3886-3895: CRITICAL "emergency_exit_skipped_already_flat", EXITING, return True) and
+  L3960 after place_order was accepted (L3929-3960). The kill switch's flatten selects OPEN, PARTIAL and PENDING_FILL (KS
+  L93). The terminal-status trigger refuses a status change on CLOSED, CLOSED_MANUAL, FAILED, CANCELLED and REJECTED*
+  rows (core/schema.sql L291-300; its presence in production is UNKNOWN, U-11).
+- Actual behaviour and effective value: FACT and INTERPRETATION: (1) between the positions read (L3886) and the write
+  (L3960) the trade stays selectable by A13's flatten; (2) on the "already flat" branch the trade becomes EXITING with no
+  exit order from this path, and the callers then fire the hard kill (OP L3626, L3647); if the flat reading came from a
+  payload the helper reads as flat while a position exists (RQ-17), that position has no exit order, its resting exits
+  were cancelled (L3879), and the flatten skips it; (3) after an accepted order that does not fill, the trade stays
+  EXITING, outside the flatten set, until A12's stuck-EXITING handling (pointer); (4) where the trigger is present, a
+  write on a closed row fails and logs WARNING; where it is absent, the unconditional write could turn a closed row back
+  to EXITING, which KS's M-C8 write avoids. Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S124, P2-S127 to P2-S130, P2-S142, P2-S153, P2-S208 point 15.
+- Result and classification: ISSUE (flow and state; consistency with KS's M-C8 twin). FACT; HISTORICAL; INTERPRETATION.
+  KNOWN DEFECT considered: (a) holds (the EXITING mark is the double-sell guard); (b) fails (each outcome above needs a
+  concurrent actor, an unfilled order or a misleading payload, not certain); not given.
+- Severity or impact: not minor: the trade's stored status and which actor closes the position change; a position can be
+  left without any exit order while marked EXITING.
+- Owner: A11 (OP's method and calls, A10's file); A13 (flatten set, pointer); A12 (stuck-EXITING reader, pointer); A03
+  (trigger, contract).
+- Cross-reference: A-050; L1-090; RQ-04; RQ-13; RQ-17; RQ-22.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### RQ-15 — The resting-exit cancel query omits REJECTED (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.4, 4.6, 4.8): OP._cancel_trade_resting_exits (FH-28), its call at OP L3856
+  (FH-17) and FH-35's _TERMINAL_ORDER_STATUSES.
+- Issue category: consistency across components; conflicting sources (examined: intended against actual; logic; flow
+  and state; failure handling; consistency across components).
+- Intended behaviour and source: OP: "Terminal order statuses — an order in one of these is no longer live ... Mirrors
+  order_reconciler._TERMINAL_ORDER_STATUSES." with {COMPLETE, CANCELLED, FAILED, EXPIRED, REJECTED} (OP L431-437,
+  AU2-IS-027); the SL lookup excludes the same five (SS L1763-1765); the cancel's purpose: "cancel a trade's resting
+  SL/TGT at the broker before an emergency flatten so they don't survive as orphans. Best-effort." (OP L3832-3833,
+  AU2-IS-023); against these, KS's "M-C8: terminal order statuses" list has four values, without REJECTED (KS L94-98,
+  AU2-IS-011), and KS's and SEM's twins select with it (KS L1602-1611; SEM L366-371). HISTORICAL.
+- Actual code path: OP L3835-3840: SELECT order_id ... AND leg IN ('SL','TGT') AND status NOT IN
+  ('CANCELLED','FAILED','EXPIRED','COMPLETE'); truthy ids (L3846-3849) go to _cancel_broker_orders (L3855-3858), which
+  logs CRITICAL "CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" for each failed cancel (OP L4607-4630).
+- Actual behaviour and effective value: FACT: an SL or TGT row in REJECTED status (never live at the broker) would be
+  sent for cancellation before the closing order; the cancel would fail or be refused (INTERPRETATION) and log a
+  manual-intervention CRITICAL, after one limiter token and one broker round trip. No live leg is missed by the
+  omission. No writer of a REJECTED SL or TGT row was found in the lines read: the order monitor records a broker
+  REJECTED as "FAILED" (broker/order_monitor.py L781-783), which all the lists exclude, and OP's "REJECTED" final status
+  (OP L4398, L4414-4416) is a trade status. Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S131, P2-S132, P2-S208 point 16. The sources conflict on the terminal set (OP and SS
+  five; KS four); the cancel follows the four-value set.
+- Result and classification: ISSUE (a conflict between sources resolved one way; consistency within OP). FACT;
+  HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the exclusion list); (b) holds (a REJECTED row would
+  be selected for certain); (c) not established (no writer of a REJECTED SL or TGT row found); (d) fails (KS L94-98's
+  four-value set supports the selection); not given.
+- Severity or impact: no severity word: no effect at the committed code is shown (no REJECTED SL or TGT row found); if
+  such a row exists, the effect is a false "MANUAL_INTERVENTION_REQUIRED" CRITICAL and one extra cancel before the
+  closing order, with no protective order changed.
+- Owner: A11 (OP's method, A10's file); A13 and A11 P4 (the KS and SEM twins, not re-audited here).
+- Cross-reference: A-051; FH-35; R-28 (the SL lookup's five values); RQ-23; RQ-29.
+- Depends on: none.
+- Rama: not needed (an alignment of terminal sets; no intent question).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

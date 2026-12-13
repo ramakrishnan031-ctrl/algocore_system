@@ -736,14 +736,14 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
   acceptance of the entry, before the fill; P1's success route then sends no alert (OP L3104-3126: INFO log, and the
   after-check alerts only on a mismatch, OP L4358-4385). (2) PARTIAL FILL (OP L1898-1912): after the protective call
   on route (b) (OP L1880-1896), whose result is None and unread, the body says "SL placed for {qty_filled} shares |
-  unfilled portion cancelled" (OP L1901-1904); the call `self._notifier.send(title=..., body=..., source_module=...)`
-  (OP L1905-1909) has no `severity`, which `TelegramNotifier.send` requires (alerts/telegram_notifier.py L348-356; the
+  unfilled portion cancelled" (OP L1901-1905); the call `self._notifier.send(title=..., body=..., source_module=...)`
+  (OP L1906-1910) has no `severity`, which `TelegramNotifier.send` requires (alerts/telegram_notifier.py L348-356; the
   notifier is built at main.py L2628 and passed at L3078), so a TypeError is raised, caught and logged ERROR (OP
-  L1910-1912).
+  L1911-1912).
 - **Issue category:** Intended against actual (alert content against state); Failure handling (an alert that cannot be
   sent). Examined also: consistency across components (no alert reports the result of the first protection).
 - **Intended behaviour and source:** AU1-IS-024 (the alert texts as statements of state: OP L867 tick marks after SL and
-  TGT; OP L1903 "SL placed for {qty_filled} shares"); AU1-IS-051 (OP L1898: "FIX-130 (Item 16): Telegram alert for
+  TGT; OP L1904 "SL placed for {qty_filled} shares"); AU1-IS-051 (OP L1898: "FIX-130 (Item 16): Telegram alert for
   partial fill"); AU1-IS-026 (OP-NS1, OP L116-120: SL and TGT "DEFERRED to fill time"); A10 AS-11's sources, notably
   docs/audit/audit_05jul2026.md L695 as A10 records it ("Make the ORDER PLACED alert honest"); a contradictory source:
   OP L213 ("Does not send Telegram alerts (alerts/ module's job)", AU1-IS-050; stale). HISTORICAL.

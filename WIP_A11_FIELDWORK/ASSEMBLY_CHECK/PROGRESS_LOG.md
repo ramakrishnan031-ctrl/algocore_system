@@ -24,3 +24,4 @@
 13-Dec-2026 12:47 IST assembly checker section E done
 13-Dec-2026 12:50 IST assembly checker section F done (tools/f_ho.py; 194 entries compared by script)
 13-Dec-2026 12:51 IST assembly checker section F addition: 117 copied check rows compared (tools/f_rows.py) done
+13-Dec-2026 12:55 IST assembly checker section G: sections 17 and 18 tested by script (tools/g_sec1718.py, g_sec17b.py) done

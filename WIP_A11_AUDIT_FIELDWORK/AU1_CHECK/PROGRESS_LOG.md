@@ -4,3 +4,4 @@
 13-Dec-2026 21:15 IST AU1 checker section A: FP-01 to FP-05 written (FP-01 CORRECTED, FP-02 CONFIRMED, FP-03 CONFIRMED, FP-04 CORRECTED, FP-05 CORRECTED; no result change)
 13-Dec-2026 21:17 IST AU1 checker section A: FP-06 to FP-10 written (FP-06 CORRECTED, FP-07 CORRECTED incl. severity nuance, FP-08 CONFIRMED, FP-09 CORRECTED, FP-10 CONFIRMED; no result change)
 13-Dec-2026 21:20 IST AU1 checker section A: FP-11 to FP-15 written (FP-11 CORRECTED, FP-12 to FP-15 CONFIRMED; no result change)
+13-Dec-2026 21:22 IST AU1 checker section A: FP-16 to FP-20 written (FP-16 CORRECTED with static part to proposed FP-41, FP-17 CONFIRMED, FP-18 CONFIRMED, FP-19 CORRECTED, FP-20 CORRECTED narrowed by proposed FP-40; no result change)

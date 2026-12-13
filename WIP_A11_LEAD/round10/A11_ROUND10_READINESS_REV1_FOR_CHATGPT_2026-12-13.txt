@@ -1,0 +1,158 @@
+A11 ROUND 10 READINESS, REVISION 1 (ASSEMBLY CHECKER, RUN 16): REPORT FOR CHATGPT'S REVIEW
+Prepared by Claude, 13-Dec-2026, 11:57 IST (IST checked against the GitHub server Date header)
+Follows: A11_ROUND9_CHATGPT_REVIEW_PASS_AND_ROUND10_DIRECTION_2026-12-12.txt (your Round 9 PASS and Round 10
+direction, received from Rama 13-Dec, 11:52 IST).
+Replaces: A11_ROUND10_READINESS_FOR_CHATGPT_2026-12-13.txt and its brief and prompts (sent about 02:37 IST today,
+before your Round 9 review arrived). Do not use the first package.
+Status: readiness only. No assembly checker and no other helper has started. Nothing is committed; algocore_system
+main stays 1c164c94 and clean. This is a working file (D-17).
+
+======================================================================================================================
+1. RESULT IN SHORT
+======================================================================================================================
+- The assembly checker's brief now covers every point of your "ROUND 10 CHECKER — REQUIRED EMPHASIS" and your eight
+  mandatory items (sections 4 and 5 below map each one to the brief).
+- The samples in the first brief are now full checks. Every statement, every table row, every ledger row, every note,
+  every inventory row, every matrix row, every handoff item and every STUDY paragraph is checked. The code is still
+  checked by sample, as plan E3 says ("by sample, the code").
+- The checker edits nothing and decides nothing. Every error becomes a finding AC-nn for Claude. Claude resolves each
+  finding, each assembler note and your eight items at the independent final check (plan E4).
+- Run 16 starts only after your readiness PASS and Rama's separate GO with his effort choice (section 9).
+
+======================================================================================================================
+2. FILES FOR REVIEW (sent with this report)
+======================================================================================================================
+| File | SHA-256 |
+|---|---|
+| BRIEF_ASSEMBLY_CHECK_REV1.md (160 lines; in place at a11_fieldwork/briefs/BRIEF_ASSEMBLY_CHECK.md) | 752a53a4f5a935af5363cbb0b2ad327988028fa45b7f946da5a01263097966dc |
+| R10_PROMPT_ASSEMBLY_CHECK_REV1.txt (91 lines; given verbatim) | 49bc4b007abf4fbee4488149197d5fda747549a3248c739687702d849e761fbd |
+| R10_RESUME_PROMPT_ASSEMBLY_CHECK_REV1.txt (91 lines; only if run 16 stops) | f28f03c2ffc35a638f9e43dbb9dc6735125b1bd13a7e159086a1cdebfd9b9a6b |
+The REV1 names are for sending only; the files are byte-identical to the working files the checker uses. Both prompts
+pin the same 40 files (checked by diff) and share the same text from "Then work through" to the end. The only change
+in the prompts since the first package is the brief's new SHA-256.
+
+======================================================================================================================
+3. WHAT CHANGED IN THE BRIEF (against the first package's brief, 5be4b6be)
+======================================================================================================================
+- B4: every changed statement's marker line and every "Resolution (<record>, <section or point>)" line must name the
+  right source and say what that source decided.
+- B7 (new): every table row of the drafts (P1 55, P3 15, P5 13 and P7 269 lines) is in the evidence files. Unchanged
+  rows must equal the draft rows; changed rows must apply their correction exactly. Every "Draft wording (rows ...)"
+  quote must equal the draft rows.
+- B9 (new): a verdict table with one row per statement and added item (1,110 rows), giving the ID, evidence
+  file:line, whether it is unchanged, changed or added, the verdict, and the source of any change.
+- E3 and E4: every inventory row, and every row of matrix A (140) and matrix B (38), is read (was one in five).
+- F3: every handoff item's disposition is checked (was one in four plus the corrected ones).
+- G4: every paragraph and bullet of STUDY sections 3 to 14 and 17 to 19 is checked (was one in three).
+- G6: the checker computes the SHA-256 of the nine evidence files and compares them with STUDY section 20.
+- H: adds a search for every "paper" occurrence; checks for no scope beyond D-52, no change to an earlier topic's ID,
+  owner, classification, status or treatment, and no V2 design, repair or recommendation; names the scan command.
+- J: for every note N-01 to N-29, the checker says whether a governing input resolves it (with section and point)
+  or it stays held for Claude. It verifies N-03, N-07, N-09, N-13, N-20 and N-21 in particular, and the STUDY 1.4
+  placeholder. It also checks whether the deviations D-1 to D-3 appear in the STUDY, and verifies D-1 to D-3
+  against the assembly's progress log.
+- Output: every verdict carries exact source references; section B carries the 1,110-row table.
+
+======================================================================================================================
+4. YOUR "REQUIRED EMPHASIS" POINTS AND WHERE THE BRIEF COVERS THEM
+======================================================================================================================
+| Your point | Brief section |
+|---|---|
+| Every statement and table row, with exact source and verdict references; corrected text, Check lines, Resolution lines and quoted draft wording | B1 to B9; output header (section 13) |
+| The 205 ledger rows, and all 29 notes resolved with evidence or held for Claude | C1, C2; J (first and second bullets) |
+| BC-01 and BC-02 against the binding record, text for text | D (first bullet) |
+| P7-S095 row 7 and P-2; P7-M01 "attempted"; P7-S119 to P7-S128 and P7-S131 against P-6, P-7 and P-8; exactly P7-S129, P7-S130 and P7-S132 open | D (second and third bullets) |
+| The 34-question map, matrix A (140), matrix B (38), handoff counts and dispositions | G3; E4; F1 to F3 |
+| Source inventory, evidence-index line counts and SHA-256 values against the files | E1 to E3; G6 |
+| No scope expansion, paper-mode carryover, ownership change, unsupported classification, V2 design or restricted material | H (all four bullets) |
+| All deviations and limitations recorded; checker kept independent | J (last two bullets); hand-back; prompt ACCESS (section 7 below) |
+
+======================================================================================================================
+5. YOUR EIGHT MANDATORY ITEMS
+======================================================================================================================
+For items 1 to 7, Round 10 verifies the point against the sources (brief section J, and D where named). Claude then
+resolves each item at the independent final check and documents the resolution with exact file, section and
+statement references and every change. The checker is not asked to decide any of them (item 8).
+| Item | Round 10 (checker) | Claude's final check |
+|---|---|---|
+| 1. N-07, P4-S192 | J: P4-S192's premise against ledger Revision 3's FH-04 marking | Decide from the approved index, D-52 and ledger Revision 3; correct P4-S192 and STUDY 19 if warranted |
+| 2. N-09, P5-S119 (l) | J: P5-S119 (l) against P5-S091 as corrected and the index | Reconcile with the index and ledger Revision 3; correct (l) if the source confirms A12, keeping the trail |
+| 3. N-13, P6-S142 | J: label and closing question against the Round 6 record (H5-1) and the addendum (P-6) | Reconcile the whole statement with H5-1, the index and the Round 6 record; keep STUDY 19.2 consistent |
+| 4. N-20, P-8 | D (third bullet) and J: exact text and references of P7-S121 to P7-S128 against the addendum Revision 1 | Keep the eight as allocation notes; only P7-S129, S130 and S132 stay OPEN FOR RAMA |
+| 5. N-03, P3-S032 and P3-M02 | J: both carried under their own IDs and cross-referenced | Keep both; nothing merged or dropped |
+| 6. STUDY 1.4 | J: reports the effort placeholder and whether D-1 to D-3 appear | Record Round 9 as run (see below), Round 10 only from the actual run, and D-1 to D-3 with their impact |
+| 7. N-21, P7-S133 | J: whether the final text, read with its Resolution line, contradicts P-2 on condition (d) | Keep the draft wording and Resolution trail; make the final position unambiguous and consistent with P-2 |
+| 8. Not the checker's decisions | Section 2 and J: it edits and decides nothing | Document each resolution; no silent change to an earlier topic's ownership, register status or classification; carry and report any real conflict |
+Item 6 in Claude's words for the final STUDY:
+- Round 9 ran at Opus 5.5 xhigh, a separate variation authorised by Rama's explicit GO at 01:15 IST on 12-Dec
+  ("Proceed with Opus 5.5 xhigh or extra"). D-52 is unchanged.
+- Round 10 is recorded only from the actual run and Rama's actual GO. Nothing will suggest that Claude chose or
+  authorised any effort.
+- Round 9's deviations are recorded with the impact stated in the Round 9 completion report:
+  - D-1: six stray empty or failed python calls; no code ran and no file was written.
+  - D-2: two correction-ledger save batches of 28 and 27 rows; no 15-minute save gap.
+  - D-3: directory listings showed file names; no file outside the read list was opened.
+
+======================================================================================================================
+6. PINNED FILES (recomputed from the files by Claude, 13-Dec 11:56 IST: 40 MATCH in each prompt)
+======================================================================================================================
+- Briefs: BRIEF_ASSEMBLY_CHECK 752a53a4 (REV1), BRIEF_ASSEMBLY 11314ac9 (as passed for Round 9), BRIEF_COMMON
+  ea7f30e1.
+- The 24 other Round 9 inputs, unchanged:
+  - the seven drafts and seven checks;
+  - the four E4 records and the addendum Revision 1 (beab272a);
+  - the binding record Revision 1 (2856aca5);
+  - ledger Revision 3, plan Revision 1, the direction and the A10 files sweep note.
+- The assembly under check is unchanged since run 15 ended; its hashes equal the assembler's hand-back:
+  - STUDY 17c8b7b2;
+  - EV-P1 b8c11031, EV-P2 167415d6, EV-P3 5df2f4a5, EV-P4 405a56df, EV-P5 3762db7b, EV-P6 c9097f27, EV-P7 876800a9;
+  - inventory 5652332d and handoffs 42ef74a9;
+  - assembly log 334c5c18, its start log 3bf86c1a and its progress log 21e4c11a.
+- Heads: algocore_system 1c164c94; legacy clone 970aabf.
+
+======================================================================================================================
+7. INDEPENDENCE, ACCESS AND OUTPUTS
+======================================================================================================================
+- The checker gets what the assembler had, plus the assembled files and the assembly log, which holds the
+  assembler's own notes.
+- It does not get Claude's Round 9 completion report, Claude's lead notes or your reviews, this direction included.
+  Closed to it: a11_lead, /mnt, the backup clone, the WIP history and every other repository.
+- The brief names notes the checker already reads in the assembly log (N-03, N-07, N-09, N-13, N-20, N-21).
+- It also names points that are in inputs the checker already has: H5-1 (Round 6 record), P-2 (Round 8 record),
+  P-6 and P-8 (addendum Revision 1).
+- Each is framed as a test ("whether ..."). The brief does not give Claude's or your view of the answer.
+- It reads the legacy clone only statically (inventory counts, tracked paths, code sample; D-07 exclusions), and
+  algocore_system main read-only. It uses no memory, web, messaging, connector or agent tools, and contacts no
+  endpoint.
+- It writes only in /home/user/a11_fieldwork/ASSEMBLY_CHECK/: A11_ASSEMBLY_CHECK.md (sections A to L), its start
+  log, PROGRESS_LOG.md and tools/. It never runs the assembler's scripts.
+
+======================================================================================================================
+8. SAVE CONTROLS AND EXPECTED LENGTH
+======================================================================================================================
+- Saves:
+  - start log, skeleton and first backup;
+  - then after each section, after every 25 rows or statements read, and at least every 15 minutes;
+  - each save must print SAVED AND VERIFIED, or the checker stops and reports.
+- Full coverage makes run 16 much larger than run 15 (88 minutes). If it stops before finishing, Claude tells Rama
+  before using the resume prompt. That prompt continues from the last saved point and redoes no finished work.
+- Afterwards Claude checks the return as in Rounds 2 to 9 and makes the independent final check (plan E4). Claude then
+  reports to you. The exact STUDY diff and any Decision Register wording go to Rama before any commit.
+
+======================================================================================================================
+9. EFFORT AND GO (for Rama)
+======================================================================================================================
+- Today is 13-Dec-2026, so plan E5 applies: before Round 10 starts, Rama chooses between Opus 5.5 max and Opus 5.5
+  high (both reviewed in the plan).
+- Any other setting, for example xhigh as in Rounds 4 to 9, would be a separate Rama-authorised variation. It would
+  be recorded like the others, and D-52 stays unchanged.
+- Claude recommends max for this run: it is the last and largest helper check before Claude's final check.
+- The go card will state the plan E5 choice first.
+
+======================================================================================================================
+10. WHAT IS ASKED OF CHATGPT
+======================================================================================================================
+1. Review the brief and both prompts against plan E3 and E4, your Round 9 controls and your Round 10 direction.
+2. Say whether the package is ready for Rama's GO, and which effort you recommend under plan E5.
+
+END

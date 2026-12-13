@@ -9,7 +9,7 @@
 - Abbreviations as the draft: TRM orders/tgt_retry_manager.py; OP orders/order_placer.py; FEE orders/full_entry_engine.py; LIM orders/order_protocol_limit.py.
 
 ## Section A — Record verdicts (RQ-01 onward)
-STATUS: IN PROGRESS (continues at RQ-40)
+STATUS: IN PROGRESS (continues at RQ-45)
 
 Every cited file:line was opened at 970aabf (legacy clone, read statically; every repository-wide `git grep` with the four
 D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D). Line numbers are at 970aabf.
@@ -55,6 +55,11 @@ D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D
 | RQ-37 | CONFIRMED | TRM L272-278 (try around `is_active()`; True returns empty; except: pass); main.py L3148 passes the kill switch; quotes TRM L272, L278 correct. |
 | RQ-38 | CONFIRMED | OP L146-160 and L3788-3793 quoted correctly (AU2-IS-012, AU2-IS-030); OP L3337-3340; forensics L262-265 quoted correctly (AU2-IS-046); MAX_RETRIES 3 (OP L469), retry_count incremented before placement (L3544), so re-queue at counts 1 and 2 (L3592-3606) and exhaustion at 3 (L3607-3627); non-LTP route L3629-3648; classifier L3341-3342; the emergency exit's bool is not read. Note (for RQ-14): OP L158-159 itself names "the reverse-aware kill-flatten sweep" as part of the designed protection, which supports the sweep correction made at RQ-14 and RQ-17. |
 | RQ-39 | CONFIRMED | OP L3784-3786 and KS L696-698 quoted correctly; OP L3795-3801 (no switch: CRITICAL, return; main.py L3069 passes one); OP L3802-3815 (call; any exception CRITICAL "order_placer.hard_kill_failed"; report not read); KS L721-754 (persist first L727, state set, event and CRITICAL L745-751); KS L93 flatten set. |
+| RQ-40 | CONFIRMED | OP L3499-3504 and docs/SYSTEM_MAP.md L1375 quoted correctly (AU2-IS-015, AU2-IS-044); OP L450 TTL 180.0; enqueued_at stamped at L3394; stale drop with WARNING L3510-3520; re-read and WARNING return L3522-3530; SL-exists branch L3532-3542; tick filter `ltp <= 0` L3459. |
+| RQ-41 | CONFIRMED | PM L117-122 and L132-139 quoted correctly (the record's "PM L119-124" and "L136-139" are near ranges of the same text); main.py L3084; OP L593, L624, L3904-3906; CL L374-379 (0 <= v < 0.10); SYS L206; OP L4026-4034 `_tick_for` (DEFAULT_TICK on no cache, a raise or a non-positive tick; PM L27); OP L4036-4064 `_fetch_ltp` ("NSE:" key, last_price > 0 else None, DEBUG on a raise); PM L148-152 SELL down, BUY up. No other buffer constant on P2's path (PM L122 default is overridden by the configured value passed at L3905). |
+| RQ-42 | CONFIRMED | OP L3758-3762 quoted correctly (AU2-IS-053); OP L3763-3769 passes trade_id, symbol, protocol, intended_sl, intended_tgt, qty_filled, sl_clamp_price, tgt_clamp_price; signature OP L4213-4224 keyword-only with exactly those names. Observation (section C, missed items, not a record): the verification runs inside the registration try (L3706-3776), so a raise from it would be logged as "order_placer.exit_retry_track_failed"; `_verify_exits_placed` catches its own read error (L4249-4255), so this needs a raise elsewhere in its body. |
+| RQ-43 | CONFIRMED | core/time_authority.py L94-99 (quote L96-97 correct); TRM L280-289 (quote L283-286 correct); MW L25-26, L263-266; SS L70-74 `datetime.now(_IST).isoformat()`, used at L1654 and L1680; TRM L250-258 aware subtraction; TRM imports only functions and constants from core.market_windows (TRM L41), no class use. |
+| RQ-44 | CONFIRMED | OP L3370-3374 and main.py L3080 quoted correctly (AU2-IS-071); OP L3397-3409 subscription only when both the feed and the cache are set; main.py L3080 passes live_feed (stored OP L652); main.py L3088 `order_placer.set_instrument_cache(instrument_cache)`. |
 
 ## Section B — Disposition verdicts (every slice line), E-ID and FH outcome check
 STATUS: IN PROGRESS

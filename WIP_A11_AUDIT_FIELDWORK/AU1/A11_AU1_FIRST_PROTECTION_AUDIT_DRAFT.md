@@ -1033,7 +1033,62 @@ hands to the topic or cites from it, and the AU1 records concerned. Other parts 
 | AU7 (this AUDIT) | P7 | Q7 and restart consolidation | FP-16, FP-29 |
 
 ## 6. Totals
-STATUS: IN PROGRESS
+STATUS: DONE
+
+**Records by result (39 records, FP-01 to FP-39; no ID reused or renumbered)**
+
+| Result | Count | Records |
+|---|---|---|
+| ISSUE | 18 | FP-01 to FP-15, FP-17, FP-18, FP-19 (of which "ISSUE with MATCH part(s)", counted as ISSUE: FP-04, FP-08, FP-11, FP-17) |
+| UNKNOWN / NOT ESTABLISHED | 1 | FP-16 |
+| MATCH | 20 | FP-20 to FP-39 (of which "MATCH with a recorded conflict": FP-20) |
+| Total | 39 | |
+
+**KNOWN DEFECT (provisional)**
+- Given: none.
+- Contested: none. (FP-19 records a contested reading of OP-LM3's intent, two readings and none given; that is a
+  contest about intent, not about the KNOWN DEFECT conditions, which FP-19 considers with (b) failing.)
+- Considered and not given (12): FP-01 ((c) not established); FP-02 ((c) not established; depends on P7-S132);
+  FP-03 ((c) fails for route (i), not established for route (ii)); FP-04 ((b) fails); FP-05 ((c) fails); FP-06
+  ((b) fails); FP-08 ((b) fails); FP-09 ((a), (b), (d) hold, (c) fails: the STUDY's provisional label at P1-S055 is not
+  supported); FP-12 ((d) fails; (c) not established); FP-15 ((c) not established); FP-17, derivation part ((c) fails);
+  FP-19 ((b) fails).
+- Not considered, "(a) fails (no mechanism)" (7): FP-07; FP-10; FP-11; FP-13 (the texts; for the delivery, A10
+  AL-04's consideration stands); FP-14 (the absent checks; their consequences are considered in FP-01 and FP-15);
+  FP-17, docstring part; FP-18.
+- Not applicable: FP-16 (UNKNOWN / NOT ESTABLISHED) and the MATCH records.
+
+**Severity words used (only with the basis stated in each record)**
+- latent (10 records): FP-01, FP-02, FP-03 (route (i) only), FP-05, FP-09, FP-10 (part (i) only), FP-14, FP-15,
+  FP-17, FP-19.
+- minor (2 records): FP-10 (parts (ii) and (iii) only), FP-11.
+- No severity word, impact stated as "not minor": FP-03 (route (ii) and the log level), FP-04, FP-06, FP-07, FP-08,
+  FP-12, FP-13, FP-18.
+- No severity word (UNKNOWN): FP-16.
+- "Not minor" is also stated, beside "latent", for FP-01, FP-02, FP-05, FP-09 (if reached), FP-14 and FP-15.
+
+**Slice lines dispositioned per kind (against inputs/allocation/AU1_ALLOCATION.txt)**
+
+| Kind | Slice count | Dispositioned | Where |
+|---|---|---|---|
+| A Points for the AUDIT | 17 | 17 (A-019 to A-035) | 2.1 |
+| B Inherited items and records | 7 | 7 (B-091, B-092, B-093, B-095, B-097, B-098, B-099) | 2.3 |
+| C Open Issues Register entries | 0 | 0 | none |
+| D Consolidated UNKNOWN items | 0 | 0 (the part-level H34 list P1-S158 (1) to (14) is in 2.2) | 2.2 |
+| E Functions and methods | 0 | 0 | 2.4 |
+| F FH rows | 17 | 17 (FH-01, FH-05 to FH-17, FH-35, FH-36, FH-38), branch by branch for AU1's branches | 2.5 |
+| G Areas, flows and statements | 13 | 13 (STUDY 3.1 to 3.12, and the statement range P1-S001 to P1-S164 with P1-M01 to P1-M04, 168 statements) | 2.6 |
+| H STUDY section 19 | 0 | 0 | none |
+| Total | 54 | 54 | |
+
+Added-side items (manifest "also:" naming AU1, not counted in AU1's slice): R-15 (A09 PD-04), R-49 (A09 PD-19),
+R-52 (A10 AX-04), R-53 (A10 AX-07); A11-side facts in 2.3, disposition in AU5 (R-15, R-49) and AU3 (R-52, R-53).
+
+**E-IDs and FH rows with an outcome**
+- E-IDs: none allocated (0 of 0).
+- FH rows: 17 of 17 have an outcome. Branches: every AU1 branch of FH-01, FH-05 (call side), FH-06, FH-07, FH-09 to
+  FH-17 and FH-35 has a record; FH-36 and FH-38: cited only (D-49, D-52 D1), with the citing records in 2.5; the FH-06
+  GTT result and the FH-08 DELIVERY branch are AU5's (not audited here).
 
 ## 7. Could not establish
 STATUS: IN PROGRESS

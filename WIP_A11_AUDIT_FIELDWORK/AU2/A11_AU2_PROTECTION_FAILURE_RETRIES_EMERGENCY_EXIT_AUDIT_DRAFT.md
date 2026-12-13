@@ -499,6 +499,101 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: P7-S132 (OPEN FOR RAMA), for the shutdown-abort part only.
 - Rama: not needed for the classification; the shutdown route's examining topic is P7-S132's open question.
 
+##### RQ-07 — A queued exit retry whose symbol is missing from the instrument cache blocks every queued exit retry (ISSUE; KNOWN DEFECT (provisional))
+- Area and flow: A11, exit retry (STUDY 4.3): OP._add_to_exit_retry (FH-22) and OP._on_ltp_tick_for_retry (FH-23); A05's
+  InstrumentCache.get_by_symbol (contract only).
+- Issue category: failure handling; logic; consistency across components (examined: intended against actual; logic;
+  flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "On first valid tick (LTP > 0), we retry placement up to MAX_RETRIES times" (OP
+  L456-461, AU2-IS-016); stale entries are dropped after 180 s (OP L444-450, L3499-3504, AU2-IS-015); the code's own
+  branch for a symbol with no cache row logs "exit_retry_symbol_not_in_cache" and moves on (OP L3402, L3419-3423);
+  get_by_symbol's contract: "Raises: InstrumentNotFoundError: symbol not in cache." (IC L223-229). A05 IN-07 (ISSUE,
+  AGREED, TG12) finds the cache's contract kept. HISTORICAL.
+- Actual code path: OP L3386-3395 queues the entry first; OP L3401 calls get_by_symbol, which raises
+  InstrumentNotFoundError for a missing symbol (IC L230-235; it never returns None), so the `is not None` test (L3402)
+  and its else branch (L3419-3423) cannot run and the handler (L3424-3429) logs "exit_retry_subscribe_failed"; the entry
+  stays queued. At every later tick batch, OP L3449-3453 calls get_by_symbol for every queued entry under the lock before
+  any tick is matched; the raise leaves the callback (no handler in L3431-3489) and the feed logs it CRITICAL and goes on
+  (LF L602-618). The only remover of an entry (L3485) and the only TTL test (L3511-3520) are never reached.
+- Actual behaviour and effective value: FACT: while such an entry is queued, no queued exit retry for any trade fires,
+  none is dropped as stale, and the feed logs one CRITICAL per tick batch until the process stops. The code places
+  orders for symbols missing from the cache: the adapter's tick lookup falls back to 0.05 for an unknown symbol "so the
+  fallback keeps the silver/ETF names PLACEABLE" (ZA L1383-1390), and LIMIT_TRIPLE, the only protocol with this queue, is
+  the placer's default (OP L555, L961). Whether a missing-symbol entry was ever queued is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S085 to P2-S087, P2-S208 point 7; docs/SYSTEM_MAP.md L1415 (AU2-IS-064) records
+  signals for symbols absent from config/instruments.csv (the cache's source, IC L10; main.py L2441) reaching
+  placement before the adapter's fallback.
+- Result and classification: ISSUE, the A11 side of A05 IN-07 (whose record and classification stay A05's). FACT;
+  HISTORICAL; INTERPRETATION. KNOWN DEFECT (provisional): (a) holds (the `is not None` test is the code's mechanism for a
+  symbol with no row, L3402, L3452); (b) holds (get_by_symbol raises for a missing symbol, so the test can never skip the
+  entry, and nothing on the path catches); (c) holds (the code says it handles the case, L3419-3423, and the case can
+  arise under the documented set-up: the adapter keeps unknown symbols placeable, ZA L1383-1390, with SYSTEM_MAP L1415;
+  the trigger is an LTP-validation reject, a broker answer whose form FIX-061 handles, OP L3330-3359); (d) holds (the
+  outcome contradicts FIX-061, H-3 and the else branch; no source supports it). Given, provisional. EV-P2's check found
+  (c) not established; this record differs on the evidence named (section 12, point 3).
+- Severity or impact: not minor: every queued exit retry is stopped, and those queues hold positions whose SL placement
+  failed; recovery is left to A12's G5b (pointer).
+- Owner: A11 (OP's exit retry, A10's file); A05 (the cache's contract, kept).
+- Cross-reference: A-042; L2-01; RQ-09; RQ-39; P2-S206 (d).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### RQ-08 — The tick-callback registration is an unlocked check-then-set of a bound method the feed cannot de-duplicate (ISSUE)
+- Area and flow: A11, exit retry (STUDY 4.3, 4.7): OP._add_to_exit_retry (FH-22) and the state flag
+  _ltp_callback_registered (FH-21); A05's LiveFeedManager.register_callback (contract only).
+- Issue category: flow and state (concurrency); consistency across components (examined: intended against actual;
+  logic; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "Register callback if not already done" (OP L3406, AU2-IS-061); LF5 "Register a tick
+  consumer callback. No duplicates." (LF L213, AU2-IS-058); A10 AX-09 (MATCH) finds the lock use as stated; A05 LF-13
+  (ISSUE, AGREED, TG3) finds that the registry's identity test cannot match a bound method. HISTORICAL.
+- Actual code path: OP L3407-3409: `if not self._ltp_callback_registered:` register, then set the flag, after the map
+  lock was released (L3386-3395) and under no other lock; the flag (OP L653) is never reset and OP never calls
+  unregister_callback. LF L218-222 skips a callable only when `weak_cb() is fn`; for a bound method each attribute access
+  and each WeakMethod dereference yields a new object, so the test does not match (INTERPRETATION, language semantics);
+  LF calls the callbacks one after another on its consumer thread (LF L603-618).
+- Actual behaviour and effective value: FACT and INTERPRETATION: two first-placement failures handled at the same moment
+  on different threads can both pass the flag test and register the callback twice; each tick batch then runs it twice.
+  The second run finds the entries the first run deleted gone, but an entry the first run re-queued after an LTP error
+  (OP L3592-3595) is fired again in the same batch, so its three attempts can be spent in fewer ticks. The callback can
+  never be removed. Whether two registrations ever happened is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S090 to P2-S093 (P2-S093 as corrected at check), P2-S189, P2-S208 point 8.
+- Result and classification: ISSUE, the A11 side of A05 LF-13 and of A10 AX-09's subject (AX-09 stays a MATCH in A10).
+  FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the flag); (b) fails (the duplicate needs two registrations
+  inside one race window, not certain); not given.
+- Severity or impact: not minor: a doubled callback can exhaust an entry's retries faster and so reach the emergency exit
+  and the hard kill sooner. The case needs two concurrent first-placement failures.
+- Owner: A11 (OP's registration, A10's file); A05 (the registry).
+- Cross-reference: A-043; L1-100; L2-08; RQ-44 (the map lock, MATCH); P2-S206 (d).
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-09 — An exception in one fired exit retry loses the other collected entries (ISSUE)
+- Area and flow: A11, exit retry (STUDY 4.3, 4.9): OP._on_ltp_tick_for_retry (FH-23) and OP._retry_limit_triple_exits
+  (FH-24).
+- Issue category: failure handling; weakness (examined: intended against actual; flow and state; failure handling;
+  consistency across components; weakness).
+- Intended behaviour and source: "FIX-169 F26: collect work under lock, execute retries outside lock" (OP L3441-3442,
+  AU2-IS-061); every queued entry is retried on its first valid tick (OP L456-461, AU2-IS-016); the feed's consumer
+  thread "must be immortal" (LF L603-604). No source says that one entry's failure may drop the others. HISTORICAL.
+- Actual code path: OP L3485-3486 deletes each matched entry from the map and collects it under the lock; OP L3488-3489
+  then calls _retry_limit_triple_exits for each collected entry with no try. Inside it, the store reads at OP L3523 and
+  L3536 run before the only try (L3574) and catch nothing (SS fetch_one; lead P2-M01); the call at L3541
+  (retry_tgt_for_trade) can raise what place_tgt_only does not catch (RQ-06), resolve() at L3664 sits outside any try
+  (RQ-28), and _emergency_market_exit can raise from its price helper (RQ-18). The feed catches what leaves the callback
+  and logs CRITICAL (LF L605-618).
+- Actual behaviour and effective value: FACT: when one collected entry raises, the entries after it in the same batch are
+  neither attempted nor re-queued (already deleted), and no store write records them; the feed's CRITICAL names the
+  callback, not the trades. Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S097, P2-M01, P2-S187, P2-S208 point 10.
+- Result and classification: ISSUE (failure handling; a weakness the code demonstrates). FACT. KNOWN DEFECT: not
+  considered: (a) fails (no handler for the case on the path; the omission is the finding).
+- Severity or impact: not minor: the lost entries are positions whose SL placement failed; their recovery is left to
+  A12's G5b (pointer). The case needs an exception from one entry's retry.
+- Owner: A11 (OP's exit retry, A10's file).
+- Cross-reference: A-045; R-28 (the reads' exception path); RQ-06; RQ-07; RQ-18; RQ-28; P2-S206 (d), (k).
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

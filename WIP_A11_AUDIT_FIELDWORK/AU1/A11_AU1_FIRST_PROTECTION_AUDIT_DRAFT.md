@@ -283,7 +283,7 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
   L294-298: "Raises: BrokerError on any leg failure ... position has only SL if TGT failed"); AU1-IS-010 (FIX-190 Bug E,
   OP L3877-3878: "cancel this trade's resting SL/TGT FIRST so they don't survive as orphans that later re-fire into a
   naked position"); AU1-IS-044 (capital/kill_switch.py L1599-1601, the same purpose for the kill's flatten); AU1-IS-009
-  (forensics document L132-136: the emergency flatten "cancels this trade's resting exits (Bug E)", the kill's sweep "a
+  (forensics document L133-138: the emergency flatten "cancels this trade's resting exits (Bug E)", the kill's sweep "a
   second, independent reverse-aware backstop"). All HISTORICAL.
 - **Actual code path:** LIM L381-426, L465-502; broker/zerodha_adapter.py L560-562 (`_validate_place_order`; ValueError
   "price must be > 0 for LIMIT" at L2106-2109) and L622 (limiter; BrokerRateLimitError is a BrokerError,

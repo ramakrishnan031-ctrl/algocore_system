@@ -1786,8 +1786,8 @@ H.1 Labels and classification.
 - Status line: all ten files carry "**Status:** DRAFT — assembled at Round 9 (run 15) for the assembly check and
   Claude's independent check; not reviewed by ChatGPT; not approved." (line 3 or 4 of each). Verdict: CONFIRMED.
 
-H.2 Paper mode (tools/h_paper.py: 93 occurrences of "paper", any case, in the ten files: STUDY 5, EV-P1 4, EV-P2 16,
-EV-P3 7, EV-P4 8, EV-P5 24, EV-P6 9, EV-P7 13, EV-INV 1, EV-HO 0). Read one by one:
+H.2 Paper mode (tools/h_paper.py: 93 occurrences of "paper", any case, in the ten files: STUDY 5, EV-P1 4, EV-P2 15,
+EV-P3 7, EV-P4 10, EV-P5 24, EV-P6 11, EV-P7 16, EV-INV 1, EV-HO 0). Read one by one:
 - The Live-only rule and scope lines: STUDY L25; EV-P5 L28.
 - Recorded removals: EV-P2 L5 and the P2-S088 Resolution line (L621-622); EV-P5 L5 and the P5-S105 and P5-S107
   Resolution lines (L1348, L1380-1381); P2-M03 not carried (EV-P2 L5, STUDY L1018); P7-S015's one-line naming of SS

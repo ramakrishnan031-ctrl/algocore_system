@@ -1200,7 +1200,7 @@ STATUS: DONE
 
 | Record | Depends on | What depends on it |
 |---|---|---|
-| FP-02 | P7-S132 (OPEN FOR RAMA) | Whether an entry fill can be handled while the shutdown event is set and the rate limiter waits (KNOWN DEFECT condition (c), not established), and which topic follows that route. The A11-side facts (LIM catches only BrokerError; RateLimitAbortedError is not a BrokerError, core/exceptions.py L285; OP's generic route then runs the emergency exit and the hard kill with the SL unrecorded) do not depend on it. |
+| FP-02 | P7-S132 (OPEN FOR RAMA) | Whether an entry fill can be handled while the shutdown event is set and the rate limiter waits (KNOWN DEFECT condition (c), not established), and which topic follows that route. The A11-side facts (LIM catches only BrokerError; RateLimitAbortedError is not a BrokerError, core/exceptions.py L284; OP's generic route then runs the emergency exit and the hard kill with the SL unrecorded) do not depend on it. |
 
 P7-S129 and P7-S130: no AU1 record depends on them. All other records: "Depends on: none".
 

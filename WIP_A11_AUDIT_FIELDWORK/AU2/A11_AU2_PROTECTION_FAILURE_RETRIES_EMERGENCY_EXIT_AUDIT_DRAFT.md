@@ -890,6 +890,95 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed.
 
+##### RQ-19 — A SELL emergency exit at an LTP of about one tick prices at 0.0, which the adapter refuses, with no MARKET fallback (ISSUE (latent))
+- Area and flow: A11, emergency exit (STUDY 4.5): OP._emergency_market_exit (FH-29) at the price and order steps; A09's
+  marketable_limit_price (call, inputs, value and use only); A04's place_order validation (contract only).
+- Issue category: failure handling; logic and calculation (examined: intended against actual; logic and calculation;
+  flow and state; failure handling; weakness).
+- Intended behaviour and source: "FIX-181: marketable LIMIT (LTP ± buffer) rather than MARKET so the forced exit still
+  fills but caps worst-case slippage. Falls back to MARKET only if we cannot get a positive LTP (a LIMIT needs a price)."
+  (OP L3898-3900, AU2-IS-024); "Result is snapped to a valid tick" (PM L139, AU2-IS-038); A09 PD-05 (ISSUE (minor,
+  latent), OPEN QUESTION, OIR A09-37) records that the helper's result is not checked and a SELL at an LTP of about one
+  tick gives 0. HISTORICAL.
+- Actual code path: OP L3903-3907: a positive LTP gives marketable_limit_price(side, ltp, buffer, tick); for SELL, PM
+  L149-150 rounds ltp × (1 − 0.01) down to the tick (PM L30-57), which is 0.0 when the LTP is below about 1.0101 ticks;
+  OP L3929-3937 sends LIMIT at 0.0; the adapter raises ValueError for a LIMIT price of 0 or less (ZA L2106-2109), caught
+  at OP L3938-3947 (CRITICAL "emergency_market_exit_failed", return False). The MARKET branch is taken only when the LTP
+  is missing (L3908-3910).
+- Actual behaviour and effective value: FACT: in that price range no closing order is placed; the callers then fire the
+  hard kill (OP L3626, L3647) and the position is left to A13's flatten (pointer). Occurrence UNKNOWN / NOT
+  ESTABLISHED.
+- Evidence and reasoning: lead P2-S145 to P2-S147, P2-S208 point 20.
+- Result and classification: ISSUE (latent), the A11 side of A09 PD-05 (A09's record unchanged). FACT; HISTORICAL.
+  KNOWN DEFECT considered: (a) fails (OP has no check for a computed price of zero; the adapter's refusal is a working
+  check), as EV-P2's check records; not given.
+- Severity or impact: latent: the case needs an instrument trading at about one tick (below about ₹0.0505 at a 0.05
+  tick), outside any committed or established universe. Not minor: no closing order would be placed.
+- Owner: A11 (the emergency exit's handling, in A10's file); A09 (the helper); A04 (the refusal, interface).
+- Cross-reference: A-055; L1-084 (added side, disposition in AU5); RQ-18; RQ-22; P2-S206 (f).
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-20 — The emergency exit's MARKET fallback is sent without the protection band (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5): OP._emergency_market_exit (FH-29) at its MARKET branch; A04's
+  place_order (contract only).
+- Issue category: consistency across components; failure handling (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: the forensics record's table: Kite's "Market orders without market protection are not
+  allowed via API", answered by "Emergency/kill exits → **marketable LIMIT** not MARKET (FIX-181)" (L68), and its tail
+  item 2: "MARKET fallback carries no market protection ... such an order could be rejected on a protection-requiring
+  instrument, momentarily failing the last-resort flatten ... **LATENT**, narrow." (L257-261) (AU2-IS-046); the adapter:
+  market_protection "None (the default) OMITS the field entirely" (ZA L531-534); A04 OA-16 (ISSUE, AGREED): the band is
+  opt-in and every other MARKET request leaves the adapter without it; OIR A04-17 (history OPEN) records the external
+  sources (cited only). HISTORICAL.
+- Actual code path: OP L3908-3910 (no positive LTP: price 0.0, MARKET); OP L3929-3937 passes no market_protection, so
+  the adapter's default None omits the field (ZA L505, L531-534).
+- Actual behaviour and effective value: FACT: the last-resort MARKET order goes out without a protection band. Whether
+  the broker refused or protected such an order is UNKNOWN / NOT ESTABLISHED (U-14 (j)); a refusal would reach the
+  except at OP L3938-3947 (RQ-22) and then the hard kill.
+- Evidence and reasoning: lead P2-S152, P2-S208 point 21. The legacy record itself names this tail as a latent gap.
+- Result and classification: ISSUE, the A11 side of A04 OA-16 (R-09; A04's record unchanged). FACT; HISTORICAL.
+  KNOWN DEFECT considered: (a) holds (the MARKET fallback); (b) fails (the outcome depends on the broker's answer, not on
+  language or library semantics); (c) not established (the broker's handling is a server answer, OIR A04-17 OPEN); not
+  given.
+- Severity or impact: not minor: the last-resort closing order may be refused. The case needs a quote read with no
+  positive LTP.
+- Owner: A04 (the chokepoint's default); A11 (this caller's order type and fallback, in A10's file), as A04 OA-16's
+  owner text gives.
+- Cross-reference: A-056; R-09 (AU3 and AU4 add their sides later); RQ-22; P2-S206 (j).
+- Depends on: none.
+- Rama: not needed for the classification (A04-17's history is OPEN in A04).
+
+##### RQ-21 — The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5, 4.8): OP._emergency_market_exit (FH-29) at its persist, fill-map and
+  track steps; FH-35's _LEG_TO_EXIT_REASON used by P4's exit-fill handler (OP L2299; pointer for the close).
+- Issue category: consistency across components; records (audit trail) (examined: intended against actual; flow and
+  state; consistency across components; weakness).
+- Intended behaviour and source: "EOD is reserved for eod_squareoff-originated tracks; it is a valid value today even
+  though eod_squareoff does not currently populate _fill_map." (OP L403-404, AU2-IS-026); against it, the FIX-165h
+  comment at the fill-map entry: "was _LEG_SL; must match DB + monitor" (OP L3982); the exit-reason taxonomy has four
+  values, TGT_HIT, SL_HIT, MANUAL_CLOSE and EOD_SQUAREOFF (OM L95-97), none for an emergency exit. HISTORICAL.
+- Actual code path: OP L3963-3975 inserts the order row with leg="EOD"; L3976-3985 registers the fill-map entry with
+  leg=_LEG_EOD; L3986-3995 tracks it with leg="EOD"; when it fills, the exit-fill handler takes
+  exit_reason = _LEG_TO_EXIT_REASON["EOD"] = "EOD_SQUAREOFF" (OP L415-419, L2299).
+- Actual behaviour and effective value: FACT: a filled emergency exit closes the trade with exit_reason "EOD_SQUAREOFF";
+  the emergency reason ("sl_retries_exhausted_after_3", "sl_retry_non_ltp_error: ...") is kept only in logs and the
+  alert (OP L3912-3924, L4010-4022). The resting-exit cancel reads SL and TGT legs only, so a later emergency exit for
+  the same trade would not see this EOD leg (OP L3835-3840).
+- Evidence and reasoning: lead P2-S155, P2-S180, P2-S208 point 22. The sources conflict (OP L403-404 against the FIX-165h
+  choice); the taxonomy offers no emergency value.
+- Result and classification: ISSUE (consistency; the stored closure classification). FACT; HISTORICAL. KNOWN DEFECT
+  considered: (a) holds (the leg label drives the exit reason); (b) holds (the mapping is certain); (c) holds (an
+  accepted emergency order that fills is the documented FIX-148 case); (d) fails (the FIX-165h comment supports the
+  label); not given.
+- Severity or impact: not minor: the stored exit reason of a closed trade, read by A12's closure classification and
+  A15's reports (pointers), records an emergency exit as an EOD square-off (audit trail).
+- Owner: A11 (the emergency exit's leg); A12 (closure classification, pointer); A15 (reports, pointer); A10 (the
+  taxonomy in OM, contract).
+- Cross-reference: A-057; FH-35; RQ-26; RQ-47.
+- Depends on: none.
+- Rama: not needed for the classification.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

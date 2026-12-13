@@ -1016,20 +1016,20 @@ hands to the topic or cites from it, and the AU1 records concerned. Other parts 
 | A10 | AL-20 (B-099) | Cited: A10's calls against A10's texts stay A10's MATCH. A11 adds the band gate's use of `placeable` and the clamp flags on P1's side | FP-27, FP-37 |
 | A10 | AL-06, AL-09 | Cited only, at the points named in FP-35 and FP-22 | FP-35, FP-22 |
 | A10 | AX-04 (R-52), AX-07 (R-53) | A11 is an added side; disposition in AU3. A11 cites the call side of the manager registrations | FP-35 |
-| A10 | (files) | orders/order_placer.py and orders/limit_exit_placer.py are A10's files; A11's records concern the protective behaviour in them, not the files' ownership | all FP records |
-| A09 | PD-04 (R-15), PD-19 (R-49) | A11 is an added side; disposition in AU5. A11 cites the callers' side: the SL limit price from the configured offset, and `calc_tgt_price` with the fill price. FH-36 (`calc_tgt_price`) and FH-38 (the clamp helper) are cited only (D-49, D-52 D1) | FP-25, FP-15, FP-04 |
-| A04 | (contracts cited) | The adapter's validation, snap and limiter acquire (place_order), `cancel_order` and its default, `track` and its duplicate-id ValueError, the order monitor's restart re-tracking, `get_quote`. A11 cites these contracts and does not re-decide them | FP-01, FP-02, FP-04, FP-06, FP-09, FP-16, FP-29, FP-34 |
-| A13 | (kill switch) | The kill switch's resting-exit cancel (capital/kill_switch.py L1598-1634) selects from the orders table; A11 hands the consequence that an unrecorded SL is not cancelled, and the hard kill called from P1's routes | FP-01, FP-07, FP-19, FP-36 |
-| A12 | (reconciler) | The reconciler named as backstop in OP comments (cited only); the post-restart fill with no rebuilt fill-map entry, and the REJECTED status set difference between OP and the reconciler, are handed for A12's own view | FP-06, FP-16 |
+| A10 | (files; FH-38) | orders/order_placer.py and orders/limit_exit_placer.py are A10's files; A11's records concern the protective behaviour in them, not the files' ownership. FH-38 (the entry placement: OP.place L1563-1731, `_persist_entry_orders` L4677-4701, LIM.execute L239-248, CO.execute L123-133 and L156-165) is cited only (D-49, D-52 D1) | all FP records; FP-18, FP-13 (FH-38 cited) |
+| A09 | PD-04 (R-15), PD-19 (R-49) | A11 is an added side; disposition in AU5. A11 cites the callers' side: the SL limit price from the configured offset, and `calc_tgt_price` with the fill price. FH-36 (the A09 helpers at P1's call sites: `calc_tgt_price` at OP L2872 and L3166, `clamp_exit_into_band` at LIM L324 and L346) is cited only (D-49, D-52 D1) | FP-25, FP-15, FP-04, FP-27, FP-19 |
+| A04 | (contracts cited) | The adapter's validation, snap and limiter acquire (place_order), `cancel_order` and its default, `track` and its duplicate-id ValueError, the order monitor's restart re-tracking, `get_quote`. A11 cites these contracts and does not re-decide them | FP-01, FP-02, FP-04, FP-06, FP-08, FP-09, FP-16, FP-29, FP-34 |
+| A13 | (kill switch) | The kill switch's resting-exit cancel (capital/kill_switch.py L1598-1634) selects from the orders table; A11 hands the consequence that an unrecorded SL is not cancelled, and the hard kill called from P1's routes | FP-01, FP-07, FP-19, FP-24, FP-36 |
+| A12 | (reconciler) | The reconciler named as backstop in OP comments (cited only); the post-restart fill with no rebuilt fill-map entry (A12's adoption, P7's to establish); the comment "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES" against a reconciler set without REJECTED (no result changes) | FP-06, FP-10, FP-16 |
 | A01 | (wiring, event bus) | main.py wiring (resolver L2349 and L3070, OrderPlacer L3061-3088 with no default protocol and no breakeven manager, LIM offset L3018-3022) and the event bus's collect-and-raise (core/events.py L300-340), cited | FP-05, FP-18, FP-21, FP-35, FP-02 |
 | A02 | (keys) | The definitions and loader of `smart_tgt.enabled` and `sl_limit_offset_pct` stay A02's; A11 cites the use only | FP-10, FP-25 |
-| A03 | (columns) | The verdict column and the retry flag columns and query (state_store L1639-1656, L1687-1699); A11 records only its own writes | FP-03, FP-04, FP-12, FP-28 |
-| A14 | (delivery) | Telegram delivery of the texts named in FP-13 and FP-03 (alerts/telegram_notifier.py L348-356) stays A14's | FP-13, FP-03 |
-| A15 | (display) | Any dashboard display of the verdict column is A15's; not examined here | FP-04 |
-| AU2 (this AUDIT) | P2 | The exit retry manager, the emergency exit's own body and its limiter use during shutdown, LIM L557, the hard-kill calls at OP L3626, L3647, L3702 and L3763, and `TgtOnlyResult` | FP-02, FP-07, FP-12, FP-37, FP-39 |
+| A03 | (columns) | The verdict column and the retry flag columns and query (state_store L1639-1656, L1687-1699); A11 records only its own writes | FP-03, FP-10, FP-12, FP-28, FP-33 |
+| A14 | (delivery) | Telegram delivery of the texts named in FP-13 (alerts/telegram_notifier.py L348-356: the send signature the PARTIAL FILL call does not meet) stays A14's | FP-13 |
+| A15 | (display) | The dashboard's read of `smart_tgt.enabled` (ops_dashboard/backend/services/capacity.py L127, L304) is A15's; cited only | FP-10 |
+| AU2 (this AUDIT) | P2 | The exit retry manager, the emergency exit's own body and its limiter use during shutdown, LIM L557, the hard-kill calls at OP L3626, L3647, L3702 and L3763, and `TgtOnlyResult` | FP-02, FP-07, FP-08, FP-12, FP-37, FP-39 |
 | AU3 (this AUDIT) | P3 | The managers (breakeven, smart target) and the added-side records R-52 and R-53 | FP-10, FP-35 |
 | AU4 (this AUDIT) | P4 | Exit fills and the consumer of the exit rows' literal protocol and absent intent | FP-17, FP-38 |
-| AU5 (this AUDIT) | P5 | The DELIVERY and GTT branch, and the added-side records R-15 and R-49 | FP-31, FP-25 |
+| AU5 (this AUDIT) | P5 | The DELIVERY and GTT branch, and the added-side records R-15 and R-49 | FP-30, FP-25 |
 | AU7 (this AUDIT) | P7 | Q7 and restart consolidation | FP-16, FP-29 |
 
 ## 6. Totals

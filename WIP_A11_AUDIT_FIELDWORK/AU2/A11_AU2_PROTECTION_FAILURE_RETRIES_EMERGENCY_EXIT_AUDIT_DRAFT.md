@@ -792,6 +792,104 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed (an alignment of terminal sets; no intent question).
 
+##### RQ-16 — The emergency quantity is the symbol's net across products, sent under the trade's intent (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5): OP._emergency_market_exit (FH-29) at its positions read and order;
+  A04's broker_net_qty and determine_close_direction (contract only) and get_positions (contract only).
+- Issue category: logic and calculation (quantity); consistency across components (examined: intended against actual;
+  logic and calculation; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "The close decision is driven by the ACTUAL broker position, not the local intended
+  direction: net long (qty > 0) -> SELL qty; net short (qty < 0) -> BUY |qty|; flat (qty == 0) -> do nothing" (PH
+  L9-13, AU2-IS-037); "Signed net broker qty for `symbol`" (PH L28); the emergency exit closes the failed trade: "FIX-148
+  (GAP 1): Best-effort emergency MARKET exit when SL placement fails permanently" (OP L3864-3865, AU2-IS-024); A04 PR-10
+  (ISSUE, AGREED, TG25) records that the helper "nets every row of a symbol across products (and, having no exchange,
+  across exchanges), while each caller exits under one product's intent". HISTORICAL.
+- Actual code path: OP L3886-3896 takes (side, qty) from determine_close_direction (PH L48-68), whose net sums int(qty)
+  over every positions row whose symbol equals the symbol, with no product or exchange test (PH L36-42); get_positions
+  keeps every non-zero row of kite's "net" list with symbol = tradingsymbol and its product (ZA L1276-1288). The order
+  goes out with intent=fill_entry.intent (OP L3935), so the adapter resolves one product for the whole quantity.
+- Actual behaviour and effective value: FACT: when the symbol has rows in more than one product (or exchange), the
+  emergency order's quantity is their signed sum, placed in the failed trade's product: it can exceed, fall short of or
+  reverse the failed trade's own position (INTERPRETATION for the broker-side outcome). Occurrence UNKNOWN / NOT
+  ESTABLISHED.
+- Evidence and reasoning: lead P2-S137 to P2-S139, P2-S208 point 17.
+- Result and classification: ISSUE, the A11 side of A04 PR-10 (A04's record unchanged). FACT; HISTORICAL;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (the net read as the close quantity); (b) holds (a second product
+  row is summed for certain); (c) not established (the documented set-up trades MIS and CNC, SYS L155-162, but a symbol
+  held in two products at once is not shown); (d) fails (PH L28 states a symbol net as the contract); not given.
+- Severity or impact: not minor: the closing order's quantity and product change. The case needs positions in more than
+  one product or exchange for the symbol at the read.
+- Owner: A04 (the helper's contract); A11 (the emergency exit's use, in A10's file); A13 (the kill switch's use, not
+  audited here).
+- Cross-reference: A-052; L2-02; RQ-17; RQ-48 (the reverse-aware part, MATCH); P2-S206 (f).
+- Depends on: none.
+- Rama: Rama's intent would be needed on whether an emergency exit should close the trade's own product quantity or the
+  symbol's whole net position (section 8, D-04).
+
+##### RQ-17 — A failed positions read gives an unlogged fallback, and some malformed payloads read as flat (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5): OP._emergency_market_exit (FH-29); A04's helpers and get_positions
+  (contract only).
+- Issue category: failure handling; consistency across components (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: "On a broker error the qty cannot be determined; callers fall back to their intended
+  exit so the kill switch still errs toward flattening, never toward leaving a position open." (PH L15-17, AU2-IS-037);
+  "Returns None if it cannot be determined (no adapter / broker error). A symbol absent from the positions list is
+  treated as flat (0)" (PH L30-32); "On a broker error we fall back to the intended exit." (OP L3885, AU2-IS-024); A04
+  PR-11 (ISSUE, AGREED, TG25): the helpers discard a failed read without any record and their fallback "cannot be told
+  from a broker-confirmed one". HISTORICAL.
+- Actual code path: PH L36-45: any exception (a translated broker error, a limiter error from the acquire outside the
+  adapter's try at ZA L1266, a parse error from ZA L1277-1288) gives None with no log; PH L62-63 then returns
+  (fallback_side, qty). get_positions returns [] for a non-dict payload (ZA L1276), and a missing or empty "net" list,
+  or rows without a quantity or with another tradingsymbol, give a net of 0, which PH L68 reports as flat. OP logs
+  neither the failure nor which source gave side and quantity; its CRITICAL attempt line shows side and quantity only
+  (OP L3912-3924).
+- Actual behaviour and effective value: FACT: on a failed read the emergency exit places the trade's intended exit with
+  no trace of the fallback; on a payload that reads as flat while a position exists, it places nothing, marks the trade
+  EXITING and returns True (OP L3889-3895), after cancelling the trade's resting exits (L3879), and the callers fire the
+  hard kill, whose flatten skips EXITING trades (KS L93; RQ-14). Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S140 to P2-S142 (P2-S140 and P2-S141 as corrected at check), P2-S208 point 18 (as
+  corrected).
+- Result and classification: ISSUE, the A11 side of A04 PR-11 (A04's record unchanged). FACT; HISTORICAL;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (the fallback and the flat test); (b) fails for the flat reading
+  (it needs a malformed payload, not certain) and holds for the missing log (certain); (c) not established (the
+  payload forms are a broker answer not established); not given.
+- Severity or impact: not minor: on the flat reading a live position is left with no exit order and no resting
+  protection, outside the flatten set; on the fallback the operator cannot tell a broker-confirmed close from a guess.
+- Owner: A04 (the helpers and adapter); A11 (the emergency exit's handling and logs, in A10's file); A13 and A10 (the
+  callers' logs; boundary, as A04 PR-11's owner text gives).
+- Cross-reference: A-053; L2-03; RQ-14; RQ-16; A04 R-10 (RD-05, P4's record: get_positions gives [] for an unexpected
+  response); P2-S206 (f).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### RQ-18 — The emergency exit's price helper is called outside any try, so an exception skips the caller's hard kill (ISSUE (latent))
+- Area and flow: A11, emergency exit (STUDY 4.5): OP._emergency_market_exit (FH-29) at the price step, and its callers in
+  OP._retry_limit_triple_exits (FH-24); A09's marketable_limit_price (call, inputs, value and use only).
+- Issue category: failure handling (examined: intended against actual; logic; flow and state; failure handling;
+  weakness).
+- Intended behaviour and source: OP-NS5: the emergency flatten runs "BEFORE _fire_hard_kill_for_unprotected_position"
+  and the kill is retained as the circuit-breaker (OP L141-160, AU2-IS-012); the failure ladder: "Emergency flatten,
+  then kill." (forensics document L133-139, AU2-IS-046); the helper's "Raises: ValueError: exit_side not "BUY"/"SELL",
+  or ltp <= 0." (PM L139-140, AU2-IS-038). HISTORICAL.
+- Actual code path: OP L3901-3907: _fetch_ltp and _tick_for catch their own errors (OP L4026-4064), but
+  marketable_limit_price is called outside any try; it raises ValueError for a negative buffer or a bad side (PM
+  L144-153) and, through round_to_tick's Decimal arithmetic, for a non-finite LTP (PM L46-57; INTERPRETATION). The calls
+  at OP L3622 and L3643 run inside the except handler of the try at L3574, with no try of their own; the hard-kill call
+  follows on the next line (L3626, L3647).
+- Actual behaviour and effective value: FACT and INTERPRETATION: an exception from the helper leaves the emergency exit
+  after the resting exits were cancelled (L3879) and before any order, skips the hard kill and escapes the tick callback
+  (RQ-09). At the committed values it is not reachable: the buffer is validated to [0, 0.10) (CL L374-379; SYS L206
+  0.01), the side is always "BUY" or "SELL" (PH L62-68; OP L3875) and _fetch_ltp keeps only a positive LTP; a non-finite
+  LTP would need a quote value not established.
+- Evidence and reasoning: lead P2-S146, P2-S200, P2-S208 point 19.
+- Result and classification: ISSUE (latent) (failure handling). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT: not
+  considered: (a) fails (no handler for the case on the path).
+- Severity or impact: latent: the case needs a non-finite LTP from the quote (a server answer not established) or a
+  buffer outside the validated range. Not minor: the position would be left with no closing order and no kill.
+- Owner: A11 (the emergency exit, in A10's file); A09 (the helper, call and use only).
+- Cross-reference: A-054; L1-084 (added side, disposition in AU5); RQ-09; RQ-19; P2-S206 (f).
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

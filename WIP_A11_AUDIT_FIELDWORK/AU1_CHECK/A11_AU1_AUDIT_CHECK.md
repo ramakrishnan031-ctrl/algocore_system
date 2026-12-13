@@ -148,6 +148,117 @@ STATUS: DONE (13-Dec-2026 21:31 IST)
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS
 
+##### proposed FP-40 — A broker timeout at a protective leg is handled as a rejection: at the target call LIM returns the SL-only result ("TGT rejected"; "TGT retry queued") although the target may be working at the broker with no orders row; at the SL call OP runs the "no protection" route (emergency exit, hard kill) although the SL may be working with no row (ISSUE)
+
+- **Area and flow:** adapter `place_order` SDK call in a `try` (broker/zerodha_adapter.py L638-661): on any exception the
+  internal order is moved to FAILED (L655-660) and the exception is translated (L661); `_translate_kite_exception` maps
+  `kex.NetworkException` (L307-311) and `TimeoutError`/`socket.timeout` (L325-327) to BrokerTimeoutError, a BrokerError
+  (core/exceptions.py L215). (i) Target call (LIM L465-474) → `except BrokerError` (LIM L475-490): CRITICAL
+  "limit_triple.tgt_failed_sl_standing", detail "TGT rejected; SL is live so the position remains protected; NOT
+  escalating (FIX-190 Bug C)" → `_partial_sl_only()` → OP SL-only branch (OP L2961-2975) → `_persist_sl_only_protected`
+  (SL row, retry flag OP L2619-2620, SL tracking) → verdict "TGT unplaced (SL standing; TGT retry queued)" (OP
+  L2970-2972); no row, fill-map entry or tracking for the target. (ii) SL call (LIM L382-391) → `except BrokerError`
+  (LIM L392-408): CRITICAL, re-raise → OP `except Exception` (OP L2909) → `_is_ltp_validation_error` false (OP
+  L3344-3359: no code 16418, no trigger-price text) → CRITICAL "position has no protection" (OP L2922-2938) →
+  `_emergency_market_exit` (OP L2940-2943; its Bug E cancel `_cancel_trade_resting_exits` selects orders rows, OP
+  L3831-3858) → hard kill (OP L2944; the kill's own resting-exit cancel also reads the orders table, capital/
+  kill_switch.py L1598-1669, L1855-1858; A13's). (iii) CO target call (CO L199-220): BrokerError re-raised → OP CO
+  `except` (OP L3202-3220) → hard kill; latent (CO_PLUS_TGT not selected on the committed wiring, FP-18).
+- **Issue category:** Failure handling (an unknown outcome handled as a known failure); Flow and state (broker state
+  against local state: a possibly working order with no row); Intended against actual (log and verdict texts against
+  the possible state). Examined also: consistency across components (OP's entry path treats the same exception as
+  "unknown", OP L1433-1465), weakness.
+- **Intended behaviour and source:** AU1C-IS-004 (OP L1434-1437, FIX-068, the entry path: "Timeout during place_order
+  -- we don't know if the order reached the broker. Do NOT mark FAILED, do NOT release capital. Transition to
+  UNKNOWN_IN_FLIGHT and let reconciler poll the broker to determine actual state"); AU1C-IS-005 (core/exceptions.py
+  L216-218: "Broker API call did not respond within the configured timeout window. Caller should apply the G7 backoff
+  sequence (1s / 5s / 30s / soft_kill)"); AU1-IS-003 (LIM L80-83: the SL-only result is for "the SL is placed but the
+  TGT is rejected"); AU1-IS-010 and AU1-IS-044 (FIX-190 Bug E, OP L3877-3878; capital/kill_switch.py L1599-1601, L1855-
+  1857: cancel resting SL/TGT before a flatten "so ... we leave no orphan exit orders"); OP L432-434 (the TGT-retry
+  idempotency guard "checks this to detect an already-live TGT", i.e. from orders rows). Contrary or neutral: forensics
+  document L126-128 ("SLUnplaceableError ... or any other BrokerError → step 5 directly") and L129 ("TGT rejected/
+  unplaceable" → SL-only), which do not single out timeouts. All HISTORICAL.
+- **Actual code path:** broker/zerodha_adapter.py L290-330, L638-661 (A04's; OA-08 and OA-20 record that `place_order`
+  marks FAILED on every SDK exception, timeouts included, A04 RECONCILED TOPIC RECORD L60, cited unchanged); LIM
+  L382-408, L465-490; OP L2909-2945, L2961-2975, L3202-3220, L3831-3858.
+- **Actual behaviour and effective value:** FACT: neither LIM nor OP distinguishes BrokerTimeoutError from a rejection
+  on the exit legs. FACT (i): after a target timeout the trade is recorded as SL-only with a queued retry, and no row,
+  fill-map entry or tracking exists for the target. FACT (ii): after an SL timeout the emergency exit and the kill run,
+  and no row exists for the SL. INTERPRETATION: if the timed-out order did reach the broker, (i) leaves a working target
+  that nothing tracks (its fill would publish no event that closes the trade; the queued retry may place a second
+  target, P2's consequence, since its guard reads orders rows), and (ii) leaves a working SL that neither resting-exit
+  cancel can see, which may later open a position in the other direction after the flatten (the outcome the Bug E
+  texts name). Whether a timed-out exit order reaches the broker: UNKNOWN / NOT ESTABLISHED (runtime; A04's contract).
+  No STUDY statement covers this route (EV-P1 has no timeout statement; grep).
+- **Evidence and reasoning:** code lines above; A04 RTR L60 (OA-08, OA-20); FP-01 (the same orphan mechanism for a
+  non-BrokerError); FP-20, FP-24 (the MATCH routes this narrows).
+- **Result and classification:** ISSUE. FACT (the catch, the routes, the selects); HISTORICAL (sources);
+  INTERPRETATION (the possibly working order's effect). Basis: intended against actual: the code's own entry-path
+  source treats a placement timeout as an unknown outcome to be resolved against the broker, while the exit legs treat
+  it as a rejection; the SL-only verdict and the "no protection" CRITICAL state outcomes the code has not established;
+  Bug E's stated purpose (no orphan exit after a flatten) is not met if the SL reached the broker. KNOWN DEFECT
+  considered: (a) holds for the SL sub-case (the Bug E cancels are the mechanism against orphan exits) and fails for
+  the target sub-case (no mechanism treats an unknown-state target differently from a rejection); (b) fails (whether a
+  timed-out order reached the broker is not certain, so the outcome is not certain whenever the case occurs). Not
+  given.
+- **Severity or impact:** no latent word (a network timeout is an operating condition the adapter itself provides for,
+  L307-311, L325-327, not an input, configuration value, switch setting, wiring or server answer form); sub-case (iii)
+  latent (needs a CO_PLUS_TGT wiring). Not minor: protective orders possibly working without a row; detection of an
+  orphan; recovery; the stored verdict and the CRITICAL text.
+- **Owner:** A11 (the exit legs' exception handling in LIM and OP; files A10's); A04 (the adapter's FAILED marking and
+  translation: OA-08, OA-20 unchanged, cited); AU2 / P2 (the TGT retry's duplicate risk and the emergency exit:
+  consequence only); A13 (the kill: call and consequence).
+- **Cross-reference:** FP-01; FP-20 (narrowed); FP-24 (narrowed); FP-03 (verdict); FP-19 (the CO route); A04 OA-08,
+  OA-20 (RTR L60); STUDY 3.3, 3.8.
+- **Depends on:** none (not a shutdown route; P7-S132 does not apply).
+- **Rama:** intent on how an exit leg whose placement timed out was meant to be handled (unknown broker state) would be
+  needed (draft question; not asked).
+
+##### proposed FP-41 — The receiving side drops a fill of OP's own ENTRY row after a restart without any record, under a comment that describes the branch as "Not our trade ... or already handled" (ISSUE)
+
+- **Area and flow:** startup: `order_monitor.rehydrate_from_store(store)` (main.py L3952) re-tracks every non-terminal
+  orders row, ENTRY rows included (core/state_store.py L1041-1078, statuses L1074-1075, no leg predicate; A04's), then
+  `order_placer.rehydrate_fill_map(store)` (main.py L3955) rebuilds only SL, TGT and EOD rows (OP L818-820; FH-37,
+  cited only). A working ENTRY that then fills publishes OrderFilled (internal id = broker id for rehydrated rows, OP
+  L786-788) → `_on_order_filled` `get` returns None → return with no log (OP L1775-1780, comment L1779 "Not our trade
+  (could be from another component or already handled)"); route (b) returns at L1813-1815 (comment L1814 "Not our
+  trade or already handled"); route (c) at L1945-1946 (no comment). The only other production subscriber of
+  OrderFilled is orders/slippage_recorder.py L113 (slippage only).
+- **Issue category:** Weakness (a protective-relevant event discarded without a record); Intended against actual (the
+  comment against the case that reaches the branch); Failure handling (restart). Examined also: flow and state,
+  consistency across components (monitor against fill map).
+- **Intended behaviour and source:** OP L1779 and L1814 (the comments above); AU1-IS-027 (OP L790-794: the ENTRY skip is
+  deliberate for the capital path, "their reservation_id is gone post-restart"); OP L2852-2853 ("position is live with
+  NO SL. This is a capital-protection breach"); AU1-IS-007 (OP-NS5 L141-145: "reconciler is the backstop"). No source
+  found states that a post-restart entry fill is to be discarded silently. HISTORICAL.
+- **Actual code path:** main.py L3952, L3955; core/state_store.py L1041-1078; OP L773-839, L1767-1786, L1808-1815,
+  L1936-1946.
+- **Actual behaviour and effective value:** FACT: for such a fill OP writes no log, no alert, no row update and places
+  no protection; the handler's comment classifies it as not OP's or already handled, while the trade and its ENTRY
+  row were written by OP's own place() and the fill is unhandled. INTERPRETATION: the receiving side discards the one
+  event that tells it a new position exists; whether the position is then protected (the reconciler's adoption, A12's;
+  P7's) stays FP-16's UNKNOWN. Occurrence (a working ENTRY across a restart): UNKNOWN / NOT ESTABLISHED. Statements:
+  P1-S004 ("a missing row returns without a log"), P1-S017, P1-S117 (facts stated; not classified).
+- **Evidence and reasoning:** code lines above; FP-16 (the UNKNOWN this separates from); P1-S004, P1-S017, P1-S117.
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a weakness the code demonstrates
+  (an unprotected-position event dropped with no record at any level) and a comment that does not describe the case
+  that reaches its branch, against OP's own statement that a live position without SL is a capital-protection breach.
+  KNOWN DEFECT: not considered: (a) fails (no mechanism for the case; the branch is the generic not-ours return).
+- **Severity or impact:** no latent word (a restart with a working entry needs no input, configuration value, switch
+  setting, wiring or server answer outside the committed ones); not minor (detection of an unprotected position;
+  recovery after restart; operator awareness).
+- **Owner:** A11 (the receiving side; files A10's); A04 (the monitor's rehydration, fact relied on); A10 (FH-37, cited
+  only); A12 (the reconciler, cited); AU7 consolidates restart (Q7).
+- **Cross-reference:** FP-16 (UNKNOWN stands); FP-22; Q1 (a), (d); Q7; STUDY 3.1, 3.8.
+- **Depends on:** none.
+- **Rama:** covered by the draft's Q-04 (what was meant to protect a post-restart entry fill); no new question.
+
+Missed items without a new record (each placed in an existing record's correction): the DUPLICATE_SL/DUPLICATE_TGT
+test and the read-failure route of the after-check (FP-04); OP-EF2a to OP-EF2c (FP-06); the CO-route misattribution
+count (FP-07); the route (b)/(c) exits of FP-09's TypeError (FP-09); route (a)'s get/untested-pop (FP-22, 2.2 row (2));
+the kill-state texts and the full L2129-2135 comment (FP-36, result change).
+STATUS: DONE (13-Dec-2026 21:32 IST)
+
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS
 

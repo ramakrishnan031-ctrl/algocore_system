@@ -11,3 +11,4 @@
 13-Dec-2026 21:28 IST AU1 checker section A: FP-36 to FP-39 written (FP-36 CORRECTED, RESULT CHANGES TO ISSUE; FP-37 to FP-39 CONFIRMED). Section A rows complete for FP-01 to FP-39. Process deviation: two inline python3 runs from stdin (one empty no-op without -I -B at 21:17; one with -I -B at 21:28 that edited only the check file's FP-35 note) instead of a script in AU1_CHECK/tools/; recorded for section H; edits now by the Edit tool only
 13-Dec-2026 21:30 IST AU1 checker: section A marked DONE (25 CONFIRMED, 14 CORRECTED, 1 result change FP-36); section B A and B lines written (24 of 54)
 13-Dec-2026 21:31 IST AU1 checker: section B DONE (54 lines: 43 CONFIRMED, 11 CORRECTED; draft 2.2 row (2) CORRECTED)
+13-Dec-2026 21:32 IST AU1 checker: section C DONE (proposed FP-40 ISSUE, proposed FP-41 ISSUE; other missed items placed in record corrections)

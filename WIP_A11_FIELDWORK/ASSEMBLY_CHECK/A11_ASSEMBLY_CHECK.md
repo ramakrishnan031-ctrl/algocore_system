@@ -65,7 +65,13 @@ BRIEF_P1.md to BRIEF_P7.md, which BRIEF_ASSEMBLY section 1 lists as "read as nee
 A.3 Counts: CONFIRMED 43 (40 files, 2 heads, the assembler's start log); CORRECTED 0; MISSED 0.
 
 ## B. The seven part evidence files, statement by statement
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at EV-P3 (saved 13-Dec-2026 12:27 IST)
+
+Working notes (to be replaced by the final section):
+- Mechanical tests (tools/b_mech.py) run on all seven parts: IDs, order, Check lines, unchanged texts, Draft wording quotes.
+- Read so far: EV-P1 31 changed + 4 added (35); EV-P2 17 changed + 4 added (21). Candidate findings: P1-M01 rate-limiter
+  lines (check L235-244 kept; R2 s.4 M01 gives L236-244); P2-S044 follows R2's L264-267 without an E4 marker or
+  Resolution line.
 
 ## C. The correction ledger
 STATUS: IN PROGRESS

@@ -407,7 +407,7 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 
 - **Area and flow:** OP `_verify_exits_placed` (OP L4213-4385) at its P1 callers OP L3120-3126 (LIMIT_TRIPLE) and
   L3322-3326 (CO_PLUS_TGT): read `OM.get_orders_for_trade` (OP L4248-4255; OM L763-769, `ORDER BY placed_at`) →
-  `_live` (OP L4257-4262, `_TERMINAL_ORDER_STATUSES`) → SL check (OP L4268-4298) → TGT check (OP L4300-4324) → verdict
+  `_live` (OP L4257-4262, `_TERMINAL_ORDER_STATUSES`) → SL check (OP L4270-4298) → TGT check (OP L4300-4324) → verdict
   (OP L4326-4331) → INFO log (OP L4334-4344) → `record_exits_verification` (OP L4347-4353) → alert on a mismatch (OP
   L4358-4385). The rows were inserted by the same method moments before (OP L2996-3025; L3237-3253).
 - **Issue category:** Intended against actual (the check's purpose and its "mirror" claim); Weakness (a verification
@@ -433,12 +433,12 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
   default tick, orders/price_math.py L209-214). FACT: for the rows just written a price difference can only be the
   clamp's, which the check is given as the explanation (OP L3124-3125), so on the first placement it can detect only
   another non-terminal row of the same leg read first, or a quantity difference (not expected, the rows store
-  `qty_filled`). FACT: `tgt_ok` is assigned (OP L4301, L4304, L4310, L4319, L4323) and never read; the alert severity
+  `qty_filled`). FACT: `tgt_ok` is assigned (OP L4301, L4305, L4310, L4321, L4324) and never read; the alert severity
   uses `sl_ok` only (OP L4359). FACT: the tolerance floor is a literal 0.05 rupee, not the instrument's tick.
   INTERPRETATION: `exits_verified = 1` records that the rows match the values they were written from, not that the
   broker holds working orders at the intended prices; the HISTORICAL incident note describes exactly that gap. MATCH
   parts (FACT): alert-only; the severity mapping and the clamp explanation as the docstring and tests state; CO skips
-  the SL check (OP L4268-4270) as the docstring states. Routes with no after-check: the SL-only route (FP-03) and every
+  the SL check (OP L4270-4272) as the docstring states. Routes with no after-check: the SL-only route (FP-03) and every
   failure route (FP-01, FP-05, FP-06, FP-09).
 - **Evidence and reasoning:** P1-S092 to P1-S102 (P1-S096, P1-S097, P1-S100 and P1-S101 especially) (lead: P1-S100).
   Q2: the recorded prices are those before the adapter's snap; whether they equal the effective broker values is not

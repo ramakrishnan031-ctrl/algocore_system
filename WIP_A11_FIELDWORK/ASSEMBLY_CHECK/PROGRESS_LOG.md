@@ -11,3 +11,5 @@
 13-Dec-2026 12:30 IST assembly checker correction to the previous line: the last batch was 16 statements (P7-S081 to P7-S118) plus the two P7 MISSED items compared by script
 13-Dec-2026 12:34 IST assembly checker section B done (1,110-row table)
 13-Dec-2026 12:36 IST assembly checker section C rows C001-C025 read; completeness and mechanical tests run (tools/c_ledger.py) done
+13-Dec-2026 12:37 IST assembly checker section C rows C026-C050 read done
+13-Dec-2026 12:37 IST assembly checker section C rows C051-C066 read (Round 2 record sections 2-9, 13 compared) done

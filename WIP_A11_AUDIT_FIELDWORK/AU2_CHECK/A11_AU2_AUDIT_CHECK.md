@@ -293,7 +293,7 @@ record sections only; their subjects were read one by one). Two subjects have no
 | The exit retry's verification runs inside its registration try, so a raise from it would be logged as "order_placer.exit_retry_track_failed" | OP L3706-3776 (verification L3763-3769 inside the try; except L3771-3776); `_verify_exits_placed` catches its own read error (OP L4248-4255) | No raise source in the verification body was shown; recorded as a note on RQ-42 (section A) for Claude's information. |
 
 ## Section D — Intent-source re-search (level 2)
-STATUS: DONE (10 families re-searched; 18 sources added, AU2C-IS-001 to AU2C-IS-019 with AU2C-IS-011 and AU2C-IS-015 withdrawn as duplicates of the writer's AU2-IS-059 and AU2-IS-068; corrections to cited sources listed)
+STATUS: DONE (10 families re-searched; 17 sources added: AU2C-IS-001 to AU2C-IS-019, with AU2C-IS-011 and AU2C-IS-015 withdrawn as duplicates of the writer's AU2-IS-059 and AU2-IS-068; corrections to cited sources listed)
 
 Every repository-wide search below was a `git grep` in the legacy clone with the four D-07 exclusions; no file named in
 the exclusions was opened. Project records were read in /home/user/algocore_system at 5537631.

@@ -302,8 +302,8 @@ Sources added (checker's IDs; all HISTORICAL legacy texts):
 | AU1C-IS-007 | orders/order_reconciler.py L2745-2755, L2768-2770 (A12's file); tests/unit/test_t2_broker_error_classification.py L103-112 ("T2, 03-Sep-2026", file header L2) | L2748-2752: "STATE_UNKNOWN -- the submission may or may not have reached the broker. Retrying BLIND risks a double sell, so it is not retried here either."; L2768: "A timeout on a PLACEMENT is ambiguous: the order may have landed."; test L104-105: "A timeout on a PLACEMENT may mean the order landed. Retrying blind is the double-sell path" | proposed FP-40 |
 | AU1C-IS-008 | orders/order_placer.py L4278-4284, L4307-4310 (after-check, "LAYER 4 (RAMCOIND fix, 25-Jun)") | ">1 live SL = a same-path double place. ... this is the cheap placement-time guard."; ">1 live TGT = a same-path double place." | FP-04 (MATCH part) |
 | AU1C-IS-009 | config/system_config.yaml L486-490 (`tgt_retry`); main.py L3153 | "standalone TGT retry — re-place a TGT left unplaced by FIX-190 Bug C (SL still protects)"; "give up after 5 (position stays SL-protected)"; `enabled=tgt_cfg.enabled` | FP-03 (latent part), FP-12 |
-| AU1C-IS-010 | orders/order_manager.py L277 (record_exits_verification docstring) | "verified = 1 (SL+TGT landed ok)" | FP-04, FP-33 |
-| AU1C-IS-011 | docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L140-143 (the document is AU1-IS-009; these lines are not cited) | "HARD_KILL is now the terminal for the genuinely-unprotectable case (SL cannot be placed) and for DB/broker-drift — not the immediate response to any rejection." | FP-19, FP-06, FP-07 |
+| AU1C-IS-010 | orders/order_manager.py L277 (record_exits_verification docstring) | "verified = 1 (SL+TGT landed ok)" — WITHDRAWN AS A NEW SOURCE at section F (21:44 IST): these words are already quoted in AU1-IS-015 (OM L275-281). The finding is a missed use only: AU1-IS-015 bears on FP-04 (what the verdict asserts) and is cited there by FP-04's cross-reference to FP-33 but not as FP-04's intent source. The ID is kept and not reused. | FP-04 (missed use of AU1-IS-015) |
+| AU1C-IS-011 | docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L141-143 (the document is AU1-IS-009, which quotes L140 "a repair exists (emergency flatten before every kill)"; L141-143 are not quoted) | "HARD_KILL is now the terminal for the genuinely-unprotectable case (SL cannot be placed) and for DB/broker-drift — not the immediate response to any rejection." | FP-19, FP-06, FP-07 |
 | AU1C-IS-012 | orders/order_placer.py L1779, L1814 | "Not our trade (could be from another component or already handled)"; "Not our trade or already handled" | proposed FP-41 |
 
 Corrections to cited sources (writer's IDs):
@@ -345,7 +345,162 @@ Issues Register rows A10-17, A10-30, A10-31, A10-37 (L5931-L5951), and the manif
 Section E totals: 11 rows; CONFIRMED 10, CORRECTED 1 (B-097, A11-side record result only; A10 AL-15 unchanged).
 
 ## Section F — Writer's sections 5 to 12; recomputed totals
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 21:44 IST)
+
+### F.5 Draft section 5 (handoffs), row by row
+
+| Draft row | Verdict | Note |
+|---|---|---|
+| A10 AS-01 (B-091) | CONFIRMED | As section E. |
+| A10 AS-09 (B-092) | CONFIRMED | As section E. |
+| A10 AS-11 (B-093), AL-04 | CONFIRMED | As section E; FP-13. |
+| A10 AL-08 (B-095) | CONFIRMED | As section E. |
+| A10 AL-15 (B-097) | CORRECTED | A10's MATCH stays A10's. The A11 addition changes: the protective call runs and reads no kill-switch state, and this is now an A11-side ISSUE (FP-36, RESULT CHANGES TO ISSUE): placement under HARD_KILL against the adjacent comment (OP L2129-2135) and the kill's texts (AU1C-IS-006). The point A10 AL-15 hands to A11 and A13 (A10 AUDIT L1824, L1843) gets an A11-side answer. The kill's own consequence stays A13's. |
+| A10 AL-18 (B-098), AL-10 | CONFIRMED | As section E (core/events.py raise at L338-345). |
+| A10 AL-20 (B-099) | CONFIRMED | As section E. |
+| A10 AL-06, AL-09 | CONFIRMED | Cited only, as FP-35 and FP-22 state. |
+| A10 AX-04 (R-52), AX-07 (R-53) | CONFIRMED | "disposition in AU3" right (manifest B-161, B-162). |
+| A10 (files; FH-38) | CONFIRMED | The FH-38 lines were verified in section B. |
+| A09 PD-04 (R-15), PD-19 (R-49) | CONFIRMED | AU3 and AU5 primary (manifest B-124, B-158). FH-36 cited only. |
+| A04 (contracts cited) | CORRECTED | Add two items. (1) Proposed FP-40: the adapter's FAILED marking of the internal order on every SDK exception and its translation of network errors and timeouts to BrokerTimeoutError (broker/zerodha_adapter.py L307-311, L325-327, L655-661). A04 OA-08 and OA-20 (A04 RTR L60) are cited unchanged. OIR A04-16 (Rama answered OPEN) is cited, not answered. (2) Proposed FP-41: the monitor's restart re-tracking of ENTRY rows (fact relied on). |
+| A13 (kill switch) | CORRECTED | The kill switch's resting-exit cancel (capital/kill_switch.py L1598-1634, body to L1669) is right as cited. Three additions. (1) FP-36's handed point: the KS6 / HARD_KILL texts (L6, L512-516, L694-698) against P1's placement under a kill; the flatten thread (L1193-1201) and its single resting-exit cancel per trade (L1855-1858) against legs inserted later. A11 cites the contract and the consequence and decides nothing for A13. (2) Proposed FP-40: the same cancel cannot see an SL that timed out and has no row. (3) The TGT retry consults the kill (orders/tgt_retry_manager.py L272-276, P2's), cited for the inconsistency. |
+| A12 (reconciler) | CORRECTED | Add two items. (1) Proposed FP-40: the reconciler's STATE_UNKNOWN classifier for a timed-out placement (orders/order_reconciler.py L2745-2755, L2768-2770; A12's; cited as a later-dated HISTORICAL source, AU1C-IS-007). (2) Proposed FP-41: the reconciler's adoption, as for FP-16. |
+| A01 (wiring, event bus) | CONFIRMED | Precision only. The OrderPlacer construction is main.py L3061-3087 (L3088 is the next statement). EventDispatchError is raised at core/events.py L338-345. |
+| A02 (keys) | CORRECTED | Add `tgt_retry.enabled` (config/system_config.yaml L486-487, A02's definition). FP-03's latent part cites its only read site (main.py L3153, TGTRetryManager), which P1's "TGT retry queued" verdict does not consult. |
+| A03 (columns) | CONFIRMED | As cited. |
+| A14 (delivery) | CONFIRMED | The send signature is alerts/telegram_notifier.py L348-356. |
+| A15 (display) | CONFIRMED | Cited only. |
+| AU2 (P2) | CORRECTED | Add three items. (1) Proposed FP-40: the TGT retry's guard reads orders rows (OP L432-434), so a timed-out but working target could be placed twice. This is a consequence only and stays P2's. The emergency exit's Bug E cancel reads orders rows (OP L3831-3858). (2) FP-36: the TGT retry checks `is_active("exit")` (tgt_retry_manager.py L272-276); first protection does not. (3) FP-03: TGTRetryManager's own `enabled` flag (main.py L3153). |
+| AU3 (P3) | CONFIRMED | As cited. |
+| AU4 (P4) | CONFIRMED | As cited. |
+| AU5 (P5) | CONFIRMED | As cited. |
+| AU7 (P7) | CORRECTED | Add proposed FP-41 (restart: a post-restart ENTRY fill is dropped with no record). FP-16's UNKNOWN stays for AU7 to consolidate (Q7). |
+
+### F.6 Draft section 6 (totals), recomputed
+
+| Item | Writer | Checker (verdicts of section A) | With proposed FP-40, FP-41 adopted |
+|---|---|---|---|
+| ISSUE | 18 (FP-01 to FP-15, FP-17, FP-18, FP-19) | 19 (adds FP-36). Of these, "ISSUE with MATCH part(s)": FP-04, FP-08, FP-11, FP-17, FP-36 | 21 |
+| UNKNOWN / NOT ESTABLISHED | 1 (FP-16) | 1 (FP-16, narrowed; static part as proposed FP-41) | 1 |
+| MATCH | 20 (FP-20 to FP-39) | 19 (FP-20 to FP-35, FP-37 to FP-39; recorded conflict: FP-20, basis corrected per G-3) | 19 |
+| Total | 39 | 39 | 41 |
+
+KNOWN DEFECT (provisional):
+- Given: none. Contested: none. Agreed.
+- Considered and not given (writer: 12): agreed for all 12. Each record's stated condition was checked against A01 AUDIT section 1.6. FP-09's provisional label (P1-S055) is not supported because (c) fails. With FP-40 adopted the count is 13: (a) holds for the SL sub-case and fails for the TGT sub-case; (b) fails.
+- Not considered, "(a) fails (no mechanism)" (writer: 7): agreed. FP-36 adds one: no kill-state check at P1's placement (8). With FP-41 adopted the count is 9.
+- Not applicable: FP-16 and the MATCH records (19).
+
+Severity:
+- latent: the writer gives 10 records. The checker gives 11. FP-07 gains a latent label part: the four CO calls are reached only on a CO_PLUS_TGT wiring. FP-03 gains a second latent basis, `tgt_retry.enabled` false, but is already counted. With FP-40 adopted the count is 12 (sub-case (iii), CO).
+- minor: 2 records (FP-10 (ii), (iii); FP-11). Agreed.
+- No severity word, "not minor": the writer lists FP-03 (route (ii) and the log level), FP-04, FP-06, FP-07, FP-08, FP-12, FP-13 and FP-18. FP-07's entry is now its docstring part. FP-36 is added. With the proposals, FP-40 (sub-cases (i), (ii)) and FP-41 are added.
+- No severity word (UNKNOWN): FP-16.
+- The "not minor" list beside "latent" (FP-01, FP-02, FP-05, FP-09, FP-14, FP-15) is agreed. FP-07's label part adds to it.
+
+Slice lines:
+- 54 of 54 dispositioned (A 17, B 7, C 0, D 0, E 0, F 17, G 13, H 0). The counts were verified against inputs/allocation/AU1_ALLOCATION.txt.
+- Checker verdicts: 43 CONFIRMED, 11 CORRECTED (section B).
+- E-IDs: 0 of 0.
+- FH rows: 17 of 17 have an outcome. FH-01 adds proposed FP-41; FH-06 and FH-10 add proposed FP-40 (section B). FH-36 and FH-38 are "cited only (D-49, D-52 D1)", which is right.
+- Added-side items: R-15, R-49, R-52, R-53, with the primary parts right (section E).
+
+### F.7 Draft section 7 (could not establish)
+
+| Item | Verdict | Note |
+|---|---|---|
+| CE-01 | CONFIRMED | Each route is reachable statically; occurrence is runtime. |
+| CE-02 | CONFIRMED | Committed values are FACT; overlays are excluded (D-07). |
+| CE-03 | CONFIRMED | DEBUG at LIM L263-267. |
+| CE-04 | CONFIRMED | The adapter snap is at broker/zerodha_adapter.py L564-569 (comment L564, call L567-569), after validation (L560-562). |
+| CE-05 | CONFIRMED | As FP-01 (c). |
+| CE-06 | CONFIRMED | P7-S132 OPEN FOR RAMA; not answered. |
+| CE-07 | CONFIRMED | order_monitor L281-293. |
+| CE-08 | CONFIRMED | |
+| CE-09 | CONFIRMED (narrowed) | The protection question stays UNKNOWN. The static silent drop is separated as proposed FP-41 and is not a could-not-establish item. |
+| CE-10 | CONFIRMED | |
+| CE-11 | CONFIRMED | core/events.py L300-345. |
+| CE-12 | CONFIRMED | docs/SYSTEM_MAP.md L1407; incident note L184-185, L199-200 (HISTORICAL; broker order numbers not copied). |
+| CE-13 | CORRECTED | Add Rama's intent for placement under a hard kill (FP-36) and for an exit-leg timeout (proposed FP-40). |
+| proposed CE-14 | ADDED | Whether a timed-out exit order (SL or TGT) reached the broker (proposed FP-40). This is a runtime and broker fact; A04's contract (OA-08, OA-20) is cited unchanged. |
+| proposed CE-15 | ADDED | The order of the hard kill's flatten against P1's later insert of the exit rows (FP-36): the flatten runs on its own thread (capital/kill_switch.py L1193-1201) and cancels each trade's resting exits once, from the orders table (L1855-1858). Whether P1's legs are inserted before or after that step is a runtime ordering. |
+
+### F.8 Draft section 8 (draft Rama questions; NOT asked)
+
+| Item | Verdict | Note |
+|---|---|---|
+| Q-01 | CONFIRMED | Neutral wording; tied to FP-01 (and FP-02 without asking the P7-S132 shutdown sequence). |
+| Q-02 | CONFIRMED | Tied to FP-04, FP-15, FP-03. It also serves FP-33 (OM L277 "SL+TGT landed ok"). |
+| Q-03 | CONFIRMED | FP-06, FP-07. |
+| Q-04 | CONFIRMED | FP-16. It also covers proposed FP-41. |
+| Q-05 | CONFIRMED | FP-19. The added sources (G-4) do not settle it. |
+| proposed Q-06 | ADDED (draft only; not asked) | "If the system has already stopped trading with a hard kill when an entry fill arrives (for example because recording the capital commitment failed), was the stop-loss and target for that position still meant to be placed, or was the kill meant to block them and leave the position to the kill's own flatten?" (FP-36) |
+| proposed Q-07 | ADDED (draft only; not asked) | "When placing a stop-loss or a target order times out, so that the system does not know whether the broker received it, was that meant to be handled like a rejection (today: flatten and stop trading for the stop-loss; mark the target for retry), or as an unknown outcome to be checked with the broker first?" (proposed FP-40). This is distinct from OIR A04-16, which asks about the order's own record. A04-16 stays OPEN (Rama answered OPEN) and is not repeated, answered or changed. |
+
+### F.9 Draft section 9 (intent sources AU1-IS-001 to AU1-IS-055)
+
+Every entry was opened at 970aabf, mostly while checking the records in section A. In addition, these were re-read here: AU1-IS-005 (OP L2848-2862), AU1-IS-009 (forensics L46-56, L131-143), AU1-IS-016 (test names at L245-456 and L350, L373-374, L418), AU1-IS-022 (core/schema.sql L227-232) and AU1-IS-044 (capital/kill_switch.py L1598-1601).
+
+- CONFIRMED (quote, lines, label HISTORICAL and "Cited by" right): 46 entries. These are AU1-IS-001 to 003, 006, 008, 010 to 014, 016 to 036, 039 to 041 and 044 to 055. The draft's AU1-IS-014 and AU1-IS-047 entries are right; the line errors are in the records citing them (FP-04, FP-05; section A).
+- CORRECTED: 9 entries. The table below gives each correction.
+
+| ID | Correction |
+|---|---|
+| AU1-IS-004 | The quote is right. Its use in A-019, FP-20 and RO-02 as a text that "names" OPL3 or the place_exits docstring is wrong: L669 names "the decision below", which is OP-LM3 (L676). See G-3. |
+| AU1-IS-005 | Line ranges. The BrokerError bullet is L2852-2856, not "L2852-2857". The "TGT succeeded after SL failure is not possible" sentence is L2857-2859, not "L2858-2860". "L2860-2861" is right. The text is not "replaced" (FP-20). |
+| AU1-IS-007 | "Cited by" omits FP-19. The OP-NS5 update (L152-157) supports the CO kill on a target rejection (G-4). |
+| AU1-IS-009 | The entry is right for L48-55, L133-138 and L140. L141-143 (AU1C-IS-011) bear on FP-06, FP-07 and FP-19 and are not quoted. |
+| AU1-IS-015 | The entry is right. "Cited by" omits FP-04, the verdict's own text "verified = 1 (SL+TGT landed ok)" (AU1C-IS-010 withdrawn as a new source). |
+| AU1-IS-037 | The L83-84 quote drops the leading words "No circuit data to clamp ->" without "…". |
+| AU1-IS-038 | The quote of L2134-2135 is exact, but the selection omits L2129-2133 ("the system is halting new orders and cancelling in-flight ones ... nothing new can be placed"), which contradict FP-36's MATCH. |
+| AU1-IS-042 | The quote is right. It names OP-LM3 (OP L51) and covers the empty-id case only. It is not a text naming OPL3 (G-3). |
+| AU1-IS-043 | "Cited by" omits FP-19 and FP-07: the CO sentence at L79-80 (AU1C-IS-002, G-9). |
+
+Net intent-source additions by the checker: 11 new (AU1C-IS-001 to 009, 011, 012); AU1C-IS-010 withdrawn as a duplicate of AU1-IS-015.
+
+### F.10 Draft section 10 (records depending on P7-S129 / S130 / S132)
+
+CONFIRMED (see G-12):
+- FP-02 is the only record that depends on P7-S132 (OPEN FOR RAMA). No answer, owner or relabelling is given.
+- No AU1 record depends on P7-S129 or P7-S130. FP-09, FP-17, FP-18 and FP-19 rest on the committed wiring.
+- FP-36 (corrected) depends on none.
+- Proposed FP-40 and FP-41 depend on none. FP-40 is not a shutdown route; FP-41's restart is not the P7-S132 shutdown sequence.
+
+### F.11 Draft section 11 (records observations)
+
+| Item | Verdict | Note |
+|---|---|---|
+| RO-01 | CONFIRMED | EV-P1 P1-S021 is at L283-288 and P1-S145 at L1723-1731 (both say "sends"). OP L1906-1910 omit `severity`; telegram_notifier.py L348-356 has no default for it. The notifier is built at main.py L2628-2642 and passed at L3078. The TypeError is caught at OP L1911-1912. A10 AL-04 part (i) is as cited. |
+| RO-02 | CORRECTED | The omission stands: `grep -c locked_decisions` over EV-P1 = 0, and the tests are not cited. The characterisation is wrong: docs/locked_decisions.yaml L669-675 and OP L45-52 do not "name the earlier rule" (OPL3, LIM L295-298); they name OP-LM3. The replacement of OPL3 and L295-298 rests on LIM L80-86 (FIX-190, "no longer raises ... raising used to") and on subject identity (G-3; FP-20 basis corrected). |
+| RO-03 | CONFIRMED | EV-P1 P1-S117 is at L1264-1269. The re-tracking is at main.py L3952 before L3955, through core/state_store.py L1041-1078 (no leg predicate). The finding is extended in proposed FP-41. |
+| RO-04 | CONFIRMED | 02_REPOSITORY_AND_FILE_MAP.md L1896 lists OP 1906 among "Telegram sends via notifier.send (750, 1174, 1756, 1906, ...)". |
+| "Statements without a source: none found" | CONFIRMED with an addition | No EV-P1 statement covers the exit-leg timeout (proposed FP-40; grep of EV-P1 for timeout statements on P1's exit legs found none). That is a coverage gap, not a statement without a source. P1-S147's fact (no kill-state read) is right, and its classification consequence is FP-36 (section I). |
+
+### F.12 Draft section 12 (scope notes and open points)
+
+| Item | Verdict | Note |
+|---|---|---|
+| SN-01 | CONFIRMED | The checker read the five existing technical records under the same reading (grep of named files only; descriptive; no intent source taken). Section H repeats this for Claude. |
+| SN-02 | CORRECTED (extended; the open point stays for Claude) | OP-BL8e is a BL-8 text ("locked 2026-04-19", OP L54) about place(). Its reason "the protocol or place() already cancelled the broker side" (L80-81) holds only at entry. It predates OP-NS1 ("locked 2026-04-24", OP L115-116), which moved SL and TGT to fill time. The legacy itself marks a sibling BL-19 example as superseded for exactly that reason: OP L106-111, "[EXAMPLE SUPERSEDED 2026-07-22, doc-only ...] ... predates OP-NS1 (two-phase, 2026-04-24)". No such note is on OP-BL8e. OP-EF2b (OP L189-192) also invokes OP-BL8e. On the LIMIT_TRIPLE route the 2026-07-22 OP-NS5 update (L146-160) replaces it by date and subject. On the CO route a replacement is not established (G-9). FP-19 now carries OPC4 and OP-BL8f (AU1C-IS-001, -002) as entry-time texts. |
+| SN-03 | CORRECTED | The emergency exit's adapter call `self._adapter.place_order(` is at OP L3929, not L3928. The boundary note is otherwise right. |
+| SN-04 | CONFIRMED | The `git grep` counts of G-7. The after-check callers are OP L3120 and L3322 (P1) and L3763 (P2's). |
+| SN-05 | CONFIRMED (extended) | The added sources (OPC4, OP-BL8e/f, forensics L141-143, OP-NS5 update L152-157) leave both readings tenable (G-4). |
+| SN-06 | CONFIRMED (narrowed) | The UNKNOWN on the protection stays. The static silent drop rests on OP's own handler code in AU1's slice (FH-01, OP L1775-1780, L1813-1815, L1945-1946) and is proposed as FP-41. |
+| SN-07 | CONFIRMED | The checker also copies no broker order numbers from that document. |
+| SN-08 | NOT VERIFIABLE BY THE CHECKER (no verdict on the facts) | AU1/PROGRESS_LOG.md is outside the checker's read list. The note is taken as the writer's statement and has no effect on any record. |
+| SN-09 | CONFIRMED | With the precision of section E, R-15: the 0.0-limit case is refused inside the SL call by the adapter's validation (L2106-2109). |
+
+Section F totals:
+- Section 5: 24 rows; CONFIRMED 17, CORRECTED 7.
+- Section 6: totals recomputed (above).
+- Section 7: 13 items; CONFIRMED 12, CORRECTED 1; 2 added.
+- Section 8: 5 items; CONFIRMED 5; 2 added.
+- Section 9: 55 entries; CONFIRMED 46, CORRECTED 9.
+- Section 10: CONFIRMED.
+- Section 11: 4 observations; CONFIRMED 3, CORRECTED 1.
+- Section 12: 9 notes; CONFIRMED 6, CORRECTED 2, not verifiable 1.
+
+STATUS: DONE (13-Dec-2026 21:44 IST)
 
 ## Section G — Open points of the checker brief
 STATUS: IN PROGRESS

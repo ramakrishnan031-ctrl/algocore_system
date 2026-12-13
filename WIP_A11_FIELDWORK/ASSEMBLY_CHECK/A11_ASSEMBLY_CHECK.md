@@ -65,7 +65,7 @@ BRIEF_P1.md to BRIEF_P7.md, which BRIEF_ASSEMBLY section 1 lists as "read as nee
 A.3 Counts: CONFIRMED 43 (40 files, 2 heads, the assembler's start log); CORRECTED 0; MISSED 0.
 
 ## B. The seven part evidence files, statement by statement
-STATUS: DONE (13-Dec-2026 12:35 IST)
+STATUS: DONE (13-Dec-2026 12:34 IST)
 
 Method: tools/acparse.py splits every evidence file into its statement blocks (P<n>-Snnn and P<n>-Mnn) and each block
 into final text, marker lines, Check line, Resolution line and Draft wording quote; tools/b_mech.py, b_diffline.py,
@@ -1258,7 +1258,7 @@ B.9 Verdict table, one row per statement (1,110 rows).
 - Total rows: 1110
 
 ## C. The correction ledger
-STATUS: DONE (13-Dec-2026 12:41 IST)
+STATUS: DONE (13-Dec-2026 12:40 IST)
 
 Method: tools/c_ledger.py parses the 205 rows of the assembly log's section 1 (L23-L227). "complete" tests every
 CORRECTED-type verdict of the seven checks' sections A and every M item against the rows; "mech" tests, for every row,
@@ -1519,7 +1519,7 @@ C.3 Verdict table (one line per ledger row).
 Counts: CONFIRMED 200, CORRECTED 5; rows 205
 
 ## D. BC-01, BC-02 and the Round 8 and addendum controls
-STATUS: DONE (13-Dec-2026 12:44 IST)
+STATUS: DONE (13-Dec-2026 12:41 IST)
 
 Method: tools/d_bc.py extracts the binding record's "as it must read after the change" texts (section 1 from L43,
 section 2 from L69), removes the [[ ]] marks, and compares them with the evidence statements (the "- P3-S033 " /

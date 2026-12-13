@@ -1855,7 +1855,7 @@ I.2 KNOWN DEFECT test statements (final text against the code).
   entry.qty, then the COMPLETE transition); P6-S093 (SS L2853-2866: the innings UPDATE has no from-state predicate);
   P3-S033 under BC-01 above. CONFIRMED.
 
-I.3 Changed statements (18 of 156, at least two in every part): P1-S021 (OP L1898-1912 alert, L1902-1904 body,
+I.3 Changed statements (17 of 156, at least two in every part): P1-S021 (OP L1898-1912 alert, L1902-1904 body,
 L1907 title; route (c) returns at L2087); P1-S081 (PM L356-358, the side check skipped for entry_fill <= 0); P2-S027
 (SYS L486-490; SS L1649-1650; TRM L356-358); P2-S060 (LIM L558-563; PM L79-81, L326, L333); P2-S093 (LF L600-607, each
 callback called in turn with the same batch); P3-S018 (STM L173 unwrapped read; L186-193 conversions); P3-S034 (SYS
@@ -1873,7 +1873,7 @@ the M-C8 comment of `_cancel_trade_resting_exits`, L1598-1611). Both the record'
 cited code; the difference is only the opening comment line(s), so AC-01 concerns rule 3 (which source's lines are
 used), not the code.
 
-I.5 Counts: CONFIRMED 30 (BC-01, BC-02, 8 P7 KNOWN DEFECT statements, 4 part KNOWN DEFECT statements, 16 further
+I.5 Counts: CONFIRMED 27 (BC-01, BC-02, 8 P7 KNOWN DEFECT statements, 4 part KNOWN DEFECT statements, 13 further
 changed statements beyond those counted above); CORRECTED 0; MISSED 0.
 
 ## J. The assembler's notes, deviations and limitations

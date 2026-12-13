@@ -65,14 +65,14 @@ BRIEF_P1.md to BRIEF_P7.md, which BRIEF_ASSEMBLY section 1 lists as "read as nee
 A.3 Counts: CONFIRMED 43 (40 files, 2 heads, the assembler's start log); CORRECTED 0; MISSED 0.
 
 ## B. The seven part evidence files, statement by statement
-STATUS: IN PROGRESS, continues at EV-P4 (saved 13-Dec-2026 12:27 IST)
+STATUS: IN PROGRESS, continues at EV-P5 (saved 13-Dec-2026 12:27 IST)
 
 Working notes (to be replaced by the final section):
 - Mechanical tests (tools/b_mech.py) run on all seven parts: IDs, order, Check lines, unchanged texts, Draft wording quotes.
-- Read so far: EV-P1 31 changed + 4 added (35); EV-P2 17 changed + 4 added (21); EV-P3 12 changed + 5 added (17).
-  Candidate findings: P1-M01 rate-limiter lines (check L235-244 kept; R2 s.4 M01 gives L236-244); P2-S044 follows
-  R2's L264-267 without an E4 marker or Resolution line. Observation: P3-M03 path "orders/ order_reconciler.py" broken
-  across EV-P3 L1750-1751 (check text, as at P3 CHECK L156-157).
+- Read so far: EV-P1 35; EV-P2 21; EV-P3 17; EV-P4 12 changed + 3 added (15).
+  Candidate findings: E4 line precisions on adopted MISSED items kept only in Resolution lines (P1-M01 rate limiter
+  L235 vs R2 L236; P4-M01 MON L1252 vs R4 L1250; P4-M02 KS L1602 vs R4 L1600); P2-S044 follows R2's L264-267 without
+  an E4 marker or Resolution line. Observation: P3-M03 path broken across EV-P3 L1750-1751 (check text).
 
 ## C. The correction ledger
 STATUS: IN PROGRESS

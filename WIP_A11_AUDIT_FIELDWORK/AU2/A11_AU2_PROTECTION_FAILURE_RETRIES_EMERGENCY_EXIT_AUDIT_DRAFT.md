@@ -294,7 +294,107 @@ Items for which AU2 is an added side (manifest "also: AU2"; not slice lines):
 | H P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; P7-S129: no AU2 record (AU5); P7-S130: RQ-27; P7-S132 SQ2: RQ-29 and RQ-06 (shutdown part); section 10 |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues after the last record below
+
+##### RQ-01 — The TGT retry skips under SOFT_KILL as well as HARD_KILL (ISSUE)
+- Area and flow: A11, TGT retry (STUDY 4.1), the kill-switch guard of TGTRetryManager._run_once_locked (E-075); A13's
+  KillSwitch.is_active (contract only).
+- Issue category: intended against actual; consistency across components (examined: intended against actual; logic;
+  flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "Skips while the kill switch is active (a flatten is in progress, not a target)" (TRM
+  L29-30, AU2-IS-002); "Guard: never place TGTs while a kill/flatten is in progress." (TRM L272, AU2-IS-062);
+  is_active: "intent="exit"   -> True only for HARD_KILL (soft_kill allows exits)" (KS L514-515, AU2-IS-008); the
+  19-Jun design entry says "skip while the kill switch is active" without a qualifier (docs/SYSTEM_MAP.md L1860-1880,
+  AU2-IS-043). All HISTORICAL.
+- Actual code path: TRM L273-278 calls `self._kill_switch.is_active()` with no argument; the default intent is "entry"
+  (KS L510), which returns True for SOFT_KILL or HARD_KILL (KS L519-520); the cycle returns an empty list before the
+  candidate read (TRM L276) and counts as clean (TRM L134-136, L142-162). The kill switch is wired (main.py L3147).
+- Actual behaviour and effective value: FACT: under SOFT_KILL no TGT retry is attempted; flags, counts and timestamps
+  do not move (no bump), so retries resume when the state leaves SOFT_KILL; a TGT owed while SOFT_KILL lasts to the close
+  is never placed and the position exits by its SL or the EOD square-off. Whether SOFT_KILL was ever active while a TGT
+  was owed is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S011 to P2-S013, P2-S208 point 1. The reason TRM gives for the guard is a flatten in
+  progress; only HARD_KILL dispatches a flatten (KS L700-705); a TGT is an exit order, which KS documents SOFT_KILL as
+  allowing. The code passes the entry intent and so applies the guard more widely than TRM's own reason and KS's
+  contract state. SYSTEM_MAP's unqualified "active" can be read either way (INTERPRETATION).
+- Result and classification: ISSUE. FACT; HISTORICAL; INTERPRETATION (the reading of "active"). KNOWN DEFECT considered:
+  (a) holds (the guard); (b) holds (the default argument selects SOFT_KILL for certain); (c) holds (SOFT_KILL is a
+  documented kill state, KS L510-517); (d) fails (SYSTEM_MAP L1860-1880's unqualified wording does not contradict the
+  outcome). Not given.
+- Severity or impact: not minor: a protective exit order (the TGT) is not placed while SOFT_KILL lasts. Not latent: the
+  committed wiring passes the kill switch and SOFT_KILL is a normal state of A13's switch.
+- Owner: A11 (TRM's call); A13 (is_active's contract, unchanged).
+- Cross-reference: A-036; L1-097 (added side, disposition in AU1); RQ-13 (the other exit paths make no kill-switch call);
+  RQ-36 (the read's fail-open).
+- Depends on: none.
+- Rama: Rama's intent would be needed on whether the TGT retry should run during a soft kill (section 8, D-01).
+
+##### RQ-02 — The TGT retry's market window: module constants, no calendar test (ISSUE (latent))
+- Area and flow: A11, TGT retry (STUDY 4.1), the market-hours guard of _run_once_locked (E-075); A01's MW and holiday
+  guard (call sites only).
+- Issue category: consistency across components; intended against actual (examined: intended against actual; logic;
+  flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "only place during market hours (a resting TGT pre-open/overnight is pointless and may
+  be rejected)" (TRM L280-281, AU2-IS-062) and "outside market hours (a resting TGT pre-open is pointless)" (TRM L29-30,
+  AU2-IS-002); MW presents itself as the "Stateless authority for NSE market time windows (entry, market hours, EOD
+  square-off, holiday/next trading day)" (MW L3-4, AU2-IS-039); A01 C11 records the repeated rules as an ISSUE (AGREED in
+  part; A01-09 OPEN). HISTORICAL.
+- Actual code path: TRM L282-290: `is_within_market_hours(now.time(), DEFAULT_MARKET_OPEN, DEFAULT_MARKET_CLOSE)`, the
+  module constants 09:15 and 15:30 (MW L25-26) and the inclusive test `open_t <= now_t <= close_t` (MW L263-266); no
+  date, weekend, holiday or special-session test; the `trading_hours` keys are not read (lead: P2-S184 (f)). The shared
+  MarketWindows.is_market_open tests holidays and weekends (is_trading_holiday, MW L93-106), uses special-session times
+  (MW L75-89) and a half-open interval (MW L132-141). main.py does not start on a non-trading day (main.py L2098-2102).
+- Actual behaviour and effective value: FACT: on a regular trading day the retry runs 09:15:00 to 15:30:00. On a
+  non-trading day the process normally is not running (main.py L2102); a process that runs into one, or a calendar day
+  with special-session or shortened times, gets TRM's fixed window: attempts while the market is closed are refused by
+  the broker (INTERPRETATION) and each counts toward the five-attempt give-up (TRM L355-371), so a TGT can be given up
+  before the next session, and a session outside 09:15 to 15:30 gets no retry. Production calendars and run spans are
+  UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S014 to P2-S019, P2-S208 point 2. The code demonstrates a second, narrower rule beside
+  the shared authority, the consistency weakness A01 C11 names, with a consequence on TRM's give-up counter.
+- Result and classification: ISSUE (latent), the A11 side of A01 C11. FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT
+  considered: (a) fails for the calendar case (TRM has no mechanism for holidays, weekends or special sessions); not
+  given.
+- Severity or impact: latent: the case needs the process to run on a non-trading day or a special-session calendar entry,
+  neither of which the committed start-up (main.py L2098-2102) produces by itself. Not minor: TGT placement and the
+  give-up count change in that case.
+- Owner: A11 (TRM's constants, as A01 C11's owner text assigns "A11 (TGT retry)"); A01 (MW, holiday guard).
+- Cross-reference: A-037; L1-001; L1-006 (RQ-42); P2-S206 (b) (U-02).
+- Depends on: none.
+- Rama: Rama's intent would be needed only on which calendar the TGT retry should follow (A01-09's history is OPEN;
+  section 8, D-02).
+
+##### RQ-03 — A failed candidate read is a clean cycle and never reaches the crash-loop alert (ISSUE)
+- Area and flow: A11, TGT retry (STUDY 4.1): _run_once_locked (E-075), _loop (E-066), _record_cycle_success (E-067),
+  health_snapshot (E-071).
+- Issue category: failure handling; intended against actual (examined: intended against actual; flow and state; failure
+  handling; consistency across components; weakness).
+- Intended behaviour and source: "a *persistent* cycle exception ... used to spin silently — 840 ERRORs/day, ZERO alerts
+  ... Now N consecutive failures fire ONE throttled CRITICAL so a dead safety daemon surfaces in minutes, not days" (TRM
+  L84-89, AU2-IS-003); "A clean cycle (incl. a no-op skip — kill-switch / off-hours / not-due)" (TRM L143, AU2-IS-004),
+  which lists the no-op skips counted clean and not a failed read; "``ok`` is False iff the worker thread should be
+  running but is dead or in a sustained crash-loop — so a silently-dead safety daemon turns /health 503" (TRM L217-220,
+  AU2-IS-005); the 24-Jun post-mortem (docs/SYSTEM_MAP.md L1408-1414, AU2-IS-045). HISTORICAL.
+- Actual code path: TRM L292-299: get_tgt_retry_candidates() inside a try; any exception gives ERROR
+  "tgt_retry_manager.candidate_query_failed" and `return outcomes` (an empty list). run_once returns normally, so _loop
+  calls _record_cycle_success (TRM L134-136), which resets `_consecutive_failures` to 0 and stamps
+  `_last_clean_cycle_at` (TRM L159-161); health_snapshot reports "running", ok True (TRM L227-233). The read itself
+  catches nothing (SS L1687-1699 through fetch_all).
+- Actual behaviour and effective value: FACT: a persistent read failure gives one ERROR line per cycle (every 30 s at the
+  committed `poll_interval_sec`, SYS L488) and never the CRITICAL crash-loop alert (TRM L194-214) or a /health 503; no
+  TGT is retried while every liveness signal reports healthy. Whether a read ever failed is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S022, P2-S046, P2-S208 point 3. The 24-Jun fix added the detector for exactly this
+  class (a persistent cycle error spinning silently); the read's own handler keeps such an error from reaching it.
+- Result and classification: ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) holds (the crash-loop detector is the
+  mechanism for a persistent cycle failure); (b) holds (the handler at TRM L294-299 returns normally, so the detector
+  cannot count the failure); (c) not established (the case needs a persistent database read failure, whose occurrence
+  under the documented set-up is not established); (d) holds (no source says a failed read is a clean cycle). Not given.
+- Severity or impact: not minor: it hides a dead safety daemon from the operator alert and the /health check, the
+  detection the post-mortem added.
+- Owner: A11 (TRM); A03 (the read, contract only).
+- Cross-reference: A-038; RQ-35 (the crash-loop path, MATCH); P2-S206 (k).
+- Depends on: none.
+- Rama: not needed for the classification (the sources agree).
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

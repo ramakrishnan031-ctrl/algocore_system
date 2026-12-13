@@ -1628,7 +1628,7 @@ E.4 Coverage matrices.
 E.5 Counts: CONFIRMED 9 + 38 + 97 + 1 (matrix B) + 1 (matrix A structure) = 146; CORRECTED 2 (AC-07, AC-08); MISSED 0.
 
 ## F. Prior-topic handoffs
-STATUS: DONE (13-Dec-2026 12:53 IST)
+STATUS: DONE (13-Dec-2026 12:50 IST)
 
 Method: tools/f_ho.py parses ledger Revision 3 (table L1 from L93, L2 from L801, L4 from L961, section 7 from L1141)
 and EV-HO (sections 2 to 6), and compares, for every entry, the header (ID, original topic and ID, title or record
@@ -1663,8 +1663,8 @@ F.3 A11 side and disposition:
   L1-029 (L585), and P3-S033 (BC-01) under L1-091 (L1412). Conventions (g) name only check and E4 corrections, so
   the lists follow the stated rule; Claude may wish to have additions and binding corrections named as well.
 - Whether the cited statements hold the A11 side rests on the parts' entries and the checks' section C rows, which
-  EV-HO copies cell for cell (P1, P2, P5, P6, P7) or quotes (P3, P4, conventions (h)); the copies were compared as part
-  of F.2's line test where they repeat ledger text, and the check rows were not re-derived.
+  EV-HO copies cell for cell (P1, P2, P5, P6, P7) or quotes (P3, P4, conventions (h)). tools/f_rows.py: all 117 copied
+  check rows hold every cell of the check line they cite (0 differences); the P3 and P4 prose quotes were not tested.
 Verdict: CONFIRMED.
 
 F.4 Counts: CONFIRMED 3 (F.1, F.2, F.3); CORRECTED 0; MISSED 0.

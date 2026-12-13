@@ -153,7 +153,7 @@ A09 AUDIT L3395, A10 AUDIT L1796, L2100, A01 AUDIT L834 (Owner lines identical t
 ### B.4 Slice F (18 lines)
 | Manifest ID | STUDY or item ID | Verdict | Note |
 |---|---|---|---|
-| F | FH-11 | CONFIRMED | TgtOnlyResult LIM L112-128 (RQ-35, RQ-46, RQ-06); ExitLegsResult LIM L73-107 (RQ-11). |
+| F | FH-11 | CONFIRMED | TgtOnlyResult LIM L112-128 (RQ-35, RQ-46, RQ-06); ExitLegsResult LIM L73-109 (RQ-11). |
 | F | FH-12 | CONFIRMED | `_circuit_limits` LIM L252-268 at its P2 caller L557; RQ-05. |
 | F | FH-14 | CONFIRMED | OP L3763-3769; RQ-42. |
 | F | FH-17 | CONFIRMED | Calls OP L2753 (RQ-28), L2776 (RQ-46), L3698 (RQ-11, RQ-23), L3856 (RQ-15, RQ-23); body L4576-4635 (RQ-23). |
@@ -195,10 +195,101 @@ A09 AUDIT L3395, A10 AUDIT L1796, L2100, A01 AUDIT L834 (Owner lines identical t
 - E-063 to E-077: each of the 15 TRM functions has an outcome; every record cited for it covers it (open point 11, section G).
 - FH rows of the slice: 18 rows; outcomes right except FH-25 (numeric branch: proposed RQ-51), FH-29 (failure path:
   proposed RQ-50) and FH-36 (citing records). FH-36 is "cited only (D-49, D-52 D1)" with its citing records; FH-37 is
-  cited as a pointer in RQ-27 (P7's), FH-38 is not met by P2's code (no AU2 citation needed).
+  cited as a pointer in RQ-27 (P7's), FH-38 (entry-path branches touching the SL and TGT legs, STUDY L22) is P1-side and not met by P2's code (no AU2 citation needed).
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS
+STATUS: DONE (2 proposed records, proposed RQ-50 and proposed RQ-51; 1 missed item not proposed as a record)
+
+Completeness method: every function and branch of P2's code (TRM L1-394; OP L2660-2823, L3330-4064, L4153-4178,
+L4576-4635; LIM L527-622; FEE L213-236; PH L1-69; PM L100-153) was read against the records; the 214 EV-P2 statements
+were checked for a covering record (script AU2_CHECK/tools/uncited_statements.py: 45 statements are cited outside the
+record sections only; their subjects were read one by one). Two subjects have no record.
+
+##### proposed RQ-50 — After an accepted emergency order, a failure in the persist, registration or track step logs ERROR only and leaves the closing order partly or wholly unrecorded while the trade is EXITING (ISSUE)
+- Area and flow: A11, emergency exit (STUDY 4.5, 4.9): OP._emergency_market_exit (FH-29) at its persist, fill-map and
+  track step (OP L3962-3999), after place_order returned (OP L3926-3947) and after the EXITING write (OP L3960); the
+  exit-fill handler (the exit-fill part's, pointer); A12's stuck-EXITING check (pointer).
+- Issue category: failure handling; weakness (untracked order); consistency across components (examined: intended
+  against actual; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: the method's docstring: "Does NOT handle capital release — that happens when the exit
+  fills via the normal _handle_exit_fill path." (OP L3866-3867, AU2C-IS-009); the alert contract of the same method,
+  that a missed notice "CAN cost Rama's only notice that an SL died and a market order replaced it" (OP L4001-4009,
+  AU2-IS-025); P2's two sibling "placed but not persisted" branches log CRITICAL and act: the TGT-only chain cancels
+  (OP L2770-2779) and the exit retry cancels and fires the hard kill (OP L3692-3703, AU2-IS-069); the TGT retry's
+  track-failure comment: "a track failure means a fill may not auto-update the DB, but the reconciler is the backstop"
+  (OP L2809-2811, AU2-IS-068); the stuck-EXITING reader: EXITING "is meant to be transient (EXITING ->
+  CLOSED/CLOSED_MANUAL); a process death mid-exit leaves it stuck with locked capital + orphan SL/TGT (the 19-Jun
+  incident)" (core/state_store.py L1474-1476, AU2C-IS-010). HISTORICAL.
+- Actual code path: OP L3962-3999, one try: product from `self._product_resolver.resolve(fill_entry.intent)` or "MIS"
+  (L3964); `self._om.insert_order(... leg="EOD" ...)` in its own store transaction (L3965-3975; OM L289-337); the
+  `_FillEntry` under `_fill_map_lock` (L3976-3985); `self._order_monitor.track(...)` (L3986-3995); any exception gives
+  `self._log.error("order_placer.emergency_market_exit_track_failed: %s", exc)` (L3996-3999); the alert follows
+  (L4010-4022) and the method returns True (L4024); every caller then fires the hard kill (OP L2944, L3626, L3647).
+- Actual behaviour and effective value: FACT: the three steps are not atomic with each other (P2-S154); a raise in the
+  resolver or the insert leaves no orders row, no fill-map entry and no track; a raise in track leaves the row and the
+  fill-map entry with no monitor watch; the log is ERROR, where the sibling branches log CRITICAL. INTERPRETATION: with
+  no fill-map entry or no track, a fill of the closing order does not reach `_handle_exit_fill` through OP, so the trade
+  is not closed and its capital not released by A11 code as the docstring states; the trade is already EXITING (L3960),
+  which the hard kill's trade pass (KS L93) and the TGT retry's candidate read (SS L1694-1696) do not select; A12's
+  stuck-EXITING check (ORC L1500-1523; `stuck_exiting_timeout_minutes` 30, SYS L474, CL L1035) then finalises a flat
+  trade as CLOSED_MANUAL with capital release (pointer, A12). Committed values: FACT about the files. Occurrence
+  UNKNOWN / NOT ESTABLISHED; HISTORICAL runtime text: "the FIX-148/181 emergency path has 0 executions ever (audit
+  P5.2)" (OP L3869-3871).
+- Evidence and reasoning: lead P2-S154, P2-S158, P2-S176, P2-S193 (d); the lines above. The docstring routes capital
+  release through the normal exit-fill path, which this branch can leave unreachable, and the branch's handling is
+  weaker (ERROR, no other action) than every other "placed but not persisted" branch in P2's code.
+- Result and classification: ISSUE (failure handling; weakness, the basis named: an accepted closing order that can be
+  left unrecorded with only an ERROR log while the trade is EXITING). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT
+  considered: (a) holds (the persist-and-track step is the mechanism through which the docstring's normal exit-fill
+  path sees the fill); (b) fails (a failure needs a raise from the store, the resolver or the monitor, which is not
+  certain by language semantics; at the committed product_map `resolve()` returns a code for the intents that reach
+  here, RQ-28); not given.
+- Severity or impact: not minor: the trade's close, stored status and capital release wait for A12's stuck-EXITING
+  check (30 minutes at the committed value) and are then classified CLOSED_MANUAL, and the operator's only local signal
+  is an ERROR log (recovery; audit trail; awareness). The case needs a raise from the store, the resolver or the order
+  monitor after an accepted emergency order.
+- Owner: A11 (the emergency exit, in A10's file); A12 (stuck-EXITING recovery and CHECK1, pointer); the A11 exit-fill
+  part (`_handle_exit_fill`, pointer); A14 (alert delivery, contract).
+- Cross-reference: FH-29; P2-S154; RQ-14; RQ-21; RQ-22; RQ-46; RQ-47; RQ-48.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### proposed RQ-51 — The FIX-061 classifier's "error code 16418" test reads kite_status_code, which A04 records as the HTTP status; only the message-text test is shown to work (UNKNOWN / NOT ESTABLISHED, with a MATCH part)
+- Area and flow: A11, exit retry entry (STUDY 4.3; FH-25): OP._is_ltp_validation_error at its two callers, the first
+  placement (OP L2911, P1's call site, pointer) and the exit retry (OP L3590); A04's translation of the broker
+  exception (contract only).
+- Issue category: failure handling; consistency across components (examined: intended against actual; logic and
+  calculation; failure handling; consistency across components).
+- Intended behaviour and source: "Returns True if exception is error code 16418 or message contains "Trigger price" or
+  "LTP cannot be validated"." (OP L3334-3335, AU2C-IS-011); FIX-061's purpose for the queue: "Called when SL/SL-M
+  placement fails with LTP validation error." (OP L3373, AU2-IS-071). HISTORICAL.
+- Actual code path: OP L3345-3348 compare `exc.context.get("kite_status_code")` with 16418 for a BrokerError or
+  OrderRejectedError; OP L3350-3357 test the lower-cased message and `rejection_reason` for "trigger price" and "ltp
+  cannot be validated"; the adapter fills `kite_status_code=getattr(exc, "code", None)` and `rejection_reason=str(exc)`
+  (ZA L313-318; contract only).
+- Actual behaviour and effective value: FACT as recorded by A04 (unchanged): `kite_status_code` is the exception's
+  `code`, which the adapter's comments call the HTTP status, so "the 16418 test rests on its message keywords alone"
+  if `code` holds the HTTP status; what the pinned SDK stores is UNKNOWN / NOT ESTABLISHED (A04 OA-04, A04 AUDIT
+  L2115-2127; A04 OA-27). FACT: the message tests run on every BrokerError and OrderRejectedError and match the two
+  phrases of the docstring (the MATCH part). INTERPRETATION: a broker LTP-validation reject whose text carries neither
+  phrase is routed to the emergency exit and the hard kill (OP L2921-2944, L3629-3648) rather than to the exit retry,
+  if the numeric half cannot match (P2-S082). What the broker sends is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S079 to P2-S082; A04 OA-04 (pointer); the lines above. The same field and the same
+  question decided A10 AS-13 (the 16388 retry) as UNKNOWN with a MATCH part (AFR L1876, unchanged); this record takes
+  the A11 side of the 16418 half, which no AU2 record covers.
+- Result and classification: UNKNOWN / NOT ESTABLISHED, with a MATCH part (the message-text tests). FACT;
+  INTERPRETATION; HISTORICAL. KNOWN DEFECT not considered: what the field holds is not established, so conditions (b)
+  and (c) fail, as in A04 OA-04.
+- Severity or impact: not established; at most the numeric half of the classifier (A04 OA-04's own severity text).
+- Owner: A11 (the classifier, FH-25, in A10's file under D-52 D1); A04 (the value, OA-04 and OA-27, contract).
+- Cross-reference: FH-25; A04 OA-04, OA-27 (pointers, unchanged); A10 AS-13 (analog, unchanged); RQ-07; RQ-38.
+- Depends on: none.
+- Rama: not needed.
+
+### Missed items (not proposed as records)
+| Item | Evidence | Why not a record |
+|---|---|---|
+| The exit retry's verification runs inside its registration try, so a raise from it would be logged as "order_placer.exit_retry_track_failed" | OP L3706-3776 (verification L3763-3769 inside the try; except L3771-3776); `_verify_exits_placed` catches its own read error (OP L4248-4255) | No raise source in the verification body was shown; recorded as a note on RQ-42 (section A) for Claude's information. |
 
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS

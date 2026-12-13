@@ -10,3 +10,4 @@
 13-Dec-2026 12:29 IST assembly checker section B batch EV-P7 items 27-53 read in two halves (P7-S081 to P7-S118, P7-M01, P7-M02; 13 + 14) done
 13-Dec-2026 12:30 IST assembly checker correction to the previous line: the last batch was 16 statements (P7-S081 to P7-S118) plus the two P7 MISSED items compared by script
 13-Dec-2026 12:34 IST assembly checker section B done (1,110-row table)
+13-Dec-2026 12:36 IST assembly checker section C rows C001-C025 read; completeness and mechanical tests run (tools/c_ledger.py) done

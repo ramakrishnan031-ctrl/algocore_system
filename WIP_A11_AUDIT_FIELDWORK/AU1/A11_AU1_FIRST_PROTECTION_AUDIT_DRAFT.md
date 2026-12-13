@@ -627,6 +627,109 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Depends on:** none.
 - **Rama:** not needed.
 
+##### FP-10 — Configuration texts on P1's routes that the code does not apply: `smart_tgt.enabled` stated as a gate on the registration; the "Mirrors order_reconciler" comment on `_TERMINAL_ORDER_STATUSES`; the frozen R:R column "Read at fill by _place_*_exits" (ISSUE: latent part (i), minor parts (ii) and (iii))
+
+- **Area and flow:** (i) `smart_tgt.enabled` (config/system_config.yaml L642; core/config_loader.py L1687) → main.py
+  L2973-2988 (manager built, the key not read) and L3071-3072 (manager and whole config passed) → OP registration gate
+  L2204-2208 (protocol, manager, config; not the key); the key's readers: OP L1746-1750 (ORDER PLACED text) and
+  ops_dashboard/backend/services/capacity.py L127, L304 (display; A15's). (ii) OP L432-437 against
+  orders/order_reconciler.py L107-110 and core/schema.sql L336-346. (iii) core/schema.sql L227-232 against OP
+  L2877-2878 and L3171-3172 (the first placement reads `fill_entry.tgt_risk_reward`; FH-36 call, cited only) and OP
+  L1014 (the column written at creation); the column's reader is the TGT retry, OP L2720-2721 (P2's).
+- **Issue category:** Intended against actual (configuration and comment texts against code); Consistency across
+  components. Examined also: flow and state, weakness.
+- **Intended behaviour and source:** AU1-IS-020 (config/system_config.yaml L642: "master switch; if false, OrderPlacer
+  skips SmartTgt wiring"; core/config_loader.py L1687: "master switch; if False, OrderPlacer skips register_trade");
+  AU1-IS-021 (OP L433-434: "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES"); AU1-IS-022 (core/schema.sql
+  L227-231: "Read at fill by _place_*_exits; NULL on recovered / pre-v35 trades -> fill falls back to
+  order_placer._rr_ratio (2.0) + a WARNING"). HISTORICAL.
+- **Actual code path:** as in the area; `git grep` of `smart_tgt\.enabled`, `smart_tgt_config.enabled`,
+  `SmartTgtConfig` over `*.py` (exclusions on): no gate reads the key.
+- **Actual behaviour and effective value:** (i) FACT: committed value `true` (FACT about the file); with `false` the
+  manager would still be built and passed, and the registration of a CO entry would still run, while the alert would
+  print "disabled"; on the committed wiring the registration is not reached at all (FP-18). Production value: UNKNOWN /
+  NOT ESTABLISHED. (ii) FACT: OP's set adds REJECTED; the reconciler's has four members; the orders table's CHECK
+  admits no 'REJECTED' (core/schema.sql L343-346, comment L336-338: the monitor maps REJECTED to FAILED), so the extra
+  member matches no stored row and changes no result of P1's `_live` (OP L4257-4262). (iii) FACT: the first placement
+  reads the in-memory ratio frozen at placement, the same value the column received at creation (OP L1014); after a
+  restart no first placement runs for an entry (FP-16), so the two reads cannot differ on P1's routes.
+- **Evidence and reasoning:** P1-S114, P1-S118, P1-S123, P1-S124, P1-M03 (lead: P1-S124).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: (i) the configuration texts state a
+  gate that no code applies (intended against actual; the alert and the registration disagree on what the key means);
+  (ii) and (iii) comments that do not describe the code. KNOWN DEFECT: not considered: (a) fails (no mechanism: the
+  stated gate is not coded; (ii) and (iii) are wording).
+- **Severity or impact:** (i) latent (needs the switch set to `false` and a CO_PLUS_TGT wiring). (ii) and (iii) minor:
+  no protective order, exit, close, stored status or capital figure changes at the committed values, and no other
+  operational impact (text only).
+- **Owner:** A11 (the read site at OP L2204-2208, FH-05 call side; the comment texts in OP); A02 (the key's definition
+  and comment: A11's read only); A03 (the schema comment: A11's own read only); A15 (the dashboard display, cited).
+- **Cross-reference:** P1-S159 (j); FP-18; FP-35; FP-38; FP-13 (the alert line); A10 AX-04 (R-52) and A10 AS-11
+  part (iii) (the `enabled` half, unchanged).
+- **Depends on:** none.
+- **Rama:** not needed for the record.
+
+##### FP-11 — Docstring and class texts against code: CO's "tgt_order_type"; ExitLegsResult's "both legs are present" (not enforced); `_persist_sl_only_protected`'s "Does NOT ... HARD_KILL" beside its two hard kills; `_cancel_broker_orders`' "Never raises" (accurate for the body) (ISSUE, minor, with a MATCH part)
+
+- **Area and flow:** CO.place_exits docstring (CO L186-188) against ExitLegsResult (LIM L73-109) and CO's result (CO
+  L246-255); ExitLegsResult docstring (LIM L78) against its defaults (LIM L94-97) and CO's result; OP L2558-2565
+  against OP L2579-2582 and L2611; OP L4581-4588 against the body (OP L4590-4635) and the call at OP L3267.
+- **Issue category:** Intended against actual (texts against code). Examined also: consistency across components.
+- **Intended behaviour and source:** AU1-IS-023 (CO L187: "ExitLegsResult with tgt_broker_order_id,
+  tgt_order_type="LIMIT""); AU1-IS-003 (LIM L78: "On full success both legs are present and ``tgt_placed`` is True");
+  AU1-IS-011 (OP L2560: "Does NOT emergency-exit or HARD_KILL"); AU1-IS-019 (OP L4587: "Never raises").
+  HISTORICAL.
+- **Actual code path:** CO L246-255; LIM L88-109; OP L2578-2583, L2601-2612; OP L4576-4635.
+- **Actual behaviour and effective value:** FACT: ExitLegsResult has no `tgt_order_type` field; CO returns a result
+  with empty SL fields and the default `tgt_placed=True`; the dataclass enforces neither leg's presence on
+  `tgt_placed=True`. FACT: the SL-only helper fires the hard kill on resolver None and on a persist failure. FACT
+  (MATCH part): `_cancel_broker_orders`' body cannot raise (adapter missing: CRITICAL and return; each cancel in its
+  own `try`); the TypeError of FP-09 arises at the call, before the body.
+- **Evidence and reasoning:** P1-S055, P1-S067, P1-S082, P1-S086, P1-S103 (lead: P1-S159 (k)).
+- **Result and classification:** ISSUE, with a MATCH part (the "Never raises" text, accurate for the method body).
+  FACT; HISTORICAL. KNOWN DEFECT: not considered: (a) fails (no mechanism; wording).
+- **Severity or impact:** minor: no protective order, exit, close, stored status or capital figure changes, and no
+  operator-facing text is involved (code documentation only).
+- **Owner:** A11 (the exit-side texts; files A10's).
+- **Cross-reference:** P1-S159 (k); FP-09; FP-03; FP-37.
+- **Depends on:** none.
+- **Rama:** not needed.
+
+##### FP-12 — The TGT-retry flag: written through OrderManager's private store, its row count unread and "flagged" logged regardless; a trade whose status stayed outside OPEN/PARTIAL after a record failure is flagged but never selected by the retry query (ISSUE)
+
+- **Area and flow:** OP `_persist_sl_only_protected` after a successful insert: `self._om._store.mark_needs_tgt_retry(
+  trade_id)` (OP L2619-2620) → core/state_store.py L1639-1656 (`UPDATE trades SET needs_tgt_retry = 1, ...` with no
+  status predicate; returns `cur.rowcount > 0`) → INFO "order_placer.tgt_retry_flagged" (OP L2621-2624) whatever the
+  return; WARNING on an exception (OP L2625-2629) → scheduler query core/state_store.py L1687-1699 (`needs_tgt_retry =
+  1 AND status IN ('OPEN', 'PARTIAL')`; TGTRetryManager is P2's). Earlier on the same route: `record_entry_fill` (OM
+  L393-432, sets status OPEN) failed and was logged and swallowed (OP L2138-2150; L1864-1876; L2052-2066).
+- **Issue category:** Flow and state (a flag whose effect is not checked); Failure handling; Weakness. Examined also:
+  consistency across components (writing through a private attribute of OrderManager).
+- **Intended behaviour and source:** AU1-IS-013 (OP L2614-2618: "Flag it for TGTRetryManager to re-attempt the TGT on a
+  backoff schedule WITHOUT touching the live SL. Best-effort — a flag failure must not break the SL-protected path (the
+  SL still protects; worst case the TGT is simply never retried)"); AU1-IS-049 (core/state_store.py L1640-1643:
+  "Returns True if a row was updated"); AU1-IS-038 (OP L2094-2096, the continuation after a record failure, A10 AL-15).
+  HISTORICAL.
+- **Actual code path:** OP L2613-2629; core/state_store.py L1639-1656, L1687-1699; OM L393-432.
+- **Actual behaviour and effective value:** FACT: the INFO line and the verdict's "TGT retry queued" (FP-03) follow a
+  call whose boolean is discarded; a zero-row update is reported as flagged. FACT: when `record_entry_fill` failed, the
+  trade's status is not OPEN, and the flagged row is not selected by the scheduling query. INTERPRETATION: the comment
+  accepts "never retried" as the worst case of a flag failure, which it logs at WARNING; the same outcome after a
+  record failure is silent. The write bypasses OrderManager's API (FACT); no intent source found states a rule against
+  that (A10 AS-09's over-read source is not used here).
+- **Evidence and reasoning:** P1-S015, P1-S089, P1-S147 (lead: P1-S089).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a weakness the code demonstrates: the
+  flag's effect is neither checked nor guaranteed, yet the route reports it as done (log and verdict). KNOWN DEFECT
+  considered: (a) holds (flag and scheduler); (b) holds for the record-failure case (the query's predicate excludes the
+  row, certain); (c) not established (whether a record failure precedes an SL-only placement under the documented set-up
+  is not established); (d) fails (the comment accepts "never retried" as a worst case). Not given.
+- **Severity or impact:** not minor (recovery: a target owed by the retry path is never retried, silently); the stop
+  still protects.
+- **Owner:** A11 (the write on P1's route; file A10's); P2 / AU2 (the retry manager); A03 (the columns and the query:
+  A11's own predicate use only); A10 (the record failure's continuation, AL-15 unchanged).
+- **Cross-reference:** P1-S159 (l); FP-03; FP-36; A10 AL-15 (L1-097).
+- **Depends on:** none.
+- **Rama:** not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

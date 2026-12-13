@@ -527,6 +527,106 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Depends on:** none.
 - **Rama:** intent on which treatment was meant for a tracking failure would be needed (section 8, Q-03).
 
+##### FP-07 — The hard-kill helper: a fixed "LIMIT_TRIPLE ... `_place_limit_triple_exits`" reason and source on every call, the four CO calls and the SL-only helper's two included; its docstring says "callers now run _emergency_market_exit BEFORE this", which holds for one of P1's ten calls (ISSUE)
+
+- **Area and flow:** `_fire_hard_kill_for_unprotected_position` (OP L3780-3815): kill switch None → CRITICAL tagged
+  `LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED` (OP L3795-3801); else `hard_kill(reason="LIMIT_TRIPLE exits failed
+  after ENTRY filled: <type>: <exc>", triggered_by="order_placer._place_limit_triple_exits")` (OP L3802-3809). P1's
+  ten calls: OP L2579, L2611 (SL-only helper), L2944, L2988, L3042, L3101 (LIMIT_TRIPLE), L3219, L3229, L3268, L3305
+  (CO). An emergency exit precedes only L2944 (OP L2940-2943).
+- **Issue category:** Intended against actual (docstring against callers); Flow and state (the kill's recorded reason
+  and source); Consistency across components. Examined also: failure handling.
+- **Intended behaviour and source:** AU1-IS-008 (OP L3788-3793: "RATIONALE (updated 2026-07-22, behaviour unchanged):
+  callers now run _emergency_market_exit BEFORE this, so at kill time the position is normally already flat — the kill
+  is retained (Decision 7) as an anomaly circuit-breaker"); AU1-IS-007 (OP-NS5 update, OP L146-160: "_place_limit_
+  triple_exits now runs _emergency_market_exit ... BEFORE _fire_hard_kill_for_unprotected_position"); AU1-IS-009
+  (forensics document L140: "a repair exists (emergency flatten before every kill)"). HISTORICAL.
+- **Actual code path:** OP L3780-3815 and the ten calls above; `git grep` of `_fire_hard_kill_for_unprotected_position`
+  and `_emergency_market_exit(` over OP (exclusions on): emergency exits at OP L2940, L3622, L3643 only.
+- **Actual behaviour and effective value:** FACT: every call records the same reason prefix and the same
+  `triggered_by`, whether it comes from the CO method (four calls) or the SL-only helper (two calls) or from a
+  persist, resolver or tracking failure rather than a placement raise. FACT: nine of P1's ten calls run no emergency exit
+  first; on those routes the position is open at kill time (on the CO routes its bracket stop is working; on the
+  resolver-None and tracking-failure routes the accepted legs are working). INTERPRETATION: the docstring's "normally
+  already flat" describes one route (OP L2940-2944); the kill's record names a method and a protocol that did not
+  fire it on six of the ten calls; what the kill then does (its own flatten) is A13's.
+- **Evidence and reasoning:** P1-S058, P1-S137 (lead: P1-S137). Code lines above.
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: intended against actual (the
+  docstring and the forensics text state an emergency exit before every kill; nine of ten P1 calls have none), and a
+  fixed label that misattributes the kill (flow and state of the audit trail). KNOWN DEFECT: not considered: (a) fails
+  (no mechanism: neither an emergency-exit step nor a per-caller label is coded at those calls).
+- **Severity or impact:** not minor: the kill's recorded reason and source (audit trail) are wrong for six calls, and
+  the stated rationale (position already flat) is false for nine; no protective order changes because of the label.
+- **Owner:** A11 (the helper and its calls; files A10's); A13 (the kill switch: call and consequence).
+- **Cross-reference:** P1-S159 (f); FP-03, FP-05, FP-06, FP-09, FP-19 (the calls); P2's calls L3626, L3647, L3702
+  (AU2's).
+- **Depends on:** none.
+- **Rama:** not needed for the classification; whether a kill without a prior emergency exit was meant on persist,
+  resolver and tracking failures is covered by section 8, Q-03.
+
+##### FP-08 — `_circuit_limits` fails open with a DEBUG record only (or none), so the placeability gate is off for that placement without an operator-visible record (ISSUE with a MATCH part)
+
+- **Area and flow:** LIM `_circuit_limits` (LIM L252-268) at its P1 caller LIM L319: `get_quote([symbol])`; on any
+  exception DEBUG "limit_triple.circuit_limits_fetch_failed" and `(None, None)` (LIM L263-268); a quote missing or
+  `None` returns `(None, None)` with no log (LIM L256-262, L268); the caller tests `if upper_c or lower_c:` (LIM L323), so
+  with no band data neither leg is clamped and neither is tested for the wrong side of the fill (LIM L324-367 skipped).
+- **Issue category:** Weakness (a protective check disabled without a visible record); Failure handling. Examined
+  also: intended against actual (the fail-open itself), flow and state.
+- **Intended behaviour and source:** AU1-IS-017 (LIM L253-254: "best-effort (upper, lower) circuit limits from a quote.
+  Returns (None, None) if unavailable so the caller places prices as-is"; LIM L317-318: "Best-effort on the band fetch:
+  no circuit data -> place as-is (gate fails open) and Bug C still handles any broker-side TGT rejection"); AU1-IS-033
+  (LIM L304-316: the gate is the NOCIL fix; an SL unplaceable "-> the position cannot be stopped -> raise
+  SLUnplaceableError"). The level of the failure record: not established. HISTORICAL.
+- **Actual code path:** LIM L252-268, L319-367.
+- **Actual behaviour and effective value:** FACT: the fail-open is coded as stated (MATCH part). FACT: a quote failure
+  is recorded at DEBUG, and a missing quote entry is not recorded; the SL is then placed at `fill_entry.sl_price` with no
+  test that it lies on the protective side of the fill. INTERPRETATION: the NOCIL gate, the only pre-placement test of
+  the stop's side (FP-14), can be off for a placement with nothing at INFO or above showing it; Bug C covers a broker
+  rejection of the target only, not a wrong-side stop that the broker accepts. The effective logger level of the legacy
+  process is UNKNOWN / NOT ESTABLISHED (A01's and A02's).
+- **Evidence and reasoning:** P1-S071, P1-S083 (lead: P1-S083).
+- **Result and classification:** ISSUE, with a MATCH part (the fail-open). FACT; HISTORICAL; INTERPRETATION. Basis:
+  intent on the record level is not established; the weakness the code itself demonstrates is that a protective check
+  stated as such (AU1-IS-033) is disabled without an operator-visible record. KNOWN DEFECT considered: (a) holds; (b)
+  fails (the mechanism works as its docstring states). Not given.
+- **Severity or impact:** not minor (operator awareness of a disabled protective check; the detection of a stop that
+  cannot protect).
+- **Owner:** A11 (FH-12, P1 side; file A10's). A04 (`get_quote`: contract cited); A09 (the clamp formula, FH-36 cited
+  only).
+- **Cross-reference:** P1-S159 (g); FP-14; FP-27; AU2 for the caller LIM L557.
+- **Depends on:** none.
+- **Rama:** not needed.
+
+##### FP-09 — The one-argument cancel at OP L3267 cannot bind: a TypeError replaces the cancel and the hard kill on the CO persist-failure route and leaves the handler (ISSUE, latent; KNOWN DEFECT (provisional) not supported: (c) fails)
+
+- **Area and flow:** OP `_place_co_tgt_exit` persist failure (OP L3254-3269): `self._cancel_broker_orders(
+  broker_ids_to_cancel)` (OP L3267) against the signature `(self, broker_order_ids, reason)` with no default (OP
+  L4576-4580) → TypeError at the call, inside the `except` block, so the hard kill at OP L3268 is not reached → the
+  TypeError leaves `_place_co_tgt_exit`, `_handle_entry_fill` (OP L2164-2171) and `_on_order_filled`, into the bus,
+  which logs it and raises EventDispatchError to the publisher (core/events.py L300-340; A01's and A04's).
+- **Issue category:** Logic (call against signature); Failure handling. Examined also: intended against actual, flow
+  and state (an accepted TGT with no row), consistency across components (the other two P1 calls pass `reason`, OP
+  L2608-2610, L3038-3041).
+- **Intended behaviour and source:** AU1-IS-018 (OP L3154-3155: "Persist/track failures AFTER broker ack: cancel the
+  broker order best-effort, hard_kill, do not re-raise"); AU1-IS-019 (OP L4581-4588: "best-effort cancel each broker
+  order ... Never raises"; OP-BL8d, OP L72-76). HISTORICAL.
+- **Actual code path:** OP L3254-3269, L4576-4580; OP L961 (`order_protocol = self._default_protocol`), L572 and L617
+  (default "LIMIT_TRIPLE"); main.py L3061-3088 (no `default_order_protocol`); FEE L61, L93.
+- **Actual behaviour and effective value:** FACT: if reached, the accepted TGT stays at the broker with no row and no
+  cancel, no hard kill fires, and an exception leaves the event handler. FACT: the route needs a CO_PLUS_TGT entry,
+  which the committed wiring never selects (FP-18).
+- **Evidence and reasoning:** P1-S055, P1-S103, P1-S144 (lead: P1-S055; A10 AS-09 receiving-side question).
+- **Result and classification:** ISSUE. FACT; HISTORICAL. KNOWN DEFECT considered: (a) holds (cancel then kill); (b)
+  holds (a call missing a required positional argument raises TypeError, certain by language semantics); (c) fails
+  (the documented set-up produces no CO_PLUS_TGT entry); (d) holds. Not given: the STUDY's provisional label is not
+  supported.
+- **Severity or impact:** latent (needs a wiring that selects CO_PLUS_TGT). If reached, not minor (an orphaned target,
+  no kill, an exception out of the handler).
+- **Owner:** A11 (the call, FH-07 and FH-17; file A10's). A10 (AS-09: the cancel's lookup and arguments, unchanged).
+- **Cross-reference:** P1-S159 (h), (k); FP-11 ("Never raises"); FP-18; FP-19; FP-34; A10 AS-09 (L1-092).
+- **Depends on:** none.
+- **Rama:** not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

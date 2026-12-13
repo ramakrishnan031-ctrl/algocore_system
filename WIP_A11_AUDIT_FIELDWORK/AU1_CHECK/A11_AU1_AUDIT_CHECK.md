@@ -8,7 +8,7 @@
 - Started: 13-Dec-2026 21:00 IST. Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU1.md, BRIEF_AU1_CHECK.md.
 
 ## Section A — Record verdicts
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 21:30 IST)
 
 Method: every cited file:line of each record opened at 970aabf (legacy clone, static reading only; every `git grep`
 with the D-07 exclusions) and every cited intent source opened; A04/A10/A13 contracts checked only as cited. Line
@@ -68,7 +68,7 @@ writer's section 6 states).
 STATUS: DONE (13-Dec-2026 21:30 IST)
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 21:31 IST)
 
 Checked against the draft's section 2, the records as verified in section A, the code at 970aabf, EV-HO
 (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md L1412-1530), the A10 AUDIT (A10_AUDIT_2026-12-09.md L1185, L1301,
@@ -147,7 +147,7 @@ Section B totals: 54 slice lines; CONFIRMED 43, CORRECTED 11 — A lines 14 / 3 
 STATUS: DONE (13-Dec-2026 21:31 IST)
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 21:32 IST)
 
 ##### proposed FP-40 — A broker timeout at a protective leg is handled as a rejection: at the target call LIM returns the SL-only result ("TGT rejected"; "TGT retry queued") although the target may be working at the broker with no orders row; at the SL call OP runs the "no protection" route (emergency exit, hard kill) although the SL may be working with no row (ISSUE)
 
@@ -270,7 +270,7 @@ the kill-state texts and the full L2129-2135 comment (FP-36, result change).
 STATUS: DONE (13-Dec-2026 21:32 IST)
 
 ## Section D — Intent-source re-search (level 2)
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 21:38 IST)
 
 All legacy searches by `git grep` with the four D-07 exclusions (`':(exclude)config/accounts.csv'
 ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'`) or by `awk`/`sed` on
@@ -318,7 +318,7 @@ Corrections to cited sources (writer's IDs):
 | AU1-IS-043 | Used for FP-05 only; its CO sentence (L79-80) bears on FP-19 | See AU1C-IS-002; SN-02 (G-9). |
 | AU1-IS-047 | FP-05 cites "OP L2980-2983" | L2980-2982 (section 9's entry is right). |
 | AU1-IS-007 | Not used for FP-19 | OP-NS5's update OP L152-157 (kill retained "as an ANOMALY CIRCUIT-BREAKER" on "an exit-placement rejection") supports the CO kill on a target rejection, against AU1C-IS-011; neither names the CO route. |
-STATUS: DONE (13-Dec-2026 21:40 IST)
+STATUS: DONE (13-Dec-2026 21:38 IST)
 
 ## Section E — Inherited and added-side items check
 STATUS: IN PROGRESS

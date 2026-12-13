@@ -219,7 +219,7 @@ record sections only; their subjects were read one by one). Two subjects have no
   track-failure comment: "a track failure means a fill may not auto-update the DB, but the reconciler is the backstop"
   (OP L2809-2811, AU2C-IS-015); the stuck-EXITING reader: EXITING "is meant to be transient (EXITING ->
   CLOSED/CLOSED_MANUAL); a process death mid-exit leaves it stuck with locked capital + orphan SL/TGT (the 19-Jun
-  incident)" (core/state_store.py L1475-1477, AU2-IS-051); and A12's check that resolves such trades: "If the process dies mid-exit (the 19-Jun incident) the trade lingers in EXITING with locked capital ... Resolved here against broker truth: flat at broker -> CHECK1 finalize (CLOSED_MANUAL + release capital + cancel orphan SL/TGT)" (ORC L1506-1512, AU2C-IS-010; A12's file, pointer). HISTORICAL.
+  incident)" (core/state_store.py L1475-1477, AU2-IS-051); and A12's check that resolves such trades: "If the process dies mid-exit (the 19-Jun incident) the trade lingers in EXITING with locked capital ... Resolved here against broker truth: flat at broker -> CHECK1 finalize (CLOSED_MANUAL + release capital + cancel orphan SL/TGT)" (ORC L1506-1512, AU2C-IS-010; A12's file, pointer); and the dated legacy audit that treated that very outcome as a defect when an emergency fill could not close an EXITING trade: "The trade is finalized only by `_check_stuck_exiting` ~30 min later (costs=0.0). For up to half an hour: capital stays locked, the realized loss is invisible to both daily-loss mechanisms" (docs/audit/full_system_audit_04july2026.md L36-40, H-2, 04-Jul-2026), fixed so that "the exit fill is meant to close it" (tests/unit/test_h2_exiting_close_release.py L1-18, stated expectation, never run) (AU2C-IS-019). HISTORICAL.
 - Actual code path: OP L3962-3999, one try: product from `self._product_resolver.resolve(fill_entry.intent)` or "MIS"
   (L3964); `self._om.insert_order(... leg="EOD" ...)` in its own store transaction (L3965-3975; OM L289-337); the
   `_FillEntry` under `_fill_map_lock` (L3976-3985); `self._order_monitor.track(...)` (L3986-3995); any exception gives
@@ -235,7 +235,7 @@ record sections only; their subjects were read one by one). Two subjects have no
   trade as CLOSED_MANUAL with capital release (pointer, A12). Committed values: FACT about the files. Occurrence
   UNKNOWN / NOT ESTABLISHED; HISTORICAL runtime text: "the FIX-148/181 emergency path has 0 executions ever (audit
   P5.2)" (OP L3869-3871).
-- Evidence and reasoning: lead P2-S154, P2-S158, P2-S176, P2-S193 (d); the lines above. The docstring routes capital
+- Evidence and reasoning: lead P2-S154, P2-S158, P2-S176, P2-S193 (d); AU2C-IS-009, AU2C-IS-010, AU2C-IS-015, AU2C-IS-019, AU2-IS-051; the lines above. The docstring routes capital
   release through the normal exit-fill path, which this branch can leave unreachable, and the branch's handling is
   weaker (ERROR, no other action) than every other "placed but not persisted" branch in P2's code.
 - Result and classification: ISSUE (failure handling; weakness, the basis named: an accepted closing order that can be
@@ -245,7 +245,8 @@ record sections only; their subjects were read one by one). Two subjects have no
   certain by language semantics; at the committed product_map `resolve()` returns a code for the intents that reach
   here, RQ-28); not given.
 - Severity or impact: not minor: the trade's close, stored status and capital release wait for A12's stuck-EXITING
-  check (30 minutes at the committed value) and are then classified CLOSED_MANUAL, and the operator's only local signal
+  check (30 minutes at the committed value) and are then classified CLOSED_MANUAL, the outcome H-2 recorded as a defect
+  (costs 0.0; the loss outside the daily-loss measures for that time, A09's, pointer), and the operator's only local signal
   is an ERROR log (recovery; audit trail; awareness). The case needs a raise from the store, the resolver or the order
   monitor after an accepted emergency order.
 - Owner: A11 (the emergency exit, in A10's file); A12 (stuck-EXITING recovery and CHECK1, pointer); the A11 exit-fill

@@ -842,6 +842,135 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Depends on:** none.
 - **Rama:** not needed.
 
+##### FP-16 — After a restart an entry that fills reaches OP and gets no first protection from P1's code: ENTRY rows are re-tracked by the monitor but not rebuilt in the fill map (UNKNOWN / NOT ESTABLISHED)
+
+- **Area and flow:** startup: `order_monitor.rehydrate_from_store(store)` (main.py L3952) re-tracks every non-terminal
+  orders row (broker/order_monitor.py L386-440; core/state_store.py L1057-1075: statuses PENDING, SUBMITTED, OPEN,
+  PARTIAL, TRIGGER_PENDING, no leg predicate; A04's), then `order_placer.rehydrate_fill_map(store)` (main.py L3955)
+  rebuilds only SL, TGT and EOD rows (OP L818-820; FH-37, cited fact). A working ENTRY then fills: OrderFilled →
+  `_on_order_filled` → `self._fill_map.get(...)` is None → return (OP L1776-1780); the partial and status routes return
+  at OP L1813-1815 and L1945-1946.
+- **Issue category:** Flow and state (restart); Failure handling (recovery). Examined also: intended against actual,
+  consistency across components (monitor against fill map).
+- **Intended behaviour and source:** AU1-IS-027 (OP L790-794: "ENTRY legs are intentionally skipped: their
+  reservation_id is gone post-restart ... Re-entering ENTRY into _fill_map would route post-restart fills to
+  _handle_entry_fill, which would call commit_to_used with an unknown reservation_id"); AU1-IS-026 (OP-NS1, OP
+  L116-118: exits "DEFERRED to fill time"); AU1-IS-007 (OP-NS5, OP L144-145: "reconciler is the backstop"). No source
+  found states what protects an entry that fills after a restart. HISTORICAL.
+- **Actual code path:** main.py L3952, L3955; broker/order_monitor.py L386-440; core/state_store.py L1041-1075; OP
+  L773-839, L1767-1786, L1808-1815, L1936-1946.
+- **Actual behaviour and effective value:** FACT: P1's code places no protective order for such a fill; the ENTRY skip
+  is deliberate and its stated reason is the capital path. INTERPRETATION: whether such a position is then protected
+  rests on code outside P1 (the reconciler's adoption, A12's; P7's to establish).
+- **Evidence and reasoning:** P1-S017, P1-S117 (lead: P1-S117; P7).
+- **Result and classification:** UNKNOWN / NOT ESTABLISHED. FACT (P1's side); INTERPRETATION. Basis: intent for this
+  case is not established (the only source states the skip deliberately), and no defect is demonstrated by P1's code
+  alone, since the backstop lies outside AU1.
+- **Severity or impact:** no severity word (UNKNOWN).
+- **Owner:** A11 (the receiving side: no first protection after a restart; AU7 consolidates restart, Q7); A12 (the
+  reconciler, cited); A04 (the monitor's rehydration, fact relied on); A10 (FH-37, the fill-map rehydration, cited
+  only).
+- **Cross-reference:** P1-S159 (p); Q1 (a), (d); Q7; section 5 (handoff to AU7 and A12).
+- **Depends on:** none.
+- **Rama:** intent on what was meant to protect a post-restart entry fill would be needed (section 8, Q-04).
+
+##### FP-17 — The exit fill-map rows carry a literal protocol and no intent, against the `_FillEntry` docstring's "populated for symmetry"; the exit side derives product MIS for every first-placement LIMIT_TRIPLE row (ISSUE, latent, with MATCH parts)
+
+- **Area and flow:** exit rows built at OP L2633-2642 (SL-only), L3049-3058 and L3070-3079 (full), L3277-3286 (CO):
+  `_FillEntry(trade_id, reservation_id, symbol, qty, leg=_LEG_SL|_LEG_TGT, order_protocol="LIMIT_TRIPLE"|"CO_PLUS_TGT",
+  direction)`; `side`, `sl_price`, `tgt_price`, `intent`, `tgt_risk_reward` stay at their defaults (OP L514-518).
+  Consumer: `_handle_exit_fill` (P4's) derives product by `_PROTOCOL_TO_PRODUCT` (OP L425-428) and intent from it.
+- **Issue category:** Intended against actual (docstring against code); Consistency across components (the trade's
+  intent against the derived one). Examined also: flow and state.
+- **Intended behaviour and source:** AU1-IS-028 (OP L491-492: "On exit legs these fields are populated for symmetry but
+  not consulted"); AU1-IS-029 (OP L421-424: "The trades table does not persist product/intent, so we recover them from
+  the protocol cached on _FillEntry"). HISTORICAL.
+- **Actual code path:** OP L505-536, L2633-2642, L3049-3079, L3277-3286, L425-428; FEE L151 (the DELIVERY gate: the
+  fact relied on, AU5's branch); main.py L3027-3045 (the GTT placer always wired).
+- **Actual behaviour and effective value:** FACT: the exit rows' `intent` is "", not the trade's; the protocol literal
+  is their only carrier of product. FACT: on the committed wiring a DELIVERY intent takes the GTT branch and writes no
+  exit fill-map row, so every first-placement LIMIT_TRIPLE exit row belongs to a non-DELIVERY entry, for which MIS is
+  the product the entry used (INTERPRETATION for intents other than INTRADAY: P4's). MATCH parts: leg and protocol are
+  written as the consumer expects (FP-38).
+- **Evidence and reasoning:** P1-S111, P1-S119 (lead: P1-S119).
+- **Result and classification:** ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: the docstring
+  states fields the code does not populate, and the derivation can differ from the trade's intent on a wiring other
+  than the committed one (a DELIVERY entry without a GTT placer). KNOWN DEFECT: not considered for the docstring part:
+  (a) fails (no mechanism); for the derivation, considered: (a) holds; (b) holds for the case (a literal protocol yields
+  MIS whatever the intent); (c) fails (the documented set-up always wires the GTT placer); (d) holds. Not given.
+- **Severity or impact:** latent (needs a wiring without the GTT placer, or a DELIVERY intent on a LIMIT_TRIPLE exit row
+  by another route). What follows on the exit side is P4's.
+- **Owner:** A11 (the rows written at the first placement); P4 / AU4 (the consumer); A10 (`_FillEntry`, the file's
+  class).
+- **Cross-reference:** P1-S159 (q); FP-38; FP-29; AU4 (exit fills); AU5 (the DELIVERY branch).
+- **Depends on:** none.
+- **Rama:** not needed.
+
+##### FP-18 — A10 AS-01, A11 side: the strategies' declared CO_PLUS_TGT never reaches the receiving side; every first protection is LIMIT_TRIPLE, and the CO first protection and the CO-gated SmartTgt registration are unreachable on the committed wiring (ISSUE)
+
+- **Area and flow:** OP L961 `order_protocol = self._default_protocol` (FH-38, cited only: the fact relied on) with the
+  default "LIMIT_TRIPLE" (OP L572, L617) and no `default_order_protocol` in main.py (L3061-3088) → the fill-map ENTRY
+  row's protocol → the handlers' branch (OP L2156-2171, L1880-1896, L2070-2086) → `_place_limit_triple_exits` always;
+  `_place_co_tgt_exit`, CO.place_exits and the registration block (OP L2201-2240, gate L2204-2208) never reached.
+- **Issue category:** Consistency across components (configuration against execution); Intended against actual. Examined
+  also: flow and state (which protection is placed).
+- **Intended behaviour and source:** AU1-IS-030 (OP9, OP L31-33; the strategy files' `order_protocol`, 13 of 16
+  CO_PLUS_TGT, as A10 AS-01 records; docs/audit/trailing_stop_never_fired_2026-07-24.md L55: the field is "dead
+  config", HISTORICAL account); AU1-IS-040 (OP L2201-2203, BL-7d: "register CO_PLUS_TGT trades with SmartTgtManager
+  for SL trailing ... CO legs have a CO_TRIGGER that needs server-side trail updates"). The sources conflict (A10
+  AS-01). HISTORICAL.
+- **Actual code path:** as in the area; `git grep` of `default_order_protocol` and `default_protocol` (exclusions on):
+  set only in OP and FEE, never in main.py.
+- **Actual behaviour and effective value:** FACT: every first protection on the committed wiring is the LIMIT_TRIPLE
+  pair (or the GTT for DELIVERY, AU5's); the CO route and its trail registration are dead on that wiring; the
+  strategies' CO-specific trail settings have no effect at first protection. Production protocol: UNKNOWN / NOT
+  ESTABLISHED (A10-U-06).
+- **Evidence and reasoning:** P1-S012, P1-S143, P1-S160 (lead: A10 AS-01; P1-S143).
+- **Result and classification:** ISSUE (A11 side of A10 AS-01). FACT; HISTORICAL; INTERPRETATION. Basis: a conflict
+  between sources that the code resolves one way (the strategy field and BL-7d's CO registration against the unwired
+  default), whose A11 consequence is which first protection is placed. KNOWN DEFECT: not considered: (a) fails (no
+  protocol-selection mechanism exists).
+- **Severity or impact:** not minor (it decides which protective orders are placed). No latent word (the committed
+  wiring itself produces it).
+- **Owner:** A10 (the selection and the absent reader, AS-01 unchanged); A11 (the receiving side: the protective route
+  and the registration call); A02, A07 (as AS-01 records them).
+- **Cross-reference:** B-091 L1-091 (A10 AS-01; also AU3); FP-09; FP-19; FP-10 part (i); FP-35; A10 AX-04 (R-52).
+- **Depends on:** none.
+- **Rama:** A10-17's history question stays OPEN, unchanged; no new question.
+
+##### FP-19 — The CO route's target failure: a rejection or an empty id raises and OP fires the hard kill (no emergency exit) while the bracket stop protects, against FIX-190's "a missing TGT is an opportunity cost" on the LIMIT_TRIPLE route and, on one reading, OP-LM3's CO scope line (ISSUE, latent)
+
+- **Area and flow:** CO.place_exits (CO L198-235): BrokerError → CRITICAL `CO_TGT_PLACEMENT_FAILED`, re-raise (CO
+  L209-220); empty id → CRITICAL, OrderRejectedError (CO L222-235) → OP `_place_co_tgt_exit` `except Exception` (OP
+  L3202-3220): CRITICAL "CO ENTRY filled but TGT placement raised; position has no take-profit protection", hard kill,
+  return.
+- **Issue category:** Consistency across components (two protocols, two treatments of a missing target); Intended
+  against actual (conflicting sources). Examined also: failure handling.
+- **Intended behaviour and source:** AU1-IS-018 (OP L3149-3153: "place_deferred_exits raises BrokerError → position is
+  live with NO TGT. This is a capital-protection breach. Fire kill_switch.hard_kill"); CO L220 and L222 comments
+  ("Propagate to OrderPlacer for hard_kill (position unprotected)"; "OP-LM3: empty tgt broker_order_id is a silent
+  failure"; AU1-IS-053); AU1-IS-006 and AU1-IS-011 (FIX-190 Bug C, OP L2954-2960 and L2560-2561: "A missing TGT is an
+  opportunity cost, not a protection breach", written for the LIMIT_TRIPLE route); AU1-IS-004 (docs/locked_decisions.yaml
+  L687-688: "CO_PLUS_TGT TGT: soft success (return success=True, tgt_broker_order_id="") identical to OPC4 BrokerError
+  on TGT path", and L674-675 (2026-07-22): "The LIMIT_TRIPLE ENTRY and CO_PLUS_TGT scope lines still hold"). Two
+  readings of the last source are tenable: it covers the fill-time target (then it conflicts with the code), or only the
+  entry-time CO sequence that predates OP-NS1 (then it does not apply). HISTORICAL.
+- **Actual code path:** CO L198-255; OP L3190-3220.
+- **Actual behaviour and effective value:** FACT: a missing CO target ends in the hard kill with no emergency exit; on
+  the LIMIT_TRIPLE route a missing target ends in the SL-only route with no kill (FP-20). FACT: the route needs a
+  CO_PLUS_TGT entry, which the committed wiring never selects (FP-18).
+- **Evidence and reasoning:** P1-S050 to P1-S052, P1-S064 to P1-S066 (lead: P1-S052).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a conflict between sources that the
+  code resolves one way (the CO texts treat a missing target as a breach to be killed; FIX-190 treats a missing target
+  with a working stop as an opportunity cost; FIX-190 is later-dated but does not name the CO route, so it does not
+  replace the CO text), and the inconsistency between the two protocols; the OP-LM3 part is contested (two readings,
+  none given). KNOWN DEFECT considered: (a) holds; (b) fails (the code does what its nearest texts state). Not given.
+- **Severity or impact:** latent (needs a CO_PLUS_TGT wiring).
+- **Owner:** A11 (the CO first protection; files A10's); A13 (the kill: call and consequence).
+- **Cross-reference:** FP-09; FP-18; FP-20; FP-07 (the label at the CO calls); FP-31.
+- **Depends on:** none.
+- **Rama:** intent on how a missing CO target was meant to be handled would be needed (section 8, Q-05).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

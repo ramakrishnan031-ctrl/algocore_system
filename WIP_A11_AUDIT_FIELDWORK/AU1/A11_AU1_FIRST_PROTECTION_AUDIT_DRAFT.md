@@ -124,7 +124,7 @@ by the four conjunctive conditions; severity words are used only with a stated b
   and FP-12 (verdict and flag against state), FP-16 (restart). AU7 consolidates (section 5).
 - Q8 (own keys): `capital.sl_limit_offset_pct` FP-25; `smart_tgt.enabled`, `smart_tgt.trigger_pct`,
   `smart_tgt.step_pct` FP-10, FP-35; the protocol (no key) FP-18; the frozen R:R column FP-10 part (iii);
-  `capital.emergency_exit_buffer_pct` (read by the emergency exit, P2's; not on P1's own placement) cited in FP-01.
+  `capital.emergency_exit_buffer_pct` (read by the emergency exit, P2's; not on P1's own placement) cited in FP-38; the emergency exit reached from P1's routes: FP-01, FP-02.
 
 ## 2. Disposition of every allocated item
 STATUS: DONE

@@ -29,3 +29,4 @@
 13-Dec-2026 20:14 IST AU1 writer section 10 done; records FP-02
 13-Dec-2026 20:15 IST AU1 writer section 11 done; records RO-01-RO-04
 13-Dec-2026 20:16 IST AU1 writer section 12 done; records SN-01-SN-09 (section 5 AU2 row: L3763 corrected to the FH-14 after-check caller)
+13-Dec-2026 20:17 IST AU1 writer section 1 consistency fixes (1.3 SN-01/RO-04 pointer; 1.4 Q8 FP-10 part (iii), buffer key cited in FP-38)

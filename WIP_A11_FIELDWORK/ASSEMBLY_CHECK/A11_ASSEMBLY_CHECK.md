@@ -94,9 +94,9 @@ each with a marker or Resolution line: P1-M02, P1-M03, P5-M03, P5-M05 (OM writte
 P6-M03 (L531), P7-M01 ("attempted", BC-02). Results:
 - 153 changed and 23 added CONFIRMED (changed: 2 MISSED, 1 CORRECTED; added: 3 CORRECTED).
 - AC-01 (CORRECTED, three added items): E4 line precisions kept only in Resolution lines while the text keeps the
-  check's lines. P1-M01 EV-P1 L113 reads "broker/rate_limiter.py L235-244"; R2 section 4, M01 makes it L236-244 (R2
-  header: "two rate-limiter line references made exact"). P4-M01 EV-P4 L712 reads "MON L1252-1262"; R4 section 3 gives
-  L1250-1262. P4-M02 EV-P4 L442 reads "KS L1602-1603"; R4 section 3 gives L1600-1603. Assembly log notes N-02 and N-08
+  check's lines. P1-M01 EV-P1 L110-111 reads "broker/rate_limiter.py L235-244"; R2 section 4, M01 makes it L236-244 (R2
+  header: "two rate-limiter line references made exact"). P4-M01 EV-P4 L710 reads "MON L1252-1262"; R4 section 3 gives
+  L1250-1262. P4-M02 EV-P4 L441 reads "KS L1602-1603"; R4 section 3 gives L1600-1603. Assembly log notes N-02 and N-08
   record the choice; it is unlike N-04, N-11 and N-15, where record precisions were applied to the text with an E4
   marker. Right text: the record's lines, with "(corrected at E4: <record>, <point>)".
 - AC-02 (MISSED): P1-S123 EV-P1 L1319 applies Claude's added delivery_enabled correction from R2 section 3 without a
@@ -1960,13 +1960,47 @@ J.3 Deviations D-1 to D-3 against ASSEMBLY/PROGRESS_LOG.md and the assembly log.
   among the Notes for Claude (AC-11); (4) the placement of P4-M01 to P4-M03 is not noted (AC-12). Item (3) and (4)
   are findings in their own right; (1) and (2) are deviations of form only.
 
-J.4 Counts: CONFIRMED 24 (the 29 notes' facts, less N-29 unverifiable, grouped as above: N-01/10/14/17 placement facts,
+J.4 Counts: CONFIRMED 22 (the 29 notes' facts, less N-29 unverifiable, grouped as above: N-01/10/14/17 placement facts,
 N-02/08, N-03, N-04, N-05, N-06/16, N-07, N-09, N-11/15, N-12, N-13, N-18, N-19, N-20, N-21, N-22, N-23, N-24 to N-27,
 N-28; the 1.4 placeholder; D-2; the gaps); CORRECTED 0 here (the related corrections are AC-01, AC-03, AC-04); MISSED 2
 (AC-12, AC-13). Not checked: N-29, D-1, D-3 (outside the files I may read).
 
 ## K. Summary counts
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 13:12 IST)
+
+| Section | What was judged | CONFIRMED | CORRECTED | MISSED | Findings |
+|---|---|---|---|---|---|
+| A | 40 files, 2 heads, the assembler's start log | 43 | 0 | 0 | — |
+| B | 1,110 statements and items (one verdict each) | 1,104 | 4 | 2 | AC-01, AC-02, AC-03, AC-04 (AC-05 in B.5 on a header) |
+| C | 205 ledger rows; completeness of the record points | 200 | 5 | 4 points | AC-01, AC-03, AC-04, AC-06 |
+| D | BC-01, BC-02, BC table, P7-S095, P7-M01, P-1 to P-8, section 19 | 8 | 0 | 0 | — |
+| E | 9 paths, 38 FH rows, 97 other files and owners, matrices A and B | 146 | 2 | 0 | AC-07, AC-08 |
+| F | EV-HO counts, fields, A11 side and dispositions | 3 | 0 | 0 | — (one observation) |
+| G | the STUDY (header, IDs, summaries, 1.7, 1.8, sections 3-19, 20, 1.4, 1.5) | 12 | 2 | 0 | AC-09, AC-10 |
+| H | labels, ISSUE/MATCH, "approved", Status lines, paper, scope, security scan | 7 | 0 | 1 | AC-11 |
+| I | code sample at 970aabf: BC-01, BC-02, 12 KNOWN DEFECT test statements, 13 more changed statements | 27 | 0 | 0 | — |
+| J | notes N-01 to N-29, 1.4 placeholder, D-1 to D-3, unrecorded deviations | 22 | 0 | 2 | AC-12, AC-13 |
+
+Findings: 13 (AC-01 to AC-13): CORRECTED 8 (AC-01, AC-04, AC-05, AC-07, AC-08, AC-09, AC-10; and AC-01's STUDY 1.5
+clause), MISSED 6 (AC-02, AC-03, AC-06, AC-11, AC-12, AC-13). By file: evidence files AC-01 to AC-05, AC-07, AC-08,
+AC-11; assembly log AC-06, AC-12, AC-13; STUDY AC-01 (L48), AC-09, AC-10. None changes a fact about the code: every
+code-level statement sampled in section I matches the baseline, and no finding is a CONFLICT the assembler should have
+raised under rule 6.
+
+Not checked, or checked only in part (and why):
+- G.4: sections 3 to 14 were read bullet by bullet with every number, line, quoted text and "no/only/every" clause
+  traced to its statement (about 120 statements opened at the point); other clauses, which name statements without
+  stating a fact of their own, were compared with the statement's subject only. Time, not access, set this limit.
+- F.3: the P3 and P4 prose quotes of their check section C rows were not compared word for word (the 117 copied rows
+  were, by script).
+- J: N-29, D-1 and D-3 concern commands and files outside what I may open (/tmp, the assembler's session); they could
+  not be verified, only found uncontradicted.
+- The assembler's backups were not inspected (no git log, git show or git diff of wip/a11-fieldwork is allowed);
+  D-2 and the gaps were checked against ASSEMBLY/PROGRESS_LOG.md only.
+- Section I covers 17 of 156 changed statements (more than one in ten) and every KNOWN DEFECT test statement named in
+  the brief, plus four part statements (P1-S055, P2-S085, P4-S087, P6-S093); the other part statements that apply the
+  test (P2-S086/S087, P2-S114/S115, P2-S147, P2-M01, P2-M02, P2-M04, P3-S010, P3-S059, P4-S051, P5-S038, P5-S122,
+  P7-S007) were checked against their Check lines in G.3 but not opened at the code.
 
 ## L. Findings for Claude
 STATUS: IN PROGRESS

@@ -151,3 +151,4 @@
 13-Dec-2026 12:11 IST ChatGPT R10 readiness NOT PASS (R10-01: brief lines 4 and 14 said section 9, must be 13; saved chatgpt/ 8c89a13f). Fixed only those two lines: brief 203aed64; prompts 982f69a5 / f28f->65436fcb (40 MATCH, pins and tail identical, only hash line changed). REV2 report 396a4b91.
 13-Dec-2026 12:21 IST ChatGPT R10 readiness PASS (saved). Rama 12:20 IST standing rule: Opus 5.5 high for Claude and helpers unless he says otherwise; no budget. Awaiting explicit GO for run 16.
 13-Dec-2026 12:20 IST Claude: Rama's GO by card 12:20 IST: 'Go now at Opus 5.5 high' = run 16 at high (plan E5 option; D-52 D5 followed, no variation). ChatGPT readiness PASS 810b4abf. Pre-run snapshot round10/PRE_RUN16_*; 40 pins MATCH; launching run 16 (prompt 982f69a5).
+13-Dec-2026 13:15 IST run 16 returned (12:21-13:13 IST); return checks passed (a11_lead/round10/R10_RETURN_CHECKS.md); 13 AC findings.

@@ -6,3 +6,4 @@
 13-Dec-2026 19:41 IST AU2 writer backup (reproof checkpoint): SAVED AND VERIFIED wip/a11-fieldwork @ ca3a481a4fb64896a2dd96430bdc452be16d0182
 13-Dec-2026 19:46 IST AU2 writer section 1 done; records none (section 1 cites the planned IDs RQ-01 to RQ-48, verified at the close)
 13-Dec-2026 19:46 IST AU2 writer deviation noted: one python3 -I -B helper was run from standard input (not from AU2/tools/) to apply five text replacements to this part's own draft only; no other file touched; later helpers go in AU2/tools/ or use the editor
+13-Dec-2026 19:46 IST AU2 writer backup (section 1): SAVED AND VERIFIED wip/a11-fieldwork @ a43a6ee30c8c26383fdedaaa2f865851d63d5717

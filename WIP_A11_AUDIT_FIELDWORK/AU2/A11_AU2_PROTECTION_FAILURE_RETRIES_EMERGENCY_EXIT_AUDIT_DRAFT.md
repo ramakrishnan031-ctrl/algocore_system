@@ -149,7 +149,7 @@ slice lines.
 | A-059 (point 24) | _cancel_broker_orders passes a None id; no caller gets an outcome | CONFIRMED (OP L4576-4635; L3698-3701) | RQ-23 |
 | A-060 (point 25) | Two callers of retry_tgt_for_trade on different threads; only the orders-table read guards | CONFIRMED (TRM L313; OP L3541, L2697-2700) | RQ-24 |
 | A-061 (point 26) | Every retried TGT's fill-map entry says "LIMIT_TRIPLE" | CONFIRMED (OP L2784-2793); EXTENDED with P2-M02 (no DELIVERY gate, FEE L213-236), the exit-fill handler's product from the protocol (OP L2326-2337) and ORC L4458-4463 (pointer) | RQ-25 |
-| A-062 (point 27) | Stored TGT and emergency prices are the pre-snap values | CONFIRMED (OP L2746-2769, L3963-3975; ZA L1383-1463 at L628-636, contract only) | RQ-26 |
+| A-062 (point 27) | Stored TGT and emergency prices are the pre-snap values | CONFIRMED (OP L2746-2769, L3963-3975; ZA L1383-1463, called at ZA L567-569, contract only) | RQ-26 |
 | A-063 (point 28) | Restart loses the exit-retry queue with no database trace | CONFIRMED (OP L650-653, L3361-3429) | RQ-27 |
 | A-064 (point 29) | resolve() outside a try on both retry paths; unreachable at the committed product_map | CONFIRMED (OP L2757, L3664; SYS L157-162); EXTENDED: the exit retry's no-resolver branch fires no hard kill (OP L3657-3662), where P1's twin does (OP L2979-2990) | RQ-28 |
 

@@ -138,7 +138,7 @@ slice lines.
 | A-048 (point 13) | soft_kill texts against the hard kill in the code | CONFIRMED (OP L1802-1804, L3496; OP L141-160) | RQ-12 |
 | A-049 (point 14) | No kill-switch check in the exit retry and the emergency exit | CONFIRMED (OP L3431-3778, L3860-4024) | RQ-13 |
 | A-050 (point 15) | EXITING after the emergency order; "already flat" leaves EXITING with no order | CONFIRMED (OP L3889-3895, L3958-3960); EXTENDED: OP's write has no status predicate, against KS's M-C8 twin (KS L1521-1545); an accepted order that does not fill leaves the trade outside the kill-switch flatten set (KS L93) | RQ-14 |
-| A-051 (point 16) | Resting-exit cancel omits REJECTED | CONFIRMED (OP L3835-3840); EXTENDED: KS (L98, L1604-1611) and SEM (L370-371) use the same four values; OP's own terminal set has five (OP L431-437) | RQ-15 |
+| A-051 (point 16) | Resting-exit cancel omits REJECTED | CONFIRMED (OP L3835-3840); NARROWED in effect: no writer of a REJECTED SL or TGT orders row was found at 970aabf (the order monitor maps a broker REJECTED to FAILED, broker/order_monitor.py L782-783), so no effect is shown; EXTENDED: KS (L98, L1604-1611) and SEM (L370-371) use the same four values; OP's own terminal set has five (OP L431-437) | RQ-15 |
 | A-052 (point 17) | Emergency quantity is the symbol's net across products, under the trade's intent | CONFIRMED (OP L3886-3896, L3935; PH L36-42) | RQ-16 |
 | A-053 (point 18) | Failed positions read gives an unlogged fallback; which payloads read as flat | CONFIRMED as corrected at P2 CHECK A (PH L43-45, L62-68; ZA L1266-1288) | RQ-17 |
 | A-054 (point 19) | Price helper outside any try; an exception skips the caller's hard kill | CONFIRMED (OP L3901-3910; callers L3622-3626, L3643-3647) | RQ-18 |
@@ -1539,10 +1539,30 @@ STATUS: DONE (AU2-IS-001 to AU2-IS-071, every number used; all HISTORICAL except
 | AU2-IS-071 | OP L3370-3374 (docstring); main.py L3080 (comment) | "FIX-061: Add exit order to retry queue and subscribe to LiveFeed. Called when SL/SL-M placement fails with LTP validation error."; "FIX-061: LTP retry for exit validation errors" | RQ-44 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
-STATUS: IN PROGRESS
+STATUS: DONE
+
+The three OPEN FOR RAMA items are preserved as the STUDY states them (section 19); no AU2 record answers them, and
+no classification above waits on them.
+| Item | AU2 records that depend on it | Which part depends | Effect on the record |
+|---|---|---|---|
+| P7-S129 | none | not met by P2's code (the GTT-path subject is AU5's) | none |
+| P7-S130 (exit-retry queue memory only; which topic examines a DELIVERY trade queued at a stop) | RQ-27 | the DELIVERY trade queued at a stop: whether A12 examines it at the handoff or P7's record is enough | the A11 facts and the ISSUE stand; only the examining topic for that case is open |
+| P7-S132 SQ2 (rate-limit abort between the shutdown event and the monitor's stop; which topic examines it) | RQ-29; RQ-06 (shutdown part) | the RateLimitAbortedError route during shutdown (main.py L1628-1629; broker/rate_limiter.py L236-244) | the ValueError route of RQ-29 and the non-shutdown parts of RQ-06 do not depend on it |
+
+Not dependencies: P7-S131 stays answered; P7-S119 to P7-S128 stay allocation notes (SQ-1 is P7-S119, SQ-2 is
+P7-S120), and P4-S191, P4-S193 and P5-S121 stay aligned with their notes. RQ-25 adds facts to SQ-1's subject (P2-M02
+as adopted) and RQ-10 and RQ-40 meet SQ-2's subject; neither note is changed (section 12, point 2).
 
 ## 11. Records observations (not counted)
-STATUS: IN PROGRESS
+STATUS: DONE
+
+| # | Source | Observation at 970aabf | Effect |
+|---|---|---|---|
+| 1 | config/expected_managers.yaml L193 (AU2-IS-049; HISTORICAL census text) | "ctor: main.py:2722" is stale: TGTRetryManager is constructed at main.py L3144 | none on any record |
+| 2 | config/expected_managers.yaml L195 (AU2-IS-049) | "effect_point: orders/tgt_retry_manager.py:306" is stale: the effect counter is incremented at TRM L312 (the call at L313); L306 is the _is_due test | none on any record |
+| 3 | AU2 allocation, A-060 lead "OP L2698-2700" | Guard 2 starts with its comment at OP L2697; the code read is L2697-2700 | line note only |
+| 4 | EV-P2 statements relied on | every statement used as a lead was re-proved at 970aabf; none was found wrong or stale in a way that changes a record (the check's corrections already in EV-P2 were read with each statement) | none |
+| 5 | EV-P2's index of points (P2-S208) | it does not list two subjects that its own statements state as FACT: the "(DEBUG only)" comment over an INFO log (P2-S031, RQ-30) and the shared triggered_by literal (P2-S120, RQ-31) | recorded as AU2 records; see section 12, point 4 |
 
 ## 12. Scope notes and open points for Claude
 STATUS: IN PROGRESS

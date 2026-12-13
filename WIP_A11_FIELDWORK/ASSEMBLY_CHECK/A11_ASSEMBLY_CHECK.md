@@ -1670,7 +1670,101 @@ Verdict: CONFIRMED.
 F.4 Counts: CONFIRMED 3 (F.1, F.2, F.3); CORRECTED 0; MISSED 0.
 
 ## G. The STUDY
-STATUS: IN PROGRESS
+STATUS: DONE (13-Dec-2026 13:02 IST)
+
+Scripts (all in tools/): g_mech.py (cited IDs, uncited lines, section 20), g_sec1718.py and g_sec17b.py (sections 17
+and 18), g_q.py (1.8 table), g_tok.py (every line reference, backticked name and number with a unit in a bullet must
+occur in the final text of the statements the bullet cites), e_kw.py, g_kw.py and e_show.py (reading aids). STUDY =
+ASSEMBLY/A11_STUDY_2026-12-12.md (1,018 lines).
+
+G.1 Header (BRIEF_ASSEMBLY section 8). Title, Status, Date, Revision history, Purpose, Source, Related documents
+(naming the approved A01 to A10 records), statement-ID key and abbreviations are present at STUDY L1-L12. Verdict:
+CONFIRMED.
+
+G.2 Cited IDs (g_mech.py). With ranges expanded, 1,111 distinct IDs are cited: all 1,110 carried statements and items,
+plus P2-M03, which occurs only at L1018 as "(P2-M03 was not adopted)", which is right (Round 2 record). No cited
+statement ID is missing from the evidence files, and every INV ID exists in EV-INV. Verdict: CONFIRMED.
+
+G.3 The assembler's summaries (item 3):
+- Section 2 (9 bullets, about 33 cited statements read at the cited points). Each sentence rests on the statements it
+  cites, in their final form. Examples checked: P7-S007 (live rows 1, 3 to 11, 16, 18), P3-S010, P1-S080, P7-S078,
+  P2-S012/S013, P2-S099/S188 (no timer; 180 s), P2-S107 ("The code calls no soft_kill anywhere in OP"), P2-S138/S139,
+  P3-S001, P7-S009/S021 (OM L661; OP L3823, SEM L354), P5-S003, P7-S029 to S031, P7-S040, P7-S088, P7-S093.
+  Verdict: CONFIRMED.
+- Section 15 (7 bullets). The counts were confirmed in section F; the per-part entry counts (P1 11, P2 23, P3 36,
+  P4 47, P5 32, P6 20, P7 31) equal the "- Pn: EV-Pn" lines of EV-HO; the 14 "stays UNKNOWN" entries are the 12 items
+  named (R-07 and R-16 with two entries each); the 15 changed answers are the 15 entries listed; section 3.10, 4.11,
+  5.10, 6.12, 7.12 and 8.11's per-part sums agree (11, 23, 36, 47, 32, 20). Verdict: CONFIRMED.
+- Section 16 (6 bullets, about 13 statements read): the line references (config/system_config.yaml L642;
+  core/config_loader.py L1687; core/schema.sql L155-156, L735-738) are in P1-S124, P3-S097, P4-S146 and P6-S113; the
+  listed AUDIT points that concern texts not matching the code are as section 18 gives them. Verdict: CONFIRMED.
+- 1.7 KNOWN DEFECT table (18 rows; 25 statements read in full block, final text, Check and Resolution lines). Every
+  row's conditions agree with the statements as corrected: P1-S055 ((a), (b), (d) hold; (c) fails); P2-S085 to S087
+  check notes; P2-S114/S115, P2-S147, P2-M01, P2-M02 ((a) fails); P2-M04 ((c) not established, (d) fails);
+  P3-S010, P3-S059; P3-S033 (BC-01); P4-S051 and AP-10; P4-S087 (the check's (a) to (c) hold, (d) not shown); P4-S145
+  (BC-02); P5-S038/S122 ((a) and (c) fail, per the check notes); P6-S093 as corrected; P7-S007; P7-S032 (rows 1 to 9
+  (b) not established, check: (b) fails; rows 10 to 12 (c) fails); P7-S043, S053, S063 as corrected; P7-S095 row 7
+  (d) fails (P-2); P7-S103 row 3 (c) fails, row 4 (d) fails (check and P-1); P7-M01 (d) fails, P7-M02 (a) fails.
+  Verdict: CONFIRMED.
+- 1.8 question map (34 rows; g_q.py). Every STUDY section named exists; every one of the 1,299 statement citations (ranges expanded) in
+  the Statements column exists; the Statements column for P1 follows P1-S156 word for word (C11, H30, H31, H32 read).
+  For 30 rows every cited statement is cited in one of the STUDY sections named. For four rows, P1 statements taken
+  from P1-S156 are discussed in STUDY sections that the row does not name: C11 (L105: P1-S074, P1-S075, P1-S081 are
+  in 3.3), H30 (L124: P1-S023 in 3.1, P1-S047 in 3.3), H31 (L125: P1-S117 in 3.6), H32 (L126: P1-S022 in 3.1,
+  P1-S036 in 3.3). Verdict: CORRECTED (finding AC-09: add 3.3 to C11; 3.1 and 3.3 to H30; 3.6 to H31; 3.1 and 3.3 to
+  H32).
+
+G.4 Sections 3 to 14 and 17 to 19 (item 4):
+- Mechanical (g_mech.py): every non-heading line of sections 2 to 19 cites a statement, item, section or record,
+  except the block quotes of BC-01 (L304-L311) and BC-02 (L412-L417), the map lead-in and table header (L709, L711)
+  and the lead-in of 19 (L967), which is right for each.
+- Token test (g_tok.py) over sections 3 to 14 (207 bullets and paragraphs): 19 flagged. Read: 9 are the part
+  lead-in paragraphs naming files and evidence paths (no cited statement needed); the method names at L153, L164,
+  L166, L173, L294 occur in the cited statements in another spelling (for example OP `_place_limit_triple_exits`);
+  L220's "backoff_base * 2 ** retry_count" simplifies P2-S025's "backoff_base * 2 ** max(0, int(retry_count))" (not
+  wrong in substance; observation); L234's 180 s is P2-S076; L501 (7.11) "index L371" rests on EV-INV L187 and
+  P7-S106 row 18, not on the P5 statements cited (observation); L660 and L661 rest on INV-S04 and the Round 4 record,
+  section 6 (L128-129), which they cite. Sections 17 and 19: 0 flagged.
+- Reading: every bullet of sections 3 to 14 was read against the statements it cites, with targeted reading of the
+  cited points for about 120 statements (for example P1-S013, S021, S047, S097, S105, S128, S137, P1-M03; P2-S005,
+  S008, S012, S104, S120, S122, S131/S132, S152, S158; P3-S005, S026, S036/S037, S045, S053, S061, S066; P4-S012/S013,
+  S059, S080, S083, S095, S104 to S107, S121, S136; P5-S011, S018, S023, S029, S035, S061, S083, M04; P6-S022, S024,
+  S074 to S077, S089, S090; P7-S015, S016, S026, S068, S074, S084, M01). Not every factual clause of every bullet was
+  opened at its statement (limitation, stated in K): sections 3 to 14 are pointers that summarise and name
+  statements; I opened the clauses that carry a number, a line, a quoted text or a "no"/"only"/"every" claim.
+- One error found: section 3.7, L187, "the key's reader is the ORDER PLACED alert line (P1-M03)". P1-M03 (EV-P1
+  L1351) and P7-S068 (EV-P7 L925) give two readers: OP L1749 (the alert line) and
+  ops_dashboard/backend/services/capacity.py L127, L304 (a display row); section 10 (L633) states both. Verdict:
+  CORRECTED (finding AC-10). The rest: CONFIRMED.
+
+G.5 Section 17 and 18 (g_sec1718.py, g_sec17b.py):
+- All 22 statements labelled UNKNOWN / NOT ESTABLISHED are cited in section 17. Every item of the H34 lists is in the
+  map: P7-S116 (1)-(11), P1-S158 (1)-(14), P2-S206 (a)-(k), P4-S185 (a)-(m), P5-S117 (a)-(m), P6-S137 (a)-(m), plus
+  P2-S207, P3-S112, P3-S115 to S118 and P4-S135. All 81 map assignments are matched by a citation of that item in the
+  text of the A11-U item named. U-12 and U-13 were read against P3-S112, S116, S117 (exact in substance). Verdict:
+  CONFIRMED.
+- Section 18 has 197 points, all distinct; the parts' sources give 197 (P7-S118 18, P1-S159 17, P2-S208 29, P3-AP01 to
+  AP29 29, P4 AP-01 to AP-44 44, P5 AP-01 to AP-30 30, P6 AP-01 to AP-30 30); none missing, none extra, none twice;
+  all 197 texts equal the source's final text after whitespace normalisation. Verdict: CONFIRMED.
+
+G.6 Section 19 was checked in D (19.1 = P7-S129, S130, S132; 19.2 = P7-S131; 19.3 = P7-S119 to S128, exact). Section 20
+(g_mech.py): for all nine evidence files the statement ranges, the counts (168, 214, 123, 196, 128, 146, 135; INV-S01 to
+S10; 194 entries plus the 4 L4 (b)), the line counts and the SHA-256 equal the files as they now stand. Verdict:
+CONFIRMED.
+
+G.7 Section 1.4 states the five method facts of BRIEF_ASSEMBLY section 10 (D-52 D4 rounds; run times; model and
+effort with the authorised variations; the recorded deviations of Rounds 2, 4, 5 and 8; binding corrections; assembly
+precedence), with the exact placeholder "[Round 9 and 10 effort: completed by Claude at the independent check]"
+(L36). Verdict: CONFIRMED (whether D-1 to D-3 appear: section J).
+Section 1.5 has 14 bullets, each ending "(reported to Claude)"; they group the assembly log's notes: N-01/N-10/N-14/
+N-17; N-03; N-02/N-04/N-08/N-11/N-15/N-18; N-05; N-06/N-16; N-07; N-09; N-13; N-19; N-20; N-22; N-21/N-28; N-23;
+N-24 to N-27. N-12 (P5's precision notes) is stated in section 15 (L670) instead, and N-29 (no writes outside
+ASSEMBLY/) concerns the assembler's work, not the STUDY. The third bullet (L48) says that for P1-M01, P4-M01 and others
+"the record's lines are used where it states them for the statement"; for P1-M01 and P4-M01 the evidence uses the
+check's lines (finding AC-01). Verdict: CONFIRMED for form; the L48 claim is part of AC-01.
+
+G.8 Counts: CONFIRMED 12 (G.1, G.2, section 2, section 15, section 16, 1.7, G.4 apart from AC-10, section 17, section
+18, G.6, 1.4, 1.5 form); CORRECTED 2 (AC-09, AC-10); MISSED 0.
 
 ## H. Labels, prohibitions, scope and security
 STATUS: IN PROGRESS

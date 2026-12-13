@@ -67,7 +67,135 @@ D-07 exclusions). "AU2C-IS-nnn" are this check's added intent sources (section D
 | RQ-49 | CONFIRMED | PH L9-13 and OP L3881-3885 quoted correctly (AU2-IS-037, AU2-IS-024); OP L3886-3888 call; PH L61-68 (None net: fallback; above 0 SELL; below 0 BUY; 0 gives (None, 0)); OP L3889-3896 skip branch (CRITICAL, EXITING, True) and `qty = ex_qty`. |
 
 ## Section B — Disposition verdicts (every slice line), E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: DONE (93 slice lines: A 29, B 16, C 0, D 0, E 15, F 18, G 14, H 1; each has one verdict below)
+
+Method: every slice line of inputs/allocation/AU2_ALLOCATION.txt (SHA-256 MATCH, START_LOG.md) was matched to its row in
+draft section 2; the disposition word and words were checked against the records (section A of this check) and the code
+at 970aabf. Inherited items (slice B): Owner, Classification, Status and Treatment compared with the EV-HO block of each
+item by script (AU2_CHECK/tools/check_inherited.py, read-only: all 44 fields of the 11 L1/L2 items found verbatim in the
+draft rows) and by reading the five M1/M2 blocks (EV-HO L1781, L1931, L2008, L2019, L2345); the original records were
+opened in /home/user/algocore_system: A03 AUDIT L1642, A04 AUDIT L4483, L4497, L2157, L2283, A05 AUDIT L1910, L605, L661,
+A09 AUDIT L3395, A10 AUDIT L1796, L2100, A01 AUDIT L834 (Owner lines identical to the draft's quotes); A02 AUDIT L2326
+(K-59), A03 AUDIT L1792-1793 (P-36, P-37) and AFR L780 (OA-16) as quoted.
+
+### B.1 Slice A (29 lines)
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| A-036 | P2-S208 point 1 | CORRECTED | Disposition CONFIRMED; EXTENDED and record RQ-01 right on the code (TRM L273-278; KS L510-526). Words: "which SOFT_KILL does not start" is INTERPRETATION, not FACT: TRM L29 "Skips while the kill switch is active" matches `is_active()` literally and L272 "kill/flatten" can be read to include a SOFT_KILL; the contract for SOFT_KILL is KS L565 (AU2C-IS-001). See section A, RQ-01. |
+| A-037 | P2-S208 point 2 | CONFIRMED | TRM L282-290; MW L263-266 inclusive, MW L132-141 half-open. |
+| A-038 | P2-S208 point 3 | CONFIRMED | TRM L292-299, L309-324, L129-162 (clean path L136-137). |
+| A-039 | P2-S208 point 4 | CONFIRMED | SS L1658-1685; TRM L329-383. |
+| A-040 | P2-S208 point 5 | CORRECTED | NARROWED stands (record RQ-05). Words: "on the profit side of the stored entry by construction (PM L100-116 with positive inputs)" needs "and a non-zero risk" (an entry equal to the SL gives a target equal to the entry, PM L113-115), and the tgt_initial fallback (OP L2723-2724) also runs for a SHORT whose computed target is 0 or less with positive inputs (PM L116). See section A, RQ-05. |
+| A-041 | P2-S208 point 6 | CONFIRMED | LIM L114-120, L541-547, L589 (`except BrokerError`); TRM L309-322; EXTENDED part right (RQ-09). |
+| A-042 | P2-S208 point 7 | CONFIRMED | OP L3444-3453; IC L223-236. The disposition states facts only; the record's KNOWN DEFECT is not supported (condition (c) not established; section A, RQ-07), which does not change these words. |
+| A-043 | P2-S208 point 8 | CONFIRMED | OP L3398-3423; LF L211-244. |
+| A-044 | P2-S208 point 9 | CONFIRMED | OP L444-450, L3499-3504, L3510-3520; SYSTEM_MAP L1375; MATCH RQ-40. |
+| A-045 | P2-S208 point 10 | CORRECTED | CONFIRMED and EXTENDED stand (record RQ-09). Words: "two store reads before the only try" is wrong: `_retry_limit_triple_exits` has three tries (OP L3574, L3690, L3706); the reads at OP L3523 and L3536 are outside any try (before the first, L3574). See section A, RQ-09. |
+| A-046 | P2-S208 point 11 | CONFIRMED | OP L3532-3542. |
+| A-047 | P2-S208 point 12 | CONFIRMED | OP L3664-3703; OM L387 (`spec.price if spec.price > 0 else None`; None > 0 raises TypeError, INTERPRETATION as labelled). Record RQ-11's severity changes (latent; section A), not these words. |
+| A-048 | P2-S208 point 13 | CORRECTED | Line only: the FIX-061 soft_kill text is OP L3497 ("After MAX_RETRIES: triggers soft_kill and logs CRITICAL."); L3496 is "On failure: increments retry_count." OP L1802-1804 and L141-160 right. Record RQ-12 right. |
+| A-049 | P2-S208 point 14 | CONFIRMED | OP L3431-3778, L3860-4024 (no kill-switch read). Record RQ-13 completed in section A (the H-3 re-reads skip a trade A13 has already marked EXITING). |
+| A-050 | P2-S208 point 15 | CORRECTED | CONFIRMED and the first EXTENDED clause right (OP L3889-3896, L3958-3960; KS L1521-1545). Words: "leaves the trade outside the kill-switch flatten set (KS L93)" holds for the kill's trade pass only; its broker-position sweep (KS L1911-2010, MIS; CNC spared L1927-1933) acts on a non-zero position whatever the local status. See section A, RQ-14. |
+| A-051 | P2-S208 point 16 | CONFIRMED | NARROWED verified (open point 5): no writer of REJECTED on an orders row; broker/order_monitor.py L782-783 maps REJECTED to FAILED; writers listed at RQ-15. KS L98, L1602-1611 and SEM L369-371 use the same four values; OP L432-437 has five. |
+| A-052 | P2-S208 point 17 | CONFIRMED | OP L3886-3896, L3935; PH L34-45. |
+| A-053 | P2-S208 point 18 | CONFIRMED | PH L43-45, L61-68; ZA L1266-1288 (non-dict test at ZA L1277; RQ-17). |
+| A-054 | P2-S208 point 19 | CONFIRMED | OP L3901-3910; callers L3622-3626, L3643-3647 (and L2940-2944). |
+| A-055 | P2-S208 point 20 | CONFIRMED | PM L148-150, L30-57; OP L3903-3947; ZA L2106-2109. |
+| A-056 | P2-S208 point 21 | CONFIRMED | OP L3908-3910, L3929-3937; ZA L505, L531-534. |
+| A-057 | P2-S208 point 22 | CONFIRMED | OP L3963-3985, L413-419, L2299. Record RQ-21 gains AU2C-IS-007 (section A). |
+| A-058 | P2-S208 point 23 | CONFIRMED | OP L3938-3947 against L4001-4022. |
+| A-059 | P2-S208 point 24 | CONFIRMED | OP L4576-4635; L3698-3701. |
+| A-060 | P2-S208 point 25 | CONFIRMED | TRM L313; OP L3541, L2697-2700. Record RQ-24 becomes "ISSUE (latent)" (section A); the words are unchanged. |
+| A-061 | P2-S208 point 26 | CONFIRMED | OP L2784-2793; FEE L213-236; OP L2326-2338; ORC L4458-4463. |
+| A-062 | P2-S208 point 27 | CONFIRMED | OP L2746-2769, L3963-3975; ZA L1383-1463; the snap call is at ZA L567-569 (open point 8). |
+| A-063 | P2-S208 point 28 | CONFIRMED | OP L650-653, L3361-3429. Record RQ-27 gains the H-3 TTL rationale (section A). |
+| A-064 | P2-S208 point 29 | CONFIRMED | OP L2757, L3664; SYS L157-162; OP L3657-3662 against L2979-2991. |
+
+### B.2 Slice B (16 lines)
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| B-001 | L1-001 (A01 C11) | CONFIRMED | Fields verbatim (EV-HO L206-211; A01 AUDIT L834). A11 side: TRM L282-290; records RQ-02, RQ-01. |
+| B-006 | L1-006 (A01 B-36) | CONFIRMED | Fields verbatim (EV-HO L271). TRM imports only module functions and constants (TRM L41); RQ-43. |
+| B-020 | L1-020 (A03 P-05) | CONFIRMED | Fields verbatim (EV-HO L459; A03 AUDIT L1642). RQ-04. |
+| B-090 | L1-090 (A09 GA-02) | CONFIRMED | Fields verbatim including the ledger's own "…" (EV-HO L1399; A09 AUDIT L3395). OP L3817-3829 writes updated_at with EXITING (OP L3823-3824). RQ-04, RQ-14. |
+| B-096 | L1-096 (A10 AL-09) | CONFIRMED | Fields verbatim (EV-HO L1483; A10 AUDIT L1796). No `soft_kill(` call in OP, TRM, LIM or FEE (grep); RQ-12, RQ-38. |
+| B-100 | L1-100 (A10 AX-09) | CONFIRMED | Fields verbatim (EV-HO L1541). RQ-45 (MATCH), RQ-08. |
+| B-101 | L2-01 (A05 IN-07) | CONFIRMED | Fields verbatim (EV-HO L1558; A05 AUDIT L1910). RQ-07. |
+| B-102 | L2-02 (A04 PR-10) | CONFIRMED | Fields verbatim (EV-HO L1571; A04 AUDIT L4483). RQ-16. |
+| B-103 | L2-03 (A04 PR-11) | CONFIRMED | Fields verbatim (EV-HO L1584; A04 AUDIT L4497). RQ-17. |
+| B-108 | L2-08 (A05 LF-13) | CONFIRMED | Fields verbatim (EV-HO L1649; A05 AUDIT L605). RQ-08. |
+| B-109 | L2-09 (A05 LF-17) | CONFIRMED | Fields verbatim (EV-HO L1662; A05 AUDIT L661). main.py L3080, L3088; RQ-44. |
+| B-118 | R-09 (A04 OA-16) | CONFIRMED | Header, classification, status and owner text as EV-HO L1781-1785 and A04 AUDIT L2283 / AFR L780. RQ-20; OIR A04-17 cited only. Note: OA-16's own intent source is a dated change record quoted in the A04 AUDIT ("Zerodha refuses a MARKET order without a protection band", 2026-09-10), later than the forensics record's "LATENT, narrow" (22-Jul); A04's record already weighs it and RQ-20 keeps (c) not established, which is consistent. |
+| B-130 | R-21 (A02 K-59) | CONFIRMED | As EV-HO L1931-1935 and A02 AUDIT L2326. RQ-32. |
+| B-137 | R-28 (A03 P-36) | CONFIRMED | As EV-HO L2008-2012 and A03 AUDIT L1792. RQ-34, RQ-09, RQ-15. |
+| B-138 | R-29 (A03 P-37) | CONFIRMED | As EV-HO L2019-2023 and A03 AUDIT L1793. RQ-35, RQ-04. |
+| B-165 | M2 A04 OA-07 | CONFIRMED | Pointer form as EV-HO L2345-2350 (A04 AUDIT L2157). P2-side facts right: LIM L589-599 (BrokerError, including the 429 classes, core/exceptions.py L243, L261), the SL-only result, the non-LTP branch, OP L3938-3947. |
+
+### B.3 Slice E (15 lines)
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| E-063 | TRM `__init__` L53-98 | CONFIRMED | RQ-32 (clamps TRM L78-81), RQ-36 (defaults L60-70). |
+| E-064 | TRM `start` L102-120 | CONFIRMED | RQ-36. |
+| E-065 | TRM `stop` L122-127 | CONFIRMED | RQ-36 (join 5.0 s; main.py L1756-1760). |
+| E-066 | TRM `_loop` L129-138 | CONFIRMED | RQ-36, RQ-03 (clean path L136-137). |
+| E-067 | TRM `_record_cycle_success` L142-162 | CONFIRMED | RQ-36, RQ-03. |
+| E-068 | TRM `_record_cycle_failure` L164-181 | CONFIRMED | RQ-36. |
+| E-069 | TRM `_crash_alert_due` L183-192 | CONFIRMED | RQ-36. |
+| E-070 | TRM `_fire_crash_alert` L194-214 | CONFIRMED | RQ-36. |
+| E-071 | TRM `health_snapshot` L216-240 | CONFIRMED | RQ-36 (main.py L4080). |
+| E-072 | TRM `_backoff_for` L244-246 | CONFIRMED | RQ-33. |
+| E-073 | TRM `_is_due` L248-258 | CONFIRMED | RQ-33, and RQ-43 (aware subtraction). |
+| E-074 | TRM `run_once` L260-267 | CONFIRMED | RQ-36. |
+| E-075 | TRM `_run_once_locked` L269-324 | CONFIRMED | RQ-01, RQ-02, RQ-03, RQ-37, RQ-34, RQ-24, RQ-06 (and RQ-43 for the clock). |
+| E-076 | TRM `_apply_outcome` L326-383 | CONFIRMED | RQ-35, RQ-33, RQ-04, RQ-30. |
+| E-077 | TRM `_notify` L385-394 | CONFIRMED | RQ-33, RQ-35. |
+
+### B.4 Slice F (18 lines)
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| F | FH-11 | CONFIRMED | TgtOnlyResult LIM L112-128 (RQ-35, RQ-46, RQ-06); ExitLegsResult LIM L73-107 (RQ-11). |
+| F | FH-12 | CONFIRMED | `_circuit_limits` LIM L252-268 at its P2 caller L557; RQ-05. |
+| F | FH-14 | CONFIRMED | OP L3763-3769; RQ-42. |
+| F | FH-17 | CONFIRMED | Calls OP L2753 (RQ-28), L2776 (RQ-46), L3698 (RQ-11, RQ-23), L3856 (RQ-15, RQ-23); body L4576-4635 (RQ-23). |
+| F | FH-18 | CONFIRMED | Branches and records as listed (OP L2660-2823). |
+| F | FH-19 | CONFIRMED | FEE L213-236; RQ-25. |
+| F | FH-20 | CONFIRMED | LIM L527-622; RQ-05, RQ-06, RQ-35, RQ-26. |
+| F | FH-21 | CONFIRMED | OP L444-472, L649-653; RQ-45, RQ-08, RQ-40, RQ-12, RQ-27. |
+| F | FH-22 | CONFIRMED | OP L3361-3429; RQ-45, RQ-44, RQ-08, RQ-07, RQ-27. |
+| F | FH-23 | CONFIRMED | OP L3431-3489; RQ-07, RQ-40, RQ-09. |
+| F | FH-24 | CONFIRMED | OP L3491-3777; branches and records as listed. |
+| F | FH-25 | CORRECTED | RQ-38 covers the classifier's order (SLUnplaceableError first, OP L3341-3342) only. The numeric branch (`exc.context.get("kite_status_code") == 16418`, OP L3343-3346), which A04 OA-04 records as comparing a field the adapter fills with the HTTP status, has no AU2 outcome: proposed RQ-51 (section C). |
+| F | FH-26 | CONFIRMED | Call and consequence only: RQ-39, RQ-13, RQ-31. |
+| F | FH-27 | CONFIRMED | OP L3817-3829; RQ-14. |
+| F | FH-28 | CONFIRMED | OP L3831-3858; RQ-15, RQ-29. |
+| F | FH-29 | CORRECTED | The branch "EXITING, persist (leg EOD), fill map, track" has no outcome for its failure path: OP L3996-3999 logs ERROR "order_placer.emergency_market_exit_track_failed" and the method returns True with the closing order partly or wholly unrecorded (P2-S154): proposed RQ-50 (section C). The other branches and records are right. |
+| F | FH-35 | CONFIRMED | `_LEG_TO_EXIT_REASON` RQ-21; `_PROTOCOL_TO_PRODUCT` RQ-25; `_TERMINAL_ORDER_STATUSES` RQ-35, RQ-15; buffer RQ-41; smart_tgt and breakeven not used in OP L2660-2823 or L3330-4064 or TRM (grep: no occurrence). |
+| F | FH-36 | CORRECTED | "Cited only (D-49, D-52 D1)" right, but the citing records are RQ-05 (LIM L560, OP L2715), RQ-26 (LIM L557-577, "FH-36 cited only", draft L1144, cross-reference L1169) and RQ-29 (OP L3565, draft L1292); RQ-11 does not cite FH-36 or OP L3565 (its block, draft L640-700, names neither). |
+
+### B.5 Slice G (14 lines) and slice H (1 line)
+| Manifest ID | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| G | STUDY 4.1 | CONFIRMED | RQ-01 to RQ-04, RQ-30; MATCH RQ-32 to RQ-37. |
+| G | STUDY 4.2 | CONFIRMED | RQ-05, RQ-06, RQ-25, RQ-26, RQ-28; MATCH RQ-35, RQ-46. |
+| G | STUDY 4.3 | CORRECTED | Records right; FH-25's numeric branch is not covered (proposed RQ-51). |
+| G | STUDY 4.4 | CONFIRMED | RQ-13, RQ-14, RQ-15, RQ-31; MATCH RQ-39. |
+| G | STUDY 4.5 | CORRECTED | Records right; the failure path of the persist, registration and track step (OP L3962-3999) is not covered (proposed RQ-50). |
+| G | STUDY 4.6 | CONFIRMED | RQ-23, RQ-15, RQ-11, RQ-28; MATCH RQ-46. |
+| G | STUDY 4.7 | CONFIRMED | RQ-24, RQ-13, RQ-08, RQ-10, RQ-14. |
+| G | STUDY 4.8 | CONFIRMED | RQ-21, RQ-25, RQ-15; MATCH RQ-32, RQ-41. |
+| G | STUDY 4.9 | CONFIRMED | RQ-09, RQ-22, RQ-26, RQ-27; MATCH RQ-36, RQ-43, RQ-45 (proposed RQ-50 adds an error branch). |
+| G | STUDY 4.10 | CORRECTED | Citing records are RQ-05, RQ-26 and RQ-29, not RQ-11 (see FH-36 above). |
+| G | STUDY 4.11 | CONFIRMED | Section 2.3 (slice B verdicts above). |
+| G | STUDY 4.12 | CONFIRMED | Sections 2.1 and 2.2; the H34 rows map to the records named. |
+| G | STUDY 4.13 | CONFIRMED | SQ-1 and SQ-2 stay P7-S119 and P7-S120 (STUDY section 19 allocation notes; manifest line "P7-S119 to P7-S128 ... AU7"). |
+| G | statements line (214) | CORRECTED | All 210 P2-S statements and the four adopted P2-M statements are cited somewhere in the draft (script AU2_CHECK/tools/uncited_statements.py, read-only); 45 are not cited in a record (sections 3 and 4). Their subjects are covered by records except P2-S154 (the emergency exit's non-atomic persist, registration and track with ERROR and True: proposed RQ-50) and P2-S082 with P2-S081 (the classifier's text and code tests: proposed RQ-51). |
+| H | P7-S129, P7-S130, P7-S132 | CORRECTED | OPEN FOR RAMA preserved; P7-S129 no AU2 record (right); P7-S130: RQ-27 (right); P7-S132 SQ2: RQ-29 (right) but not RQ-06 (its TGT-only abort reaches neither the emergency exit nor the hard kill; section A, RQ-06, and section G, point 7). |
+
+### B.6 E-ID and FH outcome check
+- E-063 to E-077: each of the 15 TRM functions has an outcome; every record cited for it covers it (open point 11, section G).
+- FH rows of the slice: 18 rows; outcomes right except FH-25 (numeric branch: proposed RQ-51), FH-29 (failure path:
+  proposed RQ-50) and FH-36 (citing records). FH-36 is "cited only (D-49, D-52 D1)" with its citing records; FH-37 is
+  cited as a pointer in RQ-27 (P7's), FH-38 is not met by P2's code (no AU2 citation needed).
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

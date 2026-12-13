@@ -522,4 +522,14 @@ STATUS: DONE (11 open points, each with a verdict)
 STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
-STATUS: IN PROGRESS
+STATUS: DONE (7 observations; no STUDY statement or approved record found wrong)
+
+| # | Source | Observation at 970aabf / 5537631 | Effect |
+|---|---|---|---|
+| I-1 | EV-P2 statements used as leads in this check (P2-S031, P2-S080 to P2-S082, P2-S085 to P2-S087, P2-S119, P2-S120, P2-S154, P2-S185, P2-S206 to P2-S208, P2-M01, P2-M02, P2-M04, P2-M05) | None found wrong. P2-S154 (EV-P2 L1177-1184: the emergency exit's persist, fill-map and track step in one try, ERROR "order_placer.emergency_market_exit_track_failed", True returned) is right and is the lead of proposed RQ-50; P2-S080 to P2-S082 (EV-P2 L571-586) are right and lead proposed RQ-51; P2-S081's "the only caller of _add_to_exit_retry is OP L2912" is right and supports the latent basis added in section A. | none |
+| I-2 | EV-P2 P2-S208 (index of points) | Does not index the subjects of P2-S031 and P2-S120 (as the writer's section 11, row 5, says), nor the failure branch of P2-S154 or the numeric half of P2-S080; the index is a lead list, not a record. | none |
+| I-3 | EV-HO (A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md) entries for AU2's 16 inherited and 7 added-side items | Fields as the draft quotes them (section E); nothing wrong found. | none |
+| I-4 | config/expected_managers.yaml L310-316 (legacy census row, HISTORICAL) | "ctor: main.py:2639" and "effect_point: orders/order_placer.py:3849" are stale at 970aabf (OrderPlacer at main.py L3061; `_emergency_market_exit` at OP L3860, its counter at L3873), like L193 and L195 of the same file (the writer's section 11). | none on any record |
+| I-5 | config/system_config.yaml L151-155 (legacy comment and value) | The SLICE2.5-P1 comment says the CNC/delivery lock is "(default false)" and "Stays false until the Slice 2.5 lifecycle + the market-hours real-API proof (T2) pass", while the committed value is `delivery_enabled: true` (L155): a stale text in the committed file (AU2C-IS-012). | none (bears only on the wording of RQ-16 and RQ-25) |
+| I-6 | STUDY P7-S132 SQ2 (STUDY L975) | SQ2 is worded for "a first placement" routed to the emergency exit and the hard kill by a rate-limit abort; the exit retry's re-placement (RQ-29) reaches the same ending with the same TGT-leg outcome (P7-M01). Not an error in the STUDY; the dependency of RQ-29 rests on the route's ending (section G, point 7). | none |
+| I-7 | A04 OA-04 (A04 AUDIT L2115-2127) and A10 AS-13 (AFR L1876), approved records | Consistent with each other and with the code at 970aabf (ZA L313-318; OP L3345-3348); this check relies on them unchanged for the latent bases and proposed RQ-51. | none |

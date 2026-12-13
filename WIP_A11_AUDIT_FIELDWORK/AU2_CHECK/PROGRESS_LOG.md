@@ -31,3 +31,5 @@
 13-Dec-2026 21:54 IST AU2 checker section F DONE (127 items: 109 CONFIRMED, 18 CORRECTED; totals recomputed: KNOWN DEFECT given 0; latent 15; results unchanged); D.3 AU2-IS-012 line reference corrected to L156-158; tools/is_citations.py added (read-only, draft only)
 13-Dec-2026 21:54 IST AU2 checker backup 'section F done': SAVED AND VERIFIED wip/a11-fieldwork @ 1b07a56b
 13-Dec-2026 21:56 IST AU2 checker section G DONE (11 open points: 1 NOT SUPPORTED as KNOWN DEFECT; 2, 4, 5, 8, 10, 11 CONFIRMED; 3 CONFIRMED with two exceptions; 6, 7, 9 CORRECTED)
+13-Dec-2026 21:56 IST AU2 checker backup 'section G done': SAVED AND VERIFIED wip/a11-fieldwork @ 1bb18582
+13-Dec-2026 21:56 IST AU2 checker section I DONE (7 observations; nothing found wrong in STUDY statements or approved records)

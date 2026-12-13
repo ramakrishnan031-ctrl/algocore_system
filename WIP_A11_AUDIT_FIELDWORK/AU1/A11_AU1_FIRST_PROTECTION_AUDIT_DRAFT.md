@@ -1125,7 +1125,7 @@ would use the answer. Existing open items (P7-S132; A10-17; A10-31) are not repe
 | Q-02 | The "exits verified" mark on a trade: was it meant to prove that the stop-loss and target are actually working at the broker, or only that the system recorded the orders it sent, with the values it meant to send? | FP-04 (also FP-15, FP-03) |
 | Q-03 | When the stop-loss and target are placed but the system cannot start watching them (tracking fails), what was meant to happen: cancel both and stop trading, keep them working and only alert, or something else? And when the system stops trading because the protective orders could not be recorded or watched, was it meant to flatten the position at market first? | FP-06, FP-07 |
 | Q-04 | After a restart, if an entry order that was still working before the restart then fills, what was meant to place its stop-loss and target? | FP-16 |
-| Q-05 | On the cover-order route, if the target order fails while the cover order's own stop-loss is working, was that meant to be treated as a breach (stop trading at once) or, as on the limit route after the September fix, as a missed target with the stop still protecting? | FP-19 |
+| Q-05 | On the cover-order route, if the target order fails while the cover order's own stop-loss is working, was that meant to be treated as a breach (stop trading at once) or, as on the limit route under the FIX-190 change, as a missed target with the stop still protecting? | FP-19 |
 
 ## 9. Intent sources cited
 STATUS: IN PROGRESS

@@ -294,7 +294,7 @@ Items for which AU2 is an added side (manifest "also: AU2"; not slice lines):
 | H P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; P7-S129: no AU2 record (AU5); P7-S130: RQ-27; P7-S132 SQ2: RQ-29 and RQ-06 (shutdown part); section 10 |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues after the last record below
+STATUS: DONE (30 records, RQ-01 to RQ-30: 30 ISSUE, 0 UNKNOWN / NOT ESTABLISHED)
 
 ##### RQ-01 — The TGT retry skips under SOFT_KILL as well as HARD_KILL (ISSUE)
 - Area and flow: A11, TGT retry (STUDY 4.1), the kill-switch guard of TGTRetryManager._run_once_locked (E-075); A13's
@@ -1188,6 +1188,118 @@ STATUS: IN PROGRESS, continues after the last record below
 - Cross-reference: A-063; FH-21; FH-22; FH-24 (is_gtt branch, pointer); FH-37 (P7, pointer); RQ-39.
 - Depends on: P7-S130 (OPEN FOR RAMA), for which topic examines the DELIVERY trade queued at a stop.
 - Rama: draft question D-05 (section 8, not asked): was the exit-retry queue meant to survive a restart?
+
+##### RQ-28 — resolve() runs outside a try after the broker placement on both retry paths, and the exit retry's no-resolver branch neither cancels nor kills (ISSUE, latent)
+- Area and flow: A11, TGT-only re-placement (STUDY 4.2; FH-18; FH-17 call L2753) and exit retry (STUDY 4.3; FH-24):
+  OP L2752-2757 and L3657-3664, after the legs are live at the broker and before any orders row exists.
+- Issue category: failure handling; consistency across components (examined: intended against actual; logic and
+  calculation; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: P1's twin of the same step: "Should never happen ... Log CRITICAL so the
+  exits-placed-but-not-persisted state is surfaced." followed by the hard kill (OP L2980-2982, L2988-2991,
+  AU2-IS-066); the TGT-only chain: "Persist the TGT order row, then register for software OCO. Same machinery as
+  place_exits so a TGT fill cancels the SL and closes the trade." (OP L2750-2751, AU2-IS-067) and "The caller
+  (OrderPlacer) owns DB persistence + fill_map registration so a filled retry-TGT triggers the software OCO." (LIM
+  L546-547, AU2-IS-033); resolve() "Raises: ValueError: intent is not one of the four valid intents ...
+  ProductNotSupportedError: broker not in map, OR mapped code is empty/None" (broker/product_resolver.py L106-109,
+  AU2-IS-060). HISTORICAL.
+- Actual code path: TGT-only: with no resolver, OP L2752-2756 cancels the placed TGT (FH-17; no outcome is returned,
+  RQ-23) and returns "failed"; otherwise L2757 calls resolve() outside any try (the try starts at L2768). Exit retry:
+  with no resolver, L3657-3662 logs CRITICAL "order_placer.exit_retry_no_product_resolver" and returns, with no cancel
+  and no hard kill; otherwise L3664 calls resolve() outside any try (the try starts at L3690). In both paths a raise
+  leaves the function with the legs live, no orders row, no fill-map entry and no track.
+- Actual behaviour and effective value: FACT: after a raise at L2757, TRM turns it into "failed" (TRM L314-320) and
+  bumps the count (L356); Guard 2 then finds no TGT row (OP L2697-2700), so each later due attempt can place another
+  TGT; from the exit retry's SL-exists branch (OP L3541) the raise leaves into the feed's callback (RQ-09). After a raise
+  at L3664 or the no-resolver return, the exit retry's queue entry is already gone (OP L3485) and the new SL and TGT stay
+  live with no local trace, where P1 fires the hard kill (OP L2988-2991). Effective value: at the committed
+  product_map (SYS L157-162: INTRADAY "MIS", DELIVERY "CNC", COVER_ORDER "CO", BRACKET_ORDER "") and the intents these
+  paths pass (the TGT path maps the ENTRY product with an "INTRADAY" default, OP L2709; the exit retry passes
+  fill_entry.intent), resolve() returns a code: ProductNotSupportedError needs an empty or missing code
+  (broker/product_resolver.py L117-130) and ValueError an intent outside the four (L111-115); main.py always passes a
+  resolver (main.py L2349, L3070). FACT about the committed files; the production values are UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S069, P2-S070, P2-S111, P2-S208 point 29. The two retry paths handle the same
+  "placed but not persistable" state differently from each other and from P1.
+- Result and classification: ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the
+  persistence step is the mechanism that records placed legs); (b) holds (a raise or a missing resolver always leaves
+  the legs unrecorded); (c) fails (not reachable at the committed wiring and product_map); not given.
+- Severity or impact: latent: the case needs a product_map value or wiring that is not committed. If reached, not
+  minor: live SL and TGT orders with no local row; on the TGT path a further TGT per attempt (up to max_attempts 5,
+  SYS L486-490); on the exit retry no hard kill where P1 fires one.
+- Owner: A11 (both retry paths, A10's file); A04 (ProductResolver, contract); A12 (finding unrecorded broker orders,
+  pointer); A13 (hard kill, call and consequence).
+- Cross-reference: A-064; FH-17; FH-18; FH-24; RQ-09; RQ-11; RQ-23; RQ-24; RQ-45; RQ-46.
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-29 — On the exit retry, a non-BrokerError from the TGT leg escalates a position whose SL is live, and leaves that SL unrecorded and outside the resting-exit cancel (ISSUE, latent)
+- Area and flow: A11, exit retry (STUDY 4.3; FH-24) into the non-LTP branch, the emergency exit (STUDY 4.5; FH-28,
+  FH-29) and the hard-kill helper (FH-26); LIM's leg handling is the first-protection part's (FH-10, pointer); the
+  limiter and the adapter are A04's (contract only); the shutdown route is P7-S132 SQ2's.
+- Issue category: failure handling; weakness (untracked order); intended against actual (examined: intended against
+  actual; logic and calculation; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: an SL-only outcome is not a breach: "the position is STILL protected by the live stop
+  ... The caller keeps the SL and must NOT treat this as POSITION_UNPROTECTED" (LIM L80-86, AU2-IS-031); "A missing TGT
+  is an opportunity cost, not a protection breach." (OP L2959-2960, AU2-IS-065); the resting cancel runs "FIRST so they
+  don't survive as orphans that later re-fire into a naked position" and is "Best-effort" (OP L3877-3878, L3832-3833,
+  AU2-IS-023); "FIX-060: Set shutdown event FIRST so rate limiter aborts immediately" (main.py L1628, AU2-IS-055).
+  HISTORICAL.
+- Actual code path: LIM places the SL (LIM L381-414) and then the TGT inside a try that catches only BrokerError (LIM
+  L465-490). Two other exceptions can leave the TGT leg: the adapter's ValueError for a LIMIT price of 0 or less (ZA
+  L2106-2109, raised in validation before the paper branch and the limiter), reachable because the exit retry computes
+  the TGT with no positivity test (OP L3563-3586; compare OP L2723, L2733-2734) and LIM's band clamp, which would refuse
+  such a price, runs only when a band exists (LIM L319-356, L452-463); and RateLimitAbortedError (core/exceptions.py L284, not a
+  BrokerError) from the limiter's wait when the shutdown event is set (broker/rate_limiter.py L236-244; acquire at ZA
+  L622, outside the adapter's try). The classifier tests the class first and returns False (OP L3341-3359), so OP takes
+  the non-LTP branch: CRITICAL "LIMIT_TRIPLE_EXITS_FAILED_POSITION_UNPROTECTED", _emergency_market_exit, then the hard
+  kill (OP L3587, L3629-3648). The emergency exit's resting cancel selects SL and TGT rows from the orders table (OP
+  L3835-3840); rows for these legs are written only at L3690-3691, after a normal return, so the live SL is not selected,
+  and the closing order is placed (OP L3927-3947).
+- Actual behaviour and effective value: FACT and INTERPRETATION: a position protected by a live SL is flattened and
+  the hard kill fires, and the SL stays live at the broker with no orders row and no fill-map entry; after the flatten
+  fills, that SL can trigger into a flat position. Whether the hard kill's own cancellation reaches it is A13's (call and
+  consequence only). In the shutdown case the emergency order's own acquire can abort the same way, and the emergency
+  exit then returns False (OP L3938-3947; RQ-22) before the hard kill. The client-side BrokerRateLimitError (P2-M05) is
+  a BrokerError: on the TGT leg it gives the SL-only result (RQ-11), on the SL leg the designed non-LTP route (RQ-37).
+  Occurrence: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-M04, P2-M05, P2-S105, P2-S196, P7-S092 (P7-M01). The escalation depends on the
+  exception class, not on whether the SL is live, which contradicts the SL-only rule; the cancel cannot see legs that
+  the failure left unrecorded.
+- Result and classification: ISSUE (latent). FACT; HISTORICAL; INTERPRETATION. KNOWN DEFECT considered for the
+  resting cancel: (a) holds (it is the mechanism for resting legs before an emergency flatten, OP L3877-3878); (b)
+  holds (an SL with no orders row is never selected); (c) not established (the case needs a TGT of 0 or less with no
+  band, or a shutdown abort between the legs); (d) fails (its docstring calls the cancel "Best-effort", OP L3833); not
+  given.
+- Severity or impact: latent: the case needs a non-committed input (a SHORT trade whose computed TGT is 0 or less, with
+  no band) or a shutdown while the TGT leg waits for a token. If reached, not minor: an emergency flatten and a hard
+  kill of a position that had a live SL, and that SL left resting after the flatten.
+- Owner: A11 (exit retry, non-LTP branch and resting cancel, A10's files); first-protection part (LIM's TGT-leg except,
+  pointer); A04 (limiter and adapter validation, contract); A13 (hard kill, call and consequence); A01 (shutdown order,
+  pointer).
+- Cross-reference: FH-24; FH-26; FH-28; FH-29; FH-36 (OP L3565, cited only); R-49 (disposition in AU5); M2 A04 OA-07
+  (pointer); RQ-06; RQ-11; RQ-15; RQ-22; RQ-23; RQ-37.
+- Depends on: P7-S132 (OPEN FOR RAMA), for the shutdown-abort part only (SQ2: which topic examines the route).
+- Rama: not needed for the classification.
+
+##### RQ-30 — The comment "(DEBUG only)" above the flag clear stands over an INFO log (ISSUE, minor, with a MATCH part)
+- Area and flow: A11, TGT retry (STUDY 4.1): _apply_outcome (E-076) for "skipped_closed", "skipped_no_sl" and
+  "skipped_has_tgt".
+- Issue category: intended against actual; stale intent source (examined: intended against actual; flow and state;
+  failure handling (alerts and logs); consistency across components; weakness).
+- Intended behaviour and source: "No longer applicable — clear the flag silently (DEBUG only)." (TRM L347,
+  AU2-IS-007). HISTORICAL.
+- Actual code path: TRM L346-353: clear_needs_tgt_retry (L348), then self._log.info("tgt_retry_manager.cleared", ...)
+  (L349-352) and return; no _notify call.
+- Actual behaviour and effective value: FACT: the clear is logged at INFO, not DEBUG; no notification is sent, which
+  matches "silently" (the MATCH part).
+- Evidence and reasoning: lead P2-S031. The comment and the call differ; the code is the more visible of the two.
+- Result and classification: ISSUE (minor) with a MATCH part. FACT; HISTORICAL. KNOWN DEFECT not considered: (a) fails
+  (no mechanism: the text describes a log level).
+- Severity or impact: minor: no protective order, exit, close, stored status or capital figure changes, and the log is
+  more visible than the comment says, not less.
+- Owner: A11 (TRM).
+- Cross-reference: E-076; RQ-12; RQ-34.
+- Depends on: none.
+- Rama: not needed.
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

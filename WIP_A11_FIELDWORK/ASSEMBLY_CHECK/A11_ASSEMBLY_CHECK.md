@@ -65,15 +65,1197 @@ BRIEF_P1.md to BRIEF_P7.md, which BRIEF_ASSEMBLY section 1 lists as "read as nee
 A.3 Counts: CONFIRMED 43 (40 files, 2 heads, the assembler's start log); CORRECTED 0; MISSED 0.
 
 ## B. The seven part evidence files, statement by statement
-STATUS: IN PROGRESS, continues at EV-P7 (saved 13-Dec-2026 12:28 IST)
+STATUS: DONE (13-Dec-2026 12:35 IST)
 
-Working notes (to be replaced by the final section):
-- Mechanical tests (tools/b_mech.py) run on all seven parts: IDs, order, Check lines, unchanged texts, Draft wording quotes.
-- Read so far: EV-P1 35; EV-P2 21; EV-P3 17; EV-P4 15; EV-P5 25; EV-P6 13 changed + 3 added (16).
-  Candidate findings: E4 line precisions on adopted MISSED items kept only in Resolution lines (P1-M01, P4-M01,
-  P4-M02); P2-S044 follows R2's L264-267 without an E4 marker or Resolution line; P6-S142 (N-13): label OPEN QUESTION
-  and "Which topic holds them?" kept although R6 H5-1 says not a scope question; inserted clause beyond the one phrase
-  the record names, while its Resolution line says only that phrase changed. Observation: P3-M03 path broken.
+Method: tools/acparse.py splits every evidence file into its statement blocks (P<n>-Snnn and P<n>-Mnn) and each block
+into final text, marker lines, Check line, Resolution line and Draft wording quote; tools/b_mech.py, b_diffline.py,
+b_nonstmt.py, b_paradiff.py, b_tables.py, b_mitems.py and b_p7m.py compare them mechanically with the draft, the check
+(sections A and B) and the records. Every changed and every added statement (156 + 26) was then read against its
+sources (tools/b_show.py), in batches logged in PROGRESS_LOG.md.
+
+B.1 IDs and order. Every draft statement ID appears once, in draft order: P1 164, P2 210, P3 118, P4 193, P5 123,
+P6 143, P7 133 (1,084), plus 26 added M items (P1 4, P2 4, P3 5, P4 3, P5 5, P6 3, P7 2); total 1,110, equal to each
+evidence header and to the assembly log's counts. P2-M03 is named in EV-P2's revision history as the check's added
+item. Verdict: CONFIRMED.
+
+B.2 Unchanged statements. 928 statements carry no marker; each final text equals its draft text character for
+character after whitespace joining (b_mech.py). Verdict: CONFIRMED 928.
+
+B.3 Check lines. 1,081 of the 1,084 Check lines equal the check's verdict and note verbatim. The other three differ only
+by the recorded paper-mode removals of rule 8 and each carries a Resolution line saying so: P2-S088 (EV-P2 L614),
+P5-S105 (EV-P5 L1323), P5-S107 (EV-P5 L1371). Verdict: CONFIRMED.
+
+B.4 Draft wording quotes. Every changed statement carries a Draft wording quote; all 156 equal the draft text
+(0 differences). Verdict: CONFIRMED.
+
+B.5 Changed and added texts. All 156 changed statements and all 26 added items were read against the check verdict,
+the E4 record points and the binding record. The M items equal the check's section B text except for E4 precisions,
+each with a marker or Resolution line: P1-M02, P1-M03, P5-M03, P5-M05 (OM written as broker/order_monitor.py),
+P6-M03 (L531), P7-M01 ("attempted", BC-02). Results:
+- 153 changed and 23 added CONFIRMED (changed: 2 MISSED, 1 CORRECTED; added: 3 CORRECTED).
+- AC-01 (CORRECTED, three added items): E4 line precisions kept only in Resolution lines while the text keeps the
+  check's lines. P1-M01 EV-P1 L113 reads "broker/rate_limiter.py L235-244"; R2 section 4, M01 makes it L236-244 (R2
+  header: "two rate-limiter line references made exact"). P4-M01 EV-P4 L712 reads "MON L1252-1262"; R4 section 3 gives
+  L1250-1262. P4-M02 EV-P4 L442 reads "KS L1602-1603"; R4 section 3 gives L1600-1603. Assembly log notes N-02 and N-08
+  record the choice; it is unlike N-04, N-11 and N-15, where record precisions were applied to the text with an E4
+  marker. Right text: the record's lines, with "(corrected at E4: <record>, <point>)".
+- AC-02 (MISSED): P1-S123 EV-P1 L1319 applies Claude's added delivery_enabled correction from R2 section 3 without a
+  Resolution line, although the record adds to the check's verdict (rule 3). EV-P1 revision history L5 states that
+  P1-S120, P1-S123, P1-S124, P1-S145, P1-S154, P1-S159 and P1-S164 carry Resolution lines; none of the seven has one.
+- AC-03 (MISSED): P2-S044 EV-P2 L301 uses R2's L264-267 (the check gives L266-267) without an E4 marker or a
+  Resolution line. Format only, same family: P3-S034, P3-S036, P3-S046, P6-S087 and P6-S102 put record detail into the
+  text and carry a Resolution line but no "(corrected at E4: ...)" marker.
+- AC-04 (CORRECTED): P6-S142 EV-P6 L1698-1706 inserts the clause "the Master System Investigation Index gives reports/
+  to A15 (Paths, index L183) and scripts/backup_restore_drill.py to A03 (Appendix A, L290)," beyond the one replacement
+  that R6 H5-1 directs, while the Resolution line says the record changes only that phrase. The label OPEN QUESTION and
+  "Which topic holds them?" are kept (assembly note N-13, held for Claude). The index lines are right (index L183,
+  L290 read), but the insertion is not in the record. Right text: the draft text with only the R6 H5-1 replacement;
+  the rest held for Claude under N-13.
+- AC-05 (CORRECTED): EV-P7 revision history L5 says the 12 E4-only statements, P7-S095 among them, each take label FACT
+  in place of OPEN QUESTION; P7-S095 was FACT in the draft and stays FACT (EV-P7 L1336). Right text: name the statements
+  whose label changed, without P7-S095.
+Observations (no finding): P3-M03 EV-P3 L1750-1751 keeps the check's broken path text (as the check wrote it, like
+H-4); P7-S013 EV-P7 L234 joins "scripts/preflight/checks/ state.py" without a marker; P5-S105's Check line keeps "OM"
+and its Resolution line explains; P5-S119 item (l) EV-P5 L2027 lists scripts/backfill_closure_source_w8.py under A19,
+which contradicts corrected P5-S091 (A12's, index L309) - an uncovered issue routed to Notes for Claude as N-09
+(rule 7), so the text is CONFIRMED and the point is taken up in section J.
+
+B.6 Paper mode (rule 8). No evidence file keeps the removed paper-mode wording except where the source is itself
+paper-only: P7-S015 names SS L1125 as paper-only (EV-P7 L265). Verdict: CONFIRMED.
+
+B.7 Tables. 352 rows in 4 drafts' tables (P1 55, P3 15, P5 13, P7 269) are all present. Changed rows: P1 5 (S108 1,
+S123 2, S131 2); P7 26 (S009 1, S012 1, S014 1, S024 2, S044 3, S054 1, S055 5, S064 1, S072 2, S091 3, S101 3, S106 3);
+each changed row is quoted in the Draft wording. P1-S160 adds the A05 row (R2). P7-S101 changes rows 1, 4 and 5 as R8
+section 2 directs. Verdict: CONFIRMED.
+
+B.8 Non-statement text and headers. Outside the statements, the evidence files differ from the drafts only by the
+recorded E4 changes: P1 L1106, L1146; P2 L239, L973, L1161 and 22 item lines; P3 L1051, L1090, L1104; P5 L1161; P6
+L1063, L1146. Each header follows BRIEF_ASSEMBLY section 5 (Source lines name 970aabf3c78d, D-07, accounts.csv, "no
+broker" and 1c164c94082b; section 0 present). Verdict: CONFIRMED.
+
+B.9 Verdict table, one row per statement (1,110 rows).
+
+| ID | Evidence file:line | Form | Verdict | Source of any change |
+|---|---|---|---|---|
+| P1-S001 | EV-P1 L50 | unchanged | CONFIRMED | — |
+| P1-S002 | EV-P1 L58 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S002; corrected at E4: Round 2 record, section 3 |
+| P1-S003 | EV-P1 L91 | unchanged | CONFIRMED | — |
+| P1-M01 | EV-P1 L101 | added | CORRECTED (AC-01) | check section B; P1 CHECK B |
+| P1-S004 | EV-P1 L123 | unchanged | CONFIRMED | — |
+| P1-S005 | EV-P1 L131 | unchanged | CONFIRMED | — |
+| P1-S006 | EV-P1 L137 | unchanged | CONFIRMED | — |
+| P1-S007 | EV-P1 L144 | unchanged | CONFIRMED | — |
+| P1-S008 | EV-P1 L154 | unchanged | CONFIRMED | — |
+| P1-S009 | EV-P1 L168 | unchanged | CONFIRMED | — |
+| P1-S010 | EV-P1 L173 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S010 |
+| P1-S011 | EV-P1 L190 | unchanged | CONFIRMED | — |
+| P1-S012 | EV-P1 L196 | unchanged | CONFIRMED | — |
+| P1-S013 | EV-P1 L206 | unchanged | CONFIRMED | — |
+| P1-S014 | EV-P1 L215 | unchanged | CONFIRMED | — |
+| P1-S015 | EV-P1 L220 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S015 |
+| P1-S016 | EV-P1 L243 | unchanged | CONFIRMED | — |
+| P1-S017 | EV-P1 L253 | unchanged | CONFIRMED | — |
+| P1-S018 | EV-P1 L259 | unchanged | CONFIRMED | — |
+| P1-S019 | EV-P1 L267 | unchanged | CONFIRMED | — |
+| P1-S020 | EV-P1 L277 | unchanged | CONFIRMED | — |
+| P1-S021 | EV-P1 L282 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S021 |
+| P1-S022 | EV-P1 L296 | unchanged | CONFIRMED | — |
+| P1-S023 | EV-P1 L302 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S023 |
+| P1-S024 | EV-P1 L317 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+| P1-S025 | EV-P1 L332 | unchanged | CONFIRMED | — |
+| P1-S026 | EV-P1 L337 | unchanged | CONFIRMED | — |
+| P1-S027 | EV-P1 L347 | unchanged | CONFIRMED | — |
+| P1-S028 | EV-P1 L357 | unchanged | CONFIRMED | — |
+| P1-S029 | EV-P1 L365 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S029 |
+| P1-S030 | EV-P1 L394 | unchanged | CONFIRMED | — |
+| P1-S031 | EV-P1 L411 | unchanged | CONFIRMED | — |
+| P1-S032 | EV-P1 L416 | unchanged | CONFIRMED | — |
+| P1-S033 | EV-P1 L422 | unchanged | CONFIRMED | — |
+| P1-S034 | EV-P1 L434 | unchanged | CONFIRMED | — |
+| P1-S035 | EV-P1 L440 | unchanged | CONFIRMED | — |
+| P1-S036 | EV-P1 L446 | unchanged | CONFIRMED | — |
+| P1-S037 | EV-P1 L459 | changed | CONFIRMED | corrected at E4: Round 2 record, section 7, P2-M04; section 11, C-1 |
+| P1-S038 | EV-P1 L485 | unchanged | CONFIRMED | — |
+| P1-S039 | EV-P1 L490 | unchanged | CONFIRMED | — |
+| P1-S040 | EV-P1 L496 | unchanged | CONFIRMED | — |
+| P1-S041 | EV-P1 L502 | unchanged | CONFIRMED | — |
+| P1-S042 | EV-P1 L512 | unchanged | CONFIRMED | — |
+| P1-S043 | EV-P1 L520 | unchanged | CONFIRMED | — |
+| P1-S044 | EV-P1 L529 | unchanged | CONFIRMED | — |
+| P1-S045 | EV-P1 L536 | unchanged | CONFIRMED | — |
+| P1-S046 | EV-P1 L543 | unchanged | CONFIRMED | — |
+| P1-S047 | EV-P1 L547 | unchanged | CONFIRMED | — |
+| P1-S048 | EV-P1 L554 | unchanged | CONFIRMED | — |
+| P1-S049 | EV-P1 L558 | unchanged | CONFIRMED | — |
+| P1-S050 | EV-P1 L563 | unchanged | CONFIRMED | — |
+| P1-S051 | EV-P1 L568 | unchanged | CONFIRMED | — |
+| P1-S052 | EV-P1 L574 | unchanged | CONFIRMED | — |
+| P1-S053 | EV-P1 L580 | unchanged | CONFIRMED | — |
+| P1-S054 | EV-P1 L584 | unchanged | CONFIRMED | — |
+| P1-S055 | EV-P1 L589 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S055 |
+| P1-S056 | EV-P1 L615 | unchanged | CONFIRMED | — |
+| P1-S057 | EV-P1 L622 | unchanged | CONFIRMED | — |
+| P1-S058 | EV-P1 L627 | unchanged | CONFIRMED | — |
+| P1-S059 | EV-P1 L636 | unchanged | CONFIRMED | — |
+| P1-S060 | EV-P1 L642 | unchanged | CONFIRMED | — |
+| P1-S061 | EV-P1 L656 | unchanged | CONFIRMED | — |
+| P1-S062 | EV-P1 L665 | unchanged | CONFIRMED | — |
+| P1-S063 | EV-P1 L675 | unchanged | CONFIRMED | — |
+| P1-S064 | EV-P1 L679 | unchanged | CONFIRMED | — |
+| P1-S065 | EV-P1 L684 | unchanged | CONFIRMED | — |
+| P1-S066 | EV-P1 L692 | unchanged | CONFIRMED | — |
+| P1-S067 | EV-P1 L699 | unchanged | CONFIRMED | — |
+| P1-S068 | EV-P1 L705 | unchanged | CONFIRMED | — |
+| P1-S069 | EV-P1 L712 | unchanged | CONFIRMED | — |
+| P1-S070 | EV-P1 L717 | unchanged | CONFIRMED | — |
+| P1-S071 | EV-P1 L721 | unchanged | CONFIRMED | — |
+| P1-S072 | EV-P1 L725 | unchanged | CONFIRMED | — |
+| P1-S073 | EV-P1 L732 | unchanged | CONFIRMED | — |
+| P1-S074 | EV-P1 L738 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S074 |
+| P1-S075 | EV-P1 L756 | unchanged | CONFIRMED | — |
+| P1-S076 | EV-P1 L764 | unchanged | CONFIRMED | — |
+| P1-S077 | EV-P1 L774 | unchanged | CONFIRMED | — |
+| P1-S078 | EV-P1 L782 | unchanged | CONFIRMED | — |
+| P1-S079 | EV-P1 L790 | unchanged | CONFIRMED | — |
+| P1-S080 | EV-P1 L798 | unchanged | CONFIRMED | — |
+| P1-S081 | EV-P1 L805 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S081 |
+| P1-S082 | EV-P1 L840 | unchanged | CONFIRMED | — |
+| P1-S083 | EV-P1 L852 | unchanged | CONFIRMED | — |
+| P1-S084 | EV-P1 L868 | unchanged | CONFIRMED | — |
+| P1-S085 | EV-P1 L874 | unchanged | CONFIRMED | — |
+| P1-S086 | EV-P1 L886 | unchanged | CONFIRMED | — |
+| P1-S087 | EV-P1 L892 | unchanged | CONFIRMED | — |
+| P1-S088 | EV-P1 L901 | unchanged | CONFIRMED | — |
+| P1-S089 | EV-P1 L909 | unchanged | CONFIRMED | — |
+| P1-S090 | EV-P1 L921 | unchanged | CONFIRMED | — |
+| P1-S091 | EV-P1 L931 | unchanged | CONFIRMED | — |
+| P1-S092 | EV-P1 L942 | unchanged | CONFIRMED | — |
+| P1-S093 | EV-P1 L952 | unchanged | CONFIRMED | — |
+| P1-S094 | EV-P1 L957 | unchanged | CONFIRMED | — |
+| P1-S095 | EV-P1 L963 | unchanged | CONFIRMED | — |
+| P1-S096 | EV-P1 L972 | unchanged | CONFIRMED | — |
+| P1-S097 | EV-P1 L981 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S097 |
+| P1-S098 | EV-P1 L1008 | unchanged | CONFIRMED | — |
+| P1-S099 | EV-P1 L1022 | unchanged | CONFIRMED | — |
+| P1-S100 | EV-P1 L1033 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S100; corrected at E4: Round 2 record, section 3 |
+| P1-S101 | EV-P1 L1068 | unchanged | CONFIRMED | — |
+| P1-S102 | EV-P1 L1075 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S102; corrected at E4: Round 2 record, section 3 |
+| P1-S103 | EV-P1 L1126 | unchanged | CONFIRMED | — |
+| P1-S104 | EV-P1 L1130 | unchanged | CONFIRMED | — |
+| P1-S105 | EV-P1 L1139 | unchanged | CONFIRMED | — |
+| P1-S106 | EV-P1 L1148 | unchanged | CONFIRMED | — |
+| P1-S107 | EV-P1 L1156 | unchanged | CONFIRMED | — |
+| P1-S108 | EV-P1 L1162 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S108 |
+| P1-S109 | EV-P1 L1176 | unchanged | CONFIRMED | — |
+| P1-S110 | EV-P1 L1184 | unchanged | CONFIRMED | — |
+| P1-S111 | EV-P1 L1193 | unchanged | CONFIRMED | — |
+| P1-S112 | EV-P1 L1203 | unchanged | CONFIRMED | — |
+| P1-S113 | EV-P1 L1211 | unchanged | CONFIRMED | — |
+| P1-S114 | EV-P1 L1218 | unchanged | CONFIRMED | — |
+| P1-S115 | EV-P1 L1227 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S115 |
+| P1-S116 | EV-P1 L1240 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S116 |
+| P1-S117 | EV-P1 L1263 | unchanged | CONFIRMED | — |
+| P1-S118 | EV-P1 L1275 | unchanged | CONFIRMED | — |
+| P1-S119 | EV-P1 L1282 | unchanged | CONFIRMED | — |
+| P1-S120 | EV-P1 L1292 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S120; corrected at E4: Round 2 record, section 2 (F-1 |
+| P1-S121 | EV-P1 L1308 | unchanged | CONFIRMED | — |
+| P1-S122 | EV-P1 L1311 | unchanged | CONFIRMED | — |
+| P1-S123 | EV-P1 L1319 | changed | MISSED (AC-02) | corrected at check: P1 CHECK A, P1-S123; corrected at E4: Round 2 record, section 2 (F-1), row system.smart_tgt.enabled; section 3, row system.delivery_enabled |
+| P1-S124 | EV-P1 L1336 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S124; corrected at E4: Round 2 record, section 2 (F-1 |
+| P1-M03 | EV-P1 L1351 | added | CONFIRMED | check section B; P1 CHECK B; corrected at E4: Round 2 record, section 2 (F-1); section 4, M03 |
+| P1-M04 | EV-P1 L1375 | added | CONFIRMED | check section B; P1 CHECK B |
+| P1-S125 | EV-P1 L1392 | unchanged | CONFIRMED | — |
+| P1-S126 | EV-P1 L1407 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S126 |
+| P1-S127 | EV-P1 L1422 | unchanged | CONFIRMED | — |
+| P1-S128 | EV-P1 L1430 | unchanged | CONFIRMED | — |
+| P1-S157 | EV-P1 L1435 | unchanged | CONFIRMED | — |
+| P1-S129 | EV-P1 L1446 | unchanged | CONFIRMED | — |
+| P1-S130 | EV-P1 L1452 | unchanged | CONFIRMED | — |
+| P1-S131 | EV-P1 L1463 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S131 |
+| P1-S137 | EV-P1 L1495 | unchanged | CONFIRMED | — |
+| P1-M02 | EV-P1 L1502 | added | CONFIRMED | check section B; P1 CHECK B; corrected at E4: Round 2 record, section 4, M02 |
+| P1-S132 | EV-P1 L1526 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S132 |
+| P1-S133 | EV-P1 L1545 | unchanged | CONFIRMED | — |
+| P1-S134 | EV-P1 L1551 | unchanged | CONFIRMED | — |
+| P1-S135 | EV-P1 L1558 | unchanged | CONFIRMED | — |
+| P1-S136 | EV-P1 L1566 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S136 |
+| P1-S138 | EV-P1 L1584 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S138 |
+| P1-S139 | EV-P1 L1603 | unchanged | CONFIRMED | — |
+| P1-S140 | EV-P1 L1611 | unchanged | CONFIRMED | — |
+| P1-S141 | EV-P1 L1623 | unchanged | CONFIRMED | — |
+| P1-S142 | EV-P1 L1628 | unchanged | CONFIRMED | — |
+| P1-S143 | EV-P1 L1652 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+| P1-S144 | EV-P1 L1672 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S144 |
+| P1-S145 | EV-P1 L1712 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S145; corrected at E4: Round 2 record, section 2 (F-1 |
+| P1-S146 | EV-P1 L1752 | unchanged | CONFIRMED | — |
+| P1-S147 | EV-P1 L1771 | unchanged | CONFIRMED | — |
+| P1-S148 | EV-P1 L1789 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S148 |
+| P1-S149 | EV-P1 L1807 | unchanged | CONFIRMED | — |
+| P1-S150 | EV-P1 L1816 | unchanged | CONFIRMED | — |
+| P1-S151 | EV-P1 L1829 | unchanged | CONFIRMED | — |
+| P1-S152 | EV-P1 L1848 | unchanged | CONFIRMED | — |
+| P1-S153 | EV-P1 L1859 | unchanged | CONFIRMED | — |
+| P1-S154 | EV-P1 L1870 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S154; corrected at E4: Round 2 record, section 2 (F-1 |
+| P1-S155 | EV-P1 L1891 | unchanged | CONFIRMED | — |
+| P1-S156 | EV-P1 L1899 | unchanged | CONFIRMED | — |
+| P1-S158 | EV-P1 L1913 | unchanged | CONFIRMED | — |
+| P1-S159 | EV-P1 L1929 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S159; corrected at E4: Round 2 record, section 2 (F-1); section 3, P1-S055 |
+| P1-S160 | EV-P1 L2012 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S160 |
+| P1-S161 | EV-P1 L2031 | unchanged | CONFIRMED | — |
+| P1-S162 | EV-P1 L2042 | unchanged | CONFIRMED | — |
+| P1-S163 | EV-P1 L2051 | unchanged | CONFIRMED | — |
+| P1-S164 | EV-P1 L2064 | changed | CONFIRMED | corrected at check: P1 CHECK A, P1-S164; corrected at E4: Round 2 record, section 3, S164; section 5 |
+| P2-S001 | EV-P2 L47 | unchanged | CONFIRMED | — |
+| P2-S002 | EV-P2 L52 | unchanged | CONFIRMED | — |
+| P2-S003 | EV-P2 L58 | unchanged | CONFIRMED | — |
+| P2-S004 | EV-P2 L66 | unchanged | CONFIRMED | — |
+| P2-S005 | EV-P2 L70 | unchanged | CONFIRMED | — |
+| P2-S006 | EV-P2 L78 | unchanged | CONFIRMED | — |
+| P2-S007 | EV-P2 L83 | unchanged | CONFIRMED | — |
+| P2-S008 | EV-P2 L88 | unchanged | CONFIRMED | — |
+| P2-S009 | EV-P2 L91 | unchanged | CONFIRMED | — |
+| P2-S010 | EV-P2 L96 | unchanged | CONFIRMED | — |
+| P2-S011 | EV-P2 L102 | unchanged | CONFIRMED | — |
+| P2-S012 | EV-P2 L106 | unchanged | CONFIRMED | — |
+| P2-S013 | EV-P2 L111 | unchanged | CONFIRMED | — |
+| P2-S014 | EV-P2 L115 | unchanged | CONFIRMED | — |
+| P2-S015 | EV-P2 L120 | unchanged | CONFIRMED | — |
+| P2-S016 | EV-P2 L124 | unchanged | CONFIRMED | — |
+| P2-S017 | EV-P2 L130 | unchanged | CONFIRMED | — |
+| P2-S018 | EV-P2 L139 | unchanged | CONFIRMED | — |
+| P2-S019 | EV-P2 L143 | unchanged | CONFIRMED | — |
+| P2-S020 | EV-P2 L148 | unchanged | CONFIRMED | — |
+| P2-S021 | EV-P2 L155 | unchanged | CONFIRMED | — |
+| P2-S022 | EV-P2 L159 | unchanged | CONFIRMED | — |
+| P2-S023 | EV-P2 L164 | unchanged | CONFIRMED | — |
+| P2-S024 | EV-P2 L168 | unchanged | CONFIRMED | — |
+| P2-S025 | EV-P2 L177 | unchanged | CONFIRMED | — |
+| P2-S026 | EV-P2 L182 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S026 |
+| P2-S027 | EV-P2 L195 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S027 |
+| P2-S028 | EV-P2 L212 | unchanged | CONFIRMED | — |
+| P2-S029 | EV-P2 L218 | unchanged | CONFIRMED | — |
+| P2-S030 | EV-P2 L225 | unchanged | CONFIRMED | — |
+| P2-S031 | EV-P2 L229 | unchanged | CONFIRMED | — |
+| P2-S032 | EV-P2 L233 | unchanged | CONFIRMED | — |
+| P2-S033 | EV-P2 L239 | unchanged | CONFIRMED | — |
+| P2-S034 | EV-P2 L245 | unchanged | CONFIRMED | — |
+| P2-S035 | EV-P2 L252 | unchanged | CONFIRMED | — |
+| P2-S036 | EV-P2 L261 | unchanged | CONFIRMED | — |
+| P2-S037 | EV-P2 L265 | unchanged | CONFIRMED | — |
+| P2-S038 | EV-P2 L269 | unchanged | CONFIRMED | — |
+| P2-S039 | EV-P2 L274 | unchanged | CONFIRMED | — |
+| P2-S040 | EV-P2 L281 | unchanged | CONFIRMED | — |
+| P2-S041 | EV-P2 L285 | unchanged | CONFIRMED | — |
+| P2-S042 | EV-P2 L289 | unchanged | CONFIRMED | — |
+| P2-S043 | EV-P2 L296 | unchanged | CONFIRMED | — |
+| P2-S044 | EV-P2 L301 | changed | MISSED (AC-03) | corrected at check: P2 CHECK A, P2-S044 |
+| P2-S045 | EV-P2 L316 | unchanged | CONFIRMED | — |
+| P2-S046 | EV-P2 L323 | unchanged | CONFIRMED | — |
+| P2-S047 | EV-P2 L337 | unchanged | CONFIRMED | — |
+| P2-S048 | EV-P2 L342 | unchanged | CONFIRMED | — |
+| P2-S049 | EV-P2 L348 | unchanged | CONFIRMED | — |
+| P2-S050 | EV-P2 L353 | unchanged | CONFIRMED | — |
+| P2-S051 | EV-P2 L358 | unchanged | CONFIRMED | — |
+| P2-S052 | EV-P2 L363 | unchanged | CONFIRMED | — |
+| P2-S053 | EV-P2 L369 | unchanged | CONFIRMED | — |
+| P2-S054 | EV-P2 L375 | unchanged | CONFIRMED | — |
+| P2-S055 | EV-P2 L384 | unchanged | CONFIRMED | — |
+| P2-S056 | EV-P2 L390 | unchanged | CONFIRMED | — |
+| P2-S057 | EV-P2 L394 | unchanged | CONFIRMED | — |
+| P2-S058 | EV-P2 L399 | unchanged | CONFIRMED | — |
+| P2-S059 | EV-P2 L403 | unchanged | CONFIRMED | — |
+| P2-S060 | EV-P2 L408 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S060 |
+| P2-S061 | EV-P2 L424 | unchanged | CONFIRMED | — |
+| P2-S062 | EV-P2 L428 | unchanged | CONFIRMED | — |
+| P2-S063 | EV-P2 L432 | unchanged | CONFIRMED | — |
+| P2-S064 | EV-P2 L440 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S064 |
+| P2-S065 | EV-P2 L449 | unchanged | CONFIRMED | — |
+| P2-S066 | EV-P2 L457 | unchanged | CONFIRMED | — |
+| P2-M02 | EV-P2 L460 | added | CONFIRMED | check section B; P2 CHECK B |
+| P2-S067 | EV-P2 L485 | unchanged | CONFIRMED | — |
+| P2-S068 | EV-P2 L488 | unchanged | CONFIRMED | — |
+| P2-S069 | EV-P2 L493 | unchanged | CONFIRMED | — |
+| P2-S070 | EV-P2 L499 | unchanged | CONFIRMED | — |
+| P2-S071 | EV-P2 L504 | unchanged | CONFIRMED | — |
+| P2-S072 | EV-P2 L512 | unchanged | CONFIRMED | — |
+| P2-S073 | EV-P2 L520 | unchanged | CONFIRMED | — |
+| P2-S074 | EV-P2 L524 | unchanged | CONFIRMED | — |
+| P2-S075 | EV-P2 L529 | unchanged | CONFIRMED | — |
+| P2-S076 | EV-P2 L542 | unchanged | CONFIRMED | — |
+| P2-S077 | EV-P2 L547 | unchanged | CONFIRMED | — |
+| P2-S078 | EV-P2 L553 | unchanged | CONFIRMED | — |
+| P2-S079 | EV-P2 L559 | unchanged | CONFIRMED | — |
+| P2-S080 | EV-P2 L566 | unchanged | CONFIRMED | — |
+| P2-S081 | EV-P2 L573 | unchanged | CONFIRMED | — |
+| P2-S082 | EV-P2 L577 | unchanged | CONFIRMED | — |
+| P2-S083 | EV-P2 L583 | unchanged | CONFIRMED | — |
+| P2-S084 | EV-P2 L588 | unchanged | CONFIRMED | — |
+| P2-S085 | EV-P2 L596 | unchanged | CONFIRMED | — |
+| P2-S086 | EV-P2 L602 | unchanged | CONFIRMED | — |
+| P2-S087 | EV-P2 L609 | unchanged | CONFIRMED | — |
+| P2-S088 | EV-P2 L614 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+| P2-S089 | EV-P2 L623 | unchanged | CONFIRMED | — |
+| P2-S090 | EV-P2 L628 | unchanged | CONFIRMED | — |
+| P2-S091 | EV-P2 L634 | unchanged | CONFIRMED | — |
+| P2-S092 | EV-P2 L638 | unchanged | CONFIRMED | — |
+| P2-S093 | EV-P2 L646 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S093 |
+| P2-S094 | EV-P2 L662 | unchanged | CONFIRMED | — |
+| P2-S095 | EV-P2 L667 | unchanged | CONFIRMED | — |
+| P2-S096 | EV-P2 L674 | unchanged | CONFIRMED | — |
+| P2-S097 | EV-P2 L678 | unchanged | CONFIRMED | — |
+| P2-S098 | EV-P2 L683 | unchanged | CONFIRMED | — |
+| P2-S099 | EV-P2 L689 | unchanged | CONFIRMED | — |
+| P2-S100 | EV-P2 L694 | unchanged | CONFIRMED | — |
+| P2-S101 | EV-P2 L697 | unchanged | CONFIRMED | — |
+| P2-S102 | EV-P2 L702 | unchanged | CONFIRMED | — |
+| P2-S103 | EV-P2 L707 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S103 |
+| P2-S104 | EV-P2 L726 | unchanged | CONFIRMED | — |
+| P2-S105 | EV-P2 L729 | unchanged | CONFIRMED | — |
+| P2-S106 | EV-P2 L736 | unchanged | CONFIRMED | — |
+| P2-S107 | EV-P2 L741 | unchanged | CONFIRMED | — |
+| P2-S108 | EV-P2 L749 | unchanged | CONFIRMED | — |
+| P2-S109 | EV-P2 L752 | unchanged | CONFIRMED | — |
+| P2-S110 | EV-P2 L755 | unchanged | CONFIRMED | — |
+| P2-S111 | EV-P2 L759 | unchanged | CONFIRMED | — |
+| P2-S112 | EV-P2 L764 | unchanged | CONFIRMED | — |
+| P2-S113 | EV-P2 L770 | unchanged | CONFIRMED | — |
+| P2-S114 | EV-P2 L776 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S114 |
+| P2-S115 | EV-P2 L790 | unchanged | CONFIRMED | — |
+| P2-S116 | EV-P2 L796 | unchanged | CONFIRMED | — |
+| P2-M01 | EV-P2 L802 | added | CONFIRMED | check section B; P2 CHECK B |
+| P2-M04 | EV-P2 L817 | added | CONFIRMED | check section B; P2 CHECK B |
+| P2-S117 | EV-P2 L846 | unchanged | CONFIRMED | — |
+| P2-S118 | EV-P2 L854 | unchanged | CONFIRMED | — |
+| P2-S119 | EV-P2 L865 | unchanged | CONFIRMED | — |
+| P2-S120 | EV-P2 L873 | unchanged | CONFIRMED | — |
+| P2-S121 | EV-P2 L879 | unchanged | CONFIRMED | — |
+| P2-S122 | EV-P2 L888 | unchanged | CONFIRMED | — |
+| P2-S123 | EV-P2 L892 | unchanged | CONFIRMED | — |
+| P2-S124 | EV-P2 L897 | unchanged | CONFIRMED | — |
+| P2-S125 | EV-P2 L902 | unchanged | CONFIRMED | — |
+| P2-S126 | EV-P2 L907 | unchanged | CONFIRMED | — |
+| P2-S127 | EV-P2 L913 | unchanged | CONFIRMED | — |
+| P2-S128 | EV-P2 L918 | unchanged | CONFIRMED | — |
+| P2-S129 | EV-P2 L925 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S129 |
+| P2-S130 | EV-P2 L935 | unchanged | CONFIRMED | — |
+| P2-S131 | EV-P2 L942 | unchanged | CONFIRMED | — |
+| P2-S132 | EV-P2 L948 | unchanged | CONFIRMED | — |
+| P2-S133 | EV-P2 L952 | unchanged | CONFIRMED | — |
+| P2-S134 | EV-P2 L964 | unchanged | CONFIRMED | — |
+| P2-S135 | EV-P2 L972 | unchanged | CONFIRMED | — |
+| P2-S136 | EV-P2 L980 | unchanged | CONFIRMED | — |
+| P2-S137 | EV-P2 L988 | unchanged | CONFIRMED | — |
+| P2-S138 | EV-P2 L997 | unchanged | CONFIRMED | — |
+| P2-S139 | EV-P2 L1003 | changed | CONFIRMED | corrected at E4: Round 2 record, section 6, S139, correction added by Claude |
+| P2-S140 | EV-P2 L1022 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S140 |
+| P2-S141 | EV-P2 L1042 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S141 |
+| P2-S142 | EV-P2 L1061 | unchanged | CONFIRMED | — |
+| P2-S143 | EV-P2 L1068 | unchanged | CONFIRMED | — |
+| P2-S144 | EV-P2 L1075 | unchanged | CONFIRMED | — |
+| P2-S145 | EV-P2 L1080 | unchanged | CONFIRMED | — |
+| P2-S146 | EV-P2 L1091 | unchanged | CONFIRMED | — |
+| P2-S147 | EV-P2 L1099 | unchanged | CONFIRMED | — |
+| P2-S148 | EV-P2 L1108 | unchanged | CONFIRMED | — |
+| P2-S149 | EV-P2 L1116 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S149 |
+| P2-S150 | EV-P2 L1133 | unchanged | CONFIRMED | — |
+| P2-S151 | EV-P2 L1144 | unchanged | CONFIRMED | — |
+| P2-S152 | EV-P2 L1149 | unchanged | CONFIRMED | — |
+| P2-S153 | EV-P2 L1156 | unchanged | CONFIRMED | — |
+| P2-S154 | EV-P2 L1160 | unchanged | CONFIRMED | — |
+| P2-S155 | EV-P2 L1170 | unchanged | CONFIRMED | — |
+| P2-S156 | EV-P2 L1175 | unchanged | CONFIRMED | — |
+| P2-S157 | EV-P2 L1179 | unchanged | CONFIRMED | — |
+| P2-S158 | EV-P2 L1185 | unchanged | CONFIRMED | — |
+| P2-S159 | EV-P2 L1196 | unchanged | CONFIRMED | — |
+| P2-S160 | EV-P2 L1206 | unchanged | CONFIRMED | — |
+| P2-S161 | EV-P2 L1211 | unchanged | CONFIRMED | — |
+| P2-S162 | EV-P2 L1220 | unchanged | CONFIRMED | — |
+| P2-S163 | EV-P2 L1233 | unchanged | CONFIRMED | — |
+| P2-S164 | EV-P2 L1239 | unchanged | CONFIRMED | — |
+| P2-S165 | EV-P2 L1245 | unchanged | CONFIRMED | — |
+| P2-S166 | EV-P2 L1251 | unchanged | CONFIRMED | — |
+| P2-S167 | EV-P2 L1257 | unchanged | CONFIRMED | — |
+| P2-S168 | EV-P2 L1264 | unchanged | CONFIRMED | — |
+| P2-S169 | EV-P2 L1270 | unchanged | CONFIRMED | — |
+| P2-S170 | EV-P2 L1281 | unchanged | CONFIRMED | — |
+| P2-S171 | EV-P2 L1290 | unchanged | CONFIRMED | — |
+| P2-S172 | EV-P2 L1305 | unchanged | CONFIRMED | — |
+| P2-S173 | EV-P2 L1313 | unchanged | CONFIRMED | — |
+| P2-S174 | EV-P2 L1320 | unchanged | CONFIRMED | — |
+| P2-S175 | EV-P2 L1325 | unchanged | CONFIRMED | — |
+| P2-S176 | EV-P2 L1335 | unchanged | CONFIRMED | — |
+| P2-S177 | EV-P2 L1344 | unchanged | CONFIRMED | — |
+| P2-S178 | EV-P2 L1350 | unchanged | CONFIRMED | — |
+| P2-S179 | EV-P2 L1365 | unchanged | CONFIRMED | — |
+| P2-S180 | EV-P2 L1369 | unchanged | CONFIRMED | — |
+| P2-S181 | EV-P2 L1375 | unchanged | CONFIRMED | — |
+| P2-S182 | EV-P2 L1384 | unchanged | CONFIRMED | — |
+| P2-S183 | EV-P2 L1390 | unchanged | CONFIRMED | — |
+| P2-S184 | EV-P2 L1394 | unchanged | CONFIRMED | — |
+| P2-S185 | EV-P2 L1421 | unchanged | CONFIRMED | — |
+| P2-S186 | EV-P2 L1424 | unchanged | CONFIRMED | — |
+| P2-S187 | EV-P2 L1435 | unchanged | CONFIRMED | — |
+| P2-S188 | EV-P2 L1442 | unchanged | CONFIRMED | — |
+| P2-S189 | EV-P2 L1447 | unchanged | CONFIRMED | — |
+| P2-S190 | EV-P2 L1454 | unchanged | CONFIRMED | — |
+| P2-S191 | EV-P2 L1464 | unchanged | CONFIRMED | — |
+| P2-S192 | EV-P2 L1471 | unchanged | CONFIRMED | — |
+| P2-S193 | EV-P2 L1479 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S193 |
+| P2-S194 | EV-P2 L1504 | unchanged | CONFIRMED | — |
+| P2-M05 | EV-P2 L1510 | added | CONFIRMED | check section B; P2 CHECK B |
+| P2-S195 | EV-P2 L1531 | unchanged | CONFIRMED | — |
+| P2-S196 | EV-P2 L1539 | unchanged | CONFIRMED | — |
+| P2-S197 | EV-P2 L1548 | unchanged | CONFIRMED | — |
+| P2-S198 | EV-P2 L1552 | unchanged | CONFIRMED | — |
+| P2-S199 | EV-P2 L1558 | unchanged | CONFIRMED | — |
+| P2-S200 | EV-P2 L1563 | unchanged | CONFIRMED | — |
+| P2-S201 | EV-P2 L1568 | unchanged | CONFIRMED | — |
+| P2-S202 | EV-P2 L1578 | unchanged | CONFIRMED | — |
+| P2-S203 | EV-P2 L1583 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S203 |
+| P2-S204 | EV-P2 L1599 | unchanged | CONFIRMED | — |
+| P2-S205 | EV-P2 L1719 | unchanged | CONFIRMED | — |
+| P2-S206 | EV-P2 L1739 | unchanged | CONFIRMED | — |
+| P2-S207 | EV-P2 L1756 | unchanged | CONFIRMED | — |
+| P2-S208 | EV-P2 L1763 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S208 |
+| P2-S209 | EV-P2 L1825 | changed | CONFIRMED | corrected at check: P2 CHECK A, P2-S209 |
+| P2-S210 | EV-P2 L1853 | unchanged | CONFIRMED | — |
+| P3-S001 | EV-P3 L51 | unchanged | CONFIRMED | — |
+| P3-S002 | EV-P3 L61 | unchanged | CONFIRMED | — |
+| P3-S003 | EV-P3 L71 | unchanged | CONFIRMED | — |
+| P3-S004 | EV-P3 L82 | unchanged | CONFIRMED | — |
+| P3-S005 | EV-P3 L86 | unchanged | CONFIRMED | — |
+| P3-S006 | EV-P3 L92 | unchanged | CONFIRMED | — |
+| P3-S007 | EV-P3 L103 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S007 |
+| P3-S008 | EV-P3 L127 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S008 |
+| P3-S009 | EV-P3 L145 | unchanged | CONFIRMED | — |
+| P3-S010 | EV-P3 L151 | unchanged | CONFIRMED | — |
+| P3-S011 | EV-P3 L160 | unchanged | CONFIRMED | — |
+| P3-S012 | EV-P3 L168 | unchanged | CONFIRMED | — |
+| P3-S013 | EV-P3 L175 | unchanged | CONFIRMED | — |
+| P3-S014 | EV-P3 L188 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S014 |
+| P3-S015 | EV-P3 L207 | unchanged | CONFIRMED | — |
+| P3-S016 | EV-P3 L225 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S016 |
+| P3-S017 | EV-P3 L243 | unchanged | CONFIRMED | — |
+| P3-S018 | EV-P3 L252 | changed | CONFIRMED | corrected at E4: Round 4 record, section 5, H-2 |
+| P3-S019 | EV-P3 L270 | unchanged | CONFIRMED | — |
+| P3-S020 | EV-P3 L280 | unchanged | CONFIRMED | — |
+| P3-S021 | EV-P3 L286 | unchanged | CONFIRMED | — |
+| P3-S022 | EV-P3 L298 | unchanged | CONFIRMED | — |
+| P3-S023 | EV-P3 L310 | unchanged | CONFIRMED | — |
+| P3-S024 | EV-P3 L318 | unchanged | CONFIRMED | — |
+| P3-S025 | EV-P3 L326 | unchanged | CONFIRMED | — |
+| P3-S026 | EV-P3 L332 | unchanged | CONFIRMED | — |
+| P3-S027 | EV-P3 L339 | unchanged | CONFIRMED | — |
+| P3-S028 | EV-P3 L344 | unchanged | CONFIRMED | — |
+| P3-S029 | EV-P3 L355 | unchanged | CONFIRMED | — |
+| P3-S030 | EV-P3 L368 | unchanged | CONFIRMED | — |
+| P3-S031 | EV-P3 L382 | unchanged | CONFIRMED | — |
+| P3-S032 | EV-P3 L391 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S032 |
+| P3-S033 | EV-P3 L414 | changed | CONFIRMED | binding correction BC-01, binding record Rev 1 |
+| P3-S034 | EV-P3 L437 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S034 |
+| P3-S035 | EV-P3 L464 | unchanged | CONFIRMED | — |
+| P3-S036 | EV-P3 L474 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S036 |
+| P3-S037 | EV-P3 L509 | unchanged | CONFIRMED | — |
+| P3-S038 | EV-P3 L523 | unchanged | CONFIRMED | — |
+| P3-S039 | EV-P3 L533 | unchanged | CONFIRMED | — |
+| P3-S040 | EV-P3 L546 | unchanged | CONFIRMED | — |
+| P3-S041 | EV-P3 L558 | unchanged | CONFIRMED | — |
+| P3-S042 | EV-P3 L576 | unchanged | CONFIRMED | — |
+| P3-S043 | EV-P3 L584 | unchanged | CONFIRMED | — |
+| P3-S044 | EV-P3 L597 | unchanged | CONFIRMED | — |
+| P3-S045 | EV-P3 L601 | unchanged | CONFIRMED | — |
+| P3-S046 | EV-P3 L610 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S046 |
+| P3-S047 | EV-P3 L637 | unchanged | CONFIRMED | — |
+| P3-M05 | EV-P3 L646 | added | CONFIRMED | check section B; P3 CHECK B |
+| P3-S048 | EV-P3 L659 | unchanged | CONFIRMED | — |
+| P3-S049 | EV-P3 L669 | unchanged | CONFIRMED | — |
+| P3-S050 | EV-P3 L681 | unchanged | CONFIRMED | — |
+| P3-S051 | EV-P3 L693 | unchanged | CONFIRMED | — |
+| P3-S052 | EV-P3 L700 | unchanged | CONFIRMED | — |
+| P3-S053 | EV-P3 L715 | unchanged | CONFIRMED | — |
+| P3-S054 | EV-P3 L729 | unchanged | CONFIRMED | — |
+| P3-S055 | EV-P3 L739 | unchanged | CONFIRMED | — |
+| P3-S056 | EV-P3 L752 | unchanged | CONFIRMED | — |
+| P3-S057 | EV-P3 L759 | unchanged | CONFIRMED | — |
+| P3-S058 | EV-P3 L771 | unchanged | CONFIRMED | — |
+| P3-S059 | EV-P3 L779 | unchanged | CONFIRMED | — |
+| P3-S060 | EV-P3 L785 | unchanged | CONFIRMED | — |
+| P3-S061 | EV-P3 L796 | unchanged | CONFIRMED | — |
+| P3-S062 | EV-P3 L806 | unchanged | CONFIRMED | — |
+| P3-S063 | EV-P3 L815 | unchanged | CONFIRMED | — |
+| P3-S064 | EV-P3 L836 | unchanged | CONFIRMED | — |
+| P3-S065 | EV-P3 L850 | unchanged | CONFIRMED | — |
+| P3-S066 | EV-P3 L858 | unchanged | CONFIRMED | — |
+| P3-S067 | EV-P3 L868 | unchanged | CONFIRMED | — |
+| P3-S068 | EV-P3 L873 | unchanged | CONFIRMED | — |
+| P3-S069 | EV-P3 L877 | unchanged | CONFIRMED | — |
+| P3-S070 | EV-P3 L889 | unchanged | CONFIRMED | — |
+| P3-S071 | EV-P3 L898 | unchanged | CONFIRMED | — |
+| P3-S072 | EV-P3 L909 | unchanged | CONFIRMED | — |
+| P3-S073 | EV-P3 L918 | unchanged | CONFIRMED | — |
+| P3-S074 | EV-P3 L930 | unchanged | CONFIRMED | — |
+| P3-S075 | EV-P3 L938 | unchanged | CONFIRMED | — |
+| P3-S076 | EV-P3 L946 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S076 |
+| P3-S077 | EV-P3 L962 | unchanged | CONFIRMED | — |
+| P3-S078 | EV-P3 L980 | unchanged | CONFIRMED | — |
+| P3-S079 | EV-P3 L991 | unchanged | CONFIRMED | — |
+| P3-S080 | EV-P3 L1002 | unchanged | CONFIRMED | — |
+| P3-S081 | EV-P3 L1016 | unchanged | CONFIRMED | — |
+| P3-S082 | EV-P3 L1028 | unchanged | CONFIRMED | — |
+| P3-S083 | EV-P3 L1034 | unchanged | CONFIRMED | — |
+| P3-S084 | EV-P3 L1047 | unchanged | CONFIRMED | — |
+| P3-S085 | EV-P3 L1058 | unchanged | CONFIRMED | — |
+| P3-S086 | EV-P3 L1068 | unchanged | CONFIRMED | — |
+| P3-S087 | EV-P3 L1078 | unchanged | CONFIRMED | — |
+| P3-S088 | EV-P3 L1088 | unchanged | CONFIRMED | — |
+| P3-S089 | EV-P3 L1106 | unchanged | CONFIRMED | — |
+| P3-S090 | EV-P3 L1113 | unchanged | CONFIRMED | — |
+| P3-S091 | EV-P3 L1118 | unchanged | CONFIRMED | — |
+| P3-S092 | EV-P3 L1124 | unchanged | CONFIRMED | — |
+| P3-S093 | EV-P3 L1127 | unchanged | CONFIRMED | — |
+| P3-S094 | EV-P3 L1140 | unchanged | CONFIRMED | — |
+| P3-S095 | EV-P3 L1152 | unchanged | CONFIRMED | — |
+| P3-S096 | EV-P3 L1163 | unchanged | CONFIRMED | — |
+| P3-S097 | EV-P3 L1170 | unchanged | CONFIRMED | — |
+| P3-S098 | EV-P3 L1184 | unchanged | CONFIRMED | — |
+| P3-S099 | EV-P3 L1193 | unchanged | CONFIRMED | — |
+| P3-S100 | EV-P3 L1200 | unchanged | CONFIRMED | — |
+| P3-S101 | EV-P3 L1205 | unchanged | CONFIRMED | — |
+| P3-S102 | EV-P3 L1213 | unchanged | CONFIRMED | — |
+| P3-M04 | EV-P3 L1219 | added | CONFIRMED | check section B; P3 CHECK B |
+| P3-S103 | EV-P3 L1228 | unchanged | CONFIRMED | — |
+| P3-S104 | EV-P3 L1239 | unchanged | CONFIRMED | — |
+| P3-M01 | EV-P3 L1242 | added | CONFIRMED | check section B; P3 CHECK B |
+| P3-S105 | EV-P3 L1260 | unchanged | CONFIRMED | — |
+| P3-S106 | EV-P3 L1275 | unchanged | CONFIRMED | — |
+| P3-S107 | EV-P3 L1288 | unchanged | CONFIRMED | — |
+| P3-S108 | EV-P3 L1297 | unchanged | CONFIRMED | — |
+| P3-M02 | EV-P3 L1303 | added | CONFIRMED | check section B; P3 CHECK B |
+| P3-S109 | EV-P3 L1317 | unchanged | CONFIRMED | — |
+| P3-S110 | EV-P3 L1322 | unchanged | CONFIRMED | — |
+| P3-S111 | EV-P3 L1331 | unchanged | CONFIRMED | — |
+| P3-S112 | EV-P3 L1336 | unchanged | CONFIRMED | — |
+| P3-S113 | EV-P3 L1349 | changed | CONFIRMED | corrected at check: P3 CHECK A, P3-S113 |
+| P3-S114 | EV-P3 L1366 | unchanged | CONFIRMED | — |
+| P3-S115 | EV-P3 L1637 | unchanged | CONFIRMED | — |
+| P3-S116 | EV-P3 L1641 | unchanged | CONFIRMED | — |
+| P3-S117 | EV-P3 L1647 | unchanged | CONFIRMED | — |
+| P3-S118 | EV-P3 L1651 | unchanged | CONFIRMED | — |
+| P3-M03 | EV-P3 L1750 | added | CONFIRMED | check section B; P3 CHECK B |
+| P4-S001 | EV-P4 L51 | unchanged | CONFIRMED | — |
+| P4-S002 | EV-P4 L56 | unchanged | CONFIRMED | — |
+| P4-S003 | EV-P4 L63 | unchanged | CONFIRMED | — |
+| P4-S004 | EV-P4 L69 | unchanged | CONFIRMED | — |
+| P4-S005 | EV-P4 L81 | unchanged | CONFIRMED | — |
+| P4-S006 | EV-P4 L86 | unchanged | CONFIRMED | — |
+| P4-S007 | EV-P4 L93 | unchanged | CONFIRMED | — |
+| P4-S008 | EV-P4 L101 | unchanged | CONFIRMED | — |
+| P4-S009 | EV-P4 L108 | unchanged | CONFIRMED | — |
+| P4-S010 | EV-P4 L112 | unchanged | CONFIRMED | — |
+| P4-S011 | EV-P4 L117 | unchanged | CONFIRMED | — |
+| P4-S012 | EV-P4 L124 | unchanged | CONFIRMED | — |
+| P4-S013 | EV-P4 L136 | unchanged | CONFIRMED | — |
+| P4-S014 | EV-P4 L144 | unchanged | CONFIRMED | — |
+| P4-S015 | EV-P4 L152 | unchanged | CONFIRMED | — |
+| P4-S016 | EV-P4 L160 | unchanged | CONFIRMED | — |
+| P4-S017 | EV-P4 L169 | unchanged | CONFIRMED | — |
+| P4-S018 | EV-P4 L175 | unchanged | CONFIRMED | — |
+| P4-S019 | EV-P4 L183 | unchanged | CONFIRMED | — |
+| P4-S020 | EV-P4 L194 | unchanged | CONFIRMED | — |
+| P4-S021 | EV-P4 L199 | unchanged | CONFIRMED | — |
+| P4-S022 | EV-P4 L206 | unchanged | CONFIRMED | — |
+| P4-S023 | EV-P4 L215 | unchanged | CONFIRMED | — |
+| P4-S024 | EV-P4 L224 | unchanged | CONFIRMED | — |
+| P4-S025 | EV-P4 L233 | unchanged | CONFIRMED | — |
+| P4-S026 | EV-P4 L239 | changed | CONFIRMED | corrected at E4: Round 4 record, section 5, H-4 |
+| P4-S027 | EV-P4 L255 | unchanged | CONFIRMED | — |
+| P4-S028 | EV-P4 L261 | unchanged | CONFIRMED | — |
+| P4-S029 | EV-P4 L267 | unchanged | CONFIRMED | — |
+| P4-S030 | EV-P4 L273 | unchanged | CONFIRMED | — |
+| P4-S031 | EV-P4 L277 | unchanged | CONFIRMED | — |
+| P4-S032 | EV-P4 L285 | unchanged | CONFIRMED | — |
+| P4-S033 | EV-P4 L292 | unchanged | CONFIRMED | — |
+| P4-S034 | EV-P4 L300 | unchanged | CONFIRMED | — |
+| P4-S035 | EV-P4 L304 | unchanged | CONFIRMED | — |
+| P4-S036 | EV-P4 L310 | unchanged | CONFIRMED | — |
+| P4-S037 | EV-P4 L317 | unchanged | CONFIRMED | — |
+| P4-S038 | EV-P4 L328 | unchanged | CONFIRMED | — |
+| P4-S039 | EV-P4 L337 | unchanged | CONFIRMED | — |
+| P4-S040 | EV-P4 L343 | unchanged | CONFIRMED | — |
+| P4-S041 | EV-P4 L351 | unchanged | CONFIRMED | — |
+| P4-S042 | EV-P4 L358 | unchanged | CONFIRMED | — |
+| P4-S043 | EV-P4 L365 | unchanged | CONFIRMED | — |
+| P4-S044 | EV-P4 L370 | unchanged | CONFIRMED | — |
+| P4-S045 | EV-P4 L380 | unchanged | CONFIRMED | — |
+| P4-S046 | EV-P4 L387 | unchanged | CONFIRMED | — |
+| P4-S047 | EV-P4 L396 | unchanged | CONFIRMED | — |
+| P4-S048 | EV-P4 L401 | unchanged | CONFIRMED | — |
+| P4-S049 | EV-P4 L407 | unchanged | CONFIRMED | — |
+| P4-S050 | EV-P4 L415 | unchanged | CONFIRMED | — |
+| P4-S051 | EV-P4 L421 | unchanged | CONFIRMED | — |
+| P4-S052 | EV-P4 L427 | unchanged | CONFIRMED | — |
+| P4-S053 | EV-P4 L433 | unchanged | CONFIRMED | — |
+| P4-M02 | EV-P4 L438 | added | CORRECTED (AC-01) | check section B; P4 CHECK B |
+| P4-S054 | EV-P4 L459 | unchanged | CONFIRMED | — |
+| P4-S055 | EV-P4 L465 | unchanged | CONFIRMED | — |
+| P4-S056 | EV-P4 L471 | unchanged | CONFIRMED | — |
+| P4-S057 | EV-P4 L477 | unchanged | CONFIRMED | — |
+| P4-S058 | EV-P4 L486 | unchanged | CONFIRMED | — |
+| P4-S059 | EV-P4 L496 | unchanged | CONFIRMED | — |
+| P4-S060 | EV-P4 L504 | unchanged | CONFIRMED | — |
+| P4-S061 | EV-P4 L512 | unchanged | CONFIRMED | — |
+| P4-S062 | EV-P4 L515 | unchanged | CONFIRMED | — |
+| P4-S063 | EV-P4 L520 | unchanged | CONFIRMED | — |
+| P4-S064 | EV-P4 L529 | unchanged | CONFIRMED | — |
+| P4-S065 | EV-P4 L538 | unchanged | CONFIRMED | — |
+| P4-S066 | EV-P4 L549 | changed | CONFIRMED | corrected at E4: Round 4 record, section 5, H-4 |
+| P4-S067 | EV-P4 L576 | unchanged | CONFIRMED | — |
+| P4-S068 | EV-P4 L582 | unchanged | CONFIRMED | — |
+| P4-S069 | EV-P4 L589 | unchanged | CONFIRMED | — |
+| P4-S070 | EV-P4 L597 | unchanged | CONFIRMED | — |
+| P4-S071 | EV-P4 L605 | unchanged | CONFIRMED | — |
+| P4-S072 | EV-P4 L614 | unchanged | CONFIRMED | — |
+| P4-S073 | EV-P4 L618 | unchanged | CONFIRMED | — |
+| P4-S074 | EV-P4 L622 | unchanged | CONFIRMED | — |
+| P4-S075 | EV-P4 L639 | unchanged | CONFIRMED | — |
+| P4-S076 | EV-P4 L644 | unchanged | CONFIRMED | — |
+| P4-S077 | EV-P4 L652 | changed | CONFIRMED | corrected at E4: Round 4 record, section 3, P4-M03; section 5, H-3 |
+| P4-M03 | EV-P4 L672 | added | CONFIRMED | check section B; P4 CHECK B |
+| P4-S078 | EV-P4 L684 | unchanged | CONFIRMED | — |
+| P4-S079 | EV-P4 L691 | unchanged | CONFIRMED | — |
+| P4-S080 | EV-P4 L696 | unchanged | CONFIRMED | — |
+| P4-M01 | EV-P4 L706 | added | CORRECTED (AC-01) | check section B; P4 CHECK B |
+| P4-S081 | EV-P4 L720 | unchanged | CONFIRMED | — |
+| P4-S082 | EV-P4 L726 | unchanged | CONFIRMED | — |
+| P4-S083 | EV-P4 L733 | unchanged | CONFIRMED | — |
+| P4-S084 | EV-P4 L739 | unchanged | CONFIRMED | — |
+| P4-S085 | EV-P4 L747 | unchanged | CONFIRMED | — |
+| P4-S086 | EV-P4 L756 | unchanged | CONFIRMED | — |
+| P4-S087 | EV-P4 L763 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+| P4-S088 | EV-P4 L775 | unchanged | CONFIRMED | — |
+| P4-S089 | EV-P4 L781 | unchanged | CONFIRMED | — |
+| P4-S090 | EV-P4 L786 | changed | CONFIRMED | corrected at E4: Round 4 record, section 3, writer's open point 9 |
+| P4-S091 | EV-P4 L808 | unchanged | CONFIRMED | — |
+| P4-S092 | EV-P4 L821 | unchanged | CONFIRMED | — |
+| P4-S093 | EV-P4 L828 | unchanged | CONFIRMED | — |
+| P4-S094 | EV-P4 L833 | unchanged | CONFIRMED | — |
+| P4-S095 | EV-P4 L840 | unchanged | CONFIRMED | — |
+| P4-S096 | EV-P4 L848 | unchanged | CONFIRMED | — |
+| P4-S097 | EV-P4 L853 | unchanged | CONFIRMED | — |
+| P4-S098 | EV-P4 L859 | unchanged | CONFIRMED | — |
+| P4-S099 | EV-P4 L867 | unchanged | CONFIRMED | — |
+| P4-S100 | EV-P4 L871 | unchanged | CONFIRMED | — |
+| P4-S101 | EV-P4 L874 | unchanged | CONFIRMED | — |
+| P4-S102 | EV-P4 L882 | unchanged | CONFIRMED | — |
+| P4-S103 | EV-P4 L890 | unchanged | CONFIRMED | — |
+| P4-S104 | EV-P4 L900 | unchanged | CONFIRMED | — |
+| P4-S105 | EV-P4 L909 | unchanged | CONFIRMED | — |
+| P4-S106 | EV-P4 L915 | unchanged | CONFIRMED | — |
+| P4-S107 | EV-P4 L920 | unchanged | CONFIRMED | — |
+| P4-S108 | EV-P4 L927 | unchanged | CONFIRMED | — |
+| P4-S109 | EV-P4 L935 | unchanged | CONFIRMED | — |
+| P4-S110 | EV-P4 L937 | unchanged | CONFIRMED | — |
+| P4-S111 | EV-P4 L945 | unchanged | CONFIRMED | — |
+| P4-S112 | EV-P4 L949 | unchanged | CONFIRMED | — |
+| P4-S113 | EV-P4 L955 | unchanged | CONFIRMED | — |
+| P4-S114 | EV-P4 L960 | unchanged | CONFIRMED | — |
+| P4-S115 | EV-P4 L968 | unchanged | CONFIRMED | — |
+| P4-S116 | EV-P4 L976 | unchanged | CONFIRMED | — |
+| P4-S117 | EV-P4 L982 | unchanged | CONFIRMED | — |
+| P4-S118 | EV-P4 L993 | unchanged | CONFIRMED | — |
+| P4-S119 | EV-P4 L1000 | unchanged | CONFIRMED | — |
+| P4-S120 | EV-P4 L1005 | unchanged | CONFIRMED | — |
+| P4-S121 | EV-P4 L1012 | unchanged | CONFIRMED | — |
+| P4-S122 | EV-P4 L1019 | unchanged | CONFIRMED | — |
+| P4-S123 | EV-P4 L1029 | unchanged | CONFIRMED | — |
+| P4-S124 | EV-P4 L1037 | unchanged | CONFIRMED | — |
+| P4-S125 | EV-P4 L1042 | unchanged | CONFIRMED | — |
+| P4-S126 | EV-P4 L1047 | unchanged | CONFIRMED | — |
+| P4-S127 | EV-P4 L1058 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S127 |
+| P4-S128 | EV-P4 L1074 | unchanged | CONFIRMED | — |
+| P4-S129 | EV-P4 L1081 | unchanged | CONFIRMED | — |
+| P4-S130 | EV-P4 L1088 | unchanged | CONFIRMED | — |
+| P4-S131 | EV-P4 L1093 | unchanged | CONFIRMED | — |
+| P4-S132 | EV-P4 L1099 | unchanged | CONFIRMED | — |
+| P4-S133 | EV-P4 L1104 | unchanged | CONFIRMED | — |
+| P4-S134 | EV-P4 L1108 | unchanged | CONFIRMED | — |
+| P4-S135 | EV-P4 L1113 | unchanged | CONFIRMED | — |
+| P4-S136 | EV-P4 L1123 | unchanged | CONFIRMED | — |
+| P4-S137 | EV-P4 L1128 | unchanged | CONFIRMED | — |
+| P4-S138 | EV-P4 L1134 | unchanged | CONFIRMED | — |
+| P4-S139 | EV-P4 L1142 | unchanged | CONFIRMED | — |
+| P4-S140 | EV-P4 L1151 | unchanged | CONFIRMED | — |
+| P4-S141 | EV-P4 L1160 | unchanged | CONFIRMED | — |
+| P4-S142 | EV-P4 L1167 | unchanged | CONFIRMED | — |
+| P4-S143 | EV-P4 L1174 | unchanged | CONFIRMED | — |
+| P4-S144 | EV-P4 L1181 | unchanged | CONFIRMED | — |
+| P4-S145 | EV-P4 L1187 | changed | CONFIRMED | binding correction BC-02, binding record Rev 1 |
+| P4-S146 | EV-P4 L1206 | unchanged | CONFIRMED | — |
+| P4-S147 | EV-P4 L1217 | unchanged | CONFIRMED | — |
+| P4-S148 | EV-P4 L1224 | unchanged | CONFIRMED | — |
+| P4-S149 | EV-P4 L1231 | unchanged | CONFIRMED | — |
+| P4-S150 | EV-P4 L1240 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S150 |
+| P4-S151 | EV-P4 L1262 | unchanged | CONFIRMED | — |
+| P4-S152 | EV-P4 L1268 | unchanged | CONFIRMED | — |
+| P4-S153 | EV-P4 L1274 | unchanged | CONFIRMED | — |
+| P4-S154 | EV-P4 L1280 | unchanged | CONFIRMED | — |
+| P4-S155 | EV-P4 L1291 | unchanged | CONFIRMED | — |
+| P4-S156 | EV-P4 L1296 | unchanged | CONFIRMED | — |
+| P4-S157 | EV-P4 L1303 | unchanged | CONFIRMED | — |
+| P4-S158 | EV-P4 L1308 | unchanged | CONFIRMED | — |
+| P4-S159 | EV-P4 L1313 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S159 |
+| P4-S160 | EV-P4 L1328 | unchanged | CONFIRMED | — |
+| P4-S161 | EV-P4 L1333 | unchanged | CONFIRMED | — |
+| P4-S162 | EV-P4 L1336 | unchanged | CONFIRMED | — |
+| P4-S163 | EV-P4 L1339 | unchanged | CONFIRMED | — |
+| P4-S164 | EV-P4 L1342 | unchanged | CONFIRMED | — |
+| P4-S165 | EV-P4 L1346 | unchanged | CONFIRMED | — |
+| P4-S166 | EV-P4 L1350 | unchanged | CONFIRMED | — |
+| P4-S167 | EV-P4 L1357 | unchanged | CONFIRMED | — |
+| P4-S168 | EV-P4 L1364 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S168 |
+| P4-S169 | EV-P4 L1384 | unchanged | CONFIRMED | — |
+| P4-S170 | EV-P4 L1391 | unchanged | CONFIRMED | — |
+| P4-S171 | EV-P4 L1397 | unchanged | CONFIRMED | — |
+| P4-S172 | EV-P4 L1406 | unchanged | CONFIRMED | — |
+| P4-S173 | EV-P4 L1410 | unchanged | CONFIRMED | — |
+| P4-S174 | EV-P4 L1416 | changed | CONFIRMED | corrected at E4: Round 4 record, section 5, H-4 |
+| P4-S175 | EV-P4 L1431 | unchanged | CONFIRMED | — |
+| P4-S176 | EV-P4 L1436 | unchanged | CONFIRMED | — |
+| P4-S177 | EV-P4 L1443 | unchanged | CONFIRMED | — |
+| P4-S178 | EV-P4 L1454 | unchanged | CONFIRMED | — |
+| P4-S179 | EV-P4 L1461 | unchanged | CONFIRMED | — |
+| P4-S180 | EV-P4 L1469 | unchanged | CONFIRMED | — |
+| P4-S181 | EV-P4 L1478 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S181 |
+| P4-S182 | EV-P4 L1497 | unchanged | CONFIRMED | — |
+| P4-S183 | EV-P4 L1509 | unchanged | CONFIRMED | — |
+| P4-S184 | EV-P4 L1517 | unchanged | CONFIRMED | — |
+| P4-S185 | EV-P4 L1755 | unchanged | CONFIRMED | — |
+| P4-S186 | EV-P4 L1785 | unchanged | CONFIRMED | — |
+| P4-S187 | EV-P4 L1825 | unchanged | CONFIRMED | — |
+| P4-S188 | EV-P4 L1869 | changed | CONFIRMED | corrected at check: P4 CHECK A, P4-S188 |
+| P4-S189 | EV-P4 L1889 | unchanged | CONFIRMED | — |
+| P4-S190 | EV-P4 L1941 | unchanged | CONFIRMED | — |
+| P4-S191 | EV-P4 L1965 | unchanged | CONFIRMED | — |
+| P4-S192 | EV-P4 L1972 | unchanged | CONFIRMED | — |
+| P4-S193 | EV-P4 L1978 | unchanged | CONFIRMED | — |
+| P5-S001 | EV-P5 L49 | unchanged | CONFIRMED | — |
+| P5-S002 | EV-P5 L59 | unchanged | CONFIRMED | — |
+| P5-S003 | EV-P5 L66 | unchanged | CONFIRMED | — |
+| P5-S004 | EV-P5 L75 | unchanged | CONFIRMED | — |
+| P5-S005 | EV-P5 L84 | unchanged | CONFIRMED | — |
+| P5-S006 | EV-P5 L93 | unchanged | CONFIRMED | — |
+| P5-S007 | EV-P5 L99 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S007 |
+| P5-S008 | EV-P5 L132 | unchanged | CONFIRMED | — |
+| P5-S009 | EV-P5 L141 | unchanged | CONFIRMED | — |
+| P5-S010 | EV-P5 L150 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S010 |
+| P5-S011 | EV-P5 L185 | unchanged | CONFIRMED | — |
+| P5-S012 | EV-P5 L191 | unchanged | CONFIRMED | — |
+| P5-S013 | EV-P5 L200 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S013 |
+| P5-S014 | EV-P5 L223 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S014 |
+| P5-S015 | EV-P5 L246 | unchanged | CONFIRMED | — |
+| P5-M01 | EV-P5 L256 | added | CONFIRMED | check section B; P5 CHECK B |
+| P5-M02 | EV-P5 L270 | added | CONFIRMED | check section B; P5 CHECK B |
+| P5-S016 | EV-P5 L282 | unchanged | CONFIRMED | — |
+| P5-S017 | EV-P5 L289 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S017; corrected at E4: Round 6 record, section 2, S017, precision by Claude |
+| P5-S018 | EV-P5 L322 | unchanged | CONFIRMED | — |
+| P5-S019 | EV-P5 L331 | unchanged | CONFIRMED | — |
+| P5-S020 | EV-P5 L340 | unchanged | CONFIRMED | — |
+| P5-S021 | EV-P5 L352 | unchanged | CONFIRMED | — |
+| P5-S022 | EV-P5 L365 | unchanged | CONFIRMED | — |
+| P5-S023 | EV-P5 L374 | unchanged | CONFIRMED | — |
+| P5-S024 | EV-P5 L382 | unchanged | CONFIRMED | — |
+| P5-S025 | EV-P5 L396 | unchanged | CONFIRMED | — |
+| P5-S026 | EV-P5 L408 | unchanged | CONFIRMED | — |
+| P5-S027 | EV-P5 L414 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S027; corrected at E4: Round 6 record, section 2, S027, precision by Claude |
+| P5-S028 | EV-P5 L446 | unchanged | CONFIRMED | — |
+| P5-S029 | EV-P5 L460 | unchanged | CONFIRMED | — |
+| P5-S030 | EV-P5 L470 | unchanged | CONFIRMED | — |
+| P5-S031 | EV-P5 L476 | unchanged | CONFIRMED | — |
+| P5-S032 | EV-P5 L488 | unchanged | CONFIRMED | — |
+| P5-S033 | EV-P5 L496 | unchanged | CONFIRMED | — |
+| P5-S034 | EV-P5 L505 | unchanged | CONFIRMED | — |
+| P5-S035 | EV-P5 L510 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S035 |
+| P5-S036 | EV-P5 L532 | unchanged | CONFIRMED | — |
+| P5-S037 | EV-P5 L542 | unchanged | CONFIRMED | — |
+| P5-S038 | EV-P5 L557 | unchanged | CONFIRMED | — |
+| P5-S039 | EV-P5 L568 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S039; corrected at E4: Round 6 record, section 2, S039 and S121; section 4, H5-3 |
+| P5-S040 | EV-P5 L605 | unchanged | CONFIRMED | — |
+| P5-S041 | EV-P5 L615 | unchanged | CONFIRMED | — |
+| P5-S042 | EV-P5 L622 | unchanged | CONFIRMED | — |
+| P5-S043 | EV-P5 L638 | unchanged | CONFIRMED | — |
+| P5-S044 | EV-P5 L644 | unchanged | CONFIRMED | — |
+| P5-S045 | EV-P5 L656 | unchanged | CONFIRMED | — |
+| P5-S046 | EV-P5 L666 | unchanged | CONFIRMED | — |
+| P5-S047 | EV-P5 L676 | unchanged | CONFIRMED | — |
+| P5-S048 | EV-P5 L681 | unchanged | CONFIRMED | — |
+| P5-S049 | EV-P5 L691 | unchanged | CONFIRMED | — |
+| P5-S050 | EV-P5 L701 | unchanged | CONFIRMED | — |
+| P5-S051 | EV-P5 L709 | unchanged | CONFIRMED | — |
+| P5-S052 | EV-P5 L716 | unchanged | CONFIRMED | — |
+| P5-S053 | EV-P5 L721 | unchanged | CONFIRMED | — |
+| P5-S054 | EV-P5 L727 | unchanged | CONFIRMED | — |
+| P5-S055 | EV-P5 L731 | unchanged | CONFIRMED | — |
+| P5-S056 | EV-P5 L734 | unchanged | CONFIRMED | — |
+| P5-S057 | EV-P5 L740 | unchanged | CONFIRMED | — |
+| P5-S058 | EV-P5 L745 | unchanged | CONFIRMED | — |
+| P5-S059 | EV-P5 L751 | unchanged | CONFIRMED | — |
+| P5-S060 | EV-P5 L764 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S060 |
+| P5-S061 | EV-P5 L785 | unchanged | CONFIRMED | — |
+| P5-S062 | EV-P5 L794 | unchanged | CONFIRMED | — |
+| P5-S063 | EV-P5 L801 | unchanged | CONFIRMED | — |
+| P5-S064 | EV-P5 L810 | unchanged | CONFIRMED | — |
+| P5-S065 | EV-P5 L819 | unchanged | CONFIRMED | — |
+| P5-S066 | EV-P5 L830 | unchanged | CONFIRMED | — |
+| P5-S067 | EV-P5 L837 | unchanged | CONFIRMED | — |
+| P5-S068 | EV-P5 L854 | unchanged | CONFIRMED | — |
+| P5-S069 | EV-P5 L860 | unchanged | CONFIRMED | — |
+| P5-S070 | EV-P5 L870 | unchanged | CONFIRMED | — |
+| P5-S071 | EV-P5 L878 | unchanged | CONFIRMED | — |
+| P5-S072 | EV-P5 L893 | unchanged | CONFIRMED | — |
+| P5-S073 | EV-P5 L899 | unchanged | CONFIRMED | — |
+| P5-S074 | EV-P5 L913 | unchanged | CONFIRMED | — |
+| P5-S075 | EV-P5 L925 | unchanged | CONFIRMED | — |
+| P5-S076 | EV-P5 L930 | unchanged | CONFIRMED | — |
+| P5-S077 | EV-P5 L937 | unchanged | CONFIRMED | — |
+| P5-S078 | EV-P5 L951 | unchanged | CONFIRMED | — |
+| P5-S079 | EV-P5 L966 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S079 |
+| P5-S080 | EV-P5 L995 | unchanged | CONFIRMED | — |
+| P5-S081 | EV-P5 L1004 | unchanged | CONFIRMED | — |
+| P5-S082 | EV-P5 L1014 | unchanged | CONFIRMED | — |
+| P5-M03 | EV-P5 L1019 | added | CONFIRMED | check section B; P5 CHECK B; corrected at E4: Round 6 record, section 2, MISSED M03, precision by Claude |
+| P5-S083 | EV-P5 L1040 | unchanged | CONFIRMED | — |
+| P5-S084 | EV-P5 L1051 | unchanged | CONFIRMED | — |
+| P5-S085 | EV-P5 L1058 | unchanged | CONFIRMED | — |
+| P5-S086 | EV-P5 L1063 | unchanged | CONFIRMED | — |
+| P5-S087 | EV-P5 L1072 | unchanged | CONFIRMED | — |
+| P5-S088 | EV-P5 L1080 | unchanged | CONFIRMED | — |
+| P5-S089 | EV-P5 L1088 | unchanged | CONFIRMED | — |
+| P5-S090 | EV-P5 L1096 | unchanged | CONFIRMED | — |
+| P5-S091 | EV-P5 L1114 | changed | CONFIRMED | corrected at E4: Round 6 record, section 4, H5-4 |
+| P5-S092 | EV-P5 L1140 | unchanged | CONFIRMED | — |
+| P5-S093 | EV-P5 L1151 | unchanged | CONFIRMED | — |
+| P5-S094 | EV-P5 L1159 | unchanged | CONFIRMED | — |
+| P5-S095 | EV-P5 L1167 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S095 |
+| P5-S096 | EV-P5 L1194 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S096 |
+| P5-S097 | EV-P5 L1216 | unchanged | CONFIRMED | — |
+| P5-S098 | EV-P5 L1224 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S098 |
+| P5-S099 | EV-P5 L1247 | unchanged | CONFIRMED | — |
+| P5-S100 | EV-P5 L1254 | unchanged | CONFIRMED | — |
+| P5-S101 | EV-P5 L1268 | unchanged | CONFIRMED | — |
+| P5-M04 | EV-P5 L1272 | added | CONFIRMED | check section B; P5 CHECK B |
+| P5-S102 | EV-P5 L1290 | unchanged | CONFIRMED | — |
+| P5-S103 | EV-P5 L1305 | unchanged | CONFIRMED | — |
+| P5-S104 | EV-P5 L1312 | unchanged | CONFIRMED | — |
+| P5-S105 | EV-P5 L1323 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S105 |
+| P5-S106 | EV-P5 L1362 | unchanged | CONFIRMED | — |
+| P5-S107 | EV-P5 L1371 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S107 |
+| P5-M05 | EV-P5 L1389 | added | CONFIRMED | check section B; P5 CHECK B; corrected at E4: Round 6 record, section 2, citation fix |
+| P5-S108 | EV-P5 L1415 | unchanged | CONFIRMED | — |
+| P5-S109 | EV-P5 L1425 | unchanged | CONFIRMED | — |
+| P5-S110 | EV-P5 L1432 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S110 |
+| P5-S111 | EV-P5 L1450 | unchanged | CONFIRMED | — |
+| P5-S112 | EV-P5 L1459 | unchanged | CONFIRMED | — |
+| P5-S113 | EV-P5 L1470 | unchanged | CONFIRMED | — |
+| P5-S114 | EV-P5 L1477 | unchanged | CONFIRMED | — |
+| P5-S115 | EV-P5 L1488 | unchanged | CONFIRMED | — |
+| P5-S116 | EV-P5 L1498 | unchanged | CONFIRMED | — |
+| P5-S117 | EV-P5 L1825 | unchanged | CONFIRMED | — |
+| P5-S118 | EV-P5 L1855 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S118 |
+| P5-S119 | EV-P5 L1999 | unchanged | CONFIRMED | — |
+| P5-S120 | EV-P5 L2032 | unchanged | CONFIRMED | — |
+| P5-S121 | EV-P5 L2050 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S121; corrected at E4: Round 6 record, section 2, S039 and S121; section 4, H5-3 |
+| P5-S122 | EV-P5 L2070 | unchanged | CONFIRMED | — |
+| P5-S123 | EV-P5 L2076 | changed | CONFIRMED | corrected at check: P5 CHECK A, P5-S123 |
+| P6-S001 | EV-P6 L47 | unchanged | CONFIRMED | — |
+| P6-S002 | EV-P6 L54 | unchanged | CONFIRMED | — |
+| P6-S003 | EV-P6 L67 | unchanged | CONFIRMED | — |
+| P6-S004 | EV-P6 L77 | unchanged | CONFIRMED | — |
+| P6-S005 | EV-P6 L90 | unchanged | CONFIRMED | — |
+| P6-S006 | EV-P6 L95 | unchanged | CONFIRMED | — |
+| P6-S007 | EV-P6 L104 | unchanged | CONFIRMED | — |
+| P6-M01 | EV-P6 L110 | added | CONFIRMED | check section B; P6 CHECK B |
+| P6-S008 | EV-P6 L123 | unchanged | CONFIRMED | — |
+| P6-S009 | EV-P6 L130 | unchanged | CONFIRMED | — |
+| P6-S010 | EV-P6 L137 | unchanged | CONFIRMED | — |
+| P6-S011 | EV-P6 L146 | unchanged | CONFIRMED | — |
+| P6-S012 | EV-P6 L153 | unchanged | CONFIRMED | — |
+| P6-S013 | EV-P6 L160 | unchanged | CONFIRMED | — |
+| P6-S014 | EV-P6 L169 | unchanged | CONFIRMED | — |
+| P6-S015 | EV-P6 L177 | unchanged | CONFIRMED | — |
+| P6-S016 | EV-P6 L185 | unchanged | CONFIRMED | — |
+| P6-S017 | EV-P6 L195 | unchanged | CONFIRMED | — |
+| P6-S018 | EV-P6 L201 | unchanged | CONFIRMED | — |
+| P6-S019 | EV-P6 L209 | unchanged | CONFIRMED | — |
+| P6-S020 | EV-P6 L220 | unchanged | CONFIRMED | — |
+| P6-S021 | EV-P6 L226 | unchanged | CONFIRMED | — |
+| P6-S022 | EV-P6 L233 | unchanged | CONFIRMED | — |
+| P6-S023 | EV-P6 L245 | unchanged | CONFIRMED | — |
+| P6-S024 | EV-P6 L253 | unchanged | CONFIRMED | — |
+| P6-S025 | EV-P6 L262 | unchanged | CONFIRMED | — |
+| P6-S026 | EV-P6 L273 | unchanged | CONFIRMED | — |
+| P6-S027 | EV-P6 L282 | unchanged | CONFIRMED | — |
+| P6-S028 | EV-P6 L290 | unchanged | CONFIRMED | — |
+| P6-S029 | EV-P6 L296 | unchanged | CONFIRMED | — |
+| P6-S030 | EV-P6 L303 | unchanged | CONFIRMED | — |
+| P6-S031 | EV-P6 L309 | unchanged | CONFIRMED | — |
+| P6-S032 | EV-P6 L321 | unchanged | CONFIRMED | — |
+| P6-S033 | EV-P6 L325 | unchanged | CONFIRMED | — |
+| P6-S034 | EV-P6 L334 | unchanged | CONFIRMED | — |
+| P6-S035 | EV-P6 L341 | unchanged | CONFIRMED | — |
+| P6-S036 | EV-P6 L347 | unchanged | CONFIRMED | — |
+| P6-S037 | EV-P6 L356 | unchanged | CONFIRMED | — |
+| P6-S038 | EV-P6 L366 | unchanged | CONFIRMED | — |
+| P6-S039 | EV-P6 L374 | unchanged | CONFIRMED | — |
+| P6-S040 | EV-P6 L387 | unchanged | CONFIRMED | — |
+| P6-S041 | EV-P6 L395 | unchanged | CONFIRMED | — |
+| P6-S042 | EV-P6 L405 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S042 |
+| P6-S043 | EV-P6 L416 | unchanged | CONFIRMED | — |
+| P6-S044 | EV-P6 L426 | unchanged | CONFIRMED | — |
+| P6-S045 | EV-P6 L434 | unchanged | CONFIRMED | — |
+| P6-S046 | EV-P6 L440 | unchanged | CONFIRMED | — |
+| P6-S047 | EV-P6 L448 | unchanged | CONFIRMED | — |
+| P6-S048 | EV-P6 L454 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S048 |
+| P6-S049 | EV-P6 L474 | unchanged | CONFIRMED | — |
+| P6-S050 | EV-P6 L483 | unchanged | CONFIRMED | — |
+| P6-S051 | EV-P6 L488 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S051 |
+| P6-S052 | EV-P6 L506 | unchanged | CONFIRMED | — |
+| P6-S053 | EV-P6 L515 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S053 |
+| P6-S054 | EV-P6 L529 | unchanged | CONFIRMED | — |
+| P6-S055 | EV-P6 L533 | unchanged | CONFIRMED | — |
+| P6-S056 | EV-P6 L542 | unchanged | CONFIRMED | — |
+| P6-S057 | EV-P6 L548 | unchanged | CONFIRMED | — |
+| P6-S058 | EV-P6 L557 | unchanged | CONFIRMED | — |
+| P6-S059 | EV-P6 L563 | unchanged | CONFIRMED | — |
+| P6-S060 | EV-P6 L573 | unchanged | CONFIRMED | — |
+| P6-S061 | EV-P6 L580 | unchanged | CONFIRMED | — |
+| P6-S062 | EV-P6 L588 | unchanged | CONFIRMED | — |
+| P6-S063 | EV-P6 L595 | unchanged | CONFIRMED | — |
+| P6-S064 | EV-P6 L599 | unchanged | CONFIRMED | — |
+| P6-S065 | EV-P6 L605 | unchanged | CONFIRMED | — |
+| P6-S066 | EV-P6 L612 | unchanged | CONFIRMED | — |
+| P6-S067 | EV-P6 L620 | unchanged | CONFIRMED | — |
+| P6-S068 | EV-P6 L629 | unchanged | CONFIRMED | — |
+| P6-S069 | EV-P6 L636 | unchanged | CONFIRMED | — |
+| P6-S070 | EV-P6 L645 | unchanged | CONFIRMED | — |
+| P6-S071 | EV-P6 L656 | unchanged | CONFIRMED | — |
+| P6-S072 | EV-P6 L662 | unchanged | CONFIRMED | — |
+| P6-S073 | EV-P6 L675 | unchanged | CONFIRMED | — |
+| P6-S074 | EV-P6 L683 | unchanged | CONFIRMED | — |
+| P6-S075 | EV-P6 L686 | unchanged | CONFIRMED | — |
+| P6-S076 | EV-P6 L695 | unchanged | CONFIRMED | — |
+| P6-S077 | EV-P6 L705 | unchanged | CONFIRMED | — |
+| P6-S078 | EV-P6 L712 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S078 |
+| P6-S079 | EV-P6 L733 | unchanged | CONFIRMED | — |
+| P6-S080 | EV-P6 L739 | unchanged | CONFIRMED | — |
+| P6-S081 | EV-P6 L750 | unchanged | CONFIRMED | — |
+| P6-S082 | EV-P6 L756 | unchanged | CONFIRMED | — |
+| P6-S083 | EV-P6 L764 | unchanged | CONFIRMED | — |
+| P6-S084 | EV-P6 L774 | unchanged | CONFIRMED | — |
+| P6-S085 | EV-P6 L783 | unchanged | CONFIRMED | — |
+| P6-S086 | EV-P6 L793 | unchanged | CONFIRMED | — |
+| P6-S087 | EV-P6 L802 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S087 |
+| P6-S088 | EV-P6 L830 | unchanged | CONFIRMED | — |
+| P6-S089 | EV-P6 L842 | unchanged | CONFIRMED | — |
+| P6-S090 | EV-P6 L854 | unchanged | CONFIRMED | — |
+| P6-S091 | EV-P6 L863 | unchanged | CONFIRMED | — |
+| P6-S092 | EV-P6 L870 | unchanged | CONFIRMED | — |
+| P6-S093 | EV-P6 L877 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S093 |
+| P6-S094 | EV-P6 L918 | unchanged | CONFIRMED | — |
+| P6-S095 | EV-P6 L927 | unchanged | CONFIRMED | — |
+| P6-S096 | EV-P6 L934 | unchanged | CONFIRMED | — |
+| P6-M02 | EV-P6 L950 | added | CONFIRMED | check section B; P6 CHECK B |
+| P6-S097 | EV-P6 L964 | unchanged | CONFIRMED | — |
+| P6-S098 | EV-P6 L970 | unchanged | CONFIRMED | — |
+| P6-S099 | EV-P6 L976 | unchanged | CONFIRMED | — |
+| P6-S100 | EV-P6 L984 | unchanged | CONFIRMED | — |
+| P6-S101 | EV-P6 L993 | unchanged | CONFIRMED | — |
+| P6-S102 | EV-P6 L1000 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S102 |
+| P6-S103 | EV-P6 L1028 | unchanged | CONFIRMED | — |
+| P6-S104 | EV-P6 L1036 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S104 |
+| P6-S105 | EV-P6 L1053 | unchanged | CONFIRMED | — |
+| P6-S106 | EV-P6 L1062 | unchanged | CONFIRMED | — |
+| P6-S107 | EV-P6 L1070 | unchanged | CONFIRMED | — |
+| P6-S108 | EV-P6 L1078 | unchanged | CONFIRMED | — |
+| P6-S109 | EV-P6 L1083 | unchanged | CONFIRMED | — |
+| P6-S110 | EV-P6 L1093 | unchanged | CONFIRMED | — |
+| P6-S111 | EV-P6 L1101 | unchanged | CONFIRMED | — |
+| P6-S112 | EV-P6 L1108 | unchanged | CONFIRMED | — |
+| P6-S113 | EV-P6 L1119 | unchanged | CONFIRMED | — |
+| P6-S114 | EV-P6 L1125 | unchanged | CONFIRMED | — |
+| P6-S115 | EV-P6 L1130 | unchanged | CONFIRMED | — |
+| P6-S116 | EV-P6 L1141 | unchanged | CONFIRMED | — |
+| P6-S117 | EV-P6 L1150 | unchanged | CONFIRMED | — |
+| P6-M03 | EV-P6 L1156 | added | CONFIRMED | check section B; P6 CHECK B; corrected at E4: Round 6 record, section 3, MISSED M03, line fix |
+| P6-S118 | EV-P6 L1175 | unchanged | CONFIRMED | — |
+| P6-S119 | EV-P6 L1181 | unchanged | CONFIRMED | — |
+| P6-S120 | EV-P6 L1190 | unchanged | CONFIRMED | — |
+| P6-S121 | EV-P6 L1202 | unchanged | CONFIRMED | — |
+| P6-S122 | EV-P6 L1211 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S122; corrected at E4: Round 6 record, section 3, S122, precision by Claude |
+| P6-S123 | EV-P6 L1236 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S123 |
+| P6-S124 | EV-P6 L1273 | unchanged | CONFIRMED | — |
+| P6-S125 | EV-P6 L1280 | unchanged | CONFIRMED | — |
+| P6-S126 | EV-P6 L1287 | unchanged | CONFIRMED | — |
+| P6-S127 | EV-P6 L1296 | unchanged | CONFIRMED | — |
+| P6-S128 | EV-P6 L1305 | unchanged | CONFIRMED | — |
+| P6-S129 | EV-P6 L1313 | unchanged | CONFIRMED | — |
+| P6-S130 | EV-P6 L1322 | unchanged | CONFIRMED | — |
+| P6-S131 | EV-P6 L1330 | unchanged | CONFIRMED | — |
+| P6-S132 | EV-P6 L1345 | unchanged | CONFIRMED | — |
+| P6-S133 | EV-P6 L1349 | unchanged | CONFIRMED | — |
+| P6-S134 | EV-P6 L1359 | unchanged | CONFIRMED | — |
+| P6-S135 | EV-P6 L1370 | unchanged | CONFIRMED | — |
+| P6-S136 | EV-P6 L1377 | unchanged | CONFIRMED | — |
+| P6-S137 | EV-P6 L1541 | unchanged | CONFIRMED | — |
+| P6-S138 | EV-P6 L1567 | unchanged | CONFIRMED | — |
+| P6-S139 | EV-P6 L1602 | changed | CONFIRMED | corrected at check: P6 CHECK A, P6-S139 |
+| P6-S140 | EV-P6 L1642 | unchanged | CONFIRMED | — |
+| P6-S141 | EV-P6 L1686 | unchanged | CONFIRMED | — |
+| P6-S142 | EV-P6 L1698 | changed | CORRECTED (AC-04) | corrected at E4: Round 6 record, section 4, H5-1 |
+| P6-S143 | EV-P6 L1721 | unchanged | CONFIRMED | — |
+| P7-S001 | EV-P7 L65 | unchanged | CONFIRMED | — |
+| P7-S002 | EV-P7 L75 | unchanged | CONFIRMED | — |
+| P7-S003 | EV-P7 L81 | unchanged | CONFIRMED | — |
+| P7-S004 | EV-P7 L92 | unchanged | CONFIRMED | — |
+| P7-S005 | EV-P7 L102 | unchanged | CONFIRMED | — |
+| P7-S006 | EV-P7 L109 | unchanged | CONFIRMED | — |
+| P7-S007 | EV-P7 L134 | unchanged | CONFIRMED | — |
+| P7-S008 | EV-P7 L140 | unchanged | CONFIRMED | — |
+| P7-S009 | EV-P7 L157 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S009 |
+| P7-S010 | EV-P7 L171 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S010 |
+| P7-S011 | EV-P7 L202 | unchanged | CONFIRMED | — |
+| P7-S012 | EV-P7 L213 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S012 |
+| P7-S013 | EV-P7 L229 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S013 |
+| P7-S014 | EV-P7 L249 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S014 |
+| P7-S015 | EV-P7 L265 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S015; corrected at E4: Round 8 record, section 5, P-5 |
+| P7-S016 | EV-P7 L292 | unchanged | CONFIRMED | — |
+| P7-S017 | EV-P7 L303 | unchanged | CONFIRMED | — |
+| P7-S018 | EV-P7 L316 | unchanged | CONFIRMED | — |
+| P7-S019 | EV-P7 L324 | unchanged | CONFIRMED | — |
+| P7-S020 | EV-P7 L337 | unchanged | CONFIRMED | — |
+| P7-S021 | EV-P7 L345 | unchanged | CONFIRMED | — |
+| P7-S022 | EV-P7 L360 | unchanged | CONFIRMED | — |
+| P7-S023 | EV-P7 L371 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S023 |
+| P7-S024 | EV-P7 L391 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S024 |
+| P7-S025 | EV-P7 L414 | unchanged | CONFIRMED | — |
+| P7-S026 | EV-P7 L423 | unchanged | CONFIRMED | — |
+| P7-S027 | EV-P7 L429 | unchanged | CONFIRMED | — |
+| P7-S028 | EV-P7 L438 | unchanged | CONFIRMED | — |
+| P7-S029 | EV-P7 L447 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S029 |
+| P7-S030 | EV-P7 L462 | unchanged | CONFIRMED | — |
+| P7-S031 | EV-P7 L467 | unchanged | CONFIRMED | — |
+| P7-S032 | EV-P7 L472 | unchanged | CONFIRMED | — |
+| P7-S033 | EV-P7 L477 | unchanged | CONFIRMED | — |
+| P7-S034 | EV-P7 L483 | unchanged | CONFIRMED | — |
+| P7-S035 | EV-P7 L504 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S035 |
+| P7-S036 | EV-P7 L517 | unchanged | CONFIRMED | — |
+| P7-S037 | EV-P7 L522 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S037 |
+| P7-S038 | EV-P7 L545 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S038 |
+| P7-S039 | EV-P7 L561 | unchanged | CONFIRMED | — |
+| P7-S040 | EV-P7 L565 | unchanged | CONFIRMED | — |
+| P7-S041 | EV-P7 L570 | unchanged | CONFIRMED | — |
+| P7-S042 | EV-P7 L573 | unchanged | CONFIRMED | — |
+| P7-S043 | EV-P7 L577 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S043 |
+| P7-S044 | EV-P7 L599 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S044 |
+| P7-S045 | EV-P7 L625 | unchanged | CONFIRMED | — |
+| P7-S046 | EV-P7 L636 | unchanged | CONFIRMED | — |
+| P7-S047 | EV-P7 L645 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S047 |
+| P7-S048 | EV-P7 L659 | unchanged | CONFIRMED | — |
+| P7-S049 | EV-P7 L667 | unchanged | CONFIRMED | — |
+| P7-S050 | EV-P7 L673 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S050 |
+| P7-S051 | EV-P7 L689 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S051 |
+| P7-S052 | EV-P7 L703 | unchanged | CONFIRMED | — |
+| P7-S053 | EV-P7 L706 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S053 |
+| P7-S054 | EV-P7 L724 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S054 |
+| P7-S055 | EV-P7 L748 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S055 |
+| P7-S056 | EV-P7 L770 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S056 |
+| P7-S057 | EV-P7 L789 | unchanged | CONFIRMED | — |
+| P7-S058 | EV-P7 L795 | unchanged | CONFIRMED | — |
+| P7-S059 | EV-P7 L799 | unchanged | CONFIRMED | — |
+| P7-S060 | EV-P7 L805 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S060 |
+| P7-S061 | EV-P7 L827 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S061 |
+| P7-S062 | EV-P7 L836 | unchanged | CONFIRMED | — |
+| P7-S063 | EV-P7 L839 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S063 |
+| P7-S064 | EV-P7 L861 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S064 |
+| P7-S065 | EV-P7 L896 | unchanged | CONFIRMED | — |
+| P7-S066 | EV-P7 L908 | unchanged | CONFIRMED | — |
+| P7-S067 | EV-P7 L916 | unchanged | CONFIRMED | — |
+| P7-S068 | EV-P7 L925 | unchanged | CONFIRMED | — |
+| P7-S069 | EV-P7 L929 | unchanged | CONFIRMED | — |
+| P7-S070 | EV-P7 L936 | unchanged | CONFIRMED | — |
+| P7-S071 | EV-P7 L941 | unchanged | CONFIRMED | — |
+| P7-S072 | EV-P7 L948 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S072 |
+| P7-S073 | EV-P7 L969 | unchanged | CONFIRMED | — |
+| P7-S074 | EV-P7 L978 | unchanged | CONFIRMED | — |
+| P7-S075 | EV-P7 L987 | unchanged | CONFIRMED | — |
+| P7-S076 | EV-P7 L994 | unchanged | CONFIRMED | — |
+| P7-S077 | EV-P7 L1002 | unchanged | CONFIRMED | — |
+| P7-S078 | EV-P7 L1009 | unchanged | CONFIRMED | — |
+| P7-S079 | EV-P7 L1014 | unchanged | CONFIRMED | — |
+| P7-S080 | EV-P7 L1025 | unchanged | CONFIRMED | — |
+| P7-S081 | EV-P7 L1055 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S081 |
+| P7-S082 | EV-P7 L1079 | unchanged | CONFIRMED | — |
+| P7-S083 | EV-P7 L1090 | unchanged | CONFIRMED | — |
+| P7-S084 | EV-P7 L1097 | unchanged | CONFIRMED | — |
+| P7-S085 | EV-P7 L1110 | unchanged | CONFIRMED | — |
+| P7-S086 | EV-P7 L1118 | unchanged | CONFIRMED | — |
+| P7-S087 | EV-P7 L1128 | unchanged | CONFIRMED | — |
+| P7-S088 | EV-P7 L1145 | unchanged | CONFIRMED | — |
+| P7-S089 | EV-P7 L1149 | unchanged | CONFIRMED | — |
+| P7-S090 | EV-P7 L1156 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S090 |
+| P7-S091 | EV-P7 L1179 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S091 |
+| P7-S092 | EV-P7 L1205 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S092 |
+| P7-S093 | EV-P7 L1234 | unchanged | CONFIRMED | — |
+| P7-M01 | EV-P7 L1241 | added | CONFIRMED | check section B; P7 CHECK B; corrected at E4: Round 8 record, section 5, P-3 |
+| P7-M02 | EV-P7 L1283 | added | CONFIRMED | check section B; P7 CHECK B |
+| P7-S094 | EV-P7 L1315 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S094 |
+| P7-S095 | EV-P7 L1336 | changed | CONFIRMED | corrected at E4: Round 8 record, section 4, D1; section 5, P-2 |
+| P7-S096 | EV-P7 L1366 | unchanged | CONFIRMED | — |
+| P7-S097 | EV-P7 L1378 | unchanged | CONFIRMED | — |
+| P7-S098 | EV-P7 L1391 | unchanged | CONFIRMED | — |
+| P7-S099 | EV-P7 L1404 | unchanged | CONFIRMED | — |
+| P7-S100 | EV-P7 L1413 | unchanged | CONFIRMED | — |
+| P7-S101 | EV-P7 L1425 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S101; corrected at E4: Round 8 record, section 5, P-1 |
+| P7-S102 | EV-P7 L1458 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S102; corrected at E4: Round 8 record, section 5, P-1 |
+| P7-S103 | EV-P7 L1485 | unchanged | CONFIRMED | — |
+| P7-S104 | EV-P7 L1492 | unchanged | CONFIRMED | — |
+| P7-S105 | EV-P7 L1495 | unchanged | CONFIRMED | — |
+| P7-S106 | EV-P7 L1508 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S106 |
+| P7-S107 | EV-P7 L1540 | unchanged | CONFIRMED | — |
+| P7-S108 | EV-P7 L1545 | unchanged | CONFIRMED | — |
+| P7-S109 | EV-P7 L1552 | unchanged | CONFIRMED | — |
+| P7-S110 | EV-P7 L1559 | unchanged | CONFIRMED | — |
+| P7-S111 | EV-P7 L1566 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S111 |
+| P7-S112 | EV-P7 L1592 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S112 |
+| P7-S113 | EV-P7 L1614 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S113; corrected at E4: Round 8 record, section 5, P-1 |
+| P7-S114 | EV-P7 L1682 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S114 |
+| P7-S115 | EV-P7 L1739 | unchanged | CONFIRMED | — |
+| P7-S116 | EV-P7 L1753 | unchanged | CONFIRMED | — |
+| P7-S117 | EV-P7 L1767 | unchanged | CONFIRMED | — |
+| P7-S118 | EV-P7 L1773 | changed | CONFIRMED | corrected at check: P7 CHECK A, P7-S118 |
+| P7-S119 | EV-P7 L1818 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-7 |
+| P7-S120 | EV-P7 L1852 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-7 |
+| P7-S121 | EV-P7 L1872 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S122 | EV-P7 L1889 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S123 | EV-P7 L1909 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S124 | EV-P7 L1928 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S125 | EV-P7 L1946 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S126 | EV-P7 L1964 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S127 | EV-P7 L1986 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S128 | EV-P7 L2006 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-8 |
+| P7-S129 | EV-P7 L2026 | unchanged | CONFIRMED | — |
+| P7-S130 | EV-P7 L2031 | unchanged | CONFIRMED | — |
+| P7-S131 | EV-P7 L2037 | changed | CONFIRMED | corrected at E4: Round 8 E4 addendum Rev 1, P-6 |
+| P7-S132 | EV-P7 L2056 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+| P7-S133 | EV-P7 L2072 | unchanged | CONFIRMED | Resolution line only, text unchanged |
+
+- P1: 168 rows; unchanged CONFIRMED 133; changed CONFIRMED 30, MISSED 1; added CORRECTED 1, CONFIRMED 3
+- P2: 214 rows; unchanged CONFIRMED 193; changed CONFIRMED 16, MISSED 1; added CONFIRMED 4
+- P3: 123 rows; unchanged CONFIRMED 106; changed CONFIRMED 12; added CONFIRMED 5
+- P4: 196 rows; unchanged CONFIRMED 181; changed CONFIRMED 12; added CORRECTED 2, CONFIRMED 1
+- P5: 128 rows; unchanged CONFIRMED 103; changed CONFIRMED 20; added CONFIRMED 5
+- P6: 146 rows; unchanged CONFIRMED 130; added CONFIRMED 3; changed CONFIRMED 12, CORRECTED 1
+- P7: 135 rows; unchanged CONFIRMED 82; changed CONFIRMED 51; added CONFIRMED 2
+- Total rows: 1110
 
 ## C. The correction ledger
 STATUS: IN PROGRESS

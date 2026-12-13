@@ -6,3 +6,4 @@
 13-Dec-2026 19:39 IST AU1 writer: code re-proof at 970aabf: OP L1808-2240, L2554-2660, L2825-3330, L3780-3870, L4150-4390, L4576-4640; LIM L25-140, L150-527; CO L58-64, L169-256; FEE L119-212; OM L270-395, L763-770; price_math L95-218; adapter L600-645, L2085-2118; rate_limiter L230-248; core/exceptions hierarchy. Next: draft section 1
 13-Dec-2026 19:47 IST AU1 writer section 1 done; records none (record IDs FP-01 to FP-40 planned and cited in 1.3/1.4)
 13-Dec-2026 19:49 IST AU1 writer section 2 done; records none (dispositions point to planned FP-01 to FP-39)
+13-Dec-2026 19:51 IST AU1 writer section 3 in progress; records FP-01-FP-03

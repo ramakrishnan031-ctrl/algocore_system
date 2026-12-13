@@ -263,7 +263,145 @@ None allocated (slice section E: 0 lines); AU1's code lies in A10's files.
 | P1-S001 to P1-S164 and P1-M01 to P1-M04 (168) | read in full; statements without a source or wrong at the baseline: section 11 (RO-01 to RO-04) |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
+
+##### FP-01 — An exception other than BrokerError from the target call after the SL was accepted: OP treats it as "no protection", runs the emergency exit and the hard kill, and the accepted SL is left working with no orders row, no tracking and no cancel (ISSUE, latent; KNOWN DEFECT considered, not given)
+
+- **Area and flow:** LIM.place_exits: SL call accepted (LIM L381-391, id tested at L410-414) → TGT call (LIM L465-474)
+  raises an exception outside the BrokerError hierarchy (the only handler is `except BrokerError`, LIM L475) → out of
+  FEE.place_deferred_exits (FEE L205-211) → OP `_place_limit_triple_exits` `except Exception` (OP L2909) →
+  `_is_ltp_validation_error` false (OP L3330-3345) → CRITICAL (OP L2922-2938) → `_emergency_market_exit` (OP
+  L2940-2943), whose first step `_cancel_trade_resting_exits` selects SL/TGT rows from the orders table (OP L3831-3857,
+  called at L3879) → `_fire_hard_kill_for_unprotected_position` (OP L2944); the kill's own resting-exit cancel also
+  selects from the orders table (capital/kill_switch.py L1598-1634; A13's, consequence only).
+- **Issue category:** Failure handling; Flow and state (broker state against local state); Intended against actual
+  (log text against state). Examined also: logic and calculation (the exception-class test), consistency across
+  components (LIM's catch against OP's reading of a raise), weakness.
+- **Intended behaviour and source:** AU1-IS-005 (OP L2850-2857: "place_deferred_exits raises BrokerError → position is
+  live with NO SL" and "If the protocol raises, either nothing or only SL is placed": the docstring names the "only SL"
+  outcome); AU1-IS-003 (LIM L84-86: "A genuine SL failure (position truly unprotected) still raises"); AU1-IS-002 (LIM
+  L294-298: "Raises: BrokerError on any leg failure ... position has only SL if TGT failed"); AU1-IS-010 (FIX-190 Bug E,
+  OP L3877-3878: "cancel this trade's resting SL/TGT FIRST so they don't survive as orphans that later re-fire into a
+  naked position"); AU1-IS-044 (capital/kill_switch.py L1599-1601, the same purpose for the kill's flatten); AU1-IS-009
+  (forensics document L132-136: the emergency flatten "cancels this trade's resting exits (Bug E)", the kill's sweep "a
+  second, independent reverse-aware backstop"). All HISTORICAL.
+- **Actual code path:** LIM L381-426, L465-502; broker/zerodha_adapter.py L560-562 (`_validate_place_order`; ValueError
+  "price must be > 0 for LIMIT" at L2106-2109) and L622 (limiter; BrokerRateLimitError is a BrokerError,
+  core/exceptions.py L243; RateLimitAbortedError is not, L284: FP-02); OP L2896-2945, L3831-3857, L3860-3880;
+  capital/kill_switch.py L1605-1634.
+- **Actual behaviour and effective value:** FACT: when the TGT call raises an exception outside the BrokerError
+  hierarchy after the SL call returned a non-empty id, `place_exits` returns nothing and the SL's ids are lost with its
+  frame; no ExitLegsResult reaches OP, so OP writes no orders row, no fill-map row and no tracking for that SL. FACT: OP
+  logs CRITICAL "... ENTRY filled but SL/TGT placement raised; position has no protection" (OP L2923-2926), calls the
+  emergency exit, whose resting-exit cancel finds only orders rows (none exists for this SL), then the hard kill, whose
+  resting-exit cancel reads the same table. INTERPRETATION: the accepted SL stays working at the broker after the
+  position is closed; if it triggers later it opens a position in the other direction, the outcome the Bug E texts
+  name. The exceptions that can arise at the TGT call: ValueError from the adapter's validation when the target is not
+  positive (a SHORT entry with a 0.0 fill price and no band data, P1-S081, P1-S146; FP-15), or another non-BrokerError
+  inside the adapter. Production occurrence: UNKNOWN / NOT ESTABLISHED (P1-S158 (4)).
+- **Evidence and reasoning:** P1-S036, P1-S037 and its Resolution (P2-M04), P1-S078, P1-S081, P1-S131, P1-S146 (lead:
+  P1-S037; P2-M04). The OP docstring names the "only SL is placed" outcome of a raise, yet the handler applies the
+  "NO SL" treatment to every raise; both cancel mechanisms that the Bug E texts describe select local rows, so by
+  construction they cannot reach an order whose id never returned to OP.
+- **Result and classification:** ISSUE. FACT (the catch, the route, the selects); HISTORICAL (the sources);
+  INTERPRETATION (the surviving SL's later effect). Basis: intended against actual: Bug E's stated purpose (no orphan
+  resting exit after an emergency flatten) is not met on this route, and the CRITICAL text states the opposite of the
+  possible state. KNOWN DEFECT considered: (a) holds (the Bug E cancel and the kill's resting-exit cancel are the
+  mechanisms for orphan exits before a flatten); (b) holds for the case (a select on the orders table cannot return an
+  order never inserted: certain by the code's semantics); (c) not established: the code says it handles the case (OP
+  L2856-2857), but whether a non-BrokerError can follow an accepted SL under the documented set-up rests on a server
+  answer whose form is not established (a 0.0 average price published by the monitor, A04's; A10 AL-08) or on an
+  adapter-internal failure that is not established; (d) holds (every intent source found wants resting exits cancelled
+  before a flatten). Not given.
+- **Severity or impact:** latent (needs a 0.0 fill price on a SHORT entry without band data, a server answer outside the
+  established ones, or another non-BrokerError at the TGT call). Not minor: it affects the detection of an orphaned
+  protective order, the state after recovery and the operator's view (the CRITICAL text).
+- **Owner:** A11 (OP's exception route and LIM's catch on the exit legs; the files stay A10's). A04 (the adapter's
+  exceptions and validation: contract cited); A13 (the kill's resting-exit cancel: consequence only); A10 (the 0.0
+  price at the handoff, AL-08).
+- **Cross-reference:** P1-S159 (b), (i); FP-02; FP-14; FP-15; A10 AL-08 (L1-095); P2-M04 (AU2's emergency exit);
+  P1-S158 (4).
+- **Depends on:** none (the RateLimitAbortedError route is FP-02).
+- **Rama:** Rama's intent would be needed on whether a raise after an accepted SL was meant to be handled as an
+  unprotected position (section 8, Q-01).
+
+##### FP-02 — The shutdown-window rate-limit route: a RateLimitAbortedError at the target call after the SL was accepted leaves the SL working and unrecorded before the emergency exit and the hard kill (ISSUE, latent; depends on P7-S132)
+
+- **Area and flow:** LIM TGT call (LIM L465-474) → adapter live path `self._rl.acquire(...)` (broker/zerodha_adapter.py
+  L622, before the SDK `try` at L638) → `RateLimiter.acquire` raises RateLimitAbortedError when the shutdown event is
+  set during its wait (broker/rate_limiter.py L236-244) → not caught by LIM (L475 catches BrokerError only;
+  RateLimitAbortedError derives from TradingSystemError, core/exceptions.py L284) → OP generic route (OP L2909-2945) as
+  in FP-01.
+- **Issue category:** Failure handling (shutdown); Flow and state. Examined also: consistency across components (the
+  limiter's exception class against LIM's catch), weakness.
+- **Intended behaviour and source:** as FP-01 (AU1-IS-005, AU1-IS-003, AU1-IS-010, AU1-IS-044); the exception's own
+  docstring (core/exceptions.py L285-292, AU1-IS-045): "Raised when a RateLimiter.acquire() call is waiting for tokens
+  but the system shutdown_event fires. This allows graceful shutdown" and "shutdown is an expected operation, not a
+  failure". HISTORICAL.
+- **Actual code path:** broker/zerodha_adapter.py L620-622; broker/rate_limiter.py L236-244; LIM L465-490; OP
+  L2909-2945; A04 RECONCILED TOPIC RECORD L101 ("PENDING left if the limiter raises", A04's).
+- **Actual behaviour and effective value:** FACT: at the TGT call the abort is raised before any SDK call, so no TGT
+  is sent; the SL accepted moments earlier has no row, no tracking and no cancel (FP-01's mechanism); OP logs "position
+  has no protection", runs the emergency exit (its own placement goes through the same adapter and limiter; what that
+  does during shutdown is P2's) and the hard kill. INTERPRETATION: an "expected operation, not a failure" by the
+  exception's docstring reaches the handling written for an unprotected position. Whether a fill-time placement runs
+  inside the shutdown window, and which topic follows that route, is P7-S132's question (OPEN FOR RAMA); not answered
+  here.
+- **Evidence and reasoning:** P1-S037, P1-S078, P1-S131, P1-M01 (lead: P1-S131; P7-S132). Code lines above.
+- **Result and classification:** ISSUE (A11-side facts only). FACT; HISTORICAL; INTERPRETATION. Basis: as FP-01
+  (intended against actual for Bug E's purpose; the CRITICAL text against the possible state). KNOWN DEFECT
+  considered: (a) holds; (b) holds (as FP-01); (c) not established (whether the case arises in the documented shutdown
+  sequence depends on P7-S132, OPEN FOR RAMA); (d) holds. Not given.
+- **Severity or impact:** latent (needs an entry fill handled while the shutdown event is set and the limiter waits).
+  Not minor (orphaned protective order; recovery state).
+- **Owner:** A11 (A11-side facts); A04 (limiter and adapter: contract cited); A01 (the shutdown sequence, cited only);
+  which topic follows the route: P7-S132, OPEN FOR RAMA, not decided here.
+- **Cross-reference:** P1-S159 (i); FP-01; P1-S158 (10); P7-S132.
+- **Depends on:** P7-S132 (OPEN FOR RAMA).
+- **Rama:** P7-S132 stays OPEN FOR RAMA; no further intent question from this record.
+
+##### FP-03 — The SL-only route records "TGT unplaced (SL standing; TGT retry queued)" whatever the helper did, and opens with a CRITICAL log whose detail says "NOT escalating" (ISSUE)
+
+- **Area and flow:** OP `_place_limit_triple_exits` SL-only branch (OP L2961-2975) → `_persist_sl_only_protected` (OP
+  L2554-2658: CRITICAL L2567-2577; resolver None L2578-2583; insert L2585-2600; persist failure L2601-2612; retry flag
+  L2619-2629; fill map and tracking L2631-2652; tracking failure L2653-2658) → returns None on every route → OP
+  L2969-2974 `record_exits_verification(trade_id, 0, "TGT unplaced (SL standing; TGT retry queued)")`.
+- **Issue category:** Flow and state (stored verdict against state); Failure handling; Intended against actual (log
+  level against its own text). Examined also: consistency across components (LIM logs the same expected route at
+  WARNING), weakness (audit trail).
+- **Intended behaviour and source:** AU1-IS-012 (OP L2966-2968: "record the verdict (readable). No fresh alert — the
+  SL-only state is an expected, handled condition (FIX-190 Bug C: SL is standing, TGT is owed to TGTRetryManager)");
+  AU1-IS-015 (OM L275-281: detail is "'ok' or a human-readable description of what mismatched", "available for
+  audit/reports"); AU1-IS-011 (OP L2558-2565: "persist + track an SL-only protected position ... Does NOT
+  emergency-exit or HARD_KILL — a missing TGT is an opportunity cost"); AU1-IS-003 ("The caller keeps the SL and must
+  NOT treat this as POSITION_UNPROTECTED"). HISTORICAL.
+- **Actual code path:** OP L2554-2658, L2961-2975; OM L272-287; LIM L452-463 (the NOCIL SL-only route logged at WARNING)
+  and L475-502 (target failures logged CRITICAL "NOT escalating").
+- **Actual behaviour and effective value:** FACT: the helper returns None on all its routes and the caller writes the
+  same verdict after it: (i) resolver None: hard kill fired, no row, no flag, the SL left working; (ii) persist
+  failure: the SL's cancel attempted and the hard kill fired, no flag; (iii) flag failure: WARNING only; (iv) tracking
+  failure: CRITICAL only. On (i) and (ii) the stored "SL standing; TGT retry queued" is false (no retry flag was set; on
+  (ii) the SL was asked to be cancelled); on (iii) "retry queued" is false. FACT: every SL-only entry, including the
+  NOCIL wrong-side route that LIM itself logs at WARNING (LIM L453), first logs CRITICAL with the detail "...; NOT
+  escalating" (OP L2567-2577). INTERPRETATION: the verdict columns cannot tell a working SL with a queued retry from a
+  cancelled SL after a hard kill; the CRITICAL level on what the comment calls an expected, handled condition, and the
+  lack of level on the true failures (iii), conflict with AU1-IS-012.
+- **Evidence and reasoning:** P1-S085, P1-S086, P1-S087 to P1-S091, P1-S102 (lead: P1-S091). The write at OP L2970 is
+  unconditional after a call whose result is None by declaration (OP L2557).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a stored status text written
+  regardless of the outcome it describes (flow and state; integrity of the audit trail) against AU1-IS-012 and
+  AU1-IS-015; and the log level against its own detail. KNOWN DEFECT considered: (a) holds (the verdict write); (b)
+  holds on routes (i) and (ii) (the write is unconditional, so the text is wrong for certain there); (c) fails for
+  route (i) (the resolver is always wired, main.py L2349, L3070) and is not established for route (ii) (whether a
+  persist failure arises at this point under the documented set-up is not established); (d) holds. Not given.
+- **Severity or impact:** route (i) latent (needs a wiring without a product resolver). Route (ii): no severity word
+  (a database failure is not a configuration, switch, wiring or server answer); impact: the integrity of the audit
+  trail and the detection of a position whose stop was cancelled. The level part affects operator awareness. Not minor.
+- **Owner:** A11 (files A10's); A03 (the verdict columns: A11's own write only).
+- **Cross-reference:** P1-S159 (c); FP-05 (route (i)); FP-06 (route (iv)); FP-12 (route (iii)); FP-20 (the SL-only
+  behaviour); FP-33 (the write).
+- **Depends on:** none.
+- **Rama:** not needed for the classification (the code's own comment states the intent).
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

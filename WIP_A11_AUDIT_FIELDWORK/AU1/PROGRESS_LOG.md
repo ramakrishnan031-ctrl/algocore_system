@@ -22,3 +22,4 @@
 13-Dec-2026 20:05 IST AU1 writer section 5 done; records FP-01-FP-39 (handoffs)
 13-Dec-2026 20:06 IST AU1 writer section 5 done; records FP-01-FP-39 (handoff rows corrected: A09 FH-36/FH-38, A12, A03, A14, A15, AU5, A04, AU2)
 13-Dec-2026 20:07 IST AU1 writer section 6 done; records FP-01-FP-39 (totals)
+13-Dec-2026 20:10 IST AU1 writer section 6 done; records FP-01-FP-39 (R-15 primary part corrected to AU3 in sections 5 and 6). Process note: one read-only shell command (sed/rev/grep) hung and the harness moved it to the background, writing its own output file under its task directory in /tmp; I stopped it with TaskStop; I wrote nothing there myself

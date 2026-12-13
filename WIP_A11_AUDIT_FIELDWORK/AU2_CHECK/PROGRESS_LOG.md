@@ -36,3 +36,4 @@
 13-Dec-2026 21:57 IST AU2 checker backup 'section I done': SAVED AND VERIFIED wip/a11-fieldwork @ 07227127
 13-Dec-2026 21:57 IST AU2 checker clone checks at the end (i) to (v) all MATCH; draft SHA-256 unchanged (recorded in START_LOG.md)
 13-Dec-2026 21:58 IST AU2 checker section H DONE (counts: records 26 CONFIRMED / 23 CORRECTED / 0 NOT SUPPORTED / 0 OUT OF SCOPE; no result changes; RQ-07 KNOWN DEFECT not supported; latent added to 7 records; slice lines 80/13; 2 proposed records; 17 sources added; scope notes H-1 to H-11); checker end time set; all sections A to I DONE
+13-Dec-2026 21:58 IST AU2 checker backup 'AU2 checker final': SAVED AND VERIFIED wip/a11-fieldwork @ ea7b1080; the next backup saves this log line only

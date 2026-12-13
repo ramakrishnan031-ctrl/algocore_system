@@ -1067,6 +1067,128 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed.
 
+##### RQ-25 — The TGT-only chain makes no protocol or DELIVERY test, and every retried TGT is registered as "LIMIT_TRIPLE" (ISSUE, latent)
+- Area and flow: A11, TGT-only re-placement (STUDY 4.2; FH-18, FH-19) and FH-35 where P2's code feeds it:
+  OP.retry_tgt_for_trade L2702-2804 and FEE.place_deferred_tgt_only L213-236; the exit-fill handler's product
+  derivation (OP L2326-2338) is read for the consequence only (its body is the exit-fill part's subject).
+- Issue category: consistency across components; intended against actual (examined: intended against actual; logic and
+  calculation; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: the feature is for "A LIMIT_TRIPLE trade whose SL is live but whose TGT could not be
+  placed" (CL L1931-1932, AU2-IS-041); "place ONLY the TGT LIMIT leg (LIMIT_TRIPLE) ... CO_PLUS_TGT is out of scope —
+  its TGT is placed alongside the CO bracket, not as a standalone retry." (FEE L226-230, AU2-IS-036); the DELIVERY gate
+  "is the SINGLE centralized gate — all order_placer call sites (full / partial / retry) flow through here" (FEE
+  L146-150, AU2-IS-035); at the exit fill "The trades table does not persist product/intent, so we recover them from
+  the protocol cached on _FillEntry" and "protocol is authoritative at fill time" (OP L421-424, L2326-2327, AU2-IS-021).
+  HISTORICAL.
+- Actual code path: OP L2708-2709 takes the intent from the ENTRY order's product (get_trade_for_tgt_retry, SS
+  L1701-1729, LEFT JOIN on the ENTRY row; map core/constants.py L5-10: MIS to INTRADAY, CO to COVER_ORDER, CNC and NRML
+  to DELIVERY). Neither OP L2660-2740 nor FEE L213-236 tests the trade's protocol or intent; FEE goes straight to
+  LIM.place_tgt_only (FEE L232-236), not through its DELIVERY gate (FEE L151-177). OP L2786-2794 registers the fill-map
+  entry with order_protocol "LIMIT_TRIPLE". When that TGT fills, the exit-fill handler maps "LIMIT_TRIPLE" to product
+  "MIS" (OP L425-428, L2328) and intent "INTRADAY" (L2338), and passes them to the cost calculator (L2347-2351) and to
+  release_used (L2449-2453).
+- Actual behaviour and effective value: FACT: the retried TGT is placed with the ENTRY product's intent. At the
+  committed configuration a DELIVERY intent resolves to "CNC" and passes the delivery lock (force_intraday_only false,
+  delivery_enabled true: SYS L142, L155; ZA L578-602, contract only), so it goes out as a day LIMIT order, not as a leg
+  of a GTT; a COVER_ORDER intent goes to the adapter as a regular LIMIT with that intent (what the adapter and broker do
+  with it is A04's, contract only). INTERPRETATION: the fill of such a TGT is costed and released as MIS / INTRADAY
+  whatever the ENTRY product. Reachability: P1's flag (OP L2614-2628) follows only an SL-only result (OP L2961-2965),
+  and only LIM produces tgt_placed=False (LIM L433-446, L463, L490); at the committed wiring DELIVERY exits go to the
+  GTT placer (main.py L3027-3044; FEE L151) and CO exits to the CO protocol (FEE L181-204). A CO or CNC trade is
+  therefore flagged only by another writer, for example the reconciler's recovery adoption (ORC L4458-4463, no protocol
+  test in the lines read; A12, pointer), and guard 1 then needs a non-terminal SL row (OP L2687-2695). Whether such a
+  trade is ever flagged: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S074, P2-S181, P2-M02, P2-S208 point 26. The route omits the restriction its own
+  sources state (LIMIT_TRIPLE only; DELIVERY through the single gate), and the fill-map label then overrides the ENTRY
+  product at the exit fill.
+- Result and classification: ISSUE (latent; reachability UNKNOWN / NOT ESTABLISHED). FACT; HISTORICAL; INTERPRETATION.
+  KNOWN DEFECT not considered: (a) fails (no mechanism: the route has no protocol test or gate that misbehaves; the
+  restriction is omitted).
+- Severity or impact: latent: the case needs a CO or CNC trade flagged by a writer other than P1, which needs a broker
+  answer (for example an order adopted at recovery). If reached, not minor: a CNC position would get a day TGT where the
+  delivery design uses one GTT, and the fill's cost and capital release would use MIS / INTRADAY (capital figure; the
+  formulas are A09's, pointer).
+- Owner: A11 (the TGT-only chain in A10's files, and the fill-map label); A11 exit-fill part (the stored product,
+  pointer); A12 (the recovery adoption flag, pointer); A09 (cost and release, pointer); A04 (product resolution,
+  contract).
+- Cross-reference: A-061; FH-18; FH-19; FH-35; P2-M02; P7-S119 (SQ-1, allocation note, unchanged); RQ-26; RQ-45.
+- Depends on: none.
+- Rama: not needed (the legacy sources agree that the TGT retry is for LIMIT_TRIPLE).
+
+##### RQ-26 — The stored TGT price is the value before the adapter's tick snap, against "the price actually placed at the broker" (ISSUE)
+- Area and flow: A11, TGT-only re-placement (STUDY 4.2; FH-18, FH-20) and the emergency exit (STUDY 4.5; FH-29):
+  the price written to the orders row, passed to track and put in the alert; precision (STUDY 4.9, C11).
+- Issue category: records (audit trail); consistency across components (examined: intended against actual; logic and
+  calculation (rounding and ticks); flow and state; consistency across components; weakness).
+- Intended behaviour and source: "The gate-approved (clamped) price actually placed at the broker — used for the DB
+  row, the OCO fill-map registration, and the log below." (OP L2746-2748, AU2-IS-020); "Ground truth = the persisted
+  exit order rows (which mirror what was sent to the broker)." (OP L4231, AU2-IS-028); the adapter's snap is "the
+  authoritative net for ALL placements (entry/SL/TGT/emergency/kill)" and the redundant OP rounding was removed "so the
+  adapter is the sole chokepoint" (docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L69, AU2-IS-057; ZA
+  L564-566, AU2-IS-052). HISTORICAL.
+- Actual code path: TGT: calc_tgt_price returns entry ± risk × rr with no rounding (PM L113-116; call, inputs and value
+  only); with a band LIM places the value clamp_exit_into_band returns (LIM L557-577; FH-36 cited only), without one the
+  computed value; the adapter snaps a LIMIT price to the nearest tick (ZA L567-569, L1449-1450; contract only) and
+  returns the snapped price as PlacedOrder.price (ZA L675); LIM returns its own tgt_price, not placed.price (LIM
+  L616-622); OP stores result.tgt_price in the orders row (L2748, L2766) and passes it to track as expected_price
+  (L2801). Emergency exit: OP rounds the marketable price away from the LTP on _tick_for (OP L3903-3906, L4026-4034),
+  stores exit_price (L3974) and puts it in the alert (L4018); OM stores a price of 0 or less as NULL (OM L333).
+- Actual behaviour and effective value: FACT and INTERPRETATION: for the TGT, whenever entry, SL and R:R give an
+  off-tick value (for example entry 101.35, SL 100.00, R:R 1.5 gives 103.375 at tick 0.05) and the band does not move
+  it, the orders row and the monitor's expected price hold the unsnapped value, while the broker order carries the
+  value snapped to the nearest tick, up to half a tick away. For the emergency exit, OP's tick and the adapter's tick
+  read the same InstrumentCache with the same DEFAULT_TICK fallback (OP L4026-4034; ZA L1383-1407; main.py L2522,
+  L3088), so the stored value is already a tick multiple and the adapter's nearest-tick snap leaves it in place up to
+  float representation (INTERPRETATION; PM rounds with Decimal, the adapter with its own helper: equality of the two
+  floats is not proven here). The emergency part is therefore a MATCH part; the TGT part is the ISSUE.
+- Evidence and reasoning: lead P2-S195, P2-S197, P2-S208 point 27. The verification that reads these rows as "ground
+  truth" (OP L4225-4234, P1's body) compares intended prices with values the broker never received.
+- Result and classification: ISSUE with MATCH parts (the emergency price). FACT; HISTORICAL; INTERPRETATION. KNOWN
+  DEFECT considered: (a) holds (the DB row is meant to carry the placed price, OP L2746-2748); (b) holds (LIM returns
+  its own value whenever the adapter snaps); (c) holds (an off-tick computed TGT arises from committed inputs); (d)
+  contested: the comment says "the gate-approved (clamped) price", which can be read as the pre-snap gate output, and
+  "actually placed at the broker", which is the post-snap value; both readings are tenable, so no classification is
+  given.
+- Severity or impact: not minor (audit trail): the stored TGT price and the monitor's expected price can differ by up
+  to half a tick from the broker order; no protective order or close changes.
+- Owner: A11 (the stored value, A10's file); A04 (the snap, contract); A11 slippage part (expected price, pointer).
+- Cross-reference: A-062; L1-045 (disposition in AU4); L1-099 (disposition in AU1); FH-36 (cited only); RQ-16;
+  RQ-19; RQ-21; RQ-40.
+- Depends on: none.
+- Rama: not needed.
+
+##### RQ-27 — A restart loses the exit-retry queue with no database trace (ISSUE)
+- Area and flow: A11, exit retry (STUDY 4.3; FH-21, FH-22) and restart (STUDY 4.9, H30): OP's _pending_exit_retry map
+  and _ltp_callback_registered flag.
+- Issue category: weakness; consistency across components (examined: intended against actual; flow and state; failure
+  handling; consistency across components; weakness).
+- Intended behaviour and source: no legacy text states whether the exit-retry queue should survive a restart (FIX-061
+  comment, OP L649; _add_to_exit_retry docstring L3370-3374). The sibling retry is designed to: "State lives in the
+  trades table (flag + count + last-attempt timestamp), so retries survive a restart" (TRM L24-25, AU2-IS-002); and the
+  legacy record treats a memory-only per-trade map as a gap closed by durable state: "P1 kept the one-GTT-per-trade map
+  IN MEMORY (lost on restart) ... P2 makes it durable + self-healing." (docs/SYSTEM_MAP.md L1388, AU2-IS-048).
+  HISTORICAL.
+- Actual code path: OP L650-653 create the map, its lock and the flag as instance attributes; the map is written only at
+  L3387 and L3595 and deleted from only at L3485 (git grep of OP); it is never persisted or rebuilt; _add_to_exit_retry (L3361-3429) writes no
+  row and no trade field.
+- Actual behaviour and effective value: FACT: a restart while a trade is queued drops the entry; no A11 code finds the
+  trade again. INTERPRETATION: such a trade is OPEN with no SL and no TGT (the queue is entered after the SL placement
+  failed with an LTP-validation error, OP L3330-3359), and whatever protects it after the restart (for example G5b's
+  recovery SL, A12) is outside A11 (pointer). For a DELIVERY trade queued at a stop, P7-S130 records that no A11 code
+  finds it (P7-S087 row 4). The TTL (_EXIT_RETRY_TTL_SEC 180.0, OP L450; checked at L3510-3518) bounds how long an entry waits, so the window is short.
+- Evidence and reasoning: lead P2-S177, P2-S178, P2-S208 point 28. The code itself shows the weakness: a pending
+  protection step held only in memory, with no trace for recovery code or an operator.
+- Result and classification: ISSUE (weakness, the basis named: protection retry state held only in memory). FACT;
+  HISTORICAL; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (no mechanism: nothing is meant to persist the
+  queue).
+- Severity or impact: latent: an entry exists only after a broker LTP-validation answer, and the loss needs a restart
+  within the TTL. Not minor if reached: a pending protective placement is lost (recovery).
+- Owner: A11 (the exit retry, A10's file); A12 (recovery after restart, pointer); A01 (restart and boot order,
+  pointer).
+- Cross-reference: A-063; FH-21; FH-22; FH-24 (is_gtt branch, pointer); FH-37 (P7, pointer); RQ-39.
+- Depends on: P7-S130 (OPEN FOR RAMA), for which topic examines the DELIVERY trade queued at a stop.
+- Rama: draft question D-05 (section 8, not asked): was the exit-retry queue meant to survive a restart?
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

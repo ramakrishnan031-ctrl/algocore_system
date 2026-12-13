@@ -2,6 +2,7 @@
 
 Status: Working check for Claude (Round 10, run 16); not reviewed by ChatGPT; not approved.
 Started: 13-Dec-2026 12:23 IST
+Finished: 13-Dec-2026 13:13 IST (sections A to L done; final backup below in PROGRESS_LOG.md)
 Checker: A11 assembly checker (fresh helper; read-only on every repository, input and assembled file).
 Files checked: see section A (SHA-256 of every input and assembled file at start).
 
@@ -2103,3 +2104,5 @@ My own deviations (assembly checker, run 16), for Claude:
 6. Scripts were run as `python3 -I -B /home/user/a11_fieldwork/ASSEMBLY_CHECK/tools/<script>.py` from inside
    ASSEMBLY_CHECK/tools/ as the working directory for some calls (same scripts, absolute -I -B).
 
+7. The first backup after section L printed "FAIL: identifier scan; nothing pushed": my item 3 above named a path
+   under a forbidden folder. I rewrote the item without the path and the rerun printed SAVED AND VERIFIED (13:13 IST).

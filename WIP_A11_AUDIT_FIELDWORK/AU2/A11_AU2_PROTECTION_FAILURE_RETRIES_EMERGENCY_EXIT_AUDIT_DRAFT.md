@@ -396,6 +396,109 @@ STATUS: IN PROGRESS, continues after the last record below
 - Depends on: none.
 - Rama: not needed for the classification (the sources agree).
 
+##### RQ-04 — The TGT-retry flag writes have no status predicate and move updated_at (ISSUE)
+- Area and flow: A11, TGT retry (STUDY 4.1): _apply_outcome (E-076) through A03's setters; A12's stuck-EXITING reader
+  and A09's governor (pointers).
+- Issue category: flow and state; consistency across components (examined: intended against actual; flow and state;
+  failure handling; consistency across components; weakness).
+- Intended behaviour and source: the stuck-EXITING reader treats updated_at as "the moment they entered EXITING"
+  (SS L1470-1471, AU2-IS-051); the setters' docstrings say what each write does ("Clear the TGT-retry flag (on success
+  or give-up)", SS L1659; "Record a TGT retry attempt", SS L1669, AU2-IS-050) and name no status condition; A03 P-05
+  (ISSUE, AGREED, TG5) records the same writes as an ISSUE. A status predicate for these writes is not stated by any
+  source. HISTORICAL.
+- Actual code path: TRM L329-330 (placed), L345-348 (skipped_closed, skipped_no_sl, skipped_has_tgt), L355 (bump) and
+  L356-357 (give-up) call SS clear_needs_tgt_retry (SS L1658-1666: UPDATE trades SET needs_tgt_retry = 0, updated_at = ?
+  WHERE trade_id = ?) and bump_tgt_retry (SS L1668-1685: count + 1, tgt_last_retry_at and updated_at = now, WHERE
+  trade_id = ? only). The only status filter is the cycle's candidate read (SS L1694-1696: OPEN or PARTIAL). The
+  terminal-status trigger guards only a change of status (core/schema.sql L291-300, BEFORE UPDATE OF status), so these
+  writes pass on any row.
+- Actual behaviour and effective value: FACT: a trade that leaves OPEN or PARTIAL between the candidate read and the
+  write (P2's emergency exit or the exit-fill path) is still written: its updated_at moves to the write time. On an
+  EXITING row this restarts the age that the stuck-EXITING reader measures (INTERPRETATION; by the length of the cycle's
+  remaining work). The manager does not write a row that was already closed when the cycle's read ran; a write on a later
+  IST date than the close would need a cycle to run past midnight, which the 09:15 to 15:30 window does not show (lead:
+  P2-S039). Whether any write landed on an EXITING or CLOSED row is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S030 to P2-S039, P2-S208 point 4. The A11 side of A03 P-05 is confirmed as stated; for
+  A09 GA-02 (UNKNOWN) the A11-side answer is that the manager's writes reach a closed row only inside one cycle.
+- Result and classification: ISSUE (the A11 side of A03 P-05; A09 GA-02 stays UNKNOWN / NOT ESTABLISHED). FACT;
+  INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no mechanism guards the write's status; the absence is the
+  finding).
+- Severity or impact: not minor: updated_at is the field A12's stuck-EXITING handling reads as the EXITING entry time
+  (audit-trail and recovery timing), although no status, order or capital figure changes.
+- Owner: A03 (the setters); A11 (TRM's calls); A12 (stuck-EXITING reader); A09 (governor windows), as A03 P-05's owner
+  text gives them.
+- Cross-reference: A-039; L1-020; L1-090; R-29 (RQ-34); RQ-14 (the EXITING write); P2-S206 (c) (U-03).
+- Depends on: none.
+- Rama: not needed (A03 P-05 is AGREED; no intent question at A11's side).
+
+##### RQ-05 — The TGT retry's wrong-side test runs only when the quote returns a band (ISSUE (latent), with MATCH parts)
+- Area and flow: A11, TGT-only re-placement (STUDY 4.2): OP.retry_tgt_for_trade (FH-18) and LIM.place_tgt_only (FH-20)
+  with LIM._circuit_limits at L557 (FH-12, P2 side); clamp_exit_into_band at LIM L560 and calc_tgt_price at OP L2715
+  with _resolve_fill_rr at L2720 are FH-36, cited only (D-49, D-52 D1).
+- Issue category: intended against actual; consistency between sources (examined: intended against actual; logic and
+  calculation; flow and state; failure handling; consistency across components; weakness).
+- Intended behaviour and source: "NEVER place a wrong-side, instantly-marketable target" (LIM L552-556, AU2-IS-033);
+  "the WRONG-SIDE invariant is now enforced inside the placeability gate (clamp_exit_into_band) at the single chokepoint"
+  (OP L2726-2732, AU2-IS-019); "never place an unprofitable TGT" (docs/SYSTEM_MAP.md L1860-1880, AU2-IS-043); against
+  these, the band read is "best-effort ... Returns (None, None) if unavailable so the caller places prices as-is" (LIM
+  L253-254) and "no circuit data -> place as-is (gate fails open)" (LIM L317-318) (AU2-IS-034). HISTORICAL.
+- Actual code path: OP L2713-2724 computes the TGT from entry_actual_price, sl_initial and the ratio (stored ratio if
+  above 0, else 2.0, OP L4153-4178, L571), and falls back to tgt_initial when the result is 0 or less (OP L2723-2724,
+  for a missing entry or SL); OP L2733-2734 refuses a price of 0 or less; LIM L557 reads the band and LIM L559 calls the
+  gate only `if upper_c or lower_c`; with no band the price is sent unchanged (LIM L579-588).
+- Actual behaviour and effective value: FACT: with a band, the gate tests the clamped TGT against the fill and refuses a
+  wrong-side one (MATCH part, as OP L2726-2732 and LIM L552-556 state). Without a band, no wrong-side test runs. For
+  positive inputs the formula target lies on the profit side of the stored entry by construction (entry ± |entry − SL| ×
+  ratio, ratio above 0; PM L100-116, call and value only), so the missing test matters for the tgt_initial fallback,
+  which runs only when the stored entry or SL is missing and is then tested against nothing (entry_fill is that
+  missing entry, OP L2739). Whether a band read failed, or a fallback ran, is UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S053 to P2-S062, P2-S208 point 5. The sources conflict ("NEVER" and "single
+  chokepoint" against "fails open"); the code resolves the conflict in favour of placing as-is.
+- Result and classification: ISSUE (latent), with MATCH parts (the gate with a band; the formula's side). FACT;
+  HISTORICAL; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the gate); (b) fails (with a band it works as its
+  sources state; without one it is deliberately skipped); not given.
+- Severity or impact: latent: the case needs a failed band read together with a stored entry or SL of 0 or less, which
+  the committed values do not produce by themselves. Not minor: the protective TGT order would differ.
+- Owner: A11 (the TGT-only chain); A09 (the formulas, FH-36, cited only); A04 (the quote, contract).
+- Cross-reference: A-040; L1-099 (added side, disposition in AU1); R-49 (added side, disposition in AU5); FH-12; FH-36.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### RQ-06 — place_tgt_only "NEVER raises" but catches only BrokerError (ISSUE)
+- Area and flow: A11, TGT-only re-placement (STUDY 4.2): LIM.place_tgt_only (FH-20) and its result class TgtOnlyResult
+  (FH-11, P2 side); its callers TRM L313 (E-075) and OP L3541 (exit retry, SL-exists branch).
+- Issue category: failure handling; intended against actual (examined: intended against actual; flow and state; failure
+  handling; consistency across components; weakness).
+- Intended behaviour and source: "NEVER raises and NEVER touches the SL: a broker reject / empty broker_order_id returns
+  ``placed=False`` so TGTRetryManager can schedule another attempt" (LIM L543-546, AU2-IS-033); "the method NEVER raises,
+  so the caller can schedule another retry" (LIM L114-120, AU2-IS-032); FEE repeats "which never raises" (FEE L228-229,
+  AU2-IS-036); the test states the expectation only for a BrokerError reject (tests/unit/test_tgt_retry.py L225-232,
+  AU2-IS-047). HISTORICAL.
+- Actual code path: LIM L579-599: `except BrokerError` only around place_order; OrderRejectedError, ProductNotSupportedError
+  and BrokerRateLimitError are BrokerError subclasses (core/exceptions.py L158, L166, L228, L243) and are caught;
+  RateLimitAbortedError derives from TradingSystemError (core/exceptions.py L284), raised by the limiter's wait when the
+  shutdown event is set (broker/rate_limiter.py L236-244), and ValueError from the adapter's validation, are not. No try
+  surrounds OP L2736-2740 or FEE L232-236.
+- Actual behaviour and effective value: FACT: such an exception leaves place_tgt_only and retry_tgt_for_trade. At TRM it
+  is caught at L314-320 and counted as "failed" (bump; another attempt scheduled). On the exit retry's SL-exists branch
+  (OP L3541) it leaves _retry_limit_triple_exits and the tick callback, which have no handler (RQ-09). The shutdown event
+  is set before the manager is stopped (main.py L1629, L1756-1760), so a cycle in flight can meet the abort when it waits
+  for a token. Occurrence UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead P2-S064 to P2-S066, P2-M05, P2-S208 point 6. The docstrings promise more than the except
+  clause gives.
+- Result and classification: ISSUE (intended against actual), with a MATCH part (every BrokerError, a 429 included, gives
+  placed=False and "failed", as the test states). FACT; HISTORICAL. KNOWN DEFECT considered: (a) holds (the except clause
+  is the never-raise mechanism); (b) holds for an exception outside BrokerError; (c) holds for the shutdown abort under
+  FIX-060's documented shutdown (main.py L1628-1629); (d) contested: one tenable reading takes "NEVER raises" as
+  absolute (LIM L114-120), another as scoped to the broker reject and empty id that LIM L543-546 names in the same
+  sentence; contested, not given.
+- Severity or impact: on the TRM route an escape costs one counted attempt; on the exit-retry route it loses the batch
+  (RQ-09). Not minor (retry delivery). The shutdown part needs a shutdown during a token wait.
+- Owner: A11 (LIM's TGT-only method, A10's file); A04 (limiter and adapter, contract).
+- Cross-reference: A-041; M2 A04 OA-07 (pointer); RQ-09; RQ-29.
+- Depends on: P7-S132 (OPEN FOR RAMA), for the shutdown-abort part only.
+- Rama: not needed for the classification; the shutdown route's examining topic is P7-S132's open question.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

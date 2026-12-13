@@ -403,6 +403,130 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Depends on:** none.
 - **Rama:** not needed for the classification (the code's own comment states the intent).
 
+##### FP-04 — The first-placement after-check reads only the orders rows just written from the protocol's own values, before the adapter's tick snap, and no broker state; its docstring says the rows "mirror what was sent to the broker"; `tgt_ok` is set and never read; the tolerance is a literal (ISSUE with MATCH parts)
+
+- **Area and flow:** OP `_verify_exits_placed` (OP L4213-4385) at its P1 callers OP L3120-3126 (LIMIT_TRIPLE) and
+  L3322-3326 (CO_PLUS_TGT): read `OM.get_orders_for_trade` (OP L4248-4255; OM L763-769, `ORDER BY placed_at`) →
+  `_live` (OP L4257-4262, `_TERMINAL_ORDER_STATUSES`) → SL check (OP L4268-4298) → TGT check (OP L4300-4324) → verdict
+  (OP L4326-4331) → INFO log (OP L4334-4344) → `record_exits_verification` (OP L4347-4353) → alert on a mismatch (OP
+  L4358-4385). The rows were inserted by the same method moments before (OP L2996-3025; L3237-3253).
+- **Issue category:** Intended against actual (the check's purpose and its "mirror" claim); Weakness (a verification
+  that cannot see the broker; a computed flag unused; a literal tolerance). Examined also: logic and calculation
+  (tolerance, clamp explanation), flow and state (what the verdict asserts), consistency across components (rows
+  against the adapter's snapped values).
+- **Intended behaviour and source:** AU1-IS-014 (OP L4225-4229: "verify the just-placed SL/TGT exits landed at the
+  intended price + qty. ALERT-ONLY — never cancels or re-places"; L4231-4232: "Ground truth = the persisted exit order
+  rows (which mirror what was sent to the broker)"; L4244-4247: SL missing or wrong CRITICAL, TGT WARN, clamp-explained
+  "verified=1, no alert"); AU1-IS-016 (tests/unit/test_slice1_rr_aftercheck.py L245-L370: the same mapping and the CO
+  case); AU1-IS-046 (HISTORICAL accounts: docs/SYSTEM_MAP.md L1407, a clamp-caused mismatch before the clamp-aware
+  comparison; docs/incident/2026-09-03_naked_position_ANANTRAJ.md L184-185 and L196-198, a trade row with
+  `exits_verified = 1`, "ok", described as having spent about 2.5 minutes "without working exits").
+- **Actual code path:** OP L4182-4193 (`max(0.05, abs(intended) * 0.002)`, L4192), L4195-4211, L4213-4385; OP
+  L2996-3018 (rows from `legs`), L3120-3126 (intended SL = `fill_entry.sl_price`, intended TGT = `actual_tgt_price`,
+  clamp prices = `legs.sl_trigger_price` / `legs.tgt_price` when clamped); LIM L410, L492, L504-525 (only the ids of
+  the adapter's PlacedOrder are kept); broker/zerodha_adapter.py L564-569 (`_snap_order_to_tick` after validation;
+  A04's).
+- **Actual behaviour and effective value:** FACT: the check reads only local rows, on the publishing thread, with no
+  broker read; the stored SL trigger, SL limit and TGT price are the protocol's values, while the adapter snaps price
+  and trigger to the tick after validation and LIM keeps none of the snapped values; the rows therefore hold the
+  submitted price only where no snap changed it (the SL limit is already tick-rounded by `calc_sl_limit_price` at the
+  default tick, orders/price_math.py L209-214). FACT: for the rows just written a price difference can only be the
+  clamp's, which the check is given as the explanation (OP L3124-3125), so on the first placement it can detect only
+  another non-terminal row of the same leg read first, or a quantity difference (not expected, the rows store
+  `qty_filled`). FACT: `tgt_ok` is assigned (OP L4301, L4304, L4310, L4319, L4323) and never read; the alert severity
+  uses `sl_ok` only (OP L4359). FACT: the tolerance floor is a literal 0.05 rupee, not the instrument's tick.
+  INTERPRETATION: `exits_verified = 1` records that the rows match the values they were written from, not that the
+  broker holds working orders at the intended prices; the HISTORICAL incident note describes exactly that gap. MATCH
+  parts (FACT): alert-only; the severity mapping and the clamp explanation as the docstring and tests state; CO skips
+  the SL check (OP L4268-4270) as the docstring states. Routes with no after-check: the SL-only route (FP-03) and every
+  failure route (FP-01, FP-05, FP-06, FP-09).
+- **Evidence and reasoning:** P1-S092 to P1-S102 (P1-S096, P1-S097, P1-S100 and P1-S101 especially) (lead: P1-S100).
+  Q2: the recorded prices are those before the adapter's snap; whether they equal the effective broker values is not
+  established (P1-S158 (13)); the after-check cannot establish it.
+- **Result and classification:** ISSUE, with MATCH parts. FACT; HISTORICAL; INTERPRETATION. Basis: intended against
+  actual ("verify ... landed" and "mirror what was sent to the broker" against a read of pre-snap local rows only) and
+  a weakness the code demonstrates (an unused computed flag; a tolerance not tied to the tick). KNOWN DEFECT
+  considered: (a) holds (the check); (b) fails (the mechanism works as its docstring defines it, the rows being its
+  stated ground truth; a broker-side difference is not a function it states it detects). Not given.
+- **Severity or impact:** not minor: the stored verdict is read as proof of protection (P1-S102: the verdict's reader
+  is a report), and it bears on the detection of an unprotected position and on the audit trail.
+- **Owner:** A11 (the check; files A10's). A04 (the snap and what a returned id means: contract cited).
+- **Cross-reference:** P1-S159 (d); FP-15 (0.0 fill verified); FP-03; FP-32, FP-33 (MATCH parts); P1-S158 (7), (12),
+  (13), (14); Q2 (section 1.4).
+- **Depends on:** none.
+- **Rama:** intent on what the verdict column was meant to prove would be needed (section 8, Q-02).
+
+##### FP-05 — Resolver None, and product resolution outside the `try`: accepted legs left with no orders row and no cancel (ISSUE, latent; KNOWN DEFECT considered, not given)
+
+- **Area and flow:** after the protocol returned accepted legs: LIMIT_TRIPLE full result OP L2979-2992 (resolver None:
+  CRITICAL and hard kill, return); CO OP L3223-3233 (the same); SL-only OP L2578-2583 (the same); the resolution itself
+  `self._product_resolver.resolve(fill_entry.intent)` at OP L2994, L3235 and L2584, each outside any `try`.
+- **Issue category:** Failure handling; Flow and state (broker legs without local rows). Examined also: intended
+  against actual, consistency across components (the persist-failure route cancels, this route does not), weakness.
+- **Intended behaviour and source:** AU1-IS-005 (OP L2858-2860: "Persist/track failures AFTER broker ack: cancel the
+  broker orders best-effort, hard_kill, do not re-raise"); AU1-IS-018 (OP L3154-3155, the same for CO); OP L2980-2983
+  (comment: "Should never happen ... Log CRITICAL so the exits-placed-but-not-persisted state is surfaced",
+  AU1-IS-047); AU1-IS-043 (OP-BL8e, OP L77-81: "hard_kill ONLY fires when DB persist fails AFTER broker accepted
+  orders"; written for the entry sequence: its scope over the exit legs is an INTERPRETATION). HISTORICAL.
+- **Actual code path:** OP L2578-2585, L2979-2995, L3223-3236; broker/product_resolver.py L95-107 (`resolve` raises
+  ValueError for an intent outside the four); main.py L2349 and L3070 (the resolver always passed).
+- **Actual behaviour and effective value:** FACT: on resolver None the accepted SL and TGT (or TGT, or SL) stay at the
+  broker with no orders row, no tracking and no cancel; only the hard kill fires (whose resting-exit cancel reads the
+  orders table: FP-01's fact). FACT: if `resolve` raised, the exception would leave the method with the legs accepted,
+  no row, no cancel and no hard kill, into A10's handler (none of the six calls is wrapped) and the bus, which logs it
+  and raises EventDispatchError to the publisher (core/events.py L300-340). INTERPRETATION: neither route is reached on
+  the committed wiring: the resolver is always passed, and the same resolver resolved the same intent when the entry's
+  orders were persisted (FH-38, cited only), so `resolve` does not raise here for an intent that reached a fill.
+- **Evidence and reasoning:** P1-S040, P1-S041, P1-S053, P1-S086, P1-S109 (lead: P1-S040). Code lines above.
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: intended against actual (the
+  docstring's cancel-then-kill after a broker acknowledgement is not applied when persistence is impossible) and the
+  inconsistency with the persist-failure route (OP L3026-3043, which cancels). KNOWN DEFECT considered: (a) holds; (b)
+  holds for the resolver-None route (no cancel is coded, so the legs stay for certain); (c) fails (the documented
+  set-up always wires a resolver, and an intent that `resolve` refuses cannot reach a fill on the committed path); (d)
+  holds. Not given.
+- **Severity or impact:** latent (needs a wiring without a resolver, or an intent the entry path would not persist).
+  Not minor (orphaned protective orders; recovery).
+- **Owner:** A11 (files A10's). A01 (the wiring, cited); A04 (the resolver's contract, cited).
+- **Cross-reference:** P1-S159 (e); FP-03 (route (i)); FP-06; FP-28 (the persist-failure route); A10 AL-18 (L1-098).
+- **Depends on:** none.
+- **Rama:** not needed.
+
+##### FP-06 — Tracking failures after the rows persisted: the full and CO routes hard-kill without the cancel the docstring states and leave fill-map rows without tracking; the SL-only route logs CRITICAL only (ISSUE)
+
+- **Area and flow:** full result OP L3045-3102 (fill map SL L3049-3058, `track` SL L3059-3068, fill map TGT
+  L3070-3079, `track` TGT L3080-3089 in one `try`; except L3090-3102: CRITICAL, no cancel, no fill-map cleanup, hard
+  kill); CO OP L3271-3306 (the same pattern); SL-only OP L2631-2658 (except L2653-2658: CRITICAL only).
+- **Issue category:** Consistency across components (three routes, three treatments of one failure); Failure handling;
+  Intended against actual (a docstring against an inline comment in the same method). Examined also: flow and state
+  (a fill-map row for an untracked leg), weakness.
+- **Intended behaviour and source:** AU1-IS-005 (OP L2858-2860: "Persist/track failures AFTER broker ack: cancel the
+  broker orders best-effort, hard_kill, do not re-raise"); the inline comment OP L3098-3100 (AU1-IS-048: "Do NOT
+  cancel here: persistence succeeded and reconciler will catch any monitor coverage gap on the next cycle. Escalate
+  since the condition is unexpected"); AU1-IS-018 (OP L3154-3155, CO: cancel and hard kill); AU1-IS-035 (OP-AR1, OP
+  L163-169: "cleanup on track-failure pops the just-inserted _fill_map row"; OP L3045-3046: "Symmetric to the place()
+  flow above"). HISTORICAL. The sources conflict (docstring against inline comment).
+- **Actual code path:** OP L2631-2658, L3045-3102, L3271-3306; broker/order_monitor.py L281-293 (`track` raises
+  ValueError when the internal id is already watched; A04's).
+- **Actual behaviour and effective value:** FACT: on the full route a `track` failure leaves the SL's fill-map row
+  (and the TGT's, if its `track` failed) in place without tracking; the legs stay at the broker with their rows; the
+  hard kill fires; nothing is cancelled. FACT: on the SL-only route the same failure is logged CRITICAL and nothing
+  else happens (no hard kill, no cleanup), and FP-03's verdict follows. INTERPRETATION: an untracked leg's fill
+  publishes no event, so the trade is not closed by P4's path when that leg fills (the log text says so: "exits may not
+  update DB on fill", OP L3095); the two LIMIT_TRIPLE routes treat the same failure differently, and neither as the
+  docstring states; OP-AR1's cleanup is not applied on the exit side. Whether `track` can fail under the documented
+  set-up (a duplicate internal id) is not established.
+- **Evidence and reasoning:** P1-S043, P1-S044, P1-S056, P1-S090, P1-S116 (lead: P1-S044, P1-S090).
+- **Result and classification:** ISSUE. FACT; HISTORICAL; INTERPRETATION. Basis: a conflict between sources that the
+  code resolves one way on one route (inline comment over docstring) and another way on the other (no escalation),
+  with OP-AR1's cleanup absent. KNOWN DEFECT considered: (a) holds; (b) fails (each route does what its nearest text
+  says; no outcome is certain to contradict every source). Not given.
+- **Severity or impact:** not minor (the detection of a leg's fill and the recovery of an untracked leg are
+  affected); no latent word (a duplicate-id `track` failure is not a configuration, switch, wiring or server answer).
+- **Owner:** A11 (files A10's). A04 (`track`'s contract, cited); A12 (the reconciler named as backstop, cited only).
+- **Cross-reference:** P1-S159 (e); FP-03; FP-29 (the success route); FP-05.
+- **Depends on:** none.
+- **Rama:** intent on which treatment was meant for a tracking failure would be needed (section 8, Q-03).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

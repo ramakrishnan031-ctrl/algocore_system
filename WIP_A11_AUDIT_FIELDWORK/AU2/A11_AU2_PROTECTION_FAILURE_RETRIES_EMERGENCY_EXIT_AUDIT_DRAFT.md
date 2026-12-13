@@ -142,7 +142,7 @@ slice lines.
 | A-052 (point 17) | Emergency quantity is the symbol's net across products, under the trade's intent | CONFIRMED (OP L3886-3896, L3935; PH L36-42) | RQ-16 |
 | A-053 (point 18) | Failed positions read gives an unlogged fallback; which payloads read as flat | CONFIRMED as corrected at P2 CHECK A (PH L43-45, L62-68; ZA L1266-1288) | RQ-17 |
 | A-054 (point 19) | Price helper outside any try; an exception skips the caller's hard kill | CONFIRMED (OP L3901-3910; callers L3622-3626, L3643-3647) | RQ-18 |
-| A-055 (point 20) | SELL near one tick gives 0.0; adapter refuses; no MARKET fallback | CONFIRMED (PM L148-149, L30-57; OP L3903-3947; ZA L2106-2109) | RQ-19 |
+| A-055 (point 20) | SELL near one tick gives 0.0; adapter refuses; no MARKET fallback | CONFIRMED (PM L149-150, L30-57; OP L3903-3947; ZA L2106-2109) | RQ-19 |
 | A-056 (point 21) | MARKET fallback without the protection band | CONFIRMED (OP L3908-3910, L3929-3937; ZA L505, L531-534) | RQ-20 |
 | A-057 (point 22) | Emergency order recorded with leg "EOD" (exit reason EOD_SQUAREOFF) | CONFIRMED (OP L3963-3985, L415-419, L2299) | RQ-21 |
 | A-058 (point 23) | Failed emergency order sends no alert | CONFIRMED (OP L3938-3947; contrast L4001-4022) | RQ-22 |
@@ -194,7 +194,7 @@ Items for which AU2 is an added side (manifest "also: AU2"; not slice lines):
 | Item | Original topic and ID (fields unchanged in EV-HO) | AU2's A11-side facts | Record(s) | Disposition |
 |---|---|---|---|---|
 | L1-011 | A02 K-07, ISSUE; FACT; AGREED in part; OPEN QUESTION in part | The emergency exit reads the configured `capital.emergency_exit_buffer_pct` (main.py L3084 -> OP L593, L624, L3905); no constant bypass in P2's code | RQ-40 | disposition in AU4 |
-| L1-045 | A04 CS-10, ISSUE; FACT; INTERPRETATION; AGREED | Tick from IC.tick_size with DEFAULT_TICK fallback (OP L4026-4034); rounding away from the LTP (PM L148-151); the adapter snaps again (contract) | RQ-40, RQ-26 | disposition in AU4 |
+| L1-045 | A04 CS-10, ISSUE; FACT; INTERPRETATION; AGREED | Tick from IC.tick_size with DEFAULT_TICK fallback (OP L4026-4034); rounding away from the LTP (PM L149-152); the adapter snaps again (contract) | RQ-40, RQ-26 | disposition in AU4 |
 | L1-084 | A09 PD-05, ISSUE (minor, latent); OPEN QUESTION | The emergency exit neither checks a 0.0 result nor wraps the helper | RQ-19, RQ-18 | disposition in AU5 |
 | L1-097 | A10 AL-15, MATCH | Protection after a kill fires: the TGT retry skips under any kill state; the exit retry and the emergency exit do not check the kill switch | RQ-01, RQ-13 | disposition in AU1 |
 | L1-099 | A10 AL-20, MATCH | P2's uses of the clamped price and `placeable` (LIM L559-577; OP L2741-2748); FH-36 cited only | RQ-05, RQ-26 | disposition in AU1 |
@@ -869,10 +869,10 @@ STATUS: IN PROGRESS, continues after the last record below
 - Intended behaviour and source: OP-NS5: the emergency flatten runs "BEFORE _fire_hard_kill_for_unprotected_position"
   and the kill is retained as the circuit-breaker (OP L141-160, AU2-IS-012); the failure ladder: "Emergency flatten,
   then kill." (forensics document L133-139, AU2-IS-046); the helper's "Raises: ValueError: exit_side not "BUY"/"SELL",
-  or ltp <= 0." (PM L139-140, AU2-IS-038). HISTORICAL.
+  or ltp <= 0." (PM L141-142, AU2-IS-038). HISTORICAL.
 - Actual code path: OP L3901-3907: _fetch_ltp and _tick_for catch their own errors (OP L4026-4064), but
   marketable_limit_price is called outside any try; it raises ValueError for a negative buffer or a bad side (PM
-  L144-153) and, through round_to_tick's Decimal arithmetic, for a non-finite LTP (PM L46-57; INTERPRETATION). The calls
+  L145-153) and, through round_to_tick's Decimal arithmetic, for a non-finite LTP (PM L46-57; INTERPRETATION). The calls
   at OP L3622 and L3643 run inside the except handler of the try at L3574, with no try of their own; the hard-kill call
   follows on the next line (L3626, L3647).
 - Actual behaviour and effective value: FACT and INTERPRETATION: an exception from the helper leaves the emergency exit

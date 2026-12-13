@@ -263,7 +263,7 @@ None allocated (slice section E: 0 lines); AU1's code lies in A10's files.
 | P1-S001 to P1-S164 and P1-M01 to P1-M04 (168) | read in full; statements without a source or wrong at the baseline: section 11 (RO-01 to RO-04) |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
+STATUS: DONE (records FP-01 to FP-19)
 
 ##### FP-01 — An exception other than BrokerError from the target call after the SL was accepted: OP treats it as "no protection", runs the emergency exit and the hard kill, and the accepted SL is left working with no orders row, no tracking and no cancel (ISSUE, latent; KNOWN DEFECT considered, not given)
 
@@ -972,7 +972,13 @@ STATUS: IN PROGRESS, continues at FP-04 (OP L4213)
 - **Rama:** intent on how a missing CO target was meant to be handled would be needed (section 8, Q-05).
 
 ## 4. MATCH records
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at FP-23
+
+| ID | Area and flow | Intended behaviour and source (HISTORICAL) | Actual code path and behaviour (FACT unless marked) | Evidence | Result; categories examined; owner; cross-reference |
+|---|---|---|---|---|---|
+| FP-20 | Target failure after an accepted SL (BrokerError, empty id, or the NOCIL wrong-side target) on the LIMIT_TRIPLE route: SL-only result, then persist, flag and track the SL; no emergency exit, no kill | Later-dated: AU1-IS-003 (LIM L80-86, FIX-190 Bug C: "the protocol no longer raises ... The caller keeps the SL and must NOT treat this as POSITION_UNPROTECTED"); AU1-IS-004 (docs/locked_decisions.yaml L669-675, "[SUPERSEDED 2026-07-22, doc-only]", naming OP-LM3: "A TGT empty-id or BrokerError now returns a partial SL-only result ... it does NOT 'raise'"); AU1-IS-042 (OP L48-52, "[REFINED 2026-07-22, doc-only]"); AU1-IS-006 (OP L2955-2960); AU1-IS-037 (tests). Earlier, replaced: AU1-IS-001 (OPL3, LIM L32-35: "If TGT fails after SL: SL still stands; raise"); AU1-IS-002 (LIM L294-298); AU1-IS-005 (OP L2849-2857, "NO SL") | LIM L433-446 (`_partial_sl_only`), L452-463, L475-490, L492-502; OP L2961-2975 → `_persist_sl_only_protected` (SL row OP L2585-2600, flag L2619-2620, fill map and track L2631-2652); no kill on this success route | P1-S039, P1-S080, P1-S082, P1-S084 to P1-S090 | MATCH with a recorded conflict (later-dated sources name and replace the raise texts); intended against actual, failure handling, consistency across components; owner A11; P1-S159 (a); FP-01 (a raise after an accepted SL), FP-03 (verdict), FP-06 (tracking failure), FP-12 (flag) |
+| FP-21 | FH-01 route (a): OrderFilled on an ENTRY row → `_on_order_filled` → `_handle_entry_fill`: pop under the lock, `commit_to_used`, `record_entry_fill`, then the protective call with `int(event.filled_qty)`, `float(event.avg_fill_price)`, reason "entry_fill"; result unread; registrations after; synchronous on the publisher's thread | AU1-IS-026 (OP-NS1 and OP-NS2, OP L116-124: "Order: commit → record → exits → smart_tgt register"; FIX-016 comment OP L2152-2155: exits "DEFERRED to fill time and placed at the ACTUAL filled qty"); A10 AL-18 (MATCH; its sources OP:690-691) | OP L1767-1786, L2089-2171 (pop L2098-2100; commit L2116-2135; record L2137-2150; call L2156-2171); core/events.py L300-340 (handlers run inside `publish()`; their exceptions are collected, logged and raised as EventDispatchError) | P1-S001 to P1-S006, P1-S013, P1-S014, P1-S020, P1-S022, P1-S023, P1-S025, P1-S030 | MATCH; flow and state, failure handling; owner A11 (receiving side), A10 (call sites); B-098 L1-098 (A10 AL-18); FP-05, FP-09, FP-14 (exceptions that leave the method) |
+| FP-22 | FH-01 routes (b) and (c), partial fills and duplicate deliveries: OrderPartiallyTerminated → pop; exit legs logged and skipped; commit and record with the filled quantity; protective call at the filled quantity, reason "partial_terminated_<reason>"; the OrderStatusChanged fallback (`qty_filled > 0`) does the same with reason "..._fallback"; a second delivery for the same id finds no row and returns | AU1-IS-025 (FIX-028 docstring OP L1790-1807, incl. "Idempotency: pops ... cannot double-process"; its retry and soft_kill sentence is A10 AL-09's, P2 side, not re-audited); OP-NS3 (OP L125-128: "ALSO places exits for any non-zero qty_filled"); the fallback comment OP L2017-2022 ("process it (safe fallback)") | OP L1808-1896 (pop L1810-1815), L1936-2087 (pop L1942-1946; fallback L2023-2087) | P1-S007 to P1-S012, P1-S017, P1-S018 | MATCH (static; occurrence UNKNOWN, P1-S158 (1), (2)); flow and state, failure handling; owner A11, A10; FP-14 and FP-15 (the values passed), FP-13 (the alert after route (b)) |
 
 ## 5. Handoffs to other topics
 STATUS: IN PROGRESS

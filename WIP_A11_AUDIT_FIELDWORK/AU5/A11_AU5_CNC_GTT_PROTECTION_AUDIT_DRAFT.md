@@ -229,6 +229,86 @@ Added side only (manifest "also: AU5"; the primary part gives the disposition):
 | L1-040 A04 RD-12 (disposition in AU3) | "`get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer…". Owner: "A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers' handling (boundary; part CS maps the callers)." Classification: "ISSUE; FACT; INTERPRETATION". Status: "AGREED" Treatment: "A04 treatment group TG15 (AGREED, 13-Nov-2026)" | the placer treats a 0.0 or missing LTP as no LTP and raises (CG L240-248); `_resolve_exit_price` takes the quote only when truthy and positive, else the entry price (CGM L703-712) | GT-49 (disposition in AU3) |
 | R-10 A04 RD-05 (disposition in AU4) | "[record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED" — "`get_positions` turns a `None` or unexpected response, and five other list reads a `None` one, into `[]`, the same value as "no positions" or "no ord…". Owner text: "A04 (part RD); A11, A12, A13 and part PR for the consumers' decisions (boundary)." | the monitor adds `or []` and uses the empty list as data; through the ladder an empty holdings or GTT list can delete a live GTT or finalise an open trade | GT-09 (disposition in AU4) |
 
+### 2.4 Function coverage (slice section E; 32 lines E-109 to E-140)
+| E-ID | Function (lines at 970aabf) | Outcome (record IDs) |
+|---|---|---|
+| E-109 | `CncGttPlacer.__init__` (CG L58-85) | audited: `delivery_enabled` stored, never read (GT-33); quote and tick defaults, store optional, cache and lock (GT-36, GT-50) |
+| E-110 | `CncGttPlacer.gtt_for` (CG L87-89) | audited: no non-test caller (git grep; only tests/unit/test_cnc_gtt_slice25_p2.py L116, L118) (GT-38) |
+| E-111 | `CncGttPlacer.forget` (CG L91-96) | audited: callers CGM L606 and L632 only (GT-26, GT-18) |
+| E-112 | `CncGttPlacer.place_for_fill` (CG L98-164) | audited: GT-01, GT-02, GT-04, GT-34, GT-35, GT-38, GT-46 |
+| E-113 | `CncGttPlacer.hydrate_from_store` (CG L166-187) | audited: GT-39 (MATCH), GT-32 (failure dropped after ERROR) |
+| E-114 | `CncGttPlacer._persist_state` (CG L190-227) | audited: GT-04, GT-05 |
+| E-115 | `CncGttPlacer._safe_tick` (CG L229-234) | audited: GT-36 |
+| E-116 | `CncGttPlacer._fresh_ltp` (CG L236-248) | audited: GT-02, GT-49 |
+| E-117 | `CncGttPlacer._validate_trigger_distance` (CG L250-262) | audited: GT-35, GT-02 |
+| E-118 | `CncGttMonitor.__init__` (CGM L58-105) | audited: GT-36, GT-50 |
+| E-119 | `CncGttMonitor.reconcile` (CGM L108-156) | audited: GT-40, GT-24, GT-25 |
+| E-120 | `CncGttMonitor.adopt_orphan_gtts` (CGM L159-253) | audited: GT-23, GT-47 |
+| E-121 | `CncGttMonitor._reconstruct_from_broker_gtt` (CGM L255-282) | audited: GT-23, GT-25 |
+| E-122 | `CncGttMonitor._delivery_open_trades_by_symbol` (CGM L284-302) | audited: GT-23 |
+| E-123 | `CncGttMonitor._warn_adopt_once` (CGM L304-311) | audited: GT-47 |
+| E-124 | `CncGttMonitor._orphan_sweep_and_cap` (CGM L314-358) | audited: GT-43, GT-24 |
+| E-125 | `CncGttMonitor._announce_paper_carry_blind_spot` (CGM L362-432) | audited for the Live branch: returns no action outside PAPER (CGM L393-394) (GT-40) |
+| E-126 | `CncGttMonitor._gather` (CGM L434-483) | audited: GT-09, GT-10, GT-40 |
+| E-127 | `CncGttMonitor._handle_row` (CGM L486-541) | audited: GT-11, GT-12, GT-13, GT-21, GT-41, GT-10, GT-19 |
+| E-128 | `CncGttMonitor._finalize_gtt_exit` (CGM L544-613) | audited: GT-14, GT-15, GT-16, GT-17, GT-41, GT-42 |
+| E-129 | `CncGttMonitor._reprotect` (CGM L615-621) | audited: GT-15, GT-18 |
+| E-130 | `CncGttMonitor._recreate` (CGM L623-650) | audited: GT-18 |
+| E-131 | `CncGttMonitor._qty_mismatch` (CGM L652-666) | audited: GT-21 |
+| E-132 | `CncGttMonitor._queue_preopen` (CGM L668-673) | audited: GT-19, GT-32 |
+| E-133 | `CncGttMonitor._drain_preopen` (CGM L675-689) | audited: GT-19 |
+| E-134 | `CncGttMonitor._resolve_exit_price` (CGM L692-712) | audited: GT-14, GT-49 |
+| E-135 | `CncGttMonitor._safe_delete_gtt` (CGM L714-718) | audited: GT-13, GT-21 |
+| E-136 | `CncGttMonitor._soft_kill` (CGM L720-728) | audited: GT-24, GT-40 |
+| E-137 | `CncGttMonitor._forensic_log` (CGM L730-734) | audited: GT-43, GT-13 |
+| E-138 | `CncGttMonitor._forensic_log_gtt` (CGM L736-740) | audited: GT-43, GT-25 (a truthy non-dict `condition` raises at L738) |
+| E-139 | `CncGttMonitor._alert` (CGM L742-750) | audited: GT-40 (no notifier: silent return; a send failure is logged) |
+| E-140 | `CncGttMonitor._now` (CGM L752-753) | audited: GT-14 (the pass time is the exit time), GT-50 |
+
+### 2.5 FH coverage (slice section F; 2 lines)
+| FH row, branch | Outcome (record IDs) |
+|---|---|
+| FH-08, DELIVERY branch only: the test `intent == "DELIVERY" and self._cnc_gtt is not None` (FEE L151) | GT-37 (MATCH); FEE L68-69 "None → the CNC gate is inert" |
+| FH-08, DELIVERY branch: exit side and the call to place_for_fill (FEE L152-156) | GT-37, GT-35 (long-only), GT-02 (exceptions propagate: no try) |
+| FH-08, DELIVERY branch: log and the `ExitLegsResult` with `is_gtt=True` and "gtt:<id>" order ids (FEE L157-177) | GT-37, GT-04 (the id is not checked) |
+| FH-08, DELIVERY branch: its comment FEE L146-150 ("SINGLE centralized gate — all order_placer call sites (full / partial / retry)") | GT-08 (the TGT-only route bypasses it), GT-03 (the CO path does not test `is_gtt`) |
+| FH-08, non-DELIVERY branches (FEE L179-211) | AU1's (not audited here) |
+| FH-34 `OP._finalize_cnc_gtt` (OP L2530-2552) and its calls at OP L2951-2953 (fill path) and OP L3650-3654 (exit retry) | GT-07 (ISSUE with MATCH parts) |
+| Cited only, not in the slice: FH-36 (`calc_tgt_price` at OP L2872-2879 and L3565, a D-49 carve-out call) and FH-37 (`rehydrate_fill_map`, OP L830, A10's) | "cited only (D-49, D-52 D1)": FH-36 cited by GT-46; FH-37 cited by GT-03 |
+
+### 2.6 STUDY coverage (slice sections G and H)
+(a) Subsections of STUDY section 7 (slice section G, 14 lines):
+| STUDY subsection | Records |
+|---|---|
+| 7.1 Construction, wiring, reachability and selection of the GTT route (F22) | GT-36, GT-33, GT-37, GT-03, GT-48 |
+| 7.2 The placer: prices, validation, broker calls, result, cache and durable state | GT-01, GT-02, GT-04, GT-05, GT-34, GT-35, GT-38, GT-46, GT-49 |
+| 7.3 The hand-back to A10's code: FH-08's DELIVERY branch and FH-34 | GT-37, GT-07, GT-08, GT-02, GT-03 |
+| 7.4 The monitor: each reconcile pass (F21, F23, F24) | GT-40, GT-09, GT-10, GT-11, GT-12, GT-13, GT-21, GT-41, GT-24, GT-25 |
+| 7.5 The GTT exit finalization | GT-14, GT-15, GT-16, GT-17, GT-41, GT-42 |
+| 7.6 Recreate, re-protect, pre-open queue, adoption, sweep and cap, soft kill | GT-18, GT-19, GT-23, GT-47, GT-43, GT-24 |
+| 7.7 Guards and status writes (A4 input) | GT-22, GT-20, GT-05, GT-16, GT-41, GT-11 |
+| 7.8 Tracking and restart (A3, H31, P5 side) | GT-32, GT-39, GT-26, GT-23 |
+| 7.9 Configuration keys read (H29) | GT-48, GT-33, GT-34 |
+| 7.10 Threads, locks, errors and precision (H30, H32, C11) | GT-50, GT-06, GT-25, GT-01, GT-02 |
+| 7.11 The A19 boundary (F25) | GT-28 |
+| 7.12 Inherited items, M1 records and the M2 pointer (P5 side) | section 2.3 |
+| 7.13 UNKNOWNs and points for the AUDIT | sections 2.1 and 2.2 |
+| 7.14 Boundary pointers and scope questions | sections 5, 10 and 12 |
+
+(b) Statements (slice section G, line 15): the statement range P5-S001 to P5-S123 and P5-M01 to P5-M05 (128
+statements, EV-P5 L1-2112) was read in full, with every check note. Statements without a source or wrong at the
+baseline, and other records observations: section 11 (pointers: EV-P5's header line range of the DELIVERY branch;
+STUDY section 7's opening file name; CGM L472's internal line citation as intent text).
+
+(c) STUDY section 19 lines (slice section H, 2 lines):
+- "P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved": preserved; nothing answered, relabelled or turned into an
+  allocation note. AU5 audits the static facts of P7-S129 (GT-03) and its share of P7-S130 (GT-02, GT-04, GT-06,
+  GT-08, GT-23, GT-32, GT-43, GT-47); P7-S132 is not audited in AU5. Dependent records: section 10; reasons:
+  section 12.
+- "P4-S191, P4-S193, P5-S121 | allocation notes accepted at the STUDY review (F-17), carried unchanged": P5-S121
+  carried unchanged as an allocation note (AU5); P4-S191 and P4-S193 are AU4's. No new evidence or clear
+  contradiction found (section 12 would hold one).
+
 ## 3 ISSUE and UNKNOWN records
 STATUS: IN PROGRESS
 

@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:19 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:23 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -247,7 +247,68 @@ CONFIRMED; FH-05's two branches are shown as two rows of one line); G 13 (8 CONF
 H34 (not a slice line) CONFIRMED. The three added sides are checked in section E.
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (C.1 written; continues with C.2 to C.4)
+
+Method: every STUDY statement of EV-P3 with no citing record or range (B.6, last row) was read against the code at
+970aabf; every function of slice section E was read for routes, branches, exceptions, writes and their predicates,
+locks, keys, alerts and log texts not covered by a record. Three proposed records follow (two ISSUE blocks, one
+MATCH-with-a-recorded-conflict block written as a block because its conflict needs the sources in full), then the
+missed items that need no record. Numbering continues after the draft's last ID (SB-43); the assembler places them.
+
+### C.1 proposed SB-44
+
+##### proposed SB-44 — STM's trail has no guard for a NaN or infinite price (ISSUE; Latent)
+- Area and flow: STM candle processing (STUDY 5.2, 5.8; C11 precision and invalid values): the candle's high and low
+  come from ticks that data/live_feed.py L577-L586 filters, main.py L2964-L2969 passes on and data/candle_store.py
+  (CS) accumulates (CS L187-L195, L57-L61); the candle store calls `_on_candle_close` (CS L362-L368; STM L358-L373),
+  which calls `_process_candle` (STM L379-L423; best price L404-L413 under `with self._lock`), which calls
+  `_compute_target_sl` (STM L494-L530). The reconnect recompute takes the same values from history (STM L813-L825).
+- Issue category: failure handling (invalid input values). Categories examined: logic and calculation (precision,
+  C11); flow and state (a value that sticks); consistency across components (the feed's filter against STM's
+  guards).
+- Intended behaviour and source: not established for a non-finite price. No source found in the section D re-search
+  states what the trail does with a NaN or infinite price; STM's docstring states the formula only (STM L17-L18
+  "best_price tracked per trade (max for LONG, min for SHORT). steps_count = int((dist - trigger) / step)."). The
+  live feed's own filter states its intent for the cases it covers (data/live_feed.py L575 "Discard hollow ticks").
+- Actual code path: data/live_feed.py L580 (`if token is None or ltp is None or ltp == 0.0`); main.py L2968
+  (`candle_store.on_tick(t["instrument_token"], t["last_price"], ts, volume=vol)`); CS L192-L194 (a window opens with
+  `open=ltp, high=ltp, low=ltp, close=ltp`), CS L57-L60 (`if ltp > self.high` / `if ltp < self.low`); STM L405-L413;
+  STM L500-L518 (`steps_count = int((distance_pct - trigger_pct) / step_pct)` at L518); STM L372-L373 (no `try`);
+  CS L363-L368 (`except Exception` → `self._log.error("CandleStore: callback raised: %s" % exc)`); persistence only
+  after a successful modify (STM L616-L651).
+- Actual behaviour and effective value (FACT about the file; Python float semantics): (1) the feed drops a tick whose
+  price is None or 0.0 but passes NaN and plus or minus infinity (L580); the dispatcher passes the price unchanged.
+  (2) A NaN that is the first tick of a token's window gives a candle whose high and low are NaN (later ticks never
+  replace NaN, as `>` and `<` with NaN are false); a +inf tick at any point sets the high to +inf and a -inf tick the
+  low to -inf. (3) STM L408-L409: with no best price yet (the first candle after registration or after a reconnect,
+  L802), `best_price = favorable` stores the NaN or infinite value; with a best price already set,
+  `max(best, NaN)` and `min(best, NaN)` keep the old value, but `max(best, +inf)` (LONG) and `min(best, -inf)` (SHORT)
+  store the infinity. (4) `_compute_target_sl` tests only `best_price is None` (L501), `entry_price == 0.0` (L505),
+  `distance_pct < trigger_pct` (L511, false for NaN) and `step_pct <= 0.0` (L515); then L518 raises ValueError for a
+  NaN distance (`int(nan)`) and OverflowError for an infinite one (`int(inf)`). A NaN entry price (L504-L508) has the
+  same result. (5) The value sticks: `max(nan, x)` and `max(inf, x)` return the first argument, so every later candle
+  of that trade raises again and its stop never advances again in that process; the reconnect recompute
+  (`max(c.high for c in candles)`, L820-L823) reproduces it while the bad candle is in the store's history (390
+  candles, STM L65), because the exception at L825 follows. (6) Each exception leaves `_process_candle` (the lock is
+  released by `with`) and `_on_candle_close`, so the other tracked trades of the same token in that candle are not
+  processed; the candle store logs ERROR and goes on; no CRITICAL, no `on_critical_failure` (STM L767-L783 is not
+  reached) and no mark on the trade; nothing is persisted (L646-L651 run only after a successful modify). Production
+  value: whether the feed or a fill price ever carries NaN or infinity is UNKNOWN / NOT ESTABLISHED (A05 for the
+  ticks; OP's fill price, `event.avg_fill_price` at OP L2227, for the entry).
+- Evidence and reasoning: P3-S035 (EV-P3: the trail's arithmetic on the best price; cited by no draft record, B.6);
+  code lines above; SB-18 is the neighbouring case for a NaN or infinite tick SIZE (rounding), not a price, and
+  SB-33 lists the data shapes kept UNKNOWN. Not an AU3-IS or AU3C-IS source (none found).
+- Result and classification: ISSUE; FACT (static path); the input shape UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT
+  considered: (a) fails (no mechanism rejects a non-finite price: the only guards are None and 0.0); (c) fails (STM
+  receives no candle on the committed wiring: SB-02, proposed SB-46); not given.
+- Severity or impact: Latent (needs a registered trade, subscribed candles and a non-finite price). With those, the
+  trade's trail stops for the rest of the process with one ERROR line per candle and no CRITICAL; the broker-side
+  stop stays where it was (no unprotected position follows from this alone). "Minor" not used.
+- Owner: A11 (STM); A05 (the feed's filter and the candle store, interface only); A10 (the fill price, interface).
+- Cross-reference: P3-S035; E-011, E-012, E-016; STUDY 5.2, 5.8; SB-05, SB-06, SB-07, SB-18, SB-33, SB-36; AU7
+  (precision and error handling across parts).
+- Depends on: none.
+- Rama: not needed (no intent question; the data shape is a fact to be established, A05).
 
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS (D.1 to D.3 written 16:02 IST; continues with any source found during sections A and C)

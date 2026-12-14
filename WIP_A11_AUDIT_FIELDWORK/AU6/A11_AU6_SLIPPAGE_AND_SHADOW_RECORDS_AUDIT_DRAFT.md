@@ -231,7 +231,49 @@ Common basis for every shadow-tracker record below: the committed value `shadow_
 - Depends on: none.
 - Rama: not needed.
 
-STATUS: IN PROGRESS (records SH-01 to SH-12 written; continues at SH-13)
+##### SH-13 — Simulated stops and targets are neither rounded nor snapped to the tick, while the real legs are (ISSUE, latent, minor)
+- Area and flow: STUDY 8.3 and 8.9 (C11); `_compute_sl_tgt` fallback and the hit test.
+- Issue category (and categories examined): consistency across components (simulated thresholds against the real legs' tick grid); rounding and ticks. Examined also: precision of P&L figures, equality at the threshold. Not applicable: restart.
+- Intended behaviour and source: AU6-IS-014 (spec SH4: the simulated stop and target follow "Same derivation rules as signal_processor._derive_prices and _derive_target"); orders/price_math.py L30-36 (`round_to_tick` docstring: "Round `price` to a valid exchange tick multiple", for "SL/TGT prices and slippage rounding"); AU6-IS-023 (core/schema.sql L15-16 "Rupee precision is 2 decimal places"). No source states whether a simulated threshold must sit on the tick grid (not established); the inconsistency with the real legs is what the code demonstrates.
+- Actual code path: orders/shadow_tracker.py L678-683 (`entry_price * (1.0 ± pct)`, unrounded); L482 (the next entry is the previous exit price); L803-810 (unrounded P&L); `grep -n "round(\|tick_size"` of ST: no match; main.py L3088 (`order_placer.set_instrument_cache(instrument_cache)  # IC8: tick rounding`, the real legs' rounding, A10's).
+- Actual behaviour and effective value: a simulated stop or target is in general off the instrument's tick grid, so a simulated hit can trigger up to one tick away from where a real leg derived the same way would rest (INTERPRETATION). Committed `enabled: false`: no route runs.
+- Evidence and reasoning: lead: P6-S065, P6-S126 (re-proved). The signal-time derivation that the spec names does not round either (signals/signal_processor.py L1748-1900: no `round` or `tick` in that range, `awk` search), so the difference arises against OP's placement rounding, not against the spec's rule.
+- Result and classification: ISSUE (an inconsistency the code demonstrates between simulated thresholds and the real legs' grid). FACT; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (no rounding mechanism in the tracker).
+- Severity or impact: latent (`enabled: true`); minor, basis: the difference is at most one tick in a simulated threshold of an analytics record that feeds no decision (P6-S088), and no order, exit, close, stored trading status, capital figure, alert, detection, recovery step or audit-trail field of a real trade changes.
+- Owner: A11 (the tracker); A09 (the tick-rounding helper, pointer only); A10 (the real legs' rounding, pointer only).
+- Cross-reference: P6 AP-16; SH-11.
+- Depends on: none.
+- Rama: not needed.
+
+##### SH-14 — Innings timestamps mix naive and offset forms in one column, and an unparseable trade time becomes "now" without a log (ISSUE, latent)
+- Area and flow: STUDY 8.3 (time reads) and 8.9 (C11); `_parse_ts`, inning 1's times, the close time, inning 2's and 3's entry times.
+- Issue category (and categories examined): consistency (format against the schema convention); invalid values (silent substitution); time. Examined also: the date filter of the store's reader, durations. Not applicable: signs.
+- Intended behaviour and source: AU6-IS-023 (core/schema.sql L12 "All TEXT timestamps are ISO-8601 IST (e.g., "2026-04-14T09:30:00+05:30")"); core/schema.sql L750 (`entry_ts TEXT NOT NULL, -- ISO-8601 IST`); AU6-IS-033 (core/state_store.py L2851 "exit_ts should be ISO-8601 IST string."); against orders/shadow_tracker.py L866-869 (`_parse_ts`: "Always returns naive IST. FIX-A: Ensures all returned datetimes are naive (no tzinfo) to prevent TypeError on subtraction"). The sources conflict on the stored form only where the naive value is written.
+- Actual code path: orders/shadow_tracker.py L358-361 (inning 1's `entry_ts` and `exit_ts` naive, from `_parse_ts` or `self._now().replace(tzinfo=None)`); core/state_store.py L2823, L2827 (`isoformat()` of what it receives); orders/shadow_tracker.py L483 (inning 2's `entry_ts` is inning 1's naive `exit_ts`); L553 (every close writes `now.isoformat()` of an aware time); L589-597 (`exit_ts=now`, aware, which becomes inning 3's `entry_ts`); L871-872 and L880-881 (`_parse_ts` returns the current time for an empty or unparseable string, with no log).
+- Actual behaviour and effective value: inning 1's times and inning 2's entry time are written without an offset; every close time and inning 3's entry time carry "+05:30"; so inning 2's row holds one of each (INTERPRETATION from the code). The date prefix is the same, so `get_innings_for_date`'s `substr(entry_ts, 1, 10)` filter (core/state_store.py L2899) is unaffected (lead: P6-S072). A trade time that does not parse becomes the current time silently, so inning 1's `entry_ts` and `duration_sec` would then be wrong with no trace. Committed `enabled: false`: no route runs.
+- Evidence and reasoning: lead: P6-S043, P6-S045, P6-S072, P6-S128 (re-proved).
+- Result and classification: ISSUE (the stored form differs from AU6-IS-023's convention on two of the five timestamp writes, and the silent substitution is a failure-handling weakness the code demonstrates). FACT; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (no mechanism normalises the stored form or reports a parse failure).
+- Severity or impact: latent (`enabled: true`). Impact: record integrity of the simulation's times; "minor" not given because the silent substitution affects the record's trail.
+- Owner: A11 (the tracker's times); A03 (the store's write of what it receives).
+- Cross-reference: STUDY P6-S072 (no allocated point; recorded under STUDY coverage 8.3 and 8.9); SH-49 (the time helpers' MATCH part).
+- Depends on: none.
+- Rama: not needed.
+
+##### SH-15 — The inning alert omits the entry price that the spec and the test's docstring require (ISSUE, latent)
+- Area and flow: STUDY 8.3; `_send_alert` on every inning close.
+- Issue category (and categories examined): intended against actual (alert content). Examined also: severity level, failure handling (the nested read and the outer try), thread of the send. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-028 (spec L315, SH15: "Alert contains symbol, inning_number, entry, exit, pnl_pct"); AU6-IS-035 (tests/unit/test_shadow_tracker.py L1010 docstring "Alert message contains symbol, inning_number, entry, exit, pnl_pct (SH7)."; its asserts, L1032-1036, check only the symbol, the exit price and a "%"); AU6-IS-002 (SYS L506 "SH7: send Telegram INFO on each inning close").
+- Actual code path: orders/shadow_tracker.py L689-747: title `f"[{self._mode}] {emoji} {reason} — {inning.symbol}"` (L729-731); body "Exit: ... | Direction: ...", "P&L: ... (...) | Inning: ..." (L732-736); `severity="INFO"` (L737-742); the outer `except Exception` logs ERROR (L743-747).
+- Actual behaviour and effective value: the alert carries the symbol, reason, exit price, direction, rupee and percentage P&L and the inning number, and no entry price; it is sent at INFO as SYS L506 states (the MATCH part). Committed `enabled: false`: no alert is sent.
+- Evidence and reasoning: lead: P6-S069 (re-proved). The test's docstring and the spec state the entry; the asserts do not test it, so the test does not show a later intent that replaced it.
+- Result and classification: ISSUE (alert content differs from AU6-IS-028 and AU6-IS-035's stated content; severity level matches AU6-IS-002). FACT; HISTORICAL. KNOWN DEFECT not considered: (a) fails (no mechanism; content).
+- Severity or impact: latent (`enabled: true`). "Minor" not given: the finding concerns operator alert content.
+- Owner: A11 (the alert's content); A14 (the notifier, pointer only).
+- Cross-reference: STUDY P6-S069 (E-101; no allocated point).
+- Depends on: none.
+- Rama: not needed.
+
+STATUS: IN PROGRESS (records SH-01 to SH-15 written; continues at SH-16)
 
 ## 4. MATCH records
 

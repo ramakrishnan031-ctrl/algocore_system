@@ -147,7 +147,49 @@ Common basis for every shadow-tracker record below: the committed value `shadow_
 - Depends on: none.
 - Rama: Rama's intent would be needed on whether the tracker was meant to subscribe its own symbols (section 8, question 2).
 
-STATUS: IN PROGRESS (records SH-01 to SH-06 written; continues at SH-07)
+##### SH-07 — `_eod_fired` is never reset, so after midnight in the same process no inning cascades (ISSUE, latent)
+- Area and flow: STUDY 8.3 and 8.7; the EOD flag and the two cascade tests.
+- Issue category (and categories examined): flow and state (a per-day flag kept across days); intended against actual; time. Examined also: the duplicate-event guard (date-based), restart restore. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-012 (orders/shadow_tracker.py L158 "Set to True when EodSquareoffComplete fires; no new innings after EOD." and L159-160 "BL-13: _eod_fired_date holds the YYYY-MM-DD string of the day the bool was set."); AU6-IS-035 (tests/unit/test_shadow_tracker.py L1272 docstring "After date change, new EOD event updates _eod_fired_date (guard not frozen to D0)."); AU6-IS-026 (spec L83-85, SH3: the cascade conditions name no EOD flag; a cascade is due on any day when the reason is SL or TGT, the cap allows and the market is open). The sources state a per-day EOD state.
+- Actual code path: orders/shadow_tracker.py L164 (`_eod_fired = False`), L185 and L440 (`= True`): the only assignments (`grep -n "_eod_fired"` of ST); L404 and L607 (cascade tests read `_eod_fired` with no date comparison); L430 (only the duplicate-event guard compares `_eod_fired_date` with today).
+- Actual behaviour and effective value: in a process that stays up past midnight after an EOD, `_eod_fired` stays True, so no inning 2 or 3 starts on any later day of that process, while a new day's `EodSquareoffComplete` is still handled (its date differs, L430-441). Committed `enabled: false`: no route runs.
+- Evidence and reasoning: lead: P6-S063, P6-S064 (re-proved). The flag's own comment ties it to a day; the cascade tests ignore the day.
+- Result and classification: ISSUE (the code's cascade state is frozen to the first EOD, against AU6-IS-012 and AU6-IS-035's per-day meaning). FACT; INTERPRETATION (the multi-day consequence). KNOWN DEFECT considered: (a) fails (no reset mechanism exists for the cascade flag); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+- Severity or impact: latent (`enabled: true` and a Live process that spans two trading days; whether one ever did is UNKNOWN / NOT ESTABLISHED, P6-S137 (d)).
+- Owner: A11 (the tracker); A01 (the service window, whether a process spans days).
+- Cross-reference: P6 AP-08; SH-29 (item (d)).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-08 — Innings left open by an earlier process are neither loaded, closed nor updated by a new process (ISSUE, latent; static part of L1-027)
+- Area and flow: STUDY 8.7 (A3, H31); start-up restore; innings rows of innings 2 and later with NULL exit fields.
+- Issue category (and categories examined): flow and state at restart; failure handling (no recovery). Examined also: consistency across components (no other writer), readers. Not applicable: units.
+- Intended behaviour and source: AU6-IS-011 (spec L159-170, SH8: every active inning is closed at EOD with reason "EOD"); AU6-IS-004 (core/schema.sql L753-758 "nullable until closed"); AU6-IS-009 (ST L556-558: an inning whose close failed is picked up "and try again"). No source says what a new process does with an earlier process's open innings (not established); the defect is the one the code itself demonstrates against the "until closed" and SH8 sources.
+- Actual code path: orders/shadow_tracker.py L119-195 (`__init__` reads only the eod_squareoff_log row, L172-191; `_active_innings` starts empty, L152); L203-219, L221-265, L415-461 (all three readers see only `_active_innings`); search: `git grep -n` of `insert_inning`, `update_inning_close`, "UPDATE innings", "INSERT INTO innings" in non-test code finds only ST L388, L517, L562 and core/state_store.py L2810, L2856 (lead: P6-S100 as checked); a later `PositionClosed` for the same trade cannot reopen the sequence (inning 1's INSERT meets `UNIQUE(trade_id, inning_number)`, core/schema.sql L761; ST L387-394).
+- Actual behaviour and effective value: such rows stay open for good, `is_tracking` returns False for their symbols, and no EOD close is ever written for them. Committed `enabled: false`: no new open row is written. Whether such rows exist in production: UNKNOWN / NOT ESTABLISHED (SH-29).
+- Evidence and reasoning: lead: P6-S099, P6-S100 (re-proved). The code shows the permanence statically; the runtime question stays UNKNOWN, as BRIEF_AU6 section 1 directs.
+- Result and classification: ISSUE (a defect of flow and state the code itself demonstrates: a row described as open "until closed" can never be closed, against SH8's close-every-active-inning intent). FACT. KNOWN DEFECT considered: (a) fails (no mechanism restores or closes an earlier process's innings); (c) fails (`enabled: false`). Not a KNOWN DEFECT.
+- Severity or impact: latent (`enabled: true` and a stop while a simulated inning is active). Impact: restart and record integrity; not minor.
+- Owner: A11.
+- Cross-reference: P6 AP-10; L1-027 (A03 Q-25; its UNKNOWN classification is unchanged, runtime part at SH-29); SH-03, SH-05.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-09 — The tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask are 0.0 (ISSUE with MATCH part, latent)
+- Area and flow: STUDY 8.3; `on_tick` and `_check_hit`; the price written by a tick close.
+- Issue category (and categories examined): logic and calculation (the close price against the detection price); intended against actual; consistency across components (feed mode). Examined also: signs (LONG bid, SHORT ask), the 0.0 fallback, invalid values (NaN, negative). Not applicable: restart.
+- Intended behaviour and source: AU6-IS-013 (orders/shadow_tracker.py L778-782: "SL simulation uses the fill-side of the book when depth is available. A LONG position exits on the bid (where we'd sell); SHORT exits on the ask (where we'd cover). Using LTP over-optimistically delays simulated stops. When bid/ask are 0.0 (unavailable) we fall back to LTP -- preserves prior behaviour."; data/live_feed.py L279-282 "shadow_tracker uses these for SL simulation to avoid LTP-at-ask optimism. Missing depth falls back to 0.0 and shadow_tracker reverts to LTP-based checks."); AU6-IS-029 (the dormancy audit, L250-256: MODE_FULL "would populate bid/ask (so shadow_tracker could stop being LTP-at-ask optimistic, per Audit #20)" and "If subscribing: use MODE_LTP."); AU6-IS-007 (spec SH6, LTP-only tests, the earlier design).
+- Actual code path: orders/shadow_tracker.py L248-249 (`bid`/`ask` from the tick, 0.0 when absent); L263-265 (`hit = _check_hit(...)` then `self._close_inning(ing, ltp, hit)`: the close price is the LTP); L788-799 (LONG stop on `bid if bid > 0.0 else ltp`, SHORT on `ask if ask > 0.0 else ltp`; target on the LTP); data/live_feed.py L283-300 (bid and ask 0.0 unless the raw tick has depth); L191 and L353 (`set_mode(KiteTicker.MODE_LTP, ...)` on subscribe and on reconnect).
+- Actual behaviour and effective value: when depth is present, a LONG stop detected on the bid closes at the LTP, which is at or above that bid, so the simulated loss is smaller than the bid-side exit that Audit #20 describes (and the SHORT case mirrors it on the ask; INTERPRETATION). In LTP mode (the committed feed mode in code) bid and ask are 0.0 (INTERPRETATION resting on A05 LF-12's statement about the SDK payload, P6-S051 as corrected), so the stop is tested on the LTP for both directions, which is AU6-IS-013's stated fallback (the MATCH part). A negative, NaN or `None` bid or ask also falls back to the LTP (`> 0.0` test; P6-S128). Committed `enabled: false`: no route runs.
+- Evidence and reasoning: lead: P6-S049, P6-S050, P6-S051, P6-S128 (re-proved). The detection and the fill price use different sides of the book.
+- Result and classification: ISSUE with MATCH part (the close price contradicts AU6-IS-013's fill-side reasoning; the LTP fallback at 0.0 matches it). FACT (code); INTERPRETATION (the LTP-mode payload; the direction of the bias). KNOWN DEFECT considered: (a) fails for the close price (no fill-side mechanism exists for the price written; the only fill-side mechanism is the detection). Not a KNOWN DEFECT.
+- Severity or impact: latent (`enabled: true` and a feed mode with depth, which no committed code selects: data/live_feed.py L191, L353; the `set_mode` wrapper L206-209 has no non-test caller, lead: P6-S051 as corrected).
+- Owner: A11 (the tracker's use of bid and ask); A05 (the feed mode and parser).
+- Cross-reference: P6 AP-11; L1-057 (A05 LF-12, A11 side); SH-45 (the hit test's MATCH part).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+STATUS: IN PROGRESS (records SH-01 to SH-09 written; continues at SH-10)
 
 ## 4. MATCH records
 

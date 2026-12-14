@@ -144,7 +144,7 @@ Clone checks at end: recorded below at completion (1.1 end block).
 | Q8 (keys this code reads) | Definition, schema, loader, default, validation, read sites, fallbacks, effectiveness; stale or contradictory sources | structure_exit.* (XF-15, XF-39, XF-43, XF-44, XF-45); capital.sl_limit_offset_pct (XF-47, effective); capital.emergency_exit_buffer_pct (XF-07, not effective here); sr_detector switches and TTL as read on the way (XF-39, XF-17); strategy trailing_sl_enabled (XF-40); stale or contradictory texts XF-20, XF-33 to XF-36 |
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS, continues at 2.6
+STATUS: DONE (2.1 to 2.6; slice lines: A 44, B 36, C 0, D 1, E 19, F 8, G 15, H 2 = 125 of 125; added side 11)
 
 ### 2.1 Points for the AUDIT (slice part A: 44 lines, A-094 to A-137 = P4 AP-01 to AP-44)
 
@@ -364,6 +364,33 @@ Count: 19 E-IDs, 19 with an outcome.
 
 Count: 8 FH rows of the slice (FH-02, FH-03, FH-04, FH-30, FH-31, FH-32, FH-33, FH-35), each with an outcome for every
 AU4 branch listed (35 branch lines); FH-37 cited only.
+
+### 2.6 STUDY coverage (slice part G: 15 lines) and STUDY section 19 lines (slice part H: 2 lines)
+
+| STUDY subsection | Statements (evidence file) | Records |
+|---|---|---|
+| 6.1 Construction, wiring, reachability | P4-S001 to P4-S019 | XF-01, XF-02, XF-15, XF-39, XF-40, XF-41, XF-47 |
+| 6.2 The break decision and the structure exit (E17) | P4-S020 to P4-S053, P4-M02 | XF-03 to XF-10, XF-16, XF-17, XF-42, XF-43, XF-44, XF-46, XF-59 |
+| 6.3 The structure trail of the stop-loss (C10) | P4-S054 to P4-S074 | XF-11 to XF-14, XF-16, XF-45, XF-47 |
+| 6.4 The exit-fill dispatcher and the exit-leg branches (FH-02 to FH-04) | P4-S075 to P4-S091, P4-M01, P4-M03 | XF-18 to XF-22, XF-48, XF-55, XF-56 |
+| 6.5 The exit-fill handler and the close (FH-30, FH-31, FH-33) | P4-S092 to P4-S117 | XF-23 to XF-28, XF-49 to XF-53 |
+| 6.6 The OCO sibling cancel (FH-32) | P4-S118 to P4-S126 | XF-29, XF-54, XF-56 |
+| 6.7 Later exit-leg events (B7) | P4-S127 to P4-S135 | XF-19, XF-20, XF-21, XF-30, XF-37, XF-55 |
+| 6.8 Partial versus full exit, the close, the handoff to A12 (G27); status writes | P4-S136 to P4-S146 (P4-S145 in BC-02's applied text) | XF-03, XF-04, XF-09, XF-22, XF-27, XF-35, XF-50 |
+| 6.9 Sequencing and guards against the other exit paths (E18, own side) | P4-S147 to P4-S154 | XF-03, XF-11, XF-12, XF-30, XF-33, XF-58 |
+| 6.10 FH-35 as used; the keys read (H29) | P4-S155 to P4-S168 | XF-07, XF-15, XF-47, XF-53, XF-57 |
+| 6.11 Threads, restart, errors, precision (H30 to H32, C11) | P4-S169 to P4-S182 | XF-06, XF-14, XF-16, XF-17, XF-31, XF-32, XF-56, XF-59 |
+| 6.12 Inherited items, M1 records and the M2 pointers | P4-S183, P4-S184 and the evidence file's section 12 | Section 2.3; XF-16, XF-43, XF-53 |
+| 6.13 UNKNOWNs and points for the AUDIT | P4-S185 to P4-S188 | Sections 2.1 and 2.2; XF-37, XF-38 |
+| 6.14 Boundary pointers and scope questions | P4-S189 to P4-S193 | XF-09, XF-22 (P4-S192, SQ-2), XF-48; sections 5, 10 and 12 |
+| Statement line: P4-S001..P4-S193 (193) + P4-M01..P4-M03 (3) = 196 | All 196 read in full | Every record names its leads; statements without a source or wrong at the baseline: none found (section 11 holds the precision notes) |
+
+| Section 19 line (slice part H) | Carried as | Where |
+|---|---|---|
+| P7-S129, P7-S130, P7-S132: OPEN FOR RAMA, preserved | Not answered, relabelled or turned into allocation notes; the A11-side facts of P7-S132 (SQ1, SQ3) audited; P7-S129 and P7-S130 not audited in AU4 and no AU4 record depends on them | Section 10 (XF-09, XF-18, XF-32, XF-48 marked "Depends on: P7-S132 (OPEN FOR RAMA)") |
+| P4-S191, P4-S193 (F-17 allocation notes; P5-S121 is AU5's) | Carried unchanged as allocation notes accepted at the STUDY review; their facts are cited in XF-09 (P4-S191, SQ-1) and XF-21 (P4-S193, SQ-3) without reopening them; P7-S126 to P7-S128 (P4's scope questions) also carried unchanged as allocation notes (STUDY 19.3) | Sections 10 and 12 (no contradiction found) |
+
+Count: part G 15 lines, 15 dispositions; part H 2 lines, 2 dispositions.
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: DONE (records XF-01 to XF-38)

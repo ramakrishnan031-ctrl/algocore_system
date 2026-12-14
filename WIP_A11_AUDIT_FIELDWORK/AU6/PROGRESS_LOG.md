@@ -12,3 +12,4 @@
 14-Dec-2026 18:12 IST AU6 writer section 3 IN PROGRESS; records SH-19-SH-21 (SH-16 amended with AU6-IS-045)
 14-Dec-2026 18:13 IST AU6 writer section 3 IN PROGRESS; records SH-22-SH-24
 14-Dec-2026 18:14 IST AU6 writer section 3 IN PROGRESS; records SH-25-SH-28
+14-Dec-2026 18:14 IST AU6 writer DEVIATION: records SH-25 to SH-28 (four records) were saved in one block, one more than the three-record limit between saves; no work was lost (backup at 18:14 IST verified)

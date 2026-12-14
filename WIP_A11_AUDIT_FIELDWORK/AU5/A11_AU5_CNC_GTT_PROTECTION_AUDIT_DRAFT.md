@@ -554,6 +554,112 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: P7-S130 (OPEN FOR RAMA), for the adoption-prepass part (4) only.
 - Rama: no.
 
+##### GT-07 — FH-34: `_finalize_cnc_gtt` swallows a failed verification write with no log, writes "verified" without regard to the durable row, and keeps a stale "Phase 2" text (ISSUE, with MATCH parts)
+- Area and flow: STUDY 7.3; FH-34, OP `_finalize_cnc_gtt` at its calls OP L2951-2953 (fill path) and OP L3650-3654
+  (exit retry).
+- Issue category (and categories examined): failure handling; intended against actual (stale docstring); consistency
+  across components. Examined also: flow and state.
+- Intended behaviour and source: the docstring: "Unlike the LIMIT_TRIPLE path there are NO day-leg order rows to
+  persist, NO _fill_map OCO siblings (the GTT IS the OCO at the broker), and the day-leg after-check does not apply.
+  We log the gtt_id and record a verified exit. DURABLE gtt_id persistence (carry-state columns) lands in Phase 2 — P1
+  is schema-neutral." (AU5-IS-023); the except comment "never break the fill path" (AU5-IS-024); the test expects the
+  verification recorded with value 1 and the gtt_id in the detail (AU5-IS-057); PATHS.md: "`order_placer._finalize_cnc_gtt`
+  (logs gtt_id; no day legs)" (AU5-IS-013's table, PATHS.md L358).
+- Actual code path: OP L2530-2552 (INFO log L2538-2545; `self._om.record_exits_verification(trade_id, 1, ...)`
+  L2546-2550 inside `try`, `except Exception: pass` L2551-2552); OM L284 (A10's UPDATE of `exits_verified`); readers:
+  reports/daily_trade_review.py L489, L550 (A15's).
+- Actual behaviour and effective value: FACT: the function writes no orders row, registers nothing in the fill map and
+  tracks nothing, as its docstring says (MATCH part); it records `exits_verified = 1` whatever the placer's persist
+  outcome (GT-04); a failure of that write is swallowed with no log at any level. FACT: durable persistence did land,
+  through the placer's gtt_state writes (CG L80-83, L145-149; AU5-IS-049 STEP 2), not through "carry-state columns",
+  so the "lands in Phase 2" sentence is stale.
+- Evidence and reasoning: lead: P5-S040, P5-S041. INTERPRETATION: the comment's intent (not breaking the fill path) is
+  met; nothing intends a silent loss; the daily review reads `exits_verified == 0` as a mismatch (reports L489, L550),
+  so a swallowed write leaves the trade's verdict at its earlier value with no trace, and a "1" written while the
+  gtt_state INSERT failed hides the missing row from that review.
+- Result and classification: ISSUE, with MATCH parts (no day-leg rows, fill-map entries or tracking, as intended; the
+  INFO log of the gtt_id). FACT; INTERPRETATION; the docstring's "Phase 2" sentence HISTORICAL and stale. KNOWN DEFECT
+  considered: (a) holds (try/except); (b) holds (a raised write is lost without a log, by Python semantics); (c)
+  holds only for "never break the fill path", which the code achieves; (d) fails (the outcome, no break, matches the
+  comment). Not given.
+- Severity or impact: not minor: it affects the integrity of the audit trail (a verdict lost silently, or "verified"
+  without a durable row). No other severity word.
+- Owner: A11 (FH-34, the protective branch inside A10's file); A10 (OP and OM, files); A15 (the report's reading,
+  pointer).
+- Cross-reference: AP-10; AP-30 (OP L2536-2537); FH-34; GT-04; GT-37.
+- Depends on: none.
+- Rama: no.
+
+##### GT-08 — The TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for all call sites (ISSUE, latent)
+- Area and flow: STUDY 7.3; FEE `place_deferred_tgt_only` and its callers OP `retry_tgt_for_trade` (from A11's TGT
+  retry manager) and the exit retry's SL-row diversion.
+- Issue category (and categories examined): consistency across components; intended against actual (comment). Examined
+  also: flow and state, failure handling.
+- Intended behaviour and source: "This is the SINGLE centralized gate — all order_placer call sites (full / partial /
+  retry) flow through here, so the MIS/CO path below is byte-for-byte unchanged." (AU5-IS-019); Guard 1's comment "A
+  retry must NEVER leave a naked TGT ... If the SL is gone the reconciler (CHECK9 / G5b) owns recovery, not this path."
+  (AU5-IS-062); the exit retry's comment: "if a non-terminal SL already exists (e.g. a G5b recovery SL placed while
+  this retry waited for a tick), do NOT place a second SL ... place only the genuinely-missing TGT via
+  retry_tgt_for_trade" (AU5-IS-064).
+- Actual code path: FEE L213-236 (no intent test; calls `self._limit.place_tgt_only` with the given intent); OP
+  `retry_tgt_for_trade` L2660-2760 (Guard 1 L2687-2695; intent from `_PRODUCT_TO_INTENT` L2709; call L2736-2740); OP
+  `_retry_limit_triple_exits` L3532-3542 (SL-row diversion); OrderPlacer callers of `retry_tgt_for_trade`: OP L3541
+  and orders/tgt_retry_manager.py L313.
+- Actual behaviour and effective value: FACT: `place_deferred_tgt_only` has no `intent == "DELIVERY"` test and would
+  place a day-validity TGT LIMIT through the LIMIT_TRIPLE protocol for any intent. FACT: the GTT route writes no orders
+  row (OP L2532-2537), so for a GTT-protected trade Guard 1 (`get_sl_order_for_trade(trade_id) is None`, OP L2690)
+  returns "skipped_no_sl" before the call.
+- Evidence and reasoning: lead: P5-S035, P5-S042, P2-M02 (AU2's side). INTERPRETATION: the route reaches FEE with
+  intent DELIVERY only for a DELIVERY trade that has an SL order row; the exit retry queues a DELIVERY trade only after
+  an LTP-classified failure of its GTT placement (GT-02), when the trade has no ACTIVE gtt_state row, so it is not
+  covered by the reconciler's delivery exclusion (ORC L866-870); whether A12's G5b or CHECK9 then places an SL order
+  row for it is A12's (ORC L860-864 itself calls such an SL "spurious"); if one exists, the diversion (OP L3536-3542)
+  calls `retry_tgt_for_trade`, which passes Guard 1 and places a day TGT for the CNC position. FEE's comment is
+  therefore wider than the code.
+- Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no
+  DELIVERY mechanism on this call site).
+- Severity or impact: latent (needs an SL order row for a DELIVERY trade and a TGT retry, a state the GTT route does
+  not produce). Not minor if reached (a protective order of the wrong kind for a CNC position).
+- Owner: A11 (the gate's coverage); A10 (FEE and OP, files); A12 (G5b and CHECK9, pointer); AU2 (P2-M02's side).
+- Cross-reference: AP-11; AP-30 (FEE L146-150); GT-02; GT-03; GT-32.
+- Depends on: P7-S130 (OPEN FOR RAMA): the reach goes through the memory-only exit-retry queue for a DELIVERY trade.
+- Rama: no.
+
+##### GT-09 — Empty broker answers are used as data, against the Y4 no-data rule; through the ladder they can delete a live GTT or close an open trade (ISSUE, latent)
+- Area and flow: STUDY 7.4; `_gather` and the ladder; A04's list reads at their call sites.
+- Issue category (and categories examined): intended against actual; failure handling; flow and state. Examined also:
+  consistency across components (A04 RD-05), weakness.
+- Intended behaviour and source: "Y4: a broker gather failure DEFERS the cycle + alerts — it never crashes and never
+  treats "no data" as "no positions"." and "(Y4: defer + alert, never treat no-data as no-positions)" (AU5-IS-027);
+  ORC's start-up comment "never treat no-data as flat" (AU5-IS-046); SYSTEM_MAP: "**Y4** broker-gather failure →
+  defer+alert (never crash / never treat no-data as flat)" (AU5-IS-049); the test expects an exception to give
+  "deferred:broker_unavailable", a WARNING and nothing acted on (AU5-IS-055).
+- Actual code path: CGM `_gather` L434-483 (`or []` at L438-440, exception branch L441-445); `_handle_row` L497-528;
+  `_finalize_gtt_exit` L544-613; `_orphan_sweep_and_cap` L323-357; ZA get_gtts L945 and get_holdings L993 (A04's
+  `res or []`).
+- Actual behaviour and effective value: FACT: only an exception defers (MATCH part, as the test expects); a `None` or
+  empty answer from any of the three reads becomes an empty list and is used: an empty GTT list makes every row's
+  broker GTT absent; an empty holdings and positions answer makes every `held` 0.
+- Evidence and reasoning: lead: P5-S046, P5-S060; R-10 (A04 RD-05). INTERPRETATION through the ladder: (1) GTT list
+  present, holdings and positions empty: a healthy row's GTT is active and `held == 0`, so rung 4 forensic-logs,
+  deletes the live GTT (CGM L521-525) and finalises the trade as "GTT_EXIT" with capital release (CGM L526); (2) all
+  three empty: `held == 0` and no broker GTT, so the trade is finalised (CGM L527-528) and its row CLEANED (CGM L605);
+  at the next pass with a full GTT list, the still-live GTT, absent from the ACTIVE set and having a row, is deleted by
+  the sweep (CGM L347-357); (3) GTT list empty, holdings intact: rung 5 recreates in hours (CGM L531-533), placing a
+  second GTT while the first is still live. Whether the broker or the SDK ever answered empty or None while GTTs or
+  positions existed is UNKNOWN / NOT ESTABLISHED (P5-S117 (b)).
+- Result and classification: ISSUE (latent), with a MATCH part (the exception branch). FACT; INTERPRETATION. KNOWN
+  DEFECT considered: (a) holds (the Y4 rule's code); (b) holds for the conversion (by the code an empty answer is read
+  as no data for certain); (c) not established (a server answer whose form is not established); (d) not reached. Not
+  given.
+- Severity or impact: latent (needs an empty or None broker answer while GTTs or holdings exist). Not minor: if reached,
+  live protective GTTs are deleted and open trades closed with capital released.
+- Owner: A11 (the monitor's use); A04 (the conversions, RD-05 and OA-17, unchanged).
+- Cross-reference: AP-12; R-10 (A04 RD-05, added side; disposition in AU4); L1-034 (A11 monitor side); GT-13; GT-16;
+  GT-43.
+- Depends on: none.
+- Rama: no; the texts state the intent.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

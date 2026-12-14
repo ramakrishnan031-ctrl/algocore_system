@@ -7,7 +7,7 @@
 - Record prefix: XF. Draft created: 14-Dec-2026 12:48 IST. This draft decides nothing for the project; points for Claude are in section 12.
 
 ## 1. Scope, method and intent-source search record
-STATUS: IN PROGRESS, continues at 1.1 end block (clone checks at end, written at completion); 1.2 to 1.4 done
+STATUS: DONE (1.1 to 1.4; clone checks at start and end MATCH)
 
 ### 1.1 Clone checks, inputs read, code read, searches run
 
@@ -18,9 +18,10 @@ Clone checks at start (14-Dec-2026 12:47 IST; full lines in AU4/START_LOG.md):
 - (iv) legacy clone `git --no-optional-locks status --short`: empty: MATCH.
 - (v) legacy clone `find ... ! -type l -perm /222 -print -quit`: no output (no write bit): MATCH.
 - The 19 pinned files (two briefs, three inputs, the AU4 slice, the two tools, the STUDY, its nine evidence files and
-  the Decision Register): SHA-256 MATCH for each. Tool pins re-checked on resume at 14-Dec-2026 12:52 IST: MATCH.
+  the Decision Register): SHA-256 MATCH for each. Tool pins re-checked on each resume (14-Dec-2026 12:52, 13:19 and 13:42 IST) and before
+  each backup from 13:44 IST: MATCH.
 
-Clone checks at end: see the end of this sub-section (written at completion).
+Clone checks at end: MATCH, 14-Dec-2026 13:53 IST (the 1.1 end block, below).
 
 Inputs and records read (in this order):
 - briefs/BRIEF_AUDIT_COMMON.md and briefs/BRIEF_AU4.md, in full.
@@ -80,8 +81,27 @@ Searches run (every `git grep` in the legacy clone with ':(exclude)config/accoun
 - Code added on the second reading: OM L95-110, L508-543 (signature, docstring); SS L1207-1250; ZA L494-540, L640-660;
   OP L2242-2273, L4468-4575 again; orders/eod_squareoff.py L8-14, L35-38; core/constants.py L1-12; ORC L100-105;
   config/strategies/positional_*.yaml (three files) L1-12.
+- Read and searched while writing sections 7 to 12, all static, with the D-07 exclusions on every git grep:
+  - re-reads for the section 9 quotes: SEM L5-46, L386-418, L460-461, L647-656; CL L1578-1589; SYS L206, L634-639;
+    PM L119-123, L186-191; OP L396-404, L432-437, L484-492, L1937-1940, L2310-2322; OM L553-570, L618-627; MON
+    L889-892, L1047-1050, L1079-1081; ORC L1502-1516; CS L331, L345; KS L1526-1530, L1600-1603, L1642-1648; ZA
+    L1395-1406; main.py L3424-3435, L3804-3806; config/expected_managers.yaml L8-19, L343-346; core/config_auditor.py
+    L215-221; PATHS.md L402-410; docs/audit/audit_05jul2026.md L193, L223; docs/audit/tick_candle_dormancy_25jul2026.md
+    L46, L72-73, L109; docs/SYSTEM_MAP.md L80-83; docs/incident/2026-09-03_naked_position_ANANTRAJ.md L394-412;
+    core/closure_source.py L40-50;
+  - `OWN_KILL` over *.py, tests included, and `closure_source=` over non-test *.py (section 12, point 1);
+  - `order_protocol`, `intent` and `enabled` read from each committed config/strategies/*.yaml (*.local.yaml skipped;
+    section 12, point 4);
+  - the P4 evidence file, P4-S069, P4-S145 and P4-S189 to P4-S193; the plan checkpoint REV1, sections 5.2 to 5.4.
+  One search here was a deviation (section 1.2).
 
-Clone checks at end: recorded below at completion (1.1 end block).
+Clone checks at end (1.1 end block; 14-Dec-2026 13:53 IST):
+- (i) algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH.
+- (ii) algocore_system `git --no-optional-locks status --short`: empty: MATCH.
+- (iii) legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb: MATCH.
+- (iv) legacy clone `git --no-optional-locks status --short`: empty: MATCH.
+- (v) legacy clone `find ... ! -type l -perm /222 -print -quit`: no output (no write bit): MATCH.
+- Tool pins (tools/backup_wip_audit.sh, tools/scan_identifiers.py): SHA-256 MATCH at 13:53 IST.
 
 ### 1.2 Method as applied
 - Step 1: the 196 statements of the P4 evidence file (P4-S001 to P4-S193, P4-M01 to P4-M03) and the 44 points P4 AP-01
@@ -1565,7 +1585,7 @@ production values UNKNOWN / NOT ESTABLISHED.
 | XF-59 | STUDY 6.11: SEM's helpers `_ltp`, `_tick_for`, `_now_iso` and `_broker_mis_qty` as helpers | "Current LTP via adapter.get_quote (bare-symbol key). Fallback on any miss so a quote hiccup never blocks a guard" (SEM L635-636); "Instrument tick for ``symbol`` (DEFAULT_TICK fallback) — mirror breakeven_manager.py:104-112" (SEM L648-649); "Absolute MIS qty for ``symbol`` at the broker, or None on fetch failure (caller errs toward flattening). 0 = broker reports flat. Parity: live qty is signed, paper qty already abs — abs() covers both" (AU4-IS-024, SEM L621-623); "SE8 -- Parity" (AU4-IS-010, SEM L43-44) | `_ltp` (SEM L634-645): `get_quote([symbol])` (the adapter strips the "NSE:" prefix, ZA L1774); exception, missing key or a price not > 0 returns the caller's fallback. `_tick_for` (L647-656): DEFAULT_TICK 0.05 (PM L27) with no cache, on a raise, or for a falsy or non-positive tick (a NaN tick also falls back, since NaN > 0 is False); main.py passes the shared instrument cache (L3824); the cited breakeven_manager.py L104-112 matches at the baseline (P4-S150). `_now_iso` (L667-672): `now_fn().isoformat()`, falling back to core.time_authority.now_ist on a raise; used only for timestamps (P4-S148). `_broker_mis_qty` (L620-632): `get_positions()` in a try (WARNING and None on a raise), `abs(int(qty or 0))` of the first row with the symbol and product "MIS", else 0. Each helper does what its docstring says. What the callers do with their results is recorded elsewhere: the None, [] and unexpected-response readings (XF-05, R-10), the per-symbol quantity and the sign (XF-06), the NaN-close fallback in the trail (XF-16), `_candle_ts` (E-061) in XF-14 and `_get_sl_leg` (E-057) in XF-12 | lead: P4-S041, P4-S044, P4-S053, P4-S148, P4-S150 | MATCH (the helpers as helpers); failure handling, logic (fallbacks, units, ticks), consistency (paper and live parity; the Live branch read); A11 (SEM), A04 (get_quote, get_positions), A09 (DEFAULT_TICK); E-058, E-059, E-060, E-062; XF-05, XF-06, XF-12, XF-14, XF-16 |
 
 ## 5. Handoffs to other topics
-STATUS: DONE (13 topic rows and one row for the other A11 parts)
+STATUS: DONE (12 topic rows, one FH-37 row and one row for the other A11 parts)
 
 Every line below is a pointer. No other topic's record is changed: each one cited stays as its topic recorded it ("kept"),
 and A11's side is in the AU4 record named. A12, A13, A14 and A15 have no record cited here; the AU4 records name the

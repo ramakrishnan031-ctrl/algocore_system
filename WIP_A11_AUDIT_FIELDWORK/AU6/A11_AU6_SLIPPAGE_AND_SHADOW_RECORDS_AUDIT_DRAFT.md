@@ -22,7 +22,15 @@ Clone and pin checks at start (14-Dec-2026 17:48 IST; also in AU6/START_LOG.md, 
 | (iv) legacy clone `git --no-optional-locks status --short` | nothing, MATCH |
 | (v) legacy clone write-bit find | no output, MATCH |
 
-Clone checks at end: see the end of this sub-section (added at the close of the run).
+Clone checks at end (14-Dec-2026 18:38 IST; also in AU6/PROGRESS_LOG.md):
+
+| Check | Result |
+|---|---|
+| (i) algocore_system `git --no-optional-locks rev-parse HEAD` | 5537631d1fcfc732617cc02c9da02064518fbf51, MATCH |
+| (ii) algocore_system `git --no-optional-locks status --short` | nothing, MATCH |
+| (iii) legacy clone `git --no-optional-locks rev-parse HEAD` | 970aabf3c78d777d9d34549e021f7c8e756c7bdb, MATCH |
+| (iv) legacy clone `git --no-optional-locks status --short` | nothing, MATCH |
+| (v) legacy clone write-bit find (`find <clone> -perm /222`) | no output, MATCH |
 
 Inputs read (all read only): briefs/BRIEF_AUDIT_COMMON.md and briefs/BRIEF_AU6.md in full; the investigation direction, the plan checkpoint REV1 and the allocation manifest REV2 (the AU6 parts and the general rules); inputs/allocation/AU6_ALLOCATION.txt in full; tools/backup_wip_audit.sh and tools/scan_identifiers.py (read, never edited); the A11 STUDY lines 1-147 and 517-1020 (sections 8, 10 to 19.3 and 20 as they bear on P6); the P6 evidence file A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md in full (L1-1735, 146 statements); the prior-topic hand-off entries for L1-010, L1-017, L1-018, L1-019, L1-021, L1-025, L1-027, L1-038, L1-048, L1-056, L1-057, L1-069, L1-070, L1-082 and R-02, R-04, R-22, R-25, R-34, R-38; the source-file inventory rows E-078 to E-108; the Decision Register entries D-54 (full), D-52, D-53, D-07, D-42, D-44 and D-48 to D-51 (the parts on audit method and access).
 
@@ -797,12 +805,39 @@ STATUS: DONE (AU6-IS-001 to AU6-IS-047; AU6-IS-040 not used)
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 
-STATUS: IN PROGRESS
+None. No AU6 record's disposition depends on an OPEN FOR RAMA item (none is allocated to AU6; every record says "Depends on: none").
+
+STATUS: DONE
 
 ## 11. Records observations (not counted)
 
-STATUS: IN PROGRESS
+STUDY statements:
+- No P6 statement was found without a source or wrong at the baseline beyond the corrections the STUDY's own check already made and records: P6-S004 (the check's note that `_store` and `_bus` are stored at ST L134-135, before L138), P6-S048, P6-S051, P6-S053, P6-S087 and P6-S102 ("as corrected" in the records that rely on them), and the answer corrections of L1-019 and L1-025 (evidence file section 11). Each was re-proved at 970aabf where a record relies on it.
+- The line references the STUDY gives for broker/zerodha_adapter.py (L1818, L1821-1825, L2053-2056) were confirmed at the baseline (SH-17); AP-18's subject line in the slice gives "L1818, L2053-2056", consistent with them.
+
+Existing technical records and legacy texts (HISTORICAL; nothing changed):
+- docs/audit/tick_candle_dormancy_25jul2026.md L135-143 gives tracker line references from an earlier code version: ":343-351" (inning 1 from the trade record; baseline L347-355), ":259" (the tick path's hit test; baseline L263), ":445" (the EOD close price; baseline L448), ":398" and ":598" (the cascade tests; baseline L402 and L605).
+- core/schema.sql L1057 (`order_execution_log.leg`, "ENTRY / SL / TGT") does not list "EOD" or "UNKNOWN", which the recorder writes (SH-19); it is an A11-side instance of the kind of difference A03 H-10 groups.
+- Spec L44 (SH1) lists "OPEN" as an exit reason while spec L103 (SH4) creates a new inning with `exit_reason=None`: an inconsistency inside the legacy spec (SH-02).
+- orders/shadow_tracker.py L321-323 (H-8) says the old key "never ran" the recalculation, implying the fix makes it run; on the committed wiring it still never runs (SH-11).
+- config/system_config.yaml L503 "RE-ENABLE ONLY once ticks actually flow; nothing else is required." is contradicted by the static code: no owner subscribes the innings' symbols (SH-06).
+- config/expected_managers.yaml L205-211: line numbers and key name stale (SH-12).
+- tests/unit/test_shadow_tracker.py L1010 (docstring) states that the alert contains the entry price, which `_send_alert` omits (SH-15).
+- tests/unit/test_slippage_recorder.py L174-177 and L192-193 carry production-like counts in comments; HISTORICAL, not used as evidence.
+- ops_dashboard/backend/readers/db_reader.py L3039-3044 (A15's file): its statement that the execution log's `order_id` is the internal id and `orders.order_id` the broker id is consistent with the baseline (SH-24); no error found.
+
+STATUS: DONE
 
 ## 12. Scope notes and open points for Claude
 
-STATUS: IN PROGRESS
+1. Not latent at the committed configuration: SH-22. On the committed placement paths OP places the target recalculated from the fill (orders/order_placer.py L2870-2878, L3164-3172), while the roll-up measures target slippage against `tgt_initial` (orders/slippage_recorder.py L199, L208). Every TGT_HIT trade with entry slippage therefore stores a target slippage that is not a better fill, and an understated `rr_damage_pct`, the stated input to tolerance calibration (docs/slippage_intelligence.md L67-68). Claude may wish to weigh this with A10 (FIX-013).
+2. SH-17 lies across A04 RD-01's KNOWN DEFECT (provisional): the recorder's post-fill quote (orders/slippage_recorder.py L159) is the A11 route by which RD-01's category default (broker/zerodha_adapter.py L2053-2056) can reach order calls. The cross-topic treatment is Claude's.
+3. The tracker's ISSUE records (SH-01 to SH-15) are all latent at the committed `enabled: false` (config/system_config.yaml L504), which SYS calls "a switch, not a removal" (L494-495). If the component is ever revived they apply together, and SH-06 (no tick subscription owner) precedes the rest.
+4. SH-14 (lead P6-S072) and SH-15 (lead P6-S069, E-101) are ISSUE records with no allocated point; they are reported under STUDY coverage 8.3 and 8.9 (orders/shadow_tracker.py L358-361, L553; L689-747).
+5. Amendments made while writing (all in this draft): SH-11 gained the spec L268-269 conflict (spec against orders/shadow_tracker.py L18-22, L345); SH-16 gained AU6-IS-045 (docs/locked_decisions.yaml L434-435); SH-17's and SH-22's line references were corrected; SH-18's event line was corrected to core/events.py L101.
+6. The five existing technical records were not opened: they are not among the inputs this part was given (section 1.3). Any intent in them is not used here.
+7. Process notes (also in AU6/PROGRESS_LOG.md): (a) at 17:58 IST `python3` was started once with an empty standard-input heredoc (no script body); nothing executed, and it was not repeated; the brief forbids running python from standard input; (b) records SH-25 to SH-28 (four records) were saved in one block, one more than the three-record limit. Neither affects any record's content.
+8. Production values and every runtime claim stay UNKNOWN / NOT ESTABLISHED (SH-29); the HISTORICAL counts at config/system_config.yaml L497-502 and docs/audit/tick_candle_dormancy_25jul2026.md L123-129 are not evidence.
+9. No record depends on P7-S129, P7-S130 or P7-S132 (section 10).
+
+STATUS: DONE

@@ -113,8 +113,12 @@ Clone checks at end: recorded below at completion (1.1 end block).
   Four section 3 blocks were amended after section 4 began (XF-06 and XF-16: P4-S181's abs() and NaN-close clauses;
   XF-22 and XF-37: a HISTORICAL legacy count, AU4-IS-087); no ID or result changed.
 - Deviation (logged in PROGRESS_LOG at the time): one shell command that included a `python3 -c` call was refused by
-  the permission system before it ran; no python ran. No other deviation; no backup interval exceeded three records or
-  15 minutes.
+  the permission system before it ran; no python ran.
+- Deviation (logged in PROGRESS_LOG at the time, 13:51 IST): to find the P4 evidence file, a recursive grep for
+  "P4-S19[123]" over *.md was run from /home/user/a11_audit_fieldwork without excluding the other parts' folders. Its
+  filter did not match the paths as printed, so the output listed one other part's draft (in AU2/) by file name. No
+  line of it was displayed, opened or used, and nothing in this draft depends on it. The evidence file was then read at
+  its algocore_system path. No other deviation; no backup interval exceeded three records or 15 minutes.
 
 ### 1.3 Intent-source search record (one row per section 5.1 family)
 
@@ -122,7 +126,7 @@ Clone checks at end: recorded below at completion (1.1 end block).
 |---|---|---|
 | Configuration | SYS L198-210, L470-476, L505-545, L628-642 read; CL StructureExitConfig L1577-1608 and the capital fields L346-379 read; `structure_exit`, `sl_limit_offset_pct`, `emergency_exit_buffer_pct` searched | The structure_exit block's comments (AU4-IS-028, AU4-IS-029, AU4-IS-030), the loader docstring (AU4-IS-031), the emergency-buffer comments (AU4-IS-032), the SL-offset comment (SYS L204, XF-47); committed values quoted as FACT about the file in each record |
 | Environment variables | `environ`, `getenv` in SEM, OP, OM | None read by this code (no hit); nothing to compare |
-| Strategy files | `trailing_sl_enabled`, `order_protocol` over the YAML files; strategies/schema.py L105 | No strategy file sets trailing_sl_enabled (schema default false), so the boot guard (XF-40) passes at committed files; the three committed LIMIT_TRIPLE strategies (config/strategies/positional_momentum_long.yaml, positional_sector_rotation.yaml, positional_swing_long.yaml, L10-11) are enabled with intent "DELIVERY", while SEM takes only trades whose ENTRY product is MIS or CO (XF-42): a reachability note for Claude, section 12 |
+| Strategy files | `trailing_sl_enabled`, `order_protocol` over the YAML files; strategies/schema.py L105 | No strategy file sets trailing_sl_enabled (schema default false), so the boot guard (XF-40) passes at committed files; the three committed LIMIT_TRIPLE strategies (config/strategies/positional_momentum_long.yaml, positional_sector_rotation.yaml, positional_swing_long.yaml, L10-12) are enabled with intent "DELIVERY", while SEM takes only trades whose ENTRY product is MIS or CO (XF-42): a reachability note for Claude, section 12 |
 | Documentation | `structure_exit` and related names over *.md (37 files), the hits read; docs on the close and the exit fill found through them | PATHS.md L402-410 (AU4-IS-081); docs/audit/audit_05jul2026.md L193, L223 (AU4-IS-082); docs/design/terminal_state_write_guard_design_07jul2026.md L53-57, L98 (AU4-IS-078); docs/audit/tick_candle_dormancy_25jul2026.md L46, L72-73, L109 (AU4-IS-079); docs/v3/V3_STEP8_TRADE_MGMT_GAPMAP.md L35, L40 (only-tighten and the EXITING-first exit described as present; read, consistent with AU4-IS-002 and AU4-IS-007; not cited separately); docs/incident/2026-09-03_naked_position_ANANTRAJ.md L400-412 (AU4-IS-087, a HISTORICAL runtime count). The other hits name the structure exit in inventories, plans and audits of other subjects (for example docs/audit/limit_triple_modify_path_2026-07-24.md L67: "deliberate, staged default-off") and state no further intent for this code |
 | Comments and docstrings | SEM L1-672 in full; OP L393-437, L484-526, L1765-1960, L2242-2528, L4468-4575; OM L88-110, L140-172, L508-707; MON and ZA at the call sites; schema L150-160, L286-310, L338-367 | SE1 to SE9 and the method docstrings (AU4-IS-001 to AU4-IS-027); OP's leg, map and handler texts (AU4-IS-039 to AU4-IS-057); OM's texts (AU4-IS-058 to AU4-IS-062); A04's monitor and adapter texts as consumed (AU4-IS-063 to AU4-IS-068, AU4-IS-072); schema (AU4-IS-036, AU4-IS-085); A09 and A13 texts (AU4-IS-037, AU4-IS-038, AU4-IS-086); stale or contradictory ones are XF-33 to XF-36, XF-20 and the EOD square-off header (section 12) |
 | Names | Function, constant and log names read with the code | Names consistent with behaviour except `_SL_LIVE_EXCLUDE` and `_RESTING_EXIT_EXCLUDE` (defined, never used, XF-33) and "exit_fill_already_closed" (named for one of three causes, XF-26); `_cancel_trade_resting_exits` shares its name with the kill switch's helper but not that helper's terminal guard on the CANCELLED write (XF-04; P4-M02) |
@@ -1767,10 +1771,92 @@ section 1.3 search table says so.
 | AU4-IS-088 | tests/unit/test_h2_exiting_close_release.py L14-16 (a stated test expectation) | "EXITING is a TRANSITIONAL state ..., so the exit fill is meant to close it" | XF-58 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
-STATUS: IN PROGRESS
+STATUS: DONE (4 records, all on P7-S132; none on P7-S129 or P7-S130)
+
+P7-S132 stays OPEN FOR RAMA (plan REV1 5.2), and no scope question is answered here. The A11-side facts were audited as
+BRIEF_AU4 section 4 directs. Each record below carries "Depends on: P7-S132 (OPEN FOR RAMA)". Rama's later answer settles
+which topic follows the route. It does not change the A11-side facts recorded.
+
+| Record | Result | Scope question | A11-side facts audited | What depends on the answer |
+|---|---|---|---|---|
+| XF-09 | ISSUE, latent | SQ1 (exits that close an A11 trade only through CHECK1 as CLOSED_MANUAL) | SEM's flatten order has no fill-map entry, so its fill returns at OP L1778-1780. No close, costs or release happen in A11's code, and the trade stays EXITING until A12's stuck-EXITING check (ORC L1500-1551) | Whether the route is followed in A11 or A12. The ISSUE rests on SEM's own text (AU4-IS-019, SEM L460-461) and on the code |
+| XF-18 | ISSUE | SQ3 (an exception escaping the exit-fill handler) | A get_trade raise inside `_handle_exit_fill` (OP L2314, before the None test at L2315-2320) leaves the handler. The monitor loop does not deliver the fill again (MON L992-994, L1020, call sites only). The trade stays open with capital committed and the sibling leg live | Whether the loss of redelivery is examined at A04, A10 or A11 |
+| XF-32 | ISSUE, with MATCH parts | SQ3, for the get_trade-exception route only | As XF-18 for that route. The other routes have no dependency: the None trade, close_trade's other exception, and the ValueError branch | As XF-18, for that route only |
+| XF-48 | MATCH (A11 side) | SQ1, for the A12-placed exits only | The dispatcher's receiving side (OP L1767-1786): an order with no fill-map entry returns silently. The EOD square-off does not populate the map (AU4-IS-039, OP L403-404) | Whether A12-placed exits are followed in A11 or A12 |
+
+- P7-S129 and P7-S130 (P5's scope questions; AU5, and AU2 for S130): no AU4 record depends on either.
+- P7-S132 SQ2 (the shutdown-window rate-limit route; AU2 and AU7): no AU4 record depends on it.
+- Not to be confused with P7-S132's SQ1 to SQ3: the P4 statements' own tags "SQ-1" (P4-S191), "SQ-2" (P4-S192) and
+  "SQ-3" (P4-S193) are allocation notes, not OPEN FOR RAMA items. P4-S191 and P4-S193 are F-17 notes, carried unchanged
+  and cited in XF-09 and XF-21. P4-S192 is answered by D-52 D1 and ledger Revision 3 (P7-S127) and is cited in XF-22.
+  XF-21 and XF-22 carry no dependency.
 
 ## 11. Records observations (not counted)
-STATUS: IN PROGRESS
+STATUS: DONE (no statement wrong; 5 precision notes; no error found in another topic's record)
+
+STUDY statements: P4-S001 to P4-S193 and P4-M01 to P4-M03 (196) were read in full. Each lead was re-proved at 970aabf in
+the record that cites it. No statement was found without a source, mis-sourced, or wrong at the baseline.
+
+Precision notes (no record changed):
+1. EV-HO (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md) shortens some quoted owner and treatment texts with "…": the
+   rows for L1-011, L1-072, L1-079, L1-080, L1-081, L1-086, L1-089, L1-092, L2-07 and the M1 owner texts. Section 2.3
+   quotes them unchanged, "…" included. The full texts are in the original topics' records and are not reproduced
+   here.
+2. P4-S069 (INTERPRETATION) was re-checked at SEM L650-656 and ZA L1395-1406 and holds as written. For a NaN tick, SEM
+   falls back to DEFAULT_TICK (L654: `t if t and t > 0`), while ZA's test `tick is None or tick <= 0` (L1397) is False
+   for NaN. So the two ticks differ only there, as the statement says, and the adapter's result stays A04's and A09's.
+3. P4-S145, in BC-02's applied text, was re-checked at SEM L386-405 and holds. A raised cancel skips the CANCELLED write
+   (L389-395). The write has no status predicate and does not read the returned result (L396-402). Its own failure is
+   passed over (L403-404).
+4. P4-S191 and P4-S193 (F-17 allocation notes) and P7-S126 to P7-S128 were checked against the code at 970aabf and
+   carried unchanged. There is no new evidence and no clear contradiction. XF-09 audits SEM's hand-off (A11's side)
+   and leaves the end of a structure exit to A12, as P4-S191's note does. XF-21 records the EXPIRED mapping and leaves
+   the leg's end to A04 and A12, as P4-S193's note does.
+5. The stale references in config/expected_managers.yaml L346 ("yaml:532; ctor guard main.py:3296; import
+   main.py:3292") are in a legacy text and are recorded in XF-02. This is
+   not an error in a project record.
+
+Errors in existing technical records or other topics' records: none found. Every other topic's record cited in
+sections 2.3 and 5 matched the code at 970aabf for the A11 side examined, and none is changed.
 
 ## 12. Scope notes and open points for Claude
-STATUS: IN PROGRESS
+STATUS: DONE (7 points; nothing decided here)
+
+1. OWN_KILL is never passed. close_trade's comment says a caller declares OWN_KILL by passing `closure_source` (OM
+   L623-625), and the value is defined at core/closure_source.py L46. No non-test caller passes it: the only caller of
+   close_trade, OP L2369-2378, passes no closure_source. A git grep of "OWN_KILL" over *.py (with the D-07
+   exclusions) finds only core/closure_source.py L46, L50, L55, the OM comment, and tests
+   (tests/unit/test_w8_closure_source_writer.py L112-119; tests/unit/test_closure_source_contract.py). So a
+   kill-switch or structure-exit flatten whose exit leg fills is classified by the filled leg (OWN_SL, OWN_TGT or
+   OWN_EOD; XF-58). Closure classification is A12's, and the kill path is A13's. Point for Claude: whether this goes to
+   A12 or A13 as a pointer. AU4 assesses nothing on it.
+2. XF-54: ISSUE or MATCH for A11's private-attribute route. OP `_resolve_adapter` (L4568-4574) reaches the adapter
+   through the engine's private `_co` / `_limit` and their `_adapter`. At the committed wiring this is the shared
+   adapter (main.py L3014, L3018, L3040), so XF-54 is MATCH with the weakness examined. A10 AS-09 (L1-092, added side,
+   disposition in AU1; Open Issues Register A10-30) records the same pattern at A10's site. Point for Claude: whether
+   A11's site should carry its own ISSUE record for consistency with AS-09. AU4 has not made one.
+3. Conflict in A12's header text. orders/eod_squareoff.py L11-13 ("Publishes PositionClosed via order_monitor fill flow
+   (not directly)") and L37 ("Does NOT call fund_manager on exit fills (order_monitor's flow)") say the EOD exits close
+   through the fill flow. OP L403-404 says "eod_squareoff does not currently populate _fill_map", and the dispatcher
+   returns silently for such orders (XF-48). The receiving side is A11's (XF-48, MATCH); the EOD texts are A12's.
+   This bears on P7-S132 SQ1 (section 10) and is not decided here.
+4. Reachability at the committed configuration. SEM manages only OPEN or PARTIAL trades returned by
+   get_open_intraday_positions, which is ENTRY product MIS or CO, with order_protocol LIMIT_TRIPLE (SEM L229-254;
+   XF-42). The only committed LIMIT_TRIPLE strategies are config/strategies/positional_momentum_long.yaml,
+   positional_sector_rotation.yaml and positional_swing_long.yaml. Each has intent "DELIVERY" (L10), enabled true (L11)
+   and order_protocol "LIMIT_TRIPLE" (L12). Every other committed strategy is CO_PLUS_TGT with intent INTRADAY. So even
+   with structure_exit_enabled true, no committed strategy would produce a trade SEM acts on, unless a DELIVERY trade
+   is stored with product MIS or CO (A10's derivation, not re-traced here). AU4's "latent" bases name the switch
+   setting. Point for Claude: whether the severity bases should also name the strategy set.
+5. The tick-to-candle feed is documented as deliberately dormant: docs/SYSTEM_MAP.md L82 and
+   docs/audit/tick_candle_dormancy_25jul2026.md L46, L72-73, L109 (AU4-IS-079), where structure_exit.on_1m_close is
+   "never called" with the flag off. Whether CandleStore would deliver 1-minute closes to SEM if the flag were on is
+   A05's question. AU4's records take the registered callback (SEM L148-161) as the entry point and note this as
+   UNKNOWN (section 7, point 4). Point for Claude: whether A05 is asked.
+6. XF-22's KNOWN DEFECT is contested on condition (d). AU4-IS-063 (MON L1221-1225) calls the snapshot
+   "broker-authoritative", which the outcome contradicts. It also says the figures are "pulled from `entry`", which the
+   outcome follows. Both readings are tenable, so none is given. The mechanism is A04's (MON L1322-1326), and A11's side
+   is the absent later write. Point for Claude: which reading the AUDIT takes, and whether A04 should be pointed to it.
+7. Dependencies on OPEN FOR RAMA items: XF-09, XF-18, XF-32 and XF-48 depend on P7-S132 (section 10). No AU4 record
+   depends on P7-S129 or P7-S130, so there is nothing to explain under BRIEF_AU4 section 4's last sentence. The three
+   draft intent questions in section 8 (XF-03, XF-09, XF-16) are not asked and do not touch P7-S132.

@@ -19,3 +19,4 @@
 14-Dec-2026 18:16 IST AU6 writer section 4 IN PROGRESS; records SH-36-SH-38
 14-Dec-2026 18:16 IST AU6 writer section 4 IN PROGRESS; records SH-39-SH-41
 14-Dec-2026 18:21 IST AU6 writer section 4 IN PROGRESS; records SH-42-SH-44 (SH-39 docstring line corrected to SR L77-78; blank lines inside the section 4 table removed)
+14-Dec-2026 18:23 IST AU6 writer section 4 IN PROGRESS; records SH-45-SH-47 (SH-11 amended: spec L268-269 no-strategy rule against ST L18-22, resolved one way by the code)

@@ -17,3 +17,4 @@
 14-Dec-2026 18:20 IST AU5 writer section 3 IN PROGRESS; records GT-22-GT-24; continues at GT-25
 14-Dec-2026 18:21 IST AU5 writer section 3 IN PROGRESS; records GT-25-GT-27; continues at GT-28
 14-Dec-2026 18:22 IST AU5 writer section 3 done; records GT-01-GT-32 (ISSUE/UNKNOWN blocks)
+14-Dec-2026 18:23 IST AU5 writer DEVIATION recorded: five records (GT-28 to GT-32) were written between two saves (18:21 and 18:22 IST, about one minute apart), more than the three-record limit; noted in draft section 12

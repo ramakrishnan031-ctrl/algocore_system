@@ -310,7 +310,7 @@ STUDY section 7's opening file name; CGM L472's internal line citation as intent
   contradiction found (section 12 would hold one).
 
 ## 3 ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues at GT-01 onward
+STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
 
 ##### GT-01 — The GTT leg prices are sent unchecked, and the placer's docstring omits the helper's ValueError (ISSUE, latent)
 - Area and flow: STUDY 7.2; the placer's price construction in place_for_fill (fill path, exit retry, monitor's

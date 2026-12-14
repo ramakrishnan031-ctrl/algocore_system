@@ -434,6 +434,126 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Rama: whether the plan checks if any documented option can set CO_PLUS_TGT for a DELIVERY strategy is P7-S129's
   open question (Rama); nothing is raised.
 
+##### GT-04 — The broker's GTT id is used unchecked; a failed persist is only logged, while `exits_verified = 1` is written and the "reconcile heals" claim does not hold for a failed leg update (ISSUE, latent)
+- Area and flow: STUDY 7.2 and 7.3; place_for_fill's result, cache write and persist; FEE's result; OP's verdict.
+- Issue category (and categories examined): failure handling; intended against actual; flow and state. Examined also:
+  consistency across components (A04's conversion, A03's key), weakness.
+- Intended behaviour and source: "persist to the durable gtt_state (best-effort — the broker GTT is the authority; a
+  lagging local mirror is healed by the reconcile)" (AU5-IS-006); "Best-effort: the broker GTT already stands, so a
+  persist failure logs ERROR (the reconcile adopts/heals it) rather than failing the entry-fill path" (AU5-IS-007);
+  "The BROKER GTT is the authority; ``gtt_state`` is the durable local mirror." (AU5-IS-026); the adoption design
+  names "persist-failure at placement" as the row-less case it heals (AU5-IS-050); the test
+  `test_persist_is_best_effort_on_store_error` expects "broker GTT placed despite persist failure" and "no row, but no
+  crash" (AU5-IS-056).
+- Actual code path: ZA place_gtt L750 (`str(resp.get("trigger_id") if isinstance(resp, dict) else resp)`), modify_gtt
+  L791, L801 (A04's); CG place_for_fill L131-149, L161-164; CG `_persist_state` L190-227; core/schema.sql L1220
+  (`gtt_id INTEGER PRIMARY KEY`); FEE L165-177; OP `_finalize_cnc_gtt` L2546-2552; CGM L183-191, L515-516, L652-666;
+  ORC L833, L866-870.
+- Actual behaviour and effective value: FACT: the placer checks neither the form nor the truthiness of the id that
+  place_gtt or modify_gtt returns (CG L134-138); it caches it raw (CG L140-141), persists it (CG L145-149) and returns
+  `str(gtt_id)` (CG L162); FEE builds "gtt:<id>" order ids from it (FEE L166-174). ZA returns the string "None" for a
+  dict answer without "trigger_id" (ZA L750). By SQLite semantics an INTEGER PRIMARY KEY accepts only a value
+  convertible to an integer, so a non-numeric id makes the INSERT fail; the failure is caught and logged at ERROR
+  (CG L222-227) and place_for_fill returns normally; OP then writes `exits_verified = 1` with "GTT placed (CNC
+  overnight protection); gtt_id=<id>" (OP L2547-2550). FACT: for a modify, a failed `update_gtt_state_legs` is
+  likewise only logged, so the row keeps its earlier quantity and legs while the broker GTT carries the new ones.
+- Evidence and reasoning: lead: P5-S025, P5-S026, P5-S028, P5-S029, P5-S040. INTERPRETATION: (1) INSERT failure (any
+  cause): the trade has no ACTIVE row, so the reconciler's delivery exclusion (ORC L866-870) does not cover it; the
+  next reconcile_once's adoption prepass (ORC L833) can adopt the broker GTT, found by its broker id, if exactly one
+  open DELIVERY trade of the symbol has no ACTIVE row (CGM L203-245); this is the documented heal (AU5-IS-050), and it
+  matches CG L196-197 for the insert case (MATCH part). Until then, ORC's own comment says CHECK1 "would wrongly mark it
+  CLOSED_MANUAL and G5b/CHECK9 would place a spurious SL" (AU5-IS-045; A12's). The cached non-numeric id is what a
+  later partial fill would pass to modify_gtt, whose `int(gtt_id)` (ZA L791) raises inside the adapter's try (its
+  translation is A04's), and the resulting exception takes the non-LTP route of GT-02. (2) Leg UPDATE failure after a
+  modify: adoption does not touch the GTT (its row exists, CGM L190-191); at the next pass, with the GTT active and
+  `held` equal to the new cumulative quantity, `held != row_qty` takes the quantity-mismatch rung (CGM L515-516), which
+  deletes the broker GTT and latches the row (CGM L658-661): the "reconcile adopts/heals it" of AU5-IS-007 does not
+  hold for this case; the mirror's stale quantity overrides the authority (AU5-IS-026). Whether the broker can answer a
+  dict without "trigger_id" is UNKNOWN / NOT ESTABLISHED (P5-S117 (c)).
+- Result and classification: ISSUE, latent (with a MATCH part: the insert-failure heal by adoption). FACT;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (best-effort persist plus a reconcile heal); (b) fails: for the
+  non-numeric id the insert fails for certain, but the outcome depends on the adoption that follows; for the leg update
+  the deletion needs `held` to equal the new quantity at the next pass and no successful modify in between (not
+  certain); (c) not established (the non-numeric id needs a server answer whose form is not established; a store write
+  failure is not shown to arise under the documented set-up); (d) not reached. Not given.
+- Severity or impact: latent (needs a server answer without "trigger_id" or a store write failure). Not minor: the
+  failed-update route removes a position's broker GTT; the insert route leaves a DELIVERY trade outside the
+  reconciler's exclusion until adoption, and `exits_verified = 1` is written without a durable row (audit trail).
+- Owner: A11 (the placer's checks and the monitor's reaction); A04 (the id conversion; A04 OA-17, unchanged); A03 (the
+  key and the store methods); A10 (OP's verdict write, file); A12 (CHECK1, G5b, CHECK9 consequences, pointer).
+- Cross-reference: AP-07; L1-034 (A11 placer side); GT-07; GT-09; GT-21; GT-23; GT-02.
+- Depends on: P7-S130 (OPEN FOR RAMA): a GTT placed without its gtt_state row is the case P7-S130's facts name (met by
+  CGM's adoption prepass).
+- Rama: Rama's intent would be needed on whether a failed persist was meant to block the "verified" verdict; nothing
+  is raised.
+
+##### GT-05 — The leg update matches on gtt_id only, while the placer's texts say it updates "the existing ACTIVE row" (ISSUE, latent)
+- Area and flow: STUDY 7.2 and 7.7; `_persist_state`'s modify branch and A03's `update_gtt_state_legs`.
+- Issue category (and categories examined): intended against actual; flow and state (predicates). Examined also:
+  consistency across components, weakness.
+- Intended behaviour and source: "A modify (same gtt_id) UPDATEs the existing ACTIVE row; a fresh place INSERTs a new
+  ACTIVE row." (AU5-IS-007, CG L194-195) and the fallback comment "cache said "existing" but no ACTIVE row to update
+  (e.g. mirror lost): fall back to an INSERT so the durable row exists." (CG L207-208, AU5-IS-007); the store's
+  docstring: "Update an existing gtt_state row after a modify_gtt ... Keeps the SAME gtt_id." (AU5-IS-043).
+- Actual code path: CG `_persist_state` L201-215; SS `update_gtt_state_legs` L2345-2368 (`WHERE gtt_id = ?`, L2364);
+  CGM `_orphan_sweep_and_cap` L323, L337-357.
+- Actual behaviour and effective value: FACT: the UPDATE carries no status predicate, so a modify whose gtt_id names a
+  TRIGGERED, EXPIRED or CLEANED row updates that row (rowcount 1) and the fallback INSERT does not run; the trade then
+  has no ACTIVE row for the live, modified GTT. FACT: the sweep deletes a broker-active GTT whose id is not in the
+  pass's ACTIVE ids and has a row of any status (CGM L337-357).
+- Evidence and reasoning: lead: P5-S028, P5-S092. INTERPRETATION: a modify reaches a non-ACTIVE row only if the cache
+  still holds the id after the row left ACTIVE: the dup branch of the close (CGM L555) cleans the row without
+  `forget`, for a trade already closed; `_recreate` sets the old status (CGM L631) before `forget` (CGM L632), so a
+  fill-path place_for_fill running between the two reads the old id (GT-06). In either case the next pass's sweep would
+  delete the live GTT as a "leak". The code's predicate is wider than its texts' "ACTIVE row".
+- Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the update);
+  (b) holds (by SQL semantics the update matches any status whenever the id names a non-ACTIVE row); (c) not
+  established (no source or committed set-up shows a place_for_fill for an id whose row is non-ACTIVE, other than an
+  interleaving or a call for a closed trade); (d) not reached. Not given.
+- Severity or impact: latent (needs an interleaving with a recreate or a placement for a closed trade). Not minor if
+  reached (a live protective GTT is deleted by the sweep).
+- Owner: A11 (the caller's expectation); A03 (the method and its predicate).
+- Cross-reference: AP-08; AP-30 (CG L194-195); L1-025 (A03 Q-09, the GTT legs part); GT-22; GT-06.
+- Depends on: none.
+- Rama: no; the texts state the intent.
+
+##### GT-06 — No lock is shared by the fill path, the exit retry, the monitor and the adoption prepass; the sweep's "leak" test reads the pass's earlier row set (ISSUE; runtime UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 7.10 and 7.7; concurrency between CG on the fill path and exit retry and CGM on the reconciler.
+- Issue category (and categories examined): weakness (concurrency); flow and state. Examined also: consistency across
+  components, intended against actual (the sweep docstring).
+- Intended behaviour and source: one GTT per trade: "One GTT per trade (C3): a later partial fill MODIFIES the existing
+  GTT to the new cumulative qty rather than leaking a second trigger." (AU5-IS-005); "at most ONE ACTIVE row per open
+  trade at any time" (AU5-IS-044); the sweep deletes "a LEAKED system GTT (still ACTIVE at the broker but its
+  gtt_state row is non-ACTIVE / the trade is closed)" and never "a still-ACTIVE system GTT (the per-row ladder owns
+  it)" (AU5-IS-030). No source states a locking design across the paths.
+- Actual code path: CG `_lock` L85, held only at L95-96, L123-124, L140-141, L179-185; CGM `_lock` L105, held only at
+  L669-673, L678-680; ORC `_lock` L640-656 (reconcile_once only), poll loop L660-667, `_maybe_run_cnc_monitor`
+  L669-689, start L435-451; main.py L3880, L3961; CGM reconcile L122-150, sweep L323-357; CGM adoption L183-245.
+- Actual behaviour and effective value: FACT: the placer's lock covers single reads and writes of the cache, not the
+  read-place-write-persist sequence (CG L123-149); the monitor's lock covers only the pre-open queue; the reconciler's
+  lock makes reconcile_once non-reentrant, and the monitor runs after it on the same poll thread (ORC L666-667), so the
+  prepass and the monitor do not overlap each other; nothing serialises them with the fill path or the exit retry,
+  which run on other threads (lead: P5-S106). FACT: the monitor gathers the broker list first (CGM L122) and the
+  ACTIVE rows second (CGM L128); the sweep skips ids in that row set and deletes any other broker-active GTT that has a
+  row of any status (CGM L337-357), without testing the row's current status.
+- Evidence and reasoning: lead: P5-S031, P5-S095, P5-S106. INTERPRETATION, each needing an interleaving: (1) two
+  place_for_fill calls for one trade that both miss the cache place two GTTs and insert two ACTIVE rows (M2 then soft
+  kills on every pass, GT-24); (2) a fill-path placement whose broker call precedes the monitor's gather and whose
+  INSERT lands after the monitor's row read leaves a live GTT that the sweep, finding its new ACTIVE row at L339,
+  deletes as a "leak", against AU5-IS-030; (3) a fill-path place_for_fill between `_recreate`'s status write and its
+  `forget` modifies the retired GTT (GT-05); (4) adoption's tests (CGM L190, L224) against a concurrent placement for
+  the same trade. Whether any of these occurred is UNKNOWN / NOT ESTABLISHED (P5-S117 (i)); AU7 consolidates the races.
+- Result and classification: ISSUE (a weakness the code demonstrates), with the runtime part UNKNOWN / NOT
+  ESTABLISHED. FACT; INTERPRETATION. KNOWN DEFECT considered: (b) fails (each outcome depends on timing, not certain).
+  Not given.
+- Severity or impact: not minor: outcomes include a deleted live protective GTT and a soft kill; no frequency is
+  established. No other severity word.
+- Owner: A11 (the paths and their locks); A12 (the reconciler's thread and lock, call sites); A04 (the order monitor's
+  thread, pointer); AU7 consolidates.
+- Cross-reference: AP-09; L1-016 (static side, GT-27); GT-05; GT-22; GT-24; GT-43.
+- Depends on: P7-S130 (OPEN FOR RAMA), for the adoption-prepass part (4) only.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

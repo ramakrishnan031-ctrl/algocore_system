@@ -660,6 +660,105 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: no; the texts state the intent.
 
+##### GT-10 — `held` is the account's quantity of the symbol, not the trade's, and drives the mismatch rung, the re-protect and the recreated quantity (ISSUE, latent)
+- Area and flow: STUDY 7.4 and 7.6; `_gather`'s held figure and its uses in `_handle_row`, `_reprotect`, `_recreate`
+  and `_queue_preopen`.
+- Issue category (and categories examined): logic and calculation; weakness; consistency across components (the
+  fifth position rule of A04 PR-13). Examined also: intended against actual, flow and state.
+- Intended behaviour and source: the header defines the figure as "the held qty (holdings + same-day CNC positions)"
+  and the rungs on it (AU5-IS-025); the mismatch rung is for "held > 0 and != row.qty, not explained by a clean exit"
+  and cancels "the wrong-qty GTT" (AU5-IS-036; CGM L659 "a wrong-qty GTT would mis-sell on trigger"); the sweep never
+  touches "a human/external GTT" (AU5-IS-030); DUPLICATE_SYMBOL keeps at most one open system trade per symbol
+  (AU5-IS-029). No source addresses shares of the symbol held outside the trade.
+- Actual code path: CGM `_gather` L453-482 (holdings summed per symbol whatever product or sign, L453-458; positions
+  only when the upper-cased product is "CNC", each `max(0, qty)`, L459-482); `_handle_row` L492, L504-507, L510,
+  L515-516, L519, L531-539; `_reprotect` L615-621; `_recreate` L633-636 (`qty=held`); `_queue_preopen` L668-673.
+- Actual behaviour and effective value: FACT: `held` is the sum over the account for the symbol; it is compared with the
+  row's quantity and passed as the quantity of a recreated or re-protecting GTT. Same-day positions of another product
+  (for example MIS) are excluded (MATCH part, CGM L461-462).
+- Evidence and reasoning: lead: P5-S048, P5-S049, P5-S075, P5-S086; L1-051; L1-042. INTERPRETATION: with E further
+  shares of the symbol in the account (a holding outside the trade or a residual of an earlier one): (1) at the first
+  pass after placement `held = row_qty + E`, so the mismatch rung deletes the trade's correct GTT and latches the row
+  (GT-21), leaving the position without a broker GTT; (2) after a full GTT exit `held = E != 0`, so the triggered rung
+  calls `_reprotect`, which places a GTT for E shares that the trade never held (CGM L504-507, L633-636), subject to the
+  straddle test (GT-18); (3) a negative holdings total (L1-041) lowers `held` and, on a triggered GTT, reaches the
+  re-protect with that value. Whether the broker reports the same shares both in holdings and in positions on the day
+  after a buy, and whether holdings can be negative, are UNKNOWN / NOT ESTABLISHED (P5-S117 (g)).
+- Result and classification: ISSUE (latent), with a MATCH part (the CNC product filter on positions). FACT;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (the held figure); (b) holds (by the code the sum includes every
+  holdings row of the symbol, so with E > 0 the comparison fails for certain); (c) not established (no source says the
+  monitor handles shares outside the trade, and such shares are not part of the documented set-up); (d) not reached.
+  Not given.
+- Severity or impact: latent (needs shares of the symbol outside the trade, an input other than the established ones).
+  Not minor: a position loses its GTT, or a GTT sells shares outside the trade.
+- Owner: A11 (the monitor's figure and its uses); A04 (the holdings and positions translation; RD-16, RD-22, PR-13
+  unchanged).
+- Cross-reference: AP-13; L1-051 (A11 side); L1-042 (A11 side); L1-041 (static side; GT-30); GT-15; GT-18; GT-21.
+- Depends on: none.
+- Rama: Rama's intent would be needed on whether shares of a symbol outside the system's trade were expected in the
+  account; nothing is raised.
+
+##### GT-11 — Every broker GTT status other than "active" and "triggered" is read as a missing GTT; the CANCELLED and REJECTED statuses the schema names are never written (ISSUE, latent)
+- Area and flow: STUDY 7.4 and 7.7; `_handle_row`'s status test and the statuses written by the recreate and the close.
+- Issue category (and categories examined): intended against actual; flow and state. Examined also: consistency across
+  components (schema), weakness.
+- Intended behaviour and source: the schema comment: "status lifecycle: ACTIVE -> TRIGGERED (broker fired the OCO) ->
+  CLEANED (exit finalised / orphan swept); or ACTIVE -> CANCELLED|EXPIRED|REJECTED (broker-side end states)."
+  (AU5-IS-044); the store docstring: "Transition a gtt_state row's status (ACTIVE->TRIGGERED->CLEANED, or
+  ACTIVE->CANCELLED/EXPIRED/REJECTED)." (AU5-IS-039); the column CHECK admits the six values (core/schema.sql
+  L1229-1231); the header's rung "GTT missing + holding + qty match -> AUTO-RECREATE" (AU5-IS-025).
+- Actual code path: CGM `_handle_row` L498-501 (`triggered` and `present_active` only), L519-539; `_recreate` L631
+  (`old_status`), callers L533 ("EXPIRED"), L621 ("TRIGGERED"), L687 ("EXPIRED"); `_finalize_gtt_exit` L555, L605
+  ("CLEANED"); adoption L185 and sweep L326 (only "active").
+- Actual behaviour and effective value: FACT: a broker GTT listed with any other status, or a non-dict entry, gives
+  `triggered` and `present_active` both False, the same as a GTT absent from the list: with `held == row_qty` it is
+  recreated in hours and the old row marked EXPIRED (or queued pre-open); with `held == 0` the trade is finalised as
+  "GTT_EXIT"; with another positive `held` the mismatch rung runs with `gtt_present=False` (no delete). A11 code writes
+  ACTIVE, TRIGGERED, EXPIRED and CLEANED; CANCELLED and REJECTED are written by no A11 code (CANCELLED only by A19's
+  scripts/t2_cnc_gtt_realtest.py L345).
+- Evidence and reasoning: lead: P5-S059, P5-S090, P5-S094. INTERPRETATION: a broker-side cancellation or rejection is
+  stored as EXPIRED, or, when the holding is flat, closes the trade with exit_reason "GTT_EXIT"; a GTT cancelled at
+  the broker by a person is re-placed by the system if the holding is intact. Which statuses the broker sends in
+  practice is UNKNOWN / NOT ESTABLISHED (P5-S117 (h)).
+- Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the status
+  mapping); (b) holds (by the code any other value takes the missing branch); (c) not established (the statuses the
+  broker sends are a server answer whose form is not established); (d) not reached. Not given.
+- Severity or impact: latent (needs a broker status other than the two). Not minor: it affects stored statuses and
+  closure labels (audit trail) and can re-place protection a person removed.
+- Owner: A11 (the mapping and the writes); A03 (the CHECK and the lifecycle text); A04 (the payload, CS-12 unchanged).
+- Cross-reference: AP-14; R-27 (A03 H-47, A11 side; GT-44); L1-016 (status writers); GT-13; GT-12.
+- Depends on: none.
+- Rama: no.
+
+##### GT-12 — The ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's status with the row, yet stamps the row verified (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.4; matching a row with the broker GTT (F23) and the healthy rung.
+- Issue category (and categories examined): weakness; intended against actual. Examined also: flow and state,
+  consistency across components (A04 CS-12).
+- Intended behaviour and source: the header: the routine "keeps a delivery position's ONE broker-side OCO GTT in sync
+  with reality" and applies "the M1 (qty) + M2 (one ACTIVE GTT) invariants" (AU5-IS-025); PATHS.md: "re-verifies each
+  GTT vs broker (get_gtts + holdings + positions)" (AU5-IS-051); the store's touch: "Stamp last_verified_at after a
+  healthy broker re-verify (no other change)." (SS L2415); CGM L659: "a wrong-qty GTT would mis-sell on trigger"
+  (AU5-IS-036).
+- Actual code path: CGM `_handle_row` L489-516 (id lookup L497, status L498-501, healthy L510-512 on `present_active
+  and held == row_qty`); trades read nowhere in `_handle_row`.
+- Actual behaviour and effective value: FACT: a row is matched to a broker GTT by id only; the broker GTT's
+  `trigger_values`, its orders' prices and quantities, and the trade's status are not read in the ladder; a GTT whose
+  legs were changed at the broker, or a row whose trade is already closed, is "healthy" and its `last_verified_at`
+  touched whenever the holding equals the row's quantity. M1 (holding against row) and M2 (more than one ACTIVE row)
+  are implemented (MATCH parts).
+- Evidence and reasoning: lead: P5-S050, P5-S051, P5-S101; L1-046. INTERPRETATION: the case the mismatch rung exists
+  for, a GTT whose quantity would mis-sell, is detected only through the holding, never through the GTT's own leg
+  quantity; the verification stamp records a check of status and holding only. A row whose trade was closed by
+  another route keeps driving the ladder until a close attempt meets the gate (CGM L552-556).
+- Result and classification: ISSUE, with MATCH parts (M1, M2). FACT; INTERPRETATION. KNOWN DEFECT: not considered:
+  (a) fails (no mechanism compares the legs or the trade's status).
+- Severity or impact: latent (needs a broker GTT changed outside the system, or a trade closed by another route while
+  its row stays ACTIVE). Not minor: a wrong broker GTT stays in place stamped verified.
+- Owner: A11 (the ladder); A04 (the untranslated payload, CS-12 unchanged).
+- Cross-reference: AP-15; L1-046 (A11 side); GT-11; GT-21; GT-25.
+- Depends on: none.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

@@ -131,7 +131,7 @@ STATUS: DONE (every one of the 128 slice lines is dispositioned once below: sect
 |---|---|---|---|
 | A-138 AP-01 | placer stores `delivery_enabled`, never reads it | CONFIRMED (CG L76; no read in CG). Result: the absence of a gate in the placer is what the later P2 sources intend (MATCH with a recorded conflict); CG L9-12 is the "Phase 1 scope" text, not a gate text (as P5 CHECK A corrected); CG L71-73 and L111-112 are stale texts, named | GT-33 |
 | A-139 AP-02 | TGT limit offset = `capital.sl_limit_offset_pct` | CONFIRMED (main.py L3030). Result MATCH: three intent sources say the TGT leg reuses the small intraday offset | GT-34 |
-| A-140 AP-03 | no positivity / limit-vs-trigger check after calc_gtt_limit_price; ValueError vs "Raises BrokerError" | CONFIRMED (CG L115-121; PM L245-252). EXTENDED: the helper's ValueError leaves place_for_fill before any broker call and is handled by the callers as a non-LTP error (GT-02) | GT-01 |
+| A-140 AP-03 | no positivity / limit-vs-trigger check after calc_gtt_limit_price; ValueError vs "Raises BrokerError" | CONFIRMED (CG L115-121; PM L243-252). EXTENDED: the helper's ValueError leaves place_for_fill before any broker call and is handled by the callers as a non-LTP error (GT-02) | GT-01 |
 | A-141 AP-04 | straddle requires sl < LTP < tgt whatever the side; no GTT for a short | CONFIRMED (CG L253). Result MATCH: every intent source found describes a long-only delivery route | GT-35 |
 | A-142 AP-05 | placer refusals and helper ValueError not LTP-classified; emergency exit and hard kill | CONFIRMED (OP L3330-3359; CG L246-262). EXTENDED: any exception other than BrokerError or OrderRejectedError (for example one raised before the adapter's try, ZA L739; A04's) takes the same route. MATCH part: the straddle refusal reaching the emergency exit is what its own message intends | GT-02 |
 | A-143 AP-06 | CO_PLUS_TGT exit path has no `is_gtt` test | CONFIRMED (OP L3190-3326). NARROWED as to reachability: no trade entered by this process reaches `_place_co_tgt_exit` (OP L572, L961; main.py L3061; lead: P7-S004); Depends on P7-S129 | GT-03 |
@@ -328,9 +328,9 @@ STATUS: IN PROGRESS, continues at GT-01 onward
   `calc_gtt_limit_price` L220-252; ZA place_gtt L702-754 (A04's).
 - Actual behaviour and effective value: FACT: nothing between L117-118 and the broker call (L131-138) checks a limit
   for positivity, finiteness, or its position against its trigger. A SELL limit is `trigger * (1 - offset)` floored to
-  the tick (PM L246-247); when that product is below one tick the floor gives 0.0 (PM L53-57, ROUND_FLOOR), and the
+  the tick (PM L247-248); when that product is below one tick the floor gives 0.0 (PM L53-58, ROUND_FLOOR), and the
   0.0 limit is passed to place_gtt. A non-positive trigger (a `sl_price` or `tgt_price` that rounds to 0.0 or below)
-  makes the helper raise ValueError (PM L242-243) before any broker call; ValueError is not BrokerError. The
+  makes the helper raise ValueError (PM L243-244) before any broker call; ValueError is not BrokerError. The
   straddle and distance tests compare triggers with the LTP only (CG L253-262), so a positive trigger with a 0.0
   limit passes them. Committed values (FACT about the file): `gtt_sl_limit_offset_pct: 0.03` (SYS L205),
   `sl_limit_offset_pct: 0.005` (SYS L204); production values UNKNOWN / NOT ESTABLISHED.
@@ -374,7 +374,7 @@ STATUS: IN PROGRESS, continues at GT-01 onward
   (CG L247-248), a straddle failure (CG L254-257) or a distance failure (CG L259-262); none of the three messages
   contains "trigger price" or "ltp cannot be validated" (they say "no LTP", "OCO triggers must straddle LTP", "a
   trigger is within"), and none carries a `kite_status_code`; the helper's ValueError (GT-01) and any exception other
-  than BrokerError or OrderRejectedError are not tested at all (OP L3344). So `_is_ltp_validation_error` returns False
+  than BrokerError or OrderRejectedError are not tested at all (OP L3345). So `_is_ltp_validation_error` returns False
   and the fill path logs CRITICAL, runs `_emergency_market_exit` and the hard kill (OP L2921-2945); in the exit retry
   the same exceptions take the non-LTP branch, also to the emergency exit and the hard kill (OP L3630-3648). A broker
   rejection carrying code 16418 or the two texts (OP L3346-3357) goes to the memory-only retry queue instead (OP

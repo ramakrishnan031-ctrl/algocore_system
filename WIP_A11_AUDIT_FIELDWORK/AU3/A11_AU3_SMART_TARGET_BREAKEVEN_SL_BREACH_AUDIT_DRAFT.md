@@ -424,7 +424,7 @@ STATUS: IN PROGRESS, continues after SB-03
   imports SBM); main.py L2964-L2969 `_tick_dispatcher` calls `candle_store.on_tick` and `shadow_tracker.on_tick`
   only, registered at L2971; SBM L63 starts `_token_map` empty; `on_tick` caches an LTP only when
   `self._token_map.get(token)` gives a symbol (L88-L90); only `set_token_map` (L69-L70) fills the map, and it has no
-  non-test caller; `_check_breaches` skips a trade with no cached LTP (L111-L112).
+  non-test caller; `_check_breaches` skips a trade with no cached or no positive LTP (L112-L114).
 - Actual behaviour and effective value: SBM never runs on the committed wiring; a constructed instance registered
   with the dispatcher would still cache no LTP and check no trade unless some code called `set_token_map`.
 - Evidence and reasoning: lead: P3-S008, P3-S009, P3-S010, P3-S071, P3-S072; A05 XC-06; A01 M-44. Absence: the
@@ -1180,7 +1180,7 @@ STATUS: IN PROGRESS, continues after SB-03
 - Actual code path: L171 adds the trade to the fired set; L178-L181 log CRITICAL; L183-L203 send the alert with
   `severity="ERROR"`, title "EMERGENCY SL", body "Broker SL order MISSING. Emergency {exit_side} fired." before any
   order exists; L213-L217 price a marketable LIMIT when `ltp > 0`, L218-L220 a MARKET otherwise, but the only caller
-  passes only a positive LTP (L111-L112), so the MARKET branch is unreachable; L221-L229 call `place_order` without
+  passes only a positive LTP (L113-L114), so the MARKET branch is unreachable; L221-L229 call `place_order` without
   `market_protection` (a parameter at ZA L505); a placement failure logs CRITICAL only (L238-L242), with no second
   alert; success logs CRITICAL (L233-L236) and writes the trade (SB-28).
 - Actual behaviour and effective value: the operator is told an exit "fired" whether or not it is placed, at ERROR;

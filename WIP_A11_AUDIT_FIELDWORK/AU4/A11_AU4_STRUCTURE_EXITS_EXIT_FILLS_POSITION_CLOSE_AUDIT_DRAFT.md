@@ -1628,13 +1628,44 @@ Items dispositioned per kind (section 2), against the slice counts of inputs/all
 | Total | 125 | 125 | |
 
 Also: the added-side items (11, each marked "disposition in AU<k>" in 2.3) and the part-level H34 list (14 items:
-P4-S135 and P4-S185 (a) to (m); (f), (i) and (k) in XF-37, the rest in XF-38) each have an A11-side entry.
+P4-S135 and P4-S185 (a) to (m); P4-S135 and (f), (i), (k) in XF-37, the other ten in XF-38) each have an A11-side
+entry.
 
 ## 7. Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE (11 points)
+
+Static reading at 970aabf cannot decide the points below. Both legacy machines are terminated, and no surviving runtime
+record was in scope. Committed values are FACT about the file only. Legacy texts that state runtime facts stay
+HISTORICAL (plan REV1 section 5.1).
+
+| # | What | Why static evidence cannot decide it | Record(s) |
+|---|---|---|---|
+| 1 | How often the outcomes of P4-S127 to P4-S133 occurred in production; how the broker reported partial fills of exit legs; whether exit-leg orders rows were written COMPLETE with qty_filled 0 and avg_fill_price NULL (A11-U-16) | Runtime evidence is needed and none survives. The one legacy count (AU4-IS-087) is HISTORICAL | XF-37, XF-22 |
+| 2 | Production values of the structure_exit and capital keys this code reads, and whether the structure exit was ever built or run in production | Only the committed files can be read, and structure_exit_enabled is false there. Rama's legacy statement is recorded OPEN (Open Issues Register A08-23) | XF-38 (a), XF-39, XF-07, XF-15 |
+| 3 | Broker answers the code depends on: success False for a refused cancel; a None or unexpectedly shaped positions response; a default market protection for a MARKET flatten that sends none; a modify with price 0.0; a flatten after the square-off time; EXPIRED for these order types; a COMPLETE with quantity 0 or price 0 | These are server behaviours. The code shows only how each answer would be handled, and no recorded broker answer is in scope | XF-04, XF-05, XF-46, XF-13, XF-21, XF-23, XF-38 (b), (e) |
+| 4 | Whether CandleStore delivers 1-minute closes to SEM at the baseline, since the tick-to-candle feed is documented as dormant | The feed's wiring and runtime are A05's; SEM's side is only the registered callback | XF-41, XF-16; section 12 |
+| 5 | Whether a NaN close can reach SEM | No check exists on either side. Whether the store can emit one is A05's and runtime | XF-16 |
+| 6 | Whether a trade can hold more than one SL row that the trail's query would select | Multiplicity is A03 R-14's UNKNOWN, kept, and depends on placement (A10) | XF-12, XF-38 (d) |
+| 7 | Whether an open trade reaching the exit-fill path can lack entry_actual_price, or have it at 0 | This depends on the entry side (A10) and on runtime | XF-25, XF-38 (g) |
+| 8 | Whether a close_trade ceiling breach, or a trade that has vanished, can arise at the exit fill | The conditions depend on runtime prices and on other writers | XF-26 |
+| 9 | Whether an exit leg can fill for fewer shares than the trade holds | This depends on leg sizing at placement (A10) and on broker partial fills | XF-27 |
+| 10 | Timing: whether a flatten order's status event can be published before its INSERT commits; whether an exit leg can fill after the close, or after an SL or TGT fill won while an EOD leg was in flight; how long broker calls and SQLite writes hold the timer and poll threads | These are thread timing and broker latency, which the code does not fix | XF-08, XF-30, XF-56, XF-38 (c), (j), (m) |
+| 11 | Intent: whether synthetic candles were meant to drive the trail; whether SEM was meant to yield to an exit already in progress; whether the flatten was meant to close the trade itself | No source states the first two. The third is stated only by AU4-IS-019, and AU4-IS-039 describes EOD tracks differently. Drafted for Rama in section 8, not asked | XF-16, XF-03, XF-09 |
+
+How many SHORT trades the exit-fill path closed (XF-24), and whether CO_PLUS_TGT trades reached the trail-count copy
+(XF-28), are also UNKNOWN / NOT ESTABLISHED. Both are runtime facts, stated in those records.
 
 ## 8. Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
+STATUS: DONE (3 draft questions; none asked)
+
+These are drafts only. Nothing is raised at this stage. None touches P7-S129, P7-S130 or P7-S132, or the Open Issues
+Register entries recorded OPEN (A02-11, A03-31, A08-23, A08-31).
+
+| # | Draft question (plain wording) | Record | Why intent would help |
+|---|---|---|---|
+| 1 | When the structure exit closes a position because a support or resistance level broke, was its exit order meant to close the trade by itself when it fills (exit price, charges and capital release at that moment)? Or was the trade meant to stay "exiting" until the end-of-day checks find it? | XF-09 | SEM's own text (AU4-IS-019) says the fill should close the trade. The placer's text (AU4-IS-039) describes such orders as tracked but not closed through the fill path. The question is about the structure exit's intent only. Where A12's exits are closed (P7-S132) is not touched |
+| 2 | Some 1-minute candles are filled in by the system when no trade happened in that minute. Should those candles be allowed to move the stop-loss, or to count as a break of a level? Or should only candles built from real trades count? | XF-16 | No source says either way. With the committed settings a filled-in candle cannot confirm a break. It can still move the stop |
+| 3 | Before the structure exit marks a trade as "exiting" and closes it, should it stand aside in any of these cases: the kill switch is on; the square-off time has passed; another exit has already marked the trade "exiting"? | XF-03 | SEM's text says it mirrors the kill switch's steps. No source says whether it should give way to an exit already in progress or to the end-of-day square-off |
 
 ## 9. Intent sources cited
 STATUS: IN PROGRESS

@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:13 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:16 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -70,7 +70,98 @@ now MATCH); SB-04 token map (d) fails → holds; SB-07 (d) contested → holds; 
 established" (0.0 quote). No KNOWN DEFECT is given by the checker: in every changed case condition (c) still fails.
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (B.1 to B.3 written; continues with B.4 to B.6)
+
+Method for the inherited items: every quoted field of draft 2.3 (36 rows: 33 slice lines and 3 added sides) was
+compared with its entry in EV-HO (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md): for the 23 L1 items the owner,
+classification, status and treatment strings, and for the 13 M1 and added-side R items the heading, subject and owner
+text, all appear unchanged in the draft (the draft's `\|` is the markdown escape of EV-HO's `|`). The original record
+named by EV-HO's "Sources" line was opened at the cited line for each of the 23 L1 items (A01 AUDIT L1068, L1101,
+L597; A02 AUDIT L1156, L2198; A03 AUDIT L2053, L2640, L2825, L2011; A04 AUDIT L2367, L2768, L3069, L3421, L4868; A05
+AUDIT L856, L912, L996, L1844, L3187; A09 AUDIT L919, L1165; A10 AUDIT L1738, L1175): each holds the record of that ID
+with the same subject; the classifications of A10 AL-06, A10 AS-01, A09 PD-02 and A04 OA-16 (record L2283) were read
+in their records and match the quoted text; OIR A09-38 is OPEN QUESTION (OIR L4887), as quoted. No inherited record
+is changed, reclassified or answered by the draft.
+
+### B.1 Slice section A (29 lines)
+
+| Manifest ID | STUDY item | Verdict | Note |
+|---|---|---|---|
+| A-065 | P3-AP01 | CONFIRMED | SB-01 confirmed (section A). |
+| A-066 | P3-AP02 | CORRECTED | Facts and the EXTENDED part (restart routes cannot add a trade: OP L818-L820; STM L173; SS L2259 only from STM L283) confirmed. The point's "against the design that CO trades are trailed" is replaced by later naming sources (AU3C-IS-005, 24-Jul closure; AU3C-IS-010, registry reasons), so the disposition becomes "CONFIRMED and EXTENDED as to the facts; NARROWED as to the result: MATCH with a recorded conflict (SB-02)". |
+| A-067 | P3-AP03 | CONFIRMED | SB-05; BC-01 applied as stated. |
+| A-068 | P3-AP04 | CONFIRMED | SB-06; EXTENDED words right (STM L870-L880; structure_exit_manager L545-L547). The record also gains the P3-M02 part (section A), a further extension of the same point. |
+| A-069 | P3-AP05 | CONFIRMED | SB-07; EXTENDED words right (data/live_feed.py L378, L409-L414; STM L802-L811). |
+| A-070 | P3-AP06 | CONFIRMED | SB-08; EXTENDED words right (STM L624; L29 ST9). |
+| A-071 | P3-AP07 | CONFIRMED | SB-09 (INFO L675-L678). |
+| A-072 | P3-AP08 | CONFIRMED | SB-10. |
+| A-073 | P3-AP09 | CONFIRMED | SB-11 static ISSUE; SB-31 UNKNOWN (A11-U-12). |
+| A-074 | P3-AP10 | CONFIRMED | SB-12 (its "(other)" wording is corrected in section A; the disposition is unaffected). |
+| A-075 | P3-AP11 | CONFIRMED | SB-18. |
+| A-076 | P3-AP12 | CONFIRMED | SB-14, SB-13; the shutdown window (STM L312-L313; main.py L1753, L1762, L1774) confirmed. |
+| A-077 | P3-AP13 | CONFIRMED | SB-15. |
+| A-078 | P3-AP14 | CONFIRMED | SB-16; EXTENDED words right (STM L549-L558; core/logger.py L33). The record also gains AU3C-IS-004 (no flag, unlimited retry), which fits the EXTENDED words. |
+| A-079 | P3-AP15 | CONFIRMED | SB-17. |
+| A-080 | P3-AP16 | CONFIRMED | SB-22. |
+| A-081 | P3-AP17 | CONFIRMED | SB-23. |
+| A-082 | P3-AP18 | CORRECTED | SB-24; the two EXTENDED parts confirmed (BEM L254-L294; L280). Add a third EXTENDED part: P3-S056, a 0 target or a target on the wrong side of entry is not validated and gives milestones in the favourable direction scaled to the entry price (OP L2189; BEM L128, L209, L214-L217) (section A, SB-24). |
+| A-083 | P3-AP19 | CONFIRMED | SB-25. |
+| A-084 | P3-AP20 | CONFIRMED | SB-03; the second independent condition (OP L577, L622; main.py L3061-L3087) confirmed. |
+| A-085 | P3-AP21 | CONFIRMED | SB-34 (MATCH by BEM L17, L27). |
+| A-086 | P3-AP22 | CONFIRMED | NARROWED is right: SBM L5-L7 names "the initial SL price"; the advanced-stop consequence is SB-30's. |
+| A-087 | P3-AP23 | CONFIRMED | SB-26. |
+| A-088 | P3-AP24 | CONFIRMED | "CONFIRMED, NARROWED in one part" right: SBM L206 names and replaces "MARKET" (section G point 6 for the dates). |
+| A-089 | P3-AP25 | CONFIRMED | SB-28. |
+| A-090 | P3-AP26 | CONFIRMED | SB-29; EXTENDED words right (SBM L171, L238-L242). |
+| A-091 | P3-AP27 | CONFIRMED | SB-04 (token map part; the record's absence part is corrected in section A, which does not touch this point's subject) and SB-30. |
+| A-092 | P3-AP28 | CORRECTED | SB-19: "CONFIRMED" becomes "CONFIRMED and NARROWED": the two per-strategy values are "MATCH with a recorded conflict" (CL L1675-L1679 names the per-strategy values and replaces them); the per-strategy `smart_tgt_enabled` switch, read by no code, stays the ISSUE part. |
+| A-093 | P3-AP29 | CONFIRMED | SB-21. |
+
+### B.2 Slice section B (33 lines)
+
+| Manifest ID | Item | Verdict | Note |
+|---|---|---|---|
+| B-004 | L1-004 A01 C36a | CONFIRMED | Quoted fields unchanged (EV-HO L245-L250; A01 AUDIT L1068). A11 side accurate (STM's gates select by neither protocol nor key; OP L2204-L2208 decides). |
+| B-005 | L1-005 A01 C37 | CONFIRMED | Quoted unchanged (A01 AUDIT L1101). A11 side (the reconnect chain's part-way failure) matches SB-07 and data/live_feed.py L409-L424. |
+| B-009 | L1-009 A01 M-44 | CONFIRMED | Quoted unchanged (A01 AUDIT L597, MATCH row). SB-42, SB-04. |
+| B-010 | L1-010 A02 T-14 | CONFIRMED | Quoted unchanged (A02 AUDIT L1156). "also: AU6" marked. A11 side accurate (no reader of the three `smart_tgt_*` fields; `trailing_sl_*` read only at OP L2190-L2192). |
+| B-015 | L1-015 A02 K-28 | CONFIRMED | Quoted unchanged (A02 AUDIT L2198). |
+| B-026 | L1-026 A03 Q-12 | CONFIRMED | Quoted unchanged (A03 AUDIT L2053). SB-14, SB-13. |
+| B-030 | L1-030 A03 R-34 | CONFIRMED | Quoted unchanged (A03 AUDIT L2640, MATCH row). SB-41. |
+| B-031 | L1-031 A03 U-06 | CONFIRMED | Quoted unchanged (A03 AUDIT L2825). SB-15, SB-13. |
+| B-035 | L1-035 A04 OA-22 | CONFIRMED | Quoted unchanged (A04 AUDIT L2367). SB-11, SB-31. |
+| B-040 | L1-040 A04 RD-12 | CONFIRMED | Quoted unchanged (A04 AUDIT L2768). "also: AU5" (CNC GTT monitor) marked. SB-12. |
+| B-044 | L1-044 A04 CS-04 | CONFIRMED | Quoted unchanged (A04 AUDIT L3069). SB-09, SB-25. |
+| B-047 | L1-047 A04 RL-04 | CONFIRMED | Quoted unchanged (A04 AUDIT L3421). SB-10. |
+| B-053 | L1-053 A04 CG-11 | CONFIRMED | Quoted unchanged (A04 AUDIT L4868). STM L57, L754-L757. SB-18. |
+| B-058 | L1-058 A05 CA-01 | CONFIRMED | Quoted unchanged (A05 AUDIT L856). A11 side accurate. SB-20 (whose ISSUE part section A narrows; this line's A11-side text is unaffected). |
+| B-059 | L1-059 A05 CA-05 | CONFIRMED | Quoted unchanged (A05 AUDIT L912). "also: AU4" marked. SB-07. |
+| B-060 | L1-060 A05 CA-11 | CONFIRMED | Quoted unchanged (A05 AUDIT L996). SB-07. The locked decision CA-11 cites (G6) is AU3C-IS-002. |
+| B-062 | L1-062 A05 IN-03 | CONFIRMED | Quoted unchanged (A05 AUDIT L1844). Guard forms STM L740, BEM L110, SBM L78 confirmed; SB-18 (whose NaN and +inf consequences section A adds). |
+| B-068 | L1-068 A05 XC-06 | CONFIRMED | Quoted unchanged (A05 AUDIT L3187). SB-04, SB-03. |
+| B-083 | L1-083 A09 PD-02 | CONFIRMED | Quoted unchanged (A09 AUDIT L919; OIR A09-38 OPEN). STM's literal 0.05 in four cases (no cache; `tick_size <= 0`; an exception, including a None tick's TypeError; L736-L751); BEM and SBM fall back to DEFAULT_TICK. |
+| B-087 | L1-087 A09 PD-28 | CONFIRMED | Quoted unchanged (A09 AUDIT L1165, MATCH row). SB-41, SB-03, SB-04. |
+| B-094 | L1-094 A10 AL-06 | CONFIRMED | Quoted unchanged (A10 AUDIT L1738; OIR A10-39 OPEN). The managers' registration behaviour (BEM L128-L146; STM L254-L295) accurate. |
+| B-116 | R-07 A03 R-14 | CONFIRMED | Quoted unchanged (EV-HO L1756-L1762). Stays UNKNOWN / NOT ESTABLISHED; the three `LIMIT 1` reads (SS L2226-L2235; BEM L406-L412; SBM L143-L145) confirmed; "also: AU4" marked. |
+| B-122 | R-13 A05 CA-14 | CONFIRMED | Quoted unchanged. STM L108-L109, L382-L385 comments. SB-20. |
+| B-124 | R-15 A09 PD-04 | CONFIRMED | Quoted unchanged. BEM L281-L283 the only A11 caller in AU3's files; not re-audited; "also: AU1, AU4" marked. |
+| B-133 | R-24 A02 K-67 | CONFIRMED | Quoted unchanged. SB-40, SB-01. |
+| B-139 | R-30 A03 Q-32 | CONFIRMED | Quoted unchanged. SB-37, SB-13, SB-14. |
+| B-149 | R-40 A04 CS-28 | CONFIRMED | Quoted unchanged. SB-41. |
+| B-151 | R-42 A04 CG-27 | CONFIRMED | Quoted unchanged. SB-18. |
+| B-152 | R-43 A05 CA-25 | CONFIRMED | Quoted unchanged; "also: AU4" marked. SB-38, SB-07. |
+| B-153 | R-44 A07 XS-19 | CONFIRMED | Quoted unchanged. SB-02 (now MATCH with a recorded conflict; the A11-side text "STM is reached only through OP's CO_PLUS_TGT gate, which no entry reaches" stays accurate), SB-11. |
+| B-161 | R-52 A10 AX-04 | CONFIRMED | Quoted unchanged; "also: AU1" marked. SB-40, SB-36. |
+| B-162 | R-53 A10 AX-07 | CONFIRMED | Quoted unchanged; "also: AU1" marked. SB-03. |
+| B-167 | M2 A05 HA-03 | CONFIRMED | Pointer form (D-42 (2)) kept; no extra fieldwork; STM reads only the store's closed candles (CS L211-L217; STM L358-L373, L804). |
+
+### B.3 Slice section D (2 lines) and the part-level H34 list
+
+| Manifest ID | Item | Verdict | Note |
+|---|---|---|---|
+| D-U-12 | A11-U-12 | CONFIRMED | Static side right (STM L596-L600; SS L2226-L2235; ZA L1130-L1137; STM L699-L725); kept UNKNOWN / NOT ESTABLISHED (SB-31); static ISSUE SB-11. |
+| D-U-13 | A11-U-13 | CONFIRMED | Static side right (no constructor; BEM L286-L294; SBM L221-L229); kept UNKNOWN / NOT ESTABLISHED (SB-32). |
+| (H34, not a slice line) | P3-S112, P3-S115, P3-S116, P3-S117, P3-S118 | CONFIRMED | Each static side and result right; guards STM L739-L740, BEM L108-L110, SBM L76-L78 confirmed. For P3-S115 the conditional reach of recovered rows is narrowed in SB-33 (section A). |
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

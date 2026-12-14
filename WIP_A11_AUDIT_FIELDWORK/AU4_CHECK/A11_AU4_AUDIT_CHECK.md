@@ -398,7 +398,62 @@ Corrections to cited sources:
 4. AU4C-IS-003 is used in the draft (XF-48; section 12 point 3) without a section 9 ID; it should be registered there.
 
 ## Section E — Inherited and added-side items check (one row each)
-STATUS: IN PROGRESS
+STATUS: DONE (36 primary items and 11 added-side items: 47 rows; quotes 47 of 47 verbatim; A11 side CONFIRMED 47, with 3 notes)
+
+Quotes: checked by AU4_CHECK/tools/quote_check.py against EV-HO (section B method). Added-side list: the manifest's
+lines with "also: ... AU4" (A11_AUDIT_ALLOCATION_MANIFEST_REV2 L260, L264, L271, L301, L304, L328, L330, L336, L362,
+L364, L379) are exactly the draft's 11 items, each with the primary part the manifest names (AU6, AU5, AU3, AU5, AU1,
+AU3, AU2, AU3, AU5, AU3, AU3). Nothing in another topic's record is changed by the draft.
+
+| Item | Quotes vs EV-HO | A11-side text checked at 970aabf | Verdict |
+|---|---|---|---|
+| L1-007 A01 M-28 | verbatim | OP L2328-2338 | CONFIRMED |
+| L1-008 A01 M-31 | verbatim | OP L421-430; ORC L101-104; SEM L55-70; orders/shadow_tracker.py L56 | CONFIRMED |
+| L1-011 A02 K-07 | verbatim | SEM L62, L438; main.py L3829-3830 | CONFIRMED |
+| L1-014 A02 K-22 | verbatim | SEM L131; SYS L540, L635; CL L1211 | CONFIRMED |
+| L1-028 A03 R-02 | verbatim | SEM L351-356; OM L640-673 | CONFIRMED |
+| L1-029 A03 R-03 | verbatim | SEM L396-402; OM L736-752; OP L4530-4566 | CONFIRMED |
+| L1-033 A04 OA-12 | verbatim | SEM L529, L564-571; ZA L1109-1114; main.py L2441, L2522, L3824 | CONFIRMED |
+| L1-043 A04 CS-01 | verbatim | SEM L389-402 | CONFIRMED |
+| L1-045 A04 CS-10 | verbatim | SEM L435-442, L647-656; PM L127-153 | CONFIRMED (note: the builder raises on +inf outside a try, proposed XF-60) |
+| L1-049 A04 MO-16 | verbatim | MON L889-893, L942-979, L1079-1086 | CONFIRMED (XF-20 now MATCH on the A11 side; MO-16 keeps the text conflict) |
+| L1-061 A05 HA-16 | verbatim | main.py L3820; SEM L116, L204 | CONFIRMED |
+| L1-071 A08 CZ-01 | verbatim | SEM L266, L273 | CONFIRMED |
+| L1-072 A08 CZ-12 | verbatim | SEM L266, L273 (no `confidence_class`) | CONFIRMED |
+| L1-073 A08 FC-05 | verbatim | SEM L204-206 | CONFIRMED |
+| L1-074 A08 FC-06 | verbatim | SEM L256-277 | CONFIRMED |
+| L1-075 A08 FC-11 | verbatim | SEM L204-206; main.py L3557-3558 | CONFIRMED |
+| L1-076 A08 VO-11 | verbatim | SEM L526-528; SYS L540, L635 | CONFIRMED |
+| L1-077 A08 RT-02 | verbatim | SEM L67-70, L290, L293 | CONFIRMED |
+| L1-078 A08 XW-01 | verbatim | CL L1587-1607 | CONFIRMED |
+| L1-079 A08 XW-02 | verbatim | core/effect_telemetry.py L248-256; main.py L4222-4242 | CONFIRMED |
+| L1-080 A08 XW-18 | verbatim | main.py L3426-3427, L3549, L3807 | CONFIRMED |
+| L1-081 A08 XW-20 | verbatim | SEM L67-70 | CONFIRMED |
+| L1-086 A09 PD-20 | verbatim | SEM L62, L111, L438, L565-567 | CONFIRMED |
+| L2-04 A04 CG-02 | verbatim | OP L2323, L2346-2366; OM L588-593 | CONFIRMED |
+| L2-05 A04 CG-05 | verbatim | OP L2346-2353; broker/cost_calculator.py L272-300 | CONFIRMED |
+| L2-06 A04 CG-07 | verbatim | OP L2354-2360; OM L613, L665-670 | CONFIRMED |
+| L2-07 A09 FL-27 | verbatim | OP L2448-2468 (call side only, D-49) | CONFIRMED |
+| R-10 A04 RD-05 | verbatim | SEM L420-426, L620-632; ZA L1277 | CONFIRMED |
+| R-16 A10 AL-10 | verbatim | static side as XF-37 | CONFIRMED (stays UNKNOWN) |
+| R-23 A02 K-66 | verbatim | SYS L633-639; SEM L127-134 | CONFIRMED |
+| R-45 A08 FC-24 | verbatim | SEM L204-206 | CONFIRMED |
+| R-46 A08 XW-12 | verbatim | SEM L287, L526-528; main.py L3829-3830 | CONFIRMED |
+| R-47 A08 XW-15 | verbatim | main.py L3426-3443, L3807-3810 | CONFIRMED |
+| R-48 A08 XW-22 | verbatim | SEM L70, L204, L256-298 | CONFIRMED |
+| R-51 A10 AS-28 | verbatim | OP L2328-2337 | CONFIRMED |
+| M2 A08 FC-16 | equals the EV-HO heading | SEM L263-277 | CONFIRMED |
+| L1-048 A04 MO-05 (AU6) | verbatim | MON L989-990; OP L2340-2341 | CONFIRMED |
+| L1-052 A04 CG-06 (AU5) | verbatim | OP L2328-2338 | CONFIRMED |
+| L1-059 A05 CA-05 (AU3) | verbatim | SEM L281-298 (no `is_synthetic`); CS L331-347 | CONFIRMED |
+| L1-089 A09 FL-09 (AU5) | verbatim | OP L2323, L2449-2458 | CONFIRMED (note: "once per won close" is at most once; a won close whose read-back raises releases nothing, proposed XF-61) |
+| L1-092 A10 AS-09 (AU1) | verbatim | OP L4501, L4568-4574 | CONFIRMED |
+| R-07 A03 R-14 (AU3) | verbatim | SEM L606-611 | CONFIRMED |
+| R-09 A04 OA-16 (AU2) | verbatim | SEM L440-453; ZA L505, L531-534, L647-653 | CONFIRMED |
+| R-15 A09 PD-04 (AU3) | verbatim | SEM L564-571 | CONFIRMED |
+| R-41 A04 CG-23 (AU5) | verbatim | `git grep` of `round_trip_costs_or_zero`: callers orders/cnc_gtt_monitor.py L572, orders/order_reconciler.py L1356, L2460 only; OP's own branch L2346-2360 | CONFIRMED |
+| R-43 A05 CA-25 (AU3) | verbatim | SEM L150, L168 (the only CandleStore calls) | CONFIRMED |
+| M2 A05 HA-03 (AU3) | equals the EV-HO heading | SEM L204, L214, L286 | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
 STATUS: IN PROGRESS

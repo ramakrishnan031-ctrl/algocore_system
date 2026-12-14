@@ -25,3 +25,5 @@
 14-Dec-2026 16:12 IST AU3 checker section A in progress; records SB-36-SB-40 done
 14-Dec-2026 16:13 IST AU3 checker section A done; records SB-01-SB-43
 14-Dec-2026 16:13 IST AU3 checker backup 'AU3 checker section A done' SAVED AND VERIFIED at c0c22217
+14-Dec-2026 16:15 IST AU3 checker section B in progress: inherited items checked against EV-HO (all 36 quotes unchanged) and the original records' headings at the cited lines (23 L1 items; classifications spot-read for AL-06, AS-01, PD-02, OA-16); writing rows
+14-Dec-2026 16:16 IST AU3 checker section B in progress; slice lines A-065-A-093, B-004-B-167, D-U-12, D-U-13 done; next E, F, G lines

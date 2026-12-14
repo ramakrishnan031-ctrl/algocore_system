@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:25 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:26 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -504,7 +504,56 @@ counts quoted in them are HISTORICAL accounts only and are not used as facts.
   spot-check covered AU3-IS-001 to -005, -009, -013, -018, -019, -022 to -029, -032 to -035, -046, -047).
 
 ## Section E — Inherited and added-side items check
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 16:28 IST); 33 inherited items and 3 added sides
+
+Method: as in section B (method paragraph): each quoted field of draft 2.3 compared with EV-HO and, for the L1 items,
+with the original record at the line EV-HO cites; for each item the draft's treatment was checked for (i) topic, ID,
+owner, classification, status and treatment quoted unchanged, (ii) no change, reclassification or answer given to the
+other topic's record, (iii) the A11-side text against the code at 970aabf and the citing records. "CONFIRMED" means
+all three hold. The line-level notes are in B.2; this table gives one row per item as BRIEF_AUDIT_CHECK_COMMON
+section 2 requires.
+
+| # | Item (topic ID) | Draft treatment | Verdict | Note |
+|---|---|---|---|---|
+| 1 | L1-004 A01 C36a | A11 side, SB-02 context | CONFIRMED | B-004. |
+| 2 | L1-005 A01 C37 | SB-07 | CONFIRMED | B-005. |
+| 3 | L1-009 A01 M-44 (MATCH) | SB-42, SB-04 | CONFIRMED | B-009. |
+| 4 | L1-010 A02 T-14 | SB-19, SB-24; also AU6 | CONFIRMED | B-010; SB-19 gains a MATCH part (section A), the A02 record unchanged. |
+| 5 | L1-015 A02 K-28 | SB-01 | CONFIRMED | B-015. |
+| 6 | L1-026 A03 Q-12 | SB-14, SB-13 | CONFIRMED | B-026. |
+| 7 | L1-030 A03 R-34 (MATCH) | SB-41 | CONFIRMED | B-030. |
+| 8 | L1-031 A03 U-06 | SB-15, SB-13 | CONFIRMED | B-031. |
+| 9 | L1-035 A04 OA-22 | SB-11, SB-31 | CONFIRMED | B-035. |
+| 10 | L1-040 A04 RD-12 | SB-12; also AU5 | CONFIRMED | B-040. |
+| 11 | L1-044 A04 CS-04 | SB-09, SB-25 | CONFIRMED | B-044. |
+| 12 | L1-047 A04 RL-04 | SB-10 | CONFIRMED | B-047. |
+| 13 | L1-053 A04 CG-11 | SB-18 | CONFIRMED | B-053. |
+| 14 | L1-058 A05 CA-01 | SB-20 | CONFIRMED | B-058; SB-20's ISSUE part is narrowed (section A), the A05 record unchanged. |
+| 15 | L1-059 A05 CA-05 | SB-07; also AU4 | CONFIRMED | B-059. |
+| 16 | L1-060 A05 CA-11 | SB-07 | CONFIRMED | B-060; G6 added as AU3C-IS-002. |
+| 17 | L1-062 A05 IN-03 | SB-18 | CONFIRMED | B-062. |
+| 18 | L1-068 A05 XC-06 | SB-04, SB-03 | CONFIRMED | B-068; the registry owner text "A15 (the registry)" is A05's own and is not changed (open point 9 concerns AU3's owner field only). |
+| 19 | L1-083 A09 PD-02 | SB-18 | CONFIRMED | B-083; OIR A09-38 OPEN (OIR L4887). |
+| 20 | L1-087 A09 PD-28 (MATCH) | SB-41, SB-03, SB-04 | CONFIRMED | B-087. |
+| 21 | L1-094 A10 AL-06 | SB-02, SB-03 context | CONFIRMED | B-094; OIR A10-39 OPEN. |
+| 22 | R-07 A03 R-14 | SB-33 (kept UNKNOWN); also AU4 | CONFIRMED | B-116. |
+| 23 | R-13 A05 CA-14 | SB-20 | CONFIRMED | B-122. |
+| 24 | R-15 A09 PD-04 | SB-25; also AU1, AU4 | CONFIRMED | B-124. |
+| 25 | R-24 A02 K-67 | SB-40, SB-01 | CONFIRMED | B-133; SB-40's SBM buffer key added in section A, the A02 record unchanged. |
+| 26 | R-30 A03 Q-32 | SB-37, SB-13, SB-14 | CONFIRMED | B-139. |
+| 27 | R-40 A04 CS-28 (MATCH) | SB-41 | CONFIRMED | B-149. |
+| 28 | R-42 A04 CG-27 (MATCH) | SB-18 | CONFIRMED | B-151. |
+| 29 | R-43 A05 CA-25 (MATCH) | SB-38, SB-07; also AU4 | CONFIRMED | B-152. |
+| 30 | R-44 A07 XS-19 (MATCH) | SB-02, SB-11 | CONFIRMED | B-153; its A11-side text stays true under SB-02's new result. |
+| 31 | R-52 A10 AX-04 (MATCH) | SB-40, SB-36; also AU1 | CONFIRMED | B-161. |
+| 32 | R-53 A10 AX-07 (MATCH) | SB-03; also AU1 | CONFIRMED | B-162. |
+| 33 | M2 A05 HA-03 | pointer form (D-42 (2)) | CONFIRMED | B-167. |
+| 34 | added side L1-025 A03 Q-09 (primary AU5) | "Disposition in AU5"; A11-side facts in SB-15 and SB-28 | CONFIRMED | Quoted unchanged (EV-HO; A03 AUDIT record and its treatment "A03 treatment group TG5 (AGREED, 11-Nov-2026)" as quoted). Marking right (BRIEF_AUDIT_COMMON section 3: the added side gets no disposition here). Facts at 970aabf: STM's `update_smart_tgt_state` and `delete_smart_tgt_state` match on `trade_id` only (core/state_store.py L2284-L2302: `UPDATE smart_tgt_state SET current_sl = ?, trail_count = ?, last_trail_ts = ?, best_price = ? WHERE trade_id = ?`; `DELETE FROM smart_tgt_state WHERE trade_id = ?`), no row count read; SBM's `UPDATE trades ... WHERE trade_id = ? AND status IN ('OPEN', 'PARTIAL')` (SBM L258-L269) has a status predicate and no row-count check before the orders INSERT (L270-L283). |
+| 35 | added side L1-091 A10 AS-01 (primary AU1) | "Disposition in AU1"; A11-side facts in SB-02 (and SB-05 to SB-17) | CONFIRMED | Quoted unchanged (EV-HO; A10 AUDIT record; "OPEN QUESTION", Open Issues Register A10-17). Marking right. Facts at 970aabf right: OP L961 `order_protocol = self._default_protocol` (the 25-Jul and registry texts cite it as L949 of an older tree, HISTORICAL); registration gate OP L2204-L2208; no CO_PLUS_TGT trade reaches STM. Effect of section A: SB-02's result changes to MATCH with a recorded conflict (the 24-Jul exits closure and the 25-Jul feed decision state the dormancy as intended). That changes nothing in A10 AS-01 (not reclassified here); it is a cross-topic consistency point for Claude, because A10 AS-01's basis cites neither the 24-Jul nor the 25-Jul record (section H, scope note 1). |
+| 36 | added side R-09 A04 OA-16 (primary AU2) | "Disposition in AU2"; A11-side facts in SB-27 | CONFIRMED | Quoted unchanged (EV-HO; "[record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION \| AGREED", record L2283 read). Marking right. Facts at 970aabf: SBM's `place_order(symbol=..., side=..., qty=..., price=exit_price, order_type=exit_order_type, intent=intent, tag=...)` (SBM L221-L229) passes no `market_protection` (ZA L505, default None); the order is a marketable LIMIT (L213-L217); the MARKET branch (L218-L220) needs `ltp <= 0`, which `_check_breaches` already skips (L112-L114) before calling `_fire_emergency_exit`, so it is unreachable from SBM's only caller; STM and BEM send modifies only (STM L596-L600; BEM L289-L294). |
+
+E totals: 36 items; 36 CONFIRMED; 0 CORRECTED. No inherited record is changed, reclassified or answered by the draft
+or by this check.
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
 STATUS: IN PROGRESS

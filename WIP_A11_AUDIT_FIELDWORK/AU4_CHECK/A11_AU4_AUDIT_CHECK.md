@@ -75,7 +75,7 @@ CONFIRMED even where section D adds a source.
 | XF-54 | CONFIRMED | Facts re-proved: OP L4568-4574, L4501-4508, L661-662; orders/full_entry_engine.py L64-65; main.py L3014-3019 (both protocols built with `adapter=broker_adapter`), L3040, L3061-3062 (the placer's engine is that FullEntryEngine); orders/order_protocol_co.py L83; orders/order_protocol_limit.py L159. MATCH (committed wiring) right; open point 6 in section G. |
 | XF-55 | CONFIRMED | Facts re-proved: MON L705-757, L871-875; main.py L820-843 (AU4-IS-077 verified at L834-837), L3005. MATCH right; soft kill left to A13. |
 | XF-56 | CONFIRMED | Facts re-proved: MON L618-630; OP L647, L1775-1776, L2295-2296; core/state_store.py L236 (`timeout=30`), L527-531 (`BEGIN IMMEDIATE`). MATCH right; races left to AU7. |
-| XF-57 | CONFIRMED | Facts re-proved: OP L413-419, L421-430, L432-437, L2299, L2328, L2699 and L4261 (the only uses of `_TERMINAL_ORDER_STATUSES`), L622; OM L95-109; ORC L101-104; core/constants.py L5-10; SEM L55-70 (each imported name occurs again in SEM; counted by grep); orders/shadow_tracker.py L56. MATCH right. |
+| XF-57 | CONFIRMED | Facts re-proved: OP L413-419, L421-430, L432-437, L2299 (`_LEG_TO_EXIT_REASON`), L2328 (`_PROTOCOL_TO_PRODUCT`), L2699 and L4261 (these two are the only uses of `_TERMINAL_ORDER_STATUSES`), L622; OM L95-109; ORC L101-104; core/constants.py L5-10; SEM L55-70 (each imported name occurs again in SEM; counted by grep); orders/shadow_tracker.py L56. MATCH right. |
 | XF-58 | CONFIRMED | Facts re-proved: OM L565-570, L623-625, L640-673; core/closure_source.py L46; `git grep` (D-07 exclusions) of OWN_KILL over non-test *.py: core/closure_source.py L46, L50, L55 and the OM L624 comment only (no caller passes it); OP L2369-2378 (no `closure_source` argument). MATCH right; the OWN_KILL fact correctly put to Claude (open point 7, section G). |
 | XF-59 | CONFIRMED | Facts re-proved: SEM L620-632, L634-656, L667-672; ZA L1774; PM L27. MATCH (the helpers as helpers) right. Note: in `_ltp` the `float(...)` at SEM L644 lies outside the try (L637-640), so a non-numeric `last_price` raises out of the helper rather than returning the fallback, and an infinite one passes the `lp > 0` test; neither is established as a broker answer (latent), and the consequence that matters is in the caller (`_flatten_one`, proposed XF-60). |
 
@@ -561,8 +561,12 @@ Summary counts:
 - Writer's sections 5 to 12 (section F): corrections in 5 (A04, A10, A12, A14 rows), 9, 10, 11, 12 points 6 and 7;
   totals recomputed: ISSUE 35, UNKNOWN 2, MATCH 22 (59 records); 37 / 2 / 22 (61) if XF-60 and XF-61 are accepted.
 - Open points (section G): 12 verdicts: CONFIRMED 7, CORRECTED 5.
+- Records observations (section I): 4 (I-1 to I-4). They are not counted, and nothing in any project file was changed.
+  While writing I-3, this check's own XF-57 row in section A was made more precise: of OP L2299, L2328, L2699 and
+  L4261, only L2699 and L4261 use `_TERMINAL_ORDER_STATUSES`. The verdict is unchanged.
 
-Clone checks at the end (14-Dec-2026 16:20 IST):
+Clone checks at the end (first run 14-Dec-2026 16:20 IST; re-run 14-Dec-2026 16:24 IST after section I, every result
+the same):
 - (i) `git -C /home/user/algocore_system rev-parse HEAD` = 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH.
 - (ii) `git --no-optional-locks -C /home/user/algocore_system status --short` = no output: MATCH.
 - (iii) `git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD` =
@@ -621,4 +625,42 @@ Scope notes for Claude (this check decides nothing):
     path (AU2/AU3), noted only as a pointer.
 
 ## Section I — Records observations (not counted; nothing changed)
-STATUS: IN PROGRESS
+STATUS: DONE (4 observations, I-1 to I-4; not counted in any total; no project file, STUDY, evidence file or register
+changed by this checker)
+
+I-1. P4-S077's last clause and AP-44 misread OP L491-492. The A11 evidence file
+   A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md (algocore_system at 5537631) says at L659-661 that
+   `_FillEntry`'s "exit-leg `order_protocol` and `direction` fields are described as "populated for symmetry but not
+   consulted" (OP L491-492), though `_handle_exit_fill` reads both". AP-44 at L1879-1880 says the same. Both P4 CHECK A
+   notes accept it: L662 says CONFIRMED and L1882 says "read as stated". At the legacy clone (970aabf), OP L484-486
+   name `order_protocol` / `direction` as cached "so entry-fill handling can branch". L487-492 then say that for
+   LIMIT_TRIPLE the ENTRY leg also caches `side`, `sl_price`, `tgt_price`, `intent`, and that "On exit legs these fields
+   are populated for symmetry but not consulted". So "these fields" means those four fields. The handler does not read
+   any of the four. The false part is "populated for symmetry": no exit-leg construction populates them (section A,
+   XF-36).
+   Label: FACT about the texts and about the code.
+   Effect on the draft:
+   - XF-36's basis is CORRECTED (section A).
+   - A-137's disposition is CORRECTED (section B).
+   - Section 2.6's G cell and section 11's "No statement was found ... wrong at the baseline" should name P4-S077's
+     last clause (section B, the G statements line; section F, the section 11 row).
+   Whether the STUDY or its evidence file needs a records note is Claude's to decide (section H, scope note 10).
+I-2. AU4-IS-037 (KS L1600-1603, L1642-1648): the quoted words are at KS L1642-1646. Already recorded as section D,
+   correction 3; repeated here only as a records pointer. No result changes.
+I-3. AU4-IS-042 (OP L432-437) quotes the comment "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." The two sets
+   differ at the baseline:
+   - OP L435-437 holds "COMPLETE", "CANCELLED", "FAILED", "EXPIRED", "REJECTED".
+   - ORC L107-110, under the comment "Terminal order statuses — never overwritten by a cancel/sweep (FIX-186).", holds
+     "COMPLETE", "CANCELLED", "FAILED", "EXPIRED", without "REJECTED".
+   So the comment's "Mirrors" is not literal. Label: HISTORICAL for the comment; FACT for the set contents. The draft
+   cites AU4-IS-042 for XF-12 and XF-29 and does not mention the difference.
+   No result changes:
+   - OP uses its set only at L2699 and L4261 (XF-57, MATCH). Both test the status of stored `orders` rows:
+     L2698 reads them through SS L1731 `get_orders_for_trade` and L4249 through OM L763-769 (`SELECT * FROM orders`).
+     And "REJECTED" is not an allowed stored orders status (core/schema.sql L343-346,
+     the CHECK list; the draft's XF-21 trace). So the result is the same whichever set is used. A Kite REJECTED also
+     reaches OP as "FAILED" (MON L782-783).
+   - ORC's set is A10 / A12 text (reconciliation). It is noted only; no record is proposed.
+I-4. SEM `_flatten_one`'s docstring (L413-418) ends "Best-effort — never raises.". The raise after the mark and the
+   cancels (SEM L436-438; L644 outside the try) contradicts that sentence. It is already the intent side of proposed
+   XF-60 (section C) and of the E-055 correction (section B), and is repeated here only as a pointer.

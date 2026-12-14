@@ -768,7 +768,7 @@ STATUS: IN PROGRESS, continues after SB-03
   confirm."; H-6, STM L636-L644, quoted in SB-37).
 - Actual code path: registration adds the memory entry under the lock (STM L259-L280) and then runs the INSERT
   (L282-L295) outside any `try`; an INSERT failure propagates to OP L2232, which logs CRITICAL
-  "order_placer.smart_tgt_register_failed" (L2233-L2238) and does not re-raise; the trade stays tracked in memory with
+  "order_placer.smart_tgt_register_failed" (L2233-L2239) and does not re-raise; the trade stays tracked in memory with
   no row, so it is trailed now and forgotten at the next restart; a repeat registration of it would raise ValueError
   (L260-L264). Unregistration deletes the memory entry (L314) and then runs the DELETE (L316) outside any `try`; a
   failure propagates to OP L2510-L2515 (ERROR); the row survives and the next `start()` re-tracks a trade that has

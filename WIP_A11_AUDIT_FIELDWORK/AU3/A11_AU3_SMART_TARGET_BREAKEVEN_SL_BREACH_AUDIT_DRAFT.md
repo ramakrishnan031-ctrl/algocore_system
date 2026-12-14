@@ -1543,9 +1543,6 @@ What static evidence at 970aabf cannot decide, and why. None of these is answere
 ## 8. Draft questions about intent for Rama (NOT asked)
 STATUS: IN PROGRESS
 
-## 8. Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
-
 ## 9. Intent sources cited
 STATUS: IN PROGRESS
 

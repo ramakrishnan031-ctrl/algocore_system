@@ -144,7 +144,7 @@ Clone checks at end: recorded below at completion (1.1 end block).
 | Q8 (keys this code reads) | Definition, schema, loader, default, validation, read sites, fallbacks, effectiveness; stale or contradictory sources | structure_exit.* (XF-15, XF-39, XF-43, XF-44, XF-45); capital.sl_limit_offset_pct (XF-47, effective); capital.emergency_exit_buffer_pct (XF-07, not effective here); sr_detector switches and TTL as read on the way (XF-39, XF-17); strategy trailing_sl_enabled (XF-40); stale or contradictory texts XF-20, XF-33 to XF-36 |
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS, continues at 2.2
+STATUS: IN PROGRESS, continues at 2.3
 
 ### 2.1 Points for the AUDIT (slice part A: 44 lines, A-094 to A-137 = P4 AP-01 to AP-44)
 
@@ -200,6 +200,35 @@ source says.
 | A-137 P4 AP-44 | `_FillEntry` says exit-leg protocol and direction are "not consulted"; the handler reads both | CONFIRMED | XF-36 |
 
 Count: 44 lines, 44 dispositions (CONFIRMED 38, of which 8 end in MATCH records; EXTENDED 6; NARROWED 0; CORRECTED 0).
+
+### 2.2 UNKNOWN items allocated to AU4, and the part-level H34 list (STUDY section 17 map)
+
+Slice part D (1 line):
+
+| Item | Static side checked at 970aabf | Result | Separate static record(s) | Record |
+|---|---|---|---|---|
+| D-U-16 A11-U-16 (exit-leg events and fill reports) | MON L762-765, L770-790, L894-908, L989-990, L1006-1007, L1322-1326; OP L1809-1829, L1938-1959; OM L148-171, L726-752; EV L93-107 | UNKNOWN / NOT ESTABLISHED (no new admissible evidence; a HISTORICAL legacy count noted, AU4-IS-087) | XF-19, XF-20, XF-21, XF-22, XF-23 (ISSUE, runtime parts UNKNOWN) | XF-37 |
+
+Part-level H34 list (P4-S135, P4-S185), item by item:
+
+| H34 item | Static side checked | Result | Separate static record(s) | Record |
+|---|---|---|---|---|
+| P4-S135 (A11-U-16; R-16 A10 AL-10, A11 side) | as D-U-16 above | UNKNOWN / NOT ESTABLISHED | XF-19 to XF-23 | XF-37 |
+| P4-S185 (a) production key values; whether the structure exit was built or run | main.py L3427, L3807; SYS L634 (false, FACT about the file) | UNKNOWN / NOT ESTABLISHED | XF-39 (MATCH) | XF-38 |
+| P4-S185 (b) get_positions None or unexpected shape; default protection on a MARKET flatten | SEM L620-632; ZA L1277; ZA L505, L531-534, L647-653 | UNKNOWN / NOT ESTABLISHED | XF-05 (ISSUE), XF-46 (MATCH) | XF-38 |
+| P4-S185 (c) a status event before the flatten row's INSERT | SEM L462-501 | UNKNOWN / NOT ESTABLISHED | XF-08 (ISSUE) | XF-38 |
+| P4-S185 (d) more than one qualifying SL row | SEM L606-611 (R-07 stays UNKNOWN) | UNKNOWN / NOT ESTABLISHED | XF-12 (ISSUE) | XF-38 |
+| P4-S185 (e) broker answer to a modify with price 0.0, and to a flatten after square-off time | ZA L1111-1112; SEM L667-672 | UNKNOWN / NOT ESTABLISHED | XF-13, XF-03 (ISSUE) | XF-38 |
+| P4-S185 (f) substituted quantity or price in an OrderFilled | MON L989-990, L1006-1007; EV L93-107 | UNKNOWN / NOT ESTABLISHED | XF-23 (ISSUE) | XF-37 |
+| P4-S185 (g) an open trade without entry_actual_price | OP L2323 | UNKNOWN / NOT ESTABLISHED | XF-25 (ISSUE) | XF-38 |
+| P4-S185 (h) the cost calculator failing on this path | OP L2354-2360; OM L613 | UNKNOWN / NOT ESTABLISHED | XF-52 (MATCH; the weakness is A04 CG-07's) | XF-38 |
+| P4-S185 (i) exit-leg rows written COMPLETE with 0 and NULL | OM L148-171, L726-752; MON L1322-1326 | UNKNOWN / NOT ESTABLISHED (HISTORICAL count AU4-IS-087 noted) | XF-22 (ISSUE) | XF-37 |
+| P4-S185 (j) a fill after the close; an EOD leg in flight; two flattens live | OP L2379-2385, L4510-4528; SEM L192, L317, L420 | UNKNOWN / NOT ESTABLISHED | XF-30, XF-29, XF-03 (ISSUE) | XF-38 |
+| P4-S185 (k) how often exit legs were partly filled, cancelled, failed, expired or orphaned | MON L86, L762-765, L785-790, L705-757 | UNKNOWN / NOT ESTABLISHED (R-16 stays UNKNOWN) | XF-19, XF-20, XF-21 (ISSUE), XF-55 (MATCH) | XF-37 |
+| P4-S185 (l) after a restart: re-tracking and exit fills during the downtime | OP L773-839 and SS L1057-1077 (FH-37, cited only) | UNKNOWN / NOT ESTABLISHED | XF-31 (ISSUE) | XF-38 |
+| P4-S185 (m) how long broker calls and writes held the timer and poll threads | broker/rate_limiter.py L202-246; SS L232-237 (as the STUDY cites them) | UNKNOWN / NOT ESTABLISHED | XF-56 (MATCH) | XF-38 |
+
+Count: part D 1 line, 1 disposition; H34 list 14 items (P4-S135 and P4-S185 (a) to (m)), 14 outcomes; none upgraded.
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: DONE (records XF-01 to XF-38)

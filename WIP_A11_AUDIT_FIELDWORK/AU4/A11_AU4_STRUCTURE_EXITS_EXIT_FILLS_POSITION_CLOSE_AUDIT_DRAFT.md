@@ -1521,7 +1521,7 @@ path that runs only with a switch setting other than the committed one.
   admissible evidence exists.
 - Evidence and reasoning: lead: P4-S185.
 - Result and classification: UNKNOWN / NOT ESTABLISHED. Separate static records: (a) XF-39; (b) XF-05, XF-46; (c) XF-08;
-  (d) XF-12; (e) XF-13, XF-03; (g) XF-25; (h) XF-52; (j) XF-30, XF-03; (l) XF-31; (m) XF-56.
+  (d) XF-12; (e) XF-13, XF-03; (g) XF-25; (h) XF-52; (j) XF-30, XF-03; (l) XF-31; (m) XF-56; (f), (i), (k) in XF-37. KNOWN DEFECT not considered (no mechanism is under test in this record).
 - Severity or impact: none assigned (runtime unknown).
 - Owner: A11 (its side); A04, A12, P7 for theirs (pointers).
 - Cross-reference: P4-S185; XF-37.

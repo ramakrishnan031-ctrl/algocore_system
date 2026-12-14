@@ -144,7 +144,62 @@ Clone checks at end: recorded below at completion (1.1 end block).
 | Q8 (keys this code reads) | Definition, schema, loader, default, validation, read sites, fallbacks, effectiveness; stale or contradictory sources | structure_exit.* (XF-15, XF-39, XF-43, XF-44, XF-45); capital.sl_limit_offset_pct (XF-47, effective); capital.emergency_exit_buffer_pct (XF-07, not effective here); sr_detector switches and TTL as read on the way (XF-39, XF-17); strategy trailing_sl_enabled (XF-40); stale or contradictory texts XF-20, XF-33 to XF-36 |
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at 2.2
+
+### 2.1 Points for the AUDIT (slice part A: 44 lines, A-094 to A-137 = P4 AP-01 to AP-44)
+
+Disposition words: CONFIRMED (the point holds at 970aabf as the STUDY states it), EXTENDED (it holds and the record adds a
+related fact), NARROWED, CORRECTED. A point that is a fact may end in a MATCH record where the code does what its intent
+source says.
+
+| Item | Subject in brief | Disposition | Record(s) |
+|---|---|---|---|
+| A-094 P4 AP-01 | Manager and zone infrastructure built only when the switches are on; both false as committed | CONFIRMED (main.py L3426-3427, L3549, L3807; SYS L529, L634); MATCH with the intent texts | XF-39 |
+| A-095 P4 AP-02 | A raise after start() leaves the callback registered and the stop skipped; the census line | CONFIRMED, both halves | XF-01, XF-02 |
+| A-096 P4 AP-03 | EXITING mark without from-state predicate or re-read; no kill-switch, session or square-off read | CONFIRMED | XF-03 |
+| A-097 P4 AP-04 | Resting-exit cancel's result not read; CANCELLED written whatever the broker answered | CONFIRMED (KNOWN DEFECT considered, not given) | XF-04 |
+| A-098 P4 AP-05 | None or unexpected positions response read as flat after the mark and cancels | CONFIRMED | XF-05 |
+| A-099 P4 AP-06 | Flatten quantity is the symbol's net MIS quantity, preferred to the trade's | EXTENDED: also abs() drops the broker sign while the side comes from the local direction (P4-S181) | XF-06 |
+| A-100 P4 AP-07 | Flatten buffer is the literal constant, not capital.emergency_exit_buffer_pct | CONFIRMED (equal values at committed files) | XF-07 |
+| A-101 P4 AP-08 | MARKET branch passes no market_protection | CONFIRMED as a fact; MATCH with SEM's text and the adapter's contract; broker answer UNKNOWN | XF-46 |
+| A-102 P4 AP-09 | Flatten order tracked before its row is inserted | CONFIRMED | XF-08 |
+| A-103 P4 AP-10 | Flatten order not in the fill map: its fill closes no trade; the trade stays EXITING | CONFIRMED (Depends on P7-S132) | XF-09 |
+| A-104 P4 AP-11 | Break alert sent whatever the flatten's outcome; a failed send leaves no log line | CONFIRMED | XF-10 |
+| A-105 P4 AP-12 | Trail compares with the stored stop and writes nothing, so a lower zone can lower the stop | EXTENDED: with a static zone the same modify is re-sent on every candle, against the stated test expectation | XF-11 |
+| A-106 P4 AP-13 | Trail reads the oldest qualifying SL row; EXPIRED not excluded; superseded_by not read | CONFIRMED | XF-12 |
+| A-107 P4 AP-14 | Trail limit can be 0.0 and is not checked before the modify | CONFIRMED | XF-13 |
+| A-108 P4 AP-15 | Debounce map never pruned; candles without ts share the key "" | CONFIRMED | XF-14 |
+| A-109 P4 AP-16 | structure_exit.sl_buffer_pct not tied to sr_detector.sl_buffer_pct; the buffers unchecked | CONFIRMED | XF-15 |
+| A-110 P4 AP-17 | Synthetic candles not told apart | EXTENDED: no candle value is checked; a NaN close with a failed quote passes the wrong-side guard (P4-S181 as corrected) | XF-16 |
+| A-111 P4 AP-18 | Open trade without a zone set passed over without a log line | CONFIRMED | XF-17 |
+| A-112 P4 AP-19 | get_trade exception escapes the fill dispatch; no redelivery; no close | CONFIRMED (Depends on P7-S132, SQ3) | XF-18 |
+| A-113 P4 AP-20 | Exit-leg branches of the partially-terminated and status handlers remove the entry and log only | CONFIRMED | XF-19 |
+| A-114 P4 AP-21 | An exit leg that stays PARTIAL meets no timeout, re-placement or alert | EXTENDED: the monitor's own texts disagree on whether exit legs keep the timeout (L1-049's A11 side) | XF-20 |
+| A-115 P4 AP-22 | Kite REJECTED reaches OP as FAILED; EXPIRED not at all | EXTENDED: OP's status handler lists EXPIRED, a status it never receives for an exit leg | XF-21 |
+| A-116 P4 AP-23 | OM writes exit-leg rows with no status predicate; COMPLETE row with qty_filled 0 and avg NULL | CONFIRMED (KNOWN DEFECT contested; a HISTORICAL legacy count added) | XF-22 |
+| A-117 P4 AP-24 | OrderFilled does not mark a substituted quantity or price | CONFIRMED | XF-23 |
+| A-118 P4 AP-25 | Costing call carries no direction | CONFIRMED (KNOWN DEFECT considered, not given) | XF-24 |
+| A-119 P4 AP-26 | Costing failure stored as charges 0.0 with a log line only | CONFIRMED as a fact; MATCH on the A11 side with the stated fail-open policy (A04 CG-07 holds the weakness) | XF-52 |
+| A-120 P4 AP-27 | Entry price NULL or 0 becomes 0.0 and skips the ceiling | CONFIRMED | XF-25 |
+| A-121 P4 AP-28 | One WARNING for a lost CAS, a missing trade and the ceiling | CONFIRMED | XF-26 |
+| A-122 P4 AP-29 | An exit fill smaller than the trade's quantity closes the whole trade | CONFIRMED | XF-27 |
+| A-123 P4 AP-30 | A protocol outside the map is costed and released as MIS/INTRADAY with a WARNING | CONFIRMED as a fact; MATCH with the site's stated posture | XF-53 |
+| A-124 P4 AP-31 | Only TGT_HIT and SL_HIT closes send an alert | CONFIRMED as a fact; MATCH with the comment ("EOD exits are intentionally excluded") | XF-51 |
+| A-125 P4 AP-32 | Trail-count copy through OM's private `_store`, outside a transaction, DEBUG-only failure | CONFIRMED | XF-28 |
+| A-126 P4 AP-33 | `_resolve_adapter` reaches the adapter through private attributes | CONFIRMED as a fact; MATCH at the committed wiring; whether A11's site should carry its own ISSUE is put to Claude (section 12) | XF-54 |
+| A-127 P4 AP-34 | OCO terminal set lacks EXPIRED; EOD legs never cancelled; refused or raised cancel WARNING only | CONFIRMED | XF-29 |
+| A-128 P4 AP-35 | A fill after the close recorded nowhere; an EOD leg in flight not cancelled | CONFIRMED | XF-30 |
+| A-129 P4 AP-36 | Orphaned exit leg: soft kill and CRITICAL alert; map entry and row left | CONFIRMED as a fact; MATCH with the monitor's and callback's stated handling | XF-55 |
+| A-130 P4 AP-37 | After a restart a flatten row still OPEN is rehydrated and closes as EOD_SQUAREOFF; a CANCELLED-while-live row is not rehydrated | CONFIRMED (FH-37 cited only) | XF-31 |
+| A-131 P4 AP-38 | No route that leaves a trade open after its exit leg filled alerts the operator | CONFIRMED (Depends on P7-S132 for the get_trade route) | XF-32 |
+| A-132 P4 AP-39 | OCO cancels and exit-fill writes run on the poll thread inside the dispatch | CONFIRMED as a fact; MATCH with the stated threading | XF-56 |
+| A-133 P4 AP-40 | SEM L460-461 says the flatten's fill "flows through to close the trade" | CONFIRMED (the comment is contradicted by the code) | XF-09 |
+| A-134 P4 AP-41 | SEM's "mirror" references stale | EXTENDED: the mirrored KS cancel's terminal guard is not copied, and two status-set constants are unused | XF-33 |
+| A-135 P4 AP-42 | OM L562 "order_placer.py:2249" stale; the mapping is OP L2379 | CONFIRMED (OP L2249 lies in `_format_exit_alert`'s signature) | XF-34 |
+| A-136 P4 AP-43 | Schema comment on EXITING names only the kill switch | CONFIRMED | XF-35 |
+| A-137 P4 AP-44 | `_FillEntry` says exit-leg protocol and direction are "not consulted"; the handler reads both | CONFIRMED | XF-36 |
+
+Count: 44 lines, 44 dispositions (CONFIRMED 38, of which 8 end in MATCH records; EXTENDED 6; NARROWED 0; CORRECTED 0).
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: DONE (records XF-01 to XF-38)

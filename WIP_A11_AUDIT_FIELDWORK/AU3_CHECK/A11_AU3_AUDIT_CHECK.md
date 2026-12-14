@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:28 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:30 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -439,7 +439,7 @@ C totals: 3 proposed records (SB-44 ISSUE; SB-45 ISSUE; SB-46 MATCH with a recor
 7 missed items listed, none needing a further record.
 
 ## Section D — Intent-source re-search (level 2)
-STATUS: IN PROGRESS (D.1 to D.3 written 16:02 IST; continues with any source found during sections A and C)
+STATUS: DONE (14-Dec-2026 16:30 IST); D.1 to D.3 written 16:02 IST, D.4 at 14-Dec-2026 16:30 IST; 19 sources added
 
 Every git grep below ran in the legacy clone at 970aabf with the four D-07 exclusions
 (':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml'
@@ -504,6 +504,15 @@ counts quoted in them are HISTORICAL accounts only and are not used as facts.
 - No cited source was found misquoted (each quoted line of section 9 that a record relies on was opened; the
   spot-check covered AU3-IS-001 to -005, -009, -013, -018, -019, -022 to -029, -032 to -035, -046, -047).
 
+### D.4 Sources found during sections A and C
+| ID | Source (file:lines) | Quoted words | Records affected |
+|---|---|---|---|
+| AU3C-IS-019 | data/live_feed.py L178-L179, L575, L603-L604 (970aabf; legacy comments, HISTORICAL) | "effect-telemetry (frozen A2.3): ANY call is the dormancy tripwire" / "(only latent caller: order_placer exit-retry — IA-P1-06)."; "Discard hollow ticks; log DEBUG."; "FIX-029: bare except with CRITICAL log + traceback" / "DO NOT re-raise: consumer thread must be immortal" | proposed SB-44 (the filter's stated scope), SB-45 (the consumer thread's rule), SB-46 (the tripwire names the exit-retry caller as the only one) |
+
+The Master System Investigation Index (index L66, L183, L224-L228, L311) was read for owners (open point 9; SB-15); it
+is an ownership source, not an intent source, and is not numbered here. No other source was found during sections A
+and C. D totals: 19 sources added (AU3C-IS-001 to AU3C-IS-019); corrections to cited sources as in D.3.
+
 ## Section E — Inherited and added-side items check
 STATUS: DONE (14-Dec-2026 16:26 IST); 33 inherited items and 3 added sides
 
@@ -557,7 +566,124 @@ E totals: 36 items; 36 CONFIRMED; 0 CORRECTED. No inherited record is changed, r
 or by this check.
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 16:30 IST); sections 5 to 12 of the draft
+
+### F.1 Draft section 5 (handoffs), one verdict per row
+"If accepted" lists what a row would gain from the proposed records of section C; it is not a correction of the row.
+
+| Row | Verdict | Note |
+|---|---|---|
+| A01 | CONFIRMED | main.py L2979, L2992-L2994, L3436-L3443 as cited. If accepted: SB-45 (the dispatcher's wiring, L2964-L2969), SB-46 (no boot subscription). |
+| A02 | CORRECTED | Add SB-40's SBM buffer key `capital.emergency_exit_buffer_pct` (SYS L206; CL L351, L374-L379; not passed to SBM), as corrected in section A; add the registry file `config/expected_managers.yaml`, which the index's path rule gives to A02 (index L66, "`config/` (all YAML and CSV, except `config/cron_registry.yaml`)"), cross-reference only (open point 9). |
+| A03 | CONFIRMED | SB-14, SB-15, SB-23, SB-26, SB-28, SB-33 as listed; L1-025 marked as an added side. |
+| A04 | CONFIRMED | OA-20 appears as A04's part in CS-04's owner text (EV-HO L786); the rest as listed. |
+| A05 | CONFIRMED | If accepted: SB-44 (the hollow-tick filter, data/live_feed.py L580, passes NaN and infinity), SB-45 (the consumer thread and its queue), SB-46 (the subscription). |
+| A07 | CONFIRMED | |
+| A09 | CONFIRMED | |
+| A10 | CONFIRMED | If accepted: SB-44 (the fill price as STM's entry, interface), SB-46 (the registration site subscribes nothing, interface). |
+| A12 | CORRECTED | Add scripts/eod_cleanup.py step 3 (SB-15), which the index gives to A12 (Appendix A, index L311); see the A19 row. |
+| A13 | CONFIRMED | If accepted: SB-45 (the queue-full soft kill as a consequence, interface). |
+| A14 | CONFIRMED | If accepted: SB-45 (the send's duration under SBM's lock). |
+| A15 | CORRECTED | The consumer `core/effect_telemetry.py` is A15's (index L183); the registry file is A02's by path (index L66). Write "the expected-managers registry's consumer core/effect_telemetry.py (A15) and the registry file config/expected_managers.yaml (A02, by the index's path rule)". Open point 9. |
+| A19 | CORRECTED | Remove: scripts/eod_cleanup.py is A12's, not A19's (index L311; A19 is testing, L224-L228). The row then has no content; delete it or keep it for the tests only if a record cites them as A19's. |
+| AU7 | CONFIRMED | If accepted: SB-44 (precision and invalid values), SB-45 (a lock held on a shared thread). |
+
+### F.2 Draft section 6 (totals), recomputed
+6.1 CORRECTED. Recomputed after section A (draft records only):
+
+| Result | Count | Records |
+|---|---|---|
+| ISSUE | 17 | SB-01, SB-04, SB-05, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-15, SB-16, SB-17, SB-21, SB-22, SB-23, SB-25, SB-26 |
+| ISSUE with a MATCH part (or parts) | 12 | SB-03, SB-06, SB-07, SB-14, SB-18, SB-19, SB-20, SB-24, SB-27, SB-28, SB-29, SB-30 |
+| of which a MATCH part is "MATCH with a recorded conflict" | 3 | SB-03 (BEM absent: the 24-Jul closure, the registry reason and PATHS.md L408 replace BEM's usage text), SB-19 (the per-strategy values: CL L1675-L1679 "Per-strategy overrides are intentionally NOT supported here" replaces the schema's "from strategy.…" comments), SB-27 (FIX-181 replaces "MARKET") |
+| UNKNOWN / NOT ESTABLISHED | 3 | SB-31, SB-32, SB-33 |
+| MATCH | 11 | SB-02 (MATCH with a recorded conflict, whole record), SB-34 to SB-43 |
+| Total | 43 | ISSUE 29 + UNKNOWN 3 + MATCH 11 |
+
+Moves: SB-02 ISSUE → MATCH; SB-04 "ISSUE with a MATCH part" → ISSUE (its absence part becomes an ISSUE part: the
+registry reason for SBM is a finding, IA-P4-01b, not a decision); SB-19 ISSUE → "ISSUE with a MATCH part". With the
+proposed records accepted: ISSUE 31 (+ SB-44, SB-45), MATCH 12 (+ SB-46), total 46. "UNKNOWN parts inside ISSUE
+records": CONFIRMED; if accepted add SB-44 (input shape) and SB-45 (durations).
+
+6.2 CORRECTED. Recomputed:
+- KNOWN DEFECT given: none (CONFIRMED; the checker gives none either).
+- Considered and not given: 24 of the draft's records (the writer's 25 less SB-02, now MATCH: not applicable); with the
+  proposed records, 26 (SB-44, SB-45; SB-46 only under its alternative reading).
+- (d) contested: 5 (SB-05, SB-10, SB-15, SB-24, SB-27); SB-02 leaves (MATCH) and SB-07 moves to "holds" (module_32 ST4
+  and ST7 "since registration" and G6 agree with the actual reset; section A).
+- (d) holds but (c) fails: 7 (SB-04 token-map part, SB-07, SB-12, SB-16, SB-22, SB-26, SB-28); SB-04's token-map part
+  moves from "(d) fails" (section A: OQ-P4-2 and IA-P4-01b record the gap as a finding, so no source intends it).
+- (d) fails: 2 (SB-03, SB-25).
+- SB-12: (c) "fails" for the recovered-row case and "not established" for the 0.0 quote (section A).
+- Not considered: CONFIRMED as listed (SB-01, SB-04 docstring part, SB-18, SB-19, SB-20, SB-21; SB-31 to SB-33).
+- Severity: CONFIRMED. "Latent" (27 records) does not include SB-02, so SB-02's change leaves the list right; "not
+  minor", "none at the committed wiring", "none (no behaviour)" and "not assessed" each with their basis; "minor" not
+  used. No severity correction.
+
+6.3 CONFIRMED for the counts (122 of 122 dispositioned; H34 and the three added sides outside the count). The
+dispositions of 13 lines are corrected in section B (B.7); the count is unaffected.
+
+### F.3 Draft section 7 (could not establish)
+| Item | Verdict | Note |
+|---|---|---|
+| 1 | CONFIRMED | ZA L1131-L1137 request only; SB-31. |
+| 2 | CONFIRMED | SB-32. |
+| 3 | CORRECTED | Add: whether any open position's token is subscribed in production (the candle-driven paths need it; SB-33 as narrowed, proposed SB-46). |
+| 4 | CORRECTED | Add: NaN or infinite prices in ticks or fill prices (not only tick sizes in the instrument cache), which STM's trail does not guard (SB-33 as corrected; proposed SB-44). |
+| 5 | CONFIRMED | If accepted, SBM's pass durations (SB-45) join it. |
+| 6 | CONFIRMED | No runtime statement in either direction found in the draft. |
+
+### F.4 Draft section 8 (draft Rama questions)
+| Q | Verdict | Note |
+|---|---|---|
+| Q1 (SB-01) | CONFIRMED | Plain language; no record depends on it. |
+| Q2 (SB-02) | CORRECTED | With SB-02 MATCH with a recorded conflict, Q2 becomes a confirmation question: "A record of 24 July 2026 says the exits work, including the trailing stop and the breakeven manager, was closed and agreed by Rama, and a record of 25 July says the live price feed was left off on purpose. Is that still the intended state at this baseline?" |
+| Q3 (SB-03, SB-04, SB-32) | CORRECTED | Split: for the breakeven manager the same confirmation as Q2 (it is named in the 24-Jul closure and its registry reason is "exits thread CLOSED"); for the backup breach monitor the question stays open (its only record is a finding, IA-P4-01b, and its wire-or-delete question OQ-P4-2 is recorded open, 01-Aug). |
+| Q4 (SB-06, SB-05) | CONFIRMED | |
+| Q5 (SB-19) | CORRECTED | Narrow to the per-strategy on/off switch (`smart_tgt_enabled`): the per-strategy values are named and set aside by CL L1675-L1679 (SB-19's MATCH part). |
+
+### F.5 Draft section 9 (intent sources AU3-IS-001 to AU3-IS-048)
+CONFIRMED: no misquote found (D.3 lists the spot-check: AU3-IS-001 to -005, -009, -013, -018, -019, -022 to -029,
+-032 to -035, -046, -047; also -027 SBM L13 and L14-L15, -023, -037 re-read for section C). Stale line references
+inside quoted legacy text (AU3-IS-032 "order_placer.py:949" and EM L188 ":588") and the reading of the registry
+reasons are in D.3. Sources missed: AU3C-IS-001 to AU3C-IS-019 (D.2, D.4).
+
+### F.6 Draft section 10 (P7-S129, P7-S130, P7-S132)
+CONFIRMED: none. Checked independently against the STUDY's section 19.1 wording (open point 7, section G). The
+proposed records SB-44 to SB-46 also depend on none.
+
+### F.7 Draft section 11 (records observations)
+| Item | Verdict | Note |
+|---|---|---|
+| 1 | CONFIRMED | No EV-P3 statement found wrong by the checker either; 16 statements are cited by no record (B.6), which is not an error in them. |
+| 2 | CONFIRMED | EV-P3 L1352-L1368 read: the corrected text and the superseded "Draft wording" are as the draft describes. |
+| 3 | CONFIRMED | main.py L2973 constructor, `enabled=True` (L2979), `async_modify=True` (L2982). |
+| 4 | CONFIRMED | |
+| 5 | CONFIRMED | EM L186, L188 drift; the same holds for the reason text's "order_placer.py:949" (D.3). |
+| 6 | CONFIRMED | |
+| 7 | CONFIRMED | |
+| 8 | CONFIRMED | |
+
+### F.8 Draft section 12 (scope notes and open points)
+| Point | Verdict | Note |
+|---|---|---|
+| 1 | CORRECTED | The evidence supports the MATCH-with-a-recorded-conflict reading (section A SB-02; open point 1, section G). The "telemetry expectation only" premise is contradicted by the contract (AU3C-IS-010 L204-L206). |
+| 2 | CORRECTED | The same reading for STM and BEM (both named by the 24-Jul closure; both registry reasons "exits thread CLOSED"); SBM's absence is an ISSUE part (finding only). The draft's request to apply one reading to all three classes does not fit the evidence, which differs for SBM (open point 2). |
+| 3 | CORRECTED | Narrowed: recovered rows would reach SB-12, SB-13 and SB-15, but SB-05, SB-07, SB-10 and SB-16 also need candles, which no committed path supplies (SB-33 as corrected; proposed SB-46). Condition (c) still fails everywhere (open point 3). |
+| 4 | CONFIRMED | Open point 8. |
+| 5 | CONFIRMED | SBM L270-L283; no AU3 record depends on P7-S132 (open point 7). |
+| 6 | CONFIRMED | |
+| 7 | CONFIRMED | If accepted, SB-44 and SB-45 join the AU7 list. |
+| 8 | CORRECTED | Open point 9: the registry's consumer is A15's; the registry file is A02's by path. |
+| 9 | CONFIRMED | STUDY L988-L996 hold P7-S121 to P7-S125 as allocation notes (19.3); nothing in AU3 contradicts them. |
+| 10 | CONFIRMED | Section E rows 34 to 36. |
+| 11 | CONFIRMED | |
+| 12 to 14 | CONFIRMED as the writer's own statements | The checker may not open AU3/PROGRESS_LOG.md or AU3/START_LOG.md; nothing in the draft contradicts the notes. |
+
+F totals: section 5, 14 rows (10 CONFIRMED, 4 CORRECTED: A02, A12, A15, A19); section 6, 3 items (6.1 and 6.2
+CORRECTED, 6.3 CONFIRMED); section 7, 6 items (4 CONFIRMED, 2 CORRECTED); section 8, 5 questions (2 CONFIRMED, 3
+CORRECTED); sections 9, 10 CONFIRMED; section 11, 8 items CONFIRMED; section 12, 14 points (10 CONFIRMED, 4 CORRECTED:
+1, 2, 3, 8).
 
 ## Section G — Open points of the checker brief
 STATUS: IN PROGRESS

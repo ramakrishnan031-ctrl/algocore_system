@@ -38,3 +38,5 @@
 14-Dec-2026 16:26 IST AU3 checker section E done; 36 items (33 inherited, 3 added sides) CONFIRMED
 14-Dec-2026 16:26 IST AU3 checker backup 'AU3 checker section E done' SAVED AND VERIFIED at 01d836c2
 14-Dec-2026 16:28 IST AU3 checker section A amended: SB-15 CONFIRMED -> CORRECTED (Owner: eod_cleanup.py is A12's per index Appendix A L311, not A19's); A totals now 27 CONFIRMED / 16 CORRECTED
+14-Dec-2026 16:30 IST AU3 checker section F done; draft sections 5-12 item by item, totals recomputed (ISSUE 29, UNKNOWN 3, MATCH 11)
+14-Dec-2026 16:30 IST AU3 checker section D done; D.4 adds AU3C-IS-019 (19 sources added)

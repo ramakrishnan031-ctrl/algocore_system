@@ -110,7 +110,172 @@ Severity words are used only with their basis stated; "minor" is not used.
   SB-25 (BEM retry literals), SB-29 (SBM's interval and buffer); literals with no key are listed in SB-40.
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:12 IST). Every line of AU3_ALLOCATION.txt appears once below: section A (29) in 2.1,
+section D (2) and the part-level H34 list in 2.2, section B (33) and the three added sides in 2.3, section E (43) in
+2.4, section F (2) in 2.5, section G (13) in 2.6; sections C and H have no line.
+
+### 2.1 Points for the AUDIT (STUDY section 18.4; slice section A, 29 lines)
+
+| Item | Subject in brief | Disposition (with words) | Record(s) |
+|---|---|---|---|
+| A-065 P3-AP01 | `smart_tgt.enabled` gates nothing | CONFIRMED: STM is built with the literal True (main.py L2979); OP's registration gate does not read the key (OP L2204-L2208); the only code reader is OP's ORDER PLACED text (OP L1746-L1750, L861) | SB-01 |
+| A-066 P3-AP02 | STM receives no trade on the committed wiring | CONFIRMED and EXTENDED: besides the LIMIT_TRIPLE default (OP L572, L617, L961; main.py L3061-L3087 passes no protocol), the restart routes cannot add a trade either (fill-map rehydration skips ENTRY legs, OP L818-L820; `start()` recovers only rows that `register_trade` writes) | SB-02 |
+| A-067 P3-AP03 | adverse move produces an advancing stop beyond entry (BC-01) | CONFIRMED (BC-01 applied as STUDY 5.2 and P3-S033 state it) | SB-05 |
+| A-068 P3-AP04 | stop within one step of the best price, beyond the close, no close or LTP comparison | CONFIRMED and EXTENDED: the code's own start-up check (STM L868-L873) and a later comment elsewhere (orders/structure_exit_manager.py L545) treat a stop on the wrong side of the price as a condition to test, which the trail path does not do | SB-06 |
+| A-069 P3-AP05 | reconnect recompute reads up to 390 candles | CONFIRMED and EXTENDED: the recompute runs at the feed's first reconnect attempt (data/live_feed.py L378, L410-L414), and an empty history leaves `best_price` None, so the pre-disconnect best price is dropped (STM L799-L808) | SB-07 |
+| A-070 P3-AP06 | concurrent modifies of one trade; last-handled success wins | CONFIRMED and EXTENDED: the success path sets `current_sl` without re-testing the ratchet (STM L622-L623); `_enabled` is read without the lock against ST9 (STM L29) | SB-08 |
+| A-071 P3-AP07 | terminal classification by eight substrings | CONFIRMED; the unregistration is logged at INFO only (STM L673-L677) | SB-09 |
+| A-072 P3-AP08 | two rate-limiter tokens per trail, wait failures handled differently | CONFIRMED | SB-10 |
+| A-073 P3-AP09 | trail sent with variety "regular" against the CO entry id | CONFIRMED as a static ISSUE; the broker's answer stays UNKNOWN (A11-U-12) | SB-11, SB-31 |
+| A-074 P3-AP10 | start-up LTP check changes nothing; 0.0 read as a price | CONFIRMED | SB-12 |
+| A-075 P3-AP11 | two rounding docstrings disagree | CONFIRMED (code and test follow L731-L732) | SB-18 |
+| A-076 P3-AP12 | memory before unwrapped store calls; swallowed persist failure | CONFIRMED and EXTENDED: after `stop()` clears `_tracked`, an exit fill's `unregister_trade` returns False without the DELETE (STM L311-L313; main.py L1752-L1776), so the row survives (P3-M01 window) | SB-14, SB-13 |
+| A-077 P3-AP13 | `smart_tgt_state` UPDATE and DELETE with no predicate or row count; eod_cleanup step 3 | CONFIRMED | SB-15 |
+| A-078 P3-AP14 | CRITICAL threshold has no callback and STM no notifier | CONFIRMED and EXTENDED: the no-CO-row failure counts without the threshold test (STM L549-L558); the logger sends no alerts (core/logger.py L33) | SB-16 |
+| A-079 P3-AP15 | OP comment "smart_tgt tolerates 0 (LTP lookup fallback)" | CONFIRMED | SB-17 |
+| A-080 P3-AP16 | BEM: no instrument filter | CONFIRMED | SB-22 |
+| A-081 P3-AP17 | BEM: SL lookup statuses, 'REJECTED', no ORDER BY | CONFIRMED | SB-23 |
+| A-082 P3-AP18 | BEM: breakeven stop is entry exactly; thresholds unordered and unvalidated | CONFIRMED and EXTENDED: BEM never reads the SL order's current trigger before moving it (BEM L254-L294), and nearest-tick rounding (BEM L280) can place the breakeven stop up to half a tick on the losing side of an off-tick entry | SB-24 |
+| A-083 P3-AP19 | BEM: retries sleep; no terminal class; stale comments | CONFIRMED | SB-25 |
+| A-084 P3-AP20 | BEM: registration gate cannot open | CONFIRMED, with the second independent condition: no code constructs BEM, so OP's reference is None (OP L577, L622; main.py L3061-L3087) | SB-03 |
+| A-085 P3-AP21 | BEM: no persistence and no restore | CONFIRMED as MATCH: BEM's own design text states it (BEM L17, L27) | SB-34 |
+| A-086 P3-AP22 | SBM: breach test uses `sl_initial` | NARROWED: SBM's docstring itself names "the initial SL price" (SBM L5-L6), so the comparison matches its intent source; the consequence for advanced stops is recorded in the MATCH row and in SB-30 | SB-35 |
+| A-087 P3-AP23 | SBM: docstring conditions not in the SQL; status list; CO trades exposed | CONFIRMED | SB-26 |
+| A-088 P3-AP24 | SBM: alert before placement at ERROR; LIMIT against "MARKET"; MARKET fallback unreachable | CONFIRMED, NARROWED in one part: the LIMIT order matches the later FIX-181 comment and test, which name and replace "MARKET" (MATCH with a recorded conflict); the alert timing, severity and wording remain an ISSUE | SB-27 |
+| A-089 P3-AP25 | SBM: exit fields before any fill, no status change; 'MARKET' and 'MIS' literals | CONFIRMED | SB-28 |
+| A-090 P3-AP26 | SBM: de-duplication set permanent, lost on restart | CONFIRMED and EXTENDED: a failed placement keeps the id in the set, so the trade is never tried again in that process (SBM L171, L237-L242) | SB-29 |
+| A-091 P3-AP27 | SBM: no coordination; no token map | CONFIRMED (token map: SB-04; coordination, with STM's and BEM's sides: SB-30) | SB-04, SB-30 |
+| A-092 P3-AP28 | per-strategy `smart_tgt_*` fields unread against the `smart_tgt_state` comments | CONFIRMED | SB-19 |
+| A-093 P3-AP29 | unused names (STM `import math`, `_MAX_CONSECUTIVE_FAILURES`; OP `new_trade_id`) | CONFIRMED (no behaviour; OP4's wording is not wrong, as corrected P3-S113 reads it) | SB-21 |
+
+### 2.2 UNKNOWN items allocated to AU3 and the part-level H34 list
+
+| Item | Static side checked | Result kept | Separate static record(s) |
+|---|---|---|---|
+| D-U-12 A11-U-12 (broker behaviour on the smart-target trail) | the call: STM L594-L600 sends the CO ENTRY row's `order_id` (SS L2226-L2234), the rounded trigger and the symbol; ZA L1130-L1137 sends variety "regular"; the reason texts are read by STM L699-L725; the trigger can lie beyond the last close (SB-05, SB-06); two modifies can be in flight (SB-08) | UNKNOWN / NOT ESTABLISHED (SB-31): no admissible broker evidence exists in the repositories | SB-11 (ISSUE), SB-05, SB-06, SB-08, SB-09 |
+| D-U-13 A11-U-13 (BEM and SBM at run time) | no non-test constructor, importer or registration of either class (searches of 1.1); the calls each would make (BEM L289-L294; SBM L221-L229) | UNKNOWN / NOT ESTABLISHED (SB-32) | SB-03, SB-04, SB-22 to SB-29 (static ISSUEs) |
+| H34 P3-S112 (C9 broker side of the trail) | as A11-U-12 | UNKNOWN / NOT ESTABLISHED (SB-31) | SB-11 |
+| H34 P3-S115 (production `smart_tgt_state` rows and configuration values) | committed values only: SYS L641-L646; strategy files (1.3); no committed database | UNKNOWN / NOT ESTABLISHED (SB-33) | SB-13, SB-40 |
+| H34 P3-S116 (broker behaviour of the trail) | as A11-U-12 | UNKNOWN / NOT ESTABLISHED (SB-31) | SB-11, SB-09, SB-08 |
+| H34 P3-S117 (BEM and SBM at run time) | as A11-U-13 | UNKNOWN / NOT ESTABLISHED (SB-32) | SB-22 to SB-29 |
+| H34 P3-S118 (data shapes: NaN or infinite tick, 0.0 quotes, several CO ENTRY or SL rows) | guards STM L739-L740, BEM L108-L110, SBM L76-L78; ZA L1730 (quote, A04's); SS L2226-L2234, BEM L406-L412 (`LIMIT 1`, no ORDER BY) | UNKNOWN / NOT ESTABLISHED (SB-33) | SB-12, SB-18, SB-23 |
+
+### 2.3 Inherited items and records (slice section B, 33 lines), then the added sides (3)
+
+Original fields are quoted unchanged from EV-HO (ellipses are EV-HO's own); nothing in them is changed by AU3.
+
+| Slice line and item | Original topic and ID; owner; classification; status and treatment (quoted) | A11's side (AU3) | Record(s) |
+|---|---|---|---|
+| B-004 L1-004 | A01 C36a "A configuration switch (smart_tgt.enabled) is overridden in code and used by nothing."; Owner "A01 (L2979 against MAIN8); A10 (the placer never checks the switch) and A11 (the manager)."; "ISSUE; FACT"; "AGREED", "Group H (AGREED, 06-Nov-2026, with its exceptions)" | STM's own gates (`_enabled`, the duplicate test, the token filter, the arming test, the CO-row lookup) select no trade by protocol or by the key; on the committed wiring the deciding gate is OP's CO_PLUS_TGT test, which no entry reaches | SB-01, SB-02 |
+| B-005 L1-005 | A01 C37 "A failing optional feature can leave half its wiring in place."; Owner "A01 wiring; A18, A08, A06, A05 and A11 for the internals."; "ISSUE; FACT, INTERPRETATION"; "AGREED", "Group B (AGREED, 06-Nov-2026)" | the reconnect chain: a failure inside `on_reconnect` part-way leaves earlier trades recomputed and later ones untouched, propagates out of the feed's handler before its gap check, and is not retried for that disconnect | SB-07 |
+| B-009 L1-009 | A01 M-44 "Consumer map (AUDIT flow 14)"; Owner "A01; A11, A10"; "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)"; "n/a (MATCH)", "n/a (MATCH)" | STM constructed and wired as main.py states; SBM and BEM are consumers of nothing (no importer, constructor or `set_token_map` caller) | SB-42, SB-04 |
+| B-010 L1-010 | A02 T-14 "Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)"; Owner "A02 (fields and files); A06, A07, A10, A11 (consumers)."; "ISSUE; FACT; OPEN QUESTION"; "AGREED", "Batch T3 group G3 (AGREED, 09-Nov-2026)" | `smart_tgt_enabled`, `smart_tgt_trail_trigger_pct` and `_step_pct` have no reader; `trailing_sl_*` are read only behind OP's unreachable BEM gate (AU6 records its own side) | SB-19, SB-03, SB-24 |
+| B-015 L1-015 | A02 K-28 "`smart_tgt.enabled`: the required master switch reaches no acting consumer"; Owner "A02 (key); A01 (L2979); A10 (placer); A11 (manager)."; "ISSUE; FACT"; "AGREED", "Batch T5 group G1 (AGREED, 09-Nov-2026)" | no A11 module reads the key; `disable()` has no caller | SB-01 |
+| B-026 L1-026 | A03 Q-12 "Memory changes before unwrapped store calls (smart target), a memory-only removal (gate), and an unused delete"; Owner "A11 (smart target), A07 (gate); A03 (the methods)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A03 treatment group TG2 (AGREED, 11-Nov-2026)" | register: memory then unwrapped INSERT; unregister: memory then unwrapped DELETE; trail: memory then swallowed UPDATE failure; the shutdown window keeps the row | SB-14, SB-13 |
+| B-030 L1-030 | A03 R-34 "Kill-switch flatten writes and dormant classes"; Owner "A13; A11"; "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)"; "n/a (MATCH)", "n/a (MATCH)" | BEM's one SELECT; SBM's SELECT and its UPDATE plus INSERT in one transaction; neither class constructed | SB-41 |
+| B-031 L1-031 | A03 U-06 "`eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not terminal"; Owner "A12 (the rule); A11 (smart-target manager); A03 (the DELETE)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A03 treatment group TG5 (AGREED, 11-Nov-2026)" | after the delete a running STM trails from memory and its UPDATE and DELETE match nothing; after a restart the trade is not recovered | SB-15, SB-13 |
+| B-035 L1-035 | A04 OA-22 "Varieties: `modify_order` always sends "regular" while the design trails a cover order's stop through it; `cancel_order` defaults to "regular" for callers that pass no v…"; Owner "A04 (the methods); A10 (CO activation), A11 (the trail)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A04 treatment group TG14 (AGREED, 13-Nov-2026)" | STM passes no variety; the adapter sends "regular" against the CO entry id; STM's use of `.success` and `.reason`; broker answer UNKNOWN | SB-11, SB-31 |
+| B-040 L1-040 | A04 RD-12 "`get_quote`: an absent price becomes 0.0 while absent optional fields become `None`, and some callers read the 0.0 as a price; a requested symbol missing from the answer…"; Owner "A04 (part RD, the convention); A11 (smart-target manager), A12 (G5b) and A07 (screener) for the callers' handling (boundary; part CS maps the callers)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A04 treatment group TG15 (AGREED, 13-Nov-2026)" | `_startup_ltp_check` reads 0.0 as a price (LONG CRITICAL, SHORT "OK") and writes nothing (AU5 records the CNC GTT monitor) | SB-12 |
+| B-044 L1-044 | A04 CS-04 "Two callers decide an order's state from substrings of the cancel or modify `reason` text, with lists that differ"; Owner "A12 (the reconciler's markers) and A11 (the smart-target manager's keywords); boundary issue; A04 for the untyped `reason` (OA-20)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A04 treatment group TG17 (AGREED, 13-Nov-2026)" | eight case-insensitive substrings mark a refusal terminal and unregister; BEM classifies nothing | SB-09, SB-25 |
+| B-047 L1-047 | A04 RL-04 "The target manager takes its own `order` token before the adapter's `modify_order` takes another: two tokens for one broker request, and the two wait failures are counte…"; Owner "A11 (the manager's own `acquire`); A04 (the bucket's accounting, RL1)."; "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED", "A04 treatment group TG19 (AGREED, 13-Nov-2026)" | STM's own wait failure: WARNING, skip, no count; the adapter's wait failure: an exception counted as a modify failure | SB-10 |
+| B-053 L1-053 | A04 CG-11 "The slippage module says it "Does not handle live mode", yet its three private rounding helpers are Live order-path code, imported under their underscore names by the sm…"; Owner "A04 (the slippage module); A11 (the smart-target manager's import)."; "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED", "A04 treatment group TG27 (AGREED, 13-Nov-2026)" | STM imports `_round_down_to_tick` (LONG) and `_round_up_to_tick` (any other direction) for the trail trigger only | SB-18 |
+| B-058 L1-058 | A05 CA-01 "Live candle volume: the store sums each tick's `volume` argument (FIX-135), against LF11's "not tracked" and comments that still say "always 0"; in LTP mode every real c…"; Owner "A05 (the store and the dispatcher's value); A01 (the dispatcher in `main.py`); A11 (the volume-dependent trail, switched off); A18 (PB-01's choice)."; "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED", "A05 treatment group TG4 (AGREED, 17-Nov-2026)" | the volume branch reads `candle.volume` and does nothing; the switch is false at the committed value | SB-20 |
+| B-059 L1-059 | A05 CA-05 "Synthetic flat candles are made as FIX-020 intends, but they continue without limit and with no session check, stay in the 500-candle history until they can push out eve…"; Owner "A05 (the store); A11 (the consumers' treatment of synthetic candles); A01 (the process's daily run length)."; "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED", "A05 treatment group TG6 (AGREED, 17-Nov-2026)" | neither the trail nor the recompute reads `is_synthetic`; the recompute's candles can be synthetic or older than the registration (AU4 records the structure exit) | SB-07 |
+| B-060 L1-060 | A05 CA-11 "Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 and G6 intend; the gap minutes become synthetic candles and nothing is backfilled, against G…"; Owner "A05 (the store); A11 (the smart target's recompute); A01 (the reconnect lambda)."; "ISSUE; FACT; INTERPRETATION; HISTORICAL"; "AGREED", "A05 treatment group TG6 (AGREED, 17-Nov-2026)" | the recompute takes the extreme of up to 390 closed candles of the token, whatever their origin | SB-07 |
+| B-062 L1-062 | A05 IN-03 "Other values `load` lets through without notice: negative tokens, any `exchange` text, unrecognised `is_fno` text read as False, `nan` and `inf` ticks, and repeated symb…"; Owner "A05 (the load); A04 and A11 (their guard forms); part IR (what the writer can produce)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A05 treatment group TG11 (AGREED, 17-Nov-2026)" | STM's guard `tick_size <= 0` lets NaN and infinity through; BEM's and SBM's `tick and tick > 0` rejects NaN and lets +inf through | SB-18 |
+| B-068 L1-068 | A05 XC-06 "Three consumers are documented as fed by the live feed or its candles, but nothing constructs them: the shadow engine's and the breach monitor's docstrings say "on_tick…"; Owner "A09 (the shadow engine); A11 (the breach monitor and the breakeven manager); A01 (the dispatcher's wiring); A15 (the registry); A05 (the feed and the candle store as their producers, interface only)."; "ISSUE; FACT; HISTORICAL"; "AGREED", "A05 treatment group TG8 (AGREED, 17-Nov-2026)" | SBM's "Wired into the tick dispatcher in main.py" and BEM's usage text; neither class constructed or registered; the registry's `expected-absent` | SB-04, SB-03 |
+| B-083 L1-083 | A09 PD-02 "`DEFAULT_TICK`'s comment confines the constant to the case where "a caller has no cache wired (recovery paths, tests)", while live exit paths whose caller holds an adapt…"; Owner "A09 (the constant and its comment); A10 and A12 (the calls that pass no tick or the constant; handoff); A04 (the snap; OA-36, CG-12)."; "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION. ISSUE part: the comment confines the constant to the case where "a caller has no c…"; "OPEN QUESTION", "A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)" | STM's own literal 0.05 (not DEFAULT_TICK) in four cases; BEM and SBM fall back to DEFAULT_TICK | SB-18 |
+| B-087 L1-087 | A09 PD-28 "Helper calls inside classes that no non-test code constructs (A09-AP-18)"; Owner "MATCH (A09 side): no A09-side difference arises from these calls; whether the classes were meant to run, and their reachability, are A11's (handoff). Owner A11 (the classes); A09 (the helpers). A09-AP-18; PD-04; PD-05"; "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)"; "n/a (MATCH)", "n/a (MATCH)" | reachability: neither class constructed or reached by a dynamic route; whether they were meant to run: SB-03, SB-04 | SB-41, SB-03, SB-04 |
+| B-094 L1-094 | A10 AL-06 "The two post-fill registrations: the breakeven registration's guard reads a `strategy_obj` that `_FillEntry` cannot hold, so it can never be true even with a manager wir…"; Owner "A10 (the guard, the registration conditions, `_FillEntry`); A11 (the managers' behaviour); A01 (the wiring, C36a unchanged); A02 (the key and the strategy fields, K-28 and T-14 unchanged); A05 (token 0, IN-02 unchanged)."; "ISSUE, with a MATCH part. FACT; HISTORICAL; INTERPRETATION. ISSUE parts: (i) the breakeven guard's `strategy_obj` condition can never hold, so FIX-13…"; "OPEN QUESTION", "A10 batch 8, item 4, T3: treatment OPEN (Open Issues Register A10-39); its finalised Phase 2 consideration carried forw…" | the managers' behaviour on registration: BEM skips a target within 0.001, ignores a repeat, stores unchecked values; STM raises on a repeat, stores unchecked values (token 0 included) and inserts the row; neither checks the protocol | SB-03, SB-02, SB-17, SB-24 |
+| B-116 R-07 | A03 R-14 "[record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED \| UNKNOWN / NOT ESTABLISHED (no treatment)"; "UNKNOWN: `LIMIT 1` and single-row reads of a trade's ENTRY or SL order without ORDER BY"; Owner text "A10 (multiplicity); A13, A11." | STM's CO-row read, BEM's SL-row read and SBM's product subquery each take `LIMIT 1` with no ORDER BY; stays UNKNOWN / NOT ESTABLISHED (multiplicity is A10's; AU4 records its side) | SB-33, SB-23, SB-26 |
+| B-122 R-13 | A05 CA-14 "[record L1038; AFR L992] ISSUE; FACT; HISTORICAL \| AGREED"; "Documents and comments about the candle store that do not describe the code: LF11 to LF14, the "always 0" comments, the module's "Single source of tr…"; Owner text "A05; A15 (the registry's references); A02 and A11 (their comments)." | STM's "always 0 (LF11)" comments (STM L109, L384-L385) against the summed volume | SB-20 |
+| B-124 R-15 | A09 PD-04 "[record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETATION. ISS \| OPEN QUESTION"; "`calc_sl_limit_price`'s "Always > 0 for a positive trigger" fails for a SELL trigger below about 0.0503 at the default offset and tick; its "Raises"…"; Owner text "A09 (the helpers); A02 (the loader's caps), A10, A11 and A12 (the callers), interface." | BEM's call of the helper (BEM L281-L283) is its only A11 caller in AU3's files; dormant; the helper is not re-audited (AU1 and AU4 record their sides) | SB-25 |
+| B-133 R-24 | A02 K-67 "[table L2334; not in AFR] MATCH (AUDIT table; not in AFR)"; "`smart_tgt` (L641; 5)"; Owner text "A10, A11" | the five keys, their readers and values | SB-40, SB-01 |
+| B-139 R-30 | A03 Q-32 "[table L2259; not in AFR] MATCH (AUDIT table; not in AFR)"; "Smart-target trail persistence and restart"; Owner text "A11; A03" | the persist order after a trail matches H-6; restore and its windows | SB-37, SB-13, SB-14 |
+| B-149 R-40 | A04 CS-28 "[table L3194; not in AFR] MATCH (AUDIT table; not in AFR)"; "Broker calls in the two A11 modules that no non-test code constructs (`orders/breakeven_manager.py`, `orders/sl_breach_monitor.py`)"; Owner text "A11" | BEM's `modify_order` and SBM's `place_order`; both dormant | SB-41 |
+| B-151 R-42 | A04 CG-27 "[table L4967; not in AFR] MATCH (AUDIT table; not in AFR)"; "The tick helpers' behaviour on the Live paths (FIX-014, FIX-181)"; Owner text "A04 (A11 for the smart-target guard)" | STM's guard and directional rounding | SB-18 |
+| B-152 R-43 | A05 CA-25 "[table L1092; not in AFR] MATCH (AUDIT table; not in AFR)"; "The read API"; Owner text "A05; A11 (the caller)" | STM's close-callback registration and its history read (AU4 records its side) | SB-38, SB-07 |
+| B-153 R-44 | A07 XS-19 "[table L4305; not in AFR] MATCH (AUDIT table; not in AFR)"; "`order_protocol` and A07 (A04 OA-22's A07 side)"; Owner text "MATCH (A07's side): A07 neither reads nor checks the field, and no source says it should; the placer's use is A04's and A10's (OA-22 not counted again). Owner A07 (the absence); A04, A10, A11 (OA-22's owners). INH A04 O…" | STM is reached only through OP's CO_PLUS_TGT gate, which no entry reaches; the trail's variety | SB-02, SB-11 |
+| B-161 R-52 | A10 AX-04 "[table L2095; not in AFR] MATCH (AUDIT table; not in AFR)"; "`smart_tgt.trigger_pct` and `step_pct` read without a fallback (OP L2230-L2231; the A10-AP-04 remainder)"; Owner text "MATCH (the consumer side of the two keys). The `smart_tgt.enabled` half of A10-AP-04 is held by part AL (A10-AP-34; A02 K-28: AL-06 (ii)) and AS-11 (iii); the liquidity and drift half by AE-12. Categories examined: inte…" | STM stores the two values unchecked and arms and steps the trail with them (AU1 records its side) | SB-40, SB-36 |
+| B-162 R-53 | A10 AX-07 "[table L2098; not in AFR] MATCH (AUDIT table; not in AFR)"; "The placer's `breakeven_manager` (A05 XC-06's A10 side)"; Owner text "MATCH (A10 side of XC-06): the placer's reference stays `None`, as the later "expected-absent" texts and the manager's own comment state; the guard's second unreachable condition (`strategy_obj`, which `_FillEntry` cann…" | BEM never constructed; its registration path unreachable (AU1 records its side) | SB-03 |
+| B-167 M2 A05 HA-03 | "(whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18)")"; the D-42 (2) pointer form | pointer only, no extra fieldwork: STM reads only the candle store's own closed candles (live and synthetic) through its close callback and its history read; no broker historical candles; BEM would read the callback's candle only (AU4 records its side) | SB-38, SB-07, SB-22 |
+| added side: L1-025 (primary AU5) | A03 Q-09 "Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's "ACTIVE"…"; Owner "A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status)."; "ISSUE; FACT; INTERPRETATION"; "AGREED", "A03 treatment group TG5 (AGREED, 11-Nov-2026)" | STM's UPDATE and DELETE match on trade_id only (no from-state predicate, no row count); SBM's trades UPDATE has a status predicate and no row count. Disposition in AU5 | SB-15, SB-28 |
+| added side: L1-091 (primary AU1) | A10 AS-01 "Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_TGT) is validated but read by no placement code; every entry takes the OrderPlacer's unwired d…"; Owner "A10 (the selection, OP L961, and the absent reader); A02 (the field's definition, A02 T-14 unchanged); A07 (the field in the strategy files, A07 XS-19 unchanged); A04 (the CO variety at the adapter, OA-22 unchanged); A11 (the sma…"; "ISSUE. FACT (the wiring and the absent reader); HISTORICAL (the sources); INTERPRETATION (no effect of the strategy field). Basis: the sources confli…"; "OPEN QUESTION", "A10 batch 4, item 1, T3: treatment OPEN (Open Issues Register A10-17); its finalised Phase 2 consideration carried forw…" | what STM would do with a CO trade (registration, trail, modify, reconnect, guards); on the committed wiring no trade arrives. Disposition in AU1 | SB-02 (and SB-05 to SB-17 for the would-be behaviour) |
+| added side: R-09 (primary AU2) | A04 OA-16 "[record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION \| AGREED"; "The protection band is opt-in at the chokepoint: only the MIS auto-square-off sends one, and every other MARKET request leaves the adapter without it…"; Owner text "A04 (the chokepoint's default); A10, A11, A12, A13 (each caller's order type and fallback)." | SBM's emergency order passes no `market_protection` (SBM L221-L229; ZA L505) and is a marketable LIMIT; its MARKET fallback is unreachable; STM and BEM send modifies only. Disposition in AU2 | SB-27 |
+
+### 2.4 Function coverage (slice section E, 43 lines)
+
+| E-ID | Function | Outcome (record IDs) |
+|---|---|---|
+| E-001 | STM `__init__` (L86-151) | SB-01 (literal enabled), SB-38 (callback registered at construction), SB-08 (two-worker executor), SB-16 (threshold, no callback), SB-20 (volume comment) |
+| E-002 | STM `set_instrument_cache` (L153-155) | SB-39 (MATCH) |
+| E-003 | STM `start` (L161-204) | SB-13 (recovery), SB-12 (start-up check) |
+| E-004 | STM `stop` (L206-226) | SB-13 (shutdown window), SB-08 (drain and shutdown) |
+| E-005 | STM `disable` (L228-231) | SB-39 (MATCH), SB-08 (`_enabled` unlocked reads; no caller) |
+| E-006 | STM `register_trade` (L237-300) | SB-14, SB-02, SB-17 |
+| E-007 | STM `unregister_trade` (L302-318) | SB-14, SB-13 |
+| E-008 | STM `tracked_trade_ids` (L320-323) | SB-39 (MATCH) |
+| E-009 | STM `size` (L325-328) | SB-39 (MATCH) |
+| E-010 | STM `on_reconnect` (L334-352) | SB-07 |
+| E-011 | STM `_on_candle_close` (L358-373) | SB-38 (MATCH), SB-17 (token 0) |
+| E-012 | STM `_process_candle` (L379-423) | SB-36 (MATCH), SB-20, SB-07 (synthetic candles) |
+| E-013 | STM `_submit_modify` (L425-458) | SB-08 |
+| E-014 | STM `_drain_modify` (L460-478) | SB-08 |
+| E-015 | STM `_flush_inflight` (L480-492) | SB-08 |
+| E-016 | STM `_compute_target_sl` (L494-530) | SB-05, SB-06, SB-36 (MATCH) |
+| E-017 | STM `_modify_co_sl` (L536-697) | SB-11, SB-10, SB-09, SB-14, SB-16, SB-08, SB-37 (MATCH) |
+| E-018 | STM `_is_terminal_order_error` (L699-725) | SB-09 |
+| E-019 | STM `_round_sl_to_tick` (L727-765) | SB-18 |
+| E-020 | STM `_maybe_fire_critical` (L767-783) | SB-16 |
+| E-021 | STM `_recompute_on_reconnect` (L789-828) | SB-07, SB-08 |
+| E-022 | STM `_startup_ltp_check` (L834-896) | SB-12 |
+| E-023 | BEM `__init__` (L72-98) | SB-25, SB-34 (MATCH) |
+| E-024 | BEM `set_instrument_cache` (L100-102) | SB-43 (MATCH) |
+| E-025 | BEM `_tick_for` (L104-112) | SB-43 (MATCH), SB-18 (NaN and infinity) |
+| E-026 | BEM `register_trade` (L116-157) | SB-43 (MATCH), SB-24, SB-03 |
+| E-027 | BEM `unregister_trade` (L159-166) | SB-43 (MATCH) |
+| E-028 | BEM `on_candle_close` (L168-180) | SB-22 |
+| E-029 | BEM `tracked_ids` (L182-184) | SB-43 (MATCH) |
+| E-030 | BEM `_process_trade` (L188-242) | SB-22, SB-24 |
+| E-031 | BEM `_compute_partial_lock_sl` (L244-252) | SB-43 (MATCH), SB-24 |
+| E-032 | BEM `_advance_sl` (L254-385) | SB-25, SB-24, SB-41 (MATCH) |
+| E-033 | BEM `_get_sl_broker_order_id` (L387-419) | SB-23 |
+| E-034 | SBM `__init__` (L42-67) | SB-04, SB-29 |
+| E-035 | SBM `set_token_map` (L69-70) | SB-04, SB-43 (MATCH) |
+| E-036 | SBM `_tick_for` (L72-80) | SB-43 (MATCH), SB-18 |
+| E-037 | SBM `on_tick` (L82-100) | SB-43 (MATCH), SB-04 |
+| E-038 | SBM `_check_breaches` (L102-131) | SB-35 (MATCH), SB-29 |
+| E-039 | SBM `_get_exposed_trades` (L133-159) | SB-26 |
+| E-040 | SBM `_fire_emergency_exit` (L161-248) | SB-27, SB-29, SB-41 (MATCH) |
+| E-041 | SBM `_update_trade_exit` (L250-288) | SB-28 |
+| E-042 | SBM `fired_count` (L291-292) | SB-43 (MATCH) |
+| E-043 | SBM `reset_fired` (L294-295) | SB-43 (MATCH), SB-29 |
+
+### 2.5 FH coverage (slice section F, 2 lines)
+
+| FH row and branch | Outcome |
+|---|---|
+| FH-05, P3 side, branch 1: the BreakevenManager registration in OP `_handle_entry_fill` (OP L2173-L2199) | audited at A11's side: unreachable on two independent conditions (no manager is ever passed, OP L577, L622, main.py L3061-L3087; `strategy_obj` is not a `_FillEntry` slot, OP L498-L503); the call's arguments and BEM's handling of them recorded | SB-03, SB-24 |
+| FH-05, P3 side, branch 2: the SmartTgtManager registration in OP `_handle_entry_fill` (OP L2201-L2240) | audited at A11's side: unreachable on the committed wiring (every entry LIMIT_TRIPLE); the arguments (system trigger and step, token 0 on a cache miss, `sl_initial` from the trade row) and the CRITICAL-log handler of a failed registration recorded | SB-02, SB-17, SB-14, SB-40 |
+| FH-38, P3 side (CO L123-L133, the SL that `STM._modify_co_sl` modifies) | cited only (D-49, D-52 D1); citing record SB-11 (its A10 facts are not re-audited) |
+
+### 2.6 STUDY coverage (slice section G, 13 lines)
+
+| STUDY subsection or statement range | Records |
+|---|---|
+| G STUDY 5.1 Construction, wiring and reachability | SB-01, SB-02, SB-03, SB-04, SB-38, SB-42 |
+| G STUDY 5.2 SmartTgtManager | SB-05 to SB-21, SB-36 to SB-40 |
+| G STUDY 5.3 BreakevenManager (dormant) | SB-03, SB-22 to SB-25, SB-34, SB-41, SB-43 |
+| G STUDY 5.4 SlBreachMonitor (dormant) | SB-04, SB-26 to SB-30, SB-35, SB-41, SB-43 |
+| G STUDY 5.5 Guards against pending, rejected, cancelled, partial or executing protection (D15, D16) | SB-09, SB-12, SB-13, SB-23, SB-25, SB-26 |
+| G STUDY 5.6 Tracking and restore (A3, P3 side) | SB-13, SB-14, SB-15, SB-29, SB-34 |
+| G STUDY 5.7 Configuration keys read (H29) | SB-01, SB-19, SB-24, SB-40 |
+| G STUDY 5.8 Threads, locks, callbacks, restart, errors and precision (H30 to H32; C11) | SB-07, SB-08, SB-10, SB-13, SB-18, SB-25 |
+| G STUDY 5.9 Cited-only row FH-38 | SB-11 (cited only, D-49, D-52 D1) |
+| G STUDY 5.10 Inherited items, M1 records and the M2 pointer (P3 side) | section 2.3 |
+| G STUDY 5.11 UNKNOWNs and points for the AUDIT | sections 2.1 and 2.2; SB-31, SB-32, SB-33 |
+| G STUDY 5.12 Boundary pointers and scope questions | section 5 (handoffs); P7-S121 to P7-S125 carried unchanged as allocation notes (STUDY 19.3); section 12 |
+| G P3-S001..P3-S118 + P3-M01..P3-M05 (123 statements) | all 123 read in full (EV-P3 L1-L1794). Statements without a source or wrong at the baseline: none found wrong; one reading note (P3-S113 against SB-21) and the observations listed in section 11 |
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: IN PROGRESS

@@ -433,7 +433,7 @@ path that runs only with a switch setting other than the committed one.
 - Intended behaviour and source: "The live static SL leg row" (AU4-IS-023); the status sets are said to "mirror the
   existing call sites verbatim" (AU4-IS-012, SEM L72-74); the schema's replacement chain: "when a trail SL update
   creates a new SL order at the broker, the old SL row stays (status=CANCELLED) but its superseded_by points to the new
-  SL's order_id" (core/schema.sql L308-310, AU4-IS-036 group); OP's terminal set includes EXPIRED (OP L432-437,
+  SL's order_id" (AU4-IS-085, core/schema.sql L308-310); OP's terminal set includes EXPIRED (OP L432-437,
   AU4-IS-042), as does SEM's own resting-exit query (SEM L76, L372).
 - Actual code path: SEM._get_sl_leg L602-618 (`... AND leg = 'SL' AND status NOT IN ('CANCELLED','COMPLETE',
   'REJECTED','FAILED') ORDER BY placed_at LIMIT 1`); orders status CHECK (core/schema.sql L343-346: EXPIRED allowed,
@@ -453,6 +453,90 @@ path that runs only with a switch setting other than the committed one.
 - Owner: A11 (the read); A03 (the schema chain and multiplicity, A03 R-14 UNKNOWN kept); A10 (multiplicity at
   placement, pointer).
 - Cross-reference: P4 AP-13; R-07 (A03 R-14, added side, disposition in AU3); XF-11; P4-S185 (d) in XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-13 — The trail's limit can come out 0.0 and is not checked before the modify (ISSUE, latent; runtime part UNKNOWN)
+- Area and flow: STUDY 6.3 and 6.11 (C11); the trail's limit price and the modify (A09's helper and A04's modify: call,
+  arguments and contract).
+- Issue category (and categories examined): logic and calculation (ticks, rounding); failure handling (categories
+  examined: intended against actual, logic and calculation, failure handling, consistency across components).
+- Intended behaviour and source: the helper's docstring: "Positive limit price snapped to a valid `tick_size`
+  multiple. Always > 0 for a positive trigger, satisfying the adapter's 'price > 0 for SL' check" (PM L188-190,
+  AU4-IS-086); the trail's own guards are described as "root-cause, NOT broker-rejection reliance" (SEM L22).
+- Actual code path: SEM L564-571 (`new_limit = calc_sl_limit_price(exit_side, new_sl, self._sl_limit_offset_pct,
+  tick_size=tick)` outside the try; then `modify_order(order_id, price=new_limit, trigger_price=new_sl, symbol=symbol)`);
+  PM L208-213 (SELL: trigger × (1 − offset) rounded down); ZA.modify_order L1109-1114 (a price not > 0 is not snapped)
+  and L1131-1137 (sent as given).
+- Actual behaviour and effective value: FACT: for a SELL stop at about one tick (below about 0.0503 at offset 0.005
+  and tick 0.05) the rounded-down limit is 0.0; SEM does not check it and sends price 0.0 with the trigger. The offset
+  is capital.sl_limit_offset_pct, passed by main.py (L3829-3830; committed 0.005, SYS L204; loader check ">= 0 and <
+  0.10", CL L357-363), so the helper's offset ValueError cannot arise from the committed loader. A ValueError from the
+  helper (trigger <= 0) is outside the try and ends in on_1m_close's catch-all ERROR log (SEM L179-185); the guards make
+  new_sl > 0 for a LONG (L540). The broker's answer to price 0.0: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S064, P4-S065. The helper's "Always > 0" fails at the smallest triggers (A09's
+  record); A11's side is the absence of any check before the modify.
+- Result and classification: ISSUE (weakness of calculation guarding, A11 side), runtime part UNKNOWN / NOT
+  ESTABLISHED. KNOWN DEFECT not considered for the A11 side: (a) fails (no check exists); the helper's own condition is
+  A09's (A09 PD-04 kept).
+- Severity or impact: latent (switch setting and a stop at about one tick).
+- Owner: A11 (the call and the absent check); A09 (the helper, A09 PD-04 kept); A04 (modify's snap and wire, A04 OA-12
+  kept).
+- Cross-reference: P4 AP-14; R-15 (A09 PD-04, added side, disposition in AU3); L1-033 (A04 OA-12, A11 side in XF-45);
+  P4-S185 (e) in XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-14 — The trail's debounce map is never pruned, and candles without a ts share the key "" (ISSUE, minor for the map's growth, latent for the "" key)
+- Area and flow: STUDY 6.3 and 6.11 (H30, H31); the per-candle debounce.
+- Issue category (and categories examined): weakness; flow and state (categories examined: intended against actual,
+  flow and state, weakness).
+- Intended behaviour and source: "Debounce: at most ONE SL move per (trade, candle) — Action A only" (AU4-IS-002, SEM
+  L25); "the per-candle debounce map is in-memory and naturally re-derives on boot" (AU4-IS-009, SEM L40-42).
+- Actual code path: SEM L138 (map created), L520-522 (read under the RLock), L579-581 (written only after a
+  successful modify); `_candle_ts` L658-665 ("" when the candle has no ts). The three lines are the only occurrences
+  of the map's name in SEM (search).
+- Actual behaviour and effective value: FACT: no entry is ever removed; one entry per trailed trade accumulates for
+  the process's life. FACT: a candle without ts gives the key ""; after one successful move on such a candle every
+  later ts-less candle is debounced for that trade. FACT: the committed candle store always sets ts on real and
+  synthetic candles (CS L325, L343). The map is in memory and empty after a restart, as AU4-IS-009 says (MATCH part).
+- Evidence and reasoning: lead: P4-S055, P4-S056. SEM L138, L520-522, L579-581, L658-665; CS L325, L343.
+- Result and classification: ISSUE, with a MATCH part (in-memory, re-derived on boot, as stated). KNOWN DEFECT not
+  considered: (a) fails (no pruning mechanism; no ts-less candle source at the baseline).
+- Severity or impact: minor for the map's growth (basis: one string entry per trailed trade, read only by the same
+  trade's debounce compare; it changes no protective order, exit, close, stored status or capital figure, and the
+  structure exit is not built at the committed values); latent for the "" key (needs a candle source without ts, not
+  the committed candle store, and the switch setting).
+- Owner: A11.
+- Cross-reference: P4 AP-15; XF-45.
+- Depends on: none.
+- Rama: no.
+
+##### XF-15 — structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct, and neither sl_buffer_pct nor break_buffer_pct is range- or sign-checked (ISSUE, latent)
+- Area and flow: STUDY 6.1 and 6.10 (H29; Q8 for the structure_exit keys); the constructor's reads and the loader.
+- Issue category (and categories examined): consistency across components; weakness (input validation) (categories
+  examined: intended against actual, logic (units, signs), consistency across components, weakness).
+- Intended behaviour and source: "sl_buffer_pct: 0.2 # SL-to-structure buffer (LONG below support.band_low / SHORT above
+  resistance.band_high) — match Phase A" (AU4-IS-029, SYS L635) and the loader's "(match Phase A)" (CL L1589);
+  "break_buffer_pct: 0.0 # extra margin beyond the band for a confirmed break (0 = any close past)" (AU4-IS-030, SYS
+  L636); the Phase A key "sr_detector.sl_buffer_pct: 0.2 # structure SL beyond the broken level by this %" (SYS L540).
+- Actual code path: CL StructureExitConfig L1587-1607 (validators only for min_zone_confidence, L1595-1600, and
+  break_strong_close_frac in [0, 1], L1602-1607); SEM L127-134 (`float(getattr(...))`, no checks); SEM L526-528 (stop
+  from sl_buffer_pct / 100), L287-292 (break from break_buffer_pct / 100); CL L1211 (sr_detector.sl_buffer_pct, a
+  separate field); main.py L3610 (A08's retest takes `_sr_cfg.sl_buffer_pct`).
+- Actual behaviour and effective value: FACT: the two sl_buffer_pct keys are separate fields, both 0.2 in the
+  committed file (SYS L540, L635; FACT about the file); nothing ties them. FACT: a negative sl_buffer_pct would put a
+  LONG's stop above band_low (and a SHORT's below band_high), and a negative break_buffer_pct would confirm a break with
+  the close inside the band (XF-16); both pass the loader and SEM. Units: both are percentages (divided by 100),
+  matching the comments. Production values: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S013, P4-S058, P4-S168, P4-S181. The comments state a direction ("below", "above",
+  "beyond the band") that no check enforces, and a tie ("match Phase A") that no code makes.
+- Result and classification: ISSUE (consistency across components; input-validation weakness against the stated
+  direction). KNOWN DEFECT not considered: (a) fails (no tie and no check exist).
+- Severity or impact: latent (needs a key value other than the committed ones and the switch setting).
+- Owner: A02 (the keys and loader, A02 K-22 kept); A08 (the Phase A key and the sr_detector block's checks, A08 VO-11 and
+  XW-01 kept); A11 (SEM's reads, SEM L127-134).
+- Cross-reference: P4 AP-16; L1-014 (A02 K-22); L1-076 (A08 VO-11); L1-078 (A08 XW-01); R-23 (A02 K-66); XF-16.
 - Depends on: none.
 - Rama: no.
 

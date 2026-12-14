@@ -795,13 +795,100 @@ path that runs only with a switch setting other than the committed one.
 - Evidence and reasoning: lead: P4-S098, P4-S099. OP L2346-2366; broker/cost_calculator.py L272-290.
 - Result and classification: ISSUE (logic and calculation for SHORT trades; FACT, INTERPRETATION). KNOWN DEFECT
   considered: (a) holds (the round-trip costing); (b) holds (for every SHORT the BUY leg is priced at the entry);
-  (c) holds (SHORT LIMIT_TRIPLE trades are handled by this path under the documented set-up); (d) fails (AU4-IS-070
-  states the BUY-entry/SELL-exit formula the outcome follows); not given.
-- Severity or impact: not minor: it changes stored capital figures (charges, net P&L) for SHORT trades at the
-  committed values.
+  (c) holds (the handler handles SHORT, OP L2365-2366; no committed key that disables SHORT entries was found by a
+  search of SYS for "short"); (d) fails (AU4-IS-070 states the BUY-entry/SELL-exit formula the outcome follows); not
+  given.
+- Severity or impact: not minor: it changes stored capital figures (charges, net P&L) for any SHORT trade this path
+  closes; how many SHORT trades were closed in production is UNKNOWN / NOT ESTABLISHED.
 - Owner: A04 (the round-trip contract, A04 CG-05 kept); A11 (the call on the exit path, FH-30); A12 (other callers,
   pointer).
 - Cross-reference: P4 AP-25; L2-05 (A04 CG-05, D-49); R-41 (A04 CG-23, added side, disposition in AU5).
+- Depends on: none.
+- Rama: no.
+
+##### XF-25 — An entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling (ISSUE, latent; KNOWN DEFECT considered, not given; runtime part UNKNOWN)
+- Area and flow: STUDY 6.5 and 6.11 (C11); the entry price consumed by the exit-fill handler and the close's sanity
+  ceiling (FH-30, FH-33).
+- Issue category (and categories examined): logic and calculation; failure handling (invalid values) (categories
+  examined: intended against actual, logic and calculation, failure handling, weakness).
+- Intended behaviour and source: close_trade's ceiling: "sanity-bound gross_pnl. A bug in _handle_exit_fill (or upstream
+  cost computation) producing gross_pnl ~= 1e9 would corrupt fund_manager.daily_realized_pnl ... Raise rather than write
+  poisoned PnL into the trades table" (AU4-IS-061, OM L579-587). No source states that a missing entry price is to be
+  read as 0.0.
+- Actual code path: OP L2323 (`entry_price = float(trade_row.get("entry_actual_price") or 0.0)`), L2346-2353 (costing
+  at entry 0.0), L2363-2366 (gross), L2449-2458 (release_used with entry_price 0.0); OM L588-593 (ceiling only when
+  `entry_actual_price is not None and entry_qty_filled > 0`, then only when `entry_value > 0`).
+- Actual behaviour and effective value: FACT: with entry_actual_price NULL or 0 a LONG's gross P&L becomes exit_price ×
+  qty and a SHORT's −(exit_price × qty); the buy side is costed at 0.0; the ceiling is skipped (NULL at L590, 0.0 at
+  L593), so the whole exit value is written as gross P&L and passed on; the release arithmetic is A09's. Whether an
+  open trade can lack entry_actual_price: UNKNOWN / NOT ESTABLISHED (A10's entry side).
+- Evidence and reasoning: lead: P4-S101. OP L2323; OM L588-613. The ceiling exists to stop exactly a phantom P&L of this
+  size, and the 0.0 fallback routes around it.
+- Result and classification: ISSUE (intended against actual against AU4-IS-061), runtime part UNKNOWN / NOT
+  ESTABLISHED. KNOWN DEFECT considered: (a) holds (the ceiling); (b) holds (a NULL or 0 entry always skips it); (c) not
+  established (whether such a trade can reach this path is A10's and not established); (d) holds (no source states a
+  0.0 entry as intended); not given.
+- Severity or impact: latent (needs an open trade without an entry price, not established). Not minor: it would change
+  stored capital figures and the daily realized P&L.
+- Owner: A11 (the 0.0 fallback on the exit path and the use of the ceiling); A04 (the calculator's contract for a zero
+  price, A04 CG-02 kept); A09 (release arithmetic, cited only under D-49); A10 (entry price at fill, pointer).
+- Cross-reference: P4 AP-27; L2-04 (A04 CG-02, D-49); L1-089 (A09 FL-09, added side, disposition in AU5); P4-S185 (g) in
+  XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-26 — One WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the ceiling; the last two leave the trade open (ISSUE)
+- Area and flow: STUDY 6.5 and 6.11 (H32); the close's ValueError branch in the exit-fill handler.
+- Issue category (and categories examined): failure handling; intended against actual (categories examined: intended
+  against actual, flow and state, failure handling, weakness).
+- Intended behaviour and source: the handler: "close_trade raising ValueError("already CLOSED") means a double-fire (e.g.
+  OCO SL+TGT race): log WARNING, skip release_used + publish" (AU4-IS-046, OP L2288-2289) and "Double-close (e.g. OCO
+  race): DB already CLOSED, capital already released" (AU4-IS-049, OP L2380); close_trade's "Raises: ValueError:
+  exit_reason not in taxonomy; trade_id not found; or trade is already CLOSED (double-close guard)" (AU4-IS-059, OM
+  L540-542); the ceiling's "Raise rather than write poisoned PnL" (AU4-IS-061).
+- Actual code path: OP L2379-2385 (every ValueError → WARNING "order_placer.exit_fill_already_closed" with the error
+  text, then return); OM L550-552 (trade not found), L590-611 (ceiling: CRITICAL "close_trade.gross_pnl_implausible",
+  then ValueError), L675-694 (compare-and-swap lost: WARNING "close_trade.cas_no_op", then ValueError); the return comes
+  before the alert, the OCO cancel, release_used, PositionClosed and the unregistrations (OP L2394-2526).
+- Actual behaviour and effective value: FACT: the three causes end the same way. For a lost compare-and-swap the trade
+  is already terminal and the skip is the intended double-close guard (MATCH part). For the ceiling and for a trade not
+  found by close_trade's own read, the trade stays OPEN, PARTIAL or EXITING although its exit leg filled; nothing is
+  released, the sibling is not cancelled, and the placer's line says "already_closed". The mapping comment at OM L562
+  points to "order_placer.py:2249", which is OP L2379 at the baseline (XF-34).
+- Evidence and reasoning: lead: P4-S106, P4-S107, P4-S179. OP L2379-2392; OM L550-552, L590-611, L675-694.
+- Result and classification: ISSUE, with a MATCH part (the double-close skip MATCHES AU4-IS-046/049; folding the
+  ceiling and the missing trade into the same "already closed" path contradicts AU4-IS-049's "DB already CLOSED,
+  capital already released" for those causes and leaves a filled exit unhandled). KNOWN DEFECT considered: (a) holds
+  (the ValueError branch); (b) holds (a ceiling ValueError always takes it); (c) not established (whether a ceiling
+  breach or a vanished trade can arise at runtime is not established); not given.
+- Severity or impact: not minor: it bears on the close, a capital release, a protective sibling and operator awareness.
+- Owner: A11 (the handler's branch); A10 (close_trade's raises, OM, entry side of the file).
+- Cross-reference: P4 AP-28; XF-25; XF-32; XF-34; XF-50.
+- Depends on: none.
+- Rama: no.
+
+##### XF-27 — An exit fill smaller than the trade's quantity closes the whole trade, with one WARNING as the only trace (ISSUE; runtime part UNKNOWN)
+- Area and flow: STUDY 6.8 (G27); partial versus full exit and the close (FH-33).
+- Issue category (and categories examined): flow and state; logic (categories examined: intended against actual, logic,
+  flow and state, failure handling).
+- Intended behaviour and source: close_trade: "exit_qty: shares closed (for ledger consistency; schema stores qty_filled
+  from entry, not from exit)" (AU4-IS-059, OM L530-531) and its WARNING "close_trade: partial exit (exit_qty=%d,
+  entry_qty=%d)" (OM L574-577). No source states what should become of the remainder.
+- Actual code path: OM L573-577 (WARNING when exit_qty differs from qty_filled), L640-673 (status CLOSED for the whole
+  trade, P&L as computed by the caller on exit_qty); OP L2341, L2363-2366, L2433-2458 (OCO cancel and release on
+  exit_qty).
+- Actual behaviour and effective value: FACT: the trade is CLOSED with P&L for exit_qty only; the OCO cancel then removes
+  its other resting leg; any remainder held at the broker has no open trade row in this code. Whether legs were sized
+  below the trade's quantity is P1's and P2's (placement); runtime: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S108, P4-S138. OM L573-577, L640-673; OP L2433-2458.
+- Result and classification: ISSUE (flow-and-state weakness the code demonstrates: a partial close is recorded as a
+  full close, leaving a remainder untracked and unprotected), runtime part UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT not
+  considered: (a) fails (no mechanism for a partial close).
+- Severity or impact: not minor where it occurs: it bears on a close, a protective order and a capital figure; whether
+  it can occur depends on leg sizing (not established here).
+- Owner: A11 (the exit-fill handler's use of close_trade); A10 (close_trade, OM); A12 (reconciliation of a remainder,
+  pointer).
+- Cross-reference: P4 AP-29; XF-29; XF-50.
 - Depends on: none.
 - Rama: no.
 

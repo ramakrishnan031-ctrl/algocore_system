@@ -72,7 +72,7 @@ mode, the Live branch was audited (SBM L205-L248; ZA L1115-L1155). For the dorma
 registrable trade on the committed wiring) the audit records what the code would do and its reachability on the
 committed wiring as FACT; the KNOWN DEFECT test is applied conjunctively, and condition (c) fails wherever the case
 needs a wiring that the committed set-up does not produce. No KNOWN DEFECT is given in this part (section 6).
-Severity words are used only with their basis stated; "minor" is not used.
+Severity words are used only with their basis stated; "minor" is not used as a severity of this draft (it appears only inside other topics' fields quoted unchanged in section 2.3).
 
 ### 1.3 Intent-source search table (one row per Document 04 section 5.1 family)
 
@@ -1463,7 +1463,59 @@ entry is changed, reclassified, answered or closed; the inherited items keep the
 | AU7 (Round 3 part that consolidates the races across parts, P7) | none in the slice (BRIEF_AU3 section 2 item 7 and section 3: "AU7 consolidates") | STM's concurrent modifies (SB-08); the managers' lack of coordination with other exit paths (SB-30); SBM's unlocked LTP cache (SB-43) |
 
 ## 6. Totals
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:34 IST)
+
+### 6.1 Records by result (43 records, SB-01 to SB-43)
+
+| Result | Count | Records |
+|---|---|---|
+| ISSUE | 18 | SB-01, SB-02, SB-05, SB-08, SB-09, SB-10, SB-11 (static; its broker part UNKNOWN, SB-31), SB-12, SB-13, SB-15, SB-16, SB-17, SB-19, SB-21, SB-22, SB-23, SB-25, SB-26 |
+| ISSUE with a MATCH part (or parts) | 12 | SB-03, SB-04, SB-06, SB-07, SB-14, SB-18, SB-20, SB-24, SB-27, SB-28, SB-29, SB-30 |
+| of which a MATCH part is "MATCH with a recorded conflict" | 3 | SB-03 (BEM absent: the later registry and PATHS.md replace BEM's usage text), SB-04 (SBM absent: the later registry replaces the docstring's wiring), SB-27 (the marketable LIMIT: FIX-181 replaces "MARKET") |
+| UNKNOWN / NOT ESTABLISHED | 3 | SB-31 (A11-U-12), SB-32 (A11-U-13), SB-33 (P3-S115, P3-S118; R-07 kept) |
+| MATCH | 10 | SB-34 to SB-43 |
+| Total | 43 | ISSUE 30 + UNKNOWN 3 + MATCH 10 |
+
+UNKNOWN parts inside ISSUE records (not counted separately): SB-09 (the broker's reason texts), SB-11 (the broker's
+answer), SB-12 and SB-18 (data shapes, SB-33), SB-23 (row multiplicity, R-07).
+
+### 6.2 KNOWN DEFECT and severity
+
+- KNOWN DEFECT given: none. Condition (c) fails in every record where it was reached: STM has no registrable trade on
+  the committed wiring (SB-02) and BEM and SBM are not constructed (SB-03, SB-04).
+- Considered and not given (25 records): SB-02, SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08,
+  SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27,
+  SB-28, SB-29, SB-30.
+- Of these, condition (d) contested: 7 (SB-02, SB-05, SB-07, SB-10, SB-15, SB-24, SB-27); (d) holds but (c) fails: 5
+  (SB-12, SB-16, SB-22, SB-26, SB-28); (d) fails: 3 (SB-03, SB-04, SB-25).
+- Not considered, (a) fails (no mechanism; wording or an unread field): SB-01, SB-04 (docstring part), SB-18, SB-19,
+  SB-20, SB-21. Not considered (no established behaviour): SB-31, SB-32, SB-33. MATCH rows: not applicable.
+- Severity words used, each with its basis in the record: "Latent" (27 records: SB-01, SB-03 to SB-19, SB-22 to SB-30;
+  the case needs a registrable CO trade,
+  recovered rows, or a constructed BEM or SBM); "not minor" (for operator alerts and awareness, recovery and restart,
+  the trail's or the emergency exit's record, and capital protection: SB-01, SB-08, SB-09, SB-12 to SB-16, SB-25,
+  SB-27 to SB-30); "none at the committed wiring" or "at the committed values" (SB-03, SB-04, SB-18, SB-19, SB-20);
+  "none (no behaviour)" (SB-21); "not assessed (unknown)" (SB-31 to SB-33). "minor" is not used as a severity.
+
+### 6.3 Slice lines dispositioned, against the slice counts (AU3_ALLOCATION.txt, 122 allocation lines)
+
+| Kind (slice section) | Slice count | Dispositioned | Where |
+|---|---|---|---|
+| A points for the AUDIT (P3-AP01 to P3-AP29) | 29 | 29 (CONFIRMED, CONFIRMED and EXTENDED, or NARROWED; none CORRECTED) | 2.1 |
+| B inherited items and records: L1 primary | 21 | 21 | 2.3 |
+| B M1 records | 11 | 11 (R-07 kept UNKNOWN / NOT ESTABLISHED; R-13 and R-15 answered at A11's side by ISSUE records; the eight MATCH-table records R-24, R-30, R-40, R-42, R-43, R-44, R-52, R-53 found consistent at A11's side) | 2.3 |
+| B M2 pointer (A05 HA-03) | 1 | 1 (pointer only) | 2.3 |
+| C | 0 | none | 2 |
+| D UNKNOWN items (A11-U-12, A11-U-13) | 2 | 2 (both kept UNKNOWN / NOT ESTABLISHED: SB-31, SB-32) | 2.2 |
+| E function coverage (E-001 to E-043) | 43 | 43, each with record IDs | 2.4 |
+| F FH rows | 2 | 2: FH-05 branch 1 (SB-03, SB-24) and branch 2 (SB-02, SB-17, SB-14, SB-40); FH-38 cited only (D-49, D-52 D1), citing record SB-11 | 2.5 |
+| G STUDY coverage (5.1 to 5.12 and the statement range) | 13 | 13; 123 statements read (P3-S001 to P3-S118, P3-M01 to P3-M05) | 2.6 |
+| H | 0 | none | 2 |
+| Total | 122 | 122 | |
+
+Not slice lines, also dispositioned: the part-level H34 list of 5 (P3-S112, P3-S115, P3-S116, P3-S117, P3-S118; 2.2;
+SB-31, SB-32, SB-33); three added sides (L1-025 disposition in AU5; L1-091 disposition in AU1; R-09 disposition in
+AU2; 2.3).
 
 ## 7. Could not establish
 STATUS: IN PROGRESS

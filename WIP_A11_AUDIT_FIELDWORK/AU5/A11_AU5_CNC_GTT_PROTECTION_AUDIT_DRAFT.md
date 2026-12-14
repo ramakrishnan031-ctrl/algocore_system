@@ -27,7 +27,12 @@ numbers are at 970aabf and were re-read by this writer.
   nine evidence files, the Decision Register): SHA-256 all MATCH. Tool pins re-checked on resume after a context
   compaction (14-Dec-2026 17:56 IST): both MATCH.
 
-(b) At end: see the final lines of this subsection (filled at the end of the work).
+(b) At end (14-Dec-2026 18:41 IST; AU5/START_LOG.md holds the full lines):
+- legacy clone HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb: MATCH; `git --no-optional-locks status --short`:
+  nothing: MATCH; read-only check (find for any write bit, `-print -quit`): no output: MATCH.
+- algocore_system HEAD = 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH; `git --no-optional-locks status --short`:
+  nothing: MATCH.
+- Tool pins: tools/backup_wip_audit.sh and tools/scan_identifiers.py SHA-256 both MATCH the pinned values.
 
 Inputs read: BRIEF_AUDIT_COMMON and BRIEF_AU5 in full; the direction (SCOPE, AUDIT METHOD, COVERAGE A to G, FOCUSED
 AUDIT QUESTIONS 1 to 8, EVIDENCE AND OUTPUT, SAFETY); plan REV1 sections 2 to 7; manifest REV2 (the AU5 lines and the
@@ -101,7 +106,7 @@ of config/expected_managers.yaml L321-324) are HISTORICAL accounts.
 - Q5 (a) CNC selection and eligibility gates aligned with intent: GT-33 (the placer holds no gate; MATCH with a
   recorded conflict), GT-36 (construction and reachability), GT-37 (FEE's DELIVERY test), GT-03 (CO path, Depends on
   P7-S129).
-- Q5 (b) SL/TGT construction (offsets, rounding, validation): GT-34, GT-35, GT-46, GT-01, GT-02.
+- Q5 (b) SL/TGT construction (offsets, rounding, validation): GT-34, GT-35, GT-46, GT-49 (fresh LTP), GT-01, GT-02.
 - Q5 (c) GTT placement and the hand-back to A10's code: GT-37, GT-38, GT-04, GT-07, GT-08, GT-02, GT-03.
 - Q5 (d) state persistence: GT-04, GT-05, GT-22, GT-44, GT-39, GT-32.
 - Q5 (e) monitoring: GT-40, GT-41, GT-09, GT-10, GT-11, GT-12, GT-13, GT-21, GT-24, GT-25.
@@ -111,7 +116,8 @@ of config/expected_managers.yaml L321-324) are HISTORICAL accounts.
   read as "no GTT"), GT-11 (a non-active broker status read as missing).
 - Q5 (g) modify, cancel, trigger and reconcile paths under duplicate events, partial failures, restart and concurrent
   exits: GT-41 (idempotent close gate), GT-16 (partial failure after the gate), GT-18 (recreate), GT-19 (pre-open
-  drain), GT-06 and GT-22 (concurrency and predicates), GT-32 (restart), GT-27 (more than one ACTIVE row).
+  drain), GT-06 and GT-22 (concurrency and predicates), GT-50 (lock scopes and threads), GT-32 (restart), GT-27 (more
+  than one ACTIVE row).
 - Q5 (h) product-specific values, tick snapping, offsets and configuration sources consistent: GT-34, GT-36, GT-38,
   GT-42, GT-46, GT-48, GT-14.
 - Q7 (AU5's share: the GTT route's states and sources of truth): placer cache (GT-26, GT-23, GT-32), gtt_state (GT-04,
@@ -493,7 +499,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
   consistency across components, weakness.
 - Intended behaviour and source: "A modify (same gtt_id) UPDATEs the existing ACTIVE row; a fresh place INSERTs a new
   ACTIVE row." (AU5-IS-007, CG L194-195) and the fallback comment "cache said "existing" but no ACTIVE row to update
-  (e.g. mirror lost): fall back to an INSERT so the durable row exists." (CG L207-208, AU5-IS-007); the store's
+  (e.g. mirror lost): fall back to an INSERT so the durable row exists." (CG L208-209, AU5-IS-007); the store's
   docstring: "Update an existing gtt_state row after a modify_gtt ... Keeps the SAME gtt_id." (AU5-IS-043).
 - Actual code path: CG `_persist_state` L201-215; SS `update_gtt_state_legs` L2345-2368 (`WHERE gtt_id = ?`, L2364);
   CGM `_orphan_sweep_and_cap` L323, L337-357.
@@ -667,7 +673,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
   fifth position rule of A04 PR-13). Examined also: intended against actual, flow and state.
 - Intended behaviour and source: the header defines the figure as "the held qty (holdings + same-day CNC positions)"
   and the rungs on it (AU5-IS-025); the mismatch rung is for "held > 0 and != row.qty, not explained by a clean exit"
-  and cancels "the wrong-qty GTT" (AU5-IS-036; CGM L659 "a wrong-qty GTT would mis-sell on trigger"); the sweep never
+  and cancels "the wrong-qty GTT" (AU5-IS-036; CGM L660 "a wrong-qty GTT would mis-sell on trigger"); the sweep never
   touches "a human/external GTT" (AU5-IS-030); DUPLICATE_SYMBOL keeps at most one open system trade per symbol
   (AU5-IS-029). No source addresses shares of the symbol held outside the trade.
 - Actual code path: CGM `_gather` L453-482 (holdings summed per symbol whatever product or sign, L453-458; positions
@@ -737,7 +743,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
 - Intended behaviour and source: the header: the routine "keeps a delivery position's ONE broker-side OCO GTT in sync
   with reality" and applies "the M1 (qty) + M2 (one ACTIVE GTT) invariants" (AU5-IS-025); PATHS.md: "re-verifies each
   GTT vs broker (get_gtts + holdings + positions)" (AU5-IS-051); the store's touch: "Stamp last_verified_at after a
-  healthy broker re-verify (no other change)." (SS L2415); CGM L659: "a wrong-qty GTT would mis-sell on trigger"
+  healthy broker re-verify (no other change)." (SS L2415); CGM L660: "a wrong-qty GTT would mis-sell on trigger"
   (AU5-IS-036).
 - Actual code path: CGM `_handle_row` L489-516 (id lookup L497, status L498-501, healthy L510-512 on `present_active
   and held == row_qty`); trades read nowhere in `_handle_row`.

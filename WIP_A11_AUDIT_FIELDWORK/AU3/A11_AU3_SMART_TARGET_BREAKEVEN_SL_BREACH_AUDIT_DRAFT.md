@@ -986,6 +986,105 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-22 — BEM `on_candle_close` has no instrument filter: every candle moves every tracked trade's best price (ISSUE)
+- Area and flow: BEM's candle processing (STUDY 5.3; dormant): `on_candle_close` L168-L180; `_process_trade`
+  L188-L242.
+- Issue category (and categories examined): logic and calculation; intended against actual; consistency across
+  components (STM filters, BEM does not). Examined also: flow and state, weakness.
+- Intended behaviour and source: AU3-IS-022 (BEM BM5 L16 "Driven by candle close (high/low) to detect intrabar
+  extremes."; the per-trade record `_TradeInfo` with its own `symbol`, L46-L58; BEM L8 "At 60% of target distance from
+  entry → advance SL to breakeven (entry price)"); AU3-IS-004 (the sibling's design, STM ST6 L23-L24 "Filter by
+  instrument_token.").
+- Actual code path: BEM L171 snapshots all tracked trades and L173-L175 passes the same candle to `_process_trade` for
+  each, with no comparison of the candle's token or symbol with the trade's; L192 takes the candle's high (LONG) or
+  low (other); L196-L206 fold it into `best_price`; L215-L217 compute progress from it; a milestone follows
+  (L227-L242).
+- Actual behaviour and effective value: a candle of any instrument moves every trade's best price; with a foreign
+  price beyond a threshold, a milestone fires and the trade's real stop order is modified (figures illustrative: a
+  LONG entry 100, target 103, and a candle of another instrument with high 2000 give a partial-lock stop of 101.2).
+- Evidence and reasoning: lead: P3-S058, P3-S059. The design tracks each trade's own extremes; the code feeds it every
+  instrument's.
+- Result and classification: ISSUE. FACT (the path); INTERPRETATION (the effect). KNOWN DEFECT considered: (a) holds
+  (the milestone mechanism handles candle closes); (b) holds (another instrument's candle updates the best price for
+  certain, and a price beyond a threshold fires the milestone for certain); (c) fails (BEM is not constructed and
+  nothing registers its callback, SB-03); (d) holds (BM5 and the per-trade design intend the trade's own candles).
+  Not given.
+- Severity or impact: Latent (it needs a constructed and registered BEM). Were it reachable, it would change a
+  protective order.
+- Owner: A11.
+- Cross-reference: P3-AP16; M2 HA-03; SB-03, SB-24, SB-32.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-23 — BEM's SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a 'REJECTED' the CHECK does not allow, and takes `LIMIT 1` with no ORDER BY (ISSUE)
+- Area and flow: BEM's SL-order lookup (STUDY 5.3, 5.5; dormant): `_get_sl_broker_order_id` L387-L419; its caller
+  `_advance_sl` L263-L269; SCH L334-L346.
+- Issue category (and categories examined): flow and state (the status vocabulary); consistency across components
+  (other SL lookups); failure handling (an exception becomes None). Examined also: intended against actual.
+- Intended behaviour and source: AU3-IS-025 (BEM L388 "BM9: Look up the active SL order's broker order id from
+  state_store."; L397-L403 "The status set is left EXACTLY as it was. structure_exit_manager.py:74 derives its
+  `_SL_LIVE_EXCLUDE` from this call site by reference ... and `state_store.get_sl_order_for_trade` additionally
+  excludes EXPIRED and orders by placed_at. Those divergences are pinned by test, not adopted. Column only.");
+  AU3-IS-045 (SCH L336-L338 "Kite "REJECTED" maps to FAILED in order_monitor and no raw broker strings reach this
+  column", and the CHECK L343-L346).
+- Actual code path: BEM L406-L412 `SELECT order_id FROM orders WHERE trade_id = ? AND leg = 'SL' AND status NOT IN
+  ('CANCELLED', 'COMPLETE', 'REJECTED', 'FAILED') LIMIT 1`; the CHECK (SCH L343-L346) admits PENDING, SUBMITTED,
+  OPEN, PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, TRIGGER_PENDING and 'TRIGGER PENDING', all of which pass the filter, and
+  no 'REJECTED'; `superseded_by` is not tested; an exception logs ERROR and returns None (L413-L419); None leads to a
+  WARNING "breakeven_manager.no_sl_order" and a return with no count and no alert (L263-L269).
+- Actual behaviour and effective value: an EXPIRED or UNKNOWN_IN_FLIGHT SL row can be taken as the "active" stop; with
+  several qualifying rows the choice is unspecified. Whether a trade can have several such rows is A10's multiplicity
+  question (R-07; SB-33).
+- Evidence and reasoning: lead: P3-S066, P3-S067; A03 R-14. The docstring calls the target "the active SL order"; the
+  filter admits non-active states; the docstring itself records the divergence from the store's own lookup as
+  deliberate ("pinned by test, not adopted").
+- Result and classification: ISSUE. FACT (the predicate and the CHECK); the multiplicity UNKNOWN / NOT ESTABLISHED.
+  KNOWN DEFECT considered: (a) holds; (b) fails (a wrong row needs a non-active or a second qualifying row, not
+  certain). Not given.
+- Severity or impact: Latent (it needs a constructed BEM).
+- Owner: A11 (BEM's predicate); A03 (the vocabulary, R-14); A10 (multiplicity).
+- Cross-reference: P3-AP17; R-07 (stays UNKNOWN / NOT ESTABLISHED, SB-33); SB-25.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-24 — BEM's stops: breakeven is the entry price exactly (as stated); the thresholds are unordered and unvalidated; BEM never reads the stop's current trigger; nearest-tick rounding can put "breakeven" on the losing side (ISSUE with a MATCH part)
+- Area and flow: BEM's milestone arithmetic (STUDY 5.3, 5.7; dormant): `register_trade` L116-L157;
+  `_process_trade` L188-L242; `_compute_partial_lock_sl` L244-L252; `_advance_sl` L254-L294; strategies/schema.py
+  L103-L108 and L236-L241; OP L2184-L2193.
+- Issue category (and categories examined): logic and calculation (units, order, rounding, LONG and SHORT); intended
+  against actual; weakness (no validation); flow and state (no read of the current stop). Examined also: consistency
+  across components (single SL owner).
+- Intended behaviour and source: AU3-IS-022 (BEM L8 "At 60% of target distance from entry → advance SL to breakeven
+  (entry price)"; L9 "At 80% of target distance from entry → advance SL to 40% of target distance"; BM2 L13; BM3 L14
+  "Each milestone fires ONCE per trade (idempotent flag per trade)."; BM7 L18-L19 "Thresholds configurable per
+  strategy: breakeven_trigger_pct, partial_lock_trigger_pct, partial_lock_sl_pct (all in % of target distance).");
+  AU3-IS-023 (strategies/schema.py L105-L108 defaults 60.0, 80.0, 40.0 with "advance SL to breakeven", "SL moves to
+  this % of target distance"); AU3-IS-033 (PATHS.md L408, the single SL owner).
+- Actual code path: breakeven `new_sl = info.entry_price` (BEM L241), as L8 states (MATCH part); `register_trade`
+  stores the three percentages as floats unchecked (L143-L145); strategies/schema.py validates the `smart_tgt_*`
+  fields (L236-L241) but has no validator for `trailing_sl_*` (L105-L108); partial lock is tested first
+  (L227-L235): with `partial_lock_trigger_pct` below `breakeven_trigger_pct` partial lock comes first and sets both
+  flags (L316-L320), and a `partial_lock_sl_pct` at or above `partial_lock_trigger_pct` puts the stop at or beyond
+  the best price; `_advance_sl` reads only the SL order's id (L263), never its trigger, and compares `new_sl` with
+  nothing; L280 rounds the trigger to the nearest tick, so an off-tick entry (an average fill price) can give a
+  breakeven trigger up to half a tick below entry (LONG) or above it (SHORT).
+- Actual behaviour and effective value: at the defaults (60 < 80, 40 < 80) the order is the stated one; no strategy
+  file sets `trailing_sl_*` (FACT about the files). Unordered or out-of-range values are accepted silently; a stop
+  already beyond `new_sl` (set by another writer, against the single-owner rule) would be moved back; "breakeven"
+  can carry a loss of up to half a tick per share.
+- Evidence and reasoning: lead: P3-S054, P3-S061, P3-S062 (the current-trigger and rounding parts are not in the
+  STUDY: section 2.1, EXTENDED). BM7 makes the thresholds configurable without stating an order or a range.
+- Result and classification: ISSUE with a MATCH part. FACT (the code); INTERPRETATION (the effects). KNOWN DEFECT
+  considered for the unordered thresholds: (a) holds; (b) holds (given such values the sequence is certain); (c) fails
+  (BEM is not constructed and no file sets the values); (d) contested (BM7 states no order). Not given.
+- Severity or impact: Latent (it needs a constructed BEM and, for the order case, values other than the committed
+  defaults).
+- Owner: A11 (BEM); A02 (the fields and their missing validators, T-14); A09 (`round_to_tick` and
+  `calc_sl_limit_price`, not re-audited).
+- Cross-reference: P3-AP18; L1-010, L1-094; SB-03, SB-22, SB-25.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

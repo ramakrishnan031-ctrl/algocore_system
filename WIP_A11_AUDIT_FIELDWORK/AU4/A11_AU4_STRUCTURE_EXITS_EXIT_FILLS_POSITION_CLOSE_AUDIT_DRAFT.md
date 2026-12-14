@@ -401,7 +401,7 @@ all legacy intent sources are HISTORICAL. "Structure exit" below means orders/st
 committed configuration it is not built (structure_exit_enabled false, SYS L634; XF-39), so every SEM record is about a
 path that runs only with a switch setting other than the committed one.
 
-##### XF-01 — A raise after start() inside main.py's wiring try leaves the callback registered and the stop skipped (ISSUE, latent)
+##### XF-01 — A raise after start() inside main.py's wiring try leaves the callback registered and the stop skipped (ISSUE, latent; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.1; SEM construction and wiring (main.py call sites; A01 owns main.py); the failure route of
   the wiring try and the shutdown route.
 - Issue category (and categories examined): failure handling; flow and state (categories examined: intended against
@@ -434,7 +434,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no intent or decision needed for the record; the intent sources are the code's own texts.
 
-##### XF-02 — The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is built (ISSUE, latent)
+##### XF-02 — The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is built (ISSUE, latent; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.1; the effect-telemetry registry entry for the structure exit and the EOD census (A15's
   mechanism), A11's side (SEM and its main.py block register nothing).
 - Issue category (and categories examined): consistency across components; intended against actual (categories
@@ -540,7 +540,7 @@ path that runs only with a switch setting other than the committed one.
 - Rama: Rama's statement about the legacy system on the orders CANCELLED writes is recorded OPEN (Open Issues Register
   A03-31, 11-Nov-2026); no legacy intent is established; no new question is needed for this record.
 
-##### XF-05 — A None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is skipped (ISSUE, latent)
+##### XF-05 — A None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is skipped (ISSUE, with a MATCH part, latent; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.2; the break exit, step 3 (`_flatten_one` and `_broker_mis_qty`); A04's get_positions
   contract (call and contract only).
 - Issue category (and categories examined): failure handling; intended against actual (categories examined: intended
@@ -600,7 +600,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-07 — The flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (ISSUE, with MATCH parts, latent)
+##### XF-07 — The flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (ISSUE, with MATCH parts, latent; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.2 and 6.10; the flatten price (Q8 for capital.emergency_exit_buffer_pct).
 - Issue category (and categories examined): intended against actual; consistency across components (categories
   examined: intended against actual, logic and calculation (units, ticks, signs), consistency across components).
@@ -752,7 +752,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-12 — The trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (ISSUE, latent; runtime part UNKNOWN)
+##### XF-12 — The trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.3 and 6.9; the trail's SL row (`_get_sl_leg`) and the trail's lack of a check on a leg being
   replaced by another path.
 - Issue category (and categories examined): logic; consistency across components (categories examined: intended
@@ -814,7 +814,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-14 — The trail's debounce map is never pruned, and candles without a ts share the key "" (ISSUE, minor for the map's growth, latent for the "" key)
+##### XF-14 — The trail's debounce map is never pruned, and candles without a ts share the key "" (ISSUE, with a MATCH part; minor for the map's growth, latent for the "" key)
 - Area and flow: STUDY 6.3 and 6.11 (H30, H31); the per-candle debounce.
 - Issue category (and categories examined): weakness; flow and state (categories examined: intended against actual,
   flow and state, weakness).
@@ -1026,7 +1026,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-21 — A Kite REJECTED exit leg reaches OP as FAILED, and a Kite EXPIRED one not at all, although OP's handler lists EXPIRED (ISSUE, latent; runtime part UNKNOWN)
+##### XF-21 — A Kite REJECTED exit leg reaches OP as FAILED, and a Kite EXPIRED one not at all, although OP's handler lists EXPIRED (ISSUE, latent; runtime part UNKNOWN; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.7 (B7); A04's status mapping as it reaches A11's exit-leg branch (call and contract only).
 - Issue category (and categories examined): consistency across components (categories examined: intended against
   actual, flow and state, consistency across components, failure handling).
@@ -1175,7 +1175,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-26 — One WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the ceiling; the last two leave the trade open (ISSUE)
+##### XF-26 — One WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and the ceiling; the last two leave the trade open (ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)
 - Area and flow: STUDY 6.5 and 6.11 (H32); the close's ValueError branch in the exit-fill handler.
 - Issue category (and categories examined): failure handling; intended against actual (categories examined: intended
   against actual, flow and state, failure handling, weakness).

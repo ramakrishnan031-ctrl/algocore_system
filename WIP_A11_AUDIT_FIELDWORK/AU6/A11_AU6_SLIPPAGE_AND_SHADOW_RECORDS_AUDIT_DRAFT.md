@@ -668,19 +668,73 @@ STATUS: DONE (rows SH-30 to SH-56; 27 MATCH records)
 
 ## 5. Handoffs to other topics
 
-STATUS: IN PROGRESS
+Nothing in any other topic's record is changed; each line says what A11 hands over or cites.
+
+| Topic or part | Their ID (if any) | What A11 hands over or cites |
+|---|---|---|
+| A01 (main.py, the bus, time) | L1-057 owner text (the dispatcher) | The tracker built with no try and without `strategies` (main.py L2946-2958; SH-11); the dispatcher loop with no try (main.py L2964-2969; SH-10); the recorder's non-fatal construction (main.py L3093-3101; SH-33); `EventBus.publish` submitting with no try and no non-test call of `EventBus.shutdown` (core/events.py L317-319, L347-351; SH-26, SH-27); the bus's EV4 behaviour cited as MATCH (SH-32) |
+| A02 (configuration definitions) | K-60, K-69, T-14 | The three `shadow_tracker` keys and `slippage_bands` as A11 reads them (SH-38, SH-39, MATCH); the strategy fields the tracker never receives (SH-11; L1-010, disposition in AU3) |
+| A03 (store and schema) | H-10, H-17, P-01, Q-04, Q-25, H-03, Q-22, Q-44, Q-09 | A11 sides: cap comment and "OPEN" (SH-01, SH-02); `market_execution_context` write-only (SH-25); EOD learning (SH-34); silent inserts (SH-16); open innings at restart (SH-08, SH-29); keys and duplicates (SH-24); unused innings readers (SH-28); innings writes (SH-40); the innings close setter (SH-03; L1-025, disposition in AU5). The store's own thread safety under the recorder's two workers is A03's (SH-53, pointer). The `leg` comment at core/schema.sql L1057 is stale against the recorder's writes (SH-19; section 11) |
+| A04 (adapter and monitor) | RD-01, MO-05, CG-26, RD-34 | The recorder's quote read and the 429 category (SH-17; RD-01's KNOWN DEFECT stays A04's); substituted fill figures received unmarked (SH-21); the slippage settings the recorder does not read (SH-35); the raw quote contract as used (SH-41); the monitor's `slippage_pct` convention (broker/order_monitor.py L136-142) as SH-18 relies on it |
+| A05 (feed) | LF-12 | Bid and ask used only for the stop test, LTP close (SH-09); no owner subscribes the innings' symbols (SH-06); the SDK payload and invalid prices stay UNKNOWN (SH-29 items (f), (g)) |
+| A06, A07, A18 (signal processor guard and resume paths) | PQ-12, PQ-13 | `is_tracking` as the guard calls it on the three entry paths (SH-36, SH-37, MATCH); the lock wait at SH-04 |
+| A09 (price math) | PD-01 | The tracker's unreachable copy and A09 calls (SH-11); `calc_tgt_price`'s R:R form used, not re-audited, to size SH-22's bias |
+| A10 (order placer) | none | OP's `PositionClosed` publish and catch (SH-32, SH-50); FIX-013's target recalculation from the fill (orders/order_placer.py L2846-2848, L2870-2878, L3164-3172) as the reference SH-22 compares with; OP's band from the trigger price (SH-23, SH-39); OP L3404 as the only feed subscription (SH-29 item (b)) |
+| A12 (reconciler and EOD) | none | The reconciler's and the GTT monitor's publishes after a failed financials write (SH-23, pointers); the EOD module's write-ahead row, step-6 publish and recovery fire (SH-31, SH-34, SH-55) |
+| A14 (notifier) | none | The inning alert's content is A11's (SH-15); the channel is A14's |
+| A15 (registry, dashboard, reports) | none | The readers of the four tables (SH-54, SH-25, SH-28); the effect-telemetry registry entry (SH-12); the db_reader join note (AU6-IS-044) cited as consistent with SH-24 |
+| AU2, AU3, AU4, AU5 (other A11 parts) | R-38, L1-010, L1-048, L1-025 | AU2: the other `get_quote_raw` callers (R-38). AU3: L1-010's disposition. AU4: L1-048's exit-fill side; stop moves that SH-22's stop part depends on (with P3). AU5: L1-025's disposition; the GTT monitor as a `PositionClosed` publisher |
+| AU7 (A11 consolidation) | none | Races and threads (SH-03, SH-04, SH-10, SH-53); sources of truth (SH-19, SH-21 to SH-24, SH-50, SH-52); lost events at a stop (SH-26, SH-27) |
+
+STATUS: DONE
 
 ## 6. Totals
 
-STATUS: IN PROGRESS
+| Count | Value |
+|---|---|
+| Records | 56: SH-01 to SH-56 |
+| ISSUE | 28 (SH-01 to SH-28), of which 6 are "ISSUE with MATCH part(s)" (SH-09, SH-16, SH-20, SH-23, SH-25, SH-28) |
+| UNKNOWN / NOT ESTABLISHED | 1 (SH-29) |
+| MATCH | 27 (SH-30 to SH-56), of which 1 carries a recorded difference of reading (SH-31) |
+| KNOWN DEFECT (provisional) given | 0 |
+| KNOWN DEFECT contested | 0 |
+| KNOWN DEFECT considered and not given | 9: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-26. The other 19 ISSUE records: not considered, (a) fails (no mechanism). Inherited KNOWN DEFECTs cited unchanged: A03 P-01 (SH-34), A04 RD-01 (SH-17) |
+| Severity "latent" | 16 records at heading level: SH-01 to SH-11, SH-13, SH-14, SH-15, SH-17, SH-21; parts latent in SH-22 (stop part) and SH-23 (exit-reason part; band part for decisions) |
+| Severity "minor" (each with its stated basis) | 5: SH-02, SH-12, SH-13, SH-20, SH-28 |
+| No severity word, stated | SH-26, SH-27; not latent: SH-16, SH-18, SH-19, SH-22 (target part), SH-24 (id part), SH-25 |
+| Slice A, points | 30 of 30 dispositioned (table 2.1) |
+| Slice B, inherited items and records | 18 of 18 (12 L1, 6 M1; table 2.3) |
+| Added sides | 2 of 2 (L1-010, disposition in AU3; L1-025, disposition in AU5) |
+| Slice C, Open Issues Register entries | 0 of 0 |
+| Slice D, UNKNOWN items | 1 of 1 (A11-U-15); H34 list P6-S137 (a) to (m): 13 of 13 (table 2.2) |
+| Slice E, E-IDs | 31 of 31 with an outcome (table 2.4) |
+| Slice F, FH rows and branches | 0 of 0 |
+| Slice G, subsections and statements | 13 of 13 subsections; 146 of 146 statements read (table 2.6) |
+| Slice H, STUDY section 19 | 0 of 0 |
+| Intent sources | AU6-IS-001 to AU6-IS-047 (AU6-IS-040 not used) |
+
+STATUS: DONE
 
 ## 7. Could not establish
 
-STATUS: IN PROGRESS
+- Every runtime item of P6-S137 (a) to (m) and A11-U-15: production values, whether the tracker ran after the committed disable, whether ticks reached it and which tokens were subscribed, open innings rows in the production database, process span and stop, queued events, the SDK payload, invalid broker prices, substituted fill figures, construction and insert failures, 429s on the recorder's reads, repeated `OrderFilled` after a restart, the counts in the committed comment, and same-day restarts with no EOD row (SH-29; table 2.2). Static reading cannot see run-time state, and both legacy machines are terminated; legacy texts that state counts are HISTORICAL accounts, not evidence.
+- Whether `ThreadPoolExecutor.submit` ever raised in the legacy process (SH-26): it depends on interpreter state at a stop, which the code does not show.
+- The store connection's behaviour under concurrent use by the recorder's two workers and other threads (A03's; SH-53 pointer): not examined in this part.
+- Whether stops are moved after entry at the committed values (P3's and P4's records), on which SH-22's stop part depends.
+- The correctness of A09's `calc_tgt_price` formula: used only to size SH-22's bias, not re-audited (A09 PD-01).
+- Rama's intent on the innings cap, the tracker's tick subscription, the "reconciler recovery" text and the target reference of `rr_damage_pct` (section 8): not in any register searched.
+
+STATUS: DONE
 
 ## 8. Draft questions about intent for Rama (NOT asked)
 
-STATUS: IN PROGRESS
+1. (SH-01) The shadow tracker's innings cap: was it meant to be at most 3 innings, as the schema comment says, or anything from 1 to 5, as the spec and the loader allow?
+2. (SH-06) Was the shadow tracker meant to subscribe the live prices of its own symbols, or to rely on whatever symbols the rest of the system subscribed?
+3. (SH-05) When an inning's close failed to save, the log says it was left "for reconciler recovery": what was the operator expected to do, or was some other part meant to retry it?
+4. (SH-22) Should the slippage damage figure measure the target fill against the original target, or against the target actually placed after the entry fill?
+5. (SH-29) Do you recall whether the shadow tracker kept running in production after it was switched off in July 2026, whether it ever received live prices, and whether a trading process ever ran across two days? (Any answer would be recorded as your statement, not as runtime evidence.)
+
+STATUS: DONE
 
 ## 9. Intent sources cited
 

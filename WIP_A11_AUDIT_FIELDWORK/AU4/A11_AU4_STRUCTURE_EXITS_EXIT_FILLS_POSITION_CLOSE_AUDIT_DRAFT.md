@@ -278,6 +278,102 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
+##### XF-07 — The flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 6.2 and 6.10; the flatten price (Q8 for capital.emergency_exit_buffer_pct).
+- Issue category (and categories examined): intended against actual; consistency across components (categories
+  examined: intended against actual, logic and calculation (units, ticks, signs), consistency across components).
+- Intended behaviour and source: "FIX-181: default buffer past LTP for a marketable-LIMIT emergency/kill exit ...
+  Overridable via capital.emergency_exit_buffer_pct" (AU4-IS-032, PM L119-123); the key's comment "emergency/kill exits
+  use marketable LIMIT (LTP ± 1%)" (SYS L206); the loader field `emergency_exit_buffer_pct: float = 0.01` with the
+  check ">= 0 and < 0.10" (CL L351, L374-379).
+- Actual code path: SEM imports the constant (L62) and calls `marketable_limit_price(exit_side, ltp,
+  EMERGENCY_EXIT_BUFFER_PCT, tick)` (L438); PM L124 (`EMERGENCY_EXIT_BUFFER_PCT = 0.01`), L127-153 (fraction; SELL
+  rounds down, BUY rounds up); main.py L3817-3831 passes no buffer to SEM (only `sl_limit_offset_pct`, L3829-3830).
+- Actual behaviour and effective value: FACT: the configured key does not reach this path; the constant (0.01, a
+  fraction) and the committed key (0.01, SYS L206) are equal, so at the committed values the price is the same.
+  Production value of the key: UNKNOWN / NOT ESTABLISHED. MATCH parts: units agree (both fractions); the price is
+  rounded away from the touch on the exit side (PM L149-152); the tick is SEM's `_tick_for` from the same instrument
+  cache the adapter uses (main.py L3824), DEFAULT_TICK 0.05 on a miss (SEM L647-656).
+- Evidence and reasoning: lead: P4-S044, P4-S045. A configured value other than 0.01 would not reach the structure
+  exit's flatten, against "Overridable via capital.emergency_exit_buffer_pct".
+- Result and classification: ISSUE, with MATCH parts (FACT; INTERPRETATION for the effect). KNOWN DEFECT considered:
+  (a) holds (the configured key and the "Overridable" route exist); (b) holds (a non-default key never reaches SEM);
+  (c) fails (the structure exit is not built at the committed value, and the committed key equals the constant);
+  not given.
+- Severity or impact: latent (needs structure_exit_enabled true and a key value other than 0.01).
+- Owner: A11 (SEM's choice of the constant); A02 (the key, A02 K-07 kept); A09 (the constant and helper, A09 PD-20
+  kept); A04 (the snap rule, A04 CS-10 kept); A01 (main.py arguments).
+- Cross-reference: P4 AP-07; L1-011 (A02 K-07, emergency-buffer part); L1-086 (A09 PD-20); L1-045 (A04 CS-10, A11
+  builder's tick source); XF-47 (the SL offset key, which does reach SEM).
+- Depends on: none.
+- Rama: no (Rama's legacy statement on A02-11 is recorded OPEN; no legacy intent is inferred).
+
+##### XF-08 — The flatten order is tracked before its orders row is inserted (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 6.2, 6.8 and 6.11; the break exit, step 3 (track, then INSERT OR IGNORE of the 'EOD' row).
+- Issue category (and categories examined): flow and state; weakness (categories examined: intended against actual,
+  flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: "Persist the EOD exit leg (best-effort; mirrors eod_squareoff)" (AU4-IS-020, SEM
+  L479); "Hand off to order_monitor (leg='EOD')" (AU4-IS-019). The EOD square-off also tracks before it inserts
+  (orders/eod_squareoff.py L1314 then L1336; L1673 then L1686).
+- Actual code path: SEM L462-477 (`order_monitor.track(..., leg="EOD")`), then L479-501 (INSERT OR IGNORE with status
+  'OPEN', qty_filled 0, avg_fill_price NULL); OM.update_order_status L736-752 (`UPDATE orders ... WHERE order_id = ?`).
+- Actual behaviour and effective value: FACT: the order is in the monitor's watch before its row exists; a status event
+  published by the poll thread before the INSERT commits updates no row (0 rows, no error), and the INSERT then writes
+  'OPEN' and qty 0 for an order that may already be filled; the store's rehydration query selects 'OPEN' rows (SS
+  L1074-1075). Runtime timing: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S052. The order of the two steps mirrors the EOD square-off as the comment says
+  (MATCH part); the window it leaves is a flow-and-state weakness the code demonstrates.
+- Result and classification: ISSUE, with MATCH parts. KNOWN DEFECT not considered: (a) fails (no mechanism orders the
+  event after the INSERT).
+- Severity or impact: latent (switch setting; timing not established). Not minor: it bears on a stored order status
+  and on restart (XF-31).
+- Owner: A11 (SEM's order of steps); A04 (the monitor's poll, call side); A12 (the EOD square-off's same order,
+  pointer only).
+- Cross-reference: P4 AP-09; XF-31; P4-S185 (c) in XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-09 — The flatten's fill closes no trade: the order is not in the placer's fill map, and the trade stays EXITING until A12's stuck-EXITING check (ISSUE, latent; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.2, 6.4 and 6.8; the end of a structure exit: the flatten's OrderFilled, the dispatcher, the
+  close and the handoff to A12.
+- Issue category (and categories examined): intended against actual; flow and state; consistency across components
+  (categories examined: all six).
+- Intended behaviour and source: "Hand off to order_monitor (leg='EOD') so the fill flows through to close the trade —
+  identical to the EOD squareoff exit path" (AU4-IS-019, SEM L460-461). Contradictory source: OP's leg taxonomy says
+  "EOD is reserved for eod_squareoff-originated tracks; it is a valid value today even though eod_squareoff does not
+  currently populate _fill_map" (AU4-IS-039, OP L403-404); the rehydration docstring names the outcome of a missing
+  entry: "_handle_exit_fill is never called and the trade never closes in DB (release_used + PositionClosed never fire
+  either)" (AU4-IS-057, OP L778-782). A12's check is described for HARD_KILL and emergency flattens (AU4-IS-075, ORC
+  L1504-1505), not for the structure exit.
+- Actual code path: SEM L97-140 (no reference to the placer), L462-477 (track only); MON L999-1012 (OrderFilled);
+  OP._on_order_filled L1774-1780 (no entry: `return`); OM status handler L148-171 (updates the 'EOD' row); ORC
+  `_check_stuck_exiting` L1500-1551 (`stuck_exiting_timeout_minutes`, L1524; flat → `_check1_manual_close`,
+  L1540-1542; held → `_resume_exiting_to_open`, L1543-1545).
+- Actual behaviour and effective value: FACT: SEM never writes OP's `_fill_map`; the flatten's OrderFilled finds no
+  entry and returns, so no close_trade, no release_used and no PositionClosed follow in this code; the trade stays
+  EXITING. INTERPRETATION (pointer to A12): after the timeout (committed 30 minutes, SYS L474, FACT about the file) the
+  reconciler finds the broker flat and closes the trade through CHECK1 as CLOSED_MANUAL ("CLOSED_MANUAL + release
+  capital + cancel orphan SL/TGT", ORC L1510-1511), not with a structure-exit reason, and the capital stays committed
+  until then. After a restart the same order may close the trade as EOD_SQUAREOFF instead (XF-31).
+- Evidence and reasoning: lead: P4-S050, P4-S051, P4-S139, P4-S140, P4-S191 (SQ-1, allocation note carried unchanged).
+  The comment at SEM L460-461 is not borne out within one process.
+- Result and classification: ISSUE (intended against actual against AU4-IS-019; the sources conflict, and the code
+  follows AU4-IS-039's description of EOD tracks). KNOWN DEFECT considered: (a) holds (the hand-off to the monitor with
+  leg 'EOD' is the mechanism meant to close the trade, L460-473); (b) holds (with no fill-map entry the fill always
+  returns at OP L1778-1780); (c) fails (structure_exit_enabled false as committed); (d) holds (no source states the
+  structure exit's flatten is to be finished by the reconciler; AU4-IS-039 describes EOD square-off tracks only);
+  not given.
+- Severity or impact: latent (switch setting). Not minor: it bears on the close, the stored status, the closure
+  classification and a capital figure (release delayed until A12's check).
+- Owner: A11 (SEM's hand-off; the receiving side at OP L1774-1780 as A11 audits it under FH-02); A12 (stuck-EXITING
+  resolution, CHECK1 classification, costs and release: pointer only).
+- Cross-reference: P4 AP-10; P4 AP-40 (the comment as intent source); XF-31; XF-48; P4-S191 (allocation note).
+- Depends on: P7-S132 (OPEN FOR RAMA): the receiving-side fact (an exit order with no fill-map entry is closed only
+  through A12's CHECK1 as CLOSED_MANUAL) is the one P7-S132 SQ1 names; whether it is followed in A11 or A12 is not
+  decided here.
+- Rama: whether the structure exit's flatten was meant to close the trade itself is stated only by AU4-IS-019; a
+  question is drafted in section 8 (not asked).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

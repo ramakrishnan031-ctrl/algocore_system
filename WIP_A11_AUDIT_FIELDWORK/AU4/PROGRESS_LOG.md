@@ -31,3 +31,4 @@
 14-Dec-2026 13:34 IST AU4 writer section 2.2 done; records XF-37-XF-38 (part D 1 of 1; H34 list 14 items)
 14-Dec-2026 13:35 IST AU4 writer section 2.3 in progress; records XF-02-XF-59 cited (L1 primary items, 23 of 36)
 14-Dec-2026 13:36 IST AU4 writer section 2.3 done; records XF-02-XF-59 cited (part B 36 of 36; added side 11 of 11; XF-44 private-name fact added)
+14-Dec-2026 13:37 IST AU4 writer section 2.4 and 2.5 done; records XF-01-XF-59 cited (E 19 of 19; F 8 of 8)

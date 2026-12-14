@@ -144,7 +144,7 @@ Clone checks at end: recorded below at completion (1.1 end block).
 | Q8 (keys this code reads) | Definition, schema, loader, default, validation, read sites, fallbacks, effectiveness; stale or contradictory sources | structure_exit.* (XF-15, XF-39, XF-43, XF-44, XF-45); capital.sl_limit_offset_pct (XF-47, effective); capital.emergency_exit_buffer_pct (XF-07, not effective here); sr_detector switches and TTL as read on the way (XF-39, XF-17); strategy trailing_sl_enabled (XF-40); stale or contradictory texts XF-20, XF-33 to XF-36 |
 
 ## 2. Disposition of every allocated item
-STATUS: IN PROGRESS, continues at 2.4
+STATUS: IN PROGRESS, continues at 2.6
 
 ### 2.1 Points for the AUDIT (slice part A: 44 lines, A-094 to A-137 = P4 AP-01 to AP-44)
 
@@ -294,6 +294,76 @@ Added-side items (manifest "also: AU4"; primary part named): A11-side facts and 
 | M2 A05 HA-03 (disposition in AU3) | A05 HA-03 | "(whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18)")" (D-42 (2) list-with-pointer form) | SEM receives historical candles only as A08's zone sets and mixes them with pushed candles in no computation of its own (P4-S183) | XF-16; XF-43 |
 
 Count, added side: 11 items, 11 A11-side entries.
+
+### 2.4 Function coverage (slice part E: 19 lines, E-044 to E-062; SEM at 970aabf)
+
+| E-ID | Function (lines) | Outcome (record IDs) |
+|---|---|---|
+| E-044 | `StructureExitManager.__init__` (L97-140) | The six configuration reads without range checks: XF-15 (ISSUE); the SL offset argument: XF-47 (MATCH); the lock and the debounce map: XF-14 |
+| E-045 | `start` (L144-161) | XF-41 (MATCH); XF-01 (the raise after start, ISSUE) |
+| E-046 | `stop` (L163-171) | XF-41 (MATCH); XF-01 (stop skipped after a raise, ISSUE) |
+| E-047 | `on_1m_close` (L175-185) | XF-41 (MATCH: never raises) |
+| E-048 | `_process_close` (L187-225) | XF-42, XF-43 (MATCH); XF-17 (no zone set, ISSUE) |
+| E-049 | `_find_open_limit_triple_trade` (L229-254) | XF-42 (MATCH); XF-06 (several trades on one symbol, ISSUE) |
+| E-050 | `_select_zone` (L256-277) | XF-43 (MATCH) |
+| E-051 | `_is_confirmed_break` (L281-298) | XF-44 (MATCH); XF-16 (synthetic candles and a negative buffer, ISSUE) |
+| E-052 | `_exit_on_break` (L300-347) | XF-03, XF-10 (ISSUE) |
+| E-053 | `_mark_exiting` (L349-363) | XF-03 (ISSUE); XF-35 (the schema comment, ISSUE minor) |
+| E-054 | `_cancel_trade_resting_exits` (L365-410) | XF-04 (ISSUE); XF-33 (its "mirror" text, ISSUE minor) |
+| E-055 | `_flatten_one` (L412-510) | XF-05, XF-06, XF-07, XF-08, XF-09 (ISSUE); XF-46 (MATCH); XF-31 (its row after a restart, ISSUE) |
+| E-056 | `_trail_sl` (L514-598) | XF-11, XF-13, XF-14, XF-16 (ISSUE); XF-45 (MATCH) |
+| E-057 | `_get_sl_leg` (L602-618) | XF-12 (ISSUE) |
+| E-058 | `_broker_mis_qty` (L620-632) | XF-59 (MATCH as a helper); XF-05, XF-06 (the callers' use, ISSUE) |
+| E-059 | `_ltp` (L634-645) | XF-59 (MATCH as a helper); XF-16 (the NaN-close fallback in the trail, ISSUE) |
+| E-060 | `_tick_for` (L647-656) | XF-59 (MATCH) |
+| E-061 | `_candle_ts` (L658-665) | XF-14 (the "" key, ISSUE) |
+| E-062 | `_now_iso` (L667-672) | XF-59 (MATCH) |
+
+Count: 19 E-IDs, 19 with an outcome.
+
+### 2.5 FH coverage (slice part F: 8 rows), branch by branch for AU4's branches
+
+| FH row | Branch | Outcome (record IDs) |
+|---|---|---|
+| FH-02 (OP L1767-1786) | Entry read under the lock; no entry: silent return | XF-48 (MATCH); its consequence for the flatten: XF-09; for A12's exits: XF-48 (Depends on P7-S132, SQ1) |
+| FH-02 | ENTRY leg → `_handle_entry_fill` | A10's branch (entry side), not audited here; noted in XF-48 |
+| FH-02 | Exit leg → `_handle_exit_fill` | XF-48, XF-49 (MATCH); a raise inside the dispatch: XF-18 (ISSUE, Depends on P7-S132, SQ3) |
+| FH-03 (OP L1817-1830) | Partially-terminated handler, exit-leg branch | XF-19 (ISSUE, with MATCH parts) |
+| FH-03 (OP L1948-1959; docstring L1931-1933) | Status-changed handler, exit-leg branch (CANCELLED, FAILED; REJECTED and EXPIRED as listed) | XF-19 (ISSUE, with MATCH parts); XF-21 (REJECTED arrives as FAILED, EXPIRED never; ISSUE) |
+| FH-04 (OM L148-171) | The orders-row write for exit-leg rows (D-52 D1) | XF-22 (ISSUE; KNOWN DEFECT contested) |
+| FH-30 (OP L2275-2528) | Map removal, leg to reason, INFO log | XF-49, XF-57 (MATCH) |
+| FH-30 | get_trade raises | XF-18 (ISSUE; Depends on P7-S132) |
+| FH-30 | get_trade returns None: CRITICAL and return | XF-32 (ISSUE, with MATCH parts: the CRITICAL return matches its text, no alert) |
+| FH-30 | Entry price, direction, product and intent | XF-25 (0.0 entry, ISSUE); XF-53 (unknown protocol, MATCH); XF-49 (direction from the row or the entry, MATCH) |
+| FH-30 | Exit price and quantity from the event | XF-23 (ISSUE); XF-27 (smaller than the trade's quantity, ISSUE) |
+| FH-30 | Costing call and its failure | XF-24 (no direction, ISSUE); XF-52 (fail-open branch, MATCH) |
+| FH-30 | Gross P&L by direction | XF-49 (MATCH) |
+| FH-30 | close_trade: ValueError branch | XF-26 (ISSUE); XF-30 (a fill after the close, ISSUE) |
+| FH-30 | close_trade: other exception, CRITICAL and return | XF-32 (ISSUE) |
+| FH-30 | Net P&L read-back; alert gate | XF-49, XF-51 (MATCH) |
+| FH-30 | OCO cancel call in a try | XF-29 (ISSUE, with MATCH parts); XF-56 (thread, MATCH) |
+| FH-30 | release_used and PositionClosed in tries | XF-49 (MATCH; release arithmetic A09's, cited) |
+| FH-30 | Trail-count copy (CO_PLUS_TGT with the SmartTgt manager) | XF-28 (ISSUE, with MATCH parts) |
+| FH-30 | Unregistrations (SmartTgt, Breakeven), call side | XF-49 (MATCH) |
+| FH-31 (OP L2243-2273) | Label from the reason, sign from net P&L, title and body | XF-51 (MATCH); the stale pointer into its signature from OM L562: XF-34 |
+| FH-32 (OP L4468-4566) | Rows read; a raise gives ERROR and return | XF-29 (ISSUE, with MATCH parts) |
+| FH-32 (OP L4568-4574, call L4501) | Adapter resolution; None gives CRITICAL and return | XF-54 (MATCH at the committed wiring; section 12 point) |
+| FH-32 | Selection: CO bracket ENTRY; SL and TGT outside the local terminal set (EXPIRED not in it; EOD never) | XF-29 (ISSUE, with MATCH parts) |
+| FH-32 | Cancel with the row's variety; raised or refused → WARNING; success → INFO | XF-29 (MATCH part for the reading of the result; ISSUE for no retry or alert) |
+| FH-33 (OM L508-707; only caller OP L2370) | Reason validation; trade read; ValueError when absent | XF-50 (MATCH); XF-26 (the shared WARNING downstream, ISSUE) |
+| FH-33 | Partial-exit WARNING; no exit quantity stored | XF-27 (ISSUE) |
+| FH-33 | The 10x ceiling | XF-25, XF-26 (ISSUE) |
+| FH-33 | Closure source derived from the reason; exit_mechanism NULL | XF-57, XF-58 (MATCH); the OWN_KILL observation: section 12 |
+| FH-33 | One transaction, compare-and-swap over OPEN, PARTIAL, EXITING; cas_no_op and ValueError; read-back | XF-50, XF-58 (MATCH) |
+| FH-33 | Comment at OM L562 pointing to "order_placer.py:2249" | XF-34 (ISSUE, minor) |
+| FH-35 (as used by FH-30 and FH-32) | `_LEG_TO_EXIT_REASON` (OP L415-419) | XF-57 (MATCH) |
+| FH-35 | `_PROTOCOL_TO_PRODUCT` (OP L425-428) and the shared PRODUCT_TO_INTENT | XF-53, XF-57 (MATCH) |
+| FH-35 | `_TERMINAL_ORDER_STATUSES` (OP L435-437) | XF-57 (not used by this code; the OCO helper's own set: XF-29) |
+| FH-35 | Other settings: `_smart_tgt_manager`, `_breakeven_manager`, `smart_tgt_config`, `emergency_exit_buffer_pct` | XF-57 (MATCH); XF-28 (the gate of the trail-count copy) |
+| FH-37 (not in the slice; cited) | `rehydrate_fill_map` (OP L773-839), call site main.py L3955 | cited only (D-49, D-52 D1), cited by XF-31 (and XF-53 for the empty-protocol case) |
+
+Count: 8 FH rows of the slice (FH-02, FH-03, FH-04, FH-30, FH-31, FH-32, FH-33, FH-35), each with an outcome for every
+AU4 branch listed (35 branch lines); FH-37 cited only.
 
 ## 3. ISSUE and UNKNOWN records
 STATUS: DONE (records XF-01 to XF-38)

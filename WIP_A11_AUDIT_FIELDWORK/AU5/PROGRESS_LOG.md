@@ -28,3 +28,4 @@
 14-Dec-2026 18:34 IST AU5 writer section 6 IN PROGRESS; corrections: slice line count 111 (sections 1 and 2), KD note in GT-27 to GT-31; continues at section 6 text
 14-Dec-2026 18:35 IST AU5 writer section 6 done; records GT-01-GT-50 totalled (26 ISSUE, 6 UNKNOWN, 18 MATCH)
 14-Dec-2026 18:35 IST AU5 writer section 7 done; records none (eleven could-not-establish items, each tied to records)
+14-Dec-2026 18:35 IST AU5 writer section 8 done; records none (seven draft questions Q-1 to Q-7, NOT asked, tied to GT-01, GT-02, GT-04, GT-10, GT-13, GT-18, GT-20)

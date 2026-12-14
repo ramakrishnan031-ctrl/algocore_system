@@ -1529,7 +1529,22 @@ terminated, so no statement here says that a path did or did not run in producti
     intent source found states it, and the code demonstrates no defect.
 
 ## 8 Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+Plain wording; none of these has been asked or raised. Each is tied to the record whose "Rama" field names it. P7-S129
+and P7-S130 are OPEN FOR RAMA already and are not restated as new questions.
+
+| No. | Draft question (NOT asked) | Record |
+|---|---|---|
+| Q-1 | When the legacy system placed the overnight protection (GTT) for a delivery trade, was it meant to check the two exit prices it computed (for example, that each was above zero and on the right side of its trigger) before sending them? | GT-01 |
+| Q-2 | When a delivery trade filled but the protection could not be placed because no live price was available or a trigger was too close to the price, was the system meant to try again, or to exit the position at once and stop all trading? | GT-02 |
+| Q-3 | If the protection was placed at the broker but the system failed to save its own record of it, was the trade still meant to be marked as "exits verified"? | GT-04 |
+| Q-4 | Was it expected that the trading account could hold shares of a symbol outside the system's own delivery trade (for example, bought by hand)? If so, how was the overnight check meant to count them? | GT-10 |
+| Q-5 | If a delivery position protected by a GTT was sold outside the system (for example, by hand), how was the close meant to be labelled and alerted: as a GTT exit, or as an outside close that needs the operator's attention? | GT-13 |
+| Q-6 | When the system failed to put the protection back on a delivery position, was the trade meant to stay under the overnight check (with a flag for review), or to leave it for the operator to handle? | GT-18 |
+| Q-7 | Once a protection record was flagged for review after an anomaly, how was the flag meant to be cleared: by the operator, by the system when the situation changed, or by some other step? | GT-20 |
+| (pointer) | Whether any documented option could set the CO_PLUS_TGT protocol for a delivery strategy: P7-S129, OPEN FOR RAMA, not restated | GT-03 |
+| (pointer) | Whether A12 examines a delivery trade lost from the memory-only exit-retry queue at the handoff, or P7's record is enough: P7-S130, OPEN FOR RAMA, not restated | GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47 |
 
 ## 9 Intent sources cited
 STATUS: IN PROGRESS

@@ -1065,8 +1065,71 @@ path that runs only with a switch setting other than the committed one.
   recorded in XF-03 and XF-04). Not considered: (a) fails (no mechanism; wording and references only).
 - Severity or impact: minor (basis: comments, line references and two unused names; they change no protective order,
   exit, close, stored status or capital figure, and the behaviour they misdescribe is recorded in XF-03 and XF-04).
-- Owner: A11 (SEM's texts); A01 (A01 M-31's stale descriptions, the A11 side here).
-- Cross-reference: P4 AP-41; L1-008 (A01 M-31, A11 side); XF-03; XF-04.
+- Owner: A11 (SEM's texts).
+- Cross-reference: P4 AP-41; XF-03; XF-04 (L1-008's A11 side, the lockstep comment and SEM's imports, is in XF-57).
+- Depends on: none.
+- Rama: no.
+
+##### XF-34 — close_trade's comment points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline (ISSUE, minor)
+- Area and flow: STUDY 6.5; an intent source in OM's close_trade (a line reference that does not match the baseline).
+- Issue category (and categories examined): intended against actual (stale intent source) (categories examined:
+  intended against actual).
+- Intended behaviour and source: "we raise the SAME ValueError the caller already maps to "already closed → skip the
+  capital release" (order_placer.py:2249)" (AU4-IS-060, OM L560-562).
+- Actual code path: OM L560-562; OP L2379-2385 (the except clause that maps the ValueError).
+- Actual behaviour and effective value: FACT: the mapping is at OP L2379 at the baseline; L2249 lies in
+  `_format_exit_alert`'s docstring (OP L2252-2261). The described behaviour itself (the caller skips the release on a
+  ValueError) is as stated.
+- Evidence and reasoning: lead: P4-S107. OM L562; OP L2249, L2379.
+- Result and classification: ISSUE (stale line reference in an intent source, named). Not considered: (a) fails (no
+  mechanism).
+- Severity or impact: minor (basis: a comment's line number; it changes no protective order, exit, close, stored
+  status or capital figure).
+- Owner: A10 (OM's text, file owner); A11 (as the FH-33 auditor).
+- Cross-reference: P4 AP-42; XF-26; XF-50.
+- Depends on: none.
+- Rama: no.
+
+##### XF-35 — The schema's comment on EXITING names only the kill switch (ISSUE, minor)
+- Area and flow: STUDY 6.8; an intent source in the schema (A03's) for the EXITING state A11 writes and accepts.
+- Issue category (and categories examined): intended against actual (incomplete intent source) (categories examined:
+  intended against actual, consistency across components).
+- Intended behaviour and source: "FIX-179 (v29): EXITING — transitional state set by kill_switch hard_kill while a
+  MARKET exit is in flight (before the fill handler / reconciler closes the row)" (AU4-IS-036, core/schema.sql
+  L155-157).
+- Actual code path: SEM L351-356 (the structure exit's EXITING write); OM L565-567, L661 (close_trade accepts EXITING;
+  comment "an emergency/HARD_KILL flatten"); ORC L1504-1505 (names HARD_KILL and the emergency flatten).
+- Actual behaviour and effective value: FACT: EXITING is also written by the structure exit (and, per the texts at OM
+  L565-567 and ORC L1504-1505, by the emergency flatten); the schema's comment names only the kill switch, and its "the
+  fill handler ... closes the row" does not hold for the structure exit's flatten (XF-09).
+- Evidence and reasoning: lead: P4-S146. core/schema.sql L155-157; SEM L351-356; OM L565-567, L661.
+- Result and classification: ISSUE (incomplete intent source, named). Not considered: (a) fails (no mechanism).
+- Severity or impact: minor (basis: a schema comment; it changes no protective order, exit, close, stored status or
+  capital figure; the structure exit's different end is recorded in XF-09).
+- Owner: A03 (the schema text); A11 (its EXITING write, as the reader of the comment).
+- Cross-reference: P4 AP-43; XF-09; XF-03.
+- Depends on: none.
+- Rama: no.
+
+##### XF-36 — `_FillEntry` describes the exit-leg protocol and direction as "not consulted", and the exit-fill handler reads both (ISSUE, minor)
+- Area and flow: STUDY 6.4 and 6.5; an intent source in OP's `_FillEntry` docstring.
+- Issue category (and categories examined): intended against actual (contradictory intent source) (categories
+  examined: intended against actual, consistency across components).
+- Intended behaviour and source: "On exit legs these fields are populated for symmetry but not consulted" (AU4-IS-043,
+  OP L491-492; the fields named before it are `side`, `sl_price`, `tgt_price`, `intent`, L488-490, and the class text
+  also names `order_protocol` / `direction` as cached "so entry-fill handling can branch", L484-486).
+- Actual code path: OP L2324 (`direction = trade_row.get("direction") or fill_entry.direction`), L2328 (product from
+  `fill_entry.order_protocol`), L2437 (OCO's `order_protocol`), L2490 (the CO_PLUS_TGT branch).
+- Actual behaviour and effective value: FACT: on exit legs the handler consults the cached `order_protocol` (product,
+  intent, OCO selection, trail-count branch) and `direction` (fallback). INTERPRETATION: read narrowly, "these fields"
+  are side, sl_price, tgt_price and intent, which the handler does not read; read as covering the class's cached fields,
+  the text is contradicted. Either way the text does not say that protocol and direction are consulted on exit legs.
+- Evidence and reasoning: lead: P4-S077. OP L484-492, L2324, L2328, L2437, L2490.
+- Result and classification: ISSUE (misleading intent source, named). Not considered: (a) fails (no mechanism).
+- Severity or impact: minor (basis: a docstring; it changes no protective order, exit, close, stored status or capital
+  figure).
+- Owner: A10 (OP's text, file owner); A11 (FH-30 auditor).
+- Cross-reference: P4 AP-44; XF-49; XF-57.
 - Depends on: none.
 - Rama: no.
 

@@ -15,3 +15,4 @@
 14-Dec-2026 13:12 IST AU4 writer section 3 in progress; records XF-25-XF-27 (XF-24 KD (c) wording amended)
 14-Dec-2026 13:13 IST AU4 writer section 3 in progress; records XF-28-XF-30
 14-Dec-2026 13:14 IST AU4 writer section 3 in progress; records XF-31-XF-33
+14-Dec-2026 13:15 IST AU4 writer section 3 in progress; records XF-34-XF-36 (XF-33 cross-reference corrected)

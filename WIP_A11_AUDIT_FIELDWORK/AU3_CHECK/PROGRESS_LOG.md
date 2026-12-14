@@ -45,3 +45,7 @@
 14-Dec-2026 16:32 IST AU3 checker correction: registry reason lines re-read at 970aabf (STM reason EM L190, BEM reason EM L338, SBM reason EM L342); earlier 'EM L187'/'EM L337' in rows SB-02, D.2, D.3 corrected by sed
 14-Dec-2026 16:32 IST AU3 checker backup 'AU3 checker section G done' SAVED AND VERIFIED at a724a9df
 14-Dec-2026 16:33 IST AU3 checker section I done; 9 observations
+14-Dec-2026 16:33 IST AU3 checker backup 'AU3 checker section I done' SAVED AND VERIFIED at eb2f1d65
+14-Dec-2026 16:34 IST AU3 checker clone checks at the end: (i) 5537631d1fcfc732617cc02c9da02064518fbf51 MATCH; (ii) [nothing] MATCH; (iii) 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH; (iv) [nothing] MATCH; (v) prints .git/index of the legacy clone: MISMATCH; draft SHA-256 c116205c...461f MATCH
+14-Dec-2026 16:34 IST AU3 checker conduct note: at 16:33:17 IST I ran 'git -C <repo> status --porcelain' WITHOUT --no-optional-locks (not the prescribed form) in algocore_system and in the legacy clone; git refreshed and rewrote each repository's .git/index (mode now -rw-r--r--, mtime 16:33:17 IST). HEAD, working trees and status unchanged. This is a write outside AU3_CHECK; not repaired (a chmod would be a further write); reported in section H and the hand-back
+14-Dec-2026 16:34 IST AU3 checker section H done; all sections A-I DONE; final backup next

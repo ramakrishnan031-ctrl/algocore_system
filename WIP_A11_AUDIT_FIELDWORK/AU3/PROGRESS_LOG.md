@@ -29,3 +29,4 @@
 14-Dec-2026 13:35 IST AU3 writer CORRECTION: the 13:34 line 'section 8 done' was logged before section 8 was written (an edit had failed and a duplicate section 8 heading had been left by the section 7 edit); the duplicate heading is removed and section 8 is now written; backup 60aea182 held section 8 still IN PROGRESS
 14-Dec-2026 13:35 IST AU3 writer section 8 done; Q1-Q5 (SB-01, SB-02, SB-03/04/32, SB-06/05, SB-19), not asked
 14-Dec-2026 13:37 IST AU3 writer section 9 done; intent sources AU3-IS-001-AU3-IS-048 (quotes re-checked at 970aabf; BEM L88-L89 citation corrected to L89-L90 in SB-25)
+14-Dec-2026 13:37 IST AU3 writer section 10 done; none

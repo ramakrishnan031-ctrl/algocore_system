@@ -1620,7 +1620,10 @@ Quoted words are copied from the lines given; "..." marks an omission.
 | AU3-IS-048 | orders/structure_exit_manager.py L545-L547 | "WRONG-SIDE pre-check (root-cause; mirror smart_tgt_manager.py:861-878). A LONG SL must sit below LTP, a SHORT SL above it — else the move would be an instant stop-out. Pre-check; do NOT send-and-let-broker-reject." | SB-05, SB-06 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:37 IST)
+
+None. Every record carries "Depends on: none". P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA; none of them is
+answered, chosen or assumed here, and no AU3 result turns on any of them.
 
 ## 11. Records observations (not counted)
 STATUS: IN PROGRESS

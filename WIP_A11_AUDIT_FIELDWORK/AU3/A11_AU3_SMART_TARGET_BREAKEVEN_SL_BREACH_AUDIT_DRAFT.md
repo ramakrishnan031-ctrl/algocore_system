@@ -1184,7 +1184,7 @@ STATUS: DONE (14-Dec-2026 13:28 IST); records SB-01 to SB-33 (30 ISSUE records, 
   `market_protection` (a parameter at ZA L505); a placement failure logs CRITICAL only (L238-L242), with no second
   alert; success logs CRITICAL (L233-L236) and writes the trade (SB-28).
 - Actual behaviour and effective value: the operator is told an exit "fired" whether or not it is placed, at ERROR;
-  the order is a marketable LIMIT at LTP ± the buffer (default `EMERGENCY_EXIT_BUFFER_PCT`, SBM L33-L35, L50).
+  the order is a marketable LIMIT at LTP ± the buffer (default `EMERGENCY_EXIT_BUFFER_PCT`, SBM L34, L51).
 - Evidence and reasoning: lead: P3-S076, P3-S077, P3-S078, P3-S079; A04 OA-16. The order type: FIX-181 names and
   replaces "MARKET" and its test agrees: MATCH with a recorded conflict. The severity: the docstring (CRITICAL) and the
   test (ERROR) conflict and neither names the other; the code follows the test: ISSUE. The timing and wording of the
@@ -1303,7 +1303,8 @@ STATUS: DONE (14-Dec-2026 13:28 IST); records SB-01 to SB-33 (30 ISSUE records, 
   status filter (L196-L198, L223-L235, L264-L269, L406-L412; SB-23); its tracking ends only at OP L2517-L2526. SBM
   examines OPEN or PARTIAL trades with no SL row in the accepted set (L140-L158) and reads no `exit_reason`, no
   `reconciliation_status` (SB-26), no TGT or EOD row and no other path's state. No manager reads another's state
-  (P3-S088). The only cross-path guard found: config_auditor finding A4 (L222-L238, Severity.BLOCK) and main.py
+  (P3-S088): SBM compares the LTP with `sl_initial` only (SBM L110, L116-L120; SB-35), so a stop that STM or BEM has
+  advanced is not its reference. The only cross-path guard found: config_auditor finding A4 (L222-L238, Severity.BLOCK) and main.py
   L3436-L3443, which refuse to start (return 3) when `structure_exit_enabled` is true and an enabled strategy has
   `trailing_sl_enabled` true; structure exit takes LIMIT_TRIPLE trades only (structure_exit_manager L233, L245), so it
   does not reach STM's CO trades.

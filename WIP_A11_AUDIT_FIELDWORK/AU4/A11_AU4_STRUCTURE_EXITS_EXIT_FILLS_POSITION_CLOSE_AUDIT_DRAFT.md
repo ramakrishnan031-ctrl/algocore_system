@@ -268,7 +268,12 @@ path that runs only with a switch setting other than the committed one.
   when larger than the trade's qty_filled; only the first matching trade is marked EXITING (L192, L254, L317).
   INTERPRETATION: with two open LIMIT_TRIPLE trades on one symbol, the flatten would close both positions while the
   second trade stays OPEN with its own resting SL and TGT live, which could then fill and open a reverse position.
-- Evidence and reasoning: lead: P4-S043. The single-trade case does what AU4-IS-018 says; the multi-trade case, which
+  FACT: `abs()` drops the broker quantity's sign (L631) and the side comes from the local direction (L434), as the
+  parity note intends ("live qty is signed, paper qty already abs — abs() covers both", AU4-IS-024, SEM L621-623).
+  INTERPRETATION: where the symbol's net MIS position is opposite to the trade's direction (possible in the multi-trade
+  case, for example a LONG and a SHORT trade on one symbol, or with a position the system did not open), the flatten
+  adds that quantity in the same direction as the position instead of closing it.
+- Evidence and reasoning: lead: P4-S043, P4-S181 (the abs() clause). The single-trade case does what AU4-IS-018 says; the multi-trade case, which
   the code anticipates at L249-253, is not reconciled with the per-symbol quantity.
 - Result and classification: ISSUE, with MATCH parts (MATCH for one trade per symbol; weakness of logic for the case the
   code anticipates). KNOWN DEFECT not considered: (a) fails (no mechanism for the multi-trade case).
@@ -545,7 +550,7 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
-##### XF-16 — Synthetic candles are not told apart: they drive the trail, and with a negative break_buffer_pct one could confirm a break (ISSUE, with an UNKNOWN part, latent)
+##### XF-16 — Candle inputs are not checked: synthetic candles drive the trail and, with a negative break_buffer_pct, could confirm a break; a NaN close passes the trail's wrong-side guard when the quote fails (ISSUE, with an UNKNOWN part, latent)
 - Area and flow: STUDY 6.2, 6.3 and 6.12; the 1-minute close callback's input (A05's CandleData; call and use only).
 - Issue category (and categories examined): weakness (input handling); intended against actual (categories examined:
   intended against actual, logic, consistency across components, weakness).
@@ -562,12 +567,24 @@ path that runs only with a switch setting other than the committed one.
   which records no trade, would confirm a break (symmetrically for SHORT). FACT: synthetic candles carry their own
   minute ts and so pass the debounce and drive the trail like real ones; the wrong-side guard then uses the quote, or
   the synthetic close as fallback (L548).
-- Evidence and reasoning: lead: P4-S031, P4-S073. A break confirmed on a candle with no trades conflicts with SE3's
-  "candle CLOSE" requirement only where the key is set outside its stated direction.
-- Result and classification: ISSUE (latent weakness for the break part), with an UNKNOWN / NOT ESTABLISHED part
-  (whether synthetic candles were meant to drive the trail: no source, and no defect is demonstrated by the code).
-  KNOWN DEFECT not considered: (a) fails (no mechanism distinguishes synthetic candles).
-- Severity or impact: latent (needs a negative break_buffer_pct and the switch setting).
+  FACT (candle values): SEM checks no candle value for NaN. A NaN close makes both break tests False (L288-295), so the
+  trail runs; the zone is selected on the candle's high (LONG) or low (SHORT) (L214-215) and the proposal and the
+  only-tighten test use the band and the stored stop (L526-543); when the quote fails or is not positive, `_ltp`
+  returns the close as fallback (L548, L637-645), and for a NaN both `ltp <= new_sl` and `ltp >= new_sl` are False
+  (Python float semantics; INTERPRETATION), so the wrong-side guard passes and the modify is sent (L549-571). The
+  docstring's intent for the fallback is "so a quote hiccup never blocks a guard" (SEM L635-636); with a NaN close the
+  guard is not applied at all. Whether the candle store ever emits a NaN close: UNKNOWN / NOT ESTABLISHED (A05's).
+- Evidence and reasoning: lead: P4-S031, P4-S073, P4-S181 (as corrected at the P4 check). A break confirmed on a candle
+  with no trades conflicts with SE3's "candle CLOSE" requirement only where the key is set outside its stated
+  direction. The NaN case defeats the wrong-side guard that SEM L545-547 describes ("Pre-check; do NOT
+  send-and-let-broker-reject").
+- Result and classification: ISSUE (latent weakness for the break part and for the NaN-close part), with an UNKNOWN /
+  NOT ESTABLISHED part (whether synthetic candles were meant to drive the trail: no source, and no defect is
+  demonstrated by the code; whether a NaN close occurs). KNOWN DEFECT not considered: (a) fails (no mechanism
+  distinguishes synthetic candles or checks candle values).
+- Severity or impact: latent (break part: needs a negative break_buffer_pct and the switch setting; NaN part: needs a
+  NaN close from the candle store, a failed or non-positive quote on the same candle and the switch setting). Not minor:
+  the NaN part bears on a protective order (a stop moved without the wrong-side check).
 - Owner: A11 (the use); A05 (the synthetic candles and the read API, A05 CA-05 and CA-25 kept).
 - Cross-reference: P4 AP-17; L1-059 (A05 CA-05, added side, disposition in AU3); R-43 (A05 CA-25, added side,
   disposition in AU3); M2 A05 HA-03 (added side, disposition in AU3); XF-15; XF-44.

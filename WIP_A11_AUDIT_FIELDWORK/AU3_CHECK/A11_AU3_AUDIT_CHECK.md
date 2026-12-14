@@ -6,11 +6,11 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:12 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:13 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
-STATUS: IN PROGRESS (SB-01 to SB-40 written; continues at SB-41, draft L1442)
+STATUS: DONE (14-Dec-2026 16:13 IST); records SB-01 to SB-43
 
 Every code fact below was re-opened at 970aabf by the checker. "SYS" is config/system_config.yaml; the other short
 names are the draft's (STM, BEM, SBM, OP, SS, SCH, EM, CL, ZA, CS, ORC, CO). AU3C-IS IDs are section D.2.
@@ -57,6 +57,17 @@ names are the draft's (STM, BEM, SBM, OP, SS, SCH, EM, CL, ZA, CS, ORC, CO). AU3
 | SB-38 | CONFIRMED | STM L150-L151, L171, L215, L358-L373 (filter by `instrument_token` in a list comprehension over `_tracked`, L366-L370), L804; CS L197-L201 (idempotent), L203-L209 (no-op), L211-L217. Open point 8: the build specification also says "Fast path: dict lookup by instrument_token" (AU3C-IS-004, module_32 L136), and the code scans `_tracked` instead; the set of trades processed per candle is the same (every tracked trade whose token equals the candle's), so the difference is performance only and no ISSUE part is needed; the writer's treatment is right. Note for proposed SB-44: the loop L372-L373 has no `try`, so an exception in one trade's `_process_candle` skips the remaining matching trades for that candle (the candle store logs it, CS L364-L368). |
 | SB-39 | CONFIRMED | STM L153-L155 (`set_instrument_cache`; main.py L2989), L228-L231 (`disable` under `_lock`), L320-L323, L325-L328, and the docstrings quoted correctly. MATCH right; the unlocked reads are SB-08's and the uncalled `disable` SB-01's. |
 | SB-40 | CORRECTED (result unchanged: MATCH) | SYS L641-L646 and CL L1671-L1701 confirmed (extra "forbid"; validator L1693-L1701); OP L2230-L2231; STM L509, L514 (the two fractions read), L107, L110; main.py L2986-L2987; capacity.py L127 (`stg = sc.get("smart_tgt", ...)`). One item is misfiled under "Literals with no key": SBM's buffer. SBM takes `emergency_exit_buffer_pct` as a constructor parameter (SBM L51, default `EMERGENCY_EXIT_BUFFER_PCT`, orders/price_math.py L124), and a key exists: `capital.emergency_exit_buffer_pct` (SYS L206, committed 0.01, "FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)"; CL L351 with validator L374-L379), passed to the kill switch (main.py L2250) and OP (main.py L3084); price_math L123 says the constant is "Overridable via capital.emergency_exit_buffer_pct" (AU3C-IS-018). No code constructs SBM, so nothing passes the key; the committed key value equals the default. Change: move SBM's buffer out of "Literals with no key" and state "keyed (`capital.emergency_exit_buffer_pct`), not wired to SBM (never constructed); committed value equal to the default (FACT about the file)". `check_interval_sec` 5.0 (SBM L50) is a constructor parameter with no key: right as written. |
+| SB-41 | CONFIRMED | BEM L276-L294, L406-L412; SBM L140-L158, L213-L229, L256-L283; no non-test constructor of either class; algocore_system 02_REPOSITORY_AND_FILE_MAP.md L3515 quoted exactly ("`orders` \| 2 \| 714 \| not import-reachable from an entry point"); EM L335-L342; BM8 L20. MATCH (the calls exist and are unreachable, as the registry and the file map state) right. |
+| SB-42 | CONFIRMED | main.py L85 (import), L1603 (parameter), L1753 (stop), L2964-L2971 (dispatcher: candle store and shadow tracker only), L2973-L2988, L2989, L2991-L2994 (mark_reconnect then on_reconnect), L3071-L3072, L3976, L4255. MATCH for the consumer map as wired right. Pointer only: the map is complete as to consumers; what feeds them (no committed `subscribe()` call except OP L3404) is proposed SB-46. |
+| SB-43 | CONFIRMED | BEM L100-L102, L104-L112, L116-L157 (0.001 skip L128-L133; idempotent L134-L136; defaults L123-L125), L159-L166, L182-L184, L244-L252 (example LONG 100, target 110, 40 → 104.0 re-computed); orders/price_math.py L27; SBM L69-L70, L72-L80, L82-L100 (guard L85-L86, cache L88-L90, double test L92-L100), L50, L290-L295. MATCH right; the ISSUE parts are cross-referenced. Pointer: what the throttled check does on the tick thread (lock held across query, alert and placement; no handler) is proposed SB-45, not an ISSUE part of this row's throttle. |
+
+A.1 Totals of section A: 43 records checked (SB-01 to SB-43): CONFIRMED 28 (SB-01, 05, 09, 10, 11, 13, 14, 15, 17,
+21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 38, 39, 41, 42, 43); CORRECTED 15 (SB-02, 03, 04, 06, 07, 08,
+12, 16, 18, 19, 20, 24, 33, 36, 40); NOT SUPPORTED 0; OUT OF SCOPE 0. Result changes: 1 (SB-02: ISSUE → MATCH (with
+a recorded conflict)). Changes inside a result: SB-04 loses its MATCH part (ISSUE); SB-19 gains a MATCH part (ISSUE with
+a MATCH part); SB-06 gains the P3-M02 ISSUE part. KNOWN DEFECT condition changes: SB-02 (d) contested → fails (result
+now MATCH); SB-04 token map (d) fails → holds; SB-07 (d) contested → holds; SB-12 (c) split into "fails" (rows) and "not
+established" (0.0 quote). No KNOWN DEFECT is given by the checker: in every changed case condition (c) still fails.
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
 STATUS: IN PROGRESS

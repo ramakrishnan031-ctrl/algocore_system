@@ -254,7 +254,109 @@ Part G (15 lines; draft 2.6) and part H (2 lines)
 | H P4-S191, P4-S193, P5-S121 | carried unchanged | CONFIRMED | P4-S191 and P7-S126 are the basis for XF-09's end (section A). |
 
 ## Section C — Proposed new records (full form) and missed items
-STATUS: IN PROGRESS
+STATUS: DONE (2 proposed records, XF-60 and XF-61; 5 items considered and not proposed)
+
+##### proposed XF-60 — A raise inside the flatten, after the EXITING mark and the cancels, ends the break exit with no flatten order and no alert; the trade stays EXITING with its resting exits cancelled (ISSUE, latent; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.2 and 6.11 (H32, errors); the break exit `_exit_on_break` (E-052) and `_flatten_one` (E-055),
+  with `_ltp` (E-059).
+- Issue category (and categories examined): failure handling; intended against actual; weakness (detection of an
+  unprotected position, operator awareness) (categories examined: intended against actual, logic and calculation
+  (non-finite values), flow and state, failure handling, weakness).
+- Intended behaviour and source: `_flatten_one`: "Reverse-aware single-position flatten: marketable LIMIT (LTP ± emergency
+  buffer), MARKET fallback ... Best-effort — never raises." (AU4-IS-018, SEM L413-418); `_exit_on_break`: "SE5: EXITING →
+  cancel resting SL+TGT → reverse-aware flatten. STRICT order; abort (and retry next candle) if EXITING cannot be
+  marked." (SEM L301-302), and step 2's purpose "cancel resting SL + TGT (so a late leg-fill can't re-open a naked pos)"
+  (SEM L324); `_ltp`: "Fallback on any miss so a quote hiccup never blocks a guard" (SEM L635-636); A09's helper
+  documents only "Raises: ValueError: exit_side not "BUY"/"SELL", or ltp <= 0." (PM L141-142). All HISTORICAL.
+- Actual code path: SEM L317 (mark EXITING, no predicate, XF-03) → L325 (`_cancel_trade_resting_exits`: broker cancels and
+  CANCELLED rows, XF-04) → L328 `self._flatten_one(trade, symbol, is_long)` with no try around the call → L436 `ltp =
+  self._ltp(symbol, fallback=0.0)` → L437 `if ltp and ltp > 0:` (true for +inf) → L438 `marketable_limit_price(exit_side,
+  ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)`, outside the place try (L444-458) → PM L145 lets +inf pass, L150 or L152 call
+  `round_to_tick(inf × (1 ∓ 0.01), tick, ...)` → PM L48-56: `Decimal(str(price))` is Decimal('Infinity') and
+  `(d_price / d_tick).quantize(Decimal("1"), rounding=...)` raises decimal.InvalidOperation (a subclass of Exception;
+  checker's script AU4_CHECK/tools/semantics_check.py on literals) → the raise leaves `_flatten_one` and `_exit_on_break`
+  (the alert block L331-347 is not reached) → `on_1m_close` L179-185 logs ERROR "structure_exit_manager.on_close_error".
+  Second route (paper only): `_ltp`'s `float(getattr(q, "last_price", 0.0) or 0.0)` at L644 lies outside its try
+  (L637-640); the live adapter already casts `last_price` with `float()` inside get_quote (ZA L1787), so a non-numeric
+  value can reach L644 only from the injected paper quote provider (ZA L1741-1755).
+- Actual behaviour and effective value: FACT: after such a raise the trade is EXITING (SEM L351-356), its resting SL and
+  TGT have been sent cancels and written CANCELLED (L365-410), no flatten order is placed, no 'EOD' row is inserted, and
+  no break alert is sent; the only trace is the ERROR line. On later candles the trade is no longer selected (SS
+  L1207-1250 returns OPEN or PARTIAL only), so SEM does nothing more for it. A12's stuck-EXITING check acts after the
+  stuck timeout (ORC L1500-1551; 30 minutes at SYS L474, FACT about the file): with the position still held it resumes
+  the trade to OPEN (ORC L1540-1545, L1553); what re-protects it then is A12's (pointer). INTERPRETATION: between the
+  raise and A12's resolution the position is open at the broker with no protective order and no alert. Whether a quote
+  ever carried an infinite (or, in paper, non-numeric) last price: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: SEM L301-347, L412-458, L634-645; PM L30-57, L127-153; ZA L1741-1755, L1785-1787; SS
+  L1207-1250; ORC L1500-1553; SYS L474; checker's semantics script. Lead (cross-part, cited only): P7-S101 row 9
+  ("STM, BEM, SBM, SEM ... +inf: a raise in Decimal rounding", INTERPRETATION) and P7-S118 point 15 ("No A11 exit path
+  tests for a non-finite price"), which name the raise but not SEM's resulting state; P4-S181 (as corrected) covers NaN
+  and non-positive values only.
+- Result and classification: ISSUE (a failure-handling weakness the code demonstrates: the strict order leaves the trade
+  marked and unprotected when the step after the cancels raises, against "never raises" and SE5's stated order). KNOWN
+  DEFECT considered: (a) holds (the `ltp > 0` branch and the helper are the mechanism for the LTP case); (b) holds
+  (Decimal('Infinity').quantize raises for certain); (c) not established (no source shows that an infinite quote arises
+  under the documented set-up); not given.
+- Severity or impact: latent (switch setting, a strategy set that yields an MIS LIMIT_TRIPLE trade, and a quote value not
+  established). Not minor: it bears on protective orders (cancelled), an exit (not placed), the stored status (EXITING)
+  and the detection of an unprotected position.
+- Owner: A11 (SEM); A09 (the helper's documented raises, call only); A04 (get_quote and the paper quote provider,
+  pointer); A12 (stuck-EXITING resolution and re-protection, pointer).
+- Cross-reference: XF-03; XF-04; XF-05; XF-09; XF-10; XF-46; XF-59; P7-S101 row 9 and P7-S118 point 15 (AU7's
+  cross-part side; L1-085 as P7-S101 answers it).
+- Depends on: none.
+- Rama: no.
+
+##### proposed XF-61 — A raise in close_trade's read-back after its commit is logged "close_trade_failed" and skips the OCO cancel, release_used and PositionClosed for a trade that is CLOSED (ISSUE; runtime part UNKNOWN; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.5 and 6.11 (H32); the exit-fill handler's close step (FH-30) and close_trade's read-back
+  (FH-33).
+- Issue category (and categories examined): failure handling; flow and state; weakness (audit-trail integrity)
+  (categories examined: intended against actual, flow and state, failure handling, weakness).
+- Intended behaviour and source: the handler "Close[s] the trade and release[s] used capital on SL/TGT/EOD fill ...
+  finalizes the trade row (OrderManager.close_trade), releases used capital (FundManager.release_used), publishes
+  PositionClosed, and unregisters from SmartTgtManager when applicable" (AU4-IS-046, OP L2277-2282); the OCO cancel
+  exists "so a late fill can't re-open a naked position after we've already claimed the exit" (AU4-IS-051, OP
+  L2427-2428); close_trade returns the row "read-back for caller (persisted truth)" (OM L707). The failure policy (OP
+  L2284-2292) names a None trade, a ValueError and failures of release, publish and unregister; it does not name a raise
+  from close_trade after its write. HISTORICAL.
+- Actual code path: OM L640-674 (`with self._store.transaction()`: the UPDATE to CLOSED commits when the block ends),
+  L695-706 (INFO "trade_closed"), L707 `return self.get_trade(trade_id)` (OM L756-761: `fetch_one`, outside the
+  transaction and outside any try); OP L2386-2392 (`except Exception`: `log_exception`, CRITICAL
+  "order_placer.close_trade_failed", return) before the alert (L2404-2425), the OCO cancel (L2433-2444), release_used
+  (L2448-2468), PositionClosed (L2472-2486) and the trail-count copy and unregistrations (L2488-2526).
+- Actual behaviour and effective value: FACT: when the read-back raises, the trade row is already CLOSED with its P&L and
+  costs, but the sibling exit leg is not cancelled, used capital is not released, no PositionClosed is published, the
+  CO_PLUS_TGT trail count is not copied and the managers are not unregistered; the CRITICAL line says the close failed
+  although it was written. INTERPRETATION: the live sibling can then fill and take the double-close branch (XF-26,
+  XF-30), and the capital stays used until a backstop corrects it (OP L2468's "reconciler's CAPITAL_DRIFT check",
+  A12's, pointer). Whether such a read failure occurred: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: OM L640-707, L756-761; OP L2277-2292, L2369-2392, L2404-2526. Not covered by XF-32 (whose
+  subject is routes that leave the trade open) nor by XF-49/XF-50 (MATCH for the sequence and the transaction).
+- Result and classification: ISSUE (a failure-handling weakness the code demonstrates: a won close is handled as a failed
+  one, against the handler's stated sequence). KNOWN DEFECT considered: (a) holds (the `except Exception` branch); (b)
+  holds (any raise from L707 takes that branch and skips the later steps); (c) not established (no source shows the
+  read-back failing after a committed write under the documented set-up); not given.
+- Severity or impact: no "latent" word (a store read failure is not one of BRIEF_AUDIT_COMMON 5's latent kinds; same
+  basis as XF-18). Not minor: it bears on a protective sibling, a capital release and audit-trail integrity.
+- Owner: A11 (the handler's branch); A10 (close_trade and the file, OM); A12 (the backstop, pointer).
+- Cross-reference: XF-18; XF-26; XF-30; XF-32; XF-49; XF-50.
+- Depends on: none (the exception does not escape the handler, so P7-S132 SQ3 does not apply).
+- Rama: no.
+
+Items considered and not proposed (for Claude's information; no record):
+1. OP L2340-2341 (`float(event.avg_fill_price)`, `int(event.filled_qty)`) lie outside any try: a raise there escapes the
+   handler like XF-18's (the SQ3 route); the monitor builds both fields as numbers (MON L989-990, L1006-1007), so no
+   case is shown; covered in kind by XF-18.
+2. A NaN gross P&L would be stored as SQLite NULL, the read-back `net_pnl` would be None (OP L2394 keeps a present None)
+   and `float(None)` would raise inside the alert and PositionClosed tries (ERROR lines only); a NaN fill price is
+   replaced at MON L990, and non-finite prices on this path are P7-S101 row 4's (AU7); not proposed.
+3. If `cost_breakdown.total` raised after `round_trip_breakdown` returned (OP L2347-2353), the cost columns would be
+   written from the breakdown while charges is 0.0; no case is shown; not proposed.
+4. After a restart A12's EOD square-off rows close through `_handle_exit_fill` (XF-48 correction); the A11 side is the
+   same receiving mechanism as XF-31; the classification of A12-placed exits is P7-S132 SQ1's (OPEN FOR RAMA); no A11
+   record proposed; put to Claude (section H, scope note 6).
+5. OP L3817-3825 (the emergency flatten's `_mark_trade_exiting`) writes EXITING with no status predicate; it is P2's
+   emergency exit (AU2/AU3 side), found only while checking XF-35; pointer only, not AU4's record.
 
 ## Section D — Intent-source re-search (one row per Document 04 section 5.1 family), added sources, corrections
 STATUS: IN PROGRESS

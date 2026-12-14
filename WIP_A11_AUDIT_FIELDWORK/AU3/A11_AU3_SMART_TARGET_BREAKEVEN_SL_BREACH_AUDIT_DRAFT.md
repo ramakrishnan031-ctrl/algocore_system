@@ -20,9 +20,13 @@ STATUS: DONE (14-Dec-2026 13:05 IST)
 ### 1.1 Clone checks, inputs read, code read, searches run
 
 Clone checks at start (14-Dec-2026 12:47 IST; AU3/START_LOG.md): legacy HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb
-(MATCH); legacy `git status --porcelain` empty (MATCH); write-bit search over the legacy clone empty (read-only, MATCH);
+(MATCH); legacy `git status --short` empty (MATCH); write-bit search over the legacy clone empty (read-only, MATCH);
 algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51 (MATCH); its status empty (MATCH). The 19 pinned files
-matched their SHA-256 values. Clone checks at end: section 1.1 end note below (filled at the end of the run).
+matched their SHA-256 values. Clone checks at end (14-Dec-2026 13:39 IST; AU3/START_LOG.md): legacy HEAD
+970aabf3c78d777d9d34549e021f7c8e756c7bdb (MATCH); legacy `git status --short` empty (MATCH); write-bit search over the
+legacy clone empty (read-only, MATCH); algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51 (MATCH); its
+status empty (MATCH). The tool pins (tools/backup_wip_audit.sh, tools/scan_identifiers.py) matched at start, at the two
+resumes after a context summary (12:54 and 13:23 IST) and again at the end (13:40 IST).
 
 Inputs read in full: briefs/BRIEF_AUDIT_COMMON.md; briefs/BRIEF_AU3.md; the direction
 (A11_AUDIT_INVESTIGATION_DIRECTION_FOR_CLAUDE_2026-12-13.txt); the plan checkpoint REV1; the manifest REV2 (headers,
@@ -107,7 +111,7 @@ Severity words are used only with their basis stated; "minor" is not used as a s
 - Q7 (share): states and sources of truth (memory `_tracked`, `smart_tgt_state`, `orders` rows, the broker's order) and
   where they diverge: SB-08, SB-11, SB-13, SB-14, SB-15, SB-28, SB-37; UNKNOWN parts SB-31, SB-33.
 - Q8 (keys AU3's code reads): SB-01, SB-19, SB-40, SB-24 (strategy fields `trailing_sl_*`), SB-18 (literal tick 0.05),
-  SB-25 (BEM retry literals), SB-29 (SBM's interval and buffer); literals with no key are listed in SB-40.
+  SB-25 (BEM retry literals), SB-27 and SB-43 (SBM's buffer and interval); literals with no key are listed in SB-40.
 
 ## 2. Disposition of every allocated item
 STATUS: DONE (14-Dec-2026 13:12 IST). Every line of AU3_ALLOCATION.txt appears once below: section A (29) in 2.1,

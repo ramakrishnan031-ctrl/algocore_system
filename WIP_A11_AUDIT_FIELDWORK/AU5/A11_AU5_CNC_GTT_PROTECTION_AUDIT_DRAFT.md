@@ -975,6 +975,93 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Rama: Rama's intent would be needed on whether a failed re-protect was meant to keep the trade under the GTT
   monitor; nothing is raised.
 
+##### GT-19 — The pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.6; Y1 pre-open queue: `_queue_preopen` and `_drain_preopen` at the first in-hours pass.
+- Issue category (and categories examined): flow and state; intended against actual. Examined also: failure handling,
+  weakness.
+- Intended behaviour and source: "Y1: recreate every queued pre-open GTT on the first in-hours cycle, fetching a fresh
+  row each time (state may have changed since queuing)." (AU5-IS-037); the pass comment: drain "BEFORE the broker
+  gather, so the main loop sees the freshly-recreated GTTs as healthy rather than "missing" off a now-stale snapshot."
+  (CGM L116-118); the header "QUEUE pre-open (Y1) + WARN" (AU5-IS-025).
+- Actual code path: CGM `_queue_preopen` L668-673 (queued `qty = held`); `_drain_preopen` L675-689 (queue copied and
+  cleared under the lock L678-680; `get_active_gtt_for_trade` L683; skip if None L684-686; `_recreate(r,
+  int(spec["qty"]), old_status="EXPIRED", ...)` L687-688); `reconcile` L119-122 (drain before the gather).
+- Actual behaviour and effective value: FACT: the drain runs before the gather and re-fetches only the row (MATCH
+  part: the row is re-read and a gone row is skipped, as the docstring says); it does not re-read the broker GTT list or
+  the holding, and places a fresh GTT for the quantity queued before the open, retiring the row as EXPIRED. The queue
+  is in memory only (CGM L94).
+- Evidence and reasoning: lead: P5-S077. INTERPRETATION: (1) if the GTT that looked missing before the open is listed
+  again, the drain places a second GTT and retires the row of the live first one; the same pass's sweep then finds the
+  first GTT active with a non-ACTIVE row and deletes it (CGM L347-357), so two GTTs stand briefly; (2) if the holding
+  changed since queuing, the new GTT carries the old quantity and the next pass's mismatch rung deletes it and latches
+  the row (GT-21). The docstring's "state may have changed" is honoured for the row only.
+- Result and classification: ISSUE, with MATCH parts (row re-fetch; drain before the gather). FACT; INTERPRETATION.
+  KNOWN DEFECT considered: (a) holds (the re-fetch); (b) fails (the outcome depends on whether the GTT reappears or the
+  holding changes, not certain); (c) not established. Not given.
+- Severity or impact: latent (needs a GTT listed again, or a holding change, between the pre-open pass and the first
+  in-hours pass). Not minor if reached (a duplicate GTT, or a GTT deleted by the mismatch rung).
+- Owner: A11.
+- Cross-reference: AP-22; GT-18; GT-21; GT-32 (the queue's loss at a restart).
+- Depends on: none.
+- Rama: no.
+
+##### GT-20 — No code clears `needs_review`, while the store's and CGM's texts describe a clear "until the operator clears it or the state changes" (ISSUE)
+- Area and flow: STUDY 7.6 and 7.7; the Y2 latch on a gtt_state row.
+- Issue category (and categories examined): intended against actual; flow and state. Examined also: weakness
+  (detection and recovery).
+- Intended behaviour and source: "Y2: latch (1) / clear (0) the needs_review flag so an anomaly alerts ONCE per state
+  rather than every reconcile cycle." (AU5-IS-040); "Y2: an anomaly already flagged for manual review -> stand down
+  (no re-alert, no auto-act) until the operator clears it or the state changes." (AU5-IS-031); the test expects a
+  second pass to return "needs_review:<symbol>" with no new CRITICAL (AU5-IS-055).
+- Actual code path: SS `set_gtt_state_needs_review` L2404-2412; callers (git grep, non-test .py, .sh, .sql): CGM L646
+  and L661, both with 1; CGM `_handle_row` L495-496 (returns before any comparison); readers: CGM L495 and the ops
+  dashboard's display read (ops_dashboard/backend/readers/db_reader.py L972, not A11's).
+- Actual behaviour and effective value: FACT: no code path writes 0; a latched ACTIVE row returns "needs_review" on every
+  pass before the status or holding is read, so a change of state never clears it; the row stays ACTIVE, so the trade
+  stays excluded from the reconciler's checks (ORC L866-870). The once-only alert matches the test (MATCH part).
+- Evidence and reasoning: lead: P5-S093, P5-S052; L1-024. INTERPRETATION: after a quantity mismatch (GT-21) the
+  position has no broker GTT, is not reconciled by the monitor and is excluded from the reconciler, with no repeat
+  alert, until a manual database change; "or the state changes" is not implemented. Whether an operator procedure
+  outside the code cleared rows is UNKNOWN / NOT ESTABLISHED.
+- Result and classification: ISSUE, with a MATCH part (alert once). FACT; INTERPRETATION. KNOWN DEFECT: not considered:
+  (a) fails (no clearing mechanism exists).
+- Severity or impact: not minor: it affects recovery and the detection of an unprotected position. No other severity
+  word.
+- Owner: A11 (the stand-down and the absent clear); A03 (the setter, unchanged).
+- Cross-reference: AP-23; AP-30 (SS L2405-2406, CGM L493-494); L1-024 (A11 side); GT-21; GT-18; GT-24.
+- Depends on: none.
+- Rama: Rama's intent would be needed on how a latched row was meant to be cleared; nothing is raised.
+
+##### GT-21 — A quantity mismatch deletes the GTT, latches the row and keeps it ACTIVE, as designed; the alert says "Wrong-qty GTT cancelled" whether or not a GTT was present or deleted (ISSUE, with MATCH parts)
+- Area and flow: STUDY 7.4 and 7.6; rung 3 of `_handle_row` into `_qty_mismatch`.
+- Issue category (and categories examined): intended against actual (alert text); failure handling (unchecked
+  delete). Examined also: flow and state, weakness.
+- Intended behaviour and source: the header "QTY MISMATCH (held != row.qty, > 0) -> CRITICAL ONCE (Y2 needs_review) +
+  cancel the wrong-qty GTT + NO recreate + NO soft-kill" (AU5-IS-025); the docstring "held > 0 and != row.qty, not
+  explained by a clean exit. CRITICAL ONCE (Y2 needs_review) + cancel the wrong-qty GTT (forensic-log first) + NO
+  recreate + NO soft-kill + intraday UNAFFECTED." (AU5-IS-036); SYSTEM_MAP "qty-mismatch (CRITICAL ONCE via Y2
+  needs_review + cancel wrong-qty GTT + NO recreate + NO soft-kill + intraday unaffected)" (AU5-IS-049); the test
+  expects the latch, no GTT left, no soft kill and one CRITICAL (AU5-IS-055).
+- Actual code path: CGM `_handle_row` L515-516; `_qty_mismatch` L652-666 (forensic log L657-658; delete only `if
+  gtt_present` L659-660; latch L661; CRITICAL alert L662-665); `_safe_delete_gtt` L714-718.
+- Actual behaviour and effective value: FACT: forensic log, delete when the GTT is listed active, latch, CRITICAL,
+  no recreate, no soft kill; the row stays ACTIVE (MATCH parts: what all four sources state). The alert text says
+  "Wrong-qty GTT cancelled; flagged for manual review." in every case, including `gtt_present=False` (no delete was
+  attempted) and a delete that failed (logged at ERROR only).
+- Evidence and reasoning: lead: P5-S086, P5-S055. INTERPRETATION: the design leaves the position with no broker GTT and,
+  because the row stays ACTIVE, excluded from the reconciler's checks until the latch is cleared, which no code does
+  (GT-20); with an account-level `held` (GT-10) this rung also runs when the trade's own GTT was correct. The text
+  error tells the operator a cancellation happened when none did, or when the GTT is still live.
+- Result and classification: ISSUE, with MATCH parts (the designed rung). FACT; INTERPRETATION. KNOWN DEFECT considered
+  (for the alert): (a) holds; (b) holds (the text is fixed); (c) holds (the rung runs with `gtt_present=False` under
+  the committed set-up when a mismatched row's GTT is not listed active); (d) fails: the sources describe the rung for a
+  present wrong-qty GTT and say nothing on the absent case, so the outcome does not contradict every source. Not given.
+- Severity or impact: not minor: it affects operator awareness of whether a live GTT remains. No other severity word.
+- Owner: A11.
+- Cross-reference: AP-24; GT-10; GT-20; GT-12; GT-19.
+- Depends on: none.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

@@ -107,7 +107,114 @@ Slice: inputs/allocation/AU6_ALLOCATION.txt (A: 30 points; B: 18 inherited items
 | A-196 / P6 AP-29 | recorder construction failure logged as non-fatal | CONFIRMED: the facts are as stated and match "never break startup" and "never a trade"; result MATCH | SH-33 |
 | A-197 / P6 AP-30 | two innings readers with no non-test caller | CONFIRMED (A11 side of R-04): ISSUE, minor, with MATCH part | SH-28 |
 
-STATUS: IN PROGRESS (2.1 done; 2.2 to 2.6 follow)
+### 2.2 UNKNOWN items (1 of 1) and the part-level H34 list (P6-S137 (a) to (m))
+
+| Item | Static side checked (970aabf) | Result | Separate static record |
+|---|---|---|---|
+| D-U-15 / A11-U-15 (the tracker and recorder at run time: whether any tick reached the tracker in production and which tokens the feed subscribed) | = items (a) and (b) below | UNKNOWN / NOT ESTABLISHED (no new admissible evidence) | SH-29; static: SH-06, SH-09 |
+| P6-S137 (a) production values of the three `shadow_tracker` keys and `slippage_bands` | committed SYS L504-506, L712-718; read at main.py L2954-2956, L3097 | UNKNOWN / NOT ESTABLISHED | SH-38, SH-39 (MATCH, static) |
+| (b) ticks reaching the tracker; tokens subscribed | data/live_feed.py L191, L353 (MODE_LTP); orders/order_placer.py L3404 (the only non-test subscription); no tracker-owned subscription | UNKNOWN / NOT ESTABLISHED; the committed comment (SYS L494-497) is HISTORICAL | SH-06, SH-09 |
+| (c) innings left open by an earlier process in the production database | ST L119-195 restores only the EOD flag; no non-test code reads `innings` back into the tracker | UNKNOWN / NOT ESTABLISHED (L1-027's runtime point) | SH-08 |
+| (d) a Live process spanning two trading days | ST L164, L185, L440 (the only writes of `_eod_fired`); L404, L607 (the reads) | UNKNOWN / NOT ESTABLISHED | SH-07 |
+| (e) how the process stops; queued events run or lost; a publish during interpreter exit | core/events.py L317-319 (`submit` with no try), L347-351 (`shutdown`, no non-test caller) | UNKNOWN / NOT ESTABLISHED | SH-26, SH-27 |
+| (f) the content of an LTP-mode tick as the SDK delivers it | data/live_feed.py L283-300 (the parser sets bid and ask to 0.0 unless depth is present) | UNKNOWN / NOT ESTABLISHED (A05's) | SH-09 |
+| (g) NaN, negative or invalid prices in broker data | ST L248-249, L253, L448; SR L139; the feed's filter data/live_feed.py L577-586 | UNKNOWN / NOT ESTABLISHED | SH-45 (row note), SH-18 |
+| (h) an `OrderFilled` with a substituted quantity or price | broker/order_monitor.py L989-990, L1006-1007 | UNKNOWN / NOT ESTABLISHED | SH-21 |
+| (i) a failed recorder construction or best-effort insert in production | main.py L3100-3101; core/state_store.py L2570-2571 (no trace) | UNKNOWN / NOT ESTABLISHED | SH-16, SH-33 |
+| (j) a 429 or limiter refusal on the recorder's quote reads | SR L159, L173-174; broker/zerodha_adapter.py L2052-2056 | UNKNOWN / NOT ESTABLISHED | SH-17 |
+| (k) an `OrderFilled` published again after a restart | no idempotence in the recorder (no UNIQUE key) | UNKNOWN / NOT ESTABLISHED | SH-24 |
+| (l) the counts in the committed comment (SYS L497-502) | HISTORICAL text only; not evidence | UNKNOWN / NOT ESTABLISHED | SH-29 |
+| (m) a same-day restart with no eod_squareoff_log row; a recovery fire raising before its publish | orders/eod_squareoff.py L1815-1828, L1885-1887; main.py L3866 | UNKNOWN / NOT ESTABLISHED (second half narrowed by P6-S102 as corrected) | SH-34 (MATCH at A11's side) |
+| Inherited UNKNOWN L1-027 (A03 Q-25), runtime point | as item (c) | UNKNOWN / NOT ESTABLISHED; classification and status unchanged | SH-08 (static ISSUE), SH-29 |
+
+### 2.3 Inherited items and records (18 of 18 primary; 2 added sides)
+
+Original fields quoted unchanged from the P6 evidence file, sections 11.2 and 11.4 (owner, classification, status, treatment); no other topic's record is changed.
+
+| Item (slice line) | Original topic, ID, owner, classification, status and treatment (quoted) | A11's side (this audit) | Record(s) |
+|---|---|---|---|
+| B-017 L1-017 | A03 H-10 — "Comments, banners and defaults that differ from the DDL or from what the writers do." Owner: "A03 (comments); A15 (items 6 and 7), A11 (item 8), A09 or A18 (item 3), A20 (item 5), A01 (item 2, with W-18), A10 and A12 (item 9, the values)". Classification: "ISSUE; FACT; HISTORICAL". Status: "AGREED". Treatment: "A03 treatment group TG13 (AGREED, 11-Nov-2026)" | Item 8: the cap comment conflicts with the loader's range and the spec (ISSUE). A11-side comment differences: "OPEN" never written (ISSUE, minor); the registry entry (ISSUE, minor); the SYS "nothing else is required" claim (ISSUE); the `enabled` docstring holds in effect (MATCH) | SH-01, SH-02, SH-06, SH-12, SH-30 |
+| B-018 L1-018 | A03 H-17 — "Tables written but never read in non-test code." Owner: "A11 (`market_execution_context`), A15 (`trade_journal`, Control Tower), A12 (`eod_broker_reconciliation`), A05 (`fno_ban`); A03 (tables)". Classification: "ISSUE; FACT". Status: "AGREED". Treatment: "A03 treatment group TG7 (AGREED, 11-Nov-2026)" | Written only by SR `_record_context` on every fill; read by no code (my own search); ISSUE with MATCH part | SH-25 |
+| B-019 L1-019 | A03 P-01 — "`update_eod_squareoff_log_complete` does not signal a missing row, so the documented fallback cannot run on the route it exists for." Owner: "A03 (the method's contract and rowcount); A12 (the `_fire` fallback and `_check_restart_recovery`); A01 (`detect_startup_scenario`); A11 (`ShadowTracker`); A15 (freshness)". Classification: "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL". Status: "AGREED". Treatment: "A03 treatment group TG5 (AGREED, 11-Nov-2026)" | The tracker learns of EOD from the event in the running process and from the row after a restart; a missing row leaves no tracker window that the EOD module's recovery does not cover; MATCH at A11's side; P-01's classification unchanged | SH-34; SH-31 |
+| B-021 L1-021 | A03 Q-04 — "`_best_effort_insert` swallows every failure without a trace, and every caller discards its result." Owner: "A03 (the store method); A11 (the recorder's use of the result)". Classification: "ISSUE; FACT; INTERPRETATION". Status: "AGREED". Treatment: "A03 treatment group TG9 (AGREED, 11-Nov-2026)" | The recorder reads none of the three results; the insert route is one of four silent routes; ISSUE with MATCH parts | SH-16 |
+| B-027 L1-027 | A03 Q-25 — "UNKNOWN: open shadow innings at a restart." Owner: "A11". Classification: "UNKNOWN / NOT ESTABLISHED". Status: "UNKNOWN / NOT ESTABLISHED (no treatment)". Treatment: "OPEN" | Static: the tracker neither loads, closes nor updates them (separate ISSUE); runtime: UNKNOWN / NOT ESTABLISHED; classification and status unchanged | SH-08; SH-29 |
+| B-038 L1-038 | A04 RD-01 — "`get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `quote` bucket the call took." Owner: "A04 (part RD for this read; part OA for the translator's default category, P02-S327; part RL for the freeze and the bucket budget)". Classification: "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL". Status: "AGREED". Treatment: "A04 treatment group TG11 (AGREED, 13-Nov-2026)" | The recorder's one quote read after every Live fill can trigger that penalty for order calls, against "can NEVER block or fail trade execution"; ISSUE, latent; RD-01's KNOWN DEFECT stays A04's; the call's use of the contract MATCHES | SH-17; SH-41 |
+| B-048 L1-048 (also: AU4) | A04 MO-05 — "On COMPLETE, a zero broker quantity or price is silently replaced by the requested quantity or the expected price." Owner: "A04 (A10 and A11 for the consumers)". Classification: "ISSUE; FACT; HISTORICAL". Status: "AGREED". Treatment: "A04 treatment group TG20 (AGREED, 13-Nov-2026)" | The recorder receives the substituted figures and cannot tell them; ISSUE, latent (recorder side); AU4 records the exit-fill side | SH-21 |
+| B-056 L1-056 | A04 CG-26 — "The other "slippage" settings are not this part's modules'." Owner: "A04 (A10, A11 for their settings)". Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)" | The recorder reads one key, `slippage_bands`; SR and ST read no `slippage_control` or `entry_gate` key; MATCH | SH-35 |
+| B-057 L1-057 | A05 LF-12 — "LTP mode only: in the published parser an LTP tick has no exchange time, volume or depth, so the LF6 fallback key matches nothing, the dispatcher substitutes the dispatc…". Owner: "A05 (the feed); A01 (the dispatcher in `main.py`); part CA (what the candle store does with time and volume); A11 (the shadow tracker's use of `bid` and `ask`)". Classification: "ISSUE; FACT; INTERPRETATION; HISTORICAL". Status: "AGREED". Treatment: "A05 treatment group TG2 (AGREED, 17-Nov-2026)" | Bid and ask are used only for the stop test, LTP at 0.0 (MATCH with the stated fallback); the close price is the LTP even when the stop was found on bid or ask (ISSUE, latent) | SH-09; SH-45 |
+| B-069 L1-069 | A06 PQ-12 — "Worker-side expiry: order of checks, limit, time zone, base." Owner: "MATCH. Owner A06. ..." (as quoted in the evidence file). Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)" | `is_tracking` reads only `_enabled` and, under the lock, `_active_innings`; MATCH | SH-36 |
+| B-070 L1-070 | A06 PQ-13 — "Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry rule)." Owner: "MATCH (no age check, ...). Owners A07 (gate) and A18 (retest); A06 (the expiry rule)." Classification: "MATCH (an AUDIT MATCH record; the AFR holds ISSUE and UNKNOWN records only)". Status: "n/a (MATCH)". Treatment: "n/a (MATCH)" | Same enforcement on the gate and retest paths; MATCH | SH-37 |
+| B-082 L1-082 | A09 PD-01 — "The module's "Single source of truth for SL and target price calculations" against the copies: ...". Owner: "A09 (the module and its claim; the processor's formulas as A09 decision content, D-44 P1); A11 (the shadow tracker's derivation and its reachability); A13 (the kill switch's formula); A10 (its calls), interface". Classification: "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION". Status: "OPEN QUESTION". Treatment: "A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)" | The tracker's copy and A09 calls are unreachable on the committed wiring; the reachable fallback runs; ISSUE, latent; A09's formulas not re-audited; A09-38 stays A09's | SH-11; SH-13 |
+| B-111 R-02 | A03 H-03 "[record L756; AFR L385] ISSUE; FACT; INTERPRETATION \| AGREED". Owner text: "A03; A09 (`fm_ledger` meaning), A11 (slippage tables), A20 (pre-flight tables)" | No FOREIGN KEY or UNIQUE on the three slippage tables; `order_id` is the internal id; duplicates on a repeated event; ISSUE | SH-24 |
+| B-113 R-04 | A03 Q-22 "[record L2183; AFR L456] ISSUE; FACT \| AGREED". Owner text: "A03; A07 (screener), A11 (innings), A12 (reconciliation readers), A16 (heartbeat reader)" | Two innings readers with no non-test caller (my own search: only reports/daily_report.py L127 calls `get_innings_for_date`); ISSUE, minor, with MATCH part | SH-28 |
+| B-131 R-22 | A02 K-60 "[table L2327; not in AFR] MATCH (AUDIT table; not in AFR)". "`shadow_tracker` (L492; 3). Owner text: A11." | Three keys defined, validated, read once and used; MATCH (the cap comment conflict is SH-01) | SH-38 |
+| B-134 R-25 | A02 K-69 "[table L2336; not in AFR] MATCH (AUDIT table; not in AFR)". "`slippage_bands` (L712; 1). Owner text: A10, A11, A15." | Read for SR and OP; used as grouping labels; MATCH | SH-39; SH-44 |
+| B-143 R-34 | A03 Q-44 "[table L2271; not in AFR] MATCH (AUDIT table; not in AFR)". "Innings. Owner text: A11; A03." | The table and its two write helpers as SH9 and SH10 specify; MATCH (the parts that differ are recorded separately) | SH-40 |
+| B-147 R-38 (also: AU2) | A04 RD-34 "[table L2886; not in AFR] MATCH (AUDIT table; not in AFR)". "`get_quote_raw`: the raw return contract. Owner text: A04 (A10, A11, A13 callers)." | The recorder uses the raw-dict contract as stated; MATCH; AU2 records the other callers | SH-41 |
+| Added side: L1-010 | A02 T-14 — "Strategy fields that are configured and that nothing reads (A02's part of the A07 handoff)." Owner: "A02 (fields and files); A06, A07, A10, A11 (consumers)". Classification: "ISSUE; FACT; OPEN QUESTION". Status: "AGREED". Treatment: "Batch T3 group G3 (AGREED, 09-Nov-2026)" | No strategy dict reaches the tracker, so its strategy-derived fields are read by no A11 reader on the committed wiring; the trade row's figures and the 0.01 and 0.02 fallback are used instead. Disposition in AU3 | SH-11 |
+| Added side: L1-025 | A03 Q-09 — "Status setters without a from-state predicate or a match check (GTT, PB-01, retest, innings, order reconciliation), and the GTT legs update against its caller's "ACTIVE"…". Owner: "A03 (setters); A11 (GTT, innings, smart target), A18 (PB-01), A08 (retest), A12 (order reconciliation status)". Classification: "ISSUE; FACT; INTERPRETATION". Status: "AGREED". Treatment: "A03 treatment group TG5 (AGREED, 11-Nov-2026)" | Innings side: the close matches `trade_id` and `inning_number` only, with no from-state predicate and no row-count check; KNOWN DEFECT considered: (a) and (c) fail, (b) holds; not given. Disposition in AU5 | SH-03 |
+
+### 2.4 Function coverage (31 of 31 E-IDs)
+
+| E-ID | Function (as the slice gives it) | Outcome (records) |
+|---|---|---|
+| E-078 | SR `_is_long` (L40-41) | MATCH SH-42 |
+| E-079 | SR `adverse_entry_slip` (L44-47) | MATCH SH-42 |
+| E-080 | SR `adverse_sl_slip` (L50-54) | MATCH SH-42 |
+| E-081 | SR `favorable_tgt_slip` (L57-61) | MATCH SH-42 |
+| E-082 | SR `calc_rr_damage_pct` (L64-73) | MATCH SH-43; the reference bias ISSUE SH-22 |
+| E-083 | SR `get_price_band` (L76-92) | MATCH SH-44; band source ISSUE SH-23 |
+| E-084 | SR `SlippageRecorder.__init__` (L103-114) | MATCH SH-51, SH-33; ISSUE SH-26, SH-27 |
+| E-085 | SR `_on_order_filled` (L117-152) | MATCH SH-52, SH-42; ISSUE SH-18, SH-21, SH-24 |
+| E-086 | SR `_record_context` (L154-182) | MATCH SH-41; ISSUE SH-16, SH-17, SH-19, SH-25 |
+| E-087 | SR `_on_position_closed` (L185-192) | MATCH SH-50; ISSUE SH-16, SH-23, SH-24 |
+| E-088 | SR `build_trade_slippage_row` (L195-244) | MATCH SH-43, SH-44; ISSUE SH-22, SH-23 |
+| E-089 | SR `build_trade_slippage_row._pct` (L220-221) | MATCH SH-43 |
+| E-090 | SR `_enrich_order` (L247-286) | MATCH SH-52; ISSUE SH-16, SH-20 |
+| E-091 | SR `_fetch_trade` (L288-299) | MATCH SH-50; ISSUE SH-16 |
+| E-092 | ST `ShadowTracker.__init__` (L119-195) | MATCH SH-30, SH-31, SH-34; ISSUE SH-06 (`live_feed` unused), SH-08 (no read-back), SH-11 (no strategies) |
+| E-093 | ST `set_instrument_cache` (L199-201) | MATCH SH-48 |
+| E-094 | ST `is_tracking` (L203-219) | MATCH SH-36, SH-37; ISSUE SH-04 (lock wait) |
+| E-095 | ST `on_tick` (L221-265) | MATCH SH-48; ISSUE SH-03, SH-09, SH-10 |
+| E-096 | ST `_on_position_closed` (L269-413) | MATCH SH-46, SH-32; ISSUE SH-07, SH-11, SH-14, SH-23 |
+| E-097 | ST `_on_eod_complete` (L415-461) | MATCH SH-55; ISSUE SH-05, SH-06, SH-07 |
+| E-098 | ST `_start_simulated_inning` (L465-532) | MATCH SH-47; ISSUE SH-01, SH-03 |
+| E-099 | ST `_close_inning` (L534-644) | MATCH SH-56; ISSUE SH-03, SH-04, SH-05, SH-14 |
+| E-100 | ST `_compute_sl_tgt` (L648-685) | ISSUE SH-11, SH-13 |
+| E-101 | ST `_send_alert` (L689-747) | ISSUE SH-15 |
+| E-102 | ST `_now` (L751-755) | MATCH SH-49 |
+| E-103 | ST `_today_ist` (L757-761) | MATCH SH-49 |
+| E-104 | ST `_check_hit` (L768-800) | MATCH SH-45; ISSUE SH-09 |
+| E-105 | ST `_calc_pnl` (L803-810) | MATCH SH-45 |
+| E-106 | ST `_derive_sl_tgt_from_strategy` (L813-861) | ISSUE SH-11 |
+| E-107 | ST `_parse_ts` (L864-881) | MATCH SH-49; ISSUE SH-14 |
+| E-108 | ST `_make_naive` (L884-896) | MATCH SH-49 |
+
+### 2.5 FH coverage
+
+None: the slice has no FH row (section F, 0 lines).
+
+### 2.6 STUDY coverage (subsections 8.1 to 8.13; 146 statements)
+
+| STUDY subsection | Records |
+|---|---|
+| 8.1 Construction, wiring and reachability | SH-30, SH-33, SH-51; SH-06, SH-10, SH-34 |
+| 8.2 The slippage recorder | SH-16 to SH-21, SH-41 to SH-44, SH-50 to SH-52 |
+| 8.3 The shadow tracker | SH-01 to SH-15, SH-45 to SH-49, SH-55, SH-56 |
+| 8.4 Events: publishers, thread and dispatch mode (G26) | SH-04, SH-26, SH-27, SH-32, SH-51 |
+| 8.5 Decisions influenced (G26) | SH-36, SH-37, SH-39, SH-54 |
+| 8.6 Writes, status setters and sources of written figures | SH-03, SH-22 to SH-25, SH-40, SH-50 |
+| 8.7 Tracking and restart | SH-05, SH-07, SH-08, SH-27, SH-31, SH-34, SH-55 |
+| 8.8 Configuration keys read | SH-01, SH-11, SH-35, SH-38, SH-39 |
+| 8.9 Threads, locks, errors and precision | SH-04, SH-10, SH-13, SH-14, SH-16, SH-18, SH-32, SH-49, SH-53 |
+| 8.10 The A15 boundary | SH-12, SH-28, SH-54 (readers mapped from A11's side; scripts/reconstruct_excursions.py names none of the four tables, search at SH-54) |
+| 8.11 Inherited items and M1 records | table 2.3 |
+| 8.12 UNKNOWNs and points for the AUDIT | tables 2.1 and 2.2; SH-29 |
+| 8.13 Boundary pointers and scope questions | section 5; section 12. P6-S142 (SQ-1) stays answered by the approved index (STUDY 8.13, as P7-S131), carried unchanged; STUDY section 19 has no line in this slice |
+
+Statements read in full: P6-S001 to P6-S143 and P6-M01 to P6-M03 (146). Each code fact a record relies on was re-proved at 970aabf with this audit's own file:line ("lead:" names the statement). Statements without a source or wrong at the baseline: none found beyond the corrections the STUDY's own check already made (pointers in section 11). STUDY P6-S069 and P6-S072 led to ISSUE records with no allocated point (SH-15, SH-14), reported under 8.3 and 8.9.
+
+STATUS: DONE
 
 ## 3. ISSUE and UNKNOWN records
 

@@ -457,7 +457,21 @@ Common basis for every slippage-recorder record below: no key switches the recor
 - Depends on: none.
 - Rama: not needed (his history answer is OPEN).
 
-STATUS: IN PROGRESS (records SH-01 to SH-28 written; continues at SH-29)
+##### SH-29 — The shadow tracker and slippage recorder at run time: production values, ticks, open innings, process span and stop, payloads and failures (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 8.12 (H34); every runtime question that static reading at 970aabf cannot settle for SR and ST.
+- Issue category (and categories examined): intended against actual at run time; flow and state; failure handling; restart. Every item needs runtime evidence that does not survive (both legacy machines are terminated).
+- Intended behaviour and source: as in the static records each item cites (SH-01 to SH-28); no runtime intent is at issue here.
+- Actual code path: the static sides, re-proved in the records named: (a) SYS L504-506, L712-718 and main.py L2954-2956, L3097 (SH-38, SH-39); (b) data/live_feed.py L191, L353 (MODE_LTP) and orders/order_placer.py L3404 (the only non-test feed subscription) (SH-06, SH-09); (c) orders/shadow_tracker.py L119-195 and the writer search (SH-08); (d) L164, L185, L440, L404, L607 (SH-07); (e) core/events.py L317-319, L347-351 (SH-26, SH-27); (f) data/live_feed.py L283-300 (SH-09); (g) ST L248-249, L253, L448 and SR L139 (SH-09, SH-18); (h) broker/order_monitor.py L989-990, L1006-1007 (SH-21); (i) main.py L3100-3101 and core/state_store.py L2570-2571 (SH-16, SH-33); (j) orders/slippage_recorder.py L159, L173-174 and broker/zerodha_adapter.py L2052-2056 (SH-17); (k) the recorder's lack of idempotence (SH-24); (l) SYS L497-502 (HISTORICAL counts); (m) orders/eod_squareoff.py L1885-1887 and main.py L3866 (SH-34).
+- Actual behaviour and effective value: committed values are FACT about the file only (`enabled: false`, `max_innings: 3`, `alert_per_inning: true`, the six bands). Production values and every runtime fact below: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P6-S137 (a) to (m), the part-level H34 list, item by item, with the static side checked in the records named above. Legacy texts that state runtime facts are HISTORICAL accounts, not evidence: the committed comment's counts (SYS L497-502: "141 simulated innings, exit_reason SL=0 / TGT=0 / EOD=130 / NULL=11") and the dormancy audit's measured table (docs/audit/tick_candle_dormancy_25jul2026.md L123-129, "simulated exit_reason: EOD=130, NULL=11"), which, if they were evidence, would bear on items (b), (c) and (l); they are not admissible runtime evidence for this audit, so nothing is concluded from them. No new admissible evidence was found.
+- Result and classification: UNKNOWN / NOT ESTABLISHED for A11-U-15 (items (a) and (b): whether the tracker ran in production after the committed disable, whether any tick reached it and which tokens the feed subscribed) and for every other item of P6-S137, (c) to (m). The inherited UNKNOWN L1-027 (A03 Q-25) stays UNKNOWN / NOT ESTABLISHED on its runtime point (whether open innings rows exist in the production database); its static part is the separate ISSUE SH-08, as BRIEF_AU6 section 1 directs. KNOWN DEFECT not considered (no mechanism question; runtime only).
+- Severity or impact: none given (runtime unknown).
+- Owner: A11 (the runtime behaviour of SR and ST); A01 (process span and stop, items (d), (e), (m)); A05 (the SDK payload, item (f)); A04 (broker data and 429s, items (g), (h), (j)); A03 (L1-027's record).
+- Cross-reference: A11-U-15; L1-027 (A03 Q-25); P6-S137 (a) to (m); SH-06 to SH-09, SH-16 to SH-18, SH-21, SH-24, SH-26, SH-27, SH-33, SH-34, SH-38, SH-39.
+- Depends on: none.
+- Rama: Rama's knowledge of the legacy machines could bear on items (a), (b), (c) and (d); his statements would be recorded as statements, not as runtime evidence (section 8, question 5).
+
+STATUS: DONE (records SH-01 to SH-29; MATCH records in section 4)
 
 ## 4. MATCH records
 

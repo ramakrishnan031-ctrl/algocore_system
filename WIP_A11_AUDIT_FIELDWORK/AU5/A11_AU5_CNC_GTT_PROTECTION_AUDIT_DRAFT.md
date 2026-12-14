@@ -1466,7 +1466,6 @@ Severity words used (each with its basis in the record): "latent" in 16 records 
 GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32); "not minor" (as a statement that
 "minor" does not apply, with the basis) in all 26 ISSUE records (GT-01 to GT-25, GT-32; some "if reached");
 "minor": never used. UNKNOWN records: "none given". MATCH rows: no severity.
-"none given".
 
 Slice lines dispositioned per kind (inputs/allocation/AU5_ALLOCATION.txt; each against the slice count):
 | Kind | Slice count | Dispositioned | Where |
@@ -1491,7 +1490,43 @@ cited only (D-49, D-52 D1) by GT-46 and GT-03.
 Records depending on OPEN FOR RAMA items: 9 (section 10).
 
 ## 7 Could not establish
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+Static reading at 970aabf cannot decide the following; each stays UNKNOWN / NOT ESTABLISHED. Both legacy machines are
+terminated, so no statement here says that a path did or did not run in production.
+
+1. Production values of every key and gate of GT-48 and GT-33 (`delivery_enabled`, `force_intraday_only`,
+   `trade_type`, the two offsets, the reconciler's poll interval), and whether any DELIVERY trade reached the GTT route
+   (P5-S117 (a)). Why: only committed files survive; they are FACT about the files only.
+2. The broker's answers that several KNOWN DEFECT (c) conditions rest on: empty or `None` lists while GTTs, holdings
+   or positions existed (GT-09; (b)); the answer to a 0.0 leg, a non-positive quantity or a dict without
+   "trigger_id" (GT-01, GT-04; (c)); the rejection texts and codes for `place_gtt` and `modify_gtt` beyond code 16418
+   and the two texts OP L3344-3357 tests (GT-02; (d)); a raise after the broker had accepted a GTT (GT-04, GT-23,
+   GT-43; (e)); the order of the trades list and the correspondence of trigger values to orders (GT-14, GT-29, GT-23;
+   (f)); the same shares in holdings and positions and negative totals (GT-10, GT-30; (g)); GTT statuses other than
+   "active" and "triggered" (GT-11; (h)). Why: server behaviour; no broker documentation or capture is an admissible
+   input of this audit, and no endpoint may be contacted.
+3. Whether the interleavings that GT-06, GT-22, GT-05 and GT-27 describe occurred (two ACTIVE rows for one trade, an
+   overwritten status, a stale leg update, a sweep deleting a just-recreated GTT) (P5-S117 (i)). Why: timing and
+   thread scheduling; no runtime log or database of the legacy system is an input.
+4. Whether a stop fell inside a GTT finalisation or recreate, and whether CLOSED "GTT_EXIT" trades exist without
+   financials or a release (GT-16, GT-18; (j)). Why: needs the production database.
+5. Which exit-price source each GTT close used (trades list, LTP or entry price) and whether the charges were
+   estimated on an estimated price (GT-14, GT-31; (k)). Why: the source is neither stored nor logged (CGM L564,
+   L607-609).
+6. How long broker calls, store writes and alert sends held the fill path, the exit retry and the poll thread
+   (GT-50; (l)). Why: runtime durations; the rate limiter's waits and the notifier's timeout are configuration and
+   network dependent.
+7. Whether scripts/t2_cnc_gtt_realtest.py was run and which database its store opened (GT-28; (m)). Why: A19's
+   script; the OIR T2 entry is A19's; a run leaves no artefact in the clone.
+8. Whether an operator ever cleared `needs_review` by a direct database edit (GT-20). Why: no code path does it; a
+   manual edit leaves no trace in the code.
+9. Whether a DELIVERY trade was ever waiting in the memory-only exit-retry queue at a stop, or was dropped by its TTL
+   (GT-32; P7-S130's first case). Why: memory-only state; no runtime evidence.
+10. Whether alerts were delivered (Telegram enabled, network reachable) when the monitor sent them (GT-40, GT-16,
+    GT-21, GT-24). Why: runtime configuration and network; the notifier returns silently when disabled.
+11. The intent for the placer's cache after a close by a route other than the monitor's GTT exit (GT-26). Why: no
+    intent source found states it, and the code demonstrates no defect.
 
 ## 8 Draft questions about intent for Rama (NOT asked)
 STATUS: IN PROGRESS

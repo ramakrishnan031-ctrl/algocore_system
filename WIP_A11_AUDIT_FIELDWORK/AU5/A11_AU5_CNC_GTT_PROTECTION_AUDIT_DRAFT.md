@@ -1649,7 +1649,32 @@ on: P7-S1xx (OPEN FOR RAMA)"; the reasons are in section 12 (item 2).
 Totals: 9 records depend on an OPEN FOR RAMA item (P7-S129: 1; P7-S130: 8; P7-S132: 0).
 
 ## 11 Records observations (not counted)
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+No record of the STUDY, of another topic or of this audit's inputs is changed; these are observations only.
+
+1. EV-P5 header line 6 gives FH-08's DELIVERY branch as "FEE L150-175". At 970aabf the branch's test is FEE L151 and
+   its `ExitLegsResult` closes at FEE L177 (the comment is L146-150). The statements themselves (P5-S032 to P5-S034)
+   cite the correct lines; the header range is off by one to two lines. Used here: FEE L146-177 (GT-37).
+2. STUDY section 7's opening line (STUDY L448) names the placer file `orders/cnc_gtt_placer.py`; the file at 970aabf is
+   `orders/cnc_gtt.py` (the effect-telemetry handle is named "cnc_gtt_placer", CG L73). EV-P5 and the slice use the
+   correct file. Mis-sourced name; no effect on the statements.
+3. CGM L472 (comment inside `_gather`) says "`held == 0` (:489) is the SOLE door to _finalize_gtt_exit"; at 970aabf
+   the `held == 0` tests are at CGM L505 (triggered and flat) and CGM L519 (flat), and both lead to
+   `_finalize_gtt_exit`. An intent text with a stale internal line citation; the reasoning it states holds (GT-10's
+   MATCH part on the clamp).
+4. P5 CHECK A's correction of AP-01 and AP-30 (CG L9-12 is the "Phase 1 scope" text, not a gate) is carried into
+   GT-33 and AU5-IS-001 as corrected; no further correction found.
+5. P7-S129's statement that KNOWN DEFECT conditions (a) and (c) fail for the CO path agrees with GT-03's own
+   consideration ((a) fails; (c) fails at the committed wiring). Consistent; noted only because GT-03 depends on
+   P7-S129.
+6. Legacy texts whose internal line references predate 970aabf (HISTORICAL; not technical records of this project):
+   config/expected_managers.yaml L321 and docs/audit/effect_verification_contract_01aug2026.md L177 cite
+   "orders/cnc_gtt.py:94 place_for_fill" (the method starts at CG L98); docs/audit/full_system_audit_04july2026.md
+   L61 cites CGM lines of an earlier version (AU5-IS-058); docs/audit/reconciliation_redesign_design_30jul2026.txt
+   L113-116 cites main.py and ORC lines of an earlier version (AU5-IS-066). Used only for their words.
+7. Statements without a source or wrong at the baseline in EV-P5 (128 statements read): none found beyond item 1;
+   every statement this audit relied on was re-proved from the code at the lines cited in the records.
 
 ## 12 Scope notes and open points for Claude
 STATUS: IN PROGRESS

@@ -520,7 +520,7 @@ Sections 7 to 12:
 | 12 point 7 (dependencies) | CORRECTED | Three records (XF-18, XF-32, XF-48), not four. |
 
 ## Section G — Open points of BRIEF_AU4_CHECK (one verdict each)
-STATUS: DONE (12 points: CONFIRMED 6, CORRECTED 6)
+STATUS: DONE (12 points: CONFIRMED 7 (2, 4, 6, 7, 8, 10, 11), CORRECTED 5 (1, 3, 5, 9, 12))
 
 | # | Open point | Verdict | Evidence and result |
 |---|---|---|---|
@@ -538,7 +538,87 @@ STATUS: DONE (12 points: CONFIRMED 6, CORRECTED 6)
 | 12 | Added side, FH and E outcomes | CORRECTED | Added side: 11 items, primary parts as the manifest names, quotes verbatim (sections B, E). FH: 8 rows, 35 branch lines, spans equal to the ledger (section B); the FH-30 branch "close_trade: other exception" should add proposed XF-61. E: 19 functions, spans equal to SEM's definitions; E-052 and E-055 should add proposed XF-60. All other outcomes CONFIRMED. |
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Summary counts:
+- Records (section A): 59 verdicts: CONFIRMED 52, CORRECTED 7 (XF-09, XF-20, XF-22, XF-26, XF-35, XF-36, XF-48),
+  NOT SUPPORTED 0, OUT OF SCOPE 0.
+- Results that change: 1. XF-20: RESULT CHANGES TO MATCH (A11 side); the A04 text conflict stays A04 MO-16's (L1-049),
+  cited (supported also by P4-S193 / P7-S128). No other result changes. Field changes without a result change: XF-09
+  ("Depends on" should read none; judgement left to Claude), XF-22 (KNOWN DEFECT contest basis: attribution, not (d)),
+  XF-36 (basis replaced: "populated for symmetry" is the contradicted part; headline withdrawn), XF-26, XF-35, XF-48
+  (precision).
+- KNOWN DEFECT verdicts: given none (CONFIRMED); contested XF-22 (CONFIRMED as contested, basis CORRECTED); the 12
+  "considered, not given" (XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26) all
+  CONFIRMED with their failing conditions; the "not considered, (a) fails" list CONFIRMED less XF-20 (22 records), with
+  precision notes for XF-27, XF-18, XF-29 (EXPIRED part), XF-19, XF-28 (section G point 2); none should be given.
+  Proposed XF-60 and XF-61: considered, not given ((c) not established).
+- Slice lines (section B): 125 verdicts: CONFIRMED 117, CORRECTED 8 (A-103, A-114, A-137, E-052, E-055, F FH-30, G
+  statements line, H P7 line).
+- Proposed records (section C): 2 (proposed XF-60, proposed XF-61); 5 items considered and not proposed.
+- Intent sources (section D): 10 families re-searched; 6 added (AU4C-IS-001 to AU4C-IS-006); 4 corrections.
+- Inherited and added-side items (section E): 47, quotes verbatim, A11 side CONFIRMED.
+- Writer's sections 5 to 12 (section F): corrections in 5 (A04, A10, A12, A14 rows), 9, 10, 11, 12 points 6 and 7;
+  totals recomputed: ISSUE 35, UNKNOWN 2, MATCH 22 (59 records); 37 / 2 / 22 (61) if XF-60 and XF-61 are accepted.
+- Open points (section G): 12 verdicts: CONFIRMED 7, CORRECTED 5.
+
+Clone checks at the end (14-Dec-2026 16:20 IST):
+- (i) `git -C /home/user/algocore_system rev-parse HEAD` = 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH.
+- (ii) `git --no-optional-locks -C /home/user/algocore_system status --short` = no output: MATCH.
+- (iii) `git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD` =
+  970aabf3c78d777d9d34549e021f7c8e756c7bdb: MATCH.
+- (iv) `git --no-optional-locks -C .../trading-system-prod-snapshot status --short` = no output: MATCH.
+- (v) `find .../trading-system-prod-snapshot ! -type l -perm /222 -print -quit` = no output: MATCH.
+- Tool pins: tools/backup_wip_audit.sh 7bc3c0fa06ddd59f6fb875073ee8affd785ee4373c9aa695b85ec0f3569db024 MATCH;
+  tools/scan_identifiers.py 085afe6c92da93b1550bc838c9ad7c305455ea7fdf29849bfceb1c7413867667 MATCH (checked before every
+  backup, MATCH each time). Draft SHA-256 at the end 3997fead5afecfbedf4a317480a99d8fa23a0b8b9ceacc16aed4c7218d783ea4,
+  unchanged from the start (the draft was never edited).
+
+Deviations (also in PROGRESS_LOG.md):
+1. 15:51 IST: a shell command that included `python3 -I -B -` (python from standard input, against the brief) was
+   refused by the permission system before it ran; nothing ran.
+2. 15:52 IST: a progress line and backup said records XF-11 to XF-15 were checked before their edit had succeeded (an
+   anchor mismatch); corrected by a log line and a new backup at 15:53 IST once the rows were written. No unsaved work
+   was described as saved in the check file.
+3. 16:01 IST (logged 16:02): a shell command that included `python3 -I -B -c` (python with -c, against the brief) was
+   refused by the permission system before it ran; nothing ran, including a heredoc in the same command.
+4. 16:08 IST: records XF-36 to XF-59 (24 records, 21 of them MATCH rows) were written in one edit and saved in one
+   backup, instead of a save after every 5 records (4 minutes after the previous save; the 15-minute limit was kept).
+5. Two read-only `git grep` searches in algocore_system at 5537631 (for "P4-S077" and "A08-23") ran over the whole
+   commit rather than only the named folders; the hits listed were in named files only (the A11 STUDY folder, the Open
+   Issues and Audit Findings Registers, an approved A08 record), and no other file was opened.
+6. One backup (16:16 IST) printed "NOTHING NEW TO SAVE" before "SAVED AND VERIFIED"; a re-run printed the same commit;
+   the check file on disk held section E, so the save had already been taken into the branch by an earlier save of the
+   shared branch. No branch history was read (no git log, show or diff of wip/a11-fieldwork).
+No other deviation: write access only inside AU4_CHECK/ (helpers in AU4_CHECK/tools/, run as `python3 -I -B <path>` on
+literals, the draft and `git show` of EV-HO only); no legacy file was run, imported or written; no file in AU4/ other
+than the draft was opened; no other part's folder was opened.
+
+Scope notes for Claude (this check decides nothing):
+1. XF-20: RESULT CHANGES TO MATCH (A11 side) on BRIEF_AUDIT_COMMON 3 and 5 and the allocation notes P4-S193 / P7-S128;
+   if Claude prefers to keep an A11 ISSUE for the A04 text conflict, A04 MO-16's record already holds it.
+2. XF-09's "Depends on: P7-S132": this check finds it not supported by STUDY 19.1's wording (SQ1 covers exits A12
+   places; SEM's flatten is A11's) and finds the end of the structure exit governed by the allocation note P7-S126 /
+   P4-S191. Claude decides the field; P7-S132 stays OPEN FOR RAMA and unanswered.
+3. XF-22: KNOWN DEFECT stays contested, but on attribution (A11's FH-04 write against A04's producing step, P7-S127),
+   not on (d); whether A04 should be pointed to MON L988-992 / L1322-1326 is Claude's.
+4. "latent" wording: for SEM records whose case needs an open trade (XF-03 to XF-17, XF-31, proposed XF-60) the basis
+   could name "switch setting, and a strategy set that yields an MIS LIMIT_TRIPLE trade (none committed)".
+5. XF-54: MATCH (committed wiring) is supported for behaviour; the draft treats a similar private-attribute route as a
+   weakness inside an ISSUE in XF-28, and A10 AS-09 records the pattern as ISSUE (minor, latent part). Consistency is
+   Claude's choice.
+6. A12's EOD square-off rows ('EOD', 'OPEN') are rehydrated after a restart and then close through OP as EOD_SQUAREOFF
+   / OWN_EOD (XF-48 as corrected), so P7-SQ1's "only through CHECK1" describes the in-process route. This is a fact for
+   whoever follows SQ1; it does not answer SQ1 and assigns no owner.
+7. Proposed XF-60 overlaps in subject with P7-S101 row 9 and P7-S118 point 15 (AU7's L1-085 side); Claude decides
+   whether it stands in AU4 (STUDY 6.2 and 6.11 are AU4's) or is folded into AU7's disposition.
+8. Proposed XF-61 is AU4's (FH-30 / FH-33).
+9. docs/closure_source_contract.md (AU4C-IS-006) names `kill_switch` and `eod_squareoff` as the writers of OWN_KILL and
+   OWN_EOD, neither of which writes them at the baseline; with section 12 point 1 this is a pointer for A12 / A13.
+10. P4-S077's last clause and STUDY P4 AP-44 misread OP L491-492 (section I); whether the STUDY or its evidence file
+    needs a records note is Claude's.
+11. OP L3817-3825 (the emergency flatten's EXITING mark, no status predicate) was seen while checking XF-35; it is P2's
+    path (AU2/AU3), noted only as a pointer.
 
 ## Section I — Records observations (not counted; nothing changed)
 STATUS: IN PROGRESS

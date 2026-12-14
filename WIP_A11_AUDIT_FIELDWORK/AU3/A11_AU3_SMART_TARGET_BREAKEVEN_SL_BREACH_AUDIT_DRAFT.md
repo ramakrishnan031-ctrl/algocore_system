@@ -632,6 +632,96 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed for the static facts.
 
+##### SB-10 — STM takes its own "order" token and the adapter takes a second one for the same modify; the two wait failures are handled differently (ISSUE)
+- Area and flow: the pacing of the trail's modify (STUDY 5.2, 5.8): STM L576-L589 and L592-L615; ZA L254-L257,
+  L1127-L1128; RL L177-L246; main.py L2348, L2385, L2985.
+- Issue category (and categories examined): consistency across components; failure handling; intended against
+  actual. Examined also: weakness (double consumption), flow and state.
+- Intended behaviour and source: AU3-IS-015 (STM L111-L115 "Acquire from the "order" bucket before every
+  modify_order call so the trail paces itself alongside fresh placements/cancels owned by OrderPlacer."; STM
+  L576-L580 "acquire() blocks until a token is available; on timeout (BrokerRateLimitError) we skip this trail tick
+  and let the next candle close retry. The ratchet semantics (LONG SL only moves up, SHORT only down) make skipping a
+  tick safe").
+- Actual code path: one RateLimiter object is built (main.py L2348) and passed to the adapter (main.py L2385) and to
+  STM (main.py L2985); STM L583 `self._rl.acquire("order")`, and any exception there logs a WARNING and returns
+  (L584-L589) with no failure count; the adapter's live `modify_order` then calls
+  `self._rl.acquire(_CATEGORY_MAP["modify_order"])` (ZA L1128; category "order", ZA L257) outside its `try`
+  (ZA L1130), so a `BrokerRateLimitError` or `RateLimitAbortedError` there (RL L215, L239) raises into
+  STM's `except` (L601-L615), which counts a failure and can reach the CRITICAL threshold (L614).
+- Actual behaviour and effective value: each trail consumes two "order" tokens; a wait failure in STM's own acquire
+  skips silently, the same failure one call later counts towards the CRITICAL threshold.
+- Evidence and reasoning: lead: P3-S038; A04 RL-04. The comment's design ("acquire ... before every modify_order
+  call", skip on timeout) is met at STM's own call; the adapter's acquire, which the comment does not mention,
+  doubles the consumption and turns the same wait failure into a counted failure.
+- Result and classification: ISSUE. FACT (the calls); INTERPRETATION (the double consumption and its effect). KNOWN
+  DEFECT considered: (a) holds; (b) holds for the double consumption (two tokens on every live trail, certain); (c)
+  fails (no registrable trade on the committed wiring); (d) contested (the comment asks for pacing, which a double
+  token still gives, at twice the cost). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade).
+- Owner: A11 (STM's own acquire); A04 (the bucket's accounting, RL1).
+- Cross-reference: P3-AP08; L1-047; SB-16.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-11 — The trail is sent as a "regular" modify of the cover order's entry id (static ISSUE; the broker's answer UNKNOWN / NOT ESTABLISHED)
+- Area and flow: the trail's broker call (STUDY 5.2; FH-38 cited only): STM L547-L560 and L592-L600; SS
+  L2216-L2236; ZA L1084-L1155; OP L4662-L4675 (the CO ENTRY row); CO L122-L135 (cited only).
+- Issue category (and categories examined): intended against actual; consistency across components (the A04
+  contract). Examined also: failure handling (refusals: SB-09, SB-16), flow and state.
+- Intended behaviour and source: AU3-IS-005 (STM ST1 L11 "Trail via CO trigger_price modification, not
+  cancel-replace (P8_P13)"; SS L2220-L2224 "Return the CO ENTRY order row ... Used by SmartTgtManager to look up the
+  broker_order_id for CO trigger_price modification."); AU3-IS-037 (CO L27-L28 "OPC2 -- CO uses variety="co",
+  order_type="SL", trigger_price=sl_price. ... SL is embedded in CO (no separate SL order)."); AU3-IS-039 (ZA L1092
+  "Modify price/qty of a pending order.", no variety stated).
+- Actual code path: SS L2226-L2235 selects the row with `leg = 'ENTRY' AND variety = 'co'` (`LIMIT 1`); OP
+  L4662-L4675 writes that row for a CO entry (`leg="ENTRY"`, `order_type="SL"`, `variety="co"`, the entry's broker
+  id); STM L594-L600 calls `modify_order(broker_order_id=co_order_id, trigger_price=new_sl, symbol=symbol)`;
+  `modify_order` has no variety parameter (ZA L1084-L1091) and sends `variety="regular"` (ZA L1130-L1136).
+- Actual behaviour and effective value: every trail request is a "regular" modify of the cover order's entry id
+  carrying the new trigger. Whether the broker accepts it and whether it moves the cover order's stop (and whether
+  that stop has an id of its own) is UNKNOWN / NOT ESTABLISHED (SB-31; A11-U-12).
+- Evidence and reasoning: lead: P3-S037, P3-S109, P3-S110, P3-S111, P3-S112; A04 OA-22. The cover order's variety
+  stated by CO's own docstring is "co"; the modify sends "regular". CO L122-L135 (the cover order's built-in stop) is
+  cited only (D-49, D-52 D1); its A10 facts are not re-audited.
+- Result and classification: ISSUE (static), with the runtime part UNKNOWN / NOT ESTABLISHED. FACT (the call);
+  HISTORICAL (the sources). KNOWN DEFECT considered: (a) holds; (b) fails (the outcome depends on the broker's answer,
+  not established); (c) fails (no registrable trade). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade).
+- Owner: A11 (the trail's call); A04 (the variety of `modify_order`, OA-22); A10 (CO activation; FH-38 cited only).
+- Cross-reference: P3-AP09; L1-035, R-44; FH-38 (cited only, D-49, D-52 D1); SB-31, SB-09.
+- Depends on: none.
+- Rama: not needed (broker evidence, not intent, is missing).
+
+##### SB-12 — STM start-up LTP check: it writes and changes nothing, and reads a 0.0 quote as a price (LONG CRITICAL, SHORT "OK") (ISSUE)
+- Area and flow: STM start-up (STUDY 5.2, 5.6): `start` L161-L204 calls `_startup_ltp_check` L834-L896 for every
+  recovered row; `quote_fn` is the adapter's `get_quote` (main.py L2978; ZA L1730, L1787).
+- Issue category (and categories examined): failure handling; logic and calculation (a 0.0 price); intended against
+  actual. Examined also: weakness (alerting), flow and state.
+- Intended behaviour and source: AU3-IS-010 (STM ST8 L27-L28 "start(): reads smart_tgt_state table, repopulates
+  _tracked, runs optional startup LTP check per recovered trade."; L836-L837 "ST8: On restart, verify LTP is not past
+  the stored SL on the wrong side."; L869 "G5b-style check: has price already crossed SL on the wrong side?"); the
+  CRITICAL text L877-L879 "flagging for reconciler review -- NOT modifying CO".
+- Actual code path: L855-L862 take `float(quote.last_price)` with no test for 0.0 (the adapter turns an absent price
+  into 0.0, ZA L1787); L870-L873 `wrong_side` is `ltp <= current_sl` (LONG) or `ltp >= current_sl` (other); a wrong
+  side logs CRITICAL (L876-L880) and calls `on_critical_failure` if set (L881-L891; main.py passes none, L2973-L2988);
+  otherwise INFO "startup check OK; resuming trail" (L892-L896); the function writes nothing and the trail resumes in
+  both cases.
+- Actual behaviour and effective value: a 0.0 quote makes every LONG trade's stop look breached (CRITICAL) and every
+  SHORT trade's "OK"; a real breach is only a log line; "flagging for reconciler review" writes no flag that the
+  reconciler could read.
+- Evidence and reasoning: lead: P3-S019, P3-S020, P3-S021; A04 RD-12. The docstring asks for a verification; the code
+  logs, writes nothing and resumes; a 0.0 read as a price gives wrong verdicts.
+- Result and classification: ISSUE. FACT (the path); INTERPRETATION (the verdicts). KNOWN DEFECT considered: (a)
+  holds; (b) holds for the 0.0 case (certain verdicts by comparison); (c) fails (it needs recovered rows, which the
+  committed wiring never writes, SB-02, and a 0.0 quote for a held symbol, not established, SB-33); (d) holds (a 0.0
+  read as a price does not "verify LTP"). Not given.
+- Severity or impact: Latent (it needs recovered rows). It affects operator alerts (a false CRITICAL or a false "OK"),
+  so it is not minor.
+- Owner: A11; A04 (the quote convention, RD-12).
+- Cross-reference: P3-AP10; L1-040; SB-13, SB-16, SB-33.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

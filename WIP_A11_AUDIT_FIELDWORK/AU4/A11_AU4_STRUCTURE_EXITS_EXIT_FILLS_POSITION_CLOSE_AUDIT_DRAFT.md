@@ -374,6 +374,88 @@ path that runs only with a switch setting other than the committed one.
 - Rama: whether the structure exit's flatten was meant to close the trade itself is stated only by AU4-IS-019; a
   question is drafted in section 8 (not asked).
 
+##### XF-10 — The break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (ISSUE, latent)
+- Area and flow: STUDY 6.2; the break exit's alert (A14 owns the notifier; call side).
+- Issue category (and categories examined): failure handling; weakness (operator awareness) (categories examined:
+  intended against actual, flow and state, failure handling, weakness).
+- Intended behaviour and source: the alert is "best-effort" (SEM L330); its body states the sequence "EXITING → cancel
+  SL/TGT → marketable flatten" (SEM L342). No source states that the alert reports the flatten's outcome.
+- Actual code path: SEM._exit_on_break L327-347: `_flatten_one` (L328) returns None in every case; the alert follows
+  unconditionally when a notifier is wired (L331-345); `except Exception: pass` (L346-347).
+- Actual behaviour and effective value: FACT: the WARNING alert is sent after every exit that passed the mark,
+  including when the flatten was skipped (broker read as flat, L421-426; no quantity, L430-432) or its order failed
+  (CRITICAL log only, L454-458); the body does not distinguish these; a failed send leaves no log line. INTERPRETATION:
+  the operator may read "marketable flatten" for an exit that placed no order.
+- Evidence and reasoning: lead: P4-S033, P4-S034. SEM L327-347, L412-458.
+- Result and classification: ISSUE (a failure-handling weakness the code demonstrates; intent for an outcome-aware
+  alert is not established, but the body's text asserts a flatten that may not have happened). KNOWN DEFECT not
+  considered: (a) fails (no mechanism reports the outcome).
+- Severity or impact: latent (switch setting). Not minor: it bears on operator alerts and the detection of an
+  unprotected position.
+- Owner: A11 (SEM's alert); A14 (the notifier, call side).
+- Cross-reference: P4 AP-11; XF-05; XF-32.
+- Depends on: none.
+- Rama: no.
+
+##### XF-11 — The trail compares with the stored stop and writes nothing, so a later, lower zone can lower the broker stop (ISSUE, latent; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.3; the structure trail (ACTION A): the stop it compares with, the only-tighten guard, what is
+  recorded after a modify.
+- Issue category (and categories examined): intended against actual; logic; flow and state (categories examined: all
+  six).
+- Intended behaviour and source: "ONLY-TIGHTEN : LONG new_sl > current_sl · SHORT new_sl < current_sl" (AU4-IS-002,
+  SEM L23); "SE6 -- Tighten-only (never widens risk)" (AU4-IS-008, SEM L39); "SE6: ONLY-TIGHTEN — never widen risk"
+  (AU4-IS-021, SEM L539); "The live static SL leg row (order_id + current trigger/limit)" (AU4-IS-023, SEM L603-604).
+- Actual code path: SEM._trail_sl L514-598: `sl_row = self._get_sl_leg(trade_id)` (L531), `current_sl =
+  float(sl_row["trigger_price"] or sl_row["price"] or 0.0)` (L535), guards L540-543, modify L568-571, on success only the
+  debounce map and an INFO log (L579-589); no write of the orders row. Search: no non-test code writes an orders row's
+  trigger_price (`SET.*trigger_price`, `trigger_price *= *?`, section 1.1).
+- Actual behaviour and effective value: FACT: after a successful modify the orders row keeps the trigger it was placed
+  with; the next candle's guard compares the new zone's stop with that stored value, not with the stop now at the
+  broker. INTERPRETATION: for a LONG, if a later candle selects a zone whose stop is above the stored (original) stop but
+  below the last trailed stop, the guard passes and the modify lowers the broker stop, widening risk; the SHORT mirror
+  raises it. The INFO log's "old_sl" is the stored value, not the broker's. Committed: not built (SYS L634).
+- Evidence and reasoning: lead: P4-S059, P4-S070, P4-S071. SEM L531-543, L568-589; search of writers (section 1.1).
+- Result and classification: ISSUE (intended against actual against AU4-IS-008/021). KNOWN DEFECT considered: (a)
+  holds (the only-tighten guard, L540-543); (b) holds (no write of the stored trigger after a modify, so the guard
+  always compares with the placed stop; the outcome follows whenever such a zone sequence occurs); (c) fails
+  (structure_exit_enabled false as committed); (d) holds (every source found says tighten-only); not given.
+- Severity or impact: latent (switch setting and a zone sequence). Not minor: it bears on a protective order.
+- Owner: A11.
+- Cross-reference: P4 AP-12; XF-12; XF-45.
+- Depends on: none.
+- Rama: no.
+
+##### XF-12 — The trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (ISSUE, latent; runtime part UNKNOWN)
+- Area and flow: STUDY 6.3 and 6.9; the trail's SL row (`_get_sl_leg`) and the trail's lack of a check on a leg being
+  replaced by another path.
+- Issue category (and categories examined): logic; consistency across components (categories examined: intended
+  against actual, logic, flow and state, consistency across components, weakness).
+- Intended behaviour and source: "The live static SL leg row" (AU4-IS-023); the status sets are said to "mirror the
+  existing call sites verbatim" (AU4-IS-012, SEM L72-74); the schema's replacement chain: "when a trail SL update
+  creates a new SL order at the broker, the old SL row stays (status=CANCELLED) but its superseded_by points to the new
+  SL's order_id" (core/schema.sql L308-310, AU4-IS-036 group); OP's terminal set includes EXPIRED (OP L432-437,
+  AU4-IS-042), as does SEM's own resting-exit query (SEM L76, L372).
+- Actual code path: SEM._get_sl_leg L602-618 (`... AND leg = 'SL' AND status NOT IN ('CANCELLED','COMPLETE',
+  'REJECTED','FAILED') ORDER BY placed_at LIMIT 1`); orders status CHECK (core/schema.sql L343-346: EXPIRED allowed,
+  REJECTED not a stored value); superseded_by L364 (no writer found, section 1.1).
+- Actual behaviour and effective value: FACT: with more than one SL row not in the four statuses (an EXPIRED one, or one
+  whose stored status lags the broker), the trail takes the oldest and modifies that order; SEM excludes EXPIRED in its
+  cancel query (L372) but not here. FACT: SEM holds no lock shared with other paths that place or replace an SL (its
+  RLock guards only the debounce map, L520, L580). INTERPRETATION: the modify can then target a dead order (refused,
+  WARNING "structure_exit.modify_failed", L590-598, no retry beyond the next candle) while the live SL is never
+  trailed. Whether a trade ever had two qualifying SL rows: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S059, P4-S060. SEM L72-76, L369-374, L602-618; schema L343-346, L364.
+- Result and classification: ISSUE (consistency across components and within SEM; weakness of logic), runtime part
+  UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered: (a) holds (the status filter and ORDER BY are the mechanism for
+  picking the live leg); (b) not certain (it fails only when an older qualifying row exists, which is not established);
+  (c) fails (switch setting); not given.
+- Severity or impact: latent (switch setting; multiplicity not established). Not minor: it bears on a protective order.
+- Owner: A11 (the read); A03 (the schema chain and multiplicity, A03 R-14 UNKNOWN kept); A10 (multiplicity at
+  placement, pointer).
+- Cross-reference: P4 AP-13; R-07 (A03 R-14, added side, disposition in AU3); XF-11; P4-S185 (d) in XF-38.
+- Depends on: none.
+- Rama: no.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

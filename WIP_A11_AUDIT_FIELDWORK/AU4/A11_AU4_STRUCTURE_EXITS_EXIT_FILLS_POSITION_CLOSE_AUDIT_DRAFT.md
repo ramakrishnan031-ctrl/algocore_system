@@ -7,7 +7,7 @@
 - Record prefix: XF. Draft created: 14-Dec-2026 12:48 IST. This draft decides nothing for the project; points for Claude are in section 12.
 
 ## 1. Scope, method and intent-source search record
-STATUS: IN PROGRESS, continues at 1.1 (code read; searches run)
+STATUS: IN PROGRESS, continues at 1.1 end block (clone checks at end, written at completion); 1.2 to 1.4 done
 
 ### 1.1 Clone checks, inputs read, code read, searches run
 
@@ -71,6 +71,77 @@ Searches run (every `git grep` in the legacy clone with ':(exclude)config/accoun
 - `EXITING`, `_cancel_trade_resting_exits`, `M-C8`, `_mark` in capital/kill_switch.py; `self._adapter` in OP;
   `self._co =`, `self._limit =` in FEE; `self._adapter =` in the two protocol files.
 - `EMERGENCY_EXIT_BUFFER_PCT`, `DEFAULT_SL_LIMIT_OFFSET_PCT`, `sl_limit_offset_pct`, `emergency_exit_buffer_pct` in PM and CL.
+- `environ`, `getenv` in SEM, OP and OM (no hit: no environment variable is read by this code).
+- `structure_exit`, `StructureExit`, `structure-exit` over *.md (37 files; the hits read; those stating intent are in 1.3).
+- `trailing_sl_enabled`, `order_protocol` over the YAML files (strategy files; strategies/schema.py L105 for the default).
+- `OWN_KILL` over non-test *.py (core/closure_source.py L46, L50, L55 and a comment at OM L624 only: no caller passes it).
+- `_handle_exit_fill`, `close_trade(`, `_cancel_oco_siblings`, `StructureExitManager` over tests/ (ten files; stated
+  expectations only, nothing run).
+- Code added on the second reading: OM L95-110, L508-543 (signature, docstring); SS L1207-1250; ZA L494-540, L640-660;
+  OP L2242-2273, L4468-4575 again; orders/eod_squareoff.py L8-14, L35-38; core/constants.py L1-12; ORC L100-105;
+  config/strategies/positional_*.yaml (three files) L1-12.
+
+Clone checks at end: recorded below at completion (1.1 end block).
+
+### 1.2 Method as applied
+- Step 1: the 196 statements of the P4 evidence file (P4-S001 to P4-S193, P4-M01 to P4-M03) and the 44 points P4 AP-01
+  to AP-44 were the starting list; every record names its statements as "lead: <ID>".
+- Step 2: intent was sought in every section 5.1 family (table 1.3). Each source a record relies on has a local ID in
+  section 9 (AU4-IS-001 to AU4-IS-088). Every legacy intent source is HISTORICAL. Where no source was found, the record
+  says so; a lack of intent evidence alone was not made an ISSUE.
+- Step 3: every search in the legacy clone was a `git grep` with the four D-07 exclusions (list in 1.1); no recursive
+  grep was needed.
+- Step 4: the routes traced: CandleStore close → SEM (break, then trail); the monitor's three events → OM and OP
+  handlers → `_handle_exit_fill` → close_trade → alert, OCO cancel, release_used, PositionClosed, unregistration; the
+  orphan route (MON → main.py callback); restart (FH-37, cited only); the A12 handoff (stuck-EXITING, EOD square-off:
+  pointers only).
+- Step 5: defaults, units, signs and ticks were checked for each key read (structure_exit.*,
+  capital.sl_limit_offset_pct, capital.emergency_exit_buffer_pct as not read) and for each price built (flatten LIMIT,
+  trail trigger and limit, gross P&L): XF-07, XF-13, XF-15, XF-44, XF-45, XF-47, XF-49, XF-59.
+- Step 6: each record lists the section 5.3 categories examined (intended against actual; logic and calculation; flow
+  and state; failure handling; consistency across components; weakness).
+- Step 7: every field of BRIEF_AUDIT_COMMON section 6 is present in each block; MATCH rows carry the short form.
+- Step 8: every code fact was re-read at 970aabf; where a STUDY lead was wrong or imprecise at the baseline it is noted
+  in section 11 (no STUDY statement changed).
+- Live branch: where the adapter branches on paper and live (place_order, modify_order, cancel_order, get_positions,
+  get_quote) the Live branch was read. Tests: read for stated expectations only, never run. No python was run on any
+  legacy file; no helper script was written (AU4/tools/ not created).
+- Results, labels, KNOWN DEFECT (conditions (a) to (d), conjunctive) and the severity words "latent" and "minor" follow
+  BRIEF_AUDIT_COMMON section 5. Committed values are FACT about the file; production values are UNKNOWN / NOT
+  ESTABLISHED throughout.
+- Order of writing (logged): the records (sections 3 and 4) first, then 1.2 to 1.4 and section 2, which cite record IDs.
+  Four section 3 blocks were amended after section 4 began (XF-06 and XF-16: P4-S181's abs() and NaN-close clauses;
+  XF-22 and XF-37: a HISTORICAL legacy count, AU4-IS-087); no ID or result changed.
+- Deviation (logged in PROGRESS_LOG at the time): one shell command that included a `python3 -c` call was refused by
+  the permission system before it ran; no python ran. No other deviation; no backup interval exceeded three records or
+  15 minutes.
+
+### 1.3 Intent-source search record (one row per section 5.1 family)
+
+| Family | How searched | What was found (intent-source IDs) |
+|---|---|---|
+| Configuration | SYS L198-210, L470-476, L505-545, L628-642 read; CL StructureExitConfig L1577-1608 and the capital fields L346-379 read; `structure_exit`, `sl_limit_offset_pct`, `emergency_exit_buffer_pct` searched | The structure_exit block's comments (AU4-IS-028, IS-029, IS-030), the loader docstring (IS-031), the emergency-buffer comments (IS-032), the SL-offset comment (SYS L204, XF-47); committed values quoted as FACT about the file in each record |
+| Environment variables | `environ`, `getenv` in SEM, OP, OM | None read by this code (no hit); nothing to compare |
+| Strategy files | `trailing_sl_enabled`, `order_protocol` over the YAML files; strategies/schema.py L105 | No strategy file sets trailing_sl_enabled (schema default false), so the boot guard (XF-40) passes at committed files; the three committed LIMIT_TRIPLE strategies (config/strategies/positional_momentum_long.yaml, positional_sector_rotation.yaml, positional_swing_long.yaml, L10-11) are enabled with intent "DELIVERY", while SEM takes only trades whose ENTRY product is MIS or CO (XF-42): a reachability note for Claude, section 12 |
+| Documentation | `structure_exit` and related names over *.md (37 files), the hits read; docs on the close and the exit fill found through them | PATHS.md L402-410 (IS-081); docs/audit/audit_05jul2026.md L193, L223 (IS-082); docs/design/terminal_state_write_guard_design_07jul2026.md L53-57, L98 (IS-078); docs/audit/tick_candle_dormancy_25jul2026.md L46, L72-73, L109 (IS-079); docs/v3/V3_STEP8_TRADE_MGMT_GAPMAP.md L35, L40 (only-tighten and the EXITING-first exit described as present; read, consistent with IS-002 and IS-007; not cited separately); docs/incident/2026-09-03_naked_position_ANANTRAJ.md L400-412 (IS-087, a HISTORICAL runtime count). The other hits name the structure exit in inventories, plans and audits of other subjects (for example docs/audit/limit_triple_modify_path_2026-07-24.md L67: "deliberate, staged default-off") and state no further intent for this code |
+| Comments and docstrings | SEM L1-672 in full; OP L393-437, L484-526, L1765-1960, L2242-2528, L4468-4575; OM L88-110, L140-172, L508-707; MON and ZA at the call sites; schema L150-160, L286-310, L338-367 | SE1 to SE9 and the method docstrings (IS-001 to IS-027); OP's leg, map and handler texts (IS-039 to IS-057); OM's texts (IS-058 to IS-062); A04's monitor and adapter texts as consumed (IS-063 to IS-068, IS-072); schema (IS-036, IS-085); A09 and A13 texts (IS-037, IS-038, IS-086); stale or contradictory ones are XF-33 to XF-36, XF-20 and the EOD square-off header (section 12) |
+| Names | Function, constant and log names read with the code | Names consistent with behaviour except `_SL_LIVE_EXCLUDE` and `_RESTING_EXIT_EXCLUDE` (defined, never used, XF-33) and "exit_fill_already_closed" (named for one of three causes, XF-26); `_cancel_trade_resting_exits` shares its name with the kill switch's and OP's helpers but not their terminal guard (XF-04) |
+| Log text | Every log call in SEM and on the exit-fill path read | "using first" (IS-025 context, XF-42), "no double-exit" (XF-05), "exit_aborted_no_exiting_mark" (XF-03), "CANCEL_FAILED_MANUAL_INTERVENTION_REQUIRED" (XF-54), the CRITICAL "exit_fill_trade_missing" and "close_trade_failed" (XF-26, XF-32), core/logger.py L33 for what reaches an alert (IS-074) |
+| Tests (stated expectations only, never run) | tests/unit/test_structure_exit_manager.py, test_config_auditor.py L87-132; the ten test files found by name (1.1), the H-2 and W8 tests read at their docstrings | IS-080 (SEM tests: static support, gap backstop, sequences); the A4 guard's expectations (XF-40); tests/unit/test_h2_exiting_close_release.py L1-21 (IS-088: EXITING is meant to be closed by the exit fill, XF-58); tests/unit/test_w8_closure_source_writer.py L112-119 (an explicit OWN_KILL is written when passed; no caller passes it: section 12) |
+| Earlier records | EV-HO entries of the 47 inherited and added-side items; STUDY section 6; the A10 AUDIT (form only) | Each inherited item's classification, status and treatment quoted in 2.3; A04 CG-07's fail-open policy (XF-52), A10 AS-09 (XF-54), A08's zone records (XF-43), A02 K-07 and A09 PD-20 (XF-07, XF-47), A01 M-28 and M-31 (XF-53, XF-57), A03 R-02, R-03, R-14 (XF-03, XF-04, XF-12) |
+| Rama's intent | The Open Issues Register entries named in EV-HO and the STUDY for these subjects | A03-31, A02-11, A08-23 and A08-31 record Rama's legacy statements as OPEN (IS-084); no dated Rama statement of intent for the structure exit or the exit-fill path was found; questions drafted in section 8, not asked |
+
+### 1.4 Focused questions (direction, FOCUSED AUDIT QUESTIONS) and the records that answer them
+
+| Question | Sub-question | Records |
+|---|---|---|
+| Q4 | Construction and activation gates consistent with configuration and intended behaviour | XF-39, XF-40, XF-41 (MATCH); XF-01, XF-02 (ISSUE); committed reachability: not built (SYS L634), and no committed MIS LIMIT_TRIPLE strategy (section 12) |
+| Q4 | Structure-exit signals, locks, callbacks, order placement, fill processing and close transitions sequenced safely | XF-42 to XF-46, XF-56, XF-58 (MATCH); XF-03, XF-04, XF-05, XF-06, XF-08, XF-09, XF-11, XF-12, XF-14, XF-16, XF-17, XF-29, XF-30, XF-31 (ISSUE) |
+| Q4 | Every exit-fill route updates the correct trade and position state exactly once | XF-48, XF-49, XF-50, XF-58 (MATCH: one close and one release per trade on the fill path); XF-09, XF-18, XF-19, XF-21, XF-22, XF-25, XF-26, XF-27, XF-30, XF-31 (ISSUE: routes that close nothing, close too much, or record nothing) |
+| Q4 | What happens when a callback, fill handler, database write or downstream close step raises | XF-41, XF-49, XF-52, XF-55 (MATCH); XF-01, XF-10, XF-18, XF-26, XF-28, XF-29, XF-32 (ISSUE); P7-S132 SQ3 dependency marked on XF-18 and XF-32 |
+| Q4 | Exit paths classified and closed consistently, without claiming A12-owned behaviour | XF-51, XF-53, XF-57, XF-58 (MATCH: classification by the filled leg); XF-09, XF-27, XF-31 (ISSUE); A12's closes (EOD square-off, CHECK1, stuck-EXITING) are pointers only (XF-09, XF-48, section 5); the OWN_KILL observation is put to Claude (section 12) |
+| Q7 (this part's share) | Exit and close states and transitions; sources of truth (fill map, orders rows, trades rows, broker positions); where broker and local state can diverge | States: OPEN/PARTIAL → EXITING (XF-03) → CLOSED (XF-50, XF-58) or A12's CLOSED_MANUAL (XF-09); fill map (XF-48, XF-31), orders rows (XF-04, XF-08, XF-12, XF-22), trades rows (XF-27, XF-50), broker positions (XF-05, XF-06, XF-59); divergence points: XF-04, XF-05, XF-09, XF-11, XF-22, XF-27, XF-30, XF-31; AU7 consolidates |
+| Q8 (keys this code reads) | Definition, schema, loader, default, validation, read sites, fallbacks, effectiveness; stale or contradictory sources | structure_exit.* (XF-15, XF-39, XF-43, XF-44, XF-45); capital.sl_limit_offset_pct (XF-47, effective); capital.emergency_exit_buffer_pct (XF-07, not effective here); sr_detector switches and TTL as read on the way (XF-39, XF-17); strategy trailing_sl_enabled (XF-40); stale or contradictory texts XF-20, XF-33 to XF-36 |
 
 ## 2. Disposition of every allocated item
 STATUS: IN PROGRESS

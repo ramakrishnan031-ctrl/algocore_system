@@ -26,3 +26,4 @@
 14-Dec-2026 13:29 IST AU4 writer section 3 amended; records XF-06 (abs() sign facet, P4-S181) and XF-16 (NaN-close part, P4-S181); no ID changed
 14-Dec-2026 13:30 IST AU4 writer section 4 done; records XF-39-XF-59
 14-Dec-2026 13:31 IST AU4 writer section 3 amended; records XF-22, XF-37 (HISTORICAL legacy incident count added, AU4-IS-087; results unchanged)
+14-Dec-2026 13:33 IST AU4 writer section 1 sub-sections 1.2 to 1.4 done; records XF-01-XF-59 cited (1.1 end block pending at completion)

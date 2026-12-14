@@ -1622,11 +1622,44 @@ Quoted words are copied from the lines given; "..." marks an omission.
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 STATUS: DONE (14-Dec-2026 13:37 IST)
 
-None. Every record carries "Depends on: none". P7-S129, P7-S130 and P7-S132 stay OPEN FOR RAMA; none of them is
+None. All 33 ISSUE and UNKNOWN records carry "Depends on: none", and no MATCH row (SB-34 to SB-43) turns on them. P7-S129,
+P7-S130 and P7-S132 stay OPEN FOR RAMA; none of them is
 answered, chosen or assumed here, and no AU3 result turns on any of them.
 
 ## 11. Records observations (not counted)
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:38 IST)
+
+No record of any topic is changed by these notes.
+
+STUDY statements (EV-P3, 123 read):
+1. No statement was found without a source or wrong at 970aabf; every code fact used was re-proved with its own
+   file:line in the records.
+2. Reading note, P3-S113 (EV-P3 L1352-L1368): the statement as corrected at check says OP4 (OP L21) is "right about
+   the function and the outer call, and only omits that OM makes the call"; the superseded "Draft wording" quoted
+   under the check says OP4 "does not describe where the id is assigned". The AUDIT follows the corrected text
+   (SB-21: OP4 not recorded as wrong; only the unused import is).
+
+Existing technical records (algocore_system doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/):
+3. 02_REPOSITORY_AND_FILE_MAP.md L2028 lists as unknown "Whether SmartTgtManager is constructed at all in production
+   and with which flags". At 970aabf the construction is unconditional and the flags are fixed in code (main.py
+   L2973-L2988, `enabled=True`, `async_modify=True`; SB-01, SB-42); only the production half stays UNKNOWN (SB-33).
+4. 02_REPOSITORY_AND_FILE_MAP.md L3515 ("`orders` | 2 | 714 | not import-reachable from an entry point") agrees with
+   the two dormant files' sizes at 970aabf (BEM 419 lines, SBM 295 lines; SB-41).
+
+Legacy documents with line references or counts stale at 970aabf (legacy text, not records; noted because records
+quote them):
+5. config/expected_managers.yaml L186 `ctor: "main.py:2551"` and L188 `effect_point: "orders/smart_tgt_manager.py:588
+   adapter.modify_order("`: at 970aabf the constructor is at main.py L2973 and the call at STM L596. The file states
+   it is frozen against another commit (L4), so this is drift from that baseline, not an error at it.
+6. orders/order_protocol_co.py L111-L112 "CO is declared by 12/15 YAMLs": at 970aabf 13 of 16 strategy files declare
+   CO_PLUS_TGT (IS-037, IS-038).
+7. docs/audit/integrity_audit_2026.md L1267 "`main.py:2557`" and L1268 "(:2193-2197)", and docs/audit/
+   audit_05jul2026.md L669 "order_placer.py:2036-2040": at 970aabf the literal is main.py L2979 and the gate OP
+   L2204-L2208 (SB-01, SB-02). Older baselines; the documents are cited for their statements, not their line numbers.
+
+Other topics' records (as quoted in EV-HO):
+8. None found wrong at A11's side. The eight MATCH-table records of the slice (R-24, R-30, R-40, R-42, R-43, R-44,
+   R-52, R-53) are consistent with the code at 970aabf as far as A11's side reaches (section 2.3; SB-34 to SB-43).
 
 ## 12. Scope notes and open points for Claude
 STATUS: IN PROGRESS

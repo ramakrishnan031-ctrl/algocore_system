@@ -1668,7 +1668,103 @@ Register entries recorded OPEN (A02-11, A03-31, A08-23, A08-31).
 | 3 | Before the structure exit marks a trade as "exiting" and closes it, should it stand aside in any of these cases: the kill switch is on; the square-off time has passed; another exit has already marked the trade "exiting"? | XF-03 | SEM's text says it mirrors the kill switch's steps. No source says whether it should give way to an exit already in progress or to the end-of-day square-off |
 
 ## 9. Intent sources cited
-STATUS: IN PROGRESS
+STATUS: DONE (AU4-IS-001 to AU4-IS-088; 87 used, AU4-IS-069 not used)
+
+Every source is a legacy text at 970aabf and is HISTORICAL (BRIEF_AUDIT_COMMON section 5). The two tests are stated
+test expectations, read only and not run. AU4-IS-084 is a register record, not a file. Quotes are verbatim; "..." marks
+words left out. Abbreviations are as in 1.1. "Cited by" lists the records in sections 3 and 4. A source cited only in the
+section 1.3 search table says so.
+
+| ID | Source (file:lines) | Quoted words | Cited by |
+|---|---|---|---|
+| AU4-IS-001 | SEM L5-17 (module docstring, ACTION B) | "ACTION B (evaluated first) — CONFIRMED STRUCTURE BREAK → EXIT. LONG : a 1m candle CLOSE below the nearest HIGH support band AND a strong LOWER close (bearish). SHORT mirror ... On a confirmed break the position is flattened in the MANDATORY order ... 1. mark trade status = EXITING (BEFORE anything else), 2. cancel the resting SL + TGT legs, 3. reverse-aware marketable-LIMIT flatten (MARKET fallback)." | XF-44, XF-46 |
+| AU4-IS-002 | SEM L19-25 (ACTION A) | "TRAIL THE SL TO STRUCTURE (tighten-only, once per candle) ... ONLY-TIGHTEN : LONG new_sl > current_sl · SHORT new_sl < current_sl. WRONG-SIDE : LONG ltp > new_sl · SHORT ltp < new_sl (else skip). Debounce: at most ONE SL move per (trade, candle) — Action A only." | XF-11, XF-14, XF-45 |
+| AU4-IS-003 | SEM L28-29 (SE1) | "MIS / LIMIT_TRIPLE static-leg trades ONLY. CO (SL in broker bracket) and CNC (SL in OCO GTT) are NEVER touched; delivery is off." | XF-06, XF-42 |
+| AU4-IS-004 | SEM L30-31 (SE2) | "HIGH-confidence zones only (min_zone_confidence). No valid zone → DO NOTHING (leave the current SL)." | XF-17, XF-43 |
+| AU4-IS-005 | SEM L32-33 (SE3) | "Break = a 1-MINUTE candle CLOSE beyond the band (+ optional strong close). NEVER an LTP touch / wick." | XF-16, XF-44 |
+| AU4-IS-006 | SEM L34-35 (SE4) | "Single SL owner: the structure-exit controller is the ONLY writer of the SL leg. Do NOT co-enable strategy.trailing_sl_enabled." | XF-40 |
+| AU4-IS-007 | SEM L36-38 (SE5) | "EXITING marked BEFORE cancel + flatten, ALWAYS. If the EXITING write fails the exit is aborted this cycle (the original SL still protects) and retried next candle — the invariant is never violated." | XF-03 |
+| AU4-IS-008 | SEM L39 (SE6) | "Tighten-only (never widens risk); at most one SL move per candle." | XF-11, XF-45 |
+| AU4-IS-009 | SEM L40-42 (SE7) | "No DB schema change. Stateless across restart: the EXITING status covers in-flight exits durably; the per-candle debounce map is in-memory and naturally re-derives on boot." | XF-14, XF-17, XF-31 |
+| AU4-IS-010 | SEM L43-44 (SE8) | "Parity: modify / cancel / flatten all use the adapter's paper/live split, so structure-exit behaves identically in PAPER." | XF-45, XF-59 |
+| AU4-IS-011 | SEM L45-46 (SE9) | "Dormant when structure_exit_enabled=false: not constructed, no subscribe, no action (existing flows byte-identical)." | XF-01, XF-39 |
+| AU4-IS-012 | SEM L72-76 | "Status sets (mirror the existing call sites verbatim so behaviour is identical). ... SL-leg lookup live set → breakeven_manager.py:382-398 ... resting-exit cancel set → kill_switch.py:976-981" | XF-12, XF-33 |
+| AU4-IS-013 | SEM L176 | "CandleStore 1m-close callback. NEVER raises (would break sibling cbs)." | XF-41 |
+| AU4-IS-014 | SEM L315-316 | "1. EXITING FIRST. Without it the reconciler's G5b/CHECK1 could re-arm an SL mid-exit; if the write fails we keep the original SL and bail." | XF-03 |
+| AU4-IS-015 | SEM L324 | "2. cancel resting SL + TGT (so a late leg-fill can't re-open a naked pos)." | XF-04 |
+| AU4-IS-016 | SEM L350, L366-367 | "Mark the trade EXITING (mirror kill_switch.py:956-963). Returns success."; "Cancel the trade's resting SL + TGT before flatten (mirror kill_switch.py:971-1017). order_id is the broker-assigned PK." | XF-03, XF-04, XF-33 |
+| AU4-IS-017 | SEM L404 | "broker cancel is what matters; reconciler finalizes DB" | XF-04 |
+| AU4-IS-018 | SEM L413-418 | "Reverse-aware single-position flatten: marketable LIMIT (LTP ± emergency buffer), MARKET fallback. Parity-safe — exit_side is derived from the local trade direction (broker qty sign differs paper vs live), qty prefers broker truth, and a broker-flat symbol is skipped (gap backstop, no double-exit). ... Best-effort — never raises." | XF-05, XF-06, XF-46 |
+| AU4-IS-019 | SEM L460-461 | "Hand off to order_monitor (leg='EOD') so the fill flows through to close the trade — identical to the EOD squareoff exit path." | XF-08, XF-09, XF-31 |
+| AU4-IS-020 | SEM L479 | "Persist the EOD exit leg (best-effort; mirrors eod_squareoff)." | XF-08 |
+| AU4-IS-021 | SEM L539, L545-547 | "SE6: ONLY-TIGHTEN — never widen risk."; "WRONG-SIDE pre-check (root-cause; mirror smart_tgt_manager.py:861-878). A LONG SL must sit below LTP, a SHORT SL above it — else the move would be an instant stop-out. Pre-check; do NOT send-and-let-broker-reject." | XF-11, XF-45 |
+| AU4-IS-022 | SEM L591 | "Leave the prior SL active; do not crash, do not mark the debounce." | XF-45 |
+| AU4-IS-023 | SEM L603-604 | "The live static SL leg row (order_id + current trigger/limit). order_id is the broker-assigned PK (the adapter's modify target)." | XF-11, XF-12 |
+| AU4-IS-024 | SEM L621-623 | "Absolute MIS qty for ``symbol`` at the broker, or None on fetch failure (caller errs toward flattening). 0 = broker reports flat. Parity: live qty is signed, paper qty already abs — abs() covers both." | XF-05, XF-06, XF-59 |
+| AU4-IS-025 | SEM L230-235 | "The OPEN/PARTIAL MIS LIMIT_TRIPLE trade for ``symbol``. ... filtering order_protocol == 'LIMIT_TRIPLE' drops CO_PLUS_TGT (CO) and guarantees a static local SL leg (SE1). CNC is excluded by the product scope. Returns None when there is no such trade." | XF-42 |
+| AU4-IS-026 | SEM L208-213, L257-261 | "Reference the candle EXTREME, not the close ... high (LONG) / low (SHORT) keeps trail (close still inside) and break (close beyond) coherent on the same selected zone."; "LONG → the highest SUPPORT whose band_low is below ``ref`` ... SHORT → the lowest RESISTANCE whose band_high is above ``ref``." | XF-43 |
+| AU4-IS-027 | SEM L282-285 | "A 1m CLOSE beyond the band (+ optional strong close). NOTE the polarity flip vs the entry-side confirm: a LONG SUPPORT break is bearish → strong close near the candle LOW (_strong_close is_long=False); a SHORT RESISTANCE break is bullish → strong close near the HIGH (is_long=True)." | XF-44 |
+| AU4-IS-028 | SYS L634 | "★ MASTER flag (paper+live). false = StructureExitManager not constructed; zero pipeline change. Single SL owner — do NOT co-enable strategy.trailing_sl_enabled" | XF-39 |
+| AU4-IS-029 | SYS L635; CL L1589 | "sl_buffer_pct: 0.2 # SL-to-structure buffer (LONG below support.band_low / SHORT above resistance.band_high) — match Phase A"; "sl_buffer_pct: float = 0.2 # SL-to-structure buffer (match Phase A)" | XF-15 |
+| AU4-IS-030 | SYS L636-639 | "break_buffer_pct: 0.0 # extra margin beyond the band for a confirmed break (0 = any close past)"; "decision (c) — a break requires a strong close (LONG strong-low / SHORT strong-high)"; "adverse-frac threshold for the break close (in [0,1])"; "decision (b) — only HIGH-confidence zones drive trail/break" | XF-15, XF-43, XF-44 |
+| AU4-IS-031 | CL L1578-1585 (StructureExitConfig docstring) | "ONE default-off master flag (`structure_exit_enabled`) gates the whole module in BOTH paper + live. When disabled (the default) StructureExitManager is not constructed and nothing subscribes to the candle feed → zero pipeline change. Single SL owner: do NOT co-enable any strategy.trailing_sl_enabled." | XF-39 |
+| AU4-IS-032 | PM L119-123; SYS L206 | "FIX-181: default buffer past LTP for a marketable-LIMIT emergency/kill exit ... Overridable via capital.emergency_exit_buffer_pct"; "emergency_exit_buffer_pct: 0.01 # FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%) so they fill but cap worst-case slippage" | XF-07 |
+| AU4-IS-033 | main.py L3424-3425, L3428-3435 | "Shares the ZoneCache/ZoneWarmer infra (so it builds when EITHER retest or structure-exit is on). Dormant by default."; "Q4(c) capital-safety construction guard: structure_exit makes StructureExitManager the SINGLE SL owner ... fail-fast BEFORE any structure-exit / zone infra is built." | XF-39, XF-40 |
+| AU4-IS-034 | main.py L3804-3806 | "Needs the same warmed ZoneCache; push-driven by CandleStore 1m closes. Dormant unless structure_exit_enabled. Single SL owner — do NOT co-enable trailing_sl_enabled." | XF-01, XF-39 |
+| AU4-IS-035 | config/expected_managers.yaml L8-19, L343-346 | "A new manager ctor in main.py REQUIRES an entry here IN THE SAME DIFF."; the entry for structure_exit_manager: "state: expected-absent", "reason: "structure_exit_enabled=false (yaml:532; ctor guard main.py:3296; import main.py:3292)"" | XF-02 |
+| AU4-IS-036 | core/schema.sql L155-157 | "FIX-179 (v29): EXITING — transitional state set by kill_switch hard_kill while a MARKET exit is in flight (before the fill handler / reconciler closes the row)" | XF-35 |
+| AU4-IS-037 | KS L1600-1603, L1642-1648 | "never overwrite a TERMINAL order status ... Writing CANCELLED over that would record a FILLED exit as cancelled" | XF-04 |
+| AU4-IS-038 | KS L1526-1530 | "CONDITIONAL on the trade still being live ... An unconditional write would clobber whatever the fill thread had already advanced the trade to" | XF-03 |
+| AU4-IS-039 | OP L396-404 | "SL/TGT/EOD → _handle_exit_fill (release capital, close position) ... EOD is reserved for eod_squareoff-originated tracks; it is a valid value today even though eod_squareoff does not currently populate _fill_map." | XF-09, XF-48 |
+| AU4-IS-040 | OP L413-414 | "BL-7d: exit-leg → OrderManager.close_trade exit_reason taxonomy. Must match orders.order_manager._VALID_EXIT_REASONS" | XF-57 |
+| AU4-IS-041 | OP L421-424 | "order_protocol → broker product code, used to derive product for CostCalculator and intent for FundManager.release_used on exit. The trades table does not persist product/intent, so we recover them from the protocol cached on _FillEntry" | XF-53, XF-57 |
+| AU4-IS-042 | OP L432-437 | "Terminal order statuses — an order in one of these is no longer live ... Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." (set: "COMPLETE", "CANCELLED", "FAILED", "EXPIRED", "REJECTED") | XF-12, XF-29 |
+| AU4-IS-043 | OP L484-492 (`_FillEntry` docstring) | "On exit legs these fields are populated for symmetry but not consulted." | XF-36 |
+| AU4-IS-044 | OP L1768-1772, L1779 | "Not our trade (could be from another component or already handled)" | XF-48, XF-56 |
+| AU4-IS-045 | OP L1817, L1931-1933 | "Exit-leg terminal statuses (SL/TGT/EOD) are logged and skipped: those legs have different capital accounting (release_used, not commit/release reservation) and are outside scope of FIX-017 / FIX-028" | XF-19 |
+| AU4-IS-046 | OP L2276-2292 | "get_trade returning None is unrecoverable: log CRITICAL and return (no close, no release). Reconciler is the backstop ... release_used, publish, unregister failures are logged but not re-raised" | XF-18, XF-24, XF-26, XF-32, XF-49, XF-58 |
+| AU4-IS-047 | OP L2326-2327, L2337 | "safe default: intraday" | XF-53 |
+| AU4-IS-048 | OP L2362, L2368 | "close_trade first (authoritative DB state + double-close guard)" | XF-49 |
+| AU4-IS-049 | OP L2380 | "Double-close (e.g. OCO race): DB already CLOSED, capital already released" | XF-26, XF-30 |
+| AU4-IS-050 | OP L2404-2405 | "Telegram alert: TARGET HIT / STOP LOSS HIT (optional). EOD exits are intentionally excluded — covered by EOD DAILY SUMMARY" | XF-51 |
+| AU4-IS-051 | OP L2427-2432 | "cancel the sibling exit leg so a late fill can't re-open a naked position after we've already claimed the exit" | XF-29, XF-30, XF-49, XF-56 |
+| AU4-IS-052 | OP L2446-2447, L2468, L2470-2471 | "realized_pnl uses NET (after charges)" | XF-49 |
+| AU4-IS-053 | OP L2488 | "v14: copy sl_trail_count from smart_tgt_state before unregister deletes the row." | XF-28 |
+| AU4-IS-054 | OP L2252-2261 | "Label (emoji + word) comes from the canonical exit_reason; the P&L SIGN comes from the SIGNED net P&L — the SAME value persisted in trades.net_pnl ... NEVER a leg/outcome assumption" | XF-51 |
+| AU4-IS-055 | OP L4474-4489 | "cancel any open sibling exit legs after one side fills ... cancels every row that: has a broker_order_id, is not the current fill, is not already terminal, and represents an exit leg (SL/TGT) OR a CO bracket ENTRY (variety=co) ... Best-effort: a failed cancel logs but does not raise -- the reconciler picks up any orphans" | XF-29, XF-54 |
+| AU4-IS-056 | OP L4569 | "Reach through the engine to the shared broker adapter" | XF-54 |
+| AU4-IS-057 | OP L775-782; main.py L3953-3954 | "_handle_exit_fill is never called and the trade never closes in DB (release_used + PositionClosed never fire either)" | XF-09, XF-31 |
+| AU4-IS-058 | OM L149-153 | "a DB write failure must not crash order_monitor (EventBus propagates subscriber exceptions back to the publisher)" | XF-18, XF-22 |
+| AU4-IS-059 | OM L521-543 (close_trade docstring) | "Writes exit_time, exit_price, exit_reason, gross_pnl, charges, net_pnl=gross_pnl-charges, and sets status='CLOSED' in one transaction ... Raises: ValueError: exit_reason not in taxonomy; trade_id not found; or trade is already CLOSED (double-close guard)" | XF-26, XF-27, XF-50 |
+| AU4-IS-060 | OM L553-570 | "The WHERE turns the finalize into a compare-and-swap: exactly ONE caller flips the row ... (order_placer.py:2249). ... H-2: EXITING stays in the live set (an emergency/HARD_KILL flatten leaves a trade EXITING while its MARKET exit is in flight; the exit fill is MEANT to close it, with REAL costs, immediately)." | XF-34, XF-50, XF-58 |
+| AU4-IS-061 | OM L579-587 | "sanity-bound gross_pnl. A bug in _handle_exit_fill (or upstream cost computation) producing gross_pnl ~= 1e9 would corrupt fund_manager.daily_realized_pnl ... Raise rather than write poisoned PnL into the trades table" | XF-25, XF-26 |
+| AU4-IS-062 | OM L99-104 | "MANUAL_CLOSE is deliberately ABSENT: order_placer's _LEG_TO_EXIT_REASON never produces it" | XF-57 |
+| AU4-IS-063 | MON L1221-1225 (an A04 text, as consumed) | "on successful transition, publishes OrderStatusChanged with a broker-authoritative snapshot (broker_order_id / qty_filled / avg_fill_price pulled from `entry`)" | XF-22 |
+| AU4-IS-064 | MON L889-892 (an A04 text) | "ENTRY legs are cancelled immediately on first partial fill detection. Exit legs (SL/TGT/EOD) keep the timeout path." | XF-20 |
+| AU4-IS-065 | MON L1079-1081 (an A04 text) | "Exit legs (SL/TGT/EOD) are exempt: they must remain open until price crosses or EOD squareoff handles cleanup." | XF-20 |
+| AU4-IS-066 | MON L1049; OP L1939 | MON: `reason=osm_state,  # "CANCELLED" \| "FAILED" \| "EXPIRED"`; OP: `if status not in ("CANCELLED", "REJECTED", "FAILED", "EXPIRED"):` | XF-21 |
+| AU4-IS-067 | MON L706-707, L721-724 (an A04 text) | "Fail-safe ... Better to fire a false-positive orphan callback (reservation released, manual review) than miss a real orphan" | XF-55 |
+| AU4-IS-068 | MON L988 (an A04 text) | "Update fill data with final values" | XF-23 |
+| AU4-IS-069 | not used | (number left unassigned; no source carries it) | none |
+| AU4-IS-070 | broker/cost_calculator.py L282 (an A04 text) | "Combined CostBreakdown for BUY entry + SELL exit (v14)" | XF-24 |
+| AU4-IS-071 | broker/cost_calculator.py L320-327 (an A04 text that names this path) | "FAIL-OPEN BY DESIGN: a cost-calculation failure must NEVER block a capital release ... logged LOUDLY so it is attributable rather than silent. Mirrors order_placer.py's existing policy on the normal exit path deliberately — one policy, not two" | XF-52 |
+| AU4-IS-072 | ZA L523-534 (an A04 text) | "None (the default) OMITS the field entirely, exactly as `price` does for MARKET orders, so every pre-existing caller — ENTRY, SL, TGT, EOD — is byte-identical on the wire" | XF-46 |
+| AU4-IS-073 | ZA L1027-1029 (an A04 text) | "does not raise on kite-level rejection (returns success=False instead). State machine transition is the CALLER's responsibility after inspecting the result" | XF-04 |
+| AU4-IS-074 | core/logger.py L33 | "Does not send alerts (handled by alerts/telegram_notifier.py)" | XF-32 |
+| AU4-IS-075 | ORC L1502-1516 (an A12 text, cited) | "A HARD_KILL / emergency flatten marks a trade EXITING before flattening (Bug A, FIX-190). EXITING is meant to be transient (EXITING -> CLOSED/CLOSED_MANUAL once the exit reconciles)." | XF-09 |
+| AU4-IS-076 | CS L331, L345 (an A05 text) | "FIX-020: Synthetic flat candles for silent tokens"; `is_synthetic=True,` | XF-16 |
+| AU4-IS-077 | main.py L834-837 | "Action: Soft kill triggered." | XF-55 |
+| AU4-IS-078 | docs/design/terminal_state_write_guard_design_07jul2026.md L53-54, L57, L98 | "EXITING ─► CLOSED ★ H-2 (close_trade accepts EXITING ...)" | XF-50, XF-58 |
+| AU4-IS-079 | docs/audit/tick_candle_dormancy_25jul2026.md L46, L72-73, L109 | "structure_exit.on_1m_close REGISTERED structure_exit_manager.py:150 (flag-off)"; "when `structure_exit_enabled` is false, StructureExitManager is not constructed and *it* does not subscribe."; "never called ... yes — `structure_exit_enabled: false`, deliberate" (emphasis marks left out) | section 1.3 only (search record; section 12 point 5) |
+| AU4-IS-080 | tests/unit/test_structure_exit_manager.py L200-216, L229-235, L290-318, L389-390 (stated test expectations) | "local trade still OPEN (DB lag) but broker reports flat → mark EXITING, cancel, but DO NOT place a flatten" | XF-05, XF-11 |
+| AU4-IS-081 | PATHS.md L402-410 | "Off ⇒ `StructureExitManager` NOT constructed, nothing subscribes ⇒ byte-identical."; "EXITING-first ⇒ reconciler CHECK1/G5b never re-arm" | section 1.3 only (search record) |
+| AU4-IS-082 | docs/audit/audit_05jul2026.md L193, L223 | "Single-SL-owner rule is comment-enforced only."; "Add auditor contradiction check for structure_exit × trailing_sl_enabled before either ships enabled." | XF-40 |
+| AU4-IS-083 | core/config_auditor.py L215-221 | "A4 — SNR-V2 SINGLE SL OWNER (Q4(c)): structure_exit_enabled (system flag) makes the StructureExitManager the sole owner of the SL leg ... Only a LIVE contradiction when structure-exit is on AND ≥1 ENABLED strategy trails → BLOCK." | XF-40 |
+| AU4-IS-084 | Open Issues Register entries A03-31 (11-Nov-2026), A02-11, A08-23 (30-Nov-2026) and A08-31, as EV-HO and the STUDY name them | Rama's legacy statements on these subjects are recorded OPEN; no legacy intent is inferred from them, and no dated Rama statement of intent for the structure exit or the exit-fill path was found | section 1.3 only (named in the Rama bullets of XF-04, XF-07, XF-17, XF-38) |
+| AU4-IS-085 | core/schema.sql L308-310 | "when a trail SL update creates a new SL order at the broker, the old SL row stays (status=CANCELLED) but its superseded_by points to the new SL's order_id" | XF-12 |
+| AU4-IS-086 | PM L188-190 (an A09 text) | "Always > 0 for a positive trigger, satisfying the adapter's "price > 0 for SL" check." | XF-13 |
+| AU4-IS-087 | docs/incident/2026-09-03_naked_position_ANANTRAJ.md L400-412 (a legacy runtime account) | "The single candidate (`structure_exit_manager.py:490`) is an INSERT hardcoding `qty_filled=0` — a writer."; "The columns are written-zero and never-read." (emphasis marks and symbols left out); the table at L399-404 (columns "rows" and "`>0`") gives `orders.qty_filled` and `orders.avg_fill_price` 1315 rows each, 0 above zero | XF-22, XF-37 |
+| AU4-IS-088 | tests/unit/test_h2_exiting_close_release.py L14-16 (a stated test expectation) | "EXITING is a TRANSITIONAL state ..., so the exit fill is meant to close it" | XF-58 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 STATUS: IN PROGRESS

@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:16 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:19 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -70,7 +70,7 @@ now MATCH); SB-04 token map (d) fails → holds; SB-07 (d) contested → holds; 
 established" (0.0 quote). No KNOWN DEFECT is given by the checker: in every changed case condition (c) still fails.
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
-STATUS: IN PROGRESS (B.1 to B.3 written; continues with B.4 to B.6)
+STATUS: DONE (14-Dec-2026 16:19 IST); 122 slice lines, H34, E-ID and FH outcome check
 
 Method for the inherited items: every quoted field of draft 2.3 (36 rows: 33 slice lines and 3 added sides) was
 compared with its entry in EV-HO (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md): for the 23 L1 items the owner,
@@ -239,12 +239,12 @@ Each function's line range in the slice was checked against 970aabf (STM 22, BEM
 | G | STUDY 5.12 | CONFIRMED | P7-S121 to P7-S125 carried unchanged as allocation notes; no OPEN FOR RAMA item answered. |
 | G | P3-S001..P3-S118 + P3-M01..P3-M05 (123) | CORRECTED | "all 123 read in full ... none found wrong" may stand, but 16 statements are cited by no record or range (P3-M02, P3-M03, P3-S013, P3-S015, P3-S016, P3-S027, P3-S035, P3-S048, P3-S056, P3-S060, P3-S093, P3-S099, P3-S101, P3-S102, P3-S104, P3-S106). Their subjects are covered in substance by existing records for P3-M03 (SB-08, check 8), P3-S015 (SB-03, SB-04), P3-S027 and P3-S048 and P3-S099 (SB-08), P3-S060 (SB-22, SB-24), P3-S093 (SB-29), P3-S104 (pointer only) and P3-S016 (stored `qty` and `initial_sl` read by no STM logic: FACT, no defect of a section 5.3 kind beyond dead data; no record needed). They are not covered for P3-M02 (now SB-06 and SB-36, section A), P3-S056 (now SB-24), P3-S035 (proposed SB-44), P3-S101, P3-S102, P3-S106 (proposed SB-45) and P3-S013 (proposed SB-46). |
 
-B.7 Totals of section B: 122 slice lines checked; CONFIRMED 108; CORRECTED 14 (A-066, A-082, A-092; E-011, E-012,
-E-016, E-037, E-038; G STUDY 5.1, 5.2, 5.4, 5.8 and the statement-range row; plus none in B, D, F). Count check:
+B.7 Totals of section B: 122 slice lines checked; CONFIRMED 109; CORRECTED 13 (A-066, A-082, A-092; E-011, E-012,
+E-016, E-037, E-038; G STUDY 5.1, 5.2, 5.4, 5.8 and the statement-range row; none in B, D, F). Count check:
 A 29 (26 CONFIRMED, 3 CORRECTED); B 33 (33 CONFIRMED); D 2 (2 CONFIRMED); E 43 (38 CONFIRMED, 5 CORRECTED); F 2 (2
-CONFIRMED); G 13 (8 CONFIRMED, 5 CORRECTED); total 29 + 33 + 2 + 43 + 2 + 13 = 122; CONFIRMED 26 + 33 + 2 + 38 + 2 + 8
-= 109, CORRECTED 3 + 0 + 0 + 5 + 0 + 5 = 13. (Corrected figures: CONFIRMED 109, CORRECTED 13; the first sentence of this
-paragraph is superseded by this count.) The three added sides are checked in section E.
+CONFIRMED; FH-05's two branches are shown as two rows of one line); G 13 (8 CONFIRMED, 5 CORRECTED); total
+29 + 33 + 2 + 43 + 2 + 13 = 122; CONFIRMED 26 + 33 + 2 + 38 + 2 + 8 = 109; CORRECTED 3 + 0 + 0 + 5 + 0 + 5 = 13.
+H34 (not a slice line) CONFIRMED. The three added sides are checked in section E.
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

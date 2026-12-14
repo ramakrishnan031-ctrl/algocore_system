@@ -1148,7 +1148,7 @@ STATUS: IN PROGRESS, continues at GT-01 onward
   ladder skips them, so their GTTs are neither verified, recreated nor finalised. The cap alert repeats each pass while
   the count stays at 45 or more.
 - Evidence and reasoning: lead: P5-S061, P5-S083, P5-S087. INTERPRETATION: "ownership anomaly" in the schema's latch
-  sentence covers the M2 case ("ownership ambiguity", CGM L141, L726), yet the latch is applied only to the quantity
+  sentence covers the M2 case ("ownership ambiguity", CGM L141, L727), yet the latch is applied only to the quantity
   mismatch and the failed recreate; the repetition contradicts the stated once-per-state purpose. While M2 lasts, a
   fired GTT of that trade is not finalised by the monitor. The soft kill's effect on repetition is A13's.
 - Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no

@@ -1062,6 +1062,106 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: no.
 
+##### GT-22 — No gtt_state UPDATE carries a from-state predicate (ISSUE; runtime UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 7.7 (A4 input); every gtt_state write by A11 code with its predicate.
+- Issue category (and categories examined): flow and state (guards); consistency across components (the trades gate
+  has a predicate); weakness. Examined also: intended against actual.
+- Intended behaviour and source: the store's lifecycle "Transition a gtt_state row's status (ACTIVE->TRIGGERED->CLEANED,
+  or ACTIVE->CANCELLED/EXPIRED/REJECTED)" (AU5-IS-039) and the schema's lifecycle (AU5-IS-044) name the transitions;
+  no source requires a predicate. The trades gate of the same route does test the from-state ("WHERE trade_id = ? AND
+  status IN ('OPEN', 'PARTIAL')", SS L2433).
+- Actual code path: SS `update_gtt_state_legs` L2345-2368, `set_gtt_state_status` L2394-2402,
+  `set_gtt_state_needs_review` L2404-2412, `touch_gtt_state_verified` L2414-2421, each `WHERE gtt_id = ?` only; A11
+  callers CG L203, CGM L511, L555, L605, L631, L646, L661.
+- Actual behaviour and effective value: FACT: every UPDATE matches by id alone, so a late or repeated call overwrites
+  whatever status, legs, latch or stamp the row has: the dup branch cleans a row of any status (CGM L555), `_recreate`
+  writes its old status whatever the row's current one (CGM L631), the fill path's leg update rewrites a retired row
+  (GT-05), a touch stamps a row retired after the pass's read (CGM L511).
+- Evidence and reasoning: lead: P5-S090, P5-S092; L1-025. INTERPRETATION: the transitions named by the texts are not
+  enforced; with no shared lock (GT-06) an interleaving can move a row backwards or stamp a retired row. Whether this
+  occurred is UNKNOWN / NOT ESTABLISHED (P5-S117 (i)).
+- Result and classification: ISSUE (a weakness the code demonstrates), runtime part UNKNOWN / NOT ESTABLISHED. FACT;
+  INTERPRETATION. KNOWN DEFECT considered: (b) fails (each outcome needs an interleaving, not certain). Not given.
+- Severity or impact: not minor if reached (stored statuses and the latch, audit trail and detection). No other
+  severity word.
+- Owner: A11 (the callers); A03 (the setters, Q-09 unchanged).
+- Cross-reference: AP-25; L1-025 (A03 Q-09, GT part; AU3 and AU6 record their parts); GT-05; GT-06; GT-11.
+- Depends on: none.
+- Rama: no.
+
+##### GT-23 — Adoption binds a broker GTT to a trade by symbol, as designed, but writes no cache entry, so a later placement for the adopted trade places a second GTT; its row is stamped verified without a holding comparison (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.6 and 7.8; FIX-183 adoption prepass at the top of reconcile_once (start-up and poll), and the
+  placer's cache.
+- Issue category (and categories examined): consistency across components (durable state and hot cache); flow and
+  state. Examined also: intended against actual, weakness.
+- Intended behaviour and source: adoption docstring: "Reconstruct any LIVE broker GTT (status 'active') that has NO
+  gtt_state row, correlating it to its open delivery trade ... Adoption ONLY ever INSERTs a gtt_state row or WARNs —
+  it NEVER deletes a live GTT" (AU5-IS-028); SYSTEM_MAP and PATHS.md: correlate by symbol, "**exactly 1** open CNC trade
+  with no existing ACTIVE row → ADOPT ... **0** trades → ... WARN; **>1** ... WARN, no adopt; **1 but already has an
+  ACTIVE row** → WARN, no adopt" (AU5-IS-050, AU5-IS-051); the placer: "durable gtt_state is the source of truth;
+  _trade_gtts is a hot cache rebuilt from it on boot" (AU5-IS-004); "One GTT per trade (C3)" (AU5-IS-005); main.py:
+  hydration "so a restart MODIFIES (never duplicates) a surviving GTT" (AU5-IS-048); the insert's stamp "last_verified_at
+  = created_at, since a fresh place is confirmed at the broker" (AU5-IS-042); "DUPLICATE_SYMBOL guarantees ≤1 open
+  trade per symbol, so each list is normally 0 or 1" (AU5-IS-029).
+- Actual code path: CGM `adopt_orphan_gtts` L159-253 (status L185-186, existing row by id L190-191, reconstruct L193,
+  candidates L203-205, refusals L207-231, insert L233-245); `_reconstruct_from_broker_gtt` L255-282;
+  `_delivery_open_trades_by_symbol` L284-302; SS `insert_gtt_state` L2314-2343 (stamp L2338-2342); CG place_for_fill
+  L123-138 (cache read only); CG `hydrate_from_store` L166-187 (boot only, main.py L3039); ORC L691-707, L833.
+- Actual behaviour and effective value: FACT: binding is by exact symbol among open DELIVERY trades, with the three
+  refusals and a once-per-id warning (MATCH parts, as AU5-IS-050 states); the code handles more than one candidate
+  without relying on the DUPLICATE_SYMBOL guarantee its docstring cites (L215-221). FACT: adoption writes the row only;
+  no cache entry is made (the placer is not called), and the cache is rebuilt only at boot. FACT: the inserted row's
+  `last_verified_at` is the insert time; adoption compares no holding (the next pass's M1 does).
+- Evidence and reasoning: lead: P5-S078, P5-S080, P5-S081. INTERPRETATION: a row-less GTT arises from a failed persist
+  at placement (GT-04), which can happen while the entry is still filling; after adoption, the next place_for_fill for
+  that trade (a further partial fill, or the exit retry) misses the cache and places a second GTT, whose INSERT gives
+  the trade a second ACTIVE row; M2 then soft kills on every pass (GT-24). This contradicts the "source of truth" and
+  "never duplicates" texts, since the placer consults only the cache. The stamp claims a broker confirmation that, for
+  adoption, covers the GTT's status only.
+- Result and classification: ISSUE, with MATCH parts (binding rule, refusals, no deletion, warn once). FACT;
+  INTERPRETATION. KNOWN DEFECT considered: (a) holds (the hot cache as the durable state's mirror); (b) holds for the
+  cache miss (after adoption, a place_for_fill for the trade misses the cache for certain); (c) not established (an
+  adoption followed by another placement for the same trade needs a persist failure during the entry's fills, not
+  shown to arise under the documented set-up); (d) not reached. Not given.
+- Severity or impact: latent (needs a failed persist and a further placement for the same trade). Not minor if reached
+  (two live GTTs, a soft kill on every pass).
+- Owner: A11 (adoption and the cache); A12 (the prepass's call site, unchanged); A06 or A10 (DUPLICATE_SYMBOL, cited
+  only as the docstring's claim, not verified here).
+- Cross-reference: AP-26; AP-30 (CGM L286-287); GT-04; GT-24; GT-27; GT-47; GT-32.
+- Depends on: P7-S130 (OPEN FOR RAMA): CGM's adoption prepass is part of AU5's share of P7-S130.
+- Rama: no.
+
+##### GT-24 — The M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no latch; the M2 trade's rows are never reconciled while the condition lasts (ISSUE, latent)
+- Area and flow: STUDY 7.4 and 7.6; M2 in `reconcile`, `_soft_kill`, the cap alerts in `_orphan_sweep_and_cap`.
+- Issue category (and categories examined): intended against actual (alert de-duplication); flow and state. Examined
+  also: weakness, consistency across components (A13's soft kill, pointer).
+- Intended behaviour and source: the schema: "needs_review (Y2) latches a qty-mismatch / ownership anomaly so its
+  CRITICAL alert fires ONCE per state rather than every reconcile cycle." (AU5-IS-044); the header ">1 ACTIVE GTT for
+  one trade -> SOFT-KILL (ownership ambiguity)" (AU5-IS-025); SYSTEM_MAP: "**>1 ACTIVE → SOFT-KILL**" and "Y2 de-dup"
+  (AU5-IS-049); the 50-cap: "WARNING as the active-GTT count nears the 50 broker cap" (AU5-IS-030). No source asks the
+  cap alert to fire once.
+- Actual code path: CGM `reconcile` L134-147 (M2 on every pass; the trade's rows skipped at L145-146); `_soft_kill`
+  L720-728 (`soft_kill` call and a CRITICAL alert each time); `_orphan_sweep_and_cap` L328-334 (cap alert every pass
+  while `n >= 45`; CRITICAL at 50); caps L49-51.
+- Actual behaviour and effective value: FACT: while a trade has more than one ACTIVE row, every pass (start-up, and each
+  in-hours monitor pass) calls the soft kill and sends a CRITICAL; no needs_review latch is set on those rows; the
+  ladder skips them, so their GTTs are neither verified, recreated nor finalised. The cap alert repeats each pass while
+  the count stays at 45 or more.
+- Evidence and reasoning: lead: P5-S061, P5-S083, P5-S087. INTERPRETATION: "ownership anomaly" in the schema's latch
+  sentence covers the M2 case ("ownership ambiguity", CGM L141, L726), yet the latch is applied only to the quantity
+  mismatch and the failed recreate; the repetition contradicts the stated once-per-state purpose. While M2 lasts, a
+  fired GTT of that trade is not finalised by the monitor. The soft kill's effect on repetition is A13's.
+- Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no
+  de-duplication mechanism is applied on the M2 path). The cap-alert repetition is recorded as fact, with no intent
+  source against it.
+- Severity or impact: latent (needs more than one ACTIVE row for a trade, GT-27, or 45 or more active GTTs). Not minor:
+  repeated CRITICAL alerts and soft kills affect operator awareness and control, and the M2 trade's protection is not
+  reconciled.
+- Owner: A11 (the M2 path and its alerts); A13 (the soft kill, call and consequence); A14 (alert delivery, pointer).
+- Cross-reference: AP-27; L1-016 (GT-27); GT-06; GT-20; GT-23.
+- Depends on: none.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

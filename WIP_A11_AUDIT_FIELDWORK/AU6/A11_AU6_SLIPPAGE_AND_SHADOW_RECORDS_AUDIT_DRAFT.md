@@ -70,7 +70,44 @@ From the investigation direction, FOCUSED AUDIT QUESTIONS 6 (all sub-questions),
 
 ## 2. Disposition of every allocated item
 
-STATUS: IN PROGRESS
+Slice: inputs/allocation/AU6_ALLOCATION.txt (A: 30 points; B: 18 inherited items and records; C: 0; D: 1 UNKNOWN item; E: 31 functions; F: 0 FH rows; G: 13 subsections and the statement range; H: 0). Every line is dispositioned once below.
+
+### 2.1 Points for the AUDIT (30 of 30)
+
+| Item | Subject in brief | Disposition | Record(s) |
+|---|---|---|---|
+| A-168 / P6 AP-01 | tracker built, subscribed and reading the EOD log whatever `enabled` says, against "enabled=False: all public methods are no-ops" | NARROWED: the facts hold, and they are what SYS L493-495 states ("CONFIG ONLY, the component is deliberately LEFT INTACT"); every entry point returns first when disabled and `set_instrument_cache`'s store has no effect, so the docstring holds in effect; result MATCH | SH-30 |
+| A-169 / P6 AP-02 | innings cap: schema "at most 3 innings" against the loader's 1 to 5 | CONFIRMED: a conflict between sources resolved by the code toward the loader; no constraint enforces either; ISSUE, latent | SH-01 |
+| A-170 / P6 AP-03 | exit reason "OPEN" listed and never written | CONFIRMED: spec SH1 and the schema list it; no writer or reader uses it; ISSUE, latent, minor | SH-02 |
+| A-171 / P6 AP-04 | innings close with no from-state predicate and no row-count check | EXTENDED: adds the double close by a tick and the EOD loop on two threads, and a cascade registering after the EOD copy (an inning that runs after EOD); ISSUE, latent; KNOWN DEFECT considered and not given | SH-03 |
+| A-172 / P6 AP-05 | lock held across the innings UPDATE against the comment at ST L261 | EXTENDED: adds P6-M03, the synchronous handlers running on the publishers' threads against spec SH14's "event bus thread"; ISSUE, latent; KNOWN DEFECT considered and not given | SH-04 |
+| A-173 / P6 AP-06 | a failed close kept "for reconciler recovery", then dropped by the EOD clear | CONFIRMED: no reconciler or other code reads the tracker's memory; the clear drops the inning with its row open; ISSUE, latent; KNOWN DEFECT considered and not given | SH-05 |
+| A-174 / P6 AP-07 | an inning with no tick closes at EOD at its entry price | EXTENDED: adds that spec SH8's WARNING on the fallback is absent, that nothing subscribes the innings' symbols (P6-M01), that the `live_feed` argument is never used, and that SYS's "nothing else is required" is contradicted; ISSUE, latent | SH-06 |
+| A-175 / P6 AP-08 | `_eod_fired` never reset | CONFIRMED: the flag stays true after the first EOD while `_eod_fired_date` moves on; ISSUE, latent; KNOWN DEFECT considered and not given | SH-07 |
+| A-176 / P6 AP-09 | at start-up an IN_PROGRESS row sets `_eod_fired` as a COMPLETE row does | NARROWED: both rows mean the EOD fire began, so no cascade is the stated intent (BL-13); the EOD module's own reading ("recover") differs and is recorded; result MATCH | SH-31 |
+| A-177 / P6 AP-10 | innings left open by an earlier process neither loaded, closed nor updated | CONFIRMED (static part of L1-027): ISSUE, latent; runtime part UNKNOWN | SH-08; SH-29 |
+| A-178 / P6 AP-11 | tick close at the LTP when the stop was found on bid or ask; bid and ask 0.0 in LTP mode | CONFIRMED: ISSUE with MATCH part (the LTP fallback at 0.0 matches Audit #20's stated fallback), latent | SH-09; SH-45 |
+| A-179 / P6 AP-12 | an exception in the tick path ends the dispatcher's batch for the candle store too | CONFIRMED: ISSUE, latent | SH-10 |
+| A-180 / P6 AP-13 | exceptions in the tracker's handler reach publishers as `EventDispatchError` | NARROWED: the bus and every publisher do what EV4 states (collect, log, raise; each publisher catches and logs); result MATCH; the consequences inside the tracker are at SH-05 | SH-32 |
+| A-181 / P6 AP-14 | strategy-derived stop and target unreachable; `StrategySchema` named | EXTENDED: adds that inning 1's FIX-013 recalculation never runs although the H-8 comment says the fix makes it run, and that spec L268-269's no-strategy rule conflicts with ST L18-22 and the code follows the docstring; ISSUE, latent; KNOWN DEFECT considered and not given | SH-11 |
+| A-182 / P6 AP-15 | registry entry line numbers do not match | EXTENDED: the entry's key name also differs from the baseline; ISSUE, minor | SH-12 |
+| A-183 / P6 AP-16 | simulated stops and targets neither rounded nor snapped | CONFIRMED: ISSUE, latent, minor | SH-13 |
+| A-184 / P6 AP-17 | four silent failure routes in the recorder | EXTENDED: adds the conflicting project rule `fail_fast_no_silent` (AU6-IS-045) against the best-effort design; ISSUE with MATCH parts (isolation from trading holds) | SH-16 |
+| A-185 / P6 AP-18 | a 429 on the recorder's quote penalizes the "order" category | CONFIRMED: against "can NEVER block or fail trade execution"; ISSUE, latent; A04 RD-01's KNOWN DEFECT (provisional) unchanged; the recorder's own isolation considered and not given | SH-17; SH-41 |
+| A-186 / P6 AP-19 | `slippage_pct` 0.0 stored as NULL; zero figures read as absent | CONFIRMED: ISSUE | SH-18 |
+| A-187 / P6 AP-20 | `ltp` holds the fill price; `captured_at` the insert time; two columns never written | EXTENDED: adds that `leg` takes "EOD" and "UNKNOWN", which the schema comment ("ENTRY / SL / TGT") does not list; ISSUE | SH-19 |
+| A-188 / P6 AP-21 | enrichment docstring "all None on any miss" against a partial miss | CONFIRMED: ISSUE, minor, with MATCH part | SH-20 |
+| A-189 / P6 AP-22 | substituted fill figures reach the recorder unmarked | CONFIRMED (A11 side of L1-048): ISSUE, latent | SH-21 |
+| A-190 / P6 AP-23 | roll-up measures against `sl_initial` and `tgt_initial` | EXTENDED: on the committed placement paths OP recalculates the target from the fill (FIX-013), so the target slippage carries a bias of about (1 + R:R) times the entry slip; the stop part depends on whether stops move (P3, P4); ISSUE | SH-22; SH-43 |
+| A-191 / P6 AP-24 | sources that can disagree (exit price, band) | EXTENDED: adds the inning-1 exit-reason mapping that records MANUAL, GTT and other closes as "EOD", the ids and the three clocks; ISSUE with MATCH parts | SH-23 |
+| A-192 / P6 AP-25 | no FOREIGN KEY and no UNIQUE; `order_id` holds the internal id | EXTENDED: adds that a repeated event writes duplicate rows (P6-M02); ISSUE | SH-24 |
+| A-193 / P6 AP-26 | `market_execution_context` written and read by no code | CONFIRMED: ISSUE with MATCH part (A11 side of L1-018) | SH-25 |
+| A-194 / P6 AP-27 | `publish` submits with no try | CONFIRMED: ISSUE; KNOWN DEFECT considered, (c) not established; no severity word | SH-26 |
+| A-195 / P6 AP-28 | queued events may be lost at a stop; nothing calls `EventBus.shutdown` | CONFIRMED, in the STUDY's corrected wording ("may be lost"): ISSUE; runtime part UNKNOWN | SH-27; SH-29 |
+| A-196 / P6 AP-29 | recorder construction failure logged as non-fatal | CONFIRMED: the facts are as stated and match "never break startup" and "never a trade"; result MATCH | SH-33 |
+| A-197 / P6 AP-30 | two innings readers with no non-test caller | CONFIRMED (A11 side of R-04): ISSUE, minor, with MATCH part | SH-28 |
+
+STATUS: IN PROGRESS (2.1 done; 2.2 to 2.6 follow)
 
 ## 3. ISSUE and UNKNOWN records
 

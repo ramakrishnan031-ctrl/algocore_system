@@ -722,6 +722,100 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-13 — STM restore trusts every `smart_tgt_state` row, and the shutdown and start-up windows let an exit fill leave the row of a closed trade (ISSUE)
+- Area and flow: tracking and restore (STUDY 5.6): STM `start` L161-L204, `stop` L206-L226, `unregister_trade`
+  L302-L318; OP's exit-fill unregister L2488-L2515; main.py shutdown order L1747-L1776 and start order L3952-L3977;
+  EC step 3 (EC L172-L189; deploy/cron/trading-system.cron L99-L100, 15:50 Monday to Friday).
+- Issue category (and categories examined): flow and state; failure handling; intended against actual. Examined also:
+  consistency across components (start and shutdown order), weakness.
+- Intended behaviour and source: AU3-IS-020 (SCH L707-L709 "Per-trade trailing SL state for SmartTgtManager crash
+  recovery (ST15). One row per active tracked trade. Deleted when trade is unregistered. Repopulated on restart to
+  resume trailing from last known SL level."); AU3-IS-012 (STM ST11 L32-L33 "stop() unregisters callback, clears
+  _tracked (preserves DB)."); AU3-IS-010 (ST8 L27-L28).
+- Actual code path: `start()` reads every row (STM L173; SS L2306 `SELECT * FROM smart_tgt_state`) and re-tracks each
+  (L175-L196) with no check of the trade's status, of a CO ENTRY order or of the direction; the only test is the
+  start-up LTP check (SB-12). Shutdown: `smart_tgt.stop()` (main.py L1753) runs before the reconciler's stop (L1762)
+  and the order monitor's stop (L1774); after `stop()` clears `_tracked` (STM L222-L223), an exit fill handled by OP
+  calls `unregister_trade` (OP L2509), which returns False at STM L312-L313 without the DELETE, so the closed trade's
+  row survives (the `sl_trail_count` copy, OP L2489-L2506, still runs). Start-up: `smart_tgt.start()` (main.py L3976,
+  no `try`) runs after the order monitor (L3960), the reconciler (L3961) and the signal pipeline (L3974-L3975) have
+  started, so an exit fill handled in that window finds the trade untracked and leaves the row in the same way; the
+  following `start()` re-tracks it. A re-tracked closed trade is trailed on its token's candles; a modify of its
+  terminal cover order is refused and either matches a terminal substring (unregister, SB-09) or counts towards
+  CRITICAL (SB-16). EC step 3 at 15:50 deletes rows whose trade is not OPEN or PARTIAL (EC L183-L187).
+- Actual behaviour and effective value: memory, the row and the trade's status can diverge across a stop and a
+  start; a closed trade can be trailed until a refusal unregisters it or the 15:50 cleanup removes its row.
+- Evidence and reasoning: lead: P3-S017, P3-S018, P3-S029, P3-M01; A03 Q-12; A03 U-06. The schema header promises one
+  row per active tracked trade; the windows produce rows of inactive trades, and the restore does not test activity.
+- Result and classification: ISSUE. FACT (the paths and orders); INTERPRETATION (the windows' effect). KNOWN DEFECT
+  considered: (a) holds (the restore is implemented); (b) fails (a leftover row needs an exit fill inside a window,
+  not certain). Not given.
+- Severity or impact: Latent (it needs registered trades, none on the committed wiring). It concerns recovery and
+  restart, so it is not minor.
+- Owner: A11; A01 (the start and shutdown order in main.py); A12 (the EOD rule).
+- Cross-reference: STUDY 5.6; P3-AP12 (window part); L1-026, L1-031, R-30; SB-09, SB-12, SB-14, SB-15, SB-16.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-14 — STM changes memory before unwrapped store calls at registration and unregistration; a failed trail persist is logged and swallowed by design (ISSUE with a MATCH part)
+- Area and flow: STM's persistence (STUDY 5.2, 5.6): `register_trade` L237-L300; `unregister_trade` L302-L318; the
+  trail's success path L617-L662; OP's handlers L2232-L2240 and L2508-L2515.
+- Issue category (and categories examined): failure handling; flow and state; consistency across components (memory
+  against the row). Examined also: intended against actual (ST3, ST5, ST15), weakness.
+- Intended behaviour and source: AU3-IS-012 (STM ST3 L15-L16 "register_trade() / unregister_trade(): add/remove from
+  _tracked dict and smart_tgt_state table. ValueError on dup register."); AU3-IS-020 (SCH L708 "Deleted when trade is
+  unregistered."); AU3-IS-013 (STM ST5 L21-L22 "Ghost SL fix: modify broker first; update _tracked + DB only on
+  confirm."; H-6, STM L636-L644, quoted in SB-37).
+- Actual code path: registration adds the memory entry under the lock (STM L259-L280) and then runs the INSERT
+  (L282-L295) outside any `try`; an INSERT failure propagates to OP L2232, which logs CRITICAL
+  "order_placer.smart_tgt_register_failed" (L2233-L2238) and does not re-raise; the trade stays tracked in memory with
+  no row, so it is trailed now and forgotten at the next restart; a repeat registration of it would raise ValueError
+  (L260-L264). Unregistration deletes the memory entry (L314) and then runs the DELETE (L316) outside any `try`; a
+  failure propagates to OP L2510-L2515 (ERROR); the row survives and the next `start()` re-tracks a trade that has
+  exited (SB-13). A trail success changes memory (L619-L629) before the UPDATE, whose failure is logged as ERROR
+  "SMART_TGT_TRAIL_DB_PERSIST_FAILED" and swallowed (L645-L662), as H-6 states (MATCH part).
+- Actual behaviour and effective value: memory and the row diverge on a store failure at registration or
+  unregistration; the trail persist follows its stated design.
+- Evidence and reasoning: lead: P3-S022, P3-S023, P3-S024, P3-S025, P3-S040, P3-S105; A03 Q-12. ST3 pairs each memory
+  change with the table; the code makes the memory change first and does not undo it when the store call fails.
+- Result and classification: ISSUE with a MATCH part. FACT. KNOWN DEFECT considered: (a) holds; (b) fails (it needs
+  a store failure, not certain). Not given.
+- Severity or impact: Latent (it needs registered trades). It concerns recovery and the trail's record, so it is not
+  minor.
+- Owner: A11; A03 (the store methods); A10 (OP's handlers).
+- Cross-reference: P3-AP12; L1-026; R-30; SB-13, SB-37.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-15 — `smart_tgt_state` UPDATE and DELETE carry no from-state predicate or row-count check; eod_cleanup step 3 deletes rows of trades that are not OPEN or PARTIAL, including non-terminal ones (ISSUE)
+- Area and flow: the writes to `smart_tgt_state` (STUDY 5.6): SS L2274-L2302; STM L645-L662 and L316; EC L8 and
+  L172-L189; schedule deploy/cron/trading-system.cron L99-L100.
+- Issue category (and categories examined): flow and state; consistency across components (the cleanup against STM);
+  failure handling (no row count). Examined also: intended against actual, weakness.
+- Intended behaviour and source: AU3-IS-020 (SCH L707-L709, quoted in SB-13); AU3-IS-021 (EC L8 "3. Delete orphaned
+  smart_tgt_state rows"); AU3-IS-013 (H-6).
+- Actual code path: SS L2286-L2292 `UPDATE smart_tgt_state SET current_sl = ?, trail_count = ?, last_trail_ts = ?,
+  best_price = ? WHERE trade_id = ?` and SS L2300 `DELETE FROM smart_tgt_state WHERE trade_id = ?`, with no
+  from-state predicate; STM checks no row count (L645-L662, L316). EC L184-L186 `DELETE FROM smart_tgt_state WHERE
+  trade_id NOT IN (SELECT trade_id FROM trades WHERE status IN ('OPEN', 'PARTIAL'))`, at 15:50 on trading days; the
+  trades CHECK allows EXITING ("transitional state set by kill_switch hard_kill while a MARKET exit is in flight", SCH
+  L155-L161), UNKNOWN_IN_FLIGHT, PENDING and PENDING_FILL, whose rows the predicate deletes as well.
+- Actual behaviour and effective value: a late trail's UPDATE can overwrite a more advanced stored stop (SB-08); after
+  the cleanup removes the row of a trade STM still tracks, STM keeps trailing from memory and its UPDATE and DELETE
+  match nothing, silently; after a restart the trade is not recovered.
+- Evidence and reasoning: lead: P3-S049, P3-S050, P3-S051, P3-S089, P3-S090, P3-S091; A03 U-06; A03 Q-09. "Orphaned"
+  in EC L8 is not defined; the predicate treats every status other than OPEN and PARTIAL as orphaned, while the
+  schema header keeps one row per active tracked trade.
+- Result and classification: ISSUE. FACT (the statements); INTERPRETATION (the effects). KNOWN DEFECT considered: (a)
+  holds; (b) holds for the cleanup (a row of an EXITING or UNKNOWN_IN_FLIGHT trade is deleted for certain); (c) fails
+  (no row exists on the committed wiring, SB-02); (d) contested ("orphaned" is undefined). Not given.
+- Severity or impact: Latent (it needs registered trades). It concerns recovery, so it is not minor.
+- Owner: A11 (STM's reliance on the rows); A12 (the EOD rule, U-06); A03 (the statements); A19 (the script, cross-
+  reference only).
+- Cross-reference: P3-AP13; L1-031; L1-025 (added side, disposition in AU5); SB-08, SB-13.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

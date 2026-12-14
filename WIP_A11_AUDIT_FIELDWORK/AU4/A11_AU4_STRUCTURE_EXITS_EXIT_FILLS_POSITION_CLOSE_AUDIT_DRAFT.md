@@ -76,7 +76,7 @@ Searches run (every `git grep` in the legacy clone with ':(exclude)config/accoun
 STATUS: IN PROGRESS
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS
+STATUS: DONE (records XF-01 to XF-38)
 
 Conventions: code facts are FACT at 970aabf unless marked; "lead: <ID>" names the STUDY statement that led to the
 fact, which was proved again from the code at the lines given. Intent sources are cited by their AU4-IS IDs (section 9);
@@ -1078,7 +1078,7 @@ path that runs only with a switch setting other than the committed one.
   capital release" (order_placer.py:2249)" (AU4-IS-060, OM L560-562).
 - Actual code path: OM L560-562; OP L2379-2385 (the except clause that maps the ValueError).
 - Actual behaviour and effective value: FACT: the mapping is at OP L2379 at the baseline; L2249 lies in
-  `_format_exit_alert`'s docstring (OP L2252-2261). The described behaviour itself (the caller skips the release on a
+  `_format_exit_alert`'s signature (OP L2243-2251). The described behaviour itself (the caller skips the release on a
   ValueError) is as stated.
 - Evidence and reasoning: lead: P4-S107. OM L562; OP L2249, L2379.
 - Result and classification: ISSUE (stale line reference in an intent source, named). Not considered: (a) fails (no
@@ -1132,6 +1132,62 @@ path that runs only with a switch setting other than the committed one.
 - Cross-reference: P4 AP-44; XF-49; XF-57.
 - Depends on: none.
 - Rama: no.
+
+##### XF-37 — Exit-leg events and fill reports in production (A11-U-16) (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 6.7 and 6.13; the runtime side of exit-leg events and fill reports.
+- Issue category (and categories examined): runtime evidence (categories examined: flow and state, failure handling,
+  consistency across components, on the static side only).
+- Intended behaviour and source: not applicable to the runtime question; the static intent sources are cited in the
+  records named below.
+- Actual code path (static side checked at 970aabf): MON L762-765 (the fill figures are taken from the last history
+  entry; a missing average price is read as 0.0), L770-790 (status mapping), L894-908 (PARTIAL), L989-990 (the
+  substitution of a zero quantity or price), L1322-1326 (the status event's figures); OP L1809-1829, L1938-1959 (the
+  exit-leg branches); OM L148-171, L726-752 (the orders row written from the event).
+- Actual behaviour and effective value: how often the outcomes of P4-S127 to P4-S133 occurred in production, how the
+  broker reported partial fills of exit legs, whether any OrderFilled carried a substituted quantity or price, and
+  whether orders rows of exit legs were written COMPLETE with qty_filled 0 and avg_fill_price NULL: UNKNOWN / NOT
+  ESTABLISHED. No new admissible evidence exists (no surviving runtime record was in scope; both legacy machines are
+  terminated); the static code was read again and does not decide these questions.
+- Evidence and reasoning: lead: P4-S135, P4-S185 (f), (i), (k); STUDY section 17 (A11-U-16). R-16 (A10 AL-10) stays
+  UNKNOWN / NOT ESTABLISHED.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (runtime evidence needed and not surviving). The static defects
+  and weaknesses are recorded separately: XF-19, XF-20, XF-21, XF-22, XF-23. KNOWN DEFECT not considered (no mechanism
+  is under test in this record).
+- Severity or impact: none assigned (runtime unknown).
+- Owner: A11 (its side); A04 (the monitor and broker reports); A10 (AL-10's runtime, kept).
+- Cross-reference: A11-U-16; P4-S135; R-16 (A10 AL-10); XF-19 to XF-23; XF-38.
+- Depends on: none.
+- Rama: no (runtime evidence, not intent, would be needed; none survives in scope).
+
+##### XF-38 — Runtime facts of the structure-exit and exit-fill paths that static reading cannot establish (P4-S185 items other than A11-U-16's) (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 6.13 (the part-level H34 list, P4-S185 (a) to (e), (g), (h), (j), (l), (m)).
+- Issue category (and categories examined): runtime evidence (static side examined in the records named below).
+- Intended behaviour and source: not applicable to the runtime questions.
+- Actual code path (static side checked at 970aabf): main.py L3427, L3807 and SYS L634 (a); SEM L620-632 and ZA L1277,
+  ZA L505, L531-534 (b); SEM L462-501 (c); SEM L606-611 (d); ZA L1111-1112 and SEM L667-672 (e); OP L2323 (g); OP
+  L2354-2360 and OM L613 (h); OP L2379-2385, L4510-4528 (j); OP L773-839 and SS L1057-1077, cited only (l);
+  broker/rate_limiter.py L202-246 and SS L232-237 as the STUDY cites them (m; not re-read here: the timing question is
+  not decided by the code).
+- Actual behaviour and effective value: UNKNOWN / NOT ESTABLISHED for each: (a) the production values of the keys read
+  and whether the structure exit was ever built or run (committed false, FACT about the file); (b) whether the broker
+  ever answered get_positions with None or an unexpected shape, and whether it applied a default protection to a MARKET
+  flatten; (c) whether a status event for a flatten order was ever published before its INSERT committed; (d) whether a
+  trade ever had more than one SL row qualifying for the trail's read; (e) the broker's answer to a modify with price
+  0.0 and to a flatten after the square-off time; (g) whether an open trade reaching this path ever lacked
+  entry_actual_price; (h) whether the cost calculator ever failed here; (j) whether an exit leg ever filled after its
+  trade was closed or after an SL or TGT fill won while an EOD leg was in flight, and whether two flatten orders were
+  ever live for one position; (l) after a restart, whether the monitor re-tracked rehydrated rows and what became of
+  exit fills during the downtime; (m) how long broker calls and SQLite writes held the timer and poll threads. No new
+  admissible evidence exists.
+- Evidence and reasoning: lead: P4-S185.
+- Result and classification: UNKNOWN / NOT ESTABLISHED. Separate static records: (a) XF-39; (b) XF-05, XF-46; (c) XF-08;
+  (d) XF-12; (e) XF-13, XF-03; (g) XF-25; (h) XF-52; (j) XF-30, XF-03; (l) XF-31; (m) XF-56.
+- Severity or impact: none assigned (runtime unknown).
+- Owner: A11 (its side); A04, A12, P7 for theirs (pointers).
+- Cross-reference: P4-S185; XF-37.
+- Depends on: none.
+- Rama: Rama's legacy statement on whether the structure exit was switched on in production is recorded OPEN (Open
+  Issues Register A08-23, 30-Nov-2026); no new question.
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

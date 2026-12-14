@@ -892,6 +892,96 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
+##### XF-28 — The trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate, and a failure is logged at DEBUG only (ISSUE, with MATCH parts)
+- Area and flow: STUDY 6.5; after the close: the CO_PLUS_TGT trail-count copy and the managers' unregistration (call
+  side; the managers are P3's).
+- Issue category (and categories examined): failure handling; weakness (audit-trail integrity); consistency across
+  components (categories examined: intended against actual, flow and state, failure handling, consistency across
+  components, weakness).
+- Intended behaviour and source: "v14: copy sl_trail_count from smart_tgt_state before unregister deletes the row"
+  (AU4-IS-053, OP L2488).
+- Actual code path: OP L2489-2506 (for CO_PLUS_TGT with a SmartTgtManager: `self._om._store.fetch_one("SELECT trail_count
+  FROM smart_tgt_state WHERE trade_id = ?")`, then `self._om._store.execute("UPDATE trades SET sl_trail_count = ? WHERE
+  trade_id = ?")`; any exception → `self._log.debug(...)`), then `unregister_trade` (L2508-2515, ERROR on failure);
+  BreakevenManager unregistration only when wired (L2517-2526); core/schema.sql L291-300 (the trigger fires only on
+  `UPDATE OF status`).
+- Actual behaviour and effective value: FACT: the copy runs before the unregistration, as AU4-IS-053 says (MATCH part).
+  FACT: it reaches into OM's private store, runs as a single statement outside `transaction()`, has no status predicate
+  (the trigger does not block it on a CLOSED row, since it is not a status write), and a failure leaves sl_trail_count
+  at its default with a DEBUG line only. Whether CO_PLUS_TGT trades occur at the baseline is A10's (not established
+  here).
+- Evidence and reasoning: lead: P4-S115, P4-S116. OP L2488-2526; schema L291-300.
+- Result and classification: ISSUE, with MATCH parts (the copy and its order MATCH AU4-IS-053; the DEBUG-only failure is
+  a failure-handling weakness the code demonstrates; the private-attribute route is a consistency weakness). KNOWN
+  DEFECT not considered: (a) fails for the silent loss (no mechanism reports it).
+- Severity or impact: not minor: a lost copy silently degrades the audit trail of a closed trade (sl_trail_count).
+  Whether the path runs depends on CO_PLUS_TGT trades (A10's).
+- Owner: A11 (the call side in the exit-fill handler); A10 (OM's store, file owner); P3's managers (unregistration,
+  managers' side, AU3).
+- Cross-reference: P4 AP-32; XF-49.
+- Depends on: none.
+- Rama: no.
+
+##### XF-29 — The OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel is logged WARNING only (ISSUE, with MATCH parts)
+- Area and flow: STUDY 6.6; FH-32 (`_cancel_oco_siblings`), after the close and the alert.
+- Issue category (and categories examined): consistency across components; failure handling (categories examined:
+  intended against actual, logic, flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: "cancel any open sibling exit legs after one side fills ... cancels every row that: has
+  a broker_order_id, is not the current fill, is not already terminal, and represents an exit leg (SL/TGT) OR a CO
+  bracket ENTRY (variety=co) ... Best-effort: a failed cancel logs but does not raise -- the reconciler picks up any
+  orphans" (AU4-IS-055, OP L4474-4489); "cancel the sibling exit leg so a late fill can't re-open a naked position after
+  we've already claimed the exit" (AU4-IS-051, OP L2427-2428); OP's module terminal set includes EXPIRED (AU4-IS-042,
+  OP L432-437).
+- Actual code path: OP L4491-4499 (rows from `get_orders_for_trade`, ordered by placed_at, OM L763-769), L4501-4508
+  (adapter via `_resolve_adapter`; None → CRITICAL log and return), L4510 (`terminal = {"COMPLETE", "CANCELLED",
+  "REJECTED", "FAILED"}`), L4512-4528 (selection: ENTRY only for CO_PLUS_TGT with variety "co"; otherwise only SL and TGT
+  legs not in `terminal`), L4530-4566 (cancel with the row's variety; raised → WARNING "oco_sibling_cancel_raised";
+  success False → WARNING "oco_sibling_cancel_rejected"; success → INFO); no database write.
+- Actual behaviour and effective value: FACT: the selection and the WARNING-only handling of a failed cancel follow
+  AU4-IS-055 (MATCH parts); the CancelResult is read (contrast XF-04). FACT: an EXPIRED SL or TGT row is sent a cancel
+  (EXPIRED is terminal in OP L435-437 but not here); an EOD leg (the structure exit's flatten, the emergency exit's leg)
+  is never cancelled; every qualifying row is cancelled, so an older SL row beside a re-placed one is cancelled too.
+  INTERPRETATION: a refused or raised cancel leaves the sibling live at the broker with no retry, alert or kill; if it
+  then fills, XF-30 follows.
+- Evidence and reasoning: lead: P4-S121, P4-S122, P4-S123, P4-S124. OP L4474-4566; OP L432-437; OM L763-769.
+- Result and classification: ISSUE, with MATCH parts (the EXPIRED gap is an inconsistency with OP's own terminal set;
+  the EOD-leg exclusion leaves an exit order live against AU4-IS-051's purpose; the WARNING-only handling MATCHES
+  AU4-IS-055). KNOWN DEFECT not considered: (a) fails (no mechanism selects EOD legs; no mechanism treats EXPIRED as
+  terminal here).
+- Severity or impact: for the EXPIRED gap, minor (basis: the extra cancel is refused or no-op at the broker and logged
+  WARNING; it changes no protective order, exit, close, stored status or capital figure). For the EOD-leg exclusion and
+  the unalerted failed cancel, not minor: they bear on exit orders and the detection of a reverse position.
+- Owner: A11 (FH-32); A04 (the cancel contract, call only).
+- Cross-reference: P4 AP-34; L1-043 (A04 CS-01, contrast); XF-04; XF-30; XF-54 (_resolve_adapter).
+- Depends on: none.
+- Rama: no.
+
+##### XF-30 — A fill after the close is logged "already_closed" and recorded nowhere, and an EOD leg in flight is not cancelled when an SL or TGT fill wins (ISSUE)
+- Area and flow: STUDY 6.7 and 6.9 (E18, the exit-fill side); a second exit fill and the EOD leg in flight.
+- Issue category (and categories examined): flow and state; failure handling (categories examined: intended against
+  actual, flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: the double-close guard: "Double-close (e.g. OCO race): DB already CLOSED, capital
+  already released" (AU4-IS-049) and the OCO ordering "so a sibling fill racing this cancel still finds the trade CLOSED
+  and short-circuits via the double-close warning path" (AU4-IS-051, OP L2429-2432); the OCO's purpose "so a late fill
+  can't re-open a naked position" (AU4-IS-051).
+- Actual code path: OP L2379-2385 (ValueError → WARNING, return); OM L640-694 (compare-and-swap); OP L4521-4528 (EOD legs
+  not selected).
+- Actual behaviour and effective value: FACT: a second exit fill still in the map loses the compare-and-swap and returns
+  after the WARNING; its quantity, price and costs are recorded on no trade, and nothing in this code handles the
+  position it opens. FACT: when an SL or TGT fill wins, an EOD leg in flight (emergency exit's leg in the map; the
+  structure exit's flatten outside it) is not cancelled; if it fills, it opens a reverse position that no handler in
+  this code sees. A12's reconciliation is the backstop (pointer). Runtime: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S131, P4-S152. OP L2379-2385, L4521-4528.
+- Result and classification: ISSUE (flow-and-state weakness the code demonstrates; the double-close short-circuit
+  itself MATCHES AU4-IS-049/051 for the capital, but the second fill's position is left unhandled, against the OCO's
+  stated purpose). KNOWN DEFECT not considered: (a) fails (no mechanism records a post-close fill or cancels the EOD
+  leg).
+- Severity or impact: not minor: it bears on exit orders, a possible reverse position and the audit trail.
+- Owner: A11 (exit-fill handler and OCO); A12 (reconciliation of the reverse position, pointer).
+- Cross-reference: P4 AP-35; XF-03; XF-29; XF-58.
+- Depends on: none.
+- Rama: no.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

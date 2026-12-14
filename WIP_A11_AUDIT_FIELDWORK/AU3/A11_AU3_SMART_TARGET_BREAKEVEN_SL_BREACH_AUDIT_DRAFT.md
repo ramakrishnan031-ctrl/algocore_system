@@ -152,7 +152,7 @@ section D (2) and the part-level H34 list in 2.2, section B (33) and the three a
 
 | Item | Static side checked | Result kept | Separate static record(s) |
 |---|---|---|---|
-| D-U-12 A11-U-12 (broker behaviour on the smart-target trail) | the call: STM L594-L600 sends the CO ENTRY row's `order_id` (SS L2226-L2234), the rounded trigger and the symbol; ZA L1130-L1137 sends variety "regular"; the reason texts are read by STM L699-L725; the trigger can lie beyond the last close (SB-05, SB-06); two modifies can be in flight (SB-08) | UNKNOWN / NOT ESTABLISHED (SB-31): no admissible broker evidence exists in the repositories | SB-11 (ISSUE), SB-05, SB-06, SB-08, SB-09 |
+| D-U-12 A11-U-12 (broker behaviour on the smart-target trail) | the call: STM L594-L600 sends the CO ENTRY row's `order_id` (SS L2226-L2234), the rounded trigger and the symbol; ZA L1130-L1137 sends variety "regular"; the reason texts are read by STM L699-L725; the trigger can lie beyond the last close (SB-05, SB-06); two modifies can be in flight (SB-08) | UNKNOWN / NOT ESTABLISHED (SB-31): no broker evidence is among the inputs or in the code read | SB-11 (ISSUE), SB-05, SB-06, SB-08, SB-09 |
 | D-U-13 A11-U-13 (BEM and SBM at run time) | no non-test constructor, importer or registration of either class (searches of 1.1); the calls each would make (BEM L289-L294; SBM L221-L229) | UNKNOWN / NOT ESTABLISHED (SB-32) | SB-03, SB-04, SB-22 to SB-29 (static ISSUEs) |
 | H34 P3-S112 (C9 broker side of the trail) | as A11-U-12 | UNKNOWN / NOT ESTABLISHED (SB-31) | SB-11 |
 | H34 P3-S115 (production `smart_tgt_state` rows and configuration values) | committed values only: SYS L641-L646; strategy files (1.3); no committed database | UNKNOWN / NOT ESTABLISHED (SB-33) | SB-13, SB-40 |
@@ -278,7 +278,7 @@ Original fields are quoted unchanged from EV-HO (ellipses are EV-HO's own); noth
 | G P3-S001..P3-S118 + P3-M01..P3-M05 (123 statements) | all 123 read in full (EV-P3 L1-L1794). Statements without a source or wrong at the baseline: none found wrong; one reading note (P3-S113 against SB-21) and the observations listed in section 11 |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS, continues after SB-03
+STATUS: DONE (14-Dec-2026 13:28 IST); records SB-01 to SB-33 (30 ISSUE records, SB-01 to SB-30, several with MATCH parts; 3 UNKNOWN / NOT ESTABLISHED records, SB-31 to SB-33)
 
 ##### SB-01 — `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key (ISSUE)
 - Area and flow: construction and wiring (STUDY 5.1, 5.7): main.py L2973-L2988 builds STM; OP's STM registration
@@ -1329,6 +1329,94 @@ STATUS: IN PROGRESS, continues after SB-03
   SB-28, SB-29.
 - Depends on: none.
 - Rama: not needed.
+
+##### SB-31 — The broker's answer to the smart-target trail: whether a "regular" trigger change to the cover order's entry id moves its stop, the stop's own id, the refusal texts, a trigger beyond the last price and two close modifies (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STM's modify at the broker (STUDY 5.2, 5.3; C9, the broker side): STM L594-L600 (the call), SS
+  L2226-L2235 (the CO ENTRY row whose `order_id` is used), ZA L1128-L1137 (the request), STM L699-L725 (the reason
+  texts read).
+- Issue category (and categories examined): intended against actual (the broker side of the trail); failure handling
+  (the refusal texts); consistency across components (the broker's order against STM's state).
+- Intended behaviour and source: AU3-IS-005 (STM L5-L7 "Modifies CO trigger_price in place via adapter.modify_order
+  (P8_P13 -- NOT cancel-replace)."; ST1 L11; CO L42 "Does not modify the CO SL after placement (smart_tgt_manager's
+  job)"); AU3-IS-014 (STM L701-L706, the terminal-reason list); AU3-IS-039 (ZA L1092-L1096, the modify docstring).
+- Actual code path: the static request only: `self._kite.modify_order(variety="regular", order_id=broker_order_id,
+  price=price, quantity=qty, trigger_price=trigger_price)` (ZA L1131-L1137), with STM's `order_id` taken from the
+  trade's ENTRY row with variety 'co' (SS L2226-L2235; STM L560, L597); the refusal handling depends on the broker's
+  reason text containing one of eight substrings (STM L714-L723; SB-09); the trigger can lie beyond the last close
+  (SB-05, SB-06); two modifies of one trade can be in flight (SB-08).
+- Actual behaviour and effective value: UNKNOWN / NOT ESTABLISHED at the broker: whether the trigger change addressed
+  to the entry id with variety "regular" moves the cover order's stop; whether that stop has an order id of its own;
+  which reason texts the broker returns for refused modifies; what it does with a trigger above the last close (LONG)
+  or below it (SHORT); and how it orders two modifies of one order sent close together.
+- Evidence and reasoning: lead: P3-S032, P3-S037, P3-S039, P3-S049, P3-S112, P3-S116; A11-U-12; A04 OA-22; ledger
+  L1-035. The code shows the request and nothing of the answer; no broker evidence is among the inputs or in the code
+  read, and static reading cannot supply it. What would settle it: broker documentation or recorded broker responses
+  for a cover-order stop modify, which are A04's side.
+- Result and classification: UNKNOWN / NOT ESTABLISHED. FACT (the request); UNKNOWN (the answer). KNOWN DEFECT: not
+  considered (no established behaviour).
+- Severity or impact: not assessed (unknown). If the stop is not moved, every trail would be a no-op at the broker
+  while STM records an advance (SB-11); that is a conditional statement only.
+- Owner: A11 (the trail); A04 (the broker protocol and the modify contract).
+- Cross-reference: A11-U-12 (D-U-12); P3-AP09; H34 P3-S112, P3-S116; L1-035, R-44; SB-05, SB-06, SB-08, SB-09, SB-11.
+- Depends on: none.
+- Rama: not needed (broker evidence, not intent).
+
+##### SB-32 — BEM and SBM at run time: no run-time behaviour of either class is established, including the broker's answer to BEM's non-positive limit and to SBM's emergency LIMIT (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: BEM and SBM at run time (STUDY 5.1, 5.3, 5.4): BEM `_advance_sl` L254-L385 (modify L289-L294; the limit
+  from `calc_sl_limit_price` L280-L283); SBM `_fire_emergency_exit` L161-L248 (`place_order` L221-L229).
+- Issue category (and categories examined): intended against actual (run time); failure handling (the broker's
+  answers).
+- Intended behaviour and source: AU3-IS-022 (BEM L4-L9, BM1 to BM10 L11-L22); AU3-IS-027 (SBM L4-L20); AU3-IS-029
+  (SBM L206-L211).
+- Actual code path: no non-test importer, constructor or registration of either class (searches of 1.1; SB-03, SB-04);
+  BEM would send the helper's result as the modify's `price` with no positive check (BEM L280-L294), and the adapter
+  snaps only a positive price (ZA L1111-L1112) and passes any other value to the broker call (ZA L1131-L1137); SBM
+  would send a marketable LIMIT through `place_order` (SBM L213-L229).
+- Actual behaviour and effective value: UNKNOWN / NOT ESTABLISHED: no run-time behaviour of either class, since
+  neither runs on the committed wiring; in particular the broker's answer to a non-positive limit from BEM (A09 PD-04's
+  case, R-15) and to SBM's emergency LIMIT.
+- Evidence and reasoning: lead: P3-S010, P3-S078, P3-S114, P3-S117; A11-U-13. The static ISSUEs of SB-22 to SB-29 state
+  what the code would do; nothing establishes what it does at run time. What would settle it: a run of either class,
+  which the committed wiring never makes, and broker evidence for the two orders (A04's side).
+- Result and classification: UNKNOWN / NOT ESTABLISHED. FACT (no constructor; the calls the code would make); UNKNOWN
+  (run time and the broker's answers). KNOWN DEFECT: not considered.
+- Severity or impact: not assessed (unknown); none on the committed wiring.
+- Owner: A11 (BEM, SBM); A04 (the broker's answers); A09 (the helper's non-positive limit, cross-reference only).
+- Cross-reference: A11-U-13 (D-U-13); H34 P3-S117; R-15 (SB-25); SB-03, SB-04, SB-22 to SB-29, SB-41.
+- Depends on: none.
+- Rama: not needed for the unknown itself (section 8, Q3 asks whether the classes were meant to run).
+
+##### SB-33 — Production state and data shapes: `smart_tgt_state` rows and configuration values in production, NaN or infinite ticks, 0.0 quotes, and more than one CO ENTRY or accepted SL row for a trade (UNKNOWN / NOT ESTABLISHED; R-07 stays UNKNOWN)
+- Area and flow: STM restore and every manager's single-row reads (STUDY 5.6, 5.7, 5.8): STM `start` L161-L205 (the
+  restore, SB-13) and `_startup_ltp_check` L834-L891 (SB-12); STM `_round_sl_to_tick` L739-L757, BEM `_tick_for` L104-L112, SBM
+  `_tick_for` L72-L80 (SB-18); SS L2226-L2235 (STM's CO-row read), BEM L406-L412 (SB-23), SBM L143-L145 (the product
+  subquery, SB-26); SYS L641-L646 (SB-40).
+- Issue category (and categories examined): flow and state (restore); logic and calculation (tick and quote values);
+  consistency across components (row multiplicity).
+- Intended behaviour and source: AU3-IS-010 (ST8 L27-L28, the restore); AU3-IS-020 (SCH L707-L709, the
+  `smart_tgt_state` table); AU3-IS-001 to AU3-IS-003 (the committed keys); AU3-IS-045 (SCH L336-L338, L343-L346).
+- Actual code path: STM `start` recovers every `smart_tgt_state` row (SB-13); the tick guards differ by class (SB-18);
+  the start-up check reads a 0.0 quote as a price (SB-12); STM's CO-row read, BEM's SL-row read and SBM's product
+  subquery each take `LIMIT 1` with no ORDER BY.
+- Actual behaviour and effective value: UNKNOWN / NOT ESTABLISHED: whether the production database holds
+  `smart_tgt_state` rows that `start()` would recover (which would give STM trades to trail despite SB-02); every
+  production configuration value (the committed values are FACT about the file only); whether the instrument cache can
+  hold a NaN or infinite tick (A05 IN-03); whether `get_quote` returns 0.0 for a held symbol in practice (A04 RD-12);
+  whether a trade can have more than one ENTRY row with variety 'co' or more than one SL row in an accepted status
+  (R-07; A10's multiplicity).
+- Evidence and reasoning: lead: P3-S012, P3-S021, P3-S042, P3-S051, P3-S067, P3-S091, P3-S094, P3-S108, P3-S115,
+  P3-S118; R-07 (A03 R-14, UNKNOWN / NOT ESTABLISHED, no treatment). No production database, production configuration,
+  feed data or broker data is among the inputs, and D-07 forbids opening local configuration files. What would settle
+  it: the production database and configuration (Rama's side), the feed's instrument data (A05) and the broker's quote
+  behaviour (A04); row multiplicity is A10's.
+- Result and classification: UNKNOWN / NOT ESTABLISHED. FACT (the reads and guards); UNKNOWN (the data). R-07 stays
+  UNKNOWN / NOT ESTABLISHED, as inherited. KNOWN DEFECT: not considered.
+- Severity or impact: not assessed (unknown). If production holds `smart_tgt_state` rows, SB-05 to SB-17 would be
+  reachable for those trades; that is a conditional statement only.
+- Owner: A11 (the reads); A10 (multiplicity); A05 (the tick data); A04 (quotes); A03 (R-07's record, unchanged).
+- Cross-reference: H34 P3-S115, P3-S118; R-07 (B-116); SB-02, SB-12, SB-13, SB-18, SB-23, SB-26, SB-40.
+- Depends on: none.
+- Rama: not needed as a question of intent; the production facts are evidence, not intent (section 7).
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

@@ -25,3 +25,4 @@
 14-Dec-2026 13:33 IST AU3 writer section 5 done; handoffs to A01, A02, A03, A04, A05, A07, A09, A10, A12, A13, A14, A15, A19, AU7
 14-Dec-2026 13:34 IST AU3 writer section 6 done; totals ISSUE 30, UNKNOWN 3, MATCH 10; slice 122 of 122
 14-Dec-2026 13:34 IST AU3 writer section 7 done; six items, pointing to SB-31 to SB-33, SB-08, SB-13
+14-Dec-2026 13:34 IST AU3 writer section 8 done; Q1-Q5 (SB-01, SB-02, SB-03/04/32, SB-06/05, SB-19), not asked

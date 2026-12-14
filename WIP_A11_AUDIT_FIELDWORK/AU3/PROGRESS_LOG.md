@@ -31,3 +31,4 @@
 14-Dec-2026 13:37 IST AU3 writer section 9 done; intent sources AU3-IS-001-AU3-IS-048 (quotes re-checked at 970aabf; BEM L88-L89 citation corrected to L89-L90 in SB-25)
 14-Dec-2026 13:37 IST AU3 writer section 10 done; none
 14-Dec-2026 13:38 IST AU3 writer section 11 done; 8 observations (no STUDY statement wrong; P3-S113 reading note; legacy line drift)
+14-Dec-2026 13:38 IST AU3 writer section 12 done; 14 points (4 open points, 7 scope notes, 3 conduct notes)

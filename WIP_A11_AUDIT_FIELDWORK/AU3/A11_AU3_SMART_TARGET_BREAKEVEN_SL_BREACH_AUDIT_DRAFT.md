@@ -1662,4 +1662,57 @@ Other topics' records (as quoted in EV-HO):
    R-52, R-53) are consistent with the code at 970aabf as far as A11's side reaches (section 2.3; SB-34 to SB-43).
 
 ## 12. Scope notes and open points for Claude
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:38 IST)
+
+Nothing here is decided; each point is for Claude.
+
+Open points (classification):
+1. SB-02, two readings of STM's dormancy. The record is ISSUE because the committed configuration (SYS L642; 13
+   strategy files) and the design texts (STM L5-L7; OP L2201-L2203; CO L12) intend CO trades to be trailed while the
+   code makes every entry LIMIT_TRIPLE (OP L572, L2204-L2208). A "MATCH with a recorded conflict" reading is tenable:
+   the later registry (config/expected_managers.yaml L4, L184-L190) names STM "expected-dormant", but its rule 3
+   (L11-L13) defers the change to "the decision that makes the new behaviour intended". Claude decides which reading
+   the AUDIT keeps (Rama question Q2 drafted, section 8).
+2. SB-03 and SB-04 treat BEM's and SBM's absence as MATCH with a recorded conflict (the later registry, L335-L342, and
+   PATHS.md L408 name both classes and intend them absent), consistently with A10 AX-07 (R-53, MATCH). If Claude reads
+   the registry as a telemetry expectation only (as point 1 does for STM), the absence would become an ISSUE part;
+   the two readings should be applied the same way to all three classes.
+3. Every KNOWN DEFECT test fails at condition (c) (STM has no registrable trade; BEM and SBM are not constructed). If
+   Claude reads SB-33's production unknown (`smart_tgt_state` rows that `start()` would recover, STM L161-L205) as
+   able to make STM's paths reachable, SB-05, SB-07, SB-10, SB-12, SB-15, SB-16 (where (a), (b) and (d) hold or (d) is
+   contested) would
+   need the test again; no evidence for such rows was available.
+4. SB-38's "Fast path: dict lookup" (STM L24) against a scan of `_tracked` (STM L367-L370) is treated as a performance
+   wording with no behaviour difference and not recorded as an ISSUE part.
+
+Scope notes (boundaries):
+5. SBM's 'EOD' orders row (SBM L270-L283) is written directly to the table; SBM never hands the order to OP or the
+   order monitor, whose fill map is filled only by OP's own placements (OP L30, OP8; L163, OP-AR1). Who would close
+   the trade after an emergency fill is A10's (fill handling) and A12's (closure, and the FIX-155 guard ORC
+   L2884-L2891); SB-28 and SB-29 record only A11's side.
+6. BEM never reads the SL row's current trigger before a milestone move (BEM L263-L283; SB-24). This matters only
+   with another SL writer on the same leg; the only one in the code is structure exit, which the start-up guard keeps
+   apart from `trailing_sl_enabled` (core/config_auditor.py L222-L238; main.py L3436-L3443). Structure exit is in
+   AU4's area; AU3 records BEM's side only (SB-30).
+7. The races across parts (SB-08, SB-30, the unlocked SBM cache in SB-43) are recorded at A11's side; AU7 consolidates
+   them (BRIEF_AU3 section 2 item 7).
+8. The topic of the expected-managers registry and its declared consumer (config/expected_managers.yaml L22-L23,
+   "Consumer: core/effect_telemetry") is taken as A15's in section 5 and SB-04; Claude may assign it elsewhere.
+9. P7-S121 to P7-S125 (P3's scope questions; STUDY section 19.3, the STUDY's L988-L996) are carried unchanged as
+   allocation notes; nothing in AU3 contradicts them (P7-S121 reachability first and no KNOWN DEFECT: SB-03, SB-04,
+   section 6.2; P7-S122 the A12 CHECK9 pointer: SB-28; P7-S123 request side only: SB-31; P7-S124 the docstring's route
+   recorded, nothing designed: SB-04; P7-S125 the unused import: SB-21).
+10. The three added sides (L1-025, L1-091, R-09) have their A11-side facts in SB-15 and SB-28, SB-02, and SB-27; their
+    dispositions are AU5's, AU1's and AU2's.
+11. A11-U-12 and A11-U-13 stay UNKNOWN / NOT ESTABLISHED (SB-31, SB-32); settling them needs broker evidence (A04's
+    side; ZA L1131-L1137 shows only the request) or a run of classes that the committed wiring never constructs.
+
+Conduct notes:
+12. AGENTS.md in the legacy clone was not used; no file excluded by D-07 was opened; every git grep carried the D-07
+    exclusions; no legacy file was executed, imported or tested; no endpoint was contacted.
+13. Deviation (PROGRESS_LOG 13:05 IST): once, a shell command that would have run python from standard input was
+    issued; the permission system blocked it before it ran, nothing executed, and it was not repeated. No helper
+    script was written (no AU3/tools/ folder exists).
+14. PROGRESS_LOG correction (13:35 IST): a "section 8 done" line was logged at 13:34 before section 8 was written (an
+    edit had failed and a duplicate section 8 heading was left by the section 7 edit); the backup 60aea182 of that
+    minute held section 8 still IN PROGRESS. Corrected in the draft and recorded in the log; no content was lost.

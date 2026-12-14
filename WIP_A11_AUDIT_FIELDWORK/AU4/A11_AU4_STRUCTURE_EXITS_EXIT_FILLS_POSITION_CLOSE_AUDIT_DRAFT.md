@@ -682,7 +682,7 @@ path that runs only with a switch setting other than the committed one.
   remainder, with no timeout, re-placement or alert in the monitor or in A11's code; the trade stays open until the leg
   completes (then XF-49's close) or A12's EOD square-off acts (pointer). The leg's remainder keeps protecting, as
   AU4-IS-065 intends (MATCH part).
-- Evidence and reasoning: lead: P4-S089, P4-S090. MON L891-892, L942-944, L979, L1079-1086.
+- Evidence and reasoning: lead: P4-S090. MON L891-892, L942-944, L979, L1079-1086.
 - Result and classification: ISSUE, with MATCH parts (the conflict between A04's texts is resolved one way by the
   code; A04 MO-16 keeps its record; A11's side has no mechanism and none is required by any A11 source). KNOWN DEFECT
   not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
@@ -714,6 +714,94 @@ path that runs only with a switch setting other than the committed one.
   of an ended protective leg.
 - Owner: A04 (the mapping); A11 (the exit-leg branch, FH-03).
 - Cross-reference: P4 AP-22; XF-19; XF-29; XF-37; P4-S193 (allocation note).
+- Depends on: none.
+- Rama: no.
+
+##### XF-22 — OM writes an exit leg's orders row with no status predicate, and a COMPLETE row carries qty_filled 0 and avg_fill_price NULL unless a PARTIAL was seen; nothing writes the fill afterwards (ISSUE; KNOWN DEFECT contested; runtime part UNKNOWN)
+- Area and flow: STUDY 6.4 and 6.8; FH-04 (OM._on_order_status_changed as it applies to exit-leg orders rows, D-52 D1),
+  with the monitor's event content as consumed (A04's).
+- Issue category (and categories examined): intended against actual; flow and state; consistency across components
+  (categories examined: all six).
+- Intended behaviour and source: OM: "Persist the broker-reported status snapshot to the orders table" (AU4-IS-058, OM
+  L149-150); the monitor: "on successful transition, publishes OrderStatusChanged with a broker-authoritative snapshot
+  (broker_order_id / qty_filled / avg_fill_price pulled from `entry`)" (AU4-IS-063, MON L1221-1225).
+- Actual code path: OM L148-171 (handler; exceptions logged ERROR and swallowed), L726-752 (`UPDATE orders SET status =
+  ?, qty_filled = ?, avg_fill_price = ?, ... WHERE order_id = ?`: no status predicate, row count not read); MON
+  L1322-1326 (`qty_filled = entry.filled_qty`, `avg_fill_price = entry.avg_fill_price if > 0.0 else None`), L67-68
+  (defaults 0 and 0.0), L895-897 (updated only on PARTIAL), L989-992 (final figures computed for OrderFilled but not
+  stored on the entry before the transition's event); OP L2275-2526 (no orders write).
+- Actual behaviour and effective value: FACT: an exit leg first seen COMPLETE is written COMPLETE with qty_filled 0 and
+  avg_fill_price NULL (filled_at set); one seen PARTIAL first keeps the last partial figures; the exit-fill handler
+  never writes the fill to the leg's row. FACT: with no predicate, an event overwrites whatever the row holds (a
+  CANCELLED written by SEM's helper, XF-04, is replaced by COMPLETE if the leg in fact filled and is still watched); a
+  row that does not exist yet (XF-08) is not updated and the miss is not reported. Whether rows were in fact written
+  this way: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S085, P4-S086, P4-S087, P4-S088, P4-S192 (SQ-2). OM L148-171, L726-752; MON
+  L1322-1326, L895-897, L989-992.
+- Result and classification: ISSUE (the stored fill figures of a filled exit leg are zero or NULL; FACT, INTERPRETATION),
+  runtime part UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered: (a) holds (OM's persistence of the snapshot for
+  COMPLETE); (b) holds (whenever an exit leg completes without a PARTIAL poll, the figures written are 0 and NULL, by the
+  code's semantics); (c) holds (OM's text says it persists the snapshot, and an exit leg first seen COMPLETE arises
+  under the documented set-up); (d) contested: AU4-IS-063 calls the snapshot "broker-authoritative", which the outcome
+  contradicts, and also says the figures are "pulled from `entry`", which the outcome follows; both readings are
+  tenable, so none is given. The mechanism that produces the figures is A04's (MON L1322-1326); A11's side is that
+  nothing on the exit path writes the fill.
+- Severity or impact: not minor: it bears on a stored order record and the integrity of the audit trail.
+- Owner: A04 (the event's figures); A10 (OM's handler, entry side); A11 (FH-04 for exit-leg rows; the absence of a
+  later write on the exit path).
+- Cross-reference: P4 AP-23; FH-04; XF-04; XF-08; XF-37 (A11-U-16); P4-S192.
+- Depends on: none.
+- Rama: no.
+
+##### XF-23 — OrderFilled does not mark a substituted quantity or price, and the exit-fill handler uses the figures as reported (ISSUE, latent; runtime part UNKNOWN)
+- Area and flow: STUDY 6.5; the exit figures consumed by `_handle_exit_fill` (A04's event content, consumed).
+- Issue category (and categories examined): weakness (audit-trail and capital-figure integrity); consistency across
+  components (categories examined: intended against actual, logic, consistency across components, weakness).
+- Intended behaviour and source: "Update fill data with final values" (AU4-IS-068, MON L988). No source states that a
+  substituted figure is to be marked or treated differently.
+- Actual code path: MON L989-990 (`final_qty = filled_qty if filled_qty > 0 else entry.qty`; `final_price = avg_price if
+  avg_price > 0 else entry.expected_price`), L1006-1007; EV L93-107 (no marker field); OP L2340-2341 (`exit_price =
+  float(event.avg_fill_price)`, `exit_qty = int(event.filled_qty)`), then costs L2346-2353, gross L2363-2366, close
+  L2370-2378, release L2449-2458, PositionClosed L2473-2480.
+- Actual behaviour and effective value: FACT: a zero broker quantity becomes the leg's requested quantity and a zero
+  price the price expected at track time; nothing in the event tells the handler, which reads neither `expected_price`
+  nor `slippage_pct`; the substituted figures flow into the charges, the gross P&L, the closed row, release_used and
+  PositionClosed. Whether any OrderFilled carried a substituted figure: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S096, P4-S097. MON L989-990, L1006-1007; EV L93-107; OP L2340-2480.
+- Result and classification: ISSUE (weakness the code demonstrates: an estimated figure is stored as a fill without a
+  mark), runtime part UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT not considered on A11's side: (a) fails (no mechanism to
+  detect a substitution).
+- Severity or impact: latent (needs a broker answer of 0 quantity or 0 price on COMPLETE, not established). Not minor:
+  it would change a stored capital figure.
+- Owner: A04 (the event and the substitution, A04 MO-05 kept); A11 (the use on the exit path).
+- Cross-reference: P4 AP-24; L1-048 (A04 MO-05, added side, disposition in AU6); XF-37 (A11-U-16).
+- Depends on: none.
+- Rama: no.
+
+##### XF-24 — The costing call carries no direction, so a SHORT's charges follow the "BUY entry + SELL exit" formula (ISSUE; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.5; the exit-fill handler's charges (A04's calculator: call, inputs, value, use).
+- Issue category (and categories examined): logic and calculation (signs, LONG and SHORT) (categories examined:
+  intended against actual, logic and calculation, consistency across components).
+- Intended behaviour and source: the calculator's method: "Combined CostBreakdown for BUY entry + SELL exit (v14)"
+  (AU4-IS-070, broker/cost_calculator.py L282); the handler: "computes direction-aware gross PnL and round-trip
+  charges" (AU4-IS-046, OP L2279) and "Direction-correct gross PnL (EF-3)" (OP L2362).
+- Actual code path: OP L2346-2353 (`round_trip_breakdown(qty=exit_qty, entry_price=entry_price, exit_price=exit_price,
+  product=product)`); broker/cost_calculator.py L272-290 (no direction parameter; BUY at the entry price, SELL at the
+  exit price); OP L2363-2366 (gross P&L by direction: LONG, else SHORT).
+- Actual behaviour and effective value: FACT: the gross P&L is direction-aware; the charges are not: for a SHORT (entry
+  SELL, exit BUY) the side-dependent charges are computed on the opposite prices. The same charges are stored (OM
+  L664-670), used for net P&L (OM L613), passed to release_used as costs (OP L2456) and reach PositionClosed through
+  net P&L. The amount of the difference is A04's.
+- Evidence and reasoning: lead: P4-S098, P4-S099. OP L2346-2366; broker/cost_calculator.py L272-290.
+- Result and classification: ISSUE (logic and calculation for SHORT trades; FACT, INTERPRETATION). KNOWN DEFECT
+  considered: (a) holds (the round-trip costing); (b) holds (for every SHORT the BUY leg is priced at the entry);
+  (c) holds (SHORT LIMIT_TRIPLE trades are handled by this path under the documented set-up); (d) fails (AU4-IS-070
+  states the BUY-entry/SELL-exit formula the outcome follows); not given.
+- Severity or impact: not minor: it changes stored capital figures (charges, net P&L) for SHORT trades at the
+  committed values.
+- Owner: A04 (the round-trip contract, A04 CG-05 kept); A11 (the call on the exit path, FH-30); A12 (other callers,
+  pointer).
+- Cross-reference: P4 AP-25; L2-05 (A04 CG-05, D-49); R-41 (A04 CG-23, added side, disposition in AU5).
 - Depends on: none.
 - Rama: no.
 

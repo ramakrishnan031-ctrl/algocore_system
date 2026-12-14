@@ -409,6 +409,108 @@ STATUS: IN PROGRESS, continues after SB-03
 - Rama: not needed for the static facts; whether BEM was meant to run only if Claude finds the later "stays dormant"
   texts insufficient (section 8, Q3).
 
+##### SB-04 — SlBreachMonitor: never constructed (MATCH with a recorded conflict), its "wired into the tick dispatcher" docstring is stale, and without a token map it would cache no price even if registered (ISSUE with a MATCH part)
+- Area and flow: SBM's reachability and price source (STUDY 5.1, 5.4): main.py's tick dispatcher (L2964-L2971); SBM
+  `__init__` L42-L67, `set_token_map` L69-L70, `on_tick` L82-L100, `_check_breaches` L102-L112.
+- Issue category (and categories examined): intended against actual (documentation); consistency across components;
+  flow and state. Examined also: weakness (the price source), failure handling (none reached).
+- Intended behaviour and source: AU3-IS-027 (SBM L13 "Wired into the tick dispatcher in main.py alongside
+  candle_store / shadow_tracker."; L14 "Receives tick dict {instrument_token, last_price, ...}."; L15 "Queries DB for
+  open trades with exposed SL on a throttled interval (default 5s)."). Later sources naming SBM: AU3-IS-032 (EM
+  L339-L342 "state: expected-absent", reason "zero importers repo-wide (IA-P4-01b)"); AU3-IS-035
+  (docs/audit/integrity_audit_2026.md L2904: the docstring's "wired into the tick dispatcher in main.py" against "Zero
+  importers repo-wide", marked "KNOWN IA-P4-01b (doc-claim)").
+- Actual code path: no non-test importer or constructor (searches of 1.1: only tests/unit/test_fix134_sl_breach.py
+  imports SBM); main.py L2964-L2969 `_tick_dispatcher` calls `candle_store.on_tick` and `shadow_tracker.on_tick`
+  only, registered at L2971; SBM L63 starts `_token_map` empty; `on_tick` caches an LTP only when
+  `self._token_map.get(token)` gives a symbol (L88-L90); only `set_token_map` (L69-L70) fills the map, and it has no
+  non-test caller; `_check_breaches` skips a trade with no cached LTP (L111-L112).
+- Actual behaviour and effective value: SBM never runs on the committed wiring; a constructed instance registered
+  with the dispatcher would still cache no LTP and check no trade unless some code called `set_token_map`.
+- Evidence and reasoning: lead: P3-S008, P3-S009, P3-S010, P3-S071, P3-S072; A05 XC-06; A01 M-44. Absence: the
+  later registry (frozen 01-Aug-2026) names the module and records its absence as expected, replacing the docstring's
+  wiring claim as to intended state: MATCH with a recorded conflict. The docstring itself still states the wiring (a
+  stale intent text, as A05 XC-06 records): ISSUE part. The token-map dependency is a code fact that would defeat the
+  docstring's design even if registered: ISSUE part.
+- Result and classification: ISSUE with a MATCH part. FACT (no importer; the dispatcher; the map); HISTORICAL (the
+  sources). KNOWN DEFECT: for the docstring, not considered: (a) fails (no mechanism; wording). For the token map,
+  considered: (a) holds (the LTP cache keyed by the map); (b) holds (with no `set_token_map` call no LTP is ever
+  cached); (c) fails (SBM is not constructed); (d) fails (the later registry intends SBM absent). Not given.
+- Severity or impact: none at the committed wiring; the token-map case is Latent (it needs a constructed and
+  registered SBM).
+- Owner: A11 (SBM); A01 (the dispatcher's wiring); A05 (the feed and the token map's producer, interface only); A15
+  (the registry's references).
+- Cross-reference: P3-AP27 (token-map part); L1-068 (SBM part), L1-009; SB-26 to SB-30, SB-32, SB-42.
+- Depends on: none.
+- Rama: not needed for the static facts (section 8, Q3 covers whether either dormant class was meant to run).
+
+##### SB-05 — STM trail: the distance is an absolute value, so an adverse move produces an advancing stop beyond entry (BC-01) (ISSUE)
+- Area and flow: STM's trail algorithm (STUDY 5.2): `_process_candle` L404-L415, `_compute_target_sl` L494-L530,
+  `_modify_co_sl` L569-L574.
+- Issue category (and categories examined): logic and calculation (sign, LONG and SHORT); intended against actual.
+  Examined also: flow and state (the ratchet), consistency across components, weakness.
+- Intended behaviour and source: AU3-IS-003 (SYS L643 "arm trailing once price moves this fraction toward target
+  (0.5%)"; CL L1688 "fraction of entry price before first SL trail fires"); AU3-IS-004 (STM ST4 L17-L20 "Fixed-step
+  trail algorithm: best_price tracked per trade (max for LONG, min for SHORT). steps_count = int((dist - trigger) /
+  step). new_sl = entry * (1 + trigger + steps * step) for LONG. Only advance SL (never lower LONG SL; never raise
+  SHORT SL)." — no sign is stated for "dist"); AU3-IS-048 (orders/structure_exit_manager.py L546-L547 "A LONG SL must
+  sit below LTP, a SHORT SL above it — else the move would be an instant stop-out."). No test states the adverse
+  case (1.3).
+- Actual code path: STM L406 favourable price = high (LONG) or low (other); L408-L413 `best_price` = the first
+  favourable price, then max (LONG) or min (SHORT); L508 `distance_pct = abs(best_price - entry_price) /
+  entry_price`; L511 arms when `distance_pct >= trigger_pct`; L518 `steps_count = int((distance_pct - trigger_pct) /
+  step_pct)`; L521-L524 LONG `new_sl = entry_price * (1.0 + trigger_pct + steps_count * step_pct)`, kept if above
+  `current_sl`; L525-L528 SHORT symmetric; `_modify_co_sl` rounds (L570) and compares with `current_sl` only
+  (L571-L574).
+- Actual behaviour and effective value: with the committed trigger 0.005 and step 0.003 (SYS L643-L644; figures
+  illustrative): LONG entry 1000, stop 990, highest high since registration 994: distance 0.006, steps 0, new stop
+  1005.0, above `current_sl`, so it is sent as the new trigger: a sell stop above every price seen since entry. SHORT
+  symmetric (lowest low at least 0.5 percent above entry gives a stop below entry). The broker's answer (an
+  immediate trigger or a refusal) is not established (SB-31).
+- Evidence and reasoning: lead: P3-S033 (binding correction BC-01, binding record Rev 1), P3-S030, P3-S031. The
+  configuration text arms the trail on a move "toward target"; the code arms it on a move either way; the outcome
+  places the stop on the wrong side of the price, the case that the structure-exit comment calls "an instant
+  stop-out".
+- Result and classification: ISSUE. FACT (the formula); INTERPRETATION (the outcome); HISTORICAL (the sources).
+  KNOWN DEFECT considered: (a) holds (the trail computation handles the case); (b) holds (for every best price at
+  least `trigger_pct` on the adverse side, the computed stop lies beyond entry and beats a protective `current_sl`:
+  certain by arithmetic); (c) fails (no registrable trade on the committed wiring, SB-02); (d) contested (ST4 states
+  no sign for "dist"; SYS L643 says "toward target"). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade, a wiring the committed set-up does not produce). Were
+  it reachable, it would change a protective order.
+- Owner: A11; A04 for the broker's handling (SB-31).
+- Cross-reference: P3-AP03; BC-01; L1-091 (would-be behaviour); SB-06, SB-31, SB-36.
+- Depends on: none.
+- Rama: not needed (SYS L643 states the direction; section 8 lists none for this record).
+
+##### SB-06 — STM trail: the new stop lands within one step of the best high or low and can lie beyond the candle's close; the trail path has no test of the side of the current price (ISSUE with a MATCH part)
+- Area and flow: STM's trail algorithm and modify (STUDY 5.2): `_process_candle` L404-L423, `_compute_target_sl`
+  L494-L530, `_modify_co_sl` L560-L574.
+- Issue category (and categories examined): weakness; logic and calculation; consistency across components.
+  Examined also: intended against actual (ST4), flow and state.
+- Intended behaviour and source: AU3-IS-004 (ST4 L17-L20, the formula quoted in SB-05); AU3-IS-010 (STM L869 "G5b-style
+  check: has price already crossed SL on the wrong side?", a test the code applies only at start-up); AU3-IS-048
+  (orders/structure_exit_manager.py L545-L547 "WRONG-SIDE pre-check (root-cause; mirror smart_tgt_manager.py:861-878).
+  A LONG SL must sit below LTP, a SHORT SL above it — else the move would be an instant stop-out.").
+- Actual code path: STM L406 reads only the candle's high or low; the close is never read; no quote is read on the
+  trail path (`quote_fn` is used only by `_startup_ltp_check`, L855); L518-L528 give, for a favourable move, a stop
+  with `best_price - new_sl < step_pct x entry_price` (LONG; SHORT symmetric); `_modify_co_sl` compares the rounded
+  stop with `current_sl` only (L571-L574).
+- Actual behaviour and effective value: committed trigger 0.005, step 0.003 (figures illustrative): LONG entry 1000, a
+  candle with high 1010 and close 1004: distance 0.010, steps 1, new stop 1008.0, above the close: a sell stop above
+  the last traded price. The formula itself is ST4's (MATCH part, SB-36).
+- Evidence and reasoning: lead: P3-S031, P3-S032. The code's own start-up check and a later comment elsewhere in the
+  codebase treat a stop on the wrong side of the price as a condition to test before sending; the trail path sends
+  such a stop untested. The broker's answer is not established (SB-31).
+- Result and classification: ISSUE with a MATCH part. FACT (the code path); INTERPRETATION (the outcome); HISTORICAL
+  (the sources). KNOWN DEFECT considered: (a) fails (no mechanism tests the side of the price on the trail path). Not
+  given.
+- Severity or impact: Latent (it needs a registrable CO trade). Were it reachable, it would change a protective order.
+- Owner: A11; A04 for the broker's answer.
+- Cross-reference: P3-AP04; SB-05, SB-12, SB-31, SB-36.
+- Depends on: none.
+- Rama: whether a trailed stop may be placed beyond the last price would need Rama's intent (section 8, Q4).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

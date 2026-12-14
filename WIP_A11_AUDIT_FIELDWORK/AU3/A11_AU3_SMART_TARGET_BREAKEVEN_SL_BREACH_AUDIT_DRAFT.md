@@ -1085,6 +1085,120 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-25 — BEM's modify: retries sleep on the calling thread, no refusal is classified as terminal, the failure count is never compared, the "no symbol" comments contradict BEM's own call, and pre-loop errors leave the milestone armed (ISSUE)
+- Area and flow: BEM's submission (STUDY 5.3, 5.8; dormant): `__init__` L72-L98; `_advance_sl` L254-L385;
+  `on_candle_close`'s per-trade handler L173-L180; the candle store's callback loop CS L362-L368.
+- Issue category (and categories examined): failure handling; consistency across components (a thread shared with
+  STM and candle persistence; the adapter contract); intended against actual (the comments). Examined also: weakness
+  (the alert text), flow and state.
+- Intended behaviour and source: AU3-IS-024 (BEM L88-L89 "snapped to a valid tick (modify_order has no symbol, so the
+  adapter cannot snap it)."; L277-L278 "modify_order carries no symbol, so the adapter cannot snap this leg — an
+  off-tick trigger/limit gets rejected by Zerodha."; BM8 L20 "adapter.modify_order(broker_order_id,
+  trigger_price=new_sl) for SL advance."); AU3-IS-026 (BEM L257-L261 "BM4: Modify broker SL order; mark milestone only
+  on broker confirmation. FIX-148 (GAP 2): Retries up to modify_max_retries with backoff. Sends WARNING Telegram alert
+  after all retries exhausted."; the alert body L375 "Original SL still active at broker"); AU3-IS-039 (ZA L1090
+  `symbol: Optional[str] = None`; L1093-L1096).
+- Actual code path: up to `modify_max_retries` attempts (default 3, L78; floor 1, L87); after an exception or a
+  refusal the thread sleeps `modify_retry_backoff_sec` (default 2.0, L79) before the next attempt (L306, L346); the
+  calling thread would be the candle store's timer thread, which runs every close callback in turn (CS L362-L368);
+  no reason is classified, so a stop that already executed or was cancelled is retried like any failure; after the
+  last attempt `_consecutive_failures` is incremented (L349-L350) and never compared with anything; the WARNING alert
+  (L363-L385) states "Original SL still active at broker" without checking it. The call passes `price=new_limit`,
+  `trigger_price=new_trigger` and `symbol=info.symbol` (L289-L294), and the adapter takes `symbol` and snaps to the
+  nearest tick (ZA L1090, L1105-L1113), contrary to the comments at L88-L89, L277-L278 and BM8. Steps L263-L283 run
+  outside any `try`: `calc_sl_limit_price` raises ValueError for a non-positive trigger (orders/price_math.py
+  L202-L206, L215), which ends in the per-trade handler (BEM L176-L180) with the milestone still armed, to be tried
+  again on each later candle. For a SELL trigger below about 0.0503 at the default offset and tick the helper's "Always
+  > 0" fails (A09 PD-04, not re-audited), so BEM would send a non-positive limit; the broker's answer is not
+  established (SB-32).
+- Actual behaviour and effective value: one failing milestone holds the shared timer thread for about 4 s plus three
+  broker calls per candle; a terminal stop is retried; the alert can assert a broker state that is not true.
+- Evidence and reasoning: lead: P3-S063, P3-S064, P3-S065, P3-S114; A09 PD-04. The comments describe an adapter
+  without `symbol`; BEM's own call passes it. STM classifies terminal refusals (SB-09); BEM does not.
+- Result and classification: ISSUE. FACT (the paths); INTERPRETATION (the blocking and alert effects); HISTORICAL
+  (the comments). KNOWN DEFECT considered for the blocking sleep: (a) holds (the retry mechanism); (b) holds (each
+  failing attempt but the last sleeps the calling thread, certain); (c) fails (BEM is not constructed); (d) fails
+  (FIX-148 intends a backoff and no source requires it to be non-blocking). Not given.
+- Severity or impact: Latent (it needs a constructed BEM). The alert wording concerns operator awareness (not minor
+  if reached).
+- Owner: A11; A04 (the adapter's contract); A09 (`calc_sl_limit_price`, PD-04); A05 (the timer thread).
+- Cross-reference: P3-AP19; R-15 (AU1 and AU4 record their sides); L1-044 (BEM classifies nothing); SB-09, SB-24,
+  SB-32.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-26 — SBM's exposure query does not test `reconciliation_status`, omits PARTIAL and UNKNOWN_IN_FLIGHT from the live-stop statuses, and treats every CO trade and every LIMIT_TRIPLE trade awaiting its stop row as exposed (ISSUE)
+- Area and flow: SBM's selection of exposed trades (STUDY 5.4, 5.5; dormant): `_get_exposed_trades` L133-L159; SCH
+  L334-L361; broker/order_state_machine.py L64-L74; OP L4677-L4688; CO L28, L36, L159.
+- Issue category (and categories examined): intended against actual; consistency across components (the status
+  vocabulary; the CO protocol); flow and state. Examined also: weakness (duplicate exits).
+- Intended behaviour and source: AU3-IS-027 (SBM L5-L7 "For each open trade, if the broker SL order is
+  missing/unconfirmed AND current LTP has breached the initial SL price, fire an emergency market exit."; L9-L10
+  "This is a BACKUP -- does NOT fire when the broker SL order is confirmed active (reconciliation_status = 'OK' or SL
+  order in non-terminal status)."); AU3-IS-028 (SBM L134-L139 "A trade is 'exposed' if: 1. Trade status is OPEN or
+  PARTIAL with qty_filled > 0 2. No active SL order exists (no non-terminal SL leg, or reconciliation_status =
+  'SL_MISSING')"); AU3-IS-045 (SCH L358-L361 "NULL=not yet checked; OK=verified at broker; MISMATCH=local≠broker;
+  SL_MISSING=SL order not found at broker (naked position detected)."); AU3-IS-037 (CO L28 "SL is embedded in CO (no
+  separate SL order)."; CO L36 "OPC5 -- sl_broker_order_id="" in EntryResult (SL is inside CO bracket).").
+- Actual code path: SBM L140-L158 select trades with status OPEN or PARTIAL and `qty_filled > 0` for which no `orders`
+  row exists with `leg = 'SL'`, status in ('OPEN', 'TRIGGER PENDING', 'SUBMITTED', 'PENDING') and `superseded_by IS
+  NULL`; `reconciliation_status` is read nowhere in SBM; the write vocabulary (broker/order_state_machine.py
+  L64-L74, which SCH L335-L336 names) includes PARTIAL and UNKNOWN_IN_FLIGHT, absent from the list, and the CHECK
+  also admits TRIGGER_PENDING (SCH L343-L346), absent too; a CO trade has no SL row (CO L159 returns
+  `sl_broker_order_id=""`; OP L4680 writes an SL row only when that id is set); a LIMIT_TRIPLE trade is OPEN with
+  `qty_filled > 0` from its fill record until its SL row is inserted by the exits placement (OP L2139-L2163). The
+  product subquery takes `LIMIT 1` over `leg IN ('ENTRY','CO')` with no ORDER BY (R-07).
+- Actual behaviour and effective value: with an LTP beyond `sl_initial`, SBM would fire on a CO trade protected by its
+  bracket stop, on a trade whose stop row is PARTIAL or UNKNOWN_IN_FLIGHT, and on a LIMIT_TRIPLE trade in the window
+  before its stop row exists; and it would not fire on a trade whose stop row the reconciler marked SL_MISSING while
+  the row's status is still listed. Which status the order monitor stores for a resting stop is A04's mapping, not
+  traced here.
+- Evidence and reasoning: lead: P3-S073, P3-S074; A03 R-14. Both docstrings name `reconciliation_status`; the SQL
+  does not; the list does not cover the write vocabulary's non-terminal states.
+- Result and classification: ISSUE. FACT (the SQL, the vocabulary, the CO row); INTERPRETATION (the effects). KNOWN
+  DEFECT considered: (a) holds; (b) holds (a CO trade has no SL row, so it is selected for certain); (c) fails (SBM is
+  not constructed, SB-04); (d) holds (L9-L10 say the backup does not fire when the stop is active). Not given.
+- Severity or impact: Latent (it needs a constructed and fed SBM). Were it reachable, it would place exits on
+  protected positions.
+- Owner: A11; A03 (the vocabulary); A04 (the status mapping); A10 (the CO and LIMIT_TRIPLE rows).
+- Cross-reference: P3-AP23; R-07 (SB-33); SB-04, SB-27, SB-29, SB-30, SB-35.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-27 — SBM's emergency exit: the alert says "fired" and "MISSING" at ERROR before anything is placed (docstring: CRITICAL); the marketable LIMIT matches the later FIX-181 text (MATCH with a recorded conflict); the MARKET fallback is unreachable (ISSUE with a MATCH part)
+- Area and flow: SBM's emergency exit (STUDY 5.4; dormant): `_fire_emergency_exit` L161-L248; ZA `place_order`
+  L494-L506.
+- Issue category (and categories examined): failure handling; intended against actual; weakness (the alert's timing
+  and content). Examined also: consistency across components (alert severity), logic and calculation (the price).
+- Intended behaviour and source: AU3-IS-027 (SBM L16 "LIVE mode: places emergency MARKET exit via adapter."; L18
+  "Telegram CRITICAL alert on every emergency exit."); AU3-IS-029 (SBM L206-L211 "FIX-181: marketable LIMIT (LTP ±
+  buffer) instead of MARKET so the emergency exit fills but caps worst-case slippage. ... Falls back to MARKET only if
+  we somehow have no positive LTP (LIMIT needs a price)."; tests/unit/test_fix134_sl_breach.py L178-L198, which
+  asserts `order_type == "LIMIT"`); AU3-IS-030 (the same test file L211-L220, which asserts `severity == "ERROR"`);
+  AU3-IS-031 (SBM L197-L200 "M-X2: the emergency close already fired; a notifier failure must NOT block it, but it
+  must NOT be invisible either").
+- Actual code path: L171 adds the trade to the fired set; L178-L181 log CRITICAL; L183-L203 send the alert with
+  `severity="ERROR"`, title "EMERGENCY SL", body "Broker SL order MISSING. Emergency {exit_side} fired." before any
+  order exists; L213-L217 price a marketable LIMIT when `ltp > 0`, L218-L220 a MARKET otherwise, but the only caller
+  passes only a positive LTP (L111-L112), so the MARKET branch is unreachable; L221-L229 call `place_order` without
+  `market_protection` (a parameter at ZA L505); a placement failure logs CRITICAL only (L238-L242), with no second
+  alert; success logs CRITICAL (L233-L236) and writes the trade (SB-28).
+- Actual behaviour and effective value: the operator is told an exit "fired" whether or not it is placed, at ERROR;
+  the order is a marketable LIMIT at LTP ± the buffer (default `EMERGENCY_EXIT_BUFFER_PCT`, SBM L33-L35, L50).
+- Evidence and reasoning: lead: P3-S076, P3-S077, P3-S078, P3-S079; A04 OA-16. The order type: FIX-181 names and
+  replaces "MARKET" and its test agrees: MATCH with a recorded conflict. The severity: the docstring (CRITICAL) and the
+  test (ERROR) conflict and neither names the other; the code follows the test: ISSUE. The timing and wording of the
+  alert contradict the M-X2 comment's own premise ("already fired"): ISSUE.
+- Result and classification: ISSUE with a MATCH part. FACT (the path); HISTORICAL (the sources). KNOWN DEFECT
+  considered for the alert: (a) holds; (b) holds (the alert precedes placement on every path, certain); (c) fails (SBM
+  is not constructed); (d) contested (the test fixes the severity; nothing fixes the timing). Not given.
+- Severity or impact: Latent (it needs a constructed SBM). It concerns operator alerts, so it is not minor.
+- Owner: A11; A04 (the chokepoint's `market_protection`, OA-16; `place_order`'s contract); A14 (alert severity,
+  cross-reference only).
+- Cross-reference: P3-AP24; R-09 (added side, disposition in AU2); SB-28, SB-29, SB-30.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

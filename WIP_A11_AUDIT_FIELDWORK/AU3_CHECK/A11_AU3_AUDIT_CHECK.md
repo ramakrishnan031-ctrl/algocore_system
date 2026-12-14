@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:32 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:33 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -708,4 +708,38 @@ STATUS: DONE (14-Dec-2026 16:32 IST); open points 1 to 12
 STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 16:33 IST); 9 observations
+
+No record of any topic and no STUDY statement is changed by these notes.
+
+STUDY statements (EV-P3):
+1. None found wrong. Incomplete, not wrong: P3-S035 treats NaN only; an infinite price also passes L500-L516 and raises
+   OverflowError at L518 and sticks (proposed SB-44). P3-S102 cites data/live_feed.py L602-L618; at 970aabf the loop
+   is L602, the comment L603-L604 and the handler L605-L618 (the citation's range holds).
+2. The 16 statements cited by no draft record or range (B.6) are correct as statements; four of their subjects become
+   the proposed records SB-44 to SB-46 and the corrections of SB-06, SB-24, SB-36.
+
+Other topics' records (as quoted in EV-HO):
+3. A05 XC-06 (L1-068) gives "A15 (the registry)" and A05 CA-14 (R-13) "A15 (the registry's references)". By the index,
+   the registry's consumer is A15's (L183) and the registry file A02's by path (L66) (open point 9). Their owner texts
+   are A05's records and are not changed; noted for Claude's consistency check only.
+
+Legacy documents (HISTORICAL texts, not records; noted because the draft or this check quote them):
+4. docs/SYSTEM_MAP.md L83 and docs/audit/tick_candle_dormancy_25jul2026.md L191-L192 say that BEM's
+   `_get_sl_broker_order_id` "selects a `broker_order_id` column that does not exist"; at 970aabf it selects `order_id`
+   (BEM L406-L412) and its comment records the change (BEM L394-L403, AU3-IS-025). Stale at this baseline.
+5. config/expected_managers.yaml: besides L186 and L188 (draft section 11 item 5), the reason text at L190 cites
+   "order_placer.py:949" (OP L961 at 970aabf), and L22-L23 "Consumer: core/effect_telemetry (Phase B — NOT YET
+   BUILT ...)" is stale: core/effect_telemetry.py exists and STM imports it (STM L58), and PATHS.md L177 records it
+   "`<BUILT>` 01-Aug `132e571`" (AU3C-IS-014).
+6. core/schema.sql L304-L311 describe trail updates as new SL orders that supersede old ones (cancel-replace); STM
+   modifies the CO trigger in place and writes no orders row (ST1; AU3C-IS-001, AU3C-IS-013). Stale at this baseline.
+7. docs/SYSTEM_MAP.md L83 cites `live_feed.py:182` for the MODE_LTP hard-code and "`main.py:2547`" for the
+   dispatcher; at 970aabf they are data/live_feed.py L191 and main.py L2971 (older tree; cited for statements only).
+8. docs/SYSTEM_MAP.md L82 "Nothing subscribes; nothing ever has" (`live_feed.subscribe()` "never called in any boot
+   path") is right for boot paths; the exit-retry caller (OP L3404) exists and is named by data/live_feed.py
+   L178-L179 and docs/MASTER_PENDING_01-Aug-2026.md L1874 ("dormancy is UN-ENFORCED"). Not wrong, but partial.
+
+Draft (form only):
+9. SB-11 gives FH-38's range as CO L122-L135, draft 2.5 and the slice cell as CO L123-L133; harmonise SB-11 to
+   L123-L133 (B.5).

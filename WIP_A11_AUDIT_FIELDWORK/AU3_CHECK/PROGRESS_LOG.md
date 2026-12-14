@@ -43,3 +43,5 @@
 14-Dec-2026 16:30 IST AU3 checker backup 'AU3 checker sections D and F done' SAVED AND VERIFIED at 4caaa1a1
 14-Dec-2026 16:32 IST AU3 checker section G done; open points 1-12
 14-Dec-2026 16:32 IST AU3 checker correction: registry reason lines re-read at 970aabf (STM reason EM L190, BEM reason EM L338, SBM reason EM L342); earlier 'EM L187'/'EM L337' in rows SB-02, D.2, D.3 corrected by sed
+14-Dec-2026 16:32 IST AU3 checker backup 'AU3 checker section G done' SAVED AND VERIFIED at a724a9df
+14-Dec-2026 16:33 IST AU3 checker section I done; 9 observations

@@ -11,7 +11,7 @@
 STATUS: DONE (14-Dec-2026 IST; the end-of-work clone checks are in 1.1 (b))
 
 Abbreviations (as BRIEF_AU5): CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; FEE orders/full_entry_engine.py;
-OP orders/order_placer.py; OM orders/order_manager.py (A10); ORC orders/order_reconciler.py (A12); SS core/state_store.py (A03); ZA
+OP orders/order_placer.py; OM orders/order_manager.py (A10; added by this writer); ORC orders/order_reconciler.py (A12); SS core/state_store.py (A03); ZA
 broker/zerodha_adapter.py (A04); PM orders/price_math.py (A09); SYS config/system_config.yaml; CL core/config_loader.py
 (A02); EV-P5 the evidence file A11_CNC_GTT_PROTECTION_2026-12-12.md; STUDY A11_STUDY_2026-12-12.md. All code line
 numbers are at 970aabf and were re-read by this writer.
@@ -31,7 +31,7 @@ numbers are at 970aabf and were re-read by this writer.
 
 Inputs read: BRIEF_AUDIT_COMMON and BRIEF_AU5 in full; the direction (SCOPE, AUDIT METHOD, COVERAGE A to G, FOCUSED
 AUDIT QUESTIONS 1 to 8, EVIDENCE AND OUTPUT, SAFETY); plan REV1 sections 2 to 7; manifest REV2 (the AU5 lines and the
-counts); inputs/allocation/AU5_ALLOCATION.txt (128 lines, every line dispositioned in section 2); STUDY sections 1, 7,
+counts); inputs/allocation/AU5_ALLOCATION.txt (128 lines: 111 slice lines under headings A to H, every one dispositioned in section 2); STUDY sections 1, 7,
 18.6, 19 and 20; EV-P5 in full (L1-2112: 128 statements P5-S001 to P5-S123 and P5-M01 to P5-M05, with every check
 note); the EV-HO entries of the 32 inherited items and records of the slice (original owner, classification, status
 and treatment as copied unchanged from ledger Revision 3) and EV-P5 section 12; EV-INV rows for CG, CGM, FH-08 and
@@ -122,7 +122,7 @@ of config/expected_managers.yaml L321-324) are HISTORICAL accounts.
   TGT offset); production values UNKNOWN / NOT ESTABLISHED (P5-S117 (a)).
 
 ## 2 Disposition of every allocated item
-STATUS: DONE (every one of the 128 slice lines is dispositioned once below: section A 30 in 2.1; section B 30 in
+STATUS: DONE (every one of the 111 slice lines (the file has 128 lines: 111 slice lines plus its title, section headings and blank lines) is dispositioned once below: section A 30 in 2.1; section B 30 in
 2.3; sections C and D 0 lines (2.2); section E 32 in 2.4; section F 2 in 2.5; section G 15 in 2.6; section H 2 in
 2.6 (c))
 
@@ -1239,7 +1239,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
   needs an interleaving or a prior failure; whether any occurred is UNKNOWN / NOT ESTABLISHED (P5-S117 (i)); no
   admissible new evidence exists.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item). FACT for the static routes. The
-  static weaknesses are recorded separately as ISSUE: GT-06, GT-23, GT-24.
+  static weaknesses are recorded separately as ISSUE: GT-06, GT-23, GT-24. KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
 - Severity or impact: none given here (see the separate records).
 - Owner: A11 (the flows); A03 (the DDL).
 - Cross-reference: L1-016; OIR A03-03; GT-06; GT-23; GT-24; GT-11.
@@ -1266,7 +1266,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
   was ever run and which database its store opened is UNKNOWN / NOT ESTABLISHED (P5-S117 (m)); no admissible new
   evidence exists.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item); the A11 call sites are mapped
-  only. FACT (map); HISTORICAL (the script's framing).
+  only. FACT (map); HISTORICAL (the script's framing). KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
 - Severity or impact: none given.
 - Owner: A19 (the script); A03 (the store); A11 (the placer's side only).
 - Cross-reference: L1-032; STUDY 7.11; GT-11 (the CANCELLED status only this script writes).
@@ -1286,7 +1286,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
 - Evidence and reasoning: lead: P5-S065, P5-S066, P5-S079; L1-039. The list order and the trigger-to-order
   correspondence are server behaviour: UNKNOWN / NOT ESTABLISHED (P5-S117 (f)); no admissible new evidence exists.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The static weaknesses of the price choice are the
-  separate ISSUE GT-14.
+  separate ISSUE GT-14. KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
 - Severity or impact: none given here.
 - Owner: A04 (part RD); A11 (the reading).
 - Cross-reference: L1-039; GT-14; GT-23.
@@ -1308,7 +1308,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
 - Evidence and reasoning: lead: P5-S048, P5-S049, P5-S053, P5-S058, P5-S072; L1-041. Whether such rows occur is server
   behaviour: UNKNOWN / NOT ESTABLISHED (P5-S117 (g)); no admissible new evidence exists.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The account-level `held` and its consequences are the
-  separate ISSUE GT-10.
+  separate ISSUE GT-10. KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
 - Severity or impact: none given here.
 - Owner: A04 (part RD); A11 (the monitor's use).
 - Cross-reference: L1-041; GT-10; GT-18.
@@ -1331,7 +1331,7 @@ STATUS: DONE (records GT-01 to GT-32: 26 ISSUE, 6 UNKNOWN / NOT ESTABLISHED)
 - Evidence and reasoning: lead: P5-S065, P5-S066, P5-S067, P5-S068; L1-055. Whether each stored charge rests on a fill
   price, the LTP or the entry price is UNKNOWN / NOT ESTABLISHED (P5-S117 (k)); no admissible new evidence exists.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The unlabelled price choice is the separate ISSUE GT-14;
-  the "CNC" product and the costs call are MATCH (GT-42).
+  the "CNC" product and the costs call are MATCH (GT-42). KNOWN DEFECT: not considered (no defect demonstrated; the runtime fact stays UNKNOWN).
 - Severity or impact: none given here.
 - Owner: A04 (the estimate); A11 (the exit-price resolution and its label); A09, A13 (use in capital and the daily-loss
   limit, pointer).

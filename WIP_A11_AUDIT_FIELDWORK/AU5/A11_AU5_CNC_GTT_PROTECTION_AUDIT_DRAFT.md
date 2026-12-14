@@ -1162,6 +1162,90 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: no.
 
+##### GT-25 — An exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the reconciler and no alert; two payload shapes raise outside any try (ISSUE, with MATCH parts)
+- Area and flow: STUDY 7.4 and 7.10 (H32); `reconcile`'s steps, the adoption prepass, and their callers in ORC.
+- Issue category (and categories examined): failure handling; weakness. Examined also: intended against actual,
+  consistency across components (A04 CS-12's payload).
+- Intended behaviour and source: ORC: "startup must never crash" and "never kill the poll thread" (AU5-IS-046); the
+  prepass "Never raises — a prepass failure must not stop the reconcile's own safety checks from running"
+  (AU5-IS-047); Y4 "it never crashes" for a gather failure (AU5-IS-027). No source states per-row isolation inside a
+  pass.
+- Actual code path: CGM `reconcile` L108-156 (no try around L128, the M2 loop, the row loop L144-147 or the sweep
+  L150); unguarded store calls in the ladder and actions (CGM L511, L552, L555, L558-559, L605, L646 inside the except,
+  L661, L339); `_reconstruct_from_broker_gtt` L261-266 (before its try L267-275); `_forensic_log_gtt` L738; callers ORC
+  L435-439 (start-up), L684-689 (poll), L704-707 (prepass).
+- Actual behaviour and effective value: FACT: an exception from any step propagates out of `reconcile`; the reconciler
+  logs it at ERROR and goes on (MATCH part: no crash, as intended); the rows after the failing one and the sweep are
+  not handled in that pass, and no alert is sent. FACT (lead: P5-M03): a broker GTT whose `condition` is truthy but not
+  a dict, or whose `trigger_values` or `orders` has no length, raises at CGM L262 or L265, outside the try at L267-275,
+  and ends the adoption prepass (ORC L704-707, logged); the same `condition` shape read at CGM L738 in the sweep ends the
+  monitor pass.
+- Evidence and reasoning: lead: P5-S045, P5-S110, P5-M03; L1-046. INTERPRETATION: a persistent exception, for example
+  one odd GTT payload listed at the broker (a GTT without a row, which the sweep forensic-logs on every pass), repeats
+  on every pass and silently stops the work after it; a transient store error stops one pass. The intent texts are met
+  in their own terms (nothing crashes), while monitoring of later rows is lost without an operator alert.
+- Result and classification: ISSUE, with MATCH parts (no crash; the prepass wrapper catches). FACT; INTERPRETATION.
+  KNOWN DEFECT considered: (b) fails (the loss needs an exception, not certain). Not given.
+- Severity or impact: not minor: it affects the detection of unprotected positions for the rows not reached. No other
+  severity word.
+- Owner: A11 (the pass's structure); A12 (the callers' handling, unchanged); A04 (the payload, CS-12 unchanged).
+- Cross-reference: AP-28; L1-046 (A11 side); GT-12; GT-16; GT-43.
+- Depends on: none.
+- Rama: no.
+
+##### GT-26 — The placer's hot cache keeps the entry of a trade closed by any route other than the monitor's GTT exit (UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 7.8; the cache `_trade_gtts` and `forget`.
+- Issue category (and categories examined): flow and state; weakness (examined, none demonstrated). Examined also:
+  intended against actual.
+- Intended behaviour and source: `forget`: "drop the hot-cache entry for a trade so the NEXT place_for_fill PLACES a
+  fresh GTT instead of MODIFYing the old gtt_id. Used by the reconcile when a GTT vanished at the broker and must be
+  recreated." (CG L92-94); the cache is "a hot cache rebuilt from it on boot" (AU5-IS-004). No source states that the
+  cache is cleaned when a trade closes by another route.
+- Actual code path: CG `forget` L91-96; callers CGM L606 (after a GTT close) and L632 (recreate) only (git grep);
+  the dup branch CGM L552-556 cleans the row without `forget`; OP's emergency exit and A12's closes do not call it.
+- Actual behaviour and effective value: FACT: an entry stays for a trade closed by the dup branch, the emergency exit
+  after a failed modify, or any A12 close, until the process restarts.
+- Evidence and reasoning: lead: P5-S030. INTERPRETATION: a stale entry is read only by a later place_for_fill for the
+  same trade_id; the exit retry re-reads the trade and returns for a closed one (OP L3522-3530), and `_recreate` calls
+  `forget` first; a late fill event for a closed trade is A10's (not traced here). No defect is demonstrated, and no
+  intent for cleaning the cache on other closes is established.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (intent not established; no defect demonstrated by the code).
+  FACT; INTERPRETATION. KNOWN DEFECT: not considered (no defect shown).
+- Severity or impact: none established.
+- Owner: A11.
+- Cross-reference: AP-29; GT-05; GT-23; GT-32.
+- Depends on: none.
+- Rama: no.
+
+##### GT-27 — L1-016 (A03 H-05): whether more than one ACTIVE gtt_state row can exist for an open trade (UNKNOWN / NOT ESTABLISHED, kept)
+- Area and flow: STUDY 7.7, 7.8 and 7.12; every A11 path that inserts a gtt_state row, and the status writers.
+- Issue category (and categories examined): flow and state; consistency across components (the DDL's rule). Examined
+  also: weakness.
+- Intended behaviour and source: "at most ONE ACTIVE row per open trade at any time (not one row ever)" (AU5-IS-044);
+  "M2: at most one ACTIVE per open trade." (SS L2371-2372, AU5-IS-067); Rama's recorded answer on the legacy rule: OPEN
+  (OIR A03-03, 10-Nov-2026), "the question whether the fresh-placement path can create a second ACTIVE row stays with
+  A11" (OIR L777).
+- Actual code path: core/schema.sql L1220 (`gtt_id INTEGER PRIMARY KEY`), L1240-1244 (non-unique indexes on trade_id
+  and status); inserts CG L210-221, CGM L234-240; status writers CGM L555, L605 (CLEANED), L631 (old status: EXPIRED
+  from L533 and L687, TRIGGERED from L621); CANCELLED only in A19's script L345; REJECTED never.
+- Actual behaviour and effective value: FACT: nothing in the DDL prevents a second ACTIVE row for a trade. FACT
+  (answering OIR A03-03's A11 question statically): the fresh-placement path inserts a new ACTIVE row whenever the
+  placer's cache has no entry for the trade (CG L123-124, L136-138, L216-221), whether or not the trade already has an
+  ACTIVE row; adoption refuses a trade that has one (CGM L224-231), and `_recreate` retires the old row first (CGM
+  L631). Routes to a second ACTIVE row: (1) two concurrent placements that both miss the cache (GT-06); (2) a placement
+  for a trade whose ACTIVE row is not cached, after a failed boot hydration (CG L173-177, logged at ERROR) or after
+  adoption (GT-23); (3) adoption against a concurrent placement (GT-06). M2 detects the state afterwards (GT-24).
+- Evidence and reasoning: lead: L1-016's P5 answer; P5-S031, P5-S078, P5-S081, P5-S090, P5-S095, P5-S097. Each route
+  needs an interleaving or a prior failure; whether any occurred is UNKNOWN / NOT ESTABLISHED (P5-S117 (i)); no
+  admissible new evidence exists.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item). FACT for the static routes. The
+  static weaknesses are recorded separately as ISSUE: GT-06, GT-23, GT-24.
+- Severity or impact: none given here (see the separate records).
+- Owner: A11 (the flows); A03 (the DDL).
+- Cross-reference: L1-016; OIR A03-03; GT-06; GT-23; GT-24; GT-11.
+- Depends on: none.
+- Rama: Rama answered OPEN on the legacy rule (OIR A03-03); nothing further is raised.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

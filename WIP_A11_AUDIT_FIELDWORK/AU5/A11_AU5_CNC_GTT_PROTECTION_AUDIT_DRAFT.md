@@ -526,7 +526,7 @@ STATUS: IN PROGRESS, continues at GT-01 onward
   trade at any time" (AU5-IS-044); the sweep deletes "a LEAKED system GTT (still ACTIVE at the broker but its
   gtt_state row is non-ACTIVE / the trade is closed)" and never "a still-ACTIVE system GTT (the per-row ladder owns
   it)" (AU5-IS-030). No source states a locking design across the paths.
-- Actual code path: CG `_lock` L85, held only at L95-96, L123-124, L140-141, L179-185; CGM `_lock` L105, held only at
+- Actual code path: CG `_lock` L85, held only at L88-89, L95-96, L123-124, L140-141, L179-185; CGM `_lock` L105, held only at
   L669-673, L678-680; ORC `_lock` L640-656 (reconcile_once only), poll loop L660-667, `_maybe_run_cnc_monitor`
   L669-689, start L435-451; main.py L3880, L3961; CGM reconcile L122-150, sweep L323-357; CGM adoption L183-245.
 - Actual behaviour and effective value: FACT: the placer's lock covers single reads and writes of the cache, not the

@@ -401,7 +401,63 @@ Common basis for every slippage-recorder record below: no key switches the recor
 - Depends on: none.
 - Rama: not needed for the classification.
 
-STATUS: IN PROGRESS (records SH-01 to SH-24 written; continues at SH-25)
+##### SH-25 — `market_execution_context` is written on every Live fill and read by no code (ISSUE with MATCH part)
+- Area and flow: STUDY 8.2, 8.5 and 8.10; `_record_context`; the table's readers.
+- Issue category (and categories examined): intended against actual (a write whose planned reader does not exist); weakness (a broker read per fill for an unread table). Examined also: the doc's join keys, the table's NOT NULL column. Not applicable: signs.
+- Intended behaviour and source: AU6-IS-018 (core/schema.sql L1043-1044 "all analytics ... are computed ON-DEMAND in reports"); AU6-IS-043 (docs/slippage_intelligence.md L14 the table "Written on `OrderFilled` event (async)"; L46-50 the query "Spread vs entry slippage (where bid/ask was captured)" that joins `market_execution_context m ON t.trade_id = m.trade_id AND m.leg = 'ENTRY'`; L58-59 "Phase 1 (done): raw tables + recorder ... Phase 2 (pending): reports computing the above on-demand").
+- Actual code path: orders/slippage_recorder.py L150, L175-182 (one row per `OrderFilled`, after one quote read, L157-159); search: `git grep -n "market_execution_context"` over non-test `.py`, `.sql`, `.js`, `.html` and `.sh` files finds only the DDL (core/schema.sql L1121-1142), the store's insert (core/state_store.py L2579-2580), the recorder (L6, L116, L175), a migration comment (core/migrations.py L53) and a main.py comment (L3091): no reader.
+- Actual behaviour and effective value: the table is written as the design states (the MATCH part: AU6-IS-043 L14) and read by nothing, because the Phase 2 reports it was written for do not exist; each row costs a broker quote read (SH-17). The doc's join would also miss rows whose enrichment failed (`trade_id` and `leg` NULL, SH-16, SH-20; INTERPRETATION).
+- Evidence and reasoning: lead: P6-S025, P6-S027, P6-S087, P6-S131 (re-proved by the search above).
+- Result and classification: ISSUE with MATCH part (the write matches its design; the stated on-demand use has no code, so the table is write-only). FACT. KNOWN DEFECT not considered: (a) fails (no reader mechanism).
+- Severity or impact: not latent. "Minor" not given: each write depends on a broker read that can affect the order category on a 429 (SH-17).
+- Owner: A11 (the write); A03 (the table, A03 H-17); A15 (the reports, pointer).
+- Cross-reference: P6 AP-26; L1-018 (A03 H-17, A11 side); SH-17, SH-19.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-26 — `publish` submits to the recorder's executors with no try, so a `RuntimeError` from `submit` would come before the synchronous handlers (ISSUE)
+- Area and flow: STUDY 8.4 and 8.9 (H32); `EventBus.publish` for `OrderFilled` and `PositionClosed`.
+- Issue category (and categories examined): failure handling (an exception path ahead of the synchronous handlers); intended against actual (decoupling). Examined also: the order of async submit and sync calls, the publishers' catches. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-030 (core/events.py L257-259 "Async handlers are fire-and-forget from the publisher's perspective; exceptions are logged but do NOT raise EventDispatchError to the publisher."; L309-310 "submitted to their dedicated executor; publish() returns immediately without waiting."); AU6-IS-017 (orders/slippage_recorder.py L11 "this NEVER blocks or affects trade execution"; L111-112 "exceptions are logged but NEVER re-raised into the publisher (the order path)."); AU6-IS-018 (core/schema.sql L1046 "it can NEVER block or fail trade execution"); AU6-IS-031 (main.py L3092).
+- Actual code path: core/events.py L317-319 (`for handler, executor in ...: executor.submit(_run_async_handler, handler, event)`, no try) before L321-336 (the synchronous loop); orders/slippage_recorder.py L113-114 (the only async subscriptions; lead: P6-S117 as checked); the publishers' catches: broker/order_monitor.py L625-630 (`_poll_cycle`), orders/order_placer.py L2481-2486 (lead: P6-S073, P6-S075).
+- Actual behaviour and effective value: `ThreadPoolExecutor.submit` raises `RuntimeError` after its executor is shut down, once the interpreter's exit sequence has begun, or when no worker exists yet and the worker thread cannot be started (Python semantics, INTERPRETATION; lead: P6-S122 as corrected); then `publish(OrderFilled)` or `publish(PositionClosed)` raises before OP's or the tracker's synchronous handler runs, and the publisher's catch receives a `RuntimeError`, not an `EventDispatchError`. So the recorder's subscription can stop OP's fill handling for that event in those windows. Whether a fill can be published in such a window depends on how the Live process stops (A01) and is UNKNOWN / NOT ESTABLISHED (P6-S137 (e)).
+- Evidence and reasoning: lead: P6-S015, P6-S122 (re-proved at core/events.py L317-336).
+- Result and classification: ISSUE (the async path can raise into the publisher ahead of the order path, against the "never ... into the publisher" and "never block or fail trade execution" statements). FACT (code order); INTERPRETATION (when `submit` raises). KNOWN DEFECT considered: (a) holds (async dispatch is the isolation mechanism); (b) holds for the case (with no try, a raise from `submit` always leaves `publish` before the synchronous loop); (c) not established (whether a publish happens during interpreter exit or after a thread-start failure under the documented set-up is not established: how the process stops is A01's and UNKNOWN); (d) not examined once (c) is not established. Not a KNOWN DEFECT.
+- Severity or impact: no severity word (the case needs a process-stop or resource condition, not a configuration value). Impact if it occurs: OP's synchronous fill handling (and the tracker's) does not run for that event.
+- Owner: A01 (the bus, `core/events.py`, and the process stop); A11 (the recorder's asynchronous subscriptions).
+- Cross-reference: P6 AP-27; SH-27; SH-29 (item (e)).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-27 — Nothing calls `EventBus.shutdown`, whose docstring says "Call at process exit"; events queued in the recorder's executors may be lost at a stop (ISSUE)
+- Area and flow: STUDY 8.4 and 8.7 (H31); the bus's executors at process stop.
+- Issue category (and categories examined): intended against actual (an uncalled shutdown); failure handling at shutdown (lost records). Examined also: the queue bound, Python's exit hook. Not applicable: signs.
+- Intended behaviour and source: AU6-IS-030 (core/events.py L348 "Shut down all async executor threads. Call at process exit.").
+- Actual code path: core/events.py L347-351 (`shutdown`); search: `git grep -n "\.shutdown("` in non-test `.py` files, filtered for a bus receiver: no match (lead: P6-S103 as checked); core/events.py L262-266 and L291-296 (no durable queue; unbounded executor queues).
+- Actual behaviour and effective value: the shutdown the docstring asks for is never made. At a normal interpreter exit Python's own executor exit hook drains and joins the workers (INTERPRETATION, CPython semantics), so queued recorder events are then written; at an abnormal stop they are lost whether or not `shutdown` is called, and nothing re-publishes a `PositionClosed` for a trade already closed, so a lost roll-up is never written (lead: P6-S103). How the Live process stops is A01's: UNKNOWN / NOT ESTABLISHED (P6-S137 (e)).
+- Evidence and reasoning: lead: P6-S098, P6-S103 (re-proved by the search and the lines above).
+- Result and classification: ISSUE (the stated call at process exit does not exist; the loss of queued records at a stop is possible and leaves no trace). FACT (search); INTERPRETATION (exit-hook behaviour). KNOWN DEFECT not considered: (a) fails (no shutdown call exists).
+- Severity or impact: no severity word (the effect depends on how the process stops, UNKNOWN). "Minor" not given: record integrity at restart.
+- Owner: A01 (the process stop and the bus's lifecycle); A11 (the recorder's queued events).
+- Cross-reference: P6 AP-28; SH-26; SH-29 (items (e), (k)).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-28 — Two of the store's innings readers have no non-test caller, and the summary reader's docstring describes a caller that does not exist (ISSUE, minor, with MATCH part)
+- Area and flow: STUDY 8.6 and 8.7; core/state_store.py innings readers; the tracker's design list SH10.
+- Issue category (and categories examined): intended against actual (planned readers without a caller); consistency (docstring against code). Examined also: the one reader that has a caller, whether the tracker reads innings back. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-027 (spec L212-217, SH10: `get_innings_for_trade` and `get_innings_for_date`; L219-221 "Module 40 may add a get_inning_summary_by_trade_and_date helper ... that's Module 40's concern."); orders/shadow_tracker.py L30-31 ("SH10 -- 4 state_store helpers: insert_inning, update_inning_close, get_innings_for_trade, get_innings_for_date."); AU6-IS-033 (core/state_store.py L2912-2913 "The caller pivots this flat list into per-trade rows (the multi-inning report view — deferred to W13; formerly reports/daily_review.py, retired)."). Rama's history answer (kept or left over) is OPEN (Open Issues Register A03-37).
+- Actual code path: core/state_store.py L2872-2887 (`get_innings_for_trade`), L2889-2904 (`get_innings_for_date`), L2906-2942 (`get_inning_summary_by_date`); search (lead: P6-S136 as checked): the one non-test call is reports/daily_report.py L127 (`get_innings_for_date`); SR and ST call none of the three (ST's innings calls are L388, L517, L562 only).
+- Actual behaviour and effective value: `get_innings_for_date` has its report caller (the MATCH part with SH10); `get_innings_for_trade` and `get_inning_summary_by_date` are called only by tests; the summary's docstring describes a caller that "pivots this flat list", which no code is, while its own text says the view was deferred and its former caller retired.
+- Evidence and reasoning: lead: P6-S136 (re-proved at the store lines above; the search as the STUDY's check gives it, its four exclusions applied).
+- Result and classification: ISSUE with MATCH part (a docstring describing a non-existent wiring; a planned reader with no caller). FACT. KNOWN DEFECT not considered: (a) fails (no mechanism; unused readers).
+- Severity or impact: minor, basis: the two readers are not called, so no order, exit, close, stored status, capital figure, alert, detection, recovery step or audit-trail field depends on them; the tracker's lack of read-back at restart is recorded separately (SH-08).
+- Owner: A03 (the store methods, A03 Q-22); A11 (innings).
+- Cross-reference: P6 AP-30; R-04 (A03 Q-22, A11 side); SH-08.
+- Depends on: none.
+- Rama: not needed (his history answer is OPEN).
+
+STATUS: IN PROGRESS (records SH-01 to SH-28 written; continues at SH-29)
 
 ## 4. MATCH records
 

@@ -122,7 +122,67 @@ of config/expected_managers.yaml L321-324) are HISTORICAL accounts.
   TGT offset); production values UNKNOWN / NOT ESTABLISHED (P5-S117 (a)).
 
 ## 2 Disposition of every allocated item
-STATUS: IN PROGRESS
+STATUS: DONE (every one of the 128 slice lines is dispositioned once below: section A 30 in 2.1; section B 30 in
+2.3; sections C and D 0 lines (2.2); section E 32 in 2.4; section F 2 in 2.5; section G 15 in 2.6; section H 2 in
+2.6 (c))
+
+### 2.1 Points for the AUDIT (slice section A; 30 lines A-138 to A-167 = P5 AP-01 to AP-30, as indexed in P5-S118)
+| Item | Subject in brief | Disposition (with words) | Record(s) |
+|---|---|---|---|
+| A-138 AP-01 | placer stores `delivery_enabled`, never reads it | CONFIRMED (CG L76; no read in CG). Result: the absence of a gate in the placer is what the later P2 sources intend (MATCH with a recorded conflict); CG L9-12 is the "Phase 1 scope" text, not a gate text (as P5 CHECK A corrected); CG L71-73 and L111-112 are stale texts, named | GT-33 |
+| A-139 AP-02 | TGT limit offset = `capital.sl_limit_offset_pct` | CONFIRMED (main.py L3030). Result MATCH: three intent sources say the TGT leg reuses the small intraday offset | GT-34 |
+| A-140 AP-03 | no positivity / limit-vs-trigger check after calc_gtt_limit_price; ValueError vs "Raises BrokerError" | CONFIRMED (CG L115-121; PM L245-252). EXTENDED: the helper's ValueError leaves place_for_fill before any broker call and is handled by the callers as a non-LTP error (GT-02) | GT-01 |
+| A-141 AP-04 | straddle requires sl < LTP < tgt whatever the side; no GTT for a short | CONFIRMED (CG L253). Result MATCH: every intent source found describes a long-only delivery route | GT-35 |
+| A-142 AP-05 | placer refusals and helper ValueError not LTP-classified; emergency exit and hard kill | CONFIRMED (OP L3330-3359; CG L246-262). EXTENDED: any exception other than BrokerError or OrderRejectedError (for example one raised before the adapter's try, ZA L739; A04's) takes the same route. MATCH part: the straddle refusal reaching the emergency exit is what its own message intends | GT-02 |
+| A-143 AP-06 | CO_PLUS_TGT exit path has no `is_gtt` test | CONFIRMED (OP L3190-3326). NARROWED as to reachability: no trade entered by this process reaches `_place_co_tgt_exit` (OP L572, L961; main.py L3061; lead: P7-S004); Depends on P7-S129 | GT-03 |
+| A-144 AP-07 | returned id unchecked; non-numeric id; persist failure logged only; `exits_verified = 1` regardless | CONFIRMED (CG L131-149, L222-227; ZA L750; OP L2546-2552). EXTENDED: a failed leg UPDATE after a modify leaves the row's old quantity, which the next pass can read as a quantity mismatch and answer by deleting the broker GTT, against CG L196-197 "the reconcile adopts/heals it" | GT-04 |
+| A-145 AP-08 | leg update matches gtt_id only vs "the existing ACTIVE row" | CONFIRMED (CG L194-215; SS L2345-2368) | GT-05 |
+| A-146 AP-09 | placer lock covers the cache only; no shared lock across the four paths | CONFIRMED (CG L123-124, L140-141; CGM L190, L224-245; ORC L640) | GT-06 |
+| A-147 AP-10 | `_finalize_cnc_gtt` drops a verification-write failure with no log; "lands in Phase 2" | CONFIRMED (OP L2532-2552) | GT-07 |
+| A-148 AP-11 | TGT-only retry route has no DELIVERY gate vs FEE's "SINGLE centralized gate" | CONFIRMED (FEE L146-150, L213-236). EXTENDED: the route is stopped for a GTT-protected trade by Guard 1 (OP L2687-2695) unless an SL order row exists for it; with such a row the exit retry's diversion (OP L3532-3542) reaches it; Depends on P7-S130 | GT-08 |
+| A-149 AP-12 | empty broker answers used as data vs the Y4 no-data rule | CONFIRMED (CGM L437-440). EXTENDED: the ladder then deletes a live GTT (rung 4) or finalises the trade and leaves its live GTT to the next pass's sweep (CGM L519-528, L347-357) | GT-09 |
+| A-150 AP-13 | `held` is the account's quantity, not the trade's | CONFIRMED (CGM L453-482). EXTENDED: after a full GTT exit, shares of the symbol outside the trade make `held` > 0 and the ladder re-protects them (CGM L504-507) | GT-10 |
+| A-151 AP-14 | any broker status other than "active"/"triggered" treated as missing | CONFIRMED (CGM L498-541, L631) | GT-11 |
+| A-152 AP-15 | ladder compares no triggers, leg prices, leg quantities or trade status | CONFIRMED (CGM L486-541) | GT-12 |
+| A-153 AP-16 | external close finalised as "GTT_EXIT" after an unchecked delete | CONFIRMED (CGM L519-526, L714-718). EXTENDED: the operator alert is a WARNING "closed via GTT ... Capital released." (CGM L610-612), and a failed delete is retried only by the next pass's sweep | GT-13 |
+| A-154 AP-17 | exit price: last same-symbol same-side fill, else LTP, else entry; no label; errors swallowed; exit time = pass time | CONFIRMED (CGM L692-712; SS L2459-2465). EXTENDED: the trades match has no product or order-id filter (CGM L697-700) | GT-14 |
+| A-155 AP-18 | P&L and release use `trades.qty_filled`; a re-protect books nothing for the filled part | CONFIRMED (CGM L561, L615-621) | GT-15 |
+| A-156 AP-19 | close commits the CLOSED gate first, then release, financials, publication, CLEANED separately; unconditional alert; 0.0 entry | CONFIRMED (CGM L552-612) | GT-16 |
+| A-157 AP-20 | GTT route writes neither closure axis | CONFIRMED (SS L2430-2434, L2459-2465; SS L1772-1792 has one non-script caller, ORC L1340) | GT-17 |
+| A-158 AP-21 | `_recreate` retires the old row first; latch on the retired row; trade leaves monitor and reconciler exclusion | CONFIRMED (CGM L623-650; ORC L866-870). EXTENDED: on the F6 route the re-placement reuses the fired triggers (CGM L633-635), so the straddle test refuses it whenever the LTP is still beyond the fired trigger (CG L253-257) | GT-18 |
+| A-159 AP-22 | pre-open drain re-places with the queued quantity; no re-read of GTT list or holding | CONFIRMED (CGM L675-689). MATCH part: the row is re-fetched as the docstring says | GT-19 |
+| A-160 AP-23 | no code clears `needs_review` while texts describe a clear | CONFIRMED (SS L2404-2412; CGM L493-496; callers CGM L646, L661 only) | GT-20 |
+| A-161 AP-24 | quantity mismatch deletes the GTT, latches, leaves the row ACTIVE | CONFIRMED as fact. NARROWED as to result: delete, latch, no recreate, no soft kill and the row kept ACTIVE are what the sources describe (MATCH parts); the ISSUE part is the alert text, which says the GTT was cancelled whether or not one was present or deleted | GT-21 |
+| A-162 AP-25 | no gtt_state UPDATE carries a from-state predicate | CONFIRMED (SS L2345-2421) | GT-22 |
+| A-163 AP-26 | adoption binds by symbol only; no cache entry; `last_verified_at` without holding comparison | CONFIRMED (CGM L159-253; SS L2338-2342). NARROWED: binding by symbol with the 0 / >1 / already-ACTIVE refusals is the documented design (MATCH part). EXTENDED: with no cache entry, a later place_for_fill for the adopted trade places a second GTT and inserts a second ACTIVE row; Depends on P7-S130 | GT-23 |
+| A-164 AP-27 | M2 soft kill and cap alerts repeat every pass, no latch | CONFIRMED (CGM L134-142, L329-334, L720-728) | GT-24 |
+| A-165 AP-28 | an exception in a pass abandons later rows and the sweep; ERROR log only | CONFIRMED (CGM L108-156; ORC L435-439, L684-689). EXTENDED (lead: P5-M03): an unexpected payload shape raises outside the try at CGM L261-266 and at CGM L738 | GT-25 |
+| A-166 AP-29 | hot cache keeps an entry for a trade closed by another route | CONFIRMED (CG L91-96; `forget` only at CGM L606, L632). Result UNKNOWN / NOT ESTABLISHED: no defect demonstrated | GT-26 |
+| A-167 AP-30 | intent texts that differ from the code | CONFIRMED; each text dispositioned with its subject: CG L71-73 and L111-112 (GT-33), CG L109-110 (GT-01), CG L194-197 (GT-05), OP L2536-2537 (GT-07), CGM L286-287 (GT-23), FEE L146-150 (GT-08), SS L2405-2406 and CGM L493-494 (GT-20) | GT-33, GT-01, GT-05, GT-07, GT-23, GT-08, GT-20 |
+
+### 2.2 UNKNOWN items allocated to AU5, and the part-level H34 list
+- Consolidated UNKNOWN items (slice section D): none allocated (0 lines). Open Issues Register entries (slice section
+  C): none allocated (0 lines).
+- The inherited items that are themselves UNKNOWN (L1-016, L1-032, L1-039, L1-041, L1-055) stay UNKNOWN / NOT
+  ESTABLISHED (no new admissible evidence exists): records GT-27, GT-28, GT-29, GT-30, GT-31, each with any separate
+  static ISSUE named.
+- Part-level H34 list, P5-S117 (a) to (m), item by item (each result kept UNKNOWN / NOT ESTABLISHED):
+
+| Item | Static side checked (FACT at 970aabf) | Result | Separate static record(s) |
+|---|---|---|---|
+| (a) production values of the keys and gates; whether a DELIVERY trade reached the GTT route | committed SYS L142 `force_intraday_only: false`, L149 `trade_type: BOTH`, L155 `delivery_enabled: true`, L204-205 offsets; three DELIVERY strategy files with `enabled: true` (FACT about the files) | UNKNOWN / NOT ESTABLISHED (production values) | GT-33, GT-48, GT-36 |
+| (b) empty or None broker answers while GTTs or positions existed | ZA turns a None answer into `[]` (ZA L945 `list(res or [])`; holdings L993; A04 RD-05); CGM adds `or []` (CGM L438-440) and uses the result as data | UNKNOWN / NOT ESTABLISHED (server behaviour) | GT-09 (ISSUE) |
+| (c) broker answer to a 0.0 leg or non-positive quantity; a dict without "trigger_id" | CG sends unchecked legs (CG L115-138); ZA L750 makes "None" of a missing trigger_id | UNKNOWN / NOT ESTABLISHED | GT-01, GT-04 (ISSUE) |
+| (d) rejection texts and codes for place_gtt and modify_gtt | OP L3344-3357 classifies only code 16418 and two texts | UNKNOWN / NOT ESTABLISHED | GT-02 (ISSUE) |
+| (e) a place_gtt raise after the broker accepted the GTT | ZA L739 (limiter before the try), L741-748 (translation); CG has no retry (CG L131-138); such a GTT is met by adoption or left alone by the sweep | UNKNOWN / NOT ESTABLISHED | GT-04, GT-23, GT-43, GT-38 |
+| (f) order of the trades list; trigger_values-to-orders correspondence | CGM L696 walks `reversed(get_trades())`; CGM L267-269 pairs triggers and orders by index, then sorts by trigger | UNKNOWN / NOT ESTABLISHED (L1-039 stays UNKNOWN) | GT-14, GT-29, GT-23 |
+| (g) same shares in holdings and positions; negative holdings totals | CGM L453-458 sums every holdings row as given; L459-482 clamps positions at 0 | UNKNOWN / NOT ESTABLISHED (L1-041 stays UNKNOWN) | GT-10, GT-30 |
+| (h) broker GTT statuses other than "active" and "triggered" | CGM L498-501 tests only those two strings | UNKNOWN / NOT ESTABLISHED | GT-11 (ISSUE) |
+| (i) whether the interleavings occurred (two ACTIVE rows, overwritten status, stale leg update) | no shared lock (GT-06); no from-state predicate (GT-22); three static routes to a second ACTIVE row (GT-27) | UNKNOWN / NOT ESTABLISHED (L1-016 stays UNKNOWN) | GT-06, GT-22, GT-27 |
+| (j) a stop inside a finalisation or recreate; CLOSED "GTT_EXIT" trades lacking financials or release | separate commits CGM L552, L582-593, L605; recreate L631-636 | UNKNOWN / NOT ESTABLISHED | GT-16, GT-18 |
+| (k) which exit-price source each GTT close used | none stored or logged (CGM L564, L607-609) | UNKNOWN / NOT ESTABLISHED (L1-055 stays UNKNOWN) | GT-14, GT-31 |
+| (l) how long broker calls and store writes held the threads | blocking calls named in GT-50 | UNKNOWN / NOT ESTABLISHED | GT-50 |
+| (m) whether scripts/t2_cnc_gtt_realtest.py was run and which database its store opened | script L583-592 builds the placer on `_open_throwaway_store` (A19's) | UNKNOWN / NOT ESTABLISHED (L1-032 stays UNKNOWN; OIR T2 entry is A19's) | GT-28 |
 
 ## 3 ISSUE and UNKNOWN records
 STATUS: IN PROGRESS

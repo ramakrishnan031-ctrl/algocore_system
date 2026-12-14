@@ -1518,6 +1518,29 @@ SB-31, SB-32, SB-33); three added sides (L1-025 disposition in AU5; L1-091 dispo
 AU2; 2.3).
 
 ## 7. Could not establish
+STATUS: DONE (14-Dec-2026 13:34 IST)
+
+What static evidence at 970aabf cannot decide, and why. None of these is answered by assumption in the records.
+
+1. The broker's treatment of the smart-target trail: whether a "regular" trigger change to the cover order's entry
+   id moves the cover order's stop, whether that stop has its own id, the refusal texts, a trigger beyond the last
+   price, and the order of two close modifies (SB-31; A11-U-12; P3-S112, P3-S116). Why: the code shows only the
+   request (ZA L1131-L1137); the answer is the broker's, and no broker evidence is among the inputs (A04's side).
+2. The run-time behaviour of BEM and SBM, including the broker's answers to BEM's non-positive limit and SBM's
+   marketable LIMIT (SB-32; A11-U-13; P3-S117). Why: neither class is constructed on the committed wiring, so nothing
+   ran that could be observed; the records state what the code would do.
+3. Production state: whether `smart_tgt_state` rows exist in production for `start()` to recover, and every
+   production configuration value (SB-33; P3-S115). Why: no production database or configuration is an input, and
+   D-07 forbids opening local configuration files; the committed values are FACT about the files only.
+4. Data shapes: NaN or infinite ticks in the instrument cache, a 0.0 quote for a held symbol, and more than one CO
+   ENTRY row or accepted SL row for a trade (SB-33; P3-S118; R-07 kept UNKNOWN / NOT ESTABLISHED). Why: these depend
+   on feed data, broker responses and the entry side's row creation (A05, A04, A10), not on the A11 code.
+5. The interleavings of SB-08 (two modifies of one trade) and the windows of SB-13 (an exit fill during shutdown or
+   start-up): the code allows them; how often, or whether, they occur is not decidable statically.
+6. Whether any path of the three classes ran in production at any time: not stated anywhere in this draft, in either
+   direction (the legacy documents' runtime remarks are HISTORICAL accounts only).
+
+## 8. Draft questions about intent for Rama (NOT asked)
 STATUS: IN PROGRESS
 
 ## 8. Draft questions about intent for Rama (NOT asked)

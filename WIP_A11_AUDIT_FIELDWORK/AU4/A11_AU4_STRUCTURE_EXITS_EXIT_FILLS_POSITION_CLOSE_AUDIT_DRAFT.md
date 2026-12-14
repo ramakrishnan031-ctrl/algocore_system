@@ -637,6 +637,86 @@ path that runs only with a switch setting other than the committed one.
   monitor loop with no redelivery); whether the loss of redelivery is examined at A04, A10 or A11 is not decided here.
 - Rama: no intent question; the placement of the redelivery question is P7-S132 (OPEN FOR RAMA), not answered here.
 
+##### XF-19 — The exit-leg branches of the partially-terminated and status handlers remove the entry and log only (ISSUE, with MATCH parts)
+- Area and flow: STUDY 6.4 and 6.7 (B7); FH-03, the exit-leg branches of A10's handlers (A11 audits these branches
+  only).
+- Issue category (and categories examined): failure handling; flow and state (categories examined: intended against
+  actual, flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: "Only handle entry legs; exit legs are logged and skipped" (OP L1817) and "Exit-leg
+  terminal statuses (SL/TGT/EOD) are logged and skipped: those legs have different capital accounting (release_used, not
+  commit/release reservation) and are outside scope of FIX-017 / FIX-028" (AU4-IS-045, OP L1931-1933). No source states
+  what should follow for the trade when an exit leg ends without a full fill.
+- Actual code path: OP._on_order_partially_terminated L1809-1829 (pop L1810-1811; exit leg: WARNING
+  "order_placer.partial_terminated_exit_leg_skipped" with trade, leg, reason and qty, L1818-1829); OP._on_order_status_changed
+  L1938-1959 (statuses CANCELLED, REJECTED, FAILED, EXPIRED, L1939; pop L1943-1944; exit leg: WARNING
+  "order_placer.terminal_status_exit_leg_skipped", L1948-1958).
+- Actual behaviour and effective value: FACT: both branches remove the map entry and log WARNING only: no trades write,
+  no re-protection, no release, no alert. INTERPRETATION: an SL or TGT that part-fills and then ends leaves the trade's
+  stored quantity above the position and the remainder without that leg; an SL that ends unfilled (cancelled at the
+  broker, or rejected and mapped to FAILED, XF-21) leaves the position without its stop; detection is left to A12's
+  reconciliation. Runtime occurrence: UNKNOWN / NOT ESTABLISHED (XF-37).
+- Evidence and reasoning: lead: P4-S081, P4-S082, P4-S084, P4-S127, P4-S128, P4-S129. OP L1809-1829, L1938-1959.
+- Result and classification: ISSUE, with MATCH parts (the branches log and skip as their texts say: MATCH; nothing in
+  A11's code handles the trade's state or alerts the operator when a protective leg ends unfilled or part-filled: a
+  failure-handling weakness the code demonstrates). KNOWN DEFECT not considered: (a) fails (no mechanism).
+- Severity or impact: not minor: it bears on the detection of an unprotected position and on operator awareness.
+- Owner: A11 (the exit-leg branches, FH-03); A10 (the handlers' entry side, not audited here); A12 (reconciliation,
+  pointer).
+- Cross-reference: P4 AP-20; FH-03; XF-21; XF-37.
+- Depends on: none.
+- Rama: no.
+
+##### XF-20 — An exit leg that stays PARTIAL meets no timeout, re-placement or alert; the monitor's texts disagree on whether exit legs keep the timeout (ISSUE, with MATCH parts)
+- Area and flow: STUDY 6.7 (B7); A04's stuck-PARTIAL handling as it applies to exit legs (call side and contract
+  only), and A11's code.
+- Issue category (and categories examined): consistency across components (conflicting texts); flow and state
+  (categories examined: intended against actual, flow and state, failure handling, consistency across components).
+- Intended behaviour and source: conflicting A04 texts: "Exit legs (SL/TGT/EOD) keep the timeout path" (AU4-IS-064,
+  MON L891-892) against "timeout-based fallback for non-ENTRY legs stuck in PARTIAL ... exit legs are exempt" (MON
+  L942-944) and, for the fill timeout, "Exit legs (SL/TGT/EOD) are exempt: they must remain open until price crosses or
+  EOD squareoff handles cleanup" (AU4-IS-065, MON L1079-1081).
+- Actual code path: MON._handle_partial L894-908 (fill figures updated; transition PARTIAL, which publishes
+  OrderStatusChanged), L942-977 (timeout skipped for SL, TGT and EOD), L979 (no OrderFilled on PARTIAL); MON
+  L1085-1086; OP L1939 (PARTIAL ignored); OM L148-171 (the row written PARTIAL with the monitor's figures).
+- Actual behaviour and effective value: FACT: an exit leg in PARTIAL stays watched, live at the broker for its
+  remainder, with no timeout, re-placement or alert in the monitor or in A11's code; the trade stays open until the leg
+  completes (then XF-49's close) or A12's EOD square-off acts (pointer). The leg's remainder keeps protecting, as
+  AU4-IS-065 intends (MATCH part).
+- Evidence and reasoning: lead: P4-S089, P4-S090. MON L891-892, L942-944, L979, L1079-1086.
+- Result and classification: ISSUE, with MATCH parts (the conflict between A04's texts is resolved one way by the
+  code; A04 MO-16 keeps its record; A11's side has no mechanism and none is required by any A11 source). KNOWN DEFECT
+  not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+- Severity or impact: no severity word: the conflict is in A04's texts; A11's code changes nothing here.
+- Owner: A04 (the monitor and its texts, A04 MO-16 kept); A11 (no handling on its side); A12 (EOD square-off, pointer).
+- Cross-reference: P4 AP-21; L1-049 (A04 MO-16); XF-37.
+- Depends on: none.
+- Rama: no.
+
+##### XF-21 — A Kite REJECTED exit leg reaches OP as FAILED, and a Kite EXPIRED one not at all, although OP's handler lists EXPIRED (ISSUE, latent; runtime part UNKNOWN)
+- Area and flow: STUDY 6.7 (B7); A04's status mapping as it reaches A11's exit-leg branch (call and contract only).
+- Issue category (and categories examined): consistency across components (categories examined: intended against
+  actual, flow and state, consistency across components, failure handling).
+- Intended behaviour and source: OP's status handler acts on "CANCELLED", "REJECTED", "FAILED", "EXPIRED" (OP L1939);
+  the monitor's own comment names EXPIRED as a reason it may publish: `reason=osm_state,  # "CANCELLED" | "FAILED" |
+  "EXPIRED"` (AU4-IS-066, MON L1049).
+- Actual code path: MON L770-790 (Kite REJECTED → `_handle_terminal(entry, "FAILED")`, L782-783; any status outside the
+  five sets, EXPIRED included, → WARNING "order_monitor.unknown_status" only, L785-790); MON status sets L85-89.
+- Actual behaviour and effective value: FACT: a rejected exit leg reaches OP as FAILED and goes through XF-19's branch;
+  an EXPIRED one is never transitioned, published or untracked: it is polled each cycle with a WARNING, its map entry
+  and row keep their last values. Whether Kite reports EXPIRED for these orders: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S083, P4-S130, P4-S193 (SQ-3, allocation note carried unchanged). MON L782-790,
+  L1049; OP L1939.
+- Result and classification: ISSUE (consistency across components: OP and the monitor's comment expect EXPIRED, the
+  mapping never yields it), runtime part UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered: (a) holds (OP's branch for
+  EXPIRED); (b) holds (it can never receive EXPIRED); (c) not established (the broker's use of EXPIRED for these
+  orders is not established); not given.
+- Severity or impact: latent (needs a broker answer, EXPIRED, not established). Not minor: it bears on the detection
+  of an ended protective leg.
+- Owner: A04 (the mapping); A11 (the exit-leg branch, FH-03).
+- Cross-reference: P4 AP-22; XF-19; XF-29; XF-37; P4-S193 (allocation note).
+- Depends on: none.
+- Rama: no.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

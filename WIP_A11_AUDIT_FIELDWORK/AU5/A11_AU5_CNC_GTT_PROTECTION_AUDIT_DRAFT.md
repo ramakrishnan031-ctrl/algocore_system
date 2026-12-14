@@ -1246,6 +1246,144 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: Rama answered OPEN on the legacy rule (OIR A03-03); nothing further is raised.
 
+##### GT-28 — L1-032 (A03 U-28) and the A19 boundary: what scripts/t2_cnc_gtt_realtest.py constructs and calls in A11 code (UNKNOWN / NOT ESTABLISHED, kept; mapped only)
+- Area and flow: STUDY 7.11 (F25); A19's script at its A11 call sites; never run.
+- Issue category (and categories examined): consistency across components (mapping only). Examined also: flow and
+  state (the store the placer is given).
+- Intended behaviour and source: the script's own framing (that the T2 proof precedes delivery) is HISTORICAL and is
+  A19's; its comment at L579-582 says the throwaway store makes the lifecycle "verifiable without ever touching the
+  live trading_system.db" (HISTORICAL, A19's).
+- Actual code path: scripts/t2_cnc_gtt_realtest.py L567 (`_build_live_adapter`), L569-570 (offsets read from
+  `gtt_sl_limit_offset_pct` and `sl_limit_offset_pct`, as main.py does), L583-590 (`CncGttPlacer(adapter, ...,
+  delivery_enabled=True, quote_fn=adapter.get_quote, tick_fn=adapter._resolve_tick, store=store)` with `store` from
+  `_open_throwaway_store`, L584), L592 (`hydrate_from_store`), L377 and L492 (`place_for_fill`), L345
+  (`set_gtt_state_status(..., "CANCELLED", ...)`), L394, L499 (`get_active_gtt_for_trade`), L500, L522
+  (`get_active_gtt_states`). The script constructs no CncGttMonitor (git grep `CncGttMonitor(`: main.py and tests only).
+- Actual behaviour and effective value: FACT: the placer opens no database itself; it uses the store it is given; the
+  script gives it the store returned by its own `_open_throwaway_store` (A19's). Which database that store, or any
+  module the script imports, opens at run time is not decided by A11 code.
+- Evidence and reasoning: lead: P5-S114, P5-S115, P5-S116; L1-032; OIR T2 entry (A19's, pointer). Whether the script
+  was ever run and which database its store opened is UNKNOWN / NOT ESTABLISHED (P5-S117 (m)); no admissible new
+  evidence exists.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (kept, as the inherited item); the A11 call sites are mapped
+  only. FACT (map); HISTORICAL (the script's framing).
+- Severity or impact: none given.
+- Owner: A19 (the script); A03 (the store); A11 (the placer's side only).
+- Cross-reference: L1-032; STUDY 7.11; GT-11 (the CANCELLED status only this script writes).
+- Depends on: none.
+- Rama: no (the OIR T2 entry is A19's and stays as it is).
+
+##### GT-29 — L1-039 (A04 RD-08): the order of the broker's trades list, on which the GTT close's exit price rests (UNKNOWN / NOT ESTABLISHED, kept)
+- Area and flow: STUDY 7.5 and 7.12; `_resolve_exit_price` and adoption's leg pairing.
+- Issue category (and categories examined): flow and state (list-order reliance). Examined also: logic.
+- Intended behaviour and source: "Best-effort exit price: broker trades (matching the exit side) -> LTP -> entry
+  proxy." (AU5-IS-038); adoption: "trigger_values and orders are parallel (index i ↔ leg i)" (CGM L259-260).
+- Actual code path: CGM L696 (`for t in reversed(self._adapter.get_trades() or [])`, first match returned); CGM
+  L267-269 (triggers and orders paired by index, then sorted by trigger); P5 code reads no order history.
+- Actual behaviour and effective value: FACT: the exit price is the first match from the end of the list, which is the
+  latest fill only if the list is in ascending time order; the adoption pairing takes the broker's index order as leg
+  order.
+- Evidence and reasoning: lead: P5-S065, P5-S066, P5-S079; L1-039. The list order and the trigger-to-order
+  correspondence are server behaviour: UNKNOWN / NOT ESTABLISHED (P5-S117 (f)); no admissible new evidence exists.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The static weaknesses of the price choice are the
+  separate ISSUE GT-14.
+- Severity or impact: none given here.
+- Owner: A04 (part RD); A11 (the reading).
+- Cross-reference: L1-039; GT-14; GT-23.
+- Depends on: none.
+- Rama: no.
+
+##### GT-30 — L1-041 (A04 RD-16): holdings rows with a negative total, a non-CNC product or a repeated symbol, as the GTT monitor uses them (UNKNOWN / NOT ESTABLISHED, kept)
+- Area and flow: STUDY 7.4 and 7.12; `_gather`'s holdings sum.
+- Issue category (and categories examined): logic and calculation (sign, product, repetition). Examined also: flow and
+  state.
+- Intended behaviour and source: "the held qty (holdings + same-day CNC positions)" (AU5-IS-025); no source states
+  how a negative, non-CNC or repeated holdings row is treated.
+- Actual code path: CGM L453-458 (each holdings row's `qty` added per symbol as given; no product or sign test);
+  L459-482 (positions: CNC only, `max(0, qty)`); L504-507 (a triggered GTT with `held != 0` goes to `_reprotect`
+  with `held`); L633-636 (that value becomes `qty=held`).
+- Actual behaviour and effective value: FACT: every holdings row is summed whatever its product or sign; a repeated
+  symbol is summed; a negative total lowers `held`, reaches the fall-through when the GTT is not triggered, and on a
+  triggered GTT reaches the re-protect with that negative quantity.
+- Evidence and reasoning: lead: P5-S048, P5-S049, P5-S053, P5-S058, P5-S072; L1-041. Whether such rows occur is server
+  behaviour: UNKNOWN / NOT ESTABLISHED (P5-S117 (g)); no admissible new evidence exists.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The account-level `held` and its consequences are the
+  separate ISSUE GT-10.
+- Severity or impact: none given here.
+- Owner: A04 (part RD); A11 (the monitor's use).
+- Cross-reference: L1-041; GT-10; GT-18.
+- Depends on: none.
+- Rama: no.
+
+##### GT-31 — L1-055 (A04 CG-15): the GTT close's exit-price source and estimated charges (UNKNOWN / NOT ESTABLISHED, kept)
+- Area and flow: STUDY 7.5 and 7.12; the costs and financials of `_finalize_gtt_exit`.
+- Issue category (and categories examined): logic and calculation; consistency across components. Examined also:
+  intended against actual.
+- Intended behaviour and source: "E4 (2026-07-17): real CNC round-trip costs (was hardcoded 0.0 — no CostCalculator
+  was wired here) so this close's pnl_delta is NET like every other row. product is CNC by construction: this path
+  only ever handles delivery GTT exits." (CGM L568-571); "E4: pnl is NET now, so gross/charges must be passed
+  explicitly" (CGM L589-590).
+- Actual code path: CGM L564 (exit price, GT-14), L572-580 (`round_trip_costs_or_zero(..., product="CNC", ...)` with the
+  shared calculator, main.py L3120), L591-593 (`net_pnl=pnl`, `gross_pnl=pnl + charges`, `charges=charges`).
+- Actual behaviour and effective value: FACT: the charges are the calculator's estimate on the resolved exit price;
+  which exit-price source was used is neither stored nor logged; the function name says it yields zero when the
+  calculator fails (A04's wrapper, not re-audited).
+- Evidence and reasoning: lead: P5-S065, P5-S066, P5-S067, P5-S068; L1-055. Whether each stored charge rests on a fill
+  price, the LTP or the entry price is UNKNOWN / NOT ESTABLISHED (P5-S117 (k)); no admissible new evidence exists.
+- Result and classification: UNKNOWN / NOT ESTABLISHED (kept). The unlabelled price choice is the separate ISSUE GT-14;
+  the "CNC" product and the costs call are MATCH (GT-42).
+- Severity or impact: none given here.
+- Owner: A04 (the estimate); A11 (the exit-price resolution and its label); A09, A13 (use in capital and the daily-loss
+  limit, pointer).
+- Cross-reference: L1-055; GT-14; GT-42.
+- Depends on: none.
+- Rama: no.
+
+##### GT-32 — Restart and tracking: the cache is rebuilt at boot, but a failed hydration is only logged, and a DELIVERY trade waiting in the memory-only exit-retry queue at a stop, or dropped from it by its TTL, is found by no A11 code (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.8 (A3, H31, P5 side); boot hydration, the start-up order, what a restart loses; shutdown.
+- Issue category (and categories examined): flow and state (restart); failure handling; weakness. Examined also:
+  intended against actual, consistency across components (A12's start-up checks, pointer).
+- Intended behaviour and source: main.py: "rebuild the one-GTT-per-trade hot cache from the durable gtt_state so a
+  restart MODIFIES (never duplicates) a surviving GTT. Never blocks startup." (AU5-IS-048); the placer: "never raises
+  (a hydrate failure must not block startup)" (CG L169-170); the start-up pass "re-verify every overnight GTT against
+  the broker ... recreate a vanished one, finalise a GTT-fired exit" (ORC L430-434, AU5-IS-046); the exit retry's TTL
+  comment: a stale entry is dropped because "G5b (~15-30s recovery SL) + the reconciler duplicate-exit/CHECK defense
+  have already protected the position" (OP L444-449); ORC's exclusion comment says G5b's SL is "spurious" for a carried
+  CNC holding (AU5-IS-045).
+- Actual code path: main.py L3027-3039 (placer and hydration), L3880 (first reconcile_once, main thread: adoption
+  prepass ORC L833, then the checks with the delivery exclusion), L3952, L3960 (order monitor), L3961
+  (`order_reconciler.start()`: ORC L428 overnight check, L435-439 monitor start-up pass, L442 second reconcile_once,
+  L446-451 poll thread); L1762 (`order_reconciler.stop()` at shutdown); CG `hydrate_from_store` L166-187; CGM queue
+  L94, L531-539; OP `_pending_exit_retry` L649 (memory), `_add_to_exit_retry` L3361-3429, TTL L450 (180.0 s) and drop
+  L3510-3520 (WARNING log, return).
+- Actual behaviour and effective value: FACT: hydration rebuilds the cache from ACTIVE rows (MATCH part); a read
+  failure is logged at ERROR and leaves the cache empty (CG L173-177). The pre-open queue is in memory; the start-up
+  pass re-derives it, because a missing GTT with an intact holding is queued again before the open (CGM L531-539;
+  MATCH part). The `_adopt_warned` latch is lost, so each unadoptable GTT warns once per process. The exit-retry queue
+  is in memory only; a DELIVERY trade in it has no gtt_state row and no exit order rows; after a stop, or after its
+  entry is dropped at the TTL with a WARNING log only (OP L3513-3520), no A11 code retries its protection: the monitor
+  reads ACTIVE rows only and adoption finds no broker GTT. Nothing at boot re-verifies the cache against the broker. At
+  shutdown the monitor has no stop of its own; the reconciler's stop (main.py L1762) ends the poll thread, and a pass
+  cut by the process exit leaves what GT-16 and GT-18 describe.
+- Evidence and reasoning: lead: P5-S096, P5-S097, P5-S098, P5-M05, P7-S130 (facts re-proved). INTERPRETATION: (1) after a
+  failed hydration, a placement for a trade whose ACTIVE row survived inserts a second ACTIVE row (GT-27); (2) the
+  DELIVERY trade left by the exit retry is handed, by default, to A12's start-up and poll checks, which ORC's own comment
+  says act wrongly on a carried CNC holding, and A12's `_check_cnc_overnight_positions` reads broker positions only
+  (ORC L756); whether A12 examines the case is the question of P7-S130, not decided here. The TTL comment's premise (a
+  G5b recovery SL) is not a GTT for a CNC position.
+- Result and classification: ISSUE, with MATCH parts (hydration; the pre-open queue re-derived by the start-up pass);
+  latent. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds for hydration (logged failure); (b) fails (the
+  consequence needs a later placement for the trade); for the exit-retry case (a) fails (no A11 mechanism tracks a
+  queued DELIVERY trade across a stop). Not given.
+- Severity or impact: latent (needs a stop or a silent feed while a DELIVERY trade waits in the exit retry, or a failed
+  hydration followed by a placement). Not minor: a DELIVERY position can be left without a GTT and outside every A11
+  check.
+- Owner: A11 (hydration, the exit retry's DELIVERY case on A11's side); A10 (OP, file); A12 (start-up checks, the
+  overnight check and G5b, pointer); A01 (the start-up order, call sites).
+- Cross-reference: STUDY 7.8; GT-02; GT-08; GT-19; GT-23; GT-26; GT-27.
+- Depends on: P7-S130 (OPEN FOR RAMA): the memory-only exit-retry queue as it affects a DELIVERY trade.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

@@ -1,1 +1,7 @@
 14-Dec-2026 12:48 IST AU3 writer skeleton created
+14-Dec-2026 12:48 IST AU3 writer backup 'AU3 writer skeleton': SAVED AND VERIFIED wip/a11-fieldwork @ 65db7f7edda99f1b00c36ddb2d253d53c699af97
+14-Dec-2026 12:49 IST AU3 writer reading inputs: briefs, direction, plan REV1, manifest REV2 (AU3 lines), slice, STUDY sections 1-2, 5, 10-19 read; EV-P3 read to L475; no records yet
+14-Dec-2026 12:49 IST AU3 writer reading inputs: EV-P3 read to L1345 (sections 0-9); no records yet
+14-Dec-2026 12:49 IST AU3 writer reading inputs: EV-P3 read in full (L1-L1794, 123 statements); next D-54, EV-HO entries, EV-INV
+14-Dec-2026 12:50 IST AU3 writer reading inputs: D-07, D-42, D-44, D-48 to D-54 read; EV-HO entries of all AU3 items read; next EV-INV
+14-Dec-2026 12:51 IST AU3 writer reading code: EV-INV (AU3 rows), Document 04 s.5-6, A10 AUDIT s.1.6-1.7 (form); STM, BEM, SBM read in full at 970aabf; no records yet

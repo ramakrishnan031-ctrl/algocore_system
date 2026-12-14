@@ -1,1 +1,3 @@
 14-Dec-2026 12:48 IST AU4 writer skeleton created
+14-Dec-2026 12:48 IST AU4 writer: briefs and inputs read (BRIEF_AUDIT_COMMON, BRIEF_AU4, direction, plan REV1, manifest REV2, AU4 slice); starting STUDY section 6 and P4 evidence file
+14-Dec-2026 12:49 IST AU4 writer: STUDY sections 1, 2, 6, 10-19 (P4 and section-19 parts) and P4 evidence file read in full (P4-S001 to P4-S193, P4-M01 to P4-M03); next: EV-HO entries, EV-INV, D-54, code re-proof

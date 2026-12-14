@@ -37,6 +37,41 @@ Inputs and records read (in this order):
 - Decision Register: D-54, D-53, D-52, D-50, D-49, D-48 in full; D-44, D-42, D-07 (decision text).
 - The approved A10 AUDIT: sections 1.6 and 1.7 and one part's 5.1 to 5.3 (record form precedent only).
 
+Code read at 970aabf (legacy clone, static only; abbreviations: SEM orders/structure_exit_manager.py, OP
+orders/order_placer.py, OM orders/order_manager.py, MON broker/order_monitor.py, ZA broker/zerodha_adapter.py, EV
+core/events.py, SS core/state_store.py, PM orders/price_math.py, CL core/config_loader.py, SYS config/system_config.yaml,
+ORC orders/order_reconciler.py, KS capital/kill_switch.py, CS data/candle_store.py, FEE orders/full_entry_engine.py):
+- SEM L1-672 in full (all 19 functions, module docstring SE1 to SE9, constants L59-79).
+- main.py L820-843 (orphan callback), L1617, L1735-1742 (shutdown), L3418-3443 (switches and boot guard), L3545-3572
+  (zone infrastructure), L3804-3837 (SEM block), L3950-3960 (rehydration and monitor start).
+- OP L393-437 (leg taxonomy and maps), L484-526 (_FillEntry), L662, L688-700 (subscriptions), L773-839
+  (rehydrate_fill_map, FH-37, cited only), L1765-1835 (dispatcher and partial-terminated handler), L1914-1960 (status
+  handler), L2242-2528 (_format_exit_alert, _handle_exit_fill), L4468-4575 (_cancel_oco_siblings, _resolve_adapter).
+- OM L88-110 (exit reasons and closure sources), L140-172 (status handler), L508-769 (close_trade, update_trade_status,
+  update_order_status, get_trade, get_orders_for_trade).
+- MON L60-90, L610-635, L700-800, L820-835, L860-1095, L1140-1155, L1215-1330 (status mapping, poll loop, orphan,
+  partial, complete, terminal, fill timeout, _safe_transition).
+- EV L82-108 (OrderFilled), L300-345 (publish, EventDispatchError). ZA L228-262, L494-560, L1021-1155, L1221-1295.
+- PM L27-58, L118-218. CL L346-379, L1577-1608. SYS L198-210, L470-476, L505-545, L628-642.
+- SS L1050-1078, L1207-1250. ORC L1496-1555. KS L950-1020, L1521, L1590-1665. CS L325-350.
+  sr_detector/retest_confirm.py L130-137. core/effect_telemetry.py L244-258. config/expected_managers.yaml L1-40,
+  L336-348. core/schema.sql L150-160, L286-301, L338-367. broker/cost_calculator.py L268-346. core/logger.py L33,
+  L266-275. FEE L64-65; orders/order_protocol_co.py L83; orders/order_protocol_limit.py L159. orders/eod_squareoff.py
+  L1220, L1314, L1336, L1562, L1673, L1686 (order of track and INSERT, by search).
+
+Searches run (every `git grep` in the legacy clone with ':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*'
+':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'):
+- `structure_exit`, `StructureExit`, `_struct_exit_on` over the whole tree (code, config, docs, tests).
+- `subscribe(OrderFilled`, `subscribe(OrderPartiallyTerminated`, `subscribe(OrderStatusChanged`, `subscribe(PositionClosed`,
+  `OrderFilled(` over non-test *.py.
+- `SET.*trigger_price`, `trigger_price *= *?`, `superseded_by *=` over non-test *.py (no writer of an orders row's
+  trigger_price and no writer of superseded_by found); `superseded_by` over the whole tree.
+- `market_protection=` over non-test *.py; `track(` and `INSERT OR IGNORE INTO orders` in orders/eod_squareoff.py.
+- `class .*Handler`, `addHandler`, telegram/CRITICAL bridges in core/ and alerts/; `def get_logger`.
+- `EXITING`, `_cancel_trade_resting_exits`, `M-C8`, `_mark` in capital/kill_switch.py; `self._adapter` in OP;
+  `self._co =`, `self._limit =` in FEE; `self._adapter =` in the two protocol files.
+- `EMERGENCY_EXIT_BUFFER_PCT`, `DEFAULT_SL_LIMIT_OFFSET_PCT`, `sl_limit_offset_pct`, `emergency_exit_buffer_pct` in PM and CL.
+
 ## 2. Disposition of every allocated item
 STATUS: IN PROGRESS
 

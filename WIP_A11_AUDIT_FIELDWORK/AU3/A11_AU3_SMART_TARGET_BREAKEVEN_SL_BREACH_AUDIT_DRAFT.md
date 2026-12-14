@@ -1091,7 +1091,7 @@ STATUS: DONE (14-Dec-2026 13:28 IST); records SB-01 to SB-33 (30 ISSUE records, 
 - Issue category (and categories examined): failure handling; consistency across components (a thread shared with
   STM and candle persistence; the adapter contract); intended against actual (the comments). Examined also: weakness
   (the alert text), flow and state.
-- Intended behaviour and source: AU3-IS-024 (BEM L88-L89 "snapped to a valid tick (modify_order has no symbol, so the
+- Intended behaviour and source: AU3-IS-024 (BEM L89-L90 "snapped to a valid tick (modify_order has no symbol, so the
   adapter cannot snap it)."; L277-L278 "modify_order carries no symbol, so the adapter cannot snap this leg — an
   off-tick trigger/limit gets rejected by Zerodha."; BM8 L20 "adapter.modify_order(broker_order_id,
   trigger_price=new_sl) for SL advance."); AU3-IS-026 (BEM L257-L261 "BM4: Modify broker SL order; mark milestone only
@@ -1105,7 +1105,7 @@ STATUS: DONE (14-Dec-2026 13:28 IST); records SB-01 to SB-33 (30 ISSUE records, 
   last attempt `_consecutive_failures` is incremented (L349-L350) and never compared with anything; the WARNING alert
   (L363-L385) states "Original SL still active at broker" without checking it. The call passes `price=new_limit`,
   `trigger_price=new_trigger` and `symbol=info.symbol` (L289-L294), and the adapter takes `symbol` and snaps to the
-  nearest tick (ZA L1090, L1105-L1113), contrary to the comments at L88-L89, L277-L278 and BM8. Steps L263-L283 run
+  nearest tick (ZA L1090, L1105-L1113), contrary to the comments at L89-L90, L277-L278 and BM8. Steps L263-L283 run
   outside any `try`: `calc_sl_limit_price` raises ValueError for a non-positive trigger (orders/price_math.py
   L202-L206, L215), which ends in the per-trade handler (BEM L176-L180) with the milestone still armed, to be tried
   again on each later candle. For a SELL trigger below about 0.0503 at the default offset and tick the helper's "Always

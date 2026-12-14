@@ -78,6 +78,112 @@ STATUS: IN PROGRESS
 ## 3. ISSUE and UNKNOWN records
 STATUS: IN PROGRESS
 
+Conventions: code facts are FACT at 970aabf unless marked; "lead: <ID>" names the STUDY statement that led to the
+fact, which was proved again from the code at the lines given. Intent sources are cited by their AU4-IS IDs (section 9);
+all legacy intent sources are HISTORICAL. "Structure exit" below means orders/structure_exit_manager.py (SEM); at the
+committed configuration it is not built (structure_exit_enabled false, SYS L634; XF-39), so every SEM record is about a
+path that runs only with a switch setting other than the committed one.
+
+##### XF-01 — A raise after start() inside main.py's wiring try leaves the callback registered and the stop skipped (ISSUE, latent)
+- Area and flow: STUDY 6.1; SEM construction and wiring (main.py call sites; A01 owns main.py); the failure route of
+  the wiring try and the shutdown route.
+- Issue category (and categories examined): failure handling; flow and state (categories examined: intended against
+  actual, flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: a failed wiring leaves the structure exit not running: the except branch logs "sr_detector
+  V2 StructureExitManager wiring failed" and sets the manager to None (main.py L3835-3837, AU4-IS-034); "Dormant ...
+  not constructed, no subscribe, no action" when not wired (AU4-IS-011); stop() "Unsubscribe from CandleStore"
+  (SEM L164) is called at shutdown only for a non-None manager (main.py L1736-1741).
+- Actual code path: main.py L3812-3837 (try: import L3813, zone_warmer.start L3816, constructor L3817-3831, start()
+  L3832, INFO log L3833-3834; except L3835-3837); SEM.start L144-161 (registers on_1m_close at L150 before its own INFO
+  log L152-161); main.py `_shutdown` L1737-1741.
+- Actual behaviour and effective value: FACT: if anything raised after `register_on_candle_close` at SEM L150 (SEM's
+  own INFO log L152-161, or main.py L3833-3834), the except branch sets `structure_exit_manager = None` (L3837) with
+  no `stop()`; the callback stays registered and `_running` stays True (SEM L148), so on_1m_close keeps acting
+  (SEM L177-180), while `_shutdown` skips the stop because the name is None (L1737). INTERPRETATION: both later
+  statements are logging calls on a standard `logging.Logger` (core/logger.py L266-274) with no reserved `extra` keys,
+  so no such raise is evident at the baseline. Committed value: structure_exit_enabled false (SYS L634, FACT about the
+  file), so the block does not run; production value UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S008. main.py L3832-3837, L1737; SEM L148-152. The log text "wiring failed" and
+  the None value tell the operator and the shutdown that nothing is running, while the registered callback would run.
+- Result and classification: ISSUE (weakness of failure handling demonstrated by the code: the except branch does not
+  undo start()). INTERPRETATION for the consequence. KNOWN DEFECT considered: (a) holds (the except branch is the
+  mechanism for a failed wiring); (b) holds (whenever a raise follows L150, the callback stays registered, by the
+  code's semantics); (c) fails (the block runs only with structure_exit_enabled true, not the committed value, and no
+  raise after L150 is evident); not given.
+- Severity or impact: latent (needs structure_exit_enabled true and a raise after SEM L150, neither committed nor
+  established). Not minor: it would affect operator awareness and the shutdown route.
+- Owner: A01 (main.py wiring and shutdown, call sites); A11 (SEM.start ordering, SEM L148-161).
+- Cross-reference: P4 AP-02 (first half); XF-02; XF-39.
+- Depends on: none.
+- Rama: no intent or decision needed for the record; the intent sources are the code's own texts.
+
+##### XF-02 — The census line for the structure exit reads "NEVER-CONSTRUCTED [expected]" whether or not it is built (ISSUE, latent)
+- Area and flow: STUDY 6.1; the effect-telemetry registry entry for the structure exit and the EOD census (A15's
+  mechanism), A11's side (SEM and its main.py block register nothing).
+- Issue category (and categories examined): consistency across components; intended against actual (categories
+  examined: intended against actual, consistency across components, weakness).
+- Intended behaviour and source: the registry's rules say a dormant or absent entry that acts or is constructed is a
+  mismatch: mismatch class "(iii) absent-but-constructed" and "(iv) constructed-but-unregistered (B2)", and "A new
+  manager ctor in main.py REQUIRES an entry here" (AU4-IS-035, config/expected_managers.yaml L8-19); the structure
+  exit's entry is `state: expected-absent` with reason "structure_exit_enabled=false (yaml:532; ctor guard main.py:3296;
+  import main.py:3292)" (L343-346).
+- Actual code path: core/effect_telemetry.py L248-256; config/expected_managers.yaml L343-346; SEM imports L53-70 (no
+  effect_telemetry import); main.py L3807-3837 (no `register_constructed` call; the zone block registers only
+  "ohlc_fetchers", L3563).
+- Actual behaviour and effective value: FACT: the census prints "effect_census | <name>: NEVER-CONSTRUCTED [expected]"
+  for an expected-absent name that was never registered (L254-255) and MISMATCH(iii) only for a registered one
+  (L249-253); nothing registers the structure exit, so the line reads "NEVER-CONSTRUCTED [expected]" in both states.
+  At the committed value (false) the line is true. FACT: the entry's line references are stale (the switch is SYS
+  L634; the import and constructor are main.py L3813 and L3817).
+- Evidence and reasoning: lead: P4-S018, P4-S019. The rule (iii) the registry states cannot fire for this entry, so the
+  census would not reveal a built structure exit.
+- Result and classification: ISSUE (intended against actual at the interface; FACT, INTERPRETATION). KNOWN DEFECT
+  considered: (a) holds (the census check); (b) holds (a never-registered name always prints "NEVER-CONSTRUCTED");
+  (c) fails (the structure exit is not built at the committed value); not given.
+- Severity or impact: latent (needs structure_exit_enabled true). Not minor: it bears on operator awareness of what is
+  running.
+- Owner: A15 (the census mechanism); A08 (registration wiring of the V2 objects, A08 XW-02, kept); A01 (main.py block);
+  A11 (SEM registers nothing).
+- Cross-reference: P4 AP-02 (second half); L1-079 (A08 XW-02); XF-01; XF-39.
+- Depends on: none.
+- Rama: no.
+
+##### XF-03 — The EXITING mark has no from-state predicate and no re-read, and SEM reads no kill-switch, session or square-off state (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 6.2 and 6.9; the break exit, step 1 (the mark) and its guards against other exit paths (E18,
+  SEM's side).
+- Issue category (and categories examined): flow and state; consistency across components (categories examined:
+  intended against actual, logic, flow and state, failure handling, consistency across components, weakness).
+- Intended behaviour and source: "EXITING marked BEFORE cancel + flatten, ALWAYS. If the EXITING write fails the exit
+  is aborted this cycle" (AU4-IS-007); "EXITING FIRST ... if the write fails we keep the original SL and bail"
+  (AU4-IS-014); the mark is described as a "mirror" of the kill switch's (AU4-IS-016), whose own mark is "CONDITIONAL on
+  the trade still being live ... An unconditional write would clobber whatever the fill thread had already advanced
+  the trade to" (AU4-IS-038, KS L1526-1530). No source states that SEM reads the kill switch, the session or the
+  square-off time.
+- Actual code path: SEM._process_close L187-225 (trade read L192); _exit_on_break L300-347 (mark L317-322);
+  _mark_exiting L349-363 (`UPDATE trades SET status = ?, updated_at = ? WHERE trade_id = ?`, L353-356); core/schema.sql
+  L291-300 (trigger on terminal origins); KS L1535-1543 (the kill switch's conditional mark, for contrast).
+- Actual behaviour and effective value: FACT: the mark is the first write and a failed write aborts the exit (L317-322):
+  MATCH with AU4-IS-007/014. FACT: the UPDATE has no status predicate; the A03 trigger refuses only terminal origins
+  (schema L294-299), so a trade already EXITING (marked by the kill switch, KS L1521, or the emergency exit) between
+  the read at L192 and the mark is marked again and the cancel and flatten follow. FACT: SEM has no read of the kill
+  switch, of the session or of the square-off time; `_now_fn` serves only timestamps (L667-672). INTERPRETATION: two
+  flatten orders can then be live for one position, unless the broker already reports the symbol flat (L420-426); and
+  a flatten can go out after the square-off time.
+- Evidence and reasoning: lead: P4-S035, P4-S148, P4-S149. SEM L192, L317, L351-356, L667-672; KS L1526-1543; schema
+  L291-300. The "mirror" text claims the kill switch's behaviour, which carries the predicate SEM's write lacks.
+- Result and classification: ISSUE, with MATCH parts (the order mark-first and the abort on a failed mark MATCH;
+  the missing predicate, re-read and kill/session reads are the ISSUE: consistency across components against
+  AU4-IS-016/038, and a flow-and-state weakness). KNOWN DEFECT not considered for the missing guards: (a) fails (no
+  mechanism).
+- Severity or impact: latent (needs structure_exit_enabled true and a concurrent exit path). Not minor: it bears on
+  exit orders (a possible second flatten).
+- Owner: A11 (SEM's mark and guards); A03 (the trigger, A03 R-02 kept); A13 (the kill switch's state, call side
+  only); A12 (session close and square-off, pointer).
+- Cross-reference: P4 AP-03; L1-028 (A03 R-02); XF-09; XF-30; AU7 consolidates races.
+- Depends on: none.
+- Rama: whether SEM was meant to yield to an exit already in progress is not stated by any source; intent would be
+  needed only if the AUDIT wanted to go beyond the "mirror" text (section 8).
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

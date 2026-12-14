@@ -3,3 +3,4 @@
 14-Dec-2026 12:49 IST AU4 writer: STUDY sections 1, 2, 6, 10-19 (P4 and section-19 parts) and P4 evidence file read in full (P4-S001 to P4-S193, P4-M01 to P4-M03); next: EV-HO entries, EV-INV, D-54, code re-proof
 14-Dec-2026 12:53 IST AU4 writer: EV-HO entries, EV-INV FH rows and decisions read; section 1.1 (start part) written; next: code re-proof at 970aabf
 14-Dec-2026 13:02 IST AU4 writer: code re-proof at 970aabf done for SEM, OP, OM, MON, EV, ZA and call sites; section 1.1 code-read and searches written (IN PROGRESS, continues at 1.2); next: EV-HO quotes, then section 3 records
+14-Dec-2026 13:05 IST AU4 writer section 3 in progress; records XF-01-XF-03

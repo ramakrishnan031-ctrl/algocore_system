@@ -7,3 +7,5 @@
 14-Dec-2026 12:51 IST AU3 writer reading code: EV-INV (AU3 rows), Document 04 s.5-6, A10 AUDIT s.1.6-1.7 (form); STM, BEM, SBM read in full at 970aabf; no records yet
 14-Dec-2026 12:54 IST AU3 writer backup 'AU3 writer reading inputs and code': SAVED AND VERIFIED wip/a11-fieldwork @ 936a14fd82400683cf037b0981895346ec0f9cc3 (run 12:51 IST); resumed after context summary 12:54 IST, tool pins re-checked MATCH (7bc3c0fa..., 085afe6c...)
 14-Dec-2026 13:04 IST AU3 writer section 1 done; records none (record plan SB-01 to SB-43 fixed; section 2 next)
+14-Dec-2026 13:05 IST AU3 writer backup 'AU3 writer section 1': SAVED AND VERIFIED wip/a11-fieldwork @ 1ccf99b143241e02117d64474af625d7090201c7
+14-Dec-2026 13:05 IST AU3 writer DEVIATION NOTE: a shell command that began with python3 reading standard input (empty heredoc) was issued by mistake; the permission system blocked it before it ran; nothing executed and no file was touched; not repeated

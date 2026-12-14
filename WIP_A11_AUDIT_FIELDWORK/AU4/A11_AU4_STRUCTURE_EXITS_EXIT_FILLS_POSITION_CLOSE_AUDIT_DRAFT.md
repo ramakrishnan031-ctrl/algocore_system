@@ -184,6 +184,100 @@ path that runs only with a switch setting other than the committed one.
 - Rama: whether SEM was meant to yield to an exit already in progress is not stated by any source; intent would be
   needed only if the AUDIT wanted to go beyond the "mirror" text (section 8).
 
+##### XF-04 — The resting-exit cancel's result is not read, and CANCELLED is written for each row whatever the broker answered (ISSUE, latent; KNOWN DEFECT considered, not given)
+- Area and flow: STUDY 6.2 and 6.8; the break exit, step 2 (`_cancel_trade_resting_exits`); orders status writes.
+- Issue category (and categories examined): failure handling; intended against actual; consistency across components
+  (categories examined: all six).
+- Intended behaviour and source: "cancel resting SL + TGT (so a late leg-fill can't re-open a naked pos)"
+  (AU4-IS-015); the helper is described as a "mirror" of the kill switch's (AU4-IS-016), whose CANCELLED write is
+  conditional: "never overwrite a TERMINAL order status ... Writing CANCELLED over that would record a FILLED exit as
+  cancelled" (AU4-IS-037, KS L1642-1648, P4-M02); the adapter's contract: cancel_order "does not raise on kite-level
+  rejection (returns success=False instead). State machine transition is the CALLER's responsibility after
+  inspecting the result" (AU4-IS-073, ZA L1027-1029); SEM's own comment "broker cancel is what matters; reconciler
+  finalizes DB" (AU4-IS-017).
+- Actual code path: SEM L365-410: SELECT of SL and TGT rows not CANCELLED, FAILED, EXPIRED or COMPLETE (L369-374);
+  `self._adapter.cancel_order(oid)` with the result neither assigned nor read (L389); an exception skips the write
+  (L390-395); `UPDATE orders SET status = 'CANCELLED', updated_at = ? WHERE order_id = ?` (L396-402) with no status
+  predicate; a write failure swallowed (L403-404). ZA.cancel_order L1060-1074 turns a Kite exception into
+  `CancelResult(success=False)`.
+- Actual behaviour and effective value: FACT: a refused cancel (success False) is written CANCELLED; a row that became
+  COMPLETE or PARTIAL between the SELECT and the UPDATE is overwritten to CANCELLED; the flatten then follows (L328).
+  INTERPRETATION: a leg left live at the broker could fill after the flatten and open a reverse position, the outcome
+  AU4-IS-015 names; after a restart such a row is not rehydrated (XF-31). Runtime: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S037, P4-S038, P4-S039, P4-S145 (as BC-02 applies it), P4-M02. SEM L388-405;
+  ZA L1027-1029, L1068-1074; KS L1634-1654 (like SEM, the kill switch does not read the result; only its status guard
+  differs).
+- Result and classification: ISSUE (intended against actual: the "mirror" claim and AU4-IS-037; the adapter's contract
+  AU4-IS-073 puts the reading of the result on the caller). KNOWN DEFECT considered for the refused-cancel CANCELLED
+  write: (a) holds (a cancel helper whose except clause skips the write when the call raises, L390-395); (b) holds (ZA
+  returns success False instead of raising, L1068-1074, and the result is never read, so a refused cancel is always
+  written CANCELLED); (c) fails (the path is reachable only with structure_exit_enabled true, not the committed
+  value); (d) holds (AU4-IS-037 names the overwrite as the harm to avoid; AU4-IS-015 names the late fill; no source
+  states the unconditional write as intended); not given.
+- Severity or impact: latent (switch setting). Not minor: it bears on protective orders, the stored order status and
+  the detection of an unprotected position.
+- Owner: A11 (SEM's helper); A04 (the CancelResult contract, A04 CS-01 kept); A03 (no guard on orders.status, A03
+  R-03 kept); A13 (the kill switch's helper, contrast only).
+- Cross-reference: P4 AP-04; L1-029 (A03 R-03); L1-043 (A04 CS-01); XF-31; XF-33.
+- Depends on: none.
+- Rama: Rama's statement about the legacy system on the orders CANCELLED writes is recorded OPEN (Open Issues Register
+  A03-31, 11-Nov-2026); no legacy intent is established; no new question is needed for this record.
+
+##### XF-05 — A None or unexpected positions response is read as flat after the mark and the cancels, and the flatten is skipped (ISSUE, latent)
+- Area and flow: STUDY 6.2; the break exit, step 3 (`_flatten_one` and `_broker_mis_qty`); A04's get_positions
+  contract (call and contract only).
+- Issue category (and categories examined): failure handling; intended against actual (categories examined: intended
+  against actual, logic, flow and state, failure handling, weakness).
+- Intended behaviour and source: `_broker_mis_qty` returns "None on fetch failure (caller errs toward flattening). 0 =
+  broker reports flat" (AU4-IS-024); "a broker-flat symbol is skipped (gap backstop, no double-exit)" (AU4-IS-018); the
+  test's stated expectation "local trade still OPEN (DB lag) but broker reports flat → mark EXITING, cancel, but DO
+  NOT place a flatten" (AU4-IS-080, tests/unit/test_structure_exit_manager.py L389-390).
+- Actual code path: SEM L420-426 (skip when held_qty == 0), L428-432, L620-632 (None only when get_positions raises;
+  `for p in positions or []` and `return 0` when no MIS row matches); ZA.get_positions L1266-1288 (`net = raw.get("net",
+  []) if isinstance(raw, dict) else []`, L1277; rows with quantity 0 dropped, L1287).
+- Actual behaviour and effective value: FACT: only an exception gives None and the local-quantity flatten; a non-dict
+  response, a response without the symbol, or a position under a product string other than "MIS" gives 0, which is read
+  as flat, so the flatten is skipped after the trade was marked EXITING and its resting legs were cancelled (L317-325).
+  INTERPRETATION: the position could be left with no exit order from this path and, where the cancels took effect, no
+  resting legs, until A12's stuck-EXITING check returns the trade to OPEN after the timeout (ORC L1543-1545; 30 minutes
+  at the committed value, SYS L474). Whether such a response occurred: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S041, P4-S042, P4-S140. A malformed answer is a fetch failure in substance, but
+  reaches the "flat" branch, against "caller errs toward flattening".
+- Result and classification: ISSUE, with a MATCH part (a genuine empty net list skips the flatten as AU4-IS-018 and
+  AU4-IS-080 intend). KNOWN DEFECT considered: (a) holds (the None fallback to the local quantity); (b) holds for a
+  non-dict response (it always becomes 0); (c) not established (the form of such a server answer is not established)
+  and fails for the wiring (structure_exit_enabled false); not given.
+- Severity or impact: latent (switch setting and a server answer not established). Not minor: it bears on an exit
+  order and an unprotected position.
+- Owner: A11 (SEM's reading of the answer); A04 (get_positions' [] for an unexpected response, A04 RD-05 kept); A12
+  (stuck-EXITING resolution, pointer).
+- Cross-reference: P4 AP-05; R-10 (A04 RD-05, A11 side); XF-09; P4-S185 (b) in XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-06 — The flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 6.2; the break exit, step 3 (`_flatten_one` quantity).
+- Issue category (and categories examined): logic; flow and state (categories examined: intended against actual,
+  logic, flow and state, consistency across components).
+- Intended behaviour and source: "qty prefers broker truth" (AU4-IS-018, SEM L415); SE1 "MIS / LIMIT_TRIPLE static-leg
+  trades ONLY" (AU4-IS-003); the trade lookup itself anticipates more than one open LIMIT_TRIPLE trade per symbol and
+  uses the first (SEM L249-253, log text "open LIMIT_TRIPLE trades for %s; using first").
+- Actual code path: SEM L420 (`held_qty = self._broker_mis_qty(symbol)`), L428-429 (`use_qty = held_qty if held_qty > 0
+  else local_qty`), L629-631 (the first position row with the symbol and product MIS); SEM L242-254 (first match).
+- Actual behaviour and effective value: FACT: the quantity is the broker's net MIS quantity for the symbol, used even
+  when larger than the trade's qty_filled; only the first matching trade is marked EXITING (L192, L254, L317).
+  INTERPRETATION: with two open LIMIT_TRIPLE trades on one symbol, the flatten would close both positions while the
+  second trade stays OPEN with its own resting SL and TGT live, which could then fill and open a reverse position.
+- Evidence and reasoning: lead: P4-S043. The single-trade case does what AU4-IS-018 says; the multi-trade case, which
+  the code anticipates at L249-253, is not reconciled with the per-symbol quantity.
+- Result and classification: ISSUE, with MATCH parts (MATCH for one trade per symbol; weakness of logic for the case the
+  code anticipates). KNOWN DEFECT not considered: (a) fails (no mechanism for the multi-trade case).
+- Severity or impact: latent (switch setting and two open trades on one symbol). Not minor: it bears on exit orders.
+- Owner: A11.
+- Cross-reference: P4 AP-06; XF-03.
+- Depends on: none.
+- Rama: no.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

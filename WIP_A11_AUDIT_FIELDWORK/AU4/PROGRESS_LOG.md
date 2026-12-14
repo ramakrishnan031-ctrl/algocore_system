@@ -4,3 +4,5 @@
 14-Dec-2026 12:53 IST AU4 writer: EV-HO entries, EV-INV FH rows and decisions read; section 1.1 (start part) written; next: code re-proof at 970aabf
 14-Dec-2026 13:02 IST AU4 writer: code re-proof at 970aabf done for SEM, OP, OM, MON, EV, ZA and call sites; section 1.1 code-read and searches written (IN PROGRESS, continues at 1.2); next: EV-HO quotes, then section 3 records
 14-Dec-2026 13:05 IST AU4 writer section 3 in progress; records XF-01-XF-03
+14-Dec-2026 13:05 IST AU4 writer: deviation note: one shell call containing python3 -c (a no-op print) was attempted by mistake and was refused by the session's permission check; no python ran; no file was read or written by it
+14-Dec-2026 13:05 IST AU4 writer section 3 in progress; records XF-04-XF-06

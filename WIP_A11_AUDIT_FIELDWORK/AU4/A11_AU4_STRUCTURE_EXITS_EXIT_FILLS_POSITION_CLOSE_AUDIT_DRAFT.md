@@ -752,7 +752,11 @@ path that runs only with a switch setting other than the committed one.
   never writes the fill to the leg's row. FACT: with no predicate, an event overwrites whatever the row holds (a
   CANCELLED written by SEM's helper, XF-04, is replaced by COMPLETE if the leg in fact filled and is still watched); a
   row that does not exist yet (XF-08) is not updated and the miss is not reported. Whether rows were in fact written
-  this way: UNKNOWN / NOT ESTABLISHED.
+  this way: UNKNOWN / NOT ESTABLISHED. HISTORICAL: a legacy incident report counts orders.qty_filled and
+  orders.avg_fill_price as zero in every one of the 1315 orders rows it measured, finds no reader of either column, and
+  names the structure exit's flatten INSERT (SEM L490) as a writer of qty_filled 0 (AU4-IS-087,
+  docs/incident/2026-09-03_naked_position_ANANTRAJ.md L400-412); a legacy text stating a runtime fact stays HISTORICAL
+  (plan REV1 section 5.1) and does not make the runtime part FACT.
 - Evidence and reasoning: lead: P4-S085, P4-S086, P4-S087, P4-S088, P4-S192 (SQ-2). OM L148-171, L726-752; MON
   L1322-1326, L895-897, L989-992.
 - Result and classification: ISSUE (the stored fill figures of a filled exit leg are zero or NULL; FACT, INTERPRETATION),
@@ -1164,7 +1168,9 @@ path that runs only with a switch setting other than the committed one.
   broker reported partial fills of exit legs, whether any OrderFilled carried a substituted quantity or price, and
   whether orders rows of exit legs were written COMPLETE with qty_filled 0 and avg_fill_price NULL: UNKNOWN / NOT
   ESTABLISHED. No new admissible evidence exists (no surviving runtime record was in scope; both legacy machines are
-  terminated); the static code was read again and does not decide these questions.
+  terminated); the static code was read again and does not decide these questions. One legacy text states a runtime
+  count bearing on the last question (all orders rows measured had qty_filled and avg_fill_price zero, AU4-IS-087;
+  see XF-22); it stays HISTORICAL (plan REV1 section 5.1).
 - Evidence and reasoning: lead: P4-S135, P4-S185 (f), (i), (k); STUDY section 17 (A11-U-16). R-16 (A10 AL-10) stays
   UNKNOWN / NOT ESTABLISHED.
 - Result and classification: UNKNOWN / NOT ESTABLISHED (runtime evidence needed and not surviving). The static defects

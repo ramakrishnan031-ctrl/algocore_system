@@ -564,7 +564,7 @@ STATUS: IN PROGRESS, continues at GT-01 onward
   We log the gtt_id and record a verified exit. DURABLE gtt_id persistence (carry-state columns) lands in Phase 2 — P1
   is schema-neutral." (AU5-IS-023); the except comment "never break the fill path" (AU5-IS-024); the test expects the
   verification recorded with value 1 and the gtt_id in the detail (AU5-IS-057); PATHS.md: "`order_placer._finalize_cnc_gtt`
-  (logs gtt_id; no day legs)" (AU5-IS-013's table, PATHS.md L358).
+  (logs gtt_id; no day legs)" (AU5-IS-051, PATHS.md L358).
 - Actual code path: OP L2530-2552 (INFO log L2538-2545; `self._om.record_exits_verification(trade_id, 1, ...)`
   L2546-2550 inside `try`, `except Exception: pass` L2551-2552); OM L284 (A10's UPDATE of `exits_verified`); readers:
   reports/daily_trade_review.py L489, L550 (A15's).

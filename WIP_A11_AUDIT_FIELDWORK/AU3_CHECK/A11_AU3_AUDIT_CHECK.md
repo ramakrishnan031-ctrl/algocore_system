@@ -6,7 +6,7 @@
   c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f (MATCH with the pinned value).
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static).
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:23 IST.
+- Checker started: 14-Dec-2026 15:43 IST. Last updated: 14-Dec-2026 16:25 IST.
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU3.md, BRIEF_AU3_CHECK.md (all SHA-256 MATCH).
 
 ## Section A — Record verdicts
@@ -247,7 +247,7 @@ CONFIRMED; FH-05's two branches are shown as two rows of one line); G 13 (8 CONF
 H34 (not a slice line) CONFIRMED. The three added sides are checked in section E.
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS (C.1 written; continues with C.2 to C.4)
+STATUS: DONE (14-Dec-2026 16:25 IST); proposed SB-44, SB-45, SB-46; 7 missed items
 
 Method: every STUDY statement of EV-P3 with no citing record or range (B.6, last row) was read against the code at
 970aabf; every function of slice section E was read for routes, branches, exceptions, writes and their predicates,
@@ -309,6 +309,133 @@ missed items that need no record. Numbering continues after the draft's last ID 
   (precision and error handling across parts).
 - Depends on: none.
 - Rama: not needed (no intent question; the data shape is a fact to be established, A05).
+
+### C.2 proposed SB-45
+
+##### proposed SB-45 — SBM's throttled pass would hold the live-feed consumer thread and `_lock` through the query, the alert and the placement, with no handler of its own (ISSUE; Latent)
+- Area and flow: SBM tick handling (STUDY 5.4, 5.8; threads, locks and errors): `on_tick` L82-L100 (the pass under
+  `with self._lock`, L96-L100), `_check_breaches` L102-L131, `_get_exposed_trades` L133-L159, `_fire_emergency_exit`
+  L161-L248, `_update_trade_exit` L250-L288; the wiring the docstring names (SBM L13) is main.py's
+  `_tick_dispatcher` L2964-L2969, run on the live feed's single consumer thread (data/live_feed.py L563-L618).
+- Issue category: failure handling (exceptions); concurrency (blocking under a lock on a shared thread). Categories
+  examined: flow and state (`_last_check_time` set first); consistency across components (the dispatcher and the
+  feed's queue).
+- Intended behaviour and source: SBM L13 "Wired into the tick dispatcher in main.py alongside candle_store /
+  shadow_tracker." and L14-L15 "Queries DB for open trades with exposed SL on a throttled interval (default 5s)."
+  (AU3-IS-027). No source found states that the pass may block the feed or how its errors are handled; the live
+  feed's own rule for its consumer (data/live_feed.py L603-L604 "FIX-029: bare except with CRITICAL log + traceback",
+  "DO NOT re-raise: consumer thread must be immortal") is the nearest stated intent (HISTORICAL).
+- Actual code path: SBM L92-L100 (`now - self._last_check_time < self._check_interval_sec` → return; then
+  `with self._lock:` re-test, `self._last_check_time = now` at L99, `self._check_breaches()` at L100); L103 the query
+  (`self._store.fetch_all(...)`, L140-L158) with no `try`; L110-L111 `float(trade["sl_initial"])`,
+  `int(trade["qty_filled"])` with no `try`; L183-L203 the notifier send (its own `try`, ERROR on failure); L205-L242
+  the LIVE placement (`place_order` L221-L229 and `_update_trade_exit` L237 in one `try`, CRITICAL on failure);
+  L256-L288 the database write (its own `try`, ERROR and rollback); `self._lock = threading.Lock()` (L65). main.py
+  L2964-L2969 (no `try` in the dispatcher); data/live_feed.py L605-L618 (`except Exception` → `log_exception` and
+  CRITICAL "subscriber callback raised exception and was caught to protect consumer thread"); L36, L89 (queue
+  capacity 10,000), L302-L316 (a full queue logs CRITICAL and calls `soft_kill("LIVEFEED_QUEUE_FULL")`).
+- Actual behaviour and effective value (FACT about the file; Latent: no non-test code constructs SBM, SB-04): (1) A
+  pass runs on whichever thread calls `on_tick`; wired as L13 says, that is the feed's consumer thread, so the whole
+  pass (one query; for each breached trade a synchronous notifier send, a broker placement and a database write)
+  runs on that thread while `_lock` is held; no other tick of any token is dispatched to any subscriber meanwhile,
+  ticks queue up, and a queue that reaches 10,000 triggers the soft kill. (2) An exception from the query or from
+  L110-L111 leaves `_check_breaches` and `on_tick` unhandled; wired inside `_tick_dispatcher` (no `try`), it skips
+  `candle_store.on_tick` and `shadow_tracker.on_tick` for the rest of that tick batch and is logged CRITICAL by the
+  feed (L605-L618); registered as its own feed callback instead, the same feed handler logs CRITICAL and the other
+  callbacks are unaffected. (3) One exception aborts the whole pass, so the exposed trades after the failing row are
+  not tested in that pass; because `_last_check_time` was set first (L99), the next attempt waits the full interval
+  (5.0 s default, L50) and meets the same failure while its cause persists. (4) Exceptions inside the alert, the
+  placement and the write are handled (P3-S106), so they do not reach the thread. Production value: SBM's thread,
+  timings and whether the query ever raises are UNKNOWN / NOT ESTABLISHED (SB-32).
+- Evidence and reasoning: P3-S101 (SBM's `on_tick` would run on the live-feed consumer thread; `_check_breaches`
+  holds `_lock` across the query, the send, the placement and the write); P3-S102 (INTERPRETATION: the blocking and
+  the skipped batch, main.py L2964-L2969, data/live_feed.py L602-L618, both confirmed at 970aabf); P3-S106 (no handler
+  in `on_tick`, `_check_breaches` or `_get_exposed_trades`); P3-S076, P3-S071; AU3-IS-027. None of P3-S101, P3-S102,
+  P3-S106 is cited by a draft record (B.6); SB-29, SB-35 and SB-43 cover other parts of the same functions.
+- Result and classification: ISSUE (the pass's blocking and its unhandled exceptions on a shared thread); FACT for the
+  static path; the consequences under wiring are INTERPRETATION of the code (as P3-S102). KNOWN DEFECT considered:
+  (a) holds in part (the feed's handler keeps its thread alive, L605-L618) but no mechanism bounds the blocking or
+  isolates SBM's errors from the dispatcher; (c) fails (SBM is not constructed; SB-04); not given.
+- Severity or impact: Latent (needs a constructed, wired SBM). With it, a slow pass delays every tick consumer and can
+  reach the queue-full soft kill; an exception skips the candle store's ticks for that batch and stops SBM's own
+  protection pass for every exposed trade after the failing row. Basis: the code lines above; durations UNKNOWN.
+  "Minor" not used.
+- Owner: A11 (SBM); A01 (the dispatcher's wiring, main.py L2964-L2969); A05 (the feed's consumer thread and queue,
+  interface only); A13 (the soft kill as consequence, interface only); A14 (the send's duration, interface only).
+- Cross-reference: P3-S101, P3-S102, P3-S106; E-037, E-038, E-039, E-040; STUDY 5.4, 5.8; SB-04, SB-26, SB-29,
+  SB-32, SB-35, SB-43; AU7 (threads and locks across parts).
+- Depends on: none.
+- Rama: not needed for the static facts (draft section 8, Q3 already asks whether SBM was meant to run).
+
+### C.3 proposed SB-46
+
+##### proposed SB-46 — No committed path subscribes an open position's token, so STM and BEM would receive no candle for it (MATCH with a recorded conflict; the alternative reading is ISSUE)
+- Area and flow: the candle input of the managers (STUDY 5.1, 5.2, 5.3): data/live_feed.py `subscribe` L173-L197
+  (MODE_LTP, L191), `_on_connect` L324-L364 (re-subscribes only the tracked set, L340-L353); CS `_close_candles`
+  L253-L368 (a real candle only for a token with ticks; a synthetic one only for a token with history, L281-L287);
+  OP's STM registration L2201-L2240 (no subscription), OP L3361 onward (`_add_to_exit_retry`; its call at L3404 is the one non-test caller of
+  `subscribe()`); STM L46 "Does not subscribe to EventBus (driven by candle_store callback)"; STM, BEM and SBM hold no
+  reference to the live feed (no `subscribe` or `live_feed` in the three files).
+- Issue category: intended against actual; flow and state (an input that never arrives). Categories examined:
+  consistency across components (registration against subscription); configuration (none: no key governs it).
+- Intended behaviour and source: (earlier) AU3C-IS-017, docs/v2_design_spec.md L3 "Status: LOCKED", L9 "Document
+  version: 1.0 — 2026-04-14", W.7 L782-L783 "Live feed subscribes to ALL open positions (not empty for WARM)" /
+  "Smart TGT manager registers all open positions from state_store", R.6 L845-L848 "Smart TGT manager: register
+  recovered positions ... Live feed: subscribe + recompute candle history". (Later) AU3C-IS-009, docs/SYSTEM_MAP.md
+  L82, 25-Jul-2026: "THE LIVE TICK→CANDLE FEED IS DELIBERATELY DORMANT. THIS IS A DECISION, NOT A BACKLOG ITEM", "THE
+  DECISION: leave the tick feed dormant. Nothing subscribes; nothing ever has", naming `smart_tgt` and
+  `BreakevenManager` among the starved consumers, with a reopen trigger "(a) a LIVE SAFETY dependency on ticks is
+  identified ... or (b) the ENTRY work materially changes"; L83 "(2) no candle EVER ARRIVES" as one of three
+  independent causes of the dormant trail; docs/audit/tick_candle_dormancy_25jul2026.md L193-L195 ("This does not
+  reopen the exits thread ... it corrects the cost estimate attached to that decision"). The legacy code's own
+  tripwire comment: data/live_feed.py L178-L179 "effect-telemetry (frozen A2.3): ANY call is the dormancy tripwire
+  (only latent caller: order_placer exit-retry — IA-P1-06)." The 25-Jul lines read do not name who made the feed
+  decision; its leg (4) rests on the 24-Jul exits closure, which names Rama (AU3C-IS-005).
+- Actual code path: as listed under Area and flow; main.py L2964-L2971 (`_tick_dispatcher` registered); OP L3404
+  `self._live_feed.subscribe([instrument_token])` inside `_add_to_exit_retry`.
+- Actual behaviour and effective value (FACT about the file): no committed path subscribes the token of an open or
+  recovered position: OP registers a trade with STM (and would with BEM) without subscribing; STM's `start()` restores
+  rows without subscribing; the feed's connect re-subscribes only tokens already passed to `subscribe()`. So on the
+  committed wiring no tick, hence no real or synthetic candle, exists for such a token, and STM's `_on_candle_close`
+  and BEM's `on_candle_close` are never called for it; SBM's `on_tick` would see no tick either. The one exception is
+  a token that the exit-retry path has subscribed (a trade awaiting its first LTP for an exit retry): candles then
+  flow for it for the rest of the process (SYSTEM_MAP L82 hazard (i), HISTORICAL). Production subscriptions:
+  UNKNOWN / NOT ESTABLISHED (the legacy records' counts, "connected 32 times and carried 0 tokens, 0 ticks, ever",
+  SYSTEM_MAP L82, are HISTORICAL accounts).
+- Evidence and reasoning: P3-S013 (EV-P3: candles only for subscribed tokens; the only non-test `subscribe()` caller
+  is OP L3404), cited by no draft record (B.6);
+  AU3C-IS-009, AU3C-IS-017, AU3C-IS-005; SB-02 (registration, the first cause), SB-03 (BEM never
+  constructed, the third), SB-33 (narrowed in section A for this reason).
+- Result and classification: MATCH with a recorded conflict, by the same reading as SB-02 as corrected (section A):
+  the later dated decision states the actual state (nothing subscribes) as intended and supersedes the LOCKED
+  v2 design's "subscribes to ALL open positions"; the conflict is recorded. Alternative reading, if Claude does not
+  take the 25-Jul text as a decision with authority (its maker is not named in the lines read): ISSUE (intended
+  against actual, against AU3C-IS-017), Latent while no trade is registered. KNOWN DEFECT: not applicable to the MATCH
+  reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
+- Severity or impact: none at the committed wiring under either reading (no trade is registered, SB-02); the subject
+  makes SB-05 to SB-11, SB-16, SB-17 and the trail-persist part of SB-14 unreachable even for a registered or
+  recovered trade (SB-33 as corrected).
+- Owner: A05 (the feed and the subscription) and A01 (boot wiring) for the subscription; A11 for the consumer side
+  (STM, BEM, SBM); A10 (OP's registration site, interface only).
+- Cross-reference: P3-S013; E-011; STUDY 5.1; SB-02, SB-03, SB-04, SB-33, SB-38; A05 records on the dormant feed
+  (A05 XC-06 is in the slice as L1-068, B-068) and IA-P1-06 (legacy register, HISTORICAL).
+- Depends on: none.
+- Rama: a confirmation question only if Claude takes the alternative reading: whether the 25-Jul "leave the tick feed
+  dormant" decision was Rama's (as the 24-Jul exits closure is recorded to be).
+
+### C.4 Missed items that need no record (each read at 970aabf)
+| Item | Evidence | Treatment |
+|---|---|---|
+| P3-S016: `qty` and `initial_sl` stored in `_tracked` but read by no STM logic | STM L266-L280 (stored at registration), L187, L189 (stored at restore); no read in L379-L896 | FACT; dead data, no behaviour; no record (B.6). |
+| P3-S027: a callback the candle store already snapshotted can run once after `stop()` | CS L360 (`callbacks = list(self._on_close_cbs)`); STM L363 (`_enabled` test), L366-L370 (empty `_tracked` after stop) | Harmless (finds no trade); the in-flight modify part is in SB-08; no record. |
+| BEM `_consecutive_failures` read and written without `_lock` | BEM L311, L349-L350 (P3-S101) | Only the candle-store timer thread touches it at 970aabf, so there is no second thread; an entry is not removed by `unregister_trade` (L159-L166), only on a later success (L311): dead data, no behaviour. Pointer for AU7. |
+| P3-S056: a 0 or wrong-side target reaches BEM's milestones | OP L2189; BEM L128, L209, L214-L217 | Added to SB-24 (section A). |
+| P3-M02: float truncation at the step boundary | STM L518 | Added to SB-06 and SB-36 (section A). |
+| The feed's hollow-tick filter passes NaN and infinity | data/live_feed.py L580 | Part of proposed SB-44. |
+| SBM's `_fired_trade_ids.add` before the alert and placement | SBM L171 | Covered by SB-29 (the permanent fired set). |
+
+C totals: 3 proposed records (SB-44 ISSUE; SB-45 ISSUE; SB-46 MATCH with a recorded conflict, alternative ISSUE);
+7 missed items listed, none needing a further record.
 
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS (D.1 to D.3 written 16:02 IST; continues with any source found during sections A and C)

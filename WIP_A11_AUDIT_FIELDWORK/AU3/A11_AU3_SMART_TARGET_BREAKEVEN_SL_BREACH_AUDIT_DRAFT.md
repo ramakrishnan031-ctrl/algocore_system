@@ -1199,6 +1199,137 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-28 — SBM's writes after an emergency exit: exit fields set on a trade that stays OPEN or PARTIAL before any fill, and an orders row that records 'MARKET', 'MIS' and no price although a marketable LIMIT with the position's own product was sent (ISSUE with a MATCH part)
+- Area and flow: SBM's stored trace (STUDY 5.4; dormant): `_update_trade_exit` L250-L288, called at L237 (LIVE, after
+  a placement) and at L248 (PAPER, with no order).
+- Issue category (and categories examined): consistency across components (the orders row against the request sent
+  and the schema); intended against actual; flow and state (exit fields with no status change). Examined also: failure
+  handling (the swallowed write failure), logic and calculation (`exit_price`).
+- Intended behaviour and source: AU3-IS-027 (SBM L19 "Stores exit_reason = 'EMERGENCY_SL_TICK' in DB."; SBM L173-L175
+  "Bug 7 (FIX-180): derive intent from the position's product so the emergency exit uses the SAME product it was
+  opened with (MIS/CNC)."); AU3-IS-029 (SBM L206-L211, the FIX-181 marketable LIMIT); AU3-IS-045 (SCH L325 "Order
+  parameters as sent to broker"; L327 `order_type` "LIMIT/MARKET/SL-M/SL"; L328 `product` "MIS/CNC/CO"; L331 "price
+  REAL, -- LIMIT price; null for MARKET"; L320-L322 the leg CHECK, which allows 'EOD'; L146 the `exit_reason` comment
+  "SL_HIT/TGT_HIT/EOD/MANUAL/TIMEOUT/CIRCUIT_BREAKER", which has no CHECK and does not list 'EMERGENCY_SL_TICK').
+- Actual code path: one store transaction (L257) runs `UPDATE trades SET exit_reason = 'EMERGENCY_SL_TICK',
+  exit_price = ?, exit_time = ?, updated_at = ? WHERE trade_id = ? AND status IN ('OPEN', 'PARTIAL')` (L258-L269),
+  with the detection LTP as `exit_price` (L237, L248), no status change and no row-count check; then, only when a
+  broker id exists, `INSERT INTO orders ... VALUES (?, ?, 'EOD', ?, 'MARKET', 'MIS', 'regular', ?, 'PENDING', ?, ?)`
+  (L270-L283), with no `price` column. The request actually sent is order_type "LIMIT" with a price whenever the LTP
+  is positive, the only reachable branch (L213-L217; SB-27), and its intent comes from the position's product (L176;
+  core/constants.py L5-L10: "MIS" INTRADAY, "CO" COVER_ORDER, "CNC" and "NRML" DELIVERY), the product being read from
+  the trade's ENTRY or CO row (L143-L145). A write failure is logged at ERROR "sl_breach_monitor.db_update_failed"
+  and swallowed (L284-L288). In PAPER mode the UPDATE runs with no order (L243-L248).
+- Actual behaviour and effective value: after a placed emergency exit the trade stays OPEN or PARTIAL with
+  `exit_reason`, `exit_price` (the detection LTP, not a fill) and `exit_time` set; the orders row says MARKET, MIS and
+  price NULL for an order that was a LIMIT at a price and, for a CO, CNC or NRML position, of another product. If the
+  transaction fails, the broker order exists with no orders row and one ERROR line after the CRITICAL
+  "emergency_order_placed" (L233-L236).
+- Evidence and reasoning: lead: P3-S080, P3-S081. The `exit_reason` value is written as L19 states, and leg 'EOD' is
+  a CHECK value: MATCH part. The literals 'MARKET' and 'MIS' and the missing price contradict the same file's later
+  FIX-181 and FIX-180 comments and the schema's "as sent to broker" and "LIMIT price": ISSUE. No source states that
+  `exit_price` and `exit_time` are set at detection on a trade that stays OPEN or PARTIAL; the schema groups them
+  under "-- Exit" (SCH L144-L145) with the closing fields: INTERPRETATION, recorded as part of the ISSUE. How other
+  components read an OPEN trade with exit fields set, and the 'EOD' / 'MARKET' / 'PENDING' row (A12's FIX-155 guard
+  counts exactly such rows, ORC L2884-L2891, and matches them only because of the 'MARKET' literal), is outside AU3
+  (section 5).
+- Result and classification: ISSUE with a MATCH part. FACT (the statements and the request sent); HISTORICAL (the
+  sources); INTERPRETATION (the meaning of exit fields on an OPEN trade). KNOWN DEFECT considered for the literals:
+  (a) holds; (b) holds (every reachable LIVE placement records 'MARKET' for a LIMIT, and every non-MIS position
+  records 'MIS'); (c) fails (SBM is not constructed); (d) holds (FIX-181, FIX-180 and SCH L325, L331 state the
+  expected record). Not given.
+- Severity or impact: Latent (it needs a constructed SBM). It concerns the audit trail of an emergency exit, so it is
+  not minor.
+- Owner: A11; A10 (the fill handling of the row, which OP's fill map does not hold); A12 (closure classification and the reconciler's reading of the row); A03
+  (the `exit_reason` vocabulary and the schema comments, cross-reference only).
+- Cross-reference: P3-AP25; L1-025 (added side, disposition in AU5: SBM's trades UPDATE has a status predicate and no
+  row count); SB-15, SB-27, SB-29, SB-30.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-29 — SBM's de-duplication: the "cooldown" is a permanent in-process mark set before the alert and the order, kept after a failed placement and lost at a restart, after which a handled trade can be exposed again (ISSUE with a MATCH part)
+- Area and flow: SBM de-duplication (STUDY 5.4, 5.6; dormant): `_fired_trade_ids` L67; `_check_breaches` L106-L107;
+  `_fire_emergency_exit` L171, L238-L242; `fired_count` L290-L292; `reset_fired` L294-L295; `_get_exposed_trades`
+  L140-L158.
+- Issue category (and categories examined): flow and state (restart); failure handling (no second attempt after a
+  failed placement); intended against actual (the word "cooldown"). Examined also: weakness.
+- Intended behaviour and source: AU3-IS-027 (SBM L20 "Cooldown per trade_id to prevent duplicate emergency exits.");
+  AU3-IS-042 (tests/unit/test_fix134_sl_breach.py L157-L163 `test_no_duplicate_fire`, which asserts one fire for two
+  breaching ticks; L251-L258 `test_reset_fired_allows_refire`).
+- Actual code path: a set created empty in `__init__` (L67) and never persisted; L171 adds the trade id before the
+  CRITICAL log, the alert and the placement; L106-L107 skip a marked id; no code removes the id of a closed trade;
+  only `reset_fired` (L294-L295) clears the set, and neither it nor `fired_count` has a non-test caller (searches of
+  1.1). A failed placement (L238-L242) keeps the mark. The exposure query (L140-L158) reads neither `exit_reason` nor
+  the 'EOD' row that SB-28 writes.
+- Actual behaviour and effective value: at most one emergency attempt per trade id in one process, whatever its
+  outcome; after a restart the set is empty, and a handled trade still OPEN or PARTIAL with no SL row in the accepted
+  set (SB-26) is exposed again, so a second emergency order for the same position can be placed if the LTP is still
+  beyond `sl_initial`.
+- Evidence and reasoning: lead: P3-S082, P3-S083. Duplicate prevention within a process is met, as the test states:
+  MATCH part. "Cooldown" names a pause that ends; the mark never ends in the process: a wording difference. A failed
+  emergency placement is never retried and no further alert follows (SB-27); no source states whether a retry was
+  intended (weakness). Across a restart the docstring's "prevent duplicate emergency exits" is not met: INTERPRETATION
+  of the docstring's scope, recorded as ISSUE.
+- Result and classification: ISSUE with a MATCH part. FACT (the set and its uses); INTERPRETATION (the restart
+  duplicate). KNOWN DEFECT considered for the restart duplicate: (a) holds; (b) fails (it needs a restart while the
+  trade is still OPEN or PARTIAL, with no accepted SL row and the LTP still beyond the stop); (c) fails (SBM is not
+  constructed). Not given.
+- Severity or impact: Latent (it needs a constructed SBM and a restart). A second exit order on a live position, or no
+  second attempt after a failure, concerns capital protection, so it is not minor.
+- Owner: A11; A12 (closure of the trade after the emergency fill, which would end its exposure); A10 (the fill handling).
+- Cross-reference: P3-AP26; E-038, E-040 (section 2.4); SB-26, SB-27, SB-28, SB-30.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-30 — The three managers read no other exit path and no other manager; only the BEM and structure-exit pair has a guard, a start-up refusal (ISSUE with a MATCH part)
+- Area and flow: guards against other exit paths (STUDY 5.5, D16, each manager's own side; Q3 coordination, your
+  side): STM L548-L589, L664-L680; BEM L196-L198, L223-L235, L264-L269, L406-L412; SBM L106-L107, L140-L158; OP's
+  exit-fill handler L2488-L2526; core/config_auditor.py L215-L238; main.py L3427-L3443; orders/structure_exit_manager.py
+  L233, L245.
+- Issue category (and categories examined): consistency across components; flow and state. Examined also: failure
+  handling (STM's reactive reasons), weakness.
+- Intended behaviour and source: AU3-IS-027 (SBM L9-L10 "This is a BACKUP -- does NOT fire when the broker SL order is
+  confirmed active (reconciliation_status = 'OK' or SL order in non-terminal status)."); AU3-IS-028 (SBM L134-L139, the
+  exposure docstring, which names "reconciliation_status = 'SL_MISSING'"); AU3-IS-033 (PATHS.md L408 "the
+  structure-exit controller is the ONLY SL-leg writer — do NOT co-enable any `strategy.trailing_sl_enabled`
+  (BreakevenManager stays dormant/unwired)"; core/config_auditor.py L215-L218 "a strategy with trailing_sl_enabled=true
+  would ALSO advance that leg for its own trades → two SL owners racing on one order"; main.py L3428-L3430). No source
+  read states what STM or SBM should do while the end-of-day square-off, the reconciler, the kill switch, exit retry
+  or structure exit is closing the same trade.
+- Actual code path: STM's guards are `_tracked` membership, a CO entry row with no status predicate, an advance over
+  the in-memory stop and a rate-limiter token (L548-L589); it reads no `trades.status`, no exit order and no other
+  path's state, and its tracking ends only at OP's exit fill (OP L2488-L2515, CO_PLUS_TGT), at its own terminal
+  reasons (L664-L680; SB-09) or at `stop()`. BEM's guards are `_tracked`, the milestone flags and the SL lookup's
+  status filter (L196-L198, L223-L235, L264-L269, L406-L412; SB-23); its tracking ends only at OP L2517-L2526. SBM
+  examines OPEN or PARTIAL trades with no SL row in the accepted set (L140-L158) and reads no `exit_reason`, no
+  `reconciliation_status` (SB-26), no TGT or EOD row and no other path's state. No manager reads another's state
+  (P3-S088). The only cross-path guard found: config_auditor finding A4 (L222-L238, Severity.BLOCK) and main.py
+  L3436-L3443, which refuse to start (return 3) when `structure_exit_enabled` is true and an enabled strategy has
+  `trailing_sl_enabled` true; structure exit takes LIMIT_TRIPLE trades only (structure_exit_manager L233, L245), so it
+  does not reach STM's CO trades.
+- Actual behaviour and effective value: on the committed wiring none of the three managers acts (SB-02, SB-03, SB-04),
+  so no conflict arises from them. Were they wired: STM could send a modify for a trade another path is closing (the
+  broker's refusal text then decides, SB-09); BEM could modify an SL row another path is cancelling; SBM could place an
+  emergency exit while another path's exit is pending for an OPEN or PARTIAL trade with no live SL row. The
+  reconciler's FIX-155 guard (ORC L2884-L2891) is the reverse direction only: it skips its own close when an 'EOD'
+  MARKET row is pending.
+- Evidence and reasoning: lead: P3-S084 to P3-S088. The single-owner rule of PATHS.md L408 for BEM and structure
+  exit is enforced as stated: MATCH part. For SBM, "does NOT fire when the broker SL order is confirmed active" is the
+  only stated condition and the code reads less than it (SB-26); firing beside another path's pending exit is not
+  addressed by any source: INTERPRETATION, recorded as ISSUE (weakness). The races across parts are P7's; AU7
+  consolidates them.
+- Result and classification: ISSUE with a MATCH part. FACT (the guards present and absent); INTERPRETATION (the
+  consequences if wired). KNOWN DEFECT considered for SBM's exit beside another pending exit: (a) holds; (b) fails (it
+  depends on timing and on another path's state); (c) fails (SBM is not constructed). Not given.
+- Severity or impact: Latent (no manager acts on the committed wiring). Conflicting exit orders on a live position
+  concern capital protection, so it is not minor.
+- Owner: A11 (each manager's side); A10 (exit-leg fill handling); A12 (square-off orchestration and the reconciler); A13 (the kill
+  switch); A02 and A01 (the start-up guard's rule and its call site, cross-reference only).
+- Cross-reference: P3-AP27 (coordination part; the token-map part is SB-04); SB-02, SB-03, SB-04, SB-09, SB-23, SB-26,
+  SB-28, SB-29.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

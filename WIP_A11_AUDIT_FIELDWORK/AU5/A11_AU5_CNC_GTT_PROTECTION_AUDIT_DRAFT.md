@@ -11,7 +11,7 @@
 STATUS: DONE (14-Dec-2026 IST; the end-of-work clone checks are in 1.1 (b))
 
 Abbreviations (as BRIEF_AU5): CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; FEE orders/full_entry_engine.py;
-OP orders/order_placer.py; ORC orders/order_reconciler.py (A12); SS core/state_store.py (A03); ZA
+OP orders/order_placer.py; OM orders/order_manager.py (A10); ORC orders/order_reconciler.py (A12); SS core/state_store.py (A03); ZA
 broker/zerodha_adapter.py (A04); PM orders/price_math.py (A09); SYS config/system_config.yaml; CL core/config_loader.py
 (A02); EV-P5 the evidence file A11_CNC_GTT_PROTECTION_2026-12-12.md; STUDY A11_STUDY_2026-12-12.md. All code line
 numbers are at 970aabf and were re-read by this writer.
@@ -1413,7 +1413,31 @@ marked) | Evidence | Result; categories examined; owner; cross-reference. KNOWN 
 | GT-50 | STUDY 7.10: threads, locks and blocking calls of P5 code (H30, H32) | The hot cache "rebuilt from it on boot" behind its own lock (AU5-IS-004; CG L84-85); the pre-open queue "keyed by trade_id" (CGM L92-94); the warn-once sets "once per gtt_id per process" (CGM L95-104); the start-up pass and poll thread (AU5-IS-046) | CG `_lock` (CG L85) is taken only around the cache: L88-89, L95-96, L123-124, L140-141, L179-185; CGM `_lock` (CGM L105) only around the pre-open queue (CGM L669-673, L678-680); no P5 lock is held across a broker call, a store write or an alert (CG L120-149; CGM L119-156). `_adopt_warned` and `_paper_carry_warned` are used without a lock (CGM L246, L308-309, L405-407), but only from the monitor's own calls, which run on one thread at a time: the start-up pass and the start-up `reconcile_once` on the main thread (ORC L435-442) end before the poll thread "order_reconciler_poll" starts (ORC L446-451). In Live each GTT broker call of P5 code waits on the adapter's rate limiter (ZA L739 `place_gtt`, L787 `modify_gtt`; other reads at the ZA lines P5-S107 lists); every alert is sent on the calling thread (CGM L746-748); `_now` is IST ISO (CGM L752-753) | lead: P5-S031, P5-S105, P5-S106, P5-S107 | MATCH for the lock scopes and thread placement as the sources state them. The absence of any lock shared by the fill path, the exit retry and the monitor (and the races that follow) is GT-06; how long the blocking calls hold a thread is UNKNOWN / NOT ESTABLISHED (P5-S117 (l); section 7). Categories: concurrency; flow. Owner: A11; A12 (threads); A04 (rate limiter); A14 (notifier). Xref: GT-06, GT-25, GT-32 |
 
 ## 5 Handoffs to other topics
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+Each row names what A11 hands to, or cites from, another topic or part. Nothing in another topic's record is changed,
+reclassified, answered or closed; another part's disposition stays with that part.
+
+| Topic or part | Their ID(s), where any | What A11 hands or cites (AU5 records) |
+|---|---|---|
+| A01 (main.py wiring and start-up order) | A01 C36d (through A04 CL-10 and A09 PD-29) | Placer, FEE and monitor construction (main.py L3027-3045, L3109-3136); hydration before FEE and before `order_monitor.start()` (main.py L3039, L3960); the live feed and order monitor started before `order_reconciler.start()` (main.py L3947, L3960-3961), so the start-up pass can overlap the fill path; OrderPlacer built without `default_order_protocol` (main.py L3061). GT-36, GT-39, GT-06, GT-32, GT-03 |
+| A02 (configuration keys) | A02 K-42 (R-19); K-40, K-41 through A09 XC-10 (R-50) | The keys of Q8 at their readers, defaults, validators and committed values; the stale P1 gate texts (CL L2031-2036, SYS L151-154) against the P2 guard split. GT-48, GT-33, GT-34 |
+| A03 (schema and store methods) | A03 H-05, Q-06, Q-07, Q-08, Q-09, U-28, H-47, Q-33, Q-34, Q-35 | A11 sides only: H-05 stays UNKNOWN (GT-27, with the static ISSUEs GT-06, GT-23, GT-24); Q-06 commit order (GT-16); Q-07 recreate (GT-18); Q-08 latch never cleared (GT-20); Q-09 GTT part (GT-22, GT-05); U-28 stays UNKNOWN (GT-28); H-47 six statuses, four written (GT-44, GT-11); Q-33 inserts and reads (GT-44); Q-34 close gate (GT-41); Q-35 financials (GT-42, GT-16). The plain INSERT on a duplicate gtt_id (SS L2314-2343) is cited in GT-04 |
+| A04 (broker adapter) | A04 OA-17, OA-24, OA-25, RD-05, RD-08, RD-12, RD-16, RD-22, RD-29, CS-12, PR-01, PR-13, CG-06, CG-15, CG-23, CL-10 | A11 callers' handling: OA-17 (GT-04, GT-09); OA-24 tag unused (GT-38, GT-04, GT-23, GT-43); OA-25 no validation in GTT actions (GT-46, GT-35, GT-01); RD-05 empty answers (GT-09, disposition in AU4); RD-08 list order stays UNKNOWN (GT-29, GT-14); RD-12 0.0 quote (GT-49, disposition in AU3); RD-16 stays UNKNOWN (GT-30, GT-10); RD-22 holdings in `held` (GT-10); RD-29 `get_trades` caller (GT-45, GT-14); CS-12 untranslated GTT payload (GT-12, GT-25, GT-23); PR-01 literal "CNC" (GT-38, GT-42); PR-13 position rule (GT-10); CG-06 and CG-23 the GTT close's "CNC" (GT-42, GT-14); CG-15 stays UNKNOWN (GT-31, GT-14); CL-10 private tick function (GT-36). The rate limiter at ZA L739 and L787 is cited in GT-50; the broker's GTT statuses and refusal texts in GT-11, GT-02 |
+| A06 or A10 (DUPLICATE_SYMBOL) | none | The guarantee that adoption's symbol match relies on (CGM L286-287) is cited, not verified. GT-23; section 12 |
+| A09 (price helpers, capital) | A09 PD-05, PD-19, PD-29, FL-09, XC-10 | PD-05 unchecked helper result on the GTT legs (GT-01, GT-02; AU2 records its side); PD-19 `calc_gtt_limit_price` calls (GT-46, GT-01); PD-29 positive tick on this route (GT-36); FL-09 `release_used` once per trade through the close gate only (GT-15, GT-16, GT-41; AU4 records its side); XC-10 delivery switches (GT-33) |
+| A10 (OP, FEE, OM files) | FH-08 non-DELIVERY branches (AU1's); FH-37 | The callers' handling of the placer's exceptions (GT-02); `_place_co_tgt_exit` with no `is_gtt` test and the LIMIT_TRIPLE default (GT-03); the exit retry's TGT-only route and its memory-only queue and TTL (GT-08, GT-32); FH-34 `_finalize_cnc_gtt` inside A10's file (GT-07); OM L284's `exits_verified` UPDATE (GT-07); FH-37 `rehydrate_fill_map` cited only (GT-03); a late fill event for a closed trade (GT-26, not traced) |
+| A12 (order reconciler) | none (call sites and checks cited) | Monitor call sites ORC L437, L687, L705 and cadence ORC L335, L663, L683-684 (GT-36, GT-48); the delivery exclusion and "spurious" SL comment ORC L860-870 and the G5b and CHECK9 consequences (GT-04, GT-08, GT-18); CHECK1's classification of a closed carried trade and the "mirrors CHECK1" exit-price claim (GT-13, GT-45; not compared); `_check_cnc_overnight_positions` at start-up (ORC L428, cited in GT-32) |
+| A13 (kill switch) | none | The hard kill reached through the fill path's emergency exit (GT-02); the M2 soft kill, call and consequence (CGM L723; GT-24, GT-40) |
+| A14 (alerts) | none | Alert delivery on the calling thread and a silent return with no notifier (CGM L742-750; GT-40, GT-50); alert wording in GT-13, GT-16, GT-21, GT-24 |
+| A15 (daily trade review) | none | The report's reading of `exits_verified` (reports/daily_trade_review.py L489, L550), cited in GT-07 |
+| A19 (T2 script) | OIR T2 entry (A19's) | What scripts/t2_cnc_gtt_realtest.py constructs and calls in A11 code (GT-28); its CANCELLED write at script L345 (GT-11, GT-27) |
+| AU1 | FH-08 non-DELIVERY branches; R-49 | AU1 records FH-08's other branches and its side of R-49 (A09 PD-19); AU5's side is GT-46 |
+| AU2 | P2-M02; L1-084; R-49 | P2-M02's side of the TGT-only retry (GT-08); AU2's sides of A09 PD-05 and PD-19 (AU5: GT-01, GT-02, GT-46) |
+| AU3 | L1-025; L1-040 (disposition in AU3) | AU3 records its part of A03 Q-09 (AU5: GT-22, GT-05); AU5's added side of A04 RD-12 is GT-49 |
+| AU4 | L1-052, L1-089, R-41; R-10 (disposition in AU4) | AU4 records the exit-fill sides; AU5's GTT sides: GT-42, GT-14 (L1-052, R-41), GT-15, GT-16, GT-41 (L1-089), GT-09 (R-10) |
+| AU6 | L1-025 | AU6 records its part of A03 Q-09 (AU5: GT-22) |
+| AU7 (P7 consolidation) | P7-S129, P7-S130 (OPEN FOR RAMA) | Races and interleavings on the GTT route are handed for consolidation (GT-06, GT-32, GT-23); the records that depend on the two open questions are listed in section 10 |
 
 ## 6 Totals
 STATUS: IN PROGRESS

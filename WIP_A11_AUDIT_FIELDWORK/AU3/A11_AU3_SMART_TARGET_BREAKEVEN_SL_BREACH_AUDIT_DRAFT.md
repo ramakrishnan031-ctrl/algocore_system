@@ -816,6 +816,101 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-16 — STM's CRITICAL threshold has no wired callback and STM has no notifier: the "alert" is a log line; the no-CO-row failure never reaches the threshold test (ISSUE)
+- Area and flow: STM's failure alerting (STUDY 5.2): `_maybe_fire_critical` L767-L783; failure paths L549-L558,
+  L601-L615, L682-L697; main.py L2973-L2988; core/logger.py L33.
+- Issue category (and categories examined): failure handling; intended against actual; weakness (operator alerts).
+  Examined also: consistency across components (where alerts are sent), flow and state (the counter).
+- Intended behaviour and source: AU3-IS-009 (STM ST10 L30-L31 "3 consecutive modify failures -> CRITICAL log +
+  on_critical_failure. Successful modify resets counter."; STM L540 "Failure tracked per-trade; 3 consecutive ->
+  CRITICAL + callback."; SYS L646 "CRITICAL alert after this many consecutive modify failures"); AU3-IS-047
+  (core/logger.py L33 "Does not send alerts (handled by alerts/telegram_notifier.py)").
+- Actual code path: STM L771 `if failures >= self._max_modify_failures` logs CRITICAL (L772-L776) and calls
+  `on_critical_failure` when set (L777-L783); main.py L2973-L2988 passes no `on_critical_failure` (default None, STM
+  L94) and the constructor takes no notifier (STM L86-L99); the test is repeated on every failure at or above the
+  threshold (no latch), so each further failure logs CRITICAL again; the no-CO-row path increments the counter
+  (L549-L553) and logs ERROR (L554-L557) without calling `_maybe_fire_critical`.
+- Actual behaviour and effective value: committed `max_modify_failures: 3` (SYS L646; FACT about the file). An
+  operator receives nothing from STM itself; whether any log watcher forwards CRITICAL lines is outside AU3's files
+  (A14) and not established here. A trade whose CO row is missing fails on every candle with ERROR lines only.
+- Evidence and reasoning: lead: P3-S043, P3-S052. ST10 and the configuration comment describe an alert and a
+  callback; the wiring supplies neither, and the logger states that it sends no alerts.
+- Result and classification: ISSUE. FACT (the wiring and the paths); HISTORICAL (the sources). KNOWN DEFECT
+  considered: (a) holds (the threshold is implemented); (b) holds (with no callback wired the threshold yields only
+  log lines, certain); (c) fails (no registrable trade on the committed wiring); (d) holds (ST10 and SYS L646 state
+  an alert and a callback). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade). It concerns operator alerts and the detection of a
+  stop that cannot be trailed, so it is not minor.
+- Owner: A11; A01 (the constructor's wiring); A14 (alerting, cross-reference only).
+- Cross-reference: P3-AP14; SB-09, SB-10, SB-12, SB-40.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-17 — OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback: a trade registered with token 0 is never trailed (ISSUE)
+- Area and flow: FH-05 branch 2, the token passed at registration (OP L2212-L2221); STM `register_trade` L237-L300,
+  `_on_candle_close` L358-L373, `_recompute_on_reconnect` L804-L811.
+- Issue category (and categories examined): intended against actual (the comment against STM); consistency across
+  components; weakness (silent). Examined also: flow and state, failure handling.
+- Intended behaviour and source: AU3-IS-018 (OP L2221 "cache miss; smart_tgt tolerates 0 (LTP lookup fallback)");
+  AU3-IS-004 (STM ST6 L23-L24 "candle_store fires fn(CandleData) for all symbols. Filter by instrument_token.").
+- Actual code path: OP L2212-L2221 sets `token = 0` when no instrument cache is set or the lookup raises; STM stores
+  the token unchecked (L268; SS L2259 inserts it); the candle filter keeps a trade only when
+  `info["instrument_token"] == candle.instrument_token` (L366-L370), which no instrument's candle satisfies for
+  token 0; the recompute reads `get_candles(0, ...)`, gets nothing and logs a WARNING (L804-L811); STM reads a quote
+  only in `_startup_ltp_check` (L855): there is no LTP lookup on the trail path; the registration's INFO line
+  (L296-L300) does not show the token.
+- Actual behaviour and effective value: a CO trade registered with token 0 is tracked and persisted but never
+  trailed, with no message saying so.
+- Evidence and reasoning: lead: P3-S014; A10 AL-06; A05 IN-02 (Open Issues Register A05-02, cited only). The comment
+  promises a fallback that STM does not implement.
+- Result and classification: ISSUE. FACT (the paths); HISTORICAL (the comment). KNOWN DEFECT considered: (a) fails
+  (no mechanism handles a 0 token; the fallback the comment names does not exist). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade and a cache miss).
+- Owner: A10 (the comment and the token lookup in OP); A11 (STM's behaviour); A05 (the instrument cache).
+- Cross-reference: P3-AP15; FH-05 branch 2; L1-094; SB-02.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-18 — STM rounding: the two docstrings disagree on direction (the code follows L731-L732); STM's own fallback tick is the literal 0.05; the three classes' tick guards differ (ISSUE with MATCH parts)
+- Area and flow: tick rounding of the trailed stop (STUDY 5.2, 5.8): STM L57 (imports), `_modify_co_sl` L542-L545
+  and L569-L574, `_round_sl_to_tick` L727-L765; ZA L1105-L1113; BEM `_tick_for` L104-L112; SBM `_tick_for`
+  L72-L80; orders/price_math.py L27.
+- Issue category (and categories examined): intended against actual (conflicting docstrings); logic and calculation
+  (rounding direction, guards); consistency across components (the literal against DEFAULT_TICK; the adapter's
+  snap). Examined also: weakness (NaN and infinite ticks).
+- Intended behaviour and source: AU3-IS-006 (STM L542-L545 "Directional round (ceil for LONG, floor for SHORT) so
+  tick-snap always tightens SL -- never retreats below current_sl. If rounding collapses the advance to a no-op, skip
+  the modify silently."); AU3-IS-007 (STM L731-L734 "LONG: round DOWN (conservative - less likely to trigger
+  prematurely) SHORT: round UP (conservative - less likely to trigger prematurely) Fallback to tick=0.05 with WARNING
+  if instrument_cache unavailable."; test L1584-L1585 "FIX-044: LONG SL rounds DOWN to tick (conservative
+  rounding)."); AU3-IS-017 (STM L125-L128, the instrument cache is wired "so the broker does not reject every update
+  with "invalid trigger_price""); AU3-IS-039 (ZA L1093-L1096 "`symbol` (when given) lets the adapter snap price +
+  trigger_price to the instrument tick").
+- Actual code path: STM L57 imports `_round_down_to_tick` and `_round_up_to_tick` from broker/slippage_engine; L739
+  reads the cached tick; `tick_size <= 0` (L740-L741) or an exception (L742-L743) gives None, and None becomes the
+  literal 0.05 with a WARNING (L746-L751); LONG rounds down (L754-L755), any other direction up (L756-L757);
+  `_modify_co_sl` then compares the rounded stop with `current_sl` and skips a non-advance (L571-L574). A NaN tick
+  passes `tick_size <= 0` and reaches the helper; +inf passes too. BEM and SBM use `tick if tick and tick > 0 else
+  DEFAULT_TICK` (BEM L110; SBM L78), which rejects NaN and lets +inf through; DEFAULT_TICK is 0.05
+  (orders/price_math.py L27). The adapter re-snaps the trigger to the nearest tick when given the symbol (ZA
+  L1108-L1113).
+- Actual behaviour and effective value: the code follows L731-L732 (LONG down, SHORT up) and the FIX-044 test; the
+  "never retreats below current_sl" promise of L542-L545 is kept by the comparison after rounding, not by the
+  rounding direction (MATCH parts). The docstring at L542-L545 states the opposite direction (ISSUE part). The
+  literal 0.05 equals DEFAULT_TICK at the baseline but is a separate value.
+- Evidence and reasoning: lead: P3-S041, P3-S042, P3-S107, P3-S108; A04 CG-11, CG-27; A09 PD-02; A05 IN-03. Two
+  docstrings in one file conflict; the later-numbered FIX-044 text and its test match the code, but neither names
+  and replaces the other.
+- Result and classification: ISSUE with MATCH parts. FACT. KNOWN DEFECT: not considered: (a) fails (no mechanism; a
+  wording conflict). For a NaN tick the data shape is not established (SB-33).
+- Severity or impact: at the committed values the docstring conflict changes no protective order; the NaN and +inf
+  cases are Latent (they need cache values not established).
+- Owner: A11; A04 (the slippage helpers, CG-11; the adapter's snap, CG-27); A09 (DEFAULT_TICK, PD-02); A05 (the
+  cache's values, IN-03).
+- Cross-reference: P3-AP11; L1-053, L1-062, L1-083, R-42; SB-33.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

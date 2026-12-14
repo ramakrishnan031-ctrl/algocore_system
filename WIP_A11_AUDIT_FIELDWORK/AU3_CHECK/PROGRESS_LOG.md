@@ -5,3 +5,4 @@
 14-Dec-2026 15:48 IST AU3 checker reading: code read at 970aabf (STM L1-L896, BEM L1-L419, SBM L1-L295 in full; OP, main.py, SS, SCH, EC call sites); next: EV-P3 statements, then record verdicts
 14-Dec-2026 15:54 IST AU3 checker reading: cited sources and missed intent sources checked (contract, forward_shadow scoping, SYSTEM_MAP, integrity_audit, schema header); no record verdict yet; next: remaining cited lines, then section A
 14-Dec-2026 15:54 IST AU3 checker backup 'AU3 checker reading sources' SAVED AND VERIFIED at 6fba1576
+14-Dec-2026 16:02 IST AU3 checker section D in progress (D.1 to D.3 written; AU3C-IS-001 to AU3C-IS-018); records not yet started

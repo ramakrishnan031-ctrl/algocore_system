@@ -982,6 +982,94 @@ path that runs only with a switch setting other than the committed one.
 - Depends on: none.
 - Rama: no.
 
+##### XF-31 — After a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as EOD_SQUAREOFF, and a resting row marked CANCELLED while live is not rehydrated (ISSUE, latent)
+- Area and flow: STUDY 6.11 (H31); restart: the fill-map rehydration (FH-37, cited only: call site and use) as it meets
+  the structure exit's rows.
+- Issue category (and categories examined): consistency (across a restart); flow and state (categories examined:
+  intended against actual, flow and state, consistency across components, weakness).
+- Intended behaviour and source: the rehydration exists so "a post-restart exit fill closes the trade in DB" (AU4-IS-057,
+  main.py L3953-3954; OP L775-782); SEM's comment says the flatten's fill closes the trade "identical to the EOD
+  squareoff exit path" (AU4-IS-019); SE7 "Stateless across restart: the EXITING status covers in-flight exits durably"
+  (AU4-IS-009).
+- Actual code path: main.py L3955 (`order_placer.rehydrate_fill_map(store)`, before `order_monitor.start()` L3960);
+  OP.rehydrate_fill_map L773-839 (cited only: SL, TGT and EOD rows of SS L1057-1077, statuses PENDING, SUBMITTED, OPEN,
+  PARTIAL, TRIGGER_PENDING, no trade-status filter; protocol from the trade, L830); SEM L479-501 (the 'EOD' row,
+  status 'OPEN'); SEM L396-402 (CANCELLED written whatever the broker answered, XF-04); OP L2299, L2328, OM L105-109
+  (EOD → EOD_SQUAREOFF → OWN_EOD).
+- Actual behaviour and effective value: FACT (FH-37 cited): a flatten row still 'OPEN' at a restart (unfilled, or
+  written 'OPEN' after its fill, XF-08) gets a fill-map entry as an EOD leg with protocol LIMIT_TRIPLE; a fill then
+  reported under that broker id is closed by `_handle_exit_fill` as EOD_SQUAREOFF/OWN_EOD with MIS costing, unlike the
+  same fill before a restart (XF-09: EXITING, then A12's CHECK1 as CLOSED_MANUAL). FACT: a resting SL or TGT row that SEM
+  marked CANCELLED while the order stayed live is outside the five statuses and is not rehydrated, so its later fill
+  finds no entry. Whether the monitor re-tracks such rows is FH-37's (P7); fills during the downtime: UNKNOWN / NOT
+  ESTABLISHED.
+- Evidence and reasoning: lead: P4-S173, P4-S175, P4-S176. OP L773-839 (cited); SS L1057-1077; SEM L396-402,
+  L479-501; OM L105-109.
+- Result and classification: ISSUE (the same order is classified and closed differently depending on whether a restart
+  came between placement and fill; a live leg recorded CANCELLED drops out of recovery). KNOWN DEFECT not considered:
+  (a) fails (no mechanism makes the two routes agree).
+- Severity or impact: latent (switch setting). Not minor: it bears on closure classification, recovery and restart.
+- Owner: A11 (SEM's rows and the exit-fill close); P7 / A10 (rehydration, FH-37, cited only (D-49, D-52 D1)); A12
+  (CHECK1 classification, pointer).
+- Cross-reference: P4 AP-37; FH-37 (cited only (D-49, D-52 D1)); XF-04; XF-08; XF-09; P4-S185 (l) in XF-38.
+- Depends on: none.
+- Rama: no.
+
+##### XF-32 — None of the routes that leave a trade open after its exit leg filled alerts the operator (ISSUE, with MATCH parts)
+- Area and flow: STUDY 6.5, 6.8 and 6.11 (H32); errors and outcomes that leave a trade open after its exit leg filled.
+- Issue category (and categories examined): failure handling; weakness (operator awareness) (categories examined:
+  intended against actual, failure handling, consistency across components, weakness).
+- Intended behaviour and source: "get_trade returning None is unrecoverable: log CRITICAL and return (no close, no
+  release). Reconciler is the backstop" (AU4-IS-046, OP L2286-2287); "Does not send alerts (handled by
+  alerts/telegram_notifier.py)" (AU4-IS-074, core/logger.py L33). No source states that these routes alert.
+- Actual code path: OP L2314 (get_trade exception, XF-18); L2315-2320 (missing trade: CRITICAL log, return); L2379-2385
+  (ceiling or missing trade inside close_trade: WARNING, XF-26); L2386-2392 (any other close exception: CRITICAL log,
+  return); SEM L462-501 (the flatten's fill reaches no closing handler, XF-09). core/logger.py L33, L266-275 (a
+  standard logger; no alert bridge was found in core/ or alerts/, section 1.1).
+- Actual behaviour and effective value: FACT: each route ends with a log line (CRITICAL, WARNING or none) and no
+  notifier call; the CRITICAL lines do not reach the operator's alert channel through the logger. The structure exit's
+  break alert is sent before the flatten's outcome is known (XF-10); the orphan path's alert is main.py's (XF-55).
+- Evidence and reasoning: lead: P4-S179. OP L2314-2320, L2379-2392; SEM L462-501; core/logger.py L33.
+- Result and classification: ISSUE, with MATCH parts (the missing-trade route does what AU4-IS-046 says: CRITICAL log,
+  reconciler as backstop; no route alerts the operator although a filled exit has left the trade open: a weakness of
+  operator awareness the code demonstrates). KNOWN DEFECT not considered: (a) fails (no alert mechanism on these
+  routes).
+- Severity or impact: not minor: it bears on operator awareness and on the detection of an unprotected or unrecorded
+  position.
+- Owner: A11 (the exit-fill handler and SEM); A14 (alerting, pointer); A12 (the backstop, pointer).
+- Cross-reference: P4 AP-38; XF-09; XF-10; XF-18; XF-26.
+- Depends on: P7-S132 (OPEN FOR RAMA), for the get_trade-exception route only (SQ3, as XF-18); the other routes do
+  not depend on it.
+- Rama: no.
+
+##### XF-33 — SEM's "mirror" comments cite stale lines and claim behaviour the code does not copy; two status-set constants are unused (ISSUE, minor)
+- Area and flow: STUDY 6.2, 6.3 and 6.9; intent sources in SEM's comments (comments and line references that do not
+  match the baseline code).
+- Issue category (and categories examined): intended against actual (stale or contradictory intent sources);
+  consistency across components (categories examined: intended against actual, consistency across components).
+- Intended behaviour and source: "Status sets (mirror the existing call sites verbatim so behaviour is identical). SL-leg
+  lookup live set → breakeven_manager.py:382-398; resting-exit cancel set → kill_switch.py:976-981" (AU4-IS-012, SEM
+  L72-76); "mirror kill_switch.py:956-963" (L350) and "mirror kill_switch.py:971-1017" (L366-367) (AU4-IS-016).
+- Actual code path: SEM L73-76, L350, L366-367; KS L950-1020 (the kill-state persistence and load, `_persist_state` and
+  `_load_state_from_store`), KS L1521 (the EXITING mark), KS L1598 (the resting-exit cancel), KS L1642-1654 (its guarded
+  CANCELLED write, "M-C8"); orders/breakeven_manager.py L382-398 (cited by P4-S150 as about 10-25 lines off its SL
+  query); SEM L75-76 (`_SL_LIVE_EXCLUDE`, `_RESTING_EXIT_EXCLUDE`, defined and never used: the queries at L372 and L609
+  repeat the literals; search of SEM).
+- Actual behaviour and effective value: FACT: the kill-switch line references point to unrelated code at the baseline;
+  the kill switch's mark and cancel are at KS L1521 and L1598, and both are guarded where SEM's are not (XF-03, XF-04).
+  FACT: the two constants are unused. The two other references (smart_tgt_manager.py L861-878 and
+  breakeven_manager.py L104-112, SEM L545, L648-649) match at the baseline (lead: P4-S150 as checked).
+- Evidence and reasoning: lead: P4-S150 (as corrected at check). SEM L72-76, L350, L366-367; KS L950-1020, L1521-1543,
+  L1598-1654.
+- Result and classification: ISSUE (stale and contradictory intent sources, named; the substantive differences are
+  recorded in XF-03 and XF-04). Not considered: (a) fails (no mechanism; wording and references only).
+- Severity or impact: minor (basis: comments, line references and two unused names; they change no protective order,
+  exit, close, stored status or capital figure, and the behaviour they misdescribe is recorded in XF-03 and XF-04).
+- Owner: A11 (SEM's texts); A01 (A01 M-31's stale descriptions, the A11 side here).
+- Cross-reference: P4 AP-41; L1-008 (A01 M-31, A11 side); XF-03; XF-04.
+- Depends on: none.
+- Rama: no.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

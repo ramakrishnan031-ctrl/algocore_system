@@ -16,3 +16,4 @@
 14-Dec-2026 16:15 IST AU4 checker section D done; 10 families, AU4C-IS-001 to 006, 4 corrections; effect_telemetry line refs corrected to L14-15 and L24-26 in sections A and D; saved
 14-Dec-2026 16:16 IST AU4 checker section E done; 47 items checked and saved
 14-Dec-2026 16:18 IST AU4 checker section F done; totals recomputed; saved
+14-Dec-2026 16:20 IST AU4 checker section G done; 12 open points with verdicts; saved

@@ -278,7 +278,136 @@ Original fields are quoted unchanged from EV-HO (ellipses are EV-HO's own); noth
 | G P3-S001..P3-S118 + P3-M01..P3-M05 (123 statements) | all 123 read in full (EV-P3 L1-L1794). Statements without a source or wrong at the baseline: none found wrong; one reading note (P3-S113 against SB-21) and the observations listed in section 11 |
 
 ## 3. ISSUE and UNKNOWN records
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues after SB-03
+
+##### SB-01 — `smart_tgt.enabled` gates nothing: STM is built with a literal True and OP's gate does not read the key (ISSUE)
+- Area and flow: construction and wiring (STUDY 5.1, 5.7): main.py L2973-L2988 builds STM; OP's STM registration
+  gate (FH-05 branch 2); OP's ORDER PLACED alert text.
+- Issue category (and categories examined): intended against actual; consistency across components. Examined also:
+  flow and state (which gates remain in STM), failure handling (none involved), weakness (the alert text).
+- Intended behaviour and source: AU3-IS-001 (SYS L642 "master switch; if false, OrderPlacer skips SmartTgt wiring");
+  AU3-IS-002 (CL L1687 "master switch; if False, OrderPlacer skips register_trade"); AU3-IS-012 (STM ST12 L34
+  "enabled=False or disable(): register/candle/reconnect all no-op"); AU3-IS-047 (OP L861-L862 "Smart TGT monitoring:
+  ACTIVE (FIXED mode)" when `smart_on`, else "Smart TGT monitoring: disabled").
+- Actual code path: main.py L2979 `enabled=True` (the same constructor reads `app_config.system.smart_tgt` for
+  `volume_dependent_trails` L2986 and `max_modify_failures` L2987, not for `enabled`); STM L105 stores it and tests it
+  at L167 (`start`), L254 (`register_trade`), L308 (`unregister_trade`), L340 (`on_reconnect`), L363
+  (`_on_candle_close`); `disable()` L228-L231 is the only writer after construction and has no non-test caller (git
+  grep of `.disable()` outside tests: none for STM); OP's gate L2204-L2208 tests the protocol, the manager and the
+  config object, not `enabled`; the only code reader of the key on a trading path is OP L1746-L1750
+  (`getattr(self._smart_tgt_config, "enabled", False)`) feeding the alert text OP L861-L862; the dashboard reads it
+  for display (ops_dashboard/backend/services/capacity.py L127, L303-L308).
+- Actual behaviour and effective value: committed SYS L642 `enabled: true` (FACT about the file). With true or false
+  STM is enabled and OP's gate behaves the same; only the ORDER PLACED text changes. Production value UNKNOWN / NOT
+  ESTABLISHED (SB-33).
+- Evidence and reasoning: lead: P3-S001, P3-S011, P3-S012, P3-S017, P3-S028, P3-S097; A01 C36a; A02 K-28. Both
+  configuration sources say a false switch makes OP skip the manager; neither STM nor OP's gate reads it, so the false
+  case differs from intent. At the committed value the alert says monitoring is ACTIVE while STM can receive no trade
+  on the committed wiring (SB-02).
+- Result and classification: ISSUE. FACT (the wiring and the readers); HISTORICAL (the sources); INTERPRETATION (the
+  effect at the committed value). KNOWN DEFECT: not considered: (a) fails (no mechanism reads the key at the gate or
+  in STM).
+- Severity or impact: the switch's own effect is Latent (it needs `enabled: false`, not the committed value). At the
+  committed value the ORDER PLACED text states "ACTIVE" for trades that STM cannot receive (SB-02): an operator-
+  awareness impact, so the finding is not minor.
+- Owner: A11 (STM's own gates); A01 (main.py L2979); A10 (OP's gate and the alert text); A02 (the key); A14 for the
+  alert's wording (cross-reference only).
+- Cross-reference: P3-AP01; L1-004, L1-015; R-24 (SB-40); SB-02, SB-39.
+- Depends on: none.
+- Rama: whether the switch was meant to govern STM and the alert text would need Rama's intent (section 8, Q1).
+
+##### SB-02 — STM receives no trade on the committed wiring: OP's CO_PLUS_TGT gate is never met and no restart route adds one (ISSUE)
+- Area and flow: how a trade enters STM (STUDY 5.1): OP's entry-fill handler, FH-05 branch 2 (OP L2201-L2240); STM's
+  start-up recovery (STM L161-L204); OP's fill-map rehydration (OP L810-L825).
+- Issue category (and categories examined): intended against actual; consistency across components; flow and state.
+  Examined also: failure handling (OP L2232-L2240), weakness (a constructed, started manager with nothing to do).
+- Intended behaviour and source: AU3-IS-005 (STM ST1 L11 "Trail via CO trigger_price modification, not cancel-replace
+  (P8_P13)"; STM L45 "Does not modify LIMIT_TRIPLE trades (CO only per P8_P13)"; CO L42 "Does not modify the CO SL
+  after placement (smart_tgt_manager's job)"); AU3-IS-046 (OP L2201-L2203 "BL-7d: register CO_PLUS_TGT trades with
+  SmartTgtManager for SL trailing. LIMIT_TRIPLE legs have static SL orders already at the broker; CO legs have a
+  CO_TRIGGER that needs server-side trail updates."); AU3-IS-037 (CO L12 "Per P8/P13: CO is the default protocol for
+  intraday strategies."; 13 of 16 strategy files `order_protocol: "CO_PLUS_TGT"`); AU3-IS-038 (13 strategy files
+  `smart_tgt_enabled: true`); AU3-IS-001 (`enabled: true`). Later sources: AU3-IS-032 (EM, "Frozen 01-Aug-2026",
+  L184-L190: smart_tgt "state: expected-dormant", reason "starved — protocol never assigned (order_placer.py:949
+  unconditional default, X6); modify_order 0 ever; exits thread CLOSED"; EM rule 3, L11-L13: "A dormant entry going
+  acted>0 is a MISMATCH — never edit the state to silence it without the decision that makes the new behaviour
+  intended."); AU3-IS-037 (CO L111-L112 "CO is declared by 12/15 YAMLs and discarded at :949 (X6)"); AU3-IS-034
+  (docs/audit/audit_05jul2026.md L706 "Decide trailing intent: if wanted, wire BreakevenManager ...; if not, delete it
+  and the SmartTgt wiring — one SL owner"); AU3-IS-035 (docs/audit/integrity_audit_2026.md L1266-L1269
+  "structurally unreachable under the forced LIMIT_TRIPLE — running-but-starved").
+- Actual code path: OP L572 `default_order_protocol: str = "LIMIT_TRIPLE"`, stored L617; main.py L3061-L3087 passes
+  no `default_order_protocol`; OP L961 `order_protocol = self._default_protocol` (git grep of `default_order_protocol`
+  and `.order_protocol` outside tests finds no other selection site); the `_FillEntry` protocol is copied from the
+  placement (OP L530); OP L2204-L2208 `fill_entry.order_protocol == "CO_PLUS_TGT" and self._smart_tgt_manager is not
+  None and self._smart_tgt_config is not None`; OP L818-L820 skip every row whose leg is not SL, TGT or EOD, so no
+  ENTRY fill after a restart reaches the gate; STM `start()` recovers only `smart_tgt_state` rows (STM L173; SS
+  L2304-L2306), and the only INSERT into that table is SS L2259, called only from STM L283 (`register_trade`).
+- Actual behaviour and effective value: every committed entry is LIMIT_TRIPLE, so the gate is false for every fill;
+  STM is constructed (main.py L2973), started (main.py L3976) and fed candle callbacks for an empty `_tracked`; no
+  stop is trailed. FACT about the code; production behaviour UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P3-S011, P3-S012, P3-S017, P3-S022; A10 AS-01; A07 XS-19. The design and configuration
+  sources intend CO trades to be trailed; the later registry and audit texts record dormancy as the expected state and
+  defer any change to a decision; the code resolves the conflict towards dormancy. A reading as "MATCH with a recorded
+  conflict" (the registry is later-dated and names STM) is tenable; the record is an ISSUE because the registry states
+  a telemetry expectation pending "the decision that makes the new behaviour intended" (EM L11-L13; audit L706) while
+  the committed configuration (SYS L642; 13 strategy files) still says enabled. Both readings are put to Claude
+  (section 12).
+- Result and classification: ISSUE. FACT (the wiring); HISTORICAL (the sources); INTERPRETATION (the reading of the
+  conflict). KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false
+  for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented
+  set-up); (d) contested (EM L184-L190 records dormancy as expected). Not given.
+- Severity or impact: at the committed values no position's stop is trailed; the initial protective orders are not
+  STM's (AU1's subject). The alert text claims monitoring ACTIVE (SB-01).
+- Owner: A11 (STM's reachability); A10 (protocol selection and the gate; AS-01); A01 (wiring); A07 (the strategy
+  field).
+- Cross-reference: P3-AP02; FH-05 branch 2; L1-004, L1-091 (added side, disposition in AU1), L1-094 (STM part), R-44;
+  SB-01, SB-17, SB-14, SB-31.
+- Depends on: none.
+- Rama: whether stop trailing was intended on the live system would need Rama's intent (section 8, Q2).
+
+##### SB-03 — BreakevenManager: never constructed (MATCH with a recorded conflict), and its registration gate cannot open even if wired (ISSUE with a MATCH part)
+- Area and flow: BEM's reachability (STUDY 5.1, 5.3): OP FH-05 branch 1 (OP L2173-L2199); OP's unregister on exit
+  (OP L2517-L2526); candle-close registration.
+- Issue category (and categories examined): intended against actual; consistency across components; flow and state.
+  Examined also: weakness (the per-strategy thresholds never reach BEM), failure handling (OP L2194-L2199).
+- Intended behaviour and source: AU3-IS-022 (BEM L5 "Milestone-based SL advancement for LIMIT_TRIPLE trades."; BM1
+  L12 "LIMIT_TRIPLE protocol only"; BM7 L18-L19 "Thresholds configurable per strategy"; usage L67-L68 "candle_store
+  fires: mgr.on_candle_close(candle)"); AU3-IS-023 (OP L2173 "FIX-132 Item 8: register LIMIT_TRIPLE trades with
+  BreakevenManager."; strategies/schema.py L103-L104 "Trailing SL (FIX-132 Item 8): milestone-based SL advancement ---
+  Applies to LIMIT_TRIPLE protocol"). Later sources naming BEM: AU3-IS-033 (PATHS.md L408, in the section "S&R V2
+  Phase B (SNR-V2, 27-Jun)" of L399: "Single SL owner | the structure-exit controller is the ONLY SL-leg writer — do
+  NOT co-enable any `strategy.trailing_sl_enabled` (BreakevenManager stays dormant/unwired)"); AU3-IS-032 (EM
+  L335-L338: "state: expected-absent", "NEVER constructed — 0 refs in main.py (X6); exits thread CLOSED. Census must
+  flag as NEVER-CONSTRUCTED [expected]"); AU3-IS-025 (BEM L394-L396 "LATENT: main.py never constructs a
+  BreakevenManager, so order_placer's reference is always None and register_trade() is never called").
+- Actual code path: no non-test constructor or importer of BEM (searches of 1.1; `BreakevenManager(` appears only in
+  tests; main.py has no reference); OP L577 `breakeven_manager: Optional[Any] = None`, stored L622; main.py
+  L3061-L3087 passes none; gate OP L2174-L2179: protocol LIMIT_TRIPLE (true on every committed entry), manager not
+  None (false), `getattr(fill_entry, "strategy_obj", None) is not None` (false for certain: `_FillEntry.__slots__`
+  OP L498-L503 has no `strategy_obj`, so no instance can carry it), `trailing_sl_enabled` (absent from all 16
+  strategy files; schema default False, strategies/schema.py L105). The candle store's close callbacks are registered
+  only by STM (STM L151, L171) and main.py L3944 (`_persist_candle`); nothing registers BEM's `on_candle_close`.
+- Actual behaviour and effective value: BEM receives no trade by any route; even if constructed and passed to OP, the
+  `strategy_obj` condition stays false, so the FIX-132 registration never happens and the `trailing_sl_*` values
+  (read only at OP L2190-L2192) never reach BEM. OP's unregister (L2518-L2526) runs only with a manager (never).
+- Evidence and reasoning: lead: P3-S007, P3-S053, P3-S055, P3-S057; A10 AL-06; A10 AX-07; A05 XC-06. Dormancy: the
+  earlier activation sources (FIX-132) conflict with later texts that name BEM and state that it stays dormant or
+  absent (PATHS.md L408; EM L335-L338); the later texts replace the activation intent: MATCH with a recorded conflict
+  (A10 AX-07 reads the same texts for OP's reference). Gate: by the semantics of `__slots__` the guard can never hold,
+  so BEM wired as FIX-132 describes would still receive nothing; a defect the code itself demonstrates: ISSUE.
+- Result and classification: ISSUE with a MATCH part. FACT (no constructor; the slots); HISTORICAL (the sources).
+  KNOWN DEFECT considered for the gate: (a) holds (the guard is implemented); (b) holds (`getattr(..., "strategy_obj",
+  None)` is None for every `_FillEntry`); (c) fails (BEM is not constructed on the committed wiring); (d) fails (the
+  later sources intend BEM to stay unwired, so the outcome does not contradict every intent source). Not given.
+- Severity or impact: none at the committed wiring (BEM absent). The gate defect is Latent (it needs a constructed
+  BEM, a wiring the committed set-up does not produce).
+- Owner: A11 (BEM's reachability and registration side); A10 (the guard and `_FillEntry`; AL-06); A01 (wiring); A02
+  (the strategy fields).
+- Cross-reference: P3-AP20; FH-05 branch 1; L1-094, L1-068 (BEM part), L1-010 (`trailing_sl_*`), L1-087 (SB-41),
+  R-53; SB-24, SB-32.
+- Depends on: none.
+- Rama: not needed for the static facts; whether BEM was meant to run only if Claude finds the later "stays dormant"
+  texts insufficient (section 8, Q3).
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

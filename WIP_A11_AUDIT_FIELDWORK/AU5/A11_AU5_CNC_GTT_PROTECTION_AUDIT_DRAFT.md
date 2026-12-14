@@ -310,7 +310,129 @@ STUDY section 7's opening file name; CGM L472's internal line citation as intent
   contradiction found (section 12 would hold one).
 
 ## 3 ISSUE and UNKNOWN records
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at GT-01 onward
+
+##### GT-01 — The GTT leg prices are sent unchecked, and the placer's docstring omits the helper's ValueError (ISSUE, latent)
+- Area and flow: STUDY 7.2; the placer's price construction in place_for_fill (fill path, exit retry, monitor's
+  recreate).
+- Issue category (and categories examined): logic and calculation; failure handling; intended against actual
+  (docstring). Examined also: consistency across components (the A09 helper's contract), weakness.
+- Intended behaviour and source: the placer's docstring says place_for_fill "Raises BrokerError on a missing LTP or a
+  C8 distance/straddle violation." (AU5-IS-003); the A09 helper's docstring states its own "Raises: ValueError:
+  exit_side not BUY/SELL, trigger_price <= 0, or offset_pct < 0." and the SELL formula "limit = trigger * (1 -
+  offset_pct), round DOWN" (AU5-IS-016); the C8 comment says the validation exists "so we surface a clear error
+  instead of a broker reject" (CG L30-32). No source states that a computed leg price may be 0.0 or that a leg
+  limit may sit above its SELL trigger.
+- Actual code path: CG `place_for_fill` L114-121 (tick L114, triggers rounded "nearest" L115-116, limits
+  `calc_gtt_limit_price` L117-118, LTP L120, `_validate_trigger_distance` L121); PM `round_to_tick` L30-57 and
+  `calc_gtt_limit_price` L220-252; ZA place_gtt L702-754 (A04's).
+- Actual behaviour and effective value: FACT: nothing between L117-118 and the broker call (L131-138) checks a limit
+  for positivity, finiteness, or its position against its trigger. A SELL limit is `trigger * (1 - offset)` floored to
+  the tick (PM L246-247); when that product is below one tick the floor gives 0.0 (PM L53-57, ROUND_FLOOR), and the
+  0.0 limit is passed to place_gtt. A non-positive trigger (a `sl_price` or `tgt_price` that rounds to 0.0 or below)
+  makes the helper raise ValueError (PM L242-243) before any broker call; ValueError is not BrokerError. The
+  straddle and distance tests compare triggers with the LTP only (CG L253-262), so a positive trigger with a 0.0
+  limit passes them. Committed values (FACT about the file): `gtt_sl_limit_offset_pct: 0.03` (SYS L205),
+  `sl_limit_offset_pct: 0.005` (SYS L204); production values UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P5-S019, P5-S020, P5-S027; CG L109-121; PM L230-252. INTERPRETATION: with the
+  committed offsets a SELL limit floors to 0.0 only for a trigger below about one tick divided by (1 - offset) (about
+  0.05 for a 0.05 tick), so the case needs a price input far below the committed instruments' normal range; the
+  ValueError route needs a non-positive SL or target from the fill path. The docstring's "Raises BrokerError" is
+  incomplete: the callers' handling of the ValueError is GT-02. The broker's answer to a 0.0 leg is UNKNOWN / NOT
+  ESTABLISHED (P5-S117 (c); A04).
+- Result and classification: ISSUE (latent). FACT (code); INTERPRETATION (reach). KNOWN DEFECT considered: (a) holds
+  (the placer computes and sends leg prices); (b) fails (a 0.0 leg is sent, but whether it fails depends on the
+  broker's answer, not certain); (c) not established (a server answer whose form is not established; no source says
+  the placer handles a sub-tick trigger); (d) not reached. Not given.
+- Severity or impact: latent: the case needs a trigger near one tick or a non-positive trigger, inputs other than the
+  committed or established ones. Not minor: if reached it changes the protective order sent (a 0.0 SELL limit) or
+  sends the position to the emergency exit (GT-02).
+- Owner: A11 (the placer's checks); A09 (the helper's contract, unchanged); A04 (the broker's refusal of a price of 0
+  or less, interface).
+- Cross-reference: AP-03; AP-30 (CG L109-110); L1-084 (A09 PD-05, AU5's GTT placer side); L1-037 (A04 OA-25, A11
+  side); R-49 (A09 PD-19, A11 side; GT-46); GT-02.
+- Depends on: none.
+- Rama: Rama's intent would be needed only on whether the placer was meant to check its leg prices; nothing is raised.
+
+##### GT-02 — The placer's own refusals and the helper's ValueError go to the emergency exit and the hard kill, while broker LTP rejections go to the retry (ISSUE, with MATCH parts)
+- Area and flow: STUDY 7.3; the hand-back of a place_for_fill exception to OP's fill path (`_place_limit_triple_exits`)
+  and to the exit retry (`_retry_limit_triple_exits`), on a DELIVERY trade.
+- Issue category (and categories examined): failure handling; consistency across components. Examined also: intended
+  against actual, flow and state.
+- Intended behaviour and source: the straddle refusal's own text says "(SL/TGT already breached at fill — handle via
+  emergency exit)" (AU5-IS-008); OP's failure policy says "place_deferred_exits raises BrokerError → position is live
+  with NO SL. This is a capital-protection breach. Fire kill_switch.hard_kill" (AU5-IS-021); FIX-061's classifier is
+  meant for broker LTP validation errors, "error code 16418 or message contains "Trigger price" or "LTP cannot be
+  validated"", and keeps SL-unplaceable errors on "the emergency-close + hard_kill path (position cannot be stopped)"
+  (AU5-IS-022); the distance refusal's text says it pre-empts a broker reject: "a trigger is within 0.25% of LTP ...
+  Kite rejects" (CG L258-262; AU5-IS-008). No source states which route a missing LTP or a distance refusal in the
+  placer should take.
+- Actual code path: CG `_fresh_ltp` L236-248, `_validate_trigger_distance` L250-262; FEE L151-156 (no try); OP
+  `_place_limit_triple_exits` L2896-2945 and `_is_ltp_validation_error` L3330-3359; OP `_retry_limit_triple_exits`
+  L3575-3648; OP `_add_to_exit_retry` L3361-3429.
+- Actual behaviour and effective value: FACT: the placer raises `BrokerError` built from a message only, for no LTP
+  (CG L247-248), a straddle failure (CG L254-257) or a distance failure (CG L259-262); none of the three messages
+  contains "trigger price" or "ltp cannot be validated" (they say "no LTP", "OCO triggers must straddle LTP", "a
+  trigger is within"), and none carries a `kite_status_code`; the helper's ValueError (GT-01) and any exception other
+  than BrokerError or OrderRejectedError are not tested at all (OP L3344). So `_is_ltp_validation_error` returns False
+  and the fill path logs CRITICAL, runs `_emergency_market_exit` and the hard kill (OP L2921-2945); in the exit retry
+  the same exceptions take the non-LTP branch, also to the emergency exit and the hard kill (OP L3630-3648). A broker
+  rejection carrying code 16418 or the two texts (OP L3346-3357) goes to the memory-only retry queue instead (OP
+  L2911-2919, L3386-3395).
+- Evidence and reasoning: lead: P5-S036, P5-S037, P5-S039. MATCH part: a straddle refusal at fill reaching the
+  emergency exit is what its own text intends (AU5-IS-008), and BrokerError leading to the hard kill is what OP's
+  failure policy states (AU5-IS-021). ISSUE part (INTERPRETATION): the same condition is routed two ways by its
+  origin: the placer's distance refusal, written to pre-empt a broker reject, sends the position to the emergency exit
+  and the hard kill, while the broker's own rejection of a trigger too near the LTP, if worded with "trigger price" or
+  coded 16418, would be retried; and the placer's "no LTP" refusal, a transient absence of a quote, is not treated as
+  the LTP-validation case FIX-061 retries. Which texts and codes the broker returns for GTT actions is UNKNOWN / NOT
+  ESTABLISHED (P5-S117 (d)).
+- Result and classification: ISSUE, with MATCH parts. FACT (routes); INTERPRETATION (inconsistency). KNOWN DEFECT
+  considered: (a) holds (the classifier); (b) holds for the routing (by the classifier's code the placer's messages
+  never match); (c) holds (the refusals arise under the committed set-up whenever a DELIVERY fill meets no quote or a
+  trigger within 0.25% of the LTP); (d) fails: OP's failure policy (AU5-IS-021) and the straddle text (AU5-IS-008)
+  support the emergency route. Not given.
+- Severity or impact: not minor: the route decides between a retry of the protection and a market exit plus a hard
+  kill of the system. No severity word beyond that.
+- Owner: A11 (the hand-back handling inside A10's file, FH-08 and the fill-path branches as audited by A11); A10 (the
+  files); A04 (the broker's texts and the translation); A13 (the hard kill, call and consequence).
+- Cross-reference: AP-05; GT-01; GT-08; L1-084 (A11 side); the exit retry's memory-only queue (GT-32).
+- Depends on: P7-S130 (OPEN FOR RAMA), for the exit-retry half only (the memory-only exit-retry queue as it affects a
+  DELIVERY trade).
+- Rama: Rama's intent would be needed on which route a missing quote or a too-near trigger at a DELIVERY fill was
+  meant to take; nothing is raised.
+
+##### GT-03 — The CO_PLUS_TGT exit path does not test `is_gtt`; no trade entered by this process reaches it (ISSUE, latent)
+- Area and flow: STUDY 7.3; OP `_place_co_tgt_exit` after FEE's DELIVERY branch.
+- Issue category (and categories examined): consistency across components; flow and state. Examined also: intended
+  against actual, failure handling.
+- Intended behaviour and source: FEE's comment calls its DELIVERY test "the SINGLE centralized gate — all order_placer
+  call sites (full / partial / retry) flow through here" (AU5-IS-019); docs/locked_decisions.yaml S6 says the
+  positional strategies use "order_protocol: LIMIT_TRIPLE (CO not available for CNC)" (AU5-IS-017); the three
+  DELIVERY strategy files declare `order_protocol: "LIMIT_TRIPLE"` (AU5-IS-018).
+- Actual code path: OP `_place_co_tgt_exit` L3128-3326 (FEE call L3190-3201, except L3202-3220, product resolver
+  L3223-3234, TGT row and tracking after it); callers OP L1889-1890, L2079-2080, L2164-2165 (only when
+  `fill_entry.order_protocol == "CO_PLUS_TGT"`); OP L572 (`default_order_protocol: str = "LIMIT_TRIPLE"`), L617, L961
+  (`order_protocol = self._default_protocol`); main.py L3061 (OrderPlacer built without `default_order_protocol`).
+- Actual behaviour and effective value: FACT: `_place_co_tgt_exit` has no `is_gtt` test, unlike OP L2951 and L3652;
+  if FEE returned a GTT result here, the path would go on to persist and track a TGT row built from "gtt:<id>"
+  values. FACT: every trade entered by this process carries LIMIT_TRIPLE (OP L961 with the default L572, main.py
+  L3061), so the CO dispatch is not reached by a new trade; a CO_PLUS_TGT fill-map entry could come only from A10's
+  rehydration of a stored row (OP L830; FH-37, cited only (D-49, D-52 D1)), which needs a row from an earlier
+  configuration (UNKNOWN / NOT ESTABLISHED).
+- Evidence and reasoning: lead: P5-S038, P7-S129, P7-S004 (re-proved above). INTERPRETATION: two of the three callers
+  of FEE that can receive a GTT result test it and one does not, against FEE's comment; at the committed wiring the
+  untested caller is not reached.
+- Result and classification: ISSUE (latent). FACT; INTERPRETATION. KNOWN DEFECT considered: (a) fails (the CO path has
+  no GTT handling); (c) fails at the committed wiring (a wiring the documented set-up does not produce); whether any
+  documented option could produce it is the question of P7-S129, not decided here. Not given.
+- Severity or impact: latent: needs a CO_PLUS_TGT fill-map entry for a DELIVERY trade, a wiring other than the
+  committed one. Not minor if reached (protective rows and tracking would be wrong).
+- Owner: A11 (the hand-back handling); A10 (OP, the protocol default and the rehydration).
+- Cross-reference: AP-06; AP-30 (FEE L146-150); GT-37; GT-08.
+- Depends on: P7-S129 (OPEN FOR RAMA).
+- Rama: whether the plan checks if any documented option can set CO_PLUS_TGT for a DELIVERY strategy is P7-S129's
+  open question (Rama); nothing is raised.
 
 ## 4 MATCH records
 STATUS: IN PROGRESS

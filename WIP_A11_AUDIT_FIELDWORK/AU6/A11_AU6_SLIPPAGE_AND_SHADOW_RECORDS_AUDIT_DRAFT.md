@@ -317,7 +317,49 @@ Common basis for every slippage-recorder record below: no key switches the recor
 - Depends on: none.
 - Rama: not needed.
 
-STATUS: IN PROGRESS (records SH-01 to SH-18 written; continues at SH-19)
+##### SH-19 — Column meanings: `market_execution_context.ltp` holds the fill price, `captured_at` is the insert time, `recent_range_pct` and `exchange_timestamp` are never written, and `leg` takes values the schema comment does not list (ISSUE)
+- Area and flow: STUDY 8.2 and 8.6; `_record_context` and `_on_order_filled`'s rows.
+- Issue category (and categories examined): intended against actual (what each column holds); names (the column name `ltp`); consistency (schema comments against writes). Examined also: time sources, the quote fields read. Not applicable: concurrency.
+- Intended behaviour and source: AU6-IS-020 (core/schema.sql L1121-1122 "TABLE 33: market_execution_context — ... Bid/ask/spread at execution"; L1130 `ltp REAL`; L1129 `captured_at TEXT`; L1138 `recent_range_pct REAL`; L1071 `exchange_timestamp TEXT` in TABLE 31; L1057 `leg TEXT NOT NULL, -- ENTRY / SL / TGT`); orders/slippage_recorder.py L6 ("market_execution_context-- best-effort bid/ask/spread at fill (Priority-2)"); against AU6-IS-032 (orders/slippage_recorder.py L30-32: "an unresolved leg still has to write something. It must not be "ENTRY": that silently relabels SL/TGT/EOD fills as entries") and AU6-IS-034 (tests/unit/test_slippage_recorder.py L203-210, an unresolvable order's leg is "UNKNOWN").
+- Actual code path: orders/slippage_recorder.py L150 (`self._record_context(trade_id, order_id, ev.symbol, leg, actual)`: the fill price passed as `ltp`); L171-172 (the quote's `last_price` used only when `ltp is None`); L177 (`"captured_at": now_ist().isoformat()` at insert time, after any limiter wait); L175-182 (no `recent_range_pct`); L127-148 (no `exchange_timestamp`; `leg` from the orders row or "UNKNOWN", L133); core/state_store.py L2548-2552 (`_MEC_COLS` lists `recent_range_pct`); orders/order_placer.py L410-411 (`_LEG_EOD = "EOD"` among OP's valid legs, so an orders row can carry "EOD").
+- Actual behaviour and effective value: `ltp` is the order's average fill price whenever the event carried one, not a market last price; `captured_at` is the recorder worker's insert time; `recent_range_pct` and `exchange_timestamp` are NULL in every row; `leg` can be "EOD" or "UNKNOWN" besides the three values the schema comment lists. A15's dashboard code records the never-written `exchange_timestamp` too (ops_dashboard/backend/readers/db_reader.py L1840-1844, a HISTORICAL legacy text).
+- Evidence and reasoning: lead: P6-S022, P6-S025, P6-S027, P6-S028 (re-proved). For `leg`, the recorder's own comment and test state the "UNKNOWN" choice deliberately, so the schema comment is the stale source there (named, not counted separately).
+- Result and classification: ISSUE (the named column `ltp` and the "at execution" capture do not hold what their names and comments state; two columns are never written; the `leg` comment is stale against AU6-IS-032). FACT; INTERPRETATION (`captured_at` after a limiter wait). KNOWN DEFECT not considered: (a) fails (no mechanism writes a market LTP when a fill price exists, or the two unwritten columns).
+- Severity or impact: not latent. "Minor" not given: the context rows are the stated input to the spread-against-slippage analysis (docs/slippage_intelligence.md L46-50, AU6-IS-043), and a reader taking `ltp` as a market price would mis-measure.
+- Owner: A11 (the recorder's writes); A03 (the schema comments).
+- Cross-reference: P6 AP-20; SH-25 (no reader of the table).
+- Depends on: none.
+- Rama: not needed.
+
+##### SH-20 — The enrichment docstring says "all None on any miss" while a failure of the second read keeps the first read's values (ISSUE, minor, with MATCH part)
+- Area and flow: STUDY 8.2; `_enrich_order`.
+- Issue category (and categories examined): consistency (docstring against code); failure handling (partial results). Examined also: the key (broker id), the event's trade id precedence. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-019 (orders/slippage_recorder.py L248-250 "(leg, order_type, qty_requested, placed_at, trade_id, signal_id, strategy, tolerance_fraction_used, tolerance_source) from orders + trades; all None on any miss — never raises."; L252-257 "the lookup MUST key on ev.broker_order_id ... orders.trade_id is NOT NULL, so a hit always yields the parent trade").
+- Actual code path: orders/slippage_recorder.py L263-284: one try around both reads; the orders row's values are assigned at L270-273 before the trades read at L275-277; `except Exception: pass` at L283-284; the event's trade id wins over the orders row's (L272-273).
+- Actual behaviour and effective value: a failure of the trades read leaves `leg`, `order_type`, `qty_requested`, `placed_at` and the trade id filled and the strategy and tolerance fields `None`; a miss of the orders row with the monitor's empty `ev.trade_id` leaves everything `None` and skips the trades read. "Never raises" holds (the MATCH part).
+- Evidence and reasoning: lead: P6-S019, P6-S020 (re-proved).
+- Result and classification: ISSUE (the "all None on any miss" clause does not describe the partial case). FACT; INTERPRETATION. KNOWN DEFECT not considered: (a) fails (no mechanism; the docstring's clause).
+- Severity or impact: minor, basis: the partial result keeps more correct data than the docstring promises; no order, exit, close, stored trading status, capital figure, alert, detection, recovery step or audit-trail field changes, and the row's NULL strategy fields are the same as on a full miss.
+- Owner: A11.
+- Cross-reference: P6 AP-21; SH-16.
+- Depends on: none.
+- Rama: not needed.
+
+##### SH-21 — Fill figures substituted by the monitor reach the recorder unmarked and are stored as raw facts (ISSUE, latent)
+- Area and flow: STUDY 8.2, 8.6 (G28); the monitor's `OrderFilled` on COMPLETE; the recorder's row; the roll-up through the trades row.
+- Issue category (and categories examined): intended against actual (substituted values recorded as facts); consistency across components (monitor and recorder). Examined also: the resulting slippage figures, `is_partial`. Not applicable: threads.
+- Intended behaviour and source: AU6-IS-018 (core/schema.sql L1043 "Append-only raw FACTS only"); AU6-IS-020 (L1061 `actual_price REAL, -- avg fill price`; L1065 `filled_qty`); AU6-IS-045 (docs/locked_decisions.yaml L429-430, `broker_is_truth`: "The broker is the source of truth for orders, positions, and capital."); A04 MO-05's own intent sources (`broker_is_truth`, `fail_fast_no_silent`, as that record cites them; unchanged).
+- Actual code path: broker/order_monitor.py L989-990 (`final_qty = filled_qty if filled_qty > 0 else entry.qty`; `final_price = avg_price if avg_price > 0 else entry.expected_price`), L996 (slippage from the substituted price), L1006-1007 (published); core/events.py L93-107 (no field marks a substitution); orders/slippage_recorder.py L123-126, L139-142 (the recorder takes the figures as given).
+- Actual behaviour and effective value: when the broker's price was 0, `actual_price` equals `intended_price`, `slippage_rs` is 0.0 and `slippage_pct` NULL (SH-18); when the expected price was also 0.0, both prices and `slippage_rs` are NULL; when the broker's quantity was 0, `filled_qty` is the tracked quantity and `is_partial` is 0 unless that is below `orders.qty_requested`. The roll-up inherits the same figures through the trades row (orders/order_placer.py L2340, P6-S039 as checked). The recorder cannot tell a substituted figure from a real one.
+- Evidence and reasoning: lead: P6-S038, P6-S039, P6-S096 item (7) (re-proved at the monitor and event lines above).
+- Result and classification: ISSUE (A11 side: substituted values enter the raw-facts layer unmarked, against AU6-IS-018 and AU6-IS-045). FACT; INTERPRETATION. KNOWN DEFECT not considered at A11's side: (a) fails (the recorder has no mechanism to detect a substitution); A04 MO-05's classification is unchanged.
+- Severity or impact: latent (the case needs a COMPLETE answer from the broker with a zero quantity or price, a server answer not established, P6-S137 (h)). "Minor" not given: record integrity.
+- Owner: A04 (the monitor's substitution, A04 MO-05); A11 (the recorder as consumer); A10 (the exit-fill consumer, AU4's side of L1-048).
+- Cross-reference: P6 AP-22; L1-048 (A04 MO-05; also AU4); SH-18, SH-23.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+STATUS: IN PROGRESS (records SH-01 to SH-21 written; continues at SH-22)
 
 ## 4. MATCH records
 

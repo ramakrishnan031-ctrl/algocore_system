@@ -1661,8 +1661,8 @@ No record of the STUDY, of another topic or of this audit's inputs is changed; t
    correct file. Mis-sourced name; no effect on the statements.
 3. CGM L472 (comment inside `_gather`) says "`held == 0` (:489) is the SOLE door to _finalize_gtt_exit"; at 970aabf
    the `held == 0` tests are at CGM L505 (triggered and flat) and CGM L519 (flat), and both lead to
-   `_finalize_gtt_exit`. An intent text with a stale internal line citation; the reasoning it states holds (GT-10's
-   MATCH part on the clamp).
+   `_finalize_gtt_exit`. An intent text with a stale internal line citation; the reasoning it states (the same-day sale clamped to zero, CGM L482) holds; GT-10
+   records the held figure itself.
 4. P5 CHECK A's correction of AP-01 and AP-30 (CG L9-12 is the "Phase 1 scope" text, not a gate) is carried into
    GT-33 and AU5-IS-001 as corrected; no further correction found.
 5. P7-S129's statement that KNOWN DEFECT conditions (a) and (c) fail for the CO path agrees with GT-03's own
@@ -1677,4 +1677,50 @@ No record of the STUDY, of another topic or of this audit's inputs is changed; t
    every statement this audit relied on was re-proved from the code at the lines cited in the records.
 
 ## 12 Scope notes and open points for Claude
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+AU5 decides nothing for the project; each point is for Claude.
+
+1. Recorded deviation (BRIEF_AUDIT_COMMON section 8): five records, GT-28 to GT-32, were written between two saves
+   (14-Dec-2026 18:21 and 18:22 IST, about one minute apart), more than the three-record limit. The work was saved
+   and backed up at 18:22 IST (SAVED AND VERIFIED) and logged in AU5/PROGRESS_LOG.md (18:23 IST line). No work was
+   lost; every other save in this session held three records or fewer.
+2. Why records depend on the OPEN FOR RAMA items (section 10): each audits static facts that the open question
+   concerns, without answering it. P7-S129 (GT-03): `_place_co_tgt_exit` (OP L3128 onward) has no `is_gtt` test while
+   OP L2951 and L3652 have one; whether any documented option can set CO_PLUS_TGT for a DELIVERY strategy is the open
+   question, and GT-03's reach depends on it. P7-S130 (GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47): the
+   exit-retry queue is memory only (OP L650); a GTT placed without its gtt_state row is met by the adoption prepass
+   (CGM L159-253) and logged by the sweep (CGM L339-346); A12's start-up check reads broker positions only (ORC
+   L755-756). Whether A12 examines the first case at the handoff, or P7's record is enough, is the open question; the
+   records state the A11-side facts only.
+3. A12 scope (pointer, not audited): what G5b and CHECK9 do for a DELIVERY trade that has no ACTIVE gtt_state row
+   (after a failed recreate, GT-18, or a failed persist, GT-04), given ORC's exclusion builds its set from ACTIVE rows
+   only (ORC L860-870) and calls such an SL "spurious" (ORC L863). A12's side.
+4. The "Mirrors the reconciler's CHECK1 resolution" claim (CGM L694) was not compared with A12's CHECK1 exit-price
+   code; GT-45 and GT-14 audit the A11 side only. A12's side.
+5. The ops dashboard reads `needs_review` (ops_dashboard/backend/readers/db_reader.py L972); whether an operator view
+   or tool was meant to clear the latch (GT-20) is outside the A11 code read here. Pointer only.
+6. The exit retry's TTL comment (OP L444-449) rests on "G5b (~15-30s recovery SL) + the reconciler duplicate-exit/CHECK
+   defense have already protected the position"; for a DELIVERY trade those checks are excluded only when an ACTIVE
+   gtt_state row exists (ORC L860-870), and a dropped DELIVERY retry is found by no A11 code (GT-32). Whether the
+   premise was meant to cover DELIVERY trades is A10's and A12's to examine; GT-32 depends on P7-S130.
+7. Applicability of the closure vocabulary contract (docs/closure_source_contract.md L3, L14-20, L30-37, L61; created
+   2026-07-26, after the P2 GTT code of 25-Jun-2026) to the GTT monitor is not stated by any source found; GT-13's
+   KNOWN DEFECT is contested on this point and GT-17 records the missing axes. Whether the contract binds the monitor
+   is for Claude (or Rama, if Claude so decides) to settle; nothing is decided here.
+8. The DUPLICATE_SYMBOL guarantee that adoption's symbol match relies on (CGM L286-287) was not verified (A06's or
+   A10's code). GT-23 records the binding as designed.
+9. P7-S132 (not audited in AU5): its SQ2 (a rate-limit abort during shutdown routing a first placement to the emergency
+   exit and the hard kill, main.py L1629, L1773-1776) would, for a DELIVERY trade, pass through `place_gtt`'s limiter
+   (ZA L739, before its try) and then the route GT-02 describes. GT-02 does not depend on P7-S132 and does not audit
+   that case; noted so that AU2, AU4 and AU7 can see the GTT leg.
+10. `round_trip_costs_or_zero` (broker/cost_calculator.py) was not re-audited; GT-42 audits the GTT close's call and
+    arguments only (AU4's and A04's sides).
+11. P5-S121 (F-17 allocation note, SQ-1 P5 side) is carried unchanged; no new evidence or clear contradiction found
+    (2.6 (c)).
+12. OP's default protocol LIMIT_TRIPLE (OP L572, L617, L961) with main.py L3061 building OrderPlacer without a
+    protocol argument is relied on for GT-03 (P7-S004); not re-audited beyond those lines.
+13. No legacy test was run (static reading only); tests are cited as HISTORICAL statements of intent (AU5-IS-055 to
+    AU5-IS-057).
+14. Tool and clone checks: both tool pins MATCH at start, on resume (17:56 IST) and before every backup; clone checks at
+    the end are in 1.1 (b).

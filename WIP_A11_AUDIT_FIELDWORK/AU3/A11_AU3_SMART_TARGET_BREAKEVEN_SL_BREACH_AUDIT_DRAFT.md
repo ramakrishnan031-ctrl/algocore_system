@@ -911,6 +911,81 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: not needed.
 
+##### SB-19 — The per-strategy `smart_tgt_*` fields are read by no code, while the `smart_tgt_state` comments name them as the source and the loader's docstring says per-strategy values are not supported (ISSUE)
+- Area and flow: configuration read by STM (STUDY 5.7): strategies/schema.py L98-L101 and L236-L241; the 16 files of
+  config/strategies/; SCH L722-L723; CL L1675-L1679; OP L2230-L2231.
+- Issue category (and categories examined): intended against actual; consistency across components (conflicting
+  sources). Examined also: weakness (a switch per strategy that does nothing).
+- Intended behaviour and source: AU3-IS-019 (SCH L722 "from strategy.smart_tgt_trail_trigger_pct", L723 "from
+  strategy.smart_tgt_trail_step_pct"; CL L1675-L1679 "Per-strategy overrides are intentionally NOT supported here —
+  today all intraday strategy YAMLs use identical values (trigger_pct=0.005, step_pct=0.003). When a future
+  requirement demands per-strategy trails, add the override mechanism here rather than scattering YAML-reading logic
+  across the codebase."); AU3-IS-038 (13 files `smart_tgt_enabled: true`, 3 `false`, the three positional files
+  stating at L3 "no smart_tgt"; all 16 `smart_tgt_trail_trigger_pct: 0.005`, `smart_tgt_trail_step_pct: 0.003`).
+- Actual code path: the git grep of 1.1 finds no reader of `smart_tgt_enabled`, `smart_tgt_trail_trigger_pct` or
+  `smart_tgt_trail_step_pct` outside their definitions (strategies/schema.py L99-L101) and validator (L236-L241);
+  OP L2230-L2231 passes the system values `self._smart_tgt_config.trigger_pct` and `.step_pct`; STM stores them in
+  the `trigger_pct` and `step_pct` columns (STM L283-L295; SS L2259-L2270) whose comments name the strategy fields.
+- Actual behaviour and effective value: at the committed values the system values (SYS L643-L644) equal every
+  strategy file's values (FACT about the files), so no number differs; a strategy's `smart_tgt_enabled: false` would
+  not keep its CO trade out of STM.
+- Evidence and reasoning: lead: P3-S095, P3-S097; A02 T-14. The schema comments and the loader docstring conflict on
+  the source of the two values; the code follows the loader docstring; neither text names or dates the other.
+- Result and classification: ISSUE. FACT (no reader; the values in the files); HISTORICAL (the sources). KNOWN
+  DEFECT: not considered: (a) fails (no mechanism reads the fields).
+- Severity or impact: no numeric effect at the committed values; Latent if a strategy value or a strategy's
+  `smart_tgt_enabled: false` were relied on.
+- Owner: A02 (the fields, T-14); A11 (the consumer side); A07 (the strategy files); A03 (the schema comments).
+- Cross-reference: P3-AP28; L1-010 (AU6 records its side); SB-02, SB-40.
+- Depends on: none.
+- Rama: whether per-strategy trail values or switches were intended would need Rama's intent (section 8, Q5).
+
+##### SB-20 — STM's volume-dependent branch is an empty placeholder and its comments say candle volume is "always 0", while the store sums tick volume (ISSUE with a MATCH part)
+- Area and flow: STM's candle processing and the volume switch (STUDY 5.2, 5.7): STM L107-L110 and L379-L402; CL
+  L1681-L1684, L1690; SYS L645; main.py L2966-L2968; CS L50-L63.
+- Issue category (and categories examined): intended against actual (documentation); consistency across components.
+  Examined also: logic and calculation (no volume use), weakness.
+- Intended behaviour and source: AU3-IS-040 (STM L108-L109 "FIX-026: master kill-switch for volume/VWAP-based trail
+  logic. Currently CandleData.volume is always 0 (LF11), so this is preventive."; STM L382-L385 "Future
+  volume/VWAP-based trail enhancements should check self._volume_dependent_trails and candle.volume > 0 ... Currently
+  no such logic exists (LF11: volume always 0)."; CL L1681-L1684 "FIX-026: volume_dependent_trails is a master
+  kill-switch for any future volume/VWAP-based trail logic. Currently CandleData.volume is always 0 (LF11), so this
+  flag is preventive."; SYS L645 "FIX-026: master kill-switch for volume/VWAP-based trail logic").
+- Actual code path: main.py L2967-L2968 passes each tick's `volume` to `candle_store.on_tick`; CS L63 `self.volume +=
+  volume`; STM L397-L402 `if self._volume_dependent_trails and hasattr(candle, 'volume') and candle.volume > 0: pass`;
+  no trail decision reads volume; committed `volume_dependent_trails: false` (SYS L645; FACT about the file).
+- Actual behaviour and effective value: the switch is honoured (no volume logic exists and the flag is false: MATCH
+  part); the comments' statement that volume is always 0 does not describe the store at the baseline (ISSUE part).
+- Evidence and reasoning: lead: P3-S030, P3-S034, P3-S094; A05 CA-01; A05 CA-14.
+- Result and classification: ISSUE with a MATCH part. FACT (the paths); HISTORICAL (the comments). KNOWN DEFECT: not
+  considered: (a) fails (no mechanism; wording).
+- Severity or impact: none at the committed values (no trail decision reads volume).
+- Owner: A05 (the store, CA-01, CA-14); A11 (STM's comments); A02 (the loader's comment).
+- Cross-reference: L1-058, R-13; SB-40.
+- Depends on: none.
+- Rama: not needed.
+
+##### SB-21 — Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES`, and OP's `new_trade_id` import (ISSUE)
+- Area and flow: module hygiene (STUDY 5.2; OP, A10's file): STM L50, L64, L98; OP L21, L232, L996;
+  orders/order_manager.py L208.
+- Issue category (and categories examined): weakness (dead names that suggest behaviour the code no longer has).
+  Examined also: intended against actual (the replacement comment), consistency.
+- Intended behaviour and source: AU3-IS-041 (STM L98 "FIX-142: configurable (was hardcoded
+  _MAX_CONSECUTIVE_FAILURES)"; OP L21 "OP4 -- trade_id assigned via core.ids.new_trade_id() inside place().").
+- Actual code path: STM L50 `import math` with no `math.` use; STM L64 `_MAX_CONSECUTIVE_FAILURES = 3`, named only in
+  the L98 comment (the threshold is `self._max_modify_failures`, L107); OP L232 imports `new_trade_id`, named
+  elsewhere in OP only in the docstring L21; OP L996 obtains the id from `self._om.create_trade(...)`, whose body
+  assigns `trade_id = new_trade_id()` (orders/order_manager.py L208).
+- Actual behaviour and effective value: no behaviour; a reader of STM L64 could take 3 as a fixed limit, while the
+  configured value (SYS L646) governs. OP4's wording is not wrong as corrected P3-S113 reads it.
+- Evidence and reasoning: lead: P3-S052, P3-S113.
+- Result and classification: ISSUE. FACT. KNOWN DEFECT: not considered: (a) fails (no mechanism).
+- Severity or impact: none (no behaviour).
+- Owner: A11 (STM); A10 (OP's import).
+- Cross-reference: P3-AP29; L1-009 (the OP4 import); SB-16.
+- Depends on: none.
+- Rama: not needed.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

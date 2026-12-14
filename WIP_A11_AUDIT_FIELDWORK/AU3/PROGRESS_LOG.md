@@ -9,3 +9,4 @@
 14-Dec-2026 13:04 IST AU3 writer section 1 done; records none (record plan SB-01 to SB-43 fixed; section 2 next)
 14-Dec-2026 13:05 IST AU3 writer backup 'AU3 writer section 1': SAVED AND VERIFIED wip/a11-fieldwork @ 1ccf99b143241e02117d64474af625d7090201c7
 14-Dec-2026 13:05 IST AU3 writer DEVIATION NOTE: a shell command that began with python3 reading standard input (empty heredoc) was issued by mistake; the permission system blocked it before it ran; nothing executed and no file was touched; not repeated
+14-Dec-2026 13:08 IST AU3 writer section 2 done; records none yet (2.1-2.6 written against record plan SB-01 to SB-43)

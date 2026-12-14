@@ -163,6 +163,89 @@ is changed, reclassified or answered by the draft.
 | D-U-13 | A11-U-13 | CONFIRMED | Static side right (no constructor; BEM L286-L294; SBM L221-L229); kept UNKNOWN / NOT ESTABLISHED (SB-32). |
 | (H34, not a slice line) | P3-S112, P3-S115, P3-S116, P3-S117, P3-S118 | CONFIRMED | Each static side and result right; guards STM L739-L740, BEM L108-L110, SBM L76-L78 confirmed. For P3-S115 the conditional reach of recovered rows is narrowed in SB-33 (section A). |
 
+### B.4 Slice section E (43 lines): E-ID outcome check
+Each function's line range in the slice was checked against 970aabf (STM 22, BEM 11, SBM 10, all ranges as listed).
+"CONFIRMED" means the cited records cover the function and are correct as to it.
+
+| Manifest ID | Function | Verdict | Note |
+|---|---|---|---|
+| E-001 | STM `__init__` L86-L151 | CONFIRMED | SB-01, SB-38, SB-08, SB-16, SB-20. (STM L118-L120, the tripwire comment, is an added source for SB-02: AU3C-IS-012.) |
+| E-002 | STM `set_instrument_cache` | CONFIRMED | SB-39. |
+| E-003 | STM `start` L161-L204 | CONFIRMED | SB-13, SB-12; the callback re-registration (L171) is in SB-38 and the unlocked `_enabled` read (L167) in SB-08, which could be listed too. |
+| E-004 | STM `stop` | CONFIRMED | SB-13, SB-08 (with the stale docstring added in section A). |
+| E-005 | STM `disable` | CONFIRMED | SB-39, SB-08. |
+| E-006 | STM `register_trade` | CONFIRMED | SB-14, SB-02, SB-17. |
+| E-007 | STM `unregister_trade` | CONFIRMED | SB-14, SB-13. |
+| E-008 | STM `tracked_trade_ids` | CONFIRMED | SB-39. |
+| E-009 | STM `size` | CONFIRMED | SB-39. |
+| E-010 | STM `on_reconnect` | CONFIRMED | SB-07. |
+| E-011 | STM `_on_candle_close` L358-L373 | CORRECTED | Add proposed SB-44 (the loop L372-L373 has no `try`, so one trade's exception skips the other matching trades of that candle) and proposed SB-46 (candles arrive only for subscribed tokens). SB-38, SB-17 confirmed. |
+| E-012 | STM `_process_candle` L379-L423 | CORRECTED | Add SB-05 and SB-06 (the best price of L404-L413 is their input; SB-05's area names L404-L415) and proposed SB-44 (a NaN high or low sticks in `best_price`). SB-36, SB-20, SB-07 confirmed. |
+| E-013 | STM `_submit_modify` | CONFIRMED | SB-08. |
+| E-014 | STM `_drain_modify` | CONFIRMED | SB-08. |
+| E-015 | STM `_flush_inflight` | CONFIRMED | SB-08. |
+| E-016 | STM `_compute_target_sl` L494-L530 | CORRECTED | Add proposed SB-44 (`int(NaN)` raises ValueError and `int(inf)` OverflowError at L518; no NaN or infinity test at L500-L516). SB-05, SB-06, SB-36 confirmed. |
+| E-017 | STM `_modify_co_sl` | CONFIRMED | SB-11, SB-10, SB-09, SB-14, SB-16, SB-08, SB-37. |
+| E-018 | STM `_is_terminal_order_error` | CONFIRMED | SB-09. |
+| E-019 | STM `_round_sl_to_tick` | CONFIRMED | SB-18. |
+| E-020 | STM `_maybe_fire_critical` | CONFIRMED | SB-16. |
+| E-021 | STM `_recompute_on_reconnect` | CONFIRMED | SB-07, SB-08. |
+| E-022 | STM `_startup_ltp_check` | CONFIRMED | SB-12. |
+| E-023 | BEM `__init__` | CONFIRMED | SB-25, SB-34. |
+| E-024 | BEM `set_instrument_cache` | CONFIRMED | SB-43. |
+| E-025 | BEM `_tick_for` | CONFIRMED | SB-43, SB-18. |
+| E-026 | BEM `register_trade` | CONFIRMED | SB-43, SB-24, SB-03 (SB-24 gains P3-S056). |
+| E-027 | BEM `unregister_trade` | CONFIRMED | SB-43. |
+| E-028 | BEM `on_candle_close` | CONFIRMED | SB-22. |
+| E-029 | BEM `tracked_ids` | CONFIRMED | SB-43. |
+| E-030 | BEM `_process_trade` | CONFIRMED | SB-22, SB-24. |
+| E-031 | BEM `_compute_partial_lock_sl` | CONFIRMED | SB-43, SB-24. |
+| E-032 | BEM `_advance_sl` | CONFIRMED | SB-25, SB-24, SB-41. |
+| E-033 | BEM `_get_sl_broker_order_id` | CONFIRMED | SB-23. |
+| E-034 | SBM `__init__` | CONFIRMED | SB-04, SB-29; SB-40 (corrected in section A for the buffer parameter, SBM L51) could be listed too. |
+| E-035 | SBM `set_token_map` | CONFIRMED | SB-04, SB-43. |
+| E-036 | SBM `_tick_for` | CONFIRMED | SB-43, SB-18. |
+| E-037 | SBM `on_tick` L82-L100 | CORRECTED | Add proposed SB-45 (the throttled pass runs `_check_breaches` under `_lock` on the live-feed consumer thread with no handler, L96-L100). SB-43, SB-04 confirmed. |
+| E-038 | SBM `_check_breaches` L102-L131 | CORRECTED | Add proposed SB-45 (the lock is held across the query, the alert, the placement and the write). SB-35, SB-29 confirmed. |
+| E-039 | SBM `_get_exposed_trades` | CONFIRMED | SB-26 (proposed SB-45 also covers its unhandled exception). |
+| E-040 | SBM `_fire_emergency_exit` | CONFIRMED | SB-27, SB-29, SB-41 (proposed SB-45 also covers its time under the lock). |
+| E-041 | SBM `_update_trade_exit` | CONFIRMED | SB-28. |
+| E-042 | SBM `fired_count` | CONFIRMED | SB-43. |
+| E-043 | SBM `reset_fired` | CONFIRMED | SB-43, SB-29. |
+
+### B.5 Slice section F (2 lines): FH outcome check
+
+| Manifest ID | Row and branch | Verdict | Note |
+|---|---|---|---|
+| F FH-05 | P3 side, branch 1 (OP L2173-L2199, BEM registration) | CONFIRMED | Audited at A11's side: OP L2174-L2179 gate; OP L577, L622, main.py L3061-L3087 (no manager); OP L498-L503 (no `strategy_obj` slot); SB-03, SB-24. |
+| F FH-05 | P3 side, branch 2 (OP L2201-L2240, STM registration) | CONFIRMED | Audited at A11's side: OP L2204-L2208 gate; L2213-L2221 token; L2222-L2232 register; L2233-L2240 CRITICAL, no re-raise; SB-02 (now MATCH with a recorded conflict for the reachability; the outcome is still recorded), SB-17, SB-14, SB-40. |
+| F FH-38 | P3 side (CO L123-L133) | CONFIRMED | "cited only (D-49, D-52 D1)" with citing record SB-11, as BRIEF_AUDIT_COMMON section 3 requires; no A10 fact re-audited. (Minor: 2.5 says CO L123-L133, SB-11 says CO L122-L135; the slice cell says CO:123-133. Harmonise SB-11 to L123-L133.) |
+
+### B.6 Slice section G (13 lines): STUDY coverage rows
+
+| Manifest ID | STUDY row | Verdict | Note |
+|---|---|---|---|
+| G | STUDY 5.1 | CORRECTED | Add proposed SB-46: the candle and tick source of the managers (EV-P3 section 1.3, P3-S013: ticks reach the store only for subscribed tokens; the only non-test `subscribe()` caller is OP L3404) is a 5.1 subject no draft record covers. |
+| G | STUDY 5.2 | CORRECTED | Add proposed SB-44 (non-finite values in the trail, P3-S035). |
+| G | STUDY 5.3 | CONFIRMED | |
+| G | STUDY 5.4 | CORRECTED | Add proposed SB-45 (SBM's pass on the tick thread, P3-S101, P3-S102, P3-S106). |
+| G | STUDY 5.5 | CONFIRMED | |
+| G | STUDY 5.6 | CONFIRMED | |
+| G | STUDY 5.7 | CONFIRMED | (SB-40 corrected for the SBM buffer key.) |
+| G | STUDY 5.8 | CORRECTED | Add proposed SB-44 (C11 precision and invalid values) and proposed SB-45 (threads, locks, errors). |
+| G | STUDY 5.9 | CONFIRMED | FH-38 cited only via SB-11. |
+| G | STUDY 5.10 | CONFIRMED | Section 2.3 checked in B.2 and E. |
+| G | STUDY 5.11 | CONFIRMED | |
+| G | STUDY 5.12 | CONFIRMED | P7-S121 to P7-S125 carried unchanged as allocation notes; no OPEN FOR RAMA item answered. |
+| G | P3-S001..P3-S118 + P3-M01..P3-M05 (123) | CORRECTED | "all 123 read in full ... none found wrong" may stand, but 16 statements are cited by no record or range (P3-M02, P3-M03, P3-S013, P3-S015, P3-S016, P3-S027, P3-S035, P3-S048, P3-S056, P3-S060, P3-S093, P3-S099, P3-S101, P3-S102, P3-S104, P3-S106). Their subjects are covered in substance by existing records for P3-M03 (SB-08, check 8), P3-S015 (SB-03, SB-04), P3-S027 and P3-S048 and P3-S099 (SB-08), P3-S060 (SB-22, SB-24), P3-S093 (SB-29), P3-S104 (pointer only) and P3-S016 (stored `qty` and `initial_sl` read by no STM logic: FACT, no defect of a section 5.3 kind beyond dead data; no record needed). They are not covered for P3-M02 (now SB-06 and SB-36, section A), P3-S056 (now SB-24), P3-S035 (proposed SB-44), P3-S101, P3-S102, P3-S106 (proposed SB-45) and P3-S013 (proposed SB-46). |
+
+B.7 Totals of section B: 122 slice lines checked; CONFIRMED 108; CORRECTED 14 (A-066, A-082, A-092; E-011, E-012,
+E-016, E-037, E-038; G STUDY 5.1, 5.2, 5.4, 5.8 and the statement-range row; plus none in B, D, F). Count check:
+A 29 (26 CONFIRMED, 3 CORRECTED); B 33 (33 CONFIRMED); D 2 (2 CONFIRMED); E 43 (38 CONFIRMED, 5 CORRECTED); F 2 (2
+CONFIRMED); G 13 (8 CONFIRMED, 5 CORRECTED); total 29 + 33 + 2 + 43 + 2 + 13 = 122; CONFIRMED 26 + 33 + 2 + 38 + 2 + 8
+= 109, CORRECTED 3 + 0 + 0 + 5 + 0 + 5 = 13. (Corrected figures: CONFIRMED 109, CORRECTED 13; the first sentence of this
+paragraph is superseded by this count.) The three added sides are checked in section E.
+
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS
 

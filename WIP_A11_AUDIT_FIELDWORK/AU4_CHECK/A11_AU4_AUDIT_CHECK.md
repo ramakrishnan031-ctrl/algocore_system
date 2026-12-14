@@ -456,7 +456,68 @@ AU3, AU2, AU3, AU5, AU3, AU3). Nothing in another topic's record is changed by t
 | M2 A05 HA-03 (AU3) | equals the EV-HO heading | SEM L204, L214, L286 | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS
+STATUS: DONE (sections 5 to 12 checked; totals recomputed below with this check's verdicts)
+
+Section 5 (handoffs; 14 rows):
+
+| Row | Verdict | Note |
+|---|---|---|
+| A01 | CONFIRMED | |
+| A02 | CONFIRMED | |
+| A03 | CONFIRMED | |
+| A04 | CORRECTED | "the monitor's conflicting texts on exit-leg timeouts (XF-20)" should read "... (A04 MO-16's own subject, cited; XF-20 MATCH on the A11 side)"; add, if Claude accepts proposed XF-60, "get_quote's last price taken without a finite test (XF-60, pointer)". |
+| A05 | CONFIRMED | |
+| A08 | CONFIRMED | |
+| A09 | CONFIRMED | If proposed XF-60 is accepted: add "marketable_limit_price documents only ValueError while Decimal rounding raises InvalidOperation on +inf (XF-60, call only)". |
+| A10 | CORRECTED | "`_FillEntry`'s "not consulted" (XF-36)" should read "`_FillEntry`'s "populated for symmetry" (XF-36 as corrected)"; if proposed XF-61 is accepted add "close_trade's read-back after the commit (XF-61, call side)". |
+| A12 | CORRECTED | "stuck-EXITING resolution of a SEM flatten whose fill closes no trade (XF-09; P7-S132 SQ1)" should cite the allocation note instead: "(XF-09; allocation note P7-S126 / P4-S191)"; add the restart split of A12's own EOD rows (XF-48 as corrected; P7-S132 SQ1 not answered), the docs/closure_source_contract.md writer columns for OWN_EOD and OWN_KILL (AU4C-IS-006; with XF-58), and, if accepted, the stuck-EXITING re-protection after a raise in the flatten (XF-60) and the capital backstop after a skipped release (XF-61). |
+| A13 | CONFIRMED | |
+| A14 | CORRECTED (if accepted) | Add proposed XF-60 (no break alert when the flatten raises) and XF-61 (no exit alert after a committed close whose read-back raised). |
+| A15 | CONFIRMED | |
+| FH-37 | CONFIRMED | Cited only (D-49, D-52 D1); the same rehydration also covers A12's EOD rows (XF-48 as corrected). |
+| Other A11 parts | CONFIRMED | Add for AU7, if XF-60 is accepted: P7-S101 row 9 / P7-S118 point 15 (L1-085 as P7-S101 answers it) as the cross-part side of XF-60. |
+
+Section 6 (totals) recomputed with this check's verdicts (XF-20 RESULT CHANGES TO MATCH; proposed records counted
+separately):
+
+| Result | Draft | Recomputed (XF-01 to XF-59) | If proposed XF-60 and XF-61 are accepted |
+|---|---|---|---|
+| ISSUE | 36 (XF-01 to XF-36) | 35 (XF-01 to XF-19, XF-21 to XF-36) | 37 |
+| ... with MATCH parts | 13 | 12 (XF-20 leaves the list: XF-03, XF-05, XF-06, XF-07, XF-08, XF-14, XF-17, XF-19, XF-26, XF-28, XF-29, XF-32) | 12 |
+| ... with an UNKNOWN part | 8 | 8 (XF-12, XF-13, XF-16, XF-21, XF-22, XF-23, XF-25, XF-27) | 10 (+ XF-60, XF-61) |
+| UNKNOWN / NOT ESTABLISHED | 2 | 2 (XF-37, XF-38) | 2 |
+| MATCH | 21 (XF-39 to XF-59) | 22 (XF-20, XF-39 to XF-59; XF-20 is MATCH on the A11 side with A04 MO-16 cited) | 22 |
+| Records | 59 | 59 | 61 |
+
+KNOWN DEFECT recomputed: given none; contested 1 (XF-22, now on attribution, not (d)); considered and not given 12 (as
+the draft; failing conditions confirmed, section G point 2), 14 with XF-60 and XF-61; "not considered, (a) fails" 22
+(the draft's 23 less XF-20), with the precision notes of section G point 2 (XF-27, XF-29's EXPIRED part, XF-19, XF-28);
+check 12 + 1 + 22 = 35 ISSUE records.
+
+Severity recomputed: "latent" 21 (as the draft; 22 with XF-60); "minor" 6 (as the draft; XF-36's basis is unchanged by
+its correction); "not minor" with no latent word: XF-18, XF-19, XF-22, XF-24, XF-26, XF-27, XF-28, XF-30, XF-32 and XF-29
+(parts), plus XF-61 if accepted; no severity word: XF-20 (now MATCH), XF-37, XF-38.
+
+Kinds table: A 44 = CONFIRMED 37 (8 ending in MATCH records), EXTENDED 6 (1 ending in a MATCH record, A-114/XF-20),
+NARROWED 0, CORRECTED 1 (A-137); B 36; C 0; D 1; E 19; F 8 (35 branch lines); G 15; H 2; total 125 (section B).
+
+Sections 7 to 12:
+
+| Item | Verdict | Note |
+|---|---|---|
+| 7 Could not establish, points 1 to 11 | CONFIRMED | Each point is a runtime, broker or intent fact the code cannot decide. If accepted, add: whether a quote carried an infinite (or, in paper, non-numeric) last price (XF-60); whether close_trade's read-back ever failed after its commit (XF-61). Point 1 may cite AU4C-IS-004 beside AU4-IS-087. |
+| 7 closing paragraph (XF-24, XF-28 runtime) | CONFIRMED | |
+| 8 Draft questions 1 to 3 (not asked) | CONFIRMED | None touches P7-S129, P7-S130 or P7-S132 or the OPEN register entries; question 1's last sentence keeps P7-S132 untouched. |
+| 9 Intent sources (88 rows, AU4-IS-069 unassigned) | CORRECTED | The quotes re-proved in section A are verbatim; corrections 1 to 4 of section D (AU4-IS-043's use; AU4-IS-068 also for XF-22; AU4-IS-037 line precision; AU4C-IS-003 to be registered). Every other AU4-IS ID occurs in at least one record or section besides section 9. |
+| 10 Records depending on P7-S132 | CORRECTED | XF-09's dependency is not supported (section A; section G point 3): 3 records (XF-18, XF-32 for the SQ3 route, XF-48 for SQ1), not 4. P7-S132 stays OPEN FOR RAMA, unanswered. |
+| 11 Records observations | CORRECTED | "No statement was found ... wrong at the baseline" does not hold for P4-S077's last clause (section B, G statements line; section I); precision notes 1 to 5 CONFIRMED (note 2 re-proved: SEM L654 `t if t and t > 0`; ZA L1397 `if tick is None or tick <= 0:`, False for NaN). |
+| 12 point 1 (OWN_KILL) | CONFIRMED | Facts re-proved (XF-58); AU4C-IS-006 adds the contract's writer column (section G point 7). |
+| 12 point 2 (XF-54) | CONFIRMED | See section G point 6. |
+| 12 point 3 (eod_squareoff header) | CONFIRMED | Facts re-proved; add the restart exception (XF-48 as corrected). |
+| 12 point 4 (reachability) | CONFIRMED | Facts re-proved (section G point 5). |
+| 12 point 5 (feed dormancy) | CONFIRMED | See section G point 8. |
+| 12 point 6 (XF-22 contested on (d)) | CORRECTED | The contest stands but on attribution, not on (d) (section A, XF-22; section G point 1). |
+| 12 point 7 (dependencies) | CORRECTED | Three records (XF-18, XF-32, XF-48), not four. |
 
 ## Section G — Open points of BRIEF_AU4_CHECK (one verdict each)
 STATUS: IN PROGRESS

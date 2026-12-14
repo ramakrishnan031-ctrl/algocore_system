@@ -40,3 +40,6 @@
 14-Dec-2026 16:28 IST AU3 checker section A amended: SB-15 CONFIRMED -> CORRECTED (Owner: eod_cleanup.py is A12's per index Appendix A L311, not A19's); A totals now 27 CONFIRMED / 16 CORRECTED
 14-Dec-2026 16:30 IST AU3 checker section F done; draft sections 5-12 item by item, totals recomputed (ISSUE 29, UNKNOWN 3, MATCH 11)
 14-Dec-2026 16:30 IST AU3 checker section D done; D.4 adds AU3C-IS-019 (19 sources added)
+14-Dec-2026 16:30 IST AU3 checker backup 'AU3 checker sections D and F done' SAVED AND VERIFIED at 4caaa1a1
+14-Dec-2026 16:32 IST AU3 checker section G done; open points 1-12
+14-Dec-2026 16:32 IST AU3 checker correction: registry reason lines re-read at 970aabf (STM reason EM L190, BEM reason EM L338, SBM reason EM L342); earlier 'EM L187'/'EM L337' in rows SB-02, D.2, D.3 corrected by sed

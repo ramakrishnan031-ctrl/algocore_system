@@ -759,6 +759,113 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: no.
 
+##### GT-13 — An external close with a resting GTT is finalised as "GTT_EXIT", announced as "closed via GTT", after a delete whose outcome is not checked (ISSUE; KNOWN DEFECT contested)
+- Area and flow: STUDY 7.4 and 7.5; rung 4 of `_handle_row` (GTT active, holding flat) into `_finalize_gtt_exit`.
+- Issue category (and categories examined): intended against actual (closure label and alert); consistency across
+  components (the store's and the closure contract's vocabulary); failure handling (the delete). Examined also: flow
+  and state.
+- Intended behaviour and source: CGM's comment "orphan: GTT still resting but position gone (external close) ->
+  forensic-log + delete the now-pointless GTT + finalise the trade." (AU5-IS-032) and the header "GTT active +
+  holding FLAT -> orphan: forensic-log + delete_gtt + finalise" (AU5-IS-025); SYSTEM_MAP "orphan-active-flat
+  (delete+finalise)" (AU5-IS-049); the header's "GTT triggered + holding FLAT -> GTT_EXIT: finalise trade (3.5) — the
+  PRIMARY delivery exit path, SYSTEM-OWNED (not human)" (AU5-IS-025); the store: "Distinct from CLOSED_MANUAL: a GTT
+  exit is SYSTEM-OWNED, not an external/human close." (AU5-IS-041); the closure contract (dated 2026-07-26, later than
+  CGM's 25-Jun-2026 text): "Suppress the CRITICAL only on POSITIVE evidence that one of our own legs accounts for the
+  close" and `EXTERNAL_UNATTRIBUTED` "nothing of ours accounts for it" (AU5-IS-054); the contract does not list the GTT
+  monitor among its writers.
+- Actual code path: CGM `_handle_row` L519-526 (forensic log L523-524, `_safe_delete_gtt` L525, finalise with
+  `reason="GTT_EXIT"` L526); `_safe_delete_gtt` L714-718 (an exception is logged at ERROR only); `_finalize_gtt_exit`
+  L552 (`mark_trade_closed_gtt(trade_id, exit_reason="GTT_EXIT")`), L597-603 (PositionClosed from
+  "cnc_gtt_monitor"), L610-612 (WARNING alert); sweep L347-357.
+- Actual behaviour and effective value: FACT: a broker GTT still active while `held == 0` (the shares left the account
+  without the GTT firing) leads to a WARNING forensic log line, a delete whose failure is only logged, and a close
+  with exit_reason "GTT_EXIT", a SYSTEM-OWNED PositionClosed, capital release and the WARNING alert "Delivery position
+  <symbol> closed via GTT (trade <id>); ... Capital released."; no CRITICAL alert is sent on this route. If the delete
+  failed, the row is CLEANED and the next pass's sweep deletes the still-live GTT as a leak (CGM L347-357), with a
+  WARNING.
+- Evidence and reasoning: lead: P5-S056, P5-S062. INTERPRETATION: on the code's own evidence (an active, unfired GTT
+  and a flat holding) none of the system's legs accounts for the close, yet it is labelled and announced as the
+  system's GTT exit. The finalisation itself (close, release, CLEANED) is what CGM's comment and the header intend;
+  the label and the alert are what the store's docstring and the later closure contract contradict.
+- Result and classification: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the finalisation with a
+  reason); (b) holds (the label "GTT_EXIT" and the alert text are fixed, so they are wrong for certain whenever the case
+  occurs); (c) holds (CGM L521-522 says the route handles an external close, which can arise whenever the shares are
+  sold outside the system); (d) contested: one tenable reading takes CGM L521-522 and the header, which send the
+  external close through `_finalize_gtt_exit` (whose only reason is "GTT_EXIT"), as intending the outcome; the other
+  takes SS L2424-2428 and the later closure contract as stating that an external close is not a GTT exit and must
+  reach the operator at CRITICAL. Contested; none given.
+- Severity or impact: latent (needs a sale outside the system while the GTT rests). Not minor: the stored exit reason
+  and the closure publication are wrong for the case (audit trail), and the operator is told the system closed the
+  position.
+- Owner: A11 (the rung, the label and the alert); A03 (the store method and its docstring); A12 (closure
+  classification, pointer); A14 (alert delivery, pointer).
+- Cross-reference: AP-16; GT-17 (closure axes); GT-09 (an empty holdings answer reaches the same rung); GT-11; GT-43.
+- Depends on: none.
+- Rama: Rama's intent would be needed on how an external close of a GTT-protected delivery position was meant to be
+  labelled and alerted; nothing is raised.
+
+##### GT-14 — The GTT close's exit price is the last same-symbol, same-side fill of the day, else the LTP, else the entry price, with no product or order filter, no source label and silent errors (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.5; `_resolve_exit_price` and the exit time of `record_gtt_close_financials`.
+- Issue category (and categories examined): logic and calculation; failure handling (silent swallow); weakness.
+  Examined also: intended against actual, consistency across components (A04 RD-08, CG-15).
+- Intended behaviour and source: "Best-effort exit price: broker trades (matching the exit side) -> LTP -> entry
+  proxy. Mirrors the reconciler's CHECK1 resolution." (AU5-IS-038). No source states a product or order-id filter, a
+  stored source label, or an exit time.
+- Actual code path: CGM `_resolve_exit_price` L692-712 (trades loop L696-701, swallow L702-703, quote L704-709,
+  swallow L710-711, entry proxy L712); `_finalize_gtt_exit` L564, L591-593 (no `exit_time` passed); SS
+  `record_gtt_close_financials` L2456 (`ts = exit_time or _now_ist_iso()`), L2462 (`exit_time = COALESCE(exit_time,
+  ?)`).
+- Actual behaviour and effective value: FACT: the order of the three sources is the docstring's (MATCH part). The
+  trades match takes the first entry from the end of the day's list with the same symbol and side and a positive
+  quantity and price, whatever its product, order id or quantity (CGM L696-701); an exception from either broker read
+  is swallowed with no log (CGM L702-703, L710-711); a 0.0, None or absent quote falls through to the entry price; the
+  source used is neither stored nor logged (the INFO log at CGM L607-609 records the price only); the exit time is the
+  time of the write at the pass, unless one is already stored.
+- Evidence and reasoning: lead: P5-S065, P5-S066, P5-S068; L1-039; L1-055. INTERPRETATION: a later same-day SELL of the
+  symbol on another product or another trade is taken as the GTT's exit price; with no fill and no quote the gross P&L
+  is zero by construction; the stored exit time can be up to one monitor interval (60 polls of 15 s, ORC L335 and SYS
+  L469) after the fill. Whether "Mirrors the reconciler's CHECK1 resolution" holds is A12's side and not compared here.
+  The broker list's order is UNKNOWN / NOT ESTABLISHED (L1-039; P5-S117 (f)), as is the source each recorded close
+  used (P5-S117 (k)).
+- Result and classification: ISSUE, with MATCH parts (the stated order of sources). FACT; INTERPRETATION. KNOWN DEFECT
+  considered: (a) holds (the resolution); (b) fails (the price chosen depends on the list's content and order, not
+  certain); (c) not established; (d) not reached. Not given.
+- Severity or impact: latent (needs another same-symbol same-side fill that day, a list order other than the
+  assumed one, or no fill and no quote). Not minor: the exit price sets the P&L and the capital figures of the close,
+  and the missing label weakens the audit trail.
+- Owner: A11 (the resolution and its use); A04 (the trades and quote reads, RD-08, RD-29, RD-12, CG-15 unchanged); A12
+  (CHECK1's resolution, pointer).
+- Cross-reference: AP-17; L1-052 (A11 GTT side); L1-039 (GT-29); L1-055 (GT-31); R-37 (GT-45); L1-040 (GT-49).
+- Depends on: none.
+- Rama: no.
+
+##### GT-15 — P&L and release use `trades.qty_filled` and one exit price; a re-protect books and releases nothing for the part a GTT sold (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 7.5 and 7.6; `_finalize_gtt_exit`'s quantity and the F6 re-protect.
+- Issue category (and categories examined): logic and calculation; flow and state. Examined also: intended against
+  actual, consistency across components (A09 FL-09).
+- Intended behaviour and source: `_reprotect`: "F6: the GTT triggered but the holding is NOT flat (partial / no fill /
+  gap through). Re-protect the REMAINING qty + CRITICAL. Do NOT close the trade." (AU5-IS-034); the close
+  "Releases the delivery-bucket reservation, records financials, publishes PositionClosed" (AU5-IS-033). No source
+  states how a GTT exit filled in parts is booked.
+- Actual code path: CGM `_finalize_gtt_exit` L558-564 (entry price L560, `qty = int(trade["qty_filled"] or 0)` L561, the
+  row's qty only without a trade row), L567-593; `_reprotect` L615-621; `_recreate` L623-650.
+- Actual behaviour and effective value: FACT: the release and the P&L use the trade's `qty_filled` and the single exit
+  price of GT-14, not the GTT row's quantity nor the quantities the GTT sold; `_reprotect` books, releases and records
+  nothing for the shares the fired GTT sold, and does not close the trade (MATCH part, as its docstring says).
+- Evidence and reasoning: lead: P5-S064, P5-S072; L1-089. INTERPRETATION: after a partial GTT fill and a successful
+  re-protect, the final close prices every share of `qty_filled` at the last same-side fill; if the re-protect fails
+  (GT-18) nothing is booked for either part and the trade leaves the monitor. When `held` (GT-10) differs from
+  `qty_filled`, the recreated GTT's quantity and the quantity booked differ.
+- Result and classification: ISSUE, with MATCH parts (re-protect does not close the trade). FACT; INTERPRETATION.
+  KNOWN DEFECT considered: (a) holds; (b) fails (whether the figures are wrong depends on the fills, not certain); (c)
+  not established (no source states the booking of a partial GTT exit). Not given.
+- Severity or impact: latent (needs a GTT exit filled in parts, a broker event not established). Not minor: it changes
+  the P&L and capital figures of the close.
+- Owner: A11 (the quantities chosen); A09 (`release_used`, FL-09 unchanged).
+- Cross-reference: AP-18; L1-089 (A11 GTT close side); GT-14; GT-16; GT-18; GT-10.
+- Depends on: none.
+- Rama: no.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

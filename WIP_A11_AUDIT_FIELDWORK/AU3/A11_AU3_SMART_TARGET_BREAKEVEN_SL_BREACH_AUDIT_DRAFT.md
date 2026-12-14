@@ -1541,7 +1541,25 @@ What static evidence at 970aabf cannot decide, and why. None of these is answere
    direction (the legacy documents' runtime remarks are HISTORICAL accounts only).
 
 ## 8. Draft questions about intent for Rama (NOT asked)
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 13:35 IST)
+
+Drafts only, for Claude to use or drop. Nothing has been raised with Rama; no record depends on an answer to reach
+its present result.
+
+- Q1 (SB-01): The settings file says that turning `smart_tgt.enabled` off makes the system skip the smart-target
+  trail, but the code ignores that setting and the order message still says "Smart TGT monitoring: ACTIVE". Was this
+  switch meant to turn the trail (and that message) off?
+- Q2 (SB-02): On the committed set-up no trade ever reaches the smart-target trail, because every entry is placed as a
+  LIMIT_TRIPLE order and only cover-order trades are trailed. Was stop trailing meant to be working on the live system
+  at this baseline, or was it meant to stay unused for now?
+- Q3 (SB-03, SB-04, SB-32): The breakeven manager and the backup stop-loss breach monitor are in the code but nothing
+  starts them, and a later internal list marks both as expected to be absent. Were either of them meant to run, now or
+  later?
+- Q4 (SB-06, with SB-05): The trail can move a stop to a price the market has already passed (beyond the last
+  candle's close), which would close the position at once, and a move against the trade can also advance the stop.
+  Should a trailed stop ever be placed beyond the current price, or only on the protective side of it?
+- Q5 (SB-19): Each strategy file sets its own smart-target values and on or off switch, but the system uses one
+  system-wide setting for all strategies. Were the per-strategy values meant to apply?
 
 ## 9. Intent sources cited
 STATUS: IN PROGRESS

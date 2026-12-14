@@ -80,7 +80,178 @@ CONFIRMED even where section D adds a source.
 | XF-59 | CONFIRMED | Facts re-proved: SEM L620-632, L634-656, L667-672; ZA L1774; PM L27. MATCH (the helpers as helpers) right. Note: in `_ltp` the `float(...)` at SEM L644 lies outside the try (L637-640), so a non-numeric `last_price` raises out of the helper rather than returning the fallback, and an infinite one passes the `lp > 0` test; neither is established as a broker answer (latent), and the consequence that matters is in the caller (`_flatten_one`, proposed XF-60). |
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: DONE (125 slice lines, 125 verdicts: CONFIRMED 117, CORRECTED 8 (A-103, A-114, A-137, E-052, E-055, F FH-30, G statements line, H P7 line); NOT SUPPORTED 0; OUT OF SCOPE 0)
+
+Method: each slice line of inputs/allocation/AU4_ALLOCATION.txt was matched to the draft's section 2 row; the record(s)
+named were checked in section A. The owner, classification, status and treatment quotes of section 2.3 (36 primary and
+11 added-side items, 47 in all) were compared with EV-HO (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md at 5537631)
+by the checker's script AU4_CHECK/tools/quote_check.py (reads the draft and `git show` of EV-HO; writes nothing): all
+quoted segments of the 45 L1, L2 and M1 rows were found verbatim in the item's EV-HO section (whitespace and escaped
+pipes normalised; EV-HO's own "…" marks kept); the two M2 quotes equal the EV-HO section headings "### A08 FC-16 (...)"
+and "### A05 HA-03 (...)" (the script flagged them only because the draft adds "(D-42 (2) list-with-pointer form)"
+after the quote). Nothing in another topic's record is changed by the draft.
+
+Part A (44 lines; draft 2.1)
+
+| Slice line | Draft disposition (record) | Verdict | Note |
+|---|---|---|---|
+| A-094 P4 AP-01 | CONFIRMED; MATCH (XF-39) | CONFIRMED | XF-39 CONFIRMED. |
+| A-095 P4 AP-02 | CONFIRMED, both halves (XF-01, XF-02) | CONFIRMED | XF-01, XF-02 CONFIRMED (AU4C-IS-001 strengthens XF-02). |
+| A-096 P4 AP-03 | CONFIRMED (XF-03) | CONFIRMED | |
+| A-097 P4 AP-04 | CONFIRMED, KNOWN DEFECT considered, not given (XF-04) | CONFIRMED | |
+| A-098 P4 AP-05 | CONFIRMED (XF-05) | CONFIRMED | |
+| A-099 P4 AP-06 | EXTENDED (XF-06) | CONFIRMED | The abs()/local-side extension holds (SEM L428-434, L629-631). |
+| A-100 P4 AP-07 | CONFIRMED (XF-07) | CONFIRMED | |
+| A-101 P4 AP-08 | CONFIRMED as a fact; MATCH; broker answer UNKNOWN (XF-46) | CONFIRMED | XF-46 CONFIRMED; an infinite LTP takes the LIMIT branch and raises before the place call (proposed XF-60). |
+| A-102 P4 AP-09 | CONFIRMED (XF-08) | CONFIRMED | |
+| A-103 P4 AP-10 | CONFIRMED (Depends on P7-S132) (XF-09) | CORRECTED | The disposition word CONFIRMED stands; the annotation "(Depends on P7-S132)" is not supported (section A, XF-09: P7-SQ1 covers exits A12 places; the end of a structure exit is the allocation note P7-S126 / P4-S191). Replace with "CONFIRMED (the end of the exit is A12's under the allocation note P4-S191 / P7-S126)". |
+| A-104 P4 AP-11 | CONFIRMED (XF-10) | CONFIRMED | AU4C-IS-005 strengthens XF-10's failed-send part. |
+| A-105 P4 AP-12 | EXTENDED (XF-11) | CONFIRMED | The re-send extension holds (tests/unit/test_structure_exit_manager.py L229-235). |
+| A-106 P4 AP-13 | CONFIRMED (XF-12) | CONFIRMED | |
+| A-107 P4 AP-14 | CONFIRMED (XF-13) | CONFIRMED | |
+| A-108 P4 AP-15 | CONFIRMED (XF-14) | CONFIRMED | |
+| A-109 P4 AP-16 | CONFIRMED (XF-15) | CONFIRMED | |
+| A-110 P4 AP-17 | EXTENDED (XF-16) | CONFIRMED | |
+| A-111 P4 AP-18 | CONFIRMED (XF-17) | CONFIRMED | |
+| A-112 P4 AP-19 | CONFIRMED (Depends on P7-S132, SQ3) (XF-18) | CONFIRMED | The SQ3 dependency is supported. |
+| A-113 P4 AP-20 | CONFIRMED (XF-19) | CONFIRMED | |
+| A-114 P4 AP-21 | EXTENDED (XF-20) | CORRECTED | The point and the extension hold as facts; the record now ends in MATCH (A11 side): RESULT CHANGES TO MATCH for XF-20 (section A), the text conflict being A04 MO-16's (L1-049), cited. Replace "(L1-049's A11 side)" with "(A04 MO-16's subject, L1-049, cited; XF-20 MATCH on the A11 side)". |
+| A-115 P4 AP-22 | EXTENDED (XF-21) | CONFIRMED | |
+| A-116 P4 AP-23 | CONFIRMED (KNOWN DEFECT contested; HISTORICAL count) (XF-22) | CONFIRMED | Contest kept, on the new basis given in section A (attribution, not (d)). |
+| A-117 P4 AP-24 | CONFIRMED (XF-23) | CONFIRMED | |
+| A-118 P4 AP-25 | CONFIRMED, KNOWN DEFECT considered, not given (XF-24) | CONFIRMED | |
+| A-119 P4 AP-26 | CONFIRMED as a fact; MATCH on the A11 side (XF-52) | CONFIRMED | |
+| A-120 P4 AP-27 | CONFIRMED (XF-25) | CONFIRMED | |
+| A-121 P4 AP-28 | CONFIRMED (XF-26) | CONFIRMED | XF-26 corrected for precision only (PENDING* also loses the compare-and-swap). |
+| A-122 P4 AP-29 | CONFIRMED (XF-27) | CONFIRMED | |
+| A-123 P4 AP-30 | CONFIRMED as a fact; MATCH (XF-53) | CONFIRMED | |
+| A-124 P4 AP-31 | CONFIRMED as a fact; MATCH (XF-51) | CONFIRMED | |
+| A-125 P4 AP-32 | CONFIRMED (XF-28) | CONFIRMED | |
+| A-126 P4 AP-33 | CONFIRMED as a fact; MATCH at the committed wiring; put to Claude (XF-54) | CONFIRMED | Open point 6, section G. |
+| A-127 P4 AP-34 | CONFIRMED (XF-29) | CONFIRMED | |
+| A-128 P4 AP-35 | CONFIRMED (XF-30) | CONFIRMED | |
+| A-129 P4 AP-36 | CONFIRMED as a fact; MATCH (XF-55) | CONFIRMED | |
+| A-130 P4 AP-37 | CONFIRMED (FH-37 cited only) (XF-31) | CONFIRMED | The same restart split applies to A12's EOD rows (XF-48 correction). |
+| A-131 P4 AP-38 | CONFIRMED (Depends on P7-S132 for the get_trade route) (XF-32) | CONFIRMED | The read-back route after a committed close is a separate case (proposed XF-61). |
+| A-132 P4 AP-39 | CONFIRMED as a fact; MATCH (XF-56) | CONFIRMED | |
+| A-133 P4 AP-40 | CONFIRMED (XF-09) | CONFIRMED | |
+| A-134 P4 AP-41 | EXTENDED (XF-33) | CONFIRMED | |
+| A-135 P4 AP-42 | CONFIRMED (XF-34) | CONFIRMED | |
+| A-136 P4 AP-43 | CONFIRMED (XF-35) | CONFIRMED | XF-35 corrected for precision (four EXITING writers, FACT). |
+| A-137 P4 AP-44 | CONFIRMED (XF-36) | CORRECTED | The point as the STUDY states it does not hold: OP L491-492's "these fields ... not consulted" refers to `side`, `sl_price`, `tgt_price`, `intent` (L488-490), not to `order_protocol` / `direction` (section A, XF-36). Disposition should read "CORRECTED: the docstring's 'not consulted' concerns the four LIMIT_TRIPLE entry fields, which the handler indeed does not read; what the code contradicts is 'populated for symmetry' (no exit-leg construction populates them)". Draft 2.1's count then reads CONFIRMED 37 (8 ending in MATCH), EXTENDED 6 (1 ending in MATCH, A-114), NARROWED 0, CORRECTED 1. |
+
+Part B (36 lines; draft 2.3). Quotes: all verified against EV-HO (method above). A11-side texts checked at 970aabf.
+
+| Slice line | Draft A11 side (record) | Verdict | Note |
+|---|---|---|---|
+| B-007 L1-007 (A01 M-28) | exit-fill posture MIS + WARNING (XF-53) | CONFIRMED | OP L2328-2338. |
+| B-008 L1-008 (A01 M-31) | lockstep holds; no SEM import unused; shadow_tracker L56 AU6's (XF-57; XF-33) | CONFIRMED | OP L421-430, ORC L101-104; SEM L55-70 each name used; orders/shadow_tracker.py L56. |
+| B-011 L1-011 (A02 K-07; also AU2) | buffer constant (XF-07, latent); SL offset key (XF-47, MATCH) | CONFIRMED | |
+| B-014 L1-014 (A02 K-22) | sl_buffer_pct read and tied to nothing (XF-15) | CONFIRMED | |
+| B-028 L1-028 (A03 R-02; also AU7) | EXITING write unguarded (XF-03); close_trade guarded (XF-50) | CONFIRMED | |
+| B-029 L1-029 (A03 R-03) | SEM CANCELLED write; OM event write; OCO writes no status (XF-04; XF-22; XF-29) | CONFIRMED | OP L4530-4566 has no database write. |
+| B-033 L1-033 (A04 OA-12) | trail's trigger and limit on the shared tick (XF-45; XF-13) | CONFIRMED | main.py L2441, L2522, L3824. |
+| B-043 L1-043 (A04 CS-01) | SEM's helper does not read the CancelResult (XF-04) | CONFIRMED | |
+| B-045 L1-045 (A04 CS-10; also AU2) | SEM's builder (XF-07 MATCH parts; XF-46; XF-59) | CONFIRMED | Addition: the builder raises outside a try on an infinite LTP (SEM L437-438; proposed XF-60). |
+| B-049 L1-049 (A04 MO-16) | exit leg PARTIAL meets nothing; texts disagree (XF-20) | CONFIRMED | The A11-side text holds; XF-20 is now MATCH (A11 side), the text conflict being MO-16's own subject (section A). |
+| B-061 L1-061 (A05 HA-16) | SEM reads zones only from the passed ZoneCache (XF-43) | CONFIRMED | main.py L3820; SEM L116, L204. |
+| B-071 L1-071 (A08 CZ-01) | zones whose label equals the class (XF-43) | CONFIRMED | |
+| B-072 L1-072 (A08 CZ-12) | `confidence` only; `confidence_class` never read (XF-43) | CONFIRMED | No `confidence_class` in SEM. |
+| B-073 L1-073 (A08 FC-05) | no age check of SEM's own (XF-43; XF-17) | CONFIRMED | |
+| B-074 L1-074 (A08 FC-06) | no interval, method or touch check (XF-43) | CONFIRMED | |
+| B-075 L1-075 (A08 FC-11) | no zone set: silent return (XF-17) | CONFIRMED | |
+| B-076 L1-076 (A08 VO-11) | own key, same formula shape (XF-15; XF-45) | CONFIRMED | |
+| B-077 L1-077 (A08 RT-02) | reuse with inverted polarity (XF-44) | CONFIRMED | |
+| B-078 L1-078 (A08 XW-01) | loader checks frac and class only (XF-15) | CONFIRMED | |
+| B-079 L1-079 (A08 XW-02) | SEM not registered; census line constant (XF-02) | CONFIRMED | |
+| B-080 L1-080 (A08 XW-18) | built only with its switch (XF-39) | CONFIRMED | |
+| B-081 L1-081 (A08 XW-20) | private-name import as a fact, no separate ISSUE (XF-43; XF-44) | CONFIRMED | |
+| B-086 L1-086 (A09 PD-20) | constant for the buffer, key for the offset (XF-07; XF-47) | CONFIRMED | |
+| B-104 L2-04 (A04 CG-02) | 0.0 entry price consequences (XF-25) | CONFIRMED | |
+| B-105 L2-05 (A04 CG-05) | no direction passed (XF-24) | CONFIRMED | |
+| B-106 L2-06 (A04 CG-07) | fail-open branch follows the policy (XF-52) | CONFIRMED | |
+| B-107 L2-07 (A09 FL-27) | call side only (XF-49) | CONFIRMED | |
+| B-119 R-10 (A04 RD-05; also AU5) | [] read as flat (XF-05) | CONFIRMED | |
+| B-125 R-16 (A10 AL-10; also AU7) | stays UNKNOWN (XF-37) | CONFIRMED | |
+| B-132 R-23 (A02 K-66) | the six keys (XF-39; XF-43; XF-44; XF-45; XF-15) | CONFIRMED | SYS L633-639. |
+| B-154 R-45 (A08 FC-24) | silent fall-through (XF-43; XF-17) | CONFIRMED | |
+| B-155 R-46 (A08 XW-12) | units at the point of use (XF-44; XF-45; XF-47) | CONFIRMED | |
+| B-156 R-47 (A08 XW-15) | switches and boot guard (XF-39; XF-40) | CONFIRMED | |
+| B-157 R-48 (A08 XW-22) | SEM receives what its calls name (XF-43; XF-44) | CONFIRMED | |
+| B-160 R-51 (A10 AS-28) | exit site's MIS fallback (XF-53) | CONFIRMED | |
+| B-168 M2 A08 FC-16 | SEM reads both zone sides (XF-43) | CONFIRMED | SEM L263-277. |
+
+Part C: 0 lines (none allocated). Part D (1 line):
+
+| Slice line | Draft disposition (record) | Verdict | Note |
+|---|---|---|---|
+| D-U-16 A11-U-16 | UNKNOWN / NOT ESTABLISHED; HISTORICAL count AU4-IS-087 (XF-37) | CONFIRMED | AU4C-IS-004 may be cited beside AU4-IS-087 (section A, XF-37); the H34 list (14 items) checked: each outcome and pointer as XF-37 and XF-38 state. |
+
+Part E (19 lines; draft 2.4). E-ID check: `grep -n "def "` of SEM at 970aabf lists exactly 19 methods, at L97, 144, 163,
+175, 187, 229, 256, 281, 300, 349, 365, 412, 514, 602, 620, 634, 647, 658, 667 (file of 672 lines), equal to the slice's
+start lines; none missing, none extra.
+
+| Slice line | Draft outcome | Verdict | Note |
+|---|---|---|---|
+| E-044 `__init__` (L97-140) | XF-15; XF-47; XF-14 | CONFIRMED | |
+| E-045 `start` (L144-161) | XF-41; XF-01 | CONFIRMED | |
+| E-046 `stop` (L163-171) | XF-41; XF-01 | CONFIRMED | |
+| E-047 `on_1m_close` (L175-185) | XF-41 | CONFIRMED | It is also where a raise from `_flatten_one` ends (proposed XF-60). |
+| E-048 `_process_close` (L187-225) | XF-42, XF-43; XF-17 | CONFIRMED | |
+| E-049 `_find_open_limit_triple_trade` (L229-254) | XF-42; XF-06 | CONFIRMED | |
+| E-050 `_select_zone` (L256-277) | XF-43 | CONFIRMED | |
+| E-051 `_is_confirmed_break` (L281-298) | XF-44; XF-16 | CONFIRMED | |
+| E-052 `_exit_on_break` (L300-347) | XF-03, XF-10 | CORRECTED | Add proposed XF-60 (no try around L328: a raise from `_flatten_one` skips the break alert and leaves the trade EXITING with its exits cancelled). |
+| E-053 `_mark_exiting` (L349-363) | XF-03; XF-35 | CONFIRMED | |
+| E-054 `_cancel_trade_resting_exits` (L365-410) | XF-04; XF-33 | CONFIRMED | |
+| E-055 `_flatten_one` (L412-510) | XF-05 to XF-09; XF-46; XF-31 | CORRECTED | Add proposed XF-60 (SEM L436-438 outside the place try, against L418 "never raises"). |
+| E-056 `_trail_sl` (L514-598) | XF-11, XF-13, XF-14, XF-16; XF-45 | CONFIRMED | |
+| E-057 `_get_sl_leg` (L602-618) | XF-12 | CONFIRMED | |
+| E-058 `_broker_mis_qty` (L620-632) | XF-59; XF-05, XF-06 | CONFIRMED | |
+| E-059 `_ltp` (L634-645) | XF-59; XF-16 | CONFIRMED | Note: L644's `float()` is outside the try; consequence in proposed XF-60 (cross-reference only; XF-59 keeps MATCH). |
+| E-060 `_tick_for` (L647-656) | XF-59 | CONFIRMED | |
+| E-061 `_candle_ts` (L658-665) | XF-14 | CONFIRMED | |
+| E-062 `_now_iso` (L667-672) | XF-59 | CONFIRMED | |
+
+Part F (8 lines; draft 2.5, 35 branch lines). FH check: the FH rows and their line spans equal the ledger rows of
+evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md L56-58, L84-87, L89 at 5537631 (FH-02 OP:1767-1786; FH-03 OP:1817-1830
+and OP:1948-1959, docstring OP:1931-1933; FH-04 OM:148-171, exit legs, D-52 D1; FH-30 OP:2275-2528; FH-31 OP:2243-2273;
+FH-32 OP:4468-4566 with OP:4568-4574 at OP:4501; FH-33 OM:508-707, only caller OP:2370; FH-35 the three maps and the
+settings). Branch count re-counted: FH-02 3, FH-03 2, FH-04 1, FH-30 14, FH-31 1, FH-32 4, FH-33 6, FH-35 4 = 35, as
+stated; FH-37 cited only (D-49, D-52 D1).
+
+| Slice line | Draft outcome | Verdict | Note |
+|---|---|---|---|
+| F FH-02 | XF-48, XF-49; XF-09; XF-18 | CONFIRMED | XF-48 corrected for precision (A12's EOD rows after a restart). |
+| F FH-03 | XF-19; XF-21 | CONFIRMED | |
+| F FH-04 | XF-22 (KNOWN DEFECT contested) | CONFIRMED | Contest basis corrected in section A (attribution). |
+| F FH-30 | 14 branch outcomes | CORRECTED | Branch "close_trade: other exception, CRITICAL and return" should also name proposed XF-61 (a raise in the read-back after the committed close takes this branch with the trade CLOSED: no OCO cancel, release or PositionClosed). The other 13 branch outcomes CONFIRMED. |
+| F FH-31 | XF-51; XF-34 | CONFIRMED | |
+| F FH-32 | XF-29; XF-54 | CONFIRMED | |
+| F FH-33 | XF-50; XF-26; XF-27; XF-25; XF-57, XF-58; XF-34 | CONFIRMED | Branch "... read-back" is MATCH as a mechanism; its raise after the commit is in FH-30's branch (proposed XF-61). |
+| F FH-35 (AU1, AU2, AU4) | XF-57; XF-53; XF-28 | CONFIRMED | AU4's "where used" side only. |
+
+Part G (15 lines; draft 2.6) and part H (2 lines)
+
+| Slice line | Draft disposition | Verdict | Note |
+|---|---|---|---|
+| G STUDY 6.1 | XF-01, XF-02, XF-15, XF-39, XF-40, XF-41, XF-47 | CONFIRMED | |
+| G STUDY 6.2 | XF-03 to XF-10, XF-16, XF-17, XF-42 to XF-44, XF-46, XF-59 | CONFIRMED | Proposed XF-60 belongs here too. |
+| G STUDY 6.3 | XF-11 to XF-14, XF-16, XF-45, XF-47 | CONFIRMED | |
+| G STUDY 6.4 | XF-18 to XF-22, XF-48, XF-55, XF-56 | CONFIRMED | |
+| G STUDY 6.5 | XF-23 to XF-28, XF-49 to XF-53 | CONFIRMED | Proposed XF-61 belongs here too. |
+| G STUDY 6.6 | XF-29, XF-54, XF-56 | CONFIRMED | |
+| G STUDY 6.7 | XF-19, XF-20, XF-21, XF-30, XF-37, XF-55 | CONFIRMED | |
+| G STUDY 6.8 | XF-03, XF-04, XF-09, XF-22, XF-27, XF-35, XF-50 | CONFIRMED | |
+| G STUDY 6.9 | XF-03, XF-11, XF-12, XF-30, XF-33, XF-58 | CONFIRMED | |
+| G STUDY 6.10 | XF-07, XF-15, XF-47, XF-53, XF-57 | CONFIRMED | |
+| G STUDY 6.11 | XF-06, XF-14, XF-16, XF-17, XF-31, XF-32, XF-56, XF-59 | CONFIRMED | Proposed XF-60 and XF-61 (errors, H32) belong here too. |
+| G STUDY 6.12 | Section 2.3; XF-16, XF-43, XF-53 | CONFIRMED | |
+| G STUDY 6.13 | Sections 2.1, 2.2; XF-37, XF-38 | CONFIRMED | |
+| G STUDY 6.14 | XF-09, XF-22, XF-48; sections 5, 10, 12 | CONFIRMED | |
+| G P4-S001..P4-S193 + P4-M01..P4-M03 (196) | "All 196 read in full ... statements without a source or wrong at the baseline: none found" | CORRECTED | P4-S077's last sentence (evidence file L659-661: "its exit-leg `order_protocol` and `direction` fields are described as "populated for symmetry but not consulted" (OP L491-492), though `_handle_exit_fill` reads both") misreads OP L484-492 (section A, XF-36): the docstring says that of `side`, `sl_price`, `tgt_price`, `intent`. The 2.6 cell and section 11's "No statement was found ... wrong at the baseline" should name P4-S077 (that clause) as wrong at the baseline; recorded in section I. The other 195 statements: no error found by this checker in the leads re-proved in section A. |
+| H P7-S129, P7-S130, P7-S132 | preserved; not answered; dependencies in section 10 | CORRECTED | Preservation CONFIRMED (no answer, relabel or owner given). Section 10's list should drop XF-09 (section A, XF-09), leaving XF-18, XF-32, XF-48 (three records). |
+| H P4-S191, P4-S193, P5-S121 | carried unchanged | CONFIRMED | P4-S191 and P7-S126 are the basis for XF-09's end (section A). |
 
 ## Section C — Proposed new records (full form) and missed items
 STATUS: IN PROGRESS

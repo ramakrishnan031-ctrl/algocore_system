@@ -24,3 +24,4 @@
 14-Dec-2026 18:26 IST AU6 writer section 4 IN PROGRESS; records SH-51-SH-53
 14-Dec-2026 18:28 IST AU6 writer section 4 done; records SH-54-SH-56 (section 4 rows SH-30-SH-56; intent-source IDs in SH-42, SH-43, SH-45, SH-46, SH-50, SH-51 repointed to the section 9 definitions)
 14-Dec-2026 18:30 IST AU6 writer section 9 done; records AU6-IS-025-AU6-IS-047 (AU6-IS-040 not used; AU6-IS-021 and AU6-IS-023 coverage widened; SH-18 EV line corrected to L101)
+14-Dec-2026 18:32 IST AU6 writer section 1.4 done; records SH-01-SH-56 cited (section 9 citations aligned: AU6-IS-004, AU6-IS-029 coverage; SH-09 SH6 source repointed to AU6-IS-047; 1.1 signal processor path corrected)

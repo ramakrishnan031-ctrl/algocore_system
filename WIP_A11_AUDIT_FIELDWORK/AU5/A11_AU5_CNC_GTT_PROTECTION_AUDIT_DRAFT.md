@@ -1440,7 +1440,55 @@ reclassified, answered or closed; another part's disposition stays with that par
 | AU7 (P7 consolidation) | P7-S129, P7-S130 (OPEN FOR RAMA) | Races and interleavings on the GTT route are handed for consolidation (GT-06, GT-32, GT-23); the records that depend on the two open questions are listed in section 10 |
 
 ## 6 Totals
-STATUS: IN PROGRESS
+STATUS: DONE (14-Dec-2026 IST)
+
+Records by result (50 records, GT-01 to GT-50; no ID reused or renumbered):
+| Result | Count | Records |
+|---|---|---|
+| ISSUE | 26 | GT-01 to GT-25, GT-32 |
+| of which "with MATCH parts" (or with a MATCH part) | 15 | GT-02, GT-04, GT-07, GT-09, GT-10, GT-12, GT-14, GT-15, GT-16, GT-19, GT-20, GT-21, GT-23, GT-25, GT-32 |
+| of which with the runtime part UNKNOWN / NOT ESTABLISHED | 2 | GT-06, GT-22 |
+| UNKNOWN / NOT ESTABLISHED | 6 | GT-26 (new: intent not established, no defect shown); GT-27, GT-28, GT-29, GT-30, GT-31 (inherited items kept UNKNOWN) |
+| MATCH | 18 | GT-33 to GT-50 |
+| of which "MATCH with a recorded conflict" | 1 | GT-33 |
+| NOT ESTABLISHED as a separate result | 0 | none |
+
+KNOWN DEFECT:
+- Given: 0 (none).
+- Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested).
+- Considered and not given (conditions stated in each record): 19: GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07,
+  GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32.
+- Not considered, "(a) fails (no mechanism)": 5: GT-08, GT-12, GT-17, GT-20, GT-24.
+- Not considered (no defect demonstrated; UNKNOWN): 6: GT-26 to GT-31. MATCH rows: not considered (no defect).
+- Prior topics' KNOWN DEFECTs met in the slice: none.
+
+Severity words used (each with its basis in the record): "latent" in 16 records (GT-01, GT-03, GT-04, GT-05, GT-08,
+GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32); "not minor" (as a statement that
+"minor" does not apply, with the basis) in all 26 ISSUE records (GT-01 to GT-25, GT-32; some "if reached");
+"minor": never used. UNKNOWN records: "none given". MATCH rows: no severity.
+"none given".
+
+Slice lines dispositioned per kind (inputs/allocation/AU5_ALLOCATION.txt; each against the slice count):
+| Kind | Slice count | Dispositioned | Where |
+|---|---|---|---|
+| A Points for the AUDIT | 30 | 30 (A-138 to A-167) | 2.1 |
+| B Inherited items and records | 30 (L1 20; M1 9; M2 1) | 30 | 2.3 |
+| C Open Issues Register entries | 0 | 0 | 2.2 (none allocated; OIR A03-03 and the T2 entry cited as context only) |
+| D Consolidated UNKNOWN items | 0 | 0 | 2.2 (none allocated; the part-level H34 list P5-S117 (a) to (m) is in 2.2) |
+| E Functions and methods | 32 | 32 (E-109 to E-140) | 2.4 |
+| F FH rows | 2 | 2 (FH-08 DELIVERY branch in four parts; FH-34) | 2.5 |
+| G Areas, flows and statements | 15 | 15 (STUDY 7.1 to 7.14; the statement range P5-S001 to P5-S123 and P5-M01 to P5-M05, 128 statements, read in full) | 2.6 |
+| H STUDY section 19 | 2 | 2 (P7-S129, P7-S130, P7-S132 preserved OPEN; P4-S191, P4-S193, P5-S121 carried unchanged) | 2.6 (c) |
+| Total | 111 | 111 | |
+
+Added sides (manifest "also: AU5"; disposition in the primary part): 2: L1-040 (A04 RD-12; disposition in AU3; GT-49)
+and R-10 (A04 RD-05; disposition in AU4; GT-09).
+
+E-IDs with an outcome: 32 of 32 (2.4). FH rows and branches with an outcome: FH-08's DELIVERY branch, four parts
+(GT-37, GT-35, GT-02, GT-04, GT-08, GT-03); FH-08's non-DELIVERY branches are AU1's; FH-34 (GT-07); FH-36 and FH-37
+cited only (D-49, D-52 D1) by GT-46 and GT-03.
+
+Records depending on OPEN FOR RAMA items: 9 (section 10).
 
 ## 7 Could not establish
 STATUS: IN PROGRESS

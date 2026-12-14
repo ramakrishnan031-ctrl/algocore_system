@@ -3,3 +3,4 @@
 14-Dec-2026 17:58 IST AU6 writer DEVIATION: one shell command invoked python3 with an empty stdin heredoc (python3 - with no script body; nothing executed, no file read or written); the run prompt forbids python from stdin; not repeated
 14-Dec-2026 17:58 IST AU6 writer section 9 IN PROGRESS (AU6-IS-001 to AU6-IS-024); records none yet; continues at intent-source search (tests, docs/audit, Decision Register)
 14-Dec-2026 18:01 IST AU6 writer sections 1.2 and 1.3 done (1.1 end checks and 1.4 pending); records none yet
+14-Dec-2026 18:06 IST AU6 writer section 3 IN PROGRESS; records SH-01-SH-03

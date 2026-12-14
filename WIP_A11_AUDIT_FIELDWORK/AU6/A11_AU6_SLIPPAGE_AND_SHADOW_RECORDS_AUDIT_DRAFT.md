@@ -61,7 +61,51 @@ STATUS: IN PROGRESS
 
 ## 3. ISSUE and UNKNOWN records
 
-STATUS: IN PROGRESS
+Common basis for every shadow-tracker record below: the committed value `shadow_tracker.enabled: false` (config/system_config.yaml L504, FACT about the file) makes `is_tracking`, `on_tick`, `_on_position_closed` and `_on_eod_complete` return at their first statement (orders/shadow_tracker.py L213-214, L228-229, L273-274, L426-427), and every other tracker method that writes or decides is reached only from those four (call sites L265, L398, L407, L449, L488, L601, L632; lead: P6-S013). So every tracker route below needs `enabled: true`, a value other than the committed one: "latent" in this section always has that basis unless another is named. Production values: UNKNOWN / NOT ESTABLISHED.
+
+##### SH-01 — The innings cap: the schema says "at most 3", the loader and the spec allow 1 to 5, and no constraint enforces either (ISSUE, latent)
+- Area and flow: STUDY 8.3 and 8.8; shadow tracker, cascade cap; configuration `shadow_tracker.max_innings`.
+- Issue category (and categories examined): intended against actual (sources conflict and the code resolves them one way); consistency across components (schema, loader, tracker). Examined also: logic (the cap test), defaults, flow and state. Not applicable: failure handling.
+- Intended behaviour and source: AU6-IS-005 (core/schema.sql L738 "UNIQUE(trade_id, inning_number): each trade can have at most 3 innings."; L735-736 "Innings 2 and 3 are simulated"); AU6-IS-039 (orders/shadow_tracker.py L70 "inning_number 2–3 = simulated (no broker orders)"; spec L34 "inning_number: int # 1, 2, or 3"); against AU6-IS-006 (spec L228 "int 1-5, validated"; ST L114 "int 1–5 (default 3)") and AU6-IS-025 (core/config_loader.py L1142 "SH4: total innings allowed (1–5); inning 1 is real"). AU6-IS-002 (SYS L505 "SH4: total innings (1 real + up to 2 simulated)") agrees with 3. The sources conflict: three say at most 3, three say 1 to 5. No later-dated source names and replaces the other (HISTORICAL; none is dated against the others).
+- Actual code path: core/config_loader.py L1145-1150 (`_validate_max_innings`, 1 to 5 inclusive); main.py L2954 (`max_innings=sh_cfg.max_innings`); orders/shadow_tracker.py L145 (stored), L403 (`1 < self._max_innings`), L606 (`inning.inning_number < self._max_innings`); core/schema.sql L743-763 (no CHECK on `inning_number`; L761 `UNIQUE(trade_id, inning_number)`).
+- Actual behaviour and effective value: the cap is the configured value alone; with 4 or 5 the tracker cascades to innings 4 and 5 and the table accepts them (a UNIQUE pair forbids only a second row with the same pair; SQLite semantics, INTERPRETATION). Committed `max_innings: 3` (SYS L505, FACT about the file), at which the schema comment holds. Production value: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P6-S107, P6-S113, P6-S114 (re-proved at the lines above). The code takes the 1-to-5 reading; the schema banner and the module docstring's "2–3" describe a 3-inning table that nothing enforces.
+- Result and classification: ISSUE (a conflict between sources that the code resolves one way). FACT (code and DDL); INTERPRETATION (SQLite UNIQUE semantics); HISTORICAL (the sources). KNOWN DEFECT not considered: (a) fails (no mechanism enforces "at most 3").
+- Severity or impact: latent (needs `enabled: true` and `max_innings` 4 or 5; both differ from the committed values).
+- Owner: A11 (the tracker's cap); A03 (the schema comment, A03 H-10 item 8 owner text names A11 for item 8); A02 (the loader's range).
+- Cross-reference: P6 AP-02; L1-017 (A03 H-10, item 8); SH-40.
+- Depends on: none.
+- Rama: Rama's intent would be needed to say which reading (3, or 1 to 5) was meant (section 8, question 1).
+
+##### SH-02 — The exit reason "OPEN" is listed by the spec and the schema and never written (ISSUE, latent, minor)
+- Area and flow: STUDY 8.3 and 8.6; innings states; the `exit_reason` column.
+- Issue category (and categories examined): intended against actual (sources conflict; the code resolves them one way); consistency across components. Examined also: flow and state (how an open inning is represented), readers. Not applicable: calculation.
+- Intended behaviour and source: AU6-IS-004 (spec L44 "exit_reason: Optional[str]    # "SL" | "TGT" | "EOD" | "OPEN""; core/schema.sql L755 "SL | TGT | EOD | OPEN; null until closed"); against AU6-IS-026 (spec L103, SH4 step 6: a new inning is created with "exit_price=None, exit_ts=None, exit_reason=None") and the tracker's own dataclass comment (orders/shadow_tracker.py L83 `# "SL" | "TGT" | "EOD" | None`). The sources conflict: "OPEN" as a value, or NULL for an open inning.
+- Actual code path: orders/shadow_tracker.py L497-513 (new inning with `exit_reason=None`, L508); L350-355 (inning 1's mapped reason "SL", "TGT" or "EOD"); L263-265 and L449 (close reasons from `_check_hit` or "EOD"); `git grep -n "OPEN"` of orders/shadow_tracker.py: no match.
+- Actual behaviour and effective value: an open inning is a row whose six exit fields are NULL; "OPEN" is never written. No innings reader filters on `exit_reason = 'OPEN'` (search in section 1.1: ops_dashboard/backend/readers/db_reader.py L950-956 and L1536-1541 count and take MAX(inning_number); reports/daily_report.py L127 reads through `get_innings_for_date`).
+- Evidence and reasoning: lead: P6-S092 (re-proved). The code follows the "null until closed" reading.
+- Result and classification: ISSUE (a conflict between sources that the code resolves one way). FACT; HISTORICAL. KNOWN DEFECT not considered: (a) fails (no mechanism; wording and design).
+- Severity or impact: latent (needs `enabled: true`); minor, basis: no reader uses the value "OPEN" (search above), so no order, exit, close, stored trading status, capital figure, alert, detection, recovery step or audit-trail field changes; the difference is in which representation of "open" the sources name.
+- Owner: A11 (the tracker's writes); A03 (the schema comment).
+- Cross-reference: P6 AP-03; L1-017 (A03 H-10, A11-side comment differences); SH-40.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### SH-03 — The innings close has no from-state predicate and no row-count check: two closes of one inning, or a cascade that races the EOD copy, leave memory and table inconsistent (ISSUE, latent; KNOWN DEFECT not given)
+- Area and flow: STUDY 8.3, 8.6 and 8.9; `_close_inning` from the tick path and from the EOD path; the innings close setter W6; the cascade's registration.
+- Issue category (and categories examined): flow and state (a second close and a late registration); concurrency (two threads); intended against actual. Examined also: failure handling (the row-count), consistency across components (store and tracker). Not applicable: units.
+- Intended behaviour and source: AU6-IS-028 (spec L321-323, SH15: "Concurrent PositionClosed + on_tick for same symbol: no races, consistent state"); AU6-IS-011 (spec L170, SH8: "No new innings started after EOD."); AU6-IS-012 (orders/shadow_tracker.py L158 "no new innings after EOD"); AU6-IS-007 (SH14 "All acquire same RLock."). AU6-IS-027 (spec L210, SH10: "UPDATE innings WHERE trade_id=? AND inning_number=?") and AU6-IS-033 (core/state_store.py L2848 "Populate closure fields on an existing innings row (SH10).") specify the bare match and say nothing on a row already closed.
+- Actual code path: orders/shadow_tracker.py L256-265 (`on_tick` copies matching innings under the lock at L252-259 and calls `_close_inning` outside it); L437-450 (`_on_eod_complete` copies `_active_innings` at L442 and closes each copy at L449); L560-580 (`_close_inning`: the UPDATE and the `pop(trade_id, None)` under the lock, with no test that the inning is still in `_active_innings`; the pop's result is not used); L604-638 (cascade test with the unlocked `_eod_fired` read at L607, then `_start_simulated_inning`, which registers at L526-527); L455-456 (the EOD clear); core/state_store.py L2853-2870 (`UPDATE innings SET ... WHERE trade_id = ? AND inning_number = ?`, no predicate on the exit fields, no row-count read, returns None).
+- Actual behaviour and effective value: when the tick path and the EOD path reach the same inning, both UPDATEs write and the later wins: an "SL" or "TGT" close can be replaced by "EOD" at the fallback price, or the reverse; both send an alert (L600-601). A tick close that passed its cascade test before the EOD handler set `_eod_fired` (L440) can register a new inning after the EOD copy (L442): if it registers before the clear (L455-456) it is dropped from memory with its row open; if after, it stays active after EOD. Committed `enabled: false`: no route runs.
+- Evidence and reasoning: lead: P6-S057, P6-S093 (as corrected at check: (a) and (c) fail, (b) holds). Re-proved at the lines above. The race needs two threads (the feed consumer and the EOD publisher; P6-S116) and the RLock does not order them: each holds it only for its own copy and its own UPDATE-and-pop.
+- Result and classification: ISSUE (the code demonstrates an inconsistent outcome against AU6-IS-028 and AU6-IS-011; the store's bare UPDATE matches AU6-IS-027 as written, which is the MATCH part of the setter's SQL). FACT (lines); INTERPRETATION (the race outcome). KNOWN DEFECT considered: (a) fails: no mechanism exists for a second close of an inning already closed (no still-active test before the UPDATE, no predicate, the pop result unused); (b) holds for the case "both callers reach the same inning" (the second UPDATE always writes); (c) fails: every route needs `enabled: true`, which the committed set-up does not select (SYS L504); (d) not needed. Not a KNOWN DEFECT.
+- Severity or impact: latent (`enabled: true`). Impact if enabled: a simulated inning's stored outcome can be the wrong one of two closes, an inning row can stay open for good, and an inning can run after EOD; recovery and record integrity are affected, so "minor" is not given.
+- Owner: A11 (the tracker's close and cascade); A03 (the setter's contract, A03 Q-09).
+- Cross-reference: P6 AP-04; L1-025 (A03 Q-09; AU6 is an added side: disposition in AU5); SH-05, SH-08.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+STATUS: IN PROGRESS (records SH-01 to SH-03 written; continues at SH-04)
 
 ## 4. MATCH records
 

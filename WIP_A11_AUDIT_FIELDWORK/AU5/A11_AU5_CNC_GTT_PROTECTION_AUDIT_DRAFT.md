@@ -866,6 +866,115 @@ STATUS: IN PROGRESS, continues at GT-01 onward
 - Depends on: none.
 - Rama: no.
 
+##### GT-16 — The GTT close commits its CLOSED gate first and the release, financials, publication and CLEANED write separately; no path completes a trade left after the gate, and "Capital released." is sent whatever happened (ISSUE, with MATCH parts)
+- Area and flow: STUDY 7.5 and 7.7; `_finalize_gtt_exit` from the gate to the alert.
+- Issue category (and categories examined): failure handling; flow and state (commit order); intended against actual
+  (alert text). Examined also: consistency across components (A03's transactions, A09's release), weakness.
+- Intended behaviour and source: "Idempotent (3.5e): the OPEN/PARTIAL->CLOSED transition is the single gate; a
+  duplicate observer gets False and does NOT double-release capital. Releases the delivery-bucket reservation,
+  records financials, publishes PositionClosed (SYSTEM-OWNED), and marks the gtt_state row CLEANED." (AU5-IS-033);
+  SYSTEM_MAP: "idempotent via the OPEN→CLOSED gate so a double-observe never double-releases" (AU5-IS-049). No source
+  states that the steps after the gate are atomic or retried.
+- Actual code path: CGM `_finalize_gtt_exit` L552-556 (gate; dup branch CLEANED), L558-559 (trade read, unguarded),
+  L567 (`if entry_price > 0 and qty > 0`), L572-580 (costs), L581-596 (one try: `release_used` L582-588, then
+  `record_gtt_close_financials` L591-593; except logs ERROR L594-596), L597-603 (publish, own try), L605 (CLEANED,
+  unguarded), L606 (`forget`), L610-612 (alert); SS L2423-2437 and L2439-2468 (each in its own transaction).
+- Actual behaviour and effective value: FACT: the CLOSED gate commits on its own; a duplicate call gets False and only
+  cleans the row (MATCH part: no double release). After the gate, a stop or an exception from an unguarded step (the
+  trade read, the CLEANED write) leaves a CLOSED trade with an ACTIVE row; the next pass reaches the gate again, gets
+  False and only cleans the row, so no A11 path releases capital or records financials for it. A failed release skips
+  the financials (same try) and is logged at ERROR only. With a 0.0 entry price or quantity nothing is released, P&L
+  stays 0.0, and the trade is still CLOSED and published with `realized_pnl` 0.0. In every case the WARNING alert ends
+  "Capital released." (CGM L610-612).
+- Evidence and reasoning: lead: P5-S063, P5-S067, P5-S069, P5-S070, P5-S071; L1-022; L1-089. INTERPRETATION: the gate
+  achieves exactly-once release only in the sense of at most once; a partial finalisation is permanent, and the
+  operator's alert asserts a release that may not have happened. How many CLOSED "GTT_EXIT" trades lack financials or
+  a release is UNKNOWN / NOT ESTABLISHED (P5-S117 (j)).
+- Result and classification: ISSUE, with MATCH parts (idempotency against a duplicate observer; publication isolated
+  by its own try). FACT; INTERPRETATION. KNOWN DEFECT considered (for the alert): (a) holds (the alert); (b) holds (its
+  text is fixed and sent after a failed or skipped release); (c) not established (a release failure or a 0.0 entry
+  price is not shown to arise under the documented set-up); (d) not reached. Not given.
+- Severity or impact: not minor: capital may stay committed with no alert that says so, financials may be missing, and
+  the alert misstates the outcome (operator awareness, audit trail).
+- Owner: A11 (the sequence and the alert); A09 (the release); A03 (the separate transactions and the predicates).
+- Cross-reference: AP-19; L1-022 (A11 side); L1-089 (A11 side); R-32 (GT-41); R-33 (GT-42); GT-15; GT-17; GT-25.
+- Depends on: none.
+- Rama: no.
+
+##### GT-17 — The GTT route writes neither closure axis although the closure vocabulary names "GTT" as the delivery exit mechanism (ISSUE)
+- Area and flow: STUDY 7.5 and 7.7; the trades writes of the GTT close.
+- Issue category (and categories examined): consistency across components; intended against actual. Examined also:
+  flow and state.
+- Intended behaviour and source: the closure contract (2026-07-26): two axes, `closure_source` ("WHO/WHAT closed it")
+  and `exit_mechanism` ("HOW the order reached the broker"), with "A GTT leg *is* an SL or a TGT for classification;
+  that it was broker-managed is a mechanism. Merging them means that in Slice 2.5 — where **every** CNC exit runs
+  through a GTT — delivery exits become unattributable by reason", and `exit_mechanism` values including "`GTT`
+  (broker-managed OCO, delivery)" (AU5-IS-054). The store's setter: "record WHO closed the trade (and HOW) on a row
+  the reconciler finalized" (SS L1776-1777). The contract's writer list does not name the GTT monitor.
+- Actual code path: SS `mark_trade_closed_gtt` L2423-2437 (sets status, exit_reason, updated_at); SS
+  `record_gtt_close_financials` L2439-2468 (sets exit_price, exit_time, gross_pnl, charges, net_pnl, updated_at); SS
+  `set_trade_closure_axes` L1772-1792; its callers: ORC L1340 and scripts/backfill_closure_source_w8.py L246 only.
+- Actual behaviour and effective value: FACT: no A11 GTT code writes `closure_source` or `exit_mechanism`; after a GTT
+  close both stay as they were (NULL unless written elsewhere).
+- Evidence and reasoning: lead: P5-S091; L1-022 (owner text names "the closure-axis wiring ... (`set_trade_closure_axes`)").
+  INTERPRETATION: the later contract foresees delivery exits attributed by reason with the mechanism GTT; the GTT
+  route records only exit_reason "GTT_EXIT", which merges reason and mechanism, the collision the contract describes.
+- Result and classification: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT: not considered: (a) fails (no mechanism writes
+  the axes on this route).
+- Severity or impact: not minor: closure attribution of every GTT close is missing (audit trail). No other severity
+  word.
+- Owner: A11 (the GTT close's writes); A12 (closure classification, the contract's writer); A03 (the setter).
+- Cross-reference: AP-20; L1-022; GT-13; GT-16.
+- Depends on: none.
+- Rama: no.
+
+##### GT-18 — `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retired row and the trade leaves the monitor and the reconciler's exclusion; the F6 re-placement reuses the fired triggers (ISSUE; KNOWN DEFECT contested)
+- Area and flow: STUDY 7.6 and 7.7; `_recreate` from the in-hours recreate (old status EXPIRED), the pre-open drain
+  (EXPIRED) and the F6 re-protect (TRIGGERED).
+- Issue category (and categories examined): failure handling; flow and state (commit order, latch); intended against
+  actual. Examined also: consistency across components (ORC's exclusion), logic (triggers reused).
+- Intended behaviour and source: "T1: mark the old row done, drop the placer cache, and place a FRESH GTT for the
+  held qty (Y3: place_for_fill fetches a fresh LTP). On failure -> CRITICAL + needs_review (do not crash, do not leave
+  it silently unprotected)." (AU5-IS-035); Y2: "an anomaly already flagged for manual review -> stand down (no
+  re-alert, no auto-act) until the operator clears it or the state changes" (AU5-IS-031); the schema: needs_review
+  "latches a qty-mismatch / ownership anomaly so its CRITICAL alert fires ONCE per state" (AU5-IS-044); ORC's
+  exclusion comment: delivery trades with an ACTIVE row are excluded because "CHECK1 would wrongly mark it
+  CLOSED_MANUAL and G5b/CHECK9 would place a spurious SL" (AU5-IS-045). HISTORICAL legacy finding: the 04-Jul audit
+  H-6 says `_recreate` "flips the row to TRIGGERED first, then place_for_fill fails the C8 straddle (LTP is now beyond
+  the fired trigger by definition), so the row lands in needs_review and get_active_gtt_states() never returns it
+  again" (AU5-IS-058).
+- Actual code path: CGM `_recreate` L623-650 (old status L631, `forget` L632, place L633-636 with
+  `sl_price=float(r["sl_trigger"])`, `tgt_price=float(r["tgt_trigger"])`, except L645, latch on `r["gtt_id"]` L646
+  (unguarded), CRITICAL alert L647-649); `_reprotect` L615-621 (a CRITICAL alert first); SS
+  `get_active_gtt_states` L2379-2382 (`status = 'ACTIVE'`); ORC L866-870; CG L253-262.
+- Actual behaviour and effective value: FACT: the old row leaves ACTIVE before the placement; when place_for_fill
+  raises, the latch is written on that retired row, which `get_active_gtt_states` no longer returns, so the latch is
+  never read; the trade then has no ACTIVE row, is not reconciled by the monitor and is not excluded by ORC (ORC
+  L866-870). The CRITICAL "GTT re-protect FAILED — <symbol> ... Manual intervention required." is sent (not silent).
+  FACT: on the F6 route the new GTT reuses the fired triggers; the straddle test needs `sl_trigger < LTP <
+  tgt_trigger` with 0.25% distance (CG L253-262), so it refuses whenever the LTP is still at or beyond the fired
+  trigger. If the placement succeeds but its INSERT fails, the new live GTT has no row and the trade no ACTIVE row
+  until the adoption prepass adopts it (CGM L159-253). If the status write at L631 itself raises, the latch lands on
+  the still-ACTIVE row, which then stands down (GT-20).
+- Evidence and reasoning: lead: P5-S073, P5-S074; L1-023. INTERPRETATION: the needs_review stand-down the docstring
+  names does not take effect on the failure route; the trade passes from the GTT monitor to the reconciler's MIS-path
+  checks, which ORC's own comment calls wrong for a carried CNC holding (A12's consequences, pointer). On the F6 route
+  the failure is the common case, not an exception, because the triggers are those that just fired.
+- Result and classification: ISSUE. FACT; INTERPRETATION. KNOWN DEFECT considered: (a) holds (the latch on failure);
+  (b) holds (by the code the latch is written on the retired row for certain, and the ACTIVE-only read never returns
+  it); (c) holds (the docstring says the failure is handled; placement failures arise under the committed set-up, and
+  on the F6 route whenever the LTP is beyond the fired trigger); (d) contested: one tenable reading takes the outcome as
+  contradicting the Y2 stand-down (AU5-IS-031) and ORC's exclusion intent (AU5-IS-045); the other takes the docstring's
+  literal terms, "CRITICAL + needs_review" and "do not leave it silently unprotected", as met (the CRITICAL is sent and
+  the latch is written, as an audit mark on the retired row). Contested; none given.
+- Severity or impact: not minor: it affects the detection and recovery of an unprotected delivery position and hands
+  it to checks its own reconciler says are wrong for it.
+- Owner: A11 (the recreate and the latch); A03 (the separate transactions); A12 (CHECK1, G5b, CHECK9, pointer).
+- Cross-reference: AP-21; L1-023 (A11 side); GT-15; GT-20; GT-10; GT-19; GT-23.
+- Depends on: none.
+- Rama: Rama's intent would be needed on whether a failed re-protect was meant to keep the trade under the GTT
+  monitor; nothing is raised.
+
 ## 4 MATCH records
 STATUS: IN PROGRESS
 

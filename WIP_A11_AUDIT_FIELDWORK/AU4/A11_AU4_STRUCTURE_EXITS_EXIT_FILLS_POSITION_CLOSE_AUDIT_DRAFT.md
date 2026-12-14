@@ -404,7 +404,10 @@ path that runs only with a switch setting other than the committed one.
   six).
 - Intended behaviour and source: "ONLY-TIGHTEN : LONG new_sl > current_sl · SHORT new_sl < current_sl" (AU4-IS-002,
   SEM L23); "SE6 -- Tighten-only (never widens risk)" (AU4-IS-008, SEM L39); "SE6: ONLY-TIGHTEN — never widen risk"
-  (AU4-IS-021, SEM L539); "The live static SL leg row (order_id + current trigger/limit)" (AU4-IS-023, SEM L603-604).
+  (AU4-IS-021, SEM L539); "The live static SL leg row (order_id + current trigger/limit)" (AU4-IS-023, SEM L603-604);
+  the test "test_action_a_static_support_no_redundant_modify" states "current SL == new_sl 97.8 → strict > fails" and
+  expects no modify (AU4-IS-080, tests/unit/test_structure_exit_manager.py L229-235), which presumes that the stored
+  stop is the trailed one.
 - Actual code path: SEM._trail_sl L514-598: `sl_row = self._get_sl_leg(trade_id)` (L531), `current_sl =
   float(sl_row["trigger_price"] or sl_row["price"] or 0.0)` (L535), guards L540-543, modify L568-571, on success only the
   debounce map and an INFO log (L579-589); no write of the orders row. Search: no non-test code writes an orders row's
@@ -413,7 +416,9 @@ path that runs only with a switch setting other than the committed one.
   with; the next candle's guard compares the new zone's stop with that stored value, not with the stop now at the
   broker. INTERPRETATION: for a LONG, if a later candle selects a zone whose stop is above the stored (original) stop but
   below the last trailed stop, the guard passes and the modify lowers the broker stop, widening risk; the SHORT mirror
-  raises it. The INFO log's "old_sl" is the stored value, not the broker's. Committed: not built (SYS L634).
+  raises it. With a static zone the same modify is sent again on every new candle, since the stored stop stays below
+  the proposed one (contrast the test's expectation above). The INFO log's "old_sl" is the stored value, not the
+  broker's. Committed: not built (SYS L634).
 - Evidence and reasoning: lead: P4-S059, P4-S070, P4-S071. SEM L531-543, L568-589; search of writers (section 1.1).
 - Result and classification: ISSUE (intended against actual against AU4-IS-008/021). KNOWN DEFECT considered: (a)
   holds (the only-tighten guard, L540-543); (b) holds (no write of the stored trigger after a modify, so the guard
@@ -539,6 +544,98 @@ path that runs only with a switch setting other than the committed one.
 - Cross-reference: P4 AP-16; L1-014 (A02 K-22); L1-076 (A08 VO-11); L1-078 (A08 XW-01); R-23 (A02 K-66); XF-16.
 - Depends on: none.
 - Rama: no.
+
+##### XF-16 — Synthetic candles are not told apart: they drive the trail, and with a negative break_buffer_pct one could confirm a break (ISSUE, with an UNKNOWN part, latent)
+- Area and flow: STUDY 6.2, 6.3 and 6.12; the 1-minute close callback's input (A05's CandleData; call and use only).
+- Issue category (and categories examined): weakness (input handling); intended against actual (categories examined:
+  intended against actual, logic, consistency across components, weakness).
+- Intended behaviour and source: "Break = a 1-MINUTE candle CLOSE beyond the band (+ optional strong close). NEVER an
+  LTP touch / wick" (AU4-IS-005, SEM L32-33); the candle store's "FIX-020: Synthetic flat candles for silent tokens",
+  marked `is_synthetic=True` (AU4-IS-076, CS L331, L345). No source states whether the structure exit should act on
+  synthetic candles.
+- Actual code path: SEM._process_close L187-225 and _is_confirmed_break L281-298 (no read of `is_synthetic`; no
+  occurrence in SEM, search); CS L331-347 (open = high = low = close = previous close); sr_detector/retest_confirm.py
+  L133-135 (a flat bar is "strong" when close >= high for is_long, close <= low otherwise).
+- Actual behaviour and effective value: FACT: for a synthetic LONG candle the zone is selected with `band_low < close`
+  (L264-266), so `close < band_low * (1 - buf)` cannot hold for buf >= 0 (committed 0.0, SYS L636); with a negative
+  break_buffer_pct (unchecked, XF-15) it can, and the flat bar passes the strong-close test, so a synthetic candle,
+  which records no trade, would confirm a break (symmetrically for SHORT). FACT: synthetic candles carry their own
+  minute ts and so pass the debounce and drive the trail like real ones; the wrong-side guard then uses the quote, or
+  the synthetic close as fallback (L548).
+- Evidence and reasoning: lead: P4-S031, P4-S073. A break confirmed on a candle with no trades conflicts with SE3's
+  "candle CLOSE" requirement only where the key is set outside its stated direction.
+- Result and classification: ISSUE (latent weakness for the break part), with an UNKNOWN / NOT ESTABLISHED part
+  (whether synthetic candles were meant to drive the trail: no source, and no defect is demonstrated by the code).
+  KNOWN DEFECT not considered: (a) fails (no mechanism distinguishes synthetic candles).
+- Severity or impact: latent (needs a negative break_buffer_pct and the switch setting).
+- Owner: A11 (the use); A05 (the synthetic candles and the read API, A05 CA-05 and CA-25 kept).
+- Cross-reference: P4 AP-17; L1-059 (A05 CA-05, added side, disposition in AU3); R-43 (A05 CA-25, added side,
+  disposition in AU3); M2 A05 HA-03 (added side, disposition in AU3); XF-15; XF-44.
+- Depends on: none.
+- Rama: whether the structure exit was meant to act on synthetic candles is not stated anywhere; a question is drafted in
+  section 8 (not asked).
+
+##### XF-17 — An open trade whose symbol has no zone set is passed over without a log line, after a restart or once the set has outlived its TTL (ISSUE, with MATCH parts, latent)
+- Area and flow: STUDY 6.2 and 6.11 (H31); the zone read (A08's ZoneCache; call and use only).
+- Issue category (and categories examined): weakness (operator awareness); flow and state across restart (categories
+  examined: intended against actual, flow and state, failure handling, weakness).
+- Intended behaviour and source: "SE2 -- HIGH-confidence zones only (min_zone_confidence). No valid zone → DO NOTHING
+  (leave the current SL)" (AU4-IS-004); "STEP 2.2 — zones (synchronous cache read; miss/expiry → leave SL)" (SEM L203);
+  "SE7 -- ... Stateless across restart" (AU4-IS-009).
+- Actual code path: SEM L204-206 (`zs = self._zone_cache.get(symbol)`; `if zs is None: return`, no log); the cache is
+  built empty at boot (main.py L3557-3558) and filled by A08's warmer (A08 FC-11, kept).
+- Actual behaviour and effective value: FACT: a miss returns silently on every candle, as SE2 and the comment at L203
+  intend (MATCH part). INTERPRETATION: after a restart, an open LIMIT_TRIPLE trade whose symbol the warmer has not
+  stored gets no trail and no break exit, with no log line, until a set is stored (A08 FC-11: the warmer is fed by
+  signal arrivals and the re-warm of symbols already cached); the same whenever a set has outlived the TTL (committed
+  1800 s, SYS L537, FACT about the file). The resting SL and TGT legs keep protecting the trade meanwhile.
+- Evidence and reasoning: lead: P4-S024, P4-S174. SEM L203-206; main.py L3557-3558.
+- Result and classification: ISSUE, with MATCH parts (doing nothing on a miss MATCHES SE2; the silent, possibly
+  lasting inactivity after a restart is a weakness of operator awareness the code demonstrates, against SE7's
+  "stateless across restart"). KNOWN DEFECT not considered: (a) fails (no mechanism reports or re-warms for open trades
+  in SEM).
+- Severity or impact: latent (switch setting).
+- Owner: A11 (SEM's silent return); A08 (the cache's fill and TTL, A08 FC-05, FC-06, FC-11 and FC-24 kept).
+- Cross-reference: P4 AP-18; L1-073 (A08 FC-05, UNKNOWN kept); L1-074 (A08 FC-06); L1-075 (A08 FC-11); R-45 (A08
+  FC-24); XF-43.
+- Depends on: none.
+- Rama: no (Rama's legacy statement on A08-31, positions open at a restart, is recorded OPEN).
+
+##### XF-18 — A get_trade exception escapes the exit-fill dispatch: no close, no redelivery, and the leg stays watched (ISSUE)
+- Area and flow: STUDY 6.4, 6.5 and 6.11 (H32); the exit-fill handler's trade read and the exception route through
+  A04's event bus and monitor (call sites only).
+- Issue category (and categories examined): failure handling; flow and state (categories examined: all six).
+- Intended behaviour and source: the handler's failure policy: "get_trade returning None is unrecoverable: log
+  CRITICAL and return (no close, no release). Reconciler is the backstop ... release_used, publish, unregister failures
+  are logged but not re-raised" (AU4-IS-046, OP L2284-2292); OM's handler explains why it swallows: "a DB write failure
+  must not crash order_monitor (EventBus propagates subscriber exceptions back to the publisher)" (AU4-IS-058, OM
+  L149-153). No source states the behaviour for an exception from the trade read.
+- Actual code path: OP._handle_exit_fill L2294-2296 (map entry popped first), L2314 (`self._om.get_trade(trade_id)`
+  outside any try); OM.get_trade L756-761 (`fetch_one`); EV.publish L325-345 (logs the subscriber error and raises
+  EventDispatchError to the publisher); MON._handle_complete L992 (transition, which publishes OrderStatusChanged
+  first), L999-1012 (publish, not in a try), L1020 (untrack, skipped); MON L623-630 (`log.exception`
+  "order_monitor.process_order_failed"); MON L1250-1262 (a later COMPLETE -> COMPLETE is refused with a DEBUG line) and
+  L993-994 (return).
+- Actual behaviour and effective value: FACT: an exception from the trade read leaves the trade OPEN, PARTIAL or
+  EXITING with no close, no release_used and no PositionClosed, and the OCO sibling uncancelled; the fill-map entry is
+  already gone; the monitor does not publish the fill again and never untracks the leg, which is polled each cycle
+  until a restart with no WARNING after the first cycle. The leg's orders row carries the COMPLETE status the earlier
+  OrderStatusChanged wrote (XF-22). Runtime occurrence: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P4-S080, P4-M01. OP L2294-2320; EV L325-345; MON L992-1020, L623-630, L1250-1262. Of
+  the handler's steps before the close, only the trade read can raise on a database error: L2299 is a validated map
+  lookup (`_VALID_LEGS`, OP L520-524), L2340-2341 convert the monitor's always-numeric figures (MON L989-990), and the
+  costing call is in a try (L2346-2360).
+- Result and classification: ISSUE (failure handling; the handler's stated policy covers a missing trade but not an
+  exception, and the exception reaches the monitor, which OM's own text names as the hazard). KNOWN DEFECT not
+  considered: (a) fails (no mechanism handles the exception in the handler).
+- Severity or impact: not minor: a filled exit leaves the trade open in the database with capital committed and a
+  sibling leg live, and recovery rests on A12's reconciliation; occurrence depends on a database error at that moment.
+- Owner: A11 (the handler's unguarded read); A04 (the monitor loop and redelivery, call site only); A10 (OM.get_trade,
+  call only); A12 (the backstop, pointer).
+- Cross-reference: P4 AP-19; XF-22; XF-32; P4-M01.
+- Depends on: P7-S132 (OPEN FOR RAMA): SQ3 names this route (an exception escaping the exit-fill handler ends in A04's
+  monitor loop with no redelivery); whether the loss of redelivery is examined at A04, A10 or A11 is not decided here.
+- Rama: no intent question; the placement of the redelivery question is P7-S132 (OPEN FOR RAMA), not answered here.
 
 ## 4. MATCH records
 STATUS: IN PROGRESS

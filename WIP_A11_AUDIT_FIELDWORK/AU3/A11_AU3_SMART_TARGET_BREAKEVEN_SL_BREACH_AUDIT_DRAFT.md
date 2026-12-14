@@ -511,6 +511,127 @@ STATUS: IN PROGRESS, continues after SB-03
 - Depends on: none.
 - Rama: whether a trailed stop may be placed beyond the last price would need Rama's intent (section 8, Q4).
 
+##### SB-07 — Reconnect recompute: up to 390 candles of the token, including candles before the registration and synthetic ones, on the feed's thread at the first reconnect attempt, with no recovery from a failure part-way (ISSUE with a MATCH part)
+- Area and flow: the reconnect chain (STUDY 5.2, 5.8): main.py L2992-L2994; data/live_feed.py L378-L424; STM
+  `on_reconnect` L334-L352 and `_recompute_on_reconnect` L789-L828; CS `mark_reconnect` L219-L227, `get_candles`
+  L211-L217, history size L77, synthetic candles L280-L287 and L332-L345.
+- Issue category (and categories examined): flow and state; logic and calculation (the window of the best price);
+  failure handling (a failure part-way); consistency across components (threads, synthetic candles). Examined also:
+  intended against actual (ST7, ST13), weakness.
+- Intended behaviour and source: AU3-IS-011 (STM ST7 L25-L26 "on_reconnect(ts): discard best_price, recompute from
+  candle history ONCE per trade. Do NOT re-fire per-bar callbacks (G6/LF7)."; ST13 L35-L37 "Reconnect chaining owned
+  by main.py. on_reconnect() must be called AFTER candle_store.mark_reconnect() (so partials are discarded before we
+  recompute best_price from closed history)."); AU3-IS-004 (ST4 "best_price tracked per trade"); AU3-IS-043 (test
+  L1102-L1103 "FIX-020: SmartTgtManager processes synthetic flat candles for SL trailing.").
+- Actual code path: the lambda calls `candle_store.mark_reconnect(ts)` and then `smart_tgt.on_reconnect(ts)` (main.py
+  L2993), the order ST13 states (MATCH part); data/live_feed.py L378-L379 "Called on each reconnect attempt by
+  KiteTicker", and the callback runs once per disconnect at the first attempt (L410-L414), before the feed's own gap
+  check (L416-L424); STM L343-L344 snapshots the tracked ids and L351-L352 recomputes each in turn; L802 sets
+  `best_price` to None; L804 reads `get_candles(token, n=390)` (the store keeps up to 500 closed candles per token,
+  CS L77, with no filter by registration or entry time, and carry-forward synthetic candles, CS L280-L287,
+  L332-L345); an empty history logs a WARNING and returns with `best_price` left None (L806-L811); otherwise the
+  maximum high (LONG) or minimum low (other) becomes `best_price` (L819-L823) and a modify is sent synchronously
+  (L827-L828) on the feed's callback thread, including STM's rate-limiter wait and the broker call. Neither method
+  has a `try`; an exception (for example from the unwrapped CO-row read, STM L548, SS L2226) leaves the earlier
+  trades recomputed, the failing one with `best_price` reset, the rest untouched, propagates out of the feed's handler
+  (no `try` around L413-L414), skips its gap check, and is not retried because `_reconnect_notified` is already set
+  (L411).
+- Actual behaviour and effective value: a favourable extreme traded before the trade's entry (still in the token's
+  history) can arm and step the trail as if the trade had seen it; with no history, the pre-disconnect best price is
+  dropped and rebuilt from the next candle. Synthetic candles repeat the previous close and cannot create a new
+  extreme. FACT about the code; runtime UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P3-S044, P3-S045, P3-S046, P3-S047, P3-S103, P3-M05; A05 CA-05, CA-11; A01 C37. ST4
+  tracks the best price "per trade"; the recompute's window is the token's history, not the trade's life. The order
+  of the chain matches ST13; synthetic candles are processed as the FIX-020 test states.
+- Result and classification: ISSUE with a MATCH part. FACT (the paths); INTERPRETATION (the effect of the window and
+  of a failure). KNOWN DEFECT considered: (a) holds (the recompute handles the reconnect case); (b) holds for the
+  window (whenever the token's history holds a more favourable pre-entry extreme, the maximum includes it); (c) fails
+  (no registrable trade on the committed wiring); (d) contested (ST7 says "from candle history" without a window;
+  ST4 says "per trade"). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade). Were it reachable, it could advance a protective stop
+  on prices the trade never saw.
+- Owner: A11 (the recompute); A05 (the store and the feed, CA-05, CA-11); A01 (the lambda).
+- Cross-reference: P3-AP05; L1-005, L1-059, L1-060, R-43, M2 HA-03; SB-05, SB-08, SB-36.
+- Depends on: none.
+- Rama: not needed for the static facts.
+
+##### SB-08 — STM threads and locks: two modifies of one trade can run at once and the last success handled wins in memory and in `smart_tgt_state`; unlocked `_inflight_futures` and `_enabled`; in-flight modifies after `stop()` (ISSUE)
+- Area and flow: the asynchronous modify and STM's threads (STUDY 5.2, 5.8): executor STM L144-L147; `_submit_modify`
+  L425-L458; `_drain_modify` L460-L478; `_flush_inflight` L480-L492; `_modify_co_sl` L536-L662; the reconnect path
+  L827-L828; `stop` L206-L226; `disable` L228-L231.
+- Issue category (and categories examined): flow and state; consistency across components (threads); intended
+  against actual (ST9, the coalescing docstring); weakness. Examined also: failure handling.
+- Intended behaviour and source: AU3-IS-016 (STM L426-L443, the `_submit_modify` docstring: "Net result: O(N) workers
+  spawned, but at most one broker call per trade per drain cycle, always for the most recent target."); AU3-IS-004
+  (ST4 "Only advance SL (never lower LONG SL; never raise SHORT SL)"); AU3-IS-013 (STM L639-L640 "The trail is a
+  ratcheting operation (LONG SL only moves up, SHORT only down)"); AU3-IS-008 (STM ST9 L29 "Thread safety:
+  threading.RLock guards _tracked and _enabled.").
+- Actual code path: (i) the executor has two workers (STM L144-L147); each candle with a new target sets
+  `_pending_modify` and submits a worker (L444-L448); a worker pops the newest target and runs `_modify_co_sl`, whose
+  broker call (L594-L600) holds no per-trade lock, so a later candle's worker can pop a newer target and call the
+  broker for the same trade while the first call is in flight; the reconnect path calls `_modify_co_sl`
+  synchronously on the feed's thread (L827-L828) alongside the workers. (ii) Each call tests its target against
+  `current_sl` before sending (L571-L574), so both pass if both beat the old stop; the success path sets
+  `info["current_sl"] = new_sl` (L624) and increments `trail_count` without re-testing the ratchet, and the UPDATE
+  (L646-L652; SS L2286-L2292, no predicate) writes the same value; whichever success is handled last therefore wins
+  in memory and in the row (for a LONG, the older and lower stop if its success is handled last). (iii)
+  `_inflight_futures` is appended and reassigned in `_submit_modify` (L448-L452) and copied and reassigned in
+  `_flush_inflight` (L487-L492) with no lock; a future appended between the copy and the reassignment is not waited
+  for. (iv) `_enabled` is read without the lock at L167, L254, L308, L340 and L363, while only `disable()` writes it
+  under the lock (L230-L231), against ST9; `disable()` has no non-test caller. (v) `stop()` waits at most 5 s
+  (L217), then shuts the executor down with `cancel_futures=True` (L219) and clears `_tracked` (L222-L223); a modify
+  still in flight may complete afterwards, find no entry and return (L620-L622), leaving the broker changed while
+  memory is empty and the row holds the older stop.
+- Actual behaviour and effective value: memory and `smart_tgt_state` can regress to an older target than the one sent
+  later; which trigger the broker keeps is not established (SB-31). The reconciler's check 8 compares the row with
+  the broker's trigger, alert only (ORC L1032-L1035, L4115-L4135; A12's), which is where such a divergence would
+  surface.
+- Evidence and reasoning: lead: P3-S049, P3-S100, P3-M04; the docstring's "at most one broker call per trade per
+  drain cycle" holds per cycle but not across overlapping cycles with two workers, and the success path does not
+  re-apply the ratchet that ST4 and H-6 rely on.
+- Result and classification: ISSUE. FACT (the code paths); INTERPRETATION (the interleavings). KNOWN DEFECT considered:
+  (a) holds (coalescing and the ratchet are implemented); (b) fails (the regression needs a particular order of two
+  completions, so the outcome is not certain). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade). Were it reachable, it would affect the stored stop and
+  the integrity of the trail's record (not minor).
+- Owner: A11; A04 for the broker's ordering of two modifies (SB-31); A12 for check 8 (cross-reference only); AU7
+  consolidates races across parts.
+- Cross-reference: P3-AP06; SB-07, SB-13, SB-15, SB-31, SB-37.
+- Depends on: none.
+- Rama: not needed for the static facts.
+
+##### SB-09 — STM terminal classification: eight reason substrings, including "order rejected" and "invalid order", end the trail silently (ISSUE)
+- Area and flow: STM's handling of a refused modify (STUDY 5.2, 5.5): `_modify_co_sl` L664-L680;
+  `_is_terminal_order_error` L699-L725; `unregister_trade` L302-L318.
+- Issue category (and categories examined): failure handling; consistency across components (the reconciler's
+  markers); intended against actual (what "terminal" means). Examined also: weakness (logging level), flow and state.
+- Intended behaviour and source: AU3-IS-014 (STM L701-L706 "FIX-045: Detect if error indicates order is in terminal
+  state. Terminal errors mean the order is already complete/cancelled and cannot be modified. These should trigger
+  unregister, not retry. Transient errors (500, timeout, rate limit) should still retry."; test
+  tests/unit/test_smart_tgt_manager.py L1733-L1734 "FIX-045: Terminal error (order already complete) → trade
+  unregistered, no retry.").
+- Actual code path: STM L711 lower-cases the reason; L714-L723 list "already complete", "already cancelled", "already
+  executed", "order complete", "order cancelled", "order rejected", "order not found", "invalid order"; L725 any
+  substring match; L666-L680 a match logs at INFO ("SL modification rejected — order already terminal", L675-L678)
+  and calls `unregister_trade` (L679), which removes the trade from memory and deletes its row (L314-L316); the
+  reason is `str(exc)` of the broker call (ZA L1141-L1147).
+- Actual behaviour and effective value: a refusal whose text contains "invalid order" or "order rejected" for a cause
+  other than the order's terminal state (for example a refused trigger value) is treated as terminal: the trail ends,
+  the row is deleted (so no restart recovers it), and only an INFO line records it, while the cover order may remain
+  live with its last trigger. The broker's actual reason texts are not established (SB-31).
+- Evidence and reasoning: lead: P3-S039; A04 CS-04. The docstring limits "terminal" to an order already complete or
+  cancelled; two of the eight substrings are not limited to that state. The reconciler classifies with its own,
+  different markers (A12's; A04 CS-04).
+- Result and classification: ISSUE. FACT (the list and the path); INTERPRETATION (the over-broad match); the runtime
+  texts UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered: (a) holds; (b) fails (whether a non-terminal refusal
+  carries one of the substrings depends on broker texts that are not established). Not given.
+- Severity or impact: Latent (it needs a registrable CO trade). The end of a trail recorded only at INFO affects
+  operator awareness, so it is not minor.
+- Owner: A11 (the keywords); A12 (the reconciler's markers); A04 (the untyped `reason`, OA-20).
+- Cross-reference: P3-AP07; L1-044; SB-16, SB-31, SB-25 (BEM classifies nothing).
+- Depends on: none.
+- Rama: not needed for the static facts.
+
 ## 4. MATCH records
 STATUS: IN PROGRESS
 

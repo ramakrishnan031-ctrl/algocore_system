@@ -19,7 +19,7 @@ STATUS: IN PROGRESS
 STATUS: IN PROGRESS
 
 ## Section D — Intent-source re-search (level 2)
-STATUS: IN PROGRESS (D.1 to D.3 written 16:05 IST; continues with any source found during sections A and C)
+STATUS: IN PROGRESS (D.1 to D.3 written 16:02 IST; continues with any source found during sections A and C)
 
 Every git grep below ran in the legacy clone at 970aabf with the four D-07 exclusions
 (':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml'

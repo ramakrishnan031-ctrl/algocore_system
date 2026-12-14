@@ -10,3 +10,4 @@
 14-Dec-2026 16:02 IST AU4 checker section A in progress; records XF-26-XF-30 checked and saved (XF-10 note extended with AU4C-IS-005)
 14-Dec-2026 16:04 IST AU4 checker section A in progress; records XF-31-XF-35 checked and saved
 14-Dec-2026 16:08 IST AU4 checker section A done; records XF-36-XF-59 checked and saved (XF-36, XF-48 CORRECTED)
+14-Dec-2026 16:08 IST AU4 checker DEVIATION: records XF-36 to XF-59 (24 records, 21 of them MATCH rows) were written and saved in one save at 16:08 instead of after every 5 records (time between saves 4 minutes); recorded in section H

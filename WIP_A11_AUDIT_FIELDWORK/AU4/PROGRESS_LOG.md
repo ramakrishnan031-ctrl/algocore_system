@@ -17,3 +17,4 @@
 14-Dec-2026 13:14 IST AU4 writer section 3 in progress; records XF-31-XF-33
 14-Dec-2026 13:15 IST AU4 writer section 3 in progress; records XF-34-XF-36 (XF-33 cross-reference corrected)
 14-Dec-2026 13:15 IST AU4 writer section 3 done; records XF-01-XF-38
+14-Dec-2026 13:17 IST AU4 writer section 4 in progress; records XF-39-XF-41 (note: section 1 sub-sections 1.2 to 1.4 and section 2 are written after the records, since their tables cite record IDs)

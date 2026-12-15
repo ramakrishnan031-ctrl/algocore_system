@@ -9,7 +9,99 @@
 
 ## 1. Scope, method and intent-source search record
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Scope: what STUDY part P7 studied (STUDY sections 9 to 14; evidence file
+evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md, EV-P7, 135 statements), as the cross-part
+part written after AU1 to AU6 were written and checked; the 108 lines of inputs/allocation/AU7_ALLOCATION.txt. AU7 adds
+the cross-part view and does not repeat the parts' audits (BRIEF_AU7 section 1).
+
+### 1.1 Clone checks, inputs, code read and searches
+
+Clone checks (START_LOG.md): at the start (15-Dec-2026 15:19 IST) and at each resume (15:28, 15:50 and 16:14 IST):
+legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb, `git --no-optional-locks status --short` empty, no file or
+folder with a write bit (`find ... ! -type l -perm /222 -print -quit`: no output); algocore_system HEAD
+5537631d1fcfc732617cc02c9da02064518fbf51, status empty; all 32 pinned files MATCH at each check. End checks: at the final
+save, below.
+
+Inputs read: both briefs in full at every run; the direction (SCOPE, AUDIT METHOD, MANDATORY STUDY COVERAGE A to G,
+FOCUSED AUDIT QUESTIONS 1, 7 and 8 for this part, EVIDENCE AND OUTPUT REQUIREMENTS, SAFETY); plan REV1 sections 2 to 7;
+manifest REV2 (header and sections C, D, F, G, H, I) and the AU7 slice (108 lines); the STUDY (sections 1, 2, 9 to 14,
+17, 18.1, 19 and 20); EV-P7, all 135 statements (section 2.6 row "P7-S001..P7-S133" gives the runs); EV-HO (the 29 B
+entries, the two added sides, the 25 L4 entries and the four reference-only entries entry by entry; the rest by heading);
+EV-INV for FH-37's row and the paths cited; the twelve files of the six checked parts selectively (every "AU7" and
+"P7-S" mention, record headings, verdict tables, sections 10 and 12), never in full in one step; the Decision Register
+(D-54, D-52 and a search for lifecycle terms); the Open Issues Register at the 25 entries' lines; the A01 AUDIT at
+L521-522 (S-28, S-29); the Master System Investigation Index at the lines of section 2.6.5; the five existing legacy
+technical records (searched; 03_STARTUP_RUNTIME_AND_SCHEDULER.md read at its start and teardown lines).
+
+Code read at 970aabf (static only; lines in the records and tables): main.py (construction L2927-3155 and L3807;
+start-up L3866-4000; signal handlers L1570-1579; `_shutdown` L1599-1831; `main()` L2185-2190; `__main__` L4286-4293);
+OP (fill map and locks L647-653, dispatcher L1767-1786, first-placement except L2909-2944, exit-fill handler, TGT retry,
+exit retry L3404-3489 and L3510-3541, emergency exit L3817-3984, tick and LTP helpers L4026-4058); OM `close_trade`;
+CG; CGM (reconcile L108-156, parse L258-276, gather L434-447, GTT close L549-556); TRM; STM; SR; ST; SEM, BEM, SBM
+(constructors, sets and raw writes); core/events.py; data/live_feed.py; data/candle_store.py; MON (thread, poll except,
+status-change except); ORC (start L428-452, poll loop L656-708, cycle call sites L830-1047, CHECK9 guard, recovery
+adopt); core/exceptions.py; core/schema.sql; core/state_store.py (the methods cited); broker/rate_limiter.py;
+broker/zerodha_adapter.py (method definitions); orders/price_math.py; config/system_config.yaml; core/config_loader.py.
+
+Searches run (every `git grep` in the legacy clone carried the four D-07 exclusions of BRIEF_AUDIT_COMMON section 7:
+`':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*' ':(exclude,glob)**/*.local.yaml'
+':(exclude,glob)**/*token*.json'`): `isfinite|isnan|isinf` over OP, FEE, LIM, CO, PM and the nine A11 files (A-015,
+LC-13); every form of the open-order list (`get_open`, `open_order`, `.orders`, `"orders"`, `getattr(...order`) over the
+nine A11 files and OP, OM, FEE, LIM, CO (LC-17); BreakevenManager and SLBreachMonitor constructor calls in non-test *.py
+(LC-18); `fno` and `banned`, case-insensitive (LC-23); the readers of EXITING (LC-02); `subscribe(` in the A11 files and
+OM (section 2.6.2); the non-test callers of CGM's `reconcile` (section 2.6.4 row 7); `os.environ|getenv(` over the nine
+A11 files and OP, OM, FEE, LIM, CO (section 1.3: no match); lifecycle terms over docs/ (section 1.3); six A11 method
+names over tests/ (section 1.3); and the searches named in each record. In algocore_system only the named files were
+searched (`grep -n` on the STUDY, the evidence files, the registers, the index, the technical records); in
+/home/user/a11_audit_fieldwork only the twelve named part files and AU7's own files. No recursive search of the
+fieldwork tree was run.
+
+Recorded deviations (PROGRESS_LOG.md): in the first and third runs one composed shell command each began with an empty
+interpreter call, which the environment blocked before anything ran (no effect; the work was redone by a clean
+command); the first and third runs stopped on a context compaction and were resumed from the last saved point with every
+pin and check repeated; no work was repeated and nothing unsaved was lost.
+
+### 1.2 Method as applied
+
+The eight steps of BRIEF_AUDIT_COMMON section 4, for the cross-part subjects of BRIEF_AU7 section 3: the STUDY's P7
+statements and the parts' records were leads only ("lead: <ID>"); every code fact relied on was re-proved at 970aabf
+with this writer's file:line; intent was sought in every Document 04 section 5.1 family (1.3), kept apart from evidence
+of actual behaviour (code is never an intent source for itself); each value's readers were found by name; flows were
+traced on their normal, failure, retry, restart, shutdown and flag routes; reachability at the committed configuration
+is stated for every path (section 2.6, row "STUDY 9.1"). A part record that covers a subject in full is a disposition
+by pointer (plan REV1 section 4.3); an LC record is written only for what is cross-part or for an allocated item no part
+record covers. The checks' verdicts are applied (CORRECTED: the check's text applies); the checks' proposals, contested
+readings, owner notes and scope notes are cross-referenced as unresolved and never relied on (section 12, item 1).
+Results, labels, the conjunctive KNOWN DEFECT rule and severity words follow BRIEF_AUDIT_COMMON section 5; no runtime
+claim is made; the three OPEN FOR RAMA items are audited for their A11-side facts only (section 10).
+
+### 1.3 Intent-source search record (one row per Document 04 section 5.1 family)
+
+| Family | How searched | What was found (HISTORICAL; cited in section 9) |
+|---|---|---|
+| Configuration by key (YAML, schema comments, loaders) | each key an A11 path reads, by name, in config/system_config.yaml, core/config_loader.py and the strategy schema (section 2.6.1) | key comments stating intent: AU7-IS-024, AU7-IS-040, AU7-IS-042, AU7-IS-045 to AU7-IS-047; stale or contradictory ones named in section 2.6.1 (rows 4, 8, 9, 13, 14, 16, 20) |
+| Environment variables (by name only) | `git grep` of `os.environ` and `getenv(` over the nine A11 files and OP, OM, FEE, LIM, CO | none: no A11 path reads an environment variable |
+| Strategy files | committed strategy YAML for the fields A11 reads (`tgt_risk_reward`, `trailing_sl_*`, `smart_tgt_*`, intent and protocol) | values as FACT about the files (section 2.6.1 rows 21 to 23; three DELIVERY strategies, LC-16); no lifecycle intent stated |
+| Documents and legacy technical records | `git grep` of EXITING, rehydration, exit-retry and emergency-exit terms over docs/ (61 files hit; runtime accounts there are HISTORICAL); the five existing technical records searched for the A11 objects and the start-up and teardown order | docs/CONFIG_GUIDE.md L399-400 (AU7-IS-053: the stuck-EXITING resolution, as section 2.6.1 row 20 reads); docs/SYSTEM_MAP.md L1075-1076 (AU7-IS-054: A13's conditional EXITING write, as AU7-IS-001 states); the technical record's teardown order omits the A11 managers' stops (observation O-04) |
+| Comments and docstrings | read at every code site cited | the main intent sources of this part: AU7-IS-001 to AU7-IS-023, AU7-IS-025 to AU7-IS-039, AU7-IS-041, AU7-IS-043, AU7-IS-044, AU7-IS-048 to AU7-IS-051 |
+| Function and variable names | read with the code (`_mark_trade_exiting`, `_EXIT_RETRY_TTL_SEC`, `_TERMINAL_ORDER_STATUSES`, `_PROTOCOL_TO_PRODUCT`, `cancel_all_entry_orders`) | names consistent with the docstrings cited; none states an intent the comments contradict |
+| Log and alert texts | read at the handlers of section 2.6.4 and the alert calls of section 2.6.5 | log keys only ("order_monitor.process_order_failed", "cnc_gtt_monitor.reconcile failed", the LF CRITICAL text); CGM's "GTT reconcile deferred" alert; no text states that a log line raises an alert (LC-08) |
+| Tests (stated expectations only; never run) | `git grep` in tests/ of `_mark_trade_exiting`, `rehydrate_fill_map`, `mark_trade_closed_gtt`, `_on_ltp_tick_for_retry`, `stuck_exiting`, `_shutdown(` | AU7-IS-052: the kill switch's tests state that its EXITING write must not clobber an in-flight or terminal trade (tests/unit/test_mc8_async_hardkill.py L305, L326); the only `_mark_trade_exiting` tests are A13's (two files), none OP's; no test states a cross-path ordering for the A11 exit paths |
+| Earlier approved records and registers | A01 AUDIT (C14, C15, S-28, S-29), the inherited items' original records through EV-HO, the A10 AUDIT's AX-10 and AL-10, the Master Index | the inherited items' classifications are carried unchanged (section 2.3); A01's "reverse-order shutdown" record is consistent with AU7-IS-010; no earlier record states an intended cross-path guard for A11 |
+| Rama's recorded intent | the Decision Register (lifecycle, race, restart and shutdown terms; D-52, D-54) and the Open Issues Register answers of the 25 entries | no Rama statement of intent on the A11 lifecycle subjects; every one of the 25 entries is "Rama answered OPEN" (section 2.3), so no Rama intent is established for them |
+
+### 1.4 Focused questions and the records that answer them
+
+| Question (direction, FOCUSED AUDIT QUESTIONS) | Records and tables |
+|---|---|
+| Q7 (1): the full state progression from entry fill through first protection, management, exit intent, broker order, exit fill, local close and handoff | section 2.6 row "STUDY 9.2"; LC-01, LC-05, LC-10, LC-11, LC-14, LC-19, LC-24; FP-16, RQ-04, RQ-14, SB-14, SB-15, XF-03, XF-22, XF-50, XF-58, GT-22, SH-03 |
+| Q7 (2): every competing source of truth and every point where broker and local state can diverge | LC-15, LC-16, LC-03, LC-05; GT-17; section 2.6 row "STUDY 9.6" |
+| Q7 (3): idempotency, concurrency, restart, duplicate or lost events and shutdown races | LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-24; sections 2.6.2, 2.6.3, 2.6.4; RQ-09, RQ-27, SB-08, GT-06, SH-26, SH-27, XF-18 |
+| Q7 (4): the A10/A11, A11/A12 and other boundaries and handoff contracts | section 2.6.5; section 5; LC-09, LC-10, LC-11 (A12), LC-07 (A01, A04, A13), LC-16 (A10), LC-17, LC-22 (A04), LC-18 (A01), LC-23 (A05) |
+| Q8: configuration per key, with stale or contradictory intent sources | section 2.6.1 (24 rows); LC-20, LC-21; SB-01, FP-10, GT-33, XF-15 |
+| Q1, the A10/A11 boundary side: every entry-fill route delivered to the intended A11 handler; protocol, product and intent inferred consistently | section 2.6.5, A10 row; LC-05 (the post-restart ENTRY fill reaches no handler), LC-16 (protocol against intent at exit); FP-16, FP-17, FP-18, XF-53 |
 
 ## 2. Disposition of every allocated item
 
@@ -1236,8 +1328,8 @@ No record of another topic, no STUDY statement and no technical record is change
 | ID | Where | Observation |
 |---|---|---|
 | O-01 | AU4 section 10 (writer) and the AU4 check (section B, row H) | The writer lists XF-09 under P7-S132 SQ1; the check drops it (the end of a structure exit is the allocation note P7-S126 / P4-S191). AU7 section 10 follows the corrected list (SQ1: XF-48; SQ3: XF-18, XF-32); nothing in AU4 is changed. |
-| O-03 | EV-P7 P7-S083 and P7-S091 row 12; P7-S091 row 7 | One-line differences at 970aabf, no fact changed: the `__main__` block runs from main.py L4286 (`if __name__ == "__main__":`) to L4293, cited as L4285-4293; CGM's first unguarded payload read is `g.get("condition")` at CGM L261 (then `cond.get` L262 and `len` L265), cited as L262-265 (P7-S133 point 1 cites L261-267). AU7 cites the lines it re-proved. |
 | O-02 | orders/order_reconciler.py L4088-4089 (A12's file) against alerts/critical.py L65 and scripts/alert_watcher.py (A14's) | The comment says alert_watcher relays CRITICAL log lines to Telegram; the relay writes and reads sentinel files (alerts/critical.py L65), as the STUDY's section 14 lead already notes (Round 4 record, section 6). Used by LC-08; for the topic that owns alerting. |
+| O-03 | EV-P7 P7-S083 and P7-S091 row 12; P7-S091 row 7 | One-line differences at 970aabf, no fact changed: the `__main__` block runs from main.py L4286 (`if __name__ == "__main__":`) to L4293, cited as L4285-4293; CGM's first unguarded payload read is `g.get("condition")` at CGM L261 (then `cond.get` L262 and `len` L265), cited as L262-265 (P7-S133 point 1 cites L261-267). AU7 cites the lines it re-proved. |
 
 ## 12. Scope notes and open points for Claude
 

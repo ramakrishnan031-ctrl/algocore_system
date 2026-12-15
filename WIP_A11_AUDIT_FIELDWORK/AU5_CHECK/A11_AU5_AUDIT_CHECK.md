@@ -287,7 +287,7 @@ STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new re
   (boot summary and delivery-lock log, A01's), L3458-3464 (the config auditor's A5 BLOCK, exit 3; core/config_auditor.py
   L271-296, A01's and A02's); `force_intraday_only` and `trade_type` at main.py L2697-2701 and in the strategy and
   signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149;
-  A07's); further readers re-proved on the 15-Dec-2026 13:20 IST resume: main.py L3161-3179 (`force_intraday_only` and
+  A07's); further readers re-proved on the 15-Dec-2026 13:16 IST resume: main.py L3161-3179 (`force_intraday_only` and
   `trade_type` handed to the signal processor and the boot "will trade" summary), core/config_auditor.py L192-201
   (the A1 contradiction rule for `force_intraday_only` with `trade_type` DELIVERY) and L300-313 (the silenced-strategy
   rule). GT-48 rightly limits itself to P5 code's reads; a pointer line in GT-48 would complete the Q8 read-site
@@ -359,7 +359,49 @@ HISTORICAL; a test states an expectation and was not run.
   -040, -053) are rightly named; AU5C-IS-009 is stale in its code quotation and is design intent only.
 
 ## Section E — Inherited and added-side items check
-STATUS: IN PROGRESS
+STATUS: DONE (32 rows: 30 primary items and 2 added sides; CONFIRMED 30, CORRECTED 2 (B-016, B-023); written 15-Dec-2026 13:18 IST)
+
+Method: the quoted original entries (ID, owner text, classification, status, treatment) were compared in Section B
+(method paragraph) with the ledger copy and with each original AUDIT record and Audit Findings Register row in
+/home/user/algocore_system at 5537631: every one is exact. This section checks, row by row, the draft's "A11's side"
+column (draft 2.3) against the code at 970aabf, the records it names, the marking ("disposition in AU<k>" for the
+added sides; "also:" parts recording their own sides) and that nothing in another topic's record is changed,
+reclassified, answered or closed. No original record was changed by the draft: CONFIRMED for all 32 rows.
+
+| Item (slice line) | Original quote (Section B) | A11-side facts and records (file:line at 970aabf) | Verdict |
+|---|---|---|---|
+| B-016 L1-016 A03 H-05 | exact | Kept UNKNOWN / NOT ESTABLISHED (right: no new admissible evidence; plan REV1 5.1). No uniqueness on trade_id (core/schema.sql L1220, L1240-1244); routes: failed boot hydration (CG L173-177) leaves the cache empty; two placements (CG L123-124 to L140-141 not under one lock); adoption against a placement (CGM L224-245); M2 detects afterwards (CGM L134-142). Change: "a cache miss ... after adoption" -> "after adoption of a GTT that this process's cache does not hold (a restart between placement and adoption, main.py L3039 before L3880; or a GTT not placed by this process's placer)": after an in-process persist failure the cache already holds the id (CG L140-141 before L145-149) (Section A GT-23, GT-27). Records GT-27; GT-06, GT-23, GT-24 | CORRECTED |
+| B-022 L1-022 A03 Q-06 | exact | Separate commits CGM L552 (gate, SS L2423-2437), L581-596 (release and financials in one try), L597-603, L605; alert text always "Capital released." (CGM L610-612); no completing path (a re-entry meets the gate and only cleans, CGM L552-556). Closure axes: GT-17 (SS L1772-1792 never called on the route). Records GT-16, GT-17 | CONFIRMED |
+| B-023 L1-023 A03 Q-07 | exact | Recreate commits the old status first (CGM L631) and places after (L633-636); latch on the retired row (L646); F6 re-placement with the row's (fired) triggers (L633-635). Change: "ISSUE (KNOWN DEFECT contested)" -> "ISSUE (KNOWN DEFECT considered, not given: (d) fails on AU5C-IS-004, docs/audit/wave7_triage_21jul2026.md L55, L60)" (Section A GT-18; Section G point 1). Record GT-18 | CORRECTED |
+| B-024 L1-024 A03 Q-08 | exact | No clearing call anywhere (setter SS L2404-2412; writers CGM L646, L661 with 1 only); CGM L494 "or the state changes" not implemented (L495-496 return first) (Section G point 5). Record GT-20 | CONFIRMED |
+| B-025 L1-025 A03 Q-09 (also AU3, AU6) | exact | Every gtt_state UPDATE `WHERE gtt_id = ?` only (SS L2364, L2399, L2409, L2418); legs update after the caller's ACTIVE lookup in the cache (CG L194-215) (GT-05); innings and smart-target parts left to AU3 and AU6 (their sides). Records GT-22, GT-05 | CONFIRMED |
+| B-032 L1-032 A03 U-28 | exact | Kept UNKNOWN. Script (A19's, read only, never run): `_open_throwaway_store` (def L207; call L584), placer constructor L586-591 with `store=store` L590, `hydrate_from_store` L592, `place_for_fill` L377, L492; the placer opens no database itself (CG L58-85 takes `store` as an argument). Record GT-28 (line corrections in Section A) | CONFIRMED |
+| B-034 L1-034 A04 OA-17 | exact | Placer: id unchecked (ZA L750 "None" for a dict without "trigger_id"; CG L134-149, L161-164). Monitor: `or []` (CGM L438-440) over ZA's `list(res or [])` (ZA L945): a None answer becomes data, against Y4 (CGM L24-26, L435-436), which governs a None answer squarely (Section A GT-09). Records GT-04, GT-09 | CONFIRMED |
+| B-036 L1-036 A04 OA-24 | exact | CG L137 `place_gtt(tag=tag, ...)`; CGM L636 `tag="recreate"`; ZA place_gtt (L702-754) never uses `tag`; no A11 path reads a tag; a GTT accepted under a raise has no cache entry or row (CG L131-149 not reached), and is adopted by symbol if an open delivery trade remains (CGM L182-245) or logged and left standing by the sweep (CGM L339-346). Records GT-38; GT-04, GT-23, GT-43 | CONFIRMED |
+| B-037 L1-037 A04 OA-25 | exact | Triggers snapped nearest (CG L115-116), limits from A09's helper (CG L117-118; SELL floor PM L248-249), fresh LTP and straddle-distance check (CG L119-121, L236-262); no positivity check of a limit or check against its trigger (GT-01). Records GT-46, GT-35, GT-01 | CONFIRMED |
+| B-039 L1-039 A04 RD-08 | exact | Kept UNKNOWN; one reliance: `reversed(self._adapter.get_trades() or [])` first match (CGM L696-701). Records GT-29; GT-14 | CONFIRMED |
+| B-041 L1-041 A04 RD-16 | exact | Kept UNKNOWN; holdings summed whatever product or sign (CGM L453-458); a negative total reaches "noop" untriggered (L541) or the F6 re-protect with that value when triggered (L504-507, L633-636). Records GT-30; GT-10 | CONFIRMED |
+| B-042 L1-042 A04 RD-22 | exact | `held` = holdings rows summed + same-day CNC positions `max(0, qty)` (CGM L453-482); A04's MATCH kept; the A11 use of the account-level figure is GT-10. Record GT-10 | CONFIRMED |
+| B-046 L1-046 A04 CS-12 | exact | Ladder reads id and status only (CGM L497-501); legs parsed only by adoption (CGM L256-282); two shapes raise outside any try (CGM L262, L265; sweep L738) (GT-25). Records GT-12, GT-25, GT-23 | CONFIRMED |
+| B-050 L1-050 A04 PR-01 | exact | CG passes no product (CG L131-138), so ZA's default "CNC" (ZA L713, L768); CGM literal "CNC" for costs (L577) and `PRODUCT_TO_INTENT.get("CNC", "DELIVERY")` for the release (L584); agrees with SYS L157-160 at the committed values. Records GT-38, GT-42 | CONFIRMED |
+| B-051 L1-051 A04 PR-13 | exact | A fifth rule (holdings as given plus CNC positions clamped at 0, account-level): CGM L453-482. Record GT-10 | CONFIRMED |
+| B-052 L1-052 A04 CG-06 (also AU4) | exact | Literal "CNC" (CGM L577) right for the only trades this path closes (MATCH part, GT-42); the costed exit price unlabelled (CGM L564, L607-609; GT-14); exit-fill side AU4's. Records GT-42, GT-14 | CONFIRMED |
+| B-055 L1-055 A04 CG-15 | exact | Kept UNKNOWN; exit price source neither stored nor logged (CGM L564, L591-593, L607-609); charges the estimate with product "CNC" (L572-580; wrapper broker/cost_calculator.py L303-353). Records GT-31; GT-14 | CONFIRMED |
+| B-084 L1-084 A09 PD-05 (also AU2) | exact | The placer does not check A09's result (CG L117-121: a 0.0 SELL limit can be sent for a 0.05 trigger at the committed 0.03 offset, PM L248-249); A09's ValueError (PM L244-245) is not a BrokerError, so OP's classifier (OP L3345) routes it as non-LTP (GT-02); the emergency-exit side AU2's. Records GT-01, GT-02 | CONFIRMED |
+| B-088 L1-088 A09 PD-29 | exact | `_safe_tick` keeps a positive tick, else `DEFAULT_TICK` 0.05 on a non-positive result or an exception (CG L229-234; PM L27). Record GT-36 | CONFIRMED |
+| B-089 L1-089 A09 FL-09 (also AU4) | exact | Entry price and `qty_filled` from the trades row (CGM L558-564); release only when both positive (guard CGM L567; release L582-588); once per trade only by the close gate (CGM L552; SS L2433); exit-fill side AU4's. Records GT-15, GT-16, GT-41 | CONFIRMED |
+| B-128 R-19 A02 K-42 | exact | The placer receives `delivery_enabled` (CG L64, L76) and never reads it (comment L112 only); GTT ops deliberately not gated (ZA L722-725, L773); MATCH with a recorded conflict on the "names the earlier" limb (Section G point 7). Record GT-33 | CONFIRMED |
+| B-136 R-27 A03 H-47 | exact | CHECK admits six statuses (core/schema.sql L1229-1231); A11 writes ACTIVE (CG L210, L217; CGM L234), TRIGGERED and EXPIRED (CGM L631 via L533, L621, L687), CLEANED (CGM L555, L605); CANCELLED only in A19's script (L345); REJECTED by none. Records GT-44, GT-11 | CONFIRMED |
+| B-140 R-31 A03 Q-33 | exact | Inserts CG L210-221, CGM L234-240 (SS L2314-2343); reads CG L174, CGM L128, L190, L224, L339, L683. Record GT-44 | CONFIRMED |
+| B-141 R-32 A03 Q-34 | exact | Gate SS L2430-2434 (predicate L2433); dup branch CGM L552-556. Records GT-41 (commit order GT-16) | CONFIRMED |
+| B-142 R-33 A03 Q-35 | exact | `record_gtt_close_financials` (SS L2439-2468, predicate L2464) called at CGM L591-593 inside the release's try, only when entry price and quantity are positive (guard CGM L567). Records GT-42, GT-16 | CONFIRMED |
+| B-146 R-37 A04 RD-29 | exact | One caller, `_resolve_exit_price` (CGM L696); fields read L697-701; match-rule weaknesses A11's (GT-14). Records GT-45, GT-14 | CONFIRMED |
+| B-150 R-41 A04 CG-23 (also AU4) | exact | CGM L572-580 with the shared calculator (main.py L3120); exit-fill side AU4's. Record GT-42 | CONFIRMED |
+| B-158 R-49 A09 PD-19 (also AU1, AU2) | exact | Calls with rounded triggers and configured offsets (CG L115-118); unchecked result GT-01; `calc_tgt_price` at OP L2872-2879 and L3565-3572 cited only (D-49, D-52 D1). Records GT-46, GT-01 | CONFIRMED |
+| B-159 R-50 A09 XC-10 | exact | No P5 code reads `force_intraday_only`, `trade_type` or `delivery_enabled` as a gate (git grep in CG, CGM: `delivery_enabled` at CG L64, L76, L112 only; the other two none); the other topics' readers are pointers (Section C item C-M1). Record GT-33 | CONFIRMED |
+| B-164 M2 A04 CL-10 | D-42 (2) form | Pointer: main.py L3034 `tick_fn=broker_adapter._resolve_tick`, used through `_safe_tick` (CG L229-234); no extra fieldwork (right for the D-42 (2) form). Record GT-36 | CONFIRMED |
+| L1-040 A04 RD-12 (added side; disposition in AU3) | exact (A04 AUDIT L2778; AFR L803) | Placer: a 0.0, missing or failing LTP raises (CG L240-248: truthy and `> 0` L243-244; WARNING on a quote exception L245-246; BrokerError L247-248); monitor: the quote taken only when truthy and positive, else the entry proxy (CGM L704-712; the draft's "L703-712" starts one line early at the trades loop's `pass`). Marked "disposition in AU3": right. Record GT-49 | CONFIRMED |
+| R-10 A04 RD-05 (added side; disposition in AU4) | exact (A04 AUDIT L2670; AFR L796) | `or []` at CGM L438-440 on top of ZA's conversions (ZA L945, L993); through the ladder an empty holdings or GTT list can delete a live GTT and finalise an open trade, or recreate a second GTT (CGM L519-533) (GT-09, corrected in Section A). Marked "disposition in AU4": right. Record GT-09 | CONFIRMED |
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
 STATUS: IN PROGRESS

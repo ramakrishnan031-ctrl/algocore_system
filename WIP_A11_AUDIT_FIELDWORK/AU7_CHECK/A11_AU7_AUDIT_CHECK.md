@@ -42,7 +42,106 @@ Every cited file:line was opened at 970aabf (legacy clone, static reading). "For
 | LC-24 | CONFIRMED | OM L661, L674, L676-681; OP L2379-2385 (AU7-IS-050 at L2380); SS L2433; CGM L544-556 (AU7-IS-051 at L553-554; duplicate branch writes CLEANED and returns before the release); SS L1810-1818 (CHECK1, `OPEN, PARTIAL, EXITING`). The MATCH (at most one terminal close and one release per trade from these paths) is consistent with the EXITING difference left to section 12 item 3, which concerns a refused close, not a double one (Section G, point 9). |
 
 ## Section B — Disposition verdicts (every slice line), then the E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (lines A, B, C and D done; F, G and H lines continue at draft L252)
+
+Method: every row of draft 2.1 to 2.3 was compared with the slice line, the records (Section A) and the code; the EV-HO
+and OIR quotations were checked by AU7_CHECK/tools/quotecheck.py (each quoted fragment searched in EV-HO and the OIR at
+5537631; every cited EV-HO and OIR line printed and compared with the row's ID): all B and C quotations were found
+verbatim, and every cited EV-HO heading line and OIR heading line is the entry the row names. Part records named by a
+pointer were looked up in the part draft and its check (AU7_CHECK/tools/partrec.py).
+
+| Slice line | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| A-001 | P7-S118 point 1 | CONFIRMED | XF-18 CONFIRMED by the AU4 check and depends on P7-S132 SQ3 (AU4 draft, XF-18 "Depends on"); OP L2294-2296 pop, L2314 `get_trade` outside a try (AU4 check row XF-18). XF-18 covers the subject in full; XF-32 and LC-08 are added views. |
+| A-002 | P7-S118 point 2 | CONFIRMED | Pointer to RQ-09 as corrected by the AU2 check (OP L3485-3489, L3523, L3536, L3664) covers the subject in full. |
+| A-003 | P7-S118 point 3 | CONFIRMED | RQ-18 (CONFIRMED by the AU2 check) covers the step outside the tries; LC-13 adds the +inf cause (CONFIRMED in Section A). Form note: the row carries two disposition words ("CONFIRMED ... EXTENDED by LC-13"); one word is expected: CONFIRMED, with LC-13 as the extending record. |
+| A-004 | P7-S118 point 4 | CONFIRMED | CGM L260 ("Returns None if unparseable."), L261-265 reads before the try at L267; GT-25 as corrected by the AU5 check covers the subject. Precision: the callers that catch the escaping exception are ORC L435-439, L684-689 and L704-707 (AU5 check, GT-25); the row names only the first two. |
+| A-005 | P7-S118 point 5 | CONFIRMED | LC-07 (CONFIRMED); FP-02 and RQ-29 as corrected; Depends on P7-S132 SQ2 right. |
+| A-006 | P7-S118 point 6 | CONFIRMED | LC-08 (CONFIRMED). |
+| A-007 | P7-S118 point 7 | CONFIRMED | LC-09 (CONFIRMED); ORC L2886-2891 against OP L3900-3910, L3963-3975. |
+| A-008 | P7-S118 point 8 | CONFIRMED | LC-16 (CONFIRMED); OP L425-428, L2328-2338; CGM L572-587. |
+| A-009 | P7-S118 point 9 | CONFIRMED | SS L2423-2437 and L2439-2468 write no closure column (`record_gtt_close_financials` sets exit_price, exit_time and the financial columns only); GT-17 CONFIRMED by the AU5 check covers the subject in full. |
+| A-010 | P7-S118 point 10 | CONFIRMED | NARROWED is right: the clear needs G5b's SL row to be absent at TRM's first attempt (TRM L244-246, SYS L490; OP L2690-2695; TRM L345-352). LC-10 (CORRECTED, form only). |
+| A-011 | P7-S118 point 11 | CORRECTED | CONFIRMED is right for the CHECK4 part (LC-11). The words "with the A12-placed-exit part (CHECK1 CLOSED_MANUAL)" must carry the restart limit that LC-11 lacks (Section A, LC-11): before a restart only; after a restart non-terminal A12 'EOD' and G5b 'SL' rows are rehydrated (FH-37, cited only) and close the trade through OP's exit-fill handler (XF-48 as corrected by the AU4 check). The dependency on P7-S132 SQ1 stays. |
+| A-012 | P7-S118 point 12 | CONFIRMED | LC-06 (CORRECTED for the reverse-order precision, which does not touch this point) and SH-27; main.py L1753, L1758, L1762 before L1768, L1774, L1788, L1828. |
+| A-013 | P7-S118 point 13 | CONFIRMED | NARROWED is right (core/schema.sql L291-299 blocks every terminal origin); LC-01, RQ-14 as corrected, XF-03. |
+| A-014 | P7-S118 point 14 | CONFIRMED | LC-12 (CORRECTED for the Decimal step only). |
+| A-015 | P7-S118 point 15 | CONFIRMED | Checker's own `git grep` (D-07) of `isfinite|isnan|isinf` over the same 14 files: exit status 1. LC-13. |
+| A-016 | P7-S118 point 16 | CONFIRMED | SYS L642 and CL L1687 comments quoted by FP-10 (CONFIRMED); OP L2202-2209 gate tests CO_PLUS_TGT, the manager and the config object, not `enabled`; main.py L2979 `enabled=True`; SB-01 CONFIRMED. |
+| A-017 | P7-S118 point 17 | CONFIRMED | LC-14 (CORRECTED, form only). |
+| A-018 | P7-S118 point 18 | CONFIRMED | NARROWED is right: the order "broker first" holds on all five routes, and the "unknown order" consequence is narrowed on the GTT route by the adoption prepass (CGM L159-253). LC-03. |
+| B-002 L1-002 | A01 C14 | CONFIRMED | Quotes found at EV-HO L219-224; main.py L3922 `candle_store.start()`, L3947, L3956-3958, L3960-3961, L3976-3977 right; LC-04. |
+| B-003 L1-003 | A01 C15 | CONFIRMED | EV-HO L232 onward; STM L173, L186-190; TRM L102-112; main.py L3807. |
+| B-012 L1-012 | A02 K-12 | CONFIRMED | EV-HO L355 onward; LC-20 line references verified (Section A). |
+| B-013 L1-013 | A02 K-21 | CONFIRMED | EV-HO L368 onward; LC-21. |
+| B-054 L1-054 | A04 CG-12 | CONFIRMED | EV-HO L922 onward (EV-HO's own truncation kept); OP L4026-4034, CG L229-234, STM L740-748, STM L57. |
+| B-063 L1-063 | A05 FB-01 | CONFIRMED | EV-HO L1042 onward; LC-23. |
+| B-064 L1-064 | A05 FB-02 | CONFIRMED | EV-HO L1055 onward; LC-23. |
+| B-065 L1-065 | A05 FB-07 | CONFIRMED | EV-HO L1068 onward; stays UNKNOWN / NOT ESTABLISHED as A05 records it; LC-23. |
+| B-066 L1-066 | A05 FB-14 | CONFIRMED | EV-HO L1081 onward; LC-23. |
+| B-067 L1-067 | A05 XC-04 | CONFIRMED | EV-HO L1094 onward; SR L159, OP L4051, L4054; STM L746-748; PM L27. |
+| B-085 L1-085 | A09 PD-14 | CONFIRMED | EV-HO L1331 onward (status OPEN QUESTION, OIR A09-41 quoted unchanged); LC-13. |
+| B-110 R-01 | A02 T-07 | CONFIRMED | EV-HO L1690 heading and owner text found; LC-21. |
+| B-112 R-03 | A03 H-09 | CONFIRMED | EV-HO L1712; LC-19, LC-01. |
+| B-114 R-05 | A03 R-01 | CONFIRMED | EV-HO L1734; OP L3823, SEM raw writes (L352-356, L397-402, L483-499), SBM L257-283; LC-01, LC-19, LC-14. |
+| B-115 R-06 | A03 R-09 | CONFIRMED | EV-HO L1745; OP L435-437, L3835-3840, BEM L409, SEM L75-76, L372, L609, SBM L147, L153, L266 verified; LC-14. |
+| B-117 R-08 | A04 CL-17 | CONFIRMED | EV-HO L1770; LC-22. |
+| B-120 R-11 | A04 RD-07 | CONFIRMED | EV-HO L1812; the checker's own search in every form (Section A, LC-17; Section G point 11) finds no A11 call; LC-17 (CORRECTED for the caller list only). |
+| B-121 R-12 | A04 MO-25 | CONFIRMED | EV-HO L1823; CGM L185, L326, L500-501 lower-case comparisons verified; LC-14. |
+| B-123 R-14 | A05 IN-09 | CONFIRMED | EV-HO L1845; stays UNKNOWN / NOT ESTABLISHED; LC-12, RQ-07. |
+| B-126 R-17 | A01 S-28 | CONFIRMED | EV-HO L1887 ("Owner text: A01 (call site); A05, A11"); main.py L2946, L2973; LC-18. |
+| B-127 R-18 | A01 S-29 | CONFIRMED | EV-HO L1898; main.py L3027, L3061, L3095, L3109, L3144; LC-18. |
+| B-129 R-20 | A02 K-47 | CONFIRMED | EV-HO L1920; main.py L3021, L3029-3030 (L3030 passes `sl_limit_offset_pct` as CG's `gtt_tgt_limit_offset_pct`, comment L3024-3025), L3084. |
+| B-135 R-26 | A03 H-28 | CONFIRMED | EV-HO L1986; LC-19. |
+| B-144 R-35 | A03 R-25 | CONFIRMED | EV-HO L2085; OP L3826-3829, SEM L358-362. |
+| B-145 R-36 | A03 R-42 | CONFIRMED | EV-HO L2096; CGM L558-559, SR L266, L275, L292 verified; GT-16, SH-20, LC-15. |
+| B-148 R-39 | A04 CS-18 | CONFIRMED | EV-HO L2132; LC-22. |
+| B-163 R-54 | A10 AX-10 | CONFIRMED | EV-HO L2315-2319 ("Owner text: MATCH: the rebuild does what its docstring states ..."); A10's MATCH stays A10's; LC-05 (CORRECTED for its basis; the pointer holds). |
+| B-166 M2 A05 | CA-10 | CONFIRMED | EV-HO L2353; main.py L1739, L1753, L1758, L1774, L1788; pointer to LC-06 in the D-42 (2) form. |
+| B-169 M2 A09 | PD-03 | CONFIRMED | EV-HO L2380; `git grep` (D-07) of `round_to_tick(` in the nine A11 files: BEM L280, SEM L529, CG L115-116 only; pointer to LC-12. |
+| C-01 A03-03 | OIR L766 | CONFIRMED | OIR heading and owner field (OIR L775) verified; pointer to GT-27 (CONFIRMED; L1-016 UNKNOWN), GT-06 and GT-22 (both CORRECTED by the AU5 check, cited plain; the subject, more than one ACTIVE row, is unchanged by the corrections). |
+| C-02 A03-17 | OIR L976 | CONFIRMED | LC-14; XF-35 as corrected. |
+| C-03 A03-22 | OIR L1051 | CONFIRMED | OIR L1060 owner field "A11 (`ShadowTracker`)" verified; SH-34 (CONFIRMED) and SH-31 (CORRECTED for result form) cover the tracker's EOD learning. |
+| C-04 A03-30 | OIR L1171 | CONFIRMED | LC-01; RQ-14, XF-03. |
+| C-05 A03-31 | OIR L1186 | CONFIRMED | XF-04 (CONFIRMED): SEM L396-402 CANCELLED write without predicate, unreached. |
+| C-06 A03-33 | OIR L1216 | CONFIRMED | RQ-34 (MATCH, CONFIRMED) and RQ-15 cover P-36's A11 side. |
+| C-07 A03-34 | OIR L1231 | CONFIRMED | LC-14; RQ-15. |
+| C-08 A03-36 | OIR L1261 | CONFIRMED | Pointer to SH-28; the AU6 check gives SH-28 NOT SUPPORTED with RESULT CHANGES TO MATCH on A11's side (AU6 check L54), which the C-09 row states and this row should state too (form note). |
+| C-09 A03-37 | OIR L1276 | CONFIRMED | SH-28 with the AU6 check's MATCH applied, as written. |
+| C-10 A03-38 | OIR L1291 | CONFIRMED | SH-16 (CONFIRMED); LC-08. |
+| C-11 A04-17 | OIR L1787 | CONFIRMED | RQ-20 (CORRECTED by the AU2 check; OP L3901-3910, L3929-3937 pass no market protection) covers the A11 side. |
+| C-12 A04-19 | OIR L1817 | CONFIRMED | LC-17. |
+| C-13 A04-20 | OIR L1832 | CONFIRMED | GT-09 and GT-25 (both CORRECTED, cited plain; subjects unchanged); LC-13. |
+| C-14 A04-26 | OIR L1922 | CONFIRMED | SB-11 (CONFIRMED) and SB-02 as corrected (MATCH with a recorded conflict). |
+| C-15 A05-02 | OIR L2179 | CONFIRMED | LC-12; RQ-07. |
+| C-16 A05-12 | OIR L2329 | CONFIRMED | OIR owner field: "A11 (the shadow tracker's use of `bid` and `ask`)"; SH-09 (CORRECTED for intent sources, cited plain) covers it. |
+| C-17 A05-13 | OIR L2344 | CONFIRMED | Same owner text as C-16 (OIR, A05-13 owner row); SH-09. |
+| C-18 A05-14 | OIR L2359 | CORRECTED | The OIR owner field names two A11 sides: "A11 (the shadow tracker's use of `bid` and `ask`)" (LF-12) and "A11 (the volume-dependent trail, switched off)" (CA-01). The row points to SB-20 only; add SH-09 (AU6) for the shadow tracker's side, as C-16 and C-17 do. |
+| C-19 A05-20 | OIR L2449 | CONFIRMED | SB-20 (CORRECTED, narrowed ISSUE part; cited plain). |
+| C-20 A05-21 | OIR L2464 | CONFIRMED | SB-07 (CORRECTED for condition (d)) and XF-16 (CONFIRMED). |
+| C-21 A05-22 | OIR L2479 | CONFIRMED | SB-07. |
+| C-22 A05-55 | OIR L2944 | CONFIRMED | SB-03 (CORRECTED, result unchanged; cited plain) and SB-04 as corrected; LC-18. |
+| C-23 A06-08 | OIR L3120 | CONFIRMED | No A11 code on the A06-to-A07 line; "none needed (no A11 side found)" is a "not applicable" disposition with its evidence (2.6.5 A06 row), as plan REV1 section 4.3 allows. |
+| C-24 A08-22 | OIR L4617 | CONFIRMED | SEM L70 import of `_strong_close`, SYS L638 `break_strong_close_frac: 0.6`; XF-44 (CONFIRMED). |
+| C-25 A08-31 | OIR L4752 | CONFIRMED | XF-17 (CONFIRMED). |
+| C-b1 | A09-10 | CORRECTED | "reference only" is right. Attribution: the quoted words "(false match; not an A11 handoff)" are the slice's (manifest section C), not EV-HO's; EV-HO L2598-2600 reads "FALSE MATCH: "A11" is the item label of ChatGPT's guide ... Not an A11 handoff." |
+| C-b2 | A10-34 | CORRECTED | "reference only" is right; the quoted "(reference only)" is the slice's wording; EV-HO L2601-2603 ends "Reference only (AL-03 is not on A10's A11 row)". |
+| C-b3 | A10-37 | CORRECTED | As C-b2; EV-HO L2604-2605 "Reference only." |
+| C-b4 | A10-40 | CORRECTED | As C-b2; EV-HO L2606-2607 "Reference only." |
+| D-U-01 | A11-U-01 | CONFIRMED | SYS L634, L504, L642, L487, L155 verified; stays UNKNOWN / NOT ESTABLISHED. |
+| D-U-02 | A11-U-02 | CONFIRMED | Three DELIVERY strategy files verified (Section A, LC-16); STM L173; stays UNKNOWN. |
+| D-U-03 | A11-U-03 | CONFIRMED | OP L3823, L3960; TRM L244-246; SS L1647-1652; stays UNKNOWN. |
+| D-U-04 | A11-U-04 | CONFIRMED | OM L661, SS L2433, SS L1818; stays UNKNOWN. |
+| D-U-05 | A11-U-05 | CONFIRMED | Stays UNKNOWN; LC-09 to LC-11. |
+| D-U-06 | A11-U-06 | CONFIRMED | Stays UNKNOWN; LC-15, LC-03, LC-05. |
+| D-U-07 | A11-U-07 | CONFIRMED | broker/rate_limiter.py L236-244; stays UNKNOWN; "none (no defect shown by the code alone)" right. |
+| D-U-08 | A11-U-08 | CONFIRMED | Stays UNKNOWN; LC-03 to LC-07. |
+| D-U-09 | A11-U-09 | CONFIRMED | Stays UNKNOWN; LC-08, LC-07, GT-25. |
+| D-U-10 | A11-U-10 | CONFIRMED | Stays UNKNOWN; LC-12, LC-13. |
+| D-U-11 | A11-U-11 | CONFIRMED | core/schema.sql L152-160, L291-299, L343-346 verified; stays UNKNOWN. |
+| D-U-14 | A11-U-14 | CONFIRMED | Stays UNKNOWN; LC-22 and the parts' records named. |
+| D-U-17 | A11-U-17 | CONFIRMED | core/schema.sql L316 (`order_id TEXT PRIMARY KEY`), L370-377 (plain indexes on trade_id, status, leg); no UNIQUE on the orders table (checked L315-383); stays UNKNOWN. |
+| D-U-18 | A11-U-18 | CONFIRMED | Stays UNKNOWN; no test or legacy runtime claim used as evidence. H34 list: P7-S116 (1) to (11) mapped to D-U-01 to D-U-11 and P7-S117 carried as its text reads (EV-P7 L1767-1769); note that P7-S117's own list omits P3-S112 and P4-S135, which the STUDY section 17 map and the manifest's part-level H34 note name (Section I, I-04; a STUDY observation, not the draft's error). |
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

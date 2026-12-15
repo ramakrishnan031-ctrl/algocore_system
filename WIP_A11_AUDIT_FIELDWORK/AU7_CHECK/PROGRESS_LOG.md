@@ -4,3 +4,4 @@
 15-Dec-2026 17:57 IST AU7 checker DEVIATION: one recursive grep (grep -rn 'def round_trip_costs_or_zero' --include=*.py) in the legacy clone ran without the four --exclude flags of BRIEF_AUDIT_COMMON section 7; it was restricted to *.py files, and git ls-files shows no tracked .py file matching .env*, so no excluded file could be read; output was one line (broker/cost_calculator.py:303). Later recursive searches use the gg.sh helper (git grep with the D-07 exclusions).
 15-Dec-2026 18:01 IST AU7 checker DEVIATION: records LC-11 to LC-24 (14 records) were checked between two saves (17:55 and this save), more than the 5 records allowed between saves; elapsed time under 15 minutes; nothing lost
 15-Dec-2026 18:01 IST AU7 checker section A done; records LC-01-LC-24
+15-Dec-2026 18:04 IST AU7 checker section B in progress; slice lines A-001-A-018, B, C and D lines done

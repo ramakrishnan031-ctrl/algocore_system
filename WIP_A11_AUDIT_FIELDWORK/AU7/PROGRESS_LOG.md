@@ -10,3 +10,5 @@
 15-Dec-2026 15:40 IST AU7 writer section 3 in progress; records LC-08-LC-08 (section 9 AU7-IS-018-020)
 15-Dec-2026 15:41 IST AU7 writer section 3 in progress; records LC-09-LC-11 (section 9 AU7-IS-021-027)
 15-Dec-2026 15:43 IST AU7 writer section 3 in progress; records LC-12-LC-13 (section 9 AU7-IS-028-031)
+15-Dec-2026 15:43 IST AU7 writer DEVIATION: a shell command I composed by mistake began with an empty interpreter call on /dev/null (python3 -I -B -), which the brief forbids; the environment blocked the whole command before it ran, so nothing ran and nothing was written by it; the grep it carried was then rerun as a clean command
+15-Dec-2026 15:43 IST AU7 writer section 3 in progress; LC-13 intent source corrected (AU7-IS-031 now a docstring, not code text)

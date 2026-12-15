@@ -534,10 +534,10 @@ Live process at the committed values, never that it ran.
   (AU5), SR (AU6); the managers (AU3, AU4) unreached or recovered rows only.
 - **Issue category (and categories examined):** failure handling (primary); logic and calculation; consistency
   across components; intended against actual.
-- **Intended behaviour and source:** AU7-IS-031 (OP L4058 and CG L243, the positivity tests as written, read with the
-  helpers' contracts): a price is used "if ltp > 0", else treated as absent. No source in A11 states how a NaN or an
-  infinite price is to be treated; intent for non-finite values is not established. A09's PD-14 (L1-085) keeps its
-  own record.
+- **Intended behaviour and source:** AU7-IS-031 (OP L4046, the docstring of `_fetch_ltp`): "Best-effort: returns
+  None on any error or if no adapter/positive LTP." (a usable price is a positive one). No source in A11 states how a
+  NaN or an infinite price is to be treated; intent for non-finite values is not established. A09's PD-14 (L1-085)
+  keeps its own record.
 - **Actual code path (970aabf):** `git grep` (D-07) of `isfinite|isnan|isinf` over OP, FEE, LIM, CO, PM and the nine
   A11 files: no match (exit status 1). Positivity tests: OP `_fetch_ltp` `return ltp if ltp > 0 else None` (OP L4058);
   emergency exit `if ltp and ltp > 0` (OP L3903) then `marketable_limit_price` (OP L3904); CG `if ltp and float(ltp) >
@@ -627,7 +627,7 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-028 | orders/price_math.py L4 (A09's file) | "Single source of truth for SL and target price calculations." | LC-12 |
 | AU7-IS-029 | orders/order_placer.py L4027 | "FIX-181: instrument tick for `symbol`; falls back to DEFAULT_TICK." | LC-12 |
 | AU7-IS-030 | broker/slippage_engine.py L35 (A04's file) | "Does not handle live mode." | LC-12 |
-| AU7-IS-031 | orders/order_placer.py L4058; orders/cnc_gtt.py L243 (tests as written; the texts of the conditions are the only statement of what counts as a usable price) | "return ltp if ltp > 0 else None"; "if ltp and float(ltp) > 0:" | LC-13 |
+| AU7-IS-031 | orders/order_placer.py L4046 (docstring of `_fetch_ltp`) | "Best-effort: returns None on any error or if no adapter/positive LTP." | LC-13 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

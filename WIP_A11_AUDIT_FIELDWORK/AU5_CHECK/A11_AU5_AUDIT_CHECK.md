@@ -738,4 +738,41 @@ STATUS: DONE (13 points; verdicts below)
 STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
-STATUS: IN PROGRESS
+STATUS: DONE (6 observations; no STUDY statement, other topic's record or existing technical record is changed)
+
+The draft's own observations (its section 11, items 1 to 7) are checked in Section F.7 and Section G point 13. The
+items below are this checker's further observations. Each is an observation only.
+
+1. The five existing legacy technical records (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/)
+   state their evidence basis as a different commit with an uncommitted change set, evidence date 18-Sep-2026
+   (01_SYSTEM_OVERVIEW.md L3-4; 02_REPOSITORY_AND_FILE_MAP.md L3-4; 03_STARTUP_RUNTIME_AND_SCHEDULER.md L3-6), not
+   970aabf. Their line numbers therefore differ from the baseline: 03 L109 cites main.py `:3008` to `:3154` for the
+   construction sequence (at 970aabf: placer main.py L3027-3036, hydration L3039, order placer L3061, GTT monitor L3109-3121); 02 L1775
+   places the placer's three constructor kwargs at "lines 61-63" (at 970aabf: CG L62-64; L61 is `*,`). Their facts
+   agree with 970aabf where checked (`delivery_enabled` "stored at line 76 and never referenced again", CG L76; the
+   construction order). 02 L1794 leaves open whether `get_gtt_state_by_id` tolerates the raw id; SS L2384-2392 (int key
+   with a fallback) answers it at 970aabf. Not errors against their own basis; usable as HISTORICAL leads only.
+2. The approved A10 AUDIT (A10_AUDIT_2026-12-09.md L491 and L1983, pointer rows for A03 Q-06) repeats EV-P5's header
+   range "FEE L150-L175 DELIVERY branch"; at 970aabf the comment is FEE L146-150, the test L151 and the
+   `ExitLegsResult` closes at L177 (as the draft's section 11 item 1 states for EV-P5). A10's record is not changed.
+3. Legacy texts (HISTORICAL; not technical records of this project) with internal line references or code quotations
+   that predate 970aabf, beyond those the draft names: docs/audit/integrity_audit_2026.md L1304 places the monitor's
+   deletes at ":344 heal / :497 / :632 wrong-qty" (at 970aabf: CGM L356, L525, L660);
+   docs/design/f6_delivery_exit_predicate_design_06aug2026.md L51 quotes `held[sym] = held.get(sym, 0) + abs(int(qty))`
+   at ":464" (at 970aabf the positions sum is `max(0, ...)`, CGM L466-482, comment dated 27-Aug-2026); CGM L27
+   ("It is TRUE (:102)"), main.py L3106 ("it is TRUE (:102)") and main.py L2916 ("force_intraday_only is FALSE (:89)") cite configuration
+   lines; at 970aabf `delivery_enabled` is SYS L155 and `force_intraday_only` SYS L142. Used only for their words.
+4. The A02 AUDIT table row for K-42 (A02_AUDIT_2026-11-08.md L2309) reads, in its result column, "NO MATCH PART:
+   K-05"; the ledger copy (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md, R-19) and the manifest's M1 line carry R-19
+   as "MATCH (AUDIT table; not in AFR)", and the draft's 2.3 quotes the ledger exactly (its stated method). The rows
+   K-40 and K-41 (L2307-2308) read the same. The A11-side result (GT-33) is unaffected; whether R-19's line should
+   name K-05 is for Claude (Section H scope note H-4). No record is changed.
+5. STUDY section 19.1's P7-S129 and P7-S130 facts are right at 970aabf: OP L2951, L3652 (the `is_gtt` tests), OP
+   L3128 onward (`_place_co_tgt_exit`), OP L650 (`_pending_exit_retry`), CGM L159-253 (prepass), CGM L339-346 (sweep's
+   unknown-GTT branch), ORC L755-756 (`_check_cnc_overnight_positions` reads broker positions). No STUDY statement
+   that this check relied on is wrong at the baseline beyond the draft's section 11 items.
+6. The legacy wave-7 triage (docs/audit/wave7_triage_21jul2026.md L82, AU5C-IS-005) lists "M-O7 _finalize_gtt_exit
+   skips release on missing entry" as NEEDS INVESTIGATION with the question "confirm whether the skip now ALERTS"; at
+   970aabf the skip (CGM L567 false) is followed by the same WARNING alert that ends "Capital released." (CGM
+   L610-612), as GT-16 records. Noted because the legacy question is answered by the baseline code (HISTORICAL source;
+   no record changed).

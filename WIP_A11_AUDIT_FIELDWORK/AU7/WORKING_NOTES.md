@@ -70,3 +70,10 @@ EV-P7 still unread: s4 (L481-591), s6 (L721-852), s7 (L852-945), s8 (L945-1019),
 - main.py order re-proved: candle_store.start L3922, live_feed.connect L3947, monitor rehydrate L3952, fill-map rehydrate L3955, _install_signal_handlers L3958 (comment L3956-3957 "install signal handlers BEFORE starting threads"), monitor start L3960, reconciler start L3961, signal_processor L3974, entry_gate L3975, STM L3976, TRM L3977, webhook L4000, eod_thread L4100, wait L4249; constructors: ST L2946, STM L2973, CG L3027 (hydrate L3039), OP L3061, SR L3095, CGM L3109, TRM L3144, SEM L3817 (start L3832) under the flag.
 - Config re-proved: TRM L78-81, STM L107, SEM L125-134, CG L74-76, OP L624, L1746-1750, CL L346-351, L1687-1691, L1697-1700, SYS L204-206, L486-490, L633-646, main L3021-3031, L3084, L3150-3153, SR L104-109, OP L2204-2208. config_auditor.py L217-237 warns on SEM + trailing_sl_enabled co-enable (single SL owner).
 - ZA method defs: place_order L494, place_gtt L702, modify_gtt L756, get_gtts L932, delete_gtt L947, get_holdings L967, cancel_order L1021, modify_order L1084, get_positions L1221, get_quote L1730, get_quote_raw L1808, get_trades L1828, get_open_orders L1864.
+
+## Resume 4 (15-Dec-2026 16:24 IST)
+- Pins 32/32 MATCH; (i)-(v) MATCH; backups f0d3cac (resume), then after 2.6.2, 2.6.3, 2.6.4, 2.6 done, 5, 7.
+- Written this run: 2.6.2 (10 rows), 2.6.3 (start-up 17, shutdown 8, restart 11), 2.6.4 (14 rows), 2.6.5 (19 topic rows), section 5 (15 rows), section 7 (13 rows); section 2 marked DONE.
+- EV-P7 read in this run: s4, s5.1, s6, s8, s9.1, s9.3, s9.4, s10.1, s12, s15 (heads of 15.1; 15.2, 15.3 in full). Still to read in this run: s5.2, s9.2, s10.2-10.3, s11, s13.2, s14.1.
+- ORC L437, L687 discard CGM reconcile() labels (CGM L108-110 docstring "for logging/tests"); gather deferral alerts WARNING in CGM L441-445; proposed GT-51 covers the prepass (ORC L705).
+- Remaining: section 1, 6, 12 (item 3 = GTT predicate omits EXITING, referenced by LC-24), O-03 (line differences), 2.6 P7 statements row wording, header status; final checks; final backup.

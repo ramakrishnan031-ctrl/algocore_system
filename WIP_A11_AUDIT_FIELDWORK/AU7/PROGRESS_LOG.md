@@ -32,3 +32,6 @@
 15-Dec-2026 16:22 IST AU7 writer section 2 done (2.6.5 boundary map: 19 topic rows; A10/A11 handoff and A12 14 points)
 15-Dec-2026 16:23 IST AU7 writer section 5 done (handoffs: 15 rows)
 15-Dec-2026 16:23 IST AU7 writer section 7 done (13 rows)
+15-Dec-2026 16:24 IST AU7 writer reading in progress (EV-P7 s4, s6, s15 read this run); notes saved
+15-Dec-2026 16:25 IST AU7 writer reading done (EV-P7 s4, s5, s6, s8 to s12, s13.2, s14.1, s15 read in this run; s0-s3, s7, s13.1, s14.2 in earlier runs)
+15-Dec-2026 16:25 IST AU7 writer section 12 done (8 items)

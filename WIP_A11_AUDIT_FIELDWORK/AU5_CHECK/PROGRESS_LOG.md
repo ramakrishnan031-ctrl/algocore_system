@@ -34,3 +34,5 @@
 15-Dec-2026 13:16 IST AU5 checker backup after sections C and D: SAVED AND VERIFIED: wip/a11-fieldwork @ 592ea2f76ea889aebe02ca3ec13bab93a37d54e3 (15-Dec-2026 13:16 IST)
 15-Dec-2026 13:18 IST AU5 checker note: at 13:24 IST a command line ran the checker's own helper (python3 -I -B AU5_CHECK/tools/compare_inherited.py --help, output discarded); the script reads project files only and writes nothing (its docstring and code, re-read); unnecessary, not repeated
 15-Dec-2026 13:18 IST AU5 checker section E done; rows 32 (30 primary B-016 to B-164, 2 added sides L1-040, R-10): CONFIRMED 30, CORRECTED 2 (B-016, B-023)
+15-Dec-2026 13:18 IST AU5 checker log correction: in the helper-run note above, "at 13:24 IST" should read "at 15-Dec-2026 13:18 IST" (the time was written without a clock check)
+15-Dec-2026 13:18 IST AU5 checker backup after section E: SAVED AND VERIFIED: wip/a11-fieldwork @ 98ef902b138f6f1baf45d8b88891a5bf24645c96 (15-Dec-2026 13:18 IST)

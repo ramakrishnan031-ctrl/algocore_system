@@ -93,6 +93,26 @@ Result form corrected without a change of result: SH-31 (plain MATCH). Severity 
 kept); SH-28's "minor" falls with its ISSUE. KNOWN DEFECT: none given in the draft and none to be given; second readings
 noted (no change of outcome) at SH-03 and SH-07.
 
+### A.2 Addenda to section A (resumed run, 15-Dec-2026 13:18 IST; each row supersedes the row of the same ID above, which is left as written)
+
+These addenda carry into section A the effects that sections D and G record (section D's "Effect on section A" note; section
+G open point 5), and one erratum in the checker's own note. Every line cited was re-opened at 970aabf on this resumed run.
+
+| ID | Final verdict | Note (file:line at 970aabf; the exact change) |
+|---|---|---|
+| SH-01 | CORRECTED (unchanged; a further note) | Beyond the wording change above and section D's added "3" sources (kickoff_module_39.txt L15; earlier lock L371), the earlier lock states both values together: docs/web_claude/01_module_instructions/modules_38_39_40_final.txt L377 "max_innings: int (default 3, validated 1-5)" (also L267 `max_innings=3` and L404 "Inning 3 completes -> no inning 4 (max_innings=3)") (AU6C-IS-016, section D.4). This offers a reconciling reading: the "3" sources (ST L70, spec L34, SYS L505) describe the default and the 1-to-5 sources (spec L228, ST L114, core/config_loader.py L1142) the permitted range. On that reading the conflict that remains is the schema comment's statement that the UNIQUE pair caps a trade at 3 innings (core/schema.sql L738), which the DDL does not do (L743-763: no CHECK on `inning_number`; L761 UNIQUE only). The record's result (ISSUE), "latent" and "(a) fails (no mechanism)" hold under both readings; Claude may prefer to state the basis as the schema comment's wrong statement of what the constraint enforces. |
+| SH-04 | CORRECTED (unchanged; erratum in the checker's note) | "The error comes from P6-S120 and P6-S141" should read "P6-S120 and P6-S140": the A13 attribution of capital/fund_manager.py is at evidence file L1198 (in P6-S120, L1192) and L1678 (in P6-S140, which begins at L1644); P6-S141 (L1688) does not make it. Section B.5's statement-range row already gives P6-S140. The owner correction stands (A11_SOURCE_FILE_INVENTORY L112: `capital/fund_manager.py` "A09 (index L129)"). |
+| SH-18 | CORRECTED (KNOWN DEFECT consideration; result ISSUE, "not latent" and the withheld "minor" unchanged) | Replaces the CONFIRMED verdict above. The record's "KNOWN DEFECT not considered: (a) fails (no mechanism distinguishes 0.0 from missing)" should read: "KNOWN DEFECT considered: (a) holds on a tenable reading (SR L139 `round(ev.slippage_pct, 4) if ev.slippage_pct else None` is the code's own test for a missing figure, applied to this value; the record's reading, that no mechanism exists for the zero case, is the other tenable reading of (a)); (b) holds (0.0 is falsy in Python, so a zero `slippage_pct` is stored as NULL for certain); (c) holds (a fill at exactly the expected price can arise under the committed set-up: INTERPRETATION); (d) fails: the monitor's documented convention returns 0.0 when no slippage can be computed (broker/order_monitor.py L141 "Returns 0.0 if expected == 0 to avoid ZeroDivisionError.", L143-144), so reading 0.0 as absent does not contradict every intent source found, although it contradicts AU6-IS-018 (core/schema.sql L1043 "Append-only raw FACTS only"). Not a KNOWN DEFECT under either reading of (a); not contested (both readings give the same outcome)." The NaN note in the row above stands (section G open point 5). |
+| SH-46 | CORRECTED (result form and intent sources; RESULT UNCHANGED, MATCH for the parts named) | Replaces the CONFIRMED verdict above. The record cites only the re-issued spec for inning 1's cascade. The earlier lock (AU6C-IS-009) says at modules_38_39_40_final.txt L282-284 "If inning 1 ended with TGT AND trade.close_reason != 'EOD' AND still within market hours: Start inning 2." (TGT only), and the kickoff told the builder "No changes to that spec. Build exactly as locked." (kickoff_module_39.txt L7-11). The re-issued full spec names the earlier ("Re-issued standalone because modules_38_39_40_final.txt wasn't archived on your side. This file contains everything needed to build Module 39.", L5-7) and says "If exit_reason in ("SL", "TGT") AND inning_number < max_innings AND market_windows.is_market_open(now)" (L83-85). The naming source replaces the earlier one, and the code follows it (ST L401-406: `exit_reason in ("SL", "TGT")`). The cascade part should read "MATCH with a recorded conflict" (BRIEF_AUDIT_COMMON section 5). The earlier lock's own SH7 already cascades later innings on SL or TGT (L331-333), as the code does at ST L604-609. |
+| SH-47 | CORRECTED (intent sources and result form; RESULT UNCHANGED, MATCH) | Replaces the CONFIRMED verdict above and refines section D's effect note: inning 1's cascade condition is SH-46's subject (ST L401-406), which SH-47 cites only as the callers' tests. SH-47's own subject, SH4, is where the earlier lock differs from the re-issue on two points the record does not name. (1) "Register symbol with live_feed for tick callbacks (if not already tracked via other means)" (earlier lock L299-300), which the code lacks: SH-06's ISSUE; the re-issue omits the step but still gives `live_feed` the role "subscribe to tick updates" (spec L54) and specifies the missing-tick WARNING (L166-168), so the omission does not replace the earlier statement (section G point 4). (2) "Add (trade_id, inning_number) to _active_innings dict" (earlier lock L301), where the re-issue says "Register in _active_innings dict under RLock" (L106) with no compound key, and the code keys by trade id with one active inning per trade (ST L150-152, L527). On the reading that the re-issue, which states that it "contains everything needed to build Module 39" (L5-7), replaces the earlier lock in full, point (2) gives "MATCH with a recorded conflict". Second tenable reading: the re-issue's silence does not replace the earlier key; the difference then has no route of its own (each inning is popped, ST L580, before the next starts, L632-638; `is_tracking`, `on_tick` and the EOD close iterate the values, L216, L256-257, L442), so it is recorded as a FACT with the row and no ISSUE is proposed. The result stays MATCH under both readings. |
+
+Updated section A totals (supersede the totals above): 56 records: CONFIRMED 40; CORRECTED 15 (SH-01, SH-04, SH-06, SH-09,
+SH-10, SH-11, SH-12, SH-13, SH-14, SH-15, SH-18, SH-19, SH-31, SH-46, SH-47); NOT SUPPORTED 1 (SH-28); OUT OF SCOPE 0. RESULT
+CHANGES: 1 (SH-28, ISSUE to MATCH for A11's side). Result form corrected without a change of result: SH-31 (plain MATCH); SH-46
+and SH-47 ("MATCH with a recorded conflict"). Severity corrected: SH-13 ("minor" withdrawn; "latent" kept); SH-28's "minor" falls
+with its ISSUE. KNOWN DEFECT: none given in the draft and none to be given; consideration added at SH-18 (not given); second
+readings noted (no change of outcome) at SH-03, SH-07 and SH-18.
+
 STATUS: DONE
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
@@ -468,6 +488,17 @@ SL or TGT, and the code follows it, ST L401-406); their verdicts become CORRECTE
 SH-12, SH-22 and SH-28 gain sources that support their section A verdicts without changing them; SH-01 gains two "3" sources
 (kickoff L15 and the earlier SH10 L371), which extends its section A wording correction. The recomputed totals are in section H.
 
+### D.4 Addendum (resumed run, 15-Dec-2026 13:18 IST)
+
+| ID | Source (file:lines) | Quoted words | Records affected |
+|---|---|---|---|
+| AU6C-IS-016 | docs/web_claude/01_module_instructions/modules_38_39_40_final.txt L377; L267; L404 (the earlier lock, replaced by the re-issued full spec, AU6C-IS-009) | "max_innings: int (default 3, validated 1-5)"; "max_innings=3,"; "Inning 3 completes -> no inning 4 (max_innings=3)" | SH-01 (a source that states the default and the range together, offering a reconciling reading of the "3" and "1 to 5" sources; result unchanged; section A.2) |
+
+Errata in the checker's own section D: (1) the AU6C-IS-009 row cites "the full spec's SH3 step 6 L82-83"; the step is at L83-85
+(L82 is step 5, "If alert_per_inning: send telegram INFO"). (2) The "Effect on section A" note above attributes the inning-1
+cascade conflict to SH-47 as well as SH-46; it is SH-46's subject, and SH-47's recorded conflict concerns the `_active_innings`
+key (section A.2).
+
 STATUS: DONE
 
 ## Section E — Inherited and added-side items check (one row each)
@@ -637,7 +668,7 @@ STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
 
-Running notes: (1) P6-S120 and P6-S141 call capital/fund_manager.py's lock A13's code; the file is A09's
+Running notes (superseded by the items below; kept as written except the statement ID): (1) P6-S120 and P6-S140 call capital/fund_manager.py's lock A13's code; the file is A09's
 (A11_SOURCE_FILE_INVENTORY L112), the daily-loss kill sequence A13's (from SH-04). (2) P6-S123 (3) lists ST L245 and
 L248-249 among the tick path's uncaught raise points; for ticks from the committed feed these cannot raise
 (data/live_feed.py L293-300, L576-586) (from SH-10).

@@ -705,7 +705,7 @@ The parts' dependent records (pointers; not re-audited; the checks' verdicts app
 |---|---|---|
 | P7-S129 | GT-03 (AU5) | AU5 section 10, CONFIRMED by the AU5 check (F.6) |
 | P7-S130 | RQ-27 (AU2); GT-02 (exit-retry half), GT-04, GT-06 (part (4)), GT-08, GT-23, GT-32, GT-43 (MATCH), GT-47 (MATCH) (AU5) | AU2 section 10 (CONFIRMED for RQ-27); AU5 section 10, CONFIRMED (9 records with GT-03); proposed GT-51 (AU5 check; unresolved) would add one mark |
-| P7-S132 SQ1 | XF-32 (get_trade route), XF-48 (A12-placed exits) (AU4); XF-18 is SQ3 | AU4 section 10 as corrected by the AU4 check (XF-09 dropped; three records: XF-18, XF-32, XF-48) |
+| P7-S132 SQ1 | XF-48 (A12-placed exits) (AU4) | AU4 section 10 as corrected by the AU4 check (XF-09 dropped; three records: XF-18, XF-32, XF-48) |
 | P7-S132 SQ2 | FP-02 (AU1); RQ-29, shutdown-abort part (AU2) | AU1 section 10 (CONFIRMED); AU2 section 10 as corrected by the AU2 check (RQ-06 removed) |
 | P7-S132 SQ3 | XF-18; XF-32 (get_trade route) (AU4) | AU4 section 10 (as corrected) |
 | none | AU3, AU6: no record depends on any of the three | AU3 and AU6 sections 10, CONFIRMED |
@@ -718,7 +718,7 @@ No record of another topic, no STUDY statement and no technical record is change
 
 | ID | Where | Observation |
 |---|---|---|
-| O-01 | AU4's XF-48 and section 10 (as corrected by the AU4 check) list XF-32 and XF-48 under P7-S132 SQ1 and XF-18 and XF-32 under SQ3 | Pointer only: AU7's section 10 follows the corrected lists; nothing in AU4 is changed. |
+| O-01 | AU4 section 10 (writer) and the AU4 check (section B, row H) | The writer lists XF-09 under P7-S132 SQ1; the check drops it (the end of a structure exit is the allocation note P7-S126 / P4-S191). AU7 section 10 follows the corrected list (SQ1: XF-48; SQ3: XF-18, XF-32); nothing in AU4 is changed. |
 | O-02 | orders/order_reconciler.py L4088-4089 (A12's file) against alerts/critical.py L65 and scripts/alert_watcher.py (A14's) | The comment says alert_watcher relays CRITICAL log lines to Telegram; the relay writes and reads sentinel files (alerts/critical.py L65), as the STUDY's section 14 lead already notes (Round 4 record, section 6). Used by LC-08; for the topic that owns alerting. |
 
 ## 12. Scope notes and open points for Claude

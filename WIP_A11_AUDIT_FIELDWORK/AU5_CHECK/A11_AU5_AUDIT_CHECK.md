@@ -245,7 +245,174 @@ STATUS: IN PROGRESS
 STATUS: IN PROGRESS
 
 ## Section G — Open points of the checker brief
-STATUS: IN PROGRESS
+STATUS: DONE (13 points; verdicts below)
+
+1. KNOWN DEFECT (A01 AUDIT section 1.6 rule, as BRIEF_AUDIT_COMMON section 5 restates it). Verdict: "none given" is
+   CONFIRMED: no record meets all four conditions. GT-13 "contested" on (d) is CONFIRMED: (a) the finalisation with
+   a fixed reason (CGM L526, L552), (b) the fixed label "GTT_EXIT" and the fixed alert text (CGM L610-612) are wrong
+   for certain when the case occurs, (c) CGM L521-522 names the external close as a handled case; (d) has two tenable
+   readings: CGM L20 and L521-522 route the external close through `_finalize_gtt_exit`, whose only reason is
+   "GTT_EXIT", against SS L2424-2428 ("Distinct from CLOSED_MANUAL: a GTT exit is SYSTEM-OWNED, not an external/human
+   close") and the closure contract's first principle (docs/closure_source_contract.md L16-20), whose binding on the
+   monitor is not stated (point 6). GT-18 "contested" is CORRECTED to "considered, not given": (d) fails, because a
+   later legacy source, docs/audit/wave7_triage_21jul2026.md L55 and L60 (AU5C-IS-004, 21-Jul-2026), accepts the
+   failure outcome ("Fail-loud now — on failure sets `needs_review` + CRITICAL alert ... residual flip-before-place
+   window is alerted") under "NOT A DEFECT"; the outcome therefore does not contradict every intent source (Section A
+   GT-18). The 19 "considered and not given" are CONFIRMED in outcome; GT-06, GT-22 and GT-25 named only (b) and are
+   CORRECTED in Section A to state all four conditions; GT-09's "(d) not reached" should note AU5C-IS-001 (Section A
+   GT-09); GT-23's (b) is narrowed (Section A GT-23). With GT-18, the count becomes 20 considered and not given, 1
+   contested. "Not considered: (a) fails" for GT-08 and GT-12 is CONFIRMED (no DELIVERY test on the TGT-only route,
+   FEE L213-236; no comparison of legs or trade status, CGM L488-516). For GT-17, GT-20 and GT-24 a second reading is
+   tenable: a mechanism exists but is unwired for the case (GT-17: `set_trade_closure_axes`, SS L1772-1792, never
+   called on the GTT route; GT-20: the setter's clear value, SS L2404-2412, never passed; GT-24: the Y2 latch,
+   applied on the ladder, CGM L495-496, L646, L661, but not on the M2 path, CGM L134-142), so (a) holds and (b) fails
+   ("(b) fails for unwired mechanisms"). Both readings give "not given"; no outcome changes. No record outside the
+   considered set shows a mechanism that should have been considered and was not: the MATCH rows show no defect, and
+   GT-26 to GT-31 demonstrate none (BRIEF_AUDIT_COMMON section 5).
+
+2. OPEN FOR RAMA. Wording used: STUDY section 19.1 (A11_STUDY_2026-12-12.md L967-976): P7-S129 "Facts: OP tests
+   `is_gtt` on the first placement and the exit retry (OP L2951, L3652) but not in `_place_co_tgt_exit` (OP L3128
+   onward) ... OPEN FOR RAMA: whether the plan places a check of whether any documented option can set CO_PLUS_TGT for
+   a DELIVERY strategy"; P7-S130 "Facts: the exit-retry queue is memory only (OP L650), so a DELIVERY trade queued at a
+   stop is found by no A11 code ...; a GTT placed without its gtt_state row is met by CGM's adoption prepass (CGM
+   L159-253) and logged by the orphan sweep (CGM L339-346); A12's `_check_cnc_overnight_positions` reads broker
+   positions only (ORC L755-756). OPEN FOR RAMA: whether A12 examines the first case at the handoff or P7's record is
+   enough"; P7-S132 (three SQs: A12-placed exits closed through CHECK1, the shutdown rate-limit abort, the exit-fill
+   handler's lost redelivery). BRIEF_AU5 section 4 assigns AU5 "the facts of the `is_gtt` tests" (P7-S129) and, for
+   P7-S130, "CGM's adoption prepass and orphan sweep, and the memory-only exit-retry queue as it affects a DELIVERY
+   trade"; P7-S132 is not audited in AU5. Result per record:
+   - GT-03 (P7-S129): supported; the whole record audits P7-S129's facts (OP L2951, L3652; no test in OP L3128-3326).
+   - GT-02 (P7-S130, exit-retry half): supported as marked; the fill-path half (OP L2909-2945) stands without it.
+   - GT-04 (P7-S130): supported for the insert-failure route met by adoption only (CGM L182-252, L339-346); the
+     leg-update route (CGM L515-516, L659-661) and the `exits_verified` write (OP L2546-2552) stand without it. The
+     record's field names the case, so no change beyond this reading.
+   - GT-06 (P7-S130, part (4) only): supported; parts (1) to (3) stand without it.
+   - GT-08 (P7-S130): supported for the exit-retry reach only; the finding (FEE L146-150 against FEE L213-236) and the
+     A12 recovery reach (Section A GT-08) stand without it.
+   - GT-23, GT-43, GT-47 (P7-S130): supported as audit-of-facts marks: each audits the adoption prepass or the sweep's
+     unknown-GTT branch, which P7-S130's facts name; none of their results (ISSUE; MATCH; MATCH) turns on the open
+     question, which concerns only "the first case" (the exit-retry queue).
+   - GT-32 (P7-S130): supported for the exit-retry half; the hydration half (CG L166-187) stands without it.
+   Only the exit-retry parts of GT-02, GT-08 and GT-32 depend on the open question itself; the other P7-S130 marks
+   follow BRIEF_AU5 section 4's share. No other AU5 record depends on P7-S129, P7-S130 or P7-S132: GT-13 and GT-17 (the
+   monitor's own close) do not meet P7-S132 SQ1 (A12-placed exits closed through CHECK1; ORC L866-870 excludes ACTIVE-row
+   trades); GT-02 does not rest on SQ2 (the limiter abort at ZA L739 is a BrokerError, core/exceptions.py L243, that
+   takes GT-02's non-LTP route; draft section 12 item 9 notes it without depending on it); GT-25 concerns the GTT
+   monitor's pass, not A04's exit-fill handler (SQ3). Nothing here answers an open question, assigns an owner or
+   resolves a boundary.
+
+3. GT-09. Static facts at CGM L434-445 CONFIRMED: the three reads are inside one try (L437-440), each with `or []`; only
+   an exception defers (L441-445: ERROR log, WARNING "GTT reconcile deferred", return None); ZA L945 `list(res or [])`
+   and ZA L993 `for row in (raw or [])` already turn a None answer into an empty list. Routes reached: (1) holdings
+   empty, GTT listed active: rung 4 forensic log, delete, finalise (CGM L519-526); (2) both empty: rung 4 "GTT gone +
+   flat" finalise (L527-528), the trade CLOSED, capital released, row CLEANED (L552-606), and the next pass's sweep
+   deletes the still-live GTT as a leak (L336-357); (3) GTT list empty, holding intact: rung 5 recreate in hours
+   (L531-533) or queue pre-open (L535-539), a second live GTT until the next sweep; a holdings-only empty answer gives
+   route (1) or (2) for a carried position. Intent: the Y4 texts (CGM L24-26, L435-436; AU5-IS-027; ORC L430-434,
+   AU5-IS-046) are stated intent for a gather failure and for "no data"; they govern a None answer squarely and a
+   genuine empty list only under the reading that an empty answer while positions exist is "no data"; AU5C-IS-001
+   (CGM L366-374, L383-391) states the all-empty outcome knowingly for paper and leaves it unchanged. The broker's
+   own answer semantics are rightly UNKNOWN / NOT ESTABLISHED (P5-S117 (b); draft 2.2 (b); GT-09's labels). Verdict:
+   ISSUE (latent) with a MATCH part stands, CORRECTED as Section A GT-09 states.
+
+4. GT-04. Each route CONFIRMED: (a) the id: ZA L750 gives "None" for a dict without "trigger_id"; CG L134-141 cache it
+   and CG L161-164 return it unchecked; (b) persist failure: core/schema.sql L1220 `gtt_id INTEGER PRIMARY KEY`
+   refuses a non-integer value; CG L222-227 log only; the trade then has no ACTIVE row, so ORC's exclusion (ORC
+   L866-870) does not cover it until the prepass (ORC L833, before L866) adopts the GTT by symbol (CGM L182-252), or
+   the sweep logs a row-less GTT (CGM L339-346); (c) leg-update failure after a modify: the row keeps its old
+   quantity; the next pass meets `held != row_qty` (CGM L515-516), `_qty_mismatch` deletes the GTT and latches (CGM
+   L659-661), against "the reconcile adopts/heals it" (CG L196-197); (d) the verdict: OP L2546-2552 call OM
+   `record_exits_verification(trade_id, 1, ...)` (OM L282-287) whatever the persist outcome. The record keeps the
+   adoption (insert) case apart from the quantity (leg-update) case; the stale-row case (a modify that updates a
+   non-ACTIVE row) is GT-05, not GT-04. Verdict: CONFIRMED (Section A GT-04).
+
+5. GT-20. Every write of `needs_review` at 970aabf (git grep `needs_review` over all tracked files with the D-07
+   exclusions; tests excluded for writers): the INSERT default 0 (SS L2338; core/schema.sql L1232 default 0) and
+   `set_gtt_state_needs_review(..., 1, ...)` at CGM L646 and L661 only; the setter (SS L2404-2412) has no caller that
+   passes 0; no SQL file, script or document in the clone holds a clearing statement; `_handle_row` returns at
+   L495-496 before any comparison, so no route clears the latch, and "or the state changes" (CGM L494) is not
+   implemented. ops_dashboard/backend/readers/db_reader.py L966-979 only selects the column (L972) for display: a
+   reader, rightly left as a pointer (draft section 12 item 5). Verdict: CONFIRMED.
+
+6. GT-13 and GT-17 and the closure contract. What the sources state: docs/closure_source_contract.md L3 "Created:
+   2026-07-26"; L29-37 name `GTT` as an `exit_mechanism` and say that in Slice 2.5 "every CNC exit runs through a
+   GTT"; L43-49 list the writers of `closure_source` (`order_placer` exit path, `eod_squareoff`, `kill_switch`,
+   `order_reconciler` CHECK1) and name no GTT-monitor writer; L61 lists `GTT` (broker-managed OCO, delivery); L116-118
+   say the vocabulary depends on FIX-183's adoption prepass for a carried CNC. No source states that the contract binds
+   the GTT monitor, and none excludes it. GT-13: the ISSUE stands on SS L2424-2428 alone for the label; the KNOWN
+   DEFECT "contested" follows (point 1). GT-17: the ISSUE stands on the consistency basis (the other close paths
+   write the axes: OM L518-519, L625-671; ORC L1340; a NULL axis means "we do not know", SS L1780-1781) even if the
+   contract does not bind the monitor; "(a) fails" (or the unwired reading, point 1) gives "not given". Labels: the
+   contract is HISTORICAL; its applicability is an open point for Claude (draft section 12 item 7), not decided here.
+   Verdict: both records CONFIRMED.
+
+7. GT-33. Dates and words: the P1 texts (SYS L151-154 "SLICE2.5-P1: master CNC/delivery capability lock ... A REAL CNC
+   order or its OCO-GTT is placed ONLY when ..."; CL L2031-2036) and the P2 texts (ZA L722-725 "SLICE2.5-P2 (R2 guard
+   split): GTT ops are NOT gated on delivery_enabled ... the entry lock lives on place_order"; PATHS.md L351 "**P2
+   guard split:** gates ONLY the CNC **entry**"; docs/SYSTEM_MAP.md L1388 "STEP 1.5 (R2 guard split)") carry no
+   separate calendar dates (CG L2 and CGM L2 both say 25-Jun-2026); `git blame` at 970aabf attributes every line of
+   ZA L722-725, SYS L151-155 and CL L2031-2037 to the snapshot boundary commit (^970aabf), so the clone holds no
+   line-level history. The "later-dated" limb of BRIEF_AUDIT_COMMON section 5 is therefore not shown; the "names the
+   earlier" limb holds: the P2 texts name the `delivery_enabled` lock and state what they split from it. Verdict:
+   "MATCH with a recorded conflict" supported on that limb (Section A GT-33, with two line corrections).
+
+8. Severity. "minor" is not used: CONFIRMED. "Not minor" in all 26 ISSUE records: each basis names a protective order,
+   exit, close, stored status or capital figure, or operator awareness, detection, recovery or the audit trail
+   (draft severity lines of GT-01 to GT-25 and GT-32): CONFIRMED. "Latent" in 16 records: each basis needs an input or
+   a server answer other than the established ones: GT-01 (a trigger of 0.05 or one not positive; PM L244-249), GT-03
+   (a CO_PLUS_TGT entry for a DELIVERY trade: a wiring other than main.py L3061-3087 gives), GT-09, GT-11, GT-14,
+   GT-15, GT-19 (broker answers or events), GT-10, GT-12, GT-13 (holdings or GTTs touched outside the system), GT-24
+   (45 or more active GTTs, CGM L324-334; or a second ACTIVE row, GT-27): CONFIRMED. With a qualification: GT-04, GT-23
+   and GT-32 count a store write or read failure as an input other than the established one (a tenable reading; the
+   server-answer routes, ZA L750, and for GT-32 the LTP-classified answer that alone puts a DELIVERY trade in the exit
+   retry, OP L2911-2919, support "latent" without it); GT-05's interleaving with a recreate needs a recreate, which
+   needs a broker state not established (a missing GTT with the holding intact, or a fired GTT with a holding left,
+   CGM L504-507, L531-533), so "latent" holds and the interleaving's own occurrence stays UNKNOWN / NOT ESTABLISHED;
+   GT-08: "latent" holds for the exit-retry reach only (Section A GT-08 correction; the A12 recovery reach is a runtime
+   event the committed wiring does not exclude). No other severity correction.
+
+9. UNKNOWN items. GT-26 (UNKNOWN: intent for cleaning the cache on other closes not established, no defect shown;
+   CG L91-96; `.forget(` only at CGM L606, L632), GT-27 (L1-016), GT-28 (L1-032; line corrections), GT-29 (L1-039),
+   GT-30 (L1-041), GT-31 (L1-055): each result is the one the slice and the evidence support (Section A). The runtime
+   parts of GT-06 and GT-22 stay UNKNOWN / NOT ESTABLISHED (timing); their static ISSUEs stand (Section A, with the
+   KNOWN DEFECT wording completed). H34 list (draft 2.2), item by item, static side re-proved: (a) SYS L142, L149,
+   L155, L204-205 and the three DELIVERY strategy files (FACT about the files); (b) ZA L945, L993; CGM L438-440; (c) CG
+   L115-138; ZA L750; (d) OP L3344-3357; (e) ZA L739, L741-748; CG L131-138; (f) CGM L696, L267-269; (g) CGM
+   L453-458, L459-482; (h) CGM L498-501; (i) GT-06, GT-22, GT-27; (j) CGM L552, L582-593, L605, L631-636; (k) CGM
+   L564, L607-609 (the log carries the price, not its source); (l) GT-50; (m) script L583-592 (import L583, store
+   L584, constructor L586-591, hydrate L592). Each kept UNKNOWN / NOT ESTABLISHED: CONFIRMED.
+
+10. Inherited items and added sides. All 30 primary items (20 L1, 9 M1, M2 A04 CL-10) quoted exactly against the
+    ledger and the originals (Section B method; Section E rows): ID, owner text, classification, status and treatment
+    unchanged; the M2 item in the D-42 (2) pointer form; L1-040 marked "disposition in AU3" (GT-49) and R-10
+    "disposition in AU4" (GT-09). A11-side facts CONFIRMED, except B-016 (the "after adoption" cache miss narrowed) and
+    B-023 (the KNOWN DEFECT wording follows GT-18's correction).
+
+11. FH and E-IDs. FH-08's DELIVERY branch in four parts (GT-37, GT-35, GT-02, GT-04, GT-08, GT-03) and FH-34 (GT-07)
+    CONFIRMED; FH-36 (GT-46) and FH-37 (GT-03) "cited only (D-49, D-52 D1)": CONFIRMED; the 32 functions E-109 to E-140
+    (CG 9, CGM 23) each have a correct outcome (Section B.3; E-121's range starts one line early at the decorator).
+
+12. Intent sources in the five existing legacy technical records (doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/
+    00_EXISTING_LEGACY_TECHNICAL_RECORDS/, read only). Searched: `gtt`, `cnc`, `delivery`, `cnc_gtt` (case-insensitive)
+    in all five files (01_SYSTEM_OVERVIEW.md 4/1/4/0 hits; 02_REPOSITORY_AND_FILE_MAP.md 67/43/64/28;
+    03A_CRON_REGISTRY_TABLE.md 0; 03_STARTUP_RUNTIME_AND_SCHEDULER.md 2/2/3/0; LEGACY_SYSTEM_MANUAL_INDEX.md 0/0/1/0);
+    hits read. Found: descriptions, not statements of intent beyond the code's own docstrings: 01 L12 (two books;
+    delivery carried overnight with a broker-side OCO GTT) and L128 (the square-off excludes delivery, which "carries
+    on a broker-side GTT"); 02 L1758-1795 (role, inputs, outputs, side effects and "Unknowns" of CG and CGM, drawn from
+    their docstrings; it notes `delivery_enabled` "is stored at line 76 and never referenced again", agreeing with
+    GT-33, and asks whether `get_gtt_state_by_id` tolerates the raw id, which SS L2384-2392 answers, GT-44); 03 L109
+    (start-up order: order monitor, GTT placer with hydration, order placer, GTT monitor, reconciler) and L278
+    (delivery excluded from the EOD square-off; its end-of-day close "not established"). The records' evidence basis
+    is a different commit dated 18-Sep-2026, not 970aabf (01 L3; 02 L3; 03 L3-5), and their main.py line numbers differ
+    from 970aabf's (03 L109 against main.py L3027-3039 here): HISTORICAL descriptions, usable as leads only. The draft
+    did not use the folder; nothing in it changes a record (sources AU5C-IS-006 to AU5C-IS-008, Section D).
+
+13. Records observations (draft section 11). Item 1 CONFIRMED: EV-P5 L6 gives "FH-08 the DELIVERY branch FEE L150-175";
+    at 970aabf the comment is FEE L146-150, the test L151 and the `ExitLegsResult` closes at L177. Item 2 CONFIRMED:
+    STUDY L448 names `orders/cnc_gtt_placer.py`; the file is orders/cnc_gtt.py (CG L2; the telemetry handle
+    "cnc_gtt_placer", CG L73). Item 3 CONFIRMED: CGM L472 cites ":489" for `held == 0`, which is at CGM L505 and L519
+    at 970aabf. Items 4 to 7 CONFIRMED (item 6's line references re-read). Further observations of this checker: Section
+    I (no further STUDY statement relied on is wrong at the baseline).
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
 STATUS: IN PROGRESS

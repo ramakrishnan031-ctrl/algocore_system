@@ -9,3 +9,4 @@
 15-Dec-2026 18:09 IST AU7 checker resumed at Section A done (LC-01 to LC-24); Section B slice lines A-001 to A-018, B, C and D lines saved; continues at Section B lines F (FH-37), G and H, then the E-ID and FH outcome check, then sections C to I
 15-Dec-2026 18:17 IST AU7 checker section B done; slice lines A-001 to P7-S119 (108 lines); A.2 addendum LC-06 (Depends on P7-S130 part-mark)
 15-Dec-2026 18:20 IST AU7 checker section C done; records proposed LC-25 (1 proposed record; 6 missed items as corrections)
+15-Dec-2026 18:23 IST AU7 checker section D done; sources AU7C-IS-001 to AU7C-IS-013; 7 corrections to cited sources

@@ -244,7 +244,56 @@ Missed items recorded as corrections (no new record needed):
 6. LC-06's P7-S130 part-mark (A.2 Addenda).
 
 ## Section D — Intent-source re-search (level 2)
-STATUS: IN PROGRESS
+STATUS: DONE (10 families re-searched; 13 sources added; 7 corrections to cited sources)
+
+Every legacy text below is HISTORICAL. Searches in the legacy clone ran through AU7_CHECK/tools/gg.sh (git grep with the
+four D-07 exclusions); searches in algocore_system named their files.
+
+| Family (Document 04 section 5.1) | How searched (checker) | What found | Sources added |
+|---|---|---|---|
+| Configuration by key (YAML, schema comments, loaders) | each 2.6.1 key re-read in SYS, CL and core/config_auditor.py group A (L187-237), and the construction guards that consume group A in main.py (L3428-3464) | the draft's key comments confirmed; the co-enablement rule is a BLOCK enforced at start-up (Section B, STUDY section 10) | AU7C-IS-005 |
+| Environment variables (names only) | `os.environ|getenv\(` over the nine A11 files and OP, OM, FEE, LIM, CO | no match | none |
+| Strategy files | `intent`, `order_protocol`, `trailing_sl_enabled`, `smart_tgt_*`, `tgt_risk_reward` in config/strategies/ (first run, LC-16) | values as FACT about the files; no lifecycle intent | none |
+| Documents and legacy technical records | docs/ for `_finalize_gtt_exit|mark_trade_closed_gtt|gtt_exit_dup` and `MAIN15|[Rr]everse-order shutdown|shutdown order`; the five existing technical records for EXITING, rehydration and the A11 managers; record 03 L117 and L284 read | MAIN15's step list (a legacy module specification) states the stop order the code follows for STM, ORC, MON and the feed; docs/05_incident_response.md names `_finalize_gtt_exit` as the only delivery close; record 03 as O-04 states | AU7C-IS-003, AU7C-IS-004 |
+| Comments and docstrings | read at every cited site and at the new sites (CGM L544-556; SS L2423-2428; CG L71-72, L111-112; capital/kill_switch.py L1742-1760; OP L786-794, L2852-2853, L400-404; orders/eod_squareoff.py L11-13, L37; scripts/alert_watcher.py L5-7) | the refused GTT close's stated premise; stale delivery-flag texts in CG; A13's CNC exclusion; OP's failure policy against FH-37's ENTRY skip; the EOD fill-flow text against OP's "does not currently populate _fill_map" | AU7C-IS-001, -002, -006 to -011 |
+| Function and variable names | `_finalize_gtt_exit`, `mark_trade_closed_gtt` ("idempotency gate"), `_FLATTEN_LIVE_TRADE_STATUSES`, `_ltp_callback_registered`, `_tick_dispatcher`, `cancel_all_entry_orders` | consistent with the comments; none states an intent the comments contradict | none |
+| Log and alert texts | "gtt_exit_dup:" (CGM L556), "q4c_structure_exit_trailing_sl_contradiction" (main.py L3441), "HARD_KILL flattens intraday only" (capital/kill_switch.py L1753), "GTT reconcile deferred" (CGM L442), the LF CRITICAL text (LF L613-617, message from L614) | no text states that a log line raises an alert (LC-08 stands) | none |
+| Tests (stated expectations only; never run) | `gtt_exit_dup|mark_trade_closed_gtt` and EXITING with GTT over tests/; shutdown-order test names | the duplicate branch's only stated case is a CLOSED trade observed again; no test of an EXITING trade's GTT close; the one shutdown-order test is A01's (webhook before signal processor, tests/unit/test_e4_event_loop_safety.py L339) | AU7C-IS-012 |
+| Earlier approved records and registers | A01 AUDIT (C14, C15, C20, IC-55, IC-58: L298, L301, L385-386, L391); A03 AUDIT and RTR for `mark_trade_closed_gtt`, L2433 and EXITING; the Decision Register for EXITING, shutdown order and GTT | A01 C20 already cites MAIN15 (the draft cites C20 in section 12 item 9, but no LC record cites MAIN15's step list); A03 P-05 (A03 AUDIT L1632-1642: flag writes move `updated_at`, which the stuck-EXITING reader treats as entry into EXITING) is A03's record on RQ-04's subject, no AU7 change; no approved record names the GTT close's EXITING exclusion | AU7C-IS-013 (A01 C20 as the approved record of the MAIN15 order) |
+| Rama's recorded intent | Decision Register (EXITING, shutdown, restart, GTT terms); the OIR answers of C-01 to C-25 (first run, quotecheck) | no Rama statement on these subjects; every C entry's answer field as quoted | none |
+
+Added sources (HISTORICAL; AU7C-IS-nnn):
+
+| ID | File:lines | Quoted words | Records affected |
+|---|---|---|---|
+| AU7C-IS-001 | orders/cnc_gtt_monitor.py L553-554 | "already finalised by another observer (or already terminal) — just ensure the gtt_state row is cleaned so it stops being reconciled." | proposed LC-25 (the draft cites the same words as AU7-IS-051 for LC-24) |
+| AU7C-IS-002 | core/state_store.py L2424-2428 | "Returns True iff THIS call transitioned the row — a duplicate observer (postback + reconcile, 3.5e) gets False and MUST NOT double-release capital." | proposed LC-25; LC-24 |
+| AU7C-IS-003 | docs/05_incident_response.md L171-172 | "`_finalize_gtt_exit` is the ONLY path that closes a delivery trade **and** releases its reservation" | proposed LC-25; LC-16 (context: OP's exit-fill close of a DELIVERY trade is a second path, contrary to this text) |
+| AU7C-IS-004 | docs/web_claude/01_module_instructions/module_34_main.txt L299-317 (MAIN15) | "Clean shutdown order (reverse of start):" ... "5. smart_tgt.stop()" "6. order_reconciler.stop()" "7. order_monitor.stop()" "8. live_feed.disconnect()" ... "11. store.close()" | LC-06 (its MATCH part: the code stops STM, ORC, MON and the feed in MAIN15's order, L1753, L1762, L1774, L1788, so the order itself is as this specification states; LC-06's ISSUE rests on the weakness the code demonstrates, not on "intended against actual"; KNOWN DEFECT (d) fails for the order); LC-04 (context) |
+| AU7C-IS-005 | main.py L3428-3435 | "structure_exit makes StructureExitManager the SINGLE SL owner; a strategy that also trails its SL (trailing_sl_enabled) would race it on one leg. ... re-run it here WITH the loaded strategies and fail-fast BEFORE any structure-exit / zone infra is built." | table 2.6.1 row 13 (Section B); SB-30 (consistent) |
+| AU7C-IS-006 | orders/cnc_gtt.py L71-72 and L111-112 | "dormant tripwire until the 4-Aug flip"; "any call before the flip is an alarm (delivery_enabled=false today)." (STALE against SYS L155 `delivery_enabled: true`; AU5 cites them as AU5-IS-002) | table 2.6.1 row 4 (Section B) |
+| AU7C-IS-007 | capital/kill_switch.py L1742-1743, L1749-1760 | "a delivery (CNC) trade SURVIVES a HARD_KILL"; "HARD_KILL flattens intraday only" | draft section 12 item 3 (Section F); proposed LC-25 (reach) |
+| AU7C-IS-008 | orders/order_placer.py L2852-2853 | "position is live with NO SL. This is a capital-protection breach" | LC-05 (basis of its ISSUE, Section A); the AU1 check cites the same lines for proposed FP-41 (unresolved) |
+| AU7C-IS-009 | orders/order_placer.py L786-794 (`rehydrate_fill_map` docstring; A10's, FH-37 cited only) | "ENTRY legs are intentionally skipped: their reservation_id is gone post-restart and capital state is reconstructed by fund_manager.rehydrate_from_open_trades." | LC-05 (the conflicting source of its ISSUE) |
+| AU7C-IS-010 | orders/eod_squareoff.py L11-13 and L37 (A12's file) | "Publishes PositionClosed via order_monitor fill flow (not directly)."; "Does NOT call fund_manager on exit fills (order_monitor's flow)" (contradicts AU7-IS-027, OP L403-404, before a restart; agrees with it after a restart, when FH-37 rehydrates the EOD rows; the AU4 check names the same lines as AU4C-IS-003) | LC-11 (A12-placed-exit part and its restart limit, Section A) |
+| AU7C-IS-011 | scripts/alert_watcher.py L5-8, quoted words L7-8 (A14's) | "Finds .flag sentinel files written by alerts/critical.py, sends each via SMTP email" | LC-08 (with AU7-IS-019; Section I, I-02) |
+| AU7C-IS-012 | tests/unit/test_cnc_gtt_monitor.py L145-157 (stated expectation only; never run) | "simulate a duplicate observer: row flipped back to ACTIVE while trade is CLOSED"; "NO double release (3.5e)" | proposed LC-25 (the branch's tested case is a CLOSED trade, not an EXITING one); LC-24 |
+| AU7C-IS-013 | A01_AUDIT_2026-11-05.md L391 (C20) and L298 (IC-55) | "Shutdown order against startup order | NARROWED to a documentation mismatch"; "IC-55. Shutdown order: "reverse of start", processor first (MAIN15) against webhook first (SPEC X.1, H-16) against BLOCKER #5 start order." | LC-06 (A01's record of the same order text; not changed) |
+
+Corrections to cited sources:
+1. AU7-IS-003 (KS L954-964, cited by LC-01 as the write SEM mirrors) is STALE: at 970aabf those lines are KS9's
+   persist-first docstring and a store transaction; the EXITING write is KS L1521-1557 (Section A, LC-01).
+2. AU7-IS-001: the quoted M-C8 text is KS L1526-1531 (L1532 continues) (Section A, LC-01).
+3. AU7-IS-019 (ORC L4088-4089) is mischaracterised as a relay to Telegram: the watcher reads sentinel files and sends
+   e-mail (AU7C-IS-011; Section I, I-02); the draft's O-02 notes the sentinel files but not the channel.
+4. AU7-IS-032 (OP L432-437, "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES") is itself inexact: OP's set has
+   REJECTED, ORC L108-110 does not (Section A, LC-14; Section I, I-03); name it as a contradictory source.
+5. AU7-IS-027 (OP L403-404, "eod_squareoff does not currently populate _fill_map") is right for the live map before a
+   restart only; FH-37 rehydrates non-terminal EOD rows after a restart (OP L818-832), and AU7C-IS-010 states the EOD
+   fill flow closes the trade (Section A, LC-11).
+6. Table 2.6.1 row 13 mischaracterises core/config_auditor.py L217-237 as a warning (Section B, STUDY section 10).
+7. AU7-IS-054: section 1.3 cites docs/SYSTEM_MAP.md L1075-1076, section 9 L1075-1077; the quoted words run to L1077
+   (form only).
 
 ## Section E — Inherited and added-side items check
 STATUS: IN PROGRESS

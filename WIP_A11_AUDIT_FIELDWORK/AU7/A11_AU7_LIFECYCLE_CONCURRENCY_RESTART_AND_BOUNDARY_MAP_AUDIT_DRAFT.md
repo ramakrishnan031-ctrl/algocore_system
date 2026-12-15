@@ -169,6 +169,134 @@ Live process at the committed values, never that it ran.
 - **Rama:** Rama's intent would be needed on how a broker order placed just before a stop was meant to be recovered
   on the OP routes (question Q-03, section 8).
 
+##### LC-04 — A raise in the unguarded smart-target start-up step stops the start-up after the order monitor and the reconciler run, so the TGT retry thread is never started and no shutdown routine runs (ISSUE, latent; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY section 12 (H31), L1-002 and L1-003 (A01 C14, C15; A11 receiving side): the late A11
+  start-up calls in main.py (A01's code, call sites only) and what A11 state is left when one raises. Cross-part:
+  STM (AU3) raising stops TRM (AU2) from starting.
+- **Issue category (and categories examined):** failure handling (primary); flow and state (ordering); consistency
+  across components; intended against actual.
+- **Intended behaviour and source:** AU7-IS-010 (main.py L1627): "Reverse-order shutdown (MAIN15)." (the shutdown
+  routine is the stated path for stopping the workers); AU7-IS-011 (STM L163-164): "ST8: Startup recovery -- reads
+  smart_tgt_state table and repopulates _tracked. Runs optional LTP check per recovered trade." No source states what
+  should happen to the later start-up steps when STM's recovery raises; intent for that case is not established. The
+  orchestration's own findings are A01's (C14 and C15, AGREED, Group B: quoted in section 2.3), not intent sources.
+- **Actual code path (970aabf):** main.py L3960 `order_monitor.start()`, L3961 `order_reconciler.start()`, L3976
+  `smart_tgt.start()`, L3977 `tgt_retry_manager.start()`, none in a try; STM `start()` reads
+  `get_all_smart_tgt_states()` with no try (STM L173) and casts each row with `float()` and `int()` (STM L186-190 and
+  on); `main()` wraps `_main_locked` in try/finally that only releases the instance lock (main.py L2187-2190); the
+  `__main__` block logs CRITICAL and calls `sys.exit(1)` or `sys.exit(2)` (main.py L4285-4293); `_shutdown` (main.py
+  L1599) is not on this route. TRM `start()` only starts the daemon thread "tgt-retry-manager" (TRM L102-112).
+- **Actual behaviour and effective value:** FACT: when STM's store read or a cast raises, L3977 and the later steps do
+  not run while the order monitor and the reconciler already run; the exception leaves `main()`, the process exits
+  with no `cancel_all_entry_orders`, `live_feed.disconnect` or `store.close`. INTERPRETATION (Python semantics): the
+  daemon threads end with the interpreter; until then exit fills are still handled and a TGT flag set in that time
+  waits for the next process. Committed configuration: STM is built with `enabled=True` (main.py L2979) and holds
+  only recovered rows (P7-S006 row 12), so the raise needs a store error or a stored row with a NULL or non-numeric
+  value; production state UNKNOWN / NOT ESTABLISHED (A11-U-08).
+- **Evidence and reasoning:** leads P7-S080 to P7-S084 (P7-S081 as corrected at P7 CHECK); SB-13 (AU3: STM restore
+  trusts every row; its own side of the cast); EV-HO L1-002 and L1-003 (A11 side "answered"). Cross-part view added:
+  the order L3976 before L3977 makes the TGT retry (AU2's protection path for SL-only trades) depend on STM's
+  recovery (AU3's), which on the committed wiring holds no trade of this process.
+- **Result and classification:** ISSUE (failure handling demonstrated by the code: an unguarded late step whose raise
+  leaves a protection worker unstarted while fills flow; FACT for the calls, INTERPRETATION for the daemon-thread
+  end). KNOWN DEFECT considered, not given: (a) fails (no mechanism handles a raise at L3976); (c) holds (a store
+  error can arise); (d) not established (no intent found for the case).
+- **Severity or impact:** latent (needs a store error or a malformed `smart_tgt_state` row, neither established at
+  the committed state); not minor (it affects the TGT retry of SL-only positions and an orderly shutdown).
+- **Owner:** A01 (the orchestration, C14 and C15 keep A01's record); A11 (STM's unguarded recovery; the TRM start's
+  dependence); A03 (the store read, as consumed).
+- **Cross-reference:** L1-002 (B-002), L1-003 (B-003), section 2.3; SB-13; RQ-03 (AU2, TRM's failure handling); LC-06;
+  section 2.6.3 (rows 20 and 21).
+- **Depends on:** none.
+- **Rama:** none needed for the A11 facts; the orchestration remains A01's.
+
+##### LC-05 — After a restart an ENTRY leg still working at the stop is watched again by the order monitor but not by OP, so its fill returns at OP's dispatcher with no first protection and no log line (ISSUE; what protects the position UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY section 12 (restart) and Q7 (restart and lost events), Q1 (A10/A11 boundary side): the
+  receiving side of an entry fill delivered after a restart. Cross-part: AU1's FP-16 left the restart consolidation
+  to AU7; the fill-map rehydration is FH-37 (A10's; cited only, D-49, D-52 D1); the monitor's rehydration is A04's.
+- **Issue category (and categories examined):** intended against actual (primary); flow and state; failure handling;
+  consistency across components.
+- **Intended behaviour and source:** AU7-IS-012 (core/state_store.py L1050-1054, B.1, about exit legs): "Without those
+  columns a non-terminal exit fill landing post-restart would dispatch to a missing _fill_map entry and silently fail
+  to close the trade." AU7-IS-013 (broker/order_monitor.py L388-396, A04's): "reload _watched from persisted
+  non-terminal orders ... this method simply restores fill-polling." AU7-IS-014 (OP L1779, the dispatcher's comment
+  on its silent return): "Not our trade (could be from another component or already handled)". FH-37's own reason
+  for skipping ENTRY legs (OP L790-794: "their reservation_id is gone post-restart and capital state is reconstructed
+  by fund_manager.rehydrate_from_open_trades") is A10's and is cited only. No source states how an ENTRY that fills
+  after a restart is to receive its first protection.
+- **Actual code path (970aabf):** main.py L3952 `order_monitor.rehydrate_from_store(store)` (A04's): reads
+  `get_open_orders_for_rehydration()`, whose WHERE clause selects every leg with status PENDING, SUBMITTED, OPEN,
+  PARTIAL or TRIGGER_PENDING (core/state_store.py L1074-1075; no leg term); main.py L3955 `rehydrate_fill_map` (FH-37,
+  cited only: SL, TGT and EOD legs only, OP L819-820). OP `_on_order_filled` (OP L1774-1786): `get` under the
+  fill-map lock (L1775-1776); `if fill_entry is None: return` (L1778-1780) with no log; dispatch to
+  `_handle_entry_fill` only for a fill-map ENTRY entry (L1783-1784).
+- **Actual behaviour and effective value:** FACT: an ENTRY order working at a process stop that ended without
+  `_shutdown`'s entry cancel (main.py L1768) or whose cancel failed is polled again after the restart, and its
+  OrderFilled event ends at OP L1778-1780: no first protection, no fill-map entry, no log line from A11 code.
+  INTERPRETATION: OP's comment describes the return as "Not our trade", which does not fit OP's own stored ENTRY.
+  Whether A12's start-up or poll checks protect such a position is A12's (pointer) and UNKNOWN / NOT ESTABLISHED for
+  its occurrence (A11-U-08).
+- **Evidence and reasoning:** leads P7-S087, P7-S088 (CONFIRMED at P7 CHECK); FP-16 as corrected by the AU1 check
+  (UNKNOWN for what protects the position); proposed FP-41 (AU1 check; unresolved), whose subject this record
+  overlaps: the facts above were established from the code by this writer. Cross-part view added: the monitor (A04)
+  and OP's rehydration (A10, cited) select different leg sets from one query, and the A11 receiving side meets the
+  difference with a silent return.
+- **Result and classification:** ISSUE (intended against actual: the silent post-restart dispatch failure that
+  AU7-IS-012 names for exit legs occurs for an ENTRY leg, under a comment that describes another case), with the
+  protection of the position UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered, not given: (a) holds (the
+  dispatcher's lookup is the mechanism); (b) holds (by code semantics the lookup returns None for every such fill);
+  (c) not established (no source says that a post-restart ENTRY fill is handled by OP; FH-37's text says ENTRY is
+  skipped on purpose); (d) fails (FH-37's stated intent agrees with the skip).
+- **Severity or impact:** latent (needs a stop without the entry cancel, or a failed cancel, while an ENTRY is
+  working, then a fill after the restart); not minor (the detection and protection of an open position).
+- **Owner:** A11 (the receiving side, OP L1774-1786); A10 (FH-37, cited only); A04 (the monitor's rehydration,
+  contract); A12 (any recovery of the position, pointer); A01 (the start-up order).
+- **Cross-reference:** FP-16; proposed FP-41 (AU1 check; unresolved); FH-37 (section 2.5); XF-48 (AU4: the same
+  silent return for orders with no fill-map entry); P7-S132 SQ1 (not depended on: SQ1 concerns exits A12 places);
+  LC-03; D-U-08 (section 2.2); section 2.6.3.
+- **Depends on:** none.
+- **Rama:** Rama's intent would be needed on whether an entry that fills after a restart was meant to receive first
+  protection from OP (question Q-04, section 8).
+
+##### LC-06 — The shutdown routine stops the A11 managers and the reconciler before the order monitor and the feed, so first placements, exit fills and exit retries still run in the window while their follow-up workers are stopped; SR's queued tasks can run after `store.close()` (ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY section 12 (shutdown order), 9.3 (P7-S027, the shutdown window); P7-S118 point 12; M2 A05
+  CA-10 ("A11 managers stopped early", main.py L1739, L1753). Cross-part: AU1 (route (c) first placement), AU2 (TRM,
+  exit retry), AU3 (STM), AU6 (SR), A12 (reconciler), A04 (monitor), A05 (feed).
+- **Issue category (and categories examined):** flow and state (ordering; primary); failure handling; consistency
+  across components; intended against actual.
+- **Intended behaviour and source:** AU7-IS-010 (main.py L1627): "Reverse-order shutdown (MAIN15)."; AU7-IS-015
+  (main.py L1628): "FIX-060: Set shutdown event FIRST so rate limiter aborts immediately"; AU7-IS-016 (core/events.py L348,
+  EventBus.shutdown docstring, as AU6's SH-27 quotes it): "Call at process exit".
+- **Actual code path (970aabf):** main.py `_shutdown` L1599: `_shutdown_event.set()` L1629; SEM stop L1739 (None at
+  the committed configuration); `smart_tgt.stop()` L1753; `tgt_retry_manager.stop()` L1758;
+  `order_reconciler.stop()` L1762; `order_monitor.cancel_all_entry_orders()` L1768; `order_monitor.stop()` L1774;
+  `live_feed.disconnect()` L1788; `store.close()` L1828; each step in its own try (lead P7-S085).
+- **Actual behaviour and effective value:** FACT: the stop order is the reverse of the start order for these workers
+  (start: feed L3947, monitor L3960, reconciler L3961, STM L3976, TRM L3977), as AU7-IS-010 states: MATCH part.
+  INTERPRETATION: between L1758 and L1774 the monitor still polls and publishes on its thread and the entry cancel at
+  L1768 publishes on the main thread (MON `_safe_transition`), so OP's route (c) can run a first placement whose
+  SL-only outcome sets a TGT flag after TRM has stopped, an LTP-validation error queues an exit retry whose consumer
+  stops at L1788, and an adoption needing a G5b SL meets a stopped reconciler; all are left to the next process
+  (where the exit-retry queue is lost: RQ-27). SR's asynchronous tasks have no shutdown (nothing calls
+  `EventBus.shutdown`: SH-27) and can meet the closed store after L1828 (lead P7-S086). The rate-limit route in the
+  same window is LC-07. Occurrence UNKNOWN / NOT ESTABLISHED (A11-U-08).
+- **Evidence and reasoning:** leads P7-S027, P7-S085, P7-S086 (CONFIRMED at P7 CHECK); RQ-27 (AU2), SB-13 (AU3: the
+  shutdown window and STM's row), SH-26 and SH-27 (AU6), FP-02 (AU1, the rate-limit part). Cross-part view added:
+  reverse order is applied to workers whose duties are not symmetric: the producers of follow-up work (the monitor's
+  fills, the feed's ticks) outlive the consumers (TRM, the reconciler, the exit-retry consumer is the feed's own
+  thread).
+- **Result and classification:** ISSUE (flow and state: work produced in the window is left for a process that may
+  not keep it), with a MATCH part (the reverse order of AU7-IS-010). KNOWN DEFECT considered, not given: (a) fails
+  for the follow-up work (no mechanism hands it on); (d) not established (MAIN15 states the order only).
+- **Severity or impact:** not minor (a TGT flag or an exit retry left for the next process concerns the protection
+  of an open position); frequency UNKNOWN / NOT ESTABLISHED.
+- **Owner:** A01 (the shutdown routine); A11 (the window's effects on A11 work); A04, A05, A12 (their workers, call
+  sites only).
+- **Cross-reference:** P7-S118 point 12; B-166 M2 A05 CA-10 (section 2.3); RQ-27, SB-13, SH-26, SH-27, FP-02; LC-07;
+  section 2.6.3.
+- **Depends on:** none (the rate-limit route of the same window is LC-07, which depends on P7-S132).
+- **Rama:** none needed for the facts.
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -206,6 +334,13 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-007 | orders/order_placer.py L3045-3046 | "OP-AR1 (atomic registration): _fill_map insert FIRST, track() SECOND for each leg." | LC-02, LC-03 |
 | AU7-IS-008 | orders/order_placer.py L444-449 (H-3 comment above `_EXIT_RETRY_TTL_SEC`) | "a fire delayed past it means the feed was silent for minutes, by when G5b (~15-30s recovery SL) + the reconciler duplicate-exit/CHECK defense have already protected the position — so a stale entry is dropped, not placed." | LC-02 |
 | AU7-IS-009 | orders/cnc_gtt.py L143-144 | "SLICE2.5-P2: persist to the durable gtt_state (best-effort — the broker GTT is the authority; a lagging local mirror is healed by the reconcile)." | LC-03 |
+| AU7-IS-010 | main.py L1627 (docstring of `_shutdown`; A01's file) | "Reverse-order shutdown (MAIN15)." | LC-04, LC-06 |
+| AU7-IS-011 | orders/smart_tgt_manager.py L163-164 | "ST8: Startup recovery -- reads smart_tgt_state table and repopulates _tracked. Runs optional LTP check per recovered trade." | LC-04 |
+| AU7-IS-012 | core/state_store.py L1050-1054 (docstring of `get_open_orders_for_rehydration`; A03's file) | "B.1 (2026-04-25): ... Without those columns a non-terminal exit fill landing post-restart would dispatch to a missing _fill_map entry and silently fail to close the trade." | LC-05 |
+| AU7-IS-013 | broker/order_monitor.py L388-396 (A04's file) | "Audit #21: reload _watched from persisted non-terminal orders. ... this method simply restores fill-polling." | LC-05 |
+| AU7-IS-014 | orders/order_placer.py L1779 | "# Not our trade (could be from another component or already handled)" | LC-05 |
+| AU7-IS-015 | main.py L1628 (A01's file) | "FIX-060: Set shutdown event FIRST so rate limiter aborts immediately" | LC-06, LC-07 |
+| AU7-IS-016 | core/events.py L348 (docstring of `EventBus.shutdown`) | "Shut down all async executor threads. Call at process exit." | LC-06 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

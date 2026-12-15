@@ -15,3 +15,6 @@
 15-Dec-2026 18:27 IST AU7 checker B.2 addendum (STUDY section 13, table 2.6.4 rows 7 and 12) and F.12 item 5 note saved; section G in progress
 15-Dec-2026 18:28 IST AU7 checker section G done; open points 1 to 17
 15-Dec-2026 18:28 IST AU7 checker section I done; observations I-01 to I-06
+15-Dec-2026 18:29 IST AU7 checker DEVIATION (attempted, not run): one recursive grep (grep -rln over the algocore_system TOPIC_WISE_DOCUMENTATION folder) was refused by the permission system before it ran; no output was read; afterwards only named files were searched
+15-Dec-2026 18:29 IST AU7 checker section H done; clone checks at the end: algocore_system 5537631 clean, legacy 970aabf clean, no write bit; draft SHA-256 unchanged
+15-Dec-2026 18:29 IST AU7 checker check complete; sections A to I done; records LC-01-LC-24 (CONFIRMED 13, CORRECTED 11); slice lines 108 (CONFIRMED 100, CORRECTED 8); proposed LC-25

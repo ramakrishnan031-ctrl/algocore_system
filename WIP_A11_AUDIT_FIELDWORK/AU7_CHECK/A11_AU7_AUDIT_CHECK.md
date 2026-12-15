@@ -5,7 +5,9 @@
   SHA-256 at checker start b93f445afe120ff22fed853dce22d9be2f469eb2c2430bd760db6d1ab126061d (MATCH with the pinned value).
 - Baseline: legacy clone trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only, static reading only).
 - Project records: algocore_system at 5537631d1fcfc732617cc02c9da02064518fbf51 (read-only).
-- Checker start: 15-Dec-2026 17:46 IST.
+- Checker start: 15-Dec-2026 17:46 IST; first run stopped at 18:06 IST (context compaction; last save Section B through
+  the D lines); resumed 15-Dec-2026 18:09 IST with every pin and clone check repeated (all MATCH); finished 18:30 IST.
+- Draft SHA-256 at the end: b93f445afe120ff22fed853dce22d9be2f469eb2c2430bd760db6d1ab126061d (unchanged).
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU7.md, BRIEF_AU7_CHECK.md (all pinned, MATCH).
 
 ## Section A — Record verdicts (LC-01 to LC-24)
@@ -461,7 +463,48 @@ STATUS: DONE (17 points)
 | 17 | O-01 to O-04; section 12 items 1 to 9 | Section F.11, F.12 | O-01, O-02 (with the e-mail addition), O-04 CONFIRMED; O-03 CORRECTED (the `__main__` block does start at L4285; the STUDY is exact). For O-04: record 03 L284's teardown omits the STM, TRM and ORC stops and gives `:1776` and `:1836` where main.py has L1768 and L1828; record 03 L117 gives `main.py:3957`–`3999` for steps at L3922 to L3977. Section 12: items 1, 2, 4 to 9 CONFIRMED (notes on 1, 4, 5, 9); item 3 CORRECTED. |
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### H.1 Summary counts
+
+| Measure | Count | Detail |
+|---|---|---|
+| Records checked | 24 | LC-01 to LC-24, one main row each in Section A |
+| CONFIRMED | 13 | LC-03, LC-07, LC-08, LC-09, LC-13, LC-16, LC-18, LC-19, LC-20, LC-21, LC-22, LC-23, LC-24 |
+| CORRECTED | 11 | LC-01, LC-02, LC-04, LC-05, LC-06 (with the A.2 addendum), LC-10, LC-11, LC-12, LC-14, LC-15, LC-17 |
+| NOT SUPPORTED / OUT OF SCOPE | 0 / 0 | none |
+| Results that change | 0 | no RESULT CHANGES TO; LC-05's ISSUE basis and LC-11's A12-placed-exit facts are the material corrections |
+| KNOWN DEFECT verdicts | none given, none contested | 15 considered and not given, confirmed (condition lists completed in LC-04, LC-06, LC-10, LC-12, LC-14, LC-15); LC-08 "(a) fails" confirmed; no MATCH row needed a consideration; proposed LC-25 considered, not given |
+| Severity corrections | 1 | LC-05: "latent" holds for the failed entry-cancel branch only |
+| Depends-on corrections | 1 | LC-06 (P7-S130 part-mark; A.2 Addenda) |
+| Slice lines | 108 | CONFIRMED 100; CORRECTED 8 (A-011; C-18; C-b1, C-b2, C-b3, C-b4; STUDY section 10; STUDY section 13 by B.2 addendum) |
+| E-IDs / FH rows | 0 / 1 | "none allocated" and FH-37 "cited only (D-49, D-52 D1)" CONFIRMED |
+| Proposed new records | 1 | proposed LC-25 (GTT close's compare-and-swap excludes EXITING) |
+| Missed items recorded as corrections | 6 | Section C list |
+| Intent sources added | 13 | AU7C-IS-001 to AU7C-IS-013; 7 corrections to cited sources (Section D) |
+| Writer's sections 5 to 12 | | handoffs 15 rows: CONFIRMED 14, CORRECTED 1 (A12); totals: CORRECTED 2 rows (severity, OPEN FOR RAMA count); section 7: 13 CONFIRMED + 1 addition; section 8: 8 CONFIRMED; section 9: CONFIRMED with 6 source corrections; section 10: CORRECTED (LC-06); section 11: O-01, O-02, O-04 CONFIRMED, O-03 CORRECTED; section 12: 8 CONFIRMED, item 3 CORRECTED |
+| Open points of the checker brief | 17 | Section G, one verdict each |
+| Records observations | 6 | I-01 to I-06 |
+
+### H.2 Clone checks at the end (15-Dec-2026 18:29 IST)
+
+- algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51 (expected; MATCH); `git --no-optional-locks status --short`: nothing.
+- Legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb (expected; MATCH); `git --no-optional-locks status --short`: nothing.
+- Legacy clone write protection: `find ... ! -type l -perm /222 -print -quit`: no output.
+- AU7 draft SHA-256 at the end: b93f445afe120ff22fed853dce22d9be2f469eb2c2430bd760db6d1ab126061d (unchanged).
+
+### H.3 Scope notes and open points for Claude (nothing decided here)
+
+| # | Item | Evidence |
+|---|---|---|
+| H-1 | LC-05 and proposed FP-41 (AU1 check; unresolved) state the same static finding: an ENTRY leg working at a stop is re-tracked by the monitor but not rebuilt in OP's fill map, so its post-restart fill returns at OP's dispatcher with no first protection and no log line, against OP's failure-policy text. If Claude adopts both, one finding is counted twice. | OP L1774-1786, L818-820, L786-794, L2852-2853; MON L386-460; core/state_store.py L1074-1075; AU1 check L35 (FP-16), L227 |
+| H-2 | Proposed LC-25 (the GTT close's compare-and-swap excludes EXITING; the refused branch cleans the `gtt_state` row and closes nothing) lies on AU5's subject (CGM's close) and AU2's and AU4's (the EXITING write and OM's close); GT-22 quotes the predicate only. Its reach at the committed configuration is not established. Claude decides whether and where it is recorded. | CGM L544-556; core/state_store.py L2423-2437; OM L661; SS L1818; capital/kill_switch.py L1748-1760; OP L3817-3829 |
+| H-3 | A restart fact bears on the statement of P7-S132 SQ1 (OPEN FOR RAMA): after a restart, non-terminal A12 'EOD' and G5b 'SL' rows are rebuilt into OP's fill map by FH-37 and close the trade through OP's exit-fill handler, not through CHECK1 (I-05). SQ1 is not answered or re-worded; LC-11 and A-011 are corrected to carry the restart limit, in line with XF-48 as corrected by the AU4 check. | OP L818-832 (FH-37, cited only); orders/eod_squareoff.py L1336-1343; ORC L3098, L3339-3350; AU7C-IS-010 |
+| H-4 | LC-06's P7-S130 part-mark (A.2 Addenda) follows the marks AU2 (RQ-27) and AU5 (GT-02, GT-08, GT-32) give the same fact (a DELIVERY trade's queued exit retry lost at a stop); Claude may prefer one consistent rule for such clause-level marks across the seven parts. | STUDY L973; AU2 draft section 10; AU5 draft section 10; AU2 check F.6; AU5 check F.6 |
+| H-5 | The factual premise of proposed GT-51 (AU5 check; unresolved), that the adoption prepass defers on a broker failure with an ERROR log and no alert while `reconcile()`'s gather alerts, is borne out by the code at 970aabf; the draft's 2.6.4 row 7 states the alert for both routes (B.2 Addenda). GT-51 stays a proposal. | CGM L173-177, L436-445; ORC L705 |
+| H-6 | The MAIN15 module specification (AU7C-IS-004) states the stop order that `_shutdown` runs for STM, ORC, MON and the feed; LC-06's ordering ISSUE therefore rests on the weakness the code demonstrates (follow-up work produced in the window is not handed on), not on a difference from intended order; A01's C20 already records the "reverse of start" texts as a documentation mismatch. | docs/web_claude/01_module_instructions/module_34_main.txt L299-317; main.py L1753, L1762, L1774, L1788; A01 AUDIT L298, L391 |
+| H-7 | Checker erratum (not a verdict change): the Section A row for LC-08 cites "scripts/alert_watcher.py L5-7" for the watcher's statement; the Purpose block runs L5-8 and the quoted words are at L7-8 (as AU7C-IS-011 and I-02 give them). | scripts/alert_watcher.py L5-8 |
+| H-8 | Deviations (PROGRESS_LOG.md): first run, one recursive grep in the legacy clone without the four --exclude flags (restricted to *.py; no excluded file read) and 14 records checked between two saves; first run stopped on a context compaction after its last save (no unsaved work). This resume: one recursive grep over the algocore_system topic-records folder was attempted and refused by the permission system before it ran (no output read); afterwards only named files were searched. | AU7_CHECK/PROGRESS_LOG.md |
 
 ## Section I — Records observations (not counted; nothing changed)
 STATUS: DONE (I-01 to I-06)

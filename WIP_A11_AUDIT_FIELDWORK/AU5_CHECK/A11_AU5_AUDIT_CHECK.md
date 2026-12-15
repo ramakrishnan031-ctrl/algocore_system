@@ -404,7 +404,64 @@ reclassified, answered or closed. No original record was changed by the draft: C
 | R-10 A04 RD-05 (added side; disposition in AU4) | exact (A04 AUDIT L2670; AFR L796) | `or []` at CGM L438-440 on top of ZA's conversions (ZA L945, L993); through the ladder an empty holdings or GTT list can delete a live GTT and finalise an open trade, or recreate a second GTT (CGM L519-533) (GT-09, corrected in Section A). Marked "disposition in AU4": right. Record GT-09 | CONFIRMED |
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at F.3 (draft section 7)
+
+### F.1 Draft section 5 (handoffs; 18 rows)
+| Row (topic or part) | Verdict | Note (file:line at 970aabf) |
+|---|---|---|
+| A01 | CONFIRMED | main.py L3027-3045 (placer, hydration L3039, FEE), L3109-3136 (monitor, passed to ORC); L3947 `live_feed.connect()`, L3960 `order_monitor.start()`, L3961 `order_reconciler.start()`; L3061 OrderPlacer with no `default_order_protocol` (L3061-3087). The other A01 readers of the delivery switches (main.py L2406, L3190-3211, L3458-3464; core/config_auditor.py L192-201, L271-296) are pointers no record cites (Section C item C-M1). |
+| A02 | CONFIRMED | Keys and stale P1 texts as cited (CL L2031-2036; SYS L151-154) against ZA L722-725. |
+| A03 | CONFIRMED | Every A03 ID and its AU5 record as Section E; the Q-07 KNOWN DEFECT wording follows GT-18's correction (Section A), which this row does not state. |
+| A04 | CONFIRMED | IDs and records as Section E; ZA L739, L787 limiter waits (GT-50). The limiter abort before the adapter's try is a BrokerRateLimitError, a BrokerError (core/exceptions.py L243; broker/rate_limiter.py L191, L215), relevant to GT-02's classification (Section C item C-M4). |
+| A06 or A10 (DUPLICATE_SYMBOL) | CONFIRMED | CGM L286-287 cited, not verified. A legacy file records the ruling behind it as Rama's (AU5C-IS-010, docs/MASTER_PENDING_01-Aug-2026.md L371-380; HISTORICAL, not a project decision). |
+| A09 | CONFIRMED | PD-05, PD-19, PD-29, FL-09, XC-10 as Section E. |
+| A10 | CONFIRMED | OM L284 `UPDATE trades SET exits_verified = ?` (OM L282-287); FH-37 cited only (OP L830). |
+| A12 | CORRECTED | Cited lines confirmed (ORC L437, L687, L705; L335, L663, L682-684; L860-870, "spurious" L863; L428). Add two hand-offs: (1) A12's in-flight entry recovery flags `needs_tgt_retry` and relies on G5b for the SL (ORC L4453-4463), and the G5b/CHECK9 working set excludes only trades with an ACTIVE gtt_state row (ORC L975-981), so a DELIVERY entry recovered in flight can reach the TGT-only route (orders/tgt_retry_manager.py L313) (Section A GT-08; Section H scope note H-2); (2) the adoption prepass's result is discarded and its deferral is an ERROR log only (ORC L691-707, L833; CGM L173-177) (proposed GT-51). |
+| A13 | CONFIRMED | Hard kill through the fill path's emergency exit (OP L2940, L2944; GT-02); soft kill CGM L720-728 (call L723). |
+| A14 | CONFIRMED | CGM L742-750 (silent return with no notifier L744-745; send failure logged L749-750). The notifier main.py passes (main.py L3115, built L2628-2636) is itself a silent no-op when disabled (alerts/telegram_notifier.py L245, L375; A14's). Proposed GT-51 adds an A14 pointer (no alert on the prepass deferral). |
+| A15 | CONFIRMED | reports/daily_trade_review.py L489-490, L550 read `exits_verified == 0`. |
+| A19 | CONFIRMED | Script map and CANCELLED write L345 (Section A GT-28). |
+| AU1 | CONFIRMED | FH-08 non-DELIVERY branches (FEE L179-211) and R-49. |
+| AU2 | CONFIRMED | P2-M02, L1-084, R-49. |
+| AU3 | CONFIRMED | L1-025, L1-040 (disposition in AU3). |
+| AU4 | CONFIRMED | L1-052, L1-089, R-41, R-10 (disposition in AU4). |
+| AU6 | CONFIRMED | L1-025. |
+| AU7 | CORRECTED | Races and interleavings handed: GT-06, GT-32, GT-23. Incomplete against the draft's own section 7 item 3, which names the interleavings of GT-06, GT-22, GT-05 and GT-27: add GT-05 (a stale leg update against a recreate), GT-22 (status setters without a from-state predicate, runtime UNKNOWN) and GT-27 (L1-016, more than one ACTIVE row). |
+| (rows not present) | — | No handoff is missing for A05, A07, A08, A16 to A18: no AU5 record cites their code, except the C-M1 pointers to A07's strategy and signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149), which no record cites. |
+
+Count F.1: the draft table has 18 rows (A01, A02, A03, A04, A06 or A10, A09, A10, A12, A13, A14, A15, A19, AU1, AU2, AU3,
+AU4, AU6, AU7): CONFIRMED 16, CORRECTED 2 (A12, AU7); one further line notes the topics with no row.
+
+### F.2 Draft section 6 (totals) and recomputed totals
+Verdict on the draft's totals: CORRECTED (the KNOWN DEFECT counts change with GT-18; everything else confirmed).
+- Records by result: ISSUE 26 (GT-01 to GT-25, GT-32), UNKNOWN / NOT ESTABLISHED 6 (GT-26 to GT-31), MATCH 18 (GT-33
+  to GT-50), "MATCH with a recorded conflict" 1 (GT-33): CONFIRMED (no result changes in Section A). "With MATCH
+  parts" 15: CONFIRMED against each record's Result line; the heading notes of GT-04, GT-09, GT-10 and GT-20 omit
+  "with a MATCH part" that their Result lines state (form only; no count change). Runtime part UNKNOWN 2 (GT-06,
+  GT-22): CONFIRMED.
+- KNOWN DEFECT: given 0: CONFIRMED. Contested 2 -> 1 (GT-13 only). Considered and not given 19 -> 20 (adds GT-18).
+  Not considered, "(a) fails": 5 (GT-08, GT-12, GT-17, GT-20, GT-24): CONFIRMED in outcome; for GT-17, GT-20 and GT-24
+  the "unwired mechanism" reading ((a) holds, (b) fails) is also tenable (Section G point 1). UNKNOWN records not
+  considered 6: CONFIRMED. Prior topics' KNOWN DEFECTs in the slice: none: CONFIRMED.
+- Severity: "latent" in 16 records (GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14,
+  GT-15, GT-19, GT-23, GT-24, GT-32): CONFIRMED by count; GT-08's "latent" holds for the exit-retry reach only, and
+  GT-23's latent basis narrows (Section A). "Not minor" with a basis in all 26 ISSUE records: CONFIRMED (each
+  record's Severity line re-read). "Minor": never used: CONFIRMED.
+- Slice lines dispositioned: A 30, B 30, C 0, D 0, E 32, F 2, G 15, H 2 = 111: CONFIRMED (Section B).
+- Added sides 2 (L1-040 disposition in AU3, GT-49; R-10 disposition in AU4, GT-09): CONFIRMED.
+- E-IDs 32 of 32; FH-08 DELIVERY branch (four parts), FH-34; FH-36 and FH-37 cited only: CONFIRMED.
+- Records depending on OPEN FOR RAMA items: 9 (P7-S129 1; P7-S130 8; P7-S132 0): CONFIRMED as marks; only the
+  exit-retry parts of GT-02, GT-08 and GT-32 depend on the open question itself (Section G point 2).
+
+Recomputed totals with this check's verdicts (draft records unchanged in number):
+| Measure | Draft | After this check |
+|---|---|---|
+| ISSUE / UNKNOWN / MATCH | 26 / 6 / 18 | 26 / 6 / 18 (proposed GT-51 would add 1 ISSUE with a MATCH part, giving 27 / 6 / 18 if accepted) |
+| KNOWN DEFECT given / contested / considered not given / not considered (a) fails / not considered (UNKNOWN) | 0 / 2 / 19 / 5 / 6 | 0 / 1 / 20 / 5 / 6 (proposed GT-51: not considered, (a) fails, would make 6) |
+| "latent" / "not minor" / "minor" | 16 / 26 / 0 | 16 / 26 / 0 (GT-08 latent for one reach only; proposed GT-51 would add 1 latent and 1 not minor) |
+| Records depending on OPEN FOR RAMA | 9 | 9 marks (proposed GT-51 would add a P7-S130 audit-of-facts mark, 10) |
+| Slice lines | 111 | 111 (CONFIRMED 102, CORRECTED 9) |
+
 
 ## Section G — Open points of the checker brief
 STATUS: DONE (13 points; verdicts below)

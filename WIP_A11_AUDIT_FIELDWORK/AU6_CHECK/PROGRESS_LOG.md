@@ -41,3 +41,4 @@
 15-Dec-2026 13:19 IST AU6 checker section A addenda done (A.2: SH-01 note, SH-04 erratum P6-S141 to P6-S140, SH-18 KNOWN DEFECT consideration CORRECTED, SH-46 and SH-47 CORRECTED to MATCH with a recorded conflict; totals CONFIRMED 40, CORRECTED 15, NOT SUPPORTED 1); section D.4 addendum (AU6C-IS-016; two errata in the checker's own section D); section I running note statement ID fixed
 15-Dec-2026 13:19 IST AU6 checker backup 'AU6 checker section A addenda': SAVED AND VERIFIED wip/a11-fieldwork @ 27077dc7a665d566b1a540a69805807045964fec
 15-Dec-2026 13:21 IST AU6 checker section I done; items I-1 to I-6 (P6-S120 and P6-S140 owner attribution; P6-S123 (3); technical record 02 L1983; Open Issues Register A03-37 Evidence; core/events.py L256-257 docstring; stale sources of D.3 item 9)
+15-Dec-2026 13:21 IST AU6 checker backup 'AU6 checker section I': SAVED AND VERIFIED wip/a11-fieldwork @ 40fe5e9317b66cdf16609bcc570b6575b47de228

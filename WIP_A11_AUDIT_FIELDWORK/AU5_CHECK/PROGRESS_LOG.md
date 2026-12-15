@@ -36,3 +36,4 @@
 15-Dec-2026 13:18 IST AU5 checker section E done; rows 32 (30 primary B-016 to B-164, 2 added sides L1-040, R-10): CONFIRMED 30, CORRECTED 2 (B-016, B-023)
 15-Dec-2026 13:18 IST AU5 checker log correction: in the helper-run note above, "at 13:24 IST" should read "at 15-Dec-2026 13:18 IST" (the time was written without a clock check)
 15-Dec-2026 13:18 IST AU5 checker backup after section E: SAVED AND VERIFIED: wip/a11-fieldwork @ 98ef902b138f6f1baf45d8b88891a5bf24645c96 (15-Dec-2026 13:18 IST)
+15-Dec-2026 13:21 IST AU5 checker section F IN PROGRESS: F.1 (draft section 5, 18 rows: CONFIRMED 16, CORRECTED 2) and F.2 (draft section 6 totals, CORRECTED: KNOWN DEFECT contested 2 -> 1, considered not given 19 -> 20; recomputed totals) saved; draft section 9 sources AU5-IS-001 to -024 and -062 to -064 re-read at their lines (exact); continues at F.3

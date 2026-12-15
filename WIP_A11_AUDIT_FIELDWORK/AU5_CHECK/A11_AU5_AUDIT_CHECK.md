@@ -73,7 +73,164 @@ core/config_loader.py. "Draft" = the AU5 writer's draft (SHA-256 84fe85d8...). C
 | GT-50 | CONFIRMED | CG lock L85 held only at L88-89, L95-96, L123-124, L140-141, L179-185; CGM lock L105 only at L669-673, L678-680; no P5 lock across a broker call, store write or alert; `_adopt_warned` and `_paper_carry_warned` used unlocked (CGM L246, L308-309, L405-407) but only from monitor calls that run one at a time (main thread: main.py L3880 and ORC L435-442; then the single poll thread ORC L446-451, L660-667); Live GTT calls wait on the rate limiter (ZA L739, L787, L939, L957, L986). |
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
-STATUS: IN PROGRESS
+STATUS: DONE (111 slice lines: CONFIRMED 102, CORRECTED 9 (A-138, A-141, A-142, A-148, A-149, A-163, A-167, B-016, B-023); count line at the end of this section)
+
+Method: every line of inputs/allocation/AU5_ALLOCATION.txt (111 slice lines: A 30, B 30, C 0, D 0, E 32, F 2, G 15,
+H 2) was matched to its row in draft section 2 (2.1 to 2.6). The disposition words were compared with the records
+(Section A verdicts) and the cited code at 970aabf; the inherited items' quotes (section B of the slice) were compared
+with the ledger copy (evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md, the 31 blocks) by this checker's own script
+(AU5_CHECK/tools/compare_inherited.py, `python3 -I -B`, read-only, terminal output), and the owner text of each L1 item
+with the original AUDIT record's Owner line that the ledger names (A03_AUDIT_2026-11-10.md L794, L1979, L1993, L2007,
+L2021, L3133; A04_AUDIT_2026-11-13.md L2307, L2405, L2419, L2722, L2834, L3171, L4357, L4525, L4808, L4934, L2778;
+A09_AUDIT_2026-12-06.md L971, L2423); the classification, treatment and status of each AFR item with the Audit Findings
+Register row (AUDIT_FINDINGS_REGISTER_2026-11-06.md L387, L441-444, L501, L781, L788-789, L796, L799, L803, L807, L819,
+L863, L875, L883, L892, L1663, L1716); the M1 subjects with the AUDIT table lines (A02 AUDIT L2309; A03 AUDIT L1075,
+L2260-2262; A04 AUDIT L2875, L2881, L4963; A09 AUDIT L1156, L1166, L3807). Every ID, owner text, classification,
+status and treatment in draft 2.3 matches the original exactly (the "…" truncations are the ledger's own). Draft rows
+written "CONFIRMED (...). EXTENDED / NARROWED: ..." are read as the second word, with the point's facts confirmed.
+
+### B.1 Slice section A (points for the AUDIT; 30 lines)
+| Manifest ID | STUDY ID | Verdict | Note (file:line at 970aabf) |
+|---|---|---|---|
+| A-138 | P5 AP-01 | CORRECTED | Facts confirmed: CG L76 stores `delivery_enabled`; git grep finds it in CG only at L64, L76, L112 (no read); CG L9-12 is the "Phase 1 scope" text; MATCH with a recorded conflict supported on the "names the earlier" limb (Section A GT-33; Section G point 7). Line change: "CG L71-73" -> CG L71-72 (the flip-rider comment; L73 is the `_effect_handle` call). |
+| A-139 | P5 AP-02 | CONFIRMED | main.py L3030 `gtt_tgt_limit_offset_pct=` the intraday `sl_limit_offset_pct`; GT-34 MATCH with three sources. |
+| A-140 | P5 AP-03 | CONFIRMED | CG L115-121; PM L243-252 (ValueError L244-245, SELL floor L248-249). EXTENDED words right (ValueError raised before any broker call; GT-02). |
+| A-141 | P5 AP-04 | CORRECTED | CG L253 confirmed (sl < LTP < tgt whatever the side). The words "every intent source found describes a long-only delivery route" change as in Section A GT-35: PM L236 and L250-251 state and compute a BUY leg "(exits a SHORT)", and FEE L152 can pass a BUY exit side; every source that describes the route (PM L238; ZA L694, L718; core/schema.sql L1223) describes it as long. Result MATCH unchanged. |
+| A-142 | P5 AP-05 | CORRECTED | Facts confirmed: OP L3330-3359 (`_is_ltp_validation_error`: code 16418 or the two keywords, only for BrokerError / OrderRejectedError, L3345); CG L247-248, L254-257, L260-262; MATCH part right (CG L257 "handle via emergency exit"). The example in the EXTENDED words is wrong: the call before the adapter's try, ZA L739 `self._rl.acquire(...)`, raises `BrokerRateLimitError` (broker/rate_limiter.py L191, L215), a subclass of BrokerError (core/exceptions.py L243), so it is inside OP L3345's isinstance test; it reaches the same non-LTP route because its context carries no `kite_status_code` or `rejection_reason` (rate_limiter.py L194-196) and its message holds neither keyword. Change to: "any exception other than BrokerError or OrderRejectedError (for example A09's ValueError, PM L244-247, L252), and any BrokerError without code 16418 or the two keywords (for example the limiter's BrokerRateLimitError raised before the adapter's try, ZA L739; A04's), takes the same route". Result unchanged. |
+| A-143 | P5 AP-06 | CONFIRMED | OP L3128-3326 has no `is_gtt` test (FEE call L3190-3201); the NARROWED words ("no trade entered by this process"; a rehydrated stored protocol, OP L830, FH-37 cited only) are a correct precision of "not reached at the committed wiring" (OP L572, L617, L961; main.py L3061-3087); Depends on P7-S129 supported (Section G point 2). |
+| A-144 | P5 AP-07 | CONFIRMED | CG L131-149, L222-227; ZA L750; OP L2546-2552; EXTENDED leg-update route right (CGM L515-516, L659-661 against CG L196-197). Depends-on scope: Section G point 2. |
+| A-145 | P5 AP-08 | CONFIRMED | CG L194-215; SS L2345-2368 (`WHERE gtt_id = ?` L2364). |
+| A-146 | P5 AP-09 | CONFIRMED | CG L123-124, L140-141; CGM L190, L224-245; ORC L640. (GT-06's KNOWN DEFECT wording is corrected in Section A; the disposition stands.) |
+| A-147 | P5 AP-10 | CONFIRMED | OP L2532-2552 (docstring L2536-2537 "lands in Phase 2"; `except Exception: pass` L2551-2552). |
+| A-148 | P5 AP-11 | CORRECTED | FEE L146-150, L213-236 and Guard 1 (OP L2687-2695), the diversion (OP L3532-3542) confirmed. Changes as in Section A GT-08: (1) EXTENDED must add the second reach that does not pass through the exit-retry queue: A12's in-flight entry recovery flags `needs_tgt_retry` and relies on G5b for the SL (ORC L4434-4463), and the G5b/CHECK9 working set excludes only trades with an ACTIVE gtt_state row (ORC L975-981), so a DELIVERY entry recovered in flight can reach `retry_tgt_for_trade` (orders/tgt_retry_manager.py L313) with an SL row (INTERPRETATION; A12's code a pointer). (2) "Depends on P7-S130" holds for the exit-retry reach only (Section G point 2). |
+| A-149 | P5 AP-12 | CORRECTED | CGM L437-440 confirmed. The EXTENDED words change to the three routes of GT-09: with holdings empty and the GTT listed, rung 4 deletes the live GTT and finalises the open trade (CGM L519-526); with both empty, rung 4 finalises it and the live GTT is deleted by the next pass's sweep as a leak (L527-528, L336-357); with the GTT list empty and the holding intact, rung 5 recreates a second GTT (L531-533). The Y4 texts (CGM L24-25, L435-436) govern squarely a None answer; a genuine empty list only under a reading, and AU5C-IS-001 (CGM L366-374, L383-391) states the all-empty outcome knowingly for paper (Section A GT-09; Section G point 3). |
+| A-150 | P5 AP-13 | CONFIRMED | CGM L453-482; EXTENDED re-protect after a full exit right (L504-507). |
+| A-151 | P5 AP-14 | CONFIRMED | CGM L498-541, L631. |
+| A-152 | P5 AP-15 | CONFIRMED | CGM L486-541 (lookup by id L497-498; healthy test L510). |
+| A-153 | P5 AP-16 | CONFIRMED | CGM L519-526, L714-718; alert L610-612; next-pass sweep L347-357. |
+| A-154 | P5 AP-17 | CONFIRMED | CGM L692-712 (no product or order-id filter L697-700); SS L2459-2465. |
+| A-155 | P5 AP-18 | CONFIRMED | CGM L561, L615-621. |
+| A-156 | P5 AP-19 | CONFIRMED | CGM L552-612. |
+| A-157 | P5 AP-20 | CONFIRMED | SS L2430-2434, L2459-2465; `set_trade_closure_axes` (SS L1772-1792) callers ORC L1340 and scripts/backfill_closure_source_w8.py L246 only. |
+| A-158 | P5 AP-21 | CONFIRMED | CGM L623-650; ORC L866-870; F6 re-placement with the row's triggers (CGM L633-635) refused by CG L253-257 while the LTP stays beyond the fired trigger. (The KNOWN DEFECT change of GT-18 is carried at B-023.) |
+| A-159 | P5 AP-22 | CONFIRMED | CGM L675-689 (row re-read L683). |
+| A-160 | P5 AP-23 | CONFIRMED | SS L2404-2412; CGM L493-496; callers CGM L646, L661 only (Section G point 5). |
+| A-161 | P5 AP-24 | CONFIRMED | CGM L652-666 against the docstring CGM L18-19 ("CRITICAL ONCE ... + cancel the wrong-qty GTT + NO recreate + NO soft-kill"): NARROWED to the alert-text ISSUE is supported. |
+| A-162 | P5 AP-25 | CONFIRMED | SS L2345-2421. |
+| A-163 | P5 AP-26 | CORRECTED | CGM L159-253; SS L2338-2342; NARROWED (by-symbol binding with the 0 / >1 / already-ACTIVE refusals, CGM L203-231, is the design) confirmed. EXTENDED changes as in Section A GT-23: a second GTT follows only where this process's cache lacks the trade's entry (a restart between the placement and the adoption, main.py L3039 before L3880; or a GTT not placed by this process's placer); after an in-process persist failure the cache already holds the id (CG L140-141 before L145-149), so a later `place_for_fill` modifies the adopted GTT. |
+| A-164 | P5 AP-27 | CONFIRMED | CGM L134-142, L329-334, L720-728. |
+| A-165 | P5 AP-28 | CONFIRMED | CGM L108-156; ORC L435-439, L684-689; the range CGM L261-266 holds the raising reads (L262 `cond.get`, L265 `len`), and L738. |
+| A-166 | P5 AP-29 | CONFIRMED | CG L91-96; `.forget(` only at CGM L606, L632 (git grep); UNKNOWN / NOT ESTABLISHED is the right result. |
+| A-167 | P5 AP-30 | CORRECTED | All seven texts of AP-30 (P5-S118) are dispositioned with their records. Line change: "CG L71-73" -> CG L71-72 (as A-138). CG L194-197 for AP-30's "CG L194-195" is a correct widening (L196-197 hold "reconcile adopts/heals it", GT-04). |
+
+### B.2 Slice section B (inherited items and records, primary; 30 lines)
+| Manifest ID | Item | Verdict | Note |
+|---|---|---|---|
+| B-016 | L1-016 A03 H-05 | CORRECTED | Quote, owner (A03 AUDIT L794), classification, status, treatment (AFR L387) exact; kept UNKNOWN. A11-side words: "a cache miss ... after adoption" changes to "a cache miss after adoption of a GTT that this process's cache does not hold (a restart between placement and adoption, or a GTT not placed by this process's placer)" (Section A GT-23, GT-27). |
+| B-022 | L1-022 A03 Q-06 | CONFIRMED | Exact (A03 AUDIT L1979; AFR L441); GT-16, GT-17. |
+| B-023 | L1-023 A03 Q-07 | CORRECTED | Exact (A03 AUDIT L1993; AFR L442). A11-side words "ISSUE (KNOWN DEFECT contested)" change to "ISSUE (KNOWN DEFECT considered, not given: (d) fails on AU5C-IS-004)" (Section A GT-18). |
+| B-024 | L1-024 A03 Q-08 | CONFIRMED | Exact (A03 AUDIT L2007; AFR L443); GT-20 (Section G point 5). |
+| B-025 | L1-025 A03 Q-09 | CONFIRMED | Exact (A03 AUDIT L2021; AFR L444); GT-22, GT-05; innings and smart-target parts left to AU3 and AU6. |
+| B-032 | L1-032 A03 U-28 | CONFIRMED | Exact (A03 AUDIT L3133; AFR L501); kept UNKNOWN; GT-28 (line corrections in Section A). |
+| B-034 | L1-034 A04 OA-17 | CONFIRMED | Exact (A04 AUDIT L2307; AFR L781); GT-04, GT-09 (OA-17's subject is the None answer, which the Y4 texts govern squarely). |
+| B-036 | L1-036 A04 OA-24 | CONFIRMED | Exact (A04 AUDIT L2405; AFR L788); CG L137 `place_gtt(tag=tag, ...)`, CGM L636 `tag="recreate"`; ZA place_gtt never uses `tag` (L702-754). |
+| B-037 | L1-037 A04 OA-25 | CONFIRMED | Exact (A04 AUDIT L2419; AFR L789); GT-46, GT-35, GT-01. |
+| B-039 | L1-039 A04 RD-08 | CONFIRMED | Exact (A04 AUDIT L2722; AFR L799); kept UNKNOWN; CGM L696. |
+| B-041 | L1-041 A04 RD-16 | CONFIRMED | Exact (A04 AUDIT L2834; AFR L807); kept UNKNOWN; negative total to the F6 re-protect (CGM L504-507, L633-636). |
+| B-042 | L1-042 A04 RD-22 | CONFIRMED | Exact (A04 AUDIT table L2875, MATCH); GT-10. |
+| B-046 | L1-046 A04 CS-12 | CONFIRMED | Exact (A04 AUDIT L3171; AFR L819); GT-12, GT-25, GT-23. |
+| B-050 | L1-050 A04 PR-01 | CONFIRMED | Exact (A04 AUDIT L4357; AFR L863); ZA L713, L768 defaults; CGM L577, L584. |
+| B-051 | L1-051 A04 PR-13 | CONFIRMED | Exact (A04 AUDIT L4525; AFR L875); GT-10. |
+| B-052 | L1-052 A04 CG-06 | CONFIRMED | Exact (A04 AUDIT L4808; AFR L883); GT-42, GT-14; exit-fill side AU4's. |
+| B-055 | L1-055 A04 CG-15 | CONFIRMED | Exact (A04 AUDIT L4934; AFR L892); kept UNKNOWN; GT-31, GT-14. |
+| B-084 | L1-084 A09 PD-05 | CONFIRMED | Exact (A09 AUDIT L971; AFR L1663); GT-01, GT-02; emergency-exit side AU2's. |
+| B-088 | L1-088 A09 PD-29 | CONFIRMED | Exact (A09 AUDIT table L1166, MATCH); GT-36 (CG L229-234). |
+| B-089 | L1-089 A09 FL-09 | CONFIRMED | Exact (A09 AUDIT L2423; AFR L1716); GT-15, GT-16, GT-41; exit-fill side AU4's. |
+| B-128 | R-19 A02 K-42 | CONFIRMED | Subject and owner text as A02 AUDIT table L2309 and the ledger; GT-33 (observation on the table cell: Section I item 4). |
+| B-136 | R-27 A03 H-47 | CONFIRMED | A03 AUDIT L1075; GT-44, GT-11. |
+| B-140 | R-31 A03 Q-33 | CONFIRMED | A03 AUDIT L2260; GT-44. |
+| B-141 | R-32 A03 Q-34 | CONFIRMED | A03 AUDIT L2261; GT-41, GT-16. |
+| B-142 | R-33 A03 Q-35 | CONFIRMED | A03 AUDIT L2262; GT-42, GT-16. |
+| B-146 | R-37 A04 RD-29 | CONFIRMED | A04 AUDIT L2881; GT-45, GT-14. |
+| B-150 | R-41 A04 CG-23 | CONFIRMED | A04 AUDIT L4963; GT-42; exit-fill side AU4's. |
+| B-158 | R-49 A09 PD-19 | CONFIRMED | A09 AUDIT L1156; GT-46, GT-01; `calc_tgt_price` at OP L2872-2879 and L3565-3572 cited only (D-49, D-52 D1). |
+| B-159 | R-50 A09 XC-10 | CONFIRMED | A09 AUDIT L3807; GT-33. |
+| B-164 | M2 A04 CL-10 | CONFIRMED | main.py L3034 `tick_fn=broker_adapter._resolve_tick`; D-42 (2) pointer form; GT-36. |
+
+Added side (not slice lines of section B; checked here and in Section E): L1-040 A04 RD-12 "disposition in AU3", GT-49
+(A04 AUDIT L2778; AFR L803; CG L240-248; CGM L705-712): CONFIRMED. R-10 A04 RD-05 "disposition in AU4", GT-09 (AFR
+L796; CGM L438-440; ZA L945): CONFIRMED.
+
+### B.3 Slice section E (functions; 32 lines)
+| Manifest ID | Function | Verdict | Note |
+|---|---|---|---|
+| E-109 | CG `__init__` L58-85 | CONFIRMED | GT-33, GT-36, GT-50 (store optional L83; cache L84; lock L85). |
+| E-110 | CG `gtt_for` L87-89 | CONFIRMED | git grep `gtt_for(`: only the definition and tests/unit/test_cnc_gtt_slice25_p2.py L116, L118; GT-38. |
+| E-111 | CG `forget` L91-96 | CONFIRMED | callers CGM L606, L632; GT-26, GT-18. |
+| E-112 | CG `place_for_fill` L98-164 | CONFIRMED | GT-01, GT-02, GT-04, GT-34, GT-35, GT-38, GT-46 (also GT-06, GT-49). |
+| E-113 | CG `hydrate_from_store` L166-187 | CONFIRMED | GT-39, GT-32. |
+| E-114 | CG `_persist_state` L190-227 | CONFIRMED | GT-04, GT-05. |
+| E-115 | CG `_safe_tick` L229-234 | CONFIRMED | GT-36. |
+| E-116 | CG `_fresh_ltp` L236-248 | CONFIRMED | GT-02, GT-49. |
+| E-117 | CG `_validate_trigger_distance` L250-262 | CONFIRMED | GT-35, GT-02. |
+| E-118 | CGM `__init__` L58-105 | CONFIRMED | GT-36, GT-50. |
+| E-119 | CGM `reconcile` L108-156 | CONFIRMED | GT-40, GT-24, GT-25. |
+| E-120 | CGM `adopt_orphan_gtts` L159-253 | CONFIRMED | GT-23, GT-47. |
+| E-121 | CGM `_reconstruct_from_broker_gtt` L256-282 | CONFIRMED | GT-23, GT-25. The draft's range L255-282 includes the `@staticmethod` line (L255); the slice's L256 is the `def`; no change needed. |
+| E-122 | CGM `_delivery_open_trades_by_symbol` L284-302 | CONFIRMED | GT-23. |
+| E-123 | CGM `_warn_adopt_once` L304-311 | CONFIRMED | GT-47. |
+| E-124 | CGM `_orphan_sweep_and_cap` L314-358 | CONFIRMED | GT-43, GT-24. |
+| E-125 | CGM `_announce_paper_carry_blind_spot` L362-432 | CONFIRMED | Live branch: returns [] outside PAPER (L393-394); GT-40. Its docstring is a missed intent source for GT-09 (AU5C-IS-001). |
+| E-126 | CGM `_gather` L434-483 | CONFIRMED | GT-09, GT-10, GT-40. |
+| E-127 | CGM `_handle_row` L486-541 | CONFIRMED | GT-11, GT-12, GT-13, GT-21, GT-41, GT-10, GT-19. |
+| E-128 | CGM `_finalize_gtt_exit` L544-613 | CONFIRMED | GT-14, GT-15, GT-16, GT-17, GT-41, GT-42. |
+| E-129 | CGM `_reprotect` L615-621 | CONFIRMED | GT-15, GT-18. |
+| E-130 | CGM `_recreate` L623-650 | CONFIRMED | GT-18. |
+| E-131 | CGM `_qty_mismatch` L652-666 | CONFIRMED | GT-21. |
+| E-132 | CGM `_queue_preopen` L668-673 | CONFIRMED | GT-19, GT-32. |
+| E-133 | CGM `_drain_preopen` L675-689 | CONFIRMED | GT-19. |
+| E-134 | CGM `_resolve_exit_price` L692-712 | CONFIRMED | GT-14, GT-49. |
+| E-135 | CGM `_safe_delete_gtt` L714-718 | CONFIRMED | GT-13, GT-21 (failure logged only, L717-718). |
+| E-136 | CGM `_soft_kill` L720-728 | CONFIRMED | GT-24, GT-40. |
+| E-137 | CGM `_forensic_log` L730-734 | CONFIRMED | GT-43, GT-13. |
+| E-138 | CGM `_forensic_log_gtt` L736-740 | CONFIRMED | GT-43, GT-25 (L738 `.get` on a truthy non-dict `condition`). |
+| E-139 | CGM `_alert` L742-750 | CONFIRMED | GT-40: silent return with no notifier (L744-745); send failure logged (L749-750). |
+| E-140 | CGM `_now` L752-753 | CONFIRMED | GT-14, GT-50. |
+
+### B.4 Slice section F (FH rows; 2 lines) and the cited-only rows
+| Manifest line | FH row, branch | Verdict | Note |
+|---|---|---|---|
+| F FH-08 | DELIVERY branch only (P5 side): test FEE L151; exit side and call FEE L152-156; log and `ExitLegsResult` FEE L157-177; comment FEE L146-150 | CONFIRMED | Four parts as the draft gives them: GT-37 (MATCH; FEE L68-69 "None → the CNC gate is inert"), GT-35, GT-02 (no try), GT-04 (id unchecked), GT-08 and GT-03 (the comment's "SINGLE centralized gate"). Non-DELIVERY branches FEE L179-211 left to AU1: right. GT-08 is CORRECTED in Section A, which does not change this outcome. |
+| F FH-34 | `OP._finalize_cnc_gtt` OP L2530-2552, calls OP L2951-2953 and L3652-3654 | CONFIRMED | GT-07 (ISSUE with MATCH parts). The draft's "OP L3650-3654" for the second call includes the comment lines L3650-3651; the test is at L3652. |
+| (not a slice line) | FH-36 `calc_tgt_price` OP L2872-2879, L3565-3572 | CONFIRMED | "cited only (D-49, D-52 D1)", citing record GT-46 (also B-158). |
+| (not a slice line) | FH-37 `rehydrate_fill_map` (stored protocol read OP L830) | CONFIRMED | "cited only (D-49, D-52 D1)", citing record GT-03. |
+
+### B.5 Slice sections G (15 lines) and H (2 lines)
+| Manifest line | Item | Verdict | Note |
+|---|---|---|---|
+| G | STUDY 7.1 | CONFIRMED | GT-36, GT-33, GT-37, GT-03, GT-48 cover P5-S001 to P5-S015; P5-M02 (OP's guards before the FEE call, FH-36, P1's) needs no AU5 record. P5-M01's further readers of the three switches (main.py L2406, L2695-2698, L3190-3211, L3458-3464; signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149) are other topics' and are cited by no record: a pointer completeness item, Section C item C-M1 (no result changes). |
+| G | STUDY 7.2 | CONFIRMED | GT-01, GT-02, GT-04, GT-05, GT-34, GT-35, GT-38, GT-46, GT-49 (and GT-06 for the lock, P5-S031). |
+| G | STUDY 7.3 | CONFIRMED | GT-37, GT-07, GT-08, GT-02, GT-03. |
+| G | STUDY 7.4 | CONFIRMED | GT-40, GT-09, GT-10, GT-11, GT-12, GT-13, GT-21, GT-41, GT-24, GT-25. |
+| G | STUDY 7.5 | CONFIRMED | GT-14, GT-15, GT-16, GT-17, GT-41, GT-42. |
+| G | STUDY 7.6 | CONFIRMED | GT-18, GT-19, GT-23, GT-47, GT-43, GT-24 (and GT-21 for the mismatch, GT-25 for P5-M03). |
+| G | STUDY 7.7 | CONFIRMED | GT-22, GT-20, GT-05, GT-16, GT-41, GT-11 (and GT-17 for P5-S091). |
+| G | STUDY 7.8 | CONFIRMED | GT-32, GT-39, GT-26, GT-23 (P5-M04 start-up reconcile on the main thread: GT-32, GT-50). |
+| G | STUDY 7.9 | CONFIRMED | GT-48, GT-33, GT-34 (see 7.1 for P5-M01's other-topic readers). |
+| G | STUDY 7.10 | CONFIRMED | GT-50, GT-06, GT-25, GT-01, GT-02. |
+| G | STUDY 7.11 | CONFIRMED | GT-28 (line corrections in Section A). |
+| G | STUDY 7.12 | CONFIRMED | draft 2.3 (every quote exact; B-016 and B-023 corrected above). |
+| G | STUDY 7.13 | CONFIRMED | draft 2.1 and 2.2 (H34 list checked in Section G point 9). |
+| G | STUDY 7.14 | CONFIRMED | draft sections 5, 10 and 12 (checked in Section F). |
+| G | P5-S001..P5-S123 + P5-M01..P5-M05 (128) | CONFIRMED | The draft states the range was read in full; its section 11 holds three observations (checked in Section F and Section G point 13); further observations of this checker: Section I. |
+| H | P7-S129, P7-S130, P7-S132 OPEN FOR RAMA | CONFIRMED | Preserved; nothing answered, relabelled or turned into an allocation note; P7-S132 not audited in AU5. The record list is checked in Section G point 2 (marks narrowed for GT-02, GT-04, GT-08, GT-23, GT-43, GT-47 to the parts that audit P7-S130's facts; no further record depends). |
+| H | P4-S191, P4-S193, P5-S121 allocation notes (F-17) | CONFIRMED | P5-S121 carried unchanged as an allocation note (EV-P5 L2060-2085, label FACT since F-17); P4-S191 and P4-S193 AU4's. The recovery reach added to GT-08 (A12's in-flight recovery and G5b) is the SL-row writer that P5-S121 points to A12; it is an INTERPRETATION about A12's code kept as a pointer, not new evidence that reopens P5-S121 (Section H scope note H-2). |
+
+Count: slice section A 30 (CONFIRMED 23, CORRECTED 7: A-138, A-141, A-142, A-148, A-149, A-163, A-167); section B 30
+(CONFIRMED 28, CORRECTED 2: B-016, B-023); section E 32 (CONFIRMED 32); section F 2 (CONFIRMED 2); section G 15
+(CONFIRMED 15); section H 2 (CONFIRMED 2). Total 111: CONFIRMED 102, CORRECTED 9. E-IDs with a correct outcome: 32 of
+32. FH rows/branches: FH-08 DELIVERY branch (4 parts) and FH-34 correct; FH-36 and FH-37 "cited only (D-49, D-52 D1)"
+with their citing records: correct.
 
 ## Section C — Proposed new records and missed items
 STATUS: IN PROGRESS

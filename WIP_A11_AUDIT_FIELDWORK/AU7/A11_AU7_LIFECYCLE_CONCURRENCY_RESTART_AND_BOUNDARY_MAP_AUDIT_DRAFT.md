@@ -1190,7 +1190,36 @@ changed, reclassified, answered or closed. The full crossing list is section 2.6
 
 ## 6. Totals
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+| Measure | Count | Detail |
+|---|---|---|
+| Records | 24 | LC-01 to LC-24; no ID reused or renumbered |
+| ISSUE | 16 | LC-01 to LC-16; with MATCH parts: LC-01, LC-02, LC-03, LC-06, LC-08, LC-11, LC-12, LC-15; LC-16 is a conflict between sources that the code resolves one way; runtime parts kept UNKNOWN / NOT ESTABLISHED inside LC-02, LC-05, LC-07, LC-13, LC-15 |
+| UNKNOWN / NOT ESTABLISHED records | 0 | the allocated UNKNOWN items stay UNKNOWN in section 2.2 (14 items and the H34 list), with no separate record needed beyond the ISSUE records named there |
+| MATCH | 8 | LC-17 to LC-24 |
+| KNOWN DEFECT (provisional) given | 0 | none |
+| KNOWN DEFECT contested | 0 | none |
+| KNOWN DEFECT considered and not given | 15 | LC-01 to LC-07, LC-09 to LC-16 (each record states which conditions hold and which fail) |
+| KNOWN DEFECT not considered ((a) fails, no mechanism) | 1 | LC-08 |
+| Severity words used | "latent" | with its basis in LC-01 (the non-terminal case), LC-04, LC-05, LC-07, LC-09, LC-10, LC-11 (the CHECK4 case), LC-12, LC-13, LC-14 (the unreached modules), LC-15, LC-16; "minor" is given to no record (where it is withheld the record states why, BRIEF_AUDIT_COMMON section 5) |
+| Slice section A (points) | 18 of 18 | CONFIRMED 15 (A-003 with an EXTENDED part, LC-13), NARROWED 3 (A-010, A-013, A-018), CORRECTED 0, EXTENDED alone 0 |
+| Slice section B (inherited, primary) | 29 of 29 | each with its A11 side and record or pointer (section 2.3); plus 2 added sides (B-028, B-125; disposition in AU4) |
+| Slice section C (Open Issues Register) | 29 of 29 | C-01 to C-25 with an A11-side disposition (record or pointer); C-b1 to C-b4 reference only |
+| Slice section D (UNKNOWN items) | 14 of 14 | all kept UNKNOWN / NOT ESTABLISHED; H34 list P7-S116 and P7-S117 |
+| Slice section E (functions) | 0 of 0 | none allocated (section 2.4) |
+| Slice section F (FH rows) | 1 of 1 | FH-37 cited only (D-49, D-52 D1), citing records LC-05, LC-03, LC-16 |
+| Slice section G (STUDY coverage) | 14 of 14 | STUDY 9.1 to 9.7, sections 10 to 14, the 135 statements, EV-HO |
+| Slice section H (STUDY section 19) | 3 of 3 | P7-S129 (OPEN FOR RAMA line), P7-S131, P7-S119 |
+| All slice lines | 108 of 108 | one row each in section 2 (keys checked against inputs/allocation/AU7_ALLOCATION.txt) |
+| E-IDs with an outcome | 0 | none allocated |
+| FH rows / branches with an outcome | 1 row (one branch: the rebuild of SL, TGT and EOD legs relied on) | FH-37 |
+| Records depending on OPEN FOR RAMA items | 3 | LC-03 (P7-S130, GTT-route MATCH part), LC-07 (P7-S132 SQ2), LC-11 (P7-S132 SQ1, A12-placed-exit part) |
+| Intent sources | 54 | AU7-IS-001 to AU7-IS-054 |
+| Draft questions for Rama | 8 | Q-01 to Q-08 |
+| Records observations | 4 | O-01 to O-04 |
+| Scope notes and open points | 9 | section 12 |
+| Consolidated tables | 5 | 2.6.1 (24 key rows), 2.6.2 (10), 2.6.3 (17 start-up, 8 shutdown, 11 restart), 2.6.4 (14), 2.6.5 (19 topics) |
 
 ## 7. Could not establish
 

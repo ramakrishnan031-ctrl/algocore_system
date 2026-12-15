@@ -17,7 +17,7 @@ STATUS: IN PROGRESS
 
 ## 3. ISSUE and UNKNOWN records
 
-STATUS: IN PROGRESS, continues after LC-15 (records are added in order)
+STATUS: IN PROGRESS, continues after LC-16 (records are added in order)
 
 Form: BRIEF_AUDIT_COMMON section 6. Every code fact below was re-proved by this writer at 970aabf (file:line given);
 STUDY statements and part records are leads ("lead: <ID>"). A part record cited as covering a subject keeps its own
@@ -653,6 +653,56 @@ Live process at the committed values, never that it ran.
 - **Rama:** Rama's intent would be needed on which quantity an exit was meant to follow when the broker and the trade
   row differ (question Q-07, section 8).
 
+##### LC-16 — A DELIVERY trade closed through an OP exit leg is costed as MIS and released as INTRADAY, while the GTT close of the same kind of trade uses CNC and DELIVERY (ISSUE, latent; a conflict between sources that the code resolves one way; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.6 (G28), P7-S118 point 8: the exit-fill handler's product and intent (AU4) on the legs
+  that a DELIVERY trade can carry in OP's fill map: the emergency exit's EOD leg after a GTT refusal (AU2, AU5), the
+  TGT retry's day TGT after A12's adoption flag (AU2, AU5), a rehydrated row (FH-37, A10's, cited only); against CGM's
+  GTT close (AU5). Committed: three enabled strategy files declare intent "DELIVERY" with protocol "LIMIT_TRIPLE"
+  (config/strategies/positional_momentum_long.yaml L10-12, lead AU4 section 12 point 4) and `delivery_enabled: true`
+  (SYS L155).
+- **Issue category (and categories examined):** consistency across components (primary); intended against actual;
+  logic and calculation (cost and release inputs); flow and state.
+- **Intended behaviour and source:** AU7-IS-035 (OP L421-424, BL-10a): "order_protocol → broker product code, used to
+  derive product for CostCalculator and intent for FundManager.release_used on exit. The trades table does not persist
+  product/intent, so we recover them from the protocol cached on _FillEntry." AU7-IS-036 (OP L2326-2327): "Derive
+  product/intent from the cached order_protocol. The trades table does not persist product; protocol is authoritative
+  at fill time." AU7-IS-037 (CGM L570-571): "product is CNC by construction: this path only ever handles delivery GTT
+  exits." The sources conflict once a DELIVERY trade uses LIMIT_TRIPLE: AU7-IS-035 and AU7-IS-036 make the protocol
+  decide the product; AU7-IS-037 and the DELIVERY intent make it CNC. No source dates one against the other.
+- **Actual code path (970aabf):** `_PROTOCOL_TO_PRODUCT` maps "LIMIT_TRIPLE" to "MIS" (OP L425-428); the exit-fill
+  handler takes `product` from the fill entry's protocol, defaulting to "MIS", and `intent` from the product (OP
+  L2328-2338), ignoring the fill entry's own `intent`. The emergency exit stores its orders row with
+  `product = resolve(fill_entry.intent)` (OP L3964) and puts the EOD leg in the fill map with the entry's protocol (OP
+  L3976-3984); the TGT retry puts its leg with the literal protocol "LIMIT_TRIPLE" (OP L2786-2794). CGM costs with
+  `product="CNC"` and releases with intent DELIVERY (CGM L572-587).
+- **Actual behaviour and effective value:** FACT: for a DELIVERY trade whose EOD or TGT leg fills through OP, the
+  orders row carries the resolver's product for DELIVERY while the close is costed with "MIS" and released with intent
+  "INTRADAY"; the same trade closed by its GTT is costed with "CNC" and released as DELIVERY. INTERPRETATION: the
+  stored charges and the capital release of one trade depend on which path closed it; the release arithmetic is A09's
+  (pointer). Reached at the committed configuration only after a GTT refusal on the fill path (lead GT-02), an A12
+  adoption flag on a DELIVERY trade (lead GT-08, RQ-25) or a restart with such a leg stored; occurrence UNKNOWN / NOT
+  ESTABLISHED (A11-U-02).
+- **Evidence and reasoning:** leads P7-S056 (as corrected at P7 CHECK), P7-S063; RQ-25 (AU2: the TGT-only route has no
+  protocol or DELIVERY test; its fill costed and released as MIS / INTRADAY), XF-53 (AU4: a protocol outside the map is
+  costed as MIS with a WARNING; MATCH with the site's posture), GT-02 and GT-08 (AU5). Cross-part view added here: the
+  emergency-exit route of a DELIVERY trade (AU5's refusal, AU2's exit, AU4's handler) meets the same derivation as
+  RQ-25's route, and the two closes of one DELIVERY trade use different product and intent.
+- **Result and classification:** ISSUE (a conflict between intent sources that the code resolves one way, by the
+  protocol; FACT for the code, INTERPRETATION for the consequence). KNOWN DEFECT considered, not given: (a) holds (the
+  protocol map is the mechanism); (b) holds (by dict semantics every LIMIT_TRIPLE leg gives "MIS"); (c) holds
+  conditionally (DELIVERY trades are in the committed set; the leg needs a refusal, a flag or a restart); (d) fails
+  (AU7-IS-035 and AU7-IS-036 state the protocol-derived product as the rule); the capital consequence's (b) and (d)
+  are A09's, as P7-S063 records.
+- **Severity or impact:** latent (needs a GTT refusal, an adoption flag or a restart with such a leg); not minor (the
+  stored charges and the capital release change).
+- **Owner:** A11 (the handler's derivation on A11 rows of OP); A10 (OP's file; the fill entry's fields); A09 (the
+  release, pointer); A04 (the cost calculator and the resolver, contract); A12 (the adoption flag, pointer).
+- **Cross-reference:** P7-S118 point 8 (A-008); RQ-25, XF-53, GT-02, GT-08; FH-37 (section 2.5); LC-15.
+- **Depends on:** none (P7-S130's facts are the memory-only exit-retry queue, the adoption prepass and A12's overnight
+  check, STUDY 19.1; this record rests on neither; AU5's listing of GT-02 and GT-08 under P7-S130 stays AU5's).
+- **Rama:** Rama's intent would be needed on whether a delivery trade closed by a day order was meant to be costed and
+  released as delivery (question Q-08, section 8).
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -684,6 +734,7 @@ Nothing here is asked or raised; each question is tied to a record and decides n
 | Q-05 | Were failures that the system only writes to its log files (for example a fill that could not close a trade) meant to reach you as an alert? | LC-08 |
 | Q-06 | When the first target retry finds no stop yet (for example while a recovery stop is still being placed), was the retry meant to wait and try again rather than give up? | LC-10 |
 | Q-07 | When the broker shows a different position size from the system's own trade record (for example after a partial close), which of the two was an exit or a new stop meant to follow? | LC-15 |
+| Q-08 | When a delivery (overnight) trade is closed by a same-day order instead of its GTT (for example by the emergency exit), was its cost and the money it frees meant to be counted as delivery or as intraday? | LC-16 |
 
 ## 9. Intent sources cited
 
@@ -727,6 +778,9 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-032 | orders/order_placer.py L432-434 | "Terminal order statuses — an order in one of these is no longer live (Task: TGT-retry idempotency guard checks this to detect an already-live TGT). Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." | LC-14 |
 | AU7-IS-033 | core/schema.sql L336-339 (A03's comment on orders.status) | "O2 (v25): OrderStateMachine.STATES is the write vocabulary; Kite "REJECTED" maps to FAILED in order_monitor and no raw broker strings reach this column." | LC-14 |
 | AU7-IS-034 | orders/cnc_gtt_monitor.py L5-6 (module docstring) | "The BROKER GTT is the authority; ``gtt_state`` is the durable local mirror." | LC-15 |
+| AU7-IS-035 | orders/order_placer.py L421-424 (BL-10a comment above `_PROTOCOL_TO_PRODUCT`) | "BL-10a: order_protocol → broker product code, used to derive product for CostCalculator and intent for FundManager.release_used on exit. The trades table does not persist product/intent, so we recover them from the protocol cached on _FillEntry. Keep in lockstep with order_reconciler._PRODUCT_TO_INTENT." | LC-16 |
+| AU7-IS-036 | orders/order_placer.py L2326-2327 (comment in the exit-fill handler) | "Derive product/intent from the cached order_protocol. The trades table does not persist product; protocol is authoritative at fill time." | LC-16 |
+| AU7-IS-037 | orders/cnc_gtt_monitor.py L570-571 (comment in the GTT close) | "product is CNC by construction: this path only ever handles delivery GTT exits." | LC-16 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

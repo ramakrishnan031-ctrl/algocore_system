@@ -297,6 +297,51 @@ Live process at the committed values, never that it ran.
 - **Depends on:** none (the rate-limit route of the same window is LC-07, which depends on P7-S132).
 - **Rama:** none needed for the facts.
 
+##### LC-07 — The shutdown window's rate-limit route: between the shutdown event and the order monitor's stop, a protective placement that waits for a token is aborted with an exception OP treats as a protection failure, ending in the emergency exit and the hard kill (ISSUE; occurrence UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY sections 12 and 13 (H31, H32), P7-S118 point 5; P7-S132 SQ2 (OPEN FOR RAMA; this record
+  audits the A11-side facts only and decides no topic). Cross-part: first placement (AU1, FP-01 and FP-02), exit
+  retry (AU2, RQ-29), the shutdown order (A01), the limiter and adapter (A04), the hard kill (A13).
+- **Issue category (and categories examined):** consistency across components (primary: an A04 abort class meets
+  A11 handlers that classify it as a protection failure); failure handling; flow and state; intended against actual.
+- **Intended behaviour and source:** AU7-IS-015 (main.py L1628): "FIX-060: Set shutdown event FIRST so rate limiter
+  aborts immediately". AU7-IS-017 (OP L2921): "All other errors: attempt emergency market exit, then hard_kill".
+  No source states whether an abort caused by the shutdown itself is meant to count as a protection failure; intent
+  for that case is not established.
+- **Actual code path (970aabf):** main.py L1629 `_shutdown_event.set()` before `order_monitor.cancel_all_entry_orders()`
+  L1768 and `order_monitor.stop()` L1774; the limiter shares the event (main.py L2348) and raises
+  RateLimitAbortedError when the event is set during a wait (broker/rate_limiter.py L236-244); RateLimitAbortedError
+  subclasses TradingSystemError, not BrokerError (core/exceptions.py L284), while BrokerRateLimitError is a BrokerError
+  (L243); the adapter's acquire sits before its try (ZA L622, L638). LIM's SL leg re-raises BrokerError only (LIM L392,
+  L408) and its TGT leg catches BrokerError only (LIM L465, L475, L490). OP's first placement: `except Exception`
+  (OP L2909); LTP-validation test (OP L2911; class test OP L3345); otherwise emergency exit (OP L2940) and hard kill
+  (OP L2944).
+- **Actual behaviour and effective value:** FACT: an entry fill handled in the window (on the poll thread, or on the
+  main thread through the entry cancel's route (c), LC-06) whose SL or TGT placement waits for a token gets
+  RateLimitAbortedError, which neither LIM leg catches; OP sends it to the emergency exit and the hard kill. Raised
+  on the TGT leg, it leaves the accepted SL live with no orders row and no fill-map entry (P7-M01); the emergency
+  order itself can be aborted the same way and return False (OP L3938-3947, lead P7-M01 Resolution), and the hard
+  kill fires either way. On the exit retry the same class takes RQ-29's route. Reached only if the "order" bucket
+  cannot supply the tokens at that moment: UNKNOWN / NOT ESTABLISHED (A11-U-09).
+- **Evidence and reasoning:** leads P7-S092 (as corrected at P7 CHECK), P7-M01 (adopted, corrected at E4); FP-02
+  (AU1; depends on P7-S132), RQ-29 (AU2, as corrected; its shutdown-abort part depends on P7-S132 SQ2), RQ-06 (AU2;
+  the AU2 check removes its dependency: its TGT-only abort reaches neither the emergency exit nor the hard kill).
+  Cross-part view added: the two parts' routes are one route in time, opened by the shutdown routine's first step;
+  the order monitor keeps delivering fills (A04) after the limiter is set to abort (A04), so every protective
+  placement in the window that must wait is turned into a protection failure.
+- **Result and classification:** ISSUE (consistency across components: FACT for the classes and the order of calls;
+  INTERPRETATION for the outcome); occurrence UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered, not given, as FP-02
+  and P7-M01 give it for the live unrecorded SL: (a) holds (the resting-exit cancels are the mechanism); (b) holds (an
+  SL with no row is never selected); (c) not established (an empty bucket in the window is not established); (d) fails
+  (both cancels are documented as best-effort, OP L3833, KS L1601).
+- **Severity or impact:** latent (needs an entry fill in the window and an empty "order" bucket); not minor (a hard
+  kill and a possibly live unrecorded SL).
+- **Owner:** A11 (OP's and LIM's classification of the abort on A11's rows); A01 (the shutdown order); A04 (the
+  limiter and the adapter, contract only); A13 (the hard kill, call and consequence); which topic examines the route
+  is P7-S132 SQ2 (OPEN FOR RAMA).
+- **Cross-reference:** P7-S118 point 5 (A-005); FP-01, FP-02, RQ-06, RQ-29; LC-06; section 10; section 2.6.4.
+- **Depends on:** P7-S132 (OPEN FOR RAMA), SQ2: the A11-side facts stand; which topic examines the route is open.
+- **Rama:** the scope question is P7-S132 SQ2, already OPEN FOR RAMA; nothing further is drafted here.
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -341,6 +386,7 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-014 | orders/order_placer.py L1779 | "# Not our trade (could be from another component or already handled)" | LC-05 |
 | AU7-IS-015 | main.py L1628 (A01's file) | "FIX-060: Set shutdown event FIRST so rate limiter aborts immediately" | LC-06, LC-07 |
 | AU7-IS-016 | core/events.py L348 (docstring of `EventBus.shutdown`) | "Shut down all async executor threads. Call at process exit." | LC-06 |
+| AU7-IS-017 | orders/order_placer.py L2921 | "# All other errors: attempt emergency market exit, then hard_kill" | LC-07 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

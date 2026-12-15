@@ -233,7 +233,69 @@ Count: slice section A 30 (CONFIRMED 23, CORRECTED 7: A-138, A-141, A-142, A-148
 with their citing records: correct.
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS
+STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new record)
+
+### C.1 Proposed record (block form, all fields of BRIEF_AUDIT_COMMON section 6)
+
+##### proposed GT-51 — The adoption prepass defers on a broker failure with an ERROR log and no alert, and the reconciler discards its result, while the module's Y4 text says a gather failure defers and alerts (ISSUE, with a MATCH part, latent)
+- Area and flow: STUDY 7.6 (adoption of orphan GTTs, FIX-183 prepass) and 7.4 (Y4); `adopt_orphan_gtts` at its call
+  site in A12's reconcile cycle.
+- Issue category (and categories examined): failure handling; alerting (log and alert texts). Examined also: intended
+  against actual; consistency across components (the monitor's own gather, CGM L441-445, does alert).
+- Intended behaviour and source: "Y4: a broker gather failure DEFERS the cycle + alerts — it never crashes and never
+  treats "no data" as "no positions"." (CGM L24-25; AU5-IS-027); SYSTEM_MAP's P2 entry: "**Y4** broker-gather
+  failure → defer+alert (never crash / never treat no-data as flat)" (docs/SYSTEM_MAP.md L1388; AU5-IS-049); the
+  prepass's own text: "Fail-safe: a broker gather failure defers (never crashes, never treats no-data as no-GTTs)"
+  (CGM L170-171; AU5-IS-028), which names no alert; the reconciler's: "Never raises — a prepass failure must not stop
+  the reconcile's own safety checks from running." (ORC L695-696; AU5-IS-047). A later legacy finding (HISTORICAL):
+  "One blemish: `cnc_gtt_adoption: get_gtts failed: ReadTimeout` **1× (08-Jul), ERROR-swallowed, no alert**
+  (IA-P4-05b)" (docs/audit/integrity_audit_2026.md L1302-1303; AU5C-IS-012; its runtime count is a HISTORICAL account).
+- Actual code path: CGM `adopt_orphan_gtts` L173-177 (`get_gtts()` in a try; on any exception an ERROR log
+  "cnc_gtt_adoption: get_gtts failed" and the label "adopt_deferred:broker_unavailable"; no `_alert` call); ORC
+  `_run_gtt_adoption_prepass` L691-707 (calls `adopt_orphan_gtts()` at L705 and discards the returned labels; its own
+  except L706-707 logs ERROR only); call site ORC L833, before the delivery-exclusion build (ORC L866-870) and CHECK1.
+- Actual behaviour and effective value: FACT: a failed GTT read in the prepass leaves only an ERROR log; no alert is
+  sent and the label is dropped; the reconcile cycle then builds its exclusion and runs CHECK1 without the prepass's
+  adoption. FACT: the monitor's own pass alerts on the same kind of failure (CGM L441-445, WARNING "GTT reconcile
+  deferred"), but runs only at start-up and on every 60th in-hours poll (ORC L335, L682-687), while the prepass runs on
+  every reconcile cycle (ORC L833). Production behaviour of the broker read: UNKNOWN / NOT ESTABLISHED.
+- Evidence and reasoning: lead: P5-S078, P5-S079 (adoption), P5-S045 (no try per step), AU5-IS-028. INTERPRETATION: the
+  prepass exists to adopt a row-less carried GTT "before CHECK1 can mis-close it" (ORC L692-695; CGM L164-167); when
+  its GTT read fails but the cycle's later broker reads succeed, CHECK1 runs on that cycle without the adoption and
+  the only trace of the skipped prepass is an ERROR log line. The deferral itself (no crash, no action on missing
+  data, the cycle continues) is what CGM L170-171 and ORC L695-696 state: a MATCH part. The missing alert differs from
+  the module's Y4 text "+ alerts" (CGM L24-25), which governs "a broker gather failure" without excepting the prepass.
+  Test tests/unit/test_cnc_gtt_adoption_fix183.py L223-232 (`test_broker_unavailable_defers`) asserts only the label
+  (HISTORICAL; not run).
+- Result and classification: ISSUE, with a MATCH part (the deferral). FACT; INTERPRETATION; HISTORICAL (the integrity
+  audit's account). KNOWN DEFECT not considered: (a) fails (no alert mechanism on this path).
+- Severity or impact: latent (needs a failed `get_gtts` read in the prepass, a server answer other than the established
+  ones). Not minor: it affects operator awareness of a skipped protection step, namely the adoption that keeps a
+  row-less carried trade out of CHECK1 (ORC L692-695).
+- Owner: A11 (CGM L173-177); A12 (the prepass call site and the discarded result, ORC L691-707, L833; CHECK1's own
+  consequence is A12's, pointer); A14 (alert delivery: none here).
+- Cross-reference: GT-47 (MATCH for the prepass's warnings and fail-safe; this record adds the missing alert); GT-40
+  (the monitor's own deferral alert); GT-09 (the Y4 texts); GT-23; L1-046 (A04 CS-12, the GTT payload); AU5C-IS-012.
+- Depends on: P7-S130 (OPEN FOR RAMA), as an audit-of-facts mark in the same sense as GT-23 and GT-47 (the adoption
+  prepass is AU5's share of P7-S130 under BRIEF_AU5 section 4); the result does not turn on the open question.
+- Rama: no; the Y4 text states the intent.
+
+### C.2 Missed items (no new record; each completes an existing record)
+- C-M1 (affects GT-33, GT-48; STUDY 7.1, 7.9; lead P5-M01): the other topics' readers of the three delivery switches are
+  cited by no record: `delivery_enabled` at main.py L2406 (adapter), L2695-2698 (bucket split, A09's), L3190-3211
+  (boot summary and delivery-lock log, A01's), L3458-3464 (the config auditor's A5 BLOCK, exit 3; core/config_auditor.py
+  L271-296, A01's and A02's); `force_intraday_only` and `trade_type` at main.py L2697-2701 and in the strategy and
+  signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149;
+  A07's). GT-48 rightly limits itself to P5 code's reads; a pointer line in GT-48 would complete the Q8 read-site
+  list. No result changes (at the committed values none of these readers blocks a DELIVERY trade: P5-M01's check,
+  INTERPRETATION).
+- C-M2 (affects GT-08; scope note H-2): the A12 in-flight recovery reach to the TGT-only route (ORC L4434-4463,
+  L975-981; orders/tgt_retry_manager.py L313), given as a correction in Section A.
+- C-M3 (affects GT-09, GT-10): the two-GTT window in GT-09's route (3) and the negative-`held` "noop" of GT-10 (CGM
+  L515, L519, L531, L541), given as corrections in Section A.
+- C-M4 (affects A-142, GT-02): the limiter abort before the adapter's try (ZA L739) is a BrokerRateLimitError, a
+  BrokerError (core/exceptions.py L243), not "an exception other than BrokerError"; Section B A-142. It is P7-S132
+  SQ2's mechanism for a DELIVERY trade and is not audited in AU5.
 
 ## Section D — Intent-source re-search
 STATUS: IN PROGRESS

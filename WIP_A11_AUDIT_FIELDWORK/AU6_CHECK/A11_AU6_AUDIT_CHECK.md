@@ -472,7 +472,36 @@ STATUS: DONE
 
 ## Section E — Inherited and added-side items check (one row each)
 
-STATUS: IN PROGRESS
+Quotes compared with the original records and the AFR as section B.2 lists (file and line given there); "A11 side" is the draft's
+cell in table 2.3, checked against the records as section A leaves them. No other topic's record, classification, status or
+treatment is changed by the draft or by this check.
+
+| Item | Quote (topic, ID, owner, classification, status, treatment) | Marking | A11-side facts and records | Verdict |
+|---|---|---|---|---|
+| L1-017 A03 H-10 | matches (A03_AUDIT L854, L873; AFR L392) | primary, AU6 | Item 8 (the cap comment, A03_AUDIT L866) = SH-01; the other A11-side comment differences (SH-02, SH-06, SH-12, SH-30) are outside H-10's nine items, as the row's wording allows | CONFIRMED |
+| L1-018 A03 H-17 | matches (L961, L971; AFR L399) | primary, AU6 | SH-25: written at SR L175, read by no code (checker's git grep, section A) | CONFIRMED |
+| L1-019 A03 P-01 | matches (L1577, L1587; AFR L423); KNOWN DEFECT (provisional) stays A03's | primary, AU6 | SH-34 and SH-31: MATCH at A11's side (orders/eod_squareoff.py L358-367 before L512-527; L1880-1887 recovery fire; ST L172-191) | CONFIRMED |
+| L1-021 A03 Q-04 | matches (L1941, L1951; AFR L439) | primary, AU6 | SH-16: the three bool results unread (SR L149, L175, L190); core/state_store.py L2570-2571 no log | CONFIRMED |
+| L1-027 A03 Q-25 | matches (L2223, L2232; AFR L459: UNKNOWN / NOT ESTABLISHED; treatment "OPEN"; status "UNKNOWN / NOT ESTABLISHED (no treatment)") | primary, AU6 | static ISSUE SH-08 separate; runtime kept UNKNOWN (SH-29 (c)); classification and status unchanged | CONFIRMED |
+| L1-038 A04 RD-01 | matches (A04_AUDIT heading and Owner; AFR L792); KNOWN DEFECT (provisional) stays A04's | primary, AU6 | SH-17 (ISSUE, latent: a 429 answer not established), SH-41 (MATCH); proposed SH-58 adds the token-competition route of the same read | CONFIRMED |
+| L1-048 A04 MO-05 (also: AU4) | matches (heading, Owner; AFR L839) | primary AU6, AU4 named for the exit-fill side | SH-21 (ISSUE, latent) | CONFIRMED |
+| L1-056 A04 CG-26 | matches (A04_AUDIT L4966, MATCH; FACT) | primary, AU6 | SH-35: SR and ST read no `slippage_control` or `entry_gate` key (checker's grep, exit 1) | CONFIRMED |
+| L1-057 A05 LF-12 | matches (heading, Owner; AFR L970) | primary, AU6 | SH-09 (ISSUE with MATCH part; basis corrected in section A to a conflict of sources), SH-45 | CONFIRMED |
+| L1-069 A06 PQ-12 | matches (A06_AUDIT L3989) | primary, AU6 | SH-36 (MATCH) | CONFIRMED |
+| L1-070 A06 PQ-13 | matches (A06_AUDIT L3990) | primary, AU6 | SH-37 (MATCH) | CONFIRMED |
+| L1-082 A09 PD-01 | matches (heading, Owner; AFR L1659; "OPEN QUESTION"; Open Issues Register A09-38 stays A09's) | primary, AU6 | SH-11 (unreachable copy, A09's formulas not re-audited), SH-13 | CONFIRMED |
+| R-02 A03 H-03 | matches (A03_AUDIT L756 and Owner; AFR L385) | primary, AU6 | SH-24 (ISSUE) | CONFIRMED |
+| R-04 A03 Q-22 | matches (A03_AUDIT L2183 and Owner; AFR L456) | primary, AU6 | changes: SH-28 NOT SUPPORTED, RESULT CHANGES TO MATCH for A11's side (section A; AU6C-IS-004, AU6C-IS-009 SH10); Q-22's ISSUE and Open Issues Register A03-37 (Rama's OPEN answers) stay A03's | CORRECTED |
+| R-22 A02 K-60 | matches (A02_AUDIT L2327) | primary, AU6 | SH-38 (MATCH) | CONFIRMED |
+| R-25 A02 K-69 | matches (A02_AUDIT L2336) | primary, AU6 | SH-39, SH-44 (MATCH) | CONFIRMED |
+| R-34 A03 Q-44 | matches (A03_AUDIT L2271) | primary, AU6 | SH-40 (MATCH) | CONFIRMED |
+| R-38 A04 RD-34 (also: AU2) | matches (A04_AUDIT L2886) | primary AU6, AU2 named | SH-41 (MATCH) | CONFIRMED |
+| L1-010 A02 T-14 (added side) | matches (A02_AUDIT L1156 and Owner; AFR L267) | "Disposition in AU3", as required | SH-11: no `strategies` argument at main.py L2946-2958, so no strategy field reaches the tracker; fallback 0.01 and 0.02 at ST L666-685 | CONFIRMED |
+| L1-025 A03 Q-09 (added side) | matches (A03_AUDIT L2011 and Owner; AFR L444) | "Disposition in AU5", as required | SH-03: core/state_store.py L2853-2870 `WHERE trade_id = ? AND inning_number = ?`, no rowcount read; KNOWN DEFECT "(a) and (c) fail, (b) holds; not given" (the second reading at SH-03, section A, keeps "not given") | CONFIRMED |
+
+Totals: 20 rows; CONFIRMED 19, CORRECTED 1 (R-04).
+
+STATUS: DONE
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
 

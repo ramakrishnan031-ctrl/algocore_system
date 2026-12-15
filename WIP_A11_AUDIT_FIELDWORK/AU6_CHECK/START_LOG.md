@@ -110,3 +110,4 @@
 15-Dec-2026 13:14 IST AU6 checker resume: (iii) legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
 15-Dec-2026 13:14 IST AU6 checker resume: (iv) legacy clone status --short (--no-optional-locks): nothing MATCH (expected nothing)
 15-Dec-2026 13:14 IST AU6 checker resume: (v) legacy clone write-bit find: no output MATCH (expected no output)
+15-Dec-2026 13:22 IST AU6 checker end clone checks: (i) 5537631d1fcfc732617cc02c9da02064518fbf51 MATCH; (ii) nothing MATCH; (iii) 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH; (iv) nothing MATCH; (v) no output MATCH; draft f36cac56153828c9dd669bc31418ef651ec3fda5a35ff4d0fdaed331b24f7f52 unchanged

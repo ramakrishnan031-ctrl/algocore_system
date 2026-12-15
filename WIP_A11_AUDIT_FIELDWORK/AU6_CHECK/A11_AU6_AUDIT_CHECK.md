@@ -5,7 +5,7 @@
   SHA-256 at the checker's start f36cac56153828c9dd669bc31418ef651ec3fda5a35ff4d0fdaed331b24f7f52 (MATCH with the pinned value).
 - Baseline (legacy clone): 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf). Project records: algocore_system main
   5537631d1fcfc732617cc02c9da02064518fbf51 (5537631).
-- Checker start: 15-Dec-2026 11:18 IST. Checker end: (filled at the end).
+- Checker start: 15-Dec-2026 11:18 IST. Checker end: 15-Dec-2026 13:22 IST (after three context-compaction stops and resumes; see section H.4 point 8).
 - Governing briefs: BRIEF_AUDIT_COMMON.md, BRIEF_AUDIT_CHECK_COMMON.md, BRIEF_AU6.md, BRIEF_AU6_CHECK.md (all MATCH their pins).
 
 ## Section A — Record verdicts (one row per record)
@@ -664,7 +664,98 @@ STATUS: DONE
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
 
-STATUS: IN PROGRESS
+Where a count here differs from an earlier section, this section governs: section A.2 (the addenda) supersedes the first section
+A totals, and H.2 supersedes section F.2's recomputed totals (F.2 was written before the SH-18 addendum and counts 9 KNOWN DEFECT
+considerations and 18 "not considered").
+
+### H.1 Summary counts
+
+| Item | Count | Detail |
+|---|---|---|
+| Records checked | 56 of 56 (SH-01 to SH-56) | every section 3 block and section 4 row |
+| CONFIRMED | 40 | all other records |
+| CORRECTED | 15 | SH-01, SH-04, SH-06, SH-09, SH-10, SH-11, SH-12, SH-13, SH-14, SH-15, SH-18, SH-19, SH-31, SH-46, SH-47 |
+| NOT SUPPORTED | 1 | SH-28 |
+| OUT OF SCOPE | 0 | no record breaches a boundary of BRIEF_AUDIT_COMMON section 3 |
+| Results that change | 1 | SH-28: RESULT CHANGES TO MATCH for A11's side (A03 Q-22 and Open Issues Register A03-37 unchanged) |
+| Result forms corrected, result unchanged | 3 | SH-31 (plain MATCH, not "MATCH with a recorded difference of reading"); SH-46 and SH-47 ("MATCH with a recorded conflict", AU6C-IS-009) |
+| Result bases corrected, result unchanged | 2 | SH-09 (a conflict between spec SH5's LTP close and the Audit #20 docstring, AU6C-IS-002); SH-15 (a conflict with the test's "New format" comment, AU6C-IS-003; second reading noted in H.4) |
+| KNOWN DEFECT verdicts | given 0 by the draft, 0 by the checker; contested 0 | the draft's 9 considerations (SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-26) CONFIRMED "not given" (second readings at SH-03 and SH-07 give the same outcome); 1 consideration added (SH-18: (a) holds on a tenable reading, (b) and (c) hold, (d) fails: not given); SH-28's falls with its result; SH-14 and SH-23 show mechanisms but (c) fails at the committed `enabled: false` (no change) |
+| Severity corrections | 3 | SH-13 "minor" withdrawn ("latent" kept; the simulated thresholds decide when `is_tracking` stops blocking real entries); SH-28 "minor" falls with its ISSUE; SH-12 is not latent (draft section 12 point 3 corrected) |
+| Slice lines (94) | CONFIRMED 88, CORRECTED 6 | A 30 (28 / 2: A-183, A-197); B 18 (17 / 1: B-113); D 1 (1 / 0); E 31 (29 / 2: E-096, E-099); G 14 (13 / 1: the statement-range line); C, F, H: none in the slice |
+| E-IDs and FH rows | 31 of 31 E-IDs with a correct outcome after E-096 and E-099 add SH-01; FH rows: none in the slice (draft "None" CONFIRMED) | |
+| Inherited and added-side items (section E) | 20 rows: CONFIRMED 19, CORRECTED 1 | R-04 A03 Q-22 (A11 side follows SH-28); quotations of all 18 primary items and both added sides match the original records and the AFR |
+| Writer's sections 5 to 12 (section F) | items corrected: 9 | section 5 rows A02, A09, A13 (missing), A15; section 6 (SH-31 form; totals recomputed in H.2); section 11 first item; section 12 points 3 and 6 |
+| Open points of BRIEF_AU6_CHECK (section G) | 14 of 14 with a verdict | CORRECTED in part at points 3 (SH-12), 5 (SH-18), 6 (SH-13, SH-28), 8 (SH-31), 10 (R-04), 11 (E-096, E-099, statement range); point 12: no intent in the five technical records, one descriptive error (I-3); point 13: no OPEN FOR RAMA dependency |
+| Proposed new records | 3 | proposed SH-57 (ISSUE, latent: the tracker's synchronous close delays OP's exit-retry tick callback on the feed's single consumer thread); proposed SH-58 (ISSUE, runtime effect UNKNOWN / NOT ESTABLISHED: the recorder's post-fill quote read competes for the shared "quote" bucket with exit-path reads; KNOWN DEFECT considered, not given); proposed SH-59 (ISSUE, latent: `OrderPartiallyTerminated` is not subscribed, so a partial-then-terminated fill gets no execution or context row) |
+| Intent sources added | 16 | AU6C-IS-001 to AU6C-IS-016 (sections D.2, D.4) |
+| Corrections to cited sources | 9 | section D.3; plus 2 errata in the checker's own section D (D.4) |
+| Records observations (not counted) | 6 | section I, I-1 to I-6 |
+
+### H.2 Recomputed totals of the draft's records with the checker's verdicts
+
+Records 56: ISSUE 27 (SH-01 to SH-27), of which 5 "with MATCH part(s)" (SH-09, SH-16, SH-20, SH-23, SH-25); UNKNOWN / NOT
+ESTABLISHED 1 (SH-29); MATCH 28 (SH-28 and SH-30 to SH-56), of which 2 "MATCH with a recorded conflict" (SH-46, SH-47) and SH-31
+a plain MATCH. KNOWN DEFECT: given 0; contested 0; considered and not given 10 (SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11,
+SH-17, SH-18, SH-26); not considered, "(a) fails", 17 (SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19,
+SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27). Severity: "latent" 16 at heading level (SH-01 to SH-11, SH-13, SH-14, SH-15,
+SH-17, SH-21); "minor" 3 (SH-02, SH-12, SH-20); no severity word: SH-26, SH-27 (allowed; process-stop or thread-start
+conditions); not latent: SH-12, SH-16, SH-18, SH-19, SH-22 (target part), SH-24 (id part), SH-25. Records depending on P7-S129,
+P7-S130 or P7-S132: none. If Claude adopts the three proposed records: records 59; ISSUE 30; UNKNOWN 1; MATCH 28; KNOWN DEFECT
+considered and not given 11 (with SH-58); not considered 19 (with SH-57, SH-59); "latent" 18 (with SH-57, SH-59); not latent
+adds SH-58. Slice counts unchanged (A 30, B 18 plus 2 added sides, D 1, E 31, G 14). Intent sources: AU6-IS-001 to AU6-IS-047
+(AU6-IS-040 unused) plus AU6C-IS-001 to AU6C-IS-016.
+
+### H.3 Clone checks at the end (15-Dec-2026 13:21 IST)
+
+- (i) algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH.
+- (ii) `git --no-optional-locks -C /home/user/algocore_system status --short`: nothing: MATCH.
+- (iii) legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb: MATCH.
+- (iv) `git --no-optional-locks -C .../trading-system-prod-snapshot status --short`: nothing: MATCH.
+- (v) `find .../trading-system-prod-snapshot ! -type l -perm /222 -print -quit`: no output (no write bit): MATCH.
+- Draft SHA-256 at the end f36cac56153828c9dd669bc31418ef651ec3fda5a35ff4d0fdaed331b24f7f52: unchanged from the start (MATCH).
+- Tool pins at the end: tools/backup_wip_audit.sh 7bc3c0fa...db024 and tools/scan_identifiers.py 085afe6c...67667: MATCH.
+
+### H.4 Scope notes and open points for Claude (decisions are Claude's; nothing is decided here)
+
+1. SH-28 (section A): the checker finds the ISSUE not supported and the A11 side a MATCH, on three legacy documents that state
+   `get_inning_summary_by_date` is kept as the backfill path (AU6C-IS-004) and on the absence of any source asking for a caller of
+   `get_innings_for_trade`. A03 Q-22's ISSUE and Open Issues Register A03-37 (Rama's OPEN answers) stay A03's; I-4 records that
+   A03-37's Evidence sentence "No source says whether they are kept or retired" is incomplete for one method. Adopting the change
+   alters the R-04 row, the A-197 disposition and the totals (H.2).
+2. Second readings that Claude may choose between, each stated in section A or A.2: SH-03 and SH-07 (whether (a) holds; outcome
+   unchanged); SH-15 (ISSUE as a conflict between sources, or "MATCH with a recorded conflict" if the test's "New format" comment,
+   tests/unit/test_shadow_tracker.py L1032, is taken to replace the docstring and spec; this one would change the result); SH-18
+   (two readings of (a); outcome unchanged); SH-47 (whether the re-issued spec replaces the earlier lock's `(trade_id,
+   inning_number)` key in full; result MATCH either way); SH-01 (the earlier lock's "default 3, validated 1-5", AU6C-IS-016,
+   offers a reconciling reading under which the remaining conflict is the schema comment's statement about the UNIQUE pair;
+   result ISSUE either way).
+3. Proposed SH-57, SH-58 and SH-59 (section C): for Claude's adoption. SH-57 touches OP's exit-retry tick callback, which AU2's
+   records audit (pointer), and adds a thread interaction for AU7's consolidation; SH-58 cites A04 RL-12, RL-13, RD-01 and RD-34
+   and SH-59 cites A04 MO-48, all unchanged; SH-59's publisher (broker/order_monitor.py L1022-1050) is A04's and its handler
+   (orders/order_placer.py L697, L1788-1800) A10's.
+4. Owner attributions: capital/fund_manager.py is A09's (SH-04; also the STUDY's P6-S120 and P6-S140, I-1) and
+   config/expected_managers.yaml is A02's (SH-12); the draft's section 5 rows A02, A09, A13 and A15 change accordingly (F.1).
+5. Draft section 8 question 2 (SH-06): Claude may narrow it to whether the re-issued spec's omission of the earlier lock's
+   registration step ("Register symbol with live_feed for tick callbacks", modules_38_39_40_final.txt L299-300) was meant. Not asked.
+6. The five existing legacy technical records: searched for the part's components, tables, keys and guard names (section D.1);
+   they hold no intent for AU6's components; one descriptive error (I-3); the draft's statement that they were not opened is
+   corrected in F.8 point 6.
+7. OPEN FOR RAMA: no AU6 record, draft or proposed, depends on P7-S129, P7-S130 or P7-S132 (section G point 13, from the wording
+   of STUDY section 19.1); nothing is answered and no owner is assigned.
+8. Process notes of this checker run (recorded in AU6_CHECK/PROGRESS_LOG.md; no effect on any verdict): (a) at about 12:27 IST
+   a shell command that would have started `python3 -I -B -` on empty standard input was issued by mistake; the permission system
+   denied it and nothing ran; (b) at 12:40-12:41 IST seventeen section 4 rows (SH-40 to SH-56) were re-proved in one pass, more
+   than 5 records between saves (under 15 minutes); their verdicts were then written and saved in batches of five; (c) context
+   compaction was detected three times (11:30, 12:44 and 13:11 IST); each time the run stopped, backed up, and resumed only on
+   Claude's resume prompt with all 23 pins and checks (i) to (v) re-run (MATCH each time: START_LOG.md); after the first two,
+   the unsaved notes were redone from the saved file and the code, not from memory; after the third, section G, which was
+   already written in the check file before the stop, was kept as written (its points restate verdicts recorded in sections A
+   to F) and saved by the 13:15 IST resume backup, and the facts behind the pending addenda (SH-01, SH-04, SH-18, SH-46, SH-47)
+   and section I were re-opened at 970aabf and in the records on that resume; (d) the checker's own errata are recorded where
+   they arise (section C first paragraph; section A.2 SH-04; section D.4).
+
+STATUS: DONE
 
 ## Section I — Records observations (not counted; nothing changed)
 

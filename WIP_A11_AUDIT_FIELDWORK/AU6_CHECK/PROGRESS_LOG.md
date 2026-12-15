@@ -42,3 +42,4 @@
 15-Dec-2026 13:19 IST AU6 checker backup 'AU6 checker section A addenda': SAVED AND VERIFIED wip/a11-fieldwork @ 27077dc7a665d566b1a540a69805807045964fec
 15-Dec-2026 13:21 IST AU6 checker section I done; items I-1 to I-6 (P6-S120 and P6-S140 owner attribution; P6-S123 (3); technical record 02 L1983; Open Issues Register A03-37 Evidence; core/events.py L256-257 docstring; stale sources of D.3 item 9)
 15-Dec-2026 13:21 IST AU6 checker backup 'AU6 checker section I': SAVED AND VERIFIED wip/a11-fieldwork @ 40fe5e9317b66cdf16609bcc570b6575b47de228
+15-Dec-2026 13:22 IST AU6 checker section H done (H.1 counts: records CONFIRMED 40, CORRECTED 15, NOT SUPPORTED 1, OUT OF SCOPE 0; results that change 1 (SH-28); slice lines CONFIRMED 88, CORRECTED 6; proposed SH-57 to SH-59; sources AU6C-IS-001 to AU6C-IS-016); clone checks at the end at 13:21 IST: (i) to (v) MATCH, draft SHA-256 unchanged, tool pins MATCH; header end time filled; sections A to I all STATUS DONE

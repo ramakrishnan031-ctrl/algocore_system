@@ -404,7 +404,7 @@ reclassified, answered or closed. No original record was changed by the draft: C
 | R-10 A04 RD-05 (added side; disposition in AU4) | exact (A04 AUDIT L2670; AFR L796) | `or []` at CGM L438-440 on top of ZA's conversions (ZA L945, L993); through the ladder an empty holdings or GTT list can delete a live GTT and finalise an open trade, or recreate a second GTT (CGM L519-533) (GT-09, corrected in Section A). Marked "disposition in AU4": right. Record GT-09 | CONFIRMED |
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS, continues at F.3 (draft section 7)
+STATUS: IN PROGRESS, continues at F.6 (draft section 10)
 
 ### F.1 Draft section 5 (handoffs; 18 rows)
 | Row (topic or part) | Verdict | Note (file:line at 970aabf) |
@@ -462,6 +462,58 @@ Recomputed totals with this check's verdicts (draft records unchanged in number)
 | Records depending on OPEN FOR RAMA | 9 | 9 marks (proposed GT-51 would add a P7-S130 audit-of-facts mark, 10) |
 | Slice lines | 111 | 111 (CONFIRMED 102, CORRECTED 9) |
 
+
+### F.3 Draft section 7 (could not establish; 11 items)
+| Item | Verdict | Note |
+|---|---|---|
+| 1 production values and whether a DELIVERY trade reached the route | CONFIRMED | Committed values FACT about the files (SYS L142, L149, L155, L204-205, L469); production UNKNOWN / NOT ESTABLISHED (P5-S117 (a)). |
+| 2 broker answers ((b) to (h)) | CONFIRMED | Each letter matches the H34 list (Section G point 9) and the records named; server semantics UNKNOWN / NOT ESTABLISHED. |
+| 3 interleavings | CONFIRMED | GT-06, GT-22, GT-05, GT-27 (P5-S117 (i)); this list is the basis of the F.1 AU7 correction. |
+| 4 a stop inside a finalisation or recreate | CONFIRMED | GT-16, GT-18 (P5-S117 (j)). |
+| 5 exit-price source | CONFIRMED | Neither stored nor logged: the log at CGM L607-609 carries `exit_price`, `pnl`, `reason`, not the source; CGM L564. |
+| 6 durations on the threads | CONFIRMED | GT-50 (P5-S117 (l)). |
+| 7 the T2 script's runs and store | CONFIRMED | GT-28 (P5-S117 (m)); the script's own text says it uses a throwaway store (script L579-582; HISTORICAL). |
+| 8 a manual clear of `needs_review` | CONFIRMED | No code path clears (Section G point 5). |
+| 9 a DELIVERY trade in the exit-retry queue at a stop or dropped by its TTL | CONFIRMED | GT-32; P7-S130's first case (OPEN FOR RAMA; not answered here). |
+| 10 alert delivery | CONFIRMED | CGM L744-745 return when no notifier is wired; the TelegramNotifier main.py passes (main.py L3115; built L2628-2636) is a silent no-op when `enabled` is false (alerts/telegram_notifier.py L245, L375; A14's). |
+| 11 intent for the cache after other closes | CONFIRMED | GT-26. |
+| (checker addition 12) | added | Whether the adoption prepass's GTT read failed, and how often (proposed GT-51); the legacy count "1× (08-Jul)" (AU5C-IS-012) is a HISTORICAL account. |
+| (checker addition 13) | added | Whether a DELIVERY entry was ever recovered in flight by A12 and then reached the TGT-only route (GT-08's recovery reach, Section A); runtime, and A12's recovery code is a pointer. |
+
+### F.4 Draft section 8 (draft questions for Rama, NOT asked; 7 questions and 2 pointers)
+| Item | Verdict | Note |
+|---|---|---|
+| Q-1 (GT-01) | CONFIRMED | Ties to GT-01's Rama field; plain wording; not asked. |
+| Q-2 (GT-02) | CONFIRMED | Ties to GT-02's Rama field. AU5C-IS-011 (the legacy Q4 text) addresses HARD_KILL and GTT-protected delivery positions, not a DELIVERY fill whose GTT could not be placed, so it does not answer Q-2. |
+| Q-3 (GT-04) | CONFIRMED | Ties to GT-04's Rama field. |
+| Q-4 (GT-10) | CONFIRMED | Ties to GT-10's Rama field. AU5C-IS-010 (the legacy record of a Rama ruling: one open position per symbol across the account) bears on the system's own entries only, not on shares bought outside the system, so Q-4 stands. |
+| Q-5 (GT-13) | CONFIRMED | Ties to GT-13's Rama field and its contested condition (d). |
+| Q-6 (GT-18) | CONFIRMED | Ties to GT-18's Rama field. The later legacy triage (AU5C-IS-004) is not a Rama decision, so Q-6 stands although GT-18's KNOWN DEFECT changes to "considered, not given". |
+| Q-7 (GT-20) | CONFIRMED | Ties to GT-20's Rama field. |
+| pointer P7-S129 (GT-03) | CONFIRMED | Not restated as a new question. |
+| pointer P7-S130 (GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47) | CONFIRMED | Not restated; the list equals section 10's P7-S130 rows. |
+Every other record's Rama field is "no" (or, GT-27, Rama's recorded OPEN answer on OIR A03-03; GT-28, the OIR T2 entry
+A19's): no question is missing. Proposed GT-51: Rama "no" (the Y4 text states the intent).
+
+### F.5 Draft section 9 (67 intent sources AU5-IS-001 to AU5-IS-067)
+Method: every source was re-read at its file:lines at 970aabf on this resume (15-Dec-2026 IST): the code and
+configuration sources line by line, the document and test sources by an exact-phrase search of each quoted fragment
+within the cited lines. Every quoted fragment is present at the cited lines; differences are formatting only
+(AU5-IS-054 omits the blockquote and bold markers of docs/closure_source_contract.md L16-17; AU5-IS-060 collapses the
+spaces before the `#` of CL L346; AU5-IS-066 stops mid-quotation as the source runs on at L116-117). Dates and labels
+(all HISTORICAL; AU5-IS-018's keys FACT about the files) are right.
+| Sources | Verdict | Note |
+|---|---|---|
+| AU5-IS-001 to AU5-IS-015 | CONFIRMED | CG L9-12, L71-72, L109-112, L80-82, L132-133, L143-144, L194-197, L208-209, L251-252, L257, L262, L50-55; SYS L151-154; CL L2031-2036; ZA L722-725; PATHS.md L351, L352; main.py L3023-3026. The stale notes (IS-001, -002, -006, -007, -010, -011, -015) are borne out by the code (Section A GT-33, GT-04, GT-05). The inconsistent citations "CG L8-12" and "CG L71-73" are in GT-33 and draft 1.3 / 2.1, not here (Section D.3). |
+| AU5-IS-016 | CORRECTED | PM L229-241 quoted exactly, but the ellipsis passes over L236 ("BUY  leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP"); the note should say that the helper is generic and that GT-35's "every intent source found describes a long-only delivery route" does not follow from this source (Section A GT-35; Section D.3). |
+| AU5-IS-017 to AU5-IS-026 | CONFIRMED | docs/locked_decisions.yaml L2676-2681; the three strategy files L3, L9-12; FEE L146-150, L142-144; OP L2850-2856, L3330-3342, L2532-2537, L2551; CGM L8-21, L5-6. |
+| AU5-IS-027 | CONFIRMED | CGM L24-26, L435-436 exact; its scope ("a broker gather failure") is treated in Section A GT-09 and governs also the adoption prepass's read (proposed GT-51). |
+| AU5-IS-028 to AU5-IS-057 | CONFIRMED | CGM L160-172, L286-287, L316-321, L493-494, L521-522, L527, L545-549, L553-554, L616-617, L625-627, L653-655, L660, L676-677, L693-694; SS L2395-2396, L2405-2406, L2424-2428, L2329-2330, L2356-2357; core/schema.sql L1205-1213; ORC L860-864, L430-434, L438, L688, L692-701; main.py L3037-3038; docs/SYSTEM_MAP.md L1388, L1386; PATHS.md L354-358; config/expected_managers.yaml L321-324; docs/audit/effect_verification_contract_01aug2026.md L177; docs/closure_source_contract.md L3, L14-20, L30-37, L61; tests/unit/test_cnc_gtt_monitor.py L206-221, L291-305; tests/unit/test_cnc_gtt_slice25_p2.py L125-140; tests/unit/test_cnc_gtt_slice25_p1.py L197-207. |
+| AU5-IS-058 | CORRECTED | docs/audit/full_system_audit_04july2026.md L60-64 quoted exactly; the note "the recreate part is not [fixed] (GT-18)" should name the later docs/audit/wave7_triage_21jul2026.md L55, L60 (AU5C-IS-004, 21-Jul-2026), which classifies the recreate-first behaviour as "Fail-loud now" under "NOT A DEFECT"; the H-6 recommendation (keep the row ACTIVE) was not taken at 970aabf (CGM L631, L646). |
+| AU5-IS-059 to AU5-IS-067 | CONFIRMED | CGM L26-28; CL L346-350, L357-372; SYS L204-205; OP L2687-2689; FEE L68-69; OP L3532-3535; main.py L3103-3106; docs/audit/reconciliation_redesign_design_30jul2026.txt L112-116; SS L2371-2377 (IS-067's note on the newest-row query, L2373-2377, right). |
+| "Also cited without a local ID" (CG L30-32, L92-94, L167-170; CGM L49, L116-118, L259-260, L305-307, L568-571, L589-590; main.py L3120; SS L1776-1777, L2380-2381, L2415; OP L444-449; script L579-582) | CONFIRMED | Re-read; each is the comment or docstring the records describe. |
+Count F.5: 67 sources: CONFIRMED 65, CORRECTED 2 (AU5-IS-016, AU5-IS-058). Missed sources: Section D.2 (AU5C-IS-001
+to AU5C-IS-014).
 
 ## Section G — Open points of the checker brief
 STATUS: DONE (13 points; verdicts below)

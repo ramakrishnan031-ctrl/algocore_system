@@ -339,7 +339,97 @@ reclassified in the draft (open point 15).
 | B-125 R-16 (added side) | A10 AL-10; AU4 primary, "also: AU7" (manifest L337) | yes (EV-HO L1873) | marked "disposition in AU4" (right; AU4 draft L293, CONFIRMED by the AU4 check L175); stays UNKNOWN / NOT ESTABLISHED; AU7's side: 2.6.2 row 1 | 2.6.2; D-U-07 | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS
+STATUS: DONE
+
+### F.5 Section 5 (handoffs; 15 rows)
+
+| Row | Verdict | Note |
+|---|---|---|
+| A01 | CONFIRMED | C14, C15, S-28, S-29, C20 cited, not changed (A01 AUDIT L385-386, L391, L521-522). |
+| A02 | CONFIRMED | Keys and definitions stay A02's; 2.6.1 corrections (Section B) do not touch the handoff. |
+| A03 | CONFIRMED | H-09, H-28, R-01, R-09, R-25, R-42 and the ten OIR entries; trigger and store methods stay A03's. Proposed LC-25 adds A03's predicate as consumed (SS L2433). |
+| A04 | CONFIRMED | LC-17's caller list correction (main.py L3134 binds `get_open_orders` into A12's reconciler) is A12's and A04's, not an A11 handoff. |
+| A05 | CONFIRMED | IN-09 stays UNKNOWN; the callback isolation (LF L605-618) as relied on. |
+| A06, A07 | CONFIRMED | main.py L3974-3975. |
+| A08 | CONFIRMED | SEM L70; XF-44, XF-17. |
+| A09 | CONFIRMED | FH-36 cited only; release arithmetic A09's. |
+| A10 | CONFIRMED | FH-37 cited only (2.5). |
+| A12 | CORRECTED | Add LC-11's restart limit (A12 'EOD' and G5b 'SL' rows rehydrated by FH-37 close through OP's handler after a restart; Section A, LC-11) and, if adopted, proposed LC-25 (CHECK1 and the stuck-EXITING check end an EXITING delivery trade whose GTT close was refused). A12's decisions stay A12's. |
+| A13 | CONFIRMED (with a note) | A13's flatten excludes CNC trades (capital/kill_switch.py L1748-1760), which narrows section 12 item 3 (F.12); the kill switch stays A13's. |
+| A14 | CONFIRMED (with a note) | The watcher sends e-mail, not Telegram (AU7C-IS-011; I-02). |
+| A15 | CONFIRMED | Pointers only. |
+| A16, A17, A19, A20 | CONFIRMED | Index L192, L201, L228, L210; no crossing relied on. |
+| A18 | CONFIRMED | Index L219; nothing relied on. |
+
+### F.6 Section 6 (totals), recomputed
+
+| Measure | Draft | Checker's recount | Verdict |
+|---|---|---|---|
+| Records | 24 (ISSUE 16, UNKNOWN 0, MATCH 8) | 24; no result changes (Section A); proposed LC-25 not counted (ISSUE if adopted) | CONFIRMED |
+| ISSUE with MATCH parts | LC-01, LC-02, LC-03, LC-06, LC-08, LC-11, LC-12, LC-15 | same; LC-05's basis corrected (Section A) | CONFIRMED |
+| KNOWN DEFECT given / contested | 0 / 0 | 0 / 0 | CONFIRMED |
+| KNOWN DEFECT considered, not given | 15 (LC-01 to LC-07, LC-09 to LC-16) | 15; the condition lists of LC-04, LC-06, LC-10, LC-12, LC-14, LC-15 are completed by Section A (form); proposed LC-25 would add 1 | CONFIRMED (with the form corrections) |
+| KNOWN DEFECT not considered ((a) fails) | 1 (LC-08) | 1; no MATCH row shows a mechanism that should have been considered (Section G point 6) | CONFIRMED |
+| Severity "latent" | 12 records | 12, but LC-05's "latent" holds only for its failed-cancel branch (Section A, LC-05); "minor" given to none | CORRECTED (LC-05 basis) |
+| Slice A | 18 (CONFIRMED 15, NARROWED 3) | 18; checker verdicts CONFIRMED 17, CORRECTED 1 (A-011, words) | CONFIRMED (counts) |
+| Slice B | 29 + 2 added sides | 29 + 2; all CONFIRMED | CONFIRMED |
+| Slice C | 29 (25 + 4 reference only) | 29; checker verdicts CONFIRMED 24, CORRECTED 5 (C-18; C-b1 to C-b4 attribution) | CONFIRMED (counts) |
+| Slice D | 14 | 14; all CONFIRMED | CONFIRMED |
+| Slice E, F, G, H | 0, 1, 14, 3 | 0, 1, 14, 3; G: CONFIRMED 13, CORRECTED 1 (STUDY section 10) | CONFIRMED (counts) |
+| All slice lines | 108 | 108 (A 18, B 29, C 29, D 14, F 1, G 14, H 3) | CONFIRMED |
+| Records depending on OPEN FOR RAMA items | 3 (LC-03, LC-07, LC-11) | 4 with LC-06 (P7-S130, queued-exit-retry clause; A.2 Addenda) | CORRECTED |
+| Intent sources | 54 | 54 cited; 13 added by the checker (AU7C-IS-001 to AU7C-IS-013) | CONFIRMED (count) |
+| Rama questions / observations / scope items | 8 / 4 / 9 | 8 / 4 / 9 (Section F rows below) | CONFIRMED |
+| Consolidated tables | 2.6.1 24; 2.6.2 10; 2.6.3 17 + 8 + 11; 2.6.4 14; 2.6.5 19 | same counts | CONFIRMED |
+
+### F.7 Section 7 (could not establish; 13 items)
+
+All 13 CONFIRMED: each is a runtime fact or an absent intent source, kept UNKNOWN / NOT ESTABLISHED, and none states that
+a path did or did not run in production. Item 11's static side re-proved (core/schema.sql L316, L370-377: no UNIQUE
+on the orders table). Addition (for proposed LC-25): whether any committed route marks a delivery trade EXITING while
+its GTT is ACTIVE is not established statically (A13's flatten skips CNC; SEM unbuilt; OP's emergency exit on such a
+trade needs a prior failure on a trade already holding a GTT).
+
+### F.8 Section 8 (draft Rama questions; Q-01 to Q-08)
+
+All 8 CONFIRMED: plain wording, each tied to its record, none asked or raised, none decides another topic's record.
+Q-08 asks intent only and leaves the cost and release logic with A04 and A09. Proposed LC-25 carries its own draft
+question in its Rama field (not added to the writer's list).
+
+### F.9 Section 9 (intent sources AU7-IS-001 to AU7-IS-054)
+
+CONFIRMED except the corrections listed in Section D (AU7-IS-001 line precision; AU7-IS-003 STALE; AU7-IS-019
+mischaracterised channel; AU7-IS-027 true before a restart only; AU7-IS-032 itself inexact; AU7-IS-054 line range).
+Each cited source was opened with its record in Section A.
+
+### F.10 Section 10 (OPEN FOR RAMA dependencies)
+
+CORRECTED: the three LC rows are right; add LC-06 (P7-S130, for the queued-exit-retry clause as it affects a DELIVERY
+trade only; A.2 Addenda). The parts' pointer lists equal the lists as the checks correct them (Section B, P7-S129;
+Section G point 12). Nothing is answered, relabelled or given an owner.
+
+### F.11 Section 11 (records observations O-01 to O-04)
+
+| Item | Verdict | Note |
+|---|---|---|
+| O-01 | CONFIRMED | AU4 check L253 and L512 drop XF-09 from P7-S132; AU7 follows the corrected list. |
+| O-02 | CONFIRMED (with an addition) | ORC L4088-4089 against alerts/critical.py L65 right; the watcher also sends by SMTP e-mail, not to Telegram (scripts/alert_watcher.py L7-8; AU7C-IS-011; I-02). |
+| O-03 | CORRECTED | First half NOT SUPPORTED: `if __name__ == "__main__":` is main.py L4285 (main.py has 4293 lines), so the STUDY's "L4285-4293" (EV-P7 L1093, L1096, L1195) is exact, not a one-line difference; the draft itself cites L4286-4293 in 2.6.4 row 12 and O-03, which is the inexact form. Second half CONFIRMED: CGM's first unguarded read `g.get("condition")` is L261; EV-P7 L1190 cites `cond.get` and `len` at L262-265, which is right for those two reads and omits L261. |
+| O-04 | CONFIRMED | Record 03 L284: the teardown omits the STM, TRM and ORC stops (main.py L1753, L1758, L1762); `:1776` for the ENTRY cancel (L1768 at 970aabf) and `:1836` for `store.close()` (L1828); record 03 L117 gives the start as `main.py:3957`–`3999` while the steps run from L3922 (candle store) to L3977 (TRM start). No record changed. |
+
+### F.12 Section 12 (scope notes and open points 1 to 9)
+
+| Item | Verdict | Note |
+|---|---|---|
+| 1 | CONFIRMED (with a note) | No proposal is relied on as a disposition (Section G point 3). LC-05 and proposed FP-41 state the same static finding: if Claude adopts both, one finding is counted twice (Section H, H-1). |
+| 2 | CONFIRMED | AU2 check F.6 (RQ-06 removed); AU4 check L253, L512 (XF-09 removed). |
+| 3 | CORRECTED | Facts re-proved: SS L2430-2435 (`OPEN, PARTIAL`), OM L659-661 and SS L1818 (with EXITING), CGM L549-556 (refused branch: CLEANED, `gtt_exit_dup`, return), ORC L955, L1524. Change: "A13's flatten, KS L1521-1545" is not a route for a delivery trade: the flatten skips a trade whose ENTRY product is CNC before any EXITING write (capital/kill_switch.py L1748-1760). Treatment: BRIEF_AU7 section 1 asks for an LC record for a cross-part subject that no part record covers; the subject is cross-part (AU5's close against AU2's and AU4's EXITING and close predicates) and the draft says no part record names it, so a record is the expected form: proposed LC-25 (Section C). LC-24's MATCH is consistent with these facts (a refused close is not a double close; Section G point 9). |
+| 4 | CONFIRMED (with a note) | As O-02: the relay channel is e-mail (A14's). |
+| 5 | CONFIRMED | ORC L437 and L687 call `reconcile()` as statements (result discarded); ORC L705 discards `adopt_orphan_gtts()` as well; CGM L109 "for logging/tests"; CGM L122-125 returns "deferred:broker_unavailable" after `_gather` alerts WARNING "GTT reconcile deferred" through the notifier (CGM L441-443, L742-748). Recorded as facts, no result; GT-51 stays a proposal. |
+| 6 | CONFIRMED | BEM constructed nowhere (LC-18). |
+| 7 | CONFIRMED | FH-37 cited only (2.5). |
+| 8 | CONFIRMED | EV-P7 L2071-2106 (P7-S133) carried by GT-25, LC-07, LC-13, LC-16 as written. |
+| 9 | CONFIRMED (with a note) | A01 AUDIT L298 (IC-55), L391 (C20). Add that MAIN15's step list (AU7C-IS-004) itself places `smart_tgt.stop()` and `order_reconciler.stop()` before `order_monitor.stop()` and `live_feed.disconnect()`, so the order LC-06 examines is the specified one (Section D). |
 
 ## Section G — Open points of BRIEF_AU7_CHECK section 2
 STATUS: IN PROGRESS

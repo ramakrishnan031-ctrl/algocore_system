@@ -60,3 +60,13 @@ Remaining work, in order:
 3. Sections 1, 5, 6, 7, 8, 10, 11, 12; final clone checks (i)-(v) at end in 1.1; final backup.
 EV-P7 still unread: s4 (L481-591), s6 (L721-852), s7 (L852-945), s8 (L945-1019), s10.2-10.3 (L1314-1369), s11.4 (L1484-1500), s12 (L1501-1549), s13 (L1549-1746), s14.1 (L1752-1771), s15 (L1811-2106). EV-HO: only headings + L1-002/L1-003 read in this run.
 - Sections 8 (Q-01..Q-06), 10 (LC-03, LC-07, LC-11 + parts' pointers), 11 (O-01, O-02) written and saved ~15:48 IST.
+
+## Resume 3 (15-Dec-2026 15:49 IST onward)
+- Pins 32/32 MATCH; (i)-(v) MATCH; backup d85c396 at 15:51 IST.
+- EV-HO fields extracted for all 29 B lines and the 25 C lines (OIR headings at the cited OIR lines checked: they match EV-HO).
+- Added sides (manifest "also: AU7"): B-028 L1-028 (AU4 primary), B-125 R-16 A10 AL-10 (AU4 primary).
+- R-11 search done: no A11 call of get_open_orders in any form (OP L803 is the store's get_open_orders_for_rehydration, FH-37); callers MON L122, mis_autosquareoff L628, L999, ORC L4108.
+- EV-P7 read in this run: s7 (L852-945), s12-13.1 (L1501-1613).
+- main.py order re-proved: candle_store.start L3922, live_feed.connect L3947, monitor rehydrate L3952, fill-map rehydrate L3955, _install_signal_handlers L3958 (comment L3956-3957 "install signal handlers BEFORE starting threads"), monitor start L3960, reconciler start L3961, signal_processor L3974, entry_gate L3975, STM L3976, TRM L3977, webhook L4000, eod_thread L4100, wait L4249; constructors: ST L2946, STM L2973, CG L3027 (hydrate L3039), OP L3061, SR L3095, CGM L3109, TRM L3144, SEM L3817 (start L3832) under the flag.
+- Config re-proved: TRM L78-81, STM L107, SEM L125-134, CG L74-76, OP L624, L1746-1750, CL L346-351, L1687-1691, L1697-1700, SYS L204-206, L486-490, L633-646, main L3021-3031, L3084, L3150-3153, SR L104-109, OP L2204-2208. config_auditor.py L217-237 warns on SEM + trailing_sl_enabled co-enable (single SL owner).
+- ZA method defs: place_order L494, place_gtt L702, modify_gtt L756, get_gtts L932, delete_gtt L947, get_holdings L967, cancel_order L1021, modify_order L1084, get_positions L1221, get_quote L1730, get_quote_raw L1808, get_trades L1828, get_open_orders L1864.

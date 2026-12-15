@@ -1102,7 +1102,26 @@ STATUS: IN PROGRESS
 
 ## 7. Could not establish
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+Both legacy machines are terminated and no runtime evidence is in scope (plan REV1 section 5.1); every item below is
+UNKNOWN / NOT ESTABLISHED and no statement here says that a path did or did not run in production.
+
+| # | What static evidence cannot decide | Why | Records |
+|---|---|---|---|
+| 1 | The production configuration of every A11 key and switch | only the committed file is evidence (FACT about the file) | D-U-01; section 2.6.1 |
+| 2 | Whether any DELIVERY entry, LTP-validation error, exit retry, emergency exit, hard kill or A12 adoption occurred | occurrence is a runtime fact | D-U-02; LC-10, LC-16 |
+| 3 | Whether two A11 paths (or an A11 path and A12's reconciler) ever interleaved on one trade inside the windows the code permits | thread timing and broker latency are runtime facts | D-U-03; LC-02, LC-09, LC-10 |
+| 4 | How the broker treated a repeated, crossing or late action (a cancel after a fill, a second TGT, a modify on a filled order) | the broker's and the SDK's answers are not in the repository | D-U-04, D-U-14; LC-02, LC-03 |
+| 5 | Whether a stop or a start-up left any item of section 2.6.3 (a broker order with no row, a working ENTRY leg, a queued retry, an EXITING trade) | no surviving runtime record | D-U-08; LC-03, LC-04, LC-05, LC-06 |
+| 6 | Whether the order bucket was empty while a protective placement waited between the shutdown event and the monitor's stop | the limiter's state is a runtime fact | LC-07 (depends on P7-S132 SQ2) |
+| 7 | How long the synchronous A11 work held the order monitor's poll thread | durations are runtime facts (R-16 A10 AL-10 stays UNKNOWN) | D-U-07; section 2.6.2 row 1 |
+| 8 | Whether anything outside the process watched the log files to which A11's final handlers write | the log consumers are outside the repository's runtime evidence (A14's and A15's, pointers) | D-U-09; LC-08 |
+| 9 | Whether a NaN, infinite, zero or unknown-symbol value ever reached an A11 call site | quote and fill values are runtime facts | D-U-10; LC-12, LC-13 |
+| 10 | Whether the production database carried the committed trigger and CHECK constraints | the deployed schema is not evidence | D-U-11; LC-19 |
+| 11 | Whether more than one ENTRY or accepted SL row existed for a trade | row multiplicity is a runtime fact; no constraint forbids it | D-U-17 |
+| 12 | The intended single rule for a symbol missing from the instrument cache | no intent source states it (R-14 A05 IN-09 stays UNKNOWN) | B-123; LC-12 |
+| 13 | Which disagreement between broker and local quantity or order state arose for any trade | a runtime fact | D-U-06; LC-15 |
 
 ## 8. Draft questions about intent for Rama (NOT asked)
 

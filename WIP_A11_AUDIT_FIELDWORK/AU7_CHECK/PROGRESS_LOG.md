@@ -13,3 +13,4 @@
 15-Dec-2026 18:24 IST AU7 checker section E done; items B-002 to B-169 (29) and added sides B-028, B-125
 15-Dec-2026 18:25 IST AU7 checker section F done; writer's sections 5 to 12 item by item; totals recomputed
 15-Dec-2026 18:27 IST AU7 checker B.2 addendum (STUDY section 13, table 2.6.4 rows 7 and 12) and F.12 item 5 note saved; section G in progress
+15-Dec-2026 18:28 IST AU7 checker section G done; open points 1 to 17

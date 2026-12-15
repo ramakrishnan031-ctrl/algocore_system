@@ -332,7 +332,7 @@ Live process at the committed values, never that it ran.
   INTERPRETATION for the outcome); occurrence UNKNOWN / NOT ESTABLISHED. KNOWN DEFECT considered, not given, as FP-02
   and P7-M01 give it for the live unrecorded SL: (a) holds (the resting-exit cancels are the mechanism); (b) holds (an
   SL with no row is never selected); (c) not established (an empty bucket in the window is not established); (d) fails
-  (both cancels are documented as best-effort, OP L3833, KS L1601).
+  (both cancels are documented as best-effort, OP L3832-3833, KS L1600-1602).
 - **Severity or impact:** latent (needs an entry fill in the window and an empty "order" bucket); not minor (a hard
   kill and a possibly live unrecorded SL).
 - **Owner:** A11 (OP's and LIM's classification of the abort on A11's rows); A01 (the shutdown order); A04 (the
@@ -341,6 +341,46 @@ Live process at the committed values, never that it ran.
 - **Cross-reference:** P7-S118 point 5 (A-005); FP-01, FP-02, RQ-06, RQ-29; LC-06; section 10; section 2.6.4.
 - **Depends on:** P7-S132 (OPEN FOR RAMA), SQ2: the A11-side facts stand; which topic examines the route is open.
 - **Rama:** the scope question is P7-S132 SQ2, already OPEN FOR RAMA; nothing further is drafted here.
+
+##### LC-08 — The final handlers of the A11 escaping-exception routes write log records only; no log line raises an operator alert in-process, while one A12 comment says CRITICAL log lines are relayed (ISSUE, with a MATCH part; KNOWN DEFECT not considered: (a) fails (no mechanism))
+- **Area and flow:** STUDY section 13 (H32), P7-S118 point 6; the final handlers of P7-S091 rows 1, 3, 5, 6, 7 and 9
+  across AU2, AU4, AU5 and AU6, and the logging set-up (core/logger.py, outside A11; A14 owns alerting).
+- **Issue category (and categories examined):** intended against actual (a conflict between sources that the code
+  resolves one way; primary); failure handling; consistency across components; weakness (operator awareness).
+- **Intended behaviour and source:** AU7-IS-018 (core/logger.py L32-33): "What This Module Does NOT Do: - Does not
+  send alerts (handled by alerts/telegram_notifier.py)". AU7-IS-019 (orders/order_reconciler.py L4088-4089, A12's
+  file): "Log CRITICAL with grep tag ``CO_SL_DRIFT_DETECTED`` (alert_watcher relays to Telegram)." AU7-IS-020
+  (alerts/critical.py L65, A14's file): "Write an atomic sentinel .flag file for a CRITICAL alert (CR2, CR3)." The
+  sources conflict: AU7-IS-019 implies that a CRITICAL log line reaches the operator; AU7-IS-018 and AU7-IS-020 place
+  alerting in the notifier and in sentinel files.
+- **Actual code path (970aabf):** root logger handlers: a queue handler feeding file handlers through a
+  QueueListener, plus stdout (core/logger.py L435-452; `root.addHandler(h)` L452). Final handlers on A11 routes (lead
+  P7-S091): EV's synchronous-dispatch collection and MON's publish path for the exit-fill handler (row 1; XF-18);
+  MON `_safe_transition`'s ERROR (row 3); the emergency exit's price step leaving the except block (row 5; RQ-18); LF's
+  per-callback CRITICAL for the exit retry (row 6; RQ-09); ORC's ERROR excepts around CGM (row 7; GT-25); EV's async
+  ERROR for SR (row 9; SH-16). The exceptions to the pattern: OP's first-placement route fires A13's hard kill (row 4)
+  and TRM's loop sends a throttled CRITICAL alert through its notifier (row 8; TRM L129-138, L164-181 per P7-S091).
+- **Actual behaviour and effective value:** FACT: on rows 1, 3, 5, 6, 7 and 9 the only trace is a log record, written
+  to files and stdout; no A11 handler on those rows calls a notifier or writes a sentinel. Whether anything outside
+  the process watched the log files is UNKNOWN / NOT ESTABLISHED (A11-U-09; ops' and A15's, pointer). MATCH part: the
+  code agrees with AU7-IS-018 (the logger sends no alert) and AU7-IS-020 (alerts are sentinel files and the notifier).
+- **Evidence and reasoning:** leads P7-S090, P7-S091 (as corrected), P7-S093 (CONFIRMED at P7 CHECK), STUDY section 14
+  (the alert_watcher lead for A14). Part records for each route: XF-18 and XF-32 (AU4), RQ-03, RQ-09, RQ-18, RQ-22
+  (AU2), GT-25 (AU5), SB-16 (AU3, STM's CRITICAL with no callback), SH-16 (AU6), FP-03 (AU1, the SL-only CRITICAL
+  log). Cross-part view added: the same absence holds on every route of four parts, and the one stated relay of log
+  lines (AU7-IS-019) is not what the relay code does (AU7-IS-020; A14's).
+- **Result and classification:** ISSUE (a conflict between intent sources that the code resolves one way, and a
+  weakness for the detection of an unprotected or unclosed position), with a MATCH part (agreement with AU7-IS-018 and
+  AU7-IS-020). KNOWN DEFECT not considered: (a) fails (no alerting mechanism exists on these routes).
+- **Severity or impact:** not minor: it affects operator alerts and the detection of an unprotected position (BRIEF
+  rule); no further severity word.
+- **Owner:** A11 (its handlers' choice of log-only); A14 (alerting and the relay, pointer); A12 (ORC's comment,
+  pointer); A04 and A05 (MON's and LF's handlers, call sites only).
+- **Cross-reference:** P7-S118 point 6 (A-006); XF-18, XF-32, RQ-03, RQ-09, RQ-18, RQ-22, GT-25, SB-16, SH-16, FP-03;
+  section 2.6.4; section 11 (the A12 comment, observation O-02); section 12 (A14 lead).
+- **Depends on:** none.
+- **Rama:** Rama's intent would be needed on whether A11's logged-only failures were meant to reach the operator
+  (question Q-05, section 8).
 
 ## 4. MATCH records
 
@@ -387,6 +427,9 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-015 | main.py L1628 (A01's file) | "FIX-060: Set shutdown event FIRST so rate limiter aborts immediately" | LC-06, LC-07 |
 | AU7-IS-016 | core/events.py L348 (docstring of `EventBus.shutdown`) | "Shut down all async executor threads. Call at process exit." | LC-06 |
 | AU7-IS-017 | orders/order_placer.py L2921 | "# All other errors: attempt emergency market exit, then hard_kill" | LC-07 |
+| AU7-IS-018 | core/logger.py L32-33 | "What This Module Does NOT Do: - Does not send alerts (handled by alerts/telegram_notifier.py)" | LC-08 |
+| AU7-IS-019 | orders/order_reconciler.py L4088-4089 (A12's file) | "Log CRITICAL with grep tag ``CO_SL_DRIFT_DETECTED`` (alert_watcher relays to Telegram)." | LC-08 |
+| AU7-IS-020 | alerts/critical.py L65 (A14's file) | "Write an atomic sentinel .flag file for a CRITICAL alert (CR2, CR3)." | LC-08 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

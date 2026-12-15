@@ -247,6 +247,62 @@ handler runs first. No row below carries a result; the records named do.
 | 9 | main thread (start-up and shutdown) | Start-up: CG hydration (main.py L3039), the synchronous `reconcile_once` with the adoption prepass (main.py L3880), ORC `start()` with CGM's start pass (main.py L3961; ORC L428-442), STM `start()` (main.py L3976), TRM `start()` (main.py L3977); shutdown: `_shutdown` (main.py L1599) (section 2.6.3) | as each callee takes them | LC-04, LC-06, LC-07 |
 | 10 | A12's EOD and MIS square-off threads; A13's flatten (pointers, lead P7-S072 row 10) | A12 and A13 actions on A11 rows and broker legs (section 2.6.5) | none of A11's | LC-01 (A13's conditional write), LC-02 |
 
+#### 2.6.3 Restart, recovery, start-up and shutdown order (STUDY section 12; H31; L1-002, L1-003)
+
+The orchestration is A01's (main.py; call sites only); the fill-map rehydration is A10's (FH-37, cited only). All steps
+run on the main thread of `_main_locked` (main.py L2193). Lines re-proved at 970aabf unless marked "lead".
+
+Start-up, the steps that touch A11, in order:
+
+| # | main.py line | Step | A11 effect | Guard at the call site | Records |
+|---|---|---|---|---|---|
+| 1 | L2964-2971 | `_tick_dispatcher` registered with the feed (ST built before it, lead P7-S080 row 1) | ST `on_tick` on every batch once the feed runs | none | SH-10 |
+| 2 | L2973-2994 | STM built; reconnect lambda | candle-close callback registered (STM L150-151); executor (STM L144-147) | none | SB-08 |
+| 3 | L3027-3039 | CG built; `hydrate_from_store()` (L3039) | the one-GTT-per-trade cache rebuilt from ACTIVE `gtt_state` rows (comment L3037-3038 "Never blocks startup") | the method's own try (lead P7-S080 row 4) | GT-32 |
+| 4 | L3046-3050, L3061 | OM, then OP built | bus subscriptions, OM's first (section 2.6.2) | none | LC-02 |
+| 5 | L3093-3101, L3109, L3144 | SR (in a try), CGM, TRM built | none until started (CGM through ORC) | SR only (lead P7-S080 row 6) | LC-18 |
+| 6 | L3807 | SEM block (flag false) | not built (SYS L634) | try (lead P7-S080 row 10) | LC-18 |
+| 7 | L3866 | `eod.post_wire_init()` (A12's) | A12's restart fire may square off before the monitor runs (lead P7-S080 row 11; pointer) | none | section 2.6.5 |
+| 8 | L3880 | `order_reconciler.reconcile_once()` (A12's), comment "DO NOT REORDER" (L3878) | CGM adoption prepass (ORC L691-707), recovery adopt with the TGT flag, A12's checks (pointer) | inside `reconcile_once` | LC-10, LC-11; GT-23 |
+| 9 | L3891 | `sweep_stale_orders()` (A12's) | non-terminal rows of terminal trades swept (lead P7-S037) | try, ERROR (L3890-3893) | XF-31 |
+| 10 | L3894-3899 | kill switch active: `store.close()` and `return 1` | no `_shutdown`: A12's threads started earlier (lead P7-S080 row 9) are not stopped by `_shutdown` (L1-002's subject) | n/a | B-002 |
+| 11 | L3922, L3947 | `candle_store.start()`, `live_feed.connect()` | "candle-store-timer" and "live-feed-consumer" threads (data/candle_store.py L113-116; LF L142-147) | none | B-002 |
+| 12 | L3952, L3955 | MON `rehydrate_from_store` (A04's); OP `rehydrate_fill_map` (A10's, FH-37) | the monitor watches every non-terminal row again (SS L1074-1075 select by status); OP puts back SL, TGT and EOD legs only (OP L819-820), with the stored protocol (OP L830) | none | LC-05, LC-16; FH-37 |
+| 13 | L3958 | `_install_signal_handlers()` (L1570-1579) | from here SIGINT and SIGTERM set `_shutdown_event` (L1573); the comment says "install signal handlers BEFORE starting threads" (L3956-3957) while steps 1 to 11 have started threads (L1-002) | none | LC-04; B-002 |
+| 14 | L3960, L3961 | MON `start()`; ORC `start()` | exit fills processed from here; ORC runs `_check_cnc_overnight_positions` (ORC L428), CGM `reconcile()` (ORC L435-439), a second `reconcile_once` (ORC L442), then its poll thread (ORC L446-451) | ORC L436-439 for CGM only | LC-04; GT-25 |
+| 15 | L3976 | `smart_tgt.start()` | callback re-registered (STM L170-171); `smart_tgt_state` read and rows recovered (lead P7-S080 row 20) | none (L1-003) | LC-04; SB-13 |
+| 16 | L3977 | `tgt_retry_manager.start()` | "tgt-retry-manager" thread (TRM L109-110) | none | LC-04 |
+| 17 | L4249, L4252 | `_shutdown_event.wait()`; `_shutdown(...)` | the shutdown order below | n/a | LC-06 |
+
+Shutdown (`_shutdown`, main.py L1599; every step in its own try that logs ERROR, lead P7-S085):
+
+| # | main.py line | Step | A11 effect | Records |
+|---|---|---|---|---|
+| 1 | L1629 | `_shutdown_event.set()` first ("FIX-060", L1628) | the rate limiter aborts waiting acquisitions from here (broker/rate_limiter.py L236-244) | LC-07; FP-02, RQ-29 |
+| 2 | L1643-1656 (lead) | A13's flatten drain | A13's exits on A11 trades may finish | LC-01 |
+| 3 | L1739 | SEM `stop()` (None at the committed values) | none | LC-06 |
+| 4 | L1753, L1758 | STM `stop()`, TRM `stop()` | no TGT retry from here; a TGT flag set later waits for the next process | LC-06 |
+| 5 | L1762 | ORC `stop()` | no CGM pass, no G5b and no adoption from here | LC-06 |
+| 6 | L1768, L1774 | MON `cancel_all_entry_orders()`, then `stop()` | until L1774 exit fills and first placements still run on "order-monitor" (OP's handlers are never unsubscribed) | LC-06, LC-07 |
+| 7 | L1788, L1792 | feed `disconnect()`; candle store `stop()` | until L1788 the exit retry still runs on ticks | LC-06 |
+| 8 | L1828 | `store.close()` | SR's queued tasks can still run after it (the bus's executors are never shut down) | LC-06; SH-26, SH-27 |
+
+What a restart keeps, loses and re-verifies, per A11 item:
+
+| Item at the stop | Durable form | What the next start does (start-up step) | Records |
+|---|---|---|---|
+| Open position with resting SL and TGT legs | trades OPEN; orders rows | rows back in the monitor and the fill map (step 12); A12's checks against the broker (step 8) | LC-15; XF-31 |
+| Protective or closing order accepted, row not yet written | none | no row and no fill-map entry: nothing on the A11 side finds it again; A12 sees it only through the broker's lists (pointer) | LC-03 |
+| ENTRY leg still working | orders row (ENTRY) | watched again by the monitor (step 12) but not put back in OP's fill map (OP L819-820): its fill finds no entry at OP's dispatcher | LC-05; FP-16; proposed FP-41 (AU1 check; unresolved) |
+| GTT of a DELIVERY trade | `gtt_state` ACTIVE | cache rebuilt (step 3); adoption prepass (step 8); CGM's start pass (step 14) | GT-32, GT-23 |
+| Queued exit retry | none (OP L650, memory) | lost; no TGT flag is set on this route | RQ-27 (depends on P7-S130) |
+| Emergency exit in flight | trades EXITING; orders `EOD` row | the row returns to the fill map if not terminal (step 12); otherwise A12's stuck-EXITING check after 30 minutes (ORC L1524; pointer) | LC-01, LC-09 |
+| TGT retry flag | trades `needs_tgt_retry` and count (SS L1639-1699, lead) | TRM resumes with the stored count (step 16) | LC-10 |
+| CGM pre-open queue; warn-once sets | none (CGM L94, L100, L104) | lost; found again on the next in-hours pass | GT-19, GT-32 |
+| STM registration | `smart_tgt_state` rows | recovered at step 15 (none written on the committed wiring) | SB-13; LC-04 |
+| A trade closed before the capital release ran | trades CLOSED | no A11 code repeats the release (capital rehydration at start is A09's; pointer) | LC-24 |
+| SR task queued but not run | none | lost | SH-26 |
+
 ## 3. ISSUE and UNKNOWN records
 
 STATUS: DONE (LC-01 to LC-16; ISSUE and UNKNOWN records; MATCH records follow in section 4)

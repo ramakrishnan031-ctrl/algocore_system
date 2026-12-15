@@ -167,6 +167,12 @@ pointer were looked up in the part draft and its check (AU7_CHECK/tools/partrec.
 | P7-S131 | Answered (STUDY 19.2) | CONFIRMED | STUDY L980: answered by the approved index; carried unchanged; no AU7 record rests on it. |
 | P7-S119 | P7-S119 to P7-S128 allocation notes | CONFIRMED (with a note) | STUDY L984-1002: carried unchanged with P4-S191, P4-S193, P5-S121 (F-17). "No AU7 record depends on them" holds in the sense that no LC result turns on a note; LC-10 and LC-11 meet the subjects of P7-S119 (A12's recovery adoption is a pointer) and P7-S120 (A12's recovery SL against a queued retry, consolidated in P7) and treat A12's code as pointers, consistent with both notes, which stand. |
 
+### B.2 Addenda (Section B rows revised after saving; one row at most per line)
+
+| Slice line | STUDY or item ID | Verdict | Note |
+|---|---|---|---|
+| STUDY section 13 | Escaping exceptions and final handlers (table 2.6.4) | CORRECTED (supersedes the main row's CONFIRMED) | (1) Row 7 says "a broker-gather deferral alerts WARNING inside CGM itself (CGM L441-445)" for the routes `adopt_orphan_gtts` and `reconcile`: true for `reconcile()` (CGM `_gather` L436-445; return at L122-125) but not for the adoption prepass, whose own broker read logs ERROR and returns `["adopt_deferred:broker_unavailable"]` with no alert (CGM L173-177); its result is also discarded at ORC L705. Facts established from the code; proposed GT-51 (AU5 check; unresolved) is on the same subject and is not relied on. (2) Row 12 cites `__main__` as main.py L4286-4293; the block starts at L4285 (`if __name__ == "__main__":`), as the STUDY cites it (Section F, O-03). No table row result is involved. |
+
 The E-ID and FH outcome check:
 - E-IDs: slice section E is empty; draft 2.4 says "None allocated (slice section E is empty)": CONFIRMED.
 - FH rows: the slice's only FH row is FH-37; draft 2.5 gives it "cited only (D-49, D-52 D1)" with the citing records
@@ -375,7 +381,7 @@ STATUS: DONE
 | Slice B | 29 + 2 added sides | 29 + 2; all CONFIRMED | CONFIRMED |
 | Slice C | 29 (25 + 4 reference only) | 29; checker verdicts CONFIRMED 24, CORRECTED 5 (C-18; C-b1 to C-b4 attribution) | CONFIRMED (counts) |
 | Slice D | 14 | 14; all CONFIRMED | CONFIRMED |
-| Slice E, F, G, H | 0, 1, 14, 3 | 0, 1, 14, 3; G: CONFIRMED 13, CORRECTED 1 (STUDY section 10) | CONFIRMED (counts) |
+| Slice E, F, G, H | 0, 1, 14, 3 | 0, 1, 14, 3; G: CONFIRMED 12, CORRECTED 2 (STUDY section 10; STUDY section 13 by B.2 addendum) | CONFIRMED (counts) |
 | All slice lines | 108 | 108 (A 18, B 29, C 29, D 14, F 1, G 14, H 3) | CONFIRMED |
 | Records depending on OPEN FOR RAMA items | 3 (LC-03, LC-07, LC-11) | 4 with LC-06 (P7-S130, queued-exit-retry clause; A.2 Addenda) | CORRECTED |
 | Intent sources | 54 | 54 cited; 13 added by the checker (AU7C-IS-001 to AU7C-IS-013) | CONFIRMED (count) |
@@ -425,7 +431,7 @@ Section G point 12). Nothing is answered, relabelled or given an owner.
 | 2 | CONFIRMED | AU2 check F.6 (RQ-06 removed); AU4 check L253, L512 (XF-09 removed). |
 | 3 | CORRECTED | Facts re-proved: SS L2430-2435 (`OPEN, PARTIAL`), OM L659-661 and SS L1818 (with EXITING), CGM L549-556 (refused branch: CLEANED, `gtt_exit_dup`, return), ORC L955, L1524. Change: "A13's flatten, KS L1521-1545" is not a route for a delivery trade: the flatten skips a trade whose ENTRY product is CNC before any EXITING write (capital/kill_switch.py L1748-1760). Treatment: BRIEF_AU7 section 1 asks for an LC record for a cross-part subject that no part record covers; the subject is cross-part (AU5's close against AU2's and AU4's EXITING and close predicates) and the draft says no part record names it, so a record is the expected form: proposed LC-25 (Section C). LC-24's MATCH is consistent with these facts (a refused close is not a double close; Section G point 9). |
 | 4 | CONFIRMED (with a note) | As O-02: the relay channel is e-mail (A14's). |
-| 5 | CONFIRMED | ORC L437 and L687 call `reconcile()` as statements (result discarded); ORC L705 discards `adopt_orphan_gtts()` as well; CGM L109 "for logging/tests"; CGM L122-125 returns "deferred:broker_unavailable" after `_gather` alerts WARNING "GTT reconcile deferred" through the notifier (CGM L441-443, L742-748). Recorded as facts, no result; GT-51 stays a proposal. |
+| 5 | CONFIRMED (with a note) | ORC L437 and L687 call `reconcile()` as statements (result discarded); ORC L705 discards `adopt_orphan_gtts()` as well; CGM L109 "for logging/tests"; CGM L122-125 returns "deferred:broker_unavailable" after `_gather` alerts WARNING "GTT reconcile deferred" through the notifier (CGM L441-443, L742-748). Note: the adoption prepass does not use `_gather`: its own broker read logs ERROR "cnc_gtt_adoption: get_gtts failed" and returns ["adopt_deferred:broker_unavailable"] with no alert (CGM L173-177), so "the deferral ... alerts WARNING inside CGM" holds for `reconcile()` only (see B.2 Addenda, STUDY section 13). Recorded as facts, no result; GT-51 stays a proposal. |
 | 6 | CONFIRMED | BEM constructed nowhere (LC-18). |
 | 7 | CONFIRMED | FH-37 cited only (2.5). |
 | 8 | CONFIRMED | EV-P7 L2071-2106 (P7-S133) carried by GT-25, LC-07, LC-13, LC-16 as written. |

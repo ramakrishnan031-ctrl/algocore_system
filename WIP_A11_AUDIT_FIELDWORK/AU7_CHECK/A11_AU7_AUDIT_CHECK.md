@@ -175,7 +175,73 @@ The E-ID and FH outcome check:
 - Slice lines with a disposition row: A 18, B 29, C 29, D 14, F 1, G 14, H 3 = 108 (every line once).
 
 ## Section C — Proposed new records and missed items
-STATUS: IN PROGRESS
+STATUS: DONE (1 proposed record; 6 missed items recorded as corrections)
+
+Completeness search (cross-part subjects only, as BRIEF_AU7 section 1 limits AU7): EXITING writers and readers
+(gg.sh `EXITING` over the nine A11 files, OP, OM, SS, capital/kill_switch.py, ORC); every trades-status compare-and-swap
+on a close path (OM L661, SS L2433, SS L1818, SS L1510-1532); the product scope of A13's EXITING writer
+(capital/kill_switch.py L1748-1760); the thread registrations of 2.6.2; the start-up and shutdown order of 2.6.3; the
+restart rehydration (FH-37 rows); configuration reads (2.6.1). One subject no record covers is proposed below; the
+other gaps are corrections to existing rows.
+
+##### proposed LC-25 — The GTT close's compare-and-swap excludes EXITING, so a GTT fire on an EXITING delivery trade is treated as a duplicate: the gtt_state row is cleaned and nothing closes, costs or releases the trade on the A11 side (ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.2 and 9.4 (states, idempotency), cross-part: AU5 (CGM `_finalize_gtt_exit`, the GTT close)
+  against AU2 and AU4 (OP's EXITING write and OM's close) and A12 (CHECK1, the stuck-EXITING check; pointers); draft
+  section 12 item 3 (open point) and LC-24 (MATCH).
+- **Issue category (and categories examined):** consistency across components (primary); intended against actual; flow
+  and state; failure handling.
+- **Intended behaviour and source:** AU7C-IS-001 (CGM L553-554, comment in the refused branch): "already finalised by
+  another observer (or already terminal) — just ensure the gtt_state row is cleaned so it stops being reconciled.";
+  AU7C-IS-002 (core/state_store.py L2424-2428, `mark_trade_closed_gtt` docstring): "Returns True iff THIS call
+  transitioned the row — a duplicate observer (postback + reconcile, 3.5e) gets False and MUST NOT double-release
+  capital." (both HISTORICAL). The same fix family's other closes accept EXITING: OM L661 and SS L1818 (AU7-IS-044
+  context, LC-19, LC-24).
+- **Actual code path (970aabf):** CGM `_finalize_gtt_exit` L544-556: `if not self._store.mark_trade_closed_gtt(...)`
+  (L552) -> `set_gtt_state_status(r["gtt_id"], "CLEANED", ...)` (L555) and `return f"gtt_exit_dup:{symbol}"` (L556),
+  before the trade read, the costs, the release and PositionClosed (L558 onward); SS `mark_trade_closed_gtt`
+  L2423-2437, predicate `AND status IN ('OPEN', 'PARTIAL')` (L2433). EXITING writers: OP `_mark_trade_exiting`
+  L3817-3829 (calls L3894, L3960; no predicate); SEM L349-363 (not built); A13's flatten L1521-1557, which skips a
+  trade whose ENTRY row's product is CNC (capital/kill_switch.py L1748-1760: "HARD_KILL flattens intraday only").
+- **Actual behaviour and effective value:** FACT: for a trade whose status is EXITING, the GTT close's update matches no
+  row, so CGM takes the duplicate branch: the `gtt_state` row becomes CLEANED and the call returns with no
+  `trades` close, no cost record, no release and no PositionClosed; the trade stays EXITING. INTERPRETATION: the row
+  is then outside the ACTIVE-row delivery exclusion that A12 applies (ORC L866), and the trade is ended only by A12
+  (CHECK1's CLOSED_MANUAL, SS L1818, or the stuck-EXITING check after 30 minutes, ORC L955, L1524; pointers), so a
+  system-owned GTT exit is recorded as a manual close. Reach: at the committed configuration no established route
+  marks a delivery trade EXITING while its GTT is ACTIVE: A13's flatten skips CNC (above), SEM is not built (SYS
+  L634), and OP's emergency exit would have to run for a trade that already holds an ACTIVE GTT (for example a failed
+  `modify_gtt` of a cached GTT, CG L123-137); whether that arises is NOT ESTABLISHED. Occurrence UNKNOWN / NOT
+  ESTABLISHED.
+- **Evidence and reasoning:** draft section 12 item 3 (facts re-proved here, with the A13 route removed: see Section F,
+  item 12.3); GT-22 (quotes the predicate only), GT-17 (closure axes on GTT closes), LC-01, LC-19, LC-24. The branch's
+  own comment (AU7C-IS-001) states that a refusal means another observer finalised the trade or the trade is terminal;
+  an EXITING trade is neither, so the code's outcome differs from its stated premise (BRIEF_AUDIT_COMMON section 5:
+  intended against actual).
+- **Result and classification:** ISSUE (consistency across components: the GTT close's live set differs from OM's
+  and CHECK1's; intended against actual on the refused branch). KNOWN DEFECT considered, not given: (a) holds (the
+  compare-and-swap gate and the duplicate branch); (b) holds (for an EXITING row the update matches nothing by SQL
+  semantics, every time); (c) not established (no source says CGM handles an EXITING trade, and no established
+  committed route produces the case); (d) not reached.
+- **Severity or impact:** no severity word: the reach is not established, so "latent" is not supported on the
+  evidence; where the case occurs it concerns the capital release, the costs and the closure record of a closed
+  position (not minor).
+- **Owner:** A11 (CGM's close; AU5's subject); A03 (the predicate as written, as consumed); A12 (CHECK1 and the
+  stuck-EXITING check, pointers); A13 (its flatten's CNC scope, call and consequence only).
+- **Cross-reference:** draft section 12 item 3; LC-24 (MATCH stands: a refused close is not a double close); LC-01;
+  GT-22, GT-17 (AU5); D-U-04 (A11-U-04) unchanged.
+- **Depends on:** none (P7-S130's facts are the memory-only queue, the adoption prepass and A12's overnight check;
+  P7-S132 SQ1 concerns exits that A12 places).
+- **Rama:** Rama's intent would be needed on whether a GTT fire on a trade already marked EXITING was meant to close it
+  as a GTT exit.
+
+Missed items recorded as corrections (no new record needed):
+1. LC-11 and A-011: the restart limit of the A12-placed-exit part (Section A, LC-11; Section B, A-011).
+2. Table 2.6.1 row 13: the config auditor's co-enablement finding is a BLOCK enforced at main.py L3436-3443, not a
+   warning (Section B, STUDY section 10).
+3. Table 2.6.1 row 4: CG L71-72 and L111-112 are stale delivery-flag texts not named (Section B, STUDY section 10).
+4. Table 2.6.1 row 24: TRM's module-constant market window and RQ-02 (Section B, STUDY section 10).
+5. Section 12 item 3: A13's flatten does not mark a CNC trade EXITING (Section F, item 12.3).
+6. LC-06's P7-S130 part-mark (A.2 Addenda).
 
 ## Section D — Intent-source re-search (level 2)
 STATUS: IN PROGRESS

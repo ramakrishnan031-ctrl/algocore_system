@@ -251,24 +251,152 @@ STATUS: DONE
 
 ## Section C — Proposed new records (full form) and missed items
 
-Running notes (to be written in full form): (1) proposed SH-57: the tracker's synchronous work on the feed's consumer
-thread (ST L262-265 into `_close_inning`: UPDATE under the RLock with SQLite busy timeout 30 s, core/state_store.py L112;
-cascade `fetch_all` L611-615; `_send_alert` trades read and `notifier.send`, L705-708, L737-742) delays the consumer;
-data/live_feed.py L36 `TICK_QUEUE_CAPACITY = 10_000`, L303-312: when the queue is full the feed calls
-`soft_kill("LIVEFEED_QUEUE_FULL")` (A13); no draft record names this consequence (SH-04 names only waits).
-(2) proposed SH-58: the recorder's per-fill `get_quote_raw` (SR L159) takes a token from the shared "quote" bucket
-(broker/zerodha_adapter.py L1818; config/broker_limits.yaml L13-15 `burst: 3`, `rate_per_sec: 3`), which exit-path
-reads also use (orders/eod_squareoff.py L1138, L1534; orders/structure_exit_manager.py L638;
-orders/order_protocol_limit.py L256; orders/order_placer.py L4051, L4078; orders/cnc_gtt_monitor.py L705;
-broker/order_monitor.py L327); `acquire` blocks until a token or `max_wait_sec`, then raises (broker/rate_limiter.py
-L177-216); neither the draft nor STUDY P6-S026 names the competition (SH-17 covers the 429 route only).
-(3) proposed SH-59: the recorder subscribes only `OrderFilled` and `PositionClosed` (SR L113-114); a partially
-filled order that the broker then cancels, fails or expires is published as `OrderPartiallyTerminated` (broker/
-order_monitor.py L1037-1050; core/events.py L110-125, "FIX-028 ... Naked position protection"), so no
-`order_execution_log` or context row is written for its filled quantity, against "one row per filled broker
-order/leg" (core/schema.sql L1049); neither the draft nor the STUDY names the event.
+Correction of the checker's own running note (made before the resumed run, never part of a verdict): the first run's note
+for proposed SH-57 said that a full tick queue makes the feed call `soft_kill("LIVEFEED_QUEUE_FULL")`. At 970aabf main.py
+L2927-2938 builds `LiveFeedManager` with no `kill_switch` argument (default None, data/live_feed.py L44, L76; no other
+assignment in non-test code, checker's git grep), so on a full queue the feed logs CRITICAL twice and drops the tick
+(data/live_feed.py L302-322). The queue consequence is A05's and needs about 10,000 queued ticks during one delay, which the
+committed subscriptions (only OP's exit-retry tokens, orders/order_placer.py L3404; P2-S089) make remote; it is not proposed.
+Re-proof found a nearer consequence of the same synchronous work, proposed below as SH-57.
 
-STATUS: IN PROGRESS
+##### proposed SH-57 — The tracker's synchronous close runs on the live feed's single consumer thread, which also runs OP's exit-retry tick callback, so a slow close delays the retry of a failed exit for every symbol (ISSUE, latent)
+- Area and flow: STUDY 8.3 and 8.9 (H30); `on_tick` into `_close_inning` on the feed's consumer thread; the order placer's
+  exit-retry tick callback on the same thread.
+- Issue category (and categories examined): weakness (a simulation's blocking work coupled to a protection-retry path through
+  one shared thread); consistency across components. Examined also: concurrency (no lock cycle: the feed takes its own lock
+  only to copy the callback list, data/live_feed.py L594-596), failure handling (exceptions stay per callback: L602-618, so
+  only the delay crosses over). Not applicable: calculation.
+- Intended behaviour and source: spec SH14 L256-258 "tick callback fires on live_feed consumer thread" and SH5 L119-126 (the
+  close inside `on_tick`): the design places the close on that thread (HISTORICAL); the feed's docstring data/live_feed.py
+  L30-32 "registered callbacks via a bounded queue and single consumer thread (audit 3.3: no thread-per-callback)" and its
+  FIX-029 text L306-308 "consumer thread may be dead or subscribers blocked" (a blocked subscriber treated as a failure
+  condition) (AU6C-IS-006); OP's retry docstring orders/order_placer.py L3433-3436 "FIX-061: Callback for LiveFeed ticks to
+  retry exit placement. Called when any tick arrives." (AU6C-IS-007). No source states how long a subscriber may hold the
+  thread or that the tracker must not delay other subscribers: intent on that point not established; the ISSUE rests on the
+  weakness the code demonstrates (BRIEF_AUDIT_COMMON section 5).
+- Actual code path: main.py L2964-2971 (`_tick_dispatcher`: candle store, then `shadow_tracker.on_tick`, registered first);
+  orders/order_placer.py L3404-3409 (`subscribe` and `register_callback(self._on_ltp_tick_for_retry)` on the same
+  `LiveFeedManager`, at the first exit retry), L3431-3475 (the retry runs on a tick for a pending symbol); data/live_feed.py
+  L594-618 (one consumer thread calls each callback in turn for each batch); orders/shadow_tracker.py L262-265 (`on_tick`
+  calls `_close_inning` on a hit), L560-580 (UPDATE under the RLock through core/state_store.py L2853, `BEGIN IMMEDIATE`
+  L531, `busy_timeout = 30000` L112), L604-638 (cascade: `is_market_open` L608, `fetch_all` L611-615, the inning-2 INSERT in
+  `_start_simulated_inning` L517), L599-601 (the comment "# Alert outside lock (can be slow)" and the call) and L689-742 (`_send_alert`: the trades read L705-708 and the synchronous
+  `notifier.send` L737-742; what `send` does is A14's).
+- Actual behaviour and effective value: FACT: while the tracker's close runs on the consumer thread, no later callback of the
+  same batch and no later batch runs, OP's exit-retry callback included; each queued batch waits for it. INTERPRETATION:
+  the delay is bounded by the waits in the close (up to the 30 s busy timeout for the UPDATE and again for the inning-2
+  INSERT, the cascade's read, and the notifier's send time); during it a pending retry of a failed exit leg, for any symbol,
+  is not attempted. Committed `shadow_tracker.enabled: false` (SYS L504, FACT about the file): `on_tick` returns at ST
+  L228-229, so the case does not arise at the committed value; production value UNKNOWN / NOT ESTABLISHED. The case also
+  needs ticks for an inning's symbol, which only an exit-retry subscription provides on the committed wiring (SH-06).
+- Evidence and reasoning: lead: none in the STUDY (P6-S119 names the delay of the event publishers, not of the feed's other
+  callbacks; P2-S089 to P2-S094 describe the retry callback, not what shares its thread); the code lines above. SH-04 names
+  waits on the tracker's lock and the candle store's ticks of the same batch (main.py L2964-2969), not the separate OP
+  callback; SH-10 names the exception route, which does not cross callbacks (data/live_feed.py L602-618).
+- Result and classification: ISSUE (weakness demonstrated by the code: a protection-retry path waits on a simulation's
+  blocking I/O). FACT (lines, ordering); INTERPRETATION (bounds of the delay). KNOWN DEFECT not considered: (a) fails (no
+  mechanism in the code isolates subscribers from one another's duration; the per-callback try covers exceptions only).
+- Severity or impact: latent (`shadow_tracker.enabled: true` and an inning hit while an exit retry is pending). Not minor:
+  it can delay the retry of an exit for an unprotected position (BRIEF_AUDIT_COMMON section 5).
+- Owner: A11 (the tracker's tick path; the exit-retry path, AU2's records); A05 (the feed's single consumer thread, pointer
+  only); A01 (the dispatcher in main.py, pointer only); A03 (the transaction and busy timeout, pointer only); A14
+  (`notifier.send`, pointer only).
+- Cross-reference: SH-04, SH-06, SH-10; P6-S119, P6-S120; P2-S089 to P2-S094 (AU2's exit-retry records); A05 LF-12 and
+  A01's dispatcher (pointers, unchanged).
+- Depends on: none.
+- Rama: not needed for the classification; whether a simulation may share the tick thread with protection retries is a
+  design question for Phase 2, not asked here.
+
+##### proposed SH-58 — The recorder's post-fill quote read draws on the "quote" bucket that exit-path price reads share, with no priority, so the "NEVER blocks or affects trade execution" claim does not cover token competition (ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED)
+- Area and flow: STUDY 8.2 and 8.9; `_record_context` after every Live `OrderFilled`; the shared client-side rate limiter.
+- Issue category (and categories examined): intended against actual (the isolation claim); weakness (shared resource with no
+  priority). Examined also: concurrency (the recorder waits on its own executor thread), failure handling (a limiter timeout
+  in the recorder is caught at SR L173-174). Not applicable: calculation.
+- Intended behaviour and source: SR L11-15 "SAFETY: this NEVER blocks or affects trade execution. It subscribes ASYNC
+  (dedicated background thread ...) ... A recording failure can only lose a log row, never a trade." (the draft's source for
+  SH-17); core/schema.sql L1045-1046 "Recording is best-effort + decoupled (async event subscribers) so it can NEVER block or
+  fail trade execution."; docs/slippage_intelligence.md L5-7 "it **can never block or fail trade execution**"; and
+  config/broker_limits.yaml L14 "H-24 / F.1: bumped from 1 to relax quote serialization under burst" (AU6C-IS-005: the
+  legacy team's own record that quote reads serialize under burst). HISTORICAL.
+- Actual code path: orders/slippage_recorder.py L113 (async `OrderFilled` subscription), L150, L157-159 (`get_quote_raw`
+  inside the try); broker/zerodha_adapter.py L1818 (`self._rl.acquire(_CATEGORY_MAP["get_quote"])`, category "quote",
+  L262); config/broker_limits.yaml L13-15 (`quote: burst: 3, rate_per_sec: 3`); broker/rate_limiter.py L177-225 (`acquire`
+  blocks until a token is free or `max_wait_sec`, default 30.0 at L152, then raises; no priority or queue, A04 RL-13). The
+  same bucket serves exit-path price reads: orders/eod_squareoff.py L1138 and L1534 (`_place_marketable_limit_exit`),
+  orders/structure_exit_manager.py L638 (`_ltp`), orders/cnc_gtt_monitor.py L705 (`_resolve_exit_price`),
+  capital/kill_switch.py L1355 (the forced-exit LTP), orders/order_placer.py L4051 (`_fetch_ltp`) and L4078
+  (`_check_liquidity`), orders/order_protocol_limit.py L256 (`_circuit_limits`), broker/order_monitor.py L327 (the MARKET
+  leg's expected price), all through `get_quote` (L1730, token at L1757) or `get_quote_raw` (L1818).
+- Actual behaviour and effective value: FACT: every Live fill costs the "quote" bucket one token on the recorder's executor
+  thread, in the same bucket and with the same standing as the exit-path reads above; the recorder is built and subscribed
+  whatever `shadow_tracker.enabled` says (main.py L3093-3101). INTERPRETATION: when fills arrive in a burst (for example
+  an end-of-day square-off, where each exit fill triggers a recorder read while the EOD module prices the next exit through
+  the same bucket), the recorder's reads use tokens that an exit-path read would otherwise take at once, so that read waits
+  for refill (about one third of a second per token at the committed rate). Whether such waits occurred, and how long, is
+  UNKNOWN / NOT ESTABLISHED (runtime counts; A04 RL-12 keeps the bucket-demand side UNKNOWN).
+- Evidence and reasoning: lead: P6-S025, P6-S026 (the read and its bucket; neither names the competition); A04 RL-12 (the
+  shared "quote" demand, "shared with the entry pipeline, the gate, the probe and the slippage recorder"; A04's record,
+  unchanged) and RL-13 (no order of service among waiters; unchanged). The claim rests on two mechanisms, the async thread and
+  the try/except (SR L11-14); neither touches the shared token budget, so the claim's guarantee does not hold for this route.
+- Result and classification: ISSUE (a difference between the stated guarantee and what the mechanism covers), with the
+  runtime effect UNKNOWN / NOT ESTABLISHED. FACT (lines, bucket, values in the file); INTERPRETATION (the burst
+  arithmetic). KNOWN DEFECT considered: (a) holds (the async subscription and try/except are the code's mechanism for "never
+  affects"); (b) fails: a delay needs an exhausted bucket at the moment of an exit read, which is not certain; (c) and (d) not
+  reached. Not a KNOWN DEFECT.
+- Severity or impact: not latent (committed wiring and committed bucket values); size not established. Not minor: the route
+  can delay exit pricing and placement (BRIEF_AUDIT_COMMON section 5).
+- Owner: A11 (the recorder's read and its claim); A04 (the limiter, the bucket budget and the categories, parts RL and RD,
+  pointer only); A12 (the EOD exit pricing), A13 (the kill switch's forced-exit read), A10 (OP's and LIM's reads): pointers
+  only.
+- Cross-reference: SH-17 (the 429 route of the same read), SH-41, SH-51; A04 RL-12, RL-13, RD-01, RD-34 (unchanged); P6 AP-18.
+- Depends on: none.
+- Rama: not needed for the classification.
+
+##### proposed SH-59 — A partially filled order that ends CANCELLED, FAILED or EXPIRED is published as `OrderPartiallyTerminated`, which the recorder does not subscribe, so its fill gets no execution or context row (ISSUE, latent)
+- Area and flow: STUDY 8.2 and 8.4 (G26); the recorder's subscriptions; the monitor's terminal-with-partial-fill route.
+- Issue category (and categories examined): intended against actual (the table's stated grain); flow and state (an event the
+  recorder never receives). Examined also: consistency across components (the order placer handles the event). Not
+  applicable: calculation, concurrency.
+- Intended behaviour and source: core/schema.sql L1049 "TABLE 31: order_execution_log — one row per filled broker order/leg.";
+  docs/slippage_intelligence.md L11-14 (grain "one row per filled order/leg", "Written on" "`OrderFilled` event (async)"; the
+  context row also on `OrderFilled`); SR L5 "order_execution_log -- one row per filled order/leg (on OrderFilled)". The
+  sources state both the grain and the trigger; for a partial fill that never reaches COMPLETE they conflict, because the
+  trigger never fires (core/events.py L113-116: "Emitted when an entry order fills partially (qty_filled > 0) then gets
+  terminated before COMPLETE"; OP's docstring orders/order_placer.py L1792-1795: "... the order never reached COMPLETE so
+  OrderFilled did not fire"). HISTORICAL.
+- Actual code path: orders/slippage_recorder.py L113-114 (subscriptions: `OrderFilled`, `PositionClosed` only);
+  broker/order_monitor.py L1022-1050 (`_handle_terminal`: when `entry.filled_qty > 0` it publishes `OrderPartiallyTerminated`
+  with the filled quantity and average price, reason "CANCELLED", "FAILED" or "EXPIRED"), L928-931 and L966-969 (callers);
+  core/events.py L110-127 (the event, "FIX-028 ... Naked position protection: OrderPlacer subscribes and places exits for the
+  filled quantity"); orders/order_placer.py L697 (the only subscriber, checker's git grep of non-test code) and L1788-1800
+  (records the partial entry and places exit legs); `OrderFilled` is constructed only at broker/order_monitor.py L1000 and,
+  paper-only, broker/zerodha_adapter.py L2394.
+- Actual behaviour and effective value: FACT: for such an order no `order_execution_log` row and no `market_execution_context`
+  row is written for the filled quantity; the trade continues (OP records it as OPEN and protects it), and its later exit
+  fills and its `PositionClosed` are recorded as usual, so the trade's roll-up exists while its entry has no execution row.
+  INTERPRETATION: entry slippage from partial-then-terminated orders is absent from the execution log that the tolerance
+  calibration reads (docs/slippage_intelligence.md L57-68). Whether such orders occurred in production is UNKNOWN / NOT
+  ESTABLISHED.
+- Evidence and reasoning: lead: none (the STUDY's P6 statements name `OrderFilled` and `PositionClosed` only; A04 MO-48 maps
+  the subscribers, MATCH at A04's side, unchanged). The code lines above.
+- Result and classification: ISSUE (a conflict between the stated grain and the stated trigger, which the code resolves toward
+  the trigger, leaving the grain unmet for this case). FACT; INTERPRETATION (effect on calibration). KNOWN DEFECT not
+  considered: (a) fails (no mechanism in the recorder for the partial case).
+- Severity or impact: latent (needs a broker answer of a partial fill followed by CANCELLED, FAILED or EXPIRED, not
+  established at runtime). Not minor: the audit trail of fills is incomplete for that case (BRIEF_AUDIT_COMMON section 5).
+- Owner: A11 (the recorder's subscriptions); A04 (the publisher and its contract, broker/order_monitor.py, pointer only); A10
+  (OP's handler of the event, pointer only).
+- Cross-reference: SH-21, SH-24, SH-52; A04 MO-48 (unchanged); FIX-028 (HISTORICAL).
+- Depends on: none.
+- Rama: not needed for the classification.
+
+Other items examined and not proposed: (1) the full-tick-queue consequence above (A05's; remote at the committed
+subscriptions). (2) The leg mismatch between the two rows of an unresolved fill (SR L133 against L150, L177): recorded as a
+completeness note on SH-19 (section A), not a separate record. (3) The MARKET leg's `intended_price` as a monitor substitute
+(broker/order_monitor.py L316-338, L469): a completeness note on SH-21 (section A). (4) The in-process duplicate guard
+(broker/order_monitor.py L992-994): a note on SH-24 (section A).
+
+STATUS: DONE
 
 ## Section D — Intent-source re-search (one row per Document 04 section 5.1 family); added sources; corrections to cited sources
 

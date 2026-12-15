@@ -404,7 +404,7 @@ reclassified, answered or closed. No original record was changed by the draft: C
 | R-10 A04 RD-05 (added side; disposition in AU4) | exact (A04 AUDIT L2670; AFR L796) | `or []` at CGM L438-440 on top of ZA's conversions (ZA L945, L993); through the ladder an empty holdings or GTT list can delete a live GTT and finalise an open trade, or recreate a second GTT (CGM L519-533) (GT-09, corrected in Section A). Marked "disposition in AU4": right. Record GT-09 | CONFIRMED |
 
 ## Section F — Writer's sections 5 to 12, item by item; recomputed totals
-STATUS: IN PROGRESS, continues at F.6 (draft section 10)
+STATUS: DONE (draft sections 5 to 12 item by item, F.1 to F.8; totals recomputed in F.2; 15-Dec-2026 13:25 IST)
 
 ### F.1 Draft section 5 (handoffs; 18 rows)
 | Row (topic or part) | Verdict | Note (file:line at 970aabf) |
@@ -514,6 +514,55 @@ spaces before the `#` of CL L346; AU5-IS-066 stops mid-quotation as the source r
 | "Also cited without a local ID" (CG L30-32, L92-94, L167-170; CGM L49, L116-118, L259-260, L305-307, L568-571, L589-590; main.py L3120; SS L1776-1777, L2380-2381, L2415; OP L444-449; script L579-582) | CONFIRMED | Re-read; each is the comment or docstring the records describe. |
 Count F.5: 67 sources: CONFIRMED 65, CORRECTED 2 (AU5-IS-016, AU5-IS-058). Missed sources: Section D.2 (AU5C-IS-001
 to AU5C-IS-014).
+
+### F.6 Draft section 10 (records depending on P7-S129, P7-S130 or P7-S132; 10 rows)
+| Row | Verdict | Note |
+|---|---|---|
+| P7-S129: GT-03 | CONFIRMED | The whole record audits P7-S129's facts (OP L2951, L3652; no test in OP L3128-3326). |
+| P7-S130: GT-02 | CONFIRMED | Exit-retry half only; the fill-path half (OP L2909-2945) stands without it. |
+| P7-S130: GT-04 | CONFIRMED | The insert-failure case met by the prepass (CGM L182-252) or the sweep (CGM L339-346); the leg-update route and the verdict write (OP L2546-2552) stand without it. |
+| P7-S130: GT-06 | CONFIRMED | Part (4) only. |
+| P7-S130: GT-08 | CONFIRMED | The exit-retry reach only; the A12 recovery reach added in Section A (ORC L4453-4463, L975-981) and the finding itself (FEE L146-150 against FEE L213-236) stand without it. The record's own Depends-on field reads as though the exit-retry reach were the only one: it should be narrowed in the same words. |
+| P7-S130: GT-23 | CONFIRMED | Audit-of-facts mark (the adoption prepass, BRIEF_AU5 section 4); the result does not turn on the open question. |
+| P7-S130: GT-32 | CONFIRMED | The exit-retry half; the hydration half (CG L166-187) stands without it. |
+| P7-S130: GT-43 (MATCH) | CONFIRMED | The sweep's unknown-GTT branch (CGM L339-346), named in STUDY 19.1's P7-S130 facts. |
+| P7-S130: GT-47 (MATCH) | CONFIRMED | The adoption prepass (CGM L159-253), named in the same facts. |
+| P7-S132: none | CONFIRMED | No AU5 record depends on P7-S132 (Section G point 2). |
+Totals 9 (P7-S129 1, P7-S130 8, P7-S132 0): CONFIRMED. Proposed GT-51 would add one P7-S130 audit-of-facts mark (the
+adoption prepass), giving 10 if accepted. Nothing answers, relabels, narrows or assigns an owner to the open items.
+
+### F.7 Draft section 11 (records observations; 7 items)
+| Item | Verdict | Note |
+|---|---|---|
+| 1 EV-P5 header "FEE L150-175" | CONFIRMED | Comment FEE L146-150, test L151, `ExitLegsResult` closes L177. The A10 AUDIT repeats the same range (Section I item 2). |
+| 2 STUDY L448 `orders/cnc_gtt_placer.py` | CONFIRMED | The file is orders/cnc_gtt.py (CG L2); the telemetry handle "cnc_gtt_placer" is at CG L73. |
+| 3 CGM L472 ":489" | CONFIRMED | `held == 0` tests at CGM L505 and L519. |
+| 4 P5 CHECK A's correction of AP-01 and AP-30 | CONFIRMED | CG L9-12 is the scope text (Section A GT-33). |
+| 5 P7-S129's KNOWN DEFECT statement | CONFIRMED | Agrees with GT-03 ((a) and (c) fail). |
+| 6 legacy texts with older line references | CONFIRMED | config/expected_managers.yaml L321 and docs/audit/effect_verification_contract_01aug2026.md L177 cite "orders/cnc_gtt.py:94" (`place_for_fill` starts at CG L98); AU5-IS-058, AU5-IS-066 as stated. Further such texts found by this checker: Section I item 3. |
+| 7 no further EV-P5 statement wrong | CONFIRMED | No further statement relied on is wrong at the baseline (Section G point 13). |
+
+### F.8 Draft section 12 (scope notes and open points; 14 items)
+| Item | Verdict | Note |
+|---|---|---|
+| 1 writer's recorded deviation | NOT CHECKED (outside access) | The writer's logs (AU5/START_LOG.md, AU5/PROGRESS_LOG.md) are outside this checker's access. The "three-record limit" the item names is not in BRIEF_AUDIT_COMMON section 8, which asks for a save after every record block; it must come from the writer's prompt, which the checker does not receive. Taken as the writer's statement. |
+| 2 why records depend on the open items | CONFIRMED | With the parts narrowed as F.6 and Section G point 2 state. |
+| 3 A12 scope: G5b and CHECK9 for a DELIVERY trade without an ACTIVE row | CONFIRMED | ORC L860-870 (exclusion from ACTIVE rows), L863 ("spurious SL"), L975-981 (working set). Add the in-flight recovery reach (ORC L4453-4463; orders/tgt_retry_manager.py L313) to this pointer (Section H scope note H-2). |
+| 4 "Mirrors the reconciler's CHECK1 resolution" not compared | CONFIRMED | CGM L694; A12's side. |
+| 5 ops dashboard reader | CONFIRMED | ops_dashboard/backend/readers/db_reader.py L966-979 selects the column at L972 for display only (Section G point 5). |
+| 6 the exit-retry TTL premise | CONFIRMED | OP L444-449; the drop logs a WARNING and returns (OP L3510-3520), no hard kill on that branch. AU5C-IS-004 (docs/audit/wave7_triage_21jul2026.md L59) states the legacy premise ("explicit reconciler/G5b ownership"), which for a DELIVERY trade holds only without an ACTIVE gtt_state row (ORC L975-981); A10's and A12's to examine. |
+| 7 closure contract applicability | CONFIRMED | Section G point 6. |
+| 8 DUPLICATE_SYMBOL not verified | CONFIRMED | CGM L286-287. A legacy file records the ruling behind it as Rama's (AU5C-IS-010; HISTORICAL; not a project decision). |
+| 9 P7-S132 SQ2 and the GTT leg | CONFIRMED | main.py L1629 (`_shutdown_event.set()`), L1773-1776 (order monitor stop) are P7-S132's lines; the limiter abort at ZA L739 raises BrokerRateLimitError, a BrokerError (core/exceptions.py L243), which OP's classifier routes as non-LTP (no code 16418, no keyword; broker/rate_limiter.py L191-198, L215-217), so GT-02's fill-path route follows; GT-02 does not depend on P7-S132 (Section C item C-M4). |
+| 10 `round_trip_costs_or_zero` not re-audited | CONFIRMED | broker/cost_calculator.py L303-353 (A04's). |
+| 11 P5-S121 carried unchanged | CONFIRMED | No new evidence or clear contradiction; the A12 recovery reach (GT-08) is an INTERPRETATION about A12's code kept as a pointer, not new evidence that reopens P5-S121 (Section B.5). |
+| 12 OP default protocol relied on | CONFIRMED | OP L572, L617, L961; main.py L3061-3087. |
+| 13 no legacy test run | CONFIRMED | This checker ran none either. |
+| 14 tool and clone checks | CONFIRMED | Draft 1.1 (b) holds the end checks (draft L30 onward); the tool pins and resume time are the writer's statements (logs outside access). |
+
+Count Section F: F.1 18 rows (CONFIRMED 16, CORRECTED 2); F.2 totals CORRECTED (KNOWN DEFECT counts); F.3 11 items
+CONFIRMED (2 checker additions); F.4 9 items CONFIRMED; F.5 67 sources (CONFIRMED 65, CORRECTED 2); F.6 10 rows
+CONFIRMED; F.7 7 items CONFIRMED; F.8 14 items (CONFIRMED 13, NOT CHECKED 1: item 1, outside access).
 
 ## Section G — Open points of the checker brief
 STATUS: DONE (13 points; verdicts below)

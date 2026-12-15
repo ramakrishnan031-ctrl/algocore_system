@@ -505,7 +505,110 @@ STATUS: DONE
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
 
-STATUS: IN PROGRESS
+### F.1 Draft section 5 (handoffs; 13 rows)
+
+| Row | Verdict | Note |
+|---|---|---|
+| A01 | CONFIRMED | main.py L2946-2958, L2964-2969, L3093-3101; core/events.py L317-319, L347-351 as cited. Proposed SH-57 adds the dispatcher's place on the feed's consumer thread (pointer). |
+| A02 | CORRECTED | Add config/expected_managers.yaml (the effect-telemetry registry entry, SH-12), which A11_SOURCE_FILE_INVENTORY L116 gives to A02. |
+| A03 | CONFIRMED | As cited; SH-28's A11 side changes to MATCH (section A), the pointer to Q-22 stays. |
+| A04 | CONFIRMED (with additions for proposed records) | As cited. Proposed SH-58 cites A04 RL-12 and RL-13 (shared "quote" bucket, no order of service) and proposed SH-59 cites A04 MO-48 (the monitor's events and subscribers), all unchanged. |
+| A05 | CONFIRMED (with an addition) | As cited; proposed SH-57 adds the feed's single consumer thread (data/live_feed.py L594-618; pointer). |
+| A06, A07, A18 | CONFIRMED | signals/signal_processor.py L928, L2048, L2405. |
+| A09 | CORRECTED | As cited, plus capital/fund_manager.py's lock on the daily-loss path (L1261, L1361), which SH-04 cites; the file is A09's (inventory L112), not A13's. |
+| A10 | CONFIRMED | orders/order_placer.py L2846-2848, L2870-2879, L3164-3173, L3404 (section A, SH-22). |
+| A12 | CONFIRMED | As cited. Proposed SH-58 adds the EOD module's exit pricing reads (orders/eod_squareoff.py L1138, L1534; pointer). |
+| A13 | CORRECTED (row missing) | Add: the daily-loss kill sequence that reaches the EOD path while FundManager's lock is held (main.py L774-817, L797; SH-04, pointer) and the kill switch's forced-exit quote read (capital/kill_switch.py L1355; proposed SH-58, pointer). |
+| A14 | CONFIRMED | ST L737-742. |
+| A15 | CORRECTED | "the effect-telemetry registry entry (SH-12)" should read "the census that reads the registry (core/effect_telemetry.py L279-300; SH-12, pointer)"; the registry file is A02's. The readers of the four tables (SH-54, SH-25, SH-28) stand. |
+| AU2, AU3, AU4, AU5 | CONFIRMED (with an addition) | As cited; proposed SH-57 adds, for AU2, the delay of the exit-retry tick callback (orders/order_placer.py L3404-3409, L3431-3475). |
+| AU7 | CONFIRMED | As cited; proposed SH-57 is a further thread interaction for AU7's consolidation. |
+
+### F.2 Draft section 6 (totals) and the recomputed totals
+
+Every count in the draft's table was recomputed from its sections 2 to 4 and is arithmetically right for the draft as written
+(ISSUE 28 = SH-01 to SH-28; MATCH 27 = SH-30 to SH-56; latent 16 at heading level; "minor" 5; slice counts 30, 18 + 2, 0, 1 + 13,
+31, 0, 13 + 146, 0; intent sources AU6-IS-001 to AU6-IS-047 with AU6-IS-040 unused). The row "MATCH ... of which 1 carries a
+recorded difference of reading (SH-31)" is CORRECTED: that form does not exist in BRIEF_AUDIT_COMMON section 5 (section A, SH-31).
+
+Recomputed with the checker's verdicts (draft records only): records 56; ISSUE 27 (SH-01 to SH-27), of which 5 "with MATCH
+part(s)" (SH-09, SH-16, SH-20, SH-23, SH-25); UNKNOWN / NOT ESTABLISHED 1 (SH-29); MATCH 28 (SH-28 and SH-30 to SH-56), of which
+2 "MATCH with a recorded conflict" (SH-46, SH-47; AU6C-IS-009) and SH-31 a plain MATCH. KNOWN DEFECT: given 0; contested 0;
+considered and not given 9 (SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-26); not considered, (a) fails, 18 (the other
+ISSUE records). Severity: "latent" 16 at heading level (unchanged: SH-01 to SH-11, SH-13, SH-14, SH-15, SH-17, SH-21); "minor" 3
+(SH-02, SH-12, SH-20; SH-13's withdrawn, SH-28's falls with its ISSUE); no severity word stated: SH-26, SH-27; not latent: SH-16,
+SH-18, SH-19, SH-22 (target part), SH-24 (id part), SH-25. If Claude adopts the three proposed records: records 59; ISSUE 30;
+UNKNOWN 1; MATCH 28; KNOWN DEFECT considered and not given 10 (with SH-58); not considered 20 (with SH-57, SH-59); "latent" 18
+(with SH-57, SH-59); not latent adds SH-58. Slice counts unchanged. Intent sources: AU6-IS-001 to AU6-IS-047 (AU6-IS-040 unused)
+plus AU6C-IS-001 to AU6C-IS-015.
+
+### F.3 Draft section 7 (could not establish; 6 items)
+
+| Item | Verdict | Note |
+|---|---|---|
+| Runtime items of P6-S137 (a) to (m) and A11-U-15 | CONFIRMED | Further HISTORICAL accounts exist (AU6C-IS-010 to AU6C-IS-013); none is admissible as runtime evidence. |
+| `ThreadPoolExecutor.submit` raising | CONFIRMED | core/events.py L317-319. |
+| Store connection under concurrent use | CONFIRMED | A03's; pointer. |
+| Whether stops move after entry | CONFIRMED (with a note) | AU6C-IS-008 is a HISTORICAL account that trailing had not fired by 24-Jul-2026 ("0 of 421 trades"), not evidence; it also states the intent for the stop reference (D1), which bears on SH-22's stop part (section D). |
+| A09's `calc_tgt_price` not re-audited | CONFIRMED | D-49, D-52 D1. |
+| Rama's intent not in any register | CONFIRMED (with a note) | True of the registers; the legacy earlier lock (AU6C-IS-009) states the tracker's tick registration (SH-06) and the M-O9 record states the stop-reference instruction (SH-22), both HISTORICAL. |
+
+### F.4 Draft section 8 (draft questions for Rama; NOT asked; 5 items)
+
+| Question | Verdict | Note |
+|---|---|---|
+| 1 (SH-01) | CONFIRMED | Plain wording; tied to SH-01. |
+| 2 (SH-06) | CONFIRMED (with a note) | The earlier lock's SH4 (AU6C-IS-009, L299-300) states that the tracker registers its symbols with the feed, and the re-issued spec omits that step without saying so; Claude may narrow the question to whether that omission was meant. Not asked. |
+| 3 (SH-05) | CONFIRMED | |
+| 4 (SH-22) | CONFIRMED | The target reference is the open point; the stop reference has a stated instruction (AU6C-IS-008, D1). |
+| 5 (SH-29) | CONFIRMED | The parenthesis correctly says an answer would be a statement, not runtime evidence. |
+
+### F.5 Draft section 9 (intent sources AU6-IS-001 to AU6-IS-047)
+
+The 46 used IDs were checked against the files by fixed-string `grep -n -F` and, where a quotation wraps, by reading the cited
+lines (SYS L492-506; core/schema.sql L733-739, L753-758; ST L158-171, L418-421, L451-455; core/state_store.py L2554-2559; the spec
+L218-222, L267-270, L321-324; docs/audit/tick_candle_dormancy_25jul2026.md L117, L146, L253-255, L260, L292; core/events.py L243-259,
+L280, L305, L348). Every quotation is exact (line breaks and the draft's "..." omissions aside); AU6-IS-040 is correctly marked
+unused. Verdict: CONFIRMED for all 46, with three characterisation notes that section A already carries: AU6-IS-033's L2912-2913
+does not describe a non-existent caller (SH-28); AU6-IS-013 is not the only statement on the close price (AU6C-IS-002, SH-09);
+AU6-IS-029's "This is worse than a silent no-op." is L146, which the row itself gives, while SH-06's inline citation says L284-292.
+Missed sources are listed in section D.2.
+
+### F.6 Draft section 10 (records depending on P7-S129, P7-S130 or P7-S132)
+
+CONFIRMED: none. Independent determination is in section G, open point 13.
+
+### F.7 Draft section 11 (records observations)
+
+| Item | Verdict | Note |
+|---|---|---|
+| "No P6 statement was found without a source or wrong at the baseline beyond the corrections the STUDY's own check already made" | CORRECTED | Two more: P6-S120 (evidence file L1198) and P6-S140 (L1678) call capital/fund_manager.py's lock A13's (the file is A09's, inventory L112); P6-S123 (3) lists ST L245 and L248-249 as reachable raise points, which ticks from the committed feed cannot reach (data/live_feed.py L293-300, L576-586). Section I. |
+| broker/zerodha_adapter.py references | CONFIRMED | L1818, L1821-1825, L2052-2056. |
+| tick_candle_dormancy L135-143 line references | CONFIRMED | The document's ":343-351", ":259", ":445", ":398", ":598" map to baseline L347-355, L263, L448, L402 and L605 (checker's `cat -n`). |
+| core/schema.sql L1057 `leg` comment | CONFIRMED | "-- ENTRY / SL / TGT". |
+| Spec L44 against L103 | CONFIRMED | |
+| ST L321-323 (H-8) | CONFIRMED | |
+| SYS L503 | CONFIRMED (with a note) | The SYS comment itself ties re-enabling to the tick path being wired (L494-497); the contradiction SH-06 states rests on its INTERPRETATION that ticks for other symbols would still miss innings' symbols; AU6C-IS-010 L162 and AU6C-IS-011 (the feed "DORMANT BY DECISION") add that the tick path was decided dormant. |
+| config/expected_managers.yaml L205-211 | CONFIRMED (with a note) | AU6C-IS-010 explains the lines: measured on the 01-Aug-2026 tree. |
+| tests/unit/test_shadow_tracker.py L1010 | CONFIRMED | With section A's SH-15 correction on L1032-1035. |
+| tests/unit/test_slippage_recorder.py counts | CONFIRMED | L174-177 ("262/262 live rows"), L192-193 ("155 ENTRY + 79 SL + 50 TGT + 21 EOD"): HISTORICAL. |
+| db_reader L3039-3044 | CONFIRMED | |
+
+### F.8 Draft section 12 (scope notes and open points; 9 items)
+
+| Point | Verdict | Note |
+|---|---|---|
+| 1 (SH-22 not latent) | CONFIRMED | Section G, open point 1. |
+| 2 (SH-17 across RD-01) | CONFIRMED | Section G, open point 2. |
+| 3 (SH-01 to SH-15 all latent) | CORRECTED | SH-12 is not latent: its heading and severity say "minor", and the stale registry text exists at the committed values whatever the flag (the draft's own section 6 lists 14 tracker records, without SH-12, as latent). Should read "SH-01 to SH-11 and SH-13 to SH-15". Section G, open point 3. |
+| 4 (SH-14, SH-15 with no allocated point) | CONFIRMED | Section G, open point 7. |
+| 5 (amendments made while writing) | CONFIRMED | Internal to the draft; each amended record checked in section A. |
+| 6 (five technical records not opened) | CORRECTED | They belong to the documents family that BRIEF_AUDIT_COMMON section 4 step 2 names; the checker searched them (section D): no intent statement for AU6's components, one descriptive error (section I). |
+| 7 (writer's process notes) | CONFIRMED as stated | Process notes; the checker does not read AU6's logs; no record's content depends on them. |
+| 8 (runtime UNKNOWN) | CONFIRMED | |
+| 9 (no OPEN FOR RAMA dependency) | CONFIRMED | Section G, open point 13. |
+
+STATUS: DONE
 
 ## Section G — Open points of BRIEF_AU6_CHECK (one verdict each)
 

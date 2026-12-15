@@ -33,3 +33,4 @@
 15-Dec-2026 12:58 IST AU6 checker section C done; proposed records SH-57 to SH-59 (full form; the first run's running note on the queue-full soft kill corrected: no kill switch is passed to the feed at main.py L2927-2938)
 15-Dec-2026 13:04 IST AU6 checker section D done; families re-searched (10 rows); sources AU6C-IS-001 to AU6C-IS-015; nine corrections to cited sources; SH-46 and SH-47 result form affected (MATCH with a recorded conflict)
 15-Dec-2026 13:06 IST AU6 checker section E done; 20 rows (18 primary, 2 added sides): CONFIRMED 19, CORRECTED 1 (R-04 A03 Q-22, A11 side follows SH-28)
+15-Dec-2026 13:07 IST AU6 checker section F done; draft sections 5 to 12 item by item (corrections: section 5 rows A02, A09, A13, A15; section 6 SH-31 form; section 11 first item; section 12 points 3 and 6); totals recomputed

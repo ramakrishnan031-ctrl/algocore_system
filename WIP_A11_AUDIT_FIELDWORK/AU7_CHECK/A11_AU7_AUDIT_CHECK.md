@@ -464,4 +464,15 @@ STATUS: DONE (17 points)
 STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
-STATUS: IN PROGRESS
+STATUS: DONE (I-01 to I-06)
+
+No STUDY statement, part record, other topic's record or technical record is changed by these notes.
+
+| ID | Where | Observation |
+|---|---|---|
+| I-01 | orders/structure_exit_manager.py L350 (SEM `_mark_exiting` docstring, legacy text) | It says the write mirrors "kill_switch.py:956-963"; at 970aabf those lines of capital/kill_switch.py are KS9's persist-first docstring and a store transaction, and the EXITING write is L1521-1557, now conditional (L1540). A stale legacy cross-reference, which the draft cites as AU7-IS-003 without naming it stale (Section A, LC-01; Section D correction 1). |
+| I-02 | orders/order_reconciler.py L4088-4089 (A12's file) | The comment says the alert watcher relays CRITICAL log lines to Telegram; scripts/alert_watcher.py L7-8 says the watcher finds `.flag` sentinel files written by alerts/critical.py and sends each by SMTP e-mail, so the comment is wrong on the source (sentinel files, not log lines; the draft's O-02) and on the channel (e-mail, not Telegram). For A12 and A14; used by LC-08 only for the in-process fact. |
+| I-03 | orders/order_placer.py L432-437 (A10's file, A11 row) | The comment "Mirrors order_reconciler._TERMINAL_ORDER_STATUSES" is inexact: OP's set has five values including REJECTED, ORC L108-110 has four without it (Section A, LC-14). |
+| I-04 | EV-P7 P7-S117 (L1767-1769) | Its list of the parts' H34 statements (P1-S158; P2-S206, P2-S207; P3-S115 to P3-S118; P4-S185; P5-S117; P6-S137) omits P3-S112 and P4-S135, which the STUDY's H34 coverage row (STUDY L130) and the manifest's part-level H34 note (manifest L436) name. The draft carries P7-S117 as its text reads (right); the omission is the STUDY's. |
+| I-05 | STUDY 19.1, P7-S132 SQ1 (STUDY L975) and P7-S046 | "exits that A12 places ... close an A11 trade only through CHECK1 as CLOSED_MANUAL (P7-S046; OP L1775-1780)" holds before a restart only: after a restart, A12's still non-terminal 'EOD' rows (orders/eod_squareoff.py L1336-1343; ORC L3098) and G5b's 'SL' row (ORC L3339-3350) are rebuilt into OP's fill map by FH-37 (OP L818-832, cited only), and their fill closes the trade through OP's exit-fill handler, as the AU4 check's correction of XF-48 records. A fact bearing on an OPEN FOR RAMA item's statement; the item is not answered or re-worded here (Section H, H-3). |
+| I-06 | Draft O-03 against EV-P7 L1093, L1096, L1195 | The draft's O-03 says the STUDY's "L4285-4293" for `__main__` is one line off; `if __name__ == "__main__":` is main.py L4285 (the file has 4293 lines), so the STUDY is exact and the draft's own L4286 (2.6.4 row 12, O-03) is the inexact form (Section F, O-03). |

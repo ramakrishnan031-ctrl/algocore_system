@@ -233,7 +233,7 @@ Count: slice section A 30 (CONFIRMED 23, CORRECTED 7: A-138, A-141, A-142, A-148
 with their citing records: correct.
 
 ## Section C — Proposed new records and missed items
-STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new record)
+STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new record; every code fact and source re-proved at 970aabf on the resume of 15-Dec-2026 13:16 IST)
 
 ### C.1 Proposed record (block form, all fields of BRIEF_AUDIT_COMMON section 6)
 
@@ -244,7 +244,8 @@ STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new re
   against actual; consistency across components (the monitor's own gather, CGM L441-445, does alert).
 - Intended behaviour and source: "Y4: a broker gather failure DEFERS the cycle + alerts — it never crashes and never
   treats "no data" as "no positions"." (CGM L24-25; AU5-IS-027); SYSTEM_MAP's P2 entry: "**Y4** broker-gather
-  failure → defer+alert (never crash / never treat no-data as flat)" (docs/SYSTEM_MAP.md L1388; AU5-IS-049); the
+  failure → defer+alert (never crash / never treat no-data as flat)" (docs/SYSTEM_MAP.md L1388; AU5-IS-049) (the CGM
+  quote spans CGM L24-26: "Y4: a broker" L24, "gather failure DEFERS ..." L25, "as "no positions"." L26); the
   prepass's own text: "Fail-safe: a broker gather failure defers (never crashes, never treats no-data as no-GTTs)"
   (CGM L170-171; AU5-IS-028), which names no alert; the reconciler's: "Never raises — a prepass failure must not stop
   the reconcile's own safety checks from running." (ORC L695-696; AU5-IS-047). A later legacy finding (HISTORICAL):
@@ -286,7 +287,10 @@ STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new re
   (boot summary and delivery-lock log, A01's), L3458-3464 (the config auditor's A5 BLOCK, exit 3; core/config_auditor.py
   L271-296, A01's and A02's); `force_intraday_only` and `trade_type` at main.py L2697-2701 and in the strategy and
   signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149;
-  A07's). GT-48 rightly limits itself to P5 code's reads; a pointer line in GT-48 would complete the Q8 read-site
+  A07's); further readers re-proved on the 15-Dec-2026 13:20 IST resume: main.py L3161-3179 (`force_intraday_only` and
+  `trade_type` handed to the signal processor and the boot "will trade" summary), core/config_auditor.py L192-201
+  (the A1 contradiction rule for `force_intraday_only` with `trade_type` DELIVERY) and L300-313 (the silenced-strategy
+  rule). GT-48 rightly limits itself to P5 code's reads; a pointer line in GT-48 would complete the Q8 read-site
   list. No result changes (at the committed values none of these readers blocks a DELIVERY trade: P5-M01's check,
   INTERPRETATION).
 - C-M2 (affects GT-08; scope note H-2): the A12 in-flight recovery reach to the TGT-only route (ORC L4434-4463,
@@ -298,7 +302,7 @@ STATUS: DONE (1 proposed record, proposed GT-51; 4 missed items without a new re
   SQ2's mechanism for a DELIVERY trade and is not audited in AU5.
 
 ## Section D — Intent-source re-search
-STATUS: DONE (10 families re-searched; 14 sources added, AU5C-IS-001 to AU5C-IS-014; 4 corrections to cited sources)
+STATUS: DONE (10 families re-searched; 14 sources added, AU5C-IS-001 to AU5C-IS-014; 4 corrections to cited sources; every added source re-read at its lines on the resume of 15-Dec-2026 13:16 IST)
 
 Every `git grep` below ran at 970aabf with ':(exclude)config/accounts.csv' ':(exclude,glob)**/.env*'
 ':(exclude,glob)**/*.local.yaml' ':(exclude,glob)**/*token*.json'; no recursive grep was used. All legacy sources are

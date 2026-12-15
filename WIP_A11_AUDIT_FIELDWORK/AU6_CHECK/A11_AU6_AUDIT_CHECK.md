@@ -60,7 +60,13 @@ checker's own at 970aabf.
 | SH-33 | CONFIRMED | main.py L3090-3101 (L3090-3092 and L3100 quoted exactly; no mode test or key); SR L14-15 exact; core/config_loader.py L2027-2029 (`slippage_bands: list[str]` with a six-band default); core/events.py L286-289. MATCH right; the runtime part kept UNKNOWN (SH-29 (i)). |
 | SH-34 | CONFIRMED | ST L167-191 quoted exactly; orders/eod_squareoff.py L358-367 before L512-527 (ordering holds), L1818-1830 (no row: not due, holiday, past close CRITICAL), L1880-1887 (recovery fire); main.py L3866 (`eod.post_wire_init()`), after main.py L2946 and L3095; core/state_store.py L1370-1406 (UPDATE ... WHERE fired_date = ?, no rowcount signal); ST L405, L608. A03 P-01 is quoted unchanged: A03_AUDIT_2026-11-10.md "ISSUE; KNOWN DEFECT (provisional until ChatGPT's review and the issue discussion with Rama)", owner list including "A11 (`ShadowTracker`)". MATCH at A11's side with the INTERPRETATION label right. |
 
-STATUS: IN PROGRESS (continues at SH-35)
+| SH-35 | CONFIRMED | main.py L3097 (`price_bands=app_config.system.slippage_bands`), L3074-3077 (OP's entry-slippage settings, `slippage_bands` included), L2513-2516 (`SlippageEngine`); SR L104, L109, L149, L175, L190; `grep -n "slippage_control\|entry_gate\|slippage_bands"` of SR and ST: exit 1; docs/slippage_intelligence.md L60-62, L79 and SYS L710-711 as quoted. |
+| SH-36 | CONFIRMED | ST L203-219 (L205-211 quoted exactly), L526-527, L580, L455-456; signals/signal_processor.py L1976-2008 (L1977-1983 quoted correctly; SHADOW_INNING_ACTIVE L1992-1997, SHADOW_TRACKER_ERROR L2000-2008), call at L928; main.py L3605. Owner and A06 PQ-12 unchanged. |
+| SH-37 | CONFIRMED | signals/signal_processor.py L2048 and L2405 (the same `_reject_if_shadow_inning_active`; checker's grep finds L928, L2048, L2405 only), L1980-1981 quoted exactly. A06 PQ-13 unchanged. |
+| SH-38 | CONFIRMED | core/config_loader.py L1139-1150 (`extra="forbid"`, three required fields, validator 1 to 5), L2011 (section required, no default); SYS L492, L504-506; main.py L2945, L2954-2956; ST L129-131, L145-147, L213, L228, L273, L426, L403, L606, L397, L600; spec L223-231 exact. Checker's git grep (non-test .py/.js/.sh) finds no other reader of the three keys than main.py L2945-2956. |
+| SH-39 | CONFIRMED | core/config_loader.py L2027-2029 (default six labels, no form validator); SYS L695, L710-718; main.py L3077, L3097; SR L77-80 (L77-78 quoted exactly), L104, L109, L190, L228; orders/order_placer.py L983-991. Other readers of the key are A15's display code (ops_dashboard/backend/services/config_view.py L50, L266, L527-528; slippage_analytics.py L82, L487), rightly a pointer. |
+
+STATUS: IN PROGRESS (continues at SH-40)
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
 

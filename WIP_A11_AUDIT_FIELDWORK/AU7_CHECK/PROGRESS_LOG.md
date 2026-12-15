@@ -10,3 +10,4 @@
 15-Dec-2026 18:17 IST AU7 checker section B done; slice lines A-001 to P7-S119 (108 lines); A.2 addendum LC-06 (Depends on P7-S130 part-mark)
 15-Dec-2026 18:20 IST AU7 checker section C done; records proposed LC-25 (1 proposed record; 6 missed items as corrections)
 15-Dec-2026 18:23 IST AU7 checker section D done; sources AU7C-IS-001 to AU7C-IS-013; 7 corrections to cited sources
+15-Dec-2026 18:24 IST AU7 checker section E done; items B-002 to B-169 (29) and added sides B-028, B-125

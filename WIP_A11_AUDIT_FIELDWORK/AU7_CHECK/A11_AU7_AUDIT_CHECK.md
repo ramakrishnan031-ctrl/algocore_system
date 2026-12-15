@@ -296,7 +296,47 @@ Corrections to cited sources:
    (form only).
 
 ## Section E — Inherited and added-side items check
-STATUS: IN PROGRESS
+STATUS: DONE (29 primary items, 2 added sides; the 29 OIR entries are checked one row each in Section B, C-01 to C-b4)
+
+Quotations: every quoted fragment of draft 2.3 was found verbatim in EV-HO (quotecheck.py; EV-HO line printed for
+each row). Original records sampled at 5537631: A01 AUDIT L385-386 (C14 and C15: ISSUE; FACT; INTERPRETATION; owner
+A01, with A12, A04, A05, A06, A07, A11, A15 for what can raise in C15) agree with EV-HO's text; EV-HO's AGREED status
+and Group B treatment are the reconciled entries EV-HO quotes. No item is answered, re-asked, closed, re-owned or
+reclassified in the draft (open point 15).
+
+| Item | Original topic and ID | Quoted fields unchanged | A11 side as the draft gives it | Records | Verdict |
+|---|---|---|---|---|---|
+| B-002 L1-002 | A01 C14 | yes (EV-HO L219-224) | right: feed L3947, monitor L3960, reconciler L3961 before STM L3976 and TRM L3977; handlers L3958 | LC-04; 2.6.3 | CONFIRMED |
+| B-003 L1-003 | A01 C15 | yes (EV-HO L232 onward) | right: STM `start()` unguarded store read and casts (STM L173, L186-190); TRM L102-112 | LC-04; SB-13 | CONFIRMED |
+| B-012 L1-012 | A02 K-12 | yes (EV-HO L355 onward) | right (floors and casts re-proved, LC-20) | LC-20; SB-40, XF-15 | CONFIRMED |
+| B-013 L1-013 | A02 K-21 | yes (EV-HO L368 onward) | right (LC-21) | LC-21 | CONFIRMED |
+| B-054 L1-054 | A04 CG-12 | yes (EV-HO L922 onward; EV-HO's truncation kept) | right (OP L4026-4034, CG L229-234, STM L740-748, STM L57) | LC-12 | CONFIRMED |
+| B-063 L1-063 | A05 FB-01 | yes (EV-HO L1042) | right (no A11 reader; LC-23's search) | LC-23 | CONFIRMED |
+| B-064 L1-064 | A05 FB-02 | yes (EV-HO L1055) | right | LC-23 | CONFIRMED |
+| B-065 L1-065 | A05 FB-07 | yes (EV-HO L1068) | right; stays UNKNOWN / NOT ESTABLISHED as A05 records it | LC-23 | CONFIRMED |
+| B-066 L1-066 | A05 FB-14 | yes (EV-HO L1081) | right | LC-23 | CONFIRMED |
+| B-067 L1-067 | A05 XC-04 | yes (EV-HO L1094) | right (SR L159; OP L4051, L4054; STM L746-748; PM L27) | LC-12 | CONFIRMED |
+| B-085 L1-085 | A09 PD-14 | yes (EV-HO L1331; OIR A09-41 quoted unchanged) | right (LC-13) | LC-13 | CONFIRMED |
+| B-110 R-01 | A02 T-07 | yes (EV-HO L1690) | right (as B-013) | LC-21 | CONFIRMED |
+| B-112 R-03 | A03 H-09 | yes (EV-HO L1712) | right: no A11 file (the nine and OP's A11 rows) inserts, replaces or deletes a trades row (gg.sh, D-07: no match); every A11 status write is an UPDATE | LC-19, LC-01 | CONFIRMED |
+| B-114 R-05 | A03 R-01 | yes (EV-HO L1734) | right (OP L3823; SEM L352-356, L397-402, L483-499; SBM L257-283) | LC-01, LC-19, LC-14 | CONFIRMED |
+| B-115 R-06 | A03 R-09 | yes (EV-HO L1745) | right (sets re-proved, LC-14) | LC-14 | CONFIRMED |
+| B-117 R-08 | A04 CL-17 | yes (EV-HO L1770) | right (LC-22) | LC-22 | CONFIRMED |
+| B-120 R-11 | A04 RD-07 | yes (EV-HO L1812) | right: no A11 call in any form (Section A, LC-17; open point 11) | LC-17 | CONFIRMED |
+| B-121 R-12 | A04 MO-25 | yes (EV-HO L1823) | right (CGM L185, L326, L500-501) | LC-14 | CONFIRMED |
+| B-123 R-14 | A05 IN-09 | yes (EV-HO L1845) | right; stays UNKNOWN / NOT ESTABLISHED | LC-12; RQ-07 | CONFIRMED |
+| B-126 R-17 | A01 S-28 | yes (EV-HO L1887) | right (main.py L2946, L2973; A01 AUDIT L521 range L2927 to L2994) | LC-18 | CONFIRMED |
+| B-127 R-18 | A01 S-29 | yes (EV-HO L1898) | right (main.py L3027, L3061, L3095, L3109, L3144; A01 AUDIT L522 range L2996 to L3155) | LC-18 | CONFIRMED |
+| B-129 R-20 | A02 K-47 | yes (EV-HO L1920) | right (main.py L3021, L3029-3030, L3084; L3030 passes `sl_limit_offset_pct` as CG's TGT offset) | LC-20, LC-21; FP-25, GT-34, GT-48, RQ-41 | CONFIRMED |
+| B-135 R-26 | A03 H-28 | yes (EV-HO L1986) | right (as B-112) | LC-19 | CONFIRMED |
+| B-144 R-35 | A03 R-25 | yes (EV-HO L2085) | right (OP L3826-3829; SEM L358-362) | LC-19; LC-01 | CONFIRMED |
+| B-145 R-36 | A03 R-42 | yes (EV-HO L2096) | right (CGM L558-559; SR L266, L275, L292) | LC-15; GT-16, SH-20 | CONFIRMED |
+| B-148 R-39 | A04 CS-18 | yes (EV-HO L2132) | right (LC-22) | LC-22 | CONFIRMED |
+| B-163 R-54 | A10 AX-10 | yes (EV-HO L2315-2319) | right: A10's MATCH stays A10's; LC-05 is the A11 receiving side (LC-05 CORRECTED for its basis; the pointer holds) | LC-05; FH-37 | CONFIRMED |
+| B-166 M2 A05 CA-10 | A05 CA-10 (M2 pointer) | yes (EV-HO L2353) | right (main.py L1739, L1753, L1758 before L1774, L1788); D-42 (2) pointer form | LC-06 | CONFIRMED |
+| B-169 M2 A09 PD-03 | A09 PD-03 (M2 pointer) | yes (EV-HO L2380) | right (`round_to_tick(` in the nine files: BEM L280, SEM L529, CG L115-116 only) | LC-12 | CONFIRMED |
+| B-028 L1-028 (added side) | A03 R-02; AU4 primary, "also: AU7" (manifest L240) | yes (EV-HO L569) | marked "disposition in AU4" (right; AU4 draft L269, CONFIRMED by the AU4 check L151); AU7's side: the cross-part EXITING view | LC-01; LC-19 | CONFIRMED |
+| B-125 R-16 (added side) | A10 AL-10; AU4 primary, "also: AU7" (manifest L337) | yes (EV-HO L1873) | marked "disposition in AU4" (right; AU4 draft L293, CONFIRMED by the AU4 check L175); stays UNKNOWN / NOT ESTABLISHED; AU7's side: 2.6.2 row 1 | 2.6.2; D-U-07 | CONFIRMED |
 
 ## Section F — The writer's sections 5 to 12, item by item; recomputed totals
 STATUS: IN PROGRESS

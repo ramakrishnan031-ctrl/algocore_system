@@ -66,7 +66,13 @@ checker's own at 970aabf.
 | SH-38 | CONFIRMED | core/config_loader.py L1139-1150 (`extra="forbid"`, three required fields, validator 1 to 5), L2011 (section required, no default); SYS L492, L504-506; main.py L2945, L2954-2956; ST L129-131, L145-147, L213, L228, L273, L426, L403, L606, L397, L600; spec L223-231 exact. Checker's git grep (non-test .py/.js/.sh) finds no other reader of the three keys than main.py L2945-2956. |
 | SH-39 | CONFIRMED | core/config_loader.py L2027-2029 (default six labels, no form validator); SYS L695, L710-718; main.py L3077, L3097; SR L77-80 (L77-78 quoted exactly), L104, L109, L190, L228; orders/order_placer.py L983-991. Other readers of the key are A15's display code (ops_dashboard/backend/services/config_view.py L50, L266, L527-528; slippage_analytics.py L82, L487), rightly a pointer. |
 
-STATUS: IN PROGRESS (continues at SH-40)
+| SH-40 | CONFIRMED | core/schema.sql L743-769 (15 data columns, UNIQUE L761, FOREIGN KEY L762, indexes L765-769); core/state_store.py L2796-2834 (L2803-2805 quoted exactly; `is_real` 1/0 at L2832), L2836-2870 (L2848 exact), L110 (`PRAGMA foreign_keys = ON`); writers ST L388, L517, L562 only (SH-08 row); spec L172-221 as quoted. |
+| SH-41 | CONFIRMED | SR L158-172; broker/zerodha_adapter.py L1808-1826 (docstring L1809-1815 quoted exactly; paper `{}` L1816-1817; quote bucket L1818). A04 RD-34 cited as owner, unchanged. |
+| SH-42 | CONFIRMED | SR L37, L40-61 (docstrings L45-46, L51-53, L58-60), L125-126, L203, L207-208; core/events.py L97 ("BUY" or "SELL"); core/schema.sql L123 (`direction ... -- LONG \| SHORT`, NOT NULL), L1062-1063, L1095, L1100, L1105; docs/slippage_intelligence.md L23; tests/unit/test_slippage_recorder.py L23-34: the checker's own hand computation of all eight lines gives the stated 1.0 or -1.0. |
+| SH-43 | CONFIRMED | SR L64-73 (docstring L67-69 exact), L195-244, L220-221, L28; core/schema.sql L1108-1112; docs/slippage_intelligence.md L13, L19-21; tests L39-49 (checker: 20.0, 15.0, None, 10.0) and L68-82 (checker: entry 484.60 - 481.50 = 3.10; distance 9.63; SL slip 471.87 - 471.50 = 0.37; (3.10 + 0.37) / 9.63 x 100 = 36.03; "LOSS"). |
+| SH-44 | CONFIRMED | SR L76-92 (docstring L77-78 exact); SYS L710-718; core/config_loader.py L2027-2029; SR L228; tests L54-63 (checker: each case gives the stated label; `[]` gives None). |
+
+STATUS: IN PROGRESS (continues at SH-45)
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
 

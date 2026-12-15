@@ -16,3 +16,4 @@
 15-Dec-2026 15:45 IST AU7 writer sections 8, 10, 11 in progress; Q-01-Q-06, section 10 rows for LC-03, LC-07, LC-11 and the parts' pointers, observations O-01-O-02
 15-Dec-2026 15:46 IST AU7 writer stop-point checks: (i) algocore HEAD 5537631d1fcfc732617cc02c9da02064518fbf51; (ii) algocore status (nothing); (iii) legacy HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb; (iv) legacy status (nothing); (v) write bits (no output)
 15-Dec-2026 15:46 IST AU7 writer section 10 pointer rows corrected (SQ1: XF-48; SQ3: XF-18, XF-32); O-01 corrected; handing back at last saved point: section 3 after LC-14, sections 8, 10, 11 partial; all other sections skeleton (IN PROGRESS); handover in AU7/WORKING_NOTES.md
+15-Dec-2026 15:51 IST AU7 writer resumed at section 3 after LC-14 (sections 8, 10, 11 partial; sections 1, 2, 4 to 7, 9 rows to 033, 12 open); resume pins 32/32 MATCH, checks (i) to (v) MATCH

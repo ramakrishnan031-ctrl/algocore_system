@@ -97,7 +97,157 @@ STATUS: DONE
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
 
-STATUS: IN PROGRESS
+Method: each line of inputs/allocation/AU6_ALLOCATION.txt (94 lines: A 30, B 18, D 1, E 31, G 14) was matched to its row in
+draft sections 2.1 to 2.6; the disposition word and words were compared with the records as section A leaves them and with
+the code at 970aabf; inherited items were compared field by field with the original records and the Audit Findings Register
+(AFR) in /home/user/algocore_system at 5537631 (A02_AUDIT_2026-11-08.md, A03_AUDIT_2026-11-10.md, A04_AUDIT_2026-11-13.md,
+A05_AUDIT_2026-11-15.md, A06_AUDIT_2026-11-18.md, A09_AUDIT_2026-12-06.md; AUDIT_FINDINGS_REGISTER_2026-11-06.md). Every
+slice line appears exactly once in the draft (A 30, B 18 plus the 2 added sides, D 1, E 31, G 13 subsections plus the
+statement range).
+
+### B.1 Points for the AUDIT (30 lines)
+
+| Manifest ID | STUDY item | Verdict | Note |
+|---|---|---|---|
+| A-168 | P6 AP-01 | CONFIRMED | NARROWED to MATCH follows SH-30 (CONFIRMED): ST L147, L213-214, L228-229, L273-274, L426-427 are the only uses of `_enabled`; SYS L493-495 states the design. |
+| A-169 | P6 AP-02 | CONFIRMED | SH-01 (CORRECTED in wording only: four sources state 3, three state 1 to 5); disposition word and result unchanged. |
+| A-170 | P6 AP-03 | CONFIRMED | SH-02 (CONFIRMED). |
+| A-171 | P6 AP-04 | CONFIRMED | EXTENDED as stated; SH-03 (CONFIRMED). The STUDY's check corrected AP-04 to "(a) fails as well as (c)" (evidence file L1603); the draft's L1-025 row gives that reading and SH-03 the (b)-holds detail; both leave "not given". |
+| A-172 | P6 AP-05 | CONFIRMED | EXTENDED (P6-M03) as stated; SH-04 is CORRECTED in its owner field only (capital/fund_manager.py is A09's, the kill sequence A13's), which does not touch the disposition. |
+| A-173 | P6 AP-06 | CONFIRMED | SH-05 (CONFIRMED). |
+| A-174 | P6 AP-07 | CONFIRMED | EXTENDED as stated; SH-06 CORRECTED in one line reference only. |
+| A-175 | P6 AP-08 | CONFIRMED | SH-07 (CONFIRMED). |
+| A-176 | P6 AP-09 | CONFIRMED (with a note) | NARROWED to MATCH holds; the words "the EOD module's own reading ("recover") differs and is recorded" are right as a FACT about two components' code. SH-31's result form is corrected to a plain MATCH (section A), which this row already gives ("result MATCH"). |
+| A-177 | P6 AP-10 | CONFIRMED | SH-08 (static ISSUE) and SH-29 (runtime UNKNOWN), both CONFIRMED. |
+| A-178 | P6 AP-11 | CONFIRMED (with a note) | Result ISSUE with MATCH part unchanged. Per SH-09's correction, the ISSUE's basis is a conflict between sources that the code resolves one way (spec SH5 L119-126 closes at the LTP, AU6C-IS-002, against the Audit #20 docstring ST L779-780); the row's words do not state a basis, so nothing in them is wrong. The manifest's "always 0.0" was narrowed by the STUDY's check (P6-S051); the draft's "0.0 in LTP mode" follows the correction. |
+| A-179 | P6 AP-12 | CONFIRMED (with a note) | ISSUE, latent stands. Per SH-10's correction, the reachable raise points on the committed feed are in `_close_inning` and `_start_simulated_inning`, not ST L245 and L248-249 (data/live_feed.py L293-300, L576-586). |
+| A-180 | P6 AP-13 | CONFIRMED | NARROWED to MATCH follows SH-32 (CONFIRMED; four publishers, each catches: orders/order_placer.py L2481-2486, orders/order_reconciler.py L1416-1421, orders/cnc_gtt_monitor.py L602-603, orders/eod_squareoff.py L526-527). |
+| A-181 | P6 AP-14 | CONFIRMED | EXTENDED as stated; SH-11 CORRECTED in one line reference only (strategies/schema.py L90). |
+| A-182 | P6 AP-15 | CONFIRMED | EXTENDED (key name differs) as stated; SH-12's owner correction (registry file A02's, census A15's) does not touch the disposition. "Minor" holds (section A). |
+| A-183 | P6 AP-16 | CORRECTED | The words "ISSUE, latent, minor" should read "ISSUE, latent": SH-13's "minor" is not supported (section A; the simulated stop and target decide when an inning leaves `_active_innings`, ST L263-265, L580, and `is_tracking` blocks new real entries on the symbol while it stays, signals/signal_processor.py L1992-1997). Disposition word CONFIRMED unchanged. |
+| A-184 | P6 AP-17 | CONFIRMED | EXTENDED (`fail_fast_no_silent`, docs/locked_decisions.yaml L434-435) as stated; SH-16 (CONFIRMED). |
+| A-185 | P6 AP-18 | CONFIRMED (with a note) | SH-17 and SH-41 (CONFIRMED); A04 RD-01 unchanged. A further route of the same quote read (competition for the shared "quote" bucket with exit-path reads) is proposed as SH-58 (section C); it does not change this disposition. |
+| A-186 | P6 AP-19 | CONFIRMED | SH-18 (CONFIRMED). |
+| A-187 | P6 AP-20 | CONFIRMED (with a note) | EXTENDED (`leg` values "EOD" and "UNKNOWN") as stated; SH-19 CORRECTED in one line reference (dashboard text L1841-1845). Section A's completeness note adds that for an unresolved order `market_execution_context.leg` is NULL while the execution row says "UNKNOWN" (SR L133, L150, L177). |
+| A-188 | P6 AP-21 | CONFIRMED | SH-20 (CONFIRMED; "minor" basis holds). |
+| A-189 | P6 AP-22 | CONFIRMED | SH-21 (CONFIRMED); A11 side of L1-048. |
+| A-190 | P6 AP-23 | CONFIRMED (with a note) | EXTENDED as stated; SH-22 (CONFIRMED). The size "about (1 + R:R) times the entry slip" is labelled INTERPRETATION in SH-22; the row repeats it without the label, so it should be read as that record's INTERPRETATION (open point 1, section G). |
+| A-191 | P6 AP-24 | CONFIRMED | EXTENDED as stated; SH-23 (CONFIRMED). |
+| A-192 | P6 AP-25 | CONFIRMED | EXTENDED (P6-M02 duplicates) as stated; SH-24 (CONFIRMED; the in-process OM12 guard, broker/order_monitor.py L992-994, keeps the duplicate route to a cross-process or second-publisher case, as section A notes). |
+| A-193 | P6 AP-26 | CONFIRMED | SH-25 (CONFIRMED). |
+| A-194 | P6 AP-27 | CONFIRMED | SH-26 (CONFIRMED). |
+| A-195 | P6 AP-28 | CONFIRMED | "the STUDY's corrected wording ("may be lost")" is right: the STUDY's check corrected AP-28 to keep P6-S103's qualification (evidence file L1630, L1637-1639); SH-27 and SH-29 (CONFIRMED). |
+| A-196 | P6 AP-29 | CONFIRMED | SH-33 (CONFIRMED). CONFIRMED with result MATCH is consistent: the point states facts only and names no conflicting source, unlike AP-01, AP-09 and AP-13, which the draft NARROWED. |
+| A-197 | P6 AP-30 | CORRECTED | SH-28 is NOT SUPPORTED and its RESULT CHANGES TO MATCH for A11's side (section A). The row should read "NARROWED (A11 side of R-04): the facts hold (two innings readers have no non-test caller; `get_innings_for_date` is called at reports/daily_report.py L127), but `get_inning_summary_by_date` is kept uncalled as the documented backfill path of the deferred W13 view (core/state_store.py L2912-2913; docs/report_data_contract.md L418-422; docs/phase_c_cutover_runbook.md L141-142; docs/SYSTEM_MAP.md L196, AU6C-IS-004) and no source asks for a caller of `get_innings_for_trade` (ST L30-31); result MATCH; A03 Q-22's ISSUE stays A03's". |
+
+### B.2 Inherited items and records, primary (18 lines)
+
+Each quoted field was compared with the original record (heading, Owner bullet or table row) and the AFR row (classification,
+treatment and status columns); every quoted field matches unless a note says otherwise.
+
+| Manifest ID | Item | Verdict | Note |
+|---|---|---|---|
+| B-017 | L1-017 A03 H-10 | CONFIRMED (with a note) | Subject and owner match A03_AUDIT L854 and its Owner bullet (L873); classification "ISSUE; FACT; HISTORICAL", treatment "A03 treatment group TG13 (AGREED, 11-Nov-2026)" and status "AGREED" match AFR L392. Item 8 (A03_AUDIT L866: the `innings` cap comment, owner "A11 (item 8)") is SH-01. Note: SH-02 ("OPEN"), SH-06 (the SYS comment), SH-12 (the registry entry) and SH-30 are A11-side comment differences outside H-10's nine items (A03_AUDIT L859-867); the row calls them "A11-side comment differences", which is right, and SH-12's registry file is A02's (SH-12 correction). |
+| B-018 | L1-018 A03 H-17 | CONFIRMED | A03_AUDIT L961 and Owner bullet (L971) match; AFR L399 "ISSUE; FACT", TG7 (AGREED, 11-Nov-2026), AGREED. A11 side SH-25 (CONFIRMED). |
+| B-019 | L1-019 A03 P-01 | CONFIRMED | A03_AUDIT L1577 and Owner bullet (L1587) match; AFR L423 "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL", TG5 (AGREED, 11-Nov-2026), AGREED. A11 side SH-34 and SH-31 (MATCH); P-01's classification unchanged. |
+| B-021 | L1-021 A03 Q-04 | CONFIRMED | A03_AUDIT L1941 and Owner bullet (L1951) match; AFR L439 "ISSUE; FACT; INTERPRETATION", TG9 (AGREED, 11-Nov-2026), AGREED. A11 side SH-16. |
+| B-027 | L1-027 A03 Q-25 | CONFIRMED | A03_AUDIT L2223 and Owner "A11." (L2232) match; AFR L459: classification "UNKNOWN / NOT ESTABLISHED", treatment column "OPEN", status "UNKNOWN / NOT ESTABLISHED (no treatment)", as quoted. Static ISSUE SH-08 separate; runtime kept UNKNOWN (SH-29). |
+| B-038 | L1-038 A04 RD-01 | CONFIRMED (with a note) | A04_AUDIT heading and Owner bullet match; AFR L792 "ISSUE; KNOWN DEFECT (provisional); FACT; INTERPRETATION; HISTORICAL", TG11 (AGREED, 13-Nov-2026), AGREED. RD-01's KNOWN DEFECT stays A04's. Note: proposed SH-58 (section C) adds the bucket-competition route of the same read. |
+| B-048 | L1-048 A04 MO-05 (also: AU4) | CONFIRMED | A04_AUDIT heading and Owner "A04 (A10 and A11 for the consumers)" match; AFR L839 "ISSUE; FACT; HISTORICAL", TG20 (AGREED, 13-Nov-2026), AGREED. AU6 primary; AU4's side named. A11 side SH-21. |
+| B-056 | L1-056 A04 CG-26 | CONFIRMED | A04_AUDIT L4966: subject, "MATCH; FACT", owner "A04 (A10, A11 for their settings)" match. A11 side SH-35. |
+| B-057 | L1-057 A05 LF-12 | CONFIRMED | A05_AUDIT heading (quoted with an ellipsis, the full subject ends "... and the bid and ask meant for the shadow tracker stay 0.0") and Owner bullet match; AFR L970 "ISSUE; FACT; INTERPRETATION; HISTORICAL", TG2 (AGREED, 17-Nov-2026), AGREED. A11 side SH-09, SH-45. |
+| B-069 | L1-069 A06 PQ-12 | CONFIRMED | A06_AUDIT L3989: subject and result cell "MATCH. Owner A06. Not counted here: ..." match the row's quotation. A11 side SH-36. |
+| B-070 | L1-070 A06 PQ-13 | CONFIRMED | A06_AUDIT L3990: subject and result cell "MATCH (no age check, ...). Owners A07 (gate) and A18 (retest); A06 (the expiry rule)." match. A11 side SH-37. |
+| B-082 | L1-082 A09 PD-01 | CONFIRMED | A09_AUDIT heading and Owner bullet match; AFR L1659 "ISSUE (minor), with MATCH parts. FACT; HISTORICAL; INTERPRETATION", "A09 batch 2, group PD-B, T3: treatment OPEN (Open Issues Register A09-38)", "OPEN QUESTION" match. A11 side SH-11 (A09's formulas not re-audited) and SH-13. |
+| B-111 | R-02 A03 H-03 | CONFIRMED | A03_AUDIT L756 (record line as the manifest says) and Owner bullet match; AFR L385 "ISSUE; FACT; INTERPRETATION", AGREED (treatment TG4). A11 side SH-24. |
+| B-113 | R-04 A03 Q-22 | CORRECTED | The quotation matches (A03_AUDIT L2183 and Owner bullet; AFR L456 "ISSUE; FACT", TG7, AGREED). The A11-side cell "ISSUE, minor, with MATCH part" changes with SH-28 (NOT SUPPORTED; RESULT CHANGES TO MATCH for A11's side): it should read "MATCH at A11's side: `get_innings_for_date` called (reports/daily_report.py L127); `get_inning_summary_by_date` kept as the documented backfill path (AU6C-IS-004); `get_innings_for_trade` exists as SH10 lists; Q-22's ISSUE, classification and status stay A03's". |
+| B-131 | R-22 A02 K-60 | CONFIRMED | A02_AUDIT L2327: "`shadow_tracker` (L492; 3)", "MATCH (3), FACT", owner "A11", as quoted. A11 side SH-38. |
+| B-134 | R-25 A02 K-69 | CONFIRMED | A02_AUDIT L2336: "`slippage_bands` (L712; 1)", "MATCH (1), FACT; ...", owner "A10, A11, A15", as quoted. A11 side SH-39, SH-44. |
+| B-143 | R-34 A03 Q-44 | CONFIRMED | A03_AUDIT L2271: "Innings", "MATCH; FACT", owner "A11; A03", as quoted. A11 side SH-40. |
+| B-147 | R-38 A04 RD-34 (also: AU2) | CONFIRMED | A04_AUDIT L2886: "`get_quote_raw`: the raw return contract", "MATCH; FACT", owner "A04 (A10, A11, A13 callers)", as quoted. A11 side SH-41. |
+
+Added sides (not slice lines of AU6; checked for completeness; section E repeats them): L1-010 A02 T-14 (A02_AUDIT L1156 and
+Owner bullet; AFR L267 "ISSUE; FACT; OPEN QUESTION", "Batch T3 group G3 (AGREED, 09-Nov-2026)", "AGREED") and L1-025 A03 Q-09
+(A03_AUDIT L2011 and Owner bullet; AFR L444 "ISSUE; FACT; INTERPRETATION", TG5, AGREED): quotations CONFIRMED; both marked
+"Disposition in AU3" and "Disposition in AU5" as BRIEF_AU6 section 1 requires.
+
+### B.3 Consolidated UNKNOWN item (1 line)
+
+| Manifest ID | Item | Verdict | Note |
+|---|---|---|---|
+| D-U-15 | A11-U-15 | CONFIRMED | Kept UNKNOWN / NOT ESTABLISHED (no new admissible evidence; the legacy texts SYS L494-502, docs/audit/tick_candle_dormancy_25jul2026.md L123-129 and docs/SYSTEM_MAP.md L83 are HISTORICAL accounts); static sides at SH-06 and SH-09; the H34 list P6-S137 (a) to (m) matches the STUDY one for one (SH-29 row, section A). |
+
+### B.4 Functions (31 lines)
+
+All 31 functions exist at the slice's start lines (checker's `grep -n "def "` of SR and ST at 970aabf: SR L40, L44, L50, L57,
+L64, L76, L103, L117, L154, L185, L195, L220, L247, L288; ST L119, L199, L203, L221, L269, L415, L465, L534, L648, L689, L751,
+L757, L768, L803, L813, L864, L884).
+
+| Manifest ID | Function | Verdict | Note |
+|---|---|---|---|
+| E-078 | SR `_is_long` | CONFIRMED | MATCH SH-42. |
+| E-079 | SR `adverse_entry_slip` | CONFIRMED | MATCH SH-42. |
+| E-080 | SR `adverse_sl_slip` | CONFIRMED | MATCH SH-42. |
+| E-081 | SR `favorable_tgt_slip` | CONFIRMED | MATCH SH-42. |
+| E-082 | SR `calc_rr_damage_pct` | CONFIRMED | MATCH SH-43; reference bias ISSUE SH-22. |
+| E-083 | SR `get_price_band` | CONFIRMED | MATCH SH-44; band-source ISSUE SH-23. |
+| E-084 | SR `SlippageRecorder.__init__` | CONFIRMED (with a note) | MATCH SH-51, SH-33; ISSUE SH-26, SH-27. The two subscriptions at SR L113-114 are also the subject of proposed SH-59 (no `OrderPartiallyTerminated` subscription; section C). |
+| E-085 | SR `_on_order_filled` | CONFIRMED | MATCH SH-52, SH-42; ISSUE SH-18, SH-21, SH-24. |
+| E-086 | SR `_record_context` | CONFIRMED (with a note) | MATCH SH-41; ISSUE SH-16, SH-17, SH-19, SH-25. The quote read at SR L159 is also the subject of proposed SH-58 (section C). |
+| E-087 | SR `_on_position_closed` | CONFIRMED | MATCH SH-50; ISSUE SH-16, SH-23, SH-24. |
+| E-088 | SR `build_trade_slippage_row` | CONFIRMED | MATCH SH-43, SH-44; ISSUE SH-22, SH-23. |
+| E-089 | SR `build_trade_slippage_row._pct` | CONFIRMED | MATCH SH-43. |
+| E-090 | SR `_enrich_order` | CONFIRMED | MATCH SH-52; ISSUE SH-16, SH-20. |
+| E-091 | SR `_fetch_trade` | CONFIRMED | MATCH SH-50; ISSUE SH-16. |
+| E-092 | ST `ShadowTracker.__init__` | CONFIRMED | MATCH SH-30, SH-31 (plain MATCH, section A), SH-34; ISSUE SH-06, SH-08, SH-11. |
+| E-093 | ST `set_instrument_cache` | CONFIRMED | MATCH SH-48. |
+| E-094 | ST `is_tracking` | CONFIRMED | MATCH SH-36, SH-37; ISSUE SH-04. |
+| E-095 | ST `on_tick` | CONFIRMED (with a note) | MATCH SH-48; ISSUE SH-03, SH-09, SH-10. Proposed SH-57 (section C) adds the delay of the feed's consumer thread by the synchronous close run from `on_tick` (ST L262-265). |
+| E-096 | ST `_on_position_closed` | CORRECTED (record added; outcome kind unchanged) | MATCH SH-46, SH-32; ISSUE SH-07, SH-11, SH-14, SH-23; add ISSUE SH-01: the cascade's cap test `1 < self._max_innings` is in this function (ST L403). |
+| E-097 | ST `_on_eod_complete` | CONFIRMED | MATCH SH-55; ISSUE SH-05, SH-06, SH-07. |
+| E-098 | ST `_start_simulated_inning` | CONFIRMED | MATCH SH-47; ISSUE SH-01 (inning number `prev + 1` with no cap of its own, ST L485), SH-03 (late registration, ST L526-527). |
+| E-099 | ST `_close_inning` | CORRECTED (record added; outcome kind unchanged) | MATCH SH-56; ISSUE SH-03, SH-04, SH-05, SH-14; add ISSUE SH-01: the cascade's cap test `inning.inning_number < self._max_innings` is in this function (ST L606). Proposed SH-57 also lies here (the UPDATE under the lock, the cascade's `fetch_all` and the alert on the caller's thread). |
+| E-100 | ST `_compute_sl_tgt` | CONFIRMED | ISSUE SH-11, SH-13 (SH-13's severity corrected, section A). |
+| E-101 | ST `_send_alert` | CONFIRMED | ISSUE SH-15. |
+| E-102 | ST `_now` | CONFIRMED | MATCH SH-49. |
+| E-103 | ST `_today_ist` | CONFIRMED | MATCH SH-49. |
+| E-104 | ST `_check_hit` | CONFIRMED | MATCH SH-45; ISSUE SH-09. |
+| E-105 | ST `_calc_pnl` | CONFIRMED | MATCH SH-45. |
+| E-106 | ST `_derive_sl_tgt_from_strategy` | CONFIRMED | ISSUE SH-11 (unreachable on the committed wiring: no `strategies` argument at main.py L2946-2958). |
+| E-107 | ST `_parse_ts` | CONFIRMED | MATCH SH-49; ISSUE SH-14. |
+| E-108 | ST `_make_naive` | CONFIRMED | MATCH SH-49. |
+
+### B.5 Areas, flows and statements (14 lines)
+
+| Manifest line | Item | Verdict | Note |
+|---|---|---|---|
+| G | STUDY 8.1 | CONFIRMED | SH-30, SH-33, SH-51; SH-06, SH-10, SH-34 cover construction (main.py L2946-2961, L3093-3101), the dispatcher (main.py L2964-2969) and the EOD-log read. |
+| G | STUDY 8.2 | CONFIRMED (with a note) | SH-16 to SH-21, SH-41 to SH-44, SH-50 to SH-52; proposed SH-58 and SH-59 (section C) add two recorder routes. |
+| G | STUDY 8.3 | CONFIRMED | SH-01 to SH-15, SH-45 to SH-49, SH-55, SH-56. |
+| G | STUDY 8.4 | CONFIRMED (with a note) | SH-04, SH-26, SH-27, SH-32, SH-51; proposed SH-59 adds the `OrderPartiallyTerminated` event, which no AU6 subscriber receives (broker/order_monitor.py L1037-1050). |
+| G | STUDY 8.5 | CONFIRMED | SH-36, SH-37, SH-39, SH-54 (is_tracking at signals/signal_processor.py L928, L2048, L2405; get_price_band at orders/order_placer.py L983-991). |
+| G | STUDY 8.6 | CONFIRMED | SH-03, SH-22 to SH-25, SH-40, SH-50. |
+| G | STUDY 8.7 | CONFIRMED | SH-05, SH-07, SH-08, SH-27, SH-31, SH-34, SH-55. |
+| G | STUDY 8.8 | CONFIRMED | SH-01, SH-11, SH-35, SH-38, SH-39. |
+| G | STUDY 8.9 | CONFIRMED (with a note) | SH-04, SH-10, SH-13, SH-14, SH-16, SH-18, SH-32, SH-49, SH-53; proposed SH-57 adds the publisher and feed-consumer delay (the STUDY's P6-S119, added at the STUDY's check, names it; no draft record does). |
+| G | STUDY 8.10 | CONFIRMED (with a note) | SH-12, SH-28 (now MATCH, section A), SH-54; checker's git grep confirms scripts/reconstruct_excursions.py names none of the four tables (exit 1). |
+| G | STUDY 8.11 | CONFIRMED (with a note) | Table 2.3; the R-04 row changes with SH-28 (B-113 above). |
+| G | STUDY 8.12 | CONFIRMED (with a note) | Tables 2.1 and 2.2 and SH-29; A-183 and A-197 change (above). |
+| G | STUDY 8.13 | CONFIRMED | Section 5 and section 12; P6-S142 carried as answered by the approved index (evidence file L1700-1710: "Answered by the approved index (Round 6 record, section 4, H5-1; P7-S131; STUDY section 19.2)"); STUDY section 19 has no line in the slice. |
+| G | P6-S001..P6-S143 + P6-M01..P6-M03 (146) | CORRECTED | The draft states "Statements without a source or wrong at the baseline: none found beyond the corrections the STUDY's own check already made". The checker finds two: P6-S120 (evidence file L1198) and P6-S140 (L1678) call capital/fund_manager.py's lock and `release_used` A13's, while A11_SOURCE_FILE_INVENTORY L112 gives the file to A09 ("A09 (index L129)"); and P6-S123 (3) lists ST L245 and L248-249 among the tick path's uncaught raise points, which ticks from the committed feed cannot reach (data/live_feed.py L293-300 build floats; L576-586 drop a None or 0.0 `last_price`). Both go to section I. The draft itself repeats the first in SH-04 and the second in SH-10 and SH-48 (section A). |
+
+### B.6 E-ID and FH outcome check
+
+- E-IDs: 31 of 31 have an outcome in draft section 2.4; 29 CONFIRMED, 2 CORRECTED (E-096 and E-099: SH-01 added); every cited
+  record exists and covers code in the function. No E-ID is left without a record.
+- FH rows: the slice has none (section F, 0 lines); draft section 2.5 says "None": CONFIRMED. No FH-36, FH-37 or FH-38 row is in
+  AU6's slice; SH-27's and P6-S103's mention of FH-37 (A10's fill-map rehydration) is a citation only and re-audits nothing.
+
+Section B totals (94 slice lines): A 30 (CONFIRMED 28, CORRECTED 2: A-183, A-197); B 18 (CONFIRMED 17, CORRECTED 1: B-113); D 1 (CONFIRMED 1); E 31
+(CONFIRMED 29, CORRECTED 2: E-096, E-099); G 14 (CONFIRMED 13, CORRECTED 1: the statement-range line). Total CONFIRMED 88,
+CORRECTED 6.
+
+STATUS: DONE
 
 ## Section C — Proposed new records (full form) and missed items
 

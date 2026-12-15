@@ -39,9 +39,22 @@ STATUS: IN PROGRESS
 
 ## Section C — Proposed new records (full form) and missed items
 
+Running notes (to be written in full form): (1) proposed SH-57: the tracker's synchronous work on the feed's consumer
+thread (ST L262-265 into `_close_inning`: UPDATE under the RLock with SQLite busy timeout 30 s, core/state_store.py L112;
+cascade `fetch_all` L611-615; `_send_alert` trades read and `notifier.send`, L705-708, L737-742) delays the consumer;
+data/live_feed.py L36 `TICK_QUEUE_CAPACITY = 10_000`, L303-312: when the queue is full the feed calls
+`soft_kill("LIVEFEED_QUEUE_FULL")` (A13); no draft record names this consequence (SH-04 names only waits).
+
 STATUS: IN PROGRESS
 
 ## Section D — Intent-source re-search (one row per Document 04 section 5.1 family); added sources; corrections to cited sources
+
+Running list of added sources (final table below when the section is done): AU6C-IS-001 spec L18-19 ("SIMULATES innings
+2 and 3 (up to 3 total)"; SH-01); AU6C-IS-002 spec L119-126 (SH5: "ltp = tick["last_price"] / hit = _check_hit(inning,
+ltp) / if hit: _close_inning(inning, ltp, exit_reason=hit)"; SH-09). Candidate to assess: docs/SYSTEM_MAP.md L83 (legacy
+technical banner of 25-Jul-2026 on the tracker disable: "It still constructs and still subscribes to the bus (`:190-191`
+unconditional) — both handlers no-op."; "THE 141 FABRICATED `innings` ROWS ARE VOID"; "`shadow_tracker.enabled` (never
+logged ...)").
 
 STATUS: IN PROGRESS
 
@@ -62,5 +75,10 @@ STATUS: IN PROGRESS
 STATUS: IN PROGRESS
 
 ## Section I — Records observations (not counted; nothing changed)
+
+Running notes: (1) P6-S120 and P6-S141 call capital/fund_manager.py's lock A13's code; the file is A09's
+(A11_SOURCE_FILE_INVENTORY L112), the daily-loss kill sequence A13's (from SH-04). (2) P6-S123 (3) lists ST L245 and
+L248-249 among the tick path's uncaught raise points; for ticks from the committed feed these cannot raise
+(data/live_feed.py L293-300, L576-586) (from SH-10).
 
 STATUS: IN PROGRESS

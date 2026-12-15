@@ -6,3 +6,5 @@
 15-Dec-2026 11:30 IST AU6 checker CONTEXT COMPACTION detected: last saved point section A, records SH-01-SH-05 (check file status IN PROGRESS, continues at SH-06; backup be770a6c1a1e6e0238c08d2fa023f071edc2ccce); checks repeated since: none; work after the last save: unsaved code re-proof notes for SH-06 onward held only in working context, nothing written to the check file
 15-Dec-2026 12:23 IST AU6 checker resumed at section A, records SH-01-SH-05 checked (continues at SH-06); all 23 pins and checks (i) to (v) MATCH
 15-Dec-2026 12:23 IST AU6 checker backup 'AU6 checker resumed': SAVED AND VERIFIED wip/a11-fieldwork @ 8568fc89a8c94ef8e05aac863974b1630b745038
+15-Dec-2026 12:27 IST AU6 checker DEVIATION: at about 12:27 IST a no-op shell command that would have started 'python3 -I -B -' on empty standard input (forbidden by the prompt) was issued by mistake; the permission system denied it and nothing ran; no file was read or written by it
+15-Dec-2026 12:27 IST AU6 checker section A in progress; records SH-06-SH-10 checked (CONFIRMED 2, CORRECTED 3); running notes added to sections C, D and I

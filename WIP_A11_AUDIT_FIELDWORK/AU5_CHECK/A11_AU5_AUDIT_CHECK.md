@@ -10,7 +10,7 @@
 - Checker end: (pending)
 
 ## Section A — Record verdicts
-STATUS: IN PROGRESS, continues at GT-41 (GT-41 to GT-50 checked, verdicts being written)
+STATUS: IN PROGRESS, continues at GT-46 (GT-46 to GT-50 checked, verdicts being written)
 
 Every cited file:line below was opened at 970aabf by this checker (static reading only; every git grep carried the four
 D-07 exclusions). Abbreviations as the draft: CG orders/cnc_gtt.py; CGM orders/cnc_gtt_monitor.py; FEE
@@ -61,6 +61,11 @@ core/config_loader.py. "Draft" = the AU5 writer's draft (SHA-256 84fe85d8...). C
 | GT-38 | CONFIRMED | CG L123-124, L131-138 (`modify_gtt(gtt_id=existing, ...)` else `place_gtt(tag=tag, ...)`), L140-141; no product passed, so ZA's default "CNC" applies (ZA L713, L768), agreeing with SYS L157-160; ZA place_gtt never uses `tag` (L702-754; A04 OA-24); `gtt_for` (CG L87-89) has no non-test caller (git grep `gtt_for(`). |
 | GT-39 | CONFIRMED | CG L166-187 as described; main.py L3039 runs on the main thread before FEE (L3040) and before `order_monitor.start()` (L3960); no other path calls `place_for_fill` before then (callers: FEE L153, CGM L633, A19's script only). Two ACTIVE rows leave the last row read in the cache (CG L180-185; no ORDER BY in SS L2382). |
 | GT-40 | CONFIRMED | CGM L108-156 order as described: drain L119-120; gather L122; exception branch L441-445 (ERROR log, WARNING "GTT reconcile deferred") and return L123-125; rows once L128; paper announcement returns [] outside PAPER (L393-394); M2 L135-142; rows skipped L144-146; ladder L147; sweep L150; `_alert` L742-750. Test `test_broker_unavailable_defers_no_crash` (tests/unit/test_cnc_gtt_monitor.py L291-305) states exactly the deferral and "nothing acted on" as quoted. Severities match the SYSTEM_MAP P2 entry (docs/SYSTEM_MAP.md L1388, STEP 6). |
+| GT-41 | CONFIRMED | Healthy CGM L510-512 (touch SS L2414-2421); fired and flat L504-506; gate SS L2430-2434 (predicate L2433); 0-row result cleans and returns "gtt_exit_dup" with no release or publication (CGM L552-556). `mark_trade_closed_gtt` has one caller (CGM L552; git grep), so the "duplicate observer" is a repeated monitor pass. Tests at tests/unit/test_cnc_gtt_monitor.py L113 and L145 exist with the names given. |
+| GT-42 | CONFIRMED | CGM L567, L572-580 (literal "CNC" L577), L582-588 (`PRODUCT_TO_INTENT.get("CNC", "DELIVERY")` L584), L591-593; SS L2459-2465 (predicate L2464) admits the row the gate just labelled "GTT_EXIT" (CGM L552); main.py L3120 passes the shared calculator. Quotes CGM L568-571, L589-590, main.py L3120 right. |
+| GT-43 | CONFIRMED | CGM L314-358: active filter L324-327; cap alert L329-334 (constants L50-51); skip of pass-ACTIVE ids L337-338; row-less GTT logged "unknown_gtt_left_alone", never deleted (L339-346); a GTT with a row: forensic log, WARNING "Orphan GTT cleaned", `_safe_delete_gtt` (L347-357). Tests at tests/unit/test_cnc_gtt_monitor.py L237, L250, L264 exist with the names given. Depends on P7-S130 for the unknown-GTT branch: supported (STUDY 19.1 P7-S130 names "logged by the orphan sweep (CGM L339-346)"); the MATCH result does not turn on the open question (section G point 2). |
+| GT-44 | CONFIRMED | Inserts CG L210-215, L217-221, CGM L234-240, all through SS L2314-2343 (needs_review 0; `last_verified_at = created_at`, L2338-2342); reads `get_active_gtt_states` at CG L174, CGM L128, ORC L866; `get_gtt_state_by_id` (SS L2384-2392, int key with fallback) at CGM L190, L339; `get_active_gtt_for_trade` (newest ACTIVE, SS L2370-2377) at CGM L224, L683; CHECK core/schema.sql L1229-1231. SS L2380-2381 quoted right. |
+| GT-45 | CONFIRMED | `get_trades` in CG and CGM: one call, CGM L696; L372 is in a docstring; fields `tradingsymbol`, `transaction_type`, `quantity`, `average_price` read at L697-701; swallow L702-703. |
 
 ## Section B — Disposition verdicts (slice lines), E-ID and FH outcome check
 STATUS: IN PROGRESS

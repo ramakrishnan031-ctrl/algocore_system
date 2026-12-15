@@ -17,7 +17,7 @@ STATUS: IN PROGRESS
 
 ## 3. ISSUE and UNKNOWN records
 
-STATUS: IN PROGRESS (records are added in order; continues after the last record below)
+STATUS: IN PROGRESS, continues after LC-14 (records are added in order)
 
 Form: BRIEF_AUDIT_COMMON section 6. Every code fact below was re-proved by this writer at 970aabf (file:line given);
 STUDY statements and part records are leads ("lead: <ID>"). A part record cited as covering a subject keeps its own
@@ -628,7 +628,18 @@ STATUS: IN PROGRESS
 
 ## 8. Draft questions about intent for Rama (NOT asked)
 
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (questions are added with the records that need them)
+
+Nothing here is asked or raised; each question is tied to a record and decides nothing.
+
+| ID | Question (plain wording) | Record |
+|---|---|---|
+| Q-01 | When the emergency exit (and, if it were switched on, the structure exit) marks a trade as "exiting", was that mark meant to apply only while the trade is still open, as the kill switch's own mark does? | LC-01 |
+| Q-02 | Were the different ways a position can be exited (stop or target fill, the emergency exit, the target retry, the exit retry, the GTT monitor) meant to coordinate so that only one of them acts on a trade at a time? | LC-02 |
+| Q-03 | If the process stops just after the broker accepts a protective or closing order but before the system records it, how was that order meant to be found again on the next start? | LC-03 |
+| Q-04 | If an entry order is still working when the process stops and fills after the restart, was the system meant to place its stop and target at that point? | LC-05 |
+| Q-05 | Were failures that the system only writes to its log files (for example a fill that could not close a trade) meant to reach you as an alert? | LC-08 |
+| Q-06 | When the first target retry finds no stop yet (for example while a recovery stop is still being placed), was the retry meant to wait and try again rather than give up? | LC-10 |
 
 ## 9. Intent sources cited
 
@@ -674,11 +685,41 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (AU7's own rows are complete for LC-01 to LC-14; the parts' pointers are complete)
+
+The three items stay OPEN FOR RAMA (STUDY section 19.1); nothing here answers them, chooses an owner topic, relabels
+them, or broadens or narrows A11. P7-S131 stays answered (STUDY 19.2); P7-S119 to P7-S128 stay allocation notes (STUDY
+19.3), carried unchanged.
+
+AU7's records:
+
+| Record | Depends on | Why | What does not depend on it |
+|---|---|---|---|
+| LC-03 | P7-S130 (OPEN FOR RAMA) | its GTT-route MATCH part relies on the adoption prepass (CGM L159-253), a mechanism that P7-S130's facts name | the OP-route ISSUE |
+| LC-07 | P7-S132 (OPEN FOR RAMA), SQ2 | the A11-side facts of the route between the shutdown event (main.py L1629) and the order monitor's stop (main.py L1774) where a rate-limit abort sends a first placement to the emergency exit and the hard kill; which topic examines the route is open | the A11-side facts |
+| LC-11 | P7-S132 (OPEN FOR RAMA), SQ1 | its A12-placed-exit part: the A11-side facts of CHECK1's CLOSED_MANUAL closure of A11 trades by exits that A12 places; which topic follows the classification, costs and capital release is open | the CHECK4 part |
+
+The parts' dependent records (pointers; not re-audited; the checks' verdicts applied):
+
+| Item | Part records | Source |
+|---|---|---|
+| P7-S129 | GT-03 (AU5) | AU5 section 10, CONFIRMED by the AU5 check (F.6) |
+| P7-S130 | RQ-27 (AU2); GT-02 (exit-retry half), GT-04, GT-06 (part (4)), GT-08, GT-23, GT-32, GT-43 (MATCH), GT-47 (MATCH) (AU5) | AU2 section 10 (CONFIRMED for RQ-27); AU5 section 10, CONFIRMED (9 records with GT-03); proposed GT-51 (AU5 check; unresolved) would add one mark |
+| P7-S132 SQ1 | XF-32 (get_trade route), XF-48 (A12-placed exits) (AU4); XF-18 is SQ3 | AU4 section 10 as corrected by the AU4 check (XF-09 dropped; three records: XF-18, XF-32, XF-48) |
+| P7-S132 SQ2 | FP-02 (AU1); RQ-29, shutdown-abort part (AU2) | AU1 section 10 (CONFIRMED); AU2 section 10 as corrected by the AU2 check (RQ-06 removed) |
+| P7-S132 SQ3 | XF-18; XF-32 (get_trade route) (AU4) | AU4 section 10 (as corrected) |
+| none | AU3, AU6: no record depends on any of the three | AU3 and AU6 sections 10, CONFIRMED |
 
 ## 11. Records observations (not counted)
 
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS (observations are added as found)
+
+No record of another topic, no STUDY statement and no technical record is changed by these notes.
+
+| ID | Where | Observation |
+|---|---|---|
+| O-01 | AU4's XF-48 and section 10 (as corrected by the AU4 check) list XF-32 and XF-48 under P7-S132 SQ1 and XF-18 and XF-32 under SQ3 | Pointer only: AU7's section 10 follows the corrected lists; nothing in AU4 is changed. |
+| O-02 | orders/order_reconciler.py L4088-4089 (A12's file) against alerts/critical.py L65 and scripts/alert_watcher.py (A14's) | The comment says alert_watcher relays CRITICAL log lines to Telegram; the relay writes and reads sentinel files (alerts/critical.py L65), as the STUDY's section 14 lead already notes (Round 4 record, section 6). Used by LC-08; for the topic that owns alerting. |
 
 ## 12. Scope notes and open points for Claude
 

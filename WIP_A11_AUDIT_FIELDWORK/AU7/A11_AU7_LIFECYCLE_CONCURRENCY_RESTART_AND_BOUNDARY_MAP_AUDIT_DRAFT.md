@@ -13,7 +13,7 @@ STATUS: IN PROGRESS
 
 ## 2. Disposition of every allocated item
 
-STATUS: IN PROGRESS (2.1 and 2.3 written; 2.2, 2.4, 2.5, 2.6 follow)
+STATUS: IN PROGRESS (2.1 to 2.5 written; 2.6 follows)
 
 Every line of inputs/allocation/AU7_ALLOCATION.txt has exactly one row below, whose first cell begins with the line's
 key. A pointer ("pointer to XF-18, counted there") is a disposition by a part record that covers the subject in full
@@ -42,6 +42,36 @@ checks give them (CONFIRMED: the draft applies; CORRECTED: the check's text appl
 | A-016 P7-S118 point 16 | `smart_tgt.enabled`'s stated intent is not applied | CONFIRMED: SYS L642 and CL L1687 state the gate; OP's gate (OP L2204-2208) does not read the key and STM gets `enabled=True` (main.py L2979); pointer to SB-01 (AU3; CONFIRMED) and FP-10 (AU1; CONFIRMED), counted there | SB-01, FP-10 |
 | A-017 P7-S118 point 17 | Status sets written as literals differ between A11 modules (unreached modules) | CONFIRMED: LC-14 (with the reached OP part and the unreached BEM, SBM, SEM parts labelled) | LC-14 |
 | A-018 P7-S118 point 18 | A broker action precedes its local record on every A11 placement | NARROWED: confirmed on the four OP routes (first placement, TGT retry, exit retry, emergency exit); on the GTT route the adoption prepass binds a broker GTT with no row (CGM L159-253), as CG L143-144 states (MATCH part) | LC-03 |
+
+### 2.2 UNKNOWN items allocated to AU7 (slice section D) and the part-level H34 list
+
+Both legacy machines are terminated and no runtime evidence is in scope (plan REV1 section 5.1): every item below stays
+UNKNOWN / NOT ESTABLISHED. The static side checked is listed; where the static code itself shows a defect, the separate
+ISSUE record is named (its runtime part kept UNKNOWN).
+
+| Item | Static side checked (970aabf) | Result | Separate static record(s) |
+|---|---|---|---|
+| D-U-01 A11-U-01 | Committed switches and values (FACT about the file): `structure_exit_enabled: false` (SYS L634), `shadow_tracker.enabled: false` (SYS L504), `smart_tgt.enabled: true` (SYS L642), `tgt_retry.enabled: true` (SYS L487), `delivery_enabled: true` (SYS L155); every A11 key's reader and committed value in section 2.6.1 | UNKNOWN / NOT ESTABLISHED (production configuration) | LC-18, LC-20, LC-21 (MATCH, static); SB-01 |
+| D-U-02 A11-U-02 | Which paths are reachable at the committed values (section 2.6, row "STUDY 9.1"); three committed DELIVERY strategies (positional_momentum_long.yaml L10-12 and two others, lead AU4); STM's recovery reads `smart_tgt_state` at start (STM L173) | UNKNOWN / NOT ESTABLISHED (occurrence of any DELIVERY entry, LTP-validation error, exit retry, emergency exit or hard kill; rows at any start) | LC-16, LC-04 |
+| D-U-03 A11-U-03 | The guards and windows between paths (no shared per-trade lock; EXITING written after the order and read by no A11 path, OP L3823, L3960); TRM's first backoff against A12's adoption (TRM L244-246; SS L1647-1652) | UNKNOWN / NOT ESTABLISHED (interleavings) | LC-02, LC-10 |
+| D-U-04 A11-U-04 | What deduplicates repeated events: the close compare-and-swaps (OM L661, SS L2433, SS L1818); no idempotency key read before any A11 broker call (lead P7-S035) | UNKNOWN / NOT ESTABLISHED (republished events; the broker's handling of repeated or crossing actions) | LC-24 (MATCH); LC-02 |
+| D-U-05 A11-U-05 | The A12 handoff points as A11 meets them (section 2.6.5, A12 row): CHECK9's guard, the adoption flag, CHECK4, CHECK1 | UNKNOWN / NOT ESTABLISHED (which handoffs occurred) | LC-09, LC-10, LC-11 |
+| D-U-06 A11-U-06 | The sources each A11 decision reads and the divergent writers (LC-15); a placement before its record (LC-03); the post-restart ENTRY fill with no fill-map entry (LC-05) | UNKNOWN / NOT ESTABLISHED (disagreement for any trade) | LC-15, LC-03, LC-05 |
+| D-U-07 A11-U-07 | The synchronous A11 work on the order monitor's poll thread (exit-fill close, first placement with its broker calls; section 2.6.2) and the limiter's wait and abort (broker/rate_limiter.py L236-244); R-16 A10 AL-10 stays UNKNOWN (added side, section 2.3) | UNKNOWN / NOT ESTABLISHED (durations) | none (no defect shown by the code alone); LC-07 for the abort route |
+| D-U-08 A11-U-08 | Start-up and shutdown order (section 2.6.3); what a stop leaves (LC-03, LC-05, LC-06; RQ-27 for the exit-retry queue); the shutdown window's entry fill (LC-07) | UNKNOWN / NOT ESTABLISHED (whether a start-up stopped part-way, what a stop left, an entry fill in the window) | LC-03, LC-04, LC-05, LC-06, LC-07 |
+| D-U-09 A11-U-09 | Each escaping path's final handler (section 2.6.4); CGM's payload reads before its try (GT-25); handlers write log records only (LC-08) | UNKNOWN / NOT ESTABLISHED (occurrence; other payload shapes; whether logs were watched) | LC-08, LC-07; GT-25 |
+| D-U-10 A11-U-10 | No `isfinite`, `isnan` or `isinf` in the A11 paths; positivity tests treat NaN and +inf oppositely; tick getters differ | UNKNOWN / NOT ESTABLISHED (whether such a value reached an A11 path) | LC-12, LC-13 |
+| D-U-11 A11-U-11 | The trigger and CHECK constraints as committed in core/schema.sql (L152-160, L291-299, L343-346) and their effect on A11 writes | UNKNOWN / NOT ESTABLISHED (whether the production database carried them) | LC-19 (MATCH, static), LC-01 |
+| D-U-14 A11-U-14 | The adapter methods A11 calls exist on the passed adapter (LC-22); the A11 code does not read the broker's answer after `place_order` beyond the returned id (lead P1-S079; LC-03); part records for each answer: RQ-23 (None id cancel), RQ-20 (MARKET without the band), GT-09 (empty answers as data), XF-13 (modify at 0.0); L1-039 and L1-041 stay UNKNOWN (GT-29, GT-30) | UNKNOWN / NOT ESTABLISHED (the broker's and the SDK's answers) | none new (the parts' records stand) |
+| D-U-17 A11-U-17 | The orders table's only key is `order_id` (core/schema.sql L315-316) with plain indexes on `trade_id`, `status` and `leg` (L370-377): no constraint limits a trade to one ENTRY or one accepted SL row; R-07 stays UNKNOWN (A10's) | UNKNOWN / NOT ESTABLISHED (row multiplicity at run time) | none (the parts' P3 and P4 items stand: AU3 and AU4 records) |
+| D-U-18 A11-U-18 | No test, script run or legacy runtime claim is used as evidence in this part; the legacy texts cited are HISTORICAL; L1-032 stays UNKNOWN (GT-28, AU5) | UNKNOWN / NOT ESTABLISHED | none |
+
+Part-level H34 list (STUDY section 17 map; slice section D note):
+
+| H34 statement | Static side | Result |
+|---|---|---|
+| P7-S116 (1) to (11) | Each item is the D-U row of the same number above (A11-U-01 to A11-U-11), with the static side checked there | UNKNOWN / NOT ESTABLISHED, each kept |
+| P7-S117 | The parts' own H34 lists stand as their records (P1-S158; P2-S206 and P2-S207; P3-S115 to P3-S118; P4-S185; P5-S117; P6-S137); nothing in AU7 turns any of them into a FACT | FACT about the lists (carried); their items stay UNKNOWN / NOT ESTABLISHED in the parts |
 
 ### 2.3 Inherited items and records (slice section B), Open Issues Register entries (slice section C) and added sides
 
@@ -125,6 +155,17 @@ Nothing is answered, re-asked, closed or re-owned; A11's side only.
 | C-b2 A10-34 | EV-HO: "(reference only)" | reference only | reference only |
 | C-b3 A10-37 | EV-HO: "(reference only)" | reference only | reference only |
 | C-b4 A10-40 | EV-HO: "(reference only)" | reference only | reference only |
+
+### 2.4 Function coverage (slice section E)
+
+None allocated (slice section E is empty). The functions met on the cross-part paths are audited in the parts' 2.4
+tables; AU7 cites them by file:line in its records.
+
+### 2.5 FH coverage (slice section F)
+
+| Row | Branches | Outcome | Citing record(s) |
+|---|---|---|---|
+| FH-37 | A10's fill-map rehydration, OP `rehydrate_fill_map` (OP L773-839; called at main.py L3955 after the order monitor's rehydration at L3952); the one fact relied on: it rebuilds SL, TGT and EOD legs only (OP L819-820) from rows selected by status (core/state_store.py L1074-1075) | cited only (D-49, D-52 D1); A10's side is not re-audited | LC-05 (an ENTRY leg is watched again by the monitor but not put back in the fill map); LC-03 (a broker order with no row cannot be rebuilt); LC-16 (a rehydrated exit leg carries the stored `order_protocol`, OP L830, so a DELIVERY trade's LIMIT_TRIPLE leg is costed as MIS) |
 
 ## 3. ISSUE and UNKNOWN records
 

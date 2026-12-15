@@ -1073,7 +1073,28 @@ dispositions in section 2 point to the part records.
 
 ## 5. Handoffs to other topics
 
-STATUS: IN PROGRESS
+STATUS: DONE
+
+What A11 hands to or cites from each topic; nothing in any other topic's records or Open Issues Register entries is
+changed, reclassified, answered or closed. The full crossing list is section 2.6.5.
+
+| Topic | Their ID(s), if any | What A11 hands or cites |
+|---|---|---|
+| A01 | C14, C15 (L1-002, L1-003); S-28, S-29 (R-17, R-18); M2 A05 CA-10's call sites | The A11 effects of the start-up and shutdown order (LC-04, LC-06, LC-07; section 2.6.3); the signal-handler placement and the unguarded late steps are A01's (cited, not changed) |
+| A02 | K-12, K-21, T-07, K-47 (L1-012, L1-013, R-01, R-20) | A11's reads, floors, casts and units per key (section 2.6.1; LC-20, LC-21); the definitions and key names stay A02's |
+| A03 | H-09, H-28, R-01, R-09, R-25, R-42 (R-03, R-26, R-05, R-06, R-35, R-36); OIR A03-03, A03-17, A03-22, A03-30, A03-31, A03-33, A03-34, A03-36, A03-37, A03-38 | A11's own writes, reads and predicates on `trades`, `orders` and `gtt_state` (LC-01, LC-14, LC-15, LC-19, LC-24); the trigger, the CHECK constraints and the store methods stay A03's |
+| A04 | CG-12, CL-17, RD-07, MO-25, CS-18 (L1-054, R-08, R-11, R-12, R-39); OIR A04-17, A04-19, A04-20, A04-26 | The adapter calls and arguments at A11's call sites (LC-22), the absence of any A11 `get_open_orders` caller (LC-17), the status sets A11 copies (LC-14), the rate limiter's abort as A11 meets it (LC-07); the adapter, the monitor, the limiter and the mapping stay A04's |
+| A05 | FB-01, FB-02, FB-07, FB-14, XC-04, IN-09, CA-10 (L1-063 to L1-067, R-14, M2); OIR A05-02, A05-12 to A05-14, A05-20 to A05-22, A05-55 | No A11 reader of the F&O ban list (LC-23); A11's tick getters, quote keys and literals (LC-12); the feed's callback isolation as A11 relies on it (section 2.6.2); IN-09 stays UNKNOWN |
+| A06, A07 | OIR A06-08 (C-23) | No direct crossing: A11 receives a trade only through A10's fill handling |
+| A08 | OIR A08-22, A08-31 (C-24, C-25) | SEM's import of `_strong_close` and its zone reads (unreached); pointers to AU4's XF-44 and XF-17 |
+| A09 | PD-14, PD-03 (L1-085, M2) | The exit callers' handling of non-finite prices (LC-13) and the rounding implementations A11 uses (LC-12); the release arithmetic and FH-36's formulas stay A09's (cited only) |
+| A10 | AX-10, AL-10 (R-54, R-16 added side); FH-36, FH-37, FH-38 | The receiving side of the filled entry (LC-05, LC-16; section 2.6.5 A10 row); FH-37 cited only (section 2.5); the entry side and the rebuild stay A10's |
+| A12 | the fourteen handoff points (lead P7-S044); P7-S132 SQ1 | CHECK9's guard against A11's emergency-exit row (LC-09), the adoption flag and TRM's first attempt (LC-10), CHECK4 and CHECK1 on A11 trades (LC-11), the stuck-EXITING check (LC-01), the GTT reconcile call sites and their discarded result (section 2.6.4 row 7); A12's decisions stay A12's |
+| A13 | none | The hard kill after the emergency exit and its shutdown-window route (LC-07), A13's conditional EXITING write as the comparison source (LC-01); the kill switch stays A13's |
+| A14 | none | Whether A11's logged-only failures reach the operator (LC-08; O-02) |
+| A15 | OIR A03-36, A03-37's A15 side (pointers) | Readers of A11 state; the logger as the final destination of A11's escaping errors (LC-08) |
+| A16, A17, A19, A20 | none | No crossing relied on (section 2.6.5) |
+| A18 | none | Its runners stop before STM at shutdown (section 2.6.3); nothing relied on |
 
 ## 6. Totals
 

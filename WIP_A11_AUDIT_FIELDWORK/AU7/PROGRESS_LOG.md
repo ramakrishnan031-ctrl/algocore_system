@@ -30,3 +30,4 @@
 15-Dec-2026 16:19 IST AU7 writer section 2.6.3 done (start-up 17 rows, shutdown 8 rows, restart 11 rows)
 15-Dec-2026 16:20 IST AU7 writer section 2.6.4 done (escaping exceptions: 14 rows; ORC discards CGM reconcile labels recorded at ORC L437, L687)
 15-Dec-2026 16:22 IST AU7 writer section 2 done (2.6.5 boundary map: 19 topic rows; A10/A11 handoff and A12 14 points)
+15-Dec-2026 16:23 IST AU7 writer section 5 done (handoffs: 15 rows)

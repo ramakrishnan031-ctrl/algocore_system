@@ -28,3 +28,4 @@
 15-Dec-2026 16:15 IST AU7 writer resumed at section 2.6.1 done (records LC-01-LC-24 saved; continues at 2.6.2; sections 1, 2.6.2-2.6.5, 5, 6, 7, 12 and section 11 O-03 not written); resume pins 32/32 MATCH, checks (i) to (v) MATCH
 15-Dec-2026 16:18 IST AU7 writer section 2.6.2 done (threads, locks, dispatch: 10 rows; proposed SH-57 facts recorded without a result)
 15-Dec-2026 16:19 IST AU7 writer section 2.6.3 done (start-up 17 rows, shutdown 8 rows, restart 11 rows)
+15-Dec-2026 16:20 IST AU7 writer section 2.6.4 done (escaping exceptions: 14 rows; ORC discards CGM reconcile labels recorded at ORC L437, L687)

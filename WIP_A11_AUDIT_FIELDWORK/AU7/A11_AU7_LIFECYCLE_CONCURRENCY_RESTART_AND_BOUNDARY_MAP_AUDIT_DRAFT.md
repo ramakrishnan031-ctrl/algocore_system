@@ -264,7 +264,7 @@ Start-up, the steps that touch A11, in order:
 | 6 | L3807 | SEM block (flag false) | not built (SYS L634) | try (lead P7-S080 row 10) | LC-18 |
 | 7 | L3866 | `eod.post_wire_init()` (A12's) | A12's restart fire may square off before the monitor runs (lead P7-S080 row 11; pointer) | none | section 2.6.5 |
 | 8 | L3880 | `order_reconciler.reconcile_once()` (A12's), comment "DO NOT REORDER" (L3878) | CGM adoption prepass (ORC L691-707), recovery adopt with the TGT flag, A12's checks (pointer) | inside `reconcile_once` | LC-10, LC-11; GT-23 |
-| 9 | L3891 | `sweep_stale_orders()` (A12's) | non-terminal rows of terminal trades swept (lead P7-S037) | try, ERROR (L3890-3893) | XF-31 |
+| 9 | L3891 | `sweep_stale_orders()` (A12's) | non-terminal rows of terminal trades swept (lead P7-S037) | try, ERROR (L3890-3893) | none (A12's step) |
 | 10 | L3894-3899 | kill switch active: `store.close()` and `return 1` | no `_shutdown`: A12's threads started earlier (lead P7-S080 row 9) are not stopped by `_shutdown` (L1-002's subject) | n/a | B-002 |
 | 11 | L3922, L3947 | `candle_store.start()`, `live_feed.connect()` | "candle-store-timer" and "live-feed-consumer" threads (data/candle_store.py L113-116; LF L142-147) | none | B-002 |
 | 12 | L3952, L3955 | MON `rehydrate_from_store` (A04's); OP `rehydrate_fill_map` (A10's, FH-37) | the monitor watches every non-terminal row again (SS L1074-1075 select by status); OP puts back SL, TGT and EOD legs only (OP L819-820), with the stored protocol (OP L830) | none | LC-05, LC-16; FH-37 |
@@ -291,7 +291,7 @@ What a restart keeps, loses and re-verifies, per A11 item:
 
 | Item at the stop | Durable form | What the next start does (start-up step) | Records |
 |---|---|---|---|
-| Open position with resting SL and TGT legs | trades OPEN; orders rows | rows back in the monitor and the fill map (step 12); A12's checks against the broker (step 8) | LC-15; XF-31 |
+| Open position with resting SL and TGT legs | trades OPEN; orders rows | rows back in the monitor and the fill map (step 12); A12's checks against the broker (step 8) | LC-15; XF-31 (AU4: a resting row marked CANCELLED while live is not rehydrated) |
 | Protective or closing order accepted, row not yet written | none | no row and no fill-map entry: nothing on the A11 side finds it again; A12 sees it only through the broker's lists (pointer) | LC-03 |
 | ENTRY leg still working | orders row (ENTRY) | watched again by the monitor (step 12) but not put back in OP's fill map (OP L819-820): its fill finds no entry at OP's dispatcher | LC-05; FP-16; proposed FP-41 (AU1 check; unresolved) |
 | GTT of a DELIVERY trade | `gtt_state` ACTIVE | cache rebuilt (step 3); adoption prepass (step 8); CGM's start pass (step 14) | GT-32, GT-23 |
@@ -301,7 +301,37 @@ What a restart keeps, loses and re-verifies, per A11 item:
 | CGM pre-open queue; warn-once sets | none (CGM L94, L100, L104) | lost; found again on the next in-hours pass | GT-19, GT-32 |
 | STM registration | `smart_tgt_state` rows | recovered at step 15 (none written on the committed wiring) | SB-13; LC-04 |
 | A trade closed before the capital release ran | trades CLOSED | no A11 code repeats the release (capital rehydration at start is A09's; pointer) | LC-24 |
-| SR task queued but not run | none | lost | SH-26 |
+| SR task queued but not run | none | lost | SH-27 |
+
+#### 2.6.4 Escaping exceptions and their final handlers (STUDY section 13; H32)
+
+Classes (core/exceptions.py, re-proved): TradingSystemError subclasses Exception (L30); BrokerError (L158),
+OrderRejectedError (L166), SLUnplaceableError (L180), BrokerRateLimitError (L243) and BrokerRateLimit429Error (L261) are
+BrokerErrors; RateLimitAbortedError (L284) and EventDispatchError (L393) are TradingSystemErrors and not BrokerErrors.
+Every final handler below is an `except Exception` clause (so it catches each of these classes), except OP's
+`except ValueError` for a double close (OP L2379-2385, lead P7-S090) and `__main__`, which catches TradingSystemError,
+then Exception (main.py L4286-4293). The narrower A11-path handlers that decide a route: LIM's `except BrokerError`
+around the SL leg (log and re-raise) and around the TGT leg (SL-only result) (lead P7-S090: LIM L392-408, L475-490),
+so a non-BrokerError from the TGT leg (RateLimitAbortedError; the adapter's ValueError) escapes LIM with the SL live;
+CGM's parse try (TypeError, ValueError, AttributeError; CGM L267-275) after unguarded reads (CGM L261-265). No final
+handler sends a notifier message except where named; the log handlers write files and stdout only (LC-08).
+
+| # | Raised at (reached at the committed values?) | Route | Final handler (thread) | What is lost on the way | Records |
+|---|---|---|---|---|---|
+| 1 | Exit-fill handler steps outside its tries: the leg-to-reason lookup, `get_trade` (OP L2314) and the casts (lead P7-S091 row 1) (reached for every exit-leg fill) | OP's synchronous OrderFilled handler; EV collects the error and raises EventDispatchError (EV L325-345); MON publishes outside a try (lead MON L999-1012) | MON's per-order except, "order_monitor.process_order_failed" (MON L623-630) ("order-monitor") | the fill-map entry (popped before, OP L2294-2296); the close, the OCO cancel, the release and PositionClosed; no redelivery | XF-18 (depends on P7-S132 SQ3), XF-32; LC-08 |
+| 2 | Exit-fill guarded steps (cost, `close_trade`, OCO cancel, release, publication) (reached) | each step's own try | OP itself: a double close returns before the release (OP L2379-2385); any other close failure logs CRITICAL and returns (lead P7-S091 row 2) | on a close failure: the OCO cancel, the release and PositionClosed | LC-24, LC-08; XF-23 |
+| 3 | OrderStatusChanged subscribers: OM's handler (A10's), OP's (A10's file, A11 exit-leg branch) (reached on every transition) | EV (L338-345) | MON `_safe_transition`'s except, "order_monitor.status_changed_publish_failed", ERROR (MON L1343-1349) ("order-monitor"; main during `cancel_all_entry_orders` at shutdown, lead P7-S091 row 3) | OM: that event's orders-row write; OP: the exit-leg pop and log only | XF-19; LC-08 |
+| 4 | First protective placement: anything FEE, LIM or CG raises (reached for every entry fill) | OP `_place_limit_triple_exits`' `except Exception` (OP L2909) | OP itself: an LTP-validation error is queued for the exit retry (OP L2911-2919); every other exception logs CRITICAL, runs the emergency exit and fires the hard kill (OP L2921-2944) ("order-monitor"; main at shutdown) | the protective legs, which the emergency exit and A13's hard kill replace; where the TGT leg raises a non-BrokerError after the SL was accepted, the SL stays live with no orders row and no fill-map entry (lead P7-M01) | FP-01, FP-02 (depends on P7-S132 SQ2); LC-03, LC-07 |
+| 5 | Emergency exit's price step before its tries (OP L3904) (reached only through row 4 or the exit retry's failure branches) | leaves `_emergency_market_exit`; from row 4 it leaves the except block before OP L2944 | the handler of the calling event: MON L623-630 or L1343-1349; from the exit retry, row 6's | the emergency exit and, on the row-4 route, the hard kill | RQ-18; LC-13 |
+| 6 | Exit retry: store reads and the TGT-only call outside a try (lead RQ-09 as corrected: OP L3523, L3536, L3541; `resolve()` L3664); an SL-only LIM result on this route (lead P7-M02) (reached after an LTP-validation error) | `_retry_limit_triple_exits` from the feed callback (OP L3488-3489) | LF's per-callback except, CRITICAL (LF L605-618) ("live-feed-consumer"); for the SL-only result OP's persist except cancels the SL and fires the hard kill (RQ-11) | the entry retried and every later entry of the batch, each deleted from the queue before the loop (OP L3485, L3488-3489) | RQ-09, RQ-11, RQ-29 (depends on P7-S132 SQ2); LC-08 |
+| 7 | CGM payload reads before the parse try (CGM L261-265) and `_handle_row` with no per-row try (lead GT-25 as corrected) (reached: CGM wired) | `adopt_orphan_gtts`, `reconcile` | ORC's excepts, each ERROR: L705-707 (prepass), L686-689 (in-hours), L436-439 (start) ("order_reconciler_poll"; main at start-up); both `reconcile()` call sites discard the returned list of action labels (ORC L437, L687), whose docstring says "for logging/tests" (CGM L109); a broker-gather deferral alerts WARNING inside CGM itself (CGM L441-445) | the rest of that pass | GT-25; proposed GT-51 (AU5 check; unresolved) for the prepass's discarded labels |
+| 8 | TRM cycle steps outside the per-trade try (TRM L309-320) (reached) | `run_once` | `_loop`'s except, `_record_cycle_failure` (TRM L129-138): ERROR, and past the threshold a throttled CRITICAL alert through TRM's notifier (lead P7-S093) ("tgt-retry-manager") | the later candidates of that cycle until the next interval | RQ-03 |
+| 9 | SR handlers (reached) | EV asynchronous dispatch (EV L317-319) | `_run_async_handler`, ERROR (EV L354-365) ("ev_OrderFilled", "ev_PositionClosed") | that event's slippage row; no retry | SH-16; LC-08 |
+| 10 | ST handlers (dormant) | synchronous PositionClosed and EodSquareoffComplete subscribers (ST L194-195) | each publisher's wrap (lead P7-S091 row 10: OP, CGM, A12's ORC and eod) | nothing at the committed values (ST disabled) | SH-05 |
+| 11 | STM (recovered rows only) | candle callback; modify worker | the candle store's per-callback except; STM `_drain_modify`'s except (lead P7-S091 row 11) | that candle's evaluation; that modify | SB-16 |
+| 12 | Start-up: `smart_tgt.start()`, `tgt_retry_manager.start()` (main.py L3976-3977) | `main()`'s try/finally (main.py L2187-2190) | `__main__` (main.py L4286-4293), CRITICAL and exit (main) | `_shutdown` is not run; TRM not started if STM raises | LC-04 |
+| 13 | Shutdown steps | each step's own try (lead P7-S085) | `_shutdown` (main.py L1599) (main) | that step only | LC-06 |
+| 14 | A12's reconcile cycle (pointer) | `reconcile_once` | ORC L652-654, ERROR (main at start-up; "order_reconciler_poll") | the rest of that cycle (A12's) | section 2.6.5 |
 
 ## 3. ISSUE and UNKNOWN records
 

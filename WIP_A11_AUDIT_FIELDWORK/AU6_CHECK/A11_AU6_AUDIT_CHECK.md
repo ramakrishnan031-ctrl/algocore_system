@@ -72,7 +72,13 @@ checker's own at 970aabf.
 | SH-43 | CONFIRMED | SR L64-73 (docstring L67-69 exact), L195-244, L220-221, L28; core/schema.sql L1108-1112; docs/slippage_intelligence.md L13, L19-21; tests L39-49 (checker: 20.0, 15.0, None, 10.0) and L68-82 (checker: entry 484.60 - 481.50 = 3.10; distance 9.63; SL slip 471.87 - 471.50 = 0.37; (3.10 + 0.37) / 9.63 x 100 = 36.03; "LOSS"). |
 | SH-44 | CONFIRMED | SR L76-92 (docstring L77-78 exact); SYS L710-718; core/config_loader.py L2027-2029; SR L228; tests L54-63 (checker: each case gives the stated label; `[]` gives None). |
 
-STATUS: IN PROGRESS (continues at SH-45)
+| SH-45 | CONFIRMED | ST L788-810, L25-26, L775-787 (L786 exact); spec L128-136, L138-146, L280-287, L302-305; tests/unit/test_shadow_tracker.py L494-541 (six hit tests) and L779-809 (four P&L tests); ST L298-304; data/live_feed.py L576-586; core/schema.sql L123. The NaN statement is labelled INTERPRETATION. |
+| SH-46 | CONFIRMED | ST L273-274, L276-277, L280-289, L296-316, L347-355, L363, L366, L377, L383, L387-394, L397-398, L401-413; core/schema.sql L132-133 (`sl_initial`, `tgt_initial` the trades table's stop and target), L761; spec L64-85, L170, L273-277, L310 as quoted; ST L161-163. "MATCH for the parts named", with each difference sent to its own record, is right. |
+| SH-47 | CONFIRMED | ST L481-532 (INFO text L530-531 as quoted), L401-406, L604-609, L580, L632-638, L66-71 (L70 "2–3"); spec L87-107 and L327-330 as quoted; tests L1107 `test_is_real_flags`. |
+| SH-48 | CONFIRMED (with a note) | ST L199-201, L222-226, L228-243, L252-259, L262-265, L23-24; core/instrument_cache.py L238-251 (`InstrumentNotFoundError` for an unknown token); main.py L2441, L2961; spec L109-126, L317-319; tests L1079-1080, L1092-1093 (docstrings as quoted). Note: the row's pointer "L245-249 (`float` of LTP, bid and ask, outside the try: SH-10)" carries SH-10's error: on the committed feed those conversions cannot raise (data/live_feed.py L293-300, L576-586; see SH-10). |
+| SH-49 | CONFIRMED | ST L751-761 (L752, L758 exact), L864-896 (L865-869, L885-890 as quoted), L363, L551; main.py L40 (`import core.time_authority as time_authority`), L2951; core/time_authority.py L94-110 (L95-97 exact; `now_ist` aware IST, `today_ist` the date string). |
+
+STATUS: IN PROGRESS (continues at SH-50)
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
 

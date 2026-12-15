@@ -77,3 +77,4 @@ EV-P7 still unread: s4 (L481-591), s6 (L721-852), s7 (L852-945), s8 (L945-1019),
 - EV-P7 read in this run: s4, s5.1, s6, s8, s9.1, s9.3, s9.4, s10.1, s12, s15 (heads of 15.1; 15.2, 15.3 in full). Still to read in this run: s5.2, s9.2, s10.2-10.3, s11, s13.2, s14.1.
 - ORC L437, L687 discard CGM reconcile() labels (CGM L108-110 docstring "for logging/tests"); gather deferral alerts WARNING in CGM L441-445; proposed GT-51 covers the prepass (ORC L705).
 - Remaining: section 1, 6, 12 (item 3 = GTT predicate omits EXITING, referenced by LC-24), O-03 (line differences), 2.6 P7 statements row wording, header status; final checks; final backup.
+- 15-Dec-2026 16:32 IST: all sections done; end checks (i)-(v) MATCH at 16:31 IST; final backup next.

@@ -5,7 +5,7 @@
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf), static reading only
 - Project records: algocore_system main at 5537631d1fcfc732617cc02c9da02064518fbf51 (5537631), read only
 - Draft started: 15-Dec-2026 15:19 IST
-- Status of the draft: IN PROGRESS
+- Status of the draft: DONE (sections 1 to 12 complete; writer's draft for the AU7 check)
 
 ## 1. Scope, method and intent-source search record
 
@@ -21,8 +21,9 @@ the cross-part view and does not repeat the parts' audits (BRIEF_AU7 section 1).
 Clone checks (START_LOG.md): at the start (15-Dec-2026 15:19 IST) and at each resume (15:28, 15:50 and 16:14 IST):
 legacy clone HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb, `git --no-optional-locks status --short` empty, no file or
 folder with a write bit (`find ... ! -type l -perm /222 -print -quit`: no output); algocore_system HEAD
-5537631d1fcfc732617cc02c9da02064518fbf51, status empty; all 32 pinned files MATCH at each check. End checks: at the final
-save, below.
+5537631d1fcfc732617cc02c9da02064518fbf51, status empty; all 32 pinned files MATCH at each check. End checks (15-Dec-2026 16:31 IST, before
+the final save): legacy HEAD 970aabf3c78d777d9d34549e021f7c8e756c7bdb, status empty, no write bit (no output);
+algocore_system HEAD 5537631d1fcfc732617cc02c9da02064518fbf51, status empty; both tool pins MATCH.
 
 Inputs read: both briefs in full at every run; the direction (SCOPE, AUDIT METHOD, MANDATORY STUDY COVERAGE A to G,
 FOCUSED AUDIT QUESTIONS 1, 7 and 8 for this part, EVIDENCE AND OUTPUT REQUIREMENTS, SAFETY); plan REV1 sections 2 to 7;

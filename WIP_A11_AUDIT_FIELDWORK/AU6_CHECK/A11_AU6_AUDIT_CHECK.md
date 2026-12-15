@@ -84,7 +84,16 @@ checker's own at 970aabf.
 | SH-53 | CONFIRMED | ST L153, L35; every non-comment line touching `_active_innings` or `_last_price` (checker's grep: L152, L156 in `__init__`; L216, L253, L257, L442, L448, L456, L527, L580) sits under `with self._lock` (L215, L252, L437, L447, L455, L526, L560); `_eod_fired` written at L440 under the lock, read at L404 and L607 without it; `grep -n "threading\|Lock\|_lock"` of SR: exit 1; SR L106-110; core/events.py L280, L290-296; spec L321-325 as quoted. |
 | SH-54 | CONFIRMED (with a note) | Checker's git grep -l per table name (D-07 exclusions; tests/, docs/ and *.md excluded) gives the same file lists as the row for `order_execution_log`, `trade_slippage_log` and `market_execution_context`. For `innings` as a whole word the list is config/system_config.yaml, core/config_loader.py, core/migrations.py, core/schema.sql, core/state_store.py, the ops_dashboard api, reader, template and tests, ST, reports/daily_report.py and scripts/backup_restore_drill.py. main.py appears only in a substring search (`max_innings`, L2954), as the row's "(L2954, the key)" implies. No order, signal, monitor, reconciler, EOD, fund or risk module names any of the four tables. Note: the row's conclusion is about the four tables; the in-memory `_active_innings` does gate entries through `is_tracking` (SH-36, SH-37), which the row states, and which is why SH-13's "minor" basis fails (SH-13 row). |
 
-STATUS: IN PROGRESS (continues at SH-55)
+| SH-55 | CONFIRMED | ST L416-461 (docstring L416-424 as quoted; L426-427, L429-435, L437-442, L444-450, L455-456, L458-461), L404, L605, L607; spec L159-170; ST L158-163, L419-420, L452-454; tests L1272 exact. |
+| SH-56 | CONFIRMED (with a note) | ST L541 exact, L543-553, L555-559 (exact), L560-580, L582-586, L589-597, L599-601, L604-609, L611-644, L632-638; spec L138-157 as quoted. Note: spec SH7 puts step 1 (P&L and duration) "Under RLock", while the code computes them before taking the lock (L546-553); they are local values, so nothing in the row's MATCH changes. |
+
+Section A totals (56 records): CONFIRMED 43; CORRECTED 12 (SH-01, SH-04, SH-06, SH-09, SH-10, SH-11, SH-12, SH-13, SH-14,
+SH-15, SH-19, SH-31); NOT SUPPORTED 1 (SH-28); OUT OF SCOPE 0. RESULT CHANGES: 1 (SH-28, ISSUE to MATCH for A11's side).
+Result form corrected without a change of result: SH-31 (plain MATCH). Severity corrected: SH-13 ("minor" withdrawn; "latent"
+kept); SH-28's "minor" falls with its ISSUE. KNOWN DEFECT: none given in the draft and none to be given; second readings
+noted (no change of outcome) at SH-03 and SH-07.
+
+STATUS: DONE
 
 ## Section B — Disposition verdicts (one row per slice line), then the E-ID and FH outcome check
 

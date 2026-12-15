@@ -569,6 +569,47 @@ Live process at the committed values, never that it ran.
 - **Depends on:** none.
 - **Rama:** none needed for the facts.
 
+##### LC-14 — Order-status sets written as literals differ between A11 modules and from the stored vocabulary; on the reached path OP's resting-exit set differs from OP's own terminal set (ISSUE, with the unreached modules labelled; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.2 (states as consumed), P7-S118 point 17; R-03, R-05, R-06, R-12 (A03 and A04 records;
+  A11 side). Reached: OP (A10's file, A11 rows: the emergency exit's resting-exit cancel, AU2; the TGT-retry guard,
+  AU2). Unreached: BEM, SBM (AU3), SEM (AU4).
+- **Issue category (and categories examined):** consistency across components (primary); flow and state;
+  intended against actual.
+- **Intended behaviour and source:** AU7-IS-032 (OP L432-434): "Terminal order statuses — an order in one of these is
+  no longer live ... Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." AU7-IS-005 (KS L89-92, A13's): "SINGLE source
+  for both the flatten's SELECT and its EXITING write-condition — they MUST agree." AU7-IS-033 (core/schema.sql
+  L336-339, A03's comment): "OrderStateMachine.STATES is the write vocabulary; Kite "REJECTED" maps to FAILED in
+  order_monitor and no raw broker strings reach this column."
+- **Actual code path (970aabf):** stored vocabulary (A03's, as consumed): `CHECK (status IN ('PENDING','SUBMITTED',
+  'OPEN','PARTIAL','COMPLETE','CANCELLED','FAILED','EXPIRED','UNKNOWN_IN_FLIGHT','TRIGGER_PENDING','TRIGGER
+  PENDING'))` (core/schema.sql L343-346). OP `_TERMINAL_ORDER_STATUSES` = COMPLETE, CANCELLED, FAILED, EXPIRED,
+  REJECTED (OP L435-437); OP's resting-exit cancel query `NOT IN ('CANCELLED','FAILED','EXPIRED','COMPLETE')` (OP
+  L3835-3840). Unreached: BEM L409 `NOT IN ('CANCELLED', 'COMPLETE', 'REJECTED', 'FAILED')`; SEM `_SL_LIVE_EXCLUDE`
+  (same four, L75) and `_RESTING_EXIT_EXCLUDE` (CANCELLED, FAILED, EXPIRED, COMPLETE; L76), never referenced, with the
+  sets repeated inline at SEM L372 and L609; SBM live set `IN ('OPEN', 'TRIGGER PENDING', 'SUBMITTED', 'PENDING')`
+  (SBM L153).
+- **Actual behaviour and effective value:** FACT: "REJECTED" appears in OP's terminal set and in BEM's and SEM's
+  exclusions although the stored vocabulary cannot hold it; EXPIRED is missing from BEM's and SEM-L75's exclusions;
+  SBM's live set omits PARTIAL, UNKNOWN_IN_FLIGHT and the underscore TRIGGER_PENDING. INTERPRETATION: on the reached
+  path the difference between OP's two sets is only the unstorable "REJECTED" (RQ-15 records the cancel query's
+  omission); on the unreached modules an EXPIRED SL row would count as live for BEM and SEM, and a PARTIAL or
+  TRIGGER_PENDING stop as absent for SBM.
+- **Evidence and reasoning:** leads P7-S111 (as corrected at P7 CHECK); RQ-15 (AU2, as corrected), SB-23 and SB-26
+  (AU3), XF-12 and XF-33 (AU4). Cross-part view added: no shared constant is used across the A11 modules, against the
+  single-source rule that A13 states for its own sets (AU7-IS-005), and two sets name a status the vocabulary forbids
+  (AU7-IS-033).
+- **Result and classification:** ISSUE (consistency across components; FACT), with the BEM, SBM and SEM parts on
+  unreached paths. KNOWN DEFECT considered, not given: (a) holds (the filters are mechanisms); (b) fails on the reached
+  path ("REJECTED" cannot be stored, so OP's two sets select the same rows); (c) fails for BEM, SBM, SEM (unreached).
+- **Severity or impact:** latent for the unreached modules (needs construction); on the reached path no protective
+  order, exit or stored status changes at the committed values, but the severity word "minor" is not used because the
+  sets feed the detection of a live SL (BRIEF rule).
+- **Owner:** A11 (its literals); A03 (the vocabulary, as consumed); A04 (the order state machine's mapping, contract).
+- **Cross-reference:** P7-S118 point 17 (A-017); R-03 (B-112), R-05 (B-114), R-06 (B-115), R-12 (B-121); C-02
+  (A03-17), C-07 (A03-34); RQ-15, SB-23, SB-26, XF-12, XF-33.
+- **Depends on:** none.
+- **Rama:** none needed for the facts.
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -628,6 +669,8 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-029 | orders/order_placer.py L4027 | "FIX-181: instrument tick for `symbol`; falls back to DEFAULT_TICK." | LC-12 |
 | AU7-IS-030 | broker/slippage_engine.py L35 (A04's file) | "Does not handle live mode." | LC-12 |
 | AU7-IS-031 | orders/order_placer.py L4046 (docstring of `_fetch_ltp`) | "Best-effort: returns None on any error or if no adapter/positive LTP." | LC-13 |
+| AU7-IS-032 | orders/order_placer.py L432-434 | "Terminal order statuses — an order in one of these is no longer live (Task: TGT-retry idempotency guard checks this to detect an already-live TGT). Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." | LC-14 |
+| AU7-IS-033 | core/schema.sql L336-339 (A03's comment on orders.status) | "O2 (v25): OrderStateMachine.STATES is the write vocabulary; Kite "REJECTED" maps to FAILED in order_monitor and no raw broker strings reach this column." | LC-14 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

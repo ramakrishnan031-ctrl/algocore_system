@@ -382,6 +382,112 @@ Live process at the committed values, never that it ran.
 - **Rama:** Rama's intent would be needed on whether A11's logged-only failures were meant to reach the operator
   (question Q-05, section 8).
 
+##### LC-09 — A12's CHECK9 cascade guard counts only MARKET 'EOD' rows, while A11's emergency exit stores its 'EOD' row as LIMIT whenever it has a positive LTP (ISSUE, latent; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.5 (G27, the A12 handoff), P7-S118 point 7: the A11 emergency exit's row (AU2's path)
+  as A12's CHECK9 reads it (A12's logic, cited by call site and predicate only).
+- **Issue category (and categories examined):** consistency across components (primary); intended against actual;
+  flow and state; failure handling.
+- **Intended behaviour and source:** AU7-IS-021 (orders/order_reconciler.py L2884-2885, A12's file): "FIX-155: Guard
+  against cascade — skip if emergency exit already pending for this trade (paper-mode timing race)." AU7-IS-002 (OP's
+  EXITING mark exists so that a concurrent flatten "does not re-select and double-sell").
+- **Actual code path (970aabf):** A11: OP `_emergency_market_exit` sets `exit_order_type = "LIMIT"` with a marketable
+  price when `ltp and ltp > 0` (OP L3903-3907) and "MARKET" with price 0.0 otherwise (L3908-3910); it inserts the row
+  with `leg="EOD"` and that order type (OP L3963-3970) and marks EXITING after the order (OP L3960). A12 (pointer):
+  CHECK9 acts only on a trade whose re-read status is OPEN or PARTIAL (ORC L2842-2846), logs "CHECK9 MISSING_EXITS"
+  (ORC L2878-2882), and its guard counts `leg = 'EOD' AND order_type = 'MARKET' AND status IN ('PENDING',
+  'SUBMITTED', 'OPEN')` (ORC L2886-2891) before A12's own emergency close (ORC L2915).
+- **Actual behaviour and effective value:** FACT: an A11 emergency row with a positive LTP is LIMIT and is never
+  counted by the guard. INTERPRETATION: the guard matters only while the trade is still OPEN or PARTIAL, that is
+  between the emergency order (OP L3929) and the EXITING write (OP L3960), or after that write failed (OP L3826-3829
+  logs only, LC-01); in that case CHECK9 can send A12's own close for a position A11 is already closing. CHECK9 also
+  needs an SL row whose broker id is not open, which the emergency exit's callers do not always leave (lead P7-S048).
+  Occurrence UNKNOWN / NOT ESTABLISHED (A11-U-05).
+- **Evidence and reasoning:** leads P7-S044 row 8, P7-S048 (CONFIRMED at P7 CHECK), P7-S053; RQ-21 (AU2: the
+  emergency row's leg "EOD"); no part record names the guard (AU2 cites CHECK9 only in AU2-IS-018). Cross-topic view
+  added: A12's guard and A11's row were written to agree (AU7-IS-021 names the emergency exit) and do not agree on
+  the order type.
+- **Result and classification:** ISSUE (consistency across components; FACT for the predicate and the order type,
+  INTERPRETATION for the window). KNOWN DEFECT considered, not given: (a) holds (the guard is the mechanism for the
+  case); (b) holds for the count (a LIMIT row is never counted, by SQL semantics); (c) not established (CHECK9 must run
+  inside the window or after a failed EXITING write, with an SL row not open); (d) not assessed further given (c).
+- **Severity or impact:** latent (a narrow window or a failed write); not minor (a second closing order).
+- **Owner:** A12 (CHECK9 and its guard; pointer, nothing changed); A11 (the emergency row's form).
+- **Cross-reference:** P7-S118 point 7 (A-007); RQ-21; LC-01; section 2.6.5 (A12 row).
+- **Depends on:** none.
+- **Rama:** none for A11; whether the guard was meant to count LIMIT rows is A12's.
+
+##### LC-10 — The recovery adopt's TGT flag can be cleared by TRM's first attempt as "skipped_no_sl" before G5b places the SL, leaving the trade SL-only (ISSUE, latent; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.5 (G27), P7-S118 point 10: A12's recovery adopt (flag set, pointer) and A11's TGT retry
+  (AU2's TRM and `retry_tgt_for_trade`).
+- **Issue category (and categories examined):** flow and state (sequencing; primary); consistency across components;
+  intended against actual.
+- **Intended behaviour and source:** AU7-IS-022 (orders/order_reconciler.py L4458-4459, A12's file): "Owe a TGT ->
+  flag TGTRetryManager. The SL comes from G5b THIS cycle (recovery runs as a prepass, before the G5b loop)."
+  AU7-IS-023 (OP L2687-2689): "Guard 1: the SL must still be standing. A retry must NEVER leave a naked TGT ... If the
+  SL is gone the reconciler (CHECK9 / G5b) owns recovery, not this path." AU7-IS-024 (SYS L490 comment):
+  "backoff_base_sec: 30 # nth retry waits base*2**(n-1): 30/60/120/240/480s".
+- **Actual code path (970aabf):** A12 (pointer): `mark_needs_tgt_retry` at ORC L4461; the store sets
+  `needs_tgt_retry = 1, tgt_retry_count = 0, tgt_last_retry_at = ?` (core/state_store.py L1647-1652). A11: TRM's
+  backoff is `self._backoff_base * (2 ** max(0, int(retry_count)))` (TRM L246, in `_backoff_for` from L244), so a
+  count of 0 is due after 30 s at the committed `backoff_base_sec: 30` (SYS L490); `retry_tgt_for_trade` returns
+  "skipped_no_sl" when no SL row exists (OP L2690-2695); TRM clears the flag on that outcome (TRM L345-352).
+- **Actual behaviour and effective value:** FACT: if G5b has not inserted the SL row when TRM's first attempt runs,
+  the flag is cleared and no later TRM cycle selects the trade (core/state_store.py L1694-1696 selects flagged rows
+  only). INTERPRETATION: a G5b SL placed on a later cycle then leaves the trade SL-only, as AU7-IS-022's sequence did
+  not expect; AU7-IS-023's "SL is gone" case is not this case (the SL is not yet placed). Occurrence UNKNOWN / NOT
+  ESTABLISHED (A11-U-03, A11-U-05).
+- **Evidence and reasoning:** leads P7-S049 (CONFIRMED at P7 CHECK), P7-S053; RQ-35 (AU2 MATCH row on the outcome
+  strings) and AU5's note at its L617 meet the outcome but not the adopt sequence. Cross-topic view added: A12's
+  stated order (flag first, SL "THIS cycle") meets A11's fixed first backoff with no test of the SL's arrival.
+- **Result and classification:** ISSUE (flow and state; FACT for the writes and the backoff, INTERPRETATION for the
+  sequence). KNOWN DEFECT considered, not given: (a) holds (the flag and TRM are the mechanism); (b) not established
+  (a G5b skip or delay is needed); (c) holds (the adopt is reached at start-up and on ORC's cycle).
+- **Severity or impact:** latent (needs G5b to skip or lag the 30 s); not minor (a position left SL-only).
+- **Owner:** A12 (the adopt and G5b, pointer); A11 (TRM's clear on "skipped_no_sl").
+- **Cross-reference:** P7-S118 point 10 (A-010); RQ-35, RQ-30 (the "(DEBUG only)" comment over the INFO log); LC-11;
+  section 2.6.5.
+- **Depends on:** none.
+- **Rama:** none for A11 beyond Q-06 (section 8), whether a skipped first attempt was meant to keep the flag.
+
+##### LC-11 — After A12's CHECK4 partial close the trade is left SL-only (no TGT flag), and exits that A12 places close no trade on the A11 side until CHECK1 marks it CLOSED_MANUAL (ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.5 (G27), P7-S118 point 11: A12's CHECK4 and its exits (pointers) against A11's TGT
+  retry (AU2) and exit-fill dispatcher (AU4).
+- **Issue category (and categories examined):** flow and state (primary); consistency across components; intended
+  against actual.
+- **Intended behaviour and source:** AU7-IS-025 (orders/order_reconciler.py L2355-2356, A12's file): "update
+  qty_filled, cancel stale SL/TGT (G5b re-places at the reduced qty on the next cycle), Telegram alert." AU7-IS-026
+  (core/state_store.py L1798-1801, A03's file): CHECK 1 runs "when broker position is gone but the local trade is
+  still live — indicating a manual broker close, an SL-hit not relayed to the system". AU7-IS-027 (OP L403-404): "EOD
+  is reserved for eod_squareoff-originated tracks; it is a valid value today even though eod_squareoff does not
+  currently populate _fill_map."
+- **Actual code path (970aabf):** A12 (pointer): CHECK4 cancels the stale legs (ORC L2504-2506, comment "G5b will
+  detect no active SL on next cycle and place a fresh one") and writes no TGT flag. A11: TRM selects only
+  `needs_tgt_retry = 1 AND status IN ('OPEN', 'PARTIAL')` (core/state_store.py L1694-1696); the exit retry's TGT-only
+  call needs no flag (lead: OP L3536-3541, within the 180 s TTL, OP L450); OP's dispatcher returns for an id with no
+  fill-map entry (OP L1778-1780, LC-05).
+- **Actual behaviour and effective value:** FACT: after CHECK4, no A11 path places a TGT for the trade unless an
+  exit-retry entry for it is still queued and an SL row exists; the trade continues SL-only. FACT: an A12-placed exit
+  (EOD square-off, G5b SL, MIS auto-square-off) has no fill-map entry, so its fill closes nothing in A11 and the trade
+  stays OPEN or EXITING until A12's CHECK1 writes CLOSED_MANUAL (lead P7-S046). MATCH part: the CLOSED_MANUAL route
+  agrees with AU7-IS-026 and AU7-IS-027 (the texts say the fill map is not populated for A12's exits and CHECK1
+  finalises). Occurrence UNKNOWN / NOT ESTABLISHED (A11-U-05).
+- **Evidence and reasoning:** leads P7-S046, P7-S047 (as corrected at P7 CHECK), P7-S053; XF-09 (as corrected) and
+  XF-48 (AU4); no part record covers CHECK4. Cross-topic view added: CHECK4's text names only the SL re-placement, and
+  A11's TGT retry is driven only by a flag CHECK4 does not set.
+- **Result and classification:** ISSUE for the SL-only outcome after CHECK4 (flow and state; INTERPRETATION), with a
+  MATCH part (the CLOSED_MANUAL route for A12-placed exits). KNOWN DEFECT considered, not given: (a) fails for the TGT
+  after CHECK4 (no mechanism re-places it); for the A12-placed exits (a) and (b) hold but (d) fails (AU7-IS-026 and
+  AU7-IS-027 describe the route).
+- **Severity or impact:** not minor (a position left SL-only); latent only in that CHECK4 needs a partial close at
+  the broker.
+- **Owner:** A12 (CHECK4, CHECK1 and the closure classification; pointers); A11 (the TGT retry's flag-only trigger;
+  the dispatcher's return).
+- **Cross-reference:** P7-S118 point 11 (A-011); XF-09, XF-48; LC-05, LC-10; P7-S132 SQ1 (the A12-placed exits' side
+  is AU4's XF-48, which depends on it; this record's MATCH part rests on the code and the two texts only).
+- **Depends on:** P7-S132 (OPEN FOR RAMA), SQ1, for the A12-placed-exit part only (which topic follows the
+  classification, costs and capital release is open); the CHECK4 part depends on none.
+- **Rama:** none for A11 beyond P7-S132 SQ1.
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -430,6 +536,13 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-018 | core/logger.py L32-33 | "What This Module Does NOT Do: - Does not send alerts (handled by alerts/telegram_notifier.py)" | LC-08 |
 | AU7-IS-019 | orders/order_reconciler.py L4088-4089 (A12's file) | "Log CRITICAL with grep tag ``CO_SL_DRIFT_DETECTED`` (alert_watcher relays to Telegram)." | LC-08 |
 | AU7-IS-020 | alerts/critical.py L65 (A14's file) | "Write an atomic sentinel .flag file for a CRITICAL alert (CR2, CR3)." | LC-08 |
+| AU7-IS-021 | orders/order_reconciler.py L2884-2885 (A12's file) | "FIX-155: Guard against cascade — skip if emergency exit already pending for this trade (paper-mode timing race)." | LC-09 |
+| AU7-IS-022 | orders/order_reconciler.py L4458-4459 (A12's file) | "4) Owe a TGT -> flag TGTRetryManager. The SL comes from G5b THIS cycle (recovery runs as a prepass, before the G5b loop)." | LC-10 |
+| AU7-IS-023 | orders/order_placer.py L2687-2689 | "Guard 1: the SL must still be standing. A retry must NEVER leave a naked TGT — a TGT fill with no SL is an unprotected reverse. If the SL is gone the reconciler (CHECK9 / G5b) owns recovery, not this path." | LC-10 |
+| AU7-IS-024 | config/system_config.yaml L490 (comment) | "backoff_base_sec: 30 # nth retry waits base*2**(n-1): 30/60/120/240/480s" | LC-10 |
+| AU7-IS-025 | orders/order_reconciler.py L2355-2356 (A12's file) | "FIX-148 (A3): position/order side — update qty_filled, cancel stale SL/TGT (G5b re-places at the reduced qty on the next cycle), Telegram alert." | LC-11 |
+| AU7-IS-026 | core/state_store.py L1798-1800 (A03's file) | "Called by order_reconciler CHECK 1 when broker position is gone but the local trade is still live — indicating a manual broker close, an SL-hit not relayed to the system" | LC-11 |
+| AU7-IS-027 | orders/order_placer.py L403-404 | "EOD is reserved for eod_squareoff-originated tracks; it is a valid value today even though eod_squareoff does not currently populate _fill_map." | LC-11 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

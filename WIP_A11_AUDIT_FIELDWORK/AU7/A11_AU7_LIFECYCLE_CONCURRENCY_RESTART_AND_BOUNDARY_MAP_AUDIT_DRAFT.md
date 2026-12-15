@@ -13,7 +13,7 @@ STATUS: IN PROGRESS
 
 ## 2. Disposition of every allocated item
 
-STATUS: IN PROGRESS (2.1 to 2.5 written; 2.6 follows)
+STATUS: DONE (2.1 to 2.6, with 2.6.1 to 2.6.5)
 
 Every line of inputs/allocation/AU7_ALLOCATION.txt has exactly one row below, whose first cell begins with the line's
 key. A pointer ("pointer to XF-18, counted there") is a disposition by a part record that covers the subject in full
@@ -332,6 +332,37 @@ handler sends a notifier message except where named; the log handlers write file
 | 12 | Start-up: `smart_tgt.start()`, `tgt_retry_manager.start()` (main.py L3976-3977) | `main()`'s try/finally (main.py L2187-2190) | `__main__` (main.py L4286-4293), CRITICAL and exit (main) | `_shutdown` is not run; TRM not started if STM raises | LC-04 |
 | 13 | Shutdown steps | each step's own try (lead P7-S085) | `_shutdown` (main.py L1599) (main) | that step only | LC-06 |
 | 14 | A12's reconcile cycle (pointer) | `reconcile_once` | ORC L652-654, ERROR (main at start-up; "order_reconciler_poll") | the rest of that cycle (A12's) | section 2.6.5 |
+
+#### 2.6.5 Boundary map and handoff contracts (STUDY section 14; H33; Q1's A10/A11 side; Q7 sub-question 4)
+
+Owners from the Master System Investigation Index (doc/01_PRE_PHASE/04_MASTER_SYSTEM_INVESTIGATION_INDEX/
+MASTER_SYSTEM_INVESTIGATION_INDEX_2026-11-04.md at 5537631; "index Lnn" is its Paths line, re-read for each row). A11's
+nine files are at index L147; A11 owns no script (index L282). "in": the other topic acts on A11; "out": A11 calls or
+reads the other topic. Another topic's logic stays its own: the call, its arguments and the contract relied on are
+recorded; nothing in that topic's records is changed. Inbound importers of the nine A11 modules: A01 (main.py), A10
+(OP L247-248; FEE's CG branch) and A19's test script (lead P7-S107).
+
+| Topic (index line) | Direction and crossing | A11-side evidence (970aabf) | Contract relied on | Records |
+|---|---|---|---|---|
+| A01 (L57) | in: construction, start, stop, the shutdown event; out: the event bus and the exception classes | construction (main.py L2946-3155, SEM L3807); starts L3976-3977; stops L1739, L1753, L1758; `_shutdown_event.set()` L1629; EV L290-345, L354-365; core/exceptions.py L30-L411 | the start-up and shutdown order of section 2.6.3; synchronous dispatch on the publisher's thread (section 2.6.2) | LC-04, LC-06, LC-07, LC-18 |
+| A02 (L66) | out: configuration keys and the loader's validation | the readers of section 2.6.1 | the committed values (FACT about the file); production values UNKNOWN | LC-20, LC-21; section 2.6.1 |
+| A03 (L75) | out: every durable A11 state through store methods and the reached raw writes (OP L3823; CGM L558-559 and SR reads); the terminal trigger as consumed (core/schema.sql L291-299) | sections 2.6.3 and LC-19 | the predicates and the trigger as written; A03's DDL unchanged | LC-01, LC-14, LC-19, LC-24 |
+| A04 (L84) | out: broker orders, GTT actions and quotes through the adapter (ZA methods, LC-22); the tick resolver passed to CG (main.py L3034); the close-direction helper (OP L3886-3889); A04's Decimal helpers (STM L57); in: the order monitor's events (MON publishing; MON L623-630, L1343-1349 handlers) and the rate limiter's errors (broker/rate_limiter.py L236-244) | ZA L494-L1828 (LC-22) | the adapter's methods and their returns as used (A11 reads only the returned id after `place_order`); BrokerError classes as caught (section 2.6.4); the monitor's mapping is A04's | LC-07, LC-12, LC-17, LC-22; D-U-14 |
+| A05 (L93) | in: tick callbacks (OP L3408; main.py L2964-2971) on "live-feed-consumer" and candle callbacks (STM L150-151); the reconnect lambda (main.py L2992-2994); out: instrument ticks | LF L594-618; section 2.6.2 rows 2 to 4 | per-callback isolation in LF (LF L605-618); the cache's tick for a known symbol | LC-12, LC-23; RQ-07, SH-10 |
+| A06 (L102) | none direct: A11 receives a trade only through A10's fill handling; the signal processor starts after the A11 construction (main.py L3974) | main.py L3974 | none | none (C-23: no A11 side found) |
+| A07 (L111) | none direct (entry gate main.py L3975) | main.py L3975 | none | none |
+| A08 (L120) | out: SEM imports `_strong_close` (SEM L70) and reads zones (unreached) | SEM L70 | A08's function as imported (OIR A08-22, A08-31: pointers in section 2.3) | XF-44, XF-17 (AU4) |
+| A09 (L129) | out: PM's price and rounding helpers; the fund manager's `release_used` (OP's exit fill; CGM L572-587); in: the SL and TGT prices A09 derives (FH-36, cited only) | PM L27, L124; OP L425-428, L2328-2338 | A09's formulas not re-audited (D-49); the release's arithmetic is A09's | LC-12, LC-13, LC-16; FH-36 cited only (with LC-16) |
+| A10 (L138): the A10/A11 handoff (Q1, boundary side) | in and out: A10 ends at the filled entry; A11 receives it in OP's synchronous OrderFilled handler, which dispatches on the fill entry's leg (OP L1767-1786: an ENTRY leg goes to the first placement, any other leg to the exit-fill close; an id with no fill-map entry returns at OP L1778-1780). Entry-fill routes: (1) an ENTRY fill registered in the fill map (the first placement; FEE's GTT branch for intent DELIVERY, FEE L151-153); (2) OrderPartiallyTerminated (OP L697, lead P7-S072 row 1); (3) an ENTRY fill after a restart, whose ENTRY row is watched by the monitor but not rebuilt in the fill map (OP L819-820): returns at OP L1778-1780; (4) the declared CO_PLUS_TGT, which never reaches the receiving side at the committed wiring (FP-18) | `_FillEntry` carries `order_protocol` and `intent` (OP L479-535, `intent` default "" at L517); exit rows carry a literal protocol and no intent (FP-17); the exit-fill handler derives product and intent from the protocol (OP L2328-2338) while the emergency exit's row stores `resolve(fill_entry.intent)` (OP L3964) | protocol, product and intent: the protocol decides product and intent at exit (OP L421-424 comment, AU7-IS-035); the DELIVERY intent decides CNC on the GTT route (CGM L570-571, AU7-IS-037); the two disagree for a DELIVERY trade closed through an OP leg (LC-16) | LC-05, LC-16; FP-16, FP-17, FP-18, XF-53; FH-36, FH-37, FH-38 cited only (D-49, D-52 D1) |
+| A12 (L156) | in: (1) ORC calls CGM: `reconcile()` at start (ORC L435-439) and in hours (ORC L683-689), each result discarded; the adoption prepass (ORC L833, L691-707); (2) the delivery exclusion by ACTIVE `gtt_state` rows (ORC L866); (3) CHECK1's CLOSED_MANUAL close of an A11 trade (ORC L888-889, L1231; SS L1818); (4) the stuck-EXITING check (ORC L955; timeout ORC L1524); (5) CHECK4's partial close (ORC L911-912, L2506); (6) G5b's recovery SL (ORC L1003); (7) the duplicate-exit check (ORC L1012); (8) CHECK9's missing exits and cascade guard (ORC L987; L2884-2892); (9) CHECK8 reads `smart_tgt_state` (ORC L1037); (10) the recovery adopt and TGT flag (ORC L845; L4436, L4461); (11) EOD square-off and (12) MIS auto-square-off cancelling A11 legs (lead P7-S044 rows 11, 12); (13) the stale-order sweep (main.py L3891); (14) closure classification of A11 closes (OM's mapping; CHECK1's own, lead P7-S044 row 14); also scripts/eod_cleanup.py deletes `smart_tgt_state` rows of trades not OPEN or PARTIAL (scripts/eod_cleanup.py L185) | the A11 state each point reads or writes (lead P7-S044) | A12's decisions are A12's (pointers); A11 relies on: the TGT flag reaching TRM (SS L1639-1699), G5b supplying the SL after an adoption (ORC L4458-4459, AU7-IS-022), CHECK9's guard recognising an emergency exit (AU7-IS-021), CHECK1 finishing trades whose exits A12 placed | LC-09, LC-10, LC-11 (SQ1 part depends on P7-S132), LC-01 (EXITING), LC-24; GT-23, GT-25, GT-40, XF-48, RQ-35; proposed GT-51 (AU5 check; unresolved) |
+| A13 (L165) | out: OP's hard kill (OP L3780) after the emergency exit (OP L2944); CGM's soft kill (CGM L720-728; wired main.py L3114); TRM's kill-switch check (TRM L273-276; wired main.py L3148); in: the flatten drain at shutdown (lead P7-S085) and A13's own conditional EXITING write | OP L2940-2944; CGM L720; TRM L273-276 | the kill switch's call and consequence are A13's | LC-01, LC-07; FP-06, FP-07, RQ-13, GT-24 |
+| A14 (L174) | out: notifier sends (OP's exit alert OP L2406-2407; TRM's and CGM's alerts, CGM L742); the notifier is a TelegramNotifier (main.py L2628); no log line becomes an alert in-process | OP L2406; CGM L441-445, L742 | the notifier's delivery is A14's | LC-08 (O-02) |
+| A15 (L183) | out: logging and effect telemetry; in: readers of A11 state (reports, the ops dashboard, the slippage and innings tables; lead P7-S106 row 14 as corrected) | core/logger.py (LC-08) | the readers are A15's | LC-08; SH-28 (AU6), C-08, C-09 |
+| A16 (L192) | none found (A11 owns no script, index L282) | none | none | none |
+| A17 (L201) | none found on these paths | none | none | none |
+| A18 (L219) | none direct; its runners stop before STM at shutdown (lead P7-S085) | main.py L1739 onward | none | LC-06 |
+| A19 (L228) | in: scripts/t2_cnc_gtt_realtest.py builds CG and calls `place_for_fill` (lead P7-S106 row 18; not used as evidence) | CG | none relied on | none |
+| A20 (L210) | in: the preflight state check counts trades with `needs_tgt_retry = 1` (lead P7-S106 row 19) | TRM's flag (SS L1639-1699) | none relied on | LC-10 |
 
 ## 3. ISSUE and UNKNOWN records
 

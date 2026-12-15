@@ -110,3 +110,9 @@
 15-Dec-2026 13:14 IST AU5 checker resume check (iii): git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH (expected 970aabf3c78d777d9d34549e021f7c8e756c7bdb)
 15-Dec-2026 13:14 IST AU5 checker resume check (iv): git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short output: [nothing] MATCH (expected nothing)
 15-Dec-2026 13:14 IST AU5 checker resume check (v): find legacy clone ! -type l -perm /222 -print -quit output: [no output] MATCH (expected no output)
+15-Dec-2026 13:27 IST AU5 checker end check (i): algocore_system HEAD = 5537631d1fcfc732617cc02c9da02064518fbf51 MATCH
+15-Dec-2026 13:27 IST AU5 checker end check (ii): algocore_system status --short (--no-optional-locks) output: [nothing] MATCH
+15-Dec-2026 13:27 IST AU5 checker end check (iii): legacy clone HEAD = 970aabf3c78d777d9d34549e021f7c8e756c7bdb MATCH
+15-Dec-2026 13:27 IST AU5 checker end check (iv): legacy clone status --short (--no-optional-locks) output: [nothing] MATCH
+15-Dec-2026 13:27 IST AU5 checker end check (v): find legacy clone ! -type l -perm /222 -print -quit output: [no output] MATCH
+15-Dec-2026 13:27 IST AU5 checker end: AU5 draft SHA-256 84fe85d81667d45966e626dc4a718bd3e0a322f3dd3602d2b096bc8b62d21059 MATCH; tools/backup_wip_audit.sh MATCH; tools/scan_identifiers.py MATCH

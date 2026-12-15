@@ -7,7 +7,7 @@
 - Legacy baseline: trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (970aabf)
 - Project records: algocore_system at 5537631d1fcfc732617cc02c9da02064518fbf51 (5537631)
 - Checker start: 15-Dec-2026 11:18 IST
-- Checker end: (pending)
+- Checker end: 15-Dec-2026 13:27 IST (resumed runs: 12:23, 12:48 and 13:14 IST after three context-compaction stops; every pin and check (i) to (v) MATCH at each start, resume and the end)
 
 ## Section A — Record verdicts
 STATUS: DONE (50 records: CONFIRMED 37, CORRECTED 13 (GT-01, GT-06, GT-08, GT-09, GT-10, GT-18, GT-22, GT-23, GT-25, GT-28, GT-32, GT-33, GT-35), NOT SUPPORTED 0, OUT OF SCOPE 0; no result changes; one KNOWN DEFECT classification changes, GT-18 contested -> considered and not given)
@@ -735,7 +735,73 @@ STATUS: DONE (13 points; verdicts below)
     I (no further STUDY statement relied on is wrong at the baseline).
 
 ## Section H — Summary counts, clone checks at the end, scope notes for Claude
-STATUS: IN PROGRESS
+STATUS: DONE (15-Dec-2026 13:27 IST)
+
+### H.1 Summary counts
+| Measure | Count |
+|---|---|
+| Records checked (GT-01 to GT-50) | 50: CONFIRMED 37, CORRECTED 13 (GT-01, GT-06, GT-08, GT-09, GT-10, GT-18, GT-22, GT-23, GT-25, GT-28, GT-32, GT-33, GT-35), NOT SUPPORTED 0, OUT OF SCOPE 0 |
+| Results that change | 0 (no RESULT CHANGES TO ...); every record keeps ISSUE, UNKNOWN / NOT ESTABLISHED or MATCH as the draft gives it |
+| KNOWN DEFECT verdicts | "None given": CONFIRMED. GT-13 contested on (d): CONFIRMED. GT-18 contested: CORRECTED to considered, not given ((d) fails on AU5C-IS-004). Considered and not given: 19 CONFIRMED in outcome, now 20 with GT-18; the consideration completed to all four conditions in GT-06, GT-22, GT-25; GT-23's (b) narrowed; GT-09's (d) note added. Not considered, (a) fails: GT-08, GT-12 CONFIRMED; GT-17, GT-20, GT-24 CONFIRMED in outcome with a tenable "unwired mechanism" reading ((a) holds, (b) fails). No other record should have been considered. Recomputed: given 0, contested 1, considered not given 20, not considered (a) fails 5, UNKNOWN not considered 6 |
+| Severity corrections | 2: GT-08 ("latent" holds for the exit-retry reach only; the A12 recovery reach has no latent basis shown), GT-23 (the latent basis narrows to a failed persist followed by a restart before adoption, or a foreign GTT). Qualifications without change: GT-04, GT-23, GT-32 count a store failure as an input other than the established one (tenable; a server-answer route supports "latent" anyway); GT-05. "Minor": never used (CONFIRMED). "Not minor" with a basis in all 26 ISSUE records (CONFIRMED) |
+| Slice lines (inputs/allocation/AU5_ALLOCATION.txt, 111) | CONFIRMED 102, CORRECTED 9 (A-138, A-141, A-142, A-148, A-149, A-163, A-167, B-016, B-023); per kind A 30 (23 / 7), B 30 (28 / 2), E 32 (32 / 0), F 2 (2 / 0), G 15 (15 / 0), H 2 (2 / 0); C and D none |
+| E-IDs and FH rows | E-109 to E-140: 32 of 32 correct outcomes; FH-08 DELIVERY branch (four parts) and FH-34 correct; FH-36 (GT-46) and FH-37 (GT-03) "cited only (D-49, D-52 D1)" correct |
+| Inherited and added-side rows (Section E) | 32: CONFIRMED 30, CORRECTED 2 (B-016, B-023); quotes exact against the originals; added sides marked "disposition in AU3" (L1-040, GT-49) and "disposition in AU4" (R-10, GT-09) |
+| Proposed new records | 1: proposed GT-51 (ISSUE with a MATCH part, latent; the adoption prepass's deferral has no alert and its result is discarded). Missed items completing existing records: 4 (C-M1 to C-M4) |
+| Intent sources | Added 14 (AU5C-IS-001 to AU5C-IS-014, all HISTORICAL); corrections to the use of cited sources 4 (Section D.3: AU5-IS-016, AU5-IS-001/-002 citations elsewhere, AU5-IS-058, AU5-IS-027 scope); section 9 entries 67: CONFIRMED 65, CORRECTED 2 (AU5-IS-016, AU5-IS-058) |
+| Writer's sections 5 to 12 (Section F) | Handoffs 18: CONFIRMED 16, CORRECTED 2 (A12, AU7); totals CORRECTED (KNOWN DEFECT counts); section 7: 11 CONFIRMED and 2 additions; section 8: 9 CONFIRMED; section 10: 10 CONFIRMED; section 11: 7 CONFIRMED; section 12: 13 CONFIRMED, 1 not checked (item 1, the writer's logs are outside access) |
+| OPEN FOR RAMA marks | 9 supported (P7-S129: GT-03; P7-S130: GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47); only the exit-retry parts of GT-02, GT-08, GT-32 depend on the open question itself; no other record depends on P7-S129, P7-S130 or P7-S132; proposed GT-51 would carry a P7-S130 audit-of-facts mark |
+| Open points of the checker brief (Section G) | 13 verdicts |
+| Records observations (Section I) | 6 (not counted) |
+
+### H.2 Clone and pin checks at the end (15-Dec-2026 13:27 IST; full lines in AU5_CHECK/START_LOG.md)
+- (i) `git -C /home/user/algocore_system rev-parse HEAD` = 5537631d1fcfc732617cc02c9da02064518fbf51: MATCH.
+- (ii) `git --no-optional-locks -C /home/user/algocore_system status --short`: nothing: MATCH.
+- (iii) `git -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot rev-parse HEAD` =
+  970aabf3c78d777d9d34549e021f7c8e756c7bdb: MATCH.
+- (iv) `git --no-optional-locks -C /home/user/ramakrishnan031-ctrl/trading-system-prod-snapshot status --short`:
+  nothing: MATCH.
+- (v) `find <legacy clone> ! -type l -perm /222 -print -quit`: no output (no write bit): MATCH.
+- AU5 draft SHA-256 at the end 84fe85d81667d45966e626dc4a718bd3e0a322f3dd3602d2b096bc8b62d21059 (unchanged; MATCH);
+  tools/backup_wip_audit.sh and tools/scan_identifiers.py: MATCH with their pins.
+
+### H.3 Scope notes and open points for Claude (this checker decides nothing)
+- H-1 (OPEN FOR RAMA marks; Section G point 2): the nine marks are supported, but six of them (GT-04, GT-06, GT-23,
+  GT-43, GT-47, and the non-exit-retry parts of GT-02, GT-08, GT-32) mark records that audit facts P7-S130 names
+  without their results turning on the open question. Whether the assembly keeps every mark as written or states the
+  dependent part in each record's field (as GT-02 and GT-06 already do) is for Claude. Nothing is answered.
+- H-2 (A12 in-flight recovery reach; Section A GT-08, Section C item C-M2): ORC L4453-4463 flags `needs_tgt_retry`
+  for an entry recovered in flight and relies on G5b for the SL; the G5b/CHECK9 working set excludes only trades with
+  an ACTIVE gtt_state row (ORC L975-981); so a DELIVERY entry recovered in flight can reach the TGT-only route
+  (orders/tgt_retry_manager.py L313; OP L2660-2760) with no DELIVERY test. This is an INTERPRETATION about A12's
+  recovery code (a pointer, STUDY P7-S119 and P5-S121 allocation notes stay unchanged); whether A12 or AU2 should
+  examine the A12 side is for Claude.
+- H-3 (closure contract and GT-18): GT-13's contested (d) rests on whether docs/closure_source_contract.md binds the
+  GTT monitor (no source states it; Section G point 6). GT-18's change to "considered, not given" rests on treating the
+  legacy wave-7 triage (AU5C-IS-004) as an intent source under BRIEF_AUDIT_COMMON section 4 step 2 (documents family);
+  if Claude does not admit a legacy triage as intent for (d), GT-18 reverts to contested.
+- H-4 (R-19 label; Section I item 4): the A02 AUDIT table cell for K-42 (A02_AUDIT_2026-11-08.md L2309) says "NO
+  MATCH PART: K-05", while the ledger copy and the manifest's M1 line call R-19 "MATCH (AUDIT table; not in AFR)"; the
+  draft quotes the ledger exactly (B-128 CONFIRMED on that basis). Whether R-19's line should name K-05 is for Claude.
+- H-5 (proposed GT-51): whether to adopt it; its A12 side (the discarded prepass result, ORC L691-707, L833) and A14
+  side (no alert) are pointers only.
+- H-6 (C-M1): the other topics' readers of the three delivery switches (main.py L2406, L2695-2701, L3161-3179,
+  L3190-3211, L3458-3464; core/config_auditor.py L192-201, L271-296, L300-313; signals/signal_processor.py L959-963;
+  strategies/control.py L76-116; strategies/loader.py L134-149) are cited by no AU5 record; a pointer line in GT-48
+  would complete Q8's read-site list for these keys. No result changes.
+- H-7 (writer's section 12 item 1): not verifiable by the checker (writer's logs outside access); the "three-record
+  limit" it names is not BRIEF_AUDIT_COMMON section 8's rule (a save after every record block).
+- H-8 (this checker's process; also in AU5_CHECK/PROGRESS_LOG.md): recorded deviations of the checker runs: (a) at
+  15-Dec-2026 12:29 IST a time-check command line also contained a trivial `python3 -c "print(1)"` (no file read or
+  written), contrary to the prompt's rule; (b) at 12:31 IST a command line ended with `python3 -I -B /dev/null` (nothing
+  executed); (c) records GT-26 to GT-50 were verified in one reading block (12:34 to 12:37 IST) before their verdicts
+  were saved in five batches; (d) three context compactions (11:26, 12:41, 13:09 IST), each stopped and resumed under
+  the resume prompt with every pin and check (i) to (v) MATCH; Sections C and D, written before the 13:09 stop and not
+  then backed up, were re-proved at 970aabf on the 13:14 resume before being relied on; (e) on this resume, at 13:18
+  IST, the checker's own read-only helper (AU5_CHECK/tools/compare_inherited.py) was run once needlessly in the
+  permitted form (it writes nothing); two log or check-file time stamps were first written without a clock check and
+  were corrected (PROGRESS_LOG.md 13:16 and 13:18 IST lines). No legacy file was executed or written; nothing was
+  written outside AU5_CHECK/.
 
 ## Section I — Records observations (not counted; nothing changed)
 STATUS: DONE (6 observations; no STUDY statement, other topic's record or existing technical record is changed)

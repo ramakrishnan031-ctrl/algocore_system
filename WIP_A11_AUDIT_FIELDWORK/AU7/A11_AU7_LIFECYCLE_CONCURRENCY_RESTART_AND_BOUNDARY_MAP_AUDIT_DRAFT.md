@@ -183,7 +183,7 @@ tables; AU7 cites them by file:line in its records.
 | STUDY section 12 | Restart, recovery, start-up and shutdown order (H31; L1-002, L1-003), consolidated | LC-03, LC-04, LC-05, LC-06, LC-07; section 2.6.3 | B-002 and B-003 in section 2.3 |
 | STUDY section 13 | Errors: escaping exceptions and their final handlers (H32), consolidated | LC-07, LC-08, LC-13; section 2.6.4 | Each part audited its own routes (XF-18, RQ-09, RQ-11, RQ-18, RQ-29, GT-25, SH-16, FP-01, FP-02) |
 | STUDY section 14 | The boundary map (H33), consolidated | section 2.6.5; LC-09 to LC-11 (A12), LC-07 (A01, A04, A13), LC-17, LC-22 (A04), LC-18 (A01), LC-23 (A05) | Owners from the Master System Investigation Index (index lines in 2.6.5) |
-| P7-S001..P7-S133 (and P7-M01, P7-M02) | The 135 statements of the P7 evidence file | as cited per record | Read in full across this writer's runs: sections 0 to 3, 9 and 14.2 in the second run; sections 4, 6, 7, 8, 10, 12, 13.1 and 14.1 in this run, with 5, 11, 13.2 and 15 (section 1.1). Statements without a source or wrong at the baseline: section 11 (none found wrong in the statements relied on; the line differences noted in O-03) |
+| P7-S001..P7-S133 (and P7-M01, P7-M02) | The 135 statements of the P7 evidence file | as cited per record | All 135 statements read across this writer's four runs (Draft-wording blocks of the evidence file skipped; its Check and Resolution lines read as needed): sections 0 to 3, 5.2, 9 and 14.2 in the second run; sections 7, 12 and 13.1 in the third; sections 4, 5, 6, 8, 9, 10, 11, 12, 13.2, 14.1 and 15 in the fourth (section 1.1). Statements without a source or wrong at the baseline: section 11 (none found wrong in the statements relied on; the one-line differences are O-03) |
 | EV-HO | All of EV-HO (the 29 B entries of this slice, the two added sides, the 25 L4 entries and the four reference-only entries read entry by entry; the other entries by heading); EV-INV for the paths and rows cited | section 2.3 | No EV-HO entry is changed; FH-37's row in EV-INV is cited in 2.5 |
 | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved | section 10 (AU7's LC-03, LC-07, LC-11 and the parts' pointers) | Not answered, not relabelled; no owner topic chosen; A11 neither broadened nor narrowed |
 | P7-S131 | Answered (STUDY 19.2), carried unchanged | none | Carried unchanged |
@@ -1229,13 +1229,14 @@ The parts' dependent records (pointers; not re-audited; the checks' verdicts app
 
 ## 11. Records observations (not counted)
 
-STATUS: IN PROGRESS (observations are added as found)
+STATUS: DONE
 
 No record of another topic, no STUDY statement and no technical record is changed by these notes.
 
 | ID | Where | Observation |
 |---|---|---|
 | O-01 | AU4 section 10 (writer) and the AU4 check (section B, row H) | The writer lists XF-09 under P7-S132 SQ1; the check drops it (the end of a structure exit is the allocation note P7-S126 / P4-S191). AU7 section 10 follows the corrected list (SQ1: XF-48; SQ3: XF-18, XF-32); nothing in AU4 is changed. |
+| O-03 | EV-P7 P7-S083 and P7-S091 row 12; P7-S091 row 7 | One-line differences at 970aabf, no fact changed: the `__main__` block runs from main.py L4286 (`if __name__ == "__main__":`) to L4293, cited as L4285-4293; CGM's first unguarded payload read is `g.get("condition")` at CGM L261 (then `cond.get` L262 and `len` L265), cited as L262-265 (P7-S133 point 1 cites L261-267). AU7 cites the lines it re-proved. |
 | O-02 | orders/order_reconciler.py L4088-4089 (A12's file) against alerts/critical.py L65 and scripts/alert_watcher.py (A14's) | The comment says alert_watcher relays CRITICAL log lines to Telegram; the relay writes and reads sentinel files (alerts/critical.py L65), as the STUDY's section 14 lead already notes (Round 4 record, section 6). Used by LC-08; for the topic that owns alerting. |
 
 ## 12. Scope notes and open points for Claude

@@ -1217,7 +1217,7 @@ UNKNOWN / NOT ESTABLISHED and no statement here says that a path did or did not 
 
 ## 8. Draft questions about intent for Rama (NOT asked)
 
-STATUS: IN PROGRESS (questions are added with the records that need them)
+STATUS: DONE (Q-01 to Q-08)
 
 Nothing here is asked or raised; each question is tied to a record and decides nothing.
 
@@ -1234,7 +1234,7 @@ Nothing here is asked or raised; each question is tied to a record and decides n
 
 ## 9. Intent sources cited
 
-STATUS: IN PROGRESS (rows are added with the records that cite them)
+STATUS: DONE (AU7-IS-001 to AU7-IS-054)
 
 All legacy intent sources are HISTORICAL; code is never an intent source for itself.
 
@@ -1297,7 +1297,7 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 
-STATUS: IN PROGRESS (AU7's own rows are complete for LC-01 to LC-14; the parts' pointers are complete)
+STATUS: DONE (AU7's three dependent records and the parts' pointers)
 
 The three items stay OPEN FOR RAMA (STUDY section 19.1); nothing here answers them, chooses an owner topic, relabels
 them, or broadens or narrows A11. P7-S131 stays answered (STUDY 19.2); P7-S119 to P7-S128 stay allocation notes (STUDY
@@ -1311,15 +1311,19 @@ AU7's records:
 | LC-07 | P7-S132 (OPEN FOR RAMA), SQ2 | the A11-side facts of the route between the shutdown event (main.py L1629) and the order monitor's stop (main.py L1774) where a rate-limit abort sends a first placement to the emergency exit and the hard kill; which topic examines the route is open | the A11-side facts |
 | LC-11 | P7-S132 (OPEN FOR RAMA), SQ1 | its A12-placed-exit part: the A11-side facts of CHECK1's CLOSED_MANUAL closure of A11 trades by exits that A12 places; which topic follows the classification, costs and capital release is open | the CHECK4 part |
 
+Every other AU7 record (LC-01, LC-02, LC-04 to LC-06, LC-08 to LC-10, LC-12 to LC-24) carries "Depends on: none"; LC-06
+and LC-16 say in that field why they rest on none of the three (LC-06: the rate-limit route of the same window is LC-07;
+LC-16: P7-S130's facts are not what it rests on).
+
 The parts' dependent records (pointers; not re-audited; the checks' verdicts applied):
 
 | Item | Part records | Source |
 |---|---|---|
-| P7-S129 | GT-03 (AU5) | AU5 section 10, CONFIRMED by the AU5 check (F.6) |
-| P7-S130 | RQ-27 (AU2); GT-02 (exit-retry half), GT-04, GT-06 (part (4)), GT-08, GT-23, GT-32, GT-43 (MATCH), GT-47 (MATCH) (AU5) | AU2 section 10 (CONFIRMED for RQ-27); AU5 section 10, CONFIRMED (9 records with GT-03); proposed GT-51 (AU5 check; unresolved) would add one mark |
-| P7-S132 SQ1 | XF-48 (A12-placed exits) (AU4) | AU4 section 10 as corrected by the AU4 check (XF-09 dropped; three records: XF-18, XF-32, XF-48) |
-| P7-S132 SQ2 | FP-02 (AU1); RQ-29, shutdown-abort part (AU2) | AU1 section 10 (CONFIRMED); AU2 section 10 as corrected by the AU2 check (RQ-06 removed) |
-| P7-S132 SQ3 | XF-18; XF-32 (get_trade route) (AU4) | AU4 section 10 (as corrected) |
+| Pointer for P7-S129 | GT-03 (AU5) | AU5 section 10, CONFIRMED by the AU5 check (F.6) |
+| Pointer for P7-S130 | RQ-27 (AU2); GT-02 (exit-retry half), GT-04, GT-06 (part (4)), GT-08, GT-23, GT-32, GT-43 (MATCH), GT-47 (MATCH) (AU5) | AU2 section 10 (CONFIRMED for RQ-27); AU5 section 10, CONFIRMED (9 records with GT-03); proposed GT-51 (AU5 check; unresolved) would add one mark |
+| Pointer for P7-S132 SQ1 | XF-48 (A12-placed exits) (AU4) | AU4 section 10 as corrected by the AU4 check (XF-09 dropped; three records: XF-18, XF-32, XF-48) |
+| Pointer for P7-S132 SQ2 | FP-02 (AU1); RQ-29, shutdown-abort part (AU2) | AU1 section 10 (CONFIRMED); AU2 section 10 as corrected by the AU2 check (RQ-06 removed) |
+| Pointer for P7-S132 SQ3 | XF-18; XF-32 (get_trade route) (AU4) | AU4 section 10 (as corrected) |
 | none | AU3, AU6: no record depends on any of the three | AU3 and AU6 sections 10, CONFIRMED |
 
 ## 11. Records observations (not counted)
@@ -1332,8 +1336,8 @@ No record of another topic, no STUDY statement and no technical record is change
 |---|---|---|
 | O-01 | AU4 section 10 (writer) and the AU4 check (section B, row H) | The writer lists XF-09 under P7-S132 SQ1; the check drops it (the end of a structure exit is the allocation note P7-S126 / P4-S191). AU7 section 10 follows the corrected list (SQ1: XF-48; SQ3: XF-18, XF-32); nothing in AU4 is changed. |
 | O-02 | orders/order_reconciler.py L4088-4089 (A12's file) against alerts/critical.py L65 and scripts/alert_watcher.py (A14's) | The comment says alert_watcher relays CRITICAL log lines to Telegram; the relay writes and reads sentinel files (alerts/critical.py L65), as the STUDY's section 14 lead already notes (Round 4 record, section 6). Used by LC-08; for the topic that owns alerting. |
-| O-04 | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/03_STARTUP_RUNTIME_AND_SCHEDULER.md L284 (an existing technical record) | Its teardown order lists the flatten drain, the census, the webhook, the ENTRY cancel, the order monitor and the feed, but not the smart-target, TGT-retry and reconciler stops that `_shutdown` runs before the monitor (main.py L1753, L1758, L1762), which are the subject of LC-06; and its line numbers do not match 970aabf (`:1776` for the ENTRY cancel, at L1768; `:1836` for `store.close()`, at L1828). Its start row (L117, `main.py:3957`–`3999`) gives the start sequence in the order found (section 2.6.3) with lines that likewise differ. No record changed. |
 | O-03 | EV-P7 P7-S083 and P7-S091 row 12; P7-S091 row 7 | One-line differences at 970aabf, no fact changed: the `__main__` block runs from main.py L4286 (`if __name__ == "__main__":`) to L4293, cited as L4285-4293; CGM's first unguarded payload read is `g.get("condition")` at CGM L261 (then `cond.get` L262 and `len` L265), cited as L262-265 (P7-S133 point 1 cites L261-267). AU7 cites the lines it re-proved. |
+| O-04 | doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/03_STARTUP_RUNTIME_AND_SCHEDULER.md L284 (an existing technical record) | Its teardown order lists the flatten drain, the census, the webhook, the ENTRY cancel, the order monitor and the feed, but not the smart-target, TGT-retry and reconciler stops that `_shutdown` runs before the monitor (main.py L1753, L1758, L1762), which are the subject of LC-06; and its line numbers do not match 970aabf (`:1776` for the ENTRY cancel, at L1768; `:1836` for `store.close()`, at L1828). Its start row (L117, `main.py:3957`–`3999`) gives the start sequence in the order found (section 2.6.3) with lines that likewise differ. No record changed. |
 
 ## 12. Scope notes and open points for Claude
 

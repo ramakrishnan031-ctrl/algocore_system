@@ -31,3 +31,4 @@
 15-Dec-2026 12:48 IST AU6 checker resumed at section A done (SH-01-SH-56; backup 53fe4c35ae07f07e275bf423ae35eca37f7cf1a7), section B not started in the check file (continues at section B); all 23 pins and checks (i) to (v) MATCH
 15-Dec-2026 12:52 IST AU6 checker section B done; slice lines A-168 to G statement range (94: CONFIRMED 88, CORRECTED 6: A-183, A-197, B-113, E-096, E-099, G statement range); inherited quotes re-checked against the original records and the AFR
 15-Dec-2026 12:58 IST AU6 checker section C done; proposed records SH-57 to SH-59 (full form; the first run's running note on the queue-full soft kill corrected: no kill switch is passed to the feed at main.py L2927-2938)
+15-Dec-2026 13:04 IST AU6 checker section D done; families re-searched (10 rows); sources AU6C-IS-001 to AU6C-IS-015; nine corrections to cited sources; SH-46 and SH-47 result form affected (MATCH with a recorded conflict)

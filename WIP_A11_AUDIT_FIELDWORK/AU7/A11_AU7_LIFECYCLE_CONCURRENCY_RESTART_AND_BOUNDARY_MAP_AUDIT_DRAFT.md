@@ -488,6 +488,87 @@ Live process at the committed values, never that it ran.
   classification, costs and capital release is open); the CHECK4 part depends on none.
 - **Rama:** none for A11 beyond P7-S132 SQ1.
 
+##### LC-12 — The A11 tick sources agree for a finite positive cache tick but differ for an unknown symbol, a NaN tick and an infinite one, and two Decimal rounding implementations coexist (ISSUE, latent, with a MATCH part; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.7 (C11), P7-S118 point 14; L1-054 (A04 CG-12), L1-067 (A05 XC-04), M2 A09 PD-03 (A11
+  side). Tick functions of OP (emergency exit, AU2), CG (AU5), STM (AU3), BEM, SBM, SEM (AU3, AU4; unreached).
+- **Issue category (and categories examined):** consistency across components (primary); logic and calculation
+  (rounding, units, ticks); intended against actual; failure handling (fallback logging).
+- **Intended behaviour and source:** AU7-IS-028 (orders/price_math.py L4, A09's file): "Single source of truth for
+  SL and target price calculations." AU7-IS-029 (OP L4027): "FIX-181: instrument tick for `symbol`; falls back to
+  DEFAULT_TICK." AU7-IS-030 (broker/slippage_engine.py L35, A04's file): "Does not handle live mode." (the module whose
+  private helpers STM imports).
+- **Actual code path (970aabf):** OP `_tick_for` L4026-4034 (cache `tick_size`; DEFAULT_TICK when no cache, on an
+  exception, or unless `tick and tick > 0`; no log); CG `_safe_tick` L229-234 (DEFAULT_TICK unless `t > 0`, on an
+  exception; the `tick_fn` is A04's `_resolve_tick`, warn-once set at ZA L423-425); STM: literal `tick_size = 0.05`
+  with a WARNING (STM L746-748) and a `tick_size <= 0` test (STM L740); PM `DEFAULT_TICK = 0.05` (PM L27) and
+  `round_to_tick` with `if tick <= 0: return round(price, 2)` (PM L46-47); STM imports A04's `_round_down_to_tick`
+  and `_round_up_to_tick` (STM L57; broker/slippage_engine.py L147, L161, Decimal ROUND_CEILING at L157). Quote keys:
+  SR L159 and OP L4051, L4054 build `f"NSE:{symbol}"`; other A11 quote reads pass the bare symbol (lead P7-S100).
+- **Actual behaviour and effective value:** FACT: for a finite positive cache tick every reached A11 function returns
+  that tick (MATCH part with AU7-IS-029). INTERPRETATION (Python float and Decimal semantics): an unknown symbol gives
+  0.05 everywhere, logged once per symbol by ZA, each time by STM, and not at all by OP and CG; a NaN tick is kept by
+  STM's `<= 0` test and by ZA, and replaced by OP's and CG's `> 0` tests; an infinite tick passes every test and the
+  Decimal division then raises InvalidOperation. Whether the instrument cache can hold a NaN or infinite tick is A05's
+  (L1-062, IN-03): UNKNOWN / NOT ESTABLISHED (A11-U-10). Reached: OP (emergency exit) and CG (DELIVERY); STM only for
+  recovered rows; BEM, SBM, SEM unreached.
+- **Evidence and reasoning:** leads P7-S097 to P7-S100 (CONFIRMED at P7 CHECK); SB-18 (AU3, as corrected: STM's
+  literal and the three classes' tick getters), GT-01 (AU5, leg prices unchecked), SH-13 (AU6: shadow prices not
+  rounded; "minor" not supported per the AU6 check). Cross-part view added: the "single source" of AU7-IS-028 holds for
+  the price helpers but not for the tick lookups or the rounding implementation, which differ by module.
+- **Result and classification:** ISSUE (consistency across components; FACT for the code, INTERPRETATION for the NaN
+  and infinity outcomes), with a MATCH part (finite positive ticks). KNOWN DEFECT considered, not given: (a) holds
+  (the fallbacks are the mechanism); (b) fails for the reached functions with a finite tick, not established for
+  NaN or infinity; (c) not established (a non-finite cache value is not established at the committed set-up).
+- **Severity or impact:** latent (needs an unknown symbol, a NaN or an infinite tick in the cache); not minor: a
+  wrong tick changes a protective or exit price.
+- **Owner:** A11 (its tick getters and literal); A09 (PM, cited); A04 (ZA `_resolve_tick`, the slippage helpers, CG-12
+  keeps its record); A05 (the cache values, IN-03).
+- **Cross-reference:** P7-S118 point 14 (A-014); L1-054 (B-054), L1-067 (B-067), B-169 M2 A09 PD-03 (section 2.3);
+  SB-18, GT-01, SH-13; proposed SB-44 (AU3 check; unresolved); LC-13.
+- **Depends on:** none.
+- **Rama:** none needed for the facts.
+
+##### LC-13 — No A11 exit path tests for a non-finite price: the `> 0` tests drop a NaN but keep +inf, and +inf ends in an escaping InvalidOperation on the emergency exit or in a refused close on the exit-fill path (ISSUE, latent; runtime UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.7 (C11), P7-S118 points 15 and 3 (the +inf part); L1-085 (A09 PD-14, A11 side). Paths:
+  first placement (AU1), emergency exit and TGT retry (AU2), exit fill (AU4), GTT placement, exit price and adoption
+  (AU5), SR (AU6); the managers (AU3, AU4) unreached or recovered rows only.
+- **Issue category (and categories examined):** failure handling (primary); logic and calculation; consistency
+  across components; intended against actual.
+- **Intended behaviour and source:** AU7-IS-031 (OP L4058 and CG L243, the positivity tests as written, read with the
+  helpers' contracts): a price is used "if ltp > 0", else treated as absent. No source in A11 states how a NaN or an
+  infinite price is to be treated; intent for non-finite values is not established. A09's PD-14 (L1-085) keeps its
+  own record.
+- **Actual code path (970aabf):** `git grep` (D-07) of `isfinite|isnan|isinf` over OP, FEE, LIM, CO, PM and the nine
+  A11 files: no match (exit status 1). Positivity tests: OP `_fetch_ltp` `return ltp if ltp > 0 else None` (OP L4058);
+  emergency exit `if ltp and ltp > 0` (OP L3903) then `marketable_limit_price` (OP L3904); CG `if ltp and float(ltp) >
+  0` (CG L243); CGM's broker trade and LTP tests (CGM L699-700, L708) and the entry-price fallback with no test (CGM
+  L712); PM `if tick <= 0` (PM L46).
+- **Actual behaviour and effective value:** INTERPRETATION (Python float and Decimal semantics): a NaN fails every
+  `> 0` test and becomes "no price" (a MARKET emergency order at 0.0, a BrokerError on the GTT route, a skipped
+  source); +inf passes them: on the emergency exit `marketable_limit_price` raises InvalidOperation before the exit's
+  tries, which escapes (RQ-18) and, on the first-placement route, skips the hard kill (P7-S091 row 5); on the exit-fill
+  path an infinite exit price with a positive entry value is refused by `close_trade`'s ceiling and logged
+  "exit_fill_already_closed", leaving the trade open (XF-25, XF-26); on CGM's exit price and SR's records it flows
+  into P&L, PositionClosed and rows. Whether any quote, fill or helper produced a non-finite value is UNKNOWN / NOT
+  ESTABLISHED (A11-U-10; A04's and A09's sides).
+- **Evidence and reasoning:** leads P7-S101, P7-S102 (corrected at P7 CHECK and at E4, P-1), P7-S103; RQ-18 (AU2),
+  XF-25 and XF-26 (AU4, as corrected), GT-01 (AU5), SH-18 (AU6, as corrected); proposed XF-60 (AU4 check; unresolved)
+  and proposed SB-44 (AU3 check; unresolved) overlap this subject: the facts here were established from the code by
+  this writer. Cross-part view added: the same positivity idiom is used on every reached path and treats NaN and +inf
+  oppositely.
+- **Result and classification:** ISSUE (failure handling demonstrated by the code: an infinite price escapes as an
+  exception on one path and silently leaves a trade open on another), with the occurrence UNKNOWN / NOT ESTABLISHED.
+  KNOWN DEFECT considered, not given: (a) holds (the positivity tests are the mechanism for invalid prices); (b) holds
+  for +inf by Decimal semantics; (c) not established (no source says non-finite values are handled, and their arrival
+  is not established); (d) not established.
+- **Severity or impact:** latent (needs a non-finite quote, fill or helper value); not minor (the hard kill is skipped
+  on one route and a trade is left open on another).
+- **Owner:** A11 (its tests at the call sites); A09 (PD-14 keeps its record); A04 (quotes and fills, contract).
+- **Cross-reference:** P7-S118 points 3 and 15 (A-003, A-015); L1-085 (B-085, section 2.3); RQ-18, XF-25, XF-26,
+  GT-01, SH-18; proposed XF-60 and SB-44 (unresolved); LC-12.
+- **Depends on:** none.
+- **Rama:** none needed for the facts.
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -543,6 +624,10 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-025 | orders/order_reconciler.py L2355-2356 (A12's file) | "FIX-148 (A3): position/order side — update qty_filled, cancel stale SL/TGT (G5b re-places at the reduced qty on the next cycle), Telegram alert." | LC-11 |
 | AU7-IS-026 | core/state_store.py L1798-1800 (A03's file) | "Called by order_reconciler CHECK 1 when broker position is gone but the local trade is still live — indicating a manual broker close, an SL-hit not relayed to the system" | LC-11 |
 | AU7-IS-027 | orders/order_placer.py L403-404 | "EOD is reserved for eod_squareoff-originated tracks; it is a valid value today even though eod_squareoff does not currently populate _fill_map." | LC-11 |
+| AU7-IS-028 | orders/price_math.py L4 (A09's file) | "Single source of truth for SL and target price calculations." | LC-12 |
+| AU7-IS-029 | orders/order_placer.py L4027 | "FIX-181: instrument tick for `symbol`; falls back to DEFAULT_TICK." | LC-12 |
+| AU7-IS-030 | broker/slippage_engine.py L35 (A04's file) | "Does not handle live mode." | LC-12 |
+| AU7-IS-031 | orders/order_placer.py L4058; orders/cnc_gtt.py L243 (tests as written; the texts of the conditions are the only statement of what counts as a usable price) | "return ltp if ltp > 0 else None"; "if ltp and float(ltp) > 0:" | LC-13 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

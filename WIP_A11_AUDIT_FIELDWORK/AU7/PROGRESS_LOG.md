@@ -25,3 +25,4 @@
 15-Dec-2026 16:07 IST AU7 writer section 2 in progress; 2.2 (D-U-01-D-U-18, H34 list), 2.4, 2.5 (FH-37) written
 15-Dec-2026 16:10 IST AU7 writer section 2 in progress; 2.6 coverage table (G and H lines) and 2.6.1 (24 rows) written; 2.4 heading restored and 2.4-2.5 moved before 2.6
 15-Dec-2026 16:11 IST AU7 writer CONTEXT COMPACTION detected: last saved point section 2.6.1 done (records LC-01-LC-24 saved; sections 1, 2.6.2-2.6.5, 5, 6, 7, 12 and section 11 O-03 not written; backup 7f95ba0 16:10 IST); work repeated since: none; work after the last save: reading only (EV-P7 sections 9.3-9.4), no draft content unsaved
+15-Dec-2026 16:15 IST AU7 writer resumed at section 2.6.1 done (records LC-01-LC-24 saved; continues at 2.6.2; sections 1, 2.6.2-2.6.5, 5, 6, 7, 12 and section 11 O-03 not written); resume pins 32/32 MATCH, checks (i) to (v) MATCH

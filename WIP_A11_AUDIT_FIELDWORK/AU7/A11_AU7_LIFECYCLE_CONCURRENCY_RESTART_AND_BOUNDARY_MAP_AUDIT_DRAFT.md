@@ -17,7 +17,7 @@ STATUS: IN PROGRESS
 
 ## 3. ISSUE and UNKNOWN records
 
-STATUS: IN PROGRESS, continues after LC-14 (records are added in order)
+STATUS: IN PROGRESS, continues after LC-15 (records are added in order)
 
 Form: BRIEF_AUDIT_COMMON section 6. Every code fact below was re-proved by this writer at 970aabf (file:line given);
 STUDY statements and part records are leads ("lead: <ID>"). A part record cited as covering a subject keeps its own
@@ -610,6 +610,49 @@ Live process at the committed values, never that it ran.
 - **Depends on:** none.
 - **Rama:** none needed for the facts.
 
+##### LC-15 — The A11 exit paths size and judge one position from five different quantity sources and two order-state sources, and no A11 path reconciles them (ISSUE, with a MATCH part; disagreement in production UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)
+- **Area and flow:** STUDY 9.6 (G28; Q7 sub-question 2): every point where broker state and local state can diverge
+  across the reached A11 exit paths: first placement (AU1), TGT retry, exit retry and emergency exit (AU2), exit-fill
+  close (AU4), GTT recreate (AU5); A12's CHECK4 and G5b (pointers).
+- **Issue category (and categories examined):** consistency across components (primary); flow and state; intended
+  against actual; weakness.
+- **Intended behaviour and source:** AU7-IS-034 (orders/cnc_gtt_monitor.py L5-6, module docstring; lead AU5-IS-026):
+  "The BROKER GTT is the authority; ``gtt_state`` is the durable local mirror." AU7-IS-009 (CG L143-144): "the broker
+  GTT is the authority; a lagging local mirror is healed by the reconcile". For the OP routes no source names which
+  quantity or order-state source governs an exit; intent for them is not established.
+- **Actual code path (970aabf):** quantity: first placement from the entry fill event's `qty_filled` (OP L2829-2831,
+  parameter of the placement); TGT retry from `trades.qty_filled` (OP L2683); exit retry from the queued quantity (OP
+  L3560); emergency exit from the broker net position through A04's `determine_close_direction`, with the argument as
+  the fallback (OP L3886-3897); GTT recreate from the account's held quantity (CGM L531-534, L619-621); exit-fill close
+  from the fill event's `filled_qty` (OP L2340-2341), closing the whole trade (lead XF-27). Order state: the TGT retry
+  and the exit retry trust the table's SL row (OP L2690, L3536); A12's G5b consults the broker only after the table
+  (lead P7-S060 (b), pointer). GTT state: CGM compares `gtt_state` with the broker list on A12's cadence (lead GT-40).
+- **Actual behaviour and effective value:** FACT: five quantity sources for one position, and no A11 path compares
+  the broker position with `trades.qty_filled` before it places. INTERPRETATION: after an external or A12 partial
+  close (CHECK4 rewrites `qty_filled` from broker positions, ORC L2412-2416 per P7-S055 row 5, pointer) the emergency
+  exit and CGM follow the broker while the TGT retry follows the row and a queued exit retry follows its own copy; the
+  broker net is taken across products (lead RQ-16) and the held quantity is the account's, not the trade's (lead
+  GT-10). MATCH part: on the GTT route the broker is the stated authority and CGM corrects the mirror from it, as
+  AU7-IS-034 and AU7-IS-009 state. Whether the sources disagreed for any trade is UNKNOWN / NOT ESTABLISHED (A11-U-06).
+- **Evidence and reasoning:** leads P7-S054, P7-S055, P7-S059, P7-S060 (as corrected at P7 CHECK), P7-S062; part
+  records each covering one source on its own path: RQ-16 and RQ-17 (AU2: net across products; the positions-read
+  fallback), XF-06 and XF-27 (AU4: net MIS quantity on SEM's path; a smaller fill closes the whole trade), GT-10 and
+  GT-40 (AU5). Cross-part view added here: the sources differ by path, so one partial close leaves the reached paths
+  acting on different quantities, and only the GTT route has a stated authority and a corrector.
+- **Result and classification:** ISSUE (consistency across components and weakness: FACT for the sources,
+  INTERPRETATION for the divergence after a partial close), with a MATCH part (the GTT route). KNOWN DEFECT considered,
+  not given: (a) fails for the OP routes (no mechanism compares the sources); (c) holds (a partial close is a handled
+  case: CHECK4 exists for it); (d) not established (no OP-route intent found).
+- **Severity or impact:** latent (needs a partial or external close, or a second product in the same symbol); not
+  minor (an exit or protective order of the wrong size changes the broker position).
+- **Owner:** A11 (its sources at each path); A04 (`determine_close_direction` and the positions read, contract;
+  L1-051 A04 PR-13 keeps its record); A12 (CHECK4 and G5b, pointers); A09 (the release quantity, pointer).
+- **Cross-reference:** STUDY 9.6; RQ-16, RQ-17, XF-06, XF-27, GT-10, GT-40; LC-11 (CHECK4); D-U-06 (section 2.2);
+  section 2.6.5.
+- **Depends on:** none.
+- **Rama:** Rama's intent would be needed on which quantity an exit was meant to follow when the broker and the trade
+  row differ (question Q-07, section 8).
+
 ## 4. MATCH records
 
 STATUS: IN PROGRESS
@@ -640,6 +683,7 @@ Nothing here is asked or raised; each question is tied to a record and decides n
 | Q-04 | If an entry order is still working when the process stops and fills after the restart, was the system meant to place its stop and target at that point? | LC-05 |
 | Q-05 | Were failures that the system only writes to its log files (for example a fill that could not close a trade) meant to reach you as an alert? | LC-08 |
 | Q-06 | When the first target retry finds no stop yet (for example while a recovery stop is still being placed), was the retry meant to wait and try again rather than give up? | LC-10 |
+| Q-07 | When the broker shows a different position size from the system's own trade record (for example after a partial close), which of the two was an exit or a new stop meant to follow? | LC-15 |
 
 ## 9. Intent sources cited
 
@@ -682,6 +726,7 @@ All legacy intent sources are HISTORICAL; code is never an intent source for its
 | AU7-IS-031 | orders/order_placer.py L4046 (docstring of `_fetch_ltp`) | "Best-effort: returns None on any error or if no adapter/positive LTP." | LC-13 |
 | AU7-IS-032 | orders/order_placer.py L432-434 | "Terminal order statuses — an order in one of these is no longer live (Task: TGT-retry idempotency guard checks this to detect an already-live TGT). Mirrors order_reconciler._TERMINAL_ORDER_STATUSES." | LC-14 |
 | AU7-IS-033 | core/schema.sql L336-339 (A03's comment on orders.status) | "O2 (v25): OrderStateMachine.STATES is the write vocabulary; Kite "REJECTED" maps to FAILED in order_monitor and no raw broker strings reach this column." | LC-14 |
+| AU7-IS-034 | orders/cnc_gtt_monitor.py L5-6 (module docstring) | "The BROKER GTT is the authority; ``gtt_state`` is the durable local mirror." | LC-15 |
 
 ## 10. Records depending on P7-S129, P7-S130 or P7-S132
 

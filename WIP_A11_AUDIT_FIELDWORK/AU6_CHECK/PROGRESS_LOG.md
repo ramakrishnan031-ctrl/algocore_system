@@ -20,3 +20,5 @@
 15-Dec-2026 12:39 IST AU6 checker section A in progress; records SH-30-SH-34 checked (CONFIRMED 4, CORRECTED 1)
 15-Dec-2026 12:39 IST AU6 checker backup 'section A SH-30-SH-34': SAVED AND VERIFIED 55dacf92ece5f47de4f7086cdea0a58a30d4fc48
 15-Dec-2026 12:40 IST AU6 checker section A in progress; records SH-35-SH-39 checked (CONFIRMED 5)
+15-Dec-2026 12:40 IST AU6 checker backup 'section A SH-35-SH-39': SAVED AND VERIFIED 5f788aabd233948a5be1ebfb2d01ce85ec31a22a
+15-Dec-2026 12:41 IST AU6 checker DEVIATION: section 4 rows SH-40 to SH-56 (17 records) were re-proved in one pass after the 12:40 IST save, more than 5 records between saves (under 15 minutes); verdicts are now written and saved in batches of five

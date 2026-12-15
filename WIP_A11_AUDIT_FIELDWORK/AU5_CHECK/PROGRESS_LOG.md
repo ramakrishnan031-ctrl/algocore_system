@@ -11,3 +11,4 @@
 15-Dec-2026 12:30 IST AU5 checker section A records GT-06 to GT-10 checked and saved (CORRECTED 4, CONFIRMED 1); GT-11 and GT-12 checked, verdicts pending; section A IN PROGRESS
 15-Dec-2026 12:32 IST AU5 checker DEVIATION recorded: at 12:31 IST a staging command line ended with `python3 -I -B /dev/null` (an empty input; nothing executed, read or written), contrary to the prompt's rule to run python only on scripts in AU5_CHECK/tools/; noted for the hand-back; not repeated
 15-Dec-2026 12:32 IST AU5 checker section A records GT-11 to GT-15 checked and saved (CONFIRMED 5); GT-16 checked, verdict pending; section A IN PROGRESS
+15-Dec-2026 12:33 IST AU5 checker section A records GT-16 to GT-20 checked and saved (CORRECTED 1, CONFIRMED 4); section A IN PROGRESS, continues at GT-21

@@ -45,3 +45,4 @@
 15-Dec-2026 13:26 IST AU5 checker section I done; observations 1-6 (technical records' evidence basis and line numbers; A10 AUDIT FEE L150-L175; legacy texts' stale line refs; A02 K-42 table cell vs ledger R-19 label; STUDY 19.1 facts right; wave7 M-O7 answered by the baseline)
 15-Dec-2026 13:26 IST AU5 checker backup after section I: SAVED AND VERIFIED: wip/a11-fieldwork @ 4640951769cb217c6eabd35b507e741c513da58e (15-Dec-2026 13:26 IST)
 15-Dec-2026 13:27 IST AU5 checker section H done; summary counts, end checks (i)-(v) MATCH, draft and tool pins MATCH, scope notes H-1 to H-8; check complete: sections A to I DONE, records GT-01-GT-50 all with a verdict, 111 slice lines with a verdict
+15-Dec-2026 13:27 IST AU5 checker final backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 314b78bfa829197b34e45399fa4b193fc240404e (15-Dec-2026 13:28 IST)

@@ -93,3 +93,6 @@
 16-Dec-2026 18:32 IST assembly checker backup (assembly checker stopped: context compaction): SAVED AND VERIFIED: wip/a11-fieldwork @ 7e2b99a21dbe0484f558d5b9e4a95715faa843fc (16-Dec-2026 18:32 IST)
 16-Dec-2026 18:37 IST assembly checker resume pin checks done: 67 pinned files MATCH; checks (i) to (vi) MATCH
 16-Dec-2026 18:37 IST assembly checker resumed at section F done (last saved point: 694 rows; sections A to F DONE; findings AC-001 to AC-019; SAVED AND VERIFIED @ 53e7f4c35746760598857040a208f77ed0aeae9b at 18:30 IST; stop backup @ 7e2b99a21dbe0484f558d5b9e4a95715faa843fc at 18:32 IST); no section G rows had been written
+16-Dec-2026 18:37 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ cee13491bd1ad495f0b5209fab185d7f92229fc5 (16-Dec-2026 18:37 IST)
+16-Dec-2026 18:44 IST assembly checker DEVIATION D-3: a shell command meant to list rows from my own working file carried, typed by mistake, an empty heredoc to /dev/null and a forbidden python invocation from standard input on /dev/null; the permission system refused the whole command before anything ran, so no python ran and nothing was written; recorded for the hand-back
+16-Dec-2026 18:46 IST assembly checker section G in progress (automated tests run; no rows yet) done

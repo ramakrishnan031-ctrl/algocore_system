@@ -1,0 +1,505 @@
+is	line	sec	ids	flags	kind	date	label	passage
+IS-001	64	2.1	AU1-IS-007,AU2-IS-012	OK	docstring	22-Jul	HISTORICAL	orders/order_placer.py@L141-160
+IS-002	65	2.1	AU1-IS-017,AU2-IS-034	OK	docstring	not stated	HISTORICAL	orders/order_protocol_limit.py@L253-254,L317-318
+IS-003	66	2.1	AU1-IS-021,AU7-IS-032	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L432-434
+IS-004	67	2.1	AU1-IS-029,AU4-IS-041,AU7-IS-035	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L421-424
+IS-005	68	2.1	AU2-IS-018	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2687-2689,L2697
+IS-006	69	2.1	AU2-IS-035,AU5-IS-019	OK	comment	not stated	HISTORICAL	orders/full_entry_engine.py@L146-150
+IS-007	70	2.1	AU2-IS-048,AU5-IS-049	OK	document	25-Jun-2026	HISTORICAL	docs/SYSTEM_MAP.md@L1388
+IS-008	71	2.1	AU2-IS-055,AU7-IS-015	OK	comment	not stated	HISTORICAL	main.py@L1628
+IS-009	72	2.1	AU2C-IS-013,AU4-IS-074	OK	docstring	not stated	HISTORICAL	core/logger.py@L33
+IS-010	73	2.1	AU4-IS-028,AU7-IS-040	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L634
+IS-011	74	2.1	AU4-IS-034,AU7-IS-041	OK	code text (comment, docstring or name)	not stated	HISTORICAL	main.py@L3804-3806
+IS-012	75	2.1	AU4-IS-036,AU7-IS-004	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L155-157
+IS-013	76	2.1	AU4-IS-049,AU7-IS-050	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2380
+IS-014	77	2.1	AU4-IS-084	OK	earlier project record	11-Nov-2026	project record (as recorded; unchanged)	@
+IS-015	78	2.1	AU4C-IS-003,AU7C-IS-010	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/eod_squareoff.py@L11-13,L37
+IS-016	79	2.1	AU5-IS-002,AU7C-IS-006	OK	code text (comment, docstring or name)	4-Aug	HISTORICAL	orders/cnc_gtt.py@L71-72,L111-112
+IS-017	80	2.1	AU5-IS-006,AU7-IS-009	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt.py@L143-144
+IS-018	81	2.1	AU5-IS-026,AU7-IS-034	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L5-6
+IS-019	82	2.1	AU5-IS-041,AU7C-IS-002	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2424-2428
+IS-020	83	2.1	AU5-IS-062,AU7-IS-023	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2687-2689
+IS-021	89	2.2	AU1-IS-001	OK	docstring	not stated	HISTORICAL	orders/order_protocol_limit.py@L32-35
+IS-022	90	2.2	AU1-IS-002	OK	docstring	not stated	HISTORICAL	@L284-298,L287-289,L294-298
+IS-023	91	2.2	AU1-IS-003	OK	docstring	not stated	HISTORICAL	@L78-86,L90-108
+IS-024	92	2.2	AU1-IS-004	OK	configuration	2026-07-22	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L669-675,L676-691,L687-688
+IS-025	93	2.2	AU1-IS-005	NOTE_CUT_AU1-IS-005@AU1C:313(540>400)	docstring	not stated	HISTORICAL	@L2834-2861
+IS-026	94	2.2	AU1-IS-006	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2955-2960
+IS-027	95	2.2	AU1-IS-008	OK	docstring	2026-07-22	HISTORICAL	@L3784-3793
+IS-028	96	2.2	AU1-IS-009	OK	document	22-Jul	HISTORICAL	docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md@L48-55,L133-138,L140
+IS-029	97	2.2	AU1-IS-010	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3877-3878,L3832-3833
+IS-030	98	2.2	AU1-IS-011	OK	docstring	not stated	HISTORICAL	@L2558-2565
+IS-031	99	2.2	AU1-IS-012	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2966-2968
+IS-032	100	2.2	AU1-IS-013	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2614-2618
+IS-033	101	2.2	AU1-IS-014	OK	docstring	not stated	HISTORICAL	@L4225-4247,L4184-4188,L4198-4207
+IS-034	102	2.2	AU1-IS-015	QUOTE_DIFF	docstring	not stated	HISTORICAL	@L275-281
+IS-035	103	2.2	AU1-IS-016	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_slice1_rr_aftercheck.py@L245-456,L245,L258,L277,L297,L318,L338,L349,L372,L395,L415,L438,L456
+IS-036	104	2.2	AU1-IS-018	OK	docstring	not stated	HISTORICAL	@L3137-3156,L3148-3155
+IS-037	105	2.2	AU1-IS-019	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4581-4588,L72-76
+IS-038	106	2.2	AU1-IS-020	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;core/config_loader.py@L642,L1687
+IS-039	107	2.2	AU1-IS-022	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L227-231
+IS-040	108	2.2	AU1-IS-023	OK	docstring	not stated	HISTORICAL	@L180-191
+IS-041	109	2.2	AU1-IS-024	QUOTE_DIFF	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L867,L1904
+IS-042	110	2.2	AU1-IS-025	OK	docstring	not stated	HISTORICAL	@L1790-1807
+IS-043	111	2.2	AU1-IS-026	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L116-124,L2152-2155
+IS-044	112	2.2	AU1-IS-027	OK	docstring	not stated	HISTORICAL	@L790-794
+IS-045	113	2.2	AU1-IS-028	OK	docstring	not stated	HISTORICAL	@L480-496,L491-492
+IS-046	114	2.2	AU1-IS-030	OK	document	not stated	HISTORICAL	docs/audit/trailing_stop_never_fired_2026-07-24.md;orders/order_placer.py@L31-33,L55
+IS-047	115	2.2	AU1-IS-031	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;orders/order_protocol_limit.py@L39-41,L204
+IS-048	116	2.2	AU1-IS-032	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_protocol_limit.py@L30-31
+IS-049	117	2.2	AU1-IS-033	OK	comment	not stated	HISTORICAL	orders/order_protocol_limit.py@L304-316
+IS-050	118	2.2	AU1-IS-034	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2910,L121-128
+IS-051	119	2.2	AU1-IS-035	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L163-169,L3045-3046
+IS-052	120	2.2	AU1-IS-036	OK	document	not stated	HISTORICAL	@L136-144
+IS-053	121	2.2	AU1-IS-037	OK	test (stated expectation)	not stated	HISTORICAL	tests/integration/test_fix190_incident_replay.py;tests/unit/test_order_placer.py@L565-581,L80-95
+IS-054	122	2.2	AU1-IS-038	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2094-2096,L2129-2135,L1863
+IS-055	123	2.2	AU1-IS-039	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/breakeven_manager.py;orders/order_placer.py@L395-396,L395-397,L577,L622
+IS-056	124	2.2	AU1-IS-040	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2201-2203,L597-603
+IS-057	125	2.2	AU1-IS-041	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2870-2871
+IS-058	126	2.2	AU1-IS-042	OK	code text (comment, docstring or name)	2026-07-22	HISTORICAL	orders/order_placer.py@L45-52
+IS-059	127	2.2	AU1-IS-043	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L77-81
+IS-060	128	2.2	AU1-IS-044	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L1599-1601
+IS-061	129	2.2	AU1-IS-045	OK	docstring	not stated	HISTORICAL	core/exceptions.py@L285-292
+IS-062	130	2.2	AU1-IS-046	OK	document	not stated	HISTORICAL	docs/SYSTEM_MAP.md;docs/incident/2026-09-03_naked_position_ANANTRAJ.md@L1407,L184-185,L199-200
+IS-063	131	2.2	AU1-IS-047	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2980-2982
+IS-064	132	2.2	AU1-IS-048	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L3098-3100
+IS-065	133	2.2	AU1-IS-049	OK	docstring	not stated	HISTORICAL	core/state_store.py@L1640-1643
+IS-066	134	2.2	AU1-IS-050	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L213
+IS-067	135	2.2	AU1-IS-051	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L1898
+IS-068	136	2.2	AU1-IS-052	OK	comment	not stated	HISTORICAL	orders/order_protocol_limit.py@L281-282
+IS-069	137	2.2	AU1-IS-053	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_protocol_co.py@L220,L222
+IS-070	138	2.2	AU1-IS-054	OK	docstring	not stated	HISTORICAL	orders/order_manager.py@L347-349,L339
+IS-071	139	2.2	AU1-IS-055	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L392-405
+IS-072	145	2.3	AU2-IS-001	OK	docstring	not stated	HISTORICAL	orders/tgt_retry_manager.py@L13-21
+IS-073	146	2.3	AU2-IS-002	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/tgt_retry_manager.py@L23-32
+IS-074	147	2.3	AU2-IS-003	OK	comment	24-Jun	HISTORICAL	orders/tgt_retry_manager.py@L84-89
+IS-075	148	2.3	AU2-IS-004	OK	docstring	not stated	HISTORICAL	orders/tgt_retry_manager.py@L143
+IS-076	149	2.3	AU2-IS-005	OK	docstring	not stated	HISTORICAL	orders/tgt_retry_manager.py@L217-220
+IS-077	150	2.3	AU2-IS-006	OK	comment	not stated	HISTORICAL	orders/tgt_retry_manager.py@L278
+IS-078	151	2.3	AU2-IS-007	OK	comment	not stated	HISTORICAL	orders/tgt_retry_manager.py@L347
+IS-079	152	2.3	AU2-IS-008	OK	docstring	not stated	HISTORICAL	capital/kill_switch.py@L510-517
+IS-080	153	2.3	AU2-IS-009	OK	docstring	not stated	HISTORICAL	capital/kill_switch.py@L694-698
+IS-081	154	2.3	AU2-IS-010	OK	docstring	16-Jul-2026	HISTORICAL	capital/kill_switch.py@L1522-1533
+IS-082	155	2.3	AU2-IS-011	OK	comment	not stated	HISTORICAL	capital/kill_switch.py@L94-98
+IS-083	156	2.3	AU2-IS-013	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L1802-1804
+IS-084	157	2.3	AU2-IS-014	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3496-3497
+IS-085	158	2.3	AU2-IS-015	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L444-450,L3499-3504,L3532-3535
+IS-086	159	2.3	AU2-IS-016	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L456-461
+IS-087	160	2.3	AU2-IS-017	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L2661-2676
+IS-088	161	2.3	AU2-IS-019	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2726-2732
+IS-089	162	2.3	AU2-IS-020	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2746-2748
+IS-090	163	2.3	AU2-IS-021	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L421-424,L2326-2327
+IS-091	164	2.3	AU2-IS-022	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L3818-3819,L3958-3959
+IS-092	165	2.3	AU2-IS-023	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3832-3833,L3877-3878
+IS-093	166	2.3	AU2-IS-024	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3864-3868,L3881-3885,L3898-3900
+IS-094	167	2.3	AU2-IS-025	OK	log or alert text	09-Aug-2026	HISTORICAL	orders/order_placer.py@L4001-4009
+IS-095	168	2.3	AU2-IS-026	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L400-405
+IS-096	169	2.3	AU2-IS-027	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L431-437
+IS-097	170	2.3	AU2-IS-028	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4231
+IS-098	171	2.3	AU2-IS-029	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4582-4588
+IS-099	172	2.3	AU2-IS-030	OK	docstring	22-Jul-2026	HISTORICAL	orders/order_placer.py@L3784-3793
+IS-100	173	2.3	AU2-IS-031	OK	docstring	not stated	HISTORICAL	orders/order_protocol_limit.py@L80-86
+IS-101	174	2.3	AU2-IS-032	OK	docstring	not stated	HISTORICAL	orders/order_protocol_limit.py@L114-120
+IS-102	175	2.3	AU2-IS-033	OK	docstring	not stated	HISTORICAL	orders/order_protocol_limit.py@L539-548,L552-556
+IS-103	176	2.3	AU2-IS-036	OK	docstring	not stated	HISTORICAL	orders/full_entry_engine.py@L225-231
+IS-104	177	2.3	AU2-IS-037	QUOTE_DIFF	docstring	not stated	HISTORICAL	broker/position_helpers.py@L1-21,L28-33,L55-59
+IS-105	178	2.3	AU2-IS-038	OK	docstring	not stated	HISTORICAL	orders/price_math.py@L119-124,L136-142
+IS-106	179	2.3	AU2-IS-039	OK	docstring	not stated	HISTORICAL	core/market_windows.py@L1-12,L263-265
+IS-107	180	2.3	AU2-IS-040	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L206,L486-490
+IS-108	181	2.3	AU2-IS-041	OK	docstring	not stated	HISTORICAL	core/config_loader.py@L1930-1961
+IS-109	182	2.3	AU2-IS-042	OK	document	not stated	HISTORICAL	docs/CONFIG_GUIDE.md@L418-423
+IS-110	183	2.3	AU2-IS-043	OK	document	19-Jun-2026	HISTORICAL	docs/SYSTEM_MAP.md@L1860-1880
+IS-111	184	2.3	AU2-IS-044	OK	test (stated expectation)	05-Jul-2026	HISTORICAL	docs/SYSTEM_MAP.md@L1375
+IS-112	185	2.3	AU2-IS-045	OK	document	24-Jun-2026	HISTORICAL	docs/SYSTEM_MAP.md@L1408-1409
+IS-113	186	2.3	AU2-IS-046	OK	document	22-Jul	HISTORICAL	docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md@L34-56,L68,L125-142,L250-266
+IS-114	187	2.3	AU2-IS-047	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_tgt_retry.py@
+IS-115	188	2.3	AU2-IS-049	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L191-197
+IS-116	189	2.3	AU2-IS-050	OK	docstring	not stated	HISTORICAL	core/state_store.py@L1634-1705
+IS-117	190	2.3	AU2-IS-051	OK	docstring	not stated	HISTORICAL	core/state_store.py@L1469-1481
+IS-118	191	2.3	AU2-IS-052	OK	docstring	not stated	HISTORICAL	broker/zerodha_adapter.py@L564-566,L1383-1390
+IS-119	192	2.3	AU2-IS-053	OK	comment	23-Jun	HISTORICAL	orders/order_placer.py@L3758-3762
+IS-120	193	2.3	AU2-IS-054	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L3870-3872
+IS-121	194	2.3	AU2-IS-056	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4225-4229
+IS-122	195	2.3	AU2-IS-057	OK	document	not stated	HISTORICAL	docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md@L69
+IS-123	196	2.3	AU2-IS-058	OK	docstring	not stated	HISTORICAL	data/live_feed.py@L213
+IS-124	197	2.3	AU2-IS-059	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3330-3340
+IS-125	198	2.3	AU2-IS-060	OK	docstring	not stated	HISTORICAL	broker/product_resolver.py@L106-109
+IS-126	199	2.3	AU2-IS-061	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L3406,L3441-3442
+IS-127	200	2.3	AU2-IS-062	OK	comment	not stated	HISTORICAL	orders/tgt_retry_manager.py@L272,L280-286
+IS-128	201	2.3	AU2-IS-063	OK	docstring	not stated	HISTORICAL	orders/tgt_retry_manager.py@L165-167,L184-185
+IS-129	202	2.3	AU2-IS-064	OK	document	23-Jun-2026	HISTORICAL	docs/SYSTEM_MAP.md@L1415
+IS-130	203	2.3	AU2-IS-065	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2955-2961
+IS-131	204	2.3	AU2-IS-066	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2980-2982,L2988-2991
+IS-132	205	2.3	AU2-IS-067	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2750-2751
+IS-133	206	2.3	AU2-IS-068	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2781-2783,L2811-2813
+IS-134	207	2.3	AU2-IS-069	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L3558,L3563,L3656,L2977-2978
+IS-135	208	2.3	AU2-IS-070	OK	docstring	not stated	HISTORICAL	core/time_authority.py@L96-97
+IS-136	209	2.3	AU2-IS-071	OK	docstring	not stated	HISTORICAL	main.py;orders/order_placer.py@L3370-3374,L3080
+IS-137	215	2.4	AU3-IS-001	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L641-642
+IS-138	216	2.4	AU3-IS-002	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/config_loader.py@L1687
+IS-139	217	2.4	AU3-IS-003	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;core/config_loader.py@L643-644,L1688-1689,L1696-1699
+IS-140	218	2.4	AU3-IS-004	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L17-20,L23-24
+IS-141	219	2.4	AU3-IS-005	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_protocol_co.py;orders/smart_tgt_manager.py@L5-7,L11,L45,L42
+IS-142	220	2.4	AU3-IS-006	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L542-545
+IS-143	221	2.4	AU3-IS-007	OK	test (stated expectation)	not stated	HISTORICAL	orders/smart_tgt_manager.py;tests/unit/test_smart_tgt_manager.py@L731-734,L1584-1585
+IS-144	222	2.4	AU3-IS-008	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L29
+IS-145	223	2.4	AU3-IS-009	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;orders/smart_tgt_manager.py@L30-31,L540,L646
+IS-146	224	2.4	AU3-IS-010	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L27-28,L836-837,L869
+IS-147	225	2.4	AU3-IS-011	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L25-26,L35-37
+IS-148	226	2.4	AU3-IS-012	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L12-14,L15-16,L32-33,L34,L154,L229,L321,L326
+IS-149	227	2.4	AU3-IS-013	OK	log or alert text	not stated	HISTORICAL	orders/smart_tgt_manager.py@L21-22,L636-644
+IS-150	228	2.4	AU3-IS-014	OK	test (stated expectation)	not stated	HISTORICAL	orders/smart_tgt_manager.py;tests/unit/test_smart_tgt_manager.py@L701-706,L1733-1734
+IS-151	229	2.4	AU3-IS-015	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L111-115
+IS-152	230	2.4	AU3-IS-016	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L426-443
+IS-153	231	2.4	AU3-IS-017	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L125-128
+IS-154	232	2.4	AU3-IS-018	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2221
+IS-155	233	2.4	AU3-IS-019	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/config_loader.py;core/schema.sql@L722-723,L1675-1679
+IS-156	234	2.4	AU3-IS-020	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L707-709
+IS-157	235	2.4	AU3-IS-021	OK	code text (comment, docstring or name)	not stated	HISTORICAL	scripts/eod_cleanup.py@L8
+IS-158	236	2.4	AU3-IS-022	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/breakeven_manager.py@L4-9,L11-22,L24-28,L46-58,L67-68,L101,L105,L247
+IS-159	237	2.4	AU3-IS-023	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py;strategies/schema.py@L2173,L103-108
+IS-160	238	2.4	AU3-IS-024	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/breakeven_manager.py@L20,L89-90,L277-278
+IS-161	239	2.4	AU3-IS-025	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/breakeven_manager.py@L388,L394-403
+IS-162	240	2.4	AU3-IS-026	OK	log or alert text	not stated	HISTORICAL	orders/breakeven_manager.py@L257-261,L375
+IS-163	241	2.4	AU3-IS-027	OK	log or alert text	not stated	HISTORICAL	orders/sl_breach_monitor.py@L4-20,L73,L173-175
+IS-164	242	2.4	AU3-IS-028	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/sl_breach_monitor.py@L134-139
+IS-165	243	2.4	AU3-IS-029	OK	test (stated expectation)	not stated	HISTORICAL	orders/sl_breach_monitor.py;tests/unit/test_fix134_sl_breach.py@L206-211,L178-198
+IS-166	244	2.4	AU3-IS-030	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_fix134_sl_breach.py@L211-220
+IS-167	245	2.4	AU3-IS-031	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/sl_breach_monitor.py@L197-200
+IS-168	246	2.4	AU3-IS-032	OK	configuration	01-Aug-2026	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L1-30,L4,L11-13,L184-190,L335-342
+IS-169	247	2.4	AU3-IS-033	QUOTE_DIFF	document	27-Jun	HISTORICAL	PATHS.md;core/config_auditor.py;core/config_loader.py;main.py;orders/structure_exit_manager.py@L399,L408,L1585,L34-35,L3806,L215-218,L3428-3430,L2991,L3071-3072
+IS-170	248	2.4	AU3-IS-034	OK	document	not stated	HISTORICAL	docs/audit/audit_05jul2026.md@L669,L686,L706
+IS-171	249	2.4	AU3-IS-035	QUOTE_DIFF	document	not stated	HISTORICAL	docs/SYSTEM_MAP.md;docs/architectural_audit_2026-06-01.md;docs/audit/integrity_audit_2026.md@L1262-1270,L2904,L916,L118
+IS-172	250	2.4	AU3-IS-036	QUOTE_DIFF	document	not stated	HISTORICAL	doc/02_PHASE1_LEGACY_STUDY_AND_AUDIT/00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md@L3515,L2028
+IS-173	251	2.4	AU3-IS-037	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_protocol_co.py@L12-13,L27-28,L111-112
+IS-174	252	2.4	AU3-IS-038	OK	code text (comment, docstring or name)	not stated	HISTORICAL	@L3
+IS-175	253	2.4	AU3-IS-039	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/zerodha_adapter.py@L1090,L1092-1096
+IS-176	254	2.4	AU3-IS-040	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;core/config_loader.py;orders/smart_tgt_manager.py@L108-109,L1681-1684,L645
+IS-177	255	2.4	AU3-IS-041	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L98
+IS-178	256	2.4	AU3-IS-042	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_fix134_sl_breach.py@L157-163,L251-258
+IS-179	257	2.4	AU3-IS-043	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_smart_tgt_manager.py@L1102-1103
+IS-180	258	2.4	AU3-IS-044	OK	log or alert text	not stated	HISTORICAL	orders/order_reconciler.py@L1032-1035
+IS-181	259	2.4	AU3-IS-045	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L144-146,L320-322,L325-331,L336-338,L343-346,L358-361
+IS-182	260	2.4	AU3-IS-046	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2201-2203
+IS-183	261	2.4	AU3-IS-047	OK	log or alert text	not stated	HISTORICAL	core/logger.py;orders/order_placer.py@L861-862,L33
+IS-184	262	2.4	AU3-IS-048	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/structure_exit_manager.py@L545-547
+IS-185	268	2.5	AU4-IS-001	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L5-17
+IS-186	269	2.5	AU4-IS-002	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L19-25
+IS-187	270	2.5	AU4-IS-003	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L28-29
+IS-188	271	2.5	AU4-IS-004	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L30-31
+IS-189	272	2.5	AU4-IS-005	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L32-33
+IS-190	273	2.5	AU4-IS-006	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L34-35
+IS-191	274	2.5	AU4-IS-007	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L36-38
+IS-192	275	2.5	AU4-IS-008	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L39
+IS-193	276	2.5	AU4-IS-009	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L40-42
+IS-194	277	2.5	AU4-IS-010	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L43-44
+IS-195	278	2.5	AU4-IS-011	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L45-46
+IS-196	279	2.5	AU4-IS-012	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L72-76
+IS-197	280	2.5	AU4-IS-013	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L176
+IS-198	281	2.5	AU4-IS-014	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L315-316
+IS-199	282	2.5	AU4-IS-015	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L324
+IS-200	283	2.5	AU4-IS-016	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L350,L366-367
+IS-201	284	2.5	AU4-IS-017	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L404
+IS-202	285	2.5	AU4-IS-018	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L413-418
+IS-203	286	2.5	AU4-IS-019	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L460-461
+IS-204	287	2.5	AU4-IS-020	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L479
+IS-205	288	2.5	AU4-IS-021	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L539,L545-547
+IS-206	289	2.5	AU4-IS-022	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L591
+IS-207	290	2.5	AU4-IS-023	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L603-604
+IS-208	291	2.5	AU4-IS-024	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L621-623
+IS-209	292	2.5	AU4-IS-025	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L230-235
+IS-210	293	2.5	AU4-IS-026	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L208-213,L257-261
+IS-211	294	2.5	AU4-IS-027	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/structure_exit_manager.py@L282-285
+IS-212	295	2.5	AU4-IS-029	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;core/config_loader.py@L635,L1589
+IS-213	296	2.5	AU4-IS-030	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L636-639
+IS-214	297	2.5	AU4-IS-031	OK	docstring	not stated	HISTORICAL	core/config_loader.py@L1578-1585
+IS-215	298	2.5	AU4-IS-032	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;orders/price_math.py@L119-123,L206
+IS-216	299	2.5	AU4-IS-033	OK	code text (comment, docstring or name)	not stated	HISTORICAL	main.py@L3424-3425,L3428-3435
+IS-217	300	2.5	AU4-IS-035	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L8-19,L343-346
+IS-218	301	2.5	AU4-IS-037	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L1600-1603,L1642-1648
+IS-219	302	2.5	AU4-IS-038	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L1526-1530
+IS-220	303	2.5	AU4-IS-039	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L396-404
+IS-221	304	2.5	AU4-IS-040	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L413-414
+IS-222	305	2.5	AU4-IS-042	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L432-437
+IS-223	306	2.5	AU4-IS-043	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L484-492
+IS-224	307	2.5	AU4-IS-044	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L1768-1772,L1779
+IS-225	308	2.5	AU4-IS-045	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L1817,L1931-1933
+IS-226	309	2.5	AU4-IS-046	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2276-2292
+IS-227	310	2.5	AU4-IS-047	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2326-2327,L2337
+IS-228	311	2.5	AU4-IS-048	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2362,L2368
+IS-229	312	2.5	AU4-IS-050	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2404-2405
+IS-230	313	2.5	AU4-IS-051	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2427-2432
+IS-231	314	2.5	AU4-IS-052	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2446-2447,L2468,L2470-2471
+IS-232	315	2.5	AU4-IS-053	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2488
+IS-233	316	2.5	AU4-IS-054	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2252-2261
+IS-234	317	2.5	AU4-IS-055	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L4474-4489
+IS-235	318	2.5	AU4-IS-056	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L4569
+IS-236	319	2.5	AU4-IS-057	OK	code text (comment, docstring or name)	not stated	HISTORICAL	main.py;orders/order_placer.py@L775-782,L3953-3954
+IS-237	320	2.5	AU4-IS-058	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_manager.py@L149-153
+IS-238	321	2.5	AU4-IS-059	OK	docstring	not stated	HISTORICAL	orders/order_manager.py@L521-543
+IS-239	322	2.5	AU4-IS-060	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_manager.py@L553-570
+IS-240	323	2.5	AU4-IS-061	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_manager.py@L579-587
+IS-241	324	2.5	AU4-IS-062	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_manager.py@L99-104
+IS-242	325	2.5	AU4-IS-063	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L1221-1225
+IS-243	326	2.5	AU4-IS-064	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L889-892
+IS-244	327	2.5	AU4-IS-065	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L1079-1081
+IS-245	328	2.5	AU4-IS-066	QUOTE_DIFF	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py;orders/order_placer.py@L1049,L1939
+IS-246	329	2.5	AU4-IS-067	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L706-707,L721-724
+IS-247	330	2.5	AU4-IS-068	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L988
+IS-248	331	2.5	AU4-IS-070	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/cost_calculator.py@L282
+IS-249	332	2.5	AU4-IS-071	OK	log or alert text	not stated	HISTORICAL	broker/cost_calculator.py@L320-327
+IS-250	333	2.5	AU4-IS-072	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/zerodha_adapter.py@L523-534
+IS-251	334	2.5	AU4-IS-073	OK	document	not stated	HISTORICAL	broker/zerodha_adapter.py@L1027-1029
+IS-252	335	2.5	AU4-IS-075	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_reconciler.py@L1502-1516
+IS-253	336	2.5	AU4-IS-076	OK	code text (comment, docstring or name)	not stated	HISTORICAL	data/candle_store.py@L331,L345
+IS-254	337	2.5	AU4-IS-077	OK	code text (comment, docstring or name)	not stated	HISTORICAL	main.py@L834-837
+IS-255	338	2.5	AU4-IS-078	OK	document	not stated	HISTORICAL	docs/design/terminal_state_write_guard_design_07jul2026.md@L53-54,L57,L98
+IS-256	339	2.5	AU4-IS-079	OK	document	not stated	HISTORICAL	docs/audit/tick_candle_dormancy_25jul2026.md@L46,L72-73,L109
+IS-257	340	2.5	AU4-IS-080	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_structure_exit_manager.py@L200-216,L229-235,L290-318,L389-390
+IS-258	341	2.5	AU4-IS-081	OK	document	not stated	HISTORICAL	PATHS.md@L402-410
+IS-259	342	2.5	AU4-IS-082	OK	document	not stated	HISTORICAL	docs/audit/audit_05jul2026.md@L193,L223
+IS-260	343	2.5	AU4-IS-083	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/config_auditor.py@L215-221
+IS-261	344	2.5	AU4-IS-085	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L308-310
+IS-262	345	2.5	AU4-IS-086	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/price_math.py@L188-190
+IS-263	346	2.5	AU4-IS-087	OK	document	not stated	HISTORICAL	docs/incident/2026-09-03_naked_position_ANANTRAJ.md@L400-412
+IS-264	347	2.5	AU4-IS-088	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_h2_exiting_close_release.py@L14-16
+IS-265	353	2.6	AU5-IS-001	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt.py@L9-12
+IS-266	354	2.6	AU5-IS-003	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt.py@L109-110
+IS-267	355	2.6	AU5-IS-004	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt.py@L80-82
+IS-268	356	2.6	AU5-IS-005	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt.py@L132-133
+IS-269	357	2.6	AU5-IS-007	OK	log or alert text	not stated	HISTORICAL	orders/cnc_gtt.py@L194-197,L208-209
+IS-270	358	2.6	AU5-IS-008	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt.py@L251-252,L257,L262
+IS-271	359	2.6	AU5-IS-009	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt.py@L50-55
+IS-272	360	2.6	AU5-IS-010	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L151-154
+IS-273	361	2.6	AU5-IS-011	OK	comment	not stated	HISTORICAL	core/config_loader.py@L2031-2036
+IS-274	362	2.6	AU5-IS-012	OK	docstring	not stated	HISTORICAL	broker/zerodha_adapter.py@L722-725
+IS-275	363	2.6	AU5-IS-013	OK	document	not stated	HISTORICAL	PATHS.md@L351
+IS-276	364	2.6	AU5-IS-014	OK	document	not stated	HISTORICAL	PATHS.md@L352
+IS-277	365	2.6	AU5-IS-015	OK	comment	not stated	HISTORICAL	main.py@L3023-3026
+IS-278	366	2.6	AU5-IS-016	OK	docstring	not stated	HISTORICAL	orders/price_math.py@L229-241
+IS-279	367	2.6	AU5-IS-017	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L2676-2681
+IS-280	368	2.6	AU5-IS-018	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/strategies/positional_momentum_long.yaml;positional_sector_rotation.yaml;positional_swing_long.yaml@L3,L9-12
+IS-281	369	2.6	AU5-IS-020	OK	docstring	not stated	HISTORICAL	orders/full_entry_engine.py@L142-144
+IS-282	370	2.6	AU5-IS-021	OK	log or alert text	not stated	HISTORICAL	orders/order_placer.py@L2850-2856
+IS-283	371	2.6	AU5-IS-022	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L3330-3342
+IS-284	372	2.6	AU5-IS-023	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L2532-2537
+IS-285	373	2.6	AU5-IS-024	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2551
+IS-286	374	2.6	AU5-IS-025	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L8-21,L13-14
+IS-287	375	2.6	AU5-IS-027	OK	log or alert text	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L24-26,L435-436
+IS-288	376	2.6	AU5-IS-028	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L160-172
+IS-289	377	2.6	AU5-IS-029	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L286-287
+IS-290	378	2.6	AU5-IS-030	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L316-321
+IS-291	379	2.6	AU5-IS-031	OK	log or alert text	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L493-494
+IS-292	380	2.6	AU5-IS-032	OK	log or alert text	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L521-522,L527
+IS-293	381	2.6	AU5-IS-033	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L545-549,L553-554
+IS-294	382	2.6	AU5-IS-034	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L616-617
+IS-295	383	2.6	AU5-IS-035	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L625-627
+IS-296	384	2.6	AU5-IS-036	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L653-655,L660
+IS-297	385	2.6	AU5-IS-037	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L676-677
+IS-298	386	2.6	AU5-IS-038	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L693-694
+IS-299	387	2.6	AU5-IS-039	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2395-2396
+IS-300	388	2.6	AU5-IS-040	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2405-2406
+IS-301	389	2.6	AU5-IS-042	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2329-2330
+IS-302	390	2.6	AU5-IS-043	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2356-2357
+IS-303	391	2.6	AU5-IS-044	QUOTE_DIFF	comment	not stated	HISTORICAL	core/schema.sql@L1205-1213
+IS-304	392	2.6	AU5-IS-045	OK	comment	not stated	HISTORICAL	orders/order_reconciler.py@L860-864
+IS-305	393	2.6	AU5-IS-046	OK	comment	not stated	HISTORICAL	orders/order_reconciler.py@L430-434,L438,L688
+IS-306	394	2.6	AU5-IS-047	OK	docstring	not stated	HISTORICAL	orders/order_reconciler.py@L692-701
+IS-307	395	2.6	AU5-IS-048	OK	comment	not stated	HISTORICAL	main.py@L3037-3038
+IS-308	396	2.6	AU5-IS-050	OK	document	not stated	HISTORICAL	docs/SYSTEM_MAP.md@L1386
+IS-309	397	2.6	AU5-IS-051	OK	document	not stated	HISTORICAL	PATHS.md@L354-358
+IS-310	398	2.6	AU5-IS-052	OK	configuration	04-Aug	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L321-324
+IS-311	399	2.6	AU5-IS-053	OK	document	4-Aug	HISTORICAL	docs/audit/effect_verification_contract_01aug2026.md@L177
+IS-312	400	2.6	AU5-IS-054	OK	document	2026-07-26	HISTORICAL	docs/closure_source_contract.md@L3,L14-20,L30-37,L61
+IS-313	401	2.6	AU5-IS-055	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_cnc_gtt_monitor.py@L206-221,L291-305
+IS-314	402	2.6	AU5-IS-056	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_cnc_gtt_slice25_p2.py@L125-140
+IS-315	403	2.6	AU5-IS-057	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_cnc_gtt_slice25_p1.py@L197-207
+IS-316	404	2.6	AU5-IS-058	OK	document	not stated	HISTORICAL	docs/audit/full_system_audit_04july2026.md@L60-64
+IS-317	405	2.6	AU5-IS-059	OK	code text (comment, docstring or name)	23-Aug-2026	HISTORICAL	orders/cnc_gtt_monitor.py@L26-28
+IS-318	406	2.6	AU5-IS-060	OK	comment	2026-06-15	HISTORICAL	core/config_loader.py@L346-350,L357-372
+IS-319	407	2.6	AU5-IS-061	OK	configuration	2026-06-15	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L204-205
+IS-320	408	2.6	AU5-IS-063	OK	comment	not stated	HISTORICAL	orders/full_entry_engine.py@L68-69
+IS-321	409	2.6	AU5-IS-064	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L3532-3535
+IS-322	410	2.6	AU5-IS-065	OK	comment	23-Aug-2026	HISTORICAL	main.py@L3103-3106
+IS-323	411	2.6	AU5-IS-066	OK	document	not stated	HISTORICAL	docs/audit/reconciliation_redesign_design_30jul2026.txt@L112-116
+IS-324	412	2.6	AU5-IS-067	OK	docstring	not stated	HISTORICAL	core/state_store.py@L2371-2372
+IS-325	418	2.7	AU6-IS-001	NO_RECORDS_AU6-IS-001	docstring	not stated	HISTORICAL	orders/shadow_tracker.py@L34,L116
+IS-326	419	2.7	AU6-IS-002	NO_RECORDS_AU6-IS-002	configuration	25-Jul-2026	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L492-506
+IS-327	420	2.7	AU6-IS-003	NO_RECORDS_AU6-IS-003	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L248-254
+IS-328	421	2.7	AU6-IS-004	QUOTE_DIFF NO_RECORDS_AU6-IS-004	document	not stated	HISTORICAL	core/schema.sql;docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L44,L753-758
+IS-329	422	2.7	AU6-IS-005	NO_RECORDS_AU6-IS-005	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L734-738
+IS-330	423	2.7	AU6-IS-006	NO_RECORDS_AU6-IS-006	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt;orders/shadow_tracker.py@L228,L114
+IS-331	424	2.7	AU6-IS-007	NO_RECORDS_AU6-IS-007	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L138-157,L256-262
+IS-332	425	2.7	AU6-IS-008	NO_RECORDS_AU6-IS-008	comment	not stated	HISTORICAL	orders/shadow_tracker.py@L261
+IS-333	426	2.7	AU6-IS-009	NO_RECORDS_AU6-IS-009	comment	not stated	HISTORICAL	orders/shadow_tracker.py@L555-559,L573-575
+IS-334	427	2.7	AU6-IS-010	NO_RECORDS_AU6-IS-010	code text (comment, docstring or name)	not stated	HISTORICAL	orders/shadow_tracker.py@L419-420,L452-454
+IS-335	428	2.7	AU6-IS-011	NO_RECORDS_AU6-IS-011	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L159-170
+IS-336	429	2.7	AU6-IS-012	NO_RECORDS_AU6-IS-012	comment	not stated	HISTORICAL	orders/shadow_tracker.py@L158-171
+IS-337	430	2.7	AU6-IS-013	NO_RECORDS_AU6-IS-013	code text (comment, docstring or name)	not stated	HISTORICAL	data/live_feed.py;orders/shadow_tracker.py@L246-247,L778-786,L279-282
+IS-338	431	2.7	AU6-IS-014	NO_RECORDS_AU6-IS-014	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt;orders/shadow_tracker.py@L87-96,L17-22,L821-822
+IS-339	432	2.7	AU6-IS-015	NO_RECORDS_AU6-IS-015	code text (comment, docstring or name)	not stated	HISTORICAL	orders/shadow_tracker.py@L113,L660
+IS-340	433	2.7	AU6-IS-016	NO_RECORDS_AU6-IS-016	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L205-211
+IS-341	434	2.7	AU6-IS-017	NO_RECORDS_AU6-IS-017	code text (comment, docstring or name)	not stated	HISTORICAL	orders/slippage_recorder.py@L11-15,L111-112
+IS-342	435	2.7	AU6-IS-018	NO_RECORDS_AU6-IS-018	document	not stated	HISTORICAL	core/schema.sql;docs/slippage_intelligence.md@L1042-1046,L3-7
+IS-343	436	2.7	AU6-IS-019	NO_RECORDS_AU6-IS-019	docstring	not stated	HISTORICAL	orders/slippage_recorder.py@L248-260
+IS-344	437	2.7	AU6-IS-020	NO_RECORDS_AU6-IS-020	comment	not stated	HISTORICAL	core/schema.sql@L1049-1140
+IS-345	438	2.7	AU6-IS-021	NO_RECORDS_AU6-IS-021	document	not stated	HISTORICAL	docs/slippage_intelligence.md@L18-24
+IS-346	439	2.7	AU6-IS-022	NO_RECORDS_AU6-IS-022	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L695,L710-711
+IS-347	440	2.7	AU6-IS-023	NO_RECORDS_AU6-IS-023	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L12,L17-18
+IS-348	441	2.7	AU6-IS-024	NO_RECORDS_AU6-IS-024	docstring	not stated	HISTORICAL	core/state_store.py@L2555-2558
+IS-349	442	2.7	AU6-IS-025	NO_RECORDS_AU6-IS-025	comment	not stated	HISTORICAL	core/config_loader.py@L1141-1143
+IS-350	443	2.7	AU6-IS-026	NO_RECORDS_AU6-IS-026	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L64-107
+IS-351	444	2.7	AU6-IS-027	NO_RECORDS_AU6-IS-027	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L172-221
+IS-352	445	2.7	AU6-IS-028	NO_RECORDS_AU6-IS-028	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L264-332
+IS-353	446	2.7	AU6-IS-029	NO_RECORDS_AU6-IS-029	document	not stated	HISTORICAL	docs/audit/tick_candle_dormancy_25jul2026.md@L117-148,L250-260,L284-292
+IS-354	447	2.7	AU6-IS-030	NO_RECORDS_AU6-IS-030	document	not stated	HISTORICAL	core/events.py@L242-259,L280,L304-311,L348
+IS-355	448	2.7	AU6-IS-031	NO_RECORDS_AU6-IS-031	comment	not stated	HISTORICAL	main.py@L3090-3092,L3100
+IS-356	449	2.7	AU6-IS-032	NO_RECORDS_AU6-IS-032	log or alert text	not stated	HISTORICAL	orders/slippage_recorder.py@L30-33
+IS-357	450	2.7	AU6-IS-033	NO_RECORDS_AU6-IS-033	docstring	not stated	HISTORICAL	core/state_store.py@L1302-1303,L2803-2805,L2848-2851,L2912-2913
+IS-358	451	2.7	AU6-IS-034	NO_RECORDS_AU6-IS-034	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_slippage_recorder.py@
+IS-359	452	2.7	AU6-IS-035	NO_RECORDS_AU6-IS-035	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_shadow_tracker.py@
+IS-360	453	2.7	AU6-IS-036	NO_RECORDS_AU6-IS-036	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	orders/shadow_tracker.py@L318-323
+IS-361	454	2.7	AU6-IS-037	NO_RECORDS_AU6-IS-037	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py;core/events.py@L101,L138-142
+IS-362	455	2.7	AU6-IS-038	NO_RECORDS_AU6-IS-038	document	not stated	HISTORICAL	core/schema.sql;docs/slippage_intelligence.md@L1049,L1082,L10-14
+IS-363	456	2.7	AU6-IS-039	NO_RECORDS_AU6-IS-039	document	not stated	HISTORICAL	orders/shadow_tracker.py@L66-71,L34
+IS-364	457	2.7	AU6-IS-041	NO_RECORDS_AU6-IS-041	docstring	not stated	HISTORICAL	orders/order_placer.py@L2846-2848
+IS-365	458	2.7	AU6-IS-042	NO_RECORDS_AU6-IS-042	docstring	not stated	HISTORICAL	orders/shadow_tracker.py@L205-211
+IS-366	459	2.7	AU6-IS-043	NO_RECORDS_AU6-IS-043	document	not stated	HISTORICAL	docs/slippage_intelligence.md@L14,L46-54,L57-68
+IS-367	460	2.7	AU6-IS-044	NO_RECORDS_AU6-IS-044	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	ops_dashboard/backend/readers/db_reader.py@L3039-3044
+IS-368	461	2.7	AU6-IS-045	NO_RECORDS_AU6-IS-045	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L429-435
+IS-369	462	2.7	AU6-IS-046	NO_RECORDS_AU6-IS-046	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L570-572
+IS-370	463	2.7	AU6-IS-047	NO_RECORDS_AU6-IS-047	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L109-136
+IS-371	469	2.8	AU7-IS-001	OK	docstring	not stated	HISTORICAL	capital/kill_switch.py@L1526-1532
+IS-372	470	2.8	AU7-IS-002	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3818-3819
+IS-373	471	2.8	AU7-IS-003	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/structure_exit_manager.py@L350
+IS-374	472	2.8	AU7-IS-005	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L89-93
+IS-375	473	2.8	AU7-IS-006	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L1771-1772
+IS-376	474	2.8	AU7-IS-007	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L3045-3046
+IS-377	475	2.8	AU7-IS-008	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L444-449
+IS-378	476	2.8	AU7-IS-010	OK	docstring	not stated	HISTORICAL	main.py@L1627
+IS-379	477	2.8	AU7-IS-011	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L163-164
+IS-380	478	2.8	AU7-IS-012	OK	docstring	2026-04-25	HISTORICAL	core/state_store.py@L1050-1054
+IS-381	479	2.8	AU7-IS-013	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/order_monitor.py@L388-396
+IS-382	480	2.8	AU7-IS-014	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L1779
+IS-383	481	2.8	AU7-IS-016	OK	docstring	not stated	HISTORICAL	EventBus.sh;core/events.py@L348
+IS-384	482	2.8	AU7-IS-017	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2921
+IS-385	483	2.8	AU7-IS-018	OK	log or alert text	not stated	HISTORICAL	core/logger.py@L32-33
+IS-386	484	2.8	AU7-IS-019	OK	log or alert text	not stated	HISTORICAL	orders/order_reconciler.py@L4088-4089
+IS-387	485	2.8	AU7-IS-020	OK	log or alert text	not stated	HISTORICAL	alerts/critical.py@L65
+IS-388	486	2.8	AU7-IS-021	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_reconciler.py@L2884-2885
+IS-389	487	2.8	AU7-IS-022	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_reconciler.py@L4458-4459
+IS-390	488	2.8	AU7-IS-024	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L490
+IS-391	489	2.8	AU7-IS-025	OK	log or alert text	not stated	HISTORICAL	orders/order_reconciler.py@L2355-2356
+IS-392	490	2.8	AU7-IS-026	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/state_store.py@L1798-1800
+IS-393	491	2.8	AU7-IS-027	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L403-404
+IS-394	492	2.8	AU7-IS-028	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/price_math.py@L4
+IS-395	493	2.8	AU7-IS-029	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L4027
+IS-396	494	2.8	AU7-IS-030	OK	code text (comment, docstring or name)	not stated	HISTORICAL	broker/slippage_engine.py@L35
+IS-397	495	2.8	AU7-IS-031	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4046
+IS-398	496	2.8	AU7-IS-033	OK	comment	not stated	HISTORICAL	core/schema.sql@L336-339
+IS-399	497	2.8	AU7-IS-036	OK	comment	not stated	HISTORICAL	orders/order_placer.py@L2326-2327
+IS-400	498	2.8	AU7-IS-037	OK	comment	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L570-571
+IS-401	499	2.8	AU7-IS-038	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	core/schema.sql@L272-276
+IS-402	500	2.8	AU7-IS-039	OK	docstring	not stated	HISTORICAL	broker/zerodha_adapter.py@L1866-1872
+IS-403	501	2.8	AU7-IS-042	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L504
+IS-404	502	2.8	AU7-IS-043	OK	comment	not stated	HISTORICAL	main.py@L3090-3092
+IS-405	503	2.8	AU7-IS-044	OK	comment	not stated	HISTORICAL	orders/order_manager.py@L676-680
+IS-406	504	2.8	AU7-IS-045	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/config_loader.py@L1697-1700
+IS-407	505	2.8	AU7-IS-046	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L488-490
+IS-408	506	2.8	AU7-IS-047	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml@L204,L643
+IS-409	507	2.8	AU7-IS-048	OK	comment	not stated	HISTORICAL	orders/breakeven_manager.py;orders/structure_exit_manager.py@L74,L100
+IS-410	508	2.8	AU7-IS-049	OK	docstring	not stated	HISTORICAL	scripts/fetch_fno_ban.py@L30-31
+IS-411	509	2.8	AU7-IS-051,AU7C-IS-001	OK	comment	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L553-554
+IS-412	510	2.8	AU7-IS-052	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_mc8_async_hardkill.py@L305,L326
+IS-413	511	2.8	AU7-IS-053	OK	document	not stated	HISTORICAL	docs/CONFIG_GUIDE.md@L399-400
+IS-414	512	2.8	AU7-IS-054	OK	document	not stated	HISTORICAL	docs/SYSTEM_MAP.md@L1075-1077
+IS-415	518	2.9	AU1C-IS-001	OK	log or alert text	not stated	HISTORICAL	orders/order_protocol_co.py@L30-35
+IS-416	519	2.9	AU1C-IS-002	OK	code text (comment, docstring or name)	2026-04-19	HISTORICAL	orders/order_placer.py@L77-86
+IS-417	520	2.9	AU1C-IS-003	OK	log or alert text	2026-04-19	HISTORICAL	orders/order_placer.py@L175-199
+IS-418	521	2.9	AU1C-IS-004	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L1433-1437
+IS-419	522	2.9	AU1C-IS-005	OK	docstring	not stated	HISTORICAL	core/exceptions.py@L215-218
+IS-420	523	2.9	AU1C-IS-006	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L6,L512-516,L694-698
+IS-421	524	2.9	AU1C-IS-007	OK	test (stated expectation)	03-Sep-2026	HISTORICAL	orders/order_reconciler.py;tests/unit/test_t2_broker_error_classification.py@L2745-2755,L2768-2770,L103-112,L2
+IS-422	525	2.9	AU1C-IS-008	OK	code text (comment, docstring or name)	25-Jun	HISTORICAL	orders/order_placer.py@L4278-4284,L4307-4310
+IS-423	526	2.9	AU1C-IS-009	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;main.py@L486-490,L3153
+IS-424	527	2.9	AU1C-IS-011	OK	document	not stated	HISTORICAL	docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md@L141-143,L140,L141-143
+IS-425	528	2.9	AU1C-IS-012	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L1779,L1814
+IS-426	529	2.9	AU2C-IS-001	OK	docstring	not stated	HISTORICAL	capital/kill_switch.py@L565
+IS-427	530	2.9	AU2C-IS-002	OK	earlier project record	not stated	project record (as recorded; unchanged)	@L2115-2127,L768
+IS-428	531	2.9	AU2C-IS-003	OK	document	02-Jun-2026	HISTORICAL	docs/broker_integration_audit_2026-06-02.md@L21,L35
+IS-429	532	2.9	AU2C-IS-004	QUOTE_DIFF	document	03-Sep-2026	HISTORICAL	docs/design/2026-09-03_exit_path_design.md@L80-90,L164,L10-19
+IS-430	533	2.9	AU2C-IS-005	QUOTE_DIFF	document	25-Jul-2026	HISTORICAL	docs/audit/tick_candle_dormancy_25jul2026.md@L11-14,L49-52,L65-68,L89
+IS-431	534	2.9	AU2C-IS-006	OK	comment	not stated	HISTORICAL	capital/position_sizer.py@L310-313
+IS-432	535	2.9	AU2C-IS-007	OK	document	14-Jun-2026	HISTORICAL	docs/audit/system_audit_14jun2026.md@L36,L111-113
+IS-433	536	2.9	AU2C-IS-008	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L4183-4193,L4203-4204
+IS-434	537	2.9	AU2C-IS-009	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L3867-3868
+IS-435	538	2.9	AU2C-IS-010	OK	docstring	19-Jun	HISTORICAL	orders/order_reconciler.py@L1503-1515
+IS-436	539	2.9	AU2C-IS-012	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;docs/audit/integrity_audit_2026.md@L151-155,L279,L286
+IS-437	540	2.9	AU2C-IS-014	OK	comment	not stated	HISTORICAL	capital/kill_switch.py@L1911-1915
+IS-438	541	2.9	AU2C-IS-016	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L310-316
+IS-439	542	2.9	AU2C-IS-017	OK	earlier project record	2026-09-10	project record (as recorded; unchanged)	@L2286
+IS-440	543	2.9	AU2C-IS-018	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_order_placer_fix061.py@L113-124
+IS-441	544	2.9	AU2C-IS-019	OK	test (stated expectation)	04-Jul-2026	HISTORICAL	docs/audit/full_system_audit_04july2026.md;tests/unit/test_h2_exiting_close_release.py@L36-40,L1-18
+IS-442	545	2.9	AU3C-IS-001	OK	configuration	2026-04-14	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L1-27,L304-316
+IS-443	546	2.9	AU3C-IS-002	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml@L124-134
+IS-444	547	2.9	AU3C-IS-003	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	docs/locked_decisions.yaml;orders/smart_tgt_manager.py@L102-112,L869
+IS-445	548	2.9	AU3C-IS-004	OK	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_32_smart_tgt_manager.txt@L81-82,L136,L143,L148,L155-165,L171-174,L304-305,L317-318,L326-327,L73
+IS-446	549	2.9	AU3C-IS-005	OK	document	2026-07-24	HISTORICAL	docs/audit/forward_shadow_scoping_2026-07-24.md@L3,L17-19
+IS-447	550	2.9	AU3C-IS-006	OK	document	24-Jul	HISTORICAL	docs/audit/trailing_stop_never_fired_2026-07-24.md@L3,L10-12,L84-94
+IS-448	551	2.9	AU3C-IS-007	OK	document	19-Jul	HISTORICAL	docs/decisions/05_d4_exit_policy.md@L3,L20-23
+IS-449	552	2.9	AU3C-IS-008	OK	document	not stated	HISTORICAL	docs/audit/limit_triple_modify_path_2026-07-24.md@L3-5,L11
+IS-450	553	2.9	AU3C-IS-009	OK	document	25-Jul-2026	HISTORICAL	docs/SYSTEM_MAP.md;docs/audit/tick_candle_dormancy_25jul2026.md@L82-83,L193
+IS-451	554	2.9	AU3C-IS-010	OK	document	not stated	HISTORICAL	docs/audit/effect_verification_contract_01aug2026.md@L6-7,L103-108,L153,L158,L204-206
+IS-452	555	2.9	AU3C-IS-011	OK	document	01-Aug-2026	HISTORICAL	docs/audit/integrity_audit_2026.md@L1194-1196,L1327-1338,L1452-1453
+IS-453	556	2.9	AU3C-IS-012	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L118-120,L593-595
+IS-454	557	2.9	AU3C-IS-013	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/schema.sql@L304-311
+IS-455	558	2.9	AU3C-IS-014	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/expected_managers.yaml@L22-23,L187-188
+IS-456	559	2.9	AU3C-IS-015	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/smart_tgt_manager.py@L210-213,L217-219
+IS-457	560	2.9	AU3C-IS-016	OK	document	16-Jun	HISTORICAL	docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md@L303,L310
+IS-458	561	2.9	AU3C-IS-017	OK	document	2026-04-14	HISTORICAL	docs/web_claude/00_source_documents/v2_design_spec.md@L3-9,L782-783,L845-848
+IS-459	562	2.9	AU3C-IS-018	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/system_config.yaml;core/config_loader.py;orders/price_math.py@L206,L351,L374-379,L123
+IS-460	563	2.9	AU3C-IS-019	OK	comment	not stated	HISTORICAL	data/live_feed.py@L178-179,L575,L603-604
+IS-461	564	2.9	AU4C-IS-001	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/effect_telemetry.py@L14-15
+IS-462	565	2.9	AU4C-IS-002	OK	code text (comment, docstring or name)	not stated	HISTORICAL	core/effect_telemetry.py@L24-26
+IS-463	566	2.9	AU4C-IS-004	OK	code text (comment, docstring or name)	12-Aug	HISTORICAL	ops_dashboard/backend/readers/db_reader.py@L2465-2471,L2457
+IS-464	567	2.9	AU4C-IS-005	OK	log or alert text	not stated	HISTORICAL	alerts/delivery.py@L5-6,L32-38
+IS-465	568	2.9	AU4C-IS-006	QUOTE_DIFF	document	2026-07-26	HISTORICAL	docs/closure_source_contract.md@L41-48
+IS-466	569	2.9	AU5C-IS-001	OK	docstring	not stated	HISTORICAL	orders/cnc_gtt_monitor.py@L366-374,L383-391
+IS-467	570	2.9	AU5C-IS-002	OK	docstring	not stated	HISTORICAL	broker/cost_calculator.py@L313-327
+IS-468	571	2.9	AU5C-IS-003	QUOTE_DIFF	comment	not stated	HISTORICAL	broker/zerodha_adapter.py@L808-813
+IS-469	572	2.9	AU5C-IS-004	QUOTE_DIFF	document	21-Jul-2026	HISTORICAL	docs/audit/wave7_triage_21jul2026.md@L1,L55,L59,L60
+IS-470	573	2.9	AU5C-IS-005	QUOTE_DIFF	document	not stated	HISTORICAL	docs/audit/wave7_triage_21jul2026.md@L78,L82
+IS-471	574	2.9	AU5C-IS-006	OK	document	not stated	HISTORICAL	00_EXISTING_LEGACY_TECHNICAL_RECORDS/01_SYSTEM_OVERVIEW.md@L12,L128
+IS-472	575	2.9	AU5C-IS-007	OK	document	not stated	HISTORICAL	00_EXISTING_LEGACY_TECHNICAL_RECORDS/02_REPOSITORY_AND_FILE_MAP.md@L1758-1795
+IS-473	576	2.9	AU5C-IS-008	OK	document	not stated	HISTORICAL	00_EXISTING_LEGACY_TECHNICAL_RECORDS/03_STARTUP_RUNTIME_AND_SCHEDULER.md@L109,L278
+IS-474	577	2.9	AU5C-IS-009	OK	document	06-Aug-2026	HISTORICAL	docs/design/f6_delivery_exit_predicate_design_06aug2026.md@L3,L9-10,L108-111,L185-190
+IS-475	578	2.9	AU5C-IS-010	OK	document	07-Aug-2026	HISTORICAL	docs/MASTER_PENDING_01-Aug-2026.md@L371-380
+IS-476	579	2.9	AU5C-IS-011	OK	document	not stated	HISTORICAL	docs/audit/q4_hard_kill_delivery_decision_30jul2026.md@L1-3,L25-31
+IS-477	580	2.9	AU5C-IS-012	OK	document	08-Jul	HISTORICAL	docs/audit/integrity_audit_2026.md@L1302-1303
+IS-478	581	2.9	AU5C-IS-013	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_paper_carry_blind_spot.py@L127-142
+IS-479	582	2.9	AU5C-IS-014	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_e4_w10_pnl_contract.py@L552-567
+IS-480	583	2.9	AU6C-IS-001	OK	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_39_shadow_tracker_full_spec.txt@L18-19
+IS-481	584	2.9	AU6C-IS-002	OK	document	not stated	HISTORICAL	@L119-126
+IS-482	585	2.9	AU6C-IS-003	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_shadow_tracker.py@L1032
+IS-483	586	2.9	AU6C-IS-004	OK	document	not stated	HISTORICAL	docs/SYSTEM_MAP.md;docs/phase_c_cutover_runbook.md;docs/report_data_contract.md@L418-422,L141-142,L196
+IS-484	587	2.9	AU6C-IS-005	OK	configuration	not stated	HISTORICAL (a committed value is FACT about the file only)	config/broker_limits.yaml@L14
+IS-485	588	2.9	AU6C-IS-006	OK	code text (comment, docstring or name)	not stated	HISTORICAL	data/live_feed.py@L30-32,L306-308
+IS-486	589	2.9	AU6C-IS-007	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L3433-3436
+IS-487	590	2.9	AU6C-IS-008	OK	document	not stated	HISTORICAL	docs/audit/mo9_slippage_reference_hold_25jul2026.md@L18,L83-86
+IS-488	591	2.9	AU6C-IS-009	OK	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt;kickoff_module_39.txt;modules_38_39_40_final.txt@L233-420,L7-15,L5-7
+IS-489	592	2.9	AU6C-IS-010	QUOTE_DIFF	document	not stated	HISTORICAL	docs/audit/effect_verification_contract_01aug2026.md@L10-13,L17-18,L53,L161,L162
+IS-490	593	2.9	AU6C-IS-011	OK	document	24-Jul	HISTORICAL	docs/MASTER_PENDING_28-Jul-2026.txt;docs/audit/integrity_audit_2026.md@L470-478,L256-266,L113-114
+IS-491	594	2.9	AU6C-IS-012	OK	document	25-Jul-2026	HISTORICAL	docs/SYSTEM_MAP.md@L83
+IS-492	595	2.9	AU6C-IS-013	OK	document	30-Jun-2026	HISTORICAL	docs/audit/daily_report_redesign_phase0_data_audit_30jun2026.md@L83
+IS-493	596	2.9	AU6C-IS-014	SRC_DIFF	document	not stated	HISTORICAL	03_STARTUP_RUNTIME_AND_SCHEDULER.md@L1974-2009,L108,L269
+IS-494	597	2.9	AU6C-IS-015	OK	log or alert text	not stated	HISTORICAL	orders/shadow_tracker.py@L599
+IS-495	598	2.9	AU6C-IS-016	OK	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt@L377,L267,L404
+IS-496	599	2.9	AU7C-IS-003	OK	document	not stated	HISTORICAL	docs/05_incident_response.md@L171-172
+IS-497	600	2.9	AU7C-IS-004	OK	document	not stated	HISTORICAL	docs/web_claude/01_module_instructions/module_34_main.txt@L299-317
+IS-498	601	2.9	AU7C-IS-005	OK	code text (comment, docstring or name)	not stated	HISTORICAL	main.py@L3428-3435
+IS-499	602	2.9	AU7C-IS-007	OK	code text (comment, docstring or name)	not stated	HISTORICAL	capital/kill_switch.py@L1742-1743,L1749-1760
+IS-500	603	2.9	AU7C-IS-008	OK	code text (comment, docstring or name)	not stated	HISTORICAL	orders/order_placer.py@L2852-2853
+IS-501	604	2.9	AU7C-IS-009	OK	docstring	not stated	HISTORICAL	orders/order_placer.py@L786-794
+IS-502	605	2.9	AU7C-IS-011	OK	log or alert text	not stated	HISTORICAL	scripts/alert_watcher.py@L5-8,L7-8
+IS-503	606	2.9	AU7C-IS-012	OK	test (stated expectation)	not stated	HISTORICAL	tests/unit/test_cnc_gtt_monitor.py@L145-157
+IS-504	607	2.9	AU7C-IS-013	OK	document	not stated	HISTORICAL	A01_AUDIT_2026-11-05.md@L391,L298

@@ -1823,7 +1823,7 @@ STATUS: DONE (see the top of this section)
 
 ## Section G — the intent-sources file (IS-001 to IS-504)
 
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at IS-001 (automated tests of all 504 rows run by tools/g_check.py, tools/g_kind.py, tools/g_notes.py, tools/g_ops9.py and tools/g_au6.py; the differences are being read; no row written yet)
 
 ## Section H — the assembler's own text
 

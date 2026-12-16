@@ -7,7 +7,7 @@ B=$C/tools/body
 STEP="$1"; BSTAT="${2:-}"
 cd "$B" || exit 1
 if [ -n "$BSTAT" ]; then
-  { echo "$BSTAT"; echo; cat B_intro.md B_rows.md; echo; echo "$BSTAT"; } > B.md
+  { echo "$BSTAT"; echo; cat B_intro.md B_rows.md; if [ -f B_summary.md ]; then echo; cat B_summary.md; fi; echo; echo "$BSTAT"; } > B.md
   python3 -I -B $C/tools/setsec.py B $B/B.md >/dev/null
 fi
 { echo 'STATUS: IN PROGRESS (findings are added as the sections are checked)'; echo; cat L_findings.md; } > L.md

@@ -74,3 +74,7 @@
 16-Dec-2026 18:06 IST assembly checker backup (assembly checker stopped: context compaction): SAVED AND VERIFIED: wip/a11-fieldwork @ 63b9c9e94c56184447c838e830d3270e394df53a (16-Dec-2026 18:06 IST)
 16-Dec-2026 18:10 IST assembly checker resume pin checks done: 67 pinned files MATCH; checks (i) to (vi) MATCH
 16-Dec-2026 18:10 IST assembly checker resumed at section B, row AU7-OP-066 (last saved point, 498 rows in the check file, SAVED AND VERIFIED @ 6fb22bbbe59b1262fa1f44d5ef97da8bc65d2b59 at 18:04 IST; stop backup @ 63b9c9e94c56184447c838e830d3270e394df53a at 18:06 IST); no AU7-OP-067 to 083 rows had been written
+16-Dec-2026 18:10 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ bfb258e08b1cb4c70c860cb35f008f2637c37c15 (16-Dec-2026 18:10 IST)
+16-Dec-2026 18:14 IST assembly checker section B done (515 rows; AU7-OP-067 to AU7-OP-083 added after the resume) done
+16-Dec-2026 18:14 IST assembly checker backup (section B done (515 rows; AU7-OP-067 to AU7-OP-083 added after the resume)): FAIL: identifier scan; nothing pushed
+16-Dec-2026 18:14 IST assembly checker section B done (515 rows; rerun after removing a four-part number from my own row AU7-OP-068) done

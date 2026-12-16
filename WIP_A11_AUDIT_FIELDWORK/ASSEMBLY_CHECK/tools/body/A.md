@@ -18,3 +18,5 @@ A.2 The assembler's start checks (ASSEMBLY/START_LOG.md, 520 lines, read by scri
 The assembler's 60 pinned files are the 3 common briefs (COMMON, CHECK_COMMON, ASSEMBLY), the 14 part briefs, the 13 inputs (direction, plan REV1, manifest REV2, 7 allocations, RESOLUTION REV1, ANNEX A, KEYS), the 14 drafts and checks, the 2 tools and the 14 algocore_system files; every expected value the assembler logged equals this checker's pin for the same file (60 of 60 SAME, compared by script). Result: the assembler recorded MATCH for its 60 pins and checks (i) to (v) at its start, at each of its six resumes and at its end. CONFIRMED.
 
 A.3 Nothing differs; no AC finding arises in this section.
+
+A.4 Resume checks of this checker (START_LOG.md of this folder): at each resume after a context-compaction stop (16-Dec-2026 17:16, 17:33, 17:51 and 18:10 IST) all 67 pinned files MATCH and checks (i) to (vi) MATCH; the end checks are in section K.

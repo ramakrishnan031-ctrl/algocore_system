@@ -102,9 +102,11 @@ The assembler's 60 pinned files are the 3 common briefs (COMMON, CHECK_COMMON, A
 
 A.3 Nothing differs; no AC finding arises in this section.
 
+A.4 Resume checks of this checker (START_LOG.md of this folder): at each resume after a context-compaction stop (16-Dec-2026 17:16, 17:33, 17:51 and 18:10 IST) all 67 pinned files MATCH and checks (i) to (vi) MATCH; the end checks are in section K.
+
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU7-OP-067 (rows done: 498)
+STATUS: DONE (16-Dec-2026 18:14 IST; 515 rows)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -608,8 +610,27 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU7-OP-064 | ADD | section 9, AU7-IS-019 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 3 (L293-294), I-02; RESOLUTION 6 (AU7). scripts/alert_watcher.py L5-8 opened. |
 | AU7-OP-065 | ADD | section 9, AU7-IS-027 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 5 (L299-301); RESOLUTION 5.7, 6 (AU7). OP L403-404, L818-832 opened (as AU7-OP-020). |
 | AU7-OP-066 | ADD | section 9, AU7-IS-032 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 4 (L295-296), I-03; RESOLUTION 6 (AU7). OP L432-437 (five values with REJECTED); ORC L108-110 (four) opened. |
+| AU7-OP-067 | ADD | section 9 (sources added at the check) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D (L277-289, the 13 added sources; corrections 1 to 7, L290-303), F.9 (L407-411); RESOLUTION 6 (AU7) ("13 added sources, 7 cited-source corrections ... UPHELD"). Each source's records equal its check D row (AU7C-IS-007 "section 5, A13 row" is where AU7-OP-053 places the check's F.5/F.12 item 3 note); the corrections are applied by AU7-OP-062 to AU7-OP-066 (rows), AU7-OP-003 (1.3, correction 7) and AU7-OP-042 (2.6.1 row 13, correction 6). config/system_config.yaml L155 `delivery_enabled: true` opened. Anchor kept; marker present. |
+| AU7-OP-068 | NOTE | heading 2.6.1 (number form) | FOUND | EXACT | NONE | CONFIRMED | Section 9 marker "(POINT FOR CLAUDE, ...)" added; AUDIT 15.4 row 4 and ledger row RES 6 (AU7) (CONFLICT) exist (section E). Besides the marker the operation writes the heading number "2.6 (1)" for "2.6.1" (the draft number kept in words): this is the method deviation that row 4 itself records as open (step C would give a four-part heading number, section 11 followed by 2.6.1, which the identifier scan's IPv4 pattern, tools/scan_identifiers.py L15, matches; assembler's progress log 12:07 IST backup FAIL). Heading words otherwise equal the draft's. Not resolved here. |
+| AU7-OP-069 | NOTE | heading 2.6.2 (number form) | FOUND | EXACT | NONE | CONFIRMED | As AU7-OP-068 ("2.6 (2)" for 2.6.2; marker present; 15.4 row 4; ledger RES 6 (AU7) CONFLICT); heading words otherwise unchanged. |
+| AU7-OP-070 | NOTE | heading 2.6.3 (number form) | FOUND | EXACT | NONE | CONFIRMED | As AU7-OP-068 ("2.6 (3)" for 2.6.3; marker present; 15.4 row 4; ledger RES 6 (AU7) CONFLICT); heading words otherwise unchanged. |
+| AU7-OP-071 | NOTE | heading 2.6.4 (number form) | FOUND | EXACT | NONE | CONFIRMED | As AU7-OP-068 ("2.6 (4)" for 2.6.4; marker present; 15.4 row 4; ledger RES 6 (AU7) CONFLICT); heading words otherwise unchanged. |
+| AU7-OP-072 | NOTE | heading 2.6.5 (number form) | FOUND | EXACT | NONE | CONFIRMED | As AU7-OP-068 ("2.6 (5)" for 2.6.5; marker present; 15.4 row 4; ledger RES 6 (AU7) CONFLICT); heading words otherwise unchanged. |
+| AU7-OP-073 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | D-17, plan REV1 7.7: "START_LOG.md" -> "the part's start log" (a log file name); nothing else changed (tools/plaincheck.py); old once in the whole draft. |
+| AU7-OP-074 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 7:" -> "the common brief section 7:"; nothing else changed. |
+| AU7-OP-075 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 4," -> "the common brief section 4,"; nothing else changed. |
+| AU7-OP-076 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 5;" -> "the common brief section 5;"; nothing else changed. |
+| AU7-OP-077 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 6." -> "the common brief section 6."; nothing else changed. |
+| AU7-OP-078 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 6 (short" -> "the common brief section 6 (short"; nothing else changed. |
+| AU7-OP-079 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON section 5)" -> "the common brief section 5)"; nothing else changed. |
+| AU7-OP-080 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU7 section 1)." -> "the writer's brief section 1)."; nothing else changed. |
+| AU7-OP-081 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU7 section 3:" -> "the writer's brief section 3:"; nothing else changed. |
+| AU7-OP-082 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU7 section 2)" -> "the writer's brief section 2)"; nothing else changed. |
+| AU7-OP-083 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | An absolute machine path "/home/user/a11_audit_fieldwork" -> "the fieldwork root folder"; nothing else changed. |
 
-STATUS: IN PROGRESS, continues at AU7-OP-067 (rows done: 498)
+B summary (by script over the 515 rows above, tools/out/b_cols.tsv; rows in the file order of ASSEMBLY_OPERATIONS.jsonl, checked against its op_id list): kinds ADD 182, CORRECT 255, MOVE 4, NOTE 6, PLAIN 62, POINTER 6. Basis FOUND 515, PARTIAL 0, NOT FOUND 0. Text EXACT 503, DIFFERS 12. Code AGREES 290, DIFFERS 5, NONE 220. Verdicts CONFIRMED 498, CORRECTED 17, NOT SUPPORTED 0. Findings named in the rows: AC-001 (six operations whose "old" is unique only within sections 1 to 9; rows CONFIRMED with the note, product unaffected), AC-002 to AC-012. Every row with text DIFFERS or code DIFFERS is CORRECTED and names its AC number. The five NOTE operations AU7-OP-068 to AU7-OP-072 change the heading number form besides adding the marker; that is the deviation AUDIT 15.4 row 4 records as open (section E), not resolved here.
+
+STATUS: DONE (16-Dec-2026 18:14 IST; 515 rows)
 
 ## Section C — carry, structure and the part sections
 

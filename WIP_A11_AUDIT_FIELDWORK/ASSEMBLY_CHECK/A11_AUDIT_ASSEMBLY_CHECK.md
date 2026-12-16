@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU7-OP-029 (rows done: 460)
+STATUS: IN PROGRESS, continues at AU7-OP-041 (rows done: 472)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -570,8 +570,20 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU7-OP-026 | POINTER | LC-13 (XF-60, SB-44) | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 4 (table L158: XF-60 ADOPTED in AU4, SEM L434-439, PM L46-57; L155 SB-44), 8.5 (XF-60 with LC-13: shared facts, not a finding), 12 item 2 (AU7 -> XF-60). The pointer names a real record (AUDIT L7446, XF-60; SB-44 at L5524). SEM L430-445 (`if ltp and ltp > 0:` at L437, price helper before the try at L444); PM L46-57 opened. |
 | AU7-OP-027 | POINTER | LC-13 (Cross-reference) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 8.5, 12 item 2; pointer to XF-60 (exists). |
 | AU7-OP-028 | ADD | LC-14 (KNOWN DEFECT (d)) | FOUND | EXACT | NONE | CONFIRMED | AU7 check A LC-14 (L34: add "(d) not reached ((b) fails on the reached path, (c) fails on the unreached ones)"); ANNEX A UPHELD; RESOLUTION 3.5 (LC-14), 6 (AU7). |
+| AU7-OP-029 | ADD | LC-15 (KNOWN DEFECT (b)) | FOUND | EXACT | NONE | CONFIRMED | AU7 check A LC-15 (add "(b) not reached ((a) fails for the OP routes)"); ANNEX A UPHELD; RESOLUTION 3.5 (LC-15), 6 (AU7). Anchor kept; marker present. |
+| AU7-OP-030 | ADD | LC-25 (block) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check C proposed LC-25 (AU7_CHECK L195-244), H-2 (L501); ANNEX A ADOPTED (flagged, Q3: ISSUE; reach NOT ESTABLISHED; no severity word; no KNOWN DEFECT); RESOLUTION 4 (table L164), 8.3 ("(c) not established"), 9.2 (nothing asked on LC-25), 14 Q3 (ChatGPT: YES). Word diff: identical except "proposed" removed with the marker, "Section" as "the AU7 check, section", "BRIEF_AUDIT_COMMON" as "the common brief", and two "(corrected at resolution: ...)" sentences that state the RESOLUTION 4 row and 9.2 (route NOT ESTABLISHED, never a KNOWN DEFECT, flagged, placed in AU7, GT-22 pointer; no question). Opened: orders/cnc_gtt_monitor.py L544-558 (L552, L555, L556); core/state_store.py L2428-2436 (`AND status IN ('OPEN', 'PARTIAL')`), L1818; OM L661; KS L1748-1760 (CNC spared); SYS L634. |
+| AU7-OP-031 | CORRECT | LC-17 (caller list) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check A LC-17 (L37); ANNEX A UPHELD with Claude's precision 7.1; RESOLUTION 7.1 (list completed; MATCH unchanged). `git grep -n get_open_orders` (non-test *.py, D-07 exclusions): main.py L3134, MON L122, orders/mis_autosquareoff.py L628, L999, ORC L4108; ORC L958, L985, L1992-1999 (`self._broker_orders_fn`) opened. |
+| AU7-OP-032 | CORRECT | A-011 | FOUND | EXACT | NONE | CONFIRMED | AU7 check B A-011 (L73), C missed item 1; RESOLUTION 5.7 (LC-11 and A-011 carry the restart boundary). Code lines as opened for AU7-OP-020. |
+| AU7-OP-033 | POINTER | A-015 | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 4 (XF-60 row), 8.5, 12 item 2 (AU7 -> XF-60); pointer names a real record (AUDIT L7446). Description as RESOLUTION 4 states it (SEM L437, PM L56 opened for AU7-OP-026). |
+| AU7-OP-034 | ADD | C-08 | FOUND | EXACT | NONE | CONFIRMED | AU7 check B C-08 (L117, form note: SH-28 MATCH on A11's side); RESOLUTION 2.4 (A03 Q-22 and OIR A03-37 stay A03's). Anchor kept; markers present. |
+| AU7-OP-035 | CORRECT | C-18 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-18 (L127), G point 2; RESOLUTION 6 (AU7). Open Issues Register (5537631) A05-14 (heading L2359; Owner L2368: "A11 (the shadow tracker's use of `bid` and `ask`)", "A11 (the volume-dependent trail, switched off)") opened. |
+| AU7-OP-036 | CORRECT | C-b1 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b1 (L135); RESOLUTION 6 (AU7). Manifest REV2 L410 ("A09-10 (false match; not an A11 handoff)"); EV-HO L2598-2600 opened. |
+| AU7-OP-037 | CORRECT | C-b2 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b2 (L136); RESOLUTION 6 (AU7). Manifest L411; EV-HO L2601-2603 opened. |
+| AU7-OP-038 | CORRECT | C-b3 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b3 (L137); RESOLUTION 6 (AU7). Manifest L412; EV-HO L2604-2605 opened. |
+| AU7-OP-039 | CORRECT | C-b4 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b4 (L138); RESOLUTION 6 (AU7). Manifest L413; EV-HO L2606-2607 opened. |
+| AU7-OP-040 | CORRECT | STUDY section 11 (2.6 row) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (SH-57 ADOPTED, ISSUE, latent), 5.3; no check row (stale "unresolved"); marked "(corrected at resolution: ...)". |
 
-STATUS: IN PROGRESS, continues at AU7-OP-029 (rows done: 460)
+STATUS: IN PROGRESS, continues at AU7-OP-041 (rows done: 472)
 
 ## Section C — carry, structure and the part sections
 

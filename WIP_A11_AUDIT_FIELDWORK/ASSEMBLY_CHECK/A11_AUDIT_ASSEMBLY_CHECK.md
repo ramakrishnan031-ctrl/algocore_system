@@ -104,7 +104,8 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS
+STATUS: IN PROGRESS, continues at AU2-OP-034 (rows done: 114)
+
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
 | op_id | kind | target | basis | text | code | verdict | note |
@@ -190,8 +191,41 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU1-OP-079 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "START_LOG.md)." -> "the part's start log).". |
 | AU1-OP-080 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "START_LOG.md and" -> "the part's start log and". |
 | AU1-OP-081 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "PROGRESS_LOG.md" -> "the part's progress log" (occurrence inside sections 1 to 9; see AC-001). |
+| AU2-OP-001 | CORRECT | RQ-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-01 (lines); RESOLUTION 6 (AU2), 7.3. TRM L134-137 (`else: self._record_cycle_success()` at L136-137), L142-162; main.py L3147 `notifier=notifier,`, L3148 `kill_switch=kill_switch,` opened. |
+| AU2-OP-002 | ADD | RQ-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-01 (2) (AU2C-IS-001); RESOLUTION 6 (AU2). KS L565 "Activate SOFT_KILL: block new entry orders; allow exits and monitoring." verified. Lead-in "Added at check:" plus closing marker. |
+| AU2-OP-003 | ADD | RQ-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-01 (2), (3); RESOLUTION 6 (AU2). TRM L29, L272; docs/SYSTEM_MAP.md L1872-1873 ("skip while the kill switch is active or outside market hours"); ORC L2030, L4220 `is_active("exit")` opened. |
+| AU2-OP-004 | CORRECT | RQ-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-01 (3); RESOLUTION 6 (AU2). KS L514-515, L565; TRM L29, L272; SYSTEM_MAP L1872-1873 opened. |
+| AU2-OP-005 | CORRECT | RQ-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-01 (3) ((d) fails also for the conflict); RESOLUTION 6 (AU2). TRM L29, L272 opened. |
+| AU2-OP-006 | CORRECT | RQ-03 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-03 (line only); RESOLUTION 6 (AU2). TRM L132-137 opened. |
+| AU2-OP-007 | CORRECT | RQ-04 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-04 (lines only); RESOLUTION 6 (AU2). TRM L346-348, L355 (comment), L356, L357-358 opened. |
+| AU2-OP-008 | CORRECT | RQ-05 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-05 (1); RESOLUTION 6 (AU2). OP L2723-2724 (`if tgt_price <= 0:` fallback), PM L113-116 opened. |
+| AU2-OP-009 | CORRECT | RQ-05 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-05 (1) ("for a non-zero risk"; entry equal to SL); RESOLUTION 6 (AU2). PM L100-116, L113-115 opened. |
+| AU2-OP-010 | CORRECT | RQ-05 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-05 (2) (latent basis; note); RESOLUTION 6 (AU2). LIM L317-318 ("gate fails open"), L253-254 (`_circuit_limits` docstring) opened. |
+| AU2-OP-011 | CORRECT | RQ-06 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-06 (1); RESOLUTION 6 (AU2). core/exceptions.py L158, L166, L228, L243, L261 (BrokerRateLimit429Error) opened: all BrokerError subclasses. |
+| AU2-OP-012 | ADD | RQ-06 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-06 (2) and G point 2; RESOLUTION 3.5 (contested kept). TRM L310-311, L314-320; LIM L116-118 opened. |
+| AU2-OP-013 | CORRECT | RQ-06 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-06 (3), G point 7; ANNEX A "Depends on -> none"; RESOLUTION 6 (AU2), 9.1. TRM L314-320 opened. |
+| AU2-OP-014 | CORRECT | RQ-06 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-06 (3) (Rama field's last clause dropped); RESOLUTION 6 (AU2). |
+| AU2-OP-015 | CORRECT | RQ-07 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-07 (heading "ISSUE (latent)"); ANNEX A KNOWN DEFECT not supported, latent; RESOLUTION 3.1. |
+| AU2-OP-016 | CORRECT | RQ-07 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-07 (default protocol lines); RESOLUTION 6 (AU2), 3.2. OP L572 (`default_order_protocol: str = "LIMIT_TRIPLE"`), L617, L961 (`order_protocol = self._default_protocol`) opened; L555 is the docstring example. |
+| AU2-OP-017 | CORRECT | RQ-07 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-07 (KNOWN DEFECT considered, (c) not established); RESOLUTION 3.1. IC L223-236, OP L2912, L3590-3595, L3344-3357, L3401, L3404; tick_candle_dormancy L11-14, L49-52, L65-68; ZA L1383-1390; capital/position_sizer.py L309-313, docs/SYSTEM_MAP.md L1415 (tick fail-safe entry) opened; A04 AUDIT and AFR lines are cited as the check gives them. |
+| AU2-OP-018 | ADD | RQ-07 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-07 (severity "latent"); RESOLUTION 3.1, 8.2. The insertion sits inside the anchor ("- Severity or impact: " ... "not minor: every"), whose words are all kept. |
+| AU2-OP-019 | CORRECT | RQ-08 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-08 (heading "ISSUE (latent)"); RESOLUTION 6 (AU2), 8.2. |
+| AU2-OP-020 | ADD | RQ-08 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-08 (latent basis); RESOLUTION 6 (AU2), 8.2. OP L2912, L3590-3595 opened ("draft L1198" is the writer's draft line, not code). |
+| AU2-OP-021 | CORRECT | RQ-09 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-09 (heading "ISSUE (latent)"); ANNEX A UPHELD; RESOLUTION 6 (AU2), 8.2. |
+| AU2-OP-022 | CORRECT | RQ-09 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-09 (1); RESOLUTION 6 (AU2). The method's three `try:` lines are OP L3574, L3690, L3706 (awk over L3500-3720). |
+| AU2-OP-023 | ADD | RQ-09 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-09 (2); RESOLUTION 6 (AU2). OP L3565-3572 (`calc_tgt_price`, `_resolve_fill_rr`) and L3652-3653 (`_finalize_cnc_gtt`) opened. |
+| AU2-OP-024 | ADD | RQ-09 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-09 (3) (latent basis); RESOLUTION 6 (AU2), 8.2. OP L2911-2912 (only `_add_to_exit_retry` call), L3590-3595 (re-queue) opened; "draft L1198" is the AU2 draft's line (quote present there), not code. |
+| AU2-OP-025 | CORRECT | RQ-10 | FOUND | EXACT | NONE | CONFIRMED | AU2 check A RQ-10 (heading "ISSUE (latent)"); RESOLUTION 6 (AU2), 8.2. |
+| AU2-OP-026 | ADD | RQ-10 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-10 (latent basis); RESOLUTION 6 (AU2), 8.2. OP L2911-2912, L3590-3595 opened; draft L1198 as AU2-OP-024. |
+| AU2-OP-027 | CORRECT | RQ-11 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-11 (1); RESOLUTION 6 (AU2). docs/audit/exit_rejection_hard_kill_forensics_22jul2026.md L129-132 (step 4, SL-only, "single most common single-position failure") and L134-137 (step 5) opened. |
+| AU2-OP-028 | CORRECT | RQ-11 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-11 (1); RESOLUTION 6 (AU2). OP L2961 `if not legs.tgt_placed:` (only occurrence in OP), L2962 `self._persist_sl_only_protected(`. |
+| AU2-OP-029 | CORRECT | RQ-11 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-11 (2) (severity "latent" replaces "Not latent"); RESOLUTION 6 (AU2), 8.2. OP L2911-2912 opened. |
+| AU2-OP-030 | ADD | RQ-13 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-13 (completeness); RESOLUTION 6 (AU2). OP L3523-3530, L2679-2681 (status re-read), KS L1882-1898 (L1898 `_mark_trade_exiting`), KS L1521-1545, OP L3860-3901, KS L1911-2010, L1927-1933 (CNC spared) opened. |
+| AU2-OP-031 | CORRECT | RQ-14 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-14; RESOLUTION 6 (AU2). KS L93 (`_FLATTEN_LIVE_TRADE_STATUSES`), OP L2944, L3626, L3647 (hard-kill calls), KS L1911-1921 (quote verified), L1975-2002, L1927-1933 opened. |
+| AU2-OP-032 | CORRECT | RQ-14 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-14; RESOLUTION 6 (AU2). KS L93, L1911-2010 opened; "double exit" labelled INTERPRETATION as the check gives it. |
+| AU2-OP-033 | ADD | RQ-14 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check A RQ-14; RESOLUTION 6 (AU2). KS L1911-2010 opened; the added sentence states the check's limitation of "outside the flatten set". |
 
-STATUS: IN PROGRESS, continues at AU2-OP-001 (rows done: 81)
+STATUS: IN PROGRESS, continues at AU2-OP-034 (rows done: 114)
 
 ## Section C — carry, structure and the part sections
 

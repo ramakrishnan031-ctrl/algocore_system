@@ -15,3 +15,5 @@
 16-Dec-2026 17:12 IST assembly checker backup (stopped: context compaction): SAVED AND VERIFIED: wip/a11-fieldwork @ 18491a7c4b1c0412e2bcd685621778fe83680908; the check file is unchanged since 17:10 IST (B through AU1-OP-081); the working file tools/body/B_rows.md with draft rows AU2-OP-001 to AU2-OP-020 is in this backup only as a working file, not as checked rows
 16-Dec-2026 17:16 IST assembly checker resume pin checks done: 67 pinned files MATCH; checks (i) to (vi) MATCH
 16-Dec-2026 17:16 IST assembly checker resumed at section B, row AU1-OP-081 (last saved point; rows AU2-OP-001 to AU2-OP-020 in tools/body/B_rows.md were written before the compaction and not backed up as checked rows: they are re-checked from the start of AU2)
+16-Dec-2026 17:16 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 3de4ed38c384c6f080899b8f3af94051113c510f
+16-Dec-2026 17:17 IST assembly checker section B rows AU1-OP-001 to AU2-OP-033 (114 rows; AU2-OP-001 to 020 re-checked after the resume) done

@@ -31,6 +31,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
 
+LONGLINE = re.compile(r"\n[0-9A-Za-z]{20,}")
+
+
 def die(msg):
     print("ERROR: " + msg)
     sys.exit(1)
@@ -238,6 +241,11 @@ def main():
             if partial:
                 die("PLAIN occurrence of %r straddles an operation (spec line %d)" % (lit, partial[0]["line"]))
             s, e = expand_unique(text, reg, ps, pe)
+            if LONGLINE.search(text[s:e]):
+                # a JSON "\n" before a long token trips the identifier scan: grow left instead
+                s2, e2 = expand_unique(text, reg, ps, pe, "left")
+                if not LONGLINE.search(text[s2:e2]):
+                    s, e = s2, e2
             clash = [b for b in built if b["span"][0] < e and s < b["span"][1]]
             if clash:
                 # shrink to the literal itself if it is unique
@@ -261,6 +269,11 @@ def main():
     for (a1, b1), (a2, b2) in zip(spans, spans[1:]):
         if a2 < b1:
             die("overlap after plain step at %d" % a2)
+    for b in built:
+        for k in ("old", "new"):
+            if LONGLINE.search(b["op"][k]):
+                die("a line in %s starts with a long token (spec line %d): %r" % (k, b["line"],
+                    LONGLINE.search(b["op"][k]).group(0)[:40]))
     out = []
     for i, b in enumerate(built, 1):
         op = {"op_id": "%s-OP-%03d" % (part, i)}

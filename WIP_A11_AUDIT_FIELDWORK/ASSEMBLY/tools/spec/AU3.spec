@@ -417,3 +417,150 @@ and the buffer `EMERGENCY_EXIT_BUFFER_PCT` (L51; orders/price_math.py L124, 0.01
 @@ NEW
 (a constructor parameter with no key). SBM's buffer is not a literal with no key: SBM takes `emergency_exit_buffer_pct` as a constructor parameter (SBM L51, default `EMERGENCY_EXIT_BUFFER_PCT`, orders/price_math.py L124), and a key exists, `capital.emergency_exit_buffer_pct` (SYS L206, committed 0.01, "FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)"; CL L351 with validator L374-L379), passed to the kill switch (main.py L2250) and OP (main.py L3084); price_math L123 says the constant is "Overridable via capital.emergency_exit_buffer_pct" (AU3C-IS-018): keyed, not wired to SBM (never constructed); committed value equal to the default (FACT about the file).
 @@ END
+
+@@ OP
+target: A-066
+ref: AU3 check B, A-066; RESOLUTION 2.2
+kind: CORRECT
+@@ FIND
+CONFIRMED and EXTENDED:
+@@ NEW
+CONFIRMED and EXTENDED as to the facts; NARROWED as to the result: MATCH with a recorded conflict (SB-02; the point's "against the design that CO trades are trailed" is replaced by later naming sources, AU3C-IS-005, the 24-Jul closure, and AU3C-IS-010, the registry reasons). EXTENDED:
+@@ END
+
+@@ OP
+target: A-082
+ref: AU3 check B, A-082; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
+on the losing side of an off-tick entry
+@@ NEW
+; a third EXTENDED part: P3-S056, a 0 target or a target on the wrong side of entry is not validated and gives milestones in the favourable direction scaled to the entry price (OP L2189; BEM L128, L209, L214-L217) (added at check: AU3 check B, A-082; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: A-092
+ref: AU3 check B, A-092; RESOLUTION 6 (AU3)
+kind: CORRECT
+mark: none
+@@ FIND
+CONFIRMED | SB-19 |
+@@ NEW
+CONFIRMED and NARROWED: the two per-strategy values are MATCH with a recorded conflict (CL L1675-L1679 names the per-strategy values and replaces them); the per-strategy `smart_tgt_enabled` switch, read by no code, stays the ISSUE part (corrected at check: AU3 check B, A-092; RESOLUTION 6 (AU3); draft wording: «CONFIRMED») | SB-19 |
+@@ END
+
+@@ OP
+target: E-011
+ref: AU3 check B, E-011; RESOLUTION 4
+kind: ADD
+pos: after
+@@ FIND
+SB-17 (token 0)
+@@ NEW
+, SB-44 (the loop L372-L373 has no `try`, so one trade's exception skips the other matching trades of that candle), SB-46 (candles arrive only for subscribed tokens) (added at check: AU3 check B, E-011; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: E-012
+ref: AU3 check B, E-012; RESOLUTION 4, 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
+SB-07 (synthetic candles)
+@@ NEW
+, SB-05 and SB-06 (the best price of L404-L413 is their input), SB-44 (a NaN high or low sticks in `best_price`) (added at check: AU3 check B, E-012; RESOLUTION 4, 6 (AU3))
+@@ END
+
+@@ OP
+target: E-016
+ref: AU3 check B, E-016; RESOLUTION 4
+kind: ADD
+pos: after
+@@ FIND
+SB-05, SB-06, SB-36 (MATCH)
+@@ NEW
+, SB-44 (`int(NaN)` raises ValueError and `int(inf)` OverflowError at L518; no NaN or infinity test at L500-L516) (added at check: AU3 check B, E-016; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: E-037
+ref: AU3 check B, E-037; RESOLUTION 4
+kind: ADD
+pos: after
+@@ FIND
+SB-43 (MATCH), SB-04
+@@ NEW
+, SB-45 (the throttled pass runs `_check_breaches` under `_lock` on the live-feed consumer thread with no handler, L96-L100) (added at check: AU3 check B, E-037; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: E-038
+ref: AU3 check B, E-038; RESOLUTION 4
+kind: ADD
+pos: after
+@@ FIND
+SB-35 (MATCH), SB-29
+@@ NEW
+, SB-45 (the lock is held across the query, the alert, the placement and the write) (added at check: AU3 check B, E-038; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 5.1
+ref: AU3 check B, STUDY 5.1; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 5.1
+@@ FIND
+SB-38, SB-42
+@@ NEW
+, SB-46 (the candle and tick source of the managers: P3-S013; the only non-test `subscribe()` caller is OP L3404) (added at check: AU3 check B, STUDY 5.1; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 5.2
+ref: AU3 check B, STUDY 5.2; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 5.2
+@@ FIND
+SB-05 to SB-21, SB-36 to SB-40
+@@ NEW
+, SB-44 (non-finite values in the trail, P3-S035) (added at check: AU3 check B, STUDY 5.2; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 5.4
+ref: AU3 check B, STUDY 5.4; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 5.4
+@@ FIND
+SB-41, SB-43
+@@ NEW
+, SB-45 (SBM's pass on the tick thread, P3-S101, P3-S102, P3-S106) (added at check: AU3 check B, STUDY 5.4; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 5.8
+ref: AU3 check B, STUDY 5.8; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 5.8
+@@ FIND
+SB-18, SB-25
+@@ NEW
+, SB-44 (C11 precision and invalid values), SB-45 (threads, locks, errors) (added at check: AU3 check B, STUDY 5.8; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: statements line
+ref: AU3 check B, statements line (123); RESOLUTION 4, 6 (AU3)
+kind: ADD
+pos: after
+scope: G P3-S001..P3-S118
+@@ FIND
+the observations listed in section 11
+@@ NEW
+; 16 statements are cited by no record or range (P3-M02, P3-M03, P3-S013, P3-S015, P3-S016, P3-S027, P3-S035, P3-S048, P3-S056, P3-S060, P3-S093, P3-S099, P3-S101, P3-S102, P3-S104, P3-S106): covered in substance by existing records for P3-M03 (SB-08), P3-S015 (SB-03, SB-04), P3-S027, P3-S048 and P3-S099 (SB-08), P3-S060 (SB-22, SB-24), P3-S093 (SB-29), P3-S104 (pointer only) and P3-S016 (stored `qty` and `initial_sl` read by no STM logic: FACT, no record needed); now covered for P3-M02 (SB-06, SB-36), P3-S056 (SB-24), P3-S035 (SB-44), P3-S101, P3-S102, P3-S106 (SB-45) and P3-S013 (SB-46) (added at check: AU3 check B, statements line; RESOLUTION 4, 6 (AU3))
+@@ END

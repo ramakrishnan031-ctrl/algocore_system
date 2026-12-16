@@ -90,3 +90,6 @@
 16-Dec-2026 18:30 IST assembly checker section F done (694 rows) done
 16-Dec-2026 18:30 IST assembly checker backup (section F done (694 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ 53e7f4c35746760598857040a208f77ed0aeae9b (16-Dec-2026 18:30 IST)
 16-Dec-2026 18:32 IST assembly checker CONTEXT COMPACTION detected: last saved point section F done (694 rows; sections A to F DONE; findings AC-001 to AC-019; backup SAVED AND VERIFIED @ 53e7f4c35746760598857040a208f77ed0aeae9b, 16-Dec-2026 18:30 IST); checks repeated since: none; work after the last save: section G reading only (intent-sources file structure and local source row formats inspected), no section G rows written, nothing unsaved in the check file
+16-Dec-2026 18:32 IST assembly checker backup (assembly checker stopped: context compaction): SAVED AND VERIFIED: wip/a11-fieldwork @ 7e2b99a21dbe0484f558d5b9e4a95715faa843fc (16-Dec-2026 18:32 IST)
+16-Dec-2026 18:37 IST assembly checker resume pin checks done: 67 pinned files MATCH; checks (i) to (vi) MATCH
+16-Dec-2026 18:37 IST assembly checker resumed at section F done (last saved point: 694 rows; sections A to F DONE; findings AC-001 to AC-019; SAVED AND VERIFIED @ 53e7f4c35746760598857040a208f77ed0aeae9b at 18:30 IST; stop backup @ 7e2b99a21dbe0484f558d5b9e4a95715faa843fc at 18:32 IST); no section G rows had been written

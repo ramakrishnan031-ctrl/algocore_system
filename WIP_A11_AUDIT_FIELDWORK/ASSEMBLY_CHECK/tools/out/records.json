@@ -1,0 +1,2143 @@
+{
+"AU1": {
+"blocks3": [
+{
+"id": "FP-01",
+"line": 1543,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-02",
+"line": 1602,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-03",
+"line": 1637,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-04",
+"line": 1680,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-05",
+"line": 1732,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-06",
+"line": 1766,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-07",
+"line": 1802,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-08",
+"line": 1837,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-09",
+"line": 1870,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-10",
+"line": 1900,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-11",
+"line": 1941,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-12",
+"line": 1967,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-13",
+"line": 2003,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-14",
+"line": 2039,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-15",
+"line": 2080,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-16",
+"line": 2115,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-17",
+"line": 2146,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-18",
+"line": 2178,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-19",
+"line": 2210,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-36",
+"line": 2243,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "FP-40",
+"line": 2259,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [],
+"rows4": [
+{
+"id": "FP-20",
+"line": 2339,
+"result_cell": "MATCH with a recorded conflict (the raise texts are replaced by LIM L80-86 and the subject identity; narrowed: a BrokerTimeoutError at the target call is a BrokerError and takes this SL-only route, \"TGT rejected\", retry flagged, although the target's broker state is unknown: FP-40) (corrected at check: AU1 check A, FP-20 (1), (3); RESOLUTION 4, 6 (AU1)) Draft wording: \u00abMATCH with a recorded conflict (later-dated sources name and replace the raise texts)\u00bb; intended against actual, failure handling, consistency across components; owner A11; P1-S159 (a); FP-01 (a raise after an accepted SL), FP-03 (verdict), FP-06 (tracking failure), FP-12 (flag)"
+},
+{
+"id": "FP-21",
+"line": 2340,
+"result_cell": "MATCH; flow and state, failure handling; owner A11 (receiving side), A10 (call sites); B-098 L1-098 (A10 AL-18); FP-05, FP-09, FP-14 (exceptions that leave the method)"
+},
+{
+"id": "FP-22",
+"line": 2341,
+"result_cell": "MATCH (static; occurrence UNKNOWN, P1-S158 (1), (2)); flow and state, failure handling; owner A11, A10; FP-14 and FP-15 (the values passed), FP-13 (the alert after route (b))"
+},
+{
+"id": "FP-23",
+"line": 2342,
+"result_cell": "MATCH; failure handling, logic; owner A11; FP-14 (the other inputs, unchecked)"
+},
+{
+"id": "FP-24",
+"line": 2343,
+"result_cell": "MATCH (narrowed: a BrokerTimeoutError at the SL call, broker/zerodha_adapter.py L307-311, L325-327, a BrokerError, core/exceptions.py L215, takes the same route although the SL may have reached the broker; the emergency exit's Bug E cancel reads only orders rows, OP L3831-3858, so a live SL with no row would not be cancelled: FP-40); failure handling, flow and state; owner A11 (files A10's), A13 (kill: call) (corrected at check: AU1 check A, FP-24; RESOLUTION 4, 6 (AU1)) Draft wording: \u00abMATCH; failure handling, flow and state; owner A11 (files A10's), A13 (kill: call)\u00bb; FP-01 (a raise after the SL was accepted), FP-39 (LTP route)"
+},
+{
+"id": "FP-25",
+"line": 2344,
+"result_cell": "MATCH; logic and calculation, defaults and units (a fraction); owner A11 (the use), A02 (definition, loader), A09 (formula); P1-S158 (8); A09 PD-04 (R-15: the low-trigger case, added side)"
+},
+{
+"id": "FP-26",
+"line": 2345,
+"result_cell": "MATCH (an empty or lower-case side would yield \"BUY\"; not reached on the committed path, FP-14); logic and calculation, signs; owner A11"
+},
+{
+"id": "FP-27",
+"line": 2346,
+"result_cell": "MATCH; logic, failure handling, consistency across components; owner A11 (the use; file A10's), A09 (formula, cited only); B-099 L1-099 (A10 AL-20); FP-08 (no band data), FP-15 (0.0 fill)"
+},
+{
+"id": "FP-28",
+"line": 2347,
+"result_cell": "MATCH (the resolver routes: FP-05; the CO persist failure: FP-09; a cancel that fails is logged CRITICAL and the kill still fires); failure handling, flow and state; owner A11 (files A10's), A03 (the rows: own writes only); FH-06, FH-17"
+},
+{
+"id": "FP-29",
+"line": 2348,
+"result_cell": "MATCH (the failure route: FP-06; the rows' fields: FP-17); flow and state, locks; owner A11 (files A10's), A04 (`track`); Q7"
+},
+{
+"id": "FP-30",
+"line": 2349,
+"result_cell": "MATCH; flow, consistency across components; owner A11 (file A10's); DELIVERY branch AU5"
+},
+{
+"id": "FP-31",
+"line": 2350,
+"result_cell": "MATCH (the empty-id raise and OP's kill: FP-19; the docstring's field: FP-11); unreachable on the committed wiring (FP-18); failure handling; owner A11 (file A10's)"
+},
+{
+"id": "FP-32",
+"line": 2351,
+"result_cell": "MATCH (the literal floor and its effect on what the check can see: FP-04); logic and calculation; owner A11"
+},
+{
+"id": "FP-33",
+"line": 2352,
+"result_cell": "MATCH (the row count is not read; on P1's routes the trade row exists, so no zero-row case arises there: INTERPRETATION; what the stored text asserts: FP-03, FP-04); flow and state; owner A11 (the use; file A10's), A03 (columns: own writes only)"
+},
+{
+"id": "FP-34",
+"line": 2353,
+"result_cell": "MATCH; failure handling, consistency across components; owner A11 (P1's calls), A10 (the lookup, AS-09 unchanged), A04 (`cancel_order`); B-092 L1-092; FP-09 (the call at L3267)"
+},
+{
+"id": "FP-35",
+"line": 2354,
+"result_cell": "MATCH (as the later \"expected-absent\" texts and BL-7b state; the unread `enabled` key: FP-10; the protocol that keeps the gate shut: FP-18); flow and state, configuration; owner A11 (the call side), AU3 (the managers); R-52 (A10 AX-04), R-53 (A10 AX-07), A10 AL-06 (unchanged)"
+},
+{
+"id": "FP-37",
+"line": 2355,
+"result_cell": "MATCH (the docstring's \"both legs are present\": FP-11; the GTT fields: AU5); logic, flow and state; owner A11 (P1 side; file A10's), AU2 (TgtOnlyResult)"
+},
+{
+"id": "FP-38",
+"line": 2356,
+"result_cell": "MATCH (uses as the comments state; the comment's \"Mirrors\": FP-10 (ii)); consistency across components; owner A11 (uses; file A10's), AU2 and AU4 (their uses)"
+},
+{
+"id": "FP-39",
+"line": 2357,
+"result_cell": "MATCH; failure handling; owner A11 (the routing), AU2 (the exit retry)"
+}
+]
+},
+"AU2": {
+"blocks3": [
+{
+"id": "RQ-01",
+"line": 2866,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-02",
+"line": 2898,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-03",
+"line": 2933,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-04",
+"line": 2965,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-05",
+"line": 2999,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-06",
+"line": 3027,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-07",
+"line": 3062,
+"first": "ISSUE",
+"missing": [],
+"kd_given": true
+},
+{
+"id": "RQ-08",
+"line": 3094,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-09",
+"line": 3123,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-10",
+"line": 3150,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-11",
+"line": 3179,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-12",
+"line": 3212,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-13",
+"line": 3241,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-14",
+"line": 3273,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-15",
+"line": 3310,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-16",
+"line": 3344,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-17",
+"line": 3377,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-18",
+"line": 3413,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-19",
+"line": 3442,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-20",
+"line": 3471,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-21",
+"line": 3501,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-22",
+"line": 3530,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-23",
+"line": 3557,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-24",
+"line": 3590,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-25",
+"line": 3617,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-26",
+"line": 3665,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-27",
+"line": 3707,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-28",
+"line": 3739,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-29",
+"line": 3781,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-30",
+"line": 3829,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-31",
+"line": 3850,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-50",
+"line": 3881,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "RQ-51",
+"line": 3931,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [],
+"rows4": [
+{
+"id": "RQ-32",
+"line": 3973,
+"result_cell": "MATCH. Examined: intended against actual; logic and calculation; flow and state; consistency across components. Owner: A11 (TRM); A02 (key definitions). Cross-reference: R-21; RQ-33; RQ-36"
+},
+{
+"id": "RQ-33",
+"line": 3974,
+"result_cell": "MATCH. Examined: intended against actual; logic and calculation (units, seconds); flow and state; failure handling (alerts). Owner: A11 (TRM); A03 (setters, contract). Cross-reference: E-072, E-073, E-076, E-077; RQ-04; RQ-35"
+},
+{
+"id": "RQ-34",
+"line": 3975,
+"result_cell": "MATCH (the reads as TRM and OP use them). Examined: intended against actual; flow and state (restart); consistency across components. Owner: A11 (TRM, OP); A03 (the reads, contract). Cross-reference: R-28; RQ-03 (a failed candidate read counts as clean); RQ-09 (the reads' exception path on the exit retry); RQ-15 (five statuses against four); RQ-27 (the exit retry's memory-only queue)"
+},
+{
+"id": "RQ-35",
+"line": 3976,
+"result_cell": "MATCH (the mapping and the setters' contract). Examined: intended against actual; flow and state; failure handling; consistency across components. Owner: A11 (TRM, OP); A03 (setters, contract). Cross-reference: R-29; E-076; RQ-04 (no status predicate on the writes); RQ-30 (the \"(DEBUG only)\" text)"
+},
+{
+"id": "RQ-36",
+"line": 3977,
+"result_cell": "MATCH (lifecycle and liveness). Examined: all six. Owner: A11 (TRM); A01 (main.py call sites, pointer); A15 (health endpoint consumer, pointer). Cross-reference: E-063 to E-071, E-074; RQ-03 (a failed candidate read counts as clean); RQ-06"
+},
+{
+"id": "RQ-37",
+"line": 3978,
+"result_cell": "MATCH (the read-failure part; which kill states skip the cycle is RQ-01). Examined: intended against actual; flow and state; failure handling. Owner: A11 (TRM); A13 (is_active, call only). Cross-reference: RQ-01; RQ-13"
+},
+{
+"id": "RQ-38",
+"line": 3979,
+"result_cell": "MATCH (the order and the routes). Examined: intended against actual; flow and state; failure handling; consistency across components. Owner: A11 (exit retry, A10's file); A13 (hard kill, call and consequence). Cross-reference: L1-096 (texts: RQ-12); RQ-18 (a raise from the price helper skips the hard kill); RQ-29 (a live SL escalated); RQ-39"
+},
+{
+"id": "RQ-39",
+"line": 3980,
+"result_cell": "MATCH (call and consequence; the persisted trigger label is RQ-31). Examined: intended against actual; flow and state; failure handling. Owner: A11 (helper, A10's file); A13 (hard_kill body, pointer). Cross-reference: FH-26; RQ-13; RQ-14 (EXITING is outside the flatten's set); RQ-31; RQ-38"
+},
+{
+"id": "RQ-40",
+"line": 3981,
+"result_cell": "MATCH (the guards as designed). Examined: intended against actual; logic and calculation (seconds); flow and state; consistency across components. Owner: A11 (exit retry, A10's file); A12 (G5b, pointer). Cross-reference: FH-21, FH-23, FH-24; RQ-09 (the re-reads have no try); RQ-10 (the SL-exists branch discards the result); RQ-27"
+},
+{
+"id": "RQ-41",
+"line": 3982,
+"result_cell": "MATCH (the A11 sides). Examined: intended against actual; logic and calculation (signs, ticks, units); flow and state; consistency across components. Owner: A11 (emergency exit, A10's file); A02 (key, AU4 disposition); A04 (quote and snap, contract). Cross-reference: L1-011 (disposition in AU4); L1-045 (disposition in AU4); R-38 (disposition in AU6); RQ-18; RQ-19; RQ-20; RQ-26"
+},
+{
+"id": "RQ-42",
+"line": 3983,
+"result_cell": "MATCH. Examined: intended against actual; flow and state; consistency across components. Owner: A11 (call site; the body is the first-protection part's). Cross-reference: FH-14; RQ-26 (the rows it reads hold pre-snap prices); RQ-47"
+},
+{
+"id": "RQ-43",
+"line": 3984,
+"result_cell": "MATCH (the A11 side of L1-006; no P2 caller of the class). Examined: intended against actual; logic and calculation (time); consistency across components. Owner: A11 (TRM); A01 (MW and the calendar, pointer). Cross-reference: L1-006; RQ-02 (no weekend or holiday test)"
+},
+{
+"id": "RQ-44",
+"line": 3985,
+"result_cell": "MATCH (the A11 side: the subscription is reachable as wired). Examined: intended against actual; flow and state; consistency across components. Owner: A11 (caller, A10's file); A05 (feed and dormancy counter). Cross-reference: L2-09; RQ-07 (a missing symbol raises); RQ-08 (unlocked registration)"
+},
+{
+"id": "RQ-45",
+"line": 3986,
+"result_cell": "MATCH (the lock use; the unlocked registration flag is RQ-08). Examined: intended against actual; flow and state (concurrency); failure handling; weakness. Owner: A11 (exit retry, A10's file). Cross-reference: L1-100; RQ-07 (the cache read under the lock can raise); RQ-08; RQ-09"
+},
+{
+"id": "RQ-46",
+"line": 3987,
+"result_cell": "MATCH (the order of steps and the persist-failure branch). Examined: all six. Owner: A11 (A10's file); A04 (order monitor track, contract). Cross-reference: FH-17, FH-18; RQ-23 (the cancel's outcome is not returned); RQ-25 (the \"LIMIT_TRIPLE\" label); RQ-26 (the stored price); RQ-28 (resolve() before the try)"
+},
+{
+"id": "RQ-47",
+"line": 3988,
+"result_cell": "MATCH (the full-success path; the SL-only result is RQ-11, the resolver step RQ-28). Examined: all six. Owner: A11 (A10's file); A04 (track, contract). Cross-reference: FH-17, FH-24; RQ-11; RQ-23; RQ-28; RQ-42"
+},
+{
+"id": "RQ-48",
+"line": 3989,
+"result_cell": "MATCH (the alert after acceptance; no alert on a failed order or a flat skip is RQ-22). Examined: intended against actual; flow and state; failure handling (alerts). Owner: A11 (A10's file); A14 (alerts/delivery.py L74, contract). Cross-reference: FH-29; RQ-22; RQ-26 (the price in the body is pre-snap, a MATCH part there)"
+},
+{
+"id": "RQ-49",
+"line": 3990,
+"result_cell": "OP L3886-3888 calls determine_close_direction(adapter, symbol, fallback_side, qty); PH L61-68: a net above 0 gives (\"SELL\", net), below 0 (\"BUY\", -net), 0 gives (None, 0); OP L3889-3896: None or a qty of 0 or less logs CRITICAL \"order_placer.emergency_exit_skipped_already_flat\", marks EXITING and returns True; otherwise the broker's net qty replaces the caller's qty"
+}
+]
+},
+"AU3": {
+"blocks3": [
+{
+"id": "SB-01",
+"line": 4442,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-03",
+"line": 4478,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-04",
+"line": 4522,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-05",
+"line": 4555,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-06",
+"line": 4594,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-07",
+"line": 4621,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-08",
+"line": 4664,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-09",
+"line": 4709,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-10",
+"line": 4741,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-11",
+"line": 4772,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-12",
+"line": 4801,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-13",
+"line": 4830,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-14",
+"line": 4865,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-15",
+"line": 4895,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-16",
+"line": 4923,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-17",
+"line": 4953,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-18",
+"line": 4978,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-19",
+"line": 5018,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-20",
+"line": 5047,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-21",
+"line": 5072,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-22",
+"line": 5093,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-23",
+"line": 5123,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-24",
+"line": 5154,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-25",
+"line": 5191,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-26",
+"line": 5233,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-27",
+"line": 5271,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-28",
+"line": 5305,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-29",
+"line": 5353,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-30",
+"line": 5387,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-31",
+"line": 5437,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-32",
+"line": 5468,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-33",
+"line": 5493,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-44",
+"line": 5524,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-45",
+"line": 5577,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [
+{
+"id": "SB-02",
+"line": 5652,
+"first": "MATCH",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SB-46",
+"line": 5702,
+"first": "MATCH",
+"missing": [],
+"kd_given": false
+}
+],
+"rows4": [
+{
+"id": "SB-34",
+"line": 5641,
+"result_cell": "MATCH (the stated design; whether the design was wanted is not an AUDIT question). Categories: flow and state; intended against actual; failure handling (restart). Owner A11. Cross-reference: P3-AP21; E-023; SB-03, SB-25"
+},
+{
+"id": "SB-35",
+"line": 5642,
+"result_cell": "MATCH: the comparison is with \"the initial SL price\" as the docstring states; that an advanced stop is not SBM's reference is recorded in SB-30. Categories: logic and calculation; intended against actual. Owner A11. Cross-reference: P3-AP22; E-038; SB-26, SB-29, SB-30"
+},
+{
+"id": "SB-36",
+"line": 5643,
+"result_cell": "MATCH for favourable moves and the only-advance rule; the adverse-move case (absolute distance) is SB-05, the stop beyond the close SB-06, the rounding SB-18; the exact-multiple precision case (P3-M02) is an ISSUE part of SB-06. (corrected at check: AU3 check A, SB-36; RESOLUTION 6 (AU3)) Draft wording: \u00abthe stop beyond the close SB-06, the rounding SB-18.\u00bb Categories: logic and calculation; intended against actual. Owner A11. Cross-reference: E-012, E-016; R-52 (STM side); SB-05, SB-06, SB-18, SB-40"
+},
+{
+"id": "SB-37",
+"line": 5644,
+"result_cell": "MATCH: the order of broker, memory and store and the failure handling are as ST5 and H-6 state. The swallowed persist and its restart consequence are SB-14's ISSUE part and SB-13; the alert threshold SB-16. Categories: flow and state; failure handling; intended against actual. Owner A11; A03 (the table, R-30's side). Cross-reference: E-017; R-30; SB-09, SB-13, SB-14, SB-16"
+},
+{
+"id": "SB-38",
+"line": 5645,
+"result_cell": "MATCH. The token-0 case is SB-17, the history window SB-07. Categories: flow and state; consistency across components (the store's API). Owner A11; A05 (the store's API). Cross-reference: E-001, E-011; R-43; SB-07, SB-17"
+},
+{
+"id": "SB-39",
+"line": 5646,
+"result_cell": "MATCH, each as its docstring states. That `disable` has no non-test caller is part of SB-01; the unlocked reads of `_enabled` are SB-08. Categories: intended against actual; flow and state. Owner A11. Cross-reference: E-002, E-005, E-008, E-009; SB-01, SB-08"
+},
+{
+"id": "SB-40",
+"line": 5647,
+"result_cell": "MATCH for definition, schema, loader, validation, read sites and effect of these keys. Not covered here: `enabled` (SB-01), the per-strategy fields (SB-19), the empty volume branch (SB-20), the CRITICAL path's missing callback (SB-16), \"toward target\" against an absolute distance (SB-05). Categories: consistency across components; intended against actual. Owner A11; A02 (the keys and loader), A10 (OP's read). Cross-reference: R-24, R-52; SB-01, SB-05, SB-16, SB-19, SB-20, SB-36"
+},
+{
+"id": "SB-41",
+"line": 5648,
+"result_cell": "not import-reachable from an entry point\", the two files' 419 and 295 lines); IS-168 (EM L335-L342, both \"expected-absent\"); IS-160 (BM8 L20 \"adapter.modify_order(broker_order_id, trigger_price=new_sl) for SL advance.\")"
+},
+{
+"id": "SB-42",
+"line": 5649,
+"result_cell": "MATCH for the consumer map as wired. That STM receives no trade is SB-02; SBM's stale \"wired\" docstring SB-04; the half-built reconnect recompute SB-07. Categories: flow and state; consistency across components. Owner A01 (main.py); A11 (the consumers). Cross-reference: L1-009; SB-02, SB-04, SB-07, SB-13"
+},
+{
+"id": "SB-43",
+"line": 5650,
+"result_cell": "MATCH, each as its docstring or design text states. The ISSUE parts of the same functions: NaN or infinite ticks (SB-18), the unordered thresholds (SB-24), the empty token map (SB-04), the permanent fired set (SB-29); the unlocked LTP-cache write (L88-L90) is a single dict assignment, examined, and the races across parts are AU7's. Categories: intended against actual; logic and calculation. Owner A11. Cross-reference: E-024 to E-027, E-029, E-031, E-035 to E-037, E-042, E-043; SB-04, SB-18, SB-24, SB-29"
+}
+]
+},
+"AU4": {
+"blocks3": [
+{
+"id": "XF-01",
+"line": 6354,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-02",
+"line": 6387,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-03",
+"line": 6418,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-04",
+"line": 6454,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-05",
+"line": 6493,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-06",
+"line": 6525,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-07",
+"line": 6553,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-08",
+"line": 6583,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-09",
+"line": 6608,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-10",
+"line": 6647,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-11",
+"line": 6670,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-12",
+"line": 6703,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-13",
+"line": 6734,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-14",
+"line": 6765,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-15",
+"line": 6790,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-16",
+"line": 6818,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-17",
+"line": 6860,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-18",
+"line": 6886,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-19",
+"line": 6922,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-21",
+"line": 6951,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-22",
+"line": 6976,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-23",
+"line": 7014,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-24",
+"line": 7039,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-25",
+"line": 7067,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-26",
+"line": 7098,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-27",
+"line": 7126,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-28",
+"line": 7151,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-29",
+"line": 7181,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-30",
+"line": 7215,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-31",
+"line": 7241,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-32",
+"line": 7274,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-33",
+"line": 7301,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-34",
+"line": 7329,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-35",
+"line": 7349,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-36",
+"line": 7369,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-37",
+"line": 7388,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-38",
+"line": 7416,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-60",
+"line": 7446,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "XF-61",
+"line": 7497,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [
+{
+"id": "XF-20",
+"line": 7564,
+"first": "MATCH",
+"missing": [],
+"kd_given": false
+}
+],
+"rows4": [
+{
+"id": "XF-39",
+"line": 7542,
+"result_cell": "MATCH; intended against actual, flow and state, consistency; A01 (main.py), A08 (zone infrastructure), A11 (SEM); P4 AP-01, L1-080 (A08 XW-18), R-47 (A08 XW-15), XF-01, XF-02"
+},
+{
+"id": "XF-40",
+"line": 7543,
+"result_cell": "MATCH; intended against actual, consistency; A01 (main.py), A02 (auditor), A11 (the owner rule's subject); R-47 (A08 XW-15), XF-39"
+},
+{
+"id": "XF-41",
+"line": 7544,
+"result_cell": "MATCH; flow and state, failure handling; A11 (A01 for the shutdown call site); E-045, E-046, E-047; XF-01"
+},
+{
+"id": "XF-42",
+"line": 7545,
+"result_cell": "MATCH; intended against actual, logic, failure handling; A11 (A03 for the query); E-048, E-049; XF-06 (the case of several same-symbol trades), XF-17"
+},
+{
+"id": "XF-43",
+"line": 7546,
+"result_cell": "MATCH; intended against actual, logic, consistency (with A08's interface); A11 (A08 for the zone cache and the labels); E-050; L1-071 (A08 CZ-01), L1-072 (A08 CZ-12), L1-073 (A08 FC-05), L1-074 (A08 FC-06), L1-081 (A08 XW-20), R-45 (A08 FC-24), R-48 (A08 XW-22), M2 A08 FC-16, L1-061 (A05 HA-16), XF-17"
+},
+{
+"id": "XF-44",
+"line": 7547,
+"result_cell": "MATCH; intended against actual, logic and calculation (signs, polarity), consistency; A11 (A08 for `_strong_close`); E-051; L1-077 (A08 RT-02), R-46 (A08 XW-12), XF-15, XF-16"
+},
+{
+"id": "XF-45",
+"line": 7548,
+"result_cell": "MATCH; intended against actual, logic and calculation (signs, units, ticks), failure handling; A11 (A09 for the helper, A04 for modify_order); E-056 (with XF-11, XF-13, XF-14); L1-033 (A04 OA-12, A11 side), XF-11, XF-12, XF-13, XF-14, XF-47"
+},
+{
+"id": "XF-46",
+"line": 7549,
+"result_cell": "MATCH, runtime part UNKNOWN / NOT ESTABLISHED; intended against actual, consistency (with A04's contract), failure handling; A11 (the call), A04 (the adapter and its opt-in band); E-055 (with XF-05 to XF-09); P4 AP-08, R-09 (A04 OA-16, added side, disposition in AU2), XF-07, XF-10, XF-32"
+},
+{
+"id": "XF-47",
+"line": 7550,
+"result_cell": "MATCH; intended against actual, consistency (key, loader, constant), logic and calculation (units); A11 (the read), A02 (the key), A09 (the constant), A01 (main.py argument); E-044 (with XF-15); L1-011 (A02 K-07, SL-offset part, A11 side), L1-086 (A09 PD-20, A11 side), XF-07, XF-13"
+},
+{
+"id": "XF-48",
+"line": 7551,
+"result_cell": "MATCH (A11 side); flow and state, consistency across components, failure handling; A10 (the file), A11 (the exit-leg route), A04 (the events), A12 (its exits' closing); FH-02; XF-09, XF-18 (the get_trade raise inside the dispatch), XF-31. Depends on: P7-S132 (OPEN FOR RAMA), SQ1, for the A12-placed exits only; listed in section 10"
+},
+{
+"id": "XF-49",
+"line": 7552,
+"result_cell": "MATCH (sequence and call sides); flow and state, failure handling, consistency; A10 (the file), A11 (the exit side), A09 (release_used), P3 (the managers' own side); FH-30; L2-07 (A09 FL-27, A11 call side), XF-18, XF-23 to XF-30, XF-50 to XF-53, XF-57"
+},
+{
+"id": "XF-50",
+"line": 7553,
+"result_cell": "MATCH (the transaction and the compare-and-swap); intended against actual, flow and state, consistency (with the schema trigger); A10 (the file), A11 (the close), A03 (the schema and trigger); FH-33; L1-028 (A03 R-02, the close's own predicate, A11 side), XF-25, XF-26, XF-27, XF-34, XF-58"
+},
+{
+"id": "XF-51",
+"line": 7554,
+"result_cell": "MATCH; intended against actual, consistency (label and sign with the stored row), failure handling; A10 (the file), A11 (the exit alert), A14 (the notifier); FH-31; P4 AP-31, XF-10, XF-31, XF-32"
+},
+{
+"id": "XF-52",
+"line": 7555,
+"result_cell": "MATCH (A11 side); intended against actual, failure handling, consistency (with the E4 wrapper's policy); A10 (the file), A11 (the exit-fill call), A04 (the calculator and the policy, CG-07 kept); FH-30; P4 AP-26, L2-06 (A04 CG-07, A11 side), XF-24, XF-49"
+},
+{
+"id": "XF-53",
+"line": 7556,
+"result_cell": "MATCH; intended against actual, consistency across components, failure handling; A10 (the file), A11 (the exit-fill use), A01 (the constant); FH-35 (the map as used); P4 AP-30, L1-007 (A01 M-28, A11 site posture), R-51 (A10 AS-28), L1-052 (A04 CG-06, added side, disposition in AU5), XF-57"
+},
+{
+"id": "XF-54",
+"line": 7557,
+"result_cell": "MATCH (committed wiring); intended against actual, consistency across components, weakness (examined); A10 (the file and the engine), A11 (the OCO helper's use), A04 (the adapter); FH-32 (the adapter route); P4 AP-33, L1-092 (A10 AS-09, added side, disposition in AU1), XF-29; design note, not a finding: the private-attribute route is noted beside XF-28's weakness (`self._om._store`) and A10 AS-09's pattern; XF-54 stays MATCH, its behaviour matching OP L4569's stated intent; no new record (corrected at resolution: RESOLUTION 8.7)"
+},
+{
+"id": "XF-55",
+"line": 7558,
+"result_cell": "MATCH; failure handling, flow and state, intended against actual; A04 (the monitor), A01 (the callback in main.py), A13 (soft kill), A11 (the exit leg's fate); FH-02 (no event reaches it); P4 AP-36, XF-32"
+},
+{
+"id": "XF-56",
+"line": 7559,
+"result_cell": "MATCH; flow and state (threads, locks), failure handling; A04 (the poll loop), A10 (the file), A11 (the exit side); FH-30, FH-32; P4 AP-39, XF-18 (what a raise inside the dispatch does)"
+},
+{
+"id": "XF-57",
+"line": 7560,
+"result_cell": "MATCH; consistency across components, intended against actual; A10 (the file), A11 (the exit-fill use), A01 (the shared constant); FH-35 (as used by FH-30 and FH-32); L1-008 (A01 M-31, A11 side), L1-007 (A01 M-28), XF-29, XF-33, XF-53"
+},
+{
+"id": "XF-58",
+"line": 7561,
+"result_cell": "MATCH; flow and state, consistency (classification by the filled leg), intended against actual; A10 (the file), A11 (the close), A12 (closure classification), A13 (kill-path exits); FH-30, FH-33; XF-03, XF-26, XF-29, XF-30, XF-31, XF-50"
+},
+{
+"id": "XF-59",
+"line": 7562,
+"result_cell": "MATCH (the helpers as helpers); failure handling, logic (fallbacks, units, ticks), consistency (paper and live parity; the Live branch read); A11 (SEM), A04 (get_quote, get_positions), A09 (DEFAULT_TICK); E-058, E-059, E-060, E-062; XF-05, XF-06, XF-12, XF-14, XF-16"
+}
+]
+},
+"AU5": {
+"blocks3": [
+{
+"id": "GT-01",
+"line": 8112,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-02",
+"line": 8154,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-03",
+"line": 8201,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-04",
+"line": 8233,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-05",
+"line": 8285,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-06",
+"line": 8315,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-07",
+"line": 8351,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-08",
+"line": 8387,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-09",
+"line": 8421,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-10",
+"line": 8455,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-11",
+"line": 8493,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-12",
+"line": 8525,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-13",
+"line": 8554,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-14",
+"line": 8599,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-15",
+"line": 8634,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-16",
+"line": 8661,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-17",
+"line": 8696,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-18",
+"line": 8723,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-19",
+"line": 8770,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-20",
+"line": 8800,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-21",
+"line": 8827,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-22",
+"line": 8857,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-23",
+"line": 8884,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-24",
+"line": 8923,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-25",
+"line": 8954,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-26",
+"line": 8985,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-27",
+"line": 9009,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-28",
+"line": 9038,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-29",
+"line": 9065,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-30",
+"line": 9085,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-31",
+"line": 9107,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-32",
+"line": 9131,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "GT-51",
+"line": 9176,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [],
+"rows4": [
+{
+"id": "GT-33",
+"line": 9229,
+"result_cell": "MATCH with a recorded conflict, on the \"names the earlier\" limb, not the date limb (the P1 texts, SYS L151-154 and CL L2031-2036, and the P2 texts, ZA L722-725, PATHS.md L351 and docs/SYSTEM_MAP.md L1388, carry no different calendar dates, CG L2 and CGM L2 both saying 25-Jun-2026; the P2 texts name the `delivery_enabled` lock they split, so they replace the P1 texts): the later P2 sources, which name the guard split, replace the P1 texts; stale texts named: CG L71-72, (corrected at check: AU5 check A, GT-33; AU5 check G point 7; RESOLUTION 6 (AU5)) Draft wording: \u00abMATCH with a recorded conflict: the later P2 sources, which name the guard split, replace the P1 texts; stale texts named: CG L71-73,\u00bb L111-112, SYS L151-154, CL L2031-2036, the effect contract L177. Categories: intended against actual; consistency across components. Owner: A11 (placer); A04 (adapter lock); A02 (keys). Xref: AP-01, AP-30, R-19, R-50, GT-48"
+},
+{
+"id": "GT-34",
+"line": 9230,
+"result_cell": "MATCH: three sources state the reuse. Categories: intended against actual; configuration consistency. Owner: A11 (use); A02 (keys); A01 (wiring). Xref: AP-02, GT-48"
+},
+{
+"id": "GT-35",
+"line": 9231,
+"result_cell": "MATCH: every source that describes the route describes it as long; the helper's generic BUY leg is not a route source (A09's helper docstring, IS-278, whose ellipsis passes over PM L236, states \"BUY  leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP\" and the helper computes it, PM L250-251; FEE L152 can hand the placer a BUY exit side; no source states that a SHORT DELIVERY trade is expected; the route texts, PM L238, ZA L694 \"The two SELL LIMIT legs\", ZA L718 \"ascending: SL below, TGT above\" and core/schema.sql L1223, describe a long one). (corrected at check: AU5 check A, GT-35; AU5 check D.3; RESOLUTION 6 (AU5)) Draft wording: \u00abMATCH: every source found describes a long-only delivery route.\u00bb Categories: logic (signs LONG and SHORT); intended against actual. Owner: A11. Xref: AP-04, GT-02, L1-037"
+},
+{
+"id": "GT-36",
+"line": 9232,
+"result_cell": "MATCH: wiring and cadence as stated; the tick contract holds on this route. Categories: flow; consistency across components. Owner: A11; A01 (main.py); A12 (ORC call sites); A04 (CL-10). Xref: L1-088, CL-10, GT-48"
+},
+{
+"id": "GT-37",
+"line": 9233,
+"result_cell": "MATCH for the branch's own behaviour. The comment's \"all call sites\" claim: GT-08 and GT-03; the unlisted ValueError: GT-01; the callers' exception handling: GT-02; the unchecked id: GT-04. Categories: flow; failure handling; intended against actual. Owner: A11 (FH-08 DELIVERY branch); A10 (file). Xref: FH-08, GT-07"
+},
+{
+"id": "GT-38",
+"line": 9234,
+"result_cell": "MATCH. The failure, race and adoption cases are GT-04, GT-06 and GT-23. Categories: logic; consistency across components. Owner: A11; A04 (the adapter's parameters). Xref: L1-036, L1-050, E-110"
+},
+{
+"id": "GT-39",
+"line": 9235,
+"result_cell": "MATCH: the cache is rebuilt from the durable rows before any fill path runs, as stated. The read-failure case (start-up continues with an empty cache) is part of GT-32. Categories: restart; flow; consistency across components. Owner: A11; A01 (start-up order). Xref: GT-32, GT-26, GT-23"
+},
+{
+"id": "GT-40",
+"line": 9236,
+"result_cell": "MATCH for the pass order, the Y4 exception branch and the alert helper. Empty answers (not an exception) are GT-09; repeats each pass are GT-24; an exception inside the rows or sweep is GT-25. Categories: flow; failure handling; alerting. Owner: A11; A14 (notifier). Xref: GT-09, GT-24, GT-25, GT-19"
+},
+{
+"id": "GT-41",
+"line": 9237,
+"result_cell": "MATCH: a second observer cannot close or release twice through this path. The commit order after the gate is GT-16; held at account level is GT-10; the exit price is GT-14. Categories: logic; idempotency; guards. Owner: A11; A03 (setter and predicate). Xref: R-32, GT-16, GT-10"
+},
+{
+"id": "GT-42",
+"line": 9238,
+"result_cell": "MATCH: costs carry the delivery product, the release carries the DELIVERY intent and the financials carry net, gross and charges consistently. The run only inside the release's try, the order of writes and the \"Capital released.\" text are GT-16; the exit price is GT-14; quantities are GT-15; `round_trip_costs_or_zero` itself is not re-audited (AU4's and A04's). Categories: logic; consistency across components; financial bookkeeping. Owner: A11; A04 (calculator); A03 (setter). Xref: R-41, R-33, L1-052, GT-16"
+},
+{
+"id": "GT-43",
+"line": 9239,
+"result_cell": "MATCH for the stated rules (unknown left alone, forensic before delete, cap thresholds). Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (the sweep's unknown-GTT branch, CGM L339-346, is one of the facts P7-S130 names: a GTT placed without its gtt_state row is logged by the orphan sweep); the result does not turn on it. (corrected at resolution: AU5 check A, GT-43; AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1) Draft wording: \u00abDepends on: P7-S130 (OPEN FOR RAMA): the sweep's unknown-GTT branch (CGM L339-346) is one of the facts P7-S130 names (a GTT placed without its gtt_state row is logged by the orphan sweep).\u00bb The pre-ladder row set and the missing row-status test are GT-06; the repetition each pass is GT-24. Categories: logic; guards; alerting. Owner: A11; A04 (`delete_gtt`). Xref: GT-06, GT-24, GT-13"
+},
+{
+"id": "GT-44",
+"line": 9240,
+"result_cell": "MATCH: every A11 insert and read uses the store's named methods with the statuses the CHECK admits. The unwritten CANCELLED and REJECTED and the unnamed broker statuses are GT-11; a duplicate gtt_id on insert and the persist failure are GT-04; adoption binding by symbol is GT-23; updates by id with no from-state test are GT-05 and GT-22. Categories: persistence; consistency across components. Owner: A11; A03 (schema and setters). Xref: R-31, R-27, GT-11, GT-04"
+},
+{
+"id": "GT-45",
+"line": 9241,
+"result_cell": "MATCH for the call and its use of A04's translated fields (`tradingsymbol`, `transaction_type`, `quantity`, `average_price`). What the match ignores (order id, quantity, time) is GT-14; the quote step's 0.0 handling is GT-49; whether the CHECK1 \"mirror\" claim holds is not compared (section 12). Categories: consistency across components; contract use. Owner: A11; A04 (RD-29). Xref: R-37, GT-14, GT-29"
+},
+{
+"id": "GT-46",
+"line": 9242,
+"result_cell": "MATCH for the calls (arguments, order and offsets). The unchecked results (no positivity or limit-against-trigger test) and the ValueError the FEE comment does not list are GT-01. Categories: logic; contract use; precision. Owner: A11; A09 (PD-19). Xref: R-49, GT-01, GT-34, FH-36"
+},
+{
+"id": "GT-47",
+"line": 9243,
+"result_cell": "MATCH for the warnings, the defer branch and the absence of deletes. Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (the adoption prepass, CGM L159-253, is the mechanism P7-S130's facts name for a GTT placed without its gtt_state row); the result does not turn on it. (corrected at resolution: AU5 check A, GT-47; AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1) Draft wording: \u00abDepends on: P7-S130 (OPEN FOR RAMA): the adoption prepass (CGM L159-253) is the mechanism P7-S130's facts name for a GTT placed without its gtt_state row.\u00bb The symbol-only binding and the missing cache entry are GT-23. Categories: failure handling; alerting; guards. Owner: A11; A12 (prepass call site, ORC L705). Xref: GT-23, GT-43"
+},
+{
+"id": "GT-48",
+"line": 9244,
+"result_cell": "MATCH: each key reaches the use its sources state, with defaults and bounds as written; the committed values are FACT about the files only. The gate conflict for `delivery_enabled`, `force_intraday_only` and `trade_type` is recorded in GT-33. Pointer (other topics' readers of the three delivery switches, cited, not audited here): `delivery_enabled` at main.py L2406 (adapter), L2695-2698 (bucket split, A09's), L3190-3211 (boot summary and delivery-lock log, A01's) and L3458-3464 (the config auditor's A5 BLOCK, exit 3; core/config_auditor.py L271-296, A01's and A02's); `force_intraday_only` and `trade_type` at main.py L2697-2701 and L3161-3179 (handed to the signal processor and the boot \"will trade\" summary) and in the strategy and signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149; A07's); core/config_auditor.py L192-201 (the A1 contradiction rule for `force_intraday_only` with `trade_type` DELIVERY) and L300-313 (the silenced-strategy rule). No result changes: at the committed values none of these readers blocks a DELIVERY trade (P5-M01's check, INTERPRETATION) (added at check: AU5 check C, C-M1; RESOLUTION 6 (AU5), 12 item 2). Categories: configuration consistency; intended against actual. Owner: A11 (use); A02 (keys and validators); A01 (wiring); A12 (cadence). Xref: GT-33, GT-34, GT-36, R-19, R-50"
+},
+{
+"id": "GT-49",
+"line": 9245,
+"result_cell": "MATCH: on both A11 GTT paths a zero or missing LTP is treated as no price, as stated. Where the BrokerError then goes is GT-02; the entry-price fallback's effect on P&L is part of GT-14. Categories: invalid values; failure handling. Owner: A11 (this side); the L1-040 item's disposition is AU3's. Xref: L1-040, GT-02, GT-14"
+},
+{
+"id": "GT-50",
+"line": 9246,
+"result_cell": "MATCH for the lock scopes and thread placement as the sources state them. The absence of any lock shared by the fill path, the exit retry and the monitor (and the races that follow) is GT-06; how long the blocking calls hold a thread is UNKNOWN / NOT ESTABLISHED (P5-S117 (l); section 7). Categories: concurrency; flow. Owner: A11; A12 (threads); A04 (rate limiter); A14 (notifier). Xref: GT-06, GT-25, GT-32"
+}
+]
+},
+"AU6": {
+"blocks3": [
+{
+"id": "SH-01",
+"line": 9692,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-02",
+"line": 9706,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-03",
+"line": 9720,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-04",
+"line": 9734,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-05",
+"line": 9748,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-06",
+"line": 9762,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-07",
+"line": 9776,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-08",
+"line": 9790,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-09",
+"line": 9804,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-10",
+"line": 9818,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-11",
+"line": 9832,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-12",
+"line": 9846,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-13",
+"line": 9860,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-14",
+"line": 9874,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-15",
+"line": 9888,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-16",
+"line": 9904,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-17",
+"line": 9918,
+"first": "ISSUE",
+"missing": [],
+"kd_given": true
+},
+{
+"id": "SH-18",
+"line": 9932,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-19",
+"line": 9946,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-20",
+"line": 9960,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-21",
+"line": 9974,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-22",
+"line": 9988,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-23",
+"line": 10002,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-24",
+"line": 10016,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-25",
+"line": 10030,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-26",
+"line": 10044,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-27",
+"line": 10058,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-29",
+"line": 10072,
+"first": "UNKNOWN",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-57",
+"line": 10086,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-58",
+"line": 10134,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "SH-59",
+"line": 10179,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [
+{
+"id": "SH-28",
+"line": 10253,
+"first": "MATCH",
+"missing": [],
+"kd_given": false
+}
+],
+"rows4": [
+{
+"id": "SH-30",
+"line": 10225,
+"result_cell": "MATCH: every handler is a no-op and the table stays empty, as the spec and SYS state; the component stays built and subscribed, as SYS L493-495 states; `set_instrument_cache`'s store has no effect while disabled (INTERPRETATION), so the literal \"all public methods\" of IS-325 holds in effect. Categories: intended against actual; flow and state; consistency. Owner: A11 (A01 for the construction call). Cross-reference: P6 AP-01; L1-017 (A11-side comment differences)"
+},
+{
+"id": "SH-31",
+"line": 10226,
+"result_cell": "MATCH (plain: no intent sources conflict; the difference between the two components' readings is a FACT, stated in the code column). (corrected at check: AU6 check A, SH-31; AU6 check F.2; RESOLUTION 6 (AU6)) Draft wording: \u00abMATCH (with a recorded difference of reading: the EOD module reads IN_PROGRESS as \"recover\", the tracker as \"fired\"; both block new innings, the outcome IS-336 states).\u00bb Categories: flow and state; restart; consistency across components. Owner: A11 (A12 for the EOD module, A03 for the reader). Cross-reference: P6 AP-09; L1-019; SH-34"
+},
+{
+"id": "SH-32",
+"line": 10227,
+"result_cell": "MATCH: the bus and the publishers do what EV4 states. The consequences inside the tracker of an exception on the EOD route are recorded at SH-05. Categories: failure handling; consistency across components; threads. Owner: A11 (the handlers); A01 (the bus); A10, A12 (the publishers' catches). Cross-reference: P6 AP-13; SH-04, SH-05"
+},
+{
+"id": "SH-33",
+"line": 10228,
+"result_cell": "MATCH: construction failure does not break start-up or trading, as stated. Categories: failure handling; intended against actual; flow (start-up). Owner: A01 (main.py's try); A11 (the recorder). Cross-reference: P6 AP-29; SH-16"
+},
+{
+"id": "SH-34",
+"line": 10229,
+"result_cell": "MATCH at A11's side: the tracker's restore does what IS-336 states and a missing row leaves no tracker window that the EOD module's recovery does not cover (INTERPRETATION). A03 P-01's classification (ISSUE; KNOWN DEFECT (provisional)) stays A03's, unchanged. Categories: restart; flow and state; consistency across components. Owner: A11 (ShadowTracker); A03, A12, A01 (P-01's other owners). Cross-reference: L1-019; SH-31; SH-29 item (m)"
+},
+{
+"id": "SH-35",
+"line": 10230,
+"result_cell": "MATCH: the recorder is a separate raw-data layer configured by `slippage_bands`; `slippage_control.overrides` is OP's, as the doc states. Categories: configuration (Q8); consistency across components. Owner: A11 (the recorder's settings); A04, A10 (the other settings). Cross-reference: L1-056 (A04 CG-26); SH-39"
+},
+{
+"id": "SH-36",
+"line": 10231,
+"result_cell": "MATCH: the tracker answers what its docstring and the caller's docstring state. The lock wait while an UPDATE holds the lock is recorded at SH-04. Categories: decision influenced (G26); concurrency; failure handling (fail closed). Owner: A11 (`is_tracking`); A06 (the guard's place in the pipeline; A06 PQ-12's record unchanged). Cross-reference: L1-069 (A06 PQ-12); SH-04"
+},
+{
+"id": "SH-37",
+"line": 10232,
+"result_cell": "MATCH: identical enforcement on the three paths, as stated. Categories: decision influenced; consistency across paths. Owner: A11 (`is_tracking`); A07 (gate path) and A18 (retest path); A06 (the expiry rule; A06 PQ-13's record unchanged). Cross-reference: L1-070 (A06 PQ-13); SH-36"
+},
+{
+"id": "SH-38",
+"line": 10233,
+"result_cell": "MATCH: each key is defined, validated, read and used as its comments state (the \"at most 3\" conflict on the cap is SH-01). Categories: configuration (Q8); defaults; validation. Owner: A11 (the keys' use); A02 (definition and loader). Cross-reference: R-22 (A02 K-60); SH-01, SH-30"
+},
+{
+"id": "SH-39",
+"line": 10234,
+"result_cell": "MATCH: the key is read and used as grouping labels, re-bandable without code change, as SYS states (the band-source difference between the two readers is SH-23). Categories: configuration (Q8); defaults; consistency. Owner: A11 (SR's use); A10 (OP's use); A15 (display readers, pointer); A02 (definition). Cross-reference: R-25 (A02 K-69); SH-23, SH-35, SH-44"
+},
+{
+"id": "SH-40",
+"line": 10235,
+"result_cell": "MATCH: the table and its two write helpers are as SH9 and SH10 specify. The parts that differ are recorded separately: the close's missing predicate and races (SH-03), the \"OPEN\" value (SH-02), the cap comment (SH-01), the timestamp forms (SH-14), open rows at restart (SH-08). Categories: flow and state; persistence; consistency. Owner: A11 (the writes); A03 (DDL and helpers, A03 Q-44). Cross-reference: R-34 (A03 Q-44); SH-01 to SH-03, SH-08, SH-14"
+},
+{
+"id": "SH-41",
+"line": 10236,
+"result_cell": "MATCH: the recorder uses the raw-dict contract as the docstring states (keys, depth fields, `{}` in paper). The 429 category and the silent catch are SH-17 and SH-16. Categories: consistency across components (interface); invalid and missing values. Owner: A04 (the contract, A04 RD-34); A11 (the recorder's call). Cross-reference: R-38 (A04 RD-34; also AU2); SH-16, SH-17"
+},
+{
+"id": "SH-42",
+"line": 10237,
+"result_cell": "MATCH: the signs are as the schema, the doc, the docstrings and the tests state, on both the per-order and the per-trade rows. Categories: logic and calculation (signs); consistency across components (side vocabularies); invalid values. Owner: A11. Cross-reference: SH-18 (the `slippage_pct` NULL), SH-43"
+},
+{
+"id": "SH-43",
+"line": 10238,
+"result_cell": "orders/slippage_recorder.py L64-73: None when the distance is None or 0 (L70-71), a missing leg counts 0 (L72), `damage / planned_sl_distance * 100.0` (L73). L195-244: entry slip only when both prices are present (L203); `planned_dist = abs(e_sig - sl0)` (L204, signal price against `sl_initial`); the SL leg only on `exit_reason == \"SL_HIT\"`, the target leg only on `\"TGT_HIT\"` (L205-208); `planned_rr = abs(tgt0 - e_sig) / planned_dist` (L210-211); `actual_rr = move / risk` with `risk = abs(e_fill - sl0)` and the move signed by side (L212-217); `trade_result` from the sign of `net_pnl`, None when NULL (L218, constants L28); `_pct` = `round(rs / base * 100.0, 4)`, None when either is missing or the base is 0 (L220-221), bases the signal price, `sl_initial` and `tgt_initial` (L231, L234, L237); every figure rounded to 4 places. By hand: the four test lines give 20.0, 15.0, None and 10.0; the roll-up example gives entry 3.10, distance 9.63, SL slip 0.37, damage 3.47 / 9.63 x 100 = 36.03 and \"LOSS\""
+},
+{
+"id": "SH-44",
+"line": 10239,
+"result_cell": "MATCH: the labels follow the docstring and the tests; re-banding needs no code change, as SYS states. A re-banded list with gaps or overlaps would give None or the first label (INTERPRETATION, no committed case). Categories: logic and calculation (boundaries); configuration; invalid values. Owner: A11. Cross-reference: SH-39; SH-23 (OP's band source)"
+},
+{
+"id": "SH-45",
+"line": 10240,
+"result_cell": "MATCH: comparisons, order, boundary and P&L follow SH6, SH7 and the tests. The bid/ask stop reference (Audit #20) and the LTP close price are recorded at SH-09; no tick rounding at SH-13. Categories: logic and calculation (signs, boundaries); invalid values; consistency (spec, docstring, tests). Owner: A11. Cross-reference: SH-09, SH-13; L1-057"
+},
+{
+"id": "SH-46",
+"line": 10241,
+"result_cell": "MATCH for the parts named: inning 1's fields, persistence, alert and the four cascade conditions follow SH3, SH8's \"no new innings after EOD\" and BL-13; the cascade part is \"MATCH with a recorded conflict\": the earlier lock (IS-488) says at modules_38_39_40_final.txt L282-284 \"If inning 1 ended with TGT AND trade.close_reason != 'EOD' AND still within market hours: Start inning 2.\" (TGT only), and the kickoff told the builder \"No changes to that spec. Build exactly as locked.\" (kickoff_module_39.txt L7-11); the re-issued full spec names the earlier (\"Re-issued standalone because modules_38_39_40_final.txt wasn't archived on your side. This file contains everything needed to build Module 39.\", L5-7) and says \"If exit_reason in (\"SL\", \"TGT\") AND inning_number < max_innings AND market_windows.is_market_open(now)\" (L83-85); the naming source replaces the earlier one, and the code follows it (ST L401-406: `exit_reason in (\"SL\", \"TGT\")`); the earlier lock's own SH7 already cascades later innings on SL or TGT (L331-333), as the code does at ST L604-609. (corrected at check: AU6 check A.2, SH-46 (supersedes the A row); AU6 check D.2, D.4; RESOLUTION 6 (AU6)) Draft wording: \u00abMATCH for the parts named: inning 1's fields, persistence, alert and the four cascade conditions follow SH3, SH8's \"no new innings after EOD\" and BL-13.\u00bb Parts recorded elsewhere: the target recalculation and the no-strategy case (SH-11), the reasons outside the three mappings (SH-23), the timestamp forms and silent parse (SH-14, SH-16), `_eod_fired` never reset (SH-07), exceptions to the publisher (SH-32), the lock and thread (SH-04). Categories: intended against actual; flow and state; invalid and missing values; failure handling. Owner: A11. Cross-reference: P6 AP-04 (SH-03); SH-07, SH-11, SH-14, SH-23"
+},
+{
+"id": "SH-47",
+"line": 10242,
+"result_cell": "MATCH with a recorded conflict: SH4 is where the earlier lock (IS-488) differs from the re-issue on two points: (1) \"Register symbol with live_feed for tick callbacks (if not already tracked via other means)\" (earlier lock L299-300), which the code lacks: SH-06's ISSUE; the re-issue omits the step but still gives `live_feed` the role \"subscribe to tick updates\" (spec L54) and specifies the missing-tick WARNING (L166-168), so the omission does not replace the earlier statement; (2) \"Add (trade_id, inning_number) to _active_innings dict\" (earlier lock L301), where the re-issue says \"Register in _active_innings dict under RLock\" (L106) with no compound key, and the code keys by trade id with one active inning per trade (ST L150-152, L527). On the reading that the re-issue, which states that it \"contains everything needed to build Module 39\" (L5-7), replaces the earlier lock in full, point (2) gives the recorded conflict; second tenable reading: the re-issue's silence does not replace the earlier key, and the difference, which has no route of its own (each inning is popped, ST L580, before the next starts, L632-638; `is_tracking`, `on_tick` and the EOD close iterate the values, L216, L256-257, L442), is a FACT with no ISSUE; the result is MATCH under both readings; inning 1's cascade condition is SH-46's subject (ST L401-406). Steps 1 to 9 of SH4 are as specified, (corrected at check: AU6 check A.2, SH-47 (supersedes the A row); AU6 check D.2, D.4; AU6 check H.4 point 2; RESOLUTION 6 (AU6)) Draft wording: \u00abMATCH: steps 1 to 9 of SH4 are as specified,\u00bb with the stop and target derivation recorded at SH-11 (unwired strategy path) and SH-13 (no rounding), and the start-time registration race at SH-03. The comment's \"2\u20133\" against the configurable cap is SH-01. Categories: flow and state; intended against actual; persistence. Owner: A11. Cross-reference: SH-01, SH-03, SH-11, SH-13"
+},
+{
+"id": "SH-48",
+"line": 10243,
+"result_cell": "MATCH: the token is resolved through the cache, an unknown token is logged and skipped, and the matches are taken under the lock, as SH5 and the tests state. Parts recorded elsewhere: the bid/ask reference and LTP close (SH-09), the unguarded conversions in the dispatcher's loop (SH-10), the check-then-act gap between the copy and the close (SH-03). Categories: flow; invalid values (unknown token); concurrency; consistency (setter against constructor). Owner: A11 (A05 for the feed; A01 for the dispatcher and the setter call). Cross-reference: SH-03, SH-09, SH-10"
+},
+{
+"id": "SH-49",
+"line": 10244,
+"result_cell": "MATCH: the helpers return what their docstrings state, and FIX-A's purpose (no TypeError on subtraction) holds at both subtractions. A naive input is taken to be IST without a check (INTERPRETATION). Parts recorded elsewhere: the naive and offset forms written to the table and the silent fallback to the current time (SH-14), an `OverflowError` from L877 escaping (P6-S048 as corrected; SH-32). Categories: time; consistency; invalid values. Owner: A11 (core/time_authority.py is A01's). Cross-reference: SH-14, SH-32"
+},
+{
+"id": "SH-50",
+"line": 10245,
+"result_cell": "MATCH: one roll-up per `PositionClosed` from the trade row, asynchronously, as the doc states. Parts recorded elsewhere: duplicates for one trade (SH-24), the silent missing-trade route (SH-16), the publishes after a failed financials write (SH-23), lost jobs at shutdown (SH-27). Categories: flow; sources of truth; failure handling. Owner: A11 (A10, A12 and P5 for the publishers). Cross-reference: SH-16, SH-23, SH-24, SH-27"
+},
+{
+"id": "SH-51",
+"line": 10246,
+"result_cell": "MATCH: one construction, two asynchronous subscriptions, each on its own single worker, exceptions logged and not raised to the publisher, as the docstrings and EV state. Parts recorded elsewhere: the 429 category that the recorder's quote can exhaust for trading (SH-17), `submit` with no try (SH-26), no shutdown (SH-27), construction inside a try (SH-33). Categories: threads; failure handling; flow (start-up). Owner: A11 (A01 for the bus and main.py). Cross-reference: SH-17, SH-26, SH-27, SH-33"
+},
+{
+"id": "SH-52",
+"line": 10247,
+"result_cell": "MATCH: the enrichment keys on the broker id that is the `orders` key, the event's trade id wins, and an unresolved leg is written as \"UNKNOWN\", not \"ENTRY\", as the comments and tests state. Parts recorded elsewhere: the row's own `order_id` is the internal id and there is no UNIQUE key (SH-24), the leg values against the schema comment (SH-19), the silent enrichment catch (SH-16), the zero `slippage_pct` (SH-18), the substituted figures (SH-21). Categories: consistency across components (keys); invalid and missing values; sources of truth. Owner: A11 (A03 for the store; A04 for the event's fields). Cross-reference: SH-16, SH-18, SH-19, SH-21, SH-24"
+},
+{
+"id": "SH-53",
+"line": 10248,
+"result_cell": "MATCH: the tracker's shared dictionaries are guarded as SH14 states; the recorder needs no lock for its own state. Parts recorded elsewhere: the lock held across the database UPDATE and the handlers running on the publishers' threads (SH-04), the check-then-act gap and double close (SH-03), the store's own thread safety (A03, pointer). The spec's \"no races\" for concurrent close and tick is not met in full (SH-03). Categories: concurrency; threads; consistency. Owner: A11 (A01 for the bus; A03 for the store). Cross-reference: SH-03, SH-04"
+},
+{
+"id": "SH-54",
+"line": 10249,
+"result_cell": "MATCH: the records are raw facts read only by reports, dashboards, a freshness check and a backup drill; none feeds a trading decision (INTERPRETATION resting on the search). Readers' own correctness is A15's (pointer). Categories: decision influenced (G26); consistency across components. Owner: A11 (the writes); A15 (the readers). Cross-reference: SH-25, SH-28, SH-36, SH-37, SH-39; P6-S142 (SQ-1, carried unchanged)"
+},
+{
+"id": "SH-55",
+"line": 10250,
+"result_cell": "MATCH for the parts named: per-date idempotence, mark before close, close-all with \"EOD\", no cascade after EOD, as SH8, BL-13 and the tests state. Parts recorded elsewhere: the entry-price fallback with no WARNING and no tick subscription (SH-06), `_eod_fired` never reset across dates while `_eod_fired_date` is (SH-07), a failed close dropped by the clear with its row open (SH-05), the IN_PROGRESS row reading (SH-31). Categories: flow and state; idempotence; restart. Owner: A11 (A12 for the publisher). Cross-reference: SH-05, SH-06, SH-07, SH-31, SH-34"
+},
+{
+"id": "SH-56",
+"line": 10251,
+"result_cell": "MATCH for the parts named: the P&L, the update, the pop on success only, the alert flag and the cascade conditions follow SH7 and H-13; the extra `_eod_fired` test is BL-13's. Parts recorded elsewhere: no state predicate and a double close (SH-03), the lock held across the UPDATE (SH-04), the \"reconciler recovery\" that does not exist (SH-05), the aware exit-time form (SH-14), the alert's missing entry price (SH-15), exceptions from the cascade read and `is_market_open` (SH-10, SH-32). Categories: logic and calculation; flow and state; failure handling. Owner: A11. Cross-reference: SH-03, SH-04, SH-05, SH-14, SH-15, SH-45, SH-47"
+}
+]
+},
+"AU7": {
+"blocks3": [
+{
+"id": "LC-01",
+"line": 10863,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-02",
+"line": 10916,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-03",
+"line": 10965,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-04",
+"line": 11006,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-05",
+"line": 11047,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-06",
+"line": 11090,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-07",
+"line": 11126,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-08",
+"line": 11171,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-09",
+"line": 11211,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-10",
+"line": 11245,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-11",
+"line": 11278,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-12",
+"line": 11312,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-13",
+"line": 11351,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-14",
+"line": 11391,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-15",
+"line": 11432,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-16",
+"line": 11475,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+},
+{
+"id": "LC-25",
+"line": 11525,
+"first": "ISSUE",
+"missing": [],
+"kd_given": false
+}
+],
+"blocks4": [],
+"rows4": [
+{
+"id": "LC-17",
+"line": 11585,
+"result_cell": "MATCH: no A11 decision rests on the filter's membership, so the A04 record has no A11-side consequence; categories examined: consistency across components, intended against actual; owner A04 (the filter), A12 and A04 MON (the callers); cross-reference B-120, C-12, LC-14"
+},
+{
+"id": "LC-18",
+"line": 11586,
+"result_cell": "MATCH (construction as the A01 rows and the cited texts state; SEM unbuilt at `structure_exit_enabled: false`, ST built and dormant at `enabled: false`); the gap between `smart_tgt.enabled` and construction is SB-01 and FP-10 (not repeated); categories examined: intended against actual, flow and state; owner A01 (call sites), A11 (the objects); cross-reference B-126, B-127, LC-04"
+},
+{
+"id": "LC-19",
+"line": 11587,
+"result_cell": "MATCH on the A11 side (every A11 status write is within the trigger's UPDATE scope, and each abort is either excluded by a predicate or caught); the raw writes' missing predicate for non-terminal rows is LC-01's ISSUE (not repeated); categories examined: flow and state, failure handling, consistency across components; owner A03 (the trigger), A11 (its writes); cross-reference B-112, B-135, B-144, LC-01, D-U-11"
+},
+{
+"id": "LC-20",
+"line": 11588,
+"result_cell": "MATCH at the committed values (no floor or fallback changes an effective value); the unvalidated cases stay with the part records: SB-40 (STM's unvalidated limit), XF-15 (SEM's buffers accept negatives), FP-10 and SB-01 (the `enabled` fallback's key); categories examined: intended against actual, logic (casts and floors), consistency across components; owner A02 (definitions), A11 (its reads); cross-reference B-012, B-129, section 2.6.1"
+},
+{
+"id": "LC-21",
+"line": 11589,
+"result_cell": "MATCH on the reached A11 consumers (each applies the unit its key's comment states); SEM's percent keys carry no unit in their comments (SYS L635-636) and are unreached; the naming difference across keys stays A02's (K-21, T-07); categories examined: logic and calculation (units), intended against actual, consistency across components; owner A02, A11; cross-reference B-013, B-110, section 2.6.1"
+},
+{
+"id": "LC-22",
+"line": 11590,
+"result_cell": "MATCH (each call names a method the passed adapter defines; the absence of an interface is A04's CL-17, not changed); categories examined: consistency across components, intended against actual; owner A04 (the adapter contract), A11 (its call sites); cross-reference B-117, B-148, section 2.6.5"
+},
+{
+"id": "LC-23",
+"line": 11591,
+"result_cell": "MATCH (no A11 entry-side or exit decision reads the list, as IS-410 states; the four A05 records keep their classifications, FB-07 stays UNKNOWN); categories examined: intended against actual; owner A05; cross-reference B-063 to B-066"
+},
+{
+"id": "LC-24",
+"line": 11592,
+"result_cell": "MATCH (at most one terminal close, one release and one PositionClosed per trade from these paths, as the three texts state); the GTT predicate's live set omits EXITING (SS L2433 against OM L661 and SS L1818), so an EXITING trade is refused by the GTT close and CGM's duplicate branch cleans the row (CGM L552-556); no part record names this difference (GT-22 quotes the predicate only), and it is left as an open point for Claude (section 12, item 3), not classified here; the paths that are not idempotent are LC-02; categories examined: flow and state, consistency across components, failure handling; owner A11 (OP and CGM closes), A10 (OM's file), A12 (CHECK1, pointer), A03 (the predicates' store); cross-reference LC-02, D-U-04"
+}
+]
+}
+}

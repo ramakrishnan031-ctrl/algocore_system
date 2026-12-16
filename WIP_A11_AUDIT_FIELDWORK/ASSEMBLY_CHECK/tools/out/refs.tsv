@@ -1,0 +1,2546 @@
+AU1-OP-001	orders/order_placer.py	2850	2859	place_deferred_exits raises BrokerError → position is live with NO SL
+AU1-OP-001	orders/order_placer.py	2852	2853	place_deferred_exits raises BrokerError → position is live with NO SL
+AU1-OP-001	orders/order_placer.py	2852	2853	TGT succeeded after SL failure is not possible
+AU1-OP-001	orders/order_placer.py	2852	2853	If the protocol raises, either nothing or only SL is placed
+AU1-OP-001	orders/order_placer.py	2857	2859	TGT succeeded after SL failure is not possible
+AU1-OP-001	orders/order_placer.py	2857	2859	If the protocol raises, either nothing or only SL is placed
+AU1-OP-001	orders/order_placer.py	2857	2859	place_deferred_exits raises BrokerError → position is live with NO SL
+AU1-OP-002	orders/order_placer.py	2857	2859	we are inside an event handler; the reconciler is the backstop.
+AU1-OP-002	orders/order_placer.py	2856	2856	we are inside an event handler; the reconciler is the backstop.
+AU1-OP-003	orders/order_protocol_limit.py	416	426	sl_still_standing
+AU1-OP-003	orders/order_protocol_limit.py	416	426	limit_triple.sl_placed
+AU1-OP-003	orders/order_protocol_limit.py	476	488	limit_triple.sl_placed
+AU1-OP-003	orders/order_protocol_limit.py	476	488	sl_still_standing
+AU1-OP-004	orders/order_protocol_limit.py	475	475	
+AU1-OP-005	orders/order_placer.py	2970	2972	tgt_retry_flagged
+AU1-OP-005	orders/order_placer.py	2970	2972	tgt_retry.enabled
+AU1-OP-005	orders/order_placer.py	2970	2972	true
+AU1-OP-005	orders/order_placer.py	2970	2972	TGT retry queued
+AU1-OP-005	config/system_config.yaml	486	487	true
+AU1-OP-005	config/system_config.yaml	486	487	standalone TGT retry — re-place a TGT left unplaced by FIX-190 Bug C (SL still protects)
+AU1-OP-005	config/system_config.yaml	486	487	enabled=tgt_cfg.enabled
+AU1-OP-005	config/system_config.yaml	486	487	tgt_retry_flagged
+AU1-OP-005	config/system_config.yaml	486	487	tgt_retry.enabled
+AU1-OP-005	main.py	3143	3155	enabled=tgt_cfg.enabled
+AU1-OP-005	main.py	3143	3155	retry queued
+AU1-OP-005	main.py	3143	3155	false
+AU1-OP-005	main.py	3143	3155	true
+AU1-OP-005	main.py	3143	3155	standalone TGT retry — re-place a TGT left unplaced by FIX-190 Bug C (SL still protects)
+AU1-OP-005	main.py	3153	3153	retry queued
+AU1-OP-005	main.py	3153	3153	false
+AU1-OP-005	main.py	3153	3153	enabled=tgt_cfg.enabled
+AU1-OP-005	orders/tgt_retry_manager.py	81	81	retry queued
+AU1-OP-005	orders/tgt_retry_manager.py	81	81	false
+AU1-OP-005	orders/tgt_retry_manager.py	81	81	enabled=tgt_cfg.enabled
+AU1-OP-005	orders/tgt_retry_manager.py	103	103	retry queued
+AU1-OP-005	orders/tgt_retry_manager.py	103	103	false
+AU1-OP-005	orders/tgt_retry_manager.py	103	103	enabled=tgt_cfg.enabled
+AU1-OP-007	orders/price_math.py	208	213	else:
+AU1-OP-007	orders/price_math.py	214	214	else:
+AU1-OP-008	orders/order_placer.py	4278	4284	LAYER 4 (RAMCOIND fix, 25-Jun): >1 live SL = a same-path double place
+AU1-OP-008	orders/order_placer.py	4278	4284	this is the cheap placement-time guard
+AU1-OP-008	orders/order_placer.py	4278	4284	DUPLICATE_SL
+AU1-OP-008	orders/order_placer.py	4278	4284	DUPLICATE_TGT
+AU1-OP-008	orders/order_placer.py	4307	4310	LAYER 4 (RAMCOIND fix, 25-Jun): >1 live SL = a same-path double place
+AU1-OP-008	orders/order_placer.py	4307	4310	this is the cheap placement-time guard
+AU1-OP-008	orders/order_placer.py	4307	4310	DUPLICATE_SL
+AU1-OP-008	orders/order_placer.py	4307	4310	DUPLICATE_TGT
+AU1-OP-008	orders/order_placer.py	4250	4255	
+AU1-OP-010	orders/order_placer.py	2980	2982	
+AU1-OP-010	orders/order_placer.py	2983	2983	
+AU1-OP-011	orders/order_placer.py	4661	4661	_persist_entry_orders
+AU1-OP-013	orders/order_placer.py	176	199	EF-2 (locked 2026-04-19, Phase E.6)
+AU1-OP-013	orders/order_placer.py	3045	3046	Symmetric to the place() flow above
+AU1-OP-013	orders/order_placer.py	3045	3046	and OP-EF2b
+AU1-OP-013	orders/order_placer.py	3045	3046	protocol-only failure
+AU1-OP-013	orders/order_placer.py	195	199	Trigger today is near-impossible (new_order_id uses UUID4, collision probability ~0)
+AU1-OP-013	orders/order_placer.py	195	199	not established
+AU1-OP-013	orders/order_placer.py	141	143	HARD_KILL is now the terminal for the genuinely-unprotectable case (SL cannot be placed) and for DB/broker-drift
+AU1-OP-013	orders/order_placer.py	141	143	not established
+AU1-OP-014	orders/order_placer.py	2962	2962	triggered_by
+AU1-OP-014	orders/order_placer.py	2962	2962	_persist_sl_only_protected
+AU1-OP-014	orders/order_placer.py	2962	2962	_place_limit_triple_exits
+AU1-OP-016	core/events.py	300	345	_on_order_partially_terminated
+AU1-OP-016	core/events.py	300	345	_on_order_status_changed
+AU1-OP-016	core/events.py	338	345	_on_order_status_changed
+AU1-OP-018	orders/order_placer.py	1778	1780	Not our trade (could be from another component or already handled)
+AU1-OP-018	orders/order_placer.py	1778	1780	Not our trade or already handled
+AU1-OP-018	orders/order_placer.py	1779	1779	Not our trade or already handled
+AU1-OP-018	orders/order_placer.py	1779	1779	a capital-protection breach
+AU1-OP-018	orders/order_placer.py	1779	1779	Not our trade (could be from another component or already handled)
+AU1-OP-018	orders/order_placer.py	1814	1814	Not our trade or already handled
+AU1-OP-018	orders/order_placer.py	1814	1814	a capital-protection breach
+AU1-OP-018	orders/order_placer.py	1814	1814	Not our trade (could be from another component or already handled)
+AU1-OP-018	orders/order_placer.py	2852	2853	), while the trade and its ENTRY row are OP's and unhandled and OP's own texts call a live position without SL
+AU1-OP-018	orders/slippage_recorder.py	113	113	
+AU1-OP-020	orders/order_protocol_co.py	30	35	
+AU1-OP-020	orders/order_placer.py	77	87	CoPlusTgt soft failures (CO live, TGT dead) do NOT fire hard_kill
+AU1-OP-020	orders/order_placer.py	77	87	— an entry-time rule (no kill), which OP-LM3's CO line calls
+AU1-OP-020	orders/order_placer.py	79	80	CoPlusTgt soft-failure path (success=False with CO live) now passes the live broker_order_ids to _handle_placement_failure so the CO is cancelled
+AU1-OP-020	orders/order_placer.py	79	80	; (2) OP-BL8e/OP-BL8f, OP L77-87 (AU1C-IS-002; AU1-IS-043 was cited only for FP-05):
+AU1-OP-020	orders/order_placer.py	82	86	CoPlusTgt soft-failure path (success=False with CO live) now passes the live broker_order_ids to _handle_placement_failure so the CO is cancelled
+AU1-OP-020	orders/order_placer.py	140	143	HARD_KILL is now the terminal for the genuinely-unprotectable case (SL cannot be placed) and for DB/broker-drift — not the immediate response to any rejection
+AU1-OP-020	orders/order_placer.py	152	157	RETAINED
+AU1-OP-020	orders/order_placer.py	152	157	as an ANOMALY CIRCUIT-BREAKER
+AU1-OP-020	orders/order_placer.py	152	157	an exit-placement rejection
+AU1-OP-020	orders/entry_engine.py	57	57	EntryResult(success=True,
+AU1-OP-020	orders/entry_engine.py	57	57	, tgt_broker_order_id="")
+AU1-OP-020	orders/entry_engine.py	57	57	success
+AU1-OP-020	orders/order_protocol_limit.py	88	109	EntryResult(success=True,
+AU1-OP-020	orders/order_protocol_limit.py	88	109	, tgt_broker_order_id="")
+AU1-OP-020	orders/order_protocol_limit.py	88	109	success
+AU1-OP-020	orders/order_protocol_co.py	155	165	EntryResult(success=True,
+AU1-OP-020	orders/order_protocol_co.py	155	165	, tgt_broker_order_id="")
+AU1-OP-021	orders/order_placer.py	2094	2096	Exceptions in commit_to_used / record_entry_fill are logged but not re-raised: the trade is open at the broker; the reconciler is the backstop for capital/DB drift
+AU1-OP-021	orders/order_placer.py	1863	1863	commit_to_used has already fired hard_kill (BL-4)
+AU1-OP-021	orders/order_placer.py	1863	1863	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	123	124	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	123	124	; OP L1863:
+AU1-OP-021	orders/order_placer.py	2129	2135	commit_to_used has already fired kill_switch.hard_kill before re-raising, so the system is halting new orders and cancelling in-flight ones.
+AU1-OP-021	orders/order_placer.py	2129	2135	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	capital/kill_switch.py	512	516	intent=
+AU1-OP-021	capital/kill_switch.py	512	516	-> True only for HARD_KILL (soft_kill allows exits)
+AU1-OP-021	capital/kill_switch.py	512	516	hard_kill
+AU1-OP-021	capital/kill_switch.py	512	516	is_active
+AU1-OP-021	capital/kill_switch.py	694	698	Activate HARD_KILL: block ALL orders
+AU1-OP-021	capital/kill_switch.py	694	698	is_active() blocks new orders the instant the caller regains control
+AU1-OP-021	capital/kill_switch.py	694	698	HARD_KILL (block ALL orders
+AU1-OP-021	capital/kill_switch.py	694	698	-> True only for HARD_KILL (soft_kill allows exits)
+AU1-OP-021	capital/kill_switch.py	694	698	hard_kill
+AU1-OP-021	capital/kill_switch.py	6	6	HARD_KILL (block ALL orders
+AU1-OP-021	capital/kill_switch.py	6	6	Whether the hard kill blocks the protective placement that follows is A13's and A11's (the comment's
+AU1-OP-021	capital/kill_switch.py	6	6	Activate HARD_KILL: block ALL orders
+AU1-OP-021	capital/kill_switch.py	6	6	is_active() blocks new orders the instant the caller regains control
+AU1-OP-021	A10_AUDIT_2026-12-09.md	1824	1824	Whether the hard kill blocks the protective placement that follows is A13's and A11's (the comment's
+AU1-OP-021	A10_AUDIT_2026-12-09.md	1843	1843	Whether the hard kill blocks the protective placement that follows is A13's and A11's (the comment's
+AU1-OP-021	capital/kill_switch.py	700	704	hard_kill returns immediately; the fill/commit path is not blocked
+AU1-OP-021	capital/kill_switch.py	1223	1226	hard_kill returns immediately; the fill/commit path is not blocked
+AU1-OP-021	docs/audit/mc8_async_hardkill_16jul2026.md	26	37	hard_kill returns immediately; the fill/commit path is not blocked
+AU1-OP-021	orders/order_placer.py	2116	2171	
+AU1-OP-021	orders/order_placer.py	2117	2135	
+AU1-OP-021	orders/order_placer.py	1847	1896	
+AU1-OP-021	orders/order_placer.py	1849	1849	
+AU1-OP-021	orders/order_placer.py	1863	1863	
+AU1-OP-021	orders/order_placer.py	2038	2086	
+AU1-OP-021	orders/order_placer.py	2040	2040	
+AU1-OP-021	orders/order_placer.py	2825	3328	place_order
+AU1-OP-021	orders/order_placer.py	2853	2853	place_order
+AU1-OP-021	orders/order_placer.py	2853	2853	is_active("entry")
+AU1-OP-021	orders/order_placer.py	3150	3150	place_order
+AU1-OP-021	orders/order_placer.py	3150	3150	is_active("entry")
+AU1-OP-021	orders/tgt_retry_manager.py	272	276	is_active("entry")
+AU1-OP-021	orders/tgt_retry_manager.py	272	276	Last-Mile Gaps (locked 2026-04-16)
+AU1-OP-021	orders/tgt_retry_manager.py	272	276	place_order
+AU1-OP-021	orders/order_placer.py	1050	1050	Last-Mile Gaps (locked 2026-04-16)
+AU1-OP-021	orders/order_placer.py	1050	1050	commit_to_used
+AU1-OP-021	orders/order_placer.py	1050	1050	place_order
+AU1-OP-021	orders/order_placer.py	1050	1050	is_active("entry")
+AU1-OP-021	orders/order_placer.py	1335	1335	Last-Mile Gaps (locked 2026-04-16)
+AU1-OP-021	orders/order_placer.py	1335	1335	commit_to_used
+AU1-OP-021	orders/order_placer.py	1335	1335	place_order
+AU1-OP-021	orders/order_placer.py	1335	1335	is_active("entry")
+AU1-OP-021	orders/order_placer.py	37	39	commit_to_used
+AU1-OP-021	orders/order_placer.py	37	39	is_active("exit")
+AU1-OP-021	orders/order_placer.py	37	39	is_active("entry")
+AU1-OP-021	orders/order_placer.py	37	39	Last-Mile Gaps (locked 2026-04-16)
+AU1-OP-021	capital/kill_switch.py	1193	1201	commit_to_used
+AU1-OP-021	capital/kill_switch.py	1193	1201	is_active("exit")
+AU1-OP-021	capital/kill_switch.py	1855	1858	
+AU1-OP-021	capital/kill_switch.py	509	522	
+AU1-OP-021	capital/kill_switch.py	694	698	
+AU1-OP-021	orders/order_placer.py	2129	2135	
+AU1-OP-021	orders/tgt_retry_manager.py	272	276	
+AU1-OP-021	orders/order_placer.py	2094	2096	
+AU1-OP-021	?NS2	121	124	
+AU1-OP-021	?NS2	1	97	
+AU1-OP-021	?AUDIT	1824	1824	
+AU1-OP-021	?AUDIT	1843	1843	
+AU1-OP-021	orders/order_placer.py	2094	2096	Exceptions in commit_to_used / record_entry_fill are logged but not re-raised: the trade is open at the broker; the reconciler is the backstop
+AU1-OP-021	orders/order_placer.py	2094	2096	commit_to_used
+AU1-OP-021	orders/order_placer.py	2129	2135	DB recording of the fill still proceeds so the trade row matches broker truth
+AU1-OP-021	orders/order_placer.py	2129	2135	Exceptions in commit_to_used / record_entry_fill are logged but not re-raised: the trade is open at the broker; the reconciler is the backstop
+AU1-OP-021	orders/order_placer.py	1863	1863	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	1863	1863	; OP L2129-2135:
+AU1-OP-021	orders/order_placer.py	123	124	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	123	124	; OP L2129-2135:
+AU1-OP-021	orders/order_placer.py	2116	2171	; OP L1863); AU1-IS-026 (OP-NS2, OP L123-124:
+AU1-OP-021	orders/order_placer.py	1847	1896	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	1849	1849	commit-first so capital accounting matches broker truth even if exits placement raises
+AU1-OP-021	orders/order_placer.py	2038	2086	
+AU1-OP-021	orders/order_placer.py	2040	2040	
+AU1-OP-021	orders/order_placer.py	2825	3126	
+AU1-OP-021	orders/order_placer.py	3128	3328	
+AU1-OP-021	orders/order_placer.py	1	97	
+AU1-OP-022	broker/zerodha_adapter.py	638	661	_translate_kite_exception
+AU1-OP-022	broker/zerodha_adapter.py	638	661	kex.NetworkException
+AU1-OP-022	broker/zerodha_adapter.py	638	661	TimeoutError
+AU1-OP-022	broker/zerodha_adapter.py	638	661	place_order
+AU1-OP-022	broker/zerodha_adapter.py	655	660	_translate_kite_exception
+AU1-OP-022	broker/zerodha_adapter.py	655	660	kex.NetworkException
+AU1-OP-022	broker/zerodha_adapter.py	655	660	TimeoutError
+AU1-OP-022	broker/zerodha_adapter.py	655	660	socket.timeout
+AU1-OP-022	broker/zerodha_adapter.py	655	660	place_order
+AU1-OP-022	broker/zerodha_adapter.py	661	661	_translate_kite_exception
+AU1-OP-022	broker/zerodha_adapter.py	661	661	kex.NetworkException
+AU1-OP-022	broker/zerodha_adapter.py	661	661	TimeoutError
+AU1-OP-022	broker/zerodha_adapter.py	661	661	socket.timeout
+AU1-OP-022	broker/zerodha_adapter.py	307	311	TimeoutError
+AU1-OP-022	broker/zerodha_adapter.py	307	311	socket.timeout
+AU1-OP-022	broker/zerodha_adapter.py	307	311	except BrokerError
+AU1-OP-022	broker/zerodha_adapter.py	307	311	_translate_kite_exception
+AU1-OP-022	broker/zerodha_adapter.py	307	311	kex.NetworkException
+AU1-OP-022	broker/zerodha_adapter.py	325	327	except BrokerError
+AU1-OP-022	broker/zerodha_adapter.py	325	327	limit_triple.tgt_failed_sl_standing
+AU1-OP-022	broker/zerodha_adapter.py	325	327	TimeoutError
+AU1-OP-022	broker/zerodha_adapter.py	325	327	socket.timeout
+AU1-OP-022	core/exceptions.py	215	215	except BrokerError
+AU1-OP-022	core/exceptions.py	215	215	limit_triple.tgt_failed_sl_standing
+AU1-OP-022	core/exceptions.py	215	215	TimeoutError
+AU1-OP-022	core/exceptions.py	215	215	socket.timeout
+AU1-OP-022	orders/order_protocol_limit.py	465	474	except BrokerError
+AU1-OP-022	orders/order_protocol_limit.py	465	474	limit_triple.tgt_failed_sl_standing
+AU1-OP-022	orders/order_protocol_limit.py	465	474	TGT rejected; SL is live so the position remains protected; NOT escalating (FIX-190 Bug C)
+AU1-OP-022	orders/order_protocol_limit.py	465	474	(L307-311) and
+AU1-OP-022	orders/order_protocol_limit.py	465	474	socket.timeout
+AU1-OP-022	orders/order_protocol_limit.py	475	490	limit_triple.tgt_failed_sl_standing
+AU1-OP-022	orders/order_protocol_limit.py	475	490	TGT rejected; SL is live so the position remains protected; NOT escalating (FIX-190 Bug C)
+AU1-OP-022	orders/order_protocol_limit.py	475	490	_partial_sl_only()
+AU1-OP-022	orders/order_protocol_limit.py	475	490	socket.timeout
+AU1-OP-022	orders/order_protocol_limit.py	475	490	except BrokerError
+AU1-OP-022	orders/order_placer.py	2961	2975	_persist_sl_only_protected
+AU1-OP-022	orders/order_placer.py	2961	2975	TGT unplaced (SL standing; TGT retry queued)
+AU1-OP-022	orders/order_placer.py	2961	2975	, detail
+AU1-OP-022	orders/order_placer.py	2961	2975	_partial_sl_only()
+AU1-OP-022	orders/order_placer.py	2619	2620	TGT unplaced (SL standing; TGT retry queued)
+AU1-OP-022	orders/order_placer.py	2619	2620	except BrokerError
+AU1-OP-022	orders/order_placer.py	2619	2620	_partial_sl_only()
+AU1-OP-022	orders/order_placer.py	2619	2620	_persist_sl_only_protected
+AU1-OP-022	orders/order_placer.py	2970	2972	except BrokerError
+AU1-OP-022	orders/order_placer.py	2970	2972	except Exception
+AU1-OP-022	orders/order_placer.py	2970	2972	_persist_sl_only_protected
+AU1-OP-022	orders/order_placer.py	2970	2972	TGT unplaced (SL standing; TGT retry queued)
+AU1-OP-022	orders/order_protocol_limit.py	382	391	except BrokerError
+AU1-OP-022	orders/order_protocol_limit.py	382	391	except Exception
+AU1-OP-022	orders/order_protocol_limit.py	382	391	_is_ltp_validation_error
+AU1-OP-022	orders/order_protocol_limit.py	382	391	TGT unplaced (SL standing; TGT retry queued)
+AU1-OP-022	orders/order_protocol_limit.py	392	408	except Exception
+AU1-OP-022	orders/order_protocol_limit.py	392	408	_is_ltp_validation_error
+AU1-OP-022	orders/order_protocol_limit.py	392	408	position has no protection
+AU1-OP-022	orders/order_protocol_limit.py	392	408	except BrokerError
+AU1-OP-022	orders/order_placer.py	2909	2909	_is_ltp_validation_error
+AU1-OP-022	orders/order_placer.py	2909	2909	position has no protection
+AU1-OP-022	orders/order_placer.py	2909	2909	_emergency_market_exit
+AU1-OP-022	orders/order_placer.py	2909	2909	except BrokerError
+AU1-OP-022	orders/order_placer.py	2909	2909	except Exception
+AU1-OP-022	orders/order_placer.py	3344	3359	position has no protection
+AU1-OP-022	orders/order_placer.py	3344	3359	_emergency_market_exit
+AU1-OP-022	orders/order_placer.py	3344	3359	_cancel_trade_resting_exits
+AU1-OP-022	orders/order_placer.py	3344	3359	except Exception
+AU1-OP-022	orders/order_placer.py	3344	3359	_is_ltp_validation_error
+AU1-OP-022	orders/order_placer.py	2922	2938	_emergency_market_exit
+AU1-OP-022	orders/order_placer.py	2922	2938	_cancel_trade_resting_exits
+AU1-OP-022	orders/order_placer.py	2922	2938	(OP L2909) →
+AU1-OP-022	orders/order_placer.py	2922	2938	position has no protection
+AU1-OP-022	orders/order_placer.py	2940	2943	_cancel_trade_resting_exits
+AU1-OP-022	orders/order_placer.py	2940	2943	false (OP L3344-3359: no code 16418, no trigger-price text) → CRITICAL "position has no protection" (OP L2922-2938) →
+AU1-OP-022	orders/order_placer.py	3831	3858	_emergency_market_exit
+AU1-OP-022	orders/order_placer.py	3831	3858	_cancel_trade_resting_exits
+AU1-OP-022	orders/order_placer.py	2944	2944	except
+AU1-OP-022	orders/order_placer.py	2944	2944	_emergency_market_exit
+AU1-OP-022	orders/order_placer.py	2944	2944	_cancel_trade_resting_exits
+AU1-OP-022	kill_switch.py	1598	1669	except
+AU1-OP-022	kill_switch.py	1855	1858	except
+AU1-OP-022	orders/order_protocol_co.py	199	220	except
+AU1-OP-022	orders/order_placer.py	3202	3220	except
+AU1-OP-022	orders/order_placer.py	1433	1465	unknown
+AU1-OP-022	orders/order_placer.py	1434	1437	unknown
+AU1-OP-022	core/exceptions.py	216	218	Broker API call did not respond within the configured timeout window. Caller should apply the G7 backoff sequence (1s / 5s / 30s / soft_kill)
+AU1-OP-022	orders/order_reconciler.py	2745	2755	STATE_UNKNOWN -- the submission may or may not have reached the broker. Retrying BLIND risks a double sell
+AU1-OP-022	orders/order_reconciler.py	2745	2755	A timeout on a PLACEMENT is ambiguous: the order may have landed
+AU1-OP-022	orders/order_reconciler.py	2768	2770	STATE_UNKNOWN -- the submission may or may not have reached the broker. Retrying BLIND risks a double sell
+AU1-OP-022	orders/order_reconciler.py	2768	2770	A timeout on a PLACEMENT is ambiguous: the order may have landed
+AU1-OP-022	classification.py	103	112	T2, 03-Sep-2026
+AU1-OP-022	classification.py	103	112	A timeout on a PLACEMENT may mean the order landed. Retrying blind is the double-sell path
+AU1-OP-022	classification.py	103	112	A timeout on a PLACEMENT is ambiguous: the order may have landed
+AU1-OP-022	orders/order_protocol_limit.py	80	83	the SL is placed but the TGT is rejected
+AU1-OP-022	orders/order_protocol_limit.py	80	83	T2, 03-Sep-2026
+AU1-OP-022	orders/order_protocol_limit.py	80	83	A timeout on a PLACEMENT may mean the order landed. Retrying blind is the double-sell path
+AU1-OP-022	orders/order_placer.py	3877	3878	we leave no orphan exit orders
+AU1-OP-022	orders/order_placer.py	3877	3878	); AU1-IS-003 (LIM L80-83: the SL-only result is for
+AU1-OP-022	capital/kill_switch.py	1599	1601	we leave no orphan exit orders
+AU1-OP-022	capital/kill_switch.py	1599	1601	checks this to detect an already-live TGT
+AU1-OP-022	capital/kill_switch.py	1599	1601	); AU1-IS-003 (LIM L80-83: the SL-only result is for
+AU1-OP-022	capital/kill_switch.py	1855	1855	we leave no orphan exit orders
+AU1-OP-022	capital/kill_switch.py	1855	1855	checks this to detect an already-live TGT
+AU1-OP-022	capital/kill_switch.py	1855	1855	); AU1-IS-003 (LIM L80-83: the SL-only result is for
+AU1-OP-022	orders/order_placer.py	432	434	checks this to detect an already-live TGT
+AU1-OP-022	orders/order_placer.py	432	434	we leave no orphan exit orders
+AU1-OP-022	orders/order_placer.py	126	128	SLUnplaceableError
+AU1-OP-022	orders/order_placer.py	126	128	or any other BrokerError → step 5 directly
+AU1-OP-022	orders/order_placer.py	126	128	TGT rejected/ unplaceable
+AU1-OP-022	orders/order_placer.py	126	128	checks this to detect an already-live TGT
+AU1-OP-022	orders/order_placer.py	129	129	TGT rejected/ unplaceable
+AU1-OP-022	orders/order_placer.py	129	129	, i.e. from orders rows). Contrary or neutral: forensics document L126-128 (
+AU1-OP-022	broker/zerodha_adapter.py	290	330	place_order
+AU1-OP-022	broker/zerodha_adapter.py	290	330	) and L129 (
+AU1-OP-022	broker/zerodha_adapter.py	638	661	place_order
+AU1-OP-022	broker/zerodha_adapter.py	638	661	) and L129 (
+AU1-OP-022	broker/zerodha_adapter.py	60	60	place_order
+AU1-OP-022	orders/order_protocol_limit.py	382	408	place_order
+AU1-OP-022	orders/order_protocol_limit.py	465	490	place_order
+AU1-OP-022	orders/order_placer.py	2909	2945	place_order
+AU1-OP-022	orders/order_placer.py	2961	2975	place_order
+AU1-OP-022	orders/order_placer.py	3202	3220	place_order
+AU1-OP-022	orders/order_placer.py	3831	3858	place_order
+AU1-OP-022	broker/rate_limiter.py	60	60	
+AU1-OP-022	broker/rate_limiter.py	307	311	
+AU1-OP-022	broker/rate_limiter.py	325	327	
+AU1-OP-022	broker/rate_limiter.py	60	60	
+AU1-OP-024	orders/order_protocol_limit.py	80	86	
+AU1-OP-024	orders/order_protocol_limit.py	32	35	If TGT fails after SL: SL still stands; raise
+AU1-OP-024	orders/order_protocol_limit.py	294	298	If TGT fails after SL: SL still stands; raise
+AU1-OP-024	orders/order_placer.py	2849	2857	If TGT fails after SL: SL still stands; raise
+AU1-OP-024	orders/order_placer.py	2852	2853	If TGT fails after SL: SL still stands; raise
+AU1-OP-024	orders/order_placer.py	2857	2859	); AU1-IS-002 (LIM L294-298). Not replaced: AU1-IS-005 (OP L2849-2857:
+AU1-OP-025	orders/order_protocol_limit.py	80	86	TGT rejected
+AU1-OP-026	orders/order_placer.py	1775	1780	_handle_entry_fill
+AU1-OP-026	orders/order_placer.py	2098	2100	pops from _fill_map atomically, so OrderPartiallyTerminated and OrderFilled cannot double-process
+AU1-OP-026	orders/order_placer.py	2098	2100	_handle_entry_fill
+AU1-OP-026	orders/order_placer.py	1806	1807	pops from _fill_map atomically, so OrderPartiallyTerminated and OrderFilled cannot double-process
+AU1-OP-027	broker/zerodha_adapter.py	307	311	
+AU1-OP-027	broker/zerodha_adapter.py	325	327	
+AU1-OP-027	core/exceptions.py	215	215	
+AU1-OP-027	orders/order_placer.py	3831	3858	
+AU1-OP-028	orders/order_placer.py	2860	2861	
+AU1-OP-029	orders/order_protocol_limit.py	80	86	the protocol no longer raises
+AU1-OP-029	orders/order_protocol_limit.py	80	86	raising used to
+AU1-OP-029	orders/order_protocol_limit.py	80	86	place_exits
+AU1-OP-029	docs/locked_decisions.yaml	669	675	[SUPERSEDED 2026-07-22, doc-only]
+AU1-OP-029	docs/locked_decisions.yaml	669	675	[REFINED 2026-07-22, doc-only]
+AU1-OP-029	orders/order_placer.py	48	52	[REFINED 2026-07-22, doc-only]
+AU1-OP-029	orders/order_placer.py	48	52	[SUPERSEDED 2026-07-22, doc-only]
+AU1-OP-030	orders/order_placer.py	2852	2853	
+AU1-OP-031	orders/order_placer.py	2852	2859	position has no protection
+AU1-OP-032	orders/order_placer.py	1775	1776	
+AU1-OP-032	orders/order_placer.py	1778	1780	
+AU1-OP-032	orders/order_placer.py	1813	1815	
+AU1-OP-032	orders/order_placer.py	1945	1946	
+AU1-OP-033	orders/order_placer.py	1775	1780	_handle_entry_fill
+AU1-OP-033	orders/order_placer.py	2098	2100	_handle_entry_fill
+AU1-OP-033	orders/order_placer.py	1810	1815	_handle_entry_fill
+AU1-OP-033	orders/order_placer.py	1942	1946	_handle_entry_fill
+AU1-OP-034	orders/order_placer.py	2129	2135	
+AU1-OP-034	capital/kill_switch.py	6	6	
+AU1-OP-034	capital/kill_switch.py	512	516	
+AU1-OP-034	capital/kill_switch.py	694	698	
+AU1-OP-035	orders/order_placer.py	1778	1780	
+AU1-OP-035	orders/order_placer.py	1813	1815	
+AU1-OP-035	orders/order_placer.py	1945	1946	
+AU1-OP-035	orders/order_placer.py	1775	1780	
+AU1-OP-038	orders/order_protocol_limit.py	392	392	except BrokerError
+AU1-OP-039	orders/order_protocol_limit.py	475	475	except BrokerError
+AU1-OP-044	orders/order_placer.py	2129	2135	
+AU1-OP-044	?AUDIT	1824	1824	
+AU1-OP-044	?AUDIT	1843	1843	
+AU1-OP-045	broker/zerodha_adapter.py	307	311	
+AU1-OP-045	broker/zerodha_adapter.py	325	327	
+AU1-OP-045	broker/zerodha_adapter.py	655	661	
+AU1-OP-045	broker/rate_limiter.py	60	60	
+AU1-OP-046	orders/tgt_retry_manager.py	272	276	
+AU1-OP-047	orders/order_reconciler.py	2745	2755	
+AU1-OP-047	orders/order_reconciler.py	2768	2770	
+AU1-OP-048	config/system_config.yaml	486	487	TGT retry queued
+AU1-OP-048	config/system_config.yaml	486	487	tgt_retry.enabled
+AU1-OP-048	main.py	3153	3153	TGT retry queued
+AU1-OP-048	main.py	3153	3153	tgt_retry.enabled
+AU1-OP-049	orders/order_placer.py	432	434	
+AU1-OP-049	orders/order_placer.py	3831	3858	is_active("exit")
+AU1-OP-049	orders/order_placer.py	3831	3858	enabled
+AU1-OP-049	orders/tgt_retry_manager.py	272	276	enabled
+AU1-OP-049	orders/tgt_retry_manager.py	272	276	is_active("exit")
+AU1-OP-049	main.py	3153	3153	is_active("exit")
+AU1-OP-049	main.py	3153	3153	enabled
+AU1-OP-052	capital/kill_switch.py	1193	1201	
+AU1-OP-052	capital/kill_switch.py	1855	1858	
+AU1-OP-062	orders/order_placer.py	51	51	
+AU2-OP-001	orders/tgt_retry_manager.py	136	137	else: self._record_cycle_success()
+AU2-OP-001	orders/tgt_retry_manager.py	134	135	else: self._record_cycle_success()
+AU2-OP-001	orders/tgt_retry_manager.py	142	162	else: self._record_cycle_success()
+AU2-OP-001	main.py	3148	3148	else: self._record_cycle_success()
+AU2-OP-001	main.py	3147	3147	else: self._record_cycle_success()
+AU2-OP-002	capital/kill_switch.py	565	565	Activate SOFT_KILL: block new entry orders; allow exits and monitoring.
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	never place TGTs while a kill/flatten is in progress
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	Skips while the kill switch is active
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	does not start
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	never place TGTs while a kill/flatten is in progress
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	Skips while the kill switch is active
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	is_active()
+AU2-OP-003	orders/tgt_retry_manager.py	272	272	does not start
+AU2-OP-003	orders/tgt_retry_manager.py	29	29	Skips while the kill switch is active
+AU2-OP-003	orders/tgt_retry_manager.py	29	29	is_active()
+AU2-OP-003	orders/tgt_retry_manager.py	29	29	skip while the kill switch is active or outside market hours
+AU2-OP-003	orders/tgt_retry_manager.py	29	29	never place TGTs while a kill/flatten is in progress
+AU2-OP-003	orders/tgt_retry_manager.py	1872	1873	skip while the kill switch is active or outside market hours
+AU2-OP-003	orders/tgt_retry_manager.py	1872	1873	is_active("exit")
+AU2-OP-003	orders/tgt_retry_manager.py	1872	1873	can be read as covering SOFT_KILL (a kill), and TRM L29
+AU2-OP-003	orders/tgt_retry_manager.py	1872	1873	is_active()
+AU2-OP-003	orders/order_reconciler.py	2030	2030	skip while the kill switch is active or outside market hours
+AU2-OP-003	orders/order_reconciler.py	2030	2030	is_active("exit")
+AU2-OP-003	orders/order_reconciler.py	4220	4220	skip while the kill switch is active or outside market hours
+AU2-OP-003	orders/order_reconciler.py	4220	4220	is_active("exit")
+AU2-OP-004	capital/kill_switch.py	514	515	active
+AU2-OP-004	capital/kill_switch.py	565	565	active
+AU2-OP-004	orders/tgt_retry_manager.py	29	29	active
+AU2-OP-004	orders/tgt_retry_manager.py	272	272	active
+AU2-OP-004	orders/tgt_retry_manager.py	1872	1873	active
+AU2-OP-004	orders/tgt_retry_manager.py	272	272	active
+AU2-OP-005	orders/tgt_retry_manager.py	29	29	
+AU2-OP-005	orders/tgt_retry_manager.py	272	272	
+AU2-OP-006	orders/tgt_retry_manager.py	136	137	else:
+AU2-OP-006	orders/tgt_retry_manager.py	132	135	else:
+AU2-OP-008	orders/order_placer.py	2723	2724	entry - abs(entry - sl) * rr
+AU2-OP-008	orders/price_math.py	113	116	entry - abs(entry - sl) * rr
+AU2-OP-009	orders/price_math.py	100	116	
+AU2-OP-009	orders/price_math.py	113	115	
+AU2-OP-010	orders/order_protocol_limit.py	317	318	gate fails open
+AU2-OP-010	orders/order_protocol_limit.py	317	318	_circuit_limits
+AU2-OP-010	orders/order_protocol_limit.py	253	254	gate fails open
+AU2-OP-010	orders/order_protocol_limit.py	253	254	_circuit_limits
+AU2-OP-011	core/exceptions.py	158	158	
+AU2-OP-011	core/exceptions.py	166	166	
+AU2-OP-011	core/exceptions.py	228	228	
+AU2-OP-011	core/exceptions.py	243	243	
+AU2-OP-011	core/exceptions.py	261	261	
+AU2-OP-012	orders/tgt_retry_manager.py	310	311	NEVER raises
+AU2-OP-012	orders/tgt_retry_manager.py	310	311	the broker rejected the TGT or returned no id
+AU2-OP-012	orders/tgt_retry_manager.py	310	311	retry_tgt_for_trade
+AU2-OP-012	orders/tgt_retry_manager.py	310	311	counted at dispatch, success or raise
+AU2-OP-012	orders/tgt_retry_manager.py	314	320	NEVER raises
+AU2-OP-012	orders/tgt_retry_manager.py	314	320	the broker rejected the TGT or returned no id
+AU2-OP-012	orders/tgt_retry_manager.py	314	320	retry_tgt_for_trade
+AU2-OP-012	orders/tgt_retry_manager.py	314	320	counted at dispatch, success or raise
+AU2-OP-012	orders/order_protocol_limit.py	116	118	contested
+AU2-OP-012	orders/order_protocol_limit.py	116	118	NEVER raises
+AU2-OP-012	orders/order_protocol_limit.py	116	118	the broker rejected the TGT or returned no id
+AU2-OP-013	orders/tgt_retry_manager.py	314	320	
+AU2-OP-016	orders/order_placer.py	572	572	default_order_protocol: str = "LIMIT_TRIPLE"
+AU2-OP-016	orders/order_placer.py	572	572	default_order_protocol
+AU2-OP-016	orders/order_placer.py	617	617	default_order_protocol
+AU2-OP-016	orders/order_placer.py	617	617	default_order_protocol: str = "LIMIT_TRIPLE"
+AU2-OP-016	orders/order_placer.py	961	961	default_order_protocol
+AU2-OP-016	orders/order_placer.py	961	961	default_order_protocol: str = "LIMIT_TRIPLE"
+AU2-OP-016	orders/order_placer.py	572	572	default_order_protocol: str = "LIMIT_TRIPLE"
+AU2-OP-016	orders/order_placer.py	572	572	default_order_protocol
+AU2-OP-016	orders/order_placer.py	555	555	default_order_protocol: str = "LIMIT_TRIPLE"
+AU2-OP-016	orders/order_placer.py	555	555	default_order_protocol
+AU2-OP-017	core/instrument_cache.py	223	236	_add_to_exit_retry
+AU2-OP-017	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-017	orders/order_placer.py	3590	3595	kite_status_code
+AU2-OP-017	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-017	?AUDIT	2115	2127	kite_status_code
+AU2-OP-017	?AFR	768	768	kite_status_code
+AU2-OP-017	orders/order_placer.py	3344	3348	kite_status_code
+AU2-OP-017	orders/order_placer.py	3350	3357	NOT STATED
+AU2-OP-017	docs/design/2026-09-03_exit_path_design.md	164	164	NOT STATED
+AU2-OP-017	docs/design/2026-09-03_exit_path_design.md	164	164	the most common failure
+AU2-OP-017	docs/broker_integration_audit_2026-06-02.md	35	35	NOT STATED
+AU2-OP-017	docs/broker_integration_audit_2026-06-02.md	35	35	the most common failure
+AU2-OP-017	docs/audit/tick_candle_dormancy_25jul2026.md	11	14	
+AU2-OP-017	docs/audit/tick_candle_dormancy_25jul2026.md	49	52	
+AU2-OP-017	docs/audit/tick_candle_dormancy_25jul2026.md	65	68	
+AU2-OP-017	orders/order_placer.py	3401	3401	
+AU2-OP-017	orders/order_placer.py	3404	3404	
+AU2-OP-017	orders/order_placer.py	1415	1415	
+AU2-OP-017	broker/zerodha_adapter.py	1383	1390	
+AU2-OP-017	capital/position_sizer.py	309	313	(c) not established
+AU2-OP-020	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-020	orders/order_placer.py	3590	3595	an entry exists only after a broker LTP-validation answer
+AU2-OP-020	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-020	orders/order_placer.py	1198	1198	not minor
+AU2-OP-020	orders/order_placer.py	1198	1198	an entry exists only after a broker LTP-validation answer
+AU2-OP-023	orders/order_placer.py	3565	3572	calc_tgt_price
+AU2-OP-023	orders/order_placer.py	3565	3572	_resolve_fill_rr
+AU2-OP-023	orders/order_placer.py	3565	3572	_finalize_cnc_gtt
+AU2-OP-023	orders/order_placer.py	3652	3653	_finalize_cnc_gtt
+AU2-OP-023	orders/order_placer.py	3652	3653	calc_tgt_price
+AU2-OP-023	orders/order_placer.py	3652	3653	_resolve_fill_rr
+AU2-OP-024	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-024	orders/order_placer.py	3590	3595	an entry exists only after a broker LTP-validation answer
+AU2-OP-024	orders/order_placer.py	3590	3595	not minor
+AU2-OP-024	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-024	orders/order_placer.py	1198	1198	not minor
+AU2-OP-024	orders/order_placer.py	1198	1198	an entry exists only after a broker LTP-validation answer
+AU2-OP-026	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-026	orders/order_placer.py	3590	3595	an entry exists only after a broker LTP-validation answer
+AU2-OP-026	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-026	orders/order_placer.py	1198	1198	not minor
+AU2-OP-026	orders/order_placer.py	1198	1198	mark_needs_tgt_retry
+AU2-OP-026	orders/order_placer.py	1198	1198	an entry exists only after a broker LTP-validation answer
+AU2-OP-026	orders/order_placer.py	2620	2620	not minor
+AU2-OP-026	orders/order_placer.py	2620	2620	mark_needs_tgt_retry
+AU2-OP-026	orders/order_reconciler.py	4461	4461	not minor
+AU2-OP-026	orders/order_reconciler.py	4461	4461	mark_needs_tgt_retry
+AU2-OP-026	orders/order_reconciler.py	4458	4463	not minor
+AU2-OP-026	orders/order_reconciler.py	4458	4463	mark_needs_tgt_retry
+AU2-OP-027	exit_rejection_hard_kill_forensics_22jul2026.md	129	132	
+AU2-OP-027	exit_rejection_hard_kill_forensics_22jul2026.md	134	137	
+AU2-OP-029	orders/order_placer.py	2911	2912	
+AU2-OP-030	orders/order_placer.py	3523	3530	retry_tgt_for_trade
+AU2-OP-030	orders/order_placer.py	2679	2681	retry_tgt_for_trade
+AU2-OP-030	capital/kill_switch.py	1882	1898	
+AU2-OP-030	capital/kill_switch.py	1521	1545	
+AU2-OP-030	orders/order_placer.py	3860	3901	
+AU2-OP-030	capital/kill_switch.py	1911	2010	
+AU2-OP-030	capital/kill_switch.py	1927	1933	
+AU2-OP-031	capital/kill_switch.py	93	93	
+AU2-OP-031	orders/order_placer.py	2944	2944	Flatten any non-zero broker position not already handled above
+AU2-OP-031	orders/order_placer.py	3626	3626	Flatten any non-zero broker position not already handled above
+AU2-OP-031	orders/order_placer.py	3647	3647	Flatten any non-zero broker position not already handled above
+AU2-OP-031	capital/kill_switch.py	1911	1921	Flatten any non-zero broker position not already handled above
+AU2-OP-031	capital/kill_switch.py	1975	2002	Flatten any non-zero broker position not already handled above
+AU2-OP-031	capital/kill_switch.py	1927	1933	
+AU2-OP-032	capital/kill_switch.py	93	93	
+AU2-OP-032	capital/kill_switch.py	1911	2010	
+AU2-OP-033	capital/kill_switch.py	1911	2010	outside the flatten set
+AU2-OP-034	orders/order_manager.py	324	324	update_order_status
+AU2-OP-034	orders/order_manager.py	377	377	update_order_status
+AU2-OP-034	orders/order_manager.py	726	752	update_order_status
+AU2-OP-034	orders/order_manager.py	144	144	update_order_status
+AU2-OP-034	orders/order_manager.py	148	163	update_order_status
+AU2-OP-034	broker/order_monitor.py	780	783	update_order_status
+AU2-OP-034	broker/order_monitor.py	930	930	update_order_status
+AU2-OP-034	broker/order_monitor.py	968	968	update_order_status
+AU2-OP-034	broker/order_monitor.py	1113	1113	update_order_status
+AU2-OP-034	broker/order_monitor.py	1123	1123	update_order_status
+AU2-OP-034	broker/order_monitor.py	1334	1342	update_order_status
+AU2-OP-034	orders/order_reconciler.py	4593	4593	
+AU2-OP-034	capital/kill_switch.py	1651	1651	
+AU2-OP-034	orders/eod_squareoff.py	902	902	
+AU2-OP-034	orders/eod_squareoff.py	997	997	
+AU2-OP-034	orders/order_reconciler.py	507	507	
+AU2-OP-034	orders/order_reconciler.py	1775	1775	
+AU2-OP-034	orders/structure_exit_manager.py	399	399	
+AU2-OP-034	core/state_store.py	1125	1125	
+AU2-OP-036	broker/zerodha_adapter.py	1277	1277	net = raw.get("net", []) if isinstance(raw, dict) else []
+AU2-OP-036	broker/zerodha_adapter.py	1276	1276	net = raw.get("net", []) if isinstance(raw, dict) else []
+AU2-OP-037	capital/kill_switch.py	93	93	
+AU2-OP-037	capital/kill_switch.py	1911	2010	
+AU2-OP-038	capital/kill_switch.py	93	93	
+AU2-OP-038	capital/kill_switch.py	1911	2010	
+AU2-OP-039	docs/design/2026-09-03_exit_path_design.md	80	90	The no-LTP fallback must NOT be raw MARKET. That fallback is guaranteed to be rejected, so it is not a fallback — it is a silent failure
+AU2-OP-039	docs/design/2026-09-03_exit_path_design.md	80	90	LATENT, narrow
+AU2-OP-039	docs/design/2026-09-03_exit_path_design.md	10	19	
+AU2-OP-039	?AUDIT	2286	2286	Zerodha refuses a MARKET order without a protection band
+AU2-OP-039	?AUDIT	2286	2286	so every MARKET exit was unplaceable
+AU2-OP-041	docs/audit/system_audit_14jun2026.md	36	36	FIX-165h | F09 | P1 | order_placer.py | Emergency exit uses _LEG_SL instead of _LEG_EOD in fill_map
+AU2-OP-041	docs/audit/system_audit_14jun2026.md	111	113	F09 — FIX-165h: Emergency exit wrong leg label (P1 BUG — FIXED)
+AU2-OP-041	docs/audit/system_audit_14jun2026.md	111	113	Used `_LEG_SL` in fill_map but `
+AU2-OP-041	docs/audit/system_audit_14jun2026.md	111	113	` in DB/monitor → exit_reason would be `SL_HIT` instead of `EOD_SQUAREOFF`.
+AU2-OP-041	docs/audit/system_audit_14jun2026.md	111	113	FIX-165h | F09 | P1 | order_placer.py | Emergency exit uses _LEG_SL instead of _LEG_EOD in fill_map
+AU2-OP-041	orders/order_placer.py	403	404	reserved for eod_squareoff-originated tracks
+AU2-OP-041	orders/order_manager.py	95	97	MATCH with a recorded conflict
+AU2-OP-041	orders/order_manager.py	95	97	no emergency value in the taxonomy
+AU2-OP-043	core/logger.py	431	433	_PassthroughQueueHandler(logging.handlers.QueueHandler)
+AU2-OP-043	core/logger.py	439	452	Does not send alerts (handled by alerts/telegram_notifier.py)
+AU2-OP-043	core/logger.py	439	452	_PassthroughQueueHandler(logging.handlers.QueueHandler)
+AU2-OP-043	core/logger.py	33	33	Does not send alerts (handled by alerts/telegram_notifier.py)
+AU2-OP-043	scripts/alert_watcher.py	479	479	Does not send alerts (handled by alerts/telegram_notifier.py)
+AU2-OP-043	scripts/alert_watcher.py	5	9	
+AU2-OP-044	broker/zerodha_adapter.py	1058	1074	
+AU2-OP-044	broker/zerodha_adapter.py	1058	1058	
+AU2-OP-044	broker/zerodha_adapter.py	1060	1067	
+AU2-OP-044	broker/zerodha_adapter.py	1068	1074	
+AU2-OP-044	broker/zerodha_adapter.py	1056	1056	
+AU2-OP-046	orders/order_placer.py	3541	3541	_retry_limit_triple_exits
+AU2-OP-046	orders/order_placer.py	3541	3541	_add_to_exit_retry
+AU2-OP-046	orders/order_placer.py	3491	3491	_add_to_exit_retry
+AU2-OP-046	orders/order_placer.py	3491	3491	_retry_limit_triple_exits
+AU2-OP-046	orders/order_placer.py	2912	2912	_retry_limit_triple_exits
+AU2-OP-046	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-046	orders/order_placer.py	3590	3595	(OP L3491), which runs only for an entry queued by
+AU2-OP-046	?AUDIT	2115	2127	not minor
+AU2-OP-046	?AUDIT	164	164	not minor
+AU2-OP-047	orders/order_placer.py	444	449	
+AU2-OP-048	orders/order_placer.py	3833	3833	must never crash
+AU2-OP-048	orders/order_placer.py	3833	3833	Best-effort
+AU2-OP-048	orders/order_placer.py	3877	3878	survive as orphans that later re-fire into a naked position
+AU2-OP-048	orders/order_placer.py	3877	3878	Best-effort
+AU2-OP-048	orders/order_placer.py	3877	3878	must never crash
+AU2-OP-049	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-049	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-051	orders/order_placer.py	3626	3626	_on_ltp_tick_for_retry
+AU2-OP-051	orders/order_placer.py	3647	3647	_on_ltp_tick_for_retry
+AU2-OP-051	orders/order_placer.py	3702	3702	_on_ltp_tick_for_retry
+AU2-OP-051	orders/order_placer.py	3488	3489	_add_to_exit_retry
+AU2-OP-051	orders/order_placer.py	3488	3489	_on_ltp_tick_for_retry
+AU2-OP-051	orders/order_placer.py	2912	2912	_add_to_exit_retry
+AU2-OP-051	orders/order_placer.py	3590	3595	an entry exists only after a broker LTP-validation answer
+AU2-OP-051	orders/order_placer.py	3590	3595	not minor (audit trail)
+AU2-OP-051	orders/order_placer.py	3590	3595	_add_to_exit_retry
+AU2-OP-051	orders/order_placer.py	1198	1198	not minor (audit trail)
+AU2-OP-051	orders/order_placer.py	1198	1198	an entry exists only after a broker LTP-validation answer
+AU2-OP-052	orders/order_placer.py	3870	3871	
+AU2-OP-052	orders/order_placer.py	3870	3872	
+AU2-OP-053	orders/order_placer.py	3962	3999	
+AU2-OP-053	orders/order_placer.py	3926	3947	
+AU2-OP-053	orders/order_placer.py	3960	3960	
+AU2-OP-053	orders/order_placer.py	3867	3868	CAN cost Rama's only notice that an SL died and a market order replaced it
+AU2-OP-053	orders/order_placer.py	3867	3868	Does NOT handle capital release — that happens when the exit fills via the normal _handle_exit_fill path.
+AU2-OP-053	orders/order_placer.py	4001	4009	placed but not persisted
+AU2-OP-053	orders/order_placer.py	4001	4009	CAN cost Rama's only notice that an SL died and a market order replaced it
+AU2-OP-053	orders/order_placer.py	2770	2779	(OP L4001-4009, AU2-IS-025); P2's two sibling
+AU2-OP-053	orders/order_placer.py	3692	3703	a track failure means a fill may not auto-update the DB, but the reconciler is the backstop
+AU2-OP-053	orders/order_placer.py	3692	3703	placed but not persisted
+AU2-OP-053	orders/order_placer.py	2811	2812	a track failure means a fill may not auto-update the DB, but the reconciler is the backstop
+AU2-OP-053	core/state_store.py	1475	1477	
+AU2-OP-053	orders/order_reconciler.py	1506	1512	
+AU2-OP-053	docs/audit/full_system_audit_04july2026.md	36	40	the exit fill is meant to close it
+AU2-OP-053	docs/audit/full_system_audit_04july2026.md	36	40	_check_stuck_exiting
+AU2-OP-053	tests/unit/test_h2_exiting_close_release.py	1	18	self._product_resolver.resolve(fill_entry.intent)
+AU2-OP-053	tests/unit/test_h2_exiting_close_release.py	1	18	(docs/audit/full_system_audit_04july2026.md L36-40, H-2, 04-Jul-2026), fixed so that
+AU2-OP-053	orders/order_placer.py	3962	3999	self._product_resolver.resolve(fill_entry.intent)
+AU2-OP-053	orders/order_placer.py	3962	3999	(L3964); `self._om.insert_order(
+AU2-OP-053	orders/order_placer.py	3962	3999	leg=
+AU2-OP-053	orders/order_placer.py	3964	3964	self._om.insert_order(
+AU2-OP-053	orders/order_placer.py	3964	3964	leg="EOD"
+AU2-OP-053	orders/order_placer.py	3964	3964	_FillEntry
+AU2-OP-053	orders/order_placer.py	3964	3964	_fill_map_lock
+AU2-OP-053	orders/order_placer.py	3964	3964	self._order_monitor.track(
+AU2-OP-053	orders/order_placer.py	3964	3964	self._product_resolver.resolve(fill_entry.intent)
+AU2-OP-053	orders/order_placer.py	3965	3975	_FillEntry
+AU2-OP-053	orders/order_placer.py	3965	3975	_fill_map_lock
+AU2-OP-053	orders/order_placer.py	3965	3975	self._order_monitor.track(
+AU2-OP-053	orders/order_placer.py	3965	3975	self._product_resolver.resolve(fill_entry.intent)
+AU2-OP-053	orders/order_placer.py	3965	3975	(L3964); `self._om.insert_order(
+AU2-OP-053	orders/order_placer.py	3965	3975	leg=
+AU2-OP-053	orders/order_manager.py	289	337	_FillEntry
+AU2-OP-053	orders/order_manager.py	289	337	_fill_map_lock
+AU2-OP-053	orders/order_manager.py	289	337	self._order_monitor.track(
+AU2-OP-053	orders/order_manager.py	289	337	order_placer.emergency_market_exit_track_failed: %s
+AU2-OP-053	orders/order_manager.py	289	337	self._product_resolver.resolve(fill_entry.intent)
+AU2-OP-053	orders/order_manager.py	289	337	(L3964); `self._om.insert_order(
+AU2-OP-053	orders/order_manager.py	289	337	leg=
+AU2-OP-053	orders/order_manager.py	3976	3985	self._order_monitor.track(
+AU2-OP-053	orders/order_manager.py	3976	3985	self._log.error("order_placer.emergency_market_exit_track_failed: %s", exc)
+AU2-OP-053	orders/order_manager.py	3976	3985	in its own store transaction (L3965-3975; OM L289-337); the
+AU2-OP-053	orders/order_manager.py	3976	3985	under
+AU2-OP-053	orders/order_manager.py	3986	3995	self._log.error("order_placer.emergency_market_exit_track_failed: %s", exc)
+AU2-OP-053	orders/order_manager.py	3986	3995	under
+AU2-OP-053	orders/order_manager.py	3986	3995	(L3976-3985);
+AU2-OP-053	orders/order_manager.py	3996	3999	self._order_monitor.track(
+AU2-OP-053	orders/order_manager.py	3996	3999	self._log.error("order_placer.emergency_market_exit_track_failed: %s", exc)
+AU2-OP-053	orders/order_manager.py	4010	4022	(L3986-3995); any exception gives
+AU2-OP-053	orders/order_manager.py	4010	4022	order_placer.emergency_market_exit_track_failed: %s
+AU2-OP-053	orders/order_manager.py	4024	4024	self._log.error("order_placer.emergency_market_exit_track_failed: %s", exc)
+AU2-OP-053	orders/order_placer.py	2944	2944	
+AU2-OP-053	orders/order_placer.py	3626	3626	
+AU2-OP-053	orders/order_placer.py	3647	3647	
+AU2-OP-053	orders/order_placer.py	3960	3960	stuck_exiting_timeout_minutes
+AU2-OP-053	orders/order_placer.py	3960	3960	_handle_exit_fill
+AU2-OP-053	capital/kill_switch.py	93	93	stuck_exiting_timeout_minutes
+AU2-OP-053	core/state_store.py	1694	1696	stuck_exiting_timeout_minutes
+AU2-OP-053	orders/order_reconciler.py	1500	1523	stuck_exiting_timeout_minutes
+AU2-OP-053	config/system_config.yaml	474	474	stuck_exiting_timeout_minutes
+AU2-OP-053	core/config_loader.py	1035	1035	stuck_exiting_timeout_minutes
+AU2-OP-053	orders/order_placer.py	3870	3871	the FIX-148/181 emergency path has 0 executions ever (audit P5.2)
+AU2-OP-053	orders/order_placer.py	2911	2911	
+AU2-OP-053	orders/order_placer.py	3590	3590	
+AU2-OP-053	orders/order_placer.py	3334	3335	Called when SL/SL-M placement fails with LTP validation error.
+AU2-OP-053	orders/order_placer.py	3334	3335	Returns True if exception is error code 16418 or message contains
+AU2-OP-053	orders/order_placer.py	3373	3373	exc.context.get("kite_status_code")
+AU2-OP-053	orders/order_placer.py	3373	3373	(OP L3334-3335, within AU2-IS-059); FIX-061's purpose for the queue:
+AU2-OP-053	orders/order_placer.py	3345	3348	exc.context.get("kite_status_code")
+AU2-OP-053	orders/order_placer.py	3345	3348	rejection_reason
+AU2-OP-053	orders/order_placer.py	3345	3348	trigger price
+AU2-OP-053	orders/order_placer.py	3345	3348	Called when SL/SL-M placement fails with LTP validation error.
+AU2-OP-053	orders/order_placer.py	3350	3357	rejection_reason
+AU2-OP-053	orders/order_placer.py	3350	3357	trigger price
+AU2-OP-053	orders/order_placer.py	3350	3357	ltp cannot be validated
+AU2-OP-053	orders/order_placer.py	3350	3357	kite_status_code=getattr(exc, "code", None)
+AU2-OP-053	orders/order_placer.py	3350	3357	exc.context.get("kite_status_code")
+AU2-OP-053	broker/zerodha_adapter.py	313	318	kite_status_code
+AU2-OP-053	broker/zerodha_adapter.py	313	318	code
+AU2-OP-053	broker/zerodha_adapter.py	313	318	for "trigger price" and "ltp cannot be validated"; the adapter fills
+AU2-OP-053	?AUDIT	2115	2127	the 16418 test rests on its message keywords alone
+AU2-OP-053	?AUDIT	2115	2127	code
+AU2-OP-053	orders/order_placer.py	2921	2944	
+AU2-OP-053	orders/order_placer.py	3629	3648	
+AU2-OP-053	?AFR	1876	1876	
+AU2-OP-054	orders/tgt_retry_manager.py	29	29	Skips while the kill switch is active
+AU2-OP-054	orders/tgt_retry_manager.py	29	29	is_active()
+AU2-OP-054	orders/tgt_retry_manager.py	29	29	kill/flatten
+AU2-OP-054	orders/tgt_retry_manager.py	272	272	kill/flatten
+AU2-OP-054	orders/tgt_retry_manager.py	272	272	Skips while the kill switch is active
+AU2-OP-054	orders/tgt_retry_manager.py	272	272	is_active()
+AU2-OP-054	capital/kill_switch.py	565	565	matches `is_active()` literally and L272
+AU2-OP-055	orders/price_math.py	100	116	
+AU2-OP-055	orders/price_math.py	113	115	
+AU2-OP-055	orders/order_placer.py	2723	2724	
+AU2-OP-055	orders/price_math.py	116	116	
+AU2-OP-056	orders/order_placer.py	3523	3523	
+AU2-OP-056	orders/order_placer.py	3536	3536	
+AU2-OP-056	orders/order_placer.py	3574	3574	
+AU2-OP-056	orders/order_placer.py	3690	3690	
+AU2-OP-056	orders/order_placer.py	3706	3706	
+AU2-OP-057	orders/order_placer.py	1802	1804	After MAX_RETRIES: triggers soft_kill and logs CRITICAL.
+AU2-OP-057	orders/order_placer.py	1802	1804	On failure: increments retry_count.
+AU2-OP-057	orders/order_placer.py	3497	3497	After MAX_RETRIES: triggers soft_kill and logs CRITICAL.
+AU2-OP-057	orders/order_placer.py	3497	3497	On failure: increments retry_count.
+AU2-OP-057	orders/order_placer.py	3496	3496	On failure: increments retry_count.
+AU2-OP-057	orders/order_placer.py	3496	3496	After MAX_RETRIES: triggers soft_kill and logs CRITICAL.
+AU2-OP-057	orders/order_placer.py	141	160	After MAX_RETRIES: triggers soft_kill and logs CRITICAL.
+AU2-OP-057	orders/order_placer.py	141	160	On failure: increments retry_count.
+AU2-OP-058	capital/kill_switch.py	93	93	
+AU2-OP-058	capital/kill_switch.py	1911	2010	
+AU2-OP-058	capital/kill_switch.py	1927	1933	
+AU2-OP-059	orders/order_placer.py	3341	3342	exc.context.get("kite_status_code") == 16418
+AU2-OP-059	orders/order_placer.py	3343	3346	exc.context.get("kite_status_code") == 16418
+AU2-OP-060	orders/order_placer.py	3996	3999	order_placer.emergency_market_exit_track_failed
+AU2-OP-061	orders/order_protocol_limit.py	560	560	FH-36 cited only
+AU2-OP-061	orders/order_placer.py	2715	2715	FH-36 cited only
+AU2-OP-061	orders/order_protocol_limit.py	557	577	FH-36 cited only
+AU2-OP-061	orders/order_placer.py	3565	3565	FH-36 cited only
+AU2-OP-061	orders/order_placer.py	3565	3565	FH-36 cited only
+AU2-OP-063	orders/order_placer.py	3962	3999	
+AU2-OP-068	orders/order_placer.py	3345	3348	kite_status_code
+AU2-OP-069	capital/kill_switch.py	1911	2010	
+AU2-OP-078	config/system_config.yaml	151	155	master CNC/delivery capability lock (default false)
+AU2-OP-078	config/system_config.yaml	151	155	true
+AU2-OP-078	config/system_config.yaml	151	155	delivery_enabled
+AU2-OP-079	orders/order_placer.py	3870	3871	
+AU2-OP-079	orders/order_placer.py	3870	3872	
+AU2-OP-081	capital/kill_switch.py	565	565	Activate SOFT_KILL: block new entry orders; allow exits and monitoring.
+AU2-OP-081	capital/kill_switch.py	565	565	never place TGTs while a kill/flatten is in progress
+AU2-OP-081	orders/tgt_retry_manager.py	272	272	never place TGTs while a kill/flatten is in progress
+AU2-OP-081	orders/tgt_retry_manager.py	272	272	Activate SOFT_KILL: block new entry orders; allow exits and monitoring.
+AU2-OP-082	orders/order_placer.py	444	449	so a stale entry is dropped, not placed
+AU2-OP-082	orders/order_placer.py	403	404	reserved for eod_squareoff-originated tracks
+AU2-OP-086	orders/order_placer.py	3982	3982	
+AU2-OP-086	orders/order_placer.py	3870	3871	
+AU3-OP-002	orders/order_placer.py	2201	2240	
+AU3-OP-002	orders/smart_tgt_manager.py	161	204	
+AU3-OP-002	orders/order_placer.py	810	825	
+AU3-OP-002	orders/order_placer.py	2232	2240	Trail via CO trigger_price modification, not cancel-replace (P8_P13)
+AU3-OP-002	?ST1	11	11	Trail via CO trigger_price modification, not cancel-replace (P8_P13)
+AU3-OP-002	?ST1	11	11	Does not modify LIMIT_TRIPLE trades (CO only per P8_P13)
+AU3-OP-002	orders/smart_tgt_manager.py	45	45	Does not modify LIMIT_TRIPLE trades (CO only per P8_P13)
+AU3-OP-002	orders/smart_tgt_manager.py	45	45	Does not modify the CO SL after placement (smart_tgt_manager's job)
+AU3-OP-002	orders/smart_tgt_manager.py	45	45	Trail via CO trigger_price modification, not cancel-replace (P8_P13)
+AU3-OP-002	orders/order_protocol_co.py	42	42	Does not modify the CO SL after placement (smart_tgt_manager's job)
+AU3-OP-002	orders/order_protocol_co.py	42	42	Trail via CO trigger_price modification, not cancel-replace (P8_P13)
+AU3-OP-002	orders/order_protocol_co.py	42	42	Does not modify LIMIT_TRIPLE trades (CO only per P8_P13)
+AU3-OP-002	orders/order_placer.py	2201	2203	Does not modify LIMIT_TRIPLE trades (CO only per P8_P13)
+AU3-OP-002	orders/order_placer.py	2201	2203	Does not modify the CO SL after placement (smart_tgt_manager's job)
+AU3-OP-002	orders/order_protocol_co.py	12	12	Per P8/P13: CO is the default protocol for intraday strategies.
+AU3-OP-002	orders/order_protocol_co.py	12	12	order_protocol: "CO_PLUS_TGT"
+AU3-OP-002	orders/order_protocol_co.py	12	12	smart_tgt_enabled: true
+AU3-OP-002	orders/order_protocol_co.py	184	190	state: expected-dormant
+AU3-OP-002	orders/order_protocol_co.py	184	190	starved — protocol never assigned (order_placer.py:949 unconditional default, X6); modify_order 0 ever; exits thread CLOSED
+AU3-OP-002	orders/order_protocol_co.py	184	190	`); AU3-IS-038 (13 strategy files `smart_tgt_enabled: true`); AU3-IS-001 (`enabled: true`). Later sources: AU3-IS-032 (EM,
+AU3-OP-002	orders/order_protocol_co.py	11	13	A dormant entry going acted>0 is a MISMATCH — never edit the state to silence it without the decision that makes the new behaviour intended.
+AU3-OP-002	orders/order_protocol_co.py	11	13	, reason
+AU3-OP-002	orders/order_protocol_co.py	111	112	CO is declared by 12/15 YAMLs and discarded at :949 (X6)
+AU3-OP-002	docs/audit/audit_05jul2026.md	706	706	Decide trailing intent: if wanted, wire BreakevenManager
+AU3-OP-002	docs/audit/audit_05jul2026.md	706	706	; if not, delete it and the SmartTgt wiring — one SL owner
+AU3-OP-002	docs/audit/audit_05jul2026.md	706	706	); AU3-IS-037 (CO L111-L112
+AU3-OP-002	docs/audit/integrity_audit_2026.md	1266	1269	structurally unreachable under the forced LIMIT_TRIPLE — running-but-starved
+AU3-OP-002	docs/audit/integrity_audit_2026.md	1266	1269	Decide trailing intent: if wanted, wire BreakevenManager
+AU3-OP-002	docs/audit/integrity_audit_2026.md	1266	1269	; if not, delete it and the SmartTgt wiring — one SL owner
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	17	19	§1 — Exits thread CLOSED
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	706	706	
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	204	206	reason:
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	204	206	dormant-by-decision
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	204	206	dormant-by-registered-finding
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	204	206	exits thread CLOSED
+AU3-OP-002	docs/audit/forward_shadow_scoping_2026-07-24.md	204	206	meant starved); AU3C-IS-009 (25-Jul: smart_tgt named among the starved consumers;
+AU3-OP-002	config/expected_managers.yaml	190	190	exits thread CLOSED
+AU3-OP-002	config/expected_managers.yaml	190	190	Starved today
+AU3-OP-002	config/expected_managers.yaml	190	190	); AU3C-IS-010 L204-L206 (the registry's `reason:` encodes
+AU3-OP-002	config/expected_managers.yaml	190	190	dormant-by-registered-finding
+AU3-OP-002	orders/smart_tgt_manager.py	118	120	Starved today
+AU3-OP-002	orders/smart_tgt_manager.py	118	120	dormant-by-registered-finding
+AU3-OP-002	orders/smart_tgt_manager.py	118	120	exits thread CLOSED
+AU3-OP-002	orders/order_placer.py	572	572	default_order_protocol: str = "LIMIT_TRIPLE"
+AU3-OP-002	orders/order_placer.py	572	572	default_order_protocol
+AU3-OP-002	orders/order_placer.py	572	572	order_protocol = self._default_protocol
+AU3-OP-002	orders/order_placer.py	572	572	Starved today
+AU3-OP-002	orders/order_placer.py	617	617	default_order_protocol
+AU3-OP-002	orders/order_placer.py	617	617	order_protocol = self._default_protocol
+AU3-OP-002	orders/order_placer.py	617	617	default_order_protocol
+AU3-OP-002	orders/order_placer.py	617	617	.order_protocol
+AU3-OP-002	orders/order_placer.py	617	617	default_order_protocol: str = "LIMIT_TRIPLE"
+AU3-OP-002	main.py	3061	3087	default_order_protocol
+AU3-OP-002	main.py	3061	3087	order_protocol = self._default_protocol
+AU3-OP-002	main.py	3061	3087	default_order_protocol
+AU3-OP-002	main.py	3061	3087	.order_protocol
+AU3-OP-002	main.py	3061	3087	default_order_protocol: str = "LIMIT_TRIPLE"
+AU3-OP-002	orders/order_placer.py	961	961	order_protocol = self._default_protocol
+AU3-OP-002	orders/order_placer.py	961	961	default_order_protocol
+AU3-OP-002	orders/order_placer.py	961	961	.order_protocol
+AU3-OP-002	orders/order_placer.py	961	961	_FillEntry
+AU3-OP-002	orders/order_placer.py	961	961	default_order_protocol: str = "LIMIT_TRIPLE"
+AU3-OP-002	orders/order_placer.py	961	961	default_order_protocol
+AU3-OP-002	orders/order_placer.py	530	530	fill_entry.order_protocol == "CO_PLUS_TGT" and self._smart_tgt_manager is not None and self._smart_tgt_config is not None
+AU3-OP-002	orders/order_placer.py	530	530	.order_protocol
+AU3-OP-002	orders/order_placer.py	530	530	_FillEntry
+AU3-OP-002	orders/order_placer.py	2204	2208	fill_entry.order_protocol == "CO_PLUS_TGT" and self._smart_tgt_manager is not None and self._smart_tgt_config is not None
+AU3-OP-002	orders/order_placer.py	2204	2208	outside tests finds no other selection site); the
+AU3-OP-002	orders/order_placer.py	818	820	start()
+AU3-OP-002	orders/order_placer.py	818	820	smart_tgt_state
+AU3-OP-002	orders/order_placer.py	818	820	fill_entry.order_protocol == "CO_PLUS_TGT" and self._smart_tgt_manager is not None and self._smart_tgt_config is not None
+AU3-OP-002	orders/smart_tgt_manager.py	173	173	register_trade
+AU3-OP-002	orders/smart_tgt_manager.py	173	173	start()
+AU3-OP-002	orders/smart_tgt_manager.py	173	173	smart_tgt_state
+AU3-OP-002	core/state_store.py	2304	2306	register_trade
+AU3-OP-002	core/state_store.py	2304	2306	start()
+AU3-OP-002	core/state_store.py	2304	2306	smart_tgt_state
+AU3-OP-002	core/state_store.py	2259	2259	register_trade
+AU3-OP-002	core/state_store.py	2259	2259	start()
+AU3-OP-002	core/state_store.py	2259	2259	smart_tgt_state
+AU3-OP-002	orders/smart_tgt_manager.py	283	283	register_trade
+AU3-OP-002	orders/smart_tgt_manager.py	283	283	start()
+AU3-OP-002	orders/smart_tgt_manager.py	283	283	smart_tgt_state
+AU3-OP-002	main.py	2973	2973	_tracked
+AU3-OP-002	main.py	2973	2973	register_trade
+AU3-OP-002	main.py	3976	3976	_tracked
+AU3-OP-002	config/expected_managers.yaml	11	13	the decision that makes the new behaviour intended
+AU3-OP-002	config/expected_managers.yaml	706	706	the decision that makes the new behaviour intended
+AU3-OP-002	config/system_config.yaml	642	642	the decision that makes the new behaviour intended
+AU3-OP-002	config/expected_managers.yaml	11	13	the decision that makes the new behaviour intended
+AU3-OP-002	config/expected_managers.yaml	184	190	
+AU3-OP-002	config/expected_managers.yaml	1	4	
+AU3-OP-002	config/expected_managers.yaml	1	91	
+AU3-OP-002	config/expected_managers.yaml	1	94	
+AU3-OP-003	data/live_feed.py	577	586	_on_candle_close
+AU3-OP-003	main.py	2964	2969	_on_candle_close
+AU3-OP-003	main.py	2964	2969	_process_candle
+AU3-OP-003	data/candle_store.py	187	195	_on_candle_close
+AU3-OP-003	data/candle_store.py	187	195	_process_candle
+AU3-OP-003	data/candle_store.py	187	195	with self._lock
+AU3-OP-003	data/candle_store.py	57	61	_on_candle_close
+AU3-OP-003	data/candle_store.py	57	61	_process_candle
+AU3-OP-003	data/candle_store.py	57	61	with self._lock
+AU3-OP-003	data/candle_store.py	362	368	_process_candle
+AU3-OP-003	data/candle_store.py	362	368	with self._lock
+AU3-OP-003	data/candle_store.py	362	368	_compute_target_sl
+AU3-OP-003	data/candle_store.py	362	368	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	358	373	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	358	373	with self._lock
+AU3-OP-003	orders/smart_tgt_manager.py	358	373	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	358	373	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	379	423	with self._lock
+AU3-OP-003	orders/smart_tgt_manager.py	379	423	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	379	423	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	379	423	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	404	413	with self._lock
+AU3-OP-003	orders/smart_tgt_manager.py	404	413	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	404	413	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	404	413	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	494	530	with self._lock
+AU3-OP-003	orders/smart_tgt_manager.py	494	530	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	813	825	with self._lock
+AU3-OP-003	orders/smart_tgt_manager.py	813	825	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	17	18	best_price tracked per trade (max for LONG, min for SHORT). steps_count = int((dist - trigger) / step).
+AU3-OP-003	data/live_feed.py	575	575	Discard hollow ticks
+AU3-OP-003	data/live_feed.py	575	575	if token is None or ltp is None or ltp == 0.0
+AU3-OP-003	data/live_feed.py	575	575	instrument_token
+AU3-OP-003	data/live_feed.py	575	575	last_price
+AU3-OP-003	data/live_feed.py	580	580	if token is None or ltp is None or ltp == 0.0
+AU3-OP-003	data/live_feed.py	580	580	candle_store.on_tick(t["instrument_token"], t["last_price"], ts, volume=vol)
+AU3-OP-003	data/live_feed.py	580	580	). The live feed's own filter states its intent for the cases it covers (data/live_feed.py L575
+AU3-OP-003	main.py	2968	2968	candle_store.on_tick(t["instrument_token"], t["last_price"], ts, volume=vol)
+AU3-OP-003	main.py	2968	2968	open=ltp, high=ltp, low=ltp, close=ltp
+AU3-OP-003	main.py	2968	2968	if ltp > self.high
+AU3-OP-003	main.py	2968	2968	Discard hollow ticks
+AU3-OP-003	main.py	2968	2968	if token is None or ltp is None or ltp == 0.0
+AU3-OP-003	data/candle_store.py	192	194	open=ltp, high=ltp, low=ltp, close=ltp
+AU3-OP-003	data/candle_store.py	192	194	if ltp > self.high
+AU3-OP-003	data/candle_store.py	192	194	if ltp < self.low
+AU3-OP-003	data/candle_store.py	192	194	if token is None or ltp is None or ltp == 0.0
+AU3-OP-003	data/candle_store.py	192	194	candle_store.on_tick(t["instrument_token"], t["last_price"], ts, volume=vol)
+AU3-OP-003	data/candle_store.py	57	60	if ltp > self.high
+AU3-OP-003	data/candle_store.py	57	60	if ltp < self.low
+AU3-OP-003	data/candle_store.py	57	60	steps_count = int((distance_pct - trigger_pct) / step_pct)
+AU3-OP-003	data/candle_store.py	57	60	candle_store.on_tick(t["instrument_token"], t["last_price"], ts, volume=vol)
+AU3-OP-003	data/candle_store.py	57	60	open=ltp, high=ltp, low=ltp, close=ltp
+AU3-OP-003	orders/smart_tgt_manager.py	405	413	steps_count = int((distance_pct - trigger_pct) / step_pct)
+AU3-OP-003	orders/smart_tgt_manager.py	405	413	except Exception
+AU3-OP-003	orders/smart_tgt_manager.py	405	413	), CS L57-L60 (
+AU3-OP-003	orders/smart_tgt_manager.py	500	518	steps_count = int((distance_pct - trigger_pct) / step_pct)
+AU3-OP-003	orders/smart_tgt_manager.py	500	518	except Exception
+AU3-OP-003	orders/smart_tgt_manager.py	500	518	self._log.error("CandleStore: callback raised: %s" % exc)
+AU3-OP-003	orders/smart_tgt_manager.py	500	518	), CS L57-L60 (
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	except Exception
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	self._log.error("CandleStore: callback raised: %s" % exc)
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	); STM L405-L413; STM L500-L518 (
+AU3-OP-003	orders/smart_tgt_manager.py	372	373	except Exception
+AU3-OP-003	orders/smart_tgt_manager.py	372	373	self._log.error("CandleStore: callback raised: %s" % exc)
+AU3-OP-003	orders/smart_tgt_manager.py	372	373	if ltp < self.low
+AU3-OP-003	orders/smart_tgt_manager.py	372	373	steps_count = int((distance_pct - trigger_pct) / step_pct)
+AU3-OP-003	data/candle_store.py	363	368	except Exception
+AU3-OP-003	data/candle_store.py	363	368	self._log.error("CandleStore: callback raised: %s" % exc)
+AU3-OP-003	data/candle_store.py	363	368	); STM L405-L413; STM L500-L518 (
+AU3-OP-003	data/candle_store.py	363	368	at L518); STM L372-L373 (no
+AU3-OP-003	orders/smart_tgt_manager.py	616	651	except Exception
+AU3-OP-003	orders/smart_tgt_manager.py	616	651	self._log.error("CandleStore: callback raised: %s" % exc)
+AU3-OP-003	orders/smart_tgt_manager.py	580	580	
+AU3-OP-003	orders/smart_tgt_manager.py	408	409	best_price = favorable
+AU3-OP-003	orders/smart_tgt_manager.py	802	802	best_price = favorable
+AU3-OP-003	orders/smart_tgt_manager.py	802	802	max(best, NaN)
+AU3-OP-003	orders/smart_tgt_manager.py	802	802	min(best, NaN)
+AU3-OP-003	orders/smart_tgt_manager.py	802	802	max(best, +inf)
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	entry_price == 0.0
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	distance_pct < trigger_pct
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	step_pct <= 0.0
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	_compute_target_sl
+AU3-OP-003	orders/smart_tgt_manager.py	501	501	best_price is None
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	distance_pct < trigger_pct
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	step_pct <= 0.0
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	int(inf)
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	tests only
+AU3-OP-003	orders/smart_tgt_manager.py	505	505	(L501),
+AU3-OP-003	orders/smart_tgt_manager.py	511	511	step_pct <= 0.0
+AU3-OP-003	orders/smart_tgt_manager.py	511	511	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	511	511	int(inf)
+AU3-OP-003	orders/smart_tgt_manager.py	511	511	(L501),
+AU3-OP-003	orders/smart_tgt_manager.py	511	511	(L505),
+AU3-OP-003	orders/smart_tgt_manager.py	515	515	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	515	515	int(inf)
+AU3-OP-003	orders/smart_tgt_manager.py	515	515	(L505),
+AU3-OP-003	orders/smart_tgt_manager.py	515	515	(L511, false for NaN) and
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	int(inf)
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	max(nan, x)
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	(L505),
+AU3-OP-003	orders/smart_tgt_manager.py	518	518	(L511, false for NaN) and
+AU3-OP-003	orders/smart_tgt_manager.py	504	508	max(nan, x)
+AU3-OP-003	orders/smart_tgt_manager.py	504	508	max(inf, x)
+AU3-OP-003	orders/smart_tgt_manager.py	504	508	int(nan)
+AU3-OP-003	orders/smart_tgt_manager.py	504	508	int(inf)
+AU3-OP-003	orders/smart_tgt_manager.py	820	823	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	820	823	max(c.high for c in candles)
+AU3-OP-003	orders/smart_tgt_manager.py	65	65	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	65	65	with
+AU3-OP-003	orders/smart_tgt_manager.py	65	65	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	65	65	max(c.high for c in candles)
+AU3-OP-003	orders/smart_tgt_manager.py	825	825	_process_candle
+AU3-OP-003	orders/smart_tgt_manager.py	825	825	with
+AU3-OP-003	orders/smart_tgt_manager.py	825	825	_on_candle_close
+AU3-OP-003	orders/smart_tgt_manager.py	825	825	max(c.high for c in candles)
+AU3-OP-003	orders/smart_tgt_manager.py	767	783	on_critical_failure
+AU3-OP-003	orders/smart_tgt_manager.py	646	651	on_critical_failure
+AU3-OP-003	orders/order_placer.py	2227	2227	event.avg_fill_price
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	_tick_dispatcher
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	L133-L159,
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	L161-L248,
+AU3-OP-004	orders/sl_breach_monitor.py	2964	2969	L161-L248,
+AU3-OP-004	orders/sl_breach_monitor.py	2964	2969	L250-L288; the wiring the docstring names (SBM L13) is main.py's
+AU3-OP-004	data/live_feed.py	563	618	_last_check_time
+AU3-OP-004	data/live_feed.py	563	618	L250-L288; the wiring the docstring names (SBM L13) is main.py's
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	Wired into the tick dispatcher in main.py alongside candle_store / shadow_tracker.
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	Queries DB for open trades with exposed SL on a throttled interval (default 5s).
+AU3-OP-004	orders/sl_breach_monitor.py	13	13	_last_check_time
+AU3-OP-004	orders/sl_breach_monitor.py	14	15	Queries DB for open trades with exposed SL on a throttled interval (default 5s).
+AU3-OP-004	orders/sl_breach_monitor.py	14	15	Wired into the tick dispatcher in main.py alongside candle_store / shadow_tracker.
+AU3-OP-004	data/live_feed.py	603	604	FIX-029: bare except with CRITICAL log + traceback
+AU3-OP-004	data/live_feed.py	603	604	DO NOT re-raise: consumer thread must be immortal
+AU3-OP-004	orders/sl_breach_monitor.py	92	100	now - self._last_check_time < self._check_interval_sec
+AU3-OP-004	orders/sl_breach_monitor.py	92	100	with self._lock:
+AU3-OP-004	orders/sl_breach_monitor.py	92	100	self._last_check_time = now
+AU3-OP-004	orders/sl_breach_monitor.py	92	100	self._check_breaches()
+AU3-OP-004	orders/sl_breach_monitor.py	92	100	DO NOT re-raise: consumer thread must be immortal
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	self._check_breaches()
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	self._store.fetch_all(
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	float(trade["sl_initial"])
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	with self._lock:
+AU3-OP-004	orders/sl_breach_monitor.py	99	99	self._last_check_time = now
+AU3-OP-004	orders/sl_breach_monitor.py	100	100	self._store.fetch_all(
+AU3-OP-004	orders/sl_breach_monitor.py	100	100	float(trade["sl_initial"])
+AU3-OP-004	orders/sl_breach_monitor.py	100	100	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	100	100	re-test,
+AU3-OP-004	orders/sl_breach_monitor.py	100	100	at L99,
+AU3-OP-004	orders/sl_breach_monitor.py	103	103	self._store.fetch_all(
+AU3-OP-004	orders/sl_breach_monitor.py	103	103	float(trade["sl_initial"])
+AU3-OP-004	orders/sl_breach_monitor.py	103	103	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	103	103	re-test,
+AU3-OP-004	orders/sl_breach_monitor.py	103	103	at L99,
+AU3-OP-004	orders/sl_breach_monitor.py	140	158	float(trade["sl_initial"])
+AU3-OP-004	orders/sl_breach_monitor.py	140	158	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	140	158	self._check_breaches()
+AU3-OP-004	orders/sl_breach_monitor.py	140	158	self._store.fetch_all(
+AU3-OP-004	orders/sl_breach_monitor.py	110	111	float(trade["sl_initial"])
+AU3-OP-004	orders/sl_breach_monitor.py	110	111	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	110	111	place_order
+AU3-OP-004	orders/sl_breach_monitor.py	110	111	at L100); L103 the query (
+AU3-OP-004	orders/sl_breach_monitor.py	110	111	, L140-L158) with no
+AU3-OP-004	orders/sl_breach_monitor.py	183	203	place_order
+AU3-OP-004	orders/sl_breach_monitor.py	183	203	_update_trade_exit
+AU3-OP-004	orders/sl_breach_monitor.py	183	203	int(trade["qty_filled"])
+AU3-OP-004	orders/sl_breach_monitor.py	205	242	place_order
+AU3-OP-004	orders/sl_breach_monitor.py	205	242	_update_trade_exit
+AU3-OP-004	orders/sl_breach_monitor.py	221	229	_update_trade_exit
+AU3-OP-004	orders/sl_breach_monitor.py	221	229	self._lock = threading.Lock()
+AU3-OP-004	orders/sl_breach_monitor.py	221	229	; L183-L203 the notifier send (its own
+AU3-OP-004	orders/sl_breach_monitor.py	221	229	, ERROR on failure); L205-L242 the LIVE placement (
+AU3-OP-004	orders/sl_breach_monitor.py	237	237	self._lock = threading.Lock()
+AU3-OP-004	orders/sl_breach_monitor.py	237	237	place_order
+AU3-OP-004	orders/sl_breach_monitor.py	237	237	_update_trade_exit
+AU3-OP-004	orders/sl_breach_monitor.py	256	288	self._lock = threading.Lock()
+AU3-OP-004	orders/sl_breach_monitor.py	256	288	except Exception
+AU3-OP-004	orders/sl_breach_monitor.py	256	288	_update_trade_exit
+AU3-OP-004	orders/sl_breach_monitor.py	65	65	except Exception
+AU3-OP-004	orders/sl_breach_monitor.py	65	65	log_exception
+AU3-OP-004	orders/sl_breach_monitor.py	65	65	, CRITICAL on failure); L256-L288 the database write (its own
+AU3-OP-004	orders/sl_breach_monitor.py	65	65	, ERROR and rollback);
+AU3-OP-004	main.py	2964	2969	except Exception
+AU3-OP-004	main.py	2964	2969	log_exception
+AU3-OP-004	main.py	2964	2969	subscriber callback raised exception and was caught to protect consumer thread
+AU3-OP-004	main.py	2964	2969	, CRITICAL on failure); L256-L288 the database write (its own
+AU3-OP-004	main.py	2964	2969	, ERROR and rollback);
+AU3-OP-004	data/live_feed.py	605	618	except Exception
+AU3-OP-004	data/live_feed.py	605	618	log_exception
+AU3-OP-004	data/live_feed.py	605	618	subscriber callback raised exception and was caught to protect consumer thread
+AU3-OP-004	data/live_feed.py	605	618	self._lock = threading.Lock()
+AU3-OP-004	data/live_feed.py	36	36	soft_kill("LIVEFEED_QUEUE_FULL")
+AU3-OP-004	data/live_feed.py	36	36	log_exception
+AU3-OP-004	data/live_feed.py	36	36	subscriber callback raised exception and was caught to protect consumer thread
+AU3-OP-004	data/live_feed.py	89	89	soft_kill("LIVEFEED_QUEUE_FULL")
+AU3-OP-004	data/live_feed.py	89	89	log_exception
+AU3-OP-004	data/live_feed.py	89	89	subscriber callback raised exception and was caught to protect consumer thread
+AU3-OP-004	data/live_feed.py	302	316	soft_kill("LIVEFEED_QUEUE_FULL")
+AU3-OP-004	data/live_feed.py	302	316	subscriber callback raised exception and was caught to protect consumer thread
+AU3-OP-004	data/live_feed.py	13	13	on_tick
+AU3-OP-004	data/live_feed.py	110	111	_check_breaches
+AU3-OP-004	data/live_feed.py	110	111	on_tick
+AU3-OP-004	data/live_feed.py	110	111	_tick_dispatcher
+AU3-OP-004	data/live_feed.py	110	111	candle_store.on_tick
+AU3-OP-004	data/live_feed.py	110	111	shadow_tracker.on_tick
+AU3-OP-004	data/live_feed.py	605	618	), it skips
+AU3-OP-004	data/live_feed.py	99	99	_last_check_time
+AU3-OP-004	data/live_feed.py	50	50	_last_check_time
+AU3-OP-004	main.py	2964	2969	on_tick
+AU3-OP-004	main.py	2964	2969	_check_breaches
+AU3-OP-004	main.py	2964	2969	_get_exposed_trades
+AU3-OP-004	main.py	2964	2969	_check_breaches
+AU3-OP-004	main.py	2964	2969	_lock
+AU3-OP-004	data/live_feed.py	602	618	on_tick
+AU3-OP-004	data/live_feed.py	602	618	_check_breaches
+AU3-OP-004	data/live_feed.py	602	618	_get_exposed_trades
+AU3-OP-004	data/live_feed.py	602	618	holds
+AU3-OP-004	data/live_feed.py	605	618	
+AU3-OP-004	main.py	2964	2969	
+AU3-OP-005	orders/order_placer.py	3361	3361	_add_to_exit_retry
+AU3-OP-005	orders/order_placer.py	3361	3361	subscribe()
+AU3-OP-005	orders/order_placer.py	3361	3361	Does not subscribe to EventBus (driven by candle_store callback)
+AU3-OP-005	orders/order_placer.py	3404	3404	subscribe()
+AU3-OP-005	orders/order_placer.py	3404	3404	Does not subscribe to EventBus (driven by candle_store callback)
+AU3-OP-005	orders/order_placer.py	3404	3404	subscribe
+AU3-OP-005	orders/order_placer.py	3404	3404	_add_to_exit_retry
+AU3-OP-005	orders/smart_tgt_manager.py	46	46	Does not subscribe to EventBus (driven by candle_store callback)
+AU3-OP-005	orders/smart_tgt_manager.py	46	46	subscribe
+AU3-OP-005	orders/smart_tgt_manager.py	46	46	live_feed
+AU3-OP-005	orders/smart_tgt_manager.py	46	46	_add_to_exit_retry
+AU3-OP-005	orders/smart_tgt_manager.py	46	46	subscribe()
+AU3-OP-005	docs/v2_design_spec.md	3	3	Status: LOCKED
+AU3-OP-005	docs/v2_design_spec.md	3	3	Document version: 1.0 — 2026-04-14
+AU3-OP-005	docs/v2_design_spec.md	3	3	Live feed subscribes to ALL open positions (not empty for WARM)
+AU3-OP-005	docs/v2_design_spec.md	9	9	Document version: 1.0 — 2026-04-14
+AU3-OP-005	docs/v2_design_spec.md	9	9	Live feed subscribes to ALL open positions (not empty for WARM)
+AU3-OP-005	docs/v2_design_spec.md	9	9	Smart TGT manager registers all open positions from state_store
+AU3-OP-005	docs/v2_design_spec.md	9	9	Status: LOCKED
+AU3-OP-005	docs/v2_design_spec.md	782	783	Live feed subscribes to ALL open positions (not empty for WARM)
+AU3-OP-005	docs/v2_design_spec.md	782	783	Smart TGT manager registers all open positions from state_store
+AU3-OP-005	docs/v2_design_spec.md	782	783	Status: LOCKED
+AU3-OP-005	docs/v2_design_spec.md	782	783	Document version: 1.0 — 2026-04-14
+AU3-OP-005	docs/v2_design_spec.md	845	848	Smart TGT manager: register recovered positions
+AU3-OP-005	docs/v2_design_spec.md	845	848	Live feed: subscribe + recompute candle history
+AU3-OP-005	docs/v2_design_spec.md	845	848	, W.7 L782-L783
+AU3-OP-005	docs/v2_design_spec.md	845	848	Smart TGT manager registers all open positions from state_store
+AU3-OP-005	docs/SYSTEM_MAP.md	82	82	THE LIVE TICK→CANDLE FEED IS DELIBERATELY DORMANT. THIS IS A DECISION, NOT A BACKLOG ITEM
+AU3-OP-005	docs/SYSTEM_MAP.md	82	82	THE DECISION: leave the tick feed dormant. Nothing subscribes; nothing ever has
+AU3-OP-005	docs/SYSTEM_MAP.md	82	82	, R.6 L845-L848
+AU3-OP-005	docs/SYSTEM_MAP.md	25	25	THE LIVE TICK→CANDLE FEED IS DELIBERATELY DORMANT. THIS IS A DECISION, NOT A BACKLOG ITEM
+AU3-OP-005	docs/SYSTEM_MAP.md	25	25	THE DECISION: leave the tick feed dormant. Nothing subscribes; nothing ever has
+AU3-OP-005	docs/SYSTEM_MAP.md	25	25	, R.6 L845-L848
+AU3-OP-005	docs/SYSTEM_MAP.md	83	83	(2) no candle EVER ARRIVES
+AU3-OP-005	docs/SYSTEM_MAP.md	83	83	(a) a LIVE SAFETY dependency on ticks is identified
+AU3-OP-005	docs/SYSTEM_MAP.md	83	83	or (b) the ENTRY work materially changes
+AU3-OP-005	docs/audit/tick_candle_dormancy_25jul2026.md	193	195	This does not reopen the exits thread
+AU3-OP-005	docs/audit/tick_candle_dormancy_25jul2026.md	193	195	it corrects the cost estimate attached to that decision
+AU3-OP-005	docs/audit/tick_candle_dormancy_25jul2026.md	193	195	; L83
+AU3-OP-005	data/live_feed.py	178	179	effect-telemetry (frozen A2.3): ANY call is the dormancy tripwire (only latent caller: order_placer exit-retry — IA-P1-06).
+AU3-OP-005	data/live_feed.py	178	179	This does not reopen the exits thread
+AU3-OP-005	data/live_feed.py	178	179	it corrects the cost estimate attached to that decision
+AU3-OP-005	main.py	2964	2971	_tick_dispatcher
+AU3-OP-005	main.py	2964	2971	self._live_feed.subscribe([instrument_token])
+AU3-OP-005	main.py	2964	2971	_add_to_exit_retry
+AU3-OP-005	orders/order_placer.py	3404	3404	self._live_feed.subscribe([instrument_token])
+AU3-OP-005	orders/order_placer.py	3404	3404	_add_to_exit_retry
+AU3-OP-005	orders/order_placer.py	3404	3404	_tick_dispatcher
+AU3-OP-005	orders/order_placer.py	82	82	connected 32 times and carried 0 tokens, 0 ticks, ever
+AU3-OP-005	orders/order_placer.py	82	82	subscribe()
+AU3-OP-005	orders/order_placer.py	82	82	connected 32 times and carried 0 tokens, 0 ticks, ever
+AU3-OP-005	orders/order_placer.py	3404	3404	subscribe()
+AU3-OP-005	orders/order_placer.py	1	68	
+AU3-OP-006	main.py	3944	3944	_persist_candle
+AU3-OP-006	main.py	3944	3944	register_on_candle_close(self.on_1m_close)
+AU3-OP-006	main.py	3944	3944	structure_exit_enabled: false
+AU3-OP-006	orders/structure_exit_manager.py	150	150	register_on_candle_close(self.on_1m_close)
+AU3-OP-006	orders/structure_exit_manager.py	150	150	structure_exit_enabled: false
+AU3-OP-006	orders/structure_exit_manager.py	150	150	_persist_candle
+AU3-OP-006	config/system_config.yaml	634	634	structure_exit_enabled: false
+AU3-OP-006	config/system_config.yaml	634	634	_persist_candle
+AU3-OP-006	config/system_config.yaml	634	634	register_on_candle_close(self.on_1m_close)
+AU3-OP-007	PATHS.md	408	408	exits thread CLOSED
+AU3-OP-007	PATHS.md	408	408	X6, IA-P4-01 family
+AU3-OP-007	config/expected_managers.yaml	335	338	exits thread CLOSED
+AU3-OP-007	config/expected_managers.yaml	335	338	X6, IA-P4-01 family
+AU3-OP-009	config/expected_managers.yaml	339	342	dormant-by-decision
+AU3-OP-009	config/expected_managers.yaml	339	342	zero importers repo-wide (IA-P4-01b)
+AU3-OP-009	config/expected_managers.yaml	204	206	dormant-by-decision
+AU3-OP-009	config/expected_managers.yaml	204	206	OQ-P4-2: FIX-134 wire-or-delete, per half (IA-P4-01) — Rama's; the SL-monitor half is tick-feed-gated
+AU3-OP-009	config/expected_managers.yaml	204	206	zero importers repo-wide (IA-P4-01b)
+AU3-OP-009	orders/sl_breach_monitor.py	13	13	
+AU3-OP-009	config/expected_managers.yaml	22	23	NOT YET BUILT
+AU3-OP-014	orders/smart_tgt_manager.py	518	518	
+AU3-OP-015	?ST4	81	82	highest_favorable = max across all candles since registration
+AU3-OP-015	?ST4	81	82	Fetch candles since registration from candle_store
+AU3-OP-015	?ST7	143	143	Fetch candles since registration from candle_store
+AU3-OP-015	?ST7	143	143	highest_favorable = max across all candles since registration
+AU3-OP-015	?ST7	25	26	_MAX_HISTORY_CANDLES
+AU3-OP-015	?ST7	25	26	(STM L65; locked LF14, docs/locked_decisions.yaml L2551-L2552
+AU3-OP-015	?ST7	25	26	; ST7 L143
+AU3-OP-015	orders/smart_tgt_manager.py	65	65	In-memory candle history (deque, max 390)
+AU3-OP-015	orders/smart_tgt_manager.py	65	65	_MAX_HISTORY_CANDLES
+AU3-OP-015	docs/locked_decisions.yaml	2551	2552	In-memory candle history (deque, max 390)
+AU3-OP-015	docs/locked_decisions.yaml	2551	2552	_MAX_HISTORY_CANDLES
+AU3-OP-016	data/live_feed.py	416	424	gap > 10 minutes
+AU3-OP-017	?ST4	81	82	since registration
+AU3-OP-017	?ST7	143	143	since registration
+AU3-OP-018	?ST9	171	174	_on_candle_close acquires lock
+AU3-OP-018	?ST9	171	174	on_reconnect acquires lock
+AU3-OP-018	?ST9	171	174	Concurrent modify attempts for same trade from candle + reconnect: serialized correctly (RLock)
+AU3-OP-019	orders/smart_tgt_manager.py	210	213	wait=True with a short timeout so any in-flight broker modify completes and the broker / DB stay consistent
+AU3-OP-019	orders/smart_tgt_manager.py	210	213	wait=False, cancel_futures=True
+AU3-OP-019	orders/smart_tgt_manager.py	210	213	stop
+AU3-OP-019	orders/smart_tgt_manager.py	219	219	wait=False, cancel_futures=True
+AU3-OP-019	orders/smart_tgt_manager.py	219	219	stop
+AU3-OP-019	orders/smart_tgt_manager.py	219	219	wait=True with a short timeout so any in-flight broker modify completes and the broker / DB stay consistent
+AU3-OP-021	?ST8	160	162	Log CRITICAL, mark trade for reconciler review. Do NOT modify CO.
+AU3-OP-021	?ST8	160	162	CRITICAL logged, trade flagged for reconciler, no CO modify
+AU3-OP-021	?ST8	304	305	CRITICAL logged, trade flagged for reconciler, no CO modify
+AU3-OP-021	?ST8	304	305	flagging for reconciler review
+AU3-OP-021	?ST8	304	305	Log CRITICAL, mark trade for reconciler review. Do NOT modify CO.
+AU3-OP-021	?ST8	878	878	CRITICAL logged, trade flagged for reconciler, no CO modify
+AU3-OP-021	?ST8	878	878	flagging for reconciler review
+AU3-OP-026	broker/slippage_engine.py	154	158	trigger_price > 0
+AU3-OP-026	broker/slippage_engine.py	168	172	trigger_price > 0
+AU3-OP-026	orders/smart_tgt_manager.py	571	574	trigger_price > 0
+AU3-OP-026	orders/smart_tgt_manager.py	571	574	Decimal(x)/Infinity = 0
+AU3-OP-026	orders/smart_tgt_manager.py	571	574	0 * Infinity
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	Decimal(x)/Infinity = 0
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	0 * Infinity
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	decimal.InvalidOperation
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	_round_sl_to_tick
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	_drain_modify
+AU3-OP-026	broker/zerodha_adapter.py	1113	1113	trigger_price > 0
+AU3-OP-026	orders/smart_tgt_manager.py	470	478	), caught only by
+AU3-OP-026	orders/smart_tgt_manager.py	827	828	_drain_modify
+AU3-OP-026	orders/smart_tgt_manager.py	756	757	
+AU3-OP-026	orders/smart_tgt_manager.py	571	574	
+AU3-OP-029	?ST3	65	66	# from strategy.smart_tgt_trail_trigger_pct
+AU3-OP-029	core/schema.sql	722	723	# from strategy.smart_tgt_trail_trigger_pct
+AU3-OP-029	docs/locked_decisions.yaml	2624	2637	the delivery strategies have smart_tgt_enabled=false, so no trailing
+AU3-OP-029	docs/locked_decisions.yaml	2624	2637	# from strategy.smart_tgt_trail_trigger_pct
+AU3-OP-029	orders/cnc_gtt.py	10	11	the delivery strategies have smart_tgt_enabled=false, so no trailing
+AU3-OP-030	core/config_loader.py	1675	1679	today all intraday strategy YAMLs use identical values (trigger_pct=0.005, step_pct=0.003)
+AU3-OP-030	core/schema.sql	722	723	smart_tgt_enabled
+AU3-OP-030	orders/cnc_gtt.py	10	11	smart_tgt_enabled
+AU3-OP-031	data/candle_store.py	48	48	KiteTicker.MODE_LTP
+AU3-OP-031	data/candle_store.py	48	48	(LF11)
+AU3-OP-031	data/candle_store.py	63	63	KiteTicker.MODE_LTP
+AU3-OP-031	data/candle_store.py	63	63	(LF11)
+AU3-OP-031	main.py	2966	2967	KiteTicker.MODE_LTP
+AU3-OP-031	main.py	2966	2967	(LF11)
+AU3-OP-031	data/live_feed.py	191	191	raw.get("volume_traded")
+AU3-OP-031	data/live_feed.py	191	191	volume_traded
+AU3-OP-031	data/live_feed.py	191	191	KiteTicker.MODE_LTP
+AU3-OP-031	data/live_feed.py	353	353	raw.get("volume_traded")
+AU3-OP-031	data/live_feed.py	353	353	volume_traded
+AU3-OP-031	data/live_feed.py	353	353	KiteTicker.MODE_LTP
+AU3-OP-031	data/live_feed.py	299	299	volume_traded
+AU3-OP-031	data/live_feed.py	299	299	KiteTicker.MODE_LTP
+AU3-OP-031	data/live_feed.py	299	299	raw.get("volume_traded")
+AU3-OP-031	data/live_feed.py	83	83	, L299), and whether an LTP-mode tick carries
+AU3-OP-033	orders/order_placer.py	2189	2189	float(trade_row.get("tgt_initial", 0) or 0)
+AU3-OP-033	orders/order_placer.py	2189	2189	tgt_initial
+AU3-OP-033	core/schema.sql	133	133	target_distance
+AU3-OP-033	core/schema.sql	133	133	abs(
+AU3-OP-033	core/schema.sql	133	133	float(trade_row.get("tgt_initial", 0) or 0)
+AU3-OP-033	core/schema.sql	133	133	tgt_initial
+AU3-OP-033	orders/breakeven_manager.py	128	128	target_distance
+AU3-OP-033	orders/breakeven_manager.py	128	128	abs(
+AU3-OP-033	orders/breakeven_manager.py	128	128	float(trade_row.get("tgt_initial", 0) or 0)
+AU3-OP-033	orders/breakeven_manager.py	128	128	tgt_initial
+AU3-OP-033	orders/breakeven_manager.py	209	209	abs(
+AU3-OP-033	orders/breakeven_manager.py	209	209	tgt_initial
+AU3-OP-033	orders/breakeven_manager.py	209	209	target_distance
+AU3-OP-033	orders/breakeven_manager.py	209	209	
+AU3-OP-033	orders/breakeven_manager.py	214	217	
+AU3-OP-034	orders/order_placer.py	3404	3404	_add_to_exit_retry
+AU3-OP-034	orders/order_placer.py	3404	3404	smart_tgt_state = 0 rows
+AU3-OP-034	orders/order_placer.py	3404	3404	subscribe()
+AU3-OP-034	data/live_feed.py	173	192	smart_tgt_state = 0 rows
+AU3-OP-034	data/live_feed.py	173	192	subscribe()
+AU3-OP-034	data/live_feed.py	173	192	_add_to_exit_retry
+AU3-OP-034	data/live_feed.py	11	11	smart_tgt_state = 0 rows
+AU3-OP-034	data/live_feed.py	1268	1268	smart_tgt_state = 0 rows
+AU3-OP-038	orders/sl_breach_monitor.py	51	51	EMERGENCY_EXIT_BUFFER_PCT
+AU3-OP-038	orders/sl_breach_monitor.py	51	51	capital.emergency_exit_buffer_pct
+AU3-OP-038	orders/sl_breach_monitor.py	51	51	emergency_exit_buffer_pct
+AU3-OP-038	orders/price_math.py	124	124	capital.emergency_exit_buffer_pct
+AU3-OP-038	orders/price_math.py	124	124	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	orders/price_math.py	124	124	emergency_exit_buffer_pct
+AU3-OP-038	orders/price_math.py	124	124	EMERGENCY_EXIT_BUFFER_PCT
+AU3-OP-038	config/system_config.yaml	206	206	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	config/system_config.yaml	206	206	as a constructor parameter (SBM L51, default
+AU3-OP-038	config/system_config.yaml	206	206	, orders/price_math.py L124), and a key exists,
+AU3-OP-038	core/config_loader.py	351	351	Overridable via capital.emergency_exit_buffer_pct
+AU3-OP-038	core/config_loader.py	351	351	capital.emergency_exit_buffer_pct
+AU3-OP-038	core/config_loader.py	351	351	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	core/config_loader.py	374	379	Overridable via capital.emergency_exit_buffer_pct
+AU3-OP-038	core/config_loader.py	374	379	capital.emergency_exit_buffer_pct
+AU3-OP-038	core/config_loader.py	374	379	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	main.py	2250	2250	Overridable via capital.emergency_exit_buffer_pct
+AU3-OP-038	main.py	2250	2250	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	main.py	3084	3084	Overridable via capital.emergency_exit_buffer_pct
+AU3-OP-038	main.py	3084	3084	FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)
+AU3-OP-038	main.py	123	123	Overridable via capital.emergency_exit_buffer_pct
+AU3-OP-040	orders/order_placer.py	2189	2189	
+AU3-OP-040	orders/breakeven_manager.py	128	128	
+AU3-OP-040	orders/breakeven_manager.py	209	209	
+AU3-OP-040	orders/breakeven_manager.py	214	217	
+AU3-OP-041	core/config_loader.py	1675	1679	smart_tgt_enabled
+AU3-OP-047	orders/order_placer.py	3404	3404	subscribe()
+AU3-OP-052	core/schema.sql	304	311	superseded_by
+AU3-OP-052	config/expected_managers.yaml	22	23	Consumer: core/effect_telemetry (Phase B — NOT YET BUILT
+AU3-OP-052	config/expected_managers.yaml	22	23	effect_point
+AU3-OP-052	config/expected_managers.yaml	22	23	orders/smart_tgt_manager.py:588
+AU3-OP-052	config/expected_managers.yaml	22	23	superseded_by
+AU3-OP-052	orders/smart_tgt_manager.py	58	58	effect_point
+AU3-OP-052	orders/smart_tgt_manager.py	58	58	orders/smart_tgt_manager.py:588
+AU3-OP-052	orders/smart_tgt_manager.py	58	58	order_placer.py:949
+AU3-OP-052	orders/smart_tgt_manager.py	58	58	Consumer: core/effect_telemetry (Phase B — NOT YET BUILT
+AU3-OP-052	config/expected_managers.yaml	188	188	effect_point
+AU3-OP-052	config/expected_managers.yaml	188	188	orders/smart_tgt_manager.py:588
+AU3-OP-052	config/expected_managers.yaml	188	188	order_placer.py:949
+AU3-OP-052	config/expected_managers.yaml	188	188	capital.emergency_exit_buffer_pct
+AU3-OP-052	config/expected_managers.yaml	188	188	Consumer: core/effect_telemetry (Phase B — NOT YET BUILT
+AU3-OP-052	config/expected_managers.yaml	190	190	order_placer.py:949
+AU3-OP-052	config/expected_managers.yaml	190	190	capital.emergency_exit_buffer_pct
+AU3-OP-052	config/expected_managers.yaml	190	190	, stale: core/effect_telemetry.py exists and STM L58 imports it: AU3C-IS-014); EM L188 `effect_point`
+AU3-OP-052	orders/smart_tgt_manager.py	596	596	capital.emergency_exit_buffer_pct
+AU3-OP-052	orders/smart_tgt_manager.py	596	596	orders/smart_tgt_manager.py:588
+AU3-OP-052	orders/smart_tgt_manager.py	596	596	order_placer.py:949
+AU3-OP-052	orders/order_placer.py	961	961	capital.emergency_exit_buffer_pct
+AU3-OP-052	orders/order_placer.py	961	961	orders/smart_tgt_manager.py:588
+AU3-OP-052	orders/order_placer.py	961	961	order_placer.py:949
+AU3-OP-052	config/system_config.yaml	206	206	and the EM L190 reason
+AU3-OP-052	config/system_config.yaml	206	206	capital.emergency_exit_buffer_pct
+AU3-OP-052	core/config_loader.py	351	351	and the EM L190 reason
+AU3-OP-052	core/config_loader.py	351	351	capital.emergency_exit_buffer_pct
+AU3-OP-052	core/config_loader.py	374	379	and the EM L190 reason
+AU3-OP-052	core/config_loader.py	374	379	capital.emergency_exit_buffer_pct
+AU3-OP-052	orders/sl_breach_monitor.py	51	51	capital.emergency_exit_buffer_pct
+AU3-OP-054	orders/smart_tgt_manager.py	118	120	Starved today (protocol never assigned)
+AU3-OP-054	orders/smart_tgt_manager.py	118	120	the dormancy tripwire
+AU3-OP-054	orders/smart_tgt_manager.py	118	120	stop
+AU3-OP-054	orders/smart_tgt_manager.py	593	595	Starved today (protocol never assigned)
+AU3-OP-054	orders/smart_tgt_manager.py	593	595	the dormancy tripwire
+AU3-OP-054	orders/smart_tgt_manager.py	593	595	stop
+AU3-OP-054	orders/smart_tgt_manager.py	210	213	stop
+AU3-OP-054	orders/smart_tgt_manager.py	210	213	wait=True with a short timeout so any in-flight broker modify completes
+AU3-OP-054	orders/smart_tgt_manager.py	210	213	shutdown(wait=False, cancel_futures=True)
+AU3-OP-054	orders/smart_tgt_manager.py	210	213	Starved today (protocol never assigned)
+AU3-OP-054	orders/smart_tgt_manager.py	210	213	the dormancy tripwire
+AU3-OP-054	orders/smart_tgt_manager.py	219	219	shutdown(wait=False, cancel_futures=True)
+AU3-OP-054	orders/smart_tgt_manager.py	219	219	stop
+AU3-OP-054	orders/smart_tgt_manager.py	219	219	wait=True with a short timeout so any in-flight broker modify completes
+AU3-OP-057	main.py	2964	2969	
+AU3-OP-058	config/system_config.yaml	206	206	config/expected_managers.yaml
+AU3-OP-058	config/system_config.yaml	206	206	config/
+AU3-OP-058	config/system_config.yaml	206	206	capital.emergency_exit_buffer_pct
+AU3-OP-058	core/config_loader.py	351	351	config/expected_managers.yaml
+AU3-OP-058	core/config_loader.py	351	351	`config/` (all YAML and CSV, except `config/cron_registry.yaml`)
+AU3-OP-058	core/config_loader.py	351	351	capital.emergency_exit_buffer_pct
+AU3-OP-058	core/config_loader.py	374	379	config/expected_managers.yaml
+AU3-OP-058	core/config_loader.py	374	379	`config/` (all YAML and CSV, except `config/cron_registry.yaml`)
+AU3-OP-058	core/config_loader.py	374	379	capital.emergency_exit_buffer_pct
+AU3-OP-058	core/config_loader.py	66	66	`config/` (all YAML and CSV, except `config/cron_registry.yaml`)
+AU3-OP-058	core/config_loader.py	66	66	(SYS L206; CL L351, L374-L379; not passed to SBM); the registry file
+AU3-OP-059	data/live_feed.py	580	580	
+AU3-OP-068	PATHS.md	408	408	Per-strategy overrides are intentionally NOT supported here
+AU3-OP-068	PATHS.md	408	408	from strategy.
+AU3-OP-068	core/config_loader.py	1675	1679	Per-strategy overrides are intentionally NOT supported here
+AU3-OP-068	core/config_loader.py	1675	1679	from strategy.
+AU3-OP-068	core/config_loader.py	1675	1679	MARKET
+AU3-OP-078	core/config_loader.py	1675	1679	THIS IS A DECISION
+AU3-OP-078	docs/SYSTEM_MAP.md	82	82	THIS IS A DECISION
+AU3-OP-080	config/expected_managers.yaml	188	188	are stale at 970aabf (OP L961; STM L596), and EM L22-L23 is stale (AU3C-IS-014); the registry is not
+AU3-OP-080	config/expected_managers.yaml	188	188	order_placer.py:949
+AU3-OP-080	orders/order_placer.py	961	961	a telemetry expectation
+AU3-OP-080	orders/order_placer.py	961	961	reason:
+AU3-OP-080	orders/order_placer.py	961	961	order_placer.py:949
+AU3-OP-080	orders/smart_tgt_manager.py	596	596	a telemetry expectation
+AU3-OP-080	orders/smart_tgt_manager.py	596	596	reason:
+AU3-OP-080	orders/smart_tgt_manager.py	596	596	order_placer.py:949
+AU3-OP-080	config/expected_managers.yaml	22	23	a telemetry expectation
+AU3-OP-080	config/expected_managers.yaml	22	23	reason:
+AU3-OP-080	config/expected_managers.yaml	22	23	order_placer.py:949
+AU3-OP-080	config/expected_managers.yaml	204	206	reason:
+AU3-OP-080	config/expected_managers.yaml	204	206	exits thread CLOSED
+AU3-OP-080	config/expected_managers.yaml	204	206	a telemetry expectation
+AU4-OP-002	broker/order_monitor.py	891	892	timeout-based fallback for non-ENTRY legs stuck in PARTIAL
+AU4-OP-002	broker/order_monitor.py	891	892	exit legs are exempt
+AU4-OP-002	broker/order_monitor.py	891	892	Exit legs (SL/TGT/EOD) keep the timeout path
+AU4-OP-002	broker/order_monitor.py	942	944	Exit legs (SL/TGT/EOD) are exempt: they must remain open until price crosses or EOD squareoff handles cleanup
+AU4-OP-002	broker/order_monitor.py	942	944	(AU4-IS-064, MON L891-892) against
+AU4-OP-002	broker/order_monitor.py	1079	1081	Exit legs (SL/TGT/EOD) are exempt: they must remain open until price crosses or EOD squareoff handles cleanup
+AU4-OP-002	broker/order_monitor.py	894	908	
+AU4-OP-002	broker/order_monitor.py	942	977	
+AU4-OP-002	broker/order_monitor.py	979	979	
+AU4-OP-002	broker/order_monitor.py	1085	1086	
+AU4-OP-002	orders/order_placer.py	1939	1939	
+AU4-OP-002	orders/order_manager.py	148	171	
+AU4-OP-002	broker/order_monitor.py	891	892	
+AU4-OP-002	broker/order_monitor.py	942	944	
+AU4-OP-002	broker/order_monitor.py	979	979	
+AU4-OP-002	broker/order_monitor.py	1079	1086	
+AU4-OP-002	broker/order_monitor.py	1	49	
+AU4-OP-002	broker/order_monitor.py	1079	1081	they must remain open until price crosses or EOD squareoff handles cleanup
+AU4-OP-002	broker/order_monitor.py	1	49	
+AU4-OP-003	orders/order_placer.py	1775	1780	
+AU4-OP-004	broker/order_monitor.py	988	988	Update fill data with final values
+AU4-OP-004	broker/order_monitor.py	992	992	Update fill data with final values
+AU4-OP-004	ops_dashboard/backend/readers/db_reader.py	2465	2471	
+AU4-OP-005	broker/order_monitor.py	988	988	
+AU4-OP-006	orders/order_manager.py	149	150	broker-reported status snapshot
+AU4-OP-006	orders/order_manager.py	149	150	broker-authoritative snapshot
+AU4-OP-006	orders/order_manager.py	149	150	Update fill data with final values
+AU4-OP-006	orders/order_manager.py	149	150	pulled from `entry`
+AU4-OP-006	broker/order_monitor.py	1221	1222	broker-authoritative snapshot
+AU4-OP-006	broker/order_monitor.py	1221	1222	Update fill data with final values
+AU4-OP-006	broker/order_monitor.py	1221	1222	pulled from `entry`
+AU4-OP-006	broker/order_monitor.py	1221	1222	broker-reported status snapshot
+AU4-OP-006	broker/order_monitor.py	988	988	Update fill data with final values
+AU4-OP-006	broker/order_monitor.py	988	988	pulled from `entry`
+AU4-OP-006	broker/order_monitor.py	988	988	broker-reported status snapshot
+AU4-OP-006	broker/order_monitor.py	988	988	broker-authoritative snapshot
+AU4-OP-006	broker/order_monitor.py	1223	1223	, AU4-IS-068);
+AU4-OP-006	broker/order_monitor.py	1223	1223	entry
+AU4-OP-006	broker/order_monitor.py	988	992	
+AU4-OP-006	broker/order_monitor.py	1322	1326	
+AU4-OP-007	orders/order_manager.py	568	570	the not-yet-open PENDING* states fall through to rowcount == 0
+AU4-OP-007	orders/order_manager.py	568	570	or the trade never opened (PENDING*)
+AU4-OP-007	orders/order_manager.py	676	677	or the trade never opened (PENDING*)
+AU4-OP-007	orders/order_manager.py	676	677	DB already CLOSED, capital already released
+AU4-OP-007	orders/order_manager.py	676	677	the not-yet-open PENDING* states fall through to rowcount == 0
+AU4-OP-008	capital/kill_switch.py	1541	1541	
+AU4-OP-008	orders/order_placer.py	3824	3824	
+AU4-OP-008	core/state_store.py	1602	1602	
+AU4-OP-008	orders/structure_exit_manager.py	351	356	
+AU4-OP-010	orders/order_placer.py	824	832	direction=
+AU4-OP-010	orders/order_placer.py	824	832	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	824	832	not consulted
+AU4-OP-010	orders/order_placer.py	824	832	direction
+AU4-OP-010	orders/order_placer.py	1630	1638	direction=
+AU4-OP-010	orders/order_placer.py	1630	1638	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	1630	1638	not consulted
+AU4-OP-010	orders/order_placer.py	1630	1638	direction
+AU4-OP-010	orders/order_placer.py	1655	1663	direction=
+AU4-OP-010	orders/order_placer.py	1655	1663	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	1655	1663	not consulted
+AU4-OP-010	orders/order_placer.py	1655	1663	direction
+AU4-OP-010	orders/order_placer.py	2634	2642	direction=
+AU4-OP-010	orders/order_placer.py	2634	2642	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	2634	2642	not consulted
+AU4-OP-010	orders/order_placer.py	2634	2642	direction
+AU4-OP-010	orders/order_placer.py	2786	2794	direction=
+AU4-OP-010	orders/order_placer.py	2786	2794	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	2786	2794	not consulted
+AU4-OP-010	orders/order_placer.py	2786	2794	direction
+AU4-OP-010	orders/order_placer.py	3050	3058	direction=
+AU4-OP-010	orders/order_placer.py	3050	3058	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3050	3058	not consulted
+AU4-OP-010	orders/order_placer.py	3050	3058	direction
+AU4-OP-010	orders/order_placer.py	3071	3079	direction=
+AU4-OP-010	orders/order_placer.py	3071	3079	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3071	3079	not consulted
+AU4-OP-010	orders/order_placer.py	3071	3079	direction
+AU4-OP-010	orders/order_placer.py	3278	3286	direction=
+AU4-OP-010	orders/order_placer.py	3278	3286	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3278	3286	not consulted
+AU4-OP-010	orders/order_placer.py	3278	3286	direction
+AU4-OP-010	orders/order_placer.py	3708	3716	direction=
+AU4-OP-010	orders/order_placer.py	3708	3716	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3708	3716	not consulted
+AU4-OP-010	orders/order_placer.py	3708	3716	direction
+AU4-OP-010	orders/order_placer.py	3729	3737	direction=
+AU4-OP-010	orders/order_placer.py	3729	3737	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3729	3737	not consulted
+AU4-OP-010	orders/order_placer.py	3729	3737	direction
+AU4-OP-010	orders/order_placer.py	3977	3985	direction=
+AU4-OP-010	orders/order_placer.py	3977	3985	On exit legs these fields are populated for symmetry
+AU4-OP-010	orders/order_placer.py	3977	3985	not consulted
+AU4-OP-010	orders/order_placer.py	3977	3985	direction
+AU4-OP-010	orders/order_placer.py	488	492	these fields
+AU4-OP-010	orders/order_placer.py	488	492	so entry-fill handling can branch
+AU4-OP-010	orders/order_placer.py	488	492	order_protocol
+AU4-OP-010	orders/order_placer.py	488	492	direction
+AU4-OP-010	orders/order_placer.py	488	492	. The reading that the docstring describes the exit-leg protocol and direction as
+AU4-OP-010	orders/order_placer.py	488	490	so entry-fill handling can branch
+AU4-OP-010	orders/order_placer.py	488	490	order_protocol
+AU4-OP-010	orders/order_placer.py	488	490	direction
+AU4-OP-010	orders/order_placer.py	488	490	not consulted
+AU4-OP-010	orders/order_placer.py	488	490	these fields
+AU4-OP-010	orders/order_placer.py	484	486	so entry-fill handling can branch
+AU4-OP-010	orders/order_placer.py	484	486	order_protocol
+AU4-OP-010	orders/order_placer.py	484	486	direction
+AU4-OP-010	orders/order_placer.py	484	486	not consulted
+AU4-OP-010	orders/order_placer.py	484	486	these fields
+AU4-OP-011	orders/eod_squareoff.py	1336	1343	
+AU4-OP-011	orders/eod_squareoff.py	1686	1693	
+AU4-OP-011	core/state_store.py	1057	1077	
+AU4-OP-011	orders/order_placer.py	819	832	
+AU4-OP-011	orders/order_placer.py	2299	2299	
+AU4-OP-011	orders/order_manager.py	105	109	
+AU4-OP-012	orders/order_placer.py	4569	4569	self._om._store
+AU4-OP-013	orders/structure_exit_manager.py	413	418	_exit_on_break
+AU4-OP-013	orders/structure_exit_manager.py	413	418	SE5: EXITING → cancel resting SL+TGT → reverse-aware flatten. STRICT order; abort (and retry next candle) if EXITING cannot be marked.
+AU4-OP-013	orders/structure_exit_manager.py	413	418	Reverse-aware single-position flatten: marketable LIMIT (LTP ± emergency buffer), MARKET fallback
+AU4-OP-013	orders/structure_exit_manager.py	413	418	Best-effort — never raises.
+AU4-OP-013	orders/structure_exit_manager.py	301	302	cancel resting SL + TGT (so a late leg-fill can't re-open a naked pos)
+AU4-OP-013	orders/structure_exit_manager.py	301	302	_ltp
+AU4-OP-013	orders/structure_exit_manager.py	301	302	Fallback on any miss so a quote hiccup never blocks a guard
+AU4-OP-013	orders/structure_exit_manager.py	301	302	_exit_on_break
+AU4-OP-013	orders/structure_exit_manager.py	301	302	SE5: EXITING → cancel resting SL+TGT → reverse-aware flatten. STRICT order; abort (and retry next candle) if EXITING cannot be marked.
+AU4-OP-013	orders/structure_exit_manager.py	324	324	_ltp
+AU4-OP-013	orders/structure_exit_manager.py	324	324	Fallback on any miss so a quote hiccup never blocks a guard
+AU4-OP-013	orders/structure_exit_manager.py	324	324	Raises: ValueError: exit_side not
+AU4-OP-013	orders/structure_exit_manager.py	324	324	, or ltp <= 0.
+AU4-OP-013	orders/structure_exit_manager.py	324	324	(SEM L301-302), and step 2's purpose
+AU4-OP-013	orders/structure_exit_manager.py	635	636	Raises: ValueError: exit_side not
+AU4-OP-013	orders/structure_exit_manager.py	635	636	, or ltp <= 0.
+AU4-OP-013	orders/structure_exit_manager.py	635	636	_ltp
+AU4-OP-013	orders/structure_exit_manager.py	635	636	Fallback on any miss so a quote hiccup never blocks a guard
+AU4-OP-013	orders/price_math.py	141	142	_cancel_trade_resting_exits
+AU4-OP-013	orders/price_math.py	141	142	(SEM L635-636); A09's helper documents only
+AU4-OP-013	orders/price_math.py	141	142	, or ltp <= 0.
+AU4-OP-013	orders/structure_exit_manager.py	317	317	_cancel_trade_resting_exits
+AU4-OP-013	orders/structure_exit_manager.py	317	317	self._flatten_one(trade, symbol, is_long)
+AU4-OP-013	orders/structure_exit_manager.py	317	317	Raises: ValueError: exit_side not
+AU4-OP-013	orders/structure_exit_manager.py	317	317	, or ltp <= 0.
+AU4-OP-013	orders/structure_exit_manager.py	325	325	_cancel_trade_resting_exits
+AU4-OP-013	orders/structure_exit_manager.py	325	325	self._flatten_one(trade, symbol, is_long)
+AU4-OP-013	orders/structure_exit_manager.py	325	325	, or ltp <= 0.
+AU4-OP-013	orders/structure_exit_manager.py	328	328	self._flatten_one(trade, symbol, is_long)
+AU4-OP-013	orders/structure_exit_manager.py	328	328	ltp = self._ltp(symbol, fallback=0.0)
+AU4-OP-013	orders/structure_exit_manager.py	328	328	if ltp and ltp > 0:
+AU4-OP-013	orders/structure_exit_manager.py	328	328	_cancel_trade_resting_exits
+AU4-OP-013	orders/structure_exit_manager.py	436	436	ltp = self._ltp(symbol, fallback=0.0)
+AU4-OP-013	orders/structure_exit_manager.py	436	436	if ltp and ltp > 0:
+AU4-OP-013	orders/structure_exit_manager.py	436	436	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/structure_exit_manager.py	436	436	_cancel_trade_resting_exits
+AU4-OP-013	orders/structure_exit_manager.py	436	436	self._flatten_one(trade, symbol, is_long)
+AU4-OP-013	orders/structure_exit_manager.py	437	437	if ltp and ltp > 0:
+AU4-OP-013	orders/structure_exit_manager.py	437	437	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/structure_exit_manager.py	437	437	self._flatten_one(trade, symbol, is_long)
+AU4-OP-013	orders/structure_exit_manager.py	437	437	ltp = self._ltp(symbol, fallback=0.0)
+AU4-OP-013	orders/structure_exit_manager.py	438	438	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/structure_exit_manager.py	438	438	with no try around the call → L436
+AU4-OP-013	orders/structure_exit_manager.py	438	438	→ L437
+AU4-OP-013	orders/structure_exit_manager.py	444	458	round_to_tick(inf × (1 ∓ 0.01), tick,
+AU4-OP-013	orders/structure_exit_manager.py	444	458	Decimal(str(price))
+AU4-OP-013	orders/structure_exit_manager.py	444	458	→ L437
+AU4-OP-013	orders/structure_exit_manager.py	444	458	(true for +inf) → L438
+AU4-OP-013	orders/price_math.py	145	145	round_to_tick(inf × (1 ∓ 0.01), tick,
+AU4-OP-013	orders/price_math.py	145	145	Decimal(str(price))
+AU4-OP-013	orders/price_math.py	145	145	if ltp and ltp > 0:
+AU4-OP-013	orders/price_math.py	145	145	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/price_math.py	150	150	round_to_tick(inf × (1 ∓ 0.01), tick,
+AU4-OP-013	orders/price_math.py	150	150	Decimal(str(price))
+AU4-OP-013	orders/price_math.py	150	150	(d_price / d_tick).quantize(Decimal("1"), rounding=
+AU4-OP-013	orders/price_math.py	150	150	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/price_math.py	152	152	round_to_tick(inf × (1 ∓ 0.01), tick,
+AU4-OP-013	orders/price_math.py	152	152	Decimal(str(price))
+AU4-OP-013	orders/price_math.py	152	152	(d_price / d_tick).quantize(Decimal("1"), rounding=
+AU4-OP-013	orders/price_math.py	152	152	marketable_limit_price(exit_side, ltp, EMERGENCY_EXIT_BUFFER_PCT, tick)
+AU4-OP-013	orders/price_math.py	48	56	Decimal(str(price))
+AU4-OP-013	orders/price_math.py	48	56	(d_price / d_tick).quantize(Decimal("1"), rounding=
+AU4-OP-013	orders/price_math.py	48	56	, outside the place try (L444-458) → PM L145 lets +inf pass, L150 or L152 call
+AU4-OP-013	orders/price_math.py	331	347	on_1m_close
+AU4-OP-013	orders/price_math.py	331	347	structure_exit_manager.on_close_error
+AU4-OP-013	orders/price_math.py	331	347	_ltp
+AU4-OP-013	orders/price_math.py	331	347	float(getattr(q, "last_price", 0.0) or 0.0)
+AU4-OP-013	orders/price_math.py	331	347	_flatten_one
+AU4-OP-013	orders/price_math.py	331	347	_exit_on_break
+AU4-OP-013	orders/price_math.py	179	185	structure_exit_manager.on_close_error
+AU4-OP-013	orders/price_math.py	179	185	_ltp
+AU4-OP-013	orders/price_math.py	179	185	float(getattr(q, "last_price", 0.0) or 0.0)
+AU4-OP-013	orders/price_math.py	179	185	_exit_on_break
+AU4-OP-013	orders/price_math.py	179	185	on_1m_close
+AU4-OP-013	orders/price_math.py	644	644	last_price
+AU4-OP-013	orders/price_math.py	644	644	float()
+AU4-OP-013	orders/price_math.py	644	644	last_price
+AU4-OP-013	orders/price_math.py	637	640	last_price
+AU4-OP-013	orders/price_math.py	637	640	float()
+AU4-OP-013	orders/price_math.py	637	640	_ltp
+AU4-OP-013	orders/price_math.py	637	640	float(getattr(q, "last_price", 0.0) or 0.0)
+AU4-OP-013	broker/zerodha_adapter.py	1787	1787	at L644 lies outside its try (L637-640); the live adapter already casts
+AU4-OP-013	broker/zerodha_adapter.py	1787	1787	with
+AU4-OP-013	broker/zerodha_adapter.py	644	644	last_price
+AU4-OP-013	broker/zerodha_adapter.py	644	644	float()
+AU4-OP-013	broker/zerodha_adapter.py	1741	1755	last_price
+AU4-OP-013	broker/zerodha_adapter.py	1741	1755	float()
+AU4-OP-013	orders/structure_exit_manager.py	351	356	
+AU4-OP-013	orders/structure_exit_manager.py	365	410	
+AU4-OP-013	core/state_store.py	1207	1250	
+AU4-OP-013	orders/order_reconciler.py	1500	1551	
+AU4-OP-013	config/system_config.yaml	474	474	
+AU4-OP-013	orders/order_reconciler.py	1540	1545	
+AU4-OP-013	orders/order_reconciler.py	1553	1553	
+AU4-OP-013	orders/structure_exit_manager.py	301	347	
+AU4-OP-013	orders/structure_exit_manager.py	412	458	
+AU4-OP-013	orders/structure_exit_manager.py	634	645	
+AU4-OP-013	orders/price_math.py	30	57	
+AU4-OP-013	orders/price_math.py	127	153	
+AU4-OP-013	broker/zerodha_adapter.py	1741	1755	STM, BEM, SBM, SEM
+AU4-OP-013	broker/zerodha_adapter.py	1741	1755	+inf: a raise in Decimal rounding
+AU4-OP-013	broker/zerodha_adapter.py	1785	1787	STM, BEM, SBM, SEM
+AU4-OP-013	broker/zerodha_adapter.py	1785	1787	+inf: a raise in Decimal rounding
+AU4-OP-013	core/state_store.py	1207	1250	STM, BEM, SBM, SEM
+AU4-OP-013	core/state_store.py	1207	1250	+inf: a raise in Decimal rounding
+AU4-OP-013	orders/order_reconciler.py	1500	1553	STM, BEM, SBM, SEM
+AU4-OP-013	orders/order_reconciler.py	1500	1553	+inf: a raise in Decimal rounding
+AU4-OP-013	config/system_config.yaml	474	474	STM, BEM, SBM, SEM
+AU4-OP-013	config/system_config.yaml	474	474	+inf: a raise in Decimal rounding
+AU4-OP-013	config/system_config.yaml	634	634	structure_exit_enabled: false
+AU4-OP-013	config/system_config.yaml	1	85	
+AU4-OP-014	orders/order_placer.py	2277	2282	so a late fill can't re-open a naked position after we've already claimed the exit
+AU4-OP-014	orders/order_placer.py	2427	2428	read-back for caller (persisted truth)
+AU4-OP-014	orders/order_placer.py	2427	2428	(AU4-IS-046, OP L2277-2282); the OCO cancel exists
+AU4-OP-014	orders/order_manager.py	707	707	(AU4-IS-051, OP L2427-2428); close_trade returns the row
+AU4-OP-014	orders/order_placer.py	2284	2292	(AU4-IS-051, OP L2427-2428); close_trade returns the row
+AU4-OP-014	orders/order_manager.py	640	674	with self._store.transaction()
+AU4-OP-014	orders/order_manager.py	640	674	trade_closed
+AU4-OP-014	orders/order_manager.py	640	674	return self.get_trade(trade_id)
+AU4-OP-014	orders/order_manager.py	640	674	fetch_one
+AU4-OP-014	orders/order_manager.py	695	706	trade_closed
+AU4-OP-014	orders/order_manager.py	695	706	return self.get_trade(trade_id)
+AU4-OP-014	orders/order_manager.py	695	706	fetch_one
+AU4-OP-014	orders/order_manager.py	695	706	except Exception
+AU4-OP-014	orders/order_manager.py	695	706	log_exception
+AU4-OP-014	orders/order_manager.py	695	706	with self._store.transaction()
+AU4-OP-014	orders/order_manager.py	707	707	return self.get_trade(trade_id)
+AU4-OP-014	orders/order_manager.py	707	707	fetch_one
+AU4-OP-014	orders/order_manager.py	707	707	except Exception
+AU4-OP-014	orders/order_manager.py	707	707	log_exception
+AU4-OP-014	orders/order_manager.py	707	707	with self._store.transaction()
+AU4-OP-014	orders/order_manager.py	707	707	trade_closed
+AU4-OP-014	orders/order_manager.py	756	761	fetch_one
+AU4-OP-014	orders/order_manager.py	756	761	except Exception
+AU4-OP-014	orders/order_manager.py	756	761	log_exception
+AU4-OP-014	orders/order_manager.py	756	761	order_placer.close_trade_failed
+AU4-OP-014	orders/order_manager.py	756	761	trade_closed
+AU4-OP-014	orders/order_manager.py	756	761	return self.get_trade(trade_id)
+AU4-OP-014	orders/order_placer.py	2386	2392	except Exception
+AU4-OP-014	orders/order_placer.py	2386	2392	log_exception
+AU4-OP-014	orders/order_placer.py	2386	2392	order_placer.close_trade_failed
+AU4-OP-014	orders/order_placer.py	2386	2392	return self.get_trade(trade_id)
+AU4-OP-014	orders/order_placer.py	2386	2392	fetch_one
+AU4-OP-014	orders/order_placer.py	2404	2425	log_exception
+AU4-OP-014	orders/order_placer.py	2404	2425	order_placer.close_trade_failed
+AU4-OP-014	orders/order_placer.py	2433	2444	log_exception
+AU4-OP-014	orders/order_placer.py	2433	2444	order_placer.close_trade_failed
+AU4-OP-014	orders/order_placer.py	2448	2468	log_exception
+AU4-OP-014	orders/order_placer.py	2448	2468	order_placer.close_trade_failed
+AU4-OP-014	orders/order_placer.py	2472	2486	order_placer.close_trade_failed
+AU4-OP-014	orders/order_placer.py	2488	2526	
+AU4-OP-014	orders/order_placer.py	2468	2468	reconciler's CAPITAL_DRIFT check
+AU4-OP-014	orders/order_manager.py	640	707	reconciler's CAPITAL_DRIFT check
+AU4-OP-014	orders/order_manager.py	756	761	reconciler's CAPITAL_DRIFT check
+AU4-OP-014	orders/order_placer.py	2277	2292	
+AU4-OP-014	orders/order_placer.py	2369	2392	
+AU4-OP-014	orders/order_placer.py	2404	2526	
+AU4-OP-014	orders/order_placer.py	707	707	except Exception
+AU4-OP-020	orders/structure_exit_manager.py	436	438	never raises
+AU4-OP-020	orders/structure_exit_manager.py	418	418	never raises
+AU4-OP-022	orders/order_placer.py	491	492	_handle_exit_fill
+AU4-OP-022	orders/order_placer.py	491	492	side
+AU4-OP-022	orders/order_placer.py	491	492	sl_price
+AU4-OP-022	orders/order_placer.py	491	492	tgt_price
+AU4-OP-022	orders/order_placer.py	491	492	intent
+AU4-OP-022	orders/order_placer.py	491	492	direction
+AU4-OP-022	orders/order_placer.py	491	492	populated for symmetry but not consulted
+AU4-OP-022	orders/order_placer.py	484	492	side
+AU4-OP-022	orders/order_placer.py	484	492	sl_price
+AU4-OP-022	orders/order_placer.py	484	492	tgt_price
+AU4-OP-022	orders/order_placer.py	484	492	intent
+AU4-OP-022	orders/order_placer.py	484	492	fields are described as "populated for symmetry but not consulted" (OP L491-492), though
+AU4-OP-024	docs/closure_source_contract.md	41	48	
+AU4-OP-024	orders/order_manager.py	101	101	
+AU4-OP-024	orders/order_manager.py	627	627	
+AU4-OP-025	core/effect_telemetry.py	14	15	
+AU4-OP-025	core/effect_telemetry.py	24	26	
+AU4-OP-025	orders/eod_squareoff.py	11	13	
+AU4-OP-025	orders/eod_squareoff.py	37	37	
+AU4-OP-025	ops_dashboard/backend/readers/db_reader.py	2465	2471	
+AU4-OP-025	alerts/delivery.py	5	6	
+AU4-OP-025	alerts/delivery.py	32	38	
+AU4-OP-043	capital/kill_switch.py	1642	1646	must stay identical
+AU4-OP-043	capital/kill_switch.py	1600	1603	must stay identical
+AU5-OP-001	orders/price_math.py	248	249	
+AU5-OP-001	orders/price_math.py	52	57	
+AU5-OP-001	orders/price_math.py	53	53	
+AU5-OP-001	orders/price_math.py	56	56	
+AU5-OP-002	orders/price_math.py	244	245	
+AU5-OP-003	orders/cnc_gtt.py	123	141	
+AU5-OP-003	orders/cnc_gtt_monitor.py	336	357	
+AU5-OP-005	orders/order_reconciler.py	4434	4463	retry_tgt_for_trade
+AU5-OP-005	orders/order_reconciler.py	4434	4463	needs_tgt_retry
+AU5-OP-005	orders/order_reconciler.py	4458	4459	retry_tgt_for_trade
+AU5-OP-005	orders/order_reconciler.py	4458	4459	needs_tgt_retry
+AU5-OP-005	orders/order_reconciler.py	975	981	retry_tgt_for_trade
+AU5-OP-005	orders/tgt_retry_manager.py	313	313	retry_tgt_for_trade
+AU5-OP-007	orders/full_entry_engine.py	146	150	
+AU5-OP-008	orders/cnc_gtt_monitor.py	24	25	no positions
+AU5-OP-008	orders/cnc_gtt_monitor.py	24	25	no data
+AU5-OP-008	orders/cnc_gtt_monitor.py	24	25	a broker gather failure
+AU5-OP-008	orders/cnc_gtt_monitor.py	435	436	no positions
+AU5-OP-008	orders/cnc_gtt_monitor.py	435	436	no data
+AU5-OP-008	orders/cnc_gtt_monitor.py	435	436	a broker gather failure
+AU5-OP-008	orders/cnc_gtt_monitor.py	366	374	_gather()
+AU5-OP-008	orders/cnc_gtt_monitor.py	366	374	empty/empty/empty against a live ACTIVE row
+AU5-OP-008	orders/cnc_gtt_monitor.py	366	374	_handle_row
+AU5-OP-008	orders/cnc_gtt_monitor.py	366	374	_finalize_gtt_exit
+AU5-OP-008	orders/cnc_gtt_monitor.py	366	374	no data
+AU5-OP-008	orders/cnc_gtt_monitor.py	383	391	_gather()
+AU5-OP-008	orders/cnc_gtt_monitor.py	383	391	empty/empty/empty against a live ACTIVE row
+AU5-OP-008	orders/cnc_gtt_monitor.py	383	391	_handle_row
+AU5-OP-008	orders/cnc_gtt_monitor.py	383	391	_finalize_gtt_exit
+AU5-OP-008	orders/cnc_gtt_monitor.py	383	391	no data
+AU5-OP-008	tests/unit/test_paper_carry_blind_spot.py	127	142	In live the premise is false anyway
+AU5-OP-008	tests/unit/test_paper_carry_blind_spot.py	127	142	It does NOT change what the reconcile then does
+AU5-OP-009	orders/cnc_gtt_monitor.py	336	357	
+AU5-OP-009	orders/cnc_gtt_monitor.py	453	458	
+AU5-OP-012	orders/cnc_gtt_monitor.py	515	515	held
+AU5-OP-012	orders/cnc_gtt_monitor.py	519	519	held
+AU5-OP-012	orders/cnc_gtt_monitor.py	531	531	held
+AU5-OP-012	orders/cnc_gtt_monitor.py	541	541	held
+AU5-OP-013	orders/cnc_gtt_monitor.py	95	99	benign human GTTs that match the 0-trades case
+AU5-OP-013	orders/cnc_gtt_monitor.py	318	319	an input other than the established ones
+AU5-OP-013	orders/cnc_gtt_monitor.py	318	319	benign human GTTs that match the 0-trades case
+AU5-OP-013	orders/cnc_gtt_monitor.py	341	342	an input other than the established ones
+AU5-OP-013	orders/cnc_gtt_monitor.py	341	342	benign human GTTs that match the 0-trades case
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	55	55	NOT A DEFECT — latent / mitigated / clamped
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	55	55	needs_review
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	60	60	NOT A DEFECT — latent / mitigated / clamped
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	60	60	needs_review
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	21	21	NOT A DEFECT — latent / mitigated / clamped
+AU5-OP-015	docs/audit/wave7_triage_21jul2026.md	21	21	needs_review
+AU5-OP-015	orders/cnc_gtt_monitor.py	631	631	get_active_gtt_states
+AU5-OP-015	orders/cnc_gtt_monitor.py	631	631	delivery_trade_ids
+AU5-OP-015	orders/cnc_gtt_monitor.py	646	646	get_active_gtt_states
+AU5-OP-015	orders/cnc_gtt_monitor.py	646	646	delivery_trade_ids
+AU5-OP-015	core/state_store.py	2379	2382	delivery_trade_ids
+AU5-OP-015	core/state_store.py	2379	2382	get_active_gtt_states
+AU5-OP-015	orders/order_reconciler.py	866	869	(SS L2379-2382, ACTIVE only) never returns; and it says nothing on the reconciler consequence: ORC builds
+AU5-OP-015	orders/order_reconciler.py	882	884	bp is None
+AU5-OP-015	orders/order_reconciler.py	882	884	_check1_manual_close
+AU5-OP-015	orders/order_reconciler.py	882	884	delivery_trade_ids
+AU5-OP-015	orders/order_reconciler.py	886	888	_check1_manual_close
+AU5-OP-015	orders/order_reconciler.py	886	888	bp is None
+AU5-OP-015	orders/order_reconciler.py	1194	1194	bp is None
+AU5-OP-015	orders/order_reconciler.py	1194	1194	_check1_manual_close
+AU5-OP-015	orders/order_reconciler.py	860	863	_check1_manual_close
+AU5-OP-015	orders/order_reconciler.py	827	833	adopt_orphan_gtts
+AU5-OP-015	orders/cnc_gtt_monitor.py	159	159	adopt_orphan_gtts
+AU5-OP-015	orders/cnc_gtt_monitor.py	185	191	adopt_orphan_gtts
+AU5-OP-016	core/state_store.py	2395	2396	
+AU5-OP-017	core/state_store.py	2428	2436	
+AU5-OP-018	orders/cnc_gtt_monitor.py	214	220	
+AU5-OP-019	orders/cnc_gtt.py	140	141	place_for_fill
+AU5-OP-019	orders/cnc_gtt.py	145	149	place_for_fill
+AU5-OP-019	main.py	3039	3039	reconcile_once
+AU5-OP-019	main.py	3039	3039	start
+AU5-OP-019	main.py	3880	3880	start
+AU5-OP-019	main.py	3880	3880	reconcile_once
+AU5-OP-019	broker/zerodha_adapter.py	791	791	
+AU5-OP-023	orders/order_reconciler.py	438	439	
+AU5-OP-023	orders/order_reconciler.py	688	689	
+AU5-OP-023	orders/order_reconciler.py	706	707	
+AU5-OP-024	orders/order_placer.py	2909	2945	
+AU5-OP-030	orders/cnc_gtt.py	166	187	
+AU5-OP-031	orders/cnc_gtt_monitor.py	441	445	Y4: a broker gather failure DEFERS the cycle + alerts — it never crashes and never treats
+AU5-OP-031	orders/cnc_gtt_monitor.py	441	445	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	**Y4** broker-gather failure → defer+alert (never crash / never treat no-data as flat)
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	Y4: a broker gather failure DEFERS the cycle + alerts — it never crashes and never treats
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	no positions
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	Y4: a broker
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	gather failure DEFERS
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	no positions
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	L26); the prepass's own text:
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	no positions
+AU5-OP-031	docs/SYSTEM_MAP.md	1388	1388	(CGM L24-25; AU5-IS-027); SYSTEM_MAP's P2 entry:
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	Y4: a broker
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	gather failure DEFERS
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	L26); the prepass's own text:
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	**Y4** broker-gather failure → defer+alert (never crash / never treat no-data as flat)
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	24	gather failure DEFERS
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	24	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	24	L26); the prepass's own text:
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	24	(docs/SYSTEM_MAP.md L1388; AU5-IS-049) (the CGM quote spans CGM L24-26:
+AU5-OP-031	orders/cnc_gtt_monitor.py	25	25	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	25	25	L26); the prepass's own text:
+AU5-OP-031	orders/cnc_gtt_monitor.py	25	25	(docs/SYSTEM_MAP.md L1388; AU5-IS-049) (the CGM quote spans CGM L24-26:
+AU5-OP-031	orders/cnc_gtt_monitor.py	25	25	L24,
+AU5-OP-031	orders/cnc_gtt_monitor.py	26	26	Fail-safe: a broker gather failure defers (never crashes, never treats no-data as no-GTTs)
+AU5-OP-031	orders/cnc_gtt_monitor.py	26	26	L25,
+AU5-OP-031	orders/cnc_gtt_monitor.py	26	26	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	Never raises — a prepass failure must not stop the reconcile's own safety checks from running.
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	no positions
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	L26); the prepass's own text:
+AU5-OP-031	orders/order_reconciler.py	695	696	One blemish: `cnc_gtt_adoption: get_gtts failed: ReadTimeout` **1× (08-Jul), ERROR-swallowed, no alert** (IA-P4-05b)
+AU5-OP-031	orders/order_reconciler.py	695	696	Never raises — a prepass failure must not stop the reconcile's own safety checks from running.
+AU5-OP-031	docs/audit/integrity_audit_2026.md	1302	1303	adopt_orphan_gtts
+AU5-OP-031	docs/audit/integrity_audit_2026.md	1302	1303	get_gtts()
+AU5-OP-031	docs/audit/integrity_audit_2026.md	1302	1303	One blemish: `cnc_gtt_adoption: get_gtts failed: ReadTimeout` **1× (08-Jul), ERROR-swallowed, no alert** (IA-P4-05b)
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	get_gtts()
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	cnc_gtt_adoption: get_gtts failed
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	adopt_deferred:broker_unavailable
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	_alert
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	_run_gtt_adoption_prepass
+AU5-OP-031	docs/audit/integrity_audit_2026.md	173	177	adopt_orphan_gtts
+AU5-OP-031	docs/audit/integrity_audit_2026.md	691	707	adopt_orphan_gtts()
+AU5-OP-031	docs/audit/integrity_audit_2026.md	691	707	_alert
+AU5-OP-031	docs/audit/integrity_audit_2026.md	691	707	_run_gtt_adoption_prepass
+AU5-OP-031	docs/audit/integrity_audit_2026.md	705	705	_run_gtt_adoption_prepass
+AU5-OP-031	docs/audit/integrity_audit_2026.md	705	705	adopt_orphan_gtts()
+AU5-OP-031	docs/audit/integrity_audit_2026.md	706	707	_run_gtt_adoption_prepass
+AU5-OP-031	docs/audit/integrity_audit_2026.md	706	707	adopt_orphan_gtts()
+AU5-OP-031	orders/order_reconciler.py	833	833	L691-707 (calls
+AU5-OP-031	orders/order_reconciler.py	866	870	
+AU5-OP-031	orders/cnc_gtt_monitor.py	441	445	GTT reconcile deferred
+AU5-OP-031	orders/order_reconciler.py	335	335	GTT reconcile deferred
+AU5-OP-031	orders/order_reconciler.py	682	687	GTT reconcile deferred
+AU5-OP-031	orders/order_reconciler.py	833	833	GTT reconcile deferred
+AU5-OP-031	orders/order_reconciler.py	692	695	before CHECK1 can mis-close it
+AU5-OP-031	orders/cnc_gtt_monitor.py	164	167	before CHECK1 can mis-close it
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	+ alerts
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	a broker gather failure
+AU5-OP-031	orders/order_reconciler.py	695	696	+ alerts
+AU5-OP-031	orders/order_reconciler.py	695	696	a broker gather failure
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	a broker gather failure
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	a broker gather failure
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	25	+ alerts
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	DEFERS the cycle + alerts
+AU5-OP-031	orders/cnc_gtt_monitor.py	24	26	without excepting the prepass. INTERPRETATION (the scope reading): Y4 is a module-level statement of how
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	a broker gather failure
+AU5-OP-031	orders/cnc_gtt_monitor.py	170	171	DEFERS the cycle + alerts
+AU5-OP-031	tests/unit/test_cnc_gtt_adoption_fix183.py	223	232	test_broker_unavailable_defers
+AU5-OP-031	orders/order_reconciler.py	692	695	
+AU5-OP-031	orders/cnc_gtt_monitor.py	173	177	
+AU5-OP-031	orders/order_reconciler.py	691	707	
+AU5-OP-031	orders/order_reconciler.py	833	833	
+AU5-OP-031	orders/order_reconciler.py	1	46	
+AU5-OP-032	orders/cnc_gtt.py	71	72	
+AU5-OP-033	orders/cnc_gtt.py	9	12	Phase 1 scope
+AU5-OP-034	config/system_config.yaml	151	154	names the earlier
+AU5-OP-034	core/config_loader.py	2031	2036	delivery_enabled
+AU5-OP-034	core/config_loader.py	2031	2036	names the earlier
+AU5-OP-034	broker/zerodha_adapter.py	722	725	delivery_enabled
+AU5-OP-034	broker/zerodha_adapter.py	722	725	names the earlier
+AU5-OP-034	PATHS.md	351	351	delivery_enabled
+AU5-OP-034	PATHS.md	351	351	names the earlier
+AU5-OP-034	docs/SYSTEM_MAP.md	1388	1388	delivery_enabled
+AU5-OP-034	docs/SYSTEM_MAP.md	1388	1388	names the earlier
+AU5-OP-034	orders/cnc_gtt.py	2	2	delivery_enabled
+AU5-OP-034	orders/cnc_gtt_monitor.py	2	2	delivery_enabled
+AU5-OP-034	orders/cnc_gtt.py	71	72	delivery_enabled
+AU5-OP-035	orders/price_math.py	236	236	BUY leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP
+AU5-OP-035	orders/price_math.py	250	251	The two SELL LIMIT legs
+AU5-OP-035	orders/price_math.py	250	251	BUY leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP
+AU5-OP-035	orders/full_entry_engine.py	152	152	The two SELL LIMIT legs
+AU5-OP-035	orders/full_entry_engine.py	152	152	ascending: SL below, TGT above
+AU5-OP-035	orders/full_entry_engine.py	152	152	BUY leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP
+AU5-OP-035	orders/price_math.py	238	238	The two SELL LIMIT legs
+AU5-OP-035	orders/price_math.py	238	238	ascending: SL below, TGT above
+AU5-OP-035	broker/zerodha_adapter.py	694	694	The two SELL LIMIT legs
+AU5-OP-035	broker/zerodha_adapter.py	694	694	ascending: SL below, TGT above
+AU5-OP-035	broker/zerodha_adapter.py	718	718	ascending: SL below, TGT above
+AU5-OP-035	broker/zerodha_adapter.py	718	718	The two SELL LIMIT legs
+AU5-OP-035	core/schema.sql	1223	1223	The two SELL LIMIT legs
+AU5-OP-035	core/schema.sql	1223	1223	ascending: SL below, TGT above
+AU5-OP-036	orders/cnc_gtt_monitor.py	339	346	
+AU5-OP-037	orders/cnc_gtt_monitor.py	159	253	
+AU5-OP-038	main.py	2406	2406	delivery_enabled
+AU5-OP-038	main.py	2695	2698	delivery_enabled
+AU5-OP-038	main.py	3190	3211	force_intraday_only
+AU5-OP-038	main.py	3190	3211	trade_type
+AU5-OP-038	main.py	3190	3211	delivery_enabled
+AU5-OP-038	main.py	3458	3464	force_intraday_only
+AU5-OP-038	main.py	3458	3464	trade_type
+AU5-OP-038	main.py	3458	3464	delivery_enabled
+AU5-OP-038	core/config_auditor.py	271	296	force_intraday_only
+AU5-OP-038	core/config_auditor.py	271	296	trade_type
+AU5-OP-038	core/config_auditor.py	271	296	will trade
+AU5-OP-038	main.py	2697	2701	will trade
+AU5-OP-038	main.py	2697	2701	force_intraday_only
+AU5-OP-038	main.py	2697	2701	trade_type
+AU5-OP-038	main.py	3161	3179	will trade
+AU5-OP-038	main.py	3161	3179	force_intraday_only
+AU5-OP-038	main.py	3161	3179	trade_type
+AU5-OP-038	signals/signal_processor.py	959	963	force_intraday_only
+AU5-OP-038	signals/signal_processor.py	959	963	trade_type
+AU5-OP-038	signals/signal_processor.py	959	963	trade_type
+AU5-OP-038	signals/signal_processor.py	959	963	will trade
+AU5-OP-038	strategies/control.py	76	116	force_intraday_only
+AU5-OP-038	strategies/control.py	76	116	trade_type
+AU5-OP-038	strategies/control.py	76	116	will trade
+AU5-OP-038	strategies/loader.py	134	149	force_intraday_only
+AU5-OP-038	strategies/loader.py	134	149	trade_type
+AU5-OP-038	strategies/loader.py	134	149	will trade
+AU5-OP-038	core/config_auditor.py	192	201	force_intraday_only
+AU5-OP-038	core/config_auditor.py	192	201	trade_type
+AU5-OP-038	core/config_auditor.py	300	313	force_intraday_only
+AU5-OP-038	core/config_auditor.py	300	313	trade_type
+AU5-OP-039	orders/cnc_gtt.py	71	72	
+AU5-OP-039	orders/cnc_gtt.py	111	112	
+AU5-OP-040	orders/cnc_gtt.py	71	72	
+AU5-OP-040	orders/cnc_gtt.py	111	112	
+AU5-OP-041	orders/price_math.py	238	238	(exits a SHORT)
+AU5-OP-041	broker/zerodha_adapter.py	694	694	(exits a SHORT)
+AU5-OP-041	broker/zerodha_adapter.py	718	718	(exits a SHORT)
+AU5-OP-041	core/schema.sql	1223	1223	(exits a SHORT)
+AU5-OP-041	orders/price_math.py	236	236	(exits a SHORT)
+AU5-OP-041	orders/price_math.py	250	251	(exits a SHORT)
+AU5-OP-041	orders/full_entry_engine.py	152	152	(exits a SHORT)
+AU5-OP-042	orders/price_math.py	244	247	
+AU5-OP-042	orders/price_math.py	252	252	
+AU5-OP-042	broker/zerodha_adapter.py	739	739	
+AU5-OP-042	broker/rate_limiter.py	191	191	
+AU5-OP-042	broker/rate_limiter.py	215	215	
+AU5-OP-042	core/exceptions.py	243	243	
+AU5-OP-043	orders/order_reconciler.py	4434	4463	retry_tgt_for_trade
+AU5-OP-043	orders/order_reconciler.py	4434	4463	needs_tgt_retry
+AU5-OP-043	orders/order_reconciler.py	975	981	retry_tgt_for_trade
+AU5-OP-043	orders/order_reconciler.py	975	981	needs_tgt_retry
+AU5-OP-043	orders/tgt_retry_manager.py	313	313	retry_tgt_for_trade
+AU5-OP-044	orders/cnc_gtt_monitor.py	519	526	
+AU5-OP-044	orders/cnc_gtt_monitor.py	527	528	
+AU5-OP-044	orders/cnc_gtt_monitor.py	336	357	
+AU5-OP-044	orders/cnc_gtt_monitor.py	531	533	
+AU5-OP-044	orders/cnc_gtt_monitor.py	24	25	
+AU5-OP-044	orders/cnc_gtt_monitor.py	435	436	
+AU5-OP-044	orders/cnc_gtt_monitor.py	366	374	
+AU5-OP-044	orders/cnc_gtt_monitor.py	383	391	
+AU5-OP-045	main.py	3039	3039	
+AU5-OP-045	main.py	3880	3880	
+AU5-OP-045	orders/cnc_gtt.py	140	141	place_for_fill
+AU5-OP-045	orders/cnc_gtt.py	145	149	place_for_fill
+AU5-OP-046	orders/cnc_gtt.py	71	72	
+AU5-OP-046	orders/cnc_gtt.py	111	112	
+AU5-OP-047	main.py	3039	3039	
+AU5-OP-047	main.py	3880	3880	
+AU5-OP-047	orders/cnc_gtt.py	140	141	
+AU5-OP-047	orders/cnc_gtt.py	145	149	
+AU5-OP-048	orders/order_reconciler.py	4453	4463	needs_tgt_retry
+AU5-OP-048	orders/order_reconciler.py	975	981	needs_tgt_retry
+AU5-OP-048	orders/tgt_retry_manager.py	313	313	
+AU5-OP-048	orders/order_reconciler.py	691	707	
+AU5-OP-048	orders/order_reconciler.py	833	833	
+AU5-OP-048	orders/cnc_gtt_monitor.py	173	177	
+AU5-OP-058	orders/cnc_gtt_monitor.py	459	482	Fail-loud now
+AU5-OP-058	orders/cnc_gtt_monitor.py	459	482	NOT A DEFECT
+AU5-OP-058	docs/audit/wave7_triage_21jul2026.md	55	55	Fail-loud now
+AU5-OP-058	docs/audit/wave7_triage_21jul2026.md	55	55	NOT A DEFECT
+AU5-OP-058	docs/audit/wave7_triage_21jul2026.md	60	60	Fail-loud now
+AU5-OP-058	docs/audit/wave7_triage_21jul2026.md	60	60	NOT A DEFECT
+AU5-OP-058	orders/cnc_gtt_monitor.py	631	631	NOT A DEFECT
+AU5-OP-058	orders/cnc_gtt_monitor.py	646	646	NOT A DEFECT
+AU6-OP-001	core/schema.sql	738	738	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	orders/shadow_tracker.py	70	70	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	orders/shadow_tracker.py	34	34	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	config/system_config.yaml	505	505	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	config/system_config.yaml	18	19	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	config/system_config.yaml	15	15	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	?SH10	371	371	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	?SH10	228	228	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	orders/shadow_tracker.py	114	114	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	core/config_loader.py	1142	1142	SIMULATES innings 2 and 3 (up to 3 total)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	377	377	max_innings: int (default 3, validated 1-5)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	377	377	max_innings=3
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	377	377	Inning 3 completes -> no inning 4 (max_innings=3)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	267	267	max_innings=3
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	267	267	Inning 3 completes -> no inning 4 (max_innings=3)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	267	267	max_innings: int (default 3, validated 1-5)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	404	404	Inning 3 completes -> no inning 4 (max_innings=3)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	404	404	max_innings: int (default 3, validated 1-5)
+AU6-OP-001	docs/web_claude/01_module_instructions/modules_38_39_40_final.txt	404	404	max_innings=3
+AU6-OP-001	orders/shadow_tracker.py	70	70	(also L267 `max_innings=3` and L404
+AU6-OP-001	orders/shadow_tracker.py	70	70	) (AU6C-IS-016). This offers a reconciling reading: the
+AU6-OP-001	orders/shadow_tracker.py	34	34	max_innings=3
+AU6-OP-001	orders/shadow_tracker.py	34	34	Inning 3 completes -> no inning 4 (max_innings=3)
+AU6-OP-001	config/system_config.yaml	505	505	Inning 3 completes -> no inning 4 (max_innings=3)
+AU6-OP-001	core/schema.sql	738	738	inning_number
+AU6-OP-001	core/schema.sql	738	738	latent
+AU6-OP-001	core/schema.sql	738	738	(a) fails (no mechanism)
+AU6-OP-001	core/schema.sql	743	763	inning_number
+AU6-OP-001	core/schema.sql	743	763	latent
+AU6-OP-001	core/schema.sql	743	763	(a) fails (no mechanism)
+AU6-OP-001	core/schema.sql	761	761	latent
+AU6-OP-001	core/schema.sql	761	761	(a) fails (no mechanism)
+AU6-OP-001	core/schema.sql	761	761	inning_number
+AU6-OP-005	orders/shadow_tracker.py	779	780	A LONG position exits on the bid (where we'd sell)
+AU6-OP-005	orders/shadow_tracker.py	779	780	SL when (bid or ltp) <= sl_price
+AU6-OP-005	orders/shadow_tracker.py	779	780	] / hit = _check_hit(inning, ltp) / if hit: _close_inning(inning, ltp, exit_reason=hit)
+AU6-OP-005	orders/shadow_tracker.py	784	785	MATCH with a recorded conflict
+AU6-OP-005	orders/shadow_tracker.py	784	785	A LONG position exits on the bid (where we'd sell)
+AU6-OP-005	orders/shadow_tracker.py	784	785	SL when (bid or ltp) <= sl_price
+AU6-OP-006	orders/shadow_tracker.py	245	245	float(tick["last_price"])
+AU6-OP-006	orders/shadow_tracker.py	245	245	float
+AU6-OP-006	orders/shadow_tracker.py	245	245	L543, L551, L608 (
+AU6-OP-006	orders/shadow_tracker.py	245	245	) and L611-615 (cascade read), and
+AU6-OP-006	orders/shadow_tracker.py	248	249	float
+AU6-OP-006	orders/shadow_tracker.py	248	249	last_price
+AU6-OP-006	orders/shadow_tracker.py	248	249	outside its insert try (L481-513), none caught in ST (ST L245
+AU6-OP-006	orders/shadow_tracker.py	248	249	last_price
+AU6-OP-006	data/live_feed.py	293	300	last_price
+AU6-OP-006	data/live_feed.py	293	300	last_price
+AU6-OP-006	data/live_feed.py	293	300	float(tick["last_price"])
+AU6-OP-006	data/live_feed.py	293	300	float
+AU6-OP-006	data/live_feed.py	576	586	last_price
+AU6-OP-011	orders/shadow_tracker.py	263	265	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	263	265	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	263	265	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	263	265	_active_innings
+AU6-OP-011	orders/shadow_tracker.py	580	580	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	580	580	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	580	580	is_tracking
+AU6-OP-011	orders/shadow_tracker.py	580	580	_active_innings
+AU6-OP-011	signals/signal_processor.py	1992	1997	is_tracking
+AU6-OP-011	signals/signal_processor.py	1992	1997	_active_innings
+AU6-OP-011	signals/signal_processor.py	1992	1997	is_tracking
+AU6-OP-015	orders/slippage_recorder.py	139	139	round(ev.slippage_pct, 4) if ev.slippage_pct else None
+AU6-OP-015	broker/order_monitor.py	141	141	Returns 0.0 if expected == 0 to avoid ZeroDivisionError.
+AU6-OP-015	broker/order_monitor.py	143	144	Append-only raw FACTS only
+AU6-OP-015	broker/order_monitor.py	143	144	Returns 0.0 if expected == 0 to avoid ZeroDivisionError.
+AU6-OP-015	core/schema.sql	1043	1043	Append-only raw FACTS only
+AU6-OP-017	ops_dashboard/backend/readers/db_reader.py	1841	1845	UNKNOWN
+AU6-OP-017	orders/slippage_recorder.py	133	133	market_execution_context.leg
+AU6-OP-017	orders/slippage_recorder.py	133	133	UNKNOWN
+AU6-OP-017	orders/slippage_recorder.py	150	150	market_execution_context.leg
+AU6-OP-017	orders/slippage_recorder.py	177	177	market_execution_context.leg
+AU6-OP-017	core/schema.sql	1128	1128	market_execution_context.leg
+AU6-OP-018	orders/eod_squareoff.py	358	362	recover
+AU6-OP-018	orders/shadow_tracker.py	169	171	
+AU6-OP-020	modules_38_39_40_final.txt	282	284	If inning 1 ended with TGT AND trade.close_reason != 'EOD' AND still within market hours: Start inning 2.
+AU6-OP-020	modules_38_39_40_final.txt	282	284	no new innings after EOD
+AU6-OP-020	modules_38_39_40_final.txt	282	284	MATCH with a recorded conflict
+AU6-OP-020	kickoff_module_39.txt	7	11	Re-issued standalone because modules_38_39_40_final.txt wasn't archived on your side. This file contains everything needed to build Module 39.
+AU6-OP-020	kickoff_module_39.txt	7	11	(TGT only), and the kickoff told the builder
+AU6-OP-020	kickoff_module_39.txt	5	7	If exit_reason in (
+AU6-OP-020	kickoff_module_39.txt	5	7	) AND inning_number < max_innings AND market_windows.is_market_open(now)
+AU6-OP-020	kickoff_module_39.txt	5	7	Re-issued standalone because modules_38_39_40_final.txt wasn't archived on your side. This file contains everything needed to build Module 39.
+AU6-OP-020	kickoff_module_39.txt	83	85	exit_reason in ("SL", "TGT")
+AU6-OP-020	kickoff_module_39.txt	83	85	, L5-7) and says
+AU6-OP-020	kickoff_module_39.txt	83	85	) AND inning_number < max_innings AND market_windows.is_market_open(now)
+AU6-OP-020	orders/shadow_tracker.py	401	406	exit_reason in ("SL", "TGT")
+AU6-OP-020	orders/shadow_tracker.py	401	406	) AND inning_number < max_innings AND market_windows.is_market_open(now)
+AU6-OP-020	orders/shadow_tracker.py	331	333	exit_reason in ("SL", "TGT")
+AU6-OP-020	orders/shadow_tracker.py	604	609	exit_reason in ("SL", "TGT")
+AU6-OP-021	orders/shadow_tracker.py	150	152	contains everything needed to build Module 39
+AU6-OP-021	orders/shadow_tracker.py	150	152	Register in _active_innings dict under RLock
+AU6-OP-021	orders/shadow_tracker.py	527	527	contains everything needed to build Module 39
+AU6-OP-021	orders/shadow_tracker.py	527	527	Register in _active_innings dict under RLock
+AU6-OP-021	orders/shadow_tracker.py	5	7	contains everything needed to build Module 39
+AU6-OP-021	orders/shadow_tracker.py	580	580	is_tracking
+AU6-OP-021	orders/shadow_tracker.py	580	580	on_tick
+AU6-OP-021	orders/shadow_tracker.py	632	638	is_tracking
+AU6-OP-021	orders/shadow_tracker.py	632	638	on_tick
+AU6-OP-021	orders/shadow_tracker.py	216	216	is_tracking
+AU6-OP-021	orders/shadow_tracker.py	216	216	on_tick
+AU6-OP-021	orders/shadow_tracker.py	256	257	is_tracking
+AU6-OP-021	orders/shadow_tracker.py	256	257	on_tick
+AU6-OP-021	orders/shadow_tracker.py	442	442	is_tracking
+AU6-OP-021	orders/shadow_tracker.py	442	442	on_tick
+AU6-OP-021	orders/shadow_tracker.py	401	406	
+AU6-OP-022	orders/shadow_tracker.py	30	31	SH10 -- 4 state_store helpers: insert_inning, update_inning_close, get_innings_for_trade, get_innings_for_date.
+AU6-OP-022	orders/shadow_tracker.py	30	31	Module 40 may add a get_inning_summary_by_trade_and_date helper
+AU6-OP-022	orders/shadow_tracker.py	30	31	that's Module 40's concern.
+AU6-OP-022	core/state_store.py	2912	2913	The caller pivots this flat list into per-trade rows (the multi-inning report view — deferred to W13; formerly reports/daily_review.py, retired).
+AU6-OP-022	core/state_store.py	2912	2913	SH10 -- 4 state_store helpers: insert_inning, update_inning_close, get_innings_for_trade, get_innings_for_date.
+AU6-OP-022	core/state_store.py	2872	2887	get_innings_for_trade
+AU6-OP-022	core/state_store.py	2872	2887	get_innings_for_date
+AU6-OP-022	core/state_store.py	2872	2887	get_inning_summary_by_date
+AU6-OP-022	core/state_store.py	2872	2887	git grep -n
+AU6-OP-022	core/state_store.py	2889	2904	get_innings_for_date
+AU6-OP-022	core/state_store.py	2889	2904	get_inning_summary_by_date
+AU6-OP-022	core/state_store.py	2889	2904	git grep -n
+AU6-OP-022	core/state_store.py	2889	2904	get_innings_for_trade
+AU6-OP-022	core/state_store.py	2906	2942	get_inning_summary_by_date
+AU6-OP-022	core/state_store.py	2906	2942	git grep -n
+AU6-OP-022	core/state_store.py	2906	2942	get_innings_for_trade
+AU6-OP-022	core/state_store.py	2906	2942	get_innings_for_date
+AU6-OP-022	reports/daily_report.py	127	127	get_innings_for_date
+AU6-OP-022	reports/daily_report.py	127	127	); search:
+AU6-OP-022	orders/shadow_tracker.py	31	31	get_innings_for_date
+AU6-OP-022	docs/report_data_contract.md	421	421	get_innings_for_date
+AU6-OP-022	docs/report_data_contract.md	421	421	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	142	142	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	142	142	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	388	388	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	388	388	get_innings_for_trade
+AU6-OP-022	docs/phase_c_cutover_runbook.md	388	388	get_inning_summary_by_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	517	517	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	517	517	get_innings_for_trade
+AU6-OP-022	docs/phase_c_cutover_runbook.md	517	517	get_inning_summary_by_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	562	562	get_innings_for_date
+AU6-OP-022	docs/phase_c_cutover_runbook.md	562	562	get_innings_for_trade
+AU6-OP-022	docs/phase_c_cutover_runbook.md	562	562	get_inning_summary_by_date
+AU6-OP-022	core/state_store.py	2912	2913	innings
+AU6-OP-022	core/state_store.py	2912	2913	deferred to W13
+AU6-OP-022	core/state_store.py	2912	2913	retired
+AU6-OP-022	docs/report_data_contract.md	418	422	DEFER (Tier-2), safe: the `innings` data persists in the DB independent of any report and is fully backfillable via `state_store.get_inning_summary_by_date`
+AU6-OP-022	docs/report_data_contract.md	418	422	retired
+AU6-OP-022	docs/phase_c_cutover_runbook.md	141	142	backfillable via `state_store.get_inning_summary_by_date`). Deferred, no data lost.
+AU6-OP-022	docs/phase_c_cutover_runbook.md	141	142	get_innings_for_trade
+AU6-OP-022	docs/phase_c_cutover_runbook.md	141	142	innings
+AU6-OP-022	docs/phase_c_cutover_runbook.md	141	142	state_store.get_inning_summary_by_date
+AU6-OP-022	docs/SYSTEM_MAP.md	196	196	get_innings_for_trade
+AU6-OP-022	docs/SYSTEM_MAP.md	196	196	"), docs/phase_c_cutover_runbook.md L141-142 ("backfillable via
+AU6-OP-022	orders/shadow_tracker.py	30	31	). Deferred, no data lost.") and docs/SYSTEM_MAP.md L196 (the same) (AU6C-IS-004). For
+AU6-OP-022	A03_AUDIT_2026-11-10.md	2183	2196	
+AU6-OP-022	A03_AUDIT_2026-11-10.md	2912	2913	
+AU6-OP-022	reports/daily_report.py	127	127	get_inning_summary_by_date
+AU6-OP-022	reports/daily_report.py	127	127	get_innings_for_trade
+AU6-OP-022	reports/daily_report.py	127	127	get_innings_for_date
+AU6-OP-023	data/live_feed.py	594	596	
+AU6-OP-023	data/live_feed.py	602	618	tick callback fires on live_feed consumer thread
+AU6-OP-023	?SH14	256	258	tick callback fires on live_feed consumer thread
+AU6-OP-023	?SH14	256	258	on_tick
+AU6-OP-023	?SH5	119	126	on_tick
+AU6-OP-023	?SH5	119	126	tick callback fires on live_feed consumer thread
+AU6-OP-023	data/live_feed.py	30	32	registered callbacks via a bounded queue and single consumer thread (audit 3.3: no thread-per-callback)
+AU6-OP-023	data/live_feed.py	30	32	consumer thread may be dead or subscribers blocked
+AU6-OP-023	data/live_feed.py	30	32	on_tick
+AU6-OP-023	data/live_feed.py	306	308	consumer thread may be dead or subscribers blocked
+AU6-OP-023	data/live_feed.py	306	308	registered callbacks via a bounded queue and single consumer thread (audit 3.3: no thread-per-callback)
+AU6-OP-023	orders/order_placer.py	3433	3436	FIX-061: Callback for LiveFeed ticks to retry exit placement. Called when any tick arrives.
+AU6-OP-023	orders/order_placer.py	3433	3436	consumer thread may be dead or subscribers blocked
+AU6-OP-023	main.py	2964	2971	_tick_dispatcher
+AU6-OP-023	main.py	2964	2971	shadow_tracker.on_tick
+AU6-OP-023	main.py	2964	2971	subscribe
+AU6-OP-023	main.py	2964	2971	register_callback(self._on_ltp_tick_for_retry)
+AU6-OP-023	orders/order_placer.py	3404	3409	subscribe
+AU6-OP-023	orders/order_placer.py	3404	3409	register_callback(self._on_ltp_tick_for_retry)
+AU6-OP-023	orders/order_placer.py	3404	3409	LiveFeedManager
+AU6-OP-023	orders/order_placer.py	3404	3409	_tick_dispatcher
+AU6-OP-023	orders/order_placer.py	3404	3409	shadow_tracker.on_tick
+AU6-OP-023	orders/order_placer.py	3431	3475	on_tick
+AU6-OP-023	orders/order_placer.py	3431	3475	register_callback(self._on_ltp_tick_for_retry)
+AU6-OP-023	orders/order_placer.py	3431	3475	LiveFeedManager
+AU6-OP-023	data/live_feed.py	594	618	on_tick
+AU6-OP-023	data/live_feed.py	594	618	_close_inning
+AU6-OP-023	data/live_feed.py	594	618	on the same
+AU6-OP-023	orders/shadow_tracker.py	262	265	on_tick
+AU6-OP-023	orders/shadow_tracker.py	262	265	_close_inning
+AU6-OP-023	orders/shadow_tracker.py	262	265	BEGIN IMMEDIATE
+AU6-OP-023	orders/shadow_tracker.py	262	265	busy_timeout = 30000
+AU6-OP-023	orders/shadow_tracker.py	560	580	BEGIN IMMEDIATE
+AU6-OP-023	orders/shadow_tracker.py	560	580	busy_timeout = 30000
+AU6-OP-023	orders/shadow_tracker.py	560	580	is_market_open
+AU6-OP-023	orders/shadow_tracker.py	560	580	fetch_all
+AU6-OP-023	orders/shadow_tracker.py	560	580	on_tick
+AU6-OP-023	orders/shadow_tracker.py	560	580	_close_inning
+AU6-OP-023	core/state_store.py	2853	2853	BEGIN IMMEDIATE
+AU6-OP-023	core/state_store.py	2853	2853	busy_timeout = 30000
+AU6-OP-023	core/state_store.py	2853	2853	is_market_open
+AU6-OP-023	core/state_store.py	2853	2853	fetch_all
+AU6-OP-023	core/state_store.py	2853	2853	_start_simulated_inning
+AU6-OP-023	core/state_store.py	2853	2853	on_tick
+AU6-OP-023	core/state_store.py	2853	2853	_close_inning
+AU6-OP-023	core/state_store.py	531	531	busy_timeout = 30000
+AU6-OP-023	core/state_store.py	531	531	is_market_open
+AU6-OP-023	core/state_store.py	531	531	fetch_all
+AU6-OP-023	core/state_store.py	531	531	_start_simulated_inning
+AU6-OP-023	core/state_store.py	531	531	_close_inning
+AU6-OP-023	core/state_store.py	531	531	BEGIN IMMEDIATE
+AU6-OP-023	core/state_store.py	112	112	is_market_open
+AU6-OP-023	core/state_store.py	112	112	fetch_all
+AU6-OP-023	core/state_store.py	112	112	_start_simulated_inning
+AU6-OP-023	core/state_store.py	112	112	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	112	112	on a hit), L560-580 (UPDATE under the RLock through core/state_store.py L2853,
+AU6-OP-023	core/state_store.py	112	112	L531,
+AU6-OP-023	core/state_store.py	604	638	is_market_open
+AU6-OP-023	core/state_store.py	604	638	fetch_all
+AU6-OP-023	core/state_store.py	604	638	_start_simulated_inning
+AU6-OP-023	core/state_store.py	604	638	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	604	638	BEGIN IMMEDIATE
+AU6-OP-023	core/state_store.py	604	638	busy_timeout = 30000
+AU6-OP-023	core/state_store.py	608	608	fetch_all
+AU6-OP-023	core/state_store.py	608	608	_start_simulated_inning
+AU6-OP-023	core/state_store.py	608	608	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	608	608	_send_alert
+AU6-OP-023	core/state_store.py	608	608	busy_timeout = 30000
+AU6-OP-023	core/state_store.py	608	608	is_market_open
+AU6-OP-023	core/state_store.py	611	615	_start_simulated_inning
+AU6-OP-023	core/state_store.py	611	615	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	611	615	_send_alert
+AU6-OP-023	core/state_store.py	611	615	is_market_open
+AU6-OP-023	core/state_store.py	611	615	fetch_all
+AU6-OP-023	core/state_store.py	517	517	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	517	517	_send_alert
+AU6-OP-023	core/state_store.py	517	517	notifier.send
+AU6-OP-023	core/state_store.py	517	517	send
+AU6-OP-023	core/state_store.py	517	517	L608,
+AU6-OP-023	core/state_store.py	517	517	L611-615, the inning-2 INSERT in
+AU6-OP-023	core/state_store.py	599	601	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	599	601	_send_alert
+AU6-OP-023	core/state_store.py	599	601	notifier.send
+AU6-OP-023	core/state_store.py	599	601	send
+AU6-OP-023	core/state_store.py	599	601	fetch_all
+AU6-OP-023	core/state_store.py	599	601	_start_simulated_inning
+AU6-OP-023	core/state_store.py	689	742	_send_alert
+AU6-OP-023	core/state_store.py	689	742	notifier.send
+AU6-OP-023	core/state_store.py	689	742	send
+AU6-OP-023	core/state_store.py	689	742	_start_simulated_inning
+AU6-OP-023	core/state_store.py	689	742	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	705	708	notifier.send
+AU6-OP-023	core/state_store.py	705	708	send
+AU6-OP-023	core/state_store.py	705	708	# Alert outside lock (can be slow)
+AU6-OP-023	core/state_store.py	705	708	_send_alert
+AU6-OP-023	core/state_store.py	737	742	send
+AU6-OP-023	core/state_store.py	737	742	_send_alert
+AU6-OP-023	core/state_store.py	737	742	notifier.send
+AU6-OP-023	config/system_config.yaml	504	504	on_tick
+AU6-OP-023	config/system_config.yaml	504	504	shadow_tracker.enabled: false
+AU6-OP-023	orders/shadow_tracker.py	228	229	shadow_tracker.enabled: false
+AU6-OP-023	orders/shadow_tracker.py	228	229	on_tick
+AU6-OP-023	main.py	2964	2969	_tick_dispatcher
+AU6-OP-023	data/live_feed.py	602	618	_tick_dispatcher
+AU6-OP-023	data/live_feed.py	602	618	candle_store.on_tick
+AU6-OP-023	data/live_feed.py	602	618	shadow_tracker.on_tick
+AU6-OP-023	data/live_feed.py	602	618	live_feed
+AU6-OP-023	data/live_feed.py	602	618	live_feed
+AU6-OP-023	main.py	2964	2971	_tick_dispatcher
+AU6-OP-023	main.py	2964	2971	candle_store.on_tick
+AU6-OP-023	main.py	2964	2971	shadow_tracker.on_tick
+AU6-OP-023	main.py	2964	2971	live_feed
+AU6-OP-023	main.py	2964	2971	live_feed
+AU6-OP-023	main.py	3080	3080	_on_ltp_tick_for_retry
+AU6-OP-023	main.py	3080	3080	_consume_ticks
+AU6-OP-023	main.py	3080	3080	Single consumer thread
+AU6-OP-023	main.py	3080	3080	live_feed
+AU6-OP-023	main.py	3080	3080	live_feed
+AU6-OP-023	orders/order_placer.py	3407	3409	_consume_ticks
+AU6-OP-023	orders/order_placer.py	3407	3409	Single consumer thread
+AU6-OP-023	orders/order_placer.py	3407	3409	; the same
+AU6-OP-023	orders/order_placer.py	3407	3409	is passed to OP (main.py L3080); OP registers
+AU6-OP-023	data/live_feed.py	526	526	live-feed-consumer
+AU6-OP-023	data/live_feed.py	526	526	_consume_ticks
+AU6-OP-023	data/live_feed.py	526	526	Single consumer thread
+AU6-OP-023	data/live_feed.py	600	618	live-feed-consumer
+AU6-OP-023	data/live_feed.py	600	618	_close_inning
+AU6-OP-023	data/live_feed.py	600	618	_send_alert
+AU6-OP-023	data/live_feed.py	600	618	_consume_ticks
+AU6-OP-023	data/live_feed.py	600	618	Single consumer thread
+AU6-OP-023	data/live_feed.py	142	147	_close_inning
+AU6-OP-023	data/live_feed.py	142	147	_send_alert
+AU6-OP-023	data/live_feed.py	142	147	notifier.send
+AU6-OP-023	data/live_feed.py	142	147	, LF L526 onward) calls every live callback in list order on its own thread, each in its own try (LF L600-618); the thread is
+AU6-OP-023	orders/slippage_recorder.py	173	174	
+AU6-OP-023	orders/slippage_recorder.py	11	15	SAFETY: this NEVER blocks or affects trade execution. It subscribes ASYNC (dedicated background thread
+AU6-OP-023	orders/slippage_recorder.py	11	15	A recording failure can only lose a log row, never a trade.
+AU6-OP-023	core/schema.sql	1045	1046	Recording is best-effort + decoupled (async event subscribers) so it can NEVER block or fail trade execution.
+AU6-OP-023	core/schema.sql	1045	1046	it **can never block or fail trade execution**
+AU6-OP-023	docs/slippage_intelligence.md	5	7	it **can never block or fail trade execution**
+AU6-OP-023	docs/slippage_intelligence.md	5	7	H-24 / F.1: bumped from 1 to relax quote serialization under burst
+AU6-OP-023	docs/slippage_intelligence.md	5	7	Recording is best-effort + decoupled (async event subscribers) so it can NEVER block or fail trade execution.
+AU6-OP-023	config/broker_limits.yaml	14	14	H-24 / F.1: bumped from 1 to relax quote serialization under burst
+AU6-OP-023	config/broker_limits.yaml	14	14	; docs/slippage_intelligence.md L5-7
+AU6-OP-023	orders/slippage_recorder.py	113	113	OrderFilled
+AU6-OP-023	orders/slippage_recorder.py	113	113	get_quote_raw
+AU6-OP-023	orders/slippage_recorder.py	113	113	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	orders/slippage_recorder.py	150	150	get_quote_raw
+AU6-OP-023	orders/slippage_recorder.py	150	150	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	orders/slippage_recorder.py	150	150	OrderFilled
+AU6-OP-023	orders/slippage_recorder.py	157	159	get_quote_raw
+AU6-OP-023	orders/slippage_recorder.py	157	159	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	orders/slippage_recorder.py	157	159	OrderFilled
+AU6-OP-023	broker/zerodha_adapter.py	1818	1818	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	broker/zerodha_adapter.py	1818	1818	quote: burst: 3, rate_per_sec: 3
+AU6-OP-023	broker/zerodha_adapter.py	1818	1818	acquire
+AU6-OP-023	broker/zerodha_adapter.py	1818	1818	OrderFilled
+AU6-OP-023	broker/zerodha_adapter.py	1818	1818	get_quote_raw
+AU6-OP-023	broker/zerodha_adapter.py	262	262	quote: burst: 3, rate_per_sec: 3
+AU6-OP-023	broker/zerodha_adapter.py	262	262	acquire
+AU6-OP-023	broker/zerodha_adapter.py	262	262	max_wait_sec
+AU6-OP-023	broker/zerodha_adapter.py	262	262	get_quote_raw
+AU6-OP-023	broker/zerodha_adapter.py	262	262	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	config/broker_limits.yaml	13	15	quote: burst: 3, rate_per_sec: 3
+AU6-OP-023	config/broker_limits.yaml	13	15	acquire
+AU6-OP-023	config/broker_limits.yaml	13	15	max_wait_sec
+AU6-OP-023	config/broker_limits.yaml	13	15	get_quote_raw
+AU6-OP-023	config/broker_limits.yaml	13	15	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	broker/rate_limiter.py	177	225	acquire
+AU6-OP-023	broker/rate_limiter.py	177	225	max_wait_sec
+AU6-OP-023	broker/rate_limiter.py	177	225	self._rl.acquire(_CATEGORY_MAP["get_quote"])
+AU6-OP-023	broker/rate_limiter.py	177	225	quote: burst: 3, rate_per_sec: 3
+AU6-OP-023	broker/rate_limiter.py	152	152	_place_marketable_limit_exit
+AU6-OP-023	broker/rate_limiter.py	152	152	acquire
+AU6-OP-023	broker/rate_limiter.py	152	152	max_wait_sec
+AU6-OP-023	orders/eod_squareoff.py	1138	1138	_place_marketable_limit_exit
+AU6-OP-023	orders/eod_squareoff.py	1138	1138	_ltp
+AU6-OP-023	orders/eod_squareoff.py	1138	1138	_resolve_exit_price
+AU6-OP-023	orders/eod_squareoff.py	1138	1138	max_wait_sec
+AU6-OP-023	orders/eod_squareoff.py	1534	1534	_place_marketable_limit_exit
+AU6-OP-023	orders/eod_squareoff.py	1534	1534	_ltp
+AU6-OP-023	orders/eod_squareoff.py	1534	1534	_resolve_exit_price
+AU6-OP-023	orders/eod_squareoff.py	1534	1534	max_wait_sec
+AU6-OP-023	orders/structure_exit_manager.py	638	638	_ltp
+AU6-OP-023	orders/structure_exit_manager.py	638	638	_resolve_exit_price
+AU6-OP-023	orders/structure_exit_manager.py	638	638	_fetch_ltp
+AU6-OP-023	orders/structure_exit_manager.py	638	638	_check_liquidity
+AU6-OP-023	orders/structure_exit_manager.py	638	638	_place_marketable_limit_exit
+AU6-OP-023	orders/cnc_gtt_monitor.py	705	705	_resolve_exit_price
+AU6-OP-023	orders/cnc_gtt_monitor.py	705	705	_fetch_ltp
+AU6-OP-023	orders/cnc_gtt_monitor.py	705	705	_check_liquidity
+AU6-OP-023	orders/cnc_gtt_monitor.py	705	705	_place_marketable_limit_exit
+AU6-OP-023	orders/cnc_gtt_monitor.py	705	705	_ltp
+AU6-OP-023	capital/kill_switch.py	1355	1355	_fetch_ltp
+AU6-OP-023	capital/kill_switch.py	1355	1355	_check_liquidity
+AU6-OP-023	capital/kill_switch.py	1355	1355	_circuit_limits
+AU6-OP-023	capital/kill_switch.py	1355	1355	_ltp
+AU6-OP-023	capital/kill_switch.py	1355	1355	_resolve_exit_price
+AU6-OP-023	orders/order_placer.py	4051	4051	_fetch_ltp
+AU6-OP-023	orders/order_placer.py	4051	4051	_check_liquidity
+AU6-OP-023	orders/order_placer.py	4051	4051	_circuit_limits
+AU6-OP-023	orders/order_placer.py	4051	4051	get_quote
+AU6-OP-023	orders/order_placer.py	4051	4051	_ltp
+AU6-OP-023	orders/order_placer.py	4051	4051	_resolve_exit_price
+AU6-OP-023	orders/order_placer.py	4078	4078	_check_liquidity
+AU6-OP-023	orders/order_placer.py	4078	4078	_circuit_limits
+AU6-OP-023	orders/order_placer.py	4078	4078	get_quote
+AU6-OP-023	orders/order_placer.py	4078	4078	_resolve_exit_price
+AU6-OP-023	orders/order_placer.py	4078	4078	_fetch_ltp
+AU6-OP-023	orders/order_protocol_limit.py	256	256	_circuit_limits
+AU6-OP-023	orders/order_protocol_limit.py	256	256	get_quote
+AU6-OP-023	orders/order_protocol_limit.py	256	256	get_quote_raw
+AU6-OP-023	orders/order_protocol_limit.py	256	256	_fetch_ltp
+AU6-OP-023	orders/order_protocol_limit.py	256	256	_check_liquidity
+AU6-OP-023	broker/order_monitor.py	327	327	get_quote
+AU6-OP-023	broker/order_monitor.py	327	327	get_quote_raw
+AU6-OP-023	broker/order_monitor.py	327	327	_check_liquidity
+AU6-OP-023	broker/order_monitor.py	327	327	_circuit_limits
+AU6-OP-023	broker/order_monitor.py	1730	1730	get_quote_raw
+AU6-OP-023	broker/order_monitor.py	1730	1730	), orders/order_protocol_limit.py L256 (
+AU6-OP-023	broker/order_monitor.py	1730	1730	), broker/order_monitor.py L327 (the MARKET leg's expected price), all through
+AU6-OP-023	broker/order_monitor.py	1757	1757	get_quote_raw
+AU6-OP-023	broker/order_monitor.py	1757	1757	_circuit_limits
+AU6-OP-023	broker/order_monitor.py	1757	1757	get_quote
+AU6-OP-023	broker/order_monitor.py	1818	1818	get_quote
+AU6-OP-023	broker/order_monitor.py	1818	1818	get_quote_raw
+AU6-OP-023	main.py	3093	3101	shadow_tracker.enabled
+AU6-OP-023	orders/slippage_recorder.py	11	14	
+AU6-OP-023	core/schema.sql	1049	1049	TABLE 31: order_execution_log — one row per filled broker order/leg.
+AU6-OP-023	core/schema.sql	1049	1049	one row per filled order/leg
+AU6-OP-023	core/schema.sql	1049	1049	Written on
+AU6-OP-023	core/schema.sql	1049	1049	`OrderFilled` event (async)
+AU6-OP-023	docs/slippage_intelligence.md	11	14	one row per filled order/leg
+AU6-OP-023	docs/slippage_intelligence.md	11	14	Written on
+AU6-OP-023	docs/slippage_intelligence.md	11	14	`OrderFilled` event (async)
+AU6-OP-023	docs/slippage_intelligence.md	11	14	OrderFilled
+AU6-OP-023	docs/slippage_intelligence.md	11	14	TABLE 31: order_execution_log — one row per filled broker order/leg.
+AU6-OP-023	orders/slippage_recorder.py	5	5	order_execution_log -- one row per filled order/leg (on OrderFilled)
+AU6-OP-023	orders/slippage_recorder.py	5	5	`OrderFilled` event (async)
+AU6-OP-023	orders/slippage_recorder.py	5	5	OrderFilled
+AU6-OP-023	core/events.py	113	116	Emitted when an entry order fills partially (qty_filled > 0) then gets terminated before COMPLETE
+AU6-OP-023	orders/order_placer.py	1792	1795	the order never reached COMPLETE so OrderFilled did not fire
+AU6-OP-023	orders/order_placer.py	1792	1795	OrderFilled
+AU6-OP-023	orders/order_placer.py	1792	1795	PositionClosed
+AU6-OP-023	orders/order_placer.py	1792	1795	Emitted when an entry order fills partially (qty_filled > 0) then gets terminated before COMPLETE
+AU6-OP-023	orders/slippage_recorder.py	113	114	OrderFilled
+AU6-OP-023	orders/slippage_recorder.py	113	114	PositionClosed
+AU6-OP-023	orders/slippage_recorder.py	113	114	_handle_terminal
+AU6-OP-023	orders/slippage_recorder.py	113	114	entry.filled_qty > 0
+AU6-OP-023	orders/slippage_recorder.py	113	114	OrderPartiallyTerminated
+AU6-OP-023	orders/slippage_recorder.py	113	114	; OP's docstring orders/order_placer.py L1792-1795:
+AU6-OP-023	broker/order_monitor.py	1022	1050	_handle_terminal
+AU6-OP-023	broker/order_monitor.py	1022	1050	entry.filled_qty > 0
+AU6-OP-023	broker/order_monitor.py	1022	1050	OrderPartiallyTerminated
+AU6-OP-023	broker/order_monitor.py	1022	1050	CANCELLED
+AU6-OP-023	broker/order_monitor.py	1022	1050	FAILED
+AU6-OP-023	broker/order_monitor.py	1022	1050	EXPIRED
+AU6-OP-023	broker/order_monitor.py	1022	1050	OrderFilled
+AU6-OP-023	broker/order_monitor.py	1022	1050	PositionClosed
+AU6-OP-023	broker/order_monitor.py	928	931	FIX-028
+AU6-OP-023	broker/order_monitor.py	928	931	Naked position protection: OrderPlacer subscribes and places exits for the filled quantity
+AU6-OP-023	broker/order_monitor.py	928	931	FAILED
+AU6-OP-023	broker/order_monitor.py	928	931	EXPIRED
+AU6-OP-023	broker/order_monitor.py	966	969	FIX-028
+AU6-OP-023	broker/order_monitor.py	966	969	Naked position protection: OrderPlacer subscribes and places exits for the filled quantity
+AU6-OP-023	broker/order_monitor.py	966	969	FAILED
+AU6-OP-023	broker/order_monitor.py	966	969	EXPIRED
+AU6-OP-023	core/events.py	110	127	FIX-028
+AU6-OP-023	core/events.py	110	127	Naked position protection: OrderPlacer subscribes and places exits for the filled quantity
+AU6-OP-023	core/events.py	110	127	FAILED
+AU6-OP-023	core/events.py	110	127	EXPIRED
+AU6-OP-023	orders/order_placer.py	697	697	OrderFilled
+AU6-OP-023	orders/order_placer.py	697	697	FIX-028
+AU6-OP-023	orders/order_placer.py	697	697	Naked position protection: OrderPlacer subscribes and places exits for the filled quantity
+AU6-OP-023	orders/order_placer.py	1788	1800	OrderFilled
+AU6-OP-023	broker/order_monitor.py	1000	1000	order_execution_log
+AU6-OP-023	broker/order_monitor.py	1000	1000	market_execution_context
+AU6-OP-023	broker/order_monitor.py	1000	1000	OrderFilled
+AU6-OP-023	broker/zerodha_adapter.py	2394	2394	order_execution_log
+AU6-OP-023	broker/zerodha_adapter.py	2394	2394	market_execution_context
+AU6-OP-023	broker/zerodha_adapter.py	2394	2394	OrderFilled
+AU6-OP-023	docs/slippage_intelligence.md	57	68	OrderFilled
+AU6-OP-023	docs/slippage_intelligence.md	57	68	PositionClosed
+AU6-OP-026	orders/shadow_tracker.py	263	265	is_tracking
+AU6-OP-026	orders/shadow_tracker.py	263	265	_active_innings
+AU6-OP-026	orders/shadow_tracker.py	580	580	is_tracking
+AU6-OP-026	orders/shadow_tracker.py	580	580	_active_innings
+AU6-OP-026	signals/signal_processor.py	1992	1997	_active_innings
+AU6-OP-026	signals/signal_processor.py	1992	1997	is_tracking
+AU6-OP-027	reports/daily_report.py	127	127	get_inning_summary_by_date
+AU6-OP-027	reports/daily_report.py	127	127	get_innings_for_date
+AU6-OP-027	core/state_store.py	2912	2913	get_innings_for_trade
+AU6-OP-027	core/state_store.py	2912	2913	is called at reports/daily_report.py L127), but
+AU6-OP-027	docs/report_data_contract.md	418	422	get_innings_for_trade
+AU6-OP-027	docs/report_data_contract.md	418	422	get_inning_summary_by_date
+AU6-OP-027	docs/phase_c_cutover_runbook.md	141	142	get_innings_for_trade
+AU6-OP-027	docs/SYSTEM_MAP.md	196	196	get_innings_for_trade
+AU6-OP-027	orders/shadow_tracker.py	30	31	get_innings_for_trade
+AU6-OP-028	reports/daily_report.py	127	127	get_inning_summary_by_date
+AU6-OP-028	reports/daily_report.py	127	127	get_innings_for_trade
+AU6-OP-028	reports/daily_report.py	127	127	get_innings_for_date
+AU6-OP-029	orders/shadow_tracker.py	403	403	1 < self._max_innings
+AU6-OP-030	orders/shadow_tracker.py	606	606	fetch_all
+AU6-OP-030	orders/shadow_tracker.py	606	606	inning.inning_number < self._max_innings
+AU6-OP-031	orders/shadow_tracker.py	245	245	last_price
+AU6-OP-031	orders/shadow_tracker.py	245	245	release_used
+AU6-OP-031	orders/shadow_tracker.py	245	245	A09 (index L129)
+AU6-OP-031	orders/shadow_tracker.py	248	249	last_price
+AU6-OP-031	orders/shadow_tracker.py	248	249	release_used
+AU6-OP-031	orders/shadow_tracker.py	248	249	A09 (index L129)
+AU6-OP-031	data/live_feed.py	293	300	last_price
+AU6-OP-031	data/live_feed.py	293	300	A09 (index L129)
+AU6-OP-031	data/live_feed.py	576	586	last_price
+AU6-OP-034	main.py	774	817	
+AU6-OP-034	main.py	797	797	
+AU6-OP-034	capital/kill_switch.py	1355	1355	
+AU6-OP-035	core/effect_telemetry.py	279	300	
+AU6-OP-037	modules_38_39_40_final.txt	299	300	
+AU7-OP-003	docs/SYSTEM_MAP.md	1075	1077	
+AU7-OP-004	capital/kill_switch.py	1526	1531	(every decision is re-derived
+AU7-OP-004	capital/kill_switch.py	1532	1532	(every decision is re-derived
+AU7-OP-005	capital/kill_switch.py	954	964	
+AU7-OP-005	capital/kill_switch.py	1521	1557	
+AU7-OP-006	orders/order_placer.py	3818	3818	mirror kill_switch.py:956-963
+AU7-OP-006	orders/order_placer.py	3818	3818	FIX-179 (v29)
+AU7-OP-006	orders/order_placer.py	3958	3958	mirror kill_switch.py:956-963
+AU7-OP-006	orders/order_placer.py	3958	3958	FIX-179 (v29)
+AU7-OP-006	capital/kill_switch.py	1522	1522	mirror kill_switch.py:956-963
+AU7-OP-006	capital/kill_switch.py	1522	1522	FIX-179 (v29)
+AU7-OP-006	orders/structure_exit_manager.py	350	350	FIX-179 (v29)
+AU7-OP-006	orders/structure_exit_manager.py	350	350	mirror kill_switch.py:956-963
+AU7-OP-006	core/schema.sql	155	155	mirror kill_switch.py:956-963
+AU7-OP-006	core/schema.sql	155	155	FIX-179 (v29)
+AU7-OP-007	orders/order_placer.py	4524	4526	
+AU7-OP-007	orders/order_placer.py	4527	4528	
+AU7-OP-007	orders/order_placer.py	4520	4523	
+AU7-OP-007	orders/order_placer.py	4527	4528	
+AU7-OP-011	orders/order_placer.py	1810	1815	Not our trade or already handled
+AU7-OP-011	orders/slippage_recorder.py	113	113	Not our trade or already handled
+AU7-OP-012	orders/order_placer.py	1779	1779	position is live with NO SL. This is a capital-protection breach
+AU7-OP-012	orders/order_placer.py	2852	2853	position is live with NO SL. This is a capital-protection breach
+AU7-OP-012	orders/order_placer.py	790	794	intended against actual
+AU7-OP-012	orders/order_placer.py	790	794	position is live with NO SL. This is a capital-protection breach
+AU7-OP-013	main.py	1575	1579	latent
+AU7-OP-013	main.py	1575	1579	_shutdown
+AU7-OP-015	orders/smart_tgt_manager.py	3976	3976	
+AU7-OP-015	orders/tgt_retry_manager.py	3977	3977	
+AU7-OP-015	orders/tgt_retry_manager.py	3976	3976	_shutdown
+AU7-OP-015	orders/tgt_retry_manager.py	3977	3977	_shutdown
+AU7-OP-015	orders/tgt_retry_manager.py	1753	1753	_shutdown
+AU7-OP-015	orders/tgt_retry_manager.py	1758	1758	_shutdown
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	Clean shutdown order (reverse of start):
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	5. smart_tgt.stop()
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	6. order_reconciler.stop()
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	7. order_monitor.stop()
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	8. live_feed.disconnect()
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	11. store.close()
+AU7-OP-015	docs/web_claude/01_module_instructions/module_34_main.txt	299	317	_shutdown
+AU7-OP-015	A01_AUDIT_2026-11-05.md	391	391	reverse of start
+AU7-OP-015	A01_AUDIT_2026-11-05.md	391	391	8. live_feed.disconnect()
+AU7-OP-015	A01_AUDIT_2026-11-05.md	391	391	11. store.close()
+AU7-OP-015	A01_AUDIT_2026-11-05.md	298	298	reverse of start
+AU7-OP-015	A01_AUDIT_2026-11-05.md	298	298	8. live_feed.disconnect()
+AU7-OP-015	A01_AUDIT_2026-11-05.md	298	298	11. store.close()
+AU7-OP-017	?STUDY	973	973	
+AU7-OP-018	scripts/alert_watcher.py	5	8	Finds .flag sentinel files written by alerts/critical.py, sends each via SMTP email
+AU7-OP-018	scripts/alert_watcher.py	5	8	.flag
+AU7-OP-018	scripts/alert_watcher.py	7	8	Finds .flag sentinel files written by alerts/critical.py, sends each via SMTP email
+AU7-OP-018	scripts/alert_watcher.py	7	8	.flag
+AU7-OP-020	orders/order_placer.py	818	832	
+AU7-OP-020	orders/eod_squareoff.py	1336	1343	) and G5b's recovery SL (ORC L3339-3350, `insert_order(
+AU7-OP-020	orders/eod_squareoff.py	1336	1343	leg=
+AU7-OP-020	orders/order_reconciler.py	3098	3098	) and G5b's recovery SL (ORC L3339-3350, `insert_order(
+AU7-OP-020	orders/order_reconciler.py	3098	3098	leg=
+AU7-OP-020	orders/order_reconciler.py	3098	3098	), so a later fill of such an order closes the trade through OP's exit-fill handler
+AU7-OP-020	orders/order_reconciler.py	3339	3350	insert_order(
+AU7-OP-020	orders/order_reconciler.py	3339	3350	leg="SL"
+AU7-OP-020	orders/order_reconciler.py	3339	3350	_handle_exit_fill
+AU7-OP-020	orders/order_placer.py	403	404	
+AU7-OP-020	orders/eod_squareoff.py	11	13	Publishes PositionClosed via order_monitor fill flow (not directly).
+AU7-OP-020	orders/eod_squareoff.py	11	13	Does NOT call fund_manager on exit fills (order_monitor's flow)
+AU7-OP-020	orders/eod_squareoff.py	37	37	Publishes PositionClosed via order_monitor fill flow (not directly).
+AU7-OP-020	orders/eod_squareoff.py	37	37	Does NOT call fund_manager on exit fills (order_monitor's flow)
+AU7-OP-023	orders/price_math.py	56	56	(d_price / d_tick).quantize(
+AU7-OP-023	orders/price_math.py	56	56	) * d_tick
+AU7-OP-023	orders/price_math.py	56	56	_round_down_to_tick
+AU7-OP-023	orders/price_math.py	56	56	0 * Infinity
+AU7-OP-023	broker/slippage_engine.py	157	157	_round_down_to_tick
+AU7-OP-023	broker/slippage_engine.py	157	157	0 * Infinity
+AU7-OP-023	broker/slippage_engine.py	157	157	(d_price / d_tick).quantize(
+AU7-OP-023	broker/slippage_engine.py	157	157	) * d_tick
+AU7-OP-030	orders/cnc_gtt_monitor.py	553	554	already finalised by another observer (or already terminal) — just ensure the gtt_state row is cleaned so it stops being reconciled.
+AU7-OP-030	core/state_store.py	2424	2428	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	2424	2428	Returns True iff THIS call transitioned the row — a duplicate observer (postback + reconcile, 3.5e) gets False and MUST NOT double-release capital.
+AU7-OP-030	core/state_store.py	2424	2428	already finalised by another observer (or already terminal) — just ensure the gtt_state row is cleaned so it stops being reconciled.
+AU7-OP-030	orders/order_manager.py	661	661	_finalize_gtt_exit
+AU7-OP-030	orders/order_manager.py	661	661	if not self._store.mark_trade_closed_gtt(
+AU7-OP-030	core/state_store.py	1818	1818	_finalize_gtt_exit
+AU7-OP-030	core/state_store.py	1818	1818	if not self._store.mark_trade_closed_gtt(
+AU7-OP-030	core/state_store.py	1818	1818	gtt_id
+AU7-OP-030	core/state_store.py	544	556	if not self._store.mark_trade_closed_gtt(
+AU7-OP-030	core/state_store.py	544	556	set_gtt_state_status(r["gtt_id"], "CLEANED",
+AU7-OP-030	core/state_store.py	544	556	return f"gtt_exit_dup:{symbol}"
+AU7-OP-030	core/state_store.py	544	556	_finalize_gtt_exit
+AU7-OP-030	core/state_store.py	552	552	set_gtt_state_status(r["gtt_id"], "CLEANED",
+AU7-OP-030	core/state_store.py	552	552	return f"gtt_exit_dup:{symbol}"
+AU7-OP-030	core/state_store.py	552	552	_finalize_gtt_exit
+AU7-OP-030	core/state_store.py	552	552	if not self._store.mark_trade_closed_gtt(
+AU7-OP-030	core/state_store.py	555	555	return f"gtt_exit_dup:{symbol}"
+AU7-OP-030	core/state_store.py	555	555	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	555	555	if not self._store.mark_trade_closed_gtt(
+AU7-OP-030	core/state_store.py	555	555	set_gtt_state_status(r["gtt_id"], "CLEANED",
+AU7-OP-030	core/state_store.py	556	556	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	556	556	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	556	556	set_gtt_state_status(r["gtt_id"], "CLEANED",
+AU7-OP-030	core/state_store.py	556	556	return f"gtt_exit_dup:{symbol}"
+AU7-OP-030	core/state_store.py	558	558	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	558	558	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	558	558	_mark_trade_exiting
+AU7-OP-030	core/state_store.py	558	558	(L555) and
+AU7-OP-030	core/state_store.py	558	558	gtt_exit_dup:{symbol}
+AU7-OP-030	core/state_store.py	2423	2437	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	2423	2437	_mark_trade_exiting
+AU7-OP-030	core/state_store.py	2423	2437	return f"gtt_exit_dup:{symbol}"
+AU7-OP-030	core/state_store.py	2423	2437	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	2433	2433	_mark_trade_exiting
+AU7-OP-030	core/state_store.py	2433	2433	mark_trade_closed_gtt
+AU7-OP-030	core/state_store.py	2433	2433	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	3817	3829	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	3817	3829	_mark_trade_exiting
+AU7-OP-030	core/state_store.py	3894	3894	HARD_KILL flattens intraday only
+AU7-OP-030	core/state_store.py	3894	3894	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	3894	3894	_mark_trade_exiting
+AU7-OP-030	core/state_store.py	3960	3960	HARD_KILL flattens intraday only
+AU7-OP-030	core/state_store.py	3960	3960	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	core/state_store.py	3960	3960	_mark_trade_exiting
+AU7-OP-030	orders/structure_exit_manager.py	349	363	HARD_KILL flattens intraday only
+AU7-OP-030	orders/structure_exit_manager.py	349	363	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-030	orders/structure_exit_manager.py	349	363	_mark_trade_exiting
+AU7-OP-030	orders/structure_exit_manager.py	1521	1557	HARD_KILL flattens intraday only
+AU7-OP-030	orders/structure_exit_manager.py	1521	1557	(L2433). EXITING writers: OP
+AU7-OP-030	capital/kill_switch.py	1748	1760	HARD_KILL flattens intraday only
+AU7-OP-030	orders/order_reconciler.py	866	866	
+AU7-OP-030	core/state_store.py	1818	1818	
+AU7-OP-030	orders/order_reconciler.py	955	955	
+AU7-OP-030	orders/order_reconciler.py	1524	1524	
+AU7-OP-030	config/system_config.yaml	634	634	modify_gtt
+AU7-OP-030	orders/cnc_gtt.py	123	137	modify_gtt
+AU7-OP-031	main.py	3134	3134	broker_orders_fn=broker_adapter.get_open_orders
+AU7-OP-031	main.py	3134	3134	self._broker_orders_fn
+AU7-OP-031	main.py	3134	3134	get_open_orders
+AU7-OP-031	main.py	3134	3134	broker_orders_fn
+AU7-OP-031	orders/order_reconciler.py	958	958	broker_orders_fn=broker_adapter.get_open_orders
+AU7-OP-031	orders/order_reconciler.py	958	958	self._broker_orders_fn
+AU7-OP-031	orders/order_reconciler.py	985	985	broker_orders_fn=broker_adapter.get_open_orders
+AU7-OP-031	orders/order_reconciler.py	985	985	self._broker_orders_fn
+AU7-OP-031	orders/order_reconciler.py	1992	1999	broker_orders_fn=broker_adapter.get_open_orders
+AU7-OP-031	orders/order_reconciler.py	1992	1999	self._broker_orders_fn
+AU7-OP-031	orders/order_reconciler.py	4108	4108	into A12's OrderReconciler, used by CHECK6, CHECK9 and CHECK8 through
+AU7-OP-031	orders/mis_autosquareoff.py	628	628	self._broker_orders_fn
+AU7-OP-031	orders/mis_autosquareoff.py	999	999	self._broker_orders_fn
+AU7-OP-031	orders/mis_autosquareoff.py	156	156	
+AU7-OP-031	broker/order_monitor.py	122	122	
+AU7-OP-036	?HO	2598	2600	FALSE MATCH:
+AU7-OP-036	?HO	2598	2600	is the item label of ChatGPT's guide
+AU7-OP-036	?HO	2598	2600	Not an A11 handoff.
+AU7-OP-036	?HO	2598	2600	(false match; not an A11 handoff)
+AU7-OP-037	?HO	2601	2603	Reference only (AL-03 is not on A10's A11 row)
+AU7-OP-037	?HO	2601	2603	(reference only)
+AU7-OP-038	?HO	2604	2605	Reference only.
+AU7-OP-038	?HO	2604	2605	(reference only)
+AU7-OP-039	?HO	2606	2607	Reference only.
+AU7-OP-039	?HO	2606	2607	(reference only)
+AU7-OP-041	config/system_config.yaml	155	155	delivery_enabled: true
+AU7-OP-041	config/system_config.yaml	155	155	any call before the flip is an alarm (delivery_enabled=false today)
+AU7-OP-041	config/system_config.yaml	155	155	dormant tripwire until the 4-Aug flip
+AU7-OP-041	orders/cnc_gtt.py	111	112	any call before the flip is an alarm (delivery_enabled=false today)
+AU7-OP-041	orders/cnc_gtt.py	111	112	dormant tripwire until the 4-Aug flip
+AU7-OP-041	orders/cnc_gtt.py	111	112	delivery_enabled: true
+AU7-OP-041	orders/cnc_gtt.py	71	72	dormant tripwire until the 4-Aug flip
+AU7-OP-041	orders/cnc_gtt.py	71	72	delivery_enabled: true
+AU7-OP-041	orders/cnc_gtt.py	71	72	any call before the flip is an alarm (delivery_enabled=false today)
+AU7-OP-042	main.py	3436	3443	structure_exit_enabled is True
+AU7-OP-042	main.py	3436	3443	trailing_sl_enabled
+AU7-OP-042	main.py	3436	3443	_main_locked
+AU7-OP-042	main.py	3436	3443	q4c_structure_exit_trailing_sl_contradiction
+AU7-OP-042	main.py	3436	3443	Severity.BLOCK
+AU7-OP-042	main.py	3428	3435	true,
+AU7-OP-042	main.py	3428	3435	q4c_structure_exit_trailing_sl_contradiction
+AU7-OP-042	config/system_config.yaml	634	634	
+AU7-OP-043	core/market_windows.py	25	26	trading_hours
+AU7-OP-043	core/market_windows.py	25	26	DEFAULT_MARKET_OPEN
+AU7-OP-043	core/market_windows.py	25	26	DEFAULT_MARKET_CLOSE
+AU7-OP-043	orders/tgt_retry_manager.py	287	288	trading_hours
+AU7-OP-043	orders/tgt_retry_manager.py	287	288	DEFAULT_MARKET_OPEN
+AU7-OP-043	orders/tgt_retry_manager.py	287	288	DEFAULT_MARKET_CLOSE
+AU7-OP-043	config/system_config.yaml	27	27	DEFAULT_MARKET_CLOSE
+AU7-OP-043	config/system_config.yaml	27	27	trading_hours
+AU7-OP-047	orders/cnc_gtt_monitor.py	173	177	["adopt_deferred:broker_unavailable"]
+AU7-OP-047	orders/order_reconciler.py	705	705	["adopt_deferred:broker_unavailable"]
+AU7-OP-049	main.py	4285	4293	__main__
+AU7-OP-051	core/state_store.py	2433	2433	AND status IN ('OPEN', 'PARTIAL')
+AU7-OP-053	capital/kill_switch.py	1748	1760	
+AU7-OP-061	capital/kill_switch.py	1748	1760	
+AU7-OP-061	config/system_config.yaml	634	634	
+AU7-OP-062	capital/kill_switch.py	1526	1531	
+AU7-OP-062	capital/kill_switch.py	1532	1532	
+AU7-OP-063	capital/kill_switch.py	954	964	
+AU7-OP-063	capital/kill_switch.py	1521	1557	
+AU7-OP-063	capital/kill_switch.py	1540	1540	
+AU7-OP-064	scripts/alert_watcher.py	5	8	.flag
+AU7-OP-065	orders/order_placer.py	818	832	
+AU7-OP-066	orders/order_placer.py	432	437	
+AU7-OP-066	orders/order_reconciler.py	108	110	
+AU7-OP-067	config/system_config.yaml	155	155	delivery_enabled: true

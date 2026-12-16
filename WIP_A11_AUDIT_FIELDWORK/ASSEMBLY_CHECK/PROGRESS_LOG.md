@@ -84,3 +84,5 @@
 16-Dec-2026 18:17 IST assembly checker backup (section C done): SAVED AND VERIFIED: wip/a11-fieldwork @ cdf2f2e57eb11d4ce2f6b5cd79f832fe924b1fb1 (16-Dec-2026 18:17 IST)
 16-Dec-2026 18:22 IST assembly checker DEVIATION D-2: a shell command meant to edit my own script tools/make_D.py carried two forbidden python invocations typed by mistake (an empty heredoc to python from standard input at its head, and python with standard input from /dev/null); the permission system refused the whole command before anything ran, so no python ran and the sed edits did not happen; recorded for the hand-back
 16-Dec-2026 18:23 IST assembly checker section D done (395 rows) done
+16-Dec-2026 18:23 IST assembly checker backup (section D done (395 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ 12f5ae34e2c6f59e08719e7d9530f6700b0b2060 (16-Dec-2026 18:23 IST)
+16-Dec-2026 18:29 IST assembly checker section E done (17 rows) done

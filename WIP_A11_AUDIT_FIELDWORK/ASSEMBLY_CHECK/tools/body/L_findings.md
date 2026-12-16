@@ -94,3 +94,15 @@
 - Source: BRIEF_AUDIT_ASSEMBLY section 4 (13.2: "... and RESOLUTION section 10"); RESOLUTION section 10 items 1 to 8 (RESOLUTION L319-L333).
 - What is wrong (MISSED): the subsection quotes only the heading line "10. RECORDS OBSERVATIONS FOR THE AUDIT COMMIT (no project record changed during fieldwork; Rama decides each)"; items 1 to 8 (STUDY L448's file name; P4-S077 and AP-44; P7-S132 SQ1 before a restart; EV-P7 P7-S117's H34 list; the A02 AUDIT L2309 cell; OIR A03-37's Evidence sentence; the legacy texts' stale cross-references; the manifest provenance for the commit's register entry) are not carried, although the eight ledger rows say they are. Some of the same matters appear in the checks' section I rows quoted above it, but not RESOLUTION section 10's own items.
 - Right text: RESOLUTION L317-L333 quoted unchanged under the subsection heading (items 1 to 8), and the ledger notes left as they are once that is done.
+
+### AC-017
+- Place: AUDIT 12.2 (b), lead-in (L11786) and the nine "Depends on" fields of FP-02 (5.3), RQ-27 and RQ-29 (6.3), XF-18, XF-32 and XF-48 (8.3), LC-03, LC-07 and LC-11 (11.3); AUDIT 15.4 row 3.
+- Source: BRIEF_AUDIT_ASSEMBLY section 9 (markers in the text: "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)" where applying a correction needs a judgement; each has a 15.4 row and a CONFLICT ledger row); BRIEF_AUDIT_ASSEMBLY_CHECK section 8 ("the places named exist and carry the marker").
+- What is wrong: 15.4 row 3 is a POINT FOR CLAUDE, but its place carries only the words "POINT FOR CLAUDE, section 15.4" in the 12.2 (b) lead-in, not the marker, and none of the nine fields carries it (the like case GT-03 carries the full marker in its field and in its 12.2 row).
+- Right text: the marker "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)" in the 12.2 (b) lead-in (and, as for GT-03, after each of the nine fields), or Claude records the form at the independent check.
+
+### AC-018
+- Place: AUDIT 15.4 row 13 (L13217), "The readings in short".
+- Source: the assembler's progress log (ASSEMBLY/PROGRESS_LOG.md L12-L13, L23-L24, L31-L32, L45-L47, L59-L61, L76-L78).
+- What is wrong: the row says each of the six compactions was "followed by a stop, a backup and a controlled resume". For the compactions of 10:45, 11:08 and 11:29 IST the log records no stop backup: the compaction line is followed directly by the resume line (each resume has its own backup). Stop backups are logged for the 11:51, 12:14 and 12:41 IST compactions only (L46, L60, L77).
+- Right text: "Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; a stop backup is logged for the last three (11:52, 12:14, 12:42 IST), none for the first three (10:45, 11:08, 11:29 IST), whose resumes each ran a backup".

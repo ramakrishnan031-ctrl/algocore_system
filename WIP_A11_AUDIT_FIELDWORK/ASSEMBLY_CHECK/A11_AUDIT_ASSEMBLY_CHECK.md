@@ -1084,7 +1084,31 @@ STATUS: DONE (see the top of this section)
 
 ## Section E — AUDIT 15.4, one row per table row (R-01 to R-17)
 
-STATUS: IN PROGRESS
+STATUS: DONE (16-Dec-2026 18:29 IST; 17 rows)
+
+Method. Each row of AUDIT 15.4 (L13199-L13222) read against the places it names (opened in the AUDIT), its sources (RESOLUTION, checks, the operations file, the ledger) and, for rows 10 to 15, the assembler's progress and start logs (section J). Markers counted by search over the whole AUDIT: "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2" occurs at L7487 (8.3 XF-60), L8229 (9.3 GT-03), L10678, L10711, L10736, L10792, L10822 (the five 11.2.6 (k) headings) and L11796 (12.2 GT-03 row); "(CONFLICT, to be resolved" occurs only in the explanatory texts L64 and L13201 (no CONFLICT marker in the text, as 15.4's lead-in says). Every marker has its 15.4 row (rows 1, 2, 4); every 15.4 row is "open"; nothing is resolved here.
+
+| R-nn | kind | verdict | note |
+|---|---|---|---|
+| R-01 | POINT FOR CLAUDE | CONFIRMED | Place 8.3 XF-60 Severity (L7487) carries the marker; ledger LR-334 (AU4 XF-60 proposed) and LR-369 (RES 7.2) are CONFLICT. Readings right: RESOLUTION 7.2 (L263-L270) makes the switch alone the latent basis of the SEM records "(XF-03 to XF-17, XF-31, XF-60)"; the adopted XF-60 wording also names a quote value; the assembled field drops the strategy-set clause and keeps the quote clause as a separate input condition. Open. |
+| R-02 | POINT FOR CLAUDE | CONFIRMED | Places 9.3 GT-03 "Depends on" (L8229) and 12.2 (b) row GT-03 (L11796) carry the marker; ledger LR-193 (AU5 GT-03), LR-371 (RES 8.1), LR-378 (RES 9.1) are CONFLICT. Readings right: rule 8.1 (RESOLUTION L278-L281), 9.1 (L303) lists GT-03 under P7-S129 without the kind; AU5 check G point 2 (AU5_CHECK L604) "the whole record audits P7-S129's facts". Open. |
+| R-03 | POINT FOR CLAUDE | CORRECTED | AC-017. Places exist: 12.2 (b) lists FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, LC-03, LC-07, LC-11 with their fields as written (AUDIT L11786-L11800); ledger LR-371 (RES 8.1) is CONFLICT; readings in short accurate against those fields; open. But the place carries no marker in the section 9 form: the 12.2 (b) lead-in (L11786) says "POINT FOR CLAUDE, section 15.4", and the nine records' own "Depends on" fields in 5.3, 6.3, 8.3 and 11.3 carry none (GT-03, the like case of row 2, carries the full marker in its field and its 12.2 row). |
+| R-04 | POINT FOR CLAUDE (method) | CONFIRMED | Five NOTE operations AU7-OP-068 to AU7-OP-072 (section B); the five headings L10678, L10711, L10736, L10792, L10822 carry the draft number in words and the marker; ledger LR-367 (RES 6 (AU7)) is CONFLICT and names the operations in its note. The scanner's IPv4 pattern (tools/scan_identifiers.py L15) matches a four-part number; the assembler's progress log L54 records the backup FAIL at 12:07 IST. Open. |
+| R-05 | Open point (method) | CONFIRMED | The four MOVE operations AU1-OP-023, AU3-OP-001, AU4-OP-001 and AU6-OP-016 have an empty "new"; each paired ADD carries "(result changed at check: ...; RESOLUTION 2.n)" (section B). This checker reports the same matter as AC-004. Open. |
+| R-06 | Open point (coverage) | CONFIRMED | KEYS L693: "G-98 / G / - / total statements (S and M IDs) found: 1110 (STUDY section 20 states 1110)" (no part); manifest REV2 L722 the same; AUDIT 2.8 row G-98 (L891) "not a part item ...". Open. |
+| R-07 | Open point (method) | CONFIRMED | AUDIT 2.2 to 2.9: 112 disposition segments end with "…" (quotes cut); A-015's row ends its quote inside code at an unescaped "|"; record IDs are taken from whole part rows. Section F reports the consequence for record cells (AC-019). Open. |
+| R-08 | Open point (method) | CONFIRMED | 13.2 and 15.1 quote the drafts' sections 11 and 12 and the checks' rows on them; the closing line of 13.2 (L12648) counts 25 working references put in plain words and 45 local IDs mapped. Open. (13.2 lacks RESOLUTION section 10's items: AC-016.) |
+| R-09 | Open point | CONFIRMED | 15.1 gives each scope note "open" and lists beside each part the RESOLUTION items naming the same record IDs (for example AUDIT L12820). Open. |
+| R-10 | Deviation (process) | CONFIRMED | Assembler progress log L8 (16-Dec-2026 10:38 IST, DEVIATION A-1): an empty "python3 -" at the head of a command; refused before it ran. Open. |
+| R-11 | Deviation (process) | CONFIRMED | Progress log L9 (10:42 IST, note A-2: sed piped to rev hung, stopped by task id) and L28 (11:21 IST, DEVIATION A-3, the harness kept the output in its own task folder). Open. |
+| R-12 | Deviation (process) | CONFIRMED | Progress log L58 (logged 12:14 IST, deviation A-4: "after the 12:10 IST backup" a command carrying an empty "python3 -" placeholder was refused; nothing ran); "about 12:12 IST" lies between the two. Open. |
+| R-13 | Deviation (process) | CORRECTED | AC-018. Six compactions at 10:45, 11:08, 11:29, 11:51, 12:14 and 12:41 IST and six resumes at 10:49, 11:13, 11:34, 11:56, 12:18 and 12:46 IST (progress log L12/L13, L23/L24, L31/L32, L45/L47, L59/L61, L76/L78), each resume with all pins and checks (start log; section A) - right. But "each followed by a stop, a backup" is not what the log shows for the first three: after L12 (10:45), L23 (11:08) and L31 (11:29) the next line is the resume; no stop backup is logged (stop backups are logged only at L46, 11:52; L60, 12:14; L77, 12:42). Open. |
+| R-14 | Deviation (process) | CONFIRMED | Progress log L20 (11:03 IST: the JSON escape before the baseline commit id in an operation; fixed in tools/opsbuild.py) and L54 (12:07 IST: the AU7 four-part headings, row 4). Open. |
+| R-15 | Deviation (process) | CONFIRMED | Progress log L73 (12:35 IST, DEVIATION A-5: a stray "python3 -I -B -c" with no code; the whole command refused). Open. |
+| R-16 | Open point (counts) | CONFIRMED | This checker's own count equals 194/14/125 (333) by part and the RESOLUTION 13 table (section C.3); KNOWN DEFECT given 0 and contested 5 (RQ-06, RQ-26, XF-22, GT-13, GT-18) as RESOLUTION 3.6; section 14 is checked in section H. Open. |
+| R-17 | Open point (method) | CONFIRMED | AU4-IS-069 and AU6-IS-040 are mapped "retired" in the intent-sources file section 6 and kept as written in the AU4 and AU6 sections ("not used" rows); the RESOLUTION retires only AU1C-IS-010, AU2C-IS-011, AU2C-IS-015. Checked further in section G. Open. |
+
+E.2 Every marker in the AUDIT has a 15.4 row: yes (rows 1, 2 and 4; row 3's place carries the words "POINT FOR CLAUDE" but not the marker, AC-017). Rows 5 to 17 are open points and deviations without text markers, as the lead-in states. Verdicts: CONFIRMED 15, CORRECTED 2 (R-03: AC-017; R-13: AC-018).
 
 ## Section F — the coverage matrix, one row per key (694 keys)
 
@@ -1210,4 +1234,16 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: BRIEF_AUDIT_ASSEMBLY section 4 (13.2: "... and RESOLUTION section 10"); RESOLUTION section 10 items 1 to 8 (RESOLUTION L319-L333).
 - What is wrong (MISSED): the subsection quotes only the heading line "10. RECORDS OBSERVATIONS FOR THE AUDIT COMMIT (no project record changed during fieldwork; Rama decides each)"; items 1 to 8 (STUDY L448's file name; P4-S077 and AP-44; P7-S132 SQ1 before a restart; EV-P7 P7-S117's H34 list; the A02 AUDIT L2309 cell; OIR A03-37's Evidence sentence; the legacy texts' stale cross-references; the manifest provenance for the commit's register entry) are not carried, although the eight ledger rows say they are. Some of the same matters appear in the checks' section I rows quoted above it, but not RESOLUTION section 10's own items.
 - Right text: RESOLUTION L317-L333 quoted unchanged under the subsection heading (items 1 to 8), and the ledger notes left as they are once that is done.
+
+### AC-017
+- Place: AUDIT 12.2 (b), lead-in (L11786) and the nine "Depends on" fields of FP-02 (5.3), RQ-27 and RQ-29 (6.3), XF-18, XF-32 and XF-48 (8.3), LC-03, LC-07 and LC-11 (11.3); AUDIT 15.4 row 3.
+- Source: BRIEF_AUDIT_ASSEMBLY section 9 (markers in the text: "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)" where applying a correction needs a judgement; each has a 15.4 row and a CONFLICT ledger row); BRIEF_AUDIT_ASSEMBLY_CHECK section 8 ("the places named exist and carry the marker").
+- What is wrong: 15.4 row 3 is a POINT FOR CLAUDE, but its place carries only the words "POINT FOR CLAUDE, section 15.4" in the 12.2 (b) lead-in, not the marker, and none of the nine fields carries it (the like case GT-03 carries the full marker in its field and in its 12.2 row).
+- Right text: the marker "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)" in the 12.2 (b) lead-in (and, as for GT-03, after each of the nine fields), or Claude records the form at the independent check.
+
+### AC-018
+- Place: AUDIT 15.4 row 13 (L13217), "The readings in short".
+- Source: the assembler's progress log (ASSEMBLY/PROGRESS_LOG.md L12-L13, L23-L24, L31-L32, L45-L47, L59-L61, L76-L78).
+- What is wrong: the row says each of the six compactions was "followed by a stop, a backup and a controlled resume". For the compactions of 10:45, 11:08 and 11:29 IST the log records no stop backup: the compaction line is followed directly by the resume line (each resume has its own backup). Stop backups are logged for the 11:51, 12:14 and 12:41 IST compactions only (L46, L60, L77).
+- Right text: "Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; a stop backup is logged for the last three (11:52, 12:14, 12:42 IST), none for the first three (10:45, 11:08, 11:29 IST), whose resumes each ran a backup".
 

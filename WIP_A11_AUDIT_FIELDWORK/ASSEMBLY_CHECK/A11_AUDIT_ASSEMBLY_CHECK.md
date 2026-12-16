@@ -139,8 +139,59 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU1-OP-028 | CORRECT | FP-28 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check A FP-28; RESOLUTION 6 (AU1). OP L2860-2861 verified; Draft wording is the replaced part of old. |
 | AU1-OP-029 | CORRECT | A-019 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B A-019; RESOLUTION 4, 6 (AU1). LIM L32-35, L295-298, L80-86; OP L48-52; docs/locked_decisions.yaml L669-675 verified. |
 | AU1-OP-030 | CORRECT | A-019 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B A-019; RESOLUTION 6 (AU1). OP L2852-2853 verified. |
+| AU1-OP-031 | ADD | A-020 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B A-020; RESOLUTION 4. OP L2852-2859 opened (FP-01's intent cite); the CRITICAL text "position has no protection" is OP L2922-2938's. |
+| AU1-OP-032 | CORRECT | A-034 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B A-034; RESOLUTION 4 (FP-41's finding counted in LC-05, as the RESOLUTION reads the check's "proposed FP-41"). OP L1775-1776, L1778-1780, L1813-1815, L1945-1946 opened. |
+| AU1-OP-033 | CORRECT | P1-S158 (2) | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B, draft 2.2 row (2) (and CI-04); RESOLUTION 6 (AU1). OP L1775-1780, L2098-2100, L1810-1815, L1942-1946 opened. |
+| AU1-OP-034 | CORRECT | B-097 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B and E, B-097; RESOLUTION 2.1. OP L2129-2135; KS L6, L512-516, L694-698 opened; A10's AL-15 fields stated unchanged. |
+| AU1-OP-035 | ADD | FH-01 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B FH-01; RESOLUTION 4 (outcome LC-05 for FP-41's finding). OP L1778-1780, L1813-1815, L1945-1946, L1775-1780 opened. |
+| AU1-OP-036 | ADD | FH-06 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B FH-06; RESOLUTION 4 (FP-40). |
+| AU1-OP-037 | ADD | FH-06 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B FH-06 ("FP-20 is narrowed accordingly"); RESOLUTION 4. |
+| AU1-OP-038 | ADD | FH-10 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B FH-10; RESOLUTION 4. LIM L392 `except BrokerError` verified. |
+| AU1-OP-039 | ADD | FH-10 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check B FH-10; RESOLUTION 4. LIM L475 `except BrokerError` verified. |
+| AU1-OP-040 | ADD | STUDY 3.1 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B, G row STUDY 3.1; RESOLUTION 2.1, 4 (FP-41 as LC-05). |
+| AU1-OP-041 | ADD | STUDY 3.3 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B, G row STUDY 3.3; RESOLUTION 4. |
+| AU1-OP-042 | ADD | STUDY 3.8 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B, G row STUDY 3.8; RESOLUTION 2.1, 4. |
+| AU1-OP-043 | ADD | STUDY 3.10 | FOUND | EXACT | NONE | CONFIRMED | AU1 check B, G row STUDY 3.10; RESOLUTION 2.1. |
+| AU1-OP-044 | CORRECT | section 5, A10 AL-15 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.5, row A10 AL-15 (B-097); RESOLUTION 2.1. OP L2129-2135 and A10 AUDIT L1824, L1843 opened. |
+| AU1-OP-045 | ADD | section 5, A04 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.5, row A04; RESOLUTION 4. ZA L307-311, L325-327, L655-661 (FAILED on any SDK exception, translation at L661) opened; "A04 RTR L60" is A04's record, cited. |
+| AU1-OP-046 | ADD | section 5, A13 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.5, row A13; RESOLUTION 2.1, 4. KS L6, L512-516, L694-698, L1193-1201, L1855-1858; TRM L272-276 opened. |
+| AU1-OP-047 | ADD | section 5, A12 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.5, row A12; RESOLUTION 4. ORC L2745-2755 (STATE_UNKNOWN classifier docstring) and L2768-2770 (BrokerTimeoutError -> `_BROKER_STATE_UNKNOWN`) opened. |
+| AU1-OP-048 | ADD | section 5, A02 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.5, row A02; RESOLUTION 6 (AU1). config/system_config.yaml L486-487 (`tgt_retry: enabled: true`), main.py L3153 `enabled=tgt_cfg.enabled` opened. |
+| AU1-OP-049 | ADD | section 5, AU2 | FOUND | EXACT | DIFFERS | CORRECTED | AU1 check F.5, row AU2 (P2); RESOLUTION 2.1, 4. Text as the check states it. Code: OP L432-434, L3831-3858 agree; but TRM L275 calls `self._kill_switch.is_active()` with no argument (KS L510 `def is_active(self, intent: str = "entry")`), not `is_active("exit")` as stated: AC-005. |
+| AU1-OP-050 | ADD | section 5, AU7 | FOUND | EXACT | NONE | CONFIRMED | AU1 check F.5, row AU7 (P7); RESOLUTION 4 (FP-41's finding in LC-05). |
+| AU1-OP-051 | ADD | CE-13 | FOUND | EXACT | NONE | CONFIRMED | AU1 check F.7 CE-13; RESOLUTION 6 (AU1). |
+| AU1-OP-052 | ADD | CE-14, CE-15 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check F.7, proposed CE-14 and CE-15; RESOLUTION 6 (AU1). KS L1193-1201, L1855-1858 opened. |
+| AU1-OP-053 | ADD | Q-06, Q-07 | FOUND | EXACT | NONE | CONFIRMED | AU1 check F.8, proposed Q-06 and Q-07; RESOLUTION 9.2 (Q-06, Q-07 added by the check; not asked); each marked "(added at check: ...; not asked)". |
+| AU1-OP-054 | ADD | AU1-IS-004 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-004; RESOLUTION 6 (AU1). docs/locked_decisions.yaml L669-670 ("in the / decision below") and L676 `OP-LM3:` opened. |
+| AU1-OP-055 | CORRECT | AU1-IS-005 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-005 ("The BrokerError bullet is L2852-2856"); RESOLUTION 6 (AU1). OP L2852-2856 opened. |
+| AU1-OP-056 | CORRECT | AU1-IS-005 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-005 ("TGT succeeded ..." sentence is L2857-2859); RESOLUTION 6 (AU1). OP L2857-2859 opened. |
+| AU1-OP-057 | ADD | AU1-IS-007 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-007 (cited by omits FP-19); RESOLUTION 6 (AU1). OP L152-157 (kill retained as "ANOMALY CIRCUIT-BREAKER" on "an exit-placement rejection") opened. |
+| AU1-OP-058 | ADD | AU1-IS-009 | FOUND | EXACT | NONE | CONFIRMED | AU1 check F.9, AU1-IS-009; RESOLUTION 6 (AU1). Lines L141-143 are the forensics document's, AU1C-IS-011 (cited, not a code fact). |
+| AU1-OP-059 | ADD | AU1-IS-015 | FOUND | EXACT | NONE | CONFIRMED | AU1 check F.9, AU1-IS-015; RESOLUTION 6 (AU1), 8.6 (AU1C-IS-010 withdrawn). |
+| AU1-OP-060 | CORRECT | AU1-IS-037 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-037; RESOLUTION 6 (AU1). tests/integration/test_fix190_incident_replay.py L83-84 opened; the full quote matches. |
+| AU1-OP-061 | ADD | AU1-IS-038 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-038; RESOLUTION 2.1. OP L2129-2134 opened; the quoted words with the ellipsis match. |
+| AU1-OP-062 | ADD | AU1-IS-042 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-042; RESOLUTION 6 (AU1). OP L51 names "locked_decisions.yaml OP-LM3". |
+| AU1-OP-063 | ADD | AU1-IS-043 | FOUND | EXACT | AGREES | CONFIRMED | AU1 check D and F.9, AU1-IS-043; RESOLUTION 6 (AU1). OP L79-80 (CoPlusTgt sentence) opened. |
+| AU1-OP-064 | CORRECT | section 6 totals (records) | FOUND | EXACT | NONE | CONFIRMED | BRIEF_AUDIT_ASSEMBLY section 5 item 3; RESOLUTION 13. 40 records FP-01 to FP-40, FP-41 retired: equals this checker's count (section C). |
+| AU1-OP-065 | CORRECT | section 6 totals (ISSUE row) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13; recomputed at assembly. ISSUE 20 (FP-01 to FP-15, FP-17 to FP-19, FP-36, FP-40) equals this checker's count. "draft wording: «18»" is the replaced cell; the rest of the row is the draft's, with FP-36 and FP-40 marked. |
+| AU1-OP-066 | CORRECT | section 6 totals (MATCH row) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13; recomputed at assembly. MATCH 19 (FP-20 to FP-35, FP-37 to FP-39) and Total 40 equal this checker's count. |
+| AU1-OP-067 | ADD | section 6 totals (KNOWN DEFECT considered) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13. FP-40's consideration as its block states it ((a) holds for the SL sub-case, fails for the target; (b) fails); 13 entries with FP-17 in both lists, 12 records once each (FP-17 counted once, under "not considered", as AUDIT 14.2's AU1 row 12/8/1 shows). |
+| AU1-OP-068 | ADD | section 6 totals (KNOWN DEFECT not considered) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13; AU1 check F.6 (FP-36 adds one: 8). Equals FP-36's block ("not considered: (a) fails"). |
+| AU1-OP-069 | ADD | section 6 totals (latent) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13. 12 latent records equal AUDIT 14.2 (AU1) and the records (FP-07's label part, FP-40 sub-case (iii)). |
+| AU1-OP-070 | ADD | section 6 totals (not minor) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 13. FP-36 ("not minor") and FP-40 sub-cases (i), (ii) as their blocks state. |
+| AU1-OP-071 | ADD | section 9 (sources added at the check) | FOUND | EXACT | NONE | CONFIRMED | AU1 check D (AU1C-IS-001 to 009, 011, 012 added; 010 withdrawn); RESOLUTION 6 (AU1), 8.6. Each source's citing records as the check's section D gives them; AU1C-IS-012 now LC-05 (RESOLUTION 4). |
+| AU1-OP-072 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | BRIEF_AUDIT_ASSEMBLY section 3 (PLAIN), D-17, plan REV1 7.7: "briefs/BRIEF_AUDIT_COMMON.md" -> "the common brief" (a brief file name; nothing else changed). |
+| AU1-OP-073 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "briefs/BRIEF_AU1.md" -> "the writer's brief". |
+| AU1-OP-074 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "BRIEF_AUDIT_COMMON section 4" -> "the common brief section 4". |
+| AU1-OP-075 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "BRIEF_AUDIT_COMMON section 6;" -> "the common brief section 6;". |
+| AU1-OP-076 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "BRIEF_AUDIT_COMMON section" -> "the common brief section". |
+| AU1-OP-077 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "BRIEF_AUDIT_COMMON section 7)" -> "the common brief section 7)". |
+| AU1-OP-078 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-072: "START_LOG.md):" -> "the part's start log):" (a log file name). |
+| AU1-OP-079 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "START_LOG.md)." -> "the part's start log).". |
+| AU1-OP-080 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "START_LOG.md and" -> "the part's start log and". |
+| AU1-OP-081 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU1-OP-078: "PROGRESS_LOG.md" -> "the part's progress log" (occurrence inside sections 1 to 9; see AC-001). |
 
-STATUS: IN PROGRESS, continues at AU1-OP-031 (rows done: 30)
+STATUS: IN PROGRESS, continues at AU2-OP-001 (rows done: 81)
 
 ## Section C — carry, structure and the part sections
 
@@ -205,4 +256,10 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: BRIEF_AUDIT_ASSEMBLY section 3, Marking: "every CORRECT, ADD, MOVE and POINTER operation's "new" carries one".
 - What is wrong: each MOVE's "new" is empty, so the record's old place carries no marking; the paired ADD at the new place carries "(result changed at check: ...)", so the trace exists only at the new place.
 - Right text: at each old place a marked line, for example "FP-36: moved to section 5.3 (result changed at check: AU1 check A, FP-36; RESOLUTION 2.1)"; or Claude records this method deviation at the independent check.
+
+### AC-005
+- Place: AUDIT section 5.5 (Handoffs), row AU2 (P2), item (2) (operation AU1-OP-049): "FP-36: the TGT retry checks `is_active("exit")` (orders/tgt_retry_manager.py L272-276); first protection does not".
+- Source: AU1 check, F.5 row "AU2 (P2)" (AU1_CHECK file L373), which the operation copies; code at 970aabf: orders/tgt_retry_manager.py L272-276 (`if self._kill_switch.is_active():` at L275, no argument) and capital/kill_switch.py L510 (`def is_active(self, intent: str = "entry") -> bool:`), L512-516 (intent "entry" is True for SOFT_KILL or HARD_KILL).
+- What is wrong (code fact; the assembly applied the check as written): the TGT retry calls `is_active()` with the default intent "entry", so it stops on a soft or a hard kill; it does not call `is_active("exit")`. The FP-36 block itself says only that the TGT retry "consults the kill", which is right.
+- Right text (for Claude to decide): "FP-36: the TGT retry consults the kill (`is_active()`, default intent "entry", orders/tgt_retry_manager.py L272-276; capital/kill_switch.py L510); first protection does not".
 

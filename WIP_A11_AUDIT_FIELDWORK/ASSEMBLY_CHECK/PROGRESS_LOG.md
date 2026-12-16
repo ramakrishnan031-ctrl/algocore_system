@@ -8,3 +8,5 @@
 16-Dec-2026 17:03 IST assembly checker backup: first attempt FAIL (identifier scan: a legacy code excerpt in my own working file tools/out/refs_result.tsv); excerpts removed from my working files; rerun below
 16-Dec-2026 17:04 IST assembly checker backup after fix: SAVED AND VERIFIED: wip/a11-fieldwork @ 8e5c17cd1637573735c32b95f05b31e00d211e48
 16-Dec-2026 17:08 IST assembly checker section B rows AU1-OP-001 to AU1-OP-030 done (30 rows); findings AC-001 to AC-004
+16-Dec-2026 17:08 IST assembly checker backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 9b5275de8f50e5ef85ee5803c2f7f4f5a12e72d8
+16-Dec-2026 17:10 IST assembly checker section B rows AU1-OP-031 to AU1-OP-081 done (81 rows); findings to AC-005

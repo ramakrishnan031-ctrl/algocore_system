@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU4-OP-041 (rows done: 302)
+STATUS: IN PROGRESS, continues at AU5-OP-001 (rows done: 318)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -412,8 +412,24 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU4-OP-038 | CORRECT | section 6 totals (KNOWN DEFECT) | FOUND | EXACT | NONE | CONFIRMED | AU4 check F section 6; RESOLUTION 3.4, 4, 13. Contested 1 (XF-22, attribution), considered-not-given 14 (XF-60, XF-61 "(c) not established", as their blocks state), not considered 22 (37 - 1 - 14). The draft wording joins the replaced fragments with "...", every draft word kept in "new". |
 | AU4-OP-039 | CORRECT | section 6 totals (severity) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 7.2, 13. 22 latent records equal this checker's scan of the severity fields (XF-61's "no 'latent' word" excluded). |
 | AU4-OP-040 | CORRECT | section 6 totals (not minor and no severity word) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 2.3, 4, 13. XF-61 "not minor" as its block; no severity word: XF-20 (now MATCH), XF-37, XF-38. |
+| AU4-OP-041 | CORRECT | section 6 totals (kinds A) | FOUND | EXACT | NONE | CONFIRMED | AU4 check B A-137 (count) and F kinds table; RESOLUTION 6 (AU4), 13. 44 = CONFIRMED 37 + EXTENDED 6 + CORRECTED 1, as AU4-OP-018. |
+| AU4-OP-042 | ADD | section 7, rows 12 and 13 | FOUND | EXACT | NONE | CONFIRMED | AU4 check F row "7 Could not establish" (AU4_CHECK L508: if accepted, add the two questions); RESOLUTION 4. The questions are the check's; the "why" cells restate the check's "a runtime, broker or intent fact the code cannot decide" in the table's form. The check's optional "Point 1 may cite AU4C-IS-004" is not a required change. |
+| AU4-OP-043 | CORRECT | section 9, AU4-IS-037 | FOUND | EXACT | AGREES | CONFIRMED | AU4 check D correction 3 (L397) verbatim; RESOLUTION 6 (AU4). KS L1600-1603 (docstring, M-C8 comment) and L1642-1648 opened: the quoted words are at L1642 and L1645-1646. |
+| AU4-OP-044 | CORRECT | section 9, AU4-IS-043 | FOUND | EXACT | NONE | CONFIRMED | AU4 check D correction 1 (L392-394) verbatim; RESOLUTION 6 (AU4). Draft wording is the replaced cell. |
+| AU4-OP-045 | ADD | section 9, AU4-IS-068 | FOUND | EXACT | NONE | CONFIRMED | AU4 check D correction 2 (L395); RESOLUTION 3.4, 6 (AU4). |
+| AU4-OP-046 | ADD | section 9 (sources added at the check) | FOUND | EXACT | NONE | CONFIRMED | AU4 check D rows AU4C-IS-001 to -006 (L384-389), correction 4 (L398), F section 9 row; RESOLUTION 6 (AU4). Each source listed with the records its check row names (AU4C-IS-006 names XF-31, XF-58 and XF-48). |
+| AU4-OP-047 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "AU4/START_LOG.md" -> "the part's start log"; only the working reference changes. |
+| AU4-OP-048 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "briefs/BRIEF_AUDIT_COMMON.md" -> "the common brief". |
+| AU4-OP-049 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "briefs/BRIEF_AU4.md" -> "the writer's brief". |
+| AU4-OP-050 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief" (section 6 reference kept). |
+| AU4-OP-051 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief" (section 5 reference kept). |
+| AU4-OP-052 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief". |
+| AU4-OP-053 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "PROGRESS_LOG" -> "the part's progress log". |
+| AU4-OP-054 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "PROGRESS_LOG" -> "the part's progress log". |
+| AU4-OP-055 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | Absolute machine path "/home/user/a11_audit_fieldwork" -> "the fieldwork root folder". |
+| AU4-OP-056 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "(AU4/tools/ not created)" -> "(no tools folder of the part was created)": the working folder name put in plain words, the statement unchanged. |
 
-STATUS: IN PROGRESS, continues at AU4-OP-041 (rows done: 302)
+STATUS: IN PROGRESS, continues at AU5-OP-001 (rows done: 318)
 
 ## Section C — carry, structure and the part sections
 

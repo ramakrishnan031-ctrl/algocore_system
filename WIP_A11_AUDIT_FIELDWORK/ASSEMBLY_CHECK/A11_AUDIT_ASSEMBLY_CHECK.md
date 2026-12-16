@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU3-OP-067 (rows done: 241)
+STATUS: IN PROGRESS, continues at AU4-OP-001 (rows done: 262)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -351,8 +351,29 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU3-OP-064 | CORRECT | section 5, A15 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A15 (L587) and G point 9; RESOLUTION 6 (AU3). Index L183 (A15 paths include `core/effect_telemetry.py`) and L66 (A02 `config/`) opened. |
 | AU3-OP-065 | CORRECT | section 5, A19 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A19 (L588: remove; "delete it or keep it"); RESOLUTION 6 (AU3). Index L311, L224-228 opened. The row kept with "none (...)" is within the check's option. |
 | AU3-OP-066 | ADD | section 5, AU7 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.1 row AU7 (L589); RESOLUTION 4. |
+| AU3-OP-067 | CORRECT | section 6 totals (6.1 heading) | FOUND | EXACT | NONE | CONFIRMED | BRIEF_AUDIT_ASSEMBLY section 5 item 3; RESOLUTION 13. 46 records SB-01 to SB-46 equal this checker's count (31/3/12). Names the assembler's script (section I). Draft wording is the replaced part of old. |
+| AU3-OP-068 | CORRECT | section 6 totals (6.1 table) | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.2 row 6.1; RESOLUTION 2.2, 4, 13. ISSUE 19 + ISSUE with MATCH parts 12 = 31, UNKNOWN 3, MATCH 12 (SB-02, SB-34 to SB-43, SB-46), Total 46: equal this checker's count; PATHS.md L408 and CL L1675-1679 opened. Each draft wording is the replaced cell. |
+| AU3-OP-069 | ADD | section 6 totals (6.1 UNKNOWN parts) | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.2 row 6.1; RESOLUTION 4, 13 (SB-44, SB-45 UNKNOWN parts as their blocks state). |
+| AU3-OP-070 | CORRECT | section 6 totals (6.2 considered) | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.2 row 6.2; RESOLUTION 2.2, 3.5, 4, 13. 26 records; (d) contested 5, holds-with-(c)-fails 7, fails 2 (SB-02 out; SB-04 and SB-07 moved to "holds" as corrected); SB-44, SB-45 and SB-46 as their blocks state (this checker's scan of the KNOWN DEFECT fields). |
+| AU3-OP-071 | CORRECT | section 6 totals (6.2 latent) | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.2 row 6.2; RESOLUTION 4, 13. 29 latent records equal this checker's scan of the assembled severity fields. |
+| AU3-OP-072 | ADD | section 6 totals (6.2 none at the committed wiring) | FOUND | EXACT | NONE | CONFIRMED | AU3 check C proposed SB-46; ANNEX A ADOPTED; RESOLUTION 4, 13. The marker "added at check: AU3 check C, proposed SB-46; RESOLUTION 4, 13; recomputed at assembly" sits inside the parenthesis with the qualifier "under either reading"; anchor kept. |
+| AU3-OP-073 | ADD | section 7, item 3 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.3 item 3; RESOLUTION 6 (AU3). |
+| AU3-OP-074 | ADD | section 7, item 4 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.3 item 4; RESOLUTION 6 (AU3). |
+| AU3-OP-075 | ADD | section 7, item 5 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.3 item 5 ("if accepted"); RESOLUTION 4 (SB-45 adopted). |
+| AU3-OP-076 | CORRECT | section 8, Q2 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.4 Q2; RESOLUTION 2.2, 9.2 (Q2 confirmation only; not asked). |
+| AU3-OP-077 | CORRECT | section 8, Q3 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.4 Q3 and H.4-3 (split into Q3a and Q3b); RESOLUTION 6 (AU3), 9.2. Not asked. |
+| AU3-OP-078 | CORRECT | section 8, Q5 and the added SB-46 question | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.4 Q5; RESOLUTION 6 (AU3), 9.2 ("a confirmation question on SB-46 (whether the 25-Jul tick-feed decision was Rama's)"); Q6 marked "(corrected at resolution: RESOLUTION 9.2, question added)". CL L1675-1679 opened; docs/SYSTEM_MAP.md L82 opened ("THIS IS A DECISION"). Not asked. |
+| AU3-OP-079 | ADD | section 9 (Rama's recorded intent) | FOUND | EXACT | NONE | CONFIRMED | AU3 check D.1 and D.3 (Rama's recorded intent); RESOLUTION 6 (AU3). |
+| AU3-OP-080 | ADD | section 9, AU3-IS-032 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check D.3 and F.5, AU3-IS-032; RESOLUTION 2.2, 6 (AU3). OP L961; STM L596; EM L22-23, L188; effect_verification_contract L204-206 opened. |
+| AU3-OP-081 | ADD | section 9 (sources added at the check) | FOUND | EXACT | NONE | CONFIRMED | AU3 check D.2, D.3, D.4 and F.5; RESOLUTION 6 (AU3). The records named for AU3C-IS-001 to -019 equal the check's D.2 cells (AU3C-IS-004: SB-05, SB-07, SB-08, SB-12, SB-16, SB-38; "proposed" replaced by the adopted IDs; open points not listed as records). |
+| AU3-OP-082 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "AU3/START_LOG.md" -> "the part's start log"; nothing else changed (tools/plaincheck.py). |
+| AU3-OP-083 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "AU3/START_LOG.md" -> "the part's start log"; nothing else changed. |
+| AU3-OP-084 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "briefs/BRIEF_AUDIT_COMMON.md" -> "the common brief"; nothing else changed. |
+| AU3-OP-085 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "briefs/BRIEF_AU3.md" -> "the writer's brief"; nothing else changed. |
+| AU3-OP-086 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief"; nothing else changed. |
+| AU3-OP-087 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU3" -> "the writer's brief"; old unique only within sections 1 to 9 (AC-001). |
 
-STATUS: IN PROGRESS, continues at AU3-OP-067 (rows done: 241)
+STATUS: IN PROGRESS, continues at AU4-OP-001 (rows done: 262)
 
 ## Section C — carry, structure and the part sections
 

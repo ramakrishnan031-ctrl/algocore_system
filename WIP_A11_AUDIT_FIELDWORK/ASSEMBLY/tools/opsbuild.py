@@ -92,15 +92,17 @@ def scope_span(text, reg, scope):
         if not m:
             die("section %s not found" % num)
         s = rs + m.start()
-        nxt = re.search(r"^#{2,%d} " % depth, text[s + 1:re_], re.M)
-        e = s + 1 + nxt.start() if nxt else re_
+        hl = text.index("\n", s) + 1
+        nxt = re.search(r"^#{2,%d} " % depth, text[hl:re_], re.M)
+        e = hl + nxt.start() if nxt else re_
         return s, e
     # record block
     m = re.search(r"^##### %s(?: |$)" % re.escape(scope), text[rs:re_], re.M)
     if m:
         s = rs + m.start()
-        nxt = re.search(r"^#", text[s + 1:re_], re.M)
-        e = s + 1 + nxt.start() if nxt else re_
+        hl = text.index("\n", s) + 1
+        nxt = re.search(r"^#", text[hl:re_], re.M)
+        e = hl + nxt.start() if nxt else re_
         return s, e
     # table row whose first cell starts with the scope
     ms = list(re.finditer(r"^\| %s(?=[ |*])[^\n]*\n" % re.escape(scope), text[rs:re_], re.M))
@@ -157,13 +159,16 @@ def main():
         pos = m.get("pos", "replace" if kind in ("CORRECT", "MOVE", "PLAIN") else "after")
         mark = m.get("mark", "check" if kind == "CORRECT" else "none")
         find = "\n".join(sp["FIND"]).strip("\n")
-        if not find.strip():
-            die("empty FIND in OP at spec line %d" % sp["line"])
         ss, se = scope_span(text, reg, scope)
-        hits = list(re.finditer(flex(find), text[ss:se]))
-        if len(hits) != 1:
-            die("FIND found %d times in scope %s (spec line %d): %r" % (len(hits), scope, sp["line"], find[:120]))
-        fs, fe = ss + hits[0].start(), ss + hits[0].end()
+        if m.get("find") == "scope":
+            fs, fe = ss, se
+        else:
+            if not find.strip():
+                die("empty FIND in OP at spec line %d" % sp["line"])
+            hits = list(re.finditer(flex(find), text[ss:se]))
+            if len(hits) != 1:
+                die("FIND found %d times in scope %s (spec line %d): %r" % (len(hits), scope, sp["line"], find[:120]))
+            fs, fe = ss + hits[0].start(), ss + hits[0].end()
         if sp["NEWFILE"]:
             rel, a, b = sp["NEWFILE"]
             src = C.read(rel).split("\n")[a - 1:b]

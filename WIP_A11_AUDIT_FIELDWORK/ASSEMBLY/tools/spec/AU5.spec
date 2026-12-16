@@ -505,3 +505,151 @@ a cache miss after a failed boot hydration or after adoption;
 @@ NEW
 a cache miss after a failed boot hydration or after adoption of a GTT that this process's cache does not hold, namely a restart between placement and adoption, main.py L3039 before L3880, or a GTT not placed by this process's placer (after an in-process persist failure the cache already holds the id, CG L140-141 before L145-149);
 @@ END
+
+@@ OP
+target: section 5 (A12 row)
+ref: AU5 check F.1, A12; RESOLUTION 6 (AU5)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+`_check_cnc_overnight_positions` at start-up (ORC L428, cited in GT-32)
+@@ NEW
+; added: A12's in-flight entry recovery flags `needs_tgt_retry` and relies on G5b for the SL (ORC L4453-4463), and the G5b/CHECK9 working set excludes only trades with an ACTIVE gtt_state row (ORC L975-981), so a DELIVERY entry recovered in flight can reach the TGT-only route (orders/tgt_retry_manager.py L313) (GT-08; pointer, no owner assigned); the adoption prepass's result is discarded and its deferral is an ERROR log only (ORC L691-707, L833; CGM L173-177) (GT-51) (added at check: AU5 check F.1, A12; RESOLUTION 4, 6 (AU5))
+@@ END
+
+@@ OP
+target: section 5 (AU7 row)
+ref: AU5 check F.1, AU7; RESOLUTION 6 (AU5)
+kind: CORRECT
+scope: sec:5
+@@ FIND
+(GT-06, GT-32, GT-23)
+@@ NEW
+(GT-06, GT-32, GT-23, GT-05 (a stale leg update against a recreate), GT-22 (status setters without a from-state predicate, runtime UNKNOWN) and GT-27 (L1-016, more than one ACTIVE row))
+@@ END
+
+@@ OP
+target: section 6 totals (records)
+ref: RESOLUTION 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+Records by result (50 records, GT-01 to GT-50; no ID reused or renumbered):
+@@ NEW
+Records by result (51 records, GT-01 to GT-51; no ID reused or renumbered; counted by tools/counts.py over the assembled section 9) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «50 records, GT-01 to GT-50»):
+@@ END
+
+@@ OP
+target: section 6 totals (table, ISSUE rows)
+ref: AU5 check F.2; RESOLUTION 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| ISSUE | 26 | GT-01 to GT-25, GT-32 |
+| of which "with MATCH parts" (or with a MATCH part) | 15 | GT-02, GT-04, GT-07, GT-09, GT-10, GT-12, GT-14, GT-15, GT-16, GT-19, GT-20, GT-21, GT-23, GT-25, GT-32 |
+@@ NEW
+| ISSUE | 27 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «26») | GT-01 to GT-25, GT-32, GT-51 (added at check: AU5 check C, proposed GT-51; RESOLUTION 4) |
+| of which "with MATCH parts" (or with a MATCH part) | 16 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «15») | GT-02, GT-04, GT-07, GT-09, GT-10, GT-12, GT-14, GT-15, GT-16, GT-19, GT-20, GT-21, GT-23, GT-25, GT-32, GT-51 |
+@@ END
+
+@@ OP
+target: section 6 totals (KNOWN DEFECT contested)
+ref: RESOLUTION 3.3, 13; AU5 check F.2 (its KNOWN DEFECT count change not upheld)
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+- Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested).
+@@ NEW
+- Contested (two tenable readings stated, none given): 2: GT-13 ((d) contested), GT-18 ((d) contested); the AU5 check's F.2 change (contested 1, considered and not given 20) is not upheld, GT-18 stays contested (corrected at resolution: RESOLUTION 3.3, 13; recomputed at assembly; draft wording unchanged).
+@@ END
+
+@@ OP
+target: section 6 totals (KNOWN DEFECT not considered)
+ref: RESOLUTION 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+- Not considered, "(a) fails (no mechanism)": 5: GT-08, GT-12, GT-17, GT-20, GT-24.
+@@ NEW
+- Not considered, "(a) fails (no mechanism)": 6: GT-08, GT-12, GT-17, GT-20, GT-24, GT-51 (added at check: AU5 check C, proposed GT-51; RESOLUTION 4) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «5: GT-08, GT-12, GT-17, GT-20, GT-24»).
+@@ END
+
+@@ OP
+target: section 6 totals (severity)
+ref: AU5 check A, GT-08, GT-23; AU5 check F.2; RESOLUTION 4, 6 (AU5), 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+Severity words used (each with its basis in the record): "latent" in 16 records (GT-01, GT-03, GT-04, GT-05, GT-08,
+GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32); "not minor" (as a statement that
+"minor" does not apply, with the basis) in all 26 ISSUE records (GT-01 to GT-25, GT-32; some "if reached");
+@@ NEW
+Severity words used (each with its basis in the record): "latent" in 17 records (GT-01, GT-03, GT-04, GT-05, GT-08 (for the exit-retry reach only), GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23 (basis narrowed), GT-24, GT-32, GT-51); "not minor" (as a statement that "minor" does not apply, with the basis) in all 27 ISSUE records (GT-01 to GT-25, GT-32, GT-51; some "if reached") (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «"latent" in 16 records (GT-01, GT-03, GT-04, GT-05, GT-08, GT-09, GT-10, GT-11, GT-12, GT-13, GT-14, GT-15, GT-19, GT-23, GT-24, GT-32); "not minor" ... in all 26 ISSUE records (GT-01 to GT-25, GT-32; some "if reached")»);
+@@ END
+
+@@ OP
+target: section 6 totals (OPEN FOR RAMA)
+ref: RESOLUTION 4, 8.1, 9.1, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+Records depending on OPEN FOR RAMA items: 9 (section 10).
+@@ NEW
+Records depending on OPEN FOR RAMA items: 10 (P7-S129 1: GT-03; P7-S130 9: GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47, GT-51; P7-S132 0). Under rule 8.1 the exit-retry parts of GT-02, GT-08 and GT-32 turn on P7-S130, and GT-04, GT-06, GT-23, GT-43, GT-47 and GT-51 audit facts it names, their results not turning on it; GT-03's kind is a POINT FOR CLAUDE (its field); AUDIT section 12 lists the two kinds (corrected at resolution: RESOLUTION 4, 8.1, 9.1, 13; recomputed at assembly; draft wording: «9 (section 10)»).
+@@ END
+
+@@ OP
+target: section 7 (checker additions 12, 13)
+ref: AU5 check F.3; RESOLUTION 4, 6 (AU5)
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+11. The intent for the placer's cache after a close by a route other than the monitor's GTT exit (GT-26). Why: no
+    intent source found states it, and the code demonstrates no defect.
+@@ NEW
+
+12. Whether the adoption prepass's GTT read failed, and how often (GT-51); the legacy count "1× (08-Jul)" (AU5C-IS-012) is a HISTORICAL account (added at check: AU5 check F.3, checker addition 12; RESOLUTION 4).
+13. Whether a DELIVERY entry was ever recovered in flight by A12 and then reached the TGT-only route (GT-08's recovery reach); runtime, and A12's recovery code is a pointer (added at check: AU5 check F.3, checker addition 13; RESOLUTION 6 (AU5)).
+@@ END
+
+@@ OP
+target: AU5-IS-016
+ref: AU5 check F.5, AU5-IS-016; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+HISTORICAL; GT-01, GT-34, GT-35, GT-46
+@@ NEW
+HISTORICAL; GT-01, GT-34, GT-35, GT-46; the helper is generic: the ellipsis passes over L236 ("BUY  leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP"), so GT-35's former "every intent source found describes a long-only delivery route" does not follow from this source (GT-35 as corrected)
+@@ END
+
+@@ OP
+target: AU5-IS-058
+ref: AU5 check F.5, AU5-IS-058; AU5 check D.3; RESOLUTION 3.3, 6 (AU5)
+kind: CORRECT
+@@ FIND
+the netting part is fixed at the baseline (CGM L459-482), the recreate part is not (GT-18)
+@@ NEW
+the netting part is fixed at the baseline (CGM L459-482), the recreate part is not (GT-18); the later docs/audit/wave7_triage_21jul2026.md L55, L60 (AU5C-IS-004, 21-Jul-2026) classifies the recreate-first behaviour as "Fail-loud now" under "NOT A DEFECT", a HISTORICAL assessment weighed in GT-18, not decisive (RESOLUTION 3.3); the H-6 recommendation (keep the row ACTIVE) was not taken at 970aabf (CGM L631, L646)
+@@ END
+
+@@ OP
+target: section 9 (sources added at the check)
+ref: AU5 check D.2, F.5; RESOLUTION 6 (AU5)
+kind: ADD
+pos: after
+scope: sec:9
+@@ FIND
+SS L2380-2381, SS L2415, OP L444-449 (TTL comment), script L579-582.
+@@ NEW
+
+
+Sources added at the check (AU5 check, section D.2; HISTORICAL legacy texts; their words are in the intent-sources file; each is listed with the records it bears on, and where a record's verdict was CONFIRMED its text is unchanged): AU5C-IS-001 (GT-09; E-125), AU5C-IS-002 (GT-16, GT-31, GT-42), AU5C-IS-003 (GT-11), AU5C-IS-004 (GT-18, weighed for its second reading, not decisive: RESOLUTION 3.3; GT-32), AU5C-IS-005 (GT-16), AU5C-IS-006 (GT-36, GT-37), AU5C-IS-007 (GT-33, GT-44), AU5C-IS-008 (GT-39, GT-36), AU5C-IS-009 (GT-16, GT-10, GT-15; design intent only, stale in its code quotation), AU5C-IS-010 (GT-23, GT-10; a legacy file's account of a legacy ruling, not a Decision Register entry), AU5C-IS-011 (GT-02), AU5C-IS-012 (GT-51, GT-47), AU5C-IS-013 (GT-09), AU5C-IS-014 (GT-31, GT-42, GT-16). AU5-IS-027's scope: "a broker gather failure" governs a None answer squarely and a genuine empty list only under a reading (GT-09); that it also governs the adoption prepass's own GTT read is the INTERPRETATION of GT-51, the other reading named (RESOLUTION 5.2) (added at check: AU5 check D.2, D.3, F.5; RESOLUTION 5.2, 6 (AU5))
+@@ END

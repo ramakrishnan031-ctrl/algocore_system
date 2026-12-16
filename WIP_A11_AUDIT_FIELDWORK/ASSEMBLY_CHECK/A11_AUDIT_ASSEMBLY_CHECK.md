@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU5-OP-056 (rows done: 373)
+STATUS: IN PROGRESS, continues at AU6-OP-001 (rows done: 385)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -483,8 +483,20 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU5-OP-053 | CORRECT | section 6 totals (KNOWN DEFECT not considered) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 13. 6 records with GT-51 ("KNOWN DEFECT not considered: (a) fails"), as its block states. |
 | AU5-OP-054 | CORRECT | section 6 totals (severity) | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-08, GT-23, F.2; RESOLUTION 4, 6 (AU5), 13. Latent 17 (with GT-51; GT-08 exit-retry reach only; GT-23 narrowed) and "not minor" in all 27 ISSUE records equal this checker's scan. |
 | AU5-OP-055 | CORRECT | section 6 totals (OPEN FOR RAMA) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 8.1, 9.1, 13. 10 records (P7-S129 GT-03; P7-S130 nine with GT-51) equal RESOLUTION 9.1's AU5 list; the two kinds as 9.1 states; GT-03's kind under the POINT FOR CLAUDE (AUDIT 15.4 row 2). |
+| AU5-OP-056 | ADD | section 7 (checker additions 12, 13) | FOUND | EXACT | NONE | CONFIRMED | AU5 check F.3 checker additions 12 and 13 (AU5_CHECK F.3 rows) verbatim ("proposed GT-51" as "GT-51"); RESOLUTION 4, 6 (AU5). Two "(added at check: ...)" markers; anchor (item 11) kept. |
+| AU5-OP-057 | CORRECT | AU5-IS-016 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check F.5 AU5-IS-016 (L508) and D.3; RESOLUTION 6 (AU5). PM L236 ("BUY  leg (exits a SHORT) ...", two spaces as in the source) opened. |
+| AU5-OP-058 | CORRECT | AU5-IS-058 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check F.5 AU5-IS-058 (L512); RESOLUTION 3.3 (the triage weighed, not decisive, in place of D.3's "changes GT-18's KNOWN DEFECT consideration", which 3.3 does not uphold), 6 (AU5). CGM L459-482, L631, L646; wave7 triage L55, L60 opened. |
+| AU5-OP-059 | ADD | section 9 (sources added at the check) | FOUND | EXACT | NONE | CONFIRMED | AU5 check D.2 rows AU5C-IS-001 to -014 (records as each row names them), D.3 (AU5-IS-027 scope), F.5; RESOLUTION 3.3 (AU5C-IS-004 weighed for reading 2), 5.2 (GT-51's scope reading as INTERPRETATION), 6 (AU5). |
+| AU5-OP-060 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "AU5/START_LOG.md" -> "the part's start log" (start checks); the long "old" only makes the string unique; nothing else changes. |
+| AU5-OP-061 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU5-OP-060 (end checks). |
+| AU5-OP-062 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief". |
+| AU5-OP-063 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief" (section 4). |
+| AU5-OP-064 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief" (section 6). |
+| AU5-OP-065 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief" (section 5). |
+| AU5-OP-066 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU5" -> "the writer's brief". |
+| AU5-OP-067 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU5" -> "the writer's brief". |
 
-STATUS: IN PROGRESS, continues at AU5-OP-056 (rows done: 373)
+STATUS: IN PROGRESS, continues at AU6-OP-001 (rows done: 385)
 
 ## Section C — carry, structure and the part sections
 

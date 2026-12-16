@@ -53,3 +53,10 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: AU3 check, Section A row SB-33 (AU3_CHECK file L52), which the operation copies; code at 970aabf: docs/audit/trailing_stop_never_fired_2026-07-24.md L13 ("... → `smart_tgt_state` = 0 rows → nothing to trail."; L11 is the explanation-2 line); docs/audit/integrity_audit_2026.md L1262-1263 ("`smart_tgt_state` 0 rows ever"; L1268 is the CO_PLUS_TGT gate line).
 - What is wrong (code fact; the assembly applied the check as written): both line references miss the quoted words.
 - Right text (for Claude to decide): "(AU3C-IS-006 L13; integrity_audit L1262-L1263)".
+
+### AC-010
+- Place: ASSEMBLY_OPERATIONS.jsonl, operations listed below (AUDIT text produced by each).
+- Source: BRIEF_AUDIT_ASSEMBLY section 3 (A) and section 5 item 2 (the check's own text gives the content of a correction); BRIEF_AUDIT_ASSEMBLY_CHECK section 5 ("new" applies exactly the decided correction and changes nothing else).
+- What is wrong: the operation's corrected text departs in wording from the replacement text the check row gives, without a change of meaning (words of the draft kept inside the check's text, or the check's words re-ordered). The content is as the check states it.
+- Operations: AU4-OP-007 (XF-26: check AU4_CHECK L47 "(the intended double-close guard, MATCH part)"; operation "(the skip is the intended double-close guard, MATCH part)").
+- Right text: the check's replacement words as written (listed per operation above).

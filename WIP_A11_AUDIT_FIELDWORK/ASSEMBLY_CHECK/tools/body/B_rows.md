@@ -201,3 +201,20 @@
 | AU3-OP-026 | ADD | SB-18 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-18 (consequences); RESOLUTION 6 (AU3). broker/slippage_engine.py L154-158, L168-172 (Decimal divide and quantize); STM L571-574, L470-478, L756-757, L827-828; ZA L1113 (`trigger_price > 0`) opened. |
 | AU3-OP-027 | CORRECT | SB-18 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-18 (KNOWN DEFECT for the NaN tick: (a) fails, not given); RESOLUTION 6 (AU3). |
 | AU3-OP-028 | CORRECT | SB-19 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-19 (Result "ISSUE with a MATCH part"); RESOLUTION 6 (AU3) ("SB-19 (gains a MATCH part)"). |
+| AU3-OP-029 | ADD | SB-19 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-19; RESOLUTION 6 (AU3). module_32 L65-66 (ST3 "# from strategy.smart_tgt_trail_trigger_pct"), SCH L722-723, docs/locked_decisions.yaml L2624-2637 (S3), orders/cnc_gtt.py L10-11 quote opened. |
+| AU3-OP-030 | CORRECT | SB-19 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-19 (MATCH part; ISSUE part for `smart_tgt_enabled`); RESOLUTION 6 (AU3). CL L1675-1679 (BL-7b) quote verified; SCH L722-723 opened. |
+| AU3-OP-031 | CORRECT | SB-20 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-20; RESOLUTION 6 (AU3). CS L48, L63; main.py L2966-2967; data/live_feed.py L191, L353 (`MODE_LTP`), L299 (`raw.get("volume_traded")`) opened; SYSTEM_MAP L83 labelled HISTORICAL. |
+| AU3-OP-032 | CORRECT | SB-24 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-24 (1); RESOLUTION 6 (AU3). BEM L248-252 (entry ± sl_pct/100 × distance) opened. |
+| AU3-OP-033 | ADD | SB-24 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-24 (2) (P3-S056); RESOLUTION 6 (AU3). OP L2189; SCH L133 (`tgt_initial REAL NOT NULL`); BEM L128, L209, L214-217 opened. |
+| AU3-OP-034 | CORRECT | SB-33 | FOUND | EXACT | DIFFERS | CORRECTED | AU3 check A SB-33 (L52); RESOLUTION 6 (AU3). OP L3404 (only non-test `subscribe` caller) and data/live_feed.py L173-192 agree; but the legacy records' "smart_tgt_state = 0 rows" is at docs/audit/trailing_stop_never_fired_2026-07-24.md L13 (not "AU3C-IS-006 L11") and the integrity audit's "`smart_tgt_state` 0 rows ever" at docs/audit/integrity_audit_2026.md L1262-1263 (not "L1268"): AC-009. |
+| AU3-OP-035 | ADD | SB-33 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-33 (NaN price case of SB-44 added to the data shapes); RESOLUTION 4, 6 (AU3). |
+| AU3-OP-036 | CORRECT | SB-36 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-36 (P3-M02 to the evidence); RESOLUTION 6 (AU3). STM L518 opened. |
+| AU3-OP-037 | CORRECT | SB-36 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-36 (exclusion: the exact-multiple case is an ISSUE part of SB-06); RESOLUTION 6 (AU3). |
+| AU3-OP-038 | CORRECT | SB-40 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-40 (AU3C-IS-018); RESOLUTION 6 (AU3). SBM L51; orders/price_math.py L123-124; SYS L206 (0.01, FIX-181 comment); CL L351, L374-379; main.py L2250, L3084 opened. |
+| AU3-OP-039 | CORRECT | A-066 | FOUND | EXACT | NONE | CONFIRMED | AU3 check B A-066; RESOLUTION 2.2, 6 (AU3). Draft wording is the replaced part of old. |
+| AU3-OP-040 | ADD | A-082 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B A-082 (third EXTENDED part, P3-S056); RESOLUTION 6 (AU3). OP L2189; BEM L128, L209, L214-217 opened. |
+| AU3-OP-041 | CORRECT | A-092 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B A-092; RESOLUTION 6 (AU3). CL L1675-1679 opened. Draft wording is the replaced part of old. |
+| AU3-OP-042 | ADD | E-011 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-011; RESOLUTION 4 (SB-44, SB-46 adopted). STM L372-373 (loop, no `try`) opened. |
+| AU3-OP-043 | ADD | E-012 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-012; RESOLUTION 4, 6 (AU3). STM L404-413 opened. |
+| AU3-OP-044 | ADD | E-016 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-016; RESOLUTION 4. STM L500-518 (no NaN or infinity test; `int(...)` at L518) opened. |
+| AU3-OP-045 | ADD | E-037 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-037; RESOLUTION 4 (SB-45). SBM L96-100 (`with self._lock:` ... `_check_breaches()`) opened. |

@@ -10,3 +10,5 @@
 16-Dec-2026 17:08 IST assembly checker section B rows AU1-OP-001 to AU1-OP-030 done (30 rows); findings AC-001 to AC-004
 16-Dec-2026 17:08 IST assembly checker backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 9b5275de8f50e5ef85ee5803c2f7f4f5a12e72d8
 16-Dec-2026 17:10 IST assembly checker section B rows AU1-OP-031 to AU1-OP-081 done (81 rows); findings to AC-005
+16-Dec-2026 17:10 IST assembly checker backup (section B AU1 done): SAVED AND VERIFIED: wip/a11-fieldwork @ d3a4c093b751dd4eaddfcc0e2c07a7fff9b91d47
+16-Dec-2026 17:12 IST assembly checker CONTEXT COMPACTION detected: last saved point section B, row AU1-OP-081 (rows AU1-OP-001 to AU1-OP-081 in the check file; section A DONE; section L AC-001 to AC-005; backup SAVED AND VERIFIED @ d3a4c093b751dd4eaddfcc0e2c07a7fff9b91d47, 17:10 IST); checks repeated since: none; work after the last save: rows AU2-OP-001 to AU2-OP-020 written only to my working file ASSEMBLY_CHECK/tools/body/B_rows.md, not in the check file and not backed up; dossier for AU2-OP-021 to AU2-OP-045 read, no rows written

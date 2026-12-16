@@ -568,3 +568,275 @@ proposed GT-51 (AU5 check; unresolved)
 GT-51 (AU5; adopted as a record)
 @@ END
 
+@@ OP
+target: section 5 (A03 row)
+ref: AU7 check F.5, A03 (note); RESOLUTION 4 (LC-25)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+(LC-01, LC-14, LC-15, LC-19, LC-24)
+@@ NEW
+; the GTT close's trades predicate as consumed (SS L2433, `AND status IN ('OPEN', 'PARTIAL')`; LC-25) (added at check: AU7 check F.5, A03; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5 (A12 row)
+ref: AU7 check F.5, A12; RESOLUTION 4 (LC-25), 5.7
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+CHECK4 and CHECK1 on A11 trades (LC-11)
+@@ NEW
+ (CHECK1 ends a trade that A12's exit closed before a restart only: after a restart, A12 'EOD' and G5b 'SL' rows still non-terminal are rehydrated by FH-37 and close the trade through OP's exit-fill handler, LC-11 as corrected), CHECK1 and the stuck-EXITING check ending an EXITING delivery trade whose GTT close was refused (LC-25) (added at check: AU7 check F.5, A12; RESOLUTION 4, 5.7)
+@@ END
+
+@@ OP
+target: section 5 (A13 row)
+ref: AU7 check F.5, A13 (note); AU7 check F.12, item 3; RESOLUTION 4 (LC-25)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+A13's conditional EXITING write as the comparison source (LC-01)
+@@ NEW
+; the hard kill's flatten skips a trade whose ENTRY product is CNC (capital/kill_switch.py L1748-1760, AU7C-IS-007), so it is no route to an EXITING delivery trade (LC-25, reach) (added at check: AU7 check F.5, A13; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5 (A14 row)
+ref: AU7 check F.5, A14 (note); AU7 check I, I-02; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+Whether A11's logged-only failures reach the operator (LC-08; O-02)
+@@ NEW
+; the alert watcher relays `.flag` sentinel files by SMTP e-mail, not log lines to Telegram (AU7C-IS-011) (added at check: AU7 check F.5, A14; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: section 6 totals (records to severity)
+ref: AU7 check F.6; AU7 check H.1; RESOLUTION 4, 6 (AU7), 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| Records | 24 | LC-01 to LC-24; no ID reused or renumbered |
+| ISSUE | 16 | LC-01 to LC-16; with MATCH parts: LC-01, LC-02, LC-03, LC-06, LC-08, LC-11, LC-12, LC-15; LC-16 is a conflict between sources that the code resolves one way; runtime parts kept UNKNOWN / NOT ESTABLISHED inside LC-02, LC-05, LC-07, LC-13, LC-15 |
+@@ NEW
+| Records | 25 (corrected at resolution: RESOLUTION 4, 13; recomputed at assembly; draft wording: «24») | LC-01 to LC-25 (LC-25 added at check: AU7 check C, proposed LC-25; RESOLUTION 4); no ID reused or renumbered; counted by tools/counts.py over the assembled section 11 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «LC-01 to LC-24; no ID reused or renumbered») |
+| ISSUE | 17 (corrected at resolution: RESOLUTION 4, 13; recomputed at assembly; draft wording: «16») | LC-01 to LC-16 and LC-25; with MATCH parts: LC-01, LC-02, LC-03, LC-06, LC-08, LC-11, LC-12, LC-15; LC-16 is a conflict between sources that the code resolves one way; LC-05's ISSUE rests on a code-demonstrated weakness and a conflict between sources (AU7 check A, LC-05; RESOLUTION 5.6); runtime parts kept UNKNOWN / NOT ESTABLISHED inside LC-02, LC-05, LC-07, LC-13, LC-15, and LC-25's reach at the committed configuration NOT ESTABLISHED (corrected at resolution: RESOLUTION 4, 5.6, 13; recomputed at assembly; draft wording: «LC-01 to LC-16; with MATCH parts: LC-01, LC-02, LC-03, LC-06, LC-08, LC-11, LC-12, LC-15; LC-16 is a conflict between sources that the code resolves one way; runtime parts kept UNKNOWN / NOT ESTABLISHED inside LC-02, LC-05, LC-07, LC-13, LC-15») |
+@@ END
+
+@@ OP
+target: section 6 totals (KNOWN DEFECT considered)
+ref: AU7 check F.6; AU7 check G point 6; RESOLUTION 3.5, 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| KNOWN DEFECT considered and not given | 15 | LC-01 to LC-07, LC-09 to LC-16 (each record states which conditions hold and which fail) |
+@@ NEW
+| KNOWN DEFECT considered and not given | 16 (corrected at resolution: RESOLUTION 4, 13; recomputed at assembly; draft wording: «15») | LC-01 to LC-07, LC-09 to LC-16, LC-25 (each record states which conditions hold and which fail; the condition lists of LC-04, LC-06, LC-10, LC-12, LC-14 and LC-15 completed at check, AU7 check A; RESOLUTION 3.5) (corrected at resolution: RESOLUTION 3.5, 4, 13; recomputed at assembly; draft wording: «LC-01 to LC-07, LC-09 to LC-16 (each record states which conditions hold and which fail)») |
+@@ END
+
+@@ OP
+target: section 6 totals (severity)
+ref: AU7 check F.6 (severity row); AU7 check G point 7; RESOLUTION 4, 5.6, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+with its basis in LC-01 (the non-terminal case), LC-04, LC-05, LC-07,
+@@ NEW
+with its basis in LC-01 (the non-terminal case), LC-04, LC-05 (the failed entry-cancel branch only; a stop that skips `_shutdown` is not latent: AU7 check A, LC-05 (2); RESOLUTION 5.6), LC-07, (corrected at resolution: RESOLUTION 5.6, 13; recomputed at assembly; draft wording: «with its basis in LC-01 (the non-terminal case), LC-04, LC-05, LC-07,»)
+@@ END
+
+@@ OP
+target: section 6 totals (severity: LC-25)
+ref: RESOLUTION 4 (LC-25), 13; recomputed at assembly
+kind: ADD
+pos: after
+scope: sec:6
+@@ FIND
+LC-14 (the unreached modules), LC-15, LC-16;
+@@ NEW
+ LC-25 carries no severity word (its reach is not established, so "latent" is not supported; not minor where the case occurs) (added at check: AU7 check C, proposed LC-25; RESOLUTION 4);
+@@ END
+
+@@ OP
+target: section 6 totals (OPEN FOR RAMA)
+ref: AU7 check F.6, F.10; AU7 check A.2, LC-06; RESOLUTION 5.8, 9.1, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| Records depending on OPEN FOR RAMA items | 3 | LC-03 (P7-S130, GTT-route MATCH part), LC-07 (P7-S132 SQ2), LC-11 (P7-S132 SQ1, A12-placed-exit part) |
+@@ NEW
+| Records depending on OPEN FOR RAMA items | 4 (corrected at resolution: RESOLUTION 5.8, 13; recomputed at assembly; draft wording: «3») | LC-03 (P7-S130, GTT-route MATCH part), LC-06 (P7-S130, the queued-exit-retry clause as it affects a DELIVERY trade only; added at check: AU7 check A.2, LC-06; RESOLUTION 5.8), LC-07 (P7-S132 SQ2), LC-11 (P7-S132 SQ1, A12-placed-exit part); LC-25: none (corrected at resolution: RESOLUTION 5.8, 9.1, 13; recomputed at assembly; draft wording: «LC-03 (P7-S130, GTT-route MATCH part), LC-07 (P7-S132 SQ2), LC-11 (P7-S132 SQ1, A12-placed-exit part)») |
+@@ END
+
+@@ OP
+target: section 6 totals (intent sources)
+ref: AU7 check F.6; AU7 check D; RESOLUTION 6 (AU7), 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| Intent sources | 54 | AU7-IS-001 to AU7-IS-054 |
+@@ NEW
+| Intent sources | 54 cited by the writer; 13 added at the check (corrected at resolution: RESOLUTION 6 (AU7), 13; recomputed at assembly; draft wording: «54») | AU7-IS-001 to AU7-IS-054; AU7C-IS-001 to AU7C-IS-013 (AU7 check D; their IS numbers are in the intent-sources file, section 6) (corrected at resolution: RESOLUTION 6 (AU7), 13; recomputed at assembly; draft wording: «AU7-IS-001 to AU7-IS-054») |
+@@ END
+
+@@ OP
+target: section 7 (LC-25 item)
+ref: AU7 check F.7 (addition); RESOLUTION 4 (LC-25)
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+| 13 | Which disagreement between broker and local quantity or order state arose for any trade | a runtime fact | D-U-06; LC-15 |
+@@ NEW
+
+| 14 | Whether any committed route marks a delivery trade EXITING while its GTT is ACTIVE | not established statically: A13's flatten skips CNC (capital/kill_switch.py L1748-1760); SEM is not built (SYS L634); OP's emergency exit on such a trade needs a prior failure on a trade already holding a GTT | LC-25 (added at check: AU7 check F.7; RESOLUTION 4) |
+@@ END
+
+@@ OP
+target: section 9, AU7-IS-001
+ref: AU7 check D, correction 2; AU7 check F.9; RESOLUTION 6 (AU7)
+kind: CORRECT
+scope: AU7-IS-001
+@@ FIND
+capital/kill_switch.py L1526-1532
+@@ NEW
+capital/kill_switch.py L1526-1531 (L1532 continues)
+@@ END
+
+@@ OP
+target: section 9, AU7-IS-003
+ref: AU7 check D, correction 1; AU7 check I, I-01; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: AU7-IS-003
+@@ FIND
+(mirror kill_switch.py:956-963). Returns success."
+@@ NEW
+ STALE: KS L954-964 at 970aabf is KS9's persist-first docstring and a store transaction; the EXITING write is KS L1521-1557, now conditional (L1540) (added at check: AU7 check D, correction 1; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: section 9, AU7-IS-019
+ref: AU7 check D, correction 3; AU7 check I, I-02; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: AU7-IS-019
+@@ FIND
+(alert_watcher relays to Telegram)."
+@@ NEW
+ Mischaracterised: the watcher reads `.flag` sentinel files written by alerts/critical.py and sends each by SMTP e-mail, so the text is wrong on the source and on the channel (scripts/alert_watcher.py L5-8; AU7C-IS-011) (added at check: AU7 check D, correction 3; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: section 9, AU7-IS-027
+ref: AU7 check D, correction 5; RESOLUTION 5.7, 6 (AU7)
+kind: ADD
+pos: after
+scope: AU7-IS-027
+@@ FIND
+does not currently populate _fill_map."
+@@ NEW
+ True for the live map before a restart only: FH-37 rehydrates non-terminal EOD rows after a restart (OP L818-832, cited only), and AU7C-IS-010 states that the EOD fill flow closes the trade (added at check: AU7 check D, correction 5; RESOLUTION 5.7)
+@@ END
+
+@@ OP
+target: section 9, AU7-IS-032
+ref: AU7 check D, correction 4; AU7 check I, I-03; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: AU7-IS-032
+@@ FIND
+Mirrors order_reconciler._TERMINAL_ORDER_STATUSES."
+@@ NEW
+ Itself inexact, a contradictory source: OP's set (OP L432-437) has five values including REJECTED, ORC L108-110 has four without it (added at check: AU7 check D, correction 4; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: section 9 (sources added at the check)
+ref: AU7 check D; AU7 check F.9; RESOLUTION 6 (AU7)
+kind: ADD
+pos: before
+scope: sec:9
+nl_after: 2
+@@ FIND
+STATUS: DONE (AU7-IS-001 to AU7-IS-054)
+@@ NEW
+Sources added at the check (AU7 check, section D; HISTORICAL legacy texts, AU7C-IS-012 a test's stated expectation only and AU7C-IS-013 an approved project record; their words are in the intent-sources file; each is listed with the records it bears on): AU7C-IS-001 and AU7C-IS-002 (LC-25; LC-24), AU7C-IS-003 (LC-25; LC-16, context: OP's exit-fill close of a DELIVERY trade is a second path, contrary to this text), AU7C-IS-004 (LC-06: its MATCH part and the basis of its ISSUE; LC-04, context), AU7C-IS-005 (table 2.6.1 row 13; SB-30, consistent), AU7C-IS-006 (table 2.6.1 row 4; STALE against SYS L155 `delivery_enabled: true`), AU7C-IS-007 (LC-25, reach; section 5, A13 row), AU7C-IS-008 and AU7C-IS-009 (LC-05: the two conflicting sources of its ISSUE), AU7C-IS-010 (LC-11: the restart limit), AU7C-IS-011 (LC-08; section 5, A14 row), AU7C-IS-012 (LC-25; LC-24), AU7C-IS-013 (LC-06; A01's record, not changed). The corrections to cited sources (AU7 check D, corrections 1 to 7) are applied in the rows of AU7-IS-001, AU7-IS-003, AU7-IS-019, AU7-IS-027 and AU7-IS-032 below, in section 1.3 (AU7-IS-054's line range) and in table 2.6.1 row 13 (added at check: AU7 check D, F.9; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: heading 2.6.1 (number form)
+ref: assembly: identifier scan of the backup (BRIEF_AUDIT_COMMON section 8); assembly brief section 9 (open point)
+kind: NOTE
+pos: replace
+mark: none
+scope: sec:2.6
+@@ FIND
+#### 2.6.1 Configuration per key (STUDY section 10; H29; Q8)
+@@ NEW
+#### 2.6 (1) Configuration per key (STUDY section 10; H29; Q8) (draft heading number 2.6.1, written "2.6 (1)" at assembly because the renumbered four-part number reads as an IPv4 address to the identifier scan of the backup; text references to "2.6.1" mean this table) (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)
+@@ END
+
+@@ OP
+target: heading 2.6.2 (number form)
+ref: assembly: identifier scan of the backup (BRIEF_AUDIT_COMMON section 8); assembly brief section 9 (open point)
+kind: NOTE
+pos: replace
+mark: none
+scope: sec:2.6
+@@ FIND
+#### 2.6.2 Threads, locks, callbacks and dispatch (STUDY section 11; H30)
+@@ NEW
+#### 2.6 (2) Threads, locks, callbacks and dispatch (STUDY section 11; H30) (draft heading number 2.6.2, written "2.6 (2)" at assembly for the same reason as 2.6 (1); text references to "2.6.2" mean this table) (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)
+@@ END
+
+@@ OP
+target: heading 2.6.3 (number form)
+ref: assembly: identifier scan of the backup (BRIEF_AUDIT_COMMON section 8); assembly brief section 9 (open point)
+kind: NOTE
+pos: replace
+mark: none
+scope: sec:2.6
+@@ FIND
+#### 2.6.3 Restart, recovery, start-up and shutdown order (STUDY section 12; H31; L1-002, L1-003)
+@@ NEW
+#### 2.6 (3) Restart, recovery, start-up and shutdown order (STUDY section 12; H31; L1-002, L1-003) (draft heading number 2.6.3, written "2.6 (3)" at assembly for the same reason as 2.6 (1); text references to "2.6.3" mean this table) (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)
+@@ END
+
+@@ OP
+target: heading 2.6.4 (number form)
+ref: assembly: identifier scan of the backup (BRIEF_AUDIT_COMMON section 8); assembly brief section 9 (open point)
+kind: NOTE
+pos: replace
+mark: none
+scope: sec:2.6
+@@ FIND
+#### 2.6.4 Escaping exceptions and their final handlers (STUDY section 13; H32)
+@@ NEW
+#### 2.6 (4) Escaping exceptions and their final handlers (STUDY section 13; H32) (draft heading number 2.6.4, written "2.6 (4)" at assembly for the same reason as 2.6 (1); text references to "2.6.4" mean this table) (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)
+@@ END
+
+@@ OP
+target: heading 2.6.5 (number form)
+ref: assembly: identifier scan of the backup (BRIEF_AUDIT_COMMON section 8); assembly brief section 9 (open point)
+kind: NOTE
+pos: replace
+mark: none
+scope: sec:2.6
+@@ FIND
+#### 2.6.5 Boundary map and handoff contracts (STUDY section 14; H33; Q1's A10/A11 side; Q7 sub-question 4)
+@@ NEW
+#### 2.6 (5) Boundary map and handoff contracts (STUDY section 14; H33; Q1's A10/A11 side; Q7 sub-question 4) (draft heading number 2.6.5, written "2.6 (5)" at assembly for the same reason as 2.6 (1); text references to "2.6.5" mean this table) (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)
+@@ END
+

@@ -1,0 +1,28 @@
+# LR	verdict	extra note
+LR-185	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU4-OP-012 applies RESOLUTION 8.7 (design note), not the check row; the ledger note says so.
+LR-192	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU5-OP-024 applies rule 8.1 / RESOLUTION 9.1 wording; the ledger note says so.
+LR-193	CONFIRMED	CONFLICT right: AUDIT 15.4 row 2 (POINT FOR CLAUDE) and the marker in 9.3 GT-03 (AU5-OP-025); not resolved here (section E).
+LR-194	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU5-OP-026 applies rule 8.1 wording; the ledger note says so.
+LR-233	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU5-OP-036 (rule 8.1 / 9.1); the ledger note says so.
+LR-237	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU5-OP-037 (rule 8.1 / 9.1); the ledger note says so.
+LR-238	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU5-OP-038 applies the C-M1 pointer line (RESOLUTION 6 (AU5), 12 item 2); the ledger note says so.
+LR-309	CONFIRMED	ACCEPTED (CONFIRMED) with an operation: AU7-OP-018 applies the AU7 check I-02 / H-7 change named in RESOLUTION 6 (AU7); the ledger note says so.
+LR-314	CONFIRMED	ACCEPTED (CONFIRMED) with operations: AU7-OP-026 and AU7-OP-027 are the pointers of RESOLUTION 4 and 12 item 2; the ledger note says so.
+LR-328	CONFIRMED	FP-41 NOT ADOPTED: its evidence is placed in LC-05 by AU7-OP-011 and AU7-OP-014 (part AU7, rightly); no record FP-41 exists (section C.4); the retired ID is named as a record only in the coverage cell of A-034 (AC-013).
+LR-334	CONFIRMED	CONFLICT right: AUDIT 15.4 row 1 (POINT FOR CLAUDE) with the marker in 8.3 XF-60 (section E).
+LR-340	CONFIRMED	Only the record's operation is listed; LC-25's other operations (AU7-OP-051, AU7-OP-053, AU7-OP-058, AU7-OP-061) are in no ledger row (AC-014, under LR-351).
+LR-351	CORRECTED	AC-014: the op_ids include 20 AU4 operations that apply RESOLUTION 6 (AU4), not 4, and omit AU7-OP-051, AU7-OP-052, AU7-OP-053, AU7-OP-058 and AU7-OP-061, which name RESOLUTION 4 (LC-25).
+LR-367	CONFIRMED	CONFLICT is the ledger row for AUDIT 15.4 row 4 (the five NOTE operations AU7-OP-068 to AU7-OP-072, named in the note, not in op_ids); the note states that the field corrections themselves are applied (section B). Not resolved here (section E).
+LR-369	CONFIRMED	CONFLICT right: AUDIT 15.4 row 1 (section E).
+LR-371	CONFIRMED	CONFLICT right: AUDIT 15.4 rows 2 and 3 (section E).
+LR-378	CONFIRMED	CONFLICT right: AUDIT 15.4 row 2 (section E).
+LR-388	CONFIRMED	AU7-OP-001 (section 1.1 chronology), whose reference names RESOLUTION 11 and 12 item 6, is listed under LR-394 (12.6); section 1.11 is the assembler's own text (section H).
+LR-395	CONFIRMED	The n.6 totals operations that name only "RESOLUTION 13; recomputed at assembly" (AU1-OP-064 to AU1-OP-070, AU2-OP-070, AU2-OP-071, AU3-OP-067, AU4-OP-036) are in no ledger row: RESOLUTION 13 is outside sections 2 to 12, so no row is required; noted, not a finding.
+LR-380	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-382	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-383	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-384	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-385	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-386	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-387	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note.
+LR-381	CORRECTED	AC-016: AUDIT 13.2 (L12645-12648) quotes only the heading line of RESOLUTION section 10; this item is not carried there, contrary to the ledger note. AC-015: audit_place names section 13.2 only, but its operation AU4-OP-022 applies the item in section 8 (the AU4 statements line, 8.2).

@@ -76,3 +76,21 @@
 - Source: RESOLUTION 4 and 12 item 2 (FP-41 is not a record; its evidence goes into LC-05; the ID is retired); BRIEF_AUDIT_ASSEMBLY section 3 ("FP-41 is not a record ... the ID is retired and never reused") and section 4 (the cells give "the record ID(s) or outcome as the checked parts state them"); the part's own row (AUDIT section 5.2.1, P1-S159 (p)) names "LC-05 (FP-41's finding, counted once there ...)".
 - What is wrong: the record-ID cell names the retired ID FP-41 as a record of A-034 (taken by script from the words "FP-41's finding" in the part's row).
 - Right text: "LC-05 (FP-41's finding, counted once there), FP-16" or "LC-05, FP-16".
+
+### AC-014
+- Place: ASSEMBLY_LEDGER.tsv data row 351 (LR-351: part RES, id 4), column op_ids.
+- Source: BRIEF_AUDIT_ASSEMBLY section 7 ("op_ids lists the operations"); BRIEF_AUDIT_ASSEMBLY_CHECK section 7 ("op_ids exist and do what the row says"); the operations' own references (ASSEMBLY_OPERATIONS.jsonl).
+- What is wrong: (1) the row lists 20 AU4 operations whose references do not name RESOLUTION 4 and which apply RESOLUTION 6 (AU4) field corrections (they are listed again, rightly, in LR-364, RES 6 (AU4)): AU4-OP-003, AU4-OP-007 to AU4-OP-011, AU4-OP-015, AU4-OP-017, AU4-OP-018, AU4-OP-022 to AU4-OP-025, AU4-OP-030, AU4-OP-032, AU4-OP-041, AU4-OP-043 to AU4-OP-046; (2) it omits operations whose references name "RESOLUTION 4 (LC-25)" (LC-25's adoption in AU7's sections 5, 6 and 7): AU7-OP-051, AU7-OP-052, AU7-OP-053, AU7-OP-058, AU7-OP-061; of these AU7-OP-051, AU7-OP-053, AU7-OP-058 and AU7-OP-061 are listed in no ledger row at all (LR-340, LC-25 proposed, lists AU7-OP-030 only). The operations themselves are right (section B).
+- Right text: the AU4 part of the op_ids reduced to the operations that name RESOLUTION 4 (AU4-OP-013, AU4-OP-014, AU4-OP-019 to AU4-OP-021, AU4-OP-026, AU4-OP-028, AU4-OP-029, AU4-OP-031, AU4-OP-033 to AU4-OP-035, AU4-OP-037 to AU4-OP-040, AU4-OP-042), and AU7-OP-051 to AU7-OP-053, AU7-OP-058 and AU7-OP-061 added (in LR-351 or LR-340).
+
+### AC-015
+- Place: ASSEMBLY_LEDGER.tsv data row 381 (LR-381: RES 10.2), column audit_place ("section 13.2").
+- Source: BRIEF_AUDIT_ASSEMBLY section 7 ("audit_place names the AUDIT section(s)"); the row's own operation AU4-OP-022 (target "G statements line", reference "AU4 check B, G statements line; RESOLUTION 6 (AU4), 10 item 2"), which writes the observation into the AU4 statements line of section 8.2.
+- What is wrong: the place of the row's only operation (section 8) is not named.
+- Right text: "section 8.2; 13.2".
+
+### AC-016
+- Place: AUDIT section 13.2, subsection "RESOLUTION section 10 (records observations for the AUDIT commit), quoted unchanged" (AUDIT L12645-12648); ASSEMBLY_LEDGER.tsv data rows 380 to 387 (LR-380 to LR-387: RES 10.1 to 10.8, status DONE, note "carried as an observation (RESOLUTION section 10 quoted in 13.2)").
+- Source: BRIEF_AUDIT_ASSEMBLY section 4 (13.2: "... and RESOLUTION section 10"); RESOLUTION section 10 items 1 to 8 (RESOLUTION L319-L333).
+- What is wrong (MISSED): the subsection quotes only the heading line "10. RECORDS OBSERVATIONS FOR THE AUDIT COMMIT (no project record changed during fieldwork; Rama decides each)"; items 1 to 8 (STUDY L448's file name; P4-S077 and AP-44; P7-S132 SQ1 before a restart; EV-P7 P7-S117's H34 list; the A02 AUDIT L2309 cell; OIR A03-37's Evidence sentence; the legacy texts' stale cross-references; the manifest provenance for the commit's register entry) are not carried, although the eight ledger rows say they are. Some of the same matters appear in the checks' section I rows quoted above it, but not RESOLUTION section 10's own items.
+- Right text: RESOLUTION L317-L333 quoted unchanged under the subsection heading (items 1 to 8), and the ledger notes left as they are once that is done.

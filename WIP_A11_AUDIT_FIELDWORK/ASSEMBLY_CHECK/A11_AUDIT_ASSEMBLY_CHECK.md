@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU5-OP-001 (rows done: 318)
+STATUS: IN PROGRESS, continues at AU5-OP-017 (rows done: 334)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -428,8 +428,24 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU4-OP-054 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "PROGRESS_LOG" -> "the part's progress log". |
 | AU4-OP-055 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | Absolute machine path "/home/user/a11_audit_fieldwork" -> "the fieldwork root folder". |
 | AU4-OP-056 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "(AU4/tools/ not created)" -> "(no tools folder of the part was created)": the working folder name put in plain words, the statement unchanged. |
+| AU5-OP-001 | CORRECT | GT-01 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-01 (AU5_CHECK L24) line changes; ANNEX A UPHELD; RESOLUTION 6 (AU5). PM L248-249 (SELL formula, mode "down"), L52-57 (ROUND_FLOOR L53, quantize L56; L58 blank) opened. |
+| AU5-OP-002 | CORRECT | GT-01 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-01 ("PM L243-244" -> L244-245); RESOLUTION 6 (AU5). PM L244-245 (ValueError for a non-positive trigger) opened. |
+| AU5-OP-003 | CORRECT | GT-06 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-06 (L29) KNOWN DEFECT conditions added; RESOLUTION 3.5, 6 (AU5). The draft's (b) wording "(..., not certain)" kept, the check's (a), (c), (d) added. CG L123-124, L140-141; CGM L336-340, L355-357 opened. |
+| AU5-OP-004 | CORRECT | GT-06 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-06 and G point 2 (part (4) only); F.6; RESOLUTION 8.1 (rule wording), 9.1 (GT-06 among "the rest audit facts it names"). Marked "(corrected at resolution: ...)", draft wording equals old. |
+| AU5-OP-005 | ADD | GT-08 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-08 change (1) (L31), C-M2; RESOLUTION 6 (AU5: H-2, "A12's side is a pointer, no owner assigned"). The check's "scope note H-2" put as the RESOLUTION's "no owner assigned". Opened: ORC L4434-4436, L4458-4463 (comment L4458-4459, `mark_needs_tgt_retry`), L975-981 with L864-869 (`delivery_trade_ids` from `get_active_gtt_states`, SS L2379-2382, ACTIVE only); orders/tgt_retry_manager.py L313. |
+| AU5-OP-006 | CORRECT | GT-08 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-08 change (3); ANNEX A UPHELD; RESOLUTION 6 (AU5: GT-08 latent for the exit-retry reach only). |
+| AU5-OP-007 | CORRECT | GT-08 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-08 change (2), G point 2, F.6; RESOLUTION 8.1, 9.1 (the exit-retry part of GT-08 turns on P7-S130). FEE L146-151 (DELIVERY gate on `place_deferred_exits`) opened. |
+| AU5-OP-008 | ADD | GT-09 | FOUND | DIFFERS | AGREES | CORRECTED | AU5 check A GT-09 changes (1), (2) (L32), D.2 AU5C-IS-001 and AU5C-IS-013 (L340); RESOLUTION 6 (AU5). Opened: CGM L24-25, L366-374, L383-391, L435-436; tests/unit/test_paper_carry_blind_spot.py L127-130 (all quotes found). The check reads "book a P&L, release capital and mark the row CLEANED"; the operation writes "release the reservation" (closer to CGM L373 "releases the delivery reservation", but not the check's words): AC-010. |
+| AU5-OP-009 | ADD | GT-09 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-09 change (3), C-M3; RESOLUTION 6 (AU5). CGM L336-357 (the sweep: a row not ACTIVE, GTT still live, deleted as orphan) and L453-458 (holdings summed) opened. |
+| AU5-OP-010 | CORRECT | GT-09 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-09 change (2), last sentence ((d) "not reached" notes AU5C-IS-001); RESOLUTION 6 (AU5). |
+| AU5-OP-011 | CORRECT | GT-10 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-10 change (1) (L33); RESOLUTION 6 (AU5). CGM L491 (`held = int(held_qty.get(symbol, 0))`), L492 blank, opened. |
+| AU5-OP-012 | ADD | GT-10 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-10 change (2), C-M3; RESOLUTION 6 (AU5). CGM L515, L519, L531, L541 (rung tests and the "noop" return) opened. |
+| AU5-OP-013 | CORRECT | GT-10 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-10 change (3); RESOLUTION 6 (AU5). CGM L95-99 ("benign human GTTs that match the 0-trades case"), L318-319, L341-342 opened. |
+| AU5-OP-014 | ADD | GT-18 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-18 (L41: L646 latch "itself unguarded inside the except"; "if it raises, also ends the pass (GT-25)"); ANNEX A "other precisions UPHELD"; RESOLUTION 3.3, 6 (AU5). CGM L623-650 (status L631, latch L646 inside the except) opened. |
+| AU5-OP-015 | ADD | GT-18 | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 3.3 (REV1 chain; KNOWN DEFECT stays contested; AU5C-IS-004 weighed for reading 2, not decisive), 8.4; ANNEX A "NOT UPHELD for the KNOWN DEFECT change". The text follows 3.3 point by point and keeps "Contested; none given." Opened: docs/audit/wave7_triage_21jul2026.md L1-3, L55, L60; CGM L623-650 (L631 status before the place, L646 latch), L159, L185-191; SS L2379-2382; ORC L827-833, L860-863, L864-869, L882-888, L1194. |
+| AU5-OP-016 | CORRECT | GT-22 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-22 (L45) conditions added; RESOLUTION 3.5, 6 (AU5). Draft's (b) wording kept. SS L2395-2396 (the setter docstring naming the transitions) opened. |
 
-STATUS: IN PROGRESS, continues at AU5-OP-001 (rows done: 318)
+STATUS: IN PROGRESS, continues at AU5-OP-017 (rows done: 334)
 
 ## Section C — carry, structure and the part sections
 

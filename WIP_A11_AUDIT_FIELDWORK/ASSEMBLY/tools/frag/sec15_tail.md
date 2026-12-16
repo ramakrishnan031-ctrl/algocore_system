@@ -1,0 +1,35 @@
+### 15.2 Claude's independent check
+
+Claude's independent check: not yet made (after Round 10).
+
+### 15.3 Points for ChatGPT's review
+
+Carried from the RESOLUTION (questions Q2, Q3, Q5 and Q6 and ChatGPT's answers of 16-Dec-2026, RESOLUTION section 14), for the step-7 review; nothing is decided here:
+
+| # | Point | Where in this AUDIT | As the RESOLUTION states it |
+|---|---|---|---|
+| 1 | LC-25 adopted as an AU7 cross-part record, explicitly flagged (Q3) | 11.3 LC-25; 1.8 | ISSUE; reach at the committed configuration NOT ESTABLISHED; no severity word; KNOWN DEFECT considered, not given; GT-22 carries a pointer to it (RESOLUTION 4, 5.9; Q3 answered YES "with every qualification") |
+| 2 | GT-51's scope reading of Y4 stated as INTERPRETATION, the other reading named (Q5) | 9.3 GT-51; 1.8 | Y4 read as governing the adoption prepass, as INTERPRETATION; the other reading (Y4 written for the monitor's reconcile only) kept (RESOLUTION 5.2; Q5 answered YES) |
+| 3 | GT-18 stays contested (Q2) | 9.3 GT-18; 1.8 | "ISSUE; KNOWN DEFECT contested; none given"; the wave-7 triage weighed, not admitted as decisive intent; the reconciler chain of REV1 (RESOLUTION 3.3; Q2 answered YES) |
+| 4 | Round 10 re-verification (Q6) | 15.2; section 14 | Round 10 re-verifies every corrected record and every corrected slice-line reference against 970aabf, item by item, not by sample (RESOLUTION 1.3; Q6 answered YES, conditionally) |
+
+### 15.4 The assembler's list of conflicts and open points
+
+Every marker "(CONFLICT, to be resolved at Claude's independent check, section 15.2)" or "(POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2)" in the text has a row here and a CONFLICT row in the ledger; none is resolved by the assembler. The AUDIT holds no CONFLICT marker; it holds the POINT FOR CLAUDE markers of rows 1 to 4. Rows 5 onward are open points and deviations of the assembly.
+
+| # | Kind | Subject | Places | The readings in short | Status |
+|---|---|---|---|---|---|
+| 1 | POINT FOR CLAUDE | XF-60's "latent" basis under RESOLUTION 7.2 | 8.3 XF-60, Severity or impact; ledger AU4 XF-60 (proposal) and RES 7.2 | 7.2: the latent basis of the SEM records whose case needs an open trade is the switch alone, the strategy-set clause not upheld. The adopted XF-60 wording also names a quote value not established. The assembler dropped the strategy-set clause and kept the quote clause as a separate input condition; whether 7.2 also removes it needs a judgement | open |
+| 2 | POINT FOR CLAUDE | GT-03's "Depends on" kind (rule 8.1) | 9.3 GT-03; 12.2 (b); ledger AU5 GT-03 and RES 8.1, 9.1 | Rule 8.1 asks the field to say whether the result turns on P7-S129 or the record audits facts it names; RESOLUTION 9.1 lists GT-03 under P7-S129 without saying which; the AU5 check (G point 2, F.6) reads the whole record as auditing P7-S129's facts. Carried as the writer wrote it | open |
+| 3 | POINT FOR CLAUDE | Nine further "Depends on" fields not in rule 8.1's words | 12.2 (b): FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, LC-03, LC-07, LC-11; ledger RES 8.1 | The words name a part or route (RQ-29, XF-32, XF-48, LC-03, LC-11) or no kind (FP-02, RQ-27, XF-18, LC-07); RESOLUTION 9.1 lists the records without the kind; reading a part named in other words as rule 8.1's clause form needs a judgement. Carried as written; none dropped | open |
+| 4 | POINT FOR CLAUDE (method) | AU7's draft headings 2.6.1 to 2.6.5 written "2.6 (1)" to "2.6 (5)" | 11.2.6 tables (five NOTE operations AU7-OP-068 to AU7-OP-072); ledger RES 6 (AU7) | Step C of the method would give five four-part heading numbers, which the backup's identifier scan reads as IPv4 addresses (backup FAIL at 12:07 IST); each heading carries the draft number in words and the marker; text references to "2.6.1" to "2.6.5" mean those tables | open |
+| 5 | Open point (method) | MOVE operations whose "new" is empty | AU1-OP-023 (FP-36), AU3-OP-001 (SB-02), AU4-OP-001 (XF-20), AU6-OP-016 (SH-28) | The method asks every MOVE's "new" to carry a marker; each MOVE removes the record from its old place (empty "new") and its paired ADD at the new place carries "(result changed at check: ...; RESOLUTION 2.n)" | open |
+| 6 | Open point (coverage) | G-98 has no part | 2.8 G-98 | The manifest's total line (1110 statements, STUDY section 20) names no part; carried as "not a part item", the total not recounted by the assembler | open |
+| 7 | Open point (method) | Section 2's disposition cells are shortened quotes | 2.2 to 2.9 | Each cell quotes the first cell of the part's row that carries a disposition or outcome word, cut at 360 characters with "…"; where a part's row holds an unescaped "|" inside code (for example A-015) the quoted cell ends there; the record IDs are taken from the whole row, and the full row is in the part section named | open |
+| 8 | Open point (method) | Quoted material outside the part sections | 13, 15.1 | The drafts' sections 11 and 12 and the checks' rows on them are quoted, not carried by operations (operations apply to draft sections 1 to 9 only); in them working references are put in plain words and local IDs mapped to IS numbers by script, counted at the end of 13.2 | open |
+| 9 | Open point | The drafts' scope notes are not each matched to a RESOLUTION item | 15.1 | Each note's status is "open"; the RESOLUTION items naming the same record IDs are listed beside each part by script; which item, if any, decides a note needs a judgement | open |
+| 10 | Deviation (process) | A-1: one shell command began with an empty `python3 -` (python from standard input), about 10:38 IST | assembler's progress log; 1.11 (to be completed by Claude) | The permission system refused the command before it ran; no python ran. Same slip as C-1, C-4, C-6 to C-8 | open |
+| 11 | Deviation (process) | A-2 and A-3: a read-only inspection command piped through rev hung and was stopped by its task id (10:42 and 11:21 IST) | assembler's progress log | Nothing written by the assembler outside ASSEMBLY/; for A-3 the harness kept the command's output in its own task folder under /tmp, not written by the command | open |
+| 12 | Deviation (process) | A-4: a shell command carrying an empty `python3 -` placeholder was refused, about 12:12 IST | assembler's progress log | Nothing ran; the command's file writes did not happen | open |
+| 13 | Deviation (process) | Five context compactions, each followed by a stop, a backup and a controlled resume with every pin and check (i) to (v) repeated | assembler's progress and start logs (10:45, 11:08, 11:29, 11:51, 12:14 IST) | No AUDIT text was written from a reconstructed context; work after the last save was redone or kept only as tools (as logged) | open |
+| 14 | Deviation (process) | Two backups failed on the identifier scan, both in the assembler's own files, and were rerun after the fix | assembler's progress log (11:03 and 12:07 IST) | 11:03: a JSON escape before the baseline commit id in an operation (fixed in tools/opsbuild.py; earlier parts rebuilt byte-identical); 12:07: row 4 above | open |

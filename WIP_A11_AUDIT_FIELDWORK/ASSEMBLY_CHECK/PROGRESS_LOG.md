@@ -96,3 +96,5 @@
 16-Dec-2026 18:37 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ cee13491bd1ad495f0b5209fab185d7f92229fc5 (16-Dec-2026 18:37 IST)
 16-Dec-2026 18:44 IST assembly checker DEVIATION D-3: a shell command meant to list rows from my own working file carried, typed by mistake, an empty heredoc to /dev/null and a forbidden python invocation from standard input on /dev/null; the permission system refused the whole command before anything ran, so no python ran and nothing was written; recorded for the hand-back
 16-Dec-2026 18:46 IST assembly checker section G in progress (automated tests run; no rows yet) done
+16-Dec-2026 18:47 IST assembly checker backup (section G in progress (automated tests run; no rows yet)): SAVED AND VERIFIED: wip/a11-fieldwork @ 5a5427512ef31b66e93f1b55ebb5210b7da5171e (16-Dec-2026 18:47 IST)
+16-Dec-2026 18:54 IST assembly checker section G done (504 rows; AC-020 to AC-026) done

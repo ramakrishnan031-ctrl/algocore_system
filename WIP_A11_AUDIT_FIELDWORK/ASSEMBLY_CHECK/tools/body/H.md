@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (continues at AUDIT section 15)
+STATUS: IN PROGRESS (H.11 summary to write)
 
 Method. Every sentence and table row of the AUDIT's header, sections 1 to 4 and 12 to 16 read against the sources it cites (RESOLUTION REV1, ANNEX A, the checks, the drafts, the STUDY, the briefs as the facts they give); where a text is long and copied, by this checker's own scripts (tools/h_111.py, h_sec3.py, h_sec4.py, h_sec12.py, h_dep.py, h_short.py and the scripts named below), then the differences read. Sections 2.2 to 2.10 (the 694 key rows, tables 2.1 and 2.10) are section F; section 15.4 is section E; this section reads section 2's own text and lead-ins. Verdict per item: CONFIRMED, or the AC number of the finding.
 
@@ -125,3 +125,26 @@ H.8 Section 14 (L12651-L12762) against this checker's own counts.
 | 14.5 Operations per part and kind | L12719-L12728 | CONFIRMED | Counted from ASSEMBLY_OPERATIONS.jsonl by kind and part: AU1 30/39/1/1/10/0 (81) ... AU7 40/24/0/3/11/5 (83); 255/182/4/6/62/6 = 515. |
 | 14.6 Ledger statuses | L12732-L12736 | CONFIRMED | Counted from ASSEMBLY_LEDGER.tsv: ANNEX A rows 338 DONE, 2 CONFLICT (340); RESOLUTION rows 51 DONE, 4 CONFLICT (55); 389 / 0 / 6 = 395 (section D). |
 | 14.7 against RESOLUTION 13 and 1.1 | L12740-L12761 | CONFIRMED | Records as 14.1; KNOWN DEFECT 0 and 5; slice lines 54, 93, 122, 125, 111, 94, 108 = 707 equal the item lines (" | " lines) of the seven allocation files and RESOLUTION 1.1 (L46-L47); "Differences: none" is right for the items compared. The 25 / 4 treatment counts are not compared here (AC-029). |
+
+H.9 Section 15 (L12763-L13222; 15.4 is section E).
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 15.1 coverage gaps | L12767 | CONFIRMED | Every key has a row; G-98 (the manifest's total line) names no part (section F); no record dropped (H.8). |
+| 15.1 lead-in to the scope notes | L12769 | CONFIRMED | Describes what follows; for the status of the notes see the row "15.1 status lines" below. |
+| 15.1 quotations, AU1 to AU7 | L12771-L13183 | CONFIRMED | tools/h_sec15.py: 13 quoted blocks (7 drafts' sections 12 from their "## 12" line to the end; 6 check section F entries) equal their sources line for line with the IS mapping applied, except 20 lines whose only difference is a working reference put in plain words (the 25 replacements the 13.2 tail counts: brief, prompt, log and tools-folder names), and two of those replacements garble the quoted words: AC-031. |
+| 15.1 AU4, the check's section F | L13021-L13023 | CORRECTED (AC-028) | "(the check's section F has no separate entry on draft section 12)": AU4_CHECK L514-L520 hold the rows "12 point 1" to "12 point 7" (points 6 and 7 CORRECTED). |
+| 15.1 status lines: record IDs | L12820, L12888, L12973, L13025, L13104, L13142, L13182 | CONFIRMED | The IDs listed equal, in order, the record IDs each draft's section 12 names (tools/h_sec15.py, seven of seven). |
+| 15.1 status lines: "RESOLUTION items naming one of them" and the status "open (each note)" | one per part | CORRECTED (AC-030) | The lists name "5.9" and "9.2" for text that is not in those items: the assembler's sec13.py (L108-L122, read only) carries the last numbered item over unnumbered text, so section 6's paragraphs (6 (AU1) to 6 (AU7)) are listed as "5.9" and sections 10 to 14 as "9.2". This checker's list (sections 2 to 9 by item, section 6 by part paragraph): AU1 4 (FP-41), 6 (AU1), 9.1; AU2 3.1, 3.5, 3.6, 6 (AU2), 9.1; AU3 2.2, 3.3, 3.5, 4 (SB-45), 4 (SB-46), 6 (AU3), 7.3, 8.4, 8.6; AU4 3.4, 3.6, 5.7, 6 (AU4), 7.2, 8.7, 9.1; AU5 3.3, 3.5, 3.6, 5.1, 6 (AU5), 7.3, 8.4, 9.1; AU6 2.4, 3.5, 5.4, 5.5, 6 (AU6), 8.6; AU7 3.5, 3.6, 4 (FP-41), 4 (SB-44), 4 (SB-45), 4 (XF-60), 4 (GT-51), 4 (SH-57), 4 (LC-25), 5.2, 5.3, 5.6, 5.8, 6 (AU1), 6 (AU2), 6 (AU4), 6 (AU5), 6 (AU7), 7.2, 7.3, 8.3, 8.5, 8.6, 9.1. Every note is given "open", with no per-note outcome, although BRIEF_AUDIT_ASSEMBLY sections 4 and 8 ask for each note's outcome (check section H, RESOLUTION item) or "open", and the assembler states that it did not decide which item decides a note (a judgement, for which section 9 of that brief asks for a POINT FOR CLAUDE marker and a 15.4 row; none is given). |
+| 15.2 | L13184-L13186 | CONFIRMED | "Claude's independent check: not yet made (after Round 10)", as BRIEF_AUDIT_ASSEMBLY section 4. |
+| 15.3 | L13188-L13197 | CONFIRMED | Rows 1 to 3 as H.2 (1.8); row 4 as RESOLUTION 1.3 and the Q6 answer (L419-L420, L425-L428); "nothing is decided here". |
+
+H.10 Section 16 (L13223-L13270).
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 16 lead-in | L13225 | CONFIRMED | As the assembler's method. |
+| 16.1 the STUDY and its nine evidence files | L13227-L13240 | CONFIRMED | The ten SHA-256 values equal the files as pinned now (compared by script with this checker's pin list: ten of ten EQUAL); "1110 statements" as STUDY L1020; the short names EV-P1 to EV-P7 and the uses as the parts' sections. |
+| 16.2 the intent-sources file | L13242-L13246 | CONFIRMED | a802f62d030534563659da706cd7ae48fda222dcba875b146faca79ec126074a, the pinned value after the F-1 correction (section G.6). |
+| 16.3 Baselines | L13248-L13253 | CONFIRMED | 970aabf and 5537631 in full; the checks at start, resumes and end as section A.2. |
+| 16.4 Working material | L13255-L13270 | CONFIRMED | The eight SHA-256 values (direction, plan REV1, manifest REV2, RESOLUTION REV1, ANNEX A, KEYS, operations file, ledger) equal the files as pinned now (eight of eight EQUAL); "694 item lines, one coverage key each" as the KEYS file; the drafts' and checks' SHA-256 in each part section's paragraph (section C.2); working material named in plain words. |

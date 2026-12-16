@@ -2,7 +2,7 @@
 @@ PLAIN PROGRESS_LOG.md => the part's progress log
 @@ PLAIN BRIEF_AUDIT_COMMON => the common brief
 @@ PLAIN BRIEF_AU7 => the writer's brief
-@@ PLAIN in /home/user/a11_audit_fieldwork only => in the fieldwork root folder only
+@@ PLAIN /home/user/a11_audit_fieldwork only the twelve named part files => the fieldwork root folder only the twelve named part files
 
 @@ OP
 target: section 1.1 (process chronology)

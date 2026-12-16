@@ -109,3 +109,5 @@
 16-Dec-2026 19:08 IST assembly checker backup (section H in progress (H.1 to H.4; AC-027)): SAVED AND VERIFIED: wip/a11-fieldwork @ e6ecec6ce53f3ecb9f7ead008aa17d783c7d0d5a (16-Dec-2026 19:08 IST)
 16-Dec-2026 19:10 IST assembly checker DEVIATION D-6: a shell command meant to inspect my own script tools/h_sec12b.py carried, typed by mistake at its head, a forbidden python invocation from standard input (a heredoc); the permission system refused the whole command before anything ran, so no python ran and nothing was written; recorded for the hand-back
 16-Dec-2026 19:12 IST assembly checker section H in progress (H.1 to H.7 to 13.2; AC-027, AC-028) done
+16-Dec-2026 19:12 IST assembly checker backup (section H in progress (H.1 to H.7 to 13.2; AC-027, AC-028)): SAVED AND VERIFIED: wip/a11-fieldwork @ e7735dd9c6c7869a5306c9e2291aefb9c1ce4c8e (16-Dec-2026 19:12 IST)
+16-Dec-2026 19:16 IST assembly checker section H in progress (H.1 to H.8; AC-027 to AC-029) done

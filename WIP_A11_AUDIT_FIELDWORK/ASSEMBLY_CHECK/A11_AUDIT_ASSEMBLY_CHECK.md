@@ -2352,7 +2352,7 @@ STATUS: DONE (16-Dec-2026 18:54 IST; 504 rows)
 
 ## Section H — the assembler's own text
 
-STATUS: IN PROGRESS (continues at AUDIT section 13.2 end, then 14)
+STATUS: IN PROGRESS (continues at AUDIT section 15)
 
 Method. Every sentence and table row of the AUDIT's header, sections 1 to 4 and 12 to 16 read against the sources it cites (RESOLUTION REV1, ANNEX A, the checks, the drafts, the STUDY, the briefs as the facts they give); where a text is long and copied, by this checker's own scripts (tools/h_111.py, h_sec3.py, h_sec4.py, h_sec12.py, h_dep.py, h_short.py and the scripts named below), then the differences read. Sections 2.2 to 2.10 (the 694 key rows, tables 2.1 and 2.10) are section F; section 15.4 is section E; this section reads section 2's own text and lead-ins. Verdict per item: CONFIRMED, or the AC number of the finding.
 
@@ -2431,7 +2431,7 @@ H.5 Section 4 (L1007-L1271).
 |---|---|---|---|
 | 4 preamble | L1009 | CONFIRMED | tools/h_sec4.py: 229 entries in 4.1 and 4.2 (198 distinct keys: B-001 to B-169 once or more, one entry per part naming the key; C-01 to C-25 and C-b1 to C-b4); every entry equals the part's own n.2.3 row as assembled, its cells joined by " ‖ " (0 differences), so the original topic, ID, owner, classification, status and treatment are the part's quotation (checked against the originals by the checks' section E and in section F here) and the corrections are those the operations applied. |
 | 4.1 The 169 inherited items | L1011-L1233 | CONFIRMED | 169 B keys, each under every part that has a row for it; nothing in another topic's record changed. |
-| 4.2 The Open Issues Register entries | L1234-L1267 | CONFIRMED | The 29 C keys from AU7's 11.2.3, each as the row stands (C-b1 to C-b4 "reference only" with the AU7 check B corrections as operations AU7-OP-005 to AU7-OP-008 apply them; section B). |
+| 4.2 The Open Issues Register entries | L1234-L1267 | CONFIRMED | The 29 C keys from AU7's 11.2.3, each as the row stands (C-b1 to C-b4 "reference only" with the AU7 check B corrections as operations AU7-OP-036 to AU7-OP-039 apply them; section B). |
 | 4.3 What stays as recorded | L1268-L1271 | CONFIRMED | 25 "stays as recorded" (C-01 to C-25) and 4 "reference only" (C-b1 to C-b4), as the manifest section C; D-52 and BRIEF_AUDIT_COMMON section 3 as cited. |
 
 H.6 Section 12 (L11758-L11909).
@@ -2460,6 +2460,25 @@ H.7 Section 13 (L11910-L12650).
 | 13.2 AU4, the check's section F | L12399-L12401 | CORRECTED (AC-028) | The AUDIT says "(the check's section F has no separate entry on draft section 11)". The AU4 check's section F has one: AU4_CHECK L513, row "11 Records observations", verdict CORRECTED ("No statement was found ... wrong at the baseline" does not hold for P4-S077's last clause ...; precision notes 1 to 5 CONFIRMED (note 2 re-proved ...)). The row is not quoted; its substance (P4-S077) is visible only through the check's I-1, quoted below it. |
 | 13.2 RESOLUTION section 10 | L12645-L12648 | CORRECTED (AC-016) | Only the heading line of RESOLUTION section 10 is quoted (section D, AC-016). |
 | 13.2 last line | L12650 | CONFIRMED | "25 working references put in plain words; 45 local intent-source IDs mapped": the 13.2 quotations need no plain-word change against their sources (0 differences with the mapping alone), so the 25 replacements lie in 15.1 (H.9). |
+
+H.8 Section 14 (L12651-L12762) against this checker's own counts.
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 14 lead-in | L12653 | CONFIRMED | The counting rule as stated; "Expected totals are not proof" as RESOLUTION L429. |
+| 14.1 Records by result | L12655-L12667 | CONFIRMED | Equal to this checker's own count (section C.3, tools/count_records.py): AU1 20/1/19 (40), AU2 32/1/18 (51), AU3 31/3/12 (46), AU4 37/2/22 (61), AU5 27/6/18 (51), AU6 30/1/28 (59), AU7 17/0/8 (25); 194/14/125 (333); no duplicated ID; no result against its place (blocks in n.3 begin ISSUE or UNKNOWN; n.4 blocks and rows MATCH). Equal to the RESOLUTION section 13 table (L396-L405) part by part. |
+| 14.1 IDs not counted; record IDs by part | L12669-L12679 | CONFIRMED | FP-41 retired (RESOLUTION 4, 8.5, 8.6); the seven ID lists equal the IDs defined in sections 5 to 11 (section C.4: FP-01 to FP-40 ... LC-01 to LC-25, no gap). |
+| 14.2 KNOWN DEFECT given | L12684-L12692 | CONFIRMED | 0 in every part: no block's corrected result field gives "KNOWN DEFECT (provisional)" for its record (the two texts that contain the words are RQ-07's superseded draft wording and SH-17's citation of A04 RD-01's record). |
+| 14.2 contested | L12684-L12692 | CONFIRMED | RQ-06, RQ-26, XF-22, GT-13, GT-18, as RESOLUTION 3.6 (L139-L140) and section 13 (L406). |
+| 14.2 considered, not given / not considered / not stated | L12684-L12692 | CONFIRMED | tools/h_sec14.py and h_kdshow.py, each block's corrected result field read: AU1 12 / 8 / 1 (FP-16 states none); AU2 20 / 11 (not considered: RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51); AU3 27 / 9 (not considered: SB-01, SB-04 for its docstring part, SB-18 to SB-21, SB-31 to SB-33); AU4 14 / 25; AU5 19 / 12; AU6 11 / 21; AU7 16 / 1 (LC-08). The block totals equal each part's block count (21, 33, 36, 40, 33, 32, 17). |
+| 14.2 "latent" and "minor" | L12684-L12692 | CONFIRMED | tools/h_sec14.py over each block's corrected "Severity or impact" field (negated uses "not minor", ""Minor" not given", "no latent word", "not latent", "no severity word" left out): the same records part by part (latent 12, 15, 29, 23, 17, 20, 13 = 129; minor 2, 2, 0, 6, 0, 3, 0 = 13). |
+| 14.3 keys per manifest section | L12697-L12708 | CONFIRMED | 197, 169, 29, 18, 140, 38, 99, 4 = 694, each with one row (section F). |
+| 14.3 part entries by outcome kind | L12699-L12707 | CORRECTED (AC-029) | The counts follow the rule the table states (reproduced by tools/h_sec14.py: A 128/48/15/2/1/1/1/1; C 24/4/1; F and G as printed), but the rule puts "cited only" before the disposition words, so entries that only mention a citation are counted as "cited only (D-49, D-52 D1)": C-06 (AUDIT L575, "AU7: stays as recorded (manifest section C heading); ... (cited only by AU2)"), A-011 (L167, "AU7: CONFIRMED: LC-11 ... FH-37, cited only ...") and A-130 (L286, "AU4: CONFIRMED (FH-37 cited only)"). The C row's "stays as recorded 24" contradicts 2.5 and 4.3 ("stays as recorded" 25, the manifest's count), and 4.3's "The manifest states 25 and 4 (section 14 compares)" has no comparison in section 14. |
+| 14.3 E-IDs and FH rows | L12710 | CONFIRMED | 140 of 140; 38 of 38 with 134 part entries (32 + 66 + 25 + 8 + 2 + 1); FH-36 to FH-38 cited only (section F). |
+| 14.4 Intent sources | L12715 | CONFIRMED | 504, 30, 15, 529 with 5 retired (section G; H.4). |
+| 14.5 Operations per part and kind | L12719-L12728 | CONFIRMED | Counted from ASSEMBLY_OPERATIONS.jsonl by kind and part: AU1 30/39/1/1/10/0 (81) ... AU7 40/24/0/3/11/5 (83); 255/182/4/6/62/6 = 515. |
+| 14.6 Ledger statuses | L12732-L12736 | CONFIRMED | Counted from ASSEMBLY_LEDGER.tsv: ANNEX A rows 338 DONE, 2 CONFLICT (340); RESOLUTION rows 51 DONE, 4 CONFLICT (55); 389 / 0 / 6 = 395 (section D). |
+| 14.7 against RESOLUTION 13 and 1.1 | L12740-L12761 | CONFIRMED | Records as 14.1; KNOWN DEFECT 0 and 5; slice lines 54, 93, 122, 125, 111, 94, 108 = 707 equal the item lines (" | " lines) of the seven allocation files and RESOLUTION 1.1 (L46-L47); "Differences: none" is right for the items compared. The 25 / 4 treatment counts are not compared here (AC-029). |
 
 ## Section I — labels, prohibitions and security
 
@@ -2645,4 +2664,10 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: the AU4 check's section F (AU4_CHECK L458-L521), table "Item | Verdict | Note": L513 "11 Records observations | CORRECTED | "No statement was found ... wrong at the baseline" does not hold for P4-S077's last clause (section B, G statements line; section I); precision notes 1 to 5 CONFIRMED (note 2 re-proved: SEM L654 ...; ZA L1397 ...)"; L514-L520 "12 point 1 (OWN_KILL)" to "12 point 7 (dependencies)" (points 1 to 5 CONFIRMED; point 6 CORRECTED: "The contest stands but on attribution, not on (d)"; point 7 CORRECTED: "Three records (XF-18, XF-32, XF-48), not four"); BRIEF_AUDIT_ASSEMBLY section 4 (13.2: "each part's draft section 11 with its check's corrections"; 15.1: each scope note "with its outcome (check section H, RESOLUTION item) or "open"").
 - What is wrong (MISSED): the AU4 check's section F entries on draft sections 11 and 12 exist as table rows (not as "F.n" subsections) and are not quoted; the AUDIT states that there is none. In 13.2 the P4-S077 correction remains visible through the AU4 check's I-1; in 15.1 the outcomes of AU4 notes 6 and 7 (CORRECTED; RESOLUTION 3.4 and 6 (AU4), 9.1) are not shown beside the notes.
 - Right text: under each of the two AU4 headings, the AU4 check's rows quoted unchanged (L513 for 13.2; L514-L520 for 15.1) in place of the parenthesis.
+
+### AC-029
+- Place: AUDIT 14.3 (L12699-L12707), column "Part entries by outcome kind", rows A ("CONFIRMED 128; ... cited only (D-49, D-52 D1) 2") and C ("stays as recorded 24; reference only 4; cited only (D-49, D-52 D1) 1"); AUDIT 4.3 (L1270), last sentence "The manifest states 25 and 4 (section 14 compares)".
+- Source: AUDIT 2.5 (L566, "stays as recorded" 25 rows, "reference only" 4) and its row C-06 (L575: "AU7: stays as recorded (manifest section C heading); A11's side: ... (cited only by AU2) ..."); rows A-011 (L167: "AU7: CONFIRMED: LC-11 ... rehydrated, FH-37, cited only, ...") and A-130 (L286: "AU4: CONFIRMED (FH-37 cited only)"); the manifest section C (25 and 4); BRIEF_AUDIT_ASSEMBLY section 10 ("coverage-matrix keys per manifest section with their outcome kinds").
+- What is wrong: the kind is "the first of these words found in the entry", with "cited only" ahead of "stays as recorded" and "CONFIRMED"; so C-06 is counted as "cited only (D-49, D-52 D1)" though its outcome is "stays as recorded" (the C-06 entry's "cited only by AU2" describes how AU2 cites the TGT retry's reads), and A-011 and A-130 are counted as "cited only (D-49, D-52 D1)" though their disposition is CONFIRMED (the words name FH-37's own outcome). The C row then gives 24 where 2.5, 4.3 and the manifest give 25, and section 14 makes no comparison of the 25 and 4, though 4.3 says it does.
+- Right text: row A "CONFIRMED 130; EXTENDED 48; NARROWED 15; OPEN FOR RAMA, preserved 1; answered 1; allocation note 1; CORRECTED 1"; row C "stays as recorded 25; reference only 4"; and in 14.7 a row comparing the 25 and 4 with the manifest (or 4.3's parenthesis removed). Claude may also review the kind of FH-07's AU1 entry ("FP-23 (MATCH); cited only for L3166 (citing FP-19)") and G-09's ("cited only (2.5)"), which the same rule counts as "cited only (D-49, D-52 D1)".
 

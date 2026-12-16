@@ -1,0 +1,15 @@
+# key	verdict	note
+A-034	CORRECTED	AC-013: the record-ID cell names the retired FP-41 (from "FP-41's finding" in the part row); right: "LC-05, FP-16" (FP-41's finding counted in LC-05).
+FH-01	CORRECTED	AC-019: the record-ID cell names the retired FP-41 (the part row says "LC-05 (FP-41's finding, counted once there ...)").
+FH-36	CORRECTED	AC-019: the record-ID cell names RQ-11, which the corrected AU2 row says "does not cite FH-36 or OP L3565" (AU2 check B, FH-36); right: "FP-27, FP-15, FP-19, RQ-05, RQ-26, RQ-29".
+G-01	CORRECTED	AC-019: the record-ID cell names the retired FP-41 (the part row says "LC-05 (FP-41's finding: ...)").
+G-08	CORRECTED	AC-019: the record-ID cell names the retired FP-41 (the part row says "LC-05 (FP-41's finding: restart)").
+G-22	CORRECTED	AC-019: the record-ID cell names RQ-11, which the corrected AU2 row excludes ("RQ-05, RQ-26, RQ-29 cite it (not RQ-11)", AU2 check B, STUDY 4.10).
+H-1	CORRECTED	AC-019: the record-ID cell names RQ-06 and XF-09, which the corrected rows exclude: AU2 "P7-S132 SQ2: RQ-29 (not RQ-06 ...)" (AU2 check B, H line); AU4 "XF-09's dependency is not supported" (AU4 check B, H P7 line; RESOLUTION 6 (AU4), 9.1). The AU5 segment's words are from a wrapped paragraph of 9.2.6 (read by eye; its GT IDs are there).
+C-b1	CONFIRMED	(script: the quote "reference only" occurs on several lines; the key's row 11.2.3 "C-b1 A09-10" carries it, read by eye).
+C-b2	CONFIRMED	(as C-b1: the row "C-b2 A10-34" read by eye).
+C-b3	CONFIRMED	(as C-b1: the row "C-b3 A10-37" read by eye).
+C-b4	CONFIRMED	(as C-b1: the row "C-b4 A10-40" read by eye).
+E-089	CONFIRMED	(script matched another line naming SH-22; the key's row 10.2.4 "E-089 / SR build_trade_slippage_row._pct (L220-221) / MATCH SH-43" read by eye: right).
+G-95	CONFIRMED	(the AU5 words come from a wrapped paragraph of 9.2.6, L8095 onward, read by eye).
+H-4	CONFIRMED	(the AU5 words come from a wrapped paragraph of 9.2.6, L8105-L8107, read by eye).

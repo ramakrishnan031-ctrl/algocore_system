@@ -108,3 +108,9 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: the assembler's progress log (ASSEMBLY/PROGRESS_LOG.md L12-L13, L23-L24, L31-L32, L45-L47, L59-L61, L76-L78).
 - What is wrong: the row says each of the six compactions was "followed by a stop, a backup and a controlled resume". For the compactions of 10:45, 11:08 and 11:29 IST the log records no stop backup: the compaction line is followed directly by the resume line (each resume has its own backup). Stop backups are logged for the 11:51, 12:14 and 12:41 IST compactions only (L46, L60, L77).
 - Right text: "Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; a stop backup is logged for the last three (11:52, 12:14, 12:42 IST), none for the first three (10:45, 11:08, 11:29 IST), whose resumes each ran a backup".
+
+### AC-019
+- Place: AUDIT section 2, record-ID cells (last cell) of rows FH-01 (2.7), FH-36 (2.7), G-01 (2.8), G-08 (2.8), G-22 (2.8) and H-1 (2.9); A-034 is AC-013.
+- Source: BRIEF_AUDIT_ASSEMBLY section 4 (cells give "the record ID(s) or outcome as the checked parts state them (with the check's correction)"); RESOLUTION 4 (FP-41 retired); the corrected part rows: AU2 check B FH-36 and STUDY 4.10 (RESOLUTION 6 (AU2)), AU2 check B H line (RESOLUTION 9.1), AU4 check B H P7 line (RESOLUTION 6 (AU4), 9.1).
+- What is wrong: the cells were filled by script with every ID in the part rows, so they name IDs that the rows mention only as retired or excluded: FP-41 in FH-01, G-01 and G-08 ("LC-05 (FP-41's finding ...)"); RQ-11 in FH-36 ("RQ-11 does not cite FH-36 or OP L3565") and G-22 ("(not RQ-11)"); RQ-06 ("not RQ-06") and XF-09 ("XF-09's dependency is not supported") in H-1.
+- Right text: FH-01, G-01, G-08 without FP-41 (or "LC-05 (FP-41's finding)"); FH-36 "FP-27, FP-15, FP-19, RQ-05, RQ-26, RQ-29"; G-22 without RQ-11; H-1 without RQ-06 and XF-09.

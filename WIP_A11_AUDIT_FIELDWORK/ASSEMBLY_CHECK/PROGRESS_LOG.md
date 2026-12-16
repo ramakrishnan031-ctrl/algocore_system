@@ -20,3 +20,5 @@
 16-Dec-2026 17:18 IST assembly checker backup (section B rows AU1-OP-001 to AU2-OP-033 (114 rows; AU2-OP-001 to 020 re-checked after the resume)): SAVED AND VERIFIED: wip/a11-fieldwork @ fc76127c77f5187849529aeb30b28e8cf739a6fe (16-Dec-2026 17:18 IST)
 16-Dec-2026 17:18 IST assembly checker DEVIATION D-1: in the command that printed operations AU2-OP-034, AU2-OP-039 and AU2-OP-043, an empty `python3 - 2>/dev/null` (python from standard input, forbidden by the prompt) was typed by mistake at the head of the command; standard input was empty, so no code ran and nothing was written; recorded for the hand-back
 16-Dec-2026 17:20 IST assembly checker section B rows to AU2-OP-060 (141 rows) done
+16-Dec-2026 17:20 IST assembly checker backup (section B rows to AU2-OP-060 (141 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ b896c8196a5d705c6be8c4933a300708538436de (16-Dec-2026 17:20 IST)
+16-Dec-2026 17:23 IST assembly checker section B rows to AU2-OP-094 (175 rows; part AU2 done) done

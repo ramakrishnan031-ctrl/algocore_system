@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS, continues at AU2-OP-061 (rows done: 141)
+STATUS: IN PROGRESS, continues at AU3-OP-001 (rows done: 175)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -145,5 +145,39 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU2-OP-058 | CORRECT | A-050 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check B A-050; RESOLUTION 6 (AU2). KS L93, L1911-2010, L1927-1933 opened. |
 | AU2-OP-059 | CORRECT | FH-25 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check B FH-25; RESOLUTION 4 (RQ-51 adopted). OP L3341-3342 (`SLUnplaceableError` first), L3343-3346 (`kite_status_code`, 16418) opened. Draft wording is the replaced part of old. |
 | AU2-OP-060 | ADD | FH-29 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check B FH-29; RESOLUTION 4 (RQ-50 adopted). OP L3996-3999 ERROR "order_placer.emergency_market_exit_track_failed" verified. |
+| AU2-OP-061 | CORRECT | FH-36 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check B FH-36; RESOLUTION 6 (AU2) ("FH-36 and STUDY 4.10 pointers corrected to RQ-26"). LIM L557-577 (L560 `clamp_exit_into_band`), OP L2715, L3565 (`calc_tgt_price`) opened. |
+| AU2-OP-062 | ADD | STUDY 4.3 | FOUND | EXACT | NONE | CONFIRMED | AU2 check B STUDY 4.3; RESOLUTION 4 (RQ-51 adopted). |
+| AU2-OP-063 | ADD | STUDY 4.5 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check B STUDY 4.5; RESOLUTION 4 (RQ-50 adopted). OP L3962-3999 opened. |
+| AU2-OP-064 | CORRECT | STUDY 4.10 | FOUND | EXACT | NONE | CONFIRMED | AU2 check B STUDY 4.10; RESOLUTION 6 (AU2). |
+| AU2-OP-065 | ADD | statements line | FOUND | EXACT | NONE | CONFIRMED | AU2 check B (G) statements line (214), check L191; RESOLUTION 4, 6 (AU2). The check's script name is not carried (working reference). |
+| AU2-OP-066 | CORRECT | H (P7-S129, P7-S130, P7-S132) | FOUND | EXACT | NONE | CONFIRMED | AU2 check B H line (L192) and section E (L460); RESOLUTION 6 (AU2), 9.1. P7-S132 kept OPEN FOR RAMA; nothing answered. |
+| AU2-OP-067 | CORRECT | section 5, A01 | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.1 row A01 (L405); RESOLUTION 6 (AU2), 9.1. |
+| AU2-OP-068 | ADD | section 5, A04 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.1 row A04 (L408); RESOLUTION 6 (AU2). OP L3343-3348 (`kite_status_code`, 16418) opened. |
+| AU2-OP-069 | CORRECT | section 5, A13 | FOUND | DIFFERS | AGREES | CORRECTED | AU2 check F.1 row A13 (L413); RESOLUTION 6 (AU2). Content as the check states it; KS L1911-2010 opened. Kind CORRECT, but "new" carries two "(added at check: ...)" markers and no "(corrected at check: ...)" with "Draft wording: «...»" (old is kept whole; the change is two insertions, an ADD): AC-007. |
+| AU2-OP-070 | CORRECT | section 6 totals (6.1 heading) | FOUND | EXACT | NONE | CONFIRMED | BRIEF_AUDIT_ASSEMBLY section 5 item 3; RESOLUTION 13. 51 records RQ-01 to RQ-51 equal this checker's count (32/1/18). The added clause names the assembler's script (tools/counts.py): see section I. |
+| AU2-OP-071 | CORRECT | section 6 totals (ISSUE and UNKNOWN rows) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 13. ISSUE 32 (RQ-01 to RQ-31, RQ-50) and UNKNOWN 1 (RQ-51, MATCH part) equal this checker's count; each "draft wording" is the replaced cell. |
+| AU2-OP-072 | CORRECT | section 6 totals (6.2 given) | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.2 row 6.2 (L421) item (1); RESOLUTION 3.1, 13. |
+| AU2-OP-073 | CORRECT | section 6 totals (6.2 considered) | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.2 row 6.2 items (1) to (4); RESOLUTION 3.1, 4, 13. 20 records; each entry equals the assembled block's KNOWN DEFECT field (RQ-07 moved to considered; RQ-50 "(a) holds, (b) fails" as its block states). |
+| AU2-OP-074 | ADD | section 6 totals (6.2 not considered) | FOUND | EXACT | NONE | CONFIRMED | AU2 check C proposed RQ-51; RESOLUTION 4, 13. Equals RQ-51's block ("not considered ... (b) and (c) fail, as in A04 OA-04"). |
+| AU2-OP-075 | CORRECT | section 6 totals (6.3 latent) | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.2 row 6.3 (L422); RESOLUTION 6 (AU2), 8.2, 13. The 15 records equal this checker's scan of the assembled severity fields (RQ-01 "Not latent" excluded). |
+| AU2-OP-076 | ADD | section 6 totals (6.3 no severity word) | FOUND | EXACT | NONE | CONFIRMED | AU2 check C proposed RQ-51; RESOLUTION 4, 13. RQ-51's block carries no severity word. |
+| AU2-OP-077 | CORRECT | section 6 totals (6.3 not minor) | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.2 row 6.3; RESOLUTION 6 (AU2), 13. The 14 records with "not minor" and no other word (RQ-01, RQ-03, RQ-04, RQ-06, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20 to RQ-23, RQ-26, RQ-50) equal this checker's scan; 15 latent + 14 + 2 minor (RQ-12, RQ-30) + 2 no word (RQ-15, RQ-51) = 33 ISSUE and UNKNOWN records. |
+| AU2-OP-078 | ADD | section 1.3 (stale sources) | FOUND | EXACT | AGREES | CONFIRMED | AU2 check D.3 (SYS L151-155, AU2C-IS-012); RESOLUTION 6 (AU2). config/system_config.yaml L151-155 (comment "master CNC/delivery capability lock (default false)") and L155 `delivery_enabled: true` opened. |
+| AU2-OP-079 | CORRECT | section 7, item 6 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.3 item 6; RESOLUTION 6 (AU2). OP L3870-3872 opened. Draft wording is the replaced part of old. |
+| AU2-OP-080 | ADD | section 7, item 16 | FOUND | EXACT | NONE | CONFIRMED | AU2 check F.3 (missing item 16); RESOLUTION 6 (AU2). |
+| AU2-OP-081 | ADD | section 8, D-01 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.4 D-01 and H-2; RESOLUTION 6 (AU2) ("RQ-01's draft question D-01 to carry KS L565"). KS L565 and TRM L272 quotes verified. |
+| AU2-OP-082 | ADD | section 8, D-05 and D-06 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.4 D-05 and missing D-06, H-3; RESOLUTION 6 (AU2), 9.2 (not asked). OP L444-449 quote verified. |
+| AU2-OP-083 | ADD | section 9, AU2-IS-012 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.5 and D.3, AU2-IS-012; RESOLUTION 6 (AU2). OP L156-158 quote verified. |
+| AU2-OP-084 | ADD | section 9, AU2-IS-046 | FOUND | EXACT | AGREES | CONFIRMED | AU2 check F.5 and D.3, AU2-IS-046; RESOLUTION 6 (AU2). Forensics L257-261 ("**LATENT**, narrow" at L261) and L262 opened. |
+| AU2-OP-085 | CORRECT | section 9, AU2-IS-068 | FOUND | DIFFERS | AGREES | CORRECTED | AU2 check F.5 and D.3, AU2-IS-068; RESOLUTION 4, 6 (AU2). Content as the check states it; OP L2811-2812 quote verified. Kind CORRECT with two "(added at check: ...)" markers and no "Draft wording" (old kept whole; two insertions): AC-007. |
+| AU2-OP-086 | ADD | section 9 (sources added at the check) | FOUND | EXACT | AGREES | CONFIRMED | AU2 check D.2, D.3 and F.5; RESOLUTION 6 (AU2), 8.6 (AU2C-IS-011, AU2C-IS-015 retired). Each source's records as check D.2 gives them, widened only where the check's own section A, F.1, F.3 or F.4 rows cite the source (AU2C-IS-002 in the latent bases; AU2C-IS-007 in D-06; AU2C-IS-012 in section 1.3; AU2C-IS-014 in section 5 A13). OP L3982 (`leg=_LEG_EOD`, FIX-165h) opened. |
+| AU2-OP-087 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | D-17, plan REV1 7.7: "AU2/START_LOG.md" -> "the part's start log"; nothing else changed (word diff, tools/plaincheck.py). |
+| AU2-OP-088 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | As AU2-OP-087 (the end-of-run table). |
+| AU2-OP-089 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON.md" -> "the common brief"; nothing else changed. |
+| AU2-OP-090 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief"; old is unique only within sections 1 to 9 (AC-001). |
+| AU2-OP-091 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AUDIT_COMMON" -> "the common brief"; nothing else changed. |
+| AU2-OP-092 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU2.md" -> "the writer's brief"; nothing else changed. |
+| AU2-OP-093 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU2):" -> "the writer's brief):"; nothing else changed. |
+| AU2-OP-094 | PLAIN | plain words | FOUND | EXACT | NONE | CONFIRMED | "BRIEF_AU2" -> "the writer's brief"; nothing else changed. |
 
-STATUS: IN PROGRESS, continues at AU2-OP-061 (rows done: 141)
+STATUS: IN PROGRESS, continues at AU3-OP-001 (rows done: 175)

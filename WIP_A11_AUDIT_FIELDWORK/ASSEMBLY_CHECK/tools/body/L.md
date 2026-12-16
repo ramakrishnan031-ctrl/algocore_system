@@ -35,3 +35,9 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Source: AU2 check, Section A row RQ-21 and Section D row AU2C-IS-007 ("docs/audit/system_audit_14jun2026.md L36, L111-113"), which the operation copies; code at 970aabf: docs/audit/system_audit_14jun2026.md L111 is blank, L112 "### F09 — FIX-165h: Emergency exit wrong leg label *(P1 BUG — FIXED)*", L113 the "File:" line, L114 "- Used `_LEG_SL` in fill_map but `"EOD"` in DB/monitor → exit_reason would be `SL_HIT` instead of `EOD_SQUAREOFF`."
 - What is wrong (code fact; the assembly applied the check as written): the quoted passage is at L112-114, not L111-113; the second quoted sentence (L114) lies outside the cited range.
 - Right text (for Claude to decide): "docs/audit/system_audit_14jun2026.md L36 (...) and L112-114 (...)".
+
+### AC-007
+- Place: ASSEMBLY_OPERATIONS.jsonl, operations AU2-OP-069 (AUDIT section 6.5, row A13), AU2-OP-085 (AUDIT section 6.9, row AU2-IS-068) and AU5-OP-052 (AUDIT section 9.6, KNOWN DEFECT contested) (kind CORRECT).
+- Source: BRIEF_AUDIT_ASSEMBLY section 3, Marking: a CORRECT operation's "new" carries "(corrected at check: <check reference>)" (or "(corrected at resolution: ...)") with the draft wording kept directly after it as "Draft wording: «...»".
+- What is wrong: these three operations are of kind CORRECT but their "new" carries no "Draft wording: «...»"; AU2-OP-069 is marked "(added at check: ...)" twice. In each case "old" survives whole inside "new" (the change is an insertion), so the product carries every draft word and the content is as the check states it; the defect is the kind and marking, not the text.
+- Right text: either kind ADD with "(added at check: <reference>)" (the anchor kept), or kind CORRECT with "(corrected at check: <reference>) Draft wording: «<old>»".

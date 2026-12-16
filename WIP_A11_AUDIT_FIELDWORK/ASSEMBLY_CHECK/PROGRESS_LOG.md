@@ -57,3 +57,5 @@
 16-Dec-2026 17:52 IST assembly checker resumed at section B, row AU5-OP-067 (last saved point, 385 rows in the check file, SAVED AND VERIFIED @ 5dd8421a19f46c343b258658ca24ea0bd5cb19a2 at 17:47 IST); note: no backup line follows the 17:48 IST compaction entry in this log (the stop backup is not recorded as run); no AU6 rows had been written
 16-Dec-2026 17:52 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ bb170aed3193141f3ada4cba5c92b8b2b2eb4298 (16-Dec-2026 17:52 IST)
 16-Dec-2026 17:56 IST assembly checker section B rows to AU6-OP-024 (409 rows) done
+16-Dec-2026 17:56 IST assembly checker backup (section B rows to AU6-OP-024 (409 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ 39602b98e2dc9e815a0bc2f1a022c2293dc678b3 (16-Dec-2026 17:56 IST)
+16-Dec-2026 17:58 IST assembly checker section B rows to AU6-OP-047 (432 rows; part AU6 done) done

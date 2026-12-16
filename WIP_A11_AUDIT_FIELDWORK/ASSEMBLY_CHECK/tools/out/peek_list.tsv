@@ -1,3 +1,3 @@
-AU7-OP-011	orders/slippage_recorder.py	113	113
-AU7-OP-012	orders/order_placer.py	1779	1779
-AU7-OP-012	orders/order_placer.py	790	794
+AU7-OP-020	orders/order_placer.py	818	832
+AU7-OP-020	orders/eod_squareoff.py	1336	1343
+AU7-OP-020	orders/order_placer.py	403	404

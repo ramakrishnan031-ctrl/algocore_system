@@ -122,9 +122,25 @@ def collapse(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def expand_unique(text, reg, s, e):
+def expand_unique(text, reg, s, e, grow="right"):
     rs, re_ = reg
     body = text[rs:re_]
+    if grow == "right":
+        e2 = e
+        while body.count(text[s:e2]) != 1 and e2 < re_ and e2 - e < 600:
+            e2 += 1
+            while e2 < re_ and not text[e2].isspace():
+                e2 += 1
+        if body.count(text[s:e2]) == 1:
+            return s, e2
+    if grow == "left":
+        s2 = s
+        while body.count(text[s2:e]) != 1 and s2 > rs and s - s2 < 600:
+            s2 -= 1
+            while s2 > rs and not text[s2 - 1].isspace():
+                s2 -= 1
+        if body.count(text[s2:e]) == 1:
+            return s2, e
     turn = 0
     while body.count(text[s:e]) != 1:
         if turn % 2 == 0 and s > rs:
@@ -178,7 +194,8 @@ def main():
                     die("SUB %r not in NEWFILE text (spec line %d)" % (x, sp["line"]))
                 newtxt = newtxt.replace(x, y, 1)
         else:
-            newtxt = "\n".join(sp["NEW"]).strip("\n")
+            newtxt = "\n".join(sp["NEW"])
+        newtxt = "\n" * int(m.get("nl_before", "0")) + newtxt + "\n" * int(m.get("nl_after", "0"))
         orig = text[fs:fe]
         if pos == "replace":
             frag = newtxt
@@ -198,7 +215,8 @@ def main():
             line_start = text.rfind("\n", 0, fs) + 1
             if text[line_start:line_start + 1] == "|" and "|" in orig:
                 die("FIND crosses a table cell (spec line %d)" % sp["line"])
-        s, e = expand_unique(text, reg, fs, fe)
+        grow = m.get("grow", "left" if pos == "after" else "right")
+        s, e = expand_unique(text, reg, fs, fe, grow)
         old = text[s:e]
         new = text[s:fs] + frag + text[fe:e]
         built.append({"span": (s, e), "op": {"part": part, "target": target, "reference": ref, "kind": kind,

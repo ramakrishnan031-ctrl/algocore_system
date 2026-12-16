@@ -42,7 +42,7 @@ def blocks(txt, pfx):
 
 
 def field(body, name):
-    m = re.search(r"\*\*%s:\*\*(.*?)(?=\n- \*\*|\Z)" % re.escape(name), body, re.S)
+    m = re.search(r"^- (?:\*\*)?%s:(?:\*\*)?(.*?)(?=\n- |\n#|\Z)" % re.escape(name), body, re.S | re.M)
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 

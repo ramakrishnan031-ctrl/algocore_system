@@ -39,3 +39,5 @@
 16-Dec-2026 17:33 IST assembly checker resumed at section B, row AU3-OP-087 (last saved point, 262 rows; rows AU4-OP-001 to AU4-OP-012 in the working file tools/body/B_rows.md were written after the last save and are re-checked from the start of AU4)
 16-Dec-2026 17:33 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 2c6ea86b5299e615e124500f354115a11a701c74
 16-Dec-2026 17:37 IST assembly checker section B rows to AU4-OP-012 (274 rows) done
+16-Dec-2026 17:37 IST assembly checker backup (section B rows to AU4-OP-012 (274 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ 9b51ae72806c8e51ae986e4d7a76e455b3e919ce (16-Dec-2026 17:37 IST)
+16-Dec-2026 17:40 IST assembly checker section B rows to AU4-OP-040 (302 rows) done

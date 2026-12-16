@@ -1,0 +1,23 @@
+### AC-001
+- Place: ASSEMBLY_OPERATIONS.jsonl, operations AU1-OP-021, AU1-OP-072, AU1-OP-081, AU2-OP-090, AU3-OP-087, AU6-OP-040 (method; section C).
+- Source: BRIEF_AUDIT_ASSEMBLY section 3 (A): ""old" occurs EXACTLY ONCE in the ORIGINAL pinned draft, inside its sections 1 to 9".
+- What is wrong: for these six operations "old" occurs once inside sections 1 to 9 but also elsewhere in the draft (the title and status lines before "## 1" or sections 10 to 12): counts in the whole draft 2, 2, 3, 2, 2, 2. The assembler's uniqueness test was evidently made within sections 1 to 9 only. The rebuild (section C) shows that every one of the six was applied at its occurrence inside sections 1 to 9, so the product is unaffected.
+- Right text: none needed for the AUDIT; for the method record, these six "old" strings are unique only within sections 1 to 9 (the operations could have been given a longer, draft-unique "old").
+
+### AC-002
+- Place: AUDIT section 5.3, record FP-19, field "Intended behaviour and source" (operation AU1-OP-020, ASSEMBLY_OPERATIONS.jsonl line 20).
+- Source: BRIEF_AUDIT_ASSEMBLY section 3, Marking: every ADD operation's "new" carries "(added at check: <reference>)".
+- What is wrong: the added text opens with "Added at check (AU1 check A, FP-19 (1) to (4); RESOLUTION 6 (AU1)):" and has no "(added at check: ...)" marker; the content itself is as the AU1 check states it.
+- Right text: the same addition carrying "(added at check: AU1 check A, FP-19 (1) to (4); RESOLUTION 6 (AU1))".
+
+### AC-003
+- Place: AUDIT section 5.3, block FP-36, field "Cross-reference" (operation AU1-OP-021): "B-097 (L1-097, A10 AL-15; A10 AUDIT L1824, L1843); FP-12 (the record-failure consequence for the retry flag); FP-21; FP-22."
+- Source: AU1 check, Section A row FP-36 (AU1_CHECK file L55); the writer's MATCH row FP-36 (AU1 draft L1003); RESOLUTION 2.1. None names FP-21 or FP-22 as a cross-reference of FP-36.
+- What is wrong: "FP-21; FP-22" are the assembler's own addition, with no basis in the check row, the draft row or the RESOLUTION (BRIEF_AUDIT_ASSEMBLY section 5: the check's text gives the content).
+- Right text: "B-097 (L1-097, A10 AL-15; A10 AUDIT L1824, L1843); FP-12 (the record-failure consequence for the retry flag)." (or a basis for the two IDs stated by Claude).
+
+### AC-004
+- Place: operations AU1-OP-023 (FP-36), AU3-OP-001 (SB-02), AU4-OP-001 (XF-20), AU6-OP-016 (SH-28) (kind MOVE); AUDIT sections 5.4, 7.3, 8.3 and 10.3 (the places the records left).
+- Source: BRIEF_AUDIT_ASSEMBLY section 3, Marking: "every CORRECT, ADD, MOVE and POINTER operation's "new" carries one".
+- What is wrong: each MOVE's "new" is empty, so the record's old place carries no marking; the paired ADD at the new place carries "(result changed at check: ...)", so the trace exists only at the new place.
+- Right text: at each old place a marked line, for example "FP-36: moved to section 5.3 (result changed at check: AU1 check A, FP-36; RESOLUTION 2.1)"; or Claude records this method deviation at the independent check.

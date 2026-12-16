@@ -5,3 +5,6 @@
 16-Dec-2026 16:55 IST assembly checker section A done
 16-Dec-2026 16:55 IST assembly checker section A backup: SAVED AND VERIFIED: wip/a11-fieldwork @ ebcfc816afb0b7bed26ca5deff750e5dba74974e; section A status time corrected to 16:55 (a typed time had been wrong)
 16-Dec-2026 17:02 IST assembly checker section C rebuild script run (7 parts byte-equal) and section B automated dossier built (work in progress; not yet written to the check file)
+16-Dec-2026 17:03 IST assembly checker backup: first attempt FAIL (identifier scan: a legacy code excerpt in my own working file tools/out/refs_result.tsv); excerpts removed from my working files; rerun below
+16-Dec-2026 17:04 IST assembly checker backup after fix: SAVED AND VERIFIED: wip/a11-fieldwork @ 8e5c17cd1637573735c32b95f05b31e00d211e48
+16-Dec-2026 17:08 IST assembly checker section B rows AU1-OP-001 to AU1-OP-030 done (30 rows); findings AC-001 to AC-004

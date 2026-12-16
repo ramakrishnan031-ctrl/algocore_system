@@ -193,3 +193,378 @@ kind: CORRECT
 - **Depends on:** P7-S130 (OPEN FOR RAMA), for the queued-exit-retry clause as it affects a DELIVERY trade only (the record's INTERPRETATION that an exit retry queued in the window is left to the next process, where the exit-retry queue is lost, RQ-27, is for a DELIVERY trade the first case of P7-S130, STUDY L973); the ordering ISSUE and the MATCH part depend on none; the result does not turn on the open question; nothing is answered (the rate-limit route of the same window is LC-07, which depends on P7-S132).
 @@ END
 
+@@ OP
+target: LC-08
+ref: AU7 check A, LC-08; AU7 check D, AU7C-IS-011, correction 3; AU7 check H, H-7; AU7 check I, I-02; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+@@ FIND
+is not what the relay code does (AU7-IS-020; A14's)
+@@ NEW
+: the watcher reads `.flag` sentinel files written by alerts/critical.py and sends each by SMTP e-mail, not to Telegram (scripts/alert_watcher.py L5-8, quoted words L7-8: "Finds .flag sentinel files written by alerts/critical.py, sends each via SMTP email", AU7C-IS-011), so AU7-IS-019 is wrong on the channel as well as on the source (added at check: AU7 check A, LC-08; AU7 check H, H-7; RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: LC-10
+ref: AU7 check A, LC-10; RESOLUTION 3.5, 6 (AU7)
+kind: ADD
+pos: after
+@@ FIND
+(c) holds (the adopt is reached at start-up and on ORC's cycle)
+@@ NEW
+; (d) not reached ((b) not established) (added at check: AU7 check A, LC-10; RESOLUTION 3.5, 6 (AU7))
+@@ END
+
+@@ OP
+target: LC-11
+ref: AU7 check A, LC-11; AU7 check D, correction 5, AU7C-IS-010; AU7 check H, H-3; RESOLUTION 5.7
+kind: CORRECT
+@@ FIND
+FACT: an A12-placed exit
+  (EOD square-off, G5b SL, MIS auto-square-off) has no fill-map entry, so its fill closes nothing in A11 and the trade
+  stays OPEN or EXITING until A12's CHECK1 writes CLOSED_MANUAL (lead P7-S046). MATCH part: the CLOSED_MANUAL route
+  agrees with AU7-IS-026 and AU7-IS-027 (the texts say the fill map is not populated for A12's exits and CHECK1
+  finalises).
+@@ NEW
+FACT: an A12-placed exit (EOD square-off, G5b SL, MIS auto-square-off) has no fill-map entry, so its fill closes nothing in A11 and the trade stays OPEN or EXITING until A12's CHECK1 writes CLOSED_MANUAL (lead P7-S046) (before a restart; after a restart such rows, if still non-terminal, are rehydrated into OP's fill map by FH-37 (OP L818-832, cited only): the EOD square-off's rows (orders/eod_squareoff.py L1336-1343, leg 'EOD', status 'OPEN'), A12's emergency close row (ORC L3098, leg "EOD") and G5b's recovery SL (ORC L3339-3350, `insert_order(... leg="SL" ...)`), so a later fill of such an order closes the trade through OP's exit-fill handler `_handle_exit_fill`, not through CHECK1: XF-48 as corrected by the AU4 check). MATCH part: the CLOSED_MANUAL route agrees with AU7-IS-026 and AU7-IS-027 (the texts say the fill map is not populated for A12's exits and CHECK1 finalises), before a restart: AU7-IS-027 (OP L403-404) is right for the live map before a restart only, and A12's own text says the EOD fill flow closes the trade (orders/eod_squareoff.py L11-13 and L37, AU7C-IS-010: "Publishes PositionClosed via order_monitor fill flow (not directly)."; "Does NOT call fund_manager on exit fills (order_monitor's flow)"), which contradicts AU7-IS-027 before a restart and agrees with it after one.
+@@ END
+
+@@ OP
+target: LC-11
+ref: AU7 check A, LC-11; AU7 check G point 1; RESOLUTION 5.7
+kind: CORRECT
+@@ FIND
+XF-09 (as corrected) and
+  XF-48 (AU4);
+@@ NEW
+XF-09 (as corrected) and XF-48 (AU4, as corrected by the AU4 check: the post-restart rehydration of A12's rows);
+@@ END
+
+@@ OP
+target: LC-11
+ref: AU7 check A, LC-11; RESOLUTION 5.7
+kind: ADD
+pos: after
+@@ FIND
+MATCH part (the CLOSED_MANUAL route for A12-placed exits
+@@ NEW
+, before a restart (added at check: AU7 check A, LC-11; RESOLUTION 5.7)
+@@ END
+
+@@ OP
+target: LC-12
+ref: AU7 check A, LC-12 (1); RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+the Decimal division then raises InvalidOperation.
+@@ NEW
+by Decimal semantics a finite value divided by Infinity is 0 with no signal, the quantize gives 0, and the multiplication `0 * Infinity` then raises InvalidOperation (PM L56 `(d_price / d_tick).quantize(...) * d_tick`; broker/slippage_engine.py L157 and the same form in `_round_down_to_tick`; checked by the checker on literals only; the AU3 check's corrected text of SB-18 says the same); with an infinite price the InvalidOperation arises at `.quantize`.
+@@ END
+
+@@ OP
+target: LC-12
+ref: AU7 check A, LC-12 (2); RESOLUTION 3.5, 6 (AU7)
+kind: ADD
+pos: after
+@@ FIND
+(c) not established (a non-finite cache value is not established at the committed set-up)
+@@ NEW
+; (d) not reached (added at check: AU7 check A, LC-12 (2); RESOLUTION 3.5, 6 (AU7))
+@@ END
+
+@@ OP
+target: LC-12
+ref: RESOLUTION 4 (SB-44), 8.5
+kind: CORRECT
+mark: resolution
+@@ FIND
+proposed SB-44 (AU3 check; unresolved); LC-13.
+@@ NEW
+SB-44 (AU3; proposed at the AU3 check and adopted as a record); LC-13.
+@@ END
+
+@@ OP
+target: LC-13
+ref: RESOLUTION 4 (XF-60, SB-44), 8.5, 12 item 2
+kind: POINTER
+pos: replace
+mark: resolution
+@@ FIND
+proposed XF-60 (AU4 check; unresolved)
+  and proposed SB-44 (AU3 check; unresolved) overlap this subject:
+@@ NEW
+XF-60 (AU4: SEM's flatten with an infinite LTP, `ltp > 0` being true for +inf, raises InvalidOperation in the price helper outside the place try; proposed at the AU4 check and adopted in AU4) and SB-44 (AU3; proposed at the AU3 check and adopted) overlap this subject: pointer to XF-60; the records share facts, not a finding, and each keeps its own subject (RESOLUTION 8.5);
+@@ END
+
+@@ OP
+target: LC-13
+ref: RESOLUTION 4 (XF-60, SB-44), 8.5, 12 item 2
+kind: POINTER
+pos: replace
+mark: resolution
+@@ FIND
+proposed XF-60 and SB-44 (unresolved); LC-12.
+@@ NEW
+XF-60 (AU4) and SB-44 (AU3), both adopted (pointer to XF-60); LC-12.
+@@ END
+
+@@ OP
+target: LC-14
+ref: AU7 check A, LC-14; RESOLUTION 3.5, 6 (AU7)
+kind: ADD
+pos: after
+@@ FIND
+(c) fails for BEM, SBM, SEM (unreached)
+@@ NEW
+; (d) not reached ((b) fails on the reached path, (c) fails on the unreached ones) (added at check: AU7 check A, LC-14; RESOLUTION 3.5, 6 (AU7))
+@@ END
+
+@@ OP
+target: LC-15
+ref: AU7 check A, LC-15; RESOLUTION 3.5, 6 (AU7)
+kind: ADD
+pos: after
+@@ FIND
+(a) fails for the OP routes (no mechanism compares the sources);
+@@ NEW
+ (b) not reached ((a) fails for the OP routes) (added at check: AU7 check A, LC-15; RESOLUTION 3.5, 6 (AU7));
+@@ END
+
+@@ OP
+target: LC-25
+ref: AU7 check C, proposed LC-25; AU7 check H, H-2; RESOLUTION 4, 8.3, 9.2, 14 (Q3)
+kind: ADD
+pos: after
+scope: LC-16
+nl_before: 2
+@@ FIND
+released as delivery (question Q-08, section 8).
+@@ NEWFILE AU7_CHECK/A11_AU7_AUDIT_CHECK.md 195-243
+@@ SUB ##### proposed LC-25 — => ##### LC-25 —
+@@ SUB (ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given) => (ISSUE; reach at the committed configuration NOT ESTABLISHED; KNOWN DEFECT considered, not given) (added at check: AU7 check C, proposed LC-25; RESOLUTION 4)
+@@ SUB see Section F, => see the AU7 check, section F,
+@@ SUB committed route produces the case); (d) not reached. => committed route produces the case); (d) not reached. The committed route that would put a delivery trade in EXITING while its GTT is ACTIVE is NOT ESTABLISHED and is not asserted, so the record is never a KNOWN DEFECT on this evidence ("(c) not established", RESOLUTION 8.3). Adopted as an AU7 cross-part record and flagged for ChatGPT's review (RESOLUTION 4; RESOLUTION 14, Q3: adopted with every qualification); placed in AU7, not AU5, because it joins AU5's close with the EXITING writers of AU2 and AU4 (AU7 check H, H-2); GT-22 (AU5) carries a pointer to it (corrected at resolution: RESOLUTION 4, 12 item 2).
+@@ SUB as a GTT exit. => as a GTT exit. Rama's intent stays with Rama; no question is drafted or asked on this record (RESOLUTION 9.2) (corrected at resolution: RESOLUTION 9.2).
+@@ END
+
+@@ OP
+target: LC-17
+ref: AU7 check A, LC-17; RESOLUTION 7.1
+kind: CORRECT
+@@ FIND
+the non-test callers of `get_open_orders` are A04's (MON L122) and A12's (orders/mis_autosquareoff.py L628, L999; ORC L4108).
+@@ NEW
+the non-test callers of `get_open_orders` are A12's reconciler through `broker_orders_fn` (main.py L3134 binds `broker_orders_fn=broker_adapter.get_open_orders` into A12's OrderReconciler, used by CHECK6, CHECK9 and CHECK8 through `self._broker_orders_fn`, ORC L958, L985, L1992-1999) and directly at ORC L4108; A12's MIS auto square-off (orders/mis_autosquareoff.py L628 and L999, A12's file, index L156); and A04's monitor (MON L122, whose second-source check reaches the adapter through its cache); no A11 caller (RESOLUTION 7.1 completes the check's list).
+@@ END
+
+@@ OP
+target: A-011
+ref: AU7 check B, A-011; AU7 check C, missed item 1; RESOLUTION 5.7
+kind: CORRECT
+@@ FIND
+with the A12-placed-exit part (CHECK1 CLOSED_MANUAL) depending on P7-S132 SQ1
+@@ NEW
+with the A12-placed-exit part (CHECK1 CLOSED_MANUAL, before a restart only: after a restart non-terminal A12 'EOD' and G5b 'SL' rows are rehydrated, FH-37, cited only, and close the trade through OP's exit-fill handler, XF-48 as corrected by the AU4 check) depending on P7-S132 SQ1
+@@ END
+
+@@ OP
+target: A-015
+ref: RESOLUTION 4 (XF-60), 8.5, 12 item 2
+kind: POINTER
+pos: after
+@@ FIND
+finds nothing in OP, FEE, LIM, CO, PM or the nine A11 files; LC-13
+@@ NEW
+; pointer to XF-60 (AU4: SEM's flatten with an infinite LTP raises InvalidOperation outside the place try; adopted in AU4; shared facts, not a shared finding) (corrected at resolution: RESOLUTION 4, 8.5, 12 item 2)
+@@ END
+
+@@ OP
+target: C-08
+ref: AU7 check B, C-08 (form note); RESOLUTION 2.4
+kind: ADD
+pos: after
+@@ FIND
+| pointer to SH-28 (AU6)
+@@ NEW
+, MATCH on the A11 side (result changed at check: AU6 check A, SH-28; RESOLUTION 2.4; A03 Q-22 and A03-37 stay as A03 records them) (added at check: AU7 check B, C-08; RESOLUTION 2.4)
+@@ END
+
+@@ OP
+target: C-18
+ref: AU7 check B, C-18; AU7 check G point 2; RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+pointer to SB-20 (AU3)
+@@ NEW
+pointer to SB-20 (AU3) for the volume-dependent trail and to SH-09 (AU6) for the shadow tracker's use of `bid` and `ask` (the OIR owner field names two A11 sides: "A11 (the shadow tracker's use of `bid` and `ask`)" (LF-12) and "A11 (the volume-dependent trail, switched off)" (CA-01))
+@@ END
+
+@@ OP
+target: C-b1
+ref: AU7 check B, C-b1; RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+EV-HO: "(false match; not an A11 handoff)"
+@@ NEW
+the slice's words (manifest section C): "(false match; not an A11 handoff)"; EV-HO L2598-2600 reads "FALSE MATCH: "A11" is the item label of ChatGPT's guide ... Not an A11 handoff."
+@@ END
+
+@@ OP
+target: C-b2
+ref: AU7 check B, C-b2; RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+EV-HO: "(reference only)"
+@@ NEW
+the slice's words (manifest section C): "(reference only)"; EV-HO L2601-2603 ends "Reference only (AL-03 is not on A10's A11 row)"
+@@ END
+
+@@ OP
+target: C-b3
+ref: AU7 check B, C-b3; RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+EV-HO: "(reference only)"
+@@ NEW
+the slice's words (manifest section C): "(reference only)"; EV-HO L2604-2605 "Reference only."
+@@ END
+
+@@ OP
+target: C-b4
+ref: AU7 check B, C-b4; RESOLUTION 6 (AU7)
+kind: CORRECT
+@@ FIND
+EV-HO: "(reference only)"
+@@ NEW
+the slice's words (manifest section C): "(reference only)"; EV-HO L2606-2607 "Reference only."
+@@ END
+
+@@ OP
+target: STUDY section 11 (2.6 row)
+ref: RESOLUTION 4 (SH-57), 5.3
+kind: CORRECT
+mark: resolution
+scope: sec:2.6
+@@ FIND
+Proposed SH-57 (AU6 check; unresolved): the facts are recorded in 2.6.2 row 2 without a result
+@@ NEW
+SH-57 (AU6; proposed at the AU6 check and adopted as a record, ISSUE, latent): the facts are recorded in 2.6.2 row 2 without a result of AU7's own
+@@ END
+
+@@ OP
+target: 2.6.1 row 4 (STUDY section 10)
+ref: AU7 check B, STUDY section 10 (2); AU7 check C, missed item 3; AU7 check D, AU7C-IS-006; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: sec:2.6.1
+@@ FIND
+note stale (NI-12)
+@@ NEW
+; CG's own texts are stale against SYS L155 `delivery_enabled: true`: CG L111-112 "any call before the flip is an alarm (delivery_enabled=false today)" and CG L71-72 "dormant tripwire until the 4-Aug flip" (AU7C-IS-006; AU5 cites them as AU5-IS-002 under GT-33) (added at check: AU7 check B, STUDY section 10 (2); RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: 2.6.1 row 13 (STUDY section 10)
+ref: AU7 check B, STUDY section 10 (1); AU7 check C, missed item 2; AU7 check D, AU7C-IS-005, correction 6; RESOLUTION 6 (AU7)
+kind: CORRECT
+scope: sec:2.6.1
+@@ FIND
+core/config_auditor.py L217-237 warns on co-enablement (no other code enforces it; both managers unreached)
+@@ NEW
+core/config_auditor.py's co-enablement finding is `Severity.BLOCK` (L231-237, BLOCK at L232), and main.py L3436-3443 enforces it: when `structure_exit_enabled is True` and an enabled strategy has `trailing_sl_enabled` true, `_main_locked` logs CRITICAL "q4c_structure_exit_trailing_sl_contradiction", closes the store and returns 3 before SEM is built (comment main.py L3428-3435, AU7C-IS-005), as SB-30 records; not reached at the committed values (SYS L634 false); both managers unreached
+@@ END
+
+@@ OP
+target: 2.6.1 row 24 (STUDY section 10)
+ref: AU7 check B, STUDY section 10 (3); AU7 check C, missed item 4; RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: sec:2.6.1
+@@ FIND
+TRM `market_hours_guard`, crash thresholds (lead P7-S069: TRM L66-68)
+@@ NEW
+; TRM's market window is the module constants `DEFAULT_MARKET_OPEN` 09:15 and `DEFAULT_MARKET_CLOSE` 15:30 (core/market_windows.py L25-26, used at TRM L287-288), not the configured `trading_hours` (SYS L27 onward) (added at check: AU7 check B, STUDY section 10 (3); RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: 2.6.1 row 24 (records)
+ref: AU7 check B, STUDY section 10 (3); RESOLUTION 6 (AU7)
+kind: ADD
+pos: after
+scope: sec:2.6.1
+@@ FIND
+LC-12 (tick literal), XF-07, SB-40, RQ-32
+@@ NEW
+, RQ-02 (TRM's market window) (added at check: AU7 check B, STUDY section 10 (3); RESOLUTION 6 (AU7))
+@@ END
+
+@@ OP
+target: 2.6.2 row 2
+ref: RESOLUTION 4 (SH-57), 5.3
+kind: CORRECT
+mark: resolution
+scope: sec:2.6.2
+@@ FIND
+proposed SH-57 (AU6 check; unresolved): the facts only are recorded here
+@@ NEW
+SH-57 (AU6; adopted as a record, ISSUE, latent; RESOLUTION 5.3 proves the same consumer thread): the facts only are recorded here
+@@ END
+
+@@ OP
+target: 2.6.3 (restart table, ENTRY leg row)
+ref: RESOLUTION 4 (FP-41), 5.6
+kind: CORRECT
+mark: resolution
+scope: sec:2.6.3
+@@ FIND
+proposed FP-41 (AU1 check; unresolved)
+@@ NEW
+FP-41's finding, counted once in LC-05 (FP-41 not adopted; ID retired)
+@@ END
+
+@@ OP
+target: 2.6.4 row 7 (STUDY section 13)
+ref: AU7 check B.2, STUDY section 13 (1) (supersedes the main row's CONFIRMED); AU7 check H, H-5; RESOLUTION 6 (AU7)
+kind: CORRECT
+scope: sec:2.6.4
+@@ FIND
+a broker-gather deferral alerts WARNING inside CGM itself (CGM L441-445)
+@@ NEW
+a broker-gather deferral alerts WARNING inside CGM itself for `reconcile()` (CGM `_gather` L436-445; return at L122-125), but not for the adoption prepass, whose own broker read logs ERROR and returns `["adopt_deferred:broker_unavailable"]` with no alert (CGM L173-177); its result is also discarded at ORC L705
+@@ END
+
+@@ OP
+target: 2.6.4 row 7 (records)
+ref: RESOLUTION 4 (GT-51), 5.2
+kind: CORRECT
+mark: resolution
+scope: sec:2.6.4
+@@ FIND
+proposed GT-51 (AU5 check; unresolved) for the prepass's discarded labels
+@@ NEW
+GT-51 (AU5; adopted as a record) for the prepass's ERROR-only deferral and its discarded labels
+@@ END
+
+@@ OP
+target: 2.6.4 row 12 (STUDY section 13)
+ref: AU7 check B.2, STUDY section 13 (2); AU7 check F.11, O-03; RESOLUTION 6 (AU7)
+kind: CORRECT
+scope: sec:2.6.4
+@@ FIND
+`__main__` (main.py L4286-4293)
+@@ NEW
+`__main__` (main.py L4285-4293)
+@@ END
+
+@@ OP
+target: 2.6.5 A12 row
+ref: RESOLUTION 4 (GT-51), 5.2
+kind: CORRECT
+mark: resolution
+scope: sec:2.6.5
+@@ FIND
+proposed GT-51 (AU5 check; unresolved)
+@@ NEW
+GT-51 (AU5; adopted as a record)
+@@ END
+

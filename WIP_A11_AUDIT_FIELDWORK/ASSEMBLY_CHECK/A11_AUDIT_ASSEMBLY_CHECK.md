@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU5-OP-041 (rows done: 358)
+STATUS: IN PROGRESS, continues at AU5-OP-056 (rows done: 373)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -468,8 +468,23 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU5-OP-038 | POINTER | GT-48 | FOUND | EXACT | DIFFERS | CORRECTED | AU5 check C.2 C-M1 (L285-295) verbatim; RESOLUTION 6 (AU5: "C-M1 adds the pointer line in GT-48"), 12 item 2. Each reader range opened and holds its key (main.py L2406, L2695-2698, L2697-2701, L3161-3179, L3190-3211; core/config_auditor.py L192-201, L271-296, L300-313; signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149); but the A5 BLOCK's "exit 3" (`return 3`) is main.py L3465, outside the cited L3458-3464: AC-011. |
 | AU5-OP-039 | CORRECT | section 1.3 (comments and docstrings row) | FOUND | EXACT | AGREES | CONFIRMED | AU5 check D.3 (CG L71-73 -> L71-72); RESOLUTION 6 (AU5). CG L71-72, L111-112 opened. |
 | AU5-OP-040 | CORRECT | A-138 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-138 (L95) line change; RESOLUTION 6 (AU5). CG L71-73 opened. |
+| AU5-OP-041 | CORRECT | A-141 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-141 (AU5_CHECK L98); RESOLUTION 6 (AU5). Opened: PM L236, L238, L250-251; ZA L694, L718; FEE L152; core/schema.sql L1223. |
+| AU5-OP-042 | CORRECT | A-142 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-142 (L99) replacement, with the evidence lines the same row gives; C-M4; RESOLUTION 6 (AU5). Opened: PM L244-247, L252 (ValueErrors); ZA L739 (`self._rl.acquire`); broker/rate_limiter.py L191, L215 (`raise BrokerRateLimitError(`); core/exceptions.py L243 (`class BrokerRateLimitError(BrokerError)`). |
+| AU5-OP-043 | CORRECT | A-148 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-148 (L105) changes (1), (2); RESOLUTION 6 (AU5). ORC L4434-4463, L975-981 (with L864-869), TRM L313 opened (as AU5-OP-005). |
+| AU5-OP-044 | CORRECT | A-149 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-149 (L106); RESOLUTION 6 (AU5). CGM L519-533 (rungs 4 and 5), L336-357, L24-25, L435-436, L366-374, L383-391 opened. |
+| AU5-OP-045 | CORRECT | A-163 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-163 (L120); RESOLUTION 6 (AU5). main.py L3039, L3880; CG L140-141, L145-149 opened. |
+| AU5-OP-046 | CORRECT | A-167 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-167 (as A-138); RESOLUTION 6 (AU5). CG L71-72 opened. |
+| AU5-OP-047 | CORRECT | B-016 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B B-016 (L129) and E B-016 (L373, which keeps the failed-boot-hydration route and adds main.py L3039 before L3880 and CG L140-141 before L145-149); RESOLUTION 6 (AU5). Lines opened as AU5-OP-045. |
+| AU5-OP-048 | ADD | section 5 (A12 row) | FOUND | EXACT | AGREES | CONFIRMED | AU5 check F.1 row A12 (L420) additions (1), (2); RESOLUTION 6 (AU5: H-2 "no owner assigned"). Opened: ORC L4453-4463 (the `needs_tgt_retry` flag and G5b comment at L4458-4463), L975-981, L691-707, L833; TRM L313; CGM L173-177. |
+| AU5-OP-049 | CORRECT | section 5 (AU7 row) | FOUND | EXACT | NONE | CONFIRMED | AU5 check F.1 row AU7 (L428); RESOLUTION 6 (AU5). |
+| AU5-OP-050 | CORRECT | section 6 totals (records) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 13. 51 records GT-01 to GT-51 equal this checker's count (27/6/18). Names the assembler's script (section I). |
+| AU5-OP-051 | CORRECT | section 6 totals (table, ISSUE rows) | FOUND | EXACT | NONE | CONFIRMED | AU5 check F.2; RESOLUTION 4, 13. ISSUE 27 and "with MATCH parts" 16 (GT-51 added: "ISSUE, with a MATCH part") equal this checker's count. |
+| AU5-OP-052 | CORRECT | section 6 totals (KNOWN DEFECT contested) | FOUND | DIFFERS | NONE | CORRECTED | RESOLUTION 3.3 (GT-18 stays contested; the AU5 F.2 count change not upheld), 13. Content right (contested 2: GT-13, GT-18). Kind CORRECT, but "new" keeps old whole, adds a clause and says "draft wording unchanged" instead of "Draft wording: «...»": AC-007. |
+| AU5-OP-053 | CORRECT | section 6 totals (KNOWN DEFECT not considered) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 13. 6 records with GT-51 ("KNOWN DEFECT not considered: (a) fails"), as its block states. |
+| AU5-OP-054 | CORRECT | section 6 totals (severity) | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-08, GT-23, F.2; RESOLUTION 4, 6 (AU5), 13. Latent 17 (with GT-51; GT-08 exit-retry reach only; GT-23 narrowed) and "not minor" in all 27 ISSUE records equal this checker's scan. |
+| AU5-OP-055 | CORRECT | section 6 totals (OPEN FOR RAMA) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4, 8.1, 9.1, 13. 10 records (P7-S129 GT-03; P7-S130 nine with GT-51) equal RESOLUTION 9.1's AU5 list; the two kinds as 9.1 states; GT-03's kind under the POINT FOR CLAUDE (AUDIT 15.4 row 2). |
 
-STATUS: IN PROGRESS, continues at AU5-OP-041 (rows done: 358)
+STATUS: IN PROGRESS, continues at AU5-OP-056 (rows done: 373)
 
 ## Section C — carry, structure and the part sections
 

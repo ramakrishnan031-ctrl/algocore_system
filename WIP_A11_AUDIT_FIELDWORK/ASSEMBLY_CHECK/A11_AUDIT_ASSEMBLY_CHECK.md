@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU5-OP-017 (rows done: 334)
+STATUS: IN PROGRESS, continues at AU5-OP-041 (rows done: 358)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -444,8 +444,32 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU5-OP-014 | ADD | GT-18 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-18 (L41: L646 latch "itself unguarded inside the except"; "if it raises, also ends the pass (GT-25)"); ANNEX A "other precisions UPHELD"; RESOLUTION 3.3, 6 (AU5). CGM L623-650 (status L631, latch L646 inside the except) opened. |
 | AU5-OP-015 | ADD | GT-18 | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 3.3 (REV1 chain; KNOWN DEFECT stays contested; AU5C-IS-004 weighed for reading 2, not decisive), 8.4; ANNEX A "NOT UPHELD for the KNOWN DEFECT change". The text follows 3.3 point by point and keeps "Contested; none given." Opened: docs/audit/wave7_triage_21jul2026.md L1-3, L55, L60; CGM L623-650 (L631 status before the place, L646 latch), L159, L185-191; SS L2379-2382; ORC L827-833, L860-863, L864-869, L882-888, L1194. |
 | AU5-OP-016 | CORRECT | GT-22 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-22 (L45) conditions added; RESOLUTION 3.5, 6 (AU5). Draft's (b) wording kept. SS L2395-2396 (the setter docstring naming the transitions) opened. |
+| AU5-OP-017 | POINTER | GT-22 | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 4 (LC-25: "GT-22 gains a pointer to it"), 8.5 (shared facts, not a finding), 12 item 2. Names the real record LC-25 (AUDIT 11.3, adopted from AU7 check C). SS L2428-2436 (`AND status IN ('OPEN', 'PARTIAL')`) opened. |
+| AU5-OP-018 | CORRECT | GT-23 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-23 change (1) (L46); RESOLUTION 6 (AU5). CGM L214-220 (the more-than-one-candidate branch) opened. |
+| AU5-OP-019 | CORRECT | GT-23 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-23 change (2); RESOLUTION 6 (AU5). The check's text, then the draft's consequence kept for the cache-miss case. Opened: CG L140-141 (cache write) before L145-149 (`_persist_state`); main.py L3039 (`hydrate_from_store`), L3880 (`reconcile_once`); ZA L789-791 (`int(gtt_id)` in the modify). |
+| AU5-OP-020 | CORRECT | GT-23 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-23 change (3); RESOLUTION 6 (AU5). |
+| AU5-OP-021 | CORRECT | GT-23 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-23 (latent basis) verbatim; RESOLUTION 6 (AU5: "GT-23 (latent basis narrowed) UPHELD"). |
+| AU5-OP-022 | CORRECT | GT-23 | FOUND | EXACT | NONE | CONFIRMED | AU5 check A GT-23 (audit-of-facts mark), G point 2, F.6; RESOLUTION 8.1 (rule wording), 9.1. |
+| AU5-OP-023 | CORRECT | GT-25 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-25 (L48) conditions added; RESOLUTION 3.5, 6 (AU5). Draft's (b) wording kept. ORC L438-439, L688-689, L706-707 (the callers' except clauses, ERROR) opened. |
+| AU5-OP-024 | CORRECT | GT-02 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check G point 2 (L605: exit-retry half; fill-path half OP L2909-2945 stands without it), F.6; RESOLUTION 8.1, 9.1 (exit-retry part turns on P7-S130). OP L2909-2912, L2943-2945 opened. |
+| AU5-OP-025 | NOTE | GT-03 | FOUND | EXACT | AGREES | CONFIRMED | RESOLUTION 8.1, 9.1 (GT-03 under P7-S129, kind not stated); AU5 check G point 2 (L604). Field carried as the writer wrote it with the POINT FOR CLAUDE marker; AUDIT 15.4 row 2 and ledger row AU5 GT-03 (CONFLICT) exist (section E). OP L2951 and L3652 (`is_gtt` branches) opened; OP L3128-3326 holds no GTT or DELIVERY test (intent passed through only). |
+| AU5-OP-026 | CORRECT | GT-04 | FOUND | EXACT | NONE | CONFIRMED | AU5 check G point 2 (L606: insert-failure route only), F.6; RESOLUTION 8.1, 9.1 (audit of facts). |
+| AU5-OP-027 | CORRECT | GT-28 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-28 (L51) line changes; RESOLUTION 6 (AU5). scripts/t2_cnc_gtt_realtest.py L566-592 opened with line numbers: `_build_live_adapter` L568, offsets L570-571 (L567 blank). |
+| AU5-OP-028 | CORRECT | GT-28 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-28; RESOLUTION 6 (AU5). Same script: import L583, store L584, constructor L586-591. |
+| AU5-OP-029 | CORRECT | GT-32 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-32 (L55); RESOLUTION 6 (AU5). OP L649 (comment), L650 (`self._pending_exit_retry`) opened. |
+| AU5-OP-030 | CORRECT | GT-32 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-32 (the exit-retry half only), G point 2, F.6; RESOLUTION 8.1, 9.1. CG L166-187 (`hydrate_from_store`) opened. |
+| AU5-OP-031 | ADD | GT-51 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check C.1 proposed GT-51; ANNEX A ADOPTED (ISSUE with a MATCH part, latent; Y4 scope as INTERPRETATION); RESOLUTION 4, 5.2, 8.1, 9.1. Word diff: identical except "proposed" removed with "(added at check: ...)", the 5.2 scope reading added as INTERPRETATION with the other reading named, Depends on in rule 8.1 form, "BRIEF_AU5" -> "the writer's brief", Rama field qualified, each change marked "(corrected at resolution: RESOLUTION 5.2 ...)" with draft wording (abbreviated with "..." for the replaced fragments). Placed before "## 4 MATCH records" (n.3). Opened: CGM L24-26, L164-177, L436-445; ORC L335, L682-687, L691-707 (call L705, except L706-707, quote L695-696), L833, L864-870; docs/audit/integrity_audit_2026.md L1302-1303; docs/SYSTEM_MAP.md L1388. |
+| AU5-OP-032 | CORRECT | GT-33 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-33 (L56) line change; RESOLUTION 6 (AU5). CG L71-72 (comment), L73 (code) opened. |
+| AU5-OP-033 | CORRECT | GT-33 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-33 ("CG L8-12" -> L9-12); RESOLUTION 6 (AU5). CG L8 blank, L9-12 "Phase 1 scope" opened. |
+| AU5-OP-034 | CORRECT | GT-33 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-33 and G point 7; RESOLUTION 6 (AU5). Opened: config/system_config.yaml L151-154; core/config_loader.py L2031-2036; ZA L722-725 ("SLICE2.5-P2 (R2 guard split)"); PATHS.md L351 ("**P2 guard split:**"); docs/SYSTEM_MAP.md L1388 ("STEP 1.5 (R2 guard split)"); CG L2 and CGM L2 (both 25-Jun-2026). |
+| AU5-OP-035 | CORRECT | GT-35 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check A GT-35 (L58) wording verbatim with its reasons; RESOLUTION 6 (AU5). Opened: PM L236, L238, L250-251; FEE L152; ZA L694, L718; core/schema.sql L1223. |
+| AU5-OP-036 | CORRECT | GT-43 | FOUND | EXACT | AGREES | CONFIRMED | ANNEX A ACCEPTED (CONFIRMED); the field change is RESOLUTION 8.1 (rule wording) and 9.1 (GT-43 audits facts P7-S130 names), with AU5 check G point 2; marked "(corrected at resolution: ...)". CGM L339-346 ("unknown_gtt_left_alone") opened. |
+| AU5-OP-037 | CORRECT | GT-47 | FOUND | EXACT | NONE | CONFIRMED | As AU5-OP-036 for GT-47 (RESOLUTION 8.1, 9.1). |
+| AU5-OP-038 | POINTER | GT-48 | FOUND | EXACT | DIFFERS | CORRECTED | AU5 check C.2 C-M1 (L285-295) verbatim; RESOLUTION 6 (AU5: "C-M1 adds the pointer line in GT-48"), 12 item 2. Each reader range opened and holds its key (main.py L2406, L2695-2698, L2697-2701, L3161-3179, L3190-3211; core/config_auditor.py L192-201, L271-296, L300-313; signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149); but the A5 BLOCK's "exit 3" (`return 3`) is main.py L3465, outside the cited L3458-3464: AC-011. |
+| AU5-OP-039 | CORRECT | section 1.3 (comments and docstrings row) | FOUND | EXACT | AGREES | CONFIRMED | AU5 check D.3 (CG L71-73 -> L71-72); RESOLUTION 6 (AU5). CG L71-72, L111-112 opened. |
+| AU5-OP-040 | CORRECT | A-138 | FOUND | EXACT | AGREES | CONFIRMED | AU5 check B A-138 (L95) line change; RESOLUTION 6 (AU5). CG L71-73 opened. |
 
-STATUS: IN PROGRESS, continues at AU5-OP-017 (rows done: 334)
+STATUS: IN PROGRESS, continues at AU5-OP-041 (rows done: 358)
 
 ## Section C — carry, structure and the part sections
 
@@ -545,6 +569,12 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Place: ASSEMBLY_OPERATIONS.jsonl, operations listed below (AUDIT text produced by each).
 - Source: BRIEF_AUDIT_ASSEMBLY section 3 (A) and section 5 item 2 (the check's own text gives the content of a correction); BRIEF_AUDIT_ASSEMBLY_CHECK section 5 ("new" applies exactly the decided correction and changes nothing else).
 - What is wrong: the operation's corrected text departs in wording from the replacement text the check row gives, without a change of meaning (words of the draft kept inside the check's text, or the check's words re-ordered). The content is as the check states it.
-- Operations: AU4-OP-007 (XF-26: check AU4_CHECK L47 "(the intended double-close guard, MATCH part)"; operation "(the skip is the intended double-close guard, MATCH part)").
+- Operations: AU4-OP-007 (XF-26: check AU4_CHECK L47 "(the intended double-close guard, MATCH part)"; operation "(the skip is the intended double-close guard, MATCH part)"); AU5-OP-008 (GT-09: check AU5_CHECK L32 "book a P&L, release capital and mark the row CLEANED"; operation "release the reservation", which is closer to the source, CGM L373 "releases the delivery reservation": either text for Claude).
 - Right text: the check's replacement words as written (listed per operation above).
+
+### AC-011
+- Place: AUDIT section 9.4, MATCH row GT-48, the pointer line (AUDIT L9244; operation AU5-OP-038): "`delivery_enabled` at main.py ... L3458-3464 (the config auditor's A5 BLOCK, exit 3; ...)".
+- Source: AU5 check C.2 item C-M1 (AU5_CHECK L285-295), which the operation copies; RESOLUTION 6 (AU5) and 12 item 2; code at 970aabf: main.py L3458-3464 hold the `delivery_enabled` test, the A5 audit call and the CRITICAL log line with `store.close()`; the `return 3` is at main.py L3465.
+- What is wrong (code fact; the assembly applied the check as written): the cited range ends one line before the "exit 3" it names.
+- Right text (for Claude to decide): "L3458-3465 (the config auditor's A5 BLOCK, exit 3 at L3465; ...)".
 

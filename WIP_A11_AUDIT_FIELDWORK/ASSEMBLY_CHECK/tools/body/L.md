@@ -58,5 +58,11 @@ STATUS: IN PROGRESS (findings are added as the sections are checked)
 - Place: ASSEMBLY_OPERATIONS.jsonl, operations listed below (AUDIT text produced by each).
 - Source: BRIEF_AUDIT_ASSEMBLY section 3 (A) and section 5 item 2 (the check's own text gives the content of a correction); BRIEF_AUDIT_ASSEMBLY_CHECK section 5 ("new" applies exactly the decided correction and changes nothing else).
 - What is wrong: the operation's corrected text departs in wording from the replacement text the check row gives, without a change of meaning (words of the draft kept inside the check's text, or the check's words re-ordered). The content is as the check states it.
-- Operations: AU4-OP-007 (XF-26: check AU4_CHECK L47 "(the intended double-close guard, MATCH part)"; operation "(the skip is the intended double-close guard, MATCH part)").
+- Operations: AU4-OP-007 (XF-26: check AU4_CHECK L47 "(the intended double-close guard, MATCH part)"; operation "(the skip is the intended double-close guard, MATCH part)"); AU5-OP-008 (GT-09: check AU5_CHECK L32 "book a P&L, release capital and mark the row CLEANED"; operation "release the reservation", which is closer to the source, CGM L373 "releases the delivery reservation": either text for Claude).
 - Right text: the check's replacement words as written (listed per operation above).
+
+### AC-011
+- Place: AUDIT section 9.4, MATCH row GT-48, the pointer line (AUDIT L9244; operation AU5-OP-038): "`delivery_enabled` at main.py ... L3458-3464 (the config auditor's A5 BLOCK, exit 3; ...)".
+- Source: AU5 check C.2 item C-M1 (AU5_CHECK L285-295), which the operation copies; RESOLUTION 6 (AU5) and 12 item 2; code at 970aabf: main.py L3458-3464 hold the `delivery_enabled` test, the A5 audit call and the CRITICAL log line with `store.close()`; the `return 3` is at main.py L3465.
+- What is wrong (code fact; the assembly applied the check as written): the cited range ends one line before the "exit 3" it names.
+- Right text (for Claude to decide): "L3458-3465 (the config auditor's A5 BLOCK, exit 3 at L3465; ...)".

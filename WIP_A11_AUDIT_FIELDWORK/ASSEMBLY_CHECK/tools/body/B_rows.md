@@ -185,3 +185,19 @@
 | AU3-OP-010 | CORRECT | SB-04 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-04 (Result "ISSUE"); RESOLUTION 6 (AU3). |
 | AU3-OP-011 | CORRECT | SB-04 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-04 (KNOWN DEFECT for the token map: (d) holds; not given); RESOLUTION 6 (AU3). |
 | AU3-OP-012 | CORRECT | SB-04 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-04 (Rama field) and H.4-3 (Q3 split); RESOLUTION 6 (AU3) ("Draft question Q3 split as AU3 H.4-3"). Not asked. |
+| AU3-OP-013 | CORRECT | SB-06 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-06; RESOLUTION 6 (AU3) ("SB-06 gains an ISSUE part, P3-M02"). STM L518 (`int(...)` truncation) opened. |
+| AU3-OP-014 | ADD | SB-06 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-06 (P3-M02 added); RESOLUTION 6 (AU3). STM L518 opened; the arithmetic example is the check's. |
+| AU3-OP-015 | ADD | SB-07 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-07 (AU3C-IS-004); RESOLUTION 3.5, 6 (AU3). module_32_smart_tgt_manager.txt L81-82, L143 quotes verified; STM L25-26 (ST7 docstring), L65; docs/locked_decisions.yaml L2551-2552 (LF14 "In-memory candle history (deque, max 390)") opened. |
+| AU3-OP-016 | ADD | SB-07 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-07 (failure part); RESOLUTION 6 (AU3). data/live_feed.py L416-424 (G6/LF7 "gap > 10 min" CRITICAL) opened. |
+| AU3-OP-017 | CORRECT | SB-07 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-07 ((d) holds; (c) fails; not given); ANNEX A UPHELD; RESOLUTION 3.5, 6 (AU3) ("SB-07 ((d) contested -> holds; (c) fails, not given)"). module_32 L81-82, L143 opened. |
+| AU3-OP-018 | ADD | SB-08 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-08 (2); RESOLUTION 6 (AU3). module_32 L171-174 (ST9 locks) and L317-318 (test list) quotes verified. |
+| AU3-OP-019 | ADD | SB-08 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-08 (1) (AU3C-IS-015); RESOLUTION 6 (AU3). STM L210-213 docstring and L219 `shutdown(wait=False, cancel_futures=True)` opened. |
+| AU3-OP-020 | CORRECT | SB-12 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-12 (1); RESOLUTION 6 (AU3). STM L870-873 (L872 `direction == "SHORT"`), L892-896 (INFO "startup check OK") opened. |
+| AU3-OP-021 | ADD | SB-12 | FOUND | EXACT | DIFFERS | CORRECTED | AU3 check A SB-12 (2) (AU3C-IS-004); RESOLUTION 6 (AU3). module_32 L160-162 and L304-305 quotes verified; but the CRITICAL words "flagging for reconciler review" are at STM L879 (the call L876-880; the writer's draft has L877-L879), not "L878" as the check and the operation state: AC-008. |
+| AU3-OP-022 | CORRECT | SB-12 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-12 ((c) split); RESOLUTION 3.5, 6 (AU3) ("SB-12 ((c) split)"). |
+| AU3-OP-023 | CORRECT | SB-15 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-15 and G point 9; RESOLUTION 6 (AU3) ("SB-15 (owner: scripts/eod_cleanup.py is A12's, index L311)"). Master System Investigation Index (algocore_system) L311 (A12 `eod_cleanup.py`) and L224-228 (A19 testing) opened. |
+| AU3-OP-024 | ADD | SB-16 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-16 (AU3C-IS-004); RESOLUTION 6 (AU3). module_32 L326-327 quote verified. |
+| AU3-OP-025 | ADD | SB-16 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-16 (intended-against-actual part); RESOLUTION 6 (AU3). |
+| AU3-OP-026 | ADD | SB-18 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check A SB-18 (consequences); RESOLUTION 6 (AU3). broker/slippage_engine.py L154-158, L168-172 (Decimal divide and quantize); STM L571-574, L470-478, L756-757, L827-828; ZA L1113 (`trigger_price > 0`) opened. |
+| AU3-OP-027 | CORRECT | SB-18 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-18 (KNOWN DEFECT for the NaN tick: (a) fails, not given); RESOLUTION 6 (AU3). |
+| AU3-OP-028 | CORRECT | SB-19 | FOUND | EXACT | NONE | CONFIRMED | AU3 check A SB-19 (Result "ISSUE with a MATCH part"); RESOLUTION 6 (AU3) ("SB-19 (gains a MATCH part)"). |

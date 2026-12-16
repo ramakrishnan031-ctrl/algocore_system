@@ -39,3 +39,9 @@
 - Source: BRIEF_AUDIT_ASSEMBLY section 3, Marking: a CORRECT operation's "new" carries "(corrected at check: <check reference>)" (or "(corrected at resolution: ...)") with the draft wording kept directly after it as "Draft wording: «...»".
 - What is wrong: these three operations are of kind CORRECT but their "new" carries no "Draft wording: «...»"; AU2-OP-069 is marked "(added at check: ...)" twice. In each case "old" survives whole inside "new" (the change is an insertion), so the product carries every draft word and the content is as the check states it; the defect is the kind and marking, not the text.
 - Right text: either kind ADD with "(added at check: <reference>)" (the anchor kept), or kind CORRECT with "(corrected at check: <reference>) Draft wording: «<old>»".
+
+### AC-008
+- Place: AUDIT section 7.3, record SB-12, field "Intended behaviour and source" (operation AU3-OP-021): "the CRITICAL text "flagging for reconciler review" (L878)".
+- Source: AU3 check, Section A row SB-12 (AU3_CHECK file L31), which the operation copies; the writer's draft (AU3 draft L707: "CRITICAL text L877-L879"); code at 970aabf: orders/smart_tgt_manager.py L876-880 (the `self._log.critical(` call), L878 "past current_sl=... on wrong side; ", L879 "flagging for reconciler review -- NOT modifying CO".
+- What is wrong (code fact; the assembly applied the check as written): the quoted words are at STM L879, not L878.
+- Right text (for Claude to decide): "(L879)" or "(L877-L879)".

@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU3-OP-046 (rows done: 220)
+STATUS: IN PROGRESS, continues at AU3-OP-067 (rows done: 241)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -330,8 +330,29 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU3-OP-043 | ADD | E-012 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-012; RESOLUTION 4, 6 (AU3). STM L404-413 opened. |
 | AU3-OP-044 | ADD | E-016 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-016; RESOLUTION 4. STM L500-518 (no NaN or infinity test; `int(...)` at L518) opened. |
 | AU3-OP-045 | ADD | E-037 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B E-037; RESOLUTION 4 (SB-45). SBM L96-100 (`with self._lock:` ... `_check_breaches()`) opened. |
+| AU3-OP-046 | ADD | E-038 | FOUND | EXACT | NONE | CONFIRMED | AU3 check B E-038; RESOLUTION 4 (SB-45). |
+| AU3-OP-047 | ADD | STUDY 5.1 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check B (G) STUDY 5.1; RESOLUTION 4 (SB-46). OP L3404 opened. |
+| AU3-OP-048 | ADD | STUDY 5.2 | FOUND | EXACT | NONE | CONFIRMED | AU3 check B (G) STUDY 5.2; RESOLUTION 4 (SB-44). |
+| AU3-OP-049 | ADD | STUDY 5.4 | FOUND | EXACT | NONE | CONFIRMED | AU3 check B (G) STUDY 5.4; RESOLUTION 4 (SB-45). |
+| AU3-OP-050 | ADD | STUDY 5.8 | FOUND | EXACT | NONE | CONFIRMED | AU3 check B (G) STUDY 5.8; RESOLUTION 4 (SB-44, SB-45). |
+| AU3-OP-051 | ADD | statements line | FOUND | EXACT | NONE | CONFIRMED | AU3 check B (G) statements row (123), check L241; RESOLUTION 4, 6 (AU3). The 16 statements and their coverage as the check gives them, "proposed" replaced by the adopted IDs. |
+| AU3-OP-052 | ADD | section 1.3 (configuration by key) | FOUND | EXACT | AGREES | CONFIRMED | AU3 check D.1 row "Configuration by key" (AU3C-IS-013, -014, -018); RESOLUTION 6 (AU3). STM L58 (import of core.effect_telemetry), L596 (`modify_order`); EM L188, L190, L22-23; OP L961; SYS L206; CL L351, L374-379; SBM L51 opened. |
+| AU3-OP-053 | ADD | section 1.3 (documents) | FOUND | EXACT | NONE | CONFIRMED | AU3 check D.1 row "Documents and legacy technical records" and D.3; RESOLUTION 2.2, 6 (AU3). The source list equals the check's (AU3C-IS-001 to -011, -016, -017). |
+| AU3-OP-054 | ADD | section 1.3 (comments and docstrings) | FOUND | EXACT | AGREES | CONFIRMED | AU3 check D.1 row "Comments and docstrings" (AU3C-IS-012, -015); RESOLUTION 6 (AU3). STM L118-120, L593-595, L210-213, L219 opened. |
+| AU3-OP-055 | ADD | section 1.3 (tests) | FOUND | EXACT | AGREES | CONFIRMED | AU3 check D.1 row "Tests" (AU3C-IS-004 part); RESOLUTION 6 (AU3). module_32 L304-305, L317-318, L326-327 opened. |
+| AU3-OP-056 | CORRECT | section 1.3 (Rama's recorded intent) | FOUND | EXACT | NONE | CONFIRMED | AU3 check D.1 row "Rama's recorded intent" and D.3; RESOLUTION 2.2, 6 (AU3). Legacy decisions labelled HISTORICAL accounts; nothing answered. |
+| AU3-OP-057 | ADD | section 5, A01 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A01 ("If accepted: SB-45 ..., SB-46"), check L576; RESOLUTION 4 (adopted). main.py L2964-2969 opened. |
+| AU3-OP-058 | ADD | section 5, A02 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A02 (L577) and G point 9; RESOLUTION 6 (AU3). SYS L206; CL L351, L374-379 opened; "index L66" is the Master System Investigation Index's A02 "Paths" line (opened; quote matches). |
+| AU3-OP-059 | ADD | section 5, A05 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A05 (L580); RESOLUTION 4. data/live_feed.py L580 opened. |
+| AU3-OP-060 | ADD | section 5, A10 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.1 row A10 (L583); RESOLUTION 4. |
+| AU3-OP-061 | ADD | section 5, A12 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A12 (L584); RESOLUTION 6 (AU3). Index L311 opened (A12 `eod_cleanup.py`). |
+| AU3-OP-062 | ADD | section 5, A13 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.1 row A13 (L585); RESOLUTION 4. |
+| AU3-OP-063 | ADD | section 5, A14 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.1 row A14 (L586); RESOLUTION 4. |
+| AU3-OP-064 | CORRECT | section 5, A15 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A15 (L587) and G point 9; RESOLUTION 6 (AU3). Index L183 (A15 paths include `core/effect_telemetry.py`) and L66 (A02 `config/`) opened. |
+| AU3-OP-065 | CORRECT | section 5, A19 | FOUND | EXACT | AGREES | CONFIRMED | AU3 check F.1 row A19 (L588: remove; "delete it or keep it"); RESOLUTION 6 (AU3). Index L311, L224-228 opened. The row kept with "none (...)" is within the check's option. |
+| AU3-OP-066 | ADD | section 5, AU7 | FOUND | EXACT | NONE | CONFIRMED | AU3 check F.1 row AU7 (L589); RESOLUTION 4. |
 
-STATUS: IN PROGRESS, continues at AU3-OP-046 (rows done: 220)
+STATUS: IN PROGRESS, continues at AU3-OP-067 (rows done: 241)
 
 ## Section C — carry, structure and the part sections
 

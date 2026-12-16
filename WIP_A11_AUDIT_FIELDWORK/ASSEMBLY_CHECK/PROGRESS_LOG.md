@@ -78,3 +78,6 @@
 16-Dec-2026 18:14 IST assembly checker section B done (515 rows; AU7-OP-067 to AU7-OP-083 added after the resume) done
 16-Dec-2026 18:14 IST assembly checker backup (section B done (515 rows; AU7-OP-067 to AU7-OP-083 added after the resume)): FAIL: identifier scan; nothing pushed
 16-Dec-2026 18:14 IST assembly checker section B done (515 rows; rerun after removing a four-part number from my own row AU7-OP-068) done
+16-Dec-2026 18:14 IST assembly checker backup (section B done (515 rows; rerun after removing a four-part number from my own row AU7-OP-068)): SAVED AND VERIFIED: wip/a11-fieldwork @ d54a83cbdcf2ffffd278533ed04c72763fc95558 (16-Dec-2026 18:14 IST)
+16-Dec-2026 18:14 IST assembly checker note: the first section B backup FAIL (identifier scan) was my own row AU7-OP-068 quoting the four-part heading number; reworded; rerun SAVED AND VERIFIED
+16-Dec-2026 18:17 IST assembly checker section C done done

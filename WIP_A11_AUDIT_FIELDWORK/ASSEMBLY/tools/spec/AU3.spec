@@ -165,3 +165,255 @@ The formula itself is ST4's (MATCH part, SB-36).
 @@ NEW
  Added at check (P3-M02, not cited in the draft): STM L518 truncates a binary floating-point quotient, so when (distance − trigger)/step is a whole number the step count can come out one short (entry 100.0, best 100.8 → (0.0079999…−0.005)/0.003 = 0.999… → steps 0 → stop 100.5, a full step below the best). This is a further ISSUE part of this record (logic and calculation: at an exact step multiple the stop is one step less advanced than ST4's formula gives in exact arithmetic; the error is on the side of a less advanced stop; latent); SB-36 excludes it. (added at check: AU3 check A, SB-06; RESOLUTION 6 (AU3))
 @@ END
+
+@@ OP
+target: SB-07
+ref: AU3 check A, SB-07; RESOLUTION 3.5, 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check (missed intent sources): AU3C-IS-004 (module_32 ST4 L81-L82 "highest_favorable = max across all candles since registration"; ST7 L143 "Fetch candles since registration from candle_store") states the window that the code departs from, and STM's own ST7 docstring (L25-L26) abbreviates the same specification without stating a different window; `_MAX_HISTORY_CANDLES`'s "LF14" (STM L65; locked LF14, docs/locked_decisions.yaml L2551-L2552 "In-memory candle history (deque, max 390)") sizes the store and does not state a recompute window; AU3C-IS-002 (G6: "Backfill the cache via REST historical API for missed minutes ... Recompute trail SL once on reconnect from current candle history. Alert if gap > 10 minutes"). (added at check: AU3 check A, SB-07; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-07
+ref: AU3 check A, SB-07; RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Evidence and reasoning:
+@@ NEW
+  Added at check (failure part): an exception from the chain also skips the feed's own G6 "gap > 10 minutes" CRITICAL (data/live_feed.py L416-L424) for that reconnect, which G6 requires. (added at check: AU3 check A, SB-07; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-07
+ref: AU3 check A, SB-07; RESOLUTION 3.5
+kind: CORRECT
+@@ FIND
+(d) contested (ST7 says "from candle history" without a window; ST4 says "per trade"). Not given.
+@@ NEW
+(d) holds (no intent source found supports a window wider than the trade's life: AU3C-IS-004, ST4 L81-L82 and ST7 L143, "since registration"). Not given ((c) fails).
+@@ END
+
+@@ OP
+target: SB-08
+ref: AU3 check A, SB-08 (2); RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check: the build specification states the intent the interleavings break: AU3C-IS-004, test list L317-L318 "Concurrent modify attempts for same trade from candle + reconnect: serialized correctly (RLock)", and ST9 L171-L174 ("_on_candle_close acquires lock", "on_reconnect acquires lock"). (added at check: AU3 check A, SB-08 (2); RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-08
+ref: AU3 check A, SB-08 (1); RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
+leaving the broker changed while memory is empty and the row holds the older stop.
+@@ NEW
+ The `stop` docstring (STM L210-L213: "wait=True with a short timeout so any in-flight broker modify completes and the broker / DB stay consistent") contradicts L219 `wait=False, cancel_futures=True` (AU3C-IS-015): a stale, contradicting intent text. (added at check: AU3 check A, SB-08 (1); RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-12
+ref: AU3 check A, SB-12 (1); RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+`ltp <= current_sl` (LONG) or `ltp >= current_sl` (other);
+@@ NEW
+`ltp <= current_sl` (LONG) or `ltp >= current_sl` (SHORT: L872 tests `direction == "SHORT"` explicitly; a direction other than "LONG" or "SHORT" is never "wrong side" and logs "OK", L892-L896);
+@@ END
+
+@@ OP
+target: SB-12
+ref: AU3 check A, SB-12 (2); RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check: AU3C-IS-004, module_32 ST8 L160-L162 "Log CRITICAL, mark trade for reconciler review. Do NOT modify CO." and its test L304-L305 "CRITICAL logged, trade flagged for reconciler, no CO modify": the code marks nothing, so the CRITICAL text "flagging for reconciler review" (L878) claims a flag the specification required and the code does not write; this supports (d) holds. AU3C-IS-003 (G5b) is context only (the reconciler's decision). (added at check: AU3 check A, SB-12 (2); RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-12
+ref: AU3 check A, SB-12; RESOLUTION 3.5
+kind: CORRECT
+@@ FIND
+(c) fails (it needs recovered rows, which the committed wiring never writes, SB-02, and a 0.0 quote for a held symbol, not established, SB-33);
+@@ NEW
+(c) fails for the rows (a wiring the documented set-up does not produce: recovered rows, which the committed wiring never writes, SB-02) and is "not established" for the 0.0 quote (a server answer whose form is not established, SB-33); the same outcome;
+@@ END
+
+@@ OP
+target: SB-15
+ref: AU3 check A, SB-15; AU3 check G point 9; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+A12 (the EOD rule, U-06); A03 (the statements); A19 (the script, cross- reference only)
+@@ NEW
+A12 (the EOD rule, U-06, and the script scripts/eod_cleanup.py, cross-reference only: the Master System Investigation Index lists `eod_cleanup.py` under A12, index L311; A19 is testing, index L224-L228); A03 (the statements)
+@@ END
+
+@@ OP
+target: SB-16
+ref: AU3 check A, SB-16; RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check: AU3C-IS-004, module_32 test list L326-L327 "Trade with no matching CO broker_order_id -> log ERROR, flag trade, do not retry indefinitely" (the no-CO-row case). (added at check: AU3 check A, SB-16; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-16
+ref: AU3 check A, SB-16; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
+A trade whose CO row is missing fails on every candle with ERROR lines only.
+@@ NEW
+ Against AU3C-IS-004 the code flags nothing and retries on every later candle whose target beats `current_sl` (which never advances): an intended-against-actual part, not only "never reaches the threshold test". (added at check: AU3 check A, SB-16; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-18
+ref: AU3 check A, SB-18; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
++inf passes too.
+@@ NEW
+ Added at check (consequences): by Decimal semantics (broker/slippage_engine.py L154-L158, L168-L172) a quiet-NaN tick yields a NaN stop, which passes both comparisons at STM L571-L574 (comparisons with NaN are false) and is sent to the adapter, whose snap skips it (`trigger_price > 0` is false for NaN, ZA L1113); a +inf tick gives `Decimal(x)/Infinity = 0` and then `0 * Infinity`, which raises `decimal.InvalidOperation` out of `_round_sl_to_tick` (no `try`), caught only by `_drain_modify`'s catch-all (STM L470-L478) on the asynchronous path and uncaught on the reconnect path (STM L827-L828; SB-07). A direction other than "LONG"/"SHORT" is rounded up (L756-L757) and passes neither comparison at L571-L574. The data shape stays UNKNOWN (SB-33). (added at check: AU3 check A, SB-18; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-18
+ref: AU3 check A, SB-18; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+For a NaN tick the data shape is not established (SB-33).
+@@ NEW
+For the NaN tick: (a) fails (no mechanism handles a NaN tick: the `<= 0` guard does not reject it), not given; the data shape is not established (SB-33).
+@@ END
+
+@@ OP
+target: SB-19
+ref: AU3 check A, SB-19; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+the loader's docstring says per-strategy values are not supported (ISSUE)
+@@ NEW
+the loader's docstring says per-strategy values are not supported (ISSUE with a MATCH part)
+@@ END
+
+@@ OP
+target: SB-19
+ref: AU3 check A, SB-19; RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check: module_32 ST3 L65-L66 ("# from strategy.smart_tgt_trail_trigger_pct", the origin of SCH L722-L723) and locked S3 (docs/locked_decisions.yaml L2624-L2637, the field list), the earlier per-strategy design; orders/cnc_gtt.py L10-L11 ("the delivery strategies have smart_tgt_enabled=false, so no trailing"), a stale comment that treats the per-strategy switch as effective. (added at check: AU3 check A, SB-19; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-19
+ref: AU3 check A, SB-19; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+neither text names or dates the other. - Result and classification: ISSUE. FACT (no reader;
+@@ NEW
+CL L1675-L1679 (BL-7b) names the per-strategy values ("today all intraday strategy YAMLs use identical values (trigger_pct=0.005, step_pct=0.003)") and states that per-strategy overrides are "intentionally NOT supported": a source that names the earlier per-strategy design (module_32 ST3; S3) and replaces it, so for the two values the result is MATCH with a recorded conflict (MATCH part; SCH L722-L723 stale). The per-strategy `smart_tgt_enabled` switch is not covered by the loader text; S3 lists it and orders/cnc_gtt.py L10-L11 treats it as effective, while no code reads it: ISSUE part.
+- Result and classification: ISSUE with a MATCH part. FACT (no reader;
+@@ END
+
+@@ OP
+target: SB-20
+ref: AU3 check A, SB-20; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+the comments' statement that volume is always 0 does not describe the store at the baseline (ISSUE part).
+@@ NEW
+the comments give a stale reason ("(LF11)", candles from LTP only) for volume being 0, since the store now sums tick volume (CS L48, L63; main.py L2966-L2967) (ISSUE part); whether candle volume is in effect 0 depends on the tick mode: the feed sets `KiteTicker.MODE_LTP` at both subscription sites (data/live_feed.py L191, L353; the tick's volume is `raw.get("volume_traded")`, L299), and whether an LTP-mode tick carries `volume_traded` is a broker or library answer not established here (the 25-Jul legacy record, SYSTEM_MAP L83, says it does not: HISTORICAL), so the effective candle volume at the committed MODE_LTP is UNKNOWN / NOT ESTABLISHED.
+@@ END
+
+@@ OP
+target: SB-24
+ref: AU3 check A, SB-24 (1); RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+puts the stop at or beyond the best price
+@@ NEW
+can put the stop at or beyond the best price (the stop, entry + sl_pct/100 × distance, L248-L252, is at or beyond the best price only when the progress at firing is at or below `partial_lock_sl_pct`; a candle that carries the progress past it leaves the stop below the best price)
+@@ END
+
+@@ OP
+target: SB-24
+ref: AU3 check A, SB-24 (2); RESOLUTION 6 (AU3)
+kind: ADD
+pos: before
+@@ FIND
+- Evidence and reasoning:
+@@ NEW
+  Added at check (P3-S056, the same subject of unvalidated inputs; added to the evidence): OP L2189 passes `float(trade_row.get("tgt_initial", 0) or 0)`, so a 0 target (the only schema-valid case: `tgt_initial` NOT NULL, SCH L133) is not caught by the 0.001 skip (BEM L128, which compares with entry) and makes `target_distance` the entry price (L209 `abs(...)`), so the milestones need moves of 60 and 80 percent of entry and the partial-lock stop would sit 40 percent of entry away; and a target on the wrong side of entry still gives a positive distance and milestones in the favourable direction (L209, L214-L217). Latent: it needs a constructed BEM and such a target. (added at check: AU3 check A, SB-24 (2); RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: SB-33
+ref: AU3 check A, SB-33; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+If production holds `smart_tgt_state` rows, SB-05 to SB-17 would be reachable for those trades; that is a conditional statement only.
+@@ NEW
+If production holds `smart_tgt_state` rows, SB-12 and SB-13 would be reachable; the candle-driven paths (SB-05 to SB-11, SB-16, SB-17 and the trail-persist part of SB-14) would also need candles for the token, which no committed path supplies except a token the exit-retry path has subscribed (the only non-test `subscribe()` caller, OP L3404 in `_add_to_exit_retry`; data/live_feed.py L173-L192; P3-S013; SB-46); that is a conditional statement only. The legacy records' "smart_tgt_state = 0 rows" (AU3C-IS-006 L11; integrity_audit L1268) are HISTORICAL accounts only.
+@@ END
+
+@@ OP
+target: SB-33
+ref: AU3 check A, SB-33; RESOLUTION 4, 6 (AU3)
+kind: ADD
+pos: after
+@@ FIND
+whether the instrument cache can hold a NaN or infinite tick (A05 IN-03);
+@@ NEW
+ whether an entry or candle price can be NaN or infinite (SB-44) (added at check: AU3 check A, SB-33; RESOLUTION 4);
+@@ END
+
+@@ OP
+target: SB-36
+ref: AU3 check A, SB-36; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+P3-S030 to P3-S032; P3-S033, P3-AP03 and P3-AP04 for the ISSUE parts
+@@ NEW
+P3-S030 to P3-S032; P3-S033, P3-AP03 and P3-AP04 for the ISSUE parts; P3-M02 (the binary floating-point truncation at L518, one step short at an exact step multiple)
+@@ END
+
+@@ OP
+target: SB-36
+ref: AU3 check A, SB-36; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+the stop beyond the close SB-06, the rounding SB-18.
+@@ NEW
+the stop beyond the close SB-06, the rounding SB-18; the exact-multiple precision case (P3-M02) is an ISSUE part of SB-06.
+@@ END
+
+@@ OP
+target: SB-40
+ref: AU3 check A, SB-40; RESOLUTION 6 (AU3)
+kind: CORRECT
+@@ FIND
+and the buffer `EMERGENCY_EXIT_BUFFER_PCT` (L51; orders/price_math.py L124, 0.01).
+@@ NEW
+(a constructor parameter with no key). SBM's buffer is not a literal with no key: SBM takes `emergency_exit_buffer_pct` as a constructor parameter (SBM L51, default `EMERGENCY_EXIT_BUFFER_PCT`, orders/price_math.py L124), and a key exists, `capital.emergency_exit_buffer_pct` (SYS L206, committed 0.01, "FIX-181: emergency/kill exits use marketable LIMIT (LTP ± 1%)"; CL L351 with validator L374-L379), passed to the kill switch (main.py L2250) and OP (main.py L3084); price_math L123 says the constant is "Overridable via capital.emergency_exit_buffer_pct" (AU3C-IS-018): keyed, not wired to SBM (never constructed); committed value equal to the default (FACT about the file).
+@@ END

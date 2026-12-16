@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS, continues at AU7-OP-053 (rows done: 484)
+STATUS: IN PROGRESS, continues at AU7-OP-067 (rows done: 498)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -488,5 +488,19 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU7-OP-050 | CORRECT | 2.6.5 A12 row | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (GT-51 ADOPTED), 5.2; marked "(corrected at resolution: ...)"; trailing cell border kept as context. |
 | AU7-OP-051 | ADD | section 5 (A03 row) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check F.5 A03 (L355: "Proposed LC-25 adds A03's predicate as consumed (SS L2433)"); RESOLUTION 4 (LC-25 adopted). core/state_store.py L2433 (`AND status IN ('OPEN', 'PARTIAL')`) opened. |
 | AU7-OP-052 | ADD | section 5 (A12 row) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.5 A12 (L364: LC-11's restart limit and, if adopted, LC-25); RESOLUTION 4 (LC-25 adopted), 5.7. Code facts as opened for AU7-OP-020 and AU7-OP-030. |
+| AU7-OP-053 | ADD | section 5 (A13 row) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check F.5 A13 (note: A13's flatten excludes CNC trades, KS L1748-1760), F.12 item 3, D AU7C-IS-007; RESOLUTION 4 (LC-25 adopted). capital/kill_switch.py L1748-1760 opened. |
+| AU7-OP-054 | ADD | section 5 (A14 row) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check F.5 A14 (note: e-mail, not Telegram), I-02, D AU7C-IS-011; RESOLUTION 6 (AU7). scripts/alert_watcher.py L5-8 opened. |
+| AU7-OP-055 | CORRECT | section 6 totals (records to severity) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.6 (L376-391), H.1; RESOLUTION 4 (LC-25 adopted), 5.6, 6 (AU7), 13. Records 25 and ISSUE 17 (LC-01 to LC-16, LC-25) equal this checker's count (section C: AU7 17/0/8); each cell marked with its draft wording. Names the assembler's script (section I). |
+| AU7-OP-056 | CORRECT | section 6 totals (KNOWN DEFECT considered) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.6 (15, "proposed LC-25 would add 1"), G point 6; RESOLUTION 3.5, 4, 13. 16 with LC-25 ("KNOWN DEFECT considered, not given" in its block). |
+| AU7-OP-057 | CORRECT | section 6 totals (severity) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.6 severity row (CORRECTED: LC-05 basis), G point 7; RESOLUTION 5.6, 13. |
+| AU7-OP-058 | ADD | section 6 totals (severity: LC-25) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (LC-25: no severity word), 13. Agrees with LC-25's own Severity field (AU7-OP-030: "no severity word ... (not minor)"). Anchor kept; marker present. |
+| AU7-OP-059 | CORRECT | section 6 totals (OPEN FOR RAMA) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.6 (4 with LC-06), F.10, A.2 LC-06; RESOLUTION 5.8, 9.1 (AU7: LC-03, LC-06, LC-07, LC-11), 13. |
+| AU7-OP-060 | CORRECT | section 6 totals (intent sources) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.6 (54 cited; 13 added, AU7C-IS-001 to -013), D; RESOLUTION 6 (AU7), 13. |
+| AU7-OP-061 | ADD | section 7 (item 14, LC-25) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check F.7 (L395-399, addition for LC-25); RESOLUTION 4 (LC-25). KS L1748-1760; SYS L634 opened. New row placed after item 13 (anchor kept). |
+| AU7-OP-062 | CORRECT | section 9, AU7-IS-001 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 2 (L292), F.9; RESOLUTION 6 (AU7). KS L1526-1532 opened (as AU7-OP-004). |
+| AU7-OP-063 | ADD | section 9, AU7-IS-003 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 1 (L290-291), I-01; RESOLUTION 6 (AU7). KS L954-964, L1521-1557, L1540 (`AND status IN ({placeholders})`) opened. |
+| AU7-OP-064 | ADD | section 9, AU7-IS-019 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 3 (L293-294), I-02; RESOLUTION 6 (AU7). scripts/alert_watcher.py L5-8 opened. |
+| AU7-OP-065 | ADD | section 9, AU7-IS-027 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 5 (L299-301); RESOLUTION 5.7, 6 (AU7). OP L403-404, L818-832 opened (as AU7-OP-020). |
+| AU7-OP-066 | ADD | section 9, AU7-IS-032 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check D correction 4 (L295-296), I-03; RESOLUTION 6 (AU7). OP L432-437 (five values with REJECTED); ORC L108-110 (four) opened. |
 
-STATUS: IN PROGRESS, continues at AU7-OP-053 (rows done: 484)
+STATUS: IN PROGRESS, continues at AU7-OP-067 (rows done: 498)

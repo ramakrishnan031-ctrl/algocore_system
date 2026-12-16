@@ -106,3 +106,6 @@
 16-Dec-2026 19:04 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ cc16b4324a1a65b0d498a36e4a6f4df76ea22d53 (16-Dec-2026 19:04 IST)
 16-Dec-2026 19:06 IST assembly checker DEVIATION D-5: a shell command meant to compare my check file's sections with my body files would have written a temporary file outside ASSEMBLY_CHECK/ (under /dev/shm), contrary to the write rule; the permission system refused it before it ran, so nothing was written anywhere; the comparison is made instead by my own script in tools/; recorded for the hand-back
 16-Dec-2026 19:08 IST assembly checker section H in progress (H.1 to H.4; AC-027) done
+16-Dec-2026 19:08 IST assembly checker backup (section H in progress (H.1 to H.4; AC-027)): SAVED AND VERIFIED: wip/a11-fieldwork @ e6ecec6ce53f3ecb9f7ead008aa17d783c7d0d5a (16-Dec-2026 19:08 IST)
+16-Dec-2026 19:10 IST assembly checker DEVIATION D-6: a shell command meant to inspect my own script tools/h_sec12b.py carried, typed by mistake at its head, a forbidden python invocation from standard input (a heredoc); the permission system refused the whole command before anything ran, so no python ran and nothing was written; recorded for the hand-back
+16-Dec-2026 19:12 IST assembly checker section H in progress (H.1 to H.7 to 13.2; AC-027, AC-028) done

@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (continues at AUDIT section 4)
+STATUS: IN PROGRESS (continues at AUDIT section 13.2 end, then 14)
 
 Method. Every sentence and table row of the AUDIT's header, sections 1 to 4 and 12 to 16 read against the sources it cites (RESOLUTION REV1, ANNEX A, the checks, the drafts, the STUDY, the briefs as the facts they give); where a text is long and copied, by this checker's own scripts (tools/h_111.py, h_sec3.py, h_sec4.py, h_sec12.py, h_dep.py, h_short.py and the scripts named below), then the differences read. Sections 2.2 to 2.10 (the 694 key rows, tables 2.1 and 2.10) are section F; section 15.4 is section E; this section reads section 2's own text and lead-ins. Verdict per item: CONFIRMED, or the AC number of the finding.
 
@@ -70,3 +70,39 @@ H.4 Section 3 (L932-L1006).
 | Family coverage: lead-in | L992 | CONFIRMED | Each part's n.1.3 and each check's section D; the AU4 check's family table has no "Sources added" column (section G.5). |
 | Family coverage: column "Parts with a search entry" | L996-L1005 | CONFIRMED | 7 parts for each of the ten families, as the intent-sources file's section 5 rows. |
 | Family coverage: column "IS numbers named in the checks' additions" | L996-L1005 | CORRECTED (AC-027) | The column gives 7, 0, 0, 13, 11, 0, 1, 9, 3, 4. The "Added at the checks" cells of the intent-sources file's section 5 (L678-L687) name 8, 0, 0, 41, 32, 0, 1, 9, 3, 4 local IDs (ranges such as "AU3C-IS-001 to AU3C-IS-011" and short forms "-006 to -011" expanded), which are 8, 0, 0, 41, 32, 0, 1, 8, 3, 4 IS numbers (AU2C-IS-011 retired). The assembler's sec3.py (ASSEMBLY/tools/sec3.py L106, read only) counts distinct "IS-nnn" strings: it drops the part prefix (AU2C-IS-012 and AU3C-IS-012 count once) and does not expand ranges. |
+
+H.5 Section 4 (L1007-L1271).
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 4 preamble | L1009 | CONFIRMED | tools/h_sec4.py: 229 entries in 4.1 and 4.2 (198 distinct keys: B-001 to B-169 once or more, one entry per part naming the key; C-01 to C-25 and C-b1 to C-b4); every entry equals the part's own n.2.3 row as assembled, its cells joined by " ‖ " (0 differences), so the original topic, ID, owner, classification, status and treatment are the part's quotation (checked against the originals by the checks' section E and in section F here) and the corrections are those the operations applied. |
+| 4.1 The 169 inherited items | L1011-L1233 | CONFIRMED | 169 B keys, each under every part that has a row for it; nothing in another topic's record changed. |
+| 4.2 The Open Issues Register entries | L1234-L1267 | CONFIRMED | The 29 C keys from AU7's 11.2.3, each as the row stands (C-b1 to C-b4 "reference only" with the AU7 check B corrections as operations AU7-OP-005 to AU7-OP-008 apply them; section B). |
+| 4.3 What stays as recorded | L1268-L1271 | CONFIRMED | 25 "stays as recorded" (C-01 to C-25) and 4 "reference only" (C-b1 to C-b4), as the manifest section C; D-52 and BRIEF_AUDIT_COMMON section 3 as cited. |
+
+H.6 Section 12 (L11758-L11909).
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 12 preamble | L11760 | CONFIRMED | Rule 8.1 quoted as RESOLUTION L278-L281; "nothing here answers, relabels, narrows or closes them" holds for the whole section (read). |
+| 12.1 P7-S129, P7-S130, P7-S132 | L11762-L11774 | CONFIRMED | tools/h_sec12.py: the quoted block equals STUDY 19.1's body (STUDY L968-L977) exactly; nothing answered or relabelled. |
+| 12.2 (a) clause form | L11776-L11784 | CONFIRMED | GT-02, GT-08, GT-32, as RESOLUTION 9.1 ("the exit-retry parts of GT-02, GT-08, GT-32 turn on it"); each cell equals the record's corrected "Depends on" field, without its marker and draft wording (tools/h_sec12b.py, 26 cells of 12.2 and 12.3, 0 differences). |
+| 12.2 (b) other words | L11786-L11799 | CONFIRMED | FP-02, RQ-27, RQ-29, XF-18, XF-32, XF-48, GT-03, LC-03, LC-07, LC-11, each field as the record states it; the lead-in's "POINT FOR CLAUDE, section 15.4" is 15.4 row 3, whose marker form is AC-017. |
+| 12.3 audit of facts | L11801-L11811 | CONFIRMED | GT-04, GT-06, GT-23, GT-51, GT-43, GT-47 and LC-06; LC-06 as RESOLUTION 5.8 and 9.1 (the queued-exit-retry clause for a DELIVERY trade; its field says the result does not turn on it). |
+| 12.3 fields naming an item but depending on none | L11813-L11822 | CONFIRMED | FP-40, RQ-06, XF-09, XF-61, LC-16, LC-25; RQ-06 and XF-09 as RESOLUTION 9.1 ("Removed by the checks and upheld"). The 26 records whose field names one of the three items (tools/h_dep.py) are exactly the 20 rows of 12.2 and 12.3 and these 6. |
+| 12.3 comparison with RESOLUTION 9.1 | L11824-L11830 | CONFIRMED | The RESOLUTION column equals RESOLUTION L303-L307; the assembled column equals the 12.2 and 12.3 records; no difference. |
+| 12.3 the drafts' section 10 lists | L11832-L11844 | CONFIRMED | tools/h_sec12b.py: the IDs named in each draft's section 10 (AU1 L1202-L1210 to AU7 L1328-L1358) equal the table's second column, in order; the differences are listed, not resolved. |
+| 12.4 P7-S131 and P7-S119 to P7-S128 | L11846-L11878 | CONFIRMED | tools/h_sec12.py: every line of STUDY 19.2 and 19.3 found verbatim in the quotations. |
+| 12.4 F-17 allocation notes | L11880-L11909 | CONFIRMED | tools/h_f17.py: P4-S191 (AU4 evidence file line 1967, 7 lines), P4-S193 (line 2008, 6 lines) and P5-S121 (CNC evidence file line 2060, 10 lines) equal the files' lines; the statements' following correction, check and resolution lines are not part of the statement text and are not quoted. |
+
+H.7 Section 13 (L11910-L12650).
+
+| item | AUDIT line | verdict | note |
+|---|---|---|---|
+| 13 preamble and 13.1 lead-in | L11912, L11916 | CONFIRMED | As BRIEF_AUDIT_ASSEMBLY section 4 (13.1). |
+| 13.1 rows | L11918-L12176 | CONFIRMED | tools/h_sec13.py: 124 rows; each equals a row of the named part's n.5 table as assembled (first cell and the other cells joined by " ‖ "); every n.5 row of sections 5.5 to 11.5 is listed; each is listed under every topic (A01 to A20) or part (AU1 to AU7) its first cell names and under no other. |
+| 13.2 lead-in | L12179 | CONFIRMED | Per part the draft's section 11, the check's section F entry on it and the check's section I; the corrections are carried by quoting the check rows beside the draft text (BRIEF_AUDIT_ASSEMBLY section 4 (13.2) "with its check's corrections"). |
+| 13.2 quotations, AU1 to AU7 | L12181-L12644 | CONFIRMED | tools/h_sec13.py: 20 quoted blocks (7 draft sections 11, 6 check section F entries, 7 check sections I), each equal line for line to its source with the IS mapping applied (0 differing lines). |
+| 13.2 AU4, the check's section F | L12399-L12401 | CORRECTED (AC-028) | The AUDIT says "(the check's section F has no separate entry on draft section 11)". The AU4 check's section F has one: AU4_CHECK L513, row "11 Records observations", verdict CORRECTED ("No statement was found ... wrong at the baseline" does not hold for P4-S077's last clause ...; precision notes 1 to 5 CONFIRMED (note 2 re-proved ...)). The row is not quoted; its substance (P4-S077) is visible only through the check's I-1, quoted below it. |
+| 13.2 RESOLUTION section 10 | L12645-L12648 | CORRECTED (AC-016) | Only the heading line of RESOLUTION section 10 is quoted (section D, AC-016). |
+| 13.2 last line | L12650 | CONFIRMED | "25 working references put in plain words; 45 local intent-source IDs mapped": the 13.2 quotations need no plain-word change against their sources (0 differences with the mapping alone), so the 25 replacements lie in 15.1 (H.9). |

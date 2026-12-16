@@ -51,3 +51,5 @@
 16-Dec-2026 17:46 IST assembly checker section B rows to AU5-OP-055 (373 rows) done
 16-Dec-2026 17:46 IST assembly checker backup (section B rows to AU5-OP-055 (373 rows)): SAVED AND VERIFIED: wip/a11-fieldwork @ c4d2d093ac02981a6dd8274e5a495ca1900708a6 (16-Dec-2026 17:46 IST)
 16-Dec-2026 17:47 IST assembly checker section B rows to AU5-OP-067 (385 rows; part AU5 done) done
+16-Dec-2026 17:47 IST assembly checker backup (section B rows to AU5-OP-067 (385 rows; part AU5 done)): SAVED AND VERIFIED: wip/a11-fieldwork @ 5dd8421a19f46c343b258658ca24ea0bd5cb19a2 (16-Dec-2026 17:47 IST)
+16-Dec-2026 17:48 IST assembly checker CONTEXT COMPACTION detected: last saved point section B, row AU5-OP-067 (385 rows; SAVED AND VERIFIED @ 5dd8421a19f46c343b258658ca24ea0bd5cb19a2, 16-Dec-2026 17:47 IST); checks repeated since: none; work after the last save: AU6-OP-001 to AU6-OP-012 dossier read and AU6 check rows SH-01 (L22) and SH-01 addendum (L103) read; no AU6 rows written

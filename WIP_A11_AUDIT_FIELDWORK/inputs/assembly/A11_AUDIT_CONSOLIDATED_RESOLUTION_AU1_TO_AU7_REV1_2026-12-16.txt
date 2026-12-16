@@ -1,0 +1,429 @@
+A11 AUDIT - CONSOLIDATED CLAUDE RESOLUTION OF THE AU1 TO AU7 CHECKS (BEFORE ASSEMBLY) - REV1
+Prepared by Claude, 15-Dec-2026, 19:53 IST; REV1 16-Dec-2026, 09:03 IST
+REV1: only section 3.3 changes (the GT-18 reconciler chain, as ChatGPT's review of 16-Dec-2026, sections 3.2 and
+5, requires); and the answers of that review are recorded in section 14. Classifications are unchanged.
+Topic A11 (Position management, protection and trade exits), Phase 1 AUDIT under D-54; plan REV1 section 7.1
+Status: WORKING MATERIAL. Not a project record (D-17). Nothing here is committed, registered or approved.
+
+======================================================================================================================
+0. AUTHORITY, SCOPE AND WHAT THIS IS NOT
+======================================================================================================================
+0.1 Authority: ChatGPT's Round 8 review (A11_AUDIT_ROUND8_CHATGPT_REVIEW_FOR_CLAUDE_2026-12-15.txt, Q4): "Prepare it
+    for ChatGPT review ... preparation of the consolidated resolution only." No helper was launched. No commit, no
+    register, AFR or OIR change, no change to algocore_system main. The TCR item 131 diff stays on HOLD.
+0.2 What it does: like the STUDY's E4 records (Rounds 2, 4, 6, 8 of the STUDY), it states, for every checker verdict
+    and every proposal of the seven AUDIT checks, whether Claude upholds it, upholds it in part, or does not uphold it,
+    with the evidence; resolves the points ChatGPT named (Rounds 2, 4, 6, 7 and 8 reviews); sets the cross-part rules
+    the assembler applies; lists every OPEN FOR RAMA dependency, every draft Rama question (not asked), every records
+    observation and every process deviation of Rounds 1 to 8.
+0.3 What it is not: no answer to P7-S129, P7-S130 or P7-S132 (all stay OPEN FOR RAMA, D-54); no decision on intended
+    behaviour, ownership, treatment or V2 design; no step-8 issue discussion; no KNOWN DEFECT is given. Every adoption
+    below is Claude's proposed resolution: it takes effect at assembly (Round 9) only after ChatGPT's review of this
+    file and Rama's separate go. A checker's confirmation of facts is not turned into a decision.
+0.4 Baselines: legacy trading-system-prod-snapshot at 970aabf3c78d777d9d34549e021f7c8e756c7bdb (read-only clone,
+    static reading only, every git grep with the four D-07 exclusions); algocore_system main at
+    5537631d1fcfc732617cc02c9da02064518fbf51 (the D-54 state; DR 36th version; not the older 5b97a5a copies);
+    wip/a11-fieldwork head 2e42497b8b03e89237b7583d92bc214b06cdfa09 (working tree; unchanged by this resolution).
+0.5 Inputs (SHA-256), all read-only:
+    AU1 draft 746fd9847deb6c56fe4e5efa42100717db4912ef765c8498c51690a20e207704  check 43c1f534b1be4112bf08c92c11636e2fa5b60b462ab8b698fa6e3f2cc9514e80
+    AU2 draft 09d9f2de712acd586f61549093cec01850d28da83dd7c7245c9379cc483c0ff8  check 4075a5d5bde7ac7f35dcc8e663d73f0db091c8643fee09e223c60fa006d70086
+    AU3 draft c116205c487e7e541d4a4763a157f48ddf057ab7a5df0e6f1e8b51fb372f461f  check 0c500371ac34dd2ede242e4d648d4e577cdd84803032a876a4a4a7490c076bb7
+    AU4 draft 3997fead5afecfbedf4a317480a99d8fa23a0b8b9ceacc16aed4c7218d783ea4  check f7d80f90ec263da4e170a5b3e97951b700b10ea4e98a3629269f23c488bd7617
+    AU5 draft 84fe85d81667d45966e626dc4a718bd3e0a322f3dd3602d2b096bc8b62d21059  check e4ae6d787321d1361b73708d9f5ecd6bb7cafa664d9565adaace66727ad06401
+    AU6 draft f36cac56153828c9dd669bc31418ef651ec3fda5a35ff4d0fdaed331b24f7f52  check 2c0804dd119f2df40a5c77de44efd1eae6f0761191ca545ccebeaae3c63563a5
+    AU7 draft b93f445afe120ff22fed853dce22d9be2f469eb2c2430bd760db6d1ab126061d  check d0d092921f85d44d97f9e3d61d031d20fd0d15b4246fdd4cba5aac5c8610504d
+    Rules applied: BRIEF_AUDIT_COMMON and BRIEF_AUDIT_CHECK_COMMON as pinned; the KNOWN DEFECT rule of the A01 AUDIT
+    section 1.6 with the A09 readings carried by the A10 AUDIT (A10_AUDIT_2026-12-09.md L62: the single reading of
+    (b); "(c) not established" for a server answer whose form is not established; "(c) fails" for a wiring the
+    documented set-up does not produce).
+0.6 Annex A (separate file A11_AUDIT_RESOLUTION_ANNEX_A_VERDICT_INDEX_2026-12-15.tsv) lists, by script, every
+    Section A verdict row of the seven checks (326 rows: 320 main rows and 6 A.2 addenda) and one row per proposal (14), with
+    Claude's resolution of each.
+
+======================================================================================================================
+1. METHOD AND ITS LIMITS
+======================================================================================================================
+1.1 Every checker verdict is accounted for: 320 records (AU1 39, AU2 49, AU3 43, AU4 59, AU5 50, AU6 56, AU7 24),
+    14 proposed records, 707 slice-line verdicts (AU1 54, AU2 93, AU3 122, AU4 125, AU5 111, AU6 94, AU7 108; see
+    1.4 for the source of each count) and every scope note of each check's section H.
+1.2 Material items (result changes, KNOWN DEFECT verdicts, severity, "Depends on", the basis of an ISSUE, owner
+    fields, proposed records, contested or second readings, and every point ChatGPT named): Claude re-opened the code
+    and the sources at the baselines and decided each one. Evidence lines are given in sections 2 to 8.
+1.3 Precision items (line references, quotation fixes, completed condition lists, added intent sources, wording):
+    upheld on the checker's own re-proof, which each check records line by line, plus Claude's spot re-reads listed in
+    section 7.3, all of which agree except the one precision Claude adds (section 7.1, LC-17). LIMIT, stated plainly:
+    Claude did not re-open every line reference of the roughly 105 CORRECTED records and 70 CORRECTED slice lines one by
+    one. Under plan REV1 7.2 the assembler carries them and the Round 10 assembly checker re-verifies every line
+    reference; Claude's independent check after Round 10 re-opens any record as needed.
+1.4 Counts: record and proposal counts by script (tools/extract_checks.py over the seven check files: Section A rows,
+    A.2 addenda, Section C proposal headings). Slice-line counts as each check's section H states them and each
+    round's coverage script confirmed (R2 to R8 return checks); not re-counted here.
+
+======================================================================================================================
+2. RESULTS THAT CHANGE (4) - ALL UPHELD
+======================================================================================================================
+2.1 FP-36 (AU1): MATCH -> ISSUE, with a MATCH part (the continuation of fill recording). UPHELD.
+    Evidence: KS L509-522 (`is_active`: intent "exit" is True only for HARD_KILL); `hard_kill` docstring KS L694-698
+    ("Activate HARD_KILL: block ALL orders ... is_active() blocks new orders the instant the caller regains control");
+    OP L2129-2135 (the full comment: "... nothing new can be placed"); no kill-state read on P1's placement path, while
+    TRM L272-276 does read it. The SL and TGT are placed after a HARD_KILL against these texts. A13's subject (whether a
+    hard kill is meant to block protective orders; the flatten's cancel order) stays A13's: pointer only (AU1 CSN-03;
+    A10 AL-15's handoff, A10 AUDIT L1824, L1843, unchanged).
+2.2 SB-02 (AU3): ISSUE -> MATCH with a recorded conflict. UPHELD.
+    Evidence: docs/audit/forward_shadow_scoping_2026-07-24.md L17-19 ("§1 — Exits thread CLOSED"; "Agreed by Rama +
+    ChatGPT, 24-Jul. No further exit test / mechanism / Cover-Order / order-modification work; the trailing stop,
+    breakeven manager, and structure-exit manager all stay exactly as-is"), later than every activation source and
+    naming the subject; the same-day record (AU3C-IS-006) shows the "as-is" state was the starved one. A dated record of
+    a decision on what the system is to be is an intent source in the documents family (Document 04, 5.1). The writer's
+    ISSUE reading is recorded as the conflict. Draft question Q2 stays only as a confirmation question (not asked).
+    SB-02 moves to the MATCH table under its own ID (no renumbering; AU3 H.4-2).
+    Owner note (AU3 H.4-1): A10 AS-01 (an ISSUE on a related subject) cites neither record; A10's record is unchanged;
+    pointer for the step-8 discussion only.
+2.3 XF-20 (AU4): ISSUE -> MATCH (A11 side). UPHELD. The ISSUE part was a conflict between A04's own texts about A04's
+    monitor (MON L891-892 against L942-944, L1079-1081), which A04 MO-16 already holds (L1-049, cited); on A11's side the
+    behaviour matches AU4-IS-065 and a lack of intent evidence alone does not make an ISSUE (BRIEF_AUDIT_COMMON 5).
+    ChatGPT's Round 4 review noted it; no A04 record changes.
+2.4 SH-28 (AU6): ISSUE -> MATCH (A11 side). UPHELD, as ChatGPT's Round 6 review 6.1 agreed. A03 Q-22 and OIR A03-37
+    (Rama's OPEN answers) stay A03's and unchanged; the AU6 check's I-4 (A03-37's Evidence sentence incomplete for one
+    method) is carried as a records observation (section 10). R-04, A-197 and the AU6 totals follow.
+
+======================================================================================================================
+3. KNOWN DEFECT VERDICTS
+======================================================================================================================
+3.1 RQ-07 (AU2): the writer's KNOWN DEFECT (provisional) is NOT SUPPORTED; the record stays ISSUE, now "latent".
+    UPHELD. Condition (c) is not established: the case needs a broker LTP-validation reject whose form A04 records as
+    not established (A04 OA-04), the A09 reading of (c). AU2 H-1's alternative (admitting the HISTORICAL accounts
+    AU2C-IS-003, -005) would at most make it "contested"; Claude does not admit them as establishing the reject's form
+    (they are accounts, not broker evidence). KNOWN DEFECT given: none.
+3.2 FP-09 (AU1): the KNOWN DEFECT (provisional) is NOT SUPPORTED ((c) fails); ISSUE, latent. UPHELD.
+    Evidence: OP L3267 calls `_cancel_broker_orders(broker_ids_to_cancel)` without the required `reason` (OP
+    L4576-4580), a TypeError by language semantics; but the CO path needs CO_PLUS_TGT, and OP takes every trade's
+    protocol from `self._default_protocol` (OP L961; default "LIMIT_TRIPLE" OP L572, L617; main.py passes none). The
+    strategy files that declare CO_PLUS_TGT do not change it (A10's subject). "(c) fails for a wiring the documented
+    set-up does not produce" (A09 reading).
+3.3 GT-18 (AU5): the checker's change "contested -> considered, not given" is NOT UPHELD. GT-18 stays "ISSUE; KNOWN
+    DEFECT contested; none given", as ChatGPT's Round 6 review 5.1 required unless admissibility is shown.
+    Reasons: (i) docs/audit/wave7_triage_21jul2026.md (L1-3: "Read-only. Nothing fixed, nothing designed"; L55-60) is a
+    legacy backlog triage, a HISTORICAL assessment of an audit item, not a statement of intended behaviour; (ii) its
+    ground "Fail-loud now — on failure sets `needs_review` + CRITICAL alert" assumes the latch acts, but the code writes
+    the latch on the row it has just retired (CGM L631 status first; L646 latch), which `get_active_gtt_states` (SS
+    L2379-2382, ACTIVE only) never returns, so the stand-down the latch is for never happens; (iii) it says nothing on
+    the reconciler consequence, which is this chain at 970aabf (REV1, ChatGPT 16-Dec 3.2): (1) CGM `_recreate`
+    L623-650 sets the old row's status (EXPIRED or TRIGGERED, L631) before the replacement placement (L633-636); on
+    failure it writes `needs_review` on that row (L646) and sends the CRITICAL alert (L647-649); (2)
+    `get_active_gtt_states` returns only rows with status 'ACTIVE' (SS L2379-2382); (3) ORC builds
+    `delivery_trade_ids` from those rows (ORC L866-869) and skips CHECKs 1, 3, 4 and 5 only for those trades (ORC
+    L882-884); (4) the trade, now outside that set, enters the loop, and where the broker positions snapshot holds
+    no position for its symbol (`bp is None`, ORC L886-888) it is passed to CHECK1, `_check1_manual_close` (ORC
+    L1194 onward); ORC's own comment says a carried CNC holding "lives in holdings() not positions(), so CHECK1
+    would wrongly mark it CLOSED_MANUAL and G5b/CHECK9 would place a spurious SL" (ORC L860-863). So the alert is
+    real and the route into CHECK1's manual-close path is also in the code. The FIX-183 adoption prepass that runs
+    first (ORC L827-833 calling CGM `adopt_orphan_gtts`, CGM L159 onward) adopts only a LIVE broker GTT that has no
+    gtt_state row (CGM L185-191: non-active skipped, tracked skipped); where the replacement placement failed there is no
+    such GTT, so it does not restore the exclusion (whether a placement that raised after the broker accepted it
+    leaves an adoptable GTT is NOT ESTABLISHED). What CHECK1 then does to the trade is
+    A12's (pointer); whether a carried holding is absent from positions() at run time rests on ORC's comment
+    (INTERPRETATION; runtime UNKNOWN / NOT ESTABLISHED). The triage, which does not address this chain, cannot settle
+    (d) for the whole outcome. Contrast SB-02: that source records a decision on what the system is
+    to be. AU5C-IS-004 stays as an added HISTORICAL source, cited in GT-18 as weighing for reading 2. Consequences:
+    slice line B-023's A11-side words stay "ISSUE (KNOWN DEFECT contested)" (the AU5 check's B-023 correction is not
+    upheld); the AU5 count "considered, not given" stays 19, contested 2 (GT-13, GT-18); the AU5 check's F.2
+    correction of the KNOWN DEFECT counts is not upheld.
+3.4 XF-22 (AU4): stays contested; the basis changes to attribution (A11's FH-04 write against A04's producing step,
+    MON L988-992, L1322-1326), not (d). UPHELD. Pointer to A04 only (AU4 note 3).
+3.5 Other contested readings CONFIRMED by the checks and kept: RQ-06, RQ-26 (AU2 H-4: no source states that the stored
+    value must equal the broker's snapped value; the balance is not decided), GT-13 (AU5). Condition changes without
+    a change of outcome are UPHELD as each check states them (AU2 RQ-15, RQ-21, RQ-29; AU3 SB-04, SB-07, SB-12, SB-18;
+    AU5 GT-06, GT-09, GT-22, GT-23, GT-25; AU6 SH-18 (added consideration); AU7 LC-04, LC-06, LC-10, LC-12, LC-14,
+    LC-15 (completed lists)).
+3.6 Totals after this resolution: KNOWN DEFECT given 0 in the whole AUDIT. Contested (none given): RQ-06, RQ-26,
+    XF-22, GT-13, GT-18. Every count is provisional until the step-8 discussion. No KNOWN DEFECT given means none
+    was established under the rule, not that no defect exists.
+
+======================================================================================================================
+4. PROPOSED RECORDS (14)
+======================================================================================================================
+Each adopted record keeps its proposed ID (numbered after the writer's records; nothing renumbered) and the checker's
+fields, with the changes stated. Verified lines are Claude's own re-reads at 970aabf.
+
+| Proposal | Resolution | Result as adopted | Claude's evidence and notes |
+|---|---|---|---|
+| FP-40 (AU1) | ADOPTED | ISSUE | LIM L392, L475 catch BrokerError; ZA L307-311, L325-327 map network errors and timeouts to BrokerTimeoutError, a BrokerError (core/exceptions.py L215); so a timeout on a protective leg takes the rejection route. Whether a timed-out order reached the broker: UNKNOWN / NOT ESTABLISHED. OIR A04-16 cited only, not answered (AU1 CSN-04). Narrows FP-20, FP-24 as the check states. |
+| FP-41 (AU1) | NOT ADOPTED as a separate record; finding counted once, in LC-05 | (in LC-05: ISSUE) | Same static finding as LC-05 (AU7 H-1; ChatGPT R8 3.A: count one underlying finding). LC-05 is the wider record (it also covers the shutdown branches). FP-41's own evidence is added to LC-05: route (b) OP L1810-1815 ("Not our trade or already handled"), no log at any level, the only other production OrderFilled subscriber SR L113 (no protection). FP-16's cross-reference names LC-05. The ID FP-41 is retired and not reused (as AU1C-IS-010). |
+| RQ-50 (AU2) | ADOPTED | ISSUE, not minor | OP L3960-3999: insert_order, fill-map entry and track in one try; on failure ERROR only (L3996-3999) while the trade is EXITING. Covers FH-29 / P2-S154, which no AU2 record covers (AU2 H-7). |
+| RQ-51 (AU2) | ADOPTED | UNKNOWN / NOT ESTABLISHED, with a MATCH part | OP L3344-3348 reads `context["kite_status_code"]`, which A04 OA-04 records as the HTTP status; the message tests (L3350-3357) work (MATCH part). A record rather than a pointer, because A10 keeps its own analog record (AS-13) on its side; A04 OA-04 and A10 AS-13 cited, unchanged. |
+| SB-44 (AU3) | ADOPTED | ISSUE, latent | LF L580 filters only None and 0.0; STM L518 `int(...)` raises for NaN (ValueError) and infinity (OverflowError) by language semantics; CS L363-368 logs ERROR only. (a) fails. Latent (needs a registered trade, subscribed candles, a non-finite price). |
+| SB-45 (AU3) | ADOPTED | ISSUE, latent | SBM not constructed (SB-04); with it wired, its pass blocks the shared consumer thread (main.py L2964-2969, no try). Owners A01, A05, A13, A14 at interface level only. |
+| SB-46 (AU3) | ADOPTED | MATCH with a recorded conflict; alternative reading ISSUE recorded | Same reading as SB-02: docs/SYSTEM_MAP.md L82 (25-Jul: "THE LIVE TICK→CANDLE FEED IS DELIBERATELY DORMANT. THIS IS A DECISION"). That line names no maker, so a draft confirmation question for Rama is added (section 9; not asked). Subscription owned by A05 and A01; A11 holds the consumer side only. |
+| XF-60 (AU4) | ADOPTED, in AU4 | ISSUE, latent | SEM L434-439 (`ltp > 0` is true for +inf), PM L46-57 (`Decimal(str(inf))` then `.quantize` raises InvalidOperation), outside the place try. Kept in AU4 (STUDY 6.2, 6.11 are AU4's); AU7 cross-references it (P7-S101 row 9, P7-S118 point 15; AU4 note 7). Latent basis: see 7.2. |
+| XF-61 (AU4) | ADOPTED | ISSUE (no "latent" word); runtime part UNKNOWN | OM L707 read-back `get_trade` outside the transaction and any try; OP L2386-2392 then skips the OCO cancel, release_used and PositionClosed for a CLOSED trade. |
+| GT-51 (AU5) | ADOPTED | ISSUE, with a MATCH part (the deferral); latent; not minor | See 5.2. |
+| SH-57 (AU6) | ADOPTED | ISSUE, latent; the delay's length UNKNOWN | See 5.3. |
+| SH-58 (AU6) | ADOPTED | ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED | As ChatGPT R6 6.4: no claim that an exit was delayed in production. A04 RL-12, RL-13, RD-01, RD-34 cited, unchanged. |
+| SH-59 (AU6) | ADOPTED | ISSUE, latent | As ChatGPT R6 6.5: MON publishes OrderPartiallyTerminated; OP handles it; SR subscribes only OrderFilled and PositionClosed. No production occurrence claimed. A04 MO-48 cited. |
+| LC-25 (AU7) | ADOPTED as an AU7 cross-part record, explicitly flagged for ChatGPT (Q3) | ISSUE; reach at the committed configuration NOT ESTABLISHED; no severity word; KNOWN DEFECT considered, not given | SS L2428-2436 (`AND status IN ('OPEN', 'PARTIAL')`); CGM L550-556 (refused branch cleans the row and returns); KS L1748-1760 (the hard kill spares CNC). The committed route that would put a delivery trade in EXITING while its GTT is ACTIVE is NOT ESTABLISHED and is not asserted; never a KNOWN DEFECT. Placed in AU7 (not AU5) because it joins AU5's close with the EXITING writers of AU2 and AU4 (AU7 H-2); GT-22 gains a pointer to it. Rama's intent stays with Rama. |
+
+======================================================================================================================
+5. THE NAMED POINTS
+======================================================================================================================
+5.1 GT-18: section 3.3.
+5.2 GT-51 (ChatGPT R6 5.2: does Y4 govern the adoption prepass?). Claude's reading: YES on its words, stated as
+    INTERPRETATION. Y4 is a module-level statement of how "a broker gather failure" is handled (CGM L24-26: "DEFERS
+    the cycle + alerts"); the prepass is in the same module; its own docstring (CGM L170-171) restates the deferral and
+    is silent on the alert; silence in the narrower text does not replace the general one, and no source excepts the
+    prepass. The legacy integrity audit (AU5C-IS-012, HISTORICAL) also recorded the missing alert as a blemish. Code:
+    CGM L173-177 (ERROR, no `_alert`), CGM L436-445 (the monitor's own gather alerts, WARNING), ORC L689-707 and L833
+    (the prepass's result is discarded). So GT-51 is adopted as the checker wrote it; the record states the scope
+    reading as INTERPRETATION and names the other reading (Y4 written for the monitor's reconcile only), so the
+    conflict is not presented as a confirmed intent. A12 (call site, discarded result) and A14 (no alert) stay pointers.
+    Depends on: P7-S130 as an audit-of-facts mark (rule 8.1). AU7 check H-5 confirms the factual premise.
+5.3 SH-57 (ChatGPT R6 6.3: prove the same thread). PROVED from the code: main.py L2964-2971 registers
+    `_tick_dispatcher` (calls `candle_store.on_tick` then `shadow_tracker.on_tick`, no try) on `live_feed`; the same
+    `live_feed` is passed to OP (main.py L3080); OP registers `_on_ltp_tick_for_retry` on it (OP L3407-3409, once, by
+    its flag); LF `_consume_ticks` ("Single consumer thread", LF L526 onward) calls every live callback in list order
+    on its own thread, each in its own try (LF L600-618); the thread is "live-feed-consumer" (LF L142-147). The
+    dispatcher is registered at construction, before any retry, so within a batch ShadowTracker's close (synchronous
+    `_close_inning` -> `_send_alert` -> `notifier.send`, AU6 check) runs before OP's retry callback. The AU7 check's
+    open point 4 found the same. Adopted as ISSUE, latent; the delay's length UNKNOWN.
+5.4 SH-15: the writer's ISSUE is kept, with the conflict against the test's "New format" comment
+    (tests/unit/test_shadow_tracker.py L1032, AU6C-IS-003) recorded and the checker's second reading ("MATCH with a
+    recorded conflict") noted, not adopted (ChatGPT R6 6.2: the comment does not say it supersedes the specification).
+5.5 SH-28: section 2.4. SH-58, SH-59: section 4.
+5.6 FP-41 against LC-05 (AU7 H-1): section 4 (counted once, in LC-05). LC-05's own corrections are UPHELD: the
+    ISSUE basis is the code-demonstrated weakness (OP's own ENTRY fill dropped with no log, under a comment, OP L1779,
+    that describes another case) and the conflict between OP's failure-policy text (OP L2852-2853: "position is live
+    with NO SL. This is a capital-protection breach") and FH-37's deliberate ENTRY skip (OP L790-794); "latent" holds
+    only for the failed entry-cancel branch at shutdown, not for a stop that skips `_shutdown`; not minor.
+5.7 LC-11 and slice line A-011 (AU7 H-3; AU4 note 6; ChatGPT R8 3.B): UPHELD. "Exits that A12 places close an A11
+    trade only through CHECK1" holds before a restart only. After a restart, FH-37 rebuilds non-terminal A12 'EOD' and
+    G5b 'SL' rows (and TGT rows) into OP's fill map (OP L818-832, cited only), and their fill closes the trade through
+    OP's exit-fill handler (orders/eod_squareoff.py L1336-1343; ORC L3098, L3339-3350), as XF-48 as corrected says.
+    LC-11 and A-011 carry this boundary. P7-S132 SQ1 stays OPEN FOR RAMA: not answered, reworded or closed; the
+    STUDY's wording is noted as a records observation (section 10, item 3).
+5.8 LC-06 (ChatGPT R8 3.C; AU7 H-4, H-6): UPHELD. The A.2 addendum's mark "Depends on: P7-S130" applies to the
+    queued-exit-retry clause for a DELIVERY trade only, not to the whole record (rule 8.1). LC-06's ordering ISSUE rests
+    on the weakness the code shows (follow-up work produced in the shutdown window is not handed on), not on a
+    difference from an intended order: the MAIN15 specification (AU7C-IS-004) states the stop order `_shutdown` runs.
+    A01 C20 already records the "reverse of start" texts as a documentation mismatch (pointer).
+5.9 LC-25: section 4 and question Q3.
+
+======================================================================================================================
+6. FIELD CORRECTIONS BY PART (everything not named here: UPHELD as the check states it, section 1.3)
+======================================================================================================================
+AU1 (39 records: 24 CONFIRMED, 15 CORRECTED): all 15 CORRECTED UPHELD, with FP-16's "static part separated as
+    proposed FP-41" read as "static part counted in LC-05" (section 4). Slice lines 54 (43/11) UPHELD; section E B-097
+    UPHELD; 11 added sources (AU1C-IS-010 withdrawn, not reused); 9 corrections to cited sources UPHELD.
+AU2 (49: 26/23): all 23 CORRECTED UPHELD, including: "latent" added to RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-24, RQ-31
+    (exit-retry reach needs an LTP-validation reject whose form is not established, A04 OA-04); RQ-11's "not latent"
+    withdrawn; RQ-05 and RQ-29 latent bases completed; RQ-06 "Depends on" -> none (its abort reaches neither the
+    emergency exit nor the hard kill: TRM L314-320; AU2 H-8); RQ-01's draft question D-01 to carry KS L565 (AU2 H-2);
+    FH-36 and STUDY 4.10 pointers corrected to RQ-26. The MATCH-ID shift of Round 1 (RQ-31..48 -> RQ-32..49) stays
+    accepted (Round 1 report 1.4; AU2 H-6). Slice lines 93 (80/13) UPHELD.
+AU3 (43: 27/16): all 16 CORRECTED UPHELD, including SB-04 (MATCH part becomes an ISSUE part), SB-06 (gains an ISSUE
+    part, P3-M02), SB-19 (gains a MATCH part), SB-07 ((d) contested -> holds; (c) fails, not given), SB-12 ((c) split),
+    SB-15 (owner: scripts/eod_cleanup.py is A12's, index L311), SB-33 (unreachable set widened by SB-46). Slice lines
+    122 (109/13) UPHELD. Draft question Q3 split as AU3 H.4-3 (SBM's wire-or-delete open question OQ-P4-2).
+AU4 (59: 52/7): all 7 CORRECTED UPHELD: XF-20 (2.3), XF-09 "Depends on" -> none (STUDY 19.1: SQ1 covers exits A12
+    places; SEM's flatten is A11's, SEM L444-453; the end of a structure exit is the allocation note P7-S126 / P4-S191,
+    carried unchanged), XF-22 (3.4), XF-36 (basis replaced; headline withdrawn), XF-26, XF-35, XF-48 (precision;
+    XF-48 is the restart fact of 5.7). The AU4 check's G-5 / H note 4 suggestion on SEM "latent" wording is NOT
+    UPHELD (7.2). Slice lines 125 (117/8) UPHELD.
+AU5 (50: 37/13): 12 of 13 CORRECTED UPHELD; GT-18's KNOWN DEFECT change NOT UPHELD (3.3), its other precisions
+    (L646 latch unguarded; GT-25 link) UPHELD. Severity corrections GT-08 (latent for the exit-retry reach only),
+    GT-23 (latent basis narrowed) UPHELD. Slice lines 111: 102/9 UPHELD except B-023's A11-side words (3.3). C-M1 to
+    C-M4 UPHELD (C-M1 adds the pointer line in GT-48 naming the other topics' readers of the three delivery switches,
+    AU5 H-6). AU5 H-2 (A12's in-flight recovery reach): the A11 side is in GT-08 as corrected (C-M2); A12's side is a
+    pointer, no owner assigned.
+AU6 (56: 40 CONFIRMED, 15 CORRECTED, 1 NOT SUPPORTED, after the five A.2 addenda, which supersede the earlier rows,
+    kept as written): all UPHELD, including owners (capital/fund_manager.py is A09's, index L129; the daily-loss kill
+    it calls is A13's subject; config/expected_managers.yaml is A02's by path, index A02 "config/ (all YAML ...)"),
+    SH-04's STUDY references P6-S120, P6-S140, SH-13 "minor" withdrawn ("latent" kept), SH-12 not latent, SH-31
+    plain MATCH, SH-46 and SH-47 "MATCH with a recorded conflict". Second readings (AU6 H.4-2) recorded as stated;
+    the checker's primary verdicts are taken, SH-15 as 5.4. Draft question 2 (SH-06) narrowed as AU6 H.4-5 (not
+    asked). Slice lines 94 (88/6) UPHELD.
+AU7 (24: 13/11): all 11 CORRECTED and the LC-06 A.2 addendum UPHELD, including LC-01 (stale SEM-to-kill_switch
+    cross-reference; EXITING writers; M-C8 line range), LC-02 (OCO statement narrowed to the non-CO / reached
+    LIMIT_TRIPLE path), LC-05 (5.6), LC-08 (the watcher relays sentinel files by SMTP e-mail, not Telegram; the
+    check's own citation erratum H-7: L5-8, quoted words L7-8), LC-11 (5.7), LC-12 (with an infinite tick the
+    division gives 0 and the InvalidOperation arises at the multiplication by Infinity, PM L56; with an infinite
+    price it arises at `.quantize`), LC-14 (OP's terminal set has five statuses with REJECTED, OP L432-437; ORC's four,
+    ORC L108-110), LC-17 (caller list, with Claude's addition 7.1), condition lists of LC-04, LC-06, LC-10, LC-12,
+    LC-14, LC-15. Tables 2.6.1 rows 4, 13 (a BLOCK enforced at start-up, main.py L3436-3443, return 3), 24 (RQ-02);
+    2.6.4 rows 7 (the prepass's ERROR-only deferral against reconcile's alerting gather) and 12 (__main__ at main.py
+    L4285); O-03 (the STUDY's L4285 is right; the draft's L4286 is not). Slice lines 108 (100/8) UPHELD with the B.2
+    addendum (STUDY section 13). 6 missed items, 13 added sources, 7 cited-source corrections, I-01 to I-06 UPHELD.
+
+======================================================================================================================
+7. CLAUDE'S OWN PRECISIONS (with evidence)
+======================================================================================================================
+7.1 LC-17 caller list (completes the check's list; MATCH unchanged). Non-test callers of the adapter's
+    `get_open_orders` at 970aabf (git grep with the D-07 exclusions): A12's reconciler through `broker_orders_fn`
+    (main.py L3134; ORC L958, L985, L1992-1999) and directly at ORC L4108; A12's MIS auto square-off,
+    orders/mis_autosquareoff.py L628 and L999 (A12's file, index L156); A04's monitor (MON L122). No A11 caller.
+7.2 SEM "latent" wording (AU4 G-5 and H note 4 suggested "switch setting, and a strategy set that yields an MIS
+    LIMIT_TRIPLE trade (none committed)"): NOT UPHELD. The 13 enabled INTRADAY strategies (for example
+    config/strategies/first_pullback_long.yaml L9-10: intent "INTRADAY", enabled true) resolve to MIS
+    (broker/product_resolver.py L12), and OP gives every trade the LIMIT_TRIPLE default whatever the strategy file
+    declares (OP L961, L572, L617; main.py passes no protocol). So the committed strategy set does yield MIS LIMIT_TRIPLE
+    trades; the check read the strategy files' declared protocol, which OP ignores. The latent basis of the SEM records
+    whose case needs an open trade (XF-03 to XF-17, XF-31, XF-60) is the switch alone: `structure_exit_enabled: false`
+    (SYS L634), so SEM is not constructed. The writer's wording stands where it already says so.
+7.3 Spot re-reads (agree with the checks): RQ-01 (main.py L3148 wires the switch); LC-08 (scripts/alert_watcher.py
+    L5-8); LC-14 (OP L432-437, ORC L108-110); O-03 (main.py L4285 of 4293 lines); SB-15 (index L311); SH-04 (index
+    L129); SH-12 (index A02 paths); FP-09, FP-36, GT-18, GT-51, SH-57, the 14 proposals (section 4).
+
+======================================================================================================================
+8. CROSS-PART RULES FOR THE ASSEMBLY
+======================================================================================================================
+8.1 OPEN FOR RAMA marks (AU5 H-1, AU7 H-4; ChatGPT R8 3.C): every mark is kept (none dropped), and each "Depends on"
+    field names what depends: either "P7-S1xx (OPEN FOR RAMA): the <clause> part" where a result turns on the open
+    question, or "P7-S1xx (OPEN FOR RAMA): audit of facts the item names; the result does not turn on it". The AUDIT's
+    section 12 lists the two kinds apart. The open status of P7-S129, P7-S130 and P7-S132 is unchanged.
+8.2 "Latent" for an LTP-validation reject (AU2 H-5): a case reachable only through a broker LTP-validation reject is
+    "latent" (server answer whose form is not established, A04 OA-04) in every part. AU1's only record on the first
+    placement's LTP-validation branch (OP L2911-2919) is FP-39, a MATCH, so nothing in AU1 changes.
+8.3 KNOWN DEFECT readings: the A09 readings (0.5) in every part; a case that needs a wiring the committed set-up does
+    not produce fails (c) (FP-09, SB-44, SB-45, LC-25 (not established)).
+8.4 Legacy sources: a dated legacy record of a decision on what the system is to be (SB-02, SB-46) is an intent source
+    (HISTORICAL account of the decision; a later dated one that names the subject replaces an earlier one, with the
+    conflict recorded); a legacy audit's classification of a finding (GT-18's triage) is a HISTORICAL assessment,
+    weighed, not decisive. Runtime counts in legacy documents stay HISTORICAL accounts.
+8.5 One finding, one count: where two records state the same finding, it is counted once and the other carries a
+    pointer (FP-41 in LC-05). Where records share facts but not findings (LC-25 with GT-22; XF-60 with LC-13 and
+    P7-S101 row 9; SH-57 with AU2's retry records), each keeps its own subject and cross-references the other.
+8.6 IDs: no renumbering. Records whose result changes keep their IDs and move to the table of their new result (SB-02,
+    XF-20, SH-28; FP-36 to the ISSUE records). Adopted proposals keep their proposed IDs. Retired IDs (FP-41,
+    AU1C-IS-010, AU2C-IS-011, AU2C-IS-015) are not reused.
+8.7 Design note, not a finding (AU4 note 5): XF-54 stays MATCH (its behaviour matches OP L4569's stated intent); its
+    private-attribute route is noted beside XF-28's weakness and A10 AS-09; no new record.
+
+======================================================================================================================
+9. OPEN FOR RAMA DEPENDENCIES AND DRAFT QUESTIONS (nothing asked; nothing answered)
+======================================================================================================================
+9.1 P7-S129: GT-03 (AU5).
+    P7-S130: RQ-27 (AU2); GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47 (AU5; the exit-retry parts of
+    GT-02, GT-08, GT-32 turn on it, the rest audit facts it names, rule 8.1); GT-51 (audit of facts); LC-03 (the
+    GTT-route MATCH part); LC-06 (the queued-exit-retry clause for a DELIVERY trade).
+    P7-S132: SQ1 XF-48 (AU4), LC-11 (AU7); SQ2 FP-02 (AU1), RQ-29 (AU2), LC-07 (AU7); SQ3 XF-18, XF-32 (AU4).
+    Removed by the checks and upheld: RQ-06, XF-09 (no dependency). AU3 and AU6: none.
+9.2 Draft Rama questions carried to step 8 as the drafts and checks give them (NOT asked): AU1 Q-01 to Q-07 (Q-06,
+    Q-07 added by the check); AU2 D-01 (with KS L565) to D-06 (D-06 offered by the check on the EOD reason conflict,
+    AU2 H-3); AU3 Q1 to Q5 (Q2 confirmation only; Q3 split); AU4 as its section 8 with the check's F corrections; AU5
+    as its section 8; AU6 as its section 8 with question 2 narrowed; AU7 Q-01 to Q-08. Added by this resolution: a
+    confirmation question on SB-46 (whether the 25-Jul tick-feed decision was Rama's), and on LC-25 nothing is asked
+    (intent stays with Rama at step 8 if the record stands).
+
+======================================================================================================================
+10. RECORDS OBSERVATIONS FOR THE AUDIT COMMIT (no project record changed during fieldwork; Rama decides each)
+======================================================================================================================
+1. STUDY L448 names `orders/cnc_gtt_placer.py`; the file is orders/cnc_gtt.py (STUDY L12, L18 right). (Round 5 report 1.7.)
+2. P4-S077's last clause and STUDY P4 AP-44 misread OP L491-492 (AU4 check section I; AU4 note 10).
+3. STUDY 19.1 P7-S132 SQ1's "only through CHECK1" holds before a restart only (AU7 I-05; 5.7). SQ1 itself is not
+   reworded.
+4. EV-P7 P7-S117 omits P3-S112 and P4-S135 from its H34 list, which STUDY L130 and manifest L436 name (AU7 I-04).
+5. A02 AUDIT L2309 cell "NO MATCH PART: K-05" against the ledger and manifest wording "MATCH" for R-19 (AU5 H-4); the
+   AU5 quotation of the ledger stays exact.
+6. OIR A03-37's Evidence sentence is incomplete for one method (AU6 I-4); A03's record unchanged.
+7. Legacy texts with stale or wrong cross-references, as the checks' section I list them (AU1 to AU7), carried as
+   observations only (for example SEM L350's "kill_switch.py:956-963", AU7 I-01; ORC L4088-4089's Telegram wording,
+   AU7 I-02; OP L432-437's "Mirrors" comment, AU7 I-03; docs/closure_source_contract.md naming writers that do not
+   write OWN_KILL or OWN_EOD, AU4 note 9, pointer A12 and A13).
+8. The AUDIT commit's register entry records the manifest provenance (REV1 adopted by D-54; REV2 operative by Rama's
+   decision of 13-Dec-2026 20:53 IST).
+
+======================================================================================================================
+11. PROCESS DEVIATION LEDGER, ROUNDS 1 TO 8 (kept visible; none changes a technical verdict)
+======================================================================================================================
+Round 1 (writers AU1, AU2): AU2 MATCH-ID shift (accepted); AU2 one python helper from standard input (own draft only);
+  AU2 backup-result lines appended together; AU1 a hung read command stopped by task id; AU1 one end status check
+  first without --no-optional-locks.
+Round 2 (checkers AU1, AU2): AU1 CSN-01 one `git log -1` (not a listed tool; not relied on); CSN-02 two inline python
+  runs from standard input (one empty; one edited only the checker's own file); AU2 save-interval breaches (11, then
+  8 records); AU2 H-11 own revision of RQ-08/09/10/29/31 for consistency.
+Round 3 (writers AU3, AU4): P1 AU3 python-from-stdin refused; P2 AU3 a "done" log line before the section existed;
+  P3 AU4 python -c refused; P4 AU4 recursive grep from the fieldwork root listed one AU2 file name (not opened).
+Round 4 (checkers AU3, AU4): N-1 AU3 `git status` without --no-optional-locks rewrote both .git/index files (legacy
+  index re-set read-only by Claude 14-Dec 16:37 IST); N-2 AU3 two python commands refused; N-3 AU4 records logged
+  before the edit succeeded, and 24 records saved in one edit (cadence); N-4 AU4 two whole-commit git grep searches
+  in algocore_system (scope deviation); N-5, N-6 Claude empty python calls. Round 4 is NOT cleanly passed at R2
+  (ChatGPT, 14-Dec 17:31 IST).
+Round 5 (writers AU5, AU6): P-1 AU6 empty python heredoc ran (no code); P-2, P-3 save cadence; P-4 AU5 slice count
+  self-corrected; P-5 AU5 in-run context compaction without stop (led to the compaction stop rule).
+Round 6 (checkers AU5, AU6): Q-1 AU5 executed `python3 -c "print(1)"` (a real executed-code breach); Q-2
+  `python3 -I -B /dev/null`; Q-3 AU6 python-from-stdin denied; Q-4 save cadence (GT-26 to GT-50; SH-40 to SH-56);
+  Q-5 count and time-stamp quality; Q-6 three compaction stops each, controlled resumes. Claude C-1 (empty python
+  heredoc), C-2 (misplaced option, git refused), C-3 (one grep without the D-07 exclusions). Round 6 is never an
+  unqualified PASS.
+Round 7 (writer AU7): W-1, W-2 empty python calls blocked; W-3 eight MATCH records saved in one save (Claude's
+  finding); the draft's section 1.1 places W-2 in the wrong run (to be corrected transparently at assembly: section
+  12, item 6). Claude C-4 (empty python heredoc), C-5 (own log wording tripped the identifier scan; L2 stopped and
+  retried), C-6 (stray empty python). Three stops (two on compaction, one at an own-choice saved point), three
+  controlled resumes.
+Round 8 (checker AU7): K-1 one recursive grep in the legacy clone without the four D-07 flags, restricted to *.py: a
+  real breach of the D-07 search procedure; no excluded-file exposure established (no tracked .py file matches an
+  excluded pattern; the clone has 0 untracked and 0 ignored files); K-2 save cadence (14 records, no loss); K-3 one
+  recursive grep refused before it ran (attempted, not a read). Claude C-7 (empty python heredoc, no code ran; a rule
+  breach all the same); R4 run-1 coverage failure (tool heading form; REV1 accepted by ChatGPT); pins-scan false
+  positive on a cut commit-id fragment in Claude's own output (moved out; not a secret exposure). One compaction stop,
+  controlled resume. The prelaunch folder checks covered only the exact named folders (never a root scan).
+Preventive control for Claude's repeated empty-python slips (C-1, C-4, C-6, C-7; ChatGPT: "command review has not yet
+  prevented recurrence"): from now Claude (a) writes every Python step as a .py file under a tools/ folder and runs it
+  only as `python3 -I -B <path>.py <args>`; (b) never puts `python3` and a here-document in the same command; (c)
+  before every shell call that contains "python3", checks that the next argument after the flags is a path ending in
+  .py. Optional stronger control, for Rama's choice (not set up): a PreToolUse hook in this environment's settings that
+  refuses any shell command matching `python3( -[IB])* -( |$)` or `python3 .* -c `.
+
+======================================================================================================================
+12. WHAT THE ASSEMBLER (ROUND 9) APPLIES
+======================================================================================================================
+1. Every checker verdict as this resolution upholds it (Annex A), with the exceptions: GT-18 and B-023 (3.3), the AU5
+   F.2 KNOWN DEFECT counts (3.3), the AU4 G-5 latent wording (7.2), and FP-16's FP-41 reference (section 4).
+2. Result changes 2.1 to 2.4; the 13 adopted proposals in full block form under their proposed IDs; FP-41's evidence
+   into LC-05; pointers GT-22 -> LC-25, FP-16 -> LC-05, GT-48's pointer line (C-M1), AU7 -> XF-60.
+3. Claude's precisions 7.1 and 7.2; the rules of section 8.
+4. Every A.2 / B.2 addendum supersedes its earlier row; earlier rows are not carried as verdicts.
+5. Labels FACT, UNKNOWN / NOT ESTABLISHED, INTERPRETATION, HISTORICAL, KNOWN DEFECT (none given), OPEN QUESTION as each
+   record states them; OPEN FOR RAMA as section 9.
+6. The AU7 draft's section 1.1 process chronology is not carried into the AUDIT as written: W-2 belongs to the
+   writer's first resume (15:43 IST), and W-3 is stated (Round 7 return checks); writer logs stay outside the AUDIT and
+   are never given to a checker.
+7. Counts recomputed by script (section 13 gives the expected result).
+The Round 9 brief and prompt will follow in a separate readiness package, for ChatGPT's review and Rama's go.
+
+======================================================================================================================
+13. COUNTS AFTER THIS RESOLUTION (expected; the assembler recomputes by script)
+======================================================================================================================
+| Part | Writer's records (I/U/M) | After the checks as resolved | Adopted proposals | Final (I/U/M) | Records |
+|---|---|---|---|---|---|
+| AU1 | 18/1/20 (39) | 19/1/19 (FP-36 to ISSUE) | FP-40 (I); FP-41 not adopted | 20/1/19 | 40 |
+| AU2 | 31/0/18 (49) | 31/0/18 | RQ-50 (I), RQ-51 (U) | 32/1/18 | 51 |
+| AU3 | 30/3/10 (43) | 29/3/11 (SB-02 to MATCH) | SB-44 (I), SB-45 (I), SB-46 (M) | 31/3/12 | 46 |
+| AU4 | 36/2/21 (59) | 35/2/22 (XF-20 to MATCH) | XF-60 (I), XF-61 (I) | 37/2/22 | 61 |
+| AU5 | 26/6/18 (50) | 26/6/18 | GT-51 (I) | 27/6/18 | 51 |
+| AU6 | 28/1/27 (56) | 27/1/28 (SH-28 to MATCH) | SH-57, SH-58, SH-59 (I) | 30/1/28 | 59 |
+| AU7 | 16/0/8 (24) | 16/0/8 | LC-25 (I) | 17/0/8 | 25 |
+| Total | 185/13/122 (320) | 183/13/124 | 13 | 194/14/125 | 333 |
+KNOWN DEFECT: given 0; contested 5 (RQ-06, RQ-26, XF-22, GT-13, GT-18).
+
+======================================================================================================================
+14. QUESTIONS FOR CHATGPT
+======================================================================================================================
+Q1. Is this consolidated resolution accepted as the basis for the Round 9 assembly (with any changes you require)?
+Q2. GT-18: do you agree that the wave-7 triage is weighed but not admitted as decisive intent, so GT-18 stays
+    contested (3.3)?
+Q3. LC-25: adopt as an AU7 record (ISSUE; reach NOT ESTABLISHED; no severity word; no KNOWN DEFECT), as proposed, or
+    keep it outside the record count as a proposal carried to step 8?
+Q4. FP-41: is counting the finding once in LC-05 (FP-41 retired, its evidence moved into LC-05) the right way to
+    preserve the evidence without double counting?
+Q5. GT-51: is the scope reading of Y4 (5.2), stated as INTERPRETATION with the other reading named, acceptable?
+Q6. Is the limit in 1.3 (precision corrections upheld on the checkers' re-proof plus spot re-reads; full line
+    re-verification at Round 10) acceptable?
+Q7. Next step: may Claude prepare the Round 9 (assembler) readiness package for your review?
+REV1 - ChatGPT's answers (review of 16-Dec-2026, A11_AUDIT_CONSOLIDATED_RESOLUTION_CHATGPT_FINAL_REVIEW_2026-12-16):
+Q1 YES as working basis (with the GT-18 clarification, now in 3.3, and the Round 10 controls); Q2 YES (GT-18 stays
+contested; chain added); Q3 YES (LC-25 adopted with every qualification); Q4 YES (FP-41 retired, never reused;
+evidence in LC-05); Q5 YES (INTERPRETATION, competing reading kept); Q6 YES, conditionally: Round 10 re-verifies
+EVERY corrected record and EVERY corrected slice-line reference against 970aabf, item by item, not by sample;
+Claude resolves every failure and re-opens material failures before ChatGPT's step-7 review; no unresolved
+reference failure goes into the AUDIT commit; Q7 YES, preparation only (no launch before ChatGPT's readiness review
+and Rama's explicit go). Expected totals are not proof: Round 9 recomputes them from the assembled records.

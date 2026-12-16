@@ -1,0 +1,341 @@
+part	id	row	checker_verdict	check_file_line	claude_resolution
+AU1	FP-01	main	CORRECTED (result unchanged: ISSUE, latent; KNOWN DEFECT considered, not given)	20	UPHELD as the check states it
+AU1	FP-02	main	CONFIRMED	21	ACCEPTED (CONFIRMED)
+AU1	FP-03	main	CORRECTED (result unchanged: ISSUE; adds a latent part)	22	UPHELD as the check states it
+AU1	FP-04	main	CORRECTED (result unchanged: ISSUE with MATCH parts)	23	UPHELD as the check states it
+AU1	FP-05	main	CORRECTED (result unchanged: ISSUE, latent; KNOWN DEFECT considered, not given)	24	UPHELD as the check states it
+AU1	FP-06	main	CORRECTED (result unchanged: ISSUE; KNOWN DEFECT considered, not given)	25	UPHELD as the check states it
+AU1	FP-07	main	CORRECTED (result unchanged: ISSUE; KNOWN DEFECT not considered, (a) fails)	26	UPHELD as the check states it
+AU1	FP-08	main	CONFIRMED	27	ACCEPTED (CONFIRMED)
+AU1	FP-09	main	CORRECTED (result unchanged: ISSUE, latent; KNOWN DEFECT (provisional) not supported, (c) fails)	28	UPHELD: KNOWN DEFECT (provisional) not supported, (c) fails (resolution 3.2)
+AU1	FP-10	main	CONFIRMED	29	ACCEPTED (CONFIRMED)
+AU1	FP-11	main	CORRECTED (result unchanged: ISSUE, minor, with a MATCH part)	30	UPHELD as the check states it
+AU1	FP-12	main	CONFIRMED	31	ACCEPTED (CONFIRMED)
+AU1	FP-13	main	CONFIRMED	32	ACCEPTED (CONFIRMED)
+AU1	FP-14	main	CONFIRMED	33	ACCEPTED (CONFIRMED)
+AU1	FP-15	main	CONFIRMED	34	ACCEPTED (CONFIRMED)
+AU1	FP-16	main	CORRECTED (result unchanged: UNKNOWN / NOT ESTABLISHED for what protects the position; a static part separated as proposed FP-41)	35	UPHELD; the separated static part is counted in LC-05, not as proposed FP-41 (resolution 4)
+AU1	FP-17	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU1	FP-18	main	CONFIRMED	37	ACCEPTED (CONFIRMED)
+AU1	FP-19	main	CORRECTED (result unchanged: ISSUE, latent; KNOWN DEFECT considered, not given)	38	UPHELD as the check states it
+AU1	FP-20	main	CORRECTED (result unchanged: MATCH with a recorded conflict; narrowed by proposed FP-40)	39	UPHELD as the check states it
+AU1	FP-21	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU1	FP-22	main	CORRECTED (result unchanged: MATCH, static; occurrence UNKNOWN)	41	UPHELD as the check states it
+AU1	FP-23	main	CONFIRMED	42	ACCEPTED (CONFIRMED)
+AU1	FP-24	main	CORRECTED (result unchanged: MATCH; narrowed by proposed FP-40)	43	UPHELD as the check states it
+AU1	FP-25	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU1	FP-26	main	CONFIRMED	45	ACCEPTED (CONFIRMED)
+AU1	FP-27	main	CONFIRMED	46	ACCEPTED (CONFIRMED)
+AU1	FP-28	main	CORRECTED (result unchanged: MATCH)	47	UPHELD as the check states it
+AU1	FP-29	main	CONFIRMED	48	ACCEPTED (CONFIRMED)
+AU1	FP-30	main	CONFIRMED	49	ACCEPTED (CONFIRMED)
+AU1	FP-31	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU1	FP-32	main	CONFIRMED	51	ACCEPTED (CONFIRMED)
+AU1	FP-33	main	CONFIRMED	52	ACCEPTED (CONFIRMED)
+AU1	FP-34	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU1	FP-35	main	CONFIRMED	54	ACCEPTED (CONFIRMED)
+AU1	FP-36	main	CORRECTED — RESULT CHANGES TO ISSUE (with a MATCH part)	55	UPHELD: RESULT CHANGES TO ISSUE with a MATCH part (resolution 2.1)
+AU1	FP-37	main	CONFIRMED	56	ACCEPTED (CONFIRMED)
+AU1	FP-38	main	CONFIRMED	57	ACCEPTED (CONFIRMED)
+AU1	FP-39	main	CONFIRMED	58	ACCEPTED (CONFIRMED)
+AU2	RQ-01	main	CORRECTED	19	UPHELD as the check states it
+AU2	RQ-02	main	CONFIRMED	20	ACCEPTED (CONFIRMED)
+AU2	RQ-03	main	CORRECTED	21	UPHELD as the check states it
+AU2	RQ-04	main	CORRECTED	22	UPHELD as the check states it
+AU2	RQ-05	main	CORRECTED	23	UPHELD as the check states it
+AU2	RQ-06	main	CORRECTED	24	UPHELD: Depends on -> none (resolution 6, AU2)
+AU2	RQ-07	main	CORRECTED	25	UPHELD: KNOWN DEFECT (provisional) not supported, (c) not established; latent (resolution 3.1)
+AU2	RQ-08	main	CORRECTED	26	UPHELD as the check states it
+AU2	RQ-09	main	CORRECTED	27	UPHELD as the check states it
+AU2	RQ-10	main	CORRECTED	28	UPHELD as the check states it
+AU2	RQ-11	main	CORRECTED	29	UPHELD as the check states it
+AU2	RQ-12	main	CONFIRMED	30	ACCEPTED (CONFIRMED)
+AU2	RQ-13	main	CORRECTED	31	UPHELD as the check states it
+AU2	RQ-14	main	CORRECTED	32	UPHELD as the check states it
+AU2	RQ-15	main	CORRECTED	33	UPHELD as the check states it
+AU2	RQ-16	main	CONFIRMED	34	ACCEPTED (CONFIRMED)
+AU2	RQ-17	main	CORRECTED	35	UPHELD as the check states it
+AU2	RQ-18	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU2	RQ-19	main	CONFIRMED	37	ACCEPTED (CONFIRMED)
+AU2	RQ-20	main	CORRECTED	38	UPHELD as the check states it
+AU2	RQ-21	main	CORRECTED	39	UPHELD as the check states it
+AU2	RQ-22	main	CORRECTED	40	UPHELD as the check states it
+AU2	RQ-23	main	CORRECTED	41	UPHELD as the check states it
+AU2	RQ-24	main	CORRECTED	42	UPHELD as the check states it
+AU2	RQ-25	main	CONFIRMED	43	ACCEPTED (CONFIRMED)
+AU2	RQ-26	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU2	RQ-27	main	CORRECTED	45	UPHELD as the check states it
+AU2	RQ-28	main	CONFIRMED	46	ACCEPTED (CONFIRMED)
+AU2	RQ-29	main	CORRECTED	47	UPHELD as the check states it
+AU2	RQ-30	main	CONFIRMED	48	ACCEPTED (CONFIRMED)
+AU2	RQ-31	main	CORRECTED	49	UPHELD as the check states it
+AU2	RQ-32	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU2	RQ-33	main	CONFIRMED	51	ACCEPTED (CONFIRMED)
+AU2	RQ-34	main	CONFIRMED	52	ACCEPTED (CONFIRMED)
+AU2	RQ-35	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU2	RQ-36	main	CONFIRMED	54	ACCEPTED (CONFIRMED)
+AU2	RQ-37	main	CONFIRMED	55	ACCEPTED (CONFIRMED)
+AU2	RQ-38	main	CONFIRMED	56	ACCEPTED (CONFIRMED)
+AU2	RQ-39	main	CONFIRMED	57	ACCEPTED (CONFIRMED)
+AU2	RQ-40	main	CONFIRMED	58	ACCEPTED (CONFIRMED)
+AU2	RQ-41	main	CONFIRMED	59	ACCEPTED (CONFIRMED)
+AU2	RQ-42	main	CONFIRMED	60	ACCEPTED (CONFIRMED)
+AU2	RQ-43	main	CONFIRMED	61	ACCEPTED (CONFIRMED)
+AU2	RQ-44	main	CONFIRMED	62	ACCEPTED (CONFIRMED)
+AU2	RQ-45	main	CONFIRMED	63	ACCEPTED (CONFIRMED)
+AU2	RQ-46	main	CONFIRMED	64	ACCEPTED (CONFIRMED)
+AU2	RQ-47	main	CONFIRMED	65	ACCEPTED (CONFIRMED)
+AU2	RQ-48	main	CORRECTED	66	UPHELD as the check states it
+AU2	RQ-49	main	CONFIRMED	67	ACCEPTED (CONFIRMED)
+AU3	SB-01	main	CONFIRMED	20	ACCEPTED (CONFIRMED)
+AU3	SB-02	main	CORRECTED — RESULT CHANGES TO MATCH (with a recorded conflict)	21	UPHELD: RESULT CHANGES TO MATCH with a recorded conflict (resolution 2.2)
+AU3	SB-03	main	CORRECTED (result unchanged: ISSUE with a MATCH part)	22	UPHELD as the check states it
+AU3	SB-04	main	"CORRECTED (result stays ISSUE; the MATCH part becomes an ISSUE part, so the record is no longer ""with a MATCH part"")"	23	UPHELD as the check states it
+AU3	SB-05	main	CONFIRMED	24	ACCEPTED (CONFIRMED)
+AU3	SB-06	main	CORRECTED (result unchanged: ISSUE with a MATCH part)	25	UPHELD as the check states it
+AU3	SB-07	main	CORRECTED (result unchanged: ISSUE with a MATCH part; KNOWN DEFECT condition (d) changes)	26	UPHELD as the check states it
+AU3	SB-08	main	CORRECTED (result unchanged: ISSUE)	27	UPHELD as the check states it
+AU3	SB-09	main	CONFIRMED	28	ACCEPTED (CONFIRMED)
+AU3	SB-10	main	CONFIRMED	29	ACCEPTED (CONFIRMED)
+AU3	SB-11	main	CONFIRMED	30	ACCEPTED (CONFIRMED)
+AU3	SB-12	main	CORRECTED (result unchanged: ISSUE)	31	UPHELD as the check states it
+AU3	SB-13	main	CONFIRMED	32	ACCEPTED (CONFIRMED)
+AU3	SB-14	main	CONFIRMED	33	ACCEPTED (CONFIRMED)
+AU3	SB-15	main	CORRECTED (result unchanged: ISSUE; owner field only)	34	UPHELD as the check states it
+AU3	SB-16	main	CORRECTED (result unchanged: ISSUE)	35	UPHELD as the check states it
+AU3	SB-17	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU3	SB-18	main	CORRECTED (result unchanged: ISSUE with MATCH parts)	37	UPHELD as the check states it
+AU3	SB-19	main	CORRECTED (result stays ISSUE; it gains a MATCH part)	38	UPHELD as the check states it
+AU3	SB-20	main	CORRECTED (result unchanged: ISSUE with a MATCH part; the ISSUE part narrowed)	39	UPHELD as the check states it
+AU3	SB-21	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU3	SB-22	main	CONFIRMED	41	ACCEPTED (CONFIRMED)
+AU3	SB-23	main	CONFIRMED	42	ACCEPTED (CONFIRMED)
+AU3	SB-24	main	CORRECTED (result unchanged: ISSUE with a MATCH part)	43	UPHELD as the check states it
+AU3	SB-25	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU3	SB-26	main	CONFIRMED	45	ACCEPTED (CONFIRMED)
+AU3	SB-27	main	CONFIRMED	46	ACCEPTED (CONFIRMED)
+AU3	SB-28	main	CONFIRMED	47	ACCEPTED (CONFIRMED)
+AU3	SB-29	main	CONFIRMED	48	ACCEPTED (CONFIRMED)
+AU3	SB-30	main	CONFIRMED	49	ACCEPTED (CONFIRMED)
+AU3	SB-31	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU3	SB-32	main	CONFIRMED	51	ACCEPTED (CONFIRMED)
+AU3	SB-33	main	CORRECTED (result unchanged: UNKNOWN / NOT ESTABLISHED)	52	UPHELD as the check states it
+AU3	SB-34	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU3	SB-35	main	CONFIRMED	54	ACCEPTED (CONFIRMED)
+AU3	SB-36	main	CORRECTED (result unchanged: MATCH)	55	UPHELD as the check states it
+AU3	SB-37	main	CONFIRMED	56	ACCEPTED (CONFIRMED)
+AU3	SB-38	main	CONFIRMED	57	ACCEPTED (CONFIRMED)
+AU3	SB-39	main	CONFIRMED	58	ACCEPTED (CONFIRMED)
+AU3	SB-40	main	CORRECTED (result unchanged: MATCH)	59	UPHELD as the check states it
+AU3	SB-41	main	CONFIRMED	60	ACCEPTED (CONFIRMED)
+AU3	SB-42	main	CONFIRMED	61	ACCEPTED (CONFIRMED)
+AU3	SB-43	main	CONFIRMED	62	ACCEPTED (CONFIRMED)
+AU4	XF-01	main	CONFIRMED	22	ACCEPTED (CONFIRMED)
+AU4	XF-02	main	CONFIRMED	23	ACCEPTED (CONFIRMED)
+AU4	XF-03	main	CONFIRMED	24	ACCEPTED (CONFIRMED)
+AU4	XF-04	main	CONFIRMED	25	ACCEPTED (CONFIRMED)
+AU4	XF-05	main	CONFIRMED	26	ACCEPTED (CONFIRMED)
+AU4	XF-06	main	CONFIRMED	27	ACCEPTED (CONFIRMED)
+AU4	XF-07	main	CONFIRMED	28	ACCEPTED (CONFIRMED)
+AU4	XF-08	main	CONFIRMED	29	ACCEPTED (CONFIRMED)
+AU4	XF-09	main	CORRECTED	30	UPHELD: Depends on -> none (resolution 6, AU4)
+AU4	XF-10	main	CONFIRMED	31	ACCEPTED (CONFIRMED)
+AU4	XF-11	main	CONFIRMED	32	ACCEPTED (CONFIRMED)
+AU4	XF-12	main	CONFIRMED	33	ACCEPTED (CONFIRMED)
+AU4	XF-13	main	CONFIRMED	34	ACCEPTED (CONFIRMED)
+AU4	XF-14	main	CONFIRMED	35	ACCEPTED (CONFIRMED)
+AU4	XF-15	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU4	XF-16	main	CONFIRMED	37	ACCEPTED (CONFIRMED)
+AU4	XF-17	main	CONFIRMED	38	ACCEPTED (CONFIRMED)
+AU4	XF-18	main	CONFIRMED	39	ACCEPTED (CONFIRMED)
+AU4	XF-19	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU4	XF-20	main	CORRECTED	41	UPHELD: RESULT CHANGES TO MATCH, A11 side (resolution 2.3)
+AU4	XF-21	main	CONFIRMED	42	ACCEPTED (CONFIRMED)
+AU4	XF-22	main	CORRECTED	43	UPHELD: contested on attribution, not (d) (resolution 3.4)
+AU4	XF-23	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU4	XF-24	main	CONFIRMED	45	ACCEPTED (CONFIRMED)
+AU4	XF-25	main	CONFIRMED	46	ACCEPTED (CONFIRMED)
+AU4	XF-26	main	CORRECTED	47	UPHELD as the check states it
+AU4	XF-27	main	CONFIRMED	48	ACCEPTED (CONFIRMED)
+AU4	XF-28	main	CONFIRMED	49	ACCEPTED (CONFIRMED)
+AU4	XF-29	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU4	XF-30	main	CONFIRMED	51	ACCEPTED (CONFIRMED)
+AU4	XF-31	main	CONFIRMED	52	ACCEPTED (CONFIRMED)
+AU4	XF-32	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU4	XF-33	main	CONFIRMED	54	ACCEPTED (CONFIRMED)
+AU4	XF-34	main	CONFIRMED	55	ACCEPTED (CONFIRMED)
+AU4	XF-35	main	CORRECTED	56	UPHELD as the check states it
+AU4	XF-36	main	CORRECTED	57	UPHELD as the check states it
+AU4	XF-37	main	CONFIRMED	58	ACCEPTED (CONFIRMED)
+AU4	XF-38	main	CONFIRMED	59	ACCEPTED (CONFIRMED)
+AU4	XF-39	main	CONFIRMED	60	ACCEPTED (CONFIRMED)
+AU4	XF-40	main	CONFIRMED	61	ACCEPTED (CONFIRMED)
+AU4	XF-41	main	CONFIRMED	62	ACCEPTED (CONFIRMED)
+AU4	XF-42	main	CONFIRMED	63	ACCEPTED (CONFIRMED)
+AU4	XF-43	main	CONFIRMED	64	ACCEPTED (CONFIRMED)
+AU4	XF-44	main	CONFIRMED	65	ACCEPTED (CONFIRMED)
+AU4	XF-45	main	CONFIRMED	66	ACCEPTED (CONFIRMED)
+AU4	XF-46	main	CONFIRMED	67	ACCEPTED (CONFIRMED)
+AU4	XF-47	main	CONFIRMED	68	ACCEPTED (CONFIRMED)
+AU4	XF-48	main	CORRECTED	69	UPHELD as the check states it
+AU4	XF-49	main	CONFIRMED	70	ACCEPTED (CONFIRMED)
+AU4	XF-50	main	CONFIRMED	71	ACCEPTED (CONFIRMED)
+AU4	XF-51	main	CONFIRMED	72	ACCEPTED (CONFIRMED)
+AU4	XF-52	main	CONFIRMED	73	ACCEPTED (CONFIRMED)
+AU4	XF-53	main	CONFIRMED	74	ACCEPTED (CONFIRMED)
+AU4	XF-54	main	CONFIRMED	75	ACCEPTED (CONFIRMED)
+AU4	XF-55	main	CONFIRMED	76	ACCEPTED (CONFIRMED)
+AU4	XF-56	main	CONFIRMED	77	ACCEPTED (CONFIRMED)
+AU4	XF-57	main	CONFIRMED	78	ACCEPTED (CONFIRMED)
+AU4	XF-58	main	CONFIRMED	79	ACCEPTED (CONFIRMED)
+AU4	XF-59	main	CONFIRMED	80	ACCEPTED (CONFIRMED)
+AU5	GT-01	main	CORRECTED	24	UPHELD as the check states it
+AU5	GT-02	main	CONFIRMED	25	ACCEPTED (CONFIRMED)
+AU5	GT-03	main	CONFIRMED	26	ACCEPTED (CONFIRMED)
+AU5	GT-04	main	CONFIRMED	27	ACCEPTED (CONFIRMED)
+AU5	GT-05	main	CONFIRMED	28	ACCEPTED (CONFIRMED)
+AU5	GT-06	main	CORRECTED	29	UPHELD as the check states it
+AU5	GT-07	main	CONFIRMED	30	ACCEPTED (CONFIRMED)
+AU5	GT-08	main	CORRECTED	31	UPHELD as the check states it
+AU5	GT-09	main	CORRECTED	32	UPHELD as the check states it
+AU5	GT-10	main	CORRECTED	33	UPHELD as the check states it
+AU5	GT-11	main	CONFIRMED	34	ACCEPTED (CONFIRMED)
+AU5	GT-12	main	CONFIRMED	35	ACCEPTED (CONFIRMED)
+AU5	GT-13	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU5	GT-14	main	CONFIRMED	37	ACCEPTED (CONFIRMED)
+AU5	GT-15	main	CONFIRMED	38	ACCEPTED (CONFIRMED)
+AU5	GT-16	main	CONFIRMED	39	ACCEPTED (CONFIRMED)
+AU5	GT-17	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU5	GT-18	main	CORRECTED	41	NOT UPHELD for the KNOWN DEFECT change (stays contested; resolution 3.3); other precisions UPHELD
+AU5	GT-19	main	CONFIRMED	42	ACCEPTED (CONFIRMED)
+AU5	GT-20	main	CONFIRMED	43	ACCEPTED (CONFIRMED)
+AU5	GT-21	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU5	GT-22	main	CORRECTED	45	UPHELD as the check states it
+AU5	GT-23	main	CORRECTED	46	UPHELD as the check states it
+AU5	GT-24	main	CONFIRMED	47	ACCEPTED (CONFIRMED)
+AU5	GT-25	main	CORRECTED	48	UPHELD as the check states it
+AU5	GT-26	main	CONFIRMED	49	ACCEPTED (CONFIRMED)
+AU5	GT-27	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU5	GT-28	main	CORRECTED	51	UPHELD as the check states it
+AU5	GT-29	main	CONFIRMED	52	ACCEPTED (CONFIRMED)
+AU5	GT-30	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU5	GT-31	main	CONFIRMED	54	ACCEPTED (CONFIRMED)
+AU5	GT-32	main	CORRECTED	55	UPHELD as the check states it
+AU5	GT-33	main	CORRECTED	56	UPHELD as the check states it
+AU5	GT-34	main	CONFIRMED	57	ACCEPTED (CONFIRMED)
+AU5	GT-35	main	CORRECTED	58	UPHELD as the check states it
+AU5	GT-36	main	CONFIRMED	59	ACCEPTED (CONFIRMED)
+AU5	GT-37	main	CONFIRMED	60	ACCEPTED (CONFIRMED)
+AU5	GT-38	main	CONFIRMED	61	ACCEPTED (CONFIRMED)
+AU5	GT-39	main	CONFIRMED	62	ACCEPTED (CONFIRMED)
+AU5	GT-40	main	CONFIRMED	63	ACCEPTED (CONFIRMED)
+AU5	GT-41	main	CONFIRMED	64	ACCEPTED (CONFIRMED)
+AU5	GT-42	main	CONFIRMED	65	ACCEPTED (CONFIRMED)
+AU5	GT-43	main	CONFIRMED	66	ACCEPTED (CONFIRMED)
+AU5	GT-44	main	CONFIRMED	67	ACCEPTED (CONFIRMED)
+AU5	GT-45	main	CONFIRMED	68	ACCEPTED (CONFIRMED)
+AU5	GT-46	main	CONFIRMED	69	ACCEPTED (CONFIRMED)
+AU5	GT-47	main	CONFIRMED	70	ACCEPTED (CONFIRMED)
+AU5	GT-48	main	CONFIRMED	71	ACCEPTED (CONFIRMED)
+AU5	GT-49	main	CONFIRMED	72	ACCEPTED (CONFIRMED)
+AU5	GT-50	main	CONFIRMED	73	ACCEPTED (CONFIRMED)
+AU6	SH-01	main	CORRECTED (wording only; result ISSUE unchanged)	22	UPHELD as the check states it
+AU6	SH-02	main	CONFIRMED	23	ACCEPTED (CONFIRMED)
+AU6	SH-03	main	CONFIRMED (with a note on the KNOWN DEFECT reasoning)	24	ACCEPTED (CONFIRMED)
+AU6	SH-04	main	CORRECTED (owner field)	25	UPHELD as the check states it
+AU6	SH-05	main	CONFIRMED	26	ACCEPTED (CONFIRMED)
+AU6	SH-06	main	CORRECTED (one line reference; result ISSUE unchanged)	28	UPHELD as the check states it
+AU6	SH-07	main	CONFIRMED (with a note on the KNOWN DEFECT reading)	29	ACCEPTED (CONFIRMED)
+AU6	SH-08	main	CONFIRMED	30	ACCEPTED (CONFIRMED)
+AU6	SH-09	main	CORRECTED (intent sources and basis; result ISSUE with MATCH part unchanged)	31	UPHELD as the check states it
+AU6	SH-10	main	CORRECTED (evidence; result ISSUE unchanged)	32	UPHELD as the check states it
+AU6	SH-11	main	CORRECTED (one line reference; result ISSUE unchanged)	34	UPHELD as the check states it
+AU6	SH-12	main	"CORRECTED (owner field and area line; result ISSUE and ""minor"" unchanged)"	35	UPHELD as the check states it
+AU6	SH-13	main	"CORRECTED (severity: ""minor"" not supported; result ISSUE and ""latent"" unchanged)"	36	UPHELD as the check states it
+AU6	SH-14	main	CORRECTED (one count; result ISSUE unchanged)	37	UPHELD as the check states it
+AU6	SH-15	main	CORRECTED (intent source and test facts; result ISSUE unchanged, with a second reading noted)	38	UPHELD for the facts and the source; writer's ISSUE kept, second reading noted (resolution 5.4)
+AU6	SH-16	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU6	SH-17	main	CONFIRMED	41	ACCEPTED (CONFIRMED)
+AU6	SH-18	main	CONFIRMED (with a note)	42	ACCEPTED (CONFIRMED)
+AU6	SH-19	main	CORRECTED (one line reference, plus a completeness note; result ISSUE unchanged)	43	UPHELD as the check states it
+AU6	SH-20	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU6	SH-21	main	CONFIRMED (with a note)	46	ACCEPTED (CONFIRMED)
+AU6	SH-22	main	CONFIRMED (open point 1; with a note)	47	ACCEPTED (CONFIRMED)
+AU6	SH-23	main	CONFIRMED	48	ACCEPTED (CONFIRMED)
+AU6	SH-24	main	CONFIRMED (with a note)	49	ACCEPTED (CONFIRMED)
+AU6	SH-25	main	CONFIRMED	50	ACCEPTED (CONFIRMED)
+AU6	SH-26	main	CONFIRMED	52	ACCEPTED (CONFIRMED)
+AU6	SH-27	main	CONFIRMED	53	ACCEPTED (CONFIRMED)
+AU6	SH-28	main	NOT SUPPORTED (RESULT CHANGES TO MATCH for A11's side; A03 Q-22 unchanged)	54	UPHELD: RESULT CHANGES TO MATCH, A11 side (resolution 2.4)
+AU6	SH-29	main	CONFIRMED (open point 9; with a note)	55	ACCEPTED (CONFIRMED)
+AU6	SH-30	main	CONFIRMED (open point 3, tracker part)	57	ACCEPTED (CONFIRMED)
+AU6	SH-31	main	CORRECTED (result form; open point 8)	58	UPHELD as the check states it
+AU6	SH-32	main	CONFIRMED	59	ACCEPTED (CONFIRMED)
+AU6	SH-33	main	CONFIRMED	60	ACCEPTED (CONFIRMED)
+AU6	SH-34	main	CONFIRMED	61	ACCEPTED (CONFIRMED)
+AU6	SH-35	main	CONFIRMED	63	ACCEPTED (CONFIRMED)
+AU6	SH-36	main	CONFIRMED	64	ACCEPTED (CONFIRMED)
+AU6	SH-37	main	CONFIRMED	65	ACCEPTED (CONFIRMED)
+AU6	SH-38	main	CONFIRMED	66	ACCEPTED (CONFIRMED)
+AU6	SH-39	main	CONFIRMED	67	ACCEPTED (CONFIRMED)
+AU6	SH-40	main	CONFIRMED	69	ACCEPTED (CONFIRMED)
+AU6	SH-41	main	CONFIRMED	70	ACCEPTED (CONFIRMED)
+AU6	SH-42	main	CONFIRMED	71	ACCEPTED (CONFIRMED)
+AU6	SH-43	main	CONFIRMED	72	ACCEPTED (CONFIRMED)
+AU6	SH-44	main	CONFIRMED	73	ACCEPTED (CONFIRMED)
+AU6	SH-45	main	CONFIRMED	75	ACCEPTED (CONFIRMED)
+AU6	SH-46	main	CONFIRMED	76	ACCEPTED (CONFIRMED)
+AU6	SH-47	main	CONFIRMED	77	ACCEPTED (CONFIRMED)
+AU6	SH-48	main	CONFIRMED (with a note)	78	ACCEPTED (CONFIRMED)
+AU6	SH-49	main	CONFIRMED	79	ACCEPTED (CONFIRMED)
+AU6	SH-50	main	CONFIRMED	81	ACCEPTED (CONFIRMED)
+AU6	SH-51	main	CONFIRMED	82	ACCEPTED (CONFIRMED)
+AU6	SH-52	main	CONFIRMED	83	ACCEPTED (CONFIRMED)
+AU6	SH-53	main	CONFIRMED	84	ACCEPTED (CONFIRMED)
+AU6	SH-54	main	CONFIRMED (with a note)	85	ACCEPTED (CONFIRMED)
+AU6	SH-55	main	CONFIRMED	87	ACCEPTED (CONFIRMED)
+AU6	SH-56	main	CONFIRMED (with a note)	88	ACCEPTED (CONFIRMED)
+AU6	SH-01	addendum	CORRECTED (unchanged; a further note)	103	UPHELD as the check states it
+AU6	SH-04	addendum	CORRECTED (unchanged; erratum in the checker's note)	104	UPHELD as the check states it
+AU6	SH-18	addendum	"CORRECTED (KNOWN DEFECT consideration; result ISSUE, ""not latent"" and the withheld ""minor"" unchanged)"	105	UPHELD as the check states it
+AU6	SH-46	addendum	CORRECTED (result form and intent sources; RESULT UNCHANGED, MATCH for the parts named)	106	UPHELD as the check states it
+AU6	SH-47	addendum	CORRECTED (intent sources and result form; RESULT UNCHANGED, MATCH)	107	UPHELD as the check states it
+AU7	LC-01	main	CORRECTED (result unchanged: ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)	21	UPHELD as the check states it
+AU7	LC-02	main	CORRECTED (precision only; result unchanged: ISSUE, with MATCH parts; runtime UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)	22	UPHELD as the check states it
+AU7	LC-03	main	CONFIRMED	23	ACCEPTED (CONFIRMED)
+AU7	LC-04	main	CORRECTED (form only; result unchanged: ISSUE, latent; KNOWN DEFECT considered, not given)	24	UPHELD as the check states it
+AU7	LC-05	main	CORRECTED (result unchanged: ISSUE; protection of the position UNKNOWN / NOT ESTABLISHED; KNOWN DEFECT considered, not given)	25	UPHELD; also receives FP-41's evidence (resolution 4, 5.6)
+AU7	LC-06	main	CORRECTED (result unchanged: ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)	26	UPHELD as the check states it
+AU7	LC-07	main	CONFIRMED	27	ACCEPTED (CONFIRMED)
+AU7	LC-08	main	CONFIRMED	28	ACCEPTED (CONFIRMED)
+AU7	LC-09	main	CONFIRMED	29	ACCEPTED (CONFIRMED)
+AU7	LC-10	main	CORRECTED (form only; result unchanged: ISSUE, latent; KNOWN DEFECT considered, not given)	30	UPHELD as the check states it
+AU7	LC-11	main	CORRECTED (result unchanged: ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)	31	UPHELD: restart boundary (resolution 5.7)
+AU7	LC-12	main	CORRECTED (precision; result unchanged: ISSUE, latent, with a MATCH part; KNOWN DEFECT considered, not given)	32	UPHELD as the check states it
+AU7	LC-13	main	CONFIRMED	33	ACCEPTED (CONFIRMED)
+AU7	LC-14	main	CORRECTED (form only; result unchanged: ISSUE, with the unreached modules labelled; KNOWN DEFECT considered, not given)	34	UPHELD as the check states it
+AU7	LC-15	main	CORRECTED (form only; result unchanged: ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)	35	UPHELD as the check states it
+AU7	LC-16	main	CONFIRMED	36	ACCEPTED (CONFIRMED)
+AU7	LC-17	main	CORRECTED (precision; result unchanged: MATCH)	37	UPHELD, with Claude's precision 7.1 (caller list completed)
+AU7	LC-18	main	CONFIRMED	38	ACCEPTED (CONFIRMED)
+AU7	LC-19	main	CONFIRMED	39	ACCEPTED (CONFIRMED)
+AU7	LC-20	main	CONFIRMED	40	ACCEPTED (CONFIRMED)
+AU7	LC-21	main	CONFIRMED	41	ACCEPTED (CONFIRMED)
+AU7	LC-22	main	CONFIRMED	42	ACCEPTED (CONFIRMED)
+AU7	LC-23	main	CONFIRMED	43	ACCEPTED (CONFIRMED)
+AU7	LC-24	main	CONFIRMED	44	ACCEPTED (CONFIRMED)
+AU7	LC-06	addendum	CORRECTED (supersedes the Section A row's change list by adding change (3); result unchanged: ISSUE, with a MATCH part; KNOWN DEFECT considered, not given)	50	UPHELD: P7-S130 clause-level mark (resolution 5.8, rule 8.1)
+AU1	FP-40	proposed	proposed by the check (section C)		ADOPTED: ISSUE
+AU1	FP-41	proposed	proposed by the check (section C)		NOT ADOPTED as a separate record: counted once in LC-05; ID retired
+AU2	RQ-50	proposed	proposed by the check (section C)		ADOPTED: ISSUE, not minor
+AU2	RQ-51	proposed	proposed by the check (section C)		ADOPTED: UNKNOWN / NOT ESTABLISHED with a MATCH part
+AU3	SB-44	proposed	proposed by the check (section C)		ADOPTED: ISSUE, latent
+AU3	SB-45	proposed	proposed by the check (section C)		ADOPTED: ISSUE, latent
+AU3	SB-46	proposed	proposed by the check (section C)		ADOPTED: MATCH with a recorded conflict (alternative ISSUE recorded)
+AU4	XF-60	proposed	proposed by the check (section C)		ADOPTED in AU4: ISSUE, latent (switch only, resolution 7.2)
+AU4	XF-61	proposed	proposed by the check (section C)		ADOPTED: ISSUE; runtime part UNKNOWN
+AU5	GT-51	proposed	proposed by the check (section C)		ADOPTED: ISSUE with a MATCH part, latent; Y4 scope as INTERPRETATION
+AU6	SH-57	proposed	proposed by the check (section C)		ADOPTED: ISSUE, latent; thread proof resolution 5.3
+AU6	SH-58	proposed	proposed by the check (section C)		ADOPTED: ISSUE; runtime effect UNKNOWN / NOT ESTABLISHED
+AU6	SH-59	proposed	proposed by the check (section C)		ADOPTED: ISSUE, latent
+AU7	LC-25	proposed	proposed by the check (section C)		ADOPTED (flagged, Q3): ISSUE; reach NOT ESTABLISHED; no severity word; no KNOWN DEFECT

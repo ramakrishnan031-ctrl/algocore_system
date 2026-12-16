@@ -1,0 +1,698 @@
+# A11 AUDIT coverage keys (Round 9), made by make_keys_r9.py from the allocation manifest REV2: one line per manifest
+# line of sections A to H, in manifest order. Form: <key> | <manifest section> | <AUDIT part(s)> | <manifest line text,
+# truncated; the manifest and the STUDY govern>. G and H keys are numbered here (the manifest gives those lines no ID).
+# Counts: A 197, B 169, C 29, D 18, E 140, F 38, G 99, H 4; total 694.
+A-001 | A | AU7 | P7-S118 point 1 | AU7 | An exception outside the exit-fill handler's tries leaves the trade open with no fill-map entry 
+A-002 | A | AU7 | P7-S118 point 2 | AU7 | One exception in a fired exit retry loses every entry collected in that batch (P7-S091 row 6).
+A-003 | A | AU7 | P7-S118 point 3 | AU7 | The emergency exit's price step lies outside its tries; an infinite LTP leaves no emergency orde
+A-004 | A | AU7 | P7-S118 point 4 | AU7 | CGM's payload reads before the parse step's try abort the whole pass, against "Returns None if u
+A-005 | A | AU7 | P7-S118 point 5 | AU7 | Rate-limit errors during shutdown route a first placement to the emergency exit and the hard kil
+A-006 | A | AU7 | P7-S118 point 6 | AU7 | Logged-only handlers raise no operator alert in-process (P7-S093).
+A-007 | A | AU7 | P7-S118 point 7 | AU7 | CHECK9's cascade guard counts only EOD MARKET rows, while the emergency exit stores a LIMIT row 
+A-008 | A | AU7 | P7-S118 point 8 | AU7 | A DELIVERY trade closed by an OP exit leg is costed and released as MIS/INTRADAY (P7-S056).
+A-009 | A | AU7 | P7-S118 point 9 | AU7 | GTT closes leave `closure_source` NULL (P7-S057).
+A-010 | A | AU7 | P7-S118 point 10 | AU7 | The recovery adopt's TGT flag is cleared by TRM's first attempt ("skipped_no_sl") before G5b pl
+A-011 | A | AU7 | P7-S118 point 11 | AU7 | CHECK4 leaves a partially closed trade SL-only (P7-S047), unless the exit retry's TGT-only call
+A-012 | A | AU7 | P7-S118 point 12 | AU7 | The A11 managers stop before the order monitor and the feed; SR's queued tasks can run after `s
+A-013 | A | AU7 | P7-S118 point 13 | AU7 | The raw EXITING writes carry no from-state predicate (P7-S009, P7-S021).
+A-014 | A | AU7 | P7-S118 point 14 | AU7 | The tick sources differ for NaN, infinite and unknown-symbol ticks, and two rounding implementa
+A-015 | A | AU7 | P7-S118 point 15 | AU7 | No A11 exit path tests for a non-finite price (P7-S102).
+A-016 | A | AU7 | P7-S118 point 16 | AU7 | `smart_tgt.enabled`'s stated intent is not applied (P7-S068).
+A-017 | A | AU7 | P7-S118 point 17 | AU7 | Status sets written as literals differ between A11 modules (P7-S111; unreached modules).
+A-018 | A | AU7 | P7-S118 point 18 | AU7 | A broker action precedes its local record on every A11 placement, so a stop between them leaves
+A-019 | A | AU1 | P1-S159 (a) | AU1 | intent texts against code on a target failure: LIM's OPL3 and `place_exits` docstring say raise; the
+A-020 | A | AU1 | P1-S159 (b) | AU1 | the CRITICAL "position has no protection" log and the emergency exit while an SL accepted by the sam
+A-021 | A | AU1 | P1-S159 (c) | AU1 | the SL-only verdict "SL standing; TGT retry queued" written whatever the helper did (P1-S091), and t
+A-022 | A | AU1 | P1-S159 (d) | AU1 | the after-check: it reads only the rows just written, from the same values; the docstring's "mirror 
+A-023 | A | AU1 | P1-S159 (e) | AU1 | failure routes that leave accepted orders unrecorded and uncancelled (resolver None, tracking failur
+A-024 | A | AU1 | P1-S159 (f) | AU1 | the hard-kill helper: the "LIMIT_TRIPLE ... `_place_limit_triple_exits`" label at the CO calls (P1-S
+A-025 | A | AU1 | P1-S159 (g) | AU1 | `_circuit_limits` failing at DEBUG, leaving the legs unclamped and unchecked (P1-S083)
+A-026 | A | AU1 | P1-S159 (h) | AU1 | the one-argument cancel call at OP L3267 (P1-S055; the KNOWN DEFECT (provisional) label is not suppo
+A-027 | A | AU1 | P1-S159 (i) | AU1 | LIM catching only BrokerError around the adapter calls, so a ValueError or RateLimitAbortedError fro
+A-028 | A | AU1 | P1-S159 (j) | AU1 | configuration texts: `smart_tgt.enabled` described as a gate, read for the alert text (OP L1749) and
+A-029 | A | AU1 | P1-S159 (k) | AU1 | docstring and class texts: CO's "tgt_order_type" field (P1-S067); ExitLegsResult's "both legs are pr
+A-030 | A | AU1 | P1-S159 (l) | AU1 | the retry flag: written through a private attribute, its row count unread, and not selected by the r
+A-031 | A | AU1 | P1-S159 (m) | AU1 | alert texts against the protective state: "ORDER PLACED" tick marks before protection exists, "SL pl
+A-032 | A | AU1 | P1-S159 (n) | AU1 | absent input checks before placement: fill price, stop side and sign, target sign, quantity type, ex
+A-033 | A | AU1 | P1-S159 (o) | AU1 | a 0.0 fill on a LONG trade can be recorded `exits_verified = 1` with a clamp note (P1-S146)
+A-034 | A | AU1 | P1-S159 (p) | AU1 | after a restart an entry fill gets no first protection from OP because ENTRY rows are not rehydrated
+A-035 | A | AU1 | P1-S159 (q) | AU1 | the exit rows carry a literal protocol and no intent, from which the exit side derives product and i
+A-036 | A | AU2 | P2-S208 point 1 | AU2 | The manager's kill-switch call passes no intent, so the default "entry" makes it skip under SOFT
+A-037 | A | AU2 | P2-S208 point 2 | AU2 | The manager's market window uses module constants, with no weekend, holiday or special-session t
+A-038 | A | AU2 | P2-S208 point 3 | AU2 | A failed candidate read is a "clean" cycle and never reaches the crash-loop alert (TRM L292-299;
+A-039 | A | AU2 | P2-S208 point 4 | AU2 | The flag writes have no status predicate and move updated_at (SS L1658-1685; P2-S034 to P2-S037)
+A-040 | A | AU2 | P2-S208 point 5 | AU2 | The wrong-side test of the TGT retry runs only when the quote returns a band (LIM L559; P2-S061,
+A-041 | A | AU2 | P2-S208 point 6 | AU2 | place_tgt_only's docstring says "NEVER raises"; it catches only BrokerError (LIM L544, L589; P2-
+A-042 | A | AU2 | P2-S208 point 7 | AU2 | A queued exit retry whose symbol is missing from the cache blocks every queued exit retry (OP L3
+A-043 | A | AU2 | P2-S208 point 8 | AU2 | The tick-callback registration is an unlocked check-then-set, and the feed cannot de-duplicate o
+A-044 | A | AU2 | P2-S208 point 9 | AU2 | The exit retry has no timer: the 180 s drop runs only when a tick fires, without escalation (OP 
+A-045 | A | AU2 | P2-S208 point 10 | AU2 | An exception in a fired retry loses the other collected entries (OP L3485-3489; P2-S097).
+A-046 | A | AU2 | P2-S208 point 11 | AU2 | The SL-exists branch discards retry_tgt_for_trade's result (OP L3536-3542; P2-S101, P2-S102).
+A-047 | A | AU2 | P2-S208 point 12 | AU2 | An SL-only result in the exit retry reaches insert_orders_atomic with price None, raises TypeEr
+A-048 | A | AU2 | P2-S208 point 13 | AU2 | The soft_kill texts against the hard kill in the code (OP L1802-1804, L3496-3497; P2-S107).
+A-049 | A | AU2 | P2-S208 point 14 | AU2 | The exit retry and the emergency exit make no kill-switch check (P2-S125, P2-S126).
+A-050 | A | AU2 | P2-S208 point 15 | AU2 | EXITING is written after the emergency order; on the "already flat" branch the trade becomes EX
+A-051 | A | AU2 | P2-S208 point 16 | AU2 | The resting-exit cancel query omits REJECTED (OP L3838; P2-S132).
+A-052 | A | AU2 | P2-S208 point 17 | AU2 | The emergency quantity is the symbol's net across products, sent under the trade's intent (OP L
+A-053 | A | AU2 | P2-S208 point 18 | AU2 | A failed positions read gives an unlogged fallback; only a non-dict payload, a missing or empty
+A-054 | A | AU2 | P2-S208 point 19 | AU2 | The price helper is called outside any try, so an exception from it skips the caller's hard kil
+A-055 | A | AU2 | P2-S208 point 20 | AU2 | A SELL near one tick gives 0.0, which the adapter refuses, and no MARKET fallback follows (OP L
+A-056 | A | AU2 | P2-S208 point 21 | AU2 | The MARKET fallback is sent without the protection band (OP L3929-3937; ZA L505, L531-534; P2-S
+A-057 | A | AU2 | P2-S208 point 22 | AU2 | The emergency order is recorded with leg "EOD", whose exit reason is "EOD_SQUAREOFF" (OP L3982,
+A-058 | A | AU2 | P2-S208 point 23 | AU2 | A failed emergency order sends no alert from P2's code (OP L3938-3947; P2-S150, P2-S194).
+A-059 | A | AU2 | P2-S208 point 24 | AU2 | _cancel_broker_orders passes a None id through, and no caller gets an outcome (OP L3698-3701, L
+A-060 | A | AU2 | P2-S208 point 25 | AU2 | Two callers of retry_tgt_for_trade on different threads share no guard beyond the orders-table 
+A-061 | A | AU2 | P2-S208 point 26 | AU2 | Every retried TGT's fill-map entry says "LIMIT_TRIPLE" (OP L2792; P2-S074, P2-S181).
+A-062 | A | AU2 | P2-S208 point 27 | AU2 | The stored TGT and emergency prices are the values before the adapter's tick snap (P2-S195, P2-
+A-063 | A | AU2 | P2-S208 point 28 | AU2 | A restart loses the exit-retry queue with no database trace (OP L650-653, L3361-3429; P2-S177, 
+A-064 | A | AU2 | P2-S208 point 29 | AU2 | resolve() is called outside a try on both retry paths after the broker placement (OP L2757, L36
+A-065 | A | AU3 | P3-AP01 | AU3 | `smart_tgt.enabled` gates nothing (literal True, OP gate without the key) against the YAML and model com
+A-066 | A | AU3 | P3-AP02 | AU3 | STM receives no trade on the committed wiring (OP's CO_PLUS_TGT gate, every entry LIMIT_TRIPLE) against 
+A-067 | A | AU3 | P3-AP03 | AU3 | The trail's distance is an absolute value, so an adverse move can produce an advancing stop above entry 
+A-068 | A | AU3 | P3-AP04 | AU3 | A trailed stop lands within one step of the best high or low and can sit beyond the candle's close, with
+A-069 | A | AU3 | P3-AP05 | AU3 | The reconnect recompute reads up to 390 candles, including candles before registration and synthetic one
+A-070 | A | AU3 | P3-AP06 | AU3 | Concurrent modifies of one trade (two executor workers, or a worker and the reconnect thread) with last-
+A-071 | A | AU3 | P3-AP07 | AU3 | Terminal classification by eight reason substrings, including "invalid order", against the reconciler's 
+A-072 | A | AU3 | P3-AP08 | AU3 | Two rate-limiter tokens per trail, and the two wait failures handled differently (P3-S038; L1-047).
+A-073 | A | AU3 | P3-AP09 | AU3 | The trail goes out with variety "regular" against the cover order's entry id (P3-S037, P3-S112; L1-035).
+A-074 | A | AU3 | P3-AP10 | AU3 | The start-up LTP check writes and changes nothing and reads a 0.0 price as a price (LONG CRITICAL, SHORT
+A-075 | A | AU3 | P3-AP11 | AU3 | The two rounding docstrings disagree; the code follows L731-732 (P3-S041; L1-053, L1-083).
+A-076 | A | AU3 | P3-AP12 | AU3 | Memory changes before unwrapped store calls at registration and unregistration; a swallowed persist fail
+A-077 | A | AU3 | P3-AP13 | AU3 | `smart_tgt_state` UPDATE and DELETE with no from-state predicate or row-count check; eod_cleanup step 3 
+A-078 | A | AU3 | P3-AP14 | AU3 | The CRITICAL threshold has no wired callback and STM has no notifier: the alert exists only as a log lin
+A-079 | A | AU3 | P3-AP15 | AU3 | OP's comment "smart_tgt tolerates 0 (LTP lookup fallback)" against STM, which has no such fallback (P3-S
+A-080 | A | AU3 | P3-AP16 | AU3 | BEM: no instrument filter in `on_candle_close` (P3-S058, P3-S059), against BM5 (L16) and the per-trade d
+A-081 | A | AU3 | P3-AP17 | AU3 | BEM: the SL lookup accepts PARTIAL, EXPIRED, UNKNOWN_IN_FLIGHT, PENDING and SUBMITTED rows, excludes a '
+A-082 | A | AU3 | P3-AP18 | AU3 | BEM: the breakeven stop is the entry price exactly; the thresholds are unordered and unvalidated (P3-S05
+A-083 | A | AU3 | P3-AP19 | AU3 | BEM: retries sleep on the calling thread; no terminal classification; comments about the adapter's symbo
+A-084 | A | AU3 | P3-AP20 | AU3 | BEM: the registration gate cannot open (`strategy_obj` is not a `_FillEntry` slot) (P3-S055; L1-094, A10
+A-085 | A | AU3 | P3-AP21 | AU3 | BEM: no persistence and no restore (by its own design text, BM6 and L27) (P3-S068, P3-S069).
+A-086 | A | AU3 | P3-AP22 | AU3 | SBM: the breach test uses `sl_initial`, not the current stop (P3-S075).
+A-087 | A | AU3 | P3-AP23 | AU3 | SBM: the docstrings' `reconciliation_status` conditions are not in the SQL; its live-SL status list omit
+A-088 | A | AU3 | P3-AP24 | AU3 | SBM: the alert says "fired" at ERROR severity before placement (docstring: CRITICAL), and the order is a
+A-089 | A | AU3 | P3-AP25 | AU3 | SBM: the writes set exit fields before any fill without a status change, and the orders row records 'MAR
+A-090 | A | AU3 | P3-AP26 | AU3 | SBM: the de-duplication set is permanent for the process and lost on restart; a repeat after restart is 
+A-091 | A | AU3 | P3-AP27 | AU3 | SBM: no coordination with other exit paths, and no token map, so no price even if wired (P3-S072, P3-S08
+A-092 | A | AU3 | P3-AP28 | AU3 | The per-strategy `smart_tgt_*` fields are read by no code while the `smart_tgt_state` comments name them
+A-093 | A | AU3 | P3-AP29 | AU3 | Unused names: STM's `import math` and `_MAX_CONSECUTIVE_FAILURES` (P3-S052); OP's `new_trade_id` import 
+A-094 | A | AU4 | P4 AP-01 | AU4 | the manager and the zone infrastructure are built only when structure_exit_enabled (for the zones, or w
+A-095 | A | AU4 | P4 AP-02 | AU4 | a raise inside the wiring try after start() would leave the callback registered and the stop skipped (m
+A-096 | A | AU4 | P4 AP-03 | AU4 | the EXITING mark has no from-state predicate and no re-read before it, and SEM reads no kill-switch, se
+A-097 | A | AU4 | P4 AP-04 | AU4 | the resting-exit cancel's result is not read and CANCELLED is written for each row whatever the broker 
+A-098 | A | AU4 | P4 AP-05 | AU4 | a None or unexpected positions response is read as flat after the mark and the cancels, and the flatten
+A-099 | A | AU4 | P4 AP-06 | AU4 | the flatten quantity is the symbol's net MIS quantity at the broker, preferred to the trade's (SEM L420
+A-100 | A | AU4 | P4 AP-07 | AU4 | the flatten's buffer is the literal EMERGENCY_EXIT_BUFFER_PCT, not capital.emergency_exit_buffer_pct (S
+A-101 | A | AU4 | P4 AP-08 | AU4 | the MARKET branch passes no market_protection (ZA L505, L531-534) -> P4-S047
+A-102 | A | AU4 | P4 AP-09 | AU4 | the flatten order is tracked before its row is inserted (SEM L462-477, L479-501) -> P4-S052
+A-103 | A | AU4 | P4 AP-10 | AU4 | the flatten order is not in the placer's fill map, so its fill closes no trade, releases nothing and pu
+A-104 | A | AU4 | P4 AP-11 | AU4 | the break alert is sent whatever the flatten's outcome, and a failed send leaves no log line (SEM L330-
+A-105 | A | AU4 | P4 AP-12 | AU4 | the trail compares with the stored stop and writes neither the new stop nor an event, so a later, lower
+A-106 | A | AU4 | P4 AP-13 | AU4 | the trail reads the oldest qualifying SL row; EXPIRED is not excluded and superseded_by is not read (SE
+A-107 | A | AU4 | P4 AP-14 | AU4 | the trail's limit can come out 0.0 and is not checked before the modify (SEM L565-567; PM L208-210; ZA 
+A-108 | A | AU4 | P4 AP-15 | AU4 | the debounce map is never pruned, and candles without a ts share the key "" (SEM L517-522, L579-581, L6
+A-109 | A | AU4 | P4 AP-16 | AU4 | structure_exit.sl_buffer_pct is not tied to sr_detector.sl_buffer_pct (SEM L131; SYS L540) -> P4-S058; 
+A-110 | A | AU4 | P4 AP-17 | AU4 | synthetic candles are not told apart: they drive the trail, and with a negative break_buffer_pct one co
+A-111 | A | AU4 | P4 AP-18 | AU4 | an open trade whose symbol has no zone set is passed over without a log line, after a restart or once t
+A-112 | A | AU4 | P4 AP-19 | AU4 | a get_trade exception escapes the fill dispatch; the monitor skips its untrack, does not publish the fi
+A-113 | A | AU4 | P4 AP-20 | AU4 | the exit-leg branches of the partially-terminated and status handlers remove the entry and log only: no
+A-114 | A | AU4 | P4 AP-21 | AU4 | an exit leg that stays PARTIAL meets no timeout, re-placement or alert in the monitor or in this code (
+A-115 | A | AU4 | P4 AP-22 | AU4 | a Kite REJECTED exit leg reaches OP as FAILED and a Kite EXPIRED one not at all (MON L782-790) -> P4-S0
+A-116 | A | AU4 | P4 AP-23 | AU4 | OM writes an exit leg's row with no status predicate, and a COMPLETE row carries qty_filled 0 and avg_f
+A-117 | A | AU4 | P4 AP-24 | AU4 | OrderFilled does not mark a substituted quantity or price (MON L989-990, L1006-1007; EV L93-107) -> P4-
+A-118 | A | AU4 | P4 AP-25 | AU4 | the costing call carries no direction, so a SHORT is costed as a buy at the entry price (OP L2346-2353;
+A-119 | A | AU4 | P4 AP-26 | AU4 | a costing failure is stored as charges 0.0 with a log line only (OP L2354-2360; OM L613) -> P4-S102
+A-120 | A | AU4 | P4 AP-27 | AU4 | an entry price of NULL or 0 becomes 0.0 and skips close_trade's ceiling (OP L2323; OM L588-593) -> P4-S
+A-121 | A | AU4 | P4 AP-28 | AU4 | one WARNING "order_placer.exit_fill_already_closed" covers a lost compare-and-swap, a missing trade and
+A-122 | A | AU4 | P4 AP-29 | AU4 | an exit fill smaller than the trade's quantity closes the whole trade, with the WARNING at OM L574-577 
+A-123 | A | AU4 | P4 AP-30 | AU4 | a protocol outside the map is costed and released as MIS/INTRADAY with a WARNING (OP L2328-2337) -> P4-
+A-124 | A | AU4 | P4 AP-31 | AU4 | only TGT_HIT and SL_HIT closes send an alert (OP L2406) -> P4-S110, P4-S111
+A-125 | A | AU4 | P4 AP-32 | AU4 | the trail-count copy uses OM's private `_store`, outside a transaction, with no status predicate and a 
+A-126 | A | AU4 | P4 AP-33 | AU4 | `_resolve_adapter` reaches the adapter through private attributes (OP L4568-4574) -> P4-S120
+A-127 | A | AU4 | P4 AP-34 | AU4 | the OCO helper's terminal set lacks EXPIRED, it never cancels EOD legs, and a refused or raised cancel 
+A-128 | A | AU4 | P4 AP-35 | AU4 | a fill after the close is logged "already_closed" and its quantity, price and costs are recorded nowher
+A-129 | A | AU4 | P4 AP-36 | AU4 | an orphaned exit leg leads to a soft kill and a CRITICAL alert, its map entry and row left as they were
+A-130 | A | AU4 | P4 AP-37 | AU4 | after a restart a structure-exit flatten row still OPEN is rehydrated and its fill closes the trade as 
+A-131 | A | AU4 | P4 AP-38 | AU4 | none of the routes that leave a trade open after its exit leg filled alerts the operator (OP L2314, L23
+A-132 | A | AU4 | P4 AP-39 | AU4 | the OCO cancels and the exit-fill writes run on the poll thread inside the OrderFilled dispatch (MON L6
+A-133 | A | AU4 | P4 AP-40 | AU4 | SEM L460-461 says the flatten's fill "flows through to close the trade" -> P4-S051
+A-134 | A | AU4 | P4 AP-41 | AU4 | SEM's "mirror" references to kill_switch.py L956-1017 and breakeven_manager.py L382-398 (SEM L73-74, L3
+A-135 | A | AU4 | P4 AP-42 | AU4 | OM L562 points to "order_placer.py:2249" for the ValueError mapping, which is OP L2379 at the baseline 
+A-136 | A | AU4 | P4 AP-43 | AU4 | the schema's comment on EXITING names only the kill switch (core/schema.sql L155-156) -> P4-S146
+A-137 | A | AU4 | P4 AP-44 | AU4 | `_FillEntry`'s exit-leg protocol and direction are described as "not consulted" (OP L491-492), and the 
+A-138 | A | AU5 | P5 AP-01 | AU5 | the placer stores `delivery_enabled` and never reads it (CG L76); its texts tied to the flip, CG L72 an
+A-139 | A | AU5 | P5 AP-02 | AU5 | the TGT leg's limit offset is the intraday stop-limit offset `capital.sl_limit_offset_pct` (main.py L30
+A-140 | A | AU5 | P5 AP-03 | AU5 | no positivity or limit-against-trigger check follows calc_gtt_limit_price, so a SELL leg can be sent at
+A-141 | A | AU5 | P5 AP-04 | AU5 | the straddle test requires sl < LTP < tgt whatever the exit side, so no GTT is placed for a short posit
+A-142 | A | AU5 | P5 AP-05 | AU5 | the placer's own refusals and the helper's ValueError are not classified as LTP-validation errors and l
+A-143 | A | AU5 | P5 AP-06 | AU5 | the CO_PLUS_TGT exit path has no `is_gtt` test (OP L3222-3326), not reached at the committed wiring -> 
+A-144 | A | AU5 | P5 AP-07 | AU5 | place_gtt's returned id is not checked; a non-numeric id cannot be persisted, the persist failure is lo
+A-145 | A | AU5 | P5 AP-08 | AU5 | the leg update matches on gtt_id only although the docstring says "the existing ACTIVE row" (CG L194-20
+A-146 | A | AU5 | P5 AP-09 | AU5 | the placer's lock covers the cache only; no lock is shared by the fill path, the exit retry, the monito
+A-147 | A | AU5 | P5 AP-10 | AU5 | OP's `_finalize_cnc_gtt` drops a failure of the verification write with no log, and its docstring's "la
+A-148 | A | AU5 | P5 AP-11 | AU5 | the TGT-only retry route has no DELIVERY gate although FEE's comment calls its gate the single one for 
+A-149 | A | AU5 | P5 AP-12 | AU5 | empty broker answers are used as data although the docstrings state the Y4 no-data rule (CGM L24-26, L4
+A-150 | A | AU5 | P5 AP-13 | AU5 | `held` is the account's quantity of the symbol, not the trade's, and it drives the mismatch rung, the r
+A-151 | A | AU5 | P5 AP-14 | AU5 | every broker GTT status other than "active" and "triggered" is treated as a missing GTT: a recreate wit
+A-152 | A | AU5 | P5 AP-15 | AU5 | the ladder compares neither the broker GTT's triggers, leg prices or leg quantities nor the trade's sta
+A-153 | A | AU5 | P5 AP-16 | AU5 | an external close with a resting GTT is finalised with exit_reason "GTT_EXIT", after a delete whose out
+A-154 | A | AU5 | P5 AP-17 | AU5 | the exit price is the last same-symbol, same-side fill of the day's list, else the LTP, else the entry 
+A-155 | A | AU5 | P5 AP-18 | AU5 | P&L and release use `trades.qty_filled`, not the GTT's or the fired quantity, and a re-protect books an
+A-156 | A | AU5 | P5 AP-19 | AU5 | the close commits the CLOSED gate first and the release, the financials, the publication and the CLEANE
+A-157 | A | AU5 | P5 AP-20 | AU5 | the GTT route writes neither closure axis (core/state_store.py L2432-2433, L2461-2464) -> P5-S091
+A-158 | A | AU5 | P5 AP-21 | AU5 | `_recreate` retires the old row before placing; on failure the `needs_review` latch lands on the retire
+A-159 | A | AU5 | P5 AP-22 | AU5 | the pre-open drain re-places with the queued quantity and re-reads neither the GTT list nor the holding
+A-160 | A | AU5 | P5 AP-23 | AU5 | no code clears `needs_review`, while the store's and CGM's texts describe a clear (core/state_store.py 
+A-161 | A | AU5 | P5 AP-24 | AU5 | a quantity mismatch deletes the broker GTT, latches the row and leaves it ACTIVE, so the position has n
+A-162 | A | AU5 | P5 AP-25 | AU5 | no gtt_state UPDATE carries a from-state predicate (core/state_store.py L2345-2421) -> P5-S090, P5-S092
+A-163 | A | AU5 | P5 AP-26 | AU5 | adoption binds a broker GTT to a trade by symbol only, writes no cache entry and stamps `last_verified_
+A-164 | A | AU5 | P5 AP-27 | AU5 | the M2 soft kill with its CRITICAL alert, and the cap alerts at 45 and 50, repeat on every pass with no
+A-165 | A | AU5 | P5 AP-28 | AU5 | an exception inside a monitor pass abandons the remaining rows and the sweep, with an ERROR log at the 
+A-166 | A | AU5 | P5 AP-29 | AU5 | the hot cache keeps an entry for a trade closed by any route other than the monitor's GTT exit (CG L91-
+A-167 | A | AU5 | P5 AP-30 | AU5 | intent texts that differ from the code: CG L72 and L111-112 (a telemetry alarm before the flip; CG L9-1
+A-168 | A | AU6 | P6 AP-01 | AU6 | the tracker is built and subscribed and reads the EOD log on every start whatever `enabled` says, again
+A-169 | A | AU6 | P6 AP-02 | AU6 | the innings cap is the configuration value alone; the schema comment says "at most 3 innings" (core/sch
+A-170 | A | AU6 | P6 AP-03 | AU6 | the schema lists an exit reason "OPEN" (core/schema.sql L755) that the tracker never writes -> P6-S092
+A-171 | A | AU6 | P6 AP-04 | AU6 | the innings close has no from-state predicate and no row-count check, so a late or repeated close overw
+A-172 | A | AU6 | P6 AP-05 | AU6 | the close holds the tracker's lock across the innings UPDATE, while the comment at ST L261 says hits ar
+A-173 | A | AU6 | P6 AP-06 | AU6 | a failed close keeps the inning in memory "for reconciler recovery" (ST L556-559, L574-575), which no c
+A-174 | A | AU6 | P6 AP-07 | AU6 | an inning with no tick closes at EOD at its entry price (ST L448), the mechanism the committed comment 
+A-175 | A | AU6 | P6 AP-08 | AU6 | `_eod_fired` is never reset, so after midnight in the same process no inning cascades (ST L164, L185, L
+A-176 | A | AU6 | P6 AP-09 | AU6 | at start-up an IN_PROGRESS eod_squareoff_log row sets `_eod_fired` as a COMPLETE row does (ST L172-191;
+A-177 | A | AU6 | P6 AP-10 | AU6 | innings left open by an earlier process are neither loaded, closed nor updated (ST L119-195) -> P6-S100
+A-178 | A | AU6 | P6 AP-11 | AU6 | the tick close uses the LTP even when the stop was found on the bid or ask, and in LTP mode bid and ask
+A-179 | A | AU6 | P6 AP-12 | AU6 | an exception in the tracker's tick path ends the dispatcher's batch for the candle store too (main.py L
+A-180 | A | AU6 | P6 AP-13 | AU6 | exceptions in the tracker's `PositionClosed` handler outside its insert and alert tries reach the publi
+A-181 | A | AU6 | P6 AP-14 | AU6 | the strategy-derived stop and target (the FIXED_PCT copy and the two A09 calls) are unreachable on the 
+A-182 | A | AU6 | P6 AP-15 | AU6 | the effect-telemetry registry entry carries line numbers that do not match the baseline (config/expecte
+A-183 | A | AU6 | P6 AP-16 | AU6 | simulated stops and targets are neither rounded nor snapped to the tick (ST L678-683) -> P6-S126.
+A-184 | A | AU6 | P6 AP-17 | AU6 | four silent failure routes: the enrichment reads (SR L283-284), the quote read (L173-174), the trade re
+A-185 | A | AU6 | P6 AP-18 | AU6 | a 429 on the recorder's post-fill quote penalizes the "order" category (SR L159; broker/zerodha_adapter
+A-186 | A | AU6 | P6 AP-19 | AU6 | a `slippage_pct` of 0.0 is stored as NULL and zero figures are read as absent (SR L123-126, L139, L141)
+A-187 | A | AU6 | P6 AP-20 | AU6 | the `ltp` column holds the fill price, `captured_at` is the insert time, and `recent_range_pct` and `ex
+A-188 | A | AU6 | P6 AP-21 | AU6 | the enrichment docstring "all None on any miss — never raises" against the values kept after a partial 
+A-189 | A | AU6 | P6 AP-22 | AU6 | substituted fill figures reach the recorder unmarked (broker/order_monitor.py L989-990, L1006-1007; cor
+A-190 | A | AU6 | P6 AP-23 | AU6 | the roll-up measures stop and target slippage against `sl_initial` and `tgt_initial`, not the stop or t
+A-191 | A | AU6 | P6 AP-24 | AU6 | sources that can disagree: the roll-up's exit price from the trades row against inning 1's from the eve
+A-192 | A | AU6 | P6 AP-25 | AU6 | the three slippage tables have no FOREIGN KEY and no UNIQUE, and `order_execution_log.order_id` holds t
+A-193 | A | AU6 | P6 AP-26 | AU6 | `market_execution_context` is written on every Live fill and read by no code (SR L175-182) -> P6-S087, 
+A-194 | A | AU6 | P6 AP-27 | AU6 | `publish` submits to the recorder's executors with no try, so a `RuntimeError` at interpreter exit woul
+A-195 | A | AU6 | P6 AP-28 | AU6 | events queued in the recorder's executors may be lost at a stop (P6-S103), and nothing calls `EventBus.
+A-196 | A | AU6 | P6 AP-29 | AU6 | a failure of the recorder's construction is logged as non-fatal and the process runs on with no slippag
+A-197 | A | AU6 | P6 AP-30 | AU6 | two of the store's innings readers have no non-test caller (core/state_store.py L2872-2887, L2906-2942)
+B-001 | B | AU2 | L1 | L1-001 | AU2 | also: - | A01 C11 — Market-open, holiday, time, token and path rules are repeated with different rul
+B-002 | B | AU7 | L1 | L1-002 | AU7 | also: - | A01 C14 — The stop-signal handlers are set only after 7 to 12 threads have started; no fai
+B-003 | B | AU7 | L1 | L1-003 | AU7 | also: - | A01 C15 — The late start-up steps are unguarded; a failure there leaves the workers and th
+B-004 | B | AU3 | L1 | L1-004 | AU3 | also: - | A01 C36a — A configuration switch (smart_tgt.enabled) is overridden in code and used by no
+B-005 | B | AU3 | L1 | L1-005 | AU3 | also: - | A01 C37 — A failing optional feature can leave half its wiring in place.
+B-006 | B | AU2 | L1 | L1-006 | AU2 | also: - | A01 B-36 — The market-calendar search is capped at 30 days, against its specification's 10
+B-007 | B | AU4 | L1 | L1-007 | AU4 | also: - | A01 M-28 — Unknown product types fall back to "INTRADAY", "" or nothing, depending on the
+B-008 | B | AU4 | L1 | L1-008 | AU4 | also: - | A01 M-31 — Stale descriptions of a module's users; an unused import.
+B-009 | B | AU3 | L1 | L1-009 | AU3 | also: - | A01 M-44 — Consumer map (AUDIT flow 14)
+B-010 | B | AU3 (also: AU6) | L1 | L1-010 | AU3 | also: AU6 | A02 T-14 — Strategy fields that are configured and that nothing reads (A02's part of the
+B-011 | B | AU4 (also: AU2) | L1 | L1-011 | AU4 | also: AU2 | A02 K-07 — `emergency_exit_buffer_pct` and `sl_limit_offset_pct` bypassed by constants
+B-012 | B | AU7 | L1 | L1-012 | AU7 | also: - | A02 K-12 — Consumer-side floors and fallbacks replace values that the loader accepts
+B-013 | B | AU7 | L1 | L1-013 | AU7 | also: - | A02 K-21 — The `_pct` suffix means a fraction in some keys and a percentage in others
+B-014 | B | AU4 | L1 | L1-014 | AU4 | also: - | A02 K-22 — The SL-buffer keys: a misnamed path and an untied duplicate
+B-015 | B | AU3 | L1 | L1-015 | AU3 | also: - | A02 K-28 — `smart_tgt.enabled`: the required master switch reaches no acting consumer
+B-016 | B | AU5 | L1 | L1-016 | AU5 | also: - | A03 H-05 — UNKNOWN: whether more than one ACTIVE `gtt_state` row can exist for an open tra
+B-017 | B | AU6 | L1 | L1-017 | AU6 | also: - | A03 H-10 — Comments, banners and defaults that differ from the DDL or from what the writer
+B-018 | B | AU6 | L1 | L1-018 | AU6 | also: - | A03 H-17 — Tables written but never read in non-test code
+B-019 | B | AU6 | L1 | L1-019 | AU6 | also: - | A03 P-01 — `update_eod_squareoff_log_complete` does not signal a missing row, so the docum
+B-020 | B | AU2 | L1 | L1-020 | AU2 | also: - | A03 P-05 — The TGT-retry flag writes have no status predicate and move `updated_at`, which
+B-021 | B | AU6 | L1 | L1-021 | AU6 | also: - | A03 Q-04 — `_best_effort_insert` swallows every failure without a trace, and every caller
+B-022 | B | AU5 | L1 | L1-022 | AU5 | also: - | A03 Q-06 — The GTT exit is a sequence of separate commits: a stop or a failure after the C
+B-023 | B | AU5 | L1 | L1-023 | AU5 | also: - | A03 Q-07 — The GTT recreate commits the old row's status before the new GTT is placed; a p
+B-024 | B | AU5 | L1 | L1-024 | AU5 | also: - | A03 Q-08 — The `needs_review` latch has a clear operation in the API but no code path clea
+B-025 | B | AU5 (also: AU3,AU6) | L1 | L1-025 | AU5 | also: AU3,AU6 | A03 Q-09 — Status setters without a from-state predicate or a match check (GTT, PB-0
+B-026 | B | AU3 | L1 | L1-026 | AU3 | also: - | A03 Q-12 — Memory changes before unwrapped store calls (smart target), a memory-only remov
+B-027 | B | AU6 | L1 | L1-027 | AU6 | also: - | A03 Q-25 — UNKNOWN: open shadow innings at a restart
+B-028 | B | AU4 (also: AU7) | L1 | L1-028 | AU4 | also: AU7 | A03 R-02 — Raw `trades` status writes without a from-state predicate: the trigger stops 
+B-029 | B | AU4 | L1 | L1-029 | AU4 | also: - | A03 R-03 — `orders` CANCELLED writes without a terminal guard, beside guarded writes for t
+B-030 | B | AU3 | L1 | L1-030 | AU3 | also: - | A03 R-34 — Kill-switch flatten writes and dormant classes
+B-031 | B | AU3 | L1 | L1-031 | AU3 | also: - | A03 U-06 — `eod_cleanup.py` step 3 deletes `smart_tgt_state` rows of trades that are not t
+B-032 | B | AU5 | L1 | L1-032 | AU5 | also: - | A03 U-28 — UNKNOWN: whether modules imported by `t2_cnc_gtt_realtest.py` open the live dat
+B-033 | B | AU4 | L1 | L1-033 | AU4 | also: - | A04 OA-12 — The same "SL" limit is rounded past the trigger by `place_order` but to the ne
+B-034 | B | AU5 | L1 | L1-034 | AU5 | also: - | A04 OA-17 — Broker answers taken unchecked: `str()` of the order id, `place_gtt`'s "trigge
+B-035 | B | AU3 | L1 | L1-035 | AU3 | also: - | A04 OA-22 — Varieties: `modify_order` always sends "regular" while the design trails a cov
+B-036 | B | AU5 | L1 | L1-036 | AU5 | also: - | A04 OA-24 — `place_gtt` accepts a `tag` and uses it nowhere, so the callers' tags are drop
+B-037 | B | AU5 | L1 | L1-037 | AU5 | also: - | A04 OA-25 — No validation in the GTT, cancel and modify actions, and no tick snapping in t
+B-038 | B | AU6 | L1 | L1-038 | AU6 | also: - | A04 RD-01 — `get_quote_raw`: a broker 429 freezes and counts the `order` bucket, not the `
+B-039 | B | AU5 | L1 | L1-039 | AU5 | also: - | A04 RD-08 — UNKNOWN: the order of the broker's order-history and trades lists, on which "t
+B-040 | B | AU3 (also: AU5) | L1 | L1-040 | AU3 | also: AU5 | A04 RD-12 — `get_quote`: an absent price becomes 0.0 while absent optional fields become
+B-041 | B | AU5 | L1 | L1-041 | AU5 | also: - | A04 RD-16 — UNKNOWN: holdings rows with a negative total, a non-CNC product or a repeated
+B-042 | B | AU5 | L1 | L1-042 | AU5 | also: - | A04 RD-22 — `get_holdings`: translation and the carried-holdings design
+B-043 | B | AU4 | L1 | L1-043 | AU4 | also: - | A04 CS-01 — Two cancel helpers mark resting exits CANCELLED without reading the `CancelRes
+B-044 | B | AU3 | L1 | L1-044 | AU3 | also: - | A04 CS-04 — Two callers decide an order's state from substrings of the cancel or modify `r
+B-045 | B | AU4 (also: AU2) | L1 | L1-045 | AU4 | also: AU2 | A04 CS-10 — The marketable-exit price is built in two ways for one gesture: the kill swi
+B-046 | B | AU5 | L1 | L1-046 | AU5 | also: - | A04 CS-12 — `get_gtts` hands the SDK's own GTT payload to the CNC GTT monitor, which parse
+B-047 | B | AU3 | L1 | L1-047 | AU3 | also: - | A04 RL-04 — The target manager takes its own `order` token before the adapter's `modify_or
+B-048 | B | AU6 (also: AU4) | L1 | L1-048 | AU6 | also: AU4 | A04 MO-05 — On COMPLETE, a zero broker quantity or price is silently replaced by the req
+B-049 | B | AU4 | L1 | L1-049 | AU4 | also: - | A04 MO-16 — The stuck-PARTIAL timeout has three descriptions that disagree with each other
+B-050 | B | AU5 | L1 | L1-050 | AU5 | also: - | A04 PR-01 — The resolver is declared the single source of product codes, but two A04 order
+B-051 | B | AU5 | L1 | L1-051 | AU5 | also: - | A04 PR-13 — A symbol's broker position is derived by at least four rules: the helper sums
+B-052 | B | AU5 (also: AU4) | L1 | L1-052 | AU5 | also: AU4 | A04 CG-06 — One calculator, three sources for its `product`: the normal exit path derive
+B-053 | B | AU3 | L1 | L1-053 | AU3 | also: - | A04 CG-11 — The slippage module says it "Does not handle live mode", yet its three private
+B-054 | B | AU7 | L1 | L1-054 | AU7 | also: - | A04 CG-12 — Tick rounding exists twice (the slippage module's helpers and `orders/price_ma
+B-055 | B | AU5 | L1 | L1-055 | AU5 | also: - | A04 CG-15 — UNKNOWN: in Live every stored charge is an estimate from configured rates (on
+B-056 | B | AU6 | L1 | L1-056 | AU6 | also: - | A04 CG-26 — The other "slippage" settings are not this part's modules'
+B-057 | B | AU6 | L1 | L1-057 | AU6 | also: - | A05 LF-12 — LTP mode only: in the published parser an LTP tick has no exchange time, volum
+B-058 | B | AU3 | L1 | L1-058 | AU3 | also: - | A05 CA-01 — Live candle volume: the store sums each tick's `volume` argument (FIX-135), ag
+B-059 | B | AU3 (also: AU4) | L1 | L1-059 | AU3 | also: AU4 | A05 CA-05 — Synthetic flat candles are made as FIX-020 intends, but they continue withou
+B-060 | B | AU3 | L1 | L1-060 | AU3 | also: - | A05 CA-11 — Reconnect: the open candles are discarded at the first attempt, as LF7, LF16 a
+B-061 | B | AU4 | L1 | L1-061 | AU4 | also: - | A05 HA-16 — The six-flag build of the closure
+B-062 | B | AU3 | L1 | L1-062 | AU3 | also: - | A05 IN-03 — Other values `load` lets through without notice: negative tokens, any `exchang
+B-063 | B | AU7 | L1 | L1-063 | AU7 | also: - | A05 FB-01 — A list for the day can be stored in part with nothing to mark it: a row that f
+B-064 | B | AU7 | L1 | L1-064 | AU7 | also: - | A05 FB-02 — A second successful run on the same date replaces the rows it lists and delete
+B-065 | B | AU7 | L1 | L1-065 | AU7 | also: - | A05 FB-07 — UNKNOWN, with a MATCH part: the parser handles the documented format and rejec
+B-066 | B | AU7 | L1 | L1-066 | AU7 | also: - | A05 FB-14 — Readers of the list; equity trading unaffected (D6; A03 H-17's A05 side)
+B-067 | B | AU7 | L1 | L1-067 | AU7 | also: - | A05 XC-04 — Symbol text, `NSE:<symbol>` quote keys and the 0.05 tick fallback are each han
+B-068 | B | AU3 | L1 | L1-068 | AU3 | also: - | A05 XC-06 — Three consumers are documented as fed by the live feed or its candles, but not
+B-069 | B | AU6 | L1 | L1-069 | AU6 | also: - | A06 PQ-12 — Worker-side expiry: order of checks, limit, time zone, base
+B-070 | B | AU6 | L1 | L1-070 | AU6 | also: - | A06 PQ-13 — Expiry on the resume paths (A07's gate path, A18's retest path; the A06 expiry
+B-071 | B | AU4 | L1 | L1-071 | AU4 | also: - | A08 CZ-01 — HIGH confidence: the "≥2 distinct method-types" condition is always met by two
+B-072 | B | AU4 | L1 | L1-072 | AU4 | also: - | A08 CZ-12 — The confidence class: the label meant to say which layer may be trusted is `AN
+B-073 | B | AU4 | L1 | L1-073 | AU4 | also: - | A08 FC-05 — A `ZoneSet`'s age counts from its `put`, not from its candles' fetch: at the c
+B-074 | B | AU4 | L1 | L1-074 | AU4 | also: - | A08 FC-06 — Partial and empty results are stored like complete ones: `warm` stores whateve
+B-075 | B | AU4 | L1 | L1-075 | AU4 | also: - | A08 FC-11 — The zone cache is filled only from signal arrivals: the warmer's only feeds ar
+B-076 | B | AU4 | L1 | L1-076 | AU4 | also: - | A08 VO-11 — Three stop-buffer keys for one formula: the V1 proposal's stop uses `retest_sl
+B-077 | B | AU4 | L1 | L1-077 | AU4 | also: - | A08 RT-02 — The strong close: five texts describe the threshold as "the UPPER frac", "the
+B-078 | B | AU4 | L1 | L1-078 | AU4 | also: - | A08 XW-01 — No range or sign check on the `sr_detector` block's numbers: the schema valida
+B-079 | B | AU4 | L1 | L1-079 | AU4 | also: - | A08 XW-02 — The four A08 V2 objects never register with the effect telemetry, so the censu
+B-080 | B | AU4 | L1 | L1-080 | AU4 | also: - | A08 XW-18 — The switch combinations: what `sr_detector.enabled`, `wait_for_retest_enabled`
+B-081 | B | AU4 | L1 | L1-081 | AU4 | also: - | A08 XW-20 — The structure exit's use of A08 objects at the interface: the zone cache, the
+B-082 | B | AU6 | L1 | L1-082 | AU6 | also: - | A09 PD-01 — The module's "Single source of truth for SL and target price calculations" aga
+B-083 | B | AU3 | L1 | L1-083 | AU3 | also: - | A09 PD-02 — `DEFAULT_TICK`'s comment confines the constant to the case where "a caller has
+B-084 | B | AU5 (also: AU2) | L1 | L1-084 | AU5 | also: AU2 | A09 PD-05 — `marketable_limit_price`'s "Raises" omits the negative-buffer error, and its
+B-085 | B | AU7 | L1 | L1-085 | AU7 | also: - | A09 PD-14 — Non-finite inputs: no A09-side function refuses a NaN or infinite price; `_der
+B-086 | B | AU4 | L1 | L1-086 | AU4 | also: - | A09 PD-20 — The two default constants: `EMERGENCY_EXIT_BUFFER_PCT` and `DEFAULT_SL_LIMIT_O
+B-087 | B | AU3 | L1 | L1-087 | AU3 | also: - | A09 PD-28 — Helper calls inside classes that no non-test code constructs (A09-AP-18)
+B-088 | B | AU5 | L1 | L1-088 | AU5 | also: - | A09 PD-29 — A01 C36d's A09 side: the adapter's private `_resolve_tick` as the GTT placer's
+B-089 | B | AU5 (also: AU4) | L1 | L1-089 | AU5 | also: AU4 | A09 FL-09 — `release_used` frees the committed margin of the caller's bucket and quantit
+B-090 | B | AU2 | L1 | L1-090 | AU2 | also: - | A09 GA-02 — UNKNOWN: the governor's measure of a strategy's day (today's gross P&L of the
+B-091 | B | AU1 (also: AU3) | L1 | L1-091 | AU1 | also: AU3 | A10 AS-01 — Protocol selection: the strategy files' `order_protocol` (13 of 16 CO_PLUS_T
+B-092 | B | AU1 (also: AU4) | L1 | L1-092 | AU1 | also: AU4 | A10 AS-09 — The entry-failure cancels reach the adapter through the protocols' private a
+B-093 | B | AU1 | L1 | L1-093 | AU1 | also: - | A10 AS-11 — The "ORDER PLACED" alert: sent on acceptance, as OP2's synchronous placement i
+B-094 | B | AU3 | L1 | L1-094 | AU3 | also: - | A10 AL-06 — The two post-fill registrations: the breakeven registration's guard reads a `s
+B-095 | B | AU1 | L1 | L1-095 | AU1 | also: - | A10 AL-08 — A fill price of 0.0 can reach `commit_to_used`, `record_entry_fill` (as `entry
+B-096 | B | AU2 | L1 | L1-096 | AU2 | also: - | A10 AL-09 — The FIX-028 docstring states a retry and a soft_kill for exit-placement failur
+B-097 | B | AU1 (also: AU2) | L1 | L1-097 | AU1 | also: AU2 | A10 AL-15 — Failure continuation after a commit or record failure (A10-AP-29; A09 FL-07,
+B-098 | B | AU1 | L1 | L1-098 | AU1 | also: - | A10 AL-18 — The protective-placement handoff point and the synchronous delivery (STUDY 5.8
+B-099 | B | AU1 (also: AU2) | L1 | L1-099 | AU1 | also: AU2 | A10 AL-20 — Caller-side facts at the seven carve-out calls (STUDY 5.9; D-44 P4; D-49 car
+B-100 | B | AU2 | L1 | L1-100 | AU2 | also: - | A10 AX-09 — Locks and contexts (STUDY 8.1), beyond A10-AP-26
+B-101 | B | AU2 | L2 | L2-01 | AU2 | also: - | A05 IN-07 (D-49) — The exit-retry path tests `get_by_symbol(...)` for `None`, which the ca
+B-102 | B | AU2 | L2 | L2-02 | AU2 | also: - | A04 PR-10 (D-49) — `broker_net_qty` nets every row of a symbol across products (and, havin
+B-103 | B | AU2 | L2 | L2-03 | AU2 | also: - | A04 PR-11 (D-49) — The helpers discard a failed positions read without any record, and the
+B-104 | B | AU4 | L2 | L2-04 | AU4 | also: - | A04 CG-02 (D-49) — Quantity and price are documented as "must be > 0" but never checked: a
+B-105 | B | AU4 | L2 | L2-05 | AU4 | also: - | A04 CG-05 (D-49) — Every round trip is costed as a BUY at the entry and a SELL at the exit
+B-106 | B | AU4 | L2 | L2-06 | AU4 | also: - | A04 CG-07 (D-49) — The fail-open zero: a costing failure books `charges = 0.0` and a gross
+B-107 | B | AU4 | L2 | L2-07 | AU4 | also: - | A09 FL-27 (D-49) — `release_used`'s release and P&L arithmetic (L1264 to L1326, L1376 to L
+B-108 | B | AU2 | L2 | L2-08 | AU2 | also: - | A05 LF-13 (A10 AUDIT pointer) — The callback registry's identity tests cannot match a boun
+B-109 | B | AU2 | L2 | L2-09 | AU2 | also: - | A05 LF-17 (A10 AUDIT pointer) — The "deliberately dormant" tick-feed decision against a li
+B-110 | B | AU7 | M1 | R-01 | AU7 | also: - | A02 T-07 [record L1058; AFR L260] ISSUE; FACT; INTERPRETATION | AGREED
+B-111 | B | AU6 | M1 | R-02 | AU6 | also: - | A03 H-03 [record L756; AFR L385] ISSUE; FACT; INTERPRETATION | AGREED
+B-112 | B | AU7 | M1 | R-03 | AU7 | also: - | A03 H-09 [record L840; AFR L391] ISSUE; FACT; INTERPRETATION | AGREED
+B-113 | B | AU6 | M1 | R-04 | AU6 | also: - | A03 Q-22 [record L2183; AFR L456] ISSUE; FACT | AGREED
+B-114 | B | AU7 | M1 | R-05 | AU7 | also: - | A03 R-01 [record L2406; AFR L461] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-115 | B | AU7 | M1 | R-06 | AU7 | also: - | A03 R-09 [record L2518; AFR L469] ISSUE; FACT; INTERPRETATION | AGREED
+B-116 | B | AU3 (also: AU4) | M1 | R-07 | AU3 | also: AU4 | A03 R-14 [record L2587; AFR L474] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED (n
+B-117 | B | AU7 | M1 | R-08 | AU7 | also: - | A04 CL-17 [record L732; AFR L712] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-118 | B | AU2 (also: AU3,AU4) | M1 | R-09 | AU2 | also: AU3,AU4 | A04 OA-16 [record L2283; AFR L780] ISSUE; FACT; INTERPRETATION; OPEN QUESTION | AGREED
+B-119 | B | AU4 (also: AU5) | M1 | R-10 | AU4 | also: AU5 | A04 RD-05 [record L2670; AFR L796] ISSUE; FACT; INTERPRETATION | AGREED
+B-120 | B | AU7 | M1 | R-11 | AU7 | also: - | A04 RD-07 [record L2698; AFR L798] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-121 | B | AU7 | M1 | R-12 | AU7 | also: - | A04 MO-25 [record L4099; AFR L858] ISSUE; FACT; INTERPRETATION; HISTORICAL | AGREED
+B-122 | B | AU3 | M1 | R-13 | AU3 | also: - | A05 CA-14 [record L1038; AFR L992] ISSUE; FACT; HISTORICAL | AGREED
+B-123 | B | AU7 | M1 | R-14 | AU7 | also: - | A05 IN-09 [record L1928; AFR L1024] UNKNOWN / NOT ESTABLISHED | UNKNOWN / NOT ESTABLISHED
+B-124 | B | AU3 (also: AU1,AU4) | M1 | R-15 | AU3 | also: AU1,AU4 | A09 PD-04 [record L947; AFR L1662] ISSUE (minor, latent). FACT; HISTORICAL; INTERPRETA
+B-125 | B | AU4 (also: AU7) | M1 | R-16 | AU4 | also: AU7 | A10 AL-10 [record L1800; AFR L1888] UNKNOWN / NOT ESTABLISHED. (AUDIT line 1808) | UNKNOWN
+B-126 | B | AU7 | M1 | R-17 | AU7 | also: - | A01 S-28 [table L521; not in AFR] MATCH (AUDIT table; not in AFR)
+B-127 | B | AU7 | M1 | R-18 | AU7 | also: - | A01 S-29 [table L522; not in AFR] MATCH (AUDIT table; not in AFR)
+B-128 | B | AU5 | M1 | R-19 | AU5 | also: - | A02 K-42 [table L2309; not in AFR] MATCH (AUDIT table; not in AFR)
+B-129 | B | AU7 | M1 | R-20 | AU7 | also: - | A02 K-47 [table L2314; not in AFR] MATCH (AUDIT table; not in AFR)
+B-130 | B | AU2 | M1 | R-21 | AU2 | also: - | A02 K-59 [table L2326; not in AFR] MATCH (AUDIT table; not in AFR)
+B-131 | B | AU6 | M1 | R-22 | AU6 | also: - | A02 K-60 [table L2327; not in AFR] MATCH (AUDIT table; not in AFR)
+B-132 | B | AU4 | M1 | R-23 | AU4 | also: - | A02 K-66 [table L2333; not in AFR] MATCH (AUDIT table; not in AFR)
+B-133 | B | AU3 | M1 | R-24 | AU3 | also: - | A02 K-67 [table L2334; not in AFR] MATCH (AUDIT table; not in AFR)
+B-134 | B | AU6 | M1 | R-25 | AU6 | also: - | A02 K-69 [table L2336; not in AFR] MATCH (AUDIT table; not in AFR)
+B-135 | B | AU7 | M1 | R-26 | AU7 | also: - | A03 H-28 [table L1056; not in AFR] MATCH (AUDIT table; not in AFR)
+B-136 | B | AU5 | M1 | R-27 | AU5 | also: - | A03 H-47 [table L1075; not in AFR] MATCH (AUDIT table; not in AFR)
+B-137 | B | AU2 | M1 | R-28 | AU2 | also: - | A03 P-36 [table L1792; not in AFR] MATCH (AUDIT table; not in AFR)
+B-138 | B | AU2 | M1 | R-29 | AU2 | also: - | A03 P-37 [table L1793; not in AFR] MATCH (AUDIT table; not in AFR)
+B-139 | B | AU3 | M1 | R-30 | AU3 | also: - | A03 Q-32 [table L2259; not in AFR] MATCH (AUDIT table; not in AFR)
+B-140 | B | AU5 | M1 | R-31 | AU5 | also: - | A03 Q-33 [table L2260; not in AFR] MATCH (AUDIT table; not in AFR)
+B-141 | B | AU5 | M1 | R-32 | AU5 | also: - | A03 Q-34 [table L2261; not in AFR] MATCH (AUDIT table; not in AFR)
+B-142 | B | AU5 | M1 | R-33 | AU5 | also: - | A03 Q-35 [table L2262; not in AFR] MATCH (AUDIT table; not in AFR)
+B-143 | B | AU6 | M1 | R-34 | AU6 | also: - | A03 Q-44 [table L2271; not in AFR] MATCH (AUDIT table; not in AFR)
+B-144 | B | AU7 | M1 | R-35 | AU7 | also: - | A03 R-25 [table L2631; not in AFR] MATCH (AUDIT table; not in AFR)
+B-145 | B | AU7 | M1 | R-36 | AU7 | also: - | A03 R-42 [table L2648; not in AFR] MATCH (AUDIT table; not in AFR)
+B-146 | B | AU5 | M1 | R-37 | AU5 | also: - | A04 RD-29 [table L2881; not in AFR] MATCH (AUDIT table; not in AFR)
+B-147 | B | AU6 (also: AU2) | M1 | R-38 | AU6 | also: AU2 | A04 RD-34 [table L2886; not in AFR] MATCH (AUDIT table; not in AFR)
+B-148 | B | AU7 | M1 | R-39 | AU7 | also: - | A04 CS-18 [table L3184; not in AFR] MATCH (AUDIT table; not in AFR)
+B-149 | B | AU3 | M1 | R-40 | AU3 | also: - | A04 CS-28 [table L3194; not in AFR] MATCH (AUDIT table; not in AFR)
+B-150 | B | AU5 (also: AU4) | M1 | R-41 | AU5 | also: AU4 | A04 CG-23 [table L4963; not in AFR] MATCH (AUDIT table; not in AFR)
+B-151 | B | AU3 | M1 | R-42 | AU3 | also: - | A04 CG-27 [table L4967; not in AFR] MATCH (AUDIT table; not in AFR)
+B-152 | B | AU3 (also: AU4) | M1 | R-43 | AU3 | also: AU4 | A05 CA-25 [table L1092; not in AFR] MATCH (AUDIT table; not in AFR)
+B-153 | B | AU3 | M1 | R-44 | AU3 | also: - | A07 XS-19 [table L4305; not in AFR] MATCH (AUDIT table; not in AFR)
+B-154 | B | AU4 | M1 | R-45 | AU4 | also: - | A08 FC-24 [table L1517; not in AFR] MATCH (AUDIT table; not in AFR)
+B-155 | B | AU4 | M1 | R-46 | AU4 | also: - | A08 XW-12 [table L3272; not in AFR] MATCH (AUDIT table; not in AFR)
+B-156 | B | AU4 | M1 | R-47 | AU4 | also: - | A08 XW-15 [table L3275; not in AFR] MATCH (AUDIT table; not in AFR)
+B-157 | B | AU4 | M1 | R-48 | AU4 | also: - | A08 XW-22 [table L3282; not in AFR] MATCH (AUDIT table; not in AFR)
+B-158 | B | AU5 (also: AU1,AU2) | M1 | R-49 | AU5 | also: AU1,AU2 | A09 PD-19 [table L1156; not in AFR] MATCH (AUDIT table; not in AFR)
+B-159 | B | AU5 | M1 | R-50 | AU5 | also: - | A09 XC-10 [table L3807; not in AFR] MATCH (AUDIT table; not in AFR)
+B-160 | B | AU4 | M1 | R-51 | AU4 | also: - | A10 AS-28 [table L1419; not in AFR] MATCH (AUDIT table; not in AFR)
+B-161 | B | AU3 (also: AU1) | M1 | R-52 | AU3 | also: AU1 | A10 AX-04 [table L2095; not in AFR] MATCH (AUDIT table; not in AFR)
+B-162 | B | AU3 (also: AU1) | M1 | R-53 | AU3 | also: AU1 | A10 AX-07 [table L2098; not in AFR] MATCH (AUDIT table; not in AFR)
+B-163 | B | AU7 | M1 | R-54 | AU7 | also: - | A10 AX-10 [table L2101; not in AFR] MATCH (AUDIT table; not in AFR)
+B-164 | B | AU5 | M2 | A04 | AU5 | also: - | CL-10 (main.py L3034 gives the adapter's private _resolve_tick to CncGttPlacer, "A11")
+B-165 | B | AU2 | M2 | A04 | AU2 | also: - | OA-07 (a broker 429 on "an exit placed by A11 to A13" is raised once to its caller)
+B-166 | B | AU7 | M2 | A05 | AU7 | also: - | CA-10 ("A11 managers stopped early", main.py L1739, L1753)
+B-167 | B | AU3 (also: AU4) | M2 | A05 | AU3 | also: AU4 | HA-03 (whether a consumer mixes live and historical candles is "its owner's (A08, A11, A18
+B-168 | B | AU4 | M2 | A08 | AU4 | also: - | FC-16 (the structure exit reads both zone sides, "A11's")
+B-169 | B | AU7 | M2 | A09 | AU7 | also: - | PD-03 (round_to_tick callers in three A11 files)
+C-01 | C | AU7 | A03-03 | AU7 | (OIR L766) — H-05 (STUDY question 8, the GTT part): "At most one ACTIVE GTT row per open t
+C-02 | C | AU7 | A03-17 | AU7 | (OIR L976) — H-06, H-07, H-08, H-10 (STUDY question 8): Status values listed only in schem
+C-03 | C | AU7 | A03-22 | AU7 | (OIR L1051) — P-01 (STUDY question 9, part 2): The completion record when the first write
+C-04 | C | AU7 | A03-30 | AU7 | (OIR L1171) — R-02 (STUDY question 15, part 1(b)): Trade status writes that do not check t
+C-05 | C | AU7 | A03-31 | AU7 | (OIR L1186) — R-03 (STUDY question 15, part 1(c)): Order CANCELLED writes that do not prot
+C-06 | C | AU7 | A03-33 | AU7 | (OIR L1216) — P-17, P-19, P-16, P-24, P-36 (STUDY question 16(b), (c) and (d)): The execut
+C-07 | C | AU7 | A03-34 | AU7 | (OIR L1231) — P-06, R-09, P-36 (STUDY question 16(e)): Which order statuses count as finis
+C-08 | C | AU7 | A03-36 | AU7 | (OIR L1261) — H-16, Q-22 (STUDY question 17(a)): The unused daily symbol statistics table
+C-09 | C | AU7 | A03-37 | AU7 | (OIR L1276) — Q-22, P-21 (STUDY question 17(b)): The other store methods that nothing call
+C-10 | C | AU7 | A03-38 | AU7 | (OIR L1291) — Q-04 (STUDY question 18): Slippage-recording failures that leave no trace
+C-11 | C | AU7 | A04-17 | AU7 | (OIR L1787) — OA-16, OA-15 related (STUDY question 12): The protected-MARKET band: MIS aut
+C-12 | C | AU7 | A04-19 | AU7 | (OIR L1817) — RD-07 (STUDY question 15): Non-final broker statuses and the open-order list
+C-13 | C | AU7 | A04-20 | AU7 | (OIR L1832) — RD-05, RD-06 (STUDY question 16): A broker response of an unexpected shape
+C-14 | C | AU7 | A04-26 | AU7 | (OIR L1922) — OA-22 (STUDY question 34): Trailing a cover order's stop through the smart t
+C-15 | C | AU7 | A05-02 | AU7 | (OIR L2179) — IN-09, part a (STUDY question 26): One rule for a symbol missing from the in
+C-16 | C | AU7 | A05-12 | AU7 | (OIR L2329) — LF-12 (STUDY question 4, part a): LTP mode only
+C-17 | C | AU7 | A05-13 | AU7 | (OIR L2344) — LF-12 (STUDY question 4, part b): Which time a tick belongs to
+C-18 | C | AU7 | A05-14 | AU7 | (OIR L2359) — LF-12, CA-01 (STUDY question 4, part c): Where live tick volume was meant to
+C-19 | C | AU7 | A05-20 | AU7 | (OIR L2449) — CA-01 (STUDY question 9): A live candle's volume
+C-20 | C | AU7 | A05-21 | AU7 | (OIR L2464) — CA-05 (STUDY question 10, limits part): How long synthetic candles continue
+C-21 | C | AU7 | A05-22 | AU7 | (OIR L2479) — CA-11 (STUDY question 11, gap-filling part): The minutes lost during a recon
+C-22 | C | AU7 | A05-55 | AU7 | (OIR L2944) — XC-06 (STUDY question 39, part a): The shadow engine in the Live system
+C-23 | C | AU7 | A06-08 | AU7 | (OIR L3120) — STUDY section 17, point 1: The A06-to-A07 hand-over line
+C-24 | C | AU7 | A08-22 | AU7 | (OIR L4617) — RT-02, A08-Q-18: whether the strong close meant at least 60 % of the way up
+C-25 | C | AU7 | A08-31 | AU7 | (OIR L4752) — XW-18 and FC-11, A08-Q-25 (FC-R1 merged): the structure exit on its own, and
+C-b1 | C | AU7 listing only (no disposition beyond 'reference only') | A09-10 (false match; not an A11 handoff) | AU7 listing only (no disposition beyond 'reference only')
+C-b2 | C | AU7 listing only (no disposition beyond 'reference only') | A10-34 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+C-b3 | C | AU7 listing only (no disposition beyond 'reference only') | A10-37 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+C-b4 | C | AU7 listing only (no disposition beyond 'reference only') | A10-40 (reference only) | AU7 listing only (no disposition beyond 'reference only')
+D-U-01 | D | AU7 | A11-U-01 | AU7 | the production configuration and whether it equalled the committed one, including the switches of P7-S0
+D-U-02 | D | AU7 | A11-U-02 | AU7 | whether particular A11 paths occurred in production: any DELIVERY entry, LTP-validation error, exit ret
+D-U-03 | D | AU7 | A11-U-03 | AU7 | interleavings: whether two paths acted on one trade within the windows of P7-S024 (P7-S116 (3); P7-S033
+D-U-04 | D | AU7 | A11-U-04 | AU7 | repeated events and crossing actions: whether any event was published twice, and the broker's handling 
+D-U-05 | D | AU7 | A11-U-05 | AU7 | which A12 handoffs of P7-S044 occurred (P7-S116 (5); P7-S052)....
+D-U-06 | D | AU7 | A11-U-06 | AU7 | disagreement between the broker, the tables and the fill map: whether they disagreed for any trade (P7-
+D-U-07 | D | AU7 | A11-U-07 | AU7 | duration: the synchronous work on the order monitor's thread and the rate-limiter waits (P7-S116 (7); P
+D-U-08 | D | AU7 | A11-U-08 | AU7 | start-up, shutdown and restart: whether a start-up stopped part-way or a shutdown left any item of P7-S
+D-U-09 | D | AU7 | A11-U-09 | AU7 | escaping exceptions, payload shapes and log watching: whether any escaping exception of P7-S091 occurre
+D-U-10 | D | AU7 | A11-U-10 | AU7 | non-finite, zero and missing values: whether a NaN, infinite or unknown-symbol tick or a non-finite pri
+D-U-11 | D | AU7 | A11-U-11 | AU7 | whether the production database carries the trigger and CHECK constraints read from `core/schema.sql` (
+D-U-12 | D | AU3 | A11-U-12 | AU3 | the broker's behaviour on the smart-target trail: whether a trigger change addressed to the cover order
+D-U-13 | D | AU3 | A11-U-13 | AU3 | BEM and SBM at run time: no run-time behaviour of either class is established, because neither is const
+D-U-14 | D | AU7 | A11-U-14 | AU7 | broker and SDK answers on the protection and exit paths: what the broker did with each returned order i
+D-U-15 | D | AU6 | A11-U-15 | AU6 | the shadow tracker and slippage recorder at run time: whether any tick reached the tracker in productio
+D-U-16 | D | AU4 | A11-U-16 | AU4 | exit-leg events and fill reports: how often the outcomes of P4-S127 to P4-S133 occurred in production a
+D-U-17 | D | AU7 | A11-U-17 | AU7 | row multiplicity: whether a trade can have more than one ENTRY row with variety 'co' or more than one S
+D-U-18 | D | AU7 | A11-U-18 | AU7 | legacy and test material at run time: the runtime truth of the legacy documents' claims about the verdi
+E-001 | E | AU3 | STM | `SmartTgtManager.__init__` (L86-151) | AU3
+E-002 | E | AU3 | STM | `SmartTgtManager.set_instrument_cache` (L153-155) | AU3
+E-003 | E | AU3 | STM | `SmartTgtManager.start` (L161-204) | AU3
+E-004 | E | AU3 | STM | `SmartTgtManager.stop` (L206-226) | AU3
+E-005 | E | AU3 | STM | `SmartTgtManager.disable` (L228-231) | AU3
+E-006 | E | AU3 | STM | `SmartTgtManager.register_trade` (L237-300) | AU3
+E-007 | E | AU3 | STM | `SmartTgtManager.unregister_trade` (L302-318) | AU3
+E-008 | E | AU3 | STM | `SmartTgtManager.tracked_trade_ids` (L320-323) | AU3
+E-009 | E | AU3 | STM | `SmartTgtManager.size` (L325-328) | AU3
+E-010 | E | AU3 | STM | `SmartTgtManager.on_reconnect` (L334-352) | AU3
+E-011 | E | AU3 | STM | `SmartTgtManager._on_candle_close` (L358-373) | AU3
+E-012 | E | AU3 | STM | `SmartTgtManager._process_candle` (L379-423) | AU3
+E-013 | E | AU3 | STM | `SmartTgtManager._submit_modify` (L425-458) | AU3
+E-014 | E | AU3 | STM | `SmartTgtManager._drain_modify` (L460-478) | AU3
+E-015 | E | AU3 | STM | `SmartTgtManager._flush_inflight` (L480-492) | AU3
+E-016 | E | AU3 | STM | `SmartTgtManager._compute_target_sl` (L494-530) | AU3
+E-017 | E | AU3 | STM | `SmartTgtManager._modify_co_sl` (L536-697) | AU3
+E-018 | E | AU3 | STM | `SmartTgtManager._is_terminal_order_error` (L699-725) | AU3
+E-019 | E | AU3 | STM | `SmartTgtManager._round_sl_to_tick` (L727-765) | AU3
+E-020 | E | AU3 | STM | `SmartTgtManager._maybe_fire_critical` (L767-783) | AU3
+E-021 | E | AU3 | STM | `SmartTgtManager._recompute_on_reconnect` (L789-828) | AU3
+E-022 | E | AU3 | STM | `SmartTgtManager._startup_ltp_check` (L834-896) | AU3
+E-023 | E | AU3 | BEM | `BreakevenManager.__init__` (L72-98) | AU3
+E-024 | E | AU3 | BEM | `BreakevenManager.set_instrument_cache` (L100-102) | AU3
+E-025 | E | AU3 | BEM | `BreakevenManager._tick_for` (L104-112) | AU3
+E-026 | E | AU3 | BEM | `BreakevenManager.register_trade` (L116-157) | AU3
+E-027 | E | AU3 | BEM | `BreakevenManager.unregister_trade` (L159-166) | AU3
+E-028 | E | AU3 | BEM | `BreakevenManager.on_candle_close` (L168-180) | AU3
+E-029 | E | AU3 | BEM | `BreakevenManager.tracked_ids` (L182-184) | AU3
+E-030 | E | AU3 | BEM | `BreakevenManager._process_trade` (L188-242) | AU3
+E-031 | E | AU3 | BEM | `BreakevenManager._compute_partial_lock_sl` (L244-252) | AU3
+E-032 | E | AU3 | BEM | `BreakevenManager._advance_sl` (L254-385) | AU3
+E-033 | E | AU3 | BEM | `BreakevenManager._get_sl_broker_order_id` (L387-419) | AU3
+E-034 | E | AU3 | SBM | `SlBreachMonitor.__init__` (L42-67) | AU3
+E-035 | E | AU3 | SBM | `SlBreachMonitor.set_token_map` (L69-70) | AU3
+E-036 | E | AU3 | SBM | `SlBreachMonitor._tick_for` (L72-80) | AU3
+E-037 | E | AU3 | SBM | `SlBreachMonitor.on_tick` (L82-100) | AU3
+E-038 | E | AU3 | SBM | `SlBreachMonitor._check_breaches` (L102-131) | AU3
+E-039 | E | AU3 | SBM | `SlBreachMonitor._get_exposed_trades` (L133-159) | AU3
+E-040 | E | AU3 | SBM | `SlBreachMonitor._fire_emergency_exit` (L161-248) | AU3
+E-041 | E | AU3 | SBM | `SlBreachMonitor._update_trade_exit` (L250-288) | AU3
+E-042 | E | AU3 | SBM | `SlBreachMonitor.fired_count` (L291-292) | AU3
+E-043 | E | AU3 | SBM | `SlBreachMonitor.reset_fired` (L294-295) | AU3
+E-044 | E | AU4 | SEM | `StructureExitManager.__init__` (L97-140) | AU4
+E-045 | E | AU4 | SEM | `StructureExitManager.start` (L144-161) | AU4
+E-046 | E | AU4 | SEM | `StructureExitManager.stop` (L163-171) | AU4
+E-047 | E | AU4 | SEM | `StructureExitManager.on_1m_close` (L175-185) | AU4
+E-048 | E | AU4 | SEM | `StructureExitManager._process_close` (L187-225) | AU4
+E-049 | E | AU4 | SEM | `StructureExitManager._find_open_limit_triple_trade` (L229-254) | AU4
+E-050 | E | AU4 | SEM | `StructureExitManager._select_zone` (L256-277) | AU4
+E-051 | E | AU4 | SEM | `StructureExitManager._is_confirmed_break` (L281-298) | AU4
+E-052 | E | AU4 | SEM | `StructureExitManager._exit_on_break` (L300-347) | AU4
+E-053 | E | AU4 | SEM | `StructureExitManager._mark_exiting` (L349-363) | AU4
+E-054 | E | AU4 | SEM | `StructureExitManager._cancel_trade_resting_exits` (L365-410) | AU4
+E-055 | E | AU4 | SEM | `StructureExitManager._flatten_one` (L412-510) | AU4
+E-056 | E | AU4 | SEM | `StructureExitManager._trail_sl` (L514-598) | AU4
+E-057 | E | AU4 | SEM | `StructureExitManager._get_sl_leg` (L602-618) | AU4
+E-058 | E | AU4 | SEM | `StructureExitManager._broker_mis_qty` (L620-632) | AU4
+E-059 | E | AU4 | SEM | `StructureExitManager._ltp` (L634-645) | AU4
+E-060 | E | AU4 | SEM | `StructureExitManager._tick_for` (L647-656) | AU4
+E-061 | E | AU4 | SEM | `StructureExitManager._candle_ts` (L658-665) | AU4
+E-062 | E | AU4 | SEM | `StructureExitManager._now_iso` (L667-672) | AU4
+E-063 | E | AU2 | TRM | `TGTRetryManager.__init__` (L53-98) | AU2
+E-064 | E | AU2 | TRM | `TGTRetryManager.start` (L102-120) | AU2
+E-065 | E | AU2 | TRM | `TGTRetryManager.stop` (L122-127) | AU2
+E-066 | E | AU2 | TRM | `TGTRetryManager._loop` (L129-138) | AU2
+E-067 | E | AU2 | TRM | `TGTRetryManager._record_cycle_success` (L142-162) | AU2
+E-068 | E | AU2 | TRM | `TGTRetryManager._record_cycle_failure` (L164-181) | AU2
+E-069 | E | AU2 | TRM | `TGTRetryManager._crash_alert_due` (L183-192) | AU2
+E-070 | E | AU2 | TRM | `TGTRetryManager._fire_crash_alert` (L194-214) | AU2
+E-071 | E | AU2 | TRM | `TGTRetryManager.health_snapshot` (L216-240) | AU2
+E-072 | E | AU2 | TRM | `TGTRetryManager._backoff_for` (L244-246) | AU2
+E-073 | E | AU2 | TRM | `TGTRetryManager._is_due` (L248-258) | AU2
+E-074 | E | AU2 | TRM | `TGTRetryManager.run_once` (L260-267) | AU2
+E-075 | E | AU2 | TRM | `TGTRetryManager._run_once_locked` (L269-324) | AU2
+E-076 | E | AU2 | TRM | `TGTRetryManager._apply_outcome` (L326-383) | AU2
+E-077 | E | AU2 | TRM | `TGTRetryManager._notify` (L385-394) | AU2
+E-078 | E | AU6 | SR | `_is_long` (L40-41) | AU6
+E-079 | E | AU6 | SR | `adverse_entry_slip` (L44-47) | AU6
+E-080 | E | AU6 | SR | `adverse_sl_slip` (L50-54) | AU6
+E-081 | E | AU6 | SR | `favorable_tgt_slip` (L57-61) | AU6
+E-082 | E | AU6 | SR | `calc_rr_damage_pct` (L64-73) | AU6
+E-083 | E | AU6 | SR | `get_price_band` (L76-92) | AU6
+E-084 | E | AU6 | SR | `SlippageRecorder.__init__` (L103-114) | AU6
+E-085 | E | AU6 | SR | `SlippageRecorder._on_order_filled` (L117-152) | AU6
+E-086 | E | AU6 | SR | `SlippageRecorder._record_context` (L154-182) | AU6
+E-087 | E | AU6 | SR | `SlippageRecorder._on_position_closed` (L185-192) | AU6
+E-088 | E | AU6 | SR | `SlippageRecorder.build_trade_slippage_row` (L195-244) | AU6
+E-089 | E | AU6 | SR | `SlippageRecorder.build_trade_slippage_row._pct` (L220-221) | AU6
+E-090 | E | AU6 | SR | `SlippageRecorder._enrich_order` (L247-286) | AU6
+E-091 | E | AU6 | SR | `SlippageRecorder._fetch_trade` (L288-299) | AU6
+E-092 | E | AU6 | ST | `ShadowTracker.__init__` (L119-195) | AU6
+E-093 | E | AU6 | ST | `ShadowTracker.set_instrument_cache` (L199-201) | AU6
+E-094 | E | AU6 | ST | `ShadowTracker.is_tracking` (L203-219) | AU6
+E-095 | E | AU6 | ST | `ShadowTracker.on_tick` (L221-265) | AU6
+E-096 | E | AU6 | ST | `ShadowTracker._on_position_closed` (L269-413) | AU6
+E-097 | E | AU6 | ST | `ShadowTracker._on_eod_complete` (L415-461) | AU6
+E-098 | E | AU6 | ST | `ShadowTracker._start_simulated_inning` (L465-532) | AU6
+E-099 | E | AU6 | ST | `ShadowTracker._close_inning` (L534-644) | AU6
+E-100 | E | AU6 | ST | `ShadowTracker._compute_sl_tgt` (L648-685) | AU6
+E-101 | E | AU6 | ST | `ShadowTracker._send_alert` (L689-747) | AU6
+E-102 | E | AU6 | ST | `ShadowTracker._now` (L751-755) | AU6
+E-103 | E | AU6 | ST | `ShadowTracker._today_ist` (L757-761) | AU6
+E-104 | E | AU6 | ST | `_check_hit` (L768-800) | AU6
+E-105 | E | AU6 | ST | `_calc_pnl` (L803-810) | AU6
+E-106 | E | AU6 | ST | `_derive_sl_tgt_from_strategy` (L813-861) | AU6
+E-107 | E | AU6 | ST | `_parse_ts` (L864-881) | AU6
+E-108 | E | AU6 | ST | `_make_naive` (L884-896) | AU6
+E-109 | E | AU5 | CG | `CncGttPlacer.__init__` (L58-85) | AU5
+E-110 | E | AU5 | CG | `CncGttPlacer.gtt_for` (L87-89) | AU5
+E-111 | E | AU5 | CG | `CncGttPlacer.forget` (L91-96) | AU5
+E-112 | E | AU5 | CG | `CncGttPlacer.place_for_fill` (L98-164) | AU5
+E-113 | E | AU5 | CG | `CncGttPlacer.hydrate_from_store` (L166-187) | AU5
+E-114 | E | AU5 | CG | `CncGttPlacer._persist_state` (L190-227) | AU5
+E-115 | E | AU5 | CG | `CncGttPlacer._safe_tick` (L229-234) | AU5
+E-116 | E | AU5 | CG | `CncGttPlacer._fresh_ltp` (L236-248) | AU5
+E-117 | E | AU5 | CG | `CncGttPlacer._validate_trigger_distance` (L250-262) | AU5
+E-118 | E | AU5 | CGM | `CncGttMonitor.__init__` (L58-105) | AU5
+E-119 | E | AU5 | CGM | `CncGttMonitor.reconcile` (L108-156) | AU5
+E-120 | E | AU5 | CGM | `CncGttMonitor.adopt_orphan_gtts` (L159-253) | AU5
+E-121 | E | AU5 | CGM | `CncGttMonitor._reconstruct_from_broker_gtt` (L256-282) | AU5
+E-122 | E | AU5 | CGM | `CncGttMonitor._delivery_open_trades_by_symbol` (L284-302) | AU5
+E-123 | E | AU5 | CGM | `CncGttMonitor._warn_adopt_once` (L304-311) | AU5
+E-124 | E | AU5 | CGM | `CncGttMonitor._orphan_sweep_and_cap` (L314-358) | AU5
+E-125 | E | AU5 | CGM | `CncGttMonitor._announce_paper_carry_blind_spot` (L362-432) | AU5
+E-126 | E | AU5 | CGM | `CncGttMonitor._gather` (L434-483) | AU5
+E-127 | E | AU5 | CGM | `CncGttMonitor._handle_row` (L486-541) | AU5
+E-128 | E | AU5 | CGM | `CncGttMonitor._finalize_gtt_exit` (L544-613) | AU5
+E-129 | E | AU5 | CGM | `CncGttMonitor._reprotect` (L615-621) | AU5
+E-130 | E | AU5 | CGM | `CncGttMonitor._recreate` (L623-650) | AU5
+E-131 | E | AU5 | CGM | `CncGttMonitor._qty_mismatch` (L652-666) | AU5
+E-132 | E | AU5 | CGM | `CncGttMonitor._queue_preopen` (L668-673) | AU5
+E-133 | E | AU5 | CGM | `CncGttMonitor._drain_preopen` (L675-689) | AU5
+E-134 | E | AU5 | CGM | `CncGttMonitor._resolve_exit_price` (L692-712) | AU5
+E-135 | E | AU5 | CGM | `CncGttMonitor._safe_delete_gtt` (L714-718) | AU5
+E-136 | E | AU5 | CGM | `CncGttMonitor._soft_kill` (L720-728) | AU5
+E-137 | E | AU5 | CGM | `CncGttMonitor._forensic_log` (L730-734) | AU5
+E-138 | E | AU5 | CGM | `CncGttMonitor._forensic_log_gtt` (L736-740) | AU5
+E-139 | E | AU5 | CGM | `CncGttMonitor._alert` (L742-750) | AU5
+E-140 | E | AU5 | CGM | `CncGttMonitor._now` (L752-753) | AU5
+FH-01 | F | AU1 | AU1 | study part cell: P1
+FH-02 | F | AU4 | AU4 | study part cell: P4
+FH-03 | F | AU4 | AU4 | study part cell: P4
+FH-04 | F | AU4 | AU4 | study part cell: P4 (studied: exit legs, D-52 D1)
+FH-05 | F | AU1, AU3 | AU1, AU3 | study part cell: P1, P3
+FH-06 | F | AU1 | AU1 | study part cell: P1
+FH-07 | F | AU1 | AU1 | study part cell: P1
+FH-08 | F | AU1, AU5 | AU1, AU5 | study part cell: P1; P5 (DELIVERY)
+FH-09 | F | AU1 | AU1 | study part cell: P1
+FH-10 | F | AU1 | AU1 | study part cell: P1
+FH-11 | F | AU1, AU2 | AU1, AU2 | study part cell: P1; P2
+FH-12 | F | AU1, AU2 | AU1, AU2 | study part cell: P1; P2
+FH-13 | F | AU1 | AU1 | study part cell: P1
+FH-14 | F | AU1, AU2 | AU1, AU2 | study part cell: P1; P2
+FH-15 | F | AU1 | AU1 | study part cell: P1
+FH-16 | F | AU1 | AU1 | study part cell: P1
+FH-17 | F | AU1, AU2 | AU1, AU2 | study part cell: P1; P2
+FH-18 | F | AU2 | AU2 | study part cell: P2
+FH-19 | F | AU2 | AU2 | study part cell: P2
+FH-20 | F | AU2 | AU2 | study part cell: P2
+FH-21 | F | AU2 | AU2 | study part cell: P2
+FH-22 | F | AU2 | AU2 | study part cell: P2
+FH-23 | F | AU2 | AU2 | study part cell: P2
+FH-24 | F | AU2 | AU2 | study part cell: P2
+FH-25 | F | AU2 | AU2 | study part cell: P2
+FH-26 | F | AU2 | AU2 | study part cell: P2 (call and consequence only)
+FH-27 | F | AU2 | AU2 | study part cell: P2
+FH-28 | F | AU2 | AU2 | study part cell: P2
+FH-29 | F | AU2 | AU2 | study part cell: P2
+FH-30 | F | AU4 | AU4 | study part cell: P4
+FH-31 | F | AU4 | AU4 | study part cell: P4
+FH-32 | F | AU4 | AU4 | study part cell: P4
+FH-33 | F | AU4 | AU4 | study part cell: P4
+FH-34 | F | AU5 | AU5 | study part cell: P5
+FH-35 | F | AU1, AU2, AU4 | AU1, AU2, AU4 | study part cell: where used (P1, P2, P4)
+FH-36 | F | AU1, AU2 | AU1, AU2 | study part cell: P1 (LIM:324, 346; OP:2872, 3166); P2 (LIM:560; OP:3565, 2715)
+FH-37 | F | AU7 | AU7 | study part cell: P7 (cited)
+FH-38 | F | AU1, AU3 | AU1, AU3 | study part cell: P1 (cited, all of it; A3, B5); P3 (cited, CO:123-133: the SL that SmartTgtManager._modify_co
+G-01 | G | AU1 | STUDY 3.1 | AU1 | The handoff receipt (A1, A2)
+G-02 | G | AU1 | STUDY 3.2 | AU1 | The manager registrations (call side; FH-05)
+G-03 | G | AU1 | STUDY 3.3 | AU1 | The first protective placement (FH-06 to FH-12)
+G-04 | G | AU1 | STUDY 3.4 | AU1 | Proof of protection: persistence and verification (B8)
+G-05 | G | AU1 | STUDY 3.5 | AU1 | Cancels at the first protection (FH-17, P1 side)
+G-06 | G | AU1 | STUDY 3.6 | AU1 | Tracking after the first protection (A3, receipt side)
+G-07 | G | AU1 | STUDY 3.7 | AU1 | FH-35 as used, and the configuration keys read (H29)
+G-08 | G | AU1 | STUDY 3.8 | AU1 | Locks, threads, restart, errors and precision (H30 to H32; C11)
+G-09 | G | AU1 | STUDY 3.9 | AU1 | Cited-only rows FH-36 and FH-38
+G-10 | G | AU1 | STUDY 3.10 | AU1 | Inherited items and M1 records (P1 side)
+G-11 | G | AU1 | STUDY 3.11 | AU1 | UNKNOWNs and points for the AUDIT
+G-12 | G | AU1 | STUDY 3.12 | AU1 | Boundary pointers and scope questions
+G-13 | G | AU2 | STUDY 4.1 | AU2 | The TGT-retry manager (construction, thread, guards, selection, retry, outcomes, errors)
+G-14 | G | AU2 | STUDY 4.2 | AU2 | The TGT-only re-placement chain (FH-18 to FH-20)
+G-15 | G | AU2 | STUDY 4.3 | AU2 | The exit-retry mechanism (FH-21 to FH-25)
+G-16 | G | AU2 | STUDY 4.4 | AU2 | The hard kill, the EXITING mark and the resting-exit cancel (FH-26 to FH-28)
+G-17 | G | AU2 | STUDY 4.5 | AU2 | The emergency market exit
+G-18 | G | AU2 | STUDY 4.6 | AU2 | Cancels in the failure and retry paths (FH-17, P2 side)
+G-19 | G | AU2 | STUDY 4.7 | AU2 | Duplicate-action and ordering guards (E20)
+G-20 | G | AU2 | STUDY 4.8 | AU2 | FH-35 as used, and the configuration keys read (H29)
+G-21 | G | AU2 | STUDY 4.9 | AU2 | Threads, locks, restart, errors and precision (H30 to H32; C11)
+G-22 | G | AU2 | STUDY 4.10 | AU2 | The cited-only row FH-36
+G-23 | G | AU2 | STUDY 4.11 | AU2 | Inherited items, M1 records and the M2 pointer (P2 side)
+G-24 | G | AU2 | STUDY 4.12 | AU2 | UNKNOWNs and points for the AUDIT
+G-25 | G | AU2 | STUDY 4.13 | AU2 | Boundary pointers and scope questions
+G-26 | G | AU3 | STUDY 5.1 | AU3 | Construction, wiring and reachability
+G-27 | G | AU3 | STUDY 5.2 | AU3 | SmartTgtManager: state, recovery, registration, trailing, the CO stop modification, reconnect, asynchr
+G-28 | G | AU3 | STUDY 5.3 | AU3 | BreakevenManager (dormant)
+G-29 | G | AU3 | STUDY 5.4 | AU3 | SlBreachMonitor (dormant)
+G-30 | G | AU3 | STUDY 5.5 | AU3 | Guards against pending, rejected, cancelled, partial or executing protection (D15, D16)
+G-31 | G | AU3 | STUDY 5.6 | AU3 | Tracking and restore (A3, P3 side)
+G-32 | G | AU3 | STUDY 5.7 | AU3 | Configuration keys read (H29)
+G-33 | G | AU3 | STUDY 5.8 | AU3 | Threads, locks, callbacks, restart, errors and precision (H30 to H32; C11)
+G-34 | G | AU3 | STUDY 5.9 | AU3 | Cited-only row FH-38
+G-35 | G | AU3 | STUDY 5.10 | AU3 | Inherited items, M1 records and the M2 pointer (P3 side)
+G-36 | G | AU3 | STUDY 5.11 | AU3 | UNKNOWNs and points for the AUDIT
+G-37 | G | AU3 | STUDY 5.12 | AU3 | Boundary pointers and scope questions
+G-38 | G | AU4 | STUDY 6.1 | AU4 | The structure-exit manager: construction, wiring, reachability
+G-39 | G | AU4 | STUDY 6.2 | AU4 | The break decision and the structure exit (E17)
+G-40 | G | AU4 | STUDY 6.3 | AU4 | The structure trail of the stop-loss (C10)
+G-41 | G | AU4 | STUDY 6.4 | AU4 | The exit-fill dispatcher and the exit-leg branches (FH-02 to FH-04)
+G-42 | G | AU4 | STUDY 6.5 | AU4 | The exit-fill handler and the close (FH-30, FH-31, FH-33)
+G-43 | G | AU4 | STUDY 6.6 | AU4 | The OCO sibling cancel (FH-32)
+G-44 | G | AU4 | STUDY 6.7 | AU4 | Later exit-leg events: partial, cancelled, rejected, failed, expired (B7)
+G-45 | G | AU4 | STUDY 6.8 | AU4 | Partial versus full exit, the close and the handoff to A12 (G27); status writes (A4 input)
+G-46 | G | AU4 | STUDY 6.9 | AU4 | Sequencing and guards against the other exit paths (E18, its own side)
+G-47 | G | AU4 | STUDY 6.10 | AU4 | FH-35 as used, and the configuration keys read (H29)
+G-48 | G | AU4 | STUDY 6.11 | AU4 | Threads, restart, errors and precision (H30 to H32; C11)
+G-49 | G | AU4 | STUDY 6.12 | AU4 | Inherited items, M1 records and the M2 pointers (P4 side)
+G-50 | G | AU4 | STUDY 6.13 | AU4 | UNKNOWNs and points for the AUDIT
+G-51 | G | AU4 | STUDY 6.14 | AU4 | Boundary pointers and scope questions
+G-52 | G | AU5 | STUDY 7.1 | AU5 | Construction, wiring, reachability and selection of the GTT route (F22)
+G-53 | G | AU5 | STUDY 7.2 | AU5 | The placer: prices, validation, broker calls, result, cache and durable state
+G-54 | G | AU5 | STUDY 7.3 | AU5 | The hand-back to A10's code: FH-08's DELIVERY branch and FH-34
+G-55 | G | AU5 | STUDY 7.4 | AU5 | The monitor: each reconcile pass (F21, F23, F24)
+G-56 | G | AU5 | STUDY 7.5 | AU5 | The GTT exit finalization
+G-57 | G | AU5 | STUDY 7.6 | AU5 | Recreate, re-protect, pre-open queue, adoption, sweep and cap, soft kill
+G-58 | G | AU5 | STUDY 7.7 | AU5 | Guards and status writes (A4 input)
+G-59 | G | AU5 | STUDY 7.8 | AU5 | Tracking and restart (A3, H31, P5 side)
+G-60 | G | AU5 | STUDY 7.9 | AU5 | Configuration keys read (H29)
+G-61 | G | AU5 | STUDY 7.10 | AU5 | Threads, locks, errors and precision (H30, H32, C11)
+G-62 | G | AU5 | STUDY 7.11 | AU5 | The A19 boundary (F25)
+G-63 | G | AU5 | STUDY 7.12 | AU5 | Inherited items, M1 records and the M2 pointer (P5 side)
+G-64 | G | AU5 | STUDY 7.13 | AU5 | UNKNOWNs and points for the AUDIT
+G-65 | G | AU5 | STUDY 7.14 | AU5 | Boundary pointers and scope questions
+G-66 | G | AU6 | STUDY 8.1 | AU6 | Construction, wiring and reachability
+G-67 | G | AU6 | STUDY 8.2 | AU6 | The slippage recorder
+G-68 | G | AU6 | STUDY 8.3 | AU6 | The shadow tracker
+G-69 | G | AU6 | STUDY 8.4 | AU6 | Events: publishers, thread and dispatch mode (G26)
+G-70 | G | AU6 | STUDY 8.5 | AU6 | Decisions influenced (G26)
+G-71 | G | AU6 | STUDY 8.6 | AU6 | Writes, status setters and sources of written figures (G28 and A4 input)
+G-72 | G | AU6 | STUDY 8.7 | AU6 | Tracking and restart (A3, H31)
+G-73 | G | AU6 | STUDY 8.8 | AU6 | Configuration keys read (H29)
+G-74 | G | AU6 | STUDY 8.9 | AU6 | Threads, locks, errors and precision (H30, H32, C11)
+G-75 | G | AU6 | STUDY 8.10 | AU6 | The A15 boundary
+G-76 | G | AU6 | STUDY 8.11 | AU6 | Inherited items and M1 records (P6 side)
+G-77 | G | AU6 | STUDY 8.12 | AU6 | UNKNOWNs and points for the AUDIT
+G-78 | G | AU6 | STUDY 8.13 | AU6 | Boundary pointers and scope questions
+G-79 | G | AU7 | STUDY 9.1 | AU7 | Inputs and reachability at the committed configuration
+G-80 | G | AU7 | STUDY 9.2 | AU7 | States and transitions (A3, A4)
+G-81 | G | AU7 | STUDY 9.3 | AU7 | Races, duplicate actions and sequencing between the paths (D16, E18)
+G-82 | G | AU7 | STUDY 9.4 | AU7 | Idempotency across paths (E20)
+G-83 | G | AU7 | STUDY 9.5 | AU7 | The consolidated handoff to A12 (G27)
+G-84 | G | AU7 | STUDY 9.6 | AU7 | Sources of truth and divergent updates (G28)
+G-85 | G | AU7 | STUDY 9.7 | AU7 | Precision, tick sources, quote keys and non-finite values (C11; L1-054, L1-067, L1-085)
+G-86 | G | AU7 | STUDY section 10 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Configuration consu
+G-87 | G | AU7 | STUDY section 11 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Locks, threads, cal
+G-88 | G | AU7 | STUDY section 12 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Restart, recovery, 
+G-89 | G | AU7 | STUDY section 13 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | Errors: escaping ex
+G-90 | G | AU7 | STUDY section 14 | AU7 (consolidated; each part audits its own subsection n.x of the same subject) | The boundary map (H
+G-91 | G | AU1 | P1-S001..P1-S164 (164) + P1-M01..P1-M04 (4) = 168 statements in A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md |
+G-92 | G | AU2 | P2-S001..P2-S210 (210) + P2-M01, P2-M02, P2-M04 and P2-M05 (4) = 214 statements in A11_PROTECTION_FAILURE_RETRIES_AND_EM
+G-93 | G | AU3 | P3-S001..P3-S118 (118) + P3-M01..P3-M05 (5) = 123 statements in A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md |
+G-94 | G | AU4 | P4-S001..P4-S193 (193) + P4-M01..P4-M03 (3) = 196 statements in A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-1
+G-95 | G | AU5 | P5-S001..P5-S123 (123) + P5-M01..P5-M05 (5) = 128 statements in A11_CNC_GTT_PROTECTION_2026-12-12.md | AU5 reads every s
+G-96 | G | AU6 | P6-S001..P6-S143 (143) + P6-M01..P6-M03 (3) = 146 statements in A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md | AU6 read
+G-97 | G | AU7 | P7-S001..P7-S133 (133) + P7-M01..P7-M02 (2) = 135 statements in A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-
+G-98 | G | - | total statements (S and M IDs) found: 1110 (STUDY section 20 states 1110)
+G-99 | G | AU7 | EV-HO (A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md): each part reads the entries allocated to it; AU7 reads all. EV-INV (A11_
+H-1 | H | AU2, AU4, AU5, AU7 | P7-S129, P7-S130, P7-S132 | OPEN FOR RAMA, preserved; static facts audited in AU5 (S129), AU2 and AU5 (S130) and AU2/AU4
+H-2 | H | AU7 | P7-S131 | answered (STUDY 19.2), carried unchanged | AU7
+H-3 | H | AU7 | P7-S119 to P7-S128 | allocation notes (STUDY 19.3), carried unchanged | AU7
+H-4 | H | AU4, AU5 | P4-S191, P4-S193, P5-S121 | allocation notes accepted at the STUDY review (F-17), carried unchanged | AU4, AU4, AU5

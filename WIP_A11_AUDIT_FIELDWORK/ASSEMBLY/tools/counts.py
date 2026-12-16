@@ -46,31 +46,71 @@ def field(body, name):
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
+def strip_draft(s):
+    """The assembled text keeps the writer's superseded words as 'Draft wording: «...»' after a correction marker:
+    they are not the record's current classification, so they are removed before any test (with the markers)."""
+    s = re.sub(r"Draft wording: «.*?»", " ", s, flags=re.S)
+    s = re.sub(r"\((?:corrected|added|result changed) at (?:check|resolution)[^()]*(?:\([^()]*\)[^()]*)*\)", " ", s)
+    return s
+
+
 def kd_class(res, heading):
-    t = (res + " " + heading)
-    tl = t.lower()
-    if re.search(r"known defect[^.;]{0,40}contested|contested[^.;]{0,25}known defect", tl):
-        return "contested"
-    if re.search(r"known defect[^.;]*not considered", tl):
-        return "not considered"
-    if re.search(r"known defect[^.]*considered", tl) or "not given" in tl or "not supported" in tl:
-        return "considered, not given"
-    if "known defect (provisional)" in tl:
+    """Rule (in this order): GIVEN where the current result field gives 'KNOWN DEFECT (provisional)' for the record
+    itself (not where it cites another topic's KNOWN DEFECT that stays that topic's, nor 'not supported'); contested
+    where the field calls the KNOWN DEFECT reading or one of its conditions contested; 'not considered' where it says so
+    ('(a) fails (no mechanism)'); 'considered, not given' where it considers the conditions and gives none; else
+    'not stated'. The heading is not read (it repeats the draft's result note)."""
+    tl = strip_draft(res).lower()
+    if "known defect (provisional)" in tl and not re.search(
+            r"not supported|not given|stays a\d\d|a\d\d [a-z]{2}-\d\d'?s known defect|not a known defect", tl):
         return "GIVEN?"
+    # contested: the KNOWN DEFECT itself is called contested, or condition (d) is contested while no other condition
+    # fails or is not established (a record whose (c) fails is 'considered, not given' even if its (d) is contested)
+    if re.search(r"known defect[^.;]{0,15}contested|contested,? (?:not given|none given)|contested; none given|"
+                 r"contested \(none given\)|no classification is given", tl) or (
+            re.search(r"\(d\)[^.;]{0,12}contested", tl) and not re.search(r"\([abc]\)[^.;]{0,30}(?:fails|not established)", tl)):
+        return "contested"
+    if re.search(r"known defect[^.;]{0,20}not considered|not considered[^.;]{0,20}\(a\) fails", tl):
+        return "not considered"
+    if re.search(r"known defect", tl):
+        return "considered, not given"
     return "not stated"
 
 
+NEG = [r"[\"“”']?\bminor\b[\"“”']?\s+(?:is\s+|was\s+)?(?:not\s+(?:used|given|applied)|withheld|withdrawn)",
+       r"(?:withheld|withdrawn|without)\s+(?:the\s+)?[\"“”']?minor\b[\"“”']?",
+       r"\bnot\s+[\"“”']?(?:minor|latent)\b[\"“”']?", r"\bno\s+[\"“”']?(?:severity|latent|minor)\b(?:\s+word)?",
+       r"[\"“”']?\blatent\b[\"“”']?\s+(?:is\s+|was\s+)?(?:not\s+(?:used|given|applied)|withdrawn)",
+       r"[\"“”']?\b(?:minor|latent)\b[\"“”']?\s+word"]
+
+
 def sev(body):
+    """Severity words of a block, from its 'Severity or impact' field with the superseded draft wording and the negated
+    uses removed ('not minor', '"minor" not used', 'not latent', 'no severity word' and the like)."""
     s = field(body, "Severity or impact")
-    sl = s.lower().replace('"', "").replace("«", "").replace("»", "")
-    sl = re.sub(r"draft wording: .*?(?=$|\(corrected|\(added)", " ", sl)
-    neg = r"(?<!not )(?<!no )(?<!withdrawn: )"
-    lat = bool(re.search(neg + r"\blatent\b(?! word)", sl))
-    mnr = bool(re.search(neg + r"\bminor\b(?! word)", sl))
+    sl = strip_draft(s).lower()
+    for pat in NEG:
+        sl = re.sub(pat, " ", sl)
+    lat = bool(re.search(r"\blatent\b", sl))
+    mnr = bool(re.search(r"\bminor\b", sl))
     return lat, mnr, s
 
 
+def show(ids):
+    audit = C.read(AUDIT)
+    for part in sorted(C.DRAFTS):
+        txt = part_text(audit, part)
+        for rid, head, body in blocks(txt, PREFIX[part]):
+            if rid in ids:
+                print("== %s | %s" % (rid, head[:200]))
+                print("   RESULT: " + field(body, "Result and classification")[:700])
+                print("   SEVERITY: " + field(body, "Severity or impact")[:700])
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "show":
+        show(sys.argv[2:])
+        return
     audit = C.read(AUDIT)
     tot = {"ISSUE": 0, "UNKNOWN": 0, "MATCH": 0}
     lines = []
@@ -91,7 +131,7 @@ def main():
                              "latent": lat, "minor": mnr})
         for mrow in re.finditer(r"^\| (%s-\d{2}) \|(.*)$" % pfx, s4, re.M):
             cells = mrow.group(2)
-            lat = bool(re.search(r"(?<!not )\blatent\b", cells.lower()))
+            lat = False  # severity words are counted on blocks only (MATCH rows carry no severity field)
             recs.append({"id": mrow.group(1), "where": "n.4", "form": "row", "result": "MATCH", "kd": "n/a",
                          "latent": lat, "minor": False})
         ids = [r["id"] for r in recs]

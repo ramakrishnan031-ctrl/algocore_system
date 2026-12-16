@@ -104,7 +104,7 @@ A.3 Nothing differs; no AC finding arises in this section.
 
 ## Section B — the 515 operations, one row each
 
-STATUS: IN PROGRESS, continues at AU7-OP-041 (rows done: 472)
+STATUS: IN PROGRESS, continues at AU7-OP-053 (rows done: 484)
 
 Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_dossier.py: one row per op_id in file order; basis lookup of every check row, ANNEX A row and RESOLUTION item named in "reference"; "old" counted in the original pinned draft and inside its sections 1 to 9 (tools/rebuild.py); overlaps; marking; "Draft wording" against "old"; the added content against the check file and the RESOLUTION) and completed by reading each operation against its check row, ANNEX A row and RESOLUTION item. Code: every file:line and quoted text the operation's added content states was extracted (tools/out/refs.tsv) and opened at 970aabf with sed and grep only (tools/verify_refs.sh, tools/peek.sh; no Python on legacy files; every git grep with the four D-07 exclusions); quotes were matched in the cited range, the rest read by eye. "Draft wording is the replaced part of old" means the operation kept the unchanged context of "old" outside the marked change (the replaced words equal the draft's). Basis FOUND means the check row (or proposal) and the ANNEX A row or RESOLUTION item exist and decide what the operation applies.
 
@@ -582,8 +582,20 @@ Method. The table was made by script from ASSEMBLY_OPERATIONS.jsonl (tools/ops_d
 | AU7-OP-038 | CORRECT | C-b3 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b3 (L137); RESOLUTION 6 (AU7). Manifest L412; EV-HO L2604-2605 opened. |
 | AU7-OP-039 | CORRECT | C-b4 | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B C-b4 (L138); RESOLUTION 6 (AU7). Manifest L413; EV-HO L2606-2607 opened. |
 | AU7-OP-040 | CORRECT | STUDY section 11 (2.6 row) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (SH-57 ADOPTED, ISSUE, latent), 5.3; no check row (stale "unresolved"); marked "(corrected at resolution: ...)". |
+| AU7-OP-041 | ADD | 2.6.1 row 4 (STUDY section 10) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B STUDY section 10 change (2) (L161), C missed item 3, D AU7C-IS-006; RESOLUTION 6 (AU7). orders/cnc_gtt.py (CG) L71-72, L111-112 (quotes exact); SYS L155 (`delivery_enabled: true`) opened. Anchor kept; marker present. |
+| AU7-OP-042 | CORRECT | 2.6.1 row 13 (STUDY section 10) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B STUDY section 10 change (1) (L161), C missed item 2, D AU7C-IS-005 and correction 6 (L302); RESOLUTION 6 (AU7). core/config_auditor.py L231-237 (`Severity.BLOCK` at L232); main.py L3428-3435 (comment), L3436-3443 (CRITICAL, `store.close()`, `return 3`); SYS L634 (`false`) opened. |
+| AU7-OP-043 | ADD | 2.6.1 row 24 (STUDY section 10) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B STUDY section 10 change (3) (L161), C missed item 4; RESOLUTION 6 (AU7). core/market_windows.py L25-26 (09:15, 15:30); TRM L287-288; SYS L27 (`trading_hours:`) opened. |
+| AU7-OP-044 | ADD | 2.6.1 row 24 (records) | FOUND | EXACT | NONE | CONFIRMED | AU7 check B STUDY section 10 change (3) ("add RQ-02 (AU2; CONFIRMED by the AU2 check) to its records"); RESOLUTION 6 (AU7). Anchor kept; marker present. |
+| AU7-OP-045 | CORRECT | 2.6.2 row 2 | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (SH-57 ADOPTED), 5.3; no check row (stale "unresolved"); marked "(corrected at resolution: ...)". |
+| AU7-OP-046 | CORRECT | 2.6.3 (restart table, ENTRY leg row) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (FP-41 not adopted; counted once in LC-05), 5.6, 8.6; marked "(corrected at resolution: ...)"; the trailing cell border kept as context. |
+| AU7-OP-047 | CORRECT | 2.6.4 row 7 (STUDY section 13) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B.2 STUDY section 13 change (1) (L176, supersedes the main row's CONFIRMED), H-5 (L504); RESOLUTION 6 (AU7). orders/cnc_gtt_monitor.py L122-125, L173-177 (ERROR, `["adopt_deferred:broker_unavailable"]`, no alert), L436-445 (ERROR L441, WARNING alert L442-443); ORC L705 (result discarded) opened. |
+| AU7-OP-048 | CORRECT | 2.6.4 row 7 (records) | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (GT-51 ADOPTED), 5.2; no check row (stale "unresolved"); "ERROR-only deferral" as the B.2 row and GT-51 state it; marked "(corrected at resolution: ...)". |
+| AU7-OP-049 | CORRECT | 2.6.4 row 12 (STUDY section 13) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check B.2 STUDY section 13 change (2) (L176), F.11 O-03; RESOLUTION 6 (AU7). main.py L4285 opened. |
+| AU7-OP-050 | CORRECT | 2.6.5 A12 row | FOUND | EXACT | NONE | CONFIRMED | RESOLUTION 4 (GT-51 ADOPTED), 5.2; marked "(corrected at resolution: ...)"; trailing cell border kept as context. |
+| AU7-OP-051 | ADD | section 5 (A03 row) | FOUND | EXACT | AGREES | CONFIRMED | AU7 check F.5 A03 (L355: "Proposed LC-25 adds A03's predicate as consumed (SS L2433)"); RESOLUTION 4 (LC-25 adopted). core/state_store.py L2433 (`AND status IN ('OPEN', 'PARTIAL')`) opened. |
+| AU7-OP-052 | ADD | section 5 (A12 row) | FOUND | EXACT | NONE | CONFIRMED | AU7 check F.5 A12 (L364: LC-11's restart limit and, if adopted, LC-25); RESOLUTION 4 (LC-25 adopted), 5.7. Code facts as opened for AU7-OP-020 and AU7-OP-030. |
 
-STATUS: IN PROGRESS, continues at AU7-OP-041 (rows done: 472)
+STATUS: IN PROGRESS, continues at AU7-OP-053 (rows done: 484)
 
 ## Section C — carry, structure and the part sections
 

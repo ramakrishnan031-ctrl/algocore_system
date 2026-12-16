@@ -5,7 +5,9 @@ Usage: python3 -I -B j_gaps.py
 """
 import re
 
-P = "/home/user/a11_audit_fieldwork/ASSEMBLY/PROGRESS_LOG.md"
+import sys
+OK = ("/home/user/a11_audit_fieldwork/ASSEMBLY/PROGRESS_LOG.md", "/home/user/a11_audit_fieldwork/ASSEMBLY_CHECK/PROGRESS_LOG.md")
+P = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in OK else OK[0]
 lines = open(P, encoding="utf-8").read().rstrip("\n").split("\n")
 
 

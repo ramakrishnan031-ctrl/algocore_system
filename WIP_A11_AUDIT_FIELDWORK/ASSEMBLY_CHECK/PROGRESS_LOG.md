@@ -125,3 +125,6 @@
 16-Dec-2026 19:33 IST assembly checker backup (section I done (12 rows; no new finding)): SAVED AND VERIFIED: wip/a11-fieldwork @ 5e78dfbb9c37d32715f6f9db6e32612279106aed (16-Dec-2026 19:33 IST)
 16-Dec-2026 19:34 IST assembly checker DEVIATION D-7: at about 19:30 IST, after a scan output was too long for the screen, the harness kept a copy of that output in its own folder under /root (not written by my command); one command of mine then ran ls -la on that file (name, size and time listed; its content was not read and the file was not opened again); the prompt forbids opening anything under /root; recorded for the hand-back
 16-Dec-2026 19:36 IST assembly checker section J done (22 rows; AC-032) done
+16-Dec-2026 19:36 IST assembly checker backup (section J done (22 rows; AC-032)): SAVED AND VERIFIED: wip/a11-fieldwork @ 5b8b31709730c61c36f43f6c55f962fdd20147c4 (16-Dec-2026 19:36 IST)
+16-Dec-2026 19:37 IST assembly checker note: form correction of my own section E row R-07 (a literal pipe character quoted inside the note cell, contrary to the rule that no cell contains it, written as the words 'pipe character'); nothing else in section E changed
+16-Dec-2026 19:39 IST assembly checker section K done (summary counts; end checks 19:37 IST all MATCH) done

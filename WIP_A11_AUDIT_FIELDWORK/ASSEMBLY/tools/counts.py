@@ -112,8 +112,14 @@ def main():
         show(sys.argv[2:])
         return
     audit = C.read(AUDIT)
+    allrows, tot = compute(audit, verbose=True)
+    main_frag(allrows, tot)
+
+
+def compute(audit, verbose=False):
+    """One pass over the assembled part sections: per part (part, counts, records, duplicates, anomalies, KNOWN
+    DEFECT classes, latent IDs, minor IDs, IDs)."""
     tot = {"ISSUE": 0, "UNKNOWN": 0, "MATCH": 0}
-    lines = []
     allrows = []
     for part in sorted(C.DRAFTS):
         n = C.SECTION_NO[part]
@@ -155,31 +161,21 @@ def main():
         lat = [r["id"] for r in recs if r["latent"]]
         mnr = [r["id"] for r in recs if r["minor"]]
         allrows.append((part, c, len(recs), dup, bad, kd, lat, mnr, sorted(ids)))
-        print("%s: I/U/M %d/%d/%d = %d records; duplicates %s; anomalies %s" % (
-            part, c["ISSUE"], c["UNKNOWN"], c["MATCH"], len(recs), dup or "none", bad or "none"))
-        print("   KD:", {k: len(v) for k, v in kd.items()}, "contested:", kd.get("contested", []),
-              "GIVEN?:", kd.get("GIVEN?", []))
-        print("   latent (%d): %s" % (len(lat), ", ".join(lat)))
-        print("   minor (%d): %s" % (len(mnr), ", ".join(mnr)))
-    print("TOTAL I/U/M %d/%d/%d = %d" % (tot["ISSUE"], tot["UNKNOWN"], tot["MATCH"], sum(tot.values())))
-    if len(sys.argv) > 1:
-        out = ["| Part | ISSUE | UNKNOWN / NOT ESTABLISHED | MATCH | Records | Blocks in n.3 / n.4, rows in n.4 |",
-               "|---|---|---|---|---|---|"]
-        for part, c, nrec, dup, bad, kd, lat, mnr, ids in allrows:
-            out.append("| %s | %d | %d | %d | %d | %s |" % (part, c["ISSUE"], c["UNKNOWN"], c["MATCH"], nrec,
-                                                          "IDs: " + ", ".join(ids)))
-        out.append("| Total | %d | %d | %d | %d | |" % (tot["ISSUE"], tot["UNKNOWN"], tot["MATCH"], sum(tot.values())))
-        out.append("")
-        out.append("| Part | KNOWN DEFECT given | contested (none given) | considered, not given | not considered "
-                   "((a) fails) | not stated in the result field | latent (records) | minor (records) |")
-        out.append("|---|---|---|---|---|---|---|---|")
-        for part, c, nrec, dup, bad, kd, lat, mnr, ids in allrows:
-            out.append("| %s | %s | %s | %d | %d | %d | %d: %s | %d: %s |" % (
-                part, ", ".join(kd.get("GIVEN?", [])) or "0", ", ".join(kd.get("contested", [])) or "0",
-                len(kd.get("considered, not given", [])), len(kd.get("not considered", [])),
-                len(kd.get("not stated", [])), len(lat), ", ".join(lat) or "-", len(mnr), ", ".join(mnr) or "-"))
-        with open(os.path.join(C.TOOLS, "frag", "sec14_records.md"), "w", encoding="utf-8") as f:
-            f.write("\n".join(out) + "\n")
+        if verbose:
+            print("%s: I/U/M %d/%d/%d = %d records; duplicates %s; anomalies %s" % (
+                part, c["ISSUE"], c["UNKNOWN"], c["MATCH"], len(recs), dup or "none", bad or "none"))
+            print("   KD:", {k: len(v) for k, v in kd.items()}, "contested:", kd.get("contested", []),
+                  "GIVEN?:", kd.get("GIVEN?", []))
+            print("   latent (%d): %s" % (len(lat), ", ".join(lat)))
+            print("   minor (%d): %s" % (len(mnr), ", ".join(mnr)))
+    if verbose:
+        print("TOTAL I/U/M %d/%d/%d = %d" % (tot["ISSUE"], tot["UNKNOWN"], tot["MATCH"], sum(tot.values())))
+    return allrows, tot
+
+
+def main_frag(allrows, tot):
+    """Nothing is written here: section 14 is made by sec14.py, which calls compute()."""
+    return None
 
 
 if __name__ == "__main__":

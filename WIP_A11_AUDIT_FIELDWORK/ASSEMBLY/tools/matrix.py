@@ -21,6 +21,7 @@ RID = re.compile(r"\b(?:FP|RQ|SB|XF|GT|SH|LC)-\d{2}\b")
 DISP = re.compile(r"\b(CONFIRMED|NARROWED|EXTENDED|CORRECTED|cited only|not applicable|reference only|allocation note|"
                   r"OPEN FOR RAMA|stays as recorded|disposition in AU\d|[Pp]ointer|MATCH|ISSUE|UNKNOWN|answered|"
                   r"read in full|covered)")
+MISSING = []
 SECNAME = {"A": "2.2", "D": "2.3", "B": "2.4", "C": "2.5", "E": "2.6", "F": "2.7", "G": "2.8", "H": "2.9"}
 
 
@@ -61,10 +62,10 @@ def paras_of(txt):
         h = re.match(r"^#{3,5} (\d+\.\d+(?:\.\d+)*(?: \(\d\))?) ", ln)
         if h:
             sub = h.group(1)
-        if ln.strip() == "" or ln.startswith("|") or ln.startswith("#"):
+        if ln.strip() == "" or ln.startswith("|") or ln.startswith("#") or ln.startswith("- "):
             if cur:
                 out.append((sub, " ".join(cur)))
-            cur = []
+            cur = [ln.strip()] if ln.startswith("- ") else []
         else:
             cur.append(ln.strip())
     return out
@@ -76,7 +77,7 @@ def load_keys():
         if not ln or ln.startswith("#"):
             continue
         f = [x.strip() for x in ln.split(" | ")]
-        keys.append({"key": f[0], "sec": f[1], "parts": f[2], "id": f[3] if len(f) > 3 else "",
+        keys.append({"key": f[0], "sec": f[1], "parts": f[2], "id": f[3] if len(f) > 3 else "", "item": f[4] if len(f) > 4 else "",
                      "rest": " | ".join(f[3:]), "line": ln})
     return keys
 
@@ -109,7 +110,8 @@ GH = {
     "H-2": (r"^P7-S131",), "H-3": (r"^P7-S119",), "H-4": (r"^P4-S191", r"^H P4-S191", r"^P5-S121", r"^H "),
 }
 # G lines that a part states as a paragraph of its section n.2 (not a table row): the paragraph naming the range
-GPARA = {"G-95": r"P5-S001 to P5-S123", "G-96": r"P6-S001 to P6-S143"}
+GPARA = {"G-95": r"P5-S001 to P5-S123", "G-96": r"P6-S001 to P6-S143",
+         "H-1": r"^- \"P7-S129, P7-S130, P7-S132 \| OPEN FOR RAMA", "H-4": r"^- \"P4-S191, P4-S193, P5-S121 \|"}
 
 
 def disp_of(cells):
@@ -148,6 +150,11 @@ def main():
             if not hits and k["sec"] == "G" and k["key"] not in GH:
                 num = re.sub(r"^STUDY ", "", k["id"])
                 hits = [("row", r) for r in rows if re.match(r"^%s(?![0-9.])" % re.escape(num), norm(r[1][0]))]
+            if not hits and k["sec"] == "B" and k["item"]:
+                # added-side rows (and some primary rows) name the item ID, not the key: the part's n.2.3 rows only
+                rx = r"(?<![\w-])%s(?![\w-])" % re.escape(k["item"])
+                hits = [("row", r) for r in rows if r[0] and r[0].startswith("%d.2.3" % n)
+                        and re.search(rx, re.sub(r"[*`]", "", r[1][0]))]
             if not hits and k["key"] in GPARA:
                 hits = [("para", (s, t)) for s, t in ppara[p] if re.search(GPARA[k["key"]], t)][:1]
             if not hits and k["key"] in GH:
@@ -157,11 +164,14 @@ def main():
                         break
             for h in hits:
                 found.append((p, n, h))
+        named_missing = [p for p in parts if p not in set(x[0] for x in found)]
+        if named_missing:
+            MISSING.append((k["key"], named_missing))
         if not found:
             unmatched.append(k)
         res.append((k, found))
     if probe:
-        print("keys %d; unmatched %d" % (len(keys), len(unmatched)))
+        print("keys %d; unmatched %d; named parts without an entry: %s" % (len(keys), len(unmatched), MISSING or "none"))
         for k in unmatched[:60]:
             print("  " + k["line"][:150])
         return
@@ -355,6 +365,7 @@ def main():
            (len(sr), ", ".join(sr), len(ro), ", ".join(ro)), ""]
     with open(os.path.join(C.TOOLS, "frag", "sec4.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(s4) + "\n")
+    print("named parts without an entry: %s" % (MISSING or "none"))
     print("keys %d; unmatched %d (%s); sec2.md and sec4.md written" % (len(keys), len(unmatched),
                                                                        ", ".join(k["key"] for k in unmatched)))
 

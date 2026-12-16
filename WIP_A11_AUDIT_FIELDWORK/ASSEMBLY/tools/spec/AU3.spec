@@ -564,3 +564,380 @@ the observations listed in section 11
 @@ NEW
 ; 16 statements are cited by no record or range (P3-M02, P3-M03, P3-S013, P3-S015, P3-S016, P3-S027, P3-S035, P3-S048, P3-S056, P3-S060, P3-S093, P3-S099, P3-S101, P3-S102, P3-S104, P3-S106): covered in substance by existing records for P3-M03 (SB-08), P3-S015 (SB-03, SB-04), P3-S027, P3-S048 and P3-S099 (SB-08), P3-S060 (SB-22, SB-24), P3-S093 (SB-29), P3-S104 (pointer only) and P3-S016 (stored `qty` and `initial_sl` read by no STM logic: FACT, no record needed); now covered for P3-M02 (SB-06, SB-36), P3-S056 (SB-24), P3-S035 (SB-44), P3-S101, P3-S102, P3-S106 (SB-45) and P3-S013 (SB-46) (added at check: AU3 check B, statements line; RESOLUTION 4, 6 (AU3))
 @@ END
+
+@@ OP
+target: section 1.3 (configuration by key)
+ref: AU3 check D.1, configuration by key; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:1.3
+@@ FIND
+SYS L642 and CL L1687 against main.py L2979
+@@ NEW
+; missed and added at check: SCH L304-L311 (trail updates described as new SL orders with `superseded_by`, a cancel-replace design stale against ST1 and P8_P13: AU3C-IS-013); EM L22-L23 ("Consumer: core/effect_telemetry (Phase B — NOT YET BUILT ...)", stale: core/effect_telemetry.py exists and STM L58 imports it: AU3C-IS-014); EM L188 `effect_point` "orders/smart_tgt_manager.py:588" and the EM L190 reason "order_placer.py:949" (stale line numbers: STM L596, OP L961); the key `capital.emergency_exit_buffer_pct` (SYS L206; CL L351, L374-L379: AU3C-IS-018), which SBM's constructor parameter (SBM L51) mirrors but which nothing passes to SBM (added at check: AU3 check D.1; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 1.3 (documents)
+ref: AU3 check D.1 and D.3, documents and legacy technical records; RESOLUTION 2.2, 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:1.3
+@@ FIND
+AU3-IS-033 to AU3-IS-036
+@@ NEW
+; missed and added at check: AU3C-IS-001 to AU3C-IS-011, AU3C-IS-016, AU3C-IS-017 (the locked design decisions P8_P13, G6 and G5b in docs/locked_decisions.yaml; the v2 design specification's warm and crash start, W.7 and R.6; the STM build specification module_32, ST1 to ST15 and its test list; the 24-Jul exits closure recorded as "Agreed by Rama + ChatGPT"; the 24-Jul trailing-stop and modify-path investigations; the D4 exit-policy decision record, OPEN, 19-Jul; the 25-Jul tick-feed decision; the 01-Aug effect-verification contract; the 01-Aug integrity-audit open question OQ-P4-2; the FIX-181 commit dates; all HISTORICAL) (added at check: AU3 check D.1, D.3; RESOLUTION 2.2, 6 (AU3))
+@@ END
+
+@@ OP
+target: section 1.3 (comments and docstrings)
+ref: AU3 check D.1, comments and docstrings; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:1.3
+@@ FIND
+SBM L13, L16, L18 against the code; OP L2221; OP L21
+@@ NEW
+; missed and added at check: STM L118-L120 and L593-L595 (the effect-telemetry tripwire comments, which state that STM is "Starved today (protocol never assigned)" and that any modify is "the dormancy tripwire": AU3C-IS-012); STM L210-L213 (the `stop` docstring "wait=True with a short timeout so any in-flight broker modify completes") against L219 `shutdown(wait=False, cancel_futures=True)` (AU3C-IS-015) (added at check: AU3 check D.1; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 1.3 (tests)
+ref: AU3 check D.1, tests; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:1.3
+@@ FIND
+or concurrent modifies of one trade (SB-08)
+@@ NEW
+; added at check: the module_32 test list (a build specification's list, not a test file) states expectations the code does not meet (concurrent modifies "serialized correctly (RLock)" L317-L318; "flag trade, do not retry indefinitely" L326-L327; "trade flagged for reconciler" L304-L305): AU3C-IS-004, part (added at check: AU3 check D.1; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 1.3 (Rama's recorded intent)
+ref: AU3 check D.1 and D.3, Rama's recorded intent; RESOLUTION 2.2, 6 (AU3)
+kind: CORRECT
+scope: sec:1.3
+@@ FIND
+no recorded Rama intent on the behaviour of STM, BEM or SBM
+@@ NEW
+no recorded Rama intent on the behaviour of STM, BEM or SBM in the project registers; legacy documents record a dated Rama decision on the exits (24-Jul-2026, AU3C-IS-005), the 25-Jul tick-feed decision (AU3C-IS-009) and open Rama questions (D4, AU3C-IS-007; OQ-P4-2, AU3C-IS-011), HISTORICAL accounts of decisions
+@@ END
+
+@@ OP
+target: section 5, A01
+ref: AU3 check F.1, A01 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+the start-up guard's call site L3436-L3443 (SB-30, cross-reference only)
+@@ NEW
+; the tick dispatcher's wiring, main.py L2964-L2969 (SB-45), and no boot subscription of an open position's token (SB-46) (added at check: AU3 check F.1, A01 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5, A02
+ref: AU3 check F.1, A02; AU3 check G point 9; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+config_auditor finding A4 (SB-30, cross-reference only)
+@@ NEW
+; SB-40's SBM buffer key `capital.emergency_exit_buffer_pct` (SYS L206; CL L351, L374-L379; not passed to SBM); the registry file `config/expected_managers.yaml`, which the index's path rule gives to A02 (index L66, "`config/` (all YAML and CSV, except `config/cron_registry.yaml`)"), cross-reference only (added at check: AU3 check F.1, A02; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 5, A05
+ref: AU3 check F.1, A05 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+BEM's unfiltered candle callback (SB-22)
+@@ NEW
+; the hollow-tick filter, data/live_feed.py L580, which passes NaN and infinity (SB-44); the consumer thread and its queue (SB-45); the subscription (SB-46) (added at check: AU3 check F.1, A05 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5, A10
+ref: AU3 check F.1, A10 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+FH-38 cited only (SB-11)
+@@ NEW
+; the fill price as STM's entry, interface (SB-44); the registration site subscribes nothing, interface (SB-46) (added at check: AU3 check F.1, A10 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5, A12
+ref: AU3 check F.1, A12; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+eod_cleanup step 3 and the `smart_tgt_state` rows (SB-13, SB-15)
+@@ NEW
+ (scripts/eod_cleanup.py, whose step 3 this is, is A12's by the index, Appendix A L311; see the A19 row) (added at check: AU3 check F.1, A12; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 5, A13
+ref: AU3 check F.1, A13 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+the managers read no kill-switch state (SB-30)
+@@ NEW
+; the queue-full soft kill as a consequence, interface (SB-45) (added at check: AU3 check F.1, A13 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5, A14
+ref: AU3 check F.1, A14 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+SBM's alert severity and timing (SB-27); cross-reference only
+@@ NEW
+; the send's duration under SBM's lock (SB-45) (added at check: AU3 check F.1, A14 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 5, A15
+ref: AU3 check F.1, A15; AU3 check G point 9; RESOLUTION 6 (AU3)
+kind: CORRECT
+scope: sec:5
+@@ FIND
+the expected-managers registry entries for the three classes, read by core/effect_telemetry.py (SB-03, SB-04; cross-reference only; the topic of the registry's reader is an open point, section 12)
+@@ NEW
+the expected-managers registry's consumer core/effect_telemetry.py (A15, index L183) and the registry file config/expected_managers.yaml (A02, by the index's path rule, index L66) (SB-03, SB-04; cross-reference only)
+@@ END
+
+@@ OP
+target: section 5, A19
+ref: AU3 check F.1, A19; AU3 check G point 9; RESOLUTION 6 (AU3)
+kind: CORRECT
+scope: sec:5
+@@ FIND
+scripts/eod_cleanup.py step 3 (SB-15, cross-reference only)
+@@ NEW
+none (scripts/eod_cleanup.py is A12's by the index, L311, not A19's, whose subject is testing, L224-L228; its step 3 is in the A12 row)
+@@ END
+
+@@ OP
+target: section 5, AU7
+ref: AU3 check F.1, AU7 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+SBM's unlocked LTP cache (SB-43)
+@@ NEW
+; precision and invalid values (SB-44); a lock held on a shared thread (SB-45) (added at check: AU3 check F.1, AU7 (if accepted); RESOLUTION 4)
+@@ END
+
+@@ OP
+target: section 6 totals (6.1 heading)
+ref: RESOLUTION 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+### 6.1 Records by result (43 records, SB-01 to SB-43)
+@@ NEW
+### 6.1 Records by result (46 records: SB-01 to SB-46; no ID reused or renumbered; counted by tools/counts.py over the assembled section 7) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(43 records, SB-01 to SB-43)»)
+@@ END
+
+@@ OP
+target: section 6 totals (6.1 table)
+ref: AU3 check F.2, 6.1; RESOLUTION 2.2, 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| ISSUE | 18 | SB-01, SB-02, SB-05, SB-08, SB-09, SB-10, SB-11 (static; its broker part UNKNOWN, SB-31), SB-12, SB-13, SB-15, SB-16, SB-17, SB-19, SB-21, SB-22, SB-23, SB-25, SB-26 |
+| ISSUE with a MATCH part (or parts) | 12 | SB-03, SB-04, SB-06, SB-07, SB-14, SB-18, SB-20, SB-24, SB-27, SB-28, SB-29, SB-30 |
+| of which a MATCH part is "MATCH with a recorded conflict" | 3 | SB-03 (BEM absent: the later registry and PATHS.md replace BEM's usage text), SB-04 (SBM absent: the later registry replaces the docstring's wiring), SB-27 (the marketable LIMIT: FIX-181 replaces "MARKET") |
+| UNKNOWN / NOT ESTABLISHED | 3 | SB-31 (A11-U-12), SB-32 (A11-U-13), SB-33 (P3-S115, P3-S118; R-07 kept) |
+| MATCH | 10 | SB-34 to SB-43 |
+| Total | 43 | ISSUE 30 + UNKNOWN 3 + MATCH 10 |
+@@ NEW
+| ISSUE | 19 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «18») | SB-01, SB-04 (its MATCH part became an ISSUE part at check: AU3 check A, SB-04), SB-05, SB-08, SB-09, SB-10, SB-11 (static; its broker part UNKNOWN, SB-31), SB-12, SB-13, SB-15, SB-16, SB-17, SB-21, SB-22, SB-23, SB-25, SB-26, SB-44, SB-45 (added at check: AU3 check C, proposed SB-44 and proposed SB-45; RESOLUTION 4) (corrected at resolution: AU3 check F.2, 6.1; RESOLUTION 2.2, 13; recomputed at assembly; draft wording: «SB-01, SB-02, SB-05, SB-08, SB-09, SB-10, SB-11 (static; its broker part UNKNOWN, SB-31), SB-12, SB-13, SB-15, SB-16, SB-17, SB-19, SB-21, SB-22, SB-23, SB-25, SB-26»: SB-02 moved to MATCH, SB-19 gained a MATCH part) |
+| ISSUE with a MATCH part (or parts) | 12 | SB-03, SB-06, SB-07, SB-14, SB-18, SB-19 (gained a MATCH part at check: AU3 check A, SB-19), SB-20, SB-24, SB-27, SB-28, SB-29, SB-30 (corrected at resolution: AU3 check F.2, 6.1; RESOLUTION 13; recomputed at assembly; draft wording: «SB-03, SB-04, SB-06, SB-07, SB-14, SB-18, SB-20, SB-24, SB-27, SB-28, SB-29, SB-30») |
+| of which a MATCH part is "MATCH with a recorded conflict" | 3 | SB-03 (BEM absent: the 24-Jul closure, the registry reason and PATHS.md L408 replace BEM's usage text), SB-19 (the per-strategy values: CL L1675-L1679 "Per-strategy overrides are intentionally NOT supported here" replaces the schema's "from strategy.…" comments), SB-27 (the marketable LIMIT: FIX-181 replaces "MARKET") (corrected at resolution: AU3 check F.2, 6.1; RESOLUTION 13; recomputed at assembly; draft wording: «SB-03 (BEM absent: the later registry and PATHS.md replace BEM's usage text), SB-04 (SBM absent: the later registry replaces the docstring's wiring), SB-27 (the marketable LIMIT: FIX-181 replaces "MARKET")») |
+| UNKNOWN / NOT ESTABLISHED | 3 | SB-31 (A11-U-12), SB-32 (A11-U-13), SB-33 (P3-S115, P3-S118; R-07 kept) |
+| MATCH | 12 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «10») | SB-02 (MATCH with a recorded conflict, whole record; result changed at check: AU3 check A, SB-02; RESOLUTION 2.2), SB-34 to SB-43, SB-46 (MATCH with a recorded conflict; the alternative reading ISSUE recorded; added at check: AU3 check C, proposed SB-46; RESOLUTION 4) (draft wording: «SB-34 to SB-43») |
+| Total | 46 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «43») | ISSUE 31 + UNKNOWN 3 + MATCH 12 (draft wording: «ISSUE 30 + UNKNOWN 3 + MATCH 10») |
+@@ END
+
+@@ OP
+target: section 6 totals (6.1 UNKNOWN parts)
+ref: AU3 check F.2, 6.1; RESOLUTION 4, 13; recomputed at assembly
+kind: ADD
+pos: after
+scope: sec:6
+@@ FIND
+SB-23 (row multiplicity, R-07)
+@@ NEW
+, SB-44 (the input shape), SB-45 (the pass durations) (added at check: AU3 check F.2, 6.1; RESOLUTION 4, 13; recomputed at assembly)
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 considered)
+ref: AU3 check F.2, 6.2; RESOLUTION 2.2, 4, 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+- Considered and not given (25 records): SB-02, SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08,
+  SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27,
+  SB-28, SB-29, SB-30.
+- Of these, condition (d) contested: 7 (SB-02, SB-05, SB-07, SB-10, SB-15, SB-24, SB-27); (d) holds but (c) fails: 5
+  (SB-12, SB-16, SB-22, SB-26, SB-28); (d) fails: 3 (SB-03, SB-04, SB-25).
+@@ NEW
+- Considered and not given (26 records) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(25 records)»): SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44 ((a) fails; (c) fails), SB-45 ((a) holds in part; (c) fails) (added at check: AU3 check C, proposed SB-44 and proposed SB-45; RESOLUTION 4). SB-02 leaves the list: MATCH with a recorded conflict, not applicable (result changed at check: AU3 check A, SB-02; RESOLUTION 2.2). SB-46: not applicable to its MATCH reading; under its alternative ISSUE reading (c) fails and (d) holds (added at check: AU3 check C, proposed SB-46; RESOLUTION 4). (corrected at resolution: AU3 check F.2, 6.2; RESOLUTION 13; recomputed at assembly; draft wording: «SB-02, SB-03, SB-04 (token-map part), SB-05, SB-06 ((a) fails), SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17 ((a) fails), SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30.»)
+- Of these, condition (d) contested: 5 (SB-05, SB-10, SB-15, SB-24, SB-27); (d) holds but (c) fails: 7 (SB-04 token-map part, SB-07, SB-12, SB-16, SB-22, SB-26, SB-28); (d) fails: 2 (SB-03, SB-25). SB-12's (c) fails for the recovered-row case and is not established for the 0.0 quote (corrected at resolution: AU3 check F.2, 6.2; RESOLUTION 3.5, 13; recomputed at assembly; draft wording: «Of these, condition (d) contested: 7 (SB-02, SB-05, SB-07, SB-10, SB-15, SB-24, SB-27); (d) holds but (c) fails: 5 (SB-12, SB-16, SB-22, SB-26, SB-28); (d) fails: 3 (SB-03, SB-04, SB-25).»)
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 latent)
+ref: AU3 check F.2, 6.2; RESOLUTION 4, 13; recomputed at assembly
+kind: CORRECT
+mark: resolution
+scope: sec:6
+@@ FIND
+"Latent" (27 records: SB-01, SB-03 to SB-19, SB-22 to SB-30;
+@@ NEW
+"Latent" (29 records: SB-01, SB-03 to SB-19, SB-22 to SB-30, SB-44, SB-45 (added at check: AU3 check C, proposed SB-44 and proposed SB-45; RESOLUTION 4: the case needs a registered trade with subscribed candles and a non-finite price, or a constructed and wired SBM);
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 none at the committed wiring)
+ref: AU3 check C, proposed SB-46; RESOLUTION 4, 13; recomputed at assembly
+kind: ADD
+pos: after
+scope: sec:6
+@@ FIND
+(SB-03, SB-04, SB-18, SB-19, SB-20
+@@ NEW
+, SB-46 (under either reading; added at check: AU3 check C, proposed SB-46; RESOLUTION 4, 13; recomputed at assembly)
+@@ END
+
+@@ OP
+target: section 7, item 3
+ref: AU3 check F.3, item 3; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+the committed values are FACT about the files only.
+@@ NEW
+ Added at check: whether any open position's token is subscribed in production (the candle-driven paths need it; SB-33 as narrowed, SB-46) (added at check: AU3 check F.3, item 3; RESOLUTION 6 (AU3)).
+@@ END
+
+@@ OP
+target: section 7, item 4
+ref: AU3 check F.3, item 4; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+(A05, A04, A10), not on the A11 code.
+@@ NEW
+ Added at check: NaN or infinite prices in ticks or fill prices (not only tick sizes in the instrument cache), which STM's trail does not guard (SB-33 as corrected; SB-44) (added at check: AU3 check F.3, item 4; RESOLUTION 6 (AU3)).
+@@ END
+
+@@ OP
+target: section 7, item 5
+ref: AU3 check F.3, item 5 (if accepted); RESOLUTION 4
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+is not decidable statically.
+@@ NEW
+ SBM's pass durations (SB-45) join this item (added at check: AU3 check F.3, item 5 (if accepted); RESOLUTION 4).
+@@ END
+
+@@ OP
+target: section 8, Q2
+ref: AU3 check F.4, Q2; RESOLUTION 2.2, 9.2
+kind: CORRECT
+scope: sec:8
+@@ FIND
+On the committed set-up no trade ever reaches the smart-target trail, because every entry is placed as a
+  LIMIT_TRIPLE order and only cover-order trades are trailed. Was stop trailing meant to be working on the live system
+  at this baseline, or was it meant to stay unused for now?
+@@ NEW
+(a confirmation question only, now that SB-02 is MATCH with a recorded conflict) A record of 24 July 2026 says the exits work, including the trailing stop and the breakeven manager, was closed and agreed by Rama, and a record of 25 July says the live price feed was left off on purpose. Is that still the intended state at this baseline?
+@@ END
+
+@@ OP
+target: section 8, Q3
+ref: AU3 check F.4, Q3; AU3 check H.4-3; RESOLUTION 6 (AU3), 9.2
+kind: CORRECT
+scope: sec:8
+@@ FIND
+The breakeven manager and the backup stop-loss breach monitor are in the code but nothing starts them, and a
+  later internal list marks both as expected to be absent. Were either of them meant to run, now or later?
+@@ NEW
+(split at check) Q3a (SB-03, the breakeven manager): the same confirmation as Q2: the breakeven manager is named in the 24 July 2026 closure of the exits work, and its entry in the expected-managers list gives the reason "exits thread CLOSED". Is that still the intended state at this baseline? Q3b (SB-04, SB-32, the backup stop-loss breach monitor): the question stays open: the monitor is in the code but nothing starts it; its only record is a finding (IA-P4-01b), and its wire-or-delete question (OQ-P4-2) was recorded on 1 August 2026 as open and Rama's. Was it meant to run, now or later?
+@@ END
+
+@@ OP
+target: section 8, Q5 and the added SB-46 question
+ref: AU3 check F.4, Q5; RESOLUTION 6 (AU3), 9.2
+kind: CORRECT
+mark: none
+scope: sec:8
+@@ FIND
+Each strategy file sets its own smart-target values and on or off switch, but the system uses one
+  system-wide setting for all strategies. Were the per-strategy values meant to apply?
+@@ NEW
+Each strategy file sets its own smart-target on or off switch (`smart_tgt_enabled`), but the system uses one system-wide setting for all strategies. Was the per-strategy switch meant to apply? (The per-strategy values are named and set aside by core/config_loader.py L1675-L1679: SB-19's MATCH part.) (corrected at check: AU3 check F.4, Q5; RESOLUTION 6 (AU3)) Draft wording: «Each strategy file sets its own smart-target values and on or off switch, but the system uses one system-wide setting for all strategies. Were the per-strategy values meant to apply?»
+- Q6 (SB-46): A record of 25 July 2026 (docs/SYSTEM_MAP.md L82) says that the live tick-to-candle feed was left dormant on purpose ("THIS IS A DECISION"), but the lines read do not say who made that decision. Was that decision Rama's, and is it still the intended state at this baseline? (a confirmation question only; corrected at resolution: RESOLUTION 9.2, question added)
+@@ END
+
+@@ OP
+target: section 9 (Rama's recorded intent)
+ref: AU3 check D.1 and D.3; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: sec:9
+@@ FIND
+No recorded Rama intent bears on the three classes (1.3).
+@@ NEW
+ (Added at check: this holds for the project registers only; legacy documents record dated Rama decisions and open Rama questions, HISTORICAL accounts: AU3C-IS-005, AU3C-IS-007, AU3C-IS-009, AU3C-IS-011; see 1.3.) (added at check: AU3 check D.1, D.3; RESOLUTION 6 (AU3))
+@@ END
+
+@@ OP
+target: section 9, AU3-IS-032
+ref: AU3 check D.3 and F.5, AU3-IS-032; RESOLUTION 2.2, 6 (AU3)
+kind: ADD
+pos: after
+scope: AU3-IS-032
+@@ FIND
+sl_breach_monitor "state: expected-absent", "zero importers repo-wide (IA-P4-01b)"
+@@ NEW
+ (noted at check: quoted correctly, but the line references inside the quoted reason, "order_placer.py:949", and EM L188 ":588" are stale at 970aabf (OP L961; STM L596), and EM L22-L23 is stale (AU3C-IS-014); the registry is not "a telemetry expectation" only: the frozen contract (AU3C-IS-010, L204-L206) shows that its `reason:` encodes either a decision or a registered finding, so the STM and BEM reasons ("exits thread CLOSED") point to the 24-Jul decision (AU3C-IS-005) and the SBM reason only to a finding) (added at check: AU3 check D.3; RESOLUTION 2.2, 6 (AU3))
+@@ END
+
+@@ OP
+target: section 9 (sources added at the check)
+ref: AU3 check D.2, D.3, D.4 and F.5; RESOLUTION 6 (AU3)
+kind: ADD
+pos: after
+scope: AU3-IS-048
+@@ FIND
+do NOT send-and-let-broker-reject." | SB-05, SB-06 |
+@@ NEW
+
+
+Sources added at the check (AU3 check, sections D.2 and D.4; HISTORICAL legacy texts; their words are in the intent-sources file; each is listed with the records it bears on, and where a record's verdict was CONFIRMED its text is unchanged): AU3C-IS-001 (SB-02, SB-11, SB-31), AU3C-IS-002 (SB-07, SB-38), AU3C-IS-003 (SB-12), AU3C-IS-004 (SB-05, SB-07, SB-08, SB-12, SB-16, SB-38), AU3C-IS-005 (SB-02, SB-03, SB-04), AU3C-IS-006 (SB-02, SB-03), AU3C-IS-007 (SB-02, SB-03), AU3C-IS-008 (SB-03), AU3C-IS-009 (SB-02, SB-03, SB-04, SB-46), AU3C-IS-010 (SB-02, SB-03, SB-04), AU3C-IS-011 (SB-04), AU3C-IS-012 (SB-02, SB-11), AU3C-IS-013 (SB-11, SB-37), AU3C-IS-014 (SB-04), AU3C-IS-015 (SB-08), AU3C-IS-016 (SB-27), AU3C-IS-017 (SB-02, SB-13, SB-46), AU3C-IS-018 (SB-27, SB-40), AU3C-IS-019 (SB-44, SB-45, SB-46). Notes on cited sources (AU3 check D.3; no misquote found): AU3-IS-005 and AU3-IS-037 cite the locked decision P8_P13 by name only (the decision itself is AU3C-IS-001); AU3-IS-011 and AU3-IS-043 do not cite the governing decision G6 (AU3C-IS-002), which A05 CA-11 cites; AU3-IS-010's "G5b-style check" borrows the reconciler's decision G5b (AU3C-IS-003), not mischaracterised. (added at check: AU3 check D.2, D.3, D.4, F.5; RESOLUTION 6 (AU3))
+@@ END

@@ -115,3 +115,5 @@
 16-Dec-2026 19:19 IST assembly checker section H in progress (H.1 to H.10; AC-027 to AC-031) done
 16-Dec-2026 19:19 IST assembly checker backup (section H in progress (H.1 to H.10; AC-027 to AC-031)): SAVED AND VERIFIED: wip/a11-fieldwork @ 6a19506a9c508f536edf611675d34ab87a813379 (16-Dec-2026 19:19 IST)
 16-Dec-2026 19:19 IST assembly checker section H done (97 rows; AC-027 to AC-031) done
+16-Dec-2026 19:19 IST assembly checker backup (section H done (97 rows; AC-027 to AC-031)): SAVED AND VERIFIED: wip/a11-fieldwork @ 0ca7fc4faf998167d63d8ffcdc59dce61fc08f63 (16-Dec-2026 19:19 IST)
+16-Dec-2026 19:22 IST assembly checker CONTEXT COMPACTION detected: last saved point section H done (97 rows; sections A to H DONE; findings AC-001 to AC-031; backup SAVED AND VERIFIED @ 0ca7fc4faf998167d63d8ffcdc59dce61fc08f63, 16-Dec-2026 19:19 IST); checks repeated since: none; work after the last save: section I reading only (searches for machine paths, working names, "approved", V2/recommendation wording, the OPEN FOR RAMA wording and "KNOWN DEFECT (provisional)" run; tools/i_scan.py written and run), no section I text written, nothing unsaved in the check file

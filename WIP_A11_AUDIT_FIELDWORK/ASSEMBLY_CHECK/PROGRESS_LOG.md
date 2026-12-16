@@ -55,3 +55,5 @@
 16-Dec-2026 17:48 IST assembly checker CONTEXT COMPACTION detected: last saved point section B, row AU5-OP-067 (385 rows; SAVED AND VERIFIED @ 5dd8421a19f46c343b258658ca24ea0bd5cb19a2, 16-Dec-2026 17:47 IST); checks repeated since: none; work after the last save: AU6-OP-001 to AU6-OP-012 dossier read and AU6 check rows SH-01 (L22) and SH-01 addendum (L103) read; no AU6 rows written
 16-Dec-2026 17:52 IST assembly checker resume pin checks done: 67 pinned files MATCH; checks (i) to (vi) MATCH
 16-Dec-2026 17:52 IST assembly checker resumed at section B, row AU5-OP-067 (last saved point, 385 rows in the check file, SAVED AND VERIFIED @ 5dd8421a19f46c343b258658ca24ea0bd5cb19a2 at 17:47 IST); note: no backup line follows the 17:48 IST compaction entry in this log (the stop backup is not recorded as run); no AU6 rows had been written
+16-Dec-2026 17:52 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ bb170aed3193141f3ada4cba5c92b8b2b2eb4298 (16-Dec-2026 17:52 IST)
+16-Dec-2026 17:56 IST assembly checker section B rows to AU6-OP-024 (409 rows) done

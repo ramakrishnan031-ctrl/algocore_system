@@ -64,3 +64,9 @@
 - Source: AU5 check C.2 item C-M1 (AU5_CHECK L285-295), which the operation copies; RESOLUTION 6 (AU5) and 12 item 2; code at 970aabf: main.py L3458-3464 hold the `delivery_enabled` test, the A5 audit call and the CRITICAL log line with `store.close()`; the `return 3` is at main.py L3465.
 - What is wrong (code fact; the assembly applied the check as written): the cited range ends one line before the "exit 3" it names.
 - Right text (for Claude to decide): "L3458-3465 (the config auditor's A5 BLOCK, exit 3 at L3465; ...)".
+
+### AC-012
+- Place: AUDIT section 10.4, block SH-28, the paragraph "Added at check: ..." (operation AU6-OP-022).
+- Source: AU6 check, Section A row SH-28 (AU6_CHECK L54), point (2): "The approved A03 AUDIT Q-22 (A03_AUDIT_2026-11-10.md L2183-2196) treats L2912-2913 as a deferral source; it counts as "docstrings that describe a wiring that does not exist" only the `daily_symbol_stats` pair, and records the uncalled innings readers as unused code under A03's own ISSUE, which stays A03's." The A03 AUDIT (5537631) Q-22 bears the clause out (its "Actual behaviour" and "Result" bullets: the ISSUE is the `daily_symbol_stats` docstrings).
+- What is wrong: the operation carries the check's sentence without its middle clause ("it counts as ... only the `daily_symbol_stats` pair"), and renders "(same; missed by the record's search list)" as "(the same)". The result (MATCH, A11 side) is unaffected; part of the check's reasoning for it is not carried (BRIEF_AUDIT_ASSEMBLY section 5 item 2: the check's own text gives the content of a correction).
+- Right text: "The approved A03 AUDIT Q-22 (A03_AUDIT_2026-11-10.md L2183-2196) treats L2912-2913 as a deferral source; it counts as "docstrings that describe a wiring that does not exist" only the `daily_symbol_stats` pair, and records the uncalled innings readers as unused code under A03's own ISSUE, which stays A03's, as does Open Issues Register A03-37".

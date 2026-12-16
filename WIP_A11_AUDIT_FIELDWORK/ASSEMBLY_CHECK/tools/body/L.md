@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (findings are added as the sections are checked)
+STATUS: DONE (16-Dec-2026 19:39 IST; 32 findings, AC-001 to AC-032)
 
 ### AC-001
 - Place: ASSEMBLY_OPERATIONS.jsonl, operations AU1-OP-021, AU1-OP-072, AU1-OP-081, AU2-OP-090, AU3-OP-087, AU6-OP-040 (method; section C).

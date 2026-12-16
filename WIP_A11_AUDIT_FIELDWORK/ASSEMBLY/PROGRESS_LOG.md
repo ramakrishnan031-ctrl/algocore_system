@@ -13,3 +13,5 @@
 16-Dec-2026 10:49 IST assembler resumed at section 5 (part AU1) done, last operation AU1-OP-081, backup cddd98739d7d00f1d956c39f09e3e3b4c3f035cf (16-Dec-2026 10:42 IST); all 60 pins and checks (i) to (v) MATCH on this resume; tools/pins_resume.txt written from the resume prompt (identical to tools/pins.txt); the counts.py field-regex edit made after that save is kept (it is a tool, not AUDIT text) and is saved by this backup
 16-Dec-2026 10:49 IST assembler backup 'assembler resumed': SAVED AND VERIFIED: wip/a11-fieldwork @ e912e59abd5eac56de834c1aaa19c6e65e101657
 16-Dec-2026 10:54 IST assembler AU2 spec IN PROGRESS (tools/spec/AU2.spec): operations for RQ-01 to RQ-17 written (46 operations built by tools/opsbuild.py; no AUDIT text changed yet); continues at RQ-20
+16-Dec-2026 10:55 IST assembler backup 'assembler AU2 spec in progress': SAVED AND VERIFIED: wip/a11-fieldwork @ c0f960d4333854659698357ef650dc5ef54a9cf5
+16-Dec-2026 10:58 IST assembler AU2 spec IN PROGRESS: check sections A (23 corrected records), B (13 slice lines), C (RQ-50, RQ-51) and F.1, F.2 applied as 85 operations (built, not yet applied to the AUDIT); continues at F.3 (draft section 7)

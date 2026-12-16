@@ -395,3 +395,441 @@ outside the flatten set;
 @@ NEW
 outside A13's trade-pass set (KS L93; the kill's broker-position sweep, KS L1911-2010, acts on it if its own positions read shows the position, A13's, pointer);
 @@ END
+
+@@ OP
+target: RQ-20
+ref: AU2 check A, RQ-20; RESOLUTION 6 (AU2)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path: OP L3908-3910 (no positive LTP:
+@@ NEW
+  Added at check (two later-dated sources on the same question; the forensics tail item, 22-Jul-2026, "LATENT, narrow", is the earlier text): (1) docs/design/2026-09-03_exit_path_design.md L80-90 (AU2C-IS-004; DRAFT FOR RED-TEAM, 03-Sep-2026): "The no-LTP fallback must NOT be raw MARKET. That fallback is guaranteed to be rejected, so it is not a fallback — it is a silent failure", with "(a) abort + escalate loudly" preferred and "If a MARKET variant is ever used it must first be proven against the live account"; its scope is the reconciler's CHECK9 and the MIS auto-square-off and it leaves order_placer out (L10-19), so it bears on this fallback as a statement of the rule, not as a design for OP; (2) the change record that the approved A04 OA-16 quotes (A04 AUDIT L2286, AU2C-IS-017): commit 8f9afe0 (2026-09-10) "Zerodha refuses a MARKET order without a protection band ... so every MARKET exit was unplaceable". Both are HISTORICAL; the broker rule they state is a claim (UNKNOWN / NOT ESTABLISHED as a fact, OIR A04-17 history OPEN), so KNOWN DEFECT (c) stays "not established" and nothing else changes. (added at check: AU2 check A, RQ-20; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: RQ-20
+ref: AU2 check A, RQ-20; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+@@ FIND
+The legacy record itself names this tail as a latent gap.
+@@ NEW
+ ("LATENT, narrow", forensics L261, is the legacy record's word, not this project's severity term; "not minor" without "latent" is right, because the MARKET branch needs only a failed quote read.) (added at check: AU2 check A, RQ-20; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: RQ-21
+ref: AU2 check A, RQ-21; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+@@ FIND
+The sources conflict (OP L403-404 against the FIX-165h choice); the taxonomy offers no emergency value.
+@@ NEW
+ Added at check: AU2C-IS-007, docs/audit/system_audit_14jun2026.md L36 ("FIX-165h | F09 | P1 | order_placer.py | Emergency exit uses _LEG_SL instead of _LEG_EOD in fill_map") and L111-113 ("F09 — FIX-165h: Emergency exit wrong leg label (P1 BUG — FIXED) ... Used `_LEG_SL` in fill_map but `"EOD"` in DB/monitor → exit_reason would be `SL_HIT` instead of `EOD_SQUAREOFF`."), HISTORICAL, dated 14-Jun-2026: this dated record names the stored exit reason EOD_SQUAREOFF as the intended outcome of the fix, not only the leg label. The conflict with OP L403-404 ("reserved for eod_squareoff-originated tracks") stays unresolved: neither source is shown to be later-dated than the other (the BL-7d comment is undated in the file) and neither names the other, so "MATCH with a recorded conflict" is not available and ISSUE (consistency; the conflict) stands. The "no emergency value in the taxonomy" point is a FACT about OM L95-97 but, against AU2C-IS-007, it is not itself intent evidence for a different value. (added at check: AU2 check A, RQ-21; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: RQ-21
+ref: AU2 check A, RQ-21; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+(d) fails (the FIX-165h comment supports the label);
+@@ NEW
+(d) fails (a dated record that states the outcome, AU2C-IS-007, names EOD_SQUAREOFF as the intended exit reason, and the FIX-165h comment supports the label);
+@@ END
+
+@@ OP
+target: RQ-22
+ref: AU2 check A, RQ-22; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+No logging handler that forwards log records to an alert channel was found (git grep for logging.Handler subclasses in non-test code: none).
+@@ NEW
+No logging handler that forwards log records to an alert channel was found: one logging.Handler subclass exists in non-test code, core/logger.py L431-433 `_PassthroughQueueHandler(logging.handlers.QueueHandler)`, which feeds only the file handlers through the QueueListener (core/logger.py L439-452); the module docstring states "Does not send alerts (handled by alerts/telegram_notifier.py)" (core/logger.py L33, AU2C-IS-013); the only other non-test addHandler is scripts/alert_watcher.py L479 (its own log file), and that watcher delivers sentinel files written by alerts/critical.py (scripts/alert_watcher.py L5-9), not log records.
+@@ END
+
+@@ OP
+target: RQ-23
+ref: AU2 check A, RQ-23; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+(ZA L1056-1071)
+@@ NEW
+(ZA L1058-1074: limiter acquire L1058 outside the try; SDK call L1060-1067; any exception turned into success=False L1068-1074; L1056 is the paper branch's return)
+@@ END
+
+@@ OP
+target: RQ-24
+ref: AU2 check A, RQ-24; RESOLUTION 6 (AU2), 8.2
+kind: CORRECT
+@@ FIND
+share no guard beyond the orders-table read (ISSUE)
+@@ NEW
+share no guard beyond the orders-table read (ISSUE (latent))
+@@ END
+
+@@ OP
+target: RQ-24
+ref: AU2 check A, RQ-24; RESOLUTION 6 (AU2), 8.2
+kind: ADD
+pos: after
+@@ FIND
+The case needs overlapping calls for one trade from the two threads.
+@@ NEW
+ Latent: the OP L3541 caller runs only inside `_retry_limit_triple_exits` (OP L3491), which runs only for an entry queued by `_add_to_exit_retry` (OP L2912) or re-queued after a repeated LTP-validation reject (OP L3590-3595), i.e. only after a broker LTP-validation reject; that answer's form is not established (A04 OA-04, A04 AUDIT L2115-2127; AU2C-IS-004 exit_path_design L164), so the race needs a server answer other than the established ones; "not minor" stays (a second live TGT). (added at check: AU2 check A, RQ-24; RESOLUTION 6 (AU2), 8.2)
+@@ END
+
+@@ OP
+target: RQ-27
+ref: AU2 check A, RQ-27; RESOLUTION 6 (AU2)
+kind: ADD
+pos: before
+@@ FIND
+- Actual code path:
+@@ NEW
+  Added at check (a cited source not weighed here): the H-3 TTL rationale (OP L444-449, AU2-IS-015): "a fire delayed past it means the feed was silent for minutes, by when G5b (~15-30s recovery SL) + the reconciler duplicate-exit/CHECK defense have already protected the position — so a stale entry is dropped, not placed." By that design an unserviced queue entry is backed by G5b's recovery SL (A12, pointer): the designed backstop for a dropped entry is outside A11, and the remaining basis of the weakness is the absence of any database trace of the pending step (for recovery code or an operator). The source does not say the queue should survive a restart, so the weakness basis still stands; "Rama's intent would be needed" stays apt. (added at check: AU2 check A, RQ-27; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: RQ-29
+ref: AU2 check A, RQ-29 (1); RESOLUTION 3.5
+kind: CORRECT
+@@ FIND
+(d) fails (its docstring calls the cancel "Best-effort", OP L3833); not given.
+@@ NEW
+(d) at most contested: "Best-effort" (OP L3833) can be read as covering failed cancel calls (the method's own comment, "must never crash"), not the selection of legs, while OP L3877-3878 states the purpose that resting legs must not "survive as orphans that later re-fire into a naked position"; since (c) is not established, not given.
+@@ END
+
+@@ OP
+target: RQ-29
+ref: AU2 check A, RQ-29 (2); RESOLUTION 6 (AU2), 8.2
+kind: ADD
+pos: after
+@@ FIND
+or a shutdown while the TGT leg waits for a token.
+@@ NEW
+ In addition, the exit retry itself is entered only after a broker LTP-validation reject, a server answer whose form is not established (A04 OA-04, AU2C-IS-002; see RQ-07); the exit-retry queue is written only by `_add_to_exit_retry` (called only at OP L2912, in the first placement's LTP-validation branch) and by the re-queue of a repeated LTP-validation reject (OP L3590-3595). (added at check: AU2 check A, RQ-29 (2); RESOLUTION 6 (AU2), 8.2)
+@@ END
+
+@@ OP
+target: RQ-31
+ref: AU2 check A, RQ-31; RESOLUTION 6 (AU2), 8.2
+kind: CORRECT
+@@ FIND
+"order_placer._place_limit_triple_exits" (ISSUE)
+@@ NEW
+"order_placer._place_limit_triple_exits" (ISSUE (latent))
+@@ END
+
+@@ OP
+target: RQ-31
+ref: AU2 check A, RQ-31; RESOLUTION 6 (AU2), 8.2
+kind: ADD
+pos: after
+@@ FIND
+the stored kill record misattributes the trigger; no protective order, exit or close changes.
+@@ NEW
+ Latent: P2's three calls (OP L3626, L3647, L3702) are reached only through the exit retry (`_on_ltp_tick_for_retry`, OP L3488-3489), so the case needs a broker LTP-validation reject, a server answer whose form is not established (A04 OA-04, AU2C-IS-002; see RQ-07); the exit-retry queue is written only by `_add_to_exit_retry` (called only at OP L2912, in the first placement's LTP-validation branch) and by the re-queue of a repeated LTP-validation reject (OP L3590-3595); the writer's own RQ-27 basis states the same condition ("an entry exists only after a broker LTP-validation answer", RQ-27's severity field, draft L1198); "not minor (audit trail)" stays. (added at check: AU2 check A, RQ-31; RESOLUTION 6 (AU2), 8.2)
+@@ END
+
+@@ OP
+target: RQ-48
+ref: AU2 check A, RQ-48; RESOLUTION 6 (AU2)
+kind: CORRECT
+scope: sec:4
+@@ FIND
+(OP L3871-3872, AU2-IS-054)
+@@ NEW
+(OP L3870-3871, AU2-IS-054, which cites the comment's lines L3870-3872)
+@@ END
+
+@@ OP
+target: RQ-50, RQ-51
+ref: AU2 check C, proposed RQ-50 and proposed RQ-51; RESOLUTION 4
+kind: ADD
+pos: before
+scope: all
+nl_after: 2
+@@ FIND
+## 4. MATCH records
+@@ NEWFILE AU2_CHECK/A11_AU2_AUDIT_CHECK.md 208-288
+@@ SUB ##### proposed RQ-50 — => ##### RQ-50 —
+@@ SUB while the trade is EXITING (ISSUE) => while the trade is EXITING (ISSUE) (added at check: AU2 check C, proposed RQ-50; RESOLUTION 4)
+@@ SUB ##### proposed RQ-51 — => ##### RQ-51 —
+@@ SUB is shown to work (UNKNOWN / NOT ESTABLISHED, with a MATCH part) => is shown to work (UNKNOWN / NOT ESTABLISHED, with a MATCH part) (added at check: AU2 check C, proposed RQ-51; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: A-036
+ref: AU2 check B, A-036; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+which SOFT_KILL does not start
+@@ NEW
+which SOFT_KILL does not start (INTERPRETATION, not FACT: TRM L29 "Skips while the kill switch is active" matches `is_active()` literally and L272 "kill/flatten" can be read to include a SOFT_KILL; the contract for SOFT_KILL is KS L565, AU2C-IS-001; see RQ-01)
+@@ END
+
+@@ OP
+target: A-040
+ref: AU2 check B, A-040; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+without a band the formula target is on the profit side of the stored entry by construction (PM L100-116 with positive inputs), so the missing test matters for the tgt_initial fallback (OP L2723-2724)
+@@ NEW
+without a band the formula target is on the profit side of the stored entry by construction (PM L100-116 with positive inputs and a non-zero risk; an entry equal to the SL gives a target equal to the entry, PM L113-115), so the missing test matters for that case and for the tgt_initial fallback (OP L2723-2724), which also runs for a SHORT whose computed target is 0 or less with positive inputs (PM L116)
+@@ END
+
+@@ OP
+target: A-045
+ref: AU2 check B, A-045; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+(two store reads before the only try, OP L3523, L3536)
+@@ NEW
+(two store reads outside any try, OP L3523, L3536; the method has three tries, OP L3574, L3690, L3706, and the reads come before the first)
+@@ END
+
+@@ OP
+target: A-048
+ref: AU2 check B, A-048; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+(OP L1802-1804, L3496; OP L141-160)
+@@ NEW
+(OP L1802-1804, L3497, "After MAX_RETRIES: triggers soft_kill and logs CRITICAL."; L3496 is "On failure: increments retry_count."; OP L141-160)
+@@ END
+
+@@ OP
+target: A-050
+ref: AU2 check B, A-050; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+leaves the trade outside the kill-switch flatten set (KS L93)
+@@ NEW
+leaves the trade outside the kill switch's trade-pass set (KS L93); its broker-position sweep (KS L1911-2010, MIS; CNC spared L1927-1933) acts on a non-zero position whatever the local status (see RQ-14)
+@@ END
+
+@@ OP
+target: FH-25
+ref: AU2 check B, FH-25; RESOLUTION 4
+kind: CORRECT
+@@ FIND
+RQ-38
+@@ NEW
+RQ-38 (the classifier's order, SLUnplaceableError first, OP L3341-3342); RQ-51 (the numeric branch, `exc.context.get("kite_status_code") == 16418`, OP L3343-3346, which A04 OA-04 records as comparing a field the adapter fills with the HTTP status)
+@@ END
+
+@@ OP
+target: FH-29
+ref: AU2 check B, FH-29; RESOLUTION 4
+kind: ADD
+pos: after
+scope: all
+@@ FIND
+EXITING, persist (leg EOD), fill map, track | RQ-14, RQ-21, RQ-26
+@@ NEW
+; RQ-50 (the failure path: OP L3996-3999 logs ERROR "order_placer.emergency_market_exit_track_failed" and the method returns True with the closing order partly or wholly unrecorded, P2-S154) (added at check: AU2 check B, FH-29; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: FH-36
+ref: AU2 check B, FH-36; RESOLUTION 6 (AU2)
+kind: CORRECT
+@@ FIND
+citing records RQ-05 (LIM L560, OP L2715), RQ-29 and RQ-11 (OP L3565)
+@@ NEW
+citing records RQ-05 (LIM L560, OP L2715), RQ-26 (LIM L557-577, "FH-36 cited only") and RQ-29 (OP L3565); RQ-11 does not cite FH-36 or OP L3565
+@@ END
+
+@@ OP
+target: STUDY 4.3
+ref: AU2 check B, STUDY 4.3; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 4.3
+@@ FIND
+MATCH RQ-38, RQ-40, RQ-42, RQ-44, RQ-45, RQ-47
+@@ NEW
+; RQ-51 (FH-25's numeric branch) (added at check: AU2 check B, STUDY 4.3; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 4.5
+ref: AU2 check B, STUDY 4.5; RESOLUTION 4
+kind: ADD
+pos: after
+scope: G STUDY 4.5
+@@ FIND
+MATCH RQ-41, RQ-48, RQ-49
+@@ NEW
+; RQ-50 (the failure path of the persist, registration and track step, OP L3962-3999) (added at check: AU2 check B, STUDY 4.5; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: STUDY 4.10
+ref: AU2 check B, STUDY 4.10; RESOLUTION 6 (AU2)
+kind: CORRECT
+scope: G STUDY 4.10
+@@ FIND
+RQ-05, RQ-11, RQ-29 cite it
+@@ NEW
+RQ-05, RQ-26, RQ-29 cite it (not RQ-11)
+@@ END
+
+@@ OP
+target: statements line
+ref: AU2 check B, statements line (214); RESOLUTION 4
+kind: ADD
+pos: after
+scope: G statements line
+@@ FIND
+statements found wrong or stale at the baseline: section 11
+@@ NEW
+; all 210 P2-S statements and the four adopted P2-M statements are cited somewhere in the draft; 45 are not cited in a record (sections 3 and 4) and their subjects are covered by records except P2-S154 (RQ-50) and P2-S082 with P2-S081 (RQ-51) (added at check: AU2 check B, statements line; RESOLUTION 4)
+@@ END
+
+@@ OP
+target: H (P7-S129, P7-S130, P7-S132)
+ref: AU2 check B, H line; RESOLUTION 9.1
+kind: CORRECT
+scope: lines:308-308
+@@ FIND
+P7-S132 SQ2: RQ-29 and RQ-06 (shutdown part)
+@@ NEW
+P7-S132 SQ2: RQ-29 (not RQ-06: its TGT-only abort reaches neither the emergency exit nor the hard kill; P7-S132 SQ2 kept as its cross-reference)
+@@ END
+
+@@ OP
+target: section 5, A01
+ref: AU2 check F.1, A01; RESOLUTION 6 (AU2), 9.1
+kind: CORRECT
+scope: sec:5
+@@ FIND
+call sites; P7-S132 SQ2 open
+@@ NEW
+call sites; P7-S132 SQ2 open for RQ-29's shutdown part only (RQ-06's shutdown part, a TGT-only abort that reaches neither the emergency exit nor the hard kill, stays a pointer without the open-question form)
+@@ END
+
+@@ OP
+target: section 5, A04
+ref: AU2 check F.1, A04; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: sec:5
+@@ FIND
+get_quote_raw keys (R-38); M2 A04 OA-07
+@@ NEW
+; A04 OA-04 (AU2C-IS-002): what `kite_status_code` holds decides whether the LTP-validation classifier's numeric half can match (OP L3345-3348) and so the reachability basis of the exit-retry records (RQ-07 to RQ-11, RQ-24, RQ-29, RQ-31) and RQ-51; contract only (added at check: AU2 check F.1, A04; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: section 5, A13
+ref: AU2 check F.1, A13; RESOLUTION 6 (AU2)
+kind: CORRECT
+mark: none
+scope: sec:5
+@@ FIND
+the persisted triggered_by label | RQ-01, RQ-13, RQ-14, RQ-29, RQ-31, RQ-37, RQ-38, RQ-39 |
+@@ NEW
+the persisted triggered_by label; the hard kill's broker-position sweep (KS L1911-2010; AU2C-IS-014), which acts on a non-zero broker position of a symbol not handled in the trade pass, whatever the local status, i.e. on an EXITING trade's position (RQ-14, RQ-17) (added at check: AU2 check F.1, A13; RESOLUTION 6 (AU2)) | RQ-01, RQ-13, RQ-14, RQ-17 (added at check: AU2 check F.1, A13; RESOLUTION 6 (AU2)), RQ-29, RQ-31, RQ-37, RQ-38, RQ-39 |
+@@ END
+
+@@ OP
+target: section 6 totals (6.1 heading)
+ref: RESOLUTION 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+### 6.1 Records by result (49 records, RQ-01 to RQ-49)
+@@ NEW
+### 6.1 Records by result (51 records: RQ-01 to RQ-51; no ID reused or renumbered; counted by tools/counts.py over the assembled section 6) (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «(49 records, RQ-01 to RQ-49)»)
+@@ END
+
+@@ OP
+target: section 6 totals (ISSUE and UNKNOWN rows)
+ref: RESOLUTION 13; recomputed at assembly
+kind: CORRECT
+mark: none
+scope: sec:6
+@@ FIND
+| ISSUE (including "ISSUE with MATCH parts") | 31 | RQ-01 to RQ-31; with MATCH parts: RQ-05, RQ-06, RQ-12, RQ-26, RQ-30 |
+| UNKNOWN / NOT ESTABLISHED | 0 | none (runtime gaps are recorded inside the records and in section 7) |
+@@ NEW
+| ISSUE (including "ISSUE with MATCH parts") | 32 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «31») | RQ-01 to RQ-31, RQ-50 (added at check: AU2 check C, proposed RQ-50; RESOLUTION 4); with MATCH parts: RQ-05, RQ-06, RQ-12, RQ-26, RQ-30 |
+| UNKNOWN / NOT ESTABLISHED | 1 (corrected at resolution: RESOLUTION 13; recomputed at assembly; draft wording: «0») | RQ-51, with a MATCH part (added at check: AU2 check C, proposed RQ-51; RESOLUTION 4); runtime gaps are recorded inside the records and in section 7 (draft wording: «none (runtime gaps are recorded inside the records and in section 7)») |
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 given)
+ref: AU2 check F.2, 6.2; RESOLUTION 3.1, 13; recomputed at assembly
+kind: CORRECT
+mark: resolution
+scope: sec:6
+@@ FIND
+RQ-07 (all four conditions hold; this differs from EV-P2's check, which left (c) not established: section 12, point 3).
+@@ NEW
+none (RQ-07's KNOWN DEFECT (provisional) not supported at check: (c) not established).
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 considered)
+ref: AU2 check F.2, 6.2; RESOLUTION 3.1, 13; recomputed at assembly
+kind: CORRECT
+mark: resolution
+scope: sec:6
+@@ FIND
+RQ-01 ((d) fails); RQ-02 ((a) fails for the calendar case); RQ-03 ((c) not established); RQ-05 ((b) fails); RQ-08 ((b) fails); RQ-11 ((a) fails); RQ-14 ((b) fails); RQ-15 ((c) not established, (d) fails); RQ-16 ((c) not established, (d) fails); RQ-17 ((b) fails in part, (c) not established); RQ-19 ((a) fails); RQ-20 ((b) fails, (c) not established); RQ-21 ((d) fails); RQ-23 ((b) fails); RQ-24 ((b) fails); RQ-28 ((c) fails); RQ-29 ((c) not established, (d) fails); RQ-31 ((a) not established).
+@@ NEW
+(20 records) RQ-01 ((d) fails, also because the sources conflict); RQ-02 ((a) fails for the calendar case); RQ-03 ((c) not established); RQ-05 ((b) fails); RQ-07 ((c) not established: a broker LTP-validation reject of unestablished form is needed, A04 OA-04); RQ-08 ((b) fails); RQ-11 ((a) fails); RQ-14 ((b) fails); RQ-15 ((c) fails, (d) fails); RQ-16 ((c) not established, (d) fails); RQ-17 ((b) fails in part, (c) not established); RQ-19 ((a) fails); RQ-20 ((b) fails, (c) not established); RQ-21 ((d) fails, on a dated record that names the exit reason, AU2C-IS-007); RQ-23 ((b) fails); RQ-24 ((b) fails); RQ-28 ((c) fails); RQ-29 ((c) not established; (d) at most contested); RQ-31 ((a) not established); RQ-50 ((a) holds, (b) fails).
+@@ END
+
+@@ OP
+target: section 6 totals (6.2 not considered)
+ref: AU2 check C, proposed RQ-51; RESOLUTION 4, 13; recomputed at assembly
+kind: ADD
+pos: after
+scope: sec:6
+@@ FIND
+RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30.
+@@ NEW
+
+- Not considered, the field's content not established ((b) and (c) fail, as in A04 OA-04): RQ-51 (added at check: AU2 check C, proposed RQ-51; RESOLUTION 4, 13; recomputed at assembly).
+@@ END
+
+@@ OP
+target: section 6 totals (6.3 latent)
+ref: AU2 check F.2, 6.3; RESOLUTION 6 (AU2), 8.2, 13; recomputed at assembly
+kind: CORRECT
+mark: resolution
+scope: sec:6
+@@ FIND
+- latent: RQ-02, RQ-05, RQ-18, RQ-19, RQ-25, RQ-27, RQ-28, RQ-29
+@@ NEW
+- latent (15 records): RQ-02, RQ-05, RQ-07, RQ-08, RQ-09, RQ-10, RQ-11, RQ-18, RQ-19, RQ-24, RQ-25, RQ-27, RQ-28, RQ-29, RQ-31 (RQ-07 to RQ-11, RQ-24 and RQ-31 added at check: each needs a broker LTP-validation reject, a server answer whose form is not established, A04 OA-04)
+@@ END
+
+@@ OP
+target: section 6 totals (6.3 no severity word)
+ref: AU2 check C, proposed RQ-51; RESOLUTION 4, 13; recomputed at assembly
+kind: ADD
+pos: after
+scope: sec:6
+@@ FIND
+- no severity word: RQ-15 (no effect shown at the committed code)
+@@ NEW
+; RQ-51 ("not established") (added at check: AU2 check C, proposed RQ-51; RESOLUTION 4, 13; recomputed at assembly)
+@@ END
+
+@@ OP
+target: section 6 totals (6.3 not minor)
+ref: AU2 check F.2, 6.3; RESOLUTION 6 (AU2), 13; recomputed at assembly
+kind: CORRECT
+mark: resolution
+scope: sec:6
+@@ FIND
+- not minor: every other ISSUE record (RQ-01, RQ-03, RQ-04, RQ-06 to RQ-11, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20 to RQ-24, RQ-26, RQ-31); RQ-01 and RQ-11 are stated "not latent".
+@@ NEW
+- not minor, with no other word (14 records): RQ-01, RQ-03, RQ-04, RQ-06, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20, RQ-21, RQ-22, RQ-23, RQ-26, RQ-50; the latent records RQ-07 to RQ-11, RQ-24 and RQ-31 keep "not minor" beside "latent"; RQ-01 is stated "not latent" (RQ-11's "not latent" withdrawn at check).
+@@ END

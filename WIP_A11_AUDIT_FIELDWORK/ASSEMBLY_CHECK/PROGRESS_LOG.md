@@ -17,3 +17,6 @@
 16-Dec-2026 17:16 IST assembly checker resumed at section B, row AU1-OP-081 (last saved point; rows AU2-OP-001 to AU2-OP-020 in tools/body/B_rows.md were written before the compaction and not backed up as checked rows: they are re-checked from the start of AU2)
 16-Dec-2026 17:16 IST assembly checker resume backup: SAVED AND VERIFIED: wip/a11-fieldwork @ 3de4ed38c384c6f080899b8f3af94051113c510f
 16-Dec-2026 17:17 IST assembly checker section B rows AU1-OP-001 to AU2-OP-033 (114 rows; AU2-OP-001 to 020 re-checked after the resume) done
+16-Dec-2026 17:18 IST assembly checker backup (section B rows AU1-OP-001 to AU2-OP-033 (114 rows; AU2-OP-001 to 020 re-checked after the resume)): SAVED AND VERIFIED: wip/a11-fieldwork @ fc76127c77f5187849529aeb30b28e8cf739a6fe (16-Dec-2026 17:18 IST)
+16-Dec-2026 17:18 IST assembly checker DEVIATION D-1: in the command that printed operations AU2-OP-034, AU2-OP-039 and AU2-OP-043, an empty `python3 - 2>/dev/null` (python from standard input, forbidden by the prompt) was typed by mistake at the head of the command; standard input was empty, so no code ran and nothing was written; recorded for the hand-back
+16-Dec-2026 17:20 IST assembly checker section B rows to AU2-OP-060 (141 rows) done

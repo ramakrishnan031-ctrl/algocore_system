@@ -27,3 +27,9 @@
 - Source: AU1 check, F.5 row "AU2 (P2)" (AU1_CHECK file L373), which the operation copies; code at 970aabf: orders/tgt_retry_manager.py L272-276 (`if self._kill_switch.is_active():` at L275, no argument) and capital/kill_switch.py L510 (`def is_active(self, intent: str = "entry") -> bool:`), L512-516 (intent "entry" is True for SOFT_KILL or HARD_KILL).
 - What is wrong (code fact; the assembly applied the check as written): the TGT retry calls `is_active()` with the default intent "entry", so it stops on a soft or a hard kill; it does not call `is_active("exit")`. The FP-36 block itself says only that the TGT retry "consults the kill", which is right.
 - Right text (for Claude to decide): "FP-36: the TGT retry consults the kill (`is_active()`, default intent "entry", orders/tgt_retry_manager.py L272-276; capital/kill_switch.py L510); first protection does not".
+
+### AC-006
+- Place: AUDIT section 6.3, record RQ-21, field "Intended behaviour and source" (operation AU2-OP-041); the same citation in the intent-sources row that maps AU2C-IS-007.
+- Source: AU2 check, Section A row RQ-21 and Section D row AU2C-IS-007 ("docs/audit/system_audit_14jun2026.md L36, L111-113"), which the operation copies; code at 970aabf: docs/audit/system_audit_14jun2026.md L111 is blank, L112 "### F09 — FIX-165h: Emergency exit wrong leg label *(P1 BUG — FIXED)*", L113 the "File:" line, L114 "- Used `_LEG_SL` in fill_map but `"EOD"` in DB/monitor → exit_reason would be `SL_HIT` instead of `EOD_SQUAREOFF`."
+- What is wrong (code fact; the assembly applied the check as written): the quoted passage is at L112-114, not L111-113; the second quoted sentence (L114) lies outside the cited range.
+- Right text (for Claude to decide): "docs/audit/system_audit_14jun2026.md L36 (...) and L112-114 (...)".

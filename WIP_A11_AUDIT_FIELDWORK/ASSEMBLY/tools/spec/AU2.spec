@@ -833,3 +833,114 @@ scope: sec:6
 @@ NEW
 - not minor, with no other word (14 records): RQ-01, RQ-03, RQ-04, RQ-06, RQ-13, RQ-14, RQ-16, RQ-17, RQ-20, RQ-21, RQ-22, RQ-23, RQ-26, RQ-50; the latent records RQ-07 to RQ-11, RQ-24 and RQ-31 keep "not minor" beside "latent"; RQ-01 is stated "not latent" (RQ-11's "not latent" withdrawn at check).
 @@ END
+
+@@ OP
+target: section 1.3 (stale sources)
+ref: AU2 check D.3, SYS L151-155; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: sec:1.3
+@@ FIND
+L193 ("ctor: main.py:2722") against main.py L3144 (section 11).
+@@ NEW
+ Added at check: the comment over `delivery_enabled` (config/system_config.yaml L151-155, AU2C-IS-012: "master CNC/delivery capability lock (default false)") against the committed value `true` (RQ-25, RQ-16). (added at check: AU2 check D.3; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: section 7, item 6
+ref: AU2 check F.3, item 6; RESOLUTION 6 (AU2)
+kind: CORRECT
+scope: sec:7
+@@ FIND
+OP L3871-3872
+@@ NEW
+OP L3870-3871 (the comment runs L3870-3872)
+@@ END
+
+@@ OP
+target: section 7, item 16
+ref: AU2 check F.3, missing 16; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: sec:7
+@@ FIND
+| A13's code and runtime | RQ-29 (pointer to A13) |
+@@ NEW
+
+| 16 | Whether a broker LTP-validation reject reaches the classifier, and in which form (`kite_status_code` holding the HTTP status or Kite's code; the message text) (added at check: AU2 check F.3, missing 16; RESOLUTION 6 (AU2)) | A04 OA-04 (AU2C-IS-002), A04 OA-27; static reading cannot settle it | RQ-07 to RQ-11, RQ-24, RQ-29, RQ-31, RQ-51 |
+@@ END
+
+@@ OP
+target: section 8, D-01
+ref: AU2 check F.4, D-01; AU2 check H-2; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: sec:8
+@@ FIND
+KS L514-515 says SOFT_KILL "allows exits";
+@@ NEW
+ KS L565 says "Activate SOFT_KILL: block new entry orders; allow exits and monitoring." (AU2C-IS-001); TRM L272 says "never place TGTs while a kill/flatten is in progress" (AU2-IS-062) (added at check: AU2 check F.4, D-01; RESOLUTION 6 (AU2));
+@@ END
+
+@@ OP
+target: section 8, D-05 and D-06
+ref: AU2 check F.4, D-05 and missing D-06; AU2 check H-3; RESOLUTION 6 (AU2), 9.2
+kind: ADD
+pos: after
+scope: sec:8
+@@ FIND
+P7-S130 asks only which topic examines the DELIVERY case
+@@ NEW
+; the H-3 TTL comment (OP L444-449, AU2-IS-015, already cited in RQ-40) names G5b's recovery SL and the reconciler as the protection for an unserviced exit-retry entry ("so a stale entry is dropped, not placed"), which bears on the question's second half; it says nothing of a restart, so the question stays open (added at check: AU2 check F.4, D-05; RESOLUTION 6 (AU2)) |
+| D-06 | Should the fill of an emergency exit be stored with the exit reason EOD_SQUAREOFF, as FIX-165h records, or with a value of its own, given that the EOD leg is described as reserved for EOD square-off? (added at check: AU2 check F.4, missing D-06; RESOLUTION 9.2) | RQ-21 | OP L403-404 ("reserved for eod_squareoff-originated tracks") against FIX-165h (AU2C-IS-007); neither source is shown to be later-dated than the other and neither names the other, so RQ-21 rests on a conflict the code resolves one way
+@@ END
+
+@@ OP
+target: section 9, AU2-IS-012
+ref: AU2 check F.5 and D.3, AU2-IS-012; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: AU2-IS-012
+@@ FIND
+"ANOMALY CIRCUIT-BREAKER that halts the trading day"
+@@ NEW
+; L156-158: "NOT as protection for a naked position (which FIX-148 + the reverse-aware kill-flatten sweep already handle)", which names "the reverse-aware kill-flatten sweep" as part of the designed protection and bears on RQ-14 and RQ-17 (added at check: AU2 check F.5, AU2-IS-012; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: section 9, AU2-IS-046
+ref: AU2 check F.5 and D.3, AU2-IS-046; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: AU2-IS-046
+@@ FIND
+"SLUnplaceableError → emergency flatten + HARD_KILL is by design" (L262)
+@@ NEW
+; characterisation: on the MARKET-without-protection point (L257-261, "LATENT, narrow") it is the earlier text, superseded in date by AU2C-IS-004 (03-Sep-2026) and AU2C-IS-017 (10-Sep-2026); "LATENT" is the legacy record's word, not this project's severity term (RQ-20) (added at check: AU2 check F.5, AU2-IS-046; RESOLUTION 6 (AU2))
+@@ END
+
+@@ OP
+target: section 9, AU2-IS-068
+ref: AU2 check F.5 and D.3, AU2-IS-068; RESOLUTION 4, 6 (AU2)
+kind: CORRECT
+mark: none
+scope: AU2-IS-068
+@@ FIND
+"Treat as placed so the flag clears (avoids a duplicate TGT on the next cycle)." | RQ-46 |
+@@ NEW
+"Treat as placed so the flag clears (avoids a duplicate TGT on the next cycle)."; "a track failure means a fill may not auto-update the DB, but the reconciler is the backstop" (L2811-2812) (added at check: AU2 check F.5, AU2-IS-068; RESOLUTION 6 (AU2)) | RQ-46, RQ-50 (added at check: AU2 check F.5; RESOLUTION 4) |
+@@ END
+
+@@ OP
+target: section 9 (sources added at the check)
+ref: AU2 check D.2, D.3 and F.5; RESOLUTION 6 (AU2)
+kind: ADD
+pos: after
+scope: AU2-IS-071
+@@ FIND
+"FIX-061: LTP retry for exit validation errors" | RQ-44 |
+@@ NEW
+
+
+Sources added at the check (AU2 check, section D.2; HISTORICAL legacy texts unless marked; their words are in the intent-sources file; each is listed with the records it bears on, and where a record's verdict was CONFIRMED its text is unchanged): AU2C-IS-001 (RQ-01, A-036; RQ-13; section 8 D-01), AU2C-IS-002 (A04 OA-04, an approved record: RQ-07 to RQ-11, RQ-24, RQ-29, RQ-31; RQ-51; section 5 A04; section 7 item 16), AU2C-IS-003 (RQ-12; RQ-07), AU2C-IS-004 (RQ-20; RQ-07, RQ-24), AU2C-IS-005 (RQ-07), AU2C-IS-006 (RQ-07), AU2C-IS-007 (RQ-21, A-057; section 8 D-06), AU2C-IS-008 (RQ-26), AU2C-IS-009 (RQ-50), AU2C-IS-010 (RQ-50), AU2C-IS-012 (RQ-25, RQ-16; RQ-07, RQ-27; section 1.3), AU2C-IS-013 (RQ-22), AU2C-IS-014 (RQ-14, RQ-17, A-050; section 5 A13), AU2C-IS-016 (RQ-48; RQ-50), AU2C-IS-017 (A04 OA-16's quotation of a dated change record: RQ-20), AU2C-IS-018 (RQ-51; a test's stated expectation, never run), AU2C-IS-019 (RQ-50; a legacy audit and a test's stated expectation, never run); AU2C-IS-011 and AU2C-IS-015 withdrawn by the check (retired; RESOLUTION 8.6). Corrections to cited sources (AU2 check D.3): AU2-IS-012, AU2-IS-046 and AU2-IS-068 as marked in their rows; AU2-IS-015 weighed in RQ-27; AU2-IS-026 against OP L3982 in RQ-21 (AU2C-IS-007); AU2-IS-054 cited as L3870-3871 in RQ-48 and section 7 item 6; AU2-IS-049's file has stale line references in its emergency row too (records observation, AUDIT section 13.2). (added at check: AU2 check D; RESOLUTION 6 (AU2))
+@@ END

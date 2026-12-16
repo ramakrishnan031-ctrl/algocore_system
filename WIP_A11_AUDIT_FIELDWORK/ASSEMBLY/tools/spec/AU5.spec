@@ -247,3 +247,261 @@ KNOWN DEFECT considered: (b) fails (the loss needs an exception, not certain). N
 @@ NEW
 KNOWN DEFECT considered: (a) holds (the callers' except clauses ORC L438-439, L688-689, L706-707 are the mechanism for an exception in a pass); (b) fails (the loss needs an exception, not certain); (c) not established; (d) not reached. Not given.
 @@ END
+
+@@ OP
+target: GT-02
+ref: AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1
+kind: CORRECT
+mark: resolution
+@@ FIND
+- Depends on: P7-S130 (OPEN FOR RAMA), for the exit-retry half only (the memory-only exit-retry queue as it affects a
+  DELIVERY trade).
+@@ NEW
+- Depends on: P7-S130 (OPEN FOR RAMA): the exit-retry half part (the memory-only exit-retry queue as it affects a DELIVERY trade); the fill-path half (OP L2909-2945) stands without it.
+@@ END
+
+@@ OP
+target: GT-03
+ref: RESOLUTION 8.1, 9.1; AU5 check G point 2; AU5 check F.6
+kind: NOTE
+pos: after
+@@ FIND
+- Depends on: P7-S129 (OPEN FOR RAMA).
+@@ NEW
+ (POINT FOR CLAUDE, to be resolved at Claude's independent check, section 15.2: rule 8.1 asks the field to name whether the result turns on the open question or the record audits facts the item names; RESOLUTION 9.1 lists GT-03 under P7-S129 without saying which, and the AU5 check, section G point 2 and F.6, reads the whole record as auditing P7-S129's facts (OP L2951, L3652; no test in OP L3128-3326); the field is carried as the writer wrote it)
+@@ END
+
+@@ OP
+target: GT-04
+ref: AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1
+kind: CORRECT
+mark: resolution
+@@ FIND
+- Depends on: P7-S130 (OPEN FOR RAMA): a GTT placed without its gtt_state row is the case P7-S130's facts name (met by
+  CGM's adoption prepass).
+@@ NEW
+- Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (a GTT placed without its gtt_state row, met by CGM's adoption prepass: the insert-failure route only; the leg-update route and the `exits_verified` write stand without it); the result does not turn on it.
+@@ END
+
+@@ OP
+target: GT-28
+ref: AU5 check A, GT-28; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+L567 (`_build_live_adapter`), L569-570
+@@ NEW
+L568 (`_build_live_adapter`), L570-571
+@@ END
+
+@@ OP
+target: GT-28
+ref: AU5 check A, GT-28; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+L583-590 (`CncGttPlacer(
+@@ NEW
+import L583, store L584, constructor L586-591 (`CncGttPlacer(
+@@ END
+
+@@ OP
+target: GT-32
+ref: AU5 check A, GT-32; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+OP `_pending_exit_retry` L649 (memory)
+@@ NEW
+OP `_pending_exit_retry` L650 (memory)
+@@ END
+
+@@ OP
+target: GT-32
+ref: AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1
+kind: CORRECT
+mark: resolution
+@@ FIND
+- Depends on: P7-S130 (OPEN FOR RAMA): the memory-only exit-retry queue as it affects a DELIVERY trade.
+@@ NEW
+- Depends on: P7-S130 (OPEN FOR RAMA): the exit-retry part (the memory-only exit-retry queue as it affects a DELIVERY trade); the hydration half (CG L166-187) stands without it.
+@@ END
+
+@@ OP
+target: GT-51
+ref: AU5 check C, proposed GT-51; RESOLUTION 4, 5.2, 8.1, 9.1
+kind: ADD
+pos: before
+scope: all
+nl_after: 2
+@@ FIND
+## 4 MATCH records
+@@ NEWFILE AU5_CHECK/A11_AU5_AUDIT_CHECK.md 240-282
+@@ SUB ##### proposed GT-51 — => ##### GT-51 —
+@@ SUB (ISSUE, with a MATCH part, latent) => (ISSUE, with a MATCH part, latent) (added at check: AU5 check C, proposed GT-51; RESOLUTION 4)
+@@ SUB which governs "a broker gather failure" without excepting the prepass. => which governs "a broker gather failure" without excepting the prepass. INTERPRETATION (the scope reading): Y4 is a module-level statement of how "a broker gather failure" is handled (CGM L24-26: "DEFERS the cycle + alerts"); the prepass is in the same module; its own docstring (CGM L170-171) restates the deferral and is silent on the alert; silence in the narrower text does not replace the general one, and no source excepts the prepass; so on its words Y4 governs the prepass. The other reading is named: Y4 was written for the monitor's reconcile only, and then no source states that the prepass alerts. The conflict is therefore not presented as a confirmed intent (corrected at resolution: RESOLUTION 5.2).
+@@ SUB - Depends on: P7-S130 (OPEN FOR RAMA), as an audit-of-facts mark in the same sense as GT-23 and GT-47 (the adoption => - Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (a mark in the same sense as GT-23 and GT-47: the adoption
+@@ SUB the result does not turn on the open question. => the result does not turn on it (corrected at resolution: RESOLUTION 5.2, 8.1, 9.1). Draft wording: «P7-S130 (OPEN FOR RAMA), as an audit-of-facts mark ...; the result does not turn on the open question.»
+@@ SUB - Rama: no; the Y4 text states the intent. => - Rama: no; the Y4 text states the intent on the scope reading above (INTERPRETATION, the other reading named) (corrected at resolution: RESOLUTION 5.2). Draft wording: «no; the Y4 text states the intent.»
+@@ END
+
+@@ OP
+target: GT-33
+ref: AU5 check A, GT-33; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+Stale: CG L71-73 "dormant tripwire
+@@ NEW
+Stale: CG L71-72 "dormant tripwire
+@@ END
+
+@@ OP
+target: GT-33
+ref: AU5 check A, GT-33; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+CG L8-12 is the "Phase 1 scope" text
+@@ NEW
+CG L9-12 is the "Phase 1 scope" text
+@@ END
+
+@@ OP
+target: GT-33
+ref: AU5 check A, GT-33; AU5 check G point 7; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+MATCH with a recorded conflict: the later P2 sources, which name the guard split, replace the P1 texts; stale texts named: CG L71-73,
+@@ NEW
+MATCH with a recorded conflict, on the "names the earlier" limb, not the date limb (the P1 texts, SYS L151-154 and CL L2031-2036, and the P2 texts, ZA L722-725, PATHS.md L351 and docs/SYSTEM_MAP.md L1388, carry no different calendar dates, CG L2 and CGM L2 both saying 25-Jun-2026; the P2 texts name the `delivery_enabled` lock they split, so they replace the P1 texts): the later P2 sources, which name the guard split, replace the P1 texts; stale texts named: CG L71-72,
+@@ END
+
+@@ OP
+target: GT-35
+ref: AU5 check A, GT-35; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+MATCH: every source found describes a long-only delivery route.
+@@ NEW
+MATCH: every source that describes the route describes it as long; the helper's generic BUY leg is not a route source (A09's helper docstring, AU5-IS-016, whose ellipsis passes over PM L236, states "BUY  leg (exits a SHORT): limit = trigger * (1 + offset_pct), round UP" and the helper computes it, PM L250-251; FEE L152 can hand the placer a BUY exit side; no source states that a SHORT DELIVERY trade is expected; the route texts, PM L238, ZA L694 "The two SELL LIMIT legs", ZA L718 "ascending: SL below, TGT above" and core/schema.sql L1223, describe a long one).
+@@ END
+
+@@ OP
+target: GT-43
+ref: AU5 check A, GT-43; AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1
+kind: CORRECT
+mark: resolution
+@@ FIND
+Depends on: P7-S130 (OPEN FOR RAMA): the sweep's unknown-GTT branch (CGM L339-346) is one of the facts P7-S130 names (a GTT placed without its gtt_state row is logged by the orphan sweep).
+@@ NEW
+Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (the sweep's unknown-GTT branch, CGM L339-346, is one of the facts P7-S130 names: a GTT placed without its gtt_state row is logged by the orphan sweep); the result does not turn on it.
+@@ END
+
+@@ OP
+target: GT-47
+ref: AU5 check A, GT-47; AU5 check G point 2; AU5 check F.6; RESOLUTION 8.1, 9.1
+kind: CORRECT
+mark: resolution
+@@ FIND
+Depends on: P7-S130 (OPEN FOR RAMA): the adoption prepass (CGM L159-253) is the mechanism P7-S130's facts name for a GTT placed without its gtt_state row.
+@@ NEW
+Depends on: P7-S130 (OPEN FOR RAMA): audit of facts the item names (the adoption prepass, CGM L159-253, is the mechanism P7-S130's facts name for a GTT placed without its gtt_state row); the result does not turn on it.
+@@ END
+
+@@ OP
+target: GT-48
+ref: AU5 check C, C-M1; AU5 check H, scope note H-6; RESOLUTION 6 (AU5), 12 item 2
+kind: POINTER
+pos: after
+@@ FIND
+`force_intraday_only` and `trade_type` is recorded in GT-33.
+@@ NEW
+ Pointer (other topics' readers of the three delivery switches, cited, not audited here): `delivery_enabled` at main.py L2406 (adapter), L2695-2698 (bucket split, A09's), L3190-3211 (boot summary and delivery-lock log, A01's) and L3458-3464 (the config auditor's A5 BLOCK, exit 3; core/config_auditor.py L271-296, A01's and A02's); `force_intraday_only` and `trade_type` at main.py L2697-2701 and L3161-3179 (handed to the signal processor and the boot "will trade" summary) and in the strategy and signal gates (signals/signal_processor.py L959-963; strategies/control.py L76-116; strategies/loader.py L134-149; A07's); core/config_auditor.py L192-201 (the A1 contradiction rule for `force_intraday_only` with `trade_type` DELIVERY) and L300-313 (the silenced-strategy rule). No result changes: at the committed values none of these readers blocks a DELIVERY trade (P5-M01's check, INTERPRETATION) (added at check: AU5 check C, C-M1; RESOLUTION 6 (AU5), 12 item 2).
+@@ END
+
+@@ OP
+target: section 1.3 (comments and docstrings row)
+ref: AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+scope: sec:1.3
+@@ FIND
+Stale or contradictory, named: CG L71-73 and L111-112
+@@ NEW
+Stale or contradictory, named: CG L71-72 and L111-112
+@@ END
+
+@@ OP
+target: A-138
+ref: AU5 check B, A-138; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+CG L71-73 and L111-112 are stale texts
+@@ NEW
+CG L71-72 and L111-112 are stale texts
+@@ END
+
+@@ OP
+target: A-141
+ref: AU5 check B, A-141; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+Result MATCH: every intent source found describes a long-only delivery route
+@@ NEW
+Result MATCH: every source that describes the route (PM L238; ZA L694, L718; core/schema.sql L1223) describes it as long; PM L236 and L250-251 state and compute a generic BUY leg "(exits a SHORT)", and FEE L152 can pass a BUY exit side, but the helper's generic BUY leg is not a route source
+@@ END
+
+@@ OP
+target: A-142
+ref: AU5 check B, A-142; AU5 check C, C-M4; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+any exception other than BrokerError or OrderRejectedError (for example one raised before the adapter's try, ZA L739; A04's) takes the same route.
+@@ NEW
+any exception other than BrokerError or OrderRejectedError (for example A09's ValueError, PM L244-247, L252), and any BrokerError without code 16418 or the two keywords (for example the limiter's BrokerRateLimitError raised before the adapter's try, ZA L739, broker/rate_limiter.py L191, L215, a BrokerError by core/exceptions.py L243; A04's), takes the same route.
+@@ END
+
+@@ OP
+target: A-148
+ref: AU5 check B, A-148; AU5 check G point 2; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+reaches it; Depends on P7-S130
+@@ NEW
+reaches it; a second reach does not pass through the exit-retry queue: A12's in-flight entry recovery flags `needs_tgt_retry` and relies on G5b for the SL (ORC L4434-4463), and the G5b/CHECK9 working set excludes only trades with an ACTIVE gtt_state row (ORC L975-981), so a DELIVERY entry recovered in flight can reach `retry_tgt_for_trade` (orders/tgt_retry_manager.py L313) with an SL row (INTERPRETATION; A12's code a pointer); Depends on P7-S130 for the exit-retry reach only
+@@ END
+
+@@ OP
+target: A-149
+ref: AU5 check B, A-149; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+EXTENDED: the ladder then deletes a live GTT (rung 4) or finalises the trade and leaves its live GTT to the next pass's sweep (CGM L519-528, L347-357)
+@@ NEW
+EXTENDED: three routes, as GT-09: with holdings empty and the GTT listed, rung 4 deletes the live GTT and finalises the open trade (CGM L519-526); with both empty, rung 4 finalises it and the live GTT is deleted by the next pass's sweep as a leak (L527-528, L336-357); with the GTT list empty and the holding intact, rung 5 recreates a second GTT (L531-533). The Y4 texts (CGM L24-25, L435-436) govern squarely a None answer, a genuine empty list only under a reading, and AU5C-IS-001 (CGM L366-374, L383-391) states the all-empty outcome knowingly for paper
+@@ END
+
+@@ OP
+target: A-163
+ref: AU5 check B, A-163; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+EXTENDED: with no cache entry, a later place_for_fill for the adopted trade places a second GTT and inserts a second ACTIVE row;
+@@ NEW
+EXTENDED: a second GTT follows only where this process's cache lacks the trade's entry (a restart between the placement and the adoption, main.py L3039 before L3880; or a GTT not placed by this process's placer); there a later place_for_fill for the adopted trade places a second GTT and inserts a second ACTIVE row; after an in-process persist failure the cache already holds the id (CG L140-141 before L145-149), so a later `place_for_fill` modifies the adopted GTT;
+@@ END
+
+@@ OP
+target: A-167
+ref: AU5 check B, A-167; AU5 check D.3; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+CG L71-73 and L111-112 (GT-33)
+@@ NEW
+CG L71-72 and L111-112 (GT-33)
+@@ END
+
+@@ OP
+target: B-016
+ref: AU5 check B, B-016; AU5 check E, B-016; RESOLUTION 6 (AU5)
+kind: CORRECT
+@@ FIND
+a cache miss after a failed boot hydration or after adoption;
+@@ NEW
+a cache miss after a failed boot hydration or after adoption of a GTT that this process's cache does not hold, namely a restart between placement and adoption, main.py L3039 before L3880, or a GTT not placed by this process's placer (after an in-process persist failure the cache already holds the id, CG L140-141 before L145-149);
+@@ END

@@ -1,0 +1,85 @@
+# A11 step 9 — drafting helper (step9-drafter) START LOG
+
+Started: 19-Dec-2026 23:17 IST (`TZ=Asia/Kolkata date '+%d-%b-%Y %H:%M IST'`).
+Role: read-only drafting helper ("step9-drafter"); Claude Opus 5.5, xhigh effort (D-56 (4)).
+Briefs read in full, in order: briefs/BRIEF_STEP9_COMMON.md (Revision 3), briefs/BRIEF_STEP9_DRAFTER.md (Revision 2).
+Results file name (IST date at skeleton creation, kept on resume): A11_STEP9_RESULTS_2026-12-19.txt
+
+## a. REPO HEAD
+
+Command: `git -C /home/user/a11_step9_ro/algocore_system rev-parse HEAD`
+Output:
+```
+35a0516495c0ed0992ceed86247fefc7bac04f56
+```
+Expected 35a0516495c0ed0992ceed86247fefc7bac04f56: MATCH.
+
+## b. Tools and briefs
+
+Command: `sha256sum /home/user/a11_step9_fieldwork/tools/backup_wip_step9.sh
+/home/user/a11_step9_fieldwork/tools/scan_identifiers.py /home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_COMMON.md
+/home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_DRAFTER.md`
+Output:
+```
+550f806d310039217ea93298074b09c5f6797af4a1aa24cba4ed3ab6312df9e4  /home/user/a11_step9_fieldwork/tools/backup_wip_step9.sh
+67acaae52a5dedaa91516bb10cbc1a8815671b05d115bb22262d97afb95b96d5  /home/user/a11_step9_fieldwork/tools/scan_identifiers.py
+4a3354c562b521d7390e1b7400bcf7e02603ffd520ef2763edbf9a5b4921b0e6  /home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_COMMON.md
+1026abb8f4091aa958e59aee8aba9ce0ca27359dc97e02f1c9351fd511a15ddf  /home/user/a11_step9_fieldwork/briefs/BRIEF_STEP9_DRAFTER.md
+```
+All four equal the values in the prompt: MATCH.
+
+## c. Pin files
+
+Command: `sha256sum /home/user/a11_step9_fieldwork/inputs/COMMITTED_PINS.tsv
+/home/user/a11_step9_fieldwork/inputs/PROVENANCE_PINS.tsv`
+Output:
+```
+681084a4cdd11708d221298809ca152708d6c2d24de44e3d9414ed617d6ddbde  /home/user/a11_step9_fieldwork/inputs/COMMITTED_PINS.tsv
+3539234aa7d47b29d97022f94a1d5eca340800b26dacc8fa20fbc3f6e824f38d  /home/user/a11_step9_fieldwork/inputs/PROVENANCE_PINS.tsv
+```
+Both equal the values in the prompt: MATCH.
+
+## d. Every pinned file
+
+Command: `python3 -I -B /home/user/a11_step9_fieldwork/draft/work/c00_pins.py` (helper module work/lib.py).
+Console output:
+```
+committed 21 provenance 64 failures 0
+```
+Full output in draft/raw/C00_pins.txt (SHA-256 shown there as first 8 characters; compared in full by the script).
+Summary from raw/C00_pins.txt: HEAD OK; committed pins checked: 21, all OK (SHA-256, bytes and last commit);
+provenance pins checked: 64, all OK (SHA-256 and bytes); TOTAL FAILURES: 0; RESULT: ALL PINS MATCH.
+
+Committed inputs (SHA-256 first 8 characters, last commit at 35a0516), from raw/C00_pins.txt:
+```
+A11_AUDIT_2026-12-16.md                                   f04343e8  e00a1e4
+A11_STUDY_2026-12-12.md                                   fc61ea51  5b97a5a
+evidence/A11_AUDIT_INTENT_SOURCES_2026-12-16.md           18e8f4b5  84749ee
+evidence/A11_CNC_GTT_PROTECTION_2026-12-12.md             443a50e5  5b97a5a
+evidence/A11_HANDOFF_RECEIPT_AND_FIRST_PROTECTION_2026-12-12.md  1da6457c  5b97a5a
+evidence/A11_LIFECYCLE_CONCURRENCY_RESTART_AND_BOUNDARY_MAP_2026-12-12.md  e4ac2bd1  5b97a5a
+evidence/A11_PRIOR_TOPIC_HANDOFFS_2026-12-12.md           46e9fb80  5b97a5a
+evidence/A11_PROTECTION_FAILURE_RETRIES_AND_EMERGENCY_EXIT_2026-12-12.md  89b6dad6  5b97a5a
+evidence/A11_SLIPPAGE_AND_SHADOW_RECORDS_2026-12-12.md    baa1a988  5b97a5a
+evidence/A11_SMART_TARGET_BREAKEVEN_AND_SL_BREACH_2026-12-12.md  88c976d2  5b97a5a
+evidence/A11_SOURCE_FILE_INVENTORY_2026-12-12.md          1a90301c  5b97a5a
+evidence/A11_STRUCTURE_EXITS_EXIT_FILLS_AND_POSITION_CLOSE_2026-12-12.md  b5e40992  5b97a5a
+AUDIT_FINDINGS_REGISTER_2026-11-06.md                     84a83e49  8a9c161
+OPEN_ISSUES_REGISTER_2026-11-05.md                        240548d4  35a0516
+TOPIC_COMPLETION_REGISTER_2026-11-04.md                   65dc8b59  35a0516
+DECISION_REGISTER_2026-11-04.md                           3d6096b2  35a0516
+SOURCE_INVENTORY_2026-11-04.md                            9f76c4d6  dcdc0c5
+04_TOPIC_INVESTIGATION_WORKFLOW_AND_AI_CONTINUITY_PROTOCOL_2026-11-03.md  07276b8c  08b3bcb
+05_PROJECT_GOVERNANCE_AND_DECISION_CONTROL_2026-11-03.md  366ba445  08b3bcb
+07_REPOSITORY_DOCUMENTATION_AND_RECORD_MANAGEMENT_2026-11-03.md  4f6206a4  08b3bcb
+08_LEGACY_STUDY_AND_AUDIT_METHODOLOGY_2026-11-03.md       08bf9b7c  08b3bcb
+```
+
+Script hashes at the time of the pin check:
+```
+5719cdb5f88c1a64376b810817346d889b771ec0bbf4af9426a7e88030b0bc53  draft/work/c00_pins.py
+72c50be1f5518c454d54e628ff21166780ddd36f5719cb79a26bd2b66ee74f4e  draft/work/lib.py
+fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a  draft/raw/C00_pins.txt
+```
+
+RESULT: every pin check passed. Work proceeds to the skeleton and the first backup.

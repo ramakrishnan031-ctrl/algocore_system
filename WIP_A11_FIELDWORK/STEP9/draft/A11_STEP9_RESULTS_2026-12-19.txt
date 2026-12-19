@@ -1,0 +1,78 @@
+A11 — STEP 9 RESULTS (Document 04, section 4, step 9) — THE DRAFTING HELPER'S RESULTS
+
+Date: 19-Dec-2026, started 23:17 IST
+Prepared by the read-only drafting helper (step9-drafter; Claude Opus 5.5, xhigh effort, D-56 (4)), by script, from
+the files committed at algocore_system main 35a0516495c0ed0992ceed86247fefc7bac04f56 only.
+STATUS: IN PROGRESS
+
+========================================================================================================================
+1. HEADER
+STATUS: IN PROGRESS
+
+========================================================================================================================
+2. THE CHECKS
+
+C01. AUDIT records against the Audit Findings Register's A11 section
+STATUS: IN PROGRESS
+
+C02. ISSUE treatments
+STATUS: IN PROGRESS
+
+C03. KNOWN DEFECT and severity words
+STATUS: IN PROGRESS
+
+C04. Questions
+STATUS: IN PROGRESS
+
+C05. UNKNOWN / NOT ESTABLISHED
+STATUS: IN PROGRESS
+
+C06. STUDY refined by the AUDIT
+STATUS: IN PROGRESS
+
+C07. Inherited items and earlier topics
+STATUS: IN PROGRESS
+
+C08. Cross-topic handoffs and the boundary map
+STATUS: IN PROGRESS
+
+C09. Records observations, B22 and AUDIT 15.4
+STATUS: IN PROGRESS
+
+C10. Process deviations, each group kept distinct
+STATUS: IN PROGRESS
+
+C11. Phase 2 inputs
+STATUS: IN PROGRESS
+
+C12. Evidence references resolve
+STATUS: IN PROGRESS
+
+C13. Counts and the Topic Completion Register entry
+STATUS: IN PROGRESS
+
+C14. Consistency across registers
+STATUS: IN PROGRESS
+
+C15. The KNOWN DEFECT denominator
+STATUS: IN PROGRESS
+
+========================================================================================================================
+3. DISCREPANCIES
+STATUS: IN PROGRESS
+
+========================================================================================================================
+4. POINTS
+STATUS: IN PROGRESS
+
+========================================================================================================================
+5. FOR STEP 10 — WHAT THE RECONCILED TOPIC RECORD MUST CARRY
+STATUS: IN PROGRESS
+
+========================================================================================================================
+6. LIMITS
+STATUS: IN PROGRESS
+
+========================================================================================================================
+7. DRAFTER'S SELF-CHECK
+STATUS: IN PROGRESS

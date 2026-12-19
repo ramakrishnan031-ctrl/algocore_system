@@ -222,8 +222,97 @@ Found (raw/C03_severity.txt, sections A to F), per part, counted / 14.2:
 Result: PASS (the lists and counts equal 14.2 per part once the four MATCH blocks, which 14.2's own rule reads as
 "each block's result field", are included); the denominator question is C15's.
 
-C04. Questions
-STATUS: IN PROGRESS
+C04. Questions — PASS
+Scripts and raw files: work/c04_questions.py -> raw/C04_questions.txt.
+Sources read: Open Issues Register (35a0516), A11 summary table (lines 6580-6640) and entries A11-01 to A11-61
+("Question or discrepancy", "Status"); AUDIT sections 5.8, 6.8, 7.8, 8.8, 9.8, 10.8, 11.8 and 12.1; STUDY section
+19.1 (lines 967-977); Audit Findings Register A11 rows ("Raised with Rama": the batch of each record). Provenance
+(relied on): Rama's answer files of B00 (883c10a9), B01 to B08, AU4, AU5, AU6 and AU7 (as in C02).
+Method: each entry's quoted wording (the text inside the quotation marks after "...unchanged):", split into its
+quoted segments where the register quotes more than one) is searched, whitespace runs collapsed to one space on
+both sides (line wrapping and indentation normalised; nothing else changed), as one continuous string in the cited
+section; the line where it starts is reported.
+Found (raw/C04_questions.txt):
+- 61 entries: 5 B00 STUDY routing items, 51 AUDIT draft questions (42 intent, 5 confirmation, 4 recall: AU1-Q4 of
+  FP-16, AU6-Q5a to Q5c of SH-29) and 5 contested KNOWN DEFECT readings (R-1 to R-5, C03). Per part, the 51: AU1 9,
+  AU2 6, AU3 9, AU4 5, AU5 7, AU6 7, AU7 8. AU3-Q3b names SB-04 and SB-32 (A11-30).
+- Wording: 56 of 56 quoted wordings (5 B00 items against STUDY 19.1 and AUDIT 12.1; 51 questions against their
+  n.8 section) found word for word. The 5 readings quote the legacy texts and the AUDIT's readings "as Claude's
+  answer sheet gave them" (A11-16 and the like), not as the AUDIT's own words: not compared (no claim of identity).
+- Answer: all 61 entries OPEN in the summary row and the Status field ("History: OPEN QUESTION (Rama answered
+  OPEN, ...)", "Recollection: ...", "Reading: ...", or "OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)" for B00);
+  Rama's answer file of the batch gives "OPEN" for every one of the 61 IDs.
+- Batch: the summary row's batch equals the entry's, 61 of 61; every AUDIT question and reading was asked in the
+  batch of the records it names (the AFR rows' "Raised with Rama" batch); the questions naming MATCH records only
+  (Q2a, Q2b of SB-02; Q6a, Q6b of SB-46) and the MATCH records named beside ISSUE records (GT-43, GT-47, XF-48 in
+  A11-02, A11-03) have no AFR row, as MATCH records are not entered.
+Question table (entry, question, batch, where the wording stands (S = STUDY; otherwise AUDIT section), answer,
+wording):
+  A11-01 P7-S129     B00  S 19.1 L971, 12.1 L11836     OPEN EQUAL
+  A11-02 P7-S130     B00  S 19.1 L973, 12.1 L11838     OPEN EQUAL
+  A11-03 P7-S132 SQ1 B00  S 19.1 L975, 12.1 L11840     OPEN EQUAL
+  A11-04 P7-S132 SQ2 B00  S 19.1 L975-976, 12.1 L11840-11841 OPEN EQUAL
+  A11-05 P7-S132 SQ3 B00  S 19.1 L975, 12.1 L11840     OPEN EQUAL
+  A11-06 Q-01a       B01  5.8 L2542                    OPEN EQUAL
+  A11-07 Q-01b       B01  5.8 L2543                    OPEN EQUAL
+  A11-08 Q-03a       B01  5.8 L2545                    OPEN EQUAL
+  A11-09 Q-03b       B01  5.8 L2546                    OPEN EQUAL
+  A11-10 Q-05        B01  5.8 L2548                    OPEN EQUAL
+  A11-11 Q-07        B01  5.8 L2550                    OPEN EQUAL
+  A11-12 Q-02        B02  5.8 L2544                    OPEN EQUAL
+  A11-13 Q-06        B02  5.8 L2549                    OPEN EQUAL
+  A11-14 D-01        B03  6.8 L4143                    OPEN EQUAL
+  A11-15 D-02        B03  6.8 L4144                    OPEN EQUAL
+  A11-16 R-1         B03  6.6.2 (RQ-06)                OPEN n/a (reading)
+  A11-17 R-2         B03  6.6.2 (RQ-26)                OPEN n/a (reading)
+  A11-18 D-03        B04  6.8 L4145                    OPEN EQUAL
+  A11-19 D-05        B04  6.8 L4147                    OPEN EQUAL
+  A11-20 D-04        B05  6.8 L4146                    OPEN EQUAL
+  A11-21 D-06        B05  6.8 L4148                    OPEN EQUAL
+  A11-22 Q1          B06  7.8 L5926                    OPEN EQUAL
+  A11-23 Q2a         B06  7.8 L5929                    OPEN EQUAL
+  A11-24 Q2b         B06  7.8 L5929                    OPEN EQUAL
+  A11-25 Q4          B06  7.8 L5931                    OPEN EQUAL
+  A11-26 Q5          B06  7.8 L5934                    OPEN EQUAL
+  A11-27 Q6a         B06  7.8 L5935                    OPEN EQUAL
+  A11-28 Q6b         B06  7.8 L5935                    OPEN EQUAL
+  A11-29 Q3a         B08  7.8 L5930                    OPEN EQUAL
+  A11-30 Q3b         B08  7.8 L5930                    OPEN EQUAL
+  A11-31 AU4-Q1      B09  8.8 L7756                    OPEN EQUAL
+  A11-32 AU4-Q2      B10  8.8 L7757                    OPEN EQUAL
+  A11-33 AU4-Q3a     B09  8.8 L7758                    OPEN EQUAL
+  A11-34 AU4-Q3b     B09  8.8 L7759                    OPEN EQUAL
+  A11-35 AU4-Q3c     B09  8.8 L7760                    OPEN EQUAL
+  A11-36 R-3         B11  8.6 (XF-22)                  OPEN n/a (reading)
+  A11-37 AU5-Q1      B13  9.8 L9438                    OPEN EQUAL
+  A11-38 AU5-Q2      B13  9.8 L9439                    OPEN EQUAL
+  A11-39 AU5-Q3      B13  9.8 L9440                    OPEN EQUAL
+  A11-40 AU5-Q4      B14  9.8 L9441                    OPEN EQUAL
+  A11-41 AU5-Q5      B15  9.8 L9442                    OPEN EQUAL
+  A11-42 AU5-Q6      B15  9.8 L9443                    OPEN EQUAL
+  A11-43 AU5-Q7      B15  9.8 L9444                    OPEN EQUAL
+  A11-44 R-4         B15  9.6 (GT-13)                  OPEN n/a (reading)
+  A11-45 R-5         B15  9.6 (GT-18)                  OPEN n/a (reading)
+  A11-46 AU6-Q1      B16  10.8 L10399                  OPEN EQUAL
+  A11-47 AU6-Q2      B16  10.8 L10400                  OPEN EQUAL
+  A11-48 AU6-Q3      B16  10.8 L10401                  OPEN EQUAL
+  A11-49 AU6-Q4      B19  10.8 L10402                  OPEN EQUAL
+  A11-50 AU6-Q5a     B16  10.8 L10404                  OPEN EQUAL
+  A11-51 AU6-Q5b     B16  10.8 L10405                  OPEN EQUAL
+  A11-52 AU6-Q5c     B16  10.8 L10406                  OPEN EQUAL
+  A11-53 AU7-Q1      B20  11.8 L11751                  OPEN EQUAL
+  A11-54 AU7-Q2      B20  11.8 L11752                  OPEN EQUAL
+  A11-55 AU7-Q3      B20  11.8 L11753                  OPEN EQUAL
+  A11-56 AU7-Q4      B20  11.8 L11754                  OPEN EQUAL
+  A11-57 AU1-Q4      B20  5.8 L2547                    OPEN EQUAL
+  A11-58 AU7-Q5      B20  11.8 L11755                  OPEN EQUAL
+  A11-59 AU7-Q6      B21  11.8 L11756                  OPEN EQUAL
+  A11-60 AU7-Q7      B21  11.8 L11757                  OPEN EQUAL
+  A11-61 AU7-Q8      B21  11.8 L11758                  OPEN EQUAL
+Note (no item raised): A11-57 itself records that AU1-Q4 is "Recorded as a recall question, as the plan and
+FP-16's register row call it, although its wording asks what was meant"; the same point is B22 item B6, OPEN in
+A11-74 (C09).
+Result: PASS.
 
 C05. UNKNOWN / NOT ESTABLISHED
 STATUS: IN PROGRESS

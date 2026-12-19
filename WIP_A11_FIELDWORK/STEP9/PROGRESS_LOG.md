@@ -4,3 +4,4 @@
 19-Dec-2026 23:25 IST step9-drafter C01 done (work/c01_records.py, raw/C01_records.txt): PASS on counts/IDs/classification/line refs/status; S9-D01 (XF-36 finding cell)
 19-Dec-2026 23:28 IST step9-drafter C02 done (work/c02_treatments.py, raw/C02_treatments.txt): PASS (80 groups, 194 ISSUE rows T1 AGREED, 14 UNKNOWN no treatment)
 19-Dec-2026 23:33 IST step9-drafter C03 done (work/c03_severity.py, raw/C03_severity.txt): PASS against 14.2 (with the 4 MATCH blocks); held items XF-61, LC-25 already OPEN (A11-72, A11-73)
+19-Dec-2026 23:36 IST step9-drafter C04 done (work/c04_questions.py, raw/C04_questions.txt): PASS (61 entries OPEN; 56 wordings equal; 5 readings n/a)

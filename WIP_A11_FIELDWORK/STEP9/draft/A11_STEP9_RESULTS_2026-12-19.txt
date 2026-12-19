@@ -12,8 +12,43 @@ STATUS: IN PROGRESS
 ========================================================================================================================
 2. THE CHECKS
 
-C01. AUDIT records against the Audit Findings Register's A11 section
-STATUS: IN PROGRESS
+C01. AUDIT records against the Audit Findings Register's A11 section — PASS on counts, IDs, classifications, line
+references and status; DISCREPANCY S9-D01 on one finding cell (XF-36)
+Scripts and raw files: work/c01_records.py (with work/lib.py) -> raw/C01_records.txt.
+Sources read (all at 35a0516): AUDIT (A11_AUDIT_2026-12-16.md) record blocks ("##### <ID> — ") in sections 5.3 to
+11.3 and 5.4 to 11.4, the MATCH tables of 5.4 to 11.4, section 14.1 (table lines 12741-12748, ID lists lines
+12754-12760); Audit Findings Register A11 section: "Source" line 1903, "Entries" line 1905, findings table (header
+line 2136, rows lines 2138-2345), "A11 counts" lines 2349-2353. The register's "AUDIT line N" refers to the AUDIT as
+committed at e00a1e4 (register line 1903), which is the AUDIT's last commit at 35a0516 (raw/C00_pins.txt), so the
+line numbers are the same.
+Counts found (raw/C01_records.txt, sections A to C1):
+- Record blocks: 212, none duplicated, none outside its part's n.3 / n.4; 208 ISSUE or UNKNOWN blocks (all in n.3)
+  and 4 MATCH blocks in n.4 (SB-02, SB-46, XF-20, SH-28). MATCH table rows in n.4: 121, none duplicated, none also
+  a block, each last cell starting "MATCH". MATCH = 121 rows + 4 blocks = 125.
+- By part, counted against 14.1 (ISSUE / UNKNOWN / MATCH / records): AU1 20/1/19/40, AU2 32/1/18/51,
+  AU3 31/3/12/46, AU4 37/2/22/61, AU5 27/6/18/51, AU6 30/1/28/59, AU7 17/0/8/25; total 194/14/125/333. All EQUAL
+  to 14.1. The counted IDs equal the 14.1 ID lists part by part (none listed and not counted, none counted and not
+  listed). FP-41 is neither a block nor an n.4 row (not counted, as 14.1 states).
+- UNKNOWN / NOT ESTABLISHED blocks (14): FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29,
+  GT-30, GT-31, SH-29 (the same 14 the register's "Entries" line 1905 names).
+Register against the records (raw/C01_records.txt, sections D to H):
+- 208 rows of 15 cells; no duplicated ID; the 208 IDs are exactly the 194 ISSUE + 14 UNKNOWN blocks, one to one, in
+  the AUDIT's block order; no MATCH ID entered. Rows by part (ISSUE/UNKNOWN): AU1 20/1, AU2 32/1, AU3 31/3,
+  AU4 37/2, AU5 27/6, AU6 30/1, AU7 17/0, equal to the "Entries" line 1905.
+- "AUDIT record" cell = "<section>, <ID>" of the block: 208 of 208.
+- Classification cell's result word = the block's "Result and classification" result word: 208 of 208.
+- "(AUDIT line N)" references in the six field cells (intended behaviour, code path, actual behaviour, evidence,
+  classification, severity): 1,245 references, every one equal to the line of that field at 35a0516; none missing.
+  RQ-13, SB-07 and SB-24 have no evidence field; their evidence cell says so (as register line 1907 states).
+- Cell openings (area and flow, issue category and the six field cells; text before each "(…)" found in order, the
+  first piece at the start of the field, whitespace normalised): 1,661 of 1,661 found in the field text.
+- Finding cell against the record's title: 198 equal exactly; 9 equal once the draft wording the AUDIT keeps in the
+  heading after a correction marker is removed, the register ending "(…)" in its place (RQ-07, RQ-08, RQ-09, RQ-10,
+  RQ-24, RQ-31, SB-04, SB-19, SH-13), as register line 1907 says ("the draft wordings that the AUDIT keeps after a
+  correction marker ("Draft wording", "before:") are not entered"); 1 different: XF-36 (S9-D01).
+- Status: the 194 ISSUE rows "AGREED"; the 14 UNKNOWN rows "UNKNOWN / NOT ESTABLISHED (no treatment)".
+- "A11 counts" (lines 2349-2353): ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, Entries 208: equal to the counts above.
+Result: PASS on every element except the XF-36 finding cell (DISCREPANCY S9-D01).
 
 C02. ISSUE treatments
 STATUS: IN PROGRESS
@@ -60,6 +95,21 @@ STATUS: IN PROGRESS
 ========================================================================================================================
 3. DISCREPANCIES
 STATUS: IN PROGRESS
+
+S9-D01 (C01) XF-36: the register's finding cell omits the words that follow the kept draft wording in the AUDIT title.
+  Side 1: AUDIT, section 8.3, line 7433 (heading of XF-36), after the correction marker: "Draft wording:
+    «`_FillEntry` describes the exit-leg protocol and direction as "not consulted", and the exit-fill handler reads
+    both» (ISSUE, minor)". The words " (ISSUE, minor)" stand outside the «...» of the draft wording.
+  Side 2: Audit Findings Register, A11 findings, line 2260, finding cell: ends "(corrected at check: AU4 check A,
+    XF-36; RESOLUTION 6 (AU4)) (…)", without "(ISSUE, minor)"; register line 1907: "the finding is the record's
+    title" and "the draft wordings that the AUDIT keeps after a correction marker ("Draft wording", "before:") are
+    not entered".
+  What differs: once the draft wording is removed, the AUDIT title still ends "(ISSUE, minor)"; the register's
+    finding cell does not carry it. (The register's severity cell for XF-36, line 2260, begins "minor (basis: a
+    docstring;", and the AUDIT's 14.2 lists XF-36 under "minor": C03.) In the nine other titles with a kept draft
+    wording, nothing follows
+    the «...», and the register's "(…)" stands exactly for it (raw/C01_records.txt, section E).
+  Handling: FOR CLAUDE.
 
 ========================================================================================================================
 4. POINTS

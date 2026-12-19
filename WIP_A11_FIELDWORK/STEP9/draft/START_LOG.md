@@ -83,3 +83,24 @@ fad982444ca5795c9cb0a2178ef4f88b9ee0715c8dfcea6f6d3d4a2152ba687a  draft/raw/C00_
 ```
 
 RESULT: every pin check passed. Work proceeds to the skeleton and the first backup.
+
+## First backup (step 3 of the prompt)
+
+Command: `bash /home/user/a11_step9_fieldwork/tools/backup_wip_step9.sh "step9-drafter skeleton"`
+Attempt 1 (19-Dec-2026 23:18 IST), output (tail):
+```
+SCANNED 8 files; FINDINGS 0
+remote: access denied by the git proxy: <owner>/algocore_system is not in this session's authorized repository
+set, so the proxy will not inject a credential for it. To fix, add the repository to the session's sources.
+fatal: unable to access 'https://github.com/<owner>/algocore_system/': The requested URL returned error: 403
+FAIL: push to wip/a11-fieldwork failed
+FAIL: backup did not complete (exit 1); nothing is reported saved
+```
+(the account name in the proxy message is replaced here by <owner>; security rule, common brief section 5)
+Attempt 2 (23:18:53 IST; about 1 minute after attempt 1, not the 2 minutes the brief sets: deviation, noted in
+PROGRESS_LOG.md and the hand-back): "NOTHING NEW TO SAVE" (the local commit of attempt 1 stands in the backup clone),
+then the same 403 refusal and the same two FAIL lines.
+Attempt 3 (23:21:04 IST, after a 125-second wait): the same output as attempt 2.
+After three failures (common brief section 6): noted in PROGRESS_LOG.md, work continues; each later save point will
+run the backup again; reported in the hand-back. The cause is outside the helper's reach (the session's git proxy
+does not authorize pushes to this repository); the script, scanner and allowlists were not touched.

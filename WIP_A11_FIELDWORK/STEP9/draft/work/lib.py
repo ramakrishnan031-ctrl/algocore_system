@@ -83,6 +83,150 @@ class Out:
         return p
 
 
+PREFIX_PART = {"FP": "AU1", "RQ": "AU2", "SB": "AU3", "XF": "AU4", "GT": "AU5", "SH": "AU6", "LC": "AU7"}
+PART_SECTION = {"AU1": 5, "AU2": 6, "AU3": 7, "AU4": 8, "AU5": 9, "AU6": 10, "AU7": 11}
+PARTS = ["AU1", "AU2", "AU3", "AU4", "AU5", "AU6", "AU7"]
+ID_RE = r"(?:FP|RQ|SB|XF|GT|SH|LC)-\d{2}"
+HEAD_RE = re.compile(r"^##### (" + ID_RE + r") — (.*)$")
+FIELD_NAMES = ["Area and flow", "Issue category", "Intended behaviour and source", "Actual code path",
+               "Actual behaviour and effective value", "Evidence and reasoning", "Result and classification",
+               "Severity or impact", "Owner", "Cross-reference", "Depends on", "Rama", "Draft wording"]
+FIELD_RE = re.compile(r"^- (?:\*\*)?(" + "|".join(re.escape(n) for n in FIELD_NAMES) +
+                      r")([^:*]*?)(?:\*\*)?:(?:\*\*)?(?: |$)(.*)$")
+RESULT_RE = re.compile(r"^(?:\*\*)?(ISSUE|UNKNOWN / NOT ESTABLISHED|MATCH)")
+
+
+def part_of(rid):
+    return PREFIX_PART[rid[:2]]
+
+
+def heading_sections(lines):
+    """For each 0-based line index, the number of the last '### n.m' (or '## n.') heading at or before it."""
+    sec = []
+    cur = ""
+    for ln in lines:
+        m = re.match(r"^### (\d+\.\d+)\b", ln) or re.match(r"^## (\d+)\.", ln)
+        if m:
+            cur = m.group(1)
+        sec.append(cur)
+    return sec
+
+
+def is_heading(ln):
+    return re.match(r"^#{1,5} ", ln) is not None
+
+
+def parse_audit_records(lines=None):
+    """Every '##### <ID> — <title>' block of the AUDIT, with its fields.
+
+    A block runs from its heading to the line before the next heading of level 1 to 5.
+    A field starts at a line '- <Field name>:' or '- **<Field name>:**' and runs to the line before the next field
+    line, heading or end of block (trailing blank lines dropped). Field line numbers are 1-based.
+    """
+    if lines is None:
+        lines = show_lines(AUDIT)
+    secs = heading_sections(lines)
+    recs = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        m = HEAD_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        start = i
+        j = i + 1
+        while j < n and not is_heading(lines[j]):
+            j += 1
+        rec = {"id": m.group(1), "title": m.group(2), "line": start + 1, "end": j, "section": secs[start],
+               "part": part_of(m.group(1)), "fields": {}, "field_order": []}
+        cur = None
+        buf = []
+        for k in range(start + 1, j):
+            fm = FIELD_RE.match(lines[k])
+            if fm:
+                if cur:
+                    rec["fields"].setdefault(cur[0], (cur[1], buf))
+                    rec["field_order"].append((cur[0], cur[1]))
+                cur = (fm.group(1), k + 1)
+                buf = [fm.group(3)]
+            elif cur:
+                buf.append(lines[k])
+        if cur:
+            rec["fields"].setdefault(cur[0], (cur[1], buf))
+            rec["field_order"].append((cur[0], cur[1]))
+        # join field texts
+        for name in list(rec["fields"]):
+            ln, b = rec["fields"][name]
+            while b and not b[-1].strip():
+                b = b[:-1]
+            rec["fields"][name] = (ln, norm_ws(" ".join(x.strip() for x in b)))
+        rf = rec["fields"].get("Result and classification")
+        rec["result"] = None
+        if rf:
+            rm = RESULT_RE.match(rf[1])
+            rec["result"] = rm.group(1) if rm else "?"
+        recs.append(rec)
+        i = j
+    return recs
+
+
+def split_row(ln):
+    """Cells of a markdown table row; an escaped vertical bar does not split."""
+    s = ln.strip()
+    if not s.startswith("|"):
+        return None
+    parts = re.split(r"(?<!\\)\|", s)
+    if parts and parts[0] == "":
+        parts = parts[1:]
+    if parts and parts[-1] == "":
+        parts = parts[:-1]
+    return [p.strip() for p in parts]
+
+
+def section_range(lines, heading_prefix):
+    """(start, end) 0-based: from the heading line starting with heading_prefix to before the next heading of the
+    same or a higher level."""
+    level = len(heading_prefix) - len(heading_prefix.lstrip("#"))
+    s = None
+    for i, ln in enumerate(lines):
+        if s is None:
+            if ln.startswith(heading_prefix):
+                s = i
+        else:
+            m = re.match(r"^(#+) ", ln)
+            if m and len(m.group(1)) <= level:
+                return s, i
+    if s is None:
+        return None
+    return s, len(lines)
+
+
+def strip_draft(s):
+    """Remove kept draft wordings: 'Draft wording: «...»', 'draft wording: «...»', 'before: «...»' (nested «» kept
+    balanced)."""
+    out = []
+    i = 0
+    low = s
+    pat = re.compile(r"(?:[Dd]raft wording(?: [^:«]{0,80})?|before): «")
+    while True:
+        m = pat.search(low, i)
+        if not m:
+            out.append(s[i:])
+            break
+        out.append(s[i:m.start()])
+        k = m.end()
+        depth = 1
+        while k < len(s) and depth:
+            if s[k] == "«":
+                depth += 1
+            elif s[k] == "»":
+                depth -= 1
+            k += 1
+        i = k
+    return norm_ws("".join(out))
+
+
 def find_line(lines, pattern, start=0, end=None, regex=False):
     """1-based line number of the first match at or after 0-based index start."""
     end = len(lines) if end is None else end

@@ -161,8 +161,66 @@ Group table (group, part, batch, record IDs (count); treatment T1 and the regist
   B21-TG4  AU7 B21  LC-15, LC-16 (2)
 Result: PASS (no problem found: raw/C02_treatments.txt, section F, "Problems found: 0").
 
-C03. KNOWN DEFECT and severity words
-STATUS: IN PROGRESS
+C03. KNOWN DEFECT and severity words — PASS on the lists and counts against 14.2 (four MATCH blocks counted there:
+see C15); the held items XF-61 and LC-25 as already recorded OPEN (A11-72, A11-73)
+Scripts and raw files: work/c03_severity.py -> raw/C03_severity.txt (work/c03_explore.py -> raw/C03_explore.txt is
+a reading aid only, not a count source).
+Sources read: AUDIT section 1.6 (lines 50-57, the KNOWN DEFECT rule and the severity words), section 14.2 (table
+lines 12768-12775, with its opening rule text), every record block's "Result and classification" and "Severity or
+impact" fields (212 blocks, kept draft wording removed); Audit Findings Register A11 rows (classification and
+"Raised with Rama" cells); Open Issues Register A11 entries.
+Method: the script applies the rule that 14.2 states (its opening text) to each field; its reading is written in
+the script's docstring. Two clauses of that reading were set after a first run, from the fields' own words: "given"
+is not counted where the field names another record's KNOWN DEFECT (SH-17, line 9991: "A04 RD-01's KNOWN DEFECT
+(provisional) for the translator's category stays A04's record"), and "considered" includes a field that states the
+conditions without the word "considered" (SB-46, line 5805: "under the ISSUE reading (c) fails ... and (d) holds");
+the severity negations were widened to the forms the fields use ("\"Minor\" not given" (AU6 records), "the severity
+word \"minor\" is not used" (LC-14, line 11490), "so \"minor\" is not given" (SH-03, line 9794), "not \"minor\""
+(SH-13, line 9934)). The checker should judge these readings.
+Found (raw/C03_severity.txt, sections A to F), per part, counted / 14.2:
+- KNOWN DEFECT given: 0 in every part / 0.
+- Contested (none given): RQ-06, RQ-26 (AU2), XF-22 (AU4), GT-13, GT-18 (AU5) = 5 / the same 5 IDs. Each has its
+  OPEN entry in the Open Issues Register: RQ-06 A11-16 (line 6890, R-1), RQ-26 A11-17 (line 6905, R-2), XF-22 A11-36
+  (line 7190, R-3), GT-13 A11-44 (line 7310, R-4), GT-18 A11-45 (line 7325, R-5); each Status: "Reading: OPEN
+  QUESTION (Rama answered OPEN, 18-Dec-2026; neither reading chosen; KNOWN DEFECT contested, none given, as the AUDIT
+  records)". Each register row's "Raised with Rama" cell names its contested reading (R-1 to R-5 or the question).
+- Considered, not given: ISSUE + UNKNOWN blocks 117, plus the MATCH blocks SB-02 and SB-46 = 119 / 119.
+  AU1 12/12: FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40
+  AU2 20/20: RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21,
+    RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50
+  AU3 27/27: SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17,
+    SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45 (25) + MATCH blocks SB-02, SB-46
+  AU4 14/14: XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61
+  AU5 19/19: GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19,
+    GT-21, GT-22, GT-23, GT-25, GT-32
+  AU6 11/11: SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58
+  AU7 16/16: LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15,
+    LC-16, LC-25
+- Not considered: ISSUE + UNKNOWN blocks 85, plus the MATCH blocks XF-20 and SH-28 = 87 / 87.
+  AU1 8/8: FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36
+  AU2 11/11: RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51
+  AU3 9/9: SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33
+  AU4 25/25: XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-23, XF-27, XF-28,
+    XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38 (24) + MATCH block XF-20
+  AU5 12/12: GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51
+  AU6 21/21: SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23,
+    SH-24, SH-25, SH-27, SH-29, SH-57, SH-59 (20) + MATCH block SH-28
+  AU7 1/1: LC-08
+- Not stated in the result field: FP-16 = 1 / FP-16.
+- "latent" (records): AU1 12, AU2 15, AU3 29, AU4 23, AU5 17, AU6 20, AU7 13 = 129 / 129, ID for ID equal to the
+  14.2 lists. "minor" (records): AU1 2, AU2 2, AU3 0, AU4 6, AU5 0, AU6 3, AU7 0 = 13 / 13, ID for ID equal. No
+  MATCH block carries either word.
+- Held items: the 129 include XF-61 and LC-25, whose own severity fields read: XF-61 (line 7590) "no "latent" word (a
+  store read failure is not one of the common brief 5's latent kinds; same basis as XF-18)"; LC-25 (line 11630) "no
+  severity word: the reach is not established, so "latent" is not supported on the evidence". These are the B22
+  items B4 and B5, recorded in the Open Issues Register A11-72 (line 7730) and A11-73 (line 7745), each "OPEN (Rama
+  answered OPEN, 19-Dec-2026): no R1 or R2 decision." Not counted, the "latent" records would be 127; step 9 changes
+  no count (no new item: the difference is already recorded OPEN).
+- Category occurrences per part (14.2 sum): AU1 21, AU2 33, AU3 36, AU4 40, AU5 33, AU6 32, AU7 17 = 212 against
+  208 ISSUE + UNKNOWN records: the 4 extra are the MATCH blocks SB-02, SB-46 (AU3), XF-20 (AU4), SH-28 (AU6), each
+  of which carries a KNOWN DEFECT sentence in its result field (C15).
+Result: PASS (the lists and counts equal 14.2 per part once the four MATCH blocks, which 14.2's own rule reads as
+"each block's result field", are included); the denominator question is C15's.
 
 C04. Questions
 STATUS: IN PROGRESS

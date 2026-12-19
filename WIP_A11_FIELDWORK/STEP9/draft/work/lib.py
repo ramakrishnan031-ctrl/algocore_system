@@ -227,6 +227,40 @@ def strip_draft(s):
     return norm_ws("".join(out))
 
 
+def parse_oir_a11(lines=None):
+    """Open Issues Register, A11 section: the summary table rows ('| A11-nn | AUDIT IDs | Raised | Status |') and
+    the entries ('### A11-nn — title' followed by a two-column field table). Returns (summary, entries) where
+    summary maps ID -> (cells, line) and entries maps ID -> {'title', 'line', 'end', 'fields': {name: (line, text)}}.
+    """
+    if lines is None:
+        lines = show_lines(OIR)
+    s, e = section_range(lines, "## A11 ")
+    summary = {}
+    entries = {}
+    cur = None
+    for i in range(s, e):
+        ln = lines[i]
+        m = re.match(r"^### (A11-\d\d) — (.*)$", ln)
+        if m:
+            cur = m.group(1)
+            entries[cur] = {"title": m.group(2), "line": i + 1, "end": None, "fields": {}}
+            continue
+        if re.match(r"^#{1,3} ", ln):
+            cur = None
+            continue
+        c = split_row(ln)
+        if not c:
+            continue
+        if cur is None:
+            if re.fullmatch(r"A11-\d\d", c[0]):
+                summary[c[0]] = (c, i + 1)
+        else:
+            if len(c) >= 2 and c[0] not in ("---", "Field") and not set(c[0]) <= set("-:"):
+                entries[cur]["fields"][c[0]] = (i + 1, " | ".join(c[1:]))
+                entries[cur]["end"] = i + 1
+    return summary, entries
+
+
 def find_line(lines, pattern, start=0, end=None, regex=False):
     """1-based line number of the first match at or after 0-based index start."""
     end = len(lines) if end is None else end

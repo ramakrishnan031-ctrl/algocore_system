@@ -1,0 +1,212 @@
+FP-01 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the Bug E cancel and the kill's resting-exit cancel are the mechanisms for orphan exits before a flatten) || SEV: latent (needs a 0 ## Not minor
+FP-02 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: latent (needs an entry fill handled ## Not minor (orphaned protective order
+FP-03 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the verdict write) || SEV: route (i) latent (needs a wiring without a pro ## Not minor ## latent (needs the switch set to `fal
+FP-04 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the check) || SEV: not minor
+FP-05 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: latent (needs a wiring without a res ## Not minor (orphaned protective orders
+FP-06 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: not minor (the detection of a leg's fil ## no latent word (a duplicate-id `track`
+FP-07 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism: neither an emergency-exit step nor a per-caller label is coded at those calls) || SEV: not minor ## our CO calls (that label part latent ## or nine of ten calls, with no latent word for the persist and trac
+FP-08 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: not minor (operator awareness of a disa
+FP-09 ISSUE || KD: KNOWN DEFECT considered: (a) holds (cancel then kill) || SEV: latent (needs a wiring that selects ## If reached, not minor (an orphaned target, no kill,
+FP-10 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism: the stated gate is not coded || SEV: (i) latent (needs the switch set to `fal ## (ii) and (iii) minor
+FP-11 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism || SEV: minor
+FP-12 ISSUE || KD: KNOWN DEFECT considered: (a) holds (flag and scheduler) || SEV: not minor (recovery
+FP-13 ISSUE || KD: KNOWN DEFECT: for the texts, not considered: (a) fails (no mechanism) ## for the delivery, A10 AL-04's consideration stands (a prior topic's KNOWN DEFECT consideration keeps that topic's record) || SEV: not minor
+FP-14 ISSUE || KD: KNOWN DEFECT: not considered for the absent checks: (a) fails (no mechanism) ## the consequences are considered in FP-01 and FP-15 || SEV: latent (needs a 0 ## Not minor (protective orders and the de
+FP-15 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: latent (needs the monitor to publish ## Not minor (a protective order far from
+FP-16 UNKNOWN / NOT ESTABLISHED || KD: - || SEV: -
+FP-17 ISSUE || KD: KNOWN DEFECT: not considered for the docstring part: (a) fails (no mechanism) ## for the derivation, considered: (a) holds || SEV: latent (needs a wiring without the G
+FP-18 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no protocol-selection mechanism exists) || SEV: not minor (it decides which protective ## No latent word (the committed wiring it
+FP-19 ISSUE || KD: the OP-LM3 part is contested (two readings, none given) ## KNOWN DEFECT considered: (a) holds || SEV: latent (needs a CO_PLUS_TGT wiring)
+FP-36 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no kill-state check at P1's placement) || SEV: no latent word (needs a hard kill activ ## not minor (protective orders placed dur
+FP-40 ISSUE || KD: KNOWN DEFECT considered: (a) holds for the SL sub-case (the Bug E cancels are the mechanism against orphan exits) and fails for the target sub-case (no mechanis || SEV: no latent word (a network timeout is an ## sub-case (iii) latent (needs a CO_PLUS_TGT wiring) ## Not minor
+RQ-01 ISSUE || KD: RESOLUTION 6 (AU2)) KNOWN DEFECT considered: (a) holds (the guard) || SEV: not minor ## Not latent
+RQ-02 ISSUE || KD: KNOWN DEFECT considered: (a) fails for the calendar case (TRM has no mechanism for holidays, weekends or special sessions) || SEV: latent ## Not minor
+RQ-03 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the crash-loop detector is the mechanism for a persistent cycle failure) || SEV: not minor
+RQ-04 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism guards the write's status || SEV: not minor
+RQ-05 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the gate) || SEV: latent ## RESOLUTION 6 (AU2)) Not minor
+RQ-06 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the except clause is the never-raise mechanism) ## (d) contested: one tenable reading takes "NEVER raises" as absolute (LIM L114-120), another as scoped to the broker reject and empty id that LIM L543-546 names  ## contested, not given ## "contested" stands || SEV: Not minor (retry delivery)
+RQ-07 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the `is not None` test is the code's mechanism for a symbol with no row, L3402, L3452) || SEV: latent ## not minor
+RQ-08 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the flag) || SEV: not minor ## Latent ## "not minor" stays (an entry's retries ex
+RQ-09 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no handler for the case on the path || SEV: not minor ## Latent ## "not minor" stays (recovery of positions
+RQ-10 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism handles a non-"placed" result on this branch) || SEV: not minor ## Latent ## "not minor" stays (a protective TGT not
+RQ-11 ISSUE || KD: KNOWN DEFECT considered: (a) fails (the exit retry has no mechanism for an SL-only result || SEV: not minor ## Latent ## "Not minor" stays
+RQ-12 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism || SEV: minor, basis
+RQ-13 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no kill-switch mechanism on these paths) || SEV: not minor
+RQ-14 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the EXITING mark is the double-sell guard) || SEV: not minor
+RQ-15 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the exclusion list) || SEV: -
+RQ-16 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the net read as the close quantity) || SEV: not minor
+RQ-17 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the fallback and the flat test) || SEV: not minor
+RQ-18 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no handler for the case on the path) || SEV: latent ## Not minor
+RQ-19 ISSUE || KD: KNOWN DEFECT considered: (a) fails (OP has no check for a computed price of zero || SEV: latent ## Not minor
+RQ-20 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the MARKET fallback) || SEV: not minor
+RQ-21 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the leg label drives the exit reason) || SEV: not minor
+RQ-22 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no alert mechanism on these branches) || SEV: not minor
+RQ-23 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the cancel helper) || SEV: not minor
+RQ-24 ISSUE || KD: KNOWN DEFECT considered: (a) holds (Guard 2) || SEV: not minor ## Latent ## "not minor" stays (a second live TGT)
+RQ-25 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism: the route has no protocol test or gate that misbehaves || SEV: latent ## If reached, not minor
+RQ-26 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the DB row is meant to carry the placed price, OP L2746-2748) ## (d) contested: the comment says "the gate-approved (clamped) price", which can be read as the pre-snap gate output, and "actually placed at the broker", which i || SEV: not minor (audit trail)
+RQ-27 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism: nothing is meant to persist the queue) || SEV: latent ## Not minor if reached
+RQ-28 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the persistence step is the mechanism that records placed legs) || SEV: latent ## If reached, not minor
+RQ-29 ISSUE || KD: KNOWN DEFECT considered for the resting cancel: (a) holds (it is the mechanism for resting legs before an emergency flatten, OP L3877-3878) ## (d) at most contested: "Best-effort" (OP L3833) can be read as covering failed cancel calls (the method's own comment, "must never crash"), not the selection of || SEV: latent ## 2) If reached, not minor
+RQ-30 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism: the text describes a log level) || SEV: minor
+RQ-31 ISSUE || KD: KNOWN DEFECT considered: (a) not established (no source states what triggered_by must hold) || SEV: not minor (audit trail) ## Latent ## "not minor (audit trail)" stays
+RQ-50 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the persist-and-track step is the mechanism through which the docstring's normal exit-fill path sees the fill) || SEV: not minor
+RQ-51 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT not considered: what the field holds is not established, so conditions (b) and (c) fail, as in A04 OA-04 || SEV: -
+SB-01 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism reads the key at the gate or in STM) || SEV: the switch's own effect is Latent (it needs `enabled ## impact, so the finding is not minor
+SB-03 ISSUE || KD: KNOWN DEFECT considered for the gate: (a) holds (the guard is implemented) || SEV: The gate defect is Latent (it needs a constructed BEM,
+SB-04 ISSUE || KD: KNOWN DEFECT: for the docstring, not considered: (a) fails (no mechanism ## For the token map, considered: (a) holds (the LTP cache keyed by the map) || SEV: the token-map case is Latent (it needs a constructed and r
+SB-05 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the trail computation handles the case) ## (d) contested (ST4 states no sign for "dist" || SEV: Latent (it needs a registrable CO tr
+SB-06 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no mechanism tests the side of the price on the trail path) || SEV: Latent (it needs a registrable CO tr
+SB-07 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the recompute handles the reconnect case) || SEV: Latent (it needs a registrable CO tr
+SB-08 ISSUE || KD: KNOWN DEFECT considered: (a) holds (coalescing and the ratchet are implemented) || SEV: Latent (it needs a registrable CO tr ## ty of the trail's record (not minor)
+SB-09 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs a registrable CO tr ## rator awareness, so it is not minor
+SB-10 ISSUE || KD: KNOWN DEFECT considered: (a) holds ## (d) contested (the comment asks for pacing, which a double token still gives, at twice the cost) || SEV: Latent (it needs a registrable CO tr
+SB-11 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs a registrable CO tr
+SB-12 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs recovered rows) ## r a false "OK"), so it is not minor
+SB-13 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the restore is implemented) || SEV: Latent (it needs registered trades, ## ery and restart, so it is not minor
+SB-14 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs registered trades) ## trail's record, so it is not minor
+SB-15 ISSUE || KD: KNOWN DEFECT considered: (a) holds ## (d) contested ("orphaned" is undefined) || SEV: Latent (it needs registered trades) ## ncerns recovery, so it is not minor
+SB-16 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the threshold is implemented) || SEV: Latent (it needs a registrable CO tr ## nnot be trailed, so it is not minor
+SB-17 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no mechanism handles a 0 token || SEV: Latent (it needs a registrable CO tr
+SB-18 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism || SEV: the NaN and +inf cases are Latent (they need cache values not e
+SB-19 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism reads the fields) || SEV: Latent if a strategy value or a stra
+SB-20 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism || SEV: -
+SB-21 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism) || SEV: -
+SB-22 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the milestone mechanism handles candle closes) || SEV: Latent (it needs a constructed and r
+SB-23 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs a constructed BEM)
+SB-24 ISSUE || KD: KNOWN DEFECT considered for the unordered thresholds: (a) holds ## (d) contested (BM7 states no order) || SEV: Latent (it needs a constructed BEM a
+SB-25 ISSUE || KD: KNOWN DEFECT considered for the blocking sleep: (a) holds (the retry mechanism) || SEV: Latent (it needs a constructed BEM) ## cerns operator awareness (not minor if reached)
+SB-26 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: Latent (it needs a constructed and f
+SB-27 ISSUE || KD: KNOWN DEFECT considered for the alert: (a) holds ## (d) contested (the test fixes the severity || SEV: Latent (it needs a constructed SBM) ## operator alerts, so it is not minor
+SB-28 ISSUE || KD: KNOWN DEFECT considered for the literals: (a) holds || SEV: Latent (it needs a constructed SBM) ## emergency exit, so it is not minor
+SB-29 ISSUE || KD: KNOWN DEFECT considered for the restart duplicate: (a) holds || SEV: Latent (it needs a constructed SBM a ## ital protection, so it is not minor
+SB-30 ISSUE || KD: KNOWN DEFECT considered for SBM's exit beside another pending exit: (a) holds || SEV: Latent (no manager acts on the commi ## ital protection, so it is not minor
+SB-31 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no established behaviour) || SEV: -
+SB-32 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered || SEV: -
+SB-33 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered || SEV: -
+SB-44 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no mechanism rejects a non-finite price: the only guards are None and 0 || SEV: Latent (needs a registered trade, su ## "Minor" not used
+SB-45 ISSUE || KD: KNOWN DEFECT considered: (a) holds in part (the feed's handler keeps its thread alive, L605-L618) but no mechanism bounds the blocking or isolates SBM's errors  || SEV: Latent (needs a constructed, wired S ## "Minor" not used
+SB-02 MATCH || KD: KNOWN DEFECT considered: (a) holds (the registration gate is implemented) || SEV: -
+SB-46 MATCH || KD: KNOWN DEFECT: not applicable to the MATCH reading || SEV: -
+XF-01 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the except branch is the mechanism for a failed wiring) || SEV: latent (needs structure_exit_enabled ## Not minor
+XF-02 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the census check) || SEV: latent (needs structure_exit_enabled ## Not minor
+XF-03 ISSUE || KD: KNOWN DEFECT not considered for the missing guards: (a) fails (no mechanism) || SEV: latent (needs structure_exit_enabled ## Not minor
+XF-04 ISSUE || KD: KNOWN DEFECT considered for the refused-cancel CANCELLED write: (a) holds (a cancel helper whose except clause skips the write when the call raises, L390-395) || SEV: latent (switch setting) ## Not minor
+XF-05 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the None fallback to the local quantity) || SEV: latent (switch setting and a server ## Not minor
+XF-06 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism for the multi-trade case) || SEV: latent (switch setting and two open ## Not minor
+XF-07 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the configured key and the "Overridable" route exist) || SEV: latent (needs structure_exit_enabled
+XF-08 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism orders the event after the INSERT) || SEV: latent (switch setting ## Not minor
+XF-09 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the hand-off to the monitor with leg 'EOD' is the mechanism meant to close the trade, L460-473) || SEV: latent (switch setting) ## Not minor
+XF-10 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism reports the outcome) || SEV: latent (switch setting) ## Not minor
+XF-11 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the only-tighten guard, L540-543) || SEV: latent (switch setting and a zone se ## Not minor
+XF-12 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the status filter and ORDER BY are the mechanism for picking the live leg) || SEV: latent (switch setting ## Not minor
+XF-13 ISSUE || KD: KNOWN DEFECT not considered for the A11 side: (a) fails (no check exists) || SEV: latent (switch setting and a stop at
+XF-14 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no pruning mechanism || SEV: minor for the map's growth (basis ## latent for the "" key (needs a candl
+XF-15 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no tie and no check exist) || SEV: latent (needs a key value other than
+XF-16 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism distinguishes synthetic candles or checks candle values) || SEV: latent (break part ## Not minor
+XF-17 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism reports or re-warms for open trades in SEM) || SEV: latent (switch setting)
+XF-18 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism handles the exception in the handler) || SEV: not minor
+XF-19 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism) || SEV: not minor
+XF-21 ISSUE || KD: KNOWN DEFECT considered: (a) holds (OP's branch for EXPIRED) || SEV: latent (needs a broker answer, EXPIR ## Not minor
+XF-22 ISSUE || KD: KNOWN DEFECT considered: (a) holds (OM's persistence of the snapshot for COMPLETE) ## Both readings tenable: KNOWN DEFECT contested, none given || SEV: not minor
+XF-23 ISSUE || KD: KNOWN DEFECT not considered on A11's side: (a) fails (no mechanism to detect a substitution) || SEV: latent (needs a broker answer of 0 q ## Not minor
+XF-24 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the round-trip costing) || SEV: not minor
+XF-25 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the ceiling) || SEV: latent (needs an open trade without ## Not minor
+XF-26 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the ValueError branch) || SEV: not minor
+XF-27 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism for a partial close) || SEV: not minor where it occurs
+XF-28 ISSUE || KD: KNOWN DEFECT not considered: (a) fails for the silent loss (no mechanism reports it) || SEV: not minor
+XF-29 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism selects EOD legs || SEV: for the EXPIRED gap, minor (basis ## unalerted failed cancel, not minor
+XF-30 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism records a post-close fill or cancels the EOD leg) || SEV: not minor
+XF-31 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism makes the two routes agree) || SEV: latent (switch setting) ## Not minor
+XF-32 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no alert mechanism on these routes) || SEV: not minor
+XF-33 ISSUE || KD: Not considered: (a) fails (no mechanism || SEV: minor (basis
+XF-34 ISSUE || KD: Not considered: (a) fails (no mechanism) || SEV: minor (basis
+XF-35 ISSUE || KD: Not considered: (a) fails (no mechanism) || SEV: minor (basis
+XF-36 ISSUE || KD: Not considered: (a) fails (no mechanism) || SEV: minor (basis
+XF-37 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT not considered (no mechanism is under test in this record) || SEV: -
+XF-38 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT not considered (no mechanism is under test in this record) || SEV: -
+XF-60 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the `ltp > 0` branch and the helper are the mechanism for the LTP case) || SEV: latent ## of the case, not part of the latent basis (corrected at resolutio ## Not minor
+XF-61 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the `except Exception` branch) || SEV: no "latent" word (a store read failure i ## t one of the common brief 5's latent kinds ## Not minor
+XF-20 MATCH || KD: KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism) || SEV: -
+GT-01 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the placer computes and sends leg prices) || SEV: latent ## Not minor
+GT-02 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the classifier) || SEV: not minor
+GT-03 ISSUE || KD: KNOWN DEFECT considered: (a) fails (the CO path has no GTT handling) || SEV: latent ## Not minor if reached (protective rows a
+GT-04 ISSUE || KD: KNOWN DEFECT considered: (a) holds (best-effort persist plus a reconcile heal) || SEV: latent (needs a server answer withou ## Not minor
+GT-05 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the update) || SEV: latent (needs an interleaving with a ## Not minor if reached (a live protective
+GT-06 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the cache check-then-act of CG L123-141, the one-GTT-per-trade mechanism, and the sweep's leak test CGM L336-357) || SEV: not minor
+GT-07 ISSUE || KD: KNOWN DEFECT considered: (a) holds (try/except) || SEV: not minor
+GT-08 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no DELIVERY mechanism on this call site) || SEV: latent for the exit-retry reach only ## 2 in-flight recovery reach no latent basis is shown (an entry reco ## RESOLUTION 6 (AU5)) Not minor if reached (a protective orde
+GT-09 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the Y4 rule's code) || SEV: latent (needs an empty or None broke ## Not minor
+GT-10 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the held figure) || SEV: latent (needs shares of the symbol o ## RESOLUTION 6 (AU5)) Not minor
+GT-11 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the status mapping) || SEV: latent (needs a broker status other ## Not minor
+GT-12 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism compares the legs or the trade's status) || SEV: latent (needs a broker GTT changed o ## Not minor
+GT-13 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the finalisation with a reason) ## (d) contested: one tenable reading takes CGM L521-522 and the header, which send the external close through `_finalize_gtt_exit` (whose only reason is "GTT_EXIT || SEV: latent (needs a sale outside the sys ## Not minor
+GT-14 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the resolution) || SEV: latent (needs another same-symbol sa ## Not minor
+GT-15 ISSUE || KD: KNOWN DEFECT considered: (a) holds || SEV: latent (needs a GTT exit filled in p ## Not minor
+GT-16 ISSUE || KD: KNOWN DEFECT considered (for the alert): (a) holds (the alert) || SEV: not minor
+GT-17 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no mechanism writes the axes on this route) || SEV: not minor
+GT-18 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the latch on failure) ## (d) contested: one tenable reading takes the outcome as contradicting the Y2 stand-down (IS-291) and ORC's exclusion intent (IS-304) ## The KNOWN DEFECT stays contested, none given ## the AU5 check's change to "considered, not given" is not upheld (corrected at resolution: RESOLUTION 3 || SEV: not minor
+GT-19 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the re-fetch) || SEV: latent (needs a GTT listed again, or ## Not minor if reached (a duplicate GTT,
+GT-20 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no clearing mechanism exists) || SEV: not minor
+GT-21 ISSUE || KD: KNOWN DEFECT considered (for the alert): (a) holds || SEV: not minor
+GT-22 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the setters are the transition mechanism the texts name, SS L2395-2396) || SEV: not minor if reached (stored statuses a
+GT-23 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the hot cache as the durable state's mirror) || SEV: latent (a failed persist followed by ## RESOLUTION 6 (AU5)) Not minor if reached (two live GTTs, a
+GT-24 ISSUE || KD: KNOWN DEFECT: not considered: (a) fails (no de-duplication mechanism is applied on the M2 path) || SEV: latent (needs more than one ACTIVE r ## Not minor
+GT-25 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the callers' except clauses ORC L438-439, L688-689, L706-707 are the mechanism for an exception in a pass) || SEV: not minor
+GT-26 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect shown) || SEV: -
+GT-27 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect demonstrated || SEV: -
+GT-28 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect demonstrated || SEV: -
+GT-29 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect demonstrated || SEV: -
+GT-30 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect demonstrated || SEV: -
+GT-31 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT: not considered (no defect demonstrated || SEV: -
+GT-32 ISSUE || KD: KNOWN DEFECT considered: (a) holds for hydration (logged failure) || SEV: latent (needs a stop or a silent fee ## Not minor
+GT-51 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no alert mechanism on this path) || SEV: latent (needs a failed `get_gtts` re ## Not minor
+SH-01 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism enforces "at most 3") || SEV: latent (needs `enabled
+SH-02 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism || SEV: latent (needs `enabled ## minor, basis
+SH-03 ISSUE || KD: KNOWN DEFECT considered: (a) fails: no mechanism exists for a second close of an inning already closed (no still-active test before the UPDATE, no predicate, th ## Not a KNOWN DEFECT || SEV: latent (`enabled ## d integrity are affected, so "minor" is not given
+SH-04 ISSUE || KD: KNOWN DEFECT considered: (a) a mechanism exists for the tick loop's own section (the lock is released before the close, L261-265) ## Not a KNOWN DEFECT || SEV: latent (`enabled ## not minor (operational delay on order a
+SH-05 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no recovery mechanism exists) ## Not a KNOWN DEFECT || SEV: latent (`enabled ## not minor
+SH-06 ISSUE || KD: KNOWN DEFECT not considered for the WARNING and the docstring: (a) fails (no mechanism) || SEV: latent (`enabled ## not minor (awareness and record integri
+SH-07 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no reset mechanism exists for the cascade flag) ## Not a KNOWN DEFECT || SEV: latent (`enabled
+SH-08 ISSUE || KD: KNOWN DEFECT considered: (a) fails (no mechanism restores or closes an earlier process's innings) ## Not a KNOWN DEFECT || SEV: latent (`enabled ## not minor
+SH-09 ISSUE || KD: KNOWN DEFECT considered: (a) fails for the close price (no fill-side mechanism exists for the price written ## Not a KNOWN DEFECT || SEV: latent (`enabled
+SH-10 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no per-consumer isolation mechanism exists in the dispatcher) || SEV: latent (`enabled ## not minor (market-data integrity)
+SH-11 ISSUE || KD: KNOWN DEFECT considered: (a) holds (a derivation mechanism exists) ## Not a KNOWN DEFECT || SEV: latent (`enabled ## not minor
+SH-12 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism || SEV: minor, basis
+SH-13 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no rounding mechanism in the tracker) || SEV: latent (`enabled ## so the record is not "minor" under the common brief secti
+SH-14 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism normalises the stored form or reports a parse failure) || SEV: latent (`enabled ## "minor" not given because the silent
+SH-15 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism || SEV: latent (`enabled ## "Minor" not given
+SH-16 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no trace mechanism exists on the four routes) || SEV: not latent (committed wiring) ## "Minor" not given
+SH-17 ISSUE || KD: KNOWN DEFECT: A04 RD-01's KNOWN DEFECT (provisional) for the translator's category stays A04's record, unchanged ## Not a KNOWN DEFECT at A11's side || SEV: latent (the case needs a broker 429 ## not minor
+SH-18 ISSUE || KD: KNOWN DEFECT considered: (a) holds on a tenable reading (SR L139 `round(ev ## Not a KNOWN DEFECT under either reading of (a) ## not contested (both readings give the same outcome) || SEV: not latent (every exact fill at the comm ## "Minor" not given
+SH-19 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism writes a market LTP when a fill price exists, or the two unwritten columns) || SEV: not latent ## "Minor" not given
+SH-20 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism || SEV: minor, basis
+SH-21 ISSUE || KD: KNOWN DEFECT not considered at A11's side: (a) fails (the recorder has no mechanism to detect a substitution) || SEV: latent (the case needs a COMPLETE an ## "Minor" not given
+SH-22 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism reads the placed target or the stop in force) || SEV: not latent for the target part (FIX-013 ## the stop part is latent where stop moves are off at t ## "Minor" not given
+SH-23 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism reconciles the sources) || SEV: the exit-reason part is latent (tracker, `enabled ## the band part is latent for decisions (needs a non-em ## "Minor" not given
+SH-24 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism enforces keys or uniqueness) || SEV: the id part is not latent (every Live fill) ## "Minor" not given
+SH-25 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no reader mechanism) || SEV: not latent ## "Minor" not given
+SH-26 ISSUE || KD: KNOWN DEFECT considered: (a) holds (async dispatch is the isolation mechanism) ## Not a KNOWN DEFECT || SEV: -
+SH-27 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no shutdown call exists) || SEV: "Minor" not given
+SH-29 UNKNOWN / NOT ESTABLISHED || KD: KNOWN DEFECT not considered (no mechanism question || SEV: -
+SH-57 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism in the code isolates subscribers from one another's duration || SEV: latent (`shadow_tracker ## Not minor
+SH-58 ISSUE || KD: KNOWN DEFECT considered: (a) holds (the async subscription and try/except are the code's mechanism for "never affects") ## Not a KNOWN DEFECT || SEV: not latent (committed wiring and committ ## Not minor
+SH-59 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no mechanism in the recorder for the partial case) || SEV: latent (needs a broker answer of a p ## Not minor
+SH-28 MATCH || KD: KNOWN DEFECT not considered (MATCH) (result changed at check: AU6 check A, SH-28 || SEV: -
+LC-01 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the mark is a mechanism for the concurrent-flatten case of IS-372) || SEV: latent for the non-terminal case (it ## not minor (the write decides whether A1
+LC-02 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds only for the compare-and-swaps (no mechanism exists for a duplicate placement, so for that case (a) fails) || SEV: not minor
+LC-03 ISSUE || KD: KNOWN DEFECT considered, not given: (a) fails for the stop case on the OP routes (no mechanism handles it) || SEV: not minor (an untracked broker order af
+LC-04 ISSUE || KD: KNOWN DEFECT considered, not given: (a) fails (no mechanism handles a raise at L3976) || SEV: latent (needs a store error or a mal ## not minor (it affects the TGT retry of
+LC-05 ISSUE || KD: 6, 6 (AU7)) KNOWN DEFECT considered, not given: (a) holds (the dispatcher's lookup is the mechanism) || SEV: latent for the failed entry-cancel b ## wiring or server answer, so "latent" does not apply to that branc ## not minor (the detection and protection
+LC-06 ISSUE || KD: KNOWN DEFECT considered, not given: (a) fails for the follow-up work (no mechanism hands it on) || SEV: not minor (a TGT flag or an exit retry
+LC-07 ISSUE || KD: KNOWN DEFECT considered, not given, as FP-02 and P7-M01 give it for the live unrecorded SL: (a) holds (the resting-exit cancels are the mechanism) || SEV: latent (needs an entry fill in the w ## not minor (a hard kill and a possibly l
+LC-08 ISSUE || KD: KNOWN DEFECT not considered: (a) fails (no alerting mechanism exists on these routes) || SEV: not minor
+LC-09 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the guard is the mechanism for the case) || SEV: latent (a narrow window or a failed ## not minor (a second closing order)
+LC-10 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the flag and TRM are the mechanism) || SEV: latent (needs G5b to skip or lag the ## not minor (a position left SL-only)
+LC-11 ISSUE || KD: KNOWN DEFECT considered, not given: (a) fails for the TGT after CHECK4 (no mechanism re-places it) || SEV: not minor (a position left SL-only) ## latent only in that CHECK4 needs a p
+LC-12 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the fallbacks are the mechanism) || SEV: latent (needs an unknown symbol, a N ## not minor
+LC-13 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the positivity tests are the mechanism for invalid prices) || SEV: latent (needs a non-finite quote, fi ## not minor (the hard kill is skipped on
+LC-14 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the filters are mechanisms) || SEV: latent for the unreached modules (ne ## alues, but the severity word "minor" is not used because the sets
+LC-15 ISSUE || KD: KNOWN DEFECT considered, not given: (a) fails for the OP routes (no mechanism compares the sources) || SEV: latent (needs a partial or external ## not minor (an exit or protective order
+LC-16 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the protocol map is the mechanism) || SEV: latent (needs a GTT refusal, an adop ## not minor (the stored charges and the c
+LC-25 ISSUE || KD: KNOWN DEFECT considered, not given: (a) holds (the compare-and-swap gate and the duplicate branch) ## The committed route that would put a delivery trade in EXITING while its GTT is ACTIVE is NOT ESTABLISHED and is not asserted, so the record is never a KNOWN DE || SEV: reach is not established, so "latent" is not supported on the evid ## ord of a closed position (not minor)

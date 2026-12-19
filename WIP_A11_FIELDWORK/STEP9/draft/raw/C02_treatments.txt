@@ -1,0 +1,123 @@
+# C02 ISSUE treatments
+## A. Register 'A11 treatment decisions' (lines 1909-2133): groups found: 80
+other bullets in the section (not group or record treatment lines): 0
+
+## B. Group table: group | part | batch | register record IDs | n | register choice | sheet IDs equal | Rama's answer (file, line): treatment; IDs if listed | register recommendation label
+B01-TG1 | AU1 | B01 | FP-01, FP-02, FP-05, FP-09 | 4 | T1 | order and set | b01 line 32: T1; FP-01, FP-02, FP-05, FP-09 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1919 -
+B01-TG2 | AU1 | B01 | FP-40 | 1 | T1 | order and set | b01 line 36: T1; FP-40 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1920 -
+B01-TG3 | AU1 | B01 | FP-19, FP-06 | 2 | T1 | order and set | b01 line 40: T1; FP-19, FP-06 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1921 -
+B01-TG4 | AU1 | B01 | FP-07 | 1 | T1 | order and set | b01 line 44: T1; FP-07 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1922 -
+B02-TG1 | AU1 | B02 | FP-04, FP-15, FP-03, FP-12 | 4 | T1 | order and set | b02 line 20: T1; FP-04, FP-15, FP-03, FP-12 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1926 -
+B02-TG2 | AU1 | B02 | FP-14, FP-08 | 2 | T1 | order and set | b02 line 21: T1; FP-14, FP-08 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1927 -
+B02-TG3 | AU1 | B02 | FP-36 | 1 | T1 | order and set | b02 line 22: T1; FP-36 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1928 -
+B02-TG4 | AU1 | B02 | FP-18, FP-17 | 2 | T1 | order and set | b02 line 23: T1; FP-18, FP-17 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1929 -
+B02-TG5 | AU1 | B02 | FP-10, FP-11, FP-13 | 3 | T1 | order and set | b02 line 24: T1; FP-10, FP-11, FP-13 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1930 -
+B03-TG1 | AU2 | B03 | RQ-01, RQ-02 | 2 | T1 | order and set | b03 line 26: T1; RQ-01, RQ-02 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1934 -
+B03-TG2 | AU2 | B03 | RQ-03, RQ-06 | 2 | T1 | order and set | b03 line 27: T1; RQ-03, RQ-06 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1935 -
+B03-TG3 | AU2 | B03 | RQ-05, RQ-24, RQ-25 | 3 | T1 | order and set | b03 line 28: T1; RQ-05, RQ-24, RQ-25 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1936 -
+B03-TG4 | AU2 | B03 | RQ-04, RQ-26, RQ-30 | 3 | T1 | order and set | b03 line 29: T1; RQ-04, RQ-26, RQ-30 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1937 -
+B04-TG1 | AU2 | B04 | RQ-07, RQ-09, RQ-08 | 3 | T1 | order and set | b04 line 23: T1; RQ-07, RQ-09, RQ-08 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1941 -
+B04-TG2 | AU2 | B04 | RQ-10, RQ-11, RQ-29, RQ-28 | 4 | T1 | order and set | b04 line 27: T1; RQ-10, RQ-11, RQ-29, RQ-28 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1942 -
+B04-TG3 | AU2 | B04 | RQ-13 | 1 | T1 | order and set | b04 line 31: T1; RQ-13 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1943 -
+B04-TG4 | AU2 | B04 | RQ-27 | 1 | T1 | order and set | b04 line 35: T1; RQ-27 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1944 -
+B04-TG5 | AU2 | B04 | RQ-31, RQ-12 | 2 | T1 | order and set | b04 line 39: T1; RQ-31, RQ-12 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1945 -
+B05-TG1 | AU2 | B05 | RQ-14, RQ-15, RQ-23 | 3 | T1 | order and set | b05 line 21: T1; RQ-14, RQ-15, RQ-23 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1949 -
+B05-TG2 | AU2 | B05 | RQ-16, RQ-17 | 2 | T1 | order and set | b05 line 25: T1; RQ-16, RQ-17 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1950 -
+B05-TG3 | AU2 | B05 | RQ-18, RQ-19, RQ-20 | 3 | T1 | order and set | b05 line 29: T1; RQ-18, RQ-19, RQ-20 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1951 -
+B05-TG4 | AU2 | B05 | RQ-21, RQ-22, RQ-50 | 3 | T1 | order and set | b05 line 33: T1; RQ-21, RQ-22, RQ-50 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1952 -
+B06-TG1 | AU3 | B06 | SB-01, SB-19, SB-17 | 3 | T1 | order and set | b06 line 32: T1; SB-01, SB-19, SB-17 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1956 -
+B06-TG2 | AU3 | B06 | SB-05, SB-06, SB-44 | 3 | T1 | order and set | b06 line 33: T1; SB-05, SB-06, SB-44 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1957 -
+B06-TG3 | AU3 | B06 | SB-18, SB-20 | 2 | T1 | order and set | b06 line 34: T1; SB-18, SB-20 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1958 -
+B06-TG4 | AU3 | B06 | SB-11 | 1 | T1 | order and set | b06 line 35: T1; SB-11 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1959 -
+B07-TG1 | AU3 | B07 | SB-07, SB-12, SB-13 | 3 | T1 | order and set | b07 line 19: T1; SB-07, SB-12, SB-13 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1963 -
+B07-TG2 | AU3 | B07 | SB-08, SB-14, SB-15 | 3 | T1 | order and set | b07 line 23: T1; SB-08, SB-14, SB-15 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1964 -
+B07-TG3 | AU3 | B07 | SB-09, SB-10, SB-16 | 3 | T1 | order and set | b07 line 27: T1; SB-09, SB-10, SB-16 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1965 -
+B07-TG4 | AU3 | B07 | SB-21 | 1 | T1 | order and set | b07 line 31: T1; SB-21 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1966 -
+B08-TG1 | AU3 | B08 | SB-03, SB-04 | 2 | T1 | order and set | b08 line 28: T1; SB-03, SB-04 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1970 -
+B08-TG2 | AU3 | B08 | SB-22, SB-23, SB-24, SB-25 | 4 | T1 | order and set | b08 line 32: T1; SB-22, SB-23, SB-24, SB-25 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1971 -
+B08-TG3 | AU3 | B08 | SB-26, SB-29, SB-45 | 3 | T1 | order and set | b08 line 36: T1; SB-26, SB-29, SB-45 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1972 -
+B08-TG4 | AU3 | B08 | SB-27, SB-28 | 2 | T1 | order and set | b08 line 40: T1; SB-27, SB-28 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1973 -
+B08-TG5 | AU3 | B08 | SB-30 | 1 | T1 | order and set | b08 line 44: T1; SB-30 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1974 -
+B09-TG1 | AU4 | B09 | XF-01, XF-02 | 2 | T1 | order and set | au4 line 26: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1980 1981
+B09-TG2 | AU4 | B09 | XF-03, XF-04 | 2 | T1 | order and set | au4 line 27: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1982 1983
+B09-TG3 | AU4 | B09 | XF-05, XF-06, XF-07 | 3 | T1 | order and set | au4 line 28: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1984 1986
+B09-TG4 | AU4 | B09 | XF-08, XF-09, XF-10, XF-60 | 4 | T1 | order and set | au4 line 29: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1987 1990
+B10-TG1 | AU4 | B10 | XF-11, XF-12, XF-13 | 3 | T1 | order and set | au4 line 30: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1994 1996
+B10-TG2 | AU4 | B10 | XF-15, XF-16, XF-17 | 3 | T1 | order and set | au4 line 31: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 1997 1999
+B10-TG3 | AU4 | B10 | XF-14, XF-33 | 2 | T1 | order and set | au4 line 32: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2000 2001
+B11-TG1 | AU4 | B11 | XF-18, XF-19, XF-21, XF-26 | 4 | T1 | order and set | au4 line 33: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2005 2008
+B11-TG2 | AU4 | B11 | XF-22, XF-23 | 2 | T1 | order and set | au4 line 34: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2009 2010
+B11-TG3 | AU4 | B11 | XF-24, XF-25, XF-27 | 3 | T1 | order and set | au4 line 35: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2011 2013
+B12-TG1 | AU4 | B12 | XF-28, XF-29, XF-30, XF-61 | 4 | T1 | order and set | au4 line 36: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2017 2020
+B12-TG2 | AU4 | B12 | XF-31, XF-32 | 2 | T1 | order and set | au4 line 37: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2021 2022
+B12-TG3 | AU4 | B12 | XF-34, XF-35, XF-36 | 3 | T1 | order and set | au4 line 38: T1; IDs not listed | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2023 2025
+B13-TG1 | AU5 | B13 | GT-01, GT-02 | 2 | T1 | order and set | au5 line 37: T1; GT-01, GT-02 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2031 2032
+B13-TG2 | AU5 | B13 | GT-03, GT-08 | 2 | T1 | order and set | au5 line 38: T1; GT-03, GT-08 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2033 2034
+B13-TG3 | AU5 | B13 | GT-04, GT-05, GT-07 | 3 | T1 | order and set | au5 line 39: T1; GT-04, GT-05, GT-07 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2035 2037
+B14-TG1 | AU5 | B14 | GT-09, GT-10, GT-11, GT-12 | 4 | T1 | order and set | au5 line 40: T1; GT-09, GT-10, GT-11, GT-12 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2041 2044
+B14-TG2 | AU5 | B14 | GT-06, GT-22 | 2 | T1 | order and set | au5 line 41: T1; GT-06, GT-22 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2045 2046
+B14-TG3 | AU5 | B14 | GT-23, GT-51 | 2 | T1 | order and set | au5 line 42: T1; GT-23, GT-51 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2047 2048
+B14-TG4 | AU5 | B14 | GT-24, GT-25 | 2 | T1 | order and set | au5 line 43: T1; GT-24, GT-25 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2049 2050
+B15-TG1 | AU5 | B15 | GT-13, GT-17 | 2 | T1 | order and set | au5 line 44: T1; GT-13, GT-17 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2054 2055
+B15-TG2 | AU5 | B15 | GT-14, GT-15, GT-16 | 3 | T1 | order and set | au5 line 45: T1; GT-14, GT-15, GT-16 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2056 2058
+B15-TG3 | AU5 | B15 | GT-18, GT-19 | 2 | T1 | order and set | au5 line 46: T1; GT-18, GT-19 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2059 2060
+B15-TG4 | AU5 | B15 | GT-20, GT-21 | 2 | T1 | order and set | au5 line 47: T1; GT-20, GT-21 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2061 2062
+B15-TG5 | AU5 | B15 | GT-32 | 1 | T1 | order and set | au5 line 48: T1; GT-32 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2063 -
+B16-TG1 | AU6 | B16 | SH-01, SH-02 | 2 | T1 | order and set | au6 line 26: T1; SH-01, SH-02 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2069 2070
+B16-TG2 | AU6 | B16 | SH-03, SH-04 | 2 | T1 | order and set | au6 line 27: T1; SH-03, SH-04 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2071 2072
+B16-TG3 | AU6 | B16 | SH-05, SH-06 | 2 | T1 | order and set | au6 line 28: T1; SH-05, SH-06 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2073 2074
+B16-TG4 | AU6 | B16 | SH-07, SH-08 | 2 | T1 | order and set | au6 line 29: T1; SH-07, SH-08 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2075 2076
+B17-TG1 | AU6 | B17 | SH-09, SH-11, SH-13 | 3 | T1 | order and set | au6 line 30: T1; SH-09, SH-11, SH-13 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2080 2082
+B17-TG2 | AU6 | B17 | SH-10, SH-57 | 2 | T1 | order and set | au6 line 31: T1; SH-10, SH-57 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2083 2084
+B17-TG3 | AU6 | B17 | SH-12, SH-14, SH-15 | 3 | T1 | order and set | au6 line 32: T1; SH-12, SH-14, SH-15 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2085 2087
+B18-TG1 | AU6 | B18 | SH-16, SH-20, SH-21 | 3 | T1 | order and set | au6 line 33: T1; SH-16, SH-20, SH-21 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2091 2093
+B18-TG2 | AU6 | B18 | SH-17, SH-58 | 2 | T1 | order and set | au6 line 34: T1; SH-17, SH-58 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2094 2095
+B18-TG3 | AU6 | B18 | SH-26, SH-27, SH-59 | 3 | T1 | order and set | au6 line 35: T1; SH-26, SH-27, SH-59 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2096 2098
+B19-TG1 | AU6 | B19 | SH-18, SH-19, SH-22 | 3 | T1 | order and set | au6 line 36: T1; SH-18, SH-19, SH-22 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2102 2104
+B19-TG2 | AU6 | B19 | SH-23, SH-24, SH-25 | 3 | T1 | order and set | au6 line 37: T1; SH-23, SH-24, SH-25 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2105 2107
+B20-TG1 | AU7 | B20 | LC-01, LC-02 | 2 | T1 | order and set | au7 line 37: T1; LC-01, LC-02 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2113 2114
+B20-TG2 | AU7 | B20 | LC-03, LC-05 | 2 | T1 | order and set | au7 line 38: T1; LC-03, LC-05 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2115 2116
+B20-TG3 | AU7 | B20 | LC-04, LC-06, LC-07 | 3 | T1 | order and set | au7 line 39: T1; LC-04, LC-06, LC-07 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2117 2119
+B20-TG4 | AU7 | B20 | LC-08 | 1 | T1 | order and set | au7 line 40: T1; LC-08 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2120 -
+B21-TG1 | AU7 | B21 | LC-09, LC-14, LC-25 | 3 | T1 | order and set | au7 line 41: T1; LC-09, LC-14, LC-25 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2124 2126
+B21-TG2 | AU7 | B21 | LC-10, LC-11 | 2 | T1 | order and set | au7 line 42: T1; LC-10, LC-11 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2127 2128
+B21-TG3 | AU7 | B21 | LC-12, LC-13 | 2 | T1 | order and set | au7 line 43: T1; LC-12, LC-13 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2129 2130
+B21-TG4 | AU7 | B21 | LC-15, LC-16 | 2 | T1 | order and set | au7 line 44: T1; LC-15, LC-16 | CARRIED FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision | register lines 2131 2132
+
+## C. Groups per part (expected AU1 9, AU2 13, AU3 13, AU4 13, AU5 12, AU6 12, AU7 8 = 80)
+AU1 9 expected 9 EQUAL
+AU2 13 expected 13 EQUAL
+AU3 13 expected 13 EQUAL
+AU4 13 expected 13 EQUAL
+AU5 12 expected 12 EQUAL
+AU6 12 expected 12 EQUAL
+AU7 8 expected 8 EQUAL
+total 80 expected 80
+sheet groups found: 80 ; register groups not on a sheet: none ; sheet groups not in the register: none
+Rama's answer files: groups with T1 found: 80 of 80
+
+## D. Register rows: ISSUE rows against their group
+ISSUE rows: 194 ; consistent with their group (raised cell batch and group, treatment cell batch, group and T1, status AGREED): 194
+row problems: none
+treatment cell wording after 'T1: ' (count):
+    1 |  (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment decisions", above)
+    193 | : carried forward as a Phase 2 input ("A11 treatment decisions", above)
+ISSUE records in no group: none ; group members that are not ISSUE records: none
+
+## E. The 14 UNKNOWN / NOT ESTABLISHED rows: treatment and status cells
+FP-16 | line 2153 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+RQ-51 | line 2191 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+SB-31 | line 2221 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+SB-32 | line 2222 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+SB-33 | line 2223 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+XF-37 | line 2261 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+XF-38 | line 2262 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-26 | line 2290 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-27 | line 2291 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-28 | line 2292 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-29 | line 2293 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-30 | line 2294 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+GT-31 | line 2295 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+SH-29 | line 2325 | Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED) | UNKNOWN / NOT ESTABLISHED (no treatment) | in a group: no
+
+## F. Problems found: 0

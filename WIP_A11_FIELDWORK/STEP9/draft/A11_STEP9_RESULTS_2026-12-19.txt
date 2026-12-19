@@ -50,8 +50,116 @@ Register against the records (raw/C01_records.txt, sections D to H):
 - "A11 counts" (lines 2349-2353): ISSUE 194, UNKNOWN / NOT ESTABLISHED 14, Entries 208: equal to the counts above.
 Result: PASS on every element except the XF-36 finding cell (DISCREPANCY S9-D01).
 
-C02. ISSUE treatments
-STATUS: IN PROGRESS
+C02. ISSUE treatments — PASS
+Scripts and raw files: work/c02_treatments.py -> raw/C02_treatments.txt.
+Sources read: Audit Findings Register (35a0516), "A11 treatment decisions" (lines 1909-2133: group bullets for
+batches B01 to B08, one bullet per record for B09 to B21) and the A11 findings rows (cells "Raised with Rama",
+"Agreed treatment (Phase 2 input), or OPEN", "Status"); AUDIT record blocks (results, via C01's parser).
+Provenance (relied on, inputs/provenance/step8/, pinned in raw/C00_pins.txt): the Revision 1 answer sheets of
+B01 to B08 and of parts AU4 (B09-B12), AU5 (B13-B15), AU6 (B16-B19), AU7 (B20-B21) ("Rama's treatment for <group>" /
+"Record IDs covered by this treatment"), and Rama's answer files for the same batches (b01 7b30b434, b02 c147834d,
+b03 a4157618, b04 a4afc7ad, b05 7ceaf4ed, b06 df16d08f, b07 e611a307, b08 126144b2, au4 887cf7f1, au5 6a1a4d0e,
+au6 and au7 REPLY_TO_CLAUDE_..._RAMA_DECISIONS_2026-12-19.txt).
+Found (raw/C02_treatments.txt):
+- 80 treatment groups in the register; per part AU1 9, AU2 13, AU3 13, AU4 13, AU5 12, AU6 12, AU7 8 = 80: equal
+  to the expected counts. Every group's record IDs equal the sheet's "Record IDs covered by this treatment" (same
+  IDs, same order), 80 of 80; no sheet group missing from the register and none extra.
+- Rama's answer files give T1 for all 80 groups; where his file lists the IDs (all batches except part AU4, whose
+  answer file names the groups only), they equal the register's; no finding split out.
+- Every ISSUE record (194) is in exactly one group of its own part; no group holds a non-ISSUE record; the register
+  choice is T1 for every group and record line; a group's stated finding count equals its IDs (B01-B08).
+- All 194 ISSUE rows: "Raised with Rama" names the group's batch and group; the treatment cell reads "A11 batch
+  <Bnn>, group <group>, T1: carried forward as a Phase 2 input ("A11 treatment decisions", above)" (193 rows) or,
+  for SB-03, "A11 batch B08, group B08-TG1, T1 (its ISSUE part): carried forward as a Phase 2 input ("A11 treatment
+  decisions", above)"; status AGREED (194 of 194).
+- ChatGPT's group recommendations: every group (80) records its accepted consideration with the label "CARRIED
+  FORWARD - NOT APPROVED; Phase 2 consideration only; a Phase 2 input, not a design decision", one text per group
+  (B09-B21: "the same on each line of the group"), and every quoted text is found word for word (whitespace
+  normalised) in the batch's Revision 1 sheet. No label calls a recommendation approved.
+- The 14 UNKNOWN / NOT ESTABLISHED rows: treatment cell "Not applicable — no treatment (UNKNOWN / NOT ESTABLISHED)",
+  status "UNKNOWN / NOT ESTABLISHED (no treatment)", in no group (14 of 14).
+Group table (group, part, batch, record IDs (count); treatment T1 and the register label above for every group):
+  B01-TG1  AU1 B01  FP-01, FP-02, FP-05, FP-09 (4)
+  B01-TG2  AU1 B01  FP-40 (1)
+  B01-TG3  AU1 B01  FP-19, FP-06 (2)
+  B01-TG4  AU1 B01  FP-07 (1)
+  B02-TG1  AU1 B02  FP-04, FP-15, FP-03, FP-12 (4)
+  B02-TG2  AU1 B02  FP-14, FP-08 (2)
+  B02-TG3  AU1 B02  FP-36 (1)
+  B02-TG4  AU1 B02  FP-18, FP-17 (2)
+  B02-TG5  AU1 B02  FP-10, FP-11, FP-13 (3)
+  B03-TG1  AU2 B03  RQ-01, RQ-02 (2)
+  B03-TG2  AU2 B03  RQ-03, RQ-06 (2)
+  B03-TG3  AU2 B03  RQ-05, RQ-24, RQ-25 (3)
+  B03-TG4  AU2 B03  RQ-04, RQ-26, RQ-30 (3)
+  B04-TG1  AU2 B04  RQ-07, RQ-09, RQ-08 (3)
+  B04-TG2  AU2 B04  RQ-10, RQ-11, RQ-29, RQ-28 (4)
+  B04-TG3  AU2 B04  RQ-13 (1)
+  B04-TG4  AU2 B04  RQ-27 (1)
+  B04-TG5  AU2 B04  RQ-31, RQ-12 (2)
+  B05-TG1  AU2 B05  RQ-14, RQ-15, RQ-23 (3)
+  B05-TG2  AU2 B05  RQ-16, RQ-17 (2)
+  B05-TG3  AU2 B05  RQ-18, RQ-19, RQ-20 (3)
+  B05-TG4  AU2 B05  RQ-21, RQ-22, RQ-50 (3)
+  B06-TG1  AU3 B06  SB-01, SB-19, SB-17 (3)
+  B06-TG2  AU3 B06  SB-05, SB-06, SB-44 (3)
+  B06-TG3  AU3 B06  SB-18, SB-20 (2)
+  B06-TG4  AU3 B06  SB-11 (1)
+  B07-TG1  AU3 B07  SB-07, SB-12, SB-13 (3)
+  B07-TG2  AU3 B07  SB-08, SB-14, SB-15 (3)
+  B07-TG3  AU3 B07  SB-09, SB-10, SB-16 (3)
+  B07-TG4  AU3 B07  SB-21 (1)
+  B08-TG1  AU3 B08  SB-03, SB-04 (2)
+  B08-TG2  AU3 B08  SB-22, SB-23, SB-24, SB-25 (4)
+  B08-TG3  AU3 B08  SB-26, SB-29, SB-45 (3)
+  B08-TG4  AU3 B08  SB-27, SB-28 (2)
+  B08-TG5  AU3 B08  SB-30 (1)
+  B09-TG1  AU4 B09  XF-01, XF-02 (2)
+  B09-TG2  AU4 B09  XF-03, XF-04 (2)
+  B09-TG3  AU4 B09  XF-05, XF-06, XF-07 (3)
+  B09-TG4  AU4 B09  XF-08, XF-09, XF-10, XF-60 (4)
+  B10-TG1  AU4 B10  XF-11, XF-12, XF-13 (3)
+  B10-TG2  AU4 B10  XF-15, XF-16, XF-17 (3)
+  B10-TG3  AU4 B10  XF-14, XF-33 (2)
+  B11-TG1  AU4 B11  XF-18, XF-19, XF-21, XF-26 (4)
+  B11-TG2  AU4 B11  XF-22, XF-23 (2)
+  B11-TG3  AU4 B11  XF-24, XF-25, XF-27 (3)
+  B12-TG1  AU4 B12  XF-28, XF-29, XF-30, XF-61 (4)
+  B12-TG2  AU4 B12  XF-31, XF-32 (2)
+  B12-TG3  AU4 B12  XF-34, XF-35, XF-36 (3)
+  B13-TG1  AU5 B13  GT-01, GT-02 (2)
+  B13-TG2  AU5 B13  GT-03, GT-08 (2)
+  B13-TG3  AU5 B13  GT-04, GT-05, GT-07 (3)
+  B14-TG1  AU5 B14  GT-09, GT-10, GT-11, GT-12 (4)
+  B14-TG2  AU5 B14  GT-06, GT-22 (2)
+  B14-TG3  AU5 B14  GT-23, GT-51 (2)
+  B14-TG4  AU5 B14  GT-24, GT-25 (2)
+  B15-TG1  AU5 B15  GT-13, GT-17 (2)
+  B15-TG2  AU5 B15  GT-14, GT-15, GT-16 (3)
+  B15-TG3  AU5 B15  GT-18, GT-19 (2)
+  B15-TG4  AU5 B15  GT-20, GT-21 (2)
+  B15-TG5  AU5 B15  GT-32 (1)
+  B16-TG1  AU6 B16  SH-01, SH-02 (2)
+  B16-TG2  AU6 B16  SH-03, SH-04 (2)
+  B16-TG3  AU6 B16  SH-05, SH-06 (2)
+  B16-TG4  AU6 B16  SH-07, SH-08 (2)
+  B17-TG1  AU6 B17  SH-09, SH-11, SH-13 (3)
+  B17-TG2  AU6 B17  SH-10, SH-57 (2)
+  B17-TG3  AU6 B17  SH-12, SH-14, SH-15 (3)
+  B18-TG1  AU6 B18  SH-16, SH-20, SH-21 (3)
+  B18-TG2  AU6 B18  SH-17, SH-58 (2)
+  B18-TG3  AU6 B18  SH-26, SH-27, SH-59 (3)
+  B19-TG1  AU6 B19  SH-18, SH-19, SH-22 (3)
+  B19-TG2  AU6 B19  SH-23, SH-24, SH-25 (3)
+  B20-TG1  AU7 B20  LC-01, LC-02 (2)
+  B20-TG2  AU7 B20  LC-03, LC-05 (2)
+  B20-TG3  AU7 B20  LC-04, LC-06, LC-07 (3)
+  B20-TG4  AU7 B20  LC-08 (1)
+  B21-TG1  AU7 B21  LC-09, LC-14, LC-25 (3)
+  B21-TG2  AU7 B21  LC-10, LC-11 (2)
+  B21-TG3  AU7 B21  LC-12, LC-13 (2)
+  B21-TG4  AU7 B21  LC-15, LC-16 (2)
+Result: PASS (no problem found: raw/C02_treatments.txt, section F, "Problems found: 0").
 
 C03. KNOWN DEFECT and severity words
 STATUS: IN PROGRESS

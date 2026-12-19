@@ -2,3 +2,4 @@
 19-Dec-2026 23:18 IST step9-drafter pin checks a-d all MATCH (draft/START_LOG.md, raw/C00_pins.txt); skeleton draft/A11_STEP9_RESULTS_2026-12-19.txt written (all sections STATUS: IN PROGRESS)
 19-Dec-2026 23:21 IST step9-drafter BACKUP FAILED 3 times ("step9-drafter skeleton"; 23:18, 23:18, 23:21 IST): scan OK (SCANNED 8 files; FINDINGS 0), push refused by the git proxy (403: repository not in this session's authorized repository set); per common brief section 6, noted here, work continues, reported in the hand-back; the second attempt came about 1 minute after the first, not 2 (deviation noted)
 19-Dec-2026 23:25 IST step9-drafter C01 done (work/c01_records.py, raw/C01_records.txt): PASS on counts/IDs/classification/line refs/status; S9-D01 (XF-36 finding cell)
+19-Dec-2026 23:28 IST step9-drafter C02 done (work/c02_treatments.py, raw/C02_treatments.txt): PASS (80 groups, 194 ISSUE rows T1 AGREED, 14 UNKNOWN no treatment)

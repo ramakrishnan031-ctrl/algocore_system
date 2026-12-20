@@ -203,6 +203,13 @@ def main():
       (n3, n3iu, n4, n4m, len(mrows), s141["Total"][3], n4m, len(mrows)))
     w("  Reconciliation: 212 category occurrences = %d blocks = %d ISSUE and UNKNOWN blocks + %d MATCH blocks (%s)" % (
         len(rows), n3iu, n4m, ", ".join(r[1] for r in extra)))
+    multi_kd = [r[1] for r in rows if len(re.findall(r"KNOWN DEFECT", r[8])) > 1]
+    multi_ph = [r[1] for r in rows if len(set(m.group(1).lower() for m in re.finditer(
+        r"(not considered|(?<!not )considered|contested)", r[8]))) > 1]
+    both_ = sorted(set(multi_kd) | set(multi_ph), key=lambda x: (lib.PART_ORDER.index(lib.PREFIX_PART[x[:2]]), x))
+    w("  blocks whose result field names KNOWN DEFECT more than once: %d; with more than one of the phrases 'not "
+      "considered', 'considered', 'contested': %d; either: %d (%s); each is in one class above" % (
+          len(multi_kd), len(multi_ph), len(both_), ", ".join(both_)))
     # ------------------------------------------------------------ E. places stating 212 or 208
     w("")
     w("E. PLACES THAT STATE 212 OR 208 (DR D-52 to D-56, TCR entry A11, AFR A11 header, OIR A11 Source and Discussion)")
@@ -225,7 +232,211 @@ def main():
     for i in range(1, len(als) + 1):
         for m in re.finditer(r"\b212\b", als[i - 1]):
             w("  AUDIT line %d: ...%s..." % (i, lib.norm(als[i - 1][max(0, m.start() - 160):m.end() + 160])))
+    section_f(als, rows, cls_of)
     lib.write_raw("V15_denominator.txt", OUT)
+
+
+REC_ID = r"(?:FP|RQ|SB|XF|GT|SH|LC)-\d{2}"
+PH_RX = re.compile(r"(considered and not given|not considered|contested|not applicable|\bgiven\b)", re.I)
+
+
+def ids_of(t):
+    out = []
+    for m in re.finditer(r"\b(%s)(?: to (%s))?" % (REC_ID, REC_ID), t):
+        a = m.group(1)
+        if m.group(2):
+            p, n1, n2 = a[:2], int(a[3:]), int(m.group(2)[3:])
+            out.extend("%s-%02d" % (p, n) for n in range(n1, n2 + 1))
+        else:
+            out.append(a)
+    return out
+
+
+def drop_parens(t):
+    """Remove parenthetical groups that hold no record ID (innermost first), then the annotation in parentheses that
+    follows a record ID (or 'ID, <x> part')."""
+    prev = None
+    while prev != t:
+        prev = t
+        t = re.sub(r"\([^()]*\)", lambda m: m.group(0) if re.search(REC_ID, m.group(0)) else "", t)
+    prev = None
+    while prev != t:
+        prev = t
+        t = re.sub(r"(\b%s(?:,? [\w-]+ part)?),? \([^()]*\)" % REC_ID, r"\1", t)
+    return t
+
+
+def split_sentences(t):
+    out, depth, cur = [], 0, ""
+    i = 0
+    while i < len(t):
+        ch = t[i]
+        cur += ch
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch == "." and depth == 0 and (i + 1 == len(t) or t[i + 1] == " "):
+            out.append(cur.strip())
+            cur = ""
+        i += 1
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def norm_class(s):
+    s = s.lower()
+    return {"given": "given", "contested": "contested", "considered and not given": "considered, not given",
+            "not considered": "not considered", "not applicable": "not applicable"}[s]
+
+
+def section_f(als, rows, cls_of):
+    w("")
+    w("F. THE PARTS' OWN KNOWN DEFECT LISTS (n.6 Totals) AGAINST 14.2'S CLASSES (section added after reading the")
+    w("   drafting helper's C15 section, to check its statements on the n.6 lists)")
+    heads = {i: l for i, l in enumerate(als, 1) if re.match(r"^#{3,4} \d+\.\d+(?:\.\d+)? ", l)}
+
+    def head_line(prefix):
+        return next(i for i, l in heads.items() if l.split(" ", 1)[1].startswith(prefix + " "))
+
+    def next_head(i0):
+        return min(i for i in heads if i > i0)
+
+    regions = {}
+    s = head_line("5.6")
+    a = next(i for i in range(s, next_head(s)) if als[i - 1].startswith("**KNOWN DEFECT"))
+    b = next(i for i in range(a, next_head(s)) if als[i - 1].startswith("- Not applicable"))
+    regions["AU1"] = (a, b)
+    s = head_line("6.6.2")
+    regions["AU2"] = (s + 1, next_head(s) - 1)
+    s = head_line("7.6.2")
+    b = next(i for i in range(s, next_head(s)) if als[i - 1].startswith("- Severity words"))
+    regions["AU3"] = (s + 1, b - 1)
+    for p, h, stop in (("AU4", "8.6", "- A prior topic's KNOWN DEFECT"), ("AU5", "9.6", "- Prior topics' KNOWN")):
+        s = head_line(h)
+        a = next(i for i in range(s, next_head(s)) if als[i - 1].startswith("KNOWN DEFECT:"))
+        b = next(i for i in range(a, next_head(s)) if als[i - 1].startswith(stop))
+        regions[p] = (a + 1, b - 1)
+    for p, h in (("AU6", "10.6"), ("AU7", "11.6")):
+        s = head_line(h)
+        ks = [i for i in range(s, next_head(s)) if als[i - 1].startswith("| KNOWN DEFECT")]
+        regions[p] = (min(ks), max(ks))
+    n6 = {}
+    left_out = collections.defaultdict(list)
+    stated_counts = collections.defaultdict(list)
+    for p in lib.PART_ORDER:
+        a, b = regions[p]
+        units = []
+        for i in range(a, b + 1):
+            l = als[i - 1]
+            if l.startswith("- ") or l.startswith("| "):
+                units.append([i, l])
+            elif units and l.strip():
+                units[-1][1] += " " + l.strip()
+        per = collections.defaultdict(list)
+        for ln, u in units:
+            t = lib.norm(lib.strip_markers(lib.strip_draft(u)))
+            if t.startswith("| "):
+                cells = lib.split_row(t)
+                head, body = cells[0], ". ".join(c for c in cells[1:] if c)
+            else:
+                mh = re.match(r"^- ([^:]*?:)\s*(.*)$", t)
+                head, body = (mh.group(1), mh.group(2)) if mh else ("", t[2:])
+            if re.match(r"^(Of these|Severity|A prior|Prior)", head):
+                continue
+            for sm_ in split_sentences(t):
+                if re.search(r"counted in both lists|records by tools/counts\.py", sm_):
+                    stated_counts[p].append("sentence (line %d): %s" % (ln, sm_[-110:]))
+            hm = PH_RX.search(drop_parens(head) or head)
+            if not hm:
+                continue
+            hclass = norm_class(hm.group(1))
+            if re.match(r"^\s*(?:0\s*)?(?:\(none\)|none)\b", body) or re.match(r"^\s*0\s*$", body.split(".")[0]):
+                stated_counts[p].append("%s: none (line %d)" % (hclass, ln))
+                continue
+            mc = re.match(r"^\s*(?:\((\d+)(?: records)?\)\s*)?(\d+)?", head[hm.end():] + " " + body)
+            for sent in split_sentences(body):
+                whole_paren = False
+                if sent.startswith("("):
+                    depth = 0
+                    for j, ch in enumerate(sent):
+                        depth += (ch == "(") - (ch == ")")
+                        if depth == 0:
+                            whole_paren = sent[j + 1:].strip(" .") == ""
+                            break
+                if whole_paren or re.match(r"^(Of these|Inherited|Each record says|A prior|Prior)", sent):
+                    continue
+                for m in re.finditer(r"\b(%s) leaves the list[^;)]*|\b(%s): not applicable[^.]*" % (REC_ID, REC_ID),
+                                     sent):
+                    left_out[p].append("%s (line %d: %s)" % (m.group(1) or m.group(2), ln, lib.norm(m.group(0))[:90]))
+                sent2 = re.sub(r"\b(%s) leaves the list[^;)]*|\b(%s): not applicable[^.]*" % (REC_ID, REC_ID), "",
+                               sent)
+                sent2 = drop_parens(sent2)
+                sm = PH_RX.search(sent2)
+                cl = norm_class(sm.group(1)) if sm else hclass
+                if re.match(r"^MATCH rows", sent2):
+                    continue
+                for x in ids_of(sent2):
+                    if x not in per[cl]:
+                        per[cl].append(x)
+            nums = re.findall(r"\((\d+)(?: records)?\)|:\s*(\d+)\s*[:(]|^\s*(\d+)\b", head[hm.end():] + " " + body[:12])
+            if nums:
+                stated_counts[p].append("%s: %s (line %d)" % (hclass, "/".join(x for tpl in nums for x in tpl if x),
+                                                               ln))
+        n6[p] = per
+    tot_c = tot_n = 0
+    id_diffs = []
+    for p in lib.PART_ORDER:
+        per = n6[p]
+        w("  %s (AUDIT lines %d to %d):" % (p, regions[p][0], regions[p][1]))
+        for k in ("given", "contested", "considered, not given", "not considered", "not applicable"):
+            if per.get(k):
+                w("    %s (%d): %s" % (k, len(per[k]), ", ".join(per[k])))
+        if left_out.get(p):
+            w("    left out of the lists by their own words: %s" % "; ".join(left_out[p]))
+        w("    counts stated in the bullets or cells: %s" % ("; ".join(stated_counts[p]) or "-"))
+        tot_c += len(per.get("considered, not given", []))
+        tot_n += len(per.get("not considered", []))
+        mine = {r[1]: r[5] for r in rows if r[2] == p}
+        res = {r[1]: r[4] for r in rows if r[2] == p}
+        named = collections.defaultdict(set)
+        for k, ids in per.items():
+            for x in ids:
+                named[x].add(k)
+        for x in sorted(set(mine) | set(named)):
+            got = named.get(x, set())
+            if got != {mine.get(x)}:
+                d = "%s %s (%s): 14.2's rule %s; the n.6 lists %s" % (p, x, res.get(x, "?"), mine.get(x, "-"),
+                                                                      " and ".join(sorted(got)) or "not named")
+                id_diffs.append(d)
+                w("    ID difference: " + d)
+    w("  n.6 entries in all: considered, not given %d; not considered %d" % (tot_c, tot_n))
+    w("  ID differences between the n.6 lists and 14.2's rule: %d (%s)" % (
+        len(id_diffs), ", ".join(d.split(" ")[1] for d in id_diffs)))
+    # ------------------------------------------------------------ G. other places on the KNOWN DEFECT counts
+    w("")
+    w("G. OTHER PLACES ON THE KNOWN DEFECT COUNTS (section added after reading the drafting helper's C15 section)")
+    tcr = lib.lines(lib.TCR)
+    for i in range(198, 217):
+        for m in re.finditer(r"considered and not given|not considered", tcr[i - 1]):
+            w("  TCR line %d: ...%s..." % (i, lib.norm(tcr[i - 1][max(0, m.start() - 140):m.end() + 80])))
+    afr = lib.lines(lib.AFR)
+    for i in (1905, 2351, 2352, 2353):
+        t = afr[i - 1]
+        for m in re.finditer(r"KNOWN DEFECT", t):
+            w("  AFR line %d: ...%s..." % (i, lib.norm(t[max(0, m.start() - 60):m.end() + 160])))
+    oir = lib.lines(lib.OIR)
+    for i in range(6572, 7924):
+        t = oir[i - 1]
+        for m in re.finditer(r"14\.2 counts|not a difference for the ISSUE records|considered and not given|"
+                             r"\"not considered\"", t):
+            w("  OIR line %d: ...%s..." % (i, lib.norm(t[max(0, m.start() - 120):m.end() + 160])))
+    for i in range(1, len(als) + 1):
+        t = als[i - 1]
+        if re.match(r"^### 14\.7 ", t) or (12820 <= i <= 12840 and "KNOWN DEFECT" in t) or \
+                (re.match(r"^\| 16 \|", t) and i > 13300):
+            w("  AUDIT line %d: %s" % (i, lib.norm(t)[:300]))
 
 
 if __name__ == "__main__":

@@ -731,8 +731,70 @@ wording, no result changed: its "C-19 to C-37 (A11-82) and C-38, C-39 (A11-84) w
 accepted nor rejected" in the OIR and the TCR (lines 206, 211)": at line 211 the words stand for C-38 and C-39 only;
 its 88 "A11 records" include FP-41, a retired ID, as my count by the same pattern does.
 
-C15. The KNOWN DEFECT denominator — (verdict pending)
-STATUS: IN PROGRESS
+C15. The KNOWN DEFECT denominator — AGREE
+STATUS: DONE
+My script and raw file: work/v15_denominator.py -> raw/V15_denominator.txt. Sections A to E were written and run
+before I read the drafting helper's C15 section (its C13 note on 117 and 85 and the subject of its S9-P04 were known
+to me); section F (the parts' own n.6 lists), section G (other places on the KNOWN DEFECT counts) and the count of
+blocks naming KNOWN DEFECT more than once (end of D) were added after reading it, to check its statements. The class
+rule is my C03 rule (v03_severity.py), restated in the script; C03 found its counts equal to 14.2's per part.
+Sources read (35a0516): AUDIT section 14 (opening line 12735), 14.1 (lines 12741 to 12748), 14.2 (rule line 12764,
+table 12768 to 12775), 14.7, 15.4 row 16 and 15.5 row M-03; the "Result and classification" field of every
+"##### <ID> — " block of n.3 and n.4; the n.4 MATCH rows; the front matter (lines 47 and 60); the KNOWN DEFECT lists
+of 5.6, 6.6.2, 7.6.2, 8.6, 9.6, 10.6 and 11.6; DR D-56 (line 786); TCR 208; AFR 1905 and 2351; the OIR A11 part.
+My results (raw/V15_denominator.txt):
+- Record by record (B): 212 blocks, 212 distinct IDs, no ID with two blocks: n.3 208 (ISSUE 194, UNKNOWN 14), n.4 4
+  (MATCH: SB-02, SB-46, XF-20, SH-28). 14.2's rule (line 12764) classes "each block's result field", one class per
+  block; "MATCH rows carry no KNOWN DEFECT field": the 121 MATCH rows are not counted (14.1's MATCH 125 = 4 blocks +
+  121 rows; 15.5 row M-03, line 13378: "all 333 records (212 blocks, 121 MATCH rows)"). The 212 are unique blocks,
+  not record parts or several occurrences; 28 fields name KNOWN DEFECT more than once or hold more than one of the
+  phrases "not considered", "considered", "contested", each in one class.
+- Per part (C), my classes equal 14.2's in every class and part, and the IDs 14.2 names are mine (contested RQ-06,
+  RQ-26, XF-22, GT-13, GT-18; not stated FP-16):
+    Part   14.2 sum  ISSUE+UNKNOWN  difference  blocks behind it (their class)
+    AU1    21        21              0
+    AU2    33        33              0
+    AU3    36        34             +2          SB-02, SB-46 (MATCH blocks; considered, not given)
+    AU4    40        39             +1          XF-20 (MATCH block; not considered)
+    AU5    33        33              0
+    AU6    32        31             +1          SH-28 (MATCH block; not considered)
+    AU7    17        17              0
+    Total  212       208            +4
+  Over the 208 ISSUE and UNKNOWN blocks: given 0, contested 5, considered, not given 117, not considered 85, not
+  stated 1; the four MATCH blocks add 2 and 2 (14.2: 119 and 87).
+- The four MATCH blocks, from their own fields: SB-02 (7.4, heading line 5718): "KNOWN DEFECT considered: (a) holds
+  (the registration gate is implemented)" (line 5755), (c) and (d) fail, "Not given." (5757); SB-46 (heading 5768):
+  "KNOWN DEFECT: not applicable to the MATCH" (5809) "reading; under the ISSUE reading (c) fails (no registered
+  trade; SB-02) and (d) holds (the 25-Jul text names it)." (5810), counted by the rule as considered, not given;
+  XF-20 (heading 7628): "KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism)" (7645 to 7647); SH-28
+  (heading 10319): "KNOWN DEFECT not considered (MATCH)" (10326). The front matter: "SB-02, XF-20 and SH-28 to the
+  MATCH records" (results changed, line 47); SB-46 is an adopted proposal keeping its ID (line 60). The one MATCH row
+  with KNOWN DEFECT wording, SH-34 (line 10295), cites an earlier topic's record ("A03 P-01's classification (ISSUE;
+  KNOWN DEFECT (provisional)) stays A03's, unchanged"); rows are not counted.
+- Why 212 and 208 differ: they are not the same denominator. 14.2 counts blocks by its own rule, four of them MATCH;
+  208 counts the ISSUE and UNKNOWN records (14.1). D-56 (line 786) calls the 212 "KNOWN DEFECT category occurrences":
+  they are 212 blocks with one class each.
+- The parts' own lists (F) use another unit: they name 119 entries as considered and not given and 84 as not
+  considered; 8 IDs differ from 14.2's rule: FP-17 and SB-04 stand in both lists by part (5.6, line 2471: "13 with
+  FP-17 counted in both lists, 12 records by tools/counts.py"; 7.6.2: "SB-04 (token-map part)", line 5866, and "SB-04
+  (docstring part)", line 5868), the rule puts each in "not considered"; SB-02 and SB-46 leave the AU3 list by their
+  own words (line 5866) and XF-20 the AU4 list (line 7694); 10.6 names neither SH-28 nor SH-29 (line 10369: "The
+  other 19 ISSUE records"); 5.6 files FP-16 as "Not applicable" (line 2475), 14.2 as not stated. Stated counts: AU3
+  "Considered and not given (26 records)" against 14.2's 27; AU4 22 ISSUE records and XF-37, XF-38 against 25; AU6
+  19 against 21.
+- Other places (G): TCR line 208 "considered and not given 119", the 14.2 total, its unit not named; AFR 1905 and 2351
+  give given and contested only; OIR line 7737 (A11-72's Evidence) records the AU4 case ("Related (FACT, not a
+  difference for the ISSUE records): 14.2 counts AU4 "not considered" as 25 against 8.6's 22 for the ISSUE records;
+  14.2 counts every block's result field"); I found no register text on the AU1, AU3 or AU6 cases; AUDIT 14.7 (lines
+  12832, 12833) and 15.4 row 16 (line 13366) compare given 0 and contested 5 only.
+Against the drafting helper (results C15, lines 911 to 978; raw/C15_denominator.txt): AGREE: PASS on the
+reconciliation, the same per-part table, the same four MATCH blocks and classes, the same 117 and 85 over the 208,
+the same SH-34 row and M-03 line; its POINT S9-P04 (two counting units, the TCR's 119 naming neither) stands on
+counts equal to mine (119 and 84 in the n.6 lists; its "seven ID differences" are my eight less FP-16, which it gives
+apart as "Not applicable" against "not stated"). One count differs by definition only: its 27 blocks "with more than
+one class phrase, or naming KNOWN DEFECT more than once" against my 28; my looser test also takes FP-19, whose
+"contested" concerns intent (5.6: "a contest about intent, not about the KNOWN DEFECT conditions"); FP-19 is in one
+class either way.
 
 3. PART B — REPRODUCTION OF THE DRAFTING HELPER'S SCRIPTS
 ---------------------------------------------------------

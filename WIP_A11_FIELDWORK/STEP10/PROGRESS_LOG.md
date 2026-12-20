@@ -34,3 +34,5 @@
 21-Dec-2026 00:00 IST step10-drafter section 16 written (tables L13_BATCHES, 26 rows, and L13_COMMITS, 9 rows; work/l13_decisions.py with raw/L13_decisions.txt; cross-checks against the AFR findings table all equal); backup next
 21-Dec-2026 00:00 IST step10-drafter backup "step10-drafter section 16": SAVED AND VERIFIED: wip/a11-fieldwork @ bc86febcf20cb6cf7b7e118daad053f980d1b349
 21-Dec-2026 00:01 IST step10-drafter section 17 written (table L10_RS, 15 rows, from raw/L10_ic_rs.txt); backup next
+21-Dec-2026 00:01 IST step10-drafter backup "step10-drafter section 17": SAVED AND VERIFIED: wip/a11-fieldwork @ 934e3393e3555b97c066ff6b67e7dcc4a0c219a5
+21-Dec-2026 00:04 IST step10-drafter section 18 written (tables L14_GROUPS, 80 rows, L14_UNKNOWN, 14, L14_RECOMMENDATIONS, 80, L14_BATCH_NOTES, 8, L14_B22, 3; work/l14_treatments.py with raw/L14_treatments.txt); Part C done; backup next

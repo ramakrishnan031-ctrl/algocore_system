@@ -30,5 +30,10 @@ L12_INHERITED | L12_handoffs.txt | data rows 169 | SHA-256 e805ac55a38e5ef4e8999
 L12_OIR_ENTRIES | L12_handoffs.txt | data rows 29 | SHA-256 884318caf33ceb18f09ef8ea42cebc45f9ad78839bcbe1e59c7b970733b9a377 | in record: YES
 L13_BATCHES | L13_decisions.txt | data rows 26 | SHA-256 12af36198eaddc6f071d41adaab965a5555f614ae575965c116940b70b8eaec9 | in record: YES
 L13_COMMITS | L13_decisions.txt | data rows 9 | SHA-256 b710feff4c86f499cac3dfb1b83edd66ca7bca22f59bffb8324e9a1408026546 | in record: YES
+L14_B22 | L14_treatments.txt | data rows 3 | SHA-256 be15aa9948b52b2c568bcbfdc8cdfc531c3cfaf4410a8e6298be8816e8b43277 | in record: YES
+L14_BATCH_NOTES | L14_treatments.txt | data rows 8 | SHA-256 791d839b06672172ce9f24212a0e47a6f64ac38f8cde1c6056a0682c8b6e10b3 | in record: YES
+L14_GROUPS | L14_treatments.txt | data rows 80 | SHA-256 d09ef6fd94213b574b7fe9df0eb827500977ee42c41cc8e46822ebe6e4a8da20 | in record: YES
+L14_RECOMMENDATIONS | L14_treatments.txt | data rows 80 | SHA-256 fc8b5e6509cff37748e30418b5e109c260c3a34bb91576151d3dfd10ec2ff200 | in record: YES
+L14_UNKNOWN | L14_treatments.txt | data rows 14 | SHA-256 ae77e6390ed389dbe608aaecfb7f4f58ab85461aab103c2eae0647e4931c8c6e | in record: YES
 
-blocks in raw files: 29; in the record verbatim: 26; placeholders left: 0
+blocks in raw files: 34; in the record verbatim: 31; placeholders left: 0

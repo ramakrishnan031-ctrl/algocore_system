@@ -1,0 +1,55 @@
+L15 open: AUDIT (SHA-256 f04343e8d2f6e784739f89b0117582256dba47aada87bfa76ff43580ef6aea29) and OIR (SHA-256 77eaca0f39c7d3eaed13dd80ff9adfd9a307c0714bf0982d1338860d7e2a74a0) at 10a51ac
+
+AUDIT 13.2: lines 12246 to 12732; headings 8
+BEGIN TABLE L15_13_2_PARTS
+| 13.2 heading, as written | AUDIT lines |
+|---|---|
+| Part AU1 | 12250 to 12301 |
+| Part AU2 | 12302 to 12343 |
+| Part AU3 | 12344 to 12435 |
+| Part AU4 | 12436 to 12516 |
+| Part AU5 | 12517 to 12603 |
+| Part AU6 | 12604 to 12671 |
+| Part AU7 | 12672 to 12715 |
+| RESOLUTION section 10 (records observations for the AUDIT commit), quoted unchanged | 12716 to 12732 |
+END TABLE L15_13_2_PARTS
+RESOLUTION section 10 items quoted in 13.2: 8
+BEGIN TABLE L15_13_2_RES10
+| Item | As 13.2 quotes it | AUDIT line | Open Issues Register entry |
+|---|---|---|---|
+| 1 | STUDY L448 names `orders/cnc_gtt_placer.py`; the file is orders/cnc_gtt.py (STUDY L12, L18 right). (Round 5 report 1.7.) | 12720 | A11-62 |
+| 2 | P4-S077's last clause and STUDY P4 AP-44 misread OP L491-492 (AU4 check section I; AU4 note 10). | 12721 | A11-63 |
+| 3 | STUDY 19.1 P7-S132 SQ1's "only through CHECK1" holds before a restart only (AU7 I-05; 5.7). SQ1 itself is not reworded. | 12722 | A11-64 |
+| 4 | EV-P7 P7-S117 omits P3-S112 and P4-S135 from its H34 list, which STUDY L130 and manifest L436 name (AU7 I-04). | 12723 | A11-65 |
+| 5 | A02 AUDIT L2309 cell "NO MATCH PART: K-05" against the ledger and manifest wording "MATCH" for R-19 (AU5 H-4); the AU5 quotation of the ledger stays exact. | 12724 | A11-66 |
+| 6 | OIR A03-37's Evidence sentence is incomplete for one method (AU6 I-4); A03's record unchanged. | 12725 | A11-67 |
+| 7 | Legacy texts with stale or wrong cross-references, as the checks' section I list them (AU1 to AU7), carried as observations only (for example SEM L350's "kill_switch.py:956-963", AU7 I-01; ORC L4088-4089's Telegram wording, AU7 I-02; OP L432-437's "Mirrors" comment, AU7 I-03; docs/closure_source_contract.md naming writers that do not write OWN_KILL or OWN_EOD, AU4 note 9, pointer A12 and A13). | 12726 | A11-68 |
+| 8 | The AUDIT commit's register entry records the manifest provenance (REV1 adopted by D-54; REV2 operative by Rama's decision of 13-Dec-2026 20:53 IST). | 12727 | no entry |
+END TABLE L15_13_2_RES10
+AUDIT 15.4: lines 13345 to 13369; rows 18; numbered 1 to 18 in order: yes
+BEGIN TABLE L15_15_4
+| # | Kind | Subject | Status, as written | AUDIT line | Open Issues Register entry |
+|---|---|---|---|---|---|
+| 1 | POINT FOR CLAUDE | XF-60's "latent" basis under RESOLUTION 7.2 | resolution proposed at Revision 1 (M-04; 15.5): the latent basis is the switch alone (RESOLUTION 7.2); the infinite-quote condition stays a separate, unestablished trigger condition; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13351 | A11-77 |
+| 2 | POINT FOR CLAUDE | GT-03's "Depends on" kind (rule 8.1) | resolution proposed at Revision 1 (M-04; 15.5): GT-03's field is an audit-of-facts mark (the result does not turn on P7-S129); P7-S129 stays OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13352 | A11-78 |
+| 3 | POINT FOR CLAUDE | Nine further "Depends on" fields not in rule 8.1's words | resolution proposed at Revision 1 (M-04; 15.5): the nine fields are audit-of-facts marks, each keeping its limited clause; the items stay OPEN FOR RAMA, unanswered; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13353 | A11-79 |
+| 4 | POINT FOR CLAUDE (method) | AU7's draft headings 2.6.1 to 2.6.5 written "2.6 (1)" to "2.6 (5)" | resolution proposed at Revision 1 (M-04; 15.5): the five tables are labelled "11.2.6 — Table 1" to "11.2.6 — Table 5" and every text reference uses those labels except in the records observations of 13.2 and in draft-wording quotes, which keep the draft's numbers; accepted by ChatGPT's step-7 follow-up review of 17-Dec-2026 (M-06), not approved by Rama; row kept visible | 13354 | A11-80 |
+| 5 | Open point (method) | MOVE operations whose "new" is empty | open | 13355 | A11-81 |
+| 6 | Open point (coverage) | G-98 has no part | open | 13356 | A11-81 |
+| 7 | Open point (method) | Section 2's disposition cells are shortened quotes | open | 13357 | A11-81 |
+| 8 | Open point (method) | Quoted material outside the part sections | open | 13358 | A11-81 |
+| 9 | Open point | The drafts' scope notes are not each matched to a RESOLUTION item | open | 13359 | A11-81 |
+| 10 | Deviation (process) | A-1: one shell command began with an empty `python3 -` (python from standard input), about 10:38 IST | open | 13360 | no entry |
+| 11 | Deviation (process) | A-2 and A-3: a read-only inspection command piped through rev hung and was stopped by its task id (10:42 and 11:21 IST) | open | 13361 | no entry |
+| 12 | Deviation (process) | A-4: a shell command carrying an empty `python3 -` placeholder was refused, about 12:12 IST | open | 13362 | no entry |
+| 13 | Deviation (process) | Six context compactions, each followed by a stop and a controlled resume with every pin and check (i) to (v) repeated; the log records a stop backup for the last three (11:52, 12:14, 12:42 IST) and none for the first three (10:45, 11:08, 11:29 IST), whose stop-backup commits are on the backup branch (row 18; Claude's independent check, CC-018) | open | 13363 | no entry |
+| 14 | Deviation (process) | Two backups failed on the identifier scan, both in the assembler's own files, and were rerun after the fix | open | 13364 | no entry |
+| 15 | Deviation (process) | A-5: a shell command began with a stray `python3 -I -B -c` (no code given), about 12:35 IST | open | 13365 | no entry |
+| 16 | Open point (counts) | Section 14 against the RESOLUTION's expected counts | open | 13366 | A11-81 |
+| 17 | Open point (method) | Two local intent-source IDs that no source carries, mapped "retired" | open | 13367 | A11-81 |
+| 18 | Deviation (process) | Backups run but not logged, Round 9 (AC-032; CF-1) | open | 13368 | no entry |
+END TABLE L15_15_4
+15.4 rows with other than 6 cells (status taken as the last cell): ['row 7 (AUDIT line 13357): 7 cells']
+15.4 rows by kind (unit: rows): Deviation (process) 7; Open point 1; Open point (counts) 1; Open point (coverage) 1; Open point (method) 4; POINT FOR CLAUDE 3; POINT FOR CLAUDE (method) 1
+15.4 rows by status (unit: rows; a status over 40 characters counted as other): open 14; other (longer status text) 4
+15.4 rows with an Open Issues Register entry: [1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17]; without: [10, 11, 12, 13, 14, 15, 18]

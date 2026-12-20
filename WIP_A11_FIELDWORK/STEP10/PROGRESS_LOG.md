@@ -36,3 +36,5 @@
 21-Dec-2026 00:01 IST step10-drafter section 17 written (table L10_RS, 15 rows, from raw/L10_ic_rs.txt); backup next
 21-Dec-2026 00:01 IST step10-drafter backup "step10-drafter section 17": SAVED AND VERIFIED: wip/a11-fieldwork @ 934e3393e3555b97c066ff6b67e7dcc4a0c219a5
 21-Dec-2026 00:04 IST step10-drafter section 18 written (tables L14_GROUPS, 80 rows, L14_UNKNOWN, 14, L14_RECOMMENDATIONS, 80, L14_BATCH_NOTES, 8, L14_B22, 3; work/l14_treatments.py with raw/L14_treatments.txt); Part C done; backup next
+21-Dec-2026 00:04 IST step10-drafter backup "step10-drafter section 18": SAVED AND VERIFIED: wip/a11-fieldwork @ 4ab6b2932abde51598d856f7457ba2e44adc6f1d
+21-Dec-2026 00:05 IST step10-drafter section 19 written (table L07_OIR_Q, 61 rows, from raw/L07_oir.txt; work/l15_open.py with raw/L15_open.txt written for section 20); backup next

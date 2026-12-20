@@ -1518,7 +1518,96 @@ Source: raw/L14_treatments.txt, table L14_B22; section 25, row l14_treatments.py
 
 ## 19. Questions and readings OPEN
 
-STATUS: IN PROGRESS
+Open Issues Register entries A11-01 to A11-61 hold every question and reading that Rama answered OPEN in batches B00 to B21. Counted by l07_oir.py from the register's A11 section (OIR lines 6572 to 7940): 61 entries (unit: entries), each once, in order.
+
+By kind, as the summary row's "AUDIT IDs" cell opens (unit: entries):
+
+| Kind | Entries |
+|---|---|
+| STUDY item | 5: A11-01 to A11-05 |
+| AUDIT intent question | 42 |
+| AUDIT confirmation question | 5: A11-23, A11-24, A11-27, A11-28, A11-29 |
+| AUDIT contested KNOWN DEFECT reading | 5: A11-16, A11-17, A11-36, A11-44, A11-45 |
+| AUDIT recall question | 4: A11-50, A11-51, A11-52, A11-57 |
+
+The entries' heading labels give the same groups when the intent and confirmation questions are taken together (47).
+
+The status as recorded:
+
+- The summary Status cell of all 61 entries (61 of 61) says "Rama answered OPEN".
+- The opening of each entry's own Status row (to the first ";" or ":") reads:
+  - "OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026)": 5 (A11-01 to A11-05);
+  - "History": 47;
+  - "Reading": 5;
+  - "Recollection": 4.
+
+The three STUDY items behind A11-01 to A11-05 (P7-S129, P7-S130 and P7-S132 with SQ1 to SQ3) stay OPEN FOR RAMA. No topic is assigned and no Decision Register entry is made (OIR line 6576). Each contested reading answered OPEN "leaves the AUDIT's KNOWN DEFECT position as it is (contested, none given)" (OIR line 6576).
+
+| Entry | Kind (as the summary row names it) | Batch, label (heading) | Subject (heading) | Records named in the summary row | Status (summary table) | OIR line of the entry |
+|---|---|---|---|---|---|---|
+| A11-01 | STUDY item | B00, item 1 | whether any documented option can make a delivery trade use the cover-order route (P7-S129) | GT-03 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6666 |
+| A11-02 | STUDY item | B00, item 2 | a delivery trade lost from the memory-only exit-retry queue at a stop (P7-S130) | GT-02, GT-04, GT-06, GT-08, GT-23, GT-32, GT-43, GT-47, GT-51, LC-03, LC-06, RQ-27 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6681 |
+| A11-03 | STUDY item | B00, item 3 | exits that A12 places, and who follows how such trades are closed (P7-S132 SQ1) | LC-11, XF-48 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6696 |
+| A11-04 | STUDY item | B00, item 4 | the rate-limit route in the shutdown window (P7-S132 SQ2) | FP-02, LC-07, RQ-29 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6711 |
+| A11-05 | STUDY item | B00, item 5 | an exception in the exit-fill handler, and the fill that is not delivered again (P7-S132 SQ3) | XF-18, XF-32 | OPEN FOR RAMA (Rama answered OPEN, 17-Dec-2026); Phase 2 consideration: carried forward, not approved | 6726 |
+| A11-06 | AUDIT intent question | B01, Q-01a | a target that fails with an unexpected error after the stop-loss was accepted | FP-01, FP-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-01 and FP-02: T1, agreed (Audit Findings Register) | 6741 |
+| A11-07 | AUDIT intent question | B01, Q-01b | whether the accepted stop-loss was meant to be cancelled before a flatten | FP-01, FP-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-01 and FP-02: T1, agreed (Audit Findings Register) | 6756 |
+| A11-08 | AUDIT intent question | B01, Q-03a | protective orders placed but not watched (tracking fails) | FP-06 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-06: T1, agreed (Audit Findings Register) | 6771 |
+| A11-09 | AUDIT intent question | B01, Q-03b | whether a stop for unrecorded or unwatched protective orders was meant to flatten first | FP-06, FP-07 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-06 and FP-07: T1, agreed (Audit Findings Register) | 6786 |
+| A11-10 | AUDIT intent question | B01, Q-05 | a failed target on the cover-order route: a breach, or a missed target | FP-19 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-19: T1, agreed (Audit Findings Register) | 6801 |
+| A11-11 | AUDIT intent question | B01, Q-07 | a timed-out protective order: a rejection, or an unknown outcome to check with the broker | FP-40 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-40: T1, agreed (Audit Findings Register) | 6816 |
+| A11-12 | AUDIT intent question | B02, Q-02 | what the "exits verified" mark was meant to prove | FP-03, FP-04, FP-15 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-04, FP-15 and FP-03: T1, agreed (Audit Findings Register) | 6831 |
+| A11-13 | AUDIT intent question | B02, Q-06 | whether a hard kill was meant to block the stop-loss and target of a fill | FP-36 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of FP-36: T1, agreed (Audit Findings Register) | 6846 |
+| A11-14 | AUDIT intent question | B03, D-01 | whether the target retry was meant to place targets during a soft kill | RQ-01 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-01: T1, agreed (Audit Findings Register) | 6861 |
+| A11-15 | AUDIT intent question | B03, D-02 | which market calendar the target retry was meant to follow | RQ-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-02: T1, agreed (Audit Findings Register) | 6876 |
+| A11-16 | AUDIT contested KNOWN DEFECT reading | B03, R-1 | the contested reading of "NEVER raises" (record RQ-06) | RQ-06 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-06: T1, agreed (Audit Findings Register) | 6891 |
+| A11-17 | AUDIT contested KNOWN DEFECT reading | B03, R-2 | the contested reading of the stored-price comment (record RQ-26) | RQ-26 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-26: T1, agreed (Audit Findings Register) | 6906 |
+| A11-18 | AUDIT intent question | B04, D-03 | whether protective exit orders were meant to be placed during a hard kill | RQ-13 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-13: T1, agreed (Audit Findings Register) | 6921 |
+| A11-19 | AUDIT intent question | B04, D-05 | whether the exit retry queue was meant to survive a restart | RQ-27 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-27: T1, agreed (Audit Findings Register) | 6936 |
+| A11-20 | AUDIT intent question | B05, D-04 | what quantity an emergency exit was meant to close | RQ-16 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-16: T1, agreed (Audit Findings Register) | 6951 |
+| A11-21 | AUDIT intent question | B05, D-06 | which exit reason an emergency exit's fill was meant to be stored with | RQ-21 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of RQ-21: T1, agreed (Audit Findings Register) | 6966 |
+| A11-22 | AUDIT intent question | B06, Q1 | whether the system switch smart_tgt.enabled was meant to turn the trail off | SB-01 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-01: T1, agreed (Audit Findings Register) | 6981 |
+| A11-23 | AUDIT confirmation question | B06, Q2a | whether the 24-Jul-2026 closure of the exits work is still the intended state | SB-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-02: MATCH, not an issue) | 6996 |
+| A11-24 | AUDIT confirmation question | B06, Q2b | whether the live price feed left off on purpose is still the intended state | SB-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-02: MATCH, not an issue) | 7011 |
+| A11-25 | AUDIT intent question | B06, Q4 | whether a trailed stop was meant ever to be placed beyond the current price | SB-05, SB-06 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-06 and SB-05: T1, agreed (Audit Findings Register) | 7026 |
+| A11-26 | AUDIT intent question | B06, Q5 | whether the per-strategy smart-target switch was meant to apply | SB-19 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-19: T1, agreed (Audit Findings Register) | 7041 |
+| A11-27 | AUDIT confirmation question | B06, Q6a | whether the decision to leave the live feed dormant was Rama's | SB-46 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-46: MATCH, not an issue) | 7056 |
+| A11-28 | AUDIT confirmation question | B06, Q6b | whether the dormant feed is still the intended state | SB-46 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); no treatment (SB-46: MATCH, not an issue) | 7071 |
+| A11-29 | AUDIT confirmation question | B08, Q3a | whether the breakeven manager's absence is still the intended state | SB-03 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-03's ISSUE part: T1, agreed (Audit Findings Register); its MATCH part unchanged, no treatment | 7086 |
+| A11-30 | AUDIT intent question | B08, Q3b | whether the stop-loss breach monitor was meant to run, now or later | SB-04, SB-32 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of SB-04: T1, agreed (Audit Findings Register) | 7101 |
+| A11-31 | AUDIT intent question | B09, AU4-Q1 | whether the structure exit's flatten was meant to close the trade when it fills | XF-09 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-09: T1, agreed (Audit Findings Register) | 7116 |
+| A11-32 | AUDIT intent question | B10, AU4-Q2 | whether synthetic 1-minute candles may move the stop or count as a break | XF-16 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-16: T1, agreed (Audit Findings Register) | 7131 |
+| A11-33 | AUDIT intent question | B09, AU4-Q3a | whether the structure exit should stand aside when the kill switch is on | XF-03 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register) | 7146 |
+| A11-34 | AUDIT intent question | B09, AU4-Q3b | whether the structure exit should stand aside after the square-off time | XF-03 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register) | 7161 |
+| A11-35 | AUDIT intent question | B09, AU4-Q3c | whether the structure exit should stand aside when another exit has already marked the trade exiting | XF-03 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-03: T1, agreed (Audit Findings Register) | 7176 |
+| A11-36 | AUDIT contested KNOWN DEFECT reading | B11, R-3 | the contested reading of whose step produces the 0 and NULL fill figures (record XF-22) | XF-22 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of XF-22: T1, agreed (Audit Findings Register) | 7191 |
+| A11-37 | AUDIT intent question | B13, AU5-Q1 | whether the GTT placer was meant to check the two exit prices it computed before sending them | GT-01 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-01: T1, agreed (Audit Findings Register) | 7206 |
+| A11-38 | AUDIT intent question | B13, AU5-Q2 | whether a refused GTT placement was meant to be retried, or the position exited at once and all trading stopped | GT-02 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-02: T1, agreed (Audit Findings Register) | 7221 |
+| A11-39 | AUDIT intent question | B13, AU5-Q3 | whether a trade was still meant to be marked exits verified when its own GTT record failed to save | GT-04 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-04: T1, agreed (Audit Findings Register) | 7236 |
+| A11-40 | AUDIT intent question | B14, AU5-Q4 | whether the account could hold shares outside the system's delivery trade, and how the overnight check was meant to count them | GT-10 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-10: T1, agreed (Audit Findings Register) | 7251 |
+| A11-41 | AUDIT intent question | B15, AU5-Q5 | how an outside close with the GTT still resting was meant to be labelled and alerted | GT-13 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-13: T1, agreed (Audit Findings Register) | 7266 |
+| A11-42 | AUDIT intent question | B15, AU5-Q6 | whether a trade whose protection could not be put back was meant to stay under the overnight check | GT-18 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-18: T1, agreed (Audit Findings Register) | 7281 |
+| A11-43 | AUDIT intent question | B15, AU5-Q7 | how a review flag was meant to be cleared | GT-20 | History: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-20: T1, agreed (Audit Findings Register) | 7296 |
+| A11-44 | AUDIT contested KNOWN DEFECT reading | B15, R-4 | the contested reading of whether an outside close with the GTT still resting is meant to be a GTT exit (record GT-13) | GT-13 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-13: T1, agreed (Audit Findings Register) | 7311 |
+| A11-45 | AUDIT contested KNOWN DEFECT reading | B15, R-5 | the contested reading of whether a failed re-protection is handled as intended (record GT-18) | GT-18 | Reading: OPEN QUESTION (Rama answered OPEN, 18-Dec-2026); treatment of GT-18: T1, agreed (Audit Findings Register) | 7326 |
+| A11-46 | AUDIT intent question | B16, AU6-Q1 | whether the shadow tracker's innings cap was meant to be at most 3, or anything from 1 to 5 | SH-01 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-01: T1, agreed (Audit Findings Register) | 7341 |
+| A11-47 | AUDIT intent question | B16, AU6-Q2 | whether leaving out the shadow tracker's live-feed subscription step was meant | SH-06 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-06: T1, agreed (Audit Findings Register) | 7356 |
+| A11-48 | AUDIT intent question | B16, AU6-Q3 | what was meant to happen to an inning whose close failed to save | SH-05 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-05: T1, agreed (Audit Findings Register) | 7371 |
+| A11-49 | AUDIT intent question | B19, AU6-Q4 | which target the slippage damage figure was meant to measure the target fill against | SH-22 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of SH-22: T1, agreed (Audit Findings Register) | 7386 |
+| A11-50 | AUDIT recall question | B16, AU6-Q5a | recall: whether the shadow tracker kept running in production after its switch-off | SH-29 | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment | 7401 |
+| A11-51 | AUDIT recall question | B16, AU6-Q5b | recall: whether the shadow tracker ever received live prices | SH-29 | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment | 7416 |
+| A11-52 | AUDIT recall question | B16, AU6-Q5c | recall: whether a trading process ever ran across two days | SH-29 | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); SH-29: UNKNOWN / NOT ESTABLISHED, no treatment | 7431 |
+| A11-53 | AUDIT intent question | B20, AU7-Q1 | whether the "exiting" mark was meant to apply only while the trade is still open | LC-01 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-01: T1, agreed (Audit Findings Register) | 7446 |
+| A11-54 | AUDIT intent question | B20, AU7-Q2 | whether the exit paths were meant to coordinate so that only one acts on a trade at a time | LC-02 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-02: T1, agreed (Audit Findings Register) | 7461 |
+| A11-55 | AUDIT intent question | B20, AU7-Q3 | how a broker order accepted but not yet recorded was meant to be found after a restart | LC-03 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-03: T1, agreed (Audit Findings Register) | 7476 |
+| A11-56 | AUDIT intent question | B20, AU7-Q4 | whether an entry that fills after a restart was meant to get its stop and target then | LC-05 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-05: T1, agreed (Audit Findings Register) | 7491 |
+| A11-57 | AUDIT recall question | B20, AU1-Q4 | recall: what was meant to place the stop-loss and target of an entry that fills after a restart | FP-16 | Recollection: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); FP-16: UNKNOWN / NOT ESTABLISHED, no treatment | 7506 |
+| A11-58 | AUDIT intent question | B20, AU7-Q5 | whether failures written only to the log files were meant to reach the operator | LC-08 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-08: T1, agreed (Audit Findings Register) | 7521 |
+| A11-59 | AUDIT intent question | B21, AU7-Q6 | whether a target retry that finds no stop yet was meant to keep its flag and try again | LC-10 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-10: T1, agreed (Audit Findings Register) | 7536 |
+| A11-60 | AUDIT intent question | B21, AU7-Q7 | which quantity an exit or a new stop was meant to follow when the broker and the trade record differ | LC-15 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-15: T1, agreed (Audit Findings Register) | 7551 |
+| A11-61 | AUDIT intent question | B21, AU7-Q8 | whether a delivery trade closed by a same-day order was meant to be costed and released as delivery or intraday | LC-16 | History: OPEN QUESTION (Rama answered OPEN, 19-Dec-2026); treatment of LC-16: T1, agreed (Audit Findings Register) | 7566 |
+
+Source: raw/L07_oir.txt, table L07_OIR_Q; section 25, row l07_oir.py.
 
 ## 20. The B22 entries and the records observations
 

@@ -1,0 +1,307 @@
+V15 — C15 the KNOWN DEFECT denominator (step9-checker, own script, 35a0516)
+
+A. AUDIT 14.1 AND 14.2 AS STATED
+  14.2 rule (line 12764): KNOWN DEFECT class of each block's result field, by script (rule: "given" only where the field gives "KNOWN DEFECT (provisional)" for the record itself; "contested" where the KNOWN DEFECT itself is called contested, or condition (d) is contested while no other condition fails or is not established; "not considered" where the field says so, (a) failing for want of a mechanism; "considered, not given" otherwise where the field considers the conditions). MATCH rows carry no KNOWN DEFECT field. Severity words: the records whose "Severity or impact" field uses "latent" or "minor" for the record or one of its parts, negated uses ("not minor", "\"minor\" not used", "not latent", "no severity word") not counted.
+  14 opening (counting of records; line 12735): Made by script (ASSEMBLY/tools/sec14.py, with counts.py, over the assembled AUDIT, the operations file, the ledger, the intent-sources file and the coverage keys). Records are counted from the part sections: each "##### <ID> — " block in n.3 and n.4 by the first word of its "Result and classification" field, and each row of an n.4 table whose first cell is a record ID of the part (MATCH). Superseded draft wording kept after a correction marker ("Draft wording: «...»") and the markers themselves are not read by the tests. Expected totals are not proof; the comparison with the RESOLUTION's expected counts is at the
+  AU1: 14.1 (line 12741) ISSUE 20, UNKNOWN 1, MATCH 19, records 40 | 14.2 (line 12768) given 0, contested 0, considered not given 12, not considered 8, not stated 1: sum 21 against ISSUE + UNKNOWN 21 (+0)
+  AU2: 14.1 (line 12742) ISSUE 32, UNKNOWN 1, MATCH 18, records 51 | 14.2 (line 12769) given 0, contested 2, considered not given 20, not considered 11, not stated 0: sum 33 against ISSUE + UNKNOWN 33 (+0)
+  AU3: 14.1 (line 12743) ISSUE 31, UNKNOWN 3, MATCH 12, records 46 | 14.2 (line 12770) given 0, contested 0, considered not given 27, not considered 9, not stated 0: sum 36 against ISSUE + UNKNOWN 34 (+2)
+  AU4: 14.1 (line 12744) ISSUE 37, UNKNOWN 2, MATCH 22, records 61 | 14.2 (line 12771) given 0, contested 1, considered not given 14, not considered 25, not stated 0: sum 40 against ISSUE + UNKNOWN 39 (+1)
+  AU5: 14.1 (line 12745) ISSUE 27, UNKNOWN 6, MATCH 18, records 51 | 14.2 (line 12772) given 0, contested 2, considered not given 19, not considered 12, not stated 0: sum 33 against ISSUE + UNKNOWN 33 (+0)
+  AU6: 14.1 (line 12746) ISSUE 30, UNKNOWN 1, MATCH 28, records 59 | 14.2 (line 12773) given 0, contested 0, considered not given 11, not considered 21, not stated 0: sum 32 against ISSUE + UNKNOWN 31 (+1)
+  AU7: 14.1 (line 12747) ISSUE 17, UNKNOWN 0, MATCH 8, records 25 | 14.2 (line 12774) given 0, contested 0, considered not given 16, not considered 1, not stated 0: sum 17 against ISSUE + UNKNOWN 17 (+0)
+  Total: 14.1 (line 12748) ISSUE 194, UNKNOWN 14, MATCH 125, records 333 | 14.2 (line 12775) given 0, contested 5, considered not given 119, not considered 87, not stated 1: sum 212 against ISSUE + UNKNOWN 208 (+4)
+
+B. EVERY '##### <ID> — ' BLOCK OF THE PART SECTIONS (n.3 and n.4): ID | part | place | result | class (my reading)
+  FP-01 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1600, result field line 1638
+  FP-02 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1659, result field line 1682
+  FP-03 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1694, result field line 1722
+  FP-04 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1737, result field line 1776
+  FP-05 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1789, result field line 1810
+  FP-06 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1823, result field line 1848
+  FP-07 | AU1 | 5.3 | ISSUE | not considered | heading line 1859, result field line 1882
+  FP-08 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1894, result field line 1915
+  FP-09 | AU1 | 5.3 | ISSUE | considered, not given | heading line 1927, result field line 1946
+  FP-10 | AU1 | 5.3 | ISSUE | not considered | heading line 1957, result field line 1984
+  FP-11 | AU1 | 5.3 | ISSUE | not considered | heading line 1998, result field line 2015
+  FP-12 | AU1 | 5.3 | ISSUE | considered, not given | heading line 2024, result field line 2047
+  FP-13 | AU1 | 5.3 | ISSUE | not considered | heading line 2060, result field line 2085
+  FP-14 | AU1 | 5.3 | ISSUE | not considered | heading line 2096, result field line 2124
+  FP-15 | AU1 | 5.3 | ISSUE | considered, not given | heading line 2137, result field line 2159
+  FP-16 | AU1 | 5.3 | UNKNOWN | not stated | heading line 2172, result field line 2193
+  FP-17 | AU1 | 5.3 | ISSUE | not considered | heading line 2203, result field line 2222
+  FP-18 | AU1 | 5.3 | ISSUE | not considered | heading line 2235, result field line 2255
+  FP-19 | AU1 | 5.3 | ISSUE | considered, not given | heading line 2267, result field line 2289
+  FP-36 | AU1 | 5.3 | ISSUE | not considered | heading line 2300, result field line 2308
+  FP-40 | AU1 | 5.3 | ISSUE | considered, not given | heading line 2316, result field line 2364
+  RQ-01 | AU2 | 6.3 | ISSUE | considered, not given | heading line 2925, result field line 2946
+  RQ-02 | AU2 | 6.3 | ISSUE | considered, not given | heading line 2957, result field line 2980
+  RQ-03 | AU2 | 6.3 | ISSUE | considered, not given | heading line 2992, result field line 3013
+  RQ-04 | AU2 | 6.3 | ISSUE | not considered | heading line 3024, result field line 3047
+  RQ-05 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3058, result field line 3077
+  RQ-06 | AU2 | 6.3 | ISSUE | contested | heading line 3086, result field line 3108
+  RQ-07 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3121, result field line 3144
+  RQ-08 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3153, result field line 3172
+  RQ-09 | AU2 | 6.3 | ISSUE | not considered | heading line 3182, result field line 3200
+  RQ-10 | AU2 | 6.3 | ISSUE | not considered | heading line 3209, result field line 3229
+  RQ-11 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3238, result field line 3261
+  RQ-12 | AU2 | 6.3 | ISSUE | not considered | heading line 3271, result field line 3291
+  RQ-13 | AU2 | 6.3 | ISSUE | not considered | heading line 3300, result field line 3320
+  RQ-14 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3332, result field line 3358
+  RQ-15 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3369, result field line 3391
+  RQ-16 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3403, result field line 3423
+  RQ-17 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3436, result field line 3459
+  RQ-18 | AU2 | 6.3 | ISSUE | not considered | heading line 3472, result field line 3492
+  RQ-19 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3501, result field line 3520
+  RQ-20 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3530, result field line 3549
+  RQ-21 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3561, result field line 3579
+  RQ-22 | AU2 | 6.3 | ISSUE | not considered | heading line 3590, result field line 3607
+  RQ-23 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3617, result field line 3639
+  RQ-24 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3650, result field line 3667
+  RQ-25 | AU2 | 6.3 | ISSUE | not considered | heading line 3677, result field line 3711
+  RQ-26 | AU2 | 6.3 | ISSUE | contested | heading line 3725, result field line 3753
+  RQ-27 | AU2 | 6.3 | ISSUE | not considered | heading line 3767, result field line 3789
+  RQ-28 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3800, result field line 3830
+  RQ-29 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3842, result field line 3875
+  RQ-30 | AU2 | 6.3 | ISSUE | not considered | heading line 3890, result field line 3902
+  RQ-31 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3911, result field line 3931
+  RQ-50 | AU2 | 6.3 | ISSUE | considered, not given | heading line 3942, result field line 3975
+  RQ-51 | AU2 | 6.3 | UNKNOWN | not considered | heading line 3992, result field line 4015
+  SB-01 | AU3 | 7.3 | ISSUE | not considered | heading line 4503, result field line 4527
+  SB-02 | AU3 | 7.4 | MATCH | considered, not given | heading line 5718, result field line 5754
+  SB-03 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4539, result field line 4569
+  SB-04 | AU3 | 7.3 | ISSUE | not considered | heading line 4583, result field line 4604
+  SB-05 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4616, result field line 4643
+  SB-06 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4655, result field line 4673
+  SB-07 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4682, result field line 4715
+  SB-08 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4726, result field line 4761
+  SB-09 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4772, result field line 4794
+  SB-10 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4804, result field line 4825
+  SB-11 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4835, result field line 4855
+  SB-12 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4864, result field line 4884
+  SB-13 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4894, result field line 4919
+  SB-14 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4929, result field line 4950
+  SB-15 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4959, result field line 4978
+  SB-16 | AU3 | 7.3 | ISSUE | considered, not given | heading line 4987, result field line 5007
+  SB-17 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5018, result field line 5035
+  SB-18 | AU3 | 7.3 | ISSUE | not considered | heading line 5043, result field line 5073
+  SB-19 | AU3 | 7.3 | ISSUE | not considered | heading line 5083, result field line 5104
+  SB-20 | AU3 | 7.3 | ISSUE | not considered | heading line 5113, result field line 5130
+  SB-21 | AU3 | 7.3 | ISSUE | not considered | heading line 5138, result field line 5152
+  SB-22 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5159, result field line 5177
+  SB-23 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5189, result field line 5211
+  SB-24 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5220, result field line 5246
+  SB-25 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5257, result field line 5287
+  SB-26 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5299, result field line 5327
+  SB-27 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5337, result field line 5361
+  SB-28 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5371, result field line 5405
+  SB-29 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5419, result field line 5442
+  SB-30 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5453, result field line 5491
+  SB-31 | AU3 | 7.3 | UNKNOWN | not considered | heading line 5503, result field line 5525
+  SB-32 | AU3 | 7.3 | UNKNOWN | not considered | heading line 5534, result field line 5551
+  SB-33 | AU3 | 7.3 | UNKNOWN | not considered | heading line 5559, result field line 5582
+  SB-44 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5590, result field line 5631
+  SB-45 | AU3 | 7.3 | ISSUE | considered, not given | heading line 5643, result field line 5683
+  SB-46 | AU3 | 7.4 | MATCH | considered, not given | heading line 5768, result field line 5805
+  XF-01 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6420, result field line 6441
+  XF-02 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6453, result field line 6473
+  XF-03 | AU4 | 8.3 | ISSUE | not considered | heading line 6484, result field line 6507
+  XF-04 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6520, result field line 6543
+  XF-05 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6559, result field line 6579
+  XF-06 | AU4 | 8.3 | ISSUE | not considered | heading line 6591, result field line 6611
+  XF-07 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6619, result field line 6637
+  XF-08 | AU4 | 8.3 | ISSUE | not considered | heading line 6649, result field line 6664
+  XF-09 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6674, result field line 6698
+  XF-10 | AU4 | 8.3 | ISSUE | not considered | heading line 6713, result field line 6726
+  XF-11 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6736, result field line 6759
+  XF-12 | AU4 | 8.3 | ISSUE | considered, not given | heading line 6769, result field line 6789
+  XF-13 | AU4 | 8.3 | ISSUE | not considered | heading line 6800, result field line 6820
+  XF-14 | AU4 | 8.3 | ISSUE | not considered | heading line 6831, result field line 6845
+  XF-15 | AU4 | 8.3 | ISSUE | not considered | heading line 6856, result field line 6875
+  XF-16 | AU4 | 8.3 | ISSUE | not considered | heading line 6884, result field line 6912
+  XF-17 | AU4 | 8.3 | ISSUE | not considered | heading line 6926, result field line 6941
+  XF-18 | AU4 | 8.3 | ISSUE | not considered | heading line 6952, result field line 6976
+  XF-19 | AU4 | 8.3 | ISSUE | not considered | heading line 6987, result field line 7006
+  XF-20 | AU4 | 8.4 | MATCH | not considered | heading line 7628, result field line 7645
+  XF-21 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7016, result field line 7030
+  XF-22 | AU4 | 8.3 | ISSUE | contested | heading line 7041, result field line 7066
+  XF-23 | AU4 | 8.3 | ISSUE | not considered | heading line 7079, result field line 7094
+  XF-24 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7104, result field line 7119
+  XF-25 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7132, result field line 7150
+  XF-26 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7163, result field line 7180
+  XF-27 | AU4 | 8.3 | ISSUE | not considered | heading line 7191, result field line 7205
+  XF-28 | AU4 | 8.3 | ISSUE | not considered | heading line 7216, result field line 7235
+  XF-29 | AU4 | 8.3 | ISSUE | not considered | heading line 7246, result field line 7268
+  XF-30 | AU4 | 8.3 | ISSUE | not considered | heading line 7280, result field line 7296
+  XF-31 | AU4 | 8.3 | ISSUE | not considered | heading line 7306, result field line 7329
+  XF-32 | AU4 | 8.3 | ISSUE | not considered | heading line 7339, result field line 7354
+  XF-33 | AU4 | 8.3 | ISSUE | not considered | heading line 7365, result field line 7384
+  XF-34 | AU4 | 8.3 | ISSUE | not considered | heading line 7393, result field line 7404
+  XF-35 | AU4 | 8.3 | ISSUE | not considered | heading line 7413, result field line 7425
+  XF-36 | AU4 | 8.3 | ISSUE | not considered | heading line 7433, result field line 7444
+  XF-37 | AU4 | 8.3 | UNKNOWN | not considered | heading line 7452, result field line 7471
+  XF-38 | AU4 | 8.3 | UNKNOWN | not considered | heading line 7480, result field line 7501
+  XF-60 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7510, result field line 7546
+  XF-61 | AU4 | 8.3 | ISSUE | considered, not given | heading line 7561, result field line 7586
+  GT-01 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8178, result field line 8206
+  GT-02 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8220, result field line 8253
+  GT-03 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8267, result field line 8288
+  GT-04 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8299, result field line 8335
+  GT-05 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8351, result field line 8370
+  GT-06 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8381, result field line 8407
+  GT-07 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8417, result field line 8440
+  GT-08 | AU5 | 9.3 | ISSUE | not considered | heading line 8453, result field line 8479
+  GT-09 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8487, result field line 8510
+  GT-10 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8521, result field line 8545
+  GT-11 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8559, result field line 8581
+  GT-12 | AU5 | 9.3 | ISSUE | not considered | heading line 8591, result field line 8611
+  GT-13 | AU5 | 9.3 | ISSUE | contested | heading line 8620, result field line 8648
+  GT-14 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8665, result field line 8688
+  GT-15 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8700, result field line 8717
+  GT-16 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8727, result field line 8751
+  GT-17 | AU5 | 9.3 | ISSUE | not considered | heading line 8762, result field line 8780
+  GT-18 | AU5 | 9.3 | ISSUE | contested | heading line 8789, result field line 8821
+  GT-19 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8836, result field line 8856
+  GT-20 | AU5 | 9.3 | ISSUE | not considered | heading line 8866, result field line 8884
+  GT-21 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8893, result field line 8913
+  GT-22 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8923, result field line 8941
+  GT-23 | AU5 | 9.3 | ISSUE | considered, not given | heading line 8950, result field line 8977
+  GT-24 | AU5 | 9.3 | ISSUE | not considered | heading line 8989, result field line 9009
+  GT-25 | AU5 | 9.3 | ISSUE | considered, not given | heading line 9020, result field line 9042
+  GT-26 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9051, result field line 9067
+  GT-27 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9075, result field line 9096
+  GT-28 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9104, result field line 9123
+  GT-29 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9131, result field line 9143
+  GT-30 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9151, result field line 9165
+  GT-31 | AU5 | 9.3 | UNKNOWN | not considered | heading line 9173, result field line 9188
+  GT-32 | AU5 | 9.3 | ISSUE | considered, not given | heading line 9197, result field line 9229
+  GT-51 | AU5 | 9.3 | ISSUE | not considered | heading line 9242, result field line 9273
+  SH-01 | AU6 | 10.3 | ISSUE | not considered | heading line 9758, result field line 9765
+  SH-02 | AU6 | 10.3 | ISSUE | not considered | heading line 9772, result field line 9779
+  SH-03 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9786, result field line 9793
+  SH-04 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9800, result field line 9807
+  SH-05 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9814, result field line 9821
+  SH-06 | AU6 | 10.3 | ISSUE | not considered | heading line 9828, result field line 9835
+  SH-07 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9842, result field line 9849
+  SH-08 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9856, result field line 9863
+  SH-09 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9870, result field line 9877
+  SH-10 | AU6 | 10.3 | ISSUE | not considered | heading line 9884, result field line 9891
+  SH-11 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9898, result field line 9905
+  SH-12 | AU6 | 10.3 | ISSUE | not considered | heading line 9912, result field line 9919
+  SH-13 | AU6 | 10.3 | ISSUE | not considered | heading line 9926, result field line 9933
+  SH-14 | AU6 | 10.3 | ISSUE | not considered | heading line 9940, result field line 9947
+  SH-15 | AU6 | 10.3 | ISSUE | not considered | heading line 9954, result field line 9961
+  SH-16 | AU6 | 10.3 | ISSUE | not considered | heading line 9970, result field line 9977
+  SH-17 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9984, result field line 9991
+  SH-18 | AU6 | 10.3 | ISSUE | considered, not given | heading line 9998, result field line 10005
+  SH-19 | AU6 | 10.3 | ISSUE | not considered | heading line 10012, result field line 10019
+  SH-20 | AU6 | 10.3 | ISSUE | not considered | heading line 10026, result field line 10033
+  SH-21 | AU6 | 10.3 | ISSUE | not considered | heading line 10040, result field line 10047
+  SH-22 | AU6 | 10.3 | ISSUE | not considered | heading line 10054, result field line 10061
+  SH-23 | AU6 | 10.3 | ISSUE | not considered | heading line 10068, result field line 10075
+  SH-24 | AU6 | 10.3 | ISSUE | not considered | heading line 10082, result field line 10089
+  SH-25 | AU6 | 10.3 | ISSUE | not considered | heading line 10096, result field line 10103
+  SH-26 | AU6 | 10.3 | ISSUE | considered, not given | heading line 10110, result field line 10117
+  SH-27 | AU6 | 10.3 | ISSUE | not considered | heading line 10124, result field line 10131
+  SH-28 | AU6 | 10.4 | MATCH | not considered | heading line 10319, result field line 10326
+  SH-29 | AU6 | 10.3 | UNKNOWN | not considered | heading line 10138, result field line 10145
+  SH-57 | AU6 | 10.3 | ISSUE | not considered | heading line 10152, result field line 10186
+  SH-58 | AU6 | 10.3 | ISSUE | considered, not given | heading line 10200, result field line 10231
+  SH-59 | AU6 | 10.3 | ISSUE | not considered | heading line 10245, result field line 10272
+  LC-01 | AU7 | 11.3 | ISSUE | considered, not given | heading line 10932, result field line 10968
+  LC-02 | AU7 | 11.3 | ISSUE | considered, not given | heading line 10985, result field line 11017
+  LC-03 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11034, result field line 11060
+  LC-04 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11074, result field line 11102
+  LC-05 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11115, result field line 11144
+  LC-06 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11158, result field line 11184
+  LC-07 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11194, result field line 11225
+  LC-08 | AU7 | 11.3 | ISSUE | not considered | heading line 11239, result field line 11266
+  LC-09 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11279, result field line 11303
+  LC-10 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11313, result field line 11336
+  LC-11 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11346, result field line 11366
+  LC-12 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11379, result field line 11405
+  LC-13 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11418, result field line 11445
+  LC-14 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11458, result field line 11487
+  LC-15 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11499, result field line 11528
+  LC-16 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11542, result field line 11576
+  LC-25 | AU7 | 11.3 | ISSUE | considered, not given | heading line 11592, result field line 11625
+  blocks: 212; by place: {'3': 208, '4': 4}; by result: {'ISSUE': 194, 'MATCH': 4, 'UNKNOWN': 14}; IDs with more than one block: none
+
+C. PER PART: 14.2'S CATEGORY OCCURRENCES AGAINST THE ISSUE AND UNKNOWN BLOCKS
+  AU1: blocks 21 = ISSUE and UNKNOWN 21 + other 0; 14.2 sum 21; my classes 0/0/12/8/1 against 14.2 0/0/12/8/1: EQUAL
+    considered, not given (12): FP-01, FP-02, FP-03, FP-04, FP-05, FP-06, FP-08, FP-09, FP-12, FP-15, FP-19, FP-40
+    not considered (8): FP-07, FP-10, FP-11, FP-13, FP-14, FP-17, FP-18, FP-36
+    not stated (1): FP-16
+  AU2: blocks 33 = ISSUE and UNKNOWN 33 + other 0; 14.2 sum 33; my classes 0/2/20/11/0 against 14.2 0/2/20/11/0: EQUAL
+    contested (2): RQ-06, RQ-26
+    considered, not given (20): RQ-01, RQ-02, RQ-03, RQ-05, RQ-07, RQ-08, RQ-11, RQ-14, RQ-15, RQ-16, RQ-17, RQ-19, RQ-20, RQ-21, RQ-23, RQ-24, RQ-28, RQ-29, RQ-31, RQ-50
+    not considered (11): RQ-04, RQ-09, RQ-10, RQ-12, RQ-13, RQ-18, RQ-22, RQ-25, RQ-27, RQ-30, RQ-51
+  AU3: blocks 36 = ISSUE and UNKNOWN 34 + other 2; 14.2 sum 36; my classes 0/0/27/9/0 against 14.2 0/0/27/9/0: EQUAL
+    considered, not given (27): SB-02, SB-03, SB-05, SB-06, SB-07, SB-08, SB-09, SB-10, SB-11, SB-12, SB-13, SB-14, SB-15, SB-16, SB-17, SB-22, SB-23, SB-24, SB-25, SB-26, SB-27, SB-28, SB-29, SB-30, SB-44, SB-45, SB-46
+    not considered (9): SB-01, SB-04, SB-18, SB-19, SB-20, SB-21, SB-31, SB-32, SB-33
+  AU4: blocks 40 = ISSUE and UNKNOWN 39 + other 1; 14.2 sum 40; my classes 0/1/14/25/0 against 14.2 0/1/14/25/0: EQUAL
+    contested (1): XF-22
+    considered, not given (14): XF-01, XF-02, XF-04, XF-05, XF-07, XF-09, XF-11, XF-12, XF-21, XF-24, XF-25, XF-26, XF-60, XF-61
+    not considered (25): XF-03, XF-06, XF-08, XF-10, XF-13, XF-14, XF-15, XF-16, XF-17, XF-18, XF-19, XF-20, XF-23, XF-27, XF-28, XF-29, XF-30, XF-31, XF-32, XF-33, XF-34, XF-35, XF-36, XF-37, XF-38
+  AU5: blocks 33 = ISSUE and UNKNOWN 33 + other 0; 14.2 sum 33; my classes 0/2/19/12/0 against 14.2 0/2/19/12/0: EQUAL
+    contested (2): GT-13, GT-18
+    considered, not given (19): GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-09, GT-10, GT-11, GT-14, GT-15, GT-16, GT-19, GT-21, GT-22, GT-23, GT-25, GT-32
+    not considered (12): GT-08, GT-12, GT-17, GT-20, GT-24, GT-26, GT-27, GT-28, GT-29, GT-30, GT-31, GT-51
+  AU6: blocks 32 = ISSUE and UNKNOWN 31 + other 1; 14.2 sum 32; my classes 0/0/11/21/0 against 14.2 0/0/11/21/0: EQUAL
+    considered, not given (11): SH-03, SH-04, SH-05, SH-07, SH-08, SH-09, SH-11, SH-17, SH-18, SH-26, SH-58
+    not considered (21): SH-01, SH-02, SH-06, SH-10, SH-12, SH-13, SH-14, SH-15, SH-16, SH-19, SH-20, SH-21, SH-22, SH-23, SH-24, SH-25, SH-27, SH-28, SH-29, SH-57, SH-59
+  AU7: blocks 17 = ISSUE and UNKNOWN 17 + other 0; 14.2 sum 17; my classes 0/0/16/1/0 against 14.2 0/0/16/1/0: EQUAL
+    considered, not given (16): LC-01, LC-02, LC-03, LC-04, LC-05, LC-06, LC-07, LC-09, LC-10, LC-11, LC-12, LC-13, LC-14, LC-15, LC-16, LC-25
+    not considered (1): LC-08
+
+  Blocks counted by 14.2 that are not ISSUE or UNKNOWN blocks (each from its own text):
+    SB-02 (AU3, 7.4, heading line 5718: ##### SB-02 — STM receives no trade on the committed wiring: OP's CO_PLUS_TGT gate is never met and no restart route adds one (MATCH with a recorded c)
+      result field (line 5754), opening: MATCH with a recorded conflict . FACT (the wiring); HISTORICAL (the sources); INTERPRETATION (the reading of the conflict). KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented set-up); (d) fails (the later sources intend the dormancy: IS-446; EM L184-L1
+      its KNOWN DEFECT wording: KNOWN DEFECT considered: (a) holds (the registration gate is implemented); (b) holds (the gate is false for certain on every committed entry); (c) fails (the case, a CO trade to trail, is not produced by the documented set-up); (d) fails (the later sources intend the dormancy: IS-446; EM L184-L190) 
+      class by 14.2's rule: considered, not given
+    SB-46 (AU3, 7.4, heading line 5768: ##### SB-46 — No committed path subscribes an open position's token, so STM and BEM would receive no candle for it (MATCH with a recorded conflict; th)
+      result field (line 5805), opening: MATCH with a recorded conflict, by the same reading as SB-02 as corrected (section A): the later dated decision states the actual state (nothing subscribes) as intended and supersedes the LOCKED v2 design's "subscribes to ALL open positions"; the conflict is recorded. Alternative reading, if Claude does not take the 25-Jul text as a decision with authority (its maker is not named in the lines read): ISSUE (intended a
+      its KNOWN DEFECT wording: KNOWN DEFECT: not applicable to the MATCH reading; under the ISSUE reading (c) fails (no registered trade; SB-02) and (d) holds (the 25-Jul text names it).
+      class by 14.2's rule: considered, not given
+    XF-20 (AU4, 8.4, heading line 7628: ##### XF-20 — An exit leg that stays PARTIAL meets no timeout, re-placement or alert; the monitor's texts disagree on whether exit legs keep the timeo)
+      result field (line 7645), opening: MATCH (A11 side); the A04 text conflict is A04 MO-16's, cited (L1-049: ISSUE, AGREED, A04 treatment group TG21); on A11's side the behaviour (no action; the leg's remainder stays live and protecting until it completes or A12's EOD square-off acts) matches IS-244 (MON L1079-1081: "they must remain open until price crosses or EOD squareoff handles cleanup"), and a lack of intent evidence alone does not make an ISSUE . 
+      its KNOWN DEFECT wording: KNOWN DEFECT not considered: (a) fails on A11's side (no mechanism); the monitor's mechanism is A04's.
+      class by 14.2's rule: not considered
+    SH-28 (AU6, 10.4, heading line 10319: ##### SH-28 — Two of the store's innings readers have no non-test caller, and the summary reader's docstring describes a caller that does not exist (M)
+      result field (line 10326), opening: MATCH (A11 side): `get_innings_for_date` has its report caller (reports/daily_report.py L127); `get_inning_summary_by_date` is kept as the documented backfill path of the deferred view (IS-483); `get_innings_for_trade` exists as SH10 lists; the tracker reads none back (the restart effect is SH-08). A03 Q-22's ISSUE, classification and status stay A03's. FACT. KNOWN DEFECT not considered (MATCH) .
+      its KNOWN DEFECT wording: KNOWN DEFECT not considered (MATCH) .
+      class by 14.2's rule: not considered
+    AUDIT front matter naming these IDs (lines 1 to 200):
+      line 47 (SB-02): ...- Results that change (RESOLUTION 2 and 8.6) keep their IDs and move to the place of their new result: FP-36 to the ISSUE and UNKNOWN records; SB-02, XF-20 and SH-28 to the MATCH records. The 13 adopted proposals are added in full form under their proposed IDs (RESOLU...
+      line 47 (XF-20): ...- Results that change (RESOLUTION 2 and 8.6) keep their IDs and move to the place of their new result: FP-36 to the ISSUE and UNKNOWN records; SB-02, XF-20 and SH-28 to the MATCH records. The 13 adopted proposals are added in full form under their proposed IDs (RESOLUTION 4)...
+      line 47 (SH-28): ...- Results that change (RESOLUTION 2 and 8.6) keep their IDs and move to the place of their new result: FP-36 to the ISSUE and UNKNOWN records; SB-02, XF-20 and SH-28 to the MATCH records. The 13 adopted proposals are added in full form under their proposed IDs (RESOLUTION 4); FP-41 is...
+      line 60 (SB-46): ...s; ISSUE and UNKNOWN records in n.3, MATCH records in n.4; no ID reused or renumbered; adopted proposals keep their proposed IDs (FP-40, RQ-50, RQ-51, SB-44 to SB-46, XF-60, XF-61, GT-51, SH-57 to SH-59, LC-25); FP-41 is retired. Another topic's ID always carries its topic (for exampl...
+
+  n.4 MATCH table rows carrying KNOWN DEFECT wording (14.2: 'MATCH rows carry no KNOWN DEFECT field'):
+    SH-34 (line 10295, 10.4): ...e's recovery does not cover (INTERPRETATION). A03 P-01's classification (ISSUE; KNOWN DEFECT (provisional)) stays A03's, unchanged. Categories: restart; flow and state; consistency across components. Owner: A11 (ShadowTracker); A03, A12, A0...
+    MATCH rows: 121; with KNOWN DEFECT wording: 1
+  IDs with both a block and a MATCH row: none
+
+D. TOTALS AND THE UNIT OF EACH COUNT
+  all blocks (212): given 0, contested 5, considered, not given 119, not considered 87, not stated 1
+  the ISSUE and UNKNOWN blocks (208): given 0, contested 5, considered, not given 117, not considered 85, not stated 1
+  the other blocks (4): given 0, contested 0, considered, not given 2, not considered 2, not stated 0
+  14.2 Total row (line 12775): 0 | 5: RQ-06, RQ-26, XF-22, GT-13, GT-18 | 119 | 87 | 1 | 129 | 13
+  Unit: one class per block, each block once (no ID with two blocks): the 14.2 counts are unique blocks of n.3 and n.4; 14.1's ISSUE and UNKNOWN columns count the n.3 blocks (all ISSUE or UNKNOWN), its MATCH column the n.4 blocks and rows.
+  n.3 blocks 208 (ISSUE or UNKNOWN 208); n.4 blocks 4 (MATCH 4); n.4 MATCH rows 121; MATCH in 14.1: 125 = 4 + 121
+  Reconciliation: 212 category occurrences = 212 blocks = 208 ISSUE and UNKNOWN blocks + 4 MATCH blocks (SB-02, SB-46, XF-20, SH-28)
+
+E. PLACES THAT STATE 212 OR 208 (DR D-52 to D-56, TCR entry A11, AFR A11 header, OIR A11 Source and Discussion)
+  DR line 786: ...ence file, and the five registers), the step-8 answer sheets, Rama's answer files and the read-backs being used only as provenance for the register checks; check C15 reconciles, record by record, the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN / NOT ESTABLISHED records; check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Registe...
+  DR line 786: ...files and the read-backs being used only as provenance for the register checks; check C15 reconciles, record by record, the 212 KNOWN DEFECT category occurrences of the AUDIT's section 14.2 with its 208 ISSUE and UNKNOWN / NOT ESTABLISHED records; check C10 keeps apart C-1 to C-18 (D-55 (3)), C-19 to C-37 (Open Issues Register A11-82), C-38 and C-39 (A11-84) and the three events noted but not number...
+  DR line 787: ...| Rationale | Document 04, section 4, step 9, with steps 10 to 13 each on its own approval (Topic Completion Register, entry A11). A11 is much larger than A10 (333 AUDIT records, 208 Audit Findings Register entries, 83 A11 entries of the Open Issues Register before this commit, 169 inherited items), so ChatGPT's reviews of 19-Dec-2026 recommended a separate step-9 gate and an ind...
+  TCR line 206: ...s OPEN FOR RAMA) was answered by Rama on 17-Dec-2026, all five OPEN, and recorded (Open Issues Register A11-01 to A11-05; Audit Findings Register, A11 section, 208 entries, every ISSUE entry pending in its batch); no Decision Register entry; ChatGPT verified that commit (`1bbf18a`, PUSH VERIFIED, 17-Dec-2026). Part AU1 (b...
+  AFR line 1905: ...**Entries:** 208, proposed: 194 ISSUE-category items and 14 UNKNOWN / NOT ESTABLISHED items (FP-16, RQ-51, SB-31, SB-32, SB-33, XF-37, XF-38, GT-26, GT-27, GT-28, GT-29, GT-30,...
+  AUDIT line 1363: ...L3330-3345, L3780-3880, L4150-4390, L4576-4640; LIM L1-140, L150-160, L250-527; CO L58-64, L169-256; FEE L56-212;...
+  AUDIT line 6139: ...e capital fields L346-379 read; `structure_exit`, `sl_limit_offset_pct`, `emergency_exit_buffer_pct` searched | The structure_exit block's comments (IS-010, IS-212, IS-213), the loader docstring (IS-214), the emergency-buffer comments (IS-215), the SL-offset comment (SYS L204, XF-47); committed values quoted as FACT about...
+  AUDIT line 6861: ...resistance.band_high) — match Phase A" (IS-212, SYS L635) and the loader's "(match Phase A)" (CL L1589);...
+  AUDIT line 7800: ...| IS-212 | SYS L635; CL L1589 | "sl_buffer_pct: 0.2 # SL-to-structure buffer (LONG below support.band_low / SHORT above resistance.band_high) — match Phase A"; "sl_buff...
+  AUDIT line 7906: ...L1686-1792 (stop calls), L3010-3050, L3061-3088, L3100-3142, L3876-3884, L3952-3961; SYS L138-162, L190-212,...
+  AUDIT line 7951: ...| Configuration by key (YAML, schema comments, loaders) | SYS L138-162, L190-212, L462-472 read; CL L336-374, L2024-2046 read; core/schema.sql L1205-1246 read; key names grepped (1.1) | SYS L151-154 delivery-gate comment (IS-272); CL L2031-...
+  AUDIT line 11656: ...Fractions on reached paths: `sl_limit_offset_pct`, `gtt_sl_limit_offset_pct`, `emergency_exit_buffer_pct` through PM's helpers (lead P7-S067: PM L150-152, L209-212, L249-251), and the STM trail keys (lead P7-S067: STM L507-526; STM recovered rows only). Percentages only on unreached SEM (`/ 100.0`, lead P7-S067: SEM L287,...
+  AUDIT line 13378: ...| M-03 | The bounded completeness check of all 333 records (212 blocks, 121 MATCH rows): 234 citations by file:lines named no IS number. 48 were already tied in other words or are not citations; 31 are code lines cited for...
